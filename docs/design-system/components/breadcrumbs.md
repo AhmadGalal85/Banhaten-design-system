@@ -1,0 +1,152 @@
+# Breadcrumbs
+
+Breadcrumbs show a user's location in a hierarchy and provide a quick path back to parent pages. Use `Breadcrumbs` for page-level navigation, not for step progress, tabs, or filters.
+
+Figma reference: `Breadcrumbs`, node `238:7987`.
+
+## Variants
+
+The Figma component defines these variants:
+
+| Type | Style | Separator type | Direction |
+| --- | --- | --- | --- |
+| `Default` | `Default` | `Slash` | LTR and RTL |
+| `Default` | `Default` | `Chevron` | LTR and RTL |
+| `Default` | `Raised` | `Slash` | LTR and RTL |
+| `Default` | `Raised` | `Chevron` | LTR and RTL |
+| `Only Icon` | `Default` | `Slash` | LTR and RTL |
+| `Only Icon` | `Default` | `Chevron` | LTR and RTL |
+| `Only Icon` | `Raised` | `Slash` | LTR and RTL |
+| `Only Icon` | `Raised` | `Chevron` | LTR and RTL |
+
+The Figma source supports up to six visible breadcrumb items. Code should model this as an `items` collection instead of positional booleans such as `showBreadcrumb01`.
+
+## API
+
+Use semantic names in code even if the Figma variant labels are title-cased.
+
+```ts
+type BreadcrumbSeparator = "slash" | "chevron";
+type BreadcrumbStyle = "default" | "raised";
+
+type BreadcrumbItem = {
+  label: string;
+  href?: string;
+  icon?: React.ReactNode;
+  current?: boolean;
+};
+
+type BreadcrumbsProps = {
+  items: BreadcrumbItem[];
+  separator?: BreadcrumbSeparator;
+  style?: BreadcrumbStyle;
+  iconOnly?: boolean;
+  dir?: "ltr" | "rtl" | "auto";
+  maxItems?: number;
+  "aria-label"?: string;
+};
+```
+
+`items` should be ordered from root to current page in logical reading order. RTL rendering should mirror the visual order through layout direction, not by reversing the source data.
+
+## Layout
+
+- The root is a horizontal flex row with centered alignment.
+- The default style has no container background and uses a compact inline gap.
+- The raised style adds a surface fill, a 1px border, 12px padding, and an 8px radius in the Figma source.
+- Text items use `Body/body-md (base)/medium` with a 15px size and 24px line height.
+- Item icons are 20px square.
+- Slash and chevron separators are 16px square and should be decorative.
+- LTR chevrons point right; RTL chevrons point left.
+- The icon-only type keeps the same item and separator rhythm but hides visible labels.
+- Do not allow wrapping inside individual breadcrumb labels unless the component has a deliberate collapsed or overflow mode.
+
+## Tokens
+
+Breadcrumbs should consume existing semantic tokens:
+
+```ts
+export const breadcrumbsTokens = {
+  itemColor: "content.subtle",
+  currentItemColor: "content.default",
+  iconColor: "content.subtle",
+  separatorColor: "content.subtle",
+  raisedBackground: "background.card",
+  raisedBorder: "border.subtle",
+  raisedRadius: "shape.control",
+  inlineGap: "space.xs-4",
+  raisedGap: "space.md-8",
+  raisedPadding: "space.xl-12",
+};
+```
+
+Do not hard-code Figma fallback values in component code. The current Figma fallbacks include `content/subtle` as `#4e596e`, `bg/raised` as white, `border/subtle` as `rgba(55, 83, 122, 0.13)`, and `radius/lg-8` as 8px. Implementations should resolve those through semantic tokens.
+
+If the design system later adds a dedicated `background.raised` token, the raised style can map to it. Until then, use the closest raised surface token such as `background.card`.
+
+## Accessibility
+
+- Render the component as navigation, usually `<nav aria-label="Breadcrumb">`.
+- Use an ordered list so the hierarchy is exposed to assistive technology.
+- Render linked ancestors as anchors.
+- Mark the current page with `aria-current="page"` and do not require it to be a link.
+- Hide separators from assistive technology with `aria-hidden="true"`.
+- Icon-only breadcrumbs must provide an accessible label for every item, even when visible text is hidden.
+- Preserve logical item order for screen readers in RTL contexts.
+- Provide keyboard focus treatment through the link or action primitive, not on decorative separators.
+
+## Usage
+
+```tsx
+<Breadcrumbs
+  items={[
+    { label: "Home", href: "/", icon: <HomeIcon /> },
+    { label: "Products", href: "/products" },
+    { label: "Analytics", current: true },
+  ]}
+/>
+
+<Breadcrumbs
+  separator="chevron"
+  style="raised"
+  items={[
+    { label: "Home", href: "/", icon: <HomeIcon /> },
+    { label: "Reports", href: "/reports" },
+    { label: "Monthly", current: true },
+  ]}
+/>
+
+<Breadcrumbs
+  iconOnly
+  aria-label="Breadcrumb"
+  items={[
+    { label: "Home", href: "/", icon: <HomeIcon /> },
+    { label: "Settings", href: "/settings", icon: <SettingsIcon /> },
+    { label: "Profile", current: true, icon: <UserIcon /> },
+  ]}
+/>
+
+<Breadcrumbs
+  dir="rtl"
+  separator="chevron"
+  items={[
+    { label: "Home", href: "/", icon: <HomeIcon /> },
+    { label: "Account", href: "/account" },
+    { label: "Security", current: true },
+  ]}
+/>
+```
+
+## Preset Impact
+
+- `default`: inline breadcrumbs remain quiet, and raised breadcrumbs use a modest surface radius with subtle border separation.
+- `rounded`: raised breadcrumbs can use the softer control radius and slightly more relaxed spacing.
+- `sharp`: raised breadcrumbs should use square or near-square corners and tighter horizontal rhythm.
+
+## Implementation Notes
+
+- Use the design system's icon primitive for home and chevron icons. The Figma source uses Remix Icon `home-5-line`, `arrow-right-s-line`, and `arrow-left-s-line`.
+- Generate separators between items instead of requiring callers to include separator items.
+- Keep overflow behavior explicit. If the trail is too long, collapse middle items behind an overflow control instead of silently hiding the current page.
+- Prefer `dir` or logical CSS properties for RTL behavior rather than maintaining separate RTL item arrays.
+- The raised style is a navigation surface, not a card. Keep elevation at `elevation.none` unless a consuming product places it inside an overlay.

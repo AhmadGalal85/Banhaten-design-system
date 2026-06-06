@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.tmp/
+.playwright-cli/
+*.tsbuildinfo
+*.tgz
+
+playground/node_modules/
+playground/dist/

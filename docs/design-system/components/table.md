@@ -1,0 +1,310 @@
+# Table
+
+The table component is a composable data surface. The outer table owns layout, headers, row states, selection, sorting, and RTL mirroring. Cells are filled by table item variants, so new content can be added without creating one-off row layouts.
+
+Figma references:
+
+- `Table Example`, node `449:2354`
+- `Table item 1.2`, node `438:41157`
+
+## Structure
+
+```tsx
+<Table
+  dir="ltr"
+  columns={columns}
+  rows={rows}
+  selectedRowIds={selectedRowIds}
+  onSelectedRowIdsChange={setSelectedRowIds}
+/>
+```
+
+The table is composed from these parts:
+
+- `Table`: scroll container and semantic table/grid root.
+- `TableHeader`: one header row with sortable header cells.
+- `TableRow`: one data row with `default`, `hover`, `selected`, and `disabled` states.
+- `TableCell`: the layout shell for any table item.
+- `TableItem`: the content variant rendered inside a cell.
+
+Use semantic `<table>` markup when the table is mostly read-only data. Use an ARIA grid only when the product needs cell-level keyboard navigation. Interactive content inside cells, such as checkboxes, toggles, and actions, must remain real controls.
+
+## Layout
+
+The Figma sample is `1024px` wide, but the implementation should be responsive. Fixed columns keep their design widths and the primary text column fills the remaining space.
+
+```ts
+const exampleColumns = [
+  { id: "select", width: 40, kind: "selection" },
+  { id: "project", header: "Project Name", width: "fill", sortable: true },
+  { id: "leader", header: "Project Leader", width: 203, sortable: true },
+  { id: "status", header: "Status", width: 147, sortable: true },
+  { id: "progress", header: "Progress", width: 160, sortable: true },
+  { id: "deadline", header: "Deadline", width: 155, sortable: true },
+  { id: "actions", width: 44, kind: "actions" },
+];
+```
+
+RTL tables reverse the visual column order and align cell content to the end. The selection cell moves to the far right, and the action cell moves to the far left. The row data order should not change.
+
+## Sizing
+
+| Area | Size | LTR height | RTL height |
+| --- | --- | ---: | ---: |
+| Header row | `sm` | `44px` | `44px` |
+| Body row | `sm` | `48px` | `44px` |
+| Body row | `lg` | `56px` | `56px` |
+
+Cell padding is `8px` on the inline axis. Inline content gap is `6px`; header label and sort icon gap is `4px`. The base checkbox and action columns use fixed dimensions so hover, selected, and icon states do not shift the table.
+
+## States
+
+| State | Treatment |
+| --- | --- |
+| `default` | Default background with a subtle bottom divider. |
+| `hover` | Ghost hover background across the full row. |
+| `selected` | Selected row background and checked selection control. |
+| `disabled` | Disabled content color and no row actions. |
+
+The selected checkbox uses the brand or checkbox fill and a white check icon. Header checkbox supports checked, unchecked, and indeterminate states.
+
+## Token Mapping
+
+The Figma nodes use names such as `interactive/table/header`, `interactive/ghost/hover`, and `bg/neutral/soft`. In this documentation set, map those to the semantic token contract:
+
+| Figma intent | Design-system token |
+| --- | --- |
+| Table header background | `background.muted` |
+| Row hover background | `background.hover` |
+| Row selected background | `background.selected` |
+| Row divider | `border.subtle` |
+| Body text | `content.default` |
+| Header text and secondary labels | `content.subtle` |
+| Checkbox active fill | `background.brand` |
+| Progress track | `background.muted` |
+| Progress fill | `background.success` or component success fill |
+| Row height | `density.tableRowHeight` |
+| Control radius | `shape.control` |
+| Avatar, badge, and progress radius | `shape.badge` |
+
+Do not hard-code preset-specific values in the table. Appearance presets may change density, radius, borders, and hover treatment while preserving the same component API.
+
+## Column API
+
+Use semantic names in code even if the Figma variant labels are title-cased.
+
+```ts
+type TableDirection = "ltr" | "rtl";
+type TableSize = "sm" | "lg";
+type TableRowState = "default" | "hover" | "selected" | "disabled";
+
+type TableColumn<Row> = {
+  id: string;
+  header?: string;
+  width?: number | "fill";
+  minWidth?: number;
+  align?: "start" | "center" | "end";
+  sortable?: boolean;
+  kind?: "data" | "selection" | "actions";
+  item?: TableItemFactory<Row>;
+  renderCell?: (row: Row) => React.ReactNode;
+};
+
+type TableItemFactory<Row> = (row: Row) => TableItem;
+```
+
+Use `item` for standard content variants and `renderCell` only for custom product-specific cells. Custom cells still render inside `TableCell`, so spacing, alignment, row height, truncation, RTL behavior, and disabled state stay consistent.
+
+## Table Items
+
+The item catalog in Figma supports these cell content variants. Code may normalize visual variants into semantic item types; for example, `baseLeading`, `baseRegular`, and `subtle` all map to the `text` item with different `weight` and `tone` values.
+
+| Figma item type | Use for | Notes |
+| --- | --- | --- |
+| `checkbox` | Row selection | Fixed selection column. |
+| `baseLeading` | Primary label | Medium body label. |
+| `baseRegular` | Standard body text | Regular body label. |
+| `subtle` | Secondary text | Uses subtle content color. |
+| `avatarText` | Person, owner, assignee | Avatar plus label; `lg` may include caption. |
+| `rating` | Star rating | Five 20px stars with full, half, and empty states. |
+| `progress` | Percent completion | 8px track, percent label, mirrored fill in RTL. |
+| `toggle` | Binary row setting | 32px switch in `sm`; preserve native button semantics. |
+| `badges` | Status and categorical chips | Supports multiple badges and overflow count. |
+| `onlyAvatar` | Compact person cell | Single avatar centered or aligned by column. |
+| `avatarStack` | Team or group membership | Overlapped 20px avatars, optional count and add button. |
+| `tags` | Neutral labels | Bordered tags with compact 24px height. |
+| `file` | Attachment indicator | Icon-only file cell. |
+| `brandLogoText` | Brand or account identity | Logo plus label. |
+| `payment` | Payment method | Payment icon plus optional label. |
+| `image` | Thumbnail item | Image thumbnail plus label. |
+| `action` | Single row menu | Icon button, usually overflow menu. |
+| `actionGroup` | Multiple row actions | View, edit, delete group; reverse order in RTL. |
+
+```ts
+type TableItem =
+  | { type: "checkbox"; checked: boolean; indeterminate?: boolean }
+  | { type: "text"; tone?: "default" | "subtle"; weight?: "regular" | "medium"; value: string }
+  | { type: "avatarText"; name: string; caption?: string; src?: string; status?: "top" | "bottom" }
+  | { type: "rating"; value: number; max?: 5 }
+  | { type: "progress"; value: number; label?: string; tone?: "success" | "brand" }
+  | { type: "toggle"; checked: boolean; disabled?: boolean }
+  | { type: "badges"; items: BadgeItem[]; maxVisible?: number }
+  | { type: "onlyAvatar"; src?: string; alt: string }
+  | { type: "avatarStack"; avatars: AvatarItem[]; count?: number; canAdd?: boolean }
+  | { type: "tags"; items: string[]; maxVisible?: number }
+  | { type: "file"; label?: string }
+  | { type: "brandLogoText"; label: string; logoSrc?: string }
+  | { type: "payment"; brand: "maestro" | "mastercard" | "visa" | string; label?: string }
+  | { type: "image"; label: string; src: string }
+  | { type: "action"; label: string; icon: "more"; onAction: () => void }
+  | { type: "actionGroup"; actions: TableAction[] };
+
+type BadgeItem = {
+  label: string;
+  tone?: "blue" | "fuchsia" | "amber" | "neutral" | "success" | "warning" | "danger";
+  dot?: boolean;
+};
+
+type AvatarItem = {
+  src?: string;
+  alt: string;
+};
+
+type TableAction = {
+  label: string;
+  icon: "view" | "edit" | "delete" | "more";
+  onAction: () => void;
+};
+```
+
+The item union intentionally describes content, not layout. `TableCell` decides padding, alignment, truncation, and RTL mirroring.
+
+## Adding Items
+
+Add a new table item by defining it on a column. The row supplies content values; the column controls presentation.
+
+```tsx
+const columns: TableColumn<Project>[] = [
+  {
+    id: "project",
+    header: "Project Name",
+    width: "fill",
+    sortable: true,
+    item: (project) => ({
+      type: "text",
+      value: project.name,
+      weight: "regular",
+    }),
+  },
+  {
+    id: "leader",
+    header: "Project Leader",
+    width: 203,
+    sortable: true,
+    item: (project) => ({
+      type: "avatarText",
+      name: project.leader.name,
+      src: project.leader.avatarUrl,
+    }),
+  },
+  {
+    id: "status",
+    header: "Status",
+    width: 147,
+    sortable: true,
+    item: (project) => ({
+      type: "badges",
+      items: [{ label: project.status, tone: "blue", dot: true }],
+    }),
+  },
+  {
+    id: "progress",
+    header: "Progress",
+    width: 160,
+    sortable: true,
+    item: (project) => ({
+      type: "progress",
+      value: project.progress,
+      label: `${project.progress}%`,
+      tone: "success",
+    }),
+  },
+  {
+    id: "deadline",
+    header: "Deadline",
+    width: 155,
+    sortable: true,
+    item: (project) => ({
+      type: "text",
+      value: project.deadlineLabel,
+    }),
+  },
+  {
+    id: "actions",
+    width: 44,
+    kind: "actions",
+    item: (project) => ({
+      type: "action",
+      label: `Open actions for ${project.name}`,
+      icon: "more",
+      onAction: () => openProjectActions(project.id),
+    }),
+  },
+];
+```
+
+For a custom item, first check whether the content can be represented by the existing union. Add a new item type only when the content appears in more than one table or needs shared behavior such as keyboard handling, truncation, or overflow.
+
+## Header Behavior
+
+Sortable headers render the label plus the expand-up-down icon. When sorted, the header cell sets `aria-sort` to `ascending` or `descending`; otherwise it uses `none`. Header controls must have a clear label such as `Sort by Project Name`.
+
+The select-all checkbox announces:
+
+- unchecked when no visible rows are selected;
+- checked when all visible rows are selected;
+- indeterminate when some visible rows are selected.
+
+## Accessibility
+
+- Preserve native controls for checkbox, toggle, buttons, and menu triggers.
+- Use `aria-selected` on selected rows.
+- Provide labels for icon-only actions.
+- Keep focus outlines visible through `border.focus`.
+- Truncate long text visually, but keep the full value available through `title` or an accessible label when useful.
+- Do not put multiple unrelated buttons into one unlabeled cell; group row actions with a clear accessible name.
+
+## Usage
+
+```tsx
+<Table
+  dir="ltr"
+  columns={columns}
+  rows={projects}
+  selectedRowIds={selectedRowIds}
+  onSelectedRowIdsChange={setSelectedRowIds}
+/>
+
+<Table
+  dir="rtl"
+  columns={columns}
+  rows={projects}
+  selectedRowIds={selectedRowIds}
+  onSelectedRowIdsChange={setSelectedRowIds}
+/>
+```
+
+## Preset Impact
+
+- `default`: normal row density, quiet header background, modest control radius.
+- `rounded`: slightly taller rows, softer hover treatment, larger badges and control radius.
+- `sharp`: denser rows, stronger dividers, square or near-square controls.
+
+## Implementation Notes
+
+- Use Remix icons for Figma icon matches: `expand-up-down-line`, `more-fill`, `check-fill`, `eye-line`, `pencil-line`, and `delete-bin-line`.
+- Progress bars are `8px` high and pill-shaped. In RTL, the filled segment grows from the right.
+- Badges are `24px` tall, pill-shaped, and use `11px / 14px` medium text.
+- Tags are `24px` tall with a 1px border and `13px / 20px` medium text.
+- Avatar-only and avatar-stack cells use 20px avatars in compact rows and 32px avatars where the `lg` item variant calls for it.
+- Action buttons are fixed `28px` in `sm` rows and `32px` in `lg` rows.

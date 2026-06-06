@@ -1,0 +1,492 @@
+{
+  "$schema": "https://banhaten.dev/registry.schema.json",
+  "name": "banhaten-design-system",
+  "base": {
+    "dependencies": {
+      "@fontsource/inter": "^5.2.8",
+      "class-variance-authority": "^0.7.1",
+      "clsx": "^2.1.1",
+      "tailwind-merge": "^3.3.1"
+    },
+    "files": [
+      {
+        "source": "utils/cn.ts",
+        "target": "{{utils}}.ts"
+      },
+      {
+        "source": "hooks/use-direction.ts",
+        "target": "{{hooks}}/use-direction.ts"
+      }
+    ]
+  },
+  "components": {
+    "accordion": {
+      "description": "Accessible disclosure primitive with single or multiple expansion, Banhaten variants, size scale, animation, and RTL-safe text alignment.",
+      "dependencies": {
+        "@radix-ui/react-accordion": "^1.2.12",
+        "class-variance-authority": "^0.7.1",
+        "lucide-react": "^1.17.0"
+      },
+      "parts": [
+        "Accordion",
+        "AccordionItem",
+        "AccordionTrigger",
+        "AccordionContent"
+      ],
+      "variants": ["default", "bordered", "cards", "soft"],
+      "sizes": ["sm", "default", "lg"],
+      "rtl": {
+        "inheritsDirection": true,
+        "textAlignment": "Uses text-start and dir=\"auto\" so Arabic and English copy align and punctuate naturally.",
+        "spacing": "Uses gap and logical inherited direction rather than physical left/right spacing."
+      },
+      "files": [
+        {
+          "source": "components/accordion.tsx",
+          "target": "{{ui}}/accordion.tsx"
+        }
+      ],
+      "examples": ["examples/accordion-demo.tsx"]
+    },
+    "avatar": {
+      "description": "User avatar primitive with image, fallback, badge, group, group count, size scale, and RTL-safe overlap.",
+      "dependencies": {
+        "@radix-ui/react-avatar": "^1.1.10",
+        "class-variance-authority": "^0.7.1"
+      },
+      "parts": [
+        "Avatar",
+        "AvatarImage",
+        "AvatarFallback",
+        "AvatarBadge",
+        "AvatarGroup",
+        "AvatarGroupCount"
+      ],
+      "sizes": ["sm", "default", "lg", "xl"],
+      "rtl": {
+        "inheritsDirection": true,
+        "groupOverlap": "Uses logical -ms spacing so overlap reverses naturally in RTL.",
+        "badgePlacement": "Uses logical end/bottom positioning."
+      },
+      "files": [
+        {
+          "source": "components/avatar.tsx",
+          "target": "{{ui}}/avatar.tsx"
+        }
+      ],
+      "examples": ["examples/avatar-demo.tsx"]
+    },
+    "badge": {
+      "description": "Figma Badge primitive with light, outline, and solid styles, semantic accent colors, dot, flag, icon, numeric, and RTL-safe composition.",
+      "dependencies": {
+        "@radix-ui/react-slot": "^1.2.3",
+        "class-variance-authority": "^0.7.1"
+      },
+      "parts": ["Badge"],
+      "styles": ["light", "outline", "solid"],
+      "colors": [
+        "neutral",
+        "blue",
+        "green",
+        "amber",
+        "danger",
+        "purple",
+        "fuchsia",
+        "rose",
+        "sky",
+        "golden"
+      ],
+      "types": ["default", "leading-icon", "trailing-icon", "dot", "flag"],
+      "sizes": ["sm", "lg"],
+      "rtl": {
+        "inheritsDirection": true,
+        "iconPlacement": "Set type=\"leading-icon\" or type=\"trailing-icon\" and use data-icon=\"inline-start\" or data-icon=\"inline-end\".",
+        "directionalIconFlip": "Use data-rtl-flip=\"true\" on arrows that should mirror.",
+        "textDirection": "Uses dir=\"auto\" by default for short Arabic and English labels.",
+        "legacyVariants": "The previous variant prop is still accepted as a compatibility shim."
+      },
+      "files": [
+        {
+          "source": "components/badge.tsx",
+          "target": "{{ui}}/badge.tsx"
+        }
+      ],
+      "examples": ["examples/badge-demo.tsx"]
+    },
+    "tag": {
+      "description": "Figma Tag primitive with simple, dot, flag, avatar, and icon types, default/hover/active/focused/disabled states, xs/md/lg sizes, optional close button, and RTL-safe composition.",
+      "dependencies": {
+        "@radix-ui/react-slot": "^1.2.3",
+        "class-variance-authority": "^0.7.1",
+        "lucide-react": "^1.17.0"
+      },
+      "parts": [
+        "Tag",
+        "TagDot",
+        "TagFlag",
+        "TagAvatar",
+        "TagIcon",
+        "TagCloseButton"
+      ],
+      "types": ["simple", "dot", "flag", "avatar", "icon"],
+      "states": ["default", "hover", "active", "focused", "disabled"],
+      "sizes": ["xs", "md", "lg"],
+      "rtl": {
+        "inheritsDirection": true,
+        "spacing": "Uses logical inline padding and inherited flex direction so the leading media, label, and close button mirror naturally.",
+        "textDirection": "Text labels use dir=\"auto\" for short Arabic and English tag labels.",
+        "closeButton": "The close affordance is a 16px token-sized icon button using currentColor and the tag disabled state."
+      },
+      "files": [
+        {
+          "source": "components/tag.tsx",
+          "target": "{{ui}}/tag.tsx"
+        }
+      ],
+      "examples": ["examples/tag-demo.tsx"]
+    },
+    "button": {
+      "description": "Accessible button primitive with semantic variants, size scale, loading composition, and RTL-safe icon behavior.",
+      "dependencies": {
+        "@radix-ui/react-slot": "^1.2.3",
+        "class-variance-authority": "^0.7.1"
+      },
+      "variants": [
+        "default",
+        "secondary",
+        "soft",
+        "outline",
+        "ghost",
+        "ghost-primary",
+        "danger",
+        "soft-danger",
+        "white"
+      ],
+      "sizes": [
+        "xs",
+        "sm",
+        "default",
+        "lg",
+        "icon-xs",
+        "icon-sm",
+        "icon",
+        "icon-lg"
+      ],
+      "rtl": {
+        "inheritsDirection": true,
+        "iconPlacement": "Use data-icon=\"inline-start\" or data-icon=\"inline-end\".",
+        "directionalIconFlip": "Use data-rtl-flip=\"true\" on arrows and chevrons that should mirror in RTL."
+      },
+      "files": [
+        {
+          "source": "components/button.tsx",
+          "target": "{{ui}}/button.tsx"
+        },
+        {
+          "source": "components/spinner.tsx",
+          "target": "{{ui}}/spinner.tsx"
+        }
+      ],
+      "examples": ["examples/button-demo.tsx"]
+    },
+    "button-group": {
+      "description": "Connected Button Group primitive with seven-item default and icon-only layouts, md/sm/xs size scale, reusable surface shadow, dividers, and RTL-safe content spacing.",
+      "dependencies": {
+        "@radix-ui/react-slot": "^1.2.3",
+        "class-variance-authority": "^0.7.1"
+      },
+      "parts": ["ButtonGroup", "ButtonGroupItem"],
+      "modes": ["default", "iconOnly"],
+      "sizes": ["md", "sm", "xs"],
+      "rtl": {
+        "inheritsDirection": true,
+        "itemSizing": "LTR default items keep the fixed Figma widths; RTL default items size to their Arabic content with the same logical padding. Icon-only groups keep the same square dimensions.",
+        "spacing": "Uses logical dividers and inherited flex direction so item order, icon order, padding, and separators follow LTR or RTL."
+      },
+      "files": [
+        {
+          "source": "components/button-group.tsx",
+          "target": "{{ui}}/button-group.tsx"
+        }
+      ],
+      "examples": ["examples/button-group-demo.tsx"]
+    },
+    "menu": {
+      "description": "Figma-matched menu surface and composable menu item slots for default, multiline, call-to-action, progress, divider, button, label, caption, badge, switch, avatar, meta text, and RTL layouts.",
+      "dependencies": {
+        "@radix-ui/react-slot": "^1.2.3",
+        "class-variance-authority": "^0.7.1"
+      },
+      "parts": [
+        "Menu",
+        "MenuItem",
+        "MenuItemContent",
+        "MenuItemIcon",
+        "MenuItemAvatar",
+        "MenuItemText",
+        "MenuItemTitle",
+        "MenuItemDescription",
+        "MenuItemMeta",
+        "MenuItemBadge",
+        "MenuItemSwitch",
+        "MenuItemAction",
+        "MenuProgress",
+        "MenuSeparator",
+        "MenuLabel",
+        "MenuCaption"
+      ],
+      "widths": ["menu", "default", "multiline", "action", "auto"],
+      "itemKinds": ["default", "multiline", "action", "progress", "button"],
+      "states": ["default", "hover", "disabled"],
+      "rtl": {
+        "inheritsDirection": true,
+        "spacing": "Uses logical padding and flex direction so leading, trailing, badge, switch, right text, and action slots mirror naturally.",
+        "directionalIconFlip": "Use data-rtl-flip=\"true\" on chevrons and arrows that should mirror.",
+        "textDirection": "Text slots use dir=\"auto\" by default for Arabic and English labels."
+      },
+      "files": [
+        {
+          "source": "components/menu.tsx",
+          "target": "{{ui}}/menu.tsx"
+        }
+      ],
+      "examples": ["examples/menu-demo.tsx"]
+    },
+    "checkbox": {
+      "description": "Figma-matched checkbox primitive and checkbox card composition with 20px root, 16px control, selected/hover/disabled states, component shadow, body text styles, and RTL-safe layout.",
+      "dependencies": {
+        "@radix-ui/react-checkbox": "^1.3.3",
+        "class-variance-authority": "^0.7.1"
+      },
+      "parts": ["Checkbox", "CheckboxCard"],
+      "states": ["unchecked", "checked", "indeterminate", "hover", "selected", "disabled"],
+      "cardPositions": ["start", "end"],
+      "rtl": {
+        "inheritsDirection": true,
+        "controlPlacement": "The card uses start/end control placement so the checkbox mirrors correctly in RTL.",
+        "textDirection": "Labels and descriptions use dir=\"auto\" and tokenized body-md/body-sm typography."
+      },
+      "files": [
+        {
+          "source": "components/checkbox.tsx",
+          "target": "{{ui}}/checkbox.tsx"
+        }
+      ],
+      "examples": ["examples/checkbox-demo.tsx"]
+    },
+    "radio-card": {
+      "description": "Figma Radio Card component with seven content types, default/hover/active/disabled states, RTL variants, system radio indicator, and token-bound spacing, typography, border, and shadow.",
+      "dependencies": {
+        "class-variance-authority": "^0.7.1"
+      },
+      "parts": ["RadioCard"],
+      "types": [
+        "with-icon",
+        "icon-radio-right",
+        "payment",
+        "with-avatar",
+        "company-icon",
+        "icon-radio-left",
+        "radio-label"
+      ],
+      "states": ["default", "hover", "active", "disabled"],
+      "rtl": {
+        "inheritsDirection": false,
+        "layout": "Uses the explicit Figma RTL physical order while text nodes use RTL direction and right alignment.",
+        "spacing": "Company icon and icon-radio-left RTL variants use the Figma 12px card gap; other variants use the 10px card gap."
+      },
+      "files": [
+        {
+          "source": "components/radio-card.tsx",
+          "target": "{{ui}}/radio-card.tsx"
+        }
+      ],
+      "examples": ["examples/radio-card-demo.tsx"]
+    },
+    "divider": {
+      "description": "Figma-matched divider primitive with horizontal and vertical directions plus solid and dotted types.",
+      "dependencies": {
+        "class-variance-authority": "^0.7.1"
+      },
+      "parts": ["Divider"],
+      "directions": ["horizontal", "vertical"],
+      "types": ["solid", "dotted"],
+      "rtl": {
+        "inheritsDirection": false,
+        "geometry": "Direction maps to component orientation, not document text direction."
+      },
+      "files": [
+        {
+          "source": "components/divider.tsx",
+          "target": "{{ui}}/divider.tsx"
+        }
+      ],
+      "examples": ["examples/divider-demo.tsx"]
+    },
+    "pagination": {
+      "description": "Figma-matched pagination primitive with numeric, simple, and summary layouts, soft and ghost styles, exact 32px controls, caption variants, and RTL labels.",
+      "dependencies": {
+        "class-variance-authority": "^0.7.1"
+      },
+      "parts": ["Pagination"],
+      "types": ["numeric", "simple", "summary"],
+      "variants": ["soft", "ghost"],
+      "rtl": {
+        "inheritsDirection": true,
+        "labels": "Defaults to Arabic labels when dir=\"rtl\" is provided or the document direction is RTL.",
+        "directionalIconFlip": "Inline Figma arrow vectors use data-rtl-flip=\"true\" so previous and next controls mirror in RTL.",
+        "spacing": "Uses logical flex direction, gap, and text direction so English and Arabic captions align naturally."
+      },
+      "files": [
+        {
+          "source": "components/pagination.tsx",
+          "target": "{{ui}}/pagination.tsx"
+        }
+      ],
+      "examples": ["examples/pagination-demo.tsx"]
+    },
+    "social-button": {
+      "description": "Social sign-in button primitive with Figma-matched platform styles, solid and outlined variants, icon-only mode, focused state, and RTL labels.",
+      "dependencies": {
+        "@radix-ui/react-slot": "^1.2.3",
+        "class-variance-authority": "^0.7.1"
+      },
+      "parts": ["SocialButton"],
+      "platforms": [
+        "apple",
+        "facebook",
+        "google",
+        "linkedin",
+        "twitter",
+        "whatsapp"
+      ],
+      "variants": ["solid", "outline"],
+      "sizes": ["default", "icon"],
+      "rtl": {
+        "inheritsDirection": true,
+        "labels": "Defaults to the Arabic platform label when the document direction is RTL, and accepts an explicit label for nested RTL surfaces.",
+        "spacing": "Uses logical label padding and flex gap so the icon/label order follows inherited direction."
+      },
+      "files": [
+        {
+          "source": "components/social-button.tsx",
+          "target": "{{ui}}/social-button.tsx"
+        }
+      ],
+      "examples": ["examples/social-button-demo.tsx"]
+    },
+    "input": {
+      "description": "Figma-matched input field with labels, helper and error text, add-ons, shortcuts, tags, dropdown/button/quantity adornments, default and soft styles, md/lg sizes, and RTL states.",
+      "dependencies": {
+        "class-variance-authority": "^0.7.1"
+      },
+      "parts": ["Input"],
+      "kinds": [
+        "default",
+        "shortcut",
+        "add-on",
+        "inline-add-on",
+        "tags",
+        "inline-tags",
+        "trailing-dropdown",
+        "leading-dropdown",
+        "quantity",
+        "quantity-2",
+        "trailing-button",
+        "leading-button"
+      ],
+      "variants": ["default", "soft"],
+      "sizes": ["md", "lg"],
+      "states": ["default", "filled", "focused", "error", "disabled"],
+      "rtl": {
+        "inheritsDirection": true,
+        "textAlignment": "Uses text-start and dir=\"auto\" so Arabic and English labels, values, add-ons, tags, and helper text align naturally.",
+        "spacing": "Uses logical start/end borders and inherited direction so leading and trailing segments mirror in RTL."
+      },
+      "files": [
+        {
+          "source": "components/input.tsx",
+          "target": "{{ui}}/input.tsx"
+        }
+      ],
+      "examples": ["examples/input-demo.tsx"]
+    },
+    "select": {
+      "description": "Figma-matched select field and menu item primitives with default and soft trigger styles, lg/md sizes, focused/error/filled/disabled states, menu surface, checkbox and check selection, and item media for text, icons, avatars, flags, company, payment, and status dots.",
+      "dependencies": {
+        "class-variance-authority": "^0.7.1"
+      },
+      "parts": [
+        "Select",
+        "SelectRoot",
+        "SelectLabel",
+        "SelectTrigger",
+        "SelectHelperText",
+        "SelectMenu",
+        "SelectMenuItem",
+        "SelectCheckboxIndicator",
+        "SelectItemAvatar",
+        "SelectItemFlag",
+        "SelectItemCompanyLogo",
+        "SelectItemPaymentIcon",
+        "SelectItemStatusDot"
+      ],
+      "variants": ["default", "soft"],
+      "sizes": ["lg", "md"],
+      "states": ["default", "focused", "filled", "error", "disabled"],
+      "itemTypes": [
+        "default",
+        "icon",
+        "avatar",
+        "flag",
+        "company",
+        "payment",
+        "dot"
+      ],
+      "selectionTypes": ["default", "checkbox"],
+      "rtl": {
+        "inheritsDirection": true,
+        "textAlignment": "Uses text-start and dir=\"auto\" for values, labels, helper text, and menu item text.",
+        "spacing": "Uses logical padding, start/end positioning, and inherited flex direction so trigger icons and selected checks mirror in RTL."
+      },
+      "files": [
+        {
+          "source": "components/select.tsx",
+          "target": "{{ui}}/select.tsx"
+        }
+      ],
+      "examples": ["examples/select-demo.tsx"]
+    },
+    "textarea": {
+      "description": "Figma-matched textarea field with label, helper and error text, default and tags modes, placeholder, filled, focused, disabled, and RTL states.",
+      "dependencies": {
+        "class-variance-authority": "^0.7.1"
+      },
+      "parts": ["Textarea"],
+      "modes": ["default", "tags"],
+      "states": ["placeholder", "filled", "focused", "disabled"],
+      "rtl": {
+        "inheritsDirection": true,
+        "textAlignment": "Uses text-start and dir=\"auto\" so Arabic and English content align naturally.",
+        "spacing": "Uses inherited direction and flex order so labels, helper icons, and tag chips mirror without physical left/right rules."
+      },
+      "files": [
+        {
+          "source": "components/textarea.tsx",
+          "target": "{{ui}}/textarea.tsx"
+        }
+      ],
+      "examples": ["examples/textarea-demo.tsx"]
+    },
+    "spinner": {
+      "description": "Small composable loading spinner for buttons and inline feedback.",
+      "dependencies": {},
+      "files": [
+        {
+          "source": "components/spinner.tsx",
+          "target": "{{ui}}/spinner.tsx"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://banhaten.dev/schema.json",
+  "style": "default",
+  "tsx": true,
+  "tailwind": {
+    "css": "app/globals.css"
+  },
+  "aliases": {
+    "ui": "@/components/ui",
+    "utils": "@/lib/utils",
+    "hooks": "@/hooks"
+  }
+}

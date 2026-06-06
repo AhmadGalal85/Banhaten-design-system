@@ -1,0 +1,123 @@
+export type ButtonGroupSize = "md" | "sm" | "xs"
+export type ButtonGroupMode = "default" | "iconOnly"
+export type ButtonGroupDirection = "ltr" | "rtl"
+
+export type ButtonGroupSizeSpec = {
+  id: ButtonGroupSize
+  label: string
+  height: number
+  itemWidth: number
+  rtlItemWidth: number | "auto"
+  iconItemWidth: number
+  paddingX: number
+  iconPaddingX: number
+  gap: number
+}
+
+export const buttonGroupSizes: ButtonGroupSizeSpec[] = [
+  {
+    id: "md",
+    label: "MD",
+    height: 40,
+    itemWidth: 104,
+    rtlItemWidth: "auto",
+    iconItemWidth: 40,
+    paddingX: 14,
+    iconPaddingX: 10,
+    gap: 4,
+  },
+  {
+    id: "sm",
+    label: "SM",
+    height: 36,
+    itemWidth: 96,
+    rtlItemWidth: "auto",
+    iconItemWidth: 36,
+    paddingX: 10,
+    iconPaddingX: 8,
+    gap: 4,
+  },
+  {
+    id: "xs",
+    label: "XS",
+    height: 32,
+    itemWidth: 90,
+    rtlItemWidth: "auto",
+    iconItemWidth: 32,
+    paddingX: 8,
+    iconPaddingX: 6,
+    gap: 2,
+  },
+]
+
+export const buttonGroupModes: {
+  id: ButtonGroupMode
+  label: string
+}[] = [
+  { id: "default", label: "Default" },
+  { id: "iconOnly", label: "Icon only" },
+]
+
+export const buttonGroupDirections: {
+  id: ButtonGroupDirection
+  label: string
+  text: string
+}[] = [
+  { id: "ltr", label: "LTR", text: "Button" },
+  { id: "rtl", label: "RTL", text: "\u0627\u0646\u0642\u0631 \u0647\u0646\u0627" },
+]
+
+export const buttonGroupShadowSpecs = [
+  {
+    token: "--shadow-button-group",
+    layers: 3,
+    usage:
+      "Default Button Group container: inset border ring plus shared component-default shadow.",
+  },
+  {
+    token: "--shadow-button-group-focus-ring",
+    layers: 1,
+    usage: "Focused group item: 4px outside blue ring at 20% opacity.",
+  },
+  {
+    token: "--shadow-button-group-focus",
+    layers: 4,
+    usage:
+      "Focused Button Group item: surface shadow plus the 4px focus ring.",
+  },
+]
+
+export const buttonGroupTokenNames = [
+  "--bh-button-group-radius",
+  "--bh-button-group-bg",
+  "--bh-button-group-item-hover",
+  "--bh-button-group-border",
+  "--bh-button-group-divider",
+  "--bh-button-group-content",
+  "--bh-button-group-icon-size",
+  "--bh-button-group-md-height",
+  "--bh-button-group-md-item-width",
+  "--bh-button-group-md-item-rtl-width",
+  "--bh-button-group-md-gap",
+  "--bh-button-group-md-padding-x",
+  "--bh-button-group-md-icon-padding-x",
+  "--bh-button-group-sm-height",
+  "--bh-button-group-sm-item-width",
+  "--bh-button-group-sm-item-rtl-width",
+  "--bh-button-group-sm-gap",
+  "--bh-button-group-sm-padding-x",
+  "--bh-button-group-sm-icon-padding-x",
+  "--bh-button-group-xs-height",
+  "--bh-button-group-xs-item-width",
+  "--bh-button-group-xs-item-rtl-width",
+  "--bh-button-group-xs-gap",
+  "--bh-button-group-xs-padding-x",
+  "--bh-button-group-xs-icon-padding-x",
+  "--bh-text-button-font-size",
+  "--bh-text-button-line-height",
+  "--bh-text-button-letter-spacing",
+  "--bh-text-button-font-weight",
+  "--shadow-button-group",
+  "--shadow-button-group-focus-ring",
+  "--shadow-button-group-focus",
+]

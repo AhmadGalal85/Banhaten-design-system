@@ -1,0 +1,37 @@
+{
+  "name": "banhaten-design-system",
+  "version": "0.1.0",
+  "description": "Banhaten design system: an Arabic and English-first React design system with shadcn-style component installation.",
+  "type": "module",
+  "bin": {
+    "banhaten": "./src/cli/index.js"
+  },
+  "files": [
+    "src",
+    "registry",
+    "tokens",
+    "banhaten.config.example.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "check": "node --check src/cli/index.js",
+    "playground:build": "npm --prefix playground run build",
+    "playground:dev": "npm --prefix playground run dev",
+    "smoke": "node src/cli/index.js list"
+  },
+  "engines": {
+    "node": ">=18.18"
+  },
+  "keywords": [
+    "banhaten-design-system",
+    "banhaten",
+    "design-system",
+    "react",
+    "shadcn",
+    "rtl",
+    "arabic",
+    "components"
+  ],
+  "license": "MIT"
+}

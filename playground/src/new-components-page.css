@@ -1,0 +1,18 @@
+.bh-expanded-icons .icons-page {
+  min-height: 780px;
+}
+
+.bh-expanded-matrix {
+  max-height: 780px;
+  overflow: auto;
+  contain: layout paint;
+}
+
+.bh-expanded-matrix .banner-page {
+  margin-top: 0;
+}
+
+.bh-expanded-matrix .timeline-board,
+.bh-expanded-matrix .timeline-showcase {
+  margin-top: 0;
+}

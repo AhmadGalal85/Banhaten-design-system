@@ -1,0 +1,119 @@
+.ds-onboarding-step {
+  --onboarding-step-bg-raised: var(--bg-raised, #ffffff);
+  --onboarding-step-border-brand-strong: var(--border-brand-strong, #245ded);
+  --onboarding-step-border-default: var(--border-default, rgba(22, 64, 112, 0.15));
+  --onboarding-step-content-brand: var(--content-brand-default, #245ded);
+  --onboarding-step-content-default: var(--content-default, #101b2e);
+  --onboarding-step-content-subtle: var(--content-subtle, #4e596e);
+  --onboarding-step-content-success: var(--content-success-default, #039536);
+  --onboarding-step-radius: var(--control-default, var(--radius-lg-8, 8px));
+  --onboarding-step-space-lg: var(--space-lg-10, 10px);
+  --onboarding-step-space-xl: var(--space-xl-12, 12px);
+
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--onboarding-step-space-lg);
+  width: 280px;
+  height: 40px;
+  padding: 8px var(--onboarding-step-space-xl);
+  border: 1px solid transparent;
+  border-radius: var(--onboarding-step-radius);
+  color: var(--onboarding-step-content-default);
+  background: transparent;
+  font-family: var(--font-family, "Inter"), Arial, sans-serif;
+  font-size: 15px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: 0;
+}
+
+.ds-onboarding-step *,
+.ds-onboarding-step *::before,
+.ds-onboarding-step *::after {
+  box-sizing: border-box;
+}
+
+.ds-onboarding-step--active {
+  border-color: var(--onboarding-step-border-default);
+  color: var(--onboarding-step-content-brand);
+  background: var(--onboarding-step-bg-raised);
+  box-shadow:
+    0 1px 1px rgba(15, 17, 20, 0.05),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.08);
+}
+
+.ds-onboarding-step--inactive {
+  color: var(--onboarding-step-content-subtle);
+}
+
+.ds-onboarding-step--rtl {
+  font-family: var(--font-family-arabic, var(--font-family, "Inter")), Arial, sans-serif;
+}
+
+.ds-onboarding-step__line-wrap {
+  position: relative;
+  display: flex;
+  flex: 0 0 24px;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  color: var(--onboarding-step-content-success);
+}
+
+.ds-onboarding-step__label {
+  flex: 1 0 0;
+  min-width: 0;
+  color: currentColor;
+  word-break: break-word;
+}
+
+.ds-onboarding-step--rtl .ds-onboarding-step__label {
+  text-align: right;
+}
+
+.ds-onboarding-step__check {
+  position: relative;
+  z-index: 1;
+  display: block;
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  color: var(--onboarding-step-content-success);
+}
+
+.ds-onboarding-step__line {
+  position: absolute;
+  left: 50%;
+  width: 2px;
+  transform: translateX(-50%);
+  background: var(--onboarding-step-border-default);
+}
+
+.ds-onboarding-step__line--leading {
+  top: -8px;
+  height: 13px;
+}
+
+.ds-onboarding-step__line--trailing {
+  bottom: -8px;
+  height: 13px;
+}
+
+.ds-onboarding-step__line--active {
+  position: relative;
+  left: auto;
+  height: 20px;
+  transform: none;
+  background: var(--onboarding-step-border-brand-strong);
+}
+
+.ds-onboarding-step__line--inactive {
+  position: relative;
+  left: auto;
+  height: 40px;
+  transform: none;
+}

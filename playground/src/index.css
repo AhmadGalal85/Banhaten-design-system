@@ -1,0 +1,43 @@
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
+@import "tailwindcss";
+@source "./**/*.{ts,tsx}";
+@source "../../registry/**/*.{ts,tsx}";
+@import "../../registry/styles/globals.css";
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    min-width: 320px;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-width: 320px;
+    margin: 0;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@layer utilities {
+  .playground-grid {
+    grid-template-columns: minmax(0, 17.5rem) minmax(0, 1fr);
+  }
+
+  @media (max-width: 900px) {
+    .playground-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}

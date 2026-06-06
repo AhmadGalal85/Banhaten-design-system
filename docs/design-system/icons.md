@@ -1,0 +1,69 @@
+# Icons
+
+The interactive icon explorer is available in the app under the `Icons` section.
+
+## Recommendation Posture
+
+Start the decision with five serious candidates:
+
+- `Lucide`: best default for modern product UI, especially if we want light, consistent, stroke-based icons.
+- `Tabler Icons`: best coverage-first option. It has a huge set, outline/fill coverage, and a familiar 24px grid.
+- `Material Symbols`: best if we want Google-style recognizability and many built-in style axes.
+- `Radix Icons`: best for very dense component UI where 15px icons need to stay crisp.
+- `Phosphor`: best if we want expressive weight control, including thin, bold, fill, and duotone variants.
+
+Keep `Simple Icons` as a separate brand-logo source. It should not be the primary UI icon family.
+
+## Packs To Review
+
+| Pack | Prefix | License | Best for | Variants to compare |
+| --- | --- | --- | --- | --- |
+| Google Material Symbols | `material-symbols` | Apache-2.0 | Google-style UI, broad coverage | Regular, Rounded, Sharp, Outline, Outline Rounded, Outline Sharp |
+| Google Material Icons Classic | `ic` | Apache-2.0 | Existing Material Icons familiarity | Filled/Baseline, Outlined, Rounded, Sharp, Two tone |
+| Material Design Icons by Pictogrammers | `mdi` | Apache-2.0 | Maximum utility coverage | Single broad style |
+| Radix Icons | `radix-icons` | MIT | Dense controls, primitives, menus | Single 15px style |
+| Lucide | `lucide` | ISC | Clean SaaS/product UI | Single outline style |
+| Heroicons | `heroicons` | MIT | Tailwind-friendly apps | Outline 24, Solid 24, Solid 20, Solid 16 |
+| Tabler Icons | `tabler` | MIT | Broad app coverage | Outline, filled where available |
+| Phosphor | `ph` | MIT | Adjustable visual tone | Thin, Light, Regular, Bold, Fill, Duotone |
+| Remix Icon | `ri` | Apache-2.0 | Neutral line/fill system icons | Line, Fill |
+| Bootstrap Icons | `bi` | MIT | Bootstrap-adjacent apps | Mixed outline/fill names |
+| Fluent UI System Icons | `fluent` | MIT | Microsoft-like UI language | Regular, Filled |
+| Carbon Icons | `carbon` | Apache-2.0 | Enterprise/data tools | Fixed source sizes in packages |
+| Ant Design Icons | `ant-design` | MIT | Enterprise React products | Outlined, Filled, TwoTone |
+| Octicons | `octicon` | MIT | Developer tools, GitHub-like UI | 16px and 24px source sizes |
+| Feather Icons | `feather` | MIT | Minimal legacy outline style | Single outline style |
+| Iconoir | `iconoir` | MIT | Broad modern outline set | Single outline style |
+| Flowbite Icons | `flowbite` | MIT | Tailwind/Flowbite apps | Outline, Solid |
+| Ionicons | `ion` | MIT | Mobile/app UI | Outline, Filled, Sharp |
+| Simple Icons | `simple-icons` | CC0-1.0 | Brand logos only | Single-color brand marks |
+
+## Decision Criteria
+
+- Button icon clarity at 16px and 20px.
+- Menu, dropdown, and table icon legibility in dense rows.
+- Visual match with `default`, `rounded`, and `sharp` appearances.
+- Variant usefulness: filled states, two-tone states, sharp geometry, or rounded geometry.
+- Coverage for navigation, data, files, users, settings, alerts, billing, integrations, and brand logos.
+- Licensing and attribution obligations. Keep source license notices in the project when redistributing SVG/source files.
+
+## Sources
+
+- Google Material Icons repository: https://github.com/google/material-design-icons
+- Iconify collection API: https://iconify.design/docs/api/collection.html
+- Radix Icons: https://github.com/radix-ui/icons
+- Lucide: https://github.com/lucide-icons/lucide
+- Heroicons: https://heroicons.com
+- Tabler Icons: https://github.com/tabler/tabler-icons
+- Phosphor Icons: https://github.com/phosphor-icons/core
+- Remix Icon: https://www.remixicon.com
+- Bootstrap Icons: https://icons.getbootstrap.com
+- Fluent UI System Icons: https://github.com/microsoft/fluentui-system-icons
+- Carbon Icons: https://carbondesignsystem.com/elements/icons/code
+- Ant Design Icons: https://www.npmjs.com/package/@ant-design/icons
+- Octicons: https://primer.github.io/design/components/icon
+- Feather Icons: https://github.com/feathericons/feather
+- Iconoir: https://github.com/iconoir-icons/iconoir
+- Flowbite Icons: https://flowbite.com/icons
+- Ionicons: https://github.com/ionic-team/ionicons
+- Simple Icons: https://github.com/simple-icons/simple-icons

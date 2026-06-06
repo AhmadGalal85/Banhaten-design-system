@@ -1,0 +1,193 @@
+# Banhaten design system
+
+Banhaten design system is an Arabic and English-first React design system. It installs source components into a project, shadcn-style:
+
+```bash
+npx banhaten init
+npx banhaten add button
+npx banhaten add button-group
+npx banhaten add menu
+npx banhaten add checkbox
+npx banhaten add radio-card
+npx banhaten add divider
+npx banhaten add pagination
+npx banhaten add social-button
+npx banhaten add textarea
+npx banhaten add select
+npx banhaten add accordion
+npx banhaten add badge
+npx banhaten add tag
+```
+
+The current scaffold includes:
+
+- A publishable `banhaten` CLI.
+- Design-token CSS with light, dark, LTR, and RTL foundations.
+- A complete Figma-matched `button` registry item using React, Radix Slot, CVA variants, reusable shadow tokens, icon placement attributes, and RTL directional-icon flipping.
+- A Figma-matched `button-group` registry item with connected md/sm/xs rows, default and icon-only modes, dividers, reusable group shadow, and RTL widths.
+- A Figma-matched `menu` registry item with the raised menu surface, default, multiline, call-to-action, progress, button, label, caption, and divider item compositions, plus badges, switches, avatars, actions, meta text, and RTL-safe slots.
+- A Figma-matched `checkbox` registry item with Radix checkbox behavior, a 20px root, 16px visual control, selected and disabled states, checkbox cards, component shadow, and RTL layout.
+- A Figma-matched `radio-card` registry item with icon, payment, avatar, company, support-label, and label-only layouts across LTR/RTL and default, hover, active, and disabled states.
+- A Figma-matched `divider` registry item with horizontal and vertical directions, solid and dotted types, 1px stroke, 2px dash rhythm, and Color mode divider tokens.
+- A Figma-matched `pagination` registry item with numeric, simple, and summary layouts, soft and ghost styles, exact 32px controls, captions, and RTL labels.
+- A Figma-matched `social-button` registry item for Apple, Facebook, Google, LinkedIn, Twitter (new), and WhatsApp sign-in buttons with solid, outlined, icon-only, focused, and RTL states.
+- An `avatar` registry item with image, fallback, badge, group, group count, size scale, and RTL-safe overlap.
+- An `accordion` registry item with Radix disclosure behavior, variants, sizes, animation, and RTL-safe text alignment.
+- A Figma-matched `badge` registry item with light, outline, and solid styles, semantic accent colors, dot, flag, icon, numeric, and RTL-safe composition.
+- A Figma-matched `tag` registry item with simple, dot, flag, avatar, and icon types, default/hover/active/focused/disabled states, xs/md/lg sizes, optional close button, and RTL-safe composition.
+- A Figma-matched `textarea` registry item with label, helper text, error, default and tags modes, placeholder, filled, focused, disabled, and RTL states.
+- A Figma-matched `select` registry item with default and soft triggers, focused/error/filled/disabled states, menu surface, checkbox and check selection, and item media for text, users, flags, companies, payment methods, and status dots.
+- Token CSS generated only from the zipped token exports in `tokens`: color modes, theme palettes, number scale, and radius modes.
+- Inter as the single font family, loaded through `@fontsource/inter` weights 400, 500, 600, and 700.
+- Figma-sourced typography tokens for all 43 local text styles across Display, Heading, and Body.
+
+## Local Usage
+
+From this repository:
+
+```bash
+node src/cli/index.js init --cwd ./playground
+node src/cli/index.js add button --cwd ./playground
+node src/cli/index.js add button-group --cwd ./playground
+node src/cli/index.js add menu --cwd ./playground
+node src/cli/index.js add checkbox --cwd ./playground
+node src/cli/index.js add radio-card --cwd ./playground
+node src/cli/index.js add divider --cwd ./playground
+node src/cli/index.js add pagination --cwd ./playground
+node src/cli/index.js add social-button --cwd ./playground
+node src/cli/index.js add textarea --cwd ./playground
+node src/cli/index.js add select --cwd ./playground
+node src/cli/index.js add tag --cwd ./playground
+```
+
+Run the local component playground:
+
+```bash
+npm --prefix playground install
+npm run playground:dev
+```
+
+In a published package:
+
+```bash
+npx banhaten init
+npx banhaten add button
+npx banhaten add button-group
+npx banhaten add menu
+npx banhaten add checkbox
+npx banhaten add radio-card
+npx banhaten add divider
+npx banhaten add pagination
+npx banhaten add social-button
+npx banhaten add textarea
+npx banhaten add select
+npx banhaten add accordion
+npx banhaten add badge
+npx banhaten add tag
+```
+
+## Component Phases
+
+Phase 1 focuses on the foundation and Button:
+
+- Button variants: `default`, `secondary`, `soft`, `outline`, `ghost`, `ghost-primary`, `danger`, `soft-danger`, `white`.
+- Backward-compatible aliases: `destructive`, `soft-destructive`, and `link`.
+- Button sizes: `xs` 32px, `sm` 36px, `default` 40px, `lg` 48px, plus icon-only equivalents.
+- Button typography: Figma text style `Body/body-md (base)/medium` using Inter Medium, 15px font size, 24px line height, and 0px letter spacing.
+- Base typography: Figma text style `Body/body-md (base)/regular` using Inter Regular, 15px font size, 24px line height, and 0px letter spacing.
+- Button shadows: `--shadow-button-raised`, `--shadow-button-surface`, `--shadow-button-soft`, `--shadow-button-focus`, and `--shadow-button-danger-focus`.
+- Icon placement: add `data-icon="inline-start"` or `data-icon="inline-end"` to icons.
+- RTL directional icons: add `data-rtl-flip="true"` to arrows and chevrons that should mirror.
+- Loading composition: use the generated `Spinner` inside `Button` instead of an `isLoading` prop.
+
+Current social primitives:
+
+- Button Group modes: `default` and `iconOnly`.
+- Button Group sizes: `md` 40px, `sm` 36px, and `xs` 32px.
+- Button Group default item widths: `md` 104px, `sm` 96px, and `xs` 90px in LTR; Arabic RTL rows size to content with the same logical padding.
+- Button Group typography: Figma text style `Body/body-md (base)/medium` using Inter Medium, 15px font size, 24px line height, and 0px letter spacing.
+- Button Group shadows: `--shadow-button-group`, `--shadow-button-group-focus-ring`, and `--shadow-button-group-focus`.
+- Button Group dividers: 1px logical separators using `--bh-button-group-divider`, with the outer 1px border using `--bh-button-group-border`.
+
+- Menu width: 228px for the raised surface, with 355px default-item, 402px multiline-item, and 240px call-to-action item variants matching the Figma component set.
+- Menu item types: `default`, `multiline`, `action`, `progress`, `button`, plus `MenuLabel`, `MenuCaption`, and `MenuSeparator` for non-interactive rows.
+- Menu slots: leading and trailing icons, avatar, text, description, meta text, badge, switch, outline action, progress bar, and RTL-flipping directional icons.
+- Menu tokens: all colors, typography, radius, spacing, border, and elevation resolve through the Banhaten CSS variables, including `--shadow-menu`.
+
+- Social Button platforms: `apple`, `facebook`, `google`, `linkedin`, `twitter`, `whatsapp`.
+- Social Button variants: `solid` and `outline`.
+- Social Button sizes: `default` 36px height and `icon` 36px square.
+- Social Button typography: Figma text style `Body/body-md (base)/medium` using Inter Medium, 15px font size, 24px line height, and 0px letter spacing.
+- Social Button shadows: `--shadow-social-button`, `--shadow-social-button-focus-ring`, and `--shadow-social-button-focus`.
+- Social Button focus: Figma 4px outside blue ring at 30% opacity, combined with the social button surface shadow.
+- Social Button RTL: Arabic platform labels are included and can be passed through the `label` prop for nested RTL surfaces.
+
+- Pagination types: `numeric`, `simple`, and `summary`.
+- Pagination styles: `soft` and `ghost`.
+- Pagination dimensions: numeric rows use 560px, simple and summary rows use 458px, controls are 32px, and icons are 20px.
+- Pagination typography: Figma text style `Body/body-md (base)` using Inter 15px, 24px line height, and 0px letter spacing.
+- Pagination shadows: `--shadow-pagination-control`, `--shadow-pagination-active`, and `--shadow-pagination-focus`.
+- Pagination RTL: pass `dir="rtl"` or set the document direction to render Arabic labels and mirrored directional arrows.
+
+Phase 2 expands the registry into the rest of the system: form controls, overlays, navigation, feedback, data display, layout primitives, and typography.
+
+Current layout primitives:
+
+- Accordion variants: `default`, `bordered`, `cards`, `soft`.
+- Accordion sizes: `sm`, `default`, `lg`.
+- Accordion modes: Radix `type="single"` and `type="multiple"` are supported.
+- Divider directions: `horizontal` and `vertical`.
+- Divider types: `solid` and `dotted`.
+- Divider color: `--bh-border-subtle`, resolving from the Figma `Color mode / border/subtle` variable.
+- Divider geometry: 1px stroke via `--bh-space-xxxs-1`, 2px dash/gap via `--bh-space-xxs-2`, and 224px Figma component length via `--bh-space-15xl-224`.
+
+Current data-display primitives:
+
+- Badge styles: `light`, `outline`, `solid`.
+- Badge colors: `neutral`, `blue`, `green`, `amber`, `danger`, `purple`, `fuchsia`, `rose`, `sky`, `golden`.
+- Badge types: `default`, `leading-icon`, `trailing-icon`, `dot`, `flag`, plus `showNumber` for numeric badges.
+- Badge sizes: `sm` 24px and `lg` 28px. `xs` and `default` remain accepted as compatibility aliases.
+- Badge icons: set `type="leading-icon"` or `type="trailing-icon"` and add `data-icon="inline-start"` or `data-icon="inline-end"` to icons and spinners.
+- Badge compatibility: the previous `variant` values are still accepted and mapped onto the new Figma axes.
+- Tag types: `simple`, `dot`, `flag`, `avatar`, and `icon`, with optional `showCloseButton`.
+- Tag states: `default`, `hover`, `active`, `focused`, and `disabled`, all resolving through Banhaten color, border, opacity, and focus tokens.
+- Tag sizes: `xs` 24px, `md` 28px, and `lg` 36px using `Body/body-xs`, `Body/body-sm`, and `Body/body-md (base)` medium text styles.
+- Tag RTL: pass `dir="rtl"` or inherit document direction; logical padding mirrors leading media, label, and close-button placement.
+
+Current form primitives:
+
+- Checkbox primitive: 20px interactive root, 16px centered control, 12px `check-fill` icon, 4px radius, `Shadow/component/default`, and Color mode checkbox tokens.
+- Checkbox Card: 338px Figma width, 16px padding, 16px card gap, 12px content gap, selected 2px brand border, hover raised background, disabled background/border/content tokens, and RTL-safe start/end control placement.
+- Radio Card: 338px Figma width, 16px padding, 10px card gap, 10px radius, 20px radio wrapper, 16px radio control, selected 6px dot, raised/card and control shadows, and design-system color and typography tokens.
+- Textarea modes: `default` and `tags`.
+- Textarea states: `placeholder`, `filled`, `focused`, and `disabled`; `hasError` switches the border and helper text to the danger tokens.
+- Textarea typography: labels use `Body/body-sm/medium`, body text uses `Body/body-md (base)/regular`, and helper/tag text uses `Body/body-xs`.
+- Textarea dimensions: 320px default width, 80px minimum input surface, 10px surface padding, 8px field gap, and 8px radius from the Figma component set.
+- Textarea RTL: pass `rtl` or inherit `dir="rtl"` so label, helper, and tag-chip ordering mirrors without physical left/right styling.
+
+## Token Source
+
+The current source of truth is the local token exports:
+
+- `tokens/Color mode.zip`
+- `tokens/Theme.zip`
+- `tokens/Numbers.zip`
+- `tokens/Radius.zip`
+
+`registry/styles/globals.css` maps those exports into Banhaten semantic CSS variables, including light/dark color mode, the Blue brand theme, and Default/Rounded/Sharp radius modes. Additional brand themes can be added later from `Theme.zip`.
+
+## Direction
+
+Banhaten assumes UI can run in either direction:
+
+```tsx
+<html lang="ar" dir="rtl">
+```
+
+or:
+
+```tsx
+<html lang="en" dir="ltr">
+```
+
+Components should avoid physical left/right styling unless there is a deliberate visual reason.
