@@ -3,6 +3,7 @@ import { MinusIcon, PlusIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { Select, SelectMenuItem } from "@/components/ui/select"
+import { cn } from "@/lib/utils"
 import { shadowSpecs } from "../button-spec"
 
 export type Direction = "ltr" | "rtl"
@@ -154,7 +155,7 @@ export function ComponentInspector({
             </div>
 
             {controls && (
-              <div className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3 [&>div]:mt-0 [&_label]:mt-0">
+              <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-3 [&>div]:mt-0 [&_label]:mt-0 [&_[data-slot=button]]:h-7 [&_[data-slot=button]]:px-1.5 [&_[data-slot=button]]:py-1 [&_[data-slot=button]]:text-xs [&_[data-slot=button]_[data-slot=button-label]]:px-0.5">
                 {controls}
               </div>
             )}
@@ -312,9 +313,9 @@ export function ControlGroup({
   children: React.ReactNode
 }) {
   return (
-    <div className="mt-4">
-      <p className="text-xs font-medium text-muted-foreground">{label}</p>
-      <div className="mt-2 flex flex-wrap gap-2">{children}</div>
+    <div className="mt-3">
+      <p className="text-[11px] font-medium text-muted-foreground">{label}</p>
+      <div className="mt-1.5 flex flex-wrap gap-1.5">{children}</div>
     </div>
   )
 }
@@ -335,14 +336,14 @@ export function ZoomControl({
   }
 
   return (
-    <label className="grid gap-2 text-xs font-medium text-muted-foreground">
+    <label className="grid gap-1.5 text-[11px] font-medium text-muted-foreground">
       <span>Zoom {value.toFixed(2)}x</span>
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-1.5">
         <Button
           aria-label="Decrease zoom"
           disabled={value <= min}
           onClick={() => updateZoom(value - 0.25)}
-          size="icon-sm"
+          size="icon-xs"
           type="button"
           variant="outline"
         >
@@ -363,7 +364,7 @@ export function ZoomControl({
           aria-label="Increase zoom"
           disabled={value >= max}
           onClick={() => updateZoom(value + 0.25)}
-          size="icon-sm"
+          size="icon-xs"
           type="button"
           variant="outline"
         >
@@ -372,6 +373,790 @@ export function ZoomControl({
       </div>
     </label>
   )
+}
+
+type InspectionRect = {
+  bottom: number
+  height: number
+  left: number
+  right: number
+  top: number
+  width: number
+}
+
+type InspectionLine = {
+  id: string
+  label: string
+  orientation: "horizontal" | "vertical"
+  x1: number
+  x2: number
+  y1: number
+  y2: number
+}
+
+type InspectionDetails = {
+  cursor: { x: number; y: number }
+  icon: [string, string][]
+  lines: InspectionLine[]
+  rect: InspectionRect
+  spacing: [string, string][]
+  subtitle: string
+  surface: [string, string][]
+  title: string
+  typography: [string, string][]
+}
+
+export function InspectableSurface({
+  children,
+  className,
+  scale = 1,
+}: {
+  children: React.ReactNode
+  className?: string
+  scale?: number
+}) {
+  const stageRef = React.useRef<HTMLDivElement>(null)
+  const frameRef = React.useRef<number | null>(null)
+  const pointerRef = React.useRef<{ x: number; y: number } | null>(null)
+  const [inspection, setInspection] = React.useState<InspectionDetails | null>(
+    null
+  )
+
+  const inspectPointer = React.useCallback(() => {
+    frameRef.current = null
+
+    const pointer = pointerRef.current
+    const stage = stageRef.current
+
+    if (!pointer || !stage) {
+      return
+    }
+
+    setInspection(readInspectionDetails(stage, pointer, scale))
+  }, [scale])
+
+  const handlePointerMove = React.useCallback(
+    (event: React.PointerEvent<HTMLDivElement>) => {
+      pointerRef.current = { x: event.clientX, y: event.clientY }
+
+      if (frameRef.current === null) {
+        frameRef.current = window.requestAnimationFrame(inspectPointer)
+      }
+    },
+    [inspectPointer]
+  )
+
+  const clearInspection = React.useCallback(() => {
+    pointerRef.current = null
+
+    if (frameRef.current !== null) {
+      window.cancelAnimationFrame(frameRef.current)
+      frameRef.current = null
+    }
+
+    setInspection(null)
+  }, [])
+
+  React.useEffect(() => clearInspection, [clearInspection])
+
+  return (
+    <div
+      ref={stageRef}
+      className={cn("relative", className)}
+      data-inspection-stage="true"
+    >
+      {children}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 z-20 cursor-crosshair"
+        data-inspection-overlay="true"
+        onPointerCancel={clearInspection}
+        onPointerLeave={clearInspection}
+        onPointerMove={handlePointerMove}
+      />
+      {inspection && <InspectionOverlay inspection={inspection} />}
+    </div>
+  )
+}
+
+function InspectionOverlay({ inspection }: { inspection: InspectionDetails }) {
+  const tooltipPosition = getTooltipPosition(inspection.cursor)
+
+  return (
+    <>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed z-[120] rounded-sm border border-primary bg-primary/10 shadow-[0_0_0_1px_hsl(var(--primary)/0.35)]"
+        data-inspection-ruler="true"
+        style={{
+          height: `${inspection.rect.height}px`,
+          left: `${inspection.rect.left}px`,
+          top: `${inspection.rect.top}px`,
+          width: `${inspection.rect.width}px`,
+        }}
+      />
+
+      {inspection.lines.map((line) => (
+        <React.Fragment key={line.id}>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none fixed z-[121] bg-primary"
+            data-inspection-ruler="true"
+            style={getLineStyle(line)}
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none fixed z-[122] rounded-sm bg-primary px-1.5 py-0.5 text-[10px] font-medium leading-none text-primary-foreground shadow-sm"
+            data-inspection-ruler="true"
+            style={getLineLabelStyle(line)}
+          >
+            {line.label}
+          </div>
+        </React.Fragment>
+      ))}
+
+      <div
+        className="pointer-events-none fixed z-[130] max-h-[calc(100vh-1rem)] w-[18rem] overflow-hidden rounded-md border border-border bg-popover p-3 text-xs text-popover-foreground shadow-lg"
+        data-inspection-ruler="true"
+        style={tooltipPosition}
+      >
+        <div>
+          <p className="font-semibold text-foreground">{inspection.title}</p>
+          <p className="mt-0.5 text-[11px] text-muted-foreground">
+            {inspection.subtitle}
+          </p>
+        </div>
+
+        <InspectionRows title="Spacing" rows={inspection.spacing} />
+        <InspectionRows title="Typography" rows={inspection.typography} />
+        <InspectionRows title="Icon" rows={inspection.icon} />
+        <InspectionRows title="Surface" rows={inspection.surface} />
+      </div>
+    </>
+  )
+}
+
+function InspectionRows({
+  rows,
+  title,
+}: {
+  rows: [string, string][]
+  title: string
+}) {
+  if (rows.length === 0) {
+    return null
+  }
+
+  return (
+    <div className="mt-2 border-t border-border pt-2">
+      <p className="text-[10px] font-semibold uppercase tracking-normal text-muted-foreground">
+        {title}
+      </p>
+      <div className="mt-1 grid gap-1">
+        {rows.map(([label, value]) => (
+          <div
+            key={`${title}-${label}`}
+            className="grid grid-cols-[5.75rem_minmax(0,1fr)] gap-2"
+          >
+            <span className="text-muted-foreground">{label}</span>
+            <span className="min-w-0 truncate font-medium" title={value}>
+              {value}
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+function readInspectionDetails(
+  stage: HTMLElement,
+  pointer: { x: number; y: number },
+  scale: number
+): InspectionDetails | null {
+  const element = getInspectableElement(stage, pointer)
+
+  if (!element) {
+    return null
+  }
+
+  const rect = toInspectionRect(element.getBoundingClientRect())
+  const styles = window.getComputedStyle(element)
+  const safeScale = Math.max(0.01, scale)
+  const parent = getInspectableParent(element, stage)
+  const parentStyles = parent ? window.getComputedStyle(parent) : null
+  const siblingGaps = getSiblingGaps(element, rect, safeScale)
+  const parentGaps = getParentGaps(rect, parent, parentStyles, safeScale)
+  const lines = getInspectionLines(siblingGaps, parentGaps)
+
+  return {
+    cursor: pointer,
+    icon: getIconRows(element, styles, rect, safeScale),
+    lines,
+    rect,
+    spacing: getSpacingRows(styles, rect, safeScale, siblingGaps, parentGaps),
+    subtitle: getElementSubtitle(element),
+    surface: getSurfaceRows(styles),
+    title: getElementTitle(element),
+    typography: getTypographyRows(element, styles),
+  }
+}
+
+function getInspectableElement(
+  stage: HTMLElement,
+  pointer: { x: number; y: number }
+): Element | null {
+  const elements = document.elementsFromPoint(pointer.x, pointer.y)
+
+  for (const element of elements) {
+    if (!stage.contains(element)) {
+      continue
+    }
+
+    if (
+      element.closest("[data-inspection-overlay], [data-inspection-ruler]")
+    ) {
+      continue
+    }
+
+    if (
+      element instanceof HTMLElement &&
+      (element.dataset.inspectionStage || element.dataset.inspectionContent)
+    ) {
+      continue
+    }
+
+    const candidate = normalizeInspectableElement(element, stage)
+
+    if (!candidate || !stage.contains(candidate)) {
+      continue
+    }
+
+    if (
+      candidate.closest("[data-inspection-overlay], [data-inspection-ruler]")
+    ) {
+      continue
+    }
+
+    const rect = candidate.getBoundingClientRect()
+
+    if (rect.width >= 2 && rect.height >= 2) {
+      return candidate
+    }
+  }
+
+  return null
+}
+
+function normalizeInspectableElement(element: Element, stage: HTMLElement) {
+  const svg = element.closest("svg")
+
+  if (svg && stage.contains(svg)) {
+    return svg
+  }
+
+  return element
+}
+
+function getInspectableParent(element: Element, stage: HTMLElement) {
+  const parent = element.parentElement
+
+  if (!parent || parent === stage || !stage.contains(parent)) {
+    return null
+  }
+
+  return parent
+}
+
+function getElementTitle(element: Element) {
+  const slot = element.getAttribute("data-slot")
+  const tagName = element.tagName.toLowerCase()
+
+  if (slot) {
+    return slot
+      .split("-")
+      .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+      .join(" ")
+  }
+
+  if (tagName === "svg") {
+    return "Icon"
+  }
+
+  const text = element.textContent?.trim().replace(/\s+/g, " ")
+
+  if (text) {
+    return text.length > 28 ? `${text.slice(0, 28)}...` : text
+  }
+
+  return tagName
+}
+
+function getElementSubtitle(element: Element) {
+  const tagName = element.tagName.toLowerCase()
+  const slot = element.getAttribute("data-slot")
+  const state = element.getAttribute("data-state")
+  const type = element.getAttribute("data-type")
+  const size = element.getAttribute("data-size")
+  const parts = [`<${tagName}>`]
+
+  if (slot) {
+    parts.push(`slot ${slot}`)
+  }
+
+  if (type) {
+    parts.push(`type ${type}`)
+  }
+
+  if (size) {
+    parts.push(`size ${size}`)
+  }
+
+  if (state) {
+    parts.push(`state ${state}`)
+  }
+
+  return parts.join(" / ")
+}
+
+function getSpacingRows(
+  styles: CSSStyleDeclaration,
+  rect: InspectionRect,
+  scale: number,
+  siblingGaps: Record<string, InspectionGap | null>,
+  parentGaps: Record<string, InspectionGap | null>
+): [string, string][] {
+  const adjacent = formatGapSummary(siblingGaps)
+  const parentInset = formatGapSummary(parentGaps)
+
+  return [
+    ["Size", `${formatDistance(rect.width, scale)} x ${formatDistance(rect.height, scale)}`],
+    ["Padding", formatBoxValues(styles, "padding")],
+    ["Margin", formatBoxValues(styles, "margin")],
+    ["Adjacent", adjacent || "-"],
+    ["Parent inset", parentInset || "-"],
+  ]
+}
+
+function getTypographyRows(
+  element: Element,
+  styles: CSSStyleDeclaration
+): [string, string][] {
+  const text = element.textContent?.trim()
+
+  if (!text || element.tagName.toLowerCase() === "svg") {
+    return []
+  }
+
+  return [
+    ["Font", getPrimaryFont(styles.fontFamily)],
+    ["Size", styles.fontSize],
+    ["Weight", styles.fontWeight],
+    ["Line height", styles.lineHeight],
+    ["Letter space", styles.letterSpacing],
+    ["Color", styles.color],
+  ]
+}
+
+function getIconRows(
+  element: Element,
+  styles: CSSStyleDeclaration,
+  rect: InspectionRect,
+  scale: number
+): [string, string][] {
+  if (element.tagName.toLowerCase() !== "svg") {
+    return []
+  }
+
+  return [
+    ["Size", `${formatDistance(rect.width, scale)} x ${formatDistance(rect.height, scale)}`],
+    ["Stroke", styles.stroke || "-"],
+    ["Fill", styles.fill || "-"],
+    ["Color", styles.color || "-"],
+  ]
+}
+
+function getSurfaceRows(styles: CSSStyleDeclaration): [string, string][] {
+  const borderWidth = formatBoxValues(styles, "border-width")
+  const borderColor = styles.borderColor || "-"
+  const background = styles.backgroundColor || "-"
+  const radius = formatBoxValues(styles, "border-radius")
+  const shadow = styles.boxShadow === "none" ? "-" : styles.boxShadow
+
+  return [
+    ["Background", background],
+    ["Border", `${borderWidth} / ${borderColor}`],
+    ["Radius", radius],
+    ["Shadow", shadow],
+  ]
+}
+
+type InspectionGap = {
+  label: string
+  line: InspectionLine
+  value: number
+}
+
+function getSiblingGaps(
+  element: Element,
+  rect: InspectionRect,
+  scale: number
+): Record<string, InspectionGap | null> {
+  const parent = element.parentElement
+  const gaps: Record<string, InspectionGap | null> = {
+    bottom: null,
+    left: null,
+    right: null,
+    top: null,
+  }
+
+  if (!parent) {
+    return gaps
+  }
+
+  Array.from(parent.children).forEach((child) => {
+    if (child === element || child.hasAttribute("data-inspection-overlay")) {
+      return
+    }
+
+    const childRect = toInspectionRect(child.getBoundingClientRect())
+
+    if (childRect.width < 1 || childRect.height < 1) {
+      return
+    }
+
+    if (hasRangeOverlap(rect.top, rect.bottom, childRect.top, childRect.bottom)) {
+      if (childRect.right <= rect.left) {
+        setNearestGap(gaps, "left", {
+          label: formatDistance(rect.left - childRect.right, scale),
+          line: makeHorizontalLine(
+            "adjacent-left",
+            childRect.right,
+            rect.left,
+            rect.top + rect.height / 2,
+            formatDistance(rect.left - childRect.right, scale)
+          ),
+          value: rect.left - childRect.right,
+        })
+      }
+
+      if (childRect.left >= rect.right) {
+        setNearestGap(gaps, "right", {
+          label: formatDistance(childRect.left - rect.right, scale),
+          line: makeHorizontalLine(
+            "adjacent-right",
+            rect.right,
+            childRect.left,
+            rect.top + rect.height / 2,
+            formatDistance(childRect.left - rect.right, scale)
+          ),
+          value: childRect.left - rect.right,
+        })
+      }
+    }
+
+    if (hasRangeOverlap(rect.left, rect.right, childRect.left, childRect.right)) {
+      if (childRect.bottom <= rect.top) {
+        setNearestGap(gaps, "top", {
+          label: formatDistance(rect.top - childRect.bottom, scale),
+          line: makeVerticalLine(
+            "adjacent-top",
+            rect.left + rect.width / 2,
+            childRect.bottom,
+            rect.top,
+            formatDistance(rect.top - childRect.bottom, scale)
+          ),
+          value: rect.top - childRect.bottom,
+        })
+      }
+
+      if (childRect.top >= rect.bottom) {
+        setNearestGap(gaps, "bottom", {
+          label: formatDistance(childRect.top - rect.bottom, scale),
+          line: makeVerticalLine(
+            "adjacent-bottom",
+            rect.left + rect.width / 2,
+            rect.bottom,
+            childRect.top,
+            formatDistance(childRect.top - rect.bottom, scale)
+          ),
+          value: childRect.top - rect.bottom,
+        })
+      }
+    }
+  })
+
+  return gaps
+}
+
+function getParentGaps(
+  rect: InspectionRect,
+  parent: HTMLElement | null,
+  parentStyles: CSSStyleDeclaration | null,
+  scale: number
+): Record<string, InspectionGap | null> {
+  const gaps: Record<string, InspectionGap | null> = {
+    bottom: null,
+    left: null,
+    right: null,
+    top: null,
+  }
+
+  if (!parent || !parentStyles) {
+    return gaps
+  }
+
+  const parentRect = toInspectionRect(parent.getBoundingClientRect())
+  const contentRect = {
+    bottom: parentRect.bottom - pxValue(parentStyles.paddingBottom),
+    left: parentRect.left + pxValue(parentStyles.paddingLeft),
+    right: parentRect.right - pxValue(parentStyles.paddingRight),
+    top: parentRect.top + pxValue(parentStyles.paddingTop),
+  }
+
+  const parentGapValues = {
+    bottom: contentRect.bottom - rect.bottom,
+    left: rect.left - contentRect.left,
+    right: contentRect.right - rect.right,
+    top: rect.top - contentRect.top,
+  }
+
+  if (parentGapValues.left > 0.5) {
+    gaps.left = {
+      label: formatDistance(parentGapValues.left, scale),
+      line: makeHorizontalLine(
+        "parent-left",
+        contentRect.left,
+        rect.left,
+        rect.top + rect.height / 2,
+        formatDistance(parentGapValues.left, scale)
+      ),
+      value: parentGapValues.left,
+    }
+  }
+
+  if (parentGapValues.right > 0.5) {
+    gaps.right = {
+      label: formatDistance(parentGapValues.right, scale),
+      line: makeHorizontalLine(
+        "parent-right",
+        rect.right,
+        contentRect.right,
+        rect.top + rect.height / 2,
+        formatDistance(parentGapValues.right, scale)
+      ),
+      value: parentGapValues.right,
+    }
+  }
+
+  if (parentGapValues.top > 0.5) {
+    gaps.top = {
+      label: formatDistance(parentGapValues.top, scale),
+      line: makeVerticalLine(
+        "parent-top",
+        rect.left + rect.width / 2,
+        contentRect.top,
+        rect.top,
+        formatDistance(parentGapValues.top, scale)
+      ),
+      value: parentGapValues.top,
+    }
+  }
+
+  if (parentGapValues.bottom > 0.5) {
+    gaps.bottom = {
+      label: formatDistance(parentGapValues.bottom, scale),
+      line: makeVerticalLine(
+        "parent-bottom",
+        rect.left + rect.width / 2,
+        rect.bottom,
+        contentRect.bottom,
+        formatDistance(parentGapValues.bottom, scale)
+      ),
+      value: parentGapValues.bottom,
+    }
+  }
+
+  return gaps
+}
+
+function getInspectionLines(
+  siblingGaps: Record<string, InspectionGap | null>,
+  parentGaps: Record<string, InspectionGap | null>
+) {
+  const lines: InspectionLine[] = []
+
+  Object.values(siblingGaps).forEach((gap) => {
+    if (gap && gap.value > 0.5) {
+      lines.push(gap.line)
+    }
+  })
+
+  Object.values(parentGaps).forEach((gap) => {
+    if (gap && gap.value > 0.5 && lines.length < 4) {
+      lines.push(gap.line)
+    }
+  })
+
+  return lines.slice(0, 4)
+}
+
+function setNearestGap(
+  gaps: Record<string, InspectionGap | null>,
+  side: string,
+  gap: InspectionGap
+) {
+  const current = gaps[side]
+
+  if (!current || gap.value < current.value) {
+    gaps[side] = gap
+  }
+}
+
+function makeHorizontalLine(
+  id: string,
+  x1: number,
+  x2: number,
+  y: number,
+  label: string
+): InspectionLine {
+  return { id, label, orientation: "horizontal", x1, x2, y1: y, y2: y }
+}
+
+function makeVerticalLine(
+  id: string,
+  x: number,
+  y1: number,
+  y2: number,
+  label: string
+): InspectionLine {
+  return { id, label, orientation: "vertical", x1: x, x2: x, y1, y2 }
+}
+
+function getLineStyle(line: InspectionLine): React.CSSProperties {
+  if (line.orientation === "horizontal") {
+    return {
+      height: "1px",
+      left: `${Math.min(line.x1, line.x2)}px`,
+      top: `${line.y1}px`,
+      width: `${Math.abs(line.x2 - line.x1)}px`,
+    }
+  }
+
+  return {
+    height: `${Math.abs(line.y2 - line.y1)}px`,
+    left: `${line.x1}px`,
+    top: `${Math.min(line.y1, line.y2)}px`,
+    width: "1px",
+  }
+}
+
+function getLineLabelStyle(line: InspectionLine): React.CSSProperties {
+  if (line.orientation === "horizontal") {
+    return {
+      left: `${Math.min(line.x1, line.x2) + Math.abs(line.x2 - line.x1) / 2}px`,
+      top: `${line.y1 - 17}px`,
+      transform: "translateX(-50%)",
+    }
+  }
+
+  return {
+    left: `${line.x1 + 6}px`,
+    top: `${Math.min(line.y1, line.y2) + Math.abs(line.y2 - line.y1) / 2}px`,
+    transform: "translateY(-50%)",
+  }
+}
+
+function getTooltipPosition(cursor: { x: number; y: number }) {
+  if (typeof window === "undefined") {
+    return { left: cursor.x + 14, top: cursor.y + 14 }
+  }
+
+  return {
+    left: Math.max(8, Math.min(cursor.x + 14, window.innerWidth - 304)),
+    top: Math.max(8, Math.min(cursor.y + 14, window.innerHeight - 560)),
+  }
+}
+
+function toInspectionRect(rect: DOMRect): InspectionRect {
+  return {
+    bottom: rect.bottom,
+    height: rect.height,
+    left: rect.left,
+    right: rect.right,
+    top: rect.top,
+    width: rect.width,
+  }
+}
+
+function formatBoxValues(styles: CSSStyleDeclaration, prefix: string) {
+  if (prefix === "border-width") {
+    return [
+      styles.borderTopWidth,
+      styles.borderRightWidth,
+      styles.borderBottomWidth,
+      styles.borderLeftWidth,
+    ].join(" / ")
+  }
+
+  if (prefix === "border-radius") {
+    return [
+      styles.borderTopLeftRadius,
+      styles.borderTopRightRadius,
+      styles.borderBottomRightRadius,
+      styles.borderBottomLeftRadius,
+    ].join(" / ")
+  }
+
+  return [
+    styles.getPropertyValue(`${prefix}-top`),
+    styles.getPropertyValue(`${prefix}-right`),
+    styles.getPropertyValue(`${prefix}-bottom`),
+    styles.getPropertyValue(`${prefix}-left`),
+  ]
+    .map((value) => value.trim() || "0px")
+    .join(" / ")
+}
+
+function formatGapSummary(gaps: Record<string, InspectionGap | null>) {
+  const left = gaps.left?.label || "-"
+  const right = gaps.right?.label || "-"
+  const top = gaps.top?.label || "-"
+  const bottom = gaps.bottom?.label || "-"
+
+  if ([left, right, top, bottom].every((value) => value === "-")) {
+    return ""
+  }
+
+  return `L ${left} / R ${right} / T ${top} / B ${bottom}`
+}
+
+function formatDistance(value: number, scale: number) {
+  const normalized = value / Math.max(0.01, scale)
+  const rounded = Math.abs(normalized) < 10
+    ? Number(normalized.toFixed(1))
+    : Math.round(normalized)
+
+  return `${rounded}px`
+}
+
+function hasRangeOverlap(
+  startA: number,
+  endA: number,
+  startB: number,
+  endB: number
+) {
+  return Math.max(startA, startB) < Math.min(endA, endB)
+}
+
+function pxValue(value: string) {
+  const parsed = Number.parseFloat(value)
+
+  return Number.isFinite(parsed) ? parsed : 0
+}
+
+function getPrimaryFont(fontFamily: string) {
+  return fontFamily.split(",")[0]?.replace(/['"]/g, "").trim() || "-"
 }
 
 export function ZoomStage({
@@ -396,16 +1181,19 @@ export function ZoomStage({
           width: `${baseWidth * zoom}px`,
         }}
       >
-        <div
-          className="inline-flex"
-          dir={direction}
-          style={{
-            transform: `scale(${zoom})`,
-            transformOrigin: "top left",
-          }}
-        >
-          {children}
-        </div>
+        <InspectableSurface className="absolute inset-0" scale={zoom}>
+          <div
+            className="inline-flex"
+            data-inspection-content="true"
+            dir={direction}
+            style={{
+              transform: `scale(${zoom})`,
+              transformOrigin: "top left",
+            }}
+          >
+            {children}
+          </div>
+        </InspectableSurface>
       </div>
     </div>
   )

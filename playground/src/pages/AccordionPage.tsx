@@ -1,10 +1,5 @@
 import * as React from "react"
 import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-  Button,
   ComponentInspector,
   ComponentPageHeader,
   ControlGroup,
@@ -13,11 +8,20 @@ import {
   SectionHeader,
   ZoomControl,
   ZoomStage,
+} from "./shared/inspector"
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion"
+import { Button } from "@/components/ui/button"
+import {
   accordionSizes,
   accordionVariants,
   type AccordionSize,
   type AccordionVariant,
-} from "./_component-page-deps"
+} from "./shared/specs"
 
 export function AccordionPage({ tokens }: { tokens: Record<string, string> }) {
   return (

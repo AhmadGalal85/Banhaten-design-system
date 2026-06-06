@@ -3,37 +3,42 @@ import {
   ActivityIcon,
   ArrowRightIcon,
   BlocksIcon,
-  Button,
-  ColorPropertyRow,
-  ComponentPageHeader,
   Code2Icon,
   EyeIcon,
   Grid2X2Icon,
-  InspectorSelect,
   MinusIcon,
   PlusIcon,
   RotateCcwIcon,
-  SectionHeader,
-  ShadowAudit,
-  ShadowLayerList,
-  ShadowRawDetails,
   ShieldCheckIcon,
-  Spinner,
-  SummaryChip,
   Trash2Icon,
-  buttonSizes,
-  buttonStates,
-  buttonVariants,
+} from "lucide-react"
+import {
+  ColorPropertyRow,
+  ComponentPageHeader,
   getTokenAlias,
+  InspectableSurface,
+  InspectorSelect,
   parseShadowLayers,
   PropertyRow,
   PropertySection,
   resolveTokenValue,
+  SectionHeader,
+  ShadowAudit,
+  ShadowLayerList,
+  ShadowRawDetails,
+  SummaryChip,
+  type Direction,
+} from "./shared/inspector"
+import { Button } from "@/components/ui/button"
+import { Spinner } from "@/components/ui/spinner"
+import {
+  buttonSizes,
+  buttonStates,
+  buttonVariants,
   type ButtonSize,
   type ButtonState,
   type ButtonVariant,
-  type Direction,
-} from "./_component-page-deps"
+} from "./shared/specs"
 
 export function ButtonPage({
   direction,
@@ -376,32 +381,35 @@ function ButtonZoomInspector({
                     width: `${280 * zoom}px`,
                   }}
                 >
-                  <div
-                    className="inline-flex"
-                    dir={previewDirection}
-                    style={{
-                      transform: `scale(${zoom})`,
-                      transformOrigin: "center",
-                    }}
-                  >
-                    <Button
-                      data-audit-button
-                      data-state={stateAttr}
-                      data-variant={variant}
-                      data-size={size}
-                      disabled={isDisabled}
-                      variant={variant}
-                      size={size}
+                  <InspectableSurface className="grid size-full place-items-center" scale={zoom}>
+                    <div
+                      className="inline-flex"
+                      data-inspection-content="true"
+                      dir={previewDirection}
+                      style={{
+                        transform: `scale(${zoom})`,
+                        transformOrigin: "center",
+                      }}
                     >
-                      {variant === "danger" || variant === "soft-danger" ? (
-                        <Trash2Icon data-icon="inline-start" />
-                      ) : (
-                        <PlusIcon data-icon="inline-start" />
-                      )}
-                      {previewLabel}
-                      <ArrowRightIcon data-icon="inline-end" data-rtl-flip="true" />
-                    </Button>
-                  </div>
+                      <Button
+                        data-audit-button
+                        data-state={stateAttr}
+                        data-variant={variant}
+                        data-size={size}
+                        disabled={isDisabled}
+                        variant={variant}
+                        size={size}
+                      >
+                        {variant === "danger" || variant === "soft-danger" ? (
+                          <Trash2Icon data-icon="inline-start" />
+                        ) : (
+                          <PlusIcon data-icon="inline-start" />
+                        )}
+                        {previewLabel}
+                        <ArrowRightIcon data-icon="inline-end" data-rtl-flip="true" />
+                      </Button>
+                    </div>
+                  </InspectableSurface>
                 </div>
               </div>
             </div>

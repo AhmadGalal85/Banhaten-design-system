@@ -1,19 +1,23 @@
 import * as React from "react"
 import {
   ArrowUpRightIcon,
-  Badge,
   BadgeCheckIcon,
   BookmarkIcon,
-  Button,
+} from "lucide-react"
+import {
   ComponentInspector,
   ComponentPageHeader,
   ControlGroup,
   InspectorPropertyRows,
   PropertySection,
   SectionHeader,
-  Spinner,
   ZoomControl,
   ZoomStage,
+} from "./shared/inspector"
+import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
+import { Spinner } from "@/components/ui/spinner"
+import {
   badgeColors,
   badgeSizes,
   badgeStyles,
@@ -22,7 +26,7 @@ import {
   type BadgeSize,
   type BadgeStyle,
   type BadgeType,
-} from "./_component-page-deps"
+} from "./shared/specs"
 
 export function BadgePage({ tokens }: { tokens: Record<string, string> }) {
   return (

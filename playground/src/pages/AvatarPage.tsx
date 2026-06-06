@@ -1,24 +1,28 @@
 import * as React from "react"
 import {
+  MailIcon,
+  PlusIcon,
+} from "lucide-react"
+import {
+  ComponentInspector,
+  ComponentPageHeader,
+  ControlGroup,
+  InspectorPropertyRows,
+  PropertySection,
+  SectionHeader,
+  ZoomControl,
+  ZoomStage,
+} from "./shared/inspector"
+import {
   Avatar,
   AvatarBadge,
   AvatarFallback,
   AvatarGroup,
   AvatarGroupCount,
   AvatarImage,
-  Button,
-  ComponentInspector,
-  ComponentPageHeader,
-  ControlGroup,
-  InspectorPropertyRows,
-  MailIcon,
-  PlusIcon,
-  PropertySection,
-  SectionHeader,
-  ZoomControl,
-  ZoomStage,
-  avatarSizes,
-} from "./_component-page-deps"
+} from "@/components/ui/avatar"
+import { Button } from "@/components/ui/button"
+import { avatarSizes } from "./shared/specs"
 
 export function AvatarPage({ tokens }: { tokens: Record<string, string> }) {
   return (
