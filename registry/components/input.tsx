@@ -89,10 +89,10 @@ const inputRoot = cva("grid w-[var(--bh-input-width)] max-w-full")
 
 const inputSurface = cva(
   [
-    "group/input-surface relative flex w-full overflow-hidden rounded-[var(--bh-input-radius)] border border-solid border-transparent",
-    "transition-[background-color,border-color,box-shadow]",
+    "group/input-surface relative flex w-full overflow-hidden rounded-[var(--bh-input-radius)]",
+    "transition-[background-color,box-shadow]",
     "[--bh-input-border:var(--bh-border-input)] [--shadow-input:inset_0px_0px_0px_1px_var(--bh-input-border,var(--bh-border-input)),var(--shadow-component-default)]",
-    "focus-within:border-[var(--bh-border-focus)] focus-within:shadow-[var(--shadow-input-focus-ring)]",
+    "focus-within:shadow-[var(--shadow-input-focus-ring)]",
   ],
   {
     variants: {
@@ -110,11 +110,11 @@ const inputSurface = cva(
         filled:
           "shadow-[var(--shadow-input)]",
         focused:
-          "border-[var(--bh-border-focus)] shadow-[var(--shadow-input-focus-ring)]",
+          "shadow-[var(--shadow-input-focus-ring)]",
         error:
-          "[--bh-input-border:var(--bh-border-danger-strong)] shadow-[var(--shadow-input)] focus-within:border-transparent focus-within:shadow-[var(--shadow-input)]",
+          "[--bh-input-border:var(--bh-border-danger-strong)] shadow-[var(--shadow-input)] focus-within:shadow-[var(--shadow-input)]",
         disabled:
-          "border-[var(--bh-border-disabled)] bg-[var(--bh-interactive-input-disabled)] shadow-none",
+          "bg-[var(--bh-interactive-input-disabled)] shadow-[inset_0px_0px_0px_1px_var(--bh-border-disabled)]",
       },
     },
     compoundVariants: [

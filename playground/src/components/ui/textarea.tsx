@@ -58,9 +58,9 @@ const textareaRoot = cva(
 
 const textareaSurface = cva(
   [
-    "relative flex w-full rounded-[var(--bh-textarea-radius)] border border-solid border-transparent",
+    "relative flex w-full rounded-[var(--bh-textarea-radius)]",
     "min-h-[var(--bh-textarea-min-height)] p-[var(--bh-textarea-padding)]",
-    "transition-[background-color,border-color,box-shadow]",
+    "transition-[background-color,box-shadow]",
     "[--bh-textarea-border:var(--bh-border-input)] [--shadow-textarea:inset_0px_0px_0px_1px_var(--bh-textarea-border,var(--bh-border-input)),var(--shadow-component-default)]",
     "after:pointer-events-none after:absolute after:inset-[-1px] after:rounded-[var(--bh-textarea-radius)] after:border-4 after:border-[var(--bh-border-focus)] after:opacity-0 after:content-['']",
     "focus-within:after:opacity-[var(--bh-opacity-30)]",
@@ -77,9 +77,9 @@ const textareaSurface = cva(
         filled:
           "bg-[var(--bh-interactive-input-default)] [box-shadow:var(--shadow-textarea)]",
         focused:
-          "border-[var(--bh-border-focus)] bg-[var(--bh-interactive-input-default)] [box-shadow:none] after:opacity-[var(--bh-opacity-30)]",
+          "[--bh-textarea-border:var(--bh-border-focus)] bg-[var(--bh-interactive-input-default)] [box-shadow:var(--shadow-textarea)] after:opacity-[var(--bh-opacity-30)]",
         disabled:
-          "border-[var(--bh-border-disabled)] bg-[var(--bh-interactive-input-disabled)] [box-shadow:none] after:hidden",
+          "bg-[var(--bh-interactive-input-disabled)] [box-shadow:inset_0px_0px_0px_1px_var(--bh-border-disabled)] after:hidden",
       },
       invalid: {
         true:

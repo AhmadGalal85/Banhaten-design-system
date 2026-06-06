@@ -29,13 +29,13 @@ const selectRoot = cva(
 
 const selectTrigger = cva(
   [
-    "group/select-trigger relative flex w-full items-center gap-[var(--bh-select-trigger-gap)] rounded-[var(--bh-select-trigger-radius)] border border-solid border-transparent",
+    "group/select-trigger relative flex w-full items-center gap-[var(--bh-select-trigger-gap)] rounded-[var(--bh-select-trigger-radius)]",
     "px-[var(--bh-select-trigger-padding-x)] text-start outline-none",
-    "transition-[background-color,border-color,box-shadow]",
+    "transition-[background-color,box-shadow]",
     "[--bh-select-trigger-border-current:var(--bh-select-trigger-border)] [--shadow-select-trigger:inset_0px_0px_0px_1px_var(--bh-select-trigger-border-current,var(--bh-select-trigger-border)),var(--shadow-component-default)]",
-    "focus-visible:border-[var(--bh-select-trigger-border-focus)] focus-visible:shadow-[var(--shadow-select-focus-ring)]",
-    "aria-invalid:border-transparent aria-invalid:[--bh-select-trigger-border-current:var(--bh-select-trigger-border-error)]",
-    "disabled:pointer-events-none disabled:border-[var(--bh-select-trigger-border-disabled)] disabled:bg-[var(--bh-select-trigger-bg-disabled)] disabled:shadow-none",
+    "focus-visible:shadow-[var(--shadow-select-focus-ring)]",
+    "aria-invalid:[--bh-select-trigger-border-current:var(--bh-select-trigger-border-error)]",
+    "disabled:pointer-events-none disabled:bg-[var(--bh-select-trigger-bg-disabled)] disabled:shadow-[inset_0px_0px_0px_1px_var(--bh-select-trigger-border-disabled)]",
     "[&_svg]:pointer-events-none [&_svg]:shrink-0",
   ],
   {
@@ -48,17 +48,17 @@ const selectTrigger = cva(
         default:
           "bg-[var(--bh-select-trigger-bg)] shadow-[var(--shadow-select-trigger)]",
         soft:
-          "border-transparent bg-[var(--bh-select-trigger-bg-soft)] shadow-none",
+          "bg-[var(--bh-select-trigger-bg-soft)] shadow-none",
       },
       state: {
         default: "",
         filled: "",
         focused:
-          "border-[var(--bh-select-trigger-border-focus)] shadow-[var(--shadow-select-focus-ring)]",
+          "shadow-[var(--shadow-select-focus-ring)]",
         error:
-          "[--bh-select-trigger-border-current:var(--bh-select-trigger-border-error)] shadow-[var(--shadow-select-trigger)] focus-visible:border-[var(--bh-select-trigger-border-error)] focus-visible:shadow-[var(--shadow-select-danger-focus-ring)]",
+          "[--bh-select-trigger-border-current:var(--bh-select-trigger-border-error)] shadow-[var(--shadow-select-trigger)] focus-visible:shadow-[var(--shadow-select-danger-focus-ring)]",
         disabled:
-          "pointer-events-none border-[var(--bh-select-trigger-border-disabled)] bg-[var(--bh-select-trigger-bg-disabled)] shadow-none",
+          "pointer-events-none bg-[var(--bh-select-trigger-bg-disabled)] shadow-[inset_0px_0px_0px_1px_var(--bh-select-trigger-border-disabled)]",
       },
     },
     defaultVariants: {
@@ -72,7 +72,7 @@ const selectTrigger = cva(
 const selectMenu = cva(
   [
     "w-[var(--bh-select-menu-width)] max-w-full overflow-hidden rounded-[var(--bh-select-menu-radius)]",
-    "border border-transparent bg-[var(--bh-select-menu-bg)] py-[var(--bh-select-menu-padding-y)]",
+    "bg-[var(--bh-select-menu-bg)] py-[var(--bh-select-menu-padding-y)]",
     "shadow-[var(--shadow-select-menu)]",
   ].join(" ")
 )
@@ -698,12 +698,12 @@ function SelectCheckboxIndicator({
       <span
         data-slot="select-checkbox-control"
         className={cn(
-          "pointer-events-none absolute start-1/2 top-1/2 size-[var(--bh-select-checkbox-size)] -translate-x-1/2 -translate-y-1/2 rounded-[var(--bh-select-checkbox-radius)] border border-transparent shadow-[var(--shadow-select-checkbox)] [--bh-select-checkbox-border:var(--bh-border-input)] [--shadow-select-checkbox:inset_0px_0px_0px_1px_var(--bh-select-checkbox-border,var(--bh-border-input)),var(--shadow-component-default)]",
+          "pointer-events-none absolute start-1/2 top-1/2 size-[var(--bh-select-checkbox-size)] -translate-x-1/2 -translate-y-1/2 rounded-[var(--bh-select-checkbox-radius)] shadow-[var(--shadow-select-checkbox)] [--bh-select-checkbox-border:var(--bh-border-input)] [--shadow-select-checkbox:inset_0px_0px_0px_1px_var(--bh-select-checkbox-border,var(--bh-border-input)),var(--shadow-component-default)]",
           checked
             ? "bg-[var(--bh-interactive-checkbox-default)] [--bh-select-checkbox-border:transparent]"
             : "bg-[var(--bh-bg-default)]",
           disabled &&
-            "border-[var(--bh-border-disabled)] bg-[var(--bh-bg-disabled)] shadow-none"
+            "bg-[var(--bh-bg-disabled)] shadow-[inset_0px_0px_0px_1px_var(--bh-border-disabled)]"
         )}
       />
       {checked ? (

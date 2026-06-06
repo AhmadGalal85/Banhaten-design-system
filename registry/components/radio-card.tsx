@@ -482,8 +482,8 @@ function RadioCardIndicator({
           checked
             ? "bg-[var(--bh-interactive-radiobutton-default)] shadow-[var(--shadow-radio-control)] [--bh-radio-control-border:transparent]"
             : disabled
-              ? "border border-[var(--bh-border-disabled)] bg-[var(--bh-bg-raised)]"
-              : "border border-transparent bg-[var(--bh-bg-raised)] shadow-[var(--shadow-radio-control)] [--bh-radio-control-border:var(--bh-border-input)]"
+              ? "bg-[var(--bh-bg-raised)] shadow-[inset_0px_0px_0px_1px_var(--bh-border-disabled)]"
+              : "bg-[var(--bh-bg-raised)] shadow-[var(--shadow-radio-control)] [--bh-radio-control-border:var(--bh-border-input)]"
         )}
       >
         {checked ? (

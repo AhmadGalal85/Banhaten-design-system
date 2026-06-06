@@ -495,11 +495,11 @@
   --shadow-checkbox-card: inset 0px 0px 0px var(--bh-checkbox-card-border-width, 1px) var(--bh-checkbox-card-border, var(--bh-border-subtle)), var(--shadow-component-default);
   --shadow-checkbox-card-focus: var(--shadow-checkbox-card), var(--shadow-button-focus);
   --shadow-input: inset 0px 0px 0px 1px var(--bh-input-border, var(--bh-border-input)), var(--shadow-component-default);
-  --shadow-input-focus-ring: 0px 0px 0px 4px rgb(50 118 255 / 0.3);
+  --shadow-input-focus-ring: inset 0px 0px 0px 1px var(--bh-border-focus), 0px 0px 0px 4px rgb(50 118 255 / 0.3);
   --shadow-menu: inset 0px 0px 0px 1px var(--bh-menu-border), var(--shadow-component-default);
   --shadow-select-trigger: inset 0px 0px 0px 1px var(--bh-select-trigger-border-current, var(--bh-select-trigger-border)), var(--shadow-component-default);
-  --shadow-select-focus-ring: 0px 0px 0px 4px rgb(50 118 255 / 0.3);
-  --shadow-select-danger-focus-ring: 0px 0px 0px 4px rgb(252 86 102 / 0.3);
+  --shadow-select-focus-ring: inset 0px 0px 0px 1px var(--bh-select-trigger-border-focus, var(--bh-border-focus)), 0px 0px 0px 4px rgb(50 118 255 / 0.3);
+  --shadow-select-danger-focus-ring: inset 0px 0px 0px 1px var(--bh-select-trigger-border-error, var(--bh-border-danger-strong)), 0px 0px 0px 4px rgb(252 86 102 / 0.3);
   --shadow-select-menu: inset 0px 0px 0px 1px var(--bh-select-menu-border), var(--shadow-component-default);
   --shadow-select-checkbox: inset 0px 0px 0px 1px var(--bh-select-checkbox-border, var(--bh-border-input)), var(--shadow-component-default);
   --shadow-textarea: inset 0px 0px 0px 1px var(--bh-textarea-border, var(--bh-border-input)), var(--shadow-component-default);
@@ -1078,7 +1078,7 @@
   --shadow-checkbox-card: inset 0px 0px 0px var(--bh-checkbox-card-border-width, 1px) var(--bh-checkbox-card-border, var(--bh-border-subtle)), var(--shadow-component-default);
   --shadow-checkbox-card-focus: var(--shadow-checkbox-card), var(--shadow-button-focus);
   --shadow-input: inset 0px 0px 0px 1px var(--bh-input-border, var(--bh-border-input)), var(--shadow-component-default);
-  --shadow-input-focus-ring: 0px 0px 0px 4px rgb(50 118 255 / 0.3);
+  --shadow-input-focus-ring: inset 0px 0px 0px 1px var(--bh-border-focus), 0px 0px 0px 4px rgb(50 118 255 / 0.3);
   --shadow-menu: inset 0px 0px 0px 1px var(--bh-menu-border), var(--shadow-component-default);
   --shadow-textarea: inset 0px 0px 0px 1px var(--bh-textarea-border, var(--bh-border-input)), var(--shadow-component-default);
 }
