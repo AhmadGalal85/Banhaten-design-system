@@ -184,33 +184,6 @@ export function App() {
               />
             ))}
           </nav>
-
-          <div className="mt-6 hidden rounded-md border border-border bg-card p-4 text-xs lg:block">
-            <div className="flex items-center justify-between gap-3">
-              <p className="font-medium">Token source</p>
-              <span className="inline-flex items-center gap-1 rounded-sm bg-success/10 px-2 py-0.5 font-medium text-success">
-                Healthy
-              </span>
-            </div>
-            <dl className="mt-3 grid gap-2 text-muted-foreground">
-              <div className="flex items-center justify-between gap-3">
-                <dt>Sources</dt>
-                <dd className="font-medium text-foreground">4 / 4</dd>
-              </div>
-              <div className="flex items-center justify-between gap-3">
-                <dt>Brand</dt>
-                <dd className="font-medium text-foreground">
-                  {brandThemes.find((item) => item.id === brandTheme)?.label}
-                </dd>
-              </div>
-              <div className="flex items-center justify-between gap-3">
-                <dt>Radius</dt>
-                <dd className="font-medium text-foreground">
-                  {radiusModes.find((item) => item.id === radiusMode)?.label}
-                </dd>
-              </div>
-            </dl>
-          </div>
         </aside>
 
         <main className="min-w-0 px-5 py-6 lg:px-8 lg:py-8">

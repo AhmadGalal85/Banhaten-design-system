@@ -1,4 +1,5 @@
 import { NewComponentsPage, type NewComponentPageId } from "../new-components-page"
+import { BackgroundsPage } from "./backgrounds"
 import { AccordionPage as AccordionComponentPage } from "../pages/AccordionPage"
 import { AvatarPage as AvatarComponentPage } from "../pages/AvatarPage"
 import { BadgePage as BadgeComponentPage } from "../pages/BadgePage"
@@ -89,6 +90,10 @@ export function PlaygroundRoute({
         tokens={tokens}
       />
     )
+  }
+  if (page === "backgrounds") return <BackgroundsPage />
+  if (page === "background-crm-intelligence") {
+    return <BackgroundsPage activeBackgroundId="crm-intelligence" />
   }
 
   return <OverviewPage />

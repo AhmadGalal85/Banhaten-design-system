@@ -12,6 +12,8 @@ import {
   FileCheckIcon,
   GaugeIcon,
   Grid2X2Icon,
+  FlaskConicalIcon,
+  ImageIcon,
   LayersIcon,
   MinusIcon,
   PlusIcon,
@@ -57,6 +59,8 @@ export type PlaygroundPage =
   | "banner"
   | "command-bar"
   | "audit"
+  | "backgrounds"
+  | "background-crm-intelligence"
 
 export const brandThemes: { id: BrandTheme; label: string }[] = [
   { id: "blue", label: "Blue" },
@@ -153,6 +157,13 @@ export const pageAliases: Record<string, PlaygroundPage> = {
   "command-bar": "command-bar",
   commandbar: "command-bar",
   audit: "audit",
+  background: "backgrounds",
+  backgrounds: "backgrounds",
+  "background-tests": "backgrounds",
+  backgroundtests: "backgrounds",
+  "crm-background": "background-crm-intelligence",
+  "background-crm-intelligence": "background-crm-intelligence",
+  crmintelligencebackground: "background-crm-intelligence",
 }
 
 export const navItems: { id: PlaygroundPage; label: string; href: string }[] = [
@@ -190,6 +201,12 @@ export const navItems: { id: PlaygroundPage; label: string; href: string }[] = [
   { id: "banner", label: "Banner", href: "#banner" },
   { id: "command-bar", label: "Command Bar", href: "#command-bar" },
   { id: "audit", label: "Audit", href: "#audit" },
+  { id: "backgrounds", label: "Background Tests", href: "#backgrounds" },
+  {
+    id: "background-crm-intelligence",
+    label: "CRM Intelligence Background",
+    href: "#background-crm-intelligence",
+  },
 ]
 
 export const newComponentPageIds = new Set<PlaygroundPage>([
@@ -275,6 +292,11 @@ export const navGroups: PlaygroundNavGroup[] = [
     icon: ShieldCheckIcon,
     pages: ["audit"],
   },
+  {
+    title: "Testing the design system",
+    icon: FlaskConicalIcon,
+    pages: ["background-crm-intelligence"],
+  },
 ]
 
 export const pageIcons: Record<PlaygroundPage, React.ElementType> = {
@@ -312,6 +334,8 @@ export const pageIcons: Record<PlaygroundPage, React.ElementType> = {
   banner: BadgeCheckIcon,
   "command-bar": CommandIcon,
   audit: ShieldCheckIcon,
+  backgrounds: ImageIcon,
+  "background-crm-intelligence": ImageIcon,
 }
 
 export function getPageFromHash(hash: string): PlaygroundPage {
