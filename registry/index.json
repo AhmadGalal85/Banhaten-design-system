@@ -405,6 +405,10 @@
       },
       "files": [
         {
+          "source": "components/input-content.ts",
+          "target": "{{ui}}/input-content.ts"
+        },
+        {
           "source": "components/input.tsx",
           "target": "{{ui}}/input.tsx"
         }
@@ -450,6 +454,10 @@
         "spacing": "Uses logical padding, start/end positioning, and inherited flex direction so trigger icons and selected checks mirror in RTL."
       },
       "files": [
+        {
+          "source": "components/select-content.tsx",
+          "target": "{{ui}}/select-content.tsx"
+        },
         {
           "source": "components/select.tsx",
           "target": "{{ui}}/select.tsx"

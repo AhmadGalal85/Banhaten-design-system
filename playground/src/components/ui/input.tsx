@@ -2,55 +2,72 @@ import * as React from "react"
 import { cva } from "class-variance-authority"
 
 import { cn } from "@/lib/utils"
+import {
+  getInputDefaultValue,
+  getInputHelperText,
+  getInputPlaceholder,
+  getInputTags,
+  inputCopy,
+  type InputKind,
+  type InputTag,
+  type InputVisualState,
+} from "./input-content"
 
 type InputSize = "md" | "lg"
 type InputVariant = "default" | "soft"
-type InputVisualState = "default" | "filled" | "focused" | "error" | "disabled"
-type InputKind =
-  | "default"
-  | "shortcut"
-  | "add-on"
-  | "inline-add-on"
-  | "tags"
-  | "inline-tags"
-  | "trailing-dropdown"
-  | "leading-dropdown"
-  | "quantity"
-  | "quantity-2"
-  | "trailing-button"
-  | "leading-button"
 
-type InputTag = {
-  id?: string
-  label: React.ReactNode
-}
-
-type InputProps = Omit<
+type InputNativeProps = Omit<
   React.ComponentProps<"input">,
   "className" | "dir" | "size"
-> & {
+>
+
+type InputModeRenderProps = {
+  buttonLabel?: React.ReactNode
+  inlineLeadingAddon?: React.ReactNode
+  inlineTagsClassName?: string
+  inlineTrailingAddon?: React.ReactNode
+  leadingAddon?: React.ReactNode
+  quantityLabel?: React.ReactNode
+  shortcut?: React.ReactNode
+  tags?: InputTag[]
+  trailingAddon?: React.ReactNode
+}
+
+type InputKindSpecificProps = InputModeRenderProps &
+  (
+    | { kind?: "default" }
+    | { kind: "shortcut" }
+    | { kind: "add-on" }
+    | { kind: "inline-add-on" }
+    | { kind: "tags" | "inline-tags" }
+    | {
+        kind:
+          | "leading-dropdown"
+          | "trailing-dropdown"
+          | "leading-button"
+          | "trailing-button"
+      }
+    | { kind: "quantity" | "quantity-2" }
+  )
+
+type InputDynamicKindProps = { kind?: InputKind } & InputModeRenderProps
+
+type InputCommonProps = InputNativeProps & {
   className?: string
   controlClassName?: string
   helperClassName?: string
-  inlineTagsClassName?: string
   labelClassName?: string
   surfaceClassName?: string
-  buttonLabel?: React.ReactNode
   errorMessage?: React.ReactNode
   hasHelperText?: boolean
   hasInformationIcon?: boolean
   hasLabel?: boolean
-  inlineLeadingAddon?: React.ReactNode
-  inlineTrailingAddon?: React.ReactNode
   isOptional?: boolean
   isRequired?: boolean
-  kind?: InputKind
   label?: React.ReactNode
-  leadingAddon?: React.ReactNode
   leadingIcon?: React.ReactNode
   message?: React.ReactNode
   optionalText?: React.ReactNode
-  quantityLabel?: React.ReactNode
   rtl?: boolean
   rtlErrorMessage?: React.ReactNode
   rtlLabel?: React.ReactNode
@@ -58,65 +75,15 @@ type InputProps = Omit<
   rtlOptionalText?: React.ReactNode
   rtlPlaceholder?: string
   rtlValueText?: string
-  shortcut?: React.ReactNode
   size?: InputSize
   state?: InputVisualState
-  tags?: InputTag[]
-  trailingAddon?: React.ReactNode
   trailingIcon?: React.ReactNode
   valueText?: string
   variant?: InputVariant
   dir?: "ltr" | "rtl" | "auto"
 }
 
-const defaultTags: InputTag[] = [{ label: "Label" }]
-const defaultInlineTags: InputTag[] = [
-  { label: "Label" },
-  { label: "Label" },
-  { label: "Label" },
-]
-const defaultRtlTags: InputTag[] = [{ label: "\u0645\u0644\u0635\u0642" }]
-const defaultRtlInlineTags: InputTag[] = [
-  { label: "\u0645\u0644\u0635\u0642" },
-  { label: "\u0645\u0644\u0635\u0642" },
-  { label: "\u0645\u0644\u0635\u0642" },
-]
-
-const labelByDirection = {
-  ltr: "Label",
-  rtl: "\u0645\u0644\u0635\u0642",
-}
-
-const optionalByDirection = {
-  ltr: "(Optional)",
-  rtl: "(\u062e\u064a\u0627\u0631\u064a)",
-}
-
-const placeholderByDirection = {
-  default: {
-    ltr: "Placeholder",
-    rtl: "\u0627\u0644\u0646\u0635",
-  },
-  tags: {
-    ltr: "Add tag",
-    rtl: "\u0623\u0636\u0641 \u0648\u0633\u0645",
-  },
-}
-
-const messageByDirection = {
-  ltr: "This is a hint text",
-  rtl: "\u0647\u0630\u0627 \u0646\u0635 \u062a\u0644\u0645\u064a\u062d.",
-}
-
-const errorByDirection = {
-  ltr: "Error message",
-  rtl: "\u0631\u0633\u0627\u0644\u0629 \u062e\u0637\u0623",
-}
-
-const valueByDirection = {
-  ltr: "Text here",
-  rtl: "\u0646\u0635 \u0647\u0646\u0627",
-}
+type InputProps = InputCommonProps & (InputKindSpecificProps | InputDynamicKindProps)
 
 const inputRoot = cva("grid w-[var(--bh-input-width)] max-w-full")
 
@@ -262,44 +229,44 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
       inlineTagsClassName,
       labelClassName,
       surfaceClassName,
-      buttonLabel = "Button",
+      buttonLabel = inputCopy.button,
       defaultValue,
       dir,
       disabled,
-      errorMessage = errorByDirection.ltr,
+      errorMessage = inputCopy.errorMessage.ltr,
       hasHelperText = true,
       hasInformationIcon = true,
       hasLabel = true,
       id,
-      inlineLeadingAddon = "https://",
-      inlineTrailingAddon = ".com",
+      inlineLeadingAddon = inputCopy.addOn.leading,
+      inlineTrailingAddon = inputCopy.addOn.trailing,
       isOptional = false,
       isRequired = false,
       kind = "default",
-      label = labelByDirection.ltr,
-      leadingAddon = "https://",
+      label = inputCopy.label.ltr,
+      leadingAddon = inputCopy.addOn.leading,
       leadingIcon,
-      message = messageByDirection.ltr,
-      optionalText = optionalByDirection.ltr,
+      message = inputCopy.message.ltr,
+      optionalText = inputCopy.optionalText.ltr,
       placeholder,
-      quantityLabel = "1",
+      quantityLabel = inputCopy.quantityLabel,
       readOnly,
       required,
       rtl = false,
-      rtlErrorMessage = errorByDirection.rtl,
-      rtlLabel = labelByDirection.rtl,
-      rtlMessage = messageByDirection.rtl,
-      rtlOptionalText = optionalByDirection.rtl,
+      rtlErrorMessage = inputCopy.errorMessage.rtl,
+      rtlLabel = inputCopy.label.rtl,
+      rtlMessage = inputCopy.message.rtl,
+      rtlOptionalText = inputCopy.optionalText.rtl,
       rtlPlaceholder,
-      rtlValueText = valueByDirection.rtl,
-      shortcut = "\u2318K",
+      rtlValueText = inputCopy.value.rtl,
+      shortcut = inputCopy.shortcut,
       size = "lg",
       state = "default",
       tags,
-      trailingAddon = ".com",
+      trailingAddon = inputCopy.addOn.trailing,
       trailingIcon,
       value,
-      valueText = valueByDirection.ltr,
+      valueText = inputCopy.value.ltr,
       variant = "default",
       ...props
     },
@@ -316,13 +283,13 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
     const isInvalid = visualState === "error" && !isDisabled
     const isFocused = visualState === "focused"
     const isTagInput = kind === "tags" || kind === "inline-tags"
-    const inferredPlaceholder =
-      placeholder ||
-      (isRtl && rtlPlaceholder) ||
-      placeholderByDirection[isTagInput ? "tags" : "default"][
-        isRtl ? "rtl" : "ltr"
-      ]
-    const inferredDefaultValue = getInferredDefaultValue({
+    const inferredPlaceholder = getInputPlaceholder({
+      isRtl,
+      isTagInput,
+      placeholder,
+      rtlPlaceholder,
+    })
+    const inferredDefaultValue = getInputDefaultValue({
       defaultValue,
       isRtl,
       isTagInput,
@@ -331,14 +298,15 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
       value,
       valueText,
     })
-    const helperText = isInvalid
-      ? isRtl
-        ? rtlErrorMessage
-        : errorMessage
-      : isRtl
-        ? rtlMessage
-        : message
-    const selectedTags = getTags({ isRtl, kind, state: visualState, tags })
+    const helperText = getInputHelperText({
+      errorMessage,
+      isInvalid,
+      isRtl,
+      message,
+      rtlErrorMessage,
+      rtlMessage,
+    })
+    const selectedTags = getInputTags({ isRtl, kind, state: visualState, tags })
 
     function focusInput() {
       if (!isDisabled) inputRef.current?.focus()
@@ -405,6 +373,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
               kind,
               leadingAddon,
               quantityLabel,
+              trailingAddon,
             })}
 
             <span data-slot="input-content" className={cn(inputContent({ size }))}>
@@ -462,6 +431,8 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
               buttonLabel,
               disabled: isDisabled,
               kind,
+              leadingAddon,
+              quantityLabel,
               trailingAddon,
             })}
           </div>
@@ -738,102 +709,81 @@ function InputSegment({
   )
 }
 
-function renderLeadingSegment({
-  buttonLabel,
-  disabled,
-  kind,
-  leadingAddon,
-  quantityLabel,
-}: {
+type InputSegmentRenderContext = {
   buttonLabel: React.ReactNode
   disabled: boolean
   kind: InputKind
   leadingAddon: React.ReactNode
   quantityLabel: React.ReactNode
-}) {
-  if (kind === "add-on") {
-    return (
-      <InputSegment disabled={disabled} side="leading">
-        {leadingAddon}
-      </InputSegment>
-    )
-  }
-
-  if (kind === "leading-button") {
-    return (
-      <InputSegment disabled={disabled} interactive side="leading">
-        {buttonLabel}
-      </InputSegment>
-    )
-  }
-
-  if (kind === "leading-dropdown") {
-    return (
-      <InputSegment disabled={disabled} interactive side="leading">
-        {buttonLabel}
-        <ChevronIcon />
-      </InputSegment>
-    )
-  }
-
-  if (kind === "quantity-2") {
-    return (
-      <InputSegment disabled={disabled} interactive side="leading">
-        <MinusIcon />
-        <span className="sr-only">{quantityLabel}</span>
-      </InputSegment>
-    )
-  }
-
-  return null
+  trailingAddon: React.ReactNode
 }
 
-function renderTrailingSegment({
-  buttonLabel,
-  disabled,
-  kind,
-  trailingAddon,
-}: {
-  buttonLabel: React.ReactNode
-  disabled: boolean
-  kind: InputKind
-  trailingAddon: React.ReactNode
-}) {
-  if (kind === "add-on") {
-    return (
-      <InputSegment disabled={disabled} side="trailing">
-        {trailingAddon}
-      </InputSegment>
-    )
-  }
+type InputSegmentRenderer = (
+  context: InputSegmentRenderContext
+) => React.ReactNode
 
-  if (kind === "trailing-button") {
-    return (
-      <InputSegment disabled={disabled} interactive side="trailing">
-        {buttonLabel}
-      </InputSegment>
-    )
-  }
+const leadingSegmentRenderers: Partial<Record<InputKind, InputSegmentRenderer>> = {
+  "add-on": ({ disabled, leadingAddon }) => (
+    <InputSegment disabled={disabled} side="leading">
+      {leadingAddon}
+    </InputSegment>
+  ),
+  "leading-button": ({ buttonLabel, disabled }) => (
+    <InputSegment disabled={disabled} interactive side="leading">
+      {buttonLabel}
+    </InputSegment>
+  ),
+  "leading-dropdown": ({ buttonLabel, disabled }) => (
+    <InputSegment disabled={disabled} interactive side="leading">
+      {buttonLabel}
+      <ChevronIcon />
+    </InputSegment>
+  ),
+  "quantity-2": ({ disabled, quantityLabel }) => (
+    <InputSegment disabled={disabled} interactive side="leading">
+      <MinusIcon />
+      <span className="sr-only">{quantityLabel}</span>
+    </InputSegment>
+  ),
+}
 
-  if (kind === "trailing-dropdown") {
-    return (
-      <InputSegment disabled={disabled} interactive side="trailing">
-        {buttonLabel}
-        <ChevronIcon />
-      </InputSegment>
-    )
-  }
+const trailingSegmentRenderers: Partial<Record<InputKind, InputSegmentRenderer>> = {
+  "add-on": ({ disabled, trailingAddon }) => (
+    <InputSegment disabled={disabled} side="trailing">
+      {trailingAddon}
+    </InputSegment>
+  ),
+  "trailing-button": ({ buttonLabel, disabled }) => (
+    <InputSegment disabled={disabled} interactive side="trailing">
+      {buttonLabel}
+    </InputSegment>
+  ),
+  "trailing-dropdown": ({ buttonLabel, disabled }) => (
+    <InputSegment disabled={disabled} interactive side="trailing">
+      {buttonLabel}
+      <ChevronIcon />
+    </InputSegment>
+  ),
+  quantity: ({ disabled }) => (
+    <InputSegment disabled={disabled} interactive side="trailing">
+      <MinusIcon />
+      <PlusIcon />
+    </InputSegment>
+  ),
+  "quantity-2": ({ disabled }) => (
+    <InputSegment disabled={disabled} interactive side="trailing">
+      <MinusIcon />
+      <PlusIcon />
+    </InputSegment>
+  ),
+}
 
-  if (kind === "quantity" || kind === "quantity-2") {
-    return (
-      <InputSegment disabled={disabled} interactive side="trailing">
-        <MinusIcon />
-        <PlusIcon />
-      </InputSegment>
-    )
-  }
+function renderLeadingSegment(context: InputSegmentRenderContext) {
+  return leadingSegmentRenderers[context.kind]?.(context) ?? null
+}
 
-  return null
+function renderTrailingSegment(context: InputSegmentRenderContext) {
+  return trailingSegmentRenderers[context.kind]?.(context) ?? null
 }
 
 function ChevronIcon() {
@@ -907,64 +857,6 @@ function shouldRenderInfoIcon(kind: InputKind, hasInformationIcon: boolean) {
     "quantity",
     "quantity-2",
   ].includes(kind)
-}
-
-function getTags({
-  isRtl,
-  kind,
-  state,
-  tags,
-}: {
-  isRtl: boolean
-  kind: InputKind
-  state: InputVisualState
-  tags?: InputTag[]
-}) {
-  const shouldShow = state !== "default" || Boolean(tags?.length)
-
-  if (!shouldShow) {
-    return { inline: [], inside: [] }
-  }
-
-  if (kind === "tags") {
-    return {
-      inline: [],
-      inside: tags || (isRtl ? defaultRtlTags : defaultTags),
-    }
-  }
-
-  if (kind === "inline-tags") {
-    return {
-      inline: tags || (isRtl ? defaultRtlInlineTags : defaultInlineTags),
-      inside: [],
-    }
-  }
-
-  return { inline: [], inside: [] }
-}
-
-function getInferredDefaultValue({
-  defaultValue,
-  isRtl,
-  isTagInput,
-  rtlValueText,
-  state,
-  value,
-  valueText,
-}: {
-  defaultValue?: string | number | readonly string[]
-  isRtl: boolean
-  isTagInput: boolean
-  rtlValueText: string
-  state: InputVisualState
-  value?: string | number | readonly string[]
-  valueText: string
-}) {
-  if (value !== undefined || defaultValue !== undefined) return defaultValue
-  if (isTagInput) return undefined
-  if (state !== "filled") return undefined
-
-  return isRtl ? rtlValueText : valueText
 }
 
 export { Input, inputContent, inputControl, inputRoot, inputSurface }
