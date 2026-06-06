@@ -35,12 +35,18 @@ export function TabsPage() {
                     <p className="text-xs font-medium uppercase tracking-[0.08em] text-muted-foreground">
                       {size}
                     </p>
+                    <p className="text-xs font-medium text-muted-foreground">
+                      LTR / hug
+                    </p>
                     <Tabs
                       ariaLabel={`${variant} ${size} tabs`}
                       items={["Overview", "Orders", "Customers", "Billing", "Settings"]}
                       size={size}
                       variant={variant}
                     />
+                    <p className="text-xs font-medium text-muted-foreground">
+                      RTL / full width
+                    </p>
                     <Tabs
                       ariaLabel={`${variant} ${size} full-width RTL tabs`}
                       fullWidth

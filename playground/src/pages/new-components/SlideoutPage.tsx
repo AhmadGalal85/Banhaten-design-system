@@ -49,6 +49,13 @@ export function SlideoutPage() {
       children: <SlideoutFiltersExample />,
     },
     {
+      title: "Desktop filters RTL",
+      size: "small",
+      breakpoint: "desktop",
+      rtl: true,
+      children: <SlideoutFiltersExample rtl />,
+    },
+    {
       title: "Desktop profile",
       size: "medium",
       breakpoint: "desktop",
@@ -68,6 +75,13 @@ export function SlideoutPage() {
       breakpoint: "mobile",
       rtl: false,
       children: <SlideoutPaymentFormExample />,
+    },
+    {
+      title: "Mobile profile RTL",
+      size: "medium",
+      breakpoint: "mobile",
+      rtl: true,
+      children: <SlideoutUserProfileExample rtl />,
     },
   ]
 

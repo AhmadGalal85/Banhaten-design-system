@@ -27,10 +27,12 @@ const commandStates: Array<{
 }> = [
   { type: "default", breakpoint: "desktop", rtl: false },
   { type: "recent", breakpoint: "desktop", rtl: false },
+  { type: "recent", breakpoint: "desktop", rtl: true },
   { type: "results", breakpoint: "desktop", rtl: false },
   { type: "no-result", breakpoint: "desktop", rtl: false },
   { type: "default", breakpoint: "mobile", rtl: false },
   { type: "results", breakpoint: "mobile", rtl: true },
+  { type: "no-result", breakpoint: "mobile", rtl: true },
 ]
 
 export function CommandBarPage() {

@@ -15,9 +15,11 @@
     "LICENSE"
   ],
   "scripts": {
-    "check": "node --check src/cli/index.js",
+    "check": "node --check src/cli/index.js && npm run registry:check",
     "playground:build": "npm --prefix playground run build",
     "playground:dev": "npm --prefix playground run dev",
+    "registry:check": "node scripts/check-registry-mirrors.mjs",
+    "registry:sync": "node scripts/check-registry-mirrors.mjs --write",
     "smoke": "node src/cli/index.js list"
   },
   "engines": {

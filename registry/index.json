@@ -495,6 +495,275 @@
           "target": "{{ui}}/spinner.tsx"
         }
       ]
+    },
+    "activity-feed": {
+      "description": "Expanded activity feed composition with avatar indicators, status dots, captions, action buttons, slot rows, timestamps, links, and RTL copy.",
+      "status": "expanded",
+      "dependencies": {},
+      "parts": ["ActivityFeed", "ActivityFeedItem"],
+      "files": [
+        {
+          "source": "components/expanded/activityFeed.css",
+          "target": "{{ui}}/expanded/activityFeed.css"
+        },
+        {
+          "source": "components/expanded/ActivityFeed.tsx",
+          "target": "{{ui}}/expanded/ActivityFeed.tsx"
+        },
+        {
+          "source": "assets/activity-feed-avatar.png",
+          "target": "{{ui}}/assets/activity-feed-avatar.png"
+        }
+      ],
+      "examples": ["examples/expanded/activity-feed-demo.tsx"]
+    },
+    "banner": {
+      "description": "Expanded banner system with slim, inline action, single action, input, floating, full-width, brand, grey, brand-light, and RTL variants.",
+      "status": "expanded",
+      "dependencies": {},
+      "parts": ["Banner", "BannerBoard"],
+      "files": [
+        {
+          "source": "components/expanded/banner.css",
+          "target": "{{ui}}/expanded/banner.css"
+        },
+        {
+          "source": "components/expanded/Banner.tsx",
+          "target": "{{ui}}/expanded/Banner.tsx"
+        },
+        {
+          "source": "components/expanded/BannerBoard.tsx",
+          "target": "{{ui}}/expanded/BannerBoard.tsx"
+        }
+      ],
+      "examples": ["examples/expanded/banner-demo.tsx"]
+    },
+    "catalog-components": {
+      "description": "Expanded catalog showcase with breadcrumbs, content dividers, tags, file upload states, and table previews.",
+      "status": "expanded",
+      "dependencies": {},
+      "parts": [
+        "Breadcrumbs",
+        "CatalogComponentsShowcase",
+        "ContentDivider",
+        "Divider",
+        "FileUpload",
+        "Table",
+        "Tag"
+      ],
+      "files": [
+        {
+          "source": "components/expanded/breadcrumbs.css",
+          "target": "{{ui}}/expanded/breadcrumbs.css"
+        },
+        {
+          "source": "components/expanded/Breadcrumbs.tsx",
+          "target": "{{ui}}/expanded/Breadcrumbs.tsx"
+        },
+        {
+          "source": "components/expanded/catalogComponentsShowcase.css",
+          "target": "{{ui}}/expanded/catalogComponentsShowcase.css"
+        },
+        {
+          "source": "components/expanded/CatalogComponentsShowcase.tsx",
+          "target": "{{ui}}/expanded/CatalogComponentsShowcase.tsx"
+        },
+        {
+          "source": "components/expanded/divider.css",
+          "target": "{{ui}}/expanded/divider.css"
+        },
+        {
+          "source": "components/expanded/Divider.tsx",
+          "target": "{{ui}}/expanded/Divider.tsx"
+        },
+        {
+          "source": "components/expanded/fileUpload.css",
+          "target": "{{ui}}/expanded/fileUpload.css"
+        },
+        {
+          "source": "components/expanded/FileUpload.tsx",
+          "target": "{{ui}}/expanded/FileUpload.tsx"
+        },
+        {
+          "source": "components/expanded/table.css",
+          "target": "{{ui}}/expanded/table.css"
+        },
+        {
+          "source": "components/expanded/Table.tsx",
+          "target": "{{ui}}/expanded/Table.tsx"
+        },
+        {
+          "source": "components/expanded/tag.css",
+          "target": "{{ui}}/expanded/tag.css"
+        },
+        {
+          "source": "components/expanded/Tag.tsx",
+          "target": "{{ui}}/expanded/Tag.tsx"
+        }
+      ],
+      "examples": ["examples/expanded/catalog-components-demo.tsx"]
+    },
+    "command-bar": {
+      "description": "Expanded command bar composition for default, recent, results, and empty command-palette states across desktop, mobile, LTR, and RTL.",
+      "status": "expanded",
+      "dependencies": {},
+      "parts": ["CommandBar"],
+      "files": [
+        {
+          "source": "components/expanded/commandBar.css",
+          "target": "{{ui}}/expanded/commandBar.css"
+        },
+        {
+          "source": "components/expanded/CommandBar.tsx",
+          "target": "{{ui}}/expanded/CommandBar.tsx"
+        }
+      ],
+      "examples": ["examples/expanded/command-bar-demo.tsx"]
+    },
+    "icons": {
+      "description": "Expanded icon explorer for open-source icon pack review, semantic mapping, shortlist comparison, and Iconify catalog inspection.",
+      "status": "expanded",
+      "dependencies": {},
+      "parts": ["IconExplorer"],
+      "runtime": {
+        "externalScripts": ["https://code.iconify.design/iconify-icon/3.0.0/iconify-icon.min.js"],
+        "externalApis": ["https://api.iconify.design"]
+      },
+      "files": [
+        {
+          "source": "components/expanded/iconExplorer.css",
+          "target": "{{ui}}/expanded/iconExplorer.css"
+        },
+        {
+          "source": "components/expanded/iconPacks.ts",
+          "target": "{{ui}}/expanded/iconPacks.ts"
+        },
+        {
+          "source": "components/expanded/IconExplorer.tsx",
+          "target": "{{ui}}/expanded/IconExplorer.tsx"
+        }
+      ],
+      "examples": ["examples/expanded/icons-demo.tsx"]
+    },
+    "onboarding-step": {
+      "description": "Expanded onboarding step list item with finished, active, and inactive progress states for compact setup flows in LTR and RTL.",
+      "status": "expanded",
+      "dependencies": {},
+      "parts": ["OnboardingStepListItem"],
+      "files": [
+        {
+          "source": "components/expanded/onboardingStepListItem.css",
+          "target": "{{ui}}/expanded/onboardingStepListItem.css"
+        },
+        {
+          "source": "components/expanded/OnboardingStepListItem.tsx",
+          "target": "{{ui}}/expanded/OnboardingStepListItem.tsx"
+        }
+      ],
+      "examples": ["examples/expanded/onboarding-step-demo.tsx"]
+    },
+    "page-header": {
+      "description": "Expanded page header composition with breadcrumbs, metadata, description copy, action groups, responsive layout, and optional local tabs.",
+      "status": "expanded",
+      "dependencies": {},
+      "parts": ["PageHeader"],
+      "files": [
+        {
+          "source": "components/expanded/tabs.css",
+          "target": "{{ui}}/expanded/tabs.css"
+        },
+        {
+          "source": "components/expanded/Tabs.tsx",
+          "target": "{{ui}}/expanded/Tabs.tsx"
+        },
+        {
+          "source": "components/expanded/pageHeader.css",
+          "target": "{{ui}}/expanded/pageHeader.css"
+        },
+        {
+          "source": "components/expanded/PageHeader.tsx",
+          "target": "{{ui}}/expanded/PageHeader.tsx"
+        }
+      ],
+      "examples": ["examples/expanded/page-header-demo.tsx"]
+    },
+    "slideout": {
+      "description": "Expanded slideout panel with desktop and mobile breakpoints, header and footer actions, slotted content, and RTL coverage.",
+      "status": "expanded",
+      "dependencies": {},
+      "parts": [
+        "Slideout",
+        "SlideoutFiltersExample",
+        "SlideoutPaymentDetailExample",
+        "SlideoutPaymentFormExample",
+        "SlideoutUserProfileExample"
+      ],
+      "files": [
+        {
+          "source": "components/expanded/slideout.css",
+          "target": "{{ui}}/expanded/slideout.css"
+        },
+        {
+          "source": "components/expanded/Slideout.tsx",
+          "target": "{{ui}}/expanded/Slideout.tsx"
+        }
+      ],
+      "examples": ["examples/expanded/slideout-demo.tsx"]
+    },
+    "steps": {
+      "description": "Expanded steps composition with horizontal and vertical progress indicators, icon markers, number markers, item alignment, and RTL layouts.",
+      "status": "expanded",
+      "dependencies": {},
+      "parts": ["HorizontalStepItem", "Steps", "VerticalStepItem"],
+      "files": [
+        {
+          "source": "components/expanded/steps.css",
+          "target": "{{ui}}/expanded/steps.css"
+        },
+        {
+          "source": "components/expanded/Steps.tsx",
+          "target": "{{ui}}/expanded/Steps.tsx"
+        }
+      ],
+      "examples": ["examples/expanded/steps-demo.tsx"]
+    },
+    "tabs": {
+      "description": "Expanded tabs composition with underline, segmented, and rounded treatments across size, width behavior, controlled state, LTR, and RTL.",
+      "status": "expanded",
+      "dependencies": {},
+      "parts": ["Tabs"],
+      "files": [
+        {
+          "source": "components/expanded/tabs.css",
+          "target": "{{ui}}/expanded/tabs.css"
+        },
+        {
+          "source": "components/expanded/Tabs.tsx",
+          "target": "{{ui}}/expanded/Tabs.tsx"
+        }
+      ],
+      "examples": ["examples/expanded/tabs-demo.tsx"]
+    },
+    "timeline": {
+      "description": "Expanded timeline composition with vertical and horizontal orientations, dates, captions, active states, finished states, item variants, and RTL layouts.",
+      "status": "expanded",
+      "dependencies": {},
+      "parts": ["Timeline", "TimelineItem", "TimelineShowcase"],
+      "files": [
+        {
+          "source": "components/expanded/timeline.css",
+          "target": "{{ui}}/expanded/timeline.css"
+        },
+        {
+          "source": "components/expanded/Timeline.tsx",
+          "target": "{{ui}}/expanded/Timeline.tsx"
+        },
+        {
+          "source": "components/expanded/TimelineShowcase.tsx",
+          "target": "{{ui}}/expanded/TimelineShowcase.tsx"
+        }
+      ],
+      "examples": ["examples/expanded/timeline-demo.tsx"]
     }
   }
 }

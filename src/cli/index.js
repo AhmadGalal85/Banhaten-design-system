@@ -271,8 +271,10 @@ async function writeRegistryFiles(cwd, config, files, options) {
   for (const file of files) {
     const sourcePath = path.join(registryRoot, file.source)
     const targetPath = path.join(cwd, resolveTarget(cwd, config, file.target))
-    const source = await fs.readFile(sourcePath, "utf8")
-    const content = applyTemplate(source, config)
+    const source = await fs.readFile(sourcePath)
+    const content = isTextRegistryFile(file.source)
+      ? applyTemplate(source.toString("utf8"), config)
+      : source
 
     const status = await writeFile(targetPath, content, options)
     writes.push(`${status} ${relative(cwd, targetPath)}`)
@@ -339,6 +341,10 @@ function applyTemplate(source, config) {
     .replaceAll("@/hooks", config.aliases.hooks)
 }
 
+function isTextRegistryFile(source) {
+  return !/\.(avif|eot|gif|ico|jpe?g|otf|png|ttf|webp|woff2?)$/i.test(source)
+}
+
 function resolveTarget(cwd, config, target) {
   const replacements = {
     "{{ui}}": aliasToPath(cwd, config.aliases.ui),
@@ -385,24 +391,31 @@ async function warmPathHints(cwd) {
 
 async function writeFile(targetPath, content, options) {
   const alreadyExists = await exists(targetPath)
+  const isBinary = Buffer.isBuffer(content)
 
   if (options.dryRun) {
     if (!alreadyExists) return "would write"
 
-    const current = await fs.readFile(targetPath, "utf8")
-    if (current === content) return "would keep"
+    const current = await fs.readFile(targetPath)
+    const isEqual = isBinary
+      ? current.equals(content)
+      : current.toString("utf8") === content
+    if (isEqual) return "would keep"
 
     return options.force ? "would update" : "would keep"
   }
 
   if (alreadyExists && !options.force) {
-    const current = await fs.readFile(targetPath, "utf8")
-    if (current === content) return "kept"
+    const current = await fs.readFile(targetPath)
+    const isEqual = isBinary
+      ? current.equals(content)
+      : current.toString("utf8") === content
+    if (isEqual) return "kept"
     return "kept"
   }
 
   await fs.mkdir(path.dirname(targetPath), { recursive: true })
-  await fs.writeFile(targetPath, content, "utf8")
+  await fs.writeFile(targetPath, content, isBinary ? undefined : "utf8")
   return alreadyExists ? "updated" : "wrote"
 }
 

@@ -41,9 +41,29 @@ export function StepsPage() {
             <div className="grid gap-6">
               {stepIndicators.map((indicator) => (
                 <div key={indicator} className="grid gap-4">
-                  <Steps direction="horizontal" indicator={indicator} />
-                  <div className="max-w-md">
+                  <div className="grid gap-2">
+                    <p className="text-xs font-medium uppercase tracking-normal text-muted-foreground">
+                      LTR / horizontal / {indicator}
+                    </p>
+                    <Steps direction="horizontal" indicator={indicator} />
+                  </div>
+                  <div className="grid gap-2" dir="rtl">
+                    <p className="text-xs font-medium uppercase tracking-normal text-muted-foreground">
+                      RTL / horizontal / {indicator}
+                    </p>
+                    <Steps direction="horizontal" indicator={indicator} rtl />
+                  </div>
+                  <div className="grid max-w-md gap-2">
+                    <p className="text-xs font-medium uppercase tracking-normal text-muted-foreground">
+                      LTR / vertical / {indicator}
+                    </p>
                     <Steps direction="vertical" indicator={indicator} />
+                  </div>
+                  <div className="grid max-w-md gap-2" dir="rtl">
+                    <p className="text-xs font-medium uppercase tracking-normal text-muted-foreground">
+                      RTL / vertical / {indicator}
+                    </p>
+                    <Steps direction="vertical" indicator={indicator} rtl />
                   </div>
                 </div>
               ))}
