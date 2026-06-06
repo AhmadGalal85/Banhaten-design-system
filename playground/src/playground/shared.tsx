@@ -8,6 +8,15 @@ import { shadowSpecs } from "../button-spec"
 
 export type Direction = "ltr" | "rtl"
 
+type InspectionSelectionContextValue = {
+  clearSelectedInspection: () => void
+  selectedInspection: InspectionDetails | null
+  setSelectedInspection: (inspection: InspectionDetails | null) => void
+}
+
+const InspectionSelectionContext =
+  React.createContext<InspectionSelectionContextValue | null>(null)
+
 export function ComponentPageHeader({
   title,
   description,
@@ -140,35 +149,56 @@ export function ComponentInspector({
   children: React.ReactNode
   properties: React.ReactNode
 }) {
-  return (
-    <section id={id} className="border-b border-border pb-8">
-      <SectionHeader title={title} description={description} />
+  const [selectedInspection, setSelectedInspection] =
+    React.useState<InspectionDetails | null>(null)
+  const clearSelectedInspection = React.useCallback(
+    () => setSelectedInspection(null),
+    []
+  )
+  const inspectionSelection = React.useMemo(
+    () => ({
+      clearSelectedInspection,
+      selectedInspection,
+      setSelectedInspection,
+    }),
+    [clearSelectedInspection, selectedInspection]
+  )
 
-      <div className="mt-5 grid gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(20rem,0.36fr)]">
-        <div className="min-w-0 overflow-hidden rounded-md border border-border bg-card">
-          <div className="border-b border-border p-5">
-            <div>
-              <h3 className="text-lg font-semibold">{canvasTitle}</h3>
-              <p className="mt-1 text-sm text-muted-foreground">
-                {canvasSummary}
-              </p>
+  React.useEffect(() => {
+    setSelectedInspection(null)
+  }, [canvasSummary, selectedNode])
+
+  return (
+    <InspectionSelectionContext.Provider value={inspectionSelection}>
+      <section id={id} className="border-b border-border pb-8">
+        <SectionHeader title={title} description={description} />
+
+        <div className="mt-5 grid gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(20rem,0.36fr)]">
+          <div className="min-w-0 overflow-hidden rounded-md border border-border bg-card">
+            <div className="border-b border-border p-5">
+              <div>
+                <h3 className="text-lg font-semibold">{canvasTitle}</h3>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  {canvasSummary}
+                </p>
+              </div>
+
+              {controls && (
+                <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-3 [&>div]:mt-0 [&_label]:mt-0 [&_[data-slot=button]]:h-7 [&_[data-slot=button]]:px-1.5 [&_[data-slot=button]]:py-1 [&_[data-slot=button]]:text-xs [&_[data-slot=button]_[data-slot=button-label]]:px-0.5">
+                  {controls}
+                </div>
+              )}
             </div>
 
-            {controls && (
-              <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-3 [&>div]:mt-0 [&_label]:mt-0 [&_[data-slot=button]]:h-7 [&_[data-slot=button]]:px-1.5 [&_[data-slot=button]]:py-1 [&_[data-slot=button]]:text-xs [&_[data-slot=button]_[data-slot=button-label]]:px-0.5">
-                {controls}
-              </div>
-            )}
+            <div className="p-5">{children}</div>
           </div>
 
-          <div className="p-5">{children}</div>
+          <ComponentPropertiesPanel selectedNode={selectedNode}>
+            {properties}
+          </ComponentPropertiesPanel>
         </div>
-
-        <ComponentPropertiesPanel selectedNode={selectedNode}>
-          {properties}
-        </ComponentPropertiesPanel>
-      </div>
-    </section>
+      </section>
+    </InspectionSelectionContext.Provider>
   )
 }
 
@@ -179,6 +209,9 @@ export function ComponentPropertiesPanel({
   selectedNode: string
   children: React.ReactNode
 }) {
+  const inspectionSelection = React.useContext(InspectionSelectionContext)
+  const selectedInspection = inspectionSelection?.selectedInspection || null
+
   return (
     <aside className="min-w-0 rounded-md border border-border bg-card">
       <div className="border-b border-border p-4">
@@ -186,16 +219,34 @@ export function ComponentPropertiesPanel({
           <div>
             <h3 className="text-sm font-semibold">Figma Properties</h3>
             <p className="mt-1 text-xs text-muted-foreground">
-              Selected node: {selectedNode}
+              Selected node: {selectedInspection?.title || selectedNode}
             </p>
           </div>
-          <span className="rounded-sm bg-primary px-2 py-1 text-xs font-medium text-primary-foreground">
-            Inspect
-          </span>
+          {selectedInspection ? (
+            <Button
+              aria-label="Show component properties"
+              onClick={inspectionSelection?.clearSelectedInspection}
+              size="xs"
+              type="button"
+              variant="outline"
+            >
+              Component
+            </Button>
+          ) : (
+            <span className="rounded-sm bg-primary px-2 py-1 text-xs font-medium text-primary-foreground">
+              Inspect
+            </span>
+          )}
         </div>
       </div>
 
-      <div className="grid gap-4 p-4">{children}</div>
+      <div className="grid gap-4 p-4">
+        {selectedInspection ? (
+          <InspectionPropertyDetails inspection={selectedInspection} />
+        ) : (
+          children
+        )}
+      </div>
     </aside>
   )
 }
@@ -394,8 +445,38 @@ type InspectionLine = {
   y2: number
 }
 
+type InspectionLabelKind = "dimension" | "line" | "subject"
+
+type InspectionLabel = {
+  id: string
+  kind: InspectionLabelKind
+  style: React.CSSProperties
+  text: string
+}
+
+type InspectionLabelRequest = {
+  id: string
+  kind: InspectionLabelKind
+  placements: (size: InspectionLabelSize) => InspectionLabelBox[]
+  text: string
+}
+
+type InspectionLabelBox = {
+  bottom: number
+  left: number
+  right: number
+  top: number
+}
+
+type InspectionLabelSize = {
+  height: number
+  width: number
+}
+
 type InspectionDetails = {
+  containerRect: InspectionRect | null
   cursor: { x: number; y: number }
+  dimensions: { height: string; width: string }
   icon: [string, string][]
   lines: InspectionLine[]
   rect: InspectionRect
@@ -421,6 +502,7 @@ export function InspectableSurface({
   const [inspection, setInspection] = React.useState<InspectionDetails | null>(
     null
   )
+  const inspectionSelection = React.useContext(InspectionSelectionContext)
 
   const inspectPointer = React.useCallback(() => {
     frameRef.current = null
@@ -457,6 +539,20 @@ export function InspectableSurface({
     setInspection(null)
   }, [])
 
+  const selectInspection = React.useCallback(
+    (event: React.MouseEvent<HTMLDivElement>) => {
+      event.preventDefault()
+
+      const pointer = pointerRef.current
+      const stage = stageRef.current
+
+      inspectionSelection?.setSelectedInspection(
+        pointer && stage ? readInspectionDetails(stage, pointer, scale) : null
+      )
+    },
+    [inspectionSelection, scale]
+  )
+
   React.useEffect(() => clearInspection, [clearInspection])
 
   return (
@@ -473,6 +569,7 @@ export function InspectableSurface({
         onPointerCancel={clearInspection}
         onPointerLeave={clearInspection}
         onPointerMove={handlePointerMove}
+        onClick={selectInspection}
       />
       {inspection && <InspectionOverlay inspection={inspection} />}
     </div>
@@ -480,10 +577,24 @@ export function InspectableSurface({
 }
 
 function InspectionOverlay({ inspection }: { inspection: InspectionDetails }) {
-  const tooltipPosition = getTooltipPosition(inspection.cursor)
+  const labels = getInspectionLabels(inspection)
 
   return (
     <>
+      {inspection.containerRect && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed z-[119] rounded-sm border border-dashed border-primary/70"
+          data-inspection-ruler="true"
+          style={{
+            height: `${inspection.containerRect.height}px`,
+            left: `${inspection.containerRect.left}px`,
+            top: `${inspection.containerRect.top}px`,
+            width: `${inspection.containerRect.width}px`,
+          }}
+        />
+      )}
+
       <div
         aria-hidden="true"
         className="pointer-events-none fixed z-[120] rounded-sm border border-primary bg-primary/10 shadow-[0_0_0_1px_hsl(var(--primary)/0.35)]"
@@ -504,68 +615,60 @@ function InspectionOverlay({ inspection }: { inspection: InspectionDetails }) {
             data-inspection-ruler="true"
             style={getLineStyle(line)}
           />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none fixed z-[122] rounded-sm bg-primary px-1.5 py-0.5 text-[10px] font-medium leading-none text-primary-foreground shadow-sm"
-            data-inspection-ruler="true"
-            style={getLineLabelStyle(line)}
-          >
-            {line.label}
-          </div>
         </React.Fragment>
       ))}
 
-      <div
-        className="pointer-events-none fixed z-[130] max-h-[calc(100vh-1rem)] w-[18rem] overflow-hidden rounded-md border border-border bg-popover p-3 text-xs text-popover-foreground shadow-lg"
-        data-inspection-ruler="true"
-        style={tooltipPosition}
-      >
-        <div>
-          <p className="font-semibold text-foreground">{inspection.title}</p>
-          <p className="mt-0.5 text-[11px] text-muted-foreground">
-            {inspection.subtitle}
-          </p>
+      {labels.map((label) => (
+        <div
+          key={label.id}
+          aria-hidden="true"
+          className={
+            label.kind === "subject"
+              ? "pointer-events-none fixed z-[123] rounded-sm bg-foreground px-1.5 py-0.5 text-[10px] font-medium leading-none text-background shadow-sm"
+              : "pointer-events-none fixed z-[123] rounded-sm bg-primary px-1.5 py-0.5 text-[10px] font-medium leading-none text-primary-foreground shadow-sm"
+          }
+          data-inspection-ruler="true"
+          style={label.style}
+        >
+          {label.text}
         </div>
-
-        <InspectionRows title="Spacing" rows={inspection.spacing} />
-        <InspectionRows title="Typography" rows={inspection.typography} />
-        <InspectionRows title="Icon" rows={inspection.icon} />
-        <InspectionRows title="Surface" rows={inspection.surface} />
-      </div>
+      ))}
     </>
   )
 }
 
-function InspectionRows({
-  rows,
-  title,
+function InspectionPropertyDetails({
+  inspection,
 }: {
-  rows: [string, string][]
-  title: string
+  inspection: InspectionDetails
 }) {
-  if (rows.length === 0) {
-    return null
-  }
-
   return (
-    <div className="mt-2 border-t border-border pt-2">
-      <p className="text-[10px] font-semibold uppercase tracking-normal text-muted-foreground">
-        {title}
-      </p>
-      <div className="mt-1 grid gap-1">
-        {rows.map(([label, value]) => (
-          <div
-            key={`${title}-${label}`}
-            className="grid grid-cols-[5.75rem_minmax(0,1fr)] gap-2"
-          >
-            <span className="text-muted-foreground">{label}</span>
-            <span className="min-w-0 truncate font-medium" title={value}>
-              {value}
-            </span>
-          </div>
-        ))}
-      </div>
-    </div>
+    <>
+      <PropertySection title="Selected element">
+        <InspectorPropertyRows
+          rows={[
+            ["Element", inspection.title],
+            ["Node", inspection.subtitle],
+          ]}
+        />
+      </PropertySection>
+      <PropertySection title="Spacing">
+        <InspectorPropertyRows rows={inspection.spacing} />
+      </PropertySection>
+      {inspection.typography.length > 0 && (
+        <PropertySection title="Typography">
+          <InspectorPropertyRows rows={inspection.typography} />
+        </PropertySection>
+      )}
+      {inspection.icon.length > 0 && (
+        <PropertySection title="Icon">
+          <InspectorPropertyRows rows={inspection.icon} />
+        </PropertySection>
+      )}
+      <PropertySection title="Surface">
+        <InspectorPropertyRows rows={inspection.surface} />
+      </PropertySection>
+    </>
   )
 }
 
@@ -583,18 +686,32 @@ function readInspectionDetails(
   const rect = toInspectionRect(element.getBoundingClientRect())
   const styles = window.getComputedStyle(element)
   const safeScale = Math.max(0.01, scale)
-  const parent = getInspectableParent(element, stage)
-  const parentStyles = parent ? window.getComputedStyle(parent) : null
+  const container = getInspectionContainer(element, stage)
+  const containerStyles = container ? window.getComputedStyle(container) : null
   const siblingGaps = getSiblingGaps(element, rect, safeScale)
-  const parentGaps = getParentGaps(rect, parent, parentStyles, safeScale)
+  const parentGaps = getParentGaps(rect, container, containerStyles, safeScale)
   const lines = getInspectionLines(siblingGaps, parentGaps)
 
   return {
+    containerRect: container
+      ? toInspectionRect(container.getBoundingClientRect())
+      : null,
     cursor: pointer,
+    dimensions: {
+      height: formatDistance(rect.height, safeScale),
+      width: formatDistance(rect.width, safeScale),
+    },
     icon: getIconRows(element, styles, rect, safeScale),
     lines,
     rect,
-    spacing: getSpacingRows(styles, rect, safeScale, siblingGaps, parentGaps),
+    spacing: getSpacingRows(
+      styles,
+      rect,
+      safeScale,
+      siblingGaps,
+      parentGaps,
+      containerStyles
+    ),
     subtitle: getElementSubtitle(element),
     surface: getSurfaceRows(styles),
     title: getElementTitle(element),
@@ -649,6 +766,12 @@ function getInspectableElement(
 }
 
 function normalizeInspectableElement(element: Element, stage: HTMLElement) {
+  const slottedElement = element.closest("[data-slot]")
+
+  if (slottedElement && stage.contains(slottedElement)) {
+    return slottedElement
+  }
+
   const svg = element.closest("svg")
 
   if (svg && stage.contains(svg)) {
@@ -658,14 +781,46 @@ function normalizeInspectableElement(element: Element, stage: HTMLElement) {
   return element
 }
 
-function getInspectableParent(element: Element, stage: HTMLElement) {
-  const parent = element.parentElement
+function getInspectionContainer(element: Element, stage: HTMLElement) {
+  let parent = element.parentElement
 
-  if (!parent || parent === stage || !stage.contains(parent)) {
-    return null
+  while (parent && parent !== stage && stage.contains(parent)) {
+    if (
+      parent.dataset.inspectionStage ||
+      parent.dataset.inspectionContent ||
+      parent.dataset.inspectionOverlay
+    ) {
+      return null
+    }
+
+    if (isVisualInspectionContainer(parent)) {
+      return parent
+    }
+
+    parent = parent.parentElement
   }
 
-  return parent
+  return null
+}
+
+function isVisualInspectionContainer(element: HTMLElement) {
+  const styles = window.getComputedStyle(element)
+  const hasPadding =
+    pxValue(styles.paddingTop) > 0 ||
+    pxValue(styles.paddingRight) > 0 ||
+    pxValue(styles.paddingBottom) > 0 ||
+    pxValue(styles.paddingLeft) > 0
+  const hasBackground =
+    styles.backgroundColor !== "" &&
+    styles.backgroundColor !== "rgba(0, 0, 0, 0)" &&
+    styles.backgroundColor !== "transparent"
+  const hasBorder =
+    pxValue(styles.borderTopWidth) > 0 ||
+    pxValue(styles.borderRightWidth) > 0 ||
+    pxValue(styles.borderBottomWidth) > 0 ||
+    pxValue(styles.borderLeftWidth) > 0
+
+  return Boolean(element.getAttribute("data-slot")) || hasPadding || hasBackground || hasBorder
 }
 
 function getElementTitle(element: Element) {
@@ -724,17 +879,22 @@ function getSpacingRows(
   rect: InspectionRect,
   scale: number,
   siblingGaps: Record<string, InspectionGap | null>,
-  parentGaps: Record<string, InspectionGap | null>
+  parentGaps: Record<string, InspectionGap | null>,
+  containerStyles: CSSStyleDeclaration | null
 ): [string, string][] {
   const adjacent = formatGapSummary(siblingGaps)
   const parentInset = formatGapSummary(parentGaps)
+  const containerPadding = containerStyles
+    ? formatBoxValues(containerStyles, "padding")
+    : formatBoxValues(styles, "padding")
 
   return [
     ["Size", `${formatDistance(rect.width, scale)} x ${formatDistance(rect.height, scale)}`],
-    ["Padding", formatBoxValues(styles, "padding")],
+    ["Box padding", containerPadding],
+    ["Self padding", formatBoxValues(styles, "padding")],
     ["Margin", formatBoxValues(styles, "margin")],
     ["Adjacent", adjacent || "-"],
-    ["Parent inset", parentInset || "-"],
+    ["Inset to box", parentInset || "-"],
   ]
 }
 
@@ -907,18 +1067,13 @@ function getParentGaps(
   }
 
   const parentRect = toInspectionRect(parent.getBoundingClientRect())
-  const contentRect = {
-    bottom: parentRect.bottom - pxValue(parentStyles.paddingBottom),
-    left: parentRect.left + pxValue(parentStyles.paddingLeft),
-    right: parentRect.right - pxValue(parentStyles.paddingRight),
-    top: parentRect.top + pxValue(parentStyles.paddingTop),
-  }
+  const insetRect = getParentInsetRect(parentRect, parentStyles, scale)
 
   const parentGapValues = {
-    bottom: contentRect.bottom - rect.bottom,
-    left: rect.left - contentRect.left,
-    right: contentRect.right - rect.right,
-    top: rect.top - contentRect.top,
+    bottom: insetRect.bottom - rect.bottom,
+    left: rect.left - insetRect.left,
+    right: insetRect.right - rect.right,
+    top: rect.top - insetRect.top,
   }
 
   if (parentGapValues.left > 0.5) {
@@ -926,7 +1081,7 @@ function getParentGaps(
       label: formatDistance(parentGapValues.left, scale),
       line: makeHorizontalLine(
         "parent-left",
-        contentRect.left,
+        insetRect.left,
         rect.left,
         rect.top + rect.height / 2,
         formatDistance(parentGapValues.left, scale)
@@ -941,7 +1096,7 @@ function getParentGaps(
       line: makeHorizontalLine(
         "parent-right",
         rect.right,
-        contentRect.right,
+        insetRect.right,
         rect.top + rect.height / 2,
         formatDistance(parentGapValues.right, scale)
       ),
@@ -955,7 +1110,7 @@ function getParentGaps(
       line: makeVerticalLine(
         "parent-top",
         rect.left + rect.width / 2,
-        contentRect.top,
+        insetRect.top,
         rect.top,
         formatDistance(parentGapValues.top, scale)
       ),
@@ -970,7 +1125,7 @@ function getParentGaps(
         "parent-bottom",
         rect.left + rect.width / 2,
         rect.bottom,
-        contentRect.bottom,
+        insetRect.bottom,
         formatDistance(parentGapValues.bottom, scale)
       ),
       value: parentGapValues.bottom,
@@ -978,6 +1133,51 @@ function getParentGaps(
   }
 
   return gaps
+}
+
+function getParentInsetRect(
+  parentRect: InspectionRect,
+  parentStyles: CSSStyleDeclaration,
+  scale: number
+) {
+  return {
+    bottom:
+      parentRect.bottom -
+      getMeasuredBorderInset(
+        parentStyles.paddingBottom,
+        parentStyles.borderBottomWidth,
+        scale
+      ),
+    left:
+      parentRect.left +
+      getMeasuredBorderInset(
+        parentStyles.paddingLeft,
+        parentStyles.borderLeftWidth,
+        scale
+      ),
+    right:
+      parentRect.right -
+      getMeasuredBorderInset(
+        parentStyles.paddingRight,
+        parentStyles.borderRightWidth,
+        scale
+      ),
+    top:
+      parentRect.top +
+      getMeasuredBorderInset(
+        parentStyles.paddingTop,
+        parentStyles.borderTopWidth,
+        scale
+      ),
+  }
+}
+
+function getMeasuredBorderInset(
+  paddingValue: string,
+  borderValue: string,
+  scale: number
+) {
+  return pxValue(paddingValue) > 0.5 ? pxValue(borderValue) * scale : 0
 }
 
 function getInspectionLines(
@@ -1051,31 +1251,257 @@ function getLineStyle(line: InspectionLine): React.CSSProperties {
   }
 }
 
-function getLineLabelStyle(line: InspectionLine): React.CSSProperties {
+function getInspectionLabels(inspection: InspectionDetails): InspectionLabel[] {
+  const requests: InspectionLabelRequest[] = [
+    ...inspection.lines.map(createLineLabelRequest),
+    createSubjectLabelRequest(inspection.rect, inspection.title),
+    createWidthLabelRequest(inspection.rect, inspection.dimensions.width),
+    createHeightLabelRequest(inspection.rect, inspection.dimensions.height),
+  ]
+
+  return resolveInspectionLabels(requests)
+}
+
+function createLineLabelRequest(line: InspectionLine): InspectionLabelRequest {
   if (line.orientation === "horizontal") {
     return {
-      left: `${Math.min(line.x1, line.x2) + Math.abs(line.x2 - line.x1) / 2}px`,
-      top: `${line.y1 - 17}px`,
-      transform: "translateX(-50%)",
+      id: `${line.id}-label`,
+      kind: "line",
+      text: line.label,
+      placements: (size) => {
+        const centerX = Math.min(line.x1, line.x2) + Math.abs(line.x2 - line.x1) / 2
+
+        return [
+          makeLabelBox(centerX - size.width / 2, line.y1 - size.height - 5, size),
+          makeLabelBox(centerX - size.width / 2, line.y1 + 5, size),
+          makeLabelBox(centerX - size.width / 2, line.y1 - size.height - 21, size),
+          makeLabelBox(centerX - size.width / 2, line.y1 + 21, size),
+          makeLabelBox(Math.min(line.x1, line.x2) - size.width - 6, line.y1 - size.height / 2, size),
+          makeLabelBox(Math.max(line.x1, line.x2) + 6, line.y1 - size.height / 2, size),
+        ]
+      },
     }
   }
 
   return {
-    left: `${line.x1 + 6}px`,
-    top: `${Math.min(line.y1, line.y2) + Math.abs(line.y2 - line.y1) / 2}px`,
-    transform: "translateY(-50%)",
+    id: `${line.id}-label`,
+    kind: "line",
+    text: line.label,
+    placements: (size) => {
+      const centerY = Math.min(line.y1, line.y2) + Math.abs(line.y2 - line.y1) / 2
+
+      return [
+        makeLabelBox(line.x1 + 6, centerY - size.height / 2, size),
+        makeLabelBox(line.x1 - size.width - 6, centerY - size.height / 2, size),
+        makeLabelBox(line.x1 + 18, centerY - size.height / 2, size),
+        makeLabelBox(line.x1 - size.width - 18, centerY - size.height / 2, size),
+        makeLabelBox(line.x1 - size.width / 2, Math.min(line.y1, line.y2) - size.height - 6, size),
+        makeLabelBox(line.x1 - size.width / 2, Math.max(line.y1, line.y2) + 6, size),
+      ]
+    },
   }
 }
 
-function getTooltipPosition(cursor: { x: number; y: number }) {
-  if (typeof window === "undefined") {
-    return { left: cursor.x + 14, top: cursor.y + 14 }
+function createSubjectLabelRequest(
+  rect: InspectionRect,
+  title: string
+): InspectionLabelRequest {
+  return {
+    id: "subject-label",
+    kind: "subject",
+    text: title,
+    placements: (size) => [
+      makeLabelBox(rect.left, rect.top - size.height - 4, size),
+      makeLabelBox(rect.left, rect.bottom + 5, size),
+      makeLabelBox(rect.right + 6, rect.top, size),
+      makeLabelBox(rect.left - size.width - 6, rect.top, size),
+    ],
   }
+}
+
+function createWidthLabelRequest(
+  rect: InspectionRect,
+  width: string
+): InspectionLabelRequest {
+  return {
+    id: "width-label",
+    kind: "dimension",
+    text: width,
+    placements: (size) => [
+      makeLabelBox(rect.left + rect.width / 2 - size.width / 2, rect.bottom + 5, size),
+      makeLabelBox(rect.left + rect.width / 2 - size.width / 2, rect.top - size.height - 5, size),
+      makeLabelBox(rect.left, rect.bottom + 21, size),
+      makeLabelBox(rect.right - size.width, rect.bottom + 21, size),
+    ],
+  }
+}
+
+function createHeightLabelRequest(
+  rect: InspectionRect,
+  height: string
+): InspectionLabelRequest {
+  return {
+    id: "height-label",
+    kind: "dimension",
+    text: height,
+    placements: (size) => [
+      makeLabelBox(rect.right + 5, rect.top + rect.height / 2 - size.height / 2, size),
+      makeLabelBox(rect.left - size.width - 5, rect.top + rect.height / 2 - size.height / 2, size),
+      makeLabelBox(rect.right + 17, rect.top, size),
+      makeLabelBox(rect.left - size.width - 17, rect.bottom - size.height, size),
+    ],
+  }
+}
+
+function resolveInspectionLabels(
+  requests: InspectionLabelRequest[]
+): InspectionLabel[] {
+  const placed: InspectionLabelBox[] = []
+
+  return requests.map((request) => {
+    const size = getInspectionLabelSize(request.text, request.kind)
+    const candidates = request.placements(size).map((candidate) =>
+      clampLabelBox(candidate, size)
+    )
+    let resolved =
+      candidates.find((candidate) => !doesLabelOverlap(candidate, placed)) ||
+      getLeastOverlappingLabel(candidates, placed)
+
+    resolved = nudgeLabelBox(resolved, placed, size)
+    placed.push(resolved)
+
+    return {
+      id: request.id,
+      kind: request.kind,
+      style: {
+        left: `${resolved.left}px`,
+        top: `${resolved.top}px`,
+      },
+      text: request.text,
+    }
+  })
+}
+
+function getInspectionLabelSize(
+  text: string,
+  kind: InspectionLabelKind
+): InspectionLabelSize {
+  const maxWidth = kind === "subject" ? 180 : 72
+  const minWidth = kind === "subject" ? 34 : 26
 
   return {
-    left: Math.max(8, Math.min(cursor.x + 14, window.innerWidth - 304)),
-    top: Math.max(8, Math.min(cursor.y + 14, window.innerHeight - 560)),
+    height: 16,
+    width: Math.max(minWidth, Math.min(maxWidth, text.length * 6 + 12)),
   }
+}
+
+function makeLabelBox(
+  left: number,
+  top: number,
+  size: InspectionLabelSize
+): InspectionLabelBox {
+  return {
+    bottom: top + size.height,
+    left,
+    right: left + size.width,
+    top,
+  }
+}
+
+function clampLabelBox(
+  box: InspectionLabelBox,
+  size: InspectionLabelSize
+): InspectionLabelBox {
+  if (typeof window === "undefined") {
+    return box
+  }
+
+  return makeLabelBox(
+    Math.max(8, Math.min(box.left, window.innerWidth - size.width - 8)),
+    Math.max(8, Math.min(box.top, window.innerHeight - size.height - 8)),
+    size
+  )
+}
+
+function getLeastOverlappingLabel(
+  candidates: InspectionLabelBox[],
+  placed: InspectionLabelBox[]
+) {
+  return candidates.reduce((best, candidate) =>
+    getOverlapScore(candidate, placed) < getOverlapScore(best, placed)
+      ? candidate
+      : best
+  )
+}
+
+function nudgeLabelBox(
+  box: InspectionLabelBox,
+  placed: InspectionLabelBox[],
+  size: InspectionLabelSize
+) {
+  if (!doesLabelOverlap(box, placed)) {
+    return box
+  }
+
+  const offsets = [
+    [0, 18],
+    [0, -18],
+    [18, 0],
+    [-18, 0],
+    [0, 36],
+    [0, -36],
+    [36, 0],
+    [-36, 0],
+  ]
+
+  for (const [xOffset, yOffset] of offsets) {
+    const candidate = clampLabelBox(
+      makeLabelBox(box.left + xOffset, box.top + yOffset, size),
+      size
+    )
+
+    if (!doesLabelOverlap(candidate, placed)) {
+      return candidate
+    }
+  }
+
+  return box
+}
+
+function doesLabelOverlap(
+  candidate: InspectionLabelBox,
+  placed: InspectionLabelBox[]
+) {
+  return placed.some((label) => labelBoxesOverlap(candidate, label))
+}
+
+function labelBoxesOverlap(a: InspectionLabelBox, b: InspectionLabelBox) {
+  const gap = 4
+
+  return (
+    a.left < b.right + gap &&
+    a.right + gap > b.left &&
+    a.top < b.bottom + gap &&
+    a.bottom + gap > b.top
+  )
+}
+
+function getOverlapScore(
+  candidate: InspectionLabelBox,
+  placed: InspectionLabelBox[]
+) {
+  return placed.reduce((score, label) => {
+    const horizontalOverlap = Math.max(
+      0,
+      Math.min(candidate.right, label.right) - Math.max(candidate.left, label.left)
+    )
+    const verticalOverlap = Math.max(
+      0,
+      Math.min(candidate.bottom, label.bottom) - Math.max(candidate.top, label.top)
+    )
+
+    return score + horizontalOverlap * verticalOverlap
+  }, 0)
 }
 
 function toInspectionRect(rect: DOMRect): InspectionRect {
@@ -1133,9 +1559,7 @@ function formatGapSummary(gaps: Record<string, InspectionGap | null>) {
 
 function formatDistance(value: number, scale: number) {
   const normalized = value / Math.max(0.01, scale)
-  const rounded = Math.abs(normalized) < 10
-    ? Number(normalized.toFixed(1))
-    : Math.round(normalized)
+  const rounded = Math.round(normalized)
 
   return `${rounded}px`
 }
