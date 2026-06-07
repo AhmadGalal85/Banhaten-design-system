@@ -4,8 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "tsc --noEmit && vite build",
-    "dev": "vite --host 127.0.0.1 --port 5173"
+    "build": "npm run test && tsc --noEmit && vite build",
+    "dev": "vite --host 127.0.0.1 --port 5173",
+    "test": "node src/app/backgrounds/backgrounds.test.mjs"
   },
   "dependencies": {
     "@fontsource/inter": "^5.2.8",
