@@ -53,16 +53,16 @@
 }
 
 .crm-column--center {
-  top: -72px;
-  left: 282px;
+  top: -180px;
+  left: 276px;
   display: grid;
   width: 650px;
-  gap: var(--bh-space-4xl-20);
+  gap: var(--bh-space-6xl-32);
 }
 
 .crm-column--right {
-  top: 20px;
-  left: 978px;
+  top: -34px;
+  left: 952px;
   width: 386px;
 }
 
@@ -206,7 +206,7 @@
   grid-template-columns: var(--bh-space-6xl-32) minmax(11rem, 1fr) minmax(13rem, auto);
   align-items: center;
   gap: var(--bh-space-xl-12);
-  min-height: 42px;
+  min-height: 46px;
 }
 
 .crm-icon-tile {
@@ -452,6 +452,7 @@
   border: 1px solid var(--crm-missing-border);
   border-radius: var(--bh-radius-xl-10);
   background: var(--crm-missing-bg);
+  margin-top: 184px;
   padding: var(--bh-space-xs-4);
 }
 

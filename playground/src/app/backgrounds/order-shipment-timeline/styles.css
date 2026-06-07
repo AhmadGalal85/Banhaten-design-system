@@ -95,7 +95,7 @@
 
 .shipment-background-canvas .shipment-layout {
   display: grid;
-  grid-template-columns: 744px minmax(0, 1fr);
+  grid-template-columns: 808px minmax(0, 1fr);
   height: calc(100% - 64px);
 }
 

@@ -6,6 +6,7 @@
   overflow: hidden;
   background: var(--bh-bg-default);
   color: var(--bh-content-default);
+  direction: ltr;
   font-family: var(--bh-font-family);
 }
 
@@ -55,7 +56,11 @@
   z-index: 0;
   overflow: hidden;
   background:
-    linear-gradient(180deg, color-mix(in srgb, var(--bh-bg-accent-sky-base) 55%, var(--bh-bg-always-dark) 45%) 0%, color-mix(in srgb, var(--bh-bg-accent-blue-default) 34%, var(--bh-bg-always-dark) 66%) 54%, var(--bh-bg-always-dark) 100%);
+    url("/references/ai-growth-marketing-background.jpg") center / 100% 100% no-repeat,
+    radial-gradient(ellipse at 6% 26%, color-mix(in srgb, var(--bh-bg-accent-amber-subtle) 84%, var(--bh-bg-always-white) 16%) 0 9%, transparent 18%),
+    radial-gradient(ellipse at 90% 13%, color-mix(in srgb, var(--bh-bg-always-dark) 54%, var(--bh-bg-accent-sky-base) 46%) 0 16%, transparent 28%),
+    radial-gradient(ellipse at 50% 88%, color-mix(in srgb, var(--bh-bg-accent-green-default) 48%, var(--bh-bg-always-dark) 52%) 0 27%, transparent 48%),
+    linear-gradient(180deg, var(--bh-bg-accent-sky-base) 0%, color-mix(in srgb, var(--bh-bg-accent-blue-default) 58%, var(--bh-bg-accent-sky-base) 42%) 48%, color-mix(in srgb, var(--bh-bg-accent-lime-soft) 32%, var(--bh-bg-always-dark) 68%) 100%);
 }
 
 .ai-growth-star-field,
@@ -64,6 +69,7 @@
 .ai-growth-flower-field {
   position: absolute;
   inset: 0;
+  display: none;
   pointer-events: none;
 }
 
@@ -130,7 +136,7 @@
   background: var(--bh-bg-default);
   box-shadow:
     var(--shadow-component-default),
-    0 24px 70px color-mix(in srgb, var(--bh-bg-always-dark) 74%, transparent);
+    0 24px 56px color-mix(in srgb, var(--bh-bg-always-dark) 24%, transparent);
 }
 
 .ai-growth-window::after {
@@ -150,6 +156,8 @@
 }
 
 .ai-growth-sidebar {
+  grid-column: 1;
+  grid-row: 1;
   min-width: 0;
   border-inline-end: 1px solid var(--bh-border-subtle);
   background: color-mix(in srgb, var(--bh-bg-default) 88%, var(--bh-bg-raised) 12%);
@@ -335,6 +343,8 @@
 }
 
 .ai-growth-main {
+  grid-column: 2;
+  grid-row: 1;
   min-width: 0;
   background: color-mix(in srgb, var(--bh-bg-default) 86%, var(--bh-bg-raised) 14%);
 }

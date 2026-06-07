@@ -157,8 +157,8 @@
 }
 
 .data-source-sidebar {
-  width: 286px;
-  flex: 0 0 286px;
+  width: 266px;
+  flex: 0 0 266px;
   border-inline-end: 1px solid var(--bh-border-subtle);
   background: var(--bh-bg-subtle);
   padding: var(--bh-space-3xl-16);
@@ -343,7 +343,7 @@
 .data-source-recent-menu {
   position: absolute;
   z-index: 5;
-  inset-block-start: 48px;
+  inset-block-start: 0;
   inset-inline-start: var(--bh-space-md-8);
   width: 286px;
   overflow: hidden;
@@ -394,8 +394,8 @@
 
 .data-source-detail {
   position: absolute;
-  inset-block-start: 182px;
-  inset-inline-start: 340px;
+  inset-block-start: 132px;
+  inset-inline-start: 248px;
   width: 640px;
 }
 

@@ -9,6 +9,8 @@ import { BackgroundMissingInventory, GapDetails } from "./inventory"
 import { backgroundTests } from "./registry"
 import { reviewModes } from "./review-modes"
 
+const defaultReviewModes = reviewModes
+
 export function BackgroundsPage({
   activeBackgroundId,
 }: {
@@ -24,7 +26,7 @@ export function BackgroundsPage({
     const selectedReviewModes = selectedTest.reviewModes as
       | readonly BackgroundReviewMode[]
       | undefined
-    if (!selectedReviewModes) return reviewModes
+    if (!selectedReviewModes) return defaultReviewModes
 
     return reviewModes.filter((mode) => selectedReviewModes.includes(mode.id))
   }, [selectedTest])

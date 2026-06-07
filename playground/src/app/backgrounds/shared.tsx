@@ -38,10 +38,12 @@ import {
   PanelLeftIcon,
   PencilLineIcon,
   PlusIcon,
+  RefreshCwIcon,
   SearchIcon,
   SendIcon,
   SparklesIcon,
   SquareIcon,
+  StarIcon,
   TagIcon,
   TargetIcon,
   ToggleLeftIcon,
@@ -132,10 +134,12 @@ export {
   PanelLeftIcon,
   PencilLineIcon,
   PlusIcon,
+  RefreshCwIcon,
   SearchIcon,
   SendIcon,
   SparklesIcon,
   SquareIcon,
+  StarIcon,
   Table,
   Tag,
   TagIcon,
@@ -225,6 +229,7 @@ export type OrderLineRow = TableRowBase & {
 export type BackgroundReviewMode =
   | "reference"
   | "implementation"
+  | "rtl"
   | "close-enough"
   | "inspection"
   | "split"
@@ -239,6 +244,7 @@ export type BackgroundGap = {
   id: string
   kind: GapKind
   label: string
+  severity?: "missing" | "approximation"
   targetId?: string
   detail: string
 }
@@ -247,6 +253,10 @@ export type BackgroundFrame = {
   compactScale?: number
   height: number
   width: number
+}
+
+export type BackgroundImplementationProps = {
+  rtl?: boolean
 }
 
 export type BackgroundTest = {
@@ -258,7 +268,8 @@ export type BackgroundTest = {
   frame: BackgroundFrame
   gapPanelTitle?: string
   referenceImage: string
-  Implementation: React.ComponentType
+  Implementation: React.ComponentType<BackgroundImplementationProps>
+  RtlImplementation?: React.ComponentType<BackgroundImplementationProps>
   gaps: BackgroundGap[]
   reviewModes?: BackgroundReviewMode[]
 }

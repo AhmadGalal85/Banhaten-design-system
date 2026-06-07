@@ -5,8 +5,8 @@
   height: var(--background-frame-height, 1152px);
   overflow: hidden;
   background:
-    radial-gradient(circle at 50% 36%, color-mix(in srgb, var(--bh-bg-raised) 42%, var(--bh-alpha-alpha-transparent)) 0 32%, var(--bh-alpha-alpha-transparent) 56%),
-    linear-gradient(180deg, color-mix(in srgb, var(--bh-bg-always-dark) 82%, var(--bh-bg-accent-amber-soft) 18%), var(--bh-bg-always-dark));
+    radial-gradient(circle at 50% 36%, rgb(74 69 61 / 0.34) 0 32%, transparent 56%),
+    linear-gradient(180deg, #3a3731 0%, #2f2d28 100%);
   color: var(--bh-content-default);
   font-family: var(--bh-font-family);
 }
@@ -54,9 +54,10 @@
   border: 1px solid var(--bh-border-subtle);
   border-radius: var(--bh-radius-3xl-16);
   background: var(--bh-bg-default);
+  filter: saturate(0.82) brightness(0.92);
   box-shadow:
     var(--shadow-component-default),
-    0 18px 46px rgb(0 0 0 / 0.28);
+    0 20px 56px rgb(0 0 0 / 0.36);
 }
 
 .school-app-window::after,

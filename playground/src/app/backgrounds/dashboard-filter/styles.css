@@ -366,8 +366,8 @@
 .dashboard-filter-popover {
   position: absolute;
   z-index: 6;
-  top: 365px;
-  left: 538px;
+  top: 308px;
+  left: 514px;
   width: 400px;
   overflow: hidden;
   border: 1px solid var(--dashboard-missing-border);
@@ -439,8 +439,8 @@
 .dashboard-status-menu {
   position: absolute;
   z-index: 7;
-  top: 736px;
-  left: 925px;
+  top: 676px;
+  left: 910px;
   width: 300px;
   border: 1px solid var(--dashboard-missing-border);
   border-radius: var(--bh-radius-3xl-16);

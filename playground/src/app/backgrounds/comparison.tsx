@@ -12,6 +12,7 @@ import {
 } from "./shared"
 import { getGapAlternative } from "./gap-alternatives"
 import { reviewModes } from "./review-modes"
+import { translateBackgroundText } from "./rtl-translations"
 
 export function BackgroundComparison({
   mode,
@@ -39,6 +40,7 @@ export function BackgroundComparison({
       closeEnough={mode === "close-enough"}
       inspection={mode === "inspection"}
       test={test}
+      variant={mode === "rtl" ? "rtl" : "implementation"}
     />
   )
 }
@@ -86,7 +88,7 @@ function SplitComparisonFrame({ test }: { test: BackgroundTest }) {
       </div>
 
       <div className="background-slider-layer background-slider-implementation">
-        <Implementation />
+        <Implementation rtl={false} />
       </div>
 
       <div className="background-slider-divider" aria-hidden="true">
@@ -138,13 +140,24 @@ function ImplementationFrame({
   compact = false,
   inspection = false,
   test,
+  variant = "implementation",
 }: {
   closeEnough?: boolean
   compact?: boolean
   inspection?: boolean
   test: BackgroundTest
+  variant?: "implementation" | "rtl"
 }) {
-  const Implementation = test.Implementation
+  const isRtl = variant === "rtl"
+  const Implementation =
+    isRtl ? test.RtlImplementation || test.Implementation : test.Implementation
+  const scaleRef = React.useRef<HTMLDivElement>(null)
+
+  React.useLayoutEffect(() => {
+    if (!isRtl || !scaleRef.current) return
+
+    translateBackgroundText(scaleRef.current)
+  }, [isRtl, test.id])
 
   return (
     <div
@@ -153,11 +166,20 @@ function ImplementationFrame({
         compact && "background-preview-frame--compact"
       )}
       data-background-close-enough={closeEnough ? "true" : "false"}
+      data-background-direction={isRtl ? "rtl" : "ltr"}
       data-background-inspection={inspection ? "true" : "false"}
+      data-background-rtl={isRtl ? "true" : "false"}
+      dir={isRtl ? "rtl" : "ltr"}
       style={getFrameStyle(test.frame)}
     >
-      <div className="background-preview-scale">
-        <Implementation />
+      <div
+        className="background-preview-scale"
+        dir={isRtl ? "rtl" : "ltr"}
+        key={`${test.id}-${variant}`}
+        lang={isRtl ? "ar" : "en"}
+        ref={scaleRef}
+      >
+        <Implementation rtl={isRtl} />
       </div>
     </div>
   )

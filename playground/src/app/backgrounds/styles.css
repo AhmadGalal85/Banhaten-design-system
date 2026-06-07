@@ -855,11 +855,67 @@
   }
 }
 
-:is(.background-preview-frame, .background-slider-frame):not([data-background-inspection="true"]) :is(.ai-growth-gap, .mcp-gap, .investor-gap, .refund-simulation-gap, .profile-menu-gap, .model-overview-gap, .data-source-gap, .school-gap, .shipment-gap) {
+:is(.background-preview-frame[data-background-inspection="true"], .missing-preview-stage) :is([data-gap="icon asset"], [data-gap="image asset"], [data-gap="token"], [data-gap="approximation"]) {
+  --ai-growth-gap-bg: var(--bh-bg-accent-purple-default);
+  --ai-growth-gap-border: var(--bh-border-accent-purple-strong);
+  --mcp-gap-bg: var(--bh-bg-accent-purple-default);
+  --mcp-gap-border: var(--bh-border-accent-purple-strong);
+  --benefits-gap-bg: var(--bh-bg-accent-purple-default);
+  --benefits-gap-border: var(--bh-border-accent-purple-strong);
+  --billing-gap-bg: var(--bh-bg-accent-purple-default);
+  --billing-gap-border: var(--bh-border-accent-purple-strong);
+  --membership-gap-bg: var(--bh-bg-accent-purple-default);
+  --membership-gap-border: var(--bh-border-accent-purple-strong);
+  --investor-gap-bg: var(--bh-bg-accent-purple-default);
+  --investor-gap-border: var(--bh-border-accent-purple-strong);
+  --refund-gap-bg: var(--bh-bg-accent-purple-default);
+  --refund-gap-border: var(--bh-border-accent-purple-strong);
+  --email-gap-bg: var(--bh-bg-accent-purple-default);
+  --email-gap-border: var(--bh-border-accent-purple-strong);
+  --crm-missing-bg: var(--bh-bg-accent-purple-subtle);
+  --crm-missing-border: var(--bh-border-accent-purple-subtle);
+  --crm-missing-border-strong: var(--bh-border-accent-purple-strong);
+  --crm-missing-content: var(--bh-content-accent-purple-strong);
+  --profile-gap-bg: var(--bh-bg-accent-purple-default);
+  --profile-gap-border: var(--bh-border-accent-purple-strong);
+  --dashboard-missing-bg: var(--bh-bg-accent-purple-subtle);
+  --dashboard-missing-border: var(--bh-border-accent-purple-subtle);
+  --dashboard-missing-border-strong: var(--bh-border-accent-purple-strong);
+  --dashboard-missing-content: var(--bh-content-accent-purple-strong);
+  --shipment-gap-bg: var(--bh-bg-accent-purple-subtle);
+  --shipment-gap-border: var(--bh-border-accent-purple-subtle);
+  --shipment-gap-border-strong: var(--bh-border-accent-purple-strong);
+  --shipment-gap-content: var(--bh-content-accent-purple-strong);
+  --shipment-missing-bg: var(--bh-bg-accent-purple-subtle);
+  --shipment-missing-border: var(--bh-border-accent-purple-subtle);
+  --shipment-missing-border-strong: var(--bh-border-accent-purple-strong);
+  --shipment-missing-content: var(--bh-content-accent-purple-strong);
+  --model-overview-gap-bg: var(--bh-bg-accent-purple-default);
+  --model-overview-gap-border: var(--bh-border-accent-purple-strong);
+  --data-source-gap-bg: var(--bh-bg-accent-purple-default);
+  --data-source-gap-border: var(--bh-border-accent-purple-strong);
+  --school-gap-border: var(--bh-border-accent-purple-strong);
+  --transaction-gap-bg: var(--bh-bg-accent-purple-default);
+  --transaction-gap-border: var(--bh-border-accent-purple-strong);
+  --investment-gap-bg: var(--bh-bg-accent-purple-default);
+  --investment-gap-border: var(--bh-border-accent-purple-strong);
+  --plan-review-gap-bg: var(--bh-bg-accent-purple-default);
+  --plan-review-gap-border: var(--bh-border-accent-purple-strong);
+  --nutrition-gap-bg: var(--bh-bg-accent-purple-default);
+  --nutrition-gap-border: var(--bh-border-accent-purple-strong);
+  outline-color: var(--bh-border-accent-purple-strong) !important;
+}
+
+:is(.background-preview-frame[data-background-inspection="true"], .missing-preview-stage) :is([data-gap="icon asset"], [data-gap="image asset"], [data-gap="token"], [data-gap="approximation"])::after {
+  background: var(--bh-bg-accent-purple-default) !important;
+  color: var(--bh-bg-always-white) !important;
+}
+
+:is(.background-preview-frame, .background-slider-frame):not([data-background-inspection="true"]) :is(.ai-growth-gap, .mcp-gap, .benefits-gap, .billing-gap, .membership-goals-gap, .investor-gap, .refund-simulation-gap, .profile-menu-gap, .model-overview-gap, .data-source-gap, .school-gap, .shipment-gap, .audit-log-gap, .transaction-gap, .investment-gap, .inference-gap, .inference-approx, .plan-review-gap, .nutrition-gap) {
   outline: none;
 }
 
-:is(.background-preview-frame, .background-slider-frame):not([data-background-inspection="true"]) :is(.ai-growth-gap, .mcp-gap, .investor-gap, .refund-simulation-gap, .profile-menu-gap, .model-overview-gap, .data-source-gap, .school-gap, .shipment-gap)::after {
+:is(.background-preview-frame, .background-slider-frame):not([data-background-inspection="true"]) :is(.ai-growth-gap, .mcp-gap, .benefits-gap, .billing-gap, .membership-goals-gap, .investor-gap, .refund-simulation-gap, .profile-menu-gap, .model-overview-gap, .data-source-gap, .school-gap, .shipment-gap, .audit-log-gap, .transaction-gap, .investment-gap, .inference-gap, .inference-approx, .plan-review-gap, .nutrition-gap)::after {
   content: none;
 }
 
@@ -873,6 +929,24 @@
   --mcp-gap-bg: var(--bh-bg-subtle);
   --mcp-gap-border: var(--bh-border-subtle);
   --mcp-gap-content: var(--bh-content-subtle);
+}
+
+:is(.background-preview-frame, .background-slider-frame):not([data-background-inspection="true"]) .benefits-gap {
+  --benefits-gap-bg: var(--bh-bg-subtle);
+  --benefits-gap-border: var(--bh-border-subtle);
+  --benefits-gap-content: var(--bh-content-subtle);
+}
+
+:is(.background-preview-frame, .background-slider-frame):not([data-background-inspection="true"]) .billing-gap {
+  --billing-gap-bg: var(--bh-bg-subtle);
+  --billing-gap-border: var(--bh-border-subtle);
+  --billing-gap-content: var(--bh-content-subtle);
+}
+
+:is(.background-preview-frame, .background-slider-frame):not([data-background-inspection="true"]) .membership-goals-gap {
+  --membership-gap-bg: var(--bh-bg-subtle);
+  --membership-gap-border: var(--bh-border-subtle);
+  --membership-gap-content: var(--bh-content-subtle);
 }
 
 :is(.background-preview-frame, .background-slider-frame):not([data-background-inspection="true"]) .investor-gap {
@@ -953,4 +1027,28 @@
   --shipment-gap-border: var(--bh-border-subtle);
   --shipment-gap-border-strong: var(--bh-border-default);
   --shipment-gap-content: var(--bh-content-subtle);
+}
+
+:is(.background-preview-frame, .background-slider-frame):not([data-background-inspection="true"]) .transaction-gap {
+  --transaction-gap-bg: var(--bh-bg-subtle);
+  --transaction-gap-border: var(--bh-border-subtle);
+  --transaction-gap-content: var(--bh-content-subtle);
+}
+
+:is(.background-preview-frame, .background-slider-frame):not([data-background-inspection="true"]) .investment-gap {
+  --investment-gap-bg: var(--bh-bg-subtle);
+  --investment-gap-border: var(--bh-border-subtle);
+  --investment-gap-content: var(--bh-content-subtle);
+}
+
+:is(.background-preview-frame, .background-slider-frame):not([data-background-inspection="true"]) .plan-review-gap {
+  --plan-review-gap-bg: var(--bh-bg-subtle);
+  --plan-review-gap-border: var(--bh-border-subtle);
+  --plan-review-gap-content: var(--bh-content-subtle);
+}
+
+:is(.background-preview-frame, .background-slider-frame):not([data-background-inspection="true"]) .nutrition-gap {
+  --nutrition-gap-bg: var(--bh-bg-subtle);
+  --nutrition-gap-border: var(--bh-border-subtle);
+  --nutrition-gap-content: var(--bh-content-subtle);
 }

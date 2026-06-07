@@ -41,15 +41,8 @@ export function MissingItemsPage() {
   )
   const selectedEntry =
     entries.find((entry) => entry.id === selectedEntryId) || entries[0]
-  const componentMissing = entries.filter(
-    (entry) =>
-      entry.gap.kind === "component" ||
-      entry.gap.kind === "layout/composition pattern"
-  ).length
-  const assetMissing = entries.filter(
-    (entry) =>
-      entry.gap.kind === "icon asset" || entry.gap.kind === "image asset"
-  ).length
+  const trueMissing = entries.filter((entry) => isMissingGap(entry.gap)).length
+  const approximations = entries.length - trueMissing
 
   return (
     <section
@@ -64,14 +57,14 @@ export function MissingItemsPage() {
         </div>
         <div
           className="background-inventory__summary"
-          aria-label={`${entries.length} total missing; ${componentMissing} components and patterns; ${assetMissing} assets`}
+          aria-label={`${entries.length} total marked; ${trueMissing} true missing; ${approximations} approximations`}
         >
           <strong>{entries.length}</strong>
-          <span>total missing</span>
-          <strong>{componentMissing}</strong>
-          <span>components/patterns</span>
-          <strong>{assetMissing}</strong>
-          <span>assets</span>
+          <span>total marked</span>
+          <strong>{trueMissing}</strong>
+          <span>true missing</span>
+          <strong>{approximations}</strong>
+          <span>approximations</span>
         </div>
       </header>
 
@@ -82,7 +75,7 @@ export function MissingItemsPage() {
               <h3>Missing items</h3>
               <p>
                 Select an item to crop the rendered test around that specific
-                missing marker.
+                red or purple marker.
               </p>
             </div>
             <Badge badgeStyle="light" color="danger">
@@ -135,7 +128,7 @@ function MissingItemRow({
         <span>{entry.gap.label}</span>
         <small>{entry.test.title}</small>
       </span>
-      <Badge badgeStyle="light" color="danger">
+      <Badge badgeStyle="light" color={isMissingGap(entry.gap) ? "danger" : "purple"}>
         {entry.gap.kind}
       </Badge>
     </button>
@@ -238,7 +231,7 @@ function MissingItemPreview({ entry }: { entry: MissingInventoryEntry }) {
           <p>{entry.test.title}</p>
           <h3>{entry.gap.label}</h3>
         </div>
-        <Badge badgeStyle="light" color="danger">
+        <Badge badgeStyle="light" color={isMissingGap(entry.gap) ? "danger" : "purple"}>
           {entry.gap.kind}
         </Badge>
       </header>
@@ -261,10 +254,10 @@ function MissingItemPreview({ entry }: { entry: MissingInventoryEntry }) {
             } as React.CSSProperties
           }
         >
-          <Implementation />
+          <Implementation rtl={false} />
         </div>
         <span className="missing-preview-viewport__label">
-          Cropped missing item
+          Cropped marked item
         </span>
       </div>
 
@@ -377,24 +370,21 @@ function clamp(value: number, min: number, max: number) {
 }
 
 export function BackgroundMissingInventory({ tests }: { tests: BackgroundTest[] }) {
-  const totalMissing = tests.reduce((total, test) => total + test.gaps.length, 0)
-  const componentMissing = tests.reduce(
-    (total, test) =>
-      total +
-      test.gaps.filter(
-        (gap) =>
-          gap.kind === "component" || gap.kind === "layout/composition pattern"
-      ).length,
+  const testsWithMarked = tests
+    .map((test) => ({
+      markedGaps: test.gaps,
+      test,
+    }))
+    .filter(({ markedGaps }) => markedGaps.length > 0)
+  const totalMarked = testsWithMarked.reduce(
+    (total, { markedGaps }) => total + markedGaps.length,
     0
   )
-  const assetMissing = tests.reduce(
-    (total, test) =>
-      total +
-      test.gaps.filter(
-        (gap) => gap.kind === "icon asset" || gap.kind === "image asset"
-      ).length,
+  const trueMissing = tests.reduce(
+    (total, test) => total + test.gaps.filter(isMissingGap).length,
     0
   )
+  const approximations = totalMarked - trueMissing
 
   return (
     <div className="background-inventory">
@@ -405,38 +395,40 @@ export function BackgroundMissingInventory({ tests }: { tests: BackgroundTest[] 
         </div>
         <div
           className="background-inventory__summary"
-          aria-label={`${totalMissing} total missing; ${componentMissing} components and patterns; ${assetMissing} assets`}
+          aria-label={`${totalMarked} total marked; ${trueMissing} true missing; ${approximations} approximations`}
         >
-          <strong>{totalMissing}</strong>
-          <span>total missing</span>
-          <strong>{componentMissing}</strong>
-          <span>components/patterns</span>
-          <strong>{assetMissing}</strong>
-          <span>assets</span>
+          <strong>{totalMarked}</strong>
+          <span>total marked</span>
+          <strong>{trueMissing}</strong>
+          <span>true missing</span>
+          <strong>{approximations}</strong>
+          <span>approximations</span>
         </div>
       </header>
 
       <p className="background-inventory__intro">
-        Every red-marked fallback from the background tests is listed below. The
-        alternative column records the closest Banhaten component, foundation
-        primitive, token, or asset placeholder that can recreate the look today.
+        Every marked fallback from the background tests is listed below. Red marks
+        true missing reusable items, while purple marks close local compositions
+        made from existing Banhaten primitives. The alternative column records the
+        closest component, foundation primitive, token, or asset placeholder that
+        can recreate the look today.
       </p>
 
       <div className="background-inventory__sections">
-        {tests.map((test) => (
+        {testsWithMarked.map(({ markedGaps, test }) => (
           <section className="background-inventory-section" key={test.id}>
             <header className="background-inventory-section__header">
               <div>
                 <h3>{test.title}</h3>
                 <p>{test.description}</p>
               </div>
-              <Badge badgeStyle="light" color="danger">
-                {test.gaps.length} missing
+              <Badge badgeStyle="light" color="purple">
+                {markedGaps.length} marked
               </Badge>
             </header>
 
             <div className="background-gap-list background-gap-list--inventory">
-              {test.gaps.map((gap) => (
+              {markedGaps.map((gap) => (
                 <GapRow gap={gap} key={`${test.id}-${gap.kind}-${gap.label}`} />
               ))}
             </div>
@@ -459,7 +451,8 @@ export function GapDetails({
       <div className="background-gap-card__header">
         <h3>{title}</h3>
         <p>
-          Red marks a local fallback in the Banhaten recreation. Each item names
+          Red marks a true missing reusable item. Purple marks a local composition
+          that gets close with existing Banhaten primitives. Each item names
           whether the design system is missing a component, icon asset, image
           asset, token, or layout/composition pattern.
         </p>
@@ -477,7 +470,7 @@ export function GapDetails({
 function GapRow({ gap }: { gap: BackgroundGap }) {
   return (
     <article className="background-gap-row">
-      <Badge badgeStyle="light" color="danger">
+      <Badge badgeStyle="light" color={isMissingGap(gap) ? "danger" : "purple"}>
         {gap.kind}
       </Badge>
       <div>
@@ -489,5 +482,13 @@ function GapRow({ gap }: { gap: BackgroundGap }) {
         </div>
       </div>
     </article>
+  )
+}
+
+function isMissingGap(gap: BackgroundGap) {
+  if (gap.severity) return gap.severity === "missing"
+
+  return (
+    gap.kind === "component" || gap.kind === "layout/composition pattern"
   )
 }
