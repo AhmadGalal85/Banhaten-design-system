@@ -70,9 +70,9 @@ export function BackgroundsPage({
               <ButtonGroupItem
                 aria-pressed={activeReviewMode === mode.id}
                 className="background-review-toggle__item"
-                data-active={activeReviewMode === mode.id ? "true" : "false"}
                 key={mode.id}
                 onClick={() => setReviewMode(mode.id)}
+                state={activeReviewMode === mode.id ? "active" : undefined}
               >
                 {mode.label}
               </ButtonGroupItem>
@@ -80,7 +80,11 @@ export function BackgroundsPage({
           </ButtonGroup>
         </div>
 
-        <BackgroundComparison mode={activeReviewMode} test={selectedTest} />
+        <BackgroundComparison
+          key={`${selectedTest.id}-${activeReviewMode}`}
+          mode={activeReviewMode}
+          test={selectedTest}
+        />
 
         <GapDetails gaps={selectedTest.gaps} title={selectedTest.gapPanelTitle} />
       </div>

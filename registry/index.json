@@ -190,7 +190,7 @@
       "examples": ["examples/button-demo.tsx"]
     },
     "button-group": {
-      "description": "Connected Button Group primitive with seven-item default and icon-only layouts, md/sm/xs size scale, reusable surface shadow, dividers, and RTL-safe content spacing.",
+      "description": "Connected Button Group primitive with seven-item default and icon-only layouts, md/sm/xs size scale, reusable surface shadow, dividers, RTL-safe content spacing, and tokenized default, hover, pressed, active, focus, and disabled states.",
       "dependencies": {
         "@radix-ui/react-slot": "^1.2.3",
         "class-variance-authority": "^0.7.1"
@@ -200,7 +200,7 @@
       "sizes": ["md", "sm", "xs"],
       "rtl": {
         "inheritsDirection": true,
-        "itemSizing": "LTR default items keep the fixed Figma widths; RTL default items size to their Arabic content with the same logical padding. Icon-only groups keep the same square dimensions.",
+        "itemSizing": "LTR and RTL default items keep their fixed Figma matrix widths. Icon-only groups keep the same square dimensions.",
         "spacing": "Uses logical dividers and inherited flex direction so item order, icon order, padding, and separators follow LTR or RTL."
       },
       "files": [

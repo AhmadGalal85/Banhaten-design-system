@@ -32,7 +32,10 @@ import {
 const buttonGroupStates = [
   { id: "default", label: "Default" },
   { id: "hover", label: "Hover" },
+  { id: "pressed", label: "Pressed" },
+  { id: "active", label: "Active" },
   { id: "focused", label: "Focused" },
+  { id: "disabled", label: "Disabled" },
 ] as const
 
 type ButtonGroupState = (typeof buttonGroupStates)[number]["id"]
@@ -48,7 +51,7 @@ export function ButtonGroupPage({
     <section id="button-group" className="pb-8">
       <ComponentPageHeader
         title="Button Group"
-        description="Focused inspection page for Figma node 390:12616: connected seven-item groups, default and icon-only modes, md/sm/xs sizing, dividers, shadow, and RTL widths."
+        description="Focused inspection page for Figma node 390:12399: connected Button Group items across default and icon-only modes, md/sm/xs sizing, dividers, shadows, RTL widths, and interaction states."
       />
 
       <ButtonGroupZoomInspector direction={direction} tokens={tokens} />
@@ -56,7 +59,7 @@ export function ButtonGroupPage({
       <section id="button-group-matrix" className="border-b border-border py-8">
         <SectionHeader
           title="Figma Matrix"
-          description="The 12 variants from the component set: default and icon-only rows across md, sm, xs, LTR, and RTL."
+          description="Button Group size, mode, and direction coverage for connected seven-item rows."
         />
 
         <div className="mt-5 grid gap-5 xl:grid-cols-2">
@@ -96,6 +99,53 @@ export function ButtonGroupPage({
                     />
                   </React.Fragment>
                 ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="button-group-states" className="border-b border-border py-8">
+        <SectionHeader
+          title="Interaction States"
+          description="Forced state previews matching the Figma item states, plus keyboard focus."
+        />
+
+        <div className="mt-5 grid gap-4 xl:grid-cols-2">
+          {buttonGroupStates.map((state) => (
+            <div
+              key={state.id}
+              className="min-w-0 rounded-md border border-border bg-card p-4"
+            >
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                  <h3 className="text-sm font-semibold">{state.label}</h3>
+                  <p className="text-xs text-muted-foreground">
+                    {getButtonGroupStateSummary(state.id)}
+                  </p>
+                </div>
+                <p className="text-xs text-muted-foreground">
+                  {getButtonGroupStateAttributeLabel(state.id)}
+                </p>
+              </div>
+
+              <div className="mt-4 grid gap-3">
+                <div className="min-w-0 overflow-x-auto rounded-md bg-background p-3">
+                  <ButtonGroupPreview
+                    direction="ltr"
+                    mode="default"
+                    size="md"
+                    state={state.id}
+                  />
+                </div>
+                <div className="min-w-0 overflow-x-auto rounded-md bg-background p-3">
+                  <ButtonGroupPreview
+                    direction="rtl"
+                    mode="iconOnly"
+                    size="sm"
+                    state={state.id}
+                  />
+                </div>
               </div>
             </div>
           ))}
@@ -223,7 +273,7 @@ function ButtonGroupZoomInspector({
           <PropertySection title="Component">
             <InspectorPropertyRows
               rows={[
-                ["Figma node", "390:12616"],
+                ["Figma node", "390:12399"],
                 ["Size", selectedSize.label],
                 ["Mode", mode],
                 ["Direction", previewDirection.toUpperCase()],
@@ -351,7 +401,9 @@ function ButtonGroupPreview({
   dataAudit?: boolean
 }) {
   const label = getButtonGroupLabel(direction)
-  const stateAttr = state === "default" ? undefined : state
+  const forcedState = state === "default" ? undefined : state
+  const disabled = state === "disabled"
+  const pressed = state === "active"
 
   return (
     <ButtonGroup
@@ -366,10 +418,13 @@ function ButtonGroupPreview({
         <ButtonGroupItem
           key={`${direction}-${mode}-${size}-${index}`}
           aria-label={mode === "iconOnly" ? `Action ${index + 1}` : undefined}
-          data-state={stateAttr}
+          aria-pressed={pressed || undefined}
+          disabled={disabled}
+          state={forcedState}
         >
           <PlusIcon data-icon="inline-start" />
           {mode === "default" ? label : null}
+          {mode === "default" ? <PlusIcon data-icon="inline-end" /> : null}
         </ButtonGroupItem>
       ))}
     </ButtonGroup>
@@ -433,6 +488,19 @@ function getButtonGroupLabel(direction: ButtonGroupDirection) {
     buttonGroupDirections.find((item) => item.id === direction)?.text ||
     "Button"
   )
+}
+
+function getButtonGroupStateSummary(state: ButtonGroupState) {
+  if (state === "hover") return "Light ghost fill with subtle content."
+  if (state === "pressed") return "Pressed ghost fill with subtle content."
+  if (state === "active") return "Active ghost fill with default content."
+  if (state === "focused") return "Keyboard focus ring around the item."
+  if (state === "disabled") return "Transparent fill with disabled content."
+  return "Transparent fill with subtle content."
+}
+
+function getButtonGroupStateAttributeLabel(state: ButtonGroupState) {
+  return state === "default" ? "data-state omitted" : `data-state="${state}"`
 }
 
 function getButtonGroupItemWidth(

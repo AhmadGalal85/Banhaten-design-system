@@ -471,24 +471,14 @@
 }
 
 .background-review-toggle {
-  max-width: 100%;
+  inline-size: max-content;
+  max-inline-size: 100%;
   overflow-x: auto;
   scrollbar-width: none;
 }
 
 .background-review-toggle::-webkit-scrollbar {
   display: none;
-}
-
-.background-review-toggle__item {
-  width: auto;
-  min-width: var(--bh-button-group-sm-item-width);
-  padding-inline: var(--bh-space-xl-12);
-}
-
-.background-review-toggle__item[data-active="true"] {
-  background: var(--bh-bg-brand-subtle);
-  color: var(--bh-content-brand-default);
 }
 
 .background-preview-frame {
@@ -841,17 +831,6 @@
 
   .background-review-toolbar {
     justify-content: flex-start;
-  }
-
-  .background-review-toggle {
-    width: 100%;
-  }
-
-  .background-review-toggle__item {
-    width: auto;
-    min-width: 0;
-    flex: 1 1 0;
-    padding-inline: var(--bh-space-sm-6);
   }
 }
 

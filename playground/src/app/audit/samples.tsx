@@ -93,7 +93,10 @@ function RadioCardPreview({
 const buttonGroupStates = [
   { id: "default", label: "Default" },
   { id: "hover", label: "Hover" },
+  { id: "pressed", label: "Pressed" },
+  { id: "active", label: "Active" },
   { id: "focused", label: "Focused" },
+  { id: "disabled", label: "Disabled" },
 ] as const
 
 type ButtonGroupState = (typeof buttonGroupStates)[number]["id"]
@@ -112,7 +115,9 @@ function ButtonGroupPreview({
   dataAudit?: boolean
 }) {
   const label = getButtonGroupLabel(direction)
-  const stateAttr = state === "default" ? undefined : state
+  const forcedState = state === "default" ? undefined : state
+  const disabled = state === "disabled"
+  const pressed = state === "active"
 
   return (
     <ButtonGroup
@@ -127,10 +132,13 @@ function ButtonGroupPreview({
         <ButtonGroupItem
           key={`${direction}-${mode}-${size}-${index}`}
           aria-label={mode === "iconOnly" ? `Action ${index + 1}` : undefined}
-          data-state={stateAttr}
+          aria-pressed={pressed || undefined}
+          disabled={disabled}
+          state={forcedState}
         >
           <PlusIcon data-icon="inline-start" />
           {mode === "default" ? label : null}
+          {mode === "default" ? <PlusIcon data-icon="inline-end" /> : null}
         </ButtonGroupItem>
       ))}
     </ButtonGroup>

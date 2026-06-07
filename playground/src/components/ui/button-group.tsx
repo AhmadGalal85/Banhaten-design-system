@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils"
 
 type ButtonGroupSize = "md" | "sm" | "xs"
 type ButtonGroupMode = "default" | "iconOnly"
+type ButtonGroupItemState = "default" | "hover" | "focused" | "pressed" | "active" | "disabled"
 
 type ButtonGroupContextValue = {
   size: ButtonGroupSize
@@ -34,7 +35,7 @@ const buttonGroupVariants = cva(
 )
 
 const buttonGroupItemVariants = cva(
-  "relative inline-flex shrink-0 items-center justify-center whitespace-nowrap bg-transparent text-[length:var(--bh-text-button-font-size)] font-[var(--bh-text-button-font-weight)] leading-[var(--bh-text-button-line-height)] tracking-[var(--bh-text-button-letter-spacing)] text-[var(--bh-button-group-content)] outline-none transition-[background-color,box-shadow,color] before:absolute before:inset-y-0 before:start-0 before:w-px before:bg-[var(--bh-button-group-divider)] before:content-[''] first:before:hidden hover:bg-[var(--bh-button-group-item-hover)] focus-visible:z-10 focus-visible:shadow-[var(--shadow-button-group-focus)] data-[state=hover]:bg-[var(--bh-button-group-item-hover)] data-[state=focused]:z-10 data-[state=focused]:shadow-[var(--shadow-button-group-focus)] disabled:pointer-events-none disabled:text-[var(--bh-content-disabled)] data-[state=disabled]:pointer-events-none data-[state=disabled]:text-[var(--bh-content-disabled)] [&_svg]:pointer-events-none [&_svg]:size-[var(--bh-button-group-icon-size)] [&_svg]:shrink-0 rtl:[&_svg[data-rtl-flip='true']]:-scale-x-100",
+  "relative inline-flex shrink-0 items-center justify-center whitespace-nowrap bg-[var(--bh-button-group-item-bg)] text-[length:var(--bh-text-button-font-size)] font-[var(--bh-text-button-font-weight)] leading-[var(--bh-text-button-line-height)] tracking-[var(--bh-text-button-letter-spacing)] text-[var(--bh-button-group-content)] outline-none transition-[background-color,box-shadow,color] before:absolute before:inset-y-0 before:start-0 before:w-px before:bg-[var(--bh-button-group-divider)] before:content-[''] first:before:hidden hover:bg-[var(--bh-button-group-item-hover-bg)] active:bg-[var(--bh-button-group-item-pressed-bg)] focus-visible:z-10 focus-visible:shadow-[var(--shadow-button-group-focus)] aria-[pressed=true]:bg-[var(--bh-button-group-item-active-bg)] aria-[pressed=true]:text-[var(--bh-button-group-content-active)] data-[active=true]:bg-[var(--bh-button-group-item-active-bg)] data-[active=true]:text-[var(--bh-button-group-content-active)] data-[state=hover]:bg-[var(--bh-button-group-item-hover-bg)] data-[state=focused]:z-10 data-[state=focused]:shadow-[var(--shadow-button-group-focus)] data-[state=pressed]:bg-[var(--bh-button-group-item-pressed-bg)] data-[state=active]:bg-[var(--bh-button-group-item-active-bg)] data-[state=active]:text-[var(--bh-button-group-content-active)] disabled:pointer-events-none disabled:bg-[var(--bh-button-group-item-disabled-bg)] disabled:text-[var(--bh-button-group-content-disabled)] data-[state=disabled]:pointer-events-none data-[state=disabled]:bg-[var(--bh-button-group-item-disabled-bg)] data-[state=disabled]:text-[var(--bh-button-group-content-disabled)] [&_svg]:pointer-events-none [&_svg]:size-[var(--bh-button-group-icon-size)] [&_svg]:shrink-0 rtl:[&_svg[data-rtl-flip='true']]:-scale-x-100",
   {
     variants: {
       size: {
@@ -52,19 +53,19 @@ const buttonGroupItemVariants = cva(
         size: "md",
         mode: "default",
         class:
-          "w-[var(--bh-button-group-md-item-width)] px-[var(--bh-button-group-md-padding-x)] rtl:w-auto",
+          "w-[var(--bh-button-group-md-item-width)] px-[var(--bh-button-group-md-padding-x)] rtl:w-[var(--bh-button-group-md-item-rtl-width)]",
       },
       {
         size: "sm",
         mode: "default",
         class:
-          "w-[var(--bh-button-group-sm-item-width)] px-[var(--bh-button-group-sm-padding-x)] rtl:w-auto",
+          "w-[var(--bh-button-group-sm-item-width)] px-[var(--bh-button-group-sm-padding-x)] rtl:w-[var(--bh-button-group-sm-item-rtl-width)]",
       },
       {
         size: "xs",
         mode: "default",
         class:
-          "w-[var(--bh-button-group-xs-item-width)] px-[var(--bh-button-group-xs-padding-x)] rtl:w-auto",
+          "w-[var(--bh-button-group-xs-item-width)] px-[var(--bh-button-group-xs-padding-x)] rtl:w-[var(--bh-button-group-xs-item-rtl-width)]",
       },
       {
         size: "md",
@@ -132,6 +133,7 @@ function ButtonGroup({
 type ButtonGroupItemProps = React.ComponentProps<"button"> &
   VariantProps<typeof buttonGroupItemVariants> & {
     asChild?: boolean
+    state?: ButtonGroupItemState
   }
 
 function ButtonGroupItem({
@@ -140,8 +142,11 @@ function ButtonGroupItem({
   mode,
   asChild = false,
   children,
+  state,
   type,
   "aria-label": ariaLabel,
+  disabled,
+  "aria-pressed": ariaPressed,
   ...props
 }: ButtonGroupItemProps) {
   const context = React.useContext(buttonGroupContext)
@@ -154,9 +159,11 @@ function ButtonGroupItem({
   return (
     <Comp
       aria-label={accessibleLabel}
+      aria-pressed={ariaPressed}
       data-mode={selectedMode}
       data-size={selectedSize}
       data-slot="button-group-item"
+      data-state={disabled ? "disabled" : state === "default" ? undefined : state}
       className={cn(
         buttonGroupItemVariants({
           size: selectedSize,
@@ -165,6 +172,7 @@ function ButtonGroupItem({
         })
       )}
       {...(!asChild ? { type: type || "button" } : {})}
+      {...(!asChild ? { disabled } : {})}
       {...props}
     >
       {asChild ? children : (
@@ -220,4 +228,10 @@ function getTextAlternative(children: React.ReactNode) {
 }
 
 export { ButtonGroup, ButtonGroupItem, buttonGroupVariants, buttonGroupItemVariants }
-export type { ButtonGroupItemProps, ButtonGroupMode, ButtonGroupProps, ButtonGroupSize }
+export type {
+  ButtonGroupItemProps,
+  ButtonGroupItemState,
+  ButtonGroupMode,
+  ButtonGroupProps,
+  ButtonGroupSize,
+}
