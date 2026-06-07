@@ -11,18 +11,24 @@ const srcRoot = path.join(playgroundRoot, "src")
 const backgroundsDir = path.join(srcRoot, "app", "backgrounds")
 
 const failures = []
+const expectedReviewModes = ["implementation", "rtl", "reference", "inspection", "split"]
 
 const registryPath = path.join(backgroundsDir, "registry.ts")
 const navigationPath = path.join(srcRoot, "app", "navigation.tsx")
 const routerPath = path.join(srcRoot, "app", "page-router.tsx")
+const reviewModesPath = path.join(backgroundsDir, "review-modes.ts")
+const backgroundPagesPath = path.join(backgroundsDir, "pages.tsx")
 
 const registrySource = readFile(registryPath)
 const navigationSource = readFile(navigationPath)
 const routerSource = readFile(routerPath)
+const reviewModesSource = readFile(reviewModesPath)
+const backgroundPagesSource = readFile(backgroundPagesPath)
 const registryFile = parseSource(registryPath, registrySource)
 const backgroundTests = extractBackgroundTests(registryFile)
 
 validateRegistry(backgroundTests)
+validateReviewModeContracts(backgroundTests, reviewModesSource, backgroundPagesSource)
 validateRouteAndNavigationContracts(registrySource, navigationSource, routerSource)
 validateGapTargets(backgroundTests)
 
@@ -79,6 +85,8 @@ function extractBackgroundTests(sourceFile) {
     const href = readStringProperty(testObject, "href")
     const title = readStringProperty(testObject, "title")
     const aliases = readStringArrayProperty(testObject, "aliases")
+    const referenceImage = readStringProperty(testObject, "referenceImage")
+    const reviewModes = readStringArrayProperty(testObject, "reviewModes")
     const gapsProperty = readProperty(testObject, "gaps")
     const gapsInitializer = gapsProperty
       ? unwrapExpression(gapsProperty.initializer)
@@ -87,6 +95,7 @@ function extractBackgroundTests(sourceFile) {
     if (!id) fail(`backgroundTests[${testIndex}] is missing id`)
     if (!href) fail(`backgroundTests[${testIndex}] is missing href`)
     if (!title) fail(`backgroundTests[${testIndex}] is missing title`)
+    if (!referenceImage) fail(`${id || `backgroundTests[${testIndex}]`} is missing referenceImage`)
     if (!gapsInitializer || !ts.isArrayLiteralExpression(gapsInitializer)) {
       fail(`${id || `backgroundTests[${testIndex}]`} is missing gaps array`)
     }
@@ -97,6 +106,8 @@ function extractBackgroundTests(sourceFile) {
         href,
         id,
         index: testIndex,
+        referenceImage,
+        reviewModes,
         title,
         gaps:
           gapsInitializer && ts.isArrayLiteralExpression(gapsInitializer)
@@ -143,6 +154,21 @@ function validateRegistry(tests) {
       fail(`${test.id} href must be "${expectedHref}", found "${test.href}"`)
     }
 
+    if (test.referenceImage) {
+      if (!test.referenceImage.startsWith("/references/")) {
+        fail(`${test.id} referenceImage must live under /references/`)
+      }
+
+      const referencePath = path.join(
+        playgroundRoot,
+        "public",
+        test.referenceImage.replace(/^\//, "")
+      )
+      if (!fs.existsSync(referencePath)) {
+        fail(`${test.id} referenceImage is missing at ${relative(referencePath)}`)
+      }
+    }
+
     for (const alias of test.aliases) {
       if (aliases.has(alias)) {
         fail(`Duplicate background alias "${alias}"`)
@@ -166,6 +192,47 @@ function validateRegistry(tests) {
       }
     }
   }
+}
+
+function validateReviewModeContracts(tests, reviewModesSourceText, backgroundPagesSourceText) {
+  for (const mode of expectedReviewModes) {
+    expectSource(
+      reviewModesSourceText,
+      new RegExp(`id:\\s*"${mode}"`),
+      `review-modes.ts must include "${mode}" mode`
+    )
+  }
+
+  for (const test of tests) {
+    if (test.reviewModes.length === 0) continue
+
+    const missingModes = expectedReviewModes.filter(
+      (mode) => !test.reviewModes.includes(mode)
+    )
+    const extraModes = test.reviewModes.filter(
+      (mode) => !expectedReviewModes.includes(mode)
+    )
+
+    if (missingModes.length > 0 || extraModes.length > 0) {
+      fail(
+        `${test.id} reviewModes must include exactly ${expectedReviewModes.join(
+          ", "
+        )}; missing [${missingModes.join(", ")}], extra [${extraModes.join(", ")}]`
+      )
+    }
+  }
+
+  expectSource(
+    backgroundPagesSourceText,
+    /const\s+defaultReviewModes\s*=\s*reviewModes\b/,
+    "pages.tsx must use all shared review modes by default"
+  )
+  expectSource(
+    backgroundPagesSourceText,
+    /mode\.id\s*!==\s*["']rtl["']/,
+    "pages.tsx must not filter RTL out of default review modes",
+    { negate: true }
+  )
 }
 
 function validateRouteAndNavigationContracts(
@@ -359,8 +426,10 @@ function visit(node, callback) {
   ts.forEachChild(node, (child) => visit(child, callback))
 }
 
-function expectSource(source, pattern, message) {
-  if (!pattern.test(source)) fail(message)
+function expectSource(source, pattern, message, options = {}) {
+  const found = pattern.test(source)
+
+  if (options.negate ? found : !found) fail(message)
 }
 
 function relative(filePath) {
