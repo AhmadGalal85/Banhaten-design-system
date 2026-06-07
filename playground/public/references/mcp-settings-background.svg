@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="1408" viewBox="0 0 2048 1408" role="img" aria-label="MCP settings reference">
+  <defs>
+    <style>
+      .font { font-family: Inter, Arial, Helvetica, sans-serif; }
+      .muted { fill: #767676; }
+      .ink { fill: #111111; }
+      .stroke { stroke: #6f6f6f; stroke-width: 3; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+      .soft-stroke { stroke: #dedede; stroke-width: 2; fill: none; }
+      .card-stroke { stroke: #e2e2e2; stroke-width: 2; fill: #ffffff; }
+      .label { font-size: 18px; font-weight: 600; fill: #111111; }
+      .nav { font-size: 20px; font-weight: 600; fill: #737373; }
+      .body { font-size: 17px; font-weight: 400; fill: #767676; }
+    </style>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="1" stdDeviation="1" flood-color="#000000" flood-opacity="0.05"/>
+    </filter>
+  </defs>
+
+  <rect width="2048" height="1408" fill="#ffffff"/>
+  <rect x="113" y="114" width="1822" height="1210" rx="32" fill="#ffffff" stroke="#dedede" stroke-width="2"/>
+
+  <g transform="translate(153 146)" fill="#111111">
+    <path d="M0 25v-12h8v-4l10-9h22v25h-18v-14l-12 14z"/>
+    <path d="M23 25v-14l12-11h22v25h-18v-14l-12 14z"/>
+    <path d="M48 25v-14l12-11h22v25h-19v-9h-9v9z"/>
+  </g>
+
+  <g class="font nav" transform="translate(147 262)">
+    <g transform="translate(0 0)">
+      <circle cx="10" cy="-8" r="5" class="stroke"/>
+      <path d="M0 13c0-9 20-9 20 0" class="stroke"/>
+      <text x="34" y="0">Account</text>
+    </g>
+    <g transform="translate(0 52)">
+      <path d="M2 -5c4-7 18-7 22 0c-4 7-18 7-22 0z" class="stroke"/>
+      <circle cx="13" cy="-5" r="4" fill="#737373"/>
+      <text x="34" y="0">Preferences</text>
+    </g>
+    <g transform="translate(0 104)">
+      <rect x="2" y="-15" width="22" height="15" class="stroke"/>
+      <path d="M3 -9h20" class="stroke"/>
+      <text x="34" y="0">Plan &amp; Billing</text>
+    </g>
+    <g transform="translate(0 156)">
+      <circle cx="7" cy="-9" r="5" class="stroke"/>
+      <circle cx="19" cy="-8" r="5" class="stroke"/>
+      <path d="M0 7c2-8 14-8 16 0M13 7c2-7 13-7 15 0" class="stroke"/>
+      <text x="34" y="0">Team</text>
+    </g>
+    <g transform="translate(0 208)">
+      <path d="M8 -14L0 -5l8 9M18 -14l8 9l-8 9" stroke="#111111" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="34" y="0" fill="#111111">MCP</text>
+    </g>
+  </g>
+
+  <g transform="translate(1844 136)">
+    <circle cx="22" cy="22" r="22" fill="#e3e3e3"/>
+    <circle cx="22" cy="17" r="9" fill="#f0d6bd"/>
+    <path d="M9 35c5-12 22-12 27 0" fill="#f0d6bd"/>
+    <rect x="35" y="31" width="21" height="21" rx="6" fill="#1769ff" stroke="#ffffff" stroke-width="3"/>
+    <path d="M42 39h7M42 45h7M45.5 36v12" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <g class="font" transform="translate(600 250)">
+    <text class="ink" x="0" y="34" font-size="40" font-weight="700">MCP</text>
+    <text class="body" x="0" y="66">Connect your AI agents directly to Mobbin.</text>
+    <text class="body" x="0" y="91" text-decoration="underline">See documentation</text>
+
+    <text class="ink" x="0" y="190" font-size="28" font-weight="700">Connect tool</text>
+
+    <g transform="translate(0 226)" filter="url(#softShadow)">
+      <g>
+        <rect x="0" y="0" width="160" height="130" rx="16" fill="#ffffff" stroke="#111111" stroke-width="3"/>
+        <g transform="translate(80 46)" stroke="#111111" stroke-width="3">
+          <path d="M0 -16v32M-16 0h32M-11 -11l22 22M11 -11l-22 22"/>
+          <circle r="4" fill="#111111"/>
+        </g>
+        <text class="label" x="80" y="92" text-anchor="middle">Claude Code</text>
+      </g>
+      <g transform="translate(170 0)">
+        <rect x="0" y="0" width="160" height="130" rx="16" class="card-stroke"/>
+        <path d="M66 61v-34a13 13 0 0 1 23 8h11a14 14 0 0 1 0 28H66z" fill="#111111"/>
+        <text class="label" x="80" y="92" text-anchor="middle">Lovable</text>
+      </g>
+      <g transform="translate(340 0)">
+        <rect x="0" y="0" width="160" height="130" rx="16" class="card-stroke"/>
+        <path d="M80 30l24 14v28L80 86L56 72V44z" fill="#111111"/>
+        <path d="M80 30v28l24-14M80 58L56 44" stroke="#ffffff" stroke-width="2" fill="none"/>
+        <text class="label" x="80" y="92" text-anchor="middle">Cursor</text>
+      </g>
+      <g transform="translate(510 0)">
+        <rect x="0" y="0" width="160" height="130" rx="16" class="card-stroke"/>
+        <path d="M69 41c7-14 28-9 28 8c13 1 18 18 8 27c-10 9-29 4-31-8c-14 1-21-15-13-24c2-2 5-3 8-3z" fill="#111111"/>
+        <text class="label" x="80" y="92" text-anchor="middle">Codex</text>
+      </g>
+      <g transform="translate(680 0)">
+        <rect x="0" y="0" width="160" height="130" rx="16" class="card-stroke"/>
+        <text x="80" y="52" text-anchor="middle" font-size="32" font-weight="700" fill="#111111">...</text>
+        <text class="label" x="80" y="92" text-anchor="middle">Other</text>
+      </g>
+    </g>
+
+    <text class="body" x="0" y="399">You can also connect non-coding tools like ChatGPT and Claude, see all </text>
+    <text class="body" x="502" y="399" text-decoration="underline">supported clients</text>
+    <text class="body" x="646" y="399">.</text>
+
+    <g transform="translate(0 460)">
+      <circle cx="16" cy="16" r="16" fill="#f1f1f1"/>
+      <text x="16" y="22" text-anchor="middle" font-size="17" font-weight="700" fill="#111111">1</text>
+      <text class="ink" x="50" y="23" font-size="20" font-weight="700">Run the setup command</text>
+      <text class="body" x="50" y="53">Open a terminal and run this command to add Mobbin as an MCP server.</text>
+      <path d="M16 48v50" class="soft-stroke"/>
+    </g>
+
+    <g transform="translate(0 555)">
+      <circle cx="16" cy="16" r="16" fill="#f1f1f1"/>
+      <text x="16" y="22" text-anchor="middle" font-size="17" font-weight="700" fill="#111111">2</text>
+      <text class="ink" x="50" y="23" font-size="20" font-weight="700">Authorize</text>
+      <text class="body" x="50" y="54">On first use, a browser window will open automatically. Sign in with your Mobbin account to</text>
+      <text class="body" x="50" y="80">authorize access.</text>
+      <rect x="50" y="112" width="792" height="116" rx="16" fill="#f4f4f4"/>
+      <text class="body" x="70" y="152">claude mcp add mobbin \</text>
+      <text class="body" x="70" y="178">--transport http https://api.mobbin.com/mcp</text>
+      <rect x="748" y="162" width="74" height="46" rx="23" fill="#111111"/>
+      <text x="785" y="191" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">Copy</text>
+      <path d="M16 48v195" class="soft-stroke"/>
+    </g>
+
+    <g transform="translate(0 815)">
+      <circle cx="16" cy="16" r="16" fill="#f1f1f1"/>
+      <text x="16" y="22" text-anchor="middle" font-size="17" font-weight="700" fill="#111111">3</text>
+      <text class="ink" x="50" y="23" font-size="20" font-weight="700">All done!</text>
+      <text class="body" x="50" y="54">MCP is now connected and ready to be used.</text>
+    </g>
+  </g>
+</svg>
