@@ -46,6 +46,10 @@ export function App() {
 
   useDocumentMode(theme, direction, brandTheme, radiusMode)
 
+  React.useLayoutEffect(() => {
+    window.scrollTo({ left: 0, top: 0 })
+  }, [page])
+
   const tokens = useTokenValues(theme, brandTheme, radiusMode)
 
   const navigateToSearchResult = (query: string) => {
