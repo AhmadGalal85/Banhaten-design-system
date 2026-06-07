@@ -1,5 +1,11 @@
 import * as React from "react"
 import {
+  backgroundPageAliases,
+  backgroundTestingNavItems,
+  backgroundTestingPageIds,
+  type BackgroundTestingPageId,
+} from "./backgrounds/registry"
+import {
   ActivityIcon,
   BadgeCheckIcon,
   BlocksIcon,
@@ -24,7 +30,7 @@ import {
 
 import type { BrandTheme, RadiusMode } from "./types"
 
-export type PlaygroundPage =
+export type StaticPlaygroundPage =
   | "overview"
   | "colors"
   | "spacing"
@@ -60,20 +66,8 @@ export type PlaygroundPage =
   | "command-bar"
   | "audit"
   | "backgrounds"
-  | "missing"
-  | "background-ai-growth-marketing"
-  | "background-crm-intelligence"
-  | "background-mcp-settings"
-  | "background-model-overview"
-  | "background-email-compose"
-  | "background-investor-profile"
-  | "background-profile-menu"
-  | "background-refund-simulation"
-  | "background-dashboard-filter"
-  | "background-school-assignments"
-  | "background-audit-log"
-  | "background-order-shipment-timeline"
-  | "background-data-source-browser"
+
+export type PlaygroundPage = StaticPlaygroundPage | BackgroundTestingPageId
 
 export const brandThemes: { id: BrandTheme; label: string }[] = [
   { id: "blue", label: "Blue" },
@@ -178,59 +172,12 @@ export const pageAliases: Record<string, PlaygroundPage> = {
   backgrounds: "backgrounds",
   "background-tests": "backgrounds",
   backgroundtests: "backgrounds",
-  "ai-growth-marketing-background": "background-ai-growth-marketing",
-  "growth-marketing-background": "background-ai-growth-marketing",
-  "background-ai-growth-marketing": "background-ai-growth-marketing",
-  aigrowthmarketingbackground: "background-ai-growth-marketing",
-  "crm-background": "background-crm-intelligence",
-  "background-crm-intelligence": "background-crm-intelligence",
-  crmintelligencebackground: "background-crm-intelligence",
-  "mcp-background": "background-mcp-settings",
-  "mcp-settings-background": "background-mcp-settings",
-  "background-mcp-settings": "background-mcp-settings",
-  mcpsettingsbackground: "background-mcp-settings",
-  "model-overview-background": "background-model-overview",
-  "background-model-overview": "background-model-overview",
-  modeloverviewbackground: "background-model-overview",
-  "compose-email-background": "background-email-compose",
-  "email-compose-background": "background-email-compose",
-  "background-email-compose": "background-email-compose",
-  emailcomposebackground: "background-email-compose",
-  "investor-profile-background": "background-investor-profile",
-  "background-investor-profile": "background-investor-profile",
-  investorprofilebackground: "background-investor-profile",
-  "sam-altman-profile": "background-investor-profile",
-  "profile-menu-background": "background-profile-menu",
-  "background-profile-menu": "background-profile-menu",
-  profilemenubackground: "background-profile-menu",
-  "sophie-profile-menu": "background-profile-menu",
-  "refund-simulation-background": "background-refund-simulation",
-  "simulation-refund-background": "background-refund-simulation",
-  "background-refund-simulation": "background-refund-simulation",
-  refundsimulationbackground: "background-refund-simulation",
-  "dashboard-filter-background": "background-dashboard-filter",
-  "filter-dashboard-background": "background-dashboard-filter",
-  "background-dashboard-filter": "background-dashboard-filter",
-  dashboardfilterbackground: "background-dashboard-filter",
-  "school-assignments-background": "background-school-assignments",
-  "assignments-background": "background-school-assignments",
-  "background-school-assignments": "background-school-assignments",
-  schoolassignmentsbackground: "background-school-assignments",
-  "audit-log-background": "background-audit-log",
-  "background-audit-log": "background-audit-log",
-  auditlogbackground: "background-audit-log",
-  "order-shipment-timeline-background": "background-order-shipment-timeline",
-  "shipment-timeline-background": "background-order-shipment-timeline",
-  "background-order-shipment-timeline": "background-order-shipment-timeline",
-  ordershipmenttimelinebackground: "background-order-shipment-timeline",
-  "data-source-browser-background": "background-data-source-browser",
-  "data-source-background": "background-data-source-browser",
-  "programa-background": "background-data-source-browser",
-  "background-data-source-browser": "background-data-source-browser",
-  datasourcebrowserbackground: "background-data-source-browser",
+  ...backgroundPageAliases,
 }
 
-export const navItems: { id: PlaygroundPage; label: string; href: string }[] = [
+export type PlaygroundNavItem = { id: PlaygroundPage; label: string; href: string }
+
+export const navItems: PlaygroundNavItem[] = [
   { id: "overview", label: "Overview", href: "#overview" },
   { id: "colors", label: "Colors", href: "#colors" },
   { id: "spacing", label: "Spacing", href: "#spacing" },
@@ -266,72 +213,7 @@ export const navItems: { id: PlaygroundPage; label: string; href: string }[] = [
   { id: "command-bar", label: "Command Bar", href: "#command-bar" },
   { id: "audit", label: "Audit", href: "#audit" },
   { id: "backgrounds", label: "Background Tests", href: "#backgrounds" },
-  { id: "missing", label: "Missing", href: "#missing" },
-  {
-    id: "background-ai-growth-marketing",
-    label: "AI Growth Marketing Background",
-    href: "#background-ai-growth-marketing",
-  },
-  {
-    id: "background-crm-intelligence",
-    label: "CRM Intelligence Background",
-    href: "#background-crm-intelligence",
-  },
-  {
-    id: "background-mcp-settings",
-    label: "MCP Settings Background",
-    href: "#background-mcp-settings",
-  },
-  {
-    id: "background-model-overview",
-    label: "Model Overview Background",
-    href: "#background-model-overview",
-  },
-  {
-    id: "background-email-compose",
-    label: "Compose Email Background",
-    href: "#background-email-compose",
-  },
-  {
-    id: "background-investor-profile",
-    label: "Investor Profile Background",
-    href: "#background-investor-profile",
-  },
-  {
-    id: "background-profile-menu",
-    label: "Profile Menu Background",
-    href: "#background-profile-menu",
-  },
-  {
-    id: "background-refund-simulation",
-    label: "Refund Simulation Background",
-    href: "#background-refund-simulation",
-  },
-  {
-    id: "background-dashboard-filter",
-    label: "Dashboard Filter Background",
-    href: "#background-dashboard-filter",
-  },
-  {
-    id: "background-school-assignments",
-    label: "School Assignments Background",
-    href: "#background-school-assignments",
-  },
-  {
-    id: "background-audit-log",
-    label: "Audit Log Background",
-    href: "#background-audit-log",
-  },
-  {
-    id: "background-order-shipment-timeline",
-    label: "Order Shipment Timeline Background",
-    href: "#background-order-shipment-timeline",
-  },
-  {
-    id: "background-data-source-browser",
-    label: "Data Source Browser Background",
-    href: "#background-data-source-browser",
-  },
+  ...backgroundTestingNavItems,
 ]
 
 export const newComponentPageIds = new Set<PlaygroundPage>([
@@ -361,7 +243,6 @@ export type PlaygroundNavGroup = {
   pages: PlaygroundPage[]
   icon: React.ElementType
 }
-export type PlaygroundNavItem = { id: PlaygroundPage; label: string; href: string }
 export type FilteredNavGroup = Omit<PlaygroundNavGroup, "pages"> & {
   pages: PlaygroundNavItem[]
 }
@@ -420,24 +301,17 @@ export const navGroups: PlaygroundNavGroup[] = [
   {
     title: "Testing the design system",
     icon: FlaskConicalIcon,
-    pages: [
-      "missing",
-      "background-ai-growth-marketing",
-      "background-crm-intelligence",
-      "background-mcp-settings",
-      "background-model-overview",
-      "background-email-compose",
-      "background-investor-profile",
-      "background-profile-menu",
-      "background-refund-simulation",
-      "background-dashboard-filter",
-      "background-school-assignments",
-      "background-audit-log",
-      "background-order-shipment-timeline",
-      "background-data-source-browser",
-    ],
+    pages: [...backgroundTestingPageIds],
   },
 ]
+
+const backgroundPageIcons = backgroundTestingNavItems.reduce(
+  (icons, item) => ({
+    ...icons,
+    [item.id]: item.id === "missing" ? FileCheckIcon : ImageIcon,
+  }),
+  {} as Record<BackgroundTestingPageId, React.ElementType>
+)
 
 export const pageIcons: Record<PlaygroundPage, React.ElementType> = {
   overview: GaugeIcon,
@@ -475,20 +349,7 @@ export const pageIcons: Record<PlaygroundPage, React.ElementType> = {
   "command-bar": CommandIcon,
   audit: ShieldCheckIcon,
   backgrounds: ImageIcon,
-  missing: FileCheckIcon,
-  "background-ai-growth-marketing": ImageIcon,
-  "background-crm-intelligence": ImageIcon,
-  "background-mcp-settings": ImageIcon,
-  "background-model-overview": ImageIcon,
-  "background-email-compose": ImageIcon,
-  "background-investor-profile": ImageIcon,
-  "background-profile-menu": ImageIcon,
-  "background-refund-simulation": ImageIcon,
-  "background-dashboard-filter": ImageIcon,
-  "background-school-assignments": ImageIcon,
-  "background-audit-log": ImageIcon,
-  "background-order-shipment-timeline": ImageIcon,
-  "background-data-source-browser": ImageIcon,
+  ...backgroundPageIcons,
 }
 
 export function getPageFromHash(hash: string): PlaygroundPage {

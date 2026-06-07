@@ -1,0 +1,283 @@
+import * as React from "react"
+import {
+  ActivityIcon,
+  BadgeCheckIcon,
+  BarChart3Icon,
+  BriefcaseIcon,
+  CameraIcon,
+  CalendarIcon,
+  CheckIcon,
+  ChevronDownIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  CircleDotIcon,
+  Code2Icon,
+  ClockIcon,
+  CreditCardIcon,
+  DatabaseIcon,
+  DollarSignIcon,
+  EyeIcon,
+  FilterIcon,
+  FolderIcon,
+  Grid2X2Icon,
+  HomeIcon,
+  PointerIcon as HandPointerIcon,
+  ImageIcon,
+  InfoIcon,
+  LayersIcon,
+  LayoutDashboardIcon,
+  LinkIcon,
+  ListIcon,
+  LogOutIcon,
+  MailIcon,
+  MapPinIcon,
+  MessageCircleIcon,
+  MicIcon,
+  MoreHorizontalIcon,
+  PackageIcon,
+  PanelLeftIcon,
+  PencilLineIcon,
+  PlusIcon,
+  SearchIcon,
+  SendIcon,
+  SparklesIcon,
+  SquareIcon,
+  TagIcon,
+  TargetIcon,
+  ToggleLeftIcon,
+  TruckIcon,
+  UserCheckIcon,
+  UserIcon,
+  UserPlusIcon,
+  UsersIcon,
+  VideoIcon,
+  XIcon,
+  ZapIcon,
+} from "lucide-react"
+
+import { Avatar, AvatarFallback } from "@/components/ui/avatar"
+import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
+import { ButtonGroup, ButtonGroupItem } from "@/components/ui/button-group"
+import { Checkbox } from "@/components/ui/checkbox"
+import { Input } from "@/components/ui/input"
+import {
+  Menu,
+  MenuItem,
+  MenuItemBadge,
+  MenuItemIcon,
+  MenuItemText,
+  MenuItemTitle,
+  MenuSeparator,
+} from "@/components/ui/menu"
+import { Tag } from "@/components/ui/tag"
+import { Textarea } from "@/components/ui/textarea"
+import { cn } from "@/lib/utils"
+import {
+  Table,
+  type TableColumn,
+  type TableRowBase,
+} from "../../banban-components/Table"
+
+export { React }
+export {
+  ActivityIcon,
+  Badge,
+  BadgeCheckIcon,
+  BarChart3Icon,
+  BriefcaseIcon,
+  Button,
+  ButtonGroup,
+  ButtonGroupItem,
+  CameraIcon,
+  CalendarIcon,
+  CheckIcon,
+  Checkbox,
+  ChevronDownIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  CircleDotIcon,
+  Code2Icon,
+  ClockIcon,
+  CreditCardIcon,
+  DatabaseIcon,
+  DollarSignIcon,
+  EyeIcon,
+  FilterIcon,
+  FolderIcon,
+  Grid2X2Icon,
+  HandPointerIcon,
+  HomeIcon,
+  ImageIcon,
+  InfoIcon,
+  Input,
+  LayersIcon,
+  LayoutDashboardIcon,
+  LinkIcon,
+  ListIcon,
+  LogOutIcon,
+  MailIcon,
+  MapPinIcon,
+  Menu,
+  MenuItem,
+  MenuItemBadge,
+  MenuItemIcon,
+  MenuItemText,
+  MenuItemTitle,
+  MenuSeparator,
+  MessageCircleIcon,
+  MicIcon,
+  MoreHorizontalIcon,
+  PackageIcon,
+  PanelLeftIcon,
+  PencilLineIcon,
+  PlusIcon,
+  SearchIcon,
+  SendIcon,
+  SparklesIcon,
+  SquareIcon,
+  Table,
+  Tag,
+  TagIcon,
+  TargetIcon,
+  Textarea,
+  ToggleLeftIcon,
+  TruckIcon,
+  UserCheckIcon,
+  UserIcon,
+  UserPlusIcon,
+  UsersIcon,
+  VideoIcon,
+  XIcon,
+  ZapIcon,
+  Avatar,
+  AvatarFallback,
+  cn,
+}
+export type { TableColumn, TableRowBase }
+
+export type DealRow = {
+  icon: React.ElementType
+  label: string
+  value?: React.ReactNode
+  ai?: boolean
+}
+
+export type DealCardProps = {
+  className?: string
+  compact?: boolean
+  contact: string
+  dealSize: string
+  email: string
+  intent: "High" | "Medium"
+  lastContacted: string
+  title: string
+}
+
+export type DashboardTableRow = TableRowBase & {
+  client: string
+  date: string
+}
+
+export type AuditLogSidebarItem = {
+  active?: boolean
+  icon: React.ElementType
+  label: string
+}
+
+export type AuditLogSidebarSection = {
+  items: AuditLogSidebarItem[]
+  title: string
+}
+
+export type AuditLogRow = {
+  activity: string
+  author?: {
+    initials: string
+    name: string
+    tone: "green" | "rose"
+  }
+  id: string
+  status?: string
+  timestamp: string
+}
+
+export type SchoolAssignmentStatus = "Assessed" | "Draft" | "Processing" | "Warning"
+export type SchoolAssignmentType = "Short Response" | "Research" | "Essay"
+
+export type SchoolAssignmentRow = {
+  created: string
+  grade: number
+  name: string
+  status: SchoolAssignmentStatus
+  submissions: number
+  type: SchoolAssignmentType
+}
+
+export type OrderLineRow = TableRowBase & {
+  discount: string
+  item: string
+  lineTotal: string
+  qty: string
+  unitPrice: string
+}
+
+export type BackgroundReviewMode =
+  | "reference"
+  | "implementation"
+  | "close-enough"
+  | "inspection"
+  | "split"
+export type GapKind =
+  | "component"
+  | "icon asset"
+  | "image asset"
+  | "layout/composition pattern"
+  | "token"
+
+export type BackgroundGap = {
+  id: string
+  kind: GapKind
+  label: string
+  targetId?: string
+  detail: string
+}
+
+export type BackgroundFrame = {
+  compactScale?: number
+  height: number
+  width: number
+}
+
+export type BackgroundTest = {
+  id: string
+  href: string
+  title: string
+  aliases?: string[]
+  description: string
+  frame: BackgroundFrame
+  gapPanelTitle?: string
+  referenceImage: string
+  Implementation: React.ComponentType
+  gaps: BackgroundGap[]
+  reviewModes?: BackgroundReviewMode[]
+}
+
+export type MissingInventoryEntry = {
+  gap: BackgroundGap
+  gapIndex: number
+  id: string
+  kindIndex: number
+  reviewedDate: string
+  source: string
+  test: BackgroundTest
+  testIndex: number
+}
+
+export type MissingPreviewCrop = {
+  scale: number
+  x: number
+  y: number
+}
+
+const missingInventoryReviewDate = "June 7, 2026"
