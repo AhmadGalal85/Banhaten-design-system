@@ -1,5 +1,5 @@
 import { NewComponentsPage, type NewComponentPageId } from "../new-components-page"
-import { BackgroundsPage } from "./backgrounds"
+import { BackgroundsPage, MissingItemsPage } from "./backgrounds"
 import { AccordionPage as AccordionComponentPage } from "../pages/AccordionPage"
 import { AvatarPage as AvatarComponentPage } from "../pages/AvatarPage"
 import { BadgePage as BadgeComponentPage } from "../pages/BadgePage"
@@ -92,8 +92,45 @@ export function PlaygroundRoute({
     )
   }
   if (page === "backgrounds") return <BackgroundsPage />
+  if (page === "missing") return <MissingItemsPage />
+  if (page === "background-ai-growth-marketing") {
+    return <BackgroundsPage activeBackgroundId="ai-growth-marketing" />
+  }
   if (page === "background-crm-intelligence") {
     return <BackgroundsPage activeBackgroundId="crm-intelligence" />
+  }
+  if (page === "background-mcp-settings") {
+    return <BackgroundsPage activeBackgroundId="mcp-settings" />
+  }
+  if (page === "background-model-overview") {
+    return <BackgroundsPage activeBackgroundId="model-overview" />
+  }
+  if (page === "background-email-compose") {
+    return <BackgroundsPage activeBackgroundId="email-compose" />
+  }
+  if (page === "background-investor-profile") {
+    return <BackgroundsPage activeBackgroundId="investor-profile" />
+  }
+  if (page === "background-profile-menu") {
+    return <BackgroundsPage activeBackgroundId="profile-menu" />
+  }
+  if (page === "background-refund-simulation") {
+    return <BackgroundsPage activeBackgroundId="refund-simulation" />
+  }
+  if (page === "background-dashboard-filter") {
+    return <BackgroundsPage activeBackgroundId="dashboard-filter" />
+  }
+  if (page === "background-school-assignments") {
+    return <BackgroundsPage activeBackgroundId="school-assignments" />
+  }
+  if (page === "background-audit-log") {
+    return <BackgroundsPage activeBackgroundId="audit-log" />
+  }
+  if (page === "background-order-shipment-timeline") {
+    return <BackgroundsPage activeBackgroundId="order-shipment-timeline" />
+  }
+  if (page === "background-data-source-browser") {
+    return <BackgroundsPage activeBackgroundId="data-source-browser" />
   }
 
   return <OverviewPage />
