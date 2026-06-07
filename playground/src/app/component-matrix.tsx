@@ -1,0 +1,1676 @@
+import * as React from "react"
+import {
+  CheckCircle2Icon,
+  CircleDashedIcon,
+  SearchIcon,
+  TablePropertiesIcon,
+  TriangleAlertIcon,
+} from "lucide-react"
+
+import { Badge, type BadgeColor, type BadgeStyle } from "@/components/ui/badge"
+import { Input } from "@/components/ui/input"
+import { Select, SelectMenuItem } from "@/components/ui/select"
+import { ComponentPageHeader, SectionHeader } from "../playground/shared"
+
+type Category =
+  | "Actions"
+  | "Forms"
+  | "Navigation"
+  | "Overlays"
+  | "Feedback"
+  | "Data Display"
+  | "Layout"
+  | "Advanced"
+
+type BanhatenStatus = "Core" | "Expanded" | "Composable" | "Missing" | "Later"
+type CompetitorStatus =
+  | "Core"
+  | "Headless"
+  | "Styled"
+  | "Pattern"
+  | "Advanced"
+  | "No"
+type Priority = "P0" | "P1" | "P2" | "P3" | "Hold"
+
+type MatrixRow = {
+  id: string
+  component: string
+  category: Category
+  banhaten: BanhatenStatus
+  shadcn: CompetitorStatus
+  base: CompetitorStatus
+  hero: CompetitorStatus
+  ant: CompetitorStatus
+  kibo: CompetitorStatus
+  priority: Priority
+  decision: string
+}
+
+type SortKey = "priority" | "category" | "component" | "status"
+type FilterId = "category" | "status" | "priority" | "sort"
+
+const categories: Category[] = [
+  "Actions",
+  "Forms",
+  "Navigation",
+  "Overlays",
+  "Feedback",
+  "Data Display",
+  "Layout",
+  "Advanced",
+]
+
+const banhatenStatuses: BanhatenStatus[] = [
+  "Core",
+  "Expanded",
+  "Composable",
+  "Missing",
+  "Later",
+]
+
+const priorities: Priority[] = ["P0", "P1", "P2", "P3", "Hold"]
+
+const competitorColumns = [
+  { key: "shadcn", label: "shadcn/ui" },
+  { key: "base", label: "Base UI" },
+  { key: "hero", label: "HeroUI" },
+  { key: "ant", label: "Ant Design" },
+  { key: "kibo", label: "Kibo UI" },
+] as const
+
+const matrixRows: MatrixRow[] = [
+  {
+    id: "button",
+    component: "Button",
+    category: "Actions",
+    banhaten: "Core",
+    shadcn: "Core",
+    base: "Headless",
+    hero: "Styled",
+    ant: "Styled",
+    kibo: "Pattern",
+    priority: "P0",
+    decision: "Keep hardening states, icon rules, loading, RTL, and docs.",
+  },
+  {
+    id: "button-group",
+    component: "Button Group",
+    category: "Actions",
+    banhaten: "Core",
+    shadcn: "Core",
+    base: "No",
+    hero: "Styled",
+    ant: "No",
+    kibo: "Pattern",
+    priority: "P0",
+    decision: "Keep as a Banhaten strength; validate selected and pressed states.",
+  },
+  {
+    id: "social-button",
+    component: "Social Button",
+    category: "Actions",
+    banhaten: "Core",
+    shadcn: "No",
+    base: "No",
+    hero: "No",
+    ant: "No",
+    kibo: "No",
+    priority: "P0",
+    decision: "Distinctive local component; keep exact platform and RTL coverage.",
+  },
+  {
+    id: "close-button",
+    component: "Close Button",
+    category: "Actions",
+    banhaten: "Composable",
+    shadcn: "No",
+    base: "No",
+    hero: "Styled",
+    ant: "No",
+    kibo: "No",
+    priority: "P2",
+    decision: "Expose only if dialogs, drawers, and banners repeat the same close API.",
+  },
+  {
+    id: "toggle",
+    component: "Toggle",
+    category: "Actions",
+    banhaten: "Missing",
+    shadcn: "Core",
+    base: "Headless",
+    hero: "Styled",
+    ant: "No",
+    kibo: "Pattern",
+    priority: "P2",
+    decision: "Add after switch; needed for toolbars and formatting controls.",
+  },
+  {
+    id: "toggle-group",
+    component: "Toggle Group",
+    category: "Actions",
+    banhaten: "Composable",
+    shadcn: "Core",
+    base: "Headless",
+    hero: "Styled",
+    ant: "No",
+    kibo: "Pattern",
+    priority: "P2",
+    decision: "Button Group covers some use cases; add real ARIA toggle group later.",
+  },
+  {
+    id: "field-form-label",
+    component: "Form, Field, Label",
+    category: "Forms",
+    banhaten: "Missing",
+    shadcn: "Core",
+    base: "Headless",
+    hero: "Styled",
+    ant: "Styled",
+    kibo: "Pattern",
+    priority: "P1",
+    decision: "Add before broadening forms; it normalizes labels, help, errors, and required states.",
+  },
+  {
+    id: "input",
+    component: "Input",
+    category: "Forms",
+    banhaten: "Core",
+    shadcn: "Core",
+    base: "Headless",
+    hero: "Styled",
+    ant: "Styled",
+    kibo: "Pattern",
+    priority: "P0",
+    decision: "Keep perfecting add-ons, shortcuts, tags, errors, and RTL adornments.",
+  },
+  {
+    id: "input-group",
+    component: "Input Group",
+    category: "Forms",
+    banhaten: "Composable",
+    shadcn: "Core",
+    base: "No",
+    hero: "Styled",
+    ant: "No",
+    kibo: "Pattern",
+    priority: "P1",
+    decision: "Promote if add-on and button/input combinations keep repeating.",
+  },
+  {
+    id: "textarea",
+    component: "Textarea",
+    category: "Forms",
+    banhaten: "Core",
+    shadcn: "Core",
+    base: "No",
+    hero: "Styled",
+    ant: "Styled",
+    kibo: "Pattern",
+    priority: "P0",
+    decision: "Keep tag mode, helper text, error, disabled, and RTL coverage tight.",
+  },
+  {
+    id: "select",
+    component: "Select",
+    category: "Forms",
+    banhaten: "Core",
+    shadcn: "Core",
+    base: "Headless",
+    hero: "Styled",
+    ant: "Styled",
+    kibo: "Pattern",
+    priority: "P0",
+    decision: "Add keyboard/focus review if not already complete; select is foundational.",
+  },
+  {
+    id: "checkbox",
+    component: "Checkbox",
+    category: "Forms",
+    banhaten: "Core",
+    shadcn: "Core",
+    base: "Headless",
+    hero: "Styled",
+    ant: "Styled",
+    kibo: "Pattern",
+    priority: "P0",
+    decision: "Keep primitive and card behavior aligned with Figma states.",
+  },
+  {
+    id: "checkbox-group",
+    component: "Checkbox Group",
+    category: "Forms",
+    banhaten: "Composable",
+    shadcn: "No",
+    base: "Headless",
+    hero: "Styled",
+    ant: "Styled",
+    kibo: "Pattern",
+    priority: "P1",
+    decision: "Add group semantics after Form/Field so validation and descriptions are shared.",
+  },
+  {
+    id: "radio-group",
+    component: "Radio Group",
+    category: "Forms",
+    banhaten: "Missing",
+    shadcn: "Core",
+    base: "Headless",
+    hero: "Styled",
+    ant: "Styled",
+    kibo: "Pattern",
+    priority: "P1",
+    decision: "Add a true primitive; Radio Card is not enough for all forms.",
+  },
+  {
+    id: "radio-card",
+    component: "Radio Card / Choicebox",
+    category: "Forms",
+    banhaten: "Core",
+    shadcn: "Pattern",
+    base: "No",
+    hero: "No",
+    ant: "No",
+    kibo: "Advanced",
+    priority: "P0",
+    decision: "Keep as an opinionated Banhaten strength; pair with Radio Group later.",
+  },
+  {
+    id: "switch",
+    component: "Switch",
+    category: "Forms",
+    banhaten: "Missing",
+    shadcn: "Core",
+    base: "Headless",
+    hero: "Styled",
+    ant: "Styled",
+    kibo: "Pattern",
+    priority: "P1",
+    decision: "High-priority primitive; repeatedly appears in app settings references.",
+  },
+  {
+    id: "slider-range",
+    component: "Slider / Range",
+    category: "Forms",
+    banhaten: "Missing",
+    shadcn: "Core",
+    base: "Headless",
+    hero: "Styled",
+    ant: "Styled",
+    kibo: "Pattern",
+    priority: "P1",
+    decision: "Add single and range variants; current background tests mark range as true missing.",
+  },
+  {
+    id: "number-field",
+    component: "Number Field / Input Number",
+    category: "Forms",
+    banhaten: "Missing",
+    shadcn: "No",
+    base: "Headless",
+    hero: "Styled",
+    ant: "Styled",
+    kibo: "No",
+    priority: "P2",
+    decision: "Useful after Form/Field; should share Input anatomy and steppers.",
+  },
+  {
+    id: "otp",
+    component: "Input OTP",
+    category: "Forms",
+    banhaten: "Missing",
+    shadcn: "Core",
+    base: "Headless",
+    hero: "Styled",
+    ant: "No",
+    kibo: "Pattern",
+    priority: "P2",
+    decision: "Add only when authentication screens enter the system scope.",
+  },
+  {
+    id: "combobox",
+    component: "Combobox / Autocomplete",
+    category: "Forms",
+    banhaten: "Missing",
+    shadcn: "Core",
+    base: "Headless",
+    hero: "Styled",
+    ant: "Styled",
+    kibo: "Advanced",
+    priority: "P1",
+    decision: "Important for data-heavy apps; build on Select and Command Bar patterns.",
+  },
+  {
+    id: "date-picker",
+    component: "Calendar / Date Picker",
+    category: "Forms",
+    banhaten: "Missing",
+    shadcn: "Core",
+    base: "No",
+    hero: "Styled",
+    ant: "Styled",
+    kibo: "Advanced",
+    priority: "P1",
+    decision: "High-priority gap because scheduling and filters need it.",
+  },
+  {
+    id: "time-picker",
+    component: "Time Field / Time Picker",
+    category: "Forms",
+    banhaten: "Missing",
+    shadcn: "No",
+    base: "No",
+    hero: "Styled",
+    ant: "Styled",
+    kibo: "No",
+    priority: "P3",
+    decision: "Defer until date-picker is stable.",
+  },
+  {
+    id: "color-picker",
+    component: "Color Picker",
+    category: "Forms",
+    banhaten: "Later",
+    shadcn: "No",
+    base: "No",
+    hero: "Styled",
+    ant: "Styled",
+    kibo: "Advanced",
+    priority: "P3",
+    decision: "Useful for builder/editor products, not core SaaS UI yet.",
+  },
+  {
+    id: "file-upload",
+    component: "File Upload / Dropzone",
+    category: "Forms",
+    banhaten: "Expanded",
+    shadcn: "Pattern",
+    base: "No",
+    hero: "No",
+    ant: "Styled",
+    kibo: "Advanced",
+    priority: "P1",
+    decision: "Promote from expanded to core after API, accessibility, queue states, and errors are hardened.",
+  },
+  {
+    id: "menu-dropdown",
+    component: "Menu / Dropdown Menu",
+    category: "Navigation",
+    banhaten: "Core",
+    shadcn: "Core",
+    base: "Headless",
+    hero: "Styled",
+    ant: "Styled",
+    kibo: "Pattern",
+    priority: "P0",
+    decision: "Add anchored trigger behavior if the current Menu is only a surface primitive.",
+  },
+  {
+    id: "pagination",
+    component: "Pagination",
+    category: "Navigation",
+    banhaten: "Core",
+    shadcn: "Core",
+    base: "No",
+    hero: "Styled",
+    ant: "Styled",
+    kibo: "Pattern",
+    priority: "P0",
+    decision: "Keep numeric, simple, summary, ghost, soft, and RTL labels polished.",
+  },
+  {
+    id: "accordion",
+    component: "Accordion / Collapse",
+    category: "Navigation",
+    banhaten: "Core",
+    shadcn: "Core",
+    base: "Headless",
+    hero: "Styled",
+    ant: "Styled",
+    kibo: "Pattern",
+    priority: "P0",
+    decision: "Core coverage is good; continue visual and keyboard audits.",
+  },
+  {
+    id: "tabs",
+    component: "Tabs",
+    category: "Navigation",
+    banhaten: "Expanded",
+    shadcn: "Core",
+    base: "Headless",
+    hero: "Styled",
+    ant: "Styled",
+    kibo: "Pattern",
+    priority: "P1",
+    decision: "Promote soon; tabs appear in settings, dashboards, and page headers.",
+  },
+  {
+    id: "breadcrumbs",
+    component: "Breadcrumbs",
+    category: "Navigation",
+    banhaten: "Expanded",
+    shadcn: "Core",
+    base: "No",
+    hero: "Styled",
+    ant: "Styled",
+    kibo: "Pattern",
+    priority: "P1",
+    decision: "Promote alongside Page Header; ensure separators and RTL are first-class.",
+  },
+  {
+    id: "steps",
+    component: "Steps",
+    category: "Navigation",
+    banhaten: "Expanded",
+    shadcn: "No",
+    base: "No",
+    hero: "No",
+    ant: "Styled",
+    kibo: "Pattern",
+    priority: "P1",
+    decision: "Promote after validating horizontal, vertical, active, complete, and RTL behavior.",
+  },
+  {
+    id: "page-header",
+    component: "Page Header",
+    category: "Navigation",
+    banhaten: "Expanded",
+    shadcn: "Pattern",
+    base: "No",
+    hero: "No",
+    ant: "Pattern",
+    kibo: "Pattern",
+    priority: "P1",
+    decision: "Promote as an app composition pattern, not a primitive.",
+  },
+  {
+    id: "command-bar",
+    component: "Command Bar / Command Palette",
+    category: "Navigation",
+    banhaten: "Expanded",
+    shadcn: "Core",
+    base: "No",
+    hero: "No",
+    ant: "No",
+    kibo: "Pattern",
+    priority: "P2",
+    decision: "Promote once search, empty, recent, results, keyboard, and mobile states are reliable.",
+  },
+  {
+    id: "sidebar",
+    component: "Sidebar / App Shell",
+    category: "Navigation",
+    banhaten: "Missing",
+    shadcn: "Core",
+    base: "No",
+    hero: "No",
+    ant: "Styled",
+    kibo: "Pattern",
+    priority: "P1",
+    decision: "High-priority pattern; many background tests mark sidebars and workspace shells as true missing.",
+  },
+  {
+    id: "navigation-menu",
+    component: "Navigation Menu",
+    category: "Navigation",
+    banhaten: "Missing",
+    shadcn: "Core",
+    base: "Headless",
+    hero: "No",
+    ant: "Styled",
+    kibo: "Pattern",
+    priority: "P2",
+    decision: "Add after Sidebar if product navigation needs complex flyouts.",
+  },
+  {
+    id: "menubar",
+    component: "Menubar",
+    category: "Navigation",
+    banhaten: "Missing",
+    shadcn: "Core",
+    base: "Headless",
+    hero: "No",
+    ant: "No",
+    kibo: "Pattern",
+    priority: "P3",
+    decision: "Useful for editor apps; not needed for the current core system.",
+  },
+  {
+    id: "toolbar",
+    component: "Toolbar",
+    category: "Navigation",
+    banhaten: "Missing",
+    shadcn: "Pattern",
+    base: "Headless",
+    hero: "Styled",
+    ant: "No",
+    kibo: "Pattern",
+    priority: "P2",
+    decision: "Add when command surfaces and editor-like tools become common.",
+  },
+  {
+    id: "slideout",
+    component: "Slideout / Drawer / Sheet",
+    category: "Overlays",
+    banhaten: "Expanded",
+    shadcn: "Core",
+    base: "Headless",
+    hero: "Styled",
+    ant: "Styled",
+    kibo: "Pattern",
+    priority: "P1",
+    decision: "Promote after focus trap, escape, portal, mobile, and RTL placement are covered.",
+  },
+  {
+    id: "dialog-modal",
+    component: "Dialog / Modal",
+    category: "Overlays",
+    banhaten: "Missing",
+    shadcn: "Core",
+    base: "Headless",
+    hero: "Styled",
+    ant: "Styled",
+    kibo: "Advanced",
+    priority: "P1",
+    decision: "Add early; many existing compositions need a real modal shell.",
+  },
+  {
+    id: "alert-dialog",
+    component: "Alert Dialog / Confirm",
+    category: "Overlays",
+    banhaten: "Missing",
+    shadcn: "Core",
+    base: "Headless",
+    hero: "Styled",
+    ant: "Styled",
+    kibo: "Pattern",
+    priority: "P2",
+    decision: "Build on Dialog after modal API is stable.",
+  },
+  {
+    id: "popover",
+    component: "Popover",
+    category: "Overlays",
+    banhaten: "Missing",
+    shadcn: "Core",
+    base: "Headless",
+    hero: "Styled",
+    ant: "Styled",
+    kibo: "Pattern",
+    priority: "P1",
+    decision: "High priority because filters, date pickers, menus, and hover surfaces depend on positioning.",
+  },
+  {
+    id: "tooltip",
+    component: "Tooltip",
+    category: "Overlays",
+    banhaten: "Missing",
+    shadcn: "Core",
+    base: "Headless",
+    hero: "Styled",
+    ant: "Styled",
+    kibo: "Pattern",
+    priority: "P1",
+    decision: "Needed for icon-only controls and dense app UI.",
+  },
+  {
+    id: "hover-card",
+    component: "Hover Card / Preview Card",
+    category: "Overlays",
+    banhaten: "Missing",
+    shadcn: "Core",
+    base: "Headless",
+    hero: "No",
+    ant: "No",
+    kibo: "Pattern",
+    priority: "P3",
+    decision: "Defer until Tooltip and Popover are solid.",
+  },
+  {
+    id: "banner",
+    component: "Banner",
+    category: "Feedback",
+    banhaten: "Expanded",
+    shadcn: "Pattern",
+    base: "No",
+    hero: "No",
+    ant: "Pattern",
+    kibo: "Advanced",
+    priority: "P1",
+    decision: "Promote to core feedback if alerts and notices are frequent.",
+  },
+  {
+    id: "alert",
+    component: "Alert",
+    category: "Feedback",
+    banhaten: "Missing",
+    shadcn: "Core",
+    base: "No",
+    hero: "Styled",
+    ant: "Styled",
+    kibo: "Pattern",
+    priority: "P1",
+    decision: "Add before more one-off notice cards appear.",
+  },
+  {
+    id: "toast",
+    component: "Toast / Message / Notification",
+    category: "Feedback",
+    banhaten: "Missing",
+    shadcn: "Core",
+    base: "Headless",
+    hero: "Styled",
+    ant: "Styled",
+    kibo: "Pattern",
+    priority: "P2",
+    decision: "Add after Alert; keep API restrained and accessible.",
+  },
+  {
+    id: "skeleton",
+    component: "Skeleton",
+    category: "Feedback",
+    banhaten: "Missing",
+    shadcn: "Core",
+    base: "No",
+    hero: "Styled",
+    ant: "Styled",
+    kibo: "Pattern",
+    priority: "P1",
+    decision: "Simple, high-impact loading primitive for tables and cards.",
+  },
+  {
+    id: "progress-meter",
+    component: "Progress / Meter",
+    category: "Feedback",
+    banhaten: "Missing",
+    shadcn: "Core",
+    base: "Headless",
+    hero: "Styled",
+    ant: "Styled",
+    kibo: "Pattern",
+    priority: "P1",
+    decision: "Needed for usage meters, onboarding, and upload progress.",
+  },
+  {
+    id: "spinner",
+    component: "Spinner",
+    category: "Feedback",
+    banhaten: "Core",
+    shadcn: "Core",
+    base: "No",
+    hero: "Styled",
+    ant: "Styled",
+    kibo: "Advanced",
+    priority: "P0",
+    decision: "Good as an inline primitive; keep button loading composition consistent.",
+  },
+  {
+    id: "empty-result",
+    component: "Empty / Result",
+    category: "Feedback",
+    banhaten: "Missing",
+    shadcn: "Core",
+    base: "No",
+    hero: "No",
+    ant: "Styled",
+    kibo: "Pattern",
+    priority: "P2",
+    decision: "Add once table/list surfaces are promoted.",
+  },
+  {
+    id: "avatar",
+    component: "Avatar",
+    category: "Data Display",
+    banhaten: "Core",
+    shadcn: "Core",
+    base: "Headless",
+    hero: "Styled",
+    ant: "Styled",
+    kibo: "Pattern",
+    priority: "P0",
+    decision: "Keep image, fallback, badge, group, and RTL overlap verified.",
+  },
+  {
+    id: "badge",
+    component: "Badge",
+    category: "Data Display",
+    banhaten: "Core",
+    shadcn: "Core",
+    base: "No",
+    hero: "Styled",
+    ant: "Styled",
+    kibo: "Pattern",
+    priority: "P0",
+    decision: "Keep semantic colors, dot, flag, icon, numeric, and RTL coverage.",
+  },
+  {
+    id: "tag-chip",
+    component: "Tag / Chip",
+    category: "Data Display",
+    banhaten: "Core",
+    shadcn: "Pattern",
+    base: "No",
+    hero: "Styled",
+    ant: "Styled",
+    kibo: "Advanced",
+    priority: "P0",
+    decision: "Strong coverage; ensure removable and focused states stay exact.",
+  },
+  {
+    id: "card-surface",
+    component: "Card / Surface",
+    category: "Data Display",
+    banhaten: "Missing",
+    shadcn: "Core",
+    base: "No",
+    hero: "Styled",
+    ant: "Styled",
+    kibo: "Pattern",
+    priority: "P1",
+    decision: "Add a restrained surface primitive; many local cards are currently ad hoc.",
+  },
+  {
+    id: "table",
+    component: "Table",
+    category: "Data Display",
+    banhaten: "Expanded",
+    shadcn: "Core",
+    base: "No",
+    hero: "Styled",
+    ant: "Styled",
+    kibo: "Advanced",
+    priority: "P1",
+    decision: "Promote a table primitive, then decide if Data Table is a separate pattern.",
+  },
+  {
+    id: "data-table",
+    component: "Data Table",
+    category: "Data Display",
+    banhaten: "Missing",
+    shadcn: "Core",
+    base: "No",
+    hero: "No",
+    ant: "Styled",
+    kibo: "Advanced",
+    priority: "P2",
+    decision: "Add after Table: sorting, selection, density, pagination, and empty states.",
+  },
+  {
+    id: "list",
+    component: "List",
+    category: "Data Display",
+    banhaten: "Missing",
+    shadcn: "Pattern",
+    base: "No",
+    hero: "Styled",
+    ant: "Styled",
+    kibo: "Advanced",
+    priority: "P2",
+    decision: "Needed for rosters, settings rows, and activity-like surfaces.",
+  },
+  {
+    id: "descriptions",
+    component: "Descriptions / Definition List",
+    category: "Data Display",
+    banhaten: "Missing",
+    shadcn: "Pattern",
+    base: "No",
+    hero: "Styled",
+    ant: "Styled",
+    kibo: "Pattern",
+    priority: "P1",
+    decision: "High value because background tests repeatedly need review/detail rows.",
+  },
+  {
+    id: "timeline",
+    component: "Timeline",
+    category: "Data Display",
+    banhaten: "Expanded",
+    shadcn: "Pattern",
+    base: "No",
+    hero: "No",
+    ant: "Styled",
+    kibo: "Pattern",
+    priority: "P1",
+    decision: "Promote after shipment/refund variants and RTL rail behavior are verified.",
+  },
+  {
+    id: "activity-feed",
+    component: "Activity Feed",
+    category: "Data Display",
+    banhaten: "Expanded",
+    shadcn: "Pattern",
+    base: "No",
+    hero: "No",
+    ant: "Pattern",
+    kibo: "Pattern",
+    priority: "P2",
+    decision: "Keep as a composition pattern unless activity streams become common.",
+  },
+  {
+    id: "statistic",
+    component: "Statistic / KPI",
+    category: "Data Display",
+    banhaten: "Missing",
+    shadcn: "Pattern",
+    base: "No",
+    hero: "No",
+    ant: "Styled",
+    kibo: "Pattern",
+    priority: "P2",
+    decision: "Add as a data-display pattern for dashboards after Card/Surface.",
+  },
+  {
+    id: "image-media",
+    component: "Image / Media Preview",
+    category: "Data Display",
+    banhaten: "Missing",
+    shadcn: "Pattern",
+    base: "No",
+    hero: "No",
+    ant: "Styled",
+    kibo: "Advanced",
+    priority: "P3",
+    decision: "Defer; current need is mostly placeholder/image asset handling.",
+  },
+  {
+    id: "divider",
+    component: "Divider / Separator",
+    category: "Layout",
+    banhaten: "Core",
+    shadcn: "Core",
+    base: "Headless",
+    hero: "Styled",
+    ant: "Styled",
+    kibo: "Pattern",
+    priority: "P0",
+    decision: "Good core primitive; continue text/action divider decision separately.",
+  },
+  {
+    id: "layout-grid-flex-space",
+    component: "Layout, Grid, Flex, Space",
+    category: "Layout",
+    banhaten: "Missing",
+    shadcn: "Pattern",
+    base: "No",
+    hero: "No",
+    ant: "Styled",
+    kibo: "Pattern",
+    priority: "P2",
+    decision: "Consider lightweight layout primitives only if tokenized spacing rules need enforcement.",
+  },
+  {
+    id: "scroll-area",
+    component: "Scroll Area / Scroll Shadow",
+    category: "Layout",
+    banhaten: "Missing",
+    shadcn: "Core",
+    base: "Headless",
+    hero: "Styled",
+    ant: "No",
+    kibo: "Pattern",
+    priority: "P2",
+    decision: "Useful for menus, sidebars, slideouts, and tables.",
+  },
+  {
+    id: "resizable-splitter",
+    component: "Resizable / Splitter",
+    category: "Layout",
+    banhaten: "Missing",
+    shadcn: "Core",
+    base: "No",
+    hero: "No",
+    ant: "Styled",
+    kibo: "Pattern",
+    priority: "P3",
+    decision: "Defer until editor/workbench shells enter scope.",
+  },
+  {
+    id: "aspect-ratio",
+    component: "Aspect Ratio",
+    category: "Layout",
+    banhaten: "Missing",
+    shadcn: "Core",
+    base: "No",
+    hero: "No",
+    ant: "No",
+    kibo: "Pattern",
+    priority: "P3",
+    decision: "Low-cost utility; add when media cards become common.",
+  },
+  {
+    id: "typography",
+    component: "Typography",
+    category: "Layout",
+    banhaten: "Core",
+    shadcn: "Core",
+    base: "No",
+    hero: "Styled",
+    ant: "Styled",
+    kibo: "Advanced",
+    priority: "P0",
+    decision: "Current token ramp is strong; decide later whether exported Typography components are useful.",
+  },
+  {
+    id: "icons",
+    component: "Icons",
+    category: "Layout",
+    banhaten: "Expanded",
+    shadcn: "Pattern",
+    base: "No",
+    hero: "No",
+    ant: "Styled",
+    kibo: "Pattern",
+    priority: "P2",
+    decision: "Keep as a review surface; avoid owning a huge icon pack unless needed.",
+  },
+  {
+    id: "code-block",
+    component: "Code Block / Snippet",
+    category: "Advanced",
+    banhaten: "Later",
+    shadcn: "Pattern",
+    base: "No",
+    hero: "No",
+    ant: "No",
+    kibo: "Advanced",
+    priority: "P3",
+    decision: "Useful for developer tools; not a core design-system primitive yet.",
+  },
+  {
+    id: "editor",
+    component: "Editor",
+    category: "Advanced",
+    banhaten: "Later",
+    shadcn: "Pattern",
+    base: "No",
+    hero: "No",
+    ant: "No",
+    kibo: "Advanced",
+    priority: "P3",
+    decision: "Hold until a product workflow needs rich text or code editing.",
+  },
+  {
+    id: "chart",
+    component: "Chart",
+    category: "Advanced",
+    banhaten: "Missing",
+    shadcn: "Core",
+    base: "No",
+    hero: "No",
+    ant: "Styled",
+    kibo: "Pattern",
+    priority: "P3",
+    decision: "Defer until table/card foundations are stable; then define chart tokens.",
+  },
+  {
+    id: "kanban-gantt",
+    component: "Kanban / Gantt",
+    category: "Advanced",
+    banhaten: "Later",
+    shadcn: "Pattern",
+    base: "No",
+    hero: "No",
+    ant: "No",
+    kibo: "Advanced",
+    priority: "P3",
+    decision: "Advanced application components; only add when product scope demands them.",
+  },
+  {
+    id: "tree",
+    component: "Tree / Tree Select",
+    category: "Advanced",
+    banhaten: "Missing",
+    shadcn: "Pattern",
+    base: "No",
+    hero: "No",
+    ant: "Styled",
+    kibo: "Advanced",
+    priority: "P3",
+    decision: "Defer unless data-source browsing becomes a primary workflow.",
+  },
+  {
+    id: "rating",
+    component: "Rating / Rate",
+    category: "Advanced",
+    banhaten: "Later",
+    shadcn: "Pattern",
+    base: "No",
+    hero: "No",
+    ant: "Styled",
+    kibo: "Advanced",
+    priority: "Hold",
+    decision: "Hold; not relevant to current SaaS and app-shell references.",
+  },
+  {
+    id: "qr-code",
+    component: "QR Code",
+    category: "Advanced",
+    banhaten: "Later",
+    shadcn: "No",
+    base: "No",
+    hero: "No",
+    ant: "Styled",
+    kibo: "Advanced",
+    priority: "Hold",
+    decision: "Hold unless a specific product workflow needs it.",
+  },
+  {
+    id: "carousel",
+    component: "Carousel",
+    category: "Advanced",
+    banhaten: "Later",
+    shadcn: "Core",
+    base: "No",
+    hero: "No",
+    ant: "Styled",
+    kibo: "Pattern",
+    priority: "Hold",
+    decision: "Hold; not needed for the current product-tool direction.",
+  },
+]
+
+const sourceLinks = [
+  {
+    label: "Banhaten local registry",
+    detail: "registry/index.json and expanded docs in this repo",
+  },
+  {
+    label: "shadcn/ui",
+    detail: "ui.shadcn.com/docs/components",
+  },
+  {
+    label: "Base UI",
+    detail: "base-ui.com/react/overview/about",
+  },
+  {
+    label: "HeroUI",
+    detail: "heroui.com/en/docs/react/components",
+  },
+  {
+    label: "Ant Design",
+    detail: "ant.design/components/overview",
+  },
+  {
+    label: "Kibo UI",
+    detail: "kibo-ui.com component, block, and pattern catalog",
+  },
+]
+
+const priorityRank: Record<Priority, number> = {
+  P0: 0,
+  P1: 1,
+  P2: 2,
+  P3: 3,
+  Hold: 4,
+}
+
+const statusRank: Record<BanhatenStatus, number> = {
+  Core: 0,
+  Expanded: 1,
+  Composable: 2,
+  Missing: 3,
+  Later: 4,
+}
+
+export function ComponentMatrixPage() {
+  const [query, setQuery] = React.useState("")
+  const [category, setCategory] = React.useState<Category | "All">("All")
+  const [status, setStatus] = React.useState<BanhatenStatus | "All">("All")
+  const [priority, setPriority] = React.useState<Priority | "All">("All")
+  const [sortKey, setSortKey] = React.useState<SortKey>("priority")
+  const [openFilter, setOpenFilter] = React.useState<FilterId | null>(null)
+
+  const filteredRows = React.useMemo(() => {
+    const normalizedQuery = query.trim().toLowerCase()
+
+    return matrixRows
+      .filter((row) => {
+        const matchesQuery =
+          normalizedQuery.length === 0 ||
+          `${row.component} ${row.category} ${row.decision}`
+            .toLowerCase()
+            .includes(normalizedQuery)
+        const matchesCategory = category === "All" || row.category === category
+        const matchesStatus = status === "All" || row.banhaten === status
+        const matchesPriority = priority === "All" || row.priority === priority
+
+        return (
+          matchesQuery && matchesCategory && matchesStatus && matchesPriority
+        )
+      })
+      .sort((a, b) => compareRows(a, b, sortKey))
+  }, [category, priority, query, sortKey, status])
+
+  const summary = React.useMemo(() => getSummary(matrixRows), [])
+  const p1Missing = matrixRows.filter(
+    (row) => row.priority === "P1" && row.banhaten === "Missing"
+  )
+  const promoteNext = matrixRows.filter(
+    (row) => row.priority === "P1" && row.banhaten === "Expanded"
+  )
+
+  return (
+    <section id="component-matrix" className="pb-8">
+      <ComponentPageHeader
+        title="Component Matrix"
+        description="Canonical coverage comparison across Banhaten, shadcn/ui, Base UI, HeroUI, Ant Design, and Kibo UI. Use this page to see what is core, what is expanded, what can be composed, and what should be built next."
+      />
+
+      <section className="grid gap-5">
+        <div className="min-w-0 rounded-md border border-border bg-card">
+          <div className="border-b border-border p-4">
+            <div className="flex flex-wrap items-start justify-between gap-4">
+              <SectionHeader
+                title="Coverage Matrix"
+                description={`${filteredRows.length} of ${matrixRows.length} rows shown. Filter by category, Banhaten status, priority, or text search.`}
+              />
+              <Badge badgeStyle="outline" color="neutral" type="leading-icon">
+                <TablePropertiesIcon className="size-4" aria-hidden="true" />
+                Live roadmap
+              </Badge>
+            </div>
+
+            <div className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-[minmax(18rem,1.4fr)_repeat(4,minmax(10rem,0.7fr))]">
+              <Input
+                aria-label="Search component matrix"
+                className="[--bh-input-width:100%] sm:col-span-2 xl:col-span-1"
+                controlClassName="text-sm"
+                hasHelperText={false}
+                hasInformationIcon={false}
+                hasLabel={false}
+                leadingIcon={<SearchIcon className="size-4" aria-hidden="true" />}
+                onChange={(event) => setQuery(event.currentTarget.value)}
+                placeholder="Search component, category, or decision..."
+                size="md"
+                state={query ? "filled" : "default"}
+                type="search"
+                value={query}
+              />
+
+              <FilterSelect
+                id="category"
+                label="Category"
+                onChange={(value) => setCategory(value as Category | "All")}
+                onOpenChange={(open) => setOpenFilter(open ? "category" : null)}
+                open={openFilter === "category"}
+                options={["All", ...categories].map((option) => ({
+                  label: option,
+                  value: option,
+                }))}
+                value={category}
+              />
+              <FilterSelect
+                id="status"
+                label="Status"
+                onChange={(value) =>
+                  setStatus(value as BanhatenStatus | "All")
+                }
+                onOpenChange={(open) => setOpenFilter(open ? "status" : null)}
+                open={openFilter === "status"}
+                options={["All", ...banhatenStatuses].map((option) => ({
+                  label: option,
+                  value: option,
+                }))}
+                value={status}
+              />
+              <FilterSelect
+                id="priority"
+                label="Priority"
+                onChange={(value) => setPriority(value as Priority | "All")}
+                onOpenChange={(open) => setOpenFilter(open ? "priority" : null)}
+                open={openFilter === "priority"}
+                options={["All", ...priorities].map((option) => ({
+                  label: option,
+                  value: option,
+                }))}
+                value={priority}
+              />
+              <FilterSelect
+                id="sort"
+                label="Sort"
+                onChange={(value) => setSortKey(value as SortKey)}
+                onOpenChange={(open) => setOpenFilter(open ? "sort" : null)}
+                open={openFilter === "sort"}
+                options={[
+                  { value: "priority", label: "Priority" },
+                  { value: "category", label: "Category" },
+                  { value: "component", label: "Component" },
+                  { value: "status", label: "Banhaten status" },
+                ]}
+                value={sortKey}
+              />
+            </div>
+          </div>
+
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[1180px] table-fixed text-sm">
+              <colgroup>
+                <col className="w-[7rem]" />
+                <col className="w-[12rem]" />
+                <col className="w-[7rem]" />
+                <col className="w-[5.5rem]" />
+                <col className="w-[5.5rem]" />
+                <col className="w-[5.5rem]" />
+                <col className="w-[5.75rem]" />
+                <col className="w-[5.5rem]" />
+                <col className="w-[4.5rem]" />
+                <col />
+              </colgroup>
+              <thead className="bg-muted text-muted-foreground">
+                <tr className="[&>th]:px-3 [&>th]:py-2.5 [&>th]:text-start [&>th]:text-xs [&>th]:font-medium">
+                  <th>Category</th>
+                  <th>Component</th>
+                  <th>Banhaten</th>
+                  {competitorColumns.map((column) => (
+                    <th key={column.key}>{column.label}</th>
+                  ))}
+                  <th>Priority</th>
+                  <th>Decision</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-border">
+                {filteredRows.map((row) => (
+                  <tr
+                    key={row.id}
+                    className="align-top transition-colors hover:bg-muted/40 [&>td]:px-3 [&>td]:py-2.5"
+                  >
+                    <td>
+                      <span className="font-medium">{row.category}</span>
+                    </td>
+                    <td>
+                      <span className="font-semibold">{row.component}</span>
+                    </td>
+                    <td>
+                      <StatusBadge status={row.banhaten} />
+                    </td>
+                    {competitorColumns.map((column) => (
+                      <td key={`${row.id}-${column.key}`}>
+                        <CompetitorBadge status={row[column.key]} />
+                      </td>
+                    ))}
+                    <td>
+                      <PriorityBadge priority={row.priority} />
+                    </td>
+                    <td className="text-xs leading-5 text-muted-foreground">
+                      {row.decision}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(20rem,0.7fr)]">
+          <RoadmapPanel
+            title="Promote Next"
+            description="Expanded items that should become registry-ready before adding many new primitives."
+            rows={promoteNext}
+          />
+          <RoadmapPanel
+            title="Build Next"
+            description="P1 missing primitives and patterns with the most product leverage."
+            rows={p1Missing}
+          />
+          <StatusLegend />
+        </div>
+      </section>
+
+      <section className="mt-8">
+        <SectionHeader
+          title="Status Summary"
+          description="Compact readout of the current Banhaten coverage model before turning rows into implementation work."
+        />
+        <div className="mt-4 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+          <SummaryCard
+            label="Banhaten Core"
+            value={`${summary.status.Core}`}
+            description="Core or foundation-ready Banhaten items."
+            tone="success"
+          />
+          <SummaryCard
+            label="Expanded"
+            value={`${summary.status.Expanded}`}
+            description="Working compositions that need promotion criteria."
+            tone="info"
+          />
+          <SummaryCard
+            label="Missing P1"
+            value={`${p1Missing.length}`}
+            description="High-value gaps blocking normal app surfaces."
+            tone="warning"
+          />
+          <SummaryCard
+            label="Matrix Rows"
+            value={`${matrixRows.length}`}
+            description="Canonical component and pattern comparison points."
+            tone="neutral"
+          />
+        </div>
+      </section>
+
+      <section className="mt-8">
+        <SectionHeader
+          title="Source Basis"
+          description="The matrix uses public component catalogs plus the local Banhaten registry and missing-items audit. Statuses are intentionally strategic, not only raw existence checks."
+        />
+        <div className="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+          {sourceLinks.map((source) => (
+            <article
+              key={source.label}
+              className="rounded-md border border-border bg-card p-4"
+            >
+              <h3 className="text-sm font-semibold">{source.label}</h3>
+              <p className="mt-1 text-xs leading-5 text-muted-foreground">
+                {source.detail}
+              </p>
+            </article>
+          ))}
+        </div>
+      </section>
+    </section>
+  )
+}
+
+function SummaryCard({
+  description,
+  label,
+  tone,
+  value,
+}: {
+  description: string
+  label: string
+  tone: "success" | "info" | "warning" | "neutral"
+  value: string
+}) {
+  const Icon =
+    tone === "success"
+      ? CheckCircle2Icon
+      : tone === "warning"
+        ? TriangleAlertIcon
+        : tone === "info"
+          ? CircleDashedIcon
+          : TablePropertiesIcon
+
+  return (
+    <article className="rounded-md border border-border bg-card p-4">
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <p className="text-xs font-medium uppercase tracking-normal text-muted-foreground">
+            {label}
+          </p>
+          <p className="mt-2 text-3xl font-semibold tracking-normal">{value}</p>
+        </div>
+        <span className={summaryIconClassName(tone)}>
+          <Icon className="size-4" aria-hidden="true" />
+        </span>
+      </div>
+      <p className="mt-3 text-sm leading-6 text-muted-foreground">
+        {description}
+      </p>
+    </article>
+  )
+}
+
+function FilterSelect({
+  id,
+  label,
+  onChange,
+  onOpenChange,
+  open,
+  options,
+  value,
+}: {
+  id: FilterId
+  label: string
+  onChange: (value: string) => void
+  onOpenChange: (open: boolean) => void
+  open: boolean
+  options: { label: string; value: string }[]
+  value: string
+}) {
+  const selectedOption =
+    options.find((option) => option.value === value) || options[0]
+
+  return (
+    <Select
+      className="[--bh-select-width:100%]"
+      hasHelperText={false}
+      hasLeadingIcon={false}
+      hasTrailingIcon={false}
+      label={label}
+      onTriggerClick={() => onOpenChange(!open)}
+      open={open}
+      size="md"
+      state={open ? "focused" : "filled"}
+      triggerId={`matrix-filter-${id}`}
+      value={selectedOption?.label || value}
+    >
+      {options.map((option) => (
+        <SelectMenuItem
+          key={option.value}
+          label={option.label}
+          onClick={() => {
+            onChange(option.value)
+            onOpenChange(false)
+          }}
+          onMouseDown={(event) => event.preventDefault()}
+          selected={option.value === value}
+        />
+      ))}
+    </Select>
+  )
+}
+
+function StatusBadge({ status }: { status: BanhatenStatus }) {
+  return (
+    <Badge
+      badgeStyle={badgeTone(status).style}
+      color={badgeTone(status).color}
+      type="leading-icon"
+    >
+      {status === "Missing" ? (
+        <TriangleAlertIcon aria-hidden="true" />
+      ) : status === "Expanded" ? (
+        <CircleDashedIcon aria-hidden="true" />
+      ) : (
+        <CheckCircle2Icon aria-hidden="true" />
+      )}
+      {status}
+    </Badge>
+  )
+}
+
+function CompetitorBadge({ status }: { status: CompetitorStatus }) {
+  return (
+    <Badge
+      badgeStyle={competitorTone(status).style}
+      color={competitorTone(status).color}
+    >
+      {status}
+    </Badge>
+  )
+}
+
+function PriorityBadge({ priority }: { priority: Priority }) {
+  return (
+    <Badge
+      badgeStyle={priorityTone(priority).style}
+      color={priorityTone(priority).color}
+    >
+      {priority}
+    </Badge>
+  )
+}
+
+function RoadmapPanel({
+  description,
+  rows,
+  title,
+}: {
+  description: string
+  rows: MatrixRow[]
+  title: string
+}) {
+  return (
+    <section className="rounded-md border border-border bg-card p-4">
+      <h3 className="text-sm font-semibold">{title}</h3>
+      <p className="mt-1 text-xs leading-5 text-muted-foreground">
+        {description}
+      </p>
+      <div className="mt-4 grid gap-2">
+        {rows.map((row) => (
+          <a
+            key={`${title}-${row.id}`}
+            className="group rounded-md border border-border bg-background p-3 transition-colors hover:bg-accent"
+            href={`#component-matrix`}
+          >
+            <span className="flex items-start justify-between gap-3">
+              <span className="min-w-0">
+                <span className="block truncate text-sm font-medium">
+                  {row.component}
+                </span>
+                <span className="mt-1 block text-xs text-muted-foreground">
+                  {row.category}
+                </span>
+              </span>
+              <PriorityBadge priority={row.priority} />
+            </span>
+          </a>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+function StatusLegend() {
+  return (
+    <section className="rounded-md border border-border bg-card p-4">
+      <h3 className="text-sm font-semibold">Legend</h3>
+      <div className="mt-4 grid gap-3 text-xs">
+        <LegendRow
+          label="Core"
+          value="Registry-ready Banhaten component or competitor catalog component."
+        />
+        <LegendRow
+          label="Expanded"
+          value="Exists in Banhaten as a richer composition, but needs promotion work."
+        />
+        <LegendRow
+          label="Composable"
+          value="Can be built from current primitives, but not a named reusable component."
+        />
+        <LegendRow
+          label="Pattern"
+          value="Mostly covered as examples, blocks, or patterns rather than a core primitive."
+        />
+        <LegendRow
+          label="Later"
+          value="Deliberately deferred until product scope justifies it."
+        />
+      </div>
+    </section>
+  )
+}
+
+function LegendRow({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-3">
+      <span className="font-medium">{label}</span>
+      <span className="leading-5 text-muted-foreground">{value}</span>
+    </div>
+  )
+}
+
+function getSummary(rows: MatrixRow[]) {
+  return {
+    status: banhatenStatuses.reduce(
+      (accumulator, currentStatus) => ({
+        ...accumulator,
+        [currentStatus]: rows.filter((row) => row.banhaten === currentStatus)
+          .length,
+      }),
+      {} as Record<BanhatenStatus, number>
+    ),
+  }
+}
+
+function compareRows(a: MatrixRow, b: MatrixRow, sortKey: SortKey) {
+  if (sortKey === "component") {
+    return a.component.localeCompare(b.component)
+  }
+
+  if (sortKey === "category") {
+    return (
+      categories.indexOf(a.category) - categories.indexOf(b.category) ||
+      priorityRank[a.priority] - priorityRank[b.priority] ||
+      a.component.localeCompare(b.component)
+    )
+  }
+
+  if (sortKey === "status") {
+    return (
+      statusRank[a.banhaten] - statusRank[b.banhaten] ||
+      priorityRank[a.priority] - priorityRank[b.priority] ||
+      a.component.localeCompare(b.component)
+    )
+  }
+
+  return (
+    priorityRank[a.priority] - priorityRank[b.priority] ||
+    statusRank[a.banhaten] - statusRank[b.banhaten] ||
+    a.component.localeCompare(b.component)
+  )
+}
+
+function summaryIconClassName(tone: "success" | "info" | "warning" | "neutral") {
+  if (tone === "success") {
+    return "grid size-9 place-items-center rounded-md border border-success/30 bg-success/10 text-success"
+  }
+
+  if (tone === "warning") {
+    return "grid size-9 place-items-center rounded-md border border-warning/30 bg-warning/10 text-warning"
+  }
+
+  if (tone === "info") {
+    return "grid size-9 place-items-center rounded-md border border-primary/25 bg-primary/10 text-primary"
+  }
+
+  return "grid size-9 place-items-center rounded-md border border-border bg-muted text-muted-foreground"
+}
+
+function badgeTone(
+  status: BanhatenStatus
+): { color: BadgeColor; style: BadgeStyle } {
+  if (status === "Core") return { color: "green", style: "light" }
+  if (status === "Expanded") return { color: "blue", style: "light" }
+  if (status === "Missing") return { color: "amber", style: "light" }
+  if (status === "Composable") return { color: "neutral", style: "outline" }
+
+  return { color: "neutral", style: "light" }
+}
+
+function competitorTone(
+  status: CompetitorStatus
+): { color: BadgeColor; style: BadgeStyle } {
+  if (status === "Core" || status === "Styled" || status === "Headless") {
+    return { color: "green", style: "light" }
+  }
+
+  if (status === "Pattern" || status === "Advanced") {
+    return { color: "blue", style: "light" }
+  }
+
+  return { color: "neutral", style: "outline" }
+}
+
+function priorityTone(
+  priority: Priority
+): { color: BadgeColor; style: BadgeStyle } {
+  if (priority === "P0") return { color: "green", style: "light" }
+  if (priority === "P1") return { color: "amber", style: "light" }
+  if (priority === "P2") return { color: "blue", style: "light" }
+  if (priority === "P3") return { color: "neutral", style: "outline" }
+
+  return { color: "neutral", style: "light" }
+}

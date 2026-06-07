@@ -1,5 +1,6 @@
 import { NewComponentsPage, type NewComponentPageId } from "../new-components-page"
 import { BackgroundsPage, MissingItemsPage } from "./backgrounds"
+import { ComponentMatrixPage } from "./component-matrix"
 import {
   getBackgroundIdFromPageId,
   isBackgroundPageId,
@@ -48,6 +49,7 @@ export function PlaygroundRoute({
   tokens: Record<string, string>
 }) {
   if (page === "overview") return <OverviewPage />
+  if (page === "component-matrix") return <ComponentMatrixPage />
   if (page === "colors") return <ColorsPage activeMode={theme} tokens={tokens} />
   if (page === "spacing") return <SpacingPage tokens={tokens} />
   if (page === "opacity") return <OpacityPage tokens={tokens} />

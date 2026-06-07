@@ -32,6 +32,7 @@ import type { BrandTheme, RadiusMode } from "./types"
 
 export type StaticPlaygroundPage =
   | "overview"
+  | "component-matrix"
   | "colors"
   | "spacing"
   | "opacity"
@@ -81,6 +82,12 @@ export const radiusModes: { id: RadiusMode; label: string }[] = [
 
 export const pageAliases: Record<string, PlaygroundPage> = {
   overview: "overview",
+  "component-matrix": "component-matrix",
+  componentmatrix: "component-matrix",
+  comparison: "component-matrix",
+  coverage: "component-matrix",
+  roadmap: "component-matrix",
+  matrix: "component-matrix",
   colors: "colors",
   color: "colors",
   "color-mode": "colors",
@@ -94,7 +101,6 @@ export const pageAliases: Record<string, PlaygroundPage> = {
   theme: "themes",
   typography: "typography",
   type: "typography",
-  matrix: "button",
   sizes: "button",
   states: "button",
   rtl: "button",
@@ -179,6 +185,7 @@ export type PlaygroundNavItem = { id: PlaygroundPage; label: string; href: strin
 
 export const navItems: PlaygroundNavItem[] = [
   { id: "overview", label: "Overview", href: "#overview" },
+  { id: "component-matrix", label: "Component Matrix", href: "#component-matrix" },
   { id: "colors", label: "Colors", href: "#colors" },
   { id: "spacing", label: "Spacing", href: "#spacing" },
   { id: "opacity", label: "Opacity", href: "#opacity" },
@@ -253,6 +260,7 @@ export const navGroups: PlaygroundNavGroup[] = [
     icon: LayersIcon,
     pages: [
       "overview",
+      "component-matrix",
       "colors",
       "spacing",
       "opacity",
@@ -315,6 +323,7 @@ const backgroundPageIcons = backgroundTestingNavItems.reduce(
 
 export const pageIcons: Record<PlaygroundPage, React.ElementType> = {
   overview: GaugeIcon,
+  "component-matrix": DatabaseIcon,
   colors: CircleDotIcon,
   spacing: Grid2X2Icon,
   opacity: SunIcon,

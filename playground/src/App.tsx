@@ -5,6 +5,7 @@ import {
   MoonIcon,
   SearchIcon,
   SunIcon,
+  TablePropertiesIcon,
 } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
@@ -39,6 +40,7 @@ export function App() {
   )
   const [navQuery, setNavQuery] = React.useState("")
   const page = usePlaygroundPage()
+  const isMatrixPage = page === "component-matrix"
   const filteredNavGroups = React.useMemo(
     () => getFilteredNavGroups(navQuery),
     [navQuery]
@@ -122,6 +124,18 @@ export function App() {
             </label>
           </form>
 
+          <Button
+            asChild
+            aria-label="Open component matrix"
+            size="icon"
+            title="Component matrix"
+            variant={isMatrixPage ? "default" : "outline"}
+          >
+            <a href="#component-matrix">
+              <TablePropertiesIcon aria-hidden="true" />
+            </a>
+          </Button>
+
           <div className="hidden">
             <Button
               variant={theme === "light" ? "default" : "outline"}
@@ -177,18 +191,26 @@ export function App() {
         </div>
       </header>
 
-      <div className="playground-grid mx-auto grid max-w-[1600px] gap-0">
-        <aside className="border-b border-border bg-muted/20 px-5 py-5 lg:sticky lg:top-[65px] lg:h-[calc(100vh-65px)] lg:overflow-y-auto lg:border-b-0 lg:border-e lg:px-6">
-          <nav className="grid gap-5 text-sm">
-            {filteredNavGroups.map((group) => (
-              <NavGroupSection
-                activePage={page}
-                group={group}
-                key={group.title}
-              />
-            ))}
-          </nav>
-        </aside>
+      <div
+        className={
+          isMatrixPage
+            ? "mx-auto grid max-w-[1920px] gap-0"
+            : "playground-grid mx-auto grid max-w-[1600px] gap-0"
+        }
+      >
+        {!isMatrixPage && (
+          <aside className="border-b border-border bg-muted/20 px-3 py-5 lg:sticky lg:top-[65px] lg:h-[calc(100vh-65px)] lg:overflow-y-auto lg:border-b-0 lg:border-e lg:px-3">
+            <nav className="grid gap-5 text-sm">
+              {filteredNavGroups.map((group) => (
+                <NavGroupSection
+                  activePage={page}
+                  group={group}
+                  key={group.title}
+                />
+              ))}
+            </nav>
+          </aside>
+        )}
 
         <main className="min-w-0 px-5 py-6 lg:px-8 lg:py-8">
           <PlaygroundRoute
