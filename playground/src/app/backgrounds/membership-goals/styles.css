@@ -1,0 +1,644 @@
+.membership-goals-canvas {
+  position: relative;
+  isolation: isolate;
+  width: var(--background-frame-width, 1920px);
+  height: var(--background-frame-height, 1440px);
+  overflow: hidden;
+  background: var(--bh-bg-default);
+  color: var(--bh-content-default);
+  font-family: var(--bh-font-family);
+}
+
+.membership-goals-canvas *,
+.membership-goals-canvas *::before,
+.membership-goals-canvas *::after {
+  box-sizing: border-box;
+}
+
+.membership-goals-gap {
+  --membership-gap-bg: var(--bh-bg-accent-red-default);
+  --membership-gap-border: var(--bh-border-accent-red-strong);
+  --membership-gap-content: var(--bh-bg-always-white);
+
+  position: relative;
+  outline: 2px solid var(--membership-gap-border);
+  outline-offset: 4px;
+}
+
+.membership-goals-gap--purple,
+.membership-goals-gap[data-gap-tone="composed"] {
+  --membership-gap-bg: var(--bh-bg-accent-purple-default);
+  --membership-gap-border: var(--bh-border-accent-purple-strong);
+  --membership-gap-content: var(--bh-bg-always-white);
+}
+
+.membership-goals-gap::after {
+  content: attr(data-gap);
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  z-index: 30;
+  max-width: 13rem;
+  border-radius: var(--bh-radius-md-6);
+  background: var(--membership-gap-bg);
+  color: var(--membership-gap-content);
+  padding: var(--bh-space-xxs-2) var(--bh-space-xs-4);
+  font-size: var(--bh-text-body-3xs-semibold-font-size);
+  font-weight: var(--bh-text-body-3xs-semibold-font-weight);
+  letter-spacing: 0;
+  line-height: var(--bh-text-body-3xs-semibold-line-height);
+  transform: translate(-4px, -100%);
+  white-space: nowrap;
+}
+
+.membership-profile-panel {
+  position: absolute;
+  inset-block-start: 286px;
+  inset-inline-start: 178px;
+  width: 460px;
+  min-height: 862px;
+  outline-offset: 10px;
+}
+
+.membership-profile-panel::after {
+  inset-block-start: -12px;
+  inset-inline-start: 0;
+}
+
+.membership-profile-header {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr) 50px;
+  align-items: center;
+  gap: var(--bh-space-xl-12);
+  width: 100%;
+}
+
+.membership-goals-canvas[data-dir="rtl"] .membership-profile-header {
+  grid-template-columns: 50px minmax(0, 1fr) 74px;
+}
+
+.membership-avatar {
+  width: 64px;
+  height: 64px;
+  overflow: hidden;
+  border-radius: var(--bh-radius-full);
+  background: var(--bh-bg-neutral-soft);
+}
+
+.membership-avatar__fallback {
+  position: relative;
+  overflow: hidden;
+  color: transparent;
+  background:
+    radial-gradient(circle at 58% 28%, var(--bh-bg-accent-rose-soft) 0 8px, transparent 9px),
+    radial-gradient(circle at 44% 32%, var(--bh-bg-accent-amber-soft) 0 12px, transparent 13px),
+    radial-gradient(circle at 48% 42%, color-mix(in srgb, var(--bh-bg-accent-rose-default) 30%, var(--bh-bg-always-white)) 0 22px, transparent 23px),
+    radial-gradient(circle at 50% 78%, var(--bh-bg-accent-blue-soft) 0 35px, transparent 36px),
+    linear-gradient(135deg, var(--bh-bg-neutral-soft), var(--bh-bg-accent-sky-soft));
+}
+
+.membership-profile-copy {
+  min-width: 0;
+}
+
+.membership-profile-copy h3,
+.membership-profile-copy p {
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  letter-spacing: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.membership-profile-copy h3 {
+  color: var(--bh-content-default);
+  font-size: var(--bh-text-heading-xs-semibold-font-size);
+  font-weight: var(--bh-text-heading-xs-semibold-font-weight);
+  line-height: var(--bh-text-heading-xs-semibold-line-height);
+}
+
+.membership-profile-copy p {
+  margin-top: var(--bh-space-sm-6);
+  color: var(--bh-content-subtle);
+  font-size: var(--bh-text-body-lg-regular-font-size);
+  font-weight: var(--bh-text-body-lg-regular-font-weight);
+  line-height: var(--bh-text-body-lg-regular-line-height);
+}
+
+.membership-icon-button,
+.membership-more-main {
+  justify-self: end;
+  border-radius: var(--bh-radius-xl-10);
+  background: var(--bh-bg-subtle);
+  color: var(--bh-content-subtle);
+}
+
+.membership-icon-button svg,
+.membership-more-main svg,
+.membership-card-action svg {
+  width: var(--bh-space-5xl-24);
+  height: var(--bh-space-5xl-24);
+  stroke-width: 2;
+}
+
+.membership-goals-canvas[data-dir="rtl"] .membership-icon-button {
+  justify-self: start;
+}
+
+.membership-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bh-space-xl-12);
+  margin-top: var(--bh-space-6xl-32);
+  padding-inline-start: var(--bh-space-lg-10);
+}
+
+.membership-status-tag {
+  min-height: 48px;
+  border-radius: var(--bh-radius-full);
+  padding-inline: var(--bh-space-4xl-20);
+  font-size: var(--bh-text-body-lg-medium-font-size);
+  font-weight: var(--bh-text-body-lg-medium-font-weight);
+  letter-spacing: 0;
+  line-height: var(--bh-text-body-lg-medium-line-height);
+}
+
+.membership-plan-strip {
+  display: flex;
+  align-items: center;
+  gap: var(--bh-space-4xl-20);
+  min-height: 74px;
+  margin-top: var(--bh-space-6xl-32);
+  border-radius: var(--bh-radius-xl-10);
+  background: color-mix(in srgb, var(--bh-bg-accent-green-subtle) 26%, var(--bh-bg-subtle));
+  color: var(--bh-content-subtle);
+  padding-inline: var(--bh-space-xl-12) var(--bh-space-5xl-24);
+  font-size: var(--bh-text-body-lg-regular-font-size);
+  font-weight: var(--bh-text-body-lg-regular-font-weight);
+  letter-spacing: 0;
+  line-height: var(--bh-text-body-lg-regular-line-height);
+}
+
+.membership-active-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bh-space-md-8);
+  min-height: 52px;
+  border-radius: var(--bh-radius-full);
+  background: var(--bh-bg-accent-green-subtle);
+  color: var(--bh-content-accent-green-strong);
+  padding-inline: var(--bh-space-xl-12) var(--bh-space-3xl-16);
+  font-size: var(--bh-text-heading-xs-semibold-font-size);
+  font-weight: var(--bh-text-heading-xs-semibold-font-weight);
+  line-height: var(--bh-text-heading-xs-semibold-line-height);
+  white-space: nowrap;
+}
+
+.membership-active-pill svg {
+  width: 28px;
+  height: 28px;
+  flex: 0 0 auto;
+  border-radius: var(--bh-radius-full);
+  background: var(--bh-bg-accent-green-default);
+  color: var(--bh-content-on-color);
+  padding: 5px;
+  stroke-width: 3;
+}
+
+.membership-actions-section {
+  margin-top: var(--bh-space-4xl-20);
+}
+
+.membership-actions-section h4,
+.membership-details-section h4 {
+  margin: 0;
+  color: var(--bh-content-muted);
+  font-size: var(--bh-text-body-md-semibold-font-size);
+  font-weight: var(--bh-text-body-md-semibold-font-weight);
+  letter-spacing: 0;
+  line-height: var(--bh-text-body-md-semibold-line-height);
+}
+
+.membership-action-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--bh-space-xl-12);
+  margin-top: var(--bh-space-xl-12);
+  outline-offset: 8px;
+}
+
+.membership-action-grid::after {
+  inset-block-start: -12px;
+}
+
+.membership-action-grid [data-slot="button"] {
+  min-width: 0;
+  height: 52px;
+  border-color: var(--bh-border-subtle);
+  border-radius: var(--bh-radius-xl-10);
+  background: var(--bh-bg-raised);
+  color: var(--bh-content-default);
+  font-size: var(--bh-text-body-xl-medium-font-size);
+  font-weight: var(--bh-text-body-xl-medium-font-weight);
+  letter-spacing: 0;
+  line-height: var(--bh-text-body-xl-medium-line-height);
+  box-shadow: var(--shadow-button-surface);
+}
+
+.membership-details-section {
+  margin-top: var(--bh-space-6xl-32);
+}
+
+.membership-details-section dl {
+  display: grid;
+  margin: var(--bh-space-lg-10) 0 0;
+}
+
+.membership-details-section dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+  align-items: center;
+  min-height: 61px;
+  border-bottom: 1px solid var(--bh-border-subtle);
+  padding-inline: var(--bh-space-xl-12) var(--bh-space-xs-4);
+}
+
+.membership-details-section dt,
+.membership-details-section dd {
+  min-width: 0;
+  overflow: hidden;
+  letter-spacing: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.membership-details-section dt {
+  color: var(--bh-content-muted);
+  font-size: var(--bh-text-body-lg-regular-font-size);
+  font-weight: var(--bh-text-body-lg-regular-font-weight);
+  line-height: var(--bh-text-body-lg-regular-line-height);
+}
+
+.membership-details-section dd {
+  margin: 0;
+  color: var(--bh-content-subtle);
+  font-size: var(--bh-text-body-lg-medium-font-size);
+  font-weight: var(--bh-text-body-lg-medium-font-weight);
+  line-height: var(--bh-text-body-lg-medium-line-height);
+  text-align: end;
+}
+
+.membership-main-panel {
+  position: absolute;
+  inset-block-start: 281px;
+  inset-inline-start: 724px;
+  width: 1020px;
+  min-height: 880px;
+}
+
+.membership-tabs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: center;
+  width: 1020px;
+  height: 54px;
+  overflow: hidden;
+  border-radius: var(--bh-radius-xl-10);
+  background: var(--bh-bg-subtle);
+  padding: var(--bh-space-xs-4);
+  outline-offset: 8px;
+}
+
+.membership-tabs::after {
+  inset-block-start: -12px;
+}
+
+.membership-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  height: 46px;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--bh-radius-lg-8);
+  background: transparent;
+  color: var(--bh-content-subtle);
+  cursor: default;
+  font: inherit;
+  font-size: var(--bh-text-body-lg-regular-font-size);
+  font-weight: var(--bh-text-body-lg-regular-font-weight);
+  letter-spacing: 0;
+  line-height: var(--bh-text-body-lg-regular-line-height);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.membership-tab.is-active {
+  background: var(--bh-bg-raised);
+  color: var(--bh-content-default);
+  box-shadow:
+    inset 0 0 0 1px var(--bh-border-subtle),
+    var(--shadow-button-surface);
+}
+
+.membership-more-main {
+  position: absolute;
+  inset-block-start: 86px;
+  inset-inline-end: var(--bh-space-none);
+}
+
+.membership-goals-form {
+  position: absolute;
+  inset-block-start: 95px;
+  inset-inline-start: var(--bh-space-lg-10);
+  width: 1000px;
+}
+
+.membership-goals-form h2,
+.membership-goals-form h3,
+.membership-goals-form label {
+  margin: 0;
+  letter-spacing: 0;
+}
+
+.membership-goals-form h2 {
+  color: var(--bh-content-default);
+  font-size: var(--bh-text-heading-xs-semibold-font-size);
+  font-weight: var(--bh-text-heading-xs-semibold-font-weight);
+  line-height: var(--bh-text-heading-xs-semibold-line-height);
+}
+
+.membership-field-block {
+  display: grid;
+  gap: var(--bh-space-xl-12);
+  margin-top: var(--bh-space-6xl-32);
+}
+
+.membership-field-block + .membership-field-block {
+  margin-top: var(--bh-space-6xl-32);
+}
+
+.membership-goals-form label,
+.membership-targets-section h3 {
+  color: var(--bh-content-default);
+  font-size: var(--bh-text-body-lg-medium-font-size);
+  font-weight: var(--bh-text-body-lg-medium-font-weight);
+  line-height: var(--bh-text-body-lg-medium-line-height);
+}
+
+.membership-select-field,
+.membership-metric-field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 58px;
+  border: 1px solid var(--bh-border-default);
+  border-radius: var(--bh-radius-xl-10);
+  background: var(--bh-bg-raised);
+  color: var(--bh-content-default);
+  box-shadow: var(--shadow-input-default);
+}
+
+.membership-select-field {
+  padding-inline: var(--bh-space-4xl-20);
+  font-size: var(--bh-text-body-lg-regular-font-size);
+  font-weight: var(--bh-text-body-lg-regular-font-weight);
+  letter-spacing: 0;
+  line-height: var(--bh-text-body-lg-regular-line-height);
+}
+
+.membership-select-field span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.membership-select-field svg {
+  width: var(--bh-space-5xl-24);
+  height: var(--bh-space-5xl-24);
+  flex: 0 0 auto;
+  color: var(--bh-content-muted);
+}
+
+.membership-helper-text {
+  display: flex;
+  align-items: center;
+  gap: var(--bh-space-md-8);
+  margin: var(--bh-space-xs-4) 0 0;
+  color: var(--bh-content-muted);
+  font-size: var(--bh-text-body-md-regular-font-size);
+  font-weight: var(--bh-text-body-md-regular-font-weight);
+  letter-spacing: 0;
+  line-height: var(--bh-text-body-md-regular-line-height);
+}
+
+.membership-helper-text svg,
+.membership-metric-field > svg,
+.membership-target-row svg {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  color: var(--bh-content-muted);
+}
+
+.membership-metric-field {
+  padding-inline: var(--bh-space-4xl-20);
+  outline-offset: 8px;
+}
+
+.membership-metric-field::after {
+  inset-block-start: -12px;
+}
+
+.membership-metric-chips {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--bh-space-md-8);
+  min-width: 0;
+}
+
+.membership-metric-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  border-radius: var(--bh-radius-full);
+  padding-inline: var(--bh-space-3xl-16);
+  color: var(--bh-content-default);
+  font-size: var(--bh-text-body-md-semibold-font-size);
+  font-weight: var(--bh-text-body-md-semibold-font-weight);
+  letter-spacing: 0;
+  line-height: var(--bh-text-body-md-semibold-line-height);
+  white-space: nowrap;
+}
+
+.membership-metric-chip.is-golden {
+  background: var(--bh-bg-accent-golden-subtle);
+  color: var(--bh-content-accent-golden-strong);
+}
+
+.membership-metric-chip.is-amber {
+  background: var(--bh-bg-accent-amber-subtle);
+  color: var(--bh-content-accent-amber-strong);
+}
+
+.membership-targets-section {
+  margin-top: var(--bh-space-7xl-40);
+}
+
+.membership-target-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--bh-space-3xl-16);
+  margin-top: var(--bh-space-xl-12);
+}
+
+.membership-target-card {
+  min-width: 0;
+  min-height: 326px;
+  border-radius: var(--bh-radius-2xl-14);
+  background: var(--bh-bg-subtle);
+  padding: var(--bh-space-6xl-32) var(--bh-space-5xl-24);
+  outline-offset: 8px;
+}
+
+.membership-target-card::after {
+  inset-block-start: -12px;
+  inset-inline-start: var(--bh-space-lg-10);
+}
+
+.membership-target-card header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--bh-space-3xl-16);
+}
+
+.membership-target-card header p {
+  margin: 0 0 var(--bh-space-4xl-20);
+  color: var(--bh-content-subtle);
+  font-size: var(--bh-text-body-md-semibold-font-size);
+  font-weight: var(--bh-text-body-md-semibold-font-weight);
+  letter-spacing: 0;
+  line-height: var(--bh-text-body-md-semibold-line-height);
+}
+
+.membership-card-actions {
+  display: inline-flex;
+  gap: var(--bh-space-sm-6);
+}
+
+.membership-card-action {
+  border-color: var(--bh-border-default);
+  border-radius: var(--bh-radius-xl-10);
+  background: var(--bh-bg-raised);
+  color: var(--bh-content-subtle);
+  box-shadow: var(--shadow-button-surface);
+}
+
+.membership-target-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--bh-space-xl-12);
+  margin-top: var(--bh-space-7xl-40);
+  color: var(--bh-content-muted);
+  font-size: var(--bh-text-body-md-regular-font-size);
+  font-weight: var(--bh-text-body-md-regular-font-weight);
+  letter-spacing: 0;
+  line-height: var(--bh-text-body-md-regular-line-height);
+}
+
+.membership-target-row > span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bh-space-md-8);
+  color: var(--bh-content-default);
+  font-size: var(--bh-text-body-lg-medium-font-size);
+  font-weight: var(--bh-text-body-lg-medium-font-weight);
+  line-height: var(--bh-text-body-lg-medium-line-height);
+}
+
+.membership-range-control {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--bh-space-md-8);
+  margin-top: var(--bh-space-xl-12);
+  color: var(--bh-content-default);
+  font-size: var(--bh-text-body-md-regular-font-size);
+  font-weight: var(--bh-text-body-md-regular-font-weight);
+  letter-spacing: 0;
+  line-height: var(--bh-text-body-md-regular-line-height);
+}
+
+.membership-range-control::after {
+  inset-block-start: -10px;
+}
+
+.membership-range-track {
+  position: relative;
+  height: 10px;
+  border-radius: var(--bh-radius-full);
+  background: var(--bh-bg-neutral-subtle);
+}
+
+.membership-range-fill {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 34%;
+  width: 33%;
+  border-radius: inherit;
+  background: var(--bh-bg-neutral-default);
+}
+
+.membership-range-thumb {
+  position: absolute;
+  inset-block-start: 50%;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--bh-border-subtle);
+  border-radius: var(--bh-radius-full);
+  background: var(--bh-bg-raised);
+  box-shadow: var(--shadow-button-surface);
+  transform: translate(-50%, -50%);
+}
+
+.membership-goals-canvas[data-dir="rtl"] .membership-range-thumb {
+  transform: translate(50%, -50%);
+}
+
+.membership-range-thumb--from {
+  inset-inline-start: 34%;
+}
+
+.membership-range-thumb--to {
+  inset-inline-start: 67%;
+}
+
+.membership-target-inputs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--bh-space-3xl-16);
+  margin-top: var(--bh-space-4xl-20);
+}
+
+.membership-target-inputs div {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  min-height: 46px;
+  border: 1px solid var(--bh-border-default);
+  border-radius: var(--bh-radius-xl-10);
+  background: var(--bh-bg-raised);
+  color: var(--bh-content-muted);
+  padding-inline: var(--bh-space-3xl-16);
+  font-size: var(--bh-text-body-md-regular-font-size);
+  font-weight: var(--bh-text-body-md-regular-font-weight);
+  letter-spacing: 0;
+  line-height: var(--bh-text-body-md-regular-line-height);
+  box-shadow: var(--shadow-input-default);
+}
