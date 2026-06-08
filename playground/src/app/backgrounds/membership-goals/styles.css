@@ -398,7 +398,7 @@
   border-radius: var(--bh-radius-xl-10);
   background: var(--bh-bg-raised);
   color: var(--bh-content-default);
-  box-shadow: var(--shadow-input-default);
+  box-shadow: var(--shadow-input);
 }
 
 .membership-select-field {
@@ -499,7 +499,7 @@
 .membership-target-card {
   min-width: 0;
   min-height: 326px;
-  border-radius: var(--bh-radius-2xl-14);
+  border-radius: var(--bh-radius-2xl-12);
   background: var(--bh-bg-subtle);
   padding: var(--bh-space-6xl-32) var(--bh-space-5xl-24);
   outline-offset: 8px;
@@ -640,5 +640,5 @@
   font-weight: var(--bh-text-body-md-regular-font-weight);
   letter-spacing: 0;
   line-height: var(--bh-text-body-md-regular-line-height);
-  box-shadow: var(--shadow-input-default);
+  box-shadow: var(--shadow-input);
 }

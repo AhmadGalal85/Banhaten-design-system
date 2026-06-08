@@ -107,7 +107,7 @@
 .investor-avatar [data-slot="avatar-fallback"] {
   overflow: hidden;
   background:
-    conic-gradient(from 0deg at 50% 48%, color-mix(in srgb, var(--bh-bg-accent-aqua-default) 78%, var(--bh-bg-raised) 22%) 0 25%, color-mix(in srgb, var(--bh-bg-accent-sky-base) 78%, var(--bh-bg-raised) 22%) 0 50%, color-mix(in srgb, var(--bh-bg-accent-aqua-default) 42%, var(--bh-bg-raised) 58%) 0 75%, color-mix(in srgb, var(--bh-bg-accent-teal-default) 76%, var(--bh-bg-raised) 24%) 0),
+    conic-gradient(from 0deg at 50% 48%, color-mix(in srgb, var(--bh-bg-accent-aqua-default) 78%, var(--bh-bg-raised) 22%) 0 25%, color-mix(in srgb, var(--bh-bg-accent-sky-base) 78%, var(--bh-bg-raised) 22%) 0 50%, color-mix(in srgb, var(--bh-bg-accent-aqua-default) 42%, var(--bh-bg-raised) 58%) 0 75%, color-mix(in srgb, var(--bh-bg-accent-aqua-default) 76%, var(--bh-bg-raised) 24%) 0),
     var(--bh-bg-accent-sky-subtle);
   color: var(--bh-alpha-alpha-transparent);
 }
@@ -273,7 +273,7 @@
 
 .investor-brand-mark--yc {
   border-color: color-mix(in srgb, var(--bh-border-accent-red-strong) 42%, transparent);
-  background: var(--bh-bg-accent-orange-default);
+  background: var(--bh-bg-accent-amber-default);
   color: var(--bh-bg-always-white);
 }
 

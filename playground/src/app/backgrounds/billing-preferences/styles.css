@@ -3,6 +3,14 @@
   isolation: isolate;
   width: var(--background-frame-width, 1800px);
   height: var(--background-frame-height, 2034px);
+  --billing-text-heading-sm-regular-font-size: var(--bh-text-heading-sm-medium-font-size);
+  --billing-text-heading-sm-regular-font-weight: var(--bh-font-weight-regular);
+  --billing-text-heading-sm-regular-letter-spacing: var(--bh-text-heading-sm-medium-letter-spacing);
+  --billing-text-heading-sm-regular-line-height: var(--bh-text-heading-sm-medium-line-height);
+  --billing-text-heading-xs-regular-font-size: var(--bh-text-heading-xs-medium-font-size);
+  --billing-text-heading-xs-regular-font-weight: var(--bh-font-weight-regular);
+  --billing-text-heading-xs-regular-letter-spacing: var(--bh-text-heading-xs-medium-letter-spacing);
+  --billing-text-heading-xs-regular-line-height: var(--bh-text-heading-xs-medium-line-height);
   overflow: hidden;
   background: var(--bh-bg-default);
   color: var(--bh-content-default);
@@ -409,10 +417,10 @@
 .billing-page-header p {
   margin: var(--bh-space-lg-10) 0 0;
   color: var(--bh-content-subtle);
-  font-size: var(--bh-text-heading-sm-regular-font-size);
-  font-weight: var(--bh-text-heading-sm-regular-font-weight);
-  letter-spacing: var(--bh-text-heading-sm-regular-letter-spacing);
-  line-height: var(--bh-text-heading-sm-regular-line-height);
+  font-size: var(--billing-text-heading-sm-regular-font-size);
+  font-weight: var(--billing-text-heading-sm-regular-font-weight);
+  letter-spacing: var(--billing-text-heading-sm-regular-letter-spacing);
+  line-height: var(--billing-text-heading-sm-regular-line-height);
 }
 
 .billing-tabs {
@@ -493,7 +501,7 @@
 .billing-invoice-table {
   width: 900px;
   border: 1px solid var(--bh-border-subtle);
-  border-radius: var(--bh-radius-2xl-14);
+  border-radius: var(--bh-radius-2xl-12);
   background: var(--bh-bg-raised);
   box-shadow: 0 4px 12px rgb(16 27 46 / 0.02);
 }
@@ -517,10 +525,10 @@
 .billing-plan-card p {
   margin: var(--bh-space-sm-6) 0 0;
   color: var(--bh-content-subtle);
-  font-size: var(--bh-text-heading-xs-regular-font-size);
-  font-weight: var(--bh-text-heading-xs-regular-font-weight);
-  letter-spacing: var(--bh-text-heading-xs-regular-letter-spacing);
-  line-height: var(--bh-text-heading-xs-regular-line-height);
+  font-size: var(--billing-text-heading-xs-regular-font-size);
+  font-weight: var(--billing-text-heading-xs-regular-font-weight);
+  letter-spacing: var(--billing-text-heading-xs-regular-letter-spacing);
+  line-height: var(--billing-text-heading-xs-regular-line-height);
 }
 
 .billing-usage-section > p {
@@ -528,10 +536,10 @@
   overflow: hidden;
   margin: -18px 0 0;
   color: var(--bh-content-subtle);
-  font-size: var(--bh-text-heading-xs-regular-font-size);
-  font-weight: var(--bh-text-heading-xs-regular-font-weight);
-  letter-spacing: var(--bh-text-heading-xs-regular-letter-spacing);
-  line-height: var(--bh-text-heading-xs-regular-line-height);
+  font-size: var(--billing-text-heading-xs-regular-font-size);
+  font-weight: var(--billing-text-heading-xs-regular-font-weight);
+  letter-spacing: var(--billing-text-heading-xs-regular-letter-spacing);
+  line-height: var(--billing-text-heading-xs-regular-line-height);
   text-overflow: clip;
   white-space: nowrap;
 }
@@ -561,10 +569,10 @@
 
 .billing-usage-card strong {
   color: var(--bh-content-subtle);
-  font-size: var(--bh-text-heading-xs-regular-font-size);
-  font-weight: var(--bh-text-heading-xs-regular-font-weight);
-  letter-spacing: var(--bh-text-heading-xs-regular-letter-spacing);
-  line-height: var(--bh-text-heading-xs-regular-line-height);
+  font-size: var(--billing-text-heading-xs-regular-font-size);
+  font-weight: var(--billing-text-heading-xs-regular-font-weight);
+  letter-spacing: var(--billing-text-heading-xs-regular-letter-spacing);
+  line-height: var(--billing-text-heading-xs-regular-line-height);
 }
 
 .billing-invoice-section {
@@ -591,10 +599,10 @@
 
 .billing-invoice-head {
   color: var(--bh-content-subtle);
-  font-size: var(--bh-text-heading-xs-regular-font-size);
-  font-weight: var(--bh-text-heading-xs-regular-font-weight);
-  letter-spacing: var(--bh-text-heading-xs-regular-letter-spacing);
-  line-height: var(--bh-text-heading-xs-regular-line-height);
+  font-size: var(--billing-text-heading-xs-regular-font-size);
+  font-weight: var(--billing-text-heading-xs-regular-font-weight);
+  letter-spacing: var(--billing-text-heading-xs-regular-letter-spacing);
+  line-height: var(--billing-text-heading-xs-regular-line-height);
 }
 
 .billing-invoice-head span:first-child {
