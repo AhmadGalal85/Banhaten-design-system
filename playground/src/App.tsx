@@ -1,5 +1,6 @@
 import * as React from "react"
 import {
+  BookOpenIcon,
   BlocksIcon,
   CommandIcon,
   MoonIcon,
@@ -9,6 +10,7 @@ import {
 } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
+import { isBackgroundPageId } from "./app/backgrounds/registry"
 import {
   getInitialBrandTheme,
   getInitialDirection,
@@ -20,9 +22,11 @@ import {
 } from "./app/app-mode"
 import {
   brandThemes,
+  getNavItem,
   getFilteredNavGroups,
   NavGroupSection,
   radiusModes,
+  type PlaygroundPage,
 } from "./app/navigation"
 import { PlaygroundRoute } from "./app/page-router"
 import type { BrandTheme, Direction, RadiusMode, Theme } from "./app/types"
@@ -72,29 +76,57 @@ export function App() {
     navigateToSearchResult(submittedQuery)
   }
 
+  const activeNavItem = getNavItem(page)
+  const isBackgroundExamplePage = isBackgroundPageId(page)
+  const showDocsToc = !isBackgroundExamplePage && !isMatrixPage
+
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <header className="sticky top-0 z-30 border-b border-border bg-background/95 backdrop-blur">
-        <div className="mx-auto flex max-w-[1600px] items-center gap-5 px-5 py-3 lg:px-8">
+      <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/75">
+        <div className="mx-auto flex h-14 max-w-[1536px] items-center gap-4 px-4 lg:px-6">
           <a
-            className="flex min-w-0 items-center gap-3 text-foreground"
+            className="flex min-w-0 shrink-0 items-center gap-2 text-foreground"
             href="#overview"
           >
-            <span className="grid size-9 shrink-0 place-items-center rounded-md bg-primary text-primary-foreground shadow-[var(--shadow-button-soft)]">
-              <BlocksIcon className="size-5" aria-hidden="true" />
+            <span className="grid size-8 shrink-0 place-items-center rounded-md border border-border bg-background">
+              <BlocksIcon className="size-4" aria-hidden="true" />
             </span>
             <span className="min-w-0">
-              <h1 className="block truncate text-base font-semibold tracking-normal">
-                Banhaten design system
-              </h1>
-              <span className="block truncate text-xs text-muted-foreground">
-                Design-system inspector
+              <span className="block truncate text-sm font-semibold tracking-normal">
+                Banhaten
               </span>
             </span>
           </a>
 
+          <nav className="hidden items-center gap-1 text-sm md:flex">
+            <a
+              className="rounded-md px-2.5 py-1.5 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+              href="#overview"
+            >
+              Docs
+            </a>
+            <a
+              className="rounded-md px-2.5 py-1.5 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+              href="#button"
+            >
+              Components
+            </a>
+            <a
+              className="rounded-md px-2.5 py-1.5 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+              href="#colors"
+            >
+              Tokens
+            </a>
+            <a
+              className="rounded-md px-2.5 py-1.5 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+              href="#audit"
+            >
+              Audit
+            </a>
+          </nav>
+
           <form
-            className="ms-auto hidden min-w-[18rem] max-w-xl flex-1 sm:block"
+            className="ms-auto hidden min-w-[14rem] max-w-md flex-1 sm:block"
             onSubmit={handleSearchSubmit}
           >
             <label className="relative block">
@@ -104,7 +136,7 @@ export function App() {
                 className="pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
               />
               <input
-                className="h-10 w-full rounded-md border border-input bg-background px-10 text-sm outline-none transition-colors placeholder:text-muted-foreground focus:border-ring focus:ring-4 focus:ring-ring/20"
+                className="h-9 w-full rounded-md border border-input bg-muted/30 px-9 text-sm outline-none transition-colors placeholder:text-muted-foreground focus:border-ring focus:bg-background focus:ring-4 focus:ring-ring/20"
                 onChange={(event) => setNavQuery(event.currentTarget.value)}
                 onKeyDown={(event) => {
                   if (event.key === "Enter") {
@@ -113,7 +145,7 @@ export function App() {
                   }
                 }}
                 name="playground-search"
-                placeholder="Search components, tokens, pages..."
+                placeholder="Search documentation..."
                 type="search"
                 value={navQuery}
               />
@@ -136,33 +168,35 @@ export function App() {
             </a>
           </Button>
 
-          <div className="hidden">
+          <div className="hidden items-center gap-1 sm:flex">
             <Button
-              variant={theme === "light" ? "default" : "outline"}
-              size="sm"
+              aria-label="Use light theme"
+              title="Light theme"
+              variant={theme === "light" ? "secondary" : "ghost"}
+              size="icon-sm"
               onClick={() => setTheme("light")}
             >
-              <SunIcon data-icon="inline-start" />
-              Light
+              <SunIcon />
             </Button>
             <Button
-              variant={theme === "dark" ? "default" : "outline"}
-              size="sm"
+              aria-label="Use dark theme"
+              title="Dark theme"
+              variant={theme === "dark" ? "secondary" : "ghost"}
+              size="icon-sm"
               onClick={() => setTheme("dark")}
             >
-              <MoonIcon data-icon="inline-start" />
-              Dark
+              <MoonIcon />
             </Button>
             <Button
-              variant={direction === "ltr" ? "default" : "outline"}
-              size="sm"
+              variant={direction === "ltr" ? "secondary" : "ghost"}
+              size="xs"
               onClick={() => setDirection("ltr")}
             >
               EN
             </Button>
             <Button
-              variant={direction === "rtl" ? "default" : "outline"}
-              size="sm"
+              variant={direction === "rtl" ? "secondary" : "ghost"}
+              size="xs"
               onClick={() => setDirection("rtl")}
             >
               AR
@@ -170,8 +204,9 @@ export function App() {
             {brandThemes.map((item) => (
               <Button
                 key={item.id}
+                className="hidden"
                 variant={brandTheme === item.id ? "default" : "outline"}
-                size="sm"
+                size="xs"
                 onClick={() => setBrandTheme(item.id)}
               >
                 {item.label}
@@ -180,8 +215,9 @@ export function App() {
             {radiusModes.map((item) => (
               <Button
                 key={item.id}
+                className="hidden"
                 variant={radiusMode === item.id ? "default" : "outline"}
-                size="sm"
+                size="xs"
                 onClick={() => setRadiusMode(item.id)}
               >
                 {item.label}
@@ -194,13 +230,40 @@ export function App() {
       <div
         className={
           isMatrixPage
-            ? "mx-auto grid max-w-[1920px] gap-0"
-            : "playground-grid mx-auto grid max-w-[1600px] gap-0"
+            ? "mx-auto grid w-full max-w-[1920px] gap-0"
+            : "docs-grid grid w-full gap-0"
         }
+        data-docs-toc={showDocsToc ? "true" : "false"}
       >
         {!isMatrixPage && (
-          <aside className="border-b border-border bg-muted/20 px-3 py-5 lg:sticky lg:top-[65px] lg:h-[calc(100vh-65px)] lg:overflow-y-auto lg:border-b-0 lg:border-e lg:px-3">
-            <nav className="grid gap-5 text-sm">
+          <aside className="border-b border-border bg-background px-4 py-4 lg:sticky lg:top-14 lg:h-[calc(100vh-3.5rem)] lg:overflow-y-auto lg:border-b-0 lg:border-e lg:px-6 lg:py-5">
+            <details className="group lg:hidden">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-md border border-border bg-muted/25 px-3 py-2 text-sm [&::-webkit-details-marker]:hidden">
+                <span className="flex min-w-0 items-center gap-2">
+                  <BookOpenIcon
+                    className="size-4 shrink-0 text-muted-foreground"
+                    aria-hidden="true"
+                  />
+                  <span className="truncate font-medium">
+                    {activeNavItem.label}
+                  </span>
+                </span>
+                <span className="shrink-0 text-xs text-muted-foreground">
+                  Menu
+                </span>
+              </summary>
+              <nav className="mt-3 grid max-h-[70vh] gap-6 overflow-y-auto rounded-md border border-border bg-background p-3 text-sm">
+                {filteredNavGroups.map((group) => (
+                  <NavGroupSection
+                    activePage={page}
+                    group={group}
+                    key={group.title}
+                  />
+                ))}
+              </nav>
+            </details>
+
+            <nav className="hidden gap-6 text-sm lg:grid">
               {filteredNavGroups.map((group) => (
                 <NavGroupSection
                   activePage={page}
@@ -212,17 +275,120 @@ export function App() {
           </aside>
         )}
 
-        <main className="min-w-0 px-5 py-6 lg:px-8 lg:py-8">
-          <PlaygroundRoute
-            brandTheme={brandTheme}
-            direction={direction}
-            page={page}
-            radiusMode={radiusMode}
-            theme={theme}
-            tokens={tokens}
-          />
+        <main
+          className="min-w-0 px-4 py-8 md:px-8 lg:px-10 lg:py-10"
+          data-docs-content="true"
+        >
+          <div
+            className={
+              isBackgroundExamplePage || isMatrixPage
+                ? "mx-auto w-full max-w-none"
+                : "mx-auto w-full max-w-[900px]"
+            }
+          >
+            <PlaygroundRoute
+              brandTheme={brandTheme}
+              direction={direction}
+              page={page}
+              radiusMode={radiusMode}
+              theme={theme}
+              tokens={tokens}
+            />
+          </div>
         </main>
+
+        {showDocsToc && <DocsOnThisPage page={page} />}
       </div>
     </div>
   )
+}
+
+type DocsTocItem = {
+  depth: 2 | 3
+  id: string
+  label: string
+}
+
+function DocsOnThisPage({ page }: { page: PlaygroundPage }) {
+  const [items, setItems] = React.useState<DocsTocItem[]>([])
+
+  React.useEffect(() => {
+    const frame = window.requestAnimationFrame(() => {
+      const content = document.querySelector<HTMLElement>("[data-docs-content]")
+
+      if (!content) {
+        setItems([])
+        return
+      }
+
+      const seen = new Set<string>()
+      const nextItems = Array.from(
+        content.querySelectorAll<HTMLElement>("section[id], h2[id], h3[id]")
+      )
+        .map((node) => {
+          if (!node.id || node.id === page || seen.has(node.id)) {
+            return null
+          }
+
+          seen.add(node.id)
+
+          const heading = node.matches("h2,h3")
+            ? node
+            : node.querySelector<HTMLElement>("h2,h3")
+          const label = heading?.textContent?.trim() || titleFromId(node.id)
+
+          if (!label) {
+            return null
+          }
+
+          return {
+            depth: heading?.tagName === "H3" ? 3 : 2,
+            id: node.id,
+            label,
+          } satisfies DocsTocItem
+        })
+        .filter((item): item is DocsTocItem => Boolean(item))
+        .slice(0, 12)
+
+      setItems(nextItems)
+    })
+
+    return () => window.cancelAnimationFrame(frame)
+  }, [page])
+
+  if (items.length === 0) {
+    return null
+  }
+
+  return (
+    <aside className="hidden border-s border-border px-6 py-10 xl:block">
+      <div className="sticky top-24 grid gap-3 text-sm">
+        <p className="font-medium">On This Page</p>
+        <nav className="grid gap-2">
+          {items.map((item) => (
+            <a
+              key={item.id}
+              className={
+                item.depth === 3
+                  ? "ms-3 block truncate text-xs text-muted-foreground transition-colors hover:text-foreground"
+                  : "block truncate text-xs text-muted-foreground transition-colors hover:text-foreground"
+              }
+              href={`#${item.id}`}
+              title={item.label}
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+      </div>
+    </aside>
+  )
+}
+
+function titleFromId(id: string) {
+  return id
+    .split("-")
+    .filter(Boolean)
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join(" ")
 }

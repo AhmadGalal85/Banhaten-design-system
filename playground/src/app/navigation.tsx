@@ -9,7 +9,6 @@ import {
   ActivityIcon,
   BadgeCheckIcon,
   BlocksIcon,
-  ChevronRightIcon,
   CircleDotIcon,
   Code2Icon,
   CommandIcon,
@@ -399,20 +398,15 @@ export function NavGroupSection({
   activePage: PlaygroundPage
   group: FilteredNavGroup
 }) {
-  const GroupIcon = group.icon
-
   return (
     <section className="min-w-0">
-      <div className="mb-2 flex items-center justify-between gap-3 px-2">
-        <div className="flex min-w-0 items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">
-          <GroupIcon className="size-3.5" aria-hidden="true" />
-          <span className="truncate">{group.title}</span>
-        </div>
-        <ChevronRightIcon className="size-3.5 text-muted-foreground" aria-hidden="true" />
+      <div className="mb-2 px-2">
+        <p className="truncate text-sm font-medium text-foreground">
+          {group.title}
+        </p>
       </div>
-      <div className="grid gap-1">
+      <div className="grid gap-0.5">
         {group.pages.map((item) => {
-          const ItemIcon = pageIcons[item.id]
           const isActive = activePage === item.id
 
           return (
@@ -421,19 +415,12 @@ export function NavGroupSection({
               aria-current={isActive ? "page" : undefined}
               className={
                 isActive
-                  ? "flex min-w-0 items-center gap-2 rounded-md bg-primary/10 px-2.5 py-2 font-medium text-primary"
-                  : "flex min-w-0 items-center gap-2 rounded-md px-2.5 py-2 text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
+                  ? "block min-w-0 rounded-md bg-accent px-2 py-1.5 font-medium text-foreground"
+                  : "block min-w-0 rounded-md px-2 py-1.5 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
               }
               href={item.href}
             >
-              <ItemIcon className="size-4 shrink-0" aria-hidden="true" />
-              <span className="truncate">{item.label}</span>
-              {isActive && (
-                <ChevronRightIcon
-                  className="ms-auto size-4 shrink-0"
-                  aria-hidden="true"
-                />
-              )}
+              <span className="block truncate">{item.label}</span>
             </a>
           )
         })}

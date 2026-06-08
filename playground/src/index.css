@@ -24,6 +24,12 @@
     -webkit-font-smoothing: antialiased;
   }
 
+  section[id],
+  h2[id],
+  h3[id] {
+    scroll-margin-top: 5.5rem;
+  }
+
   button:not(:disabled),
   [role="button"]:not(:disabled) {
     cursor: pointer;
@@ -31,13 +37,26 @@
 }
 
 @layer utilities {
-  .playground-grid {
-    grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+  .docs-grid {
+    grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
   }
 
   @media (max-width: 900px) {
-    .playground-grid {
+    .docs-grid {
       grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .docs-grid {
+      grid-template-columns:
+        minmax(0, 17rem)
+        minmax(0, 1fr)
+        minmax(12rem, 15rem);
+    }
+
+    .docs-grid[data-docs-toc="false"] {
+      grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
     }
   }
 }
