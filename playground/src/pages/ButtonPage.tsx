@@ -841,9 +841,15 @@ function getButtonShadowToken(
   }
 
   if (state === "focused") {
-    return variant.id === "danger" || variant.id === "soft-danger"
-      ? "--shadow-button-danger-focus"
-      : "--shadow-button-focus"
+    if (variant.id === "danger" || variant.id === "soft-danger") {
+      return "--shadow-button-danger-focus"
+    }
+
+    if (variant.id === "secondary") {
+      return "--shadow-button-secondary-focus"
+    }
+
+    return "--shadow-button-focus"
   }
 
   if (variant.shadow === "raised") {
@@ -851,7 +857,7 @@ function getButtonShadowToken(
   }
 
   if (variant.shadow === "surface") {
-    return "--shadow-button-surface"
+    return "--shadow-button-secondary"
   }
 
   if (variant.shadow === "soft") {

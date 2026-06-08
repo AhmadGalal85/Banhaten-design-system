@@ -95,7 +95,7 @@ Phase 1 focuses on the foundation and Button:
 - Button sizes: `xs` 32px, `sm` 36px, `default` 40px, `lg` 48px, plus icon-only equivalents.
 - Button typography: Figma text style `Body/body-md (base)/medium` using Inter Medium, 15px font size, 24px line height, and 0px letter spacing.
 - Base typography: Figma text style `Body/body-md (base)/regular` using Inter Regular, 15px font size, 24px line height, and 0px letter spacing.
-- Button shadows: `--shadow-button-raised`, `--shadow-button-surface`, `--shadow-button-soft`, `--shadow-button-focus`, and `--shadow-button-danger-focus`.
+- Button shadows: `--shadow-button-raised`, `--shadow-button-surface`, `--shadow-button-secondary`, `--shadow-button-secondary-focus`, `--shadow-button-soft`, `--shadow-button-focus`, and `--shadow-button-danger-focus`.
 - Icon placement: add `data-icon="inline-start"` or `data-icon="inline-end"` to icons.
 - RTL directional icons: add `data-rtl-flip="true"` to arrows and chevrons that should mirror.
 - Loading composition: use the generated `Spinner` inside `Button` instead of an `isLoading` prop.

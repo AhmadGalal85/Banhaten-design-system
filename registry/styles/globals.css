@@ -470,8 +470,10 @@
   --shadow-component-default: 0px 1px 2px 0px rgb(15 17 20 / 0.05), inset 0px -1px 0px 0px rgb(0 0 0 / 0.08);
   --shadow-button-raised: inset 0px 1px 0px 0px rgb(255 255 255 / 0), inset 0px -1px 0px 0px rgb(0 0 0 / 0.08), 0px 1px 2px 0px rgb(15 17 20 / 0.05);
   --shadow-button-surface: inset 0px -1px 0px 0px rgb(0 0 0 / 0.08), 0px 1px 2px 0px rgb(15 17 20 / 0.05);
+  --shadow-button-secondary: inset 0px 0px 0px 1px var(--bh-button-secondary-border, var(--bh-border-default)), var(--shadow-button-surface);
   --shadow-button-soft: inset 0px 1px 0px 0px rgb(255 255 255 / 0);
   --shadow-button-focus: 0px 0px 0px 4px rgb(50 118 255 / 0.2);
+  --shadow-button-secondary-focus: inset 0px 0px 0px 1px var(--bh-button-secondary-focus-border, var(--bh-border-brand-strong)), var(--shadow-button-surface), var(--shadow-button-focus);
   --shadow-button-danger-focus: 0px 0px 0px 4px rgb(252 86 102 / 0.2);
   --shadow-button: var(--shadow-button-raised);
   --shadow-button-hover: var(--shadow-button-raised);
@@ -1061,8 +1063,10 @@
   --shadow-component-default: 0px 1px 2px 0px rgb(15 17 20 / 0.05), inset 0px -1px 0px 0px rgb(0 0 0 / 0.08);
   --shadow-button-raised: inset 0px 1px 0px 0px rgb(255 255 255 / 0), inset 0px -1px 0px 0px rgb(0 0 0 / 0.08), 0px 1px 2px 0px rgb(15 17 20 / 0.05);
   --shadow-button-surface: inset 0px -1px 0px 0px rgb(0 0 0 / 0.08), 0px 1px 2px 0px rgb(15 17 20 / 0.05);
+  --shadow-button-secondary: inset 0px 0px 0px 1px var(--bh-button-secondary-border, var(--bh-border-default)), var(--shadow-button-surface);
   --shadow-button-soft: inset 0px 1px 0px 0px rgb(255 255 255 / 0);
   --shadow-button-focus: 0px 0px 0px 4px rgb(50 118 255 / 0.2);
+  --shadow-button-secondary-focus: inset 0px 0px 0px 1px var(--bh-button-secondary-focus-border, var(--bh-border-brand-strong)), var(--shadow-button-surface), var(--shadow-button-focus);
   --shadow-button-danger-focus: 0px 0px 0px 4px rgb(252 86 102 / 0.2);
   --shadow-button: var(--shadow-button-raised);
   --shadow-button-hover: var(--shadow-button-raised);

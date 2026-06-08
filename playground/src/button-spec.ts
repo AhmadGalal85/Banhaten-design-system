@@ -89,7 +89,13 @@ export const shadowSpecs = [
   {
     token: "--shadow-button-surface",
     layers: 2,
-    usage: "Secondary surface button: bottom inset stacked above the subtle drop shadow.",
+    usage: "Shared surface lift: bottom inset stacked above the subtle drop shadow.",
+  },
+  {
+    token: "--shadow-button-secondary",
+    layers: 3,
+    usage:
+      "Secondary buttons: default border ring stacked above the surface inset and drop shadow.",
   },
   {
     token: "--shadow-button-soft",
@@ -100,6 +106,12 @@ export const shadowSpecs = [
     token: "--shadow-button-focus",
     layers: 1,
     usage: "Figma focus rectangle: 4px outside brand ring at 20% opacity.",
+  },
+  {
+    token: "--shadow-button-secondary-focus",
+    layers: 4,
+    usage:
+      "Focused secondary buttons: secondary surface stack plus the 4px Figma focus ring.",
   },
   {
     token: "--shadow-button-danger-focus",
@@ -155,8 +167,10 @@ export const tokenNames = [
   "--shadow-button",
   "--shadow-button-raised",
   "--shadow-button-surface",
+  "--shadow-button-secondary",
   "--shadow-button-soft",
   "--shadow-button-focus",
+  "--shadow-button-secondary-focus",
   "--shadow-button-danger-focus",
   "--shadow-button-hover",
   "--shadow-button-active",
