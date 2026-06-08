@@ -113,8 +113,6 @@ export function BenefitsEnrollmentBackground({
                 </div>
               </div>
 
-              <EnrollmentProgress steps={steps} />
-
               <Button
                 className="benefits-save-button"
                 size="sm"
@@ -126,6 +124,8 @@ export function BenefitsEnrollmentBackground({
             </header>
 
             <main className="benefits-workspace">
+              <EnrollmentProgress steps={steps} />
+
               <section className="benefits-content" aria-label={copy.heading}>
                 <div className="benefits-intro">
                   <h3>{copy.heading}</h3>

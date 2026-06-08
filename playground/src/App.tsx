@@ -39,7 +39,7 @@ export function App() {
   const [radiusMode, setRadiusMode] = React.useState<RadiusMode>(() =>
     getInitialRadiusMode()
   )
-  const [direction, setDirection] = React.useState<Direction>(() =>
+  const [direction] = React.useState<Direction>(() =>
     getInitialDirection()
   )
   const [navQuery, setNavQuery] = React.useState("")
@@ -186,20 +186,6 @@ export function App() {
               onClick={() => setTheme("dark")}
             >
               <MoonIcon />
-            </Button>
-            <Button
-              variant={direction === "ltr" ? "secondary" : "ghost"}
-              size="xs"
-              onClick={() => setDirection("ltr")}
-            >
-              EN
-            </Button>
-            <Button
-              variant={direction === "rtl" ? "secondary" : "ghost"}
-              size="xs"
-              onClick={() => setDirection("rtl")}
-            >
-              AR
             </Button>
             {brandThemes.map((item) => (
               <Button

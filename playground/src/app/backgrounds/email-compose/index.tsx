@@ -96,7 +96,6 @@ export function ComposeEmailBackground() {
           <div className="email-footer-actions">
             <Button
               aria-label="Add attachment or block"
-              className="email-plus-button"
               size="icon-lg"
               variant="outline"
             >

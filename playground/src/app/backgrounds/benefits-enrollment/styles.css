@@ -4,8 +4,7 @@
   width: var(--background-frame-width, 1440px);
   height: var(--background-frame-height, 958px);
   overflow: hidden;
-  background:
-    linear-gradient(135deg, var(--bh-bg-default), var(--bh-bg-muted) 58%, var(--bh-bg-grouped));
+  background: linear-gradient(180deg, var(--bh-bg-default), var(--bh-bg-subtle));
   color: var(--bh-content-default);
   font-family: var(--bh-font-family);
 }
@@ -53,24 +52,21 @@
 
 .benefits-device {
   position: absolute;
-  inset-block-start: 220px;
-  inset-inline-start: 96px;
-  width: 1660px;
-  height: 830px;
-  padding: var(--bh-space-2xl-14);
-  transform: rotate(-13deg);
-  transform-origin: 22% 12%;
-  border-radius: var(--bh-radius-6xl-28);
-  background:
-    linear-gradient(135deg, var(--bh-bg-neutral-soft), var(--bh-bg-neutral-medium));
+  inset: var(--bh-space-7xl-40);
+  width: auto;
+  height: auto;
+  overflow: hidden;
+  border: 1px solid var(--bh-border-subtle);
+  border-radius: var(--bh-radius-5xl-24);
+  background: var(--bh-bg-raised);
   box-shadow:
     var(--shadow-component-default),
-    0 30px 80px color-mix(in srgb, var(--bh-bg-always-dark) 14%, transparent);
+    0 24px 64px color-mix(in srgb, var(--bh-bg-always-dark) 10%, transparent);
 }
 
 .benefits-device::after {
-  inset-block-start: var(--bh-space-5xl-24);
-  inset-inline-start: var(--bh-space-5xl-24);
+  inset-block-start: var(--bh-space-xl-12);
+  inset-inline-start: var(--bh-space-xl-12);
   transform: none;
 }
 
@@ -78,12 +74,8 @@
   width: 100%;
   height: 100%;
   overflow: hidden;
-  border-radius: var(--bh-radius-5xl-24);
-  background: var(--bh-bg-always-dark);
-  padding: var(--bh-space-md-8);
-  box-shadow:
-    inset 0 0 0 1px color-mix(in srgb, var(--bh-bg-always-white) 8%, transparent),
-    inset 0 0 0 6px color-mix(in srgb, var(--bh-bg-always-dark) 72%, var(--bh-bg-inverse));
+  border-radius: inherit;
+  background: transparent;
 }
 
 .benefits-screen {
@@ -91,7 +83,7 @@
   width: 100%;
   height: 100%;
   overflow: hidden;
-  border-radius: var(--bh-radius-3xl-16);
+  border-radius: inherit;
   background: var(--bh-bg-default);
 }
 
@@ -100,39 +92,26 @@
   inset-block-start: 0;
   inset-inline: 0;
   z-index: 5;
-  display: grid;
-  grid-template-columns: minmax(270px, auto) minmax(0, 1fr) auto;
+  display: flex;
   align-items: center;
-  gap: var(--bh-space-4xl-20);
-  min-height: 76px;
+  justify-content: space-between;
+  gap: var(--bh-space-5xl-24);
+  min-height: 80px;
   border-bottom: 1px solid var(--bh-border-subtle);
   background: var(--bh-bg-raised);
-  padding: 0 var(--bh-space-5xl-24);
+  padding: 0 var(--bh-space-6xl-32);
 }
 
 .benefits-topbar__start {
   display: inline-flex;
   min-width: 0;
+  max-width: 22rem;
   align-items: center;
   gap: var(--bh-space-md-8);
 }
 
-.benefits-back-button,
 .benefits-save-button {
-  min-width: 0;
-  border-color: var(--bh-border-subtle);
-  background: var(--bh-bg-default);
-  color: var(--bh-content-default);
-  box-shadow: var(--shadow-component-default);
-}
-
-.benefits-back-button svg {
-  width: var(--bh-space-3xl-16);
-  height: var(--bh-space-3xl-16);
-}
-
-.benefits-save-button {
-  justify-self: end;
+  flex: 0 0 auto;
 }
 
 .benefits-top-step {
@@ -175,11 +154,12 @@
 
 .benefits-progress {
   display: flex;
+  width: min(980px, calc(100% - 96px));
   min-width: 0;
   align-items: center;
   justify-content: center;
-  gap: var(--bh-space-sm-6);
-  margin: 0;
+  gap: var(--bh-space-xs-4);
+  margin: var(--bh-space-5xl-24) auto 0;
   padding: 0;
   list-style: none;
   outline-offset: 4px;
@@ -193,6 +173,7 @@
 
 .benefits-progress__step {
   display: inline-flex;
+  flex: 0 0 auto;
   min-width: 0;
   align-items: center;
   gap: var(--bh-space-sm-6);
@@ -208,6 +189,8 @@
 }
 
 .benefits-progress__marker {
+  width: var(--bh-space-6xl-32);
+  height: var(--bh-space-6xl-32);
   border: 1px solid var(--bh-border-subtle);
   background: var(--bh-bg-muted);
   color: var(--bh-content-muted);
@@ -233,43 +216,43 @@
 
 .benefits-progress__label {
   min-width: 0;
-  overflow: hidden;
-  font-size: var(--bh-text-body-md-semibold-font-size);
-  font-weight: var(--bh-text-body-md-semibold-font-weight);
+  font-size: var(--bh-text-body-xs-semibold-font-size);
+  font-weight: var(--bh-text-body-xs-semibold-font-weight);
   letter-spacing: 0;
-  line-height: var(--bh-text-body-md-semibold-line-height);
-  text-overflow: ellipsis;
+  line-height: var(--bh-text-body-xs-semibold-line-height);
   white-space: nowrap;
 }
 
 .benefits-progress__connector {
   display: inline-block;
-  width: 44px;
+  width: 30px;
   height: 1px;
-  flex: 0 0 44px;
+  flex: 0 0 30px;
   background: var(--bh-border-subtle);
 }
 
 .benefits-workspace {
   position: absolute;
-  inset-block-start: 76px;
+  inset-block-start: 80px;
   inset-inline: 0;
   inset-block-end: 0;
+  overflow: hidden;
   background:
-    linear-gradient(180deg, var(--bh-bg-default), var(--bh-bg-muted) 96px, var(--bh-bg-muted));
+    linear-gradient(180deg, var(--bh-bg-default), var(--bh-bg-subtle) 118px, var(--bh-bg-subtle));
 }
 
 .benefits-content {
-  position: absolute;
-  inset-block-start: 20px;
-  inset-inline-start: 300px;
-  width: 820px;
+  position: relative;
+  display: grid;
+  width: min(760px, calc(100% - 96px));
+  margin-inline: auto;
+  padding-block: var(--bh-space-7xl-40) var(--bh-space-6xl-32);
 }
 
 .benefits-intro {
   display: grid;
   gap: var(--bh-space-sm-6);
-  padding-inline: var(--bh-space-xs-4);
+  text-align: start;
 }
 
 .benefits-intro h3,
@@ -279,10 +262,10 @@
 
 .benefits-intro h3 {
   color: var(--bh-content-default);
-  font-size: var(--bh-text-heading-lg-semibold-font-size);
-  font-weight: var(--bh-text-heading-lg-semibold-font-weight);
+  font-size: var(--bh-text-heading-md-semibold-font-size);
+  font-weight: var(--bh-text-heading-md-semibold-font-weight);
   letter-spacing: 0;
-  line-height: var(--bh-text-heading-lg-semibold-line-height);
+  line-height: var(--bh-text-heading-md-semibold-line-height);
 }
 
 .benefits-intro p {
@@ -294,15 +277,15 @@
 }
 
 .benefits-review-card {
-  width: 790px;
-  margin-top: var(--bh-space-7xl-40);
+  width: 100%;
+  margin-top: var(--bh-space-6xl-32);
   overflow: hidden;
   border: 1px solid var(--bh-border-subtle);
   border-radius: var(--bh-radius-5xl-24);
   background: var(--bh-bg-muted);
   box-shadow:
     var(--shadow-component-default),
-    0 18px 42px color-mix(in srgb, var(--bh-bg-always-dark) 8%, transparent);
+    0 16px 40px color-mix(in srgb, var(--bh-bg-always-dark) 6%, transparent);
 }
 
 .benefits-review-card::after {
@@ -313,11 +296,10 @@
 
 .benefits-review-card__header {
   display: flex;
-  min-height: 96px;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: var(--bh-space-5xl-24);
-  padding: var(--bh-space-5xl-24) var(--bh-space-5xl-24) var(--bh-space-8xl-48);
+  padding: var(--bh-space-2xl-14) var(--bh-space-5xl-24) var(--bh-space-lg-10);
 }
 
 .benefits-review-card__header h4 {
@@ -342,13 +324,13 @@
 
 .benefits-detail-list {
   display: grid;
-  margin: calc(var(--bh-space-5xl-24) * -1) var(--bh-space-xl-12)
-    var(--bh-space-xl-12);
+  margin: var(--bh-space-xs-4);
   overflow: hidden;
   border: 1px solid var(--bh-border-subtle);
-  border-radius: var(--bh-radius-5xl-24);
+  border-radius: calc(var(--bh-radius-5xl-24) - var(--bh-space-xs-4));
   background: var(--bh-bg-raised);
-  padding: var(--bh-space-4xl-20) var(--bh-space-6xl-32);
+  padding: var(--bh-space-4xl-20) var(--bh-space-6xl-32)
+    calc(var(--bh-space-4xl-20) + var(--bh-space-sm-6));
   box-shadow: var(--shadow-component-default);
 }
 
@@ -376,7 +358,6 @@
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 .benefits-detail-row dt {
@@ -393,15 +374,15 @@
   font-weight: var(--bh-text-body-lg-semibold-font-weight);
   letter-spacing: 0;
   line-height: var(--bh-text-body-lg-semibold-line-height);
+  white-space: normal;
 }
 
 .benefits-canvas[data-rtl="true"] .benefits-topbar {
-  grid-template-columns: minmax(310px, auto) minmax(0, 1fr) auto;
+  justify-content: space-between;
 }
 
 .benefits-canvas[data-rtl="true"] .benefits-content {
-  inset-inline-start: auto;
-  inset-inline-end: 300px;
+  margin-inline: auto;
 }
 
 .benefits-canvas[data-rtl="true"] .benefits-progress {

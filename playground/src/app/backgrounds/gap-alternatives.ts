@@ -35,7 +35,7 @@ const gapAlternativesById: Record<string, string> = {
   "near-black-overlay-and-chart-glow":
     "Closest look: existing dark theme surfaces, subtle borders, brand/sky accents, and component shadow tokens.",
   "angled-benefits-screen-shell":
-    "Closest look: local rotated stage using Banhaten background, border, radius, and shadow tokens.",
+    "Closest look: local app stage using Banhaten background, border, radius, and shadow tokens.",
   "enrollment-progress-header":
     "Closest look: Steps-style composition with tokenized markers, connector lines, and label typography.",
   "personal-details-review-card":

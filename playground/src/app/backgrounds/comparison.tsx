@@ -151,6 +151,7 @@ function ImplementationFrame({
   const isRtl = variant === "rtl"
   const Implementation =
     isRtl ? test.RtlImplementation || test.Implementation : test.Implementation
+  const frameRef = React.useRef<HTMLDivElement>(null)
   const scaleRef = React.useRef<HTMLDivElement>(null)
 
   React.useLayoutEffect(() => {
@@ -158,6 +159,26 @@ function ImplementationFrame({
 
     translateBackgroundText(scaleRef.current)
   }, [isRtl, test.id])
+
+  React.useLayoutEffect(() => {
+    if (compact || !frameRef.current) return
+
+    const frame = frameRef.current
+    const centerFrame = () => centerScrollableFrame(frame)
+
+    centerFrame()
+
+    if (typeof ResizeObserver === "undefined") return
+
+    const observer = new ResizeObserver(centerFrame)
+    observer.observe(frame)
+
+    if (frame.firstElementChild) {
+      observer.observe(frame.firstElementChild)
+    }
+
+    return () => observer.disconnect()
+  }, [compact, test.id, variant])
 
   return (
     <div
@@ -170,6 +191,7 @@ function ImplementationFrame({
       data-background-inspection={inspection ? "true" : "false"}
       data-background-rtl={isRtl ? "true" : "false"}
       dir={isRtl ? "rtl" : "ltr"}
+      ref={frameRef}
       style={getFrameStyle(test.frame)}
     >
       <div
@@ -258,4 +280,25 @@ export function getFrameStyle(frame: BackgroundFrame) {
     "--background-frame-height": `${frame.height}px`,
     "--background-frame-width": `${frame.width}px`,
   } as React.CSSProperties
+}
+
+function centerScrollableFrame(frame: HTMLDivElement) {
+  const centeredScrollLeft = Math.max(
+    0,
+    Math.round((frame.scrollWidth - frame.clientWidth) / 2)
+  )
+
+  if (centeredScrollLeft === 0) return
+
+  if (frame.dir === "rtl") {
+    frame.scrollLeft = -centeredScrollLeft
+
+    if (Math.abs(frame.scrollLeft) < centeredScrollLeft - 1) {
+      frame.scrollLeft = centeredScrollLeft
+    }
+
+    return
+  }
+
+  frame.scrollLeft = centeredScrollLeft
 }

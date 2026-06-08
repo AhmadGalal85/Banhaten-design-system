@@ -276,7 +276,7 @@ export const backgroundTests = [
     title: "Benefits Enrollment Background",
     aliases: ["personal-info-benefits-background", "benefits-personal-info"],
     description:
-      "Angled benefits-enrollment personal information review screen based on the supplied reference image.",
+      "Benefits-enrollment personal information review screen based on the supplied reference image.",
     frame: { width: 1440, height: 958, compactScale: 0.5 },
     gapPanelTitle: "Composed Approximation Notes",
     referenceImage: "/references/benefits-enrollment-background.jpg",
@@ -287,9 +287,9 @@ export const backgroundTests = [
       {
         id: "angled-benefits-screen-shell",
         kind: "layout/composition pattern",
-        label: "angled benefits screen shell",
+        label: "benefits enrollment screen shell",
         detail:
-          "The cropped, rotated laptop/browser screen and its soft device edge are a local background composition made from Banhaten surfaces, radius, borders, and shadow tokens.",
+          "The full benefits enrollment screen shell, top navigation, progress area, and centered content stage are a local background composition made from Banhaten surfaces, radius, borders, and shadow tokens.",
       },
       {
         id: "enrollment-progress-header",
