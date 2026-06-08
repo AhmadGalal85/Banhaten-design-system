@@ -1,5 +1,5 @@
 import * as React from "react"
-import { MinusIcon, PlusIcon } from "lucide-react"
+import { CheckIcon, CopyIcon, MinusIcon, PlusIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { Select, SelectMenuItem } from "@/components/ui/select"
@@ -24,15 +24,44 @@ export function ComponentPageHeader({
   title: string
   description: string
 }) {
+  const [copied, setCopied] = React.useState(false)
+
+  const copyPageUrl = async () => {
+    try {
+      await window.navigator.clipboard?.writeText(window.location.href)
+    } catch {
+      return
+    }
+
+    setCopied(true)
+    window.setTimeout(() => setCopied(false), 1600)
+  }
+
   return (
-    <div className="mb-8 border-b border-border pb-6">
+    <div className="mb-10 border-b border-border pb-8">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="min-w-0">
-          <h2 className="text-2xl font-semibold tracking-normal">{title}</h2>
-          <p dir="auto" className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
+          <h1 className="text-3xl font-semibold tracking-normal md:text-4xl">
+            {title}
+          </h1>
+          <p dir="auto" className="mt-3 max-w-3xl text-base leading-7 text-muted-foreground">
             {description}
           </p>
         </div>
+        <Button
+          className="shrink-0"
+          onClick={copyPageUrl}
+          size="sm"
+          type="button"
+          variant="ghost"
+        >
+          {copied ? (
+            <CheckIcon data-icon="inline-start" />
+          ) : (
+            <CopyIcon data-icon="inline-start" />
+          )}
+          {copied ? "Copied" : "Copy Page"}
+        </Button>
       </div>
     </div>
   )
@@ -47,7 +76,7 @@ export function SectionHeader({
 }) {
   return (
     <div className="max-w-3xl">
-      <h2 className="text-lg font-semibold tracking-normal">{title}</h2>
+      <h2 className="text-2xl font-semibold tracking-normal">{title}</h2>
       <p dir="auto" className="mt-1 text-sm leading-6 text-muted-foreground">
         {description}
       </p>
@@ -68,10 +97,10 @@ export function SummaryChip({
     <span
       className={
         tone === "success"
-          ? "inline-flex items-center gap-2 rounded-md border border-success/30 bg-success/10 px-3 py-1.5 text-xs font-medium text-success"
+          ? "inline-flex items-center gap-2 rounded-md border border-success/30 bg-success/10 px-2.5 py-1 text-xs font-medium text-success"
           : tone === "neutral"
-            ? "inline-flex items-center gap-2 rounded-md border border-border bg-muted px-3 py-1.5 text-xs font-medium"
-            : "inline-flex items-center gap-2 rounded-md border border-border bg-card px-3 py-1.5 text-xs font-medium"
+            ? "inline-flex items-center gap-2 rounded-md border border-border bg-muted px-2.5 py-1 text-xs font-medium"
+            : "inline-flex items-center gap-2 rounded-md border border-border bg-background px-2.5 py-1 text-xs font-medium"
       }
     >
       <span className="text-muted-foreground">{label}</span>
@@ -170,27 +199,29 @@ export function ComponentInspector({
 
   return (
     <InspectionSelectionContext.Provider value={inspectionSelection}>
-      <section id={id} className="border-b border-border pb-8">
+      <section id={id} className="border-b border-border pb-10">
         <SectionHeader title={title} description={description} />
 
-        <div className="mt-5 grid gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(20rem,0.36fr)]">
-          <div className="min-w-0 overflow-hidden rounded-md border border-border bg-card">
-            <div className="border-b border-border p-5">
-              <div>
-                <h3 className="text-lg font-semibold">{canvasTitle}</h3>
-                <p className="mt-1 text-sm text-muted-foreground">
+        <div className="mt-6 grid gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(18rem,0.38fr)]">
+          <div className="min-w-0 overflow-hidden rounded-lg border border-border bg-background">
+            <div className="flex min-h-12 flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3">
+              <div className="min-w-0">
+                <h3 className="truncate text-sm font-medium">{canvasTitle}</h3>
+                <p className="mt-0.5 truncate text-xs text-muted-foreground">
                   {canvasSummary}
                 </p>
               </div>
-
-              {controls && (
-                <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-3 [&>div]:mt-0 [&_label]:mt-0 [&_[data-slot=button]]:h-7 [&_[data-slot=button]]:px-1.5 [&_[data-slot=button]]:py-1 [&_[data-slot=button]]:text-xs [&_[data-slot=button]_[data-slot=button-label]]:px-0.5">
-                  {controls}
-                </div>
-              )}
             </div>
 
-            <div className="p-5">{children}</div>
+            {controls && (
+              <div className="border-b border-border bg-muted/20 px-4 py-4">
+                <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3 [&>div]:mt-0 [&_label]:mt-0 [&_[data-slot=button]]:h-7 [&_[data-slot=button]]:px-1.5 [&_[data-slot=button]]:py-1 [&_[data-slot=button]]:text-xs [&_[data-slot=button]_[data-slot=button-label]]:px-0.5">
+                  {controls}
+                </div>
+              </div>
+            )}
+
+            <div className="p-4 md:p-6">{children}</div>
           </div>
 
           <ComponentPropertiesPanel selectedNode={selectedNode}>
@@ -213,8 +244,8 @@ export function ComponentPropertiesPanel({
   const selectedInspection = inspectionSelection?.selectedInspection || null
 
   return (
-    <aside className="min-w-0 rounded-md border border-border bg-card">
-      <div className="border-b border-border p-4">
+    <aside className="min-w-0 rounded-lg border border-border bg-background">
+      <div className="border-b border-border px-4 py-3">
         <div className="flex items-start justify-between gap-3">
           <div>
             <h3 className="text-sm font-semibold">Figma Properties</h3>
@@ -233,7 +264,7 @@ export function ComponentPropertiesPanel({
               Component
             </Button>
           ) : (
-            <span className="rounded-sm bg-primary px-2 py-1 text-xs font-medium text-primary-foreground">
+            <span className="rounded-md border border-border bg-muted px-2 py-1 text-xs font-medium text-muted-foreground">
               Inspect
             </span>
           )}
@@ -365,7 +396,9 @@ export function ControlGroup({
 }) {
   return (
     <div className="mt-3">
-      <p className="text-[11px] font-medium text-muted-foreground">{label}</p>
+      <p className="text-[11px] font-medium uppercase tracking-normal text-muted-foreground">
+        {label}
+      </p>
       <div className="mt-1.5 flex flex-wrap gap-1.5">{children}</div>
     </div>
   )

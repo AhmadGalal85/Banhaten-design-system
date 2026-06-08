@@ -1,15 +1,10 @@
 import * as React from "react"
 import {
-  ActivityIcon,
   ArrowRightIcon,
-  BlocksIcon,
   Code2Icon,
-  EyeIcon,
-  Grid2X2Icon,
   MinusIcon,
   PlusIcon,
   RotateCcwIcon,
-  ShieldCheckIcon,
   Trash2Icon,
 } from "lucide-react"
 import {
@@ -54,7 +49,7 @@ export function ButtonPage({
         description="Focused inspection page for Banhaten button variants, sizes, interaction states, shadows, and RTL behavior."
       />
 
-      <div className="-mt-3 mb-7 flex flex-wrap gap-2">
+      <div className="-mt-4 mb-8 flex flex-wrap gap-2">
         <SummaryChip label="Variants" value={String(buttonVariants.length)} />
         <SummaryChip label="States" value={String(buttonStates.length)} />
         <SummaryChip
@@ -65,27 +60,23 @@ export function ButtonPage({
         <SummaryChip label="Audit" value="Computed" tone="neutral" />
       </div>
 
-      <div className="mb-5 flex flex-wrap gap-2 border-b border-border">
+      <div className="mb-10 flex flex-wrap gap-2 border-b border-border">
         {[
-          ["Preview", "#button-preview", EyeIcon],
-          ["Matrix", "#button-matrix", Grid2X2Icon],
-          ["States", "#button-states", ActivityIcon],
-          ["RTL", "#button-rtl", BlocksIcon],
-          ["Shadows", "#button-audit", ShieldCheckIcon],
-        ].map(([label, href, Icon]) => {
-          const TabIcon = Icon as React.ElementType
-
-          return (
-            <a
-              key={href as string}
-              className="inline-flex items-center gap-2 border-b-2 border-transparent px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:border-primary hover:text-foreground"
-              href={href as string}
-            >
-              <TabIcon className="size-4" aria-hidden="true" />
-              {label as string}
-            </a>
-          )
-        })}
+          ["Preview", "#button-preview"],
+          ["Matrix", "#button-matrix"],
+          ["Sizes", "#button-sizes"],
+          ["States", "#button-states"],
+          ["RTL", "#button-rtl"],
+          ["Shadows", "#button-audit"],
+        ].map(([label, href]) => (
+          <a
+            key={href}
+            className="inline-flex items-center border-b-2 border-transparent px-1 py-2 text-sm font-medium text-muted-foreground transition-colors hover:border-foreground hover:text-foreground"
+            href={href}
+          >
+            {label}
+          </a>
+        ))}
       </div>
 
       <ButtonZoomInspector direction={direction} tokens={tokens} />
@@ -265,14 +256,19 @@ function ButtonZoomInspector({
   }, [direction])
 
   return (
-    <section id="button-preview" className="border-b border-border pb-8">
-      <div className="mt-5 grid gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(20rem,0.36fr)]">
-        <div className="min-w-0 overflow-hidden rounded-md border border-border bg-card">
-          <div className="border-b border-border p-5">
+    <section id="button-preview" className="border-b border-border pb-10">
+      <SectionHeader
+        title="Preview"
+        description="Use the controls to inspect one installed button variant, then copy the same composition pattern from the code block."
+      />
+
+      <div className="mt-6 grid gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(18rem,0.38fr)]">
+        <div className="min-w-0 overflow-hidden rounded-lg border border-border bg-background">
+          <div className="border-b border-border px-4 py-4">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <h3 className="text-lg font-semibold">Button Canvas</h3>
-                <p className="mt-1 text-sm text-muted-foreground">
+                <h3 className="text-sm font-medium">Button Canvas</h3>
+                <p className="mt-0.5 text-xs text-muted-foreground">
                   {selectedVariant.label} / {selectedState.label} / {selectedSize.label} / {previewDirection.toUpperCase()}
                 </p>
               </div>
@@ -282,7 +278,7 @@ function ButtonZoomInspector({
               </Button>
             </div>
 
-            <div className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+            <div className="mt-5 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
               <InspectorSelect
                 label="Variant"
                 open={openSelect === "variant"}
@@ -332,7 +328,7 @@ function ButtonZoomInspector({
             </div>
           </div>
 
-          <div className="p-5">
+          <div className="p-4 md:p-6">
             <div className="relative min-h-[22rem] select-none overflow-auto rounded-md border border-border bg-background">
               <div className="absolute end-4 top-4 z-10 flex items-center gap-2">
                 <Button
@@ -470,8 +466,8 @@ function ButtonFigmaPropertiesPanel({
   const shadowLayers = parseShadowLayers(shadowValue)
 
   return (
-    <aside className="min-w-0 rounded-md border border-border bg-card">
-      <div className="border-b border-border p-4">
+    <aside className="min-w-0 rounded-lg border border-border bg-background">
+      <div className="border-b border-border px-4 py-3">
         <div className="flex items-start justify-between gap-3">
           <div>
             <h3 className="text-sm font-semibold">Figma Properties</h3>
@@ -479,7 +475,7 @@ function ButtonFigmaPropertiesPanel({
               Selected node: Button
             </p>
           </div>
-          <span className="rounded-sm bg-primary px-2 py-1 text-xs font-medium text-primary-foreground">
+          <span className="rounded-md border border-border bg-muted px-2 py-1 text-xs font-medium text-muted-foreground">
             Inspect
           </span>
         </div>
@@ -867,7 +863,7 @@ function getButtonShadowToken(
 
 function VariantPreview({ variant }: { variant: ButtonVariant }) {
   return (
-    <div className="rounded-md border border-border bg-card p-4">
+    <div className="rounded-lg border border-border bg-background p-4">
       <div className="flex items-center justify-between gap-3">
         <div>
           <p className="text-sm font-medium">{variant.label}</p>
