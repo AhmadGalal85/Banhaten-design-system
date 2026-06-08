@@ -3,6 +3,23 @@
   isolation: isolate;
   width: var(--background-frame-width, 2048px);
   height: var(--background-frame-height, 1536px);
+  --nutrition-gap-marker-offset: var(--bh-space-xs-4);
+  --nutrition-layout-top: calc(var(--bh-space-13xl-160) + var(--bh-space-xs-4));
+  --nutrition-layout-inline: calc(var(--bh-space-18xl-320) + var(--bh-space-lg-10));
+  --nutrition-calendar-width: calc(var(--bh-space-19xl-384) + var(--bh-space-12xl-128) + var(--bh-space-md-8));
+  --nutrition-provider-width: calc(var(--bh-space-19xl-384) + var(--bh-space-8xl-48) + var(--bh-space-5xl-24) + var(--bh-space-xs-4));
+  --nutrition-slots-width: calc(var(--bh-space-15xl-224) + var(--bh-space-6xl-32) + var(--bh-space-xs-4));
+  --nutrition-layout-gap: calc(var(--bh-space-11xl-96) + var(--bh-space-xl-12));
+  --nutrition-date-cell-size: calc(var(--bh-space-8xl-48) - var(--bh-space-xxs-2));
+  --nutrition-control-height-lg: calc(var(--bh-space-10xl-80) - var(--bh-space-sm-6));
+  --nutrition-slot-button-width: calc(var(--bh-space-14xl-192) + var(--bh-space-xs-4));
+  --nutrition-selected-top: calc((var(--bh-space-19xl-384) * 2) + var(--bh-space-12xl-128) + var(--bh-space-3xl-16));
+  --nutrition-selected-inline: calc(var(--bh-space-13xl-160) - var(--bh-space-xs-4) - var(--bh-space-xxxs-1));
+  --nutrition-selected-width: calc((var(--bh-space-19xl-384) * 2) + var(--bh-space-xl-12));
+  --nutrition-checkout-top: calc((var(--bh-space-19xl-384) * 2) + var(--bh-space-12xl-128) - var(--bh-space-sm-6));
+  --nutrition-checkout-inline: calc((var(--bh-space-19xl-384) * 3) + var(--bh-space-10xl-80) + var(--bh-space-xs-4));
+  --nutrition-checkout-width: calc(var(--bh-space-19xl-384) + var(--bh-space-15xl-224));
+  --nutrition-card-brand-width: calc(var(--bh-space-7xl-40) + var(--bh-space-xxs-2));
   overflow: hidden;
   background:
     linear-gradient(180deg, var(--bh-bg-default) 0 49.8%, var(--bh-border-subtle) 49.8% 49.9%, var(--bh-bg-default) 49.9%),
@@ -26,8 +43,8 @@
   --nutrition-gap-content: var(--bh-bg-always-white);
 
   position: relative;
-  outline: 2px solid var(--nutrition-gap-border);
-  outline-offset: 4px;
+  outline: var(--bh-space-xxs-2) solid var(--nutrition-gap-border);
+  outline-offset: var(--nutrition-gap-marker-offset);
 }
 
 .nutrition-gap--missing {
@@ -49,24 +66,24 @@
   font-weight: var(--bh-text-body-3xs-semibold-font-weight);
   letter-spacing: 0;
   line-height: var(--bh-text-body-3xs-semibold-line-height);
-  transform: translate(-4px, -100%);
+  transform: translate(calc(var(--nutrition-gap-marker-offset) * -1), -100%);
   white-space: nowrap;
 }
 
 .nutrition-top-panel {
   position: absolute;
-  inset-block-start: 164px;
-  inset-inline-start: 330px;
+  inset-block-start: var(--nutrition-layout-top);
+  inset-inline-start: var(--nutrition-layout-inline);
   display: grid;
-  grid-template-columns: 520px 460px 260px;
+  grid-template-columns: var(--nutrition-calendar-width) var(--nutrition-provider-width) var(--nutrition-slots-width);
   align-items: start;
-  gap: 108px;
+  gap: var(--nutrition-layout-gap);
 }
 
 .nutrition-calendar-card {
   display: grid;
   gap: var(--bh-space-5xl-24);
-  border: 1px solid var(--bh-border-subtle);
+  border: var(--bh-space-xxxs-1) solid var(--bh-border-subtle);
   border-radius: var(--bh-radius-5xl-24);
   background: var(--bh-bg-raised);
   padding: var(--bh-space-5xl-24) var(--bh-space-4xl-20);
@@ -125,7 +142,7 @@
 
 .nutrition-date-grid span {
   display: inline-grid;
-  min-height: 46px;
+  min-height: var(--nutrition-date-cell-size);
   place-items: center;
   border-radius: var(--bh-radius-full);
   color: var(--bh-content-default);
@@ -163,7 +180,7 @@
   width: var(--bh-space-5xl-24);
   height: var(--bh-space-5xl-24);
   place-items: center;
-  border: 1px solid var(--bh-border-default);
+  border: var(--bh-space-xxxs-1) solid var(--bh-border-default);
   border-radius: var(--bh-radius-full);
   color: var(--bh-content-muted);
   font-weight: var(--bh-text-body-sm-semibold-font-weight);
@@ -227,7 +244,7 @@
 .nutrition-provider-header button,
 .nutrition-slot-panel button,
 .nutrition-calendar-button {
-  border: 1px solid var(--bh-border-subtle);
+  border: var(--bh-space-xxxs-1) solid var(--bh-border-subtle);
   border-radius: var(--bh-radius-full);
   background: var(--bh-bg-raised);
   color: var(--bh-content-default);
@@ -301,8 +318,8 @@
 }
 
 .nutrition-slot-panel > button:not(.nutrition-filter-button) {
-  min-width: 196px;
-  min-height: 74px;
+  min-width: var(--nutrition-slot-button-width);
+  min-height: var(--nutrition-control-height-lg);
   font-size: var(--bh-text-heading-xs-medium-font-size);
 }
 
@@ -314,12 +331,12 @@
 
 .nutrition-selected-card {
   position: absolute;
-  inset-block-start: 912px;
-  inset-inline-start: 155px;
+  inset-block-start: var(--nutrition-selected-top);
+  inset-inline-start: var(--nutrition-selected-inline);
   display: grid;
   grid-template-columns: 1fr auto;
   align-items: start;
-  width: 780px;
+  width: var(--nutrition-selected-width);
   gap: var(--bh-space-xl-12);
 }
 
@@ -376,12 +393,12 @@
 
 .nutrition-checkout-card {
   position: absolute;
-  inset-block-start: 890px;
-  inset-inline-start: 1236px;
+  inset-block-start: var(--nutrition-checkout-top);
+  inset-inline-start: var(--nutrition-checkout-inline);
   display: grid;
-  width: 608px;
+  width: var(--nutrition-checkout-width);
   gap: var(--bh-space-3xl-16);
-  border: 1px solid var(--bh-border-subtle);
+  border: var(--bh-space-xxxs-1) solid var(--bh-border-subtle);
   border-radius: var(--bh-radius-3xl-16);
   background: var(--bh-bg-raised);
   padding: var(--bh-space-3xl-16);
@@ -430,12 +447,12 @@
   grid-template-columns: var(--bh-space-5xl-24) minmax(0, 1fr) auto auto;
   align-items: center;
   gap: var(--bh-space-xl-12);
-  min-height: 74px;
-  border: 2px solid var(--bh-border-brand-strong);
-  border-radius: var(--bh-radius-2xl-14);
+  min-height: var(--nutrition-control-height-lg);
+  border: var(--bh-space-xxs-2) solid var(--bh-border-brand-strong);
+  border-radius: var(--bh-radius-2xl-12);
   background: var(--bh-bg-raised);
   padding: 0 var(--bh-space-3xl-16);
-  box-shadow: 0 0 0 5px var(--bh-bg-brand-subtle);
+  box-shadow: var(--shadow-input-focus-ring);
 }
 
 .nutrition-payment-field svg,
@@ -462,9 +479,9 @@
 
 .nutrition-card-brand {
   display: inline-flex;
-  min-width: 42px;
+  min-width: var(--nutrition-card-brand-width);
   justify-content: center;
-  border: 1px solid var(--bh-border-subtle);
+  border: var(--bh-space-xxxs-1) solid var(--bh-border-subtle);
   border-radius: var(--bh-radius-sm-4);
   background: var(--bh-bg-raised);
   color: var(--bh-content-brand-default);
@@ -474,17 +491,17 @@
 
 .nutrition-canvas[data-rtl="true"] .nutrition-top-panel {
   inset-inline-start: auto;
-  inset-inline-end: 330px;
+  inset-inline-end: var(--nutrition-layout-inline);
 }
 
 .nutrition-canvas[data-rtl="true"] .nutrition-selected-card {
   inset-inline-start: auto;
-  inset-inline-end: 155px;
+  inset-inline-end: var(--nutrition-selected-inline);
 }
 
 .nutrition-canvas[data-rtl="true"] .nutrition-checkout-card {
   inset-inline-start: auto;
-  inset-inline-end: 1236px;
+  inset-inline-end: var(--nutrition-checkout-inline);
 }
 
 :is(.background-preview-frame, .background-slider-frame):not([data-background-inspection="true"]) .nutrition-gap {
