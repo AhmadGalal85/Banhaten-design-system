@@ -66,16 +66,17 @@
 
 .accounting-progress {
   position: absolute;
-  inset-block-start: var(--bh-space-5xl-24);
+  inset-block-start: 50%;
   inset-inline-start: 50%;
   display: grid;
   width: 278px;
   gap: var(--bh-space-sm-6);
-  transform: translateX(-50%);
+  justify-items: center;
+  transform: translate(-50%, -50%);
 }
 
 [dir="rtl"] .accounting-progress {
-  transform: translateX(50%);
+  transform: translate(50%, -50%);
 }
 
 .accounting-progress > span {
@@ -91,6 +92,7 @@
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: var(--bh-space-md-8);
+  width: 100%;
 }
 
 .accounting-progress__bars span {
@@ -132,8 +134,7 @@
   z-index: 1;
   display: grid;
   width: 620px;
-  margin-inline-start: auto;
-  margin-inline-end: 88px;
+  margin-inline: auto;
   padding-block-start: var(--bh-space-7xl-40);
 }
 
@@ -252,6 +253,10 @@
 
 .accounting-marker {
   position: relative;
+}
+
+.accounting-progress.accounting-marker {
+  position: absolute;
 }
 
 [data-background-inspection="true"] .accounting-marker {

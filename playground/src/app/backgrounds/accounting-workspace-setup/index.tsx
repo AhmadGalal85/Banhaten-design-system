@@ -29,7 +29,7 @@ const accountingCopy = {
     singleTitle: "Single Entity",
     singleDescription: "Manage books for a single company or legal entity.",
     multiTitle: "Multi-Entity",
-    multiDescription: "Consolidated reporting across multiple subsidiaries.",
+    multiDescription: "Consolidated reporting across subsidiaries.",
     currencyLabel: "Base Currency",
     currencyValue: "USD -US Dollar",
     fiscalLabel: "Fiscal Year Start",
@@ -171,7 +171,6 @@ function AccountingWorkspaceSetupScene({
             <span className="accounting-brand__mark" aria-hidden="true">
               <SparklesIcon />
             </span>
-            <span>{copy.brand}</span>
           </div>
 
           <div
