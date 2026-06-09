@@ -122,13 +122,13 @@ export function NewComponentsPage({ page }: { page: NewComponentPageId }) {
   const Page = pageComponents[page]
 
   return (
-    <section id={page} className="border-b border-border pb-8">
+    <section id={page} className="w-full min-w-0 max-w-full border-b border-border pb-8">
       <ComponentPageHeader
         title={copy.title}
         description={`${copy.eyebrow}: ${copy.description}`}
       />
 
-      <div>
+      <div className="w-full min-w-0 max-w-full [&>*]:w-full [&>*]:min-w-0 [&>*]:max-w-full">
         <Page />
       </div>
     </section>

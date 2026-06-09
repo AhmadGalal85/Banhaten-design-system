@@ -168,7 +168,7 @@ export function App() {
             </a>
           </Button>
 
-          <div className="hidden items-center gap-1 sm:flex">
+          <div className="hidden items-center gap-1 lg:flex">
             <Button
               aria-label="Use light theme"
               title="Light theme"

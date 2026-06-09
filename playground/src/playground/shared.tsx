@@ -199,11 +199,11 @@ export function ComponentInspector({
 
   return (
     <InspectionSelectionContext.Provider value={inspectionSelection}>
-      <section id={id} className="border-b border-border pb-10">
+      <section id={id} className="w-full min-w-0 max-w-full border-b border-border pb-10">
         <SectionHeader title={title} description={description} />
 
-        <div className="mt-6 grid gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(18rem,0.38fr)]">
-          <div className="min-w-0 overflow-hidden rounded-lg border border-border bg-background">
+        <div className="mt-6 grid w-full min-w-0 max-w-full gap-5 min-[1800px]:grid-cols-[minmax(0,1fr)_minmax(18rem,0.38fr)]">
+          <div className="w-full min-w-0 max-w-full overflow-hidden rounded-lg border border-border bg-background">
             <div className="flex min-h-12 flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3">
               <div className="min-w-0">
                 <h3 className="truncate text-sm font-medium">{canvasTitle}</h3>
@@ -215,13 +215,13 @@ export function ComponentInspector({
 
             {controls && (
               <div className="border-b border-border bg-muted/20 px-4 py-4">
-                <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3 [&>div]:mt-0 [&_label]:mt-0 [&_[data-slot=button]]:h-7 [&_[data-slot=button]]:px-1.5 [&_[data-slot=button]]:py-1 [&_[data-slot=button]]:text-xs [&_[data-slot=button]_[data-slot=button-label]]:px-0.5">
+                <div className="grid min-w-0 gap-3 sm:grid-cols-2 min-[1800px]:grid-cols-3 [&>div]:mt-0 [&_label]:mt-0 [&_[data-slot=button]]:h-7 [&_[data-slot=button]]:px-1.5 [&_[data-slot=button]]:py-1 [&_[data-slot=button]]:text-xs [&_[data-slot=button]_[data-slot=button-label]]:px-0.5">
                   {controls}
                 </div>
               </div>
             )}
 
-            <div className="p-4 md:p-6">{children}</div>
+            <div className="w-full min-w-0 max-w-full p-4 md:p-6">{children}</div>
           </div>
 
           <ComponentPropertiesPanel selectedNode={selectedNode}>
@@ -244,7 +244,7 @@ export function ComponentPropertiesPanel({
   const selectedInspection = inspectionSelection?.selectedInspection || null
 
   return (
-    <aside className="min-w-0 rounded-lg border border-border bg-background">
+    <aside className="w-full min-w-0 max-w-full rounded-lg border border-border bg-background">
       <div className="border-b border-border px-4 py-3">
         <div className="flex items-start justify-between gap-3">
           <div>
@@ -1630,7 +1630,10 @@ export function ZoomStage({
   baseHeight: number
 }) {
   return (
-    <div className="min-w-0 overflow-auto rounded-md border border-border bg-background p-8">
+    <div
+      className="w-full min-w-0 max-w-full overflow-auto rounded-md border border-border bg-background p-8"
+      style={{ contain: "inline-size" }}
+    >
       <div
         className="relative"
         style={{
