@@ -6,6 +6,11 @@
   --breadcrumbs-radius: var(--bh-radius-lg-8);
 
   box-sizing: border-box;
+  display: block;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
   color: var(--breadcrumbs-color);
   font-family: var(--bh-font-family);
   font-size: var(--bh-text-body-md-font-size);
@@ -24,6 +29,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--bh-space-xs-4);
+  max-width: 100%;
   min-width: 0;
   margin: 0;
   padding: 0;

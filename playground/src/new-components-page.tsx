@@ -122,8 +122,8 @@ export function NewComponentsPage({ page }: { page: NewComponentPageId }) {
   const Page = pageComponents[page]
   const sectionClassName =
     page === "icons"
-      ? "border-b border-border px-6 pb-8"
-      : "border-b border-border pb-8"
+      ? "w-full min-w-0 max-w-full border-b border-border px-6 pb-8"
+      : "w-full min-w-0 max-w-full border-b border-border pb-8"
 
   return (
     <section id={page} className={sectionClassName}>
@@ -132,7 +132,7 @@ export function NewComponentsPage({ page }: { page: NewComponentPageId }) {
         description={`${copy.eyebrow}: ${copy.description}`}
       />
 
-      <div>
+      <div className="w-full min-w-0 max-w-full [&>*]:w-full [&>*]:min-w-0 [&>*]:max-w-full">
         <Page />
       </div>
     </section>

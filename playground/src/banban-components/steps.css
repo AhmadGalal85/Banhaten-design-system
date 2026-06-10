@@ -42,14 +42,16 @@
 .ds-steps--horizontal {
   display: flex;
   align-items: center;
-  width: 900px;
+  width: min(900px, 100%);
+  min-width: 0;
 }
 
 .ds-steps--vertical {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  width: 400px;
+  width: min(400px, 100%);
+  min-width: 0;
 }
 
 .ds-steps--horizontal > .ds-horizontal-step-item {
@@ -162,7 +164,7 @@
   display: flex;
   align-items: flex-start;
   gap: var(--steps-space-5xl);
-  width: 400px;
+  width: min(400px, 100%);
   min-width: 0;
   padding-bottom: var(--bh-space-xs-4);
   color: var(--steps-content-default);
