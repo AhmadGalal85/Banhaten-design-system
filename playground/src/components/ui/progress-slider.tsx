@@ -70,8 +70,8 @@ const progressSliderVariants = cva(
         ],
         danger: [
           "[--bh-progress-slider-track-bg:var(--bh-bg-danger-soft)]",
-          "[--bh-progress-slider-fill-bg:var(--bh-bg-danger-suble)]",
-          "[--bh-progress-slider-fill-border:var(--bh-border-danger-suble)]",
+          "[--bh-progress-slider-fill-bg:var(--bh-bg-danger-subtle)]",
+          "[--bh-progress-slider-fill-border:var(--bh-border-danger-subtle)]",
           "[--bh-progress-slider-grip-bg:var(--bh-border-danger-strong)]",
         ],
       },

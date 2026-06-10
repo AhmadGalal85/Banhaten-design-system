@@ -40,7 +40,7 @@ export function TagPage({
 
       <SectionHeader
         title="Tag"
-        description="Simple, dot, flag, avatar, icon, close-button, active, focused, disabled, and RTL tag variants."
+        description="Simple, dot, flag, avatar, icon, close-button, active, disabled, and RTL tag variants. Hover and focus-visible are native styles."
       />
 
       <div className="mt-5 grid gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(20rem,0.8fr)]">
@@ -315,6 +315,11 @@ function TagPreview({
 }) {
   return (
     <Tag
+      closeLabel={
+        direction === "rtl"
+          ? "\u0625\u0632\u0627\u0644\u0629 \u0648\u0633\u0645"
+          : "Remove tag"
+      }
       data-audit-tag={dataAudit ? true : undefined}
       avatar="AG"
       dir={direction}
@@ -324,7 +329,7 @@ function TagPreview({
       state={state}
       type={type}
     >
-      {children ?? (direction === "rtl" ? "ملصق" : "Label")}
+      {children ?? (direction === "rtl" ? "\u0645\u0644\u0635\u0642" : "Label")}
     </Tag>
   )
 }

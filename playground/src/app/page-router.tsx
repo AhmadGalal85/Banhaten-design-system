@@ -15,6 +15,7 @@ import { DividerPage as DividerComponentPage } from "../pages/DividerPage"
 import { InputPage as InputComponentPage } from "../pages/InputPage"
 import { MenuPage as MenuComponentPage } from "../pages/MenuPage"
 import { PaginationPage as PaginationComponentPage } from "../pages/PaginationPage"
+import { ProgressSliderPage as ProgressSliderComponentPage } from "../pages/ProgressSliderPage"
 import { RadioCardPage as RadioCardComponentPage } from "../pages/RadioCardPage"
 import { SelectPage as SelectComponentPage } from "../pages/SelectPage"
 import { SliderPage as SliderComponentPage } from "../pages/SliderPage"
@@ -66,6 +67,9 @@ export function PlaygroundRoute({
   if (page === "input") return <InputComponentPage direction={direction} tokens={tokens} />
   if (page === "select") return <SelectComponentPage direction={direction} tokens={tokens} />
   if (page === "slider") return <SliderComponentPage direction={direction} tokens={tokens} />
+  if (page === "progress-slider") {
+    return <ProgressSliderComponentPage direction={direction} tokens={tokens} />
+  }
   if (page === "textarea") {
     return <TextareaComponentPage direction={direction} tokens={tokens} />
   }

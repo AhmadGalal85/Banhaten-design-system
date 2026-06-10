@@ -11,6 +11,7 @@ export type BannerProps = {
   actionLabel?: string;
   ariaLabel?: string;
   className?: string;
+  closeLabel?: string;
   color?: BannerColor;
   content?: BannerContent;
   dir?: BannerDirection;
@@ -27,12 +28,6 @@ export type BannerProps = {
   title?: string;
   type?: BannerType;
 };
-
-const DEFAULT_LTR_TITLE = "Big news!";
-const DEFAULT_LTR_DESCRIPTION = "Discover the Latest Updates in Our New Release";
-const DEFAULT_RTL_TITLE = "أخبار مهمة!";
-const DEFAULT_RTL_DESCRIPTION = "اكتشف آخر التحديثات في إصدارنا الجديد";
-const DEFAULT_RTL_MESSAGE = "أخبار كبيرة! نحن متحمسون للإعلان عن منتج جديد تمامًا.";
 
 function MegaphoneIcon() {
   return (
@@ -55,17 +50,18 @@ function cx(...classes: Array<string | false | undefined>) {
 }
 
 export function Banner({
-  actionLabel = "Button",
-  ariaLabel = "Announcement banner",
+  actionLabel,
+  ariaLabel,
   className = "",
+  closeLabel,
   color = "brand",
   content = "title",
   description,
   dir = "ltr",
   icon,
-  inputAriaLabel = "Banner input",
-  inputPlaceholder = "Placeholder",
-  linkLabel = "Link button",
+  inputAriaLabel,
+  inputPlaceholder,
+  linkLabel,
   onAction,
   onClose,
   showIcon = true,
@@ -74,15 +70,13 @@ export function Banner({
   title,
   type = "slim",
 }: BannerProps) {
-  const hasDescription = content === "title-description";
-  const displayTitle = title ?? (dir === "rtl" ? DEFAULT_RTL_TITLE : DEFAULT_LTR_TITLE);
-  const displayDescription =
-    description ?? (dir === "rtl" ? DEFAULT_RTL_DESCRIPTION : DEFAULT_LTR_DESCRIPTION);
-  const titleOnlyMessage = title ?? (dir === "rtl" ? DEFAULT_RTL_MESSAGE : `${DEFAULT_LTR_TITLE} ${DEFAULT_LTR_DESCRIPTION}`);
+  const hasDescription = content === "title-description" && Boolean(title || description);
+  const titleOnlyMessage = title ?? description;
   const isInlineAction = type === "slim" || type === "single-action-inline";
-  const hasInlineAction = isInlineAction && (showInlineAction ?? true);
+  const inlineActionLabel = type === "single-action-inline" ? actionLabel : linkLabel;
+  const hasInlineAction = isInlineAction && (showInlineAction ?? true) && Boolean(inlineActionLabel);
   const closeButton = (
-    <button className="ds-banner__close" onClick={onClose} type="button" aria-label="Dismiss banner">
+    <button className="ds-banner__close" onClick={onClose} type="button" aria-label={closeLabel}>
       <CloseIcon />
     </button>
   );
@@ -106,27 +100,29 @@ export function Banner({
           {showIcon && <span className="ds-banner__icon-wrap">{icon ?? <MegaphoneIcon />}</span>}
           {hasDescription ? (
             <span className="ds-banner__message">
-              <strong className="ds-banner__title">{displayTitle}</strong>
-              <span className="ds-banner__separator">∙</span>
-              <span className="ds-banner__description">{displayDescription}</span>
+              {title && <strong className="ds-banner__title">{title}</strong>}
+              {title && description && <span className="ds-banner__separator">{"\u00b7"}</span>}
+              {description && <span className="ds-banner__description">{description}</span>}
             </span>
-          ) : (
+          ) : titleOnlyMessage ? (
             <span className="ds-banner__title-only">{titleOnlyMessage}</span>
-          )}
+          ) : null}
         </div>
 
         {hasInlineAction && (
           <button className="ds-banner__link" onClick={onAction} type="button">
-            {type === "single-action-inline" ? actionLabel : linkLabel}
+            {inlineActionLabel}
           </button>
         )}
       </div>
 
       {type === "single-action" && (
         <div className="ds-banner__tail">
-          <button className="ds-banner__action" onClick={onAction} type="button">
-            {actionLabel}
-          </button>
+          {actionLabel && (
+            <button className="ds-banner__action" onClick={onAction} type="button">
+              {actionLabel}
+            </button>
+          )}
           {closeButton}
         </div>
       )}
@@ -134,9 +130,11 @@ export function Banner({
       {type === "input" && (
         <div className="ds-banner__tail ds-banner__tail--input">
           <input aria-label={inputAriaLabel} className="ds-banner__input" placeholder={inputPlaceholder} type="text" />
-          <button className="ds-banner__action" onClick={onAction} type="button">
-            {actionLabel}
-          </button>
+          {actionLabel && (
+            <button className="ds-banner__action" onClick={onAction} type="button">
+              {actionLabel}
+            </button>
+          )}
           {closeButton}
         </div>
       )}

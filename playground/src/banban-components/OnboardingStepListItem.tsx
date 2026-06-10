@@ -4,26 +4,22 @@ export type OnboardingStepState = "finished" | "active" | "inactive";
 
 export type OnboardingStepListItemProps = {
   className?: string;
+  dir?: "ltr" | "rtl";
   label?: string;
-  rtl?: boolean;
-  rtlLabel?: string;
   showLeadingLine?: boolean;
   showTrailingLine?: boolean;
   state?: OnboardingStepState;
 };
 
-const defaultRtlLabel = "\u0645\u0644\u0635\u0642";
-
 export function OnboardingStepListItem({
   className = "",
-  label = "Label",
-  rtl = false,
-  rtlLabel = defaultRtlLabel,
+  dir = "ltr",
+  label,
   showLeadingLine = true,
   showTrailingLine = true,
   state = "finished",
 }: OnboardingStepListItemProps) {
-  const displayLabel = rtl ? rtlLabel : label;
+  const rtl = dir === "rtl";
   const isFinished = state === "finished";
   const isActive = state === "active";
   const isInactive = state === "inactive";
@@ -38,7 +34,7 @@ export function OnboardingStepListItem({
       ]
         .filter(Boolean)
         .join(" ")}
-      dir={rtl ? "rtl" : "ltr"}
+      dir={dir}
     >
       <span className="ds-onboarding-step__line-wrap" aria-hidden="true">
         {isFinished && showLeadingLine && <span className="ds-onboarding-step__line ds-onboarding-step__line--leading" />}
@@ -47,7 +43,7 @@ export function OnboardingStepListItem({
         {isActive && <span className="ds-onboarding-step__line ds-onboarding-step__line--active" />}
         {isInactive && <span className="ds-onboarding-step__line ds-onboarding-step__line--inactive" />}
       </span>
-      <span className="ds-onboarding-step__label">{displayLabel}</span>
+      {label && <span className="ds-onboarding-step__label">{label}</span>}
     </div>
   );
 }

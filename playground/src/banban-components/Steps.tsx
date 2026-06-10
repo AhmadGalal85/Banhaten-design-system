@@ -18,10 +18,10 @@ export type StepItem = {
 export type StepsProps = {
   alignment?: Exclude<StepAlignment, "middle">;
   className?: string;
+  dir?: "ltr" | "rtl";
   direction?: StepDirection;
   indicator?: StepIndicator;
   items?: StepItem[];
-  rtl?: boolean;
 };
 
 export type HorizontalStepItemProps = {
@@ -33,7 +33,7 @@ export type HorizontalStepItemProps = {
   label?: ReactNode;
   number?: ReactNode;
   position?: StepPosition;
-  rtl?: boolean;
+  dir?: "ltr" | "rtl";
   showLeadingLine?: boolean;
   showTrailingLine?: boolean;
 };
@@ -50,36 +50,23 @@ export type VerticalStepItemProps = {
   indicator?: StepIndicator;
   label?: ReactNode;
   number?: ReactNode;
-  rtl?: boolean;
+  dir?: "ltr" | "rtl";
   showBottomPadding?: boolean;
   showLine?: boolean;
   slotContent?: ReactNode;
   supportText?: ReactNode;
 };
 
-const defaultItems: StepItem[] = Array.from({ length: 6 }, (_, index) => ({
-  caption: "Caption",
-  label: "Label",
-  number: index + 1,
-  supportText: "Support",
-}));
-
-const defaultRtlItems: StepItem[] = Array.from({ length: 6 }, (_, index) => ({
-  caption: "\u062a\u0633\u0645\u064a\u0629",
-  label: "\u0645\u0644\u0635\u0642",
-  number: index + 1,
-  supportText: "\u062f\u0639\u0645",
-}));
-
 export function Steps({
   alignment = "leading",
   className = "",
+  dir = "ltr",
   direction = "horizontal",
   indicator = "icon",
   items,
-  rtl = false,
 }: StepsProps) {
-  const stepItems = items ?? (rtl ? defaultRtlItems : defaultItems);
+  const rtl = dir === "rtl";
+  const stepItems = items ?? [];
 
   if (direction === "vertical") {
     return (
@@ -87,7 +74,7 @@ export function Steps({
         className={["ds-steps", "ds-steps--vertical", rtl ? "ds-steps--rtl" : "ds-steps--ltr", className]
           .filter(Boolean)
           .join(" ")}
-        dir={rtl ? "rtl" : "ltr"}
+        dir={dir}
       >
         {stepItems.map((item, index) => (
           <VerticalStepItem
@@ -99,7 +86,7 @@ export function Steps({
             key={index}
             label={item.label}
             number={item.number ?? index + 1}
-            rtl={rtl}
+            dir={dir}
             showBottomPadding={index < stepItems.length - 1}
             showLine={index < stepItems.length - 1}
             slotContent={item.slotContent}
@@ -117,7 +104,7 @@ export function Steps({
       className={["ds-steps", "ds-steps--horizontal", rtl ? "ds-steps--rtl" : "ds-steps--ltr", className]
         .filter(Boolean)
         .join(" ")}
-      dir={rtl ? "rtl" : "ltr"}
+      dir={dir}
     >
       {stepItems.map((item, index) => (
         <HorizontalStepItem
@@ -127,7 +114,7 @@ export function Steps({
           key={index}
           label={item.label}
           number={item.number ?? index + 1}
-          rtl={rtl}
+          dir={dir}
         />
       ))}
     </div>
@@ -136,22 +123,23 @@ export function Steps({
 
 export function HorizontalStepItem({
   alignment = "leading",
-  caption = "Caption",
+  caption,
   className = "",
   hasCaption = true,
   indicator = "icon",
-  label = "Label",
+  label,
   number = 1,
   position = "top",
-  rtl = false,
+  dir = "ltr",
   showLeadingLine = true,
   showTrailingLine = true,
 }: HorizontalStepItemProps) {
+  const rtl = dir === "rtl";
   const linePlacement = getHorizontalLinePlacement(alignment, rtl, showLeadingLine, showTrailingLine);
   const text = (
     <div className="ds-horizontal-step-item__text">
-      <div className="ds-horizontal-step-item__label">{label}</div>
-      {hasCaption && <div className="ds-horizontal-step-item__caption">{caption}</div>}
+      {label && <div className="ds-horizontal-step-item__label">{label}</div>}
+      {hasCaption && caption && <div className="ds-horizontal-step-item__caption">{caption}</div>}
     </div>
   );
   const track = (
@@ -173,7 +161,7 @@ export function HorizontalStepItem({
       ]
         .filter(Boolean)
         .join(" ")}
-      dir={rtl ? "rtl" : "ltr"}
+      dir={dir}
     >
       {position === "bottom" ? text : track}
       {position === "bottom" ? track : text}
@@ -184,7 +172,7 @@ export function HorizontalStepItem({
 export function VerticalStepItem({
   actions,
   alignment = "leading",
-  caption = "Caption",
+  caption,
   children,
   className = "",
   hasActionButtons = true,
@@ -192,14 +180,15 @@ export function VerticalStepItem({
   hasSlotContent = true,
   hasSupportText = true,
   indicator = "icon",
-  label = "Label",
+  label,
   number = 1,
-  rtl = false,
+  dir = "ltr",
   showBottomPadding = true,
   showLine = true,
   slotContent,
-  supportText = "Support",
+  supportText,
 }: VerticalStepItemProps & { children?: ReactNode }) {
+  const rtl = dir === "rtl";
   const marker = (
     <div className="ds-vertical-step-item__rail" aria-hidden="true">
       <StepMarker indicator={indicator} number={number} />
@@ -207,8 +196,8 @@ export function VerticalStepItem({
     </div>
   );
   const markerFirst = (alignment === "leading" && !rtl) || (alignment === "trailing" && rtl);
-  const renderedActions = actions ?? children ?? <DefaultActions rtl={rtl} />;
-  const renderedSlot = slotContent ?? <SlotContent />;
+  const renderedActions = actions ?? children;
+  const renderedSlot = slotContent;
 
   return (
     <div
@@ -220,20 +209,20 @@ export function VerticalStepItem({
       ]
         .filter(Boolean)
         .join(" ")}
-      dir={rtl ? "rtl" : "ltr"}
+      dir={dir}
     >
       {markerFirst && marker}
       <div className="ds-vertical-step-item__content">
         <div className="ds-vertical-step-item__copy">
           <div className="ds-vertical-step-item__header">
-            {rtl && hasSupportText && <div className="ds-vertical-step-item__support">{supportText}</div>}
-            <div className="ds-vertical-step-item__label">{label}</div>
-            {!rtl && hasSupportText && <div className="ds-vertical-step-item__support">{supportText}</div>}
+            {rtl && hasSupportText && supportText && <div className="ds-vertical-step-item__support">{supportText}</div>}
+            {label && <div className="ds-vertical-step-item__label">{label}</div>}
+            {!rtl && hasSupportText && supportText && <div className="ds-vertical-step-item__support">{supportText}</div>}
           </div>
-          {hasCaption && <div className="ds-vertical-step-item__caption">{caption}</div>}
+          {hasCaption && caption && <div className="ds-vertical-step-item__caption">{caption}</div>}
         </div>
         {hasSlotContent && renderedSlot}
-        {hasActionButtons && <div className="ds-vertical-step-item__actions">{renderedActions}</div>}
+        {hasActionButtons && renderedActions && <div className="ds-vertical-step-item__actions">{renderedActions}</div>}
         {showBottomPadding && <div className="ds-vertical-step-item__bottom-padding" />}
       </div>
       {!markerFirst && marker}
@@ -256,25 +245,6 @@ function StepMarker({ indicator, number }: { indicator: StepIndicator; number: R
         <path d="m10.6 15.3-3.3-3.3 1.4-1.4 1.9 1.9 4.7-4.7 1.4 1.4-6.1 6.1Z" />
       </svg>
     </span>
-  );
-}
-
-function SlotContent() {
-  return <div className="ds-step-slot">Slot content</div>;
-}
-
-function DefaultActions({ rtl }: { rtl: boolean }) {
-  const label = rtl ? "\u0627\u0646\u0642\u0631 \u0647\u0646\u0627" : "Button";
-
-  return (
-    <>
-      <button className="ds-step-button ds-step-button--primary" type="button">
-        {label}
-      </button>
-      <button className="ds-step-button ds-step-button--secondary" type="button">
-        {label}
-      </button>
-    </>
   );
 }
 

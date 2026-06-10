@@ -377,7 +377,7 @@ type BadgeContentProps = {
   type: BadgeType
 }
 
-function Badge({
+const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(function Badge({
   className,
   variant,
   badgeStyle,
@@ -391,7 +391,7 @@ function Badge({
   dir = "auto",
   children,
   ...props
-}: BadgeProps) {
+}, ref) {
   const Comp = asChild ? Slot : "span"
   const legacyVariant = variant ? legacyVariantMap[variant] : undefined
   const isNumber = Boolean(showNumber)
@@ -418,6 +418,7 @@ function Badge({
       data-size={resolvedSize}
       data-show-number={isNumber ? "true" : "false"}
       dir={dir}
+      ref={ref}
       className={cn(
         badgeVariants({
           badgeStyle: resolvedBadgeStyle,
@@ -440,7 +441,7 @@ function Badge({
       )}
     </Comp>
   )
-}
+})
 
 function renderBadgeSlotChild(
   children: React.ReactNode,

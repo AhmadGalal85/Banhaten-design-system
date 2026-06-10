@@ -385,7 +385,6 @@ function WorkspacePanel() {
           label="Workspace name"
           placeholder="Enter workspace name"
           readOnly
-          state="focused"
         />
         <Input
           className="[--bh-input-width:100%]"

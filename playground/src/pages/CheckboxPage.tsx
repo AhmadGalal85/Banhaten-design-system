@@ -58,7 +58,7 @@ export function CheckboxPage({ tokens }: { tokens: Record<string, string> }) {
       <section id="checkbox-card-states" className="border-b border-border py-8">
         <SectionHeader
           title="Checkbox Card States"
-          description="Default, hover, selected, and disabled card states from the linked Figma component set."
+          description="Default, selected, and disabled card states from the linked Figma component set."
         />
         <div className="mt-5 grid gap-4 lg:grid-cols-2">
           {checkboxCardStates.map((state) => (
@@ -327,7 +327,6 @@ function CheckboxZoomInspector({ tokens }: { tokens: Record<string, string> }) {
             label="Label"
             description="checkbox card description"
             media={showMedia ? <UserLineIcon /> : undefined}
-            visualState={state}
           />
         ) : (
           <div className="flex min-h-[3rem] items-center justify-center">
@@ -355,7 +354,6 @@ function CheckboxCardStatePreview({ state }: { state: CheckboxCardState }) {
         data-audit-checkbox
         checked={state.checked}
         disabled={state.id === "disabled"}
-        visualState={state.id}
         label="Label"
         description="checkbox card description"
         media={<UserLineIcon />}

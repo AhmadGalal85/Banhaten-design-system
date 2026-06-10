@@ -2,23 +2,27 @@ import type { ComponentType } from "react"
 
 import { ActivityFeedPage } from "./pages/new-components/ActivityFeedPage"
 import { BannerPage } from "./pages/new-components/BannerPage"
-import { CatalogComponentsPage } from "./pages/new-components/CatalogComponentsPage"
+import { BreadcrumbsPage } from "./pages/new-components/BreadcrumbsPage"
 import { CommandBarPage } from "./pages/new-components/CommandBarPage"
+import { FileUploadPage } from "./pages/new-components/FileUploadPage"
 import { IconsPage } from "./pages/new-components/IconsPage"
 import { OnboardingStepPage } from "./pages/new-components/OnboardingStepPage"
 import { PageHeaderPage } from "./pages/new-components/PageHeaderPage"
 import { SlideoutPage } from "./pages/new-components/SlideoutPage"
 import { StepsPage } from "./pages/new-components/StepsPage"
 import { TabsPage } from "./pages/new-components/TabsPage"
+import { TablePage } from "./pages/new-components/TablePage"
 import { TimelinePage } from "./pages/new-components/TimelinePage"
 import { ComponentPageHeader } from "./playground/shared"
 
 import "./new-components-page.css"
 
 export type NewComponentPageId =
-  | "catalog-components"
+  | "breadcrumbs"
+  | "file-upload"
   | "icons"
   | "tabs"
+  | "table"
   | "slideout"
   | "steps"
   | "onboarding-step"
@@ -35,11 +39,17 @@ type PageDefinition = {
 }
 
 const pageCopy: Record<NewComponentPageId, PageDefinition> = {
-  "catalog-components": {
-    eyebrow: "Catalog",
-    title: "Catalog Components",
+  breadcrumbs: {
+    eyebrow: "Navigation",
+    title: "Breadcrumbs",
     description:
-      "The preserved catalog page from the Banban playground: breadcrumbs, dividers, tags, file upload, and table previews.",
+      "Default, raised, icon-only, overflow, separator, and RTL breadcrumb variants.",
+  },
+  "file-upload": {
+    eyebrow: "Input",
+    title: "File Upload",
+    description:
+      "Drag-and-drop upload zones, queued-file rows, upload states, disabled behavior, and RTL direction.",
   },
   icons: {
     eyebrow: "Icon system",
@@ -52,6 +62,12 @@ const pageCopy: Record<NewComponentPageId, PageDefinition> = {
     title: "Tabs",
     description:
       "Underline, segmented, and rounded tab treatments across sizes, width behavior, and LTR or RTL direction.",
+  },
+  table: {
+    eyebrow: "Data display",
+    title: "Table",
+    description:
+      "Vertical Figma item coverage for selection, avatars, tags, badges, progress, toggles, media, payment cells, actions, and RTL mirroring.",
   },
   slideout: {
     eyebrow: "Overlay",
@@ -104,9 +120,11 @@ const pageCopy: Record<NewComponentPageId, PageDefinition> = {
 }
 
 const pageComponents: Record<NewComponentPageId, ComponentType> = {
-  "catalog-components": CatalogComponentsPage,
+  breadcrumbs: BreadcrumbsPage,
+  "file-upload": FileUploadPage,
   icons: IconsPage,
   tabs: TabsPage,
+  table: TablePage,
   slideout: SlideoutPage,
   steps: StepsPage,
   "onboarding-step": OnboardingStepPage,

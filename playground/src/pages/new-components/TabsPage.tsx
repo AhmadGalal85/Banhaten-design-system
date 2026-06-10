@@ -49,9 +49,9 @@ export function TabsPage() {
                     </p>
                     <Tabs
                       ariaLabel={`${variant} ${size} full-width RTL tabs`}
+                      dir="rtl"
                       fullWidth
                       items={["Item", "Item", "Item", "Item"]}
-                      rtl
                       size={size}
                       variant={variant}
                     />
@@ -185,7 +185,7 @@ function TabsInspector() {
             fullWidth={fullWidth}
             items={items}
             onActiveIndexChange={setActiveIndex}
-            rtl={rtl}
+            dir={rtl ? "rtl" : "ltr"}
             size={size}
             variant={variant}
           />

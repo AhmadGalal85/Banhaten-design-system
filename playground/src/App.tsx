@@ -39,7 +39,7 @@ export function App() {
   const [radiusMode, setRadiusMode] = React.useState<RadiusMode>(() =>
     getInitialRadiusMode()
   )
-  const [direction] = React.useState<Direction>(() =>
+  const [direction, setDirection] = React.useState<Direction>(() =>
     getInitialDirection()
   )
   const [navQuery, setNavQuery] = React.useState("")
@@ -56,7 +56,7 @@ export function App() {
     window.scrollTo({ left: 0, top: 0 })
   }, [page])
 
-  const tokens = useTokenValues(theme, brandTheme, radiusMode)
+  const tokens = useTokenValues(theme, brandTheme, radiusMode, direction)
 
   const navigateToSearchResult = (query: string) => {
     const firstResult = getFilteredNavGroups(query).flatMap(
@@ -205,11 +205,22 @@ export function App() {
                 />
               </Button>
             ))}
+            <Button
+              aria-label={direction === "rtl" ? "Use LTR direction" : "Use RTL direction"}
+              title={direction === "rtl" ? "Use LTR direction" : "Use RTL direction"}
+              variant={direction === "rtl" ? "secondary" : "ghost"}
+              size="sm"
+              onClick={() =>
+                setDirection((current) => (current === "rtl" ? "ltr" : "rtl"))
+              }
+            >
+              {direction.toUpperCase()}
+            </Button>
             {radiusModes.map((item) => (
               <Button
                 key={item.id}
-                className="hidden"
-                variant={radiusMode === item.id ? "default" : "outline"}
+                title={`${item.label} radius`}
+                variant={radiusMode === item.id ? "secondary" : "ghost"}
                 size="xs"
                 onClick={() => setRadiusMode(item.id)}
               >

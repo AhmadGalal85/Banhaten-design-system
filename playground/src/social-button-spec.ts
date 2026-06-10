@@ -7,7 +7,7 @@ export type SocialButtonPlatform =
   | "whatsapp"
 
 export type SocialButtonVariant = "solid" | "outline"
-export type SocialButtonState = "default" | "hover" | "focused"
+export type SocialButtonState = "default" | "disabled"
 export type SocialButtonSize = "default" | "icon"
 
 export type SocialButtonPlatformSpec = {
@@ -107,8 +107,7 @@ export const socialButtonStates: {
   label: string
 }[] = [
   { id: "default", label: "Default" },
-  { id: "hover", label: "Hover" },
-  { id: "focused", label: "Focused" },
+  { id: "disabled", label: "Disabled" },
 ]
 
 export const socialButtonSizes: {
@@ -125,7 +124,7 @@ export const socialButtonShadowSpecs = [
     token: "--shadow-social-button",
     layers: 3,
     usage:
-      "Default and hover social buttons: inset platform border ring plus shared component-default shadow.",
+      "Social buttons: inset platform border ring plus shared component-default shadow.",
   },
   {
     token: "--shadow-social-button-focus-ring",

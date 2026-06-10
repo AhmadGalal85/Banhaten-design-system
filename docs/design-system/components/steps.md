@@ -8,7 +8,7 @@ Steps show progress through a sequential task. The implementation follows the Fi
 <Steps
   direction="horizontal"
   indicator="icon"
-  rtl={false}
+  dir="ltr"
   items={[
     { label: "Label", caption: "Caption", supportText: "Support" },
     { label: "Label", caption: "Caption", supportText: "Support" },
@@ -21,7 +21,7 @@ Steps show progress through a sequential task. The implementation follows the Fi
 | `direction` | `horizontal`, `vertical` | `horizontal` |
 | `indicator` | `icon`, `number` | `icon` |
 | `alignment` | `leading`, `trailing` | `leading` |
-| `rtl` | `boolean` | `false` |
+| `dir` | `ltr`, `rtl` | `ltr` |
 | `items` | `StepItem[]` | six default steps |
 
 ## Pixel Rules

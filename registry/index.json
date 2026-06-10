@@ -114,7 +114,7 @@
       "examples": ["examples/badge-demo.tsx"]
     },
     "tag": {
-      "description": "Figma Tag primitive with simple, dot, flag, avatar, and icon types, default/hover/active/focused/disabled states, xs/md/lg sizes, optional close button, and RTL-safe composition.",
+      "description": "Figma Tag primitive with simple, dot, flag, avatar, and icon types, default/active/disabled states plus native hover and focus-visible styling, xs/md/lg sizes, optional close button, and RTL-safe composition.",
       "dependencies": {
         "@radix-ui/react-slot": "^1.2.3",
         "class-variance-authority": "^0.7.1",
@@ -129,7 +129,7 @@
         "TagCloseButton"
       ],
       "types": ["simple", "dot", "flag", "avatar", "icon"],
-      "states": ["default", "hover", "active", "focused", "disabled"],
+      "states": ["default", "active", "disabled"],
       "sizes": ["xs", "md", "lg"],
       "rtl": {
         "inheritsDirection": true,
@@ -190,7 +190,7 @@
       "examples": ["examples/button-demo.tsx"]
     },
     "button-group": {
-      "description": "Connected Button Group primitive with seven-item default and icon-only layouts, md/sm/xs size scale, reusable surface shadow, dividers, RTL-safe content spacing, and tokenized default, hover, pressed, active, focus, and disabled states.",
+      "description": "Connected Button Group primitive with seven-item default and icon-only layouts, md/sm/xs size scale, reusable surface shadow, dividers, RTL-safe content spacing, native hover/focus/pressed styling, and active/disabled states.",
       "dependencies": {
         "@radix-ui/react-slot": "^1.2.3",
         "class-variance-authority": "^0.7.1"
@@ -212,13 +212,18 @@
       "examples": ["examples/button-group-demo.tsx"]
     },
     "menu": {
-      "description": "Figma-matched menu surface and composable menu item slots for default, multiline, call-to-action, progress, divider, button, label, caption, badge, switch, avatar, meta text, and RTL layouts.",
+      "description": "Radix DropdownMenu-backed, Figma-matched menu surface and composable menu item slots for default, multiline, call-to-action, progress, divider, button, label, caption, badge, switch, avatar, meta text, and RTL layouts.",
       "dependencies": {
+        "@radix-ui/react-dropdown-menu": "^2.1.17",
         "@radix-ui/react-slot": "^1.2.3",
         "class-variance-authority": "^0.7.1"
       },
       "parts": [
         "Menu",
+        "MenuRoot",
+        "MenuTrigger",
+        "MenuContent",
+        "MenuPortal",
         "MenuItem",
         "MenuItemContent",
         "MenuItemIcon",
@@ -237,7 +242,7 @@
       ],
       "widths": ["menu", "default", "multiline", "action", "auto"],
       "itemKinds": ["default", "multiline", "action", "progress", "button"],
-      "states": ["default", "hover", "disabled"],
+      "states": ["default", "disabled"],
       "rtl": {
         "inheritsDirection": true,
         "spacing": "Uses logical padding and flex direction so leading, trailing, badge, switch, right text, and action slots mirror naturally.",
@@ -253,13 +258,13 @@
       "examples": ["examples/menu-demo.tsx"]
     },
     "checkbox": {
-      "description": "Figma-matched checkbox primitive and checkbox card composition with 20px root, 16px control, selected/hover/disabled states, component shadow, body text styles, and RTL-safe layout.",
+      "description": "Figma-matched checkbox primitive and checkbox card composition with 20px root, 16px control, selected and disabled states, native hover styling, component shadow, body text styles, and RTL-safe layout.",
       "dependencies": {
         "@radix-ui/react-checkbox": "^1.3.3",
         "class-variance-authority": "^0.7.1"
       },
       "parts": ["Checkbox", "CheckboxCard"],
-      "states": ["unchecked", "checked", "indeterminate", "hover", "selected", "disabled"],
+      "states": ["unchecked", "checked", "indeterminate", "selected", "disabled"],
       "cardPositions": ["start", "end"],
       "rtl": {
         "inheritsDirection": true,
@@ -275,7 +280,7 @@
       "examples": ["examples/checkbox-demo.tsx"]
     },
     "radio-card": {
-      "description": "Figma Radio Card component with seven content types, default/hover/active/disabled states, RTL variants, system radio indicator, and token-bound spacing, typography, border, and shadow.",
+      "description": "Figma Radio Card component with seven content types, default/active/disabled states, native hover styling, RTL variants, system radio indicator, and token-bound spacing, typography, border, and shadow.",
       "dependencies": {
         "class-variance-authority": "^0.7.1"
       },
@@ -289,7 +294,7 @@
         "icon-radio-left",
         "radio-label"
       ],
-      "states": ["default", "hover", "active", "disabled"],
+      "states": ["default", "active", "disabled"],
       "rtl": {
         "inheritsDirection": false,
         "layout": "Uses the explicit Figma RTL physical order while text nodes use RTL direction and right alignment.",
@@ -346,7 +351,7 @@
       "examples": ["examples/pagination-demo.tsx"]
     },
     "social-button": {
-      "description": "Social sign-in button primitive with Figma-matched platform styles, solid and outlined variants, icon-only mode, focused state, and RTL labels.",
+      "description": "Social sign-in button primitive with Figma-matched platform styles, solid and outlined variants, icon-only mode, native focus-visible styling, and RTL labels.",
       "dependencies": {
         "@radix-ui/react-slot": "^1.2.3",
         "class-variance-authority": "^0.7.1"
@@ -397,7 +402,7 @@
       ],
       "variants": ["default", "soft"],
       "sizes": ["md", "lg"],
-      "states": ["default", "filled", "focused", "error", "disabled"],
+      "states": ["default", "filled", "error", "disabled"],
       "rtl": {
         "inheritsDirection": true,
         "textAlignment": "Uses text-start and dir=\"auto\" so Arabic and English labels, values, add-ons, tags, and helper text align naturally.",
@@ -416,8 +421,9 @@
       "examples": ["examples/input-demo.tsx"]
     },
     "select": {
-      "description": "Figma-matched select field and menu item primitives with default and soft trigger styles, lg/md sizes, focused/error/filled/disabled states, menu surface, checkbox and check selection, and item media for text, icons, avatars, flags, company, payment, and status dots.",
+      "description": "Radix Select-backed, Figma-matched select field and menu item primitives with default and soft trigger styles, lg/md sizes, error/filled/disabled states, menu surface, checkbox and check selection, and item media for text, icons, avatars, flags, company, payment, and status dots.",
       "dependencies": {
+        "@radix-ui/react-select": "^2.3.0",
         "class-variance-authority": "^0.7.1"
       },
       "parts": [
@@ -437,7 +443,7 @@
       ],
       "variants": ["default", "soft"],
       "sizes": ["lg", "md"],
-      "states": ["default", "focused", "filled", "error", "disabled"],
+      "states": ["default", "filled", "error", "disabled"],
       "itemTypes": [
         "default",
         "icon",
@@ -474,7 +480,7 @@
       "parts": ["Slider"],
       "sizes": ["sm", "default", "lg"],
       "tones": ["brand", "neutral", "success", "warning", "danger"],
-      "states": ["default", "focused", "disabled"],
+      "states": ["default", "disabled"],
       "valueModes": ["single", "range", "multi-thumb"],
       "features": [
         "ticks",
@@ -505,7 +511,7 @@
       "parts": ["ProgressSlider"],
       "sizes": ["default", "lg"],
       "tones": ["brand", "neutral", "success", "warning", "danger"],
-      "states": ["default", "focused", "disabled"],
+      "states": ["default", "disabled"],
       "features": ["start-anchored fill", "grip handle", "ticks"],
       "rtl": {
         "inheritsDirection": true,
@@ -521,13 +527,13 @@
       "examples": ["examples/progress-slider-demo.tsx"]
     },
     "textarea": {
-      "description": "Figma-matched textarea field with label, helper and error text, default and tags modes, placeholder, filled, focused, disabled, and RTL states.",
+      "description": "Figma-matched textarea field with label, helper and error text, default and tags modes, placeholder, filled, disabled, and RTL states.",
       "dependencies": {
         "class-variance-authority": "^0.7.1"
       },
       "parts": ["Textarea"],
       "modes": ["default", "tags"],
-      "states": ["placeholder", "filled", "focused", "disabled"],
+      "states": ["placeholder", "filled", "disabled"],
       "rtl": {
         "inheritsDirection": true,
         "textAlignment": "Uses text-start and dir=\"auto\" so Arabic and English content align naturally.",
@@ -594,17 +600,17 @@
       "examples": ["examples/expanded/banner-demo.tsx"]
     },
     "catalog-components": {
-      "description": "Expanded catalog showcase with breadcrumbs, content dividers, tags, file upload states, and table previews.",
+      "description": "Expanded catalog showcase with breadcrumbs, catalog-only content dividers, catalog tag previews, file upload states, and table previews.",
       "status": "expanded",
       "dependencies": {},
       "parts": [
         "Breadcrumbs",
+        "CatalogContentDivider",
+        "CatalogDivider",
         "CatalogComponentsShowcase",
-        "ContentDivider",
-        "Divider",
+        "CatalogTag",
         "FileUpload",
-        "Table",
-        "Tag"
+        "Table"
       ],
       "files": [
         {
@@ -628,8 +634,8 @@
           "target": "{{ui}}/expanded/divider.css"
         },
         {
-          "source": "components/expanded/Divider.tsx",
-          "target": "{{ui}}/expanded/Divider.tsx"
+          "source": "components/expanded/CatalogDivider.tsx",
+          "target": "{{ui}}/expanded/CatalogDivider.tsx"
         },
         {
           "source": "components/expanded/fileUpload.css",
@@ -652,8 +658,59 @@
           "target": "{{ui}}/expanded/tag.css"
         },
         {
-          "source": "components/expanded/Tag.tsx",
-          "target": "{{ui}}/expanded/Tag.tsx"
+          "source": "components/expanded/CatalogTag.tsx",
+          "target": "{{ui}}/expanded/CatalogTag.tsx"
+        }
+      ],
+      "examples": ["examples/expanded/catalog-components-demo.tsx"]
+    },
+    "breadcrumbs": {
+      "description": "Expanded breadcrumbs navigation with default, raised, icon, overflow, separator, and RTL variants.",
+      "status": "expanded",
+      "dependencies": {},
+      "parts": ["Breadcrumbs"],
+      "files": [
+        {
+          "source": "components/expanded/breadcrumbs.css",
+          "target": "{{ui}}/expanded/breadcrumbs.css"
+        },
+        {
+          "source": "components/expanded/Breadcrumbs.tsx",
+          "target": "{{ui}}/expanded/Breadcrumbs.tsx"
+        }
+      ],
+      "examples": ["examples/expanded/catalog-components-demo.tsx"]
+    },
+    "file-upload": {
+      "description": "Expanded file upload composition with drag-and-drop zones, file rows, upload states, disabled behavior, and RTL direction.",
+      "status": "expanded",
+      "dependencies": {},
+      "parts": ["FileUpload"],
+      "files": [
+        {
+          "source": "components/expanded/fileUpload.css",
+          "target": "{{ui}}/expanded/fileUpload.css"
+        },
+        {
+          "source": "components/expanded/FileUpload.tsx",
+          "target": "{{ui}}/expanded/FileUpload.tsx"
+        }
+      ],
+      "examples": ["examples/expanded/catalog-components-demo.tsx"]
+    },
+    "table": {
+      "description": "Expanded table composition with selection, sortable headers, status badges, progress cells, actions, row states, and RTL mirroring.",
+      "status": "expanded",
+      "dependencies": {},
+      "parts": ["Table"],
+      "files": [
+        {
+          "source": "components/expanded/table.css",
+          "target": "{{ui}}/expanded/table.css"
+        },
+        {
+          "source": "components/expanded/Table.tsx",
+          "target": "{{ui}}/expanded/Table.tsx"
         }
       ],
       "examples": ["examples/expanded/catalog-components-demo.tsx"]
@@ -721,16 +778,9 @@
       "description": "Expanded page header composition with breadcrumbs, metadata, description copy, action groups, responsive layout, and optional local tabs.",
       "status": "expanded",
       "dependencies": {},
+      "registryDependencies": ["tabs"],
       "parts": ["PageHeader"],
       "files": [
-        {
-          "source": "components/expanded/tabs.css",
-          "target": "{{ui}}/expanded/tabs.css"
-        },
-        {
-          "source": "components/expanded/Tabs.tsx",
-          "target": "{{ui}}/expanded/Tabs.tsx"
-        },
         {
           "source": "components/expanded/pageHeader.css",
           "target": "{{ui}}/expanded/pageHeader.css"

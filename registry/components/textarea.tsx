@@ -3,7 +3,7 @@ import { cva } from "class-variance-authority"
 
 import { cn } from "@/lib/utils"
 
-type TextareaState = "placeholder" | "filled" | "focused" | "disabled"
+type TextareaState = "placeholder" | "filled" | "disabled"
 type TextareaType = "default" | "tags"
 
 type TextareaTag = {
@@ -36,21 +36,12 @@ type TextareaProps = Omit<
   optionalText?: string
   message?: string
   onRemoveTag?: (tag: TextareaTag, index: number) => void
-  rtl?: boolean
-  rtlBodyText?: string
-  rtlErrorMessage?: string
-  rtlLabel?: string
-  rtlMessage?: string
-  rtlOptionalText?: string
   state?: TextareaState
   tags?: TextareaTag[]
   tagInputText?: string
   type?: TextareaType
   dir?: "ltr" | "rtl" | "auto"
 }
-
-const defaultTags: TextareaTag[] = [{ label: "Label" }]
-const defaultRtlTags: TextareaTag[] = [{ label: "\u0645\u0644\u0635\u0642" }]
 
 const textareaRoot = cva(
   "grid w-[var(--bh-textarea-width)] max-w-full gap-[var(--bh-textarea-gap)]"
@@ -76,8 +67,6 @@ const textareaSurface = cva(
           "bg-[var(--bh-interactive-input-default)] [box-shadow:var(--shadow-textarea)]",
         filled:
           "bg-[var(--bh-interactive-input-default)] [box-shadow:var(--shadow-textarea)]",
-        focused:
-          "[--bh-textarea-border:var(--bh-border-focus)] bg-[var(--bh-interactive-input-default)] [box-shadow:var(--shadow-textarea)] after:opacity-[var(--bh-opacity-30)]",
         disabled:
           "bg-[var(--bh-interactive-input-disabled)] [box-shadow:inset_0px_0px_0px_1px_var(--bh-border-disabled)] after:hidden",
       },
@@ -146,47 +135,6 @@ const textareaTag = cva(
   }
 )
 
-const bodyTextByDirection = {
-  ltr: "Our advanced inference infrastructure provides extremely short response.",
-  rtl: "\u062a\u0648\u0641\u0631 \u0628\u0646\u064a\u062a\u0646\u0627 \u0627\u0644\u062a\u062d\u062a\u064a\u0629 \u0627\u0644\u0645\u062a\u0642\u062f\u0645\u0629 \u0644\u0644\u0625\u0633\u062a\u062f\u0644\u0627\u0644 \u0623\u0648\u0642\u0627\u062a \u0627\u0633\u062a\u062c\u0627\u0628\u0629 \u0642\u0635\u064a\u0631\u0629 \u0644\u0644\u063a\u0627\u064a\u0629.",
-}
-
-const placeholderByDirection = {
-  default: {
-    ltr: "Type text here",
-    rtl: "\u0627\u0643\u062a\u0628 \u0627\u0644\u0646\u0635 \u0647\u0646\u0627",
-  },
-  tags: {
-    ltr: "Add tags",
-    rtl: "\u0625\u0636\u0627\u0641\u0629 \u0627\u0644\u0639\u0644\u0627\u0645\u0627\u062a",
-  },
-}
-
-const tagInputByDirection = {
-  ltr: "Brando...",
-  rtl: "\u0628\u0631\u0627\u0646\u062f\u0648...",
-}
-
-const helperByDirection = {
-  ltr: "This is a hint text",
-  rtl: "\u0647\u0630\u0647 \u0646\u0635 \u062a\u0644\u0645\u064a\u062d.",
-}
-
-const errorByDirection = {
-  ltr: "Error message",
-  rtl: "\u0631\u0633\u0627\u0644\u0629 \u062e\u0637\u0623",
-}
-
-const labelByDirection = {
-  ltr: "Label",
-  rtl: "\u0645\u0644\u0635\u0642",
-}
-
-const optionalByDirection = {
-  ltr: "(Optional)",
-  rtl: "(\u062e\u064a\u0627\u0631\u064a)",
-}
-
 const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
   (
     {
@@ -195,33 +143,27 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
       labelClassName,
       helperClassName,
       surfaceClassName,
-      bodyText = bodyTextByDirection.ltr,
+      bodyText,
       defaultValue,
       dir,
       disabled,
-      errorMessage = errorByDirection.ltr,
+      errorMessage,
       hasError = false,
       hasHelperIcon = true,
-      hasHelperText = true,
+      hasHelperText,
       hasInformationIcon = true,
-      hasLabel = true,
+      hasLabel,
       id,
-      isOptional = true,
-      isRequired = true,
-      label = labelByDirection.ltr,
-      message = helperByDirection.ltr,
+      isOptional = false,
+      isRequired = false,
+      label,
+      message,
       onRemoveTag,
-      optionalText = optionalByDirection.ltr,
+      optionalText,
       placeholder,
       readOnly,
       required,
       rows = 2,
-      rtl = false,
-      rtlBodyText = bodyTextByDirection.rtl,
-      rtlErrorMessage = errorByDirection.rtl,
-      rtlLabel = labelByDirection.rtl,
-      rtlMessage = helperByDirection.rtl,
-      rtlOptionalText = optionalByDirection.rtl,
       state = "placeholder",
       tagInputText,
       tags,
@@ -235,31 +177,27 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
     const textareaId = id || generatedId
     const helperId = `${textareaId}-helper`
     const textareaRef = React.useRef<HTMLTextAreaElement | null>(null)
-    const resolvedDir = rtl ? "rtl" : dir
-    const isRtl = resolvedDir === "rtl"
+    const resolvedDir = dir
     const visualState = disabled ? "disabled" : state
     const isDisabled = visualState === "disabled"
     const isInvalid = hasError && !isDisabled
     const isTags = type === "tags"
-    const selectedPlaceholder =
-      placeholder || placeholderByDirection[type][isRtl ? "rtl" : "ltr"]
+    const selectedPlaceholder = placeholder
+    const selectedLabel = label
+    const selectedOptionalText = optionalText
     const inferredDefaultValue = getInferredDefaultValue({
       bodyText,
       defaultValue,
-      isRtl,
       isTags,
-      rtlBodyText,
       state: visualState,
       tagInputText,
       value,
     })
-    const helperText = isInvalid
-      ? isRtl
-        ? rtlErrorMessage
-        : errorMessage
-      : isRtl
-        ? rtlMessage
-        : message
+    const helperText = isInvalid ? errorMessage : message
+    const selectedTags = tags ?? []
+    const shouldRenderLabel = hasLabel ?? hasRenderableContent(selectedLabel)
+    const shouldRenderHelperText =
+      hasHelperText ?? hasRenderableContent(helperText)
 
     function focusTextarea() {
       if (!isDisabled) textareaRef.current?.focus()
@@ -283,15 +221,15 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
         dir={resolvedDir}
         className={cn(textareaRoot(), className)}
       >
-        {hasLabel ? (
+        {shouldRenderLabel ? (
           <TextareaLabel
             className={labelClassName}
             hasInformationIcon={hasInformationIcon}
             htmlFor={textareaId}
             isOptional={isOptional}
             isRequired={isRequired}
-            label={isRtl ? rtlLabel : label}
-            optionalText={isRtl ? rtlOptionalText : optionalText}
+            label={selectedLabel}
+            optionalText={selectedOptionalText}
           />
         ) : null}
 
@@ -310,16 +248,16 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
           )}
           onClick={focusTextarea}
         >
-          {isTags && shouldRenderTags(visualState) ? (
+          {isTags && shouldRenderTags(visualState, selectedTags) ? (
             <TextareaTagList
               disabled={isDisabled}
               onRemoveTag={onRemoveTag}
-              tags={tags || (isRtl ? defaultRtlTags : defaultTags)}
+              tags={selectedTags}
             />
           ) : null}
 
           <textarea
-            aria-describedby={hasHelperText ? helperId : undefined}
+            aria-describedby={shouldRenderHelperText ? helperId : undefined}
             aria-invalid={isInvalid || undefined}
             data-slot="textarea-control"
             data-state={visualState}
@@ -338,7 +276,7 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
           />
         </div>
 
-        {hasHelperText ? (
+        {shouldRenderHelperText ? (
           <TextareaHelperText
             className={helperClassName}
             id={helperId}
@@ -368,8 +306,8 @@ function TextareaLabel({
   htmlFor: string
   isOptional: boolean
   isRequired: boolean
-  label: React.ReactNode
-  optionalText: React.ReactNode
+  label?: React.ReactNode
+  optionalText?: React.ReactNode
 }) {
   return (
     <label
@@ -397,7 +335,7 @@ function TextareaLabel({
           *
         </span>
       ) : null}
-      {isOptional ? (
+      {isOptional && hasRenderableContent(optionalText) ? (
         <span
           data-slot="textarea-label-optional"
           dir="auto"
@@ -410,6 +348,15 @@ function TextareaLabel({
         <TextareaIcon className="text-[var(--bh-content-muted)]" type="info" />
       ) : null}
     </label>
+  )
+}
+
+function hasRenderableContent(content: React.ReactNode) {
+  return (
+    content !== undefined &&
+    content !== null &&
+    content !== false &&
+    content !== ""
   )
 }
 
@@ -512,7 +459,7 @@ function TextareaTagChip({
         {tag.label}
       </span>
       <button
-        aria-label={tag.removeLabel || "Remove tag"}
+        aria-label={tag.removeLabel}
         data-slot="textarea-tag-remove"
         disabled={disabled}
         type="button"
@@ -640,18 +587,14 @@ function CloseIcon() {
 function getInferredDefaultValue({
   bodyText,
   defaultValue,
-  isRtl,
   isTags,
-  rtlBodyText,
   state,
   tagInputText,
   value,
 }: {
-  bodyText: string
+  bodyText?: string
   defaultValue?: string | number | readonly string[]
-  isRtl: boolean
   isTags: boolean
-  rtlBodyText: string
   state: TextareaState
   tagInputText?: string
   value?: string | number | readonly string[]
@@ -659,13 +602,13 @@ function getInferredDefaultValue({
   if (value !== undefined || defaultValue !== undefined) return defaultValue
   if (state === "placeholder" || state === "disabled") return undefined
 
-  if (isTags) return tagInputText || tagInputByDirection[isRtl ? "rtl" : "ltr"]
+  if (isTags) return tagInputText
 
-  return isRtl ? rtlBodyText : bodyText
+  return bodyText
 }
 
-function shouldRenderTags(state: TextareaState) {
-  return state === "filled" || state === "focused" || state === "disabled"
+function shouldRenderTags(state: TextareaState, tags: TextareaTag[]) {
+  return tags.length > 0 && (state === "filled" || state === "disabled")
 }
 
 function getAvatarInitial(label: React.ReactNode) {

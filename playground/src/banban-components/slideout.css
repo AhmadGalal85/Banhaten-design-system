@@ -1,32 +1,32 @@
 .ds-slideout {
-  --slideout-bg-raised: var(--bg-raised, #ffffff);
-  --slideout-bg-default: var(--bg-default, #ffffff);
-  --slideout-bg-dim: var(--bg-dim, #ebeef0);
-  --slideout-bg-muted: var(--bg-muted, #f2f4f5);
-  --slideout-bg-neutral: var(--bg-neutral-subtle, rgba(88, 123, 140, 0.1));
-  --slideout-border-subtle: var(--border-subtle, rgba(55, 83, 122, 0.13));
-  --slideout-border-default: var(--border-default, rgba(22, 64, 112, 0.15));
-  --slideout-border-input: var(--border-input, rgba(22, 64, 112, 0.15));
-  --slideout-brand: var(--content-brand-default, #245ded);
-  --slideout-brand-action: var(--interactive-brand-default, #3276ff);
-  --slideout-content-default: var(--content-default, #101b2e);
-  --slideout-content-subtle: var(--content-subtle, #4e596e);
-  --slideout-content-link: var(--content-link, #245ded);
-  --slideout-content-success: var(--content-success-default, #039536);
-  --slideout-on-brand: var(--content-on-brand, #ffffff);
-  --slideout-radius-control: var(--control-default, 8px);
-  --slideout-radius-lg: var(--radius-lg-8, 8px);
-  --slideout-radius-xl: var(--radius-2xl-12, 12px);
-  --slideout-radius-full: var(--radius-full, 9999px);
-  --slideout-space-xxs: var(--space-xxs-2, 2px);
-  --slideout-space-xs: var(--space-xs-4, 4px);
-  --slideout-space-sm: var(--space-sm-6, 6px);
-  --slideout-space-md: var(--space-md-8, 8px);
-  --slideout-space-lg: var(--space-lg-10, 10px);
-  --slideout-space-xl: var(--space-xl-12, 12px);
-  --slideout-space-3xl: var(--space-3xl-16, 16px);
-  --slideout-space-4xl: var(--space-4xl-20, 20px);
-  --slideout-space-5xl: var(--space-5xl-24, 24px);
+  --slideout-bg-raised: var(--bh-bg-raised, #ffffff);
+  --slideout-bg-default: var(--bh-bg-default, #ffffff);
+  --slideout-bg-dim: var(--bh-bg-dim, #ebeef0);
+  --slideout-bg-muted: var(--bh-bg-muted, #f2f4f5);
+  --slideout-bg-neutral: var(--bh-bg-neutral-subtle, rgba(88, 123, 140, 0.1));
+  --slideout-border-subtle: var(--bh-border-subtle, rgba(55, 83, 122, 0.13));
+  --slideout-border-default: var(--bh-border-default, rgba(22, 64, 112, 0.15));
+  --slideout-border-input: var(--bh-border-input, rgba(22, 64, 112, 0.15));
+  --slideout-brand: var(--bh-content-brand-default, #245ded);
+  --slideout-brand-action: var(--bh-interactive-brand-default, #3276ff);
+  --slideout-content-default: var(--bh-content-default, #101b2e);
+  --slideout-content-subtle: var(--bh-content-subtle, #4e596e);
+  --slideout-content-link: var(--bh-content-link, #245ded);
+  --slideout-content-success: var(--bh-content-success-default, #039536);
+  --slideout-on-brand: var(--bh-content-on-brand, #ffffff);
+  --slideout-radius-control: var(--bh-control-default, 8px);
+  --slideout-radius-lg: var(--bh-radius-lg-8, 8px);
+  --slideout-radius-xl: var(--bh-radius-2xl-12, 12px);
+  --slideout-radius-full: var(--bh-radius-full, 9999px);
+  --slideout-space-xxs: var(--bh-space-xxs-2, 2px);
+  --slideout-space-xs: var(--bh-space-xs-4, 4px);
+  --slideout-space-sm: var(--bh-space-sm-6, 6px);
+  --slideout-space-md: var(--bh-space-md-8, 8px);
+  --slideout-space-lg: var(--bh-space-lg-10, 10px);
+  --slideout-space-xl: var(--bh-space-xl-12, 12px);
+  --slideout-space-3xl: var(--bh-space-3xl-16, 16px);
+  --slideout-space-4xl: var(--bh-space-4xl-20, 20px);
+  --slideout-space-5xl: var(--bh-space-5xl-24, 24px);
   --slideout-panel-width: 340px;
   --slideout-outer-width: 356px;
   --slideout-height: 900px;
@@ -41,7 +41,7 @@
   overflow: hidden;
   color: var(--slideout-content-default);
   background: transparent;
-  font-family: var(--font-family, "Inter"), Arial, sans-serif;
+  font-family: var(--bh-font-family, "Inter"), Arial, sans-serif;
   font-size: 15px;
   line-height: 24px;
   letter-spacing: 0;
@@ -71,7 +71,7 @@
 }
 
 .ds-slideout--rtl {
-  font-family: var(--font-family-arabic, "Noto Sans Arabic"), var(--font-family, "Inter"), Arial, sans-serif;
+  font-family: var(--bh-font-family-arabic, "Noto Sans Arabic"), var(--bh-font-family, "Inter"), Arial, sans-serif;
 }
 
 .ds-slideout__panel {

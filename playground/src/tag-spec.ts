@@ -1,5 +1,5 @@
 export type TagType = "simple" | "dot" | "flag" | "avatar" | "icon"
-export type TagState = "default" | "hover" | "active" | "focused" | "disabled"
+export type TagState = "default" | "active" | "disabled"
 export type TagSize = "xs" | "md" | "lg"
 
 export const tagTypes: {
@@ -18,9 +18,7 @@ export const tagStates: {
   label: string
 }[] = [
   { id: "default", label: "Default" },
-  { id: "hover", label: "Hover" },
   { id: "active", label: "Active" },
-  { id: "focused", label: "Focused" },
   { id: "disabled", label: "Disabled" },
 ]
 

@@ -6,10 +6,10 @@ Design-system components use semantic props and tokens. Appearance presets may c
 
 - [Activity Feed](./activity-feed.md): vertical activity timeline with avatars, status dots, captions or slot content, actions, and RTL support.
 - [Banner](./banner.md): announcement and notice strip with slim, action, inline-action, input, color, size, content, and RTL variants.
-- [Button Group](./button-group.md): connected action groups with text and icon-only modes, md/sm/xs sizes, RTL widths, dividers, and default, hover, pressed, active, focused, and disabled states.
+- [Button Group](./button-group.md): connected action groups with text and icon-only modes, md/sm/xs sizes, RTL widths, dividers, native interaction styling, and active/disabled states.
 - [Breadcrumbs](./breadcrumbs.md): hierarchical page navigation with slash or chevron separators, raised or inline styles, and RTL support.
 - [Command Bar](./command-bar.md): keyboard-friendly command palette with search, recent items, results, empty states, and RTL support.
-- [Divider](./divider.md): horizontal separator with solid or dotted rules and optional text or action content.
+- [Divider](./divider.md): horizontal and vertical separator with solid or dotted rules.
 - [File Upload](./file-upload.md): drag-and-drop upload target with queued file rows, status feedback, and LTR/RTL size variants.
 - [Onboarding Step List Item](./onboarding-step-list-item.md): vertical progress-list row with finished, active, and inactive states plus RTL support.
 - [Page Header](./page-header.md): page hierarchy, title metadata, actions, description, and local tabs.

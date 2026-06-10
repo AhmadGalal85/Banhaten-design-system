@@ -12,7 +12,7 @@ type RadioCardType =
   | "icon-radio-left"
   | "radio-label"
 
-type RadioCardState = "default" | "hover" | "active" | "disabled"
+type RadioCardState = "default" | "active" | "disabled"
 type RadioCardDirection = "ltr" | "rtl"
 
 const radioCardVariants = cva(
@@ -35,8 +35,7 @@ const radioCardVariants = cva(
     variants: {
       state: {
         default:
-          "hover:[--bh-radio-card-bg:var(--bh-bg-raised-hover)] data-[state=hover]:[--bh-radio-card-bg:var(--bh-bg-raised-hover)]",
-        hover: "[--bh-radio-card-bg:var(--bh-bg-raised-hover)]",
+          "hover:[--bh-radio-card-bg:var(--bh-bg-raised-hover)]",
         active:
           "[--bh-radio-card-border:var(--bh-border-brand-strong)] [--bh-radio-card-border-width:2px]",
         disabled:
@@ -79,8 +78,8 @@ function RadioCard({
   disabled,
   label,
   description,
-  supportLabel = "Support",
-  supportDescription = "Support Description",
+  supportLabel,
+  supportDescription,
   showDescription = true,
   showSupportItems = true,
   showSupportDescription = true,
@@ -98,13 +97,8 @@ function RadioCard({
       ? "active"
       : state ?? "default"
   const isRtl = direction === "rtl"
-  const textLabel =
-    label ?? (isRtl ? "\u0627\u0644\u062a\u0633\u0645\u064a\u0629" : "Label")
-  const textDescription =
-    description ??
-    (isRtl
-      ? " \u0648\u0635\u0641 \u0628\u0637\u0627\u0642\u0629 \u0645\u0631\u0628\u0639 \u0627\u0644\u0627\u062e\u062a\u064a\u0627\u0631"
-      : "checkbox card description")
+  const textLabel = label
+  const textDescription = description
 
   return (
     <label
@@ -168,10 +162,10 @@ function renderRadioCardContent({
   type: RadioCardType
   direction: RadioCardDirection
   state: RadioCardState
-  label: React.ReactNode
-  description: React.ReactNode
-  supportLabel: React.ReactNode
-  supportDescription: React.ReactNode
+  label?: React.ReactNode
+  description?: React.ReactNode
+  supportLabel?: React.ReactNode
+  supportDescription?: React.ReactNode
   showDescription: boolean
   showSupportItems: boolean
   showSupportDescription: boolean
@@ -247,7 +241,9 @@ function renderRadioCardContent({
       <>
         {radio}
         {text}
-        {showSupportItems ? (
+        {showSupportItems &&
+        (hasRenderableContent(supportLabel) ||
+          hasRenderableContent(supportDescription)) ? (
           <RadioCardSupportText
             disabled={disabled}
             label={supportLabel}
@@ -300,8 +296,8 @@ function RadioCardMediaContent({
   state: RadioCardState
   icon?: React.ReactNode
   media?: React.ReactNode
-  label: React.ReactNode
-  description: React.ReactNode
+  label?: React.ReactNode
+  description?: React.ReactNode
   showDescription: boolean
 }) {
   const isRtl = direction === "rtl"
@@ -327,7 +323,7 @@ function RadioCardMediaContent({
         "flex min-w-0 flex-1 items-start gap-[var(--bh-space-lg-10)]",
         isRtl && "justify-end",
         (type === "with-avatar" || type === "company-icon") &&
-          "group-hover/radio-card:items-center data-[state=hover]:items-center",
+          "group-hover/radio-card:items-center",
         (type === "with-avatar" || type === "company-icon") &&
           state !== "default" &&
           "items-center",
@@ -360,13 +356,15 @@ function RadioCardText({
   disabled,
   gap,
 }: {
-  label: React.ReactNode
-  description: React.ReactNode
+  label?: React.ReactNode
+  description?: React.ReactNode
   showDescription: boolean
   rtl: boolean
   disabled: boolean
   gap: "xxs" | "xs"
 }) {
+  if (!hasRenderableContent(label)) return null
+
   return (
     <span
       data-slot="radio-card-text"
@@ -378,14 +376,16 @@ function RadioCardText({
         rtl ? "items-end text-right" : "items-start text-left"
       )}
     >
-      <span
-        data-slot="radio-card-label"
-        dir={rtl ? "rtl" : "auto"}
-        className={cn(radioCardLabelClass, disabled && radioCardDisabledClass)}
-      >
-        {label}
-      </span>
-      {showDescription ? (
+      {hasRenderableContent(label) ? (
+        <span
+          data-slot="radio-card-label"
+          dir={rtl ? "rtl" : "auto"}
+          className={cn(radioCardLabelClass, disabled && radioCardDisabledClass)}
+        >
+          {label}
+        </span>
+      ) : null}
+      {showDescription && hasRenderableContent(description) ? (
         <span
           data-slot="radio-card-description"
           dir={rtl ? "rtl" : "auto"}
@@ -401,14 +401,23 @@ function RadioCardText({
   )
 }
 
+function hasRenderableContent(content: React.ReactNode) {
+  return (
+    content !== undefined &&
+    content !== null &&
+    content !== false &&
+    content !== ""
+  )
+}
+
 function RadioCardSupportText({
   label,
   description,
   showDescription,
   disabled,
 }: {
-  label: React.ReactNode
-  description: React.ReactNode
+  label?: React.ReactNode
+  description?: React.ReactNode
   showDescription: boolean
   disabled: boolean
 }) {
@@ -417,13 +426,15 @@ function RadioCardSupportText({
       data-slot="radio-card-support"
       className="flex shrink-0 flex-col items-end gap-[var(--bh-space-xxs-2)] whitespace-nowrap text-right"
     >
-      <span
-        data-slot="radio-card-support-label"
-        className={cn(radioCardLabelClass, disabled && radioCardDisabledClass)}
-      >
-        {label}
-      </span>
-      {showDescription ? (
+      {hasRenderableContent(label) ? (
+        <span
+          data-slot="radio-card-support-label"
+          className={cn(radioCardLabelClass, disabled && radioCardDisabledClass)}
+        >
+          {label}
+        </span>
+      ) : null}
+      {showDescription && hasRenderableContent(description) ? (
         <span
           data-slot="radio-card-support-description"
           className={cn(
@@ -443,7 +454,7 @@ function RadioCardLabelText({
   rtl,
   disabled,
 }: {
-  label: React.ReactNode
+  label?: React.ReactNode
   rtl: boolean
   disabled: boolean
 }) {

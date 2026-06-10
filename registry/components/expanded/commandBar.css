@@ -1,30 +1,30 @@
 .ds-command-bar {
-  --command-bg-raised: var(--bg-raised, #ffffff);
-  --command-bg-neutral-soft: var(--bg-neutral-soft, rgba(88, 123, 140, 0.13));
-  --command-bg-neutral-subtle: var(--bg-neutral-subtle, rgba(88, 123, 140, 0.1));
-  --command-border-default: var(--border-default, rgba(22, 64, 112, 0.15));
-  --command-border-input: var(--border-input, rgba(22, 64, 112, 0.15));
-  --command-border-subtle: var(--border-subtle, rgba(55, 83, 122, 0.13));
-  --command-content-default: var(--content-default, #101b2e);
-  --command-content-muted: var(--content-muted, #7f8c9e);
-  --command-content-subtle: var(--content-subtle, #4e596e);
-  --command-control-default: var(--control-default, 8px);
-  --command-input-default: var(--interactive-input-default, #ffffff);
-  --command-interactive-hover: var(--interactive-ghost-hover, rgba(88, 123, 140, 0.07));
-  --command-interactive-secondary: var(--interactive-secondary-default, #f9fbfc);
-  --command-interactive-soft: var(--interactive-soft-default, rgba(88, 123, 140, 0.1));
-  --command-radius-3xl: var(--radius-3xl-16, 16px);
-  --command-radius-full: var(--radius-full, 9999px);
-  --command-radius-lg: var(--radius-lg-8, 8px);
-  --command-radius-md: var(--radius-md-6, 6px);
-  --command-space-xs: var(--space-xs-4, 4px);
-  --command-space-sm: var(--space-sm-6, 6px);
-  --command-space-md: var(--space-md-8, 8px);
-  --command-space-xl: var(--space-xl-12, 12px);
-  --command-space-3xl: var(--space-3xl-16, 16px);
-  --command-space-4xl: var(--space-4xl-20, 20px);
-  --command-space-5xl: var(--space-5xl-24, 24px);
-  --command-space-10xl: var(--space-10xl-80, 80px);
+  --command-bg-raised: var(--bh-bg-raised, #ffffff);
+  --command-bg-neutral-soft: var(--bh-bg-neutral-soft, rgba(88, 123, 140, 0.13));
+  --command-bg-neutral-subtle: var(--bh-bg-neutral-subtle, rgba(88, 123, 140, 0.1));
+  --command-border-default: var(--bh-border-default, rgba(22, 64, 112, 0.15));
+  --command-border-input: var(--bh-border-input, rgba(22, 64, 112, 0.15));
+  --command-border-subtle: var(--bh-border-subtle, rgba(55, 83, 122, 0.13));
+  --command-content-default: var(--bh-content-default, #101b2e);
+  --command-content-muted: var(--bh-content-muted, #7f8c9e);
+  --command-content-subtle: var(--bh-content-subtle, #4e596e);
+  --command-control-default: var(--bh-control-default, 8px);
+  --command-input-default: var(--bh-interactive-input-default, #ffffff);
+  --command-interactive-hover: var(--bh-interactive-ghost-hover, rgba(88, 123, 140, 0.07));
+  --command-interactive-secondary: var(--bh-interactive-secondary-default, #f9fbfc);
+  --command-interactive-soft: var(--bh-interactive-soft-default, rgba(88, 123, 140, 0.1));
+  --command-radius-3xl: var(--bh-radius-3xl-16, 16px);
+  --command-radius-full: var(--bh-radius-full, 9999px);
+  --command-radius-lg: var(--bh-radius-lg-8, 8px);
+  --command-radius-md: var(--bh-radius-md-6, 6px);
+  --command-space-xs: var(--bh-space-xs-4, 4px);
+  --command-space-sm: var(--bh-space-sm-6, 6px);
+  --command-space-md: var(--bh-space-md-8, 8px);
+  --command-space-xl: var(--bh-space-xl-12, 12px);
+  --command-space-3xl: var(--bh-space-3xl-16, 16px);
+  --command-space-4xl: var(--bh-space-4xl-20, 20px);
+  --command-space-5xl: var(--bh-space-5xl-24, 24px);
+  --command-space-10xl: var(--bh-space-10xl-80, 80px);
 
   box-sizing: border-box;
   display: flex;
@@ -36,7 +36,7 @@
   border: 1px solid var(--command-border-subtle);
   background: var(--command-bg-raised);
   color: var(--command-content-default);
-  font-family: var(--font-family, "Inter"), Arial, sans-serif;
+  font-family: var(--bh-font-family, "Inter"), Arial, sans-serif;
   font-size: 15px;
   font-style: normal;
   font-weight: 400;
@@ -89,7 +89,7 @@
 }
 
 .ds-command-bar--rtl {
-  font-family: var(--font-family-arabic, "Noto Sans Arabic"), var(--font-family, "Inter"), Arial, sans-serif;
+  font-family: var(--bh-font-family-arabic, "Noto Sans Arabic"), var(--bh-font-family, "Inter"), Arial, sans-serif;
 }
 
 .ds-command-bar__input-wrap {

@@ -9,10 +9,11 @@ export type SlideoutProps = {
   breakpoint?: SlideoutBreakpoint;
   children?: ReactNode;
   className?: string;
+  closeLabel?: string;
+  dir?: "ltr" | "rtl";
   footer?: boolean;
   headerAction?: boolean;
   primaryActionLabel?: string;
-  rtl?: boolean;
   secondaryAction?: boolean;
   secondaryActionLabel?: string;
   size?: SlideoutSize;
@@ -20,7 +21,7 @@ export type SlideoutProps = {
 };
 
 type SlideoutSlotExampleProps = {
-  rtl?: boolean;
+  dir?: "ltr" | "rtl";
 };
 
 function cx(...classes: Array<string | false | null | undefined>) {
@@ -32,19 +33,18 @@ export function Slideout({
   breakpoint = "desktop",
   children,
   className = "",
+  closeLabel,
+  dir = "ltr",
   footer = true,
   headerAction = true,
   primaryActionLabel,
-  rtl = false,
   secondaryAction = true,
   secondaryActionLabel,
   size = "small",
-  title = "Heading",
+  title,
 }: SlideoutProps) {
-  const resolvedActionLabel = actionLabel ?? (rtl ? "إجراء" : "Action");
-  const resolvedPrimaryLabel = primaryActionLabel ?? (rtl ? "تطبيق" : "Apply");
-  const resolvedSecondaryLabel = secondaryActionLabel ?? (rtl ? "إلغاء" : "Cancel");
-  const closeLabel = rtl ? "إغلاق" : "Close";
+  const rtl = dir === "rtl";
+  const hasFooterActions = Boolean(primaryActionLabel || (secondaryAction && secondaryActionLabel));
 
   return (
     <aside
@@ -56,33 +56,35 @@ export function Slideout({
         className,
       )}
       data-node-id="256:19065"
-      dir={rtl ? "rtl" : "ltr"}
+      dir={dir}
     >
       <section aria-label={title} className="ds-slideout__panel" role="dialog">
         <header className="ds-slideout__header">
           <div className="ds-slideout__heading-wrap">
             <h2 className="ds-slideout__title">{title}</h2>
-            {headerAction && (
+            {headerAction && actionLabel && (
               <button className="ds-slideout__text-button" type="button">
-                {resolvedActionLabel}
+                {actionLabel}
               </button>
             )}
           </div>
-          <button aria-label={closeLabel} className="ds-slideout__close" type="button">
-            <CloseIcon />
-          </button>
-        </header>
-        <div className="ds-slideout__body">
-          {children ?? <SlideoutFiltersExample rtl={rtl} />}
-        </div>
-        {footer && (
-          <footer className="ds-slideout__footer">
-            <button className="ds-slideout__button ds-slideout__button--primary" type="button">
-              {resolvedPrimaryLabel}
+          {closeLabel && (
+            <button aria-label={closeLabel} className="ds-slideout__close" type="button">
+              <CloseIcon />
             </button>
-            {secondaryAction && (
+          )}
+        </header>
+        <div className="ds-slideout__body">{children}</div>
+        {footer && hasFooterActions && (
+          <footer className="ds-slideout__footer">
+            {primaryActionLabel && (
+              <button className="ds-slideout__button ds-slideout__button--primary" type="button">
+                {primaryActionLabel}
+              </button>
+            )}
+            {secondaryAction && secondaryActionLabel && (
               <button className="ds-slideout__button ds-slideout__button--secondary" type="button">
-                {resolvedSecondaryLabel}
+                {secondaryActionLabel}
               </button>
             )}
           </footer>
@@ -92,7 +94,8 @@ export function Slideout({
   );
 }
 
-export function SlideoutFiltersExample({ rtl = false }: SlideoutSlotExampleProps) {
+export function SlideoutFiltersExample({ dir = "ltr" }: SlideoutSlotExampleProps) {
+  const rtl = dir === "rtl";
   const text = rtl
     ? {
         assigned: "مخصصة لـ",
@@ -141,7 +144,8 @@ export function SlideoutFiltersExample({ rtl = false }: SlideoutSlotExampleProps
   );
 }
 
-export function SlideoutUserProfileExample({ rtl = false }: SlideoutSlotExampleProps) {
+export function SlideoutUserProfileExample({ dir = "ltr" }: SlideoutSlotExampleProps) {
+  const rtl = dir === "rtl";
   const text = rtl
     ? {
         badgeTabs: ["عنصر القائمة", "عنصر القائمة", "عنصر القائمة", "عنصر القائمة"],
@@ -196,7 +200,8 @@ export function SlideoutUserProfileExample({ rtl = false }: SlideoutSlotExampleP
   );
 }
 
-export function SlideoutPaymentDetailExample({ rtl = false }: SlideoutSlotExampleProps) {
+export function SlideoutPaymentDetailExample({ dir = "ltr" }: SlideoutSlotExampleProps) {
+  const rtl = dir === "rtl";
   const text = rtl
     ? {
         amount: "9,453,50 دولار",
@@ -269,7 +274,8 @@ export function SlideoutPaymentDetailExample({ rtl = false }: SlideoutSlotExampl
   );
 }
 
-export function SlideoutPaymentFormExample({ rtl = false }: SlideoutSlotExampleProps) {
+export function SlideoutPaymentFormExample({ dir = "ltr" }: SlideoutSlotExampleProps) {
+  const rtl = dir === "rtl";
   const text = rtl
     ? {
         amount: "8,425.32 دولار",

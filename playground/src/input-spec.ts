@@ -1,6 +1,6 @@
 export type InputSize = "lg" | "md"
 export type InputVariant = "default" | "soft"
-export type InputState = "default" | "focused" | "filled" | "error" | "disabled"
+export type InputState = "default" | "filled" | "error" | "disabled"
 export type InputKind =
   | "default"
   | "shortcut"
@@ -39,7 +39,6 @@ export const inputStates: {
   label: string
 }[] = [
   { id: "default", label: "Default" },
-  { id: "focused", label: "Focus" },
   { id: "filled", label: "Filled" },
   { id: "error", label: "Error" },
   { id: "disabled", label: "Disabled" },

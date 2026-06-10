@@ -10,14 +10,13 @@ type CheckboxCheckedState = NonNullable<
   React.ComponentProps<typeof CheckboxPrimitive.Root>["checked"]
 >
 type CheckboxCardControlPosition = "start" | "end"
-type CheckboxCardVisualState = "default" | "hover" | "selected" | "disabled"
 
 const checkboxVariants = cva(
   "peer group/checkbox relative size-[var(--bh-checkbox-root-size)] shrink-0 rounded-[var(--bh-checkbox-control-radius)] outline-none transition-[box-shadow] focus-visible:[&>[data-slot=checkbox-control]]:shadow-[var(--shadow-checkbox-focus)] disabled:pointer-events-none data-[disabled]:pointer-events-none data-[state=checked]:hover:[&>[data-slot=checkbox-control]]:bg-[var(--bh-interactive-checkbox-hover)] data-[state=indeterminate]:hover:[&>[data-slot=checkbox-control]]:bg-[var(--bh-interactive-checkbox-hover)]"
 )
 
 const checkboxCardVariants = cva(
-  "group/checkbox-card relative flex w-[var(--bh-checkbox-card-width)] max-w-full overflow-hidden rounded-[var(--bh-checkbox-card-radius)] bg-[var(--bh-bg-raised)] p-[var(--bh-checkbox-card-padding)] text-start shadow-[var(--shadow-checkbox-card)] outline-none transition-[background-color,box-shadow] [--bh-checkbox-card-border:var(--bh-border-subtle)] [--bh-checkbox-card-border-width:1px] [--shadow-checkbox-card:inset_0px_0px_0px_var(--bh-checkbox-card-border-width,1px)_var(--bh-checkbox-card-border,var(--bh-border-subtle)),var(--shadow-component-default)] hover:bg-[var(--bh-bg-raised-hover)] focus-visible:shadow-[var(--shadow-checkbox-card-focus)] data-[state=hover]:bg-[var(--bh-bg-raised-hover)] data-[checked=true]:bg-[var(--bh-bg-raised)] data-[checked=true]:[--bh-checkbox-card-border:var(--bh-border-brand-strong)] data-[checked=true]:[--bh-checkbox-card-border-width:2px] disabled:pointer-events-none disabled:bg-[var(--bh-bg-disabled)] disabled:shadow-[inset_0px_0px_0px_1px_var(--bh-border-disabled)] data-[disabled=true]:pointer-events-none data-[disabled=true]:bg-[var(--bh-bg-disabled)] data-[disabled=true]:shadow-[inset_0px_0px_0px_1px_var(--bh-border-disabled)]",
+  "group/checkbox-card relative flex w-[var(--bh-checkbox-card-width)] max-w-full overflow-hidden rounded-[var(--bh-checkbox-card-radius)] bg-[var(--bh-bg-raised)] p-[var(--bh-checkbox-card-padding)] text-start shadow-[var(--shadow-checkbox-card)] outline-none transition-[background-color,box-shadow] [--bh-checkbox-card-border:var(--bh-border-subtle)] [--bh-checkbox-card-border-width:1px] [--shadow-checkbox-card:inset_0px_0px_0px_var(--bh-checkbox-card-border-width,1px)_var(--bh-checkbox-card-border,var(--bh-border-subtle)),var(--shadow-component-default)] hover:bg-[var(--bh-bg-raised-hover)] focus-visible:shadow-[var(--shadow-checkbox-card-focus)] data-[checked=true]:bg-[var(--bh-bg-raised)] data-[checked=true]:[--bh-checkbox-card-border:var(--bh-border-brand-strong)] data-[checked=true]:[--bh-checkbox-card-border-width:2px] disabled:pointer-events-none disabled:bg-[var(--bh-bg-disabled)] disabled:shadow-[inset_0px_0px_0px_1px_var(--bh-border-disabled)] data-[disabled=true]:pointer-events-none data-[disabled=true]:bg-[var(--bh-bg-disabled)] data-[disabled=true]:shadow-[inset_0px_0px_0px_1px_var(--bh-border-disabled)]",
   {
     variants: {
       controlPosition: {
@@ -39,10 +38,14 @@ const checkboxCardVariants = cva(
 type CheckboxProps = React.ComponentProps<typeof CheckboxPrimitive.Root> &
   VariantProps<typeof checkboxVariants>
 
-function Checkbox({ className, ...props }: CheckboxProps) {
+const Checkbox = React.forwardRef<
+  React.ElementRef<typeof CheckboxPrimitive.Root>,
+  CheckboxProps
+>(function Checkbox({ className, ...props }, ref) {
   return (
     <CheckboxPrimitive.Root
       data-slot="checkbox"
+      ref={ref}
       className={cn(checkboxVariants({ className }))}
       {...props}
     >
@@ -60,7 +63,7 @@ function Checkbox({ className, ...props }: CheckboxProps) {
       </CheckboxPrimitive.Indicator>
     </CheckboxPrimitive.Root>
   )
-}
+})
 
 type CheckboxCardProps = Omit<React.ComponentProps<"button">, "children"> &
   VariantProps<typeof checkboxCardVariants> & {
@@ -71,10 +74,9 @@ type CheckboxCardProps = Omit<React.ComponentProps<"button">, "children"> &
     label: React.ReactNode
     media?: React.ReactNode
     onCheckedChange?: (checked: boolean) => void
-    visualState?: CheckboxCardVisualState
   }
 
-function CheckboxCard({
+const CheckboxCard = React.forwardRef<HTMLButtonElement, CheckboxCardProps>(function CheckboxCard({
   className,
   checked,
   controlPosition = "end",
@@ -86,16 +88,15 @@ function CheckboxCard({
   onCheckedChange,
   onClick,
   type = "button",
-  visualState,
   ...props
-}: CheckboxCardProps) {
+}, ref) {
   const [uncontrolledChecked, setUncontrolledChecked] =
     React.useState(defaultChecked)
   const checkedState = checked ?? uncontrolledChecked
   const isControlled = checked !== undefined
   const isChecked = checkedState === true || checkedState === "indeterminate"
-  const isDisabled = disabled || visualState === "disabled"
-  const state = visualState ?? (isChecked ? "selected" : "default")
+  const isDisabled = disabled
+  const state = isChecked ? "selected" : "default"
   const density = description || media ? "default" : "compact"
   const control = (
     <CheckboxCardIndicator checked={isChecked} disabled={isDisabled} />
@@ -121,6 +122,7 @@ function CheckboxCard({
         onCheckedChange?.(nextChecked)
       }}
       role="checkbox"
+      ref={ref}
       type={type}
       className={cn(
         checkboxCardVariants({ controlPosition, density }),
@@ -141,7 +143,7 @@ function CheckboxCard({
       )}
     </button>
   )
-}
+})
 
 function CheckboxCardContent({
   description,
@@ -237,7 +239,6 @@ export { Checkbox, CheckboxCard, checkboxCardVariants, checkboxVariants }
 export type {
   CheckboxCardControlPosition,
   CheckboxCardProps,
-  CheckboxCardVisualState,
   CheckboxCheckedState,
   CheckboxProps,
 }

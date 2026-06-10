@@ -11,7 +11,14 @@ import {
 export function SelectDemo() {
   return (
     <div className="grid gap-8">
-      <Select state="focused" value="Username">
+      <Select
+        helperText="This is a hint text"
+        label="Label"
+        open
+        placeholder="Select User"
+        state="filled"
+        value="Username"
+      >
         <SelectMenuItem itemType="default" label="Text option" addonText="Meta" />
         <SelectMenuItem itemType="avatar" label="User" addonText="Active" />
         <SelectMenuItem itemType="flag" label="Egypt" addonText="+20" />

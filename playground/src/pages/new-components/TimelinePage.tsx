@@ -53,11 +53,14 @@ function TimelineInspector() {
   const steps = React.useMemo(
     () =>
       Array.from({ length: orientation === "vertical" ? 5 : 4 }, (_, index) => ({
+        caption: rtl ? "\u062a\u0633\u0645\u064a\u0629" : "Caption",
+        date: "Mar 15. 2050",
         id: `timeline-inspector-${index}`,
+        label: rtl ? "\u0645\u0644\u0635\u0642" : "Label",
         state: index === 1 ? state : "finished" as TimelineItemState,
         showTopDate: orientation === "horizontal",
       })),
-    [orientation, state]
+    [orientation, rtl, state]
   )
 
   return (
@@ -156,8 +159,9 @@ function TimelineInspector() {
       >
         <div className={orientation === "horizontal" ? "w-[720px]" : "w-[420px]"}>
           <Timeline
+            ariaLabel="Timeline"
+            dir={rtl ? "rtl" : "ltr"}
             orientation={orientation}
-            rtl={rtl}
             steps={steps}
             variant={variant}
           />

@@ -3,11 +3,16 @@ import "./tag.css";
 
 export type TagType = "simple" | "dot" | "flag" | "avatar" | "icon";
 export type TagSize = "xs" | "md" | "lg";
-export type TagState = "default" | "hover" | "active" | "focused" | "disabled";
+export type TagState = "default" | "active" | "disabled";
 
-export type TagProps = {
+export type CatalogTagType = TagType;
+export type CatalogTagSize = TagSize;
+export type CatalogTagState = TagState;
+
+export type CatalogTagProps = {
   avatar?: ReactNode;
   children?: ReactNode;
+  closeLabel?: string;
   dir?: "ltr" | "rtl" | "auto";
   disabled?: boolean;
   flag?: ReactNode;
@@ -23,9 +28,10 @@ function cx(...classes: Array<string | false | undefined>) {
   return classes.filter(Boolean).join(" ");
 }
 
-export function Tag({
+export function CatalogTag({
   avatar,
-  children = "Label",
+  children,
+  closeLabel,
   dir = "ltr",
   disabled = false,
   flag,
@@ -35,7 +41,7 @@ export function Tag({
   size = "md",
   state = "default",
   type = "simple",
-}: TagProps) {
+}: CatalogTagProps) {
   const isDisabled = disabled || state === "disabled";
   const hasLeadingSlot = type !== "simple";
 
@@ -55,13 +61,13 @@ export function Tag({
         <span aria-hidden="true" className="ds-tag__leading">
           {type === "dot" && <span className="ds-tag__dot" />}
           {type === "flag" && (flag ?? <span className="ds-tag__flag" />)}
-          {type === "avatar" && (avatar ?? <span className="ds-tag__avatar">A</span>)}
+          {type === "avatar" && avatar}
           {type === "icon" && (icon ?? <PlusIcon />)}
         </span>
       )}
       <span className="ds-tag__label">{children}</span>
       {showCloseButton && (
-        <button aria-label="Remove tag" className="ds-tag__close" disabled={isDisabled} onClick={onClose} type="button">
+        <button aria-label={closeLabel} className="ds-tag__close" disabled={isDisabled} onClick={onClose} type="button">
           <CloseIcon />
         </button>
       )}

@@ -7,14 +7,14 @@ The implementation follows the Figma component at `Design system 3.0 Copy / Comm
 ## API
 
 ```tsx
-<CommandBar type="results" breakpoint="desktop" rtl={false} />
+<CommandBar type="results" breakpoint="desktop" dir="ltr" />
 ```
 
 | Prop | Values | Default |
 | --- | --- | --- |
 | `type` | `default`, `recent`, `results`, `no-result` | `default` |
 | `breakpoint` | `desktop`, `mobile` | `desktop` |
-| `rtl` | `boolean` | `false` |
+| `dir` | `ltr`, `rtl` | `ltr` |
 
 ## Token Contract
 

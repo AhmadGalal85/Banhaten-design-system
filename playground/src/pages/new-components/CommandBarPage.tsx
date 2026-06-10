@@ -54,7 +54,7 @@ export function CommandBarPage() {
               <div className="overflow-auto rounded-md bg-background p-4">
                 <CommandBar
                   breakpoint={state.breakpoint}
-                  rtl={state.rtl}
+                  dir={state.rtl ? "rtl" : "ltr"}
                   type={state.type}
                 />
               </div>
@@ -155,7 +155,7 @@ function CommandBarInspector() {
         direction={rtl ? "rtl" : "ltr"}
       >
         <div className={breakpoint === "mobile" ? "w-[360px]" : "w-[620px]"}>
-          <CommandBar breakpoint={breakpoint} rtl={rtl} type={type} />
+          <CommandBar breakpoint={breakpoint} dir={rtl ? "rtl" : "ltr"} type={type} />
         </div>
       </ZoomStage>
     </ComponentInspector>

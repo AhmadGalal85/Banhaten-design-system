@@ -2,7 +2,7 @@
 
 Tags identify compact metadata, filters, or removable selections.
 
-The implementation follows the Figma component at `Design system 3.0 Copy / Tag` (`188:64712`). It supports every variant in the matrix: `simple`, `dot`, `flag`, `avatar`, and `icon`; `default`, `hover`, `active`, `focused`, and `disabled` states; `xs`, `md`, and `lg` sizes; optional close button; LTR and RTL.
+The implementation follows the Figma component at `Design system 3.0 Copy / Tag` (`188:64712`). It supports every variant in the matrix: `simple`, `dot`, `flag`, `avatar`, and `icon`; `default`, `active`, and `disabled` states with native hover and focus-visible styling; `xs`, `md`, and `lg` sizes; optional close button; LTR and RTL.
 
 ## API
 
@@ -22,7 +22,7 @@ The implementation follows the Figma component at `Design system 3.0 Copy / Tag`
 | --- | --- | --- |
 | `type` | `simple`, `dot`, `flag`, `avatar`, `icon` | `simple` |
 | `size` | `xs`, `md`, `lg` | `md` |
-| `state` | `default`, `hover`, `active`, `focused`, `disabled` | `default` |
+| `state` | `default`, `active`, `disabled` | `default` |
 | `showCloseButton` | `boolean` | `false` |
 | `disabled` | `boolean` | `false` |
 | `dir` | `ltr`, `rtl`, `auto` | `auto` |

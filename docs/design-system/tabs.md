@@ -11,7 +11,7 @@ The implementation follows the Figma component at `Design system 3.0 Copy / Tabs
   variant="underline"
   size="md"
   fullWidth={false}
-  rtl={false}
+  dir="ltr"
   items={["Tab item", "Tab item", "Tab item", "Tab item", "Tab item"]}
 />
 ```
@@ -21,7 +21,7 @@ The implementation follows the Figma component at `Design system 3.0 Copy / Tabs
 | `variant` | `underline`, `segment`, `rounded` | `underline` |
 | `size` | `md`, `sm`, `xs` | `md` |
 | `fullWidth` | `boolean` | `false` |
-| `rtl` | `boolean` | `false` |
+| `dir` | `ltr`, `rtl` | `ltr` |
 | `items` | `string[]` | five `Tab item` labels |
 | `activeIndex` | `number` | uncontrolled |
 | `defaultActiveIndex` | `number` | `0` |

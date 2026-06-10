@@ -3,9 +3,9 @@ import { OnboardingStepListItem } from "@/components/ui/expanded/OnboardingStepL
 export function OnboardingStepDemo() {
   return (
     <div className="flex gap-2">
-      <OnboardingStepListItem state="finished" />
-      <OnboardingStepListItem state="active" />
-      <OnboardingStepListItem state="inactive" />
+      <OnboardingStepListItem label="Finished" state="finished" />
+      <OnboardingStepListItem label="Active" state="active" />
+      <OnboardingStepListItem label="Inactive" state="inactive" />
     </div>
   )
 }

@@ -399,10 +399,10 @@ function MenuPreview({
           {...auditProps}
           disabled={isDisabled}
           kind={getMenuComponentKind(kind)}
-          state={state}
         >
           {kind === "progress" ? (
             <MenuProgress
+              indicator="40%"
               label={direction === "rtl" ? "\u0639\u0646\u0648\u0627\u0646" : "Label"}
               optional={
                 direction === "rtl"
@@ -432,7 +432,7 @@ function MenuPreview({
                 <MenuItemAction>{action}</MenuItemAction>
               ) : (
                 <>
-                  <MenuItemSwitch active={state === "hover"} />
+                  <MenuItemSwitch active={false} />
                   <MenuItemBadge>Badge</MenuItemBadge>
                   <MenuItemMeta>
                     {direction === "rtl"

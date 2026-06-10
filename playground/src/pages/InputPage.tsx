@@ -27,6 +27,60 @@ import {
   type InputVariant,
 } from "./shared/specs"
 
+const inputDemoTags = [
+  { label: "Label" },
+  { label: "Label" },
+  { label: "Label" },
+]
+const inputDemoRtlTags = [
+  { label: "\u0645\u0644\u0635\u0642" },
+  { label: "\u0645\u0644\u0635\u0642" },
+  { label: "\u0645\u0644\u0635\u0642" },
+]
+
+function getInputDemoProps(
+  direction: InputDirection,
+  kind: InputKind
+): React.ComponentProps<typeof Input> {
+  const isTagKind = kind === "tags" || kind === "inline-tags"
+
+  return {
+    buttonLabel: "Button",
+    errorMessage:
+      direction === "rtl" ? "\u0631\u0633\u0627\u0644\u0629 \u062e\u0637\u0623" : "Error message",
+    inlineLeadingAddon: "https://",
+    inlineTrailingAddon: ".com",
+    label: direction === "rtl" ? "\u0645\u0644\u0635\u0642" : "Label",
+    leadingAddon: "https://",
+    message:
+      direction === "rtl"
+        ? "\u0647\u0630\u0627 \u0646\u0635 \u062a\u0644\u0645\u064a\u062d."
+        : "This is a hint text",
+    optionalText: direction === "rtl" ? "(\u062e\u064a\u0627\u0631\u064a)" : "(Optional)",
+    placeholder:
+      direction === "rtl"
+        ? isTagKind
+          ? "\u0623\u0636\u0641 \u0648\u0633\u0645"
+          : "\u0627\u0644\u0646\u0635"
+        : isTagKind
+          ? "Add tag"
+          : "Placeholder",
+    quantityLabel: "Quantity",
+    tags: isTagKind
+      ? direction === "rtl"
+        ? inputDemoRtlTags
+        : inputDemoTags
+      : undefined,
+    trailingAddon: ".com",
+    valueText:
+      kind === "quantity" || kind === "quantity-2"
+        ? "1"
+        : direction === "rtl"
+          ? "\u0646\u0635 \u0647\u0646\u0627"
+          : "Text here",
+  }
+}
+
 export function InputPage({
   direction,
   tokens,
@@ -75,6 +129,7 @@ export function InputPage({
                     <div className="grid gap-4 sm:grid-cols-2">
                       {inputStates.map((state) => (
                         <Input
+                          {...getInputDemoProps("ltr", "default")}
                           key={`${variant.id}-${size.id}-${state.id}`}
                           size={size.id}
                           state={state.id}
@@ -270,9 +325,9 @@ function InputZoomInspector({
         baseHeight={baseHeight + 36}
       >
         <Input
+          {...getInputDemoProps(previewDirection, kind)}
           dir={previewDirection}
           kind={kind}
-          rtl={previewDirection === "rtl"}
           size={size}
           state={previewState}
           variant={variant}
@@ -301,9 +356,9 @@ function InputMatrixCard({ direction }: { direction: InputDirection }) {
               {kind.label}
             </p>
             <Input
+              {...getInputDemoProps(direction, kind.id)}
               dir={direction}
               kind={kind.id}
-              rtl={direction === "rtl"}
               state={getInputPreviewState(kind.id, "default")}
             />
           </div>

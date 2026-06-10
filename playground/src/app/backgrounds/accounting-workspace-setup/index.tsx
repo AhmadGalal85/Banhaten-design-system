@@ -258,8 +258,7 @@ function AccountingWorkspaceSetupScene({
                 label={copy.addressLabel}
                 readOnly
                 rows={3}
-                rtl={isRtl}
-                rtlLabel={copy.addressLabel}
+                dir={direction}
                 state="filled"
                 value={copy.addressValue}
               />
@@ -344,8 +343,7 @@ function AccountingTextField({
       isRequired={required}
       label={label}
       readOnly
-      rtl={rtl}
-      rtlLabel={label}
+      dir={rtl ? "rtl" : "ltr"}
       state="filled"
       trailingIcon={icon}
       value={value}
@@ -368,9 +366,7 @@ function AccountingSelectField({
       hasTrailingIcon={false}
       isRequired={required}
       label={label}
-      rtl={rtl}
-      rtlLabel={label}
-      rtlValue={value}
+      dir={rtl ? "rtl" : "ltr"}
       state="filled"
       value={value}
     />

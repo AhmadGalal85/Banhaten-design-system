@@ -9,28 +9,27 @@ export type TabsProps = {
   ariaLabel?: string;
   className?: string;
   defaultActiveIndex?: number;
+  dir?: "ltr" | "rtl";
   fullWidth?: boolean;
   items?: string[];
   onActiveIndexChange?: (index: number) => void;
-  rtl?: boolean;
   size?: TabsSize;
   variant?: TabsVariant;
 };
 
-const defaultItems = ["Tab item", "Tab item", "Tab item", "Tab item", "Tab item"];
-
 export function Tabs({
   activeIndex,
-  ariaLabel = "Tabs",
+  ariaLabel,
   className = "",
   defaultActiveIndex = 0,
+  dir = "ltr",
   fullWidth = false,
-  items = defaultItems,
+  items = [],
   onActiveIndexChange,
-  rtl = false,
   size = "md",
   variant = "underline",
 }: TabsProps) {
+  const rtl = dir === "rtl";
   const generatedId = useId();
   const [uncontrolledActiveIndex, setUncontrolledActiveIndex] = useState(defaultActiveIndex);
   const selectedIndex = activeIndex ?? uncontrolledActiveIndex;
@@ -56,7 +55,7 @@ export function Tabs({
       ]
         .filter(Boolean)
         .join(" ")}
-      dir={rtl ? "rtl" : "ltr"}
+      dir={dir}
       role="tablist"
     >
       {items.map((item, index) => {

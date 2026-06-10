@@ -36,7 +36,7 @@ export function MenuDemo() {
       </Menu>
 
       <Menu aria-label="Rich menu" width="default">
-        <MenuItem state="hover">
+        <MenuItem>
           <MenuItemIcon>
             <PlusIcon />
           </MenuItemIcon>
@@ -81,11 +81,11 @@ export function MenuDemo() {
         </MenuItem>
 
         <MenuItem kind="progress">
-          <MenuProgress />
+          <MenuProgress indicator="40%" label="Label" optional="(Optional)" />
         </MenuItem>
         <MenuSeparator />
         <MenuItem kind="button">Button</MenuItem>
-        <MenuLabel />
+        <MenuLabel caption="Caption" label="Label" />
         <MenuCaption>Lorem ipsum dolor sit amet</MenuCaption>
       </Menu>
 

@@ -47,7 +47,7 @@ export function SelectPage({
     <section id="select" className="pb-8">
       <ComponentPageHeader
         title="Select"
-        description="Focused inspection page for Figma nodes 473:77743 and 188:19634: select trigger styles, lg/md sizes, focused/error/filled/disabled states, menu surface, check and checkbox selection, item media types, and RTL layout."
+        description="Focused inspection page for Figma nodes 473:77743 and 188:19634: select trigger styles, lg/md sizes, error/filled/disabled states, menu surface, check and checkbox selection, item media types, and RTL layout."
       />
 
       <SelectZoomInspector direction={direction} tokens={tokens} />
@@ -134,7 +134,7 @@ export function SelectPage({
                           label={getSelectItemLabel(itemType.id, itemDirection)}
                           selected={index === 3}
                           selectionType={selectionType.id}
-                          state={index === 1 ? "hover" : index === 6 ? "disabled" : "default"}
+                          disabled={index === 6}
                         />
                       ))}
                     </SelectMenu>
@@ -170,7 +170,7 @@ function SelectZoomInspector({
 }) {
   const [size, setSize] = React.useState<SelectSize>("lg")
   const [variant, setVariant] = React.useState<SelectVariant>("default")
-  const [state, setState] = React.useState<SelectState>("focused")
+  const [state, setState] = React.useState<SelectState>("filled")
   const [previewDirection, setPreviewDirection] =
     React.useState<SelectDirection>(direction)
   const [itemType, setItemType] = React.useState<SelectItemType>("avatar")
@@ -180,6 +180,7 @@ function SelectZoomInspector({
   const [zoom, setZoom] = React.useState(1.5)
   const sizeSpec = selectSizes.find((item) => item.id === size) || selectSizes[0]
   const shadowToken = getSelectShadowToken(state, variant)
+  const previewMenuOpen = state !== "disabled"
 
   React.useEffect(() => {
     setPreviewDirection(direction)
@@ -359,12 +360,13 @@ function SelectZoomInspector({
         zoom={zoom}
         direction={previewDirection}
         baseWidth={420}
-        baseHeight={state === "focused" ? 410 : 140}
+        baseHeight={previewMenuOpen ? 410 : 140}
       >
         <SelectPreview
           direction={previewDirection}
           itemState={itemState}
           itemType={itemType}
+          openMenu={previewMenuOpen}
           selectionType={selectionType}
           size={size}
           state={state}
@@ -379,6 +381,7 @@ function SelectPreview({
   direction,
   itemState = "default",
   itemType,
+  openMenu = false,
   selectionType,
   size,
   state,
@@ -387,29 +390,30 @@ function SelectPreview({
   direction: SelectDirection
   itemState?: SelectItemState
   itemType: SelectItemType
+  openMenu?: boolean
   selectionType: SelectSelectionType
   size: SelectSize
   state: SelectState
   variant: SelectVariant
 }) {
   const directionConfig = getSelectDirectionConfig(direction)
-  const isFilled = state === "filled" || state === "focused"
+  const isFilled = state === "filled"
 
   return (
     <Select
       data-variant={variant}
       dir={direction}
-      errorMessage="Error message"
-      helperText="This is a hint text"
+      errorMessage={
+        direction === "rtl" ? "\u0631\u0633\u0627\u0644\u0629 \u062e\u0637\u0623" : "Error message"
+      }
+      helperText={
+        direction === "rtl"
+          ? "\u0647\u0630\u0647 \u0646\u0635 \u062a\u0644\u0645\u064a\u062d."
+          : "This is a hint text"
+      }
       label={direction === "rtl" ? "\u0645\u0644\u0635\u0642" : "Label"}
-      open={state === "focused"}
+      open={openMenu}
       placeholder={directionConfig.placeholder}
-      rtl={direction === "rtl"}
-      rtlErrorMessage="\u0631\u0633\u0627\u0644\u0629 \u062e\u0637\u0623"
-      rtlHelperText="\u0647\u0630\u0647 \u0646\u0635 \u062a\u0644\u0645\u064a\u062d."
-      rtlLabel="\u0645\u0644\u0635\u0642"
-      rtlPlaceholder={directionConfig.placeholder}
-      rtlValue={directionConfig.value}
       size={size}
       state={state}
       triggerProps={{
@@ -427,7 +431,7 @@ function SelectPreview({
           label={getSelectItemLabel(index === 0 ? itemType : type.id, directionConfig)}
           selected={index === 3}
           selectionType={selectionType}
-          state={index === 0 ? itemState : "default"}
+          disabled={index === 0 && itemState === "disabled"}
         />
       ))}
     </Select>
@@ -526,7 +530,6 @@ function getSelectItemLabel(
 
 function getSelectShadowToken(state: SelectState, variant: SelectVariant) {
   if (state === "disabled" || variant === "soft") return "none"
-  if (state === "focused") return "--shadow-select-focus-ring"
 
   return "--shadow-select-trigger"
 }

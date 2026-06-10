@@ -113,6 +113,7 @@ export function InspectorSelect({
   label,
   value,
   options,
+  controlSize = "lg",
   open,
   onChange,
   onOpenChange,
@@ -120,6 +121,7 @@ export function InspectorSelect({
   label: string
   value: string
   options: { value: string; label: string }[]
+  controlSize?: "md" | "lg"
   open: boolean
   onChange: (value: string) => void
   onOpenChange: (open: boolean) => void
@@ -136,9 +138,9 @@ export function InspectorSelect({
       label={label}
       onTriggerClick={() => onOpenChange(!open)}
       open={open}
-      size="lg"
-      state={open ? "focused" : "filled"}
-      triggerClassName="min-h-12"
+      size={controlSize}
+      state="filled"
+      triggerClassName={controlSize === "lg" ? "min-h-12" : undefined}
       value={selectedOption?.label || value}
     >
       {options.map((option) => (

@@ -23,6 +23,50 @@ import {
   type TextareaState,
 } from "./shared/specs"
 
+const textareaDemoTags = [{ label: "Label", removeLabel: "Remove tag" }]
+const textareaDemoRtlTags = [
+  {
+    label: "\u0645\u0644\u0635\u0642",
+    removeLabel: "\u0625\u0632\u0627\u0644\u0629 \u0648\u0633\u0645",
+  },
+]
+
+function getTextareaDemoProps(
+  direction: TextareaDirection,
+  mode: TextareaMode
+): React.ComponentProps<typeof Textarea> {
+  const isTags = mode === "tags"
+
+  return {
+    bodyText:
+      direction === "rtl"
+        ? "\u062a\u0648\u0641\u0631 \u0628\u0646\u064a\u062a\u0646\u0627 \u0627\u0644\u062a\u062d\u062a\u064a\u0629 \u0627\u0644\u0645\u062a\u0642\u062f\u0645\u0629 \u0644\u0644\u0625\u0633\u062a\u062f\u0644\u0627\u0644 \u0623\u0648\u0642\u0627\u062a \u0627\u0633\u062a\u062c\u0627\u0628\u0629 \u0642\u0635\u064a\u0631\u0629 \u0644\u0644\u063a\u0627\u064a\u0629."
+        : "Our advanced inference infrastructure provides extremely short response.",
+    errorMessage:
+      direction === "rtl" ? "\u0631\u0633\u0627\u0644\u0629 \u062e\u0637\u0623" : "Error message",
+    label: direction === "rtl" ? "\u0645\u0644\u0635\u0642" : "Label",
+    message:
+      direction === "rtl"
+        ? "\u0647\u0630\u0647 \u0646\u0635 \u062a\u0644\u0645\u064a\u062d."
+        : "This is a hint text",
+    optionalText: direction === "rtl" ? "(\u062e\u064a\u0627\u0631\u064a)" : "(Optional)",
+    placeholder:
+      direction === "rtl"
+        ? isTags
+          ? "\u0625\u0636\u0627\u0641\u0629 \u0627\u0644\u0639\u0644\u0627\u0645\u0627\u062a"
+          : "\u0627\u0643\u062a\u0628 \u0627\u0644\u0646\u0635 \u0647\u0646\u0627"
+        : isTags
+          ? "Add tags"
+          : "Type text here",
+    tagInputText: direction === "rtl" ? "\u0628\u0631\u0627\u0646\u062f\u0648..." : "Brando...",
+    tags: isTags
+      ? direction === "rtl"
+        ? textareaDemoRtlTags
+        : textareaDemoTags
+      : undefined,
+  }
+}
+
 export function TextareaPage({
   direction,
   tokens,
@@ -34,7 +78,7 @@ export function TextareaPage({
     <section id="textarea" className="pb-8">
       <ComponentPageHeader
         title="Textarea"
-        description="Focused inspection page for Figma node 204:38558: default and tags modes, label and helper text, placeholder, filled, focused, disabled, error, and RTL states."
+        description="Focused inspection page for Figma node 204:38558: default and tags modes, label and helper text, placeholder, filled, disabled, error, and RTL states."
       />
 
       <TextareaZoomInspector direction={direction} tokens={tokens} />
@@ -81,8 +125,7 @@ function TextareaZoomInspector({
   const [hasError, setHasError] = React.useState(false)
   const [zoom, setZoom] = React.useState(1.75)
   const effectiveError = hasError && supportsTextareaError(state)
-  const shadowToken =
-    state === "focused" || state === "disabled" ? "none" : "--shadow-textarea"
+  const shadowToken = state === "disabled" ? "none" : "--shadow-textarea"
 
   React.useEffect(() => {
     setPreviewDirection(direction)
@@ -219,8 +262,9 @@ function TextareaZoomInspector({
         baseHeight={230}
       >
         <Textarea
+          {...getTextareaDemoProps(previewDirection, mode)}
+          dir={previewDirection}
           hasError={effectiveError}
-          rtl={previewDirection === "rtl"}
           state={state}
           type={mode}
         />
@@ -242,7 +286,7 @@ function TextareaMatrixCard({
             {direction === "rtl" ? "RTL" : "LTR"}
           </h3>
           <p className="text-xs text-muted-foreground">
-            8 base states and 4 error states
+            Placeholder, filled, disabled, and supported error rows
           </p>
         </div>
       </div>
@@ -317,8 +361,9 @@ function TextareaMatrixPreview({
       </div>
       <div className="min-w-0 overflow-x-auto rounded-md bg-background p-3">
         <Textarea
+          {...getTextareaDemoProps(direction, mode)}
+          dir={direction}
           hasError={hasError}
-          rtl={direction === "rtl"}
           state={state}
           type={mode}
         />

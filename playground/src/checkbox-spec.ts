@@ -1,12 +1,11 @@
 export type CheckboxCardState = {
-  id: "default" | "hover" | "selected" | "disabled"
+  id: "default" | "selected" | "disabled"
   label: string
   checked: boolean
 }
 
 export const checkboxCardStates: CheckboxCardState[] = [
   { id: "default", label: "Default", checked: false },
-  { id: "hover", label: "Hover", checked: false },
   { id: "selected", label: "Selected", checked: true },
   { id: "disabled", label: "Disabled", checked: false },
 ]

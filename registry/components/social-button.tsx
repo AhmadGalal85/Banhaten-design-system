@@ -103,7 +103,7 @@ const socialPlatformConfig: Record<SocialPlatform, SocialPlatformConfig> = {
 }
 
 const socialButtonVariants = cva(
-  "group/social-button relative inline-flex items-center justify-center whitespace-nowrap rounded-[var(--bh-social-button-radius)] bg-[var(--bh-social-button-bg)] text-[var(--bh-social-button-fg)] shadow-[var(--shadow-social-button)] outline-none transition-[background-color,box-shadow,color] [--bh-social-button-current-border:var(--bh-social-button-border)] [--shadow-social-button:inset_0px_0px_0px_1px_var(--bh-social-button-current-border,var(--bh-social-button-border,transparent)),var(--shadow-component-default)] hover:bg-[var(--bh-social-button-bg-hover)] focus-visible:[--bh-social-button-current-border:var(--bh-social-button-focus-border)] focus-visible:shadow-[var(--shadow-social-button-focus)] data-[state=hover]:bg-[var(--bh-social-button-bg-hover)] data-[state=focused]:[--bh-social-button-current-border:var(--bh-social-button-focus-border)] data-[state=focused]:shadow-[var(--shadow-social-button-focus)] disabled:pointer-events-none disabled:opacity-50 data-[state=disabled]:pointer-events-none data-[state=disabled]:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+  "group/social-button relative inline-flex items-center justify-center whitespace-nowrap rounded-[var(--bh-social-button-radius)] bg-[var(--bh-social-button-bg)] text-[var(--bh-social-button-fg)] shadow-[var(--shadow-social-button)] outline-none transition-[background-color,box-shadow,color] [--bh-social-button-current-border:var(--bh-social-button-border)] [--shadow-social-button:inset_0px_0px_0px_1px_var(--bh-social-button-current-border,var(--bh-social-button-border,transparent)),var(--shadow-component-default)] rtl:[--bh-social-button-width:var(--bh-social-button-width-rtl)] hover:bg-[var(--bh-social-button-bg-hover)] focus-visible:[--bh-social-button-current-border:var(--bh-social-button-focus-border)] focus-visible:shadow-[var(--shadow-social-button-focus)] disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
   {
     variants: {
       variant: {
@@ -131,7 +131,7 @@ type SocialButtonProps = Omit<React.ComponentProps<"button">, "children"> &
     label?: string
   }
 
-function SocialButton({
+const SocialButton = React.forwardRef<HTMLButtonElement, SocialButtonProps>(function SocialButton({
   className,
   platform,
   variant = "solid",
@@ -139,16 +139,17 @@ function SocialButton({
   label,
   asChild = false,
   children,
+  dir,
   style,
   type,
   "aria-label": ariaLabel,
   ...props
-}: SocialButtonProps) {
+}, ref) {
   const config = socialPlatformConfig[platform]
   const selectedVariant = variant || "solid"
   const selectedSize = size || "default"
   const isIcon = selectedSize === "icon"
-  const defaultLabel = getDefaultLabel(config)
+  const defaultLabel = getDefaultLabel(config, dir)
   const visibleLabel = label || (isSimpleLabel(children) ? children : defaultLabel)
   const accessibleLabel =
     typeof visibleLabel === "string" || typeof visibleLabel === "number"
@@ -182,6 +183,8 @@ function SocialButton({
       data-size={selectedSize}
       data-slot="social-button"
       data-variant={selectedVariant}
+      dir={dir}
+      ref={ref}
       className={cn(
         socialButtonVariants({
           variant: selectedVariant,
@@ -196,7 +199,7 @@ function SocialButton({
       {slottedChildren}
     </Comp>
   )
-}
+})
 
 function isSimpleLabel(
   value: React.ReactNode
@@ -204,12 +207,11 @@ function isSimpleLabel(
   return typeof value === "string" || typeof value === "number"
 }
 
-function getDefaultLabel(config: SocialPlatformConfig) {
-  if (typeof document !== "undefined") {
-    return document.documentElement.dir === "rtl" ? config.labelAr : config.label
-  }
-
-  return config.label
+function getDefaultLabel(
+  config: SocialPlatformConfig,
+  dir: React.HTMLAttributes<HTMLElement>["dir"]
+) {
+  return dir === "rtl" ? config.labelAr : config.label
 }
 
 function getSocialButtonVars(
@@ -218,10 +220,6 @@ function getSocialButtonVars(
   isIcon: boolean
 ) {
   const isSolid = variant === "solid"
-  const direction =
-    typeof document !== "undefined" && document.documentElement.dir === "rtl"
-      ? "rtl"
-      : "ltr"
   const border = isSolid
     ? isIcon
       ? config.solidIconBorder || config.solidBorder
@@ -243,7 +241,10 @@ function getSocialButtonVars(
     "--bh-social-button-icon": isSolid ? config.solidIcon : config.outlineIcon,
     "--bh-social-button-width": isIcon
       ? "var(--bh-social-button-height)"
-      : `${config.width[direction]}px`,
+      : `${config.width.ltr}px`,
+    "--bh-social-button-width-rtl": isIcon
+      ? "var(--bh-social-button-height)"
+      : `${config.width.rtl}px`,
   } as React.CSSProperties
 }
 

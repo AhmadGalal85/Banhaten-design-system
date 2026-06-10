@@ -1,14 +1,14 @@
 .ds-onboarding-step {
-  --onboarding-step-bg-raised: var(--bg-raised, #ffffff);
-  --onboarding-step-border-brand-strong: var(--border-brand-strong, #245ded);
-  --onboarding-step-border-default: var(--border-default, rgba(22, 64, 112, 0.15));
-  --onboarding-step-content-brand: var(--content-brand-default, #245ded);
-  --onboarding-step-content-default: var(--content-default, #101b2e);
-  --onboarding-step-content-subtle: var(--content-subtle, #4e596e);
-  --onboarding-step-content-success: var(--content-success-default, #039536);
-  --onboarding-step-radius: var(--control-default, var(--radius-lg-8, 8px));
-  --onboarding-step-space-lg: var(--space-lg-10, 10px);
-  --onboarding-step-space-xl: var(--space-xl-12, 12px);
+  --onboarding-step-bg-raised: var(--bh-bg-raised, #ffffff);
+  --onboarding-step-border-brand-strong: var(--bh-border-brand-strong, #245ded);
+  --onboarding-step-border-default: var(--bh-border-default, rgba(22, 64, 112, 0.15));
+  --onboarding-step-content-brand: var(--bh-content-brand-default, #245ded);
+  --onboarding-step-content-default: var(--bh-content-default, #101b2e);
+  --onboarding-step-content-subtle: var(--bh-content-subtle, #4e596e);
+  --onboarding-step-content-success: var(--bh-content-success-default, #039536);
+  --onboarding-step-radius: var(--bh-control-default, var(--bh-radius-lg-8, 8px));
+  --onboarding-step-space-lg: var(--bh-space-lg-10, 10px);
+  --onboarding-step-space-xl: var(--bh-space-xl-12, 12px);
 
   box-sizing: border-box;
   position: relative;
@@ -22,7 +22,7 @@
   border-radius: var(--onboarding-step-radius);
   color: var(--onboarding-step-content-default);
   background: transparent;
-  font-family: var(--font-family, "Inter"), Arial, sans-serif;
+  font-family: var(--bh-font-family, "Inter"), Arial, sans-serif;
   font-size: 15px;
   font-style: normal;
   font-weight: 500;
@@ -50,7 +50,7 @@
 }
 
 .ds-onboarding-step--rtl {
-  font-family: var(--font-family-arabic, var(--font-family, "Inter")), Arial, sans-serif;
+  font-family: var(--bh-font-family-arabic, var(--bh-font-family, "Inter")), Arial, sans-serif;
 }
 
 .ds-onboarding-step__line-wrap {

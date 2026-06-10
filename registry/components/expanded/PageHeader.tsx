@@ -24,6 +24,7 @@ export type PageHeaderTabs = Pick<
 
 export type PageHeaderProps = {
   actions?: PageHeaderAction[] | false;
+  breadcrumbLabel?: string;
   breadcrumbs?: PageHeaderBreadcrumb[] | false;
   className?: string;
   description?: string;
@@ -33,20 +34,6 @@ export type PageHeaderProps = {
   tabs?: PageHeaderTabs | false;
   title?: string;
 };
-
-const defaultBreadcrumbs: PageHeaderBreadcrumb[] = [
-  { label: "Home" },
-  { label: "Home" },
-  { label: "Home" },
-  { label: "Home" },
-];
-
-const defaultActions: PageHeaderAction[] = [
-  { label: "Button" },
-  { label: "Button" },
-  { label: "Button" },
-  { label: "Button" },
-];
 
 function classes(...names: Array<string | false | undefined>) {
   return names.filter(Boolean).join(" ");
@@ -66,9 +53,9 @@ function HomeIcon() {
   );
 }
 
-function Breadcrumbs({ items }: { items: PageHeaderBreadcrumb[] }) {
+function Breadcrumbs({ items, label }: { items: PageHeaderBreadcrumb[]; label?: string }) {
   return (
-    <nav aria-label="Breadcrumb" className="ds-page-header__breadcrumbs" data-node-id="1134:39921">
+    <nav aria-label={label} className="ds-page-header__breadcrumbs" data-node-id="1134:39921">
       <ol>
         {items.map((item, index) => {
           const isLast = index === items.length - 1;
@@ -128,15 +115,16 @@ function Action({ action }: { action: PageHeaderAction }) {
 }
 
 export function PageHeader({
-  actions = defaultActions,
-  breadcrumbs = defaultBreadcrumbs,
+  actions = [],
+  breadcrumbLabel,
+  breadcrumbs = [],
   className,
-  description = "Section description",
+  description,
   dir = "ltr",
   icon,
-  metaInfo = "Meta info",
+  metaInfo,
   tabs = {},
-  title = "Section Tile",
+  title,
 }: PageHeaderProps) {
   const breadcrumbItems = breadcrumbs === false ? [] : breadcrumbs;
   const actionItems = actions === false ? [] : actions;
@@ -144,7 +132,7 @@ export function PageHeader({
 
   return (
     <header className={classes("ds-page-header", className)} data-node-id="1154:2816" dir={dir}>
-      {breadcrumbItems.length > 0 && <Breadcrumbs items={breadcrumbItems} />}
+      {breadcrumbItems.length > 0 && <Breadcrumbs items={breadcrumbItems} label={breadcrumbLabel} />}
 
       <div className="ds-page-header__section" data-node-id="1134:40171">
         <div className="ds-page-header__topline" data-node-id="1134:40048">
@@ -152,7 +140,7 @@ export function PageHeader({
             <div className="ds-page-header__heading-row" data-node-id="1136:40843">
               <div className="ds-page-header__heading-main" data-node-id="1157:13000">
                 {showIcon && <span className="ds-page-header__icon">{icon ?? <HomeIcon />}</span>}
-                <h1 data-node-id="1134:39780">{title}</h1>
+                {title && <h1 data-node-id="1134:39780">{title}</h1>}
               </div>
               {metaInfo && (
                 <span className="ds-page-header__meta" data-node-id="1134:40045">
@@ -178,7 +166,7 @@ export function PageHeader({
 
         {tabs !== false && (
           <Tabs
-            ariaLabel={tabs.ariaLabel ?? "Page sections"}
+            ariaLabel={tabs.ariaLabel}
             className="ds-page-header__tabs"
             fullWidth
             items={tabs.items}
@@ -187,7 +175,7 @@ export function PageHeader({
             onActiveIndexChange={tabs.onActiveIndexChange}
             size="md"
             variant="underline"
-            rtl={dir === "rtl"}
+            dir={dir}
           />
         )}
       </div>

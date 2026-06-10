@@ -3,20 +3,24 @@
 Banhaten design system is an Arabic and English-first React design system. It installs source components into a project, shadcn-style:
 
 ```bash
-npx banhaten init
-npx banhaten add button
-npx banhaten add button-group
-npx banhaten add menu
-npx banhaten add checkbox
-npx banhaten add radio-card
-npx banhaten add divider
-npx banhaten add pagination
-npx banhaten add social-button
-npx banhaten add textarea
-npx banhaten add select
-npx banhaten add accordion
-npx banhaten add badge
-npx banhaten add tag
+npx banhaten-design-system init
+npx banhaten-design-system add button
+npx banhaten-design-system add button-group
+npx banhaten-design-system add menu
+npx banhaten-design-system add checkbox
+npx banhaten-design-system add radio-card
+npx banhaten-design-system add divider
+npx banhaten-design-system add pagination
+npx banhaten-design-system add social-button
+npx banhaten-design-system add input
+npx banhaten-design-system add slider
+npx banhaten-design-system add progress-slider
+npx banhaten-design-system add textarea
+npx banhaten-design-system add select
+npx banhaten-design-system add accordion
+npx banhaten-design-system add avatar
+npx banhaten-design-system add badge
+npx banhaten-design-system add tag
 ```
 
 The current scaffold includes:
@@ -24,20 +28,21 @@ The current scaffold includes:
 - A publishable `banhaten` CLI.
 - Design-token CSS with light, dark, LTR, and RTL foundations.
 - A complete Figma-matched `button` registry item using React, Radix Slot, CVA variants, reusable shadow tokens, icon placement attributes, and RTL directional-icon flipping.
-- A Figma-matched `button-group` registry item with connected md/sm/xs rows, default and icon-only modes, dividers, reusable group shadow, RTL widths, and default, hover, pressed, active, focus, and disabled states.
-- A Figma-matched `menu` registry item with the raised menu surface, default, multiline, call-to-action, progress, button, label, caption, and divider item compositions, plus badges, switches, avatars, actions, meta text, and RTL-safe slots.
+- A Figma-matched `button-group` registry item with connected md/sm/xs rows, default and icon-only modes, dividers, reusable group shadow, RTL widths, native hover/focus/pressed styling, and active/disabled states.
+- A Radix DropdownMenu-backed, Figma-matched `menu` registry item with the raised menu surface, default, multiline, call-to-action, progress, button, label, caption, and divider item compositions, plus badges, switches, avatars, actions, meta text, and RTL-safe slots.
 - A Figma-matched `checkbox` registry item with Radix checkbox behavior, a 20px root, 16px visual control, selected and disabled states, checkbox cards, component shadow, and RTL layout.
-- A Figma-matched `radio-card` registry item with icon, payment, avatar, company, support-label, and label-only layouts across LTR/RTL and default, hover, active, and disabled states.
+- A Figma-matched `radio-card` registry item with icon, payment, avatar, company, support-label, and label-only layouts across LTR/RTL with native hover styling plus active and disabled states.
 - A Figma-matched `divider` registry item with horizontal and vertical directions, solid and dotted types, 1px stroke, 2px dash rhythm, and Color mode divider tokens.
 - A Figma-matched `pagination` registry item with numeric, simple, and summary layouts, soft and ghost styles, exact 32px controls, captions, and RTL labels.
-- A Figma-matched `social-button` registry item for Apple, Facebook, Google, LinkedIn, Twitter (new), and WhatsApp sign-in buttons with solid, outlined, icon-only, focused, and RTL states.
+- A Figma-matched `social-button` registry item for Apple, Facebook, Google, LinkedIn, Twitter (new), and WhatsApp sign-in buttons with solid, outlined, icon-only, native focus-visible, and RTL states.
 - An `avatar` registry item with image, fallback, badge, group, group count, size scale, and RTL-safe overlap.
 - An `accordion` registry item with Radix disclosure behavior, variants, sizes, animation, and RTL-safe text alignment.
 - A Figma-matched `badge` registry item with light, outline, and solid styles, semantic accent colors, dot, flag, icon, numeric, and RTL-safe composition.
-- A Figma-matched `tag` registry item with simple, dot, flag, avatar, and icon types, default/hover/active/focused/disabled states, xs/md/lg sizes, optional close button, and RTL-safe composition.
-- A Figma-matched `textarea` registry item with label, helper text, error, default and tags modes, placeholder, filled, focused, disabled, and RTL states.
-- A Figma-matched `select` registry item with default and soft triggers, focused/error/filled/disabled states, menu surface, checkbox and check selection, and item media for text, users, flags, companies, payment methods, and status dots.
-- Token CSS generated only from the zipped token exports in `tokens`: color modes, theme palettes, number scale, and radius modes.
+- A Figma-matched `tag` registry item with simple, dot, flag, avatar, and icon types, default/active/disabled states, native hover/focus-visible styling, xs/md/lg sizes, optional close button, and RTL-safe composition.
+- A Figma-matched `textarea` registry item with label, helper text, error, default and tags modes, placeholder, filled, disabled, and RTL states.
+- A Radix Select-backed, Figma-matched `select` registry item with default and soft triggers, error/filled/disabled states, menu surface, checkbox and check selection, and item media for text, users, flags, companies, payment methods, and status dots.
+- A Radix-based `progress-slider` registry item with semantic tones, ticks, focus treatment, and RTL-aware keyboard behavior.
+- Token CSS generated from the local token exports in `tokens`, with the Banhaten alias layer kept in the same generated stylesheet.
 - Inter as the single font family, loaded through `@fontsource/inter` weights 400, 500, 600, and 700.
 - Figma-sourced typography tokens for all 43 local text styles across Display, Heading, and Body.
 
@@ -70,21 +75,126 @@ npm run playground:dev
 In a published package:
 
 ```bash
-npx banhaten init
-npx banhaten add button
-npx banhaten add button-group
-npx banhaten add menu
-npx banhaten add checkbox
-npx banhaten add radio-card
-npx banhaten add divider
-npx banhaten add pagination
-npx banhaten add social-button
-npx banhaten add textarea
-npx banhaten add select
-npx banhaten add accordion
-npx banhaten add badge
-npx banhaten add tag
+npx banhaten-design-system init
+npx banhaten-design-system add button
+npx banhaten-design-system add button-group
+npx banhaten-design-system add menu
+npx banhaten-design-system add checkbox
+npx banhaten-design-system add radio-card
+npx banhaten-design-system add divider
+npx banhaten-design-system add pagination
+npx banhaten-design-system add social-button
+npx banhaten-design-system add input
+npx banhaten-design-system add slider
+npx banhaten-design-system add progress-slider
+npx banhaten-design-system add textarea
+npx banhaten-design-system add select
+npx banhaten-design-system add accordion
+npx banhaten-design-system add avatar
+npx banhaten-design-system add badge
+npx banhaten-design-system add tag
 ```
+
+After `init` or `add`, run your package manager install command when the CLI reports new dependencies:
+
+```bash
+npm install
+```
+
+## Getting Started
+
+Use the CLI from the root of a React app:
+
+```bash
+npx banhaten-design-system init
+npx banhaten-design-system add button input select
+npm install
+```
+
+The CLI writes source files into your project, updates `package.json`, injects the Banhaten token block into your configured CSS file, and keeps existing generated files current when the registry version changes.
+
+## Tailwind And Aliases
+
+Banhaten targets Tailwind CSS v4. Your app CSS should include Tailwind, then let `banhaten init` append the Banhaten token block:
+
+```css
+@import "tailwindcss";
+```
+
+If your app does not use the default `@/components`, `@/lib/utils`, or `@/hooks` aliases, create `banhaten.config.json` before running `add`:
+
+```json
+{
+  "tailwind": {
+    "css": "src/app/globals.css"
+  },
+  "aliases": {
+    "ui": "@/components/ui",
+    "utils": "@/lib/utils",
+    "hooks": "@/hooks"
+  }
+}
+```
+
+Your TypeScript and bundler config should resolve `@/*` to your source folder.
+
+## Typography Utilities
+
+The token CSS ships `.bh-text-*` classes for every Banhaten typography token:
+
+```tsx
+<h1 className="bh-text-heading-xl-bold">...</h1>
+<p className="bh-text-body-md-regular">...</p>
+<button className="bh-text-button">...</button>
+```
+
+These classes map directly to the matching font family, font size, weight, letter spacing, and line height CSS variables.
+
+## Theming
+
+Banhaten themes are controlled by attributes on the document element:
+
+```tsx
+<html className="dark" data-theme="brown" data-radius="rounded" dir="rtl" lang="ar">
+```
+
+- Color mode: add or remove the `dark` class.
+- Brand theme: set `data-theme` to `blue`, `gray`, `brown`, or `yellow`.
+- Radius mode: set `data-radius` to `default`, `rounded`, or `sharp`.
+- Direction: set `dir` to `ltr` or `rtl`; components prefer explicit `dir` props for nested direction changes.
+
+## Component API Quick Reference
+
+| Component | Primary props |
+| --- | --- |
+| `Button` | `variant`, `size`, `asChild`, `loading`, `data-icon`, `data-rtl-flip` |
+| `ButtonGroup` | `size`, `mode`, `dir`; `ButtonGroupItem` supports `active`, `disabled`, `aria-label` |
+| `Input` | `kind`, `size`, `variant`, `state`, `dir`, `label`, `message`, `hasHelperText` |
+| `Select` | `size`, `variant`, `state`, `open`, `dir`, `value`, `label`, `SelectMenuItem` |
+| `Menu` | `width`; `MenuItem` supports `kind`, `disabled`, slotted icons, badges, actions, and progress |
+| `Pagination` | `type`, `variant`, `dir`, `page`, `totalPages`, `labels` |
+| `Slider` | `value`, `defaultValue`, `tone`, `size`, `variant`, `orientation`, `showTicks` |
+| `ProgressSlider` | `value`, `defaultValue`, `tone`, `size`, `showTicks`, `ariaValueText` |
+| `Checkbox` | Radix checkbox props, plus `CheckboxCard` for labeled card layouts |
+| `Badge` / `Tag` | `color`, `type`, `size`, `dir`; `Tag` also supports `showCloseButton` |
+
+## Updating Installed Components
+
+Check for local drift without writing files:
+
+```bash
+npx banhaten-design-system diff
+npx banhaten-design-system diff button
+```
+
+Refresh all detected installed components, or target a specific component:
+
+```bash
+npx banhaten-design-system update
+npx banhaten-design-system update button
+```
+
+`diff` is a dry-run update check and reports which files would be written, updated, or kept. `update` shares the same refresh path as `add`, so re-running `add button` still works for one-off updates. Use `--force` when you intentionally want to replace every generated file, including unchanged config files.
 
 ## Component Phases
 
@@ -112,6 +222,7 @@ Current social primitives:
 
 - Menu width: 228px for the raised surface, with 355px default-item, 402px multiline-item, and 240px call-to-action item variants matching the Figma component set.
 - Menu item types: `default`, `multiline`, `action`, `progress`, `button`, plus `MenuLabel`, `MenuCaption`, and `MenuSeparator` for non-interactive rows.
+- Menu behavior: `MenuRoot`, `MenuTrigger`, `MenuContent`, `MenuItem`, `MenuLabel`, and `MenuSeparator` are backed by Radix DropdownMenu primitives for roving focus, Escape, click-outside dismissal, and screen-reader roles.
 - Menu slots: leading and trailing icons, avatar, text, description, meta text, badge, switch, outline action, progress bar, and RTL-flipping directional icons.
 - Menu tokens: all colors, typography, radius, spacing, border, and elevation resolve through the Banhaten CSS variables, including `--shadow-menu`.
 
@@ -151,7 +262,7 @@ Current data-display primitives:
 - Badge icons: set `type="leading-icon"` or `type="trailing-icon"` and add `data-icon="inline-start"` or `data-icon="inline-end"` to icons and spinners.
 - Badge compatibility: the previous `variant` values are still accepted and mapped onto the new Figma axes.
 - Tag types: `simple`, `dot`, `flag`, `avatar`, and `icon`, with optional `showCloseButton`.
-- Tag states: `default`, `hover`, `active`, `focused`, and `disabled`, all resolving through Banhaten color, border, opacity, and focus tokens.
+- Tag states: `default`, `active`, and `disabled`, with native hover and focus-visible styling resolving through Banhaten tokens.
 - Tag sizes: `xs` 24px, `md` 28px, and `lg` 36px using `Body/body-xs`, `Body/body-sm`, and `Body/body-md (base)` medium text styles.
 - Tag RTL: pass `dir="rtl"` or inherit document direction; logical padding mirrors leading media, label, and close-button placement.
 
@@ -161,10 +272,10 @@ Current form primitives:
 - Checkbox Card: 338px Figma width, 16px padding, 16px card gap, 12px content gap, selected 2px brand border, hover raised background, disabled background/border/content tokens, and RTL-safe start/end control placement.
 - Radio Card: 338px Figma width, 16px padding, 10px card gap, 10px radius, 20px radio wrapper, 16px radio control, selected 6px dot, raised/card and control shadows, and design-system color and typography tokens.
 - Textarea modes: `default` and `tags`.
-- Textarea states: `placeholder`, `filled`, `focused`, and `disabled`; `hasError` switches the border and helper text to the danger tokens.
+- Textarea states: `placeholder`, `filled`, and `disabled`; `hasError` switches the border and helper text to the danger tokens.
 - Textarea typography: labels use `Body/body-sm/medium`, body text uses `Body/body-md (base)/regular`, and helper/tag text uses `Body/body-xs`.
 - Textarea dimensions: 320px default width, 80px minimum input surface, 10px surface padding, 8px field gap, and 8px radius from the Figma component set.
-- Textarea RTL: pass `rtl` or inherit `dir="rtl"` so label, helper, and tag-chip ordering mirrors without physical left/right styling.
+- Textarea RTL: pass `dir="rtl"` or inherit document direction so label, helper, and tag-chip ordering mirrors without physical left/right styling.
 
 ## Token Source
 
@@ -176,6 +287,8 @@ The current source of truth is the local token exports:
 - `tokens/Radius.zip`
 
 `registry/styles/globals.css` maps those exports into Banhaten semantic CSS variables, including light/dark color mode, Blue/Gray/Brown/Yellow brand themes, and Default/Rounded/Sharp radius modes.
+
+Run `npm run tokens:build` after updating `tokens/banhaten.tokens.json`; it regenerates the JSON-backed token declarations while preserving local component aliases and utilities. Run `npm run tokens:check` before committing token changes. The check verifies generated CSS drift, token source files, theme/radius selectors, shadcn aliases, generated `--bh-*` variables, and retired typo tokens.
 
 ## Direction
 

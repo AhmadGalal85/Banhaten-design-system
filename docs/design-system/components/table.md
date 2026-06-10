@@ -23,7 +23,7 @@ The table is composed from these parts:
 
 - `Table`: scroll container and semantic table/grid root.
 - `TableHeader`: one header row with sortable header cells.
-- `TableRow`: one data row with `default`, `hover`, `selected`, and `disabled` states.
+- `TableRow`: one data row with `default`, `selected`, and `disabled` states plus native hover styling.
 - `TableCell`: the layout shell for any table item.
 - `TableItem`: the content variant rendered inside a cell.
 
@@ -62,7 +62,7 @@ Cell padding is `8px` on the inline axis. Inline content gap is `6px`; header la
 | State | Treatment |
 | --- | --- |
 | `default` | Default background with a subtle bottom divider. |
-| `hover` | Ghost hover background across the full row. |
+| Native hover | Ghost hover background across the full row. |
 | `selected` | Selected row background and checked selection control. |
 | `disabled` | Disabled content color and no row actions. |
 
@@ -96,7 +96,7 @@ Use semantic names in code even if the Figma variant labels are title-cased.
 ```ts
 type TableDirection = "ltr" | "rtl";
 type TableSize = "sm" | "lg";
-type TableRowState = "default" | "hover" | "selected" | "disabled";
+type TableRowState = "default" | "selected" | "disabled";
 
 type TableColumn<Row> = {
   id: string;

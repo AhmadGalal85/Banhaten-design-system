@@ -32,6 +32,24 @@ const slideoutContentOptions: { id: SlideoutContent; label: string }[] = [
   { id: "payment-form", label: "Payment form" },
 ]
 
+function getSlideoutChromeProps(rtl: boolean) {
+  return rtl
+    ? {
+        actionLabel: "\u0625\u062c\u0631\u0627\u0621",
+        closeLabel: "\u0625\u063a\u0644\u0627\u0642",
+        primaryActionLabel: "\u062a\u0637\u0628\u064a\u0642",
+        secondaryActionLabel: "\u0625\u0644\u063a\u0627\u0621",
+        title: "\u0627\u0644\u0639\u0646\u0648\u0627\u0646",
+      }
+    : {
+        actionLabel: "Action",
+        closeLabel: "Close",
+        primaryActionLabel: "Apply",
+        secondaryActionLabel: "Cancel",
+        title: "Heading",
+      }
+}
+
 export function SlideoutPage() {
   const examples: Array<{
     breakpoint: SlideoutBreakpoint
@@ -53,7 +71,7 @@ export function SlideoutPage() {
       size: "small",
       breakpoint: "desktop",
       rtl: true,
-      children: <SlideoutFiltersExample rtl />,
+      children: <SlideoutFiltersExample dir="rtl" />,
     },
     {
       title: "Desktop profile",
@@ -67,7 +85,7 @@ export function SlideoutPage() {
       size: "large",
       breakpoint: "desktop",
       rtl: true,
-      children: <SlideoutPaymentDetailExample rtl />,
+      children: <SlideoutPaymentDetailExample dir="rtl" />,
     },
     {
       title: "Mobile payment form",
@@ -81,7 +99,7 @@ export function SlideoutPage() {
       size: "medium",
       breakpoint: "mobile",
       rtl: true,
-      children: <SlideoutUserProfileExample rtl />,
+      children: <SlideoutUserProfileExample dir="rtl" />,
     },
   ]
 
@@ -99,9 +117,10 @@ export function SlideoutPage() {
             <DemoCard key={example.title} title={example.title}>
               <div className="max-h-[760px] overflow-auto rounded-md bg-background p-3">
                 <Slideout
+                  {...getSlideoutChromeProps(example.rtl)}
                   breakpoint={example.breakpoint}
+                  dir={example.rtl ? "rtl" : "ltr"}
                   footer={example.footer}
-                  rtl={example.rtl}
                   size={example.size}
                 >
                   {example.children}
@@ -227,9 +246,10 @@ function SlideoutInspector() {
       >
         <div className="max-h-[700px] overflow-hidden">
           <Slideout
+            {...getSlideoutChromeProps(rtl)}
             breakpoint={breakpoint}
+            dir={rtl ? "rtl" : "ltr"}
             footer={footer}
-            rtl={rtl}
             size={size}
           >
             {renderSlideoutContent(content, rtl)}
@@ -241,11 +261,13 @@ function SlideoutInspector() {
 }
 
 function renderSlideoutContent(content: SlideoutContent, rtl: boolean) {
-  if (content === "profile") return <SlideoutUserProfileExample rtl={rtl} />
-  if (content === "payment-detail") return <SlideoutPaymentDetailExample rtl={rtl} />
-  if (content === "payment-form") return <SlideoutPaymentFormExample rtl={rtl} />
+  const dir = rtl ? "rtl" : "ltr"
 
-  return <SlideoutFiltersExample rtl={rtl} />
+  if (content === "profile") return <SlideoutUserProfileExample dir={dir} />
+  if (content === "payment-detail") return <SlideoutPaymentDetailExample dir={dir} />
+  if (content === "payment-form") return <SlideoutPaymentFormExample dir={dir} />
+
+  return <SlideoutFiltersExample dir={dir} />
 }
 
 function getSlideoutContentLabel(content: SlideoutContent) {

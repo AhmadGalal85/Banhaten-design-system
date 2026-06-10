@@ -57,7 +57,6 @@ export const radioCardStates: {
   label: string
 }[] = [
   { id: "default", label: "Default" },
-  { id: "hover", label: "Hover" },
   { id: "active", label: "Active" },
   { id: "disabled", label: "Disabled" },
 ]

@@ -13,6 +13,7 @@ import {
   type Direction,
 } from "./shared/inspector"
 import { Button } from "@/components/ui/button"
+import { CatalogContentDivider } from "@/banban-components/CatalogDivider"
 import { Divider } from "@/components/ui/divider"
 import {
   dividerTokenNames,
@@ -59,6 +60,25 @@ export function DividerPage({ tokens }: { tokens: Record<string, string> }) {
         </div>
       </section>
 
+      <section id="divider-content" className="border-b border-border py-8">
+        <SectionHeader
+          title="Content Dividers"
+          description="Local content-divider compositions for centered text, action buttons, and RTL dotted text."
+        />
+
+        <div className="mt-5 grid gap-4 xl:grid-cols-3">
+          <ContentDividerCard title="Text">
+            <CatalogContentDivider label="Text" />
+          </ContentDividerCard>
+          <ContentDividerCard title="Button">
+            <CatalogContentDivider actionLabel="Button" onAction={() => undefined} />
+          </ContentDividerCard>
+          <ContentDividerCard title="RTL dotted text">
+            <CatalogContentDivider dir="rtl" label="نص" borderStyle="dotted" />
+          </ContentDividerCard>
+        </div>
+      </section>
+
       <section id="divider-tokens" className="pt-8">
         <SectionHeader
           title="Tokens"
@@ -86,6 +106,21 @@ export function DividerPage({ tokens }: { tokens: Record<string, string> }) {
         </div>
       </section>
     </section>
+  )
+}
+
+function ContentDividerCard({
+  children,
+  title,
+}: {
+  children: React.ReactNode
+  title: string
+}) {
+  return (
+    <article className="rounded-md border border-border bg-card p-4">
+      <h3 className="text-sm font-semibold">{title}</h3>
+      <div className="mt-5">{children}</div>
+    </article>
   )
 }
 

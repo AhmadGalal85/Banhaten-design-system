@@ -31,10 +31,7 @@ import {
 
 const buttonGroupStates = [
   { id: "default", label: "Default" },
-  { id: "hover", label: "Hover" },
-  { id: "pressed", label: "Pressed" },
   { id: "active", label: "Active" },
-  { id: "focused", label: "Focused" },
   { id: "disabled", label: "Disabled" },
 ] as const
 
@@ -193,8 +190,7 @@ function ButtonGroupZoomInspector({
     typeof expectedItemWidth === "number"
       ? expectedItemWidth * 7
       : selectedSize.itemWidth * 7
-  const shadowToken =
-    state === "focused" ? "--shadow-button-group-focus" : "--shadow-button-group"
+  const shadowToken = "--shadow-button-group"
 
   React.useEffect(() => {
     setPreviewDirection(direction)
@@ -401,7 +397,6 @@ function ButtonGroupPreview({
   dataAudit?: boolean
 }) {
   const label = getButtonGroupLabel(direction)
-  const forcedState = state === "default" ? undefined : state
   const disabled = state === "disabled"
   const pressed = state === "active"
 
@@ -420,7 +415,6 @@ function ButtonGroupPreview({
           aria-label={mode === "iconOnly" ? `Action ${index + 1}` : undefined}
           aria-pressed={pressed || undefined}
           disabled={disabled}
-          state={forcedState}
         >
           <PlusIcon data-icon="inline-start" />
           {mode === "default" ? label : null}
@@ -491,16 +485,15 @@ function getButtonGroupLabel(direction: ButtonGroupDirection) {
 }
 
 function getButtonGroupStateSummary(state: ButtonGroupState) {
-  if (state === "hover") return "Light ghost fill with subtle content."
-  if (state === "pressed") return "Pressed ghost fill with subtle content."
   if (state === "active") return "Active ghost fill with default content."
-  if (state === "focused") return "Keyboard focus ring around the item."
   if (state === "disabled") return "Transparent fill with disabled content."
   return "Transparent fill with subtle content."
 }
 
 function getButtonGroupStateAttributeLabel(state: ButtonGroupState) {
-  return state === "default" ? "data-state omitted" : `data-state="${state}"`
+  if (state === "active") return `aria-pressed="true"`
+  if (state === "disabled") return "disabled"
+  return "semantic state omitted"
 }
 
 function getButtonGroupItemWidth(

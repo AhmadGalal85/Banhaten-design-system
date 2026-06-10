@@ -10,7 +10,6 @@ export function ButtonGroupDemo() {
           <ButtonGroupItem
             key={index}
             aria-pressed={index === 3 || undefined}
-            state={index === 1 ? "hover" : index === 2 ? "pressed" : undefined}
           >
             <PlusIcon data-icon="inline-start" />
             Button

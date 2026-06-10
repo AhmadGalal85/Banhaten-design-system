@@ -29,9 +29,10 @@ Use `ButtonGroup` as the connected container and `ButtonGroupItem` for each acti
 | --- | --- |
 | `size` | `md`, `sm`, `xs` |
 | `mode` | `default`, `iconOnly` |
-| `ButtonGroupItem.state` | `default`, `hover`, `focused`, `pressed`, `active`, `disabled` |
+| `ButtonGroupItem aria-pressed` | `true`, `false` |
+| `ButtonGroupItem disabled` | `boolean` |
 
-`state` is for controlled previews and test surfaces. Real interaction styling is also applied through CSS pseudo states: `:hover`, `:active`, `:focus-visible`, `:disabled`, and `aria-pressed="true"`.
+Interaction styling is applied through native CSS pseudo states: `:hover`, `:active`, `:focus-visible`, `:disabled`, and `aria-pressed="true"`.
 
 ## States
 

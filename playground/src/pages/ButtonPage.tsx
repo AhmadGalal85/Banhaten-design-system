@@ -281,6 +281,7 @@ function ButtonZoomInspector({
             <div className="mt-5 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
               <InspectorSelect
                 label="Variant"
+                controlSize="md"
                 open={openSelect === "variant"}
                 onOpenChange={(open) => setOpenSelect(open ? "variant" : null)}
                 value={variant}
@@ -292,6 +293,7 @@ function ButtonZoomInspector({
               />
               <InspectorSelect
                 label="State"
+                controlSize="md"
                 open={openSelect === "state"}
                 onOpenChange={(open) => setOpenSelect(open ? "state" : null)}
                 value={state}
@@ -303,6 +305,7 @@ function ButtonZoomInspector({
               />
               <InspectorSelect
                 label="Size"
+                controlSize="md"
                 open={openSelect === "size"}
                 onOpenChange={(open) => setOpenSelect(open ? "size" : null)}
                 value={size}
@@ -316,6 +319,7 @@ function ButtonZoomInspector({
               />
               <InspectorSelect
                 label="Direction"
+                controlSize="md"
                 open={openSelect === "direction"}
                 onOpenChange={(open) => setOpenSelect(open ? "direction" : null)}
                 value={previewDirection}

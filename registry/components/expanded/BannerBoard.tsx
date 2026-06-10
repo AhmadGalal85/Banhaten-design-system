@@ -174,6 +174,22 @@ function parseBannerSpec(spec: BannerSpec): ParsedBannerSpec {
 
 const parsedBannerSpecs = bannerSpecs.map(parseBannerSpec);
 
+function getBannerDemoCopy(dir: BannerDirection) {
+  const rtl = dir === "rtl";
+
+  return {
+    actionLabel: rtl ? "\u062a\u0637\u0628\u064a\u0642" : "Button",
+    closeLabel: rtl ? "\u0625\u063a\u0644\u0627\u0642" : "Dismiss banner",
+    description: rtl
+      ? "\u0627\u0643\u062a\u0634\u0641 \u0622\u062e\u0631 \u0627\u0644\u062a\u062d\u062f\u064a\u062b\u0627\u062a \u0641\u064a \u0625\u0635\u062f\u0627\u0631\u0646\u0627 \u0627\u0644\u062c\u062f\u064a\u062f"
+      : "Discover the Latest Updates in Our New Release",
+    inputAriaLabel: rtl ? "\u062d\u0642\u0644 \u0627\u0644\u0628\u0627\u0646\u0631" : "Banner input",
+    inputPlaceholder: rtl ? "\u0627\u0644\u0646\u0635" : "Placeholder",
+    linkLabel: rtl ? "\u0627\u0644\u0631\u0627\u0628\u0637" : "Link button",
+    title: rtl ? "\u0623\u062e\u0628\u0627\u0631 \u0645\u0647\u0645\u0629!" : "Big news!",
+  };
+}
+
 export function BannerBoard() {
   return (
     <section className="banner-page" aria-label="Design system banner implementation">
@@ -192,6 +208,7 @@ export function BannerBoard() {
             }}
           >
             <Banner
+              {...getBannerDemoCopy(spec.dir)}
               ariaLabel={`${spec.dir.toUpperCase()} ${spec.color} ${spec.type} banner`}
               color={spec.color}
               content={spec.content}

@@ -1,4 +1,5 @@
 import * as React from "react"
+import * as DropdownMenuPrimitive from "@radix-ui/react-dropdown-menu"
 import { Slot } from "@radix-ui/react-slot"
 import { cva, type VariantProps } from "class-variance-authority"
 
@@ -6,7 +7,7 @@ import { cn } from "@/lib/utils"
 
 type MenuWidth = "menu" | "default" | "multiline" | "action" | "auto"
 type MenuItemKind = "default" | "multiline" | "action" | "progress" | "button"
-type MenuItemState = "default" | "hover" | "disabled"
+type MenuItemState = "default" | "disabled"
 type MenuItemIconPosition = "leading" | "trailing"
 type MenuItemAvatarSize = "sm" | "lg"
 
@@ -57,11 +58,11 @@ const menuItemContentVariants = cva(
     variants: {
       kind: {
         default:
-          "h-[var(--bh-menu-item-default-height)] items-center gap-[var(--bh-menu-item-gap)] rounded-[var(--bh-menu-item-radius)] p-[var(--bh-menu-item-content-padding)] group-hover/menu-item:bg-[var(--bh-menu-item-hover-bg)] group-data-[state=hover]/menu-item:bg-[var(--bh-menu-item-hover-bg)]",
+          "h-[var(--bh-menu-item-default-height)] items-center gap-[var(--bh-menu-item-gap)] rounded-[var(--bh-menu-item-radius)] p-[var(--bh-menu-item-content-padding)] group-hover/menu-item:bg-[var(--bh-menu-item-hover-bg)]",
         multiline:
-          "min-h-[var(--bh-menu-item-multiline-height)] items-center gap-[var(--bh-menu-item-gap)] rounded-[var(--bh-menu-item-radius)] px-[var(--bh-menu-item-content-padding)] py-[var(--bh-menu-item-content-compact-padding-y)] group-hover/menu-item:bg-[var(--bh-menu-item-hover-bg)] group-data-[state=hover]/menu-item:bg-[var(--bh-menu-item-hover-bg)]",
+          "min-h-[var(--bh-menu-item-multiline-height)] items-center gap-[var(--bh-menu-item-gap)] rounded-[var(--bh-menu-item-radius)] px-[var(--bh-menu-item-content-padding)] py-[var(--bh-menu-item-content-compact-padding-y)] group-hover/menu-item:bg-[var(--bh-menu-item-hover-bg)]",
         action:
-          "min-h-[var(--bh-menu-item-action-height)] items-center gap-[var(--bh-menu-item-gap)] rounded-[var(--bh-menu-item-radius)] px-[var(--bh-menu-item-content-padding)] py-[var(--bh-menu-item-content-compact-padding-y)] group-hover/menu-item:bg-[var(--bh-menu-item-hover-bg)] group-data-[state=hover]/menu-item:bg-[var(--bh-menu-item-hover-bg)]",
+          "min-h-[var(--bh-menu-item-action-height)] items-center gap-[var(--bh-menu-item-gap)] rounded-[var(--bh-menu-item-radius)] px-[var(--bh-menu-item-content-padding)] py-[var(--bh-menu-item-content-compact-padding-y)] group-hover/menu-item:bg-[var(--bh-menu-item-hover-bg)]",
         progress:
           "h-[var(--bh-menu-item-progress-height)] flex-col items-start gap-0 px-[var(--bh-menu-item-content-padding)] py-[var(--bh-menu-item-content-compact-padding-y)]",
         button:
@@ -94,66 +95,129 @@ const menuItemIconVariants = cva(
 type MenuProps = React.ComponentProps<"div"> &
   VariantProps<typeof menuVariants> & {
     asChild?: boolean
+    defaultOpen?: boolean
+    modal?: boolean
+    onOpenChange?: (open: boolean) => void
+    open?: boolean
   }
 
-function Menu({
+type MenuContentProps = React.ComponentProps<typeof DropdownMenuPrimitive.Content> &
+  VariantProps<typeof menuVariants> & {
+    asChild?: boolean
+  }
+
+const MenuRoot = DropdownMenuPrimitive.Root
+const MenuTrigger = DropdownMenuPrimitive.Trigger
+
+const MenuContent = React.forwardRef<HTMLDivElement, MenuContentProps>(function MenuContent({
   className,
   width,
   asChild = false,
   role = "menu",
   ...props
-}: MenuProps) {
+}, ref) {
   const Comp = asChild ? Slot : "div"
 
   return (
-    <Comp
-      data-slot="menu"
-      data-width={width ?? "menu"}
-      role={role}
-      className={cn(menuVariants({ width, className }))}
-      {...props}
-    />
+    <DropdownMenuPrimitive.Content asChild {...props}>
+      <Comp
+        data-slot="menu"
+        data-width={width ?? "menu"}
+        ref={ref}
+        role={role}
+        className={cn(menuVariants({ width, className }))}
+      />
+    </DropdownMenuPrimitive.Content>
+  )
+})
+
+function Menu({
+  children,
+  defaultOpen = true,
+  modal = false,
+  onOpenChange,
+  open,
+  ...props
+}: MenuProps) {
+  const rootProps =
+    open === undefined
+      ? { defaultOpen, onOpenChange }
+      : { open, onOpenChange }
+
+  return (
+    <MenuRoot modal={modal} {...rootProps}>
+      <MenuContent forceMount {...props}>
+        {children}
+      </MenuContent>
+    </MenuRoot>
   )
 }
 
-type MenuItemProps = React.ComponentProps<"div"> &
-  VariantProps<typeof menuItemVariants> & {
-    asChild?: boolean
-    disabled?: boolean
-    state?: MenuItemState
+const MenuPortal = DropdownMenuPrimitive.Portal
+
+function getMenuItemTextValue(children: React.ReactNode) {
+  if (typeof children === "string" || typeof children === "number") {
+    return String(children)
   }
 
-function MenuItem({
+  return undefined
+}
+
+type MenuItemPrimitiveProps = Pick<
+  React.ComponentProps<typeof DropdownMenuPrimitive.Item>,
+  "onSelect" | "textValue"
+>
+
+type MenuItemProps = React.ComponentProps<"div"> &
+  VariantProps<typeof menuItemVariants> &
+  MenuItemPrimitiveProps & {
+    asChild?: boolean
+    disabled?: boolean
+  }
+
+const MenuItem = React.forwardRef<HTMLDivElement, MenuItemProps>(function MenuItem({
   className,
   kind = "default",
-  state,
   disabled = false,
   asChild = false,
   role = "menuitem",
+  tabIndex,
   children,
+  onSelect,
+  textValue,
   ...props
-}: MenuItemProps) {
+}, ref) {
   const Comp = asChild ? Slot : "div"
   const selectedKind: MenuItemKind = kind ?? "default"
-  const resolvedState: MenuItemState = disabled ? "disabled" : state ?? "default"
+  const isDisabled = disabled
 
   return (
-    <Comp
-      aria-disabled={resolvedState === "disabled" ? true : undefined}
-      data-disabled={resolvedState === "disabled" ? "true" : "false"}
-      data-kind={selectedKind}
-      data-slot="menu-item"
-      data-state={resolvedState}
-      role={role}
-      className={cn(menuItemVariants({ kind: selectedKind, className }))}
-      {...props}
+    <DropdownMenuPrimitive.Item
+      asChild
+      disabled={isDisabled}
+      onSelect={onSelect}
+      textValue={textValue ?? getMenuItemTextValue(children)}
     >
-      <MenuItemContent kind={selectedKind}>
-        <MenuItemChildren kind={selectedKind}>{children}</MenuItemChildren>
-      </MenuItemContent>
-    </Comp>
+      <Comp
+        aria-disabled={isDisabled ? true : undefined}
+        data-disabled={isDisabled ? "true" : "false"}
+        data-kind={selectedKind}
+        data-slot="menu-item"
+        ref={ref}
+        role={role}
+        tabIndex={isDisabled ? -1 : (tabIndex ?? 0)}
+        className={cn(menuItemVariants({ kind: selectedKind, className }))}
+        {...props}
+      >
+        <MenuItemContent kind={selectedKind}>
+          <MenuItemChildren kind={selectedKind}>{children}</MenuItemChildren>
+        </MenuItemContent>
+      </Comp>
+    </DropdownMenuPrimitive.Item>
   )
-}
+})
+
+MenuItem.displayName = "MenuItem"
 
 type MenuItemContentProps = React.ComponentProps<"div"> &
   VariantProps<typeof menuItemContentVariants>
@@ -406,7 +470,7 @@ function MenuItemAction({
     <Comp
       data-slot="menu-item-action"
       className={cn(
-        "inline-flex h-[var(--bh-menu-action-height)] shrink-0 items-center justify-center gap-[var(--bh-menu-action-gap)] rounded-[var(--bh-control-default)] border border-[var(--bh-border-default)] bg-[var(--bh-interactive-outlined-default)] px-[var(--bh-menu-action-padding-x)] py-[var(--bh-space-md-8)] text-[length:var(--bh-text-body-md-medium-font-size)] font-[var(--bh-text-body-md-medium-font-weight)] leading-[var(--bh-text-body-md-medium-line-height)] tracking-[var(--bh-text-body-md-medium-letter-spacing)] text-[var(--bh-content-default)] outline-none transition-[background-color,border-color,box-shadow] hover:bg-[var(--bh-interactive-outlined-hover)] focus-visible:border-[var(--bh-border-brand-strong)] disabled:pointer-events-none disabled:text-[var(--bh-content-disabled)] data-[state=hover]:bg-[var(--bh-interactive-outlined-hover)] rtl:[&_svg[data-rtl-flip='true']]:-scale-x-100",
+        "inline-flex h-[var(--bh-menu-action-height)] shrink-0 items-center justify-center gap-[var(--bh-menu-action-gap)] rounded-[var(--bh-control-default)] border border-[var(--bh-border-default)] bg-[var(--bh-interactive-outlined-default)] px-[var(--bh-menu-action-padding-x)] py-[var(--bh-space-md-8)] text-[length:var(--bh-text-body-md-medium-font-size)] font-[var(--bh-text-body-md-medium-font-weight)] leading-[var(--bh-text-body-md-medium-line-height)] tracking-[var(--bh-text-body-md-medium-letter-spacing)] text-[var(--bh-content-default)] outline-none transition-[background-color,border-color,box-shadow] hover:bg-[var(--bh-interactive-outlined-hover)] focus-visible:border-[var(--bh-border-brand-strong)] disabled:pointer-events-none disabled:text-[var(--bh-content-disabled)] rtl:[&_svg[data-rtl-flip='true']]:-scale-x-100",
         fullWidth && "w-full",
         className
       )}
@@ -442,9 +506,9 @@ type MenuProgressProps = React.ComponentProps<"div"> & {
 
 function MenuProgress({
   className,
-  indicator = "40%",
-  label = "Label",
-  optional = "(Optional)",
+  indicator,
+  label,
+  optional,
   showSpinner = true,
   value = 50,
   ...props
@@ -470,45 +534,56 @@ function MenuProgress({
       >
         <span
           data-slot="menu-progress-fill"
-          className="block h-full rounded-[var(--bh-radius-full)] bg-[var(--bh-interactive-indicator-defaul)]"
+          className="block h-full rounded-[var(--bh-radius-full)] bg-[var(--bh-interactive-indicator-default)]"
           style={{ inlineSize: `${clampedValue}%` }}
         />
       </div>
 
-      <div
-        data-slot="menu-progress-row"
-        className="flex min-w-0 items-center gap-[var(--bh-menu-item-slot-gap)]"
-      >
-        <span
-          data-slot="menu-progress-label"
-          className="flex min-w-0 flex-1 items-center gap-[var(--bh-space-xs-4)]"
+      {hasRenderableContent(label) ||
+      hasRenderableContent(optional) ||
+      hasRenderableContent(indicator) ||
+      showSpinner ? (
+        <div
+          data-slot="menu-progress-row"
+          className="flex min-w-0 items-center gap-[var(--bh-menu-item-slot-gap)]"
         >
-          <span
-            data-slot="menu-progress-label-text"
-            dir="auto"
-            className="truncate text-[length:var(--bh-text-body-xs-medium-font-size)] font-[var(--bh-text-body-xs-medium-font-weight)] leading-[var(--bh-text-body-xs-medium-line-height)] tracking-[var(--bh-text-body-xs-medium-letter-spacing)] text-[var(--bh-content-default)]"
-          >
-            {label}
-          </span>
-          {optional ? (
+          {hasRenderableContent(label) || hasRenderableContent(optional) ? (
             <span
-              data-slot="menu-progress-optional"
-              dir="auto"
-              className="truncate text-[length:var(--bh-text-body-xs-regular-font-size)] font-[var(--bh-text-body-xs-regular-font-weight)] leading-[var(--bh-text-body-xs-regular-line-height)] tracking-[var(--bh-text-body-xs-regular-letter-spacing)] text-[var(--bh-content-subtle)]"
+              data-slot="menu-progress-label"
+              className="flex min-w-0 flex-1 items-center gap-[var(--bh-space-xs-4)]"
             >
-              {optional}
+              {hasRenderableContent(label) ? (
+                <span
+                  data-slot="menu-progress-label-text"
+                  dir="auto"
+                  className="truncate text-[length:var(--bh-text-body-xs-medium-font-size)] font-[var(--bh-text-body-xs-medium-font-weight)] leading-[var(--bh-text-body-xs-medium-line-height)] tracking-[var(--bh-text-body-xs-medium-letter-spacing)] text-[var(--bh-content-default)]"
+                >
+                  {label}
+                </span>
+              ) : null}
+              {hasRenderableContent(optional) ? (
+                <span
+                  data-slot="menu-progress-optional"
+                  dir="auto"
+                  className="truncate text-[length:var(--bh-text-body-xs-regular-font-size)] font-[var(--bh-text-body-xs-regular-font-weight)] leading-[var(--bh-text-body-xs-regular-line-height)] tracking-[var(--bh-text-body-xs-regular-letter-spacing)] text-[var(--bh-content-subtle)]"
+                >
+                  {optional}
+                </span>
+              ) : null}
             </span>
           ) : null}
-        </span>
 
-        <span
-          data-slot="menu-progress-indicator"
-          className="flex shrink-0 items-center gap-[var(--bh-space-xxs-2)] text-[length:var(--bh-text-body-2xs-regular-font-size)] font-[var(--bh-text-body-2xs-regular-font-weight)] leading-[var(--bh-text-body-2xs-regular-line-height)] tracking-[var(--bh-text-body-2xs-regular-letter-spacing)] text-[var(--bh-content-subtle)]"
-        >
-          <span dir="auto">{indicator}</span>
-          {showSpinner ? <MenuProgressSpinner /> : null}
-        </span>
-      </div>
+          <span
+            data-slot="menu-progress-indicator"
+            className="flex shrink-0 items-center gap-[var(--bh-space-xxs-2)] text-[length:var(--bh-text-body-2xs-regular-font-size)] font-[var(--bh-text-body-2xs-regular-font-weight)] leading-[var(--bh-text-body-2xs-regular-line-height)] tracking-[var(--bh-text-body-2xs-regular-letter-spacing)] text-[var(--bh-content-subtle)]"
+          >
+            {hasRenderableContent(indicator) ? (
+              <span dir="auto">{indicator}</span>
+            ) : null}
+            {showSpinner ? <MenuProgressSpinner /> : null}
+          </span>
+        </div>
+      ) : null}
     </div>
   )
 }
@@ -538,42 +613,57 @@ type MenuLabelProps = React.ComponentProps<"div"> & {
 }
 
 function MenuLabel({
-  caption = "Caption",
+  caption,
   children,
   className,
-  label = "Label",
+  label,
   role = "presentation",
   ...props
 }: MenuLabelProps) {
   return (
-    <div
-      data-slot="menu-label"
-      role={role}
-      className={cn(
-        "flex h-[var(--bh-menu-item-label-height)] w-full items-center gap-0 bg-[var(--bh-menu-item-bg)] px-[var(--bh-menu-label-padding-x)] py-[var(--bh-space-xs-4)] text-[length:var(--bh-text-body-xs-regular-font-size)] leading-[var(--bh-text-body-xs-regular-line-height)] tracking-[var(--bh-text-body-xs-regular-letter-spacing)]",
-        className
-      )}
-      {...props}
-    >
-      {children ?? (
-        <>
-          <span
-            data-slot="menu-label-primary"
-            dir="auto"
-            className="min-w-0 flex-1 truncate text-start font-[var(--bh-text-body-xs-medium-font-weight)] text-[var(--bh-content-default)]"
-          >
-            {label}
-          </span>
-          <span
-            data-slot="menu-label-caption"
-            dir="auto"
-            className="shrink-0 whitespace-nowrap text-end font-[var(--bh-text-body-xs-regular-font-weight)] text-[var(--bh-content-subtle)]"
-          >
-            {caption}
-          </span>
-        </>
-      )}
-    </div>
+    <DropdownMenuPrimitive.Label asChild>
+      <div
+        data-slot="menu-label"
+        role={role}
+        className={cn(
+          "flex h-[var(--bh-menu-item-label-height)] w-full items-center gap-0 bg-[var(--bh-menu-item-bg)] px-[var(--bh-menu-label-padding-x)] py-[var(--bh-space-xs-4)] text-[length:var(--bh-text-body-xs-regular-font-size)] leading-[var(--bh-text-body-xs-regular-line-height)] tracking-[var(--bh-text-body-xs-regular-letter-spacing)]",
+          className
+        )}
+        {...props}
+      >
+        {children ?? (
+          <>
+            {hasRenderableContent(label) ? (
+              <span
+                data-slot="menu-label-primary"
+                dir="auto"
+                className="min-w-0 flex-1 truncate text-start font-[var(--bh-text-body-xs-medium-font-weight)] text-[var(--bh-content-default)]"
+              >
+                {label}
+              </span>
+            ) : null}
+            {hasRenderableContent(caption) ? (
+              <span
+                data-slot="menu-label-caption"
+                dir="auto"
+                className="shrink-0 whitespace-nowrap text-end font-[var(--bh-text-body-xs-regular-font-weight)] text-[var(--bh-content-subtle)]"
+              >
+                {caption}
+              </span>
+            ) : null}
+          </>
+        )}
+      </div>
+    </DropdownMenuPrimitive.Label>
+  )
+}
+
+function hasRenderableContent(content: React.ReactNode) {
+  return (
+    content !== undefined &&
+    content !== null &&
+    content !== false &&
+    content !== ""
   )
 }
 
@@ -607,23 +697,26 @@ function MenuSeparator({
   ...props
 }: React.ComponentProps<"div">) {
   return (
-    <div
-      data-slot="menu-separator"
-      role={role}
-      className={cn(
-        "flex h-[var(--bh-menu-item-divider-height)] w-full items-center py-[var(--bh-menu-divider-padding-y)]",
-        className
-      )}
-      {...props}
-    >
-      <span className="block w-full border-t border-[var(--bh-border-subtle)]" />
-    </div>
+    <DropdownMenuPrimitive.Separator asChild>
+      <div
+        data-slot="menu-separator"
+        role={role}
+        className={cn(
+          "flex h-[var(--bh-menu-item-divider-height)] w-full items-center py-[var(--bh-menu-divider-padding-y)]",
+          className
+        )}
+        {...props}
+      >
+        <span className="block w-full border-t border-[var(--bh-border-subtle)]" />
+      </div>
+    </DropdownMenuPrimitive.Separator>
   )
 }
 
 export {
   Menu,
   MenuCaption,
+  MenuContent,
   MenuItem,
   MenuItemAction,
   MenuItemAvatar,
@@ -637,7 +730,10 @@ export {
   MenuItemTitle,
   MenuLabel,
   MenuProgress,
+  MenuPortal,
+  MenuRoot,
   MenuSeparator,
+  MenuTrigger,
   menuItemContentVariants,
   menuItemIconVariants,
   menuItemVariants,
@@ -647,6 +743,7 @@ export type {
   MenuItemAvatarSize,
   MenuItemAvatarProps,
   MenuItemActionProps,
+  MenuContentProps,
   MenuItemContentProps,
   MenuItemIconPosition,
   MenuItemIconProps,

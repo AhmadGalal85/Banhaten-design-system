@@ -16,7 +16,7 @@ Figma references:
 | `orientation` | `vertical`, `horizontal` |
 | `variant` | `default`, `icon` |
 | `state` | `finished`, `active`, `inactive` |
-| `rtl` | `true`, `false` |
+| `dir` | `ltr`, `rtl` |
 
 The Figma source includes vertical timelines with seven steps and horizontal timelines with six steps. Code accepts any `steps` array.
 
@@ -26,7 +26,7 @@ The Figma source includes vertical timelines with seven steps and horizontal tim
 <Timeline
   orientation="vertical"
   variant="default"
-  rtl={false}
+  dir="ltr"
   steps={[
     { label: "Label", caption: "Caption", date: "Mar 15. 2050", state: "finished" },
     { label: "Label", caption: "Caption", date: "Mar 15. 2050", state: "active" },

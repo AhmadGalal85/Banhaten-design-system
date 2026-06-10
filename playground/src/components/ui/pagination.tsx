@@ -69,9 +69,7 @@ const paginationControlVariants = cva(
     "leading-[var(--bh-pagination-line-height)] tracking-[var(--bh-pagination-letter-spacing)]",
     "outline-none transition-[background-color,border-color,color,box-shadow]",
     "focus-visible:shadow-[var(--shadow-pagination-focus)]",
-    "data-[state=focused]:shadow-[var(--shadow-pagination-focus)]",
     "disabled:pointer-events-none disabled:text-[var(--bh-content-disabled)]",
-    "data-[state=disabled]:pointer-events-none data-[state=disabled]:text-[var(--bh-content-disabled)]",
     "[&_svg]:pointer-events-none [&_svg]:size-[var(--bh-pagination-icon-size)] [&_svg]:shrink-0",
     "rtl:[&_svg[data-rtl-flip='true']]:-scale-x-100",
   ],
@@ -79,9 +77,9 @@ const paginationControlVariants = cva(
     variants: {
       variant: {
         soft:
-          "bg-[var(--bh-pagination-control-soft-bg)] shadow-[var(--shadow-pagination-control)] hover:bg-[var(--bh-pagination-control-soft-hover)] active:bg-[var(--bh-pagination-control-soft-pressed)] data-[state=hover]:bg-[var(--bh-pagination-control-soft-hover)] data-[state=pressed]:bg-[var(--bh-pagination-control-soft-pressed)]",
+          "bg-[var(--bh-pagination-control-soft-bg)] shadow-[var(--shadow-pagination-control)] hover:bg-[var(--bh-pagination-control-soft-hover)] active:bg-[var(--bh-pagination-control-soft-pressed)]",
         ghost:
-          "bg-[var(--bh-pagination-control-ghost-bg)] hover:bg-[var(--bh-pagination-control-ghost-hover)] active:bg-[var(--bh-pagination-control-ghost-pressed)] data-[state=hover]:bg-[var(--bh-pagination-control-ghost-hover)] data-[state=pressed]:bg-[var(--bh-pagination-control-ghost-pressed)]",
+          "bg-[var(--bh-pagination-control-ghost-bg)] hover:bg-[var(--bh-pagination-control-ghost-hover)] active:bg-[var(--bh-pagination-control-ghost-pressed)]",
       },
       mode: {
         icon: "w-[var(--bh-pagination-item-size)] p-0",
@@ -120,7 +118,6 @@ const paginationItemVariants = cva(
     "leading-[var(--bh-pagination-line-height)] tracking-[var(--bh-pagination-letter-spacing)]",
     "outline-none transition-[background-color,border-color,color,box-shadow]",
     "disabled:pointer-events-none disabled:text-[var(--bh-content-disabled)]",
-    "data-[state=disabled]:pointer-events-none data-[state=disabled]:text-[var(--bh-content-disabled)]",
   ],
   {
     variants: {
@@ -128,7 +125,7 @@ const paginationItemVariants = cva(
         true:
           "border-[var(--bh-pagination-active-border)] bg-[var(--bh-pagination-active-bg)] text-[var(--bh-pagination-active-content)] shadow-[var(--shadow-pagination-active)]",
         false:
-          "bg-[var(--bh-pagination-page-bg)] text-[var(--bh-pagination-page-content)] hover:bg-[var(--bh-pagination-page-hover)] active:bg-[var(--bh-pagination-page-pressed)] focus-visible:border-[var(--bh-border-brand-strong)] focus-visible:shadow-[var(--shadow-pagination-focus)] data-[state=hover]:bg-[var(--bh-pagination-page-hover)] data-[state=pressed]:bg-[var(--bh-pagination-page-pressed)] data-[state=focused]:border-[var(--bh-border-brand-strong)] data-[state=focused]:shadow-[var(--shadow-pagination-focus)]",
+          "bg-[var(--bh-pagination-page-bg)] text-[var(--bh-pagination-page-content)] hover:bg-[var(--bh-pagination-page-hover)] active:bg-[var(--bh-pagination-page-pressed)] focus-visible:border-[var(--bh-border-brand-strong)] focus-visible:shadow-[var(--shadow-pagination-focus)]",
       },
     },
     defaultVariants: {
@@ -155,7 +152,7 @@ type PaginationProps = Omit<React.ComponentProps<"nav">, "children"> &
     onPageChange?: (page: number) => void
   }
 
-function Pagination({
+const Pagination = React.forwardRef<HTMLElement, PaginationProps>(function Pagination({
   className,
   type = "numeric",
   variant = "soft",
@@ -174,7 +171,7 @@ function Pagination({
   "aria-label": ariaLabel,
   dir,
   ...props
-}: PaginationProps) {
+}, ref) {
   const selectedType = type || "numeric"
   const selectedVariant = variant || "soft"
   const selectedDirection = getPaginationDirection(dir)
@@ -192,6 +189,7 @@ function Pagination({
       data-type={selectedType}
       data-variant={selectedVariant}
       dir={dir}
+      ref={ref}
       className={cn(
         paginationVariants({
           type: selectedType,
@@ -293,7 +291,7 @@ function Pagination({
       ) : null}
     </nav>
   )
-}
+})
 
 function PaginationCaption({
   children,
@@ -501,13 +499,6 @@ function getPaginationDirection(
     return dir
   }
 
-  if (
-    typeof document !== "undefined" &&
-    document.documentElement.dir === "rtl"
-  ) {
-    return "rtl"
-  }
-
   return "ltr"
 }
 
@@ -531,7 +522,7 @@ function getDefaultPaginationLabels(direction: PaginationDirection) {
     navigation: "Pagination",
     caption: "Showing 1 to 10 of 20 results",
     summary: "Page 1 of 10",
-    previous: "Preview",
+    previous: "Previous",
     next: "Next",
     previousAriaLabel: "Previous page",
     nextAriaLabel: "Next page",

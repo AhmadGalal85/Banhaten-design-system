@@ -65,9 +65,12 @@ const horizontalItemSpecs: TimelineItemSpec[] = [
   { id: "584:14910", orientation: "horizontal", variant: "icon", state: "inactive", rtl: true, x: 311, y: 804, width: 240, height: 136 },
 ];
 
-function timelineSteps(count: number) {
+function timelineSteps(count: number, rtl = false) {
   return Array.from({ length: count }, (_, index) => ({
+    caption: rtl ? "\u062a\u0633\u0645\u064a\u0629" : "Caption",
+    date: "Mar 15. 2050",
     id: `timeline-step-${index}`,
+    label: rtl ? "\u0645\u0644\u0635\u0642" : "Label",
     state: "finished" as const,
   }));
 }
@@ -90,9 +93,9 @@ export function TimelineShowcase() {
             <div className="timeline-canvas__item" data-node-id={spec.id} key={spec.id} style={placement(spec)}>
               <Timeline
                 ariaLabel={`${spec.rtl ? "RTL" : "LTR"} ${spec.variant} vertical timeline`}
+                dir={spec.rtl ? "rtl" : "ltr"}
                 orientation="vertical"
-                rtl={spec.rtl}
-                steps={timelineSteps(7)}
+                steps={timelineSteps(7, spec.rtl)}
                 variant={spec.variant}
               />
             </div>
@@ -104,9 +107,9 @@ export function TimelineShowcase() {
             <div className="timeline-canvas__item" data-node-id={spec.id} key={spec.id} style={placement(spec)}>
               <Timeline
                 ariaLabel={`${spec.rtl ? "RTL" : "LTR"} ${spec.variant} horizontal timeline`}
+                dir={spec.rtl ? "rtl" : "ltr"}
                 orientation="horizontal"
-                rtl={spec.rtl}
-                steps={timelineSteps(6)}
+                steps={timelineSteps(6, spec.rtl)}
                 variant={spec.variant}
               />
             </div>
@@ -119,8 +122,11 @@ export function TimelineShowcase() {
           {verticalItemSpecs.map((spec) => (
             <div className="timeline-canvas__item" data-node-id={spec.id} key={spec.id} style={placement(spec)}>
               <TimelineItem
+                caption={spec.rtl ? "\u062a\u0633\u0645\u064a\u0629" : "Caption"}
+                date="Mar 15. 2050"
+                dir={spec.rtl ? "rtl" : "ltr"}
+                label={spec.rtl ? "\u0645\u0644\u0635\u0642" : "Label"}
                 orientation="vertical"
-                rtl={spec.rtl}
                 showBottomDate
                 showTopDate
                 state={spec.state}
@@ -134,8 +140,11 @@ export function TimelineShowcase() {
           {horizontalItemSpecs.map((spec) => (
             <div className="timeline-canvas__item" data-node-id={spec.id} key={spec.id} style={placement(spec)}>
               <TimelineItem
+                caption={spec.rtl ? "\u062a\u0633\u0645\u064a\u0629" : "Caption"}
+                date="Mar 15. 2050"
+                dir={spec.rtl ? "rtl" : "ltr"}
+                label={spec.rtl ? "\u0645\u0644\u0635\u0642" : "Label"}
                 orientation="horizontal"
-                rtl={spec.rtl}
                 showTopDate
                 state={spec.state}
                 variant={spec.variant}

@@ -5,10 +5,10 @@ import {
   Breadcrumbs,
   type BreadcrumbItem,
 } from "./Breadcrumbs";
-import { ContentDivider, Divider } from "./Divider";
+import { CatalogContentDivider, CatalogDivider } from "./CatalogDivider";
 import { FileUpload, type FileUploadFile } from "./FileUpload";
 import { Table, type TableColumn, type TableRowBase } from "./Table";
-import { Tag, type TagState, type TagType } from "./Tag";
+import { CatalogTag, type CatalogTagState, type CatalogTagType } from "./CatalogTag";
 import "./catalogComponentsShowcase.css";
 
 type ProjectRow = TableRowBase & {
@@ -32,11 +32,20 @@ const rtlBreadcrumbItems: BreadcrumbItem[] = [
   { label: "\u0627\u0644\u0645\u0643\u0648\u0646\u0627\u062a", current: true },
 ];
 
+const breadcrumbAriaLabel = "Catalog breadcrumbs";
+const rtlBreadcrumbAriaLabel = "\u0627\u0644\u0645\u0633\u0627\u0631";
+
 const uploadFiles: FileUploadFile[] = [
   { id: "tokens", name: "semantic-tokens.json", sizeLabel: "4 MB", versionLabel: "v3.0", status: "uploaded" },
   { id: "components", name: "component-inventory.csv", sizeLabel: "18 MB", versionLabel: "v2.4", status: "uploading" },
   { id: "icons", name: "icons-shortlist.pdf", sizeLabel: "7 MB", status: "error", errorLabel: "Needs retry" },
 ];
+
+const fileUploadCopy = {
+  browseLabel: "Browse",
+  helperText: "SVG, PNG, PDF, or CSV up to 50 MB",
+  prompt: "Drag and drop files here, or",
+};
 
 const projectRows: ProjectRow[] = [
   { id: "1", name: "Component audit", leader: "Maya Chen", progress: 84, status: "On track", deadline: "Jun 12" },
@@ -95,8 +104,8 @@ const columns: TableColumn<ProjectRow>[] = [
   { id: "actions", width: 44, kind: "actions", item: () => ({ type: "action", icon: "more", label: "Open row actions" }) },
 ];
 
-const tagTypes: TagType[] = ["simple", "dot", "flag", "avatar", "icon"];
-const tagStates: TagState[] = ["default", "hover", "active", "focused", "disabled"];
+const tagTypes: CatalogTagType[] = ["simple", "dot", "flag", "avatar", "icon"];
+const tagStates: CatalogTagState[] = ["default", "active", "disabled"];
 
 export function CatalogComponentsShowcase() {
   const [selectedRows, setSelectedRows] = useState(["1", "2"]);
@@ -105,50 +114,69 @@ export function CatalogComponentsShowcase() {
     <div className="catalog-showcase">
       <ShowcaseCard title="Breadcrumbs" description="Default, raised, icon-only, separator, and RTL variants.">
         <div className="catalog-showcase__stack">
-          <Breadcrumbs items={breadcrumbItems} />
-          <Breadcrumbs items={breadcrumbItems} separator="chevron" style="raised" />
-          <Breadcrumbs iconOnly items={breadcrumbItems} separator="chevron" style="raised" />
-          <Breadcrumbs dir="rtl" items={rtlBreadcrumbItems} separator="chevron" style="raised" />
+          <Breadcrumbs aria-label={breadcrumbAriaLabel} items={breadcrumbItems} overflowLabel="More" />
+          <Breadcrumbs aria-label={breadcrumbAriaLabel} items={breadcrumbItems} overflowLabel="More" separator="chevron" style="raised" />
+          <Breadcrumbs aria-label={breadcrumbAriaLabel} iconOnly items={breadcrumbItems} overflowLabel="More" separator="chevron" style="raised" />
+          <Breadcrumbs
+            aria-label={rtlBreadcrumbAriaLabel}
+            dir="rtl"
+            items={rtlBreadcrumbItems}
+            overflowLabel="\u0627\u0644\u0645\u0632\u064a\u062f"
+            separator="chevron"
+            style="raised"
+          />
         </div>
       </ShowcaseCard>
 
       <ShowcaseCard title="Dividers" description="Plain separators plus content dividers with label or action content.">
         <div className="catalog-showcase__stack">
-          <Divider />
-          <Divider borderStyle="dotted" />
-          <ContentDivider label="Text" />
-          <ContentDivider actionLabel="Button" onAction={() => undefined} />
-          <ContentDivider dir="rtl" label="\u0646\u0635" borderStyle="dotted" />
+          <CatalogDivider />
+          <CatalogDivider borderStyle="dotted" />
+          <CatalogContentDivider label="Text" />
+          <CatalogContentDivider actionLabel="Button" onAction={() => undefined} />
+          <CatalogContentDivider dir="rtl" label="\u0646\u0635" borderStyle="dotted" />
         </div>
       </ShowcaseCard>
 
       <ShowcaseCard title="Tags" description="Type, state, size, close button, and RTL coverage.">
         <div className="catalog-showcase__tag-grid">
           {tagTypes.map((type) => (
-            <Tag key={type} showCloseButton={type === "simple"} type={type}>
+            <CatalogTag
+              closeLabel="Remove tag"
+              key={type}
+              showCloseButton={type === "simple"}
+              type={type}
+              avatar={type === "avatar" ? "A" : undefined}
+            >
               {type}
-            </Tag>
+            </CatalogTag>
           ))}
           {tagStates.map((state) => (
-            <Tag key={state} state={state} type="dot">
+            <CatalogTag key={state} state={state} type="dot">
               {state}
-            </Tag>
+            </CatalogTag>
           ))}
-          <Tag size="xs">xs</Tag>
-          <Tag size="md">md</Tag>
-          <Tag size="lg" showCloseButton>
+          <CatalogTag size="xs">xs</CatalogTag>
+          <CatalogTag size="md">md</CatalogTag>
+          <CatalogTag closeLabel="Remove tag" size="lg" showCloseButton>
             large
-          </Tag>
-          <Tag dir="rtl" type="avatar" showCloseButton>
+          </CatalogTag>
+          <CatalogTag
+            avatar="\u0645"
+            closeLabel="\u0625\u0632\u0627\u0644\u0629 \u0648\u0633\u0645"
+            dir="rtl"
+            type="avatar"
+            showCloseButton
+          >
             \u0645\u0644\u0635\u0642
-          </Tag>
+          </CatalogTag>
         </div>
       </ShowcaseCard>
 
       <ShowcaseCard title="File Upload" description="Large and small queued-file upload states.">
         <div className="catalog-showcase__upload-grid">
-          <FileUpload files={uploadFiles} multiple />
-          <FileUpload files={uploadFiles.slice(0, 1)} size="sm" />
+          <FileUpload {...fileUploadCopy} files={uploadFiles} multiple />
+          <FileUpload {...fileUploadCopy} files={uploadFiles.slice(0, 1)} size="sm" />
         </div>
       </ShowcaseCard>
 

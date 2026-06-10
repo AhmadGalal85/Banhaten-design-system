@@ -43,7 +43,8 @@ export function useDocumentMode(
 export function useTokenValues(
   theme: Theme,
   brandTheme: BrandTheme,
-  radiusMode: RadiusMode
+  radiusMode: RadiusMode,
+  direction: Direction
 ) {
   const [tokens, setTokens] = React.useState<Record<string, string>>({})
 
@@ -81,7 +82,7 @@ export function useTokenValues(
         ])
       )
     )
-  }, [theme, brandTheme, radiusMode])
+  }, [theme, brandTheme, radiusMode, direction])
 
   return tokens
 }

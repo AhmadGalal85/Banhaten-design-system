@@ -25,6 +25,8 @@ import {
   ShieldCheckIcon,
   SlidersHorizontalIcon,
   SunIcon,
+  TablePropertiesIcon,
+  UploadIcon,
 } from "lucide-react"
 
 import type { BrandTheme, RadiusMode } from "./types"
@@ -49,12 +51,15 @@ export type StaticPlaygroundPage =
   | "input"
   | "select"
   | "slider"
+  | "progress-slider"
   | "textarea"
   | "badge"
   | "tag"
   | "accordion"
   | "avatar"
-  | "catalog-components"
+  | "breadcrumbs"
+  | "file-upload"
+  | "table"
   | "icons"
   | "tabs"
   | "slideout"
@@ -135,6 +140,9 @@ export const pageAliases: Record<string, PlaygroundPage> = {
   range: "slider",
   "range-slider": "slider",
   rangeslider: "slider",
+  "progress-slider": "progress-slider",
+  progressslider: "progress-slider",
+  progress: "progress-slider",
   textarea: "textarea",
   "text-area": "textarea",
   form: "textarea",
@@ -143,15 +151,16 @@ export const pageAliases: Record<string, PlaygroundPage> = {
   tags: "tag",
   accordion: "accordion",
   avatar: "avatar",
-  catalog: "catalog-components",
-  "catalog-components": "catalog-components",
-  catalogcomponents: "catalog-components",
-  breadcrumbs: "catalog-components",
-  breadcrumb: "catalog-components",
-  "file-upload": "catalog-components",
-  fileupload: "catalog-components",
-  upload: "catalog-components",
-  table: "catalog-components",
+  catalog: "breadcrumbs",
+  "catalog-components": "breadcrumbs",
+  catalogcomponents: "breadcrumbs",
+  breadcrumbs: "breadcrumbs",
+  breadcrumb: "breadcrumbs",
+  "file-upload": "file-upload",
+  fileupload: "file-upload",
+  upload: "file-upload",
+  table: "table",
+  tables: "table",
   icon: "icons",
   icons: "icons",
   "icon-system": "icons",
@@ -210,12 +219,15 @@ export const navItems: PlaygroundNavItem[] = [
   { id: "input", label: "Input", href: "#input" },
   { id: "select", label: "Select", href: "#select" },
   { id: "slider", label: "Slider", href: "#slider" },
+  { id: "progress-slider", label: "Progress Slider", href: "#progress-slider" },
   { id: "textarea", label: "Textarea", href: "#textarea" },
   { id: "badge", label: "Badge", href: "#badge" },
   { id: "tag", label: "Tag", href: "#tag" },
   { id: "accordion", label: "Accordion", href: "#accordion" },
   { id: "avatar", label: "Avatar", href: "#avatar" },
-  { id: "catalog-components", label: "Catalog Components", href: "#catalog-components" },
+  { id: "breadcrumbs", label: "Breadcrumbs", href: "#breadcrumbs" },
+  { id: "file-upload", label: "File Upload", href: "#file-upload" },
+  { id: "table", label: "Table", href: "#table" },
   { id: "icons", label: "Icons", href: "#icons" },
   { id: "tabs", label: "Tabs", href: "#tabs" },
   { id: "slideout", label: "Slideout", href: "#slideout" },
@@ -232,9 +244,11 @@ export const navItems: PlaygroundNavItem[] = [
 ]
 
 export const newComponentPageIds = new Set<PlaygroundPage>([
-  "catalog-components",
+  "breadcrumbs",
+  "file-upload",
   "icons",
   "tabs",
+  "table",
   "slideout",
   "steps",
   "onboarding-step",
@@ -293,12 +307,15 @@ export const navGroups: PlaygroundNavGroup[] = [
       "input",
       "select",
       "slider",
+      "progress-slider",
       "textarea",
       "badge",
       "tag",
       "accordion",
       "avatar",
-      "catalog-components",
+      "breadcrumbs",
+      "file-upload",
+      "table",
       "tabs",
       "slideout",
       "steps",
@@ -350,12 +367,15 @@ export const pageIcons: Record<PlaygroundPage, React.ElementType> = {
   input: FileCheckIcon,
   select: SlidersHorizontalIcon,
   slider: SlidersHorizontalIcon,
+  "progress-slider": SlidersHorizontalIcon,
   textarea: FileCheckIcon,
   badge: BadgeCheckIcon,
   tag: PlusIcon,
   accordion: LayersIcon,
   avatar: CircleDotIcon,
-  "catalog-components": ComponentIcon,
+  breadcrumbs: LayersIcon,
+  "file-upload": UploadIcon,
+  table: TablePropertiesIcon,
   icons: Code2Icon,
   tabs: SlidersHorizontalIcon,
   slideout: LayersIcon,

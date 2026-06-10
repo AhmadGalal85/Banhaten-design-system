@@ -19,7 +19,7 @@ The Figma component defines these top-level variants:
 
 ```tsx
 <ActivityFeed
-  rtl={false}
+  dir="ltr"
   items={[
     {
       label: "Label",
@@ -35,7 +35,7 @@ The Figma component defines these top-level variants:
 
 | Prop | Values | Default |
 | --- | --- | --- |
-| `rtl` | `boolean` | `false` |
+| `dir` | `ltr`, `rtl` | `ltr` |
 | `items` | `ActivityFeedItemProps[]` | ten caption items |
 | `avatarSrc` | `string` | local Figma avatar asset |
 | `type` | `caption`, `slot` | `caption` |

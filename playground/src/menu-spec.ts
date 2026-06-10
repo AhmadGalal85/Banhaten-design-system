@@ -8,7 +8,7 @@ export type MenuItemKind =
   | "caption"
   | "divider"
 
-export type MenuItemState = "default" | "hover" | "disabled"
+export type MenuItemState = "default" | "disabled"
 export type MenuDirection = "ltr" | "rtl"
 
 export type MenuItemKindSpec = {
@@ -34,7 +34,6 @@ export const menuItemStates: {
   label: string
 }[] = [
   { id: "default", label: "Default" },
-  { id: "hover", label: "Hover" },
   { id: "disabled", label: "Disabled" },
 ]
 

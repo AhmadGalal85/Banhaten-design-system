@@ -24,42 +24,22 @@ export type TimelineStep = {
 
 export type TimelineItemProps = TimelineStep & {
   className?: string;
+  dir?: "ltr" | "rtl";
   orientation?: TimelineOrientation;
-  rtl?: boolean;
-  rtlCaption?: string;
-  rtlDate?: string;
-  rtlLabel?: string;
   variant?: TimelineVariant;
 };
 
 export type TimelineProps = {
   ariaLabel?: string;
   className?: string;
+  dir?: "ltr" | "rtl";
   orientation?: TimelineOrientation;
-  rtl?: boolean;
-  rtlCaption?: string;
-  rtlDate?: string;
-  rtlLabel?: string;
   steps?: TimelineStep[];
   variant?: TimelineVariant;
 };
 
-const defaultDate = "Mar 15. 2050";
-const defaultLabel = "Label";
-const defaultCaption = "Caption";
-const defaultRtlLabel = "\u0645\u0644\u0635\u0642";
-const defaultRtlCaption = "\u062a\u0633\u0645\u064a\u0629";
-
 function classes(...names: Array<string | false | undefined>) {
   return names.filter(Boolean).join(" ");
-}
-
-function defaultStepsFor(orientation: TimelineOrientation): TimelineStep[] {
-  const count = orientation === "vertical" ? 7 : 6;
-  return Array.from({ length: count }, (_, index) => ({
-    id: `${orientation}-${index}`,
-    state: "finished",
-  }));
 }
 
 function Indicator({
@@ -119,16 +99,13 @@ function Indicator({
 
 export function TimelineItem({
   bottomDate,
-  caption = defaultCaption,
+  caption,
   className,
-  date = defaultDate,
+  date,
+  dir = "ltr",
   icon,
-  label = defaultLabel,
+  label,
   orientation = "vertical",
-  rtl = false,
-  rtlCaption = defaultRtlCaption,
-  rtlDate,
-  rtlLabel = defaultRtlLabel,
   showBottomDate = false,
   showCaption = true,
   showLeadingDate = true,
@@ -139,21 +116,22 @@ export function TimelineItem({
   topDate,
   variant = "default",
 }: TimelineItemProps) {
-  const displayDate = rtl ? (rtlDate ?? date) : date;
-  const displayLabel = rtl ? rtlLabel : label;
-  const displayCaption = rtl ? rtlCaption : caption;
+  const rtl = dir === "rtl";
+  const displayDate = date;
+  const displayLabel = label;
+  const displayCaption = caption;
   const displayTopDate = topDate ?? displayDate;
   const displayBottomDate = bottomDate ?? displayDate;
   const hasPaddingBottom = showPaddingBottom ?? orientation === "vertical";
 
   const body = (
     <span className="ds-timeline__body">
-      {showTopDate && <span className="ds-timeline__date ds-timeline__date--top">{displayTopDate}</span>}
+      {showTopDate && displayTopDate && <span className="ds-timeline__date ds-timeline__date--top">{displayTopDate}</span>}
       <span className="ds-timeline__copy">
-        <span className="ds-timeline__label">{displayLabel}</span>
-        {showCaption && <span className="ds-timeline__caption">{displayCaption}</span>}
+        {displayLabel && <span className="ds-timeline__label">{displayLabel}</span>}
+        {showCaption && displayCaption && <span className="ds-timeline__caption">{displayCaption}</span>}
       </span>
-      {showBottomDate && <span className="ds-timeline__date ds-timeline__date--bottom">{displayBottomDate}</span>}
+      {showBottomDate && displayBottomDate && <span className="ds-timeline__date ds-timeline__date--bottom">{displayBottomDate}</span>}
       {hasPaddingBottom && <span aria-hidden="true" className="ds-timeline__bottom-space" />}
     </span>
   );
@@ -169,7 +147,7 @@ export function TimelineItem({
     />
   );
 
-  const leadingDate = showLeadingDate ? (
+  const leadingDate = showLeadingDate && displayDate ? (
     <span className="ds-timeline__date ds-timeline__date--leading">{displayDate}</span>
   ) : null;
 
@@ -183,7 +161,7 @@ export function TimelineItem({
         rtl ? "ds-timeline-item--rtl" : "ds-timeline-item--ltr",
         className,
       )}
-      dir={rtl ? "rtl" : "ltr"}
+      dir={dir}
       role="listitem"
     >
       {orientation === "vertical" && rtl ? (
@@ -210,17 +188,14 @@ export function TimelineItem({
 }
 
 export function Timeline({
-  ariaLabel = "Timeline",
+  ariaLabel,
   className,
+  dir = "ltr",
   orientation = "vertical",
-  rtl = false,
-  rtlCaption = defaultRtlCaption,
-  rtlDate,
-  rtlLabel = defaultRtlLabel,
-  steps,
+  steps = [],
   variant = "default",
 }: TimelineProps) {
-  const resolvedSteps = steps ?? defaultStepsFor(orientation);
+  const rtl = dir === "rtl";
 
   return (
     <div
@@ -232,18 +207,15 @@ export function Timeline({
         rtl ? "ds-timeline--rtl" : "ds-timeline--ltr",
         className,
       )}
-      dir={rtl ? "rtl" : "ltr"}
+      dir={dir}
       role="list"
     >
-      {resolvedSteps.map((step, index) => (
+      {steps.map((step, index) => (
         <TimelineItem
           {...step}
           key={step.id ?? index}
+          dir={dir}
           orientation={orientation}
-          rtl={rtl}
-          rtlCaption={rtlCaption}
-          rtlDate={rtlDate}
-          rtlLabel={rtlLabel}
           showTopDate={step.showTopDate ?? orientation === "horizontal"}
           showBottomDate={step.showBottomDate ?? false}
           showPaddingBottom={step.showPaddingBottom ?? orientation === "vertical"}

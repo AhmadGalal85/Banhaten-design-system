@@ -1,6 +1,6 @@
 export type SelectSize = "lg" | "md"
 export type SelectVariant = "default" | "soft"
-export type SelectState = "default" | "focused" | "filled" | "error" | "disabled"
+export type SelectState = "default" | "filled" | "error" | "disabled"
 export type SelectDirection = "ltr" | "rtl"
 export type SelectItemType =
   | "default"
@@ -11,7 +11,7 @@ export type SelectItemType =
   | "payment"
   | "dot"
 export type SelectSelectionType = "default" | "checkbox"
-export type SelectItemState = "default" | "hover" | "disabled"
+export type SelectItemState = "default" | "disabled"
 
 export type SelectSizeSpec = {
   id: SelectSize
@@ -38,7 +38,6 @@ export const selectStates: {
   label: string
 }[] = [
   { id: "default", label: "Default" },
-  { id: "focused", label: "Focus" },
   { id: "filled", label: "Filled" },
   { id: "error", label: "Error" },
   { id: "disabled", label: "Disabled" },
@@ -97,7 +96,6 @@ export const selectItemStates: {
   label: string
 }[] = [
   { id: "default", label: "Default" },
-  { id: "hover", label: "Hover" },
   { id: "disabled", label: "Disabled" },
 ]
 

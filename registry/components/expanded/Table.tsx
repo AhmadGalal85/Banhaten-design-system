@@ -3,7 +3,7 @@ import "./table.css";
 
 export type TableDirection = "ltr" | "rtl";
 export type TableSize = "sm" | "lg";
-export type TableRowState = "default" | "hover" | "selected" | "disabled";
+export type TableRowState = "default" | "selected" | "disabled";
 
 export type TableRowBase = {
   id: string;
@@ -56,7 +56,7 @@ export type TableItem =
   | { type: "brandLogoText"; label: string; logoSrc?: string }
   | { type: "payment"; brand: string; label?: string }
   | { type: "image"; label: string; src: string }
-  | { type: "action"; icon: "more"; label: string; onAction?: () => void }
+  | { type: "action"; icon: TableAction["icon"]; label: string; onAction?: () => void }
   | { type: "actionGroup"; actions: TableAction[] };
 
 export type TableProps<Row extends TableRowBase> = {
@@ -204,20 +204,20 @@ function renderTableItem(item: TableItem) {
     case "tags":
       return <TagList items={item.items} maxVisible={item.maxVisible} />;
     case "file":
-      return <IconLabel icon={<FileIcon />} label={item.label ?? "File"} />;
+      return item.label ? <IconLabel icon={<FileIcon />} label={item.label} /> : null;
     case "brandLogoText":
-      return <IconLabel icon={<BrandIcon />} label={item.label} />;
+      return <IconLabel icon={item.logoSrc ? <img alt="" src={item.logoSrc} /> : <BrandIcon />} label={item.label} />;
     case "payment":
       return <IconLabel icon={<PaymentIcon />} label={item.label ?? item.brand} />;
     case "image":
       return <IconLabel icon={<img alt="" src={item.src} />} label={item.label} />;
     case "action":
-      return <IconButton label={item.label} onClick={item.onAction} />;
+      return <IconButton icon={item.icon} label={item.label} onClick={item.onAction} />;
     case "actionGroup":
       return (
         <span className="ds-table-action-group">
           {item.actions.map((action) => (
-            <IconButton key={action.label} label={action.label} onClick={action.onAction} />
+            <IconButton key={action.label} icon={action.icon} label={action.label} onClick={action.onAction} />
           ))}
         </span>
       );
@@ -293,8 +293,8 @@ function BadgeList({ items, maxVisible = items.length }: { items: BadgeItem[]; m
 
   return (
     <span className="ds-table-badges">
-      {visible.map((item) => (
-        <span className={`ds-table-badge ds-table-badge--${item.tone ?? "neutral"}`} key={item.label}>
+      {visible.map((item, index) => (
+        <span className={`ds-table-badge ds-table-badge--${item.tone ?? "neutral"}`} key={`${item.label}-${index}`}>
           {item.dot && <i />}
           {item.label}
         </span>
@@ -310,8 +310,8 @@ function TagList({ items, maxVisible = items.length }: { items: string[]; maxVis
 
   return (
     <span className="ds-table-tags">
-      {visible.map((item) => (
-        <span key={item}>{item}</span>
+      {visible.map((item, index) => (
+        <span key={`${item}-${index}`}>{item}</span>
       ))}
       {overflow > 0 && <span>+{overflow}</span>}
     </span>
@@ -350,12 +350,26 @@ function IconLabel({ icon, label }: { icon: ReactNode; label: string }) {
   );
 }
 
-function IconButton({ label, onClick }: { label: string; onClick?: () => void }) {
+function IconButton({ icon, label, onClick }: { icon: TableAction["icon"]; label: string; onClick?: () => void }) {
   return (
     <button aria-label={label} className="ds-table-icon-button" onClick={onClick} type="button">
-      <MoreIcon />
+      {renderActionIcon(icon)}
     </button>
   );
+}
+
+function renderActionIcon(icon: TableAction["icon"]) {
+  switch (icon) {
+    case "view":
+      return <ViewIcon />;
+    case "edit":
+      return <EditIcon />;
+    case "delete":
+      return <DeleteIcon />;
+    case "more":
+    default:
+      return <MoreIcon />;
+  }
 }
 
 function CheckIcon() {
@@ -378,6 +392,32 @@ function MoreIcon() {
   return (
     <svg aria-hidden="true" viewBox="0 0 20 20">
       <path d="M5 10h.1M10 10h.1M15 10h.1" fill="none" stroke="currentColor" strokeLinecap="round" strokeWidth="2.4" />
+    </svg>
+  );
+}
+
+function ViewIcon() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 20 20">
+      <path d="M2.5 10s2.7-5 7.5-5 7.5 5 7.5 5-2.7 5-7.5 5-7.5-5-7.5-5Z" fill="none" stroke="currentColor" strokeLinejoin="round" strokeWidth="1.5" />
+      <circle cx="10" cy="10" r="2.2" fill="none" stroke="currentColor" strokeWidth="1.5" />
+    </svg>
+  );
+}
+
+function EditIcon() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 20 20">
+      <path d="m4 14.6-.5 2 2-.5L15 6.6 13.5 5 4 14.6Z" fill="none" stroke="currentColor" strokeLinejoin="round" strokeWidth="1.5" />
+      <path d="m12.4 6.1 1.5 1.5" fill="none" stroke="currentColor" strokeLinecap="round" strokeWidth="1.5" />
+    </svg>
+  );
+}
+
+function DeleteIcon() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 20 20">
+      <path d="M4 6h12M8 6V4h4v2m-6 0 .7 10h6.6L14 6" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" />
     </svg>
   );
 }

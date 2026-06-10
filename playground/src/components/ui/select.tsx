@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import * as SelectPrimitive from "@radix-ui/react-select"
 import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@/lib/utils"
@@ -12,15 +13,13 @@ import {
   SelectItemFlag,
   SelectItemPaymentIcon,
   SelectItemStatusDot,
-  selectContent,
   type SelectItemType,
   type SelectStatusTone,
 } from "./select-content"
 
 type SelectSize = "lg" | "md"
-type SelectVisualState = "default" | "filled" | "focused" | "error" | "disabled"
+type SelectVisualState = "default" | "filled" | "error" | "disabled"
 type SelectVariant = "default" | "soft"
-type SelectItemState = "default" | "hover" | "disabled"
 type SelectSelectionType = "default" | "checkbox"
 
 const selectRoot = cva(
@@ -53,8 +52,6 @@ const selectTrigger = cva(
       state: {
         default: "",
         filled: "",
-        focused:
-          "shadow-[var(--shadow-select-focus-ring)]",
         error:
           "[--bh-select-trigger-border-current:var(--bh-select-trigger-border-error)] shadow-[var(--shadow-select-trigger)] focus-visible:shadow-[var(--shadow-select-danger-focus-ring)]",
         disabled:
@@ -92,9 +89,6 @@ const selectMenuItem = cva(
     variants: {
       state: {
         default: "",
-        hover:
-          "[&>[data-slot=select-menu-item-content]]:bg-[var(--bh-select-item-hover-bg)]",
-        disabled: "",
       },
     },
     defaultVariants: {
@@ -122,8 +116,11 @@ const selectMenuItemContent = cva(
   }
 )
 
+const SelectRadixItemContext = React.createContext(false)
+
 type SelectProps = Omit<React.ComponentProps<"div">, "children" | "dir"> & {
   children?: React.ReactNode
+  defaultSelectValue?: string
   dir?: "ltr" | "rtl" | "auto"
   errorMessage?: React.ReactNode
   expandIcon?: React.ReactNode | false
@@ -138,17 +135,13 @@ type SelectProps = Omit<React.ComponentProps<"div">, "children" | "dir"> & {
   isRequired?: boolean
   label?: React.ReactNode
   leadingIcon?: React.ReactNode
+  onOpenChange?: (open: boolean) => void
   onTriggerClick?: React.MouseEventHandler<HTMLButtonElement>
+  onValueChange?: (value: string) => void
   open?: boolean
   optionalText?: React.ReactNode
   placeholder?: React.ReactNode
-  rtl?: boolean
-  rtlErrorMessage?: React.ReactNode
-  rtlHelperText?: React.ReactNode
-  rtlLabel?: React.ReactNode
-  rtlOptionalText?: React.ReactNode
-  rtlPlaceholder?: React.ReactNode
-  rtlValue?: React.ReactNode
+  selectValue?: string
   size?: SelectSize
   state?: SelectVisualState
   triggerClassName?: string
@@ -171,34 +164,31 @@ type SelectProps = Omit<React.ComponentProps<"div">, "children" | "dir"> & {
   variant?: SelectVariant
 }
 
-function Select({
+const Select = React.forwardRef<HTMLDivElement, SelectProps>(function Select({
   children,
   className,
+  defaultSelectValue,
   dir,
-  errorMessage = selectContent.errorMessage.ltr,
+  errorMessage,
   expandIcon,
   hasHelperIcon = false,
-  hasHelperText = true,
+  hasHelperText,
   hasInformationIcon = false,
-  hasLabel = true,
+  hasLabel,
   hasLeadingIcon = true,
   hasTrailingIcon = true,
-  helperText = selectContent.helperText.ltr,
+  helperText,
   isOptional = false,
   isRequired = false,
-  label = selectContent.label.ltr,
+  label,
   leadingIcon,
+  onOpenChange,
   onTriggerClick,
+  onValueChange,
   open,
-  optionalText = selectContent.optionalText.ltr,
-  placeholder = selectContent.placeholder.ltr,
-  rtl = false,
-  rtlErrorMessage = selectContent.errorMessage.rtl,
-  rtlHelperText = selectContent.helperText.rtl,
-  rtlLabel = selectContent.label.rtl,
-  rtlOptionalText = selectContent.optionalText.rtl,
-  rtlPlaceholder = selectContent.placeholder.rtl,
-  rtlValue = selectContent.filledValue.rtl,
+  optionalText,
+  placeholder,
+  selectValue,
   size = "lg",
   state = "default",
   triggerClassName,
@@ -208,104 +198,148 @@ function Select({
   value,
   variant = "default",
   ...props
-}: SelectProps) {
+}, ref) {
   const generatedId = React.useId()
-  const resolvedDir = rtl ? "rtl" : dir
-  const isRtl = resolvedDir === "rtl"
+  const resolvedDir = dir
   const triggerVisualState = triggerProps?.disabled ? "disabled" : state
   const isError = triggerVisualState === "error"
-  const selectedValue =
-    value ??
-    (triggerVisualState === "filled"
-      ? isRtl
-        ? rtlValue
-        : selectContent.filledValue.ltr
-      : undefined)
-  const selectedPlaceholder = isRtl ? rtlPlaceholder : placeholder
-  const selectedLabel = isRtl ? rtlLabel : label
-  const selectedOptional = isRtl ? rtlOptionalText : optionalText
-  const selectedHelper = isError
-    ? isRtl
-      ? rtlErrorMessage
-      : errorMessage
-    : isRtl
-      ? rtlHelperText
-      : helperText
-  const shouldRenderMenu = open ?? (triggerVisualState === "focused" && Boolean(children))
+  const selectedValue = value
+  const selectedPlaceholder = placeholder
+  const selectedLabel = label
+  const selectedOptional = optionalText
+  const selectedHelper = isError ? errorMessage : helperText
+  const shouldRenderLabel = hasLabel ?? hasRenderableContent(selectedLabel)
+  const shouldRenderHelperText =
+    hasHelperText ?? hasRenderableContent(selectedHelper)
+  const shouldRenderMenu = React.Children.count(children) > 0
   const selectId = triggerId || generatedId
   const helperId = `${selectId}-helper`
+  const rootOpenProps =
+    open === undefined ? { onOpenChange } : { open, onOpenChange }
 
   return (
-    <SelectRoot
-      data-state={triggerVisualState}
-      data-variant={variant}
-      dir={resolvedDir}
-      className={className}
+    <SelectPrimitive.Root
+      defaultValue={defaultSelectValue}
+      dir={resolvedDir === "auto" ? undefined : resolvedDir}
+      disabled={triggerVisualState === "disabled"}
+      onValueChange={onValueChange}
+      value={selectValue}
+      {...rootOpenProps}
+    >
+      <SelectRoot
+        data-state={triggerVisualState}
+        data-variant={variant}
+        dir={resolvedDir}
+        ref={ref}
+        className={className}
+        {...props}
+      >
+        {shouldRenderLabel ? (
+          <SelectLabel
+            hasInformationIcon={hasInformationIcon}
+            htmlFor={selectId}
+            isOptional={isOptional}
+            isRequired={isRequired}
+            optionalText={selectedOptional}
+          >
+            {selectedLabel}
+          </SelectLabel>
+        ) : null}
+
+        <div data-slot="select-control" className="relative w-full">
+          <SelectPrimitive.Trigger asChild>
+            <SelectTrigger
+              aria-describedby={shouldRenderHelperText ? helperId : undefined}
+              aria-expanded={open || undefined}
+              aria-haspopup="listbox"
+              aria-invalid={isError || undefined}
+              expandIcon={expandIcon}
+              id={selectId}
+              leadingIcon={hasLeadingIcon ? leadingIcon : false}
+              onClick={onTriggerClick}
+              placeholder={selectedPlaceholder}
+              size={size}
+              state={triggerVisualState}
+              trailingIcon={hasTrailingIcon ? trailingIcon : false}
+              value={selectedValue}
+              variant={variant}
+              className={triggerClassName}
+              {...triggerProps}
+            />
+          </SelectPrimitive.Trigger>
+
+          {shouldRenderMenu ? (
+            <RadixSelectMenuContent forceMount={open === true || undefined}>
+              {children}
+            </RadixSelectMenuContent>
+          ) : null}
+        </div>
+
+        {shouldRenderHelperText ? (
+          <SelectHelperText
+            hasIcon={hasHelperIcon}
+            id={helperId}
+            type={isError ? "error" : "default"}
+          >
+            {selectedHelper}
+          </SelectHelperText>
+        ) : null}
+      </SelectRoot>
+    </SelectPrimitive.Root>
+  )
+})
+
+type RadixSelectMenuContentProps = React.ComponentProps<typeof SelectPrimitive.Content>
+
+function RadixSelectMenuContent({
+  children,
+  className,
+  position = "popper",
+  sideOffset = 4,
+  ...props
+}: RadixSelectMenuContentProps) {
+  return (
+    <SelectPrimitive.Content
+      asChild
+      position={position}
+      sideOffset={sideOffset}
       {...props}
     >
-      {hasLabel ? (
-        <SelectLabel
-          hasInformationIcon={hasInformationIcon}
-          htmlFor={selectId}
-          isOptional={isOptional}
-          isRequired={isRequired}
-          optionalText={selectedOptional}
-        >
-          {selectedLabel}
-        </SelectLabel>
-      ) : null}
-
-      <div data-slot="select-control" className="relative w-full">
-        <SelectTrigger
-          aria-describedby={hasHelperText ? helperId : undefined}
-          aria-expanded={shouldRenderMenu || undefined}
-          aria-haspopup="listbox"
-          aria-invalid={isError || undefined}
-          expandIcon={expandIcon}
-          id={selectId}
-          leadingIcon={hasLeadingIcon ? leadingIcon : false}
-          onClick={onTriggerClick}
-          placeholder={selectedPlaceholder}
-          size={size}
-          state={triggerVisualState}
-          trailingIcon={hasTrailingIcon ? trailingIcon : false}
-          value={selectedValue}
-          variant={variant}
-          className={triggerClassName}
-          {...triggerProps}
-        />
-
-        {shouldRenderMenu ? (
-          <SelectMenu className="absolute start-0 top-[calc(100%+var(--bh-select-menu-offset))] z-20 w-full">
-            {children}
-          </SelectMenu>
-        ) : null}
+      <div
+        data-slot="select-menu"
+        className={cn(
+          selectMenu(),
+          "absolute start-0 top-[calc(100%+var(--bh-select-menu-offset))] z-20 w-full",
+          className
+        )}
+      >
+        <SelectPrimitive.Viewport asChild>
+          <div data-slot="select-menu-list" className={selectMenuList()}>
+            <SelectRadixItemContext.Provider value>
+              {children}
+            </SelectRadixItemContext.Provider>
+          </div>
+        </SelectPrimitive.Viewport>
       </div>
-
-      {hasHelperText ? (
-        <SelectHelperText
-          hasIcon={hasHelperIcon}
-          id={helperId}
-          type={isError ? "error" : "default"}
-        >
-          {selectedHelper}
-        </SelectHelperText>
-      ) : null}
-    </SelectRoot>
+    </SelectPrimitive.Content>
   )
 }
 
 type SelectRootProps = React.ComponentProps<"div">
 
-function SelectRoot({ className, ...props }: SelectRootProps) {
+const SelectRoot = React.forwardRef<HTMLDivElement, SelectRootProps>(function SelectRoot(
+  { className, ...props },
+  ref
+) {
   return (
     <div
       data-slot="select-root"
+      ref={ref}
       className={cn(selectRoot(), className)}
       {...props}
     />
   )
-}
+})
 
 type SelectLabelProps = React.ComponentProps<"label"> & {
   hasInformationIcon?: boolean
@@ -320,7 +354,7 @@ function SelectLabel({
   hasInformationIcon = false,
   isOptional = false,
   isRequired = false,
-  optionalText = selectContent.optionalText.ltr,
+  optionalText,
   ...props
 }: SelectLabelProps) {
   return (
@@ -348,7 +382,7 @@ function SelectLabel({
           *
         </span>
       ) : null}
-      {isOptional ? (
+      {isOptional && hasRenderableContent(optionalText) ? (
         <span
           data-slot="select-label-optional"
           dir="auto"
@@ -364,6 +398,15 @@ function SelectLabel({
         />
       ) : null}
     </label>
+  )
+}
+
+function hasRenderableContent(content: React.ReactNode) {
+  return (
+    content !== undefined &&
+    content !== null &&
+    content !== false &&
+    content !== ""
   )
 }
 
@@ -430,7 +473,7 @@ const SelectTrigger = React.forwardRef<HTMLButtonElement, SelectTriggerProps>(
       disabled,
       expandIcon,
       leadingIcon,
-      placeholder = selectContent.placeholder.ltr,
+      placeholder,
       size = "lg",
       state,
       trailingIcon,
@@ -518,11 +561,57 @@ SelectTrigger.displayName = "SelectTrigger"
 
 type SelectMenuProps = React.ComponentProps<"div">
 
-function SelectMenu({ children, className, ...props }: SelectMenuProps) {
+const SelectMenu = React.forwardRef<HTMLDivElement, SelectMenuProps>(function SelectMenu(
+  { children, className, onKeyDown, role, ...props },
+  ref
+) {
+  const handleKeyDown = React.useCallback(
+    (event: React.KeyboardEvent<HTMLDivElement>) => {
+      onKeyDown?.(event)
+      if (event.defaultPrevented) return
+
+      if (event.key === "Escape") {
+        event.currentTarget.blur()
+        return
+      }
+
+      if (
+        event.key !== "ArrowDown" &&
+        event.key !== "ArrowUp" &&
+        event.key !== "Home" &&
+        event.key !== "End"
+      ) {
+        return
+      }
+
+      const items = getFocusableSelectItems(event.currentTarget)
+      if (items.length === 0) return
+
+      event.preventDefault()
+
+      const activeItem = event.currentTarget.ownerDocument.activeElement
+      const currentIndex =
+        activeItem instanceof HTMLElement ? items.indexOf(activeItem) : -1
+      let nextIndex = currentIndex
+
+      if (event.key === "Home") nextIndex = 0
+      if (event.key === "End") nextIndex = items.length - 1
+      if (event.key === "ArrowDown") nextIndex = (currentIndex + 1) % items.length
+      if (event.key === "ArrowUp") {
+        nextIndex = currentIndex <= 0 ? items.length - 1 : currentIndex - 1
+      }
+
+      items[nextIndex]?.focus()
+    },
+    [onKeyDown]
+  )
+
   return (
     <div
       data-slot="select-menu"
-      role={props.role || "listbox"}
+      onKeyDown={handleKeyDown}
+      ref={ref}
+      role={role || "listbox"}
       className={cn(selectMenu(), className)}
       {...props}
     >
@@ -531,17 +620,17 @@ function SelectMenu({ children, className, ...props }: SelectMenuProps) {
       </div>
     </div>
   )
-}
+})
 
 type SelectMenuItemBaseProps = Omit<
   React.ComponentProps<"button">,
-  "children" | "type"
+  "children" | "type" | "value"
 > & {
   addonText?: React.ReactNode
   children?: React.ReactNode
   label?: React.ReactNode
-  state?: SelectItemState
   type?: "button" | "submit" | "reset"
+  value?: string
 }
 
 type SelectMenuItemMediaProps =
@@ -568,7 +657,7 @@ type SelectMenuItemProps = SelectMenuItemBaseProps &
     | SelectMenuItemDynamicProps
   )
 
-function SelectMenuItem({
+const SelectMenuItem = React.forwardRef<HTMLButtonElement, SelectMenuItemProps>(function SelectMenuItem({
   addonText,
   children,
   className,
@@ -579,24 +668,35 @@ function SelectMenuItem({
   role,
   selected = false,
   selectionType = "default",
-  state = "default",
   type = "button",
+  value,
   ...props
-}: SelectMenuItemProps) {
-  const isDisabled = disabled || state === "disabled"
-  const itemState = isDisabled ? "disabled" : state
+}, ref) {
+  const inRadixSelect = React.useContext(SelectRadixItemContext)
+  const generatedValue = React.useId()
+  const isDisabled = disabled
   const selectedWithEndCheck = selected && selectionType === "default"
   const resolvedRole =
     role || (selectionType === "checkbox" ? "menuitemcheckbox" : "option")
   const selectedMedia =
     media === false ? null : media ?? getDefaultSelectItemMedia(itemType)
   const content = label ?? children
+  const itemValue =
+    value ??
+    (typeof content === "string" || typeof content === "number"
+      ? String(content)
+      : generatedValue)
+  const itemTextValue =
+    typeof content === "string" || typeof content === "number"
+      ? String(content)
+      : undefined
 
-  return (
+  const item = (
     <button
       aria-checked={
         selectionType === "checkbox" ? Boolean(selected) : undefined
       }
+      aria-disabled={isDisabled || undefined}
       aria-selected={
         selectionType === "default" ? Boolean(selected) : undefined
       }
@@ -605,11 +705,11 @@ function SelectMenuItem({
       data-selected={selected ? "true" : "false"}
       data-selection-type={selectionType}
       data-slot="select-menu-item"
-      data-state={itemState}
       disabled={isDisabled}
+      ref={ref}
       role={resolvedRole}
       type={type}
-      className={cn(selectMenuItem({ state: itemState }), className)}
+      className={cn(selectMenuItem(), className)}
       {...props}
     >
       <span
@@ -653,7 +753,7 @@ function SelectMenuItem({
           <span
             data-slot="select-menu-item-addon"
             dir="auto"
-            className="min-w-0 shrink-0 truncate text-start text-[length:var(--bh-text-body-2xs-regular-font-size)] font-[var(--bh-text-body-2xs-regular-font-weight)] leading-[var(--bh-text-body-2xs-regular-line-height)] tracking-[var(--bh-text-body-2xs-regular-letter-spacing)] text-[var(--bh-content-muted)] group-data-[state=hover]/select-menu-item:text-[var(--bh-content-subtle)] group-data-[disabled=true]/select-menu-item:text-[var(--bh-content-disabled)]"
+            className="min-w-0 shrink-0 truncate text-start text-[length:var(--bh-text-body-2xs-regular-font-size)] font-[var(--bh-text-body-2xs-regular-font-weight)] leading-[var(--bh-text-body-2xs-regular-line-height)] tracking-[var(--bh-text-body-2xs-regular-letter-spacing)] text-[var(--bh-content-muted)] group-hover/select-menu-item:text-[var(--bh-content-subtle)] group-focus-visible/select-menu-item:text-[var(--bh-content-subtle)] group-data-[disabled=true]/select-menu-item:text-[var(--bh-content-disabled)]"
           >
             {addonText}
           </span>
@@ -671,6 +771,27 @@ function SelectMenuItem({
       ) : null}
     </button>
   )
+
+  if (!inRadixSelect) return item
+
+  return (
+    <SelectPrimitive.Item
+      asChild
+      disabled={isDisabled}
+      textValue={itemTextValue}
+      value={itemValue}
+    >
+      {item}
+    </SelectPrimitive.Item>
+  )
+})
+
+function getFocusableSelectItems(root: HTMLElement) {
+  return Array.from(
+    root.querySelectorAll<HTMLElement>(
+      '[role="option"]:not([aria-disabled="true"]), [role="menuitemcheckbox"]:not([aria-disabled="true"])'
+    )
+  ).filter((item) => !item.hasAttribute("disabled"))
 }
 
 type SelectCheckboxIndicatorProps = {
@@ -735,7 +856,6 @@ export {
   selectTrigger,
 }
 export type {
-  SelectItemState,
   SelectItemType,
   SelectMenuItemProps,
   SelectProps,

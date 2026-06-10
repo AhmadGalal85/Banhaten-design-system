@@ -121,7 +121,7 @@
   background: var(--bh-interactive-ghost-hover);
 }
 
-.ds-tag--hover {
+.ds-tag:hover {
   --tag-bg: var(--bh-interactive-ghost-hover);
 }
 
@@ -131,7 +131,7 @@
   --tag-color: var(--bh-content-brand-default);
 }
 
-.ds-tag--focused {
+.ds-tag:focus-visible {
   --tag-border: var(--bh-border-brand-strong);
   box-shadow: var(--shadow-button-focus);
 }

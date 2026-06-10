@@ -41,7 +41,7 @@ export function RadioCardPage({
       <section id="radio-card-matrix" className="border-b border-border py-8">
         <SectionHeader
           title="Figma Matrix"
-          description="All 56 variants from the Radio Card component set: seven types, default, hover, active, disabled, and both LTR and RTL layout orders."
+          description="All semantic variants from the Radio Card component set: seven types, default, active, disabled, and both LTR and RTL layout orders. Hover styling is native."
         />
 
         <div className="mt-5 grid gap-5 2xl:grid-cols-2">
@@ -261,8 +261,25 @@ function RadioCardPreview({
   direction: RadioCardDirection
   dataAudit?: boolean
 }) {
+  const demoProps =
+    direction === "rtl"
+      ? {
+          description:
+            "\u0648\u0635\u0641 \u0628\u0637\u0627\u0642\u0629 \u0645\u0631\u0628\u0639 \u0627\u0644\u0627\u062e\u062a\u064a\u0627\u0631",
+          label: "\u0627\u0644\u062a\u0633\u0645\u064a\u0629",
+          supportDescription: "\u0648\u0635\u0641 \u062f\u0627\u0639\u0645",
+          supportLabel: "\u062f\u0639\u0645",
+        }
+      : {
+          description: "checkbox card description",
+          label: "Label",
+          supportDescription: "Support Description",
+          supportLabel: "Support",
+        }
+
   return (
     <RadioCard
+      {...demoProps}
       data-audit-radio-card={dataAudit ? true : undefined}
       checked={state === "active"}
       direction={direction}

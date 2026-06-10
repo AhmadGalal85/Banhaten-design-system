@@ -1,16 +1,16 @@
 .ds-page-header {
-  --page-header-border-default: var(--border-default, rgba(22, 64, 112, 0.15));
-  --page-header-content-brand: var(--content-brand-default, #245ded);
-  --page-header-content-default: var(--content-default, #101b2e);
-  --page-header-content-heading: var(--content-heading, #000000);
-  --page-header-content-muted: var(--content-muted, #7f8c9e);
-  --page-header-content-subtle: var(--content-subtle, #4e596e);
-  --page-header-interactive-secondary: var(--interactive-secondary-default, #f9fbfc);
-  --page-header-control-radius: var(--control-default, 8px);
-  --page-header-space-xs: var(--space-xs-4, 4px);
-  --page-header-space-md: var(--space-md-8, 8px);
-  --page-header-space-lg: var(--space-lg-10, 10px);
-  --page-header-space-3xl: var(--space-3xl-16, 16px);
+  --page-header-border-default: var(--bh-border-default, rgba(22, 64, 112, 0.15));
+  --page-header-content-brand: var(--bh-content-brand-default, #245ded);
+  --page-header-content-default: var(--bh-content-default, #101b2e);
+  --page-header-content-heading: var(--bh-content-default, #000000);
+  --page-header-content-muted: var(--bh-content-muted, #7f8c9e);
+  --page-header-content-subtle: var(--bh-content-subtle, #4e596e);
+  --page-header-interactive-secondary: var(--bh-interactive-secondary-default, #f9fbfc);
+  --page-header-control-radius: var(--bh-control-default, 8px);
+  --page-header-space-xs: var(--bh-space-xs-4, 4px);
+  --page-header-space-md: var(--bh-space-md-8, 8px);
+  --page-header-space-lg: var(--bh-space-lg-10, 10px);
+  --page-header-space-3xl: var(--bh-space-3xl-16, 16px);
 
   box-sizing: border-box;
   width: 100%;
@@ -20,7 +20,7 @@
   gap: 16px;
   padding-block: 20px;
   color: var(--page-header-content-default);
-  font-family: var(--font-family, "Inter"), Arial, sans-serif;
+  font-family: var(--bh-font-family, "Inter"), Arial, sans-serif;
   letter-spacing: 0;
 }
 
@@ -232,7 +232,7 @@
 }
 
 .ds-page-header[dir="rtl"] {
-  font-family: var(--font-family-arabic, "Noto Sans Arabic"), var(--font-family, "Inter"), Arial, sans-serif;
+  font-family: var(--bh-font-family-arabic, "Noto Sans Arabic"), var(--bh-font-family, "Inter"), Arial, sans-serif;
 }
 
 .ds-page-header[dir="rtl"] .ds-page-header__topline,

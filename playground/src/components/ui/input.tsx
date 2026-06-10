@@ -68,13 +68,6 @@ type InputCommonProps = InputNativeProps & {
   leadingIcon?: React.ReactNode
   message?: React.ReactNode
   optionalText?: React.ReactNode
-  rtl?: boolean
-  rtlErrorMessage?: React.ReactNode
-  rtlLabel?: React.ReactNode
-  rtlMessage?: React.ReactNode
-  rtlOptionalText?: React.ReactNode
-  rtlPlaceholder?: string
-  rtlValueText?: string
   size?: InputSize
   state?: InputVisualState
   trailingIcon?: React.ReactNode
@@ -109,8 +102,6 @@ const inputSurface = cva(
           "shadow-[var(--shadow-input)]",
         filled:
           "shadow-[var(--shadow-input)]",
-        focused:
-          "shadow-[var(--shadow-input-focus-ring)]",
         error:
           "[--bh-input-border:var(--bh-border-danger-strong)] shadow-[var(--shadow-input)] focus-within:shadow-[var(--shadow-input)]",
         disabled:
@@ -229,44 +220,37 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
       inlineTagsClassName,
       labelClassName,
       surfaceClassName,
-      buttonLabel = inputCopy.button,
+      buttonLabel,
       defaultValue,
       dir,
       disabled,
-      errorMessage = inputCopy.errorMessage.ltr,
-      hasHelperText = true,
+      errorMessage,
+      hasHelperText,
       hasInformationIcon = true,
-      hasLabel = true,
+      hasLabel,
       id,
-      inlineLeadingAddon = inputCopy.addOn.leading,
-      inlineTrailingAddon = inputCopy.addOn.trailing,
+      inlineLeadingAddon,
+      inlineTrailingAddon,
       isOptional = false,
       isRequired = false,
       kind = "default",
-      label = inputCopy.label.ltr,
-      leadingAddon = inputCopy.addOn.leading,
+      label,
+      leadingAddon,
       leadingIcon,
-      message = inputCopy.message.ltr,
-      optionalText = inputCopy.optionalText.ltr,
+      message,
+      optionalText,
       placeholder,
-      quantityLabel = inputCopy.quantityLabel,
+      quantityLabel,
       readOnly,
       required,
-      rtl = false,
-      rtlErrorMessage = inputCopy.errorMessage.rtl,
-      rtlLabel = inputCopy.label.rtl,
-      rtlMessage = inputCopy.message.rtl,
-      rtlOptionalText = inputCopy.optionalText.rtl,
-      rtlPlaceholder,
-      rtlValueText = inputCopy.value.rtl,
       shortcut = inputCopy.shortcut,
       size = "lg",
       state = "default",
       tags,
-      trailingAddon = inputCopy.addOn.trailing,
+      trailingAddon,
       trailingIcon,
       value,
-      valueText = inputCopy.value.ltr,
+      valueText,
       variant = "default",
       ...props
     },
@@ -276,24 +260,19 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
     const inputId = id || generatedId
     const helperId = `${inputId}-helper`
     const inputRef = React.useRef<HTMLInputElement | null>(null)
-    const resolvedDir = rtl ? "rtl" : dir
-    const isRtl = resolvedDir === "rtl"
+    const resolvedDir = dir
     const visualState = disabled ? "disabled" : state
     const isDisabled = visualState === "disabled"
     const isInvalid = visualState === "error" && !isDisabled
-    const isFocused = visualState === "focused"
     const isTagInput = kind === "tags" || kind === "inline-tags"
+    const selectedLabel = label
+    const selectedOptionalText = optionalText
     const inferredPlaceholder = getInputPlaceholder({
-      isRtl,
-      isTagInput,
       placeholder,
-      rtlPlaceholder,
     })
     const inferredDefaultValue = getInputDefaultValue({
       defaultValue,
-      isRtl,
       isTagInput,
-      rtlValueText,
       state: visualState,
       value,
       valueText,
@@ -301,12 +280,12 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
     const helperText = getInputHelperText({
       errorMessage,
       isInvalid,
-      isRtl,
       message,
-      rtlErrorMessage,
-      rtlMessage,
     })
-    const selectedTags = getInputTags({ isRtl, kind, state: visualState, tags })
+    const shouldRenderLabel = hasLabel ?? hasRenderableContent(selectedLabel)
+    const shouldRenderHelperText =
+      hasHelperText ?? hasRenderableContent(helperText)
+    const selectedTags = getInputTags({ kind, tags })
 
     function focusInput() {
       if (!isDisabled) inputRef.current?.focus()
@@ -332,14 +311,14 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
         dir={resolvedDir}
         className={cn(inputRoot(), className)}
       >
-        {hasLabel ? (
+        {shouldRenderLabel ? (
           <InputLabel
             className={labelClassName}
             htmlFor={inputId}
             isOptional={isOptional}
             isRequired={isRequired || Boolean(required)}
-            label={isRtl ? rtlLabel : label}
-            optionalText={isRtl ? rtlOptionalText : optionalText}
+            label={selectedLabel}
+            optionalText={selectedOptionalText}
           />
         ) : null}
 
@@ -347,7 +326,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
           data-slot="input-body"
           className={cn(
             "grid",
-            hasLabel && "mt-[var(--bh-input-label-gap)]",
+            shouldRenderLabel && "mt-[var(--bh-input-label-gap)]",
             selectedTags.inline.length > 0
               ? "gap-[var(--bh-input-inline-tags-gap)]"
               : "gap-[var(--bh-input-helper-gap)]"
@@ -381,7 +360,8 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
                 <InputLeadingIcon disabled={isDisabled} icon={leadingIcon} />
               ) : null}
 
-              {kind === "inline-add-on" ? (
+              {kind === "inline-add-on" &&
+              hasRenderableContent(inlineLeadingAddon) ? (
                 <InputInlineAddon disabled={isDisabled}>
                   {inlineLeadingAddon}
                 </InputInlineAddon>
@@ -392,7 +372,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
               ) : null}
 
               <input
-                aria-describedby={hasHelperText ? helperId : undefined}
+                aria-describedby={shouldRenderHelperText ? helperId : undefined}
                 aria-invalid={isInvalid || undefined}
                 data-slot="input-control"
                 data-state={visualState}
@@ -400,7 +380,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
                 disabled={isDisabled}
                 id={inputId}
                 placeholder={inferredPlaceholder}
-                readOnly={readOnly || isFocused}
+                readOnly={readOnly}
                 ref={setInputRef}
                 required={required}
                 value={value}
@@ -408,7 +388,8 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
                 {...props}
               />
 
-              {kind === "inline-add-on" ? (
+              {kind === "inline-add-on" &&
+              hasRenderableContent(inlineTrailingAddon) ? (
                 <InputInlineAddon disabled={isDisabled}>
                   {inlineTrailingAddon}
                 </InputInlineAddon>
@@ -446,7 +427,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
             />
           ) : null}
 
-          {hasHelperText ? (
+          {shouldRenderHelperText ? (
             <InputHelperText
               className={helperClassName}
               id={helperId}
@@ -502,7 +483,7 @@ function InputLabel({
           *
         </span>
       ) : null}
-      {isOptional ? (
+      {isOptional && hasRenderableContent(optionalText) ? (
         <span
           data-slot="input-label-optional"
           dir="auto"
@@ -512,6 +493,15 @@ function InputLabel({
         </span>
       ) : null}
     </label>
+  )
+}
+
+function hasRenderableContent(content: React.ReactNode) {
+  return (
+    content !== undefined &&
+    content !== null &&
+    content !== false &&
+    content !== ""
   )
 }
 
@@ -710,12 +700,12 @@ function InputSegment({
 }
 
 type InputSegmentRenderContext = {
-  buttonLabel: React.ReactNode
+  buttonLabel?: React.ReactNode
   disabled: boolean
   kind: InputKind
-  leadingAddon: React.ReactNode
-  quantityLabel: React.ReactNode
-  trailingAddon: React.ReactNode
+  leadingAddon?: React.ReactNode
+  quantityLabel?: React.ReactNode
+  trailingAddon?: React.ReactNode
 }
 
 type InputSegmentRenderer = (
@@ -723,16 +713,18 @@ type InputSegmentRenderer = (
 ) => React.ReactNode
 
 const leadingSegmentRenderers: Partial<Record<InputKind, InputSegmentRenderer>> = {
-  "add-on": ({ disabled, leadingAddon }) => (
-    <InputSegment disabled={disabled} side="leading">
-      {leadingAddon}
-    </InputSegment>
-  ),
-  "leading-button": ({ buttonLabel, disabled }) => (
-    <InputSegment disabled={disabled} interactive side="leading">
-      {buttonLabel}
-    </InputSegment>
-  ),
+  "add-on": ({ disabled, leadingAddon }) =>
+    hasRenderableContent(leadingAddon) ? (
+      <InputSegment disabled={disabled} side="leading">
+        {leadingAddon}
+      </InputSegment>
+    ) : null,
+  "leading-button": ({ buttonLabel, disabled }) =>
+    hasRenderableContent(buttonLabel) ? (
+      <InputSegment disabled={disabled} interactive side="leading">
+        {buttonLabel}
+      </InputSegment>
+    ) : null,
   "leading-dropdown": ({ buttonLabel, disabled }) => (
     <InputSegment disabled={disabled} interactive side="leading">
       {buttonLabel}
@@ -742,22 +734,26 @@ const leadingSegmentRenderers: Partial<Record<InputKind, InputSegmentRenderer>> 
   "quantity-2": ({ disabled, quantityLabel }) => (
     <InputSegment disabled={disabled} interactive side="leading">
       <MinusIcon />
-      <span className="sr-only">{quantityLabel}</span>
+      {hasRenderableContent(quantityLabel) ? (
+        <span className="sr-only">{quantityLabel}</span>
+      ) : null}
     </InputSegment>
   ),
 }
 
 const trailingSegmentRenderers: Partial<Record<InputKind, InputSegmentRenderer>> = {
-  "add-on": ({ disabled, trailingAddon }) => (
-    <InputSegment disabled={disabled} side="trailing">
-      {trailingAddon}
-    </InputSegment>
-  ),
-  "trailing-button": ({ buttonLabel, disabled }) => (
-    <InputSegment disabled={disabled} interactive side="trailing">
-      {buttonLabel}
-    </InputSegment>
-  ),
+  "add-on": ({ disabled, trailingAddon }) =>
+    hasRenderableContent(trailingAddon) ? (
+      <InputSegment disabled={disabled} side="trailing">
+        {trailingAddon}
+      </InputSegment>
+    ) : null,
+  "trailing-button": ({ buttonLabel, disabled }) =>
+    hasRenderableContent(buttonLabel) ? (
+      <InputSegment disabled={disabled} interactive side="trailing">
+        {buttonLabel}
+      </InputSegment>
+    ) : null,
   "trailing-dropdown": ({ buttonLabel, disabled }) => (
     <InputSegment disabled={disabled} interactive side="trailing">
       {buttonLabel}

@@ -105,7 +105,7 @@ export function SocialButtonPage({
       <section id="social-button-states" className="border-b border-border py-8">
         <SectionHeader
           title="Interaction States"
-          description="Default, hover, and focused states from the Figma component set. Focused outlined buttons use the active theme focus border and 4px focus ring."
+          description="Default and disabled states from the Figma component set. Hover and focus-visible styling are native CSS states."
         />
 
         <div className="mt-5 grid gap-4 xl:grid-cols-2">
@@ -257,13 +257,11 @@ function SocialButtonZoomInspector({
   const selectedPlatform =
     socialButtonPlatforms.find((item) => item.id === platform) ||
     socialButtonPlatforms[0]
-  const stateAttr = state === "default" ? undefined : state
   const label =
     direction === "rtl" ? selectedPlatform.labelAr : selectedPlatform.labelEn
   const expectedWidth =
     size === "icon" ? 36 : selectedPlatform.width[direction]
-  const shadowToken =
-    state === "focused" ? "--shadow-social-button-focus" : "--shadow-social-button"
+  const shadowToken = "--shadow-social-button"
 
   return (
     <ComponentInspector
@@ -397,7 +395,7 @@ function SocialButtonZoomInspector({
       >
         <SocialButton
           data-audit-social-button
-          data-state={stateAttr}
+          disabled={state === "disabled"}
           label={label}
           platform={platform}
           size={size}
@@ -435,12 +433,10 @@ function SocialButtonStatePreview({
   state: SocialButtonState
   size?: SocialButtonSize
 }) {
-  const stateAttr = state === "default" ? undefined : state
-
   return (
     <SocialButton
       data-audit-social-button
-      data-state={stateAttr}
+      disabled={state === "disabled"}
       label={platform.labelEn}
       platform={platform.id}
       size={size}

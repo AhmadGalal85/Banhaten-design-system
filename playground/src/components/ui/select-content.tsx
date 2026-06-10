@@ -27,33 +27,6 @@ type SelectIconName =
   | "plus"
   | "user"
 
-const selectContent = {
-  errorMessage: {
-    ltr: "Error message",
-    rtl: "\u0631\u0633\u0627\u0644\u0629 \u062e\u0637\u0623",
-  },
-  filledValue: {
-    ltr: "Username",
-    rtl: "\u0627\u0633\u0645 \u0627\u0644\u0645\u0633\u062a\u062e\u062f\u0645",
-  },
-  helperText: {
-    ltr: "This is a hint text",
-    rtl: "\u0647\u0630\u0647 \u0646\u0635 \u062a\u0644\u0645\u064a\u062d.",
-  },
-  label: {
-    ltr: "Label",
-    rtl: "\u0645\u0644\u0635\u0642",
-  },
-  optionalText: {
-    ltr: "(Optional)",
-    rtl: "(\u062e\u064a\u0627\u0631\u064a)",
-  },
-  placeholder: {
-    ltr: "Select User",
-    rtl: "\u0627\u062e\u062a\u0631 \u0645\u0633\u062a\u062e\u062f\u0645",
-  },
-} as const
-
 const selectStatusDot = cva(
   "block size-[var(--bh-select-status-dot-size)] rounded-[var(--bh-radius-full)]",
   {
@@ -82,7 +55,7 @@ type SelectItemAvatarProps = React.ComponentProps<"span"> & {
 function SelectItemAvatar({
   alt = "",
   className,
-  fallback = "U",
+  fallback,
   src,
   ...props
 }: SelectItemAvatarProps) {
@@ -97,9 +70,9 @@ function SelectItemAvatar({
     >
       {src ? (
         <img alt={alt} className="size-full object-cover" src={src} />
-      ) : (
+      ) : fallback ? (
         <span aria-hidden={alt ? undefined : "true"}>{fallback}</span>
-      )}
+      ) : null}
     </span>
   )
 }
@@ -336,6 +309,5 @@ export {
   SelectItemFlag,
   SelectItemPaymentIcon,
   SelectItemStatusDot,
-  selectContent,
 }
 export type { SelectIconName, SelectItemType, SelectStatusTone }

@@ -1,5 +1,5 @@
 export type TextareaMode = "default" | "tags"
-export type TextareaState = "placeholder" | "filled" | "focused" | "disabled"
+export type TextareaState = "placeholder" | "filled" | "disabled"
 export type TextareaDirection = "ltr" | "rtl"
 
 export type TextareaModeSpec = {
@@ -21,7 +21,6 @@ export const textareaModes: TextareaModeSpec[] = [
 export const textareaStates: TextareaStateSpec[] = [
   { id: "placeholder", label: "Placeholder", supportsError: true },
   { id: "filled", label: "Filled", supportsError: true },
-  { id: "focused", label: "Focused", supportsError: false },
   { id: "disabled", label: "Disabled", supportsError: false },
 ]
 

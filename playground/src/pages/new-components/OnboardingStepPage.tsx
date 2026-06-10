@@ -35,8 +35,8 @@ export function OnboardingStepPage() {
                 {onboardingStates.map((state) => (
                   <OnboardingStepListItem
                     key={state}
-                    label={state}
-                    rtl={rtl}
+                    dir={rtl ? "rtl" : "ltr"}
+                    label={rtl ? "\u062e\u0637\u0648\u0629" : state}
                     state={state}
                   />
                 ))}
@@ -137,8 +137,8 @@ function OnboardingStepInspector() {
     >
       <ZoomStage zoom={zoom} baseWidth={280} baseHeight={88} direction={rtl ? "rtl" : "ltr"}>
         <OnboardingStepListItem
-          label="Label"
-          rtl={rtl}
+          dir={rtl ? "rtl" : "ltr"}
+          label={rtl ? "\u062a\u0633\u0645\u064a\u0629" : "Label"}
           showLeadingLine={showLeadingLine}
           showTrailingLine={showTrailingLine}
           state={state}

@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils"
 
 type TagType = "simple" | "dot" | "flag" | "avatar" | "icon"
 type TagSize = "xs" | "md" | "lg"
-type TagState = "default" | "hover" | "active" | "focused" | "disabled"
+type TagState = "default" | "active" | "disabled"
 
 const tagVariants = cva(
   [
@@ -53,12 +53,8 @@ const tagVariants = cva(
       state: {
         default:
           "border-[var(--bh-border-default)] bg-[var(--bh-interactive-secondary-default)] hover:border-transparent hover:bg-[var(--bh-interactive-secondary-hover)]",
-        hover:
-          "border-transparent bg-[var(--bh-interactive-secondary-hover)]",
         active:
           "border-[1.5px] border-[var(--bh-border-brand-strong)] bg-[var(--bh-bg-brand-subtle)] text-[var(--bh-content-brand-default)]",
-        focused:
-          "border-[var(--bh-border-brand-strong)] bg-[var(--bh-interactive-secondary-default)] after:border-[var(--bh-border-focus)] after:opacity-[var(--bh-opacity-30)]",
         disabled:
           "pointer-events-none border-[var(--bh-border-disabled)] bg-[var(--bh-interactive-secondary-disabled)] text-[var(--bh-content-disabled)]",
       },
@@ -151,13 +147,12 @@ type TagProps = Omit<React.ComponentProps<"span">, "children"> &
     flag?: React.ReactNode
     icon?: React.ReactNode
     onClose?: React.MouseEventHandler<HTMLButtonElement>
-    rtl?: boolean
   }
 
 type TagContentProps = {
   avatar?: React.ReactNode
   children: React.ReactNode
-  closeLabel: string
+  closeLabel?: string
   disabled: boolean
   flag?: React.ReactNode
   icon?: React.ReactNode
@@ -166,24 +161,23 @@ type TagContentProps = {
   type: TagType
 }
 
-function Tag({
+const Tag = React.forwardRef<HTMLSpanElement, TagProps>(function Tag({
   asChild = false,
   avatar,
-  children = "Label",
+  children,
   className,
-  closeLabel = "Remove tag",
+  closeLabel,
   dir = "auto",
   disabled = false,
   flag,
   icon,
   onClose,
-  rtl,
   showCloseButton = false,
   size = "md",
   state = "default",
   type = "simple",
   ...props
-}: TagProps) {
+}, ref) {
   const Comp = asChild ? Slot : "span"
   const resolvedType = (type || "simple") as TagType
   const isDisabled = disabled || state === "disabled"
@@ -197,7 +191,8 @@ function Tag({
       data-slot="tag"
       data-state={resolvedState}
       data-type={resolvedType}
-      dir={rtl ? "rtl" : dir}
+      dir={dir}
+      ref={ref}
       className={cn(
         tagVariants({
           type: resolvedType,
@@ -227,7 +222,7 @@ function Tag({
       )}
     </Comp>
   )
-}
+})
 
 function TagContent({
   avatar,
@@ -358,7 +353,7 @@ function TagAvatar({
       )}
       {...props}
     >
-      {children ?? "AG"}
+      {children}
     </span>
   )
 }
@@ -390,7 +385,7 @@ function TagCloseButton({
   type,
   ...props
 }: React.ComponentProps<"button"> & {
-  label: string
+  label?: string
   offset?: boolean
 }) {
   return (

@@ -17,6 +17,7 @@ export type BreadcrumbsProps = {
   iconOnly?: boolean;
   items: BreadcrumbItem[];
   maxItems?: number;
+  overflowLabel?: string;
   separator?: BreadcrumbSeparator;
   style?: BreadcrumbStyle;
 };
@@ -27,25 +28,30 @@ function cx(...classes: Array<string | false | undefined>) {
   return classes.filter(Boolean).join(" ");
 }
 
-function visibleItems(items: BreadcrumbItem[], maxItems?: number): VisibleBreadcrumbItem[] {
+function visibleItems(
+  items: BreadcrumbItem[],
+  maxItems?: number,
+  overflowLabel?: string,
+): VisibleBreadcrumbItem[] {
   if (!maxItems || maxItems < 3 || items.length <= maxItems) {
     return items;
   }
 
   const tailCount = maxItems - 2;
-  return [items[0], { label: "More", overflow: true }, ...items.slice(-tailCount)];
+  return [items[0], { label: overflowLabel ?? "", overflow: true }, ...items.slice(-tailCount)];
 }
 
 export function Breadcrumbs({
-  "aria-label": ariaLabel = "Breadcrumb",
+  "aria-label": ariaLabel,
   dir = "ltr",
   iconOnly = false,
   items,
   maxItems,
+  overflowLabel,
   separator = "slash",
   style: surfaceStyle = "default",
 }: BreadcrumbsProps) {
-  const renderedItems = visibleItems(items, maxItems);
+  const renderedItems = visibleItems(items, maxItems, overflowLabel);
 
   return (
     <nav

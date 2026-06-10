@@ -82,9 +82,9 @@ const sliderVariants = cva(
         ],
         danger: [
           "[--bh-slider-range-bg:var(--bh-bg-danger-default)]",
-          "[--bh-slider-thumb-border:var(--bh-border-danger-suble)]",
-          "[--bh-slider-thumb-pill-bg:var(--bh-bg-danger-suble)]",
-          "[--bh-slider-thumb-pill-border:var(--bh-border-danger-suble)]",
+          "[--bh-slider-thumb-border:var(--bh-border-danger-subtle)]",
+          "[--bh-slider-thumb-pill-bg:var(--bh-bg-danger-subtle)]",
+          "[--bh-slider-thumb-pill-border:var(--bh-border-danger-subtle)]",
           "[--bh-slider-thumb-grip-bg:var(--bh-border-danger-strong)]",
           "[--bh-slider-pill-track-bg:var(--bh-bg-danger-soft)]",
         ],

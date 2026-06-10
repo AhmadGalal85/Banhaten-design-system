@@ -293,7 +293,6 @@ function DashboardFilterMenu() {
             <MenuItem
               className={cn("dashboard-filter-menu__row", active && "is-active")}
               key={label}
-              state={active ? "hover" : "default"}
             >
               <MenuItemIcon>
                 <Icon />

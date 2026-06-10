@@ -3,12 +3,15 @@ import "./divider.css";
 export type DividerBorderStyle = "solid" | "dotted";
 export type DividerDirection = "horizontal";
 
-export type DividerProps = {
+export type CatalogDividerBorderStyle = DividerBorderStyle;
+export type CatalogDividerDirection = DividerDirection;
+
+export type CatalogDividerProps = {
   borderStyle?: DividerBorderStyle;
   direction?: DividerDirection;
 };
 
-export type ContentDividerProps = {
+export type CatalogContentDividerProps = {
   actionLabel?: string;
   borderStyle?: DividerBorderStyle;
   dir?: "ltr" | "rtl" | "auto";
@@ -17,18 +20,18 @@ export type ContentDividerProps = {
   onAction?: () => void;
 };
 
-export function Divider({ borderStyle = "solid" }: DividerProps) {
+export function CatalogDivider({ borderStyle = "solid" }: CatalogDividerProps) {
   return <hr className={`ds-divider ds-divider--${borderStyle}`} />;
 }
 
-export function ContentDivider({
+export function CatalogContentDivider({
   actionLabel,
   borderStyle = "solid",
   dir = "ltr",
   disabled = false,
   label,
   onAction,
-}: ContentDividerProps) {
+}: CatalogContentDividerProps) {
   return (
     <div className={`ds-content-divider ds-content-divider--${borderStyle}`} dir={dir}>
       <span aria-hidden="true" className="ds-content-divider__rule" />
@@ -36,9 +39,9 @@ export function ContentDivider({
         <button className="ds-content-divider__button" disabled={disabled} onClick={onAction} type="button">
           {actionLabel}
         </button>
-      ) : (
-        <span className="ds-content-divider__label">{label ?? "Text"}</span>
-      )}
+      ) : label ? (
+        <span className="ds-content-divider__label">{label}</span>
+      ) : null}
       <span aria-hidden="true" className="ds-content-divider__rule" />
     </div>
   );

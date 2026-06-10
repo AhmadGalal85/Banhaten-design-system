@@ -310,7 +310,7 @@ function DebtSidebar({
             leadingIcon={<SearchIcon aria-hidden="true" />}
             placeholder={t.search}
             readOnly
-            rtl={rtl}
+            dir={rtl ? "rtl" : "ltr"}
             shortcut="⌘ K"
             size="md"
           />
@@ -460,7 +460,7 @@ function DebtTable({
         leadingIcon={<SearchIcon aria-hidden="true" />}
         placeholder={t.accountSearch}
         readOnly
-        rtl={rtl}
+        dir={rtl ? "rtl" : "ltr"}
         size="md"
       />
 

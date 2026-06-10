@@ -73,7 +73,6 @@ export function BackgroundsPage({
                 key={mode.id}
                 onMouseDown={(event) => event.preventDefault()}
                 onClick={() => setReviewMode(mode.id)}
-                state={activeReviewMode === mode.id ? "active" : undefined}
               >
                 {mode.label}
               </ButtonGroupItem>

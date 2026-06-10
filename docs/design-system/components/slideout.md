@@ -18,7 +18,7 @@ The local implementation includes these Figma slot-content examples:
 ## API
 
 ```tsx
-<Slideout size="small" breakpoint="desktop" rtl={false}>
+<Slideout size="small" breakpoint="desktop" dir="ltr">
   <SlideoutFiltersExample />
 </Slideout>
 ```
@@ -27,8 +27,8 @@ The local implementation includes these Figma slot-content examples:
 | --- | --- | --- |
 | `size` | `small`, `medium`, `large` | `small` |
 | `breakpoint` | `desktop`, `mobile` | `desktop` |
-| `rtl` | `boolean` | `false` |
-| `title` | `string` | `Heading` |
+| `dir` | `ltr`, `rtl` | `ltr` |
+| `title` | `string` | none |
 | `headerAction` | `boolean` | `true` |
 | `footer` | `boolean` | `true` |
 | `secondaryAction` | `boolean` | `true` |

@@ -30,12 +30,7 @@ export type ActivityFeedItemProps = {
   hasTwoActionButtons?: boolean;
   label?: ReactNode;
   link?: ReactNode;
-  rtl?: boolean;
-  rtlCaption?: ReactNode;
-  rtlLabel?: ReactNode;
-  rtlLink?: ReactNode;
-  rtlSupportText?: ReactNode;
-  rtlTimestamp?: ReactNode;
+  dir?: "ltr" | "rtl";
   showLine?: boolean;
   showPaddingBottom?: boolean;
   slotContent?: ReactNode;
@@ -48,23 +43,9 @@ export type ActivityFeedProps = {
   ariaLabel?: string;
   avatarSrc?: string;
   className?: string;
+  dir?: "ltr" | "rtl";
   items?: ActivityFeedItemProps[];
-  rtl?: boolean;
 };
-
-const defaultRtlLabel = "\u0645\u0644\u0635\u0642";
-const defaultRtlSupportText = "\u0646\u0635 \u0627\u0644\u062f\u0639\u0645";
-const defaultRtlLink = "\u0631\u0627\u0628\u0637";
-const defaultRtlCaption = "\u062a\u0633\u0645\u064a\u0629";
-
-const defaultActions: ActivityFeedAction[] = [
-  { label: "Button", variant: "primary" },
-  { label: "Button", variant: "secondary" },
-];
-
-const defaultItems: ActivityFeedItemProps[] = Array.from({ length: 10 }, () => ({
-  type: "caption",
-}));
 
 function classes(...names: Array<string | false | undefined>) {
   return names.filter(Boolean).join(" ");
@@ -131,7 +112,7 @@ export function ActivityFeedItem({
   actions,
   avatarAlt = "",
   avatarSrc = defaultAvatarSrc,
-  caption = "Caption text",
+  caption,
   className,
   hasActionButtons = true,
   hasCaption = true,
@@ -140,34 +121,30 @@ export function ActivityFeedItem({
   hasSupportText = true,
   hasTimestamp = true,
   hasTwoActionButtons = true,
-  label = "Label",
-  link = "#Link",
-  rtl = false,
-  rtlCaption = defaultRtlCaption,
-  rtlLabel = defaultRtlLabel,
-  rtlLink = defaultRtlLink,
-  rtlSupportText = defaultRtlSupportText,
-  rtlTimestamp = "Mar 15. 2050",
+  label,
+  link,
+  dir = "ltr",
   showLine = true,
   showPaddingBottom = true,
-  slotContent = "Slot content",
-  supportText = "Support Text",
-  timestamp = "Mar 15. 2050",
+  slotContent,
+  supportText,
+  timestamp,
   type = "caption",
 }: ActivityFeedItemProps) {
-  const actionItems = actions === false || !hasActionButtons ? [] : (actions ?? defaultActions).slice(0, hasTwoActionButtons ? 2 : 1);
+  const actionItems = actions === false || !hasActionButtons ? [] : (actions ?? []).slice(0, hasTwoActionButtons ? 2 : 1);
+  const rtl = dir === "rtl";
   const nodeId = rtl ? (type === "caption" ? "587:18720" : "587:18701") : type === "caption" ? "584:18591" : "584:10411";
 
   const textParts = rtl
     ? [
-        hasLink && <span className="ds-activity-feed-item__link" key="link">{rtlLink}</span>,
-        hasSupportText && <span className="ds-activity-feed-item__support" key="support">{rtlSupportText}</span>,
-        <strong key="label">{rtlLabel}</strong>,
+        hasLink && link && <span className="ds-activity-feed-item__link" key="link">{link}</span>,
+        hasSupportText && supportText && <span className="ds-activity-feed-item__support" key="support">{supportText}</span>,
+        label && <strong key="label">{label}</strong>,
       ]
     : [
-        <strong key="label">{label}</strong>,
-        hasSupportText && <span className="ds-activity-feed-item__support" key="support">{supportText}</span>,
-        hasLink && <span className="ds-activity-feed-item__link" key="link">{link}</span>,
+        label && <strong key="label">{label}</strong>,
+        hasSupportText && supportText && <span className="ds-activity-feed-item__support" key="support">{supportText}</span>,
+        hasLink && link && <span className="ds-activity-feed-item__link" key="link">{link}</span>,
       ];
 
   return (
@@ -192,13 +169,17 @@ export function ActivityFeedItem({
           </div>
 
           {type === "slot" ? (
-            <div className="ds-activity-feed-item__slot">{slotContent}</div>
+            slotContent ? <div className="ds-activity-feed-item__slot">{slotContent}</div> : null
           ) : (
-            hasCaption && <div className="ds-activity-feed-item__caption">{rtl ? rtlCaption : caption}</div>
+            hasCaption && caption && (
+              <div className="ds-activity-feed-item__caption">{caption}</div>
+            )
           )}
         </div>
 
-        {hasTimestamp && <div className="ds-activity-feed-item__timestamp">{rtl ? rtlTimestamp : timestamp}</div>}
+        {hasTimestamp && timestamp && (
+          <div className="ds-activity-feed-item__timestamp">{timestamp}</div>
+        )}
 
         {actionItems.length > 0 && (
           <div className="ds-activity-feed-item__actions">
@@ -217,12 +198,14 @@ export function ActivityFeedItem({
 }
 
 export function ActivityFeed({
-  ariaLabel = "Activity feed",
+  ariaLabel,
   avatarSrc = defaultAvatarSrc,
   className,
-  items = defaultItems,
-  rtl = false,
+  dir = "ltr",
+  items = [],
 }: ActivityFeedProps) {
+  const rtl = dir === "rtl";
+
   return (
     <section
       aria-label={ariaLabel}
@@ -235,7 +218,7 @@ export function ActivityFeed({
           {...item}
           avatarSrc={item.avatarSrc ?? avatarSrc}
           key={index}
-          rtl={item.rtl ?? rtl}
+          dir={item.dir ?? dir}
         />
       ))}
     </section>

@@ -22,7 +22,7 @@ Code uses lowercase semantic state values: `finished`, `active`, and `inactive`.
 <OnboardingStepListItem
   state="finished"
   label="Label"
-  rtl={false}
+  dir="ltr"
   showLeadingLine
   showTrailingLine
 />
@@ -32,8 +32,7 @@ Code uses lowercase semantic state values: `finished`, `active`, and `inactive`.
 | --- | --- | --- |
 | `state` | `finished`, `active`, `inactive` | `finished` |
 | `label` | `string` | `Label` |
-| `rtl` | `boolean` | `false` |
-| `rtlLabel` | `string` | Arabic fallback label |
+| `dir` | `ltr`, `rtl` | `ltr` |
 | `showLeadingLine` | `boolean` | `true` |
 | `showTrailingLine` | `boolean` | `true` |
 

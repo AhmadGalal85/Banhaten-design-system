@@ -30,26 +30,20 @@ export type FileUploadProps = {
   size?: FileUploadSize;
 };
 
-const defaultFiles: FileUploadFile[] = [
-  { id: "brand", name: "brand-guidelines.pdf", sizeLabel: "32 MB", versionLabel: "v1.2.2", status: "uploaded" },
-  { id: "icons", name: "icon-audit.csv", sizeLabel: "12 MB", versionLabel: "v1.0.0", status: "uploading" },
-  { id: "tokens", name: "tokens-export.json", sizeLabel: "4 MB", versionLabel: "v0.9.1", status: "error", errorLabel: "Upload failed" },
-];
-
 export function FileUpload({
   accept,
-  browseLabel = "Browse",
+  browseLabel,
   dir = "ltr",
   disabled = false,
-  files = defaultFiles,
-  helperText = "SVG, PNG, PDF, or CSV up to 50 MB",
+  files = [],
+  helperText,
   multiple = false,
   onBrowse,
   onCancel,
   onDrop,
   onRemove,
   onRetry,
-  prompt = "Drag and drop files here, or",
+  prompt,
   size = "lg",
 }: FileUploadProps) {
   const inputRef = useRef<HTMLInputElement | null>(null);
@@ -105,13 +99,17 @@ export function FileUpload({
         <span className="ds-file-upload__icon" aria-hidden="true">
           <UploadIcon />
         </span>
-        <p>
-          {prompt}{" "}
-          <button className="ds-file-upload__browse" disabled={disabled} onClick={browse} type="button">
-            {browseLabel}
-          </button>
-        </p>
-        <span className="ds-file-upload__helper">{helperText}</span>
+        {(prompt || browseLabel) && (
+          <p>
+            {prompt}{" "}
+            {browseLabel && (
+              <button className="ds-file-upload__browse" disabled={disabled} onClick={browse} type="button">
+                {browseLabel}
+              </button>
+            )}
+          </p>
+        )}
+        {helperText && <span className="ds-file-upload__helper">{helperText}</span>}
       </div>
 
       {files.length > 0 && (
@@ -156,7 +154,7 @@ function FileUploadRow({
           {file.sizeLabel}
           {file.versionLabel ? ` - ${file.versionLabel}` : ""}
         </span>
-        {file.status === "error" && <em>{file.errorLabel ?? "Upload failed"}</em>}
+        {file.status === "error" && file.errorLabel && <em>{file.errorLabel}</em>}
       </div>
       <StatusIcon status={file.status} />
       <div className="ds-file-upload-row__actions">

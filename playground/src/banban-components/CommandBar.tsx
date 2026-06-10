@@ -6,8 +6,8 @@ export type CommandBarBreakpoint = "desktop" | "mobile";
 export type CommandBarProps = {
   breakpoint?: CommandBarBreakpoint;
   className?: string;
+  dir?: "ltr" | "rtl";
   nodeId?: string;
-  rtl?: boolean;
   type?: CommandBarType;
 };
 
@@ -112,10 +112,11 @@ const resultRows = [
 export function CommandBar({
   breakpoint = "desktop",
   className = "",
+  dir = "ltr",
   nodeId,
-  rtl = false,
   type = "default",
 }: CommandBarProps) {
+  const rtl = dir === "rtl";
   const copy = rtl ? rtlCopy : ltrCopy;
   const filled = type === "results" || type === "no-result";
   const hasPanel = type !== "default";
@@ -134,7 +135,7 @@ export function CommandBar({
         .filter(Boolean)
         .join(" ")}
       data-node-id={nodeId}
-      dir={rtl ? "rtl" : "ltr"}
+      dir={dir}
     >
       <div className={breakpoint === "mobile" ? "ds-command-bar__input-wrap" : undefined}>
         <SearchInput

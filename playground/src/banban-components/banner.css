@@ -1,22 +1,22 @@
 .ds-banner {
-  --banner-bg-brand: var(--bg-brand-default, #3276ff);
-  --banner-bg-brand-soft: var(--bg-brand-soft, #d6eaff);
-  --banner-bg-muted: var(--bg-muted, #f2f4f5);
-  --banner-bg-white: var(--bg-always-white, #ffffff);
-  --banner-border-subtle: var(--border-subtle, rgba(55, 83, 122, 0.13));
-  --banner-border-input: var(--border-input, rgba(22, 64, 112, 0.15));
-  --banner-content-default: var(--content-default, #101b2e);
-  --banner-content-muted: var(--content-muted, #7f8c9e);
-  --banner-content-inverse: var(--content-inverse, #ffffff);
-  --banner-content-link: var(--content-link, #245ded);
-  --banner-radius-control: var(--control-default, var(--radius-lg-8, 8px));
-  --banner-radius-floating: var(--radius-xl-10, 10px);
-  --banner-space-xxs: var(--space-xxs-2, 2px);
-  --banner-space-xs: var(--space-xs-4, 4px);
-  --banner-space-md: var(--space-md-8, 8px);
-  --banner-space-lg: var(--space-lg-10, 10px);
-  --banner-space-xl: var(--space-xl-12, 12px);
-  --banner-space-3xl: var(--space-3xl-16, 16px);
+  --banner-bg-brand: var(--bh-bg-brand-default, #3276ff);
+  --banner-bg-brand-soft: var(--bh-bg-brand-soft, #d6eaff);
+  --banner-bg-muted: var(--bh-bg-muted, #f2f4f5);
+  --banner-bg-white: var(--bh-bg-always-white, #ffffff);
+  --banner-border-subtle: var(--bh-border-subtle, rgba(55, 83, 122, 0.13));
+  --banner-border-input: var(--bh-border-input, rgba(22, 64, 112, 0.15));
+  --banner-content-default: var(--bh-content-default, #101b2e);
+  --banner-content-muted: var(--bh-content-muted, #7f8c9e);
+  --banner-content-inverse: var(--bh-content-inverse, #ffffff);
+  --banner-content-link: var(--bh-content-link, #245ded);
+  --banner-radius-control: var(--bh-control-default, var(--bh-radius-lg-8, 8px));
+  --banner-radius-floating: var(--bh-radius-xl-10, 10px);
+  --banner-space-xxs: var(--bh-space-xxs-2, 2px);
+  --banner-space-xs: var(--bh-space-xs-4, 4px);
+  --banner-space-md: var(--bh-space-md-8, 8px);
+  --banner-space-lg: var(--bh-space-lg-10, 10px);
+  --banner-space-xl: var(--bh-space-xl-12, 12px);
+  --banner-space-3xl: var(--bh-space-3xl-16, 16px);
 
   box-sizing: border-box;
   position: relative;
@@ -32,7 +32,7 @@
   border-radius: 0;
   background: var(--banner-bg);
   color: var(--banner-fg);
-  font-family: var(--font-family, "Inter"), Arial, sans-serif;
+  font-family: var(--bh-font-family, "Inter"), Arial, sans-serif;
   font-size: 15px;
   font-style: normal;
   font-weight: 500;
@@ -79,7 +79,7 @@
   --banner-action-bg: var(--banner-bg-white);
   --banner-action-fg: var(--banner-content-default);
   --banner-link-fg: var(--banner-content-link);
-  --banner-icon-fg: var(--content-subtle, #4e596e);
+  --banner-icon-fg: var(--bh-content-subtle, #4e596e);
   border-color: var(--banner-border-subtle);
 }
 
@@ -288,7 +288,7 @@
 }
 
 .ds-banner--rtl {
-  font-family: var(--font-family-arabic, "Noto Sans Arabic"), var(--font-family, "Inter"), Arial, sans-serif;
+  font-family: var(--bh-font-family-arabic, "Noto Sans Arabic"), var(--bh-font-family, "Inter"), Arial, sans-serif;
 }
 
 .ds-banner--rtl.ds-banner--title .ds-banner__title-only {

@@ -150,7 +150,6 @@ export function SchoolAssignmentsBackground() {
                 <MenuItem
                   className={cn("school-nav-item", active && "is-active")}
                   key={label}
-                  state={active ? "hover" : undefined}
                 >
                   <MenuItemIcon
                     className="school-nav-icon school-gap school-gap--quiet"

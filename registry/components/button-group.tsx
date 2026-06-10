@@ -6,7 +6,6 @@ import { cn } from "@/lib/utils"
 
 type ButtonGroupSize = "md" | "sm" | "xs"
 type ButtonGroupMode = "default" | "iconOnly"
-type ButtonGroupItemState = "default" | "hover" | "focused" | "pressed" | "active" | "disabled"
 
 type ButtonGroupContextValue = {
   size: ButtonGroupSize
@@ -35,7 +34,7 @@ const buttonGroupVariants = cva(
 )
 
 const buttonGroupItemVariants = cva(
-  "relative inline-flex shrink-0 items-center justify-center whitespace-nowrap bg-[var(--bh-button-group-item-bg)] text-[length:var(--bh-text-button-font-size)] font-[var(--bh-text-button-font-weight)] leading-[var(--bh-text-button-line-height)] tracking-[var(--bh-text-button-letter-spacing)] text-[var(--bh-button-group-content)] outline-none transition-[background-color,box-shadow,color] before:absolute before:inset-y-0 before:start-0 before:w-px before:bg-[var(--bh-button-group-divider)] before:content-[''] first:before:hidden hover:bg-[var(--bh-button-group-item-hover-bg)] active:bg-[var(--bh-button-group-item-pressed-bg)] focus-visible:z-10 focus-visible:shadow-[var(--shadow-button-group-focus)] aria-[pressed=true]:bg-[var(--bh-button-group-item-active-bg)] aria-[pressed=true]:text-[var(--bh-button-group-content-active)] data-[active=true]:bg-[var(--bh-button-group-item-active-bg)] data-[active=true]:text-[var(--bh-button-group-content-active)] data-[state=hover]:bg-[var(--bh-button-group-item-hover-bg)] data-[state=focused]:z-10 data-[state=focused]:shadow-[var(--shadow-button-group-focus)] data-[state=pressed]:bg-[var(--bh-button-group-item-pressed-bg)] data-[state=active]:bg-[var(--bh-button-group-item-active-bg)] data-[state=active]:text-[var(--bh-button-group-content-active)] disabled:pointer-events-none disabled:bg-[var(--bh-button-group-item-disabled-bg)] disabled:text-[var(--bh-button-group-content-disabled)] data-[state=disabled]:pointer-events-none data-[state=disabled]:bg-[var(--bh-button-group-item-disabled-bg)] data-[state=disabled]:text-[var(--bh-button-group-content-disabled)] [&_svg]:pointer-events-none [&_svg]:size-[var(--bh-button-group-icon-size)] [&_svg]:shrink-0 rtl:[&_svg[data-rtl-flip='true']]:-scale-x-100",
+  "relative inline-flex shrink-0 items-center justify-center whitespace-nowrap bg-[var(--bh-button-group-item-bg)] text-[length:var(--bh-text-button-font-size)] font-[var(--bh-text-button-font-weight)] leading-[var(--bh-text-button-line-height)] tracking-[var(--bh-text-button-letter-spacing)] text-[var(--bh-button-group-content)] outline-none transition-[background-color,box-shadow,color] before:absolute before:inset-y-0 before:start-0 before:w-px before:bg-[var(--bh-button-group-divider)] before:content-[''] first:before:hidden hover:bg-[var(--bh-button-group-item-hover-bg)] active:bg-[var(--bh-button-group-item-pressed-bg)] focus-visible:z-10 focus-visible:shadow-[var(--shadow-button-group-focus)] aria-[pressed=true]:bg-[var(--bh-button-group-item-active-bg)] aria-[pressed=true]:text-[var(--bh-button-group-content-active)] data-[active=true]:bg-[var(--bh-button-group-item-active-bg)] data-[active=true]:text-[var(--bh-button-group-content-active)] disabled:pointer-events-none disabled:bg-[var(--bh-button-group-item-disabled-bg)] disabled:text-[var(--bh-button-group-content-disabled)] [&_svg]:pointer-events-none [&_svg]:size-[var(--bh-button-group-icon-size)] [&_svg]:shrink-0 rtl:[&_svg[data-rtl-flip='true']]:-scale-x-100",
   {
     variants: {
       size: {
@@ -98,14 +97,14 @@ type ButtonGroupProps = React.ComponentProps<"div"> &
     mode?: ButtonGroupMode
   }
 
-function ButtonGroup({
+const ButtonGroup = React.forwardRef<HTMLDivElement, ButtonGroupProps>(function ButtonGroup({
   className,
   size = "md",
   mode = "default",
   children,
   role = "group",
   ...props
-}: ButtonGroupProps) {
+}, ref) {
   const contextValue = React.useMemo(
     () => ({
       size: (size || "md") as ButtonGroupSize,
@@ -120,6 +119,7 @@ function ButtonGroup({
         data-mode={contextValue.mode}
         data-size={contextValue.size}
         data-slot="button-group"
+        ref={ref}
         role={role}
         className={cn(buttonGroupVariants({ size: contextValue.size }), className)}
         {...props}
@@ -128,28 +128,26 @@ function ButtonGroup({
       </div>
     </buttonGroupContext.Provider>
   )
-}
+})
 
 type ButtonGroupItemProps = React.ComponentProps<"button"> &
   VariantProps<typeof buttonGroupItemVariants> & {
     asChild?: boolean
-    state?: ButtonGroupItemState
   }
 
-function ButtonGroupItem({
+const ButtonGroupItem = React.forwardRef<HTMLButtonElement, ButtonGroupItemProps>(function ButtonGroupItem({
   className,
   size,
   mode,
   asChild = false,
   children,
-  state,
   type,
   "aria-label": ariaLabel,
   disabled,
   "aria-pressed": ariaPressed,
   onMouseDown,
   ...props
-}: ButtonGroupItemProps) {
+}, ref) {
   const context = React.useContext(buttonGroupContext)
   const selectedSize = (size || context.size) as ButtonGroupSize
   const selectedMode = mode || context.mode
@@ -174,7 +172,7 @@ function ButtonGroupItem({
       data-mode={selectedMode}
       data-size={selectedSize}
       data-slot="button-group-item"
-      data-state={disabled ? "disabled" : state === "default" ? undefined : state}
+      ref={ref}
       className={cn(
         buttonGroupItemVariants({
           size: selectedSize,
@@ -192,7 +190,7 @@ function ButtonGroupItem({
       )}
     </Comp>
   )
-}
+})
 
 function ButtonGroupItemChildren({
   children,
@@ -242,7 +240,6 @@ function getTextAlternative(children: React.ReactNode) {
 export { ButtonGroup, ButtonGroupItem, buttonGroupVariants, buttonGroupItemVariants }
 export type {
   ButtonGroupItemProps,
-  ButtonGroupItemState,
   ButtonGroupMode,
   ButtonGroupProps,
   ButtonGroupSize,

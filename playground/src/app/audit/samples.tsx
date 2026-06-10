@@ -92,10 +92,7 @@ function RadioCardPreview({
 
 const buttonGroupStates = [
   { id: "default", label: "Default" },
-  { id: "hover", label: "Hover" },
-  { id: "pressed", label: "Pressed" },
   { id: "active", label: "Active" },
-  { id: "focused", label: "Focused" },
   { id: "disabled", label: "Disabled" },
 ] as const
 
@@ -115,7 +112,6 @@ function ButtonGroupPreview({
   dataAudit?: boolean
 }) {
   const label = getButtonGroupLabel(direction)
-  const forcedState = state === "default" ? undefined : state
   const disabled = state === "disabled"
   const pressed = state === "active"
 
@@ -134,7 +130,6 @@ function ButtonGroupPreview({
           aria-label={mode === "iconOnly" ? `Action ${index + 1}` : undefined}
           aria-pressed={pressed || undefined}
           disabled={disabled}
-          state={forcedState}
         >
           <PlusIcon data-icon="inline-start" />
           {mode === "default" ? label : null}
@@ -226,7 +221,6 @@ function MenuPreview({
           {...auditProps}
           disabled={isDisabled}
           kind={getMenuComponentKind(kind)}
-          state={state}
         >
           {kind === "progress" ? (
             <MenuProgress
@@ -259,7 +253,7 @@ function MenuPreview({
                 <MenuItemAction>{action}</MenuItemAction>
               ) : (
                 <>
-                  <MenuItemSwitch active={state === "hover"} />
+                  <MenuItemSwitch active={false} />
                   <MenuItemBadge>Badge</MenuItemBadge>
                   <MenuItemMeta>
                     {direction === "rtl"
@@ -440,8 +434,8 @@ export function AuditSampleSurface() {
         <div className="flex flex-wrap items-start gap-4">
           <Textarea />
           <Textarea hasError state="filled" />
-          <Textarea state="focused" type="tags" />
-          <Textarea rtl state="filled" />
+          <Textarea state="filled" type="tags" />
+          <Textarea dir="rtl" state="filled" />
         </div>
 
         <div className="flex flex-wrap items-start gap-4">
@@ -451,7 +445,7 @@ export function AuditSampleSurface() {
           </Select>
           <Select state="error" />
           <Select variant="soft" state="filled" value="Company" />
-          <Select rtl state="focused" value="\u0627\u0633\u0645 \u0627\u0644\u0645\u0633\u062a\u062e\u062f\u0645">
+          <Select dir="rtl" open state="filled" value="\u0627\u0633\u0645 \u0627\u0644\u0645\u0633\u062a\u062e\u062f\u0645">
             <SelectMenuItem
               dir="rtl"
               itemType="company"
@@ -504,7 +498,7 @@ export function AuditSampleSurface() {
             dataAudit
             direction="ltr"
             kind="multiline"
-            state="hover"
+            state="default"
           />
           <MenuPreview dataAudit direction="rtl" kind="progress" />
         </div>
@@ -529,7 +523,7 @@ export function AuditSampleSurface() {
             />
             <CheckboxCard
               data-audit-checkbox
-              visualState="disabled"
+              disabled
               label="Label"
               description="checkbox card description"
             />
@@ -552,7 +546,7 @@ export function AuditSampleSurface() {
           <RadioCardPreview
             dataAudit
             direction="rtl"
-            state="hover"
+            state="default"
             type="company-icon"
           />
           <RadioCardPreview

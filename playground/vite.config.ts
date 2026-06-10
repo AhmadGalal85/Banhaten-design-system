@@ -2,7 +2,7 @@ import react from "@vitejs/plugin-react"
 import tailwindcss from "@tailwindcss/vite"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
-import { defineConfig } from "vite"
+import { defineConfig } from "vitest/config"
 
 const root = path.dirname(fileURLToPath(import.meta.url))
 
@@ -17,5 +17,11 @@ export default defineConfig({
     fs: {
       allow: [root, path.resolve(root, "..")],
     },
+  },
+  test: {
+    css: true,
+    environment: "jsdom",
+    include: ["src/test/**/*.test.{ts,tsx}"],
+    setupFiles: ["./src/test/setup.ts"],
   },
 })

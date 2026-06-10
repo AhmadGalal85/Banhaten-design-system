@@ -1442,7 +1442,7 @@ function FilterSelect({
       onTriggerClick={() => onOpenChange(!open)}
       open={open}
       size="md"
-      state={open ? "focused" : "filled"}
+      state="filled"
       triggerId={`matrix-filter-${id}`}
       value={selectedOption?.label || value}
     >
