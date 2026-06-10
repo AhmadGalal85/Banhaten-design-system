@@ -68,6 +68,16 @@ async function main() {
     return
   }
 
+  if (command === "diff") {
+    await diffComponents(positionals, flags)
+    return
+  }
+
+  if (command === "update") {
+    await updateComponents(positionals, flags)
+    return
+  }
+
   throw new Error(`unknown command "${command}"`)
 }
 
@@ -116,11 +126,15 @@ function printHelp() {
 Usage:
   banhaten init [--cwd <path>] [--force] [--dry-run]
   banhaten add <component...> [--cwd <path>] [--force] [--dry-run]
+  banhaten diff [component...] [--cwd <path>] [--force]
+  banhaten update [component...] [--cwd <path>] [--force] [--dry-run]
   banhaten list
 
 Examples:
-  npx banhaten init
-  npx banhaten add button
+  npx banhaten-design-system init
+  npx banhaten-design-system add button
+  npx banhaten-design-system diff
+  npx banhaten-design-system update button
 `)
 }
 
@@ -153,6 +167,7 @@ async function initProject(flags) {
   writes.push(...dependencyWrites)
 
   printResult("Initialized Banhaten design system", writes, dryRun)
+  printInstallHint(writes, dryRun)
 }
 
 async function addComponents(names, flags) {
@@ -160,11 +175,51 @@ async function addComponents(names, flags) {
     throw new Error("missing component name. Try `banhaten add button`.")
   }
 
+  await writeComponents(names, flags, {
+    inferInstalled: false,
+    title: `Added ${names.join(", ")}`,
+  })
+}
+
+async function diffComponents(names, flags) {
+  await writeComponents(names, { ...flags, "dry-run": true }, {
+    inferInstalled: true,
+    title: names.length
+      ? `Checked ${names.join(", ")} for updates`
+      : "Checked installed components for updates",
+  })
+}
+
+async function updateComponents(names, flags) {
+  await writeComponents(names, flags, {
+    inferInstalled: true,
+    title: names.length
+      ? `Updated ${names.join(", ")}`
+      : "Updated installed components",
+  })
+}
+
+async function writeComponents(requestedNames, flags, options) {
   const cwd = path.resolve(String(flags.cwd || process.cwd()))
   const dryRun = Boolean(flags["dry-run"])
   const force = Boolean(flags.force)
   await warmPathHints(cwd)
   const config = await loadConfig(cwd)
+  const selectedNames =
+    requestedNames.length > 0
+      ? requestedNames
+      : options.inferInstalled
+        ? await findInstalledComponents(cwd, config)
+        : requestedNames
+
+  if (selectedNames.length === 0) {
+    throw new Error(
+      "no installed components found. Run `banhaten add button` first, or pass component names."
+    )
+  }
+
+  const names = resolveRegistryDependencies(selectedNames)
+
   const writes = []
   const deps = { ...(registry.base.dependencies || {}) }
 
@@ -190,7 +245,57 @@ async function addComponents(names, flags) {
 
   writes.push(...(await updatePackageJson(cwd, deps, { dryRun })))
 
-  printResult(`Added ${names.join(", ")}`, writes, dryRun)
+  printResult(options.title, writes, dryRun)
+  printInstallHint(writes, dryRun)
+}
+
+async function findInstalledComponents(cwd, config) {
+  const installed = []
+
+  for (const [name, component] of Object.entries(registry.components)) {
+    for (const file of component.files || []) {
+      const targetPath = path.join(cwd, resolveTarget(cwd, config, file.target))
+      if (await exists(targetPath)) {
+        installed.push(name)
+        break
+      }
+    }
+  }
+
+  return installed
+}
+
+function resolveRegistryDependencies(names) {
+  const resolved = []
+  const seen = new Set()
+  const visiting = new Set()
+
+  for (const name of names) {
+    visit(name)
+  }
+
+  return resolved
+
+  function visit(name) {
+    const component = registry.components[name]
+    if (!component) {
+      throw new Error(`unknown component "${name}". Run \`banhaten list\`.`)
+    }
+
+    if (seen.has(name)) return
+    if (visiting.has(name)) {
+      throw new Error(`circular registry dependency detected at "${name}".`)
+    }
+
+    visiting.add(name)
+    for (const dependency of component.registryDependencies || []) {
+      visit(dependency)
+    }
+    visiting.delete(name)
+
+    seen.add(name)
+    resolved.push(name)
+  }
 }
 
 async function loadConfig(cwd) {
@@ -402,7 +507,7 @@ async function writeFile(targetPath, content, options) {
       : current.toString("utf8") === content
     if (isEqual) return "would keep"
 
-    return options.force ? "would update" : "would keep"
+    return "would update"
   }
 
   if (alreadyExists && !options.force) {
@@ -411,7 +516,6 @@ async function writeFile(targetPath, content, options) {
       ? current.equals(content)
       : current.toString("utf8") === content
     if (isEqual) return "kept"
-    return "kept"
   }
 
   await fs.mkdir(path.dirname(targetPath), { recursive: true })
@@ -490,5 +594,17 @@ function printResult(title, writes, dryRun) {
   console.log(`${dryRun ? "Dry run: " : ""}${title}`)
   for (const write of writes) {
     console.log(`- ${write}`)
+  }
+}
+
+function printInstallHint(writes, dryRun) {
+  if (dryRun) return
+
+  const packageJsonChanged = writes.some((write) =>
+    /^(wrote|updated) package\.json$/.test(write)
+  )
+
+  if (packageJsonChanged) {
+    console.log("\nNext: run npm install to install the added dependencies.")
   }
 }

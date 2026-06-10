@@ -15,16 +15,24 @@
     "LICENSE"
   ],
   "scripts": {
-    "check": "node --check src/cli/index.js && npm run registry:check && npm run playground:test",
+    "check": "node --check src/cli/index.js && npm run cli:test && npm run tokens:check && npm run registry:check && npm run playground:test",
+    "cli:test": "node scripts/cli-integration-test.mjs",
     "playground:build": "npm --prefix playground run build",
     "playground:dev": "npm --prefix playground run dev",
     "playground:test": "npm --prefix playground run test",
     "registry:check": "node scripts/check-registry-mirrors.mjs",
     "registry:sync": "node scripts/check-registry-mirrors.mjs --write",
-    "smoke": "node src/cli/index.js list"
+    "smoke": "node src/cli/index.js list",
+    "tokens:build": "node scripts/generate-token-css.mjs --write",
+    "tokens:check": "node scripts/generate-token-css.mjs --check && node scripts/check-token-contract.mjs"
   },
   "engines": {
     "node": ">=18.18"
+  },
+  "peerDependencies": {
+    "react": ">=18.2.0 || >=19.0.0",
+    "react-dom": ">=18.2.0 || >=19.0.0",
+    "tailwindcss": "^4.0.0"
   },
   "keywords": [
     "banhaten-design-system",
@@ -36,5 +44,13 @@
     "arabic",
     "components"
   ],
-  "license": "MIT"
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AhmadGalal85/Banhaten-design-system.git"
+  },
+  "bugs": {
+    "url": "https://github.com/AhmadGalal85/Banhaten-design-system/issues"
+  },
+  "homepage": "https://github.com/AhmadGalal85/Banhaten-design-system#readme"
 }

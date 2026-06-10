@@ -141,7 +141,7 @@
           "value": "#EBEEF0",
           "alias": "colors/neutral/200"
         },
-        "bg/dime-hover": {
+        "bg/dim-hover": {
           "type": "color",
           "value": "#E6EBF0",
           "alias": "colors/neutral/300"
@@ -361,7 +361,7 @@
           "value": "#F01071",
           "alias": "rose/500"
         },
-        "bg/danger/suble": {
+        "bg/danger/subtle": {
           "type": "color",
           "value": "#FFEDEF",
           "alias": "red/50"
@@ -566,7 +566,7 @@
           "value": "#EE7300",
           "alias": "amber/500"
         },
-        "border/accent/golden/sutle": {
+        "border/accent/golden/subtle": {
           "type": "color",
           "value": "#FAD658",
           "alias": "golden/300"
@@ -656,7 +656,7 @@
           "value": "#F01071",
           "alias": "rose/500"
         },
-        "border/danger/suble": {
+        "border/danger/subtle": {
           "type": "color",
           "value": "#FF96A1",
           "alias": "red/300"
@@ -1146,7 +1146,7 @@
           "value": "rgb(88 123 140 / 0.07)",
           "alias": "colors/neutral alpha/50"
         },
-        "interactive/indicator/defaul": {
+        "interactive/indicator/default": {
           "type": "color",
           "value": "#3276FF",
           "alias": "colors/brand/indicator"
@@ -1268,7 +1268,7 @@
           "value": "#1F252E",
           "alias": "colors/neutral dark/300"
         },
-        "bg/dime-hover": {
+        "bg/dim-hover": {
           "type": "color",
           "value": "#2E3742",
           "alias": "colors/neutral dark/400"
@@ -1488,7 +1488,7 @@
           "value": "#F01071",
           "alias": "rose/500"
         },
-        "bg/danger/suble": {
+        "bg/danger/subtle": {
           "type": "color",
           "value": "rgb(232 23 44 / 0.1)",
           "alias": "red/alpha10"
@@ -1693,7 +1693,7 @@
           "value": "#EE7300",
           "alias": "amber/500"
         },
-        "border/accent/golden/sutle": {
+        "border/accent/golden/subtle": {
           "type": "color",
           "value": "#7E4F03",
           "alias": "golden/800"
@@ -1783,7 +1783,7 @@
           "value": "#F01071",
           "alias": "rose/500"
         },
-        "border/danger/suble": {
+        "border/danger/subtle": {
           "type": "color",
           "value": "#820A16",
           "alias": "red/800"
@@ -2273,7 +2273,7 @@
           "value": "rgb(195 216 247 / 0.05)",
           "alias": "colors/neutral alpha dark/50"
         },
-        "interactive/indicator/defaul": {
+        "interactive/indicator/default": {
           "type": "color",
           "value": "#3276FF",
           "alias": "colors/brand/indicator"
@@ -3964,7 +3964,7 @@
         "type": "number",
         "value": 224
       },
-      "space/16xl-226": {
+      "space/16xl-256": {
         "type": "number",
         "value": 256
       },

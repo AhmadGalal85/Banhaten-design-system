@@ -238,11 +238,11 @@
   --bh-bg-brand-subtle: #EBF5FF;
   --bh-bg-danger-default: #E8172C;
   --bh-bg-danger-soft: #FFDBDF;
-  --bh-bg-danger-suble: #FFEDEF;
+  --bh-bg-danger-subtle: #FFEDEF;
   --bh-bg-default: #FFFFFF;
   --bh-bg-default-hover: #F9FBFC;
   --bh-bg-dim: #EBEEF0;
-  --bh-bg-dime-hover: #E6EBF0;
+  --bh-bg-dim-hover: #E6EBF0;
   --bh-bg-disabled: #F9FBFC;
   --bh-bg-divider: rgb(55 83 122 / 0.13);
   --bh-bg-grouped: #F2F4F5;
@@ -285,7 +285,7 @@
   --bh-border-accent-fuchsia-strong: #E703EB;
   --bh-border-accent-fuchsia-subtle: #FEB9FF;
   --bh-border-accent-golden-strong: #C98B04;
-  --bh-border-accent-golden-sutle: #FAD658;
+  --bh-border-accent-golden-subtle: #FAD658;
   --bh-border-accent-green-strong: #0BAE45;
   --bh-border-accent-green-subtle: #89EBAC;
   --bh-border-accent-lime-strong: #7CA203;
@@ -301,7 +301,7 @@
   --bh-border-brand-strong: #245DED;
   --bh-border-brand-subtle: #8DBDFF;
   --bh-border-danger-strong: #E8172C;
-  --bh-border-danger-suble: #FF96A1;
+  --bh-border-danger-subtle: #FF96A1;
   --bh-border-default: rgb(22 64 112 / 0.15);
   --bh-border-disabled: rgb(88 123 140 / 0.13);
   --bh-border-focus: #3276FF;
@@ -388,7 +388,7 @@
   --bh-interactive-ghost-disabled: rgb(0 0 0 / 0);
   --bh-interactive-ghost-hover: rgb(88 123 140 / 0.07);
   --bh-interactive-ghost-pressed: rgb(88 123 140 / 0.1);
-  --bh-interactive-indicator-defaul: #3276FF;
+  --bh-interactive-indicator-default: #3276FF;
   --bh-interactive-input-default: #FFFFFF;
   --bh-interactive-input-disabled: rgb(88 123 140 / 0.07);
   --bh-interactive-input-soft: rgb(88 123 140 / 0.1);
@@ -535,7 +535,7 @@
   --bh-space-13xl-160: 160px;
   --bh-space-14xl-192: 192px;
   --bh-space-15xl-224: 224px;
-  --bh-space-16xl-226: 256px;
+  --bh-space-16xl-256: 256px;
   --bh-space-17xl-288: 288px;
   --bh-space-18xl-320: 320px;
   --bh-space-19xl-384: 384px;
@@ -653,7 +653,7 @@
   --bh-select-item-selected-padding-end: var(--bh-space-6xl-32);
   --bh-select-item-check-offset: var(--bh-space-3xl-16);
   --bh-select-media-inset: var(--bh-space-xxs-2);
-  --bh-select-check-color: var(--bh-interactive-indicator-defaul);
+  --bh-select-check-color: var(--bh-interactive-indicator-default);
   --bh-select-checkbox-size: var(--bh-space-3xl-16);
   --bh-select-checkbox-icon-size: 12px;
   --bh-select-checkbox-radius: var(--bh-radius-sm-4);
@@ -812,6 +812,7 @@
   --bh-textarea-icon-size: var(--bh-space-3xl-16);
   --bh-textarea-tag-height: var(--bh-space-5xl-24);
   --bh-textarea-tag-avatar-size: var(--bh-space-3xl-16);
+
 }
 
 /* Banhaten brand theme light token modes: generated from tokens/Theme.zip. */
@@ -980,7 +981,7 @@
   --bh-bg-muted: #F5F5F5;
   --bh-bg-muted-hover: #F0F0F0;
   --bh-bg-dim: #F0F0F0;
-  --bh-bg-dime-hover: #EBEBEB;
+  --bh-bg-dim-hover: #EBEBEB;
   --bh-bg-raised-subtle: #FAFAFA;
   --bh-bg-raised-hover: #FAFAFA;
   --bh-bg-disabled: #FAFAFA;
@@ -1046,7 +1047,7 @@
   --bh-interactive-radiobutton-default: #1A1A1A;
   --bh-interactive-radiobutton-hover: #1A1A1A;
   --bh-interactive-table-header: rgb(0 0 0 / 0.04);
-  --bh-interactive-indicator-defaul: #1A1A1A;
+  --bh-interactive-indicator-default: #1A1A1A;
   --bh-chart-brand-default: #1A1A1A;
   --bh-chart-neutral-default: #DBDBDB;
 }
@@ -1136,7 +1137,7 @@
   --bh-bg-muted: #FAF2ED;
   --bh-bg-muted-hover: #F7EDE6;
   --bh-bg-dim: #F7EDE6;
-  --bh-bg-dime-hover: #F5E8E1;
+  --bh-bg-dim-hover: #F5E8E1;
   --bh-bg-raised-subtle: #FCF9F7;
   --bh-bg-raised-hover: #FCF9F7;
   --bh-bg-disabled: #FCF9F7;
@@ -1202,7 +1203,7 @@
   --bh-interactive-radiobutton-default: #CD6103;
   --bh-interactive-radiobutton-hover: #AC4C03;
   --bh-interactive-table-header: rgb(163 91 20 / 0.06);
-  --bh-interactive-indicator-defaul: #CD6103;
+  --bh-interactive-indicator-default: #CD6103;
   --bh-chart-brand-default: #CD6103;
   --bh-chart-neutral-default: #E8DBD3;
 }
@@ -1292,7 +1293,7 @@
   --bh-bg-muted: #F2F4F5;
   --bh-bg-muted-hover: #EBEEF0;
   --bh-bg-dim: #EBEEF0;
-  --bh-bg-dime-hover: #E6EBF0;
+  --bh-bg-dim-hover: #E6EBF0;
   --bh-bg-raised-subtle: #F9FBFC;
   --bh-bg-raised-hover: #F9FBFC;
   --bh-bg-disabled: #F9FBFC;
@@ -1358,7 +1359,7 @@
   --bh-interactive-radiobutton-default: #6B5600;
   --bh-interactive-radiobutton-hover: #3B2D00;
   --bh-interactive-table-header: rgb(88 123 140 / 0.07);
-  --bh-interactive-indicator-defaul: #9E8402;
+  --bh-interactive-indicator-default: #9E8402;
   --bh-chart-brand-default: #F5DC00;
   --bh-chart-neutral-default: #D8E0E8;
 }
@@ -1415,11 +1416,11 @@
   --bh-bg-brand-subtle: rgb(50 118 255 / 0.1);
   --bh-bg-danger-default: #CA1224;
   --bh-bg-danger-soft: #820A16;
-  --bh-bg-danger-suble: rgb(232 23 44 / 0.1);
+  --bh-bg-danger-subtle: rgb(232 23 44 / 0.1);
   --bh-bg-default: #0B111A;
   --bh-bg-default-hover: #121721;
   --bh-bg-dim: #1F252E;
-  --bh-bg-dime-hover: #2E3742;
+  --bh-bg-dim-hover: #2E3742;
   --bh-bg-disabled: rgb(195 216 247 / 0.05);
   --bh-bg-divider: rgb(195 216 247 / 0.11);
   --bh-bg-grouped: #0B111A;
@@ -1462,7 +1463,7 @@
   --bh-border-accent-fuchsia-strong: #E703EB;
   --bh-border-accent-fuchsia-subtle: #6D0776;
   --bh-border-accent-golden-strong: #E5AB08;
-  --bh-border-accent-golden-sutle: #7E4F03;
+  --bh-border-accent-golden-subtle: #7E4F03;
   --bh-border-accent-green-strong: #0BAE45;
   --bh-border-accent-green-subtle: rgb(11 174 69 / 0.2);
   --bh-border-accent-lime-strong: #8EB903;
@@ -1478,7 +1479,7 @@
   --bh-border-brand-strong: #3276FF;
   --bh-border-brand-subtle: #11318F;
   --bh-border-danger-strong: #E8172C;
-  --bh-border-danger-suble: #820A16;
+  --bh-border-danger-subtle: #820A16;
   --bh-border-default: rgb(195 216 247 / 0.23);
   --bh-border-disabled: rgb(195 216 247 / 0.11);
   --bh-border-focus: #8DBDFF;
@@ -1565,7 +1566,7 @@
   --bh-interactive-ghost-disabled: rgb(255 255 255 / 0);
   --bh-interactive-ghost-hover: rgb(195 216 247 / 0.05);
   --bh-interactive-ghost-pressed: rgb(195 216 247 / 0.09);
-  --bh-interactive-indicator-defaul: #3276FF;
+  --bh-interactive-indicator-default: #3276FF;
   --bh-interactive-input-default: rgb(195 216 247 / 0.05);
   --bh-interactive-input-disabled: rgb(195 216 247 / 0.05);
   --bh-interactive-input-soft: rgb(195 216 247 / 0.09);
@@ -1644,9 +1645,9 @@
   --input: var(--bh-border-input);
   --ring: var(--bh-border-focus);
   --danger-ring: var(--bh-border-focus-danger);
-  --shadow-component-default: 0px 1px 2px 0px rgb(15 17 20 / 0.05), inset 0px -1px 0px 0px rgb(0 0 0 / 0.08);
-  --shadow-button-raised: inset 0px 1px 0px 0px rgb(255 255 255 / 0), inset 0px -1px 0px 0px rgb(0 0 0 / 0.08), 0px 1px 2px 0px rgb(15 17 20 / 0.05);
-  --shadow-button-surface: inset 0px -1px 0px 0px rgb(0 0 0 / 0.08), 0px 1px 2px 0px rgb(15 17 20 / 0.05);
+  --shadow-component-default: 0px 1px 2px 0px rgb(0 0 0 / 0.36), inset 0px 1px 0px 0px rgb(255 255 255 / 0.05), inset 0px -1px 0px 0px rgb(0 0 0 / 0.28);
+  --shadow-button-raised: inset 0px 1px 0px 0px rgb(255 255 255 / 0.05), inset 0px -1px 0px 0px rgb(0 0 0 / 0.32), 0px 1px 2px 0px rgb(0 0 0 / 0.32);
+  --shadow-button-surface: inset 0px -1px 0px 0px rgb(0 0 0 / 0.32), 0px 1px 2px 0px rgb(0 0 0 / 0.32);
   --shadow-button-secondary: inset 0px 0px 0px 1px var(--bh-button-secondary-border, var(--bh-border-default)), var(--shadow-button-surface);
   --shadow-button-soft: inset 0px 1px 0px 0px rgb(255 255 255 / 0);
   --shadow-button-focus: 0px 0px 0px 4px color-mix(in srgb, var(--bh-border-focus) 20%, transparent);
@@ -1676,6 +1677,17 @@
   --shadow-input: inset 0px 0px 0px 1px var(--bh-input-border, var(--bh-border-input)), var(--shadow-component-default);
   --shadow-input-focus-ring: inset 0px 0px 0px 1px var(--bh-border-focus), 0px 0px 0px 4px color-mix(in srgb, var(--bh-border-focus) 30%, transparent);
   --shadow-menu: inset 0px 0px 0px 1px var(--bh-menu-border), var(--shadow-component-default);
+  --shadow-select-trigger: inset 0px 0px 0px 1px var(--bh-select-trigger-border-current, var(--bh-select-trigger-border)), var(--shadow-component-default);
+  --shadow-select-focus-ring: inset 0px 0px 0px 1px var(--bh-select-trigger-border-focus, var(--bh-border-focus)), 0px 0px 0px 4px color-mix(in srgb, var(--bh-border-focus) 30%, transparent);
+  --shadow-select-danger-focus-ring: inset 0px 0px 0px 1px var(--bh-select-trigger-border-error, var(--bh-border-danger-strong)), 0px 0px 0px 4px color-mix(in srgb, var(--bh-border-focus-danger) 30%, transparent);
+  --shadow-select-menu: inset 0px 0px 0px 1px var(--bh-select-menu-border), var(--shadow-component-default);
+  --shadow-select-checkbox: inset 0px 0px 0px 1px var(--bh-select-checkbox-border, var(--bh-border-input)), var(--shadow-component-default);
+  --shadow-slider-thumb: var(--shadow-component-default);
+  --shadow-slider-thumb-focus: var(--shadow-slider-thumb), 0px 0px 0px 4px color-mix(in srgb, var(--bh-border-focus) 30%, transparent);
+  --shadow-progress-slider-thumb-focus: 0px 0px 0px 4px color-mix(in srgb, var(--bh-border-focus) 30%, transparent);
+  --shadow-pagination-control: var(--shadow-button-soft);
+  --shadow-pagination-active: var(--shadow-button-raised);
+  --shadow-pagination-focus: var(--shadow-button-focus);
   --shadow-textarea: inset 0px 0px 0px 1px var(--bh-textarea-border, var(--bh-border-input)), var(--shadow-component-default);
 }
 
@@ -1699,7 +1711,7 @@
   --bh-bg-muted: #1A1A1A;
   --bh-bg-muted-hover: #242424;
   --bh-bg-dim: #242424;
-  --bh-bg-dime-hover: #3B3B3B;
+  --bh-bg-dim-hover: #3B3B3B;
   --bh-bg-raised: #141414;
   --bh-bg-raised-subtle: #0E0E0F;
   --bh-bg-raised-hover: #1A1A1A;
@@ -1769,7 +1781,7 @@
   --bh-interactive-radiobutton-default: #FAFAFA;
   --bh-interactive-radiobutton-hover: #BFBFBF;
   --bh-interactive-table-header: rgb(255 255 255 / 0.05);
-  --bh-interactive-indicator-defaul: #1A1A1A;
+  --bh-interactive-indicator-default: #1A1A1A;
   --bh-chart-brand-default: #1A1A1A;
   --bh-chart-neutral-default: #3B3B3B;
   --bh-alpha-alpha-transparent-to-100: rgb(255 255 255 / 0.12);
@@ -1788,7 +1800,7 @@
   --bh-bg-muted: #1A1A1A;
   --bh-bg-muted-hover: #242424;
   --bh-bg-dim: #242424;
-  --bh-bg-dime-hover: #3B3B3B;
+  --bh-bg-dim-hover: #3B3B3B;
   --bh-bg-raised: #141414;
   --bh-bg-raised-subtle: #0E0E0F;
   --bh-bg-raised-hover: #1A1A1A;
@@ -1858,7 +1870,7 @@
   --bh-interactive-radiobutton-default: #CD6103;
   --bh-interactive-radiobutton-hover: #AC4C03;
   --bh-interactive-table-header: rgb(255 255 255 / 0.05);
-  --bh-interactive-indicator-defaul: #CD6103;
+  --bh-interactive-indicator-default: #CD6103;
   --bh-chart-brand-default: #CD6103;
   --bh-chart-neutral-default: #3B3B3B;
   --bh-alpha-alpha-transparent-to-100: rgb(255 255 255 / 0.12);
@@ -1877,7 +1889,7 @@
   --bh-bg-muted: #181F29;
   --bh-bg-muted-hover: #1F252E;
   --bh-bg-dim: #1F252E;
-  --bh-bg-dime-hover: #2E3742;
+  --bh-bg-dim-hover: #2E3742;
   --bh-bg-raised: #121721;
   --bh-bg-raised-subtle: #0B111A;
   --bh-bg-raised-hover: #181F29;
@@ -1947,7 +1959,7 @@
   --bh-interactive-radiobutton-default: #FCED00;
   --bh-interactive-radiobutton-hover: #FFF169;
   --bh-interactive-table-header: rgb(195 216 247 / 0.05);
-  --bh-interactive-indicator-defaul: #9E8402;
+  --bh-interactive-indicator-default: #9E8402;
   --bh-chart-brand-default: #F5DC00;
   --bh-chart-neutral-default: #2E3742;
   --bh-alpha-alpha-transparent-to-100: rgb(217 229 247 / 0.13);
@@ -2095,6 +2107,384 @@
     font-weight: var(--bh-text-base-font-weight);
     letter-spacing: var(--bh-text-base-letter-spacing);
     line-height: var(--bh-text-base-line-height);
+  }
+}
+
+@layer utilities {
+  .bh-text-display-xl {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-display-xl-font-size);
+    font-weight: var(--bh-text-display-xl-font-weight);
+    letter-spacing: var(--bh-text-display-xl-letter-spacing);
+    line-height: var(--bh-text-display-xl-line-height);
+  }
+
+  .bh-text-display-lg {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-display-lg-font-size);
+    font-weight: var(--bh-text-display-lg-font-weight);
+    letter-spacing: var(--bh-text-display-lg-letter-spacing);
+    line-height: var(--bh-text-display-lg-line-height);
+  }
+
+  .bh-text-display-md {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-display-md-font-size);
+    font-weight: var(--bh-text-display-md-font-weight);
+    letter-spacing: var(--bh-text-display-md-letter-spacing);
+    line-height: var(--bh-text-display-md-line-height);
+  }
+
+  .bh-text-display-sm {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-display-sm-font-size);
+    font-weight: var(--bh-text-display-sm-font-weight);
+    letter-spacing: var(--bh-text-display-sm-letter-spacing);
+    line-height: var(--bh-text-display-sm-line-height);
+  }
+
+  .bh-text-heading-3xl-bold {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-heading-3xl-bold-font-size);
+    font-weight: var(--bh-text-heading-3xl-bold-font-weight);
+    letter-spacing: var(--bh-text-heading-3xl-bold-letter-spacing);
+    line-height: var(--bh-text-heading-3xl-bold-line-height);
+  }
+
+  .bh-text-heading-3xl-medium {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-heading-3xl-medium-font-size);
+    font-weight: var(--bh-text-heading-3xl-medium-font-weight);
+    letter-spacing: var(--bh-text-heading-3xl-medium-letter-spacing);
+    line-height: var(--bh-text-heading-3xl-medium-line-height);
+  }
+
+  .bh-text-heading-2xl-bold {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-heading-2xl-bold-font-size);
+    font-weight: var(--bh-text-heading-2xl-bold-font-weight);
+    letter-spacing: var(--bh-text-heading-2xl-bold-letter-spacing);
+    line-height: var(--bh-text-heading-2xl-bold-line-height);
+  }
+
+  .bh-text-heading-2xl-medium {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-heading-2xl-medium-font-size);
+    font-weight: var(--bh-text-heading-2xl-medium-font-weight);
+    letter-spacing: var(--bh-text-heading-2xl-medium-letter-spacing);
+    line-height: var(--bh-text-heading-2xl-medium-line-height);
+  }
+
+  .bh-text-heading-xl-bold {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-heading-xl-bold-font-size);
+    font-weight: var(--bh-text-heading-xl-bold-font-weight);
+    letter-spacing: var(--bh-text-heading-xl-bold-letter-spacing);
+    line-height: var(--bh-text-heading-xl-bold-line-height);
+  }
+
+  .bh-text-heading-xl-medium {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-heading-xl-medium-font-size);
+    font-weight: var(--bh-text-heading-xl-medium-font-weight);
+    letter-spacing: var(--bh-text-heading-xl-medium-letter-spacing);
+    line-height: var(--bh-text-heading-xl-medium-line-height);
+  }
+
+  .bh-text-heading-lg-semibold {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-heading-lg-semibold-font-size);
+    font-weight: var(--bh-text-heading-lg-semibold-font-weight);
+    letter-spacing: var(--bh-text-heading-lg-semibold-letter-spacing);
+    line-height: var(--bh-text-heading-lg-semibold-line-height);
+  }
+
+  .bh-text-heading-lg-medium {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-heading-lg-medium-font-size);
+    font-weight: var(--bh-text-heading-lg-medium-font-weight);
+    letter-spacing: var(--bh-text-heading-lg-medium-letter-spacing);
+    line-height: var(--bh-text-heading-lg-medium-line-height);
+  }
+
+  .bh-text-heading-md-semibold {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-heading-md-semibold-font-size);
+    font-weight: var(--bh-text-heading-md-semibold-font-weight);
+    letter-spacing: var(--bh-text-heading-md-semibold-letter-spacing);
+    line-height: var(--bh-text-heading-md-semibold-line-height);
+  }
+
+  .bh-text-heading-md-medium {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-heading-md-medium-font-size);
+    font-weight: var(--bh-text-heading-md-medium-font-weight);
+    letter-spacing: var(--bh-text-heading-md-medium-letter-spacing);
+    line-height: var(--bh-text-heading-md-medium-line-height);
+  }
+
+  .bh-text-heading-sm-semibold {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-heading-sm-semibold-font-size);
+    font-weight: var(--bh-text-heading-sm-semibold-font-weight);
+    letter-spacing: var(--bh-text-heading-sm-semibold-letter-spacing);
+    line-height: var(--bh-text-heading-sm-semibold-line-height);
+  }
+
+  .bh-text-heading-sm-medium {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-heading-sm-medium-font-size);
+    font-weight: var(--bh-text-heading-sm-medium-font-weight);
+    letter-spacing: var(--bh-text-heading-sm-medium-letter-spacing);
+    line-height: var(--bh-text-heading-sm-medium-line-height);
+  }
+
+  .bh-text-heading-xs-semibold {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-heading-xs-semibold-font-size);
+    font-weight: var(--bh-text-heading-xs-semibold-font-weight);
+    letter-spacing: var(--bh-text-heading-xs-semibold-letter-spacing);
+    line-height: var(--bh-text-heading-xs-semibold-line-height);
+  }
+
+  .bh-text-heading-xs-medium {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-heading-xs-medium-font-size);
+    font-weight: var(--bh-text-heading-xs-medium-font-weight);
+    letter-spacing: var(--bh-text-heading-xs-medium-letter-spacing);
+    line-height: var(--bh-text-heading-xs-medium-line-height);
+  }
+
+  .bh-text-body-xl-semibold {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-body-xl-semibold-font-size);
+    font-weight: var(--bh-text-body-xl-semibold-font-weight);
+    letter-spacing: var(--bh-text-body-xl-semibold-letter-spacing);
+    line-height: var(--bh-text-body-xl-semibold-line-height);
+  }
+
+  .bh-text-body-xl-medium {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-body-xl-medium-font-size);
+    font-weight: var(--bh-text-body-xl-medium-font-weight);
+    letter-spacing: var(--bh-text-body-xl-medium-letter-spacing);
+    line-height: var(--bh-text-body-xl-medium-line-height);
+  }
+
+  .bh-text-body-xl-regular {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-body-xl-regular-font-size);
+    font-weight: var(--bh-text-body-xl-regular-font-weight);
+    letter-spacing: var(--bh-text-body-xl-regular-letter-spacing);
+    line-height: var(--bh-text-body-xl-regular-line-height);
+  }
+
+  .bh-text-body-lg-semibold {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-body-lg-semibold-font-size);
+    font-weight: var(--bh-text-body-lg-semibold-font-weight);
+    letter-spacing: var(--bh-text-body-lg-semibold-letter-spacing);
+    line-height: var(--bh-text-body-lg-semibold-line-height);
+  }
+
+  .bh-text-body-lg-medium {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-body-lg-medium-font-size);
+    font-weight: var(--bh-text-body-lg-medium-font-weight);
+    letter-spacing: var(--bh-text-body-lg-medium-letter-spacing);
+    line-height: var(--bh-text-body-lg-medium-line-height);
+  }
+
+  .bh-text-body-lg-regular {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-body-lg-regular-font-size);
+    font-weight: var(--bh-text-body-lg-regular-font-weight);
+    letter-spacing: var(--bh-text-body-lg-regular-letter-spacing);
+    line-height: var(--bh-text-body-lg-regular-line-height);
+  }
+
+  .bh-text-body-lg-underline {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-body-lg-underline-font-size);
+    font-weight: var(--bh-text-body-lg-underline-font-weight);
+    letter-spacing: var(--bh-text-body-lg-underline-letter-spacing);
+    line-height: var(--bh-text-body-lg-underline-line-height);
+    text-decoration-line: underline;
+    text-underline-offset: 0.125em;
+  }
+
+  .bh-text-body-md-semibold {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-body-md-semibold-font-size);
+    font-weight: var(--bh-text-body-md-semibold-font-weight);
+    letter-spacing: var(--bh-text-body-md-semibold-letter-spacing);
+    line-height: var(--bh-text-body-md-semibold-line-height);
+  }
+
+  .bh-text-body-md-medium {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-body-md-medium-font-size);
+    font-weight: var(--bh-text-body-md-medium-font-weight);
+    letter-spacing: var(--bh-text-body-md-medium-letter-spacing);
+    line-height: var(--bh-text-body-md-medium-line-height);
+  }
+
+  .bh-text-body-md-regular {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-body-md-regular-font-size);
+    font-weight: var(--bh-text-body-md-regular-font-weight);
+    letter-spacing: var(--bh-text-body-md-regular-letter-spacing);
+    line-height: var(--bh-text-body-md-regular-line-height);
+  }
+
+  .bh-text-body-md-underline {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-body-md-underline-font-size);
+    font-weight: var(--bh-text-body-md-underline-font-weight);
+    letter-spacing: var(--bh-text-body-md-underline-letter-spacing);
+    line-height: var(--bh-text-body-md-underline-line-height);
+    text-decoration-line: underline;
+    text-underline-offset: 0.125em;
+  }
+
+  .bh-text-body-sm-semibold {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-body-sm-semibold-font-size);
+    font-weight: var(--bh-text-body-sm-semibold-font-weight);
+    letter-spacing: var(--bh-text-body-sm-semibold-letter-spacing);
+    line-height: var(--bh-text-body-sm-semibold-line-height);
+  }
+
+  .bh-text-body-sm-medium {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-body-sm-medium-font-size);
+    font-weight: var(--bh-text-body-sm-medium-font-weight);
+    letter-spacing: var(--bh-text-body-sm-medium-letter-spacing);
+    line-height: var(--bh-text-body-sm-medium-line-height);
+  }
+
+  .bh-text-body-sm-regular {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-body-sm-regular-font-size);
+    font-weight: var(--bh-text-body-sm-regular-font-weight);
+    letter-spacing: var(--bh-text-body-sm-regular-letter-spacing);
+    line-height: var(--bh-text-body-sm-regular-line-height);
+  }
+
+  .bh-text-body-xs-semibold {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-body-xs-semibold-font-size);
+    font-weight: var(--bh-text-body-xs-semibold-font-weight);
+    letter-spacing: var(--bh-text-body-xs-semibold-letter-spacing);
+    line-height: var(--bh-text-body-xs-semibold-line-height);
+  }
+
+  .bh-text-body-xs-medium {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-body-xs-medium-font-size);
+    font-weight: var(--bh-text-body-xs-medium-font-weight);
+    letter-spacing: var(--bh-text-body-xs-medium-letter-spacing);
+    line-height: var(--bh-text-body-xs-medium-line-height);
+  }
+
+  .bh-text-body-xs-regular {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-body-xs-regular-font-size);
+    font-weight: var(--bh-text-body-xs-regular-font-weight);
+    letter-spacing: var(--bh-text-body-xs-regular-letter-spacing);
+    line-height: var(--bh-text-body-xs-regular-line-height);
+  }
+
+  .bh-text-body-xs-underline {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-body-xs-underline-font-size);
+    font-weight: var(--bh-text-body-xs-underline-font-weight);
+    letter-spacing: var(--bh-text-body-xs-underline-letter-spacing);
+    line-height: var(--bh-text-body-xs-underline-line-height);
+    text-decoration-line: underline;
+    text-underline-offset: 0.125em;
+  }
+
+  .bh-text-body-2xs-semibold {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-body-2xs-semibold-font-size);
+    font-weight: var(--bh-text-body-2xs-semibold-font-weight);
+    letter-spacing: var(--bh-text-body-2xs-semibold-letter-spacing);
+    line-height: var(--bh-text-body-2xs-semibold-line-height);
+  }
+
+  .bh-text-body-2xs-medium {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-body-2xs-medium-font-size);
+    font-weight: var(--bh-text-body-2xs-medium-font-weight);
+    letter-spacing: var(--bh-text-body-2xs-medium-letter-spacing);
+    line-height: var(--bh-text-body-2xs-medium-line-height);
+  }
+
+  .bh-text-body-2xs-regular {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-body-2xs-regular-font-size);
+    font-weight: var(--bh-text-body-2xs-regular-font-weight);
+    letter-spacing: var(--bh-text-body-2xs-regular-letter-spacing);
+    line-height: var(--bh-text-body-2xs-regular-line-height);
+  }
+
+  .bh-text-body-2xs-underline {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-body-2xs-underline-font-size);
+    font-weight: var(--bh-text-body-2xs-underline-font-weight);
+    letter-spacing: var(--bh-text-body-2xs-underline-letter-spacing);
+    line-height: var(--bh-text-body-2xs-underline-line-height);
+    text-decoration-line: underline;
+    text-underline-offset: 0.125em;
+  }
+
+  .bh-text-body-3xs-semibold {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-body-3xs-semibold-font-size);
+    font-weight: var(--bh-text-body-3xs-semibold-font-weight);
+    letter-spacing: var(--bh-text-body-3xs-semibold-letter-spacing);
+    line-height: var(--bh-text-body-3xs-semibold-line-height);
+  }
+
+  .bh-text-body-3xs-medium {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-body-3xs-medium-font-size);
+    font-weight: var(--bh-text-body-3xs-medium-font-weight);
+    letter-spacing: var(--bh-text-body-3xs-medium-letter-spacing);
+    line-height: var(--bh-text-body-3xs-medium-line-height);
+  }
+
+  .bh-text-body-3xs-regular {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-body-3xs-regular-font-size);
+    font-weight: var(--bh-text-body-3xs-regular-font-weight);
+    letter-spacing: var(--bh-text-body-3xs-regular-letter-spacing);
+    line-height: var(--bh-text-body-3xs-regular-line-height);
+  }
+
+  .bh-text-body-md {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-body-md-font-size);
+    font-weight: var(--bh-text-body-md-font-weight);
+    letter-spacing: var(--bh-text-body-md-letter-spacing);
+    line-height: var(--bh-text-body-md-line-height);
+  }
+
+  .bh-text-base {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-base-font-size);
+    font-weight: var(--bh-text-base-font-weight);
+    letter-spacing: var(--bh-text-base-letter-spacing);
+    line-height: var(--bh-text-base-line-height);
+  }
+
+  .bh-text-button {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-button-font-size);
+    font-weight: var(--bh-text-button-font-weight);
+    letter-spacing: var(--bh-text-button-letter-spacing);
+    line-height: var(--bh-text-button-line-height);
   }
 }
 
