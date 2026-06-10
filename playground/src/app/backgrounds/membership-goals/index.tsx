@@ -12,6 +12,7 @@ import {
   XIcon,
   cn,
 } from "../shared"
+import { Slider } from "@/components/ui/slider"
 import "./styles.css"
 
 type MembershipMetric = {
@@ -361,11 +362,16 @@ function MetricTargetCard({
         data-gap-id="dual-handle-target-range"
       >
         <span>1</span>
-        <div className="membership-range-track" aria-hidden="true">
-          <span className="membership-range-fill" />
-          <span className="membership-range-thumb membership-range-thumb--from" />
-          <span className="membership-range-thumb membership-range-thumb--to" />
-        </div>
+        <Slider
+          aria-label={copy.target}
+          ariaLabels={["Target minimum", "Target maximum"]}
+          className="membership-range-slider"
+          defaultValue={[34, 67]}
+          max={100}
+          min={1}
+          minStepsBetweenThumbs={4}
+          tone="neutral"
+        />
         <span>100</span>
       </div>
 

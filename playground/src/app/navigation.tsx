@@ -48,6 +48,7 @@ export type StaticPlaygroundPage =
   | "social-button"
   | "input"
   | "select"
+  | "slider"
   | "textarea"
   | "badge"
   | "tag"
@@ -69,8 +70,11 @@ export type StaticPlaygroundPage =
 
 export type PlaygroundPage = StaticPlaygroundPage | BackgroundTestingPageId
 
-export const brandThemes: { id: BrandTheme; label: string }[] = [
-  { id: "blue", label: "Blue" },
+export const brandThemes: { id: BrandTheme; label: string; swatch: string }[] = [
+  { id: "blue", label: "Blue", swatch: "#3276FF" },
+  { id: "gray", label: "Gray", swatch: "#1A1A1A" },
+  { id: "brown", label: "Brown", swatch: "#CD6103" },
+  { id: "yellow", label: "Yellow", swatch: "#F5DC00" },
 ]
 
 export const radiusModes: { id: RadiusMode; label: string }[] = [
@@ -127,6 +131,10 @@ export const pageAliases: Record<string, PlaygroundPage> = {
   select: "select",
   "select-menu": "select",
   selectmenu: "select",
+  slider: "slider",
+  range: "slider",
+  "range-slider": "slider",
+  rangeslider: "slider",
   textarea: "textarea",
   "text-area": "textarea",
   form: "textarea",
@@ -201,6 +209,7 @@ export const navItems: PlaygroundNavItem[] = [
   { id: "social-button", label: "Social Button", href: "#social-button" },
   { id: "input", label: "Input", href: "#input" },
   { id: "select", label: "Select", href: "#select" },
+  { id: "slider", label: "Slider", href: "#slider" },
   { id: "textarea", label: "Textarea", href: "#textarea" },
   { id: "badge", label: "Badge", href: "#badge" },
   { id: "tag", label: "Tag", href: "#tag" },
@@ -283,6 +292,7 @@ export const navGroups: PlaygroundNavGroup[] = [
       "social-button",
       "input",
       "select",
+      "slider",
       "textarea",
       "badge",
       "tag",
@@ -339,6 +349,7 @@ export const pageIcons: Record<PlaygroundPage, React.ElementType> = {
   "social-button": BlocksIcon,
   input: FileCheckIcon,
   select: SlidersHorizontalIcon,
+  slider: SlidersHorizontalIcon,
   textarea: FileCheckIcon,
   badge: BadgeCheckIcon,
   tag: PlusIcon,

@@ -17,6 +17,7 @@ import { MenuPage as MenuComponentPage } from "../pages/MenuPage"
 import { PaginationPage as PaginationComponentPage } from "../pages/PaginationPage"
 import { RadioCardPage as RadioCardComponentPage } from "../pages/RadioCardPage"
 import { SelectPage as SelectComponentPage } from "../pages/SelectPage"
+import { SliderPage as SliderComponentPage } from "../pages/SliderPage"
 import { SocialButtonPage as SocialButtonComponentPage } from "../pages/SocialButtonPage"
 import { TagPage as TagComponentPage } from "../pages/TagPage"
 import { TextareaPage as TextareaComponentPage } from "../pages/TextareaPage"
@@ -64,6 +65,7 @@ export function PlaygroundRoute({
   }
   if (page === "input") return <InputComponentPage direction={direction} tokens={tokens} />
   if (page === "select") return <SelectComponentPage direction={direction} tokens={tokens} />
+  if (page === "slider") return <SliderComponentPage direction={direction} tokens={tokens} />
   if (page === "textarea") {
     return <TextareaComponentPage direction={direction} tokens={tokens} />
   }

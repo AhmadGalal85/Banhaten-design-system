@@ -226,14 +226,20 @@ function getSocialButtonVars(
     ? isIcon
       ? config.solidIconBorder || config.solidBorder
       : config.solidBorder
-    : "rgb(22 64 112 / 0.15)"
+    : "var(--bh-border-default)"
 
   return {
-    "--bh-social-button-bg": isSolid ? config.solidBg : "#FFFFFF",
-    "--bh-social-button-bg-hover": isSolid ? config.solidHover : "#F9FBFC",
+    "--bh-social-button-bg": isSolid ? config.solidBg : "var(--bh-bg-raised)",
+    "--bh-social-button-bg-hover": isSolid
+      ? config.solidHover
+      : "var(--bh-bg-raised-hover)",
     "--bh-social-button-border": border,
-    "--bh-social-button-focus-border": isSolid ? border : "#3276FF",
-    "--bh-social-button-fg": isSolid ? config.solidFg : "#101B2E",
+    "--bh-social-button-focus-border": isSolid
+      ? border
+      : "var(--bh-border-focus)",
+    "--bh-social-button-fg": isSolid
+      ? config.solidFg
+      : "var(--bh-content-default)",
     "--bh-social-button-icon": isSolid ? config.solidIcon : config.outlineIcon,
     "--bh-social-button-width": isIcon
       ? "var(--bh-social-button-height)"

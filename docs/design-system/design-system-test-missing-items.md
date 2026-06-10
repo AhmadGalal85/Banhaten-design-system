@@ -103,7 +103,7 @@ Date logged: 2026-06-07
 | 2026-06-07 | Purple | component | segmented section tabs | Closest look: Tabs or ButtonGroup-like segmented navigation using selected-state surface and shadow tokens. |
 | 2026-06-07 | Purple | component | metric token multiselect | Closest look: Tag/Badge-style chips inside a tokenized input shell with an icon accessory. |
 | 2026-06-07 | Purple | component | metric target card | Closest look: raised/subtle card surface with Button icon actions, metric chip, local range area, and paired Input-like fields. |
-| 2026-06-07 | Red | component | dual-handle target range | Closest look: local CSS track and handles until Banhaten exposes a proper slider/range primitive. |
+| 2026-06-09 | Purple | component | dual-handle target range | Resolved with reusable Banhaten Slider range mode using tokenized neutral track, thumbs, and focus state. |
 
 ## Nutrition Scheduling Background
 
@@ -234,8 +234,8 @@ Date logged: 2026-06-07
 
 | Date logged | Mark | Type | Item | Alternative / closest look |
 | --- | --- | --- | --- | --- |
-| 2026-06-07 | Purple | layout/composition pattern | purple investment calculator card | Closest look: a local surface composition using Badge, typography, divider, spacing, radius, and lime accent tokens. |
-| 2026-06-07 | Purple | component | purple amount range selector | Closest look: native slider semantics with a tokenized local range visual until a reusable Banhaten slider exists. |
+| 2026-06-07 | Purple | layout/composition pattern | purple investment calculator card | Closest look: a local surface composition using Badge, typography, divider, spacing, radius, and active brand tokens. |
+| 2026-06-09 | Purple | component | purple amount range selector | Resolved with reusable Banhaten Slider pill variant using the brand tone, grip thumb, and tick marks. |
 
 ## Transaction Details Background
 

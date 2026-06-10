@@ -175,7 +175,7 @@ The current source of truth is the local token exports:
 - `tokens/Numbers.zip`
 - `tokens/Radius.zip`
 
-`registry/styles/globals.css` maps those exports into Banhaten semantic CSS variables, including light/dark color mode, the Blue brand theme, and Default/Rounded/Sharp radius modes. Additional brand themes can be added later from `Theme.zip`.
+`registry/styles/globals.css` maps those exports into Banhaten semantic CSS variables, including light/dark color mode, Blue/Gray/Brown/Yellow brand themes, and Default/Rounded/Sharp radius modes.
 
 ## Direction
 

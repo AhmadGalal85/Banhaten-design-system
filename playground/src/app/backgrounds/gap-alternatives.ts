@@ -53,7 +53,7 @@ const gapAlternativesById: Record<string, string> = {
   "metric-target-card":
     "Closest look: raised/subtle card surface with Button icon actions, metric chip, local range area, and paired Input-like fields.",
   "dual-handle-target-range":
-    "Closest look: local CSS track and handles until Banhaten exposes a proper slider/range primitive.",
+    "Closest look: reusable Banhaten Slider in range mode with tokenized neutral track, thumbs, and focus state.",
   "appointment-booking-flow":
     "Closest look: staged app surface composed from Calendar-like buttons, Avatar, Badge, Button, and payment-field primitives.",
   "date-picker-calendar":
@@ -153,9 +153,9 @@ const gapAlternativesById: Record<string, string> = {
   "split-send-button":
     "Closest look: ButtonGroup or adjacent Button plus icon Button.",
   "investment-calculator-card":
-    "Closest look: a local surface composition using Badge, typography, divider, spacing, radius, and lime accent tokens.",
+    "Closest look: a local surface composition using Badge, typography, divider, spacing, radius, and active brand tokens.",
   "investment-amount-range":
-    "Closest look: native slider semantics with a tokenized local range visual until a reusable Banhaten slider exists.",
+    "Closest look: reusable Banhaten Slider with the investment pill variant, brand tone, grip thumb, and tick marks.",
   "warm-canvas-and-large-elevation":
     "Closest look: grouped background, large radius, and shadow-component-default.",
   "simulation-conversation-shell":

@@ -579,44 +579,10 @@
   inset-block-start: -10px;
 }
 
-.membership-range-track {
-  position: relative;
-  height: 10px;
-  border-radius: var(--bh-radius-full);
-  background: var(--bh-bg-neutral-subtle);
-}
-
-.membership-range-fill {
-  position: absolute;
-  inset-block: 0;
-  inset-inline-start: 34%;
-  width: 33%;
-  border-radius: inherit;
-  background: var(--bh-bg-neutral-default);
-}
-
-.membership-range-thumb {
-  position: absolute;
-  inset-block-start: 50%;
-  width: 28px;
-  height: 28px;
-  border: 1px solid var(--bh-border-subtle);
-  border-radius: var(--bh-radius-full);
-  background: var(--bh-bg-raised);
-  box-shadow: var(--shadow-button-surface);
-  transform: translate(-50%, -50%);
-}
-
-.membership-goals-canvas[data-dir="rtl"] .membership-range-thumb {
-  transform: translate(50%, -50%);
-}
-
-.membership-range-thumb--from {
-  inset-inline-start: 34%;
-}
-
-.membership-range-thumb--to {
-  inset-inline-start: 67%;
+.membership-range-slider {
+  --bh-slider-width: 100%;
+  --bh-slider-track-size-md: 10px;
+  --bh-slider-thumb-size-md: 28px;
 }
 
 .membership-target-inputs {

@@ -465,6 +465,61 @@
       ],
       "examples": ["examples/select-demo.tsx"]
     },
+    "slider": {
+      "description": "Accessible range control built on Radix Slider with single, range, multi-thumb, vertical, disabled, ticked, tone, size, RTL, and keyboard-ready states.",
+      "dependencies": {
+        "@radix-ui/react-slider": "^1.4.0",
+        "class-variance-authority": "^0.7.1"
+      },
+      "parts": ["Slider"],
+      "sizes": ["sm", "default", "lg"],
+      "tones": ["brand", "neutral", "success", "warning", "danger"],
+      "states": ["default", "focused", "disabled"],
+      "valueModes": ["single", "range", "multi-thumb"],
+      "features": [
+        "ticks",
+        "thumb labels",
+        "thumb grip",
+        "pill variant",
+        "vertical orientation"
+      ],
+      "rtl": {
+        "inheritsDirection": true,
+        "valueDirection": "Radix Slider handles direction and keyboard behavior through the inherited dir attribute.",
+        "spacing": "Uses logical thumb content spacing and tokenized track/thumb geometry."
+      },
+      "files": [
+        {
+          "source": "components/slider.tsx",
+          "target": "{{ui}}/slider.tsx"
+        }
+      ],
+      "examples": ["examples/slider-demo.tsx"]
+    },
+    "progress-slider": {
+      "description": "Start-anchored progress slider built on Radix Slider where the filled surface grows from the start edge and the grip handle stays on the trailing edge.",
+      "dependencies": {
+        "@radix-ui/react-slider": "^1.4.0",
+        "class-variance-authority": "^0.7.1"
+      },
+      "parts": ["ProgressSlider"],
+      "sizes": ["default", "lg"],
+      "tones": ["brand", "neutral", "success", "warning", "danger"],
+      "states": ["default", "focused", "disabled"],
+      "features": ["start-anchored fill", "grip handle", "ticks"],
+      "rtl": {
+        "inheritsDirection": true,
+        "valueDirection": "Radix Slider handles direction and keyboard behavior through the inherited dir attribute; the fill stays anchored to the logical start edge.",
+        "spacing": "Uses tokenized pill geometry and logical direction through Radix."
+      },
+      "files": [
+        {
+          "source": "components/progress-slider.tsx",
+          "target": "{{ui}}/progress-slider.tsx"
+        }
+      ],
+      "examples": ["examples/progress-slider-demo.tsx"]
+    },
     "textarea": {
       "description": "Figma-matched textarea field with label, helper and error text, default and tags modes, placeholder, filled, focused, disabled, and RTL states.",
       "dependencies": {

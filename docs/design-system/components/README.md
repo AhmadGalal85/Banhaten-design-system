@@ -14,6 +14,7 @@ Design-system components use semantic props and tokens. Appearance presets may c
 - [Onboarding Step List Item](./onboarding-step-list-item.md): vertical progress-list row with finished, active, and inactive states plus RTL support.
 - [Page Header](./page-header.md): page hierarchy, title metadata, actions, description, and local tabs.
 - [Slideout](./slideout.md): desktop and mobile side panel with header/footer actions, scrollable slots, example content, and RTL support.
+- [Slider](./slider.md): accessible value and range control with single, range, multi-thumb, vertical, ticked, pill, tone, size, disabled, and RTL variants.
 - [Steps](./steps.md): horizontal and vertical progress indicators with icon or number markers, item-level slots/actions, and RTL support.
 - [Table](./table.md): composable data table with selectable rows, sortable headers, row states, RTL support, and reusable cell item variants.
 - [Timeline](./timeline.md): vertical and horizontal progress/event sequences with default or icon markers, states, dates, captions, and RTL support.

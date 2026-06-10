@@ -10,13 +10,15 @@ import { dividerTokenNames } from "../divider-spec"
 import { inputTokenNames } from "../input-spec"
 import { menuTokenNames } from "../menu-spec"
 import { paginationTokenNames } from "../pagination-spec"
+import { progressSliderTokenNames } from "../progress-slider-spec"
 import { radioCardTokenNames } from "../radio-card-spec"
 import { selectTokenNames } from "../select-spec"
+import { sliderTokenNames } from "../slider-spec"
 import { socialButtonTokenNames } from "../social-button-spec"
 import { tagTokenNames } from "../tag-spec"
 import { textareaTokenNames } from "../textarea-spec"
 import { typographyTokenNames } from "../typography-spec"
-import { getPageFromHash, type PlaygroundPage } from "./navigation"
+import { brandThemes, getPageFromHash, type PlaygroundPage } from "./navigation"
 import { catalogCssTokenNames } from "./token-pages"
 import type { BrandTheme, Direction, RadiusMode, Theme } from "./types"
 
@@ -60,8 +62,10 @@ export function useTokenValues(
         ...inputTokenNames,
         ...menuTokenNames,
         ...paginationTokenNames,
+        ...progressSliderTokenNames,
         ...radioCardTokenNames,
         ...selectTokenNames,
+        ...sliderTokenNames,
         ...socialButtonTokenNames,
         ...textareaTokenNames,
         ...typographyTokenNames,
@@ -103,7 +107,11 @@ export function getInitialTheme(): Theme {
 }
 
 export function getInitialBrandTheme(): BrandTheme {
-  return "blue"
+  const brandTheme = new URLSearchParams(window.location.search).get("brand")
+
+  return brandThemes.some((theme) => theme.id === brandTheme)
+    ? (brandTheme as BrandTheme)
+    : "blue"
 }
 
 export function getInitialRadiusMode(): RadiusMode {

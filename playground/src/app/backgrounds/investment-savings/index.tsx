@@ -1,42 +1,41 @@
+import { Slider } from "@/components/ui/slider"
 import {
   Badge,
   React,
-  cn,
   type BackgroundImplementationProps,
 } from "../shared"
 import "./styles.css"
 
 type InvestmentSavingsCopy = {
-  amount: string
   apy: string
   caption: string
   label: string
   rangeLabel: string
-  value: string
 }
 
 const ltrCopy: InvestmentSavingsCopy = {
-  amount: "$10,000",
   apy: "22.5% APY",
   caption: "Your would saved using our strategy",
   label: "Select investment amount",
   rangeLabel: "Investment amount",
-  value: "$1,350",
 }
 
 const rtlCopy: InvestmentSavingsCopy = {
-  amount: "$10,000",
   apy: "22.5% عائد سنوي",
   caption: "ما ستوفره باستخدام استراتيجيتنا",
   label: "حدد مبلغ الاستثمار",
   rangeLabel: "مبلغ الاستثمار",
-  value: "$1,350",
 }
 
 export function InvestmentSavingsBackground({
   rtl = false,
 }: BackgroundImplementationProps) {
   const copy = rtl ? rtlCopy : ltrCopy
+  const [investmentAmount, setInvestmentAmount] = React.useState(10000)
+  const amountText = formatInvestmentCurrency(investmentAmount)
+  const savingsText = formatInvestmentCurrency(
+    Math.round(investmentAmount * 0.135)
+  )
 
   return (
     <div
@@ -59,13 +58,13 @@ export function InvestmentSavingsBackground({
           <Badge
             badgeStyle="solid"
             className="investment-apy-badge"
-            color="green"
+            color="neutral"
             size="lg"
           >
             {copy.apy}
           </Badge>
           <strong className="investment-savings-value" dir="ltr">
-            {copy.value}
+            {savingsText}
           </strong>
           <p>{copy.caption}</p>
         </section>
@@ -78,17 +77,20 @@ export function InvestmentSavingsBackground({
             <Badge
               badgeStyle="light"
               className="investment-amount-pill"
-              color="green"
+              color="neutral"
               size="lg"
             >
-              <span dir="ltr">{copy.amount}</span>
+              <span dir="ltr">{amountText}</span>
             </Badge>
           </div>
 
           <InvestmentRange
             label={copy.rangeLabel}
-            rtl={rtl}
-            valueText={copy.amount}
+            onValueChange={(nextValue) => {
+              setInvestmentAmount(nextValue[0] ?? 10000)
+            }}
+            value={investmentAmount}
+            valueText={amountText}
           />
         </section>
       </article>
@@ -98,37 +100,39 @@ export function InvestmentSavingsBackground({
 
 function InvestmentRange({
   label,
-  rtl,
+  onValueChange,
+  value,
   valueText,
 }: {
   label: string
-  rtl: boolean
+  onValueChange: (value: number[]) => void
+  value: number
   valueText: string
 }) {
   return (
-    <div
+    <Slider
       aria-label={label}
-      aria-valuemax={25000}
-      aria-valuemin={1000}
-      aria-valuenow={10000}
-      aria-valuetext={valueText}
-      className={cn(
-        "investment-range investment-gap",
-        rtl && "investment-range--rtl"
-      )}
+      ariaValueText={valueText}
+      className="investment-range investment-gap"
       data-gap="component"
       data-gap-id="investment-amount-range"
-      role="slider"
-      tabIndex={0}
-    >
-      <span className="investment-range__handle" aria-hidden="true">
-        <span />
-      </span>
-      <span className="investment-range__dots" aria-hidden="true">
-        {Array.from({ length: 8 }).map((_, index) => (
-          <i key={index} />
-        ))}
-      </span>
-    </div>
+      max={35000}
+      min={1000}
+      showTicks
+      step={500}
+      tickCount={8}
+      tone="brand"
+      value={[value]}
+      onValueChange={onValueChange}
+      variant="pill"
+    />
   )
+}
+
+function formatInvestmentCurrency(value: number) {
+  return new Intl.NumberFormat("en-US", {
+    currency: "USD",
+    maximumFractionDigits: 0,
+    style: "currency",
+  }).format(value)
 }

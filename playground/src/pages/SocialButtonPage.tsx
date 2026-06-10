@@ -105,7 +105,7 @@ export function SocialButtonPage({
       <section id="social-button-states" className="border-b border-border py-8">
         <SectionHeader
           title="Interaction States"
-          description="Default, hover, and focused states from the Figma component set. Focused outlined buttons switch the border to #3276FF and add the 4px focus ring."
+          description="Default, hover, and focused states from the Figma component set. Focused outlined buttons use the active theme focus border and 4px focus ring."
         />
 
         <div className="mt-5 grid gap-4 xl:grid-cols-2">

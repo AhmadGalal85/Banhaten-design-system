@@ -78,6 +78,8 @@ export function App() {
 
   const activeNavItem = getNavItem(page)
   const isBackgroundExamplePage = isBackgroundPageId(page)
+  const isIconsPage = page === "icons"
+  const isWideContentPage = isBackgroundExamplePage || isMatrixPage || isIconsPage
   const showDocsToc = !isBackgroundExamplePage && !isMatrixPage
 
   return (
@@ -190,12 +192,17 @@ export function App() {
             {brandThemes.map((item) => (
               <Button
                 key={item.id}
-                className="hidden"
-                variant={brandTheme === item.id ? "default" : "outline"}
-                size="xs"
+                aria-label={`Use ${item.label} brand theme`}
+                title={`${item.label} brand theme`}
+                variant={brandTheme === item.id ? "secondary" : "ghost"}
+                size="icon-sm"
                 onClick={() => setBrandTheme(item.id)}
               >
-                {item.label}
+                <span
+                  aria-hidden="true"
+                  className="size-3.5 rounded-full border border-border shadow-sm"
+                  style={{ background: item.swatch }}
+                />
               </Button>
             ))}
             {radiusModes.map((item) => (
@@ -262,12 +269,16 @@ export function App() {
         )}
 
         <main
-          className="min-w-0 px-4 py-8 md:px-8 lg:px-10 lg:py-10"
+          className={
+            isIconsPage
+              ? "min-w-0 px-0 py-8 lg:py-10"
+              : "min-w-0 px-4 py-8 md:px-8 lg:px-10 lg:py-10"
+          }
           data-docs-content="true"
         >
           <div
             className={
-              isBackgroundExamplePage || isMatrixPage
+              isWideContentPage
                 ? "mx-auto w-full max-w-none"
                 : "mx-auto w-full max-w-[900px]"
             }

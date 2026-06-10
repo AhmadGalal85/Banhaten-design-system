@@ -120,9 +120,13 @@ const pageComponents: Record<NewComponentPageId, ComponentType> = {
 export function NewComponentsPage({ page }: { page: NewComponentPageId }) {
   const copy = pageCopy[page]
   const Page = pageComponents[page]
+  const sectionClassName =
+    page === "icons"
+      ? "border-b border-border px-6 pb-8"
+      : "border-b border-border pb-8"
 
   return (
-    <section id={page} className="border-b border-border pb-8">
+    <section id={page} className={sectionClassName}>
       <ComponentPageHeader
         title={copy.title}
         description={`${copy.eyebrow}: ${copy.description}`}
