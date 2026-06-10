@@ -147,6 +147,7 @@ function ButtonGroupItem({
   "aria-label": ariaLabel,
   disabled,
   "aria-pressed": ariaPressed,
+  onMouseDown,
   ...props
 }: ButtonGroupItemProps) {
   const context = React.useContext(buttonGroupContext)
@@ -155,6 +156,16 @@ function ButtonGroupItem({
   const Comp = asChild ? Slot : "button"
   const accessibleLabel =
     selectedMode === "iconOnly" ? ariaLabel || getTextAlternative(children) : ariaLabel
+  const handleMouseDown = React.useCallback(
+    (event: React.MouseEvent<HTMLButtonElement>) => {
+      onMouseDown?.(event)
+
+      if (!event.defaultPrevented) {
+        event.preventDefault()
+      }
+    },
+    [onMouseDown]
+  )
 
   return (
     <Comp
@@ -173,6 +184,7 @@ function ButtonGroupItem({
       )}
       {...(!asChild ? { type: type || "button" } : {})}
       {...(!asChild ? { disabled } : {})}
+      onMouseDown={handleMouseDown}
       {...props}
     >
       {asChild ? children : (
