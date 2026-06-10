@@ -17,6 +17,10 @@ import { ComposeEmailBackground } from "./email-compose"
 import { CrmIntelligenceBackground } from "./crm-intelligence"
 import { DashboardFilterBackground } from "./dashboard-filter"
 import { DataSourceBrowserBackground } from "./data-source-browser"
+import {
+  DebtPayoffBackground,
+  DebtPayoffRtlBackground,
+} from "./debt-payoff"
 import { InvestorProfileBackground } from "./investor-profile"
 import {
   InferenceProvidersBackground,
@@ -48,7 +52,12 @@ export const backgroundTests = [
     aliases: ["accountingos-setup", "workspace-setup-background"],
     description:
       "Completed AccountingOS workspace setup form based on the cropped onboarding reference image.",
-    frame: { width: 1180, height: 1200, compactScale: 0.48 },
+    frame: {
+      width: 1180,
+      height: 1200,
+      source: { width: 4096, height: 2913 },
+      compactScale: 0.48,
+    },
     gapPanelTitle: "What The Marks Mean",
     referenceImage: "/references/accounting-workspace-setup-background.jpg",
     Implementation: AccountingWorkspaceSetupBackground,
@@ -95,7 +104,12 @@ export const backgroundTests = [
     aliases: ["included-plan-review", "review-cost-background"],
     description:
       "Centered no-charge plan review cost card based on the supplied reference image.",
-    frame: { width: 1180, height: 1180, compactScale: 0.48 },
+    frame: {
+      width: 1180,
+      height: 1180,
+      source: { width: 2528, height: 2528 },
+      compactScale: 0.48,
+    },
     gapPanelTitle: "What The Marks Mean",
     referenceImage: "/references/plan-review-cost-background.jpg",
     Implementation: PlanReviewCostBackground,
@@ -137,13 +151,79 @@ export const backgroundTests = [
     ],
   },
   {
+    id: "debt-payoff",
+    href: "#background-debt-payoff",
+    title: "Debt Payoff Background",
+    aliases: ["finance-debt-payoff", "payoff-plan-background"],
+    description:
+      "Desktop financial planning debt-payoff workspace based on the supplied reference image.",
+    frame: {
+      width: 1440,
+      height: 1080,
+      artboard: { width: 2048, height: 1536 },
+      source: { width: 2048, height: 1536 },
+      compactScale: 0.48,
+    },
+    gapPanelTitle: "What The Red And Purple Mean",
+    referenceImage: "/references/debt-payoff-background.svg",
+    Implementation: DebtPayoffBackground,
+    RtlImplementation: DebtPayoffRtlBackground,
+    reviewModes: ["implementation", "rtl", "reference", "inspection", "split"],
+    gaps: [
+      {
+        id: "finance-workspace-shell",
+        kind: "layout/composition pattern",
+        label: "finance workspace shell",
+        detail:
+          "The centered desktop window, fixed sidebar, breadcrumb topbar, metrics strip, success banner, table area, and lower strategy panel are assembled as a local background composition. Banhaten does not yet expose this full planning workspace shell.",
+      },
+      {
+        id: "planning-sidebar-navigation",
+        kind: "component",
+        label: "planning sidebar navigation",
+        detail:
+          "The logo row, command search, grouped planning navigation, notification badge, selected debt-payoff row, and icon slots are composed locally. A reusable app sidebar/navigation component is still missing.",
+      },
+      {
+        id: "debt-table-and-pagination",
+        kind: "component",
+        severity: "approximation",
+        label: "debt table and pagination",
+        detail:
+          "The debt table, search field, status pills, action menu cells, and compact pagination footer are composed from Banhaten Input, Badge, typography, spacing, border, and surface tokens. This is close enough for the test and marked purple.",
+      },
+      {
+        id: "strategy-comparison-controls",
+        kind: "component",
+        severity: "approximation",
+        label: "strategy comparison controls",
+        detail:
+          "The payoff-method radio rows, enabled switch, add-payment button, and impact summary card are local compositions using existing Button, Badge, typography, radius, and color tokens.",
+      },
+      {
+        id: "finance-brand-glyphs",
+        kind: "icon asset",
+        severity: "approximation",
+        label: "finance brand and navigation glyphs",
+        detail:
+          "The Logoipsum mark and finance/navigation symbols use CSS and Lucide stand-ins. Exact product icon assets are intentionally treated as purple approximations rather than true component gaps.",
+      },
+    ],
+  },
+  {
     id: "billing-preferences",
     href: "#background-billing-preferences",
     title: "Billing Preferences Background",
     aliases: ["dovetail-billing-preferences", "preferences-billing-background"],
     description:
       "Desktop Dovetail billing preferences workspace based on the uploaded reference image.",
-    frame: { width: 1800, height: 2034, compactScale: 0.34 },
+    frame: {
+      width: 1180,
+      height: 1333,
+      artboard: { width: 1800, height: 2034 },
+      source: { width: 1800, height: 2034 },
+      compactScale: 0.39,
+    },
     gapPanelTitle: "What The Marks Mean",
     referenceImage: "/references/billing-preferences-background.jpg",
     Implementation: BillingPreferencesBackground,
@@ -220,7 +300,12 @@ export const backgroundTests = [
     aliases: ["growth-marketing-background"],
     description:
       "Dark AI growth-marketing report dashboard over a scenic background based on the uploaded reference image.",
-    frame: { width: 1280, height: 960, compactScale: 0.5 },
+    frame: {
+      width: 1280,
+      height: 960,
+      source: { width: 1280, height: 960 },
+      compactScale: 0.5,
+    },
     gapPanelTitle: "What The Red Means",
     referenceImage: "/references/ai-growth-marketing-background.jpg",
     Implementation: AiGrowthMarketingBackground,
@@ -277,7 +362,12 @@ export const backgroundTests = [
     aliases: ["personal-info-benefits-background", "benefits-personal-info"],
     description:
       "Benefits-enrollment personal information review screen based on the supplied reference image.",
-    frame: { width: 1440, height: 958, compactScale: 0.5 },
+    frame: {
+      width: 1440,
+      height: 958,
+      source: { width: 4096, height: 2725 },
+      compactScale: 0.5,
+    },
     gapPanelTitle: "Composed Approximation Notes",
     referenceImage: "/references/benefits-enrollment-background.jpg",
     Implementation: BenefitsEnrollmentBackground,
@@ -321,7 +411,13 @@ export const backgroundTests = [
     aliases: ["member-goals-background", "goals-membership-background"],
     description:
       "Membership profile and user-goals setup screen based on the supplied reference image.",
-    frame: { width: 1920, height: 1440, compactScale: 0.34 },
+    frame: {
+      width: 1440,
+      height: 1080,
+      artboard: { width: 1920, height: 1440 },
+      source: { width: 1920, height: 1440 },
+      compactScale: 0.48,
+    },
     gapPanelTitle: "What The Red And Purple Mean",
     referenceImage: "/references/membership-goals-background.svg",
     Implementation: MembershipGoalsBackground,
@@ -371,10 +467,10 @@ export const backgroundTests = [
       {
         id: "dual-handle-target-range",
         kind: "component",
-        severity: "missing",
+        severity: "approximation",
         label: "dual-handle target range",
         detail:
-          "The two-thumb range slider is the true missing reusable component in this screen. It is drawn locally with CSS because the design system does not currently expose a slider/range component.",
+          "The two-thumb target control now uses the reusable Banhaten Slider range mode with tokenized neutral track, range, thumb, focus, and RTL behavior.",
       },
     ],
   },
@@ -385,7 +481,13 @@ export const backgroundTests = [
     aliases: ["nutritionist-booking-background", "appointment-scheduling-background"],
     description:
       "Nutritionist appointment scheduling, selected-time hold, and payment confirmation background based on the uploaded reference image.",
-    frame: { width: 2048, height: 1536, compactScale: 0.34 },
+    frame: {
+      width: 1440,
+      height: 1080,
+      artboard: { width: 2048, height: 1536 },
+      source: { width: 4096, height: 3072 },
+      compactScale: 0.48,
+    },
     gapPanelTitle: "What The Red And Purple Mean",
     referenceImage: "/references/nutrition-scheduling-background.jpg",
     Implementation: NutritionSchedulingBackground,
@@ -437,7 +539,12 @@ export const backgroundTests = [
     aliases: ["crm-background"],
     description:
       "CRM settings and deal-intelligence background based on the supplied reference image.",
-    frame: { width: 1180, height: 860, compactScale: 0.58 },
+    frame: {
+      width: 1180,
+      height: 860,
+      source: { width: 4096, height: 4096 },
+      compactScale: 0.58,
+    },
     referenceImage: "/references/crm-intelligence-background.jpg",
     Implementation: CrmIntelligenceBackground,
     gaps: [
@@ -512,7 +619,12 @@ export const backgroundTests = [
     title: "Model Overview Background",
     description:
       "Model overview modal background based on the supplied Mistral Large reference image.",
-    frame: { width: 1180, height: 887, compactScale: 0.56 },
+    frame: {
+      width: 1180,
+      height: 887,
+      source: { width: 3594, height: 2700 },
+      compactScale: 0.56,
+    },
     referenceImage: "/references/model-overview-background.jpg",
     Implementation: ModelOverviewBackground,
     gaps: [
@@ -561,7 +673,13 @@ export const backgroundTests = [
     aliases: ["mcp-background"],
     description:
       "Mobbin MCP settings screen based on the supplied reference image.",
-    frame: { width: 2048, height: 1408, compactScale: 0.34 },
+    frame: {
+      width: 1440,
+      height: 990,
+      artboard: { width: 2048, height: 1408 },
+      source: { width: 2048, height: 1408 },
+      compactScale: 0.52,
+    },
     referenceImage: "/references/mcp-settings-background.svg",
     Implementation: McpSettingsBackground,
     gaps: [
@@ -617,7 +735,13 @@ export const backgroundTests = [
     aliases: ["provider-configuration-background", "inference-provider-settings"],
     description:
       "Provider configuration table and expanded OpenAI settings based on the uploaded reference image.",
-    frame: { width: 2048, height: 1536, compactScale: 0.34 },
+    frame: {
+      width: 1440,
+      height: 1080,
+      artboard: { width: 2048, height: 1536 },
+      source: { width: 4096, height: 3072 },
+      compactScale: 0.48,
+    },
     gapPanelTitle: "Red And Purple Review",
     referenceImage: "/references/inference-providers-background.jpg",
     Implementation: InferenceProvidersBackground,
@@ -678,7 +802,12 @@ export const backgroundTests = [
     aliases: ["sophie-profile-menu"],
     description:
       "Large social profile menu background based on the supplied Sophie Bennett reference image.",
-    frame: { width: 1180, height: 1435, compactScale: 0.42 },
+    frame: {
+      width: 1180,
+      height: 1435,
+      source: { width: 2048, height: 2489 },
+      compactScale: 0.42,
+    },
     referenceImage: "/references/profile-menu-background.jpg",
     Implementation: ProfileMenuBackground,
     gaps: [
@@ -733,7 +862,12 @@ export const backgroundTests = [
     aliases: ["sam-altman-profile"],
     description:
       "Centered investor profile card based on the supplied Sam Altman reference image.",
-    frame: { width: 1180, height: 840, compactScale: 0.58 },
+    frame: {
+      width: 1180,
+      height: 840,
+      source: { width: 3420, height: 2432 },
+      compactScale: 0.58,
+    },
     referenceImage: "/references/investor-profile-background.jpg",
     Implementation: InvestorProfileBackground,
     gaps: [
@@ -781,7 +915,12 @@ export const backgroundTests = [
     aliases: ["compose-email-background"],
     description:
       "Centered compose-email background based on the supplied reference image.",
-    frame: { width: 1180, height: 839, compactScale: 0.58 },
+    frame: {
+      width: 1180,
+      height: 839,
+      source: { width: 3420, height: 2432 },
+      compactScale: 0.58,
+    },
     referenceImage: "/references/compose-email-background.jpg",
     Implementation: ComposeEmailBackground,
     gaps: [
@@ -844,7 +983,13 @@ export const backgroundTests = [
     aliases: ["investment-calculator-background", "apy-savings-background"],
     description:
       "Centered investment savings calculator card based on the supplied reference image.",
-    frame: { width: 2048, height: 1152, compactScale: 0.43 },
+    frame: {
+      width: 1440,
+      height: 810,
+      artboard: { width: 2048, height: 1152 },
+      source: { width: 3840, height: 2160 },
+      compactScale: 0.64,
+    },
     gapPanelTitle: "What The Purple Means",
     referenceImage: "/references/investment-savings-background.png",
     Implementation: InvestmentSavingsBackground,
@@ -864,7 +1009,7 @@ export const backgroundTests = [
         label: "purple amount range selector",
         severity: "approximation",
         detail:
-          "The amount pill, rounded range track, handle, and dot markers are a local range-control composition using existing Banhaten colors, radii, spacing, and focus treatment. A production slider can be added later if this control becomes reusable.",
+          "The amount pill is local to this calculator, while the rounded range track, handle grip, tick dots, focus behavior, and RTL handling now use the reusable Banhaten Slider component.",
       },
     ],
   },
@@ -875,7 +1020,12 @@ export const backgroundTests = [
     aliases: ["transaction-detail-background", "payment-details-background"],
     description:
       "Centered transaction details sheet over a drafting-grid canvas based on the supplied reference image.",
-    frame: { width: 1440, height: 1080, compactScale: 0.5 },
+    frame: {
+      width: 1440,
+      height: 1080,
+      source: { width: 2880, height: 2160 },
+      compactScale: 0.5,
+    },
     gapPanelTitle: "What The Red And Purple Mean",
     referenceImage: "/references/transaction-details-background.jpg",
     Implementation: TransactionDetailsBackground,
@@ -905,7 +1055,12 @@ export const backgroundTests = [
     aliases: ["simulation-refund-background"],
     description:
       "Customer refund simulation background based on the supplied reference image.",
-    frame: { width: 1180, height: 840, compactScale: 0.58 },
+    frame: {
+      width: 1180,
+      height: 840,
+      source: { width: 3420, height: 2432 },
+      compactScale: 0.58,
+    },
     referenceImage: "/references/refund-simulation-background.jpg",
     Implementation: RefundSimulationBackground,
     gaps: [
@@ -960,7 +1115,12 @@ export const backgroundTests = [
     aliases: ["filter-dashboard-background"],
     description:
       "Dashboard sidebar, data table, and open filter menu based on the supplied desktop-app reference image.",
-    frame: { width: 1180, height: 1333, compactScale: 0.39 },
+    frame: {
+      width: 1180,
+      height: 1333,
+      source: { width: 1800, height: 2034 },
+      compactScale: 0.39,
+    },
     referenceImage: "/references/dashboard-filter-background.jpg",
     Implementation: DashboardFilterBackground,
     gaps: [
@@ -1015,7 +1175,13 @@ export const backgroundTests = [
     aliases: ["assignments-background"],
     description:
       "Dark school assignments workspace based on the supplied Cypress High School reference image.",
-    frame: { width: 2048, height: 1152, compactScale: 0.43 },
+    frame: {
+      width: 1440,
+      height: 810,
+      artboard: { width: 2048, height: 1152 },
+      source: { width: 4096, height: 2304 },
+      compactScale: 0.64,
+    },
     referenceImage: "/references/school-assignments-background.jpg",
     Implementation: SchoolAssignmentsBackground,
     gaps: [
@@ -1069,7 +1235,12 @@ export const backgroundTests = [
     title: "Audit Log Background",
     description:
       "Audit-log workspace with a centered log-details modal based on the supplied reference image.",
-    frame: { width: 1280, height: 827, compactScale: 0.52 },
+    frame: {
+      width: 1280,
+      height: 827,
+      source: { width: 1280, height: 827 },
+      compactScale: 0.52,
+    },
     gapPanelTitle: "What The Red Means",
     referenceImage: "/references/audit-log-background.jpg",
     Implementation: AuditLogBackground,
@@ -1133,7 +1304,12 @@ export const backgroundTests = [
     aliases: ["shipment-timeline-background"],
     description:
       "Order fulfillment workspace with shipment timeline based on the supplied reference image.",
-    frame: { width: 1180, height: 885, compactScale: 0.58 },
+    frame: {
+      width: 1180,
+      height: 885,
+      source: { width: 6000, height: 4500 },
+      compactScale: 0.58,
+    },
     referenceImage: "/references/order-shipment-timeline-background.jpg",
     Implementation: OrderShipmentTimelineBackgroundDetailed,
     gaps: [
@@ -1202,7 +1378,12 @@ export const backgroundTests = [
     aliases: ["data-source-background", "programa-background"],
     description:
       "Browser-framed data catalog background based on the supplied Programa reference image.",
-    frame: { width: 1180, height: 885, compactScale: 0.5 },
+    frame: {
+      width: 1180,
+      height: 885,
+      source: { width: 3200, height: 2400 },
+      compactScale: 0.5,
+    },
     referenceImage: "/references/data-source-browser-background.jpg",
     Implementation: DataSourceBrowserBackground,
     gaps: [

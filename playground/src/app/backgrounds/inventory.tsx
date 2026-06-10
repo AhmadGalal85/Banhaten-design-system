@@ -7,7 +7,7 @@ import {
   type BackgroundTest,
   type GapKind,
 } from "./shared"
-import { BackgroundComparison, getFrameStyle } from "./comparison"
+import { getArtboardStyle, getFrameStyle } from "./comparison"
 import { getGapAlternative } from "./gap-alternatives"
 import { backgroundTests } from "./registry"
 
@@ -254,7 +254,12 @@ function MissingItemPreview({ entry }: { entry: MissingInventoryEntry }) {
             } as React.CSSProperties
           }
         >
-          <Implementation rtl={false} />
+          <div
+            className="background-preview-artboard"
+            style={getArtboardStyle(entry.test.frame)}
+          >
+            <Implementation rtl={false} />
+          </div>
         </div>
         <span className="missing-preview-viewport__label">
           Cropped marked item

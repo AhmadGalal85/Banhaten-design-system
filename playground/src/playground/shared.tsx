@@ -771,7 +771,9 @@ function getInspectableElement(
 
     if (
       element instanceof HTMLElement &&
-      (element.dataset.inspectionStage || element.dataset.inspectionContent)
+      (element.dataset.inspectionStage ||
+        element.dataset.inspectionContent ||
+        element.dataset.inspectionSkip)
     ) {
       continue
     }
@@ -821,6 +823,7 @@ function getInspectionContainer(element: Element, stage: HTMLElement) {
     if (
       parent.dataset.inspectionStage ||
       parent.dataset.inspectionContent ||
+      parent.dataset.inspectionSkip ||
       parent.dataset.inspectionOverlay
     ) {
       return null

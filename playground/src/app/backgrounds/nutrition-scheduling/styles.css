@@ -194,7 +194,11 @@
 .nutrition-provider-panel > [data-slot="badge"] {
   justify-self: start;
   border-radius: var(--bh-radius-full);
-  font-size: var(--bh-text-body-md-medium-font-size);
+  min-height: var(--bh-space-7xl-40);
+  padding-inline: var(--bh-space-4xl-20);
+  font-size: var(--bh-text-body-lg-medium-font-size);
+  font-weight: var(--bh-text-body-lg-medium-font-weight);
+  line-height: var(--bh-text-body-lg-medium-line-height);
 }
 
 .nutrition-provider-header {
@@ -288,7 +292,24 @@
 .nutrition-specialties > div {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--bh-space-sm-6);
+  gap: var(--bh-space-md-8);
+}
+
+.nutrition-specialties [data-slot="badge"] {
+  min-height: var(--bh-space-7xl-40);
+  padding-inline: var(--bh-space-xl-12);
+  font-size: var(--bh-text-body-lg-medium-font-size);
+  font-weight: var(--bh-text-body-lg-medium-font-weight);
+  line-height: var(--bh-text-body-lg-medium-line-height);
+}
+
+.nutrition-specialties [data-slot="badge"] svg {
+  width: var(--bh-space-4xl-20);
+  height: var(--bh-space-4xl-20);
+}
+
+.nutrition-specialties [data-slot="badge-label"] {
+  padding-inline: var(--bh-space-sm-6);
 }
 
 .nutrition-specialties a,

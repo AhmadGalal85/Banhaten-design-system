@@ -250,8 +250,16 @@ export type BackgroundGap = {
 }
 
 export type BackgroundFrame = {
+  artboard?: {
+    height: number
+    width: number
+  }
   compactScale?: number
   height: number
+  source: {
+    height: number
+    width: number
+  }
   width: number
 }
 

@@ -71,6 +71,7 @@ export function BackgroundsPage({
                 aria-pressed={activeReviewMode === mode.id}
                 className="background-review-toggle__item"
                 key={mode.id}
+                onMouseDown={(event) => event.preventDefault()}
                 onClick={() => setReviewMode(mode.id)}
                 state={activeReviewMode === mode.id ? "active" : undefined}
               >

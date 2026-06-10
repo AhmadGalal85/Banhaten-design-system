@@ -51,8 +51,11 @@ function SplitComparisonFrame({ test }: { test: BackgroundTest }) {
   const Implementation = test.Implementation
 
   const updateSplitFromPointer = (event: React.PointerEvent<HTMLDivElement>) => {
-    const rect = event.currentTarget.getBoundingClientRect()
-    const rawPercent = ((event.clientX - rect.left) / rect.width) * 100
+    const frame = event.currentTarget
+    const rect = frame.getBoundingClientRect()
+    const stageWidth = Math.max(1, frame.scrollWidth)
+    const pointerX = event.clientX - rect.left + frame.scrollLeft
+    const rawPercent = (pointerX / stageWidth) * 100
     const nextPercent = Math.min(95, Math.max(5, Math.round(rawPercent)))
 
     setSplitPosition(nextPercent)
@@ -83,16 +86,23 @@ function SplitComparisonFrame({ test }: { test: BackgroundTest }) {
         } as React.CSSProperties
       }
     >
-      <div className="background-slider-layer background-slider-reference">
-        <img alt={`${test.title} original reference`} src={test.referenceImage} />
-      </div>
+      <div className="background-slider-stage">
+        <div className="background-slider-layer background-slider-reference">
+          <img alt={`${test.title} original reference`} src={test.referenceImage} />
+        </div>
 
-      <div className="background-slider-layer background-slider-implementation">
-        <Implementation rtl={false} />
-      </div>
+        <div className="background-slider-layer background-slider-implementation">
+          <div
+            className="background-slider-artboard"
+            style={getArtboardStyle(test.frame)}
+          >
+            <Implementation rtl={false} />
+          </div>
+        </div>
 
-      <div className="background-slider-divider" aria-hidden="true">
-        <span />
+        <div className="background-slider-divider" aria-hidden="true">
+          <span />
+        </div>
       </div>
       <label className="sr-only" htmlFor={`${test.id}-split-slider`}>
         Compare original and Banhaten background
@@ -196,12 +206,18 @@ function ImplementationFrame({
     >
       <div
         className="background-preview-scale"
+        data-inspection-skip="true"
         dir={isRtl ? "rtl" : "ltr"}
         key={`${test.id}-${variant}`}
         lang={isRtl ? "ar" : "en"}
         ref={scaleRef}
       >
-        <Implementation rtl={isRtl} />
+        <div
+          className="background-preview-artboard"
+          style={getArtboardStyle(test.frame)}
+        >
+          <Implementation rtl={isRtl} />
+        </div>
       </div>
     </div>
   )
@@ -275,11 +291,39 @@ function getCloseEnoughBadgeColor(gapKind: GapKind) {
 }
 
 export function getFrameStyle(frame: BackgroundFrame) {
+  const artboard = getFrameArtboard(frame)
+
   return {
+    "--background-artboard-height": `${artboard.height}px`,
+    "--background-artboard-scale": getFrameArtboardScale(frame),
+    "--background-artboard-width": `${artboard.width}px`,
     "--background-compact-scale": frame.compactScale ?? 0.58,
     "--background-frame-height": `${frame.height}px`,
     "--background-frame-width": `${frame.width}px`,
+    "--background-source-height": `${frame.source.height}px`,
+    "--background-source-width": `${frame.source.width}px`,
   } as React.CSSProperties
+}
+
+export function getArtboardStyle(frame: BackgroundFrame) {
+  const artboard = getFrameArtboard(frame)
+
+  return {
+    "--background-frame-height": `${artboard.height}px`,
+    "--background-frame-width": `${artboard.width}px`,
+  } as React.CSSProperties
+}
+
+function getFrameArtboard(frame: BackgroundFrame) {
+  return frame.artboard || { width: frame.width, height: frame.height }
+}
+
+function getFrameArtboardScale(frame: BackgroundFrame) {
+  const artboard = getFrameArtboard(frame)
+  const scaleX = frame.width / artboard.width
+  const scaleY = frame.height / artboard.height
+
+  return Math.min(scaleX, scaleY)
 }
 
 function centerScrollableFrame(frame: HTMLDivElement) {
