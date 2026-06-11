@@ -2,9 +2,12 @@ import * as React from "react"
 import {
   BookOpenIcon,
   BlocksIcon,
+  CheckIcon,
+  ChevronDownIcon,
   CommandIcon,
   MoonIcon,
   SearchIcon,
+  Settings2Icon,
   SunIcon,
   TablePropertiesIcon,
 } from "lucide-react"
@@ -57,6 +60,8 @@ export function App() {
   }, [page])
 
   const tokens = useTokenValues(theme, brandTheme, radiusMode, direction)
+  const activeBrandTheme =
+    brandThemes.find((item) => item.id === brandTheme) || brandThemes[0]
 
   const navigateToSearchResult = (query: string) => {
     const firstResult = getFilteredNavGroups(query).flatMap(
@@ -99,33 +104,6 @@ export function App() {
               </span>
             </span>
           </a>
-
-          <nav className="hidden items-center gap-1 text-sm md:flex">
-            <a
-              className="rounded-md px-2.5 py-1.5 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
-              href="#overview"
-            >
-              Docs
-            </a>
-            <a
-              className="rounded-md px-2.5 py-1.5 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
-              href="#button"
-            >
-              Components
-            </a>
-            <a
-              className="rounded-md px-2.5 py-1.5 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
-              href="#colors"
-            >
-              Tokens
-            </a>
-            <a
-              className="rounded-md px-2.5 py-1.5 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
-              href="#audit"
-            >
-              Audit
-            </a>
-          </nav>
 
           <form
             className="ms-auto hidden min-w-[14rem] max-w-md flex-1 sm:block"
@@ -170,64 +148,17 @@ export function App() {
             </a>
           </Button>
 
-          <div className="hidden items-center gap-1 lg:flex">
-            <Button
-              aria-label="Use light theme"
-              title="Light theme"
-              variant={theme === "light" ? "secondary" : "ghost"}
-              size="icon-sm"
-              onClick={() => setTheme("light")}
-            >
-              <SunIcon />
-            </Button>
-            <Button
-              aria-label="Use dark theme"
-              title="Dark theme"
-              variant={theme === "dark" ? "secondary" : "ghost"}
-              size="icon-sm"
-              onClick={() => setTheme("dark")}
-            >
-              <MoonIcon />
-            </Button>
-            {brandThemes.map((item) => (
-              <Button
-                key={item.id}
-                aria-label={`Use ${item.label} brand theme`}
-                title={`${item.label} brand theme`}
-                variant={brandTheme === item.id ? "secondary" : "ghost"}
-                size="icon-sm"
-                onClick={() => setBrandTheme(item.id)}
-              >
-                <span
-                  aria-hidden="true"
-                  className="size-3.5 rounded-full border border-border shadow-sm"
-                  style={{ background: item.swatch }}
-                />
-              </Button>
-            ))}
-            <Button
-              aria-label={direction === "rtl" ? "Use LTR direction" : "Use RTL direction"}
-              title={direction === "rtl" ? "Use LTR direction" : "Use RTL direction"}
-              variant={direction === "rtl" ? "secondary" : "ghost"}
-              size="sm"
-              onClick={() =>
-                setDirection((current) => (current === "rtl" ? "ltr" : "rtl"))
-              }
-            >
-              {direction.toUpperCase()}
-            </Button>
-            {radiusModes.map((item) => (
-              <Button
-                key={item.id}
-                title={`${item.label} radius`}
-                variant={radiusMode === item.id ? "secondary" : "ghost"}
-                size="xs"
-                onClick={() => setRadiusMode(item.id)}
-              >
-                {item.label}
-              </Button>
-            ))}
-          </div>
+          <DisplaySettingsMenu
+            activeBrandTheme={activeBrandTheme}
+            brandTheme={brandTheme}
+            direction={direction}
+            radiusMode={radiusMode}
+            theme={theme}
+            onBrandThemeChange={setBrandTheme}
+            onDirectionChange={setDirection}
+            onRadiusModeChange={setRadiusMode}
+            onThemeChange={setTheme}
+          />
         </div>
       </header>
 
@@ -308,6 +239,251 @@ export function App() {
         {showDocsToc && <DocsOnThisPage page={page} />}
       </div>
     </div>
+  )
+}
+
+function DisplaySettingsMenu({
+  activeBrandTheme,
+  brandTheme,
+  direction,
+  onBrandThemeChange,
+  onDirectionChange,
+  onRadiusModeChange,
+  onThemeChange,
+  radiusMode,
+  theme,
+}: {
+  activeBrandTheme: { id: BrandTheme; label: string; swatch: string }
+  brandTheme: BrandTheme
+  direction: Direction
+  onBrandThemeChange: (theme: BrandTheme) => void
+  onDirectionChange: (direction: Direction) => void
+  onRadiusModeChange: (radiusMode: RadiusMode) => void
+  onThemeChange: (theme: Theme) => void
+  radiusMode: RadiusMode
+  theme: Theme
+}) {
+  const [open, setOpen] = React.useState(false)
+  const rootRef = React.useRef<HTMLDivElement>(null)
+  const panelId = React.useId()
+
+  React.useEffect(() => {
+    if (!open) return
+
+    function handlePointerDown(event: PointerEvent) {
+      if (!rootRef.current?.contains(event.target as Node)) {
+        setOpen(false)
+      }
+    }
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setOpen(false)
+      }
+    }
+
+    document.addEventListener("pointerdown", handlePointerDown)
+    document.addEventListener("keydown", handleKeyDown)
+
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown)
+      document.removeEventListener("keydown", handleKeyDown)
+    }
+  }, [open])
+
+  return (
+    <div ref={rootRef} className="relative shrink-0">
+      <Button
+        aria-controls={open ? panelId : undefined}
+        aria-expanded={open}
+        aria-haspopup="dialog"
+        aria-label="Display settings"
+        className="shrink-0 justify-between px-2"
+        size="sm"
+        title="Display settings"
+        variant="outline"
+        onClick={() => setOpen((value) => !value)}
+      >
+        <Settings2Icon aria-hidden="true" className="size-4" />
+        <span className="hidden min-w-0 px-1 sm:inline">Display</span>
+        <span
+          aria-hidden="true"
+          className="size-3 shrink-0 rounded-full border border-border"
+          style={{ background: activeBrandTheme.swatch }}
+        />
+        <ChevronDownIcon
+          aria-hidden="true"
+          className={
+            open
+              ? "size-4 rotate-180 transition-transform"
+              : "size-4 transition-transform"
+          }
+        />
+      </Button>
+
+      {open ? (
+        <div
+          aria-label="Display settings"
+          className="fixed inset-x-4 top-14 z-50 max-h-[calc(100vh-var(--bh-space-8xl-64))] w-auto max-w-none overflow-y-auto rounded-[var(--bh-menu-radius)] bg-[var(--bh-menu-bg)] shadow-[var(--shadow-menu)] sm:absolute sm:inset-x-auto sm:end-0 sm:top-[calc(100%+var(--bh-space-xs-4))] sm:max-h-[min(80vh,42rem)] sm:w-[calc(100vw-var(--bh-space-6xl-32))] sm:max-w-[25rem]"
+          data-display-panel="true"
+          id={panelId}
+          role="dialog"
+        >
+          <div className="grid w-full gap-4 p-4">
+            <div className="flex min-w-0 items-start justify-between gap-3">
+              <div className="min-w-0">
+                <h2 className="truncate text-sm font-semibold text-[var(--bh-content-default)]">
+                  Display
+                </h2>
+                <p className="mt-0.5 truncate text-xs text-[var(--bh-content-subtle)]">
+                  {activeBrandTheme.label} / {theme === "light" ? "Light" : "Dark"} /{" "}
+                  {direction.toUpperCase()} /{" "}
+                  {radiusModes.find((item) => item.id === radiusMode)?.label}
+                </p>
+              </div>
+            </div>
+
+            <DisplayMenuSection title="Mode">
+              <div className="grid grid-cols-2 gap-2" role="group" aria-label="Mode">
+                <Button
+                  className="justify-start"
+                  data-display-option="mode-light"
+                  size="sm"
+                  type="button"
+                  variant={theme === "light" ? "default" : "outline"}
+                  onClick={() => onThemeChange("light")}
+                >
+                  <SunIcon aria-hidden="true" className="size-4" />
+                  Light
+                </Button>
+                <Button
+                  className="justify-start"
+                  data-display-option="mode-dark"
+                  size="sm"
+                  type="button"
+                  variant={theme === "dark" ? "default" : "outline"}
+                  onClick={() => onThemeChange("dark")}
+                >
+                  <MoonIcon aria-hidden="true" className="size-4" />
+                  Dark
+                </Button>
+              </div>
+            </DisplayMenuSection>
+
+            <DisplayMenuSection title="Theme">
+              <div
+                className="grid grid-cols-2 gap-2 sm:grid-cols-4"
+                role="group"
+                aria-label="Brand theme"
+              >
+                {brandThemes.map((item) => (
+                  <ThemeTile
+                    key={item.id}
+                    selected={brandTheme === item.id}
+                    theme={item}
+                    onSelect={() => onBrandThemeChange(item.id)}
+                  />
+                ))}
+              </div>
+            </DisplayMenuSection>
+
+            <DisplayMenuSection title="Direction">
+              <div
+                className="grid grid-cols-2 gap-2"
+                role="group"
+                aria-label="Direction"
+              >
+                {(["ltr", "rtl"] as const).map((item) => (
+                  <Button
+                    className="justify-start"
+                    data-display-option={`direction-${item}`}
+                    key={item}
+                    size="sm"
+                    type="button"
+                    variant={direction === item ? "default" : "outline"}
+                    onClick={() => onDirectionChange(item)}
+                  >
+                    {item.toUpperCase()}
+                  </Button>
+                ))}
+              </div>
+            </DisplayMenuSection>
+
+            <DisplayMenuSection title="Radius">
+              <div className="grid grid-cols-3 gap-2" role="group" aria-label="Radius">
+                {radiusModes.map((item) => (
+                  <Button
+                    className="justify-start"
+                    data-display-option={`radius-${item.id}`}
+                    key={item.id}
+                    size="sm"
+                    type="button"
+                    variant={radiusMode === item.id ? "default" : "outline"}
+                    onClick={() => onRadiusModeChange(item.id)}
+                  >
+                    {item.label}
+                  </Button>
+                ))}
+              </div>
+            </DisplayMenuSection>
+          </div>
+        </div>
+      ) : null}
+    </div>
+  )
+}
+
+function DisplayMenuSection({
+  children,
+  title,
+}: {
+  children: React.ReactNode
+  title: string
+}) {
+  return (
+    <section className="grid gap-2">
+      <h3 className="text-xs font-semibold uppercase tracking-normal text-[var(--bh-content-muted)]">
+        {title}
+      </h3>
+      {children}
+    </section>
+  )
+}
+
+function ThemeTile({
+  onSelect,
+  selected,
+  theme,
+}: {
+  onSelect: () => void
+  selected: boolean
+  theme: { id: BrandTheme; label: string; swatch: string }
+}) {
+  return (
+    <button
+      aria-label={`Use ${theme.label} brand theme`}
+      aria-pressed={selected}
+      data-display-option={`theme-${theme.id}`}
+      className={
+        selected
+          ? "relative grid min-h-14 min-w-0 place-items-center gap-1 rounded-[var(--bh-control-default)] border border-[var(--bh-border-brand-strong)] bg-[var(--bh-bg-brand-subtle)] px-2 py-2 text-center text-xs font-medium text-[var(--bh-content-brand-default)] outline-none transition-[background-color,border-color,box-shadow] focus-visible:shadow-[var(--shadow-button-focus)]"
+          : "relative grid min-h-14 min-w-0 place-items-center gap-1 rounded-[var(--bh-control-default)] border border-[var(--bh-border-default)] bg-[var(--bh-interactive-outlined-default)] px-2 py-2 text-center text-xs font-medium text-[var(--bh-content-default)] outline-none transition-[background-color,border-color,box-shadow] hover:bg-[var(--bh-interactive-outlined-hover)] focus-visible:border-[var(--bh-border-brand-strong)] focus-visible:shadow-[var(--shadow-button-focus)]"
+      }
+      type="button"
+      onClick={onSelect}
+    >
+      <span
+        aria-hidden="true"
+        className="size-5 rounded-full border border-[var(--bh-border-subtle)] shadow-sm"
+        style={{ background: theme.swatch }}
+      />
+      <span className="w-full truncate">{theme.label}</span>
+      {selected ? (
+        <span className="absolute end-1.5 top-1.5 flex size-4 items-center justify-center rounded-[var(--bh-radius-full)] bg-[var(--bh-interactive-brand-default)] text-[var(--bh-content-on-color)]">
+          <CheckIcon aria-hidden="true" className="size-3" />
+        </span>
+      ) : null}
+    </button>
   )
 }
 
