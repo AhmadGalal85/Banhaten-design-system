@@ -7,3 +7,10 @@ dist/
 
 playground/node_modules/
 playground/dist/
+output/playwright/banhaten-create-dark-preview-fixed.png
+output/playwright/banhaten-create-dark-preview.png
+output/playwright/banhaten-create-desktop.png
+output/playwright/banhaten-create-mobile-preview.png
+output/playwright/banhaten-create-mobile.png
+output/playwright/banhaten-display-menu.png
+output/playwright/banhaten-variation-overlay.png
