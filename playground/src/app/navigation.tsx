@@ -21,6 +21,7 @@ import {
   ImageIcon,
   LayersIcon,
   MinusIcon,
+  PaletteIcon,
   PlusIcon,
   ShieldCheckIcon,
   SlidersHorizontalIcon,
@@ -39,6 +40,7 @@ export type StaticPlaygroundPage =
   | "opacity"
   | "radius"
   | "themes"
+  | "theme-test"
   | "theme-lab"
   | "typography"
   | "button"
@@ -111,6 +113,9 @@ export const pageAliases: Record<string, PlaygroundPage> = {
   radii: "radius",
   themes: "themes",
   theme: "themes",
+  "theme-test": "theme-test",
+  themetest: "theme-test",
+  examples: "theme-test",
   "theme-lab": "theme-lab",
   themelab: "theme-lab",
   typography: "typography",
@@ -213,6 +218,7 @@ export const navItems: PlaygroundNavItem[] = [
   { id: "opacity", label: "Opacity", href: "#opacity" },
   { id: "radius", label: "Radius", href: "#radius" },
   { id: "themes", label: "Themes", href: "#themes" },
+  { id: "theme-test", label: "Theme Test", href: "#theme-test" },
   { id: "theme-lab", label: "Theme Lab", href: "#theme-lab" },
   { id: "typography", label: "Typography", href: "#typography" },
   { id: "button", label: "Button", href: "#button" },
@@ -295,6 +301,7 @@ export const navGroups: PlaygroundNavGroup[] = [
       "opacity",
       "radius",
       "themes",
+      "theme-test",
       "theme-lab",
       "typography",
       "icons",
@@ -363,6 +370,7 @@ export const pageIcons: Record<PlaygroundPage, React.ElementType> = {
   opacity: SunIcon,
   radius: CircleDotIcon,
   themes: BlocksIcon,
+  "theme-test": PaletteIcon,
   "theme-lab": FlaskConicalIcon,
   typography: LayersIcon,
   button: CircleDotIcon,

@@ -31,6 +31,7 @@ import {
   ThemesPage,
   TypographyPage,
 } from "./token-pages"
+import { ThemeTestPage } from "./theme-test"
 import { ThemeLabPage } from "./theme-lab"
 import { newComponentPageIds, type PlaygroundPage } from "./navigation"
 import type { BrandTheme, Direction, RadiusMode, Theme } from "./types"
@@ -60,6 +61,7 @@ export function PlaygroundRoute({
     return <RadiusTokensPage activeMode={radiusMode} tokens={tokens} />
   }
   if (page === "themes") return <ThemesPage activeTheme={brandTheme} tokens={tokens} />
+  if (page === "theme-test") return <ThemeTestPage />
   if (page === "theme-lab") return <ThemeLabPage />
   if (page === "typography") return <TypographyPage tokens={tokens} />
   if (page === "button") return <ButtonComponentPage direction={direction} tokens={tokens} />
