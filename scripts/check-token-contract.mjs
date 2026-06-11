@@ -121,15 +121,53 @@ function paginationAliasDeclarations() {
   ];
 }
 
+function selectAliasDeclarations() {
+  return [
+    ["--bh-select-check-color", "var(--bh-interactive-indicator-default)"],
+    ["--bh-select-item-hover-bg", "var(--bh-interactive-ghost-hover)"],
+    ["--bh-select-menu-bg", "var(--bh-bg-raised)"],
+    ["--bh-select-menu-border", "var(--bh-border-subtle)"],
+    ["--bh-select-trigger-bg", "var(--bh-interactive-input-default)"],
+    ["--bh-select-trigger-bg-disabled", "var(--bh-interactive-input-disabled)"],
+    ["--bh-select-trigger-bg-soft", "var(--bh-interactive-input-soft)"],
+    ["--bh-select-trigger-border", "var(--bh-border-input)"],
+    ["--bh-select-trigger-border-disabled", "var(--bh-border-disabled)"],
+    ["--bh-select-trigger-border-error", "var(--bh-border-danger-strong)"],
+    ["--bh-select-trigger-border-focus", "var(--bh-border-focus)"],
+    ["--bh-select-trigger-icon-color", "var(--bh-content-muted)"],
+    [
+      "--shadow-select-checkbox",
+      "inset 0px 0px 0px 1px var(--bh-select-checkbox-border, var(--bh-border-input)), var(--shadow-component-default)",
+    ],
+    [
+      "--shadow-select-danger-focus-ring",
+      "inset 0px 0px 0px 1px var(--bh-select-trigger-border-error, var(--bh-border-danger-strong)), 0px 0px 0px 4px color-mix(in srgb, var(--bh-border-focus-danger) 30%, transparent)",
+    ],
+    [
+      "--shadow-select-focus-ring",
+      "inset 0px 0px 0px 1px var(--bh-select-trigger-border-focus, var(--bh-border-focus)), 0px 0px 0px 4px color-mix(in srgb, var(--bh-border-focus) 30%, transparent)",
+    ],
+    [
+      "--shadow-select-menu",
+      "inset 0px 0px 0px 1px var(--bh-select-menu-border), var(--shadow-component-default)",
+    ],
+    [
+      "--shadow-select-trigger",
+      "inset 0px 0px 0px 1px var(--bh-select-trigger-border-current, var(--bh-select-trigger-border)), var(--shadow-component-default)",
+    ],
+  ];
+}
+
 function scopedAliasDeclarations(tokens) {
   return [
     ...Object.entries(tokens.cssContract?.shadcnAliases ?? {}),
     ...paginationAliasDeclarations(),
+    ...selectAliasDeclarations(),
   ];
 }
 
 function aliasDeclarationValue(target) {
-  return target.startsWith("var(") ? target : `var(${target})`;
+  return target.startsWith("--") ? `var(${target})` : target;
 }
 
 function assertThemeScopedShadcnAliases(tokens, css, failures) {
