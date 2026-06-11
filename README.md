@@ -159,7 +159,7 @@ Banhaten themes are controlled by attributes on the document element:
 ```
 
 - Color mode: add or remove the `dark` class.
-- Brand theme: set `data-theme` to `blue`, `gray`, `brown`, or `yellow`.
+- Brand theme: set `data-theme` to `blue`, `gray`, `brown`, `orange`, `green`, `purple`, or `teal`.
 - Radius mode: set `data-radius` to `default`, `rounded`, or `sharp`.
 - Direction: set `dir` to `ltr` or `rtl`; components prefer explicit `dir` props for nested direction changes.
 
@@ -286,7 +286,7 @@ The current source of truth is the local token exports:
 - `tokens/Numbers.zip`
 - `tokens/Radius.zip`
 
-`registry/styles/globals.css` maps those exports into Banhaten semantic CSS variables, including light/dark color mode, Blue/Gray/Brown/Yellow brand themes, and Default/Rounded/Sharp radius modes.
+`registry/styles/globals.css` maps those exports into Banhaten semantic CSS variables, including light/dark color mode, Blue/Gray/Brown/Orange/Green/Purple/Teal brand themes, and Default/Rounded/Sharp radius modes.
 
 Run `npm run tokens:build` after updating `tokens/banhaten.tokens.json`; it regenerates the JSON-backed token declarations while preserving local component aliases and utilities. Run `npm run tokens:check` before committing token changes. The check verifies generated CSS drift, token source files, theme/radius selectors, shadcn aliases, generated `--bh-*` variables, and retired typo tokens.
 

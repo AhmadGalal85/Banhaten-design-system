@@ -39,6 +39,7 @@ export type StaticPlaygroundPage =
   | "opacity"
   | "radius"
   | "themes"
+  | "theme-lab"
   | "typography"
   | "button"
   | "button-group"
@@ -79,7 +80,10 @@ export const brandThemes: { id: BrandTheme; label: string; swatch: string }[] = 
   { id: "blue", label: "Blue", swatch: "#3276FF" },
   { id: "gray", label: "Gray", swatch: "#1A1A1A" },
   { id: "brown", label: "Brown", swatch: "#CD6103" },
-  { id: "yellow", label: "Yellow", swatch: "#F5DC00" },
+  { id: "orange", label: "Orange", swatch: "#F97316" },
+  { id: "green", label: "Green", swatch: "#047857" },
+  { id: "purple", label: "Purple", swatch: "#6D28D9" },
+  { id: "teal", label: "Teal", swatch: "#0F766E" },
 ]
 
 export const radiusModes: { id: RadiusMode; label: string }[] = [
@@ -107,6 +111,8 @@ export const pageAliases: Record<string, PlaygroundPage> = {
   radii: "radius",
   themes: "themes",
   theme: "themes",
+  "theme-lab": "theme-lab",
+  themelab: "theme-lab",
   typography: "typography",
   type: "typography",
   sizes: "button",
@@ -207,6 +213,7 @@ export const navItems: PlaygroundNavItem[] = [
   { id: "opacity", label: "Opacity", href: "#opacity" },
   { id: "radius", label: "Radius", href: "#radius" },
   { id: "themes", label: "Themes", href: "#themes" },
+  { id: "theme-lab", label: "Theme Lab", href: "#theme-lab" },
   { id: "typography", label: "Typography", href: "#typography" },
   { id: "button", label: "Button", href: "#button" },
   { id: "button-group", label: "Button Group", href: "#button-group" },
@@ -288,6 +295,7 @@ export const navGroups: PlaygroundNavGroup[] = [
       "opacity",
       "radius",
       "themes",
+      "theme-lab",
       "typography",
       "icons",
     ],
@@ -355,6 +363,7 @@ export const pageIcons: Record<PlaygroundPage, React.ElementType> = {
   opacity: SunIcon,
   radius: CircleDotIcon,
   themes: BlocksIcon,
+  "theme-lab": FlaskConicalIcon,
   typography: LayersIcon,
   button: CircleDotIcon,
   "button-group": SlidersHorizontalIcon,

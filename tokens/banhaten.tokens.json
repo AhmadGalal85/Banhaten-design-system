@@ -17,7 +17,10 @@
       "blue",
       "gray",
       "brown",
-      "yellow"
+      "orange",
+      "green",
+      "purple",
+      "teal"
     ],
     "radius": [
       "default",
@@ -3492,7 +3495,7 @@
           "alias": "amber/700"
         }
       },
-      "yellow": {
+      "orange": {
         "colors/neutral/50": {
           "type": "color",
           "value": "#F9FBFC",
@@ -3665,53 +3668,53 @@
         },
         "colors/brand/link-light": {
           "type": "color",
-          "value": "#101B2E",
-          "alias": "slate/950"
+          "value": "#9A3412",
+          "alias": "orange/800"
         },
         "colors/brand/link-hover-light": {
           "type": "color",
-          "value": "#4E596E",
-          "alias": "slate/800"
+          "value": "#7C2D12",
+          "alias": "orange/900"
         },
         "colors/brand/link-dark": {
           "type": "color",
-          "value": "#FCED00",
-          "alias": "yellow/400"
+          "value": "#FB923C",
+          "alias": "orange/400"
         },
         "colors/brand/link-hover-dark": {
           "type": "color",
-          "value": "#FFF169",
-          "alias": "yellow/300"
+          "value": "#FDBA74",
+          "alias": "orange/300"
         },
         "colors/brand/content-light": {
           "type": "color",
-          "value": "#6B5600",
-          "alias": "yellow/900"
+          "value": "#9A3412",
+          "alias": "orange/800"
         },
         "colors/brand/content-dark": {
           "type": "color",
-          "value": "#FCED00",
-          "alias": "yellow/400"
+          "value": "#FB923C",
+          "alias": "orange/400"
         },
         "colors/brand/content-strong-light": {
           "type": "color",
-          "value": "#3B2D00",
-          "alias": "yellow/950"
+          "value": "#7C2D12",
+          "alias": "orange/900"
         },
         "colors/brand/content-strong-dark": {
           "type": "color",
-          "value": "#FFF169",
-          "alias": "yellow/300"
+          "value": "#FDBA74",
+          "alias": "orange/300"
         },
         "colors/brand/focused-light": {
           "type": "color",
-          "value": "#9E8402",
-          "alias": "yellow/800"
+          "value": "#EA580C",
+          "alias": "orange/600"
         },
         "colors/brand/focused-dark": {
           "type": "color",
-          "value": "#FCED00",
-          "alias": "yellow/400"
+          "value": "#FB923C",
+          "alias": "orange/400"
         },
         "colors/brand/color-on-brand-light": {
           "type": "color",
@@ -3725,153 +3728,1299 @@
         },
         "colors/brand/indicator": {
           "type": "color",
-          "value": "#9E8402",
-          "alias": "yellow/800"
+          "value": "#EA580C",
+          "alias": "orange/600"
         },
         "colors/brand/indicator-dark": {
           "type": "color",
-          "value": "#FCED00",
-          "alias": "yellow/400"
+          "value": "#FB923C",
+          "alias": "orange/400"
         },
         "colors/brand/surface/strong-light": {
           "type": "color",
-          "value": "#3B2D00",
-          "alias": "yellow/950"
+          "value": "#7C2D12",
+          "alias": "orange/900"
         },
         "colors/brand/surface/bold-light": {
           "type": "color",
-          "value": "#9E8402",
-          "alias": "yellow/800"
+          "value": "#EA580C",
+          "alias": "orange/600"
         },
         "colors/brand/surface/base": {
           "type": "color",
-          "value": "#F5DC00",
-          "alias": "yellow/500"
+          "value": "#F97316",
+          "alias": "orange/500"
         },
         "colors/brand/surface/soft-light": {
           "type": "color",
-          "value": "#FFF8B5",
-          "alias": "yellow/100"
+          "value": "#FFEDD5",
+          "alias": "orange/100"
         },
         "colors/brand/surface/subtle-light": {
           "type": "color",
-          "value": "#FFFBD4",
-          "alias": "yellow/50"
+          "value": "#FFF7ED",
+          "alias": "orange/50"
         },
         "colors/brand/surface/strong-dark": {
           "type": "color",
-          "value": "#9E8402",
-          "alias": "yellow/800"
+          "value": "#9A3412",
+          "alias": "orange/800"
         },
         "colors/brand/surface/bold-dark": {
           "type": "color",
-          "value": "#C7AC00",
-          "alias": "yellow/700"
+          "value": "#EA580C",
+          "alias": "orange/600"
         },
         "colors/brand/surface/base-dark": {
           "type": "color",
-          "value": "#FCED00",
-          "alias": "yellow/400"
+          "value": "#FB923C",
+          "alias": "orange/400"
         },
         "colors/brand/surface/soft-dark": {
           "type": "color",
-          "value": "#9E8402",
-          "alias": "yellow/800"
+          "value": "#9A3412",
+          "alias": "orange/800"
         },
         "colors/brand/surface/subtle-dark": {
           "type": "color",
-          "value": "rgb(254 238 0 / 0.1)",
-          "alias": "yellow/alpha10"
+          "value": "rgb(249 115 22 / 0.1)",
+          "alias": "orange/alpha10"
         },
         "colors/brand/border/border-subtle": {
           "type": "color",
-          "value": "#C7AC00",
-          "alias": "yellow/700"
+          "value": "#FDBA74",
+          "alias": "orange/300"
         },
         "colors/brand/border/border-strong": {
           "type": "color",
-          "value": "#6B5600",
-          "alias": "yellow/900"
+          "value": "#C2410C",
+          "alias": "orange/700"
         },
         "colors/brand/border/border-subtle-dark": {
           "type": "color",
-          "value": "#C7AC00",
-          "alias": "yellow/700"
+          "value": "#9A3412",
+          "alias": "orange/800"
         },
         "colors/brand/border/border-strong-dark": {
           "type": "color",
-          "value": "#FCED00",
-          "alias": "yellow/400"
+          "value": "#FB923C",
+          "alias": "orange/400"
         },
         "colors/brand/interactive/default": {
           "type": "color",
-          "value": "#FCED00",
-          "alias": "yellow/400"
+          "value": "#F97316",
+          "alias": "orange/500"
         },
         "colors/brand/interactive/hover": {
           "type": "color",
-          "value": "#F5DC00",
-          "alias": "yellow/500"
+          "value": "#EA580C",
+          "alias": "orange/600"
         },
         "colors/brand/interactive/pressed": {
           "type": "color",
-          "value": "#FCED00",
-          "alias": "yellow/400"
+          "value": "#F97316",
+          "alias": "orange/500"
         },
         "colors/brand/interactive/default-dark": {
           "type": "color",
-          "value": "#FCED00",
-          "alias": "yellow/400"
+          "value": "#FB923C",
+          "alias": "orange/400"
         },
         "colors/brand/interactive/hover-dark": {
           "type": "color",
-          "value": "#F5DC00",
-          "alias": "yellow/500"
+          "value": "#F97316",
+          "alias": "orange/500"
         },
         "colors/brand/interactive/pressed-dark": {
           "type": "color",
-          "value": "#FCED00",
-          "alias": "yellow/400"
+          "value": "#FB923C",
+          "alias": "orange/400"
         },
         "colors/brand/checkbox/bg-default": {
           "type": "color",
-          "value": "#6B5600",
-          "alias": "yellow/900"
+          "value": "#9A3412",
+          "alias": "orange/800"
         },
         "colors/brand/checkbox/bg-hover": {
           "type": "color",
-          "value": "#3B2D00",
-          "alias": "yellow/950"
+          "value": "#7C2D12",
+          "alias": "orange/900"
         },
         "colors/brand/checkbox/bg-default-dark": {
           "type": "color",
-          "value": "#FCED00",
-          "alias": "yellow/400"
+          "value": "#FB923C",
+          "alias": "orange/400"
         },
         "colors/brand/checkbox/bg-hover-dark": {
           "type": "color",
-          "value": "#FFF169",
-          "alias": "yellow/300"
+          "value": "#FDBA74",
+          "alias": "orange/300"
         },
         "colors/brand/radiobutton/bg-default": {
           "type": "color",
-          "value": "#6B5600",
-          "alias": "yellow/900"
+          "value": "#9A3412",
+          "alias": "orange/800"
         },
         "colors/brand/radiobutton/bg-hover": {
           "type": "color",
-          "value": "#3B2D00",
-          "alias": "yellow/950"
+          "value": "#7C2D12",
+          "alias": "orange/900"
         },
         "colors/brand/radiobutton/bg-default-dark": {
           "type": "color",
-          "value": "#FCED00",
-          "alias": "yellow/400"
+          "value": "#FB923C",
+          "alias": "orange/400"
         },
         "colors/brand/radiobutton/bg-hover-dark": {
           "type": "color",
-          "value": "#FFF169",
-          "alias": "yellow/300"
+          "value": "#FDBA74",
+          "alias": "orange/300"
+        }
+      },
+      "green": {
+        "colors/neutral/50": {
+          "type": "color",
+          "value": "#F8FAF9",
+          "alias": "sage/50"
+        },
+        "colors/neutral/100": {
+          "type": "color",
+          "value": "#F1F5F3",
+          "alias": "sage/100"
+        },
+        "colors/neutral/200": {
+          "type": "color",
+          "value": "#E7EEE9",
+          "alias": "sage/200"
+        },
+        "colors/neutral/300": {
+          "type": "color",
+          "value": "#DCE7E1",
+          "alias": "sage/300"
+        },
+        "colors/neutral/400": {
+          "type": "color",
+          "value": "#CBD9D1",
+          "alias": "sage/400"
+        },
+        "colors/neutral/500": {
+          "type": "color",
+          "value": "#B4C7BC",
+          "alias": "sage/500"
+        },
+        "colors/neutral/600": {
+          "type": "color",
+          "value": "#9AAFA3",
+          "alias": "sage/600"
+        },
+        "colors/neutral/700": {
+          "type": "color",
+          "value": "#71877A",
+          "alias": "sage/700"
+        },
+        "colors/neutral/800": {
+          "type": "color",
+          "value": "#465A50",
+          "alias": "sage/800"
+        },
+        "colors/neutral/900": {
+          "type": "color",
+          "value": "#23332C",
+          "alias": "sage/900"
+        },
+        "colors/neutral/950": {
+          "type": "color",
+          "value": "#111C18",
+          "alias": "sage/950"
+        },
+        "colors/neutral alpha/50": {
+          "type": "color",
+          "value": "rgb(31 83 62 / 0.05)",
+          "alias": "sage/alpha/50"
+        },
+        "colors/neutral alpha/100": {
+          "type": "color",
+          "value": "rgb(31 83 62 / 0.08)",
+          "alias": "sage/alpha/100"
+        },
+        "colors/neutral alpha/200": {
+          "type": "color",
+          "value": "rgb(31 83 62 / 0.11)",
+          "alias": "sage/alpha/200"
+        },
+        "colors/neutral alpha/300": {
+          "type": "color",
+          "value": "rgb(31 83 62 / 0.14)",
+          "alias": "sage/alpha/300"
+        },
+        "colors/neutral alpha/400": {
+          "type": "color",
+          "value": "rgb(31 83 62 / 0.18)",
+          "alias": "sage/alpha/400"
+        },
+        "colors/neutral alpha/500": {
+          "type": "color",
+          "value": "rgb(20 66 47 / 0.27)",
+          "alias": "sage/alpha/500"
+        },
+        "colors/neutral dark/50": {
+          "type": "color",
+          "value": "#0A1210",
+          "alias": "sage/dark/50"
+        },
+        "colors/neutral dark/100": {
+          "type": "color",
+          "value": "#101A16",
+          "alias": "sage/dark/100"
+        },
+        "colors/neutral dark/200": {
+          "type": "color",
+          "value": "#16231E",
+          "alias": "sage/dark/200"
+        },
+        "colors/neutral dark/300": {
+          "type": "color",
+          "value": "#1D2B25",
+          "alias": "sage/dark/300"
+        },
+        "colors/neutral dark/400": {
+          "type": "color",
+          "value": "#2C3F36",
+          "alias": "sage/dark/400"
+        },
+        "colors/neutral dark/500": {
+          "type": "color",
+          "value": "#42584D",
+          "alias": "sage/dark/500"
+        },
+        "colors/neutral dark/600": {
+          "type": "color",
+          "value": "#52695D",
+          "alias": "sage/dark/600"
+        },
+        "colors/neutral dark/700": {
+          "type": "color",
+          "value": "#71877A",
+          "alias": "sage/dark/700"
+        },
+        "colors/neutral dark/800": {
+          "type": "color",
+          "value": "#9FB3A8",
+          "alias": "sage/dark/800"
+        },
+        "colors/neutral dark/900": {
+          "type": "color",
+          "value": "#DDE8E2",
+          "alias": "sage/dark/900"
+        },
+        "colors/neutral dark/950": {
+          "type": "color",
+          "value": "#FAFCFB",
+          "alias": "sage/dark/950"
+        },
+        "colors/neutral alpha dark/50": {
+          "type": "color",
+          "value": "rgb(205 232 219 / 0.05)",
+          "alias": "sage/alpha dark/50"
+        },
+        "colors/neutral alpha dark/100": {
+          "type": "color",
+          "value": "rgb(205 232 219 / 0.09)",
+          "alias": "sage/alpha dark/100"
+        },
+        "colors/neutral alpha dark/200": {
+          "type": "color",
+          "value": "rgb(205 232 219 / 0.12)",
+          "alias": "sage/alpha dark/200"
+        },
+        "colors/neutral alpha dark/300": {
+          "type": "color",
+          "value": "rgb(219 240 230 / 0.14)",
+          "alias": "sage/alpha dark/300"
+        },
+        "colors/neutral alpha dark/400": {
+          "type": "color",
+          "value": "rgb(205 232 219 / 0.23)",
+          "alias": "sage/alpha dark/400"
+        },
+        "colors/neutral alpha dark/500": {
+          "type": "color",
+          "value": "rgb(205 232 219 / 0.32)",
+          "alias": "sage/alpha dark/500"
+        },
+        "colors/brand/link-light": {
+          "type": "color",
+          "value": "#047857",
+          "alias": "emerald/700"
+        },
+        "colors/brand/link-hover-light": {
+          "type": "color",
+          "value": "#065F46",
+          "alias": "emerald/800"
+        },
+        "colors/brand/link-dark": {
+          "type": "color",
+          "value": "#10B981",
+          "alias": "emerald/500"
+        },
+        "colors/brand/link-hover-dark": {
+          "type": "color",
+          "value": "#34D399",
+          "alias": "emerald/400"
+        },
+        "colors/brand/content-light": {
+          "type": "color",
+          "value": "#047857",
+          "alias": "emerald/700"
+        },
+        "colors/brand/content-dark": {
+          "type": "color",
+          "value": "#10B981",
+          "alias": "emerald/500"
+        },
+        "colors/brand/content-strong-light": {
+          "type": "color",
+          "value": "#065F46",
+          "alias": "emerald/800"
+        },
+        "colors/brand/content-strong-dark": {
+          "type": "color",
+          "value": "#34D399",
+          "alias": "emerald/400"
+        },
+        "colors/brand/focused-light": {
+          "type": "color",
+          "value": "#0E9F6E",
+          "alias": "emerald/600"
+        },
+        "colors/brand/focused-dark": {
+          "type": "color",
+          "value": "#34D399",
+          "alias": "emerald/400"
+        },
+        "colors/brand/color-on-brand-light": {
+          "type": "color",
+          "value": "#FFFFFF",
+          "alias": "base/white"
+        },
+        "colors/brand/color-on-brand-dark": {
+          "type": "color",
+          "value": "#FFFFFF",
+          "alias": "base/white"
+        },
+        "colors/brand/indicator": {
+          "type": "color",
+          "value": "#0E9F6E",
+          "alias": "emerald/600"
+        },
+        "colors/brand/indicator-dark": {
+          "type": "color",
+          "value": "#10B981",
+          "alias": "emerald/500"
+        },
+        "colors/brand/surface/strong-light": {
+          "type": "color",
+          "value": "#064E3B",
+          "alias": "emerald/900"
+        },
+        "colors/brand/surface/bold-light": {
+          "type": "color",
+          "value": "#065F46",
+          "alias": "emerald/800"
+        },
+        "colors/brand/surface/base": {
+          "type": "color",
+          "value": "#047857",
+          "alias": "emerald/700"
+        },
+        "colors/brand/surface/soft-light": {
+          "type": "color",
+          "value": "#D1FAE5",
+          "alias": "emerald/100"
+        },
+        "colors/brand/surface/subtle-light": {
+          "type": "color",
+          "value": "#ECFDF5",
+          "alias": "emerald/50"
+        },
+        "colors/brand/surface/strong-dark": {
+          "type": "color",
+          "value": "#064E3B",
+          "alias": "emerald/900"
+        },
+        "colors/brand/surface/bold-dark": {
+          "type": "color",
+          "value": "#047857",
+          "alias": "emerald/700"
+        },
+        "colors/brand/surface/base-dark": {
+          "type": "color",
+          "value": "#0C8561",
+          "alias": "emerald/600"
+        },
+        "colors/brand/surface/soft-dark": {
+          "type": "color",
+          "value": "#064E3B",
+          "alias": "emerald/900"
+        },
+        "colors/brand/surface/subtle-dark": {
+          "type": "color",
+          "value": "rgb(14 159 110 / 0.1)",
+          "alias": "emerald/alpha10"
+        },
+        "colors/brand/border/border-subtle": {
+          "type": "color",
+          "value": "#6EE7B7",
+          "alias": "emerald/300"
+        },
+        "colors/brand/border/border-strong": {
+          "type": "color",
+          "value": "#047857",
+          "alias": "emerald/700"
+        },
+        "colors/brand/border/border-subtle-dark": {
+          "type": "color",
+          "value": "#064E3B",
+          "alias": "emerald/900"
+        },
+        "colors/brand/border/border-strong-dark": {
+          "type": "color",
+          "value": "#0C8561",
+          "alias": "emerald/600"
+        },
+        "colors/brand/interactive/default": {
+          "type": "color",
+          "value": "#047857",
+          "alias": "emerald/700"
+        },
+        "colors/brand/interactive/hover": {
+          "type": "color",
+          "value": "#065F46",
+          "alias": "emerald/800"
+        },
+        "colors/brand/interactive/pressed": {
+          "type": "color",
+          "value": "#064E3B",
+          "alias": "emerald/900"
+        },
+        "colors/brand/interactive/default-dark": {
+          "type": "color",
+          "value": "#0C8561",
+          "alias": "emerald/600"
+        },
+        "colors/brand/interactive/hover-dark": {
+          "type": "color",
+          "value": "#065F46",
+          "alias": "emerald/800"
+        },
+        "colors/brand/interactive/pressed-dark": {
+          "type": "color",
+          "value": "#0C8561",
+          "alias": "emerald/600"
+        },
+        "colors/brand/checkbox/bg-default": {
+          "type": "color",
+          "value": "#047857",
+          "alias": "emerald/700"
+        },
+        "colors/brand/checkbox/bg-hover": {
+          "type": "color",
+          "value": "#065F46",
+          "alias": "emerald/800"
+        },
+        "colors/brand/checkbox/bg-default-dark": {
+          "type": "color",
+          "value": "#0C8561",
+          "alias": "emerald/600"
+        },
+        "colors/brand/checkbox/bg-hover-dark": {
+          "type": "color",
+          "value": "#065F46",
+          "alias": "emerald/800"
+        },
+        "colors/brand/radiobutton/bg-default": {
+          "type": "color",
+          "value": "#047857",
+          "alias": "emerald/700"
+        },
+        "colors/brand/radiobutton/bg-hover": {
+          "type": "color",
+          "value": "#065F46",
+          "alias": "emerald/800"
+        },
+        "colors/brand/radiobutton/bg-default-dark": {
+          "type": "color",
+          "value": "#0C8561",
+          "alias": "emerald/600"
+        },
+        "colors/brand/radiobutton/bg-hover-dark": {
+          "type": "color",
+          "value": "#065F46",
+          "alias": "emerald/800"
+        }
+      },
+      "purple": {
+        "colors/neutral/50": {
+          "type": "color",
+          "value": "#FAF9FC",
+          "alias": "mauve/50"
+        },
+        "colors/neutral/100": {
+          "type": "color",
+          "value": "#F5F1F8",
+          "alias": "mauve/100"
+        },
+        "colors/neutral/200": {
+          "type": "color",
+          "value": "#EEE8F3",
+          "alias": "mauve/200"
+        },
+        "colors/neutral/300": {
+          "type": "color",
+          "value": "#E7DFEE",
+          "alias": "mauve/300"
+        },
+        "colors/neutral/400": {
+          "type": "color",
+          "value": "#D9CFE3",
+          "alias": "mauve/400"
+        },
+        "colors/neutral/500": {
+          "type": "color",
+          "value": "#C4B6D0",
+          "alias": "mauve/500"
+        },
+        "colors/neutral/600": {
+          "type": "color",
+          "value": "#AA98B9",
+          "alias": "mauve/600"
+        },
+        "colors/neutral/700": {
+          "type": "color",
+          "value": "#81708F",
+          "alias": "mauve/700"
+        },
+        "colors/neutral/800": {
+          "type": "color",
+          "value": "#584963",
+          "alias": "mauve/800"
+        },
+        "colors/neutral/900": {
+          "type": "color",
+          "value": "#302339",
+          "alias": "mauve/900"
+        },
+        "colors/neutral/950": {
+          "type": "color",
+          "value": "#18121F",
+          "alias": "mauve/950"
+        },
+        "colors/neutral alpha/50": {
+          "type": "color",
+          "value": "rgb(89 54 126 / 0.05)",
+          "alias": "mauve/alpha/50"
+        },
+        "colors/neutral alpha/100": {
+          "type": "color",
+          "value": "rgb(89 54 126 / 0.08)",
+          "alias": "mauve/alpha/100"
+        },
+        "colors/neutral alpha/200": {
+          "type": "color",
+          "value": "rgb(89 54 126 / 0.11)",
+          "alias": "mauve/alpha/200"
+        },
+        "colors/neutral alpha/300": {
+          "type": "color",
+          "value": "rgb(89 54 126 / 0.14)",
+          "alias": "mauve/alpha/300"
+        },
+        "colors/neutral alpha/400": {
+          "type": "color",
+          "value": "rgb(89 54 126 / 0.18)",
+          "alias": "mauve/alpha/400"
+        },
+        "colors/neutral alpha/500": {
+          "type": "color",
+          "value": "rgb(65 35 92 / 0.28)",
+          "alias": "mauve/alpha/500"
+        },
+        "colors/neutral dark/50": {
+          "type": "color",
+          "value": "#0D0912",
+          "alias": "mauve/dark/50"
+        },
+        "colors/neutral dark/100": {
+          "type": "color",
+          "value": "#15101B",
+          "alias": "mauve/dark/100"
+        },
+        "colors/neutral dark/200": {
+          "type": "color",
+          "value": "#1D1625",
+          "alias": "mauve/dark/200"
+        },
+        "colors/neutral dark/300": {
+          "type": "color",
+          "value": "#261D30",
+          "alias": "mauve/dark/300"
+        },
+        "colors/neutral dark/400": {
+          "type": "color",
+          "value": "#392B45",
+          "alias": "mauve/dark/400"
+        },
+        "colors/neutral dark/500": {
+          "type": "color",
+          "value": "#51425F",
+          "alias": "mauve/dark/500"
+        },
+        "colors/neutral dark/600": {
+          "type": "color",
+          "value": "#625171",
+          "alias": "mauve/dark/600"
+        },
+        "colors/neutral dark/700": {
+          "type": "color",
+          "value": "#81708F",
+          "alias": "mauve/dark/700"
+        },
+        "colors/neutral dark/800": {
+          "type": "color",
+          "value": "#B1A4BE",
+          "alias": "mauve/dark/800"
+        },
+        "colors/neutral dark/900": {
+          "type": "color",
+          "value": "#E7DFF0",
+          "alias": "mauve/dark/900"
+        },
+        "colors/neutral dark/950": {
+          "type": "color",
+          "value": "#FCFAFF",
+          "alias": "mauve/dark/950"
+        },
+        "colors/neutral alpha dark/50": {
+          "type": "color",
+          "value": "rgb(229 211 246 / 0.05)",
+          "alias": "mauve/alpha dark/50"
+        },
+        "colors/neutral alpha dark/100": {
+          "type": "color",
+          "value": "rgb(229 211 246 / 0.09)",
+          "alias": "mauve/alpha dark/100"
+        },
+        "colors/neutral alpha dark/200": {
+          "type": "color",
+          "value": "rgb(229 211 246 / 0.12)",
+          "alias": "mauve/alpha dark/200"
+        },
+        "colors/neutral alpha dark/300": {
+          "type": "color",
+          "value": "rgb(239 224 252 / 0.15)",
+          "alias": "mauve/alpha dark/300"
+        },
+        "colors/neutral alpha dark/400": {
+          "type": "color",
+          "value": "rgb(229 211 246 / 0.23)",
+          "alias": "mauve/alpha dark/400"
+        },
+        "colors/neutral alpha dark/500": {
+          "type": "color",
+          "value": "rgb(229 211 246 / 0.32)",
+          "alias": "mauve/alpha dark/500"
+        },
+        "colors/brand/link-light": {
+          "type": "color",
+          "value": "#6D28D9",
+          "alias": "violet/700"
+        },
+        "colors/brand/link-hover-light": {
+          "type": "color",
+          "value": "#5B21B6",
+          "alias": "violet/800"
+        },
+        "colors/brand/link-dark": {
+          "type": "color",
+          "value": "#8B5CF6",
+          "alias": "violet/500"
+        },
+        "colors/brand/link-hover-dark": {
+          "type": "color",
+          "value": "#A78BFA",
+          "alias": "violet/400"
+        },
+        "colors/brand/content-light": {
+          "type": "color",
+          "value": "#6D28D9",
+          "alias": "violet/700"
+        },
+        "colors/brand/content-dark": {
+          "type": "color",
+          "value": "#8B5CF6",
+          "alias": "violet/500"
+        },
+        "colors/brand/content-strong-light": {
+          "type": "color",
+          "value": "#5B21B6",
+          "alias": "violet/800"
+        },
+        "colors/brand/content-strong-dark": {
+          "type": "color",
+          "value": "#A78BFA",
+          "alias": "violet/400"
+        },
+        "colors/brand/focused-light": {
+          "type": "color",
+          "value": "#7C3AED",
+          "alias": "violet/600"
+        },
+        "colors/brand/focused-dark": {
+          "type": "color",
+          "value": "#A78BFA",
+          "alias": "violet/400"
+        },
+        "colors/brand/color-on-brand-light": {
+          "type": "color",
+          "value": "#FFFFFF",
+          "alias": "base/white"
+        },
+        "colors/brand/color-on-brand-dark": {
+          "type": "color",
+          "value": "#FFFFFF",
+          "alias": "base/white"
+        },
+        "colors/brand/indicator": {
+          "type": "color",
+          "value": "#7C3AED",
+          "alias": "violet/600"
+        },
+        "colors/brand/indicator-dark": {
+          "type": "color",
+          "value": "#8B5CF6",
+          "alias": "violet/500"
+        },
+        "colors/brand/surface/strong-light": {
+          "type": "color",
+          "value": "#4C1D95",
+          "alias": "violet/900"
+        },
+        "colors/brand/surface/bold-light": {
+          "type": "color",
+          "value": "#5B21B6",
+          "alias": "violet/800"
+        },
+        "colors/brand/surface/base": {
+          "type": "color",
+          "value": "#6D28D9",
+          "alias": "violet/700"
+        },
+        "colors/brand/surface/soft-light": {
+          "type": "color",
+          "value": "#EDE9FE",
+          "alias": "violet/100"
+        },
+        "colors/brand/surface/subtle-light": {
+          "type": "color",
+          "value": "#F5F3FF",
+          "alias": "violet/50"
+        },
+        "colors/brand/surface/strong-dark": {
+          "type": "color",
+          "value": "#4C1D95",
+          "alias": "violet/900"
+        },
+        "colors/brand/surface/bold-dark": {
+          "type": "color",
+          "value": "#6D28D9",
+          "alias": "violet/700"
+        },
+        "colors/brand/surface/base-dark": {
+          "type": "color",
+          "value": "#7C3AED",
+          "alias": "violet/600"
+        },
+        "colors/brand/surface/soft-dark": {
+          "type": "color",
+          "value": "#4C1D95",
+          "alias": "violet/900"
+        },
+        "colors/brand/surface/subtle-dark": {
+          "type": "color",
+          "value": "rgb(124 58 237 / 0.1)",
+          "alias": "violet/alpha10"
+        },
+        "colors/brand/border/border-subtle": {
+          "type": "color",
+          "value": "#C4B5FD",
+          "alias": "violet/300"
+        },
+        "colors/brand/border/border-strong": {
+          "type": "color",
+          "value": "#6D28D9",
+          "alias": "violet/700"
+        },
+        "colors/brand/border/border-subtle-dark": {
+          "type": "color",
+          "value": "#4C1D95",
+          "alias": "violet/900"
+        },
+        "colors/brand/border/border-strong-dark": {
+          "type": "color",
+          "value": "#7C3AED",
+          "alias": "violet/600"
+        },
+        "colors/brand/interactive/default": {
+          "type": "color",
+          "value": "#6D28D9",
+          "alias": "violet/700"
+        },
+        "colors/brand/interactive/hover": {
+          "type": "color",
+          "value": "#5B21B6",
+          "alias": "violet/800"
+        },
+        "colors/brand/interactive/pressed": {
+          "type": "color",
+          "value": "#4C1D95",
+          "alias": "violet/900"
+        },
+        "colors/brand/interactive/default-dark": {
+          "type": "color",
+          "value": "#7C3AED",
+          "alias": "violet/600"
+        },
+        "colors/brand/interactive/hover-dark": {
+          "type": "color",
+          "value": "#6D28D9",
+          "alias": "violet/700"
+        },
+        "colors/brand/interactive/pressed-dark": {
+          "type": "color",
+          "value": "#7C3AED",
+          "alias": "violet/600"
+        },
+        "colors/brand/checkbox/bg-default": {
+          "type": "color",
+          "value": "#6D28D9",
+          "alias": "violet/700"
+        },
+        "colors/brand/checkbox/bg-hover": {
+          "type": "color",
+          "value": "#5B21B6",
+          "alias": "violet/800"
+        },
+        "colors/brand/checkbox/bg-default-dark": {
+          "type": "color",
+          "value": "#7C3AED",
+          "alias": "violet/600"
+        },
+        "colors/brand/checkbox/bg-hover-dark": {
+          "type": "color",
+          "value": "#6D28D9",
+          "alias": "violet/700"
+        },
+        "colors/brand/radiobutton/bg-default": {
+          "type": "color",
+          "value": "#6D28D9",
+          "alias": "violet/700"
+        },
+        "colors/brand/radiobutton/bg-hover": {
+          "type": "color",
+          "value": "#5B21B6",
+          "alias": "violet/800"
+        },
+        "colors/brand/radiobutton/bg-default-dark": {
+          "type": "color",
+          "value": "#7C3AED",
+          "alias": "violet/600"
+        },
+        "colors/brand/radiobutton/bg-hover-dark": {
+          "type": "color",
+          "value": "#6D28D9",
+          "alias": "violet/700"
+        }
+      },
+      "teal": {
+        "colors/neutral/50": {
+          "type": "color",
+          "value": "#F9FBFC",
+          "alias": "slate/50"
+        },
+        "colors/neutral/100": {
+          "type": "color",
+          "value": "#F2F4F5",
+          "alias": "slate/100"
+        },
+        "colors/neutral/200": {
+          "type": "color",
+          "value": "#EBEEF0",
+          "alias": "slate/200"
+        },
+        "colors/neutral/300": {
+          "type": "color",
+          "value": "#E6EBF0",
+          "alias": "slate/300"
+        },
+        "colors/neutral/400": {
+          "type": "color",
+          "value": "#D8E0E8",
+          "alias": "slate/400"
+        },
+        "colors/neutral/500": {
+          "type": "color",
+          "value": "#C3D0DE",
+          "alias": "slate/500"
+        },
+        "colors/neutral/600": {
+          "type": "color",
+          "value": "#ABB8C7",
+          "alias": "slate/600"
+        },
+        "colors/neutral/700": {
+          "type": "color",
+          "value": "#7F8C9E",
+          "alias": "slate/700"
+        },
+        "colors/neutral/800": {
+          "type": "color",
+          "value": "#4E596E",
+          "alias": "slate/800"
+        },
+        "colors/neutral/900": {
+          "type": "color",
+          "value": "#232F40",
+          "alias": "slate/900"
+        },
+        "colors/neutral/950": {
+          "type": "color",
+          "value": "#101B2E",
+          "alias": "slate/950"
+        },
+        "colors/neutral alpha/50": {
+          "type": "color",
+          "value": "rgb(88 123 140 / 0.07)",
+          "alias": "slate alpha/50"
+        },
+        "colors/neutral alpha/100": {
+          "type": "color",
+          "value": "rgb(88 123 140 / 0.1)",
+          "alias": "slate alpha/100"
+        },
+        "colors/neutral alpha/200": {
+          "type": "color",
+          "value": "rgb(88 123 140 / 0.13)",
+          "alias": "slate alpha/200"
+        },
+        "colors/neutral alpha/300": {
+          "type": "color",
+          "value": "rgb(55 83 122 / 0.13)",
+          "alias": "slate alpha/300"
+        },
+        "colors/neutral alpha/400": {
+          "type": "color",
+          "value": "rgb(22 64 112 / 0.15)",
+          "alias": "slate alpha/400"
+        },
+        "colors/neutral alpha/500": {
+          "type": "color",
+          "value": "rgb(24 68 120 / 0.25)",
+          "alias": "slate alpha/500"
+        },
+        "colors/neutral dark/50": {
+          "type": "color",
+          "value": "#0B111A",
+          "alias": "slate-dark/50"
+        },
+        "colors/neutral dark/100": {
+          "type": "color",
+          "value": "#121721",
+          "alias": "slate-dark/100"
+        },
+        "colors/neutral dark/200": {
+          "type": "color",
+          "value": "#181F29",
+          "alias": "slate-dark/200"
+        },
+        "colors/neutral dark/300": {
+          "type": "color",
+          "value": "#1F252E",
+          "alias": "slate-dark/300"
+        },
+        "colors/neutral dark/400": {
+          "type": "color",
+          "value": "#2E3742",
+          "alias": "slate-dark/400"
+        },
+        "colors/neutral dark/500": {
+          "type": "color",
+          "value": "#434E5C",
+          "alias": "slate-dark/500"
+        },
+        "colors/neutral dark/600": {
+          "type": "color",
+          "value": "#515E6E",
+          "alias": "slate-dark/600"
+        },
+        "colors/neutral dark/700": {
+          "type": "color",
+          "value": "#6F7E8F",
+          "alias": "slate-dark/700"
+        },
+        "colors/neutral dark/800": {
+          "type": "color",
+          "value": "#98A5B5",
+          "alias": "slate-dark/800"
+        },
+        "colors/neutral dark/900": {
+          "type": "color",
+          "value": "#DDE5EB",
+          "alias": "slate-dark/900"
+        },
+        "colors/neutral dark/950": {
+          "type": "color",
+          "value": "#FAFBFC",
+          "alias": "slate-dark/950"
+        },
+        "colors/neutral alpha dark/50": {
+          "type": "color",
+          "value": "rgb(195 216 247 / 0.05)",
+          "alias": "slate alpha dark/50"
+        },
+        "colors/neutral alpha dark/100": {
+          "type": "color",
+          "value": "rgb(195 216 247 / 0.09)",
+          "alias": "slate alpha dark/100"
+        },
+        "colors/neutral alpha dark/200": {
+          "type": "color",
+          "value": "rgb(195 216 247 / 0.11)",
+          "alias": "slate alpha dark/200"
+        },
+        "colors/neutral alpha dark/300": {
+          "type": "color",
+          "value": "rgb(217 229 247 / 0.13)",
+          "alias": "slate alpha dark/300"
+        },
+        "colors/neutral alpha dark/400": {
+          "type": "color",
+          "value": "rgb(195 216 247 / 0.23)",
+          "alias": "slate alpha dark/400"
+        },
+        "colors/neutral alpha dark/500": {
+          "type": "color",
+          "value": "rgb(198 219 247 / 0.3)",
+          "alias": "slate alpha dark/500"
+        },
+        "colors/brand/link-light": {
+          "type": "color",
+          "value": "#0F766E",
+          "alias": "teal/700"
+        },
+        "colors/brand/link-hover-light": {
+          "type": "color",
+          "value": "#115E59",
+          "alias": "teal/800"
+        },
+        "colors/brand/link-dark": {
+          "type": "color",
+          "value": "#14B8A6",
+          "alias": "teal/500"
+        },
+        "colors/brand/link-hover-dark": {
+          "type": "color",
+          "value": "#5EEAD4",
+          "alias": "teal/300"
+        },
+        "colors/brand/content-light": {
+          "type": "color",
+          "value": "#0F766E",
+          "alias": "teal/700"
+        },
+        "colors/brand/content-dark": {
+          "type": "color",
+          "value": "#14B8A6",
+          "alias": "teal/500"
+        },
+        "colors/brand/content-strong-light": {
+          "type": "color",
+          "value": "#115E59",
+          "alias": "teal/800"
+        },
+        "colors/brand/content-strong-dark": {
+          "type": "color",
+          "value": "#5EEAD4",
+          "alias": "teal/300"
+        },
+        "colors/brand/focused-light": {
+          "type": "color",
+          "value": "#0D9488",
+          "alias": "teal/600"
+        },
+        "colors/brand/focused-dark": {
+          "type": "color",
+          "value": "#5EEAD4",
+          "alias": "teal/300"
+        },
+        "colors/brand/color-on-brand-light": {
+          "type": "color",
+          "value": "#FFFFFF",
+          "alias": "base/white"
+        },
+        "colors/brand/color-on-brand-dark": {
+          "type": "color",
+          "value": "#FFFFFF",
+          "alias": "base/white"
+        },
+        "colors/brand/indicator": {
+          "type": "color",
+          "value": "#0D9488",
+          "alias": "teal/600"
+        },
+        "colors/brand/indicator-dark": {
+          "type": "color",
+          "value": "#14B8A6",
+          "alias": "teal/500"
+        },
+        "colors/brand/surface/strong-light": {
+          "type": "color",
+          "value": "#134E4A",
+          "alias": "teal/900"
+        },
+        "colors/brand/surface/bold-light": {
+          "type": "color",
+          "value": "#115E59",
+          "alias": "teal/800"
+        },
+        "colors/brand/surface/base": {
+          "type": "color",
+          "value": "#0F766E",
+          "alias": "teal/700"
+        },
+        "colors/brand/surface/soft-light": {
+          "type": "color",
+          "value": "#CCFBF1",
+          "alias": "teal/100"
+        },
+        "colors/brand/surface/subtle-light": {
+          "type": "color",
+          "value": "#F0FDFA",
+          "alias": "teal/50"
+        },
+        "colors/brand/surface/strong-dark": {
+          "type": "color",
+          "value": "#134E4A",
+          "alias": "teal/900"
+        },
+        "colors/brand/surface/bold-dark": {
+          "type": "color",
+          "value": "#0F766E",
+          "alias": "teal/700"
+        },
+        "colors/brand/surface/base-dark": {
+          "type": "color",
+          "value": "#0E8278",
+          "alias": "teal/600"
+        },
+        "colors/brand/surface/soft-dark": {
+          "type": "color",
+          "value": "#134E4A",
+          "alias": "teal/900"
+        },
+        "colors/brand/surface/subtle-dark": {
+          "type": "color",
+          "value": "rgb(13 148 136 / 0.1)",
+          "alias": "teal/alpha10"
+        },
+        "colors/brand/border/border-subtle": {
+          "type": "color",
+          "value": "#5EEAD4",
+          "alias": "teal/300"
+        },
+        "colors/brand/border/border-strong": {
+          "type": "color",
+          "value": "#0F766E",
+          "alias": "teal/700"
+        },
+        "colors/brand/border/border-subtle-dark": {
+          "type": "color",
+          "value": "#134E4A",
+          "alias": "teal/900"
+        },
+        "colors/brand/border/border-strong-dark": {
+          "type": "color",
+          "value": "#0E8278",
+          "alias": "teal/600"
+        },
+        "colors/brand/interactive/default": {
+          "type": "color",
+          "value": "#0F766E",
+          "alias": "teal/700"
+        },
+        "colors/brand/interactive/hover": {
+          "type": "color",
+          "value": "#115E59",
+          "alias": "teal/800"
+        },
+        "colors/brand/interactive/pressed": {
+          "type": "color",
+          "value": "#134E4A",
+          "alias": "teal/900"
+        },
+        "colors/brand/interactive/default-dark": {
+          "type": "color",
+          "value": "#0E8278",
+          "alias": "teal/600"
+        },
+        "colors/brand/interactive/hover-dark": {
+          "type": "color",
+          "value": "#115E59",
+          "alias": "teal/800"
+        },
+        "colors/brand/interactive/pressed-dark": {
+          "type": "color",
+          "value": "#0E8278",
+          "alias": "teal/600"
+        },
+        "colors/brand/checkbox/bg-default": {
+          "type": "color",
+          "value": "#0F766E",
+          "alias": "teal/700"
+        },
+        "colors/brand/checkbox/bg-hover": {
+          "type": "color",
+          "value": "#115E59",
+          "alias": "teal/800"
+        },
+        "colors/brand/checkbox/bg-default-dark": {
+          "type": "color",
+          "value": "#0E8278",
+          "alias": "teal/600"
+        },
+        "colors/brand/checkbox/bg-hover-dark": {
+          "type": "color",
+          "value": "#115E59",
+          "alias": "teal/800"
+        },
+        "colors/brand/radiobutton/bg-default": {
+          "type": "color",
+          "value": "#0F766E",
+          "alias": "teal/700"
+        },
+        "colors/brand/radiobutton/bg-hover": {
+          "type": "color",
+          "value": "#115E59",
+          "alias": "teal/800"
+        },
+        "colors/brand/radiobutton/bg-default-dark": {
+          "type": "color",
+          "value": "#0E8278",
+          "alias": "teal/600"
+        },
+        "colors/brand/radiobutton/bg-hover-dark": {
+          "type": "color",
+          "value": "#115E59",
+          "alias": "teal/800"
         }
       }
     },

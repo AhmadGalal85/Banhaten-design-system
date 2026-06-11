@@ -110,6 +110,10 @@ export function getInitialTheme(): Theme {
 export function getInitialBrandTheme(): BrandTheme {
   const brandTheme = new URLSearchParams(window.location.search).get("brand")
 
+  if (brandTheme === "yellow") {
+    return "orange"
+  }
+
   return brandThemes.some((theme) => theme.id === brandTheme)
     ? (brandTheme as BrandTheme)
     : "blue"

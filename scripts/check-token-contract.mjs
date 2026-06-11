@@ -16,6 +16,7 @@ const knownTypoTokens = [
   "--bh-bg-dime-hover",
   "--bh-space-16xl-226",
 ];
+const retiredThemes = ["yellow"];
 
 function readJson(filePath) {
   return JSON.parse(readFileSync(filePath, "utf8"));
@@ -31,8 +32,36 @@ function tokenToCustomProperty(tokenName) {
   return `--bh-${slug}`;
 }
 
+function escapeRegExp(value) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
 function definedCustomProperties(css) {
   return new Set([...css.matchAll(/(--[A-Za-z0-9_-]+)\s*:/g)].map((match) => match[1]));
+}
+
+function ruleBody(css, selector) {
+  const marker = `${selector} {`;
+  let start = css.indexOf(marker);
+
+  if (!selector.includes("\n")) {
+    while (start !== -1) {
+      if (!css.slice(0, start).trimEnd().endsWith(",")) {
+        break;
+      }
+
+      start = css.indexOf(marker, start + marker.length);
+    }
+  }
+
+  if (start === -1) return null;
+
+  const open = css.indexOf("{", start);
+  const close = css.indexOf("\n}", open);
+
+  if (open === -1 || close === -1) return null;
+
+  return css.slice(open + 1, close);
 }
 
 function assert(condition, message, failures) {
@@ -62,13 +91,75 @@ function assertCssContract(tokens, css, failures) {
   const fontFamily = contract.fontFamily;
 
   if (fontFamily) {
-    const fontPattern = new RegExp(`--bh-font-family:\\s*${fontFamily.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*;`);
+    const fontPattern = new RegExp(`--bh-font-family:\\s*${escapeRegExp(fontFamily)}\\s*;`);
     assert(fontPattern.test(css), `Missing --bh-font-family contract value: ${fontFamily}`, failures);
   }
 
   for (const [alias, target] of Object.entries(contract.shadcnAliases ?? {})) {
-    const aliasPattern = new RegExp(`${alias.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}:\\s*var\\(${target.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\)\\s*;`);
+    const aliasPattern = new RegExp(`${escapeRegExp(alias)}:\\s*var\\(${escapeRegExp(target)}\\)\\s*;`);
     assert(aliasPattern.test(css), `Missing shadcn alias ${alias}: var(${target})`, failures);
+  }
+}
+
+function paginationAliasDeclarations() {
+  return [
+    ["--bh-pagination-active-bg", "var(--bh-interactive-brand-default)"],
+    ["--bh-pagination-active-border", "var(--bh-border-subtle)"],
+    ["--bh-pagination-active-content", "var(--bh-content-on-brand)"],
+    ["--bh-pagination-caption-content", "var(--bh-content-subtle)"],
+    ["--bh-pagination-control-content", "var(--bh-content-default)"],
+    ["--bh-pagination-control-ghost-bg", "var(--bh-interactive-ghost-default)"],
+    ["--bh-pagination-control-ghost-hover", "var(--bh-interactive-ghost-hover)"],
+    ["--bh-pagination-control-ghost-pressed", "var(--bh-interactive-ghost-pressed)"],
+    ["--bh-pagination-control-soft-bg", "var(--bh-interactive-soft-default)"],
+    ["--bh-pagination-control-soft-hover", "var(--bh-interactive-soft-hover)"],
+    ["--bh-pagination-control-soft-pressed", "var(--bh-interactive-soft-pressed)"],
+    ["--bh-pagination-page-bg", "var(--bh-interactive-ghost-default)"],
+    ["--bh-pagination-page-content", "var(--bh-content-subtle)"],
+    ["--bh-pagination-page-hover", "var(--bh-interactive-ghost-hover)"],
+    ["--bh-pagination-page-pressed", "var(--bh-interactive-ghost-pressed)"],
+  ];
+}
+
+function scopedAliasDeclarations(tokens) {
+  return [
+    ...Object.entries(tokens.cssContract?.shadcnAliases ?? {}),
+    ...paginationAliasDeclarations(),
+  ];
+}
+
+function aliasDeclarationValue(target) {
+  return target.startsWith("var(") ? target : `var(${target})`;
+}
+
+function assertThemeScopedShadcnAliases(tokens, css, failures) {
+  const aliases = scopedAliasDeclarations(tokens);
+  const defaultTheme = tokens.cssContract?.defaultTheme ?? "blue";
+
+  for (const theme of tokens.modes?.theme ?? []) {
+    const selectors = [
+      `[data-theme="${theme}"]`,
+      theme === defaultTheme
+        ? `.dark,\n.dark[data-theme="${theme}"],\n.dark [data-theme="${theme}"]`
+        : `.dark[data-theme="${theme}"],\n.dark [data-theme="${theme}"]`,
+    ];
+
+    for (const selector of selectors) {
+      const body = ruleBody(css, selector);
+
+      assert(body !== null, `Missing selector body for shadcn aliases: ${selector}`, failures);
+      if (body === null) continue;
+
+      for (const [alias, target] of aliases) {
+        const value = aliasDeclarationValue(target);
+        const aliasPattern = new RegExp(`${escapeRegExp(alias)}:\\s*${escapeRegExp(value)}\\s*;`);
+        assert(
+          aliasPattern.test(body),
+          `Missing scoped alias ${alias}: ${value} in ${selector}`,
+          failures,
+        );
+      }
+    }
   }
 }
 
@@ -105,6 +196,13 @@ function assertNoKnownTypos(css, failures) {
   }
 }
 
+function assertNoRetiredThemeSelectors(css, failures) {
+  for (const theme of retiredThemes) {
+    const selectorPattern = new RegExp(`\\[data-theme="${theme.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"\\]`);
+    assert(!selectorPattern.test(css), `Found retired theme selector: [data-theme="${theme}"]`, failures);
+  }
+}
+
 const tokens = readJson(tokensPath);
 const css = readFileSync(cssPath, "utf8");
 const failures = [];
@@ -112,8 +210,10 @@ const failures = [];
 assertSourceFilesExist(tokens, failures);
 assertSelectors(tokens, css, failures);
 assertCssContract(tokens, css, failures);
+assertThemeScopedShadcnAliases(tokens, css, failures);
 assertTokenVariables(tokens, css, failures);
 assertNoKnownTypos(css, failures);
+assertNoRetiredThemeSelectors(css, failures);
 
 if (failures.length > 0) {
   console.error("Token contract check failed:");

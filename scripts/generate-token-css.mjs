@@ -8,6 +8,13 @@ const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."
 const tokensPath = path.join(repoRoot, "tokens", "banhaten.tokens.json");
 const cssPath = path.join(repoRoot, "registry", "styles", "globals.css");
 const args = new Set(process.argv.slice(2));
+const lightThemeSectionStart =
+  "/* Banhaten brand theme light token modes: generated from tokens/Theme.zip. */";
+const lightThemeSectionEnd = "/* End Banhaten brand theme light token modes. */";
+const darkThemeSectionStart =
+  "/* Banhaten brand theme dark token modes: generated from tokens/Theme.zip. */";
+const darkThemeSectionEnd = "/* End Banhaten brand theme dark token modes. */";
+const tokenSectionEnd = "/* End Banhaten design system tokens. */";
 
 function readJson(filePath) {
   return JSON.parse(readFileSync(filePath, "utf8"));
@@ -68,6 +75,37 @@ function radiusAliasDeclarations() {
   ];
 }
 
+function shadcnAliasDeclarations(tokens) {
+  return aliasDeclarations(tokens.cssContract?.shadcnAliases);
+}
+
+function paginationAliasDeclarations() {
+  return [
+    ["--bh-pagination-active-bg", "var(--bh-interactive-brand-default)"],
+    ["--bh-pagination-active-border", "var(--bh-border-subtle)"],
+    ["--bh-pagination-active-content", "var(--bh-content-on-brand)"],
+    ["--bh-pagination-caption-content", "var(--bh-content-subtle)"],
+    ["--bh-pagination-control-content", "var(--bh-content-default)"],
+    ["--bh-pagination-control-ghost-bg", "var(--bh-interactive-ghost-default)"],
+    ["--bh-pagination-control-ghost-hover", "var(--bh-interactive-ghost-hover)"],
+    ["--bh-pagination-control-ghost-pressed", "var(--bh-interactive-ghost-pressed)"],
+    ["--bh-pagination-control-soft-bg", "var(--bh-interactive-soft-default)"],
+    ["--bh-pagination-control-soft-hover", "var(--bh-interactive-soft-hover)"],
+    ["--bh-pagination-control-soft-pressed", "var(--bh-interactive-soft-pressed)"],
+    ["--bh-pagination-page-bg", "var(--bh-interactive-ghost-default)"],
+    ["--bh-pagination-page-content", "var(--bh-content-subtle)"],
+    ["--bh-pagination-page-hover", "var(--bh-interactive-ghost-hover)"],
+    ["--bh-pagination-page-pressed", "var(--bh-interactive-ghost-pressed)"],
+  ];
+}
+
+function scopedAliasDeclarations(tokens) {
+  return mergeDeclarations(
+    shadcnAliasDeclarations(tokens),
+    paginationAliasDeclarations(),
+  );
+}
+
 function fontDeclarations(tokens) {
   return [
     ["--bh-font-family", tokens.cssContract?.fontFamily ?? "Inter"],
@@ -87,7 +125,70 @@ function mergeDeclarations(...groups) {
   return [...merged.entries()].sort(([a], [b]) => a.localeCompare(b));
 }
 
-function findRule(css, selector) {
+function themeNames(tokens) {
+  const themeValues = tokens.tokens?.theme ?? {};
+  const modes = tokens.modes?.theme ?? Object.keys(themeValues);
+  const missing = modes.filter((theme) => !themeValues[theme]);
+
+  if (missing.length > 0) {
+    throw new Error(`Missing token theme definitions: ${missing.join(", ")}`);
+  }
+
+  return modes;
+}
+
+function resolveThemeAlias(themeValues, alias, seen = new Set()) {
+  if (!alias.startsWith("colors/")) {
+    return undefined;
+  }
+
+  if (seen.has(alias)) {
+    throw new Error(`Circular theme color alias: ${[...seen, alias].join(" -> ")}`);
+  }
+
+  const token = themeValues[alias];
+
+  if (!token) {
+    throw new Error(`Unable to resolve theme color alias: ${alias}`);
+  }
+
+  if (typeof token.alias === "string" && token.alias.startsWith("colors/")) {
+    return resolveThemeAlias(themeValues, token.alias, new Set([...seen, alias]));
+  }
+
+  return formatTokenValue(alias, token);
+}
+
+function semanticThemeDeclarations(tokens, theme, colorMode) {
+  const themeValues = tokens.tokens?.theme?.[theme] ?? {};
+  const modeValues = tokens.tokens?.colorMode?.[colorMode] ?? {};
+
+  return Object.entries(modeValues)
+    .filter(([, token]) => typeof token?.alias === "string" && token.alias.startsWith("colors/"))
+    .map(([tokenName, token]) => [
+      tokenToCustomProperty(tokenName),
+      resolveThemeAlias(themeValues, token.alias),
+    ]);
+}
+
+function formatRule(selector, declarations) {
+  return `${selector} {\n${declarations
+    .map(([name, value]) => `  ${name}: ${value};`)
+    .join("\n")}\n}`;
+}
+
+function insertRuleBefore(css, marker, rule) {
+  const index = css.indexOf(marker);
+
+  if (index === -1) {
+    throw new Error(`Unable to find CSS insertion marker: ${marker}`);
+  }
+
+  const before = css.slice(0, index).replace(/\s*$/, "\n\n");
+  return `${before}${rule}\n\n${css.slice(index)}`;
+}
+
+function findRule(css, selector, options = {}) {
   const marker = `${selector} {`;
   let start = css.indexOf(marker);
 
@@ -102,6 +203,7 @@ function findRule(css, selector) {
   }
 
   if (start === -1) {
+    if (options.optional) return null;
     throw new Error(`Unable to find CSS selector: ${selector}`);
   }
 
@@ -112,11 +214,21 @@ function findRule(css, selector) {
     throw new Error(`Unable to parse CSS selector block: ${selector}`);
   }
 
-  return { open, close };
+  return { start, open, close };
 }
 
-function updateRule(css, selector, declarations) {
-  const { open, close } = findRule(css, selector);
+function updateRule(css, selector, declarations, options = {}) {
+  const rule = findRule(css, selector, { optional: true });
+
+  if (!rule) {
+    if (!options.insertBefore) {
+      throw new Error(`Unable to find CSS selector: ${selector}`);
+    }
+
+    return insertRuleBefore(css, options.insertBefore, formatRule(selector, declarations));
+  }
+
+  const { open, close } = rule;
   let body = css.slice(open + 1, close);
   const missing = [];
 
@@ -150,6 +262,67 @@ function removeRuleDeclarations(css, selector, declarationNames) {
   return `${css.slice(0, open + 1)}${body}${css.slice(close)}`;
 }
 
+function removeRule(css, selector) {
+  const rule = findRule(css, selector, { optional: true });
+
+  if (!rule) {
+    return css;
+  }
+
+  let end = rule.close + 2;
+
+  while (css[end] === "\r" || css[end] === "\n") {
+    end += 1;
+  }
+
+  const before = css.slice(0, rule.start).replace(/\s*$/, "\n\n");
+  const after = css.slice(end).replace(/^\s*/, "");
+
+  return `${before}${after}`;
+}
+
+function themesInSection(css, startMarker, endMarker, pattern) {
+  const start = css.indexOf(startMarker);
+  const end = css.indexOf(endMarker, start);
+
+  if (start === -1 || end === -1) {
+    return [];
+  }
+
+  const section = css.slice(start, end);
+  return [...new Set([...section.matchAll(pattern)].map((match) => match[1]))];
+}
+
+function removeRetiredThemeRules(css, activeThemes) {
+  const active = new Set(activeThemes);
+  const lightThemes = themesInSection(
+    css,
+    lightThemeSectionStart,
+    lightThemeSectionEnd,
+    /(?:^|\n)\[data-theme="([^"]+)"\]\s*\{/g,
+  );
+  const darkThemes = themesInSection(
+    css,
+    darkThemeSectionStart,
+    darkThemeSectionEnd,
+    /(?:^|\n)\.dark\[data-theme="([^"]+)"\],\r?\n\.dark \[data-theme="\1"\]\s*\{/g,
+  );
+
+  for (const theme of lightThemes) {
+    if (!active.has(theme)) {
+      css = removeRule(css, `[data-theme="${theme}"]`);
+    }
+  }
+
+  for (const theme of darkThemes) {
+    if (!active.has(theme)) {
+      css = removeRule(css, `.dark[data-theme="${theme}"],\n.dark [data-theme="${theme}"]`);
+    }
+  }
+
+  return css;
+}
+
 function updateHeader(css, tokens) {
   const sourceFiles = tokens.sourceFiles ?? [];
   const sourceText =
@@ -166,15 +339,18 @@ function updateHeader(css, tokens) {
 function generateCss(currentCss, tokens) {
   const defaultTheme = tokens.cssContract?.defaultTheme ?? "blue";
   const defaultRadius = tokens.cssContract?.defaultRadius ?? "default";
+  const themes = themeNames(tokens);
   let css = updateHeader(currentCss, tokens);
   const rootSelector = `:root,\n[data-theme="${defaultTheme}"]`;
+
+  css = removeRetiredThemeRules(css, themes);
 
   const rootDeclarations = mergeDeclarations(
     fontDeclarations(tokens),
     tokenDeclarations(tokens.tokens?.colorMode?.light),
     tokenDeclarations(tokens.tokens?.numbers),
     tokenDeclarations(tokens.tokens?.radius?.[defaultRadius]),
-    aliasDeclarations(tokens.cssContract?.shadcnAliases),
+    shadcnAliasDeclarations(tokens),
     radiusAliasDeclarations(),
   );
 
@@ -185,8 +361,20 @@ function generateCss(currentCss, tokens) {
   );
   css = updateRule(css, rootSelector, rootDeclarations);
 
-  for (const [theme, values] of Object.entries(tokens.tokens?.theme ?? {})) {
-    css = updateRule(css, `[data-theme="${theme}"]`, tokenDeclarations(values));
+  for (const theme of themes) {
+    const values = tokens.tokens?.theme?.[theme] ?? {};
+    const declarations =
+      theme === defaultTheme
+        ? mergeDeclarations(tokenDeclarations(values), scopedAliasDeclarations(tokens))
+        : [
+            ...tokenDeclarations(values),
+            ...semanticThemeDeclarations(tokens, theme, "light"),
+            ...scopedAliasDeclarations(tokens),
+          ];
+
+    css = updateRule(css, `[data-theme="${theme}"]`, declarations, {
+      insertBefore: lightThemeSectionEnd,
+    });
   }
 
   css = updateRule(
@@ -194,15 +382,28 @@ function generateCss(currentCss, tokens) {
     `.dark,\n.dark[data-theme="${defaultTheme}"],\n.dark [data-theme="${defaultTheme}"]`,
     mergeDeclarations(
       tokenDeclarations(tokens.tokens?.colorMode?.dark),
-      aliasDeclarations(tokens.cssContract?.shadcnAliases),
+      scopedAliasDeclarations(tokens),
     ),
   );
+
+  for (const theme of themes.filter((theme) => theme !== defaultTheme)) {
+    css = updateRule(
+      css,
+      `.dark[data-theme="${theme}"],\n.dark [data-theme="${theme}"]`,
+      mergeDeclarations(
+        semanticThemeDeclarations(tokens, theme, "dark"),
+        scopedAliasDeclarations(tokens),
+      ),
+      { insertBefore: darkThemeSectionEnd },
+    );
+  }
 
   for (const [radius, values] of Object.entries(tokens.tokens?.radius ?? {})) {
     css = updateRule(
       css,
       `[data-radius="${radius}"]`,
       mergeDeclarations(tokenDeclarations(values), radiusAliasDeclarations()),
+      { insertBefore: tokenSectionEnd },
     );
   }
 
