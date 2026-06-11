@@ -4,8 +4,11 @@ import {
   BlocksIcon,
   CheckIcon,
   ChevronDownIcon,
+  CircleDotIcon,
   CommandIcon,
+  LanguagesIcon,
   MoonIcon,
+  PaletteIcon,
   SearchIcon,
   Settings2Icon,
   SunIcon,
@@ -348,7 +351,7 @@ function DisplaySettingsMenu({
               </div>
             </div>
 
-            <DisplayMenuSection title="Mode">
+            <DisplayMenuSection icon={PaletteIcon} title="Mode">
               <div className="grid grid-cols-2 gap-2" role="group" aria-label="Mode">
                 <Button
                   className="justify-start"
@@ -358,7 +361,7 @@ function DisplaySettingsMenu({
                   variant={theme === "light" ? "default" : "outline"}
                   onClick={() => onThemeChange("light")}
                 >
-                  <SunIcon aria-hidden="true" className="size-4" />
+                  <SunIcon aria-hidden="true" data-icon="inline-start" />
                   Light
                 </Button>
                 <Button
@@ -369,13 +372,13 @@ function DisplaySettingsMenu({
                   variant={theme === "dark" ? "default" : "outline"}
                   onClick={() => onThemeChange("dark")}
                 >
-                  <MoonIcon aria-hidden="true" className="size-4" />
+                  <MoonIcon aria-hidden="true" data-icon="inline-start" />
                   Dark
                 </Button>
               </div>
             </DisplayMenuSection>
 
-            <DisplayMenuSection title="Theme">
+            <DisplayMenuSection icon={PaletteIcon} title="Theme">
               <div
                 className="grid grid-cols-2 gap-2 sm:grid-cols-4"
                 role="group"
@@ -392,7 +395,7 @@ function DisplaySettingsMenu({
               </div>
             </DisplayMenuSection>
 
-            <DisplayMenuSection title="Direction">
+            <DisplayMenuSection icon={LanguagesIcon} title="Direction">
               <div
                 className="grid grid-cols-2 gap-2"
                 role="group"
@@ -408,13 +411,14 @@ function DisplaySettingsMenu({
                     variant={direction === item ? "default" : "outline"}
                     onClick={() => onDirectionChange(item)}
                   >
+                    <LanguagesIcon aria-hidden="true" data-icon="inline-start" />
                     {item.toUpperCase()}
                   </Button>
                 ))}
               </div>
             </DisplayMenuSection>
 
-            <DisplayMenuSection title="Radius">
+            <DisplayMenuSection icon={CircleDotIcon} title="Radius">
               <div className="grid grid-cols-3 gap-2" role="group" aria-label="Radius">
                 {radiusModes.map((item) => (
                   <Button
@@ -426,6 +430,7 @@ function DisplaySettingsMenu({
                     variant={radiusMode === item.id ? "default" : "outline"}
                     onClick={() => onRadiusModeChange(item.id)}
                   >
+                    <CircleDotIcon aria-hidden="true" data-icon="inline-start" />
                     {item.label}
                   </Button>
                 ))}
@@ -440,14 +445,17 @@ function DisplaySettingsMenu({
 
 function DisplayMenuSection({
   children,
+  icon: Icon,
   title,
 }: {
   children: React.ReactNode
+  icon: React.ElementType
   title: string
 }) {
   return (
     <section className="grid gap-2">
-      <h3 className="text-xs font-semibold uppercase tracking-normal text-[var(--bh-content-muted)]">
+      <h3 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-normal text-[var(--bh-content-muted)]">
+        <Icon className="size-3.5" aria-hidden="true" />
         {title}
       </h3>
       {children}
