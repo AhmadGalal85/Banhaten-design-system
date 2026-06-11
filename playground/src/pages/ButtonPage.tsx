@@ -2,6 +2,7 @@ import * as React from "react"
 import {
   ArrowRightIcon,
   Code2Icon,
+  ExternalLinkIcon,
   MinusIcon,
   PlusIcon,
   RotateCcwIcon,
@@ -24,6 +25,16 @@ import {
   SummaryChip,
   type Direction,
 } from "./shared/inspector"
+import {
+  ApiTable,
+  DocsAnchorNav,
+  DocsCodePanel,
+  DocsDataTable,
+  DocsExampleCard,
+  DocsSection,
+  InlineCode,
+  type DocsAnchorNavItem,
+} from "./shared/docs"
 import { Button } from "@/components/ui/button"
 import { Spinner } from "@/components/ui/spinner"
 import {
@@ -34,6 +45,213 @@ import {
   type ButtonState,
   type ButtonVariant,
 } from "./shared/specs"
+
+const buttonDocNavItems = [
+  { label: "Preview", href: "#button-preview" },
+  { label: "Installation", href: "#button-installation" },
+  { label: "Usage", href: "#button-usage" },
+  { label: "Examples", href: "#button-examples" },
+  { label: "Composition", href: "#button-composition" },
+  { label: "API Reference", href: "#button-api" },
+  { label: "Inspector", href: "#button-inspector" },
+  { label: "Visual Reference", href: "#button-matrix" },
+] satisfies DocsAnchorNavItem[]
+
+const buttonInstallCode = `npx banhaten-design-system add button`
+
+const buttonUsageCode = `import { Button } from "@/components/ui/button"
+
+export function Example() {
+  return <Button>Save changes</Button>
+}`
+
+const buttonImportCode = `import { Button } from "@/components/ui/button"
+import { Spinner } from "@/components/ui/spinner"`
+
+const buttonPreviewCode = `import { ArrowRightIcon, PlusIcon, Trash2Icon } from "lucide-react"
+
+import { Button } from "@/components/ui/button"
+import { Spinner } from "@/components/ui/spinner"
+
+export function ButtonPreview() {
+  return (
+    <div className="flex flex-wrap items-center gap-3">
+      <Button>
+        <PlusIcon data-icon="inline-start" />
+        New item
+      </Button>
+      <Button variant="outline">
+        Continue
+        <ArrowRightIcon data-icon="inline-end" data-rtl-flip="true" />
+      </Button>
+      <Button variant="danger">
+        <Trash2Icon data-icon="inline-start" />
+        Delete
+      </Button>
+      <Button disabled aria-busy="true">
+        <Spinner data-icon="inline-start" />
+        Loading
+      </Button>
+    </div>
+  )
+}`
+
+const buttonVariantExampleCode = `<div className="flex flex-wrap items-center gap-3">
+  <Button>Primary</Button>
+  <Button variant="secondary">Secondary</Button>
+  <Button variant="soft">Soft</Button>
+  <Button variant="outline">Outline</Button>
+  <Button variant="ghost">Ghost</Button>
+  <Button variant="ghost-primary">Ghost Primary</Button>
+  <Button variant="danger">Danger</Button>
+  <Button variant="soft-danger">Soft Danger</Button>
+  <Button variant="white">White</Button>
+</div>`
+
+const buttonSizeExampleCode = `<div className="flex flex-wrap items-center gap-3">
+  <Button size="xs">XS</Button>
+  <Button size="sm">Small</Button>
+  <Button>Medium</Button>
+  <Button size="lg">Large</Button>
+  <Button size="xl">XL</Button>
+</div>`
+
+const buttonIconExampleCode = `<div className="flex flex-wrap items-center gap-3">
+  <Button>
+    <PlusIcon data-icon="inline-start" />
+    Create
+  </Button>
+  <Button variant="outline">
+    Next
+    <ArrowRightIcon data-icon="inline-end" data-rtl-flip="true" />
+  </Button>
+  <Button size="icon" aria-label="Add item">
+    <PlusIcon />
+  </Button>
+</div>`
+
+const buttonLoadingExampleCode = `<Button disabled aria-busy="true">
+  <Spinner data-icon="inline-start" />
+  Saving
+</Button>`
+
+const buttonAsChildExampleCode = `<Button asChild>
+  <a href="/settings">
+    Open settings
+    <ExternalLinkIcon data-icon="inline-end" />
+  </a>
+</Button>`
+
+const buttonRtlExampleCode = `<div dir="rtl" className="flex flex-wrap items-center gap-3">
+  <Button>إرسال</Button>
+  <Button variant="outline">
+    متابعة
+    <ArrowRightIcon data-icon="inline-end" data-rtl-flip="true" />
+  </Button>
+  <Button variant="danger">
+    <Trash2Icon data-icon="inline-start" />
+    حذف
+  </Button>
+</div>`
+
+const buttonCompositionCode = `function DeleteProjectAction({
+  pending,
+  onDelete,
+}: {
+  pending: boolean
+  onDelete: () => void
+}) {
+  return (
+    <Button
+      aria-busy={pending}
+      disabled={pending}
+      onClick={onDelete}
+      type="button"
+      variant="danger"
+    >
+      {pending ? (
+        <Spinner data-icon="inline-start" />
+      ) : (
+        <Trash2Icon data-icon="inline-start" />
+      )}
+      {pending ? "Deleting" : "Delete project"}
+    </Button>
+  )
+}`
+
+const buttonPropRows = [
+  {
+    name: "variant",
+    type: "ButtonVariant",
+    defaultValue: "default",
+    description: "Changes the visual intent while keeping the same layout and interaction contract.",
+  },
+  {
+    name: "size",
+    type: "ButtonSize",
+    defaultValue: "default",
+    description: "Controls height, icon scale, and horizontal padding for text or icon-only buttons.",
+  },
+  {
+    name: "asChild",
+    type: "boolean",
+    defaultValue: "false",
+    description: "Renders a Radix Slot so anchors or router links receive the button styling.",
+  },
+  {
+    name: "disabled",
+    type: "boolean",
+    defaultValue: "false",
+    description: "Uses native disabled behavior and tokenized disabled colors.",
+  },
+  {
+    name: "aria-busy",
+    type: "boolean",
+    defaultValue: "-",
+    description: "Use with disabled and Spinner for pending actions.",
+  },
+  {
+    name: "className",
+    type: "string",
+    defaultValue: "-",
+    description: "Appends local layout classes while preserving the component variant classes.",
+  },
+]
+
+const buttonDataRows = [
+  {
+    name: 'data-icon="inline-start"',
+    type: "attribute",
+    defaultValue: "-",
+    description: "Applies the leading icon optical offset.",
+  },
+  {
+    name: 'data-icon="inline-end"',
+    type: "attribute",
+    defaultValue: "-",
+    description: "Applies the trailing icon optical offset.",
+  },
+  {
+    name: 'data-rtl-flip="true"',
+    type: "attribute",
+    defaultValue: "-",
+    description: "Mirrors directional icons such as arrows when the button is inside an RTL container.",
+  },
+  {
+    name: 'dir="rtl"',
+    type: "HTML attribute",
+    defaultValue: "inherited",
+    description: "Can be set on any parent. Button spacing and icon order inherit direction naturally.",
+  },
+]
+
+const sourceSupportedVariants = [
+  "destructive",
+  "soft-destructive",
+  "success",
+  "warning",
+  "link",
+]
 
 export function ButtonPage({
   direction,
@@ -46,7 +264,7 @@ export function ButtonPage({
     <section id="button" className="pb-8">
       <ComponentPageHeader
         title="Button"
-        description="Focused inspection page for Banhaten button variants, sizes, interaction states, shadows, and RTL behavior."
+        description="Accessible action primitive with copyable install commands, usage snippets, examples, composition guidance, API references, RTL behavior, and the existing Banhaten visual audit."
       />
 
       <div className="-mt-4 mb-8 flex flex-wrap gap-2">
@@ -60,30 +278,19 @@ export function ButtonPage({
         <SummaryChip label="Audit" value="Computed" tone="neutral" />
       </div>
 
-      <div className="mb-10 flex flex-wrap gap-2 border-b border-border">
-        {[
-          ["Preview", "#button-preview"],
-          ["Matrix", "#button-matrix"],
-          ["Sizes", "#button-sizes"],
-          ["States", "#button-states"],
-          ["RTL", "#button-rtl"],
-          ["Shadows", "#button-audit"],
-        ].map(([label, href]) => (
-          <a
-            key={href}
-            className="inline-flex items-center border-b-2 border-transparent px-1 py-2 text-sm font-medium text-muted-foreground transition-colors hover:border-foreground hover:text-foreground"
-            href={href}
-          >
-            {label}
-          </a>
-        ))}
-      </div>
+      <DocsAnchorNav items={buttonDocNavItems} />
 
+      <ButtonDocsPreview />
+      <ButtonInstallationDocs />
+      <ButtonUsageDocs />
+      <ButtonExamplesDocs />
+      <ButtonCompositionDocs />
+      <ButtonApiReference />
       <ButtonZoomInspector direction={direction} tokens={tokens} />
 
       <section id="button-matrix" className="border-b border-border py-8">
         <SectionHeader
-          title="Button Matrix"
+          title="Visual Reference"
           description="Every semantic variant in the default size, with the installed component as the source of truth."
         />
         <div className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
@@ -194,12 +401,310 @@ export function ButtonPage({
 
       <section id="button-audit" className="pt-8">
         <SectionHeader
-          title="Shadow Tokens"
+          title="Shadow Reference"
           description="Reusable button elevation, focus, and pressed-state shadow tokens resolved from the active CSS contract."
         />
         <ShadowAudit tokens={tokens} />
       </section>
     </section>
+  )
+}
+
+function ButtonDocsPreview() {
+  return (
+    <DocsSection
+      id="button-preview"
+      title="Preview"
+      description="The common Button compositions are shown first, with the production snippet beside the rendered component."
+    >
+      <DocsExampleCard
+        id="button-main-example"
+        title="Default Button Set"
+        description="Primary, outline, danger, and loading actions with icon placement attributes."
+        code={buttonPreviewCode}
+        defaultView="preview"
+      >
+        <div className="flex flex-wrap items-center gap-3">
+          <Button>
+            <PlusIcon data-icon="inline-start" />
+            New item
+          </Button>
+          <Button variant="outline">
+            Continue
+            <ArrowRightIcon data-icon="inline-end" data-rtl-flip="true" />
+          </Button>
+          <Button variant="danger">
+            <Trash2Icon data-icon="inline-start" />
+            Delete
+          </Button>
+          <Button disabled aria-busy="true">
+            <Spinner data-icon="inline-start" />
+            Loading
+          </Button>
+        </div>
+      </DocsExampleCard>
+    </DocsSection>
+  )
+}
+
+function ButtonInstallationDocs() {
+  return (
+    <DocsSection
+      id="button-installation"
+      title="Installation"
+      description="Install the registry item and import the component from your UI folder."
+    >
+      <div className="grid gap-4">
+        <DocsCodePanel title="CLI" code={buttonInstallCode} language="bash" />
+        <DocsCodePanel title="Imports" code={buttonImportCode} />
+      </div>
+    </DocsSection>
+  )
+}
+
+function ButtonUsageDocs() {
+  return (
+    <DocsSection
+      id="button-usage"
+      title="Usage"
+      description="Import Button and render it with native button props plus Banhaten variants and sizes."
+    >
+      <DocsCodePanel title="Basic Usage" code={buttonUsageCode} />
+    </DocsSection>
+  )
+}
+
+function ButtonExamplesDocs() {
+  return (
+    <DocsSection
+      id="button-examples"
+      title="Examples"
+      description="Use the same primitive for text buttons, icon buttons, loading states, links, and RTL actions."
+    >
+      <div className="grid gap-5">
+        <DocsExampleCard
+          id="button-example-variants"
+          title="Variants"
+          description="Core documented variants from the Banhaten registry item."
+          code={buttonVariantExampleCode}
+        >
+          <div className="flex flex-wrap items-center gap-3">
+            <Button>Primary</Button>
+            <Button variant="secondary">Secondary</Button>
+            <Button variant="soft">Soft</Button>
+            <Button variant="outline">Outline</Button>
+            <Button variant="ghost">Ghost</Button>
+            <Button variant="ghost-primary">Ghost Primary</Button>
+            <Button variant="danger">Danger</Button>
+            <Button variant="soft-danger">Soft Danger</Button>
+            <Button variant="white">White</Button>
+          </div>
+        </DocsExampleCard>
+
+        <DocsExampleCard
+          id="button-example-sizes"
+          title="Sizes"
+          description="Text button heights follow the 32, 36, 40, 48, and 52 pixel scale."
+          code={buttonSizeExampleCode}
+        >
+          <div className="flex flex-wrap items-center gap-3">
+            <Button size="xs">XS</Button>
+            <Button size="sm">Small</Button>
+            <Button>Medium</Button>
+            <Button size="lg">Large</Button>
+            <Button size="xl">XL</Button>
+          </div>
+        </DocsExampleCard>
+
+        <DocsExampleCard
+          id="button-example-icons"
+          title="Icons"
+          description="Use data-icon for leading and trailing icon alignment, and aria-label for icon-only buttons."
+          code={buttonIconExampleCode}
+        >
+          <div className="flex flex-wrap items-center gap-3">
+            <Button>
+              <PlusIcon data-icon="inline-start" />
+              Create
+            </Button>
+            <Button variant="outline">
+              Next
+              <ArrowRightIcon data-icon="inline-end" data-rtl-flip="true" />
+            </Button>
+            <Button size="icon" aria-label="Add item">
+              <PlusIcon />
+            </Button>
+          </div>
+        </DocsExampleCard>
+
+        <DocsExampleCard
+          id="button-example-loading"
+          title="Loading"
+          description="Compose loading with Spinner, disabled, and aria-busy instead of a separate loading prop."
+          code={buttonLoadingExampleCode}
+        >
+          <Button disabled aria-busy="true">
+            <Spinner data-icon="inline-start" />
+            Saving
+          </Button>
+        </DocsExampleCard>
+
+        <DocsExampleCard
+          id="button-example-as-child"
+          title="As Child"
+          description="Use asChild when a link or router component should receive Button styling."
+          code={buttonAsChildExampleCode}
+        >
+          <Button asChild>
+            <a href="#button-api">
+              Open API
+              <ExternalLinkIcon data-icon="inline-end" />
+            </a>
+          </Button>
+        </DocsExampleCard>
+
+        <DocsExampleCard
+          id="button-example-rtl"
+          title="RTL"
+          description="Buttons inherit direction. Add data-rtl-flip to directional icons that should mirror."
+          code={buttonRtlExampleCode}
+        >
+          <div dir="rtl" className="flex flex-wrap items-center gap-3">
+            <Button>إرسال</Button>
+            <Button variant="outline">
+              متابعة
+              <ArrowRightIcon data-icon="inline-end" data-rtl-flip="true" />
+            </Button>
+            <Button variant="danger">
+              <Trash2Icon data-icon="inline-start" />
+              حذف
+            </Button>
+          </div>
+        </DocsExampleCard>
+      </div>
+    </DocsSection>
+  )
+}
+
+function ButtonCompositionDocs() {
+  return (
+    <DocsSection
+      id="button-composition"
+      title="Composition"
+      description="Button keeps state outside the primitive, so pending, destructive, and navigation actions stay explicit in application code."
+    >
+      <div className="grid min-w-0 gap-5 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+        <div className="min-w-0 rounded-lg border border-border bg-background p-4">
+          <h3 className="text-sm font-semibold">Pattern Notes</h3>
+          <ul className="mt-3 grid gap-2 text-sm leading-6 text-muted-foreground">
+            <li>Use native `type`, `disabled`, `aria-busy`, and `aria-invalid` attributes for behavior.</li>
+            <li>Place icons directly inside Button and set `data-icon` for optical alignment.</li>
+            <li>Use Spinner as a child when an action is pending.</li>
+            <li>Use `asChild` for anchors or router links instead of nesting interactive elements.</li>
+          </ul>
+        </div>
+        <DocsCodePanel title="Pending Destructive Action" code={buttonCompositionCode} />
+      </div>
+    </DocsSection>
+  )
+}
+
+function ButtonApiReference() {
+  return (
+    <DocsSection
+      id="button-api"
+      title="API Reference"
+      description="Reference for props, variants, sizes, icon attributes, RTL behavior, and source-supported aliases."
+    >
+      <div className="grid min-w-0 gap-8">
+        <div className="min-w-0">
+          <h3 id="button-props" className="text-lg font-semibold tracking-normal">
+            Props
+          </h3>
+          <ApiTable rows={buttonPropRows} />
+        </div>
+
+        <div className="min-w-0">
+          <h3 id="button-variants" className="text-lg font-semibold tracking-normal">
+            Variants
+          </h3>
+          <DocsDataTable
+            columns={[
+              {
+                id: "name",
+                header: "Name",
+                render: (variant) => <InlineCode>{variant.id}</InlineCode>,
+              },
+              {
+                id: "label",
+                header: "Label",
+                render: (variant) => variant.label,
+              },
+              {
+                id: "shadow",
+                header: "Shadow",
+                cellClassName: "text-muted-foreground",
+                render: (variant) => variant.shadow,
+              },
+            ]}
+            getRowKey={(variant) => variant.id}
+            minWidth="640px"
+            rows={buttonVariants}
+          />
+          <p className="mt-3 text-sm leading-6 text-muted-foreground">
+            Source-supported additions:{" "}
+            {sourceSupportedVariants.map((variant, index) => (
+              <React.Fragment key={variant}>
+                <InlineCode>{variant}</InlineCode>
+                {index < sourceSupportedVariants.length - 1 ? " " : ""}
+              </React.Fragment>
+            ))}
+          </p>
+        </div>
+
+        <div className="min-w-0">
+          <h3 id="button-sizes-reference" className="text-lg font-semibold tracking-normal">
+            Sizes
+          </h3>
+          <DocsDataTable
+            columns={[
+              {
+                id: "name",
+                header: "Name",
+                render: (size) => <InlineCode>{size.id}</InlineCode>,
+              },
+              {
+                id: "label",
+                header: "Label",
+                render: (size) => size.label,
+              },
+              {
+                id: "height",
+                header: "Height",
+                cellClassName: "text-muted-foreground",
+                render: (size) => size.expectedHeight,
+              },
+              {
+                id: "padding",
+                header: "Padding",
+                cellClassName: "text-muted-foreground",
+                render: (size) => size.expectedPadding,
+              },
+            ]}
+            getRowKey={(size) => size.id}
+            minWidth="640px"
+            rows={buttonSizes}
+          />
+        </div>
+
+        <div className="min-w-0">
+          <h3 id="button-rtl-api" className="text-lg font-semibold tracking-normal">
+            RTL And Icon Attributes
+          </h3>
+          <ApiTable rows={buttonDataRows} />
+        </div>
+      </div>
+    </DocsSection>
   )
 }
 
@@ -256,9 +761,9 @@ function ButtonZoomInspector({
   }, [direction])
 
   return (
-    <section id="button-preview" className="border-b border-border pb-10">
+    <section id="button-inspector" className="border-b border-border pb-10">
       <SectionHeader
-        title="Preview"
+        title="Interactive Inspector"
         description="Use the controls to inspect one installed button variant, then copy the same composition pattern from the code block."
       />
 
