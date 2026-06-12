@@ -2,9 +2,11 @@ import * as React from "react"
 import {
   CheckCircle2Icon,
   CircleDashedIcon,
+  ImageIcon,
   SearchIcon,
   TablePropertiesIcon,
   TriangleAlertIcon,
+  XIcon,
 } from "lucide-react"
 
 import { Badge, type BadgeColor, type BadgeStyle } from "@/components/ui/badge"
@@ -117,19 +119,6 @@ const matrixRows: MatrixRow[] = [
     kibo: "No",
     priority: "P0",
     decision: "Distinctive local component; keep exact platform and RTL coverage.",
-  },
-  {
-    id: "close-button",
-    component: "Close Button",
-    category: "Actions",
-    banhaten: "Composable",
-    shadcn: "No",
-    base: "No",
-    hero: "Styled",
-    ant: "No",
-    kibo: "No",
-    priority: "P2",
-    decision: "Expose only if dialogs, drawers, and banners repeat the same close API.",
   },
   {
     id: "toggle",
@@ -642,14 +631,14 @@ const matrixRows: MatrixRow[] = [
     id: "alert",
     component: "Alert",
     category: "Feedback",
-    banhaten: "Missing",
+    banhaten: "Core",
     shadcn: "Core",
     base: "No",
     hero: "Styled",
     ant: "Styled",
     kibo: "Pattern",
     priority: "P1",
-    decision: "Add before more one-off notice cards appear.",
+    decision: "Core Alert now ships from the registry with compact, expandable, status, action, close, and RTL states.",
   },
   {
     id: "toast",
@@ -1119,6 +1108,9 @@ export function ComponentMatrixPage() {
   const [priority, setPriority] = React.useState<Priority | "All">("All")
   const [sortKey, setSortKey] = React.useState<SortKey>("priority")
   const [openFilter, setOpenFilter] = React.useState<FilterId | null>(null)
+  const [activePreviewId, setActivePreviewId] = React.useState<string | null>(
+    null
+  )
 
   const filteredRows = React.useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase()
@@ -1148,6 +1140,8 @@ export function ComponentMatrixPage() {
   const promoteNext = matrixRows.filter(
     (row) => row.priority === "P1" && row.banhaten === "Expanded"
   )
+  const activePreviewRow =
+    matrixRows.find((row) => row.id === activePreviewId) || null
 
   return (
     <section id="component-matrix" className="pb-8">
@@ -1278,7 +1272,10 @@ export function ComponentMatrixPage() {
                       <span className="font-medium">{row.category}</span>
                     </td>
                     <td>
-                      <span className="font-semibold">{row.component}</span>
+                      <ComponentPreviewTrigger
+                        row={row}
+                        onClick={() => setActivePreviewId(row.id)}
+                      />
                     </td>
                     <td>
                       <StatusBadge status={row.banhaten} />
@@ -1331,8 +1328,8 @@ export function ComponentMatrixPage() {
           <SummaryCard
             label="Expanded"
             value={`${summary.status.Expanded}`}
-            description="Working compositions that need promotion criteria."
-            tone="info"
+            description="Available compositions that need promotion criteria."
+            tone="success"
           />
           <SummaryCard
             label="Missing P1"
@@ -1368,8 +1365,122 @@ export function ComponentMatrixPage() {
           ))}
         </div>
       </section>
+
+      {activePreviewRow ? (
+        <ComponentPreviewDialog
+          row={activePreviewRow}
+          src={getComponentPreviewSource(activePreviewRow)}
+          onClose={() => setActivePreviewId(null)}
+        />
+      ) : null}
     </section>
   )
+}
+
+function ComponentPreviewTrigger({
+  onClick,
+  row,
+}: {
+  onClick: () => void
+  row: MatrixRow
+}) {
+  return (
+    <button
+      aria-label={`Open ${row.component} preview image`}
+      className="text-start font-semibold text-foreground underline decoration-primary/50 decoration-2 underline-offset-4 outline-none transition-colors hover:text-primary hover:decoration-primary focus-visible:rounded-sm focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+      data-component-preview-trigger={row.id}
+      type="button"
+      onClick={onClick}
+    >
+      {row.component}
+    </button>
+  )
+}
+
+function ComponentPreviewDialog({
+  onClose,
+  row,
+  src,
+}: {
+  onClose: () => void
+  row: MatrixRow
+  src: string
+}) {
+  React.useEffect(() => {
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        onClose()
+      }
+    }
+
+    document.addEventListener("keydown", handleKeyDown)
+
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown)
+    }
+  }, [onClose])
+
+  return (
+    <div
+      aria-label={`${row.component} preview overlay`}
+      className="fixed inset-0 z-50 grid bg-background/80 p-4 backdrop-blur-sm"
+      data-component-preview-overlay="true"
+      role="presentation"
+      onMouseDown={onClose}
+    >
+      <section
+        aria-labelledby="component-preview-dialog-title"
+        aria-modal="true"
+        className="m-auto flex max-h-[calc(100vh-2rem)] w-full max-w-[min(96vw,96rem)] flex-col overflow-hidden rounded-md border border-border bg-card shadow-2xl"
+        data-component-preview-dialog={row.id}
+        role="dialog"
+        onMouseDown={(event) => event.stopPropagation()}
+      >
+        <header className="flex min-w-0 items-start justify-between gap-4 border-b border-border p-4">
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
+              <h2
+                className="min-w-0 truncate text-lg font-semibold"
+                id="component-preview-dialog-title"
+              >
+                {row.component}
+              </h2>
+              <Badge badgeStyle="outline" color="neutral" type="leading-icon">
+                <ImageIcon className="size-4" aria-hidden="true" />
+                Preview
+              </Badge>
+              <PriorityBadge priority={row.priority} />
+              <StatusBadge status={row.banhaten} />
+            </div>
+            <p className="mt-2 text-sm leading-6 text-muted-foreground">
+              {row.decision}
+            </p>
+          </div>
+          <button
+            aria-label="Close preview"
+            className="grid size-9 shrink-0 place-items-center rounded-md border border-border bg-background text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+            type="button"
+            onClick={onClose}
+          >
+            <XIcon className="size-4" aria-hidden="true" />
+          </button>
+        </header>
+
+        <div className="min-h-0 overflow-auto bg-muted/20 p-3 sm:p-4">
+          <img
+            alt={`${row.component} component variations`}
+            className="mx-auto block max-h-[calc(100vh-13rem)] w-auto max-w-full rounded-md border border-border bg-background object-contain"
+            data-component-preview-image={row.id}
+            src={src}
+          />
+        </div>
+      </section>
+    </div>
+  )
+}
+
+function getComponentPreviewSource(row: MatrixRow) {
+  return `/component-previews/${row.id}-variations.png`
 }
 
 function SummaryCard({
@@ -1463,19 +1574,16 @@ function FilterSelect({
 }
 
 function StatusBadge({ status }: { status: BanhatenStatus }) {
+  const tone = badgeTone(status)
+  const Icon = statusIcon(status)
+
   return (
     <Badge
-      badgeStyle={badgeTone(status).style}
-      color={badgeTone(status).color}
+      badgeStyle={tone.style}
+      color={tone.color}
       type="leading-icon"
     >
-      {status === "Missing" ? (
-        <TriangleAlertIcon aria-hidden="true" />
-      ) : status === "Expanded" ? (
-        <CircleDashedIcon aria-hidden="true" />
-      ) : (
-        <CheckCircle2Icon aria-hidden="true" />
-      )}
+      <Icon aria-hidden="true" />
       {status}
     </Badge>
   )
@@ -1554,11 +1662,11 @@ function StatusLegend() {
         />
         <LegendRow
           label="Expanded"
-          value="Exists in Banhaten as a richer composition, but needs promotion work."
+          value="Available in Banhaten as a richer composition, but needs promotion work."
         />
         <LegendRow
           label="Composable"
-          value="Can be built from current primitives, but not a named reusable component."
+          value="Covered by current primitives, but not a named reusable component."
         />
         <LegendRow
           label="Pattern"
@@ -1643,11 +1751,18 @@ function badgeTone(
   status: BanhatenStatus
 ): { color: BadgeColor; style: BadgeStyle } {
   if (status === "Core") return { color: "green", style: "light" }
-  if (status === "Expanded") return { color: "blue", style: "light" }
+  if (status === "Expanded") return { color: "green", style: "light" }
+  if (status === "Composable") return { color: "green", style: "outline" }
   if (status === "Missing") return { color: "amber", style: "light" }
-  if (status === "Composable") return { color: "neutral", style: "outline" }
 
   return { color: "neutral", style: "light" }
+}
+
+function statusIcon(status: BanhatenStatus) {
+  if (status === "Missing") return TriangleAlertIcon
+  if (status === "Later") return CircleDashedIcon
+
+  return CheckCircle2Icon
 }
 
 function competitorTone(
