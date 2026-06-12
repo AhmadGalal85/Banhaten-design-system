@@ -54,6 +54,7 @@ import {
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
+import { Slider } from "@/components/ui/slider"
 import { cn } from "@/lib/utils"
 
 type ExampleCardComponent = () => React.ReactElement
@@ -118,48 +119,12 @@ const pageTwoColumns: ExampleCardComponent[][] = [
   [AlertedCard, AudioWaveCard, VisitorsCard, ContributionsActivityCard, NotFoundCard],
 ]
 
-const testPages = [pageOneColumns, pageTwoColumns]
+const themeTestCards: ExampleCardComponent[] = [
+  ...pageOneColumns.flat(),
+  ...pageTwoColumns.flat(),
+]
 
 export function ThemeTestPage() {
-  const [activePage, setActivePage] = React.useState(0)
-  const scrollRef = React.useRef<HTMLDivElement>(null)
-  const pageRefs = React.useRef<(HTMLElement | null)[]>([])
-
-  const scrollToPage = (index: number) => {
-    const scrollContainer = scrollRef.current
-    const page = pageRefs.current[index]
-
-    if (!scrollContainer || !page) return
-
-    scrollContainer.scrollTo({
-      behavior: "smooth",
-      left: index === 0 ? 0 : page.offsetLeft,
-      top: 0,
-    })
-    setActivePage(index)
-  }
-
-  const handleScroll = () => {
-    const scrollContainer = scrollRef.current
-
-    if (!scrollContainer) return
-
-    const nextPage = pageRefs.current.reduce(
-      (closest, page, index) => {
-        if (!page) return closest
-
-        const distance = Math.abs(page.offsetLeft - scrollContainer.scrollLeft)
-
-        return distance < closest.distance ? { distance, index } : closest
-      },
-      { distance: Number.POSITIVE_INFINITY, index: 0 }
-    )
-
-    if (nextPage.index !== activePage) {
-      setActivePage(nextPage.index)
-    }
-  }
-
   return (
     <section
       id="theme-test"
@@ -172,55 +137,19 @@ export function ThemeTestPage() {
       </h1>
 
       <div
-        ref={scrollRef}
         className="h-full overflow-auto px-5 py-5 [scrollbar-gutter:stable] md:px-8 md:py-8"
-        onScroll={handleScroll}
       >
-        <div className="flex w-max items-start gap-8 pb-24">
-          {testPages.map((columns, pageIndex) => (
-            <section
-              aria-label={`Theme test examples page ${pageIndex + 1}`}
-              className="grid shrink-0 scroll-ms-5 items-start gap-8 md:scroll-ms-8"
-              key={pageIndex}
-              ref={(node) => {
-                pageRefs.current[pageIndex] = node
-              }}
-              style={{ gridTemplateColumns: `repeat(${columns.length}, 18rem)` }}
-            >
-              {columns.map((cards, columnIndex) => (
-                <div className="grid gap-8" key={columnIndex}>
-                  {cards.map((Card, cardIndex) => (
-                    <Card key={`${pageIndex}-${columnIndex}-${cardIndex}`} />
-                  ))}
-                </div>
-              ))}
-            </section>
+        <div
+          aria-label="Theme test examples"
+          className="grid min-w-0 items-start justify-start gap-6 pb-8 md:gap-8"
+          style={{
+            gridTemplateColumns: "repeat(auto-fit, minmax(min(25rem, 100%), 25rem))",
+          }}
+        >
+          {themeTestCards.map((Card, index) => (
+            <Card key={index} />
           ))}
         </div>
-      </div>
-
-      <div
-        className="pointer-events-auto absolute z-30 inline-flex items-center gap-1 rounded-full border border-border bg-popover/95 p-1 text-xs font-semibold text-popover-foreground shadow-lg backdrop-blur"
-        aria-label="Theme test pages"
-        role="group"
-        style={{ bottom: 20, left: "50%", transform: "translateX(-50%)" }}
-      >
-        {testPages.map((_, index) => (
-          <button
-            aria-current={activePage === index ? "page" : undefined}
-            className={cn(
-              "h-8 rounded-full px-3 transition-colors",
-              activePage === index
-                ? "bg-foreground text-background"
-                : "text-muted-foreground hover:bg-muted hover:text-foreground"
-            )}
-            key={index}
-            type="button"
-            onClick={() => scrollToPage(index)}
-          >
-            {String(index + 1).padStart(2, "0")}
-          </button>
-        ))}
       </div>
     </section>
   )
@@ -236,8 +165,7 @@ function ThemeCard({
   return (
     <article
       className={cn(
-        "overflow-hidden rounded-[var(--bh-radius-xl-10)] border border-border bg-card text-card-foreground shadow-[0_1px_2px_rgb(0_0_0/0.06)]",
-        "dark:shadow-[0_1px_2px_rgb(0_0_0/0.3)]",
+        "min-w-0 overflow-hidden rounded-[var(--bh-radius-xl-10)] border border-border bg-card text-card-foreground shadow-[var(--shadow-component-default)]",
         className
       )}
     >
@@ -253,7 +181,7 @@ function CardBody({
   children: React.ReactNode
   className?: string
 }) {
-  return <div className={cn("p-5", className)}>{children}</div>
+  return <div className={cn("min-w-0 p-5", className)}>{children}</div>
 }
 
 function CardTitle({
@@ -275,7 +203,7 @@ function CardTitle({
             {eyebrow}
           </p>
         ) : null}
-        <h2 className="text-sm font-semibold tracking-normal text-card-foreground">
+        <h2 className="text-base font-semibold leading-6 tracking-normal text-card-foreground">
           {title}
         </h2>
         {description ? (
@@ -353,31 +281,30 @@ function TinyButton({
   onClick?: React.MouseEventHandler<HTMLButtonElement>
 }) {
   return (
-    <button
+    <Button
       className={cn(
-        "inline-flex h-7 items-center justify-center rounded-full border border-border bg-background px-3 text-[11px] font-semibold text-foreground transition-colors hover:bg-muted",
+        "h-7 rounded-[var(--bh-radius-full)] px-3 text-[length:var(--bh-text-body-xs-medium-font-size)]",
         className
       )}
+      size="xs"
       type="button"
+      variant="outline"
       onClick={onClick}
     >
       {children}
-    </button>
+    </Button>
   )
 }
 
 function RangeMock({ value = 55 }: { value?: number }) {
   return (
-    <div className="relative h-2 rounded-full bg-muted">
-      <span
-        className="absolute inset-y-0 start-0 rounded-full bg-foreground"
-        style={{ width: `${value}%` }}
-      />
-      <span
-        className="absolute top-1/2 size-4 -translate-y-1/2 rounded-full border border-border bg-background shadow-sm"
-        style={{ insetInlineStart: `calc(${value}% - 0.5rem)` }}
-      />
-    </div>
+    <Slider
+      aria-label="Theme test range"
+      className="[--bh-slider-width:100%]"
+      defaultValue={[value]}
+      size="sm"
+      tone="neutral"
+    />
   )
 }
 
@@ -851,7 +778,7 @@ function RecentTransactionsCard() {
                 <p className="truncate text-[11px] text-muted-foreground">{meta}</p>
               </div>
               <span className="hidden text-[11px] text-muted-foreground sm:inline">{date}</span>
-              <span className={cn("text-xs font-bold", value.startsWith("+") && "text-emerald-600 dark:text-emerald-400")}>{value}</span>
+              <span className={cn("text-xs font-bold", value.startsWith("+") && "text-[var(--bh-content-success-default)]")}>{value}</span>
               <MoreHorizontalIcon className="size-4 text-muted-foreground" />
             </div>
           ))}
@@ -1027,28 +954,36 @@ function SwitchRow({
 }
 
 function SideNavigationCard() {
-  const left = ["Dashboard", "Transactions", "Investments", "Accounts", "Spending", "Goals", "Budget", "Reports", "Documents"]
-  const right = ["Profile", "Billing", "Notifications", "Security", "Appearance", "Help Center", "Contact Us", "Documentation", "Status"]
+  const groups = [
+    {
+      title: "Overview",
+      items: ["Dashboard", "Transactions", "Investments", "Accounts", "Spending", "Goals", "Budget", "Reports", "Documents"],
+    },
+    {
+      title: "Account",
+      items: ["Profile", "Billing", "Notifications", "Security", "Appearance", "Help Center", "Contact Us", "Documentation", "Status"],
+    },
+  ]
 
   return (
-    <div className="grid grid-cols-2 gap-3">
-      {[left, right].map((items, groupIndex) => (
-        <ThemeCard key={groupIndex}>
-          <CardBody className="p-3">
-            <p className="mb-2 px-2 text-[10px] font-semibold uppercase text-muted-foreground">
-              {groupIndex === 0 ? "Overview" : "Account"}
+    <div className="grid min-w-0 grid-cols-1 gap-5 sm:grid-cols-2 md:col-span-2 md:max-w-[30rem]">
+      {groups.map((group) => (
+        <ThemeCard className="rounded-[var(--bh-radius-2xl-12)]" key={group.title}>
+          <CardBody className="p-6">
+            <p className="mb-5 px-2 text-[length:var(--bh-text-body-sm-semibold-font-size)] font-semibold uppercase text-muted-foreground">
+              {group.title}
             </p>
-            <div className="grid gap-1">
-              {items.map((item, index) => (
+            <div className="grid gap-3">
+              {group.items.map((item, index) => (
                 <span
                   className={cn(
-                    "flex h-7 items-center gap-2 rounded-[var(--bh-radius-md-6)] px-2 text-[11px] font-medium",
+                    "flex h-11 items-center gap-4 rounded-[var(--bh-radius-lg-8)] px-3 text-[length:var(--bh-text-body-lg-medium-font-size)] font-medium",
                     index === 0 ? "bg-muted text-foreground" : "text-muted-foreground"
                   )}
                   key={item}
                 >
-                  <PanelLeftIcon className="size-3.5" />
-                  {item}
+                  <PanelLeftIcon aria-hidden="true" className="size-5 shrink-0 stroke-[1.8]" />
+                  <span className="min-w-0 truncate">{item}</span>
                 </span>
               ))}
             </div>
@@ -1456,16 +1391,24 @@ function SyncingCard() {
 
 function KitchenIslandCard() {
   return (
-    <ThemeCard>
+    <ThemeCard className="sm:col-span-2 sm:max-w-[25rem]">
       <CardBody>
         <CardTitle
-          action={<span className="flex h-5 w-9 justify-end rounded-full bg-foreground p-0.5"><span className="size-4 rounded-full bg-background" /></span>}
+          action={<span className="flex h-5 w-9 justify-end rounded-[var(--bh-radius-full)] bg-foreground p-0.5"><span className="size-4 rounded-[var(--bh-radius-full)] bg-background" /></span>}
           title="Kitchen Island"
           description="Hue Color Ambient"
         />
         <div className="mt-5 flex flex-wrap gap-2">
           {["Cooking", "Dining", "Nightlight", "Focus"].map((item) => (
-            <TinyButton key={item}>{item}</TinyButton>
+            <Button
+              className="h-7 px-3 text-[length:var(--bh-text-body-xs-medium-font-size)]"
+              key={item}
+              size="xs"
+              type="button"
+              variant="outline"
+            >
+              {item}
+            </Button>
           ))}
         </div>
         <div className="mt-4 grid gap-3">
@@ -1489,7 +1432,7 @@ function SliderRow({
   value: number
 }) {
   return (
-    <div className="grid grid-cols-[1.5rem_5.5rem_1fr] items-center gap-2 rounded-full border border-border px-2 py-2 text-xs font-semibold">
+    <div className="grid grid-cols-[1rem_5.5rem_1fr] items-center gap-2 rounded-[var(--bh-control-default)] border border-border px-3 py-2 text-xs font-semibold">
       <span className="text-muted-foreground">{icon}</span>
       <span>{label}</span>
       <RangeMock value={value} />
@@ -1506,7 +1449,7 @@ function HoldingsCard() {
   ]
 
   return (
-    <ThemeCard className="w-[36rem]">
+    <ThemeCard className="w-full sm:col-span-2">
       <CardBody>
         <div className="flex items-center gap-3">
           <SoftField className="flex-1 justify-start text-muted-foreground">
@@ -2070,7 +2013,7 @@ function FileUploadCard() {
         <div className="mt-5 grid min-h-64 place-items-center rounded-[var(--bh-radius-xl-10)] border border-dashed border-border p-6 text-center">
           <IconBubble><UploadCloudIcon className="size-4" /></IconBubble>
           <div>
-            <h2 className="mt-4 text-sm font-semibold">Upload files</h2>
+            <h2 className="mt-4 text-base font-semibold leading-6">Upload files</h2>
             <p className="mt-2 text-xs text-muted-foreground">PNG, JPG, PDF up to 10MB</p>
           </div>
           <Button size="sm" type="button">Browse Files</Button>
