@@ -1,4 +1,5 @@
 export * from "../../accordion-spec"
+export * from "../../alert-spec"
 export * from "../../avatar-spec"
 export * from "../../badge-spec"
 export * from "../../button-group-spec"

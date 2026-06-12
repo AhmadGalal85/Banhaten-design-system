@@ -27,6 +27,7 @@ import {
   SlidersHorizontalIcon,
   SunIcon,
   TablePropertiesIcon,
+  TriangleAlertIcon,
   UploadIcon,
 } from "lucide-react"
 
@@ -70,6 +71,7 @@ export type StaticPlaygroundPage =
   | "onboarding-step"
   | "timeline"
   | "activity-feed"
+  | "alert"
   | "page-header"
   | "banner"
   | "command-bar"
@@ -189,6 +191,8 @@ export const pageAliases: Record<string, PlaygroundPage> = {
   "activity-feed": "activity-feed",
   activity: "activity-feed",
   feed: "activity-feed",
+  alert: "alert",
+  alerts: "alert",
   "page-header": "page-header",
   pageheader: "page-header",
   header: "page-header",
@@ -248,6 +252,7 @@ export const navItems: PlaygroundNavItem[] = [
   { id: "onboarding-step", label: "Onboarding Step", href: "#onboarding-step" },
   { id: "timeline", label: "Timeline", href: "#timeline" },
   { id: "activity-feed", label: "Activity Feed", href: "#activity-feed" },
+  { id: "alert", label: "Alert", href: "#alert" },
   { id: "page-header", label: "Page Header", href: "#page-header" },
   { id: "banner", label: "Banner", href: "#banner" },
   { id: "command-bar", label: "Command Bar", href: "#command-bar" },
@@ -337,6 +342,7 @@ export const navGroups: PlaygroundNavGroup[] = [
       "onboarding-step",
       "timeline",
       "activity-feed",
+      "alert",
       "page-header",
       "banner",
       "command-bar",
@@ -400,6 +406,7 @@ export const pageIcons: Record<PlaygroundPage, React.ElementType> = {
   "onboarding-step": FileCheckIcon,
   timeline: ActivityIcon,
   "activity-feed": ActivityIcon,
+  alert: TriangleAlertIcon,
   "page-header": LayersIcon,
   banner: BadgeCheckIcon,
   "command-bar": CommandIcon,

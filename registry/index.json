@@ -578,6 +578,26 @@
       ],
       "examples": ["examples/expanded/activity-feed-demo.tsx"]
     },
+    "alert": {
+      "description": "Contextual feedback primitive with danger, success, warning, info, neutral, compact, expandable, action, close, and RTL variants.",
+      "dependencies": {
+        "class-variance-authority": "^0.7.1"
+      },
+      "parts": ["Alert"],
+      "variants": ["danger", "success", "warning", "info", "neutral"],
+      "rtl": {
+        "inheritsDirection": false,
+        "textAlignment": "Uses dir=\"auto\" on title and description while the root dir prop mirrors icon, action, and close placement.",
+        "spacing": "Uses flexbox, gap, and logical direction so compact and expandable RTL layouts match the Figma matrix."
+      },
+      "files": [
+        {
+          "source": "components/alert.tsx",
+          "target": "{{ui}}/alert.tsx"
+        }
+      ],
+      "examples": ["examples/alert-demo.tsx"]
+    },
     "banner": {
       "description": "Expanded banner system with slim, inline action, single action, input, floating, full-width, brand, grey, brand-light, and RTL variants.",
       "status": "expanded",

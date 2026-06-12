@@ -6,6 +6,7 @@ import {
   isBackgroundPageId,
 } from "./backgrounds/registry"
 import { AccordionPage as AccordionComponentPage } from "../pages/AccordionPage"
+import { AlertPage as AlertComponentPage } from "../pages/AlertPage"
 import { AvatarPage as AvatarComponentPage } from "../pages/AvatarPage"
 import { BadgePage as BadgeComponentPage } from "../pages/BadgePage"
 import { ButtonPage as ButtonComponentPage } from "../pages/ButtonPage"
@@ -93,6 +94,7 @@ export function PlaygroundRoute({
   if (page === "tag") return <TagComponentPage direction={direction} tokens={tokens} />
   if (page === "accordion") return <AccordionComponentPage tokens={tokens} />
   if (page === "avatar") return <AvatarComponentPage tokens={tokens} />
+  if (page === "alert") return <AlertComponentPage direction={direction} tokens={tokens} />
   if (newComponentPageIds.has(page)) {
     return <NewComponentsPage page={page as NewComponentPageId} />
   }

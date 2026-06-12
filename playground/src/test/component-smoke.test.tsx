@@ -8,6 +8,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion"
+import { Alert } from "@/components/ui/alert"
 import { Avatar, AvatarBadge, AvatarFallback } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -141,6 +142,12 @@ const coreCases: SmokeCase[] = [
   {
     name: "Badge",
     renderCase: () => <Badge type="dot">Ready</Badge>,
+  },
+  {
+    name: "Alert",
+    renderCase: (direction) => (
+      <Alert dir={direction} isExpandable status="warning" />
+    ),
   },
   {
     name: "Button",
