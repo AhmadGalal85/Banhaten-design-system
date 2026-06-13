@@ -22,7 +22,7 @@
 
 .marcohr-people-shell {
   position: absolute;
-  inset: 86px 207px 85px;
+  inset: 68px 207px 67px;
   display: grid;
   grid-template-columns: 194px minmax(0, 1fr);
   min-width: 0;
@@ -275,7 +275,7 @@
   color: var(--bh-content-default);
   font-size: var(--bh-text-body-md-semibold-font-size);
   font-weight: var(--bh-text-body-md-semibold-font-weight);
-  line-height: var(--bh-text-body-md-semibold-line-height);
+  line-height: var(--bh-text-body-sm-semibold-line-height);
 }
 
 .marcohr-topbar p,
@@ -306,7 +306,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--bh-space-4xl-20);
-  margin-top: 39px;
+  margin-top: var(--bh-space-6xl-32);
 }
 
 .marcohr-status-tabs {
@@ -374,7 +374,7 @@
 }
 
 .marcohr-policy {
-  margin-top: 24px;
+  margin-top: var(--bh-space-3xl-16);
 }
 
 .marcohr-policy p {
@@ -385,7 +385,7 @@
   position: relative;
   display: grid;
   min-width: 0;
-  margin-top: 18px;
+  margin-top: var(--bh-space-xl-12);
 }
 
 .marcohr-table-head,
@@ -423,6 +423,8 @@
 
 .marcohr-table-head > span:first-child,
 .marcohr-table-row > span:first-child {
+  display: inline-flex;
+  align-items: center;
   justify-content: center;
   padding-inline: 0;
 }
@@ -432,7 +434,7 @@
 }
 
 .marcohr-table-row {
-  min-height: 43px;
+  padding-block: var(--bh-space-xl-12);
   border-bottom: 1px solid var(--bh-border-subtle);
   color: var(--bh-content-default);
   font-size: var(--bh-text-body-xs-medium-font-size);
@@ -466,14 +468,14 @@
   color: var(--bh-content-default);
   font-size: var(--bh-text-body-xs-medium-font-size);
   font-weight: var(--bh-text-body-xs-medium-font-weight);
-  line-height: calc(var(--bh-text-body-xs-medium-line-height) - var(--bh-space-xs-4));
+  line-height: var(--bh-space-2xl-14);
 }
 
 .marcohr-person-cell small {
   color: var(--bh-content-subtle);
   font-size: var(--bh-text-body-xs-regular-font-size);
   font-weight: var(--bh-text-body-xs-regular-font-weight);
-  line-height: calc(var(--bh-text-body-xs-regular-line-height) - var(--bh-space-xs-4));
+  line-height: var(--bh-space-2xl-14);
 }
 
 .marcohr-avatar {
