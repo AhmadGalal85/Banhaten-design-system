@@ -15,6 +15,8 @@
     "LICENSE"
   ],
   "scripts": {
+    "build": "npm --prefix playground ci && npm --prefix playground run build",
+    "start": "node playground/scripts/serve-static.mjs playground/dist",
     "check": "node --check src/cli/index.js && npm run cli:test && npm run tokens:check && npm run registry:check && npm run playground:test",
     "cli:test": "node scripts/cli-integration-test.mjs",
     "playground:build": "npm --prefix playground run build",
