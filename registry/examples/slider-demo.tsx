@@ -2,15 +2,19 @@ import { Slider } from "@/components/ui/slider"
 
 export function SliderDemo() {
   return (
-    <div className="grid gap-6">
-      <Slider aria-label="Budget amount" defaultValue={[45]} />
+    <div className="grid gap-8">
+      <Slider
+        aria-label="Budget amount"
+        defaultValue={[40]}
+        indicator="upper-tooltip"
+      />
 
       <Slider
         aria-label="Savings range"
         ariaLabels={["Minimum savings", "Maximum savings"]}
-        defaultValue={[25, 72]}
+        defaultValue={[25, 75]}
+        indicator="lower-text"
         minStepsBetweenThumbs={4}
-        tone="success"
       />
 
       <div className="flex h-44 items-center">

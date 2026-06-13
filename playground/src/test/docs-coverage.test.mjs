@@ -12,7 +12,7 @@ const registryPath = path.join(repoRoot, "registry/index.json")
 const navigationSource = fs.readFileSync(navigationPath, "utf8")
 const registry = JSON.parse(fs.readFileSync(registryPath, "utf8"))
 
-const enforcedDocsPages = ["button"]
+const enforcedDocsPages = ["button", "slider", "progress", "modal", "toolbar"]
 const requiredDocsSections = {
   preview: (pageId) => `${pageId}-preview`,
   installation: (pageId) => `${pageId}-installation`,
@@ -53,7 +53,7 @@ for (const pageId of enforcedDocsPages) {
 
   assert.match(
     pageSource,
-    new RegExp(`npx banhaten-design-system add ${pageId}`),
+    new RegExp(`npx banhaten add ${pageId}`),
     `${pageId} docs must include an installation command`
   )
   assert.ok(

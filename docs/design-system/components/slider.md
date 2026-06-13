@@ -1,6 +1,6 @@
 # Slider
 
-Slider is an accessible value and range control built on Radix Slider. It supports single values, ranges, multiple thumbs, vertical orientation, disabled state, RTL, tick marks, and the large pill treatment used by the investment savings background.
+Slider is an accessible value and range control built on Radix Slider. It matches the Figma single-node and double-node slider sets, including text and tooltip indicators above or below the thumb, RTL, tick marks, disabled state, vertical orientation, and the large pill treatment used by the investment savings background.
 
 ## API
 
@@ -11,6 +11,7 @@ Slider is an accessible value and range control built on Radix Slider. It suppor
   aria-label="Savings range"
   ariaLabels={["Minimum savings", "Maximum savings"]}
   defaultValue={[25, 72]}
+  indicator="lower-text"
   minStepsBetweenThumbs={4}
 />
 ```
@@ -22,9 +23,10 @@ Slider is an accessible value and range control built on Radix Slider. It suppor
 | `variant` | `default`, `pill` |
 | `size` | `sm`, `default`, `lg` |
 | `tone` | `brand`, `neutral`, `success`, `warning`, `danger` |
+| `indicator` | `none`, `lower-text`, `upper-text`, `lower-tooltip`, `upper-tooltip` |
 | `orientation` | `horizontal`, `vertical` |
 
-Use `showTicks` and `tickCount` for dotted track markers. Use `thumbLabel`, `thumbLabels`, `showThumbGrip`, and `ariaValueText` when a product surface needs a labelled or formatted thumb.
+Use `showTicks` and `tickCount` for dotted track markers. Use `indicator` for Figma text/tooltip markers, `thumbLabel` or `thumbLabels` to customize marker text, `showThumbGrip` for pill controls, and `ariaValueText` for assistive value formatting.
 
 ## Tokens
 

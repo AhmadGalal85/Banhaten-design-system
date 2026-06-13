@@ -1,4 +1,9 @@
-import type { SliderSize, SliderTone, SliderVariant } from "@/components/ui/slider"
+import type {
+  SliderIndicator,
+  SliderSize,
+  SliderTone,
+  SliderVariant,
+} from "@/components/ui/slider"
 
 export type SliderValueMode = "single" | "range" | "multi"
 export type SliderState = "default" | "focused" | "disabled"
@@ -30,6 +35,18 @@ export const sliderVariants: { id: SliderVariant; label: string }[] = [
   { id: "pill", label: "Pill" },
 ]
 
+export const sliderIndicators: {
+  id: SliderIndicator
+  figmaName: string
+  label: string
+}[] = [
+  { id: "none", figmaName: "Only line", label: "Only Line" },
+  { id: "lower-text", figmaName: "Lower Text", label: "Lower Text" },
+  { id: "upper-text", figmaName: "Upper Text", label: "Upper Text" },
+  { id: "lower-tooltip", figmaName: "Lower Tooltip", label: "Lower Tooltip" },
+  { id: "upper-tooltip", figmaName: "Upper Tooltip", label: "Upper Tooltip" },
+]
+
 export const sliderTones: { id: SliderTone; label: string }[] = [
   { id: "brand", label: "Brand" },
   { id: "neutral", label: "Neutral" },
@@ -48,15 +65,20 @@ export const sliderTokenNames = [
   "--bh-slider-thumb-size-sm",
   "--bh-slider-thumb-size-md",
   "--bh-slider-thumb-size-lg",
+  "--bh-slider-thumb-ring-width-sm",
+  "--bh-slider-thumb-ring-width-md",
+  "--bh-slider-thumb-ring-width-lg",
   "--bh-slider-thumb-radius",
+  "--bh-slider-indicator-gap",
   "--bh-slider-pill-height",
   "--bh-slider-pill-thumb-width",
   "--bh-slider-pill-radius",
   "--bh-slider-tick-size",
   "--bh-slider-tick-gap",
-  "--bh-interactive-brand-default",
-  "--bh-border-brand-subtle",
-  "--bh-bg-neutral-subtle",
+  "--bh-interactive-indicator-default",
+  "--bh-bg-always-white",
+  "--bh-bg-neutral-soft",
   "--shadow-slider-thumb",
   "--shadow-slider-thumb-focus",
+  "--shadow-slider-tooltip",
 ]
