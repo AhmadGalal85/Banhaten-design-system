@@ -299,4 +299,4 @@ export type MissingPreviewCrop = {
   y: number
 }
 
-const missingInventoryReviewDate = "June 12, 2026"
+const missingInventoryReviewDate = "June 13, 2026"

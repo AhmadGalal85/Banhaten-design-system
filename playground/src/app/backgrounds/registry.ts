@@ -9,39 +9,49 @@ import {
   BenefitsEnrollmentBackground,
   BenefitsEnrollmentRtlBackground,
 } from "./benefits-enrollment"
-import {
-  BillingPreferencesBackground,
-  BillingPreferencesRtlBackground,
-} from "./billing-preferences"
 import { ComposeEmailBackground } from "./email-compose"
 import { CrmIntelligenceBackground } from "./crm-intelligence"
-import { DashboardFilterBackground } from "./dashboard-filter"
 import { DataSourceBrowserBackground } from "./data-source-browser"
 import {
   DebtPayoffBackground,
   DebtPayoffRtlBackground,
 } from "./debt-payoff"
+import {
+  DeliveryTrackingBackground,
+  DeliveryTrackingRtlBackground,
+} from "./delivery-tracking"
 import { InvestorProfileBackground } from "./investor-profile"
 import {
   InferenceProvidersBackground,
   InferenceProvidersRtlBackground,
 } from "./inference-providers"
 import { InvestmentSavingsBackground } from "./investment-savings"
-import { McpSettingsBackground } from "./mcp-settings"
 import {
-  MembershipGoalsBackground,
-  MembershipGoalsRtlBackground,
-} from "./membership-goals"
+  MarcoHrPeopleBackground,
+  MarcoHrPeopleRtlBackground,
+} from "./marcohr-people"
+import { McpSettingsBackground } from "./mcp-settings"
 import { ModelOverviewBackground } from "./model-overview"
-import { NutritionSchedulingBackground } from "./nutrition-scheduling"
 import { OrderShipmentTimelineBackgroundDetailed } from "./order-shipment-timeline"
 import {
-  PlanReviewCostBackground,
-  PlanReviewCostBackgroundRtl,
-} from "./plan-review-cost"
+  PeopleAddMemberBackground,
+  PeopleAddMemberRtlBackground,
+} from "./people-add-member"
 import { ProfileMenuBackground } from "./profile-menu"
+import {
+  RecentOrdersBackground,
+  RecentOrdersRtlBackground,
+} from "./recent-orders"
 import { RefundSimulationBackground } from "./refund-simulation"
 import { SchoolAssignmentsBackground } from "./school-assignments"
+import {
+  ShipmentListBackground,
+  ShipmentListRtlBackground,
+} from "./shipment-list"
+import {
+  StripeDemoAccountBackground,
+  StripeDemoAccountRtlBackground,
+} from "./stripe-demo-account"
 import { TransactionDetailsBackground } from "./transaction-details"
 
 export const backgroundTests = [
@@ -94,59 +104,6 @@ export const backgroundTests = [
         label: "inferred cropped continuation",
         detail:
           "The reference cuts off after the address field. The lower country, timezone, chart-template, accounting-method, and action rows are inferred continuation built only with Banhaten Select, RadioCard, and Button primitives.",
-      },
-    ],
-  },
-  {
-    id: "plan-review-cost",
-    href: "#background-plan-review-cost",
-    title: "Plan Review Cost Background",
-    aliases: ["included-plan-review", "review-cost-background"],
-    description:
-      "Centered no-charge plan review cost card based on the supplied reference image.",
-    frame: {
-      width: 1180,
-      height: 1180,
-      source: { width: 2528, height: 2528 },
-      compactScale: 0.48,
-    },
-    gapPanelTitle: "What The Marks Mean",
-    referenceImage: "/references/plan-review-cost-background.jpg",
-    Implementation: PlanReviewCostBackground,
-    RtlImplementation: PlanReviewCostBackgroundRtl,
-    reviewModes: ["implementation", "rtl", "reference", "inspection", "split"],
-    gaps: [
-      {
-        id: "assistant-plan-notice",
-        kind: "layout/composition pattern",
-        severity: "approximation",
-        label: "assistant plan notice",
-        detail:
-          "The avatar, chat bubble, bubble tail, and inline emoji are composed locally from Avatar, typography, and tokenized shape/color primitives. This is close enough for the test and is marked purple rather than red.",
-      },
-      {
-        id: "plan-analysis-summary-card",
-        kind: "component",
-        severity: "approximation",
-        label: "plan analysis summary card",
-        detail:
-          "The analysis rows, icon slots, dotted divider, muted values, info badge, and cost row are assembled from Banhaten typography, spacing, border, radius, and icon primitives instead of requiring a new reusable component.",
-      },
-      {
-        id: "plan-review-primary-action",
-        kind: "component",
-        severity: "approximation",
-        label: "plan review primary action",
-        detail:
-          "The Start Review call to action uses the Banhaten Button primitive with local sizing and radius to match the oversized reference button.",
-      },
-      {
-        id: "plan-review-footer-link",
-        kind: "component",
-        severity: "approximation",
-        label: "included plan footer link",
-        detail:
-          "The subdued footer text and underlined upgrade link use existing text/link colors and local layout. It does not require a new production component for this background test.",
       },
     ],
   },
@@ -207,89 +164,6 @@ export const backgroundTests = [
         label: "finance brand and navigation glyphs",
         detail:
           "The Logoipsum mark and finance/navigation symbols use CSS and Lucide stand-ins. Exact product icon assets are intentionally treated as purple approximations rather than true component gaps.",
-      },
-    ],
-  },
-  {
-    id: "billing-preferences",
-    href: "#background-billing-preferences",
-    title: "Billing Preferences Background",
-    aliases: ["dovetail-billing-preferences", "preferences-billing-background"],
-    description:
-      "Desktop Dovetail billing preferences workspace based on the uploaded reference image.",
-    frame: {
-      width: 1180,
-      height: 1333,
-      artboard: { width: 1800, height: 2034 },
-      source: { width: 1800, height: 2034 },
-      compactScale: 0.39,
-    },
-    gapPanelTitle: "What The Marks Mean",
-    referenceImage: "/references/billing-preferences-background.jpg",
-    Implementation: BillingPreferencesBackground,
-    RtlImplementation: BillingPreferencesRtlBackground,
-    reviewModes: ["implementation", "rtl", "reference", "inspection", "split"],
-    gaps: [
-      {
-        id: "desktop-preferences-window-shell",
-        kind: "layout/composition pattern",
-        label: "desktop preferences window shell",
-        detail:
-          "The cropped macOS-style browser frame, oversized rounded shell, toolbar, sidebar split, and off-canvas main content are a local background composition rather than a reusable app-shell pattern.",
-      },
-      {
-        id: "workspace-sidebar-navigation",
-        kind: "component",
-        label: "workspace sidebar navigation",
-        detail:
-          "The workspace switcher, command search, grouped navigation, count badges, add buttons, and selected settings row are assembled locally from Banhaten primitives. A reusable desktop app-sidebar component is still missing.",
-      },
-      {
-        id: "browser-chrome-density-and-elevation",
-        kind: "token",
-        label: "browser chrome density and elevation",
-        detail:
-          "Existing border, radius, background, and shadow tokens are used, but the reference depends on a very soft desktop-chrome elevation and oversized rounded window treatment that is not available as a named token set.",
-      },
-      {
-        id: "settings-tabs-composition",
-        kind: "component",
-        severity: "approximation",
-        label: "settings tabs composition",
-        detail:
-          "The preference tabs are composed from typography, spacing, divider, and brand-color tokens. They are close enough for the background test and marked purple rather than red.",
-      },
-      {
-        id: "billing-plan-and-usage-cards",
-        kind: "component",
-        severity: "approximation",
-        label: "billing plan card",
-        detail:
-          "The plan card uses Banhaten surface, border, radius, typography, and spacing tokens as a local card composition without requiring a new production component.",
-      },
-      {
-        id: "usage-meter-composition",
-        kind: "component",
-        severity: "approximation",
-        label: "usage meter composition",
-        detail:
-          "The usage copy, progress bar, and processed-count row are recreated with existing tokens and layout primitives. This is a purple composed approximation, not a true reusable-component gap.",
-      },
-      {
-        id: "invoice-history-table",
-        kind: "component",
-        severity: "approximation",
-        label: "invoice history table",
-        detail:
-          "The invoice header and rows are local table-like markup using Banhaten typography, borders, and spacing. It is close enough for this crop and can later map to the existing table component family.",
-      },
-      {
-        id: "dovetail-and-integration-glyphs",
-        kind: "icon asset",
-        severity: "approximation",
-        label: "Dovetail and integration glyphs",
-        detail:
-          "The Dovetail, Shopify, WooCommerce, Hubspot, and Jubelio marks use Lucide or CSS placeholders. Icon accuracy is marked purple because missing brand assets should not block this design-system test.",
       },
     ],
   },
@@ -402,135 +276,6 @@ export const backgroundTests = [
         label: "definition-list review rows",
         detail:
           "The read-only label/value rows can now be composed with the Banhaten Attribute primitive inside the local review card surface.",
-      },
-    ],
-  },
-  {
-    id: "membership-goals",
-    href: "#background-membership-goals",
-    title: "Membership Goals Background",
-    aliases: ["member-goals-background", "goals-membership-background"],
-    description:
-      "Membership profile and user-goals setup screen based on the supplied reference image.",
-    frame: {
-      width: 1440,
-      height: 1080,
-      artboard: { width: 1920, height: 1440 },
-      source: { width: 1920, height: 1440 },
-      compactScale: 0.48,
-    },
-    gapPanelTitle: "What The Red And Purple Mean",
-    referenceImage: "/references/membership-goals-background.svg",
-    Implementation: MembershipGoalsBackground,
-    RtlImplementation: MembershipGoalsRtlBackground,
-    reviewModes: ["implementation", "rtl", "reference", "inspection", "split"],
-    gaps: [
-      {
-        id: "profile-membership-side-rail",
-        kind: "layout/composition pattern",
-        severity: "approximation",
-        label: "profile membership side rail",
-        detail:
-          "The loose profile summary, membership tags, active-plan strip, quick-action grid, and details list are composed locally from Avatar, Badge, Button, typography, spacing, border, and surface tokens. Purple means this is close enough with existing Banhaten primitives.",
-      },
-      {
-        id: "quick-action-grid",
-        kind: "component",
-        severity: "approximation",
-        label: "quick action grid",
-        detail:
-          "The repeated action buttons use Banhaten Button primitives inside a local grid. This does not need red missing-component treatment for the test.",
-      },
-      {
-        id: "segmented-section-tabs",
-        kind: "component",
-        severity: "approximation",
-        label: "segmented section tabs",
-        detail:
-          "The top Dashboard / Events / Goals / Notes / Settings control is a local segmented navigation composition using Banhaten surfaces, radius, typography, and selected-state shadow.",
-      },
-      {
-        id: "metric-token-multiselect",
-        kind: "component",
-        severity: "approximation",
-        label: "metric token multiselect",
-        detail:
-          "The selected metric chips, bordered field shell, and trailing info icon are assembled from tokenized chips and field styles. Existing primitives get this close enough, so it is marked purple.",
-      },
-      {
-        id: "metric-target-card",
-        kind: "component",
-        severity: "approximation",
-        label: "metric target card",
-        detail:
-          "The target card shell, metric chip, icon buttons, target metadata, and input pair are local test-only composition around existing Banhaten Button, typography, radius, and surface tokens.",
-      },
-      {
-        id: "dual-handle-target-range",
-        kind: "component",
-        severity: "approximation",
-        label: "dual-handle target range",
-        detail:
-          "The two-thumb target control now uses the reusable Banhaten Slider range mode with tokenized neutral track, range, thumb, focus, and RTL behavior.",
-      },
-    ],
-  },
-  {
-    id: "nutrition-scheduling",
-    href: "#background-nutrition-scheduling",
-    title: "Nutrition Scheduling Background",
-    aliases: ["nutritionist-booking-background", "appointment-scheduling-background"],
-    description:
-      "Nutritionist appointment scheduling, selected-time hold, and payment confirmation background based on the uploaded reference image.",
-    frame: {
-      width: 1440,
-      height: 1080,
-      artboard: { width: 2048, height: 1536 },
-      source: { width: 4096, height: 3072 },
-      compactScale: 0.48,
-    },
-    gapPanelTitle: "What The Red And Purple Mean",
-    referenceImage: "/references/nutrition-scheduling-background.jpg",
-    Implementation: NutritionSchedulingBackground,
-    reviewModes: ["implementation", "rtl", "reference", "inspection", "split"],
-    gaps: [
-      {
-        id: "appointment-booking-flow",
-        kind: "layout/composition pattern",
-        label: "appointment booking flow",
-        detail:
-          "The reference combines calendar selection, practitioner matching, selected-time hold, appointment summary, and payment into one staged booking flow. This test recreates the flow locally, but Banhaten does not expose a reusable booking-flow pattern.",
-      },
-      {
-        id: "date-picker-calendar",
-        kind: "component",
-        severity: "approximation",
-        label: "date-picker calendar",
-        detail:
-          "The reusable Banhaten Date Picker now covers the calendar, month controls, selected date state, and RTL structure. The booking flow still adds local surrounding copy and time-zone context.",
-      },
-      {
-        id: "secure-payment-field",
-        kind: "component",
-        label: "secure payment field",
-        detail:
-          "The Stripe-style card number, expiry, CVC field, secure-provider label, and card-brand strip are composed locally. A reusable secure payment input component is missing.",
-      },
-      {
-        id: "nutritionist-profile-and-slots",
-        kind: "component",
-        severity: "approximation",
-        label: "nutritionist profile and slot picker",
-        detail:
-          "The profile row, specialty chips, match badge, filter button, and appointment slot buttons are close local compositions using Avatar, Badge, Button, icons, typography, and spacing tokens.",
-      },
-      {
-        id: "appointment-hold-and-summary-cards",
-        kind: "layout/composition pattern",
-        severity: "approximation",
-        label: "appointment hold and summary cards",
-        detail:
-          "The selected-time hold banner, add-calendar action, risk-free badge, and compact appointment summary card are assembled locally from current Banhaten primitives and are marked purple as acceptable approximations.",
       },
     ],
   },
@@ -1113,62 +858,245 @@ export const backgroundTests = [
     ],
   },
   {
-    id: "dashboard-filter",
-    href: "#background-dashboard-filter",
-    title: "Dashboard Filter Background",
-    aliases: ["filter-dashboard-background"],
+    id: "stripe-demo-account",
+    href: "#background-stripe-demo-account",
+    title: "Stripe Demo Account Background",
+    aliases: ["stripe-dashboard-background", "payments-dashboard-background"],
     description:
-      "Dashboard sidebar, data table, and open filter menu based on the supplied desktop-app reference image.",
+      "Stripe-style demo account dashboard with summary metrics, metric cards, sidebar navigation, and sales table based on the uploaded reference image.",
     frame: {
-      width: 1180,
-      height: 1333,
-      source: { width: 1800, height: 2034 },
-      compactScale: 0.39,
+      width: 1440,
+      height: 996,
+      source: { width: 1544, height: 1068 },
+      compactScale: 0.52,
     },
-    referenceImage: "/references/dashboard-filter-background.jpg",
-    Implementation: DashboardFilterBackground,
+    gapPanelTitle: "What The Red And Purple Mean",
+    referenceImage: "/references/stripe-demo-account-background.png",
+    Implementation: StripeDemoAccountBackground,
+    RtlImplementation: StripeDemoAccountRtlBackground,
+    reviewModes: ["implementation", "rtl", "reference", "inspection", "split"],
     gaps: [
       {
-        id: "desktop-window-shell",
+        id: "payments-dashboard-shell",
         kind: "layout/composition pattern",
-        label: "desktop window shell",
+        label: "payments dashboard shell",
         detail:
-          "The browser-style window, toolbar, two app bars, sidebar, and dashboard table are assembled locally. The design system does not yet define this full background-shell composition.",
+          "The rounded account workspace, fixed sidebar, content canvas, metric area, and lower transaction region are assembled as a local background composition. Banhaten does not yet expose a reusable payments dashboard shell.",
       },
       {
-        id: "macos-chrome-treatment",
-        kind: "token",
-        label: "macOS chrome treatment",
+        id: "payments-sidebar-navigation",
+        kind: "component",
+        label: "payments sidebar navigation",
         detail:
-          "Traffic-light colors, oversized window radius, address-field tint, and faint chrome dividers are approximated with existing semantic tokens. Exact desktop-chrome tokens are missing.",
+          "The account switcher, command search, selected navigation row, icon list, and footer utilities use existing Input, Button, icon, spacing, and typography primitives, but the app-sidebar navigation pattern is still local to this test.",
       },
       {
-        id: "workspace-logo-and-user-photo",
+        id: "summary-kpi-cards",
+        kind: "component",
+        severity: "approximation",
+        label: "summary KPI cards",
+        detail:
+          "The four summary cards are tokenized Card-like surfaces using Banhaten border, radius, background, typography, and spacing. This is close enough for the test and stays purple.",
+      },
+      {
+        id: "metric-table-cards",
+        kind: "component",
+        severity: "approximation",
+        label: "metric table cards",
+        detail:
+          "The metric cards, avatar initials, action menus, and compact embedded tables are local compositions made from Banhaten surfaces, Button, typography, and table-like spacing.",
+      },
+      {
+        id: "sales-tabs-and-table",
+        kind: "component",
+        severity: "approximation",
+        label: "sales tabs and table",
+        detail:
+          "The Sales/Payouts tabs and transaction table are composed with Banhaten typography, borders, and spacing until this dashboard-specific tabular region becomes reusable.",
+      },
+      {
+        id: "stripe-brand-and-avatar-assets",
         kind: "image asset",
-        label: "workspace logo and user photo",
+        severity: "approximation",
+        label: "Stripe mark and account avatar",
         detail:
-          "The radial brand mark and small grayscale avatar in the reference are represented by red-marked CSS and avatar fallbacks because final image assets are not in the system.",
+          "The Stripe account mark and dark user portrait are represented with CSS and tokenized placeholders. Missing brand/photo assets are treated as purple approximations rather than true component gaps.",
+      },
+    ],
+  },
+  {
+    id: "recent-orders",
+    href: "#background-recent-orders",
+    title: "Recent Orders Background",
+    aliases: ["orders-dashboard-background", "recent-orders-dashboard"],
+    description:
+      "Operational orders dashboard with top navigation, order stats, recent-orders table, and detail panel based on the uploaded reference image.",
+    frame: {
+      width: 1440,
+      height: 1034,
+      source: { width: 1604, height: 1152 },
+      compactScale: 0.5,
+    },
+    gapPanelTitle: "What The Red And Purple Mean",
+    referenceImage: "/references/recent-orders-background.png",
+    Implementation: RecentOrdersBackground,
+    RtlImplementation: RecentOrdersRtlBackground,
+    reviewModes: ["implementation", "rtl", "reference", "inspection", "split"],
+    gaps: [
+      {
+        id: "recent-orders-workspace-shell",
+        kind: "layout/composition pattern",
+        label: "orders dashboard workspace shell",
+        detail:
+          "The large rounded desktop frame, top navigation, search/avatar area, two-column dashboard canvas, and content spacing are assembled as a local background composition. Banhaten does not yet expose this full operational workspace shell.",
       },
       {
-        id: "sidebar-and-filter-glyphs",
+        id: "orders-dashboard-stat-cards",
+        kind: "component",
+        severity: "approximation",
+        label: "orders intro and stat cards",
+        detail:
+          "The intro card, weekly KPI cards, and progress bars are tokenized Card-like surfaces using existing Banhaten Button, spacing, typography, border, radius, and brand tokens.",
+      },
+      {
+        id: "orders-table-region",
+        kind: "component",
+        severity: "approximation",
+        label: "orders table controls and rows",
+        detail:
+          "The Week/Month/Year segmented control, filter/export actions, recent-orders table, customer subtext, and status pills are composed from ButtonGroup, Button, Badge, typography, dividers, and table-like spacing.",
+      },
+      {
+        id: "order-detail-panel",
+        kind: "component",
+        label: "order detail panel",
+        detail:
+          "The right-side order detail sheet, total rows, shipping/billing split, customer definition rows, payment row, and header actions are a local order-summary composition that should become reusable before this mark is removed.",
+      },
+      {
+        id: "recent-orders-brand-avatar-assets",
+        kind: "image asset",
+        severity: "approximation",
+        label: "brand mark and customer avatar",
+        detail:
+          "The small app mark and customer profile photo are represented with Lucide/CSS and Avatar fallback treatments. Exact raster or brand assets are treated as purple approximations, not true missing components.",
+      },
+    ],
+  },
+  {
+    id: "shipment-list",
+    href: "#background-shipment-list",
+    title: "Shipment List Background",
+    aliases: ["shipment-management-background", "shipment-table-background"],
+    description:
+      "Banhaten shipment-management list workspace with filters, shipment event progress, status badges, carrier chips, and pagination based on the uploaded reference image.",
+    frame: {
+      width: 1440,
+      height: 932,
+      source: { width: 1735, height: 1123 },
+      compactScale: 0.52,
+    },
+    gapPanelTitle: "What The Red And Purple Mean",
+    referenceImage: "/references/shipment-list-background.png",
+    Implementation: ShipmentListBackground,
+    RtlImplementation: ShipmentListRtlBackground,
+    reviewModes: ["implementation", "rtl", "reference", "inspection", "split"],
+    gaps: [
+      {
+        id: "shipment-list-workspace-shell",
+        kind: "layout/composition pattern",
+        label: "shipment management workspace shell",
+        detail:
+          "The oversized rounded app frame, fixed navigation sidebar, content canvas, header action area, and shipment-list page structure are assembled as a local background composition. Banhaten does not yet expose this full operational workspace shell.",
+      },
+      {
+        id: "shipment-sidebar-navigation",
+        kind: "component",
+        label: "shipment sidebar navigation",
+        detail:
+          "The logo row, grouped navigation labels, selected shipment row, count pill, and settings links are composed locally from typography, badge-like styling, spacing, borders, and icon primitives until an app-sidebar component exists.",
+      },
+      {
+        id: "shipment-carrier-brand-mark",
         kind: "icon asset",
-        label: "sidebar and filter glyphs",
+        severity: "approximation",
+        label: "carrier brand mark",
         detail:
-          "Lucide icons are used where the design system has no exact filled icon assets for the reference sidebar, browser chrome, and filter menu glyphs.",
+          "The small carrier/brand flower mark is approximated with token-colored CSS dots inside a badge-like chip. Exact brand icon assets are intentionally treated as purple approximations rather than true missing components.",
+      },
+    ],
+  },
+  {
+    id: "delivery-tracking",
+    href: "#background-delivery-tracking",
+    title: "Delivery Tracking Background",
+    aliases: ["delivery-status-background", "consumer-delivery-tracking"],
+    description:
+      "Consumer delivery tracking detail page with map, shipment items, notification preferences, and fulfillment timeline based on the uploaded reference image.",
+    frame: {
+      width: 1440,
+      height: 1080,
+      source: { width: 3200, height: 2400 },
+      compactScale: 0.5,
+    },
+    gapPanelTitle: "What The Red And Purple Mean",
+    referenceImage: "/references/delivery-tracking-background.png",
+    Implementation: DeliveryTrackingBackground,
+    RtlImplementation: DeliveryTrackingRtlBackground,
+    reviewModes: ["implementation", "rtl", "reference", "inspection", "split"],
+    gaps: [
+      {
+        id: "delivery-tracking-dashboard-shell",
+        kind: "layout/composition pattern",
+        label: "delivery tracking dashboard shell",
+        detail:
+          "The three-column delivery detail page, stacked rounded card rhythm, map/status areas, and right-side tracking rail are assembled as a local background composition. Banhaten does not yet expose this full consumer delivery-tracking shell.",
       },
       {
-        id: "app-sidebar-navigation",
-        kind: "component",
-        label: "app sidebar navigation",
+        id: "delivery-map-and-route-visual",
+        kind: "image asset",
+        severity: "approximation",
+        label: "map tile and delivery pin visual",
         detail:
-          "The search, section header, nested Spaces group, count badges, and selected Dashboard row are a local composition built from Banhaten primitives. A reusable app-sidebar component is missing.",
+          "The street-map image, park/water details, route feel, and delivery pin are approximated with tokenized CSS layers and a Lucide map pin. Missing map imagery is treated as a purple visual approximation rather than a true reusable component gap.",
       },
       {
-        id: "anchored-filter-popover",
+        id: "shipment-detail-card-stack",
         kind: "component",
-        label: "anchored filter popover",
+        severity: "approximation",
+        label: "shipment detail card stack",
         detail:
-          "The popover uses Banhaten Menu, Button, and Badge primitives, but the anchored filter dialog with footer actions and nested status submenu is not a production component yet.",
+          "The item list, totals card, address rows, carbon-neutral notice, and help panel are composed from Banhaten typography, surfaces, borders, radius, Button, Badge, and icon primitives inside local card layouts.",
+      },
+      {
+        id: "notification-toggle-stack",
+        kind: "component",
+        severity: "approximation",
+        label: "notification toggle stack",
+        detail:
+          "The notification preference rows and switches are locally sized around the reference, using Banhaten color, radius, and spacing tokens. This is close enough for the test while a fuller preferences-list pattern remains outside the component set.",
+      },
+      {
+        id: "consumer-delivery-timeline",
+        kind: "component",
+        label: "consumer delivery timeline",
+        detail:
+          "The oversized vertical delivery rail, completed green milestones, active red halo, future delivered state, and inline status badge are a delivery-specific timeline variant that is not yet reusable in the design system.",
+      },
+      {
+        id: "delivery-rating-control",
+        kind: "component",
+        label: "delivery rating control",
+        detail:
+          "The five-star delivery feedback control is recreated locally with Lucide stars and Banhaten color tokens. A reusable rating input/display component is not currently available.",
+      },
+      {
+        id: "delivery-courier-avatar-asset",
+        kind: "image asset",
+        severity: "approximation",
+        label: "courier avatar asset",
+        detail:
+          "The courier portrait is represented with an Avatar fallback treatment. Exact profile imagery is intentionally recorded as a purple approximation.",
       },
     ],
   },
@@ -1442,6 +1370,127 @@ export const backgroundTests = [
       },
     ],
   },
+  {
+    id: "marcohr-people",
+    href: "#background-marcohr-people",
+    title: "MarcoHR People Background",
+    aliases: [
+      "hr-people-policy-background",
+      "sick-leave-policy-background",
+    ],
+    description:
+      "MarcoHR people and sick-leave policy workspace based on the uploaded reference image.",
+    frame: {
+      width: 1440,
+      height: 900,
+      source: { width: 3201, height: 2001 },
+      compactScale: 0.5,
+    },
+    gapPanelTitle: "What The Red And Purple Mean",
+    referenceImage: "/references/marcohr-people-background.png",
+    Implementation: MarcoHrPeopleBackground,
+    RtlImplementation: MarcoHrPeopleRtlBackground,
+    reviewModes: ["implementation", "rtl", "reference", "inspection", "split"],
+    gaps: [
+      {
+        id: "marcohr-workspace-shell",
+        kind: "layout/composition pattern",
+        label: "HR workspace shell",
+        detail:
+          "The centered gray stage, rounded product frame, fixed sidebar, content canvas, and policy-table page structure are assembled as a local background composition. Banhaten does not yet expose this complete operational workspace shell.",
+      },
+      {
+        id: "marcohr-sidebar-navigation",
+        kind: "component",
+        label: "HR sidebar navigation",
+        detail:
+          "The logo row, selected people row, grouped navigation links, support/settings links, and account switcher are composed locally. A reusable app-sidebar navigation pattern is still missing.",
+      },
+      {
+        id: "marcohr-people-tabs-toolbar",
+        kind: "component",
+        severity: "approximation",
+        label: "people status tabs and controls",
+        detail:
+          "The Active/Onboarding/Offboarding/Dismissed tabs, search field, filter action, and sort action are composed from Banhaten ButtonGroup, Input, Button, spacing, border, and icon primitives. This is close enough for the test and marked purple.",
+      },
+      {
+        id: "marcohr-employee-table",
+        kind: "component",
+        severity: "approximation",
+        label: "employee policy table",
+        detail:
+          "The employee table uses Banhaten Checkbox, Avatar fallback, typography, row dividers, icon buttons, and surface tokens inside a local table layout. It is a practical approximation while a richer people-table component remains outside the component set.",
+      },
+      {
+        id: "marcohr-logo-mark",
+        kind: "image asset",
+        severity: "approximation",
+        label: "MarcoHR logo mark",
+        detail:
+          "The employee portraits now use the playground's local AvatarImage assets. Only the MarcoHR brand mark remains a tokenized CSS approximation because the exact product logo asset is not in the current asset set.",
+      },
+    ],
+  },
+  {
+    id: "people-add-member",
+    href: "#background-people-add-member",
+    title: "People Add Member Background",
+    aliases: ["marcohr-add-member-background", "hr-add-member-background"],
+    description:
+      "MarcoHR people-management workspace with a dimmed table and add-member side panel based on the uploaded reference image.",
+    frame: {
+      width: 1440,
+      height: 900,
+      source: { width: 3201, height: 2001 },
+      compactScale: 0.52,
+    },
+    gapPanelTitle: "What The Red And Purple Mean",
+    referenceImage: "/references/people-add-member-background.png",
+    Implementation: PeopleAddMemberBackground,
+    RtlImplementation: PeopleAddMemberRtlBackground,
+    reviewModes: ["implementation", "rtl", "reference", "inspection", "split"],
+    gaps: [
+      {
+        id: "people-hr-workspace-shell",
+        kind: "layout/composition pattern",
+        label: "HR workspace shell",
+        detail:
+          "The centered product frame, dimmed workspace backdrop, people page layout, and side-panel staging are assembled as a local background composition. Banhaten does not yet expose this full HR admin workspace shell.",
+      },
+      {
+        id: "people-sidebar-navigation",
+        kind: "component",
+        label: "HR sidebar navigation",
+        detail:
+          "The branded sidebar, selected people row, utility links, and account switcher use Banhaten tokens and Lucide icons, but the grouped app-sidebar navigation pattern is not a reusable component yet.",
+      },
+      {
+        id: "people-table-and-status-rows",
+        kind: "component",
+        severity: "approximation",
+        label: "people table with status rows",
+        detail:
+          "The onboarding table, avatar/name cells, checkboxes, date columns, sort indicators, and status badges are composed from existing Banhaten primitives and table-like spacing.",
+      },
+      {
+        id: "add-member-side-panel",
+        kind: "component",
+        severity: "approximation",
+        label: "add-member side panel",
+        detail:
+          "The right-side step panel is a local composition. Its form controls and actions use Banhaten Input, Select, RadioGroup, and Button primitives with tokenized color, typography, radius, border, and shadow styling, but the full side-panel pattern is not a reusable production component yet.",
+      },
+      {
+        id: "worker-type-radio-stack",
+        kind: "component",
+        severity: "approximation",
+        label: "worker-type radio stack",
+        detail:
+          "The worker-type selection group uses the Banhaten RadioGroup primitive with compact token-based local sizing and copy hierarchy to match the reference closely.",
+      },
+    ],
+  },
 ] satisfies BackgroundTest[]
 
 export type BackgroundTestId = (typeof backgroundTests)[number]["id"]
@@ -1465,9 +1514,13 @@ export function getBackgroundPageId<T extends BackgroundTestId>(
   return `background-${backgroundId}`
 }
 
-export const backgroundPageItems = backgroundTests.map((test) => ({
+function getNumberedBackgroundLabel(test: (typeof backgroundTests)[number], index: number) {
+  return `${index + 1}. ${test.title}`
+}
+
+export const backgroundPageItems = backgroundTests.map((test, index) => ({
   id: getBackgroundPageId(test.id),
-  label: test.title,
+  label: getNumberedBackgroundLabel(test, index),
   href: test.href,
   backgroundId: test.id,
 })) satisfies BackgroundPageNavItem[]

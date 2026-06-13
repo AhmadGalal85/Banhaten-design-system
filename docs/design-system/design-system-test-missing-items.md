@@ -1,15 +1,15 @@
 # Design System Test Missing Items
 
-Last updated: 2026-06-12
+Last updated: 2026-06-13
 
 This inventory is generated from the current background design-system tests. It mirrors the playground Missing mode and includes both red true-missing marks and purple approximation marks.
 
 Item source: `playground/src/app/backgrounds/registry.ts` (`backgroundTests[].gaps`).
 
-Total background tests: 23
-Total marked items: 130
-True missing items: 58
-Approximation marks: 72
+Total background tests: 22
+Total marked items: 122
+True missing items: 60
+Approximation marks: 62
 
 ## How To Read This
 
@@ -32,19 +32,6 @@ Date logged: 2026-06-07
 | 2026-06-07 | Purple | layout/composition pattern | setup form step card | Closest look: actual Banhaten Input, Select, Textarea, RadioCard, and Button primitives inside a local raised form layout. |
 | 2026-06-07 | Purple | layout/composition pattern | inferred cropped continuation | Closest look: infer the cropped lower setup fields with Banhaten Select, RadioCard, and Button primitives. |
 
-## Plan Review Cost Background
-
-Reference source: `playground/public/references/plan-review-cost-background.jpg`
-Item source: `playground/src/app/backgrounds/registry.ts` (`backgroundTests[plan-review-cost].gaps`)
-Date logged: 2026-06-07
-
-| Date logged | Mark | Type | Item | Alternative / closest look |
-| --- | --- | --- | --- | --- |
-| 2026-06-07 | Purple | layout/composition pattern | assistant plan notice | Closest look: Avatar fallback, local bubble shape, and Banhaten spacing/color tokens. |
-| 2026-06-07 | Purple | component | plan analysis summary card | Closest look: raised surface, icon slots, typography, divider, and tokenized pricing row composed locally. |
-| 2026-06-07 | Purple | component | plan review primary action | Closest look: Button primitive with local sizing to match the oversized reference CTA. |
-| 2026-06-07 | Purple | component | included plan footer link | Closest look: text and link typography using Banhaten content/link colors and underline treatment. |
-
 ## Debt Payoff Background
 
 Reference source: `playground/public/references/debt-payoff-background.svg`
@@ -58,23 +45,6 @@ Date logged: 2026-06-12
 | 2026-06-12 | Purple | component | debt table and pagination | Closest look: Banhaten Table, Input, Badge, typography, spacing, border, and compact Pagination-like controls composed locally. |
 | 2026-06-12 | Purple | component | strategy comparison controls | Closest look: RadioCard or ButtonGroup-style choice rows, Toggle, Button, Badge, and tokenized summary cards composed locally. |
 | 2026-06-12 | Purple | icon asset | finance brand and navigation glyphs | Closest look: Lucide or CSS placeholders inside tokenized icon wrappers until exact finance/product assets are supplied. |
-
-## Billing Preferences Background
-
-Reference source: `playground/public/references/billing-preferences-background.jpg`
-Item source: `playground/src/app/backgrounds/registry.ts` (`backgroundTests[billing-preferences].gaps`)
-Date logged: 2026-06-07
-
-| Date logged | Mark | Type | Item | Alternative / closest look |
-| --- | --- | --- | --- | --- |
-| 2026-06-07 | Red | layout/composition pattern | desktop preferences window shell | Closest look: local app-shell composition using Banhaten surfaces, border, radius, shadow, sidebar, toolbar, Input, Badge, and Button primitives. |
-| 2026-06-07 | Red | component | workspace sidebar navigation | Closest look: grouped Menu-style rows with Input search, Badge counts, icon slots, and Button actions until an app-sidebar component exists. |
-| 2026-06-07 | Purple | token | browser chrome density and elevation | Closest look: use border-subtle, raised/default backgrounds, largest radius tokens, and shadow-component-default with local chrome spacing. |
-| 2026-06-07 | Purple | component | settings tabs composition | Closest look: Tabs-like row composed from typography, divider, brand underline, and spacing tokens. |
-| 2026-06-07 | Purple | component | billing plan card | Closest look: raised card surface with heading/body typography, subtle border, radius, and spacing tokens. |
-| 2026-06-07 | Purple | component | usage meter composition | Closest look: local progress track/value using brand background, full radius, and existing typography tokens. |
-| 2026-06-07 | Purple | component | invoice history table | Closest look: Table/list markup with tokenized header, row dividers, sort glyph, and right-aligned amount cell. |
-| 2026-06-07 | Purple | icon asset | Dovetail and integration glyphs | Closest look: Lucide or CSS placeholders inside neutral tokenized icon tiles until final brand assets are supplied. |
 
 ## AI Growth Marketing Background
 
@@ -103,35 +73,6 @@ Date logged: 2026-06-07
 | 2026-06-07 | Red | component | enrollment progress header | Closest look: Steps-style composition with tokenized markers, connector lines, and label typography. |
 | 2026-06-07 | Red | component | personal details review card | Closest look: raised surface, header row, Button action, and nested definition-list panel composed with Banhaten tokens. |
 | 2026-06-12 | Purple | component | definition-list review rows | Closest look: Banhaten Attribute rows inside a tokenized review card surface. |
-
-## Membership Goals Background
-
-Reference source: `playground/public/references/membership-goals-background.svg`
-Item source: `playground/src/app/backgrounds/registry.ts` (`backgroundTests[membership-goals].gaps`)
-Date logged: 2026-06-07
-
-| Date logged | Mark | Type | Item | Alternative / closest look |
-| --- | --- | --- | --- | --- |
-| 2026-06-07 | Purple | layout/composition pattern | profile membership side rail | Closest look: Avatar, Badge, Button, definition-list rows, and tokenized layout surfaces composed into a side rail. |
-| 2026-06-07 | Purple | component | quick action grid | Closest look: Button primitives in a stable tokenized grid. |
-| 2026-06-07 | Purple | component | segmented section tabs | Closest look: Tabs or ButtonGroup-like segmented navigation using selected-state surface and shadow tokens. |
-| 2026-06-07 | Purple | component | metric token multiselect | Closest look: Tag/Badge-style chips inside a tokenized input shell with an icon accessory. |
-| 2026-06-07 | Purple | component | metric target card | Closest look: raised/subtle card surface with Button icon actions, metric chip, local range area, and paired Input-like fields. |
-| 2026-06-09 | Purple | component | dual-handle target range | Resolved with reusable Banhaten Slider range mode using tokenized neutral track, thumbs, and focus state. |
-
-## Nutrition Scheduling Background
-
-Reference source: `playground/public/references/nutrition-scheduling-background.jpg`
-Item source: `playground/src/app/backgrounds/registry.ts` (`backgroundTests[nutrition-scheduling].gaps`)
-Date logged: 2026-06-07
-
-| Date logged | Mark | Type | Item | Alternative / closest look |
-| --- | --- | --- | --- | --- |
-| 2026-06-07 | Red | layout/composition pattern | appointment booking flow | Closest look: staged app surface composed from Calendar-like buttons, Avatar, Badge, Button, and payment-field primitives. |
-| 2026-06-12 | Purple | component | date-picker calendar | Closest look: Banhaten Date Picker or Calendar with local booking-flow context. |
-| 2026-06-07 | Red | component | secure payment field | Closest look: Input-style grouped fields plus Badge/text brand placeholders until a secure payment input component exists. |
-| 2026-06-07 | Purple | component | nutritionist profile and slot picker | Closest look: Avatar, Badge, Button, icon chips, and slot buttons composed locally with Banhaten spacing and typography. |
-| 2026-06-07 | Purple | layout/composition pattern | appointment hold and summary cards | Closest look: raised/subtle surfaces with Badge, Button, Calendar/Clock icons, and compact metadata rows. |
 
 ## CRM Intelligence Background
 
@@ -277,20 +218,62 @@ Date logged: 2026-06-07
 | 2026-06-07 | Purple | icon asset | customer identity glyph | Closest look: Avatar fallback with User icon. |
 | 2026-06-07 | Purple | image asset | agent blue mosaic avatar | Closest look: Avatar fallback with tokenized CSS pattern. |
 
-## Dashboard Filter Background
+## Stripe Demo Account Background
 
-Reference source: `playground/public/references/dashboard-filter-background.jpg`
-Item source: `playground/src/app/backgrounds/registry.ts` (`backgroundTests[dashboard-filter].gaps`)
-Date logged: 2026-06-07
+Reference source: `playground/public/references/stripe-demo-account-background.png`
+Item source: `playground/src/app/backgrounds/registry.ts` (`backgroundTests[stripe-demo-account].gaps`)
+Date logged: 2026-06-13
 
 | Date logged | Mark | Type | Item | Alternative / closest look |
 | --- | --- | --- | --- | --- |
-| 2026-06-07 | Red | layout/composition pattern | desktop window shell | Closest look: tokenized app shell using sidebar, toolbar, table, Button, Input, and Menu. |
-| 2026-06-07 | Purple | token | macOS chrome treatment | Closest look: tokenized top bar with neutral badges/dots. |
-| 2026-06-07 | Purple | image asset | workspace logo and user photo | Closest look: Avatar and logo placeholders in icon wrappers. |
-| 2026-06-07 | Purple | icon asset | sidebar and filter glyphs | Closest look: Lucide icons in MenuItemIcon or Button slots. |
-| 2026-06-07 | Red | component | app sidebar navigation | Closest look: Menu, Input, and Badge composition; needs an app-sidebar primitive. |
-| 2026-06-07 | Red | component | anchored filter popover | Closest look: Menu or Slideout surface with Button and Badge footer actions. |
+| 2026-06-13 | Red | layout/composition pattern | payments dashboard shell | Closest look: local dashboard shell using Banhaten raised surfaces, border, radius, shadow, sidebar, Button, Input, and table-like spacing. |
+| 2026-06-13 | Red | component | payments sidebar navigation | Closest look: Menu-style rows with Input search, icon slots, selected state, and footer utility rows until an app-sidebar primitive exists. |
+| 2026-06-13 | Purple | component | summary KPI cards | Closest look: Card-like raised surfaces with Banhaten typography, border, radius, and compact spacing. |
+| 2026-06-13 | Purple | component | metric table cards | Closest look: local card composition with Button icon actions, avatar initials, and compact table rows using Banhaten tokens. |
+| 2026-06-13 | Purple | component | sales tabs and table | Closest look: Tabs-like underline navigation plus table/list rows with Banhaten spacing, dividers, and typography. |
+| 2026-06-13 | Purple | image asset | Stripe mark and account avatar | Closest look: CSS mark and Avatar-style placeholder using token colors until the exact Stripe and account image assets are supplied. |
+
+## Recent Orders Background
+
+Reference source: `playground/public/references/recent-orders-background.png`
+Item source: `playground/src/app/backgrounds/registry.ts` (`backgroundTests[recent-orders].gaps`)
+Date logged: 2026-06-13
+
+| Date logged | Mark | Type | Item | Alternative / closest look |
+| --- | --- | --- | --- | --- |
+| 2026-06-13 | Red | layout/composition pattern | orders dashboard workspace shell | Closest look: local orders workspace shell using Banhaten raised/subtle surfaces, border, radius, top navigation, search Input, Button, Badge, and layout spacing tokens. |
+| 2026-06-13 | Purple | component | orders intro and stat cards | Closest look: Card-like tokenized surfaces with Button, typography, progress-bar CSS, border, radius, and brand tokens. |
+| 2026-06-13 | Purple | component | orders table controls and rows | Closest look: ButtonGroup, Button, Badge, typography, dividers, and table-like grid rows composed locally until a richer orders table pattern exists. |
+| 2026-06-13 | Red | component | order detail panel | Closest look: raised detail surface with Button actions, definition rows, dividers, payment row, and local two-column address layout. |
+| 2026-06-13 | Purple | image asset | brand mark and customer avatar | Closest look: Lucide/CSS brand mark and Avatar fallback until exact product and customer image assets are supplied. |
+
+## Shipment List Background
+
+Reference source: `playground/public/references/shipment-list-background.png`
+Item source: `playground/src/app/backgrounds/registry.ts` (`backgroundTests[shipment-list].gaps`)
+Date logged: 2026-06-13
+
+| Date logged | Mark | Type | Item | Alternative / closest look |
+| --- | --- | --- | --- | --- |
+| 2026-06-13 | Red | layout/composition pattern | shipment management workspace shell | Closest look: local operational app shell using Banhaten raised surfaces, border, radius, shadow, sidebar, Button, and table-like spacing. |
+| 2026-06-13 | Red | component | shipment sidebar navigation | Closest look: Menu-style grouped rows, count Badge, typography, and icon slots until app-sidebar navigation becomes a reusable component. |
+| 2026-06-13 | Purple | icon asset | carrier brand mark | Closest look: token-colored CSS icon placeholder inside a Badge-like chip until the exact carrier mark is supplied. |
+
+## Delivery Tracking Background
+
+Reference source: `playground/public/references/delivery-tracking-background.png`
+Item source: `playground/src/app/backgrounds/registry.ts` (`backgroundTests[delivery-tracking].gaps`)
+Date logged: 2026-06-13
+
+| Date logged | Mark | Type | Item | Alternative / closest look |
+| --- | --- | --- | --- | --- |
+| 2026-06-13 | Red | layout/composition pattern | delivery tracking dashboard shell | Closest look: local consumer delivery page shell using Banhaten raised surfaces, borders, radius, spacing, shadow, Button, Badge, Avatar, and icon primitives. |
+| 2026-06-13 | Purple | image asset | map tile and delivery pin visual | Closest look: tokenized CSS map layers plus a Lucide MapPin inside a rounded image/card slot. |
+| 2026-06-13 | Purple | component | shipment detail card stack | Closest look: Card-like surfaces with Banhaten typography, Badge, Button, icon rows, dividers, and local item/totals/address compositions. |
+| 2026-06-13 | Purple | component | notification toggle stack | Closest look: Toggle-like switches and preference rows composed with Banhaten radius, accent colors, spacing, and typography tokens. |
+| 2026-06-13 | Red | component | consumer delivery timeline | Closest look: Timeline/Steps-style local composition with large icon nodes, status Badge, connector rail, and active-state halo. |
+| 2026-06-13 | Red | component | delivery rating control | Closest look: Lucide stars with Banhaten accent colors until a reusable rating input/display component is added. |
+| 2026-06-13 | Purple | image asset | courier avatar asset | Closest look: Avatar fallback treatment until a final courier portrait is available. |
 
 ## School Assignments Background
 

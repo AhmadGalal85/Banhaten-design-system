@@ -42,28 +42,6 @@ const gapAlternativesById: Record<string, string> = {
     "Closest look: raised surface, header row, Button action, and nested definition-list panel composed with Banhaten tokens.",
   "definition-list-review-rows":
     "Closest look: Banhaten Attribute rows inside a tokenized review card surface.",
-  "profile-membership-side-rail":
-    "Closest look: Avatar, Badge, Button, definition-list rows, and tokenized layout surfaces composed into a side rail.",
-  "quick-action-grid":
-    "Closest look: Button primitives in a stable tokenized grid.",
-  "segmented-section-tabs":
-    "Closest look: Tabs or ButtonGroup-like segmented navigation using selected-state surface and shadow tokens.",
-  "metric-token-multiselect":
-    "Closest look: Tag/Badge-style chips inside a tokenized input shell with an icon accessory.",
-  "metric-target-card":
-    "Closest look: raised/subtle card surface with Button icon actions, metric chip, local range area, and paired Input-like fields.",
-  "dual-handle-target-range":
-    "Closest look: reusable Banhaten Slider in range mode with tokenized neutral track, thumbs, and focus state.",
-  "appointment-booking-flow":
-    "Closest look: staged app surface composed from Calendar-like buttons, Avatar, Badge, Button, and payment-field primitives.",
-  "date-picker-calendar":
-    "Closest look: Banhaten Date Picker or Calendar with local booking-flow context.",
-  "secure-payment-field":
-    "Closest look: Input-style grouped fields plus Badge/text brand placeholders until a secure payment input component exists.",
-  "nutritionist-profile-and-slots":
-    "Closest look: Avatar, Badge, Button, icon chips, and slot buttons composed locally with Banhaten spacing and typography.",
-  "appointment-hold-and-summary-cards":
-    "Closest look: raised/subtle surfaces with Badge, Button, Calendar/Clock icons, and compact metadata rows.",
   "background-shell":
     "Closest look: layout primitives with background, border, radius, and shadow tokens; no reusable background shell yet.",
   "deal-card":
@@ -168,18 +146,48 @@ const gapAlternativesById: Record<string, string> = {
     "Closest look: Avatar fallback with User icon.",
   "agent-blue-mosaic-avatar":
     "Closest look: Avatar fallback with tokenized CSS pattern.",
-  "desktop-window-shell":
-    "Closest look: tokenized app shell using sidebar, toolbar, table, Button, Input, and Menu.",
-  "macos-chrome-treatment":
-    "Closest look: tokenized top bar with neutral badges/dots.",
-  "workspace-logo-and-user-photo":
-    "Closest look: Avatar and logo placeholders in icon wrappers.",
-  "sidebar-and-filter-glyphs":
-    "Closest look: Lucide icons in MenuItemIcon or Button slots.",
-  "app-sidebar-navigation":
-    "Closest look: Menu, Input, and Badge composition; needs an app-sidebar primitive.",
-  "anchored-filter-popover":
-    "Closest look: Menu or Slideout surface with Button and Badge footer actions.",
+  "payments-dashboard-shell":
+    "Closest look: local dashboard shell using Banhaten raised surfaces, border, radius, shadow, sidebar, Button, Input, and table-like spacing.",
+  "payments-sidebar-navigation":
+    "Closest look: Menu-style rows with Input search, icon slots, selected state, and footer utility rows until an app-sidebar primitive exists.",
+  "summary-kpi-cards":
+    "Closest look: Card-like raised surfaces with Banhaten typography, border, radius, and compact spacing.",
+  "metric-table-cards":
+    "Closest look: local card composition with Button icon actions, avatar initials, and compact table rows using Banhaten tokens.",
+  "sales-tabs-and-table":
+    "Closest look: Tabs-like underline navigation plus table/list rows with Banhaten spacing, dividers, and typography.",
+  "stripe-brand-and-avatar-assets":
+    "Closest look: CSS mark and Avatar-style placeholder using token colors until the exact Stripe and account image assets are supplied.",
+  "recent-orders-workspace-shell":
+    "Closest look: local orders workspace shell using Banhaten raised/subtle surfaces, border, radius, top navigation, search Input, Button, Badge, and layout spacing tokens.",
+  "orders-dashboard-stat-cards":
+    "Closest look: Card-like tokenized surfaces with Button, typography, progress-bar CSS, border, radius, and brand tokens.",
+  "orders-table-region":
+    "Closest look: ButtonGroup, Button, Badge, typography, dividers, and table-like grid rows composed locally until a richer orders table pattern exists.",
+  "order-detail-panel":
+    "Closest look: raised detail surface with Button actions, definition rows, dividers, payment row, and local two-column address layout.",
+  "recent-orders-brand-avatar-assets":
+    "Closest look: Lucide/CSS brand mark and Avatar fallback until exact product and customer image assets are supplied.",
+  "shipment-list-workspace-shell":
+    "Closest look: local operational app shell using Banhaten raised surfaces, border, radius, shadow, sidebar, Button, and table-like spacing.",
+  "shipment-sidebar-navigation":
+    "Closest look: Menu-style grouped rows, count Badge, typography, and icon slots until app-sidebar navigation becomes a reusable component.",
+  "shipment-carrier-brand-mark":
+    "Closest look: token-colored CSS icon placeholder inside a Badge-like chip until the exact carrier mark is supplied.",
+  "delivery-tracking-dashboard-shell":
+    "Closest look: local consumer delivery page shell using Banhaten raised surfaces, borders, radius, spacing, shadow, Button, Badge, Avatar, and icon primitives.",
+  "delivery-map-and-route-visual":
+    "Closest look: tokenized CSS map layers plus a Lucide MapPin inside a rounded image/card slot.",
+  "shipment-detail-card-stack":
+    "Closest look: Card-like surfaces with Banhaten typography, Badge, Button, icon rows, dividers, and local item/totals/address compositions.",
+  "notification-toggle-stack":
+    "Closest look: Toggle-like switches and preference rows composed with Banhaten radius, accent colors, spacing, and typography tokens.",
+  "consumer-delivery-timeline":
+    "Closest look: Timeline/Steps-style local composition with large icon nodes, status Badge, connector rail, and active-state halo.",
+  "delivery-rating-control":
+    "Closest look: Lucide stars with Banhaten accent colors until a reusable rating input/display component is added.",
+  "delivery-courier-avatar-asset":
+    "Closest look: Avatar fallback treatment until a final courier portrait is available.",
   "school-app-workspace-shell":
     "Closest look: dark app shell using Menu, Input, Button, Avatar, and Table.",
   "warm-dark-backdrop-and-oversized-shadow":
@@ -240,14 +248,6 @@ const gapAlternativesById: Record<string, string> = {
     "Closest look: large radius plus shadow-component-default.",
   "dataset-list-panel":
     "Closest look: Checkbox rows inside a Table/list surface.",
-  "assistant-plan-notice":
-    "Closest look: Avatar fallback, local bubble shape, and Banhaten spacing/color tokens.",
-  "plan-analysis-summary-card":
-    "Closest look: raised surface, icon slots, typography, divider, and tokenized pricing row composed locally.",
-  "plan-review-primary-action":
-    "Closest look: Button primitive with local sizing to match the oversized reference CTA.",
-  "plan-review-footer-link":
-    "Closest look: text and link typography using Banhaten content/link colors and underline treatment.",
   "finance-workspace-shell":
     "Closest look: local planning workspace shell using Banhaten surfaces, border, radius, shadow, sidebar, toolbar, Table, Button, Input, Badge, and Progress primitives.",
   "planning-sidebar-navigation":
@@ -258,22 +258,6 @@ const gapAlternativesById: Record<string, string> = {
     "Closest look: RadioCard or ButtonGroup-style choice rows, Toggle, Button, Badge, and tokenized summary cards composed locally.",
   "finance-brand-glyphs":
     "Closest look: Lucide or CSS placeholders inside tokenized icon wrappers until exact finance/product assets are supplied.",
-  "desktop-preferences-window-shell":
-    "Closest look: local app-shell composition using Banhaten surfaces, border, radius, shadow, sidebar, toolbar, Input, Badge, and Button primitives.",
-  "workspace-sidebar-navigation":
-    "Closest look: grouped Menu-style rows with Input search, Badge counts, icon slots, and Button actions until an app-sidebar component exists.",
-  "browser-chrome-density-and-elevation":
-    "Closest look: use border-subtle, raised/default backgrounds, largest radius tokens, and shadow-component-default with local chrome spacing.",
-  "settings-tabs-composition":
-    "Closest look: Tabs-like row composed from typography, divider, brand underline, and spacing tokens.",
-  "billing-plan-and-usage-cards":
-    "Closest look: raised card surface with heading/body typography, subtle border, radius, and spacing tokens.",
-  "usage-meter-composition":
-    "Closest look: local progress track/value using brand background, full radius, and existing typography tokens.",
-  "invoice-history-table":
-    "Closest look: Table/list markup with tokenized header, row dividers, sort glyph, and right-aligned amount cell.",
-  "dovetail-and-integration-glyphs":
-    "Closest look: Lucide or CSS placeholders inside neutral tokenized icon tiles until final brand assets are supplied.",
 }
 
 export function getGapAlternative(gap: BackgroundGap) {

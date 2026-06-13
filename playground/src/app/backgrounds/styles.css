@@ -875,8 +875,6 @@
   --mcp-gap-border: var(--bh-border-accent-purple-strong);
   --benefits-gap-bg: var(--bh-bg-accent-purple-default);
   --benefits-gap-border: var(--bh-border-accent-purple-strong);
-  --billing-gap-bg: var(--bh-bg-accent-purple-default);
-  --billing-gap-border: var(--bh-border-accent-purple-strong);
   --membership-gap-bg: var(--bh-bg-accent-purple-default);
   --membership-gap-border: var(--bh-border-accent-purple-strong);
   --investor-gap-bg: var(--bh-bg-accent-purple-default);
@@ -912,8 +910,6 @@
   --transaction-gap-border: var(--bh-border-accent-purple-strong);
   --investment-gap-bg: var(--bh-bg-accent-purple-default);
   --investment-gap-border: var(--bh-border-accent-purple-strong);
-  --plan-review-gap-bg: var(--bh-bg-accent-purple-default);
-  --plan-review-gap-border: var(--bh-border-accent-purple-strong);
   --nutrition-gap-bg: var(--bh-bg-accent-purple-default);
   --nutrition-gap-border: var(--bh-border-accent-purple-strong);
   outline-color: var(--bh-border-accent-purple-strong) !important;
@@ -924,11 +920,11 @@
   color: var(--bh-bg-always-white) !important;
 }
 
-:is(.background-preview-frame, .background-slider-frame):not([data-background-inspection="true"]) :is(.ai-growth-gap, .mcp-gap, .benefits-gap, .billing-gap, .membership-goals-gap, .investor-gap, .refund-simulation-gap, .profile-menu-gap, .model-overview-gap, .data-source-gap, .school-gap, .shipment-gap, .audit-log-gap, .transaction-gap, .investment-gap, .inference-gap, .inference-approx, .plan-review-gap, .nutrition-gap) {
+:is(.background-preview-frame, .background-slider-frame):not([data-background-inspection="true"]) :is(.ai-growth-gap, .mcp-gap, .benefits-gap, .investor-gap, .refund-simulation-gap, .profile-menu-gap, .model-overview-gap, .data-source-gap, .school-gap, .shipment-gap, .audit-log-gap, .transaction-gap, .investment-gap, .inference-gap, .inference-approx, .nutrition-gap) {
   outline: none;
 }
 
-:is(.background-preview-frame, .background-slider-frame):not([data-background-inspection="true"]) :is(.ai-growth-gap, .mcp-gap, .benefits-gap, .billing-gap, .membership-goals-gap, .investor-gap, .refund-simulation-gap, .profile-menu-gap, .model-overview-gap, .data-source-gap, .school-gap, .shipment-gap, .audit-log-gap, .transaction-gap, .investment-gap, .inference-gap, .inference-approx, .plan-review-gap, .nutrition-gap)::after {
+:is(.background-preview-frame, .background-slider-frame):not([data-background-inspection="true"]) :is(.ai-growth-gap, .mcp-gap, .benefits-gap, .investor-gap, .refund-simulation-gap, .profile-menu-gap, .model-overview-gap, .data-source-gap, .school-gap, .shipment-gap, .audit-log-gap, .transaction-gap, .investment-gap, .inference-gap, .inference-approx, .nutrition-gap)::after {
   content: none;
 }
 
@@ -948,18 +944,6 @@
   --benefits-gap-bg: var(--bh-bg-subtle);
   --benefits-gap-border: var(--bh-border-subtle);
   --benefits-gap-content: var(--bh-content-subtle);
-}
-
-:is(.background-preview-frame, .background-slider-frame):not([data-background-inspection="true"]) .billing-gap {
-  --billing-gap-bg: var(--bh-bg-subtle);
-  --billing-gap-border: var(--bh-border-subtle);
-  --billing-gap-content: var(--bh-content-subtle);
-}
-
-:is(.background-preview-frame, .background-slider-frame):not([data-background-inspection="true"]) .membership-goals-gap {
-  --membership-gap-bg: var(--bh-bg-subtle);
-  --membership-gap-border: var(--bh-border-subtle);
-  --membership-gap-content: var(--bh-content-subtle);
 }
 
 :is(.background-preview-frame, .background-slider-frame):not([data-background-inspection="true"]) .investor-gap {
@@ -1052,12 +1036,6 @@
   --investment-gap-bg: var(--bh-bg-subtle);
   --investment-gap-border: var(--bh-border-subtle);
   --investment-gap-content: var(--bh-content-subtle);
-}
-
-:is(.background-preview-frame, .background-slider-frame):not([data-background-inspection="true"]) .plan-review-gap {
-  --plan-review-gap-bg: var(--bh-bg-subtle);
-  --plan-review-gap-border: var(--bh-border-subtle);
-  --plan-review-gap-content: var(--bh-content-subtle);
 }
 
 :is(.background-preview-frame, .background-slider-frame):not([data-background-inspection="true"]) .nutrition-gap {

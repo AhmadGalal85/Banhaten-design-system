@@ -1,0 +1,595 @@
+.marcohr-people-canvas {
+  position: relative;
+  isolation: isolate;
+  width: var(--background-frame-width, 1440px);
+  height: var(--background-frame-height, 900px);
+  overflow: hidden;
+  background: color-mix(in srgb, var(--bh-bg-subtle) 82%, var(--bh-border-default));
+  color: var(--bh-content-default);
+  direction: ltr;
+  font-family: var(--bh-font-family);
+}
+
+.marcohr-people-canvas.is-rtl {
+  direction: rtl;
+}
+
+.marcohr-people-canvas *,
+.marcohr-people-canvas *::before,
+.marcohr-people-canvas *::after {
+  box-sizing: border-box;
+}
+
+.marcohr-people-shell {
+  position: absolute;
+  inset: 86px 207px 85px;
+  display: grid;
+  grid-template-columns: 194px minmax(0, 1fr);
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--bh-border-subtle) 72%, transparent);
+  border-radius: var(--bh-radius-3xl-16);
+  background: var(--bh-bg-raised);
+  box-shadow: 0 14px 34px rgb(16 24 40 / 0.06);
+}
+
+.marcohr-people-canvas.is-rtl .marcohr-people-shell {
+  grid-template-columns: minmax(0, 1fr) 194px;
+}
+
+.marcohr-sidebar {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  min-width: 0;
+  border-inline-end: 1px solid var(--bh-border-subtle);
+  background: var(--bh-bg-raised);
+  padding: 18px var(--bh-space-xl-12) 16px;
+}
+
+.marcohr-people-canvas.is-rtl .marcohr-sidebar {
+  grid-column: 2;
+  border-inline: 1px solid var(--bh-border-subtle) 0;
+}
+
+.marcohr-people-canvas.is-rtl .marcohr-main {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.marcohr-brand {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) 22px;
+  align-items: center;
+  gap: var(--bh-space-md-8);
+  min-height: 36px;
+  border-bottom: 1px solid var(--bh-border-subtle);
+  padding-bottom: 17px;
+}
+
+.marcohr-brand strong {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--bh-content-default);
+  font-size: var(--bh-text-body-md-bold-font-size);
+  font-weight: var(--bh-text-body-md-bold-font-weight);
+  letter-spacing: 0;
+  line-height: var(--bh-text-body-md-bold-line-height);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.marcohr-brand > svg {
+  justify-self: end;
+  width: 17px;
+  height: 17px;
+  color: var(--bh-content-muted);
+}
+
+.marcohr-brand-mark {
+  position: relative;
+  display: grid;
+  width: 25px;
+  height: 25px;
+  place-items: center;
+  overflow: hidden;
+  border-radius: var(--bh-radius-md-6);
+  background:
+    radial-gradient(circle at 25% 16%, color-mix(in srgb, var(--bh-bg-always-white) 34%, transparent) 0 14%, transparent 15%),
+    linear-gradient(135deg, var(--bh-bg-brand-default), var(--bh-bg-accent-purple-default));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--bh-bg-always-white) 20%, transparent);
+}
+
+.marcohr-brand-mark > span,
+.marcohr-brand-mark > span::before,
+.marcohr-brand-mark > span::after {
+  position: absolute;
+  display: block;
+  content: "";
+}
+
+.marcohr-brand-mark > span {
+  inset: 6px;
+  border-radius: var(--bh-radius-xs-2);
+}
+
+.marcohr-brand-mark > span::before,
+.marcohr-brand-mark > span::after {
+  top: 1px;
+  width: 7px;
+  height: 11px;
+  border-radius: 7px 2px 2px 7px;
+  background: var(--bh-bg-always-white);
+}
+
+.marcohr-brand-mark > span::before {
+  left: 0;
+  transform: skewY(16deg);
+}
+
+.marcohr-brand-mark > span::after {
+  right: 0;
+  transform: scaleX(-1) skewY(16deg);
+}
+
+.marcohr-sidebar-nav {
+  display: grid;
+  align-content: start;
+  gap: var(--bh-space-sm-6);
+  margin-top: 27px;
+}
+
+.marcohr-sidebar-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--bh-space-md-8);
+  min-height: 30px;
+  border-radius: var(--bh-radius-md-6);
+  color: var(--bh-content-subtle);
+  padding: 0 var(--bh-space-md-8);
+  text-decoration: none;
+}
+
+.marcohr-sidebar-item svg {
+  width: 16px;
+  height: 16px;
+  color: currentColor;
+  stroke-width: 2.1;
+}
+
+.marcohr-sidebar-item span {
+  min-width: 0;
+  overflow: hidden;
+  font-size: var(--bh-text-body-xs-medium-font-size);
+  font-weight: var(--bh-text-body-xs-medium-font-weight);
+  letter-spacing: 0;
+  line-height: var(--bh-text-body-xs-medium-line-height);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.marcohr-sidebar-item.is-active {
+  background: var(--bh-bg-subtle);
+  color: var(--bh-content-default);
+  font-weight: var(--bh-text-body-xs-semibold-font-weight);
+}
+
+.marcohr-sidebar-item.is-active svg {
+  color: var(--bh-content-brand-default);
+}
+
+.marcohr-sidebar-item.is-active::before {
+  content: "";
+  position: absolute;
+  inset-block: 7px;
+  inset-inline-start: -13px;
+  width: 3px;
+  border-radius: var(--bh-radius-full);
+  background: var(--bh-bg-brand-default);
+}
+
+.marcohr-people-canvas.is-rtl .marcohr-sidebar-item.is-active::before {
+  inset-inline: auto -13px;
+}
+
+.marcohr-sidebar-footer {
+  display: grid;
+  gap: var(--bh-space-sm-6);
+}
+
+.marcohr-account {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) 18px;
+  align-items: center;
+  gap: var(--bh-space-md-8);
+  min-width: 0;
+  margin-top: 12px;
+  border-top: 1px solid var(--bh-border-subtle);
+  padding-top: 15px;
+}
+
+.marcohr-account > span {
+  display: grid;
+  min-width: 0;
+  gap: var(--bh-space-xxs-2);
+}
+
+.marcohr-account strong,
+.marcohr-account small {
+  min-width: 0;
+  overflow: hidden;
+  letter-spacing: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.marcohr-account strong {
+  color: var(--bh-content-default);
+  font-size: var(--bh-text-body-xs-semibold-font-size);
+  font-weight: var(--bh-text-body-xs-semibold-font-weight);
+  line-height: var(--bh-text-body-xs-semibold-line-height);
+}
+
+.marcohr-account small {
+  color: var(--bh-content-subtle);
+  font-size: var(--bh-text-body-xs-regular-font-size);
+  font-weight: var(--bh-text-body-xs-regular-font-weight);
+  line-height: var(--bh-text-body-xs-regular-line-height);
+}
+
+.marcohr-account > svg {
+  width: 16px;
+  height: 16px;
+  color: var(--bh-content-muted);
+}
+
+.marcohr-main {
+  min-width: 0;
+  overflow: hidden;
+  background: var(--bh-bg-raised);
+  padding: 19px 22px 16px 24px;
+}
+
+.marcohr-topbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--bh-space-4xl-20);
+  min-height: 35px;
+}
+
+.marcohr-topbar h3,
+.marcohr-topbar p,
+.marcohr-policy h4,
+.marcohr-policy p {
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  letter-spacing: 0;
+}
+
+.marcohr-topbar h3,
+.marcohr-policy h4 {
+  color: var(--bh-content-default);
+  font-size: var(--bh-text-body-md-semibold-font-size);
+  font-weight: var(--bh-text-body-md-semibold-font-weight);
+  line-height: var(--bh-text-body-md-semibold-line-height);
+}
+
+.marcohr-topbar p,
+.marcohr-policy p {
+  margin-top: var(--bh-space-xxs-2);
+  color: var(--bh-content-subtle);
+  font-size: var(--bh-text-body-xs-regular-font-size);
+  font-weight: var(--bh-text-body-xs-regular-font-weight);
+  line-height: var(--bh-text-body-xs-regular-line-height);
+}
+
+.marcohr-add-button {
+  height: 31px;
+  border-radius: var(--bh-radius-md-6);
+  background: var(--bh-bg-brand-default);
+  color: var(--bh-content-on-brand);
+  box-shadow: var(--shadow-button-raised);
+}
+
+.marcohr-add-button svg {
+  width: 16px;
+  height: 16px;
+}
+
+.marcohr-controls {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--bh-space-4xl-20);
+  margin-top: 39px;
+}
+
+.marcohr-status-tabs {
+  --bh-button-group-sm-item-width: 100px;
+  --bh-button-group-sm-item-rtl-width: 94px;
+
+  flex: 0 0 auto;
+  height: 31px;
+  border-radius: var(--bh-radius-md-6);
+  background: var(--bh-bg-subtle);
+  box-shadow: inset 0 0 0 1px var(--bh-border-subtle);
+}
+
+.marcohr-status-tabs [data-slot="button-group-item"] {
+  height: 31px;
+  font-size: var(--bh-text-body-xs-medium-font-size);
+  font-weight: var(--bh-text-body-xs-medium-font-weight);
+  letter-spacing: 0;
+  line-height: var(--bh-text-body-xs-medium-line-height);
+}
+
+.marcohr-status-tabs [data-slot="button-group-item-label"] {
+  overflow: hidden;
+  padding-inline: 0;
+  text-overflow: ellipsis;
+}
+
+.marcohr-filter-row {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--bh-space-sm-6);
+}
+
+.marcohr-search-field {
+  --bh-input-width: 180px;
+}
+
+.marcohr-people-canvas.is-rtl .marcohr-search-field {
+  --bh-input-width: 160px;
+}
+
+.marcohr-search-field [data-slot="input-surface"] {
+  height: 31px;
+  border-radius: var(--bh-radius-md-6);
+  background: var(--bh-bg-raised);
+  box-shadow: inset 0 0 0 1px var(--bh-border-subtle);
+}
+
+.marcohr-search-field [data-slot="input-content"] {
+  padding-inline: var(--bh-space-md-8);
+}
+
+.marcohr-search-field [data-slot="input-leading-icon"] svg {
+  width: 15px;
+  height: 15px;
+}
+
+.marcohr-search-control {
+  font-size: var(--bh-text-body-sm-regular-font-size);
+  font-weight: var(--bh-text-body-sm-regular-font-weight);
+  letter-spacing: 0;
+  line-height: var(--bh-text-body-sm-regular-line-height);
+}
+
+.marcohr-utility-button {
+  height: 31px;
+  border-color: var(--bh-border-subtle);
+  border-radius: var(--bh-radius-md-6);
+  background: var(--bh-bg-raised);
+  color: var(--bh-content-subtle);
+  box-shadow: var(--shadow-component-default);
+}
+
+.marcohr-utility-button [data-slot="button-label"] {
+  font-size: var(--bh-text-body-sm-regular-font-size);
+  font-weight: var(--bh-text-body-sm-regular-font-weight);
+  letter-spacing: 0;
+  line-height: var(--bh-text-body-sm-regular-line-height);
+}
+
+.marcohr-utility-button svg {
+  width: 15px;
+  height: 15px;
+}
+
+.marcohr-policy {
+  margin-top: 24px;
+}
+
+.marcohr-policy p {
+  max-width: 680px;
+}
+
+.marcohr-employee-table {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  margin-top: 18px;
+}
+
+.marcohr-table-head,
+.marcohr-table-row {
+  display: grid;
+  grid-template-columns: 34px minmax(230px, 1.35fr) minmax(122px, 0.62fr) minmax(166px, 0.9fr) minmax(148px, 0.78fr) 34px;
+  align-items: center;
+  min-width: 0;
+}
+
+.marcohr-table-head {
+  min-height: 34px;
+  background: var(--bh-bg-subtle);
+  color: var(--bh-content-subtle);
+}
+
+.marcohr-table-head > span,
+.marcohr-table-row > span {
+  min-width: 0;
+  overflow: hidden;
+  padding-inline: var(--bh-space-md-8);
+  letter-spacing: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.marcohr-table-head > span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bh-space-xs-4);
+  font-size: var(--bh-text-body-xs-medium-font-size);
+  font-weight: var(--bh-text-body-xs-medium-font-weight);
+  line-height: var(--bh-text-body-xs-medium-line-height);
+}
+
+.marcohr-table-head > span:first-child,
+.marcohr-table-row > span:first-child {
+  justify-content: center;
+  padding-inline: 0;
+}
+
+.marcohr-table-body {
+  display: grid;
+}
+
+.marcohr-table-row {
+  min-height: 43px;
+  border-bottom: 1px solid var(--bh-border-subtle);
+  color: var(--bh-content-default);
+  font-size: var(--bh-text-body-xs-medium-font-size);
+  font-weight: var(--bh-text-body-xs-medium-font-weight);
+  line-height: var(--bh-text-body-xs-medium-line-height);
+}
+
+.marcohr-person-cell {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--bh-space-md-8);
+}
+
+.marcohr-person-cell > span:last-child {
+  display: grid;
+  min-width: 0;
+  gap: var(--bh-space-none);
+}
+
+.marcohr-person-cell strong,
+.marcohr-person-cell small {
+  min-width: 0;
+  overflow: hidden;
+  letter-spacing: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.marcohr-person-cell strong {
+  color: var(--bh-content-default);
+  font-size: var(--bh-text-body-xs-medium-font-size);
+  font-weight: var(--bh-text-body-xs-medium-font-weight);
+  line-height: calc(var(--bh-text-body-xs-medium-line-height) - var(--bh-space-xs-4));
+}
+
+.marcohr-person-cell small {
+  color: var(--bh-content-subtle);
+  font-size: var(--bh-text-body-xs-regular-font-size);
+  font-weight: var(--bh-text-body-xs-regular-font-weight);
+  line-height: calc(var(--bh-text-body-xs-regular-line-height) - var(--bh-space-xs-4));
+}
+
+.marcohr-avatar {
+  width: 28px;
+  height: 28px;
+  overflow: hidden;
+}
+
+.marcohr-avatar [data-slot="avatar-image"] {
+  object-fit: cover;
+}
+
+.marcohr-avatar-fallback {
+  background: var(--bh-bg-neutral-subtle);
+  color: var(--bh-content-subtle);
+}
+
+.marcohr-row-menu {
+  width: 28px;
+  height: 28px;
+  color: var(--bh-content-subtle);
+}
+
+.marcohr-row-menu svg {
+  width: 17px;
+  height: 17px;
+}
+
+.marcohr-sort-mark {
+  position: relative;
+  display: inline-grid;
+  width: 8px;
+  height: 12px;
+  flex: 0 0 auto;
+}
+
+.marcohr-sort-mark::before,
+.marcohr-sort-mark::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 1px;
+  border-inline: 3px solid transparent;
+}
+
+.marcohr-sort-mark::before {
+  top: 1px;
+  border-bottom: 4px solid var(--bh-content-muted);
+}
+
+.marcohr-sort-mark::after {
+  bottom: 1px;
+  border-top: 4px solid var(--bh-content-muted);
+}
+
+.marcohr-gap {
+  --marcohr-gap-bg: var(--bh-bg-accent-red-default);
+  --marcohr-gap-border: var(--bh-border-accent-red-strong);
+  --marcohr-gap-content: var(--bh-content-on-color);
+}
+
+.marcohr-gap:not(.marcohr-people-shell) {
+  position: relative;
+}
+
+.marcohr-gap[data-gap-severity="approximation"],
+.marcohr-gap[data-gap="image asset"],
+.marcohr-gap[data-gap="icon asset"] {
+  --marcohr-gap-bg: var(--bh-bg-accent-purple-default);
+  --marcohr-gap-border: var(--bh-border-accent-purple-strong);
+}
+
+:is(.background-preview-frame[data-background-inspection="true"], .missing-preview-stage) .marcohr-gap {
+  outline: 2px solid var(--marcohr-gap-border);
+  outline-offset: 5px;
+}
+
+:is(.background-preview-frame[data-background-inspection="true"], .missing-preview-stage) .marcohr-gap::after {
+  content: attr(data-gap);
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  z-index: 60;
+  max-width: 15rem;
+  border-radius: var(--bh-radius-md-6);
+  background: var(--marcohr-gap-bg);
+  color: var(--marcohr-gap-content);
+  padding: var(--bh-space-xxs-2) var(--bh-space-xs-4);
+  font-size: var(--bh-text-body-3xs-semibold-font-size);
+  font-weight: var(--bh-text-body-3xs-semibold-font-weight);
+  letter-spacing: 0;
+  line-height: var(--bh-text-body-3xs-semibold-line-height);
+  transform: translate(-4px, -100%);
+  white-space: nowrap;
+}
+
+.marcohr-people-canvas.is-rtl .marcohr-gap::after {
+  transform: translate(4px, -100%);
+}

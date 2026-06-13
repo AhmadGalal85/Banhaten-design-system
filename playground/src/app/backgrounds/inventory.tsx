@@ -28,7 +28,7 @@ type MissingPreviewCrop = {
   y: number
 }
 
-const missingInventoryReviewDate = "June 12, 2026"
+const missingInventoryReviewDate = "June 13, 2026"
 
 
 export function MissingItemsPage() {
@@ -451,6 +451,8 @@ export function GapDetails({
   gaps: BackgroundGap[]
   title?: string
 }) {
+  if (gaps.length === 0) return null
+
   return (
     <section className="background-gap-card">
       <div className="background-gap-card__header">
