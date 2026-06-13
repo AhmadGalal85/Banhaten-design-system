@@ -6,10 +6,10 @@ This inventory is generated from the current background design-system tests. It 
 
 Item source: `playground/src/app/backgrounds/registry.ts` (`backgroundTests[].gaps`).
 
-Total background tests: 22
-Total marked items: 122
-True missing items: 60
-Approximation marks: 62
+Total background tests: 24
+Total marked items: 132
+True missing items: 64
+Approximation marks: 68
 
 ## How To Read This
 
@@ -338,3 +338,31 @@ Date logged: 2026-06-07
 | 2026-06-07 | Purple | image asset | Snowflake logo | Closest look: icon tile placeholder until the vendor logo asset exists. |
 | 2026-06-07 | Purple | token | browser chrome radius and elevation | Closest look: large radius plus shadow-component-default. |
 | 2026-06-07 | Red | component | dataset list panel | Closest look: Checkbox rows inside a Table/list surface. |
+
+## MarcoHR People Background
+
+Reference source: `playground/public/references/marcohr-people-background.png`
+Item source: `playground/src/app/backgrounds/registry.ts` (`backgroundTests[marcohr-people].gaps`)
+Date logged: 2026-06-13
+
+| Date logged | Mark | Type | Item | Alternative / closest look |
+| --- | --- | --- | --- | --- |
+| 2026-06-13 | Red | layout/composition pattern | HR workspace shell | Closest look: assemble the scene from Banhaten surfaces, spacing, radius, shadow, and existing primitives. |
+| 2026-06-13 | Red | component | HR sidebar navigation | Closest look: compose from Banhaten primitives and tokens until this becomes a first-class component. |
+| 2026-06-13 | Purple | component | people status tabs and controls | Closest look: compose from Banhaten primitives and tokens until this becomes a first-class component. |
+| 2026-06-13 | Purple | component | employee policy table | Closest look: compose from Banhaten primitives and tokens until this becomes a first-class component. |
+| 2026-06-13 | Purple | image asset | MarcoHR logo mark | Closest look: use Avatar, image slots, or tokenized placeholders until the final raster/vector asset exists. |
+
+## People Add Member Background
+
+Reference source: `playground/public/references/people-add-member-background.png`
+Item source: `playground/src/app/backgrounds/registry.ts` (`backgroundTests[people-add-member].gaps`)
+Date logged: 2026-06-13
+
+| Date logged | Mark | Type | Item | Alternative / closest look |
+| --- | --- | --- | --- | --- |
+| 2026-06-13 | Red | layout/composition pattern | HR workspace shell | Closest look: assemble the scene from Banhaten surfaces, spacing, radius, shadow, and existing primitives. |
+| 2026-06-13 | Red | component | HR sidebar navigation | Closest look: compose from Banhaten primitives and tokens until this becomes a first-class component. |
+| 2026-06-13 | Purple | component | people table with status rows | Closest look: compose from Banhaten primitives and tokens until this becomes a first-class component. |
+| 2026-06-13 | Purple | component | add-member side panel | Closest look: compose from Banhaten primitives and tokens until this becomes a first-class component. |
+| 2026-06-13 | Purple | component | worker-type radio stack | Closest look: compose from Banhaten primitives and tokens until this becomes a first-class component. |
