@@ -373,27 +373,6 @@
   line-height: var(--bh-text-body-sm-regular-line-height);
 }
 
-.marcohr-utility-button {
-  height: 31px;
-  border-color: var(--bh-border-subtle);
-  border-radius: var(--bh-radius-md-6);
-  background: var(--bh-bg-raised);
-  color: var(--bh-content-subtle);
-  box-shadow: var(--shadow-component-default);
-}
-
-.marcohr-utility-button [data-slot="button-label"] {
-  font-size: var(--bh-text-body-sm-regular-font-size);
-  font-weight: var(--bh-text-body-sm-regular-font-weight);
-  letter-spacing: 0;
-  line-height: var(--bh-text-body-sm-regular-line-height);
-}
-
-.marcohr-utility-button svg {
-  width: 15px;
-  height: 15px;
-}
-
 .marcohr-policy {
   margin-top: 24px;
 }
