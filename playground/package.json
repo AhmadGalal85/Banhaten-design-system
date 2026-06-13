@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "npm run test && tsc --noEmit && vite build",
+    "build:railway": "node scripts/ensure-tailwind-oxide.mjs && tsc --noEmit && vite build",
     "dev": "vite --host 127.0.0.1 --port 5173",
     "prebuild": "node scripts/ensure-tailwind-oxide.mjs",
     "start": "node scripts/serve-static.mjs dist",
