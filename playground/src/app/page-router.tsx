@@ -28,6 +28,7 @@ import { RadioGroupPage as RadioGroupComponentPage } from "../pages/RadioGroupPa
 import { SelectPage as SelectComponentPage } from "../pages/SelectPage"
 import { SliderPage as SliderComponentPage } from "../pages/SliderPage"
 import { SocialButtonPage as SocialButtonComponentPage } from "../pages/SocialButtonPage"
+import { SpinnerPage as SpinnerComponentPage } from "../pages/SpinnerPage"
 import { TagPage as TagComponentPage } from "../pages/TagPage"
 import { TextareaPage as TextareaComponentPage } from "../pages/TextareaPage"
 import { TooltipPage as TooltipComponentPage } from "../pages/TooltipPage"
@@ -93,6 +94,7 @@ export function PlaygroundRoute({
   if (page === "progress-slider") {
     return <ProgressSliderComponentPage direction={direction} tokens={tokens} />
   }
+  if (page === "spinner") return <SpinnerComponentPage />
   if (page === "textarea") {
     return <TextareaComponentPage direction={direction} tokens={tokens} />
   }

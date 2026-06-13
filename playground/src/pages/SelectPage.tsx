@@ -10,6 +10,7 @@ import {
   ZoomStage,
   type Direction,
 } from "./shared/inspector"
+import { RegistryComponentDocs } from "./shared/registry-docs"
 import { Button } from "@/components/ui/button"
 import { Menu } from "@/components/ui/menu"
 import {
@@ -49,6 +50,8 @@ export function SelectPage({
         title="Select"
         description="Focused inspection page for Figma nodes 473:77743 and 188:19634: select trigger styles, lg/md sizes, error/filled/disabled states, menu surface, check and checkbox selection, item media types, and RTL layout."
       />
+
+      <RegistryComponentDocs componentId="select" />
 
       <SelectZoomInspector direction={direction} tokens={tokens} />
 

@@ -13,6 +13,7 @@ import { StepsPage } from "./pages/new-components/StepsPage"
 import { TabsPage } from "./pages/new-components/TabsPage"
 import { TablePage } from "./pages/new-components/TablePage"
 import { TimelinePage } from "./pages/new-components/TimelinePage"
+import { RegistryComponentDocs } from "./pages/shared/registry-docs"
 import { ComponentPageHeader } from "./playground/shared"
 
 import "./new-components-page.css"
@@ -149,6 +150,8 @@ export function NewComponentsPage({ page }: { page: NewComponentPageId }) {
         title={copy.title}
         description={`${copy.eyebrow}: ${copy.description}`}
       />
+
+      <RegistryComponentDocs componentId={page} />
 
       <div className="w-full min-w-0 max-w-full [&>*]:w-full [&>*]:min-w-0 [&>*]:max-w-full">
         <Page />

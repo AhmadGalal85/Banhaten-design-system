@@ -15,6 +15,7 @@ import {
   ZoomStage,
   type Direction,
 } from "./shared/inspector"
+import { RegistryComponentDocs } from "./shared/registry-docs"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
@@ -58,6 +59,8 @@ export function MenuPage({
         title="Menu"
         description="Focused inspection page for Figma nodes 393:90076 and 174:15047: menu surface, item states, slot composition, progress, divider, button, label, caption, and RTL."
       />
+
+      <RegistryComponentDocs componentId="menu" omitSections={["visualReference"]} />
 
       <MenuZoomInspector direction={direction} tokens={tokens} />
 

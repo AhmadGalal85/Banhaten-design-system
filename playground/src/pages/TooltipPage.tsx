@@ -14,6 +14,7 @@ import {
   SectionHeader,
   type Direction,
 } from "./shared/inspector"
+import { RegistryComponentDocs } from "./shared/registry-docs"
 
 const supportText =
   "You may notice that we've made some updates to our look and feel."
@@ -33,6 +34,8 @@ export function TooltipPage({
         title="Tooltip"
         description="Radix-backed tooltip primitive matched to the Figma Tooltip matrix: dark/default surfaces, small and large sizes, pointer positions, shortcut, close affordance, and RTL."
       />
+
+      <RegistryComponentDocs componentId="tooltip" omitSections={["preview", "visualReference"]} />
 
       <section id="tooltip-preview" className="border-b border-border py-8">
         <SectionHeader

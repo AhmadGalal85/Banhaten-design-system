@@ -10,6 +10,7 @@ import {
   ZoomStage,
   type Direction,
 } from "./shared/inspector"
+import { RegistryComponentDocs } from "./shared/registry-docs"
 import { Button } from "@/components/ui/button"
 import { Pagination } from "@/components/ui/pagination"
 import {
@@ -38,6 +39,8 @@ export function PaginationPage({
         title="Pagination"
         description="Focused inspection page for Figma node 407:69033: numeric, simple, and summary pagination with soft and ghost styles, exact 32px controls, captions, shadows, and RTL labels."
       />
+
+      <RegistryComponentDocs componentId="pagination" omitSections={["visualReference"]} />
 
       <PaginationZoomInspector direction={direction} tokens={tokens} />
 

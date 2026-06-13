@@ -10,6 +10,7 @@ import {
   ZoomStage,
   type Direction,
 } from "./shared/inspector"
+import { RegistryComponentDocs } from "./shared/registry-docs"
 import { Button } from "@/components/ui/button"
 import {
   Checkbox,
@@ -30,6 +31,8 @@ export function CheckboxPage({ tokens }: { tokens: Record<string, string> }) {
         title="Checkbox"
         description="Focused inspection page for the Figma checkbox primitive and checkbox card: control geometry, selected and disabled states, card padding, body typography, component shadow, and RTL layout."
       />
+
+      <RegistryComponentDocs componentId="checkbox" />
 
       <CheckboxZoomInspector tokens={tokens} />
 

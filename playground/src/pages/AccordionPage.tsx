@@ -9,6 +9,7 @@ import {
   ZoomControl,
   ZoomStage,
 } from "./shared/inspector"
+import { RegistryComponentDocs } from "./shared/registry-docs"
 import {
   Accordion,
   AccordionContent,
@@ -30,6 +31,8 @@ export function AccordionPage({ tokens }: { tokens: Record<string, string> }) {
                   title="Accordion"
                   description="Focused inspection page for disclosure variants, spacing, trigger rhythm, content padding, and RTL alignment."
                 />
+
+      <RegistryComponentDocs componentId="accordion" />
                 <AccordionZoomInspector tokens={tokens} />
     
                 <SectionHeader

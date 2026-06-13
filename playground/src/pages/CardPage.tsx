@@ -21,6 +21,7 @@ import {
   InlineCode,
   type DocsAnchorNavItem,
 } from "./shared/docs"
+import { RegistryComponentRtlApi } from "./shared/registry-docs"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import {
@@ -352,7 +353,10 @@ function CardApiReference() {
       title="API Reference"
       description="Card exposes Figma variant props plus composition slots for actions and footer content."
     >
-      <ApiTable rows={cardPropRows} />
+      <div className="grid gap-8">
+        <ApiTable rows={cardPropRows} />
+        <RegistryComponentRtlApi componentId="card" />
+      </div>
     </DocsSection>
   )
 }

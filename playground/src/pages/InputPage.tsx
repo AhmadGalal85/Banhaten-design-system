@@ -10,6 +10,7 @@ import {
   ZoomStage,
   type Direction,
 } from "./shared/inspector"
+import { RegistryComponentDocs } from "./shared/registry-docs"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import {
@@ -94,6 +95,8 @@ export function InputPage({
         title="Input"
         description="Focused inspection page for Figma node 465:7062: 480 variants across type, default/soft style, lg/md size, default/focus/filled/error/disabled state, and LTR/RTL direction."
       />
+
+      <RegistryComponentDocs componentId="input" omitSections={["visualReference"]} />
 
       <InputZoomInspector direction={direction} tokens={tokens} />
 

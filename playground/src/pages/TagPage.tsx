@@ -11,6 +11,7 @@ import {
   ZoomStage,
   type Direction,
 } from "./shared/inspector"
+import { RegistryComponentDocs } from "./shared/registry-docs"
 import { Button } from "@/components/ui/button"
 import { Tag } from "@/components/ui/tag"
 import {
@@ -36,6 +37,8 @@ export function TagPage({
         title="Tag"
         description="Focused inspection page for Tag types, states, sizes, close-button variants, and RTL behavior."
       />
+
+      <RegistryComponentDocs componentId="tag" />
       <TagZoomInspector direction={direction} tokens={tokens} />
 
       <SectionHeader

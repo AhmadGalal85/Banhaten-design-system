@@ -10,6 +10,7 @@ import {
   ZoomStage,
   type Direction,
 } from "./shared/inspector"
+import { RegistryComponentDocs } from "./shared/registry-docs"
 import { Button } from "@/components/ui/button"
 import { RadioCard } from "@/components/ui/radio-card"
 import {
@@ -35,6 +36,8 @@ export function RadioCardPage({
         title="Radio Card"
         description="Focused inspection page for Figma node 197:46462: seven content types, four visual states, RTL variants, 338px card width, radio control geometry, typography, spacing, and surface shadow."
       />
+
+      <RegistryComponentDocs componentId="radio-card" omitSections={["visualReference"]} />
 
       <RadioCardZoomInspector direction={direction} tokens={tokens} />
 

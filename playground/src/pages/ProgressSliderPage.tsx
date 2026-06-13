@@ -17,6 +17,7 @@ import {
   ZoomStage,
   type Direction,
 } from "./shared/inspector"
+import { RegistryComponentDocs } from "./shared/registry-docs"
 import {
   progressSliderSizes,
   progressSliderStates,
@@ -38,6 +39,8 @@ export function ProgressSliderPage({
         title="Progress Slider"
         description="Banhaten progress slider primitive for pill-shaped progress controls, semantic tones, ticks, disabled states, focus treatment, and RTL direction."
       />
+
+      <RegistryComponentDocs componentId="progress-slider" />
 
       <ProgressSliderZoomInspector direction={direction} tokens={tokens} />
 

@@ -14,6 +14,7 @@ import {
   ZoomControl,
   ZoomStage,
 } from "./shared/inspector"
+import { RegistryComponentDocs } from "./shared/registry-docs"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Spinner } from "@/components/ui/spinner"
@@ -35,6 +36,8 @@ export function BadgePage({ tokens }: { tokens: Record<string, string> }) {
                   title="Badge"
                   description="Focused inspection page for badge styles, accent colors, types, sizes, icon composition, numeric badges, and RTL behavior."
                 />
+
+      <RegistryComponentDocs componentId="badge" />
                 <BadgeZoomInspector tokens={tokens} />
     
                 <SectionHeader

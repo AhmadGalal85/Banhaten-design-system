@@ -22,6 +22,7 @@ import {
   ImageIcon,
   InfoIcon,
   LayersIcon,
+  LoaderCircleIcon,
   MinusIcon,
   PaletteIcon,
   PlusIcon,
@@ -68,6 +69,7 @@ export type StaticPlaygroundPage =
   | "slider"
   | "progress"
   | "progress-slider"
+  | "spinner"
   | "textarea"
   | "badge"
   | "tag"
@@ -206,6 +208,9 @@ export const pageAliases: Record<string, PlaygroundPage> = {
   progressmeter: "progress",
   "progress-slider": "progress-slider",
   progressslider: "progress-slider",
+  spinner: "spinner",
+  spinners: "spinner",
+  loading: "spinner",
   textarea: "textarea",
   "text-area": "textarea",
   form: "textarea",
@@ -301,6 +306,7 @@ export const navItems: PlaygroundNavItem[] = [
   { id: "slider", label: "Slider", href: "#slider" },
   { id: "progress", label: "Progress", href: "#progress" },
   { id: "progress-slider", label: "Progress Slider", href: "#progress-slider" },
+  { id: "spinner", label: "Spinner", href: "#spinner" },
   { id: "textarea", label: "Textarea", href: "#textarea" },
   { id: "badge", label: "Badge", href: "#badge" },
   { id: "tag", label: "Tag", href: "#tag" },
@@ -406,6 +412,7 @@ export const navGroups: PlaygroundNavGroup[] = [
       "pagination",
       "progress",
       "progress-slider",
+      "spinner",
       "radio-card",
       "radio-group",
       "select",
@@ -475,6 +482,7 @@ export const pageIcons: Record<PlaygroundPage, React.ElementType> = {
   slider: SlidersHorizontalIcon,
   progress: ActivityIcon,
   "progress-slider": SlidersHorizontalIcon,
+  spinner: LoaderCircleIcon,
   textarea: FileCheckIcon,
   badge: BadgeCheckIcon,
   tag: PlusIcon,

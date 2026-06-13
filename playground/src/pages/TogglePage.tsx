@@ -21,6 +21,7 @@ import {
   InlineCode,
   type DocsAnchorNavItem,
 } from "./shared/docs"
+import { RegistryComponentRtlApi } from "./shared/registry-docs"
 import { Button } from "@/components/ui/button"
 import { Toggle, ToggleField } from "@/components/ui/toggle"
 import {
@@ -401,6 +402,7 @@ function ToggleApiReference() {
           <h3 className="text-sm font-semibold">ToggleField</h3>
           <ApiTable rows={toggleFieldPropRows} />
         </div>
+        <RegistryComponentRtlApi componentId="toggle" />
         <ToggleSizeTable />
       </div>
     </DocsSection>

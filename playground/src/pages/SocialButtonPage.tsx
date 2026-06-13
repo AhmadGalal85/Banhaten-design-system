@@ -10,6 +10,7 @@ import {
   ZoomStage,
   type Direction,
 } from "./shared/inspector"
+import { RegistryComponentDocs } from "./shared/registry-docs"
 import { Button } from "@/components/ui/button"
 import { SocialButton } from "@/components/ui/social-button"
 import {
@@ -39,6 +40,8 @@ export function SocialButtonPage({
         title="Social Button"
         description="Focused inspection page for Figma node 165:12883: platform colors, 36px rhythm, 8px radius, social button shadow, focus ring, icon-only mode, and RTL labels."
       />
+
+      <RegistryComponentDocs componentId="social-button" omitSections={["visualReference"]} />
 
       <SocialButtonZoomInspector direction={direction} tokens={tokens} />
 

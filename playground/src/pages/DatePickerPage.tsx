@@ -21,6 +21,7 @@ import {
   ZoomStage,
   type Direction,
 } from "./shared/inspector"
+import { RegistryComponentDocs } from "./shared/registry-docs"
 import {
   calendarViews,
   datePickerDirections,
@@ -64,6 +65,8 @@ export function DatePickerPage({
         title="Date Picker"
         description="Calendar, Range Calendar, Date Picker, and Date Range Picker from Figma nodes 259:10140, 259:10563, 259:10081, and 259:11360, including month/year, date lists, open states, and RTL."
       />
+
+      <RegistryComponentDocs componentId="date-picker" omitSections={["visualReference"]} />
 
       <DatePickerInspector direction={direction} tokens={tokens} />
       <DatePickerUseCases />

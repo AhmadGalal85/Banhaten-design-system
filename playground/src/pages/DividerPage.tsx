@@ -12,6 +12,7 @@ import {
   ZoomStage,
   type Direction,
 } from "./shared/inspector"
+import { RegistryComponentDocs } from "./shared/registry-docs"
 import { Button } from "@/components/ui/button"
 import { CatalogContentDivider } from "@/banban-components/CatalogDivider"
 import { Divider } from "@/components/ui/divider"
@@ -44,6 +45,8 @@ export function DividerPage({ tokens }: { tokens: Record<string, string> }) {
         title="Divider"
         description="Focused inspection page for Figma node 165:3111: horizontal and vertical dividers, solid and dotted types, 1px stroke, 2px dash rhythm, and Color mode divider tokens."
       />
+
+      <RegistryComponentDocs componentId="divider" omitSections={["visualReference"]} />
 
       <DividerZoomInspector tokens={tokens} />
 

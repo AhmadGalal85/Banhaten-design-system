@@ -13,6 +13,7 @@ import {
   ZoomControl,
   ZoomStage,
 } from "./shared/inspector"
+import { RegistryComponentDocs } from "./shared/registry-docs"
 import {
   Avatar,
   AvatarBadge,
@@ -33,6 +34,8 @@ export function AvatarPage({ tokens }: { tokens: Record<string, string> }) {
                   title="Avatar"
                   description="Focused inspection page for avatar sizes, fallback typography, badges, grouped overlap, and RTL behavior."
                 />
+
+      <RegistryComponentDocs componentId="avatar" />
                 <AvatarZoomInspector tokens={tokens} />
     
                 <SectionHeader

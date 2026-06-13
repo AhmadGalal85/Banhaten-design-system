@@ -10,6 +10,7 @@ import {
   ZoomStage,
   type Direction,
 } from "./shared/inspector"
+import { RegistryComponentDocs } from "./shared/registry-docs"
 import { Button } from "@/components/ui/button"
 import { Textarea } from "@/components/ui/textarea"
 import {
@@ -80,6 +81,8 @@ export function TextareaPage({
         title="Textarea"
         description="Focused inspection page for Figma node 204:38558: default and tags modes, label and helper text, placeholder, filled, disabled, error, and RTL states."
       />
+
+      <RegistryComponentDocs componentId="textarea" omitSections={["visualReference"]} />
 
       <TextareaZoomInspector direction={direction} tokens={tokens} />
 

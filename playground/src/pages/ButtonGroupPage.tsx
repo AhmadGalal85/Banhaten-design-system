@@ -11,6 +11,7 @@ import {
   ZoomStage,
   type Direction,
 } from "./shared/inspector"
+import { RegistryComponentDocs } from "./shared/registry-docs"
 import { Button } from "@/components/ui/button"
 import {
   ButtonGroup,
@@ -50,6 +51,8 @@ export function ButtonGroupPage({
         title="Button Group"
         description="Focused inspection page for Figma node 390:12399: connected Button Group items across default and icon-only modes, md/sm/xs sizing, dividers, shadows, RTL widths, and interaction states."
       />
+
+      <RegistryComponentDocs componentId="button-group" omitSections={["visualReference"]} />
 
       <ButtonGroupZoomInspector direction={direction} tokens={tokens} />
 

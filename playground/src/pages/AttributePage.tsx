@@ -39,6 +39,7 @@ import {
   DocsSection,
   type DocsAnchorNavItem,
 } from "./shared/docs"
+import { RegistryComponentRtlApi } from "./shared/registry-docs"
 import {
   attributeDensities,
   attributeExamples,
@@ -382,7 +383,10 @@ function AttributeApiReference() {
       title="API Reference"
       description="Attribute exposes small semantic parts, keeping layout variants on the list and content in row slots."
     >
-      <ApiTable rows={attributePropRows} />
+      <div className="grid gap-8">
+        <ApiTable rows={attributePropRows} />
+        <RegistryComponentRtlApi componentId="attribute" />
+      </div>
     </DocsSection>
   )
 }

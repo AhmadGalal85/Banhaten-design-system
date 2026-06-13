@@ -10,6 +10,7 @@ import {
   ZoomStage,
   type Direction,
 } from "./shared/inspector"
+import { RegistryComponentDocs } from "./shared/registry-docs"
 import { Button } from "@/components/ui/button"
 import {
   Radio,
@@ -78,6 +79,8 @@ export function RadioGroupPage({
         title="Radio Group"
         description="Native-input radio primitives with grouped labels, descriptions, error messaging, disabled states, horizontal and vertical layouts, and RTL-safe text using Banhaten tokens only."
       />
+
+      <RegistryComponentDocs componentId="radio-group" />
 
       <RadioGroupZoomInspector direction={direction} tokens={tokens} />
 

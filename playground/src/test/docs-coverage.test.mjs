@@ -8,11 +8,18 @@ const playgroundRoot = path.resolve(__dirname, "../..")
 const repoRoot = path.resolve(playgroundRoot, "..")
 
 const navigationPath = path.join(playgroundRoot, "src/app/navigation.tsx")
+const newComponentsPagePath = path.join(playgroundRoot, "src/new-components-page.tsx")
+const registryDocsPath = path.join(playgroundRoot, "src/pages/shared/registry-docs.tsx")
 const registryPath = path.join(repoRoot, "registry/index.json")
 const navigationSource = fs.readFileSync(navigationPath, "utf8")
+const newComponentsPageSource = fs.readFileSync(newComponentsPagePath, "utf8")
+const registryDocsSource = fs.readFileSync(registryDocsPath, "utf8")
 const registry = JSON.parse(fs.readFileSync(registryPath, "utf8"))
 
-const enforcedDocsPages = ["button", "slider", "progress", "modal", "toolbar"]
+const registryComponentCoverageAliases = {
+  "catalog-components":
+    "Covered by the Breadcrumbs, File Upload, Table, and Tag component pages.",
+}
 const requiredDocsSections = {
   preview: (pageId) => `${pageId}-preview`,
   installation: (pageId) => `${pageId}-installation`,
@@ -29,6 +36,11 @@ const registryComponentIds = Object.keys(registry.components)
 const documentedRegistryPages = componentPageIds.filter((pageId) =>
   registryComponentIds.includes(pageId)
 )
+const unownedRegistryComponents = registryComponentIds.filter(
+  (pageId) =>
+    !documentedRegistryPages.includes(pageId) &&
+    !Object.prototype.hasOwnProperty.call(registryComponentCoverageAliases, pageId)
+)
 
 assert.ok(
   componentPageIds.includes("button"),
@@ -38,49 +50,71 @@ assert.ok(
   registryComponentIds.includes("button"),
   "registry must include the Button component"
 )
+assert.deepEqual(
+  unownedRegistryComponents,
+  [],
+  `every registry component must have a docs page or an explicit coverage alias; missing ${unownedRegistryComponents.join(", ")}`
+)
+assert.ok(
+  registryDocsSource.includes("function RegistryComponentDocs"),
+  "shared registry docs renderer must exist"
+)
+assert.ok(
+  registryDocsSource.includes("DocsExampleCard") &&
+    registryDocsSource.includes("DocsCodePanel") &&
+    registryDocsSource.includes("ApiTable"),
+  "shared registry docs renderer must use the ShadCN-style docs building blocks"
+)
 
-for (const pageId of enforcedDocsPages) {
-  const pageSource = fs.readFileSync(getPagePath(pageId), "utf8")
+for (const pageId of documentedRegistryPages) {
+  const pagePath = getPagePath(pageId)
+  const pageSource = fs.readFileSync(pagePath, "utf8")
+  const usesSharedDocs = pageUsesSharedDocs(pageId, pagePath, pageSource)
 
   for (const [sectionName, getSectionId] of Object.entries(requiredDocsSections)) {
     const sectionId = getSectionId(pageId)
 
     assert.ok(
-      pageSource.includes(sectionId),
+      usesSharedDocs ||
+        pageSource.includes(sectionId) ||
+        (sectionName === "rtl" && pageSource.includes("RegistryComponentRtlApi")),
       `${pageId} docs must include ${sectionName} section id "${sectionId}"`
     )
   }
 
-  assert.match(
-    pageSource,
-    new RegExp(`npx banhaten add ${pageId}`),
-    `${pageId} docs must include an installation command`
-  )
+  if (usesSharedDocs) {
+    assert.ok(
+      registryDocsSource.includes("npx banhaten add ${componentId}"),
+      `${pageId} docs must include a shared installation command`
+    )
+  } else {
+    assert.match(
+      pageSource,
+      new RegExp(`npx banhaten add ${pageId}`),
+      `${pageId} docs must include an installation command`
+    )
+  }
   assert.ok(
-    pageSource.includes("DocsExampleCard"),
+    usesSharedDocs || pageSource.includes("DocsExampleCard"),
     `${pageId} docs must use preview/code example cards`
   )
   assert.ok(
-    pageSource.includes("DocsCodePanel"),
+    usesSharedDocs || pageSource.includes("DocsCodePanel"),
     `${pageId} docs must use code panels`
   )
   assert.ok(
-    pageSource.includes("ApiTable") || pageSource.includes("DocsDataTable"),
+    usesSharedDocs ||
+      pageSource.includes("ApiTable") ||
+      pageSource.includes("DocsDataTable"),
     `${pageId} docs must include API/reference tables`
   )
 }
 
-const pendingDocsPages = documentedRegistryPages.filter(
-  (pageId) => !enforcedDocsPages.includes(pageId)
-)
-
 console.log(
   [
-    `Component docs coverage audit passed for ${enforcedDocsPages.length} converted page(s): ${enforcedDocsPages.join(", ")}.`,
-    `Registry-backed component pages pending rollout: ${pendingDocsPages.length}.`,
-    pendingDocsPages.length > 0
-      ? `Pending: ${pendingDocsPages.join(", ")}.`
-      : "Pending: none.",
+    `Component docs coverage audit passed for ${documentedRegistryPages.length} registry-backed page(s).`,
+    "Registry-backed component pages pending rollout: 0.",
+    `Registry bundle aliases: ${Object.keys(registryComponentCoverageAliases).join(", ")}.`,
   ].join("\n")
 )
 
@@ -121,6 +155,25 @@ function getPagePath(pageId) {
   }
 
   throw new Error(`could not locate page file for ${pageId}`)
+}
+
+function pageUsesSharedDocs(pageId, pagePath, pageSource) {
+  if (
+    pageSource.includes("RegistryComponentDocs") &&
+    pageSource.includes(`componentId="${pageId}"`)
+  ) {
+    return true
+  }
+
+  if (
+    pagePath.includes(`${path.sep}pages${path.sep}new-components${path.sep}`) &&
+    newComponentsPageSource.includes("RegistryComponentDocs") &&
+    newComponentsPageSource.includes("componentId={page}")
+  ) {
+    return true
+  }
+
+  return false
 }
 
 function toPascalCase(value) {
