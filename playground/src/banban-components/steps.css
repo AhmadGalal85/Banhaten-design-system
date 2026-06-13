@@ -42,7 +42,7 @@
 .ds-steps--horizontal {
   display: flex;
   align-items: center;
-  width: min(900px, 100%);
+  width: min(var(--bh-steps-horizontal-width), 100%);
   min-width: 0;
 }
 
@@ -50,7 +50,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  width: min(400px, 100%);
+  width: min(var(--bh-steps-indicator-panel-width), 100%);
   min-width: 0;
 }
 
@@ -66,7 +66,7 @@
   flex-direction: column;
   align-items: stretch;
   gap: var(--steps-space-xl);
-  width: 240px;
+  width: var(--bh-steps-vertical-width);
   min-width: 0;
   color: var(--steps-content-default);
   font-family: var(--bh-font-family);
@@ -164,7 +164,7 @@
   display: flex;
   align-items: flex-start;
   gap: var(--steps-space-5xl);
-  width: min(400px, 100%);
+  width: min(var(--bh-steps-indicator-panel-width), 100%);
   min-width: 0;
   padding-bottom: var(--bh-space-xs-4);
   color: var(--steps-content-default);

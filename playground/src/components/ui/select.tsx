@@ -31,10 +31,10 @@ const selectTrigger = cva(
     "group/select-trigger relative flex w-full items-center gap-[var(--bh-select-trigger-gap)] rounded-[var(--bh-select-trigger-radius)]",
     "px-[var(--bh-select-trigger-padding-x)] text-start outline-none",
     "transition-[background-color,box-shadow]",
-    "[--bh-select-trigger-border-current:var(--bh-select-trigger-border)] [--shadow-select-trigger:inset_0px_0px_0px_1px_var(--bh-select-trigger-border-current,var(--bh-select-trigger-border)),var(--shadow-component-default)]",
+    "[--bh-select-trigger-border-current:var(--bh-select-trigger-border)] [--shadow-select-trigger:inset_0px_0px_0px_var(--bh-border-width-default)_var(--bh-select-trigger-border-current,var(--bh-select-trigger-border)),var(--shadow-component-default)]",
     "focus-visible:shadow-[var(--shadow-select-focus-ring)]",
     "aria-invalid:[--bh-select-trigger-border-current:var(--bh-select-trigger-border-error)]",
-    "disabled:pointer-events-none disabled:bg-[var(--bh-select-trigger-bg-disabled)] disabled:shadow-[inset_0px_0px_0px_1px_var(--bh-select-trigger-border-disabled)]",
+    "disabled:pointer-events-none disabled:bg-[var(--bh-select-trigger-bg-disabled)] disabled:shadow-[inset_0px_0px_0px_var(--bh-border-width-default)_var(--bh-select-trigger-border-disabled)]",
     "[&_svg]:pointer-events-none [&_svg]:shrink-0",
   ],
   {
@@ -55,7 +55,7 @@ const selectTrigger = cva(
         error:
           "[--bh-select-trigger-border-current:var(--bh-select-trigger-border-error)] shadow-[var(--shadow-select-trigger)] focus-visible:shadow-[var(--shadow-select-danger-focus-ring)]",
         disabled:
-          "pointer-events-none bg-[var(--bh-select-trigger-bg-disabled)] shadow-[inset_0px_0px_0px_1px_var(--bh-select-trigger-border-disabled)]",
+          "pointer-events-none bg-[var(--bh-select-trigger-bg-disabled)] shadow-[inset_0px_0px_0px_var(--bh-border-width-default)_var(--bh-select-trigger-border-disabled)]",
       },
     },
     defaultVariants: {
@@ -290,12 +290,14 @@ const Select = React.forwardRef<HTMLDivElement, SelectProps>(function Select({
 })
 
 type RadixSelectMenuContentProps = React.ComponentProps<typeof SelectPrimitive.Content>
+// Radix sideOffset requires a number; this mirrors --bh-select-menu-offset.
+const SELECT_MENU_SIDE_OFFSET_PX = 4
 
 function RadixSelectMenuContent({
   children,
   className,
   position = "popper",
-  sideOffset = 4,
+  sideOffset = SELECT_MENU_SIDE_OFFSET_PX,
   ...props
 }: RadixSelectMenuContentProps) {
   return (
@@ -309,7 +311,7 @@ function RadixSelectMenuContent({
         data-slot="select-menu"
         className={cn(
           selectMenu(),
-          "absolute start-0 top-[calc(100%+var(--bh-select-menu-offset))] z-20 w-full",
+          "absolute start-0 top-[calc(100%+var(--bh-select-menu-offset))] z-[var(--bh-z-popover)] w-full",
           className
         )}
       >
@@ -819,12 +821,12 @@ function SelectCheckboxIndicator({
       <span
         data-slot="select-checkbox-control"
         className={cn(
-          "pointer-events-none absolute start-1/2 top-1/2 size-[var(--bh-select-checkbox-size)] -translate-x-1/2 -translate-y-1/2 rounded-[var(--bh-select-checkbox-radius)] shadow-[var(--shadow-select-checkbox)] [--bh-select-checkbox-border:var(--bh-border-input)] [--shadow-select-checkbox:inset_0px_0px_0px_1px_var(--bh-select-checkbox-border,var(--bh-border-input)),var(--shadow-component-default)]",
+          "pointer-events-none absolute start-1/2 top-1/2 size-[var(--bh-select-checkbox-size)] -translate-x-1/2 -translate-y-1/2 rounded-[var(--bh-select-checkbox-radius)] shadow-[var(--shadow-select-checkbox)] [--bh-select-checkbox-border:var(--bh-border-input)] [--shadow-select-checkbox:inset_0px_0px_0px_var(--bh-border-width-default)_var(--bh-select-checkbox-border,var(--bh-border-input)),var(--shadow-component-default)]",
           checked
             ? "bg-[var(--bh-interactive-checkbox-default)] [--bh-select-checkbox-border:transparent]"
             : "bg-[var(--bh-bg-default)]",
           disabled &&
-            "bg-[var(--bh-bg-disabled)] shadow-[inset_0px_0px_0px_1px_var(--bh-border-disabled)]"
+            "bg-[var(--bh-bg-disabled)] shadow-[inset_0px_0px_0px_var(--bh-border-width-default)_var(--bh-border-disabled)]"
         )}
       />
       {checked ? (

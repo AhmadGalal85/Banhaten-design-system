@@ -3,6 +3,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { componentAliasDeclarations } from "./component-token-aliases.mjs";
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const tokensPath = path.join(repoRoot, "tokens", "banhaten.tokens.json");
@@ -42,7 +43,7 @@ function definedCustomProperties(css) {
 
 function ruleBody(css, selector) {
   const marker = `${selector} {`;
-  let start = css.indexOf(marker);
+  let start = findMarker(css, marker);
 
   if (!selector.includes("\n")) {
     while (start !== -1) {
@@ -50,7 +51,7 @@ function ruleBody(css, selector) {
         break;
       }
 
-      start = css.indexOf(marker, start + marker.length);
+      start = findMarker(css, marker, start + marker.length);
     }
   }
 
@@ -62,6 +63,15 @@ function ruleBody(css, selector) {
   if (open === -1 || close === -1) return null;
 
   return css.slice(open + 1, close);
+}
+
+function findMarker(css, marker, fromIndex = 0) {
+  const start = css.indexOf(marker, fromIndex);
+  if (start !== -1 || !marker.includes("\n")) return start;
+
+  const normalizedLineEndingMarker = escapeRegExp(marker).replace(/\n/g, "\\r?\\n");
+  const match = new RegExp(normalizedLineEndingMarker).exec(css.slice(fromIndex));
+  return match ? fromIndex + match.index : -1;
 }
 
 function assert(condition, message, failures) {
@@ -137,23 +147,23 @@ function selectAliasDeclarations() {
     ["--bh-select-trigger-icon-color", "var(--bh-content-muted)"],
     [
       "--shadow-select-checkbox",
-      "inset 0px 0px 0px 1px var(--bh-select-checkbox-border, var(--bh-border-input)), var(--shadow-component-default)",
+      "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-checkbox-border, var(--bh-border-input)), var(--shadow-component-default)",
     ],
     [
       "--shadow-select-danger-focus-ring",
-      "inset 0px 0px 0px 1px var(--bh-select-trigger-border-error, var(--bh-border-danger-strong)), 0px 0px 0px 4px color-mix(in srgb, var(--bh-border-focus-danger) 30%, transparent)",
+      "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-trigger-border-error, var(--bh-border-danger-strong)), 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus-danger) 30%, transparent)",
     ],
     [
       "--shadow-select-focus-ring",
-      "inset 0px 0px 0px 1px var(--bh-select-trigger-border-focus, var(--bh-border-focus)), 0px 0px 0px 4px color-mix(in srgb, var(--bh-border-focus) 30%, transparent)",
+      "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-trigger-border-focus, var(--bh-border-focus)), 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 30%, transparent)",
     ],
     [
       "--shadow-select-menu",
-      "inset 0px 0px 0px 1px var(--bh-select-menu-border), var(--shadow-component-default)",
+      "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-menu-border), var(--shadow-component-default)",
     ],
     [
       "--shadow-select-trigger",
-      "inset 0px 0px 0px 1px var(--bh-select-trigger-border-current, var(--bh-select-trigger-border)), var(--shadow-component-default)",
+      "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-trigger-border-current, var(--bh-select-trigger-border)), var(--shadow-component-default)",
     ],
   ];
 }
@@ -227,6 +237,20 @@ function assertTokenVariables(tokens, css, failures) {
   }
 }
 
+function assertComponentAliases(tokens, css, failures) {
+  const defaultTheme = tokens.cssContract?.defaultTheme ?? "blue";
+  const rootSelector = `:root,\n[data-theme="${defaultTheme}"]`;
+  const body = ruleBody(css, rootSelector);
+
+  assert(body !== null, `Missing selector body for component aliases: ${rootSelector}`, failures);
+  if (body === null) return;
+
+  for (const [alias, value] of componentAliasDeclarations()) {
+    const aliasPattern = new RegExp(`${escapeRegExp(alias)}:\\s*${escapeRegExp(value)}\\s*;`);
+    assert(aliasPattern.test(body), `Missing component alias ${alias}: ${value}`, failures);
+  }
+}
+
 function assertNoKnownTypos(css, failures) {
   for (const tokenName of knownTypoTokens) {
     const typoPattern = new RegExp(`${tokenName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![A-Za-z0-9_-])`);
@@ -250,6 +274,7 @@ assertSelectors(tokens, css, failures);
 assertCssContract(tokens, css, failures);
 assertThemeScopedShadcnAliases(tokens, css, failures);
 assertTokenVariables(tokens, css, failures);
+assertComponentAliases(tokens, css, failures);
 assertNoKnownTypos(css, failures);
 assertNoRetiredThemeSelectors(css, failures);
 

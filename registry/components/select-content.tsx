@@ -63,7 +63,7 @@ function SelectItemAvatar({
     <span
       data-slot="select-item-avatar"
       className={cn(
-        "relative flex size-[var(--bh-select-icon-slot-size)] shrink-0 items-center justify-center overflow-hidden rounded-[var(--bh-radius-full)] border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-accent-blue-soft)] text-[10px] font-[var(--bh-font-weight-semibold)] leading-none text-[var(--bh-content-accent-blue-strong)]",
+        "relative flex size-[var(--bh-select-icon-slot-size)] shrink-0 items-center justify-center overflow-hidden rounded-[var(--bh-radius-full)] border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-accent-blue-soft)] text-[length:var(--bh-select-avatar-font-size)] font-[var(--bh-font-weight-semibold)] leading-none text-[var(--bh-content-accent-blue-strong)]",
         className
       )}
       {...props}
@@ -128,7 +128,7 @@ function SelectItemCompanyLogo({
     >
       <svg
         aria-hidden="true"
-        className="size-[18px]"
+        className="size-[var(--bh-select-company-icon-size)]"
         fill="none"
         focusable="false"
         viewBox="0 0 18 18"
@@ -144,7 +144,7 @@ function SelectItemCompanyLogo({
           stroke="currentColor"
           strokeLinecap="round"
           strokeWidth="2.4"
-          opacity="0.7"
+          opacity="var(--bh-opacity-70)"
         />
       </svg>
     </span>
@@ -166,8 +166,8 @@ function SelectItemPaymentIcon({
       )}
       {...props}
     >
-      <span className="absolute start-[7px] top-1/2 size-[9px] -translate-y-1/2 rounded-[var(--bh-radius-full)] bg-[var(--bh-bg-accent-red-default)]" />
-      <span className="absolute end-[7px] top-1/2 size-[9px] -translate-y-1/2 rounded-[var(--bh-radius-full)] bg-[var(--bh-bg-accent-blue-default)] mix-blend-multiply" />
+      <span className="absolute start-[var(--bh-select-payment-mark-offset)] top-1/2 size-[var(--bh-select-payment-mark-size)] -translate-y-1/2 rounded-[var(--bh-radius-full)] bg-[var(--bh-bg-accent-red-default)]" />
+      <span className="absolute end-[var(--bh-select-payment-mark-offset)] top-1/2 size-[var(--bh-select-payment-mark-size)] -translate-y-1/2 rounded-[var(--bh-radius-full)] bg-[var(--bh-bg-accent-blue-default)] mix-blend-multiply" />
     </span>
   )
 }

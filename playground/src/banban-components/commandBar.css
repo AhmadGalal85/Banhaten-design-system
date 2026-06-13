@@ -1,47 +1,64 @@
 .ds-command-bar {
-  --command-bg-raised: var(--bh-bg-raised, #ffffff);
-  --command-bg-neutral-soft: var(--bh-bg-neutral-soft, rgba(88, 123, 140, 0.13));
-  --command-bg-neutral-subtle: var(--bh-bg-neutral-subtle, rgba(88, 123, 140, 0.1));
-  --command-border-default: var(--bh-border-default, rgba(22, 64, 112, 0.15));
-  --command-border-input: var(--bh-border-input, rgba(22, 64, 112, 0.15));
-  --command-border-subtle: var(--bh-border-subtle, rgba(55, 83, 122, 0.13));
-  --command-content-default: var(--bh-content-default, #101b2e);
-  --command-content-muted: var(--bh-content-muted, #7f8c9e);
-  --command-content-subtle: var(--bh-content-subtle, #4e596e);
-  --command-control-default: var(--bh-control-default, 8px);
-  --command-input-default: var(--bh-interactive-input-default, #ffffff);
-  --command-interactive-hover: var(--bh-interactive-ghost-hover, rgba(88, 123, 140, 0.07));
-  --command-interactive-secondary: var(--bh-interactive-secondary-default, #f9fbfc);
-  --command-interactive-soft: var(--bh-interactive-soft-default, rgba(88, 123, 140, 0.1));
-  --command-radius-3xl: var(--bh-radius-3xl-16, 16px);
-  --command-radius-full: var(--bh-radius-full, 9999px);
-  --command-radius-lg: var(--bh-radius-lg-8, 8px);
-  --command-radius-md: var(--bh-radius-md-6, 6px);
-  --command-space-xs: var(--bh-space-xs-4, 4px);
-  --command-space-sm: var(--bh-space-sm-6, 6px);
-  --command-space-md: var(--bh-space-md-8, 8px);
-  --command-space-xl: var(--bh-space-xl-12, 12px);
-  --command-space-3xl: var(--bh-space-3xl-16, 16px);
-  --command-space-4xl: var(--bh-space-4xl-20, 20px);
-  --command-space-5xl: var(--bh-space-5xl-24, 24px);
-  --command-space-10xl: var(--bh-space-10xl-80, 80px);
+  --command-bg-raised: var(--bh-bg-raised);
+  --command-bg-neutral-soft: var(--bh-bg-neutral-soft);
+  --command-bg-neutral-subtle: var(--bh-bg-neutral-subtle);
+  --command-border-default: var(--bh-border-default);
+  --command-border-input: var(--bh-border-input);
+  --command-border-subtle: var(--bh-border-subtle);
+  --command-content-default: var(--bh-content-default);
+  --command-content-muted: var(--bh-content-muted);
+  --command-content-subtle: var(--bh-content-subtle);
+  --command-control-default: var(--bh-control-default);
+  --command-input-default: var(--bh-interactive-input-default);
+  --command-interactive-hover: var(--bh-interactive-ghost-hover);
+  --command-interactive-secondary: var(--bh-interactive-secondary-default);
+  --command-interactive-soft: var(--bh-interactive-soft-default);
+  --command-radius-3xl: var(--bh-radius-3xl-16);
+  --command-radius-full: var(--bh-radius-full);
+  --command-radius-lg: var(--bh-radius-lg-8);
+  --command-radius-md: var(--bh-radius-md-6);
+  --command-space-xs: var(--bh-space-xs-4);
+  --command-space-sm: var(--bh-space-sm-6);
+  --command-space-md: var(--bh-space-md-8);
+  --command-space-xl: var(--bh-space-xl-12);
+  --command-space-3xl: var(--bh-space-3xl-16);
+  --command-space-4xl: var(--bh-space-4xl-20);
+  --command-space-5xl: var(--bh-space-5xl-24);
+  --command-space-10xl: var(--bh-space-10xl-80);
+  --command-width-desktop: calc(var(--bh-space-18xl-320) + var(--bh-space-18xl-320));
+  --command-width-mobile: calc(var(--bh-space-19xl-384) - var(--bh-space-md-8) - var(--bh-space-xxxs-1));
+  --command-height-mobile: calc(var(--bh-space-19xl-384) + var(--bh-space-19xl-384) + var(--bh-space-7xl-40) + var(--bh-space-xs-4));
+  --command-height-default: calc(var(--bh-space-8xl-48) + var(--bh-space-xl-12));
+  --command-height-recent: calc(var(--bh-space-19xl-384) + var(--bh-space-18xl-320) + var(--bh-space-xs-4));
+  --command-height-results: calc(var(--bh-space-19xl-384) + var(--bh-space-18xl-320));
+  --command-height-empty: calc(var(--bh-space-18xl-320) - var(--bh-space-xs-4));
+  --command-content-height-recent: calc(var(--bh-space-19xl-384) + var(--bh-space-14xl-192) + var(--bh-space-5xl-24));
+  --command-content-height-results: calc(var(--bh-space-19xl-384) + var(--bh-space-14xl-192) + var(--bh-space-4xl-20));
+  --command-search-mobile-height: var(--bh-space-8xl-48);
+  --command-item-height: calc(var(--bh-space-8xl-48) + var(--bh-space-md-8));
+  --command-icon-size: var(--bh-space-6xl-32);
+  --command-close-size: var(--bh-space-5xl-24);
+  --command-shortcut-min-width: calc(var(--bh-space-5xl-24) + var(--bh-space-xs-4));
+  --command-tag-height: calc(var(--bh-space-6xl-32) + var(--bh-space-xs-4));
+  --command-empty-mobile-padding: calc(var(--bh-space-13xl-160) + var(--bh-space-5xl-24));
+  --command-shadow-surface: var(--shadow-component-default);
 
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  width: 640px;
-  max-width: 640px;
+  width: var(--command-width-desktop);
+  max-width: var(--command-width-desktop);
   overflow: hidden;
-  border: 1px solid var(--command-border-subtle);
+  border: var(--bh-space-xxxs-1) solid var(--command-border-subtle);
   background: var(--command-bg-raised);
   color: var(--command-content-default);
-  font-family: var(--bh-font-family, "Inter"), Arial, sans-serif;
-  font-size: 15px;
+  font-family: var(--bh-font-family);
+  font-size: var(--bh-text-body-md-regular-font-size);
   font-style: normal;
-  font-weight: 400;
-  letter-spacing: 0;
-  line-height: 24px;
+  font-weight: var(--bh-text-body-md-regular-font-weight);
+  letter-spacing: var(--bh-text-body-md-regular-letter-spacing);
+  line-height: var(--bh-text-body-md-regular-line-height);
 }
 
 .ds-command-bar *,
@@ -61,35 +78,35 @@
 
 .ds-command-bar--desktop {
   border-radius: var(--command-radius-3xl);
-  box-shadow: 0 10px 10px -5px rgba(15, 17, 20, 0.06), 0 20px 25px -5px rgba(15, 17, 20, 0.08);
+  box-shadow: var(--command-shadow-surface);
 }
 
 .ds-command-bar--mobile {
-  width: 375px;
-  height: 812px;
-  max-width: 375px;
+  width: var(--command-width-mobile);
+  height: var(--command-height-mobile);
+  max-width: var(--command-width-mobile);
   border-radius: 0;
   box-shadow: none;
 }
 
 .ds-command-bar--desktop.ds-command-bar--default {
-  height: 60px;
+  height: var(--command-height-default);
 }
 
 .ds-command-bar--desktop.ds-command-bar--recent {
-  height: 708px;
+  height: var(--command-height-recent);
 }
 
 .ds-command-bar--desktop.ds-command-bar--results {
-  height: 704px;
+  height: var(--command-height-results);
 }
 
 .ds-command-bar--desktop.ds-command-bar--no-result {
-  height: 316px;
+  height: var(--command-height-empty);
 }
 
 .ds-command-bar--rtl {
-  font-family: var(--bh-font-family-arabic, "Noto Sans Arabic"), var(--bh-font-family, "Inter"), Arial, sans-serif;
+  font-family: var(--bh-font-family);
 }
 
 .ds-command-bar__input-wrap {
@@ -100,7 +117,7 @@
 .ds-command-bar__search {
   appearance: none;
   width: 100%;
-  min-height: 60px;
+  min-height: var(--command-height-default);
   border: 0;
   display: flex;
   align-items: center;
@@ -118,12 +135,12 @@
 }
 
 .ds-command-bar__search--divider {
-  border-bottom: 1px solid var(--command-border-input);
+  border-bottom: var(--bh-space-xxxs-1) solid var(--command-border-input);
 }
 
 .ds-command-bar--mobile .ds-command-bar__search {
-  min-height: 48px;
-  border: 1px solid var(--command-border-input);
+  min-height: var(--command-search-mobile-height);
+  border: var(--bh-space-xxxs-1) solid var(--command-border-input);
   border-radius: var(--command-radius-lg);
   background: var(--command-input-default);
   padding: var(--command-space-xl);
@@ -148,7 +165,7 @@
   flex: 1 0 0;
   min-width: 0;
   overflow: hidden;
-  line-height: 24px;
+  line-height: var(--bh-text-body-md-regular-line-height);
   text-align: start;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -164,8 +181,8 @@
 }
 
 .ds-command-bar__shortcut {
-  min-width: 28px;
-  border: 1px solid var(--command-border-default);
+  min-width: var(--command-shortcut-min-width);
+  border: var(--bh-space-xxxs-1) solid var(--command-border-default);
   border-radius: var(--command-radius-md);
   display: inline-flex;
   flex: 0 0 auto;
@@ -174,17 +191,17 @@
   background: var(--command-interactive-soft);
   color: var(--command-content-subtle);
   font-family: inherit;
-  font-size: 15px;
+  font-size: var(--bh-text-body-md-regular-font-size);
   font-style: normal;
-  font-weight: 400;
-  line-height: 24px;
-  padding: 2px var(--command-space-sm);
+  font-weight: var(--bh-text-body-md-regular-font-weight);
+  line-height: var(--bh-text-body-md-regular-line-height);
+  padding: var(--bh-space-xxs-2) var(--command-space-sm);
 }
 
 .ds-command-bar__close {
   appearance: none;
-  width: 24px;
-  height: 24px;
+  width: var(--command-close-size);
+  height: var(--command-close-size);
   border: 0;
   border-radius: var(--command-radius-full);
   display: inline-grid;
@@ -200,8 +217,8 @@
 .ds-command-bar__search:focus-visible,
 .ds-command-bar__item:focus-visible,
 .ds-command-bar__tag:focus-visible {
-  outline: 2px solid #245ded;
-  outline-offset: 2px;
+  outline: var(--bh-space-xxs-2) solid var(--bh-border-focus);
+  outline-offset: var(--bh-space-xxs-2);
 }
 
 .ds-command-bar__content {
@@ -211,11 +228,11 @@
 }
 
 .ds-command-bar--desktop.ds-command-bar--recent .ds-command-bar__content {
-  height: 600px;
+  height: var(--command-content-height-recent);
 }
 
 .ds-command-bar--desktop.ds-command-bar--results .ds-command-bar__content {
-  height: 596px;
+  height: var(--command-content-height-results);
 }
 
 .ds-command-bar--mobile .ds-command-bar__content {
@@ -252,7 +269,7 @@
   flex: 1 0 0;
   min-width: 0;
   color: var(--command-content-subtle);
-  line-height: 24px;
+  line-height: var(--bh-text-body-md-regular-line-height);
   text-align: start;
 }
 
@@ -270,7 +287,7 @@
 .ds-command-bar__item {
   appearance: none;
   width: 100%;
-  min-height: 56px;
+  min-height: var(--command-item-height);
   border: 0;
   border-radius: var(--command-radius-lg);
   display: flex;
@@ -291,8 +308,8 @@
 
 .ds-command-bar__icon-wrap,
 .ds-command-bar__avatar {
-  width: 32px;
-  height: 32px;
+  width: var(--command-icon-size);
+  height: var(--command-icon-size);
   border-radius: var(--command-radius-md);
   display: inline-grid;
   flex: 0 0 auto;
@@ -301,17 +318,17 @@
 
 .ds-command-bar__icon-wrap {
   background: var(--command-bg-neutral-soft);
-  color: #5e6d82;
+  color: var(--command-content-subtle);
 }
 
 .ds-command-bar__avatar {
   overflow: hidden;
-  border: 1px solid var(--command-border-subtle);
+  border: var(--bh-space-xxxs-1) solid var(--command-border-subtle);
   border-radius: var(--command-radius-full);
   background:
-    radial-gradient(circle at 42% 34%, #f0d8bb 0 10%, transparent 11%),
-    radial-gradient(circle at 52% 42%, #9d6f55 0 20%, transparent 21%),
-    linear-gradient(135deg, #183153, #213f6a 42%, #0d1726);
+    radial-gradient(circle at 42% 34%, var(--bh-bg-accent-amber-soft) 0 10%, transparent 11%),
+    radial-gradient(circle at 52% 42%, var(--bh-bg-accent-amber-default) 0 20%, transparent 21%),
+    linear-gradient(135deg, var(--bh-bg-inverse), var(--bh-bg-brand-strong) 42%, var(--bh-bg-always-dark));
 }
 
 .ds-command-bar__item-copy {
@@ -327,9 +344,9 @@
   width: 100%;
   overflow: hidden;
   color: var(--command-content-default);
-  font-size: 15px;
-  font-weight: 500;
-  line-height: 24px;
+  font-size: var(--bh-text-body-md-medium-font-size);
+  font-weight: var(--bh-text-body-md-medium-font-weight);
+  line-height: var(--bh-text-body-md-medium-line-height);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -338,9 +355,9 @@
   width: 100%;
   overflow: hidden;
   color: var(--command-content-subtle);
-  font-size: 12px;
-  font-weight: 400;
-  line-height: 16px;
+  font-size: var(--bh-text-body-2xs-regular-font-size);
+  font-weight: var(--bh-text-body-2xs-regular-font-weight);
+  line-height: var(--bh-text-body-2xs-regular-line-height);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -370,8 +387,8 @@
 
 .ds-command-bar__tag {
   appearance: none;
-  height: 36px;
-  border: 1px solid var(--command-border-default);
+  height: var(--command-tag-height);
+  border: var(--bh-space-xxxs-1) solid var(--command-border-default);
   border-radius: var(--command-control-default);
   display: inline-flex;
   flex: 0 0 auto;
@@ -380,9 +397,9 @@
   background: var(--command-interactive-secondary);
   color: var(--command-content-default);
   cursor: pointer;
-  font-size: 15px;
-  font-weight: 500;
-  line-height: 24px;
+  font-size: var(--bh-text-body-md-medium-font-size);
+  font-weight: var(--bh-text-body-md-medium-font-weight);
+  line-height: var(--bh-text-body-md-medium-line-height);
   padding-inline: var(--command-space-xl);
   text-align: center;
   white-space: nowrap;
@@ -398,7 +415,7 @@
 
 .ds-command-bar--mobile .ds-command-bar__empty {
   align-items: start;
-  padding-top: 184px;
+  padding-top: var(--command-empty-mobile-padding);
 }
 
 .ds-command-bar__empty-wrap {
@@ -409,9 +426,9 @@
 }
 
 .ds-command-bar__empty-icon {
-  width: 40px;
-  height: 40px;
-  border: 1px solid var(--command-border-subtle);
+  width: var(--bh-space-7xl-40);
+  height: var(--bh-space-7xl-40);
+  border: var(--bh-space-xxxs-1) solid var(--command-border-subtle);
   border-radius: var(--command-radius-full);
   display: grid;
   place-items: center;
@@ -421,20 +438,20 @@
 
 .ds-command-bar__empty-wrap strong {
   color: var(--command-content-default);
-  font-size: 17px;
-  font-weight: 500;
-  line-height: 28px;
+  font-size: var(--bh-text-body-lg-medium-font-size);
+  font-weight: var(--bh-text-body-lg-medium-font-weight);
+  line-height: var(--bh-text-body-lg-medium-line-height);
 }
 
 .ds-command-bar__empty-wrap span:last-child {
   color: var(--command-content-subtle);
-  font-size: 15px;
-  line-height: 24px;
+  font-size: var(--bh-text-body-md-regular-font-size);
+  line-height: var(--bh-text-body-md-regular-line-height);
 }
 
 .ds-command-bar__footer {
   width: 100%;
-  border-top: 1px solid var(--command-border-subtle);
+  border-top: var(--bh-space-xxxs-1) solid var(--command-border-subtle);
   display: flex;
   align-items: center;
   background: var(--command-bg-raised);

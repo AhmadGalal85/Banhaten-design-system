@@ -52,8 +52,8 @@ const textareaSurface = cva(
     "relative flex w-full rounded-[var(--bh-textarea-radius)]",
     "min-h-[var(--bh-textarea-min-height)] p-[var(--bh-textarea-padding)]",
     "transition-[background-color,box-shadow]",
-    "[--bh-textarea-border:var(--bh-border-input)] [--shadow-textarea:inset_0px_0px_0px_1px_var(--bh-textarea-border,var(--bh-border-input)),var(--shadow-component-default)]",
-    "after:pointer-events-none after:absolute after:inset-[-1px] after:rounded-[var(--bh-textarea-radius)] after:border-4 after:border-[var(--bh-border-focus)] after:opacity-0 after:content-['']",
+    "[--bh-textarea-border:var(--bh-border-input)] [--shadow-textarea:inset_0px_0px_0px_var(--bh-border-width-default)_var(--bh-textarea-border,var(--bh-border-input)),var(--shadow-component-default)]",
+    "after:pointer-events-none after:absolute after:inset-[var(--bh-textarea-focus-ring-inset)] after:rounded-[var(--bh-textarea-radius)] after:border-[length:var(--bh-textarea-focus-ring-width)] after:border-[var(--bh-border-focus)] after:opacity-0 after:content-['']",
     "focus-within:after:opacity-[var(--bh-opacity-30)]",
   ],
   {
@@ -68,7 +68,7 @@ const textareaSurface = cva(
         filled:
           "bg-[var(--bh-interactive-input-default)] [box-shadow:var(--shadow-textarea)]",
         disabled:
-          "bg-[var(--bh-interactive-input-disabled)] [box-shadow:inset_0px_0px_0px_1px_var(--bh-border-disabled)] after:hidden",
+          "bg-[var(--bh-interactive-input-disabled)] [box-shadow:inset_0px_0px_0px_var(--bh-border-width-default)_var(--bh-border-disabled)] after:hidden",
       },
       invalid: {
         true:
@@ -504,7 +504,7 @@ function TextareaTagAvatar({
     <span
       data-slot="textarea-tag-avatar"
       className={cn(
-        "flex size-[var(--bh-textarea-tag-avatar-size)] shrink-0 items-center justify-center overflow-hidden rounded-[var(--bh-radius-full)] border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-accent-blue-soft)] text-[9px] font-[var(--bh-font-weight-semibold)] leading-none text-[var(--bh-content-accent-blue-strong)]",
+        "flex size-[var(--bh-textarea-tag-avatar-size)] shrink-0 items-center justify-center overflow-hidden rounded-[var(--bh-radius-full)] border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-accent-blue-soft)] text-[length:var(--bh-textarea-tag-avatar-font-size)] font-[var(--bh-font-weight-semibold)] leading-none text-[var(--bh-content-accent-blue-strong)]",
         disabled && "opacity-[var(--bh-opacity-50)]"
       )}
     >
@@ -532,9 +532,9 @@ function TextareaIcon({
         "flex size-[var(--bh-textarea-icon-size)] shrink-0 items-center justify-center",
         className
       )}
-    >
+      >
       <svg
-        className="size-[13.333px]"
+        className="size-[var(--bh-textarea-helper-icon-size)]"
         fill="none"
         focusable="false"
         viewBox="0 0 13.3333 13.3333"
@@ -567,10 +567,10 @@ function CloseIcon() {
   return (
     <span
       aria-hidden="true"
-      className="flex size-[12px] items-center justify-center"
+      className="flex size-[var(--bh-textarea-close-button-size)] items-center justify-center"
     >
       <svg
-        className="size-[6.364px]"
+        className="size-[var(--bh-textarea-close-icon-size)]"
         fill="none"
         focusable="false"
         viewBox="0 0 6.36398 6.36394"

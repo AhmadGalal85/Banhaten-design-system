@@ -140,7 +140,7 @@
   --tag-bg: var(--bh-bg-muted);
   --tag-border: var(--bh-border-subtle);
   --tag-color: var(--bh-content-muted);
-  opacity: 0.72;
+  opacity: var(--bh-opacity-tag-muted);
 }
 
 .ds-tag[dir="rtl"] {

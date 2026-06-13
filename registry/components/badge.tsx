@@ -69,7 +69,7 @@ const badgeVariants = cva(
     "inline-flex min-w-0 shrink-0 items-center justify-center whitespace-nowrap",
     "rounded-[var(--bh-radius-full)] border border-transparent outline-none",
     "transition-[background-color,border-color,color,box-shadow]",
-    "focus-visible:border-[var(--bh-border-focus)] focus-visible:ring-[3px] focus-visible:ring-[var(--ring)]",
+    "focus-visible:border-[var(--bh-border-focus)] focus-visible:ring-[length:var(--bh-badge-focus-ring-width)] focus-visible:ring-[var(--ring)]",
     "aria-invalid:border-[var(--bh-border-focus-danger)] aria-invalid:ring-[var(--danger-ring)]",
     "[&_svg]:pointer-events-none [&_svg]:size-[var(--bh-space-3xl-16)] [&_svg]:shrink-0",
     "rtl:[&_svg[data-rtl-flip='true']]:-scale-x-100",
@@ -78,7 +78,7 @@ const badgeVariants = cva(
     variants: {
       badgeStyle: {
         light: "border-transparent",
-        outline: "border-[1.5px] bg-transparent",
+        outline: "border-[length:var(--bh-badge-outline-border-width)] bg-transparent",
         solid: "border-transparent",
       },
       color: {

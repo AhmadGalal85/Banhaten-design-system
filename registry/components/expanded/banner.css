@@ -1,22 +1,29 @@
 .ds-banner {
-  --banner-bg-brand: var(--bh-bg-brand-default, #3276ff);
-  --banner-bg-brand-soft: var(--bh-bg-brand-soft, #d6eaff);
-  --banner-bg-muted: var(--bh-bg-muted, #f2f4f5);
-  --banner-bg-white: var(--bh-bg-always-white, #ffffff);
-  --banner-border-subtle: var(--bh-border-subtle, rgba(55, 83, 122, 0.13));
-  --banner-border-input: var(--bh-border-input, rgba(22, 64, 112, 0.15));
-  --banner-content-default: var(--bh-content-default, #101b2e);
-  --banner-content-muted: var(--bh-content-muted, #7f8c9e);
-  --banner-content-inverse: var(--bh-content-inverse, #ffffff);
-  --banner-content-link: var(--bh-content-link, #245ded);
-  --banner-radius-control: var(--bh-control-default, var(--bh-radius-lg-8, 8px));
-  --banner-radius-floating: var(--bh-radius-xl-10, 10px);
-  --banner-space-xxs: var(--bh-space-xxs-2, 2px);
-  --banner-space-xs: var(--bh-space-xs-4, 4px);
-  --banner-space-md: var(--bh-space-md-8, 8px);
-  --banner-space-lg: var(--bh-space-lg-10, 10px);
-  --banner-space-xl: var(--bh-space-xl-12, 12px);
-  --banner-space-3xl: var(--bh-space-3xl-16, 16px);
+  --banner-bg-brand: var(--bh-bg-brand-default);
+  --banner-bg-brand-soft: var(--bh-bg-brand-soft);
+  --banner-bg-muted: var(--bh-bg-muted);
+  --banner-bg-white: var(--bh-bg-always-white);
+  --banner-border-subtle: var(--bh-border-subtle);
+  --banner-border-input: var(--bh-border-input);
+  --banner-content-default: var(--bh-content-default);
+  --banner-content-muted: var(--bh-content-muted);
+  --banner-content-inverse: var(--bh-content-inverse);
+  --banner-content-link: var(--bh-content-link);
+  --banner-radius-control: var(--bh-control-default);
+  --banner-radius-floating: var(--bh-radius-xl-10);
+  --banner-space-xxs: var(--bh-space-xxs-2);
+  --banner-space-xs: var(--bh-space-xs-4);
+  --banner-space-md: var(--bh-space-md-8);
+  --banner-space-lg: var(--bh-space-lg-10);
+  --banner-space-xl: var(--bh-space-xl-12);
+  --banner-space-3xl: var(--bh-space-3xl-16);
+  --banner-height-slim: var(--bh-space-8xl-48);
+  --banner-height-default: calc(var(--bh-space-8xl-48) + var(--bh-space-xl-12));
+  --banner-height-title: calc(var(--bh-space-8xl-48) + var(--bh-space-xs-4));
+  --banner-control-height: calc(var(--bh-space-6xl-32) + var(--bh-space-xs-4));
+  --banner-input-width: var(--bh-input-width);
+  --banner-shadow-floating: var(--shadow-component-default);
+  --banner-shadow-control: var(--shadow-button-raised);
 
   box-sizing: border-box;
   position: relative;
@@ -25,19 +32,19 @@
   justify-content: center;
   gap: var(--banner-space-3xl);
   width: 100%;
-  min-height: 48px;
+  min-height: var(--banner-height-slim);
   height: 100%;
   padding: var(--banner-space-xl) var(--banner-space-3xl);
-  border: 1px solid transparent;
+  border: var(--bh-space-xxxs-1) solid transparent;
   border-radius: 0;
   background: var(--banner-bg);
   color: var(--banner-fg);
-  font-family: var(--bh-font-family, "Inter"), Arial, sans-serif;
-  font-size: 15px;
+  font-family: var(--bh-font-family);
+  font-size: var(--bh-text-body-md-medium-font-size);
   font-style: normal;
-  font-weight: 500;
-  line-height: 24px;
-  letter-spacing: 0;
+  font-weight: var(--bh-text-body-md-medium-font-weight);
+  line-height: var(--bh-text-body-md-medium-line-height);
+  letter-spacing: var(--bh-text-body-md-medium-letter-spacing);
 }
 
 .ds-banner *,
@@ -53,15 +60,15 @@
 .ds-banner--single-action,
 .ds-banner--input {
   justify-content: space-between;
-  min-height: 60px;
+  min-height: var(--banner-height-default);
 }
 
 .ds-banner--single-action-inline {
-  min-height: 60px;
+  min-height: var(--banner-height-default);
 }
 
 .ds-banner--title-description.ds-banner--slim {
-  min-height: 52px;
+  min-height: var(--banner-height-title);
 }
 
 .ds-banner--brand {
@@ -79,7 +86,7 @@
   --banner-action-bg: var(--banner-bg-white);
   --banner-action-fg: var(--banner-content-default);
   --banner-link-fg: var(--banner-content-link);
-  --banner-icon-fg: var(--bh-content-subtle, #4e596e);
+  --banner-icon-fg: var(--bh-content-subtle);
   border-color: var(--banner-border-subtle);
 }
 
@@ -96,7 +103,7 @@
 .ds-banner--floating.ds-banner--brand.ds-banner--single-action-inline,
 .ds-banner--floating.ds-banner--brand.ds-banner--input,
 .ds-banner--floating.ds-banner--brand.ds-banner--title-description {
-  box-shadow: 0 1.75px 4px -1px rgba(15, 17, 20, 0.1);
+  box-shadow: var(--banner-shadow-floating);
 }
 
 .ds-banner__main,
@@ -146,8 +153,8 @@
 
 .ds-banner__icon-wrap,
 .ds-banner__icon {
-  width: 20px;
-  height: 20px;
+  width: var(--bh-space-4xl-20);
+  height: var(--bh-space-4xl-20);
 }
 
 .ds-banner__icon,
@@ -164,7 +171,7 @@
 .ds-banner__link,
 .ds-banner__action,
 .ds-banner__input {
-  letter-spacing: 0;
+  letter-spacing: var(--bh-text-body-md-medium-letter-spacing);
   white-space: nowrap;
   word-break: break-word;
 }
@@ -176,22 +183,22 @@
 
 .ds-banner__message {
   gap: var(--banner-space-xs);
-  font-size: 15px;
-  line-height: 24px;
+  font-size: var(--bh-text-body-md-medium-font-size);
+  line-height: var(--bh-text-body-md-medium-line-height);
 }
 
 .ds-banner__title {
-  font-weight: 600;
+  font-weight: var(--bh-font-weight-semibold);
 }
 
 .ds-banner__separator {
-  font-size: 17px;
-  font-weight: 500;
-  line-height: 28px;
+  font-size: var(--bh-text-body-lg-medium-font-size);
+  font-weight: var(--bh-text-body-lg-medium-font-weight);
+  line-height: var(--bh-text-body-lg-medium-line-height);
 }
 
 .ds-banner__description {
-  font-weight: 400;
+  font-weight: var(--bh-font-weight-regular);
 }
 
 .ds-banner__link,
@@ -202,9 +209,9 @@
   border: 0;
   cursor: pointer;
   font-family: inherit;
-  font-size: 15px;
-  font-weight: 500;
-  line-height: 24px;
+  font-size: var(--bh-text-body-md-medium-font-size);
+  font-weight: var(--bh-text-body-md-medium-font-weight);
+  line-height: var(--bh-text-body-md-medium-line-height);
 }
 
 .ds-banner__link {
@@ -219,14 +226,12 @@
   align-items: center;
   justify-content: center;
   min-width: 0;
-  height: 36px;
+  height: var(--banner-control-height);
   padding: var(--banner-space-md) var(--banner-space-xl);
   border-radius: var(--banner-radius-control);
   background: var(--banner-action-bg);
   color: var(--banner-action-fg);
-  box-shadow:
-    0 1px 2px rgba(15, 17, 20, 0.05),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.08);
+  box-shadow: var(--banner-shadow-control);
 }
 
 .ds-banner--single-action-inline .ds-banner__link {
@@ -234,18 +239,18 @@
 }
 
 .ds-banner__close {
-  width: 16px;
-  height: 16px;
+  width: var(--banner-space-3xl);
+  height: var(--banner-space-3xl);
   padding: 0;
-  border-radius: 9999px;
+  border-radius: var(--bh-radius-full);
   background: transparent;
   color: var(--banner-icon-fg);
   box-shadow: none;
 }
 
 .ds-banner__close-icon {
-  width: 16px;
-  height: 16px;
+  width: var(--banner-space-3xl);
+  height: var(--banner-space-3xl);
 }
 
 .ds-banner--slim > .ds-banner__close,
@@ -257,51 +262,49 @@
 }
 
 .ds-banner__input {
-  width: 320px;
-  height: 36px;
+  width: var(--banner-input-width);
+  height: var(--banner-control-height);
   min-width: 0;
-  border: 1px solid var(--banner-border-input);
+  border: var(--bh-space-xxxs-1) solid var(--banner-border-input);
   border-radius: var(--banner-radius-control);
   background: var(--banner-bg-white);
   color: var(--banner-content-default);
   padding: 0 var(--banner-space-lg);
   font-family: inherit;
-  font-size: 15px;
-  font-weight: 400;
-  line-height: 24px;
-  box-shadow:
-    0 1px 1px rgba(15, 17, 20, 0.05),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.08);
+  font-size: var(--bh-text-body-md-regular-font-size);
+  font-weight: var(--bh-text-body-md-regular-font-weight);
+  line-height: var(--bh-text-body-md-regular-line-height);
+  box-shadow: var(--shadow-input);
 }
 
 .ds-banner__input::placeholder {
   color: var(--banner-content-muted);
-  opacity: 1;
+  opacity: var(--bh-opacity-100);
 }
 
 .ds-banner__link:focus-visible,
 .ds-banner__action:focus-visible,
 .ds-banner__close:focus-visible,
 .ds-banner__input:focus-visible {
-  outline: 2px solid var(--banner-content-link);
-  outline-offset: 2px;
+  outline: var(--banner-space-xxs) solid var(--banner-content-link);
+  outline-offset: var(--banner-space-xxs);
 }
 
 .ds-banner--rtl {
-  font-family: var(--bh-font-family-arabic, "Noto Sans Arabic"), var(--bh-font-family, "Inter"), Arial, sans-serif;
+  font-family: var(--bh-font-family);
 }
 
 .ds-banner--rtl.ds-banner--title .ds-banner__title-only {
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 16px;
+  font-size: var(--bh-text-body-2xs-medium-font-size);
+  font-weight: var(--bh-text-body-2xs-medium-font-weight);
+  line-height: var(--bh-text-body-2xs-medium-line-height);
   text-align: right;
 }
 
 .ds-banner--rtl .ds-banner__description {
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 16px;
+  font-size: var(--bh-text-body-2xs-medium-font-size);
+  font-weight: var(--bh-text-body-2xs-medium-font-weight);
+  line-height: var(--bh-text-body-2xs-medium-line-height);
 }
 
 .ds-banner--rtl .ds-banner__title {

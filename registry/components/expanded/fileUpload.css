@@ -1,7 +1,7 @@
 .ds-file-upload {
   box-sizing: border-box;
   width: 100%;
-  max-width: 500px;
+  max-width: var(--bh-file-upload-root-max-width);
   display: grid;
   gap: var(--bh-space-xl-12);
   color: var(--bh-content-default);
@@ -16,7 +16,7 @@
 }
 
 .ds-file-upload--sm {
-  max-width: 343px;
+  max-width: var(--bh-file-upload-content-max-width);
 }
 
 .ds-file-upload__dropzone {
@@ -42,7 +42,7 @@
 }
 
 .ds-file-upload__dropzone[aria-disabled="true"] {
-  opacity: 0.6;
+  opacity: var(--bh-opacity-disabled-media);
 }
 
 .ds-file-upload__input {

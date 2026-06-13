@@ -84,7 +84,7 @@ const inputSurface = cva(
   [
     "group/input-surface relative flex w-full overflow-hidden rounded-[var(--bh-input-radius)]",
     "transition-[background-color,box-shadow]",
-    "[--bh-input-border:var(--bh-border-input)] [--shadow-input:inset_0px_0px_0px_1px_var(--bh-input-border,var(--bh-border-input)),var(--shadow-component-default)]",
+    "[--bh-input-border:var(--bh-border-input)] [--shadow-input:inset_0px_0px_0px_var(--bh-border-width-default)_var(--bh-input-border,var(--bh-border-input)),var(--shadow-component-default)]",
     "focus-within:shadow-[var(--shadow-input-focus-ring)]",
   ],
   {
@@ -105,7 +105,7 @@ const inputSurface = cva(
         error:
           "[--bh-input-border:var(--bh-border-danger-strong)] shadow-[var(--shadow-input)] focus-within:shadow-[var(--shadow-input)]",
         disabled:
-          "bg-[var(--bh-interactive-input-disabled)] shadow-[inset_0px_0px_0px_1px_var(--bh-border-disabled)]",
+          "bg-[var(--bh-interactive-input-disabled)] shadow-[inset_0px_0px_0px_var(--bh-border-width-default)_var(--bh-border-disabled)]",
       },
     },
     compoundVariants: [
@@ -552,7 +552,7 @@ function InputLeadingIcon({
         disabled && "text-[var(--bh-content-disabled)]"
       )}
     >
-      {icon || <span className="text-[15px] leading-none">@</span>}
+      {icon || <span className="text-[length:var(--bh-input-leading-symbol-font-size)] leading-none">@</span>}
     </span>
   )
 }

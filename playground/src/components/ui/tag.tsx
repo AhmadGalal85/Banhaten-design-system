@@ -14,7 +14,7 @@ const tagVariants = cva(
     "relative inline-flex min-w-0 shrink-0 items-center whitespace-nowrap border outline-none",
     "rounded-[var(--bh-control-default)] text-[var(--bh-content-default)]",
     "transition-[background-color,border-color,color,box-shadow]",
-    "after:pointer-events-none after:absolute after:inset-[-1px] after:rounded-[inherit] after:border-[3px] after:border-transparent after:content-['']",
+    "after:pointer-events-none after:absolute after:inset-[var(--bh-tag-focus-ring-inset)] after:rounded-[inherit] after:border-[length:var(--bh-tag-focus-ring-width)] after:border-transparent after:content-['']",
     "focus-visible:border-[var(--bh-border-brand-strong)] focus-visible:after:border-[var(--bh-border-focus)] focus-visible:after:opacity-[var(--bh-opacity-30)]",
     "rtl:[&_svg[data-rtl-flip='true']]:-scale-x-100",
   ],
@@ -54,7 +54,7 @@ const tagVariants = cva(
         default:
           "border-[var(--bh-border-default)] bg-[var(--bh-interactive-secondary-default)] hover:border-transparent hover:bg-[var(--bh-interactive-secondary-hover)]",
         active:
-          "border-[1.5px] border-[var(--bh-border-brand-strong)] bg-[var(--bh-bg-brand-subtle)] text-[var(--bh-content-brand-default)]",
+          "border-[length:var(--bh-tag-active-border-width)] border-[var(--bh-border-brand-strong)] bg-[var(--bh-bg-brand-subtle)] text-[var(--bh-content-brand-default)]",
         disabled:
           "pointer-events-none border-[var(--bh-border-disabled)] bg-[var(--bh-interactive-secondary-disabled)] text-[var(--bh-content-disabled)]",
       },
@@ -395,7 +395,7 @@ function TagCloseButton({
       disabled={disabled}
       type={type || "button"}
       className={cn(
-        "relative z-10 inline-flex size-[var(--bh-space-3xl-16)] shrink-0 items-center justify-center rounded-[var(--bh-radius-full)] text-current outline-none transition-[background-color,box-shadow]",
+        "relative z-[var(--bh-z-raised)] inline-flex size-[var(--bh-space-3xl-16)] shrink-0 items-center justify-center rounded-[var(--bh-radius-full)] text-current outline-none transition-[background-color,box-shadow]",
         "hover:bg-[var(--bh-interactive-ghost-hover)] focus-visible:shadow-[var(--shadow-button-focus)] disabled:pointer-events-none",
         offset && "ms-[var(--bh-space-xs-4)]",
         className

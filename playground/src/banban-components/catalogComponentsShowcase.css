@@ -62,11 +62,12 @@
 
 .catalog-showcase__upload-grid {
   display: grid;
-  grid-template-columns: minmax(320px, 500px) minmax(260px, 343px);
+  grid-template-columns: minmax(var(--bh-catalog-file-grid-min), var(--bh-catalog-file-grid-max)) minmax(var(--bh-catalog-file-preview-min), var(--bh-catalog-file-preview-max));
   gap: calc(var(--bh-space-xl-12) + var(--bh-space-sm-6));
   align-items: start;
 }
 
+/* Approved exception: media query breakpoints stay literal because CSS vars are not reliable in query conditions. */
 @media (max-width: 1100px) {
   .catalog-showcase,
   .catalog-showcase__upload-grid {

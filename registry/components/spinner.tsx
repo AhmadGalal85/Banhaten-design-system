@@ -8,7 +8,7 @@ function Spinner({ className, ...props }: React.ComponentProps<"svg">) {
       aria-hidden="true"
       data-slot="spinner"
       viewBox="0 0 24 24"
-      className={cn("size-4 animate-spin text-current", className)}
+      className={cn("size-[var(--bh-spinner-size)] animate-spin text-current", className)}
       {...props}
     >
       <circle
@@ -18,7 +18,7 @@ function Spinner({ className, ...props }: React.ComponentProps<"svg">) {
         fill="none"
         stroke="currentColor"
         strokeWidth="4"
-        opacity="0.25"
+        opacity="var(--bh-opacity-25)"
       />
       <path
         fill="currentColor"

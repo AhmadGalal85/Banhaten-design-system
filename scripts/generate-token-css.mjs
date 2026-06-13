@@ -3,6 +3,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { componentAliasDeclarations } from "./component-token-aliases.mjs";
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const tokensPath = path.join(repoRoot, "tokens", "banhaten.tokens.json");
@@ -115,23 +116,104 @@ function selectAliasDeclarations() {
     ["--bh-select-trigger-icon-color", "var(--bh-content-muted)"],
     [
       "--shadow-select-checkbox",
-      "inset 0px 0px 0px 1px var(--bh-select-checkbox-border, var(--bh-border-input)), var(--shadow-component-default)",
+      "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-checkbox-border, var(--bh-border-input)), var(--shadow-component-default)",
     ],
     [
       "--shadow-select-danger-focus-ring",
-      "inset 0px 0px 0px 1px var(--bh-select-trigger-border-error, var(--bh-border-danger-strong)), 0px 0px 0px 4px color-mix(in srgb, var(--bh-border-focus-danger) 30%, transparent)",
+      "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-trigger-border-error, var(--bh-border-danger-strong)), 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus-danger) 30%, transparent)",
     ],
     [
       "--shadow-select-focus-ring",
-      "inset 0px 0px 0px 1px var(--bh-select-trigger-border-focus, var(--bh-border-focus)), 0px 0px 0px 4px color-mix(in srgb, var(--bh-border-focus) 30%, transparent)",
+      "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-trigger-border-focus, var(--bh-border-focus)), 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 30%, transparent)",
     ],
     [
       "--shadow-select-menu",
-      "inset 0px 0px 0px 1px var(--bh-select-menu-border), var(--shadow-component-default)",
+      "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-menu-border), var(--shadow-component-default)",
     ],
     [
       "--shadow-select-trigger",
-      "inset 0px 0px 0px 1px var(--bh-select-trigger-border-current, var(--bh-select-trigger-border)), var(--shadow-component-default)",
+      "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-trigger-border-current, var(--bh-select-trigger-border)), var(--shadow-component-default)",
+    ],
+  ];
+}
+
+function darkShadowAliasDeclarations() {
+  return [
+    [
+      "--shadow-button-secondary",
+      "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-button-secondary-border, var(--bh-border-default)), var(--shadow-button-surface)",
+    ],
+    [
+      "--shadow-button-focus",
+      "0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 20%, transparent)",
+    ],
+    [
+      "--shadow-button-secondary-focus",
+      "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-button-secondary-focus-border, var(--bh-border-brand-strong)), var(--shadow-button-surface), var(--shadow-button-focus)",
+    ],
+    [
+      "--shadow-button-danger-focus",
+      "0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus-danger) 20%, transparent)",
+    ],
+    [
+      "--shadow-social-button",
+      "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-social-button-border, transparent), var(--shadow-component-default)",
+    ],
+    [
+      "--shadow-social-button-focus-ring",
+      "0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 30%, transparent)",
+    ],
+    [
+      "--shadow-button-group",
+      "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-button-group-border), var(--shadow-component-default)",
+    ],
+    [
+      "--shadow-button-group-focus-ring",
+      "0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 20%, transparent)",
+    ],
+    [
+      "--shadow-radio-card",
+      "inset 0px 0px 0px var(--bh-radio-card-border-width, var(--bh-border-width-default)) var(--bh-radio-card-border, var(--bh-border-default)), var(--shadow-radio-card-surface)",
+    ],
+    [
+      "--shadow-radio-card-disabled",
+      "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-border-disabled)",
+    ],
+    [
+      "--shadow-radio-control",
+      "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-radio-control-border, var(--bh-border-input)), var(--shadow-component-default)",
+    ],
+    [
+      "--shadow-checkbox-control",
+      "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-checkbox-control-border, var(--bh-border-input)), var(--shadow-component-default)",
+    ],
+    [
+      "--shadow-checkbox-card",
+      "inset 0px 0px 0px var(--bh-checkbox-card-border-width, var(--bh-border-width-default)) var(--bh-checkbox-card-border, var(--bh-border-subtle)), var(--shadow-component-default)",
+    ],
+    [
+      "--shadow-input",
+      "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-input-border, var(--bh-border-input)), var(--shadow-component-default)",
+    ],
+    [
+      "--shadow-input-focus-ring",
+      "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-border-focus), 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 30%, transparent)",
+    ],
+    [
+      "--shadow-menu",
+      "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-menu-border), var(--shadow-component-default)",
+    ],
+    [
+      "--shadow-slider-thumb-focus",
+      "var(--shadow-slider-thumb), 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 30%, transparent)",
+    ],
+    [
+      "--shadow-progress-slider-thumb-focus",
+      "0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 30%, transparent)",
+    ],
+    [
+      "--shadow-textarea",
+      "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-textarea-border, var(--bh-border-input)), var(--shadow-component-default)",
     ],
   ];
 }
@@ -228,7 +310,7 @@ function insertRuleBefore(css, marker, rule) {
 
 function findRule(css, selector, options = {}) {
   const marker = `${selector} {`;
-  let start = css.indexOf(marker);
+  let start = findMarker(css, marker);
 
   if (!selector.includes("\n")) {
     while (start !== -1) {
@@ -236,7 +318,7 @@ function findRule(css, selector, options = {}) {
         break;
       }
 
-      start = css.indexOf(marker, start + marker.length);
+      start = findMarker(css, marker, start + marker.length);
     }
   }
 
@@ -253,6 +335,15 @@ function findRule(css, selector, options = {}) {
   }
 
   return { start, open, close };
+}
+
+function findMarker(css, marker, fromIndex = 0) {
+  const start = css.indexOf(marker, fromIndex);
+  if (start !== -1 || !marker.includes("\n")) return start;
+
+  const normalizedLineEndingMarker = escapeRegExp(marker).replace(/\n/g, "\\r?\\n");
+  const match = new RegExp(normalizedLineEndingMarker).exec(css.slice(fromIndex));
+  return match ? fromIndex + match.index : -1;
 }
 
 function updateRule(css, selector, declarations, options = {}) {
@@ -374,6 +465,14 @@ function updateHeader(css, tokens) {
   );
 }
 
+function detectLineEnding(value) {
+  return value.includes("\r\n") ? "\r\n" : "\n";
+}
+
+function normalizeLineEndings(value, lineEnding) {
+  return value.replace(/\r?\n/g, lineEnding);
+}
+
 function generateCss(currentCss, tokens) {
   const defaultTheme = tokens.cssContract?.defaultTheme ?? "blue";
   const defaultRadius = tokens.cssContract?.defaultRadius ?? "default";
@@ -390,6 +489,7 @@ function generateCss(currentCss, tokens) {
     tokenDeclarations(tokens.tokens?.radius?.[defaultRadius]),
     shadcnAliasDeclarations(tokens),
     radiusAliasDeclarations(),
+    componentAliasDeclarations(),
   );
 
   css = removeRuleDeclarations(
@@ -420,6 +520,7 @@ function generateCss(currentCss, tokens) {
     `.dark,\n.dark[data-theme="${defaultTheme}"],\n.dark [data-theme="${defaultTheme}"]`,
     mergeDeclarations(
       tokenDeclarations(tokens.tokens?.colorMode?.dark),
+      darkShadowAliasDeclarations(),
       scopedAliasDeclarations(tokens),
     ),
   );
@@ -450,7 +551,10 @@ function generateCss(currentCss, tokens) {
 
 const tokens = readJson(tokensPath);
 const currentCss = readFileSync(cssPath, "utf8");
-const generatedCss = generateCss(currentCss, tokens);
+const generatedCss = normalizeLineEndings(
+  generateCss(currentCss, tokens),
+  detectLineEnding(currentCss),
+);
 
 if (args.has("--check")) {
   if (generatedCss !== currentCss) {

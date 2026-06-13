@@ -1,5 +1,5 @@
 {
-  "name": "banhaten-design-system",
+  "name": "banhaten",
   "version": "0.1.0",
   "description": "Banhaten design system: an Arabic and English-first React design system with shadcn-style component installation.",
   "type": "module",
@@ -22,9 +22,10 @@
     "playground:test": "npm --prefix playground run test",
     "registry:check": "node scripts/check-registry-mirrors.mjs",
     "registry:sync": "node scripts/check-registry-mirrors.mjs --write",
+    "components:tokens:check": "node scripts/check-component-token-usage.mjs",
     "smoke": "node src/cli/index.js list",
     "tokens:build": "node scripts/generate-token-css.mjs --write",
-    "tokens:check": "node scripts/generate-token-css.mjs --check && node scripts/check-token-contract.mjs"
+    "tokens:check": "node scripts/generate-token-css.mjs --check && node scripts/check-token-contract.mjs && npm run components:tokens:check"
   },
   "engines": {
     "node": ">=18.18"
@@ -35,7 +36,6 @@
     "tailwindcss": "^4.0.0"
   },
   "keywords": [
-    "banhaten-design-system",
     "banhaten",
     "design-system",
     "react",

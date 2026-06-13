@@ -39,14 +39,14 @@
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  width: min(600px, 100%);
+  width: min(var(--bh-timeline-narrow-width), 100%);
   min-width: 0;
 }
 
 .ds-timeline--horizontal {
   display: flex;
   align-items: flex-start;
-  width: min(1000px, 100%);
+  width: min(var(--bh-timeline-grid-width), 100%);
   min-width: 0;
 }
 
@@ -78,7 +78,7 @@
   gap: var(--timeline-space-lg);
   align-items: flex-start;
   min-width: 0;
-  width: 240px;
+  width: var(--bh-timeline-sidebar-width);
 }
 
 .ds-timeline-item--horizontal.ds-timeline-item--rtl {

@@ -17,13 +17,12 @@ type RadioCardDirection = "ltr" | "rtl"
 
 const radioCardVariants = cva(
   [
-    "group/radio-card relative inline-block w-[338px] max-w-full shrink-0",
+    "group/radio-card relative inline-block w-[var(--bh-radio-card-width)] max-w-full shrink-0",
     "rounded-[var(--bh-radius-xl-10)] p-[var(--bh-space-3xl-16)]",
     "bg-[var(--bh-radio-card-bg)] text-start shadow-[var(--shadow-radio-card-current)] outline-none",
     "transition-[background-color,box-shadow]",
     "[--bh-radio-card-bg:var(--bh-bg-raised)]",
     "[--bh-radio-card-border:var(--bh-border-default)]",
-    "[--bh-radio-card-border-width:1px]",
     "[--shadow-radio-card-current:var(--shadow-radio-card)]",
     "has-[:focus-visible]:[--bh-radio-card-border:var(--bh-border-brand-strong)]",
     "has-[:disabled]:pointer-events-none",
@@ -37,7 +36,7 @@ const radioCardVariants = cva(
         default:
           "hover:[--bh-radio-card-bg:var(--bh-bg-raised-hover)]",
         active:
-          "[--bh-radio-card-border:var(--bh-border-brand-strong)] [--bh-radio-card-border-width:2px]",
+          "[--bh-radio-card-border:var(--bh-border-brand-strong)] [--bh-radio-card-border-width:var(--bh-radio-card-border-width-active)]",
         disabled:
           "pointer-events-none [--bh-radio-card-bg:var(--bh-bg-raised)] [--bh-radio-card-border:var(--bh-border-disabled)] [--shadow-radio-card-current:var(--shadow-radio-card-disabled)]",
       },
@@ -489,11 +488,11 @@ function RadioCardIndicator({
     >
       <span
         className={cn(
-          "flex size-[var(--bh-space-3xl-16)] items-center justify-center rounded-[var(--bh-radius-full)] [--shadow-radio-control:inset_0px_0px_0px_1px_var(--bh-radio-control-border,var(--bh-border-input)),var(--shadow-component-default)]",
+          "flex size-[var(--bh-space-3xl-16)] items-center justify-center rounded-[var(--bh-radius-full)] [--shadow-radio-control:inset_0px_0px_0px_var(--bh-border-width-default)_var(--bh-radio-control-border,var(--bh-border-input)),var(--shadow-component-default)]",
           checked
             ? "bg-[var(--bh-interactive-radiobutton-default)] shadow-[var(--shadow-radio-control)] [--bh-radio-control-border:transparent]"
             : disabled
-              ? "bg-[var(--bh-bg-raised)] shadow-[inset_0px_0px_0px_1px_var(--bh-border-disabled)]"
+              ? "bg-[var(--bh-bg-raised)] shadow-[inset_0px_0px_0px_var(--bh-border-width-default)_var(--bh-border-disabled)]"
               : "bg-[var(--bh-bg-raised)] shadow-[var(--shadow-radio-control)] [--bh-radio-control-border:var(--bh-border-input)]"
         )}
       >
@@ -524,7 +523,7 @@ function RadioCardMedia({
           "shrink-0",
           (type === "with-avatar" || type === "company-icon") &&
             disabled &&
-            "opacity-60"
+            "opacity-[var(--bh-opacity-disabled-media)]"
         )}
       >
         {media}
@@ -569,18 +568,18 @@ function RadioCardPaymentIcon() {
   return (
     <span
       data-slot="radio-card-payment-icon"
-      className="flex h-[32px] w-[46px] shrink-0 items-center justify-center rounded-[var(--bh-radius-md-6)] bg-[var(--bh-bg-always-white)] shadow-[inset_0_0_0_1px_var(--bh-border-subtle)]"
+      className="flex h-[var(--bh-radio-card-payment-height)] w-[var(--bh-radio-card-payment-width)] shrink-0 items-center justify-center rounded-[var(--bh-radius-md-6)] bg-[var(--bh-bg-always-white)] shadow-[inset_0_0_0_var(--bh-border-width-default)_var(--bh-border-subtle)]"
     >
       <svg
         aria-hidden="true"
-        className="h-[11px] w-[33px]"
+        className="h-[var(--bh-radio-card-payment-logo-height)] w-[var(--bh-radio-card-payment-logo-width)]"
         fill="none"
         viewBox="0 0 33 11"
       >
         <path
           clipRule="evenodd"
           d="M8.05 10.344H5.263L3.174 2.256c-.1-.372-.31-.7-.62-.856C1.78 1.011.852.701 0 .544V.233h4.489c.62 0 1.084.468 1.162 1.011l1.084 5.834L9.52.233h2.71L8.05 10.344Zm5.728 0h-2.632L13.313.233h2.632l-2.167 10.111Zm5.572-7.31c.078-.544.542-.855 1.085-.855.852-.078 1.78.078 2.554.467l.465-2.177A7.09 7.09 0 0 0 21.055 0c-2.554 0-4.413 1.401-4.413 3.344 0 1.479 1.317 2.255 2.246 2.723 1.006.467 1.393.778 1.315 1.244 0 .7-.774 1.011-1.547 1.011-.93 0-1.86-.233-2.71-.622l-.465 2.178c.93.388 1.935.545 2.864.545 2.864.076 4.644-1.323 4.644-3.423 0-2.645-3.639-2.8-3.639-3.966Zm12.85 7.31L30.11.233h-2.245c-.464 0-.929.311-1.084.778l-3.87 9.333h2.71l.541-1.477h3.329l.31 1.477H32.2ZM28.253 2.956l.773 3.811H26.86l1.394-3.811Z"
-          fill="#172B85"
+          fill="var(--bh-radio-card-payment-logo-color)"
           fillRule="evenodd"
         />
       </svg>
@@ -593,8 +592,8 @@ function RadioCardAvatarPlaceholder({ disabled }: { disabled: boolean }) {
     <span
       data-slot="radio-card-avatar"
       className={cn(
-        "flex size-[var(--bh-space-7xl-40)] shrink-0 items-center justify-center overflow-hidden rounded-[var(--bh-radius-full)] bg-[var(--bh-bg-neutral-subtle)] shadow-[inset_0_0_0_1px_var(--bh-border-subtle)]",
-        disabled && "opacity-60"
+        "flex size-[var(--bh-space-7xl-40)] shrink-0 items-center justify-center overflow-hidden rounded-[var(--bh-radius-full)] bg-[var(--bh-bg-neutral-subtle)] shadow-[inset_0_0_0_var(--bh-border-width-default)_var(--bh-border-subtle)]",
+        disabled && "opacity-[var(--bh-opacity-disabled-media)]"
       )}
     >
       <span className="size-full bg-[linear-gradient(135deg,var(--bh-bg-accent-blue-soft),var(--bh-bg-accent-purple-soft))]" />
@@ -608,14 +607,14 @@ function RadioCardCompanyIcon({ disabled }: { disabled: boolean }) {
       data-slot="radio-card-company-icon"
       className={cn(
         "flex size-[var(--bh-space-7xl-40)] shrink-0 items-center justify-center overflow-hidden",
-        disabled && "opacity-60"
+        disabled && "opacity-[var(--bh-opacity-disabled-media)]"
       )}
     >
       <svg aria-hidden="true" className="size-full" fill="none" viewBox="0 0 40 40">
         <path
           clipRule="evenodd"
           d="M20.5 37.5c9.941 0 18-8.059 18-18s-8.059-18-18-18-18 8.059-18 18 8.059 18 18 18Zm2.778-22.093a3.929 3.929 0 0 0 0-5.556 3.929 3.929 0 0 0-5.556 0 3.929 3.929 0 0 0 0 5.556l2.778 2.778 2.778-2.778Zm1.315 6.871a3.929 3.929 0 0 0 5.556 0 3.929 3.929 0 0 0 0-5.556 3.929 3.929 0 0 0-5.556 0L21.815 19.5l2.778 2.778Zm-1.315 6.871a3.929 3.929 0 0 0 0-5.556L20.5 20.815l-2.778 2.778a3.929 3.929 0 0 0 0 5.556 3.929 3.929 0 0 0 5.556 0Zm-12.427-6.871a3.929 3.929 0 0 1 0-5.556 3.929 3.929 0 0 1 5.556 0L19.185 19.5l-2.778 2.778a3.929 3.929 0 0 1-5.556 0Z"
-          fill="#7F57F1"
+          fill="var(--bh-radio-card-company-mark-color)"
           fillRule="evenodd"
         />
       </svg>

@@ -26,8 +26,8 @@ type SocialPlatformConfig = {
   solidIcon: string
   outlineIcon: string
   width: {
-    ltr: number
-    rtl: number
+    ltr: string
+    rtl: string
   }
 }
 
@@ -35,75 +35,75 @@ const socialPlatformConfig: Record<SocialPlatform, SocialPlatformConfig> = {
   apple: {
     label: "Sign in with Apple",
     labelAr: "تسجيل الدخول باستخدام آبل",
-    solidBg: "#101B2E",
-    solidHover: "#34404D",
-    solidBorder: "rgb(55 83 122 / 0.13)",
-    solidIconBorder: "rgb(55 83 122 / 0.13)",
-    solidFg: "#FFFFFF",
-    solidIcon: "#FFFFFF",
-    outlineIcon: "#101B2E",
-    width: { ltr: 181, rtl: 222 },
+    solidBg: "var(--bh-social-apple-bg)",
+    solidHover: "var(--bh-social-apple-hover)",
+    solidBorder: "var(--bh-social-apple-border)",
+    solidIconBorder: "var(--bh-social-apple-icon-border)",
+    solidFg: "var(--bh-social-apple-fg)",
+    solidIcon: "var(--bh-social-apple-icon)",
+    outlineIcon: "var(--bh-social-apple-outline-icon)",
+    width: { ltr: "var(--bh-social-apple-width)", rtl: "var(--bh-social-apple-width-rtl)" },
   },
   facebook: {
     label: "Sign in with Facebook",
     labelAr: "تسجيل الدخول باستخدام فيسبوك",
-    solidBg: "#1877F2",
-    solidHover: "#1465CE",
+    solidBg: "var(--bh-social-facebook-bg)",
+    solidHover: "var(--bh-social-facebook-hover)",
     solidBorder: "transparent",
-    solidFg: "#FFFFFF",
-    solidIcon: "#FFFFFF",
-    outlineIcon: "#1877F2",
-    width: { ltr: 210, rtl: 254 },
+    solidFg: "var(--bh-social-facebook-fg)",
+    solidIcon: "var(--bh-social-facebook-icon)",
+    outlineIcon: "var(--bh-social-facebook-outline-icon)",
+    width: { ltr: "var(--bh-social-facebook-width)", rtl: "var(--bh-social-facebook-width-rtl)" },
   },
   google: {
     label: "Sign in with Google",
     labelAr: "تسجيل الدخول باستخدام جوجل",
-    solidBg: "#101B2E",
-    solidHover: "#34404D",
-    solidBorder: "rgb(22 64 112 / 0.15)",
-    solidFg: "#FFFFFF",
+    solidBg: "var(--bh-social-google-bg)",
+    solidHover: "var(--bh-social-google-hover)",
+    solidBorder: "var(--bh-social-google-border)",
+    solidFg: "var(--bh-social-google-fg)",
     solidIcon: "currentColor",
     outlineIcon: "currentColor",
-    width: { ltr: 191, rtl: 239 },
+    width: { ltr: "var(--bh-social-google-width)", rtl: "var(--bh-social-google-width-rtl)" },
   },
   linkedin: {
     label: "Sign in with LinkedIn",
     labelAr: "تسجيل الدخول باستخدام لينكد إن",
-    solidBg: "#0077B7",
-    solidHover: "#006BA5",
+    solidBg: "var(--bh-social-linkedin-bg)",
+    solidHover: "var(--bh-social-linkedin-hover)",
     solidBorder: "transparent",
-    solidFg: "#FFFFFF",
-    solidIcon: "#FFFFFF",
-    outlineIcon: "#0077B7",
-    width: { ltr: 200, rtl: 252 },
+    solidFg: "var(--bh-social-linkedin-fg)",
+    solidIcon: "var(--bh-social-linkedin-icon)",
+    outlineIcon: "var(--bh-social-linkedin-outline-icon)",
+    width: { ltr: "var(--bh-social-linkedin-width)", rtl: "var(--bh-social-linkedin-width-rtl)" },
   },
   twitter: {
     label: "Sign in with Twitter",
     labelAr: "تسجيل الدخول باستخدام تويتر",
-    solidBg: "#101B2E",
-    solidHover: "#34404D",
-    solidBorder: "rgb(55 83 122 / 0.13)",
-    solidIconBorder: "rgb(22 64 112 / 0.15)",
-    solidFg: "#FFFFFF",
-    solidIcon: "#FFFFFF",
-    outlineIcon: "#101B2E",
-    width: { ltr: 190, rtl: 231 },
+    solidBg: "var(--bh-social-twitter-bg)",
+    solidHover: "var(--bh-social-twitter-hover)",
+    solidBorder: "var(--bh-social-twitter-border)",
+    solidIconBorder: "var(--bh-social-twitter-icon-border)",
+    solidFg: "var(--bh-social-twitter-fg)",
+    solidIcon: "var(--bh-social-twitter-icon)",
+    outlineIcon: "var(--bh-social-twitter-outline-icon)",
+    width: { ltr: "var(--bh-social-twitter-width)", rtl: "var(--bh-social-twitter-width-rtl)" },
   },
   whatsapp: {
     label: "Sign in with WhatsApp",
     labelAr: "تسجيل الدخول باستخدام واتساب",
-    solidBg: "#09B248",
-    solidHover: "#08973D",
+    solidBg: "var(--bh-social-whatsapp-bg)",
+    solidHover: "var(--bh-social-whatsapp-hover)",
     solidBorder: "transparent",
-    solidFg: "#FFFFFF",
-    solidIcon: "#FFFFFF",
-    outlineIcon: "#09B248",
-    width: { ltr: 214, rtl: 250 },
+    solidFg: "var(--bh-social-whatsapp-fg)",
+    solidIcon: "var(--bh-social-whatsapp-icon)",
+    outlineIcon: "var(--bh-social-whatsapp-outline-icon)",
+    width: { ltr: "var(--bh-social-whatsapp-width)", rtl: "var(--bh-social-whatsapp-width-rtl)" },
   },
 }
 
 const socialButtonVariants = cva(
-  "group/social-button relative inline-flex items-center justify-center whitespace-nowrap rounded-[var(--bh-social-button-radius)] bg-[var(--bh-social-button-bg)] text-[var(--bh-social-button-fg)] shadow-[var(--shadow-social-button)] outline-none transition-[background-color,box-shadow,color] [--bh-social-button-current-border:var(--bh-social-button-border)] [--shadow-social-button:inset_0px_0px_0px_1px_var(--bh-social-button-current-border,var(--bh-social-button-border,transparent)),var(--shadow-component-default)] rtl:[--bh-social-button-width:var(--bh-social-button-width-rtl)] hover:bg-[var(--bh-social-button-bg-hover)] focus-visible:[--bh-social-button-current-border:var(--bh-social-button-focus-border)] focus-visible:shadow-[var(--shadow-social-button-focus)] disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+  "group/social-button relative inline-flex items-center justify-center whitespace-nowrap rounded-[var(--bh-social-button-radius)] bg-[var(--bh-social-button-bg)] text-[var(--bh-social-button-fg)] shadow-[var(--shadow-social-button)] outline-none transition-[background-color,box-shadow,color] [--bh-social-button-current-border:var(--bh-social-button-border)] [--shadow-social-button:inset_0px_0px_0px_var(--bh-border-width-default)_var(--bh-social-button-current-border,var(--bh-social-button-border,transparent)),var(--shadow-component-default)] rtl:[--bh-social-button-width:var(--bh-social-button-width-rtl)] hover:bg-[var(--bh-social-button-bg-hover)] focus-visible:[--bh-social-button-current-border:var(--bh-social-button-focus-border)] focus-visible:shadow-[var(--shadow-social-button-focus)] disabled:pointer-events-none disabled:opacity-[var(--bh-opacity-50)] [&_svg]:pointer-events-none [&_svg]:shrink-0",
   {
     variants: {
       variant: {
@@ -164,7 +164,7 @@ const SocialButton = React.forwardRef<HTMLButtonElement, SocialButtonProps>(func
         <span
           data-slot="social-button-label"
           dir="auto"
-          className="min-w-0 pe-0.5"
+          className="min-w-0 pe-[var(--bh-social-button-label-padding-inline-end)]"
         >
           {visibleLabel}
         </span>
@@ -241,10 +241,10 @@ function getSocialButtonVars(
     "--bh-social-button-icon": isSolid ? config.solidIcon : config.outlineIcon,
     "--bh-social-button-width": isIcon
       ? "var(--bh-social-button-height)"
-      : `${config.width.ltr}px`,
+      : config.width.ltr,
     "--bh-social-button-width-rtl": isIcon
       ? "var(--bh-social-button-height)"
-      : `${config.width.rtl}px`,
+      : config.width.rtl,
   } as React.CSSProperties
 }
 
@@ -300,19 +300,19 @@ function GoogleIcon() {
     <>
       <path
         d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 0 1-1.8 2.72v2.26h2.92c1.7-1.57 2.68-3.88 2.68-6.62Z"
-        fill="#4285F4"
+        fill="var(--bh-social-google-blue)"
       />
       <path
         d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.92-2.26c-.8.54-1.84.86-3.04.86-2.35 0-4.34-1.59-5.05-3.72H.93v2.33A9 9 0 0 0 9 18Z"
-        fill="#34A853"
+        fill="var(--bh-social-google-green)"
       />
       <path
         d="M3.95 10.7A5.41 5.41 0 0 1 3.66 9c0-.59.1-1.16.29-1.7V4.97H.93A9 9 0 0 0 0 9c0 1.45.34 2.82.93 4.03l3.02-2.33Z"
-        fill="#FBBC05"
+        fill="var(--bh-social-google-yellow)"
       />
       <path
         d="M9 3.58c1.32 0 2.5.45 3.44 1.35l2.58-2.58C13.47.9 11.43 0 9 0A9 9 0 0 0 .93 4.97L3.95 7.3C4.66 5.17 6.65 3.58 9 3.58Z"
-        fill="#EA4335"
+        fill="var(--bh-social-google-red)"
       />
     </>
   )

@@ -23,7 +23,6 @@ const progressSliderVariants = cva(
     "[--bh-progress-slider-fill-bg:var(--bh-bg-brand-subtle)]",
     "[--bh-progress-slider-fill-border:var(--bh-border-brand-subtle)]",
     "[--bh-progress-slider-grip-bg:var(--bh-border-brand-strong)]",
-    "[--bh-progress-slider-tick-bg:color-mix(in_srgb,var(--bh-progress-slider-grip-bg)_34%,transparent)]",
   ],
   {
     variants: {
@@ -165,13 +164,13 @@ function ProgressSlider({
         data-slot="progress-slider-track"
       >
         <SliderPrimitive.Range
-          className="absolute inset-y-0 z-10 rounded-[var(--bh-progress-slider-radius)] border-[length:var(--bh-progress-slider-border-width-current)] border-[var(--bh-progress-slider-fill-border)] bg-[var(--bh-progress-slider-fill-bg)]"
+          className="absolute inset-y-0 z-[var(--bh-z-raised)] rounded-[var(--bh-progress-slider-radius)] border-[length:var(--bh-progress-slider-border-width-current)] border-[var(--bh-progress-slider-fill-border)] bg-[var(--bh-progress-slider-fill-bg)]"
           data-slot="progress-slider-range"
         />
         {showTicks ? (
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 z-20 flex items-center justify-evenly gap-[var(--bh-progress-slider-tick-gap)] px-[var(--bh-progress-slider-tick-padding)]"
+            className="pointer-events-none absolute inset-0 z-[var(--bh-z-popover)] flex items-center justify-evenly gap-[var(--bh-progress-slider-tick-gap)] px-[var(--bh-progress-slider-tick-padding)]"
             data-slot="progress-slider-ticks"
           >
             {Array.from({ length: tickCount }).map((_, index) => (
@@ -187,7 +186,7 @@ function ProgressSlider({
       <SliderPrimitive.Thumb
         aria-label={props["aria-label"]}
         aria-valuetext={getProgressAriaValueText(ariaValueText, currentValue)}
-        className="relative z-30 flex h-[var(--bh-progress-slider-height-current)] w-[var(--bh-progress-slider-handle-width-current)] shrink-0 items-center justify-center rounded-[var(--bh-progress-slider-radius)] bg-transparent outline-none transition-[box-shadow] focus-visible:shadow-[var(--shadow-progress-slider-thumb-focus)]"
+        className="relative z-[var(--bh-z-overlay)] flex h-[var(--bh-progress-slider-height-current)] w-[var(--bh-progress-slider-handle-width-current)] shrink-0 items-center justify-center rounded-[var(--bh-progress-slider-radius)] bg-transparent outline-none transition-[box-shadow] focus-visible:shadow-[var(--shadow-progress-slider-thumb-focus)]"
         data-slot="progress-slider-thumb"
       >
         <span
