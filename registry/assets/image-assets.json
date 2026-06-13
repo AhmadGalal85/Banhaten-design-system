@@ -1,0 +1,744 @@
+{
+  "sourceDirectory": "C:/Users/Ahmed Galal/Downloads/images for DS",
+  "generatedAt": "2026-06-12T19:57:28.137Z",
+  "assets": [
+    {
+      "id": "art-01",
+      "type": "art",
+      "path": "assets/images/art-01.jpg",
+      "width": 960,
+      "height": 1274,
+      "bytes": 244654,
+      "source": "Type=Art, Image=Art 01.jpg"
+    },
+    {
+      "id": "art-02",
+      "type": "art",
+      "path": "assets/images/art-02.jpg",
+      "width": 960,
+      "height": 1274,
+      "bytes": 319650,
+      "source": "Type=Art, Image=Art 02.jpg"
+    },
+    {
+      "id": "art-03",
+      "type": "art",
+      "path": "assets/images/art-03.jpg",
+      "width": 960,
+      "height": 1274,
+      "bytes": 281906,
+      "source": "Type=Art, Image=Art 03.jpg"
+    },
+    {
+      "id": "art-04",
+      "type": "art",
+      "path": "assets/images/art-04.jpg",
+      "width": 960,
+      "height": 1274,
+      "bytes": 220266,
+      "source": "Type=Art, Image=Art 04.jpg"
+    },
+    {
+      "id": "art-05",
+      "type": "art",
+      "path": "assets/images/art-05.jpg",
+      "width": 960,
+      "height": 1274,
+      "bytes": 223829,
+      "source": "Type=Art, Image=Art 05.jpg"
+    },
+    {
+      "id": "art-06",
+      "type": "art",
+      "path": "assets/images/art-06.jpg",
+      "width": 960,
+      "height": 1274,
+      "bytes": 253182,
+      "source": "Type=Art, Image=Art 06.jpg"
+    },
+    {
+      "id": "art-07",
+      "type": "art",
+      "path": "assets/images/art-07.jpg",
+      "width": 960,
+      "height": 1274,
+      "bytes": 254011,
+      "source": "Type=Art, Image=Art 07.jpg"
+    },
+    {
+      "id": "art-08",
+      "type": "art",
+      "path": "assets/images/art-08.jpg",
+      "width": 960,
+      "height": 1274,
+      "bytes": 263359,
+      "source": "Type=Art, Image=Art 08.jpg"
+    },
+    {
+      "id": "art-09",
+      "type": "art",
+      "path": "assets/images/art-09.jpg",
+      "width": 960,
+      "height": 1274,
+      "bytes": 80003,
+      "source": "Type=Art, Image=Art 09.jpg"
+    },
+    {
+      "id": "art-10",
+      "type": "art",
+      "path": "assets/images/art-10.jpg",
+      "width": 960,
+      "height": 1274,
+      "bytes": 94959,
+      "source": "Type=Art, Image=Art 10.jpg"
+    },
+    {
+      "id": "art-11",
+      "type": "art",
+      "path": "assets/images/art-11.jpg",
+      "width": 960,
+      "height": 1274,
+      "bytes": 146184,
+      "source": "Type=Art, Image=Art 11.jpg"
+    },
+    {
+      "id": "art-12",
+      "type": "art",
+      "path": "assets/images/art-12.jpg",
+      "width": 960,
+      "height": 1274,
+      "bytes": 163179,
+      "source": "Type=Art, Image=Art 12.jpg"
+    },
+    {
+      "id": "art-13",
+      "type": "art",
+      "path": "assets/images/art-13.jpg",
+      "width": 960,
+      "height": 1274,
+      "bytes": 160215,
+      "source": "Type=Art, Image=Art 13.jpg"
+    },
+    {
+      "id": "art-14",
+      "type": "art",
+      "path": "assets/images/art-14.jpg",
+      "width": 960,
+      "height": 1274,
+      "bytes": 181006,
+      "source": "Type=Art, Image=Art 14.jpg"
+    },
+    {
+      "id": "art-15",
+      "type": "art",
+      "path": "assets/images/art-15.jpg",
+      "width": 960,
+      "height": 1274,
+      "bytes": 64393,
+      "source": "Type=Art, Image=Art 15.jpg"
+    },
+    {
+      "id": "art-16",
+      "type": "art",
+      "path": "assets/images/art-16.jpg",
+      "width": 960,
+      "height": 1274,
+      "bytes": 172093,
+      "source": "Type=Art, Image=Art 16.jpg"
+    },
+    {
+      "id": "art-17",
+      "type": "art",
+      "path": "assets/images/art-17.jpg",
+      "width": 960,
+      "height": 1274,
+      "bytes": 173454,
+      "source": "Type=Art, Image=Art 17.jpg"
+    },
+    {
+      "id": "art-18",
+      "type": "art",
+      "path": "assets/images/art-18.jpg",
+      "width": 960,
+      "height": 1274,
+      "bytes": 247712,
+      "source": "Type=Art, Image=Art 18.jpg"
+    },
+    {
+      "id": "art-19",
+      "type": "art",
+      "path": "assets/images/art-19.jpg",
+      "width": 960,
+      "height": 1274,
+      "bytes": 217028,
+      "source": "Type=Art, Image=Art 19.jpg"
+    },
+    {
+      "id": "art-20",
+      "type": "art",
+      "path": "assets/images/art-20.jpg",
+      "width": 960,
+      "height": 1274,
+      "bytes": 135520,
+      "source": "Type=Art, Image=Art 20.jpg"
+    },
+    {
+      "id": "art-21",
+      "type": "art",
+      "path": "assets/images/art-21.jpg",
+      "width": 960,
+      "height": 1274,
+      "bytes": 219588,
+      "source": "Type=Art, Image=Art 21.jpg"
+    },
+    {
+      "id": "art-22",
+      "type": "art",
+      "path": "assets/images/art-22.jpg",
+      "width": 960,
+      "height": 1274,
+      "bytes": 166809,
+      "source": "Type=Art, Image=Art 22.jpg"
+    },
+    {
+      "id": "art-23",
+      "type": "art",
+      "path": "assets/images/art-23.jpg",
+      "width": 960,
+      "height": 1274,
+      "bytes": 246551,
+      "source": "Type=Art, Image=Art 23.jpg"
+    },
+    {
+      "id": "art-24",
+      "type": "art",
+      "path": "assets/images/art-24.jpg",
+      "width": 960,
+      "height": 1274,
+      "bytes": 216807,
+      "source": "Type=Art, Image=Art 24.jpg"
+    },
+    {
+      "id": "art-25",
+      "type": "art",
+      "path": "assets/images/art-25.jpg",
+      "width": 960,
+      "height": 1274,
+      "bytes": 106584,
+      "source": "Type=Art, Image=Art 25.jpg"
+    },
+    {
+      "id": "art-26",
+      "type": "art",
+      "path": "assets/images/art-26.jpg",
+      "width": 960,
+      "height": 1274,
+      "bytes": 231788,
+      "source": "Type=Art, Image=Art 26.jpg"
+    },
+    {
+      "id": "art-27",
+      "type": "art",
+      "path": "assets/images/art-27.jpg",
+      "width": 960,
+      "height": 1274,
+      "bytes": 34630,
+      "source": "Type=Art, Image=Art 27.jpg"
+    },
+    {
+      "id": "avatar-01",
+      "type": "avatar",
+      "path": "assets/avatars/avatar-01.jpg",
+      "width": 256,
+      "height": 256,
+      "bytes": 13615,
+      "source": "Type=Avatar, Image=Avatar with style 01.jpg"
+    },
+    {
+      "id": "avatar-02",
+      "type": "avatar",
+      "path": "assets/avatars/avatar-02.jpg",
+      "width": 256,
+      "height": 256,
+      "bytes": 17651,
+      "source": "Type=Avatar, Image=Avatar with style 02.jpg"
+    },
+    {
+      "id": "avatar-03",
+      "type": "avatar",
+      "path": "assets/avatars/avatar-03.jpg",
+      "width": 256,
+      "height": 256,
+      "bytes": 15107,
+      "source": "Type=Avatar, Image=Avatar with style 03.jpg"
+    },
+    {
+      "id": "avatar-04",
+      "type": "avatar",
+      "path": "assets/avatars/avatar-04.jpg",
+      "width": 256,
+      "height": 256,
+      "bytes": 13841,
+      "source": "Type=Avatar, Image=Avatar with style 04.jpg"
+    },
+    {
+      "id": "avatar-05",
+      "type": "avatar",
+      "path": "assets/avatars/avatar-05.jpg",
+      "width": 256,
+      "height": 256,
+      "bytes": 16117,
+      "source": "Type=Avatar, Image=Avatar with style 05.jpg"
+    },
+    {
+      "id": "avatar-06",
+      "type": "avatar",
+      "path": "assets/avatars/avatar-06.jpg",
+      "width": 256,
+      "height": 256,
+      "bytes": 16891,
+      "source": "Type=Avatar, Image=Avatar with style 06.jpg"
+    },
+    {
+      "id": "avatar-07",
+      "type": "avatar",
+      "path": "assets/avatars/avatar-07.jpg",
+      "width": 256,
+      "height": 256,
+      "bytes": 16144,
+      "source": "Type=Avatar, Image=Avatar with style 07.jpg"
+    },
+    {
+      "id": "avatar-08",
+      "type": "avatar",
+      "path": "assets/avatars/avatar-08.jpg",
+      "width": 256,
+      "height": 256,
+      "bytes": 10018,
+      "source": "Type=Avatar, Image=Avatar with style 08.jpg"
+    },
+    {
+      "id": "avatar-09",
+      "type": "avatar",
+      "path": "assets/avatars/avatar-09.jpg",
+      "width": 256,
+      "height": 256,
+      "bytes": 16486,
+      "source": "Type=Avatar, Image=Avatar with style 09.jpg"
+    },
+    {
+      "id": "avatar-10",
+      "type": "avatar",
+      "path": "assets/avatars/avatar-10.jpg",
+      "width": 256,
+      "height": 256,
+      "bytes": 11436,
+      "source": "Type=Avatar, Image=Avatar with style 10.jpg"
+    },
+    {
+      "id": "avatar-11",
+      "type": "avatar",
+      "path": "assets/avatars/avatar-11.jpg",
+      "width": 256,
+      "height": 256,
+      "bytes": 17721,
+      "source": "Type=Avatar, Image=Avatar with style 11.jpg"
+    },
+    {
+      "id": "avatar-12",
+      "type": "avatar",
+      "path": "assets/avatars/avatar-12.jpg",
+      "width": 256,
+      "height": 256,
+      "bytes": 16393,
+      "source": "Type=Avatar, Image=Avatar with style 12.jpg"
+    },
+    {
+      "id": "avatar-13",
+      "type": "avatar",
+      "path": "assets/avatars/avatar-13.jpg",
+      "width": 256,
+      "height": 256,
+      "bytes": 16853,
+      "source": "Type=Avatar, Image=Avatar with style 13.jpg"
+    },
+    {
+      "id": "avatar-14",
+      "type": "avatar",
+      "path": "assets/avatars/avatar-14.jpg",
+      "width": 256,
+      "height": 256,
+      "bytes": 16361,
+      "source": "Type=Avatar, Image=Avatar with style 14.jpg"
+    },
+    {
+      "id": "avatar-15",
+      "type": "avatar",
+      "path": "assets/avatars/avatar-15.jpg",
+      "width": 256,
+      "height": 256,
+      "bytes": 17881,
+      "source": "Type=Avatar, Image=Avatar with style 15.jpg"
+    },
+    {
+      "id": "avatar-16",
+      "type": "avatar",
+      "path": "assets/avatars/avatar-16.jpg",
+      "width": 256,
+      "height": 256,
+      "bytes": 15501,
+      "source": "Type=Avatar, Image=Avatar with style 16.jpg"
+    },
+    {
+      "id": "avatar-17",
+      "type": "avatar",
+      "path": "assets/avatars/avatar-17.jpg",
+      "width": 256,
+      "height": 256,
+      "bytes": 14806,
+      "source": "Type=Avatar, Image=Avatar with style 17.jpg"
+    },
+    {
+      "id": "avatar-18",
+      "type": "avatar",
+      "path": "assets/avatars/avatar-18.jpg",
+      "width": 256,
+      "height": 256,
+      "bytes": 12973,
+      "source": "Type=Avatar, Image=Avatar with style 18.jpg"
+    },
+    {
+      "id": "avatar-19",
+      "type": "avatar",
+      "path": "assets/avatars/avatar-19.jpg",
+      "width": 256,
+      "height": 256,
+      "bytes": 12703,
+      "source": "Type=Avatar, Image=Avatar with style 19.jpg"
+    },
+    {
+      "id": "avatar-20",
+      "type": "avatar",
+      "path": "assets/avatars/avatar-20.jpg",
+      "width": 256,
+      "height": 256,
+      "bytes": 13006,
+      "source": "Type=Avatar, Image=Avatar with style 20.jpg"
+    },
+    {
+      "id": "avatar-21",
+      "type": "avatar",
+      "path": "assets/avatars/avatar-21.jpg",
+      "width": 256,
+      "height": 256,
+      "bytes": 11013,
+      "source": "Type=Avatar, Image=Avatar with style 21.jpg"
+    },
+    {
+      "id": "avatar-22",
+      "type": "avatar",
+      "path": "assets/avatars/avatar-22.jpg",
+      "width": 256,
+      "height": 256,
+      "bytes": 10817,
+      "source": "Type=Avatar, Image=Avatar with style 22.jpg"
+    },
+    {
+      "id": "avatar-23",
+      "type": "avatar",
+      "path": "assets/avatars/avatar-23.jpg",
+      "width": 256,
+      "height": 256,
+      "bytes": 10322,
+      "source": "Type=Avatar, Image=Avatar with style 23.jpg"
+    },
+    {
+      "id": "avatar-24",
+      "type": "avatar",
+      "path": "assets/avatars/avatar-24.jpg",
+      "width": 256,
+      "height": 256,
+      "bytes": 11490,
+      "source": "Type=Avatar, Image=Avatar with style 24.jpg"
+    },
+    {
+      "id": "avatar-25",
+      "type": "avatar",
+      "path": "assets/avatars/avatar-25.jpg",
+      "width": 256,
+      "height": 256,
+      "bytes": 11862,
+      "source": "Type=Avatar, Image=Avatar with style 25.jpg"
+    },
+    {
+      "id": "avatar-26",
+      "type": "avatar",
+      "path": "assets/avatars/avatar-26.jpg",
+      "width": 256,
+      "height": 256,
+      "bytes": 12877,
+      "source": "Type=Avatar, Image=Avatar with style 26.jpg"
+    },
+    {
+      "id": "avatar-27",
+      "type": "avatar",
+      "path": "assets/avatars/avatar-27.jpg",
+      "width": 256,
+      "height": 256,
+      "bytes": 7979,
+      "source": "Type=Avatar, Image=Avatar with style 27.jpg"
+    },
+    {
+      "id": "avatar-28",
+      "type": "avatar",
+      "path": "assets/avatars/avatar-28.jpg",
+      "width": 256,
+      "height": 256,
+      "bytes": 12630,
+      "source": "Type=Avatar, Image=Avatar with style 28.jpg"
+    },
+    {
+      "id": "avatar-29",
+      "type": "avatar",
+      "path": "assets/avatars/avatar-29.jpg",
+      "width": 256,
+      "height": 256,
+      "bytes": 7167,
+      "source": "Type=Avatar, Image=Avatar with style 29.jpg"
+    },
+    {
+      "id": "avatar-30",
+      "type": "avatar",
+      "path": "assets/avatars/avatar-30.jpg",
+      "width": 256,
+      "height": 256,
+      "bytes": 9431,
+      "source": "Type=Avatar, Image=Avatar with style 30.jpg"
+    },
+    {
+      "id": "avatar-31",
+      "type": "avatar",
+      "path": "assets/avatars/avatar-31.jpg",
+      "width": 256,
+      "height": 256,
+      "bytes": 13650,
+      "source": "Type=Avatar, Image=Avatar with style 31.jpg"
+    },
+    {
+      "id": "avatar-32",
+      "type": "avatar",
+      "path": "assets/avatars/avatar-32.jpg",
+      "width": 256,
+      "height": 256,
+      "bytes": 12668,
+      "source": "Type=Avatar, Image=Avatar with style 32.jpg"
+    },
+    {
+      "id": "avatar-33",
+      "type": "avatar",
+      "path": "assets/avatars/avatar-33.jpg",
+      "width": 256,
+      "height": 256,
+      "bytes": 13322,
+      "source": "Type=Avatar, Image=Avatar with style 33.jpg"
+    },
+    {
+      "id": "avatar-34",
+      "type": "avatar",
+      "path": "assets/avatars/avatar-34.jpg",
+      "width": 256,
+      "height": 256,
+      "bytes": 11456,
+      "source": "Type=Avatar, Image=Avatar with style 34.jpg"
+    },
+    {
+      "id": "avatar-35",
+      "type": "avatar",
+      "path": "assets/avatars/avatar-35.jpg",
+      "width": 256,
+      "height": 256,
+      "bytes": 14456,
+      "source": "Type=Avatar, Image=Avatar with style 35.jpg"
+    },
+    {
+      "id": "nature-01",
+      "type": "nature",
+      "path": "assets/images/nature-01.jpg",
+      "width": 960,
+      "height": 1274,
+      "bytes": 107967,
+      "source": "Type=Nature, Image=Nature 01.jpg"
+    },
+    {
+      "id": "nature-02",
+      "type": "nature",
+      "path": "assets/images/nature-02.jpg",
+      "width": 960,
+      "height": 1274,
+      "bytes": 94737,
+      "source": "Type=Nature, Image=Nature 02.jpg"
+    },
+    {
+      "id": "nature-03",
+      "type": "nature",
+      "path": "assets/images/nature-03.jpg",
+      "width": 960,
+      "height": 1274,
+      "bytes": 91451,
+      "source": "Type=Nature, Image=Nature 03.jpg"
+    },
+    {
+      "id": "nature-04",
+      "type": "nature",
+      "path": "assets/images/nature-04.jpg",
+      "width": 960,
+      "height": 1274,
+      "bytes": 97753,
+      "source": "Type=Nature, Image=Nature 04.jpg"
+    },
+    {
+      "id": "nature-05",
+      "type": "nature",
+      "path": "assets/images/nature-05.jpg",
+      "width": 960,
+      "height": 1274,
+      "bytes": 79933,
+      "source": "Type=Nature, Image=Nature 05.jpg"
+    },
+    {
+      "id": "nature-06",
+      "type": "nature",
+      "path": "assets/images/nature-06.jpg",
+      "width": 960,
+      "height": 1274,
+      "bytes": 111907,
+      "source": "Type=Nature, Image=Nature 06.jpg"
+    },
+    {
+      "id": "nature-07",
+      "type": "nature",
+      "path": "assets/images/nature-07.jpg",
+      "width": 960,
+      "height": 1274,
+      "bytes": 106491,
+      "source": "Type=Nature, Image=Nature 07.jpg"
+    },
+    {
+      "id": "nature-08",
+      "type": "nature",
+      "path": "assets/images/nature-08.jpg",
+      "width": 960,
+      "height": 1274,
+      "bytes": 101517,
+      "source": "Type=Nature, Image=Nature 08.jpg"
+    },
+    {
+      "id": "nature-09",
+      "type": "nature",
+      "path": "assets/images/nature-09.jpg",
+      "width": 960,
+      "height": 1274,
+      "bytes": 91296,
+      "source": "Type=Nature, Image=Nature 09.jpg"
+    },
+    {
+      "id": "nature-10",
+      "type": "nature",
+      "path": "assets/images/nature-10.jpg",
+      "width": 960,
+      "height": 1274,
+      "bytes": 112942,
+      "source": "Type=Nature, Image=Nature 10.jpg"
+    },
+    {
+      "id": "nature-11",
+      "type": "nature",
+      "path": "assets/images/nature-11.jpg",
+      "width": 960,
+      "height": 1274,
+      "bytes": 93247,
+      "source": "Type=Nature, Image=Nature 11.jpg"
+    },
+    {
+      "id": "nature-12",
+      "type": "nature",
+      "path": "assets/images/nature-12.jpg",
+      "width": 960,
+      "height": 1274,
+      "bytes": 197148,
+      "source": "Type=Nature, Image=Nature 12.jpg"
+    },
+    {
+      "id": "nature-13",
+      "type": "nature",
+      "path": "assets/images/nature-13.jpg",
+      "width": 960,
+      "height": 1274,
+      "bytes": 104013,
+      "source": "Type=Nature, Image=Nature 13.jpg"
+    },
+    {
+      "id": "nature-14",
+      "type": "nature",
+      "path": "assets/images/nature-14.jpg",
+      "width": 960,
+      "height": 1274,
+      "bytes": 49706,
+      "source": "Type=Nature, Image=Nature 14.jpg"
+    },
+    {
+      "id": "nature-15",
+      "type": "nature",
+      "path": "assets/images/nature-15.jpg",
+      "width": 960,
+      "height": 1274,
+      "bytes": 51198,
+      "source": "Type=Nature, Image=Nature 15.jpg"
+    },
+    {
+      "id": "nature-16",
+      "type": "nature",
+      "path": "assets/images/nature-16.jpg",
+      "width": 960,
+      "height": 1274,
+      "bytes": 79878,
+      "source": "Type=Nature, Image=Nature 16.jpg"
+    },
+    {
+      "id": "nature-17",
+      "type": "nature",
+      "path": "assets/images/nature-17.jpg",
+      "width": 960,
+      "height": 1274,
+      "bytes": 93567,
+      "source": "Type=Nature, Image=Nature 17.jpg"
+    },
+    {
+      "id": "nature-18",
+      "type": "nature",
+      "path": "assets/images/nature-18.jpg",
+      "width": 960,
+      "height": 1274,
+      "bytes": 159575,
+      "source": "Type=Nature, Image=Nature 18.jpg"
+    },
+    {
+      "id": "nature-19",
+      "type": "nature",
+      "path": "assets/images/nature-19.jpg",
+      "width": 960,
+      "height": 1274,
+      "bytes": 83197,
+      "source": "Type=Nature, Image=Nature 19.jpg"
+    },
+    {
+      "id": "nature-20",
+      "type": "nature",
+      "path": "assets/images/nature-20.jpg",
+      "width": 960,
+      "height": 1274,
+      "bytes": 106149,
+      "source": "Type=Nature, Image=Nature 20.jpg"
+    }
+  ]
+}
