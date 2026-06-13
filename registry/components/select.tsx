@@ -68,7 +68,7 @@ const selectTrigger = cva(
 
 const selectMenu = cva(
   [
-    "w-[var(--bh-select-menu-width)] max-w-full overflow-hidden rounded-[var(--bh-select-menu-radius)]",
+    "w-[var(--radix-popper-anchor-width,var(--bh-select-menu-width))] max-w-[var(--radix-popper-available-width,100vw)] overflow-hidden rounded-[var(--bh-select-menu-radius)]",
     "bg-[var(--bh-select-menu-bg)] py-[var(--bh-select-menu-padding-y)]",
     "shadow-[var(--shadow-select-menu)]",
   ].join(" ")
@@ -311,7 +311,7 @@ function RadixSelectMenuContent({
         data-slot="select-menu"
         className={cn(
           selectMenu(),
-          "absolute start-0 top-[calc(100%+var(--bh-select-menu-offset))] z-[var(--bh-z-popover)] w-full",
+          "absolute start-0 top-[calc(100%+var(--bh-select-menu-offset))] z-[var(--bh-z-popover)]",
           className
         )}
       >

@@ -270,9 +270,12 @@ type ToolbarMoreButtonProps = Omit<ToolbarButtonProps, "children"> & {
 const ToolbarMoreButton = React.forwardRef<
   HTMLButtonElement,
   ToolbarMoreButtonProps
->(function ToolbarMoreButton({ label = "More actions", ...props }, ref) {
+>(function ToolbarMoreButton(
+  { label = "More actions", size = "icon", ...props },
+  ref
+) {
   return (
-    <ToolbarIconButton aria-label={label} ref={ref} {...props}>
+    <ToolbarIconButton aria-label={label} ref={ref} size={size} {...props}>
       <MoreVerticalIcon />
     </ToolbarIconButton>
   )
