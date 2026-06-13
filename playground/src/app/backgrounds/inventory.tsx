@@ -28,7 +28,7 @@ type MissingPreviewCrop = {
   y: number
 }
 
-const missingInventoryReviewDate = "June 7, 2026"
+const missingInventoryReviewDate = "June 12, 2026"
 
 
 export function MissingItemsPage() {

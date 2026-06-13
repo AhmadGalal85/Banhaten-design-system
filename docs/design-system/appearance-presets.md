@@ -129,7 +129,9 @@ The design system should use semantic tokens instead of importing naming pattern
 
 ## Component Rule
 
-Components consume semantic tokens. They should not hard-code preset-specific values.
+Components consume semantic tokens and component-scoped aliases. They must not hard-code preset-specific values or Figma fallback literals in component source.
+
+If a Figma reference exposes a literal color, size, radius, shadow, or opacity, promote it into the generated token contract or a component-level `--bh-*` alias in `registry/styles/globals.css`, then consume that token from the component. Component docs may record Figma references for audit and QA, but those literals are not implementation fallbacks.
 
 Good:
 
@@ -143,6 +145,7 @@ Avoid:
 ```tsx
 <Button rounded />
 <Card sharp />
+<Card className="rounded-[16px]" />
 ```
 
 The preset is selected at the design-system root:

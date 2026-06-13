@@ -53,13 +53,13 @@ The implementation covers the Banner matrix from Figma:
 
 ## Token Contract
 
-The component consumes semantic CSS custom properties with Figma fallbacks:
+The component consumes Banhaten semantic tokens and component aliases. Do not hard-code Figma fallback literals in component source; promote any Figma value into `registry/styles/globals.css` as a `--bh-*` token or alias first.
 
-- Backgrounds: `--bg-brand-default`, `--bg-brand-soft`, `--bg-muted`, `--bg-always-white`
-- Content: `--content-default`, `--content-inverse`, `--content-link`, `--content-muted`, `--content-subtle`
-- Borders: `--border-subtle`, `--border-input`
-- Shape: `--control-default`, `--radius-lg-8`, `--radius-xl-10`
-- Space: `--space-xs-4`, `--space-md-8`, `--space-lg-10`, `--space-xl-12`, `--space-3xl-16`
+- Backgrounds: `--bh-bg-brand-default`, `--bh-bg-brand-soft`, `--bh-bg-muted`, `--bh-bg-always-white`
+- Content: `--bh-content-default`, `--bh-content-inverse`, `--bh-content-link`, `--bh-content-muted`, `--bh-content-subtle`
+- Borders: `--bh-border-subtle`, `--bh-border-input`
+- Shape: `--bh-control-default`, `--bh-radius-lg-8`, `--bh-radius-xl-10`
+- Space: `--bh-space-xs-4`, `--bh-space-md-8`, `--bh-space-lg-10`, `--bh-space-xl-12`, `--bh-space-3xl-16`
 
 ## Accessibility
 

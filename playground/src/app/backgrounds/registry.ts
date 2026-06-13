@@ -398,9 +398,10 @@ export const backgroundTests = [
       {
         id: "definition-list-review-rows",
         kind: "component",
+        severity: "approximation",
         label: "definition-list review rows",
         detail:
-          "The read-only label/value rows use typography, divider, surface, and spacing tokens, but the exact personal-information review row pattern is not a first-class component.",
+          "The read-only label/value rows can now be composed with the Banhaten Attribute primitive inside the local review card surface.",
       },
     ],
   },
@@ -503,9 +504,10 @@ export const backgroundTests = [
       {
         id: "date-picker-calendar",
         kind: "component",
+        severity: "approximation",
         label: "date-picker calendar",
         detail:
-          "Banhaten has button and typography primitives, but not a reusable calendar/date-picker with month controls, muted overflow days, selected date state, and a time-zone notice.",
+          "The reusable Banhaten Date Picker now covers the calendar, month controls, selected date state, and RTL structure. The booking flow still adds local surrounding copy and time-zone context.",
       },
       {
         id: "secure-payment-field",
@@ -593,9 +595,10 @@ export const backgroundTests = [
       {
         id: "switch",
         kind: "component",
+        severity: "approximation",
         label: "switch",
         detail:
-          "The toggle switch is a local stateful control because a switch component is not currently available in the installed UI set.",
+          "The Banhaten Toggle and ToggleField primitives now cover this switch-style binary control; this background keeps local sizing around the reference layout.",
       },
       {
         id: "meeting-thumbnails",
@@ -765,9 +768,10 @@ export const backgroundTests = [
       {
         id: "switch-control",
         kind: "component",
+        severity: "approximation",
         label: "switch control",
         detail:
-          "The Enable Provider, BYOK, and Region Restriction controls are local switch buttons because the current Banhaten set has Checkbox and ButtonGroup primitives, but no first-class Switch component.",
+          "The Enable Provider, BYOK, and Region Restriction controls can now map to Banhaten Toggle or ToggleField, with local table-row composition around them.",
       },
       {
         id: "top-navigation-and-sidebar",

@@ -42,16 +42,12 @@ The implementation follows the Figma hierarchy:
 
 ## Token Contract
 
-The component consumes semantic CSS custom properties with Figma fallbacks:
+The component consumes Banhaten semantic tokens and component aliases. Do not hard-code Figma fallback literals in component source; promote any Figma value into `registry/styles/globals.css` as a `--bh-*` token or alias first.
 
-- `--border-default`: `rgba(22, 64, 112, 0.15)`
-- `--content-brand-default`: `#245ded`
-- `--content-default`: `#101b2e`
-- `--content-heading`: `#000000`
-- `--content-muted`: `#7f8c9e`
-- `--content-subtle`: `#4e596e`
-- `--interactive-secondary-default`: `#f9fbfc`
-- `--control-default`: `8px`
+- Borders: `--bh-border-default`
+- Content: `--bh-content-brand-default`, `--bh-content-default`, `--bh-content-heading`, `--bh-content-muted`, `--bh-content-subtle`
+- Interactive: `--bh-interactive-secondary-default`
+- Shape: `--bh-control-default`
 
 ## Pixel Rules
 

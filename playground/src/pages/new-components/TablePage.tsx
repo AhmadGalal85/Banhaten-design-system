@@ -2,12 +2,15 @@ import * as React from "react"
 
 import { Button } from "@/components/ui/button"
 import {
+  DataTable,
   Table,
+  type DataTableFilter,
   type TableColumn,
   type TableDirection,
   type TableItem,
   type TableRowBase,
   type TableSize,
+  type TableSortState,
 } from "@/banban-components/Table"
 import {
   ComponentInspector,
@@ -344,12 +347,198 @@ const variantGroups: VariantGroup[] = [
 
 const tableSizes: TableSize[] = ["sm", "lg"]
 
+type ProjectDataRow = TableRowBase & {
+  owner: string
+  priority: "High" | "Medium" | "Low"
+  progress: number
+  project: string
+  status: "Ready" | "Review" | "Blocked"
+  updated: string
+}
+
+type ProjectDataFilter = "All" | ProjectDataRow["status"]
+
+const dataTableRows: ProjectDataRow[] = [
+  {
+    id: "token-contract",
+    owner: "Maya Chen",
+    priority: "High",
+    progress: 92,
+    project: "Token contract",
+    status: "Ready",
+    updated: "Today",
+  },
+  {
+    id: "rtl-matrix",
+    owner: "Nora Ali",
+    priority: "High",
+    progress: 74,
+    project: "RTL matrix",
+    status: "Review",
+    updated: "Yesterday",
+  },
+  {
+    id: "data-table",
+    owner: "Ahmed Galal",
+    priority: "Medium",
+    progress: 58,
+    project: "Data table",
+    status: "Review",
+    updated: "Jun 12",
+  },
+  {
+    id: "registry-cli",
+    owner: "Sam Rivera",
+    priority: "Medium",
+    progress: 86,
+    project: "Registry CLI",
+    status: "Ready",
+    updated: "Jun 11",
+  },
+  {
+    id: "audit-backgrounds",
+    owner: "Leila Haddad",
+    priority: "Low",
+    progress: 41,
+    project: "Audit backgrounds",
+    status: "Blocked",
+    updated: "Jun 10",
+  },
+  {
+    id: "component-docs",
+    owner: "Maya Chen",
+    priority: "Low",
+    progress: 68,
+    project: "Component docs",
+    status: "Ready",
+    updated: "Jun 09",
+  },
+]
+
+const dataTableColumns: TableColumn<ProjectDataRow>[] = [
+  { id: "selection", width: 42, kind: "selection" },
+  {
+    id: "project",
+    header: "Project",
+    width: "fill",
+    minWidth: 220,
+    sortable: true,
+    searchValue: (row) => row.project,
+    sortValue: (row) => row.project,
+    item: (row) => ({ type: "text", value: row.project, weight: "medium" }),
+  },
+  {
+    id: "owner",
+    header: "Owner",
+    width: 180,
+    sortable: true,
+    searchValue: (row) => row.owner,
+    sortValue: (row) => row.owner,
+    item: (row) => ({ type: "avatarText", name: row.owner, caption: row.priority }),
+  },
+  {
+    id: "status",
+    header: "Status",
+    width: 132,
+    sortable: true,
+    searchValue: (row) => row.status,
+    sortValue: (row) => row.status,
+    item: (row) => ({
+      type: "badges",
+      items: [
+        {
+          dot: true,
+          label: row.status,
+          tone:
+            row.status === "Ready"
+              ? "success"
+              : row.status === "Review"
+                ? "amber"
+                : "danger",
+        },
+      ],
+    }),
+  },
+  {
+    id: "progress",
+    header: "Progress",
+    width: 150,
+    sortable: true,
+    sortValue: (row) => row.progress,
+    item: (row) => ({ type: "progress", value: row.progress, label: `${row.progress}%` }),
+  },
+  {
+    id: "updated",
+    header: "Updated",
+    width: 118,
+    sortable: true,
+    searchValue: (row) => row.updated,
+    sortValue: (row) => row.updated,
+    item: (row) => ({ type: "text", value: row.updated, tone: "subtle" }),
+  },
+  { id: "actions", width: 44, kind: "actions", item: () => ({ type: "action", icon: "more", label: "Open row actions" }) },
+]
+
 export function TablePage() {
   const [selectedRows, setSelectedRows] = React.useState<string[]>([])
+  const [selectedDataRows, setSelectedDataRows] = React.useState<string[]>(["token-contract"])
+  const [dataFilter, setDataFilter] = React.useState<ProjectDataFilter>("All")
+  const [dataSort, setDataSort] = React.useState<TableSortState>({
+    columnId: "project",
+    direction: "asc",
+  })
+  const dataFilters: DataTableFilter<ProjectDataRow>[] = [
+    {
+      active: dataFilter === "All",
+      id: "all",
+      label: "All",
+      onAction: () => setDataFilter("All"),
+    },
+    ...(["Ready", "Review", "Blocked"] as const).map((status) => ({
+      active: dataFilter === status,
+      id: status.toLowerCase(),
+      label: "Status",
+      onAction: () => setDataFilter(status),
+      predicate: (row: ProjectDataRow) => row.status === status,
+      value: status,
+    })),
+  ]
 
   return (
     <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-8">
       <TableInspector />
+
+      <section>
+        <SectionHeader
+          title="Data Table Workflow"
+          description="Composed dataset controls for search, filters, sorting, selection, bulk actions, pagination, and empty states."
+        />
+        <DemoCard title="Operational dataset">
+          <DataTable
+            actions={[
+              { label: "Export", variant: "soft" },
+              { label: "Create", variant: "default" },
+            ]}
+            bulkActions={[{ label: "Archive", variant: "outline" }]}
+            columns={dataTableColumns}
+            defaultSort={dataSort}
+            description="A complete table workflow built from Banhaten Table, Toolbar, Pagination, Spinner, and tokens."
+            emptyState={{
+              description: "Try another search or return to all statuses.",
+              title: "No matching projects",
+            }}
+            filters={dataFilters}
+            onSelectedRowIdsChange={setSelectedDataRows}
+            onSortChange={setDataSort}
+            pagination={{ pageSize: 3 }}
+            rows={dataTableRows}
+            search={{ label: "Search projects", placeholder: "Search projects..." }}
+            selectedRowIds={selectedDataRows}
+            sort={dataSort}
+            title="Component Operations"
+          />
+        </DemoCard>
+      </section>
 
       <section>
         <SectionHeader

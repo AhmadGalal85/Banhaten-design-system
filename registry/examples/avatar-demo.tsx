@@ -9,14 +9,14 @@ import {
   AvatarImage,
 } from "@/components/ui/avatar"
 
-const avatarUrl = "https://github.com/shadcn.png"
+const avatarUrl = new URL("../assets/avatars/avatar-01.jpg", import.meta.url).href
 
 export function AvatarDemo() {
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-wrap items-center gap-4">
         <Avatar>
-          <AvatarImage src={avatarUrl} alt="@shadcn" />
+          <AvatarImage src={avatarUrl} alt="Profile portrait" />
           <AvatarFallback>CN</AvatarFallback>
         </Avatar>
         <Avatar>
@@ -30,7 +30,7 @@ export function AvatarDemo() {
 
       <div className="flex flex-wrap items-center gap-4">
         <Avatar>
-          <AvatarImage src={avatarUrl} alt="@shadcn" />
+          <AvatarImage src={avatarUrl} alt="Profile portrait" />
           <AvatarFallback>CN</AvatarFallback>
           <AvatarBadge />
         </Avatar>

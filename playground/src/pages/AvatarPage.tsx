@@ -24,6 +24,8 @@ import {
 import { Button } from "@/components/ui/button"
 import { avatarSizes } from "./shared/specs"
 
+const avatarUrl = new URL("../assets/avatars/avatar-01.jpg", import.meta.url).href
+
 export function AvatarPage({ tokens }: { tokens: Record<string, string> }) {
   return (
     <section id="avatar" className="border-b border-border py-8">
@@ -43,7 +45,7 @@ export function AvatarPage({ tokens }: { tokens: Record<string, string> }) {
                     <h3 className="text-sm font-semibold">Image And Fallback</h3>
                     <div className="mt-4 flex flex-wrap items-center gap-4">
                       <Avatar data-audit-avatar>
-                        <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" />
+                        <AvatarImage src={avatarUrl} alt="Profile portrait" />
                         <AvatarFallback>CN</AvatarFallback>
                       </Avatar>
                       <Avatar data-audit-avatar>
@@ -63,7 +65,7 @@ export function AvatarPage({ tokens }: { tokens: Record<string, string> }) {
                     <h3 className="text-sm font-semibold">Badges</h3>
                     <div className="mt-4 flex flex-wrap items-center gap-5">
                       <Avatar data-audit-avatar>
-                        <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" />
+                        <AvatarImage src={avatarUrl} alt="Profile portrait" />
                         <AvatarFallback>CN</AvatarFallback>
                         <AvatarBadge />
                       </Avatar>

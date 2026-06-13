@@ -1,6 +1,6 @@
 {
   "$schema": "https://banhaten.dev/registry.schema.json",
-  "name": "banhaten-design-system",
+  "name": "banhaten",
   "base": {
     "dependencies": {
       "@fontsource/inter": "^5.2.8",
@@ -72,6 +72,10 @@
         {
           "source": "components/avatar.tsx",
           "target": "{{ui}}/avatar.tsx"
+        },
+        {
+          "source": "assets/avatars/avatar-01.jpg",
+          "target": "{{ui}}/assets/avatars/avatar-01.jpg"
         }
       ],
       "examples": ["examples/avatar-demo.tsx"]
@@ -145,6 +149,35 @@
       ],
       "examples": ["examples/tag-demo.tsx"]
     },
+    "attribute": {
+      "description": "Figma Attribute Card primitive for semantic description lists, key-value rows, detail cards, status values, copyable values, loading rows, two-column summaries, and RTL-safe layouts.",
+      "dependencies": {
+        "class-variance-authority": "^0.7.1"
+      },
+      "parts": [
+        "AttributeCard",
+        "AttributeHeader",
+        "AttributeList",
+        "AttributeItem",
+        "AttributeLabel",
+        "AttributeValue"
+      ],
+      "layouts": ["inline", "end", "stacked", "two-column"],
+      "densities": ["compact", "default", "comfortable"],
+      "rtl": {
+        "inheritsDirection": true,
+        "layout": "Uses logical text alignment and inherited direction so label and value columns mirror naturally.",
+        "textDirection": "String labels and values use dir=\"auto\" wrappers while custom slots can control their own direction.",
+        "composition": "Rows accept ReactNode values, so badges, buttons, links, progress bars, skeletons, files, and custom content can be composed from existing Banhaten primitives."
+      },
+      "files": [
+        {
+          "source": "components/attribute.tsx",
+          "target": "{{ui}}/attribute.tsx"
+        }
+      ],
+      "examples": ["examples/attribute-demo.tsx"]
+    },
     "button": {
       "description": "Accessible button primitive with semantic variants, size scale, loading composition, and RTL-safe icon behavior.",
       "dependencies": {
@@ -189,6 +222,34 @@
       ],
       "examples": ["examples/button-demo.tsx"]
     },
+    "card": {
+      "description": "Token-built card primitive with vertical and horizontal image layouts, full-image treatment, desktop/mobile spacing, Button-composed footer actions, and RTL-safe copy.",
+      "dependencies": {
+        "class-variance-authority": "^0.7.1",
+        "lucide-react": "^1.17.0"
+      },
+      "registryDependencies": ["button"],
+      "parts": ["Card", "CardMedia", "CardFooter", "CardActions"],
+      "orientations": ["vertical", "horizontal"],
+      "types": ["leading-image", "trailing-image", "full-image"],
+      "breakpoints": ["desktop", "mobile"],
+      "rtl": {
+        "inheritsDirection": true,
+        "spacing": "Uses logical direction, text-start behavior, and dir=\"auto\" copy so title, subtitle, description, footer actions, and menu affordance mirror naturally.",
+        "actions": "The default footer composes the existing Button primitive and keeps action order logical in LTR and RTL."
+      },
+      "files": [
+        {
+          "source": "components/card.tsx",
+          "target": "{{ui}}/card.tsx"
+        },
+        {
+          "source": "assets/images/art-01.jpg",
+          "target": "{{ui}}/assets/images/art-01.jpg"
+        }
+      ],
+      "examples": ["examples/card-demo.tsx"]
+    },
     "button-group": {
       "description": "Connected Button Group primitive with seven-item default and icon-only layouts, md/sm/xs size scale, reusable surface shadow, dividers, RTL-safe content spacing, native hover/focus/pressed styling, and active/disabled states.",
       "dependencies": {
@@ -210,6 +271,30 @@
         }
       ],
       "examples": ["examples/button-group-demo.tsx"]
+    },
+    "toggle": {
+      "description": "Radix Switch-backed toggle primitive and labeled field composition with sm/md geometry, active and disabled states, optional handle icons, tokenized focus ring, and RTL-safe label placement.",
+      "dependencies": {
+        "@radix-ui/react-switch": "^1.3.0",
+        "class-variance-authority": "^0.7.1"
+      },
+      "parts": ["Toggle", "ToggleField"],
+      "sizes": ["sm", "md"],
+      "states": ["unchecked", "checked", "hover", "focused", "disabled"],
+      "features": ["optional handle icons", "leading label", "trailing label", "supporting text"],
+      "rtl": {
+        "inheritsDirection": true,
+        "controlPlacement": "ToggleField uses start/end control placement so the switch and text order mirror in RTL.",
+        "handleMotion": "The thumb translates with logical direction, so checked state moves to the visual end edge in LTR and RTL.",
+        "textDirection": "Labels and descriptions use dir=\"auto\" with tokenized body-md/body-xs typography."
+      },
+      "files": [
+        {
+          "source": "components/toggle.tsx",
+          "target": "{{ui}}/toggle.tsx"
+        }
+      ],
+      "examples": ["examples/toggle-demo.tsx"]
     },
     "menu": {
       "description": "Radix DropdownMenu-backed, Figma-matched menu surface and composable menu item slots for default, multiline, call-to-action, progress, divider, button, label, caption, badge, switch, avatar, meta text, and RTL layouts.",
@@ -257,6 +342,96 @@
       ],
       "examples": ["examples/menu-demo.tsx"]
     },
+    "tooltip": {
+      "description": "Radix Tooltip-backed primitive with Figma-matched dark and default surfaces, small and large sizes, shortcut and close slots, logical pointer positions, tokenized shadows, and RTL-safe layout.",
+      "dependencies": {
+        "@radix-ui/react-tooltip": "^1.2.9",
+        "class-variance-authority": "^0.7.1",
+        "lucide-react": "^1.17.0"
+      },
+      "parts": [
+        "Tooltip",
+        "TooltipRoot",
+        "TooltipTrigger",
+        "TooltipContent",
+        "TooltipProvider",
+        "TooltipPortal",
+        "TooltipShortcut",
+        "TooltipCloseButton"
+      ],
+      "variants": ["dark", "default"],
+      "sizes": ["sm", "lg"],
+      "pointerPositions": [
+        "top-left",
+        "top-center",
+        "top-right",
+        "bottom-left",
+        "bottom-center",
+        "bottom-right",
+        "center-right",
+        "center-left",
+        "none"
+      ],
+      "rtl": {
+        "inheritsDirection": true,
+        "spacing": "Uses inherited direction with flex layout so label/shortcut and text/close order mirror naturally.",
+        "pointerPlacement": "Top and bottom left/right positions map to logical start/end in RTL. Center-left and center-right remain physical sides to match the Figma matrix.",
+        "textDirection": "Labels and support text use dir=\"auto\" for Arabic and English copy."
+      },
+      "files": [
+        {
+          "source": "components/tooltip.tsx",
+          "target": "{{ui}}/tooltip.tsx"
+        }
+      ],
+      "examples": ["examples/tooltip-demo.tsx"]
+    },
+    "modal": {
+      "description": "Radix Dialog-backed modal primitive with Figma Small, Default, and Large sizes, tokenized raised surface, header/body/footer slots, ConfirmModal guardrails, Button actions, Checkbox opt-out, and RTL-safe layout.",
+      "dependencies": {
+        "@radix-ui/react-dialog": "^1.1.16",
+        "class-variance-authority": "^0.7.1",
+        "lucide-react": "^1.17.0"
+      },
+      "registryDependencies": ["button", "checkbox", "spinner"],
+      "parts": [
+        "Modal",
+        "ConfirmModal",
+        "ModalRoot",
+        "ModalTrigger",
+        "ModalContent",
+        "ModalPortal",
+        "ModalOverlay",
+        "ModalHeader",
+        "ModalHeaderIcon",
+        "ModalTitle",
+        "ModalDescription",
+        "ModalBody",
+        "ModalDivider",
+        "ModalFooter",
+        "ModalFooterCheckbox",
+        "ModalActions",
+        "ModalActionButton",
+        "ModalClose",
+        "ModalCloseButton",
+        "ModalSurface"
+      ],
+      "intents": ["default", "warning", "danger"],
+      "sizes": ["sm", "default", "lg"],
+      "rtl": {
+        "inheritsDirection": true,
+        "closePlacement": "Close uses logical inline-end placement so it moves to the left side in RTL.",
+        "footerOrder": "The checkbox and action cluster use inherited direction and logical gaps so their order mirrors naturally.",
+        "textDirection": "Title, description, checkbox label, confirm labels, and actions use dir=\"auto\" for Arabic and English copy."
+      },
+      "files": [
+        {
+          "source": "components/modal.tsx",
+          "target": "{{ui}}/modal.tsx"
+        }
+      ],
+      "examples": ["examples/modal-demo.tsx"]
+    },
     "checkbox": {
       "description": "Figma-matched checkbox primitive and checkbox card composition with 20px root, 16px control, selected and disabled states, native hover styling, component shadow, body text styles, and RTL-safe layout.",
       "dependencies": {
@@ -278,6 +453,29 @@
         }
       ],
       "examples": ["examples/checkbox-demo.tsx"]
+    },
+    "radio-group": {
+      "description": "Native-input radio primitive and group composition with field rows, group label, description, error and disabled states, horizontal and vertical layouts, controlled or uncontrolled value, and RTL-safe tokenized copy.",
+      "dependencies": {
+        "class-variance-authority": "^0.7.1"
+      },
+      "parts": ["Radio", "RadioField", "RadioGroup", "RadioGroupItem"],
+      "orientations": ["vertical", "horizontal"],
+      "states": ["default", "error", "disabled"],
+      "controlPositions": ["start", "end"],
+      "rtl": {
+        "inheritsDirection": true,
+        "controlPlacement": "RadioField and RadioGroupItem use start/end control placement so the radio mirrors correctly in RTL.",
+        "textDirection": "Group labels, item labels, descriptions, and error text use dir=\"auto\" with tokenized body typography.",
+        "semantics": "Uses native radio inputs with a shared group name, fieldset grouping, and label wrapping for platform keyboard and form behavior."
+      },
+      "files": [
+        {
+          "source": "components/radio-group.tsx",
+          "target": "{{ui}}/radio-group.tsx"
+        }
+      ],
+      "examples": ["examples/radio-group-demo.tsx"]
     },
     "radio-card": {
       "description": "Figma Radio Card component with seven content types, default/active/disabled states, native hover styling, RTL variants, system radio indicator, and token-bound spacing, typography, border, and shadow.",
@@ -349,6 +547,51 @@
         }
       ],
       "examples": ["examples/pagination-demo.tsx"]
+    },
+    "toolbar": {
+      "description": "Figma Filter Toolbar primitive with eight filter/action styles, search fields, select triggers, icon actions, chips, selected-count badges, desktop/mobile wrapping, and RTL-safe composition.",
+      "dependencies": {
+        "@radix-ui/react-slot": "^1.2.3",
+        "class-variance-authority": "^0.7.1",
+        "lucide-react": "^1.17.0"
+      },
+      "parts": [
+        "Toolbar",
+        "ToolbarSection",
+        "ToolbarSearch",
+        "ToolbarSelect",
+        "ToolbarButton",
+        "ToolbarIconButton",
+        "ToolbarFilterButton",
+        "ToolbarMoreButton",
+        "ToolbarBadge",
+        "ToolbarText",
+        "ToolbarSpacer"
+      ],
+      "styles": [
+        "filter-fields",
+        "filter-actions",
+        "selection-actions",
+        "grouped-fields",
+        "field-grid",
+        "inline-search",
+        "filter-chips",
+        "saved-segment"
+      ],
+      "layouts": ["inline", "split", "stack", "wrap"],
+      "breakpoints": ["desktop", "mobile"],
+      "rtl": {
+        "inheritsDirection": true,
+        "textAlignment": "Uses logical section layout and dir=\"auto\" labels so mixed English and Arabic filter text aligns naturally.",
+        "spacing": "Uses tokenized flex gaps and logical icon attributes so search, fields, chips, summaries, and actions mirror without alternate APIs."
+      },
+      "files": [
+        {
+          "source": "components/toolbar.tsx",
+          "target": "{{ui}}/toolbar.tsx"
+        }
+      ],
+      "examples": ["examples/toolbar-demo.tsx"]
     },
     "social-button": {
       "description": "Social sign-in button primitive with Figma-matched platform styles, solid and outlined variants, icon-only mode, native focus-visible styling, and RTL labels.",
@@ -471,8 +714,45 @@
       ],
       "examples": ["examples/select-demo.tsx"]
     },
+    "date-picker": {
+      "description": "Figma-matched Calendar, Range Calendar, Date Picker, and Date Range Picker suite with single, month/year, double calendar, preset list, open/closed, time row, range selection, and RTL use cases.",
+      "dependencies": {
+        "class-variance-authority": "^0.7.1",
+        "lucide-react": "^1.17.0"
+      },
+      "parts": [
+        "Calendar",
+        "RangeCalendar",
+        "DatePicker",
+        "DateRangePicker",
+        "DatePickerTrigger"
+      ],
+      "modes": [
+        "single-calendar",
+        "single-month-year",
+        "double-calendar",
+        "double-calendar-with-presets",
+        "single-range-calendar",
+        "date-picker",
+        "date-range-picker"
+      ],
+      "states": ["open", "closed"],
+      "rtl": {
+        "inheritsDirection": true,
+        "triggerLayout": "The trigger uses inherited direction so the calendar icon and value mirror naturally.",
+        "calendarLayout": "Calendar headers, range presets, date cells, and time rows use logical borders, spacing, and text alignment for LTR and RTL surfaces.",
+        "rangeSelection": "Range fill uses logical start/end rounding for week edges and keeps selected endpoints tokenized with brand colors."
+      },
+      "files": [
+        {
+          "source": "components/date-picker.tsx",
+          "target": "{{ui}}/date-picker.tsx"
+        }
+      ],
+      "examples": ["examples/date-picker-demo.tsx"]
+    },
     "slider": {
-      "description": "Accessible range control built on Radix Slider with single, range, multi-thumb, vertical, disabled, ticked, tone, size, RTL, and keyboard-ready states.",
+      "description": "Figma-matched accessible range control built on Radix Slider with single and double-node values, text and tooltip indicators, RTL, vertical, disabled, ticked, tone, size, pill, and keyboard-ready states.",
       "dependencies": {
         "@radix-ui/react-slider": "^1.4.0",
         "class-variance-authority": "^0.7.1"
@@ -482,9 +762,17 @@
       "tones": ["brand", "neutral", "success", "warning", "danger"],
       "states": ["default", "disabled"],
       "valueModes": ["single", "range", "multi-thumb"],
+      "indicators": [
+        "none",
+        "lower-text",
+        "upper-text",
+        "lower-tooltip",
+        "upper-tooltip"
+      ],
       "features": [
         "ticks",
-        "thumb labels",
+        "text indicators",
+        "tooltip indicators",
         "thumb grip",
         "pill variant",
         "vertical orientation"
@@ -501,6 +789,36 @@
         }
       ],
       "examples": ["examples/slider-demo.tsx"]
+    },
+    "progress": {
+      "description": "Read-only progress meter with Figma-matched value fill, sm/lg track sizes, top/bottom/helper/inline label compositions, tokenized indicator colors, helper text, info icon, spinner, and RTL-safe start anchoring.",
+      "dependencies": {
+        "class-variance-authority": "^0.7.1",
+        "lucide-react": "^1.17.0"
+      },
+      "parts": ["Progress"],
+      "sizes": ["sm", "lg"],
+      "labelPositions": ["top", "bottom", "none", "inline"],
+      "features": [
+        "progressbar semantics",
+        "helper text",
+        "optional label text",
+        "info icon",
+        "spinner indicator",
+        "logical start fill"
+      ],
+      "rtl": {
+        "inheritsDirection": true,
+        "valueDirection": "The fill is anchored with logical start positioning, so LTR fills from left and RTL fills from right.",
+        "spacing": "Label, optional text, indicator, and helper copy use inherited direction, logical text alignment, and tokenized gaps."
+      },
+      "files": [
+        {
+          "source": "components/progress.tsx",
+          "target": "{{ui}}/progress.tsx"
+        }
+      ],
+      "examples": ["examples/progress-demo.tsx"]
     },
     "progress-slider": {
       "description": "Start-anchored progress slider built on Radix Slider where the filled surface grows from the start edge and the grip handle stays on the trailing edge.",
@@ -719,10 +1037,11 @@
       "examples": ["examples/expanded/catalog-components-demo.tsx"]
     },
     "table": {
-      "description": "Expanded table composition with selection, sortable headers, status badges, progress cells, actions, row states, and RTL mirroring.",
+      "description": "Expanded table and data table composition with selection, stateful sortable headers, search, filters, bulk actions, pagination, empty/loading/error states, status badges, progress cells, actions, row states, and RTL mirroring.",
       "status": "expanded",
       "dependencies": {},
-      "parts": ["Table"],
+      "registryDependencies": ["toolbar", "pagination", "spinner"],
+      "parts": ["Table", "DataTable"],
       "files": [
         {
           "source": "components/expanded/table.css",

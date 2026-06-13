@@ -1,6 +1,10 @@
 # Table
 
-The table component is a composable data surface. The outer table owns layout, headers, row states, selection, sorting, and RTL mirroring. Cells are filled by table item variants, so new content can be added without creating one-off row layouts.
+The table component family includes `Table` and `DataTable`.
+
+`Table` is the composable data surface. It owns layout, headers, row states, selection, sortable header affordances, and RTL mirroring. Cells are filled by table item variants, so new content can be added without creating one-off row layouts.
+
+`DataTable` is the dataset workflow wrapper. It composes the existing Banhaten `Table`, `Toolbar`, `Pagination`, and `Spinner` components to provide search, filters, sorting, selection summary, bulk actions, pagination, and empty/loading/error states.
 
 Figma references:
 
@@ -17,6 +21,18 @@ Figma references:
   selectedRowIds={selectedRowIds}
   onSelectedRowIdsChange={setSelectedRowIds}
 />
+
+<DataTable
+  title="Component Operations"
+  description="Track component readiness across design-system work."
+  columns={columns}
+  rows={rows}
+  selectedRowIds={selectedRowIds}
+  onSelectedRowIdsChange={setSelectedRowIds}
+  search={{ label: "Search projects", placeholder: "Search projects..." }}
+  filters={filters}
+  pagination={{ pageSize: 10 }}
+/>
 ```
 
 The table is composed from these parts:
@@ -26,6 +42,7 @@ The table is composed from these parts:
 - `TableRow`: one data row with `default`, `selected`, and `disabled` states plus native hover styling.
 - `TableCell`: the layout shell for any table item.
 - `TableItem`: the content variant rendered inside a cell.
+- `DataTable`: composed workflow shell for search, filters, actions, pagination, and table states.
 
 Use semantic `<table>` markup when the table is mostly read-only data. Use an ARIA grid only when the product needs cell-level keyboard navigation. Interactive content inside cells, such as checkboxes, toggles, and actions, must remain real controls.
 
@@ -105,15 +122,21 @@ type TableColumn<Row> = {
   minWidth?: number;
   align?: "start" | "center" | "end";
   sortable?: boolean;
+  sortValue?: (row: Row) => TableSortValue;
+  searchValue?: (row: Row) => string;
   kind?: "data" | "selection" | "actions";
   item?: TableItemFactory<Row>;
   renderCell?: (row: Row) => React.ReactNode;
 };
 
 type TableItemFactory<Row> = (row: Row) => TableItem;
+type TableSortValue = string | number | boolean | Date | null | undefined;
+type TableSortState = { columnId: string; direction: "asc" | "desc" } | null;
 ```
 
 Use `item` for standard content variants and `renderCell` only for custom product-specific cells. Custom cells still render inside `TableCell`, so spacing, alignment, row height, truncation, RTL behavior, and disabled state stay consistent.
+
+Use `sortValue` when the visible cell content should sort by an underlying value, such as dates, percentages, status rank, or formatted numbers. Use `searchValue` when the cell should contribute searchable text that is different from the visible content.
 
 ## Table Items
 
@@ -259,11 +282,47 @@ For a custom item, first check whether the content can be represented by the exi
 
 Sortable headers render the label plus the expand-up-down icon. When sorted, the header cell sets `aria-sort` to `ascending` or `descending`; otherwise it uses `none`. Header controls must have a clear label such as `Sort by Project Name`.
 
+`Table` accepts `sort` and `onSortChange` when the host owns sorting. `DataTable` can own sorting internally with `defaultSort`, or operate as a controlled component with `sort` and `onSortChange`.
+
 The select-all checkbox announces:
 
 - unchecked when no visible rows are selected;
 - checked when all visible rows are selected;
 - indeterminate when some visible rows are selected.
+
+## Data Table
+
+Use `DataTable` when the product needs the complete dataset browsing workflow instead of only rows and columns.
+
+```tsx
+const filters = [
+  {
+    id: "review",
+    label: "Status",
+    value: "Review",
+    active: statusFilter === "Review",
+    onAction: () => setStatusFilter("Review"),
+    predicate: (row) => row.status === "Review",
+  },
+];
+
+<DataTable
+  actions={[{ label: "Export", variant: "soft" }]}
+  bulkActions={[{ label: "Archive", variant: "outline" }]}
+  columns={columns}
+  defaultSort={{ columnId: "project", direction: "asc" }}
+  emptyState={{
+    title: "No matching projects",
+    description: "Try another search or return to all statuses.",
+  }}
+  filters={filters}
+  pagination={{ pageSize: 10 }}
+  rows={rows}
+  search={{ label: "Search projects", placeholder: "Search projects..." }}
+/>
+```
+
+`DataTable` applies active filter predicates, searches row text from `getRowSearchText`, column `searchValue`, or table item text, sorts by column `sortValue` or table item value, and paginates the resulting rows. Set `pagination={false}` for unpaginated datasets.
 
 ## Accessibility
 

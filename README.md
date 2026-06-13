@@ -3,24 +3,32 @@
 Banhaten design system is an Arabic and English-first React design system. It installs source components into a project, shadcn-style:
 
 ```bash
-npx banhaten-design-system init
-npx banhaten-design-system add button
-npx banhaten-design-system add button-group
-npx banhaten-design-system add menu
-npx banhaten-design-system add checkbox
-npx banhaten-design-system add radio-card
-npx banhaten-design-system add divider
-npx banhaten-design-system add pagination
-npx banhaten-design-system add social-button
-npx banhaten-design-system add input
-npx banhaten-design-system add slider
-npx banhaten-design-system add progress-slider
-npx banhaten-design-system add textarea
-npx banhaten-design-system add select
-npx banhaten-design-system add accordion
-npx banhaten-design-system add avatar
-npx banhaten-design-system add badge
-npx banhaten-design-system add tag
+npx banhaten init
+npx banhaten add button
+npx banhaten add button-group
+npx banhaten add menu
+npx banhaten add modal
+npx banhaten add checkbox
+npx banhaten add radio-card
+npx banhaten add divider
+npx banhaten add pagination
+npx banhaten add toolbar
+npx banhaten add social-button
+npx banhaten add input
+npx banhaten add select
+npx banhaten add date-picker
+npx banhaten add slider
+npx banhaten add progress
+npx banhaten add progress-slider
+npx banhaten add textarea
+npx banhaten add toggle
+npx banhaten add attribute
+npx banhaten add card
+npx banhaten add accordion
+npx banhaten add avatar
+npx banhaten add badge
+npx banhaten add tag
+npx banhaten add tooltip
 ```
 
 The current scaffold includes:
@@ -30,18 +38,27 @@ The current scaffold includes:
 - A complete Figma-matched `button` registry item using React, Radix Slot, CVA variants, reusable shadow tokens, icon placement attributes, and RTL directional-icon flipping.
 - A Figma-matched `button-group` registry item with connected md/sm/xs rows, default and icon-only modes, dividers, reusable group shadow, RTL widths, native hover/focus/pressed styling, and active/disabled states.
 - A Radix DropdownMenu-backed, Figma-matched `menu` registry item with the raised menu surface, default, multiline, call-to-action, progress, button, label, caption, and divider item compositions, plus badges, switches, avatars, actions, meta text, and RTL-safe slots.
+- A Radix Dialog-backed, Figma-matched `modal` registry item with Small, Default, and Large sizes, tokenized raised surface, header/body/footer slots, ConfirmModal guardrails, Button actions, Checkbox opt-out, and RTL layout.
 - A Figma-matched `checkbox` registry item with Radix checkbox behavior, a 20px root, 16px visual control, selected and disabled states, checkbox cards, component shadow, and RTL layout.
 - A Figma-matched `radio-card` registry item with icon, payment, avatar, company, support-label, and label-only layouts across LTR/RTL with native hover styling plus active and disabled states.
 - A Figma-matched `divider` registry item with horizontal and vertical directions, solid and dotted types, 1px stroke, 2px dash rhythm, and Color mode divider tokens.
 - A Figma-matched `pagination` registry item with numeric, simple, and summary layouts, soft and ghost styles, exact 32px controls, captions, and RTL labels.
+- A Figma-matched `toolbar` registry item with search, select triggers, filter actions, chips, selected-count badges, desktop/mobile wrapping, and RTL-safe composition.
 - A Figma-matched `social-button` registry item for Apple, Facebook, Google, LinkedIn, Twitter (new), and WhatsApp sign-in buttons with solid, outlined, icon-only, native focus-visible, and RTL states.
+- A token-built `attribute` registry item for semantic key-value rows, detail cards, alignment variants, copyable values, loading rows, and RTL layouts.
+- A token-built `card` registry item with vertical, horizontal, full-image, mobile, footer action, and RTL surface use cases.
 - An `avatar` registry item with image, fallback, badge, group, group count, size scale, and RTL-safe overlap.
 - An `accordion` registry item with Radix disclosure behavior, variants, sizes, animation, and RTL-safe text alignment.
 - A Figma-matched `badge` registry item with light, outline, and solid styles, semantic accent colors, dot, flag, icon, numeric, and RTL-safe composition.
 - A Figma-matched `tag` registry item with simple, dot, flag, avatar, and icon types, default/active/disabled states, native hover/focus-visible styling, xs/md/lg sizes, optional close button, and RTL-safe composition.
+- A Radix Switch-backed `toggle` registry item with sm/md geometry, active/disabled states, optional handle icons, labeled fields, supporting text, and RTL-safe label placement.
 - A Figma-matched `textarea` registry item with label, helper text, error, default and tags modes, placeholder, filled, disabled, and RTL states.
 - A Radix Select-backed, Figma-matched `select` registry item with default and soft triggers, error/filled/disabled states, menu surface, checkbox and check selection, and item media for text, users, flags, companies, payment methods, and status dots.
+- A Figma-matched `date-picker` registry item with Calendar, Range Calendar, Date Picker, Date Range Picker, presets, time rows, open states, month/year view, and RTL.
+- A Radix Slider-backed `slider` registry item with single, range, multi-thumb, text/tooltip indicators, ticks, vertical layout, pill treatment, tones, and RTL behavior.
+- A read-only `progress` registry item with value meters, label placements, helper text, indicators, spinner, and RTL fill direction.
 - A Radix-based `progress-slider` registry item with semantic tones, ticks, focus treatment, and RTL-aware keyboard behavior.
+- A Radix Tooltip-backed `tooltip` registry item with dark/default variants, small/large sizes, pointer positions, shortcut and close slots, and RTL-safe layout.
 - Token CSS generated from the local token exports in `tokens`, with the Banhaten alias layer kept in the same generated stylesheet.
 - Inter as the single font family, loaded through `@fontsource/inter` weights 400, 500, 600, and 700.
 - Figma-sourced typography tokens for all 43 local text styles across Display, Heading, and Body.
@@ -55,14 +72,28 @@ node src/cli/index.js init --cwd ./playground
 node src/cli/index.js add button --cwd ./playground
 node src/cli/index.js add button-group --cwd ./playground
 node src/cli/index.js add menu --cwd ./playground
+node src/cli/index.js add modal --cwd ./playground
 node src/cli/index.js add checkbox --cwd ./playground
 node src/cli/index.js add radio-card --cwd ./playground
 node src/cli/index.js add divider --cwd ./playground
 node src/cli/index.js add pagination --cwd ./playground
+node src/cli/index.js add toolbar --cwd ./playground
 node src/cli/index.js add social-button --cwd ./playground
-node src/cli/index.js add textarea --cwd ./playground
+node src/cli/index.js add input --cwd ./playground
 node src/cli/index.js add select --cwd ./playground
+node src/cli/index.js add date-picker --cwd ./playground
+node src/cli/index.js add slider --cwd ./playground
+node src/cli/index.js add progress --cwd ./playground
+node src/cli/index.js add progress-slider --cwd ./playground
+node src/cli/index.js add textarea --cwd ./playground
+node src/cli/index.js add toggle --cwd ./playground
+node src/cli/index.js add attribute --cwd ./playground
+node src/cli/index.js add card --cwd ./playground
+node src/cli/index.js add accordion --cwd ./playground
+node src/cli/index.js add avatar --cwd ./playground
+node src/cli/index.js add badge --cwd ./playground
 node src/cli/index.js add tag --cwd ./playground
+node src/cli/index.js add tooltip --cwd ./playground
 ```
 
 Run the local component playground:
@@ -75,24 +106,32 @@ npm run playground:dev
 In a published package:
 
 ```bash
-npx banhaten-design-system init
-npx banhaten-design-system add button
-npx banhaten-design-system add button-group
-npx banhaten-design-system add menu
-npx banhaten-design-system add checkbox
-npx banhaten-design-system add radio-card
-npx banhaten-design-system add divider
-npx banhaten-design-system add pagination
-npx banhaten-design-system add social-button
-npx banhaten-design-system add input
-npx banhaten-design-system add slider
-npx banhaten-design-system add progress-slider
-npx banhaten-design-system add textarea
-npx banhaten-design-system add select
-npx banhaten-design-system add accordion
-npx banhaten-design-system add avatar
-npx banhaten-design-system add badge
-npx banhaten-design-system add tag
+npx banhaten init
+npx banhaten add button
+npx banhaten add button-group
+npx banhaten add menu
+npx banhaten add modal
+npx banhaten add checkbox
+npx banhaten add radio-card
+npx banhaten add divider
+npx banhaten add pagination
+npx banhaten add toolbar
+npx banhaten add social-button
+npx banhaten add input
+npx banhaten add select
+npx banhaten add date-picker
+npx banhaten add slider
+npx banhaten add progress
+npx banhaten add progress-slider
+npx banhaten add textarea
+npx banhaten add toggle
+npx banhaten add attribute
+npx banhaten add card
+npx banhaten add accordion
+npx banhaten add avatar
+npx banhaten add badge
+npx banhaten add tag
+npx banhaten add tooltip
 ```
 
 After `init` or `add`, run your package manager install command when the CLI reports new dependencies:
@@ -106,8 +145,8 @@ npm install
 Use the CLI from the root of a React app:
 
 ```bash
-npx banhaten-design-system init
-npx banhaten-design-system add button input select
+npx banhaten init
+npx banhaten add button input select
 npm install
 ```
 
@@ -169,12 +208,20 @@ Banhaten themes are controlled by attributes on the document element:
 | --- | --- |
 | `Button` | `variant`, `size`, `asChild`, `loading`, `data-icon`, `data-rtl-flip` |
 | `ButtonGroup` | `size`, `mode`, `dir`; `ButtonGroupItem` supports `active`, `disabled`, `aria-label` |
+| `Attribute` | `layout`, `density`, `dividers`, `bordered`, `labelWidth`, rich value slots |
+| `Card` | `orientation`, `type`, `breakpoint`, `dir`, `title`, `description`, footer/media slots |
 | `Input` | `kind`, `size`, `variant`, `state`, `dir`, `label`, `message`, `hasHelperText` |
 | `Select` | `size`, `variant`, `state`, `open`, `dir`, `value`, `label`, `SelectMenuItem` |
+| `DatePicker` | `Calendar`, `RangeCalendar`, `DatePicker`, `DateRangePicker`, `view`, `type`, `dir` |
 | `Menu` | `width`; `MenuItem` supports `kind`, `disabled`, slotted icons, badges, actions, and progress |
+| `Modal` | `size`, `dir`, `title`, `description`, `showIcon`, `showCloseButton`, `showDivider`, `showFooter`, `showCheckbox`, `footer`; `ConfirmModal` adds `intent`, `confirmLabel`, `confirmLoading`, `preventOutsideDismiss` |
 | `Pagination` | `type`, `variant`, `dir`, `page`, `totalPages`, `labels` |
+| `Progress` | `value`, `min`, `max`, `size`, `labelPosition`, `helperText`, `showIndicator`, `showSpinner` |
 | `Slider` | `value`, `defaultValue`, `tone`, `size`, `variant`, `orientation`, `showTicks` |
 | `ProgressSlider` | `value`, `defaultValue`, `tone`, `size`, `showTicks`, `ariaValueText` |
+| `Toggle` | `size`, `showIcon`, `disabled`; `ToggleField` supports `controlPosition`, `label`, `description` |
+| `Toolbar` | `layout`, `wrap`; slots include `ToolbarSearch`, `ToolbarSelect`, `ToolbarButton`, `ToolbarBadge` |
+| `Tooltip` | `variant`, `size`, `pointerPosition`, `showPointer`, `supportText`, shortcut/close slots |
 | `Checkbox` | Radix checkbox props, plus `CheckboxCard` for labeled card layouts |
 | `Badge` / `Tag` | `color`, `type`, `size`, `dir`; `Tag` also supports `showCloseButton` |
 
@@ -183,15 +230,15 @@ Banhaten themes are controlled by attributes on the document element:
 Check for local drift without writing files:
 
 ```bash
-npx banhaten-design-system diff
-npx banhaten-design-system diff button
+npx banhaten diff
+npx banhaten diff button
 ```
 
 Refresh all detected installed components, or target a specific component:
 
 ```bash
-npx banhaten-design-system update
-npx banhaten-design-system update button
+npx banhaten update
+npx banhaten update button
 ```
 
 `diff` is a dry-run update check and reports which files would be written, updated, or kept. `update` shares the same refresh path as `add`, so re-running `add button` still works for one-off updates. Use `--force` when you intentionally want to replace every generated file, including unchanged config files.
@@ -265,12 +312,17 @@ Current data-display primitives:
 - Tag states: `default`, `active`, and `disabled`, with native hover and focus-visible styling resolving through Banhaten tokens.
 - Tag sizes: `xs` 24px, `md` 28px, and `lg` 36px using `Body/body-xs`, `Body/body-sm`, and `Body/body-md (base)` medium text styles.
 - Tag RTL: pass `dir="rtl"` or inherit document direction; logical padding mirrors leading media, label, and close-button placement.
+- Attribute layouts: `inline`, `end`, `stacked`, and `two-column` with compact/default/comfortable densities.
+- Card layouts: vertical, horizontal, full-image, and mobile spacing variants with Button-composed actions.
 
 Current form primitives:
 
 - Checkbox primitive: 20px interactive root, 16px centered control, 12px `check-fill` icon, 4px radius, `Shadow/component/default`, and Color mode checkbox tokens.
 - Checkbox Card: 338px Figma width, 16px padding, 16px card gap, 12px content gap, selected 2px brand border, hover raised background, disabled background/border/content tokens, and RTL-safe start/end control placement.
 - Radio Card: 338px Figma width, 16px padding, 10px card gap, 10px radius, 20px radio wrapper, 16px radio control, selected 6px dot, raised/card and control shadows, and design-system color and typography tokens.
+- Toggle sizes: `sm` and `md`, with optional handle icons and `ToggleField` leading/trailing label compositions.
+- Date Picker modes: single calendar, month/year view, double range calendar, preset list, date picker, and date range picker.
+- Slider modes: single value, range, multi-thumb, ticked, vertical, pill, text indicator, tooltip indicator, and RTL.
 - Textarea modes: `default` and `tags`.
 - Textarea states: `placeholder`, `filled`, and `disabled`; `hasError` switches the border and helper text to the danger tokens.
 - Textarea typography: labels use `Body/body-sm/medium`, body text uses `Body/body-md (base)/regular`, and helper/tag text uses `Body/body-xs`.

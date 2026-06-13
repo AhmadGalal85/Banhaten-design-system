@@ -12,6 +12,7 @@ import { menuTokenNames } from "../menu-spec"
 import { paginationTokenNames } from "../pagination-spec"
 import { progressSliderTokenNames } from "../progress-slider-spec"
 import { radioCardTokenNames } from "../radio-card-spec"
+import { radioGroupTokenNames } from "../radio-group-spec"
 import { selectTokenNames } from "../select-spec"
 import { sliderTokenNames } from "../slider-spec"
 import { socialButtonTokenNames } from "../social-button-spec"
@@ -65,6 +66,7 @@ export function useTokenValues(
         ...paginationTokenNames,
         ...progressSliderTokenNames,
         ...radioCardTokenNames,
+        ...radioGroupTokenNames,
         ...selectTokenNames,
         ...sliderTokenNames,
         ...socialButtonTokenNames,

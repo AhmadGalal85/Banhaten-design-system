@@ -41,7 +41,7 @@ const gapAlternativesById: Record<string, string> = {
   "personal-details-review-card":
     "Closest look: raised surface, header row, Button action, and nested definition-list panel composed with Banhaten tokens.",
   "definition-list-review-rows":
-    "Closest look: definition-list rows using typography, divider, spacing, and raised-surface tokens.",
+    "Closest look: Banhaten Attribute rows inside a tokenized review card surface.",
   "profile-membership-side-rail":
     "Closest look: Avatar, Badge, Button, definition-list rows, and tokenized layout surfaces composed into a side rail.",
   "quick-action-grid":
@@ -57,7 +57,7 @@ const gapAlternativesById: Record<string, string> = {
   "appointment-booking-flow":
     "Closest look: staged app surface composed from Calendar-like buttons, Avatar, Badge, Button, and payment-field primitives.",
   "date-picker-calendar":
-    "Closest look: Button cells and typography inside a tokenized raised surface until a calendar/date-picker component exists.",
+    "Closest look: Banhaten Date Picker or Calendar with local booking-flow context.",
   "secure-payment-field":
     "Closest look: Input-style grouped fields plus Badge/text brand placeholders until a secure payment input component exists.",
   "nutritionist-profile-and-slots":
@@ -77,7 +77,7 @@ const gapAlternativesById: Record<string, string> = {
   "segmented-control":
     "Closest look: Tabs segment variant or ButtonGroup with selected state.",
   "switch":
-    "Closest look: Checkbox for binary state, or a two-state ButtonGroup until Switch exists.",
+    "Closest look: Banhaten Toggle or ToggleField with local sizing around the reference layout.",
   "meeting-thumbnails":
     "Closest look: Avatar/Image placeholders plus Badge or Tag for service/status marks.",
   "checklist-panel":
@@ -109,7 +109,7 @@ const gapAlternativesById: Record<string, string> = {
   "expandable-provider-table":
     "Closest look: local table grid with Badge, Input, status-dot, and typography primitives until expanded rows are supported by Table.",
   "switch-control":
-    "Closest look: a tokenized local switch button, or Checkbox/ButtonGroup for binary state until Switch is added.",
+    "Closest look: Banhaten Toggle or ToggleField inside the provider table rows.",
   "top-navigation-and-sidebar":
     "Closest look: composed breadcrumb, tabs, avatar, icon buttons, and side rail using current Banhaten primitives.",
   "provider-brand-marks":
@@ -248,6 +248,16 @@ const gapAlternativesById: Record<string, string> = {
     "Closest look: Button primitive with local sizing to match the oversized reference CTA.",
   "plan-review-footer-link":
     "Closest look: text and link typography using Banhaten content/link colors and underline treatment.",
+  "finance-workspace-shell":
+    "Closest look: local planning workspace shell using Banhaten surfaces, border, radius, shadow, sidebar, toolbar, Table, Button, Input, Badge, and Progress primitives.",
+  "planning-sidebar-navigation":
+    "Closest look: grouped Menu-style rows with Input search, Badge counts, icon slots, selected state, and Button actions until an app-sidebar component exists.",
+  "debt-table-and-pagination":
+    "Closest look: Banhaten Table, Input, Badge, typography, spacing, border, and compact Pagination-like controls composed locally.",
+  "strategy-comparison-controls":
+    "Closest look: RadioCard or ButtonGroup-style choice rows, Toggle, Button, Badge, and tokenized summary cards composed locally.",
+  "finance-brand-glyphs":
+    "Closest look: Lucide or CSS placeholders inside tokenized icon wrappers until exact finance/product assets are supplied.",
   "desktop-preferences-window-shell":
     "Closest look: local app-shell composition using Banhaten surfaces, border, radius, shadow, sidebar, toolbar, Input, Badge, and Button primitives.",
   "workspace-sidebar-navigation":

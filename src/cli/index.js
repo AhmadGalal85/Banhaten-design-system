@@ -131,10 +131,10 @@ Usage:
   banhaten list
 
 Examples:
-  npx banhaten-design-system init
-  npx banhaten-design-system add button
-  npx banhaten-design-system diff
-  npx banhaten-design-system update button
+  npx banhaten init
+  npx banhaten add button
+  npx banhaten diff
+  npx banhaten update button
 `)
 }
 

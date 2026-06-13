@@ -18,21 +18,12 @@ The implementation follows the Figma component at `Design system 3.0 Copy / Comm
 
 ## Token Contract
 
-The component consumes semantic CSS custom properties with Figma fallbacks:
+The component consumes Banhaten semantic tokens and component aliases. Do not hard-code Figma fallback literals in component source; promote any Figma value into `registry/styles/globals.css` as a `--bh-*` token or alias first.
 
-- `--bg-raised`: `#ffffff`
-- `--bg-neutral-soft`: `rgba(88, 123, 140, 0.13)`
-- `--bg-neutral-subtle`: `rgba(88, 123, 140, 0.1)`
-- `--border-default`: `rgba(22, 64, 112, 0.15)`
-- `--border-input`: `rgba(22, 64, 112, 0.15)`
-- `--border-subtle`: `rgba(55, 83, 122, 0.13)`
-- `--content-default`: `#101b2e`
-- `--content-muted`: `#7f8c9e`
-- `--content-subtle`: `#4e596e`
-- `--radius-md-6`: `6px`
-- `--radius-lg-8`: `8px`
-- `--radius-3xl-16`: `16px`
-- `--radius-full`: `9999px`
+- Backgrounds: `--bh-bg-raised`, `--bh-bg-neutral-soft`, `--bh-bg-neutral-subtle`
+- Borders: `--bh-border-default`, `--bh-border-input`, `--bh-border-subtle`
+- Content: `--bh-content-default`, `--bh-content-muted`, `--bh-content-subtle`
+- Shape: `--bh-radius-md-6`, `--bh-radius-lg-8`, `--bh-radius-3xl-16`, `--bh-radius-full`
 
 ## Pixel Rules
 

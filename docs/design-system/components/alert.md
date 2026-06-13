@@ -46,13 +46,13 @@ The implementation covers the Alert matrix from Figma:
 
 ## Token Contract
 
-The component consumes semantic CSS custom properties with Figma fallbacks:
+The component consumes Banhaten semantic tokens and component aliases. Do not hard-code Figma fallback literals in component source; promote any Figma value into `registry/styles/globals.css` as a `--bh-*` token or alias first.
 
-- Backgrounds: `--bg-danger-subtle`, `--bg-success-subtle`, `--bg-warning-subtle`, `--bg-info-subtle`, `--bg-neutral-subtle`
-- Borders: `--border-danger-subtle`, `--border-success-subtle`, `--border-warning-subtle`, `--border-info-subtle`, `--border-subtle`, `--border-default`
-- Content: `--content-danger-strong`, `--content-success-strong`, `--content-warning-strong`, `--content-brand-strong`, `--content-default`
-- Shape: `--radius-lg-8`, `--radius-xl-10`, `--radius-full`
-- Space: `--space-md-8`, `--space-xl-12`, `--space-3xl-16`, `--space-4xl-20`
+- Backgrounds: `--bh-bg-danger-subtle`, `--bh-bg-success-subtle`, `--bh-bg-warning-subtle`, `--bh-bg-info-subtle`, `--bh-bg-neutral-subtle`
+- Borders: `--bh-border-danger-subtle`, `--bh-border-success-subtle`, `--bh-border-warning-subtle`, `--bh-border-info-subtle`, `--bh-border-subtle`, `--bh-border-default`
+- Content: `--bh-content-danger-strong`, `--bh-content-success-strong`, `--bh-content-warning-strong`, `--bh-content-brand-strong`, `--bh-content-default`
+- Shape: `--bh-radius-lg-8`, `--bh-radius-xl-10`, `--bh-radius-full`
+- Space: `--bh-space-md-8`, `--bh-space-xl-12`, `--bh-space-3xl-16`, `--bh-space-4xl-20`
 
 ## Accessibility
 

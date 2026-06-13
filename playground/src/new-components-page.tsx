@@ -67,7 +67,7 @@ const pageCopy: Record<NewComponentPageId, PageDefinition> = {
     eyebrow: "Data display",
     title: "Table",
     description:
-      "Vertical Figma item coverage for selection, avatars, tags, badges, progress, toggles, media, payment cells, actions, and RTL mirroring.",
+      "Table item coverage plus the complete DataTable workflow for search, filters, sorting, selection, pagination, states, actions, and RTL mirroring.",
   },
   slideout: {
     eyebrow: "Overlay",

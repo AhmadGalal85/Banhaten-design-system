@@ -57,7 +57,7 @@ const buttonDocNavItems = [
   { label: "Visual Reference", href: "#button-matrix" },
 ] satisfies DocsAnchorNavItem[]
 
-const buttonInstallCode = `npx banhaten-design-system add button`
+const buttonInstallCode = `npx banhaten add button`
 
 const buttonUsageCode = `import { Button } from "@/components/ui/button"
 

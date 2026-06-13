@@ -46,7 +46,7 @@ const alertDocNavItems = [
   { label: "Visual Reference", href: "#alert-matrix" },
 ] satisfies DocsAnchorNavItem[]
 
-const alertInstallCode = `npx banhaten-design-system add alert`
+const alertInstallCode = `npx banhaten add alert`
 
 const alertImportCode = `import { Alert } from "@/components/ui/alert"`
 

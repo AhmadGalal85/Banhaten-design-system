@@ -1,5 +1,5 @@
-import { render } from "@testing-library/react"
-import { describe, expect, it } from "vitest"
+import { fireEvent, render, screen, waitFor } from "@testing-library/react"
+import { describe, expect, it, vi } from "vitest"
 import type { ReactElement } from "react"
 
 import {
@@ -9,11 +9,18 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion"
 import { Alert } from "@/components/ui/alert"
+import {
+  AttributeCard,
+  AttributeItem,
+  AttributeList,
+} from "@/components/ui/attribute"
 import { Avatar, AvatarBadge, AvatarFallback } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { ButtonGroup, ButtonGroupItem } from "@/components/ui/button-group"
+import { Card } from "@/components/ui/card"
 import { Checkbox, CheckboxCard } from "@/components/ui/checkbox"
+import { Calendar, DatePicker, DateRangePicker, RangeCalendar } from "@/components/ui/date-picker"
 import { Divider } from "@/components/ui/divider"
 import { Input } from "@/components/ui/input"
 import {
@@ -23,15 +30,42 @@ import {
   MenuProgress,
   MenuSeparator,
 } from "@/components/ui/menu"
+import {
+  ConfirmModal,
+  ModalActionButton,
+  ModalActions,
+  ModalBody,
+  ModalFooter,
+  ModalHeader,
+  ModalHeaderIcon,
+  ModalSurface,
+} from "@/components/ui/modal"
 import { Pagination } from "@/components/ui/pagination"
+import { Progress } from "@/components/ui/progress"
 import { ProgressSlider } from "@/components/ui/progress-slider"
 import { RadioCard } from "@/components/ui/radio-card"
+import { RadioField, RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Select, SelectMenuItem } from "@/components/ui/select"
 import { Slider } from "@/components/ui/slider"
 import { SocialButton } from "@/components/ui/social-button"
 import { Spinner } from "@/components/ui/spinner"
 import { Tag } from "@/components/ui/tag"
 import { Textarea } from "@/components/ui/textarea"
+import { Toggle, ToggleField } from "@/components/ui/toggle"
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip"
+import {
+  Toolbar,
+  ToolbarButton,
+  ToolbarFilterButton,
+  ToolbarSearch,
+  ToolbarSection,
+  ToolbarSelect,
+} from "@/components/ui/toolbar"
 
 import { ActivityFeed } from "@/banban-components/ActivityFeed"
 import { Banner } from "@/banban-components/Banner"
@@ -55,6 +89,7 @@ import { PageHeader } from "@/banban-components/PageHeader"
 import { Slideout } from "@/banban-components/Slideout"
 import { Steps } from "@/banban-components/Steps"
 import {
+  DataTable as ExpandedDataTable,
   Table as ExpandedTable,
   type TableColumn,
   type TableRowBase,
@@ -154,6 +189,31 @@ const coreCases: SmokeCase[] = [
     renderCase: () => <Button>Save changes</Button>,
   },
   {
+    name: "Attribute",
+    renderCase: (direction) => (
+      <AttributeCard dir={direction}>
+        <AttributeList layout={direction === "rtl" ? "end" : "inline"} dividers>
+          <AttributeItem label="Name">Acme Corporation</AttributeItem>
+          <AttributeItem label="Status">
+            <Badge color="green" type="dot">
+              Active
+            </Badge>
+          </AttributeItem>
+        </AttributeList>
+      </AttributeCard>
+    ),
+  },
+  {
+    name: "Card",
+    renderCase: (direction) => (
+      <Card
+        dir={direction}
+        orientation={direction === "rtl" ? "horizontal" : "vertical"}
+        title="Card Title"
+      />
+    ),
+  },
+  {
     name: "ButtonGroup",
     renderCase: () => (
       <ButtonGroup>
@@ -172,8 +232,45 @@ const coreCases: SmokeCase[] = [
     ),
   },
   {
+    name: "Toggle",
+    renderCase: (direction) => (
+      <div>
+        <Toggle aria-label="Enable updates" defaultChecked showIcon />
+        <ToggleField
+          defaultChecked
+          dir={direction}
+          label="Email updates"
+          description="Send activity notifications"
+        />
+      </div>
+    ),
+  },
+  {
     name: "Divider",
     renderCase: () => <Divider decorative type="dotted" />,
+  },
+  {
+    name: "DatePicker",
+    renderCase: (direction) => (
+      <div>
+        <Calendar dir={direction} />
+        <DatePicker
+          defaultOpen
+          defaultValue={new Date(2050, 6, 18)}
+          dir={direction}
+        />
+        <RangeCalendar dir={direction} type="double-with-presets" />
+        <DateRangePicker
+          defaultOpen
+          defaultValue={{
+            from: new Date(2050, 6, 15),
+            to: new Date(2050, 7, 23),
+          }}
+          dir={direction}
+          type="double"
+        />
+      </div>
+    ),
   },
   {
     name: "Input",
@@ -195,8 +292,55 @@ const coreCases: SmokeCase[] = [
     ),
   },
   {
+    name: "Modal",
+    renderCase: (direction) => (
+      <ModalSurface dir={direction} size="sm">
+        <ModalHeader>
+          <ModalHeaderIcon />
+          <h2>Modal title</h2>
+        </ModalHeader>
+        <ModalBody>Modal body</ModalBody>
+        <ModalFooter>
+          <ModalActions>
+            <ModalActionButton variant="soft">Cancel</ModalActionButton>
+            <ModalActionButton>Confirm</ModalActionButton>
+          </ModalActions>
+        </ModalFooter>
+      </ModalSurface>
+    ),
+  },
+  {
     name: "Pagination",
     renderCase: (direction) => <Pagination dir={direction} />,
+  },
+  {
+    name: "Toolbar",
+    renderCase: (direction) => (
+      <Toolbar dir={direction} layout="split" wrap>
+        <ToolbarSection grow wrap>
+          <ToolbarSearch aria-label="Search records" />
+          <ToolbarSelect value="Status" />
+          <ToolbarFilterButton />
+        </ToolbarSection>
+        <ToolbarSection align="end" wrap>
+          <ToolbarButton variant="soft">Export</ToolbarButton>
+          <ToolbarButton>Create Object</ToolbarButton>
+        </ToolbarSection>
+      </Toolbar>
+    ),
+  },
+  {
+    name: "Progress",
+    renderCase: (direction) => (
+      <Progress
+        dir={direction}
+        helperText="Helper text"
+        label="Progress"
+        showInfo
+        showSpinner
+        value={40}
+      />
+    ),
   },
   {
     name: "ProgressSlider",
@@ -208,6 +352,33 @@ const coreCases: SmokeCase[] = [
     name: "RadioCard",
     renderCase: (direction) => (
       <RadioCard checked direction={direction} label="Enterprise plan" />
+    ),
+  },
+  {
+    name: "RadioGroup",
+    renderCase: (direction) => (
+      <div>
+        <RadioGroup
+          defaultValue="team"
+          dir={direction}
+          label="Workspace plan"
+          name={`smoke-radio-group-${direction}`}
+        >
+          <RadioGroupItem value="starter" label="Starter" />
+          <RadioGroupItem
+            value="team"
+            label="Team"
+            description="Shared settings and approvals"
+          />
+          <RadioGroupItem disabled value="enterprise" label="Enterprise" />
+        </RadioGroup>
+        <RadioField
+          defaultChecked
+          label="Standalone radio field"
+          name={`smoke-radio-field-${direction}`}
+          value="standalone"
+        />
+      </div>
     ),
   },
   {
@@ -245,6 +416,28 @@ const coreCases: SmokeCase[] = [
     name: "Textarea",
     renderCase: (direction) => (
       <Textarea dir={direction} state="filled" type="tags" />
+    ),
+  },
+  {
+    name: "Tooltip",
+    renderCase: (direction) => (
+      <TooltipProvider delayDuration={0}>
+        <Tooltip defaultOpen>
+          <TooltipTrigger asChild>
+            <Button size="icon" variant="secondary" aria-label="Tooltip trigger">
+              i
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent
+            dir={direction}
+            pointerPosition="top-left"
+            size="lg"
+            supportText="Tooltip support text"
+          >
+            Tooltip title
+          </TooltipContent>
+        </Tooltip>
+      </TooltipProvider>
     ),
   },
 ]
@@ -356,6 +549,19 @@ const expandedCases: SmokeCase[] = [
     ),
   },
   {
+    name: "DataTable",
+    renderCase: (direction) => (
+      <ExpandedDataTable
+        columns={tableColumns}
+        dir={direction}
+        pagination={{ pageSize: 1 }}
+        rows={tableRows}
+        search={{ label: "Search owners", placeholder: "Search owners..." }}
+        selectedRowIds={["tokens"]}
+      />
+    ),
+  },
+  {
     name: "Tabs",
     renderCase: (direction) => (
       <ExpandedTabs dir={direction} items={["Overview", "Tokens", "Components"]} />
@@ -382,6 +588,80 @@ const expandedCases: SmokeCase[] = [
 ]
 
 const smokeCases = [...coreCases, ...expandedCases]
+
+it("DataTable paginates and searches rows", () => {
+  render(
+    <ExpandedDataTable
+      columns={tableColumns}
+      pagination={{ pageSize: 1 }}
+      rows={tableRows}
+      search={{ label: "Search owners", placeholder: "Search owners..." }}
+    />
+  )
+
+  expect(screen.getByText("Ahmed Galal")).toBeInTheDocument()
+
+  fireEvent.click(screen.getByLabelText("Next page"))
+  expect(screen.getByText("Nora Ali")).toBeInTheDocument()
+
+  fireEvent.change(screen.getByRole("searchbox", { name: "Search owners" }), {
+    target: { value: "ahmed" },
+  })
+
+  expect(screen.getByText("Ahmed Galal")).toBeInTheDocument()
+  expect(screen.queryByText("Nora Ali")).not.toBeInTheDocument()
+})
+
+it("RadioGroup updates the selected native radio", () => {
+  const changes: string[] = []
+
+  render(
+    <RadioGroup
+      defaultValue="starter"
+      label="Workspace plan"
+      name="radio-group-interaction"
+      onValueChange={(value) => changes.push(value)}
+    >
+      <RadioGroupItem value="starter" label="Starter" />
+      <RadioGroupItem value="team" label="Team" />
+    </RadioGroup>
+  )
+
+  expect(screen.getByLabelText("Starter")).toBeChecked()
+
+  fireEvent.click(screen.getByLabelText("Team"))
+
+  expect(screen.getByLabelText("Team")).toBeChecked()
+  expect(changes).toContain("team")
+})
+
+it("ConfirmModal renders alert-dialog semantics and safe actions", async () => {
+  const onConfirm = vi.fn()
+
+  render(
+    <ConfirmModal
+      closeOnConfirm={false}
+      confirmLabel="Delete project"
+      description="This cannot be undone."
+      onConfirm={onConfirm}
+      title="Delete project"
+    />
+  )
+
+  expect(
+    screen.getByRole("alertdialog", { name: "Delete project" })
+  ).toBeInTheDocument()
+
+  await waitFor(() => {
+    expect(screen.getByRole("button", { name: "Cancel" })).toHaveFocus()
+  })
+
+  fireEvent.click(screen.getByRole("button", { name: "Delete project" }))
+  expect(onConfirm).toHaveBeenCalledTimes(1)
+  expect(
+    screen.getByRole("alertdialog", { name: "Delete project" })
+  ).toBeInTheDocument()
+})
 
 describe.each(directions)("component smoke render in %s", (direction) => {
   it.each(smokeCases)("$name renders without runtime errors", (smokeCase) => {

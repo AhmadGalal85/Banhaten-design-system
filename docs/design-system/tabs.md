@@ -29,17 +29,12 @@ The implementation follows the Figma component at `Design system 3.0 Copy / Tabs
 
 ## Token Contract
 
-The component consumes semantic CSS custom properties with Figma fallbacks:
+The component consumes Banhaten semantic tokens and component aliases. Do not hard-code Figma fallback literals in component source; promote any Figma value into `registry/styles/globals.css` as a `--bh-*` token or alias first.
 
-- `--bg-neutral-subtle`: `rgba(88, 123, 140, 0.1)`
-- `--bg-default`: `#ffffff`
-- `--border-default`: `rgba(22, 64, 112, 0.15)`
-- `--content-brand-default`: `#245ded`
-- `--content-default`: `#101b2e`
-- `--content-subtle`: `#4e596e`
-- `--radius-md-6`: `6px`
-- `--radius-lg-8`: `8px`
-- `--radius-full`: `9999px`
+- Backgrounds: `--bh-bg-neutral-subtle`, `--bh-bg-default`
+- Borders: `--bh-border-default`
+- Content: `--bh-content-brand-default`, `--bh-content-default`, `--bh-content-subtle`
+- Shape: `--bh-radius-md-6`, `--bh-radius-lg-8`, `--bh-radius-full`
 
 ## Pixel Rules
 

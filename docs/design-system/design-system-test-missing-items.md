@@ -1,15 +1,15 @@
 # Design System Test Missing Items
 
-Last updated: 2026-06-07
+Last updated: 2026-06-12
 
 This inventory is generated from the current background design-system tests. It mirrors the playground Missing mode and includes both red true-missing marks and purple approximation marks.
 
 Item source: `playground/src/app/backgrounds/registry.ts` (`backgroundTests[].gaps`).
 
-Total background tests: 22
-Total marked items: 125
-True missing items: 61
-Approximation marks: 64
+Total background tests: 23
+Total marked items: 130
+True missing items: 58
+Approximation marks: 72
 
 ## How To Read This
 
@@ -44,6 +44,20 @@ Date logged: 2026-06-07
 | 2026-06-07 | Purple | component | plan analysis summary card | Closest look: raised surface, icon slots, typography, divider, and tokenized pricing row composed locally. |
 | 2026-06-07 | Purple | component | plan review primary action | Closest look: Button primitive with local sizing to match the oversized reference CTA. |
 | 2026-06-07 | Purple | component | included plan footer link | Closest look: text and link typography using Banhaten content/link colors and underline treatment. |
+
+## Debt Payoff Background
+
+Reference source: `playground/public/references/debt-payoff-background.svg`
+Item source: `playground/src/app/backgrounds/registry.ts` (`backgroundTests[debt-payoff].gaps`)
+Date logged: 2026-06-12
+
+| Date logged | Mark | Type | Item | Alternative / closest look |
+| --- | --- | --- | --- | --- |
+| 2026-06-12 | Red | layout/composition pattern | finance workspace shell | Closest look: local planning workspace shell using Banhaten surfaces, border, radius, shadow, sidebar, toolbar, Table, Button, Input, Badge, and Progress primitives. |
+| 2026-06-12 | Red | component | planning sidebar navigation | Closest look: grouped Menu-style rows with Input search, Badge counts, icon slots, selected state, and Button actions until an app-sidebar component exists. |
+| 2026-06-12 | Purple | component | debt table and pagination | Closest look: Banhaten Table, Input, Badge, typography, spacing, border, and compact Pagination-like controls composed locally. |
+| 2026-06-12 | Purple | component | strategy comparison controls | Closest look: RadioCard or ButtonGroup-style choice rows, Toggle, Button, Badge, and tokenized summary cards composed locally. |
+| 2026-06-12 | Purple | icon asset | finance brand and navigation glyphs | Closest look: Lucide or CSS placeholders inside tokenized icon wrappers until exact finance/product assets are supplied. |
 
 ## Billing Preferences Background
 
@@ -88,7 +102,7 @@ Date logged: 2026-06-07
 | 2026-06-07 | Red | layout/composition pattern | angled benefits screen shell | Closest look: local rotated stage using Banhaten background, border, radius, and shadow tokens. |
 | 2026-06-07 | Red | component | enrollment progress header | Closest look: Steps-style composition with tokenized markers, connector lines, and label typography. |
 | 2026-06-07 | Red | component | personal details review card | Closest look: raised surface, header row, Button action, and nested definition-list panel composed with Banhaten tokens. |
-| 2026-06-07 | Red | component | definition-list review rows | Closest look: definition-list rows using typography, divider, spacing, and raised-surface tokens. |
+| 2026-06-12 | Purple | component | definition-list review rows | Closest look: Banhaten Attribute rows inside a tokenized review card surface. |
 
 ## Membership Goals Background
 
@@ -114,7 +128,7 @@ Date logged: 2026-06-07
 | Date logged | Mark | Type | Item | Alternative / closest look |
 | --- | --- | --- | --- | --- |
 | 2026-06-07 | Red | layout/composition pattern | appointment booking flow | Closest look: staged app surface composed from Calendar-like buttons, Avatar, Badge, Button, and payment-field primitives. |
-| 2026-06-07 | Red | component | date-picker calendar | Closest look: Button cells and typography inside a tokenized raised surface until a calendar/date-picker component exists. |
+| 2026-06-12 | Purple | component | date-picker calendar | Closest look: Banhaten Date Picker or Calendar with local booking-flow context. |
 | 2026-06-07 | Red | component | secure payment field | Closest look: Input-style grouped fields plus Badge/text brand placeholders until a secure payment input component exists. |
 | 2026-06-07 | Purple | component | nutritionist profile and slot picker | Closest look: Avatar, Badge, Button, icon chips, and slot buttons composed locally with Banhaten spacing and typography. |
 | 2026-06-07 | Purple | layout/composition pattern | appointment hold and summary cards | Closest look: raised/subtle surfaces with Badge, Button, Calendar/Clock icons, and compact metadata rows. |
@@ -133,7 +147,7 @@ Date logged: 2026-06-07
 | 2026-06-07 | Purple | icon asset | brand logo mark | Closest look: Lucide/CSS placeholder in a tokenized icon tile until the brand asset exists. |
 | 2026-06-07 | Red | component | media upload | Closest look: FileUpload expanded component, or Input/Button composition with dashed border tokens. |
 | 2026-06-07 | Red | component | segmented control | Closest look: Tabs segment variant or ButtonGroup with selected state. |
-| 2026-06-07 | Red | component | switch | Closest look: Checkbox for binary state, or a two-state ButtonGroup until Switch exists. |
+| 2026-06-12 | Purple | component | switch | Closest look: Banhaten Toggle or ToggleField with local sizing around the reference layout. |
 | 2026-06-07 | Purple | image asset | meeting thumbnails | Closest look: Avatar/Image placeholders plus Badge or Tag for service/status marks. |
 | 2026-06-07 | Red | layout/composition pattern | checklist panel | Closest look: Checkbox or CheckboxCard rows inside a tokenized surface. |
 
@@ -176,7 +190,7 @@ Date logged: 2026-06-07
 | --- | --- | --- | --- | --- |
 | 2026-06-07 | Red | layout/composition pattern | inference settings workspace shell | Closest look: app-shell composition using raised surfaces, subtle borders, large radius, side rail, tabs, and typography tokens. |
 | 2026-06-07 | Red | component | expandable provider configuration table | Closest look: local table grid with Badge, Input, status-dot, and typography primitives until expanded rows are supported by Table. |
-| 2026-06-07 | Red | component | switch control | Closest look: a tokenized local switch button, or Checkbox/ButtonGroup for binary state until Switch is added. |
+| 2026-06-12 | Purple | component | switch control | Closest look: Banhaten Toggle or ToggleField inside the provider table rows. |
 | 2026-06-07 | Purple | layout/composition pattern | top navigation and side rail | Closest look: composed breadcrumb, tabs, avatar, icon buttons, and side rail using current Banhaten primitives. |
 | 2026-06-07 | Purple | icon asset | provider brand marks | Closest look: Lucide or CSS placeholders inside tokenized icon slots until exact provider marks are supplied. |
 | 2026-06-07 | Purple | component | status dots and settings fields | Closest look: Badge, Input, small dot indicators, and text rows composed with existing spacing and color tokens. |

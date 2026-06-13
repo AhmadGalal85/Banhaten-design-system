@@ -47,26 +47,14 @@ The Figma component defines these top-level variants:
 
 ## Token Contract
 
-The component consumes semantic CSS custom properties with Figma fallbacks:
+The component consumes Banhaten semantic tokens and component aliases. Do not hard-code Figma fallback literals in component source; promote any Figma value into `registry/styles/globals.css` as a `--bh-*` token or alias first.
 
-- `--bg-raised`: `#ffffff`
-- `--bg-success-default`: `#0bae45`
-- `--border-default`: `rgba(22, 64, 112, 0.15)`
-- `--border-subtle`: `rgba(55, 83, 122, 0.13)`
-- `--content-default`: `#101b2e`
-- `--content-link`: `#245ded`
-- `--content-on-brand`: `#ffffff`
-- `--content-subtle`: `#4e596e`
-- `--interactive-brand-default`: `#3276ff`
-- `--interactive-secondary-default`: `#f9fbfc`
-- `--radius-full`: `9999px`
-- `--radius-sm-4`: `4px`
-- `--control-default`: `8px`
-- `--space-xxs-2`: `2px`
-- `--space-xs-4`: `4px`
-- `--space-md-8`: `8px`
-- `--space-lg-10`: `10px`
-- `--space-xl-12`: `12px`
+- Backgrounds: `--bh-bg-raised`, `--bh-bg-success-default`
+- Borders: `--bh-border-default`, `--bh-border-subtle`
+- Content: `--bh-content-default`, `--bh-content-link`, `--bh-content-on-brand`, `--bh-content-subtle`
+- Interactive: `--bh-interactive-brand-default`, `--bh-interactive-secondary-default`
+- Shape: `--bh-radius-full`, `--bh-radius-sm-4`, `--bh-control-default`
+- Space: `--bh-space-xxs-2`, `--bh-space-xs-4`, `--bh-space-md-8`, `--bh-space-lg-10`, `--bh-space-xl-12`
 
 ## Pixel Rules
 
