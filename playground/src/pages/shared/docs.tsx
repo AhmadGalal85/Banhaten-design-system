@@ -184,13 +184,17 @@ export function CodeBlock({ code }: { code: string }) {
     <div className="relative">
       <Button
         aria-label={copied ? "Code copied" : "Copy code"}
-        className="absolute end-2 top-2"
+        className="absolute end-2 top-2 h-7 w-7 border-border/70 bg-background/70 text-muted-foreground/70 shadow-none hover:bg-background hover:text-muted-foreground focus-visible:text-muted-foreground [&_svg]:size-3.5"
         size="icon-xs"
         type="button"
         variant="outline"
         onClick={copyCode}
       >
-        {copied ? <CheckIcon /> : <CopyIcon />}
+        {copied ? (
+          <CheckIcon className="!size-3.5" />
+        ) : (
+          <CopyIcon className="!size-3.5" />
+        )}
       </Button>
       <pre className="max-h-[28rem] w-full max-w-full overflow-auto rounded-md bg-muted p-4 pe-12 text-xs leading-6 text-foreground">
         <code className="block min-w-max">{code}</code>
