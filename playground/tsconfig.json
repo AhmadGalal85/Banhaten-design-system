@@ -16,6 +16,10 @@
     "isolatedModules": true,
     "jsx": "react-jsx",
     "paths": {
+      "lucide-react": ["./node_modules/lucide-react/dist/lucide-react"],
+      "react": ["./node_modules/@types/react"],
+      "react/jsx-runtime": ["./node_modules/@types/react/jsx-runtime"],
+      "@/components/ui/expanded/*": ["./src/banban-components/*"],
       "@/*": ["./src/*"]
     }
   },

@@ -9,9 +9,31 @@ const root = path.dirname(fileURLToPath(import.meta.url))
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: {
-    alias: {
-      "@": path.resolve(root, "src"),
-    },
+    alias: [
+      {
+        find: /^react$/,
+        replacement: path.resolve(root, "node_modules/react/index.js"),
+      },
+      {
+        find: /^react\/jsx-runtime$/,
+        replacement: path.resolve(root, "node_modules/react/jsx-runtime.js"),
+      },
+      {
+        find: /^lucide-react$/,
+        replacement: path.resolve(
+          root,
+          "node_modules/lucide-react/dist/esm/lucide-react.js"
+        ),
+      },
+      {
+        find: /^@\/components\/ui\/expanded\/(.+)$/,
+        replacement: `${path.resolve(root, "src/banban-components")}/$1`,
+      },
+      {
+        find: "@",
+        replacement: path.resolve(root, "src"),
+      },
+    ],
   },
   server: {
     fs: {

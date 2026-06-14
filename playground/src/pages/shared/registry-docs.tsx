@@ -15,6 +15,7 @@ import {
   type DocsAnchorNavItem,
 } from "./docs"
 import { SectionHeader, SummaryChip } from "./inspector"
+import { RegistryLivePreview } from "./registry-live-previews"
 
 type RegistryFile = {
   source: string
@@ -69,18 +70,6 @@ const componentTitleOverrides: Record<string, string> = {
   "radio-card": "Radio Card",
   "radio-group": "Radio Group",
   "social-button": "Social Button",
-}
-
-const previewSlugOverrides: Record<string, string> = {
-  attribute: "descriptions",
-  card: "card-surface",
-  menu: "menu-dropdown",
-  modal: "dialog-modal",
-  "onboarding-step": "steps",
-  progress: "progress-meter",
-  "progress-slider": "slider-range",
-  slider: "slider-range",
-  tag: "tag-chip",
 }
 
 const capabilityLabels: Record<string, string> = {
@@ -157,7 +146,7 @@ export function RegistryComponentDocs({
         <DocsSection
           id={`${componentId}-preview`}
           title="Preview"
-          description={`The ${title} documentation starts with a visual preview and the registry source snippet beside it.`}
+          description={`The ${title} documentation starts with a live component preview and the registry source snippet beside it.`}
         >
           <DocsExampleCard
             id={`${componentId}-preview-card`}
@@ -166,7 +155,11 @@ export function RegistryComponentDocs({
             code={exampleCode}
             defaultView="preview"
           >
-            <RegistryPreviewImage componentId={componentId} title={title} />
+            <RegistryLivePreview
+              component={component}
+              componentId={componentId}
+              title={title}
+            />
           </DocsExampleCard>
         </DocsSection>
       )}
@@ -198,7 +191,7 @@ export function RegistryComponentDocs({
         <DocsSection
           id={`${componentId}-examples`}
           title="Examples"
-          description="The component examples pair visual coverage with the exact source files published by the registry."
+          description="The component examples pair live coverage with the exact source files published by the registry."
         >
           <div className="grid gap-5">
             <DocsExampleCard
@@ -207,7 +200,11 @@ export function RegistryComponentDocs({
               description="Preview the component family and switch to code to inspect the installed demo source."
               code={exampleCode}
             >
-              <RegistryPreviewImage componentId={componentId} title={title} />
+              <RegistryLivePreview
+                component={component}
+                componentId={componentId}
+                title={title}
+              />
             </DocsExampleCard>
 
             <DocsExampleCard
@@ -270,13 +267,14 @@ export function RegistryComponentDocs({
       {!omittedSections.has("visualReference") && (
         <DocsSection
           id={`${componentId}-matrix`}
-          title="Visual Reference"
-          description="The preview asset documents the broader component variations that sit beside the interactive playground examples."
+          title="Live Variants"
+          description="The reference surface renders real component variations from the registry example instead of a static preview asset."
         >
-          <RegistryPreviewImage
+          <RegistryLivePreview
+            component={component}
             componentId={componentId}
-            title={`${title} variations`}
-            wide
+            mode="reference"
+            title={`${title} variants`}
           />
         </DocsSection>
       )}
@@ -339,52 +337,6 @@ function RegistryFilesTable({ component }: { component: RegistryComponent }) {
   )
 }
 
-function RegistryPreviewImage({
-  componentId,
-  title,
-  wide = false,
-}: {
-  componentId: string
-  title: string
-  wide?: boolean
-}) {
-  const [failed, setFailed] = React.useState(false)
-  const previewSlug = previewSlugOverrides[componentId] || componentId
-  const src = `/component-previews/${previewSlug}-variations.png`
-
-  if (failed) {
-    return (
-      <div className="grid min-h-48 w-full place-items-center rounded-md border border-dashed border-border bg-muted/30 p-6 text-center">
-        <div>
-          <p className="text-sm font-semibold">{title}</p>
-          <p className="mt-1 max-w-md text-sm leading-6 text-muted-foreground">
-            The visual matrix for this component is documented in the
-            interactive playground below.
-          </p>
-        </div>
-      </div>
-    )
-  }
-
-  return (
-    <div
-      className={
-        wide
-          ? "w-full overflow-hidden rounded-md border border-border bg-background"
-          : "w-full max-w-[44rem] overflow-hidden rounded-md border border-border bg-background"
-      }
-    >
-      <img
-        alt={`${title} preview`}
-        className="block h-auto w-full"
-        loading="lazy"
-        src={src}
-        onError={() => setFailed(true)}
-      />
-    </div>
-  )
-}
-
 function RegistryPillList({
   emptyLabel,
   items,
@@ -427,7 +379,7 @@ function getDocsNavItems(componentId: string): DocsAnchorNavItem[] {
     { label: "Composition", href: `#${componentId}-composition` },
     { label: "API Reference", href: `#${componentId}-api` },
     { label: "RTL", href: `#${componentId}-rtl-api` },
-    { label: "Visual Reference", href: `#${componentId}-matrix` },
+    { label: "Live Variants", href: `#${componentId}-matrix` },
   ]
 }
 

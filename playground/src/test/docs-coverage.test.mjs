@@ -10,10 +10,15 @@ const repoRoot = path.resolve(playgroundRoot, "..")
 const navigationPath = path.join(playgroundRoot, "src/app/navigation.tsx")
 const newComponentsPagePath = path.join(playgroundRoot, "src/new-components-page.tsx")
 const registryDocsPath = path.join(playgroundRoot, "src/pages/shared/registry-docs.tsx")
+const registryLivePreviewsPath = path.join(
+  playgroundRoot,
+  "src/pages/shared/registry-live-previews.tsx"
+)
 const registryPath = path.join(repoRoot, "registry/index.json")
 const navigationSource = fs.readFileSync(navigationPath, "utf8")
 const newComponentsPageSource = fs.readFileSync(newComponentsPagePath, "utf8")
 const registryDocsSource = fs.readFileSync(registryDocsPath, "utf8")
+const registryLivePreviewsSource = fs.readFileSync(registryLivePreviewsPath, "utf8")
 const registry = JSON.parse(fs.readFileSync(registryPath, "utf8"))
 
 const registryComponentCoverageAliases = {
@@ -64,6 +69,20 @@ assert.ok(
     registryDocsSource.includes("DocsCodePanel") &&
     registryDocsSource.includes("ApiTable"),
   "shared registry docs renderer must use the ShadCN-style docs building blocks"
+)
+assert.ok(
+  registryDocsSource.includes("RegistryLivePreview"),
+  "shared registry docs renderer must render live registry previews"
+)
+assert.ok(
+  !registryDocsSource.includes("/component-previews") &&
+    !registryDocsSource.includes("RegistryPreviewImage") &&
+    !registryDocsSource.includes("<img"),
+  "shared registry docs renderer must not render static component preview images"
+)
+assert.ok(
+  !registryLivePreviewsSource.includes("/component-previews"),
+  "live registry previews must not depend on static component preview images"
 )
 
 for (const pageId of documentedRegistryPages) {
