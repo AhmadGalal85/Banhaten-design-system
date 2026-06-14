@@ -154,11 +154,13 @@ The CLI writes source files into your project, updates `package.json`, injects t
 
 ## Tailwind And Aliases
 
-Banhaten targets Tailwind CSS v4. Your app CSS should include Tailwind, then let `banhaten init` append the Banhaten token block:
+Banhaten targets Tailwind CSS v4. `banhaten init` makes sure your configured CSS file includes Tailwind, then appends the Banhaten token block:
 
 ```css
 @import "tailwindcss";
 ```
+
+For Vite projects, the CLI also adds the `@tailwindcss/vite` plugin and configures `@/*` to resolve to your source folder.
 
 If your app does not use the default `@/components`, `@/lib/utils`, or `@/hooks` aliases, create `banhaten.config.json` before running `add`:
 
@@ -175,7 +177,7 @@ If your app does not use the default `@/components`, `@/lib/utils`, or `@/hooks`
 }
 ```
 
-Your TypeScript and bundler config should resolve `@/*` to your source folder.
+For non-Vite bundlers, make sure your TypeScript and bundler config resolve `@/*` to your source folder.
 
 ## Typography Utilities
 

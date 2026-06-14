@@ -20,6 +20,13 @@ const FONT_IMPORTS = [
   '@import "@fontsource/inter/600.css";',
   '@import "@fontsource/inter/700.css";',
 ]
+const TAILWIND_IMPORT = '@import "tailwindcss";'
+const SETUP_DEV_DEPENDENCIES = {
+  tailwindcss: "^4.0.0",
+}
+const VITE_DEV_DEPENDENCIES = {
+  "@tailwindcss/vite": "^4.0.0",
+}
 const CSS_START = "/* Banhaten design system tokens:"
 const CSS_END = "/* End Banhaten design system tokens. */"
 const syncExistsCache = new Map()
@@ -159,11 +166,15 @@ async function initProject(flags) {
   writes.push(
     ...(await writeConfig(cwd, config, { dryRun, force })),
     ...(await writeBaseFiles(cwd, config, { dryRun, force })),
-    ...(await writeGlobalCss(cwd, config, { dryRun, force }))
+    ...(await writeGlobalCss(cwd, config, { dryRun, force })),
+    ...(await writeAliasConfig(cwd, config, { dryRun, force }))
   )
 
-  const deps = registry.base.dependencies || {}
-  const dependencyWrites = await updatePackageJson(cwd, deps, { dryRun })
+  const dependencyWrites = await updatePackageJson(
+    cwd,
+    await getPackageChanges(cwd, registry.base.dependencies || {}),
+    { dryRun }
+  )
   writes.push(...dependencyWrites)
 
   printResult("Initialized Banhaten design system", writes, dryRun)
@@ -225,7 +236,8 @@ async function writeComponents(requestedNames, flags, options) {
 
   writes.push(
     ...(await writeConfig(cwd, config, { dryRun, force })),
-    ...(await writeBaseFiles(cwd, config, { dryRun, force }))
+    ...(await writeBaseFiles(cwd, config, { dryRun, force })),
+    ...(await writeAliasConfig(cwd, config, { dryRun, force }))
   )
 
   for (const name of names) {
@@ -243,7 +255,11 @@ async function writeComponents(requestedNames, flags, options) {
     )
   }
 
-  writes.push(...(await updatePackageJson(cwd, deps, { dryRun })))
+  writes.push(...(await updatePackageJson(
+    cwd,
+    await getPackageChanges(cwd, deps),
+    { dryRun }
+  )))
 
   printResult(options.title, writes, dryRun)
   printInstallHint(writes, dryRun)
@@ -401,30 +417,188 @@ async function writeGlobalCss(cwd, config, options) {
   const nextCss = current
     ? `${removeExistingTokenBlock(current).trimEnd()}\n\n${tokenCss}\n`
     : `${tokenCss}\n`
-  const next = ensureFontImport(nextCss)
+  const next = ensureGlobalCssImports(nextCss)
 
   const status = await writeFile(cssPath, next, { ...options, force: true })
   return [`${status} ${relative(cwd, cssPath)}`]
 }
 
-async function updatePackageJson(cwd, dependencies, options) {
+async function writeAliasConfig(cwd, config, options) {
+  if (!usesRootAlias(config, "@")) return []
+
+  const writes = []
+  writes.push(...(await writeTypescriptAliasConfig(cwd, "@", options)))
+  writes.push(...(await writeViteAliasConfig(cwd, "@", options)))
+  return writes
+}
+
+function usesRootAlias(config, aliasRoot) {
+  return Object.values(config.aliases || {}).some((alias) =>
+    alias === aliasRoot || alias?.startsWith(`${aliasRoot}/`)
+  )
+}
+
+async function writeTypescriptAliasConfig(cwd, aliasRoot, options) {
+  const tsconfigPath = await findTypescriptConfigPath(cwd)
+  if (!tsconfigPath) return []
+
+  const config = await readJsonc(tsconfigPath)
+  const compilerOptions = config.compilerOptions || {}
+  const paths = compilerOptions.paths || {}
+  const sourceRoot = shouldUseSrcDirectory(cwd) ? "./src" : "."
+  const aliasPattern = `${aliasRoot}/*`
+  const targetPattern = `${sourceRoot}/*`
+
+  if (Array.isArray(paths[aliasPattern]) && paths[aliasPattern].includes(targetPattern)) {
+    return [`kept ${relative(cwd, tsconfigPath)}`]
+  }
+
+  config.compilerOptions = {
+    ...compilerOptions,
+    paths: {
+      ...paths,
+      [aliasPattern]: [targetPattern],
+    },
+  }
+
+  const status = await writeFile(tsconfigPath, `${JSON.stringify(config, null, 2)}\n`, {
+    dryRun: options.dryRun,
+    force: true,
+  })
+  return [`${status} ${relative(cwd, tsconfigPath)}`]
+}
+
+async function findTypescriptConfigPath(cwd) {
+  const candidates = [
+    "tsconfig.app.json",
+    "tsconfig.json",
+    "jsconfig.json",
+  ]
+
+  for (const candidate of candidates) {
+    const target = path.join(cwd, candidate)
+    if (await exists(target)) return target
+  }
+
+  return null
+}
+
+async function writeViteAliasConfig(cwd, aliasRoot, options) {
+  const viteConfigPath = await findViteConfigPath(cwd)
+  if (!viteConfigPath) return []
+
+  const current = await fs.readFile(viteConfigPath, "utf8")
+  const sourceRoot = shouldUseSrcDirectory(cwd) ? "./src" : "."
+  const aliasLine = `"${aliasRoot}": fileURLToPath(new URL("${sourceRoot}", import.meta.url))`
+
+  if (
+    current.includes(aliasLine) &&
+    current.includes("@tailwindcss/vite") &&
+    current.includes("tailwindcss()")
+  ) {
+    return [`kept ${relative(cwd, viteConfigPath)}`]
+  }
+
+  let next = ensureNodeUrlImport(current)
+  next = ensureTailwindViteImport(next)
+  next = addViteResolveAlias(next, aliasRoot, sourceRoot)
+  next = addVitePluginCall(next, "tailwindcss()")
+
+  const status = await writeFile(viteConfigPath, next, {
+    dryRun: options.dryRun,
+    force: true,
+  })
+  return [`${status} ${relative(cwd, viteConfigPath)}`]
+}
+
+async function findViteConfigPath(cwd) {
+  const candidates = [
+    "vite.config.ts",
+    "vite.config.mts",
+    "vite.config.js",
+    "vite.config.mjs",
+  ]
+
+  for (const candidate of candidates) {
+    const target = path.join(cwd, candidate)
+    if (await exists(target)) return target
+  }
+
+  return null
+}
+
+function ensureNodeUrlImport(source) {
+  if (source.includes("fileURLToPath") && source.includes("node:url")) return source
+
+  return `import { fileURLToPath, URL } from "node:url"\n${source}`
+}
+
+function ensureTailwindViteImport(source) {
+  if (source.includes("@tailwindcss/vite")) return source
+
+  return `import tailwindcss from "@tailwindcss/vite"\n${source}`
+}
+
+function addViteResolveAlias(source, aliasRoot, sourceRoot) {
+  const aliasLine = `"${aliasRoot}": fileURLToPath(new URL("${sourceRoot}", import.meta.url))`
+  if (source.includes(aliasLine)) return source
+  if (!source.includes("defineConfig({")) return source
+
+  const resolveBlock = [
+    "  resolve: {",
+    "    alias: {",
+    `      "${aliasRoot}": fileURLToPath(new URL("${sourceRoot}", import.meta.url)),`,
+    "    },",
+    "  },",
+  ].join("\n")
+
+  return source.replace("defineConfig({", `defineConfig({\n${resolveBlock}`)
+}
+
+function addVitePluginCall(source, pluginCall) {
+  if (source.includes(pluginCall)) return source
+
+  const pluginsPattern = /plugins:\s*\[([\s\S]*?)\]/
+  if (pluginsPattern.test(source)) {
+    return source.replace(pluginsPattern, (_match, plugins) => {
+      const currentPlugins = plugins.trim().replace(/,\s*$/, "")
+      const nextPlugins = currentPlugins
+        ? `${currentPlugins}, ${pluginCall}`
+        : pluginCall
+      return `plugins: [${nextPlugins}]`
+    })
+  }
+
+  if (!source.includes("defineConfig({")) return source
+
+  return source.replace("defineConfig({", `defineConfig({\n  plugins: [${pluginCall}],`)
+}
+
+async function getPackageChanges(cwd, dependencies) {
+  const devDependencies = { ...SETUP_DEV_DEPENDENCIES }
+  if (await findViteConfigPath(cwd)) {
+    Object.assign(devDependencies, VITE_DEV_DEPENDENCIES)
+  }
+
+  return {
+    dependencies,
+    devDependencies,
+  }
+}
+
+async function updatePackageJson(cwd, changes, options) {
   const packagePath = path.join(cwd, "package.json")
+  const dependencies = changes.dependencies || {}
+  const devDependencies = changes.devDependencies || {}
   const packageJson = (await readJsonIfExists(packagePath)) || {
     name: path.basename(cwd).toLowerCase(),
     version: "0.0.0",
     private: true,
   }
-  const existing = packageJson.dependencies || {}
-  const added = []
-
-  for (const [name, version] of Object.entries(dependencies)) {
-    if (existing[name]) continue
-
-    existing[name] = version
-    added.push(name)
-  }
-
-  packageJson.dependencies = sortObject(existing)
+  const added = [
+    ...addPackageSection(packageJson, "dependencies", dependencies),
+    ...addPackageSection(packageJson, "devDependencies", devDependencies),
+  ]
 
   if (added.length === 0 && (await exists(packagePath))) {
     return [`kept ${relative(cwd, packagePath)}`]
@@ -438,6 +612,33 @@ async function updatePackageJson(cwd, dependencies, options) {
   return [
     `${status} ${relative(cwd, packagePath)}`,
   ]
+}
+
+function addPackageSection(packageJson, section, dependencies) {
+  const added = []
+  const existing = packageJson[section] || {}
+
+  for (const [name, version] of Object.entries(dependencies)) {
+    if (hasPackageDependency(packageJson, name)) continue
+
+    existing[name] = version
+    added.push(name)
+  }
+
+  if (added.length > 0 || packageJson[section]) {
+    packageJson[section] = sortObject(existing)
+  }
+
+  return added
+}
+
+function hasPackageDependency(packageJson, name) {
+  return Boolean(
+    packageJson.dependencies?.[name] ||
+    packageJson.devDependencies?.[name] ||
+    packageJson.peerDependencies?.[name] ||
+    packageJson.optionalDependencies?.[name]
+  )
 }
 
 function applyTemplate(source, config) {
@@ -527,6 +728,17 @@ async function readJson(filePath) {
   return JSON.parse(await fs.readFile(filePath, "utf8"))
 }
 
+async function readJsonc(filePath) {
+  const content = await fs.readFile(filePath, "utf8")
+  return JSON.parse(stripJsonComments(content))
+}
+
+function stripJsonComments(content) {
+  return content
+    .replace(/\/\*[\s\S]*?\*\//g, "")
+    .replace(/(^|[^:])\/\/.*$/gm, "$1")
+}
+
 async function readJsonIfExists(filePath) {
   try {
     return await readJson(filePath)
@@ -564,11 +776,15 @@ function removeExistingTokenBlock(content) {
   return `${content.slice(0, start)}${content.slice(end + CSS_END.length)}`
 }
 
-function ensureFontImport(content) {
-  const importPattern =
+function ensureGlobalCssImports(content) {
+  const fontImportPattern =
     /^\s*@import\s+["']@fontsource(?:-variable)?\/inter(?:\/(?:400|500|600|700)\.css)?["'];\s*/gm
-  const cleaned = content.replace(importPattern, "").trimStart()
-  return `${FONT_IMPORTS.join("\n")}\n${cleaned}`
+  const tailwindImportPattern = /^\s*@import\s+["']tailwindcss["'];\s*/gm
+  const cleaned = content
+    .replace(fontImportPattern, "")
+    .replace(tailwindImportPattern, "")
+    .trimStart()
+  return `${TAILWIND_IMPORT}\n${FONT_IMPORTS.join("\n")}\n${cleaned}`
 }
 
 function appendAliasSegment(alias, segment) {
