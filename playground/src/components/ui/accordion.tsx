@@ -67,11 +67,15 @@ function AccordionItem({
 function AccordionTrigger({
   className,
   children,
+  dir,
   ...props
 }: React.ComponentProps<typeof AccordionPrimitive.Trigger>) {
+  const triggerDirection = dir ?? getTextDirection(children)
+
   return (
     <AccordionPrimitive.Header className="flex">
       <AccordionPrimitive.Trigger
+        dir={triggerDirection}
         data-slot="accordion-trigger"
         className={cn(
           "flex flex-1 items-start justify-between gap-[var(--bh-space-3xl-16)] rounded-[var(--bh-radius-md-6)] py-[var(--bh-space-3xl-16)] text-start text-[length:var(--bh-text-body-sm-medium-font-size)] font-[var(--bh-text-body-sm-medium-font-weight)] leading-[var(--bh-text-body-sm-medium-line-height)] tracking-[var(--bh-text-body-sm-medium-letter-spacing)] text-[var(--bh-content-default)] outline-none transition-[background-color,color,box-shadow] hover:text-[var(--bh-content-default)] focus-visible:shadow-[var(--shadow-button-focus)] disabled:pointer-events-none disabled:opacity-[var(--bh-opacity-50)] data-[disabled]:pointer-events-none data-[disabled]:opacity-[var(--bh-opacity-50)] [&[data-state=open]>svg]:rotate-180 [&_svg]:size-[var(--bh-space-3xl-16)]",
@@ -79,7 +83,7 @@ function AccordionTrigger({
         )}
         {...props}
       >
-        <span dir="auto" className="min-w-0">
+        <span dir="auto" className="min-w-0 flex-1 text-start">
           {children}
         </span>
         <ChevronDownIcon
@@ -108,6 +112,38 @@ function AccordionContent({
       </div>
     </AccordionPrimitive.Content>
   )
+}
+
+function getTextDirection(children: React.ReactNode) {
+  const text = getNodeText(children)
+
+  for (const character of text) {
+    if (/[\u0590-\u08ff]/.test(character)) {
+      return "rtl"
+    }
+
+    if (/[A-Za-z]/.test(character)) {
+      return "ltr"
+    }
+  }
+
+  return undefined
+}
+
+function getNodeText(node: React.ReactNode): string {
+  if (typeof node === "string" || typeof node === "number") {
+    return String(node)
+  }
+
+  if (Array.isArray(node)) {
+    return node.map(getNodeText).join("")
+  }
+
+  if (React.isValidElement<{ children?: React.ReactNode }>(node)) {
+    return getNodeText(node.props.children)
+  }
+
+  return ""
 }
 
 export {
