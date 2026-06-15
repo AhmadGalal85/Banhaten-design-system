@@ -14,7 +14,6 @@ export function SelectDemo() {
       <Select
         helperText="This is a hint text"
         label="Label"
-        open
         placeholder="Select User"
         state="filled"
         value="Username"
@@ -40,12 +39,19 @@ export function SelectDemo() {
         />
       </Select>
 
-      <Select dir="rtl" label="ملصق" helperText="هذه نص تلميح.">
+      <Select
+        dir="rtl"
+        helperText="هذا نص تلميح."
+        label="ملصق"
+        placeholder="اختر مستخدمًا"
+        state="filled"
+        value="اسم المستخدم"
+      >
         <SelectMenuItem
           dir="rtl"
-          label="حدد"
-          addonText="إضافة نص"
-          selected
+          itemType="default"
+          label="خيار نصي"
+          addonText="بيانات"
         />
         <SelectMenuItem
           dir="rtl"
@@ -57,15 +63,28 @@ export function SelectDemo() {
         />
         <SelectMenuItem
           dir="rtl"
-          label="الحالة"
-          addonText="متصل"
-          media={<SelectItemStatusDot />}
+          label="مصر"
+          addonText="+20"
+          media={<SelectItemFlag />}
         />
         <SelectMenuItem
           dir="rtl"
-          label="دولة"
-          addonText="+20"
-          media={<SelectItemFlag />}
+          label="شركة"
+          addonText="مساحة عمل"
+          media={<SelectItemCompanyLogo />}
+        />
+        <SelectMenuItem
+          dir="rtl"
+          label="بطاقة تنتهي بـ 2048"
+          addonText="افتراضي"
+          media={<SelectItemPaymentIcon />}
+        />
+        <SelectMenuItem
+          dir="rtl"
+          label="حالة نشطة"
+          addonText="متصل"
+          media={<SelectItemStatusDot />}
+          selected
         />
       </Select>
     </div>

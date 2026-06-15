@@ -108,6 +108,7 @@ type MenuContentProps = React.ComponentProps<typeof DropdownMenuPrimitive.Conten
 
 const MenuRoot = DropdownMenuPrimitive.Root
 const MenuTrigger = DropdownMenuPrimitive.Trigger
+const MenuStaticContext = React.createContext(false)
 
 const MenuContent = React.forwardRef<HTMLDivElement, MenuContentProps>(function MenuContent({
   className,
@@ -133,23 +134,36 @@ const MenuContent = React.forwardRef<HTMLDivElement, MenuContentProps>(function 
 
 function Menu({
   children,
+  className,
   defaultOpen = true,
   modal = false,
   onOpenChange,
   open,
+  role = "menu",
+  width,
+  asChild = false,
   ...props
 }: MenuProps) {
-  const rootProps =
-    open === undefined
-      ? { defaultOpen, onOpenChange }
-      : { open, onOpenChange }
+  const Comp = asChild ? Slot : "div"
+  const isOpen = open ?? defaultOpen
+
+  void modal
+  void onOpenChange
+
+  if (!isOpen) return null
 
   return (
-    <MenuRoot modal={modal} {...rootProps}>
-      <MenuContent forceMount {...props}>
+    <MenuStaticContext.Provider value>
+      <Comp
+        data-slot="menu"
+        data-width={width ?? "menu"}
+        role={role}
+        className={cn(menuVariants({ width, className }))}
+        {...props}
+      >
         {children}
-      </MenuContent>
-    </MenuRoot>
+      </Comp>
+    </MenuStaticContext.Provider>
   )
 }
 
@@ -188,8 +202,29 @@ const MenuItem = React.forwardRef<HTMLDivElement, MenuItemProps>(function MenuIt
   ...props
 }, ref) {
   const Comp = asChild ? Slot : "div"
+  const isStaticMenu = React.useContext(MenuStaticContext)
   const selectedKind: MenuItemKind = kind ?? "default"
   const isDisabled = disabled
+
+  const item = (
+    <Comp
+      aria-disabled={isDisabled ? true : undefined}
+      data-disabled={isDisabled ? "true" : "false"}
+      data-kind={selectedKind}
+      data-slot="menu-item"
+      ref={ref}
+      role={role}
+      tabIndex={isDisabled ? -1 : (tabIndex ?? 0)}
+      className={cn(menuItemVariants({ kind: selectedKind, className }))}
+      {...props}
+    >
+      <MenuItemContent kind={selectedKind}>
+        <MenuItemChildren kind={selectedKind}>{children}</MenuItemChildren>
+      </MenuItemContent>
+    </Comp>
+  )
+
+  if (isStaticMenu) return item
 
   return (
     <DropdownMenuPrimitive.Item
@@ -198,21 +233,7 @@ const MenuItem = React.forwardRef<HTMLDivElement, MenuItemProps>(function MenuIt
       onSelect={onSelect}
       textValue={textValue ?? getMenuItemTextValue(children)}
     >
-      <Comp
-        aria-disabled={isDisabled ? true : undefined}
-        data-disabled={isDisabled ? "true" : "false"}
-        data-kind={selectedKind}
-        data-slot="menu-item"
-        ref={ref}
-        role={role}
-        tabIndex={isDisabled ? -1 : (tabIndex ?? 0)}
-        className={cn(menuItemVariants({ kind: selectedKind, className }))}
-        {...props}
-      >
-        <MenuItemContent kind={selectedKind}>
-          <MenuItemChildren kind={selectedKind}>{children}</MenuItemChildren>
-        </MenuItemContent>
-      </Comp>
+      {item}
     </DropdownMenuPrimitive.Item>
   )
 })
@@ -620,42 +641,45 @@ function MenuLabel({
   role = "presentation",
   ...props
 }: MenuLabelProps) {
-  return (
-    <DropdownMenuPrimitive.Label asChild>
-      <div
-        data-slot="menu-label"
-        role={role}
-        className={cn(
-          "flex h-[var(--bh-menu-item-label-height)] w-full items-center gap-0 bg-[var(--bh-menu-item-bg)] px-[var(--bh-menu-label-padding-x)] py-[var(--bh-space-xs-4)] text-[length:var(--bh-text-body-xs-regular-font-size)] leading-[var(--bh-text-body-xs-regular-line-height)] tracking-[var(--bh-text-body-xs-regular-letter-spacing)]",
-          className
-        )}
-        {...props}
-      >
-        {children ?? (
-          <>
-            {hasRenderableContent(label) ? (
-              <span
-                data-slot="menu-label-primary"
-                dir="auto"
-                className="min-w-0 flex-1 truncate text-start font-[var(--bh-text-body-xs-medium-font-weight)] text-[var(--bh-content-default)]"
-              >
-                {label}
-              </span>
-            ) : null}
-            {hasRenderableContent(caption) ? (
-              <span
-                data-slot="menu-label-caption"
-                dir="auto"
-                className="shrink-0 whitespace-nowrap text-end font-[var(--bh-text-body-xs-regular-font-weight)] text-[var(--bh-content-subtle)]"
-              >
-                {caption}
-              </span>
-            ) : null}
-          </>
-        )}
-      </div>
-    </DropdownMenuPrimitive.Label>
+  const isStaticMenu = React.useContext(MenuStaticContext)
+  const labelContent = (
+    <div
+      data-slot="menu-label"
+      role={role}
+      className={cn(
+        "flex h-[var(--bh-menu-item-label-height)] w-full items-center gap-0 bg-[var(--bh-menu-item-bg)] px-[var(--bh-menu-label-padding-x)] py-[var(--bh-space-xs-4)] text-[length:var(--bh-text-body-xs-regular-font-size)] leading-[var(--bh-text-body-xs-regular-line-height)] tracking-[var(--bh-text-body-xs-regular-letter-spacing)]",
+        className
+      )}
+      {...props}
+    >
+      {children ?? (
+        <>
+          {hasRenderableContent(label) ? (
+            <span
+              data-slot="menu-label-primary"
+              dir="auto"
+              className="min-w-0 flex-1 truncate text-start font-[var(--bh-text-body-xs-medium-font-weight)] text-[var(--bh-content-default)]"
+            >
+              {label}
+            </span>
+          ) : null}
+          {hasRenderableContent(caption) ? (
+            <span
+              data-slot="menu-label-caption"
+              dir="auto"
+              className="shrink-0 whitespace-nowrap text-end font-[var(--bh-text-body-xs-regular-font-weight)] text-[var(--bh-content-subtle)]"
+            >
+              {caption}
+            </span>
+          ) : null}
+        </>
+      )}
+    </div>
   )
+
+  if (isStaticMenu) return labelContent
+
+  return <DropdownMenuPrimitive.Label asChild>{labelContent}</DropdownMenuPrimitive.Label>
 }
 
 function hasRenderableContent(content: React.ReactNode) {
@@ -696,21 +720,24 @@ function MenuSeparator({
   role = "separator",
   ...props
 }: React.ComponentProps<"div">) {
-  return (
-    <DropdownMenuPrimitive.Separator asChild>
-      <div
-        data-slot="menu-separator"
-        role={role}
-        className={cn(
-          "flex h-[var(--bh-menu-item-divider-height)] w-full items-center py-[var(--bh-menu-divider-padding-y)]",
-          className
-        )}
-        {...props}
-      >
-        <span className="block w-full border-t border-[var(--bh-border-subtle)]" />
-      </div>
-    </DropdownMenuPrimitive.Separator>
+  const isStaticMenu = React.useContext(MenuStaticContext)
+  const separator = (
+    <div
+      data-slot="menu-separator"
+      role={role}
+      className={cn(
+        "flex h-[var(--bh-menu-item-divider-height)] w-full items-center py-[var(--bh-menu-divider-padding-y)]",
+        className
+      )}
+      {...props}
+    >
+      <span className="block w-full border-t border-[var(--bh-border-subtle)]" />
+    </div>
   )
+
+  if (isStaticMenu) return separator
+
+  return <DropdownMenuPrimitive.Separator asChild>{separator}</DropdownMenuPrimitive.Separator>
 }
 
 export {

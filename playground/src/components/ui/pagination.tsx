@@ -1,5 +1,6 @@
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
+import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 
@@ -444,29 +445,16 @@ function PaginationPageItem({
 }
 
 function PaginationArrowIcon({ type }: { type: "previous" | "next" }) {
+  const Icon = type === "previous" ? ChevronLeftIcon : ChevronRightIcon
+
   return (
-    <svg
+    <Icon
       aria-hidden="true"
       data-rtl-flip="true"
       data-slot="pagination-icon"
-      fill="none"
       focusable="false"
-      viewBox="0 0 20 20"
-    >
-      {type === "previous" ? (
-        <path
-          d="M2.357 5.30332L6.48183 9.42807L5.30333 10.6066L0 5.30332L5.30333 0L6.48183 1.17851L2.357 5.30332Z"
-          fill="currentColor"
-          transform="translate(6.666 4.697)"
-        />
-      ) : (
-        <path
-          d="M4.12482 5.30332L0 1.17851L1.17852 0L6.48182 5.30332L1.17852 10.6066L0 9.42807L4.12482 5.30332Z"
-          fill="currentColor"
-          transform="translate(6.852 4.697)"
-        />
-      )}
-    </svg>
+      strokeWidth={2.25}
+    />
   )
 }
 

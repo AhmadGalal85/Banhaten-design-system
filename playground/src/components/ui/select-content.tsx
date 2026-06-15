@@ -1,5 +1,14 @@
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
+import {
+  AlertCircleIcon,
+  ChartNoAxesCombinedIcon,
+  CheckIcon,
+  ChevronDownIcon,
+  InfoIcon,
+  PlusIcon,
+  UserIcon,
+} from "lucide-react"
 
 import { cn } from "@/lib/utils"
 
@@ -126,27 +135,12 @@ function SelectItemCompanyLogo({
       )}
       {...props}
     >
-      <svg
+      <ChartNoAxesCombinedIcon
         aria-hidden="true"
         className="size-[var(--bh-select-company-icon-size)]"
-        fill="none"
         focusable="false"
-        viewBox="0 0 18 18"
-      >
-        <path
-          d="M3 10.25C5.4 6.75 7.5 6.75 10 9.4C11.6 11.1 13 11 15 8.75"
-          stroke="currentColor"
-          strokeLinecap="round"
-          strokeWidth="2.4"
-        />
-        <path
-          d="M3 7.7C5.3 4.5 7.4 4.5 9.8 7.05C11.4 8.75 13 8.65 15 6.4"
-          stroke="currentColor"
-          strokeLinecap="round"
-          strokeWidth="2.4"
-          opacity="var(--bh-opacity-70)"
-        />
-      </svg>
+        strokeWidth={2.2}
+      />
     </span>
   )
 }
@@ -215,87 +209,35 @@ function SelectIcon({
   name: SelectIconName
 }) {
   const iconClassName = cn("size-[var(--bh-select-icon-size)]", className)
+  const iconProps = {
+    "aria-hidden": true,
+    className: iconClassName,
+    focusable: false,
+    strokeWidth: 2,
+  } as const
 
   if (name === "user") {
-    return (
-      <svg
-        aria-hidden="true"
-        className={iconClassName}
-        fill="none"
-        focusable="false"
-        viewBox="0 0 16 16"
-      >
-        <path
-          d="M8 8C5.79 8 4 6.21 4 4S5.79 0 8 0s4 1.79 4 4s-1.79 4-4 4Zm0 1.5c3.31 0 6 1.79 6 4v1H2v-1c0-2.21 2.69-4 6-4Zm0-3A2.5 2.5 0 1 0 8 1a2.5 2.5 0 0 0 0 5.5Zm-4.36 7h8.72C11.8 12.08 10.05 11 8 11s-3.8 1.08-4.36 2.5Z"
-          fill="currentColor"
-        />
-      </svg>
-    )
+    return <UserIcon {...iconProps} />
   }
 
-  if (name === "info" || name === "error") {
-    return (
-      <svg
-        aria-hidden="true"
-        className={iconClassName}
-        fill="none"
-        focusable="false"
-        viewBox="0 0 16 16"
-      >
-        <path
-          d="M8 14.667A6.667 6.667 0 1 1 8 1.333a6.667 6.667 0 0 1 0 13.334ZM7.333 9.333v1.334h1.334V9.333H7.333Zm0-4v2.834h1.334V5.333H7.333Z"
-          fill="currentColor"
-        />
-      </svg>
-    )
+  if (name === "info") {
+    return <InfoIcon {...iconProps} />
+  }
+
+  if (name === "error") {
+    return <AlertCircleIcon {...iconProps} />
   }
 
   if (name === "chevron-down") {
-    return (
-      <svg
-        aria-hidden="true"
-        className={iconClassName}
-        fill="none"
-        focusable="false"
-        viewBox="0 0 16 16"
-      >
-        <path
-          d="M8 10.667 3.333 6l.934-.933L8 8.8l3.733-3.733.934.933L8 10.667Z"
-          fill="currentColor"
-        />
-      </svg>
-    )
+    return <ChevronDownIcon {...iconProps} />
   }
 
   if (name === "plus") {
-    return (
-      <svg
-        aria-hidden="true"
-        className={iconClassName}
-        fill="none"
-        focusable="false"
-        viewBox="0 0 20 20"
-      >
-        <path d="M9.167 9.167V4.5h1.666v4.667H15.5v1.666h-4.667V15.5H9.167v-4.667H4.5V9.167h4.667Z" fill="currentColor" />
-      </svg>
-    )
+    return <PlusIcon {...iconProps} />
   }
 
   if (name === "check-fill" || name === "check-line") {
-    return (
-      <svg
-        aria-hidden="true"
-        className={iconClassName}
-        fill="none"
-        focusable="false"
-        viewBox="0 0 20 20"
-      >
-        <path
-          d="m8.333 12.643 7.66-7.66 1.179 1.178-8.839 8.839-5.303-5.303 1.178-1.179 4.125 4.125Z"
-          fill="currentColor"
-        />
-      </svg>
-    )
+    return <CheckIcon {...iconProps} />
   }
 
   return null

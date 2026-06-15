@@ -6,6 +6,7 @@ import {
   BellIcon,
   CalendarIcon,
   CameraIcon,
+  ChartSplineIcon,
   CheckIcon,
   ChevronDownIcon,
   ChevronLeftIcon,
@@ -354,21 +355,16 @@ function MiniBars({ values }: { values: readonly number[] }) {
 
 function Sparkline({
   className,
-  path = "M0 48 C35 32 58 38 78 30 C112 14 128 60 158 42 C186 24 208 26 240 18",
 }: {
   className?: string
   path?: string
 }) {
   return (
-    <svg
+    <ChartSplineIcon
       aria-hidden="true"
       className={cn("h-24 w-full text-muted-foreground/45", className)}
-      viewBox="0 0 240 80"
-      fill="none"
-    >
-      <path d={path} stroke="currentColor" strokeWidth="3" />
-      <path d={`${path} L240 80 L0 80 Z`} fill="currentColor" opacity="0.08" />
-    </svg>
+      strokeWidth={1.5}
+    />
   )
 }
 

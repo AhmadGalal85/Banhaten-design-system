@@ -1,5 +1,7 @@
 import * as React from "react"
 
+import { UserIcon } from "lucide-react"
+
 import { Checkbox, CheckboxCard } from "@/components/ui/checkbox"
 
 export function CheckboxDemo() {
@@ -56,12 +58,5 @@ export function CheckboxDemo() {
 }
 
 function UserLineIcon() {
-  return (
-    <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
-      <path
-        fill="currentColor"
-        d="M4 22A8 8 0 0 1 20 22H18A6 6 0 0 0 6 22H4ZM12 13C8.685 13 6 10.315 6 7C6 3.685 8.685 1 12 1C15.315 1 18 3.685 18 7C18 10.315 15.315 13 12 13ZM12 11C14.21 11 16 9.21 16 7C16 4.79 14.21 3 12 3C9.79 3 8 4.79 8 7C8 9.21 9.79 11 12 11Z"
-      />
-    </svg>
-  )
+  return <UserIcon aria-hidden="true" focusable="false" strokeWidth={2.1} />
 }

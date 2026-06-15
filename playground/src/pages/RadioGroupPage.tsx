@@ -43,6 +43,7 @@ const radioOptions = [
     value: "enterprise",
     label: "Enterprise",
     description: "Advanced governance and contract support.",
+    disabled: true,
   },
 ]
 
@@ -61,6 +62,22 @@ const rtlRadioOptions = [
     value: "enterprise",
     label: "\u0627\u0644\u0645\u0624\u0633\u0633\u0629",
     description: "\u062d\u0648\u0643\u0645\u0629 \u0645\u062a\u0642\u062f\u0645\u0629 \u0648\u062f\u0639\u0645 \u062a\u0639\u0627\u0642\u062f\u064a.",
+    disabled: true,
+  },
+]
+
+const rtlBillingOptions = [
+  {
+    value: "monthly",
+    label: "\u0634\u0647\u0631\u064a",
+  },
+  {
+    value: "quarterly",
+    label: "\u0631\u0628\u0639 \u0633\u0646\u0648\u064a",
+  },
+  {
+    value: "annual",
+    label: "\u0633\u0646\u0648\u064a",
   },
 ]
 
@@ -202,10 +219,12 @@ export function RadioGroupPage({
             orientation="vertical"
           />
           <RadioGroupPreview
+            defaultValue="monthly"
+            description={"\u0627\u062e\u062a\u0631 \u062f\u0648\u0631\u0629 \u0627\u0644\u062f\u0641\u0639 \u0627\u0644\u0645\u0646\u0627\u0633\u0628\u0629."}
             direction="rtl"
-            label={"\u062e\u0637\u0629 \u0645\u0633\u0627\u062d\u0629 \u0627\u0644\u0639\u0645\u0644"}
+            label={"\u0645\u062f\u0629 \u0627\u0644\u0641\u0648\u062a\u0631\u0629"}
+            options={rtlBillingOptions}
             orientation="horizontal"
-            controlPosition="end"
           />
         </div>
       </section>
@@ -405,35 +424,53 @@ function RadioGroupZoomInspector({
 
 function RadioGroupPreview({
   controlPosition = "start",
+  defaultValue,
+  description,
   direction,
   disabled,
   errorMessage,
   label,
   onValueChange,
+  options: optionsProp,
   orientation = "vertical",
   state = "default",
   value,
 }: {
   controlPosition?: RadioFieldControlPosition
+  defaultValue?: string
+  description?: React.ReactNode
   direction: Direction
   disabled?: boolean
   errorMessage?: React.ReactNode
   label: React.ReactNode
   onValueChange?: (value: string) => void
+  options?: Array<{
+    value: string
+    label: React.ReactNode
+    description?: React.ReactNode
+    disabled?: boolean
+  }>
   orientation?: RadioGroupOrientation
   state?: RadioGroupVisualState
   value?: string
 }) {
-  const options = direction === "rtl" ? rtlRadioOptions : radioOptions
+  const options =
+    optionsProp ?? (direction === "rtl" ? rtlRadioOptions : radioOptions)
+  const fallbackValue =
+    defaultValue ??
+    (options.some((option) => option.value === "team")
+      ? "team"
+      : options[0]?.value)
 
   return (
     <div className="rounded-md border border-border bg-card p-4">
       <RadioGroup
-        defaultValue={value ? undefined : "team"}
+        defaultValue={value ? undefined : fallbackValue}
         description={
-          direction === "rtl"
+          description ??
+          (direction === "rtl"
             ? "\u062d\u062f\u062f \u0627\u0644\u0645\u0633\u062a\u0648\u0649 \u0627\u0644\u0645\u0646\u0627\u0633\u0628 \u0644\u0625\u0639\u062f\u0627\u062f\u0627\u062a \u0645\u0633\u0627\u062d\u0629 \u0627\u0644\u0639\u0645\u0644."
-            : "Choose the right level for workspace settings."
+            : "Choose the right level for workspace settings.")
         }
         dir={direction}
         disabled={disabled}
@@ -445,12 +482,12 @@ function RadioGroupPreview({
         state={state}
         value={value}
       >
-        {options.map((option, index) => (
+        {options.map((option) => (
           <RadioGroupItem
             key={option.value}
             controlPosition={controlPosition}
             description={option.description}
-            disabled={index === 2 && state !== "disabled"}
+            disabled={option.disabled && state !== "disabled"}
             label={option.label}
             value={option.value}
           />

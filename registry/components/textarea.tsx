@@ -1,5 +1,6 @@
 import * as React from "react"
 import { cva } from "class-variance-authority"
+import { CircleAlertIcon, InfoIcon, XIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 
@@ -533,33 +534,22 @@ function TextareaIcon({
         className
       )}
       >
-      <svg
-        className="size-[var(--bh-textarea-helper-icon-size)]"
-        fill="none"
-        focusable="false"
-        viewBox="0 0 13.3333 13.3333"
-      >
-        {type === "error" ? <ErrorIconPath /> : <InfoIconPath />}
-      </svg>
+      {type === "error" ? (
+        <CircleAlertIcon
+          aria-hidden="true"
+          className="size-[var(--bh-textarea-helper-icon-size)]"
+          focusable="false"
+          strokeWidth={2.25}
+        />
+      ) : (
+        <InfoIcon
+          aria-hidden="true"
+          className="size-[var(--bh-textarea-helper-icon-size)]"
+          focusable="false"
+          strokeWidth={2.25}
+        />
+      )}
     </span>
-  )
-}
-
-function ErrorIconPath() {
-  return (
-    <path
-      d="M6.66667 13.3333C2.98477 13.3333 0 10.3485 0 6.66667C0 2.98477 2.98477 0 6.66667 0C10.3485 0 13.3333 2.98477 13.3333 6.66667C13.3333 10.3485 10.3485 13.3333 6.66667 13.3333ZM6 8.66667V10H7.33333V8.66667H6ZM6 3.33333V7.33333H7.33333V3.33333H6Z"
-      fill="currentColor"
-    />
-  )
-}
-
-function InfoIconPath() {
-  return (
-    <path
-      d="M6.66667 13.3333C2.98477 13.3333 0 10.3485 0 6.66667C0 2.98477 2.98477 0 6.66667 0C10.3485 0 13.3333 2.98477 13.3333 6.66667C13.3333 10.3485 10.3485 13.3333 6.66667 13.3333ZM6.66667 5C7.21893 5 7.66667 4.55229 7.66667 4C7.66667 3.44771 7.21893 3 6.66667 3C6.1144 3 5.66667 3.44771 5.66667 4C5.66667 4.55229 6.1144 5 6.66667 5ZM8 8.66667H7.33333V5.66667H5.33333V7H6V8.66667H5.33333V10H8V8.66667Z"
-      fill="currentColor"
-    />
   )
 }
 
@@ -569,17 +559,12 @@ function CloseIcon() {
       aria-hidden="true"
       className="flex size-[var(--bh-textarea-close-button-size)] items-center justify-center"
     >
-      <svg
+      <XIcon
+        aria-hidden="true"
         className="size-[var(--bh-textarea-close-icon-size)]"
-        fill="none"
         focusable="false"
-        viewBox="0 0 6.36398 6.36394"
-      >
-        <path
-          d="M3.18198 2.47489L5.65688 0L6.36398 0.707105L3.88908 3.18199L6.36398 5.65684L5.65688 6.36394L3.18198 3.88909L0.70711 6.36394L0 5.65684L2.47488 3.18199L0 0.707105L0.70711 0L3.18198 2.47489Z"
-          fill="currentColor"
-        />
-      </svg>
+        strokeWidth={2.5}
+      />
     </span>
   )
 }

@@ -3,6 +3,7 @@
 import * as React from "react"
 import * as SwitchPrimitive from "@radix-ui/react-switch"
 import { cva, type VariantProps } from "class-variance-authority"
+import { CheckIcon, XIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 
@@ -226,40 +227,23 @@ const ToggleField = React.forwardRef<HTMLDivElement, ToggleFieldProps>(
 
 function ToggleCheckIcon({ className }: { className?: string }) {
   return (
-    <svg
+    <CheckIcon
       aria-hidden="true"
       className={className}
-      fill="none"
       focusable="false"
-      viewBox="0 0 16 16"
-    >
-      <path
-        d="M4 8.2 6.55 10.75 12 5.25"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="1.75"
-      />
-    </svg>
+      strokeWidth={2.5}
+    />
   )
 }
 
 function ToggleCloseIcon({ className }: { className?: string }) {
   return (
-    <svg
+    <XIcon
       aria-hidden="true"
       className={className}
-      fill="none"
       focusable="false"
-      viewBox="0 0 16 16"
-    >
-      <path
-        d="m5 5 6 6m0-6-6 6"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeWidth="1.75"
-      />
-    </svg>
+      strokeWidth={2.5}
+    />
   )
 }
 

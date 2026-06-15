@@ -448,8 +448,8 @@ function ProgressExamplesDocs() {
           <div dir="rtl" className="grid w-full max-w-md gap-5">
             <Progress
               aria-label="Arabic progress"
-              label="\u0639\u0646\u0648\u0627\u0646"
-              optional="\u0028\u0627\u062e\u062a\u064a\u0627\u0631\u064a\u0029"
+              label={"\u0639\u0646\u0648\u0627\u0646"}
+              optional={"\u0028\u0627\u062e\u062a\u064a\u0627\u0631\u064a\u0029"}
               showInfo
               showSpinner
               value={40}

@@ -1,5 +1,6 @@
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
+import { Building2Icon, CreditCardIcon, UserIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 
@@ -87,8 +88,16 @@ function RadioCard({
   inputProps,
   ...props
 }: RadioCardProps) {
+  const hasControlledChecked =
+    checked !== undefined || inputProps?.checked !== undefined
+  const controlledChecked = checked ?? inputProps?.checked
   const inputChecked =
-    checked ?? inputProps?.checked ?? Boolean(inputProps?.defaultChecked)
+    controlledChecked ?? Boolean(inputProps?.defaultChecked)
+  const inputReadOnly =
+    inputProps?.readOnly ??
+    (hasControlledChecked && inputProps?.onChange === undefined
+      ? true
+      : undefined)
   const isDisabled = disabled ?? inputProps?.disabled ?? state === "disabled"
   const visualState: RadioCardState = isDisabled
     ? "disabled"
@@ -112,9 +121,11 @@ function RadioCard({
       <input
         aria-label={typeof textLabel === "string" ? textLabel : undefined}
         {...inputProps}
-        checked={inputProps?.checked ?? checked}
+        checked={hasControlledChecked ? controlledChecked : undefined}
         className={cn("sr-only", inputProps?.className)}
+        defaultChecked={hasControlledChecked ? undefined : inputProps?.defaultChecked}
         disabled={isDisabled}
+        readOnly={inputReadOnly}
         type="radio"
       />
       <span
@@ -550,17 +561,11 @@ function RadioCardMedia({
 
 function RadioCardUserIcon() {
   return (
-    <svg
+    <UserIcon
       aria-hidden="true"
       className="size-[var(--bh-space-4xl-20)]"
-      fill="none"
-      viewBox="0 0 20 20"
-    >
-      <path
-        d="M3.333 18.333c0-3.681 2.985-6.666 6.667-6.666s6.667 2.985 6.667 6.666H15c0-2.761-2.239-5-5-5s-5 2.239-5 5H3.333ZM10 10.833a5 5 0 1 1 0-10 5 5 0 0 1 0 10Zm0-1.666a3.333 3.333 0 1 0 0-6.667 3.333 3.333 0 0 0 0 6.667Z"
-        fill="currentColor"
-      />
-    </svg>
+      strokeWidth={2}
+    />
   )
 }
 
@@ -568,21 +573,13 @@ function RadioCardPaymentIcon() {
   return (
     <span
       data-slot="radio-card-payment-icon"
-      className="flex h-[var(--bh-radio-card-payment-height)] w-[var(--bh-radio-card-payment-width)] shrink-0 items-center justify-center rounded-[var(--bh-radius-md-6)] bg-[var(--bh-bg-always-white)] shadow-[inset_0_0_0_var(--bh-border-width-default)_var(--bh-border-subtle)]"
+      className="flex h-[var(--bh-radio-card-payment-height)] w-[var(--bh-radio-card-payment-width)] shrink-0 items-center justify-center rounded-[var(--bh-radius-md-6)] bg-[var(--bh-bg-always-white)] text-[var(--bh-radio-card-payment-logo-color)] shadow-[inset_0_0_0_var(--bh-border-width-default)_var(--bh-border-subtle)]"
     >
-      <svg
+      <CreditCardIcon
         aria-hidden="true"
         className="h-[var(--bh-radio-card-payment-logo-height)] w-[var(--bh-radio-card-payment-logo-width)]"
-        fill="none"
-        viewBox="0 0 33 11"
-      >
-        <path
-          clipRule="evenodd"
-          d="M8.05 10.344H5.263L3.174 2.256c-.1-.372-.31-.7-.62-.856C1.78 1.011.852.701 0 .544V.233h4.489c.62 0 1.084.468 1.162 1.011l1.084 5.834L9.52.233h2.71L8.05 10.344Zm5.728 0h-2.632L13.313.233h2.632l-2.167 10.111Zm5.572-7.31c.078-.544.542-.855 1.085-.855.852-.078 1.78.078 2.554.467l.465-2.177A7.09 7.09 0 0 0 21.055 0c-2.554 0-4.413 1.401-4.413 3.344 0 1.479 1.317 2.255 2.246 2.723 1.006.467 1.393.778 1.315 1.244 0 .7-.774 1.011-1.547 1.011-.93 0-1.86-.233-2.71-.622l-.465 2.178c.93.388 1.935.545 2.864.545 2.864.076 4.644-1.323 4.644-3.423 0-2.645-3.639-2.8-3.639-3.966Zm12.85 7.31L30.11.233h-2.245c-.464 0-.929.311-1.084.778l-3.87 9.333h2.71l.541-1.477h3.329l.31 1.477H32.2ZM28.253 2.956l.773 3.811H26.86l1.394-3.811Z"
-          fill="var(--bh-radio-card-payment-logo-color)"
-          fillRule="evenodd"
-        />
-      </svg>
+        strokeWidth={2}
+      />
     </span>
   )
 }
@@ -610,14 +607,11 @@ function RadioCardCompanyIcon({ disabled }: { disabled: boolean }) {
         disabled && "opacity-[var(--bh-opacity-disabled-media)]"
       )}
     >
-      <svg aria-hidden="true" className="size-full" fill="none" viewBox="0 0 40 40">
-        <path
-          clipRule="evenodd"
-          d="M20.5 37.5c9.941 0 18-8.059 18-18s-8.059-18-18-18-18 8.059-18 18 8.059 18 18 18Zm2.778-22.093a3.929 3.929 0 0 0 0-5.556 3.929 3.929 0 0 0-5.556 0 3.929 3.929 0 0 0 0 5.556l2.778 2.778 2.778-2.778Zm1.315 6.871a3.929 3.929 0 0 0 5.556 0 3.929 3.929 0 0 0 0-5.556 3.929 3.929 0 0 0-5.556 0L21.815 19.5l2.778 2.778Zm-1.315 6.871a3.929 3.929 0 0 0 0-5.556L20.5 20.815l-2.778 2.778a3.929 3.929 0 0 0 0 5.556 3.929 3.929 0 0 0 5.556 0Zm-12.427-6.871a3.929 3.929 0 0 1 0-5.556 3.929 3.929 0 0 1 5.556 0L19.185 19.5l-2.778 2.778a3.929 3.929 0 0 1-5.556 0Z"
-          fill="var(--bh-radio-card-company-mark-color)"
-          fillRule="evenodd"
-        />
-      </svg>
+      <Building2Icon
+        aria-hidden="true"
+        className="size-[var(--bh-space-5xl-24)] text-[var(--bh-radio-card-company-mark-color)]"
+        strokeWidth={1.8}
+      />
     </span>
   )
 }

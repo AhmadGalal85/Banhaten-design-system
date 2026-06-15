@@ -1,5 +1,11 @@
 import * as React from "react"
 import { cva } from "class-variance-authority"
+import {
+  ChevronDownIcon,
+  InfoIcon,
+  MinusIcon as LucideMinusIcon,
+  PlusIcon as LucidePlusIcon,
+} from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import {
@@ -211,6 +217,27 @@ const inputSegment = cva(
   }
 )
 
+const inputStepperButton = cva(
+  [
+    "inline-flex h-full w-[var(--bh-input-stepper-width,var(--bh-input-lg-height))] shrink-0 items-center justify-center",
+    "bg-[var(--bh-interactive-secondary-default)] text-[var(--bh-content-subtle)]",
+    "outline-none transition-[background-color,color]",
+    "hover:bg-[var(--bh-interactive-secondary-hover)] focus-visible:bg-[var(--bh-interactive-secondary-hover)]",
+    "disabled:bg-[var(--bh-interactive-secondary-disabled)] disabled:text-[var(--bh-content-disabled)]",
+  ],
+  {
+    variants: {
+      side: {
+        leading: "border-e border-[var(--bh-border-input)]",
+        trailing: "border-s border-[var(--bh-border-input)]",
+      },
+    },
+    defaultVariants: {
+      side: "trailing",
+    },
+  }
+)
+
 const Input = React.forwardRef<HTMLInputElement, InputProps>(
   (
     {
@@ -352,6 +379,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
               kind,
               leadingAddon,
               quantityLabel,
+              size,
               trailingAddon,
             })}
 
@@ -414,6 +442,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
               kind,
               leadingAddon,
               quantityLabel,
+              size,
               trailingAddon,
             })}
           </div>
@@ -577,17 +606,12 @@ function InputInfoIcon({
       )}
     >
       {icon || (
-        <svg
+        <InfoIcon
+          aria-hidden="true"
           className="size-[var(--bh-input-info-icon-size)]"
-          fill="none"
           focusable="false"
-          viewBox="0 0 16 16"
-        >
-          <path
-            d="M8 14.6667C4.3181 14.6667 1.33333 11.6819 1.33333 8C1.33333 4.3181 4.3181 1.33333 8 1.33333C11.6819 1.33333 14.6667 4.3181 14.6667 8C14.6667 11.6819 11.6819 14.6667 8 14.6667ZM8 6.33333C8.55227 6.33333 9 5.88562 9 5.33333C9 4.78105 8.55227 4.33333 8 4.33333C7.44773 4.33333 7 4.78105 7 5.33333C7 5.88562 7.44773 6.33333 8 6.33333ZM9.33333 10H8.66667V7H6.66667V8.33333H7.33333V10H6.66667V11.3333H9.33333V10Z"
-            fill="currentColor"
-          />
-        </svg>
+          strokeWidth={2.25}
+        />
       )}
     </span>
   )
@@ -699,12 +723,46 @@ function InputSegment({
   )
 }
 
+function InputStepperButton({
+  children,
+  disabled,
+  label,
+  side,
+  size,
+}: {
+  children: React.ReactNode
+  disabled: boolean
+  label: string
+  side: "leading" | "trailing"
+  size: InputSize
+}) {
+  return (
+    <button
+      aria-label={label}
+      data-side={side}
+      data-slot="input-stepper-button"
+      disabled={disabled}
+      type="button"
+      className={cn(
+        inputStepperButton({ side }),
+        size === "md" && "w-[var(--bh-input-md-height)]"
+      )}
+      onClick={(event) => {
+        event.stopPropagation()
+      }}
+    >
+      {children}
+    </button>
+  )
+}
+
 type InputSegmentRenderContext = {
   buttonLabel?: React.ReactNode
   disabled: boolean
   kind: InputKind
   leadingAddon?: React.ReactNode
   quantityLabel?: React.ReactNode
+  size: InputSize
   trailingAddon?: React.ReactNode
 }
 
@@ -731,13 +789,25 @@ const leadingSegmentRenderers: Partial<Record<InputKind, InputSegmentRenderer>> 
       <ChevronIcon />
     </InputSegment>
   ),
-  "quantity-2": ({ disabled, quantityLabel }) => (
-    <InputSegment disabled={disabled} interactive side="leading">
+  quantity: ({ disabled, quantityLabel, size }) => (
+    <InputStepperButton
+      disabled={disabled}
+      label={formatStepperLabel("Decrease", quantityLabel)}
+      side="leading"
+      size={size}
+    >
       <MinusIcon />
-      {hasRenderableContent(quantityLabel) ? (
-        <span className="sr-only">{quantityLabel}</span>
-      ) : null}
-    </InputSegment>
+    </InputStepperButton>
+  ),
+  "quantity-2": ({ disabled, quantityLabel, size }) => (
+    <InputStepperButton
+      disabled={disabled}
+      label={formatStepperLabel("Decrease", quantityLabel)}
+      side="leading"
+      size={size}
+    >
+      <MinusIcon />
+    </InputStepperButton>
   ),
 }
 
@@ -760,17 +830,25 @@ const trailingSegmentRenderers: Partial<Record<InputKind, InputSegmentRenderer>>
       <ChevronIcon />
     </InputSegment>
   ),
-  quantity: ({ disabled }) => (
-    <InputSegment disabled={disabled} interactive side="trailing">
-      <MinusIcon />
+  quantity: ({ disabled, quantityLabel, size }) => (
+    <InputStepperButton
+      disabled={disabled}
+      label={formatStepperLabel("Increase", quantityLabel)}
+      side="trailing"
+      size={size}
+    >
       <PlusIcon />
-    </InputSegment>
+    </InputStepperButton>
   ),
-  "quantity-2": ({ disabled }) => (
-    <InputSegment disabled={disabled} interactive side="trailing">
-      <MinusIcon />
+  "quantity-2": ({ disabled, quantityLabel, size }) => (
+    <InputStepperButton
+      disabled={disabled}
+      label={formatStepperLabel("Increase", quantityLabel)}
+      side="trailing"
+      size={size}
+    >
       <PlusIcon />
-    </InputSegment>
+    </InputStepperButton>
   ),
 }
 
@@ -782,51 +860,42 @@ function renderTrailingSegment(context: InputSegmentRenderContext) {
   return trailingSegmentRenderers[context.kind]?.(context) ?? null
 }
 
+function formatStepperLabel(action: "Decrease" | "Increase", quantityLabel?: React.ReactNode) {
+  return typeof quantityLabel === "string" && quantityLabel.trim()
+    ? `${action} ${quantityLabel}`
+    : action
+}
+
 function ChevronIcon() {
   return (
-    <svg
+    <ChevronDownIcon
       aria-hidden="true"
       className="size-[var(--bh-input-chevron-size)]"
-      fill="none"
       focusable="false"
-      viewBox="0 0 16 16"
-    >
-      <path
-        d="M8 10.6667L4 6.66667L4.93333 5.73333L8 8.8L11.0667 5.73333L12 6.66667L8 10.6667Z"
-        fill="currentColor"
-      />
-    </svg>
+      strokeWidth={2.25}
+    />
   )
 }
 
 function MinusIcon() {
   return (
-    <svg
+    <LucideMinusIcon
       aria-hidden="true"
       className="size-[var(--bh-input-stepper-icon-size)]"
-      fill="none"
       focusable="false"
-      viewBox="0 0 16 16"
-    >
-      <path d="M3.33333 7.33333H12.6667V8.66667H3.33333V7.33333Z" fill="currentColor" />
-    </svg>
+      strokeWidth={2.25}
+    />
   )
 }
 
 function PlusIcon() {
   return (
-    <svg
+    <LucidePlusIcon
       aria-hidden="true"
       className="size-[var(--bh-input-stepper-icon-size)]"
-      fill="none"
       focusable="false"
-      viewBox="0 0 16 16"
-    >
-      <path
-        d="M7.33333 7.33333V3.33333H8.66667V7.33333H12.6667V8.66667H8.66667V12.6667H7.33333V8.66667H3.33333V7.33333H7.33333Z"
-        fill="currentColor"
-      />
-    </svg>
+      strokeWidth={2.25}
+    />
   )
 }
 
@@ -836,10 +905,6 @@ function shouldRenderLeadingIcon(kind: InputKind) {
     "shortcut",
     "tags",
     "inline-tags",
-    "trailing-dropdown",
-    "leading-dropdown",
-    "trailing-button",
-    "leading-button",
   ].includes(kind)
 }
 
@@ -848,6 +913,8 @@ function shouldRenderInfoIcon(kind: InputKind, hasInformationIcon: boolean) {
 
   return ![
     "shortcut",
+    "leading-dropdown",
+    "leading-button",
     "trailing-dropdown",
     "trailing-button",
     "quantity",

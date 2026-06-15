@@ -393,7 +393,7 @@ function CardBody({
       </div>
 
       {showFooter ? (
-        <CardFooter>
+        <CardFooter className={horizontal ? "mt-auto" : undefined}>
           {footer ??
             actions ?? (
               <CardActions

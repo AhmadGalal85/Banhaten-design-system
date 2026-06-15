@@ -15,8 +15,12 @@ import { Button } from "@/components/ui/button"
 import { Menu } from "@/components/ui/menu"
 import {
   Select,
+  SelectHelperText,
+  SelectLabel,
   SelectMenu,
   SelectMenuItem,
+  SelectRoot,
+  SelectTrigger,
 } from "@/components/ui/select"
 import {
   selectDirections,
@@ -401,21 +405,74 @@ function SelectPreview({
 }) {
   const directionConfig = getSelectDirectionConfig(direction)
   const isFilled = state === "filled"
+  const selectId = React.useId()
+  const helperId = `${selectId}-helper`
+  const label = direction === "rtl" ? "\u0645\u0644\u0635\u0642" : "Label"
+  const helperText =
+    direction === "rtl"
+      ? "\u0647\u0630\u0647 \u0646\u0635 \u062a\u0644\u0645\u064a\u062d."
+      : "This is a hint text"
+  const errorMessage =
+    direction === "rtl" ? "\u0631\u0633\u0627\u0644\u0629 \u062e\u0637\u0623" : "Error message"
+  const helperContent = state === "error" ? errorMessage : helperText
+  const menuItems = selectItemTypes.slice(0, 6).map((type, index) => (
+    <SelectMenuItem
+      key={`${direction}-${type.id}-${index}`}
+      addonText={directionConfig.itemAddon}
+      dir={direction}
+      itemType={index === 0 ? itemType : type.id}
+      label={getSelectItemLabel(index === 0 ? itemType : type.id, directionConfig)}
+      selected={index === 3}
+      selectionType={selectionType}
+      disabled={index === 0 && itemState === "disabled"}
+    />
+  ))
+
+  if (openMenu) {
+    return (
+      <SelectRoot
+        data-state={state}
+        data-variant={variant}
+        dir={direction}
+      >
+        <SelectLabel htmlFor={selectId}>{label}</SelectLabel>
+
+        <div data-slot="select-control" className="relative w-full">
+          <SelectTrigger
+            aria-describedby={helperId}
+            aria-expanded
+            aria-haspopup="listbox"
+            aria-invalid={state === "error" || undefined}
+            disabled={state === "disabled"}
+            id={selectId}
+            placeholder={directionConfig.placeholder}
+            size={size}
+            state={state}
+            value={isFilled ? directionConfig.value : undefined}
+            variant={variant}
+          />
+          <SelectMenu className="absolute start-0 top-[calc(100%+var(--bh-select-menu-offset))] z-[var(--bh-z-popover)]">
+            {menuItems}
+          </SelectMenu>
+        </div>
+
+        <SelectHelperText
+          id={helperId}
+          type={state === "error" ? "error" : "default"}
+        >
+          {helperContent}
+        </SelectHelperText>
+      </SelectRoot>
+    )
+  }
 
   return (
     <Select
       data-variant={variant}
       dir={direction}
-      errorMessage={
-        direction === "rtl" ? "\u0631\u0633\u0627\u0644\u0629 \u062e\u0637\u0623" : "Error message"
-      }
-      helperText={
-        direction === "rtl"
-          ? "\u0647\u0630\u0647 \u0646\u0635 \u062a\u0644\u0645\u064a\u062d."
-          : "This is a hint text"
-      }
-      label={direction === "rtl" ? "\u0645\u0644\u0635\u0642" : "Label"}
-      open={openMenu}
+      errorMessage={errorMessage}
+      helperText={helperText}
+      label={label}
       placeholder={directionConfig.placeholder}
       size={size}
       state={state}
@@ -425,18 +482,7 @@ function SelectPreview({
       value={isFilled ? directionConfig.value : undefined}
       variant={variant}
     >
-      {selectItemTypes.slice(0, 6).map((type, index) => (
-        <SelectMenuItem
-          key={`${direction}-${type.id}-${index}`}
-          addonText={directionConfig.itemAddon}
-          dir={direction}
-          itemType={index === 0 ? itemType : type.id}
-          label={getSelectItemLabel(index === 0 ? itemType : type.id, directionConfig)}
-          selected={index === 3}
-          selectionType={selectionType}
-          disabled={index === 0 && itemState === "disabled"}
-        />
-      ))}
+      {menuItems}
     </Select>
   )
 }
