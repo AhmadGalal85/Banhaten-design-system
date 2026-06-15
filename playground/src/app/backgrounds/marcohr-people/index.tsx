@@ -377,11 +377,21 @@ export function MarcoHrPeopleBackground({
                   size="md"
                 />
               </div>
-              <Button size="sm" type="button" variant="outline">
+              <Button
+                className="marcohr-filter-action"
+                size="sm"
+                type="button"
+                variant="outline"
+              >
                 {copy.filters}
                 <SlidersHorizontalIcon data-icon="inline-end" />
               </Button>
-              <Button size="sm" type="button" variant="outline">
+              <Button
+                className="marcohr-filter-action"
+                size="sm"
+                type="button"
+                variant="outline"
+              >
                 <ArrowUpDownIcon data-icon="inline-start" />
                 {copy.sortBy}
               </Button>

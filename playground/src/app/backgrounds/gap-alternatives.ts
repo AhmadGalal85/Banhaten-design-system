@@ -34,6 +34,16 @@ const gapAlternativesById: Record<string, string> = {
     "Closest look: Lucide or CSS placeholders inside tokenized icon wrappers until the exact brand/provider assets are added.",
   "near-black-overlay-and-chart-glow":
     "Closest look: existing dark theme surfaces, subtle borders, brand/sky accents, and component shadow tokens.",
+  "share-of-voice-presentation-shell":
+    "Closest look: local absolute-positioned background stage with Banhaten dark surfaces, borders, opacity, radius, and shadow tokens.",
+  "share-of-voice-analytics-card":
+    "Closest look: Banhaten Card root with Select, Badge, Button, Table, typography, spacing, border, radius, and shadow tokens composed inside.",
+  "share-of-voice-chart-summary":
+    "Closest look: Badge plus tokenized typography and accent-color stacked-bar CSS until analytics summary and stacked-bar components exist.",
+  "share-of-voice-analytics-table":
+    "Closest look: Banhaten Table with custom niche cell content and a marked local analytics-card density.",
+  "share-of-voice-dark-elevation":
+    "Closest look: existing dark surfaces, border, opacity, radius, and shadow tokens with local reflection layers.",
   "angled-benefits-screen-shell":
     "Closest look: local app stage using Banhaten background, border, radius, and shadow tokens.",
   "enrollment-progress-header":

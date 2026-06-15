@@ -5,6 +5,7 @@ import {
   BriefcaseIcon,
   Button,
   CalendarIcon,
+  ChartLineIcon,
   ChevronDownIcon,
   DatabaseIcon,
   FolderIcon,
@@ -404,21 +405,12 @@ function AiGrowthBarChart({
 
 function AiGrowthLineChart() {
   return (
-    <svg
+    <ChartLineIcon
       aria-hidden="true"
       className="ai-growth-line-chart"
       focusable="false"
-      viewBox="0 0 360 128"
-    >
-      <polyline
-        fill="none"
-        points="0,66 5,82 10,55 18,70 24,48 34,54 42,50 55,61 68,66 75,80 88,74 96,88 106,78 118,84 130,82 142,79 154,88 166,92 178,78 190,96 202,61 210,58 218,32 226,54 236,70 248,62 260,60 274,42 286,47 300,38 312,43 326,35 338,54 350,48 360,20"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="1.7"
-      />
-    </svg>
+      strokeWidth={1.7}
+    />
   )
 }
 
