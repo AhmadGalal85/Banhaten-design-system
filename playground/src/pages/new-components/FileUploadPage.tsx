@@ -3,8 +3,10 @@ import * as React from "react"
 import { Button } from "@/components/ui/button"
 import {
   FileUpload,
+  type FileUploadDropzoneState,
   type FileUploadFile,
   type FileUploadSize,
+  type FileUploadVariant,
 } from "@/banban-components/FileUpload"
 import {
   ComponentInspector,
@@ -17,49 +19,97 @@ import {
 } from "../../playground/shared"
 import { DemoCard } from "./shared"
 
-type FileSet = "empty" | "single" | "queue"
+type FileSet = "empty" | "uploaded" | "progress" | "queue"
 
 const uploadFiles: FileUploadFile[] = [
   {
-    id: "tokens",
-    name: "semantic-tokens.json",
-    sizeLabel: "4 MB",
-    versionLabel: "v3.0",
+    id: "uploaded-a",
+    name: "file-name.pdf",
+    sizeLabel: "32mb",
+    versionLabel: "v1.2.2",
     status: "uploaded",
   },
   {
-    id: "components",
-    name: "component-inventory.csv",
-    sizeLabel: "18 MB",
-    versionLabel: "v2.4",
+    id: "uploaded-b",
+    name: "file-name.pdf",
+    sizeLabel: "32mb",
+    versionLabel: "v1.2.2",
+    status: "uploaded",
+  },
+  {
+    id: "uploading",
+    name: "file-name.pdf",
+    sizeLabel: "32mb",
+    versionLabel: "v1.2.2",
     status: "uploading",
   },
   {
-    id: "icons",
-    name: "icons-shortlist.pdf",
-    sizeLabel: "7 MB",
+    id: "error",
+    name: "file-name.pdf",
+    sizeLabel: "32mb",
+    versionLabel: "v1.2.2",
     status: "error",
-    errorLabel: "Needs retry",
+    errorLabel: "Upload failed",
   },
 ]
 
+const progressFiles: FileUploadFile[] = [
+  {
+    id: "progress",
+    name: "file-name.pdf",
+    progress: 40,
+    sizeLabel: "32 KB",
+    status: "uploading-progress",
+  },
+]
+
+const smallUploadFiles: FileUploadFile[] = uploadFiles.map((file) => ({
+  ...file,
+  sizeLabel: "32 KB",
+  versionLabel: undefined,
+}))
+
 const fileSizes: FileUploadSize[] = ["lg", "sm"]
-const fileSets: FileSet[] = ["empty", "single", "queue"]
+const fileSets: FileSet[] = ["empty", "uploaded", "progress", "queue"]
+const dropzoneVariants: FileUploadVariant[] = ["default", "button"]
+const dropzoneStates: FileUploadDropzoneState[] = ["default", "hover"]
 
 function getFileUploadDemoCopy(rtl: boolean) {
   return rtl
     ? {
-        browseLabel: "\u062a\u0635\u0641\u062d",
+        browseLabel: "\u0627\u0646\u0642\u0631 \u0644\u0644\u062a\u0635\u0641\u062d",
+        cancelLabel: "\u0625\u0644\u063a\u0627\u0621 \u0627\u0644\u062a\u062d\u0645\u064a\u0644",
         helperText:
-          "\u0645\u0644\u0641\u0627\u062a SVG \u0623\u0648 PNG \u0623\u0648 PDF \u0623\u0648 CSV \u062d\u062a\u0649 50 MB",
+          "\u0645\u0644\u0641\u0627\u062a \u063a\u064a\u0631 \u0645\u062d\u062f\u0648\u062f\u0629\u060c \u0627\u0644\u062d\u062f \u0627\u0644\u0625\u062c\u0645\u0627\u0644\u064a 5 \u062c\u064a\u062c\u0627\u0628\u0627\u064a\u062a",
+        moreLabel: "\u0625\u062c\u0631\u0627\u0621\u0627\u062a \u0623\u0643\u062b\u0631",
         prompt:
-          "\u0627\u0633\u062d\u0628 \u0627\u0644\u0645\u0644\u0641\u0627\u062a \u0647\u0646\u0627\u060c \u0623\u0648",
+          "\u0642\u0645 \u0628\u0625\u0633\u0642\u0627\u0637 \u0645\u0644\u0641\u0627\u062a\u0643 \u0647\u0646\u0627\u060c \u0623\u0648",
+        removeLabel: "\u0625\u0632\u0627\u0644\u0629 \u0627\u0644\u0645\u0644\u0641",
+        retryLabel:
+          "\u0632\u0631 \u0627\u0644\u0631\u0627\u0628\u0637",
+        title:
+          "\u0642\u0645 \u0628\u0633\u062d\u0628 \u0648\u0625\u0633\u0642\u0627\u0637 \u0645\u0644\u0641\u0627\u062a\u0643",
       }
-    : {
-        browseLabel: "Browse",
-        helperText: "SVG, PNG, PDF, or CSV up to 50 MB",
-        prompt: "Drag and drop files here, or",
-      }
+    : {}
+}
+
+function getRtlFiles(files: FileUploadFile[]) {
+  return files.map((file) => ({
+    ...file,
+    errorLabel:
+      file.status === "error"
+        ? "\u0641\u0634\u0644 \u0627\u0644\u062a\u062d\u0645\u064a\u0644"
+        : file.errorLabel,
+    name: "\u0627\u0633\u0645 \u0627\u0644\u0645\u0644\u0641.pdf",
+    uploadedLabel:
+      file.status === "uploaded"
+        ? "\u062a\u0645 \u0627\u0644\u062a\u062d\u0645\u064a\u0644"
+        : file.uploadedLabel,
+    uploadLabel:
+      file.status === "uploading"
+        ? "\u062c\u0627\u0631\u064a \u0627\u0644\u062a\u062d\u0645\u064a\u0644..."
+        : file.uploadLabel,
+  }))
 }
 
 export function FileUploadPage() {
@@ -76,22 +126,30 @@ export function FileUploadPage() {
           <DemoCard title="Large queue">
             <FileUpload {...getFileUploadDemoCopy(false)} files={uploadFiles} multiple />
           </DemoCard>
-          <DemoCard title="Small single file">
-            <FileUpload {...getFileUploadDemoCopy(false)} files={uploadFiles.slice(0, 1)} size="sm" />
+          <DemoCard title="Small queue">
+            <FileUpload {...getFileUploadDemoCopy(false)} files={smallUploadFiles} size="sm" />
+          </DemoCard>
+          <DemoCard title="Progress row">
+            <FileUpload {...getFileUploadDemoCopy(false)} files={progressFiles} />
+          </DemoCard>
+          <DemoCard title="Hover upload">
+            <FileUpload {...getFileUploadDemoCopy(false)} dropzoneState="hover" files={[]} />
+          </DemoCard>
+          <DemoCard title="Title + button">
+            <FileUpload {...getFileUploadDemoCopy(false)} files={[]} variant="button" />
           </DemoCard>
           <DemoCard title="Empty disabled">
             <FileUpload
               {...getFileUploadDemoCopy(false)}
               disabled
               files={[]}
-              helperText="Uploads are temporarily disabled"
             />
           </DemoCard>
           <DemoCard title="RTL queue">
             <FileUpload
               {...getFileUploadDemoCopy(true)}
               dir="rtl"
-              files={uploadFiles.slice(0, 2)}
+              files={getRtlFiles(uploadFiles)}
               multiple
             />
           </DemoCard>
@@ -104,6 +162,8 @@ export function FileUploadPage() {
 function FileUploadInspector() {
   const [size, setSize] = React.useState<FileUploadSize>("lg")
   const [fileSet, setFileSet] = React.useState<FileSet>("queue")
+  const [variant, setVariant] = React.useState<FileUploadVariant>("default")
+  const [dropzoneState, setDropzoneState] = React.useState<FileUploadDropzoneState>("default")
   const [multiple, setMultiple] = React.useState(true)
   const [disabled, setDisabled] = React.useState(false)
   const [rtl, setRtl] = React.useState(false)
@@ -111,16 +171,26 @@ function FileUploadInspector() {
   const files =
     fileSet === "empty"
       ? []
-      : fileSet === "single"
+      : fileSet === "uploaded"
         ? uploadFiles.slice(0, 1)
+        : fileSet === "progress"
+          ? progressFiles
         : uploadFiles
+  const stageHeight =
+    files.length === 0
+      ? variant === "button"
+        ? 340
+        : 260
+      : size === "sm"
+        ? 560
+        : 680
 
   return (
     <ComponentInspector
       id="file-upload-inspector"
       description="Inspect one File Upload with size, file queue, disabled, multi-file, and direction controls."
       canvasTitle="File Upload Canvas"
-      canvasSummary={`${size} / ${fileSet} / ${rtl ? "RTL" : "LTR"} / ${disabled ? "disabled" : "enabled"}`}
+      canvasSummary={`${size} / ${variant} / ${dropzoneState} / ${fileSet} / ${rtl ? "RTL" : "LTR"} / ${disabled ? "disabled" : "enabled"}`}
       selectedNode="File Upload"
       controls={
         <>
@@ -145,6 +215,30 @@ function FileUploadInspector() {
                 variant={fileSet === item ? "default" : "outline"}
                 size="sm"
                 onClick={() => setFileSet(item)}
+              >
+              {item}
+              </Button>
+            ))}
+          </ControlGroup>
+          <ControlGroup label="Dropzone">
+            {dropzoneVariants.map((item) => (
+              <Button
+                key={item}
+                type="button"
+                variant={variant === item ? "default" : "outline"}
+                size="sm"
+                onClick={() => setVariant(item)}
+              >
+                {item}
+              </Button>
+            ))}
+            {dropzoneStates.map((item) => (
+              <Button
+                key={item}
+                type="button"
+                variant={dropzoneState === item ? "default" : "outline"}
+                size="sm"
+                onClick={() => setDropzoneState(item)}
               >
                 {item}
               </Button>
@@ -185,6 +279,8 @@ function FileUploadInspector() {
             <InspectorPropertyRows
               rows={[
                 ["Size", size],
+                ["Variant", variant],
+                ["Dropzone state", dropzoneState],
                 ["Files", fileSet],
                 ["Multiple", multiple ? "true" : "false"],
                 ["Disabled", disabled ? "true" : "false"],
@@ -196,23 +292,26 @@ function FileUploadInspector() {
             <InspectorPropertyRows
               rows={[
                 ["Uploaded", "Check status"],
-                ["Uploading", "Spinner + cancel"],
-                ["Error", "Warning + retry"],
+                ["Uploading", "Spinner + close"],
+                ["Progress", "Bar + percent"],
+                ["Error", "Danger border + retry"],
               ]}
             />
           </PropertySection>
         </>
       }
     >
-      <ZoomStage zoom={zoom} baseWidth={640} baseHeight={size === "sm" ? 330 : 470} direction={rtl ? "rtl" : "ltr"}>
+      <ZoomStage zoom={zoom} baseWidth={640} baseHeight={stageHeight} direction={rtl ? "rtl" : "ltr"}>
         <div className="w-[560px]">
           <FileUpload
             {...getFileUploadDemoCopy(rtl)}
             dir={rtl ? "rtl" : "ltr"}
             disabled={disabled}
-            files={files}
+            dropzoneState={dropzoneState}
+            files={rtl ? getRtlFiles(files) : files}
             multiple={multiple}
             size={size}
+            variant={variant}
           />
         </div>
       </ZoomStage>

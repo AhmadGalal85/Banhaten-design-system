@@ -36,16 +36,11 @@ const breadcrumbAriaLabel = "Catalog breadcrumbs";
 const rtlBreadcrumbAriaLabel = "\u0627\u0644\u0645\u0633\u0627\u0631";
 
 const uploadFiles: FileUploadFile[] = [
-  { id: "tokens", name: "semantic-tokens.json", sizeLabel: "4 MB", versionLabel: "v3.0", status: "uploaded" },
-  { id: "components", name: "component-inventory.csv", sizeLabel: "18 MB", versionLabel: "v2.4", status: "uploading" },
-  { id: "icons", name: "icons-shortlist.pdf", sizeLabel: "7 MB", status: "error", errorLabel: "Needs retry" },
+  { id: "uploaded", name: "file-name.pdf", sizeLabel: "32mb", versionLabel: "v1.2.2", status: "uploaded" },
+  { id: "uploading", name: "file-name.pdf", sizeLabel: "32mb", versionLabel: "v1.2.2", status: "uploading" },
+  { id: "progress", name: "file-name.pdf", sizeLabel: "32 KB", progress: 40, status: "uploading-progress" },
+  { id: "error", name: "file-name.pdf", sizeLabel: "32mb", versionLabel: "v1.2.2", status: "error", errorLabel: "Upload failed" },
 ];
-
-const fileUploadCopy = {
-  browseLabel: "Browse",
-  helperText: "SVG, PNG, PDF, or CSV up to 50 MB",
-  prompt: "Drag and drop files here, or",
-};
 
 const projectRows: ProjectRow[] = [
   { id: "1", name: "Component audit", leader: "Maya Chen", progress: 84, status: "On track", deadline: "Jun 12" },
@@ -121,7 +116,7 @@ export function CatalogComponentsShowcase() {
             aria-label={rtlBreadcrumbAriaLabel}
             dir="rtl"
             items={rtlBreadcrumbItems}
-            overflowLabel="\u0627\u0644\u0645\u0632\u064a\u062f"
+            overflowLabel={"\u0627\u0644\u0645\u0632\u064a\u062f"}
             separator="chevron"
             style="raised"
           />
@@ -134,7 +129,7 @@ export function CatalogComponentsShowcase() {
           <CatalogDivider borderStyle="dotted" />
           <CatalogContentDivider label="Text" />
           <CatalogContentDivider actionLabel="Button" onAction={() => undefined} />
-          <CatalogContentDivider dir="rtl" label="\u0646\u0635" borderStyle="dotted" />
+          <CatalogContentDivider dir="rtl" label={"\u0646\u0635"} borderStyle="dotted" />
         </div>
       </ShowcaseCard>
 
@@ -162,21 +157,21 @@ export function CatalogComponentsShowcase() {
             large
           </CatalogTag>
           <CatalogTag
-            avatar="\u0645"
-            closeLabel="\u0625\u0632\u0627\u0644\u0629 \u0648\u0633\u0645"
+            avatar={"\u0645"}
+            closeLabel={"\u0625\u0632\u0627\u0644\u0629 \u0648\u0633\u0645"}
             dir="rtl"
             type="avatar"
             showCloseButton
           >
-            \u0645\u0644\u0635\u0642
+            {"\u0645\u0644\u0635\u0642"}
           </CatalogTag>
         </div>
       </ShowcaseCard>
 
       <ShowcaseCard title="File Upload" description="Large and small queued-file upload states.">
         <div className="catalog-showcase__upload-grid">
-          <FileUpload {...fileUploadCopy} files={uploadFiles} multiple />
-          <FileUpload {...fileUploadCopy} files={uploadFiles.slice(0, 1)} size="sm" />
+          <FileUpload files={uploadFiles} multiple />
+          <FileUpload files={uploadFiles.slice(0, 4)} size="sm" />
         </div>
       </ShowcaseCard>
 

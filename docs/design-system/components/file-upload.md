@@ -20,7 +20,8 @@ Queued file rows define these states:
 | State | Meaning |
 | --- | --- |
 | `uploaded` | The file finished uploading successfully. |
-| `uploading` | The file is currently in progress. |
+| `uploading` | The file is uploading and progress is unknown. |
+| `uploading-progress` | The file is uploading and exposes a progress bar. |
 | `error` | The file failed and needs a retry or removal action. |
 
 ## API
@@ -29,21 +30,31 @@ Use semantic names in code and let the implementation map them to the current ap
 
 ```ts
 type FileUploadSize = "lg" | "sm";
-type FileUploadItemStatus = "uploaded" | "uploading" | "error";
+type FileUploadVariant = "default" | "button";
+type FileUploadDropzoneState = "default" | "hover";
+type FileUploadItemStatus = "uploaded" | "uploading" | "uploading-progress" | "error";
 
 type FileUploadFile = {
   id: string;
   name: string;
   sizeLabel: string;
   versionLabel?: string;
+  progress?: number;
+  progressLabel?: string;
+  extensionLabel?: string;
   status: FileUploadItemStatus;
   errorLabel?: string;
+  uploadedLabel?: string;
+  uploadLabel?: string;
 };
 
 type FileUploadProps = {
   size?: FileUploadSize;
+  variant?: FileUploadVariant;
+  dropzoneState?: FileUploadDropzoneState;
   dir?: "ltr" | "rtl" | "auto";
   files?: FileUploadFile[];
+  title?: string;
   prompt?: string;
   browseLabel?: string;
   helperText?: string;
@@ -52,6 +63,7 @@ type FileUploadProps = {
   multiple?: boolean;
   onBrowse?: () => void;
   onDrop?: (files: FileList) => void;
+  onMore?: (fileId: string) => void;
   onCancel?: (fileId: string) => void;
   onRemove?: (fileId: string) => void;
   onRetry?: (fileId: string) => void;
@@ -64,10 +76,12 @@ type FileUploadProps = {
 
 - The root stacks the drop zone and queued file list vertically.
 - Large width is 500px in the Figma source; small width is 343px. Implementations may use `width: 100%` with those values as max-widths.
-- The drop zone is centered, uses a dashed border, and has vertical padding that maps to a generous section spacing token.
+- The default drop zone is 500px by 180px; the title-plus-button variant is 500px by 256px.
+- The drop zone is centered, uses a 2px dashed border, and hover strengthens the border without changing the surface.
 - The upload icon container is 48px square with a subtle border and the current control radius.
 - Large file rows use 16px padding, a 40px file icon, and 12px gaps.
 - Small file rows use 12px padding, a 32px file icon, and 8px gaps.
+- Row actions are icon-only: more, close/cancel, and trash.
 - The queued list uses a 12px vertical gap.
 - RTL mode mirrors visual order and aligns file metadata to the end while preserving logical reading order.
 
@@ -101,7 +115,8 @@ Do not hard-code the Figma fallback values in component code. For example, the e
 
 - Clicking the browse text or drop zone should open the platform file picker.
 - Dragging files over the drop zone should show the same target without changing the component API.
-- `uploading` rows should expose a cancel action.
+- `uploading` rows should expose a close/cancel action.
+- `uploading-progress` rows should expose a real progress bar and percent label.
 - `uploaded` rows should expose remove and overflow actions when the product has secondary file actions.
 - `error` rows should expose remove and retry actions.
 - The component should support both single-file and multi-file use through the `multiple` prop or equivalent platform API.
@@ -122,7 +137,8 @@ Do not hard-code the Figma fallback values in component code. For example, the e
   files={[
     { id: "1", name: "file-name.pdf", sizeLabel: "32mb", versionLabel: "v1.2.2", status: "uploaded" },
     { id: "2", name: "file-name.pdf", sizeLabel: "32mb", versionLabel: "v1.2.2", status: "uploading" },
-    { id: "3", name: "file-name.pdf", sizeLabel: "32mb", versionLabel: "v1.2.2", status: "error" },
+    { id: "3", name: "file-name.pdf", sizeLabel: "32 KB", progress: 40, status: "uploading-progress" },
+    { id: "4", name: "file-name.pdf", sizeLabel: "32mb", versionLabel: "v1.2.2", status: "error" },
   ]}
   multiple
 />
