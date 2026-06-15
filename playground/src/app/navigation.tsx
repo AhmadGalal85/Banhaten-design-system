@@ -26,7 +26,6 @@ import {
   MinusIcon,
   PaletteIcon,
   PlusIcon,
-  ShieldCheckIcon,
   SlidersHorizontalIcon,
   SunIcon,
   TablePropertiesIcon,
@@ -90,7 +89,6 @@ export type StaticPlaygroundPage =
   | "page-header"
   | "banner"
   | "command-bar"
-  | "audit"
   | "backgrounds"
 
 export type PlaygroundPage = StaticPlaygroundPage | BackgroundTestingPageId
@@ -260,7 +258,6 @@ export const pageAliases: Record<string, PlaygroundPage> = {
   command: "command-bar",
   "command-bar": "command-bar",
   commandbar: "command-bar",
-  audit: "audit",
   missing: "missing",
   "missing-items": "missing",
   missingitems: "missing",
@@ -327,7 +324,6 @@ export const navItems: PlaygroundNavItem[] = [
   { id: "page-header", label: "Page Header", href: "#page-header" },
   { id: "banner", label: "Banner", href: "#banner" },
   { id: "command-bar", label: "Command Bar", href: "#command-bar" },
-  { id: "audit", label: "Audit", href: "#audit" },
   { id: "backgrounds", label: "Background Tests", href: "#backgrounds" },
   ...backgroundTestingNavItems,
 ]
@@ -431,11 +427,6 @@ export const navGroups: PlaygroundNavGroup[] = [
     ],
   },
   {
-    title: "Quality",
-    icon: ShieldCheckIcon,
-    pages: ["audit"],
-  },
-  {
     title: "Testing the design system",
     icon: FlaskConicalIcon,
     pages: [...backgroundTestingPageIds],
@@ -503,7 +494,6 @@ export const pageIcons: Record<PlaygroundPage, React.ElementType> = {
   "page-header": LayersIcon,
   banner: BadgeCheckIcon,
   "command-bar": CommandIcon,
-  audit: ShieldCheckIcon,
   backgrounds: ImageIcon,
   ...backgroundPageIcons,
 }

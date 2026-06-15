@@ -47,7 +47,6 @@ import { ThemeTestPage } from "./theme-test"
 import { ThemeLabPage } from "./theme-lab"
 import { newComponentPageIds, type PlaygroundPage } from "./navigation"
 import type { BrandTheme, Direction, RadiusMode, Theme } from "./types"
-import { VisualAuditPage } from "./visual-audit"
 
 export function PlaygroundRoute({
   brandTheme,
@@ -133,17 +132,6 @@ export function PlaygroundRoute({
   if (page === "alert") return <AlertComponentPage direction={direction} tokens={tokens} />
   if (newComponentPageIds.has(page)) {
     return <NewComponentsPage page={page as NewComponentPageId} />
-  }
-  if (page === "audit") {
-    return (
-      <VisualAuditPage
-        brandTheme={brandTheme}
-        direction={direction}
-        radiusMode={radiusMode}
-        theme={theme}
-        tokens={tokens}
-      />
-    )
   }
   if (page === "backgrounds") return <BackgroundsPage />
   if (page === "missing") return <MissingItemsPage />
