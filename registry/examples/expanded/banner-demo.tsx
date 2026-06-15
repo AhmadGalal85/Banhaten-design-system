@@ -1,23 +1,48 @@
 import { Banner } from "@/components/ui/expanded/Banner"
-import { BannerBoard as ExpandedBannerBoard } from "@/components/ui/expanded/BannerBoard"
 
 const bannerDemoCopy = {
   actionLabel: "Button",
   ariaLabel: "Announcement banner",
   closeLabel: "Dismiss banner",
   description: "Discover the Latest Updates in Our New Release",
-  inputAriaLabel: "Banner input",
-  inputPlaceholder: "Placeholder",
   linkLabel: "Link button",
   title: "Big news!",
 }
 
+const rtlBannerDemoCopy = {
+  actionLabel: "تطبيق",
+  ariaLabel: "شريط إعلان",
+  closeLabel: "إغلاق",
+  description: "اكتشف آخر التحديثات في إصدارنا الجديد",
+  linkLabel: "الرابط",
+  title: "أخبار مهمة!",
+}
+
 export function BannerDemo() {
   return (
-    <div className="grid gap-6">
+    <div className="grid gap-4">
       <Banner {...bannerDemoCopy} />
-      <Banner {...bannerDemoCopy} type="input" />
-      <ExpandedBannerBoard />
+      <Banner {...bannerDemoCopy} type="single-action-inline" />
+      <Banner {...bannerDemoCopy} size="full-width" type="single-action" />
+      <Banner
+        {...bannerDemoCopy}
+        color="grey"
+        content="title-description"
+        size="full-width"
+        type="single-action"
+      />
+      <Banner
+        {...bannerDemoCopy}
+        color="brand-light"
+        content="title-description"
+        type="single-action-inline"
+      />
+      <Banner
+        {...rtlBannerDemoCopy}
+        content="title-description"
+        dir="rtl"
+        type="single-action-inline"
+      />
     </div>
   )
 }

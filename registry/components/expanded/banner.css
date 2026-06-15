@@ -2,14 +2,10 @@
   --banner-bg-brand: var(--bh-bg-brand-default);
   --banner-bg-brand-soft: var(--bh-bg-brand-soft);
   --banner-bg-muted: var(--bh-bg-muted);
-  --banner-bg-white: var(--bh-bg-always-white);
   --banner-border-subtle: var(--bh-border-subtle);
-  --banner-border-input: var(--bh-border-input);
   --banner-content-default: var(--bh-content-default);
-  --banner-content-muted: var(--bh-content-muted);
   --banner-content-inverse: var(--bh-content-inverse);
   --banner-content-link: var(--bh-content-link);
-  --banner-radius-control: var(--bh-control-default);
   --banner-radius-floating: var(--bh-radius-xl-10);
   --banner-space-xxs: var(--bh-space-xxs-2);
   --banner-space-xs: var(--bh-space-xs-4);
@@ -20,10 +16,8 @@
   --banner-height-slim: var(--bh-space-8xl-48);
   --banner-height-default: calc(var(--bh-space-8xl-48) + var(--bh-space-xl-12));
   --banner-height-title: calc(var(--bh-space-8xl-48) + var(--bh-space-xs-4));
-  --banner-control-height: calc(var(--bh-space-6xl-32) + var(--bh-space-xs-4));
   --banner-input-width: var(--bh-input-width);
   --banner-shadow-floating: var(--shadow-component-default);
-  --banner-shadow-control: var(--shadow-button-raised);
 
   box-sizing: border-box;
   position: relative;
@@ -74,8 +68,6 @@
 .ds-banner--brand {
   --banner-bg: var(--banner-bg-brand);
   --banner-fg: var(--banner-content-inverse);
-  --banner-action-bg: var(--banner-bg-white);
-  --banner-action-fg: var(--banner-content-default);
   --banner-link-fg: var(--banner-content-inverse);
   --banner-icon-fg: var(--banner-content-inverse);
 }
@@ -83,8 +75,6 @@
 .ds-banner--grey {
   --banner-bg: var(--banner-bg-muted);
   --banner-fg: var(--banner-content-default);
-  --banner-action-bg: var(--banner-bg-white);
-  --banner-action-fg: var(--banner-content-default);
   --banner-link-fg: var(--banner-content-link);
   --banner-icon-fg: var(--bh-content-subtle);
   border-color: var(--banner-border-subtle);
@@ -93,8 +83,6 @@
 .ds-banner--brand-light {
   --banner-bg: var(--banner-bg-brand-soft);
   --banner-fg: var(--banner-content-default);
-  --banner-action-bg: var(--banner-bg-brand);
-  --banner-action-fg: var(--banner-content-inverse);
   --banner-link-fg: var(--banner-content-link);
   --banner-icon-fg: var(--banner-content-link);
 }
@@ -167,10 +155,7 @@
 .ds-banner__message,
 .ds-banner__title,
 .ds-banner__separator,
-.ds-banner__description,
-.ds-banner__link,
-.ds-banner__action,
-.ds-banner__input {
+.ds-banner__description {
   letter-spacing: var(--bh-text-body-md-medium-letter-spacing);
   white-space: nowrap;
   word-break: break-word;
@@ -201,51 +186,23 @@
   font-weight: var(--bh-font-weight-regular);
 }
 
-.ds-banner__link,
 .ds-banner__action,
 .ds-banner__close {
-  appearance: none;
-  margin: 0;
-  border: 0;
-  cursor: pointer;
-  font-family: inherit;
-  font-size: var(--bh-text-body-md-medium-font-size);
-  font-weight: var(--bh-text-body-md-medium-font-weight);
-  line-height: var(--bh-text-body-md-medium-line-height);
+  flex: 0 0 auto;
 }
 
 .ds-banner__link {
-  padding: 0;
+  flex: 0 0 auto;
+}
+
+.ds-banner--slim .ds-banner__link {
   background: transparent;
   color: var(--banner-link-fg);
-}
-
-.ds-banner--single-action-inline .ds-banner__link,
-.ds-banner__action {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 0;
-  height: var(--banner-control-height);
-  padding: var(--banner-space-md) var(--banner-space-xl);
-  border-radius: var(--banner-radius-control);
-  background: var(--banner-action-bg);
-  color: var(--banner-action-fg);
-  box-shadow: var(--banner-shadow-control);
-}
-
-.ds-banner--single-action-inline .ds-banner__link {
-  padding-inline: var(--banner-space-xl);
+  box-shadow: none;
 }
 
 .ds-banner__close {
-  width: var(--banner-space-3xl);
-  height: var(--banner-space-3xl);
-  padding: 0;
-  border-radius: var(--bh-radius-full);
-  background: transparent;
   color: var(--banner-icon-fg);
-  box-shadow: none;
 }
 
 .ds-banner__close-icon {
@@ -262,32 +219,8 @@
 }
 
 .ds-banner__input {
+  flex: 0 1 var(--banner-input-width);
   width: var(--banner-input-width);
-  height: var(--banner-control-height);
-  min-width: 0;
-  border: var(--bh-space-xxxs-1) solid var(--banner-border-input);
-  border-radius: var(--banner-radius-control);
-  background: var(--banner-bg-white);
-  color: var(--banner-content-default);
-  padding: 0 var(--banner-space-lg);
-  font-family: inherit;
-  font-size: var(--bh-text-body-md-regular-font-size);
-  font-weight: var(--bh-text-body-md-regular-font-weight);
-  line-height: var(--bh-text-body-md-regular-line-height);
-  box-shadow: var(--shadow-input);
-}
-
-.ds-banner__input::placeholder {
-  color: var(--banner-content-muted);
-  opacity: var(--bh-opacity-100);
-}
-
-.ds-banner__link:focus-visible,
-.ds-banner__action:focus-visible,
-.ds-banner__close:focus-visible,
-.ds-banner__input:focus-visible {
-  outline: var(--banner-space-xxs) solid var(--banner-content-link);
-  outline-offset: var(--banner-space-xxs);
 }
 
 .ds-banner--rtl {

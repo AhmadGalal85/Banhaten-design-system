@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Button } from "@/components/ui/button";
 import "./activityFeed.css";
 
 const defaultAvatarSrc = new URL("../assets/activity-feed-avatar.png", import.meta.url).href;
@@ -85,26 +86,48 @@ function Indicator({
 }
 
 function ActionButton({ action }: { action: ActivityFeedAction }) {
-  const className = classes("ds-activity-feed-item__button", `ds-activity-feed-item__button--${action.variant ?? "secondary"}`);
+  const variant = action.variant === "primary" ? "default" : "outline";
 
   if (action.href) {
     return (
-      <a aria-label={action.ariaLabel} className={className} href={action.href}>
-        {action.label}
-      </a>
+      <Button
+        aria-label={action.ariaLabel}
+        asChild
+        className="ds-activity-feed-item__button"
+        size="sm"
+        variant={variant}
+      >
+        <a
+          aria-disabled={action.disabled || undefined}
+          href={action.disabled ? undefined : action.href}
+          onClick={(event) => {
+            if (action.disabled) {
+              event.preventDefault();
+              return;
+            }
+
+            action.onClick?.();
+          }}
+          tabIndex={action.disabled ? -1 : undefined}
+        >
+          {action.label}
+        </a>
+      </Button>
     );
   }
 
   return (
-    <button
+    <Button
       aria-label={action.ariaLabel}
-      className={className}
+      className="ds-activity-feed-item__button"
       disabled={action.disabled}
       onClick={action.onClick}
+      size="sm"
       type="button"
+      variant={variant}
     >
       {action.label}
-    </button>
+    </Button>
   );
 }
 
@@ -135,17 +158,11 @@ export function ActivityFeedItem({
   const rtl = dir === "rtl";
   const nodeId = rtl ? (type === "caption" ? "587:18720" : "587:18701") : type === "caption" ? "584:18591" : "584:10411";
 
-  const textParts = rtl
-    ? [
-        hasLink && link && <span className="ds-activity-feed-item__link" key="link">{link}</span>,
-        hasSupportText && supportText && <span className="ds-activity-feed-item__support" key="support">{supportText}</span>,
-        label && <strong key="label">{label}</strong>,
-      ]
-    : [
-        label && <strong key="label">{label}</strong>,
-        hasSupportText && supportText && <span className="ds-activity-feed-item__support" key="support">{supportText}</span>,
-        hasLink && link && <span className="ds-activity-feed-item__link" key="link">{link}</span>,
-      ];
+  const textParts = [
+    label && <strong key="label">{label}</strong>,
+    hasSupportText && supportText && <span className="ds-activity-feed-item__support" key="support">{supportText}</span>,
+    hasLink && link && <span className="ds-activity-feed-item__link" key="link">{link}</span>,
+  ];
 
   return (
     <article
@@ -158,14 +175,13 @@ export function ActivityFeedItem({
       data-node-id={nodeId}
       dir={rtl ? "rtl" : "ltr"}
     >
-      {!rtl && <Indicator avatarAlt={avatarAlt} avatarSrc={avatarSrc} rtl={rtl} showLine={showLine} type={type} />}
+      <Indicator avatarAlt={avatarAlt} avatarSrc={avatarSrc} rtl={rtl} showLine={showLine} type={type} />
 
       <div className="ds-activity-feed-item__content">
         <div className="ds-activity-feed-item__container">
           <div className="ds-activity-feed-item__topline">
-            {rtl && hasStatus && <StatusDot />}
             <div className="ds-activity-feed-item__text">{textParts}</div>
-            {!rtl && hasStatus && <StatusDot />}
+            {hasStatus && <StatusDot />}
           </div>
 
           {type === "slot" ? (
@@ -191,8 +207,6 @@ export function ActivityFeedItem({
 
         {showPaddingBottom && <div className="ds-activity-feed-item__bottom-space" aria-hidden="true" />}
       </div>
-
-      {rtl && <Indicator avatarAlt={avatarAlt} avatarSrc={avatarSrc} rtl={rtl} showLine={showLine} type={type} />}
     </article>
   );
 }

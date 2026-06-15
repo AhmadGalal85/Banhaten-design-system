@@ -878,6 +878,7 @@
     "activity-feed": {
       "description": "Expanded activity feed composition with avatar indicators, status dots, captions, action buttons, slot rows, timestamps, links, and RTL copy.",
       "status": "expanded",
+      "registryDependencies": ["button"],
       "dependencies": {},
       "parts": ["ActivityFeed", "ActivityFeedItem"],
       "files": [
@@ -920,6 +921,7 @@
       "description": "Expanded banner system with slim, inline action, single action, input, floating, full-width, brand, grey, brand-light, and RTL variants.",
       "status": "expanded",
       "dependencies": {},
+      "registryDependencies": ["button", "input"],
       "parts": ["Banner", "BannerBoard"],
       "files": [
         {
