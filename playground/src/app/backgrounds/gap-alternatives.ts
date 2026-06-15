@@ -174,6 +174,18 @@ const gapAlternativesById: Record<string, string> = {
     "Closest look: Menu-style grouped rows, count Badge, typography, and icon slots until app-sidebar navigation becomes a reusable component.",
   "shipment-carrier-brand-mark":
     "Closest look: token-colored CSS icon placeholder inside a Badge-like chip until the exact carrier mark is supplied.",
+  "sku-management-workspace-shell":
+    "Closest look: local operational workspace shell using Banhaten raised surfaces, border, radius, shadow, sidebar, table, Button, Input, Badge, and assistant-panel composition.",
+  "sku-sidebar-navigation":
+    "Closest look: Menu-style navigation rows with icon slots, selected state, workspace switcher, and footer actions until an app-sidebar primitive exists.",
+  "sku-table-workflow":
+    "Closest look: Button, Input, Badge, tabs-like buttons, icon buttons, and spacing tokens composed into a compact toolbar.",
+  "sku-data-table":
+    "Closest look: Table-like grid rows with Checkbox, Badge, Button, typography, dividers, and pagination controls.",
+  "sku-ai-assistant-panel":
+    "Closest look: raised side panel with Badge/Tag context pill, icon Button controls, suggestion rows, and local composer layout.",
+  "sku-product-icons":
+    "Closest look: Lucide icons inside tokenized wrappers until the exact product and assistant icon assets are available.",
   "delivery-tracking-dashboard-shell":
     "Closest look: local consumer delivery page shell using Banhaten raised surfaces, borders, radius, spacing, shadow, Button, Badge, Avatar, and icon primitives.",
   "delivery-map-and-route-visual":

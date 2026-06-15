@@ -72,6 +72,7 @@ import {
   MenuItemTitle,
   MenuSeparator,
 } from "@/components/ui/menu"
+import { Select, SelectMenuItem } from "@/components/ui/select"
 import { Tag } from "@/components/ui/tag"
 import { Textarea } from "@/components/ui/textarea"
 import { cn } from "@/lib/utils"
@@ -136,6 +137,8 @@ export {
   PlusIcon,
   RefreshCwIcon,
   SearchIcon,
+  Select,
+  SelectMenuItem,
   SendIcon,
   SparklesIcon,
   SquareIcon,

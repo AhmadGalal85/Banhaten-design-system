@@ -32,6 +32,10 @@ import {
 } from "./marcohr-people"
 import { McpSettingsBackground } from "./mcp-settings"
 import { ModelOverviewBackground } from "./model-overview"
+import {
+  MoraAttioIntegrationBackground,
+  MoraAttioIntegrationRtlBackground,
+} from "./mora-attio-integration"
 import { OrderShipmentTimelineBackgroundDetailed } from "./order-shipment-timeline"
 import {
   PeopleAddMemberBackground,
@@ -48,6 +52,10 @@ import {
   ShipmentListBackground,
   ShipmentListRtlBackground,
 } from "./shipment-list"
+import {
+  SkuManagementBackground,
+  SkuManagementRtlBackground,
+} from "./sku-management"
 import {
   StripeDemoAccountBackground,
   StripeDemoAccountRtlBackground,
@@ -473,6 +481,74 @@ export const backgroundTests = [
         label: "reference shell border softness",
         detail:
           "The screenshot uses a very soft page-frame hairline and subtle oversized canvas radius. The closest Banhaten border and radius tokens are used, so the frame remains marked until this exact background-frame token exists.",
+      },
+    ],
+  },
+  {
+    id: "mora-attio-integration",
+    href: "#background-mora-attio-integration",
+    title: "Mora Attio Integration Background",
+    aliases: ["mora-attio-background", "attio-integration-background"],
+    description:
+      "Mora integration-detail marketing page for the Attio connector based on the uploaded reference image.",
+    frame: {
+      width: 1440,
+      height: 960,
+      source: { width: 3015, height: 2010 },
+      compactScale: 0.48,
+    },
+    gapPanelTitle: "What The Red And Purple Mean",
+    referenceImage: "/references/mora-attio-integration-background.png",
+    Implementation: MoraAttioIntegrationBackground,
+    RtlImplementation: MoraAttioIntegrationRtlBackground,
+    reviewModes: ["implementation", "rtl", "reference", "inspection", "split"],
+    gaps: [
+      {
+        id: "mora-marketing-page-shell",
+        kind: "layout/composition pattern",
+        label: "Mora marketing page shell",
+        detail:
+          "The dark patterned stage, oversized browser frame, announcement strip, white page canvas, content grid, and lower dotted rules are a local background composition. Banhaten does not expose this full marketing-page/browser-frame shell as a reusable pattern.",
+      },
+      {
+        id: "mora-marketing-navigation",
+        kind: "component",
+        severity: "approximation",
+        label: "marketing navigation bar",
+        detail:
+          "The top Mora logo row, dropdown-style navigation links, and login/sign-up actions are assembled from Banhaten typography, Button, spacing, and icon primitives. This is close enough for the test and marked purple.",
+      },
+      {
+        id: "connector-documentation-layout",
+        kind: "component",
+        severity: "approximation",
+        label: "connector documentation content",
+        detail:
+          "The overview, sync notes, and setup instructions use Banhaten typography and spacing inside a local documentation layout. A specialized connector-documentation template is not required before this can be composed.",
+      },
+      {
+        id: "connector-resource-sidebar",
+        kind: "component",
+        severity: "approximation",
+        label: "connector resource sidebar",
+        detail:
+          "The category/type/resource rail is a compact local composition using existing icon, Button, typography, border, and spacing primitives.",
+      },
+      {
+        id: "mora-attio-brand-assets",
+        kind: "icon asset",
+        severity: "approximation",
+        label: "Mora and Attio brand marks",
+        detail:
+          "The Mora wordmark and Attio app icon are CSS approximations because exact vendor brand assets are not part of the design-system asset set. These are intentionally purple approximations rather than true component gaps.",
+      },
+      {
+        id: "mora-watermark-pattern",
+        kind: "token",
+        severity: "approximation",
+        label: "faint Mora watermark pattern",
+        detail:
+          "The reference uses a subtle repeated Mora-pattern band in the page body and the dark outer backdrop. This test approximates it with existing border and surface tokens.",
       },
     ],
   },
@@ -1023,6 +1099,72 @@ export const backgroundTests = [
         label: "carrier brand mark",
         detail:
           "The small carrier/brand flower mark is approximated with token-colored CSS dots inside a badge-like chip. Exact brand icon assets are intentionally treated as purple approximations rather than true missing components.",
+      },
+    ],
+  },
+  {
+    id: "sku-management",
+    href: "#background-sku-management",
+    title: "SKU Management Background",
+    aliases: ["skus-background", "sku-table-background", "products-sku-background"],
+    description:
+      "Compact SKU management table with import/export actions and an AI assistant panel based on the uploaded reference image.",
+    frame: {
+      width: 1440,
+      height: 1080,
+      source: { width: 4096, height: 3072 },
+      compactScale: 0.5,
+    },
+    gapPanelTitle: "What The Red And Purple Mean",
+    referenceImage: "/references/sku-management-background.png",
+    Implementation: SkuManagementBackground,
+    RtlImplementation: SkuManagementRtlBackground,
+    reviewModes: ["implementation", "rtl", "reference", "inspection", "split"],
+    gaps: [
+      {
+        id: "sku-management-workspace-shell",
+        kind: "layout/composition pattern",
+        label: "SKU management workspace shell",
+        detail:
+          "The cropped side rail, rounded data workspace, assistant panel, large empty top margin, and shadowed presentation staging are assembled as a local background composition. Banhaten does not yet expose this complete operational workspace shell.",
+      },
+      {
+        id: "sku-sidebar-navigation",
+        kind: "component",
+        label: "cropped app sidebar navigation",
+        detail:
+          "The partially visible workspace switcher, selected row, utility rows, and footer actions use tokens and Lucide icons, but a reusable compact app-sidebar navigation pattern is still missing.",
+      },
+      {
+        id: "sku-table-workflow",
+        kind: "component",
+        severity: "approximation",
+        label: "SKU toolbar and workflow controls",
+        detail:
+          "The titlebar actions, status tabs, search field, filters, refresh action, and create button are composed from Banhaten Button, Input, Badge, typography, spacing, and border tokens.",
+      },
+      {
+        id: "sku-data-table",
+        kind: "component",
+        severity: "approximation",
+        label: "SKU data table and pagination",
+        detail:
+          "The selectable SKU rows, blue SKU chips, type badges, table header, row dividers, and pagination footer are a local table composition built from Checkbox, Badge, Button, and tokenized table spacing.",
+      },
+      {
+        id: "sku-ai-assistant-panel",
+        kind: "component",
+        label: "AI assistant side panel",
+        detail:
+          "The right-side AI analysis panel, prompt suggestions, product context pill, composer controls, and disabled send action are assembled locally. A reusable assistant side-panel/composer component is not available yet.",
+      },
+      {
+        id: "sku-product-icons",
+        kind: "icon asset",
+        severity: "approximation",
+        label: "product and assistant icon set",
+        detail:
+          "The reference uses a specific thin product icon family. This test uses Lucide icons inside Banhaten token wrappers, so the icon differences are purple approximations rather than true component gaps.",
       },
     ],
   },

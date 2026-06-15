@@ -1,0 +1,12 @@
+[
+    {
+        "Theme":  "dark",
+        "Eval":  "### Result\n\"{\\\"htmlClass\\\":\\\"dark\\\",\\\"mode\\\":\\\"dark\\\",\\\"canvasBg\\\":\\\"color(srgb 0.0705882 0.0901961 0.129412)\\\",\\\"shellBg\\\":\\\"rgb(18, 23, 33)\\\",\\\"overlay\\\":false,\\\"rows\\\":17}\"\n### Ran Playwright code\n```js\nawait page.evaluate(\u0027() =\u003e ((()=\u003e{const c=document.querySelector(\\\u0027.sku-management-canvas\\\u0027);const shell=document.querySelector(\\\u0027.sku-table-shell\\\u0027);return JSON.stringify({htmlClass:document.documentElement.className,mode:document.documentElement.classList.contains(\\\u0027dark\\\u0027)?\\\u0027dark\\\u0027:\\\u0027light\\\u0027,canvasBg:c?getComputedStyle(c).backgroundColor:null,shellBg:shell?getComputedStyle(shell).backgroundColor:null,overlay:Boolean(document.querySelector(\\\u0027vite-error-overlay,[data-nextjs-dialog-overlay]\\\u0027)),rows:document.querySelectorAll(\\\u0027.sku-table-row\\\u0027).length})})())\u0027);\n```",
+        "Screenshot":  "E:\\Work\\Banhaten design system\\output\\playwright\\sku-management-theme-dark.png"
+    },
+    {
+        "Theme":  "light",
+        "Eval":  "### Result\n\"{\\\"htmlClass\\\":\\\"\\\",\\\"mode\\\":\\\"light\\\",\\\"canvasBg\\\":\\\"color(srgb 0.980235 0.986824 0.990118)\\\",\\\"shellBg\\\":\\\"rgb(255, 255, 255)\\\",\\\"overlay\\\":false,\\\"rows\\\":17}\"\n### Ran Playwright code\n```js\nawait page.evaluate(\u0027() =\u003e ((()=\u003e{const c=document.querySelector(\\\u0027.sku-management-canvas\\\u0027);const shell=document.querySelector(\\\u0027.sku-table-shell\\\u0027);return JSON.stringify({htmlClass:document.documentElement.className,mode:document.documentElement.classList.contains(\\\u0027dark\\\u0027)?\\\u0027dark\\\u0027:\\\u0027light\\\u0027,canvasBg:c?getComputedStyle(c).backgroundColor:null,shellBg:shell?getComputedStyle(shell).backgroundColor:null,overlay:Boolean(document.querySelector(\\\u0027vite-error-overlay,[data-nextjs-dialog-overlay]\\\u0027)),rows:document.querySelectorAll(\\\u0027.sku-table-row\\\u0027).length})})())\u0027);\n```",
+        "Screenshot":  "E:\\Work\\Banhaten design system\\output\\playwright\\sku-management-theme-light.png"
+    }
+]
