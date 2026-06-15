@@ -135,6 +135,7 @@ export function HorizontalStepItem({
   showLeadingLine = true,
   showTrailingLine = true,
 }: HorizontalStepItemProps) {
+  const rtl = dir === "rtl";
   const linePlacement = getHorizontalLinePlacement(alignment, showLeadingLine, showTrailingLine);
   const text = (
     <div className="ds-horizontal-step-item__text">
