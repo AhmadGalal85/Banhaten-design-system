@@ -315,6 +315,10 @@
   white-space: nowrap;
 }
 
+.ds-table-item-text {
+  font-weight: var(--bh-font-weight-semibold);
+}
+
 .ds-table-item-text--subtle {
   color: var(--bh-content-subtle);
 }

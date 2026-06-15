@@ -77,8 +77,7 @@
   --steps-item-align: center;
 }
 
-.ds-horizontal-step-item--trailing.ds-horizontal-step-item--ltr,
-.ds-horizontal-step-item--leading.ds-horizontal-step-item--rtl {
+.ds-horizontal-step-item--trailing {
   --steps-item-align: end;
 }
 
@@ -155,9 +154,10 @@
 }
 
 .ds-step-marker--icon svg {
-  width: var(--bh-space-5xl-24);
-  height: var(--bh-space-5xl-24);
-  fill: currentColor;
+  width: var(--bh-space-3xl-16);
+  height: var(--bh-space-3xl-16);
+  fill: none;
+  stroke: currentColor;
 }
 
 .ds-vertical-step-item {
@@ -283,43 +283,7 @@
 }
 
 .ds-vertical-step-item--rtl .ds-vertical-step-item__actions {
-  align-self: flex-end;
-}
-
-.ds-step-button {
-  appearance: none;
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: calc(var(--bh-space-6xl-32) + var(--bh-space-xs-4));
-  margin: 0;
-  padding: var(--steps-space-md) var(--steps-space-xl);
-  border-radius: var(--steps-radius-control);
-  font: inherit;
-  font-size: var(--bh-text-body-md-font-size);
-  font-weight: var(--bh-font-weight-medium);
-  line-height: var(--bh-text-body-md-line-height);
-  white-space: nowrap;
-  cursor: pointer;
-  box-shadow: var(--shadow-button-raised);
-}
-
-.ds-step-button--primary {
-  border: 0;
-  color: var(--steps-content-on-brand);
-  background: var(--steps-interactive-brand);
-}
-
-.ds-step-button--secondary {
-  border: var(--bh-space-xxxs-1) solid var(--steps-border-default);
-  color: var(--steps-content-default);
-  background: var(--steps-interactive-secondary);
-}
-
-.ds-step-button:focus-visible {
-  outline: var(--bh-space-xxs-2) solid var(--steps-interactive-brand);
-  outline-offset: var(--bh-space-xxs-2);
+  align-self: flex-start;
 }
 
 .ds-vertical-step-item__bottom-padding {

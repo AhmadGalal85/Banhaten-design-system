@@ -667,7 +667,8 @@
       "description": "Radix Select-backed, Figma-matched select field and menu item primitives with default and soft trigger styles, lg/md sizes, error/filled/disabled states, menu surface, checkbox and check selection, and item media for text, icons, avatars, flags, company, payment, and status dots.",
       "dependencies": {
         "@radix-ui/react-select": "^2.3.0",
-        "class-variance-authority": "^0.7.1"
+        "class-variance-authority": "^0.7.1",
+        "lucide-react": "^1.17.0"
       },
       "parts": [
         "Select",
@@ -873,7 +874,8 @@
           "source": "components/spinner.tsx",
           "target": "{{ui}}/spinner.tsx"
         }
-      ]
+      ],
+      "examples": ["examples/spinner-demo.tsx"]
     },
     "activity-feed": {
       "description": "Expanded activity feed composition with avatar indicators, status dots, captions, action buttons, slot rows, timestamps, links, and RTL copy.",
@@ -942,7 +944,10 @@
     "catalog-components": {
       "description": "Expanded catalog showcase with breadcrumbs, catalog-only content dividers, catalog tag previews, file upload states, and table previews.",
       "status": "expanded",
-      "dependencies": {},
+      "dependencies": {
+        "lucide-react": "^1.17.0"
+      },
+      "registryDependencies": ["button"],
       "parts": [
         "Breadcrumbs",
         "CatalogContentDivider",
@@ -1019,12 +1024,15 @@
           "target": "{{ui}}/expanded/Breadcrumbs.tsx"
         }
       ],
-      "examples": ["examples/expanded/catalog-components-demo.tsx"]
+      "examples": ["examples/expanded/breadcrumbs-demo.tsx"]
     },
     "file-upload": {
       "description": "Expanded file upload composition with drag-and-drop zones, file rows, upload states, disabled behavior, and RTL direction.",
       "status": "expanded",
-      "dependencies": {},
+      "dependencies": {
+        "lucide-react": "^1.17.0"
+      },
+      "registryDependencies": ["button"],
       "parts": ["FileUpload"],
       "files": [
         {
@@ -1036,7 +1044,7 @@
           "target": "{{ui}}/expanded/FileUpload.tsx"
         }
       ],
-      "examples": ["examples/expanded/catalog-components-demo.tsx"]
+      "examples": ["examples/expanded/file-upload-demo.tsx"]
     },
     "table": {
       "description": "Expanded table and data table composition with selection, stateful sortable headers, search, filters, bulk actions, pagination, empty/loading/error states, status badges, progress cells, actions, row states, and RTL mirroring.",
@@ -1054,12 +1062,15 @@
           "target": "{{ui}}/expanded/Table.tsx"
         }
       ],
-      "examples": ["examples/expanded/catalog-components-demo.tsx"]
+      "examples": ["examples/expanded/table-demo.tsx"]
     },
     "command-bar": {
       "description": "Expanded command bar composition for default, recent, results, and empty command-palette states across desktop, mobile, LTR, and RTL.",
       "status": "expanded",
-      "dependencies": {},
+      "dependencies": {
+        "lucide-react": "^1.17.0"
+      },
+      "registryDependencies": ["button"],
       "parts": ["CommandBar"],
       "files": [
         {
@@ -1160,6 +1171,7 @@
       "description": "Expanded steps composition with horizontal and vertical progress indicators, icon markers, number markers, item alignment, and RTL layouts.",
       "status": "expanded",
       "dependencies": {},
+      "registryDependencies": ["button"],
       "parts": ["HorizontalStepItem", "Steps", "VerticalStepItem"],
       "files": [
         {

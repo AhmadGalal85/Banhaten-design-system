@@ -1,4 +1,11 @@
 import type { ReactNode } from "react";
+import {
+  CheckIcon as LucideCheckIcon,
+  ChevronDownIcon as LucideChevronDownIcon,
+  PaperclipIcon as LucidePaperclipIcon,
+  UploadCloudIcon as LucideUploadCloudIcon,
+  XIcon,
+} from "lucide-react";
 import "./slideout.css";
 
 export type SlideoutSize = "small" | "medium" | "large";
@@ -474,41 +481,23 @@ function Divider() {
 }
 
 function CloseIcon() {
-  return (
-    <svg aria-hidden="true" fill="none" height="20" viewBox="0 0 20 20" width="20">
-      <path d="m5.25 5.25 9.5 9.5m0-9.5-9.5 9.5" stroke="currentColor" strokeLinecap="round" strokeWidth="1.8" />
-    </svg>
-  );
+  return <XIcon aria-hidden="true" height="20" strokeWidth={2.2} width="20" />;
 }
 
 function CheckIcon({ className = "" }: { className?: string }) {
   return (
-    <svg aria-hidden="true" className={className} fill="none" height="14" viewBox="0 0 14 14" width="14">
-      <path d="m3 7.1 2.4 2.4L10.6 4.5" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" />
-    </svg>
+    <LucideCheckIcon aria-hidden="true" className={className} height="14" strokeWidth={2.6} width="14" />
   );
 }
 
 function ChevronDownIcon() {
-  return (
-    <svg aria-hidden="true" fill="none" height="20" viewBox="0 0 20 20" width="20">
-      <path d="m5.5 7.5 4.5 4.5 4.5-4.5" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.7" />
-    </svg>
-  );
+  return <LucideChevronDownIcon aria-hidden="true" height="20" strokeWidth={2} width="20" />;
 }
 
 function PaperclipIcon() {
-  return (
-    <svg aria-hidden="true" fill="none" height="20" viewBox="0 0 20 20" width="20">
-      <path d="m7.4 10.9 4.5-4.5a2.6 2.6 0 1 1 3.7 3.7l-6.2 6.2a4 4 0 0 1-5.7-5.7l6.3-6.3" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.6" />
-    </svg>
-  );
+  return <LucidePaperclipIcon aria-hidden="true" height="20" strokeWidth={1.8} width="20" />;
 }
 
 function UploadCloudIcon() {
-  return (
-    <svg aria-hidden="true" fill="none" height="20" viewBox="0 0 20 20" width="20">
-      <path d="M7 13.5H5.8a3.3 3.3 0 0 1-.6-6.5 4.6 4.6 0 0 1 8.6-1.8 3.7 3.7 0 0 1 .6 7.3H13M10 8v7m0-7-2.4 2.4M10 8l2.4 2.4" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" />
-    </svg>
-  );
+  return <LucideUploadCloudIcon aria-hidden="true" height="20" strokeWidth={1.8} width="20" />;
 }

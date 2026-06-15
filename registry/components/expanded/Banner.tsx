@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { MegaphoneIcon as LucideMegaphoneIcon, XIcon } from "lucide-react";
 
 import { Button, type ButtonProps } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -34,19 +35,11 @@ export type BannerProps = {
 };
 
 function MegaphoneIcon() {
-  return (
-    <svg aria-hidden="true" className="ds-banner__icon" viewBox="0 0 24 24">
-      <path d="M3 10.5v3a2.5 2.5 0 0 0 2.5 2.5h.63l1.15 3.44A1.5 1.5 0 0 0 8.7 20.5h1.1a1 1 0 0 0 .95-1.32L9.7 16H11l7.24 3.1A1.25 1.25 0 0 0 20 17.95V6.05a1.25 1.25 0 0 0-1.76-1.14L11 8H5.5A2.5 2.5 0 0 0 3 10.5Zm15 6.69-6-2.58V9.39l6-2.58v10.38ZM5 10.5A.5.5 0 0 1 5.5 10H10v4H5.5a.5.5 0 0 1-.5-.5v-3Z" />
-    </svg>
-  );
+  return <LucideMegaphoneIcon aria-hidden="true" className="ds-banner__icon" strokeWidth={2.1} />;
 }
 
 function CloseIcon() {
-  return (
-    <svg aria-hidden="true" className="ds-banner__close-icon" viewBox="0 0 24 24">
-      <path d="m12 10.59 5.3-5.3 1.41 1.42-5.3 5.29 5.3 5.3-1.41 1.41-5.3-5.3-5.29 5.3-1.42-1.41 5.3-5.3-5.3-5.29 1.42-1.42 5.29 5.3Z" />
-    </svg>
-  );
+  return <XIcon aria-hidden="true" className="ds-banner__close-icon" strokeWidth={2.25} />;
 }
 
 function getBannerActionVariant(color: BannerColor): ButtonProps["variant"] {

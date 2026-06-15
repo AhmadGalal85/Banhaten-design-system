@@ -72,7 +72,7 @@ export function BreadcrumbsPage() {
             <Breadcrumbs aria-label="Breadcrumb" maxItems={4} items={longBreadcrumbItems} overflowLabel="More" separator="chevron" style="raised" />
           </DemoCard>
           <DemoCard title="RTL">
-            <Breadcrumbs aria-label="\u0627\u0644\u0645\u0633\u0627\u0631" dir="rtl" items={rtlBreadcrumbItems} overflowLabel="\u0627\u0644\u0645\u0632\u064a\u062f" separator="chevron" style="raised" />
+            <Breadcrumbs aria-label={"\u0627\u0644\u0645\u0633\u0627\u0631"} dir="rtl" items={rtlBreadcrumbItems} overflowLabel={"\u0627\u0644\u0645\u0632\u064a\u062f"} separator="chevron" style="raised" />
           </DemoCard>
         </div>
       </section>

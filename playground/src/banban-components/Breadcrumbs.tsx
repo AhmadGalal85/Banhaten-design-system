@@ -1,4 +1,10 @@
 import type { ReactNode } from "react";
+import {
+  ChevronRightIcon,
+  EllipsisIcon,
+  FolderIcon,
+  HomeIcon,
+} from "lucide-react";
 import "./breadcrumbs.css";
 
 export type BreadcrumbSeparator = "slash" | "chevron";
@@ -106,51 +112,17 @@ function Separator({ separator }: { separator: BreadcrumbSeparator }) {
 }
 
 export function BreadcrumbHomeIcon() {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 20 20">
-      <path
-        d="M3.5 8.7 10 3.4l6.5 5.3v7.1a.9.9 0 0 1-.9.9h-3.2v-4.9H7.6v4.9H4.4a.9.9 0 0 1-.9-.9V8.7Z"
-        fill="none"
-        stroke="currentColor"
-        strokeLinejoin="round"
-        strokeWidth="1.7"
-      />
-    </svg>
-  );
+  return <HomeIcon aria-hidden="true" strokeWidth={1.9} />;
 }
 
 export function BreadcrumbFolderIcon() {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 20 20">
-      <path
-        d="M2.8 5.7c0-.9.7-1.6 1.6-1.6h3.8l1.5 1.8h5.9c.9 0 1.6.7 1.6 1.6v6.8c0 .9-.7 1.6-1.6 1.6H4.4c-.9 0-1.6-.7-1.6-1.6V5.7Z"
-        fill="none"
-        stroke="currentColor"
-        strokeLinejoin="round"
-        strokeWidth="1.7"
-      />
-    </svg>
-  );
+  return <FolderIcon aria-hidden="true" strokeWidth={1.9} />;
 }
 
 function ChevronIcon() {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 16 16">
-      <path d="m6 3.5 4 4.5-4 4.5" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.6" />
-    </svg>
-  );
+  return <ChevronRightIcon aria-hidden="true" strokeWidth={2} />;
 }
 
 function OverflowIcon() {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 20 20">
-      <path
-        d="M5.2 10h.1M10 10h.1M14.8 10h.1"
-        fill="none"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeWidth="2.4"
-      />
-    </svg>
-  );
+  return <EllipsisIcon aria-hidden="true" strokeWidth={2.25} />;
 }

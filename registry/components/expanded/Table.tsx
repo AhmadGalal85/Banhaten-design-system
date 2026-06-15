@@ -1,4 +1,14 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import {
+  ArrowUpDownIcon,
+  CheckIcon as LucideCheckIcon,
+  EditIcon as LucideEditIcon,
+  EllipsisIcon,
+  EyeIcon,
+  FileIcon as LucideFileIcon,
+  MinusIcon,
+  Trash2Icon,
+} from "lucide-react";
 import { Pagination, type PaginationPage, type PaginationProps } from "@/components/ui/pagination";
 import { Spinner } from "@/components/ui/spinner";
 import {
@@ -940,69 +950,37 @@ function renderActionIcon(icon: TableAction["icon"]) {
 }
 
 function CheckIcon() {
-  return (
-    <svg viewBox="0 0 16 16">
-      <path d="m3.5 8 3 3 6-6.4" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" />
-    </svg>
-  );
+  return <LucideCheckIcon strokeWidth={2.6} />;
 }
 
 function IndeterminateIcon() {
-  return (
-    <svg viewBox="0 0 16 16">
-      <path d="M4 8h8" fill="none" stroke="currentColor" strokeLinecap="round" strokeWidth="1.8" />
-    </svg>
-  );
+  return <MinusIcon strokeWidth={2.6} />;
 }
 
 function SortIcon({ direction }: { direction?: TableSortDirection }) {
   return (
-    <svg aria-hidden="true" data-direction={direction ?? "none"} viewBox="0 0 16 16">
-      <path d="m5 6 3-3 3 3M11 10l-3 3-3-3" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" />
-    </svg>
+    <ArrowUpDownIcon aria-hidden="true" data-direction={direction ?? "none"} strokeWidth={1.9} />
   );
 }
 
 function MoreIcon() {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 20 20">
-      <path d="M5 10h.1M10 10h.1M15 10h.1" fill="none" stroke="currentColor" strokeLinecap="round" strokeWidth="2.4" />
-    </svg>
-  );
+  return <EllipsisIcon aria-hidden="true" strokeWidth={2.25} />;
 }
 
 function ViewIcon() {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 20 20">
-      <path d="M2.5 10s2.7-5 7.5-5 7.5 5 7.5 5-2.7 5-7.5 5-7.5-5-7.5-5Z" fill="none" stroke="currentColor" strokeLinejoin="round" strokeWidth="1.5" />
-      <circle cx="10" cy="10" r="2.2" fill="none" stroke="currentColor" strokeWidth="1.5" />
-    </svg>
-  );
+  return <EyeIcon aria-hidden="true" strokeWidth={1.9} />;
 }
 
 function EditIcon() {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 20 20">
-      <path d="m4 14.6-.5 2 2-.5L15 6.6 13.5 5 4 14.6Z" fill="none" stroke="currentColor" strokeLinejoin="round" strokeWidth="1.5" />
-      <path d="m12.4 6.1 1.5 1.5" fill="none" stroke="currentColor" strokeLinecap="round" strokeWidth="1.5" />
-    </svg>
-  );
+  return <LucideEditIcon aria-hidden="true" strokeWidth={1.9} />;
 }
 
 function DeleteIcon() {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 20 20">
-      <path d="M4 6h12M8 6V4h4v2m-6 0 .7 10h6.6L14 6" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" />
-    </svg>
-  );
+  return <Trash2Icon aria-hidden="true" strokeWidth={1.9} />;
 }
 
 function FileIcon() {
-  return (
-    <svg viewBox="0 0 20 20">
-      <path d="M6 3h5.3L15 6.7V17H6V3Z" fill="none" stroke="currentColor" strokeLinejoin="round" strokeWidth="1.5" />
-    </svg>
-  );
+  return <LucideFileIcon strokeWidth={1.9} />;
 }
 
 function BrandIcon() {

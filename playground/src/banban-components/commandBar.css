@@ -11,7 +11,6 @@
   --command-control-default: var(--bh-control-default);
   --command-input-default: var(--bh-interactive-input-default);
   --command-interactive-hover: var(--bh-interactive-ghost-hover);
-  --command-interactive-secondary: var(--bh-interactive-secondary-default);
   --command-interactive-soft: var(--bh-interactive-soft-default);
   --command-radius-3xl: var(--bh-radius-3xl-16);
   --command-radius-full: var(--bh-radius-full);
@@ -38,8 +37,9 @@
   --command-item-height: calc(var(--bh-space-8xl-48) + var(--bh-space-md-8));
   --command-icon-size: var(--bh-space-6xl-32);
   --command-close-size: var(--bh-space-5xl-24);
-  --command-shortcut-min-width: calc(var(--bh-space-5xl-24) + var(--bh-space-xs-4));
-  --command-tag-height: calc(var(--bh-space-6xl-32) + var(--bh-space-xs-4));
+  --command-shortcut-height: var(--bh-space-5xl-24);
+  --command-shortcut-icon-size: var(--bh-space-3xl-16);
+  --command-shortcut-min-width: var(--bh-space-7xl-40);
   --command-empty-mobile-padding: calc(var(--bh-space-13xl-160) + var(--bh-space-5xl-24));
   --command-shadow-surface: var(--shadow-component-default);
 
@@ -181,6 +181,7 @@
 }
 
 .ds-command-bar__shortcut {
+  height: var(--command-shortcut-height);
   min-width: var(--command-shortcut-min-width);
   border: var(--bh-space-xxxs-1) solid var(--command-border-default);
   border-radius: var(--command-radius-md);
@@ -188,14 +189,26 @@
   flex: 0 0 auto;
   align-items: center;
   justify-content: center;
+  gap: var(--bh-space-xxs-2);
   background: var(--command-interactive-soft);
   color: var(--command-content-subtle);
-  font-family: inherit;
-  font-size: var(--bh-text-body-md-regular-font-size);
+  font-family: var(--bh-font-family);
+  font-size: var(--bh-text-body-sm-medium-font-size);
   font-style: normal;
-  font-weight: var(--bh-text-body-md-regular-font-weight);
-  line-height: var(--bh-text-body-md-regular-line-height);
-  padding: var(--bh-space-xxs-2) var(--command-space-sm);
+  font-weight: var(--bh-text-body-sm-medium-font-weight);
+  line-height: 1;
+  padding: 0 var(--command-space-sm);
+}
+
+.ds-command-bar__shortcut-icon {
+  width: var(--command-shortcut-icon-size);
+  height: var(--command-shortcut-icon-size);
+  stroke-width: 1.8;
+}
+
+.ds-command-bar__shortcut-key {
+  display: block;
+  line-height: 1;
 }
 
 .ds-command-bar__close {
@@ -215,8 +228,7 @@
 
 .ds-command-bar__close:focus-visible,
 .ds-command-bar__search:focus-visible,
-.ds-command-bar__item:focus-visible,
-.ds-command-bar__tag:focus-visible {
+.ds-command-bar__item:focus-visible {
   outline: var(--bh-space-xxs-2) solid var(--bh-border-focus);
   outline-offset: var(--bh-space-xxs-2);
 }
@@ -386,22 +398,7 @@
 }
 
 .ds-command-bar__tag {
-  appearance: none;
-  height: var(--command-tag-height);
-  border: var(--bh-space-xxxs-1) solid var(--command-border-default);
-  border-radius: var(--command-control-default);
-  display: inline-flex;
   flex: 0 0 auto;
-  align-items: center;
-  justify-content: center;
-  background: var(--command-interactive-secondary);
-  color: var(--command-content-default);
-  cursor: pointer;
-  font-size: var(--bh-text-body-md-medium-font-size);
-  font-weight: var(--bh-text-body-md-medium-font-weight);
-  line-height: var(--bh-text-body-md-medium-line-height);
-  padding-inline: var(--command-space-xl);
-  text-align: center;
   white-space: nowrap;
 }
 

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { PlusIcon as LucidePlusIcon, XIcon } from "lucide-react";
 import "./tag.css";
 
 export type TagType = "simple" | "dot" | "flag" | "avatar" | "icon";
@@ -61,7 +62,7 @@ export function CatalogTag({
         <span aria-hidden="true" className="ds-tag__leading">
           {type === "dot" && <span className="ds-tag__dot" />}
           {type === "flag" && (flag ?? <span className="ds-tag__flag" />)}
-          {type === "avatar" && avatar}
+          {type === "avatar" && <span className="ds-tag__avatar">{avatar}</span>}
           {type === "icon" && (icon ?? <PlusIcon />)}
         </span>
       )}
@@ -76,17 +77,9 @@ export function CatalogTag({
 }
 
 function PlusIcon() {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 16 16">
-      <path d="M8 3.5v9M3.5 8h9" fill="none" stroke="currentColor" strokeLinecap="round" strokeWidth="1.7" />
-    </svg>
-  );
+  return <LucidePlusIcon aria-hidden="true" strokeWidth={2.25} />;
 }
 
 function CloseIcon() {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 16 16">
-      <path d="m4.5 4.5 7 7M11.5 4.5l-7 7" fill="none" stroke="currentColor" strokeLinecap="round" strokeWidth="1.6" />
-    </svg>
-  );
+  return <XIcon aria-hidden="true" strokeWidth={2.25} />;
 }

@@ -22,6 +22,7 @@ import { RadioGroupDemo } from "../../../../registry/examples/radio-group-demo"
 import { SelectDemo } from "../../../../registry/examples/select-demo"
 import { SliderDemo } from "../../../../registry/examples/slider-demo"
 import { SocialButtonDemo } from "../../../../registry/examples/social-button-demo"
+import { SpinnerDemo } from "../../../../registry/examples/spinner-demo"
 import { TagDemo } from "../../../../registry/examples/tag-demo"
 import { TextareaDemo } from "../../../../registry/examples/textarea-demo"
 import { ToggleDemo } from "../../../../registry/examples/toggle-demo"
@@ -29,14 +30,17 @@ import { ToolbarDemo } from "../../../../registry/examples/toolbar-demo"
 import { TooltipDemo } from "../../../../registry/examples/tooltip-demo"
 import { ActivityFeedDemo } from "../../../../registry/examples/expanded/activity-feed-demo"
 import { BannerDemo } from "../../../../registry/examples/expanded/banner-demo"
+import { BreadcrumbsDemo } from "../../../../registry/examples/expanded/breadcrumbs-demo"
 import { CatalogComponentsDemo } from "../../../../registry/examples/expanded/catalog-components-demo"
 import { CommandBarDemo } from "../../../../registry/examples/expanded/command-bar-demo"
+import { FileUploadDemo } from "../../../../registry/examples/expanded/file-upload-demo"
 import { IconsDemo } from "../../../../registry/examples/expanded/icons-demo"
 import { OnboardingStepDemo } from "../../../../registry/examples/expanded/onboarding-step-demo"
 import { PageHeaderDemo } from "../../../../registry/examples/expanded/page-header-demo"
 import { SlideoutDemo } from "../../../../registry/examples/expanded/slideout-demo"
 import { StepsDemo } from "../../../../registry/examples/expanded/steps-demo"
 import { TabsDemo } from "../../../../registry/examples/expanded/tabs-demo"
+import { TableDemo } from "../../../../registry/examples/expanded/table-demo"
 import { TimelineDemo } from "../../../../registry/examples/expanded/timeline-demo"
 
 type RegistryFile = {
@@ -79,6 +83,7 @@ const livePreviewComponents: Record<string, React.ComponentType> = {
   select: SelectDemo,
   slider: SliderDemo,
   "social-button": SocialButtonDemo,
+  spinner: SpinnerDemo,
   tag: TagDemo,
   textarea: TextareaDemo,
   toggle: ToggleDemo,
@@ -86,9 +91,9 @@ const livePreviewComponents: Record<string, React.ComponentType> = {
   tooltip: TooltipDemo,
   "activity-feed": ActivityFeedDemo,
   banner: BannerDemo,
-  breadcrumbs: CatalogComponentsDemo,
-  "file-upload": CatalogComponentsDemo,
-  table: CatalogComponentsDemo,
+  breadcrumbs: BreadcrumbsDemo,
+  "file-upload": FileUploadDemo,
+  table: TableDemo,
   "command-bar": CommandBarDemo,
   icons: IconsDemo,
   "onboarding-step": OnboardingStepDemo,

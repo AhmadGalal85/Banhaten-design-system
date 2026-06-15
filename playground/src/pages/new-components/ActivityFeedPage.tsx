@@ -69,7 +69,7 @@ export function ActivityFeedPage() {
           <DemoCard title="RTL feed">
             <div className="max-h-[720px] overflow-auto" dir="rtl">
               <ActivityFeed
-                ariaLabel="\u0646\u0634\u0627\u0637"
+                ariaLabel={"\u0646\u0634\u0627\u0637"}
                 dir="rtl"
                 items={getActivityFeedDemoItems(true)}
               />

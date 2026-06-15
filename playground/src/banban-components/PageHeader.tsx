@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { HomeIcon as LucideHomeIcon } from "lucide-react";
 import { Tabs, type TabsProps } from "./Tabs";
 import "./pageHeader.css";
 
@@ -40,17 +41,7 @@ function classes(...names: Array<string | false | undefined>) {
 }
 
 function HomeIcon() {
-  return (
-    <svg aria-hidden="true" className="ds-page-header__home-icon" fill="none" viewBox="0 0 24 24">
-      <path
-        d="M3.75 10.5 12 3.75l8.25 6.75v8.25a1.5 1.5 0 0 1-1.5 1.5H15v-6h-6v6H5.25a1.5 1.5 0 0 1-1.5-1.5V10.5Z"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="1.8"
-      />
-    </svg>
-  );
+  return <LucideHomeIcon aria-hidden="true" className="ds-page-header__home-icon" strokeWidth={1.9} />;
 }
 
 function Breadcrumbs({ items, label }: { items: PageHeaderBreadcrumb[]; label?: string }) {

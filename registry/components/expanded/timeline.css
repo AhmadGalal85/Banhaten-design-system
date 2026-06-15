@@ -10,6 +10,7 @@
   --timeline-content-on-brand: var(--bh-content-on-brand);
   --timeline-content-subtle: var(--bh-content-subtle);
   --timeline-radius-full: var(--bh-radius-full);
+  --timeline-marker-slot: calc(var(--bh-space-5xl-24) + var(--bh-space-xs-4));
   --timeline-space-xxs: var(--bh-space-xxs-2);
   --timeline-space-xs: var(--bh-space-xs-4);
   --timeline-space-sm: var(--bh-space-sm-6);
@@ -95,11 +96,13 @@
 .ds-timeline__indicator--vertical {
   align-self: stretch;
   flex-direction: column;
+  width: var(--timeline-marker-slot);
   padding-top: var(--timeline-space-xxs);
 }
 
 .ds-timeline__indicator--horizontal {
   width: 100%;
+  height: var(--timeline-marker-slot);
   min-width: 0;
   flex-direction: row;
 }

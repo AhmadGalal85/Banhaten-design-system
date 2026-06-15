@@ -1,5 +1,16 @@
 import "./commandBar.css";
 
+import {
+  ArrowUpDownIcon as LucideArrowUpDownIcon,
+  BookOpenIcon,
+  CommandIcon,
+  CornerDownLeftIcon,
+  SearchIcon as LucideSearchIcon,
+  XIcon,
+} from "lucide-react";
+
+import { Button } from "@/components/ui/button";
+
 export type CommandBarType = "default" | "recent" | "results" | "no-result";
 export type CommandBarBreakpoint = "desktop" | "mobile";
 
@@ -34,7 +45,7 @@ type CommandRow = {
   readonly visual: "avatar" | "icon";
 };
 
-const shortcutText = "\u2318K";
+const shortcutLabel = "Command K";
 
 const ltrCopy: CommandBarCopy = {
   clear: "Clear search",
@@ -248,9 +259,15 @@ function FilterSection({ copy }: { copy: CommandBarCopy }) {
       <SectionHeading>{copy.searchFor}</SectionHeading>
       <div className="ds-command-bar__tags" aria-label={copy.searchFor}>
         {copy.tags.map((tag) => (
-          <button className="ds-command-bar__tag" key={tag} type="button">
+          <Button
+            className="ds-command-bar__tag"
+            key={tag}
+            size="sm"
+            type="button"
+            variant="secondary"
+          >
             {tag}
-          </button>
+          </Button>
         ))}
       </div>
     </div>
@@ -326,7 +343,14 @@ function CommandFooter({ copy }: { copy: CommandBarCopy }) {
 }
 
 function Shortcut() {
-  return <kbd className="ds-command-bar__shortcut">{shortcutText}</kbd>;
+  return (
+    <kbd aria-label={shortcutLabel} className="ds-command-bar__shortcut">
+      <CommandIcon aria-hidden="true" className="ds-command-bar__shortcut-icon" />
+      <span aria-hidden="true" className="ds-command-bar__shortcut-key">
+        K
+      </span>
+    </kbd>
+  );
 }
 
 function IconWrap() {
@@ -342,65 +366,21 @@ function Avatar() {
 }
 
 function SearchIcon({ size = 24 }: { size?: number }) {
-  return (
-    <svg aria-hidden="true" fill="none" height={size} viewBox="0 0 24 24" width={size}>
-      <path
-        d="M10.75 18.5a7.75 7.75 0 1 1 5.48-2.27l3.02 3.02"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="2"
-      />
-    </svg>
-  );
+  return <LucideSearchIcon aria-hidden="true" height={size} strokeWidth={2} width={size} />;
 }
 
 function CloseIcon() {
-  return (
-    <svg aria-hidden="true" fill="none" height="20" viewBox="0 0 20 20" width="20">
-      <path d="m5 5 10 10M15 5 5 15" stroke="currentColor" strokeLinecap="round" strokeWidth="1.8" />
-    </svg>
-  );
+  return <XIcon aria-hidden="true" height="20" strokeWidth={2.2} width="20" />;
 }
 
 function BookIcon() {
-  return (
-    <svg aria-hidden="true" fill="none" height="20" viewBox="0 0 20 20" width="20">
-      <path
-        d="M5.5 3.5h8.2c.9 0 1.6.7 1.6 1.6v10.4H6.2a1.5 1.5 0 0 0 0 3h9.1M5.5 3.5a2 2 0 0 0-2 2v11a2 2 0 0 1 2-2m0-11v11m2.4-7.8h4.8"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="1.6"
-      />
-    </svg>
-  );
+  return <BookOpenIcon aria-hidden="true" height="20" strokeWidth={1.8} width="20" />;
 }
 
 function ArrowUpDownIcon() {
-  return (
-    <svg aria-hidden="true" fill="none" height="16" viewBox="0 0 16 16" width="16">
-      <path
-        d="M5 2v12m0 0 2.5-2.5M5 14l-2.5-2.5M11 14V2m0 0 2.5 2.5M11 2 8.5 4.5"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="1.45"
-      />
-    </svg>
-  );
+  return <LucideArrowUpDownIcon aria-hidden="true" height="16" strokeWidth={1.9} width="16" />;
 }
 
 function EnterIcon() {
-  return (
-    <svg aria-hidden="true" fill="none" height="16" viewBox="0 0 16 16" width="16">
-      <path
-        d="M12.5 3.5v3.25a3 3 0 0 1-3 3H3.75m0 0L6.2 7.3M3.75 9.75 6.2 12.2"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="1.45"
-      />
-    </svg>
-  );
+  return <CornerDownLeftIcon aria-hidden="true" height="16" strokeWidth={1.9} width="16" />;
 }

@@ -37,12 +37,9 @@ type VariantGroup = {
   title: string
 }
 
-const previewImageBlue =
-  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' rx='10' fill='%23EBF5FF'/%3E%3Ccircle cx='16' cy='17' r='5' fill='%233276FF'/%3E%3Cpath d='M7 35 20 24l7 6 5-5 5 10H7Z' fill='%230BAE45'/%3E%3C/svg%3E"
-const previewImageAmber =
-  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' rx='10' fill='%23FFF5D1'/%3E%3Cpath d='M11 31 21 11l12 20H11Z' fill='%23F7C407'/%3E%3Ccircle cx='29' cy='15' r='4' fill='%23E8172C'/%3E%3C/svg%3E"
-const previewImageGreen =
-  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' rx='10' fill='%23DBFFE8'/%3E%3Cpath d='M12 29c6-14 16-14 20 0' fill='none' stroke='%230BAE45' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='22' cy='20' r='5' fill='%2303A980'/%3E%3C/svg%3E"
+const previewImageBlue = "/component-previews/image-media-variations.png"
+const previewImageAmber = "/component-previews/chart-variations.png"
+const previewImageGreen = "/component-previews/avatar-variations.png"
 
 const compactTableStyle = {
   "--ds-table-min-width": "0px",

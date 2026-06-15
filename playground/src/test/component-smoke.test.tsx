@@ -87,7 +87,7 @@ import { IconExplorer } from "@/banban-components/IconExplorer"
 import { OnboardingStepListItem } from "@/banban-components/OnboardingStepListItem"
 import { PageHeader } from "@/banban-components/PageHeader"
 import { Slideout } from "@/banban-components/Slideout"
-import { Steps } from "@/banban-components/Steps"
+import { HorizontalStepItem, Steps, VerticalStepItem } from "@/banban-components/Steps"
 import {
   DataTable as ExpandedDataTable,
   Table as ExpandedTable,
@@ -95,7 +95,7 @@ import {
   type TableRowBase,
 } from "@/banban-components/Table"
 import { Tabs as ExpandedTabs } from "@/banban-components/Tabs"
-import { Timeline } from "@/banban-components/Timeline"
+import { Timeline, TimelineItem } from "@/banban-components/Timeline"
 import { TimelineShowcase } from "@/banban-components/TimelineShowcase"
 
 const directions = ["ltr", "rtl"] as const
@@ -661,6 +661,135 @@ it("ConfirmModal renders alert-dialog semantics and safe actions", async () => {
   expect(
     screen.getByRole("alertdialog", { name: "Delete project" })
   ).toBeInTheDocument()
+})
+
+it("keeps RTL leading horizontal step connectors on the logical trailing side", () => {
+  const { container } = render(
+    <HorizontalStepItem
+      caption="تسمية"
+      dir="rtl"
+      label="ملصق"
+      number={1}
+      showLeadingLine={false}
+      showTrailingLine
+    />
+  )
+
+  const track = container.querySelector(".ds-horizontal-step-item__track")
+  const children = Array.from(track?.children ?? [])
+
+  expect(children).toHaveLength(2)
+  expect(children[0]).toHaveClass("ds-step-marker")
+  expect(children[1]).toHaveClass("ds-step-line")
+})
+
+it("keeps RTL leading vertical step markers on the visual right side", () => {
+  const { container } = render(
+    <VerticalStepItem
+      caption="تسمية"
+      dir="rtl"
+      label="ملصق"
+      number={1}
+      slotContent={<div>محتوى</div>}
+      supportText="دعم"
+    />
+  )
+
+  const item = container.querySelector(".ds-vertical-step-item")
+  expect(item?.firstElementChild).toHaveClass("ds-vertical-step-item__rail")
+})
+
+it("right-aligns RTL vertical step actions", () => {
+  const { container } = render(
+    <VerticalStepItem
+      actions={
+        <>
+          <button type="button">انقر هنا</button>
+          <button type="button">انقر هنا</button>
+        </>
+      }
+      caption="تسمية"
+      dir="rtl"
+      label="ملصق"
+      number={1}
+      slotContent={<div>محتوى</div>}
+      supportText="دعم"
+    />
+  )
+
+  const actions = container.querySelector(".ds-vertical-step-item__actions")
+  expect(getComputedStyle(actions as Element).alignSelf).toBe("flex-start")
+})
+
+it("keeps RTL vertical timeline items in logical leading order", () => {
+  const { container } = render(
+    <TimelineItem
+      caption="تسمية"
+      date="Mar 15. 2050"
+      dir="rtl"
+      label="ملصق"
+      orientation="vertical"
+      showBottomDate
+      showTopDate
+      variant="icon"
+    />
+  )
+
+  const item = container.querySelector(".ds-timeline-item")
+  const children = Array.from(item?.children ?? [])
+
+  expect(children).toHaveLength(3)
+  expect(children[0]).toHaveClass("ds-timeline__date--leading")
+  expect(children[1]).toHaveClass("ds-timeline__indicator")
+  expect(children[2]).toHaveClass("ds-timeline__body")
+})
+
+it("keeps timeline connector lines centered on markers across variants and states", () => {
+  const cases = directions.flatMap((direction) =>
+    (["vertical", "horizontal"] as const).flatMap((orientation) =>
+      (["default", "icon"] as const).flatMap((variant) =>
+        (["finished", "active", "inactive"] as const).map((state) => ({
+          direction,
+          orientation,
+          state,
+          variant,
+        }))
+      )
+    )
+  )
+
+  for (const itemCase of cases) {
+    const { container, unmount } = render(
+      <TimelineItem
+        caption={itemCase.direction === "rtl" ? "تسمية" : "Caption"}
+        date="Mar 15. 2050"
+        dir={itemCase.direction}
+        label={itemCase.direction === "rtl" ? "ملصق" : "Label"}
+        orientation={itemCase.orientation}
+        state={itemCase.state}
+        variant={itemCase.variant}
+      />
+    )
+
+    const indicator = container.querySelector(".ds-timeline__indicator")
+    const marker = container.querySelector(".ds-timeline__marker")
+    const line = container.querySelector(".ds-timeline__line")
+
+    expect(marker?.parentElement).toBe(indicator)
+    expect(line?.parentElement).toBe(indicator)
+    expect(getComputedStyle(indicator as Element).display).toBe("flex")
+    expect(getComputedStyle(indicator as Element).alignItems).toBe("center")
+    expect(getComputedStyle(indicator as Element).flexDirection).toBe(
+      itemCase.orientation === "vertical" ? "column" : "row"
+    )
+    if (itemCase.orientation === "vertical") {
+      expect(getComputedStyle(indicator as Element).width).toBe("var(--timeline-marker-slot)")
+    } else {
+      expect(getComputedStyle(indicator as Element).height).toBe("var(--timeline-marker-slot)")
+    }
+
+    unmount()
+  }
 })
 
 describe.each(directions)("component smoke render in %s", (direction) => {

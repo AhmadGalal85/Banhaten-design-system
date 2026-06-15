@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { CheckIcon as LucideCheckIcon } from "lucide-react";
 import "./timeline.css";
 
 export type TimelineOrientation = "vertical" | "horizontal";
@@ -164,25 +165,9 @@ export function TimelineItem({
       dir={dir}
       role="listitem"
     >
-      {orientation === "vertical" && rtl ? (
-        <>
-          {body}
-          {indicator}
-          {leadingDate}
-        </>
-      ) : orientation === "vertical" ? (
-        <>
-          {leadingDate}
-          {indicator}
-          {body}
-        </>
-      ) : (
-        <>
-          {leadingDate}
-          {indicator}
-          {body}
-        </>
-      )}
+      {leadingDate}
+      {indicator}
+      {body}
     </div>
   );
 }
@@ -227,9 +212,5 @@ export function Timeline({
 }
 
 function CheckIcon() {
-  return (
-    <svg aria-hidden="true" className="ds-timeline__check" fill="none" viewBox="0 0 18 18">
-      <path d="m6.98 11.5 5.1-5.1 1.06 1.06-6.16 6.16-3.3-3.3 1.06-1.06 2.24 2.24Z" fill="currentColor" />
-    </svg>
-  );
+  return <LucideCheckIcon aria-hidden="true" className="ds-timeline__check" strokeWidth={3} />;
 }

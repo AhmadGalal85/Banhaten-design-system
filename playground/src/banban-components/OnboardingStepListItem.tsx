@@ -1,3 +1,5 @@
+import { CircleCheckIcon } from "lucide-react";
+
 import "./onboardingStepListItem.css";
 
 export type OnboardingStepState = "finished" | "active" | "inactive";
@@ -50,18 +52,12 @@ export function OnboardingStepListItem({
 
 function CheckCircleIcon() {
   return (
-    <svg
+    <CircleCheckIcon
+      aria-hidden="true"
       className="ds-onboarding-step__check"
-      fill="none"
       height="20"
-      viewBox="0 0 20 20"
+      strokeWidth={2.25}
       width="20"
-      xmlns="http://www.w3.org/2000/svg"
-    >
-      <path
-        d="M10 1.667A8.333 8.333 0 1 1 10 18.333 8.333 8.333 0 0 1 10 1.667Zm-.831 11.667 5.89-5.893-1.179-1.178-4.711 4.714-2.357-2.357-1.179 1.178 3.536 3.536Z"
-        fill="currentColor"
-      />
-    </svg>
+    />
   );
 }

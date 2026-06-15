@@ -31,12 +31,12 @@ function getStepItems(rtl: boolean): StepItem[] {
   return Array.from({ length: 6 }, (_, index) => ({
     actions: (
       <>
-        <button className="ds-step-button ds-step-button--primary" type="button">
+        <Button size="sm" type="button" variant="default">
           {rtl ? "\u0627\u0646\u0642\u0631 \u0647\u0646\u0627" : "Button"}
-        </button>
-        <button className="ds-step-button ds-step-button--secondary" type="button">
+        </Button>
+        <Button size="sm" type="button" variant="secondary">
           {rtl ? "\u0627\u0646\u0642\u0631 \u0647\u0646\u0627" : "Button"}
-        </button>
+        </Button>
       </>
     ),
     caption: rtl ? "\u062a\u0633\u0645\u064a\u0629" : "Caption",

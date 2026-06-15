@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { CheckIcon } from "lucide-react";
 import "./steps.css";
 
 export type StepIndicator = "icon" | "number";
@@ -134,8 +135,7 @@ export function HorizontalStepItem({
   showLeadingLine = true,
   showTrailingLine = true,
 }: HorizontalStepItemProps) {
-  const rtl = dir === "rtl";
-  const linePlacement = getHorizontalLinePlacement(alignment, rtl, showLeadingLine, showTrailingLine);
+  const linePlacement = getHorizontalLinePlacement(alignment, showLeadingLine, showTrailingLine);
   const text = (
     <div className="ds-horizontal-step-item__text">
       {label && <div className="ds-horizontal-step-item__label">{label}</div>}
@@ -195,7 +195,7 @@ export function VerticalStepItem({
       {showLine && <span className="ds-step-line ds-step-line--vertical" />}
     </div>
   );
-  const markerFirst = (alignment === "leading" && !rtl) || (alignment === "trailing" && rtl);
+  const markerFirst = alignment === "leading";
   const renderedActions = actions ?? children;
   const renderedSlot = slotContent;
 
@@ -241,16 +241,13 @@ function StepMarker({ indicator, number }: { indicator: StepIndicator; number: R
 
   return (
     <span className="ds-step-marker ds-step-marker--icon">
-      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
-        <path d="m10.6 15.3-3.3-3.3 1.4-1.4 1.9 1.9 4.7-4.7 1.4 1.4-6.1 6.1Z" />
-      </svg>
+      <CheckIcon aria-hidden="true" focusable="false" strokeWidth={3} />
     </span>
   );
 }
 
 function getHorizontalLinePlacement(
   alignment: StepAlignment,
-  rtl: boolean,
   showLeadingLine: boolean,
   showTrailingLine: boolean,
 ) {
@@ -259,8 +256,8 @@ function getHorizontalLinePlacement(
   }
 
   if (alignment === "leading") {
-    return rtl ? { before: showTrailingLine, after: false } : { before: false, after: showTrailingLine };
+    return { before: false, after: showTrailingLine };
   }
 
-  return rtl ? { before: false, after: showLeadingLine } : { before: showLeadingLine, after: false };
+  return { before: showLeadingLine, after: false };
 }
