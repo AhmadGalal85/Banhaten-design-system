@@ -3,9 +3,9 @@ import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@/lib/utils"
 
-type AttributeLayout = "inline" | "end" | "stacked" | "two-column"
+type AttributeLayout = "inline" | "stacked" | "two-column"
 type AttributeDensity = "compact" | "default" | "comfortable"
-type AttributeAlign = "start" | "end" | "stretch"
+type AttributeAlign = "start" | "stretch"
 type AttributeValueDir = "auto" | "ltr" | "rtl"
 
 type AttributeContextValue = {
@@ -70,13 +70,13 @@ const attributeListVariants = cva("grid min-w-0", {
   variants: {
     layout: {
       inline: "grid-cols-1",
-      end: "grid-cols-1",
       stacked: "grid-cols-1",
       "two-column":
         "grid-cols-1 gap-x-[var(--bh-space-6xl-32)] sm:grid-cols-2",
     },
     bordered: {
-      true: "overflow-hidden rounded-[var(--bh-radius-lg-8)] border border-[var(--bh-border-subtle)]",
+      true:
+        "overflow-hidden rounded-[var(--bh-radius-lg-8)] border border-[var(--bh-border-subtle)] [&>[data-slot='attribute-item']]:px-[var(--bh-space-3xl-16)] sm:[&>[data-slot='attribute-item']]:px-[var(--bh-space-4xl-20)]",
       false: "",
     },
   },
@@ -91,8 +91,6 @@ const attributeItemVariants = cva("min-w-0", {
     layout: {
       inline:
         "grid grid-cols-1 items-center gap-x-[var(--bh-space-xs-4)] sm:grid-cols-[var(--bh-attribute-label-width)_minmax(0,1fr)]",
-      end:
-        "grid grid-cols-1 items-center gap-x-[var(--bh-space-xs-4)] sm:grid-cols-[var(--bh-attribute-label-width)_minmax(0,1fr)]",
       stacked:
         "flex flex-col items-start justify-center gap-[var(--bh-space-xs-4)]",
       "two-column":
@@ -100,7 +98,7 @@ const attributeItemVariants = cva("min-w-0", {
     },
     density: {
       compact: "py-[var(--bh-space-md-8)]",
-      default: "py-[var(--bh-space-xl-12)] sm:py-[var(--bh-space-3xl-16)]",
+      default: "py-[var(--bh-space-3xl-16)]",
       comfortable: "py-[var(--bh-space-3xl-16)]",
     },
     divided: {
@@ -154,7 +152,6 @@ const attributeValueVariants = cva(
     variants: {
       align: {
         start: "justify-self-start text-start",
-        end: "justify-self-end justify-end text-end rtl:justify-self-start rtl:justify-start rtl:text-right",
         stretch: "w-full justify-self-stretch text-start",
       },
       truncate: {
@@ -323,8 +320,7 @@ const AttributeItem = React.forwardRef<HTMLDivElement, AttributeItemProps>(
     const selectedLayout = layout || context.layout
     const selectedDensity = density || context.density
     const selectedDivided = divided ?? context.dividers
-    const selectedAlign =
-      valueAlign || (selectedLayout === "end" ? "end" : "start")
+    const selectedAlign = valueAlign || "start"
 
     return (
       <div

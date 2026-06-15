@@ -192,7 +192,7 @@ const coreCases: SmokeCase[] = [
     name: "Attribute",
     renderCase: (direction) => (
       <AttributeCard dir={direction}>
-        <AttributeList layout={direction === "rtl" ? "end" : "inline"} dividers>
+        <AttributeList layout={direction === "rtl" ? "stacked" : "inline"}>
           <AttributeItem label="Name">Acme Corporation</AttributeItem>
           <AttributeItem label="Status">
             <Badge color="green" type="dot">

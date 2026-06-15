@@ -115,12 +115,6 @@ const attributeLayoutsCode = `<div className="grid gap-4 lg:grid-cols-2">
     </AttributeList>
   </AttributeCard>
   <AttributeCard>
-    <AttributeList layout="end">
-      <AttributeItem label="Name">Acme Corporation</AttributeItem>
-      <AttributeItem label="Founded">May 14, 2012</AttributeItem>
-    </AttributeList>
-  </AttributeCard>
-  <AttributeCard>
     <AttributeList layout="stacked">
       <AttributeItem label="Name">Acme Corporation</AttributeItem>
       <AttributeItem label="Founded">May 14, 2012</AttributeItem>
@@ -134,7 +128,7 @@ const attributeLayoutsCode = `<div className="grid gap-4 lg:grid-cols-2">
   </AttributeCard>
 </div>`
 
-const attributeContentCode = `<AttributeList layout="end" dividers>
+const attributeContentCode = `<AttributeList>
   <AttributeItem label="Subscription">
     <Badge color="green" type="dot">Active</Badge>
   </AttributeItem>
@@ -151,7 +145,7 @@ const attributeContentCode = `<AttributeList layout="end" dividers>
 </AttributeList>`
 
 const attributeRtlCode = `<AttributeCard dir="rtl">
-  <AttributeList layout="end" dividers>
+  <AttributeList>
     <AttributeItem label="الاسم">شركة أكمي</AttributeItem>
     <AttributeItem label="النوع">عمل تجاري</AttributeItem>
     <AttributeItem label="الصناعة">برمجيات</AttributeItem>
@@ -162,7 +156,7 @@ const attributeCompositionCode = `function ProjectDetails() {
   return (
     <AttributeCard>
       <AttributeHeader title="Website redesign" description="Project detail card" />
-      <AttributeList layout="end" dividers>
+      <AttributeList>
         <AttributeItem label="Owner">Jane Doe</AttributeItem>
         <AttributeItem label="Status">
           <Badge color="green" type="dot">In progress</Badge>
@@ -184,9 +178,9 @@ const attributePropRows = [
   },
   {
     name: "AttributeList layout",
-    type: '"inline" | "end" | "stacked" | "two-column"',
+    type: '"inline" | "stacked" | "two-column"',
     defaultValue: "inline",
-    description: "Controls label and value arrangement for desktop, mobile, right-aligned, and paired layouts.",
+    description: "Controls label and value arrangement for inline, stacked, and paired layouts.",
   },
   {
     name: "AttributeList density",
@@ -198,13 +192,13 @@ const attributePropRows = [
     name: "AttributeList dividers",
     type: "boolean",
     defaultValue: "false",
-    description: "Adds subtle tokenized separators between rows.",
+    description: "Adds subtle optional separators between rows without changing alignment.",
   },
   {
     name: "AttributeList bordered",
     type: "boolean",
     defaultValue: "false",
-    description: "Wraps rows in an inner border for the bordered description-list treatment.",
+    description: "Wraps the list in an inner border for framed detail-card treatments.",
   },
   {
     name: "AttributeItem label",
@@ -322,18 +316,17 @@ function AttributeExamplesDocs() {
     <DocsSection
       id="attribute-examples"
       title="Examples"
-      description="Use the same primitive for alignment variants, status values, copyable values, rich rows, and RTL."
+      description="Use the same primitive for layout variants, status values, copyable values, rich rows, and RTL."
     >
       <div className="grid gap-5">
         <DocsExampleCard
           id="attribute-example-layouts"
           title="Layouts"
-          description="Inline, right-aligned, stacked, and two-column layouts map to the Figma Attribute Card variants."
+          description="Inline, stacked, and two-column layouts map to the Attribute Card variants."
           code={attributeLayoutsCode}
         >
           <div className="grid w-full gap-4 lg:grid-cols-2">
-            <CompactAttributeCard title="Left align" layout="inline" />
-            <CompactAttributeCard title="Right align" layout="end" />
+            <CompactAttributeCard title="Inline" layout="inline" />
             <CompactAttributeCard title="Stacked" layout="stacked" />
             <CompactAttributeCard title="Two column" layout="two-column" />
           </div>
@@ -400,7 +393,7 @@ function AttributeZoomInspector({
 }) {
   const [layout, setLayout] = React.useState<AttributeLayout>("inline")
   const [density, setDensity] = React.useState<AttributeDensity>("default")
-  const [dividers, setDividers] = React.useState(true)
+  const [dividers, setDividers] = React.useState(false)
   const [bordered, setBordered] = React.useState(false)
   const [zoom, setZoom] = React.useState(1.5)
   const selectedLayout =
@@ -413,7 +406,7 @@ function AttributeZoomInspector({
     <section id="attribute-inspector" className="border-b border-border py-8">
       <ComponentInspector
         id="attribute-inspector-panel"
-        description="Inspect one Attribute card at a larger scale with layout, density, dividers, and bordered row treatment."
+        description="Inspect one Attribute card at a larger scale with layout, density, optional separators, and bordered row treatment."
         canvasTitle="Attribute Canvas"
         canvasSummary={`${selectedLayout.label} / ${selectedDensity.label}`}
         selectedNode="Attribute"
@@ -535,11 +528,11 @@ function AttributeVisualReference() {
     <section id="attribute-matrix" className="pt-8">
       <SectionHeader
         title="Visual Reference"
-        description="Common description-list examples from the reference screen, built from the installed Attribute component and existing tokens."
+        description="Common description-list examples from the reference screen. Rows use 16px vertical padding by default; separators are opt-in."
       />
-      <div className="mt-5 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+      <div className="mt-5 grid gap-4 md:grid-cols-2">
         <CompactAttributeCard title="Default" layout="inline" />
-        <CompactAttributeCard title="Right Align" layout="end" />
+        <CompactAttributeCard title="With Separators" layout="inline" dividers />
         <CompactAttributeCard title="Vertical" layout="stacked" />
         <CompactAttributeCard title="Two Column" layout="two-column" />
         <CompactAttributeCard title="Bordered" layout="inline" bordered />
@@ -597,11 +590,13 @@ function BasicAttributeCard({ className }: { className?: string }) {
 function CompactAttributeCard({
   bordered = false,
   density = "default",
+  dividers = false,
   layout,
   title,
 }: {
   bordered?: boolean
   density?: AttributeDensity
+  dividers?: boolean
   layout: AttributeLayout
   title: string
 }) {
@@ -610,7 +605,12 @@ function CompactAttributeCard({
       <h3 className="mb-2 text-sm font-semibold text-[var(--bh-content-default)]">
         {title}
       </h3>
-      <AttributeList bordered={bordered} density={density} dividers layout={layout}>
+      <AttributeList
+        bordered={bordered}
+        density={density}
+        dividers={dividers}
+        layout={layout}
+      >
         {sampleRows.map(([label, value]) => (
           <AttributeItem key={label} label={label}>
             {value}
@@ -636,7 +636,7 @@ function StatusAttributeCard({
       <h3 className="mb-2 text-sm font-semibold text-[var(--bh-content-default)]">
         {title}
       </h3>
-      <AttributeList layout="end" dividers>
+      <AttributeList>
         <AttributeItem label="Subscription">
           <Badge color="green" type="dot">
             Active
@@ -662,7 +662,7 @@ function CopyableAttributeCard() {
       <h3 className="mb-2 text-sm font-semibold text-[var(--bh-content-default)]">
         Copyable Values
       </h3>
-      <AttributeList labelWidth="116px" dividers>
+      <AttributeList labelWidth="116px">
         {[
           ["API Key", "sk_live_************1234"],
           ["User ID", "usr_8f3a9c2b1d"],
@@ -687,7 +687,7 @@ function EmptyAttributeCard() {
       <h3 className="mb-2 text-sm font-semibold text-[var(--bh-content-default)]">
         Empty Values
       </h3>
-      <AttributeList layout="end" dividers>
+      <AttributeList>
         {["Middle name", "Phone number", "Fax", "Secondary email", "Notes"].map(
           (label) => (
             <AttributeItem
@@ -710,9 +710,9 @@ function LoadingAttributeCard() {
       <h3 className="mb-2 text-sm font-semibold text-[var(--bh-content-default)]">
         Loading Values
       </h3>
-      <AttributeList layout="end" dividers>
+      <AttributeList>
         {["Name", "Type", "Industry", "Employees", "Founded"].map((label) => (
-          <AttributeItem key={label} label={label} valueAlign="end">
+          <AttributeItem key={label} label={label}>
             <span className="h-[var(--bh-space-md-8)] w-32 rounded-[var(--bh-radius-full)] bg-[var(--bh-bg-muted)]" />
           </AttributeItem>
         ))}
@@ -727,7 +727,7 @@ function DetailAttributeCard() {
       <h3 className="mb-2 text-sm font-semibold text-[var(--bh-content-default)]">
         Detail Card
       </h3>
-      <AttributeList layout="end" bordered dividers labelWidth="112px">
+      <AttributeList bordered labelWidth="112px">
         <AttributeItem label="Project">Website Redesign</AttributeItem>
         <AttributeItem label="Owner">Jane Doe</AttributeItem>
         <AttributeItem label="Status">
@@ -758,7 +758,7 @@ function TruncatedAttributeCard() {
       <h3 className="mb-2 text-sm font-semibold text-[var(--bh-content-default)]">
         Truncated Values
       </h3>
-      <AttributeList labelWidth="112px" dividers>
+      <AttributeList labelWidth="112px">
         <AttributeItem label="Description" truncate>
           This is a very long description that does not fit inside the row.
         </AttributeItem>
@@ -782,7 +782,7 @@ function RtlAttributeCard({ className }: { className?: string }) {
       <h3 className="mb-2 text-sm font-semibold text-[var(--bh-content-default)]">
         RTL
       </h3>
-      <AttributeList layout="end" dividers>
+      <AttributeList>
         <AttributeItem label="الاسم">شركة أكمي</AttributeItem>
         <AttributeItem label="النوع">عمل تجاري</AttributeItem>
         <AttributeItem label="الصناعة">برمجيات</AttributeItem>
@@ -799,7 +799,7 @@ function IconAttributeCard() {
       <h3 className="mb-2 text-sm font-semibold text-[var(--bh-content-default)]">
         With Icons
       </h3>
-      <AttributeList labelWidth="132px" dividers>
+      <AttributeList labelWidth="132px">
         <AttributeItem
           label={
             <span className="inline-flex items-center gap-[var(--bh-space-md-8)]">
@@ -875,7 +875,7 @@ function AttachmentAttributeCard() {
       <AttributeList layout="stacked">
         <AttributeItem label="Files" valueAlign="stretch">
           <div className="w-full overflow-hidden rounded-[var(--bh-radius-lg-8)] border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-default)] shadow-[var(--shadow-component-default)]">
-            <div className="flex items-center justify-between gap-[var(--bh-space-xl-12)] border-b border-[var(--bh-border-subtle)] px-[var(--bh-space-lg-10)] py-[var(--bh-space-md-8)]">
+            <div className="flex items-center justify-between gap-[var(--bh-space-xl-12)] px-[var(--bh-space-lg-10)] py-[var(--bh-space-md-8)]">
               <FileRow name="file-name.pdf" />
               <AttributeLink href="#attribute">Download</AttributeLink>
             </div>

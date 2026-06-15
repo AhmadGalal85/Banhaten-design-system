@@ -13,13 +13,8 @@ export const attributeLayouts: {
 }[] = [
   {
     id: "inline",
-    label: "Left align",
+    label: "Inline",
     description: "Desktop label column with start-aligned values.",
-  },
-  {
-    id: "end",
-    label: "Right align",
-    description: "Desktop label column with end-aligned values.",
   },
   {
     id: "stacked",
@@ -39,7 +34,7 @@ export const attributeDensities: {
   rowPadding: string
 }[] = [
   { id: "compact", label: "Compact", rowPadding: "8px" },
-  { id: "default", label: "Default", rowPadding: "12px / 16px" },
+  { id: "default", label: "Default", rowPadding: "16px" },
   { id: "comfortable", label: "Comfortable", rowPadding: "16px" },
 ]
 

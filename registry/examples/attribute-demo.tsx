@@ -38,9 +38,9 @@ export function AttributeDemo() {
       <AttributeCard>
         <AttributeHeader
           title="Order details"
-          description="End-aligned values, copy actions, files, and status chips."
+          description="Rich values with copy actions, files, and status chips."
         />
-        <AttributeList layout="end" dividers>
+        <AttributeList dividers>
           <AttributeItem label="Subscription">
             <Badge color="green" type="dot">
               Active
