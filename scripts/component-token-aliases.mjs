@@ -73,6 +73,7 @@ function shadowAliasDeclarations() {
     ["--shadow-checkbox-control", "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-checkbox-control-border, var(--bh-border-input)), var(--shadow-component-default)"],
     ["--shadow-checkbox-focus", "var(--shadow-checkbox), var(--shadow-button-focus)"],
     ["--shadow-component-default", "0px 1px 2px 0px rgb(15 17 20 / 0.05), inset 0px -1px 0px 0px rgb(0 0 0 / 0.08)"],
+    ["--shadow-xs", "0px 1px 2px 0px rgb(15 17 20 / 0.06)"],
     ["--shadow-date-month-year-list", "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-border-subtle)"],
     ["--shadow-date-surface", "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-date-surface-border), 0px 4px 6px -2px rgb(15 17 20 / 0.04), 0px 10px 16px -3px rgb(15 17 20 / 0.06)"],
     ["--shadow-date-time-input", "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-border-input)"],

@@ -215,6 +215,10 @@ function darkShadowAliasDeclarations() {
       "--shadow-textarea",
       "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-textarea-border, var(--bh-border-input)), var(--shadow-component-default)",
     ],
+    [
+      "--shadow-xs",
+      "0px 1px 2px 0px rgb(0 0 0 / 0.36)",
+    ],
   ];
 }
 

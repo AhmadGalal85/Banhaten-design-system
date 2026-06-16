@@ -1065,6 +1065,7 @@
   --bh-progress-slider-tick-bg: color-mix(in srgb, var(--bh-progress-slider-grip-bg) 34%, transparent);
   --bh-slider-pill-track-bg: color-mix(in srgb, var(--bh-slider-range-bg) 12%, var(--bh-bg-default));
   --bh-slider-tick-bg: color-mix(in srgb, var(--bh-slider-range-bg) 45%, transparent);
+  --shadow-xs: 0px 1px 2px 0px rgb(15 17 20 / 0.06);
 
 }
 
@@ -3026,6 +3027,7 @@
   --bh-select-trigger-border-error: var(--bh-border-danger-strong);
   --bh-select-trigger-border-focus: var(--bh-border-focus);
   --bh-select-trigger-icon-color: var(--bh-content-muted);
+  --shadow-xs: 0px 1px 2px 0px rgb(0 0 0 / 0.36);
 
 }
 
