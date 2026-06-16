@@ -160,7 +160,9 @@ export function RegistryLivePreview({
       className={
         mode === "reference"
           ? "w-full min-w-0 overflow-auto rounded-lg border border-border bg-background p-4 md:p-6"
-          : "w-full min-w-0 max-w-full overflow-auto"
+          : componentId === "select"
+            ? "w-full min-w-0 max-w-full overflow-auto p-[var(--bh-space-xs-4)]"
+            : "w-full min-w-0 max-w-full overflow-auto"
       }
       data-registry-live-preview={componentId}
     >

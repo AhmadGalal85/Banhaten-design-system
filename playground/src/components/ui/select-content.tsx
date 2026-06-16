@@ -16,7 +16,6 @@ type SelectItemType =
   | "default"
   | "icon"
   | "avatar"
-  | "flag"
   | "company"
   | "payment"
   | "dot"
@@ -82,40 +81,6 @@ function SelectItemAvatar({
       ) : fallback ? (
         <span aria-hidden={alt ? undefined : "true"}>{fallback}</span>
       ) : null}
-    </span>
-  )
-}
-
-type SelectItemFlagProps = React.ComponentProps<"span"> & {
-  alt?: string
-  src?: string
-}
-
-function SelectItemFlag({
-  alt = "",
-  className,
-  src,
-  ...props
-}: SelectItemFlagProps) {
-  return (
-    <span
-      data-slot="select-item-flag"
-      className={cn(
-        "relative size-[var(--bh-select-icon-slot-size)] shrink-0 overflow-hidden rounded-[var(--bh-radius-full)] bg-[var(--bh-bg-always-white)]",
-        className
-      )}
-      {...props}
-    >
-      {src ? (
-        <img alt={alt} className="size-full object-cover" src={src} />
-      ) : (
-        <>
-          <span className="absolute inset-x-0 top-0 h-1/3 bg-[var(--bh-bg-accent-red-default)]" />
-          <span className="absolute inset-x-0 top-1/3 h-1/3 bg-[var(--bh-bg-always-white)]" />
-          <span className="absolute inset-x-0 bottom-0 h-1/3 bg-[var(--bh-bg-always-dark)]" />
-          <span className="absolute start-1/2 top-1/2 size-[var(--bh-space-xs-4)] -translate-x-1/2 -translate-y-1/2 rounded-[var(--bh-radius-full)] bg-[var(--bh-bg-accent-golden-default)]" />
-        </>
-      )}
     </span>
   )
 }
@@ -192,7 +157,6 @@ const defaultSelectItemMedia: Partial<Record<SelectItemType, () => React.ReactNo
   avatar: () => <SelectItemAvatar />,
   company: () => <SelectItemCompanyLogo />,
   dot: () => <SelectItemStatusDot />,
-  flag: () => <SelectItemFlag />,
   icon: () => <SelectIcon name="plus" />,
   payment: () => <SelectItemPaymentIcon />,
 }
@@ -248,7 +212,6 @@ export {
   SelectIcon,
   SelectItemAvatar,
   SelectItemCompanyLogo,
-  SelectItemFlag,
   SelectItemPaymentIcon,
   SelectItemStatusDot,
 }

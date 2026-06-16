@@ -6,7 +6,6 @@ export type SelectItemType =
   | "default"
   | "icon"
   | "avatar"
-  | "flag"
   | "company"
   | "payment"
   | "dot"
@@ -77,7 +76,6 @@ export const selectItemTypes: {
   { id: "default", label: "Text", description: "Plain label and add-on text" },
   { id: "icon", label: "Icon", description: "20px icon slot" },
   { id: "avatar", label: "User", description: "20px avatar media" },
-  { id: "flag", label: "Flag", description: "20px country flag media" },
   { id: "company", label: "Company", description: "20px company mark media" },
   { id: "payment", label: "Payment", description: "28.333px by 20px card media" },
   { id: "dot", label: "Status", description: "8px status dot in a 20px slot" },

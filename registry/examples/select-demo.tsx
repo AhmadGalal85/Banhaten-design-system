@@ -1,10 +1,7 @@
 import {
   Select,
-  SelectItemAvatar,
   SelectItemCompanyLogo,
-  SelectItemFlag,
   SelectItemPaymentIcon,
-  SelectItemStatusDot,
   SelectMenuItem,
 } from "@/components/ui/select"
 
@@ -19,8 +16,8 @@ export function SelectDemo() {
         value="Username"
       >
         <SelectMenuItem itemType="default" label="Text option" addonText="Meta" />
+        <SelectMenuItem itemType="icon" label="Add item" addonText="Action" />
         <SelectMenuItem itemType="avatar" label="User" addonText="Active" />
-        <SelectMenuItem itemType="flag" label="Egypt" addonText="+20" />
         <SelectMenuItem itemType="company" label="Company" addonText="Workspace" />
         <SelectMenuItem itemType="payment" label="Visa ending 2048" addonText="Default" />
         <SelectMenuItem itemType="dot" label="Active status" addonText="Online" selected />
@@ -55,35 +52,33 @@ export function SelectDemo() {
         />
         <SelectMenuItem
           dir="rtl"
+          itemType="icon"
+          label="إضافة"
+          addonText="إجراء"
+        />
+        <SelectMenuItem
+          dir="rtl"
+          itemType="avatar"
           label="مستخدم"
           addonText="نشط"
-          media={<SelectItemAvatar fallback="م" />}
-          selectionType="checkbox"
-          selected
         />
         <SelectMenuItem
           dir="rtl"
-          label="مصر"
-          addonText="+20"
-          media={<SelectItemFlag />}
-        />
-        <SelectMenuItem
-          dir="rtl"
+          itemType="company"
           label="شركة"
           addonText="مساحة عمل"
-          media={<SelectItemCompanyLogo />}
         />
         <SelectMenuItem
           dir="rtl"
+          itemType="payment"
           label="بطاقة تنتهي بـ 2048"
           addonText="افتراضي"
-          media={<SelectItemPaymentIcon />}
         />
         <SelectMenuItem
           dir="rtl"
+          itemType="dot"
           label="حالة نشطة"
           addonText="متصل"
-          media={<SelectItemStatusDot />}
           selected
         />
       </Select>
