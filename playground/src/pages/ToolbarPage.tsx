@@ -14,16 +14,12 @@ import {
 } from "@/components/ui/toolbar"
 import { cn } from "@/lib/utils"
 import {
-  ComponentInspector,
   ComponentPageHeader,
-  InspectorSelect,
   PropertyRow,
   PropertySection,
   resolveTokenValue,
   SummaryChip,
   TokenReadout,
-  ZoomControl,
-  ZoomStage,
   type Direction,
 } from "./shared/inspector"
 import {
@@ -56,7 +52,6 @@ const toolbarDocNavItems = [
   { label: "Examples", href: "#toolbar-examples" },
   { label: "Composition", href: "#toolbar-composition" },
   { label: "API Reference", href: "#toolbar-api" },
-  { label: "Inspector", href: "#toolbar-inspector" },
   { label: "Visual Reference", href: "#toolbar-matrix" },
 ] satisfies DocsAnchorNavItem[]
 
@@ -509,8 +504,7 @@ export function ToolbarPage({
         </div>
       </DocsSection>
 
-      <ToolbarZoomInspector direction={direction} tokens={tokens} />
-
+      
       <DocsSection
         id="toolbar-matrix"
         title="Visual Reference"
@@ -521,119 +515,6 @@ export function ToolbarPage({
     </>
   )
 }
-
-function ToolbarZoomInspector({
-  direction,
-  tokens,
-}: {
-  direction: Direction
-  tokens: Record<string, string>
-}) {
-  const [styleId, setStyleId] = React.useState<ToolbarStyleId>("style-02")
-  const [breakpoint, setBreakpoint] =
-    React.useState<ToolbarBreakpoint>("desktop")
-  const [previewDirection, setPreviewDirection] =
-    React.useState<ToolbarDirection>(direction)
-  const [zoom, setZoom] = React.useState(1.15)
-  const [openSelect, setOpenSelect] = React.useState<string | null>(null)
-  const selectedStyle =
-    toolbarStyles.find((style) => style.id === styleId) || toolbarStyles[0]
-  const selectedBreakpoint =
-    toolbarBreakpoints.find((item) => item.id === breakpoint) ||
-    toolbarBreakpoints[0]
-  const baseWidth = breakpoint === "mobile" ? 390 : 960
-  const baseHeight = breakpoint === "mobile" ? 276 : 148
-
-  React.useEffect(() => {
-    setPreviewDirection(direction)
-  }, [direction])
-
-  return (
-    <ComponentInspector
-      id="toolbar-inspector"
-      title="Inspector"
-      description="Zoom into each Figma style and inspect the token contract behind toolbar layout, controls, actions, and RTL."
-      canvasTitle={selectedStyle.label}
-      canvasSummary={`${selectedBreakpoint.label} / ${previewDirection.toUpperCase()} / ${selectedStyle.figmaNodes[breakpoint][previewDirection]}`}
-      selectedNode="Toolbar"
-      controls={
-        <>
-          <InspectorSelect
-            label="Style"
-            value={styleId}
-            options={toolbarStyles.map((style) => ({
-              value: style.id,
-              label: style.label,
-            }))}
-            open={openSelect === "style"}
-            onChange={(value) => setStyleId(value as ToolbarStyleId)}
-            onOpenChange={(open) => setOpenSelect(open ? "style" : null)}
-          />
-          <InspectorSelect
-            label="Breakpoint"
-            value={breakpoint}
-            options={toolbarBreakpoints.map((item) => ({
-              value: item.id,
-              label: item.label,
-            }))}
-            open={openSelect === "breakpoint"}
-            onChange={(value) => setBreakpoint(value as ToolbarBreakpoint)}
-            onOpenChange={(open) => setOpenSelect(open ? "breakpoint" : null)}
-          />
-          <InspectorSelect
-            label="Direction"
-            value={previewDirection}
-            options={toolbarDirections.map((item) => ({
-              value: item.id,
-              label: item.label,
-            }))}
-            open={openSelect === "direction"}
-            onChange={(value) => setPreviewDirection(value as ToolbarDirection)}
-            onOpenChange={(open) => setOpenSelect(open ? "direction" : null)}
-          />
-          <ZoomControl value={zoom} onChange={setZoom} min={0.75} max={2.5} />
-        </>
-      }
-      properties={
-        <>
-          <PropertySection title="Figma">
-            <PropertyRow label="Component" value="Filter Toolbar" />
-            <PropertyRow label="Style" value={selectedStyle.label} />
-            <PropertyRow label="Node" value={selectedStyle.figmaNodes[breakpoint][previewDirection]} />
-            <PropertyRow label="Breakpoint" value={selectedBreakpoint.label} />
-          </PropertySection>
-          <PropertySection title="Layout">
-            <PropertyRow label="Gap" value="12px / 16px" token="--bh-space-xl-12 / --bh-space-3xl-16" />
-            <PropertyRow label="Height" value="36px / 40px" token="--bh-input-lg-height / --bh-button-group-md-height" />
-            <PropertyRow label="Radius" value={resolveTokenValue(tokens, "--bh-input-radius")} token="--bh-input-radius" />
-          </PropertySection>
-          <PropertySection title="Tokens">
-            <TokenReadout
-              rows={toolbarTokenNames.slice(0, 12).map((token) => [
-                token.replace("--bh-", ""),
-                resolveTokenValue(tokens, token),
-              ])}
-            />
-          </PropertySection>
-        </>
-      }
-    >
-      <ZoomStage
-        baseHeight={baseHeight}
-        baseWidth={baseWidth}
-        direction={previewDirection}
-        zoom={zoom}
-      >
-        <ToolbarPattern
-          breakpoint={breakpoint}
-          direction={previewDirection}
-          styleId={styleId}
-        />
-      </ZoomStage>
-    </ComponentInspector>
-  )
-}
-
 function ToolbarVisualMatrix({ direction }: { direction: Direction }) {
   return (
     <div className="grid gap-4">

@@ -9,13 +9,8 @@ import {
   type FileUploadVariant,
 } from "@/banban-components/FileUpload"
 import {
-  ComponentInspector,
-  ControlGroup,
-  InspectorPropertyRows,
   PropertySection,
   SectionHeader,
-  ZoomControl,
-  ZoomStage,
 } from "../../playground/shared"
 import { DemoCard } from "./shared"
 
@@ -115,8 +110,7 @@ function getRtlFiles(files: FileUploadFile[]) {
 export function FileUploadPage() {
   return (
     <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-8">
-      <FileUploadInspector />
-
+      
       <section>
         <SectionHeader
           title="File Upload Matrix"
@@ -156,165 +150,5 @@ export function FileUploadPage() {
         </div>
       </section>
     </div>
-  )
-}
-
-function FileUploadInspector() {
-  const [size, setSize] = React.useState<FileUploadSize>("lg")
-  const [fileSet, setFileSet] = React.useState<FileSet>("queue")
-  const [variant, setVariant] = React.useState<FileUploadVariant>("default")
-  const [dropzoneState, setDropzoneState] = React.useState<FileUploadDropzoneState>("default")
-  const [multiple, setMultiple] = React.useState(true)
-  const [disabled, setDisabled] = React.useState(false)
-  const [rtl, setRtl] = React.useState(false)
-  const [zoom, setZoom] = React.useState(1)
-  const files =
-    fileSet === "empty"
-      ? []
-      : fileSet === "uploaded"
-        ? uploadFiles.slice(0, 1)
-        : fileSet === "progress"
-          ? progressFiles
-        : uploadFiles
-  const stageHeight =
-    files.length === 0
-      ? variant === "button"
-        ? 340
-        : 260
-      : size === "sm"
-        ? 560
-        : 680
-
-  return (
-    <ComponentInspector
-      id="file-upload-inspector"
-      description="Inspect one File Upload with size, file queue, disabled, multi-file, and direction controls."
-      canvasTitle="File Upload Canvas"
-      canvasSummary={`${size} / ${variant} / ${dropzoneState} / ${fileSet} / ${rtl ? "RTL" : "LTR"} / ${disabled ? "disabled" : "enabled"}`}
-      selectedNode="File Upload"
-      controls={
-        <>
-          <ControlGroup label="Size">
-            {fileSizes.map((item) => (
-              <Button
-                key={item}
-                type="button"
-                variant={size === item ? "default" : "outline"}
-                size="sm"
-                onClick={() => setSize(item)}
-              >
-                {item}
-              </Button>
-            ))}
-          </ControlGroup>
-          <ControlGroup label="Files">
-            {fileSets.map((item) => (
-              <Button
-                key={item}
-                type="button"
-                variant={fileSet === item ? "default" : "outline"}
-                size="sm"
-                onClick={() => setFileSet(item)}
-              >
-              {item}
-              </Button>
-            ))}
-          </ControlGroup>
-          <ControlGroup label="Dropzone">
-            {dropzoneVariants.map((item) => (
-              <Button
-                key={item}
-                type="button"
-                variant={variant === item ? "default" : "outline"}
-                size="sm"
-                onClick={() => setVariant(item)}
-              >
-                {item}
-              </Button>
-            ))}
-            {dropzoneStates.map((item) => (
-              <Button
-                key={item}
-                type="button"
-                variant={dropzoneState === item ? "default" : "outline"}
-                size="sm"
-                onClick={() => setDropzoneState(item)}
-              >
-                {item}
-              </Button>
-            ))}
-          </ControlGroup>
-          <ControlGroup label="Options">
-            <Button
-              type="button"
-              variant={multiple ? "default" : "outline"}
-              size="sm"
-              onClick={() => setMultiple((value) => !value)}
-            >
-              Multiple
-            </Button>
-            <Button
-              type="button"
-              variant={disabled ? "default" : "outline"}
-              size="sm"
-              onClick={() => setDisabled((value) => !value)}
-            >
-              Disabled
-            </Button>
-            <Button
-              type="button"
-              variant={rtl ? "default" : "outline"}
-              size="sm"
-              onClick={() => setRtl((value) => !value)}
-            >
-              RTL
-            </Button>
-          </ControlGroup>
-          <ZoomControl value={zoom} onChange={setZoom} min={0.75} max={2} />
-        </>
-      }
-      properties={
-        <>
-          <PropertySection title="Component">
-            <InspectorPropertyRows
-              rows={[
-                ["Size", size],
-                ["Variant", variant],
-                ["Dropzone state", dropzoneState],
-                ["Files", fileSet],
-                ["Multiple", multiple ? "true" : "false"],
-                ["Disabled", disabled ? "true" : "false"],
-                ["Direction", rtl ? "RTL" : "LTR"],
-              ]}
-            />
-          </PropertySection>
-          <PropertySection title="States">
-            <InspectorPropertyRows
-              rows={[
-                ["Uploaded", "Check status"],
-                ["Uploading", "Spinner + close"],
-                ["Progress", "Bar + percent"],
-                ["Error", "Danger border + retry"],
-              ]}
-            />
-          </PropertySection>
-        </>
-      }
-    >
-      <ZoomStage zoom={zoom} baseWidth={640} baseHeight={stageHeight} direction={rtl ? "rtl" : "ltr"}>
-        <div className="w-[560px]">
-          <FileUpload
-            {...getFileUploadDemoCopy(rtl)}
-            dir={rtl ? "rtl" : "ltr"}
-            disabled={disabled}
-            dropzoneState={dropzoneState}
-            files={rtl ? getRtlFiles(files) : files}
-            multiple={multiple}
-            size={size}
-            variant={variant}
-          />
-        </div>
-      </ZoomStage>
-    </ComponentInspector>
   )
 }

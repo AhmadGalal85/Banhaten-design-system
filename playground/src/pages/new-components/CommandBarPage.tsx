@@ -7,13 +7,8 @@ import {
   type CommandBarType,
 } from "@/banban-components/CommandBar"
 import {
-  ComponentInspector,
-  ControlGroup,
-  InspectorPropertyRows,
   PropertySection,
   SectionHeader,
-  ZoomControl,
-  ZoomStage,
 } from "../../playground/shared"
 import { DemoCard } from "./shared"
 
@@ -38,8 +33,7 @@ const commandStates: Array<{
 export function CommandBarPage() {
   return (
     <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-8">
-      <CommandBarInspector />
-
+      
       <section>
         <SectionHeader
           title="Command Bar Matrix"
@@ -63,101 +57,5 @@ export function CommandBarPage() {
         </div>
       </section>
     </div>
-  )
-}
-
-function CommandBarInspector() {
-  const [type, setType] = React.useState<CommandBarType>("recent")
-  const [breakpoint, setBreakpoint] =
-    React.useState<CommandBarBreakpoint>("desktop")
-  const [rtl, setRtl] = React.useState(false)
-  const [zoom, setZoom] = React.useState(1)
-
-  return (
-    <ComponentInspector
-      id="command-bar-inspector"
-      description="Inspect one Command Bar state with type, breakpoint, and direction controls."
-      canvasTitle="Command Bar Canvas"
-      canvasSummary={`${type} / ${breakpoint} / ${rtl ? "RTL" : "LTR"}`}
-      selectedNode="Command Bar"
-      controls={
-        <>
-          <ControlGroup label="Type">
-            {commandTypes.map((item) => (
-              <Button
-                key={item}
-                type="button"
-                variant={type === item ? "default" : "outline"}
-                size="sm"
-                onClick={() => setType(item)}
-              >
-                {item}
-              </Button>
-            ))}
-          </ControlGroup>
-          <ControlGroup label="Breakpoint">
-            {commandBreakpoints.map((item) => (
-              <Button
-                key={item}
-                type="button"
-                variant={breakpoint === item ? "default" : "outline"}
-                size="sm"
-                onClick={() => setBreakpoint(item)}
-              >
-                {item}
-              </Button>
-            ))}
-          </ControlGroup>
-          <ControlGroup label="Direction">
-            {[false, true].map((item) => (
-              <Button
-                key={String(item)}
-                type="button"
-                variant={rtl === item ? "default" : "outline"}
-                size="sm"
-                onClick={() => setRtl(item)}
-              >
-                {item ? "RTL" : "LTR"}
-              </Button>
-            ))}
-          </ControlGroup>
-          <ZoomControl value={zoom} onChange={setZoom} min={0.75} max={2} />
-        </>
-      }
-      properties={
-        <>
-          <PropertySection title="Component">
-            <InspectorPropertyRows
-              rows={[
-                ["Type", type],
-                ["Breakpoint", breakpoint],
-                ["Direction", rtl ? "RTL" : "LTR"],
-                ["Search", type === "default" || type === "recent" ? "Empty" : "Filled"],
-              ]}
-            />
-          </PropertySection>
-          <PropertySection title="Structure">
-            <InspectorPropertyRows
-              rows={[
-                ["Panel", type === "default" ? "Hidden" : "Shown"],
-                ["Footer", breakpoint === "desktop" && (type === "recent" || type === "results") ? "Shown" : "Hidden"],
-                ["Results", type === "no-result" ? "Empty state" : type],
-              ]}
-            />
-          </PropertySection>
-        </>
-      }
-    >
-      <ZoomStage
-        zoom={zoom}
-        baseWidth={breakpoint === "mobile" ? 390 : 680}
-        baseHeight={type === "default" ? 120 : 520}
-        direction={rtl ? "rtl" : "ltr"}
-      >
-        <div className={breakpoint === "mobile" ? "w-[360px]" : "w-[620px]"}>
-          <CommandBar breakpoint={breakpoint} dir={rtl ? "rtl" : "ltr"} type={type} />
-        </div>
-      </ZoomStage>
-    </ComponentInspector>
   )
 }

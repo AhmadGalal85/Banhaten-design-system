@@ -1,13 +1,8 @@
 import * as React from "react"
 import {
-  ComponentInspector,
   ComponentPageHeader,
-  ControlGroup,
-  InspectorPropertyRows,
   PropertySection,
   SectionHeader,
-  ZoomControl,
-  ZoomStage,
   type Direction,
 } from "./shared/inspector"
 import { RegistryComponentDocs } from "./shared/registry-docs"
@@ -43,8 +38,7 @@ export function SocialButtonPage({
 
       <RegistryComponentDocs componentId="social-button" omitSections={["visualReference"]} />
 
-      <SocialButtonZoomInspector direction={direction} tokens={tokens} />
-
+      
       <section id="social-button-matrix" className="border-b border-border py-8">
         <SectionHeader
           title="Figma Matrix"
@@ -212,203 +206,9 @@ export function SocialButtonPage({
         </div>
       </section>
 
-      <section id="social-button-tokens" className="pt-8">
-        <SectionHeader
-          title="Tokens And Shadows"
-          description="Social button dimensions, typography, focus, and shadow tokens added to the Banhaten library for reuse."
-        />
-
-        <div className="mt-5 grid gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(20rem,0.75fr)]">
-          <SocialButtonShadowTable tokens={tokens} />
-          <div className="rounded-md border border-border bg-card p-4">
-            <h3 className="text-sm font-semibold">Social Button Tokens</h3>
-            <div className="mt-4 grid gap-2">
-              {socialButtonTokenNames.map((token) => (
-                <div
-                  key={token}
-                  className="grid grid-cols-[13rem_minmax(0,1fr)] gap-3 text-xs"
-                >
-                  <span className="font-medium">{token}</span>
-                  <span
-                    className="truncate text-muted-foreground"
-                    title={tokens[token]}
-                  >
-                    {tokens[token] || "-"}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-    </section>
+          </section>
   )
 }
-
-function SocialButtonZoomInspector({
-  direction,
-  tokens,
-}: {
-  direction: Direction
-  tokens: Record<string, string>
-}) {
-  const [platform, setPlatform] = React.useState<SocialButtonPlatform>("apple")
-  const [variant, setVariant] = React.useState<SocialButtonVariant>("solid")
-  const [state, setState] = React.useState<SocialButtonState>("default")
-  const [size, setSize] = React.useState<SocialButtonSize>("default")
-  const [zoom, setZoom] = React.useState(3)
-  const selectedPlatform =
-    socialButtonPlatforms.find((item) => item.id === platform) ||
-    socialButtonPlatforms[0]
-  const label =
-    direction === "rtl" ? selectedPlatform.labelAr : selectedPlatform.labelEn
-  const expectedWidth =
-    size === "icon" ? 36 : selectedPlatform.width[direction]
-  const shadowToken = "--shadow-social-button"
-
-  return (
-    <ComponentInspector
-      id="social-button-inspector"
-      description="Inspect one social button from the Figma set at a larger scale, including platform, variant, state, icon-only mode, width, and shadow token."
-      canvasTitle="Social Button Canvas"
-      canvasSummary={`${selectedPlatform.label} / ${variant} / ${state} / ${size}`}
-      selectedNode="Social Button"
-      controls={
-        <>
-          <ControlGroup label="Platform">
-            {socialButtonPlatforms.map((item) => (
-              <Button
-                key={item.id}
-                type="button"
-                variant={platform === item.id ? "default" : "outline"}
-                size="sm"
-                onClick={() => setPlatform(item.id)}
-              >
-                {item.label}
-              </Button>
-            ))}
-          </ControlGroup>
-
-          <ControlGroup label="Variant">
-            {socialButtonVariants.map((item) => (
-              <Button
-                key={item.id}
-                type="button"
-                variant={variant === item.id ? "default" : "outline"}
-                size="sm"
-                onClick={() => setVariant(item.id)}
-              >
-                {item.label}
-              </Button>
-            ))}
-          </ControlGroup>
-
-          <ControlGroup label="State">
-            {socialButtonStates.map((item) => (
-              <Button
-                key={item.id}
-                type="button"
-                variant={state === item.id ? "default" : "outline"}
-                size="sm"
-                onClick={() => setState(item.id)}
-              >
-                {item.label}
-              </Button>
-            ))}
-          </ControlGroup>
-
-          <ControlGroup label="Size">
-            {socialButtonSizes.map((item) => (
-              <Button
-                key={item.id}
-                type="button"
-                variant={size === item.id ? "default" : "outline"}
-                size="sm"
-                onClick={() => setSize(item.id)}
-              >
-                {item.label}
-              </Button>
-            ))}
-          </ControlGroup>
-
-          <ZoomControl value={zoom} onChange={setZoom} min={1} max={4} />
-        </>
-      }
-      properties={
-        <>
-          <PropertySection title="Component">
-            <InspectorPropertyRows
-              rows={[
-                ["Figma node", "165:12883"],
-                ["Platform", selectedPlatform.label],
-                ["Variant", variant],
-                ["State", state],
-                ["Size", size],
-                ["Direction", direction.toUpperCase()],
-              ]}
-            />
-          </PropertySection>
-
-          <PropertySection title="Geometry">
-            <InspectorPropertyRows
-              rows={[
-                ["Expected width", `${expectedWidth}px`],
-                ["Height", tokens["--bh-social-button-height"] || "-"],
-                ["Radius", tokens["--bh-social-button-radius"] || "-"],
-                [
-                  "Padding",
-                  `${tokens["--bh-social-button-padding-x"] || "-"} / ${tokens["--bh-social-button-padding-y"] || "-"}`,
-                ],
-                ["Gap", tokens["--bh-social-button-gap"] || "-"],
-                ["Icon size", tokens["--bh-social-button-icon-size"] || "-"],
-              ]}
-            />
-          </PropertySection>
-
-          <PropertySection title="Typography">
-            <InspectorPropertyRows
-              rows={[
-                ["Text style", "Body/body-md (base)/medium"],
-                ["Font", tokens["--bh-font-family"] || "-"],
-                [
-                  "Type",
-                  `${tokens["--bh-text-button-font-size"] || "-"} / ${tokens["--bh-text-button-line-height"] || "-"}`,
-                ],
-                ["Weight", tokens["--bh-text-button-font-weight"] || "-"],
-              ]}
-            />
-          </PropertySection>
-
-          <PropertySection title="Effects">
-            <InspectorPropertyRows
-              rows={[
-                ["Shadow token", shadowToken],
-                ["Shadow value", tokens[shadowToken] || "-"],
-              ]}
-            />
-          </PropertySection>
-        </>
-      }
-    >
-      <ZoomStage
-        zoom={zoom}
-        direction={direction}
-        baseWidth={Math.max(160, expectedWidth + 80)}
-        baseHeight={96}
-      >
-        <SocialButton
-          data-audit-social-button
-          disabled={state === "disabled"}
-          label={label}
-          platform={platform}
-          size={size}
-          variant={variant}
-        />
-      </ZoomStage>
-    </ComponentInspector>
-  )
-}
-
 function SocialMatrixHeader({ label }: { label: string }) {
   return (
     <div className="flex min-h-10 items-center rounded-md bg-muted px-3 py-2 text-xs font-medium text-muted-foreground">
@@ -445,40 +245,5 @@ function SocialButtonStatePreview({
       size={size}
       variant={variant}
     />
-  )
-}
-
-function SocialButtonShadowTable({
-  tokens,
-}: {
-  tokens: Record<string, string>
-}) {
-  return (
-    <div className="overflow-hidden rounded-md border border-border bg-card">
-      <div className="overflow-x-auto">
-        <table className="w-full min-w-[720px] text-sm">
-          <thead className="bg-muted text-muted-foreground">
-            <tr className="[&>th]:px-3 [&>th]:py-2 [&>th]:text-start [&>th]:font-medium">
-              <th>Token</th>
-              <th>Layers</th>
-              <th>Usage</th>
-              <th>Current value</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-border">
-            {socialButtonShadowSpecs.map((shadow) => (
-              <tr key={shadow.token} className="[&>td]:px-3 [&>td]:py-2">
-                <td className="font-medium">{shadow.token}</td>
-                <td>{shadow.layers}</td>
-                <td>{shadow.usage}</td>
-                <td className="max-w-[24rem] truncate text-muted-foreground">
-                  {tokens[shadow.token] || "-"}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </div>
   )
 }

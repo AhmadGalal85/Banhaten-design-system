@@ -1,12 +1,7 @@
 export {
-  ComponentInspector,
   ComponentPageHeader,
   ColorPropertyRow,
-  ControlGroup,
   getTokenAlias,
-  InspectableSurface,
-  InspectorPropertyRows,
-  InspectorSelect,
   parseShadowLayers,
   PropertyRow,
   PropertySection,
@@ -17,8 +12,6 @@ export {
   ShadowRawDetails,
   SummaryChip,
   TokenReadout,
-  ZoomControl,
-  ZoomStage,
   type Direction,
   type ShadowLayerDetail,
 } from "../../playground/shared"

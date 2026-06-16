@@ -11,14 +11,9 @@ import {
   type RangeCalendarType,
 } from "@/components/ui/date-picker"
 import {
-  ComponentInspector,
   ComponentPageHeader,
-  ControlGroup,
-  InspectorPropertyRows,
   PropertySection,
   SectionHeader,
-  ZoomControl,
-  ZoomStage,
   type Direction,
 } from "./shared/inspector"
 import { RegistryComponentDocs } from "./shared/registry-docs"
@@ -68,161 +63,10 @@ export function DatePickerPage({
 
       <RegistryComponentDocs componentId="date-picker" omitSections={["visualReference"]} />
 
-      <DatePickerInspector direction={direction} tokens={tokens} />
-      <DatePickerUseCases />
-      <DatePickerTokenSection tokens={tokens} />
-    </section>
+            <DatePickerUseCases />
+          </section>
   )
 }
-
-function DatePickerInspector({
-  direction,
-  tokens,
-}: {
-  direction: Direction
-  tokens: Record<string, string>
-}) {
-  const [kind, setKind] = React.useState<DatePickerPreviewKind>("date-picker")
-  const [previewDirection, setPreviewDirection] =
-    React.useState<Direction>(direction)
-  const [open, setOpen] = React.useState(true)
-  const [calendarView, setCalendarView] = React.useState<CalendarView>("days")
-  const [rangeType, setRangeType] =
-    React.useState<RangeCalendarType>("double-with-presets")
-  const [zoom, setZoom] = React.useState(1.35)
-
-  React.useEffect(() => {
-    setPreviewDirection(direction)
-  }, [direction])
-
-  return (
-    <ComponentInspector
-      id="date-picker-inspector"
-      description="Inspect the picker suite at a larger scale, including open/closed wrappers, single calendar, range calendar type, and direction."
-      canvasTitle="Date Picker Canvas"
-      canvasSummary={`${kind} / ${previewDirection.toUpperCase()}`}
-      selectedNode="Date Picker"
-      controls={
-        <>
-          <ControlGroup label="Component">
-            {previewKinds.map((item) => (
-              <Button
-                key={item.id}
-                type="button"
-                variant={kind === item.id ? "default" : "outline"}
-                size="sm"
-                onClick={() => setKind(item.id)}
-              >
-                {item.label}
-              </Button>
-            ))}
-          </ControlGroup>
-
-          <ControlGroup label="Direction">
-            {datePickerDirections.map((item) => (
-              <Button
-                key={item.id}
-                type="button"
-                variant={previewDirection === item.id ? "default" : "outline"}
-                size="sm"
-                onClick={() => setPreviewDirection(item.id)}
-              >
-                {item.label}
-              </Button>
-            ))}
-          </ControlGroup>
-
-          <ControlGroup label="Open">
-            {[true, false].map((item) => (
-              <Button
-                key={String(item)}
-                type="button"
-                variant={open === item ? "default" : "outline"}
-                size="sm"
-                onClick={() => setOpen(item)}
-              >
-                {item ? "Open" : "Closed"}
-              </Button>
-            ))}
-          </ControlGroup>
-
-          <ControlGroup label="Calendar View">
-            {calendarViews.map((item) => (
-              <Button
-                key={item.id}
-                type="button"
-                variant={calendarView === item.id ? "default" : "outline"}
-                size="sm"
-                onClick={() => setCalendarView(item.id)}
-              >
-                {item.label}
-              </Button>
-            ))}
-          </ControlGroup>
-
-          <ControlGroup label="Range Type">
-            {rangeCalendarTypes.map((item) => (
-              <Button
-                key={item.id}
-                type="button"
-                variant={rangeType === item.id ? "default" : "outline"}
-                size="sm"
-                onClick={() => setRangeType(item.id)}
-              >
-                {item.label}
-              </Button>
-            ))}
-          </ControlGroup>
-
-          <ZoomControl value={zoom} onChange={setZoom} min={1} max={1.8} />
-        </>
-      }
-      properties={
-        <>
-          <PropertySection title="Component">
-            <InspectorPropertyRows
-              rows={[
-                ["Figma nodes", "259:10140 / 259:10563 / 259:10081 / 259:11360"],
-                ["Preview", kind],
-                ["Direction", previewDirection.toUpperCase()],
-                ["Open", kind.includes("picker") ? String(open) : "n/a"],
-                ["Calendar view", kind === "calendar" ? calendarView : "days"],
-                ["Range type", kind.includes("range") ? rangeType : "n/a"],
-              ]}
-            />
-          </PropertySection>
-
-          <PropertySection title="Geometry">
-            <InspectorPropertyRows
-              rows={[
-                ["Trigger width", "260px"],
-                ["Trigger height", "40px"],
-                ["Calendar cell", "32px"],
-                ["Surface radius", tokens["--bh-radius-2xl-12"] || "-"],
-              ]}
-            />
-          </PropertySection>
-        </>
-      }
-    >
-      <ZoomStage
-        zoom={zoom}
-        direction={previewDirection}
-        baseWidth={kind.includes("range") ? 760 : 360}
-        baseHeight={kind.includes("range") || open ? 460 : 120}
-      >
-        <DatePickerPreview
-          calendarView={calendarView}
-          direction={previewDirection}
-          kind={kind}
-          open={open}
-          rangeType={rangeType}
-        />
-      </ZoomStage>
-    </ComponentInspector>
-  )
-}
-
 function DatePickerPreview({
   calendarView,
   direction,
@@ -370,32 +214,5 @@ function UseCaseCard({
         {children}
       </div>
     </div>
-  )
-}
-
-function DatePickerTokenSection({ tokens }: { tokens: Record<string, string> }) {
-  return (
-    <section id="date-picker-tokens" className="pt-8">
-      <SectionHeader
-        title="Tokens"
-        description="Date picker geometry, trigger, calendar surface, date cells, range fill, and focus states resolve through Banhaten tokens."
-      />
-
-      <div className="mt-5 rounded-md border border-border bg-card p-4">
-        <div className="grid gap-2 md:grid-cols-2">
-          {datePickerTokenNames.map((token) => (
-            <div
-              key={token}
-              className="grid grid-cols-[13rem_minmax(0,1fr)] gap-3 text-xs"
-            >
-              <span className="font-medium">{token}</span>
-              <span className="truncate text-muted-foreground" title={tokens[token]}>
-                {tokens[token] || "-"}
-              </span>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
   )
 }

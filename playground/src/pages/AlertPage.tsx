@@ -3,15 +3,10 @@ import * as React from "react"
 import { Alert } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
 import {
-  ComponentInspector,
   ComponentPageHeader,
-  ControlGroup,
-  InspectorPropertyRows,
   PropertySection,
   SectionHeader,
   SummaryChip,
-  ZoomControl,
-  ZoomStage,
 } from "./shared/inspector"
 import {
   ApiTable,
@@ -42,7 +37,6 @@ const alertDocNavItems = [
   { label: "Composition", href: "#alert-composition" },
   { label: "API Reference", href: "#alert-api" },
   { label: "RTL", href: "#alert-rtl-api" },
-  { label: "Inspector", href: "#alert-inspector" },
   { label: "Visual Reference", href: "#alert-matrix" },
 ] satisfies DocsAnchorNavItem[]
 
@@ -212,8 +206,7 @@ export function AlertPage({
       <AlertCompositionDocs />
       <AlertApiReference />
       <AlertRtlReference />
-      <AlertZoomInspector direction={direction} tokens={tokens} />
-      <AlertMatrixReference />
+            <AlertMatrixReference />
     </section>
   )
 }
@@ -454,154 +447,6 @@ function AlertRtlReference() {
     </DocsSection>
   )
 }
-
-function AlertZoomInspector({
-  direction,
-  tokens,
-}: {
-  direction: AlertDirection
-  tokens: Record<string, string>
-}) {
-  const [status, setStatus] = React.useState<AlertStatus>("danger")
-  const [layout, setLayout] = React.useState<AlertLayout>("compact")
-  const [previewDirection, setPreviewDirection] =
-    React.useState<AlertDirection>(direction)
-  const [showActions, setShowActions] = React.useState(true)
-  const [showCloseButton, setShowCloseButton] = React.useState(true)
-  const [zoom, setZoom] = React.useState(1)
-  const selectedStatus =
-    alertStatuses.find((item) => item.id === status) || alertStatuses[0]
-  const selectedLayout =
-    alertLayouts.find((item) => item.id === layout) || alertLayouts[0]
-  const isExpandable = layout === "expandable"
-  const expectedHeight =
-    isExpandable && previewDirection === "rtl"
-      ? selectedLayout.rtlHeight
-      : selectedLayout.height
-
-  return (
-    <ComponentInspector
-      id="alert-inspector"
-      description="Inspect one Alert with status, compact or expandable layout, direction, actions, and close control."
-      canvasTitle="Alert Canvas"
-      canvasSummary={`${selectedStatus.label} / ${selectedLayout.label} / ${previewDirection.toUpperCase()}`}
-      selectedNode="Alert"
-      controls={
-        <>
-          <ControlGroup label="Status">
-            {alertStatuses.map((item) => (
-              <Button
-                key={item.id}
-                type="button"
-                variant={status === item.id ? "default" : "outline"}
-                size="sm"
-                onClick={() => setStatus(item.id)}
-              >
-                {item.label}
-              </Button>
-            ))}
-          </ControlGroup>
-          <ControlGroup label="Layout">
-            {alertLayouts.map((item) => (
-              <Button
-                key={item.id}
-                type="button"
-                variant={layout === item.id ? "default" : "outline"}
-                size="sm"
-                onClick={() => setLayout(item.id)}
-              >
-                {item.label}
-              </Button>
-            ))}
-          </ControlGroup>
-          <ControlGroup label="Direction">
-            {alertDirections.map((item) => (
-              <Button
-                key={item.id}
-                type="button"
-                variant={previewDirection === item.id ? "default" : "outline"}
-                size="sm"
-                onClick={() => setPreviewDirection(item.id)}
-              >
-                {item.label}
-              </Button>
-            ))}
-          </ControlGroup>
-          <ControlGroup label="Options">
-            <Button
-              type="button"
-              variant={showActions ? "default" : "outline"}
-              size="sm"
-              onClick={() => setShowActions((value) => !value)}
-            >
-              Actions
-            </Button>
-            <Button
-              type="button"
-              variant={showCloseButton ? "default" : "outline"}
-              size="sm"
-              onClick={() => setShowCloseButton((value) => !value)}
-            >
-              Close
-            </Button>
-          </ControlGroup>
-          <ZoomControl value={zoom} onChange={setZoom} min={0.6} max={1.6} />
-        </>
-      }
-      properties={
-        <>
-          <PropertySection title="Component">
-            <InspectorPropertyRows
-              rows={[
-                ["Status", selectedStatus.label],
-                ["Layout", selectedLayout.label],
-                ["Direction", previewDirection.toUpperCase()],
-              ]}
-            />
-          </PropertySection>
-          <PropertySection title="Geometry">
-            <InspectorPropertyRows
-              rows={[
-                ["Width", selectedLayout.width],
-                ["Height", expectedHeight],
-                ["Padding", selectedLayout.padding],
-                ["Radius", selectedLayout.radius],
-                ["Icon", tokens["--bh-space-4xl-20"] || "20px"],
-              ]}
-            />
-          </PropertySection>
-          <PropertySection title="Tokens">
-            <InspectorPropertyRows
-              rows={[
-                ["Background", selectedStatus.backgroundToken],
-                ["Border", selectedStatus.borderToken],
-                ["Title", selectedStatus.titleToken],
-                ["Description", selectedStatus.descriptionToken],
-              ]}
-            />
-          </PropertySection>
-        </>
-      }
-    >
-      <ZoomStage
-        zoom={zoom}
-        baseWidth={isExpandable ? 560 : 530}
-        baseHeight={isExpandable ? 190 : 110}
-        direction={previewDirection}
-      >
-        <Alert
-          data-audit-alert
-          dir={previewDirection}
-          isExpandable={isExpandable}
-          showActions={showActions}
-          showCloseButton={showCloseButton}
-          status={status}
-        />
-      </ZoomStage>
-    </ComponentInspector>
-  )
-}
-
 function AlertMatrixReference() {
   return (
     <section id="alert-matrix" className="border-b border-border py-8">
@@ -655,44 +500,7 @@ function AlertMatrixReference() {
           ))}
         </div>
       </div>
-      <div className="mt-5 grid gap-4 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
-        <div className="rounded-lg border border-border bg-background p-4">
-          <h3 className="text-sm font-semibold">Token Contract</h3>
-          <div className="mt-3 flex flex-wrap gap-2">
-            {alertTokenNames.map((token) => (
-              <InlineCode key={token}>{token}</InlineCode>
-            ))}
-          </div>
-        </div>
-        <DocsDataTable
-          columns={[
-            {
-              id: "node",
-              header: "Node",
-              render: (row) => <InlineCode>{row.id}</InlineCode>,
-            },
-            {
-              id: "status",
-              header: "Status",
-              render: (row) => row.status,
-            },
-            {
-              id: "dir",
-              header: "Dir",
-              render: (row) => row.dir.toUpperCase(),
-            },
-            {
-              id: "size",
-              header: "Size",
-              render: (row) => `${row.width} x ${row.height}`,
-            },
-          ]}
-          getRowKey={(row) => row.id}
-          minWidth="620px"
-          rows={alertMatrixItems}
-        />
-      </div>
-    </section>
+          </section>
   )
 }
 

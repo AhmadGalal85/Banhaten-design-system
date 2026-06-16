@@ -13,13 +13,8 @@ import {
   type TableSortState,
 } from "@/banban-components/Table"
 import {
-  ComponentInspector,
-  ControlGroup,
-  InspectorPropertyRows,
   PropertySection,
   SectionHeader,
-  ZoomControl,
-  ZoomStage,
 } from "../../playground/shared"
 import { DemoCard } from "./shared"
 
@@ -503,8 +498,7 @@ export function TablePage() {
 
   return (
     <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-8">
-      <TableInspector />
-
+      
       <section>
         <SectionHeader
           title="Data Table Workflow"
@@ -559,135 +553,5 @@ export function TablePage() {
         </div>
       </section>
     </div>
-  )
-}
-
-function TableInspector() {
-  const [size, setSize] = React.useState<TableSize>("sm")
-  const [rtl, setRtl] = React.useState(false)
-  const [selectedGroupId, setSelectedGroupId] = React.useState(variantGroups[0].id)
-  const [selectedRows, setSelectedRows] = React.useState<string[]>([])
-  const [zoom, setZoom] = React.useState(0.88)
-  const selectedGroup =
-    variantGroups.find((group) => group.id === selectedGroupId) ?? variantGroups[0]
-  const rows = selectedGroup.rows
-  const columns = selectedGroup.columns ?? baseVariantColumns
-  const selectedExampleRow = rows.find((row) => row.state !== "disabled")?.id ?? rows[0]?.id
-  const direction = rtl ? "rtl" : selectedGroup.dir ?? "ltr"
-  const baseHeight = Math.max(360, 76 + rows.length * (size === "lg" ? 64 : 56))
-
-  return (
-    <ComponentInspector
-      id="table-inspector"
-      description="Inspect the Figma table item set with size, direction, selection, and grouped row examples."
-      canvasTitle="Table Canvas"
-      canvasSummary={`${size} / ${direction.toUpperCase()} / ${selectedGroup.title}`}
-      selectedNode="Table item coverage"
-      controls={
-        <>
-          <ControlGroup label="Group">
-            {variantGroups.map((group) => (
-              <Button
-                key={group.id}
-                type="button"
-                variant={selectedGroupId === group.id ? "default" : "outline"}
-                size="sm"
-                onClick={() => {
-                  setSelectedGroupId(group.id)
-                  setSelectedRows([])
-                }}
-              >
-                {group.title.split(" ")[0]}
-              </Button>
-            ))}
-          </ControlGroup>
-          <ControlGroup label="Size">
-            {tableSizes.map((item) => (
-              <Button
-                key={item}
-                type="button"
-                variant={size === item ? "default" : "outline"}
-                size="sm"
-                onClick={() => setSize(item)}
-              >
-                {item}
-              </Button>
-            ))}
-          </ControlGroup>
-          <ControlGroup label="Direction">
-            <Button
-              type="button"
-              variant={!rtl ? "default" : "outline"}
-              size="sm"
-              onClick={() => setRtl(false)}
-            >
-              LTR
-            </Button>
-            <Button
-              type="button"
-              variant={rtl ? "default" : "outline"}
-              size="sm"
-              onClick={() => setRtl(true)}
-            >
-              RTL
-            </Button>
-          </ControlGroup>
-          <ControlGroup label="Rows">
-            <Button
-              type="button"
-              variant={selectedRows.length > 0 ? "default" : "outline"}
-              size="sm"
-              onClick={() =>
-                setSelectedRows((value) =>
-                  value.length > 0 || !selectedExampleRow ? [] : [selectedExampleRow]
-                )
-              }
-            >
-              Selected
-            </Button>
-          </ControlGroup>
-          <ZoomControl value={zoom} onChange={setZoom} min={0.72} max={1.08} />
-        </>
-      }
-      properties={
-        <>
-          <PropertySection title="Component">
-            <InspectorPropertyRows
-              rows={[
-                ["Group", selectedGroup.title],
-                ["Size", size],
-                ["Direction", direction.toUpperCase()],
-                ["Rows", String(rows.length)],
-                ["Selected rows", String(selectedRows.length)],
-              ]}
-            />
-          </PropertySection>
-          <PropertySection title="Figma Coverage">
-            <InspectorPropertyRows
-              rows={[
-                ["Identity", "Checkbox, avatars, stack"],
-                ["Content", "Base, subtle, file, media"],
-                ["Metadata", "Badges, tags, rating"],
-                ["Controls", "Progress, toggle"],
-                ["Actions", "Payment, action group"],
-              ]}
-            />
-          </PropertySection>
-        </>
-      }
-    >
-      <ZoomStage zoom={zoom} baseWidth={720} baseHeight={baseHeight} direction={direction}>
-        <div className="w-[680px]" style={compactTableStyle}>
-          <Table
-            columns={columns}
-            dir={direction}
-            rows={rows}
-            selectedRowIds={selectedRows}
-            size={size}
-            onSelectedRowIdsChange={setSelectedRows}
-          />
-        </div>
-      </ZoomStage>
-    </ComponentInspector>
   )
 }

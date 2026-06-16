@@ -1,14 +1,9 @@
 import * as React from "react"
 import { PlusIcon } from "lucide-react"
 import {
-  ComponentInspector,
   ComponentPageHeader,
-  ControlGroup,
-  InspectorPropertyRows,
   PropertySection,
   SectionHeader,
-  ZoomControl,
-  ZoomStage,
   type Direction,
 } from "./shared/inspector"
 import { RegistryComponentDocs } from "./shared/registry-docs"
@@ -39,8 +34,7 @@ export function TagPage({
       />
 
       <RegistryComponentDocs componentId="tag" />
-      <TagZoomInspector direction={direction} tokens={tokens} />
-
+      
       <SectionHeader
         title="Tag"
         description="Simple, dot, flag, avatar, icon, close-button, active, disabled, and RTL tag variants. Hover and focus-visible are native styles."
@@ -119,186 +113,10 @@ export function TagPage({
           </div>
         </div>
 
-        <TagTokenTable tokens={tokens} />
-      </div>
+              </div>
     </section>
   )
 }
-
-function TagZoomInspector({
-  direction,
-  tokens,
-}: {
-  direction: Direction
-  tokens: Record<string, string>
-}) {
-  const [type, setType] = React.useState<TagType>("simple")
-  const [state, setState] = React.useState<TagState>("default")
-  const [size, setSize] = React.useState<TagSize>("md")
-  const [showCloseButton, setShowCloseButton] = React.useState(true)
-  const [previewDirection, setPreviewDirection] =
-    React.useState<Direction>(direction)
-  const [zoom, setZoom] = React.useState(2.5)
-  const selectedSize =
-    tagSizes.find((item) => item.id === size) || tagSizes[1]
-
-  React.useEffect(() => {
-    setPreviewDirection(direction)
-  }, [direction])
-
-  return (
-    <ComponentInspector
-      id="tag-inspector"
-      title="Inspector"
-      description="Inspect one tag at a larger scale with type, state, size, close button, and direction controls."
-      canvasTitle="Tag Canvas"
-      canvasSummary={`${type} / ${state} / ${size} / ${showCloseButton ? "close" : "plain"}`}
-      selectedNode="Tag"
-      controls={
-        <>
-          <ControlGroup label="Type">
-            {tagTypes.map((item) => (
-              <Button
-                key={item.id}
-                size="sm"
-                type="button"
-                variant={type === item.id ? "default" : "outline"}
-                onClick={() => setType(item.id)}
-              >
-                {item.label}
-              </Button>
-            ))}
-          </ControlGroup>
-          <ControlGroup label="State">
-            {tagStates.map((item) => (
-              <Button
-                key={item.id}
-                size="sm"
-                type="button"
-                variant={state === item.id ? "default" : "outline"}
-                onClick={() => setState(item.id)}
-              >
-                {item.label}
-              </Button>
-            ))}
-          </ControlGroup>
-          <ControlGroup label="Size">
-            {tagSizes.map((item) => (
-              <Button
-                key={item.id}
-                size="sm"
-                type="button"
-                variant={size === item.id ? "default" : "outline"}
-                onClick={() => setSize(item.id)}
-              >
-                {item.label}
-              </Button>
-            ))}
-          </ControlGroup>
-          <ControlGroup label="Close button">
-            {[true, false].map((item) => (
-              <Button
-                key={String(item)}
-                size="sm"
-                type="button"
-                variant={showCloseButton === item ? "default" : "outline"}
-                onClick={() => setShowCloseButton(item)}
-              >
-                {item ? "Shown" : "Hidden"}
-              </Button>
-            ))}
-          </ControlGroup>
-          <ControlGroup label="Direction">
-            {(["ltr", "rtl"] as Direction[]).map((item) => (
-              <Button
-                key={item}
-                size="sm"
-                type="button"
-                variant={previewDirection === item ? "default" : "outline"}
-                onClick={() => setPreviewDirection(item)}
-              >
-                {item.toUpperCase()}
-              </Button>
-            ))}
-          </ControlGroup>
-          <ZoomControl value={zoom} onChange={setZoom} max={5} />
-        </>
-      }
-      properties={
-        <>
-          <PropertySection title="Component">
-            <InspectorPropertyRows
-              rows={[
-                ["Type", type],
-                ["State", state],
-                ["Size", size],
-                ["Close button", showCloseButton ? "Shown" : "Hidden"],
-                ["Direction", previewDirection.toUpperCase()],
-              ]}
-            />
-          </PropertySection>
-
-          <PropertySection title="Geometry">
-            <InspectorPropertyRows
-              rows={[
-                ["Height", selectedSize.expectedHeight],
-                [
-                  "Radius",
-                  size === "xs"
-                    ? tokens["--bh-control-md"] || "-"
-                    : tokens["--bh-control-default"] || "-",
-                ],
-                ["Gap", tokens["--bh-space-xs-4"] || "-"],
-                ["Icon", tokens["--bh-space-4xl-20"] || "-"],
-                ["Close", tokens["--bh-space-3xl-16"] || "-"],
-              ]}
-            />
-          </PropertySection>
-
-          <PropertySection title="Typography">
-            <InspectorPropertyRows
-              rows={[
-                ["Font", tokens["--bh-font-family"] || "-"],
-                [
-                  "Type",
-                  size === "lg"
-                    ? tokens["--bh-text-body-md-medium-font-size"] || "-"
-                    : size === "xs"
-                      ? tokens["--bh-text-body-xs-medium-font-size"] || "-"
-                      : tokens["--bh-text-body-sm-medium-font-size"] || "-",
-                ],
-                [
-                  "Weight",
-                  size === "lg"
-                    ? tokens["--bh-text-body-md-medium-font-weight"] || "-"
-                    : size === "xs"
-                      ? tokens["--bh-text-body-xs-medium-font-weight"] || "-"
-                      : tokens["--bh-text-body-sm-medium-font-weight"] || "-",
-                ],
-              ]}
-            />
-          </PropertySection>
-        </>
-      }
-    >
-      <ZoomStage zoom={zoom} baseWidth={180} baseHeight={96}>
-        <div className="flex min-h-[4rem] items-center justify-center">
-              <TagPreview
-                dataAudit
-                direction={previewDirection}
-                showCloseButton={showCloseButton}
-                size={size}
-                state={state}
-                type={type}
-              >
-                {previewDirection === "rtl" ? "ملصق" : "Label"}
-              </TagPreview>
-        </div>
-      </ZoomStage>
-    </ComponentInspector>
-  )
-}
-
 function TagPreview({
   children,
   dataAudit = false,
@@ -334,26 +152,5 @@ function TagPreview({
     >
       {children ?? (direction === "rtl" ? "\u0645\u0644\u0635\u0642" : "Label")}
     </Tag>
-  )
-}
-
-function TagTokenTable({ tokens }: { tokens: Record<string, string> }) {
-  return (
-    <div className="rounded-md border border-border bg-card p-4">
-      <h3 className="text-sm font-semibold">Tag Tokens</h3>
-      <div className="mt-4 grid gap-2">
-        {tagTokenNames.map((token) => (
-          <div
-            key={token}
-            className="grid grid-cols-[13rem_minmax(0,1fr)] gap-3 text-xs"
-          >
-            <span className="font-medium">{token}</span>
-            <span className="truncate text-muted-foreground" title={tokens[token]}>
-              {tokens[token] || "-"}
-            </span>
-          </div>
-        ))}
-      </div>
-    </div>
   )
 }

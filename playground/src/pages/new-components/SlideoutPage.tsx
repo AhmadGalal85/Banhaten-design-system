@@ -11,13 +11,8 @@ import {
   type SlideoutSize,
 } from "@/banban-components/Slideout"
 import {
-  ComponentInspector,
-  ControlGroup,
-  InspectorPropertyRows,
   PropertySection,
   SectionHeader,
-  ZoomControl,
-  ZoomStage,
 } from "../../playground/shared"
 import { DemoCard } from "./shared"
 
@@ -105,8 +100,7 @@ export function SlideoutPage() {
 
   return (
     <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-8">
-      <SlideoutInspector />
-
+      
       <section>
         <SectionHeader
           title="Slideout Matrix"
@@ -133,133 +127,6 @@ export function SlideoutPage() {
     </div>
   )
 }
-
-function SlideoutInspector() {
-  const [size, setSize] = React.useState<SlideoutSize>("small")
-  const [breakpoint, setBreakpoint] =
-    React.useState<SlideoutBreakpoint>("desktop")
-  const [content, setContent] = React.useState<SlideoutContent>("filters")
-  const [rtl, setRtl] = React.useState(false)
-  const [footer, setFooter] = React.useState(true)
-  const [zoom, setZoom] = React.useState(0.9)
-
-  return (
-    <ComponentInspector
-      id="slideout-inspector"
-      description="Inspect one Slideout with size, breakpoint, slotted content, footer, and direction controls."
-      canvasTitle="Slideout Canvas"
-      canvasSummary={`${size} / ${breakpoint} / ${content} / ${rtl ? "RTL" : "LTR"}`}
-      selectedNode="Slideout"
-      controls={
-        <>
-          <ControlGroup label="Size">
-            {slideoutSizes.map((item) => (
-              <Button
-                key={item}
-                type="button"
-                variant={size === item ? "default" : "outline"}
-                size="sm"
-                onClick={() => setSize(item)}
-              >
-                {item}
-              </Button>
-            ))}
-          </ControlGroup>
-          <ControlGroup label="Breakpoint">
-            {slideoutBreakpoints.map((item) => (
-              <Button
-                key={item}
-                type="button"
-                variant={breakpoint === item ? "default" : "outline"}
-                size="sm"
-                onClick={() => setBreakpoint(item)}
-              >
-                {item}
-              </Button>
-            ))}
-          </ControlGroup>
-          <ControlGroup label="Content">
-            {slideoutContentOptions.map((item) => (
-              <Button
-                key={item.id}
-                type="button"
-                variant={content === item.id ? "default" : "outline"}
-                size="sm"
-                onClick={() => setContent(item.id)}
-              >
-                {item.label}
-              </Button>
-            ))}
-          </ControlGroup>
-          <ControlGroup label="Options">
-            <Button
-              type="button"
-              variant={rtl ? "default" : "outline"}
-              size="sm"
-              onClick={() => setRtl((value) => !value)}
-            >
-              RTL
-            </Button>
-            <Button
-              type="button"
-              variant={footer ? "default" : "outline"}
-              size="sm"
-              onClick={() => setFooter((value) => !value)}
-            >
-              Footer
-            </Button>
-          </ControlGroup>
-          <ZoomControl value={zoom} onChange={setZoom} min={0.5} max={1.5} />
-        </>
-      }
-      properties={
-        <>
-          <PropertySection title="Component">
-            <InspectorPropertyRows
-              rows={[
-                ["Size", size],
-                ["Breakpoint", breakpoint],
-                ["Content", content],
-                ["Direction", rtl ? "RTL" : "LTR"],
-                ["Footer", footer ? "Shown" : "Hidden"],
-              ]}
-            />
-          </PropertySection>
-          <PropertySection title="Slots">
-            <InspectorPropertyRows
-              rows={[
-                ["Header action", "Shown"],
-                ["Close action", "Shown"],
-                ["Body", getSlideoutContentLabel(content)],
-                ["Secondary action", footer ? "Shown" : "Hidden"],
-              ]}
-            />
-          </PropertySection>
-        </>
-      }
-    >
-      <ZoomStage
-        zoom={zoom}
-        baseWidth={breakpoint === "mobile" ? 390 : 560}
-        baseHeight={720}
-        direction={rtl ? "rtl" : "ltr"}
-      >
-        <div className="max-h-[700px] overflow-hidden">
-          <Slideout
-            {...getSlideoutChromeProps(rtl)}
-            breakpoint={breakpoint}
-            dir={rtl ? "rtl" : "ltr"}
-            footer={footer}
-            size={size}
-          >
-            {renderSlideoutContent(content, rtl)}
-          </Slideout>
-        </div>
-      </ZoomStage>
-    </ComponentInspector>
-  )
-}
-
 function renderSlideoutContent(content: SlideoutContent, rtl: boolean) {
   const dir = rtl ? "rtl" : "ltr"
 

@@ -1,13 +1,8 @@
 import * as React from "react"
 import {
-  ComponentInspector,
   ComponentPageHeader,
-  ControlGroup,
-  InspectorPropertyRows,
   PropertySection,
   SectionHeader,
-  ZoomControl,
-  ZoomStage,
 } from "./shared/inspector"
 import { RegistryComponentDocs } from "./shared/registry-docs"
 import {
@@ -33,8 +28,7 @@ export function AccordionPage({ tokens }: { tokens: Record<string, string> }) {
                 />
 
       <RegistryComponentDocs componentId="accordion" />
-                <AccordionZoomInspector tokens={tokens} />
-    
+                    
                 <SectionHeader
                   title="Accordion"
                   description="Single, multiple, disabled, bordered, card, soft, compact, large, and RTL disclosure patterns."
@@ -168,119 +162,6 @@ export function AccordionPage({ tokens }: { tokens: Record<string, string> }) {
               </section>
   )
 }
-
-function AccordionZoomInspector({ tokens }: { tokens: Record<string, string> }) {
-  const [variant, setVariant] = React.useState<AccordionVariant>("bordered")
-  const [size, setSize] = React.useState<AccordionSize>("default")
-  const [zoom, setZoom] = React.useState(1.4)
-  const selectedVariant =
-    accordionVariants.find((item) => item.id === variant) || accordionVariants[0]
-  const selectedSize =
-    accordionSizes.find((item) => item.id === size) || accordionSizes[1]
-
-  return (
-    <ComponentInspector
-      id="accordion-inspector"
-      description="Inspect one accordion variant at a larger scale with trigger height, content padding, borders, and item shadow."
-      canvasTitle="Accordion Canvas"
-      canvasSummary={`${selectedVariant.label} / ${selectedSize.label}`}
-      selectedNode="Accordion"
-      controls={
-        <>
-          <ControlGroup label="Variant">
-            {accordionVariants.map((item) => (
-              <Button
-                key={item.id}
-                type="button"
-                variant={variant === item.id ? "default" : "outline"}
-                size="sm"
-                onClick={() => setVariant(item.id)}
-              >
-                {item.label}
-              </Button>
-            ))}
-          </ControlGroup>
-          <ControlGroup label="Size">
-            {accordionSizes.map((item) => (
-              <Button
-                key={item.id}
-                type="button"
-                variant={size === item.id ? "default" : "outline"}
-                size="sm"
-                onClick={() => setSize(item.id)}
-              >
-                {item.label}
-              </Button>
-            ))}
-          </ControlGroup>
-          <ZoomControl value={zoom} onChange={setZoom} min={1} max={2.5} />
-        </>
-      }
-      properties={
-        <>
-          <PropertySection title="Component">
-            <InspectorPropertyRows
-              rows={[
-                ["Variant", selectedVariant.label],
-                ["Size", selectedSize.label],
-                ["Type", "Single / collapsible"],
-              ]}
-            />
-          </PropertySection>
-
-          <PropertySection title="Geometry">
-            <InspectorPropertyRows
-              rows={[
-                ["Trigger padding", selectedSize.expectedTriggerPadding],
-                ["Border", tokens["--border"] || "-"],
-                ["Surface", tokens["--card"] || "-"],
-                ["Muted fill", tokens["--muted"] || "-"],
-              ]}
-            />
-          </PropertySection>
-
-          <PropertySection title="Effects">
-            <InspectorPropertyRows
-              rows={[
-                ["Item shadow", tokens["--shadow-accordion-item"] || "-"],
-                ["Focus ring", tokens["--ring"] || "-"],
-              ]}
-            />
-          </PropertySection>
-        </>
-      }
-    >
-      <ZoomStage zoom={zoom} baseWidth={360} baseHeight={210}>
-        <Accordion
-          data-audit-accordion
-          data-variant={variant}
-          data-size={size}
-          type="single"
-          collapsible
-          defaultValue="zoom-item"
-          variant={variant}
-          size={size}
-          className="w-[320px]"
-        >
-          <AccordionItem value="zoom-item">
-            <AccordionTrigger>{selectedVariant.label} item</AccordionTrigger>
-            <AccordionContent>
-              The preview keeps the real installed spacing, shadow, and
-              content rhythm.
-            </AccordionContent>
-          </AccordionItem>
-          <AccordionItem value="second">
-            <AccordionTrigger>Secondary item</AccordionTrigger>
-            <AccordionContent>
-              A second item shows separation and collapsed rhythm.
-            </AccordionContent>
-          </AccordionItem>
-        </Accordion>
-      </ZoomStage>
-    </ComponentInspector>
-  )
-}
-
 function AccordionVariantPreview({
   variant,
   label,

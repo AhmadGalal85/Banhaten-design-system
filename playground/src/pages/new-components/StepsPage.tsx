@@ -12,13 +12,8 @@ import {
   type StepPosition,
 } from "@/banban-components/Steps"
 import {
-  ComponentInspector,
-  ControlGroup,
-  InspectorPropertyRows,
   PropertySection,
   SectionHeader,
-  ZoomControl,
-  ZoomStage,
 } from "../../playground/shared"
 import { DemoCard } from "./shared"
 
@@ -54,8 +49,7 @@ function getStepItems(rtl: boolean): StepItem[] {
 export function StepsPage() {
   return (
     <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-8">
-      <StepsInspector />
-
+      
       <section>
         <SectionHeader
           title="Steps Matrix"
@@ -134,121 +128,5 @@ export function StepsPage() {
         </div>
       </section>
     </div>
-  )
-}
-
-function StepsInspector() {
-  const [direction, setDirection] = React.useState<StepDirection>("horizontal")
-  const [indicator, setIndicator] = React.useState<StepIndicator>("icon")
-  const [alignment, setAlignment] =
-    React.useState<Exclude<StepAlignment, "middle">>("leading")
-  const [rtl, setRtl] = React.useState(false)
-  const [zoom, setZoom] = React.useState(1.3)
-
-  return (
-    <ComponentInspector
-      id="steps-inspector"
-      description="Inspect a grouped Steps component with direction, indicator style, alignment, and RTL controls."
-      canvasTitle="Steps Canvas"
-      canvasSummary={`${direction} / ${indicator} / ${alignment} / ${rtl ? "RTL" : "LTR"}`}
-      selectedNode="Steps"
-      controls={
-        <>
-          <ControlGroup label="Direction">
-            {stepDirections.map((item) => (
-              <Button
-                key={item}
-                type="button"
-                variant={direction === item ? "default" : "outline"}
-                size="sm"
-                onClick={() => setDirection(item)}
-              >
-                {item}
-              </Button>
-            ))}
-          </ControlGroup>
-          <ControlGroup label="Indicator">
-            {stepIndicators.map((item) => (
-              <Button
-                key={item}
-                type="button"
-                variant={indicator === item ? "default" : "outline"}
-                size="sm"
-                onClick={() => setIndicator(item)}
-              >
-                {item}
-              </Button>
-            ))}
-          </ControlGroup>
-          <ControlGroup label="Alignment">
-            {stepAlignments.map((item) => (
-              <Button
-                key={item}
-                type="button"
-                variant={alignment === item ? "default" : "outline"}
-                size="sm"
-                onClick={() => setAlignment(item)}
-              >
-                {item}
-              </Button>
-            ))}
-          </ControlGroup>
-          <ControlGroup label="Directionality">
-            {[false, true].map((item) => (
-              <Button
-                key={String(item)}
-                type="button"
-                variant={rtl === item ? "default" : "outline"}
-                size="sm"
-                onClick={() => setRtl(item)}
-              >
-                {item ? "RTL" : "LTR"}
-              </Button>
-            ))}
-          </ControlGroup>
-          <ZoomControl value={zoom} onChange={setZoom} min={1} max={3} />
-        </>
-      }
-      properties={
-        <>
-          <PropertySection title="Component">
-            <InspectorPropertyRows
-              rows={[
-                ["Direction", direction],
-                ["Indicator", indicator],
-                ["Alignment", alignment],
-                ["Directionality", rtl ? "RTL" : "LTR"],
-              ]}
-            />
-          </PropertySection>
-          <PropertySection title="Structure">
-            <InspectorPropertyRows
-              rows={[
-                ["Items", "6"],
-                ["Markers", indicator === "icon" ? "Check icons" : "Numbers"],
-                ["Role", "Progress indicator"],
-              ]}
-            />
-          </PropertySection>
-        </>
-      }
-    >
-      <ZoomStage
-        zoom={zoom}
-        baseWidth={direction === "horizontal" ? 680 : 340}
-        baseHeight={direction === "horizontal" ? 160 : 520}
-        direction={rtl ? "rtl" : "ltr"}
-      >
-        <div className={direction === "horizontal" ? "w-[620px]" : "w-[280px]"}>
-          <Steps
-            alignment={alignment}
-            direction={direction}
-            indicator={indicator}
-            items={getStepItems(rtl)}
-            dir={rtl ? "rtl" : "ltr"}
-          />
-        </div>
-      </ZoomStage>
-    </ComponentInspector>
   )
 }

@@ -4,15 +4,10 @@ import {
   PlusIcon,
 } from "lucide-react"
 import {
-  ComponentInspector,
   ComponentPageHeader,
-  ControlGroup,
-  InspectorPropertyRows,
   PropertySection,
   SectionHeader,
   TokenReadout,
-  ZoomControl,
-  ZoomStage,
   type Direction,
 } from "./shared/inspector"
 import { RegistryComponentDocs } from "./shared/registry-docs"
@@ -62,8 +57,7 @@ export function MenuPage({
 
       <RegistryComponentDocs componentId="menu" omitSections={["visualReference"]} />
 
-      <MenuZoomInspector direction={direction} tokens={tokens} />
-
+      
       <section id="menu-surface" className="border-b border-border py-8">
         <SectionHeader
           title="Menu Surface"
@@ -112,162 +106,9 @@ export function MenuPage({
         </div>
       </section>
 
-      <section id="menu-tokens" className="pt-8">
-        <SectionHeader
-          title="Tokens And Shadows"
-          description="Menu dimensions, typography, colors, spacing, and the Figma surface shadow all resolve through design-system tokens."
-        />
-
-        <div className="mt-5 grid gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(20rem,0.75fr)]">
-          <MenuShadowTable tokens={tokens} />
-          <MenuTokenTable tokens={tokens} />
-        </div>
-      </section>
-    </section>
+          </section>
   )
 }
-
-function MenuZoomInspector({
-  direction,
-  tokens,
-}: {
-  direction: Direction
-  tokens: Record<string, string>
-}) {
-  const [kind, setKind] = React.useState<MenuItemKind>("default")
-  const [state, setState] = React.useState<MenuItemState>("default")
-  const [previewDirection, setPreviewDirection] =
-    React.useState<MenuDirection>(direction)
-  const [zoom, setZoom] = React.useState(1.6)
-  const selectedKind =
-    menuItemKinds.find((item) => item.id === kind) || menuItemKinds[0]
-  const availableStates = menuItemStates.filter((item) =>
-    supportsMenuItemState(kind, item.id)
-  )
-
-  React.useEffect(() => {
-    setPreviewDirection(direction)
-  }, [direction])
-
-  React.useEffect(() => {
-    if (!supportsMenuItemState(kind, state)) {
-      setState("default")
-    }
-  }, [kind, state])
-
-  return (
-    <ComponentInspector
-      id="menu-inspector"
-      description="Inspect one menu item kind at a larger scale, including state, direction, slot order, width, height, and shadow token."
-      canvasTitle="Menu Canvas"
-      canvasSummary={`${selectedKind.label} / ${state} / ${previewDirection.toUpperCase()}`}
-      selectedNode="Menu Item"
-      controls={
-        <>
-          <ControlGroup label="Kind">
-            {menuItemKinds.map((item) => (
-              <Button
-                key={item.id}
-                type="button"
-                variant={kind === item.id ? "default" : "outline"}
-                size="sm"
-                onClick={() => setKind(item.id)}
-              >
-                {item.label}
-              </Button>
-            ))}
-          </ControlGroup>
-
-          <ControlGroup label="State">
-            {availableStates.map((item) => (
-              <Button
-                key={item.id}
-                type="button"
-                variant={state === item.id ? "default" : "outline"}
-                size="sm"
-                onClick={() => setState(item.id)}
-              >
-                {item.label}
-              </Button>
-            ))}
-          </ControlGroup>
-
-          <ControlGroup label="Direction">
-            {menuDirections.map((item) => (
-              <Button
-                key={item.id}
-                type="button"
-                variant={previewDirection === item.id ? "default" : "outline"}
-                size="sm"
-                onClick={() => setPreviewDirection(item.id)}
-              >
-                {item.label}
-              </Button>
-            ))}
-          </ControlGroup>
-
-          <ZoomControl value={zoom} onChange={setZoom} min={1} max={3} />
-        </>
-      }
-      properties={
-        <>
-          <PropertySection title="Component">
-            <InspectorPropertyRows
-              rows={[
-                ["Figma nodes", "393:90076 / 174:15047"],
-                ["Kind", selectedKind.label],
-                ["State", state],
-                ["Direction", previewDirection.toUpperCase()],
-              ]}
-            />
-          </PropertySection>
-
-          <PropertySection title="Geometry">
-            <InspectorPropertyRows
-              rows={[
-                ["Item width", `${selectedKind.width}px`],
-                ["Item height", `${selectedKind.height}px`],
-                ["Surface radius", tokens["--bh-menu-radius"] || "-"],
-                ["Content radius", tokens["--bh-menu-item-radius"] || "-"],
-                ["Gap", tokens["--bh-menu-item-gap"] || "-"],
-              ]}
-            />
-          </PropertySection>
-
-          <PropertySection title="Typography">
-            <InspectorPropertyRows
-              rows={[["Text style", "Body/body-md regular + body-2xs regular"]]}
-            />
-          </PropertySection>
-
-          <PropertySection title="Effects">
-            <InspectorPropertyRows
-              rows={[
-                ["Shadow token", "--shadow-menu"],
-                ["Shadow value", tokens["--shadow-menu"] || "-"],
-              ]}
-            />
-          </PropertySection>
-        </>
-      }
-    >
-      <ZoomStage
-        zoom={zoom}
-        direction={previewDirection}
-        baseWidth={Math.max(360, selectedKind.width + 96)}
-        baseHeight={150}
-      >
-        <MenuPreview
-          dataAudit
-          direction={previewDirection}
-          kind={kind}
-          state={state}
-        />
-      </ZoomStage>
-    </ComponentInspector>
-  )
-}
-
 function MenuCompactPreview({ direction }: { direction: MenuDirection }) {
   const text =
     direction === "rtl"
@@ -454,49 +295,6 @@ function MenuPreview({
     </div>
   )
 }
-
-function MenuTokenTable({ tokens }: { tokens: Record<string, string> }) {
-  return (
-    <div className="rounded-md border border-border bg-card p-4">
-      <h3 className="text-sm font-semibold">Menu Tokens</h3>
-      <TokenReadout
-        rows={menuTokenNames.map((token) => [token, tokens[token] || "-"])}
-      />
-    </div>
-  )
-}
-
-function MenuShadowTable({ tokens }: { tokens: Record<string, string> }) {
-  return (
-    <div className="overflow-hidden rounded-md border border-border bg-card">
-      <div className="overflow-x-auto">
-        <table className="w-full min-w-[720px] text-sm">
-          <thead className="bg-muted text-muted-foreground">
-            <tr className="[&>th]:px-3 [&>th]:py-2 [&>th]:text-start [&>th]:font-medium">
-              <th>Token</th>
-              <th>Layers</th>
-              <th>Usage</th>
-              <th>Current value</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-border">
-            {menuShadowSpecs.map((shadow) => (
-              <tr key={shadow.token} className="[&>td]:px-3 [&>td]:py-2">
-                <td className="font-medium">{shadow.token}</td>
-                <td>{shadow.layers}</td>
-                <td>{shadow.usage}</td>
-                <td className="max-w-[24rem] truncate text-muted-foreground">
-                  {tokens[shadow.token] || "-"}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </div>
-  )
-}
-
 function supportsMenuItemState(kind: MenuItemKind, state: MenuItemState) {
   if (state === "default") {
     return true

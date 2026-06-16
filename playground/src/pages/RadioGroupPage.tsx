@@ -1,13 +1,8 @@
 import * as React from "react"
 import {
-  ComponentInspector,
   ComponentPageHeader,
-  ControlGroup,
-  InspectorPropertyRows,
   PropertySection,
   SectionHeader,
-  ZoomControl,
-  ZoomStage,
   type Direction,
 } from "./shared/inspector"
 import { RegistryComponentDocs } from "./shared/registry-docs"
@@ -99,8 +94,7 @@ export function RadioGroupPage({
 
       <RegistryComponentDocs componentId="radio-group" />
 
-      <RadioGroupZoomInspector direction={direction} tokens={tokens} />
-
+      
       <section id="radio-group-primitive" className="border-b border-border py-8">
         <SectionHeader
           title="Primitive"
@@ -229,199 +223,9 @@ export function RadioGroupPage({
         </div>
       </section>
 
-      <section id="radio-group-tokens" className="pt-8">
-        <SectionHeader
-          title="Radio Group Tokens"
-          description="Resolved existing Banhaten colors, typography, spacing, radius, and shadow aliases used by the primitive and grouped fields."
-        />
-        <div className="mt-5 rounded-md border border-border bg-card p-4">
-          <div className="grid gap-2 text-xs md:grid-cols-2">
-            {radioGroupTokenNames.map((token) => (
-              <div
-                key={token}
-                className="grid grid-cols-[15rem_minmax(0,1fr)] gap-3"
-              >
-                <span className="font-medium">{token}</span>
-                <span
-                  className="truncate text-muted-foreground"
-                  title={tokens[token]}
-                >
-                  {tokens[token] || "-"}
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-    </section>
+          </section>
   )
 }
-
-function RadioGroupZoomInspector({
-  direction,
-  tokens,
-}: {
-  direction: Direction
-  tokens: Record<string, string>
-}) {
-  const [orientation, setOrientation] =
-    React.useState<RadioGroupOrientation>("vertical")
-  const [state, setState] = React.useState<RadioGroupVisualState>("default")
-  const [controlPosition, setControlPosition] =
-    React.useState<RadioFieldControlPosition>("start")
-  const [previewDirection, setPreviewDirection] =
-    React.useState<Direction>(direction)
-  const [value, setValue] = React.useState("team")
-  const [zoom, setZoom] = React.useState(1.5)
-
-  React.useEffect(() => {
-    setPreviewDirection(direction)
-  }, [direction])
-
-  return (
-    <ComponentInspector
-      id="radio-group-inspector"
-      description="Inspect Radio Group layout, state, direction, control placement, selected value, native input geometry, and tokenized copy."
-      canvasTitle="Radio Group Canvas"
-      canvasSummary={`${orientation} / ${state} / ${previewDirection.toUpperCase()}`}
-      selectedNode="Radio Group"
-      controls={
-        <>
-          <ControlGroup label="State">
-            {radioGroupStates.map((item) => (
-              <Button
-                key={item.id}
-                type="button"
-                variant={state === item.id ? "default" : "outline"}
-                size="sm"
-                onClick={() => setState(item.id)}
-              >
-                {item.label}
-              </Button>
-            ))}
-          </ControlGroup>
-
-          <ControlGroup label="Layout">
-            {radioGroupOrientations.map((item) => (
-              <Button
-                key={item.id}
-                type="button"
-                variant={orientation === item.id ? "default" : "outline"}
-                size="sm"
-                onClick={() => setOrientation(item.id)}
-              >
-                {item.label}
-              </Button>
-            ))}
-          </ControlGroup>
-
-          <ControlGroup label="Control">
-            {radioFieldControlPositions.map((item) => (
-              <Button
-                key={item.id}
-                type="button"
-                variant={controlPosition === item.id ? "default" : "outline"}
-                size="sm"
-                onClick={() => setControlPosition(item.id)}
-              >
-                {item.label}
-              </Button>
-            ))}
-          </ControlGroup>
-
-          <ControlGroup label="Direction">
-            {(["ltr", "rtl"] as Direction[]).map((item) => (
-              <Button
-                key={item}
-                type="button"
-                variant={previewDirection === item ? "default" : "outline"}
-                size="sm"
-                onClick={() => setPreviewDirection(item)}
-              >
-                {item.toUpperCase()}
-              </Button>
-            ))}
-          </ControlGroup>
-
-          <ZoomControl value={zoom} onChange={setZoom} min={1} max={3} />
-        </>
-      }
-      properties={
-        <>
-          <PropertySection title="Component">
-            <InspectorPropertyRows
-              rows={[
-                ["State", state],
-                ["Orientation", orientation],
-                ["Control placement", controlPosition],
-                ["Selected value", value],
-                ["Direction", previewDirection.toUpperCase()],
-              ]}
-            />
-          </PropertySection>
-
-          <PropertySection title="Geometry">
-            <InspectorPropertyRows
-              rows={[
-                ["Radio root", tokens["--bh-space-4xl-20"] || "-"],
-                ["Radio control", tokens["--bh-space-3xl-16"] || "-"],
-                ["Selected dot", tokens["--bh-space-sm-6"] || "-"],
-                ["Item gap", tokens["--bh-space-lg-10"] || "-"],
-                ["Group gap", tokens["--bh-space-xl-12"] || "-"],
-              ]}
-            />
-          </PropertySection>
-
-          <PropertySection title="Typography">
-            <InspectorPropertyRows
-              rows={[
-                ["Group label", "Body/body-sm/medium"],
-                ["Item label", "Body/body-md/regular or medium"],
-                ["Description", "Body/body-sm/regular"],
-                ["Helper text", "Body/body-xs/regular"],
-              ]}
-            />
-          </PropertySection>
-
-          <PropertySection title="Effects">
-            <InspectorPropertyRows
-              rows={[
-                ["Control shadow", tokens["--shadow-radio-control"] || "-"],
-                ["Focus shadow", tokens["--shadow-button-focus"] || "-"],
-              ]}
-            />
-          </PropertySection>
-        </>
-      }
-    >
-      <ZoomStage
-        zoom={zoom}
-        direction={previewDirection}
-        baseWidth={orientation === "horizontal" ? 620 : 420}
-        baseHeight={orientation === "horizontal" ? 190 : 260}
-      >
-        <RadioGroupPreview
-          controlPosition={controlPosition}
-          direction={previewDirection}
-          disabled={state === "disabled"}
-          errorMessage={
-            state === "error" ? "Choose one plan before continuing." : undefined
-          }
-          label={
-            previewDirection === "rtl"
-              ? "\u062e\u0637\u0629 \u0645\u0633\u0627\u062d\u0629 \u0627\u0644\u0639\u0645\u0644"
-              : "Workspace plan"
-          }
-          onValueChange={setValue}
-          orientation={orientation}
-          state={state}
-          value={value}
-        />
-      </ZoomStage>
-    </ComponentInspector>
-  )
-}
-
 function RadioGroupPreview({
   controlPosition = "start",
   defaultValue,

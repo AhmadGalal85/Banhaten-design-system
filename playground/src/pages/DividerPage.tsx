@@ -1,15 +1,10 @@
 import * as React from "react"
 import {
   ColorPropertyRow,
-  ComponentInspector,
   ComponentPageHeader,
-  ControlGroup,
-  InspectorPropertyRows,
   PropertySection,
   SectionHeader,
   TokenReadout,
-  ZoomControl,
-  ZoomStage,
   type Direction,
 } from "./shared/inspector"
 import { RegistryComponentDocs } from "./shared/registry-docs"
@@ -48,8 +43,7 @@ export function DividerPage({ tokens }: { tokens: Record<string, string> }) {
 
       <RegistryComponentDocs componentId="divider" omitSections={["visualReference"]} />
 
-      <DividerZoomInspector tokens={tokens} />
-
+      
       <section id="divider-matrix" className="border-b border-border py-8">
         <SectionHeader
           title="Figma Matrix"
@@ -82,33 +76,7 @@ export function DividerPage({ tokens }: { tokens: Record<string, string> }) {
         </div>
       </section>
 
-      <section id="divider-tokens" className="pt-8">
-        <SectionHeader
-          title="Tokens"
-          description="Divider color and geometry resolve through existing Color mode and Numbers tokens."
-        />
-
-        <div className="mt-5 grid gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(20rem,0.75fr)]">
-          <div className="rounded-md border border-border bg-card p-4">
-            <h3 className="text-sm font-semibold">Figma Contract</h3>
-            <TokenReadout
-              rows={[
-                ["Node", "165:3111"],
-                ["Color", "Color mode / border/subtle"],
-                ["CSS token", "--bh-border-subtle"],
-                ["Alias token", "--bh-bg-divider"],
-                ["Light", "rgb(55 83 122 / 0.13)"],
-                ["Dark", "rgb(195 216 247 / 0.11)"],
-                ["Stroke", tokens["--bh-space-xxxs-1"] || "-"],
-                ["Dash / gap", `${tokens["--bh-space-xxs-2"] || "-"} / ${tokens["--bh-space-xxs-2"] || "-"}`],
-                ["Length", tokens["--bh-space-15xl-224"] || "-"],
-              ]}
-            />
-          </div>
-          <DividerTokenTable tokens={tokens} />
-        </div>
-      </section>
-    </section>
+          </section>
   )
 }
 
@@ -126,109 +94,6 @@ function ContentDividerCard({
     </article>
   )
 }
-
-function DividerZoomInspector({ tokens }: { tokens: Record<string, string> }) {
-  const [previewDirection, setPreviewDirection] =
-    React.useState<DividerVariantSpec["direction"]>("horizontal")
-  const [previewType, setPreviewType] =
-    React.useState<DividerVariantSpec["type"]>("solid")
-  const [zoom, setZoom] = React.useState(3)
-  const isVertical = previewDirection === "vertical"
-
-  return (
-    <ComponentInspector
-      id="divider-inspector"
-      description="Inspect one Divider variant at a larger scale, including its direction, type, color token, and Figma dash rhythm."
-      canvasTitle="Divider Canvas"
-      canvasSummary={`${previewDirection} / ${previewType}`}
-      selectedNode="Divider"
-      controls={
-        <>
-          <ControlGroup label="Direction">
-            {dividerDirections.map((item) => (
-              <Button
-                key={item.id}
-                type="button"
-                variant={previewDirection === item.id ? "default" : "outline"}
-                size="sm"
-                onClick={() => setPreviewDirection(item.id)}
-              >
-                {item.label}
-              </Button>
-            ))}
-          </ControlGroup>
-
-          <ControlGroup label="Type">
-            {dividerTypes.map((item) => (
-              <Button
-                key={item.id}
-                type="button"
-                variant={previewType === item.id ? "default" : "outline"}
-                size="sm"
-                onClick={() => setPreviewType(item.id)}
-              >
-                {item.label}
-              </Button>
-            ))}
-          </ControlGroup>
-
-          <ZoomControl value={zoom} onChange={setZoom} min={1} max={5} />
-        </>
-      }
-      properties={
-        <>
-          <PropertySection title="Component">
-            <InspectorPropertyRows
-              rows={[
-                ["Direction", previewDirection],
-                ["Type", previewType],
-              ]}
-            />
-          </PropertySection>
-
-          <PropertySection title="Geometry">
-            <InspectorPropertyRows
-              rows={[
-                ["Stroke", tokens["--bh-space-xxxs-1"] || "-"],
-                [
-                  "Dash / gap",
-                  `${tokens["--bh-space-xxs-2"] || "-"} / ${tokens["--bh-space-xxs-2"] || "-"}`,
-                ],
-                ["Length", tokens["--bh-space-15xl-224"] || "-"],
-              ]}
-            />
-          </PropertySection>
-
-          <PropertySection title="Fill">
-            <ColorPropertyRow
-              label="Color"
-              name="Color mode / border/subtle"
-              token="--bh-border-subtle"
-              value={tokens["--bh-border-subtle"] || "-"}
-            />
-          </PropertySection>
-        </>
-      }
-    >
-      <ZoomStage
-        zoom={zoom}
-        baseWidth={isVertical ? 80 : 288}
-        baseHeight={isVertical ? 248 : 64}
-      >
-        <div
-          className={
-            isVertical
-              ? "flex h-[var(--bh-space-15xl-224)] items-start"
-              : "flex items-start"
-          }
-        >
-          <Divider direction={previewDirection} type={previewType} />
-        </div>
-      </ZoomStage>
-    </ComponentInspector>
-  )
-}
-
 function DividerVariantPreview({
   variant,
 }: {
@@ -258,27 +123,6 @@ function DividerVariantPreview({
           direction={variant.direction}
           type={variant.type}
         />
-      </div>
-    </div>
-  )
-}
-
-function DividerTokenTable({ tokens }: { tokens: Record<string, string> }) {
-  return (
-    <div className="rounded-md border border-border bg-card p-4">
-      <h3 className="text-sm font-semibold">Divider Tokens</h3>
-      <div className="mt-4 grid gap-2">
-        {dividerTokenNames.map((token) => (
-          <div
-            key={token}
-            className="grid grid-cols-[10rem_minmax(0,1fr)] gap-3 text-xs"
-          >
-            <span className="font-medium">{token}</span>
-            <span className="truncate text-muted-foreground" title={tokens[token]}>
-              {tokens[token] || "-"}
-            </span>
-          </div>
-        ))}
       </div>
     </div>
   )

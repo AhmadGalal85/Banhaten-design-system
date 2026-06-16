@@ -1,14 +1,9 @@
 import * as React from "react"
 import { PlusIcon } from "lucide-react"
 import {
-  ComponentInspector,
   ComponentPageHeader,
-  ControlGroup,
-  InspectorPropertyRows,
   PropertySection,
   SectionHeader,
-  ZoomControl,
-  ZoomStage,
   type Direction,
 } from "./shared/inspector"
 import { RegistryComponentDocs } from "./shared/registry-docs"
@@ -54,8 +49,7 @@ export function ButtonGroupPage({
 
       <RegistryComponentDocs componentId="button-group" omitSections={["visualReference"]} />
 
-      <ButtonGroupZoomInspector direction={direction} tokens={tokens} />
-
+      
       <section id="button-group-matrix" className="border-b border-border py-8">
         <SectionHeader
           title="Figma Matrix"
@@ -152,205 +146,9 @@ export function ButtonGroupPage({
         </div>
       </section>
 
-      <section id="button-group-tokens" className="pt-8">
-        <SectionHeader
-          title="Tokens And Shadows"
-          description="Button Group dimensions, dividers, typography, and the reusable group surface shadow from the Figma component."
-        />
-
-        <div className="mt-5 grid gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(20rem,0.75fr)]">
-          <ButtonGroupShadowTable tokens={tokens} />
-          <ButtonGroupTokenTable tokens={tokens} />
-        </div>
-      </section>
-    </section>
+          </section>
   )
 }
-
-function ButtonGroupZoomInspector({
-  direction,
-  tokens,
-}: {
-  direction: Direction
-  tokens: Record<string, string>
-}) {
-  const [size, setSize] = React.useState<ButtonGroupSize>("md")
-  const [mode, setMode] = React.useState<ButtonGroupMode>("default")
-  const [previewDirection, setPreviewDirection] =
-    React.useState<ButtonGroupDirection>(direction)
-  const [state, setState] = React.useState<ButtonGroupState>("default")
-  const [zoom, setZoom] = React.useState(1.5)
-  const selectedSize =
-    buttonGroupSizes.find((item) => item.id === size) || buttonGroupSizes[0]
-  const expectedItemWidth = getButtonGroupItemWidth(
-    selectedSize,
-    mode,
-    previewDirection
-  )
-  const expectedGroupWidth =
-    typeof expectedItemWidth === "number" ? expectedItemWidth * 7 : "auto"
-  const stageGroupWidth =
-    typeof expectedItemWidth === "number"
-      ? expectedItemWidth * 7
-      : selectedSize.itemWidth * 7
-  const shadowToken = "--shadow-button-group"
-
-  React.useEffect(() => {
-    setPreviewDirection(direction)
-  }, [direction])
-
-  return (
-    <ComponentInspector
-      id="button-group-inspector"
-      description="Inspect one Button Group at a larger scale, including Figma width, item width, direction, dividers, and shadow token."
-      canvasTitle="Button Group Canvas"
-      canvasSummary={`${selectedSize.label} / ${mode} / ${previewDirection.toUpperCase()} / ${state}`}
-      selectedNode="Button Group"
-      controls={
-        <>
-          <ControlGroup label="Size">
-            {buttonGroupSizes.map((item) => (
-              <Button
-                key={item.id}
-                type="button"
-                variant={size === item.id ? "default" : "outline"}
-                size="sm"
-                onClick={() => setSize(item.id)}
-              >
-                {item.label}
-              </Button>
-            ))}
-          </ControlGroup>
-
-          <ControlGroup label="Mode">
-            {buttonGroupModes.map((item) => (
-              <Button
-                key={item.id}
-                type="button"
-                variant={mode === item.id ? "default" : "outline"}
-                size="sm"
-                onClick={() => setMode(item.id)}
-              >
-                {item.label}
-              </Button>
-            ))}
-          </ControlGroup>
-
-          <ControlGroup label="Direction">
-            {buttonGroupDirections.map((item) => (
-              <Button
-                key={item.id}
-                type="button"
-                variant={previewDirection === item.id ? "default" : "outline"}
-                size="sm"
-                onClick={() => setPreviewDirection(item.id)}
-              >
-                {item.label}
-              </Button>
-            ))}
-          </ControlGroup>
-
-          <ControlGroup label="State">
-            {buttonGroupStates.map((item) => (
-              <Button
-                key={item.id}
-                type="button"
-                variant={state === item.id ? "default" : "outline"}
-                size="sm"
-                onClick={() => setState(item.id)}
-              >
-                {item.label}
-              </Button>
-            ))}
-          </ControlGroup>
-
-          <ZoomControl value={zoom} onChange={setZoom} min={1} max={3} />
-        </>
-      }
-      properties={
-        <>
-          <PropertySection title="Component">
-            <InspectorPropertyRows
-              rows={[
-                ["Figma node", "390:12399"],
-                ["Size", selectedSize.label],
-                ["Mode", mode],
-                ["Direction", previewDirection.toUpperCase()],
-                ["State", state],
-              ]}
-            />
-          </PropertySection>
-
-          <PropertySection title="Geometry">
-            <InspectorPropertyRows
-              rows={[
-                [
-                  "Group width",
-                  typeof expectedGroupWidth === "number"
-                    ? `${expectedGroupWidth}px`
-                    : "content-sized",
-                ],
-                [
-                  "Item width",
-                  typeof expectedItemWidth === "number"
-                    ? `${expectedItemWidth}px`
-                    : "auto",
-                ],
-                ["Height", `${selectedSize.height}px`],
-                [
-                  "Padding",
-                  `${selectedSize.paddingX}px default / ${selectedSize.iconPaddingX}px icon`,
-                ],
-                ["Gap", `${selectedSize.gap}px`],
-                ["Radius", tokens["--bh-button-group-radius"] || "-"],
-                ["Divider", tokens["--bh-button-group-divider"] || "-"],
-              ]}
-            />
-          </PropertySection>
-
-          <PropertySection title="Typography">
-            <InspectorPropertyRows
-              rows={[
-                ["Text style", "Body/body-md (base)/medium"],
-                ["Font", tokens["--bh-font-family"] || "-"],
-                [
-                  "Type",
-                  `${tokens["--bh-text-button-font-size"] || "-"} / ${tokens["--bh-text-button-line-height"] || "-"}`,
-                ],
-                ["Weight", tokens["--bh-text-button-font-weight"] || "-"],
-              ]}
-            />
-          </PropertySection>
-
-          <PropertySection title="Effects">
-            <InspectorPropertyRows
-              rows={[
-                ["Shadow token", shadowToken],
-                ["Shadow value", tokens[shadowToken] || "-"],
-              ]}
-            />
-          </PropertySection>
-        </>
-      }
-    >
-      <ZoomStage
-        zoom={zoom}
-        direction={previewDirection}
-        baseWidth={Math.max(360, stageGroupWidth + 80)}
-        baseHeight={96}
-      >
-        <ButtonGroupPreview
-          dataAudit
-          direction={previewDirection}
-          mode={mode}
-          size={size}
-          state={state}
-        />
-      </ZoomStage>
-    </ComponentInspector>
-  )
-}
-
 function ButtonGroupMatrixRow({
   direction,
   mode,
@@ -427,59 +225,6 @@ function ButtonGroupPreview({
     </ButtonGroup>
   )
 }
-
-function ButtonGroupTokenTable({ tokens }: { tokens: Record<string, string> }) {
-  return (
-    <div className="rounded-md border border-border bg-card p-4">
-      <h3 className="text-sm font-semibold">Button Group Tokens</h3>
-      <div className="mt-4 grid gap-2">
-        {buttonGroupTokenNames.map((token) => (
-          <div
-            key={token}
-            className="grid grid-cols-[13rem_minmax(0,1fr)] gap-3 text-xs"
-          >
-            <span className="font-medium">{token}</span>
-            <span className="truncate text-muted-foreground" title={tokens[token]}>
-              {tokens[token] || "-"}
-            </span>
-          </div>
-        ))}
-      </div>
-    </div>
-  )
-}
-
-function ButtonGroupShadowTable({ tokens }: { tokens: Record<string, string> }) {
-  return (
-    <div className="overflow-hidden rounded-md border border-border bg-card">
-      <div className="overflow-x-auto">
-        <table className="w-full min-w-[720px] text-sm">
-          <thead className="bg-muted text-muted-foreground">
-            <tr className="[&>th]:px-3 [&>th]:py-2 [&>th]:text-start [&>th]:font-medium">
-              <th>Token</th>
-              <th>Layers</th>
-              <th>Usage</th>
-              <th>Current value</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-border">
-            {buttonGroupShadowSpecs.map((shadow) => (
-              <tr key={shadow.token} className="[&>td]:px-3 [&>td]:py-2">
-                <td className="font-medium">{shadow.token}</td>
-                <td>{shadow.layers}</td>
-                <td>{shadow.usage}</td>
-                <td className="max-w-[24rem] truncate text-muted-foreground">
-                  {tokens[shadow.token] || "-"}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </div>
-  )
-}
-
 function getButtonGroupLabel(direction: ButtonGroupDirection) {
   return (
     buttonGroupDirections.find((item) => item.id === direction)?.text ||

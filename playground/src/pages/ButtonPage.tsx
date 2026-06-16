@@ -12,8 +12,6 @@ import {
   ColorPropertyRow,
   ComponentPageHeader,
   getTokenAlias,
-  InspectableSurface,
-  InspectorSelect,
   parseShadowLayers,
   PropertyRow,
   PropertySection,
@@ -53,7 +51,6 @@ const buttonDocNavItems = [
   { label: "Examples", href: "#button-examples" },
   { label: "Composition", href: "#button-composition" },
   { label: "API Reference", href: "#button-api" },
-  { label: "Inspector", href: "#button-inspector" },
   { label: "Visual Reference", href: "#button-matrix" },
 ] satisfies DocsAnchorNavItem[]
 
@@ -143,14 +140,14 @@ const buttonAsChildExampleCode = `<Button asChild>
 </Button>`
 
 const buttonRtlExampleCode = `<div dir="rtl" className="flex flex-wrap items-center gap-3">
-  <Button>إرسال</Button>
+  <Button>\u0625\u0631\u0633\u0627\u0644</Button>
   <Button variant="outline">
-    متابعة
+    \u0645\u062a\u0627\u0628\u0639\u0629
     <ArrowRightIcon data-icon="inline-end" data-rtl-flip="true" />
   </Button>
   <Button variant="danger">
     <Trash2Icon data-icon="inline-start" />
-    حذف
+    \u062d\u0630\u0641
   </Button>
 </div>`
 
@@ -267,7 +264,9 @@ export function ButtonPage({
         description="Accessible action primitive with copyable install commands, usage snippets, examples, composition guidance, API references, RTL behavior, and the existing Banhaten visual audit."
       />
 
-      <div className="-mt-4 mb-8 flex flex-wrap gap-2">
+      <ButtonDocsPreview />
+
+      <div className="mb-8 mt-8 flex flex-wrap gap-2">
         <SummaryChip label="Variants" value={String(buttonVariants.length)} />
         <SummaryChip label="States" value={String(buttonStates.length)} />
         <SummaryChip
@@ -275,19 +274,16 @@ export function ButtonPage({
           value={String(buttonSizes.filter((size) => !size.id.startsWith("icon")).length)}
         />
         <SummaryChip label="RTL" value="Ready" tone="success" />
-        <SummaryChip label="Audit" value="Computed" tone="neutral" />
       </div>
 
       <DocsAnchorNav items={buttonDocNavItems} />
 
-      <ButtonDocsPreview />
       <ButtonInstallationDocs />
       <ButtonUsageDocs />
       <ButtonExamplesDocs />
       <ButtonCompositionDocs />
       <ButtonApiReference />
-      <ButtonZoomInspector direction={direction} tokens={tokens} />
-
+      
       <section id="button-matrix" className="border-b border-border py-8">
         <SectionHeader
           title="Visual Reference"
@@ -399,14 +395,7 @@ export function ButtonPage({
         </div>
       </section>
 
-      <section id="button-audit" className="pt-8">
-        <SectionHeader
-          title="Shadow Reference"
-          description="Reusable button elevation, focus, and pressed-state shadow tokens resolved from the active CSS contract."
-        />
-        <ShadowAudit tokens={tokens} />
-      </section>
-    </section>
+          </section>
   )
 }
 
@@ -415,34 +404,56 @@ function ButtonDocsPreview() {
     <DocsSection
       id="button-preview"
       title="Preview"
-      description="The common Button compositions are shown first, with the production snippet beside the rendered component."
+      description="Button starts with stacked live examples immediately: English first, then Arabic and RTL behavior."
     >
-      <DocsExampleCard
-        id="button-main-example"
-        title="Default Button Set"
-        description="Primary, outline, danger, and loading actions with icon placement attributes."
-        code={buttonPreviewCode}
-        defaultView="preview"
-      >
-        <div className="flex flex-wrap items-center gap-3">
-          <Button>
-            <PlusIcon data-icon="inline-start" />
-            New item
-          </Button>
-          <Button variant="outline">
-            Continue
-            <ArrowRightIcon data-icon="inline-end" data-rtl-flip="true" />
-          </Button>
-          <Button variant="danger">
-            <Trash2Icon data-icon="inline-start" />
-            Delete
-          </Button>
-          <Button disabled aria-busy="true">
-            <Spinner data-icon="inline-start" />
-            Loading
-          </Button>
-        </div>
-      </DocsExampleCard>
+      <div className="grid gap-5">
+        <DocsExampleCard
+          id="button-main-example"
+          title="Default Button Set"
+          description="Primary, outline, danger, and loading actions with icon placement attributes."
+          code={buttonPreviewCode}
+          defaultView="preview"
+        >
+          <div className="flex flex-wrap items-center gap-3">
+            <Button>
+              <PlusIcon data-icon="inline-start" />
+              New item
+            </Button>
+            <Button variant="outline">
+              Continue
+              <ArrowRightIcon data-icon="inline-end" data-rtl-flip="true" />
+            </Button>
+            <Button variant="danger">
+              <Trash2Icon data-icon="inline-start" />
+              Delete
+            </Button>
+            <Button disabled aria-busy="true">
+              <Spinner data-icon="inline-start" />
+              Loading
+            </Button>
+          </div>
+        </DocsExampleCard>
+
+        <DocsExampleCard
+          id="button-arabic-example"
+          title="Arabic And RTL"
+          description="Arabic labels are visible in the first preview, with inherited direction and mirrored directional icons."
+          code={buttonRtlExampleCode}
+          defaultView="preview"
+        >
+          <div dir="rtl" className="flex flex-wrap items-center gap-3">
+            <Button>إرسال</Button>
+            <Button variant="outline">
+              متابعة
+              <ArrowRightIcon data-icon="inline-end" data-rtl-flip="true" />
+            </Button>
+            <Button variant="danger">
+              <Trash2Icon data-icon="inline-start" />
+              حذف
+            </Button>
+          </div>
+        </DocsExampleCard>
+      </div>
     </DocsSection>
   )
 }
@@ -707,392 +718,6 @@ function ButtonApiReference() {
     </DocsSection>
   )
 }
-
-function ButtonZoomInspector({
-  direction,
-  tokens,
-}: {
-  direction: Direction
-  tokens: Record<string, string>
-}) {
-  const [variant, setVariant] = React.useState<ButtonVariant["id"]>("default")
-  const [state, setState] = React.useState<ButtonState["id"]>("default")
-  const [size, setSize] = React.useState<ButtonSize["id"]>("default")
-  const [previewDirection, setPreviewDirection] =
-    React.useState<Direction>(direction)
-  const [zoom, setZoom] = React.useState(1.75)
-  const [showCss, setShowCss] = React.useState(false)
-  const [openSelect, setOpenSelect] = React.useState<string | null>(null)
-  const selectedVariant =
-    buttonVariants.find((item) => item.id === variant) || buttonVariants[0]
-  const selectedState =
-    buttonStates.find((item) => item.id === state) || buttonStates[0]
-  const selectedSize =
-    buttonSizes.find((item) => item.id === size) || buttonSizes[2]
-  const stateAttr = state === "default" ? undefined : state
-  const isDisabled = state === "disabled"
-  const previewLabel = selectedVariant.label
-  const shadowToken = getButtonShadowToken(selectedVariant, state)
-  const appearance = getButtonVisualTokens(variant, state)
-  const cssSample = [
-    `variant="${variant}"`,
-    `size="${size}"`,
-    stateAttr ? `data-state="${stateAttr}"` : undefined,
-    previewDirection === "rtl" ? `dir="rtl"` : undefined,
-  ]
-    .filter(Boolean)
-    .join(" ")
-  const zoomMin = 1
-  const zoomMax = 4
-  const updateZoom = (nextValue: number) => {
-    setZoom(Math.min(zoomMax, Math.max(zoomMin, Number(nextValue.toFixed(2)))))
-  }
-  const resetPreview = () => {
-    setVariant("default")
-    setState("default")
-    setSize("default")
-    setPreviewDirection(direction)
-    setZoom(1.75)
-    setOpenSelect(null)
-  }
-
-  React.useEffect(() => {
-    setPreviewDirection(direction)
-  }, [direction])
-
-  return (
-    <section id="button-inspector" className="border-b border-border pb-10">
-      <SectionHeader
-        title="Interactive Inspector"
-        description="Use the controls to inspect one installed button variant, then copy the same composition pattern from the code block."
-      />
-
-      <div className="mt-6 grid gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(18rem,0.38fr)]">
-        <div className="min-w-0 overflow-hidden rounded-lg border border-border bg-background">
-          <div className="border-b border-border px-4 py-4">
-            <div className="flex flex-wrap items-start justify-between gap-3">
-              <div>
-                <h3 className="text-sm font-medium">Button Canvas</h3>
-                <p className="mt-0.5 text-xs text-muted-foreground">
-                  {selectedVariant.label} / {selectedState.label} / {selectedSize.label} / {previewDirection.toUpperCase()}
-                </p>
-              </div>
-              <Button type="button" variant="ghost" size="sm" onClick={resetPreview}>
-                <RotateCcwIcon data-icon="inline-start" />
-                Reset
-              </Button>
-            </div>
-
-            <div className="mt-5 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-              <InspectorSelect
-                label="Variant"
-                controlSize="md"
-                open={openSelect === "variant"}
-                onOpenChange={(open) => setOpenSelect(open ? "variant" : null)}
-                value={variant}
-                onChange={(value) => setVariant(value as ButtonVariant["id"])}
-                options={buttonVariants.map((item) => ({
-                  value: item.id,
-                  label: item.label,
-                }))}
-              />
-              <InspectorSelect
-                label="State"
-                controlSize="md"
-                open={openSelect === "state"}
-                onOpenChange={(open) => setOpenSelect(open ? "state" : null)}
-                value={state}
-                onChange={(value) => setState(value as ButtonState["id"])}
-                options={buttonStates.map((item) => ({
-                  value: item.id,
-                  label: item.label,
-                }))}
-              />
-              <InspectorSelect
-                label="Size"
-                controlSize="md"
-                open={openSelect === "size"}
-                onOpenChange={(open) => setOpenSelect(open ? "size" : null)}
-                value={size}
-                onChange={(value) => setSize(value as ButtonSize["id"])}
-                options={buttonSizes
-                  .filter((item) => !item.id.startsWith("icon"))
-                  .map((item) => ({
-                    value: item.id,
-                    label: item.label,
-                  }))}
-              />
-              <InspectorSelect
-                label="Direction"
-                controlSize="md"
-                open={openSelect === "direction"}
-                onOpenChange={(open) => setOpenSelect(open ? "direction" : null)}
-                value={previewDirection}
-                onChange={(value) => setPreviewDirection(value as Direction)}
-                options={(["ltr", "rtl"] as Direction[]).map((item) => ({
-                  value: item,
-                  label: item.toUpperCase(),
-                }))}
-              />
-            </div>
-          </div>
-
-          <div className="p-4 md:p-6">
-            <div className="relative min-h-[22rem] select-none overflow-auto rounded-md border border-border bg-background">
-              <div className="absolute end-4 top-4 z-10 flex items-center gap-2">
-                <Button
-                  aria-disabled={zoom <= zoomMin}
-                  aria-label="Decrease preview zoom"
-                  className={zoom <= zoomMin ? "cursor-not-allowed opacity-50" : undefined}
-                  onMouseDown={(event) => event.preventDefault()}
-                  onClick={(event) => {
-                    event.preventDefault()
-                    if (zoom <= zoomMin) {
-                      return
-                    }
-                    updateZoom(zoom - 0.25)
-                  }}
-                  size="icon-sm"
-                  type="button"
-                  variant="outline"
-                >
-                  <MinusIcon />
-                </Button>
-                <Button
-                  aria-disabled={zoom >= zoomMax}
-                  aria-label="Increase preview zoom"
-                  className={zoom >= zoomMax ? "cursor-not-allowed opacity-50" : undefined}
-                  onMouseDown={(event) => event.preventDefault()}
-                  onClick={(event) => {
-                    event.preventDefault()
-                    if (zoom >= zoomMax) {
-                      return
-                    }
-                    updateZoom(zoom + 0.25)
-                  }}
-                  size="icon-sm"
-                  type="button"
-                  variant="outline"
-                >
-                  <PlusIcon />
-                </Button>
-              </div>
-
-              <div className="flex min-h-[22rem] items-center justify-center p-10">
-                <div
-                  className="grid place-items-center"
-                  style={{
-                    height: `${112 * zoom}px`,
-                    width: `${280 * zoom}px`,
-                  }}
-                >
-                  <InspectableSurface className="grid size-full place-items-center" scale={zoom}>
-                    <div
-                      className="inline-flex"
-                      data-inspection-content="true"
-                      dir={previewDirection}
-                      style={{
-                        transform: `scale(${zoom})`,
-                        transformOrigin: "center",
-                      }}
-                    >
-                      <Button
-                        data-audit-button
-                        data-state={stateAttr}
-                        data-variant={variant}
-                        data-size={size}
-                        disabled={isDisabled}
-                        variant={variant}
-                        size={size}
-                      >
-                        {variant === "danger" || variant === "soft-danger" ? (
-                          <Trash2Icon data-icon="inline-start" />
-                        ) : (
-                          <PlusIcon data-icon="inline-start" />
-                        )}
-                        {previewLabel}
-                        <ArrowRightIcon data-icon="inline-end" data-rtl-flip="true" />
-                      </Button>
-                    </div>
-                  </InspectableSurface>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <ButtonFigmaPropertiesPanel
-          appearance={appearance}
-          cssSample={cssSample}
-          previewDirection={previewDirection}
-          previewLabel={previewLabel}
-          selectedSize={selectedSize}
-          selectedState={selectedState}
-          selectedVariant={selectedVariant}
-          setShowCss={setShowCss}
-          shadowToken={shadowToken}
-          showCss={showCss}
-          tokens={tokens}
-        />
-      </div>
-    </section>
-  )
-}
-
-function ButtonFigmaPropertiesPanel({
-  appearance,
-  selectedVariant,
-  selectedState,
-  selectedSize,
-  previewDirection,
-  shadowToken,
-  tokens,
-  showCss,
-  setShowCss,
-  cssSample,
-  previewLabel,
-}: {
-  appearance: ButtonVisualTokens
-  selectedVariant: ButtonVariant
-  selectedState: ButtonState
-  selectedSize: ButtonSize
-  previewDirection: Direction
-  shadowToken: string
-  tokens: Record<string, string>
-  showCss: boolean
-  setShowCss: React.Dispatch<React.SetStateAction<boolean>>
-  cssSample: string
-  previewLabel: string
-}) {
-  const radiusToken = "--bh-control-default"
-  const radiusValue =
-    resolveTokenValue(tokens, radiusToken) ||
-    resolveTokenValue(tokens, "--radius")
-  const shadowValue =
-    shadowToken === "none" ? "none" : resolveTokenValue(tokens, shadowToken)
-  const shadowAlias =
-    shadowToken === "none" ? "none" : getTokenAlias(tokens, shadowToken)
-  const shadowLayers = parseShadowLayers(shadowValue)
-
-  return (
-    <aside className="min-w-0 rounded-lg border border-border bg-background">
-      <div className="border-b border-border px-4 py-3">
-        <div className="flex items-start justify-between gap-3">
-          <div>
-            <h3 className="text-sm font-semibold">Figma Properties</h3>
-            <p className="mt-1 text-xs text-muted-foreground">
-              Selected node: Button
-            </p>
-          </div>
-          <span className="rounded-md border border-border bg-muted px-2 py-1 text-xs font-medium text-muted-foreground">
-            Inspect
-          </span>
-        </div>
-      </div>
-
-      <div className="grid gap-4 p-4">
-        <PropertySection title="Component">
-          <PropertyRow label="Name" value="Button" />
-          <PropertyRow label="Variant" value={`${selectedVariant.label} (${selectedVariant.id})`} />
-          <PropertyRow label="State" value={selectedState.label} />
-          <PropertyRow label="Size" value={`${selectedSize.label} / ${selectedSize.expectedHeight}`} />
-          <PropertyRow label="Direction" value={previewDirection.toUpperCase()} />
-        </PropertySection>
-
-        <PropertySection title="Fill">
-          <ColorPropertyRow
-            label="Fill"
-            name={appearance.fill.name}
-            token={appearance.fill.token}
-            value={resolveTokenValue(tokens, appearance.fill.token)}
-          />
-          <ColorPropertyRow
-            label="Text"
-            name={appearance.text.name}
-            token={appearance.text.token}
-            value={resolveTokenValue(tokens, appearance.text.token)}
-          />
-          {appearance.opacity && (
-            <PropertyRow
-              label="Opacity"
-              value={resolveTokenValue(tokens, appearance.opacity.token)}
-              token={appearance.opacity.token}
-            />
-          )}
-        </PropertySection>
-
-        <PropertySection title="Stroke">
-          <ColorPropertyRow
-            label="Stroke"
-            name={appearance.stroke.name}
-            token={appearance.stroke.token}
-            value={resolveTokenValue(tokens, appearance.stroke.token)}
-          />
-          <PropertyRow label="Width" value={appearance.stroke.width} />
-        </PropertySection>
-
-        <PropertySection title="Effects">
-          <PropertyRow label="Token" value={shadowToken} />
-          <ShadowLayerList layers={shadowLayers} />
-          <ShadowRawDetails alias={shadowAlias} value={shadowValue} />
-        </PropertySection>
-
-        <PropertySection title="Geometry">
-          <PropertyRow label="Height" value={selectedSize.expectedHeight} />
-          <PropertyRow label="Padding X" value={selectedSize.expectedPadding} />
-          <PropertyRow label="Radius" value={radiusValue} token={radiusToken} />
-          <PropertyRow label="Gap" value="4px" />
-          <PropertyRow label="Icon" value="20px" />
-        </PropertySection>
-
-        <PropertySection title="Typography">
-          <PropertyRow
-            label="Family"
-            value={resolveTokenValue(tokens, "--bh-font-family")}
-            token="--bh-font-family"
-          />
-          <PropertyRow
-            label="Size"
-            value={resolveTokenValue(tokens, "--bh-text-button-font-size")}
-            token="--bh-text-button-font-size"
-          />
-          <PropertyRow
-            label="Line"
-            value={resolveTokenValue(tokens, "--bh-text-button-line-height")}
-            token="--bh-text-button-line-height"
-          />
-          <PropertyRow
-            label="Weight"
-            value={resolveTokenValue(tokens, "--bh-text-button-font-weight")}
-            token="--bh-text-button-font-weight"
-          />
-        </PropertySection>
-
-        <Button
-          className="w-full"
-          type="button"
-          variant="outline"
-          size="sm"
-          onClick={() => setShowCss((value) => !value)}
-        >
-          <Code2Icon data-icon="inline-start" />
-          {showCss ? "Hide Code" : "Show Code"}
-        </Button>
-
-        {showCss && (
-          <pre className="max-h-48 overflow-auto rounded-md bg-muted p-3 text-xs leading-5 text-muted-foreground">
-            {`<Button ${cssSample}>
-  <PlusIcon data-icon="inline-start" />
-  ${previewLabel}
-  <ArrowRightIcon data-icon="inline-end" data-rtl-flip />
-</Button>`}
-          </pre>
-        )}
-      </div>
-    </aside>
-  )
-}
-
 type ButtonTokenRef = {
   name: string
   token: string

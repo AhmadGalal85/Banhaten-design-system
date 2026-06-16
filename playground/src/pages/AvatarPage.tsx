@@ -4,14 +4,9 @@ import {
   PlusIcon,
 } from "lucide-react"
 import {
-  ComponentInspector,
   ComponentPageHeader,
-  ControlGroup,
-  InspectorPropertyRows,
   PropertySection,
   SectionHeader,
-  ZoomControl,
-  ZoomStage,
 } from "./shared/inspector"
 import { RegistryComponentDocs } from "./shared/registry-docs"
 import {
@@ -36,8 +31,7 @@ export function AvatarPage({ tokens }: { tokens: Record<string, string> }) {
                 />
 
       <RegistryComponentDocs componentId="avatar" />
-                <AvatarZoomInspector tokens={tokens} />
-    
+                    
                 <SectionHeader
                   title="Avatar"
                   description="Image, fallback, badge, grouped users, count indicators, size scale, and RTL-safe overlap."
@@ -164,79 +158,5 @@ export function AvatarPage({ tokens }: { tokens: Record<string, string> }) {
                   </div>
                 </div>
               </section>
-  )
-}
-
-function AvatarZoomInspector({ tokens }: { tokens: Record<string, string> }) {
-  const [size, setSize] = React.useState(avatarSizes[1].id)
-  const [zoom, setZoom] = React.useState(2.2)
-  const selectedSize = avatarSizes.find((item) => item.id === size) || avatarSizes[1]
-
-  return (
-    <ComponentInspector
-      id="avatar-inspector"
-      description="Inspect one avatar size at a larger scale with fallback typography, badge placement, badge shadow, and radius."
-      canvasTitle="Avatar Canvas"
-      canvasSummary={`${selectedSize.label} / ${selectedSize.expectedSize}`}
-      selectedNode="Avatar"
-      controls={
-        <>
-          <ControlGroup label="Size">
-            {avatarSizes.map((item) => (
-              <Button
-                key={item.id}
-                type="button"
-                variant={size === item.id ? "default" : "outline"}
-                size="sm"
-                onClick={() => setSize(item.id)}
-              >
-                {item.label}
-              </Button>
-            ))}
-          </ControlGroup>
-          <ZoomControl value={zoom} onChange={setZoom} min={1} max={4} />
-        </>
-      }
-      properties={
-        <>
-          <PropertySection title="Component">
-            <InspectorPropertyRows
-              rows={[
-                ["Size", selectedSize.label],
-                ["Fallback", "AG"],
-                ["Badge", "Shown"],
-              ]}
-            />
-          </PropertySection>
-
-          <PropertySection title="Geometry">
-            <InspectorPropertyRows
-              rows={[
-                ["Avatar size", selectedSize.expectedSize],
-                ["Radius", tokens["--radius"] || "9999px"],
-                ["Badge shadow", tokens["--shadow-avatar-badge"] || "-"],
-              ]}
-            />
-          </PropertySection>
-
-          <PropertySection title="Typography">
-            <InspectorPropertyRows
-              rows={[
-                ["Fallback font", selectedSize.fallbackFont],
-                ["Muted fill", tokens["--muted"] || "-"],
-                ["Muted text", tokens["--muted-foreground"] || "-"],
-              ]}
-            />
-          </PropertySection>
-        </>
-      }
-    >
-      <ZoomStage zoom={zoom} baseWidth={160} baseHeight={120}>
-        <Avatar data-audit-avatar data-size={size} size={size}>
-          <AvatarFallback size={size}>AG</AvatarFallback>
-          <AvatarBadge />
-        </Avatar>
-      </ZoomStage>
-    </ComponentInspector>
   )
 }

@@ -7,14 +7,9 @@ import {
   type ProgressSliderTone,
 } from "@/components/ui/progress-slider"
 import {
-  ComponentInspector,
   ComponentPageHeader,
-  ControlGroup,
-  InspectorPropertyRows,
   PropertySection,
   SectionHeader,
-  ZoomControl,
-  ZoomStage,
   type Direction,
 } from "./shared/inspector"
 import { RegistryComponentDocs } from "./shared/registry-docs"
@@ -42,8 +37,7 @@ export function ProgressSliderPage({
 
       <RegistryComponentDocs componentId="progress-slider" />
 
-      <ProgressSliderZoomInspector direction={direction} tokens={tokens} />
-
+      
       <section id="progress-slider-tones" className="border-b border-border py-8">
         <SectionHeader
           title="Tones"
@@ -118,200 +112,9 @@ export function ProgressSliderPage({
         </div>
       </section>
 
-      <section id="progress-slider-tokens" className="pt-8">
-        <SectionHeader
-          title="Progress Slider Tokens"
-          description="Component aliases and resolved design-system tokens used by Progress Slider."
-        />
-        <div className="mt-5 rounded-md border border-border bg-card p-4">
-          <div className="grid gap-2 text-xs md:grid-cols-2">
-            {progressSliderTokenNames.map((token) => (
-              <div
-                key={token}
-                className="grid grid-cols-[15rem_minmax(0,1fr)] gap-3"
-              >
-                <span className="font-medium">{token}</span>
-                <span
-                  className="truncate text-muted-foreground"
-                  title={tokens[token]}
-                >
-                  {tokens[token] || "-"}
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-    </section>
+          </section>
   )
 }
-
-function ProgressSliderZoomInspector({
-  direction,
-  tokens,
-}: {
-  direction: Direction
-  tokens: Record<string, string>
-}) {
-  const [tone, setTone] = React.useState<ProgressSliderTone>("brand")
-  const [size, setSize] = React.useState<ProgressSliderSize>("default")
-  const [state, setState] = React.useState<ProgressSliderState>("default")
-  const [showTicks, setShowTicks] = React.useState(true)
-  const [previewDirection, setPreviewDirection] =
-    React.useState<Direction>(direction)
-  const [zoom, setZoom] = React.useState(1.8)
-  const [value, setValue] = React.useState(45)
-
-  React.useEffect(() => {
-    setPreviewDirection(direction)
-  }, [direction])
-
-  const disabled = state === "disabled"
-  const focused = state === "focused"
-
-  return (
-    <ComponentInspector
-      id="progress-slider-inspector"
-      description="Inspect one progress slider at a larger scale, including tone, size, direction, ticks, disabled state, and focus shadow."
-      canvasTitle="Progress Slider Canvas"
-      canvasSummary={`${tone} / ${size} / ${previewDirection.toUpperCase()}`}
-      selectedNode="ProgressSlider"
-      controls={
-        <>
-          <ControlGroup label="Tone">
-            {progressSliderTones.map((item) => (
-              <Button
-                key={item.id}
-                type="button"
-                variant={tone === item.id ? "default" : "outline"}
-                size="sm"
-                onClick={() => setTone(item.id)}
-              >
-                {item.label}
-              </Button>
-            ))}
-          </ControlGroup>
-
-          <ControlGroup label="Size">
-            {progressSliderSizes.map((item) => (
-              <Button
-                key={item.id}
-                type="button"
-                variant={size === item.id ? "default" : "outline"}
-                size="sm"
-                onClick={() => setSize(item.id)}
-              >
-                {item.label}
-              </Button>
-            ))}
-          </ControlGroup>
-
-          <ControlGroup label="State">
-            {progressSliderStates.map((item) => (
-              <Button
-                key={item.id}
-                type="button"
-                variant={state === item.id ? "default" : "outline"}
-                size="sm"
-                onClick={() => setState(item.id)}
-              >
-                {item.label}
-              </Button>
-            ))}
-          </ControlGroup>
-
-          <ControlGroup label="Direction">
-            {(["ltr", "rtl"] as Direction[]).map((item) => (
-              <Button
-                key={item}
-                type="button"
-                variant={previewDirection === item ? "default" : "outline"}
-                size="sm"
-                onClick={() => setPreviewDirection(item)}
-              >
-                {item.toUpperCase()}
-              </Button>
-            ))}
-          </ControlGroup>
-
-          <ControlGroup label="Options">
-            <Button
-              type="button"
-              variant={showTicks ? "default" : "outline"}
-              size="sm"
-              onClick={() => setShowTicks((current) => !current)}
-            >
-              Ticks
-            </Button>
-          </ControlGroup>
-
-          <ZoomControl value={zoom} onChange={setZoom} min={1} max={3} />
-        </>
-      }
-      properties={
-        <>
-          <PropertySection title="Component">
-            <InspectorPropertyRows
-              rows={[
-                ["Value", String(value)],
-                ["Tone", tone],
-                ["Size", size],
-                ["State", state],
-                ["Direction", previewDirection.toUpperCase()],
-                ["Ticks", showTicks ? "True" : "False"],
-              ]}
-            />
-          </PropertySection>
-
-          <PropertySection title="Geometry">
-            <InspectorPropertyRows
-              rows={[
-                ["Width md", tokens["--bh-progress-slider-width-md"] || "-"],
-                ["Width lg", tokens["--bh-progress-slider-width-lg"] || "-"],
-                ["Height md", tokens["--bh-progress-slider-height-md"] || "-"],
-                ["Height lg", tokens["--bh-progress-slider-height-lg"] || "-"],
-                ["Radius", tokens["--bh-progress-slider-radius"] || "-"],
-              ]}
-            />
-          </PropertySection>
-
-          <PropertySection title="Effects">
-            <InspectorPropertyRows
-              rows={[
-                ["Focus shadow", tokens["--shadow-progress-slider-thumb-focus"] || "-"],
-              ]}
-            />
-          </PropertySection>
-        </>
-      }
-    >
-      <ZoomStage
-        zoom={zoom}
-        direction={previewDirection}
-        baseWidth={560}
-        baseHeight={130}
-      >
-        <div className="flex min-h-full items-center justify-center" dir={previewDirection}>
-          <ProgressSlider
-            aria-label="Inspect progress slider"
-            className={
-              focused
-                ? "[&_[data-slot=progress-slider-thumb]]:shadow-[var(--shadow-progress-slider-thumb-focus)]"
-                : undefined
-            }
-            disabled={disabled}
-            onValueChange={setValue}
-            showTicks={showTicks}
-            size={size}
-            tone={tone}
-            value={value}
-          />
-        </div>
-      </ZoomStage>
-    </ComponentInspector>
-  )
-}
-
 function PreviewCard({
   children,
   label,

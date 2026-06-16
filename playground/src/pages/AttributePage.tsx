@@ -20,15 +20,10 @@ import {
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
-  ComponentInspector,
   ComponentPageHeader,
-  ControlGroup,
-  InspectorPropertyRows,
   PropertySection,
   SectionHeader,
   SummaryChip,
-  ZoomControl,
-  ZoomStage,
   type Direction,
 } from "./shared/inspector"
 import {
@@ -54,7 +49,6 @@ const attributeDocNavItems = [
   { label: "Examples", href: "#attribute-examples" },
   { label: "Composition", href: "#attribute-composition" },
   { label: "API Reference", href: "#attribute-api" },
-  { label: "Inspector", href: "#attribute-inspector" },
   { label: "Visual Reference", href: "#attribute-matrix" },
 ] satisfies DocsAnchorNavItem[]
 
@@ -247,8 +241,7 @@ export function AttributePage({
         <SummaryChip label="Densities" value={String(attributeDensities.length)} />
         <SummaryChip label="Examples" value={String(attributeExamples.length)} />
         <SummaryChip label="RTL" value="Ready" tone="success" />
-        <SummaryChip label="Tokens" value="Only" tone="neutral" />
-      </div>
+              </div>
 
       <DocsAnchorNav items={attributeDocNavItems} />
 
@@ -258,8 +251,7 @@ export function AttributePage({
       <AttributeExamplesDocs />
       <AttributeCompositionDocs />
       <AttributeApiReference />
-      <AttributeZoomInspector direction={direction} tokens={tokens} />
-      <AttributeVisualReference />
+            <AttributeVisualReference />
     </section>
   )
 }
@@ -383,146 +375,6 @@ function AttributeApiReference() {
     </DocsSection>
   )
 }
-
-function AttributeZoomInspector({
-  direction,
-  tokens,
-}: {
-  direction: Direction
-  tokens: Record<string, string>
-}) {
-  const [layout, setLayout] = React.useState<AttributeLayout>("inline")
-  const [density, setDensity] = React.useState<AttributeDensity>("default")
-  const [dividers, setDividers] = React.useState(false)
-  const [bordered, setBordered] = React.useState(false)
-  const [zoom, setZoom] = React.useState(1.5)
-  const selectedLayout =
-    attributeLayouts.find((item) => item.id === layout) || attributeLayouts[0]
-  const selectedDensity =
-    attributeDensities.find((item) => item.id === density) ||
-    attributeDensities[1]
-
-  return (
-    <section id="attribute-inspector" className="border-b border-border py-8">
-      <ComponentInspector
-        id="attribute-inspector-panel"
-        description="Inspect one Attribute card at a larger scale with layout, density, optional separators, and bordered row treatment."
-        canvasTitle="Attribute Canvas"
-        canvasSummary={`${selectedLayout.label} / ${selectedDensity.label}`}
-        selectedNode="Attribute"
-        controls={
-          <>
-            <ControlGroup label="Layout">
-              {attributeLayouts.map((item) => (
-                <Button
-                  key={item.id}
-                  type="button"
-                  variant={layout === item.id ? "default" : "outline"}
-                  size="sm"
-                  onClick={() => setLayout(item.id)}
-                >
-                  {item.label}
-                </Button>
-              ))}
-            </ControlGroup>
-            <ControlGroup label="Density">
-              {attributeDensities.map((item) => (
-                <Button
-                  key={item.id}
-                  type="button"
-                  variant={density === item.id ? "default" : "outline"}
-                  size="sm"
-                  onClick={() => setDensity(item.id)}
-                >
-                  {item.label}
-                </Button>
-              ))}
-            </ControlGroup>
-            <ControlGroup label="Frame">
-              <Button
-                type="button"
-                variant={dividers ? "default" : "outline"}
-                size="sm"
-                onClick={() => setDividers((value) => !value)}
-              >
-                Dividers
-              </Button>
-              <Button
-                type="button"
-                variant={bordered ? "default" : "outline"}
-                size="sm"
-                onClick={() => setBordered((value) => !value)}
-              >
-                Bordered
-              </Button>
-            </ControlGroup>
-            <ZoomControl value={zoom} onChange={setZoom} />
-          </>
-        }
-        properties={
-          <>
-            <PropertySection title="Component">
-              <InspectorPropertyRows
-                rows={[
-                  ["Layout", selectedLayout.label],
-                  ["Density", selectedDensity.label],
-                  ["Direction", direction.toUpperCase()],
-                  ["Dividers", dividers ? "true" : "false"],
-                  ["Bordered", bordered ? "true" : "false"],
-                ]}
-              />
-            </PropertySection>
-
-            <PropertySection title="Tokens">
-              <InspectorPropertyRows
-                rows={[
-                  ["Surface", tokens["--bh-bg-default"] || "-"],
-                  ["Border", tokens["--bh-border-subtle"] || "-"],
-                  ["Radius", tokens["--bh-radius-2xl-12"] || "-"],
-                  ["Row padding", selectedDensity.rowPadding],
-                  ["Label width", "220px"],
-                ]}
-              />
-            </PropertySection>
-          </>
-        }
-      >
-        <ZoomStage zoom={zoom} baseWidth={520} baseHeight={420}>
-          <div dir={direction} className="w-[520px]">
-            <AttributeCard>
-              <AttributeHeader
-                title="Company profile"
-                description="Inspectable description-list component."
-                icon={<BriefcaseBusinessIcon aria-hidden="true" />}
-              />
-              <AttributeList
-                bordered={bordered}
-                density={density}
-                dividers={dividers}
-                layout={layout}
-              >
-                <AttributeItem label="Name">Acme Corporation</AttributeItem>
-                <AttributeItem label="Type">Business</AttributeItem>
-                <AttributeItem label="Website">
-                  <AttributeLink href="#attribute">acme.com</AttributeLink>
-                </AttributeItem>
-                <AttributeItem label="Status">
-                  <Badge color="green" type="dot">
-                    Active
-                  </Badge>
-                </AttributeItem>
-                <AttributeItem label="Founded" fullSpan={layout === "two-column"}>
-                  May 14, 2012
-                </AttributeItem>
-              </AttributeList>
-            </AttributeCard>
-          </div>
-        </ZoomStage>
-      </ComponentInspector>
-    </section>
-  )
-}
-
 function AttributeVisualReference() {
   return (
     <section id="attribute-matrix" className="pt-8">
@@ -548,20 +400,7 @@ function AttributeVisualReference() {
         <RtlAttributeCard />
       </div>
 
-      <div className="mt-8 rounded-md border border-border bg-card p-4">
-        <h3 className="text-sm font-semibold">Token Coverage</h3>
-        <div className="mt-3 flex flex-wrap gap-2">
-          {attributeTokenNames.map((token) => (
-            <span
-              key={token}
-              className="rounded-md border border-border bg-background px-2 py-1 text-xs text-muted-foreground"
-            >
-              {token}
-            </span>
-          ))}
-        </div>
-      </div>
-    </section>
+          </section>
   )
 }
 

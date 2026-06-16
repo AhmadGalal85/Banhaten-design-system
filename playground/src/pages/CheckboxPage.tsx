@@ -1,14 +1,9 @@
 import * as React from "react"
 import { UserIcon } from "lucide-react"
 import {
-  ComponentInspector,
   ComponentPageHeader,
-  ControlGroup,
-  InspectorPropertyRows,
   PropertySection,
   SectionHeader,
-  ZoomControl,
-  ZoomStage,
   type Direction,
 } from "./shared/inspector"
 import { RegistryComponentDocs } from "./shared/registry-docs"
@@ -35,8 +30,7 @@ export function CheckboxPage({ tokens }: { tokens: Record<string, string> }) {
 
       <RegistryComponentDocs componentId="checkbox" />
 
-      <CheckboxZoomInspector tokens={tokens} />
-
+      
       <section id="checkbox-control" className="border-b border-border pb-8">
         <SectionHeader
           title="Primitive"
@@ -125,228 +119,12 @@ export function CheckboxPage({ tokens }: { tokens: Record<string, string> }) {
         </div>
       </section>
 
-      <section id="checkbox-tokens" className="pt-8">
-        <SectionHeader
-          title="Checkbox Tokens"
-          description="Component aliases and resolved design-system tokens used by the primitive and card."
-        />
-        <div className="mt-5 rounded-md border border-border bg-card p-4">
-          <div className="grid gap-2 text-xs md:grid-cols-2">
-            {checkboxTokenNames.map((token) => (
-              <div
-                key={token}
-                className="grid grid-cols-[13rem_minmax(0,1fr)] gap-3"
-              >
-                <span className="font-medium">{token}</span>
-                <span
-                  className="truncate text-muted-foreground"
-                  title={tokens[token]}
-                >
-                  {tokens[token] || "-"}
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-    </section>
+          </section>
   )
 }
 
 type CheckboxInspectorMode = "primitive" | "card"
 type CheckboxInspectorControlPosition = "start" | "end"
-
-function CheckboxZoomInspector({ tokens }: { tokens: Record<string, string> }) {
-  const [mode, setMode] = React.useState<CheckboxInspectorMode>("card")
-  const [state, setState] =
-    React.useState<CheckboxCardState["id"]>("selected")
-  const [controlPosition, setControlPosition] =
-    React.useState<CheckboxInspectorControlPosition>("end")
-  const [showMedia, setShowMedia] = React.useState(true)
-  const [previewDirection, setPreviewDirection] =
-    React.useState<Direction>("ltr")
-  const [zoom, setZoom] = React.useState(2)
-  const selectedState =
-    checkboxCardStates.find((item) => item.id === state) ||
-    checkboxCardStates[2]
-  const checked = state === "selected"
-  const disabled = state === "disabled"
-
-  return (
-    <ComponentInspector
-      id="checkbox-inspector"
-      description="Inspect the checkbox primitive or the checkbox card at a larger scale, including state, control placement, direction, geometry, typography, and shadows."
-      canvasTitle="Checkbox Canvas"
-      canvasSummary={`${mode} / ${selectedState.label} / ${previewDirection.toUpperCase()}`}
-      selectedNode={mode === "card" ? "Checkbox Card" : "Checkbox"}
-      controls={
-        <>
-          <ControlGroup label="Mode">
-            {(["card", "primitive"] as CheckboxInspectorMode[]).map((item) => (
-              <Button
-                key={item}
-                type="button"
-                variant={mode === item ? "default" : "outline"}
-                size="sm"
-                onClick={() => setMode(item)}
-              >
-                {item === "card" ? "Card" : "Primitive"}
-              </Button>
-            ))}
-          </ControlGroup>
-
-          <ControlGroup label="State">
-            {checkboxCardStates.map((item) => (
-              <Button
-                key={item.id}
-                type="button"
-                variant={state === item.id ? "default" : "outline"}
-                size="sm"
-                onClick={() => setState(item.id)}
-              >
-                {item.label}
-              </Button>
-            ))}
-          </ControlGroup>
-
-          <ControlGroup label="Control">
-            {(["end", "start"] as CheckboxInspectorControlPosition[]).map(
-              (item) => (
-                <Button
-                  key={item}
-                  type="button"
-                  variant={controlPosition === item ? "default" : "outline"}
-                  size="sm"
-                  disabled={mode === "primitive"}
-                  onClick={() => setControlPosition(item)}
-                >
-                  {item === "end" ? "End" : "Start"}
-                </Button>
-              )
-            )}
-          </ControlGroup>
-
-          <ControlGroup label="Media">
-            {[true, false].map((item) => (
-              <Button
-                key={String(item)}
-                type="button"
-                variant={showMedia === item ? "default" : "outline"}
-                size="sm"
-                disabled={mode === "primitive"}
-                onClick={() => setShowMedia(item)}
-              >
-                {item ? "Shown" : "Hidden"}
-              </Button>
-            ))}
-          </ControlGroup>
-
-          <ControlGroup label="Direction">
-            {(["ltr", "rtl"] as Direction[]).map((item) => (
-              <Button
-                key={item}
-                type="button"
-                variant={previewDirection === item ? "default" : "outline"}
-                size="sm"
-                onClick={() => setPreviewDirection(item)}
-              >
-                {item.toUpperCase()}
-              </Button>
-            ))}
-          </ControlGroup>
-
-          <ZoomControl value={zoom} onChange={setZoom} min={1} max={4} />
-        </>
-      }
-      properties={
-        <>
-          <PropertySection title="Component">
-            <InspectorPropertyRows
-              rows={[
-                ["Mode", mode === "card" ? "Checkbox Card" : "Primitive"],
-                ["State", selectedState.label],
-                ["Checked", checked ? "True" : "False"],
-                ["Disabled", disabled ? "True" : "False"],
-                ["Direction", previewDirection.toUpperCase()],
-                [
-                  "Control",
-                  mode === "card"
-                    ? controlPosition === "end"
-                      ? "Inline end"
-                      : "Inline start"
-                    : "Centered",
-                ],
-              ]}
-            />
-          </PropertySection>
-
-          <PropertySection title="Geometry">
-            <InspectorPropertyRows
-              rows={[
-                ["Root size", tokens["--bh-checkbox-root-size"] || "-"],
-                ["Control size", tokens["--bh-checkbox-control-size"] || "-"],
-                ["Icon size", tokens["--bh-checkbox-icon-size"] || "-"],
-                ["Control radius", tokens["--bh-checkbox-control-radius"] || "-"],
-                ["Card width", tokens["--bh-checkbox-card-width"] || "-"],
-                ["Card radius", tokens["--bh-checkbox-card-radius"] || "-"],
-                ["Card padding", tokens["--bh-checkbox-card-padding"] || "-"],
-                ["Card gap", tokens["--bh-checkbox-card-gap"] || "-"],
-              ]}
-            />
-          </PropertySection>
-
-          <PropertySection title="Typography">
-            <InspectorPropertyRows
-              rows={[
-                ["Label", "Body/body-md (base)/medium"],
-                ["Description", "Body/body-sm/regular"],
-              ]}
-            />
-          </PropertySection>
-
-          <PropertySection title="Effects">
-            <InspectorPropertyRows
-              rows={[
-                ["Control shadow", tokens["--shadow-checkbox-control"] || "-"],
-                ["Card shadow", tokens["--shadow-checkbox-card"] || "-"],
-                ["Focus shadow", tokens["--shadow-checkbox-focus"] || "-"],
-              ]}
-            />
-          </PropertySection>
-        </>
-      }
-    >
-      <ZoomStage
-        zoom={zoom}
-        direction={previewDirection}
-        baseWidth={mode === "card" ? 420 : 96}
-        baseHeight={mode === "card" ? 150 : 72}
-      >
-        {mode === "card" ? (
-          <CheckboxCard
-            data-audit-checkbox
-            checked={checked}
-            controlPosition={controlPosition}
-            disabled={disabled}
-            label="Label"
-            description="checkbox card description"
-            media={showMedia ? <UserLineIcon /> : undefined}
-          />
-        ) : (
-          <div className="flex min-h-[3rem] items-center justify-center">
-            <Checkbox
-              data-audit-checkbox
-              checked={checked}
-              disabled={disabled}
-              aria-label="Inspect checkbox"
-            />
-          </div>
-        )}
-      </ZoomStage>
-    </ComponentInspector>
-  )
-}
-
 function CheckboxCardStatePreview({ state }: { state: CheckboxCardState }) {
   return (
     <div className="rounded-md border border-border bg-card p-4">

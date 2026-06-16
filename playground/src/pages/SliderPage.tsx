@@ -9,15 +9,10 @@ import {
   type SliderVariant,
 } from "@/components/ui/slider"
 import {
-  ComponentInspector,
   ComponentPageHeader,
-  ControlGroup,
-  InspectorPropertyRows,
   PropertySection,
   SectionHeader,
   SummaryChip,
-  ZoomControl,
-  ZoomStage,
   type Direction,
 } from "./shared/inspector"
 import {
@@ -47,7 +42,6 @@ const sliderDocNavItems = [
   { label: "Examples", href: "#slider-examples" },
   { label: "Composition", href: "#slider-composition" },
   { label: "API Reference", href: "#slider-api" },
-  { label: "Inspector", href: "#slider-inspector" },
   { label: "Visual Reference", href: "#slider-matrix" },
 ] satisfies DocsAnchorNavItem[]
 
@@ -280,11 +274,9 @@ export function SliderPage({
       <SliderExamplesDocs />
       <SliderCompositionDocs />
       <SliderApiReference />
-      <SliderZoomInspector direction={direction} tokens={tokens} />
-      <SliderVisualReference />
+            <SliderVisualReference />
       <SliderRtlExamples />
-      <SliderTokenReference tokens={tokens} />
-    </section>
+          </section>
   )
 }
 
@@ -566,236 +558,6 @@ function SliderApiReference() {
 }
 
 type SliderInspectorMode = SliderValueMode | "pill" | "vertical"
-
-function SliderZoomInspector({
-  direction,
-  tokens,
-}: {
-  direction: Direction
-  tokens: Record<string, string>
-}) {
-  const [mode, setMode] = React.useState<SliderInspectorMode>("single")
-  const [tone, setTone] = React.useState<SliderTone>("brand")
-  const [size, setSize] = React.useState<SliderSize>("default")
-  const [variant, setVariant] = React.useState<SliderVariant>("default")
-  const [indicator, setIndicator] =
-    React.useState<SliderIndicator>("upper-tooltip")
-  const [disabled, setDisabled] = React.useState(false)
-  const [showTicks, setShowTicks] = React.useState(false)
-  const [previewDirection, setPreviewDirection] =
-    React.useState<Direction>(direction)
-  const [zoom, setZoom] = React.useState(1.7)
-  const [value, setValue] = React.useState(() => getModeValues(mode))
-
-  React.useEffect(() => {
-    setValue(getModeValues(mode))
-    setVariant(mode === "pill" ? "pill" : "default")
-    setShowTicks(mode === "pill")
-    setIndicator(mode === "range" ? "lower-text" : mode === "pill" ? "none" : "upper-tooltip")
-    setTone("brand")
-  }, [mode])
-
-  React.useEffect(() => {
-    setPreviewDirection(direction)
-  }, [direction])
-
-  const orientation = mode === "vertical" ? "vertical" : "horizontal"
-  const selectedModeLabel = getModeLabel(mode)
-  const renderedVariant = orientation === "vertical" ? "default" : variant
-
-  return (
-    <ComponentInspector
-      id="slider-inspector"
-      description="Inspect one slider at a larger scale, including value mode, indicator, tone, size, variant, direction, disabled state, ticks, geometry, and focus tokens."
-      canvasTitle="Slider Canvas"
-      canvasSummary={`${selectedModeLabel} / ${indicator} / ${previewDirection.toUpperCase()}`}
-      selectedNode="Slider"
-      controls={
-        <>
-          <ControlGroup label="Mode">
-            {(["single", "range", "multi", "pill", "vertical"] as SliderInspectorMode[]).map(
-              (item) => (
-                <Button
-                  key={item}
-                  type="button"
-                  variant={mode === item ? "default" : "outline"}
-                  size="sm"
-                  onClick={() => setMode(item)}
-                >
-                  {getModeLabel(item)}
-                </Button>
-              )
-            )}
-          </ControlGroup>
-
-          <ControlGroup label="Indicator">
-            {sliderIndicators.map((item) => (
-              <Button
-                key={item.id}
-                type="button"
-                variant={indicator === item.id ? "default" : "outline"}
-                size="sm"
-                disabled={renderedVariant === "pill"}
-                onClick={() => setIndicator(item.id)}
-              >
-                {item.label}
-              </Button>
-            ))}
-          </ControlGroup>
-
-          <ControlGroup label="Tone">
-            {sliderTones.map((item) => (
-              <Button
-                key={item.id}
-                type="button"
-                variant={tone === item.id ? "default" : "outline"}
-                size="sm"
-                onClick={() => setTone(item.id)}
-              >
-                {item.label}
-              </Button>
-            ))}
-          </ControlGroup>
-
-          <ControlGroup label="Size">
-            {sliderSizes.map((item) => (
-              <Button
-                key={item.id}
-                type="button"
-                variant={size === item.id ? "default" : "outline"}
-                size="sm"
-                onClick={() => setSize(item.id)}
-              >
-                {item.label}
-              </Button>
-            ))}
-          </ControlGroup>
-
-          <ControlGroup label="Variant">
-            {sliderVariants.map((item) => (
-              <Button
-                key={item.id}
-                type="button"
-                variant={renderedVariant === item.id ? "default" : "outline"}
-                size="sm"
-                disabled={mode === "vertical"}
-                onClick={() => setVariant(item.id)}
-              >
-                {item.label}
-              </Button>
-            ))}
-          </ControlGroup>
-
-          <ControlGroup label="Options">
-            <Button
-              type="button"
-              variant={showTicks ? "default" : "outline"}
-              size="sm"
-              disabled={mode === "vertical"}
-              onClick={() => setShowTicks((current) => !current)}
-            >
-              Ticks
-            </Button>
-            <Button
-              type="button"
-              variant={disabled ? "default" : "outline"}
-              size="sm"
-              onClick={() => setDisabled((current) => !current)}
-            >
-              Disabled
-            </Button>
-          </ControlGroup>
-
-          <ControlGroup label="Direction">
-            {(["ltr", "rtl"] as Direction[]).map((item) => (
-              <Button
-                key={item}
-                type="button"
-                variant={previewDirection === item ? "default" : "outline"}
-                size="sm"
-                onClick={() => setPreviewDirection(item)}
-              >
-                {item.toUpperCase()}
-              </Button>
-            ))}
-          </ControlGroup>
-
-          <ZoomControl value={zoom} onChange={setZoom} min={1} max={3} />
-        </>
-      }
-      properties={
-        <>
-          <PropertySection title="Component">
-            <InspectorPropertyRows
-              rows={[
-                ["Mode", selectedModeLabel],
-                ["Value", value.join(", ")],
-                ["Indicator", indicator],
-                ["Tone", tone],
-                ["Variant", renderedVariant],
-                ["Size", size],
-                ["Direction", previewDirection.toUpperCase()],
-                ["Disabled", disabled ? "True" : "False"],
-              ]}
-            />
-          </PropertySection>
-
-          <PropertySection title="Geometry">
-            <InspectorPropertyRows
-              rows={[
-                ["Width", tokens["--bh-slider-width"] || "-"],
-                ["Track", tokens["--bh-slider-track-size-md"] || "-"],
-                ["Thumb", tokens["--bh-slider-thumb-size-md"] || "-"],
-                ["Thumb ring", tokens["--bh-slider-thumb-ring-width-md"] || "-"],
-                ["Indicator gap", tokens["--bh-slider-indicator-gap"] || "-"],
-                ["Radius", tokens["--bh-slider-track-radius"] || "-"],
-              ]}
-            />
-          </PropertySection>
-
-          <PropertySection title="Effects">
-            <InspectorPropertyRows
-              rows={[
-                ["Thumb shadow", tokens["--shadow-slider-thumb"] || "-"],
-                ["Focus shadow", tokens["--shadow-slider-thumb-focus"] || "-"],
-                ["Tooltip shadow", tokens["--shadow-slider-tooltip"] || "-"],
-              ]}
-            />
-          </PropertySection>
-        </>
-      }
-    >
-      <ZoomStage
-        zoom={zoom}
-        direction={previewDirection}
-        baseWidth={orientation === "vertical" ? 140 : 560}
-        baseHeight={orientation === "vertical" ? 240 : 180}
-      >
-        <div
-          className="flex min-h-full items-center justify-center"
-          dir={previewDirection}
-        >
-          <Slider
-            aria-label="Inspect slider"
-            ariaLabels={value.map((_, index) => `Inspect slider thumb ${index + 1}`)}
-            disabled={disabled}
-            indicator={indicator}
-            max={100}
-            min={0}
-            onValueChange={setValue}
-            orientation={orientation}
-            showTicks={showTicks && orientation === "horizontal"}
-            size={size}
-            tone={tone}
-            value={value}
-            variant={renderedVariant}
-          />
-        </div>
-      </ZoomStage>
-    </ComponentInspector>
-  )
-}
-
 function SliderVisualReference() {
   return (
     <section id="slider-matrix" className="border-b border-border py-8">
@@ -950,36 +712,6 @@ function SliderRtlExamples() {
     </section>
   )
 }
-
-function SliderTokenReference({ tokens }: { tokens: Record<string, string> }) {
-  return (
-    <section id="slider-tokens" className="pt-8">
-      <SectionHeader
-        title="Slider Tokens"
-        description="Component aliases and resolved design-system tokens used by Slider."
-      />
-      <div className="mt-5 rounded-md border border-border bg-card p-4">
-        <div className="grid gap-2 text-xs md:grid-cols-2">
-          {sliderTokenNames.map((token) => (
-            <div
-              key={token}
-              className="grid grid-cols-[14rem_minmax(0,1fr)] gap-3"
-            >
-              <span className="font-medium">{token}</span>
-              <span
-                className="truncate text-muted-foreground"
-                title={tokens[token]}
-              >
-                {tokens[token] || "-"}
-              </span>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  )
-}
-
 function PreviewCard({
   children,
   label,

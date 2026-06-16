@@ -14,15 +14,10 @@ import {
 } from "@/components/ui/modal"
 import { Button } from "@/components/ui/button"
 import {
-  ComponentInspector,
   ComponentPageHeader,
-  ControlGroup,
-  InspectorPropertyRows,
   PropertySection,
   SectionHeader,
   SummaryChip,
-  ZoomControl,
-  ZoomStage,
   type Direction,
 } from "./shared/inspector"
 import {
@@ -55,7 +50,6 @@ const modalDocNavItems = [
   { label: "Composition", href: "#modal-composition" },
   { label: "API Reference", href: "#modal-api" },
   { label: "RTL", href: "#modal-rtl-api" },
-  { label: "Inspector", href: "#modal-inspector" },
   { label: "Visual Reference", href: "#modal-matrix" },
 ] satisfies DocsAnchorNavItem[]
 
@@ -308,8 +302,7 @@ export function ModalPage({
       <ModalCompositionDocs />
       <ModalApiReference />
       <ModalRtlReference />
-      <ModalZoomInspector direction={direction} tokens={tokens} />
-      <ModalMatrixReference />
+            <ModalMatrixReference />
     </section>
   )
 }
@@ -589,146 +582,6 @@ function ModalRtlReference() {
     </DocsSection>
   )
 }
-
-function ModalZoomInspector({
-  direction,
-  tokens,
-}: {
-  direction: Direction
-  tokens: Record<string, string>
-}) {
-  const [size, setSize] = React.useState<ModalSize>("default")
-  const [previewDirection, setPreviewDirection] =
-    React.useState<ModalDirection>(direction)
-  const [showCheckbox, setShowCheckbox] = React.useState(true)
-  const [showDivider, setShowDivider] = React.useState(true)
-  const [showIcon, setShowIcon] = React.useState(true)
-  const [zoom, setZoom] = React.useState(1)
-  const selectedSize = modalSizes.find((item) => item.id === size) || modalSizes[0]
-  const width = Number.parseInt(selectedSize.width, 10)
-  const height = Number.parseInt(
-    previewDirection === "rtl" ? selectedSize.rtlHeight : selectedSize.ltrHeight,
-    10
-  )
-
-  return (
-    <ComponentInspector
-      id="modal-inspector"
-      description="Inspect one Modal with size, direction, header icon, divider, and checkbox options."
-      canvasTitle="Modal Canvas"
-      canvasSummary={`${selectedSize.label} / ${previewDirection.toUpperCase()}`}
-      selectedNode="Modal"
-      controls={
-        <>
-          <ControlGroup label="Size">
-            {modalSizes.map((item) => (
-              <Button
-                key={item.id}
-                type="button"
-                variant={size === item.id ? "default" : "outline"}
-                size="sm"
-                onClick={() => setSize(item.id)}
-              >
-                {item.label}
-              </Button>
-            ))}
-          </ControlGroup>
-          <ControlGroup label="Direction">
-            {modalDirections.map((item) => (
-              <Button
-                key={item.id}
-                type="button"
-                variant={previewDirection === item.id ? "default" : "outline"}
-                size="sm"
-                onClick={() => setPreviewDirection(item.id)}
-              >
-                {item.label}
-              </Button>
-            ))}
-          </ControlGroup>
-          <ControlGroup label="Options">
-            <Button
-              type="button"
-              variant={showIcon ? "default" : "outline"}
-              size="sm"
-              onClick={() => setShowIcon((value) => !value)}
-            >
-              Icon
-            </Button>
-            <Button
-              type="button"
-              variant={showDivider ? "default" : "outline"}
-              size="sm"
-              onClick={() => setShowDivider((value) => !value)}
-            >
-              Divider
-            </Button>
-            <Button
-              type="button"
-              variant={showCheckbox ? "default" : "outline"}
-              size="sm"
-              onClick={() => setShowCheckbox((value) => !value)}
-            >
-              Checkbox
-            </Button>
-          </ControlGroup>
-          <ZoomControl value={zoom} onChange={setZoom} min={0.5} max={1.4} />
-        </>
-      }
-      properties={
-        <>
-          <PropertySection title="Component">
-            <InspectorPropertyRows
-              rows={[
-                ["Size", `${selectedSize.label} / ${selectedSize.width}`],
-                ["Direction", previewDirection.toUpperCase()],
-                ["Node", selectedSize.nodeId],
-              ]}
-            />
-          </PropertySection>
-          <PropertySection title="Geometry">
-            <InspectorPropertyRows
-              rows={[
-                ["Width", selectedSize.width],
-                ["Height", `${height}px`],
-                ["Radius", tokens["--bh-radius-2xl-12"] || "var(--bh-radius-2xl-12)"],
-                ["Header padding", tokens["--bh-space-4xl-20"] || "var(--bh-space-4xl-20)"],
-                ["Footer gap", tokens["--bh-space-lg-10"] || "var(--bh-space-lg-10)"],
-              ]}
-            />
-          </PropertySection>
-          <PropertySection title="Tokens">
-            <InspectorPropertyRows
-              rows={[
-                ["Surface", "--bh-bg-raised"],
-                ["Border", "--bh-border-subtle"],
-                ["Title", "--bh-text-heading-sm-semibold-*"],
-                ["Body", "--bh-text-body-md-regular-*"],
-                ["Elevation", "--shadow-component-default"],
-              ]}
-            />
-          </PropertySection>
-        </>
-      }
-    >
-      <ZoomStage
-        zoom={zoom}
-        baseWidth={Math.min(width + 80, 780)}
-        baseHeight={height + 80}
-        direction={previewDirection}
-      >
-        <ModalPreviewSurface
-          dir={previewDirection}
-          showCheckbox={showCheckbox}
-          showDivider={showDivider}
-          showIcon={showIcon}
-          size={size}
-        />
-      </ZoomStage>
-    </ComponentInspector>
-  )
-}
-
 function ConfirmModalPreviewSurface({
   confirmLabel,
   description,
@@ -838,44 +691,7 @@ function ModalMatrixReference() {
           ))}
         </div>
       </div>
-      <div className="mt-5 grid gap-4 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
-        <div className="rounded-lg border border-border bg-background p-4">
-          <h3 className="text-sm font-semibold">Token Contract</h3>
-          <div className="mt-3 flex flex-wrap gap-2">
-            {modalTokenNames.map((token) => (
-              <InlineCode key={token}>{token}</InlineCode>
-            ))}
-          </div>
-        </div>
-        <DocsDataTable
-          columns={[
-            {
-              id: "node",
-              header: "Node",
-              render: (row) => <InlineCode>{row.id}</InlineCode>,
-            },
-            {
-              id: "size",
-              header: "Size",
-              render: (row) => row.size,
-            },
-            {
-              id: "dir",
-              header: "Dir",
-              render: (row) => row.dir.toUpperCase(),
-            },
-            {
-              id: "dimensions",
-              header: "Size",
-              render: (row) => `${row.width} x ${row.height}`,
-            },
-          ]}
-          getRowKey={(row) => row.id}
-          minWidth="620px"
-          rows={modalMatrixItems}
-        />
-      </div>
-    </section>
+          </section>
   )
 }
 

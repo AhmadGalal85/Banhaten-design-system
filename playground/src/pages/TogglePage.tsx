@@ -1,14 +1,9 @@
 import * as React from "react"
 import {
-  ComponentInspector,
   ComponentPageHeader,
-  ControlGroup,
-  InspectorPropertyRows,
   PropertySection,
   SectionHeader,
   SummaryChip,
-  ZoomControl,
-  ZoomStage,
   type Direction,
 } from "./shared/inspector"
 import {
@@ -41,7 +36,6 @@ const toggleDocNavItems = [
   { label: "Examples", href: "#toggle-examples" },
   { label: "Composition", href: "#toggle-composition" },
   { label: "API Reference", href: "#toggle-api" },
-  { label: "Inspector", href: "#toggle-inspector" },
   { label: "Visual Reference", href: "#toggle-matrix" },
 ] satisfies DocsAnchorNavItem[]
 
@@ -218,8 +212,7 @@ export function TogglePage({
         <SummaryChip label="States" value={String(toggleStates.length)} />
         <SummaryChip label="Icons" value="Optional" />
         <SummaryChip label="RTL" value="Ready" tone="success" />
-        <SummaryChip label="Tokens" value="Switch" tone="neutral" />
-      </div>
+              </div>
 
       <DocsAnchorNav items={toggleDocNavItems} />
 
@@ -229,8 +222,7 @@ export function TogglePage({
       <ToggleExamplesDocs />
       <ToggleCompositionDocs />
       <ToggleApiReference />
-      <ToggleZoomInspector direction={direction} tokens={tokens} />
-      <ToggleVisualReference tokens={tokens} />
+            <ToggleVisualReference tokens={tokens} />
     </section>
   )
 }
@@ -448,269 +440,6 @@ function ToggleSizeTable() {
     </div>
   )
 }
-
-function ToggleZoomInspector({
-  direction,
-  tokens,
-}: {
-  direction: Direction
-  tokens: Record<string, string>
-}) {
-  const [mode, setMode] = React.useState<"primitive" | "field">("field")
-  const [size, setSize] = React.useState<ToggleSize>("md")
-  const [checked, setChecked] = React.useState(true)
-  const [showIcon, setShowIcon] = React.useState(false)
-  const [state, setState] = React.useState<ToggleState>("default")
-  const [controlPosition, setControlPosition] =
-    React.useState<ToggleFieldControlPosition>("start")
-  const [showDescription, setShowDescription] = React.useState(true)
-  const [previewDirection, setPreviewDirection] =
-    React.useState<Direction>(direction)
-  const [zoom, setZoom] = React.useState(2)
-  const selectedSize =
-    toggleSizes.find((item) => item.id === size) || toggleSizes[1]
-  const disabled = state === "disabled"
-  const stateClassName = getToggleStateClassName(state)
-
-  React.useEffect(() => {
-    setPreviewDirection(direction)
-  }, [direction])
-
-  return (
-    <ComponentInspector
-      id="toggle-inspector"
-      description="Inspect the primitive or labeled Toggle at a larger scale, including state, icon, size, label position, direction, geometry, typography, and shadows."
-      canvasTitle="Toggle Canvas"
-      canvasSummary={`${mode} / ${selectedSize.label} / ${checked ? "Active" : "Inactive"} / ${state} / ${previewDirection.toUpperCase()}`}
-      selectedNode={mode === "field" ? "Toggle Field" : "Toggle"}
-      controls={
-        <>
-          <ControlGroup label="Mode">
-            {(["field", "primitive"] as const).map((item) => (
-              <Button
-                key={item}
-                type="button"
-                variant={mode === item ? "default" : "outline"}
-                size="sm"
-                onClick={() => setMode(item)}
-              >
-                {item === "field" ? "Field" : "Primitive"}
-              </Button>
-            ))}
-          </ControlGroup>
-
-          <ControlGroup label="Size">
-            {toggleSizes.map((item) => (
-              <Button
-                key={item.id}
-                type="button"
-                variant={size === item.id ? "default" : "outline"}
-                size="sm"
-                onClick={() => setSize(item.id)}
-              >
-                {item.label}
-              </Button>
-            ))}
-          </ControlGroup>
-
-          <ControlGroup label="State">
-            {toggleStates.map((item) => (
-              <Button
-                key={item.id}
-                type="button"
-                variant={state === item.id ? "default" : "outline"}
-                size="sm"
-                onClick={() => setState(item.id)}
-              >
-                {item.label}
-              </Button>
-            ))}
-          </ControlGroup>
-
-          <ControlGroup label="Active">
-            {[true, false].map((item) => (
-              <Button
-                key={String(item)}
-                type="button"
-                variant={checked === item ? "default" : "outline"}
-                size="sm"
-                onClick={() => setChecked(item)}
-              >
-                {item ? "True" : "False"}
-              </Button>
-            ))}
-          </ControlGroup>
-
-          <ControlGroup label="Icon">
-            {[false, true].map((item) => (
-              <Button
-                key={String(item)}
-                type="button"
-                variant={showIcon === item ? "default" : "outline"}
-                size="sm"
-                onClick={() => setShowIcon(item)}
-              >
-                {item ? "Shown" : "Hidden"}
-              </Button>
-            ))}
-          </ControlGroup>
-
-          <ControlGroup label="Field">
-            {toggleFieldControlPositions.map((item) => (
-              <Button
-                key={item.id}
-                disabled={mode === "primitive"}
-                type="button"
-                variant={controlPosition === item.id ? "default" : "outline"}
-                size="sm"
-                onClick={() => setControlPosition(item.id)}
-              >
-                {item.label}
-              </Button>
-            ))}
-            <Button
-              disabled={mode === "primitive"}
-              type="button"
-              variant={showDescription ? "default" : "outline"}
-              size="sm"
-              onClick={() => setShowDescription((value) => !value)}
-            >
-              Text
-            </Button>
-          </ControlGroup>
-
-          <ControlGroup label="Direction">
-            {(["ltr", "rtl"] as Direction[]).map((item) => (
-              <Button
-                key={item}
-                type="button"
-                variant={previewDirection === item ? "default" : "outline"}
-                size="sm"
-                onClick={() => setPreviewDirection(item)}
-              >
-                {item.toUpperCase()}
-              </Button>
-            ))}
-          </ControlGroup>
-
-          <ZoomControl value={zoom} onChange={setZoom} min={1} max={4} />
-        </>
-      }
-      properties={
-        <>
-          <PropertySection title="Component">
-            <InspectorPropertyRows
-              rows={[
-                ["Figma node", "175:23379 / 175:23443"],
-                ["Mode", mode === "field" ? "Toggle Field" : "Toggle"],
-                ["Size", `${selectedSize.label} (${selectedSize.width} x ${selectedSize.height})`],
-                ["Active", checked ? "True" : "False"],
-                ["State", state],
-                ["Direction", previewDirection.toUpperCase()],
-              ]}
-            />
-          </PropertySection>
-
-          <PropertySection title="Geometry">
-            <InspectorPropertyRows
-              rows={[
-                ["Track", `${selectedSize.width} x ${selectedSize.height}`],
-                ["Padding", tokens["--bh-menu-switch-padding"] || "-"],
-                ["Handle", selectedSize.handleSize],
-                ["Offset", selectedSize.offset],
-                ["Radius", tokens["--bh-radius-full"] || "-"],
-                ["Field gap", tokens["--bh-space-lg-10"] || "-"],
-              ]}
-            />
-          </PropertySection>
-
-          <PropertySection title="Fill">
-            <InspectorPropertyRows
-              rows={[
-                [
-                  "Track",
-                  checked
-                    ? state === "disabled"
-                      ? "--bh-interactive-switch-active-disabled"
-                      : state === "hover"
-                        ? "--bh-interactive-switch-active-hover"
-                        : "--bh-interactive-switch-active"
-                    : state === "disabled"
-                      ? "--bh-interactive-switch-disabled"
-                      : state === "hover"
-                        ? "--bh-interactive-switch-hover"
-                        : "--bh-interactive-switch-default",
-                ],
-                [
-                  "Handle",
-                  disabled
-                    ? "--bh-interactive-switch-handle-disabled"
-                    : "--bh-interactive-switch-handle",
-                ],
-                ["Icon", "--bh-content-on-light"],
-              ]}
-            />
-          </PropertySection>
-
-          <PropertySection title="Typography">
-            <InspectorPropertyRows
-              rows={[
-                ["Label", showDescription ? "Body/body-md medium" : "Body/body-md regular"],
-                ["Description", showDescription ? "Body/body-xs regular" : "-"],
-              ]}
-            />
-          </PropertySection>
-
-          <PropertySection title="Effects">
-            <InspectorPropertyRows
-              rows={[
-                ["Handle shadow", tokens["--shadow-component-default"] || "-"],
-                ["Focus ring", tokens["--shadow-social-button-focus-ring"] || "-"],
-              ]}
-            />
-          </PropertySection>
-        </>
-      }
-    >
-      <ZoomStage
-        zoom={zoom}
-        direction={previewDirection}
-        baseWidth={mode === "field" ? 360 : 120}
-        baseHeight={mode === "field" ? 120 : 80}
-      >
-        {mode === "field" ? (
-          <ToggleField
-            checked={checked}
-            className={controlPosition === "end" ? "w-56" : undefined}
-            controlPosition={controlPosition}
-            description={
-              showDescription ? getToggleDescription(previewDirection) : undefined
-            }
-            disabled={disabled}
-            label={getToggleLabel(previewDirection)}
-            onCheckedChange={setChecked}
-            showIcon={showIcon}
-            size={size}
-            toggleClassName={stateClassName}
-          />
-        ) : (
-          <div className="flex min-h-12 items-center justify-center">
-            <Toggle
-              aria-label="Inspect toggle"
-              checked={checked}
-              className={stateClassName}
-              disabled={disabled}
-              onCheckedChange={setChecked}
-              showIcon={showIcon}
-              size={size}
-            />
-          </div>
-        )}
-      </ZoomStage>
-    </ComponentInspector>
-  )
-}
-
 function ToggleVisualReference({ tokens }: { tokens: Record<string, string> }) {
   return (
     <section id="toggle-matrix" className="pt-8">
@@ -758,8 +487,7 @@ function ToggleVisualReference({ tokens }: { tokens: Record<string, string> }) {
           </div>
         </div>
 
-        <ToggleTokenTable tokens={tokens} />
-      </div>
+              </div>
     </section>
   )
 }
@@ -786,28 +514,6 @@ function ToggleStatePreview({
     />
   )
 }
-
-function ToggleTokenTable({ tokens }: { tokens: Record<string, string> }) {
-  return (
-    <div className="rounded-md border border-border bg-card p-4">
-      <h3 className="text-sm font-semibold">Toggle Tokens</h3>
-      <div className="mt-4 grid gap-2 text-xs">
-        {toggleTokenNames.map((token) => (
-          <div
-            key={token}
-            className="grid grid-cols-[14rem_minmax(0,1fr)] gap-3"
-          >
-            <span className="font-medium">{token}</span>
-            <span className="truncate text-muted-foreground" title={tokens[token]}>
-              {tokens[token] || "-"}
-            </span>
-          </div>
-        ))}
-      </div>
-    </div>
-  )
-}
-
 function getToggleStateClassName(state: ToggleState) {
   if (state === "hover") {
     return "[&[data-state=unchecked]]:bg-[var(--bh-interactive-switch-hover)] [&[data-state=checked]]:bg-[var(--bh-interactive-switch-active-hover)]"

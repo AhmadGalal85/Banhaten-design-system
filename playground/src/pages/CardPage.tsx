@@ -1,14 +1,9 @@
 import * as React from "react"
 import {
-  ComponentInspector,
   ComponentPageHeader,
-  ControlGroup,
-  InspectorPropertyRows,
   PropertySection,
   SectionHeader,
   SummaryChip,
-  ZoomControl,
-  ZoomStage,
   type Direction,
 } from "./shared/inspector"
 import {
@@ -61,7 +56,6 @@ const cardDocNavItems = [
   { label: "Examples", href: "#card-examples" },
   { label: "Composition", href: "#card-composition" },
   { label: "API Reference", href: "#card-api" },
-  { label: "Inspector", href: "#card-inspector" },
   { label: "Visual Reference", href: "#card-matrix" },
 ] satisfies DocsAnchorNavItem[]
 
@@ -192,8 +186,7 @@ export function CardPage({
         <SummaryChip label="Types" value={String(cardTypes.length)} />
         <SummaryChip label="Breakpoints" value={String(cardBreakpoints.length)} />
         <SummaryChip label="RTL" value="Ready" tone="success" />
-        <SummaryChip label="Tokens" value="Only" tone="neutral" />
-      </div>
+              </div>
 
       <DocsAnchorNav items={cardDocNavItems} />
 
@@ -203,10 +196,8 @@ export function CardPage({
       <CardExamplesDocs />
       <CardCompositionDocs />
       <CardApiReference />
-      <CardZoomInspector direction={direction} tokens={tokens} />
-      <CardVisualMatrix />
-      <CardTokenReference tokens={tokens} />
-    </section>
+            <CardVisualMatrix />
+          </section>
   )
 }
 
@@ -360,227 +351,6 @@ function CardApiReference() {
     </DocsSection>
   )
 }
-
-function CardZoomInspector({
-  direction,
-  tokens,
-}: {
-  direction: Direction
-  tokens: Record<string, string>
-}) {
-  const [orientation, setOrientation] =
-    React.useState<CardOrientation>("vertical")
-  const [type, setType] = React.useState<CardType>("leading-image")
-  const [breakpoint, setBreakpoint] = React.useState<CardBreakpoint>("desktop")
-  const [previewDirection, setPreviewDirection] =
-    React.useState<Direction>(direction)
-  const [showFooter, setShowFooter] = React.useState(true)
-  const [showMoreButton, setShowMoreButton] = React.useState(true)
-  const [zoom, setZoom] = React.useState(1)
-  const availableTypes = cardTypes.filter((item) =>
-    item.orientations.includes(orientation)
-  )
-  const selectedOrientation =
-    cardOrientations.find((item) => item.id === orientation) ||
-    cardOrientations[0]
-  const selectedBreakpoint =
-    cardBreakpoints.find((item) => item.id === breakpoint) ||
-    cardBreakpoints[0]
-
-  React.useEffect(() => {
-    setPreviewDirection(direction)
-  }, [direction])
-
-  React.useEffect(() => {
-    if (!availableTypes.some((item) => item.id === type)) {
-      setType("leading-image")
-    }
-  }, [availableTypes, type])
-
-  return (
-    <ComponentInspector
-      id="card-inspector"
-      description="Inspect one Card at a larger scale, including orientation, image type, breakpoint, direction, footer, surface tokens, and typography."
-      canvasTitle="Card Canvas"
-      canvasSummary={`${orientation} / ${type} / ${breakpoint} / ${previewDirection.toUpperCase()}`}
-      selectedNode="Card"
-      controls={
-        <>
-          <ControlGroup label="Orientation">
-            {cardOrientations.map((item) => (
-              <Button
-                key={item.id}
-                type="button"
-                variant={orientation === item.id ? "default" : "outline"}
-                size="sm"
-                onClick={() => setOrientation(item.id)}
-              >
-                {item.label}
-              </Button>
-            ))}
-          </ControlGroup>
-
-          <ControlGroup label="Type">
-            {availableTypes.map((item) => (
-              <Button
-                key={item.id}
-                type="button"
-                variant={type === item.id ? "default" : "outline"}
-                size="sm"
-                onClick={() => setType(item.id)}
-              >
-                {item.label}
-              </Button>
-            ))}
-          </ControlGroup>
-
-          <ControlGroup label="Breakpoint">
-            {cardBreakpoints.map((item) => (
-              <Button
-                key={item.id}
-                type="button"
-                variant={breakpoint === item.id ? "default" : "outline"}
-                size="sm"
-                onClick={() => setBreakpoint(item.id)}
-              >
-                {item.label}
-              </Button>
-            ))}
-          </ControlGroup>
-
-          <ControlGroup label="Direction">
-            {(["ltr", "rtl"] as Direction[]).map((item) => (
-              <Button
-                key={item}
-                type="button"
-                variant={previewDirection === item ? "default" : "outline"}
-                size="sm"
-                onClick={() => setPreviewDirection(item)}
-              >
-                {item.toUpperCase()}
-              </Button>
-            ))}
-          </ControlGroup>
-
-          <ControlGroup label="Content">
-            <Button
-              type="button"
-              variant={showFooter ? "default" : "outline"}
-              size="sm"
-              onClick={() => setShowFooter((value) => !value)}
-            >
-              Footer
-            </Button>
-            <Button
-              type="button"
-              variant={showMoreButton ? "default" : "outline"}
-              size="sm"
-              onClick={() => setShowMoreButton((value) => !value)}
-            >
-              Menu
-            </Button>
-          </ControlGroup>
-
-          <ZoomControl value={zoom} onChange={setZoom} min={0.5} max={2} />
-        </>
-      }
-      properties={
-        <>
-          <PropertySection title="Component">
-            <InspectorPropertyRows
-              rows={[
-                ["Figma node", selectedOrientation.figmaNode],
-                ["Orientation", orientation],
-                ["Type", type],
-                ["Breakpoint", breakpoint],
-                ["Direction", previewDirection.toUpperCase()],
-              ]}
-            />
-          </PropertySection>
-
-          <PropertySection title="Geometry">
-            <InspectorPropertyRows
-              rows={[
-                [
-                  "Width",
-                  orientation === "horizontal"
-                    ? selectedBreakpoint.horizontalWidth
-                    : selectedBreakpoint.verticalWidth,
-                ],
-                ["Radius", tokens["--bh-radius-3xl-16"] || "-"],
-                [
-                  "Padding",
-                  orientation === "horizontal" && breakpoint === "desktop"
-                    ? tokens["--bh-space-6xl-32"] || "-"
-                    : breakpoint === "mobile"
-                      ? tokens["--bh-space-4xl-20"] || "-"
-                      : tokens["--bh-space-5xl-24"] || "-",
-                ],
-                [
-                  "Media",
-                  orientation === "horizontal" && breakpoint === "desktop"
-                    ? "480px wide"
-                    : breakpoint === "mobile"
-                      ? "240px high"
-                      : "280px high",
-                ],
-              ]}
-            />
-          </PropertySection>
-
-          <PropertySection title="Typography">
-            <InspectorPropertyRows
-              rows={[
-                ["Title", "Heading/heading-sm/semibold"],
-                [
-                  "Subtitle",
-                  breakpoint === "mobile"
-                    ? "Body/body-md/regular"
-                    : "Body/body-lg/regular",
-                ],
-                [
-                  "Description",
-                  orientation === "horizontal" && breakpoint === "desktop"
-                    ? "Body/body-lg/regular"
-                    : "Body/body-md/regular",
-                ],
-              ]}
-            />
-          </PropertySection>
-
-          <PropertySection title="Tokens">
-            <InspectorPropertyRows
-              rows={[
-                ["Surface", tokens["--bh-bg-raised"] || "-"],
-                ["Border", tokens["--bh-border-subtle"] || "-"],
-                ["Text", tokens["--bh-content-default"] || "-"],
-                ["Subtle text", tokens["--bh-content-subtle"] || "-"],
-              ]}
-            />
-          </PropertySection>
-        </>
-      }
-    >
-      <ZoomStage
-        zoom={zoom}
-        direction={previewDirection}
-        baseWidth={orientation === "horizontal" && breakpoint === "desktop" ? 1080 : 500}
-        baseHeight={orientation === "horizontal" ? 380 : type === "full-image" ? 380 : 560}
-      >
-        <CardPreview
-          breakpoint={breakpoint}
-          dataAudit
-          direction={previewDirection}
-          orientation={orientation}
-          showFooter={showFooter}
-          showMoreButton={showMoreButton}
-          type={type}
-        />
-      </ZoomStage>
-    </ComponentInspector>
-  )
-}
-
 function CardVisualMatrix() {
   const cases: {
     breakpoint?: CardBreakpoint
@@ -645,41 +415,6 @@ function CardVisualMatrix() {
     </section>
   )
 }
-
-function CardTokenReference({ tokens }: { tokens: Record<string, string> }) {
-  const rows = cardTokenNames.map((token) => ({
-    token,
-    value: tokens[token] || "-",
-  }))
-
-  return (
-    <section id="card-tokens" className="pt-8">
-      <SectionHeader
-        title="Token Reference"
-        description="Card is built from existing Banhaten surface, border, radius, spacing, typography, content, and Button tokens."
-      />
-      <DocsDataTable
-        columns={[
-          {
-            id: "token",
-            header: "Token",
-            render: (row) => <InlineCode>{row.token}</InlineCode>,
-          },
-          {
-            id: "value",
-            header: "Current value",
-            cellClassName: "text-muted-foreground",
-            render: (row) => row.value,
-          },
-        ]}
-        getRowKey={(row) => row.token}
-        minWidth="680px"
-        rows={rows}
-      />
-    </section>
-  )
-}
-
 function CardPreview({
   breakpoint = "desktop",
   className,

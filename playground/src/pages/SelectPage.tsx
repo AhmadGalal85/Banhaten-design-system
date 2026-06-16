@@ -1,13 +1,8 @@
 import * as React from "react"
 import {
-  ComponentInspector,
   ComponentPageHeader,
-  ControlGroup,
-  InspectorPropertyRows,
   PropertySection,
   SectionHeader,
-  ZoomControl,
-  ZoomStage,
   type Direction,
 } from "./shared/inspector"
 import { RegistryComponentDocs } from "./shared/registry-docs"
@@ -57,8 +52,7 @@ export function SelectPage({
 
       <RegistryComponentDocs componentId="select" />
 
-      <SelectZoomInspector direction={direction} tokens={tokens} />
-
+      
       <section id="select-trigger-matrix" className="border-b border-border py-8">
         <SectionHeader
           title="Trigger Matrix"
@@ -153,237 +147,9 @@ export function SelectPage({
         </div>
       </section>
 
-      <section id="select-tokens" className="pt-8">
-        <SectionHeader
-          title="Tokens And Shadows"
-          description="Select dimensions, typography, menu surface, media slots, checkbox indicators, and Figma elevation aliases."
-        />
-
-        <div className="mt-5 grid gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(20rem,0.75fr)]">
-          <SelectShadowTable tokens={tokens} />
-          <SelectTokenTable tokens={tokens} />
-        </div>
-      </section>
-    </section>
+          </section>
   )
 }
-
-function SelectZoomInspector({
-  direction,
-  tokens,
-}: {
-  direction: Direction
-  tokens: Record<string, string>
-}) {
-  const [size, setSize] = React.useState<SelectSize>("lg")
-  const [variant, setVariant] = React.useState<SelectVariant>("default")
-  const [state, setState] = React.useState<SelectState>("filled")
-  const [previewDirection, setPreviewDirection] =
-    React.useState<SelectDirection>(direction)
-  const [itemType, setItemType] = React.useState<SelectItemType>("avatar")
-  const [selectionType, setSelectionType] =
-    React.useState<SelectSelectionType>("default")
-  const [itemState, setItemState] = React.useState<SelectItemState>("default")
-  const [zoom, setZoom] = React.useState(1.5)
-  const sizeSpec = selectSizes.find((item) => item.id === size) || selectSizes[0]
-  const shadowToken = getSelectShadowToken(state, variant)
-  const previewMenuOpen = state !== "disabled"
-
-  React.useEffect(() => {
-    setPreviewDirection(direction)
-  }, [direction])
-
-  return (
-    <ComponentInspector
-      id="select-inspector"
-      description="Inspect one select field at a larger scale, including trigger state, menu row type, selection style, direction, and the exact token readout."
-      canvasTitle="Select Canvas"
-      canvasSummary={`${variant} / ${size} / ${state} / ${previewDirection.toUpperCase()}`}
-      selectedNode="Select"
-      controls={
-        <>
-          <ControlGroup label="Style">
-            {selectVariants.map((item) => (
-              <Button
-                key={item.id}
-                type="button"
-                variant={variant === item.id ? "default" : "outline"}
-                size="sm"
-                onClick={() => setVariant(item.id)}
-              >
-                {item.label}
-              </Button>
-            ))}
-          </ControlGroup>
-
-          <ControlGroup label="Size">
-            {selectSizes.map((item) => (
-              <Button
-                key={item.id}
-                type="button"
-                variant={size === item.id ? "default" : "outline"}
-                size="sm"
-                onClick={() => setSize(item.id)}
-              >
-                {item.label}
-              </Button>
-            ))}
-          </ControlGroup>
-
-          <ControlGroup label="Trigger State">
-            {selectStates.map((item) => (
-              <Button
-                key={item.id}
-                type="button"
-                variant={state === item.id ? "default" : "outline"}
-                size="sm"
-                onClick={() => setState(item.id)}
-              >
-                {item.label}
-              </Button>
-            ))}
-          </ControlGroup>
-
-          <ControlGroup label="Direction">
-            {selectDirections.map((item) => (
-              <Button
-                key={item.id}
-                type="button"
-                variant={previewDirection === item.id ? "default" : "outline"}
-                size="sm"
-                onClick={() => setPreviewDirection(item.id)}
-              >
-                {item.label}
-              </Button>
-            ))}
-          </ControlGroup>
-
-          <ControlGroup label="Item Type">
-            {selectItemTypes.map((item) => (
-              <Button
-                key={item.id}
-                type="button"
-                variant={itemType === item.id ? "default" : "outline"}
-                size="sm"
-                onClick={() => setItemType(item.id)}
-              >
-                {item.label}
-              </Button>
-            ))}
-          </ControlGroup>
-
-          <ControlGroup label="Selection">
-            {selectSelectionTypes.map((item) => (
-              <Button
-                key={item.id}
-                type="button"
-                variant={selectionType === item.id ? "default" : "outline"}
-                size="sm"
-                onClick={() => setSelectionType(item.id)}
-              >
-                {item.label}
-              </Button>
-            ))}
-          </ControlGroup>
-
-          <ControlGroup label="Item State">
-            {selectItemStates.map((item) => (
-              <Button
-                key={item.id}
-                type="button"
-                variant={itemState === item.id ? "default" : "outline"}
-                size="sm"
-                onClick={() => setItemState(item.id)}
-              >
-                {item.label}
-              </Button>
-            ))}
-          </ControlGroup>
-
-          <ZoomControl value={zoom} onChange={setZoom} min={1} max={3} />
-        </>
-      }
-      properties={
-        <>
-          <PropertySection title="Component">
-            <InspectorPropertyRows
-              rows={[
-                ["Figma nodes", "473:77743 / 188:19634"],
-                ["Style", variant],
-                ["Size", size],
-                ["Trigger state", state],
-                ["Direction", previewDirection.toUpperCase()],
-                ["Item type", itemType],
-                ["Selection", selectionType],
-                ["Item state", itemState],
-              ]}
-            />
-          </PropertySection>
-
-          <PropertySection title="Geometry">
-            <InspectorPropertyRows
-              rows={[
-                ["Width", tokens["--bh-select-width"] || "-"],
-                ["Field height", `${sizeSpec.fieldHeight}px`],
-                [
-                  "Trigger padding",
-                  `${tokens["--bh-select-trigger-padding-x"] || "-"} / ${sizeSpec.triggerPaddingY}px`,
-                ],
-                ["Radius", tokens["--bh-select-trigger-radius"] || "-"],
-                ["Item height", tokens["--bh-select-item-min-height"] || "-"],
-                ["Item gap", tokens["--bh-select-item-gap"] || "-"],
-                [
-                  "Payment media",
-                  `${tokens["--bh-select-payment-width"] || "-"} / ${tokens["--bh-select-payment-height"] || "-"}`,
-                ],
-              ]}
-            />
-          </PropertySection>
-
-          <PropertySection title="Typography">
-            <InspectorPropertyRows
-              rows={[
-                ["Text style", "Body/body-md (base)/regular"],
-                ["Addon style", "Body/body-2xs/regular"],
-              ]}
-            />
-          </PropertySection>
-
-          <PropertySection title="Effects">
-            <InspectorPropertyRows
-              rows={[
-                ["Shadow token", shadowToken],
-                [
-                  "Shadow value",
-                  shadowToken === "none" ? "none" : tokens[shadowToken] || "-",
-                ],
-              ]}
-            />
-          </PropertySection>
-        </>
-      }
-    >
-      <ZoomStage
-        zoom={zoom}
-        direction={previewDirection}
-        baseWidth={420}
-        baseHeight={previewMenuOpen ? 410 : 140}
-      >
-        <SelectPreview
-          direction={previewDirection}
-          itemState={itemState}
-          itemType={itemType}
-          openMenu={previewMenuOpen}
-          selectionType={selectionType}
-          size={size}
-          state={state}
-          variant={variant}
-        />
-      </ZoomStage>
-    </ComponentInspector>
-  )
-}
-
 function SelectPreview({
   direction,
   itemState = "default",
@@ -486,59 +252,6 @@ function SelectPreview({
     </Select>
   )
 }
-
-function SelectTokenTable({ tokens }: { tokens: Record<string, string> }) {
-  return (
-    <div className="rounded-md border border-border bg-card p-4">
-      <h3 className="text-sm font-semibold">Select Tokens</h3>
-      <div className="mt-4 grid gap-2">
-        {selectTokenNames.map((token) => (
-          <div
-            key={token}
-            className="grid grid-cols-[13rem_minmax(0,1fr)] gap-3 text-xs"
-          >
-            <span className="font-medium">{token}</span>
-            <span className="truncate text-muted-foreground" title={tokens[token]}>
-              {tokens[token] || "-"}
-            </span>
-          </div>
-        ))}
-      </div>
-    </div>
-  )
-}
-
-function SelectShadowTable({ tokens }: { tokens: Record<string, string> }) {
-  return (
-    <div className="overflow-hidden rounded-md border border-border bg-card">
-      <div className="overflow-x-auto">
-        <table className="w-full min-w-[760px] text-sm">
-          <thead className="bg-muted text-muted-foreground">
-            <tr className="[&>th]:px-3 [&>th]:py-2 [&>th]:text-start [&>th]:font-medium">
-              <th>Token</th>
-              <th>Layers</th>
-              <th>Usage</th>
-              <th>Current value</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-border">
-            {selectShadowSpecs.map((shadow) => (
-              <tr key={shadow.token} className="[&>td]:px-3 [&>td]:py-2">
-                <td className="font-medium">{shadow.token}</td>
-                <td>{shadow.layers}</td>
-                <td>{shadow.usage}</td>
-                <td className="max-w-[24rem] truncate text-muted-foreground">
-                  {tokens[shadow.token] || "-"}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </div>
-  )
-}
-
 function getSelectDirectionConfig(direction: SelectDirection) {
   return (
     selectDirections.find((item) => item.id === direction) ||
@@ -555,7 +268,6 @@ function getSelectItemLabel(
       default: "\u062d\u062f\u062f",
       icon: "\u0625\u0636\u0627\u0641\u0629",
       avatar: "\u0645\u0633\u062a\u062e\u062f\u0645",
-      flag: "\u0639\u0644\u0645",
       company: "\u0634\u0631\u0643\u0629",
       payment: "\u062f\u0641\u0639",
       dot: "\u062d\u0627\u0644\u0629",
@@ -568,7 +280,6 @@ function getSelectItemLabel(
     default: directionConfig.itemLabel,
     icon: "Add item",
     avatar: "Select user",
-    flag: "Country",
     company: "Company",
     payment: "Payment method",
     dot: "Status",

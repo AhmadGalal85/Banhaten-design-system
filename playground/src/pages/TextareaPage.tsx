@@ -1,13 +1,8 @@
 import * as React from "react"
 import {
-  ComponentInspector,
   ComponentPageHeader,
-  ControlGroup,
-  InspectorPropertyRows,
   PropertySection,
   SectionHeader,
-  ZoomControl,
-  ZoomStage,
   type Direction,
 } from "./shared/inspector"
 import { RegistryComponentDocs } from "./shared/registry-docs"
@@ -84,8 +79,7 @@ export function TextareaPage({
 
       <RegistryComponentDocs componentId="textarea" omitSections={["visualReference"]} />
 
-      <TextareaZoomInspector direction={direction} tokens={tokens} />
-
+      
       <section id="textarea-matrix" className="border-b border-border py-8">
         <SectionHeader
           title="Figma Matrix"
@@ -99,183 +93,9 @@ export function TextareaPage({
         </div>
       </section>
 
-      <section id="textarea-tokens" className="pt-8">
-        <SectionHeader
-          title="Tokens And Shadows"
-          description="Textarea dimensions, typography, borders, colors, icons, tags, and the Figma Shadow/component/default effect."
-        />
-
-        <div className="mt-5 grid gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(20rem,0.75fr)]">
-          <TextareaShadowTable tokens={tokens} />
-          <TextareaTokenTable tokens={tokens} />
-        </div>
-      </section>
-    </section>
+          </section>
   )
 }
-
-function TextareaZoomInspector({
-  direction,
-  tokens,
-}: {
-  direction: Direction
-  tokens: Record<string, string>
-}) {
-  const [mode, setMode] = React.useState<TextareaMode>("default")
-  const [state, setState] = React.useState<TextareaState>("placeholder")
-  const [previewDirection, setPreviewDirection] =
-    React.useState<TextareaDirection>(direction)
-  const [hasError, setHasError] = React.useState(false)
-  const [zoom, setZoom] = React.useState(1.75)
-  const effectiveError = hasError && supportsTextareaError(state)
-  const shadowToken = state === "disabled" ? "none" : "--shadow-textarea"
-
-  React.useEffect(() => {
-    setPreviewDirection(direction)
-  }, [direction])
-
-  return (
-    <ComponentInspector
-      id="textarea-inspector"
-      description="Inspect one Textarea variant at a larger scale, including mode, state, direction, error styling, typography, and surface shadow."
-      canvasTitle="Textarea Canvas"
-      canvasSummary={`${mode} / ${state} / ${previewDirection.toUpperCase()}${effectiveError ? " / error" : ""}`}
-      selectedNode="Textarea"
-      controls={
-        <>
-          <ControlGroup label="Mode">
-            {textareaModes.map((item) => (
-              <Button
-                key={item.id}
-                type="button"
-                variant={mode === item.id ? "default" : "outline"}
-                size="sm"
-                onClick={() => setMode(item.id)}
-              >
-                {item.label}
-              </Button>
-            ))}
-          </ControlGroup>
-
-          <ControlGroup label="State">
-            {textareaStates.map((item) => (
-              <Button
-                key={item.id}
-                type="button"
-                variant={state === item.id ? "default" : "outline"}
-                size="sm"
-                onClick={() => setState(item.id)}
-              >
-                {item.label}
-              </Button>
-            ))}
-          </ControlGroup>
-
-          <ControlGroup label="Direction">
-            {textareaDirections.map((item) => (
-              <Button
-                key={item.id}
-                type="button"
-                variant={previewDirection === item.id ? "default" : "outline"}
-                size="sm"
-                onClick={() => setPreviewDirection(item.id)}
-              >
-                {item.label}
-              </Button>
-            ))}
-          </ControlGroup>
-
-          <ControlGroup label="Error">
-            <Button
-              type="button"
-              variant={!hasError ? "default" : "outline"}
-              size="sm"
-              onClick={() => setHasError(false)}
-            >
-              Off
-            </Button>
-            <Button
-              type="button"
-              variant={hasError ? "default" : "outline"}
-              size="sm"
-              disabled={!supportsTextareaError(state)}
-              onClick={() => setHasError(true)}
-            >
-              On
-            </Button>
-          </ControlGroup>
-
-          <ZoomControl value={zoom} onChange={setZoom} min={1} max={3} />
-        </>
-      }
-      properties={
-        <>
-          <PropertySection title="Component">
-            <InspectorPropertyRows
-              rows={[
-                ["Figma node", "204:38558"],
-                ["Mode", mode],
-                ["State", state],
-                ["Direction", previewDirection.toUpperCase()],
-                ["Error", effectiveError ? "On" : "Off"],
-              ]}
-            />
-          </PropertySection>
-
-          <PropertySection title="Geometry">
-            <InspectorPropertyRows
-              rows={[
-                ["Width", tokens["--bh-textarea-width"] || "-"],
-                ["Surface min height", tokens["--bh-textarea-min-height"] || "-"],
-                ["Padding", tokens["--bh-textarea-padding"] || "-"],
-                ["Gap", tokens["--bh-textarea-gap"] || "-"],
-                ["Radius", tokens["--bh-textarea-radius"] || "-"],
-              ]}
-            />
-          </PropertySection>
-
-          <PropertySection title="Typography">
-            <InspectorPropertyRows
-              rows={[
-                ["Body text", "Body/body-md (base)/regular"],
-                ["Helper text", "Body/body-xs/regular"],
-                ["Label text", "Body/body-sm/medium"],
-              ]}
-            />
-          </PropertySection>
-
-          <PropertySection title="Effects">
-            <InspectorPropertyRows
-              rows={[
-                ["Shadow token", shadowToken],
-                [
-                  "Shadow value",
-                  shadowToken === "none" ? "none" : tokens[shadowToken] || "-",
-                ],
-              ]}
-            />
-          </PropertySection>
-        </>
-      }
-    >
-      <ZoomStage
-        zoom={zoom}
-        direction={previewDirection}
-        baseWidth={440}
-        baseHeight={230}
-      >
-        <Textarea
-          {...getTextareaDemoProps(previewDirection, mode)}
-          dir={previewDirection}
-          hasError={effectiveError}
-          state={state}
-          type={mode}
-        />
-      </ZoomStage>
-    </ComponentInspector>
-  )
-}
-
 function TextareaMatrixCard({
   direction,
 }: {
@@ -374,63 +194,6 @@ function TextareaMatrixPreview({
     </div>
   )
 }
-
-function TextareaTokenTable({ tokens }: { tokens: Record<string, string> }) {
-  return (
-    <div className="rounded-md border border-border bg-card p-4">
-      <h3 className="text-sm font-semibold">Textarea Tokens</h3>
-      <div className="mt-4 grid gap-2">
-        {textareaTokenNames.map((token) => (
-          <div
-            key={token}
-            className="grid grid-cols-[13rem_minmax(0,1fr)] gap-3 text-xs"
-          >
-            <span className="font-medium">{token}</span>
-            <span className="truncate text-muted-foreground" title={tokens[token]}>
-              {tokens[token] || "-"}
-            </span>
-          </div>
-        ))}
-      </div>
-    </div>
-  )
-}
-
-function TextareaShadowTable({
-  tokens,
-}: {
-  tokens: Record<string, string>
-}) {
-  return (
-    <div className="overflow-hidden rounded-md border border-border bg-card">
-      <div className="overflow-x-auto">
-        <table className="w-full min-w-[720px] text-sm">
-          <thead className="bg-muted text-muted-foreground">
-            <tr className="[&>th]:px-3 [&>th]:py-2 [&>th]:text-start [&>th]:font-medium">
-              <th>Token</th>
-              <th>Layers</th>
-              <th>Usage</th>
-              <th>Current value</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-border">
-            {textareaShadowSpecs.map((shadow) => (
-              <tr key={shadow.token} className="[&>td]:px-3 [&>td]:py-2">
-                <td className="font-medium">{shadow.token}</td>
-                <td>{shadow.layers}</td>
-                <td>{shadow.usage}</td>
-                <td className="max-w-[24rem] truncate text-muted-foreground">
-                  {tokens[shadow.token] || "-"}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </div>
-  )
-}
-
 function supportsTextareaError(state: TextareaState) {
   return state === "placeholder" || state === "filled"
 }

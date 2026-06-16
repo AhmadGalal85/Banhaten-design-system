@@ -8,16 +8,11 @@ import {
   type ProgressSize,
 } from "@/components/ui/progress"
 import {
-  ComponentInspector,
   ComponentPageHeader,
-  ControlGroup,
-  InspectorPropertyRows,
   PropertySection,
   SectionHeader,
   SummaryChip,
   TokenReadout,
-  ZoomControl,
-  ZoomStage,
   type Direction,
 } from "./shared/inspector"
 import {
@@ -44,7 +39,6 @@ const progressDocNavItems = [
   { label: "Examples", href: "#progress-examples" },
   { label: "Composition", href: "#progress-composition" },
   { label: "API Reference", href: "#progress-api" },
-  { label: "Inspector", href: "#progress-inspector" },
   { label: "Visual Reference", href: "#progress-matrix" },
 ] satisfies DocsAnchorNavItem[]
 
@@ -312,8 +306,7 @@ export function ProgressPage({
       <ProgressExamplesDocs />
       <ProgressCompositionDocs />
       <ProgressApiReference />
-      <ProgressZoomInspector direction={direction} tokens={tokens} />
-      <ProgressVisualReference tokens={tokens} />
+            <ProgressVisualReference tokens={tokens} />
     </section>
   )
 }
@@ -535,189 +528,6 @@ function ProgressApiReference() {
     </DocsSection>
   )
 }
-
-function ProgressZoomInspector({
-  direction,
-  tokens,
-}: {
-  direction: Direction
-  tokens: Record<string, string>
-}) {
-  const [labelPosition, setLabelPosition] =
-    React.useState<ProgressLabelPosition>("top")
-  const [previewDirection, setPreviewDirection] =
-    React.useState<Direction>(direction)
-  const [showHelper, setShowHelper] = React.useState(true)
-  const [showInfo, setShowInfo] = React.useState(true)
-  const [showSpinner, setShowSpinner] = React.useState(true)
-  const [size, setSize] = React.useState<ProgressSize>("lg")
-  const [value, setValue] = React.useState(40)
-  const [zoom, setZoom] = React.useState(1.8)
-  const selectedPosition =
-    progressLabelPositions.find((item) => item.id === labelPosition) ||
-    progressLabelPositions[0]
-
-  React.useEffect(() => {
-    setPreviewDirection(direction)
-  }, [direction])
-
-  return (
-    <ComponentInspector
-      id="progress-inspector"
-      description="Inspect one Progress composition at a larger scale, including label position, size, value, options, and direction."
-      canvasTitle="Progress Canvas"
-      canvasSummary={`${selectedPosition.label} / ${size} / ${value}% / ${previewDirection.toUpperCase()}`}
-      selectedNode="Progress"
-      controls={
-        <>
-          <ControlGroup label="Label Position">
-            {progressLabelPositions.map((item) => (
-              <Button
-                key={item.id}
-                type="button"
-                variant={labelPosition === item.id ? "default" : "outline"}
-                size="sm"
-                onClick={() => setLabelPosition(item.id)}
-              >
-                {item.label}
-              </Button>
-            ))}
-          </ControlGroup>
-
-          <ControlGroup label="Size">
-            {progressSizes.map((item) => (
-              <Button
-                key={item.id}
-                type="button"
-                variant={size === item.id ? "default" : "outline"}
-                size="sm"
-                onClick={() => setSize(item.id)}
-              >
-                {item.label}
-              </Button>
-            ))}
-          </ControlGroup>
-
-          <ControlGroup label="Value">
-            {[0, 25, 40, 75, 100].map((item) => (
-              <Button
-                key={item}
-                type="button"
-                variant={value === item ? "default" : "outline"}
-                size="sm"
-                onClick={() => setValue(item)}
-              >
-                {item}%
-              </Button>
-            ))}
-          </ControlGroup>
-
-          <ControlGroup label="Direction">
-            {(["ltr", "rtl"] as Direction[]).map((item) => (
-              <Button
-                key={item}
-                type="button"
-                variant={previewDirection === item ? "default" : "outline"}
-                size="sm"
-                onClick={() => setPreviewDirection(item)}
-              >
-                {item.toUpperCase()}
-              </Button>
-            ))}
-          </ControlGroup>
-
-          <ControlGroup label="Options">
-            <Button
-              type="button"
-              variant={showInfo ? "default" : "outline"}
-              size="sm"
-              onClick={() => setShowInfo((current) => !current)}
-            >
-              Info
-            </Button>
-            <Button
-              type="button"
-              variant={showHelper ? "default" : "outline"}
-              size="sm"
-              onClick={() => setShowHelper((current) => !current)}
-            >
-              Helper
-            </Button>
-            <Button
-              type="button"
-              variant={showSpinner ? "default" : "outline"}
-              size="sm"
-              onClick={() => setShowSpinner((current) => !current)}
-            >
-              Spinner
-            </Button>
-          </ControlGroup>
-
-          <ZoomControl value={zoom} onChange={setZoom} min={1} max={3} />
-        </>
-      }
-      properties={
-        <>
-          <PropertySection title="Component">
-            <InspectorPropertyRows
-              rows={[
-                ["Figma nodes", "177:7992 / 177:8141"],
-                ["Label position", selectedPosition.label],
-                ["Size", size],
-                ["Value", `${value}%`],
-                ["Direction", previewDirection.toUpperCase()],
-              ]}
-            />
-          </PropertySection>
-
-          <PropertySection title="Geometry">
-            <InspectorPropertyRows
-              rows={[
-                ["Track height", size === "sm" ? "4px" : "8px"],
-                ["Radius", tokens["--bh-radius-full"] || "-"],
-                ["Gap", tokens["--bh-space-sm-6"] || "-"],
-                ["Icon", tokens["--bh-space-3xl-16"] || "-"],
-              ]}
-            />
-          </PropertySection>
-
-          <PropertySection title="Color">
-            <InspectorPropertyRows
-              rows={[
-                ["Fill", tokens["--bh-interactive-indicator-default"] || "-"],
-                ["Track", tokens["--bh-bg-neutral-soft"] || "-"],
-                ["Text", tokens["--bh-content-subtle"] || "-"],
-              ]}
-            />
-          </PropertySection>
-        </>
-      }
-    >
-      <ZoomStage
-        zoom={zoom}
-        direction={previewDirection}
-        baseWidth={500}
-        baseHeight={170}
-      >
-        <div className="grid min-h-full w-[320px] place-items-center" dir={previewDirection}>
-          <Progress
-            aria-label="Inspect progress"
-            helperText={showHelper ? getHelperText(previewDirection) : undefined}
-            indicator={`${value}%`}
-            label={getLabelText(previewDirection)}
-            labelPosition={labelPosition}
-            optional={getOptionalText(previewDirection)}
-            showInfo={showInfo}
-            showSpinner={showSpinner}
-            size={size}
-            value={value}
-          />
-        </div>
-      </ZoomStage>
-    </ComponentInspector>
-  )
-}
-
 function ProgressVisualReference({ tokens }: { tokens: Record<string, string> }) {
   return (
     <>
@@ -766,18 +576,7 @@ function ProgressVisualReference({ tokens }: { tokens: Record<string, string> })
         </div>
       </section>
 
-      <section id="progress-tokens" className="pt-8">
-        <SectionHeader
-          title="Progress Tokens"
-          description="Progress uses existing Banhaten color, radius, spacing, and typography tokens without adding component-only color values."
-        />
-        <div className="mt-5 rounded-md border border-border bg-card p-4">
-          <TokenReadout
-            rows={progressTokenNames.map((token) => [token, tokens[token] || "-"])}
-          />
-        </div>
-      </section>
-    </>
+          </>
   )
 }
 
