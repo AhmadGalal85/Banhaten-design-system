@@ -22,6 +22,18 @@ const gapAlternativesById: Record<string, string> = {
     "Closest look: actual Banhaten Input, Select, Textarea, RadioCard, and Button primitives inside a local raised form layout.",
   "setup-cropped-continuation":
     "Closest look: infer the cropped lower setup fields with Banhaten Select, RadioCard, and Button primitives.",
+  "room-planning-workspace-shell":
+    "Closest look: local operational shell using Banhaten raised surfaces, borders, radius, shadow, sidebar, Breadcrumbs, Tabs, and form primitives.",
+  "room-planning-sidebar-navigation":
+    "Closest look: Menu-style grouped rows with Button, Badge, icon slots, selected state, and tokenized spacing until app-sidebar navigation exists.",
+  "room-planning-breadcrumb-tabs":
+    "Closest look: Banhaten Breadcrumbs and Tabs primitives inside a local topbar composition.",
+  "room-planning-form-sections":
+    "Closest look: Banhaten Input, Select, ToggleField, Button, typography, spacing, and dividers composed into a compact two-column form.",
+  "room-planning-brand-glyphs":
+    "Closest look: Lucide icons inside tokenized brand and navigation wrappers until exact Bauhow assets are supplied.",
+  "room-planning-inferred-continuation":
+    "Closest look: infer the cropped lower room-envelope fields with Banhaten Select, Input, and Button primitives.",
   "scenic-meadow-backdrop":
     "Closest look: a tokenized CSS scenic approximation until a final raster background asset exists.",
   "floating-report-dashboard-scene":

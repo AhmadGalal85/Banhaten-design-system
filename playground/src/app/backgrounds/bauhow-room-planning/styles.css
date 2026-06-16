@@ -1,0 +1,435 @@
+.room-planning-canvas {
+  position: relative;
+  isolation: isolate;
+  width: var(--background-frame-width, 1024px);
+  height: var(--background-frame-height, 768px);
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 22% 14%, var(--bh-bg-raised), transparent 32%),
+    linear-gradient(180deg, var(--bh-bg-subtle), var(--bh-bg-neutral-subtle));
+  color: var(--bh-content-default);
+  direction: ltr;
+  font-family: var(--bh-font-family);
+}
+
+.room-planning-canvas.is-rtl {
+  direction: rtl;
+}
+
+.room-planning-canvas *,
+.room-planning-canvas *::before,
+.room-planning-canvas *::after {
+  box-sizing: border-box;
+}
+
+.room-planning-shell {
+  position: absolute;
+  inset-block-start: 54px;
+  inset-inline-start: 66px;
+  display: grid;
+  grid-template-columns: 236px minmax(0, 1fr);
+  width: 1112px;
+  height: 754px;
+  overflow: hidden;
+  border: 1px solid var(--bh-border-subtle);
+  border-radius: var(--bh-radius-3xl-16);
+  background: var(--bh-bg-raised);
+  box-shadow: var(--shadow-component-default);
+}
+
+.room-planning-sidebar {
+  position: relative;
+  min-width: 0;
+  border-inline-end: 1px solid var(--bh-border-subtle);
+  background:
+    linear-gradient(180deg, var(--bh-bg-raised), color-mix(in srgb, var(--bh-bg-raised) 92%, var(--bh-bg-subtle)));
+  padding: 23px 16px 20px;
+}
+
+.room-planning-brand {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) 24px;
+  align-items: center;
+  gap: var(--bh-space-md-8);
+  min-width: 0;
+}
+
+.room-planning-brand__mark {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border-radius: var(--bh-radius-md-6);
+  background: var(--bh-bg-brand-default);
+  color: var(--bh-content-on-brand);
+  box-shadow: var(--shadow-button-raised);
+}
+
+.room-planning-brand__mark svg {
+  width: var(--bh-space-3xl-16);
+  height: var(--bh-space-3xl-16);
+  fill: currentColor;
+  stroke-width: 3;
+}
+
+.room-planning-brand strong,
+.room-planning-section-label span,
+.room-planning-nav-row span,
+.room-planning-page-title h3,
+.room-planning-section h4,
+.room-planning-section p,
+.room-planning-completion h4,
+.room-planning-completion p {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  letter-spacing: 0;
+  text-overflow: ellipsis;
+}
+
+.room-planning-brand strong {
+  color: var(--bh-content-default);
+  font-size: var(--bh-text-body-sm-semibold-font-size);
+  font-weight: var(--bh-text-body-sm-semibold-font-weight);
+  line-height: var(--bh-text-body-sm-semibold-line-height);
+  white-space: nowrap;
+}
+
+.room-planning-brand > svg,
+.room-planning-section-label svg {
+  width: var(--bh-space-3xl-16);
+  height: var(--bh-space-3xl-16);
+  color: var(--bh-content-muted);
+  stroke-width: 2;
+}
+
+.room-planning-search-button {
+  position: absolute;
+  inset-block-start: 23px;
+  inset-inline-end: 30px;
+  color: var(--bh-content-muted);
+}
+
+.room-planning-nav {
+  display: grid;
+  gap: var(--bh-space-xxs-2);
+  margin-top: 34px;
+}
+
+.room-planning-nav--planning {
+  margin-top: var(--bh-space-sm-6);
+}
+
+.room-planning-nav-row {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--bh-space-md-8);
+  min-height: 32px;
+  border-radius: var(--bh-radius-lg-8);
+  color: var(--bh-content-subtle);
+  font-size: var(--bh-text-body-sm-medium-font-size);
+  font-weight: var(--bh-text-body-sm-medium-font-weight);
+  line-height: var(--bh-text-body-sm-medium-line-height);
+  padding-inline: var(--bh-space-sm-6) var(--bh-space-md-8);
+}
+
+.room-planning-nav-row svg {
+  width: var(--bh-space-3xl-16);
+  height: var(--bh-space-3xl-16);
+  color: var(--bh-content-muted);
+  stroke-width: 2;
+}
+
+.room-planning-nav-row span {
+  white-space: nowrap;
+}
+
+.room-planning-nav-row.is-active {
+  background: var(--bh-bg-neutral-subtle);
+  color: var(--bh-content-default);
+  font-weight: var(--bh-text-body-sm-semibold-font-weight);
+}
+
+.room-planning-nav-row.is-active svg {
+  color: var(--bh-content-subtle);
+}
+
+.room-planning-section-label {
+  display: flex;
+  align-items: center;
+  gap: var(--bh-space-xs-4);
+  margin-top: 29px;
+  color: var(--bh-content-muted);
+  padding-inline: var(--bh-space-sm-6);
+}
+
+.room-planning-section-label span {
+  color: var(--bh-content-muted);
+  font-size: var(--bh-text-body-xs-medium-font-size);
+  font-weight: var(--bh-text-body-xs-medium-font-weight);
+  line-height: var(--bh-text-body-xs-medium-line-height);
+  white-space: nowrap;
+}
+
+.room-planning-lock {
+  width: 20px;
+  height: 20px;
+  padding: 0;
+}
+
+.room-planning-lock svg {
+  width: var(--bh-space-xl-12);
+  height: var(--bh-space-xl-12);
+  color: currentColor;
+}
+
+.room-planning-main {
+  min-width: 0;
+  overflow: hidden;
+  background: var(--bh-bg-raised);
+}
+
+.room-planning-topbar {
+  display: flex;
+  height: 56px;
+  align-items: center;
+  border-bottom: 1px solid var(--bh-border-subtle);
+  background: var(--bh-bg-raised);
+  padding-inline: var(--bh-space-4xl-20) var(--bh-space-5xl-24);
+}
+
+.room-planning-topbar .ds-breadcrumbs {
+  width: 100%;
+}
+
+.room-planning-topbar .ds-breadcrumbs ol {
+  flex-wrap: nowrap;
+}
+
+.room-planning-content {
+  min-width: 0;
+}
+
+.room-planning-page-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--bh-space-xl-12);
+  height: 52px;
+  padding: 14px 22px 0;
+}
+
+.room-planning-page-title > div {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: var(--bh-space-md-8);
+}
+
+.room-planning-title-icon {
+  position: relative;
+  width: var(--bh-space-3xl-16);
+  height: var(--bh-space-3xl-16);
+  flex: 0 0 auto;
+  color: var(--bh-content-muted);
+}
+
+.room-planning-title-icon::before,
+.room-planning-title-icon::after {
+  content: "";
+  position: absolute;
+  border-radius: var(--bh-radius-xs-2);
+}
+
+.room-planning-title-icon::before {
+  inset-block-start: 3px;
+  inset-inline-start: 3px;
+  width: 5px;
+  height: 5px;
+  background: currentColor;
+  box-shadow: 6px 6px 0 currentColor;
+  opacity: var(--bh-opacity-60);
+}
+
+.room-planning-title-icon::after {
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  width: 3px;
+  height: 3px;
+  background: currentColor;
+  opacity: var(--bh-opacity-30);
+}
+
+.room-planning-page-title h3 {
+  color: var(--bh-content-default);
+  font-size: var(--bh-text-heading-xs-semibold-font-size);
+  font-weight: var(--bh-text-heading-xs-semibold-font-weight);
+  line-height: var(--bh-text-heading-xs-semibold-line-height);
+  white-space: nowrap;
+}
+
+.room-planning-title-more {
+  color: var(--bh-content-muted);
+}
+
+.room-planning-tabs {
+  margin-inline: 20px 0;
+  width: calc(100% - 20px);
+}
+
+.room-planning-tabs.ds-tabs--underline {
+  gap: var(--bh-space-4xl-20);
+}
+
+.room-planning-form {
+  min-width: 0;
+}
+
+.room-planning-section {
+  display: grid;
+  grid-template-columns: 360px minmax(460px, 1fr);
+  gap: var(--bh-space-5xl-24);
+  min-height: 96px;
+  border-bottom: 1px solid var(--bh-border-subtle);
+  padding: 14px 24px;
+}
+
+.room-planning-section__copy {
+  min-width: 0;
+}
+
+.room-planning-section h4,
+.room-planning-completion h4 {
+  color: var(--bh-content-default);
+  font-size: var(--bh-text-body-lg-semibold-font-size);
+  font-weight: var(--bh-text-body-lg-semibold-font-weight);
+  line-height: var(--bh-text-body-lg-semibold-line-height);
+  white-space: nowrap;
+}
+
+.room-planning-section p,
+.room-planning-completion p {
+  max-width: 300px;
+  margin-top: var(--bh-space-xs-4);
+  color: var(--bh-content-muted);
+  font-size: var(--bh-text-body-md-regular-font-size);
+  font-weight: var(--bh-text-body-md-regular-font-weight);
+  line-height: var(--bh-text-body-md-regular-line-height);
+}
+
+.room-planning-section__controls {
+  min-width: 0;
+}
+
+.room-planning-field-stack {
+  display: grid;
+  gap: var(--bh-space-sm-6);
+}
+
+.room-planning-field {
+  --bh-input-width: 520px;
+  --bh-select-width: 520px;
+}
+
+.room-planning-field [data-slot="input-control"],
+.room-planning-field [data-slot="select-value"] {
+  font-size: var(--bh-text-body-sm-medium-font-size);
+  font-weight: var(--bh-text-body-sm-medium-font-weight);
+  line-height: var(--bh-text-body-sm-medium-line-height);
+}
+
+.room-planning-toggle-stack {
+  display: grid;
+  gap: var(--bh-space-md-8);
+  padding-top: 0;
+}
+
+.room-planning-toggle {
+  width: max-content;
+}
+
+.room-planning-toggle [data-slot="toggle-field-label"] {
+  color: var(--bh-content-default);
+  font-size: var(--bh-text-body-md-semibold-font-size);
+  font-weight: var(--bh-text-body-md-semibold-font-weight);
+  line-height: var(--bh-text-body-md-semibold-line-height);
+}
+
+.room-planning-completion {
+  display: grid;
+  grid-template-columns: 360px minmax(460px, 1fr);
+  gap: var(--bh-space-5xl-24);
+  min-height: 124px;
+  background:
+    linear-gradient(180deg, var(--bh-bg-raised), color-mix(in srgb, var(--bh-bg-brand-subtle) 30%, var(--bh-bg-raised)));
+  padding: 14px 24px;
+}
+
+.room-planning-completion__fields {
+  display: grid;
+  grid-template-columns: repeat(2, 252px) auto;
+  align-items: end;
+  gap: var(--bh-space-xl-12);
+}
+
+.room-planning-completion .room-planning-field {
+  --bh-input-width: 252px;
+  --bh-select-width: 252px;
+}
+
+.room-planning-save {
+  min-width: 104px;
+}
+
+.room-planning-marker {
+  position: relative;
+}
+
+.room-planning-topbar.room-planning-marker,
+.room-planning-brand.room-planning-marker {
+  position: relative;
+}
+
+:is(.background-preview-frame[data-background-inspection="true"], .missing-preview-stage) .room-planning-marker {
+  outline-offset: 5px;
+}
+
+:is(.background-preview-frame[data-background-inspection="true"], .missing-preview-stage) .room-planning-marker--missing {
+  outline: 2px solid var(--bh-border-accent-red-strong);
+}
+
+:is(.background-preview-frame[data-background-inspection="true"], .missing-preview-stage) .room-planning-marker--approx {
+  outline: 2px solid var(--bh-border-accent-purple-strong);
+}
+
+:is(.background-preview-frame[data-background-inspection="true"], .missing-preview-stage) .room-planning-marker--inferred {
+  outline: 2px solid var(--bh-border-accent-blue-strong);
+}
+
+:is(.background-preview-frame[data-background-inspection="true"], .missing-preview-stage) .room-planning-marker::after {
+  content: attr(data-gap);
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  z-index: 40;
+  max-width: 17rem;
+  border-radius: var(--bh-radius-sm-4);
+  background: var(--bh-bg-accent-red-default);
+  color: var(--bh-bg-always-white);
+  font-size: var(--bh-text-body-3xs-semibold-font-size);
+  font-weight: var(--bh-text-body-3xs-semibold-font-weight);
+  letter-spacing: 0;
+  line-height: var(--bh-text-body-3xs-semibold-line-height);
+  padding: var(--bh-space-xxs-2) var(--bh-space-xs-4);
+  transform: translateY(calc(-100% - var(--bh-space-xs-4)));
+  white-space: nowrap;
+}
+
+:is(.background-preview-frame[data-background-inspection="true"], .missing-preview-stage) .room-planning-marker--approx::after {
+  background: var(--bh-bg-accent-purple-default);
+}
+
+:is(.background-preview-frame[data-background-inspection="true"], .missing-preview-stage) .room-planning-marker--inferred::after {
+  background: var(--bh-bg-accent-blue-default);
+}
