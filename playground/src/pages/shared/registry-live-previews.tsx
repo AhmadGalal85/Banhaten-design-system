@@ -131,6 +131,7 @@ const capabilityLabels: Record<string, string> = {
 }
 
 const capabilityKeys = Object.keys(capabilityLabels)
+const previewFocusRingInsetComponentIds = new Set(["input", "select"])
 
 export function RegistryLivePreview({
   component,
@@ -160,8 +161,8 @@ export function RegistryLivePreview({
       className={
         mode === "reference"
           ? "w-full min-w-0 overflow-auto rounded-lg border border-border bg-background p-4 md:p-6"
-          : componentId === "select"
-            ? "w-full min-w-0 max-w-full overflow-auto p-[var(--bh-space-xs-4)]"
+          : previewFocusRingInsetComponentIds.has(componentId)
+            ? "w-full min-w-0 max-w-full overflow-auto p-[var(--bh-focus-ring-width)]"
             : "w-full min-w-0 max-w-full overflow-auto"
       }
       data-registry-live-preview={componentId}

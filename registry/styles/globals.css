@@ -601,10 +601,10 @@
   --bh-button-icon-size: var(--bh-space-4xl-20);
   --bh-button-icon-offset: calc(var(--bh-space-xxs-2) * -1);
   --bh-button-label-padding-x: var(--bh-space-xs-4);
-  --bh-badge-focus-ring-width: calc(var(--bh-space-xxs-2) + var(--bh-space-xxxs-1));
+  --bh-badge-focus-ring-width: var(--bh-space-xs-4);
   --bh-badge-outline-border-width: calc(var(--bh-border-width-default) + (var(--bh-border-width-default) / 2));
   --bh-tag-focus-ring-inset: calc(var(--bh-space-xxxs-1) * -1);
-  --bh-tag-focus-ring-width: calc(var(--bh-space-xxs-2) + var(--bh-space-xxxs-1));
+  --bh-tag-focus-ring-width: var(--bh-space-xs-4);
   --bh-tag-active-border-width: calc(var(--bh-border-width-default) + (var(--bh-border-width-default) / 2));
   --bh-alert-compact-width: 470px;
   --bh-alert-compact-height: calc(var(--bh-space-8xl-48) + var(--bh-space-md-8));
@@ -953,7 +953,7 @@
   --bh-file-upload-content-max-width: 343px;
   --bh-file-upload-root-max-width: 500px;
   --bh-focus-ring-offset: var(--bh-space-xxs-2);
-  --bh-focus-ring-width: var(--bh-space-xxs-2);
+  --bh-focus-ring-width: var(--bh-space-xs-4);
   --bh-icon-explorer-canvas-max-width: 1280px;
   --bh-icon-explorer-detail-max-width: 760px;
   --bh-icon-explorer-detail-preview-size: 86px;

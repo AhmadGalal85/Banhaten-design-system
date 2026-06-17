@@ -64,7 +64,7 @@
 
 .ds-breadcrumbs a:focus-visible {
   border-radius: var(--bh-radius-sm-4);
-  outline: var(--bh-space-xxs-2) solid var(--bh-border-focus);
+  outline: var(--bh-focus-ring-width) solid var(--bh-border-focus);
   outline-offset: var(--bh-space-xxs-2);
 }
 

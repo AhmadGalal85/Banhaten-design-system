@@ -302,7 +302,7 @@
 }
 
 .ds-table-checkbox input:focus-visible + span {
-  outline: var(--bh-space-xxs-2) solid var(--bh-border-focus);
+  outline: var(--bh-focus-ring-width) solid var(--bh-border-focus);
   outline-offset: var(--bh-space-xxs-2);
 }
 

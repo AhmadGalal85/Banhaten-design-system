@@ -39,7 +39,7 @@ function sharedSystemAliasDeclarations() {
     ["--bh-easing-out", "ease-out"],
     ["--bh-easing-standard", "ease"],
     ["--bh-focus-ring-offset", space("xxs-2")],
-    ["--bh-focus-ring-width", space("xxs-2")],
+    ["--bh-focus-ring-width", space("xs-4")],
     ["--bh-modal-action-label-padding-x", space("xs-4")],
     ["--bh-spinner-size", space("3xl-16")],
     ["--bh-z-base", "0"],
@@ -191,11 +191,11 @@ function buttonAliasDeclarations() {
 
 function badgeAndTagAliasDeclarations() {
   return [
-    ["--bh-badge-focus-ring-width", "calc(var(--bh-space-xxs-2) + var(--bh-space-xxxs-1))"],
+    ["--bh-badge-focus-ring-width", space("xs-4")],
     ["--bh-badge-outline-border-width", "calc(var(--bh-border-width-default) + (var(--bh-border-width-default) / 2))"],
     ["--bh-tag-active-border-width", "calc(var(--bh-border-width-default) + (var(--bh-border-width-default) / 2))"],
     ["--bh-tag-focus-ring-inset", "calc(var(--bh-space-xxxs-1) * -1)"],
-    ["--bh-tag-focus-ring-width", "calc(var(--bh-space-xxs-2) + var(--bh-space-xxxs-1))"],
+    ["--bh-tag-focus-ring-width", space("xs-4")],
   ];
 }
 

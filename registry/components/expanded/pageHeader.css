@@ -227,7 +227,7 @@
 
 .ds-page-header__action:focus-visible,
 .ds-page-header__breadcrumbs a:focus-visible {
-  outline: var(--bh-space-xxs-2) solid var(--page-header-content-brand);
+  outline: var(--bh-focus-ring-width) solid var(--page-header-content-brand);
   outline-offset: var(--bh-space-xxs-2);
 }
 
