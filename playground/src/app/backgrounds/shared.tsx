@@ -81,7 +81,7 @@ import {
   Table,
   type TableColumn,
   type TableRowBase,
-} from "../../banban-components/Table"
+} from "@/banban-components/Table"
 
 export { React }
 export {

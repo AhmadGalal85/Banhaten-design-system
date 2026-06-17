@@ -5,11 +5,35 @@ import { fileURLToPath } from "node:url"
 import { defineConfig } from "vitest/config"
 
 const root = path.dirname(fileURLToPath(import.meta.url))
+const registryRoot = path.resolve(root, "../registry")
+const registryRuntimeUiRoot = path.resolve(
+  root,
+  ".generated/registry/components/ui"
+)
+const packageEntryAliases = [
+  ["@radix-ui/react-accordion", "dist/index.mjs"],
+  ["@radix-ui/react-avatar", "dist/index.mjs"],
+  ["@radix-ui/react-checkbox", "dist/index.mjs"],
+  ["@radix-ui/react-dialog", "dist/index.mjs"],
+  ["@radix-ui/react-dropdown-menu", "dist/index.mjs"],
+  ["@radix-ui/react-select", "dist/index.mjs"],
+  ["@radix-ui/react-slider", "dist/index.mjs"],
+  ["@radix-ui/react-slot", "dist/index.mjs"],
+  ["@radix-ui/react-switch", "dist/index.mjs"],
+  ["@radix-ui/react-tooltip", "dist/index.mjs"],
+  ["class-variance-authority", "dist/index.mjs"],
+  ["clsx", "dist/clsx.mjs"],
+  ["tailwind-merge", "dist/bundle-mjs.mjs"],
+] as const
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: [
+      ...packageEntryAliases.map(([packageName, entrypoint]) => ({
+        find: new RegExp(`^${escapeRegExp(packageName)}$`),
+        replacement: path.resolve(root, "node_modules", packageName, entrypoint),
+      })),
       {
         find: /^react$/,
         replacement: path.resolve(root, "node_modules/react/index.js"),
@@ -27,7 +51,23 @@ export default defineConfig({
       },
       {
         find: /^@\/components\/ui\/expanded\/(.+)$/,
-        replacement: `${path.resolve(root, "src/banban-components")}/$1`,
+        replacement: `${path.resolve(registryRuntimeUiRoot, "expanded")}/$1`,
+      },
+      {
+        find: /^@\/components\/ui\/(.+)$/,
+        replacement: `${registryRuntimeUiRoot}/$1`,
+      },
+      {
+        find: /^@\/banban-components\/(.+)$/,
+        replacement: `${path.resolve(registryRuntimeUiRoot, "expanded")}/$1`,
+      },
+      {
+        find: /^@\/lib\/utils$/,
+        replacement: path.resolve(registryRoot, "utils/cn.ts"),
+      },
+      {
+        find: /^@\/hooks\/use-direction$/,
+        replacement: path.resolve(registryRoot, "hooks/use-direction.ts"),
       },
       {
         find: "@",
@@ -47,3 +87,7 @@ export default defineConfig({
     setupFiles: ["./src/test/setup.ts"],
   },
 })
+
+function escapeRegExp(value: string) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+}

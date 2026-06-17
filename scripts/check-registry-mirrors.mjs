@@ -10,28 +10,27 @@ const repoRoot = path.resolve(
 const shouldWrite = process.argv.includes("--write")
 const registryIndexPath = resolvePath("registry/index.json")
 
-const mirrors = [
-  {
-    name: "core components",
-    source: "registry/components",
-    target: "playground/src/components/ui",
-    skipSourceDirs: new Set(["expanded"]),
-  },
-  {
-    name: "expanded components",
-    source: "registry/components/expanded",
-    target: "playground/src/banban-components",
-  },
+const assetMirrors = [
   {
     name: "registry assets",
     source: "registry/assets",
     target: "playground/src/assets",
   },
 ]
+const legacyComponentMirrorTargets = [
+  {
+    name: "core component source mirror",
+    target: "playground/src/components/ui",
+  },
+  {
+    name: "expanded component source mirror",
+    target: "playground/src/banban-components",
+  },
+]
 
 const results = []
 
-for (const mirror of mirrors) {
+for (const mirror of assetMirrors) {
   const result = shouldWrite
     ? await syncMirror(mirror)
     : await checkMirror(mirror)
@@ -40,14 +39,25 @@ for (const mirror of mirrors) {
 }
 
 const totalFiles = results.reduce((sum, result) => sum + result.sourceCount, 0)
-const mirrorChangedCount = results.reduce(
+const assetMirrorChangedCount = results.reduce(
   (sum, result) => sum + result.changed + result.missing + result.extra,
   0
 )
+const legacyComponentMirrorResult = shouldWrite
+  ? await removeLegacyComponentMirrorTargets()
+  : await checkLegacyComponentMirrorTargets()
+const aliasDiffs = await checkPlaygroundRegistryAliases()
 const ownershipDiffs = await checkExpandedRegistryOwnership()
 
-if (mirrorChangedCount === 0 && ownershipDiffs.length === 0) {
-  console.log(`Registry mirrors and expanded ownership match (${totalFiles} files checked).`)
+if (
+  assetMirrorChangedCount === 0 &&
+  legacyComponentMirrorResult.diffs.length === 0 &&
+  aliasDiffs.length === 0 &&
+  ownershipDiffs.length === 0
+) {
+  console.log(
+    `Registry assets, playground runtime aliases, and expanded ownership match (${totalFiles} files checked).`
+  )
   process.exit(0)
 }
 
@@ -59,13 +69,24 @@ if (shouldWrite) {
       )
     }
   }
-  if (ownershipDiffs.length === 0) {
+  if (legacyComponentMirrorResult.removed.length > 0) {
+    console.log(
+      `Removed legacy component mirrors: ${legacyComponentMirrorResult.removed
+        .map((entry) => entry.target)
+        .join(", ")}.`
+    )
+  }
+  if (
+    legacyComponentMirrorResult.diffs.length === 0 &&
+    aliasDiffs.length === 0 &&
+    ownershipDiffs.length === 0
+  ) {
     process.exit(0)
   }
 }
 
-if (mirrorChangedCount > 0) {
-  console.error("Registry mirror drift detected.")
+if (assetMirrorChangedCount > 0) {
+  console.error("Registry asset mirror drift detected.")
 }
 for (const result of results) {
   if (result.diffs.length === 0) continue
@@ -76,6 +97,20 @@ for (const result of results) {
   }
 }
 
+if (legacyComponentMirrorResult.diffs.length > 0) {
+  console.error("\nLegacy playground component mirrors detected.")
+  for (const diff of legacyComponentMirrorResult.diffs) {
+    console.error(`- ${diff}`)
+  }
+}
+
+if (aliasDiffs.length > 0) {
+  console.error("\nPlayground registry alias drift detected.")
+  for (const diff of aliasDiffs) {
+    console.error(`- ${diff}`)
+  }
+}
+
 if (ownershipDiffs.length > 0) {
   console.error("\nExpanded registry ownership drift detected.")
   for (const diff of ownershipDiffs) {
@@ -83,8 +118,13 @@ if (ownershipDiffs.length > 0) {
   }
 }
 
-if (mirrorChangedCount > 0) {
-  console.error("\nRun `npm run registry:sync` to refresh playground mirrors.")
+if (assetMirrorChangedCount > 0) {
+  console.error("\nRun `npm run registry:sync` to refresh playground asset mirrors.")
+}
+if (legacyComponentMirrorResult.diffs.length > 0) {
+  console.error(
+    "\nRun `npm run registry:sync` to remove legacy playground component mirrors."
+  )
 }
 process.exit(1)
 
@@ -213,6 +253,119 @@ function resolvePath(relativePath) {
   return path.join(repoRoot, relativePath)
 }
 
+async function checkLegacyComponentMirrorTargets() {
+  const diffs = []
+
+  for (const mirror of legacyComponentMirrorTargets) {
+    const targetRoot = resolvePath(mirror.target)
+    if (!(await pathExists(targetRoot))) continue
+
+    const files = await listFiles(targetRoot)
+    if (files.size === 0) continue
+
+    diffs.push(
+      `${mirror.name} still has ${files.size} file(s) at ${mirror.target}; playground components must resolve through the generated runtime under playground/.generated`
+    )
+  }
+
+  return { diffs, removed: [] }
+}
+
+async function removeLegacyComponentMirrorTargets() {
+  const removed = []
+
+  for (const mirror of legacyComponentMirrorTargets) {
+    const targetRoot = resolvePath(mirror.target)
+    if (!(await pathExists(targetRoot))) continue
+
+    assertInsideRepo(targetRoot)
+    await fs.rm(targetRoot, { force: true, recursive: true })
+    removed.push(mirror)
+  }
+
+  return { diffs: [], removed }
+}
+
+async function checkPlaygroundRegistryAliases() {
+  const diffs = []
+  const viteConfig = await fs.readFile(
+    resolvePath("playground/vite.config.ts"),
+    "utf8"
+  )
+  const tsconfig = JSON.parse(
+    await fs.readFile(resolvePath("playground/tsconfig.json"), "utf8")
+  )
+  const playgroundPackage = JSON.parse(
+    await fs.readFile(resolvePath("playground/package.json"), "utf8")
+  )
+  const paths = tsconfig.compilerOptions?.paths || {}
+  const scripts = playgroundPackage.scripts || {}
+
+  if (!viteConfig.includes("const registryRuntimeUiRoot =")) {
+    diffs.push("playground/vite.config.ts must define registryRuntimeUiRoot")
+  }
+  if (!viteConfig.includes("find: /^@\\/components\\/ui\\/(.+)$/")) {
+    diffs.push(
+      "Vite must alias @/components/ui/* to playground/.generated/registry/components/ui"
+    )
+  }
+  if (!viteConfig.includes("find: /^@\\/banban-components\\/(.+)$/")) {
+    diffs.push(
+      "Vite must alias @/banban-components/* to playground/.generated/registry/components/ui/expanded"
+    )
+  }
+
+  expectPathAlias(
+    paths,
+    "@/components/ui/*",
+    "./.generated/registry/components/ui/*",
+    diffs
+  )
+  expectPathAlias(
+    paths,
+    "@/banban-components/*",
+    "./.generated/registry/components/ui/expanded/*",
+    diffs
+  )
+  expectPathAlias(paths, "@/lib/utils", "../registry/utils/cn", diffs)
+  expectScript(
+    scripts,
+    "prepare:registry-runtime",
+    "node ../scripts/sync-playground-registry-runtime.mjs",
+    diffs
+  )
+  expectScriptIncludes(scripts, "predev", "prepare:registry-runtime", diffs)
+  expectScriptIncludes(scripts, "pretest", "prepare:registry-runtime", diffs)
+  expectScriptIncludes(scripts, "pretest:backgrounds", "prepare:registry-runtime", diffs)
+  expectScriptIncludes(scripts, "pretest:components", "prepare:registry-runtime", diffs)
+  expectScriptIncludes(scripts, "pretest:docs", "prepare:registry-runtime", diffs)
+  expectScriptIncludes(scripts, "prebuild", "prepare:registry-runtime", diffs)
+
+  return diffs
+}
+
+function expectPathAlias(paths, alias, expectedTarget, diffs) {
+  const actual = paths[alias]
+
+  if (!Array.isArray(actual) || actual.length !== 1 || actual[0] !== expectedTarget) {
+    diffs.push(
+      `TypeScript path ${alias} must point at ${expectedTarget}`
+    )
+  }
+}
+
+function expectScript(scripts, scriptName, expectedCommand, diffs) {
+  if (scripts[scriptName] !== expectedCommand) {
+    diffs.push(`playground package script ${scriptName} must be "${expectedCommand}"`)
+  }
+}
+
+function expectScriptIncludes(scripts, scriptName, expectedText, diffs) {
+  if (typeof scripts[scriptName] !== "string" || !scripts[scriptName].includes(expectedText)) {
+    diffs.push(`playground package script ${scriptName} must run ${expectedText}`)
+  }
+}
+
 async function checkExpandedRegistryOwnership() {
   const diffs = []
   const registry = JSON.parse(await fs.readFile(registryIndexPath, "utf8"))
@@ -283,15 +436,75 @@ async function checkExpandedRegistryOwnership() {
 
 async function readNewComponentPageIds() {
   const source = await fs.readFile(
-    resolvePath("playground/src/new-components-page.tsx"),
+    resolvePath("playground/src/app/page-definitions.ts"),
     "utf8"
   )
-  const match = source.match(
-    /export type NewComponentPageId =([\s\S]*?)type PageDefinition/
+  const definitionsMatch = source.match(
+    /export const staticPageDefinitions = \[([\s\S]*?)\] as const/
   )
-  if (!match) return []
+  if (!definitionsMatch) return []
 
-  return [...match[1].matchAll(/\|\s*"([^"]+)"/g)].map((entry) => entry[1])
+  return readTopLevelObjectLiterals(definitionsMatch[1])
+    .map((definition) => {
+      const id = definition.match(/\bid:\s*"([^"]+)"/)?.[1]
+      const kind = definition.match(/\bkind:\s*"([^"]+)"/)?.[1]
+
+      return kind === "new-component" ? id : undefined
+    })
+    .filter(Boolean)
+}
+
+function readTopLevelObjectLiterals(source) {
+  const objects = []
+  let depth = 0
+  let objectStart = -1
+  let inString = false
+  let quote = ""
+  let escaped = false
+
+  for (let index = 0; index < source.length; index += 1) {
+    const char = source[index]
+
+    if (inString) {
+      if (escaped) {
+        escaped = false
+        continue
+      }
+      if (char === "\\") {
+        escaped = true
+        continue
+      }
+      if (char === quote) {
+        inString = false
+        quote = ""
+      }
+      continue
+    }
+
+    if (char === "\"" || char === "'" || char === "`") {
+      inString = true
+      quote = char
+      continue
+    }
+
+    if (char === "{") {
+      if (depth === 0) {
+        objectStart = index
+      }
+      depth += 1
+      continue
+    }
+
+    if (char === "}") {
+      depth -= 1
+      if (depth === 0 && objectStart >= 0) {
+        objects.push(source.slice(objectStart, index + 1))
+        objectStart = -1
+      }
+    }
+  }
+
+  return objects
 }
 
 async function pathExists(targetPath) {
@@ -300,5 +513,14 @@ async function pathExists(targetPath) {
     return true
   } catch {
     return false
+  }
+}
+
+function assertInsideRepo(targetPath) {
+  const resolvedTarget = path.resolve(targetPath)
+  const relative = path.relative(repoRoot, resolvedTarget)
+
+  if (relative.startsWith("..") || path.isAbsolute(relative)) {
+    throw new Error(`Refusing to remove path outside repository: ${targetPath}`)
   }
 }
