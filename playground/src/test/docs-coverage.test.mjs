@@ -8,6 +8,9 @@ const playgroundRoot = path.resolve(__dirname, "../..")
 const repoRoot = path.resolve(playgroundRoot, "..")
 
 const navigationPath = path.join(playgroundRoot, "src/app/navigation.tsx")
+const pageDefinitionsPath = path.join(playgroundRoot, "src/app/page-definitions.ts")
+const pageRouterPath = path.join(playgroundRoot, "src/app/page-router.tsx")
+const componentMatrixPath = path.join(playgroundRoot, "src/app/component-matrix.tsx")
 const newComponentsPagePath = path.join(playgroundRoot, "src/new-components-page.tsx")
 const registryDocsPath = path.join(playgroundRoot, "src/pages/shared/registry-docs.tsx")
 const registryLivePreviewsPath = path.join(
@@ -16,6 +19,9 @@ const registryLivePreviewsPath = path.join(
 )
 const registryPath = path.join(repoRoot, "registry/index.json")
 const navigationSource = fs.readFileSync(navigationPath, "utf8")
+const pageDefinitionsSource = fs.readFileSync(pageDefinitionsPath, "utf8")
+const pageRouterSource = fs.readFileSync(pageRouterPath, "utf8")
+const componentMatrixSource = fs.readFileSync(componentMatrixPath, "utf8")
 const newComponentsPageSource = fs.readFileSync(newComponentsPagePath, "utf8")
 const registryDocsSource = fs.readFileSync(registryDocsPath, "utf8")
 const registryLivePreviewsSource = fs.readFileSync(registryLivePreviewsPath, "utf8")
@@ -36,11 +42,12 @@ const requiredDocsSections = {
   visualReference: (pageId) => `${pageId}-matrix`,
 }
 
-const componentPageIds = getComponentPageIds(navigationSource)
+const componentPageIds = getComponentPageIds(pageDefinitionsSource)
 const registryComponentIds = Object.keys(registry.components)
 const documentedRegistryPages = componentPageIds.filter((pageId) =>
   registryComponentIds.includes(pageId)
 )
+const componentMatrixRows = getComponentMatrixRows(componentMatrixSource)
 const unownedRegistryComponents = registryComponentIds.filter(
   (pageId) =>
     !documentedRegistryPages.includes(pageId) &&
@@ -49,7 +56,27 @@ const unownedRegistryComponents = registryComponentIds.filter(
 
 assert.ok(
   componentPageIds.includes("button"),
-  "component navigation must include the Button page"
+  "canonical page definitions must include the Button page"
+)
+assert.ok(
+  navigationSource.includes("staticPageDefinitions") &&
+    navigationSource.includes("staticPageGroupDefinitions"),
+  "navigation must derive static pages and groups from canonical page definitions"
+)
+assert.ok(
+  pageRouterSource.includes("staticPageDefinitions.map") &&
+    pageRouterSource.includes("staticPageRoutes[definition.id]"),
+  "page-router must derive its route map from canonical page definitions"
+)
+assert.ok(
+  !pageRouterSource.includes('if (page === "button")') &&
+    !pageRouterSource.includes('if (newComponentPageIds.has(page))'),
+  "page-router must not use the old page-id route ladder"
+)
+assert.ok(
+  newComponentsPageSource.includes("getNewComponentPageDefinition") &&
+    !newComponentsPageSource.includes("const pageCopy"),
+  "new component page copy must come from canonical page definitions"
 )
 assert.ok(
   registryComponentIds.includes("button"),
@@ -83,6 +110,29 @@ assert.ok(
 assert.ok(
   !registryLivePreviewsSource.includes("/component-previews"),
   "live registry previews must not depend on static component preview images"
+)
+assert.ok(
+  componentMatrixSource.includes("registry.components") &&
+    componentMatrixSource.includes("resolveBanhatenStatus"),
+  "component matrix must derive registry-backed Banhaten status from registry metadata"
+)
+assert.deepEqual(
+  componentMatrixRows
+    .filter((row) => row.registryId && !registryComponentIds.includes(row.registryId))
+    .map((row) => `${row.id}->${row.registryId}`),
+  [],
+  "component matrix registryId aliases must point at registry components"
+)
+assert.deepEqual(
+  componentMatrixRows
+    .filter(
+      (row) =>
+        row.hasBanhatenStatus &&
+        (registryComponentIds.includes(row.id) || row.registryId)
+    )
+    .map((row) => row.id),
+  [],
+  "component matrix must not manually set Banhaten status for registry-backed rows"
 )
 
 for (const pageId of documentedRegistryPages) {
@@ -138,16 +188,14 @@ console.log(
 )
 
 function getComponentPageIds(source) {
-  const componentsGroupMatch = source.match(
-    /title:\s*"Components"[\s\S]*?pages:\s*\[([\s\S]*?)\]\s*,/
-  )
-
-  assert.ok(componentsGroupMatch, "could not find Components nav group")
-
   const pageIds = Array.from(
-    componentsGroupMatch[1].matchAll(/"([^"]+)"/g),
+    source.matchAll(
+      /\{\s*[\s\S]*?group:\s*"Components"[\s\S]*?id:\s*"([^"]+)"/g
+    ),
     (match) => match[1]
   )
+
+  assert.ok(pageIds.length > 0, "could not find Components page definitions")
 
   if (registry.components.icons) {
     pageIds.push("icons")
@@ -193,6 +241,28 @@ function pageUsesSharedDocs(pageId, pagePath, pageSource) {
   }
 
   return false
+}
+
+function getComponentMatrixRows(source) {
+  const matrixStart = source.indexOf("const matrixSourceRows")
+  const matrixEnd = source.indexOf("\nconst registryComponents", matrixStart)
+
+  assert.ok(matrixStart !== -1, "component matrix source rows must exist")
+  assert.ok(matrixEnd !== -1, "component matrix registry resolver must exist")
+
+  return Array.from(
+    source
+      .slice(matrixStart, matrixEnd)
+      .matchAll(/\{\s*id:\s*"([^"]+)",([\s\S]*?)\n  \}/g),
+    (match) => {
+      const body = match[0]
+      return {
+        id: match[1],
+        registryId: body.match(/registryId:\s*"([^"]+)"/)?.[1],
+        hasBanhatenStatus: /banhaten:\s*"/.test(body),
+      }
+    }
+  )
 }
 
 function toPascalCase(value) {

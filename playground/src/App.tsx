@@ -11,7 +11,6 @@ import {
 } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
-import { isBackgroundPageId } from "./app/backgrounds/registry"
 import {
   getInitialBrandTheme,
   getInitialDirection,
@@ -23,10 +22,14 @@ import {
 } from "./app/app-mode"
 import {
   brandThemes,
+  getMainContentClassName,
   getNavItem,
   getFilteredNavGroups,
   NavGroupSection,
   radiusModes,
+  isFullCanvasPage,
+  isWideContentPage,
+  shouldShowDocsToc,
   type PlaygroundPage,
 } from "./app/navigation"
 import { PlaygroundRoute } from "./app/page-router"
@@ -46,9 +49,7 @@ export function App() {
     getInitialDirection()
   )
   const page = usePlaygroundPage()
-  const isMatrixPage = page === "component-matrix"
-  const isThemeTestPage = page === "theme-test"
-  const isFullCanvasPage = isMatrixPage || isThemeTestPage
+  const isFullCanvas = isFullCanvasPage(page)
   const filteredNavGroups = React.useMemo(() => getFilteredNavGroups(""), [])
 
   useDocumentMode(theme, direction, brandTheme, radiusMode)
@@ -62,11 +63,7 @@ export function App() {
     brandThemes.find((item) => item.id === brandTheme) || brandThemes[0]
 
   const activeNavItem = getNavItem(page)
-  const isBackgroundExamplePage = isBackgroundPageId(page)
-  const isIconsPage = page === "icons"
-  const isWideContentPage =
-    isBackgroundExamplePage || isFullCanvasPage || isIconsPage
-  const showDocsToc = !isBackgroundExamplePage && !isFullCanvasPage
+  const showDocsToc = shouldShowDocsToc(page)
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -105,13 +102,13 @@ export function App() {
 
       <div
         className={
-          isFullCanvasPage
+          isFullCanvas
             ? "mx-auto grid w-full max-w-none gap-0"
             : "docs-grid grid w-full gap-0"
         }
         data-docs-toc={showDocsToc ? "true" : "false"}
       >
-        {!isFullCanvasPage && (
+        {!isFullCanvas && (
           <aside className="border-b border-border bg-background px-4 py-4 lg:sticky lg:top-14 lg:h-[calc(100vh-3.5rem)] lg:overflow-y-auto lg:border-b-0 lg:border-e lg:px-6 lg:py-5">
             <details className="group lg:hidden">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-md border border-border bg-muted/25 px-3 py-2 text-sm [&::-webkit-details-marker]:hidden">
@@ -152,18 +149,12 @@ export function App() {
         )}
 
         <main
-          className={
-            isThemeTestPage
-              ? "min-w-0 p-0"
-              : isIconsPage
-                ? "min-w-0 px-0 py-8 lg:py-10"
-                : "min-w-0 px-4 py-8 md:px-8 lg:px-10 lg:py-10"
-          }
+          className={getMainContentClassName(page)}
           data-docs-content="true"
         >
           <div
             className={
-              isWideContentPage
+              isWideContentPage(page)
                 ? "mx-auto w-full max-w-none"
                 : "mx-auto w-full max-w-[900px]"
             }

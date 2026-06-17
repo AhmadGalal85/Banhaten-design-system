@@ -1,0 +1,684 @@
+import type * as React from "react"
+import {
+  ActivityIcon,
+  BadgeCheckIcon,
+  BlocksIcon,
+  CalendarDaysIcon,
+  CircleDotIcon,
+  Code2Icon,
+  CommandIcon,
+  ComponentIcon,
+  DatabaseIcon,
+  FileCheckIcon,
+  GaugeIcon,
+  Grid2X2Icon,
+  ImageIcon,
+  InfoIcon,
+  LayersIcon,
+  LoaderCircleIcon,
+  MinusIcon,
+  PaletteIcon,
+  PlusIcon,
+  SlidersHorizontalIcon,
+  SunIcon,
+  TablePropertiesIcon,
+  ToggleLeftIcon,
+  TriangleAlertIcon,
+  UploadIcon,
+} from "lucide-react"
+
+export type StaticPageGroup = "Foundation" | "Components"
+export type StaticPageKind =
+  | "background-index"
+  | "component"
+  | "foundation"
+  | "new-component"
+  | "token"
+
+export type StaticPageLayout = {
+  fullCanvas?: boolean
+  mainPadding?: "default" | "inline-none" | "none"
+  wideContent?: boolean
+}
+
+export type NewComponentPageCopy = {
+  description: string
+  eyebrow: string
+  sectionPadding?: "inset"
+  title: string
+}
+
+export type StaticPageDefinition = {
+  aliases?: readonly string[]
+  group?: StaticPageGroup
+  href: string
+  icon: React.ElementType
+  id: string
+  kind: StaticPageKind
+  label: string
+  layout?: StaticPageLayout
+  newComponent?: NewComponentPageCopy
+}
+
+export const staticPageGroupDefinitions = [
+  { icon: LayersIcon, id: "Foundation", title: "Foundation" },
+  { icon: ComponentIcon, id: "Components", title: "Components" },
+] as const satisfies readonly {
+  icon: React.ElementType
+  id: StaticPageGroup
+  title: string
+}[]
+
+export const staticPageDefinitions = [
+  {
+    aliases: ["home"],
+    group: "Foundation",
+    href: "#overview",
+    icon: GaugeIcon,
+    id: "overview",
+    kind: "foundation",
+    label: "Overview",
+  },
+  {
+    aliases: ["componentmatrix", "comparison", "coverage", "roadmap", "matrix"],
+    group: "Foundation",
+    href: "#component-matrix",
+    icon: DatabaseIcon,
+    id: "component-matrix",
+    kind: "foundation",
+    label: "Component Matrix",
+    layout: { fullCanvas: true },
+  },
+  {
+    aliases: ["color", "color-mode"],
+    group: "Foundation",
+    href: "#colors",
+    icon: CircleDotIcon,
+    id: "colors",
+    kind: "token",
+    label: "Colors",
+  },
+  {
+    aliases: ["space", "numbers"],
+    group: "Foundation",
+    href: "#spacing",
+    icon: Grid2X2Icon,
+    id: "spacing",
+    kind: "token",
+    label: "Spacing",
+  },
+  {
+    group: "Foundation",
+    href: "#opacity",
+    icon: SunIcon,
+    id: "opacity",
+    kind: "token",
+    label: "Opacity",
+  },
+  {
+    aliases: ["radii"],
+    group: "Foundation",
+    href: "#radius",
+    icon: CircleDotIcon,
+    id: "radius",
+    kind: "token",
+    label: "Radius",
+  },
+  {
+    aliases: ["theme"],
+    group: "Foundation",
+    href: "#themes",
+    icon: BlocksIcon,
+    id: "themes",
+    kind: "token",
+    label: "Themes",
+  },
+  {
+    aliases: ["themetest", "examples"],
+    group: "Foundation",
+    href: "#theme-test",
+    icon: PaletteIcon,
+    id: "theme-test",
+    kind: "foundation",
+    label: "Theme Test",
+    layout: { fullCanvas: true, mainPadding: "none" },
+  },
+  {
+    aliases: ["themelab"],
+    group: "Foundation",
+    href: "#theme-lab",
+    icon: PaletteIcon,
+    id: "theme-lab",
+    kind: "foundation",
+    label: "Theme Lab",
+  },
+  {
+    aliases: ["type"],
+    group: "Foundation",
+    href: "#typography",
+    icon: LayersIcon,
+    id: "typography",
+    kind: "foundation",
+    label: "Typography",
+  },
+  {
+    aliases: ["asset", "media", "images", "imagery"],
+    group: "Foundation",
+    href: "#assets",
+    icon: ImageIcon,
+    id: "assets",
+    kind: "foundation",
+    label: "Assets",
+  },
+  {
+    aliases: ["icon", "icon-system"],
+    group: "Foundation",
+    href: "#icons",
+    icon: Code2Icon,
+    id: "icons",
+    kind: "new-component",
+    label: "Icons",
+    layout: { mainPadding: "inline-none", wideContent: true },
+    newComponent: {
+      description:
+        "Open-source icon pack review and semantic icon mapping, now living inside the Banhaten playground.",
+      eyebrow: "Icon system",
+      sectionPadding: "inset",
+      title: "Icons",
+    },
+  },
+  {
+    group: "Components",
+    href: "#accordion",
+    icon: LayersIcon,
+    id: "accordion",
+    kind: "component",
+    label: "Accordion",
+  },
+  {
+    aliases: ["activity", "feed"],
+    group: "Components",
+    href: "#activity-feed",
+    icon: ActivityIcon,
+    id: "activity-feed",
+    kind: "new-component",
+    label: "Activity Feed",
+    newComponent: {
+      description:
+        "Activity timeline rows with avatars, status dots, captions, actions, slot content, and RTL support.",
+      eyebrow: "Feed",
+      title: "Activity Feed",
+    },
+  },
+  {
+    aliases: ["alerts"],
+    group: "Components",
+    href: "#alert",
+    icon: TriangleAlertIcon,
+    id: "alert",
+    kind: "component",
+    label: "Alert",
+  },
+  {
+    aliases: ["attributes", "descriptions", "definition-list", "definitionlist"],
+    group: "Components",
+    href: "#attribute",
+    icon: TablePropertiesIcon,
+    id: "attribute",
+    kind: "component",
+    label: "Attribute",
+  },
+  {
+    group: "Components",
+    href: "#avatar",
+    icon: CircleDotIcon,
+    id: "avatar",
+    kind: "component",
+    label: "Avatar",
+  },
+  {
+    group: "Components",
+    href: "#badge",
+    icon: BadgeCheckIcon,
+    id: "badge",
+    kind: "component",
+    label: "Badge",
+  },
+  {
+    group: "Components",
+    href: "#banner",
+    icon: BadgeCheckIcon,
+    id: "banner",
+    kind: "new-component",
+    label: "Banner",
+    newComponent: {
+      description:
+        "Slim, action, inline-action, input, floating, full-width, brand, grey, brand-light, and RTL banner states.",
+      eyebrow: "Feedback",
+      title: "Banner",
+    },
+  },
+  {
+    aliases: ["catalog", "catalog-components", "catalogcomponents", "breadcrumb"],
+    group: "Components",
+    href: "#breadcrumbs",
+    icon: LayersIcon,
+    id: "breadcrumbs",
+    kind: "new-component",
+    label: "Breadcrumbs",
+    newComponent: {
+      description:
+        "Default, raised, icon-only, overflow, separator, and RTL breadcrumb variants.",
+      eyebrow: "Navigation",
+      title: "Breadcrumbs",
+    },
+  },
+  {
+    aliases: ["sizes", "states", "rtl"],
+    group: "Components",
+    href: "#button",
+    icon: CircleDotIcon,
+    id: "button",
+    kind: "component",
+    label: "Button",
+  },
+  {
+    aliases: ["group", "buttongroup"],
+    group: "Components",
+    href: "#button-group",
+    icon: SlidersHorizontalIcon,
+    id: "button-group",
+    kind: "component",
+    label: "Button Group",
+  },
+  {
+    aliases: ["cards", "surface", "card-surface"],
+    group: "Components",
+    href: "#card",
+    icon: LayersIcon,
+    id: "card",
+    kind: "component",
+    label: "Card",
+  },
+  {
+    aliases: ["checkbox-card", "checkboxcard"],
+    group: "Components",
+    href: "#checkbox",
+    icon: FileCheckIcon,
+    id: "checkbox",
+    kind: "component",
+    label: "Checkbox",
+  },
+  {
+    aliases: ["command", "commandbar"],
+    group: "Components",
+    href: "#command-bar",
+    icon: CommandIcon,
+    id: "command-bar",
+    kind: "new-component",
+    label: "Command Bar",
+    newComponent: {
+      description:
+        "Default, recent, results, and empty command-palette states across desktop, mobile, LTR, and RTL.",
+      eyebrow: "Command",
+      title: "Command Bar",
+    },
+  },
+  {
+    aliases: ["calendar", "datepicker", "date", "date-range-picker", "daterangepicker"],
+    group: "Components",
+    href: "#date-picker",
+    icon: CalendarDaysIcon,
+    id: "date-picker",
+    kind: "component",
+    label: "Date Picker",
+  },
+  {
+    group: "Components",
+    href: "#divider",
+    icon: MinusIcon,
+    id: "divider",
+    kind: "component",
+    label: "Divider",
+  },
+  {
+    aliases: ["fileupload", "upload"],
+    group: "Components",
+    href: "#file-upload",
+    icon: UploadIcon,
+    id: "file-upload",
+    kind: "new-component",
+    label: "File Upload",
+    newComponent: {
+      description:
+        "Drag-and-drop upload zones, queued-file rows, upload states, disabled behavior, and RTL direction.",
+      eyebrow: "Input",
+      title: "File Upload",
+    },
+  },
+  {
+    aliases: ["inputs", "field"],
+    group: "Components",
+    href: "#input",
+    icon: FileCheckIcon,
+    id: "input",
+    kind: "component",
+    label: "Input",
+  },
+  {
+    aliases: ["dropdown"],
+    group: "Components",
+    href: "#menu",
+    icon: DatabaseIcon,
+    id: "menu",
+    kind: "component",
+    label: "Menu",
+  },
+  {
+    aliases: [
+      "dialog",
+      "dialog-modal",
+      "dialogmodal",
+      "alert-dialog",
+      "alertdialog",
+      "confirm",
+      "confirmation",
+    ],
+    group: "Components",
+    href: "#modal",
+    icon: LayersIcon,
+    id: "modal",
+    kind: "component",
+    label: "Modal",
+  },
+  {
+    aliases: ["onboarding", "onboardingstep"],
+    group: "Components",
+    href: "#onboarding-step",
+    icon: FileCheckIcon,
+    id: "onboarding-step",
+    kind: "new-component",
+    label: "Onboarding Step",
+    newComponent: {
+      description:
+        "Finished, active, and inactive onboarding rows for compact setup flows in LTR and RTL.",
+      eyebrow: "Progress",
+      title: "Onboarding Step List Item",
+    },
+  },
+  {
+    aliases: ["pageheader", "header"],
+    group: "Components",
+    href: "#page-header",
+    icon: LayersIcon,
+    id: "page-header",
+    kind: "new-component",
+    label: "Page Header",
+    newComponent: {
+      description:
+        "Page hierarchy, title metadata, description copy, actions, breadcrumbs, and local tabs.",
+      eyebrow: "Layout",
+      title: "Page Header",
+    },
+  },
+  {
+    aliases: ["pager"],
+    group: "Components",
+    href: "#pagination",
+    icon: ActivityIcon,
+    id: "pagination",
+    kind: "component",
+    label: "Pagination",
+  },
+  {
+    aliases: ["progress-meter", "progressmeter"],
+    group: "Components",
+    href: "#progress",
+    icon: ActivityIcon,
+    id: "progress",
+    kind: "component",
+    label: "Progress",
+  },
+  {
+    aliases: ["progressslider"],
+    group: "Components",
+    href: "#progress-slider",
+    icon: SlidersHorizontalIcon,
+    id: "progress-slider",
+    kind: "component",
+    label: "Progress Slider",
+  },
+  {
+    aliases: ["radiocard"],
+    group: "Components",
+    href: "#radio-card",
+    icon: CircleDotIcon,
+    id: "radio-card",
+    kind: "component",
+    label: "Radio Card",
+  },
+  {
+    aliases: ["radio", "radiogroup"],
+    group: "Components",
+    href: "#radio-group",
+    icon: CircleDotIcon,
+    id: "radio-group",
+    kind: "component",
+    label: "Radio Group",
+  },
+  {
+    aliases: ["select-menu", "selectmenu"],
+    group: "Components",
+    href: "#select",
+    icon: SlidersHorizontalIcon,
+    id: "select",
+    kind: "component",
+    label: "Select",
+  },
+  {
+    aliases: ["slide-out", "drawer"],
+    group: "Components",
+    href: "#slideout",
+    icon: LayersIcon,
+    id: "slideout",
+    kind: "new-component",
+    label: "Slideout",
+    newComponent: {
+      description:
+        "Desktop and mobile side panels with header actions, footer actions, slotted content, and RTL coverage.",
+      eyebrow: "Overlay",
+      title: "Slideout",
+    },
+  },
+  {
+    aliases: ["range", "range-slider", "rangeslider"],
+    group: "Components",
+    href: "#slider",
+    icon: SlidersHorizontalIcon,
+    id: "slider",
+    kind: "component",
+    label: "Slider",
+  },
+  {
+    aliases: ["social", "socialbutton"],
+    group: "Components",
+    href: "#social-button",
+    icon: BlocksIcon,
+    id: "social-button",
+    kind: "component",
+    label: "Social Button",
+  },
+  {
+    aliases: ["spinners", "loading"],
+    group: "Components",
+    href: "#spinner",
+    icon: LoaderCircleIcon,
+    id: "spinner",
+    kind: "component",
+    label: "Spinner",
+  },
+  {
+    aliases: ["step"],
+    group: "Components",
+    href: "#steps",
+    icon: ActivityIcon,
+    id: "steps",
+    kind: "new-component",
+    label: "Steps",
+    newComponent: {
+      description:
+        "Horizontal and vertical progress indicators, standalone step items, icon markers, number markers, and RTL layouts.",
+      eyebrow: "Progress",
+      title: "Steps",
+    },
+  },
+  {
+    aliases: ["tables"],
+    group: "Components",
+    href: "#table",
+    icon: TablePropertiesIcon,
+    id: "table",
+    kind: "new-component",
+    label: "Table",
+    newComponent: {
+      description:
+        "Table item coverage plus the complete DataTable workflow for search, filters, sorting, selection, pagination, states, actions, and RTL mirroring.",
+      eyebrow: "Data display",
+      title: "Table",
+    },
+  },
+  {
+    aliases: ["tab"],
+    group: "Components",
+    href: "#tabs",
+    icon: SlidersHorizontalIcon,
+    id: "tabs",
+    kind: "new-component",
+    label: "Tabs",
+    newComponent: {
+      description:
+        "Underline, segmented, and rounded tab treatments across sizes, width behavior, and LTR or RTL direction.",
+      eyebrow: "Navigation",
+      title: "Tabs",
+    },
+  },
+  {
+    aliases: ["tags"],
+    group: "Components",
+    href: "#tag",
+    icon: PlusIcon,
+    id: "tag",
+    kind: "component",
+    label: "Tag",
+  },
+  {
+    aliases: ["text-area", "form"],
+    group: "Components",
+    href: "#textarea",
+    icon: FileCheckIcon,
+    id: "textarea",
+    kind: "component",
+    label: "Textarea",
+  },
+  {
+    group: "Components",
+    href: "#timeline",
+    icon: ActivityIcon,
+    id: "timeline",
+    kind: "new-component",
+    label: "Timeline",
+    newComponent: {
+      description:
+        "Vertical and horizontal timeline matrices with dates, captions, active states, finished states, and item variants.",
+      eyebrow: "Progress",
+      title: "Timeline",
+    },
+  },
+  {
+    aliases: ["toggles", "switch"],
+    group: "Components",
+    href: "#toggle",
+    icon: ToggleLeftIcon,
+    id: "toggle",
+    kind: "component",
+    label: "Toggle",
+  },
+  {
+    aliases: ["toolbars", "filter-toolbar", "filtertoolbar", "filters"],
+    group: "Components",
+    href: "#toolbar",
+    icon: SlidersHorizontalIcon,
+    id: "toolbar",
+    kind: "component",
+    label: "Toolbar",
+  },
+  {
+    aliases: ["tooltips"],
+    group: "Components",
+    href: "#tooltip",
+    icon: InfoIcon,
+    id: "tooltip",
+    kind: "component",
+    label: "Tooltip",
+  },
+  {
+    aliases: ["background", "background-tests", "backgroundtests"],
+    href: "#backgrounds",
+    icon: ImageIcon,
+    id: "backgrounds",
+    kind: "background-index",
+    label: "Background Tests",
+  },
+] as const satisfies readonly StaticPageDefinition[]
+
+export type StaticPageDefinitionEntry = (typeof staticPageDefinitions)[number]
+export type StaticPlaygroundPage = StaticPageDefinitionEntry["id"]
+export type NewComponentPageDefinition = Extract<
+  StaticPageDefinitionEntry,
+  { kind: "new-component" }
+>
+export type NewComponentPageId = NewComponentPageDefinition["id"]
+export type TokenPageDefinition = Extract<StaticPageDefinitionEntry, { kind: "token" }>
+export type TokenPageId = TokenPageDefinition["id"]
+
+function isNewComponentPageDefinition(
+  definition: StaticPageDefinitionEntry
+): definition is NewComponentPageDefinition {
+  return definition.kind === "new-component"
+}
+
+function isTokenPageDefinition(
+  definition: StaticPageDefinitionEntry
+): definition is TokenPageDefinition {
+  return definition.kind === "token"
+}
+
+export const newComponentPageDefinitions = staticPageDefinitions.filter(
+  isNewComponentPageDefinition
+)
+
+export const tokenPageDefinitions = staticPageDefinitions.filter(
+  isTokenPageDefinition
+)
+
+const staticPageDefinitionsById = new Map(
+  staticPageDefinitions.map((definition) => [definition.id, definition])
+)
+
+const newComponentPageDefinitionsById = new Map(
+  newComponentPageDefinitions.map((definition) => [definition.id, definition])
+)
+
+export function getStaticPageDefinition(page: StaticPlaygroundPage) {
+  return staticPageDefinitionsById.get(page) || staticPageDefinitions[0]
+}
+
+export function getNewComponentPageDefinition(page: NewComponentPageId) {
+  const definition = newComponentPageDefinitionsById.get(page)
+
+  if (!definition) {
+    throw new Error(`Unknown new component page "${page}"`)
+  }
+
+  return definition
+}

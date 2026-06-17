@@ -12,6 +12,7 @@ import {
 import { Badge, type BadgeColor, type BadgeStyle } from "@/components/ui/badge"
 import { Input } from "@/components/ui/input"
 import { Select, SelectMenuItem } from "@/components/ui/select"
+import registry from "../../../registry/index.json"
 import { ComponentPageHeader, SectionHeader } from "../playground/shared"
 
 type Category =
@@ -48,6 +49,12 @@ type MatrixRow = {
   decision: string
 }
 
+type RegistryComponentId = keyof typeof registry.components
+type MatrixSourceRow = Omit<MatrixRow, "banhaten"> & {
+  banhaten?: BanhatenStatus
+  registryId?: RegistryComponentId
+}
+
 type SortKey = "priority" | "category" | "component" | "status"
 type FilterId = "category" | "status" | "priority" | "sort"
 
@@ -80,12 +87,11 @@ const competitorColumns = [
   { key: "kibo", label: "Kibo UI" },
 ] as const
 
-const matrixRows: MatrixRow[] = [
+const matrixSourceRows: MatrixSourceRow[] = [
   {
     id: "button",
     component: "Button",
     category: "Actions",
-    banhaten: "Core",
     shadcn: "Core",
     base: "Headless",
     hero: "Styled",
@@ -98,7 +104,6 @@ const matrixRows: MatrixRow[] = [
     id: "button-group",
     component: "Button Group",
     category: "Actions",
-    banhaten: "Core",
     shadcn: "Core",
     base: "No",
     hero: "Styled",
@@ -111,7 +116,6 @@ const matrixRows: MatrixRow[] = [
     id: "social-button",
     component: "Social Button",
     category: "Actions",
-    banhaten: "Core",
     shadcn: "No",
     base: "No",
     hero: "No",
@@ -124,7 +128,6 @@ const matrixRows: MatrixRow[] = [
     id: "toggle",
     component: "Toggle",
     category: "Actions",
-    banhaten: "Core",
     shadcn: "Core",
     base: "Headless",
     hero: "Styled",
@@ -163,7 +166,6 @@ const matrixRows: MatrixRow[] = [
     id: "input",
     component: "Input",
     category: "Forms",
-    banhaten: "Core",
     shadcn: "Core",
     base: "Headless",
     hero: "Styled",
@@ -189,7 +191,6 @@ const matrixRows: MatrixRow[] = [
     id: "textarea",
     component: "Textarea",
     category: "Forms",
-    banhaten: "Core",
     shadcn: "Core",
     base: "No",
     hero: "Styled",
@@ -202,7 +203,6 @@ const matrixRows: MatrixRow[] = [
     id: "select",
     component: "Select",
     category: "Forms",
-    banhaten: "Core",
     shadcn: "Core",
     base: "Headless",
     hero: "Styled",
@@ -215,7 +215,6 @@ const matrixRows: MatrixRow[] = [
     id: "checkbox",
     component: "Checkbox",
     category: "Forms",
-    banhaten: "Core",
     shadcn: "Core",
     base: "Headless",
     hero: "Styled",
@@ -241,7 +240,6 @@ const matrixRows: MatrixRow[] = [
     id: "radio-group",
     component: "Radio Group",
     category: "Forms",
-    banhaten: "Core",
     shadcn: "Core",
     base: "Headless",
     hero: "Styled",
@@ -254,7 +252,6 @@ const matrixRows: MatrixRow[] = [
     id: "radio-card",
     component: "Radio Card / Choicebox",
     category: "Forms",
-    banhaten: "Core",
     shadcn: "Pattern",
     base: "No",
     hero: "No",
@@ -267,7 +264,7 @@ const matrixRows: MatrixRow[] = [
     id: "switch",
     component: "Switch",
     category: "Forms",
-    banhaten: "Core",
+    registryId: "toggle",
     shadcn: "Core",
     base: "Headless",
     hero: "Styled",
@@ -280,7 +277,7 @@ const matrixRows: MatrixRow[] = [
     id: "slider-range",
     component: "Slider / Range",
     category: "Forms",
-    banhaten: "Core",
+    registryId: "slider",
     shadcn: "Core",
     base: "Headless",
     hero: "Styled",
@@ -332,7 +329,6 @@ const matrixRows: MatrixRow[] = [
     id: "date-picker",
     component: "Calendar / Date Picker",
     category: "Forms",
-    banhaten: "Core",
     shadcn: "Core",
     base: "No",
     hero: "Styled",
@@ -371,7 +367,6 @@ const matrixRows: MatrixRow[] = [
     id: "file-upload",
     component: "File Upload / Dropzone",
     category: "Forms",
-    banhaten: "Expanded",
     shadcn: "Pattern",
     base: "No",
     hero: "No",
@@ -384,7 +379,7 @@ const matrixRows: MatrixRow[] = [
     id: "menu-dropdown",
     component: "Menu / Dropdown Menu",
     category: "Navigation",
-    banhaten: "Core",
+    registryId: "menu",
     shadcn: "Core",
     base: "Headless",
     hero: "Styled",
@@ -397,7 +392,6 @@ const matrixRows: MatrixRow[] = [
     id: "pagination",
     component: "Pagination",
     category: "Navigation",
-    banhaten: "Core",
     shadcn: "Core",
     base: "No",
     hero: "Styled",
@@ -410,7 +404,6 @@ const matrixRows: MatrixRow[] = [
     id: "accordion",
     component: "Accordion / Collapse",
     category: "Navigation",
-    banhaten: "Core",
     shadcn: "Core",
     base: "Headless",
     hero: "Styled",
@@ -423,7 +416,6 @@ const matrixRows: MatrixRow[] = [
     id: "tabs",
     component: "Tabs",
     category: "Navigation",
-    banhaten: "Expanded",
     shadcn: "Core",
     base: "Headless",
     hero: "Styled",
@@ -436,7 +428,6 @@ const matrixRows: MatrixRow[] = [
     id: "breadcrumbs",
     component: "Breadcrumbs",
     category: "Navigation",
-    banhaten: "Expanded",
     shadcn: "Core",
     base: "No",
     hero: "Styled",
@@ -449,7 +440,6 @@ const matrixRows: MatrixRow[] = [
     id: "steps",
     component: "Steps",
     category: "Navigation",
-    banhaten: "Expanded",
     shadcn: "No",
     base: "No",
     hero: "No",
@@ -462,7 +452,6 @@ const matrixRows: MatrixRow[] = [
     id: "page-header",
     component: "Page Header",
     category: "Navigation",
-    banhaten: "Expanded",
     shadcn: "Pattern",
     base: "No",
     hero: "No",
@@ -475,7 +464,6 @@ const matrixRows: MatrixRow[] = [
     id: "command-bar",
     component: "Command Bar / Command Palette",
     category: "Navigation",
-    banhaten: "Expanded",
     shadcn: "Core",
     base: "No",
     hero: "No",
@@ -527,7 +515,6 @@ const matrixRows: MatrixRow[] = [
     id: "toolbar",
     component: "Toolbar",
     category: "Navigation",
-    banhaten: "Core",
     shadcn: "Pattern",
     base: "Headless",
     hero: "Styled",
@@ -540,7 +527,6 @@ const matrixRows: MatrixRow[] = [
     id: "slideout",
     component: "Slideout / Drawer / Sheet",
     category: "Overlays",
-    banhaten: "Expanded",
     shadcn: "Core",
     base: "Headless",
     hero: "Styled",
@@ -553,7 +539,7 @@ const matrixRows: MatrixRow[] = [
     id: "dialog-modal",
     component: "Dialog / Modal",
     category: "Overlays",
-    banhaten: "Core",
+    registryId: "modal",
     shadcn: "Core",
     base: "Headless",
     hero: "Styled",
@@ -566,7 +552,7 @@ const matrixRows: MatrixRow[] = [
     id: "alert-dialog",
     component: "Alert Dialog / Confirm",
     category: "Overlays",
-    banhaten: "Core",
+    registryId: "modal",
     shadcn: "Core",
     base: "Headless",
     hero: "Styled",
@@ -592,7 +578,6 @@ const matrixRows: MatrixRow[] = [
     id: "tooltip",
     component: "Tooltip",
     category: "Overlays",
-    banhaten: "Core",
     shadcn: "Core",
     base: "Headless",
     hero: "Styled",
@@ -618,7 +603,6 @@ const matrixRows: MatrixRow[] = [
     id: "banner",
     component: "Banner",
     category: "Feedback",
-    banhaten: "Expanded",
     shadcn: "Pattern",
     base: "No",
     hero: "No",
@@ -631,7 +615,6 @@ const matrixRows: MatrixRow[] = [
     id: "alert",
     component: "Alert",
     category: "Feedback",
-    banhaten: "Core",
     shadcn: "Core",
     base: "No",
     hero: "Styled",
@@ -670,7 +653,7 @@ const matrixRows: MatrixRow[] = [
     id: "progress-meter",
     component: "Progress / Meter",
     category: "Feedback",
-    banhaten: "Core",
+    registryId: "progress",
     shadcn: "Core",
     base: "Headless",
     hero: "Styled",
@@ -683,7 +666,6 @@ const matrixRows: MatrixRow[] = [
     id: "spinner",
     component: "Spinner",
     category: "Feedback",
-    banhaten: "Core",
     shadcn: "Core",
     base: "No",
     hero: "Styled",
@@ -709,7 +691,6 @@ const matrixRows: MatrixRow[] = [
     id: "avatar",
     component: "Avatar",
     category: "Data Display",
-    banhaten: "Core",
     shadcn: "Core",
     base: "Headless",
     hero: "Styled",
@@ -722,7 +703,6 @@ const matrixRows: MatrixRow[] = [
     id: "badge",
     component: "Badge",
     category: "Data Display",
-    banhaten: "Core",
     shadcn: "Core",
     base: "No",
     hero: "Styled",
@@ -735,7 +715,7 @@ const matrixRows: MatrixRow[] = [
     id: "tag-chip",
     component: "Tag / Chip",
     category: "Data Display",
-    banhaten: "Core",
+    registryId: "tag",
     shadcn: "Pattern",
     base: "No",
     hero: "Styled",
@@ -748,7 +728,7 @@ const matrixRows: MatrixRow[] = [
     id: "card-surface",
     component: "Card / Surface",
     category: "Data Display",
-    banhaten: "Core",
+    registryId: "card",
     shadcn: "Core",
     base: "No",
     hero: "Styled",
@@ -761,7 +741,6 @@ const matrixRows: MatrixRow[] = [
     id: "table",
     component: "Table",
     category: "Data Display",
-    banhaten: "Expanded",
     shadcn: "Core",
     base: "No",
     hero: "Styled",
@@ -774,7 +753,7 @@ const matrixRows: MatrixRow[] = [
     id: "data-table",
     component: "Data Table",
     category: "Data Display",
-    banhaten: "Expanded",
+    registryId: "table",
     shadcn: "Core",
     base: "No",
     hero: "No",
@@ -800,7 +779,7 @@ const matrixRows: MatrixRow[] = [
     id: "descriptions",
     component: "Attribute / Definition List",
     category: "Data Display",
-    banhaten: "Core",
+    registryId: "attribute",
     shadcn: "Pattern",
     base: "No",
     hero: "Styled",
@@ -813,7 +792,6 @@ const matrixRows: MatrixRow[] = [
     id: "timeline",
     component: "Timeline",
     category: "Data Display",
-    banhaten: "Expanded",
     shadcn: "Pattern",
     base: "No",
     hero: "No",
@@ -826,7 +804,6 @@ const matrixRows: MatrixRow[] = [
     id: "activity-feed",
     component: "Activity Feed",
     category: "Data Display",
-    banhaten: "Expanded",
     shadcn: "Pattern",
     base: "No",
     hero: "No",
@@ -865,7 +842,6 @@ const matrixRows: MatrixRow[] = [
     id: "divider",
     component: "Divider / Separator",
     category: "Layout",
-    banhaten: "Core",
     shadcn: "Core",
     base: "Headless",
     hero: "Styled",
@@ -943,7 +919,6 @@ const matrixRows: MatrixRow[] = [
     id: "icons",
     component: "Icons",
     category: "Layout",
-    banhaten: "Expanded",
     shadcn: "Pattern",
     base: "No",
     hero: "No",
@@ -1058,10 +1033,47 @@ const matrixRows: MatrixRow[] = [
   },
 ]
 
+const registryComponents = registry.components as Record<
+  string,
+  { status?: string }
+>
+
+function resolveBanhatenStatus(row: MatrixSourceRow): BanhatenStatus {
+  const registryId =
+    row.registryId ?? (isRegistryComponentId(row.id) ? row.id : undefined)
+
+  if (registryId) {
+    const registryStatus = registryComponents[registryId]?.status
+
+    if (registryStatus === undefined) return "Core"
+    if (registryStatus === "expanded") return "Expanded"
+
+    throw new Error(
+      `Component matrix row "${row.id}" points to registry component "${registryId}" with unsupported status "${registryStatus}".`
+    )
+  }
+
+  if (row.banhaten) return row.banhaten
+
+  throw new Error(
+    `Component matrix row "${row.id}" needs a registryId or an editorial Banhaten status.`
+  )
+}
+
+function isRegistryComponentId(value: string): value is RegistryComponentId {
+  return Object.prototype.hasOwnProperty.call(registry.components, value)
+}
+
+const matrixRows: MatrixRow[] = matrixSourceRows.map((row) => ({
+  ...row,
+  banhaten: resolveBanhatenStatus(row),
+}))
+
 const sourceLinks = [
   {
     label: "Banhaten local registry",
-    detail: "registry/index.json and expanded docs in this repo",
+    detail:
+      "Core and Expanded statuses derive from registry/index.json; Missing, Later, Composable, priorities, and competitor positions remain editorial.",
   },
   {
     label: "shadcn/ui",
