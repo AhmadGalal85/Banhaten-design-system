@@ -1,18 +1,13 @@
 import * as React from "react"
 import {
   BookOpenIcon,
-  BlocksIcon,
   CheckIcon,
   ChevronDownIcon,
   CircleDotIcon,
-  CommandIcon,
   LanguagesIcon,
   MoonIcon,
   PaletteIcon,
-  SearchIcon,
-  Settings2Icon,
   SunIcon,
-  TablePropertiesIcon,
 } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
@@ -37,6 +32,8 @@ import {
 import { PlaygroundRoute } from "./app/page-router"
 import type { BrandTheme, Direction, RadiusMode, Theme } from "./app/types"
 
+const banhatenLogoUrl = new URL("../../Logo/Banhaten logo.png", import.meta.url).href
+
 export function App() {
   const [theme, setTheme] = React.useState<Theme>(() => getInitialTheme())
   const [brandTheme, setBrandTheme] = React.useState<BrandTheme>(() =>
@@ -48,15 +45,11 @@ export function App() {
   const [direction, setDirection] = React.useState<Direction>(() =>
     getInitialDirection()
   )
-  const [navQuery, setNavQuery] = React.useState("")
   const page = usePlaygroundPage()
   const isMatrixPage = page === "component-matrix"
   const isThemeTestPage = page === "theme-test"
   const isFullCanvasPage = isMatrixPage || isThemeTestPage
-  const filteredNavGroups = React.useMemo(
-    () => getFilteredNavGroups(navQuery),
-    [navQuery]
-  )
+  const filteredNavGroups = React.useMemo(() => getFilteredNavGroups(""), [])
 
   useDocumentMode(theme, direction, brandTheme, radiusMode)
 
@@ -68,24 +61,6 @@ export function App() {
   const activeBrandTheme =
     brandThemes.find((item) => item.id === brandTheme) || brandThemes[0]
 
-  const navigateToSearchResult = (query: string) => {
-    const firstResult = getFilteredNavGroups(query).flatMap(
-      (group) => group.pages
-    )[0]
-
-    if (firstResult) {
-      window.location.hash = firstResult.href
-      setNavQuery("")
-    }
-  }
-  const handleSearchSubmit = (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault()
-    const formData = new FormData(event.currentTarget)
-    const submittedQuery = String(formData.get("playground-search") || navQuery)
-
-    navigateToSearchResult(submittedQuery)
-  }
-
   const activeNavItem = getNavItem(page)
   const isBackgroundExamplePage = isBackgroundPageId(page)
   const isIconsPage = page === "icons"
@@ -96,63 +71,23 @@ export function App() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/75">
-        <div className="mx-auto flex h-14 max-w-[1536px] items-center gap-4 px-4 lg:px-6">
+        <div className="flex h-14 w-full items-center gap-4 px-4 lg:px-6">
           <a
             className="flex min-w-0 shrink-0 items-center gap-2 text-foreground"
             href="#overview"
           >
-            <span className="grid size-8 shrink-0 place-items-center rounded-md border border-border bg-background">
-              <BlocksIcon className="size-4" aria-hidden="true" />
-            </span>
+            <img
+              alt=""
+              aria-hidden="true"
+              className="size-8 shrink-0 rounded-md"
+              src={banhatenLogoUrl}
+            />
             <span className="min-w-0">
               <span className="block truncate text-sm font-semibold tracking-normal">
                 Banhaten
               </span>
             </span>
           </a>
-
-          <form
-            className="ms-auto hidden min-w-[14rem] max-w-md flex-1 sm:block"
-            onSubmit={handleSearchSubmit}
-          >
-            <label className="relative block">
-              <span className="sr-only">Search playground</span>
-              <SearchIcon
-                aria-hidden="true"
-                className="pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
-              />
-              <input
-                className="h-9 w-full rounded-md border border-input bg-muted/30 px-9 text-sm outline-none transition-colors placeholder:text-muted-foreground focus:border-ring focus:bg-background focus:ring-4 focus:ring-ring/20"
-                onChange={(event) => setNavQuery(event.currentTarget.value)}
-                onKeyDown={(event) => {
-                  if (event.key === "Enter") {
-                    event.preventDefault()
-                    navigateToSearchResult(event.currentTarget.value)
-                  }
-                }}
-                name="playground-search"
-                placeholder="Search documentation..."
-                type="search"
-                value={navQuery}
-              />
-              <span className="pointer-events-none absolute end-3 top-1/2 hidden -translate-y-1/2 items-center gap-1 rounded-sm border border-border bg-card px-1.5 py-0.5 text-[11px] font-medium text-muted-foreground md:inline-flex">
-                <CommandIcon className="size-3" aria-hidden="true" />
-                K
-              </span>
-            </label>
-          </form>
-
-          <Button
-            asChild
-            aria-label="Open component matrix"
-            size="icon"
-            title="Component matrix"
-            variant={isMatrixPage ? "default" : "outline"}
-          >
-            <a href="#component-matrix">
-              <TablePropertiesIcon aria-hidden="true" />
-            </a>
-          </Button>
 
           <DisplaySettingsMenu
             activeBrandTheme={activeBrandTheme}
@@ -300,20 +235,24 @@ function DisplaySettingsMenu({
   }, [open])
 
   return (
-    <div ref={rootRef} className="relative shrink-0">
+    <div ref={rootRef} className="relative ms-auto shrink-0">
       <Button
         aria-controls={open ? panelId : undefined}
         aria-expanded={open}
         aria-haspopup="dialog"
-        aria-label="Display settings"
-        className="shrink-0 justify-between px-2"
+        aria-label="Customize settings"
+        className="shrink-0 justify-between px-3"
         size="sm"
-        title="Display settings"
+        title="Customize settings"
         variant="outline"
+        onMouseDown={(event) => {
+          if (event.button === 0) {
+            event.preventDefault()
+          }
+        }}
         onClick={() => setOpen((value) => !value)}
       >
-        <Settings2Icon aria-hidden="true" className="size-4" />
-        <span className="hidden min-w-0 px-1 sm:inline">Display</span>
+        <span className="min-w-0 px-1">Customize</span>
         <span
           aria-hidden="true"
           className="size-3 shrink-0 rounded-full border border-border"
@@ -331,7 +270,7 @@ function DisplaySettingsMenu({
 
       {open ? (
         <div
-          aria-label="Display settings"
+          aria-label="Customize settings"
           className="fixed inset-x-4 top-14 z-50 max-h-[calc(100vh-var(--bh-space-8xl-64))] w-auto max-w-none overflow-y-auto rounded-[var(--bh-menu-radius)] bg-[var(--bh-menu-bg)] shadow-[var(--shadow-menu)] sm:absolute sm:inset-x-auto sm:end-0 sm:top-[calc(100%+var(--bh-space-xs-4))] sm:max-h-[min(80vh,42rem)] sm:w-[calc(100vw-var(--bh-space-6xl-32))] sm:max-w-[25rem]"
           data-display-panel="true"
           id={panelId}
@@ -341,7 +280,7 @@ function DisplaySettingsMenu({
             <div className="flex min-w-0 items-start justify-between gap-3">
               <div className="min-w-0">
                 <h2 className="truncate text-sm font-semibold text-[var(--bh-content-default)]">
-                  Display
+                  Customize
                 </h2>
                 <p className="mt-0.5 truncate text-xs text-[var(--bh-content-subtle)]">
                   {activeBrandTheme.label} / {theme === "light" ? "Light" : "Dark"} /{" "}
