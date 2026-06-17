@@ -748,6 +748,10 @@
         {
           "source": "components/date-picker.tsx",
           "target": "{{ui}}/date-picker.tsx"
+        },
+        {
+          "source": "components/date-picker-state.ts",
+          "target": "{{ui}}/date-picker-state.ts"
         }
       ],
       "examples": ["examples/date-picker-demo.tsx"]
