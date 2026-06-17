@@ -101,6 +101,71 @@ export default defineConfig({
   await fs.access(path.join(tempRoot, "src", "components", "ui", "expanded", "tabs.css"))
   await fs.access(path.join(tempRoot, "src", "components", "ui", "expanded", "pageHeader.css"))
 
+  const objectConfigRoot = path.join(tempRoot, "object-config")
+  await writeMinimalProject(objectConfigRoot, {
+    viteConfig: `import { fileURLToPath } from "node:url"
+
+export default {
+  resolve: {
+    alias: {
+      "~": fileURLToPath(new URL("./src", import.meta.url)),
+    },
+  },
+  plugins: [],
+}
+`,
+  })
+
+  const objectConfigResult = await runCli("init", "--cwd", objectConfigRoot)
+  assert.match(objectConfigResult.stdout, /Initialized Banhaten design system/)
+
+  const objectViteConfig = await fs.readFile(
+    path.join(objectConfigRoot, "vite.config.ts"),
+    "utf8"
+  )
+  assert.match(objectViteConfig, /import { URL } from "node:url"/)
+  assert.match(objectViteConfig, /from "@tailwindcss\/vite"/)
+  assert.match(objectViteConfig, /"~": fileURLToPath\(new URL\("\.\/src", import\.meta\.url\)\)/)
+  assert.match(objectViteConfig, /"@": fileURLToPath\(new URL\("\.\/src", import\.meta\.url\)\)/)
+  assert.match(objectViteConfig, /plugins: \[tailwindcss\(\)\]/)
+
+  const unsupportedConfigRoot = path.join(tempRoot, "unsupported-config")
+  await writeMinimalProject(unsupportedConfigRoot, {
+    viteConfig: `import { defineConfig } from "vite"
+
+export default defineConfig(({ mode }) => ({
+  plugins: [],
+}))
+`,
+  })
+
+  const unsupportedConfigResult = await runCliFailure(
+    "init",
+    "--cwd",
+    unsupportedConfigRoot
+  )
+  assert.match(
+    unsupportedConfigResult.stderr,
+    /vite\.config\.ts: unsupported Vite config: defineConfig must receive a config object literal/
+  )
+
+  const malformedCssRoot = path.join(tempRoot, "malformed-css")
+  await writeMinimalProject(malformedCssRoot, {
+    globalCss: `@import "tailwindcss";
+
+/* Banhaten design system tokens:
+:root {
+  --stale-token: red;
+}
+`,
+  })
+
+  const malformedCssResult = await runCliFailure("init", "--cwd", malformedCssRoot)
+  assert.match(
+    malformedCssResult.stderr,
+    /src\/app\/globals\.css: Banhaten token block is missing its end marker/
+  )
+
   console.log("CLI integration test passed")
 } finally {
   await fs.rm(tempRoot, { recursive: true, force: true })
@@ -112,4 +177,42 @@ async function runCli(...args) {
     maxBuffer: 1024 * 1024 * 8,
     windowsHide: true,
   })
+}
+
+async function runCliFailure(...args) {
+  try {
+    await runCli(...args)
+  } catch (error) {
+    return {
+      stdout: error.stdout || "",
+      stderr: error.stderr || "",
+    }
+  }
+
+  assert.fail(`expected CLI command to fail: ${args.join(" ")}`)
+}
+
+async function writeMinimalProject(root, { globalCss, viteConfig } = {}) {
+  await fs.mkdir(path.join(root, "src", "app"), { recursive: true })
+  await fs.writeFile(
+    path.join(root, "src", "app", "globals.css"),
+    globalCss ?? "@import \"tailwindcss\";\n",
+    "utf8"
+  )
+  await fs.writeFile(
+    path.join(root, "tsconfig.app.json"),
+    `{
+  "compilerOptions": {
+    "target": "es2022",
+    "moduleResolution": "bundler"
+  },
+  "include": ["src"]
+}
+`,
+    "utf8"
+  )
+
+  if (viteConfig) {
+    await fs.writeFile(path.join(root, "vite.config.ts"), viteConfig, "utf8")
+  }
 }
