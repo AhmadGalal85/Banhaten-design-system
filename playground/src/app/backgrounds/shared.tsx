@@ -272,19 +272,26 @@ export type BackgroundImplementationProps = {
   rtl?: boolean
 }
 
-export type BackgroundTest = {
+export type BackgroundImplementationComponent =
+  | React.ComponentType<BackgroundImplementationProps>
+  | React.ExoticComponent<BackgroundImplementationProps>
+
+export type BackgroundTestMetadata = {
   id: string
   href: string
   title: string
-  aliases?: string[]
+  aliases?: readonly string[]
   description: string
   frame: BackgroundFrame
   gapPanelTitle?: string
   referenceImage: string
-  Implementation: React.ComponentType<BackgroundImplementationProps>
-  RtlImplementation?: React.ComponentType<BackgroundImplementationProps>
-  gaps: BackgroundGap[]
-  reviewModes?: BackgroundReviewMode[]
+  gaps: readonly BackgroundGap[]
+  reviewModes?: readonly BackgroundReviewMode[]
+}
+
+export type BackgroundTest = BackgroundTestMetadata & {
+  Implementation: BackgroundImplementationComponent
+  RtlImplementation?: BackgroundImplementationComponent
 }
 
 export type MissingInventoryEntry = {

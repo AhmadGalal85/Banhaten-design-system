@@ -13,23 +13,30 @@ const backgroundsDir = path.join(srcRoot, "app", "backgrounds")
 const failures = []
 const expectedReviewModes = ["implementation", "rtl", "reference", "inspection", "split"]
 
+const manifestPath = path.join(backgroundsDir, "manifest.ts")
 const registryPath = path.join(backgroundsDir, "registry.ts")
 const navigationPath = path.join(srcRoot, "app", "navigation.tsx")
 const routerPath = path.join(srcRoot, "app", "page-router.tsx")
 const reviewModesPath = path.join(backgroundsDir, "review-modes.ts")
 const backgroundPagesPath = path.join(backgroundsDir, "pages.tsx")
 
+const manifestSource = readFile(manifestPath)
 const registrySource = readFile(registryPath)
 const navigationSource = readFile(navigationPath)
 const routerSource = readFile(routerPath)
 const reviewModesSource = readFile(reviewModesPath)
 const backgroundPagesSource = readFile(backgroundPagesPath)
-const registryFile = parseSource(registryPath, registrySource)
-const backgroundTests = extractBackgroundTests(registryFile)
+const manifestFile = parseSource(manifestPath, manifestSource)
+const backgroundTests = extractBackgroundTests(manifestFile)
 
 validateRegistry(backgroundTests)
 validateReviewModeContracts(backgroundTests, reviewModesSource, backgroundPagesSource)
-validateRouteAndNavigationContracts(registrySource, navigationSource, routerSource)
+validateRouteAndNavigationContracts(
+  manifestSource,
+  registrySource,
+  navigationSource,
+  routerSource
+)
 validateGapTargets(backgroundTests)
 
 if (failures.length > 0) {
@@ -62,22 +69,22 @@ function parseSource(filePath, source) {
 }
 
 function extractBackgroundTests(sourceFile) {
-  const declaration = findVariableDeclaration(sourceFile, "backgroundTests")
+  const declaration = findVariableDeclaration(sourceFile, "backgroundTestManifest")
   if (!declaration?.initializer) {
-    fail("registry.ts must export backgroundTests")
+    fail("manifest.ts must export backgroundTestManifest")
     return []
   }
 
   const initializer = unwrapExpression(declaration.initializer)
   if (!ts.isArrayLiteralExpression(initializer)) {
-    fail("backgroundTests must be an array literal")
+    fail("backgroundTestManifest must be an array literal")
     return []
   }
 
   return initializer.elements.flatMap((element, testIndex) => {
     const testObject = unwrapExpression(element)
     if (!ts.isObjectLiteralExpression(testObject)) {
-      fail(`backgroundTests[${testIndex}] must be an object literal`)
+      fail(`backgroundTestManifest[${testIndex}] must be an object literal`)
       return []
     }
 
@@ -85,7 +92,7 @@ function extractBackgroundTests(sourceFile) {
     const href = readStringProperty(testObject, "href")
     const title = readStringProperty(testObject, "title")
     const aliases = readStringArrayProperty(testObject, "aliases")
-    const frame = readFrameProperty(testObject, id || `backgroundTests[${testIndex}]`)
+    const frame = readFrameProperty(testObject, id || `backgroundTestManifest[${testIndex}]`)
     const referenceImage = readStringProperty(testObject, "referenceImage")
     const reviewModes = readStringArrayProperty(testObject, "reviewModes")
     const gapsProperty = readProperty(testObject, "gaps")
@@ -93,12 +100,12 @@ function extractBackgroundTests(sourceFile) {
       ? unwrapExpression(gapsProperty.initializer)
       : null
 
-    if (!id) fail(`backgroundTests[${testIndex}] is missing id`)
-    if (!href) fail(`backgroundTests[${testIndex}] is missing href`)
-    if (!title) fail(`backgroundTests[${testIndex}] is missing title`)
-    if (!referenceImage) fail(`${id || `backgroundTests[${testIndex}]`} is missing referenceImage`)
+    if (!id) fail(`backgroundTestManifest[${testIndex}] is missing id`)
+    if (!href) fail(`backgroundTestManifest[${testIndex}] is missing href`)
+    if (!title) fail(`backgroundTestManifest[${testIndex}] is missing title`)
+    if (!referenceImage) fail(`${id || `backgroundTestManifest[${testIndex}]`} is missing referenceImage`)
     if (!gapsInitializer || !ts.isArrayLiteralExpression(gapsInitializer)) {
-      fail(`${id || `backgroundTests[${testIndex}]`} is missing gaps array`)
+      fail(`${id || `backgroundTestManifest[${testIndex}]`} is missing gaps array`)
     }
 
     return [
@@ -113,7 +120,7 @@ function extractBackgroundTests(sourceFile) {
         title,
         gaps:
           gapsInitializer && ts.isArrayLiteralExpression(gapsInitializer)
-            ? extractGaps(gapsInitializer, id || `backgroundTests[${testIndex}]`)
+            ? extractGaps(gapsInitializer, id || `backgroundTestManifest[${testIndex}]`)
             : [],
       },
     ]
@@ -360,29 +367,41 @@ function validateReviewModeContracts(tests, reviewModesSourceText, backgroundPag
 }
 
 function validateRouteAndNavigationContracts(
+  manifestSourceText,
   registrySourceText,
   navigationSourceText,
   routerSourceText
 ) {
   expectSource(
-    registrySourceText,
-    /backgroundPageItems\s*=\s*backgroundTests\.map/,
-    "registry.ts must derive backgroundPageItems from backgroundTests"
+    manifestSourceText,
+    /backgroundPageItems\s*=\s*backgroundTestManifest\.map/,
+    "manifest.ts must derive backgroundPageItems from backgroundTestManifest"
   )
   expectSource(
-    registrySourceText,
+    manifestSourceText,
     /\.\.\.backgroundPageItems/,
-    "registry.ts must include all backgroundPageItems in backgroundTestingNavItems"
+    "manifest.ts must include all backgroundPageItems in backgroundTestingNavItems"
+  )
+  expectSource(
+    manifestSourceText,
+    /backgroundTestingPageIds\s*=\s*backgroundTestingNavItems\.map/,
+    "manifest.ts must derive backgroundTestingPageIds from backgroundTestingNavItems"
   )
   expectSource(
     registrySourceText,
-    /backgroundTestingPageIds\s*=\s*backgroundTestingNavItems\.map/,
-    "registry.ts must derive backgroundTestingPageIds from backgroundTestingNavItems"
+    /React\.lazy/,
+    "registry.ts must lazy-load background implementations"
+  )
+  expectSource(
+    registrySourceText,
+    /from\s+["']\.\/(?:accounting-workspace-setup|ai-growth-marketing|audit-log|bauhow-room-planning|benefits-enrollment|crm-intelligence|data-source-browser|debt-payoff|delivery-tracking|email-compose|inference-providers|investment-savings|investor-profile|marcohr-people|mcp-settings|model-overview|mora-attio-integration|order-shipment-timeline|people-add-member|profile-menu|recent-orders|refund-simulation|school-assignments|share-of-voice|shipment-list|sku-management|stripe-demo-account|transaction-details)["']/,
+    "registry.ts must not statically import background implementation modules",
+    { negate: true }
   )
   expectSource(
     navigationSourceText,
-    /backgroundTestingNavItems/,
-    "navigation.tsx must consume backgroundTestingNavItems"
+    /from\s+["']\.\/backgrounds\/manifest["']/,
+    "navigation.tsx must consume background metadata from manifest.ts"
   )
   expectSource(
     navigationSourceText,

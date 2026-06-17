@@ -6,6 +6,7 @@ import {
   cn,
   type BackgroundFrame,
   type BackgroundGap,
+  type BackgroundImplementationComponent,
   type BackgroundReviewMode,
   type BackgroundTest,
   type GapKind,
@@ -96,7 +97,9 @@ function SplitComparisonFrame({ test }: { test: BackgroundTest }) {
             className="background-slider-artboard"
             style={getArtboardStyle(test.frame)}
           >
-            <Implementation rtl={false} />
+            <BackgroundImplementationSuspense>
+              <BackgroundImplementation Component={Implementation} rtl={false} />
+            </BackgroundImplementationSuspense>
           </div>
         </div>
 
@@ -163,12 +166,18 @@ function ImplementationFrame({
     isRtl ? test.RtlImplementation || test.Implementation : test.Implementation
   const frameRef = React.useRef<HTMLDivElement>(null)
   const scaleRef = React.useRef<HTMLDivElement>(null)
+  const implementationKey = `${test.id}-${variant}`
+  const [readyImplementationKey, setReadyImplementationKey] =
+    React.useState("")
+  const handleImplementationReady = React.useCallback(() => {
+    setReadyImplementationKey(implementationKey)
+  }, [implementationKey])
 
   React.useLayoutEffect(() => {
     if (!isRtl || !scaleRef.current) return
 
     translateBackgroundText(scaleRef.current)
-  }, [isRtl, test.id])
+  }, [isRtl, readyImplementationKey, test.id])
 
   React.useLayoutEffect(() => {
     if (compact || !frameRef.current) return
@@ -188,7 +197,7 @@ function ImplementationFrame({
     }
 
     return () => observer.disconnect()
-  }, [compact, test.id, variant])
+  }, [compact, readyImplementationKey, test.id, variant])
 
   return (
     <div
@@ -216,11 +225,41 @@ function ImplementationFrame({
           className="background-preview-artboard"
           style={getArtboardStyle(test.frame)}
         >
-          <Implementation rtl={isRtl} />
+          <BackgroundImplementationSuspense>
+            <BackgroundImplementation
+              Component={Implementation}
+              onReady={handleImplementationReady}
+              rtl={isRtl}
+            />
+          </BackgroundImplementationSuspense>
         </div>
       </div>
     </div>
   )
+}
+
+function BackgroundImplementationSuspense({
+  children,
+}: {
+  children: React.ReactNode
+}) {
+  return <React.Suspense fallback={null}>{children}</React.Suspense>
+}
+
+function BackgroundImplementation({
+  Component,
+  onReady,
+  rtl,
+}: {
+  Component: BackgroundImplementationComponent
+  onReady?: () => void
+  rtl: boolean
+}) {
+  React.useLayoutEffect(() => {
+    onReady?.()
+  }, [onReady])
+
+  return <Component rtl={rtl} />
 }
 
 function CloseEnoughDetails({ test }: { test: BackgroundTest }) {

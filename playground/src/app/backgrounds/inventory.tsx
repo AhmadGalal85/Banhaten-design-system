@@ -4,6 +4,7 @@ import {
   Button,
   cn,
   type BackgroundGap,
+  type BackgroundImplementationComponent,
   type BackgroundTest,
   type GapKind,
 } from "./shared"
@@ -139,7 +140,11 @@ function MissingItemPreview({ entry }: { entry: MissingInventoryEntry }) {
   const viewportRef = React.useRef<HTMLDivElement>(null)
   const stageRef = React.useRef<HTMLDivElement>(null)
   const [crop, setCrop] = React.useState<MissingPreviewCrop | null>(null)
+  const [readyEntryId, setReadyEntryId] = React.useState("")
   const Implementation = entry.test.Implementation
+  const handleImplementationReady = React.useCallback(() => {
+    setReadyEntryId(entry.id)
+  }, [entry.id])
 
   React.useLayoutEffect(() => {
     const stage = stageRef.current
@@ -222,7 +227,7 @@ function MissingItemPreview({ entry }: { entry: MissingInventoryEntry }) {
           element.removeAttribute("data-missing-preview-target")
         )
     }
-  }, [entry])
+  }, [entry, readyEntryId])
 
   return (
     <section className="missing-preview-card" aria-label="Missing item preview">
@@ -258,7 +263,13 @@ function MissingItemPreview({ entry }: { entry: MissingInventoryEntry }) {
             className="background-preview-artboard"
             style={getArtboardStyle(entry.test.frame)}
           >
-            <Implementation rtl={false} />
+            <React.Suspense fallback={null}>
+              <BackgroundImplementation
+                Component={Implementation}
+                onReady={handleImplementationReady}
+                rtl={false}
+              />
+            </React.Suspense>
           </div>
         </div>
         <span className="missing-preview-viewport__label">
@@ -288,6 +299,22 @@ function MissingItemPreview({ entry }: { entry: MissingInventoryEntry }) {
       </div>
     </section>
   )
+}
+
+function BackgroundImplementation({
+  Component,
+  onReady,
+  rtl,
+}: {
+  Component: BackgroundImplementationComponent
+  onReady: () => void
+  rtl: boolean
+}) {
+  React.useLayoutEffect(() => {
+    onReady()
+  }, [onReady])
+
+  return <Component rtl={rtl} />
 }
 
 const missingPreviewMarkerSelector =
@@ -448,7 +475,7 @@ export function GapDetails({
   gaps,
   title = "What The Red Means",
 }: {
-  gaps: BackgroundGap[]
+  gaps: readonly BackgroundGap[]
   title?: string
 }) {
   if (gaps.length === 0) return null
