@@ -218,7 +218,6 @@ function BauhowRoomPlanningScene({
     <div
       aria-label={isRtl ? "اختبار تخطيط غرفة Bauhow" : "Bauhow room planning background"}
       className={cn("room-planning-canvas", isRtl && "is-rtl")}
-      data-theme="orange"
       dir={direction}
       role="group"
     >
@@ -522,7 +521,7 @@ function RoomInputField({
       kind="inline-add-on"
       label={label}
       readOnly
-      size="md"
+      size="lg"
       state="filled"
       value={value}
     />
@@ -550,7 +549,7 @@ function RoomSelectField({
       hasTrailingIcon={false}
       label={label}
       placeholder={placeholder}
-      size="md"
+      size="lg"
       state={value ? "filled" : "default"}
       value={value}
     />

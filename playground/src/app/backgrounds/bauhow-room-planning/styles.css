@@ -24,8 +24,8 @@
 
 .room-planning-shell {
   position: absolute;
-  inset-block-start: 54px;
-  inset-inline-start: 0;
+  inset-block-start: 66px;
+  inset-inline-start: 66px;
   display: grid;
   grid-template-columns: 236px minmax(0, 1fr);
   width: 1112px;
@@ -288,11 +288,11 @@
 
 .room-planning-section {
   display: grid;
-  grid-template-columns: 360px minmax(460px, 1fr);
+  grid-template-columns: 244px minmax(520px, 1fr);
   gap: var(--bh-space-5xl-24);
-  min-height: 96px;
+  min-height: 112px;
   border-bottom: 1px solid var(--bh-border-subtle);
-  padding: 14px 24px;
+  padding: 16px 24px;
 }
 
 .room-planning-section__copy {
@@ -305,6 +305,8 @@
   font-size: var(--bh-text-body-lg-semibold-font-size);
   font-weight: var(--bh-text-body-lg-semibold-font-weight);
   line-height: var(--bh-text-body-lg-semibold-line-height);
+  overflow: visible;
+  text-overflow: clip;
   white-space: nowrap;
 }
 
@@ -324,7 +326,7 @@
 
 .room-planning-field-stack {
   display: grid;
-  gap: var(--bh-space-sm-6);
+  gap: var(--bh-space-lg-10);
 }
 
 .room-planning-field {
@@ -334,9 +336,9 @@
 
 .room-planning-field [data-slot="input-control"],
 .room-planning-field [data-slot="select-value"] {
-  font-size: var(--bh-text-body-sm-medium-font-size);
-  font-weight: var(--bh-text-body-sm-medium-font-weight);
-  line-height: var(--bh-text-body-sm-medium-line-height);
+  font-size: var(--bh-text-body-md-regular-font-size);
+  font-weight: var(--bh-text-body-md-regular-font-weight);
+  line-height: var(--bh-text-body-md-regular-line-height);
 }
 
 .room-planning-toggle-stack {
@@ -358,12 +360,12 @@
 
 .room-planning-completion {
   display: grid;
-  grid-template-columns: 360px minmax(460px, 1fr);
+  grid-template-columns: 244px minmax(520px, 1fr);
   gap: var(--bh-space-5xl-24);
   min-height: 124px;
   background:
     linear-gradient(180deg, var(--bh-bg-raised), color-mix(in srgb, var(--bh-bg-brand-subtle) 30%, var(--bh-bg-raised)));
-  padding: 14px 24px;
+  padding: 16px 24px;
 }
 
 .room-planning-completion__fields {
