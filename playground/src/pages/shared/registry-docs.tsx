@@ -14,7 +14,7 @@ import {
   type ApiTableRow,
   type DocsAnchorNavItem,
 } from "./docs"
-import { SectionHeader, SummaryChip } from "./inspector"
+import { SectionHeader } from "./inspector"
 import { RegistryLivePreview } from "./registry-live-previews"
 
 type RegistryFile = {
@@ -115,7 +115,6 @@ export function RegistryComponentDocs({
 
   const title = getComponentTitle(componentId)
   const parts = getComponentParts(componentId, component)
-  const status = component.status === "expanded" ? "Expanded" : "Core"
   const navItems = getDocsNavItems(componentId)
   const importCode = getImportSnippet(componentId, component)
   const installCode = `npx banhaten add ${componentId}`
@@ -126,20 +125,6 @@ export function RegistryComponentDocs({
 
   return (
     <div data-registry-component-docs={componentId}>
-      <div className="-mt-4 mb-8 flex flex-wrap gap-2">
-        <SummaryChip label="Registry" value={status} tone="success" />
-        <SummaryChip label="Parts" value={String(parts.length)} />
-        <SummaryChip
-          label="Dependencies"
-          value={String(Object.keys(component.dependencies || {}).length)}
-        />
-        <SummaryChip
-          label="RTL"
-          value={component.rtl ? "Documented" : "N/A"}
-          tone={component.rtl ? "success" : "neutral"}
-        />
-      </div>
-
       <DocsAnchorNav items={navItems} />
 
       {!omittedSections.has("preview") && (
