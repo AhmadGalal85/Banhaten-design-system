@@ -9,6 +9,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion"
 import { Alert } from "@/components/ui/alert"
+import { Autocomplete } from "@/components/ui/autocomplete"
 import {
   AttributeCard,
   AttributeItem,
@@ -46,9 +47,20 @@ import { ProgressSlider } from "@/components/ui/progress-slider"
 import { RadioCard } from "@/components/ui/radio-card"
 import { RadioField, RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Select, SelectMenuItem } from "@/components/ui/select"
+import {
+  Skeleton,
+  SkeletonAvatar,
+  SkeletonButton,
+  SkeletonCard,
+  SkeletonForm,
+  SkeletonInput,
+  SkeletonList,
+  SkeletonTable,
+  SkeletonText,
+} from "@/components/ui/skeleton"
 import { Slider } from "@/components/ui/slider"
 import { SocialButton } from "@/components/ui/social-button"
-import { Spinner } from "@/components/ui/spinner"
+import { DynamicSpinner, Spinner } from "@/components/ui/spinner"
 import { Tag } from "@/components/ui/tag"
 import { Textarea } from "@/components/ui/textarea"
 import { Toggle, ToggleField } from "@/components/ui/toggle"
@@ -153,6 +165,12 @@ const tableColumns: TableColumn<TableSmokeRow>[] = [
   },
 ]
 
+const autocompleteOptions = [
+  { value: "ahmed", label: "Ahmed Galal", addonText: "Design system", itemType: "avatar" as const },
+  { value: "nora", label: "Nora Ali", addonText: "Product", itemType: "avatar" as const },
+  { value: "layla", label: "Layla Hassan", addonText: "Engineering", itemType: "avatar" as const },
+]
+
 const coreCases: SmokeCase[] = [
   {
     name: "Accordion",
@@ -182,6 +200,19 @@ const coreCases: SmokeCase[] = [
     name: "Alert",
     renderCase: (direction) => (
       <Alert dir={direction} isExpandable status="warning" />
+    ),
+  },
+  {
+    name: "Autocomplete",
+    renderCase: (direction) => (
+      <Autocomplete
+        defaultOpen
+        defaultValue="ahmed"
+        dir={direction}
+        label="Owner"
+        options={autocompleteOptions}
+        placeholder="Search people"
+      />
     ),
   },
   {
@@ -391,6 +422,22 @@ const coreCases: SmokeCase[] = [
     ),
   },
   {
+    name: "Skeleton",
+    renderCase: () => (
+      <div>
+        <Skeleton />
+        <SkeletonText lineCount={2} />
+        <SkeletonAvatar />
+        <SkeletonButton />
+        <SkeletonInput />
+        <SkeletonCard />
+        <SkeletonList rows={2} />
+        <SkeletonTable columns={3} rows={2} />
+        <SkeletonForm fields={2} />
+      </div>
+    ),
+  },
+  {
     name: "Slider",
     renderCase: () => (
       <Slider aria-label="Volume" defaultValue={[20, 80]} showTicks />
@@ -402,7 +449,12 @@ const coreCases: SmokeCase[] = [
   },
   {
     name: "Spinner",
-    renderCase: () => <Spinner />,
+    renderCase: () => (
+      <div>
+        <Spinner />
+        <DynamicSpinner />
+      </div>
+    ),
   },
   {
     name: "Tag",
@@ -633,6 +685,54 @@ it("RadioGroup updates the selected native radio", () => {
 
   expect(screen.getByLabelText("Team")).toBeChecked()
   expect(changes).toContain("team")
+})
+
+it("Autocomplete filters and selects an option", () => {
+  render(
+    <Autocomplete
+      label="Owner"
+      options={autocompleteOptions}
+      placeholder="Search people"
+    />
+  )
+
+  const input = screen.getByRole("combobox", { name: "Owner" })
+
+  fireEvent.change(input, { target: { value: "nor" } })
+  fireEvent.click(screen.getByRole("option", { name: /Nora Ali/ }))
+
+  expect(input).toHaveValue("Nora Ali")
+})
+
+it("Spinner renders steady motion and DynamicSpinner renders dynamic motion", () => {
+  const { container } = render(
+    <div>
+      <Spinner />
+      <DynamicSpinner />
+    </div>
+  )
+
+  const steadySpinner = container.querySelector(
+    '[data-slot="spinner"][data-motion="steady"]'
+  )
+  const dynamicSpinner = container.querySelector(
+    '[data-slot="spinner"][data-motion="dynamic"]'
+  )
+
+  expect(
+    dynamicSpinner?.querySelector('animate[attributeName="stroke-dasharray"]')
+  ).toBeInTheDocument()
+  expect(
+    dynamicSpinner?.querySelector('animate[attributeName="stroke-dashoffset"]')
+  ).toBeInTheDocument()
+  expect(
+    steadySpinner?.querySelector('animate[attributeName="stroke-dasharray"]')
+  ).not.toBeInTheDocument()
+  expect(
+    steadySpinner?.querySelector(
+      'animateTransform[attributeName="transform"][dur="1.5s"]'
+    )
+  ).toBeInTheDocument()
 })
 
 it("ConfirmModal renders alert-dialog semantics and safe actions", async () => {
