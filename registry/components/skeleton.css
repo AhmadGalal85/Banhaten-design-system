@@ -1,0 +1,57 @@
+[data-slot="skeleton"] {
+  --bh-skeleton-bg: var(--bh-bg-muted);
+  --bh-skeleton-highlight: var(--bh-bg-raised-subtle);
+  --bh-skeleton-duration: 1.4s;
+  --bh-skeleton-radius: var(--bh-radius-md-6);
+  --bh-skeleton-shimmer-width: 62%;
+  --bh-skeleton-width: 100%;
+  --bh-skeleton-height: var(--bh-space-4xl-20);
+}
+
+[data-slot="skeleton"][data-animated="true"]::after {
+  animation: bh-skeleton-shimmer var(--bh-skeleton-duration) ease-in-out infinite;
+  background: linear-gradient(
+    90deg,
+    var(--bh-alpha-alpha-transparent),
+    var(--bh-skeleton-highlight),
+    var(--bh-alpha-alpha-transparent)
+  );
+  content: "";
+  inset-block: 0;
+  inset-inline-start: 0;
+  pointer-events: none;
+  position: absolute;
+  transform: translateX(-100%);
+  width: var(--bh-skeleton-shimmer-width);
+}
+
+[dir="rtl"] [data-slot="skeleton"][data-animated="true"]::after,
+[data-slot="skeleton"][dir="rtl"][data-animated="true"]::after {
+  animation-name: bh-skeleton-shimmer-rtl;
+}
+
+@keyframes bh-skeleton-shimmer {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(200%);
+  }
+}
+
+@keyframes bh-skeleton-shimmer-rtl {
+  from {
+    transform: translateX(100%);
+  }
+
+  to {
+    transform: translateX(-200%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-slot="skeleton"][data-animated="true"]::after {
+    animation: none;
+  }
+}
