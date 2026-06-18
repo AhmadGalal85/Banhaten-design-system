@@ -1,6 +1,6 @@
 import type * as React from "react"
 
-import { Spinner } from "@/components/ui/spinner"
+import { DynamicSpinner, Spinner } from "@/components/ui/spinner"
 
 export function SpinnerDemo() {
   return (
@@ -18,6 +18,18 @@ export function SpinnerDemo() {
           className="text-danger"
           style={{ "--bh-spinner-size": "24px" } as React.CSSProperties}
         />
+        <DynamicSpinner
+          className="text-primary"
+          style={{ "--bh-spinner-size": "16px" } as React.CSSProperties}
+        />
+        <DynamicSpinner
+          className="text-success"
+          style={{ "--bh-spinner-size": "20px" } as React.CSSProperties}
+        />
+        <DynamicSpinner
+          className="text-danger"
+          style={{ "--bh-spinner-size": "24px" } as React.CSSProperties}
+        />
       </div>
 
       <div className="flex flex-wrap items-center gap-3">
@@ -30,6 +42,16 @@ export function SpinnerDemo() {
             style={{ "--bh-spinner-size": "18px" } as React.CSSProperties}
           />
           Loading
+        </div>
+        <div
+          className="inline-flex items-center gap-2 text-sm text-muted-foreground"
+          role="status"
+        >
+          <DynamicSpinner
+            className="text-current"
+            style={{ "--bh-spinner-size": "18px" } as React.CSSProperties}
+          />
+          Syncing
         </div>
       </div>
     </div>
