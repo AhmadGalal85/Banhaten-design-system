@@ -1,0 +1,55 @@
+# Autocomplete
+
+Autocomplete is a searchable combobox field for choosing one or many known options.
+
+The implementation is intentionally composed from existing Banhaten primitives: `Input` owns the field surface, `SelectMenu` and `SelectMenuItem` own the result list, and `Tag` owns selected multi-value chips. The component adds filtering, selected-value state, keyboard navigation, ARIA combobox wiring, and controlled or uncontrolled APIs.
+
+## API
+
+```tsx
+<Autocomplete
+  label="Owner"
+  placeholder="Search people"
+  options={[
+    { value: "ahmed", label: "Ahmed Galal", addonText: "Design system" },
+    { value: "nora", label: "Nora Ali", addonText: "Product" },
+  ]}
+/>
+```
+
+| Prop | Values | Default |
+| --- | --- | --- |
+| `options` | `{ value, label, addonText, itemType, media, keywords, disabled }[]` | required |
+| `selectionMode` | `single`, `multiple` | `single` |
+| `value` / `defaultValue` | `string` or `string[]` | none |
+| `inputValue` / `defaultInputValue` | `string` | inferred from selected single value |
+| `open` / `defaultOpen` | `boolean` | `false` |
+| `filterOptions` | custom filtering function | label, value, and keywords filter |
+| `size` | `md`, `lg` | `lg` |
+| `variant` | `default`, `soft` | `default` |
+| `state` | `default`, `filled`, `error`, `disabled` | inferred |
+| `dir` | `ltr`, `rtl`, `auto` | inherited |
+
+## Composition Rules
+
+- Use autocomplete for known option sets that benefit from search.
+- Use `Select` when the option set is short and browsing is faster than typing.
+- Use `selectionMode="multiple"` when selected options need removable chips; chips render with `Tag`.
+- Keep async fetching, debouncing, and remote loading in product code by controlling `inputValue`, `open`, and `options`.
+- Keep option labels concise. Use `addonText` for secondary metadata.
+
+## Accessibility
+
+- The input uses `role="combobox"`, `aria-autocomplete="list"`, `aria-expanded`, `aria-controls`, and `aria-activedescendant`.
+- Results render as a `listbox` using Select menu rows.
+- Arrow keys move the active option, `Enter` selects, `Escape` closes, and `Backspace` removes the last selected tag in multiple mode when the search field is empty.
+- Labels and helper text are associated with the input, and error state maps to `aria-invalid`.
+
+## Token Contract
+
+Autocomplete consumes tokens through the primitives it composes:
+
+- Field surface, typography, icon sizing, focus ring, and disabled/error states from `Input`.
+- Menu surface, item rows, hover state, selected check, and item media slots from `Select`.
+- Removable selected chips from `Tag`.
+- Additional layout uses spacing, content, and z-index tokens only.
