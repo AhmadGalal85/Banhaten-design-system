@@ -26,7 +26,7 @@ const demoRtlInputProps = {
   ...demoInputProps,
   errorMessage: "\u0631\u0633\u0627\u0644\u0629 \u062e\u0637\u0623",
   label: "\u0645\u0644\u0635\u0642",
-  message: "\u0647\u0630\u0627 \u0646\u0635 \u062a\u0644\u0645\u064a\u062d.",
+  message: "\u0646\u0635 \u062a\u0648\u0636\u064a\u062d\u064a",
   optionalText: "(\u062e\u064a\u0627\u0631\u064a)",
   placeholder: "\u0627\u0644\u0646\u0635",
   valueText: "\u0646\u0635 \u0647\u0646\u0627",

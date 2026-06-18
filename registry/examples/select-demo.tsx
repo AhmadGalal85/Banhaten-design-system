@@ -38,7 +38,7 @@ export function SelectDemo() {
 
       <Select
         dir="rtl"
-        helperText="هذا نص تلميح."
+        helperText="نص توضيحي"
         label="ملصق"
         placeholder="اختر مستخدمًا"
         state="filled"

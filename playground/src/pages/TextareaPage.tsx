@@ -43,7 +43,7 @@ function getTextareaDemoProps(
     label: direction === "rtl" ? "\u0645\u0644\u0635\u0642" : "Label",
     message:
       direction === "rtl"
-        ? "\u0647\u0630\u0647 \u0646\u0635 \u062a\u0644\u0645\u064a\u062d."
+        ? "\u0646\u0635 \u062a\u0648\u0636\u064a\u062d\u064a"
         : "This is a hint text",
     optionalText: direction === "rtl" ? "(\u062e\u064a\u0627\u0631\u064a)" : "(Optional)",
     placeholder:

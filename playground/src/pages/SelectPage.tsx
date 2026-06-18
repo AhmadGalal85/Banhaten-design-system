@@ -176,7 +176,7 @@ function SelectPreview({
   const label = direction === "rtl" ? "\u0645\u0644\u0635\u0642" : "Label"
   const helperText =
     direction === "rtl"
-      ? "\u0647\u0630\u0647 \u0646\u0635 \u062a\u0644\u0645\u064a\u062d."
+      ? "\u0646\u0635 \u062a\u0648\u0636\u064a\u062d\u064a"
       : "This is a hint text"
   const errorMessage =
     direction === "rtl" ? "\u0631\u0633\u0627\u0644\u0629 \u062e\u0637\u0623" : "Error message"
