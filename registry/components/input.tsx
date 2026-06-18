@@ -1,6 +1,7 @@
 import * as React from "react"
 import { cva } from "class-variance-authority"
 import {
+  AtSignIcon,
   ChevronDownIcon,
   InfoIcon,
   MinusIcon as LucideMinusIcon,
@@ -188,7 +189,7 @@ const inputTag = cva(
 const inputSegment = cva(
   [
     "inline-flex h-full shrink-0 items-center justify-center gap-[var(--bh-input-segment-gap)]",
-    "bg-[var(--bh-interactive-secondary-default)] px-[var(--bh-input-segment-padding-x)]",
+    "bg-transparent px-[var(--bh-input-segment-padding-x)]",
     "text-[length:var(--bh-text-body-md-regular-font-size)]",
     "font-[var(--bh-text-body-md-regular-font-weight)]",
     "leading-[var(--bh-text-body-md-regular-line-height)]",
@@ -209,7 +210,7 @@ const inputSegment = cva(
       },
       disabled: {
         true:
-          "border-[var(--bh-border-disabled)] bg-[var(--bh-interactive-secondary-disabled)] text-[var(--bh-content-disabled)]",
+          "border-[var(--bh-border-disabled)] text-[var(--bh-content-disabled)]",
         false: "",
       },
     },
@@ -224,10 +225,10 @@ const inputSegment = cva(
 const inputStepperButton = cva(
   [
     "inline-flex h-full w-[var(--bh-input-stepper-width,var(--bh-input-lg-height))] shrink-0 items-center justify-center",
-    "bg-[var(--bh-interactive-secondary-default)] text-[var(--bh-content-subtle)]",
+    "bg-transparent text-[var(--bh-content-subtle)]",
     "outline-none transition-[background-color,color]",
     "hover:bg-[var(--bh-interactive-secondary-hover)] focus-visible:bg-[var(--bh-interactive-secondary-hover)]",
-    "disabled:bg-[var(--bh-interactive-secondary-disabled)] disabled:text-[var(--bh-content-disabled)]",
+    "disabled:border-[var(--bh-border-disabled)] disabled:bg-transparent disabled:text-[var(--bh-content-disabled)]",
   ],
   {
     variants: {
@@ -585,7 +586,14 @@ function InputLeadingIcon({
         disabled && "text-[var(--bh-content-disabled)]"
       )}
     >
-      {icon || <span className="text-[length:var(--bh-input-leading-symbol-font-size)] leading-none">@</span>}
+      {icon || (
+        <AtSignIcon
+          aria-hidden="true"
+          className="size-[var(--bh-input-icon-size)]"
+          focusable="false"
+          strokeWidth={2.25}
+        />
+      )}
     </span>
   )
 }
