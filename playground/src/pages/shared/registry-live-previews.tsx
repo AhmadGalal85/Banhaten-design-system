@@ -2,6 +2,7 @@ import * as React from "react"
 
 import { AccordionDemo } from "../../../../registry/examples/accordion-demo"
 import { AlertDemo } from "../../../../registry/examples/alert-demo"
+import { AutocompleteDemo } from "../../../../registry/examples/autocomplete-demo"
 import { AttributeDemo } from "../../../../registry/examples/attribute-demo"
 import { AvatarDemo } from "../../../../registry/examples/avatar-demo"
 import { BadgeDemo } from "../../../../registry/examples/badge-demo"
@@ -20,6 +21,7 @@ import { ProgressSliderDemo } from "../../../../registry/examples/progress-slide
 import { RadioCardDemo } from "../../../../registry/examples/radio-card-demo"
 import { RadioGroupDemo } from "../../../../registry/examples/radio-group-demo"
 import { SelectDemo } from "../../../../registry/examples/select-demo"
+import { SkeletonDemo } from "../../../../registry/examples/skeleton-demo"
 import { SliderDemo } from "../../../../registry/examples/slider-demo"
 import { SocialButtonDemo } from "../../../../registry/examples/social-button-demo"
 import { SpinnerDemo } from "../../../../registry/examples/spinner-demo"
@@ -63,6 +65,7 @@ type LivePreviewMode = "example" | "reference"
 const livePreviewComponents: Record<string, React.ComponentType> = {
   accordion: AccordionDemo,
   alert: AlertDemo,
+  autocomplete: AutocompleteDemo,
   attribute: AttributeDemo,
   avatar: AvatarDemo,
   badge: BadgeDemo,
@@ -81,6 +84,7 @@ const livePreviewComponents: Record<string, React.ComponentType> = {
   "radio-card": RadioCardDemo,
   "radio-group": RadioGroupDemo,
   select: SelectDemo,
+  skeleton: SkeletonDemo,
   slider: SliderDemo,
   "social-button": SocialButtonDemo,
   spinner: SpinnerDemo,
@@ -120,6 +124,7 @@ const capabilityLabels: Record<string, string> = {
   orientations: "Orientations",
   pointerPositions: "Pointer positions",
   selectionTypes: "Selection types",
+  shapes: "Shapes",
   sizes: "Sizes",
   states: "States",
   styles: "Styles",
@@ -131,7 +136,11 @@ const capabilityLabels: Record<string, string> = {
 }
 
 const capabilityKeys = Object.keys(capabilityLabels)
-const previewFocusRingInsetComponentIds = new Set(["input", "select"])
+const previewFocusRingInsetComponentIds = new Set([
+  "autocomplete",
+  "input",
+  "select",
+])
 
 export function RegistryLivePreview({
   component,

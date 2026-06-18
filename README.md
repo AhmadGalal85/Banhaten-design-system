@@ -16,8 +16,10 @@ npx banhaten add toolbar
 npx banhaten add social-button
 npx banhaten add input
 npx banhaten add select
+npx banhaten add autocomplete
 npx banhaten add date-picker
 npx banhaten add slider
+npx banhaten add skeleton
 npx banhaten add progress
 npx banhaten add progress-slider
 npx banhaten add textarea
@@ -54,10 +56,13 @@ The current scaffold includes:
 - A Radix Switch-backed `toggle` registry item with sm/md geometry, active/disabled states, optional handle icons, labeled fields, supporting text, and RTL-safe label placement.
 - A Figma-matched `textarea` registry item with label, helper text, error, default and tags modes, placeholder, filled, disabled, and RTL states.
 - A Radix Select-backed, Figma-matched `select` registry item with default and soft triggers, error/filled/disabled states, menu surface, checkbox and check selection, and item media for text, icons, users, companies, payment methods, and status dots.
+- A composed `autocomplete` registry item with Input field anatomy, Select menu rows, Tag selections, filtering, keyboard navigation, controlled state, and RTL layout.
 - A Figma-matched `date-picker` registry item with Calendar, Range Calendar, Date Picker, Date Range Picker, presets, time rows, open states, month/year view, and RTL.
 - A Radix Slider-backed `slider` registry item with single, range, multi-thumb, text/tooltip indicators, ticks, vertical layout, pill treatment, tones, and RTL behavior.
+- A token-built `skeleton` registry item with primitive, text, avatar, button, input, card, list, table, form, shimmer, reduced-motion, and RTL loading compositions.
 - A read-only `progress` registry item with value meters, label placements, helper text, indicators, spinner, and RTL fill direction.
 - A Radix-based `progress-slider` registry item with semantic tones, ticks, focus treatment, and RTL-aware keyboard behavior.
+- A `spinner` registry item with steady `Spinner`, variable-arc `DynamicSpinner`, inherited text color, and CSS variable sizing.
 - A Radix Tooltip-backed `tooltip` registry item with dark/default variants, small/large sizes, pointer positions, shortcut and close slots, and RTL-safe layout.
 - Token CSS generated from the local token exports in `tokens`, with the Banhaten alias layer kept in the same generated stylesheet.
 - Inter as the single font family, loaded through `@fontsource/inter` weights 400, 500, 600, and 700.
@@ -81,8 +86,11 @@ node src/cli/index.js add toolbar --cwd ./playground
 node src/cli/index.js add social-button --cwd ./playground
 node src/cli/index.js add input --cwd ./playground
 node src/cli/index.js add select --cwd ./playground
+node src/cli/index.js add autocomplete --cwd ./playground
 node src/cli/index.js add date-picker --cwd ./playground
 node src/cli/index.js add slider --cwd ./playground
+node src/cli/index.js add skeleton --cwd ./playground
+node src/cli/index.js add spinner --cwd ./playground
 node src/cli/index.js add progress --cwd ./playground
 node src/cli/index.js add progress-slider --cwd ./playground
 node src/cli/index.js add textarea --cwd ./playground
@@ -119,8 +127,11 @@ npx banhaten add toolbar
 npx banhaten add social-button
 npx banhaten add input
 npx banhaten add select
+npx banhaten add autocomplete
 npx banhaten add date-picker
 npx banhaten add slider
+npx banhaten add skeleton
+npx banhaten add spinner
 npx banhaten add progress
 npx banhaten add progress-slider
 npx banhaten add textarea
@@ -219,6 +230,7 @@ Banhaten themes are controlled by attributes on the document element:
 | `Modal` | `size`, `dir`, `title`, `description`, `showIcon`, `showCloseButton`, `showDivider`, `showFooter`, `showCheckbox`, `footer`; `ConfirmModal` adds `intent`, `confirmLabel`, `confirmLoading`, `preventOutsideDismiss` |
 | `Pagination` | `type`, `variant`, `dir`, `page`, `totalPages`, `labels` |
 | `Progress` | `value`, `min`, `max`, `size`, `labelPosition`, `helperText`, `showIndicator`, `showSpinner` |
+| `Spinner` | `Spinner`, `DynamicSpinner`, inherited text color, `--bh-spinner-size` CSS variable |
 | `Slider` | `value`, `defaultValue`, `tone`, `size`, `variant`, `orientation`, `showTicks` |
 | `ProgressSlider` | `value`, `defaultValue`, `tone`, `size`, `showTicks`, `ariaValueText` |
 | `Toggle` | `size`, `showIcon`, `disabled`; `ToggleField` supports `controlPosition`, `label`, `description` |

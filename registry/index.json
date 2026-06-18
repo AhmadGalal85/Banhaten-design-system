@@ -715,6 +715,40 @@
       ],
       "examples": ["examples/select-demo.tsx"]
     },
+    "autocomplete": {
+      "description": "Composable autocomplete and combobox field built from Banhaten Input, Select menu items, and Tag selections with filtering, single or multiple selection, keyboard navigation, error/disabled states, and RTL-safe layout.",
+      "dependencies": {
+        "lucide-react": "^1.17.0"
+      },
+      "registryDependencies": ["input", "select", "tag"],
+      "parts": ["Autocomplete"],
+      "modes": ["single", "multiple"],
+      "states": ["default", "filled", "error", "disabled"],
+      "variants": ["default", "soft"],
+      "sizes": ["md", "lg"],
+      "features": [
+        "filtering",
+        "keyboard navigation",
+        "controlled value",
+        "controlled input value",
+        "controlled open state",
+        "selected tags",
+        "empty state"
+      ],
+      "rtl": {
+        "inheritsDirection": true,
+        "composition": "Uses the existing Input field, Select menu and menu item rows, and Tag chips instead of introducing new visual primitives.",
+        "spacing": "Uses logical positioning, logical gaps, and inherited direction so the input, menu rows, checks, helper text, and selected tags mirror naturally.",
+        "textDirection": "Labels, option text, helper text, and tag labels use dir=\"auto\" through the composed primitives."
+      },
+      "files": [
+        {
+          "source": "components/autocomplete.tsx",
+          "target": "{{ui}}/autocomplete.tsx"
+        }
+      ],
+      "examples": ["examples/autocomplete-demo.tsx"]
+    },
     "date-picker": {
       "description": "Figma-matched Calendar, Range Calendar, Date Picker, and Date Range Picker suite with single, month/year, double calendar, preset list, open/closed, time row, range selection, and RTL use cases.",
       "dependencies": {
@@ -870,9 +904,67 @@
       ],
       "examples": ["examples/textarea-demo.tsx"]
     },
+    "skeleton": {
+      "description": "Token-built loading placeholder primitive with text, avatar, button, input, card, list, table, and form compositions, shimmer motion, reduced-motion fallback, and RTL-safe direction.",
+      "dependencies": {
+        "class-variance-authority": "^0.7.1"
+      },
+      "parts": [
+        "Skeleton",
+        "SkeletonText",
+        "SkeletonAvatar",
+        "SkeletonButton",
+        "SkeletonInput",
+        "SkeletonCard",
+        "SkeletonList",
+        "SkeletonTable",
+        "SkeletonForm"
+      ],
+      "shapes": ["block", "text", "circle"],
+      "sizes": ["xs", "sm", "md", "lg", "xl"],
+      "tones": ["default", "subtle", "surface", "brand"],
+      "features": [
+        "shimmer animation",
+        "reduced motion",
+        "text lines",
+        "avatar placeholders",
+        "button placeholders",
+        "input placeholders",
+        "card placeholders",
+        "list placeholders",
+        "table placeholders",
+        "form placeholders"
+      ],
+      "rtl": {
+        "inheritsDirection": true,
+        "motion": "The shimmer direction mirrors inside RTL containers while preserving logical layout.",
+        "composition": "Composed card, list, table, and form placeholders use logical gaps, inherited direction, and token-sized rows.",
+        "accessibility": "Skeletons are decorative by default; set aria-busy on the loading region and pair with a status label when loading progress needs to be announced."
+      },
+      "files": [
+        {
+          "source": "components/skeleton.css",
+          "target": "{{ui}}/skeleton.css"
+        },
+        {
+          "source": "components/skeleton.tsx",
+          "target": "{{ui}}/skeleton.tsx"
+        }
+      ],
+      "examples": ["examples/skeleton-demo.tsx"]
+    },
     "spinner": {
-      "description": "Small composable loading spinner for buttons and inline feedback.",
+      "description": "Small composable loading indicators with a steady Spinner and a smoother variable-arc DynamicSpinner, both inheriting text color and CSS variable sizing.",
       "dependencies": {},
+      "parts": ["Spinner", "DynamicSpinner"],
+      "modes": ["steady", "dynamic"],
+      "features": [
+        "steady arc rotation",
+        "dynamic arc length",
+        "slower continuous rotation",
+        "text color inheritance",
+        "CSS variable sizing"
+      ],
       "files": [
         {
           "source": "components/spinner.tsx",

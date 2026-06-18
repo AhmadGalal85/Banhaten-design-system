@@ -1,5 +1,6 @@
 export * from "../../accordion-spec"
 export * from "../../alert-spec"
+export * from "../../autocomplete-spec"
 export * from "../../attribute-spec"
 export * from "../../avatar-spec"
 export * from "../../badge-spec"

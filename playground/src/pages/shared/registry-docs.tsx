@@ -88,6 +88,7 @@ const capabilityLabels: Record<string, string> = {
   orientations: "Orientations",
   pointerPositions: "Pointer Positions",
   selectionTypes: "Selection Types",
+  shapes: "Shapes",
   sizes: "Sizes",
   states: "States",
   styles: "Styles",

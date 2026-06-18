@@ -3,6 +3,7 @@ import type { ReactNode } from "react"
 import { NewComponentsPage } from "../new-components-page"
 import { AccordionPage as AccordionComponentPage } from "../pages/AccordionPage"
 import { AlertPage as AlertComponentPage } from "../pages/AlertPage"
+import { AutocompletePage as AutocompleteComponentPage } from "../pages/AutocompletePage"
 import { AssetsPage } from "../pages/AssetsPage"
 import { AttributePage as AttributeComponentPage } from "../pages/AttributePage"
 import { AvatarPage as AvatarComponentPage } from "../pages/AvatarPage"
@@ -22,6 +23,7 @@ import { ProgressSliderPage as ProgressSliderComponentPage } from "../pages/Prog
 import { RadioCardPage as RadioCardComponentPage } from "../pages/RadioCardPage"
 import { RadioGroupPage as RadioGroupComponentPage } from "../pages/RadioGroupPage"
 import { SelectPage as SelectComponentPage } from "../pages/SelectPage"
+import { SkeletonPage as SkeletonComponentPage } from "../pages/SkeletonPage"
 import { SliderPage as SliderComponentPage } from "../pages/SliderPage"
 import { SocialButtonPage as SocialButtonComponentPage } from "../pages/SocialButtonPage"
 import { SpinnerPage as SpinnerComponentPage } from "../pages/SpinnerPage"
@@ -133,6 +135,7 @@ const staticPageRoutes = {
   select: ({ direction, tokens }) => (
     <SelectComponentPage direction={direction} tokens={tokens} />
   ),
+  skeleton: () => <SkeletonComponentPage />,
   "date-picker": ({ direction, tokens }) => (
     <DatePickerComponentPage direction={direction} tokens={tokens} />
   ),
@@ -160,6 +163,9 @@ const staticPageRoutes = {
   avatar: ({ tokens }) => <AvatarComponentPage tokens={tokens} />,
   alert: ({ direction, tokens }) => (
     <AlertComponentPage direction={direction} tokens={tokens} />
+  ),
+  autocomplete: ({ direction, tokens }) => (
+    <AutocompleteComponentPage direction={direction} tokens={tokens} />
   ),
   backgrounds: () => <BackgroundsPage />,
   ...newComponentPageRoutes,
