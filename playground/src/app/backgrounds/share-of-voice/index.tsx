@@ -129,7 +129,7 @@ export function ShareOfVoiceBackground({
       aria-label={
         rtl ? "خلفية اختبار الحصة الصوتية" : "Share of Voice Background"
       }
-      className={cn("share-of-voice-canvas dark", rtl && "is-rtl")}
+      className={cn("share-of-voice-canvas", rtl && "is-rtl")}
       dir={rtl ? "rtl" : "ltr"}
       role="group"
     >

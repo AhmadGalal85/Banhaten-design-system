@@ -11,7 +11,7 @@ const srcRoot = path.join(playgroundRoot, "src")
 const backgroundsDir = path.join(srcRoot, "app", "backgrounds")
 
 const failures = []
-const expectedReviewModes = ["implementation", "rtl", "reference", "inspection", "split"]
+const expectedReviewModes = ["implementation", "reference", "rtl", "inspection", "split"]
 
 const manifestPath = path.join(backgroundsDir, "manifest.ts")
 const registryPath = path.join(backgroundsDir, "registry.ts")
@@ -38,6 +38,7 @@ validateRouteAndNavigationContracts(
   routerSource
 )
 validateGapTargets(backgroundTests)
+validateThemeTokenContracts(backgroundTests)
 
 if (failures.length > 0) {
   console.error(`Background audit checks failed (${failures.length}):`)
@@ -448,6 +449,46 @@ function validateGapTargets(tests) {
       }
     }
   }
+}
+
+function validateThemeTokenContracts(tests) {
+  for (const test of tests) {
+    const modulePath = path.join(backgroundsDir, test.id, "index.tsx")
+    if (!fs.existsSync(modulePath)) continue
+
+    const source = readFile(modulePath)
+    const sourceFile = parseSource(modulePath, source)
+
+    visit(sourceFile, (node) => {
+      if (!ts.isJsxAttribute(node)) return
+
+      const name = node.name.getText(sourceFile)
+      if (name === "data-theme" || name === "data-brand") {
+        fail(
+          `${test.id} must inherit Customize token scope; remove local ${name} from ${relative(
+            modulePath
+          )}`
+        )
+        return
+      }
+
+      if (name !== "className") return
+
+      for (const value of readJsxAttributeStringValues(node)) {
+        if (hasClassToken(value, "dark")) {
+          fail(
+            `${test.id} must inherit the document color mode; remove local "dark" class from ${relative(
+              modulePath
+            )}`
+          )
+        }
+      }
+    })
+  }
+}
+
+function hasClassToken(value, token) {
+  return value.split(/\s+/).includes(token)
 }
 
 function collectTargetIds(sourceFile) {

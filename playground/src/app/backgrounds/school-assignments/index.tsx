@@ -99,7 +99,7 @@ export function SchoolAssignmentsBackground() {
   return (
     <div
       aria-label="School Assignments Background"
-      className="school-assignments-canvas dark"
+      className="school-assignments-canvas"
       data-gap-id="warm-dark-backdrop-and-oversized-shadow"
       role="group"
     >

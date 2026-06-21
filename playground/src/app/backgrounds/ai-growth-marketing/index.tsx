@@ -85,7 +85,7 @@ export function AiGrowthMarketingBackground() {
   return (
     <div
       aria-label="AI Growth Marketing Background"
-      className="ai-growth-canvas dark"
+      className="ai-growth-canvas"
       data-gap-id="scenic-meadow-backdrop"
       role="group"
     >

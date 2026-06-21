@@ -15,7 +15,7 @@ export const backgroundTestManifest = [
       compactScale: 0.48,
     },
     gapPanelTitle: "What The Marks Mean",
-    referenceImage: "/references/accounting-workspace-setup-background.jpg",    reviewModes: ["implementation", "rtl", "reference", "inspection", "split"],
+    referenceImage: "/references/accounting-workspace-setup-background.jpg",    reviewModes: ["implementation", "reference", "rtl", "inspection", "split"],
     gaps: [
       {
         id: "setup-onboarding-shell",
@@ -65,7 +65,7 @@ export const backgroundTestManifest = [
     },
     gapPanelTitle: "What The Red, Purple, And Blue Mean",
     referenceImage: "/references/bauhow-room-planning-background.png",
-    reviewModes: ["implementation", "rtl", "reference", "inspection", "split"],
+    reviewModes: ["implementation", "reference", "rtl", "inspection", "split"],
     gaps: [
       {
         id: "room-planning-workspace-shell",
@@ -131,7 +131,7 @@ export const backgroundTestManifest = [
     },
     gapPanelTitle: "What The Red And Purple Mean",
     referenceImage: "/references/debt-payoff-background.svg",
-    reviewModes: ["implementation", "rtl", "reference", "inspection", "split"],
+    reviewModes: ["implementation", "reference", "rtl", "inspection", "split"],
     gaps: [
       {
         id: "finance-workspace-shell",
@@ -187,7 +187,7 @@ export const backgroundTestManifest = [
       compactScale: 0.5,
     },
     gapPanelTitle: "What The Red Means",
-    referenceImage: "/references/ai-growth-marketing-background.jpg",    reviewModes: ["implementation", "rtl", "reference", "inspection", "split"],
+    referenceImage: "/references/ai-growth-marketing-background.jpg",    reviewModes: ["implementation", "reference", "rtl", "inspection", "split"],
     gaps: [
       {
         id: "scenic-meadow-backdrop",
@@ -248,7 +248,7 @@ export const backgroundTestManifest = [
     },
     gapPanelTitle: "What The Red And Purple Mean",
     referenceImage: "/references/share-of-voice-background.png",
-    reviewModes: ["implementation", "rtl", "reference", "inspection", "split"],
+    reviewModes: ["implementation", "reference", "rtl", "inspection", "split"],
     gaps: [
       {
         id: "share-of-voice-presentation-shell",
@@ -305,7 +305,7 @@ export const backgroundTestManifest = [
       compactScale: 0.5,
     },
     gapPanelTitle: "Composed Approximation Notes",
-    referenceImage: "/references/benefits-enrollment-background.jpg",    reviewModes: ["implementation", "rtl", "reference", "inspection", "split"],
+    referenceImage: "/references/benefits-enrollment-background.jpg",    reviewModes: ["implementation", "reference", "rtl", "inspection", "split"],
     gaps: [
       {
         id: "angled-benefits-screen-shell",
@@ -544,7 +544,7 @@ export const backgroundTestManifest = [
     },
     gapPanelTitle: "What The Red And Purple Mean",
     referenceImage: "/references/mora-attio-integration-background.png",
-    reviewModes: ["implementation", "rtl", "reference", "inspection", "split"],
+    reviewModes: ["implementation", "reference", "rtl", "inspection", "split"],
     gaps: [
       {
         id: "mora-marketing-page-shell",
@@ -610,7 +610,7 @@ export const backgroundTestManifest = [
       compactScale: 0.48,
     },
     gapPanelTitle: "Red And Purple Review",
-    referenceImage: "/references/inference-providers-background.jpg",    reviewModes: ["implementation", "rtl", "reference", "inspection", "split"],
+    referenceImage: "/references/inference-providers-background.jpg",    reviewModes: ["implementation", "reference", "rtl", "inspection", "split"],
     gaps: [
       {
         id: "settings-workspace-shell",
@@ -850,7 +850,7 @@ export const backgroundTestManifest = [
       compactScale: 0.64,
     },
     gapPanelTitle: "What The Purple Means",
-    referenceImage: "/references/investment-savings-background.png",    reviewModes: ["implementation", "rtl", "reference", "inspection", "split"],
+    referenceImage: "/references/investment-savings-background.png",    reviewModes: ["implementation", "reference", "rtl", "inspection", "split"],
     gaps: [
       {
         id: "investment-calculator-card",
@@ -884,7 +884,7 @@ export const backgroundTestManifest = [
       compactScale: 0.5,
     },
     gapPanelTitle: "What The Red And Purple Mean",
-    referenceImage: "/references/transaction-details-background.jpg",    reviewModes: ["implementation", "rtl", "reference", "inspection", "split"],
+    referenceImage: "/references/transaction-details-background.jpg",    reviewModes: ["implementation", "reference", "rtl", "inspection", "split"],
     gaps: [
       {
         id: "transaction-detail-sheet",
@@ -976,7 +976,7 @@ export const backgroundTestManifest = [
     },
     gapPanelTitle: "What The Red And Purple Mean",
     referenceImage: "/references/stripe-demo-account-background.png",
-    reviewModes: ["implementation", "rtl", "reference", "inspection", "split"],
+    reviewModes: ["implementation", "reference", "rtl", "inspection", "split"],
     gaps: [
       {
         id: "payments-dashboard-shell",
@@ -1041,7 +1041,7 @@ export const backgroundTestManifest = [
     },
     gapPanelTitle: "What The Red And Purple Mean",
     referenceImage: "/references/recent-orders-background.png",
-    reviewModes: ["implementation", "rtl", "reference", "inspection", "split"],
+    reviewModes: ["implementation", "reference", "rtl", "inspection", "split"],
     gaps: [
       {
         id: "recent-orders-workspace-shell",
@@ -1098,7 +1098,7 @@ export const backgroundTestManifest = [
     },
     gapPanelTitle: "What The Red And Purple Mean",
     referenceImage: "/references/shipment-list-background.png",
-    reviewModes: ["implementation", "rtl", "reference", "inspection", "split"],
+    reviewModes: ["implementation", "reference", "rtl", "inspection", "split"],
     gaps: [
       {
         id: "shipment-list-workspace-shell",
@@ -1139,7 +1139,7 @@ export const backgroundTestManifest = [
     },
     gapPanelTitle: "What The Red And Purple Mean",
     referenceImage: "/references/sku-management-background.png",
-    reviewModes: ["implementation", "rtl", "reference", "inspection", "split"],
+    reviewModes: ["implementation", "reference", "rtl", "inspection", "split"],
     gaps: [
       {
         id: "sku-management-workspace-shell",
@@ -1203,7 +1203,7 @@ export const backgroundTestManifest = [
     },
     gapPanelTitle: "What The Red And Purple Mean",
     referenceImage: "/references/delivery-tracking-background.png",
-    reviewModes: ["implementation", "rtl", "reference", "inspection", "split"],
+    reviewModes: ["implementation", "reference", "rtl", "inspection", "split"],
     gaps: [
       {
         id: "delivery-tracking-dashboard-shell",
@@ -1332,7 +1332,7 @@ export const backgroundTestManifest = [
       compactScale: 0.52,
     },
     gapPanelTitle: "What The Red Means",
-    referenceImage: "/references/audit-log-background.jpg",    reviewModes: ["implementation", "rtl", "reference", "inspection", "split"],
+    referenceImage: "/references/audit-log-background.jpg",    reviewModes: ["implementation", "reference", "rtl", "inspection", "split"],
     gaps: [
       {
         id: "audit-browser-workspace-shell",
@@ -1540,7 +1540,7 @@ export const backgroundTestManifest = [
     },
     gapPanelTitle: "What The Red And Purple Mean",
     referenceImage: "/references/marcohr-people-background.png",
-    reviewModes: ["implementation", "rtl", "reference", "inspection", "split"],
+    reviewModes: ["implementation", "reference", "rtl", "inspection", "split"],
     gaps: [
       {
         id: "marcohr-workspace-shell",
@@ -1597,7 +1597,7 @@ export const backgroundTestManifest = [
     },
     gapPanelTitle: "What The Red And Purple Mean",
     referenceImage: "/references/people-add-member-background.png",
-    reviewModes: ["implementation", "rtl", "reference", "inspection", "split"],
+    reviewModes: ["implementation", "reference", "rtl", "inspection", "split"],
     gaps: [
       {
         id: "people-hr-workspace-shell",
