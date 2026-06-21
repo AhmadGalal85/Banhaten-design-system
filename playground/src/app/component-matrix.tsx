@@ -10,8 +10,12 @@ import {
 } from "lucide-react"
 
 import { Badge, type BadgeColor, type BadgeStyle } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
+import { CheckboxCard } from "@/components/ui/checkbox"
 import { Input } from "@/components/ui/input"
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Select, SelectMenuItem } from "@/components/ui/select"
+import { Textarea } from "@/components/ui/textarea"
 import registry from "../../../registry/index.json"
 import { ComponentPageHeader, SectionHeader } from "../playground/shared"
 
@@ -153,14 +157,14 @@ const matrixSourceRows: MatrixSourceRow[] = [
     id: "field-form-label",
     component: "Form, Field, Label",
     category: "Forms",
-    banhaten: "Missing",
+    banhaten: "Composable",
     shadcn: "Core",
     base: "Headless",
     hero: "Styled",
     ant: "Styled",
     kibo: "Pattern",
     priority: "P1",
-    decision: "Add before broadening forms; it normalizes labels, help, errors, and required states.",
+    decision: "Use current Input, Textarea, Select, Checkbox, Radio Group, and Button anatomy for labels, help, errors, required markers, and grouped fields.",
   },
   {
     id: "input",
@@ -303,14 +307,14 @@ const matrixSourceRows: MatrixSourceRow[] = [
     id: "otp",
     component: "Input OTP",
     category: "Forms",
-    banhaten: "Missing",
+    registryId: "input-otp",
     shadcn: "Core",
     base: "Headless",
     hero: "Styled",
     ant: "No",
     kibo: "Pattern",
     priority: "P2",
-    decision: "Add only when authentication screens enter the system scope.",
+    decision: "Core Input OTP now composes existing Input anatomy, tokenized slot gaps, grouped values, paste handling, masked values, form submission, and RTL-aware keyboarding.",
   },
   {
     id: "combobox",
@@ -565,14 +569,13 @@ const matrixSourceRows: MatrixSourceRow[] = [
     id: "popover",
     component: "Popover",
     category: "Overlays",
-    banhaten: "Missing",
     shadcn: "Core",
     base: "Headless",
     hero: "Styled",
     ant: "Styled",
     kibo: "Pattern",
     priority: "P1",
-    decision: "High priority because filters, date pickers, menus, and hover surfaces depend on positioning.",
+    decision: "Core registry primitive for tokenized floating content, placement, arrows, focus and hover-capable triggers, filter/settings/actions examples, and RTL-aware alignment.",
   },
   {
     id: "tooltip",
@@ -674,17 +677,16 @@ const matrixSourceRows: MatrixSourceRow[] = [
     decision: "Good as an inline primitive; keep button loading composition consistent.",
   },
   {
-    id: "empty-result",
-    component: "Empty / Result",
+    id: "empty-state",
+    component: "Empty State / Result",
     category: "Feedback",
-    banhaten: "Missing",
     shadcn: "Core",
     base: "No",
     hero: "No",
     ant: "Styled",
     kibo: "Pattern",
     priority: "P2",
-    decision: "Add once table/list surfaces are promoted.",
+    decision: "Expanded Empty State now covers neutral icon halos, title/supporting copy, Button actions, alignment, compact density, and RTL.",
   },
   {
     id: "avatar",
@@ -1431,6 +1433,8 @@ function ComponentPreviewDialog({
     }
   }, [onClose])
 
+  const hasLivePreview = row.id === "field-form-label"
+
   return (
     <div
       aria-label={`${row.component} preview overlay`}
@@ -1478,14 +1482,147 @@ function ComponentPreviewDialog({
         </header>
 
         <div className="min-h-0 overflow-auto bg-muted/20 p-3 sm:p-4">
-          <img
-            alt={`${row.component} component variations`}
-            className="mx-auto block max-h-[calc(100vh-13rem)] w-auto max-w-full rounded-md border border-border bg-background object-contain"
-            data-component-preview-image={row.id}
-            src={src}
-          />
+          {hasLivePreview ? (
+            <FieldFormLabelPreview />
+          ) : (
+            <img
+              alt={`${row.component} component variations`}
+              className="mx-auto block max-h-[calc(100vh-13rem)] w-auto max-w-full rounded-md border border-border bg-background object-contain"
+              data-component-preview-image={row.id}
+              src={src}
+            />
+          )}
         </div>
       </section>
+    </div>
+  )
+}
+
+function FieldFormLabelPreview() {
+  const [roleOpen, setRoleOpen] = React.useState(false)
+
+  return (
+    <div
+      className="mx-auto grid w-full max-w-[74rem] min-w-0 gap-[var(--bh-space-4xl-20)] overflow-hidden rounded-[var(--bh-radius-lg-8)] border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-default)] p-[var(--bh-space-4xl-20)] text-[var(--bh-content-default)] shadow-[var(--shadow-component-default)]"
+      data-field-form-label-preview="true"
+    >
+      <div className="flex flex-wrap items-start justify-between gap-[var(--bh-space-3xl-16)]">
+        <div className="grid min-w-0 gap-[var(--bh-space-xs-4)]">
+          <div className="flex flex-wrap items-center gap-[var(--bh-space-sm-6)]">
+            <Badge badgeStyle="light" color="blue">
+              Account setup
+            </Badge>
+            <Badge badgeStyle="outline" color="green">
+              Composable
+            </Badge>
+          </div>
+          <h3 className="m-0 text-[length:var(--bh-text-heading-sm-font-size)] font-[var(--bh-text-heading-sm-font-weight)] leading-[var(--bh-text-heading-sm-line-height)] tracking-[var(--bh-text-heading-sm-letter-spacing)] text-[var(--bh-content-default)]">
+            Create profile
+          </h3>
+          <p className="m-0 max-w-[48rem] text-[length:var(--bh-text-body-sm-regular-font-size)] font-[var(--bh-text-body-sm-regular-font-weight)] leading-[var(--bh-text-body-sm-regular-line-height)] tracking-[var(--bh-text-body-sm-regular-letter-spacing)] text-[var(--bh-content-subtle)]">
+            Add login details, workspace access, and visibility preferences.
+          </p>
+        </div>
+        <Badge badgeStyle="light" color="amber">
+          Required fields
+        </Badge>
+      </div>
+
+      <form
+        className="grid min-w-0 gap-[var(--bh-space-4xl-20)] lg:grid-cols-[minmax(0,1.15fr)_minmax(18rem,0.85fr)]"
+        onSubmit={(event) => event.preventDefault()}
+      >
+        <div className="grid min-w-0 gap-[var(--bh-space-3xl-16)]">
+          <div className="grid min-w-0 gap-[var(--bh-space-3xl-16)] md:grid-cols-2">
+            <Input
+              className="[--bh-input-width:100%]"
+              hasInformationIcon={false}
+              id="profile-username"
+              isRequired
+              label="Username"
+              message="This appears on invites and activity."
+              placeholder="Add your username"
+              required
+            />
+            <Input
+              className="[--bh-input-width:100%]"
+              errorMessage="Use at least 8 characters."
+              hasInformationIcon={false}
+              id="profile-password"
+              isRequired
+              label="Password"
+              placeholder="Add password"
+              required
+              state="error"
+              type="password"
+            />
+          </div>
+
+          <Select
+            className="[--bh-select-width:100%]"
+            hasInformationIcon
+            helperText="Editors can manage content but cannot change billing."
+            label="Workspace role"
+            onOpenChange={setRoleOpen}
+            onTriggerClick={() => setRoleOpen(!roleOpen)}
+            open={roleOpen}
+            state="filled"
+            triggerId="profile-role"
+            value="Editor"
+          >
+            <SelectMenuItem label="Owner" addonText="Full access" />
+            <SelectMenuItem label="Editor" addonText="Content access" selected />
+            <SelectMenuItem label="Viewer" addonText="Read only" />
+          </Select>
+
+          <Textarea
+            className="[--bh-textarea-width:100%]"
+            hasInformationIcon={false}
+            id="profile-note"
+            isOptional
+            label="Profile note"
+            message="Visible to teammates who can manage this workspace."
+            optionalText="(Optional)"
+            placeholder="Add a short note"
+            rows={3}
+          />
+
+          <div className="flex flex-wrap items-center gap-[var(--bh-space-md-8)]">
+            <Button type="button">Create profile</Button>
+            <Button type="button" variant="outline">
+              Save draft
+            </Button>
+          </div>
+        </div>
+
+        <div className="grid min-w-0 content-start gap-[var(--bh-space-3xl-16)] rounded-[var(--bh-radius-md-6)] border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)] p-[var(--bh-space-3xl-16)]">
+          <RadioGroup
+            defaultValue="team"
+            description="Choose who can discover this profile."
+            label="Account visibility"
+            name="profile-visibility"
+            orientation="vertical"
+          >
+            <RadioGroupItem
+              description="Everyone in the workspace can find it."
+              label="Team"
+              value="team"
+            />
+            <RadioGroupItem
+              description="Only admins and assigned groups can find it."
+              label="Restricted"
+              value="restricted"
+            />
+          </RadioGroup>
+
+          <CheckboxCard
+            checked
+            controlPosition="start"
+            description="Keep this sign-in trusted for the current browser."
+            label="Remember this device"
+          />
+        </div>
+      </form>
     </div>
   )
 }
