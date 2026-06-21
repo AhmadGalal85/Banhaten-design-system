@@ -11,6 +11,9 @@ type MenuItemState = "default" | "disabled"
 type MenuItemIconPosition = "leading" | "trailing"
 type MenuItemAvatarSize = "sm" | "lg"
 
+// Radix collisionPadding requires a number; this mirrors --bh-space-md-8.
+const MENU_COLLISION_PADDING_PX = 8
+
 const menuVariants = cva(
   "flex flex-col items-start gap-[var(--bh-menu-gap)] overflow-hidden rounded-[var(--bh-menu-radius)] bg-[var(--bh-menu-bg)] py-[var(--bh-menu-padding-y)] shadow-[var(--shadow-menu)]",
   {
@@ -111,7 +114,9 @@ const MenuTrigger = DropdownMenuPrimitive.Trigger
 const MenuStaticContext = React.createContext(false)
 
 const MenuContent = React.forwardRef<HTMLDivElement, MenuContentProps>(function MenuContent({
+  children,
   className,
+  collisionPadding = MENU_COLLISION_PADDING_PX,
   width,
   asChild = false,
   role = "menu",
@@ -120,14 +125,24 @@ const MenuContent = React.forwardRef<HTMLDivElement, MenuContentProps>(function 
   const Comp = asChild ? Slot : "div"
 
   return (
-    <DropdownMenuPrimitive.Content asChild {...props}>
+    <DropdownMenuPrimitive.Content
+      asChild
+      collisionPadding={collisionPadding}
+      {...props}
+    >
       <Comp
         data-slot="menu"
         data-width={width ?? "menu"}
         ref={ref}
         role={role}
-        className={cn(menuVariants({ width, className }))}
-      />
+        className={cn(
+          menuVariants({ width }),
+          "max-h-[var(--radix-dropdown-menu-content-available-height)] overflow-y-auto",
+          className
+        )}
+      >
+        {children}
+      </Comp>
     </DropdownMenuPrimitive.Content>
   )
 })

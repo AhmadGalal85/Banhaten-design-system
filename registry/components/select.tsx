@@ -293,10 +293,13 @@ const Select = React.forwardRef<HTMLDivElement, SelectProps>(function Select({
 type RadixSelectMenuContentProps = React.ComponentProps<typeof SelectPrimitive.Content>
 // Radix sideOffset requires a number; this mirrors --bh-select-menu-offset.
 const SELECT_MENU_SIDE_OFFSET_PX = 4
+// Radix collisionPadding requires a number; this mirrors --bh-space-md-8.
+const SELECT_MENU_COLLISION_PADDING_PX = 8
 
 function RadixSelectMenuContent({
   children,
   className,
+  collisionPadding = SELECT_MENU_COLLISION_PADDING_PX,
   position = "popper",
   sideOffset = SELECT_MENU_SIDE_OFFSET_PX,
   ...props
@@ -304,6 +307,7 @@ function RadixSelectMenuContent({
   return (
     <SelectPrimitive.Content
       asChild
+      collisionPadding={collisionPadding}
       position={position}
       sideOffset={sideOffset}
       {...props}

@@ -24,6 +24,8 @@ const defaultTooltipSupportText =
 // Radix sideOffset requires numbers; these mirror the tooltip spacing aliases.
 const TOOLTIP_POINTER_SIDE_OFFSET_PX = 7
 const TOOLTIP_POINTERLESS_SIDE_OFFSET_PX = 6
+// Radix collisionPadding requires a number; this mirrors --bh-space-md-8.
+const TOOLTIP_COLLISION_PADDING_PX = 8
 
 const tooltipContentVariants = cva(
   [
@@ -87,6 +89,7 @@ const TooltipContent = React.forwardRef<
     children,
     className,
     closeLabel,
+    collisionPadding = TOOLTIP_COLLISION_PADDING_PX,
     onCloseClick,
     pointerPosition = "top-left",
     shortcut,
@@ -127,6 +130,7 @@ const TooltipContent = React.forwardRef<
         ref={ref}
         side={side ?? placement.side}
         align={align ?? placement.align}
+        collisionPadding={collisionPadding}
         sideOffset={
           sideOffset ??
           (shouldShowPointer
