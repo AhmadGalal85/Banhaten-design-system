@@ -388,6 +388,63 @@
       ],
       "examples": ["examples/tooltip-demo.tsx"]
     },
+    "popover": {
+      "description": "Token-built popover primitive with click, focus, and hover-capable triggers, positioned content, optional arrow, alignment and offset controls, close affordance, small to large surfaces, and RTL-safe composition.",
+      "dependencies": {
+        "@radix-ui/react-slot": "^1.2.3",
+        "class-variance-authority": "^0.7.1",
+        "lucide-react": "^1.17.0"
+      },
+      "registryDependencies": [
+        "badge",
+        "button",
+        "checkbox",
+        "input",
+        "menu",
+        "select",
+        "toggle"
+      ],
+      "parts": [
+        "Popover",
+        "PopoverRoot",
+        "PopoverAnchor",
+        "PopoverTrigger",
+        "PopoverContent",
+        "PopoverHeader",
+        "PopoverTitle",
+        "PopoverDescription",
+        "PopoverBody",
+        "PopoverFooter",
+        "PopoverClose"
+      ],
+      "sides": ["top", "right", "bottom", "left"],
+      "alignments": ["start", "center", "end"],
+      "sizes": ["sm", "md", "lg", "auto"],
+      "offsets": ["tight", "default", "loose"],
+      "features": [
+        "filter popover",
+        "settings popover",
+        "actions popover",
+        "focus trigger",
+        "text link trigger",
+        "icon button trigger",
+        "optional arrow",
+        "RTL"
+      ],
+      "rtl": {
+        "inheritsDirection": true,
+        "alignment": "Top and bottom alignments use logical start/end so the panel edge and arrow align correctly in LTR and RTL.",
+        "spacing": "Uses logical layout and Banhaten spacing tokens for headers, bodies, footers, arrows, and trigger gaps.",
+        "textDirection": "Title and description slots use dir=\"auto\" while product content can inherit the nearest direction."
+      },
+      "files": [
+        {
+          "source": "components/popover.tsx",
+          "target": "{{ui}}/popover.tsx"
+        }
+      ],
+      "examples": ["examples/popover-demo.tsx"]
+    },
     "modal": {
       "description": "Radix Dialog-backed modal primitive with Figma Small, Default, and Large sizes, tokenized raised surface, header/body/footer slots, ConfirmModal guardrails, Button actions, Checkbox opt-out, and RTL-safe layout.",
       "dependencies": {
