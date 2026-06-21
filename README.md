@@ -2,7 +2,7 @@
 
 Banhaten design system is an Arabic and English-first React design system. It installs source components into a project, shadcn-style:
 
-```bash
+```text
 npx banhaten init
 npx banhaten add button
 npx banhaten add button-group
@@ -72,7 +72,7 @@ The current scaffold includes:
 
 From this repository:
 
-```bash
+```text
 node src/cli/index.js init --cwd ./playground
 node src/cli/index.js add button --cwd ./playground
 node src/cli/index.js add button-group --cwd ./playground
@@ -106,14 +106,14 @@ node src/cli/index.js add tooltip --cwd ./playground
 
 Run the local component playground:
 
-```bash
+```text
 npm --prefix playground install
 npm run playground:dev
 ```
 
 In a published package:
 
-```bash
+```text
 npx banhaten init
 npx banhaten add button
 npx banhaten add button-group
@@ -147,7 +147,7 @@ npx banhaten add tooltip
 
 After `init` or `add`, run your package manager install command when the CLI reports new dependencies:
 
-```bash
+```text
 npm install
 ```
 
@@ -155,7 +155,7 @@ npm install
 
 Use the CLI from the root of a React app:
 
-```bash
+```text
 npx banhaten init
 npx banhaten add button input select
 npm install
@@ -243,14 +243,14 @@ Banhaten themes are controlled by attributes on the document element:
 
 Check for local drift without writing files:
 
-```bash
+```text
 npx banhaten diff
 npx banhaten diff button
 ```
 
 Refresh all detected installed components, or target a specific component:
 
-```bash
+```text
 npx banhaten update
 npx banhaten update button
 ```
