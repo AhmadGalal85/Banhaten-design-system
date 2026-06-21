@@ -1,0 +1,72 @@
+import { InputOTP } from "@/components/ui/input-otp"
+
+export function InputOTPDemo() {
+  return (
+    <div className="grid gap-6">
+      <div className="flex flex-wrap items-start gap-6">
+        <InputOTP
+          label="Verification code"
+          message="Enter the code from your authenticator."
+          name="verification-code"
+        />
+        <InputOTP
+          defaultValue="482159"
+          label="Filled code"
+          state="filled"
+        />
+        <InputOTP
+          defaultValue="482"
+          errorMessage="The code is incomplete."
+          label="Recovery code"
+          state="error"
+        />
+        <InputOTP
+          defaultValue="482159"
+          label="Disabled code"
+          state="disabled"
+        />
+      </div>
+
+      <div className="flex flex-wrap items-start gap-6">
+        <InputOTP
+          defaultValue="482159"
+          label="Masked code"
+          mask
+          state="filled"
+        />
+        <InputOTP
+          defaultValue="4821"
+          groupSize={2}
+          label="Four digit code"
+          length={4}
+          size="md"
+          state="filled"
+          variant="soft"
+        />
+        <InputOTP
+          defaultValue="48215983"
+          groupSize={4}
+          label="Backup code"
+          length={8}
+          state="filled"
+        />
+      </div>
+
+      <div dir="rtl" className="flex flex-wrap items-start gap-6">
+        <InputOTP
+          defaultValue="482159"
+          dir="rtl"
+          label="رمز التحقق"
+          message="أدخل الرمز المرسل إليك."
+          state="filled"
+        />
+        <InputOTP
+          dir="rtl"
+          errorMessage="الرمز غير مكتمل."
+          label="رمز الأمان"
+          state="error"
+        />
+      </div>
+    </div>
+  )
+}
