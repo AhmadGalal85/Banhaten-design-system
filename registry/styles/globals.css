@@ -4249,8 +4249,10 @@
     font-family: var(--bh-font-family);
     font-size: var(--bh-text-base-font-size);
     font-weight: var(--bh-text-base-font-weight);
+    -webkit-font-smoothing: antialiased;
     letter-spacing: var(--bh-text-base-letter-spacing);
     line-height: var(--bh-text-base-line-height);
+    -moz-osx-font-smoothing: grayscale;
   }
 }
 
