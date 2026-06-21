@@ -292,6 +292,22 @@ const gapAlternativesById: Record<string, string> = {
     "Closest look: RadioCard or ButtonGroup-style choice rows, Toggle, Button, Badge, and tokenized summary cards composed locally.",
   "finance-brand-glyphs":
     "Closest look: Lucide or CSS placeholders inside tokenized icon wrappers until exact finance/product assets are supplied.",
+  "meridian-onboarding-shell":
+    "Closest look: local account-setup workspace shell using Banhaten raised surfaces, neutral canvas, dashed border, radius, shadow, sidebar, and form-control primitives.",
+  "meridian-brand-and-account-assets":
+    "Closest look: tokenized CSS brand mark plus Banhaten Avatar fallback treatment until exact Meridian brand and account artwork are supplied.",
+  "meridian-sidebar-stepper":
+    "Closest look: Steps-style local rail using Banhaten typography, spacing, border, green accent, and disabled-state tokens until a compact status-aware setup stepper exists.",
+  "meridian-owner-card-list":
+    "Closest look: Banhaten Avatar, Badge, Button, icon buttons, typography, spacing, border, radius, and shadow tokens composed into owner identity rows.",
+  "meridian-owner-alert":
+    "Closest look: Banhaten Alert warning component attached to the owner-card surface until compact attached alerts are a supported pattern.",
+  "meridian-owner-form-sections":
+    "Closest look: Banhaten Select and Input primitives inside tokenized form sections with dashed dividers and local copy hierarchy.",
+  "meridian-phone-country-asset":
+    "Closest look: tokenized CSS flag placeholder inside a Banhaten Select until exact country flag assets are available.",
+  "meridian-cropped-date-continuation":
+    "Closest look: infer the cropped lower date-of-birth fields with Banhaten Input primitives.",
 }
 
 export function getGapAlternative(gap: BackgroundGap) {

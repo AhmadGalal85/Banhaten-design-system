@@ -491,6 +491,7 @@
 
 .background-preview-scale {
   position: relative;
+  isolation: isolate;
   width: var(--background-frame-width, 1180px);
   height: var(--background-frame-height, 860px);
   margin-inline: auto;
@@ -500,6 +501,8 @@
 
 .background-preview-artboard,
 .background-slider-artboard {
+  position: relative;
+  z-index: 0;
   width: var(--background-artboard-width, var(--background-frame-width, 1180px));
   height: var(--background-artboard-height, var(--background-frame-height, 860px));
   transform: scale(var(--background-artboard-scale, 1));

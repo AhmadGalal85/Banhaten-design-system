@@ -211,7 +211,23 @@ const backgroundImplementations = {
     RtlImplementation: lazyBackground(() =>
       import("./people-add-member").then((module) => ({ default: module.PeopleAddMemberRtlBackground }))
     ),
-  }
+  },
+  "meridian-labs-owners": {
+    Implementation: lazyBackground(() =>
+      import("./meridian-labs-owners").then((module) => ({ default: module.MeridianLabsOwnersBackground }))
+    ),
+    RtlImplementation: lazyBackground(() =>
+      import("./meridian-labs-owners").then((module) => ({ default: module.MeridianLabsOwnersRtlBackground }))
+    ),
+  },
+  "login-card": {
+    Implementation: lazyBackground(() =>
+      import("./login-card").then((module) => ({ default: module.LoginCardBackground }))
+    ),
+    RtlImplementation: lazyBackground(() =>
+      import("./login-card").then((module) => ({ default: module.LoginCardRtlBackground }))
+    ),
+  },
 } satisfies Record<BackgroundTestId, BackgroundImplementationEntry>
 
 export const backgroundTests: BackgroundTest[] = backgroundTestManifest.map((test) => ({
