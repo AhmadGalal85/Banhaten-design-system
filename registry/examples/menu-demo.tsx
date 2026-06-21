@@ -1,8 +1,15 @@
-import { ChevronRightIcon, PlusIcon } from "lucide-react"
-
 import {
-  Menu,
-  MenuCaption,
+  BarChart3Icon,
+  ChevronDownIcon,
+  DownloadIcon,
+  PlusIcon,
+  SettingsIcon,
+  UserPlusIcon,
+} from "lucide-react"
+
+import { Button } from "@/components/ui/button"
+import {
+  MenuContent,
   MenuItem,
   MenuItemAction,
   MenuItemAvatar,
@@ -14,96 +21,81 @@ import {
   MenuItemText,
   MenuItemTitle,
   MenuLabel,
+  MenuPortal,
   MenuProgress,
+  MenuRoot,
   MenuSeparator,
+  MenuTrigger,
 } from "@/components/ui/menu"
 
 export function MenuDemo() {
   return (
-    <div className="flex flex-wrap items-start gap-8">
-      <Menu aria-label="Menu">
-        {Array.from({ length: 5 }).map((_, index) => (
-          <MenuItem key={index}>
-            <MenuItemIcon>
-              <PlusIcon />
-            </MenuItemIcon>
-            Text item
-            <MenuItemIcon position="trailing">
-              <ChevronRightIcon data-rtl-flip="true" />
-            </MenuItemIcon>
-          </MenuItem>
-        ))}
-      </Menu>
-
-      <Menu aria-label="Rich menu" width="default">
-        <MenuItem>
-          <MenuItemIcon>
-            <PlusIcon />
-          </MenuItemIcon>
-          <MenuItemAvatar>AG</MenuItemAvatar>
-          <MenuItemText>
-            <MenuItemTitle>Text item</MenuItemTitle>
-          </MenuItemText>
-          <MenuItemSwitch />
-          <MenuItemBadge>Badge</MenuItemBadge>
-          <MenuItemMeta>Text Right</MenuItemMeta>
-          <MenuItemIcon position="trailing">
-            <ChevronRightIcon data-rtl-flip="true" />
-          </MenuItemIcon>
-        </MenuItem>
-
-        <MenuItem kind="multiline">
-          <MenuItemIcon>
-            <PlusIcon />
-          </MenuItemIcon>
-          <MenuItemAvatar size="lg">AG</MenuItemAvatar>
-          <MenuItemText>
-            <MenuItemTitle>Text item</MenuItemTitle>
-            <MenuItemDescription>Supporting text</MenuItemDescription>
-          </MenuItemText>
-          <MenuItemSwitch active />
-          <MenuItemBadge>Badge</MenuItemBadge>
-          <MenuItemMeta>Text Right</MenuItemMeta>
-          <MenuItemIcon position="trailing">
-            <ChevronRightIcon data-rtl-flip="true" />
-          </MenuItemIcon>
-        </MenuItem>
-
-        <MenuItem kind="action">
-          <MenuItemIcon>
-            <PlusIcon />
-          </MenuItemIcon>
-          <MenuItemText>
-            <MenuItemTitle>Text item</MenuItemTitle>
-            <MenuItemDescription>Supporting text</MenuItemDescription>
-          </MenuItemText>
-          <MenuItemAction>Button</MenuItemAction>
-        </MenuItem>
-
-        <MenuItem kind="progress">
-          <MenuProgress indicator="40%" label="Label" optional="(Optional)" />
-        </MenuItem>
-        <MenuSeparator />
-        <MenuItem kind="button">Button</MenuItem>
-        <MenuLabel caption="Caption" label="Label" />
-        <MenuCaption>Lorem ipsum dolor sit amet</MenuCaption>
-      </Menu>
-
-      <div dir="rtl">
-        <Menu aria-label="Arabic menu">
-          {Array.from({ length: 5 }).map((_, index) => (
-            <MenuItem key={index}>
+    <div className="flex min-h-[var(--bh-space-16xl-256)] items-start justify-center p-6">
+      <MenuRoot>
+        <MenuTrigger asChild>
+          <Button size="sm" variant="outline">
+            <PlusIcon aria-hidden="true" data-icon="inline-start" />
+            Open menu
+            <ChevronDownIcon aria-hidden="true" data-icon="inline-end" />
+          </Button>
+        </MenuTrigger>
+        <MenuPortal>
+          <MenuContent
+            align="start"
+            aria-label="Demo menu"
+            sideOffset={4}
+            width="default"
+          >
+            <MenuLabel caption="Menu" label="Workspace" />
+            <MenuItem>
               <MenuItemIcon>
-                <PlusIcon />
+                <BarChart3Icon aria-hidden="true" />
               </MenuItemIcon>
-              {"\u0639\u0646\u0635\u0631 \u0646\u0635\u064a"}
-              <MenuItemIcon position="trailing">
-                <ChevronRightIcon data-rtl-flip="true" />
-              </MenuItemIcon>
+              <MenuItemText>
+                <MenuItemTitle>Dashboard</MenuItemTitle>
+              </MenuItemText>
+              <MenuItemMeta>Alt D</MenuItemMeta>
             </MenuItem>
-          ))}
-        </Menu>
-      </div>
+            <MenuItem kind="multiline">
+              <MenuItemAvatar size="lg">AG</MenuItemAvatar>
+              <MenuItemText>
+                <MenuItemTitle>Ahmed Galal</MenuItemTitle>
+                <MenuItemDescription>Design system owner</MenuItemDescription>
+              </MenuItemText>
+              <MenuItemBadge>Admin</MenuItemBadge>
+            </MenuItem>
+            <MenuItem kind="action">
+              <MenuItemIcon>
+                <UserPlusIcon aria-hidden="true" />
+              </MenuItemIcon>
+              <MenuItemText>
+                <MenuItemTitle>Invite teammate</MenuItemTitle>
+                <MenuItemDescription>Send an access link</MenuItemDescription>
+              </MenuItemText>
+              <MenuItemAction>Invite</MenuItemAction>
+            </MenuItem>
+            <MenuItem kind="progress">
+              <MenuProgress indicator="65%" label="Syncing tokens" value={65} />
+            </MenuItem>
+            <MenuSeparator />
+            <MenuItem>
+              <MenuItemIcon>
+                <SettingsIcon aria-hidden="true" />
+              </MenuItemIcon>
+              <MenuItemText>
+                <MenuItemTitle>Preferences</MenuItemTitle>
+              </MenuItemText>
+              <MenuItemSwitch active />
+            </MenuItem>
+            <MenuItem kind="button">
+              <MenuItemAction fullWidth>
+                <DownloadIcon aria-hidden="true" data-icon="inline-start" />
+                Export report
+              </MenuItemAction>
+            </MenuItem>
+          </MenuContent>
+        </MenuPortal>
+      </MenuRoot>
     </div>
   )
 }

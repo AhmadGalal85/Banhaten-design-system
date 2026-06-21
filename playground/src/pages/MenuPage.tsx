@@ -61,7 +61,7 @@ export function MenuPage({
       <section id="menu-surface" className="border-b border-border py-8">
         <SectionHeader
           title="Menu Surface"
-          description="The compact 228px menu surface from the linked Figma frame, shown in LTR and RTL."
+          description="A normal mixed menu surface in LTR and RTL, covering labels, default rows, multiline rows, actions, progress, dividers, buttons, and captions."
         />
         <div className="mt-5 flex flex-wrap items-start gap-8 rounded-md border border-border bg-card p-4">
           <MenuCompactPreview direction="ltr" />
@@ -110,25 +110,58 @@ export function MenuPage({
   )
 }
 function MenuCompactPreview({ direction }: { direction: MenuDirection }) {
-  const text =
-    direction === "rtl"
-      ? "\u0639\u0646\u0635\u0631 \u0646\u0635\u064a"
-      : "Text item"
+  const text = getMenuText(direction)
+  const support = getMenuSupportText(direction)
+  const action = getMenuActionText(direction)
+  const label =
+    direction === "rtl" ? "\u0645\u0633\u0627\u062d\u0629 \u0627\u0644\u0639\u0645\u0644" : "Workspace"
+  const caption = direction === "rtl" ? "\u0642\u0627\u0626\u0645\u0629" : "Menu"
+  const meta = direction === "rtl" ? "\u0627\u0644\u064a\u0648\u0645" : "Today"
+  const progress =
+    direction === "rtl" ? "\u0645\u0632\u0627\u0645\u0646\u0629 \u0627\u0644\u0631\u0645\u0648\u0632" : "Syncing tokens"
+  const footer =
+    direction === "rtl" ? "\u062a\u0645 \u0627\u0644\u062a\u062d\u062f\u064a\u062b \u0627\u0644\u0622\u0646" : "Updated just now"
 
   return (
     <div dir={direction}>
-      <Menu aria-label={`${direction} compact menu`}>
-        {Array.from({ length: 11 }).map((_, index) => (
-          <MenuItem key={`${direction}-compact-${index}`}>
-            <MenuItemIcon>
-              <PlusIcon />
-            </MenuItemIcon>
-            {text}
-            <MenuItemIcon position="trailing">
-              <ChevronRightIcon data-rtl-flip="true" />
-            </MenuItemIcon>
-          </MenuItem>
-        ))}
+      <Menu aria-label={`${direction} mixed menu`} width="default">
+        <MenuLabel caption={caption} label={label} />
+        <MenuItem>
+          <MenuItemIcon>
+            <PlusIcon />
+          </MenuItemIcon>
+          <MenuItemAvatar>AG</MenuItemAvatar>
+          <MenuItemText>
+            <MenuItemTitle>{text}</MenuItemTitle>
+          </MenuItemText>
+          <MenuItemSwitch active />
+          <MenuItemBadge>Badge</MenuItemBadge>
+          <MenuItemMeta>{meta}</MenuItemMeta>
+          <MenuItemIcon position="trailing">
+            <ChevronRightIcon data-rtl-flip="true" />
+          </MenuItemIcon>
+        </MenuItem>
+        <MenuItem kind="multiline">
+          <MenuItemAvatar size="lg">AG</MenuItemAvatar>
+          <MenuItemText>
+            <MenuItemTitle>{text}</MenuItemTitle>
+            <MenuItemDescription>{support}</MenuItemDescription>
+          </MenuItemText>
+          <MenuItemBadge>Badge</MenuItemBadge>
+        </MenuItem>
+        <MenuItem kind="action">
+          <MenuItemText>
+            <MenuItemTitle>{text}</MenuItemTitle>
+            <MenuItemDescription>{support}</MenuItemDescription>
+          </MenuItemText>
+          <MenuItemAction>{action}</MenuItemAction>
+        </MenuItem>
+        <MenuItem kind="progress">
+          <MenuProgress indicator="65%" label={progress} value={65} />
+        </MenuItem>
+        <MenuSeparator />
+        <MenuItem kind="button">{action}</MenuItem>
+        <MenuCaption>{footer}</MenuCaption>
       </Menu>
     </div>
   )
