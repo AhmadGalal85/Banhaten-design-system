@@ -136,6 +136,7 @@
   box-sizing: border-box;
   width: 100%;
   overflow: auto;
+  scrollbar-gutter: stable;
   border: var(--bh-space-xxxs-1) solid var(--bh-border-subtle);
   border-radius: var(--bh-radius-lg-8);
   background: var(--bh-bg-default);

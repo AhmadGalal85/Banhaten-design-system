@@ -202,6 +202,7 @@
   padding: var(--slideout-space-4xl);
   overflow-x: hidden;
   overflow-y: auto;
+  scrollbar-gutter: stable;
   scrollbar-color: var(--bh-bg-neutral-medium) transparent;
   scrollbar-width: thin;
 }

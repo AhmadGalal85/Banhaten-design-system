@@ -61,9 +61,10 @@ const rtlOptions = [
 
 export function AutocompleteDemo() {
   return (
-    <div className="grid gap-8">
-      <div className="flex flex-wrap items-start gap-6">
+    <div className="grid w-full gap-5 lg:grid-cols-2">
+      <div className="grid min-w-0 content-start gap-5">
         <Autocomplete
+          className="mb-[var(--bh-space-13xl-160)]"
           defaultOpen
           defaultValue="ahmed"
           helperText="Search by name, team, or keyword."
@@ -73,17 +74,6 @@ export function AutocompleteDemo() {
         />
 
         <Autocomplete
-          defaultOpen
-          label="Project"
-          options={projectOptions}
-          placeholder="Search projects"
-          variant="soft"
-        />
-      </div>
-
-      <div className="flex flex-wrap items-start gap-6">
-        <Autocomplete
-          defaultOpen
           defaultValue={["tokens", "inputs"]}
           helperText="Selected values render with the Tag component."
           label="Related work"
@@ -91,26 +81,28 @@ export function AutocompleteDemo() {
           placeholder="Add projects"
           selectionMode="multiple"
         />
-
-        <Autocomplete
-          errorMessage="Choose at least one reviewer."
-          label="Reviewer"
-          options={peopleOptions}
-          placeholder="Search reviewers"
-          state="error"
-        />
       </div>
 
-      <div dir="rtl" className="flex flex-wrap items-start gap-6">
+      <div className="grid min-w-0 content-start gap-5">
         <Autocomplete
-          defaultOpen
-          defaultValue="nora"
-          dir="rtl"
-          helperText="ابحث بالاسم أو الفريق."
-          label="المالك"
-          options={rtlOptions}
-          placeholder="ابحث عن شخص"
+          label="Project"
+          options={projectOptions}
+          placeholder="Search projects"
+          variant="soft"
         />
+
+        <div dir="rtl" className="min-w-0">
+          <Autocomplete
+            className="pb-[var(--bh-space-13xl-160)] lg:pb-0"
+            defaultOpen
+            defaultValue="nora"
+            dir="rtl"
+            helperText="ابحث بالاسم أو الفريق."
+            label="المالك"
+            options={rtlOptions}
+            placeholder="ابحث عن شخص"
+          />
+        </div>
       </div>
     </div>
   )
