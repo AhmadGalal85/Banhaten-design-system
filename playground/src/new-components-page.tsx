@@ -4,6 +4,7 @@ import { ActivityFeedPage } from "./pages/new-components/ActivityFeedPage"
 import { BannerPage } from "./pages/new-components/BannerPage"
 import { BreadcrumbsPage } from "./pages/new-components/BreadcrumbsPage"
 import { CommandBarPage } from "./pages/new-components/CommandBarPage"
+import { EmptyStatePage } from "./pages/new-components/EmptyStatePage"
 import { FileUploadPage } from "./pages/new-components/FileUploadPage"
 import { IconsPage } from "./pages/new-components/IconsPage"
 import { OnboardingStepPage } from "./pages/new-components/OnboardingStepPage"
@@ -38,6 +39,7 @@ const pageComponents: Record<NewComponentPageId, ComponentType> = {
   "page-header": PageHeaderPage,
   banner: BannerPage,
   "command-bar": CommandBarPage,
+  "empty-state": EmptyStatePage,
 }
 
 export function NewComponentsPage({ page }: { page: NewComponentPageId }) {

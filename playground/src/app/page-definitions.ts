@@ -14,6 +14,7 @@ import {
   Grid2X2Icon,
   ImageIcon,
   InfoIcon,
+  KeyRoundIcon,
   LayersIcon,
   LoaderCircleIcon,
   MinusIcon,
@@ -335,6 +336,21 @@ export const staticPageDefinitions = [
     },
   },
   {
+    aliases: ["empty", "empty-result", "emptyresult", "result", "no-results"],
+    group: "Components",
+    href: "#empty-state",
+    icon: SearchIcon,
+    id: "empty-state",
+    kind: "new-component",
+    label: "Empty State",
+    newComponent: {
+      description:
+        "No-results and first-run states with a neutral icon halo, tokenized title and subtitle, Button actions, and RTL support.",
+      eyebrow: "Feedback",
+      title: "Empty State",
+    },
+  },
+  {
     aliases: ["calendar", "datepicker", "date", "date-range-picker", "daterangepicker"],
     group: "Components",
     href: "#date-picker",
@@ -376,6 +392,21 @@ export const staticPageDefinitions = [
     label: "Input",
   },
   {
+    aliases: [
+      "otp",
+      "inputotp",
+      "one-time-code",
+      "verification-code",
+      "passcode",
+    ],
+    group: "Components",
+    href: "#input-otp",
+    icon: KeyRoundIcon,
+    id: "input-otp",
+    kind: "component",
+    label: "Input OTP",
+  },
+  {
     aliases: ["dropdown"],
     group: "Components",
     href: "#menu",
@@ -400,6 +431,20 @@ export const staticPageDefinitions = [
     id: "modal",
     kind: "component",
     label: "Modal",
+  },
+  {
+    aliases: [
+      "floating-panel",
+      "floating-content",
+      "overlay-panel",
+      "contextual-panel",
+    ],
+    group: "Components",
+    href: "#popover",
+    icon: LayersIcon,
+    id: "popover",
+    kind: "component",
+    label: "Popover",
   },
   {
     aliases: ["onboarding", "onboardingstep"],

@@ -14,10 +14,12 @@ import { CardPage as CardComponentPage } from "../pages/CardPage"
 import { CheckboxPage as CheckboxComponentPage } from "../pages/CheckboxPage"
 import { DatePickerPage as DatePickerComponentPage } from "../pages/DatePickerPage"
 import { DividerPage as DividerComponentPage } from "../pages/DividerPage"
+import { InputOtpPage as InputOtpComponentPage } from "../pages/InputOtpPage"
 import { InputPage as InputComponentPage } from "../pages/InputPage"
 import { MenuPage as MenuComponentPage } from "../pages/MenuPage"
 import { ModalPage as ModalComponentPage } from "../pages/ModalPage"
 import { PaginationPage as PaginationComponentPage } from "../pages/PaginationPage"
+import { PopoverPage as PopoverComponentPage } from "../pages/PopoverPage"
 import { ProgressPage as ProgressComponentPage } from "../pages/ProgressPage"
 import { ProgressSliderPage as ProgressSliderComponentPage } from "../pages/ProgressSliderPage"
 import { RadioCardPage as RadioCardComponentPage } from "../pages/RadioCardPage"
@@ -123,6 +125,9 @@ const staticPageRoutes = {
   pagination: ({ direction, tokens }) => (
     <PaginationComponentPage direction={direction} tokens={tokens} />
   ),
+  popover: ({ direction, tokens }) => (
+    <PopoverComponentPage direction={direction} tokens={tokens} />
+  ),
   toolbar: ({ direction, tokens }) => (
     <ToolbarComponentPage direction={direction} tokens={tokens} />
   ),
@@ -131,6 +136,9 @@ const staticPageRoutes = {
   ),
   input: ({ direction, tokens }) => (
     <InputComponentPage direction={direction} tokens={tokens} />
+  ),
+  "input-otp": ({ direction, tokens }) => (
+    <InputOtpComponentPage direction={direction} tokens={tokens} />
   ),
   select: ({ direction, tokens }) => (
     <SelectComponentPage direction={direction} tokens={tokens} />

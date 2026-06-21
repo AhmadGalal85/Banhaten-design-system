@@ -12,10 +12,12 @@ import { CardDemo } from "../../../../registry/examples/card-demo"
 import { CheckboxDemo } from "../../../../registry/examples/checkbox-demo"
 import { DatePickerDemo } from "../../../../registry/examples/date-picker-demo"
 import { DividerDemo } from "../../../../registry/examples/divider-demo"
+import { InputOTPDemo } from "../../../../registry/examples/input-otp-demo"
 import { InputDemo } from "../../../../registry/examples/input-demo"
 import { MenuDemo } from "../../../../registry/examples/menu-demo"
 import { ModalDemo } from "../../../../registry/examples/modal-demo"
 import { PaginationDemo } from "../../../../registry/examples/pagination-demo"
+import { PopoverDemo } from "../../../../registry/examples/popover-demo"
 import { ProgressDemo } from "../../../../registry/examples/progress-demo"
 import { ProgressSliderDemo } from "../../../../registry/examples/progress-slider-demo"
 import { RadioCardDemo } from "../../../../registry/examples/radio-card-demo"
@@ -35,6 +37,7 @@ import { BannerDemo } from "../../../../registry/examples/expanded/banner-demo"
 import { BreadcrumbsDemo } from "../../../../registry/examples/expanded/breadcrumbs-demo"
 import { CatalogComponentsDemo } from "../../../../registry/examples/expanded/catalog-components-demo"
 import { CommandBarDemo } from "../../../../registry/examples/expanded/command-bar-demo"
+import { EmptyStateDemo } from "../../../../registry/examples/expanded/empty-state-demo"
 import { FileUploadDemo } from "../../../../registry/examples/expanded/file-upload-demo"
 import { IconsDemo } from "../../../../registry/examples/expanded/icons-demo"
 import { OnboardingStepDemo } from "../../../../registry/examples/expanded/onboarding-step-demo"
@@ -76,9 +79,11 @@ const livePreviewComponents: Record<string, React.ComponentType> = {
   "date-picker": DatePickerDemo,
   divider: DividerDemo,
   input: InputDemo,
+  "input-otp": InputOTPDemo,
   menu: MenuDemo,
   modal: ModalDemo,
   pagination: PaginationDemo,
+  popover: PopoverDemo,
   progress: ProgressDemo,
   "progress-slider": ProgressSliderDemo,
   "radio-card": RadioCardDemo,
@@ -99,6 +104,7 @@ const livePreviewComponents: Record<string, React.ComponentType> = {
   "file-upload": FileUploadDemo,
   table: TableDemo,
   "command-bar": CommandBarDemo,
+  "empty-state": EmptyStateDemo,
   icons: IconsDemo,
   "onboarding-step": OnboardingStepDemo,
   "page-header": PageHeaderDemo,
@@ -109,6 +115,7 @@ const livePreviewComponents: Record<string, React.ComponentType> = {
 }
 
 const capabilityLabels: Record<string, string> = {
+  alignments: "Alignments",
   breakpoints: "Breakpoints",
   cardPositions: "Card positions",
   colors: "Colors",
@@ -122,9 +129,11 @@ const capabilityLabels: Record<string, string> = {
   layouts: "Layouts",
   modes: "Modes",
   orientations: "Orientations",
+  offsets: "Offsets",
   pointerPositions: "Pointer positions",
   selectionTypes: "Selection types",
   shapes: "Shapes",
+  sides: "Sides",
   sizes: "Sizes",
   states: "States",
   styles: "Styles",
@@ -139,6 +148,7 @@ const capabilityKeys = Object.keys(capabilityLabels)
 const previewFocusRingInsetComponentIds = new Set([
   "autocomplete",
   "input",
+  "input-otp",
   "select",
 ])
 

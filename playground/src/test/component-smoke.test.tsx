@@ -24,6 +24,7 @@ import { Checkbox, CheckboxCard } from "@/components/ui/checkbox"
 import { Calendar, DatePicker, DateRangePicker, RangeCalendar } from "@/components/ui/date-picker"
 import { Divider } from "@/components/ui/divider"
 import { Input } from "@/components/ui/input"
+import { InputOTP } from "@/components/ui/input-otp"
 import {
   Menu,
   MenuItem,
@@ -42,6 +43,13 @@ import {
   ModalSurface,
 } from "@/components/ui/modal"
 import { Pagination } from "@/components/ui/pagination"
+import {
+  Popover,
+  PopoverContent,
+  PopoverDescription,
+  PopoverTitle,
+  PopoverTrigger,
+} from "@/components/ui/popover"
 import { Progress } from "@/components/ui/progress"
 import { ProgressSlider } from "@/components/ui/progress-slider"
 import { RadioCard } from "@/components/ui/radio-card"
@@ -310,6 +318,18 @@ const coreCases: SmokeCase[] = [
     ),
   },
   {
+    name: "InputOTP",
+    renderCase: (direction) => (
+      <InputOTP
+        defaultValue="482159"
+        dir={direction}
+        label="Verification code"
+        name={`smoke-input-otp-${direction}`}
+        state="filled"
+      />
+    ),
+  },
+  {
     name: "Menu",
     renderCase: () => (
       <Menu>
@@ -343,6 +363,22 @@ const coreCases: SmokeCase[] = [
   {
     name: "Pagination",
     renderCase: (direction) => <Pagination dir={direction} />,
+  },
+  {
+    name: "Popover",
+    renderCase: (direction) => (
+      <Popover defaultOpen>
+        <PopoverTrigger asChild>
+          <Button size="sm" variant="outline">
+            Open popover
+          </Button>
+        </PopoverTrigger>
+        <PopoverContent align="center" dir={direction} size="sm">
+          <PopoverTitle>Popover title</PopoverTitle>
+          <PopoverDescription>Popover support text</PopoverDescription>
+        </PopoverContent>
+      </Popover>
+    ),
   },
   {
     name: "Toolbar",

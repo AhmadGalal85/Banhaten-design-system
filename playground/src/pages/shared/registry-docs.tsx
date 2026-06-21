@@ -63,7 +63,9 @@ const componentTitleOverrides: Record<string, string> = {
   "button-group": "Button Group",
   "command-bar": "Command Bar",
   "date-picker": "Date Picker",
+  "empty-state": "Empty State",
   "file-upload": "File Upload",
+  "input-otp": "Input OTP",
   "onboarding-step": "Onboarding Step List Item",
   "page-header": "Page Header",
   "progress-slider": "Progress Slider",
@@ -73,6 +75,7 @@ const componentTitleOverrides: Record<string, string> = {
 }
 
 const capabilityLabels: Record<string, string> = {
+  alignments: "Alignments",
   breakpoints: "Breakpoints",
   cardPositions: "Card Positions",
   colors: "Colors",
@@ -86,9 +89,11 @@ const capabilityLabels: Record<string, string> = {
   layouts: "Layouts",
   modes: "Modes",
   orientations: "Orientations",
+  offsets: "Offsets",
   pointerPositions: "Pointer Positions",
   selectionTypes: "Selection Types",
   shapes: "Shapes",
+  sides: "Sides",
   sizes: "Sizes",
   states: "States",
   styles: "Styles",

@@ -7,9 +7,11 @@ import { buttonGroupTokenNames } from "../button-group-spec"
 import { tokenNames } from "../button-spec"
 import { checkboxTokenNames } from "../checkbox-spec"
 import { dividerTokenNames } from "../divider-spec"
+import { inputOtpTokenNames } from "../input-otp-spec"
 import { inputTokenNames } from "../input-spec"
 import { menuTokenNames } from "../menu-spec"
 import { paginationTokenNames } from "../pagination-spec"
+import { popoverTokenNames } from "../popover-spec"
 import { progressSliderTokenNames } from "../progress-slider-spec"
 import { radioCardTokenNames } from "../radio-card-spec"
 import { radioGroupTokenNames } from "../radio-group-spec"
@@ -62,8 +64,10 @@ export function useTokenValues(
         ...checkboxTokenNames,
         ...dividerTokenNames,
         ...inputTokenNames,
+        ...inputOtpTokenNames,
         ...menuTokenNames,
         ...paginationTokenNames,
+        ...popoverTokenNames,
         ...progressSliderTokenNames,
         ...radioCardTokenNames,
         ...radioGroupTokenNames,
