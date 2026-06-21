@@ -1066,6 +1066,39 @@
   --bh-slider-pill-track-bg: color-mix(in srgb, var(--bh-slider-range-bg) 12%, var(--bh-bg-default));
   --bh-slider-tick-bg: color-mix(in srgb, var(--bh-slider-range-bg) 45%, transparent);
   --shadow-xs: 0px 1px 2px 0px rgb(15 17 20 / 0.06);
+  --bh-input-otp-group-gap: var(--bh-space-md-8);
+  --bh-input-otp-separator-height: var(--bh-border-width-strong);
+  --bh-input-otp-separator-width: var(--bh-space-md-8);
+  --bh-input-otp-slot-gap: var(--bh-space-xs-4);
+  --bh-input-otp-slot-lg-width: var(--bh-input-lg-height);
+  --bh-input-otp-slot-md-width: var(--bh-input-md-height);
+  --bh-input-otp-width: max-content;
+  --bh-popover-arrow-depth: var(--bh-space-md-8);
+  --bh-popover-arrow-inline-offset: var(--bh-space-xl-12);
+  --bh-popover-arrow-offset: calc(var(--bh-popover-arrow-depth) * -1);
+  --bh-popover-arrow-overlap: var(--bh-border-width-default);
+  --bh-popover-arrow-width: var(--bh-space-xl-12);
+  --bh-popover-bg: var(--bh-bg-raised);
+  --bh-popover-body-gap: var(--bh-space-md-8);
+  --bh-popover-border: var(--bh-border-subtle);
+  --bh-popover-close-icon-size: var(--bh-space-3xl-16);
+  --bh-popover-close-size: var(--bh-space-5xl-24);
+  --bh-popover-content-gap: var(--bh-space-lg-10);
+  --bh-popover-footer-gap: var(--bh-space-md-8);
+  --bh-popover-header-gap: var(--bh-space-md-8);
+  --bh-popover-lg-width: var(--bh-space-19xl-384);
+  --bh-popover-max-width: calc(100vw - var(--bh-space-6xl-32));
+  --bh-popover-md-width: var(--bh-space-17xl-288);
+  --bh-popover-offset: var(--bh-popover-offset-default);
+  --bh-popover-offset-default: var(--bh-space-md-8);
+  --bh-popover-offset-loose: var(--bh-space-3xl-16);
+  --bh-popover-offset-tight: var(--bh-space-xs-4);
+  --bh-popover-padding: var(--bh-space-xl-12);
+  --bh-popover-radius: var(--bh-radius-xl-10);
+  --bh-popover-sm-width: var(--bh-space-15xl-224);
+  --bh-popover-trigger-gap: var(--bh-space-xs-4);
+  --shadow-popover: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-popover-border), var(--shadow-component-default);
+  --bh-empty-state-icon-stroke-width: 2;
 
 }
 
