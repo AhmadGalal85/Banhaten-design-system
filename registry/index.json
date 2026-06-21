@@ -1270,6 +1270,41 @@
       ],
       "examples": ["examples/expanded/command-bar-demo.tsx"]
     },
+    "empty-state": {
+      "description": "Expanded empty and result state composition with neutral icon halo, title, supporting copy, optional Button actions, alignment, compact density, custom icons, and RTL-safe text.",
+      "status": "expanded",
+      "dependencies": {
+        "lucide-react": "^1.17.0"
+      },
+      "registryDependencies": ["button"],
+      "parts": ["EmptyState"],
+      "sizes": ["default", "compact"],
+      "alignments": ["center", "start"],
+      "features": [
+        "neutral icon halo",
+        "title and description copy",
+        "primary and secondary actions",
+        "custom icon",
+        "RTL"
+      ],
+      "rtl": {
+        "inheritsDirection": false,
+        "textAlignment": "The root dir prop mirrors logical alignment and action flow while title and description use dir=\"auto\".",
+        "spacing": "Uses grid, flex-wrap, gap, and logical margins so centered and start-aligned layouts work in LTR and RTL.",
+        "actions": "Action buttons are rendered through the Banhaten Button primitive and preserve logical order."
+      },
+      "files": [
+        {
+          "source": "components/expanded/emptyState.css",
+          "target": "{{ui}}/expanded/emptyState.css"
+        },
+        {
+          "source": "components/expanded/EmptyState.tsx",
+          "target": "{{ui}}/expanded/EmptyState.tsx"
+        }
+      ],
+      "examples": ["examples/expanded/empty-state-demo.tsx"]
+    },
     "icons": {
       "description": "Expanded icon explorer for open-source icon pack review, semantic mapping, shortlist comparison, and Iconify catalog inspection.",
       "status": "expanded",
