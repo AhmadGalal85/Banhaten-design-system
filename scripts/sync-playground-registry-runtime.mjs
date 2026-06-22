@@ -8,17 +8,21 @@ const repoRoot = path.resolve(
 )
 const runtimeUiRoot = resolvePath("playground/.generated/registry/components/ui")
 
-await resetRuntimeRoot()
+const expectedTargets = new Set()
+const stats = {
+  copied: 0,
+  removed: 0,
+  unchanged: 0,
+}
+
+await fs.mkdir(runtimeUiRoot, { recursive: true })
 await copyTree(resolvePath("registry/components"), runtimeUiRoot)
 await copyTree(resolvePath("registry/assets"), path.join(runtimeUiRoot, "assets"))
+await removeStaleTargets(runtimeUiRoot)
 
-console.log("Prepared playground registry runtime from registry/components.")
-
-async function resetRuntimeRoot() {
-  assertInsideRepo(runtimeUiRoot)
-  await fs.rm(runtimeUiRoot, { force: true, recursive: true })
-  await fs.mkdir(runtimeUiRoot, { recursive: true })
-}
+console.log(
+  `Prepared playground registry runtime from registry/components. ${stats.copied} copied, ${stats.unchanged} unchanged, ${stats.removed} removed.`
+)
 
 async function copyTree(sourceRoot, targetRoot) {
   const dirents = await fs.readdir(sourceRoot, { withFileTypes: true })
@@ -37,9 +41,97 @@ async function copyTree(sourceRoot, targetRoot) {
 
     if (!dirent.isFile()) continue
 
-    await fs.mkdir(path.dirname(targetPath), { recursive: true })
-    await fs.copyFile(sourcePath, targetPath)
+    expectedTargets.add(normalizePath(targetPath))
+    await copyFileIfChanged(sourcePath, targetPath)
   }
+}
+
+async function copyFileIfChanged(sourcePath, targetPath) {
+  const sourceContent = await fs.readFile(sourcePath)
+
+  try {
+    const targetContent = await fs.readFile(targetPath)
+
+    if (sourceContent.equals(targetContent)) {
+      stats.unchanged += 1
+      return
+    }
+  } catch (error) {
+    if (error.code !== "ENOENT") {
+      throw error
+    }
+  }
+
+  await fs.mkdir(path.dirname(targetPath), { recursive: true })
+  await fs.copyFile(sourcePath, targetPath)
+  stats.copied += 1
+}
+
+async function removeStaleTargets(targetRoot) {
+  if (!(await pathExists(targetRoot))) return
+
+  assertInsideRepo(targetRoot)
+  const targetPaths = await listFiles(targetRoot)
+
+  for (const targetPath of targetPaths) {
+    if (expectedTargets.has(normalizePath(targetPath))) continue
+
+    await fs.rm(targetPath, { force: true })
+    stats.removed += 1
+  }
+
+  await removeEmptyDirectories(targetRoot)
+}
+
+async function listFiles(targetRoot) {
+  const files = []
+  const dirents = await fs.readdir(targetRoot, { withFileTypes: true })
+
+  for (const dirent of dirents) {
+    if (dirent.name.startsWith(".")) continue
+
+    const childPath = path.join(targetRoot, dirent.name)
+
+    if (dirent.isDirectory()) {
+      files.push(...(await listFiles(childPath)))
+      continue
+    }
+
+    if (dirent.isFile()) {
+      files.push(childPath)
+    }
+  }
+
+  return files
+}
+
+async function removeEmptyDirectories(targetRoot) {
+  const dirents = await fs.readdir(targetRoot, { withFileTypes: true })
+
+  for (const dirent of dirents) {
+    if (!dirent.isDirectory()) continue
+
+    const childPath = path.join(targetRoot, dirent.name)
+    await removeEmptyDirectories(childPath)
+
+    const remaining = await fs.readdir(childPath)
+    if (remaining.length === 0) {
+      await fs.rmdir(childPath)
+    }
+  }
+}
+
+async function pathExists(targetPath) {
+  try {
+    await fs.access(targetPath)
+    return true
+  } catch {
+    return false
+  }
+}
+
+function normalizePath(targetPath) {
+  return path.resolve(targetPath).toLowerCase()
 }
 
 function resolvePath(relativePath) {
