@@ -14,6 +14,15 @@ type MenuCollisionShift = {
   x: number
   y: number
 }
+type MenuCollisionPadding = NonNullable<
+  React.ComponentProps<typeof DropdownMenuPrimitive.Content>["collisionPadding"]
+>
+type MenuCollisionPaddingSides = {
+  bottom: number
+  left: number
+  right: number
+  top: number
+}
 type MenuResizeObserverConstructor = new (
   callback: () => void
 ) => {
@@ -21,7 +30,7 @@ type MenuResizeObserverConstructor = new (
   observe: (target: Element) => void
 }
 
-// Radix collisionPadding requires a number; this mirrors --bh-space-md-8.
+// Default Radix collisionPadding mirrors --bh-space-md-8.
 const MENU_COLLISION_PADDING_PX = 8
 const zeroMenuCollisionShift: MenuCollisionShift = { x: 0, y: 0 }
 const useSafeLayoutEffect =
@@ -136,7 +145,7 @@ type MenuSurfaceProps = React.ComponentProps<"div"> &
   VariantProps<typeof menuVariants> & {
     asChild?: boolean
     avoidViewportNudge?: boolean
-    collisionPadding?: number
+    collisionPadding?: MenuCollisionPadding
   }
 
 const MenuSurface = React.forwardRef<HTMLDivElement, MenuSurfaceProps>(function MenuSurface({
@@ -191,7 +200,7 @@ const MenuSurface = React.forwardRef<HTMLDivElement, MenuSurfaceProps>(function 
     const surfaceWindow: Window = ownerWindow
 
     let animationFrame = 0
-    const resolvedCollisionPadding = Math.max(0, collisionPadding)
+    const resolvedCollisionPadding = resolveMenuCollisionPadding(collisionPadding)
     const requestFrame =
       typeof surfaceWindow.requestAnimationFrame === "function"
         ? surfaceWindow.requestAnimationFrame.bind(surfaceWindow)
@@ -1020,17 +1029,17 @@ function getMenuCollisionShift({
   viewportHeight,
   viewportWidth,
 }: {
-  collisionPadding: number
+  collisionPadding: MenuCollisionPaddingSides
   rect: Pick<DOMRect, "bottom" | "left" | "right" | "top">
   viewportHeight: number
   viewportWidth: number
 }): MenuCollisionShift {
   let x = 0
   let y = 0
-  const minX = collisionPadding
-  const minY = collisionPadding
-  const maxX = viewportWidth - collisionPadding
-  const maxY = viewportHeight - collisionPadding
+  const minX = collisionPadding.left
+  const minY = collisionPadding.top
+  const maxX = viewportWidth - collisionPadding.right
+  const maxY = viewportHeight - collisionPadding.bottom
 
   if (rect.left < minX) {
     x = minX - rect.left
@@ -1045,6 +1054,28 @@ function getMenuCollisionShift({
   }
 
   return { x: Math.round(x), y: Math.round(y) }
+}
+
+function resolveMenuCollisionPadding(
+  collisionPadding: MenuCollisionPadding
+): MenuCollisionPaddingSides {
+  if (typeof collisionPadding === "number") {
+    const padding = Math.max(0, collisionPadding)
+
+    return {
+      bottom: padding,
+      left: padding,
+      right: padding,
+      top: padding,
+    }
+  }
+
+  return {
+    bottom: Math.max(0, collisionPadding.bottom ?? 0),
+    left: Math.max(0, collisionPadding.left ?? 0),
+    right: Math.max(0, collisionPadding.right ?? 0),
+    top: Math.max(0, collisionPadding.top ?? 0),
+  }
 }
 
 function getMenuCollisionTransform(shift: MenuCollisionShift) {
