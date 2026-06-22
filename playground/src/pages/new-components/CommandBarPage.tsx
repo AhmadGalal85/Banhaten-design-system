@@ -1,19 +1,11 @@
-import * as React from "react"
-
-import { Button } from "@/components/ui/button"
 import {
   CommandBar,
   type CommandBarBreakpoint,
   type CommandBarType,
 } from "@/banban-components/CommandBar"
-import {
-  PropertySection,
-  SectionHeader,
-} from "../../playground/shared"
+import { AddToolPickerExample } from "../../../../registry/examples/expanded/command-bar-demo"
+import { SectionHeader } from "../../playground/shared"
 import { DemoCard } from "./shared"
-
-const commandTypes: CommandBarType[] = ["default", "recent", "results", "no-result"]
-const commandBreakpoints: CommandBarBreakpoint[] = ["desktop", "mobile"]
 
 const commandStates: Array<{
   breakpoint: CommandBarBreakpoint
@@ -32,14 +24,23 @@ const commandStates: Array<{
 
 export function CommandBarPage() {
   return (
-    <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-8">
-      
+    <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-[var(--bh-space-6xl-32)]">
+      <section className="border-t border-[var(--bh-border-subtle)] pt-[var(--bh-space-5xl-24)]">
+        <SectionHeader
+          title="Command Examples"
+          description="Product command surfaces composed from existing Banhaten components and semantic tokens."
+        />
+        <div className="mt-[var(--bh-space-3xl-16)] overflow-auto rounded-[var(--bh-radius-lg-8)] bg-[var(--bh-bg-default)] p-[var(--bh-space-xl-12)]">
+          <AddToolPickerExample />
+        </div>
+      </section>
+
       <section>
         <SectionHeader
           title="Command Bar Matrix"
           description="Default, recent, results, and empty command-palette states across desktop, mobile, LTR, and RTL."
         />
-        <div className="mt-5 grid gap-5 xl:grid-cols-2">
+        <div className="mt-[var(--bh-space-3xl-16)] grid gap-[var(--bh-space-3xl-16)] xl:grid-cols-2">
           {commandStates.map((state) => (
             <DemoCard
               key={`${state.type}-${state.breakpoint}-${state.rtl}`}
