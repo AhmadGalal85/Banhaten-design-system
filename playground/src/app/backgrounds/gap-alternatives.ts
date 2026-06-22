@@ -304,6 +304,18 @@ const gapAlternativesById: Record<string, string> = {
     "Closest look: RadioCard or ButtonGroup-style choice rows, Toggle, Button, Badge, and tokenized summary cards composed locally.",
   "finance-brand-glyphs":
     "Closest look: Lucide or CSS placeholders inside tokenized icon wrappers until exact finance/product assets are supplied.",
+  "acme-finance-workspace-shell":
+    "Closest look: local finance advisor shell using Banhaten raised/subtle surfaces, border, radius, shadow, sidebar, Card, Button, Badge, and Textarea primitives.",
+  "acme-sidebar-navigation":
+    "Closest look: Menu and Button primitives with icon slots, selected state, disclosure row, and cropped workspace logo until app-sidebar navigation exists.",
+  "acme-kpi-card-grid":
+    "Closest look: Banhaten Card plus Badge trend indicators in a compact local metric-grid density.",
+  "acme-summary-narrative":
+    "Closest look: Badge primitives embedded in a tokenized summary sentence until an analytics narrative component exists.",
+  "acme-advisor-action-pills":
+    "Closest look: native Banhaten outline Badge primitives with Lucide icons until assistant prompt suggestions become a component.",
+  "acme-advisor-composer":
+    "Closest look: Textarea with adjacent icon Buttons arranged in a local assistant composer shell.",
   "meridian-onboarding-shell":
     "Closest look: local account-setup workspace shell using Banhaten raised surfaces, neutral canvas, dashed border, radius, shadow, sidebar, and form-control primitives.",
   "meridian-brand-and-account-assets":

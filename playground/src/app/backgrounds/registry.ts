@@ -30,6 +30,14 @@ function lazyBackground(
 }
 
 const backgroundImplementations = {
+  "acme-finance-advisor": {
+    Implementation: lazyBackground(() =>
+      import("./acme-finance-advisor").then((module) => ({ default: module.AcmeFinanceAdvisorBackground }))
+    ),
+    RtlImplementation: lazyBackground(() =>
+      import("./acme-finance-advisor").then((module) => ({ default: module.AcmeFinanceAdvisorRtlBackground }))
+    ),
+  },
   "accounting-workspace-setup": {
     Implementation: lazyBackground(() =>
       import("./accounting-workspace-setup").then((module) => ({ default: module.AccountingWorkspaceSetupBackground }))
