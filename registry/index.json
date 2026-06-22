@@ -49,24 +49,31 @@
       "examples": ["examples/accordion-demo.tsx"]
     },
     "avatar": {
-      "description": "User avatar primitive with image, fallback, badge, group, group count, size scale, and RTL-safe overlap.",
+      "description": "Figma-matched user avatar primitive with image, initials, icon fallback, circular and rounded forms, status dots, call-to-action overlays, stacked group count, size scale, and RTL-safe overlap.",
       "dependencies": {
         "@radix-ui/react-avatar": "^1.1.10",
-        "class-variance-authority": "^0.7.1"
+        "class-variance-authority": "^0.7.1",
+        "lucide-react": "^1.17.0"
       },
       "parts": [
         "Avatar",
         "AvatarImage",
         "AvatarFallback",
+        "AvatarIcon",
         "AvatarBadge",
+        "AvatarStatus",
+        "AvatarAction",
         "AvatarGroup",
         "AvatarGroupCount"
       ],
-      "sizes": ["sm", "default", "lg", "xl"],
+      "sizes": ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl", "4xl"],
+      "forms": ["circular", "rounded"],
+      "statusColors": ["offline", "busy", "blocked", "available", "away"],
+      "actions": ["custom", "edit", "verified", "remove"],
       "rtl": {
         "inheritsDirection": true,
         "groupOverlap": "Uses logical -ms spacing so overlap reverses naturally in RTL.",
-        "badgePlacement": "Uses logical end/bottom positioning."
+        "badgePlacement": "Status dots use logical end/bottom positioning; avatar actions use logical end/top positioning."
       },
       "files": [
         {
@@ -81,7 +88,7 @@
       "examples": ["examples/avatar-demo.tsx"]
     },
     "badge": {
-      "description": "Figma Badge primitive with light, outline, and solid styles, semantic accent colors, dot, flag, icon, numeric, and RTL-safe composition.",
+      "description": "Figma Badge primitive with light, outline, and solid styles, semantic accent colors, dot, flag, icon, numeric, optional split trailing actions, and RTL-safe composition.",
       "dependencies": {
         "@radix-ui/react-slot": "^1.2.3",
         "class-variance-authority": "^0.7.1"
@@ -101,10 +108,11 @@
         "golden"
       ],
       "types": ["default", "leading-icon", "trailing-icon", "dot", "flag"],
+      "options": ["splitAction"],
       "sizes": ["sm", "lg"],
       "rtl": {
         "inheritsDirection": true,
-        "iconPlacement": "Set type=\"leading-icon\" or type=\"trailing-icon\" and use data-icon=\"inline-start\" or data-icon=\"inline-end\".",
+        "iconPlacement": "Set type=\"leading-icon\" or type=\"trailing-icon\" and use data-icon=\"inline-start\" or data-icon=\"inline-end\". Add splitAction to give a trailing icon its own token-sized compartment.",
         "directionalIconFlip": "Use data-rtl-flip=\"true\" on arrows that should mirror.",
         "textDirection": "Uses dir=\"auto\" by default for short Arabic and English labels.",
         "legacyVariants": "The previous variant prop is still accepted as a compatibility shim."
@@ -299,7 +307,7 @@
       "examples": ["examples/toggle-demo.tsx"]
     },
     "menu": {
-      "description": "Radix DropdownMenu-backed, Figma-matched menu surface and composable menu item slots for default, multiline, call-to-action, progress, divider, button, label, caption, badge, switch, avatar, meta text, and RTL layouts.",
+      "description": "Radix DropdownMenu-backed, Figma-matched menu surface and composable menu item slots for default, multiline, call-to-action, progress, divider, button, label, caption, badge, switch, avatar, meta text, submenus, and RTL layouts.",
       "dependencies": {
         "@radix-ui/react-dropdown-menu": "^2.1.17",
         "@radix-ui/react-slot": "^1.2.3",
@@ -311,6 +319,9 @@
         "MenuTrigger",
         "MenuContent",
         "MenuPortal",
+        "MenuSub",
+        "MenuSubTrigger",
+        "MenuSubContent",
         "MenuItem",
         "MenuItemContent",
         "MenuItemIcon",
