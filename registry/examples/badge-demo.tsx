@@ -2,6 +2,7 @@ import {
   ArrowUpRightIcon,
   BadgeCheckIcon,
   BookmarkIcon,
+  ChevronRightIcon,
 } from "lucide-react"
 
 import { Badge } from "@/components/ui/badge"
@@ -46,6 +47,21 @@ export function BadgeDemo() {
         <a href="#badge">
           Open
           <ArrowUpRightIcon data-icon="inline-end" data-rtl-flip="true" />
+        </a>
+      </Badge>
+      <Badge
+        asChild
+        color="blue"
+        splitAction
+        type="trailing-icon"
+      >
+        <a href="#badge">
+          In progress
+          <ChevronRightIcon
+            aria-hidden="true"
+            data-icon="inline-end"
+            data-rtl-flip="true"
+          />
         </a>
       </Badge>
     </div>

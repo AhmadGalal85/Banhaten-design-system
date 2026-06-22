@@ -3,6 +3,7 @@ import {
   ArrowUpRightIcon,
   BadgeCheckIcon,
   BookmarkIcon,
+  ChevronRightIcon,
 } from "lucide-react"
 import {
   ComponentPageHeader,
@@ -104,6 +105,41 @@ export function BadgePage({ tokens }: { tokens: Record<string, string> }) {
                             />
                           </a>
                         </Badge>
+                        <Badge
+                          data-audit-badge
+                          data-audit-split-action
+                          asChild
+                          color="blue"
+                          splitAction
+                          type="trailing-icon"
+                        >
+                          <a href="#badge">
+                            In progress
+                            <ChevronRightIcon
+                              aria-hidden="true"
+                              data-icon="inline-end"
+                              data-rtl-flip="true"
+                            />
+                          </a>
+                        </Badge>
+                        <Badge
+                          data-audit-badge
+                          data-audit-split-action
+                          asChild
+                          color="green"
+                          size="lg"
+                          splitAction
+                          type="trailing-icon"
+                        >
+                          <a href="#badge">
+                            Completed
+                            <ChevronRightIcon
+                              aria-hidden="true"
+                              data-icon="inline-end"
+                              data-rtl-flip="true"
+                            />
+                          </a>
+                        </Badge>
                       </div>
                     </div>
     
@@ -126,22 +162,28 @@ export function BadgePage({ tokens }: { tokens: Record<string, string> }) {
                     <div dir="rtl" className="rounded-md border border-border bg-card p-4">
                       <h3 className="text-sm font-semibold">RTL</h3>
                       <div className="mt-4 flex flex-wrap items-center gap-2">
-                        <Badge data-audit-badge badgeStyle="solid" color="blue">
+                        <Badge
+                          data-audit-badge
+                          badgeStyle="solid"
+                          color="blue"
+                          dir="rtl"
+                        >
                           نشط
                         </Badge>
                         <Badge
                           data-audit-badge
                           badgeStyle="solid"
                           color="green"
+                          dir="rtl"
                           type="leading-icon"
                         >
                           <BadgeCheckIcon data-icon="inline-start" />
                           متحقق
                         </Badge>
-                        <Badge data-audit-badge color="amber">
+                        <Badge data-audit-badge color="amber" dir="rtl">
                           قيد المراجعة
                         </Badge>
-                        <Badge data-audit-badge badgeStyle="outline">
+                        <Badge data-audit-badge badgeStyle="outline" dir="rtl">
                           English status
                         </Badge>
                         <Badge
@@ -149,11 +191,30 @@ export function BadgePage({ tokens }: { tokens: Record<string, string> }) {
                           asChild
                           badgeStyle="outline"
                           color="blue"
+                          dir="rtl"
                           type="trailing-icon"
                         >
                           <a href="#badge">
                             متابعة
                             <ArrowUpRightIcon
+                              data-icon="inline-end"
+                              data-rtl-flip="true"
+                            />
+                          </a>
+                        </Badge>
+                        <Badge
+                          data-audit-badge
+                          data-audit-split-action
+                          asChild
+                          color="amber"
+                          dir="rtl"
+                          splitAction
+                          type="trailing-icon"
+                        >
+                          <a href="#badge">
+                            قيد المراجعة
+                            <ChevronRightIcon
+                              aria-hidden="true"
                               data-icon="inline-end"
                               data-rtl-flip="true"
                             />
