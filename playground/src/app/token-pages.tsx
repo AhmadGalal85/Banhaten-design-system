@@ -1,6 +1,7 @@
 import * as React from "react"
 
 import tokenCatalogJson from "../../../tokens/banhaten.tokens.json"
+import { ToggleField } from "@/components/ui/toggle"
 import { ComponentPageHeader, SectionHeader } from "../playground/shared"
 import {
   navItems,
@@ -756,6 +757,11 @@ const checkerboardBackground: React.CSSProperties = {
   backgroundSize: "16px 16px",
 }
 
+const typographyRhythmOverlayStyle: React.CSSProperties = {
+  backgroundImage:
+    "repeating-linear-gradient(to bottom, color-mix(in srgb, var(--bh-border-subtle) 70%, transparent) 0 1px, transparent 1px 4px), repeating-linear-gradient(to bottom, color-mix(in srgb, var(--bh-border-focus) 45%, transparent) 0 1px, transparent 1px 24px)",
+}
+
 export function TypographyPage({ tokens }: { tokens: Record<string, string> }) {
   const baseStyle =
     typographyStyles.find((style) => style.isBase) || typographyStyles[0]
@@ -778,6 +784,8 @@ export function TypographyPage({ tokens }: { tokens: Record<string, string> }) {
           value={`${baseStyle.figmaName} - ${baseStyle.fontSize}px / ${baseStyle.lineHeight}px`}
         />
       </div>
+
+      <TypographyRhythmLab />
 
       <div className="grid gap-10 pt-8">
         {typographyGroups.map((group) => {
@@ -804,6 +812,101 @@ export function TypographyPage({ tokens }: { tokens: Record<string, string> }) {
             </section>
           )
         })}
+      </div>
+    </section>
+  )
+}
+
+const rhythmSamples = [
+  {
+    title: "Account setup",
+    body: "Invite the team, confirm default roles, and keep helper copy aligned to the same baseline rhythm.",
+  },
+  {
+    title: "Invoice review",
+    body: "Use the grid to spot spacing that feels too tight before the component reaches a production screen.",
+  },
+]
+
+function TypographyRhythmLab() {
+  const [showGrid, setShowGrid] = React.useState(false)
+
+  return (
+    <section className="border-b border-border py-8">
+      <div className="flex flex-col gap-[var(--bh-space-4xl-20)] lg:flex-row lg:items-start lg:justify-between">
+        <SectionHeader
+          title="Vertical Rhythm"
+          description="Preview real typography tokens against a baseline overlay while checking headings, body copy, and repeated text blocks."
+        />
+        <ToggleField
+          checked={showGrid}
+          className="w-full rounded-md border border-border bg-card p-[var(--bh-space-3xl-16)] shadow-[var(--shadow-component-default)] lg:w-[18rem]"
+          controlPosition="end"
+          description="Show baseline overlay"
+          label="Vertical grid"
+          onCheckedChange={setShowGrid}
+          showIcon
+        />
+      </div>
+
+      <div className="mt-[var(--bh-space-5xl-24)] overflow-hidden rounded-md border border-border bg-card shadow-[var(--shadow-component-default)]">
+        <div className="relative isolate">
+          {showGrid ? (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 z-20"
+              data-typography-rhythm-grid="true"
+              style={typographyRhythmOverlayStyle}
+            />
+          ) : null}
+
+          <div className="relative z-10 grid gap-[var(--bh-space-5xl-24)] p-[var(--bh-space-5xl-24)] lg:grid-cols-[minmax(0,1fr)_18rem]">
+            <div className="min-w-0">
+              <p
+                className="m-0 text-[var(--bh-content-subtle)]"
+                style={getTypographyTokenStyle("--bh-text-body-sm-medium")}
+              >
+                Typography inspection
+              </p>
+              <h3
+                className="m-0 mt-[var(--bh-space-md-8)] text-[var(--bh-content-default)]"
+                style={getTypographyTokenStyle("--bh-text-heading-md-semibold")}
+              >
+                Test readable product copy on the rhythm grid
+              </h3>
+              <p
+                className="m-0 mt-[var(--bh-space-3xl-16)] max-w-[42rem] text-[var(--bh-content-subtle)]"
+                style={getTypographyTokenStyle("--bh-text-body-md-regular")}
+              >
+                The title, subtitle, and supporting paragraphs use Banhaten
+                typography tokens with token spacing between each element. Turn
+                the grid on to inspect whether the vertical flow feels steady.
+              </p>
+            </div>
+
+            <div className="grid gap-[var(--bh-space-3xl-16)]">
+              {rhythmSamples.map((sample) => (
+                <article
+                  key={sample.title}
+                  className="min-w-0 rounded-md border border-border bg-[var(--bh-bg-subtle)] p-[var(--bh-space-3xl-16)]"
+                >
+                  <h4
+                    className="m-0 text-[var(--bh-content-default)]"
+                    style={getTypographyTokenStyle("--bh-text-heading-sm-semibold")}
+                  >
+                    {sample.title}
+                  </h4>
+                  <p
+                    className="m-0 mt-[var(--bh-space-md-8)] text-[var(--bh-content-subtle)]"
+                    style={getTypographyTokenStyle("--bh-text-body-sm-regular")}
+                  >
+                    {sample.body}
+                  </p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   )
@@ -909,6 +1012,16 @@ function getTypographyPreviewStyle(style: TypographyStyle): React.CSSProperties 
     lineHeight: `var(${style.token}-line-height)`,
     textDecorationLine:
       style.textDecoration === "underline" ? "underline" : "none",
+  }
+}
+
+function getTypographyTokenStyle(token: string): React.CSSProperties {
+  return {
+    fontFamily: "var(--bh-font-family)",
+    fontSize: `var(${token}-font-size)`,
+    fontWeight: `var(${token}-font-weight)`,
+    letterSpacing: `var(${token}-letter-spacing)`,
+    lineHeight: `var(${token}-line-height)`,
   }
 }
 
