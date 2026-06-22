@@ -1,14 +1,25 @@
 import * as React from "react"
 import {
+  BellIcon,
   CheckCircle2Icon,
   CircleDashedIcon,
+  FileTextIcon,
   ImageIcon,
+  InboxIcon,
+  MoreHorizontalIcon,
   SearchIcon,
+  SettingsIcon,
+  ShieldCheckIcon,
   TablePropertiesIcon,
   TriangleAlertIcon,
   XIcon,
 } from "lucide-react"
 
+import {
+  Avatar,
+  AvatarBadge,
+  AvatarFallback,
+} from "@/components/ui/avatar"
 import { Badge, type BadgeColor, type BadgeStyle } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { CheckboxCard } from "@/components/ui/checkbox"
@@ -767,14 +778,14 @@ const matrixSourceRows: MatrixSourceRow[] = [
     id: "list",
     component: "List",
     category: "Data Display",
-    banhaten: "Missing",
+    banhaten: "Composable",
     shadcn: "Pattern",
     base: "No",
     hero: "Styled",
     ant: "Styled",
     kibo: "Advanced",
     priority: "P2",
-    decision: "Needed for rosters, settings rows, and activity-like surfaces.",
+    decision: "Composed from current primitives for simple rows, avatars, icons, selection, settings, and empty states.",
   },
   {
     id: "descriptions",
@@ -1114,6 +1125,37 @@ const statusRank: Record<BanhatenStatus, number> = {
   Later: 4,
 }
 
+const componentPreviewSearchParam = "componentPreview"
+
+function getInitialComponentPreviewId() {
+  if (typeof window === "undefined") return null
+
+  const previewId = new URLSearchParams(window.location.search).get(
+    componentPreviewSearchParam
+  )
+
+  return isMatrixRowId(previewId) ? previewId : null
+}
+
+function isMatrixRowId(value: string | null): value is string {
+  return Boolean(value && matrixRows.some((row) => row.id === value))
+}
+
+function syncComponentPreviewUrl(previewId: string | null) {
+  if (typeof window === "undefined") return
+
+  const url = new URL(window.location.href)
+
+  if (previewId) {
+    url.searchParams.set(componentPreviewSearchParam, previewId)
+    url.hash = "component-matrix"
+  } else {
+    url.searchParams.delete(componentPreviewSearchParam)
+  }
+
+  window.history.replaceState(null, "", url)
+}
+
 export function ComponentMatrixPage() {
   const [query, setQuery] = React.useState("")
   const [category, setCategory] = React.useState<Category | "All">("All")
@@ -1121,9 +1163,31 @@ export function ComponentMatrixPage() {
   const [priority, setPriority] = React.useState<Priority | "All">("All")
   const [sortKey, setSortKey] = React.useState<SortKey>("priority")
   const [openFilter, setOpenFilter] = React.useState<FilterId | null>(null)
-  const [activePreviewId, setActivePreviewId] = React.useState<string | null>(
-    null
-  )
+  const [activePreviewId, setActivePreviewId] = React.useState<
+    string | null
+  >(() => getInitialComponentPreviewId())
+
+  const openPreview = React.useCallback((previewId: string) => {
+    setActivePreviewId(previewId)
+    syncComponentPreviewUrl(previewId)
+  }, [])
+
+  const closePreview = React.useCallback(() => {
+    setActivePreviewId(null)
+    syncComponentPreviewUrl(null)
+  }, [])
+
+  React.useEffect(() => {
+    function handlePopState() {
+      setActivePreviewId(getInitialComponentPreviewId())
+    }
+
+    window.addEventListener("popstate", handlePopState)
+
+    return () => {
+      window.removeEventListener("popstate", handlePopState)
+    }
+  }, [])
 
   const filteredRows = React.useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase()
@@ -1287,7 +1351,7 @@ export function ComponentMatrixPage() {
                     <td>
                       <ComponentPreviewTrigger
                         row={row}
-                        onClick={() => setActivePreviewId(row.id)}
+                        onClick={() => openPreview(row.id)}
                       />
                     </td>
                     <td>
@@ -1383,7 +1447,7 @@ export function ComponentMatrixPage() {
         <ComponentPreviewDialog
           row={activePreviewRow}
           src={getComponentPreviewSource(activePreviewRow)}
-          onClose={() => setActivePreviewId(null)}
+          onClose={closePreview}
         />
       ) : null}
     </section>
@@ -1399,7 +1463,7 @@ function ComponentPreviewTrigger({
 }) {
   return (
     <button
-      aria-label={`Open ${row.component} preview image`}
+      aria-label={`Open ${row.component} preview`}
       className="text-start font-semibold text-foreground underline decoration-primary/50 decoration-2 underline-offset-4 outline-none transition-colors hover:text-primary hover:decoration-primary focus-visible:rounded-sm focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
       data-component-preview-trigger={row.id}
       type="button"
@@ -1433,7 +1497,7 @@ function ComponentPreviewDialog({
     }
   }, [onClose])
 
-  const hasLivePreview = row.id === "field-form-label"
+  const livePreview = getComponentLivePreview(row.id)
 
   return (
     <div
@@ -1482,8 +1546,8 @@ function ComponentPreviewDialog({
         </header>
 
         <div className="min-h-0 overflow-auto bg-muted/20 p-3 sm:p-4">
-          {hasLivePreview ? (
-            <FieldFormLabelPreview />
+          {livePreview ? (
+            livePreview
           ) : (
             <img
               alt={`${row.component} component variations`}
@@ -1495,6 +1559,446 @@ function ComponentPreviewDialog({
         </div>
       </section>
     </div>
+  )
+}
+
+type ListPreviewIcon = React.ComponentType<React.SVGProps<SVGSVGElement>>
+
+type ListPreviewRow = {
+  id: string
+  title: string
+  description: string
+  badge?: string
+  badgeColor?: BadgeColor
+  icon?: ListPreviewIcon
+  initials?: string
+  meta?: string
+}
+
+const simpleListRows: ListPreviewRow[] = [
+  {
+    id: "design-review",
+    title: "Design review",
+    description: "Token pass and RTL spacing notes",
+    badge: "Today",
+    badgeColor: "blue",
+  },
+  {
+    id: "invoice-export",
+    title: "Invoice export",
+    description: "Queued for finance workspace",
+    badge: "Ready",
+    badgeColor: "green",
+  },
+  {
+    id: "release-notes",
+    title: "Release notes",
+    description: "Needs one owner before publish",
+    badge: "Draft",
+    badgeColor: "amber",
+  },
+]
+
+const avatarListRows: ListPreviewRow[] = [
+  {
+    id: "mariam",
+    title: "Mariam Hassan",
+    description: "Product designer",
+    initials: "MH",
+    badge: "Online",
+    badgeColor: "green",
+  },
+  {
+    id: "omar",
+    title: "Omar Saleh",
+    description: "Frontend engineer",
+    initials: "OS",
+    badge: "Busy",
+    badgeColor: "amber",
+  },
+  {
+    id: "layla",
+    title: "Layla Nasser",
+    description: "Customer success",
+    initials: "LN",
+    badge: "Away",
+    badgeColor: "neutral",
+  },
+]
+
+const iconListRows: ListPreviewRow[] = [
+  {
+    id: "alerts",
+    title: "Critical alerts",
+    description: "Route incidents to the on-call channel",
+    badge: "3",
+    badgeColor: "danger",
+    icon: BellIcon,
+  },
+  {
+    id: "documents",
+    title: "Shared documents",
+    description: "Keep approvals and briefs together",
+    badge: "12",
+    badgeColor: "purple",
+    icon: FileTextIcon,
+  },
+  {
+    id: "access",
+    title: "Access checks",
+    description: "Review permissions before invite links expire",
+    badge: "Secure",
+    badgeColor: "green",
+    icon: ShieldCheckIcon,
+  },
+]
+
+const selectableListRows: ListPreviewRow[] = [
+  {
+    id: "daily-digest",
+    title: "Daily digest",
+    description: "Send one summary at 9:00 AM",
+  },
+  {
+    id: "team-activity",
+    title: "Team activity",
+    description: "Include comments, uploads, and mentions",
+  },
+  {
+    id: "approval-tasks",
+    title: "Approval tasks",
+    description: "Notify owners before the due date",
+  },
+]
+
+const settingsListRows: ListPreviewRow[] = [
+  {
+    id: "notifications",
+    title: "Notifications",
+    description: "Email and in-app alerts",
+    badge: "On",
+    badgeColor: "green",
+    icon: BellIcon,
+  },
+  {
+    id: "security",
+    title: "Security review",
+    description: "Two-factor and session controls",
+    badge: "Review",
+    badgeColor: "amber",
+    icon: ShieldCheckIcon,
+  },
+  {
+    id: "preferences",
+    title: "Workspace settings",
+    description: "Brand, theme, and regional defaults",
+    badge: "Manage",
+    badgeColor: "blue",
+    icon: SettingsIcon,
+  },
+]
+
+const listPreviewPanelClassName = [
+  "grid w-full min-w-0 gap-[var(--bh-space-3xl-16)]",
+  "rounded-[var(--bh-radius-md-6)] border border-[var(--bh-border-subtle)]",
+  "bg-[var(--bh-bg-raised)] p-[var(--bh-space-3xl-16)]",
+].join(" ")
+
+const listPreviewFramedListClassName = [
+  "grid min-w-0 overflow-hidden",
+  "rounded-[var(--bh-radius-md-6)] border border-[var(--bh-border-subtle)]",
+  "bg-[var(--bh-bg-default)]",
+  "[&>li+li]:border-t [&>li+li]:border-[var(--bh-border-subtle)]",
+].join(" ")
+
+const listPreviewFramedRowClassName = [
+  "flex min-w-0 items-center gap-[var(--bh-space-xl-12)]",
+  "px-[var(--bh-space-xl-12)] py-[var(--bh-space-xl-12)]",
+].join(" ")
+
+const listPreviewTitleClassName = [
+  "m-0 min-w-0",
+  "text-[length:var(--bh-text-body-sm-semibold-font-size)]",
+  "font-[var(--bh-text-body-sm-semibold-font-weight)]",
+  "leading-[var(--bh-text-body-sm-semibold-line-height)]",
+  "tracking-[var(--bh-text-body-sm-semibold-letter-spacing)]",
+  "text-[var(--bh-content-default)]",
+].join(" ")
+
+const listPreviewDescriptionClassName = [
+  "m-0 min-w-0",
+  "text-[length:var(--bh-text-body-xs-regular-font-size)]",
+  "font-[var(--bh-text-body-xs-regular-font-weight)]",
+  "leading-[var(--bh-text-body-xs-regular-line-height)]",
+  "tracking-[var(--bh-text-body-xs-regular-letter-spacing)]",
+  "text-[var(--bh-content-subtle)]",
+].join(" ")
+
+function getComponentLivePreview(rowId: string) {
+  if (rowId === "field-form-label") return <FieldFormLabelPreview />
+  if (rowId === "list") return <ListPatternPreview />
+
+  return null
+}
+
+function ListPatternPreview() {
+  const [selectedRows, setSelectedRows] = React.useState<Set<string>>(
+    () => new Set(["daily-digest", "approval-tasks"])
+  )
+
+  function handleSelectableChange(rowId: string, checked: boolean) {
+    setSelectedRows((current) => {
+      const next = new Set(current)
+
+      if (checked) {
+        next.add(rowId)
+      } else {
+        next.delete(rowId)
+      }
+
+      return next
+    })
+  }
+
+  return (
+    <div
+      className="mx-auto grid w-full max-w-[74rem] min-w-0 gap-[var(--bh-space-4xl-20)] overflow-hidden rounded-[var(--bh-radius-lg-8)] border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-default)] p-[var(--bh-space-4xl-20)] text-[var(--bh-content-default)] shadow-[var(--shadow-component-default)] [--bh-list-preview-panel-width:21.25rem]"
+      data-list-pattern-preview="true"
+    >
+      <div className="grid min-w-0 gap-[var(--bh-space-xs-4)]">
+        <div className="grid min-w-0 gap-[var(--bh-space-xxs-2)]">
+          <div className="flex flex-wrap items-center gap-[var(--bh-space-sm-6)]">
+            <Badge badgeStyle="light" color="blue">
+              Data Display
+            </Badge>
+            <Badge badgeStyle="outline" color="green">
+              Composable
+            </Badge>
+          </div>
+          <h3 className="m-0 text-[length:var(--bh-text-heading-sm-semibold-font-size)] font-[var(--bh-text-heading-sm-semibold-font-weight)] leading-[var(--bh-text-heading-sm-semibold-line-height)] tracking-[var(--bh-text-heading-sm-semibold-letter-spacing)] text-[var(--bh-content-default)]">
+            List pattern set
+          </h3>
+          <p className="m-0 max-w-[48rem] text-[length:var(--bh-text-body-sm-regular-font-size)] font-[var(--bh-text-body-sm-regular-font-weight)] leading-[var(--bh-text-body-sm-regular-line-height)] tracking-[var(--bh-text-body-sm-regular-letter-spacing)] text-[var(--bh-content-subtle)]">
+            Rows use semantic list markup, Banhaten components, and tokenized
+            states for simple, avatar, icon, selectable, settings, and empty
+            list surfaces.
+          </p>
+        </div>
+      </div>
+
+      <div className="grid min-w-0 justify-center gap-[var(--bh-space-4xl-20)] [grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--bh-list-preview-panel-width)),var(--bh-list-preview-panel-width)))]">
+        <ListPreviewSection
+          title="Simple list"
+          description="Framed rows with separators and a trailing state."
+        >
+          <ul className={listPreviewFramedListClassName} role="list">
+            {simpleListRows.map((row) => (
+              <li className={listPreviewFramedRowClassName} key={row.id}>
+                <ListPreviewCopy row={row} />
+                <Badge
+                  badgeStyle="light"
+                  color={row.badgeColor || "neutral"}
+                >
+                  {row.badge}
+                </Badge>
+              </li>
+            ))}
+          </ul>
+        </ListPreviewSection>
+
+        <ListPreviewSection
+          title="Avatar list"
+          description="Roster rows with avatar fallback, badge, and row menu."
+        >
+          <ul className={listPreviewFramedListClassName} role="list">
+            {avatarListRows.map((row) => (
+              <li className={listPreviewFramedRowClassName} key={row.id}>
+                <Avatar size="sm">
+                  <AvatarFallback size="sm">{row.initials}</AvatarFallback>
+                  <AvatarBadge
+                    className={
+                      row.badgeColor === "green"
+                        ? "bg-[var(--bh-bg-accent-green-default)]"
+                        : row.badgeColor === "amber"
+                          ? "bg-[var(--bh-bg-accent-amber-default)]"
+                          : "bg-[var(--bh-bg-neutral-default)]"
+                    }
+                  />
+                </Avatar>
+                <ListPreviewCopy row={row} />
+                <Badge
+                  badgeStyle="light"
+                  color={row.badgeColor || "neutral"}
+                  type="dot"
+                >
+                  {row.badge}
+                </Badge>
+                <Button
+                  aria-label={`Open ${row.title} row actions`}
+                  size="icon-sm"
+                  type="button"
+                  variant="ghost"
+                >
+                  <MoreHorizontalIcon aria-hidden="true" />
+                </Button>
+              </li>
+            ))}
+          </ul>
+        </ListPreviewSection>
+
+        <ListPreviewSection
+          title="Icon list"
+          description="Utility rows with icon frames and numeric badges."
+        >
+          <ul className={listPreviewFramedListClassName} role="list">
+            {iconListRows.map((row) => (
+              <li className={listPreviewFramedRowClassName} key={row.id}>
+                <ListPreviewIconFrame
+                  className="self-start"
+                  icon={row.icon}
+                />
+                <ListPreviewCopy row={row} />
+                <Badge
+                  badgeStyle="outline"
+                  color={row.badgeColor || "neutral"}
+                >
+                  {row.badge}
+                </Badge>
+              </li>
+            ))}
+          </ul>
+        </ListPreviewSection>
+
+        <ListPreviewSection
+          title="Selectable rows"
+          description="CheckboxCard rows for batch or preference selection."
+        >
+          <div className="grid min-w-0 gap-[var(--bh-space-sm-6)]">
+            {selectableListRows.map((row) => (
+              <CheckboxCard
+                checked={selectedRows.has(row.id)}
+                className="[--bh-checkbox-card-width:100%] [--shadow-checkbox-card:inset_0px_0px_0px_var(--bh-checkbox-card-border-width-current,var(--bh-border-width-default))_var(--bh-checkbox-card-border,var(--bh-border-subtle)),var(--shadow-component-default)]"
+                controlPosition="start"
+                description={row.description}
+                key={row.id}
+                label={row.title}
+                onCheckedChange={(checked) =>
+                  handleSelectableChange(row.id, checked)
+                }
+              />
+            ))}
+          </div>
+        </ListPreviewSection>
+
+        <ListPreviewSection
+          title="Settings rows"
+          description="Administrative rows with status and compact actions."
+        >
+          <ul className={listPreviewFramedListClassName} role="list">
+            {settingsListRows.map((row) => (
+              <li className={listPreviewFramedRowClassName} key={row.id}>
+                <ListPreviewIconFrame icon={row.icon} />
+                <ListPreviewCopy row={row} />
+                {row.id === "preferences" ? (
+                  <Button size="sm" type="button" variant="outline">
+                    {row.badge}
+                  </Button>
+                ) : (
+                  <Badge
+                    badgeStyle="light"
+                    color={row.badgeColor || "neutral"}
+                  >
+                    {row.badge}
+                  </Badge>
+                )}
+              </li>
+            ))}
+          </ul>
+        </ListPreviewSection>
+
+        <section
+          aria-label="Empty list state"
+          className="grid min-w-0 place-items-center gap-[var(--bh-space-xl-12)] rounded-[var(--bh-radius-md-6)] border border-dashed border-[var(--bh-border-subtle)] bg-[var(--bh-bg-default)] p-[var(--bh-space-5xl-24)] text-center"
+        >
+          <span className="grid size-[var(--bh-space-9xl-64)] place-items-center rounded-[var(--bh-radius-full)] bg-[var(--bh-bg-neutral-subtle)] text-[var(--bh-content-muted)]">
+            <InboxIcon
+              aria-hidden="true"
+              className="size-[var(--bh-space-6xl-32)]"
+            />
+          </span>
+          <div className="grid min-w-0 gap-[var(--bh-space-xs-4)]">
+            <h4 className="m-0 min-w-0 text-[length:var(--bh-text-heading-xs-semibold-font-size)] font-[var(--bh-text-heading-xs-semibold-font-weight)] leading-[var(--bh-text-heading-xs-semibold-line-height)] tracking-[var(--bh-text-heading-xs-semibold-letter-spacing)] text-[var(--bh-content-default)]">
+              No rows yet
+            </h4>
+            <p className={listPreviewDescriptionClassName}>
+              Add a row or clear filters to bring the list back.
+            </p>
+          </div>
+          <Button size="sm" type="button">
+            Add row
+          </Button>
+        </section>
+      </div>
+    </div>
+  )
+}
+
+function ListPreviewSection({
+  children,
+  description,
+  title,
+}: {
+  children: React.ReactNode
+  description: string
+  title: string
+}) {
+  return (
+    <section className={listPreviewPanelClassName}>
+      <div className="grid min-w-0 gap-[var(--bh-space-none)]">
+        <h4 className="m-0 text-[length:var(--bh-text-heading-xs-semibold-font-size)] font-[var(--bh-text-heading-xs-semibold-font-weight)] leading-[var(--bh-text-heading-xs-semibold-line-height)] tracking-[var(--bh-text-heading-xs-semibold-letter-spacing)] text-[var(--bh-content-default)]">
+          {title}
+        </h4>
+        <p className={listPreviewDescriptionClassName}>{description}</p>
+      </div>
+      {children}
+    </section>
+  )
+}
+
+function ListPreviewCopy({ row }: { row: ListPreviewRow }) {
+  return (
+    <span className="grid min-w-0 flex-1 gap-[var(--bh-space-none)]">
+      <span className={listPreviewTitleClassName}>{row.title}</span>
+      <span className={listPreviewDescriptionClassName}>
+        {row.description}
+      </span>
+    </span>
+  )
+}
+
+function ListPreviewIconFrame({
+  className,
+  icon: Icon,
+}: {
+  className?: string
+  icon?: ListPreviewIcon
+}) {
+  return (
+    <span
+      className={[
+        "grid size-[var(--bh-space-7xl-40)] shrink-0 place-items-center rounded-[var(--bh-radius-md-6)] bg-[var(--bh-bg-accent-blue-subtle)] text-[var(--bh-content-accent-blue-default)]",
+        className,
+      ]
+        .filter(Boolean)
+        .join(" ")}
+    >
+      {Icon ? (
+        <Icon
+          aria-hidden="true"
+          className="size-[var(--bh-space-4xl-20)]"
+        />
+      ) : null}
+    </span>
   )
 }
 
