@@ -106,6 +106,14 @@ const backgroundImplementations = {
       import("./inference-providers").then((module) => ({ default: module.InferenceProvidersRtlBackground }))
     ),
   },
+  "ai-node-detail": {
+    Implementation: lazyBackground(() =>
+      import("./ai-node-detail").then((module) => ({ default: module.AiNodeDetailBackground }))
+    ),
+    RtlImplementation: lazyBackground(() =>
+      import("./ai-node-detail").then((module) => ({ default: module.AiNodeDetailRtlBackground }))
+    ),
+  },
   "profile-menu": {
     Implementation: lazyBackground(() =>
       import("./profile-menu").then((module) => ({ default: module.ProfileMenuBackground }))

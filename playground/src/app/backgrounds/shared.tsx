@@ -254,6 +254,13 @@ export type BackgroundGap = {
   detail: string
 }
 
+export type BackgroundImplementationMapItem = {
+  element: string
+  mapsTo: string
+  tokenFamilies: string
+  status: "implemented" | "approximated" | "missing"
+}
+
 export type BackgroundFrame = {
   artboard?: {
     height: number
@@ -284,6 +291,7 @@ export type BackgroundTestMetadata = {
   description: string
   frame: BackgroundFrame
   gapPanelTitle?: string
+  implementationMap?: readonly BackgroundImplementationMapItem[]
   referenceImage: string
   gaps: readonly BackgroundGap[]
   reviewModes?: readonly BackgroundReviewMode[]

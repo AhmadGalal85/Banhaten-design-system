@@ -116,6 +116,18 @@ const gapAlternativesById: Record<string, string> = {
     "Closest look: Lucide or CSS placeholders inside tokenized icon slots until exact provider marks are supplied.",
   "status-and-field-compositions":
     "Closest look: Badge, Input, small dot indicators, and text rows composed with existing spacing and color tokens.",
+  "node-graph-workspace-shell":
+    "Closest look: local workflow-editor shell using Banhaten raised surfaces, dotted background tokens, border, radius, shadow, topbar spacing, Button, and Badge primitives.",
+  "node-graph-canvas-and-nodes":
+    "Closest look: marked local node-card and connector composition with Banhaten Badge status chips until workflow canvas and node components exist.",
+  "node-detail-panel-composition":
+    "Closest look: local side panel composed from Banhaten Card, Badge, ButtonGroup, Button, Attribute, typography, spacing, radius, border, and shadow tokens.",
+  "node-detail-metric-and-action-sections":
+    "Closest look: Banhaten Card sections with Badge trend pills, Button action rows, Attribute metadata rows, and Lucide icons.",
+  "node-directional-provider-icons":
+    "Closest look: Lucide icons inside Banhaten Button, Badge, and tokenized icon slots until exact product icons are available.",
+  "node-metadata-cropped-continuation":
+    "Closest look: infer the cropped lower metadata rows with Banhaten AttributeItem rows inside the Card section.",
   "oversized-profile-menu-scene":
     "Closest look: Menu inside a raised surface, with duplicated shells kept local to the background.",
   "large-radius-and-reflection-elevation":
