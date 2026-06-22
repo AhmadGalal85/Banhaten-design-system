@@ -1,6 +1,13 @@
 import * as React from "react"
 import {
+  ArchiveIcon,
   ChevronRightIcon,
+  CopyIcon,
+  DownloadIcon,
+  FilePlusIcon,
+  FolderIcon,
+  PanelRightIcon,
+  PencilIcon,
   PlusIcon,
 } from "lucide-react"
 import {
@@ -61,7 +68,7 @@ export function MenuPage({
       <section id="menu-surface" className="border-b border-border py-8">
         <SectionHeader
           title="Menu Surface"
-          description="A normal mixed menu surface in LTR and RTL, covering labels, default rows, multiline rows, actions, progress, dividers, buttons, and captions."
+          description="A compact product menu in LTR and RTL, with common actions, a nested-menu affordance, a toggle row, and disabled state."
         />
         <div className="mt-5 flex flex-wrap items-start gap-8 rounded-md border border-border bg-card p-4">
           <MenuCompactPreview direction="ltr" />
@@ -110,58 +117,96 @@ export function MenuPage({
   )
 }
 function MenuCompactPreview({ direction }: { direction: MenuDirection }) {
-  const text = getMenuText(direction)
-  const support = getMenuSupportText(direction)
-  const action = getMenuActionText(direction)
-  const label =
-    direction === "rtl" ? "\u0645\u0633\u0627\u062d\u0629 \u0627\u0644\u0639\u0645\u0644" : "Workspace"
-  const caption = direction === "rtl" ? "\u0642\u0627\u0626\u0645\u0629" : "Menu"
-  const meta = direction === "rtl" ? "\u0627\u0644\u064a\u0648\u0645" : "Today"
-  const progress =
-    direction === "rtl" ? "\u0645\u0632\u0627\u0645\u0646\u0629 \u0627\u0644\u0631\u0645\u0648\u0632" : "Syncing tokens"
-  const footer =
-    direction === "rtl" ? "\u062a\u0645 \u0627\u0644\u062a\u062d\u062f\u064a\u062b \u0627\u0644\u0622\u0646" : "Updated just now"
+  const labels =
+    direction === "rtl"
+      ? {
+          archive: "\u0623\u0631\u0634\u0641\u0629",
+          duplicate: "\u0646\u0633\u062e",
+          export: "\u062a\u0635\u062f\u064a\u0631",
+          menu: "\u0625\u062c\u0631\u0627\u0621\u0627\u062a",
+          move: "\u0646\u0642\u0644 \u0625\u0644\u0649",
+          newFile: "\u0645\u0644\u0641 \u062c\u062f\u064a\u062f",
+          rename: "\u0625\u0639\u0627\u062f\u0629 \u062a\u0633\u0645\u064a\u0629",
+          showSidebar: "\u0625\u0638\u0647\u0627\u0631 \u0627\u0644\u0634\u0631\u064a\u0637",
+        }
+      : {
+          archive: "Archive",
+          duplicate: "Duplicate",
+          export: "Export",
+          menu: "Actions",
+          move: "Move to",
+          newFile: "New file",
+          rename: "Rename",
+          showSidebar: "Show sidebar",
+        }
 
   return (
     <div dir={direction}>
-      <Menu aria-label={`${direction} mixed menu`} width="default">
-        <MenuLabel caption={caption} label={label} />
+      <Menu aria-label={`${direction} compact menu`}>
+        <MenuLabel label={labels.menu} />
         <MenuItem>
           <MenuItemIcon>
-            <PlusIcon />
+            <FilePlusIcon />
           </MenuItemIcon>
-          <MenuItemAvatar>AG</MenuItemAvatar>
           <MenuItemText>
-            <MenuItemTitle>{text}</MenuItemTitle>
+            <MenuItemTitle>{labels.newFile}</MenuItemTitle>
           </MenuItemText>
-          <MenuItemSwitch active />
-          <MenuItemBadge>Badge</MenuItemBadge>
-          <MenuItemMeta>{meta}</MenuItemMeta>
+          <MenuItemMeta>N</MenuItemMeta>
+        </MenuItem>
+        <MenuItem>
+          <MenuItemIcon>
+            <PencilIcon />
+          </MenuItemIcon>
+          <MenuItemText>
+            <MenuItemTitle>{labels.rename}</MenuItemTitle>
+          </MenuItemText>
+          <MenuItemMeta>R</MenuItemMeta>
+        </MenuItem>
+        <MenuItem>
+          <MenuItemIcon>
+            <CopyIcon />
+          </MenuItemIcon>
+          <MenuItemText>
+            <MenuItemTitle>{labels.duplicate}</MenuItemTitle>
+          </MenuItemText>
+        </MenuItem>
+        <MenuItem>
+          <MenuItemIcon>
+            <FolderIcon />
+          </MenuItemIcon>
+          <MenuItemText>
+            <MenuItemTitle>{labels.move}</MenuItemTitle>
+          </MenuItemText>
           <MenuItemIcon position="trailing">
             <ChevronRightIcon data-rtl-flip="true" />
           </MenuItemIcon>
         </MenuItem>
-        <MenuItem kind="multiline">
-          <MenuItemAvatar size="lg">AG</MenuItemAvatar>
-          <MenuItemText>
-            <MenuItemTitle>{text}</MenuItemTitle>
-            <MenuItemDescription>{support}</MenuItemDescription>
-          </MenuItemText>
-          <MenuItemBadge>Badge</MenuItemBadge>
-        </MenuItem>
-        <MenuItem kind="action">
-          <MenuItemText>
-            <MenuItemTitle>{text}</MenuItemTitle>
-            <MenuItemDescription>{support}</MenuItemDescription>
-          </MenuItemText>
-          <MenuItemAction>{action}</MenuItemAction>
-        </MenuItem>
-        <MenuItem kind="progress">
-          <MenuProgress indicator="65%" label={progress} value={65} />
-        </MenuItem>
         <MenuSeparator />
-        <MenuItem kind="button">{action}</MenuItem>
-        <MenuCaption>{footer}</MenuCaption>
+        <MenuItem>
+          <MenuItemIcon>
+            <PanelRightIcon />
+          </MenuItemIcon>
+          <MenuItemText>
+            <MenuItemTitle>{labels.showSidebar}</MenuItemTitle>
+          </MenuItemText>
+          <MenuItemSwitch active />
+        </MenuItem>
+        <MenuItem>
+          <MenuItemIcon>
+            <DownloadIcon />
+          </MenuItemIcon>
+          <MenuItemText>
+            <MenuItemTitle>{labels.export}</MenuItemTitle>
+          </MenuItemText>
+        </MenuItem>
+        <MenuItem disabled>
+          <MenuItemIcon>
+            <ArchiveIcon />
+          </MenuItemIcon>
+          <MenuItemText>
+            <MenuItemTitle>{labels.archive}</MenuItemTitle>
+          </MenuItemText>
+        </MenuItem>
       </Menu>
     </div>
   )

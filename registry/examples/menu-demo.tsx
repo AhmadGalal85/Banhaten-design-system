@@ -1,20 +1,20 @@
 import {
-  BarChart3Icon,
+  ArchiveIcon,
   ChevronDownIcon,
+  ChevronRightIcon,
+  CopyIcon,
   DownloadIcon,
+  FilePlusIcon,
+  FolderIcon,
+  PencilIcon,
+  PanelRightIcon,
   PlusIcon,
-  SettingsIcon,
-  UserPlusIcon,
 } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import {
   MenuContent,
   MenuItem,
-  MenuItemAction,
-  MenuItemAvatar,
-  MenuItemBadge,
-  MenuItemDescription,
   MenuItemIcon,
   MenuItemMeta,
   MenuItemSwitch,
@@ -22,9 +22,11 @@ import {
   MenuItemTitle,
   MenuLabel,
   MenuPortal,
-  MenuProgress,
   MenuRoot,
   MenuSeparator,
+  MenuSub,
+  MenuSubContent,
+  MenuSubTrigger,
   MenuTrigger,
 } from "@/components/ui/menu"
 
@@ -35,63 +37,82 @@ export function MenuDemo() {
         <MenuTrigger asChild>
           <Button size="sm" variant="outline">
             <PlusIcon aria-hidden="true" data-icon="inline-start" />
-            Open menu
+            Actions
             <ChevronDownIcon aria-hidden="true" data-icon="inline-end" />
           </Button>
         </MenuTrigger>
         <MenuPortal>
-          <MenuContent
-            align="start"
-            aria-label="Demo menu"
-            sideOffset={4}
-            width="default"
-          >
-            <MenuLabel caption="Menu" label="Workspace" />
+          <MenuContent align="start" aria-label="Actions menu" sideOffset={6}>
+            <MenuLabel label="Actions" />
             <MenuItem>
               <MenuItemIcon>
-                <BarChart3Icon aria-hidden="true" />
+                <FilePlusIcon aria-hidden="true" />
               </MenuItemIcon>
               <MenuItemText>
-                <MenuItemTitle>Dashboard</MenuItemTitle>
+                <MenuItemTitle>New file</MenuItemTitle>
               </MenuItemText>
-              <MenuItemMeta>Alt D</MenuItemMeta>
+              <MenuItemMeta>N</MenuItemMeta>
             </MenuItem>
-            <MenuItem kind="multiline">
-              <MenuItemAvatar size="lg">AG</MenuItemAvatar>
-              <MenuItemText>
-                <MenuItemTitle>Ahmed Galal</MenuItemTitle>
-                <MenuItemDescription>Design system owner</MenuItemDescription>
-              </MenuItemText>
-              <MenuItemBadge>Admin</MenuItemBadge>
-            </MenuItem>
-            <MenuItem kind="action">
+            <MenuItem>
               <MenuItemIcon>
-                <UserPlusIcon aria-hidden="true" />
+                <PencilIcon aria-hidden="true" />
               </MenuItemIcon>
               <MenuItemText>
-                <MenuItemTitle>Invite teammate</MenuItemTitle>
-                <MenuItemDescription>Send an access link</MenuItemDescription>
+                <MenuItemTitle>Rename</MenuItemTitle>
               </MenuItemText>
-              <MenuItemAction>Invite</MenuItemAction>
+              <MenuItemMeta>R</MenuItemMeta>
             </MenuItem>
-            <MenuItem kind="progress">
-              <MenuProgress indicator="65%" label="Syncing tokens" value={65} />
+            <MenuItem>
+              <MenuItemIcon>
+                <CopyIcon aria-hidden="true" />
+              </MenuItemIcon>
+              <MenuItemText>
+                <MenuItemTitle>Duplicate</MenuItemTitle>
+              </MenuItemText>
             </MenuItem>
+            <MenuSub>
+              <MenuSubTrigger>
+                <MenuItemIcon>
+                  <FolderIcon aria-hidden="true" />
+                </MenuItemIcon>
+                <MenuItemText>
+                  <MenuItemTitle>Move to</MenuItemTitle>
+                </MenuItemText>
+                <MenuItemIcon position="trailing">
+                  <ChevronRightIcon aria-hidden="true" data-rtl-flip="true" />
+                </MenuItemIcon>
+              </MenuSubTrigger>
+              <MenuSubContent aria-label="Move destination menu">
+                <MenuItem>Design system</MenuItem>
+                <MenuItem>Templates</MenuItem>
+                <MenuItem>Archive</MenuItem>
+              </MenuSubContent>
+            </MenuSub>
             <MenuSeparator />
             <MenuItem>
               <MenuItemIcon>
-                <SettingsIcon aria-hidden="true" />
+                <PanelRightIcon aria-hidden="true" />
               </MenuItemIcon>
               <MenuItemText>
-                <MenuItemTitle>Preferences</MenuItemTitle>
+                <MenuItemTitle>Show sidebar</MenuItemTitle>
               </MenuItemText>
               <MenuItemSwitch active />
             </MenuItem>
-            <MenuItem kind="button">
-              <MenuItemAction fullWidth>
-                <DownloadIcon aria-hidden="true" data-icon="inline-start" />
-                Export report
-              </MenuItemAction>
+            <MenuItem>
+              <MenuItemIcon>
+                <DownloadIcon aria-hidden="true" />
+              </MenuItemIcon>
+              <MenuItemText>
+                <MenuItemTitle>Export</MenuItemTitle>
+              </MenuItemText>
+            </MenuItem>
+            <MenuItem disabled>
+              <MenuItemIcon>
+                <ArchiveIcon aria-hidden="true" />
+              </MenuItemIcon>
+              <MenuItemText>
+                <MenuItemTitle>Archive</MenuItemTitle>
+              </MenuItemText>
             </MenuItem>
           </MenuContent>
         </MenuPortal>
