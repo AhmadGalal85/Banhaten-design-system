@@ -1,0 +1,203 @@
+{
+  "banhatenState": {
+    "avatarImages": [
+      {
+        "complete": true,
+        "naturalHeight": 64,
+        "naturalWidth": 64,
+        "src": "/references/remove-model-avatar-ludvig.png"
+      },
+      {
+        "complete": true,
+        "naturalHeight": 70,
+        "naturalWidth": 70,
+        "src": "/references/remove-model-avatar-star.png"
+      },
+      {
+        "complete": true,
+        "naturalHeight": 70,
+        "naturalWidth": 70,
+        "src": "/references/remove-model-avatar-orb.png"
+      }
+    ],
+    "buttons": [
+      {
+        "radius": "8px",
+        "text": "Disable instead",
+        "variantTextColor": "rgb(16, 27, 46)"
+      },
+      {
+        "radius": "8px",
+        "text": "Cancel",
+        "variantTextColor": "rgb(16, 27, 46)"
+      },
+      {
+        "radius": "8px",
+        "text": "Remove anyway",
+        "variantTextColor": "rgb(202, 18, 36)"
+      }
+    ],
+    "canvasDir": "ltr",
+    "dialogRadius": "12px",
+    "dialogRect": {
+      "bottom": 837,
+      "height": 334,
+      "left": 506,
+      "right": 1206,
+      "top": 503,
+      "width": 700
+    },
+    "frameDirection": "ltr",
+    "usageRect": {
+      "bottom": 729,
+      "height": 88,
+      "left": 538,
+      "right": 1174,
+      "top": 641,
+      "width": 636
+    },
+    "visibleText": "Remove ModelThis will remove DeepSeek for your teamUsed 2d ago byLudvig and 2 othersDisable insteadCancelRemove anyway"
+  },
+  "consoleMessages": [],
+  "missingState": {
+    "frameInspection": "true",
+    "markedGapIds": [
+      {
+        "gap": "component",
+        "id": "remove-model-modal-anatomy",
+        "severity": "approximation"
+      },
+      {
+        "gap": "component",
+        "id": "remove-model-usage-summary",
+        "severity": "approximation"
+      },
+      {
+        "gap": "image asset",
+        "id": "remove-model-provider-assets",
+        "severity": "approximation"
+      },
+      {
+        "gap": "component",
+        "id": "remove-model-destructive-outline-action",
+        "severity": "missing"
+      }
+    ]
+  },
+  "originalState": {
+    "imageComplete": true,
+    "imageNaturalHeight": 1920,
+    "imageNaturalWidth": 1920,
+    "imageRect": {
+      "bottom": 1169,
+      "height": 1024,
+      "left": 344,
+      "right": 1368,
+      "top": 145,
+      "width": 1024
+    },
+    "imageSrc": "/references/remove-model-background.png"
+  },
+  "pageErrors": [],
+  "radiusStates": {
+    "Default": {
+      "control": {
+        "clicked": false,
+        "count": 0
+      },
+      "state": null
+    },
+    "Rounded": {
+      "control": {
+        "clicked": false,
+        "count": 0
+      },
+      "state": null
+    },
+    "Sharp": {
+      "control": {
+        "clicked": false,
+        "count": 0
+      },
+      "state": null
+    }
+  },
+  "routeState": {
+    "hash": "#background-remove-model",
+    "navLabelPresent": true,
+    "title": "Banhaten design system"
+  },
+  "rtlState": {
+    "avatarImages": [
+      {
+        "complete": true,
+        "naturalHeight": 64,
+        "naturalWidth": 64,
+        "src": "/references/remove-model-avatar-ludvig.png"
+      },
+      {
+        "complete": true,
+        "naturalHeight": 70,
+        "naturalWidth": 70,
+        "src": "/references/remove-model-avatar-star.png"
+      },
+      {
+        "complete": true,
+        "naturalHeight": 70,
+        "naturalWidth": 70,
+        "src": "/references/remove-model-avatar-orb.png"
+      }
+    ],
+    "buttons": [
+      {
+        "radius": "8px",
+        "text": "تعطيل بدلا من ذلك",
+        "variantTextColor": "rgb(16, 27, 46)"
+      },
+      {
+        "radius": "8px",
+        "text": "إلغاء",
+        "variantTextColor": "rgb(16, 27, 46)"
+      },
+      {
+        "radius": "8px",
+        "text": "إزالة على أي حال",
+        "variantTextColor": "rgb(202, 18, 36)"
+      }
+    ],
+    "canvasDir": "rtl",
+    "dialogRadius": "12px",
+    "dialogRect": {
+      "bottom": 837,
+      "height": 334,
+      "left": 506,
+      "right": 1206,
+      "top": 503,
+      "width": 700
+    },
+    "frameDirection": "rtl",
+    "usageRect": {
+      "bottom": 729,
+      "height": 88,
+      "left": 538,
+      "right": 1174,
+      "top": 641,
+      "width": 636
+    },
+    "visibleText": "إزالة النموذجسيؤدي هذا إلى إزالة DeepSeek لفريقكاستخدم منذ يومين بواسطةلودفيغ و 2 آخرينتعطيل بدلا من ذلكإلغاءإزالة على أي حال"
+  },
+  "splitAfter": {
+    "implementationPresent": true,
+    "referenceComplete": true,
+    "referenceNaturalHeight": 1920,
+    "referenceNaturalWidth": 1920,
+    "splitPosition": "72"
+  },
+  "splitBefore": {
+    "implementationPresent": true,
+    "referenceComplete": true,
+    "referenceNaturalHeight": 1920,
+    "referenceNaturalWidth": 1920,
+    "splitPosition": "50"
+  }
+}

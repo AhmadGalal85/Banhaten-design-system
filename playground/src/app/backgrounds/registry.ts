@@ -93,6 +93,14 @@ const backgroundImplementations = {
       import("./model-overview").then((module) => ({ default: module.ModelOverviewBackground }))
     ),
   },
+  "remove-model": {
+    Implementation: lazyBackground(() =>
+      import("./remove-model").then((module) => ({ default: module.RemoveModelBackground }))
+    ),
+    RtlImplementation: lazyBackground(() =>
+      import("./remove-model").then((module) => ({ default: module.RemoveModelRtlBackground }))
+    ),
+  },
   "mcp-settings": {
     Implementation: lazyBackground(() =>
       import("./mcp-settings").then((module) => ({ default: module.McpSettingsBackground }))
