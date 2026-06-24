@@ -244,6 +244,14 @@ const backgroundImplementations = {
       import("./meridian-labs-owners").then((module) => ({ default: module.MeridianLabsOwnersRtlBackground }))
     ),
   },
+  "publish-project": {
+    Implementation: lazyBackground(() =>
+      import("./publish-project").then((module) => ({ default: module.PublishProjectBackground }))
+    ),
+    RtlImplementation: lazyBackground(() =>
+      import("./publish-project").then((module) => ({ default: module.PublishProjectRtlBackground }))
+    ),
+  },
   "hooch-storefront-dashboard": {
     Implementation: lazyBackground(() =>
       import("./hooch-storefront-dashboard").then((module) => ({ default: module.HoochStorefrontDashboardBackground }))

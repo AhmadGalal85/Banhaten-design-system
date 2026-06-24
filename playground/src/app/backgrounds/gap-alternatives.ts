@@ -316,6 +316,14 @@ const gapAlternativesById: Record<string, string> = {
     "Closest look: native Banhaten outline Badge primitives with Lucide icons until assistant prompt suggestions become a component.",
   "acme-advisor-composer":
     "Closest look: Textarea with adjacent icon Buttons arranged in a local assistant composer shell.",
+  "publish-project-shell":
+    "Closest look: local two-column publish shell using Banhaten raised surfaces, neutral background, divider, radius, border, shadow, spacing, and typography tokens.",
+  "publish-form-composition":
+    "Closest look: Banhaten Button, Input, RadioCard, typography, spacing, and dashed divider tokens arranged in a compact local form stack.",
+  "publish-copy-products-choice":
+    "Closest look: Banhaten RadioCard radio-label rows with existing selected-state and radio-control tokens.",
+  "publish-store-preview-card":
+    "Closest look: Banhaten DynamicSpinner and Card primitives with the extracted ReFramed preview image until a dedicated live-preview card pattern exists.",
   "meridian-onboarding-shell":
     "Closest look: local account-setup workspace shell using Banhaten raised surfaces, neutral canvas, dashed border, radius, shadow, sidebar, and form-control primitives.",
   "meridian-brand-and-account-assets":
