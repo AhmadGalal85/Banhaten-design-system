@@ -244,6 +244,14 @@ const backgroundImplementations = {
       import("./meridian-labs-owners").then((module) => ({ default: module.MeridianLabsOwnersRtlBackground }))
     ),
   },
+  "hooch-storefront-dashboard": {
+    Implementation: lazyBackground(() =>
+      import("./hooch-storefront-dashboard").then((module) => ({ default: module.HoochStorefrontDashboardBackground }))
+    ),
+    RtlImplementation: lazyBackground(() =>
+      import("./hooch-storefront-dashboard").then((module) => ({ default: module.HoochStorefrontDashboardRtlBackground }))
+    ),
+  },
   "login-card": {
     Implementation: lazyBackground(() =>
       import("./login-card").then((module) => ({ default: module.LoginCardBackground }))

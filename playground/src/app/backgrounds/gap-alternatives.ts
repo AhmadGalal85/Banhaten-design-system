@@ -332,6 +332,18 @@ const gapAlternativesById: Record<string, string> = {
     "Closest look: tokenized CSS flag placeholder inside a Banhaten Select until exact country flag assets are available.",
   "meridian-cropped-date-continuation":
     "Closest look: infer the cropped lower date-of-birth fields with Banhaten Input primitives.",
+  "hooch-workspace-shell":
+    "Closest look: local storefront dashboard shell using Banhaten raised surfaces, border, radius, shadow, tabs, Button, Input, Badge, Avatar, and spacing tokens.",
+  "hooch-topbar-controls":
+    "Closest look: Banhaten Button and Avatar primitives with Lucide icons inside a compact local topbar until app-topbar and workspace-switcher components exist.",
+  "hooch-production-card":
+    "Closest look: split detail-card composition using the extracted reference preview image, Badge status, Avatar, Button actions, typography, border, radius, and surface tokens.",
+  "hooch-session-board":
+    "Closest look: local two-column workflow board with Banhaten Input search, Button actions, surfaces, dividers, spacing, and typography tokens.",
+  "hooch-session-rows":
+    "Closest look: local row cards with Banhaten Button action clusters, tokenized typography, radius, borders, and component shadows.",
+  "hooch-brand-assets":
+    "Closest look: extracted storefront preview crop plus Avatar fallback and tokenized CSS marks until exact small product and user assets are available.",
 }
 
 export function getGapAlternative(gap: BackgroundGap) {
