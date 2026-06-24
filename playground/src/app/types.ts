@@ -1,5 +1,12 @@
 export type Direction = "ltr" | "rtl"
 export type Theme = "light" | "dark"
+export type EnglishFont = "inter" | "geist-sans" | "geist-mono"
+export type ArabicFont =
+  | "guesswhat-exceptional"
+  | "ko-gali-modern"
+  | "ko-sans"
+  | "palestine"
+  | "zanjabeel"
 export type BrandTheme =
   | "blue"
   | "gray"

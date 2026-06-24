@@ -6,20 +6,30 @@ import {
   CircleDotIcon,
   LanguagesIcon,
   MoonIcon,
-  PaletteIcon,
   SunIcon,
 } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
+import { Select, SelectMenuItem } from "@/components/ui/select"
 import {
   getInitialBrandTheme,
+  getInitialArabicFont,
   getInitialDirection,
+  getInitialEnglishFont,
   getInitialRadiusMode,
   getInitialTheme,
   useDocumentMode,
   usePlaygroundPage,
   useTokenValues,
 } from "./app/app-mode"
+import {
+  arabicFontOptions,
+  englishFontOptions,
+  getArabicFontOption,
+  getEnglishFontOption,
+  getFontOptionLabel,
+  type FontOption,
+} from "./app/font-options"
 import {
   brandThemes,
   getMainContentClassName,
@@ -33,7 +43,14 @@ import {
   type PlaygroundPage,
 } from "./app/navigation"
 import { PlaygroundRoute } from "./app/page-router"
-import type { BrandTheme, Direction, RadiusMode, Theme } from "./app/types"
+import type {
+  ArabicFont,
+  BrandTheme,
+  Direction,
+  EnglishFont,
+  RadiusMode,
+  Theme,
+} from "./app/types"
 
 const banhatenLogoUrl = new URL("../../Logo/Banhaten logo.png", import.meta.url).href
 
@@ -48,17 +65,37 @@ export function App() {
   const [direction, setDirection] = React.useState<Direction>(() =>
     getInitialDirection()
   )
+  const [englishFont, setEnglishFont] = React.useState<EnglishFont>(() =>
+    getInitialEnglishFont()
+  )
+  const [arabicFont, setArabicFont] = React.useState<ArabicFont>(() =>
+    getInitialArabicFont()
+  )
   const page = usePlaygroundPage()
   const isFullCanvas = isFullCanvasPage(page)
   const filteredNavGroups = React.useMemo(() => getFilteredNavGroups(""), [])
 
-  useDocumentMode(theme, direction, brandTheme, radiusMode)
+  useDocumentMode(
+    theme,
+    direction,
+    brandTheme,
+    radiusMode,
+    englishFont,
+    arabicFont
+  )
 
   React.useLayoutEffect(() => {
     window.scrollTo({ left: 0, top: 0 })
   }, [page])
 
-  const tokens = useTokenValues(theme, brandTheme, radiusMode, direction)
+  const tokens = useTokenValues(
+    theme,
+    brandTheme,
+    radiusMode,
+    direction,
+    englishFont,
+    arabicFont
+  )
   const activeBrandTheme =
     brandThemes.find((item) => item.id === brandTheme) || brandThemes[0]
 
@@ -88,12 +125,16 @@ export function App() {
 
           <DisplaySettingsMenu
             activeBrandTheme={activeBrandTheme}
+            arabicFont={arabicFont}
             brandTheme={brandTheme}
             direction={direction}
+            englishFont={englishFont}
             radiusMode={radiusMode}
             theme={theme}
+            onArabicFontChange={setArabicFont}
             onBrandThemeChange={setBrandTheme}
             onDirectionChange={setDirection}
+            onEnglishFontChange={setEnglishFont}
             onRadiusModeChange={setRadiusMode}
             onThemeChange={setTheme}
           />
@@ -178,20 +219,28 @@ export function App() {
 
 function DisplaySettingsMenu({
   activeBrandTheme,
+  arabicFont,
   brandTheme,
   direction,
+  englishFont,
+  onArabicFontChange,
   onBrandThemeChange,
   onDirectionChange,
+  onEnglishFontChange,
   onRadiusModeChange,
   onThemeChange,
   radiusMode,
   theme,
 }: {
   activeBrandTheme: { id: BrandTheme; label: string; swatch: string }
+  arabicFont: ArabicFont
   brandTheme: BrandTheme
   direction: Direction
+  englishFont: EnglishFont
+  onArabicFontChange: (font: ArabicFont) => void
   onBrandThemeChange: (theme: BrandTheme) => void
   onDirectionChange: (direction: Direction) => void
+  onEnglishFontChange: (font: EnglishFont) => void
   onRadiusModeChange: (radiusMode: RadiusMode) => void
   onThemeChange: (theme: Theme) => void
   radiusMode: RadiusMode
@@ -200,14 +249,20 @@ function DisplaySettingsMenu({
   const [open, setOpen] = React.useState(false)
   const rootRef = React.useRef<HTMLDivElement>(null)
   const panelId = React.useId()
+  const activeEnglishFont = getEnglishFontOption(englishFont)
+  const activeArabicFont = getArabicFontOption(arabicFont)
 
   React.useEffect(() => {
     if (!open) return
 
     function handlePointerDown(event: PointerEvent) {
-      if (!rootRef.current?.contains(event.target as Node)) {
-        setOpen(false)
-      }
+      const target = event.target
+
+      if (!(target instanceof Node)) return
+      if (rootRef.current?.contains(target)) return
+      if (isSelectMenuPointerEvent(event)) return
+
+      setOpen(false)
     }
 
     function handleKeyDown(event: KeyboardEvent) {
@@ -276,12 +331,14 @@ function DisplaySettingsMenu({
                 <p className="mt-0.5 truncate text-xs text-[var(--bh-content-subtle)]">
                   {activeBrandTheme.label} / {theme === "light" ? "Light" : "Dark"} /{" "}
                   {direction.toUpperCase()} /{" "}
-                  {radiusModes.find((item) => item.id === radiusMode)?.label}
+                  {radiusModes.find((item) => item.id === radiusMode)?.label} /{" "}
+                  {getFontOptionLabel(activeEnglishFont)} /{" "}
+                  {getFontOptionLabel(activeArabicFont)}
                 </p>
               </div>
             </div>
 
-            <DisplayMenuSection icon={PaletteIcon} title="Mode">
+            <DisplayMenuSection title="Mode">
               <div className="grid grid-cols-2 gap-2" role="group" aria-label="Mode">
                 <Button
                   className="justify-start"
@@ -308,7 +365,7 @@ function DisplaySettingsMenu({
               </div>
             </DisplayMenuSection>
 
-            <DisplayMenuSection icon={PaletteIcon} title="Theme">
+            <DisplayMenuSection title="Theme">
               <div
                 className="grid grid-cols-2 gap-2 sm:grid-cols-4"
                 role="group"
@@ -325,7 +382,7 @@ function DisplaySettingsMenu({
               </div>
             </DisplayMenuSection>
 
-            <DisplayMenuSection icon={LanguagesIcon} title="Direction">
+            <DisplayMenuSection title="Direction">
               <div
                 className="grid grid-cols-2 gap-2"
                 role="group"
@@ -348,7 +405,28 @@ function DisplaySettingsMenu({
               </div>
             </DisplayMenuSection>
 
-            <DisplayMenuSection icon={CircleDotIcon} title="Radius">
+            <DisplayMenuSection title="Fonts">
+              <div className="grid min-w-0 grid-cols-2 gap-2">
+                <FontSelect
+                  ariaLabel="English font"
+                  dir="ltr"
+                  label="English"
+                  options={englishFontOptions}
+                  value={englishFont}
+                  onChange={onEnglishFontChange}
+                />
+                <FontSelect
+                  ariaLabel="Arabic font"
+                  dir="rtl"
+                  label="Arabic"
+                  options={arabicFontOptions}
+                  value={arabicFont}
+                  onChange={onArabicFontChange}
+                />
+              </div>
+            </DisplayMenuSection>
+
+            <DisplayMenuSection title="Radius">
               <div className="grid grid-cols-3 gap-2" role="group" aria-label="Radius">
                 {radiusModes.map((item) => (
                   <Button
@@ -373,19 +451,85 @@ function DisplaySettingsMenu({
   )
 }
 
+function isSelectMenuPointerEvent(event: PointerEvent) {
+  return event.composedPath().some((target) => {
+    if (!(target instanceof HTMLElement)) return false
+
+    return (
+      target.dataset.slot === "select-menu" ||
+      target.dataset.slot === "select-menu-list" ||
+      target.dataset.slot === "select-menu-item" ||
+      target.hasAttribute("data-radix-popper-content-wrapper")
+    )
+  })
+}
+
+function FontSelect<T extends string>({
+  ariaLabel,
+  dir,
+  label,
+  onChange,
+  options,
+  value,
+}: {
+  ariaLabel: string
+  dir: Direction
+  label: string
+  onChange: (value: T) => void
+  options: FontOption<T>[]
+  value: T
+}) {
+  const activeOption =
+    options.find((option) => option.id === value) || options[0]
+
+  return (
+    <Select
+      className="min-w-0 [--bh-select-width:100%]"
+      dir={dir}
+      hasHelperText={false}
+      hasInformationIcon={false}
+      hasLeadingIcon={false}
+      hasTrailingIcon={false}
+      label={label}
+      selectValue={value}
+      size="md"
+      triggerClassName="min-w-0"
+      value={getFontOptionLabel(activeOption)}
+      onValueChange={(nextValue) => onChange(nextValue as T)}
+      triggerProps={{ "aria-label": ariaLabel }}
+    >
+      {options.map((option) => (
+        <SelectMenuItem
+          addonText={option.isDefault ? "Default" : undefined}
+          key={option.id}
+          label={option.label}
+          media={
+            <span
+              className="text-sm font-medium"
+              dir={dir}
+              style={{ fontFamily: option.cssFamily }}
+            >
+              {option.sample}
+            </span>
+          }
+          selected={value === option.id}
+          value={option.id}
+        />
+      ))}
+    </Select>
+  )
+}
+
 function DisplayMenuSection({
   children,
-  icon: Icon,
   title,
 }: {
   children: React.ReactNode
-  icon: React.ElementType
   title: string
 }) {
   return (
     <section className="grid gap-2">
-      <h3 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-normal text-[var(--bh-content-muted)]">
-        <Icon className="size-3.5" aria-hidden="true" />
+      <h3 className="text-xs font-semibold uppercase tracking-normal text-[var(--bh-content-muted)]">
         {title}
       </h3>
       {children}

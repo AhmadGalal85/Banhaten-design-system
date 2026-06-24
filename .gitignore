@@ -4,10 +4,23 @@ dist/
 .playwright-cli/
 *.tsbuildinfo
 *.tgz
+.DS_Store
 
 playground/node_modules/
 playground/dist/
 playground/.generated/
+
+# Local font source drops; extracted app fonts live in playground/src/assets/fonts.
+Arabic fonts/
+
+# Local Playwright scratch artifacts. Curated comparison outputs may still be forced/tracked.
+output/playwright/*.log
+output/playwright/*.pid
+output/playwright/*.snapshot.json
+output/playwright/*-debug.png
+output/playwright/*-geometry-test.json
+output/playwright/*-href.json
+output/playwright/font-*.png
 output/playwright/banhaten-create-dark-preview-fixed.png
 output/playwright/banhaten-create-dark-preview.png
 output/playwright/banhaten-create-desktop.png

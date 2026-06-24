@@ -1,0 +1,263 @@
+@font-face {
+  font-family: "Guesswhat Exceptional";
+  font-display: swap;
+  font-style: normal;
+  font-weight: 400;
+  src: url("../assets/fonts/arabic/Guesswhat-Exceptional.otf") format("opentype");
+}
+
+@font-face {
+  font-family: "KO Gali Modern";
+  font-display: swap;
+  font-style: normal;
+  font-weight: 100;
+  src: url("../assets/fonts/arabic/KO Gali Modern/KoGaliModern-Thin.otf") format("opentype");
+}
+
+@font-face {
+  font-family: "KO Gali Modern";
+  font-display: swap;
+  font-style: normal;
+  font-weight: 200;
+  src: url("../assets/fonts/arabic/KO Gali Modern/KoGaliModern-ExtraLight.otf") format("opentype");
+}
+
+@font-face {
+  font-family: "KO Gali Modern";
+  font-display: swap;
+  font-style: normal;
+  font-weight: 300;
+  src: url("../assets/fonts/arabic/KO Gali Modern/KoGaliModern-Light.otf") format("opentype");
+}
+
+@font-face {
+  font-family: "KO Gali Modern";
+  font-display: swap;
+  font-style: normal;
+  font-weight: 400;
+  src: url("../assets/fonts/arabic/KO Gali Modern/KoGaliModern-Regular.otf") format("opentype");
+}
+
+@font-face {
+  font-family: "KO Gali Modern";
+  font-display: swap;
+  font-style: normal;
+  font-weight: 500;
+  src: url("../assets/fonts/arabic/KO Gali Modern/KoGaliModern-Medium.otf") format("opentype");
+}
+
+@font-face {
+  font-family: "KO Gali Modern";
+  font-display: swap;
+  font-style: normal;
+  font-weight: 600;
+  src: url("../assets/fonts/arabic/KO Gali Modern/KoGaliModern-SemiBold.otf") format("opentype");
+}
+
+@font-face {
+  font-family: "KO Gali Modern";
+  font-display: swap;
+  font-style: normal;
+  font-weight: 700;
+  src: url("../assets/fonts/arabic/KO Gali Modern/KoGaliModern-Bold.otf") format("opentype");
+}
+
+@font-face {
+  font-family: "KO Gali Modern";
+  font-display: swap;
+  font-style: normal;
+  font-weight: 800;
+  src: url("../assets/fonts/arabic/KO Gali Modern/KoGaliModern-ExtraBold.otf") format("opentype");
+}
+
+@font-face {
+  font-family: "KO Gali Modern";
+  font-display: swap;
+  font-style: normal;
+  font-weight: 900;
+  src: url("../assets/fonts/arabic/KO Gali Modern/KoGaliModern-Black.otf") format("opentype");
+}
+
+@font-face {
+  font-family: "KO Sans";
+  font-display: swap;
+  font-style: normal;
+  font-weight: 100;
+  src: url("../assets/fonts/arabic/KO Sans/Desktop/KOSans-Thin.otf") format("opentype");
+}
+
+@font-face {
+  font-family: "KO Sans";
+  font-display: swap;
+  font-style: normal;
+  font-weight: 200;
+  src: url("../assets/fonts/arabic/KO Sans/Desktop/KOSans-ExtraLight.otf") format("opentype");
+}
+
+@font-face {
+  font-family: "KO Sans";
+  font-display: swap;
+  font-style: normal;
+  font-weight: 300;
+  src: url("../assets/fonts/arabic/KO Sans/Desktop/KOSans-Light.otf") format("opentype");
+}
+
+@font-face {
+  font-family: "KO Sans";
+  font-display: swap;
+  font-style: normal;
+  font-weight: 400;
+  src: url("../assets/fonts/arabic/KO Sans/Desktop/KOSans-Regular.otf") format("opentype");
+}
+
+@font-face {
+  font-family: "KO Sans";
+  font-display: swap;
+  font-style: normal;
+  font-weight: 500;
+  src: url("../assets/fonts/arabic/KO Sans/Desktop/KOSans-Medium.otf") format("opentype");
+}
+
+@font-face {
+  font-family: "KO Sans";
+  font-display: swap;
+  font-style: normal;
+  font-weight: 600;
+  src: url("../assets/fonts/arabic/KO Sans/Desktop/KOSans-SemiBold.otf") format("opentype");
+}
+
+@font-face {
+  font-family: "KO Sans";
+  font-display: swap;
+  font-style: normal;
+  font-weight: 700;
+  src: url("../assets/fonts/arabic/KO Sans/Desktop/KOSans-Bold.otf") format("opentype");
+}
+
+@font-face {
+  font-family: "Palestine";
+  font-display: swap;
+  font-style: normal;
+  font-weight: 400;
+  src: url("../assets/fonts/arabic/Palestine/Palestine-Regular.otf") format("opentype");
+}
+
+@font-face {
+  font-family: "Zanjabeel";
+  font-display: swap;
+  font-style: normal;
+  font-weight: 100;
+  src: url("../assets/fonts/arabic/Zanjabeel/Zanjabeel-Thin.otf") format("opentype");
+}
+
+@font-face {
+  font-family: "Zanjabeel";
+  font-display: swap;
+  font-style: normal;
+  font-weight: 200;
+  src: url("../assets/fonts/arabic/Zanjabeel/Zanjabeel-ExtraLight.otf") format("opentype");
+}
+
+@font-face {
+  font-family: "Zanjabeel";
+  font-display: swap;
+  font-style: normal;
+  font-weight: 300;
+  src: url("../assets/fonts/arabic/Zanjabeel/Zanjabeel-Light.otf") format("opentype");
+}
+
+@font-face {
+  font-family: "Zanjabeel";
+  font-display: swap;
+  font-style: normal;
+  font-weight: 400;
+  src: url("../assets/fonts/arabic/Zanjabeel/Zanjabeel-Regular.otf") format("opentype");
+}
+
+@font-face {
+  font-family: "Zanjabeel";
+  font-display: swap;
+  font-style: normal;
+  font-weight: 500;
+  src: url("../assets/fonts/arabic/Zanjabeel/Zanjabeel-Medium.otf") format("opentype");
+}
+
+@font-face {
+  font-family: "Zanjabeel";
+  font-display: swap;
+  font-style: normal;
+  font-weight: 600;
+  src: url("../assets/fonts/arabic/Zanjabeel/Zanjabeel-SemiBold.otf") format("opentype");
+}
+
+@font-face {
+  font-family: "Zanjabeel";
+  font-display: swap;
+  font-style: normal;
+  font-weight: 700;
+  src: url("../assets/fonts/arabic/Zanjabeel/Zanjabeel-Bold.otf") format("opentype");
+}
+
+@font-face {
+  font-family: "Zanjabeel";
+  font-display: swap;
+  font-style: normal;
+  font-weight: 800;
+  src: url("../assets/fonts/arabic/Zanjabeel/Zanjabeel-ExtraBold.otf") format("opentype");
+}
+
+@font-face {
+  font-family: "Zanjabeel";
+  font-display: swap;
+  font-style: normal;
+  font-weight: 900;
+  src: url("../assets/fonts/arabic/Zanjabeel/Zanjabeel-Black.otf") format("opentype");
+}
+
+:root {
+  --bh-font-family-english: "Inter";
+  --bh-font-family-arabic: "KO Sans";
+  --bh-font-family-fallback: sans-serif;
+  --bh-font-family: var(--bh-font-family-english), var(--bh-font-family-arabic), var(--bh-font-family-fallback);
+  --font-sans: var(--bh-font-family);
+}
+
+:root[data-english-font="inter"] {
+  --bh-font-family-english: "Inter";
+  --bh-font-family-fallback: sans-serif;
+}
+
+:root[data-english-font="geist-sans"] {
+  --bh-font-family-english: "Geist Sans";
+  --bh-font-family-fallback: sans-serif;
+}
+
+:root[data-english-font="geist-mono"] {
+  --bh-font-family-english: "Geist Mono";
+  --bh-font-family-fallback: monospace;
+}
+
+:root[data-arabic-font="guesswhat-exceptional"] {
+  --bh-font-family-arabic: "Guesswhat Exceptional";
+}
+
+:root[data-arabic-font="ko-gali-modern"] {
+  --bh-font-family-arabic: "KO Gali Modern";
+}
+
+:root[data-arabic-font="ko-sans"] {
+  --bh-font-family-arabic: "KO Sans";
+}
+
+:root[data-arabic-font="palestine"] {
+  --bh-font-family-arabic: "Palestine";
+}
+
+:root[data-arabic-font="zanjabeel"] {
+  --bh-font-family-arabic: "Zanjabeel";
+}
+
+html,
+body {
+  font-synthesis-weight: none;
+}

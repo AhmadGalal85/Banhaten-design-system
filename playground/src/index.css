@@ -2,10 +2,19 @@
 @import "@fontsource/inter/500.css";
 @import "@fontsource/inter/600.css";
 @import "@fontsource/inter/700.css";
+@import "@fontsource/geist-sans/400.css";
+@import "@fontsource/geist-sans/500.css";
+@import "@fontsource/geist-sans/600.css";
+@import "@fontsource/geist-sans/700.css";
+@import "@fontsource/geist-mono/400.css";
+@import "@fontsource/geist-mono/500.css";
+@import "@fontsource/geist-mono/600.css";
+@import "@fontsource/geist-mono/700.css";
 @import "tailwindcss";
 @source "./**/*.{ts,tsx}";
 @source "../../registry/**/*.{ts,tsx}";
 @import "../../registry/styles/globals.css";
+@import "./app/fonts.css";
 
 @layer base {
   * {

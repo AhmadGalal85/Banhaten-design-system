@@ -21,33 +21,52 @@ import { socialButtonTokenNames } from "../social-button-spec"
 import { tagTokenNames } from "../tag-spec"
 import { textareaTokenNames } from "../textarea-spec"
 import { typographyTokenNames } from "../typography-spec"
+import {
+  arabicFontOptions,
+  defaultArabicFont,
+  defaultEnglishFont,
+  englishFontOptions,
+} from "./font-options"
 import { brandThemes, getPageFromHash, type PlaygroundPage } from "./navigation"
 import { catalogCssTokenNames } from "./token-pages"
-import type { BrandTheme, Direction, RadiusMode, Theme } from "./types"
+import type {
+  ArabicFont,
+  BrandTheme,
+  Direction,
+  EnglishFont,
+  RadiusMode,
+  Theme,
+} from "./types"
 
 export function useDocumentMode(
   theme: Theme,
   direction: Direction,
   brandTheme: BrandTheme,
-  radiusMode: RadiusMode
+  radiusMode: RadiusMode,
+  englishFont: EnglishFont,
+  arabicFont: ArabicFont
 ) {
   React.useLayoutEffect(() => {
     document.documentElement.classList.toggle("dark", theme === "dark")
     document.documentElement.setAttribute("data-theme", brandTheme)
     document.documentElement.setAttribute("data-radius", radiusMode)
+    document.documentElement.setAttribute("data-english-font", englishFont)
+    document.documentElement.setAttribute("data-arabic-font", arabicFont)
     document.documentElement.setAttribute("dir", direction)
     document.documentElement.setAttribute(
       "lang",
       direction === "rtl" ? "ar" : "en"
     )
-  }, [theme, direction, brandTheme, radiusMode])
+  }, [theme, direction, brandTheme, radiusMode, englishFont, arabicFont])
 }
 
 export function useTokenValues(
   theme: Theme,
   brandTheme: BrandTheme,
   radiusMode: RadiusMode,
-  direction: Direction
+  direction: Direction,
+  englishFont: EnglishFont,
+  arabicFont: ArabicFont
 ) {
   const [tokens, setTokens] = React.useState<Record<string, string>>({})
 
@@ -88,7 +107,7 @@ export function useTokenValues(
         ])
       )
     )
-  }, [theme, brandTheme, radiusMode, direction])
+  }, [theme, brandTheme, radiusMode, direction, englishFont, arabicFont])
 
   return tokens
 }
@@ -135,4 +154,24 @@ export function getInitialRadiusMode(): RadiusMode {
 export function getInitialDirection(): Direction {
   const direction = new URLSearchParams(window.location.search).get("dir")
   return direction === "rtl" ? "rtl" : "ltr"
+}
+
+export function getInitialEnglishFont(): EnglishFont {
+  const params = new URLSearchParams(window.location.search)
+  const font =
+    params.get("englishFont") || params.get("enFont") || params.get("font-en")
+
+  return englishFontOptions.some((item) => item.id === font)
+    ? (font as EnglishFont)
+    : defaultEnglishFont
+}
+
+export function getInitialArabicFont(): ArabicFont {
+  const params = new URLSearchParams(window.location.search)
+  const font =
+    params.get("arabicFont") || params.get("arFont") || params.get("font-ar")
+
+  return arabicFontOptions.some((item) => item.id === font)
+    ? (font as ArabicFont)
+    : defaultArabicFont
 }
