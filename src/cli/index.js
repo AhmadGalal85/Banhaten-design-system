@@ -1493,9 +1493,76 @@ async function readJsonc(filePath) {
 }
 
 function stripJsonComments(content) {
-  return content
-    .replace(/\/\*[\s\S]*?\*\//g, "")
-    .replace(/(^|[^:])\/\/.*$/gm, "$1")
+  let output = ""
+  let inString = false
+  let escaped = false
+
+  for (let index = 0; index < content.length; index += 1) {
+    const char = content[index]
+    const next = content[index + 1]
+
+    if (inString) {
+      output += char
+
+      if (escaped) {
+        escaped = false
+      } else if (char === "\\") {
+        escaped = true
+      } else if (char === "\"") {
+        inString = false
+      }
+
+      continue
+    }
+
+    if (char === "\"") {
+      inString = true
+      output += char
+      continue
+    }
+
+    if (char === "/" && next === "/") {
+      output += "  "
+      index += 2
+
+      while (index < content.length && content[index] !== "\n" && content[index] !== "\r") {
+        output += " "
+        index += 1
+      }
+
+      if (index < content.length) {
+        output += content[index]
+        if (content[index] === "\r" && content[index + 1] === "\n") {
+          index += 1
+          output += content[index]
+        }
+      }
+
+      continue
+    }
+
+    if (char === "/" && next === "*") {
+      output += "  "
+      index += 2
+
+      while (index < content.length) {
+        if (content[index] === "*" && content[index + 1] === "/") {
+          output += "  "
+          index += 1
+          break
+        }
+
+        output += content[index] === "\n" || content[index] === "\r" ? content[index] : " "
+        index += 1
+      }
+
+      continue
+    }
+
+    output += char
+  }
+
+  return output
 }
 
 async function readJsonIfExists(filePath) {

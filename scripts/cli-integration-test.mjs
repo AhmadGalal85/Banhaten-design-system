@@ -64,6 +64,32 @@ export default defineConfig({
   assert.equal(packageJson.devDependencies.tailwindcss, "^4.0.0")
   assert.equal(packageJson.devDependencies["@tailwindcss/vite"], "^4.0.0")
 
+  const jsoncAliasRoot = path.join(tempRoot, "jsonc-alias")
+  await writeMinimalProject(jsoncAliasRoot, {
+    tsconfig: `{
+  "compilerOptions": {
+    "target": "es2022",
+    // Banhaten should keep this quoted alias instead of treating /* as a comment.
+    "paths": {
+      "@/*": ["./src/*"]
+    },
+    "moduleResolution": "bundler"
+  },
+  "include": ["src"]
+}
+`,
+  })
+
+  const jsoncAliasResult = await runCli("init", "--cwd", jsoncAliasRoot)
+  assert.match(jsoncAliasResult.stdout, /Initialized Banhaten design system/)
+  assert.match(jsoncAliasResult.stdout, /kept tsconfig\.app\.json/)
+
+  const jsoncAliasTsconfig = await fs.readFile(
+    path.join(jsoncAliasRoot, "tsconfig.app.json"),
+    "utf8"
+  )
+  assert.match(jsoncAliasTsconfig, /"@\/\*": \["\.\/src\/\*"\]/)
+
   const addResult = await runCli("add", "button", "--cwd", tempRoot)
   assert.match(addResult.stdout, /Added button/)
 
@@ -192,7 +218,7 @@ async function runCliFailure(...args) {
   assert.fail(`expected CLI command to fail: ${args.join(" ")}`)
 }
 
-async function writeMinimalProject(root, { globalCss, viteConfig } = {}) {
+async function writeMinimalProject(root, { globalCss, tsconfig, viteConfig } = {}) {
   await fs.mkdir(path.join(root, "src", "app"), { recursive: true })
   await fs.writeFile(
     path.join(root, "src", "app", "globals.css"),
@@ -201,7 +227,7 @@ async function writeMinimalProject(root, { globalCss, viteConfig } = {}) {
   )
   await fs.writeFile(
     path.join(root, "tsconfig.app.json"),
-    `{
+    tsconfig ?? `{
   "compilerOptions": {
     "target": "es2022",
     "moduleResolution": "bundler"
