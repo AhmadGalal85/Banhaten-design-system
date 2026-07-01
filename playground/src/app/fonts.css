@@ -241,6 +241,10 @@
   --bh-font-family-arabic: "Guesswhat Exceptional";
 }
 
+:root[data-arabic-font="ibm-plex-sans-arabic"] {
+  --bh-font-family-arabic: "IBM Plex Sans Arabic";
+}
+
 :root[data-arabic-font="ko-gali-modern"] {
   --bh-font-family-arabic: "KO Gali Modern";
 }
@@ -251,6 +255,18 @@
 
 :root[data-arabic-font="palestine"] {
   --bh-font-family-arabic: "Palestine";
+}
+
+:root[data-arabic-font="rubik"] {
+  --bh-font-family-arabic: "Rubik";
+}
+
+:root[data-arabic-font="cairo"] {
+  --bh-font-family-arabic: "Cairo";
+}
+
+:root[data-arabic-font="tajawal"] {
+  --bh-font-family-arabic: "Tajawal";
 }
 
 :root[data-arabic-font="zanjabeel"] {
