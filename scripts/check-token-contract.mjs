@@ -151,11 +151,11 @@ function selectAliasDeclarations() {
     ],
     [
       "--shadow-select-danger-focus-ring",
-      "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-trigger-border-error, var(--bh-border-danger-strong)), 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus-danger) 30%, transparent)",
+      "var(--shadow-component-danger-focus-stroke)",
     ],
     [
       "--shadow-select-focus-ring",
-      "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-trigger-border-focus, var(--bh-border-focus)), 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 30%, transparent)",
+      "var(--shadow-component-focus-stroke)",
     ],
     [
       "--shadow-select-menu",

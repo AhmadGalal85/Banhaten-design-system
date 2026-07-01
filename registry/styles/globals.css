@@ -468,13 +468,13 @@
   --ring: var(--bh-border-focus);
   --danger-ring: var(--bh-border-focus-danger);
   --shadow-component-default: 0px 1px 2px 0px rgb(15 17 20 / 0.05), inset 0px -1px 0px 0px rgb(0 0 0 / 0.08);
-  --shadow-button-raised: inset 0px 1px 0px 0px rgb(255 255 255 / 0), inset 0px -1px 0px 0px rgb(0 0 0 / 0.08), 0px 1px 2px 0px rgb(15 17 20 / 0.05);
-  --shadow-button-surface: inset 0px -1px 0px 0px rgb(0 0 0 / 0.08), 0px 1px 2px 0px rgb(15 17 20 / 0.05);
+  --shadow-button-raised: var(--shadow-component-raised);
+  --shadow-button-surface: var(--shadow-component-surface);
   --shadow-button-secondary: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-button-secondary-border, var(--bh-border-default)), var(--shadow-button-surface);
   --shadow-button-soft: inset 0px 1px 0px 0px rgb(255 255 255 / 0);
-  --shadow-button-focus: 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 20%, transparent);
+  --shadow-button-focus: var(--shadow-component-focus-ring);
   --shadow-button-secondary-focus: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-button-secondary-focus-border, var(--bh-border-brand-strong)), var(--shadow-button-surface), var(--shadow-button-focus);
-  --shadow-button-danger-focus: 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus-danger) 20%, transparent);
+  --shadow-button-danger-focus: var(--shadow-component-danger-focus-ring);
   --shadow-button: var(--shadow-button-raised);
   --shadow-button-hover: var(--shadow-button-raised);
   --shadow-button-active: var(--shadow-button-raised);
@@ -535,11 +535,11 @@
   --shadow-accordion-item: none;
   --shadow-badge: none;
   --shadow-social-button: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-social-button-border, transparent), var(--shadow-component-default);
-  --shadow-social-button-focus-ring: 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 30%, transparent);
-  --shadow-social-button-focus: var(--shadow-social-button), var(--shadow-social-button-focus-ring);
+  --shadow-social-button-focus-ring: var(--shadow-component-focus-ring);
+  --shadow-social-button-focus: var(--shadow-social-button), var(--shadow-component-focus-ring);
   --shadow-button-group: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-button-group-border), var(--shadow-component-default);
-  --shadow-button-group-focus-ring: 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 20%, transparent);
-  --shadow-button-group-focus: var(--shadow-button-group), var(--shadow-button-group-focus-ring);
+  --shadow-button-group-focus-ring: var(--shadow-component-focus-ring);
+  --shadow-button-group-focus: var(--shadow-button-group), var(--shadow-component-focus-ring);
   --shadow-radio-card-surface: var(--shadow-component-default);
   --shadow-radio-card: inset 0px 0px 0px var(--bh-radio-card-border-width, var(--bh-border-width-default)) var(--bh-radio-card-border, var(--bh-border-default)), var(--shadow-radio-card-surface);
   --shadow-radio-card-disabled: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-border-disabled);
@@ -550,17 +550,17 @@
   --shadow-checkbox-card: inset 0px 0px 0px var(--bh-checkbox-card-border-width, var(--bh-border-width-default)) var(--bh-checkbox-card-border, var(--bh-border-subtle)), var(--shadow-component-default);
   --shadow-checkbox-card-focus: var(--shadow-checkbox-card), var(--shadow-button-focus);
   --shadow-input: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-input-border, var(--bh-border-input)), var(--shadow-component-default);
-  --shadow-input-focus-ring: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-border-focus), 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 30%, transparent);
+  --shadow-input-focus-ring: var(--shadow-component-focus-stroke);
   --shadow-menu: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-menu-border), var(--shadow-component-default);
   --shadow-select-trigger: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-trigger-border-current, var(--bh-select-trigger-border)), var(--shadow-component-default);
-  --shadow-select-focus-ring: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-trigger-border-focus, var(--bh-border-focus)), 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 30%, transparent);
-  --shadow-select-danger-focus-ring: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-trigger-border-error, var(--bh-border-danger-strong)), 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus-danger) 30%, transparent);
+  --shadow-select-focus-ring: var(--shadow-component-focus-stroke);
+  --shadow-select-danger-focus-ring: var(--shadow-component-danger-focus-stroke);
   --shadow-select-menu: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-menu-border), var(--shadow-component-default);
   --shadow-select-checkbox: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-checkbox-border, var(--bh-border-input)), var(--shadow-component-default);
   --shadow-slider-thumb: 0px 1.75px 4px -1px rgb(15 17 20 / 0.1);
-  --shadow-slider-thumb-focus: var(--shadow-slider-thumb), 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 30%, transparent);
-  --shadow-slider-tooltip: 0px 10px 16px -3px rgb(15 17 20 / 0.06), 0px 4px 6px -2px rgb(15 17 20 / 0.04);
-  --shadow-progress-slider-thumb-focus: 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 30%, transparent);
+  --shadow-slider-thumb-focus: var(--shadow-slider-thumb), var(--shadow-component-focus-ring);
+  --shadow-slider-tooltip: var(--shadow-md);
+  --shadow-progress-slider-thumb-focus: var(--shadow-component-focus-ring);
   --shadow-textarea: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-textarea-border, var(--bh-border-input)), var(--shadow-component-default);
   --bh-opacity-0: 0;
   --bh-opacity-10: 0.1;
@@ -685,7 +685,7 @@
   --bh-card-actions-max-width: calc(var(--bh-space-18xl-320) + var(--bh-space-7xl-40));
   --bh-card-more-size: var(--bh-space-6xl-32);
   --bh-card-more-icon-size: var(--bh-space-5xl-24);
-  --shadow-date-surface: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-date-surface-border), 0px 4px 6px -2px rgb(15 17 20 / 0.04), 0px 10px 16px -3px rgb(15 17 20 / 0.06);
+  --shadow-date-surface: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-date-surface-border), var(--shadow-md);
   --shadow-date-time-input: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-border-input);
   --shadow-date-month-year-list: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-border-subtle);
   --bh-date-range-surface-max-width: calc(100vw - var(--bh-space-6xl-32));
@@ -1152,6 +1152,16 @@
   --bh-popover-trigger-gap: var(--bh-space-xs-4);
   --shadow-popover: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-popover-border), var(--shadow-component-default);
   --bh-empty-state-icon-stroke-width: 2;
+  --shadow-component-raised: inset 0px 1px 0px 0px rgb(255 255 255 / 0), inset 0px -1px 0px 0px rgb(0 0 0 / 0.08), 0px 1px 2px 0px rgb(15 17 20 / 0.05);
+  --shadow-component-surface: inset 0px -1px 0px 0px rgb(0 0 0 / 0.08), 0px 1px 2px 0px rgb(15 17 20 / 0.05);
+  --shadow-lg: 0px 10px 15px -3px rgb(15 17 20 / 0.08), 0px 4px 6px -4px rgb(15 17 20 / 0.08);
+  --shadow-md: 0px 4px 6px -2px rgb(15 17 20 / 0.04), 0px 10px 16px -3px rgb(15 17 20 / 0.06);
+  --shadow-sm: 0px 1px 3px 0px rgb(15 17 20 / 0.08), 0px 1px 2px -1px rgb(15 17 20 / 0.08);
+  --shadow-xl: 0px 20px 25px -5px rgb(15 17 20 / 0.08), 0px 8px 10px -6px rgb(15 17 20 / 0.08);
+  --shadow-component-danger-focus-ring: 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus-danger) 30%, transparent);
+  --shadow-component-danger-focus-stroke: 0px 0px 0px var(--bh-border-width-default) var(--bh-border-focus-danger), 0px 0px 0px calc(var(--bh-border-width-default) + var(--bh-focus-ring-width)) color-mix(in srgb, var(--bh-border-focus-danger) 30%, transparent);
+  --shadow-component-focus-ring: 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 30%, transparent);
+  --shadow-component-focus-stroke: 0px 0px 0px var(--bh-border-width-default) var(--bh-border-focus), 0px 0px 0px calc(var(--bh-border-width-default) + var(--bh-focus-ring-width)) color-mix(in srgb, var(--bh-border-focus) 30%, transparent);
 
 }
 
@@ -1313,8 +1323,8 @@
   --bh-select-trigger-border-focus: var(--bh-border-focus);
   --bh-select-trigger-icon-color: var(--bh-content-muted);
   --shadow-select-checkbox: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-checkbox-border, var(--bh-border-input)), var(--shadow-component-default);
-  --shadow-select-danger-focus-ring: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-trigger-border-error, var(--bh-border-danger-strong)), 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus-danger) 30%, transparent);
-  --shadow-select-focus-ring: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-trigger-border-focus, var(--bh-border-focus)), 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 30%, transparent);
+  --shadow-select-danger-focus-ring: var(--shadow-component-danger-focus-stroke);
+  --shadow-select-focus-ring: var(--shadow-component-focus-stroke);
   --shadow-select-menu: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-menu-border), var(--shadow-component-default);
   --shadow-select-trigger: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-trigger-border-current, var(--bh-select-trigger-border)), var(--shadow-component-default);
 
@@ -1553,8 +1563,8 @@
   --bh-select-trigger-border-focus: var(--bh-border-focus);
   --bh-select-trigger-icon-color: var(--bh-content-muted);
   --shadow-select-checkbox: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-checkbox-border, var(--bh-border-input)), var(--shadow-component-default);
-  --shadow-select-danger-focus-ring: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-trigger-border-error, var(--bh-border-danger-strong)), 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus-danger) 30%, transparent);
-  --shadow-select-focus-ring: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-trigger-border-focus, var(--bh-border-focus)), 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 30%, transparent);
+  --shadow-select-danger-focus-ring: var(--shadow-component-danger-focus-stroke);
+  --shadow-select-focus-ring: var(--shadow-component-focus-stroke);
   --shadow-select-menu: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-menu-border), var(--shadow-component-default);
   --shadow-select-trigger: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-trigger-border-current, var(--bh-select-trigger-border)), var(--shadow-component-default);
 
@@ -1793,8 +1803,8 @@
   --bh-select-trigger-border-focus: var(--bh-border-focus);
   --bh-select-trigger-icon-color: var(--bh-content-muted);
   --shadow-select-checkbox: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-checkbox-border, var(--bh-border-input)), var(--shadow-component-default);
-  --shadow-select-danger-focus-ring: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-trigger-border-error, var(--bh-border-danger-strong)), 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus-danger) 30%, transparent);
-  --shadow-select-focus-ring: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-trigger-border-focus, var(--bh-border-focus)), 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 30%, transparent);
+  --shadow-select-danger-focus-ring: var(--shadow-component-danger-focus-stroke);
+  --shadow-select-focus-ring: var(--shadow-component-focus-stroke);
   --shadow-select-menu: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-menu-border), var(--shadow-component-default);
   --shadow-select-trigger: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-trigger-border-current, var(--bh-select-trigger-border)), var(--shadow-component-default);
 
@@ -2033,8 +2043,8 @@
   --bh-select-trigger-border-focus: var(--bh-border-focus);
   --bh-select-trigger-icon-color: var(--bh-content-muted);
   --shadow-select-checkbox: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-checkbox-border, var(--bh-border-input)), var(--shadow-component-default);
-  --shadow-select-danger-focus-ring: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-trigger-border-error, var(--bh-border-danger-strong)), 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus-danger) 30%, transparent);
-  --shadow-select-focus-ring: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-trigger-border-focus, var(--bh-border-focus)), 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 30%, transparent);
+  --shadow-select-danger-focus-ring: var(--shadow-component-danger-focus-stroke);
+  --shadow-select-focus-ring: var(--shadow-component-focus-stroke);
   --shadow-select-menu: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-menu-border), var(--shadow-component-default);
   --shadow-select-trigger: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-trigger-border-current, var(--bh-select-trigger-border)), var(--shadow-component-default);
 
@@ -2273,8 +2283,8 @@
   --bh-select-trigger-border-focus: var(--bh-border-focus);
   --bh-select-trigger-icon-color: var(--bh-content-muted);
   --shadow-select-checkbox: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-checkbox-border, var(--bh-border-input)), var(--shadow-component-default);
-  --shadow-select-danger-focus-ring: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-trigger-border-error, var(--bh-border-danger-strong)), 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus-danger) 30%, transparent);
-  --shadow-select-focus-ring: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-trigger-border-focus, var(--bh-border-focus)), 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 30%, transparent);
+  --shadow-select-danger-focus-ring: var(--shadow-component-danger-focus-stroke);
+  --shadow-select-focus-ring: var(--shadow-component-focus-stroke);
   --shadow-select-menu: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-menu-border), var(--shadow-component-default);
   --shadow-select-trigger: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-trigger-border-current, var(--bh-select-trigger-border)), var(--shadow-component-default);
 
@@ -2513,8 +2523,8 @@
   --bh-select-trigger-border-focus: var(--bh-border-focus);
   --bh-select-trigger-icon-color: var(--bh-content-muted);
   --shadow-select-checkbox: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-checkbox-border, var(--bh-border-input)), var(--shadow-component-default);
-  --shadow-select-danger-focus-ring: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-trigger-border-error, var(--bh-border-danger-strong)), 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus-danger) 30%, transparent);
-  --shadow-select-focus-ring: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-trigger-border-focus, var(--bh-border-focus)), 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 30%, transparent);
+  --shadow-select-danger-focus-ring: var(--shadow-component-danger-focus-stroke);
+  --shadow-select-focus-ring: var(--shadow-component-focus-stroke);
   --shadow-select-menu: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-menu-border), var(--shadow-component-default);
   --shadow-select-trigger: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-trigger-border-current, var(--bh-select-trigger-border)), var(--shadow-component-default);
 
@@ -2753,8 +2763,8 @@
   --bh-select-trigger-border-focus: var(--bh-border-focus);
   --bh-select-trigger-icon-color: var(--bh-content-muted);
   --shadow-select-checkbox: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-checkbox-border, var(--bh-border-input)), var(--shadow-component-default);
-  --shadow-select-danger-focus-ring: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-trigger-border-error, var(--bh-border-danger-strong)), 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus-danger) 30%, transparent);
-  --shadow-select-focus-ring: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-trigger-border-focus, var(--bh-border-focus)), 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 30%, transparent);
+  --shadow-select-danger-focus-ring: var(--shadow-component-danger-focus-stroke);
+  --shadow-select-focus-ring: var(--shadow-component-focus-stroke);
   --shadow-select-menu: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-menu-border), var(--shadow-component-default);
   --shadow-select-trigger: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-trigger-border-current, var(--bh-select-trigger-border)), var(--shadow-component-default);
 
@@ -3042,13 +3052,13 @@
   --ring: var(--bh-border-focus);
   --danger-ring: var(--bh-border-focus-danger);
   --shadow-component-default: 0px 1px 2px 0px rgb(0 0 0 / 0.36), inset 0px 1px 0px 0px rgb(255 255 255 / 0.05), inset 0px -1px 0px 0px rgb(0 0 0 / 0.28);
-  --shadow-button-raised: inset 0px 1px 0px 0px rgb(255 255 255 / 0.05), inset 0px -1px 0px 0px rgb(0 0 0 / 0.32), 0px 1px 2px 0px rgb(0 0 0 / 0.32);
-  --shadow-button-surface: inset 0px -1px 0px 0px rgb(0 0 0 / 0.32), 0px 1px 2px 0px rgb(0 0 0 / 0.32);
+  --shadow-button-raised: var(--shadow-component-raised);
+  --shadow-button-surface: var(--shadow-component-surface);
   --shadow-button-secondary: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-button-secondary-border, var(--bh-border-default)), var(--shadow-button-surface);
   --shadow-button-soft: inset 0px 1px 0px 0px rgb(255 255 255 / 0);
-  --shadow-button-focus: 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 20%, transparent);
+  --shadow-button-focus: var(--shadow-component-focus-ring);
   --shadow-button-secondary-focus: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-button-secondary-focus-border, var(--bh-border-brand-strong)), var(--shadow-button-surface), var(--shadow-button-focus);
-  --shadow-button-danger-focus: 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus-danger) 20%, transparent);
+  --shadow-button-danger-focus: var(--shadow-component-danger-focus-ring);
   --shadow-button: var(--shadow-button-raised);
   --shadow-button-hover: var(--shadow-button-raised);
   --shadow-button-active: var(--shadow-button-raised);
@@ -3056,11 +3066,11 @@
   --shadow-accordion-item: none;
   --shadow-badge: none;
   --shadow-social-button: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-social-button-border, transparent), var(--shadow-component-default);
-  --shadow-social-button-focus-ring: 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 30%, transparent);
-  --shadow-social-button-focus: var(--shadow-social-button), var(--shadow-social-button-focus-ring);
+  --shadow-social-button-focus-ring: var(--shadow-component-focus-ring);
+  --shadow-social-button-focus: var(--shadow-social-button), var(--shadow-component-focus-ring);
   --shadow-button-group: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-button-group-border), var(--shadow-component-default);
-  --shadow-button-group-focus-ring: 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 20%, transparent);
-  --shadow-button-group-focus: var(--shadow-button-group), var(--shadow-button-group-focus-ring);
+  --shadow-button-group-focus-ring: var(--shadow-component-focus-ring);
+  --shadow-button-group-focus: var(--shadow-button-group), var(--shadow-component-focus-ring);
   --shadow-radio-card-surface: var(--shadow-component-default);
   --shadow-radio-card: inset 0px 0px 0px var(--bh-radio-card-border-width, var(--bh-border-width-default)) var(--bh-radio-card-border, var(--bh-border-default)), var(--shadow-radio-card-surface);
   --shadow-radio-card-disabled: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-border-disabled);
@@ -3071,17 +3081,17 @@
   --shadow-checkbox-card: inset 0px 0px 0px var(--bh-checkbox-card-border-width, var(--bh-border-width-default)) var(--bh-checkbox-card-border, var(--bh-border-subtle)), var(--shadow-component-default);
   --shadow-checkbox-card-focus: var(--shadow-checkbox-card), var(--shadow-button-focus);
   --shadow-input: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-input-border, var(--bh-border-input)), var(--shadow-component-default);
-  --shadow-input-focus-ring: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-border-focus), 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 30%, transparent);
+  --shadow-input-focus-ring: var(--shadow-component-focus-stroke);
   --shadow-menu: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-menu-border), var(--shadow-component-default);
   --shadow-select-trigger: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-trigger-border-current, var(--bh-select-trigger-border)), var(--shadow-component-default);
-  --shadow-select-focus-ring: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-trigger-border-focus, var(--bh-border-focus)), 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 30%, transparent);
-  --shadow-select-danger-focus-ring: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-trigger-border-error, var(--bh-border-danger-strong)), 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus-danger) 30%, transparent);
+  --shadow-select-focus-ring: var(--shadow-component-focus-stroke);
+  --shadow-select-danger-focus-ring: var(--shadow-component-danger-focus-stroke);
   --shadow-select-menu: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-menu-border), var(--shadow-component-default);
   --shadow-select-checkbox: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-checkbox-border, var(--bh-border-input)), var(--shadow-component-default);
   --shadow-slider-thumb: 0px 1.75px 4px -1px rgb(0 0 0 / 0.42);
-  --shadow-slider-thumb-focus: var(--shadow-slider-thumb), 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 30%, transparent);
-  --shadow-slider-tooltip: 0px 10px 16px -3px rgb(0 0 0 / 0.34), 0px 4px 6px -2px rgb(0 0 0 / 0.22);
-  --shadow-progress-slider-thumb-focus: 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 30%, transparent);
+  --shadow-slider-thumb-focus: var(--shadow-slider-thumb), var(--shadow-component-focus-ring);
+  --shadow-slider-tooltip: var(--shadow-md);
+  --shadow-progress-slider-thumb-focus: var(--shadow-component-focus-ring);
   --shadow-pagination-control: var(--shadow-button-soft);
   --shadow-pagination-active: var(--shadow-button-raised);
   --shadow-pagination-focus: var(--shadow-button-focus);
@@ -3114,6 +3124,17 @@
   --bh-select-trigger-border-focus: var(--bh-border-focus);
   --bh-select-trigger-icon-color: var(--bh-content-muted);
   --shadow-xs: 0px 1px 2px 0px rgb(0 0 0 / 0.36);
+  --shadow-component-raised: inset 0px 1px 0px 0px rgb(255 255 255 / 0.05), inset 0px -1px 0px 0px rgb(0 0 0 / 0.32), 0px 1px 2px 0px rgb(0 0 0 / 0.32);
+  --shadow-component-surface: inset 0px -1px 0px 0px rgb(0 0 0 / 0.32), 0px 1px 2px 0px rgb(0 0 0 / 0.32);
+  --shadow-lg: 0px 10px 15px -3px rgb(0 0 0 / 0.32), 0px 4px 6px -4px rgb(0 0 0 / 0.28);
+  --shadow-md: 0px 4px 6px -2px rgb(0 0 0 / 0.24), 0px 10px 16px -3px rgb(0 0 0 / 0.28);
+  --shadow-sm: 0px 1px 3px 0px rgb(0 0 0 / 0.32), 0px 1px 2px -1px rgb(0 0 0 / 0.32);
+  --shadow-xl: 0px 20px 25px -5px rgb(0 0 0 / 0.36), 0px 8px 10px -6px rgb(0 0 0 / 0.32);
+  --shadow-date-surface: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-date-surface-border), var(--shadow-md);
+  --shadow-component-danger-focus-ring: 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus-danger) 30%, transparent);
+  --shadow-component-danger-focus-stroke: 0px 0px 0px var(--bh-border-width-default) var(--bh-border-focus-danger), 0px 0px 0px calc(var(--bh-border-width-default) + var(--bh-focus-ring-width)) color-mix(in srgb, var(--bh-border-focus-danger) 30%, transparent);
+  --shadow-component-focus-ring: 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 30%, transparent);
+  --shadow-component-focus-stroke: 0px 0px 0px var(--bh-border-width-default) var(--bh-border-focus), 0px 0px 0px calc(var(--bh-border-width-default) + var(--bh-focus-ring-width)) color-mix(in srgb, var(--bh-border-focus) 30%, transparent);
 
 }
 
@@ -3291,8 +3312,8 @@
   --bh-select-trigger-border-focus: var(--bh-border-focus);
   --bh-select-trigger-icon-color: var(--bh-content-muted);
   --shadow-select-checkbox: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-checkbox-border, var(--bh-border-input)), var(--shadow-component-default);
-  --shadow-select-danger-focus-ring: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-trigger-border-error, var(--bh-border-danger-strong)), 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus-danger) 30%, transparent);
-  --shadow-select-focus-ring: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-trigger-border-focus, var(--bh-border-focus)), 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 30%, transparent);
+  --shadow-select-danger-focus-ring: var(--shadow-component-danger-focus-stroke);
+  --shadow-select-focus-ring: var(--shadow-component-focus-stroke);
   --shadow-select-menu: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-menu-border), var(--shadow-component-default);
   --shadow-select-trigger: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-trigger-border-current, var(--bh-select-trigger-border)), var(--shadow-component-default);
 
@@ -3464,8 +3485,8 @@
   --bh-select-trigger-border-focus: var(--bh-border-focus);
   --bh-select-trigger-icon-color: var(--bh-content-muted);
   --shadow-select-checkbox: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-checkbox-border, var(--bh-border-input)), var(--shadow-component-default);
-  --shadow-select-danger-focus-ring: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-trigger-border-error, var(--bh-border-danger-strong)), 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus-danger) 30%, transparent);
-  --shadow-select-focus-ring: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-trigger-border-focus, var(--bh-border-focus)), 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 30%, transparent);
+  --shadow-select-danger-focus-ring: var(--shadow-component-danger-focus-stroke);
+  --shadow-select-focus-ring: var(--shadow-component-focus-stroke);
   --shadow-select-menu: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-menu-border), var(--shadow-component-default);
   --shadow-select-trigger: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-trigger-border-current, var(--bh-select-trigger-border)), var(--shadow-component-default);
 
@@ -3637,8 +3658,8 @@
   --bh-select-trigger-border-focus: var(--bh-border-focus);
   --bh-select-trigger-icon-color: var(--bh-content-muted);
   --shadow-select-checkbox: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-checkbox-border, var(--bh-border-input)), var(--shadow-component-default);
-  --shadow-select-danger-focus-ring: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-trigger-border-error, var(--bh-border-danger-strong)), 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus-danger) 30%, transparent);
-  --shadow-select-focus-ring: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-trigger-border-focus, var(--bh-border-focus)), 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 30%, transparent);
+  --shadow-select-danger-focus-ring: var(--shadow-component-danger-focus-stroke);
+  --shadow-select-focus-ring: var(--shadow-component-focus-stroke);
   --shadow-select-menu: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-menu-border), var(--shadow-component-default);
   --shadow-select-trigger: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-trigger-border-current, var(--bh-select-trigger-border)), var(--shadow-component-default);
 
@@ -3810,8 +3831,8 @@
   --bh-select-trigger-border-focus: var(--bh-border-focus);
   --bh-select-trigger-icon-color: var(--bh-content-muted);
   --shadow-select-checkbox: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-checkbox-border, var(--bh-border-input)), var(--shadow-component-default);
-  --shadow-select-danger-focus-ring: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-trigger-border-error, var(--bh-border-danger-strong)), 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus-danger) 30%, transparent);
-  --shadow-select-focus-ring: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-trigger-border-focus, var(--bh-border-focus)), 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 30%, transparent);
+  --shadow-select-danger-focus-ring: var(--shadow-component-danger-focus-stroke);
+  --shadow-select-focus-ring: var(--shadow-component-focus-stroke);
   --shadow-select-menu: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-menu-border), var(--shadow-component-default);
   --shadow-select-trigger: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-trigger-border-current, var(--bh-select-trigger-border)), var(--shadow-component-default);
 
@@ -3983,8 +4004,8 @@
   --bh-select-trigger-border-focus: var(--bh-border-focus);
   --bh-select-trigger-icon-color: var(--bh-content-muted);
   --shadow-select-checkbox: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-checkbox-border, var(--bh-border-input)), var(--shadow-component-default);
-  --shadow-select-danger-focus-ring: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-trigger-border-error, var(--bh-border-danger-strong)), 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus-danger) 30%, transparent);
-  --shadow-select-focus-ring: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-trigger-border-focus, var(--bh-border-focus)), 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 30%, transparent);
+  --shadow-select-danger-focus-ring: var(--shadow-component-danger-focus-stroke);
+  --shadow-select-focus-ring: var(--shadow-component-focus-stroke);
   --shadow-select-menu: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-menu-border), var(--shadow-component-default);
   --shadow-select-trigger: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-trigger-border-current, var(--bh-select-trigger-border)), var(--shadow-component-default);
 
@@ -4156,8 +4177,8 @@
   --bh-select-trigger-border-focus: var(--bh-border-focus);
   --bh-select-trigger-icon-color: var(--bh-content-muted);
   --shadow-select-checkbox: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-checkbox-border, var(--bh-border-input)), var(--shadow-component-default);
-  --shadow-select-danger-focus-ring: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-trigger-border-error, var(--bh-border-danger-strong)), 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus-danger) 30%, transparent);
-  --shadow-select-focus-ring: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-trigger-border-focus, var(--bh-border-focus)), 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 30%, transparent);
+  --shadow-select-danger-focus-ring: var(--shadow-component-danger-focus-stroke);
+  --shadow-select-focus-ring: var(--shadow-component-focus-stroke);
   --shadow-select-menu: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-menu-border), var(--shadow-component-default);
   --shadow-select-trigger: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-trigger-border-current, var(--bh-select-trigger-border)), var(--shadow-component-default);
 

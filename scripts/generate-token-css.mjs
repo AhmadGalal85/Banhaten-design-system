@@ -120,11 +120,11 @@ function selectAliasDeclarations() {
     ],
     [
       "--shadow-select-danger-focus-ring",
-      "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-trigger-border-error, var(--bh-border-danger-strong)), 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus-danger) 30%, transparent)",
+      "var(--shadow-component-danger-focus-stroke)",
     ],
     [
       "--shadow-select-focus-ring",
-      "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-trigger-border-focus, var(--bh-border-focus)), 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 30%, transparent)",
+      "var(--shadow-component-focus-stroke)",
     ],
     [
       "--shadow-select-menu",
@@ -140,12 +140,48 @@ function selectAliasDeclarations() {
 function darkShadowAliasDeclarations() {
   return [
     [
+      "--shadow-component-default",
+      "0px 1px 2px 0px rgb(0 0 0 / 0.36), inset 0px 1px 0px 0px rgb(255 255 255 / 0.05), inset 0px -1px 0px 0px rgb(0 0 0 / 0.28)",
+    ],
+    [
+      "--shadow-component-danger-focus-ring",
+      "0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus-danger) 30%, transparent)",
+    ],
+    [
+      "--shadow-component-danger-focus-stroke",
+      "0px 0px 0px var(--bh-border-width-default) var(--bh-border-focus-danger), 0px 0px 0px calc(var(--bh-border-width-default) + var(--bh-focus-ring-width)) color-mix(in srgb, var(--bh-border-focus-danger) 30%, transparent)",
+    ],
+    [
+      "--shadow-component-focus-ring",
+      "0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 30%, transparent)",
+    ],
+    [
+      "--shadow-component-focus-stroke",
+      "0px 0px 0px var(--bh-border-width-default) var(--bh-border-focus), 0px 0px 0px calc(var(--bh-border-width-default) + var(--bh-focus-ring-width)) color-mix(in srgb, var(--bh-border-focus) 30%, transparent)",
+    ],
+    [
+      "--shadow-component-raised",
+      "inset 0px 1px 0px 0px rgb(255 255 255 / 0.05), inset 0px -1px 0px 0px rgb(0 0 0 / 0.32), 0px 1px 2px 0px rgb(0 0 0 / 0.32)",
+    ],
+    [
+      "--shadow-component-surface",
+      "inset 0px -1px 0px 0px rgb(0 0 0 / 0.32), 0px 1px 2px 0px rgb(0 0 0 / 0.32)",
+    ],
+    [
+      "--shadow-button-raised",
+      "var(--shadow-component-raised)",
+    ],
+    [
+      "--shadow-button-surface",
+      "var(--shadow-component-surface)",
+    ],
+    [
       "--shadow-button-secondary",
       "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-button-secondary-border, var(--bh-border-default)), var(--shadow-button-surface)",
     ],
     [
       "--shadow-button-focus",
-      "0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 20%, transparent)",
+      "var(--shadow-component-focus-ring)",
     ],
     [
       "--shadow-button-secondary-focus",
@@ -153,7 +189,7 @@ function darkShadowAliasDeclarations() {
     ],
     [
       "--shadow-button-danger-focus",
-      "0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus-danger) 20%, transparent)",
+      "var(--shadow-component-danger-focus-ring)",
     ],
     [
       "--shadow-social-button",
@@ -161,7 +197,11 @@ function darkShadowAliasDeclarations() {
     ],
     [
       "--shadow-social-button-focus-ring",
-      "0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 30%, transparent)",
+      "var(--shadow-component-focus-ring)",
+    ],
+    [
+      "--shadow-social-button-focus",
+      "var(--shadow-social-button), var(--shadow-component-focus-ring)",
     ],
     [
       "--shadow-button-group",
@@ -169,7 +209,11 @@ function darkShadowAliasDeclarations() {
     ],
     [
       "--shadow-button-group-focus-ring",
-      "0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 20%, transparent)",
+      "var(--shadow-component-focus-ring)",
+    ],
+    [
+      "--shadow-button-group-focus",
+      "var(--shadow-button-group), var(--shadow-component-focus-ring)",
     ],
     [
       "--shadow-radio-card",
@@ -197,7 +241,11 @@ function darkShadowAliasDeclarations() {
     ],
     [
       "--shadow-input-focus-ring",
-      "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-border-focus), 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 30%, transparent)",
+      "var(--shadow-component-focus-stroke)",
+    ],
+    [
+      "--shadow-date-surface",
+      "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-date-surface-border), var(--shadow-md)",
     ],
     [
       "--shadow-menu",
@@ -205,11 +253,15 @@ function darkShadowAliasDeclarations() {
     ],
     [
       "--shadow-slider-thumb-focus",
-      "var(--shadow-slider-thumb), 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 30%, transparent)",
+      "var(--shadow-slider-thumb), var(--shadow-component-focus-ring)",
+    ],
+    [
+      "--shadow-slider-tooltip",
+      "var(--shadow-md)",
     ],
     [
       "--shadow-progress-slider-thumb-focus",
-      "0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 30%, transparent)",
+      "var(--shadow-component-focus-ring)",
     ],
     [
       "--shadow-textarea",
@@ -218,6 +270,22 @@ function darkShadowAliasDeclarations() {
     [
       "--shadow-xs",
       "0px 1px 2px 0px rgb(0 0 0 / 0.36)",
+    ],
+    [
+      "--shadow-sm",
+      "0px 1px 3px 0px rgb(0 0 0 / 0.32), 0px 1px 2px -1px rgb(0 0 0 / 0.32)",
+    ],
+    [
+      "--shadow-md",
+      "0px 4px 6px -2px rgb(0 0 0 / 0.24), 0px 10px 16px -3px rgb(0 0 0 / 0.28)",
+    ],
+    [
+      "--shadow-lg",
+      "0px 10px 15px -3px rgb(0 0 0 / 0.32), 0px 4px 6px -4px rgb(0 0 0 / 0.28)",
+    ],
+    [
+      "--shadow-xl",
+      "0px 20px 25px -5px rgb(0 0 0 / 0.36), 0px 8px 10px -6px rgb(0 0 0 / 0.32)",
     ],
   ];
 }
