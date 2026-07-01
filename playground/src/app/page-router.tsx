@@ -51,6 +51,7 @@ import {
   OpacityPage,
   OverviewPage,
   RadiusTokensPage,
+  ShadowsPage,
   SpacingPage,
   ThemesPage,
   TypographyPage,
@@ -86,6 +87,7 @@ const staticPageRoutes = {
   radius: ({ radiusMode, tokens }) => (
     <RadiusTokensPage activeMode={radiusMode} tokens={tokens} />
   ),
+  shadows: ({ tokens }) => <ShadowsPage tokens={tokens} />,
   themes: ({ brandTheme, tokens }) => (
     <ThemesPage activeTheme={brandTheme} tokens={tokens} />
   ),

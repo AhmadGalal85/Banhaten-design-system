@@ -127,6 +127,15 @@ export const staticPageDefinitions = [
     label: "Radius",
   },
   {
+    aliases: ["shadow", "elevation", "effects"],
+    group: "Foundation",
+    href: "#shadows",
+    icon: LayersIcon,
+    id: "shadows",
+    kind: "token",
+    label: "Shadows",
+  },
+  {
     aliases: ["theme"],
     group: "Foundation",
     href: "#themes",

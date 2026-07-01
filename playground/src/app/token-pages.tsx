@@ -2,7 +2,11 @@ import * as React from "react"
 
 import tokenCatalogJson from "../../../tokens/banhaten.tokens.json"
 import { ToggleField } from "@/components/ui/toggle"
-import { ComponentPageHeader, SectionHeader } from "../playground/shared"
+import {
+  ComponentPageHeader,
+  SectionHeader,
+  parseShadowLayers,
+} from "../playground/shared"
 import {
   navItems,
   pageIcons,
@@ -45,10 +49,359 @@ type CatalogToken = {
   alias?: string | null
   cssVar: string
 }
+type ShadowPreviewType = "surface" | "control" | "ring" | "menu" | "thumb" | "none"
+type ShadowAlias = {
+  token: string
+  description?: string
+}
+type ShadowFamily = {
+  group: string
+  title: string
+  token: string
+  usage: string
+  preview: ShadowPreviewType
+  aliases?: readonly ShadowAlias[]
+}
 
 const tokenCatalog = tokenCatalogJson as unknown as BanhatenTokenCatalog
+const shadowFamilies: readonly ShadowFamily[] = [
+  {
+    group: "General Shadow Scale",
+    title: "Extra small",
+    token: "--shadow-xs",
+    usage: "Small standalone elevation step for compact raised details.",
+    preview: "surface",
+  },
+  {
+    group: "General Shadow Scale",
+    title: "Small",
+    token: "--shadow-sm",
+    usage: "Low elevation for quiet surfaces that need more separation than extra small.",
+    preview: "surface",
+  },
+  {
+    group: "General Shadow Scale",
+    title: "Medium",
+    token: "--shadow-md",
+    usage: "Shared overlay elevation used by compact floating surfaces and tooltips.",
+    preview: "surface",
+  },
+  {
+    group: "General Shadow Scale",
+    title: "Large",
+    token: "--shadow-lg",
+    usage: "Stronger elevation for prominent layered surfaces.",
+    preview: "surface",
+  },
+  {
+    group: "General Shadow Scale",
+    title: "Extra large",
+    token: "--shadow-xl",
+    usage: "Highest general elevation step for the most prominent floating surfaces.",
+    preview: "surface",
+  },
+  {
+    group: "Component Shadows",
+    title: "Component default",
+    token: "--shadow-component-default",
+    usage: "Default component surface shadow for cards, panels, handles, and composed shells.",
+    preview: "surface",
+    aliases: [
+      {
+        token: "--shadow-radio-card-surface",
+        description: "Radio card surface alias.",
+      },
+    ],
+  },
+  {
+    group: "Component Shadows",
+    title: "Component raised",
+    token: "--shadow-component-raised",
+    usage: "Raised control shadow with inset affordance and compact drop lift.",
+    preview: "control",
+    aliases: [
+      { token: "--shadow-button-raised", description: "Filled button raised surface." },
+      { token: "--shadow-button", description: "Base button alias." },
+      { token: "--shadow-button-hover", description: "Button hover alias." },
+      { token: "--shadow-button-active", description: "Button active alias." },
+      { token: "--shadow-pagination-active", description: "Active pagination item." },
+    ],
+  },
+  {
+    group: "Component Shadows",
+    title: "Component surface",
+    token: "--shadow-component-surface",
+    usage: "Shared pressed-surface lift for secondary and outlined control treatments.",
+    preview: "control",
+    aliases: [
+      { token: "--shadow-button-surface", description: "Secondary button surface lift." },
+    ],
+  },
+  {
+    group: "Component Shadows",
+    title: "Soft inset",
+    token: "--shadow-button-soft",
+    usage: "Soft control inset treatment with no visible drop lift.",
+    preview: "control",
+    aliases: [
+      { token: "--shadow-pagination-control", description: "Pagination control alias." },
+    ],
+  },
+  {
+    group: "Control Strokes",
+    title: "Secondary button",
+    token: "--shadow-button-secondary",
+    usage: "Secondary button border stroke stacked with the shared surface shadow.",
+    preview: "control",
+  },
+  {
+    group: "Control Strokes",
+    title: "Button group",
+    token: "--shadow-button-group",
+    usage: "Connected button group container stroke plus shared component elevation.",
+    preview: "control",
+  },
+  {
+    group: "Control Strokes",
+    title: "Social button",
+    token: "--shadow-social-button",
+    usage: "Social sign-in button stroke plus shared component elevation.",
+    preview: "control",
+  },
+  {
+    group: "Control Strokes",
+    title: "Input",
+    token: "--shadow-input",
+    usage: "Input border stroke stacked above shared component elevation.",
+    preview: "control",
+  },
+  {
+    group: "Control Strokes",
+    title: "Textarea",
+    token: "--shadow-textarea",
+    usage: "Textarea border stroke stacked above shared component elevation.",
+    preview: "surface",
+  },
+  {
+    group: "Control Strokes",
+    title: "Select trigger",
+    token: "--shadow-select-trigger",
+    usage: "Select trigger border stroke plus shared component elevation.",
+    preview: "control",
+  },
+  {
+    group: "Control Strokes",
+    title: "Select checkbox",
+    token: "--shadow-select-checkbox",
+    usage: "Select menu checkbox stroke plus shared component elevation.",
+    preview: "thumb",
+  },
+  {
+    group: "Control Strokes",
+    title: "Checkbox control",
+    token: "--shadow-checkbox-control",
+    usage: "Checkbox control stroke plus shared component elevation.",
+    preview: "thumb",
+    aliases: [
+      { token: "--shadow-checkbox", description: "Checkbox root alias." },
+    ],
+  },
+  {
+    group: "Control Strokes",
+    title: "Checkbox card",
+    token: "--shadow-checkbox-card",
+    usage: "Checkbox card border stroke stacked above shared component elevation.",
+    preview: "surface",
+  },
+  {
+    group: "Control Strokes",
+    title: "Radio card",
+    token: "--shadow-radio-card",
+    usage: "Radio card border stroke stacked above the default component surface.",
+    preview: "surface",
+  },
+  {
+    group: "Control Strokes",
+    title: "Radio card disabled",
+    token: "--shadow-radio-card-disabled",
+    usage: "Disabled radio card border-only treatment with no elevation.",
+    preview: "surface",
+  },
+  {
+    group: "Control Strokes",
+    title: "Radio control",
+    token: "--shadow-radio-control",
+    usage: "Radio control border stroke plus shared component elevation.",
+    preview: "thumb",
+  },
+  {
+    group: "Control Strokes",
+    title: "Date time input",
+    token: "--shadow-date-time-input",
+    usage: "Date picker time input border-only inset.",
+    preview: "control",
+  },
+  {
+    group: "Control Strokes",
+    title: "Date month/year list",
+    token: "--shadow-date-month-year-list",
+    usage: "Month and year list inset border.",
+    preview: "menu",
+  },
+  {
+    group: "Overlay Surfaces",
+    title: "Menu",
+    token: "--shadow-menu",
+    usage: "Menu surface stroke plus shared component elevation.",
+    preview: "menu",
+  },
+  {
+    group: "Overlay Surfaces",
+    title: "Popover",
+    token: "--shadow-popover",
+    usage: "Popover surface stroke plus shared component elevation.",
+    preview: "menu",
+  },
+  {
+    group: "Overlay Surfaces",
+    title: "Select menu",
+    token: "--shadow-select-menu",
+    usage: "Select dropdown menu stroke plus shared component elevation.",
+    preview: "menu",
+  },
+  {
+    group: "Overlay Surfaces",
+    title: "Date surface",
+    token: "--shadow-date-surface",
+    usage: "Date picker popover surface stroke stacked with medium overlay elevation.",
+    preview: "menu",
+  },
+  {
+    group: "Overlay Surfaces",
+    title: "Slider tooltip",
+    token: "--shadow-slider-tooltip",
+    usage: "Slider value tooltip elevation using the medium general scale.",
+    preview: "menu",
+  },
+  {
+    group: "Slider",
+    title: "Slider thumb",
+    token: "--shadow-slider-thumb",
+    usage: "Slider thumb drop shadow.",
+    preview: "thumb",
+  },
+  {
+    group: "Focus Strokes",
+    title: "Component focus ring",
+    token: "--shadow-component-focus-ring",
+    usage: "Shared ring-only focus treatment for controls that already own their border or surface.",
+    preview: "ring",
+    aliases: [
+      { token: "--shadow-button-focus", description: "Button focus ring." },
+      { token: "--shadow-button-group-focus-ring", description: "Button group focus ring." },
+      { token: "--shadow-pagination-focus", description: "Pagination focus alias." },
+      { token: "--shadow-social-button-focus-ring", description: "Social button focus ring." },
+      {
+        token: "--shadow-progress-slider-thumb-focus",
+        description: "Progress slider thumb focus ring.",
+      },
+    ],
+  },
+  {
+    group: "Focus Strokes",
+    title: "Component focus stroke",
+    token: "--shadow-component-focus-stroke",
+    usage: "Shared 1px focus outline plus adjacent outer focus ring for field-like components.",
+    preview: "ring",
+    aliases: [
+      { token: "--shadow-input-focus-ring", description: "Input focus stroke." },
+      { token: "--shadow-select-focus-ring", description: "Select trigger focus stroke." },
+    ],
+  },
+  {
+    group: "Focus Strokes",
+    title: "Danger focus ring",
+    token: "--shadow-component-danger-focus-ring",
+    usage: "Danger action focus ring.",
+    preview: "ring",
+    aliases: [
+      { token: "--shadow-button-danger-focus", description: "Danger button focus ring." },
+    ],
+  },
+  {
+    group: "Focus Strokes",
+    title: "Danger focus stroke",
+    token: "--shadow-component-danger-focus-stroke",
+    usage: "Danger 1px focus outline plus adjacent outer focus ring for field-like components.",
+    preview: "ring",
+    aliases: [
+      {
+        token: "--shadow-select-danger-focus-ring",
+        description: "Error select trigger focus stroke.",
+      },
+    ],
+  },
+  {
+    group: "Focus Strokes",
+    title: "Secondary button focus",
+    token: "--shadow-button-secondary-focus",
+    usage: "Secondary button focus state with border, surface lift, and shared focus ring.",
+    preview: "ring",
+  },
+  {
+    group: "Focus Strokes",
+    title: "Button group focus",
+    token: "--shadow-button-group-focus",
+    usage: "Focused button group item with container stroke and shared focus ring.",
+    preview: "ring",
+  },
+  {
+    group: "Focus Strokes",
+    title: "Slider thumb focus",
+    token: "--shadow-slider-thumb-focus",
+    usage: "Focused slider thumb with thumb shadow and focus ring.",
+    preview: "ring",
+  },
+  {
+    group: "Focus Strokes",
+    title: "Social button focus",
+    token: "--shadow-social-button-focus",
+    usage: "Focused social button with the default social surface and shared focus ring.",
+    preview: "ring",
+  },
+  {
+    group: "Focus Strokes",
+    title: "Checkbox focus",
+    token: "--shadow-checkbox-focus",
+    usage: "Focused checkbox control with the checkbox shadow and focus ring.",
+    preview: "ring",
+  },
+  {
+    group: "Focus Strokes",
+    title: "Checkbox card focus",
+    token: "--shadow-checkbox-card-focus",
+    usage: "Focused checkbox card with border, surface elevation, and focus ring.",
+    preview: "ring",
+  },
+] as const
+
+const noElevationShadowAliases = [
+  { token: "--shadow-avatar-badge", description: "Avatar badge." },
+  { token: "--shadow-accordion-item", description: "Accordion item." },
+  { token: "--shadow-badge", description: "Badge." },
+] as const satisfies readonly ShadowAlias[]
+
+const shadowCssTokenNames = Array.from(
+  new Set([
+    ...shadowFamilies.flatMap((shadow) => [
+      shadow.token,
+      ...(shadow.aliases || []).map((alias) => alias.token),
+    ]),
+    ...noElevationShadowAliases.map((alias) => alias.token),
+  ])
+)
 export const catalogCssTokenNames = Array.from(
-  new Set(collectCatalogTokenPaths().map(toCssCustomProperty))
+  new Set([...collectCatalogTokenPaths().map(toCssCustomProperty), ...shadowCssTokenNames])
 )
 
 export function OverviewPage() {
@@ -324,6 +677,74 @@ export function RadiusTokensPage({
         />
         <RadiusComparisonTable />
       </section>
+    </section>
+  )
+}
+
+export function ShadowsPage({ tokens }: { tokens: Record<string, string> }) {
+  const groups = groupShadowFamilies()
+  const coreShadowCount = shadowFamilies.filter(
+    (shadow) =>
+      shadow.group === "General Shadow Scale" ||
+      shadow.group === "Component Shadows"
+  ).length
+  const aliasCount =
+    shadowFamilies.reduce(
+      (count, shadow) => count + (shadow.aliases?.length || 0),
+      0
+    ) + noElevationShadowAliases.length
+
+  return (
+    <section id="shadows" className="pb-8">
+      <ComponentPageHeader
+        title="Shadows"
+        description="Canonical Banhaten shadow families with semantic component aliases folded under the matching visual effect."
+      />
+
+      <TokenSummaryGrid
+        items={[
+          ["Source", "registry/styles/globals.css"],
+          ["Core", `${coreShadowCount} elevation shadows`],
+          ["Aliases", `${aliasCount} folded aliases`],
+          ["Tokens", `${shadowCssTokenNames.length} documented vars`],
+        ]}
+      />
+
+      <div className="mt-8 grid gap-8">
+        {groups.map((group) => (
+          <CatalogTokenGroup
+            key={group.label}
+            count={group.tokens.length}
+            title={group.label}
+          >
+            <div className="grid gap-4 lg:grid-cols-2">
+              {group.tokens.map((shadow) => (
+                <ShadowFamilyCard
+                  key={shadow.token}
+                  shadow={shadow}
+                  value={tokens[shadow.token]}
+                  aliasValues={tokens}
+                />
+              ))}
+            </div>
+          </CatalogTokenGroup>
+        ))}
+
+        <CatalogTokenGroup
+          count={noElevationShadowAliases.length}
+          title="No Elevation"
+        >
+          <div className="grid gap-4 lg:grid-cols-3">
+            {noElevationShadowAliases.map((alias) => (
+              <NoElevationShadowCard
+                key={alias.token}
+                alias={alias}
+                value={tokens[alias.token]}
+              />
+            ))}
+          </div>
+        </CatalogTokenGroup>
+      </div>
     </section>
   )
 }
@@ -649,6 +1070,178 @@ function RadiusComparisonTable() {
       </div>
     </div>
   )
+}
+
+function ShadowFamilyCard({
+  aliasValues,
+  shadow,
+  value,
+}: {
+  aliasValues: Record<string, string>
+  shadow: ShadowFamily
+  value?: string
+}) {
+  const cssValue = value || "-"
+  const layers = parseShadowLayers(cssValue)
+  const layerLabel =
+    cssValue === "none"
+      ? "No layers"
+      : isShadowAlias(cssValue)
+        ? "Alias"
+        : `${layers.length} ${layers.length === 1 ? "layer" : "layers"}`
+
+  return (
+    <article className="grid min-w-0 gap-4 rounded-md border border-border bg-card p-4">
+      <div className="grid min-w-0 gap-4">
+        <ShadowPreview preview={shadow.preview} token={shadow.token} />
+
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-start justify-between gap-2">
+            <div className="min-w-0">
+              <p className="text-sm font-semibold">{shadow.title}</p>
+              <code className="mt-1 block min-w-0 font-mono text-[11px] text-muted-foreground [overflow-wrap:anywhere]">
+                {shadow.token}
+              </code>
+            </div>
+            <span className="shrink-0 rounded-sm bg-secondary px-2 py-1 text-xs font-medium">
+              {layerLabel}
+            </span>
+          </div>
+          <p className="mt-2 text-sm leading-6 text-muted-foreground">
+            {shadow.usage}
+          </p>
+        </div>
+      </div>
+
+      <div className="rounded-md bg-muted px-3 py-2 font-mono text-[11px] leading-5 text-muted-foreground [overflow-wrap:anywhere]">
+        {cssValue}
+      </div>
+
+      {shadow.aliases?.length ? (
+        <div className="grid gap-2 border-t border-border pt-4">
+          <p className="text-xs font-medium text-muted-foreground">
+            Aliases
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {shadow.aliases.map((alias) => (
+              <ShadowAliasChip
+                alias={alias}
+                key={alias.token}
+                value={aliasValues[alias.token]}
+              />
+            ))}
+          </div>
+        </div>
+      ) : null}
+    </article>
+  )
+}
+
+function ShadowAliasChip({
+  alias,
+  value,
+}: {
+  alias: ShadowAlias
+  value?: string
+}) {
+  return (
+    <span
+      className="inline-flex min-w-0 max-w-full items-center gap-2 rounded-sm border border-border bg-background px-2 py-1 text-xs"
+      title={alias.description ? `${alias.token}: ${alias.description}` : alias.token}
+    >
+      <code className="min-w-0 font-mono [overflow-wrap:anywhere]">
+        {alias.token}
+      </code>
+      {value && isShadowAlias(value) ? (
+        <span className="shrink-0 text-muted-foreground">alias</span>
+      ) : null}
+    </span>
+  )
+}
+
+function NoElevationShadowCard({
+  alias,
+  value,
+}: {
+  alias: ShadowAlias
+  value?: string
+}) {
+  return (
+    <article className="grid min-w-0 gap-4 rounded-md border border-border bg-card p-4">
+      <ShadowPreview preview="none" token={alias.token} />
+      <div className="min-w-0">
+        <p className="text-sm font-semibold">{alias.description}</p>
+        <code className="mt-1 block font-mono text-[11px] text-muted-foreground [overflow-wrap:anywhere]">
+          {alias.token}
+        </code>
+      </div>
+      <div className="rounded-md bg-muted px-3 py-2 font-mono text-[11px] leading-5 text-muted-foreground [overflow-wrap:anywhere]">
+        {value || "-"}
+      </div>
+    </article>
+  )
+}
+
+function ShadowPreview({
+  preview,
+  token,
+}: {
+  preview: ShadowPreviewType
+  token: string
+}) {
+  const previewStyle: React.CSSProperties = {
+    boxShadow: `var(${token})`,
+  }
+
+  return (
+    <div className="flex h-32 w-full shrink-0 items-center justify-center rounded-md bg-[var(--bh-bg-grouped)] p-8">
+      <div
+        aria-hidden="true"
+        className={getShadowPreviewClassName(preview)}
+        style={previewStyle}
+      >
+        {preview === "none" ? (
+          <span className="text-xs font-medium text-muted-foreground">None</span>
+        ) : null}
+      </div>
+    </div>
+  )
+}
+
+function getShadowPreviewClassName(preview: ShadowPreviewType) {
+  const base =
+    "grid place-items-center bg-[var(--bh-bg-always-white)] text-[var(--bh-bg-always-dark)]"
+
+  if (preview === "menu") {
+    return `${base} h-20 w-28 rounded-[var(--bh-radius-lg-8)]`
+  }
+
+  if (preview === "thumb") {
+    return `${base} size-12 rounded-[var(--bh-radius-full)]`
+  }
+
+  if (preview === "control" || preview === "ring") {
+    return `${base} h-10 w-28 rounded-[var(--bh-control-default)]`
+  }
+
+  return `${base} h-16 w-24 rounded-[var(--bh-radius-lg-8)]`
+}
+
+function groupShadowFamilies() {
+  const grouped = new Map<string, ShadowFamily[]>()
+
+  shadowFamilies.forEach((shadow) => {
+    grouped.set(shadow.group, [...(grouped.get(shadow.group) || []), shadow])
+  })
+
+  return Array.from(grouped, ([label, groupTokens]) => ({
+    label,
+    tokens: groupTokens,
+  }))
+}
+
+function isShadowAlias(value: string) {
+  return /^var\(--shadow-[^)]+\)$/.test(value)
 }
 
 function TokenCssLine({
