@@ -619,18 +619,18 @@ function ConfirmModal({
   description,
   dir,
   intent = "danger",
-  modal = true,
+  modal: _modal = true,
   onCancel,
   onConfirm,
   onEscapeKeyDown,
-  onInteractOutside,
   onOpenAutoFocus,
   onOpenChange,
-  onPointerDownOutside,
+  onInteractOutside: _onInteractOutside,
+  onPointerDownOutside: _onPointerDownOutside,
   open,
   overlayClassName,
   preventEscapeDismiss = false,
-  preventOutsideDismiss = true,
+  preventOutsideDismiss: _preventOutsideDismiss = true,
   showCancelButton = true,
   showCloseButton = false,
   showDivider = true,
@@ -645,8 +645,8 @@ function ConfirmModal({
   const isRtl = dir === "rtl"
   const rootProps =
     open === undefined
-      ? { defaultOpen, modal, onOpenChange }
-      : { modal, onOpenChange, open }
+      ? { defaultOpen, onOpenChange }
+      : { onOpenChange, open }
   const resolvedTitle = title ?? (isRtl ? defaultRtlConfirmTitle : defaultConfirmTitle)
   const resolvedDescription =
     description ?? (isRtl ? defaultRtlConfirmDescription : defaultConfirmDescription)
@@ -672,56 +672,35 @@ function ConfirmModal({
   } = confirmButtonProps ?? {}
   const isConfirmDisabled = confirmDisabled || confirmLoading || confirmButtonDisabled
 
-  const handleOpenAutoFocus: NonNullable<ModalContentProps["onOpenAutoFocus"]> =
-    React.useCallback(
-      (event) => {
-        onOpenAutoFocus?.(event)
-        if (event.defaultPrevented) return
-
-        const focusTarget = showCancelButton
-          ? cancelButtonRef.current
-          : confirmButtonRef.current
-        if (!focusTarget) return
-
-        event.preventDefault()
-        focusTarget.focus()
-      },
-      [onOpenAutoFocus, showCancelButton]
-    )
-
-  const handlePointerDownOutside: NonNullable<
-    ModalContentProps["onPointerDownOutside"]
+  const handleOpenAutoFocus: NonNullable<
+    ConfirmModalContentProps["onOpenAutoFocus"]
   > = React.useCallback(
     (event) => {
-      onPointerDownOutside?.(event)
-      if (!event.defaultPrevented && preventOutsideDismiss) {
+      onOpenAutoFocus?.(event)
+      if (event.defaultPrevented) return
+
+      const focusTarget = showCancelButton
+        ? cancelButtonRef.current
+        : confirmButtonRef.current
+      if (!focusTarget) return
+
+      event.preventDefault()
+      focusTarget.focus()
+    },
+    [onOpenAutoFocus, showCancelButton]
+  )
+
+  const handleEscapeKeyDown: NonNullable<
+    ConfirmModalContentProps["onEscapeKeyDown"]
+  > = React.useCallback(
+    (event) => {
+      onEscapeKeyDown?.(event)
+      if (!event.defaultPrevented && preventEscapeDismiss) {
         event.preventDefault()
       }
     },
-    [onPointerDownOutside, preventOutsideDismiss]
+    [onEscapeKeyDown, preventEscapeDismiss]
   )
-
-  const handleInteractOutside: NonNullable<ModalContentProps["onInteractOutside"]> =
-    React.useCallback(
-      (event) => {
-        onInteractOutside?.(event)
-        if (!event.defaultPrevented && preventOutsideDismiss) {
-          event.preventDefault()
-        }
-      },
-      [onInteractOutside, preventOutsideDismiss]
-    )
-
-  const handleEscapeKeyDown: NonNullable<ModalContentProps["onEscapeKeyDown"]> =
-    React.useCallback(
-      (event) => {
-        onEscapeKeyDown?.(event)
-        if (!event.defaultPrevented && preventEscapeDismiss) {
-          event.preventDefault()
-        }
-      },
-      [onEscapeKeyDown, preventEscapeDismiss]
-    )
 
   const handleCancel: React.MouseEventHandler<HTMLButtonElement> = (event) => {
     cancelButtonOnClick?.(event)
@@ -771,59 +750,69 @@ function ConfirmModal({
   )
 
   return (
-    <ModalRoot {...rootProps}>
-      <ModalContent
-        data-intent={intent}
-        data-slot="confirm-modal"
-        dir={dir}
-        overlayClassName={overlayClassName}
-        role="alertdialog"
-        size={size}
-        className={className}
-        onEscapeKeyDown={handleEscapeKeyDown}
-        onInteractOutside={handleInteractOutside}
-        onOpenAutoFocus={handleOpenAutoFocus}
-        onPointerDownOutside={handlePointerDownOutside}
-        {...props}
-      >
-        <ModalHeader>
-          {showIcon ? (
-            <ModalHeaderIcon intent={intent}>
-              {intent === "default" ? (
-                <InfoIcon className="size-[var(--bh-space-3xl-16)]" strokeWidth={2} />
-              ) : (
-                <TriangleAlertIcon
-                  className="size-[var(--bh-space-3xl-16)]"
-                  strokeWidth={2}
-                />
-              )}
-            </ModalHeaderIcon>
+    <AlertDialogPrimitive.Root {...rootProps}>
+      <AlertDialogPrimitive.Portal>
+        <ConfirmModalOverlay className={overlayClassName} />
+        <AlertDialogPrimitive.Content
+          data-intent={intent}
+          data-size={size}
+          data-slot="confirm-modal"
+          dir={dir}
+          className={cn(modalContentVariants({ size, className }))}
+          onEscapeKeyDown={handleEscapeKeyDown}
+          onOpenAutoFocus={handleOpenAutoFocus}
+          {...props}
+        >
+          <ModalHeader>
+            {showIcon ? (
+              <ModalHeaderIcon intent={intent}>
+                {intent === "default" ? (
+                  <InfoIcon
+                    className="size-[var(--bh-space-3xl-16)]"
+                    strokeWidth={2}
+                  />
+                ) : (
+                  <TriangleAlertIcon
+                    className="size-[var(--bh-space-3xl-16)]"
+                    strokeWidth={2}
+                  />
+                )}
+              </ModalHeaderIcon>
+            ) : null}
+            <ConfirmModalTitle>{resolvedTitle}</ConfirmModalTitle>
+            {showCloseButton ? <ConfirmModalCloseButton /> : null}
+          </ModalHeader>
+          <ModalBody>
+            {children ?? (
+              <ConfirmModalDescription>
+                {resolvedDescription}
+              </ConfirmModalDescription>
+            )}
+          </ModalBody>
+          {showDivider ? <ModalDivider /> : null}
+          {showFooter ? (
+            <ModalFooter>
+              <ModalActions>
+                {cancelAction && closeOnCancel ? (
+                  <AlertDialogPrimitive.Cancel asChild>
+                    {cancelAction}
+                  </AlertDialogPrimitive.Cancel>
+                ) : (
+                  cancelAction
+                )}
+                {closeOnConfirm ? (
+                  <AlertDialogPrimitive.Action asChild>
+                    {confirmAction}
+                  </AlertDialogPrimitive.Action>
+                ) : (
+                  confirmAction
+                )}
+              </ModalActions>
+            </ModalFooter>
           ) : null}
-          <ModalTitle>{resolvedTitle}</ModalTitle>
-          {showCloseButton ? <ModalCloseButton /> : null}
-        </ModalHeader>
-        <ModalBody>
-          {children ?? <ModalDescription>{resolvedDescription}</ModalDescription>}
-        </ModalBody>
-        {showDivider ? <ModalDivider /> : null}
-        {showFooter ? (
-          <ModalFooter>
-            <ModalActions>
-              {cancelAction && closeOnCancel ? (
-                <ModalClose asChild>{cancelAction}</ModalClose>
-              ) : (
-                cancelAction
-              )}
-              {closeOnConfirm ? (
-                <ModalClose asChild>{confirmAction}</ModalClose>
-              ) : (
-                confirmAction
-              )}
-            </ModalActions>
-          </ModalFooter>
-        ) : null}
-      </ModalContent>
-    </ModalRoot>
+        </AlertDialogPrimitive.Content>
+      </AlertDialogPrimitive.Portal>
+    </AlertDialogPrimitive.Root>
   )
 }
 
