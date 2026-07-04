@@ -459,6 +459,7 @@
     "modal": {
       "description": "Radix Dialog-backed modal primitive with Figma Small, Default, and Large sizes, tokenized raised surface, header/body/footer slots, ConfirmModal guardrails, Button actions, Checkbox opt-out, and RTL-safe layout.",
       "dependencies": {
+        "@radix-ui/react-alert-dialog": "^1.1.18",
         "@radix-ui/react-dialog": "^1.1.16",
         "class-variance-authority": "^0.7.1",
         "lucide-react": "^1.17.0"

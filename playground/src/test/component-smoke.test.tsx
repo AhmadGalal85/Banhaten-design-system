@@ -20,6 +20,7 @@ import {
   AlertDialogHeader,
   AlertDialogIcon,
   AlertDialogTitle,
+  AlertDialogTrigger,
 } from "@/components/ui/alert-dialog"
 import { Autocomplete } from "@/components/ui/autocomplete"
 import {
@@ -244,6 +245,11 @@ const coreCases: SmokeCase[] = [
     name: "AlertDialog",
     renderCase: (direction) => (
       <AlertDialog defaultOpen>
+        <AlertDialogTrigger asChild>
+          <Button size="sm" variant="danger">
+            Delete project
+          </Button>
+        </AlertDialogTrigger>
         <AlertDialogContent dir={direction}>
           <AlertDialogHeader>
             <AlertDialogIcon intent="danger" />

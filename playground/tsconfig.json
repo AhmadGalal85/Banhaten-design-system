@@ -21,6 +21,7 @@
       "react": ["./node_modules/@types/react"],
       "react/jsx-runtime": ["./node_modules/@types/react/jsx-runtime"],
       "@radix-ui/react-accordion": ["./node_modules/@radix-ui/react-accordion/dist/index.d.mts"],
+      "@radix-ui/react-alert-dialog": ["./node_modules/@radix-ui/react-alert-dialog/dist/index.d.mts"],
       "@radix-ui/react-avatar": ["./node_modules/@radix-ui/react-avatar/dist/index.d.mts"],
       "@radix-ui/react-checkbox": ["./node_modules/@radix-ui/react-checkbox/dist/index.d.mts"],
       "@radix-ui/react-dialog": ["./node_modules/@radix-ui/react-dialog/dist/index.d.mts"],
