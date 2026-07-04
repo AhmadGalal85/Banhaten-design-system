@@ -2,6 +2,7 @@ import type { ReactNode } from "react"
 
 import { NewComponentsPage } from "../new-components-page"
 import { AccordionPage as AccordionComponentPage } from "../pages/AccordionPage"
+import { AlertDialogPage as AlertDialogComponentPage } from "../pages/AlertDialogPage"
 import { AlertPage as AlertComponentPage } from "../pages/AlertPage"
 import { AutocompletePage as AutocompleteComponentPage } from "../pages/AutocompletePage"
 import { AssetsPage } from "../pages/AssetsPage"
@@ -182,6 +183,7 @@ const staticPageRoutes = {
   alert: ({ direction, tokens }) => (
     <AlertComponentPage direction={direction} tokens={tokens} />
   ),
+  "alert-dialog": () => <AlertDialogComponentPage />,
   autocomplete: ({ direction, tokens }) => (
     <AutocompleteComponentPage direction={direction} tokens={tokens} />
   ),

@@ -8,6 +8,7 @@ npx banhaten add button
 npx banhaten add button-group
 npx banhaten add menu
 npx banhaten add modal
+npx banhaten add alert-dialog
 npx banhaten add sheet
 npx banhaten add popover
 npx banhaten add alert
@@ -49,6 +50,7 @@ The current scaffold includes:
 - A Figma-matched `button-group` registry item with connected md/sm/xs rows, default and icon-only modes, dividers, reusable group shadow, RTL widths, native hover/focus/pressed styling, and active/disabled states.
 - A Radix DropdownMenu-backed, Figma-matched `menu` registry item with the raised menu surface, default, multiline, call-to-action, progress, button, label, caption, and divider item compositions, plus badges, switches, avatars, actions, meta text, and RTL-safe slots.
 - A Radix Dialog-backed, Figma-matched `modal` registry item with Small, Default, and Large sizes, tokenized raised surface, header/body/footer slots, ConfirmModal guardrails, Button actions, Checkbox opt-out, and RTL layout.
+- A Radix AlertDialog-backed `alert-dialog` registry item for destructive or consequential confirmations with intent icon, safe cancel/action buttons, focus management, and RTL-safe copy.
 - A Radix Dialog-based `sheet` registry item with logical start/end sides, top/bottom placement, header/body/footer slots, close control, focus trap, and RTL-safe layout.
 - A token-built `popover` registry item with click, focus, and hover-capable triggers, positioned content, optional arrow, alignment and offset controls, close affordance, small to large surfaces, and RTL-safe composition.
 - A semantic `alert` registry item with compact and expandable layouts, danger, success, warning, info, and neutral statuses, action links, close control, and RTL support.
@@ -94,6 +96,7 @@ node src/cli/index.js add button --cwd ./playground
 node src/cli/index.js add button-group --cwd ./playground
 node src/cli/index.js add menu --cwd ./playground
 node src/cli/index.js add modal --cwd ./playground
+node src/cli/index.js add alert-dialog --cwd ./playground
 node src/cli/index.js add sheet --cwd ./playground
 node src/cli/index.js add popover --cwd ./playground
 node src/cli/index.js add alert --cwd ./playground
@@ -143,6 +146,7 @@ npx banhaten add button
 npx banhaten add button-group
 npx banhaten add menu
 npx banhaten add modal
+npx banhaten add alert-dialog
 npx banhaten add sheet
 npx banhaten add popover
 npx banhaten add alert
@@ -280,6 +284,7 @@ Banhaten themes are controlled by attributes on the document element:
 | `DatePicker` | `Calendar`, `RangeCalendar`, `DatePicker`, `DateRangePicker`, `view`, `type`, `dir` |
 | `Menu` | `width`; `MenuItem` supports `kind`, `disabled`, slotted icons, badges, actions, and progress |
 | `Modal` | `size`, `dir`, `title`, `description`, `showIcon`, `showCloseButton`, `showDivider`, `showFooter`, `showCheckbox`, `footer`; `ConfirmModal` adds `intent`, `confirmLabel`, `confirmLoading`, `preventOutsideDismiss` |
+| `AlertDialog` | `size`, `intent`, `AlertDialogTrigger`, `AlertDialogContent`, `AlertDialogCancel`, `AlertDialogAction` |
 | `Sheet` | `side`, `size`, `showCloseButton`; parts include `SheetHeader`, `SheetBody`, `SheetFooter`, `SheetTitle`, `SheetDescription` |
 | `Popover` | `side`, `align`, `size`, `offset`, `open`, `defaultOpen`, `openOnHover`, `showArrow` |
 | `Alert` | `status`, `isExpandable`, `title`, `description`, `actions`, `showActions`, `showCloseButton` |

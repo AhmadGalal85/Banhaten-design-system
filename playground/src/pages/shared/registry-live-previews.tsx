@@ -1,6 +1,7 @@
 import * as React from "react"
 
 import { AccordionDemo } from "../../../../registry/examples/accordion-demo"
+import { AlertDialogDemo } from "../../../../registry/examples/alert-dialog-demo"
 import { AlertDemo } from "../../../../registry/examples/alert-demo"
 import { AutocompleteDemo } from "../../../../registry/examples/autocomplete-demo"
 import { AttributeDemo } from "../../../../registry/examples/attribute-demo"
@@ -72,6 +73,7 @@ type LivePreviewMode = "example" | "reference"
 const livePreviewComponents: Record<string, React.ComponentType> = {
   accordion: AccordionDemo,
   alert: AlertDemo,
+  "alert-dialog": AlertDialogDemo,
   autocomplete: AutocompleteDemo,
   attribute: AttributeDemo,
   avatar: AvatarDemo,

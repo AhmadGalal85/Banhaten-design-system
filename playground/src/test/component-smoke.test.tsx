@@ -9,6 +9,18 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion"
 import { Alert } from "@/components/ui/alert"
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogBody,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogIcon,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog"
 import { Autocomplete } from "@/components/ui/autocomplete"
 import {
   AttributeCard,
@@ -226,6 +238,28 @@ const coreCases: SmokeCase[] = [
     name: "Alert",
     renderCase: (direction) => (
       <Alert dir={direction} isExpandable status="warning" />
+    ),
+  },
+  {
+    name: "AlertDialog",
+    renderCase: (direction) => (
+      <AlertDialog defaultOpen>
+        <AlertDialogContent dir={direction}>
+          <AlertDialogHeader>
+            <AlertDialogIcon intent="danger" />
+            <AlertDialogTitle>Delete project?</AlertDialogTitle>
+          </AlertDialogHeader>
+          <AlertDialogBody>
+            <AlertDialogDescription>
+              This action cannot be undone.
+            </AlertDialogDescription>
+          </AlertDialogBody>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction>Delete</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     ),
   },
   {

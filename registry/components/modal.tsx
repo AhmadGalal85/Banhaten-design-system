@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import * as AlertDialogPrimitive from "@radix-ui/react-alert-dialog"
 import * as DialogPrimitive from "@radix-ui/react-dialog"
 import { cva, type VariantProps } from "class-variance-authority"
 import { InfoIcon, TriangleAlertIcon, XIcon } from "lucide-react"
@@ -57,6 +58,12 @@ const modalHeaderIconIntentClassNames: Record<ModalIntent, string> = {
     "rounded-[var(--bh-radius-full)] bg-[var(--bh-bg-warning-subtle)] text-[var(--bh-content-warning-default)]",
 }
 
+const modalTitleClassName =
+  "min-w-0 flex-1 text-start text-[length:var(--bh-text-heading-sm-semibold-font-size)] font-[var(--bh-text-heading-sm-semibold-font-weight)] leading-[var(--bh-text-heading-sm-semibold-line-height)] tracking-[var(--bh-text-heading-sm-semibold-letter-spacing)] text-[var(--bh-content-default)]"
+
+const modalDescriptionClassName =
+  "min-w-0 flex-1 text-start text-[length:var(--bh-text-body-md-regular-font-size)] font-[var(--bh-text-body-md-regular-font-weight)] leading-[var(--bh-text-body-md-regular-line-height)] tracking-[var(--bh-text-body-md-regular-letter-spacing)] text-[var(--bh-content-subtle)]"
+
 type ModalRootProps = React.ComponentProps<typeof DialogPrimitive.Root>
 type ModalContentProps = React.ComponentPropsWithoutRef<
   typeof DialogPrimitive.Content
@@ -79,6 +86,9 @@ type ModalHeaderIconProps = React.ComponentProps<"span"> & {
 type ModalCloseButtonProps = React.ComponentProps<"button"> & {
   label?: string
 }
+type ConfirmModalContentProps = React.ComponentPropsWithoutRef<
+  typeof AlertDialogPrimitive.Content
+>
 type ModalFooterCheckboxProps = Omit<React.ComponentProps<"div">, "children"> & {
   checked?: CheckboxProps["checked"]
   defaultChecked?: CheckboxProps["defaultChecked"]
@@ -238,13 +248,10 @@ const ModalTitle = React.forwardRef<
 >(function ModalTitle({ className, dir = "auto", ...props }, ref) {
   return (
     <DialogPrimitive.Title
-      data-slot="modal-title"
-      dir={dir}
-      ref={ref}
-      className={cn(
-        "min-w-0 flex-1 text-start text-[length:var(--bh-text-heading-sm-semibold-font-size)] font-[var(--bh-text-heading-sm-semibold-font-weight)] leading-[var(--bh-text-heading-sm-semibold-line-height)] tracking-[var(--bh-text-heading-sm-semibold-letter-spacing)] text-[var(--bh-content-default)]",
-        className
-      )}
+        data-slot="modal-title"
+        dir={dir}
+        ref={ref}
+        className={cn(modalTitleClassName, className)}
       {...props}
     />
   )
@@ -256,15 +263,88 @@ const ModalDescription = React.forwardRef<
 >(function ModalDescription({ className, dir = "auto", ...props }, ref) {
   return (
     <DialogPrimitive.Description
+        data-slot="modal-description"
+        dir={dir}
+        ref={ref}
+        className={cn(modalDescriptionClassName, className)}
+      {...props}
+    />
+  )
+})
+
+const ConfirmModalOverlay = React.forwardRef<
+  React.ElementRef<typeof AlertDialogPrimitive.Overlay>,
+  React.ComponentPropsWithoutRef<typeof AlertDialogPrimitive.Overlay>
+>(function ConfirmModalOverlay({ className, ...props }, ref) {
+  return (
+    <AlertDialogPrimitive.Overlay
+      data-slot="modal-overlay"
+      ref={ref}
+      className={cn("fixed inset-0 z-[var(--bh-z-overlay)] bg-[var(--bh-bg-backdrop)]", className)}
+      {...props}
+    />
+  )
+})
+
+const ConfirmModalTitle = React.forwardRef<
+  React.ElementRef<typeof AlertDialogPrimitive.Title>,
+  React.ComponentPropsWithoutRef<typeof AlertDialogPrimitive.Title>
+>(function ConfirmModalTitle({ className, dir = "auto", ...props }, ref) {
+  return (
+    <AlertDialogPrimitive.Title
+      data-slot="modal-title"
+      dir={dir}
+      ref={ref}
+      className={cn(modalTitleClassName, className)}
+      {...props}
+    />
+  )
+})
+
+const ConfirmModalDescription = React.forwardRef<
+  React.ElementRef<typeof AlertDialogPrimitive.Description>,
+  React.ComponentPropsWithoutRef<typeof AlertDialogPrimitive.Description>
+>(function ConfirmModalDescription({ className, dir = "auto", ...props }, ref) {
+  return (
+    <AlertDialogPrimitive.Description
       data-slot="modal-description"
       dir={dir}
       ref={ref}
-      className={cn(
-        "min-w-0 flex-1 text-start text-[length:var(--bh-text-body-md-regular-font-size)] font-[var(--bh-text-body-md-regular-font-weight)] leading-[var(--bh-text-body-md-regular-line-height)] tracking-[var(--bh-text-body-md-regular-letter-spacing)] text-[var(--bh-content-subtle)]",
-        className
-      )}
+      className={cn(modalDescriptionClassName, className)}
       {...props}
     />
+  )
+})
+
+const ConfirmModalCloseButton = React.forwardRef<
+  HTMLButtonElement,
+  ModalCloseButtonProps
+>(function ConfirmModalCloseButton(
+  { children, className, label = "Close modal", type = "button", ...props },
+  ref
+) {
+  return (
+    <AlertDialogPrimitive.Cancel asChild>
+      <button
+        aria-label={label}
+        data-slot="modal-close"
+        ref={ref}
+        type={type}
+        className={cn(
+          "absolute end-[var(--bh-space-3xl-16)] top-1/2 inline-flex size-[var(--bh-space-6xl-32)] -translate-y-1/2 items-center justify-center rounded-[var(--bh-radius-full)] border-0 bg-transparent p-0 text-[var(--bh-content-subtle)] outline-none transition-[background-color,box-shadow,color] hover:bg-[var(--bh-interactive-ghost-hover)] hover:text-[var(--bh-content-default)] focus-visible:shadow-[var(--shadow-button-focus)]",
+          className
+        )}
+        {...props}
+      >
+        {children ?? (
+          <XIcon
+            aria-hidden="true"
+            className="size-[var(--bh-space-5xl-24)]"
+            strokeWidth={2}
+          />
+        )}
+      </button>
+    </AlertDialogPrimitive.Cancel>
   )
 })
 

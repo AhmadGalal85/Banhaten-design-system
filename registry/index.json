@@ -502,6 +502,52 @@
       ],
       "examples": ["examples/modal-demo.tsx"]
     },
+    "alert-dialog": {
+      "description": "Radix AlertDialog-backed confirmation primitive for destructive or consequential actions with tokenized alert surface, semantic intent icon, safe cancel/action buttons, focus management, and RTL-safe layout.",
+      "dependencies": {
+        "@radix-ui/react-alert-dialog": "^1.1.18",
+        "class-variance-authority": "^0.7.1",
+        "lucide-react": "^1.17.0"
+      },
+      "registryDependencies": ["button"],
+      "parts": [
+        "AlertDialog",
+        "AlertDialogTrigger",
+        "AlertDialogContent",
+        "AlertDialogPortal",
+        "AlertDialogOverlay",
+        "AlertDialogHeader",
+        "AlertDialogIcon",
+        "AlertDialogTitle",
+        "AlertDialogDescription",
+        "AlertDialogBody",
+        "AlertDialogFooter",
+        "AlertDialogCancel",
+        "AlertDialogAction"
+      ],
+      "intents": ["default", "warning", "danger"],
+      "sizes": ["sm", "default", "lg"],
+      "features": [
+        "alert-dialog semantics",
+        "cancel focus pattern",
+        "safe cancel action",
+        "destructive action",
+        "semantic intent icon"
+      ],
+      "rtl": {
+        "inheritsDirection": true,
+        "textDirection": "Title and description use dir=\"auto\" for Arabic and English copy.",
+        "spacing": "Header, body, and footer use logical layout and Banhaten spacing tokens so action order and copy mirror naturally.",
+        "semantics": "Radix AlertDialog provides the modal alert role, focus trap, and safe cancellation behavior."
+      },
+      "files": [
+        {
+          "source": "components/alert-dialog.tsx",
+          "target": "{{ui}}/alert-dialog.tsx"
+        }
+      ],
+      "examples": ["examples/alert-dialog-demo.tsx"]
+    },
     "checkbox": {
       "description": "Figma-matched checkbox primitive and checkbox card composition with 20px root, 16px control, selected and disabled states, native hover styling, component shadow, body text styles, and RTL-safe layout.",
       "dependencies": {
