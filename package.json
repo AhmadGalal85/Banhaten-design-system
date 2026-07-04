@@ -57,7 +57,6 @@
     "url": "https://github.com/AhmadGalal85/Banhaten-design-system/issues"
   },
   "homepage": "https://github.com/AhmadGalal85/Banhaten-design-system#readme",
-  "main": "index.js",
   "directories": {
     "doc": "docs"
   },
