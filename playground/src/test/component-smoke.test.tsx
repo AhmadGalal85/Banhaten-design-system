@@ -23,8 +23,16 @@ import { Card } from "@/components/ui/card"
 import { Checkbox, CheckboxCard } from "@/components/ui/checkbox"
 import { Calendar, DatePicker, DateRangePicker, RangeCalendar } from "@/components/ui/date-picker"
 import { Divider } from "@/components/ui/divider"
+import {
+  Field,
+  FieldControl,
+  FieldDescription,
+  FieldError,
+  FieldLabel,
+} from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { InputOTP } from "@/components/ui/input-otp"
+import { Label } from "@/components/ui/label"
 import {
   Menu,
   MenuItem,
@@ -56,6 +64,15 @@ import { RadioCard } from "@/components/ui/radio-card"
 import { RadioField, RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Select, SelectMenuItem } from "@/components/ui/select"
 import {
+  Sheet,
+  SheetBody,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet"
+import {
   Skeleton,
   SkeletonAvatar,
   SkeletonButton,
@@ -71,6 +88,7 @@ import { SocialButton } from "@/components/ui/social-button"
 import { DynamicSpinner, Spinner } from "@/components/ui/spinner"
 import { Tag } from "@/components/ui/tag"
 import { Textarea } from "@/components/ui/textarea"
+import { Toaster } from "@/components/ui/toast"
 import { Toggle, ToggleField } from "@/components/ui/toggle"
 import {
   Tooltip,
@@ -312,9 +330,33 @@ const coreCases: SmokeCase[] = [
     ),
   },
   {
+    name: "Field",
+    renderCase: () => (
+      <Field invalid>
+        <FieldLabel>Email</FieldLabel>
+        <FieldControl>
+          <Input state="error" valueText="invalid-email" />
+        </FieldControl>
+        <FieldDescription>Use your work email address.</FieldDescription>
+        <FieldError>Enter a valid email address.</FieldError>
+      </Field>
+    ),
+  },
+  {
     name: "Input",
     renderCase: (direction) => (
       <Input dir={direction} label="Project" state="filled" valueText="Banhaten" />
+    ),
+  },
+  {
+    name: "Label",
+    renderCase: (direction) => (
+      <div dir={direction} className="flex items-center gap-2">
+        <Checkbox id={`smoke-label-${direction}`} />
+        <Label htmlFor={`smoke-label-${direction}`} required>
+          Accept terms
+        </Label>
+      </div>
     ),
   },
   {
@@ -458,6 +500,25 @@ const coreCases: SmokeCase[] = [
     ),
   },
   {
+    name: "Sheet",
+    renderCase: (direction) => (
+      <Sheet defaultOpen>
+        <SheetTrigger asChild>
+          <Button size="sm" variant="outline">
+            Open sheet
+          </Button>
+        </SheetTrigger>
+        <SheetContent dir={direction} side="end">
+          <SheetHeader>
+            <SheetTitle>Workspace settings</SheetTitle>
+            <SheetDescription>Configure billing and team access.</SheetDescription>
+          </SheetHeader>
+          <SheetBody>Sheet body</SheetBody>
+        </SheetContent>
+      </Sheet>
+    ),
+  },
+  {
     name: "Skeleton",
     renderCase: () => (
       <div>
@@ -505,6 +566,10 @@ const coreCases: SmokeCase[] = [
     renderCase: (direction) => (
       <Textarea dir={direction} state="filled" type="tags" />
     ),
+  },
+  {
+    name: "Toast",
+    renderCase: (direction) => <Toaster dir={direction} />,
   },
   {
     name: "Tooltip",

@@ -392,13 +392,22 @@ export const staticPageDefinitions = [
     },
   },
   {
-    aliases: ["inputs", "field"],
+    aliases: ["inputs"],
     group: "Components",
     href: "#input",
     icon: FileCheckIcon,
     id: "input",
     kind: "component",
     label: "Input",
+  },
+  {
+    aliases: ["form-field", "formfield", "field-row", "fieldrow"],
+    group: "Components",
+    href: "#field",
+    icon: FileCheckIcon,
+    id: "field",
+    kind: "component",
+    label: "Field",
   },
   {
     aliases: [
@@ -414,6 +423,15 @@ export const staticPageDefinitions = [
     id: "input-otp",
     kind: "component",
     label: "Input OTP",
+  },
+  {
+    aliases: ["labels", "form-label", "formlabel"],
+    group: "Components",
+    href: "#label",
+    icon: FileCheckIcon,
+    id: "label",
+    kind: "component",
+    label: "Label",
   },
   {
     aliases: ["dropdown"],
@@ -540,6 +558,15 @@ export const staticPageDefinitions = [
     label: "Select",
   },
   {
+    aliases: ["drawer", "side-panel", "sidepanel", "edge-panel", "edgepanel"],
+    group: "Components",
+    href: "#sheet",
+    icon: LayersIcon,
+    id: "sheet",
+    kind: "component",
+    label: "Sheet",
+  },
+  {
     aliases: ["placeholder", "placeholders", "shimmer", "loading-state", "loading-states"],
     group: "Components",
     href: "#skeleton",
@@ -652,6 +679,15 @@ export const staticPageDefinitions = [
     id: "textarea",
     kind: "component",
     label: "Textarea",
+  },
+  {
+    aliases: ["toasts", "sonner", "notification", "notifications"],
+    group: "Components",
+    href: "#toast",
+    icon: InfoIcon,
+    id: "toast",
+    kind: "component",
+    label: "Toast",
   },
   {
     group: "Components",

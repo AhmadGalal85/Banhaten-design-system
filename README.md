@@ -8,13 +8,21 @@ npx banhaten add button
 npx banhaten add button-group
 npx banhaten add menu
 npx banhaten add modal
+npx banhaten add sheet
+npx banhaten add popover
+npx banhaten add alert
+npx banhaten add toast
 npx banhaten add checkbox
+npx banhaten add radio-group
 npx banhaten add radio-card
 npx banhaten add divider
 npx banhaten add pagination
 npx banhaten add toolbar
 npx banhaten add social-button
+npx banhaten add label
+npx banhaten add field
 npx banhaten add input
+npx banhaten add input-otp
 npx banhaten add select
 npx banhaten add autocomplete
 npx banhaten add date-picker
@@ -41,12 +49,18 @@ The current scaffold includes:
 - A Figma-matched `button-group` registry item with connected md/sm/xs rows, default and icon-only modes, dividers, reusable group shadow, RTL widths, native hover/focus/pressed styling, and active/disabled states.
 - A Radix DropdownMenu-backed, Figma-matched `menu` registry item with the raised menu surface, default, multiline, call-to-action, progress, button, label, caption, and divider item compositions, plus badges, switches, avatars, actions, meta text, and RTL-safe slots.
 - A Radix Dialog-backed, Figma-matched `modal` registry item with Small, Default, and Large sizes, tokenized raised surface, header/body/footer slots, ConfirmModal guardrails, Button actions, Checkbox opt-out, and RTL layout.
+- A Radix Dialog-based `sheet` registry item with logical start/end sides, top/bottom placement, header/body/footer slots, close control, focus trap, and RTL-safe layout.
+- A token-built `popover` registry item with click, focus, and hover-capable triggers, positioned content, optional arrow, alignment and offset controls, close affordance, small to large surfaces, and RTL-safe composition.
+- A semantic `alert` registry item with compact and expandable layouts, danger, success, warning, info, and neutral statuses, action links, close control, and RTL support.
+- A Sonner-style `toast` registry item with success, danger, warning, info, and default intents, action support, Banhaten token styling, and logical LTR/RTL placement.
 - A Figma-matched `checkbox` registry item with Radix checkbox behavior, a 20px root, 16px visual control, selected and disabled states, checkbox cards, component shadow, and RTL layout.
+- A native-input `radio-group` registry item with grouped fields, labels, descriptions, errors, controlled and uncontrolled values, horizontal or vertical layouts, and RTL-safe copy.
 - A Figma-matched `radio-card` registry item with icon, payment, avatar, company, support-label, and label-only layouts across LTR/RTL with native hover styling plus active and disabled states.
 - A Figma-matched `divider` registry item with horizontal and vertical directions, solid and dotted types, 1px stroke, 2px dash rhythm, and Color mode divider tokens.
 - A Figma-matched `pagination` registry item with numeric, simple, and summary layouts, soft and ghost styles, exact 32px controls, captions, and RTL labels.
 - A Figma-matched `toolbar` registry item with search, select triggers, filter actions, chips, selected-count badges, desktop/mobile wrapping, and RTL-safe composition.
 - A Figma-matched `social-button` registry item for Apple, Facebook, Google, LinkedIn, Twitter (new), and WhatsApp sign-in buttons with solid, outlined, icon-only, native focus-visible, and RTL states.
+- A Radix-backed `label` registry item plus a composable `field` registry item for labels, controls, descriptions, errors, fieldsets, validation state, and responsive form layout.
 - A token-built `attribute` registry item for semantic key-value rows, detail cards, alignment variants, copyable values, loading rows, and RTL layouts.
 - A token-built `card` registry item with vertical, horizontal, full-image, mobile, footer action, and RTL surface use cases.
 - An `avatar` registry item with image, fallback, badge, group, group count, size scale, and RTL-safe overlap.
@@ -55,6 +69,7 @@ The current scaffold includes:
 - A Figma-matched `tag` registry item with simple, dot, flag, avatar, and icon types, default/active/disabled states, native hover/focus-visible styling, xs/md/lg sizes, optional close button, and RTL-safe composition.
 - A Radix Switch-backed `toggle` registry item with sm/md geometry, active/disabled states, optional handle icons, labeled fields, supporting text, and RTL-safe label placement.
 - A Figma-matched `textarea` registry item with label, helper text, error, default and tags modes, placeholder, filled, disabled, and RTL states.
+- An `input-otp` registry item with grouped one-time-code slots, paste distribution, masked slots, hidden form value, and RTL-aware keyboard navigation.
 - A Radix Select-backed, Figma-matched `select` registry item with default and soft triggers, error/filled/disabled states, menu surface, checkbox and check selection, and item media for text, icons, users, companies, payment methods, and status dots.
 - A composed `autocomplete` registry item with Input field anatomy, Select menu rows, Tag selections, filtering, keyboard navigation, controlled state, and RTL layout.
 - A Figma-matched `date-picker` registry item with Calendar, Range Calendar, Date Picker, Date Range Picker, presets, time rows, open states, month/year view, and RTL.
@@ -64,6 +79,7 @@ The current scaffold includes:
 - A Radix-based `progress-slider` registry item with semantic tones, ticks, focus treatment, and RTL-aware keyboard behavior.
 - A `spinner` registry item with steady `Spinner`, variable-arc `DynamicSpinner`, inherited text color, and CSS variable sizing.
 - A Radix Tooltip-backed `tooltip` registry item with dark/default variants, small/large sizes, pointer positions, shortcut and close slots, and RTL-safe layout.
+- An explicit expanded tier for larger app compositions: `activity-feed`, `banner`, `breadcrumbs`, `catalog-components`, `command-bar`, `empty-state`, `file-upload`, `icons`, `onboarding-step`, `page-header`, `slideout`, `steps`, `table`, `tabs`, and `timeline`.
 - Token CSS generated from the local token exports in `tokens`, with the Banhaten alias layer kept in the same generated stylesheet.
 - Inter as the single font family, loaded through `@fontsource/inter` weights 400, 500, 600, and 700.
 - Figma-sourced typography tokens for all 43 local text styles across Display, Heading, and Body.
@@ -78,13 +94,21 @@ node src/cli/index.js add button --cwd ./playground
 node src/cli/index.js add button-group --cwd ./playground
 node src/cli/index.js add menu --cwd ./playground
 node src/cli/index.js add modal --cwd ./playground
+node src/cli/index.js add sheet --cwd ./playground
+node src/cli/index.js add popover --cwd ./playground
+node src/cli/index.js add alert --cwd ./playground
+node src/cli/index.js add toast --cwd ./playground
 node src/cli/index.js add checkbox --cwd ./playground
+node src/cli/index.js add radio-group --cwd ./playground
 node src/cli/index.js add radio-card --cwd ./playground
 node src/cli/index.js add divider --cwd ./playground
 node src/cli/index.js add pagination --cwd ./playground
 node src/cli/index.js add toolbar --cwd ./playground
 node src/cli/index.js add social-button --cwd ./playground
+node src/cli/index.js add label --cwd ./playground
+node src/cli/index.js add field --cwd ./playground
 node src/cli/index.js add input --cwd ./playground
+node src/cli/index.js add input-otp --cwd ./playground
 node src/cli/index.js add select --cwd ./playground
 node src/cli/index.js add autocomplete --cwd ./playground
 node src/cli/index.js add date-picker --cwd ./playground
@@ -119,13 +143,21 @@ npx banhaten add button
 npx banhaten add button-group
 npx banhaten add menu
 npx banhaten add modal
+npx banhaten add sheet
+npx banhaten add popover
+npx banhaten add alert
+npx banhaten add toast
 npx banhaten add checkbox
+npx banhaten add radio-group
 npx banhaten add radio-card
 npx banhaten add divider
 npx banhaten add pagination
 npx banhaten add toolbar
 npx banhaten add social-button
+npx banhaten add label
+npx banhaten add field
 npx banhaten add input
+npx banhaten add input-otp
 npx banhaten add select
 npx banhaten add autocomplete
 npx banhaten add date-picker
@@ -149,6 +181,26 @@ After `init` or `add`, run your package manager install command when the CLI rep
 
 ```text
 npm install
+```
+
+Expanded components are installable the same way, but they are documented as the expanded tier because they are larger app compositions rather than the smallest form, feedback, and overlay primitives:
+
+```text
+npx banhaten add activity-feed
+npx banhaten add banner
+npx banhaten add breadcrumbs
+npx banhaten add catalog-components
+npx banhaten add command-bar
+npx banhaten add empty-state
+npx banhaten add file-upload
+npx banhaten add icons
+npx banhaten add onboarding-step
+npx banhaten add page-header
+npx banhaten add slideout
+npx banhaten add steps
+npx banhaten add table
+npx banhaten add tabs
+npx banhaten add timeline
 ```
 
 ## Getting Started
@@ -228,12 +280,19 @@ Banhaten themes are controlled by attributes on the document element:
 | `DatePicker` | `Calendar`, `RangeCalendar`, `DatePicker`, `DateRangePicker`, `view`, `type`, `dir` |
 | `Menu` | `width`; `MenuItem` supports `kind`, `disabled`, slotted icons, badges, actions, and progress |
 | `Modal` | `size`, `dir`, `title`, `description`, `showIcon`, `showCloseButton`, `showDivider`, `showFooter`, `showCheckbox`, `footer`; `ConfirmModal` adds `intent`, `confirmLabel`, `confirmLoading`, `preventOutsideDismiss` |
+| `Sheet` | `side`, `size`, `showCloseButton`; parts include `SheetHeader`, `SheetBody`, `SheetFooter`, `SheetTitle`, `SheetDescription` |
+| `Popover` | `side`, `align`, `size`, `offset`, `open`, `defaultOpen`, `openOnHover`, `showArrow` |
+| `Alert` | `status`, `isExpandable`, `title`, `description`, `actions`, `showActions`, `showCloseButton` |
+| `Toast` | `Toaster`, `toast`, semantic shortcuts, `dir`, `side`, `position`, action/cancel options |
+| `RadioGroup` | `value`, `defaultValue`, `orientation`, `state`, `label`, `description`, `errorMessage`, `isRequired` |
 | `Pagination` | `type`, `variant`, `dir`, `page`, `totalPages`, `labels` |
 | `Progress` | `value`, `min`, `max`, `size`, `labelPosition`, `helperText`, `showIndicator`, `showSpinner` |
 | `Spinner` | `Spinner`, `DynamicSpinner`, inherited text color, `--bh-spinner-size` CSS variable |
 | `Slider` | `value`, `defaultValue`, `tone`, `size`, `variant`, `orientation`, `showTicks` |
 | `ProgressSlider` | `value`, `defaultValue`, `tone`, `size`, `showTicks`, `ariaValueText` |
 | `Toggle` | `size`, `showIcon`, `disabled`; `ToggleField` supports `controlPosition`, `label`, `description` |
+| `Label` / `Field` | `Label` supports `tone`, `required`, `optionalText`; `Field` adds `FieldLabel`, `FieldControl`, `FieldDescription`, `FieldError`, grouped layouts |
+| `InputOTP` | `value`, `defaultValue`, `length`, `groupPattern`, `masked`, `variant`, `size`, `state` |
 | `Toolbar` | `layout`, `wrap`; slots include `ToolbarSearch`, `ToolbarSelect`, `ToolbarButton`, `ToolbarBadge` |
 | `Tooltip` | `variant`, `size`, `pointerPosition`, `showPointer`, `supportText`, shortcut/close slots |
 | `Checkbox` | Radix checkbox props, plus `CheckboxCard` for labeled card layouts |

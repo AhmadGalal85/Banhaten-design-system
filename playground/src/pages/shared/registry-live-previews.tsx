@@ -12,8 +12,10 @@ import { CardDemo } from "../../../../registry/examples/card-demo"
 import { CheckboxDemo } from "../../../../registry/examples/checkbox-demo"
 import { DatePickerDemo } from "../../../../registry/examples/date-picker-demo"
 import { DividerDemo } from "../../../../registry/examples/divider-demo"
+import { FieldDemo } from "../../../../registry/examples/field-demo"
 import { InputOTPDemo } from "../../../../registry/examples/input-otp-demo"
 import { InputDemo } from "../../../../registry/examples/input-demo"
+import { LabelDemo } from "../../../../registry/examples/label-demo"
 import { MenuDemo } from "../../../../registry/examples/menu-demo"
 import { ModalDemo } from "../../../../registry/examples/modal-demo"
 import { PaginationDemo } from "../../../../registry/examples/pagination-demo"
@@ -23,12 +25,14 @@ import { ProgressSliderDemo } from "../../../../registry/examples/progress-slide
 import { RadioCardDemo } from "../../../../registry/examples/radio-card-demo"
 import { RadioGroupDemo } from "../../../../registry/examples/radio-group-demo"
 import { SelectDemo } from "../../../../registry/examples/select-demo"
+import { SheetDemo } from "../../../../registry/examples/sheet-demo"
 import { SkeletonDemo } from "../../../../registry/examples/skeleton-demo"
 import { SliderDemo } from "../../../../registry/examples/slider-demo"
 import { SocialButtonDemo } from "../../../../registry/examples/social-button-demo"
 import { SpinnerDemo } from "../../../../registry/examples/spinner-demo"
 import { TagDemo } from "../../../../registry/examples/tag-demo"
 import { TextareaDemo } from "../../../../registry/examples/textarea-demo"
+import { ToastDemo } from "../../../../registry/examples/toast-demo"
 import { ToggleDemo } from "../../../../registry/examples/toggle-demo"
 import { ToolbarDemo } from "../../../../registry/examples/toolbar-demo"
 import { TooltipDemo } from "../../../../registry/examples/tooltip-demo"
@@ -78,8 +82,10 @@ const livePreviewComponents: Record<string, React.ComponentType> = {
   checkbox: CheckboxDemo,
   "date-picker": DatePickerDemo,
   divider: DividerDemo,
+  field: FieldDemo,
   input: InputDemo,
   "input-otp": InputOTPDemo,
+  label: LabelDemo,
   menu: MenuDemo,
   modal: ModalDemo,
   pagination: PaginationDemo,
@@ -89,12 +95,14 @@ const livePreviewComponents: Record<string, React.ComponentType> = {
   "radio-card": RadioCardDemo,
   "radio-group": RadioGroupDemo,
   select: SelectDemo,
+  sheet: SheetDemo,
   skeleton: SkeletonDemo,
   slider: SliderDemo,
   "social-button": SocialButtonDemo,
   spinner: SpinnerDemo,
   tag: TagDemo,
   textarea: TextareaDemo,
+  toast: ToastDemo,
   toggle: ToggleDemo,
   toolbar: ToolbarDemo,
   tooltip: TooltipDemo,

@@ -733,6 +733,69 @@
       ],
       "examples": ["examples/input-demo.tsx"]
     },
+    "label": {
+      "description": "Radix Label-backed accessible label primitive with required markers, optional text, tone variants, disabled state styling, and RTL-safe copy.",
+      "dependencies": {
+        "@radix-ui/react-label": "^2.1.11",
+        "class-variance-authority": "^0.7.1"
+      },
+      "parts": ["Label"],
+      "tones": ["default", "subtle", "danger"],
+      "features": ["required marker", "optional text", "disabled styling"],
+      "rtl": {
+        "inheritsDirection": true,
+        "textDirection": "Label and optional text use dir=\"auto\" so Arabic and English labels resolve naturally.",
+        "spacing": "Uses logical inline spacing between label text, required marker, and optional text."
+      },
+      "files": [
+        {
+          "source": "components/label.tsx",
+          "target": "{{ui}}/label.tsx"
+        }
+      ],
+      "examples": ["examples/label-demo.tsx"]
+    },
+    "field": {
+      "description": "Accessible form field composition with label, control slot, description, error message, grouped fields, fieldsets, validation state, and responsive or horizontal layout.",
+      "dependencies": {
+        "@radix-ui/react-slot": "^1.2.3"
+      },
+      "registryDependencies": ["label"],
+      "parts": [
+        "Field",
+        "FieldLabel",
+        "FieldControl",
+        "FieldDescription",
+        "FieldError",
+        "FieldGroup",
+        "FieldSet",
+        "FieldLegend",
+        "FieldContent"
+      ],
+      "orientations": ["vertical", "horizontal", "responsive"],
+      "states": ["default", "invalid", "disabled"],
+      "features": [
+        "generated ids",
+        "control slot",
+        "description text",
+        "error text",
+        "field groups",
+        "validation mapping"
+      ],
+      "rtl": {
+        "inheritsDirection": true,
+        "layout": "Vertical, horizontal, and responsive layouts use CSS grid and logical text alignment so field rows mirror naturally.",
+        "textDirection": "Labels, descriptions, and errors use dir=\"auto\" through Label and field text parts.",
+        "semantics": "FieldControl wires the generated control id, invalid state, disabled announcement, and description/error ids into the child control."
+      },
+      "files": [
+        {
+          "source": "components/field.tsx",
+          "target": "{{ui}}/field.tsx"
+        }
+      ],
+      "examples": ["examples/field-demo.tsx"]
+    },
     "input-otp": {
       "description": "One-time passcode input composed from the Banhaten Input surface, control typography, labels, helper text, tokenized slot gaps, paste handling, grouped slots, masked values, and RTL-aware keyboard navigation.",
       "dependencies": {
@@ -815,6 +878,52 @@
         }
       ],
       "examples": ["examples/select-demo.tsx"]
+    },
+    "sheet": {
+      "description": "Radix Dialog-based edge panel with logical start/end placement, top and bottom placement, size variants, overlay, close control, header, body, footer, and RTL-safe layout.",
+      "dependencies": {
+        "@radix-ui/react-dialog": "^1.1.16",
+        "class-variance-authority": "^0.7.1",
+        "lucide-react": "^1.17.0"
+      },
+      "registryDependencies": ["button"],
+      "parts": [
+        "Sheet",
+        "SheetTrigger",
+        "SheetContent",
+        "SheetHeader",
+        "SheetTitle",
+        "SheetDescription",
+        "SheetBody",
+        "SheetFooter",
+        "SheetClose",
+        "SheetCloseButton",
+        "SheetOverlay",
+        "SheetPortal"
+      ],
+      "sides": ["start", "end", "top", "bottom"],
+      "sizes": ["sm", "default", "lg"],
+      "features": [
+        "focus trap",
+        "outside dismissal",
+        "Escape dismissal",
+        "logical sides",
+        "scrollable body",
+        "footer actions"
+      ],
+      "rtl": {
+        "inheritsDirection": true,
+        "placement": "Use side=\"start\" and side=\"end\" for logical placement; CSS start/end edges mirror under RTL.",
+        "textDirection": "Title and description use dir=\"auto\" for Arabic and English copy.",
+        "semantics": "Radix Dialog handles modal semantics, focus trapping, and dismissal."
+      },
+      "files": [
+        {
+          "source": "components/sheet.tsx",
+          "target": "{{ui}}/sheet.tsx"
+        }
+      ],
+      "examples": ["examples/sheet-demo.tsx"]
     },
     "autocomplete": {
       "description": "Composable autocomplete and combobox field built from Banhaten Input, Select menu items, and Tag selections with filtering, single or multiple selection, keyboard navigation, error/disabled states, and RTL-safe layout.",
@@ -1073,6 +1182,34 @@
         }
       ],
       "examples": ["examples/spinner-demo.tsx"]
+    },
+    "toast": {
+      "description": "Sonner-style transient feedback primitive with Banhaten token styling, success, danger, warning, info, and default intents, action slot support, and logical RTL placement.",
+      "dependencies": {
+        "sonner": "^2.0.7"
+      },
+      "parts": ["Toaster", "toast"],
+      "intents": ["default", "success", "danger", "warning", "info"],
+      "sides": ["start", "end"],
+      "features": [
+        "semantic shortcuts",
+        "action slot",
+        "close button",
+        "logical placement",
+        "toast promise support"
+      ],
+      "rtl": {
+        "inheritsDirection": true,
+        "placement": "side=\"end\" resolves to top-right in LTR and top-left in RTL; side=\"start\" resolves to the opposite edge.",
+        "textDirection": "Toast content inherits the Toaster direction and uses tokenized typography classes."
+      },
+      "files": [
+        {
+          "source": "components/toast.tsx",
+          "target": "{{ui}}/toast.tsx"
+        }
+      ],
+      "examples": ["examples/toast-demo.tsx"]
     },
     "activity-feed": {
       "description": "Expanded activity feed composition with avatar indicators, status dots, captions, action buttons, slot rows, timestamps, links, and RTL copy.",

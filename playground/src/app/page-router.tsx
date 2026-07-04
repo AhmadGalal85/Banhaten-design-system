@@ -14,8 +14,10 @@ import { CardPage as CardComponentPage } from "../pages/CardPage"
 import { CheckboxPage as CheckboxComponentPage } from "../pages/CheckboxPage"
 import { DatePickerPage as DatePickerComponentPage } from "../pages/DatePickerPage"
 import { DividerPage as DividerComponentPage } from "../pages/DividerPage"
+import { FieldPage as FieldComponentPage } from "../pages/FieldPage"
 import { InputOtpPage as InputOtpComponentPage } from "../pages/InputOtpPage"
 import { InputPage as InputComponentPage } from "../pages/InputPage"
+import { LabelPage as LabelComponentPage } from "../pages/LabelPage"
 import { MenuPage as MenuComponentPage } from "../pages/MenuPage"
 import { ModalPage as ModalComponentPage } from "../pages/ModalPage"
 import { PaginationPage as PaginationComponentPage } from "../pages/PaginationPage"
@@ -25,12 +27,14 @@ import { ProgressSliderPage as ProgressSliderComponentPage } from "../pages/Prog
 import { RadioCardPage as RadioCardComponentPage } from "../pages/RadioCardPage"
 import { RadioGroupPage as RadioGroupComponentPage } from "../pages/RadioGroupPage"
 import { SelectPage as SelectComponentPage } from "../pages/SelectPage"
+import { SheetPage as SheetComponentPage } from "../pages/SheetPage"
 import { SkeletonPage as SkeletonComponentPage } from "../pages/SkeletonPage"
 import { SliderPage as SliderComponentPage } from "../pages/SliderPage"
 import { SocialButtonPage as SocialButtonComponentPage } from "../pages/SocialButtonPage"
 import { SpinnerPage as SpinnerComponentPage } from "../pages/SpinnerPage"
 import { TagPage as TagComponentPage } from "../pages/TagPage"
 import { TextareaPage as TextareaComponentPage } from "../pages/TextareaPage"
+import { ToastPage as ToastComponentPage } from "../pages/ToastPage"
 import { TogglePage as ToggleComponentPage } from "../pages/TogglePage"
 import { ToolbarPage as ToolbarComponentPage } from "../pages/ToolbarPage"
 import { TooltipPage as TooltipComponentPage } from "../pages/TooltipPage"
@@ -145,10 +149,13 @@ const staticPageRoutes = {
   select: ({ direction, tokens }) => (
     <SelectComponentPage direction={direction} tokens={tokens} />
   ),
+  sheet: () => <SheetComponentPage />,
   skeleton: () => <SkeletonComponentPage />,
   "date-picker": ({ direction, tokens }) => (
     <DatePickerComponentPage direction={direction} tokens={tokens} />
   ),
+  field: () => <FieldComponentPage />,
+  label: () => <LabelComponentPage />,
   slider: ({ direction, tokens }) => (
     <SliderComponentPage direction={direction} tokens={tokens} />
   ),
@@ -162,6 +169,7 @@ const staticPageRoutes = {
   textarea: ({ direction, tokens }) => (
     <TextareaComponentPage direction={direction} tokens={tokens} />
   ),
+  toast: () => <ToastComponentPage />,
   badge: ({ tokens }) => <BadgeComponentPage tokens={tokens} />,
   tag: ({ direction, tokens }) => (
     <TagComponentPage direction={direction} tokens={tokens} />
