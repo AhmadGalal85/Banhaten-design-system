@@ -18,7 +18,7 @@
     "build": "npm --prefix playground ci --include=dev --include=optional && npm --prefix playground run build",
     "build:railway": "npm --prefix playground ci --include=dev --include=optional && npm --prefix playground run build:railway",
     "start": "node playground/scripts/serve-static.mjs playground/dist",
-    "check": "node --check src/cli/index.js && npm run cli:test && npm run tokens:check && npm run registry:check && npm run playground:test",
+    "check": "node --check src/cli/index.js && npm run cli:test && npm run tokens:check && npm run registry:check && npm run docs:check && npm run playground:test",
     "cli:test": "node scripts/cli-integration-test.mjs",
     "playground:build": "npm --prefix playground run build",
     "playground:dev": "npm --prefix playground run dev",
@@ -26,6 +26,7 @@
     "registry:check": "node scripts/check-registry-mirrors.mjs",
     "registry:sync": "node scripts/check-registry-mirrors.mjs --write",
     "components:tokens:check": "node scripts/check-component-token-usage.mjs",
+    "docs:check": "node scripts/check-component-docs.mjs",
     "smoke": "node src/cli/index.js list",
     "tokens:build": "node scripts/generate-token-css.mjs --write",
     "tokens:check": "node scripts/generate-token-css.mjs --check && node scripts/check-token-contract.mjs && npm run components:tokens:check"
