@@ -114,7 +114,7 @@ function parseArgs(argv) {
     }
 
     const next = argv[index + 1]
-    if ((key === "cwd" || key === "out") && next && !next.startsWith("-")) {
+    if (key === "cwd" && next && !next.startsWith("-")) {
       flags[key] = next
       index += 1
       continue
