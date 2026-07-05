@@ -198,7 +198,7 @@
 }
 
 .ds-tabs--rtl .ds-tabs__tab {
-  text-align: right;
+  text-align: start;
 }
 
 .ds-tabs--rtl {
