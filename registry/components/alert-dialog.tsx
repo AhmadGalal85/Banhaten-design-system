@@ -234,12 +234,12 @@ const AlertDialogAction = React.forwardRef<
   HTMLButtonElement,
   AlertDialogActionProps
 >(function AlertDialogAction(
-  { children = "Confirm", size = "sm", variant = "danger", ...props },
+  { asChild = false, children = "Confirm", size = "sm", variant = "danger", ...props },
   ref
 ) {
   return (
     <AlertDialogPrimitive.Action asChild>
-      <Button ref={ref} size={size} variant={variant} {...props}>
+      <Button asChild={asChild} ref={ref} size={size} variant={variant} {...props}>
         {children}
       </Button>
     </AlertDialogPrimitive.Action>
@@ -250,12 +250,12 @@ const AlertDialogCancel = React.forwardRef<
   HTMLButtonElement,
   AlertDialogCancelProps
 >(function AlertDialogCancel(
-  { children = "Cancel", size = "sm", variant = "soft", ...props },
+  { asChild = false, children = "Cancel", size = "sm", variant = "soft", ...props },
   ref
 ) {
   return (
     <AlertDialogPrimitive.Cancel asChild>
-      <Button ref={ref} size={size} variant={variant} {...props}>
+      <Button asChild={asChild} ref={ref} size={size} variant={variant} {...props}>
         {children}
       </Button>
     </AlertDialogPrimitive.Cancel>

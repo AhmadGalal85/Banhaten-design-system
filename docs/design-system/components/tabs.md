@@ -1,6 +1,6 @@
 # Tabs
 
-Tabs is currently an expanded-tier local navigation composition with underline, segmented, and rounded treatments across size, full-width behavior, controlled state, LTR, and RTL.
+Tabs is a Radix-backed local navigation primitive with underline, segmented, and rounded treatments across size, full-width behavior, controlled state, LTR, and RTL.
 
 ## API
 
@@ -22,7 +22,7 @@ Tabs is currently an expanded-tier local navigation composition with underline, 
 
 ## Token Contract
 
-Tabs uses expanded-tier tab CSS variables for sizes, spacing, border, radius, active indicators, surfaces, and content states. It should be promoted to core only after the interaction contract is Radix-backed.
+Tabs uses Banhaten tab CSS variables for sizes, spacing, border, radius, active indicators, surfaces, and content states.
 
 ## RTL
 
@@ -30,4 +30,4 @@ Tabs accepts `dir="rtl"` and mirrors layout through inherited direction. Labels 
 
 ## Accessibility
 
-The current expanded implementation renders tab roles and selected state. The public core version should use Radix Tabs so keyboard behavior, roving focus, and panel relationships are complete.
+Tabs uses Radix Tabs so keyboard behavior, roving focus, activation mode, trigger state, and panel relationships come from the primitive.

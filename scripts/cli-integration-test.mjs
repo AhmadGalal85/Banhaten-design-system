@@ -121,10 +121,10 @@ export default defineConfig({
 
   const pageHeaderResult = await runCli("add", "page-header", "--cwd", tempRoot)
   assert.match(pageHeaderResult.stdout, /Added page-header/)
-  assert.match(pageHeaderResult.stdout, /wrote src\/components\/ui\/expanded\/Tabs\.tsx/)
+  assert.match(pageHeaderResult.stdout, /wrote src\/components\/ui\/tabs\.tsx/)
   assert.match(pageHeaderResult.stdout, /wrote src\/components\/ui\/expanded\/PageHeader\.tsx/)
 
-  await fs.access(path.join(tempRoot, "src", "components", "ui", "expanded", "tabs.css"))
+  await fs.access(path.join(tempRoot, "src", "components", "ui", "tabs.css"))
   await fs.access(path.join(tempRoot, "src", "components", "ui", "expanded", "pageHeader.css"))
 
   const objectConfigRoot = path.join(tempRoot, "object-config")

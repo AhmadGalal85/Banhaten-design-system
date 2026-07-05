@@ -1,0 +1,22 @@
+import {
+  ResizableHandle,
+  ResizablePanel,
+  ResizablePanelGroup,
+} from "@/components/ui/resizable"
+
+export function ResizableDemo() {
+  return (
+    <ResizablePanelGroup
+      direction="horizontal"
+      className="h-48 rounded-xl border border-[var(--bh-border-subtle)]"
+    >
+      <ResizablePanel defaultSize={35}>
+        <div className="flex size-full items-center justify-center text-sm">Sidebar</div>
+      </ResizablePanel>
+      <ResizableHandle withHandle />
+      <ResizablePanel defaultSize={65}>
+        <div className="flex size-full items-center justify-center text-sm">Content</div>
+      </ResizablePanel>
+    </ResizablePanelGroup>
+  )
+}

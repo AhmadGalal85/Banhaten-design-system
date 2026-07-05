@@ -1,11 +1,19 @@
 "use client"
 
 import * as React from "react"
-import * as AlertDialogPrimitive from "@radix-ui/react-alert-dialog"
 import * as DialogPrimitive from "@radix-ui/react-dialog"
 import { cva, type VariantProps } from "class-variance-authority"
 import { InfoIcon, TriangleAlertIcon, XIcon } from "lucide-react"
 
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogTitle,
+  type AlertDialogContentProps,
+} from "@/components/ui/alert-dialog"
 import { Button, type ButtonProps } from "@/components/ui/button"
 import { Checkbox, type CheckboxProps } from "@/components/ui/checkbox"
 import { Spinner } from "@/components/ui/spinner"
@@ -86,9 +94,7 @@ type ModalHeaderIconProps = React.ComponentProps<"span"> & {
 type ModalCloseButtonProps = React.ComponentProps<"button"> & {
   label?: string
 }
-type ConfirmModalContentProps = React.ComponentPropsWithoutRef<
-  typeof AlertDialogPrimitive.Content
->
+type ConfirmModalContentProps = AlertDialogContentProps
 type ModalFooterCheckboxProps = Omit<React.ComponentProps<"div">, "children"> & {
   checked?: CheckboxProps["checked"]
   defaultChecked?: CheckboxProps["defaultChecked"]
@@ -272,50 +278,6 @@ const ModalDescription = React.forwardRef<
   )
 })
 
-const ConfirmModalOverlay = React.forwardRef<
-  React.ElementRef<typeof AlertDialogPrimitive.Overlay>,
-  React.ComponentPropsWithoutRef<typeof AlertDialogPrimitive.Overlay>
->(function ConfirmModalOverlay({ className, ...props }, ref) {
-  return (
-    <AlertDialogPrimitive.Overlay
-      data-slot="modal-overlay"
-      ref={ref}
-      className={cn("fixed inset-0 z-[var(--bh-z-overlay)] bg-[var(--bh-bg-backdrop)]", className)}
-      {...props}
-    />
-  )
-})
-
-const ConfirmModalTitle = React.forwardRef<
-  React.ElementRef<typeof AlertDialogPrimitive.Title>,
-  React.ComponentPropsWithoutRef<typeof AlertDialogPrimitive.Title>
->(function ConfirmModalTitle({ className, dir = "auto", ...props }, ref) {
-  return (
-    <AlertDialogPrimitive.Title
-      data-slot="modal-title"
-      dir={dir}
-      ref={ref}
-      className={cn(modalTitleClassName, className)}
-      {...props}
-    />
-  )
-})
-
-const ConfirmModalDescription = React.forwardRef<
-  React.ElementRef<typeof AlertDialogPrimitive.Description>,
-  React.ComponentPropsWithoutRef<typeof AlertDialogPrimitive.Description>
->(function ConfirmModalDescription({ className, dir = "auto", ...props }, ref) {
-  return (
-    <AlertDialogPrimitive.Description
-      data-slot="modal-description"
-      dir={dir}
-      ref={ref}
-      className={cn(modalDescriptionClassName, className)}
-      {...props}
-    />
-  )
-})
-
 const ConfirmModalCloseButton = React.forwardRef<
   HTMLButtonElement,
   ModalCloseButtonProps
@@ -324,7 +286,7 @@ const ConfirmModalCloseButton = React.forwardRef<
   ref
 ) {
   return (
-    <AlertDialogPrimitive.Cancel asChild>
+    <AlertDialogCancel asChild>
       <button
         aria-label={label}
         data-slot="modal-close"
@@ -344,7 +306,7 @@ const ConfirmModalCloseButton = React.forwardRef<
           />
         )}
       </button>
-    </AlertDialogPrimitive.Cancel>
+    </AlertDialogCancel>
   )
 })
 
@@ -750,69 +712,71 @@ function ConfirmModal({
   )
 
   return (
-    <AlertDialogPrimitive.Root {...rootProps}>
-      <AlertDialogPrimitive.Portal>
-        <ConfirmModalOverlay className={overlayClassName} />
-        <AlertDialogPrimitive.Content
-          data-intent={intent}
-          data-size={size}
-          data-slot="confirm-modal"
-          dir={dir}
-          className={cn(modalContentVariants({ size, className }))}
-          onEscapeKeyDown={handleEscapeKeyDown}
-          onOpenAutoFocus={handleOpenAutoFocus}
-          {...props}
-        >
-          <ModalHeader>
-            {showIcon ? (
-              <ModalHeaderIcon intent={intent}>
-                {intent === "default" ? (
-                  <InfoIcon
-                    className="size-[var(--bh-space-3xl-16)]"
-                    strokeWidth={2}
-                  />
-                ) : (
-                  <TriangleAlertIcon
-                    className="size-[var(--bh-space-3xl-16)]"
-                    strokeWidth={2}
-                  />
-                )}
-              </ModalHeaderIcon>
-            ) : null}
-            <ConfirmModalTitle>{resolvedTitle}</ConfirmModalTitle>
-            {showCloseButton ? <ConfirmModalCloseButton /> : null}
-          </ModalHeader>
-          <ModalBody>
-            {children ?? (
-              <ConfirmModalDescription>
-                {resolvedDescription}
-              </ConfirmModalDescription>
-            )}
-          </ModalBody>
-          {showDivider ? <ModalDivider /> : null}
-          {showFooter ? (
-            <ModalFooter>
-              <ModalActions>
-                {cancelAction && closeOnCancel ? (
-                  <AlertDialogPrimitive.Cancel asChild>
-                    {cancelAction}
-                  </AlertDialogPrimitive.Cancel>
-                ) : (
-                  cancelAction
-                )}
-                {closeOnConfirm ? (
-                  <AlertDialogPrimitive.Action asChild>
-                    {confirmAction}
-                  </AlertDialogPrimitive.Action>
-                ) : (
-                  confirmAction
-                )}
-              </ModalActions>
-            </ModalFooter>
+    <AlertDialog {...rootProps}>
+      <AlertDialogContent
+        data-intent={intent}
+        data-size={size}
+        data-slot="confirm-modal"
+        dir={dir}
+        className={cn(modalContentVariants({ size, className }))}
+        overlayClassName={overlayClassName}
+        onEscapeKeyDown={handleEscapeKeyDown}
+        onOpenAutoFocus={handleOpenAutoFocus}
+        {...props}
+      >
+        <ModalHeader>
+          {showIcon ? (
+            <ModalHeaderIcon intent={intent}>
+              {intent === "default" ? (
+                <InfoIcon
+                  className="size-[var(--bh-space-3xl-16)]"
+                  strokeWidth={2}
+                />
+              ) : (
+                <TriangleAlertIcon
+                  className="size-[var(--bh-space-3xl-16)]"
+                  strokeWidth={2}
+                />
+              )}
+            </ModalHeaderIcon>
           ) : null}
-        </AlertDialogPrimitive.Content>
-      </AlertDialogPrimitive.Portal>
-    </AlertDialogPrimitive.Root>
+          <AlertDialogTitle
+            data-slot="modal-title"
+            className={modalTitleClassName}
+          >
+            {resolvedTitle}
+          </AlertDialogTitle>
+          {showCloseButton ? <ConfirmModalCloseButton /> : null}
+        </ModalHeader>
+        <ModalBody>
+          {children ?? (
+            <AlertDialogDescription
+              data-slot="modal-description"
+              className={modalDescriptionClassName}
+            >
+              {resolvedDescription}
+            </AlertDialogDescription>
+          )}
+        </ModalBody>
+        {showDivider ? <ModalDivider /> : null}
+        {showFooter ? (
+          <ModalFooter>
+            <ModalActions>
+              {cancelAction && closeOnCancel ? (
+                <AlertDialogCancel asChild>{cancelAction}</AlertDialogCancel>
+              ) : (
+                cancelAction
+              )}
+              {closeOnConfirm ? (
+                <AlertDialogAction asChild>{confirmAction}</AlertDialogAction>
+              ) : (
+                confirmAction
+              )}
+            </ModalActions>
+          </ModalFooter>
+        ) : null}
+      </AlertDialogContent>
+    </AlertDialog>
   )
 }
 
