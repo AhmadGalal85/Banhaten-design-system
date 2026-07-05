@@ -1162,6 +1162,28 @@
   --shadow-component-danger-focus-stroke: 0px 0px 0px var(--bh-border-width-default) var(--bh-border-focus-danger), 0px 0px 0px calc(var(--bh-border-width-default) + var(--bh-focus-ring-width)) color-mix(in srgb, var(--bh-border-focus-danger) 30%, transparent);
   --shadow-component-focus-ring: 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 30%, transparent);
   --shadow-component-focus-stroke: 0px 0px 0px var(--bh-border-width-default) var(--bh-border-focus), 0px 0px 0px calc(var(--bh-border-width-default) + var(--bh-focus-ring-width)) color-mix(in srgb, var(--bh-border-focus) 30%, transparent);
+  --bh-sidebar-bg: var(--bh-bg-raised);
+  --bh-sidebar-bg-collapsed: var(--bh-bg-default);
+  --bh-sidebar-border: var(--bh-border-subtle);
+  --bh-sidebar-icon-size: var(--bh-space-5xl-24);
+  --bh-sidebar-item-bg-active: var(--bh-interactive-soft-default);
+  --bh-sidebar-item-bg-hover: var(--bh-interactive-ghost-hover);
+  --bh-sidebar-item-content: var(--bh-content-subtle);
+  --bh-sidebar-item-content-active: var(--bh-content-default);
+  --bh-sidebar-item-gap: var(--bh-space-md-8);
+  --bh-sidebar-item-height: var(--bh-space-7xl-40);
+  --bh-sidebar-item-padding-x: var(--bh-space-xl-12);
+  --bh-sidebar-padding: var(--bh-space-3xl-16);
+  --bh-sidebar-rail-width: 16px;
+  --bh-sidebar-section-gap: var(--bh-space-3xl-16);
+  --bh-sidebar-width: 280px;
+  --bh-sidebar-width-collapsed: 72px;
+  --shadow-sidebar: inset calc(var(--bh-border-width-default) * -1) 0px 0px 0px var(--bh-sidebar-border), var(--shadow-component-surface);
+  --bh-chart-1: var(--bh-content-brand-default);
+  --bh-chart-2: var(--bh-content-success-default);
+  --bh-chart-3: var(--bh-content-warning-default);
+  --bh-chart-4: var(--bh-content-danger-default);
+  --bh-chart-5: var(--bh-content-info-default);
 
 }
 

@@ -27,6 +27,8 @@ export function componentAliasDeclarations() {
     ...inputAliasDeclarations(),
     ...sliderAliasDeclarations(),
     ...textareaAliasDeclarations(),
+    ...sidebarAliasDeclarations(),
+    ...chartAliasDeclarations(),
     ...expandedComponentAliasDeclarations(),
   ];
 }
@@ -706,6 +708,38 @@ function textareaAliasDeclarations() {
     ["--bh-textarea-tag-avatar-size", space("3xl-16")],
     ["--bh-textarea-tag-height", space("5xl-24")],
     ["--bh-textarea-width", space("18xl-320")],
+  ];
+}
+
+function sidebarAliasDeclarations() {
+  return [
+    ["--bh-sidebar-width", px(280)],
+    ["--bh-sidebar-width-collapsed", px(72)],
+    ["--bh-sidebar-rail-width", px(16)],
+    ["--bh-sidebar-item-height", space("7xl-40")],
+    ["--bh-sidebar-icon-size", space("5xl-24")],
+    ["--bh-sidebar-padding", space("3xl-16")],
+    ["--bh-sidebar-section-gap", space("3xl-16")],
+    ["--bh-sidebar-item-gap", space("md-8")],
+    ["--bh-sidebar-item-padding-x", space("xl-12")],
+    ["--bh-sidebar-bg", "var(--bh-bg-raised)"],
+    ["--bh-sidebar-bg-collapsed", "var(--bh-bg-default)"],
+    ["--bh-sidebar-border", "var(--bh-border-subtle)"],
+    ["--bh-sidebar-item-bg-active", "var(--bh-interactive-soft-default)"],
+    ["--bh-sidebar-item-bg-hover", "var(--bh-interactive-ghost-hover)"],
+    ["--bh-sidebar-item-content", "var(--bh-content-subtle)"],
+    ["--bh-sidebar-item-content-active", "var(--bh-content-default)"],
+    ["--shadow-sidebar", "inset calc(var(--bh-border-width-default) * -1) 0px 0px 0px var(--bh-sidebar-border), var(--shadow-component-surface)"],
+  ];
+}
+
+function chartAliasDeclarations() {
+  return [
+    ["--bh-chart-1", "var(--bh-content-brand-default)"],
+    ["--bh-chart-2", "var(--bh-content-success-default)"],
+    ["--bh-chart-3", "var(--bh-content-warning-default)"],
+    ["--bh-chart-4", "var(--bh-content-danger-default)"],
+    ["--bh-chart-5", "var(--bh-content-info-default)"],
   ];
 }
 
