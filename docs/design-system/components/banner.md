@@ -67,3 +67,19 @@ The component consumes Banhaten semantic tokens and component aliases. Do not ha
 - Link, action, and close affordances are real buttons.
 - The input variant uses a real text input with an `aria-label`.
 - RTL is controlled through `dir="rtl"` so icon, text, action, input, and close placement mirror logically.
+
+## Install
+
+```bash
+npx banhaten add banner
+```
+
+## Examples
+
+Primary registry example: `examples/expanded/banner-demo.tsx`.
+
+Open the live component page or run `npx banhaten docs banner` to inspect source files, install command, and examples.
+
+## RTL Rules
+
+This component has no special RTL contract beyond inherited document direction and logical spacing.

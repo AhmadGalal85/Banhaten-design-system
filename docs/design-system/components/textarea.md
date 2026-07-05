@@ -28,3 +28,21 @@ Textarea uses `text-start`, inherited direction, and logical field layout. Label
 ## Accessibility
 
 Connect labels and helper/error text through component props. Use visible error text with `hasError` rather than color alone.
+
+## Install
+
+```bash
+npx banhaten add textarea
+```
+
+## Examples
+
+Primary registry example: `examples/textarea-demo.tsx`.
+
+Open the live component page or run `npx banhaten docs textarea` to inspect source files, install command, and examples.
+
+## RTL Rules
+
+- `inheritsDirection`: true
+- `textAlignment`: Uses text-start and dir="auto" so Arabic and English content align naturally.
+- `spacing`: Uses inherited direction and flex order so labels, helper icons, and tag chips mirror without physical left/right rules.

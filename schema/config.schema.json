@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:banhaten:schema:config",
+  "title": "Banhaten CLI config",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "style": {
+      "type": "string",
+      "default": "default"
+    },
+    "tsx": {
+      "type": "boolean",
+      "default": true
+    },
+    "tailwind": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "css": {
+          "type": "string",
+          "description": "Path to the global CSS file that imports Tailwind and receives Banhaten tokens."
+        }
+      }
+    },
+    "aliases": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ui": {
+          "type": "string",
+          "description": "Import alias where Banhaten UI components are installed."
+        },
+        "utils": {
+          "type": "string",
+          "description": "Import alias for the cn utility file."
+        },
+        "hooks": {
+          "type": "string",
+          "description": "Import alias for generated hooks."
+        }
+      }
+    }
+  }
+}

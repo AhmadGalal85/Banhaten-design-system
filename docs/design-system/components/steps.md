@@ -35,3 +35,29 @@ Steps show progress through a sequential task. The implementation follows the Fi
 - Vertical slot content is `76px` tall with the purple subtle background and dashed purple border.
 - Action buttons are `36px` tall with the design-system primary and secondary treatment.
 - RTL mirrors marker placement, text alignment, support text order, and horizontal connector direction.
+
+## Install
+
+```bash
+npx banhaten add steps
+```
+
+## Examples
+
+Primary registry example: `examples/expanded/steps-demo.tsx`.
+
+Open the live component page or run `npx banhaten docs steps` to inspect source files, install command, and examples.
+
+## Token Contract
+
+Component styles must resolve through Banhaten semantic tokens, component aliases, or documented exception-ledger values.
+Do not add raw colors, pixel values, opacity utilities, z-index values, durations, or shadow literals directly to component source.
+Covered source files: `components/expanded/steps.css`, `components/expanded/Steps.tsx`.
+
+## RTL Rules
+
+This component has no special RTL contract beyond inherited document direction and logical spacing.
+
+## Accessibility
+
+Keep native semantics, accessible names, keyboard reachability, focus-visible treatment, and status/error announcements intact when composing this component.

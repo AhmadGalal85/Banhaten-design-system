@@ -28,3 +28,21 @@ Radix receives the inherited `dir` attribute for keyboard and value direction. T
 ## Accessibility
 
 Provide an accessible name through `aria-label` or `aria-labelledby`. Use `aria-valuetext` when the numeric value needs domain-specific phrasing.
+
+## Install
+
+```bash
+npx banhaten add progress-slider
+```
+
+## Examples
+
+Primary registry example: `examples/progress-slider-demo.tsx`.
+
+Open the live component page or run `npx banhaten docs progress-slider` to inspect source files, install command, and examples.
+
+## RTL Rules
+
+- `inheritsDirection`: true
+- `valueDirection`: Radix Slider handles direction and keyboard behavior through the inherited dir attribute; the fill stays anchored to the logical start edge.
+- `spacing`: Uses tokenized pill geometry and logical direction through Radix.

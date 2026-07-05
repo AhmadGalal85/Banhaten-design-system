@@ -27,3 +27,21 @@ When direction is RTL, platform labels default to Arabic where provided. Icon an
 ## Accessibility
 
 Icon-only social buttons must provide `aria-label`. Button text should name the provider and the action, such as `Continue with Google`.
+
+## Install
+
+```bash
+npx banhaten add social-button
+```
+
+## Examples
+
+Primary registry example: `examples/social-button-demo.tsx`.
+
+Open the live component page or run `npx banhaten docs social-button` to inspect source files, install command, and examples.
+
+## RTL Rules
+
+- `inheritsDirection`: true
+- `labels`: Defaults to the Arabic platform label when the document direction is RTL, and accepts an explicit label for nested RTL surfaces.
+- `spacing`: Uses logical label padding and flex gap so the icon/label order follows inherited direction.

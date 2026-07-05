@@ -27,3 +27,20 @@ Content inherits direction and uses logical text alignment.
 ## Accessibility
 
 Radix manages hover/focus timing and content relationships.
+
+## Install
+
+```bash
+npx banhaten add hover-card
+```
+
+## Examples
+
+Primary registry example: `examples/hover-card-demo.tsx`.
+
+Open the live component page or run `npx banhaten docs hover-card` to inspect source files, install command, and examples.
+
+## RTL Rules
+
+- `inheritsDirection`: true
+- `textDirection`: Content inherits direction and uses logical text alignment.

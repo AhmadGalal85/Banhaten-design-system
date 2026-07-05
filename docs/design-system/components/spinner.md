@@ -33,3 +33,29 @@ export function LoadingLabel() {
 - Use `Spinner` for ordinary button and inline loading.
 - Use `DynamicSpinner` when the loading state is prominent enough to benefit from variable arc motion.
 - Keep sizing token-based by setting `--bh-spinner-size` rather than hardcoding SVG geometry.
+
+## Install
+
+```bash
+npx banhaten add spinner
+```
+
+## Examples
+
+Primary registry example: `examples/spinner-demo.tsx`.
+
+Open the live component page or run `npx banhaten docs spinner` to inspect source files, install command, and examples.
+
+## Token Contract
+
+Component styles must resolve through Banhaten semantic tokens, component aliases, or documented exception-ledger values.
+Do not add raw colors, pixel values, opacity utilities, z-index values, durations, or shadow literals directly to component source.
+Covered source files: `components/spinner.tsx`.
+
+## RTL Rules
+
+This component has no special RTL contract beyond inherited document direction and logical spacing.
+
+## Accessibility
+
+Keep native semantics, accessible names, keyboard reachability, focus-visible treatment, and status/error announcements intact when composing this component.

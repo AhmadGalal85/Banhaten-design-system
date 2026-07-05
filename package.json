@@ -8,8 +8,23 @@
   },
   "files": [
     "src",
-    "registry",
-    "tokens",
+    "registry/index.json",
+    "registry/components",
+    "registry/examples",
+    "registry/hooks",
+    "registry/styles",
+    "registry/utils",
+    "registry/assets/activity-feed-avatar.png",
+    "registry/assets/avatars/avatar-01.jpg",
+    "registry/assets/images/art-01.jpg",
+    "registry.json",
+    "tokens/banhaten.tokens.json",
+    "tokens/Color mode.zip",
+    "tokens/Theme.zip",
+    "tokens/Numbers.zip",
+    "tokens/Radius.zip",
+    "schema",
+    "docs",
     "banhaten.config.example.json",
     "README.md",
     "LICENSE"
@@ -18,15 +33,18 @@
     "build": "npm --prefix playground ci --include=dev --include=optional && npm --prefix playground run build",
     "build:railway": "npm --prefix playground ci --include=dev --include=optional && npm --prefix playground run build:railway",
     "start": "node playground/scripts/serve-static.mjs playground/dist",
-    "check": "node --check src/cli/index.js && npm run cli:test && npm run tokens:check && npm run registry:check && npm run docs:check && npm run playground:test",
+    "check": "node --check src/cli/index.js && node --check scripts/generate-shadcn-registry.mjs && node --check scripts/normalize-component-docs.mjs && npm run cli:test && npm run tokens:check && npm run registry:check && npm run docs:check && npm run playground:test && npm run playground:audit",
     "cli:test": "node scripts/cli-integration-test.mjs",
     "playground:build": "npm --prefix playground run build",
     "playground:dev": "npm --prefix playground run dev",
     "playground:test": "npm --prefix playground run test",
-    "registry:check": "node scripts/check-registry-mirrors.mjs",
+    "playground:audit": "npm --prefix playground audit --audit-level=high",
+    "registry:check": "node scripts/check-registry-mirrors.mjs && node scripts/generate-shadcn-registry.mjs --check",
+    "registry:export": "node scripts/generate-shadcn-registry.mjs --write",
     "registry:sync": "node scripts/check-registry-mirrors.mjs --write",
     "components:tokens:check": "node scripts/check-component-token-usage.mjs",
-    "docs:check": "node scripts/check-component-docs.mjs",
+    "docs:check": "node scripts/check-component-docs.mjs && node scripts/normalize-component-docs.mjs",
+    "docs:normalize": "node scripts/normalize-component-docs.mjs --write",
     "smoke": "node src/cli/index.js list",
     "tokens:build": "node scripts/generate-token-css.mjs --write",
     "tokens:check": "node scripts/generate-token-css.mjs --check && node scripts/check-token-contract.mjs && npm run components:tokens:check"
@@ -56,10 +74,10 @@
   "bugs": {
     "url": "https://github.com/AhmadGalal85/Banhaten-design-system/issues"
   },
-  "homepage": "https://github.com/AhmadGalal85/Banhaten-design-system#readme",
+  "homepage": "https://github.com/AhmadGalal85/Banhaten-design-system/tree/main/docs",
   "directories": {
     "doc": "docs"
   },
   "devDependencies": {},
-  "author": ""
+  "author": "Ahmad Galal"
 }

@@ -43,6 +43,10 @@ export default defineConfig({
     "utf8"
   )
 
+  const versionResult = await runCli("--version")
+  const packageJsonSource = JSON.parse(await fs.readFile(path.join(repoRoot, "package.json"), "utf8"))
+  assert.equal(versionResult.stdout.trim(), packageJsonSource.version)
+
   const initResult = await runCli("init", "--cwd", tempRoot)
   assert.match(initResult.stdout, /Initialized Banhaten design system/)
   assert.match(initResult.stdout, /updated tsconfig\.app\.json/)
@@ -53,16 +57,40 @@ export default defineConfig({
 
   const viteConfig = await fs.readFile(path.join(tempRoot, "vite.config.ts"), "utf8")
   const globalCss = await fs.readFile(path.join(tempRoot, "src", "app", "globals.css"), "utf8")
+  const banhatenConfig = JSON.parse(await fs.readFile(path.join(tempRoot, "banhaten.config.json"), "utf8"))
   const packageJson = JSON.parse(await fs.readFile(path.join(tempRoot, "package.json"), "utf8"))
 
   assert.match(globalCss, /^@import "tailwindcss";/)
   assert.equal(globalCss.match(/@import "tailwindcss";/g).length, 1)
+  assert.equal(banhatenConfig.$schema, ".banhaten/schema/config.schema.json")
+  await fs.access(path.join(tempRoot, ".banhaten", "schema", "config.schema.json"))
+  await fs.access(path.join(tempRoot, ".banhaten", "schema", "registry.schema.json"))
+  await fs.access(path.join(tempRoot, ".banhaten", "schema", "tokens.schema.json"))
   assert.match(viteConfig, /from "node:url"/)
   assert.match(viteConfig, /from "@tailwindcss\/vite"/)
   assert.match(viteConfig, /"@": fileURLToPath\(new URL\("\.\/src", import\.meta\.url\)\)/)
   assert.match(viteConfig, /plugins: \[react\(\), tailwindcss\(\)\]/)
   assert.equal(packageJson.devDependencies.tailwindcss, "^4.0.0")
   assert.equal(packageJson.devDependencies["@tailwindcss/vite"], "^4.0.0")
+
+  const listJson = JSON.parse((await runCli("list", "--json")).stdout)
+  assert.ok(
+    listJson.components.some((component) => component.name === "button"),
+    "list --json must include button"
+  )
+
+  const searchJson = JSON.parse((await runCli("search", "button", "--json")).stdout)
+  assert.ok(
+    searchJson.matches.some((component) => component.name === "button"),
+    "search --json must include button"
+  )
+
+  const docsResult = await runCli("docs", "button")
+  assert.match(docsResult.stdout, /Install: npx banhaten add button/)
+  assert.match(docsResult.stdout, /docs\/design-system\/components\/button\.md/)
+
+  const viewResult = await runCli("view", "button")
+  assert.match(viewResult.stdout, /function Button/)
 
   const jsoncAliasRoot = path.join(tempRoot, "jsonc-alias")
   await writeMinimalProject(jsoncAliasRoot, {
@@ -96,6 +124,27 @@ export default defineConfig({
   const buttonPath = path.join(tempRoot, "src", "components", "ui", "button.tsx")
   const initialButton = await fs.readFile(buttonPath, "utf8")
   assert.match(initialButton, /function Button/)
+
+  const cssPath = path.join(tempRoot, "src", "app", "globals.css")
+  const initialTokenCss = await fs.readFile(cssPath, "utf8")
+  await fs.writeFile(
+    cssPath,
+    initialTokenCss.replace("--bh-font-family: Inter;", "--bh-font-family: Stale;"),
+    "utf8"
+  )
+
+  const tokenDiffResult = await runCli("diff", "button", "--cwd", tempRoot)
+  assert.match(tokenDiffResult.stdout, /would update src\/app\/globals\.css/)
+
+  const tokenUpdateResult = await runCli("update", "button", "--cwd", tempRoot)
+  assert.match(tokenUpdateResult.stdout, /updated src\/app\/globals\.css/)
+
+  const refreshedTokenCss = await fs.readFile(cssPath, "utf8")
+  assert.match(refreshedTokenCss, /--bh-font-family: Inter;/)
+  assert.doesNotMatch(refreshedTokenCss, /--bh-font-family: Stale;/)
+
+  const cleanUpdateResult = await runCli("update", "button", "--cwd", tempRoot)
+  assert.match(cleanUpdateResult.stdout, /kept src\/app\/globals\.css/)
 
   await fs.writeFile(buttonPath, `${initialButton}\n// stale local copy\n`, "utf8")
 
@@ -154,6 +203,46 @@ export default {
   assert.match(objectViteConfig, /"~": fileURLToPath\(new URL\("\.\/src", import\.meta\.url\)\)/)
   assert.match(objectViteConfig, /"@": fileURLToPath\(new URL\("\.\/src", import\.meta\.url\)\)/)
   assert.match(objectViteConfig, /plugins: \[tailwindcss\(\)\]/)
+
+  const pnpmRoot = path.join(tempRoot, "pnpm-project")
+  await writeMinimalProject(pnpmRoot, {
+    packageJson: {
+      name: "pnpm-project",
+      private: true,
+      packageManager: "pnpm@10.0.0",
+    },
+  })
+  const pnpmResult = await runCli("init", "--cwd", pnpmRoot)
+  assert.match(pnpmResult.stdout, /Next: run pnpm install/)
+
+  const staleSchemaRoot = path.join(tempRoot, "stale-schema-project")
+  await writeMinimalProject(staleSchemaRoot)
+  await fs.writeFile(
+    path.join(staleSchemaRoot, "banhaten.config.json"),
+    `{
+  "$schema": "https://banhaten.dev/schema/config.schema.json",
+  "style": "default",
+  "tsx": true,
+  "tailwind": {
+    "css": "src/app/globals.css"
+  },
+  "aliases": {
+    "ui": "@/components/ui",
+    "utils": "@/lib/utils",
+    "hooks": "@/hooks"
+  }
+}
+`,
+    "utf8"
+  )
+
+  const staleSchemaResult = await runCli("init", "--cwd", staleSchemaRoot)
+  assert.match(staleSchemaResult.stdout, /updated banhaten\.config\.json/)
+
+  const migratedConfig = JSON.parse(
+    await fs.readFile(path.join(staleSchemaRoot, "banhaten.config.json"), "utf8")
+  )
+  assert.equal(migratedConfig.$schema, ".banhaten/schema/config.schema.json")
 
   const unsupportedConfigRoot = path.join(tempRoot, "unsupported-config")
   await writeMinimalProject(unsupportedConfigRoot, {
@@ -218,7 +307,7 @@ async function runCliFailure(...args) {
   assert.fail(`expected CLI command to fail: ${args.join(" ")}`)
 }
 
-async function writeMinimalProject(root, { globalCss, tsconfig, viteConfig } = {}) {
+async function writeMinimalProject(root, { globalCss, packageJson, tsconfig, viteConfig } = {}) {
   await fs.mkdir(path.join(root, "src", "app"), { recursive: true })
   await fs.writeFile(
     path.join(root, "src", "app", "globals.css"),
@@ -240,5 +329,13 @@ async function writeMinimalProject(root, { globalCss, tsconfig, viteConfig } = {
 
   if (viteConfig) {
     await fs.writeFile(path.join(root, "vite.config.ts"), viteConfig, "utf8")
+  }
+
+  if (packageJson) {
+    await fs.writeFile(
+      path.join(root, "package.json"),
+      `${JSON.stringify(packageJson, null, 2)}\n`,
+      "utf8"
+    )
   }
 }

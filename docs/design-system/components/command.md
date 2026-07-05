@@ -40,3 +40,21 @@ Command inherits direction. Labels and shortcuts use logical spacing.
 ## Accessibility
 
 cmdk handles keyboard navigation and selection. Provide stable `value` props for dynamic items.
+
+## Install
+
+```bash
+npx banhaten add command
+```
+
+## Examples
+
+Primary registry example: `examples/command-demo.tsx`.
+
+Open the live component page or run `npx banhaten docs command` to inspect source files, install command, and examples.
+
+## RTL Rules
+
+- `inheritsDirection`: true
+- `spacing`: Command rows and shortcuts use logical spacing so shortcut placement mirrors naturally.
+- `textDirection`: Command copy inherits document direction; individual row labels can use dir="auto" when needed.

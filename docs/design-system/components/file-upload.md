@@ -161,3 +161,25 @@ Do not hard-code the Figma fallback values in component code. For example, the e
 - Use a real progress indicator when the product can report upload progress; use the `uploading` label when progress is unknown.
 - Truncate long file names in the middle or end, but keep the full file name available to assistive technology and tooltips.
 - Avoid coupling RTL behavior to translated strings. Direction should come from `dir` or document context.
+
+## Install
+
+```bash
+npx banhaten add file-upload
+```
+
+## Examples
+
+Primary registry example: `examples/expanded/file-upload-demo.tsx`.
+
+Open the live component page or run `npx banhaten docs file-upload` to inspect source files, install command, and examples.
+
+## Token Contract
+
+Component styles must resolve through Banhaten semantic tokens, component aliases, or documented exception-ledger values.
+Do not add raw colors, pixel values, opacity utilities, z-index values, durations, or shadow literals directly to component source.
+Covered source files: `components/expanded/fileUpload.css`, `components/expanded/FileUpload.tsx`.
+
+## RTL Rules
+
+This component has no special RTL contract beyond inherited document direction and logical spacing.

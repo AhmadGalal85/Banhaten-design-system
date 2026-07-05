@@ -1,5 +1,5 @@
 {
-  "$schema": "https://banhaten.dev/tokens.schema.json",
+  "$schema": "../schema/tokens.schema.json",
   "name": "Banhaten design system",
   "sourceStatus": "zip-derived",
   "sourceFiles": [

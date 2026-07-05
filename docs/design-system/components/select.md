@@ -30,3 +30,21 @@ Values, labels, helper text, and menu item text use `text-start` and `dir="auto"
 ## Accessibility
 
 Radix provides listbox semantics, focus management, typeahead, selection state, and keyboard behavior. Use visible helper or error text for validation states.
+
+## Install
+
+```bash
+npx banhaten add select
+```
+
+## Examples
+
+Primary registry example: `examples/select-demo.tsx`.
+
+Open the live component page or run `npx banhaten docs select` to inspect source files, install command, and examples.
+
+## RTL Rules
+
+- `inheritsDirection`: true
+- `textAlignment`: Uses text-start and dir="auto" for values, labels, helper text, and menu item text.
+- `spacing`: Uses logical padding, start/end positioning, and inherited flex direction so trigger icons and selected checks mirror in RTL.

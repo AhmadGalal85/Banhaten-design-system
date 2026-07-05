@@ -48,3 +48,21 @@ Use `dir="rtl"` on `SidebarProvider` and `side="start"` or `side="end"` for logi
 
 Use clear labels for collapsed icon-only menu buttons. `SidebarToggle` announces the pressed collapse state.
 Sidebar composition parts must be rendered inside `SidebarProvider`.
+
+## Install
+
+```bash
+npx banhaten add sidebar
+```
+
+## Examples
+
+Primary registry example: `examples/sidebar-demo.tsx`.
+
+Open the live component page or run `npx banhaten docs sidebar` to inspect source files, install command, and examples.
+
+## RTL Rules
+
+- `inheritsDirection`: true
+- `placement`: Use side="start" or side="end" with dir on SidebarProvider for logical placement.
+- `spacing`: Menu item icon and label spacing uses flex gaps and logical text alignment.

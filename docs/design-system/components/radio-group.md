@@ -34,3 +34,22 @@ Radio Group uses Banhaten radio control, field gap, group spacing, text, helper,
 ## Accessibility
 
 The group uses `fieldset`, shared native radio names, label wrapping, and platform keyboard behavior. Provide visible error text when the group is invalid.
+
+## Install
+
+```bash
+npx banhaten add radio-group
+```
+
+## Examples
+
+Primary registry example: `examples/radio-group-demo.tsx`.
+
+Open the live component page or run `npx banhaten docs radio-group` to inspect source files, install command, and examples.
+
+## RTL Rules
+
+- `inheritsDirection`: true
+- `controlPlacement`: RadioField and RadioGroupItem use start/end control placement so the radio mirrors correctly in RTL.
+- `textDirection`: Group labels, item labels, descriptions, and error text use dir="auto" with tokenized body typography.
+- `semantics`: Uses native radio inputs with a shared group name, fieldset grouping, and label wrapping for platform keyboard and form behavior.

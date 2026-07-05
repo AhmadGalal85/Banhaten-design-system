@@ -43,3 +43,35 @@ export function Example() {
 ## RTL
 
 The trigger, calendar header, preset list, day cells, range fill, and time rows use logical spacing and borders. Range endpoints keep their visual start/end rounding in both LTR and RTL.
+
+## API
+
+Public exports: `Calendar`, `RangeCalendar`, `DatePicker`, `DateRangePicker`, `DatePickerTrigger`.
+
+| Contract | Values |
+| --- | --- |
+| `modes` | `single-calendar`, `single-month-year`, `double-calendar`, `double-calendar-with-presets`, `single-range-calendar`, `date-picker`, `date-range-picker` |
+| `states` | `open`, `closed` |
+
+## Examples
+
+Primary registry example: `examples/date-picker-demo.tsx`.
+
+Open the live component page or run `npx banhaten docs date-picker` to inspect source files, install command, and examples.
+
+## Token Contract
+
+Component styles must resolve through Banhaten semantic tokens, component aliases, or documented exception-ledger values.
+Do not add raw colors, pixel values, opacity utilities, z-index values, durations, or shadow literals directly to component source.
+Covered source files: `components/date-picker.tsx`, `components/date-picker-state.ts`.
+
+## RTL Rules
+
+- `inheritsDirection`: true
+- `triggerLayout`: The trigger uses inherited direction so the calendar icon and value mirror naturally.
+- `calendarLayout`: Calendar headers, range presets, date cells, and time rows use logical borders, spacing, and text alignment for LTR and RTL surfaces.
+- `rangeSelection`: Range fill uses logical start/end rounding for week edges and keeps selected endpoints tokenized with brand colors.
+
+## Accessibility
+
+Keep native semantics, accessible names, keyboard reachability, focus-visible treatment, and status/error announcements intact when composing this component.

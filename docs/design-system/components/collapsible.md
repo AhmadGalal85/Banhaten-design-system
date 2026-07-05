@@ -28,3 +28,21 @@ The trigger and content use logical text alignment and inherit document directio
 ## Accessibility
 
 Radix manages expanded state, trigger attributes, and content relationships.
+
+## Install
+
+```bash
+npx banhaten add collapsible
+```
+
+## Examples
+
+Primary registry example: `examples/collapsible-demo.tsx`.
+
+Open the live component page or run `npx banhaten docs collapsible` to inspect source files, install command, and examples.
+
+## RTL Rules
+
+- `inheritsDirection`: true
+- `textAlignment`: Trigger and content use logical text alignment and inherit direction.
+- `spacing`: Icon and label spacing uses flex gap so it mirrors with document direction.

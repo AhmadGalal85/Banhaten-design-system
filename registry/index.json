@@ -1,5 +1,5 @@
 {
-  "$schema": "https://banhaten.dev/registry.schema.json",
+  "$schema": "../schema/registry.schema.json",
   "name": "banhaten",
   "base": {
     "dependencies": {

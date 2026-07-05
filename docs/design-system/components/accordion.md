@@ -31,3 +31,21 @@ Accordion inherits direction from its parent. Triggers and content use logical s
 ## Accessibility
 
 Radix provides button semantics, `aria-expanded`, roving state, and keyboard behavior. Keep trigger content concise and do not put nested interactive controls inside `AccordionTrigger`.
+
+## Install
+
+```bash
+npx banhaten add accordion
+```
+
+## Examples
+
+Primary registry example: `examples/accordion-demo.tsx`.
+
+Open the live component page or run `npx banhaten docs accordion` to inspect source files, install command, and examples.
+
+## RTL Rules
+
+- `inheritsDirection`: true
+- `textAlignment`: Uses text-start and dir="auto" so Arabic and English copy align and punctuate naturally.
+- `spacing`: Uses gap and logical inherited direction rather than physical left/right spacing.

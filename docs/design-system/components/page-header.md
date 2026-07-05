@@ -66,3 +66,19 @@ The component consumes Banhaten semantic tokens and component aliases. Do not ha
 - Separators are decorative and hidden from assistive technology.
 - Action items render as real buttons or anchors.
 - Focus states use the brand token and remain visible for keyboard users.
+
+## Install
+
+```bash
+npx banhaten add page-header
+```
+
+## Examples
+
+Primary registry example: `examples/expanded/page-header-demo.tsx`.
+
+Open the live component page or run `npx banhaten docs page-header` to inspect source files, install command, and examples.
+
+## RTL Rules
+
+This component has no special RTL contract beyond inherited document direction and logical spacing.

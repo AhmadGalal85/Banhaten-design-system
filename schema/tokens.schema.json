@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:banhaten:schema:tokens",
+  "title": "Banhaten design tokens",
+  "type": "object",
+  "required": ["name", "sourceStatus", "sourceFiles", "modes", "cssContract", "tokens"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "sourceStatus": {
+      "type": "string"
+    },
+    "sourceFiles": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "modes": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "cssContract": {
+      "type": "object",
+      "required": ["semanticPrefix", "fontFamily", "defaultTheme", "defaultRadius"],
+      "additionalProperties": true,
+      "properties": {
+        "semanticPrefix": {
+          "type": "string"
+        },
+        "fontFamily": {
+          "type": "string"
+        },
+        "defaultTheme": {
+          "type": "string"
+        },
+        "defaultRadius": {
+          "type": "string"
+        },
+        "shadcnAliases": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "tokens": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  }
+}

@@ -32,3 +32,21 @@ Avatar groups use logical negative margin so overlap reverses naturally in RTL. 
 ## Accessibility
 
 Use `name` or accessible image alt text for user avatars. Decorative grouped avatars can be hidden from assistive tech when the surrounding row already names the people.
+
+## Install
+
+```bash
+npx banhaten add avatar
+```
+
+## Examples
+
+Primary registry example: `examples/avatar-demo.tsx`.
+
+Open the live component page or run `npx banhaten docs avatar` to inspect source files, install command, and examples.
+
+## RTL Rules
+
+- `inheritsDirection`: true
+- `groupOverlap`: Uses logical -ms spacing so overlap reverses naturally in RTL.
+- `badgePlacement`: Status dots use logical end/bottom positioning; avatar actions use logical end/top positioning.

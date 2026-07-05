@@ -59,3 +59,21 @@ The component consumes Banhaten semantic tokens and component aliases. Do not ha
 - The close affordance is a real button.
 - Action links are rendered as real buttons to support product actions.
 - `dir` controls visual and reading direction for English and Arabic states.
+
+## Install
+
+```bash
+npx banhaten add alert
+```
+
+## Examples
+
+Primary registry example: `examples/alert-demo.tsx`.
+
+Open the live component page or run `npx banhaten docs alert` to inspect source files, install command, and examples.
+
+## RTL Rules
+
+- `inheritsDirection`: false
+- `textAlignment`: Uses dir="auto" on title and description while the root dir prop mirrors icon, action, and close placement.
+- `spacing`: Uses flexbox, gap, and logical direction so compact and expandable RTL layouts match the Figma matrix.

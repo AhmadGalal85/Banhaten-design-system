@@ -24,3 +24,20 @@ Chart layout depends on the Recharts configuration. Surrounding labels and legen
 ## Accessibility
 
 Pair charts with text summaries or tables for critical data. Tooltips are supplemental.
+
+## Install
+
+```bash
+npx banhaten add chart
+```
+
+## Examples
+
+Primary registry example: `examples/chart-demo.tsx`.
+
+Open the live component page or run `npx banhaten docs chart` to inspect source files, install command, and examples.
+
+## RTL Rules
+
+- `inheritsDirection`: true
+- `layout`: Chart labels and legends should use logical layout; chart geometry is controlled by Recharts.

@@ -30,3 +30,19 @@ Explorer layout should inherit page direction for navigation, labels, and compar
 ## Accessibility
 
 Icon candidates must be reviewed for accessible usage. Decorative icons should be hidden with `aria-hidden`; actionable icon-only controls need clear accessible names.
+
+## Install
+
+```bash
+npx banhaten add icons
+```
+
+## Examples
+
+Primary registry example: `examples/expanded/icons-demo.tsx`.
+
+Open the live component page or run `npx banhaten docs icons` to inspect source files, install command, and examples.
+
+## RTL Rules
+
+This component has no special RTL contract beyond inherited document direction and logical spacing.

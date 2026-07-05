@@ -29,3 +29,21 @@ Radio Card follows the explicit Figma RTL ordering for each card type. Text node
 ## Accessibility
 
 Use Radio Card inside a semantic radio group or connect it to a native radio input in product code. Do not rely on the visual active state alone for form submission.
+
+## Install
+
+```bash
+npx banhaten add radio-card
+```
+
+## Examples
+
+Primary registry example: `examples/radio-card-demo.tsx`.
+
+Open the live component page or run `npx banhaten docs radio-card` to inspect source files, install command, and examples.
+
+## RTL Rules
+
+- `inheritsDirection`: false
+- `layout`: Uses the explicit Figma RTL physical order while text nodes use RTL direction and right alignment.
+- `spacing`: Company icon and icon-radio-left RTL variants use the Figma 12px card gap; other variants use the 10px card gap.

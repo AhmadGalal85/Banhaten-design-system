@@ -32,3 +32,21 @@ Checkbox consumes Banhaten control size, radius, component shadow, border, backg
 ## Accessibility
 
 Use native labels or `aria-label` for standalone checkboxes. Prefer `CheckboxCard` when the selection target needs title and description text.
+
+## Install
+
+```bash
+npx banhaten add checkbox
+```
+
+## Examples
+
+Primary registry example: `examples/checkbox-demo.tsx`.
+
+Open the live component page or run `npx banhaten docs checkbox` to inspect source files, install command, and examples.
+
+## RTL Rules
+
+- `inheritsDirection`: true
+- `controlPlacement`: The card uses start/end control placement so the checkbox mirrors correctly in RTL.
+- `textDirection`: Labels and descriptions use dir="auto" and tokenized body-md/body-sm typography.

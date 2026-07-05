@@ -59,7 +59,7 @@ export default defineConfig({
         find: /^lucide-react$/,
         replacement: path.resolve(
           root,
-          "node_modules/lucide-react/dist/esm/lucide-react.js"
+          "node_modules/lucide-react/dist/esm/lucide-react.mjs"
         ),
       },
       {

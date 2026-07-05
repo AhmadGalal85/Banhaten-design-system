@@ -28,3 +28,21 @@ Label uses logical inline spacing and `dir="auto"` for label and optional text.
 ## Accessibility
 
 Use `htmlFor` for native controls. For complete form rows with description and error text, use `Field`.
+
+## Install
+
+```bash
+npx banhaten add label
+```
+
+## Examples
+
+Primary registry example: `examples/label-demo.tsx`.
+
+Open the live component page or run `npx banhaten docs label` to inspect source files, install command, and examples.
+
+## RTL Rules
+
+- `inheritsDirection`: true
+- `textDirection`: Label and optional text use dir="auto" so Arabic and English labels resolve naturally.
+- `spacing`: Uses logical inline spacing between label text, required marker, and optional text.

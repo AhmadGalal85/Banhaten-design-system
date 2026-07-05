@@ -3,12 +3,7 @@ import { Slot } from "@radix-ui/react-slot"
 import { cva, type VariantProps } from "class-variance-authority"
 import {
   AppleIcon,
-  ChromeIcon,
-  FacebookIcon,
-  LinkedinIcon,
   MessageCircleIcon,
-  TwitterIcon,
-  type LucideIcon,
 } from "lucide-react"
 
 import { cn } from "@/lib/utils"
@@ -23,6 +18,11 @@ type SocialPlatform =
 
 type SocialButtonVariant = "solid" | "outline"
 type SocialButtonSize = "default" | "icon"
+type SocialButtonIconComponent = React.ComponentType<
+  React.SVGProps<SVGSVGElement> & {
+    strokeWidth?: number
+  }
+>
 
 type SocialPlatformConfig = {
   label: string
@@ -276,12 +276,76 @@ function SocialButtonIcon({
   )
 }
 
-const socialButtonIcons: Record<SocialPlatform, LucideIcon> = {
+function FacebookBrandIcon({
+  strokeWidth: _strokeWidth,
+  ...props
+}: React.SVGProps<SVGSVGElement> & {
+  strokeWidth?: number
+}) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" {...props}>
+      <path
+        d="M13.5 21v-7h2.35l.45-3h-2.8V9.06c0-.82.4-1.62 1.68-1.62h1.27V4.89S15.3 4.7 14.2 4.7c-2.3 0-3.8 1.39-3.8 3.9V11H7.84v3h2.56v7h3.1Z"
+        fill="currentColor"
+      />
+    </svg>
+  )
+}
+
+function GoogleBrandIcon({
+  strokeWidth: _strokeWidth,
+  ...props
+}: React.SVGProps<SVGSVGElement> & {
+  strokeWidth?: number
+}) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" {...props}>
+      <path
+        d="M12 4.75a7.25 7.25 0 1 0 5.13 12.37 6.85 6.85 0 0 0 1.87-4.72H12v2.6h4.09a3.96 3.96 0 1 1-1.08-4.1l1.84-1.84A7.2 7.2 0 0 0 12 4.75Z"
+        fill="currentColor"
+      />
+    </svg>
+  )
+}
+
+function LinkedinBrandIcon({
+  strokeWidth: _strokeWidth,
+  ...props
+}: React.SVGProps<SVGSVGElement> & {
+  strokeWidth?: number
+}) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" {...props}>
+      <path
+        d="M6.7 8.9H3.9V20h2.8V8.9ZM5.3 4A1.65 1.65 0 1 0 5.3 7.3 1.65 1.65 0 0 0 5.3 4Zm14.8 9.85c0-3.05-1.63-4.47-3.8-4.47a3.28 3.28 0 0 0-2.98 1.64h-.04V8.9h-2.69V20h2.8v-5.5c0-1.45.28-2.85 2.07-2.85 1.76 0 1.78 1.65 1.78 2.94V20h2.86v-6.15Z"
+        fill="currentColor"
+      />
+    </svg>
+  )
+}
+
+function TwitterBrandIcon({
+  strokeWidth: _strokeWidth,
+  ...props
+}: React.SVGProps<SVGSVGElement> & {
+  strokeWidth?: number
+}) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" {...props}>
+      <path
+        d="m15.3 10.9 5.1-5.9h-1.2l-4.43 5.14L11.23 5H7.15l5.35 7.79L7.15 19h1.2l4.68-5.43L16.77 19h4.08l-5.55-8.1Zm-1.66 1.92-.54-.78-4.31-6.15h1.86l3.49 4.98.54.78 4.52 6.46h-1.86l-3.7-5.29Z"
+        fill="currentColor"
+      />
+    </svg>
+  )
+}
+
+const socialButtonIcons: Record<SocialPlatform, SocialButtonIconComponent> = {
   apple: AppleIcon,
-  facebook: FacebookIcon,
-  google: ChromeIcon,
-  linkedin: LinkedinIcon,
-  twitter: TwitterIcon,
+  facebook: FacebookBrandIcon,
+  google: GoogleBrandIcon,
+  linkedin: LinkedinBrandIcon,
+  twitter: TwitterBrandIcon,
   whatsapp: MessageCircleIcon,
 }
 

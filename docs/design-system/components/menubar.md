@@ -26,3 +26,20 @@ Triggers, menu items, and shortcuts use logical spacing and inherited direction.
 ## Accessibility
 
 Radix provides menubar roles, keyboard navigation, open state, and submenu behavior.
+
+## Install
+
+```bash
+npx banhaten add menubar
+```
+
+## Examples
+
+Primary registry example: `examples/menubar-demo.tsx`.
+
+Open the live component page or run `npx banhaten docs menubar` to inspect source files, install command, and examples.
+
+## RTL Rules
+
+- `inheritsDirection`: true
+- `spacing`: Triggers, items, and shortcuts use logical spacing.

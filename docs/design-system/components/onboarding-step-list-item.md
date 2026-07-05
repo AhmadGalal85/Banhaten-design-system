@@ -62,3 +62,19 @@ The component consumes Banhaten semantic tokens and component aliases. Do not ha
 - Connector lines and the finished icon are decorative in this primitive and are hidden from assistive technology.
 - Parent onboarding lists should expose the overall progress semantics, current step, and completion status.
 - Keep labels as real text and avoid using this row as the only status announcement.
+
+## Install
+
+```bash
+npx banhaten add onboarding-step
+```
+
+## Examples
+
+Primary registry example: `examples/expanded/onboarding-step-demo.tsx`.
+
+Open the live component page or run `npx banhaten docs onboarding-step` to inspect source files, install command, and examples.
+
+## RTL Rules
+
+This component has no special RTL contract beyond inherited document direction and logical spacing.

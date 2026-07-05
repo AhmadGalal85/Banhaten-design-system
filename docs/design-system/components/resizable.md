@@ -23,3 +23,20 @@ Panel order follows DOM order. Use logical layout around the panel group for RTL
 ## Accessibility
 
 `react-resizable-panels` provides keyboard-adjustable resize handles.
+
+## Install
+
+```bash
+npx banhaten add resizable
+```
+
+## Examples
+
+Primary registry example: `examples/resizable-demo.tsx`.
+
+Open the live component page or run `npx banhaten docs resizable` to inspect source files, install command, and examples.
+
+## RTL Rules
+
+- `inheritsDirection`: true
+- `layout`: Panel order follows DOM order; use logical shell layout for RTL workspaces.

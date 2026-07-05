@@ -150,3 +150,25 @@ If the design system later adds a dedicated `background.raised` token, the raise
 - Keep overflow behavior explicit. If the trail is too long, collapse middle items behind an overflow control instead of silently hiding the current page.
 - Prefer `dir` or logical CSS properties for RTL behavior rather than maintaining separate RTL item arrays.
 - The raised style is a navigation surface, not a card. Keep elevation at `elevation.none` unless a consuming product places it inside an overlay.
+
+## Install
+
+```bash
+npx banhaten add breadcrumbs
+```
+
+## Examples
+
+Primary registry example: `examples/expanded/breadcrumbs-demo.tsx`.
+
+Open the live component page or run `npx banhaten docs breadcrumbs` to inspect source files, install command, and examples.
+
+## Token Contract
+
+Component styles must resolve through Banhaten semantic tokens, component aliases, or documented exception-ledger values.
+Do not add raw colors, pixel values, opacity utilities, z-index values, durations, or shadow literals directly to component source.
+Covered source files: `components/expanded/breadcrumbs.css`, `components/expanded/Breadcrumbs.tsx`.
+
+## RTL Rules
+
+This component has no special RTL contract beyond inherited document direction and logical spacing.

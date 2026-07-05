@@ -313,7 +313,16 @@ function RegistryFilesTable({ component }: { component: RegistryComponent }) {
           {
             id: "source",
             header: "Source",
-            render: (row) => <InlineCode>{row.source}</InlineCode>,
+            render: (row) => (
+              <a
+                className="text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground"
+                href={getRegistrySourceUrl(row.source)}
+                rel="noreferrer"
+                target="_blank"
+              >
+                <InlineCode>{row.source}</InlineCode>
+              </a>
+            ),
           },
           {
             id: "target",
@@ -554,6 +563,10 @@ function getPrimaryImportPath(componentId: string, component: RegistryComponent)
   return exactFile
     ? toImportPath(exactFile.target)
     : `@/components/ui/${componentId}`
+}
+
+function getRegistrySourceUrl(source: string) {
+  return `https://github.com/AhmadGalal85/Banhaten-design-system/blob/main/registry/${source}`
 }
 
 function toImportPath(target: string) {

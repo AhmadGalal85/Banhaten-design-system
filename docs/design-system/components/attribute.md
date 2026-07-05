@@ -56,3 +56,32 @@ Values are open React slots. Compose existing primitives for status badges, copy
 ## RTL
 
 Attribute inherits direction from any parent. The component uses logical text alignment and `dir="auto"` wrappers for string labels and values, so Arabic and English content can sit in the same card without manual left/right classes.
+
+## Install
+
+```bash
+npx banhaten add attribute
+```
+
+## Examples
+
+Primary registry example: `examples/attribute-demo.tsx`.
+
+Open the live component page or run `npx banhaten docs attribute` to inspect source files, install command, and examples.
+
+## Token Contract
+
+Component styles must resolve through Banhaten semantic tokens, component aliases, or documented exception-ledger values.
+Do not add raw colors, pixel values, opacity utilities, z-index values, durations, or shadow literals directly to component source.
+Covered source files: `components/attribute.tsx`.
+
+## RTL Rules
+
+- `inheritsDirection`: true
+- `layout`: Uses logical text alignment and inherited direction so label and value columns mirror naturally.
+- `textDirection`: String labels and values use dir="auto" wrappers while custom slots can control their own direction.
+- `composition`: Rows accept ReactNode values, so badges, buttons, links, progress bars, skeletons, files, and custom content can be composed from existing Banhaten primitives.
+
+## Accessibility
+
+Keep native semantics, accessible names, keyboard reachability, focus-visible treatment, and status/error announcements intact when composing this component.

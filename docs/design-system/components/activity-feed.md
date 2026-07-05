@@ -74,3 +74,19 @@ The component consumes Banhaten semantic tokens and component aliases. Do not ha
 - The feed uses a labelled `section`; provide `ariaLabel` when the surrounding context is not explicit.
 - Status dots and connector lines are decorative. Use item copy or parent-level announcements for meaningful state.
 - Action buttons are real `button` or `a` elements and support `ariaLabel`, `disabled`, `href`, and `onClick`.
+
+## Install
+
+```bash
+npx banhaten add activity-feed
+```
+
+## Examples
+
+Primary registry example: `examples/expanded/activity-feed-demo.tsx`.
+
+Open the live component page or run `npx banhaten docs activity-feed` to inspect source files, install command, and examples.
+
+## RTL Rules
+
+This component has no special RTL contract beyond inherited document direction and logical spacing.

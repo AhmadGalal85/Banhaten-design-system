@@ -38,3 +38,22 @@ Menu uses logical padding and flex direction so leading icons, trailing actions,
 ## Accessibility
 
 Radix provides menu roles, focus management, typeahead, keyboard navigation, Escape handling, and outside dismissal. Keep non-command copy in labels or captions, not disabled menu items.
+
+## Install
+
+```bash
+npx banhaten add menu
+```
+
+## Examples
+
+Primary registry example: `examples/menu-demo.tsx`.
+
+Open the live component page or run `npx banhaten docs menu` to inspect source files, install command, and examples.
+
+## RTL Rules
+
+- `inheritsDirection`: true
+- `spacing`: Uses logical padding and flex direction so leading, trailing, badge, switch, right text, and action slots mirror naturally.
+- `directionalIconFlip`: Use data-rtl-flip="true" on chevrons and arrows that should mirror.
+- `textDirection`: Text slots use dir="auto" by default for Arabic and English labels.

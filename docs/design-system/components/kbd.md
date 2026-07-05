@@ -25,3 +25,20 @@ Kbd is direction-neutral. Use surrounding text direction for shortcut descriptio
 ## Accessibility
 
 Use Kbd as supporting text, not as the only label for an action.
+
+## Install
+
+```bash
+npx banhaten add kbd
+```
+
+## Examples
+
+Primary registry example: `examples/kbd-demo.tsx`.
+
+Open the live component page or run `npx banhaten docs kbd` to inspect source files, install command, and examples.
+
+## RTL Rules
+
+- `inheritsDirection`: false
+- `semantics`: Kbd is direction-neutral and should be paired with surrounding text labels.

@@ -28,3 +28,21 @@ Input uses logical start/end slots and `text-start`. Labels, values, add-ons, ta
 ## Accessibility
 
 Connect labels and helper/error text through the component props when possible. Use `state="error"` with visible error copy instead of relying only on red borders.
+
+## Install
+
+```bash
+npx banhaten add input
+```
+
+## Examples
+
+Primary registry example: `examples/input-demo.tsx`.
+
+Open the live component page or run `npx banhaten docs input` to inspect source files, install command, and examples.
+
+## RTL Rules
+
+- `inheritsDirection`: true
+- `textAlignment`: Uses text-start and dir="auto" so Arabic and English labels, values, add-ons, tags, and helper text align naturally.
+- `spacing`: Uses logical start/end borders and inherited direction so leading and trailing segments mirror in RTL.

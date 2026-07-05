@@ -44,3 +44,22 @@ Use `side="start"` and `side="end"` instead of physical left/right placement. CS
 ## Accessibility
 
 Radix Dialog provides focus trap, Escape dismissal, outside dismissal, title/description wiring, and modal dialog semantics. Use Alert Dialog for destructive confirmations.
+
+## Install
+
+```bash
+npx banhaten add sheet
+```
+
+## Examples
+
+Primary registry example: `examples/sheet-demo.tsx`.
+
+Open the live component page or run `npx banhaten docs sheet` to inspect source files, install command, and examples.
+
+## RTL Rules
+
+- `inheritsDirection`: true
+- `placement`: Use side="start" and side="end" for logical placement; CSS start/end edges mirror under RTL.
+- `textDirection`: Title and description use dir="auto" for Arabic and English copy.
+- `semantics`: Radix Dialog handles modal semantics, focus trapping, and dismissal.

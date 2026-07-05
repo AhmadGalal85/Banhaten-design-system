@@ -36,3 +36,21 @@ Use logical add-on order. Border placement uses logical inline sides.
 ## Accessibility
 
 Give `InputGroupInput` an accessible label through `aria-label`, `aria-labelledby`, or a surrounding Field.
+
+## Install
+
+```bash
+npx banhaten add input-group
+```
+
+## Examples
+
+Primary registry example: `examples/input-group-demo.tsx`.
+
+Open the live component page or run `npx banhaten docs input-group` to inspect source files, install command, and examples.
+
+## RTL Rules
+
+- `inheritsDirection`: true
+- `spacing`: Add-ons and input segments use logical borders and inherited direction.
+- `textDirection`: Input text uses text-start so mixed Arabic and English values align naturally.

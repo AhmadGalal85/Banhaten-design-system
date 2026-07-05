@@ -69,3 +69,9 @@ Button consumes semantic interaction, content, border, radius, typography, spaci
 - Use native `type`, `disabled`, and `aria-busy` attributes for behavior.
 - Icon-only buttons must have an accessible name through `aria-label`.
 - Use `asChild` for anchors or router links instead of nesting interactive elements.
+
+## Install
+
+```bash
+npx banhaten add button
+```

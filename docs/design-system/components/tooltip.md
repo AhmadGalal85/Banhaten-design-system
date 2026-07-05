@@ -56,3 +56,35 @@ export function Example() {
 ## RTL
 
 Tooltip content uses inherited direction and `dir="auto"` text. Top and bottom left/right positions map to logical start/end in RTL, while center-left and center-right remain physical sides to match the Figma matrix.
+
+## API
+
+Public exports: `Tooltip`, `TooltipRoot`, `TooltipTrigger`, `TooltipContent`, `TooltipProvider`, `TooltipPortal`, `TooltipShortcut`, `TooltipCloseButton`.
+
+| Contract | Values |
+| --- | --- |
+| `variants` | `dark`, `default` |
+| `sizes` | `sm`, `lg` |
+
+## Examples
+
+Primary registry example: `examples/tooltip-demo.tsx`.
+
+Open the live component page or run `npx banhaten docs tooltip` to inspect source files, install command, and examples.
+
+## Token Contract
+
+Component styles must resolve through Banhaten semantic tokens, component aliases, or documented exception-ledger values.
+Do not add raw colors, pixel values, opacity utilities, z-index values, durations, or shadow literals directly to component source.
+Covered source files: `components/tooltip.tsx`.
+
+## RTL Rules
+
+- `inheritsDirection`: true
+- `spacing`: Uses inherited direction with flex layout so label/shortcut and text/close order mirror naturally.
+- `pointerPlacement`: Top and bottom left/right positions map to logical start/end in RTL. Center-left and center-right remain physical sides to match the Figma matrix.
+- `textDirection`: Labels and support text use dir="auto" for Arabic and English copy.
+
+## Accessibility
+
+This component relies on `@radix-ui/react-tooltip` for its base accessibility behavior. Keep required labels, titles, descriptions, and focusable trigger/content relationships intact when composing it.

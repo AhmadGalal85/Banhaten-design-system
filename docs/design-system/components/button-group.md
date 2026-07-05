@@ -53,3 +53,31 @@ Interaction styling is applied through native CSS pseudo states: `:hover`, `:act
 | `xs` | 32px | 112px | 108px | 32px |
 
 Text buttons use the design-system button typography tokens. Icon-only buttons require an accessible label.
+
+## Install
+
+```bash
+npx banhaten add button-group
+```
+
+## Examples
+
+Primary registry example: `examples/button-group-demo.tsx`.
+
+Open the live component page or run `npx banhaten docs button-group` to inspect source files, install command, and examples.
+
+## Token Contract
+
+Component styles must resolve through Banhaten semantic tokens, component aliases, or documented exception-ledger values.
+Do not add raw colors, pixel values, opacity utilities, z-index values, durations, or shadow literals directly to component source.
+Covered source files: `components/button-group.tsx`.
+
+## RTL Rules
+
+- `inheritsDirection`: true
+- `itemSizing`: LTR and RTL default items keep their fixed Figma matrix widths. Icon-only groups keep the same square dimensions.
+- `spacing`: Uses logical dividers and inherited flex direction so item order, icon order, padding, and separators follow LTR or RTL.
+
+## Accessibility
+
+This component relies on `@radix-ui/react-slot` for its base accessibility behavior. Keep required labels, titles, descriptions, and focusable trigger/content relationships intact when composing it.

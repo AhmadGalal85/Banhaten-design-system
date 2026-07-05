@@ -59,3 +59,23 @@ The Figma source includes vertical timelines with seven steps and horizontal tim
 - Finished connector lines use the brand border color.
 - Active and inactive connector lines use the default border color.
 - RTL mirrors the date/content placement while preserving source step order.
+
+## Install
+
+```bash
+npx banhaten add timeline
+```
+
+## Examples
+
+Primary registry example: `examples/expanded/timeline-demo.tsx`.
+
+Open the live component page or run `npx banhaten docs timeline` to inspect source files, install command, and examples.
+
+## RTL Rules
+
+This component has no special RTL contract beyond inherited document direction and logical spacing.
+
+## Accessibility
+
+Keep native semantics, accessible names, keyboard reachability, focus-visible treatment, and status/error announcements intact when composing this component.

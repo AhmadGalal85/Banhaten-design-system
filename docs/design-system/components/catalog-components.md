@@ -27,3 +27,19 @@ Catalog examples include LTR and RTL states through the child components. Breadc
 ## Accessibility
 
 Use the individual child component docs for production semantics. This page is a bundled visual reference for catalog composition and component fit.
+
+## Install
+
+```bash
+npx banhaten add catalog-components
+```
+
+## Examples
+
+Primary registry example: `examples/expanded/catalog-components-demo.tsx`.
+
+Open the live component page or run `npx banhaten docs catalog-components` to inspect source files, install command, and examples.
+
+## RTL Rules
+
+This component has no special RTL contract beyond inherited document direction and logical spacing.

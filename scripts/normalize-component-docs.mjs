@@ -1,0 +1,181 @@
+#!/usr/bin/env node
+
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const registryPath = path.join(repoRoot, "registry", "index.json");
+const docsRoot = path.join(repoRoot, "docs", "design-system", "components");
+const shouldWrite = process.argv.includes("--write");
+const requiredSections = [
+  "API",
+  "Examples",
+  "Token Contract",
+  "RTL Rules",
+  "Accessibility",
+];
+const docAliases = {
+  "onboarding-step": "onboarding-step-list-item",
+};
+
+const registry = JSON.parse(fs.readFileSync(registryPath, "utf8"));
+const changes = [];
+
+for (const [componentId, component] of Object.entries(registry.components)) {
+  const docId = docAliases[componentId] ?? componentId;
+  const docPath = path.join(docsRoot, `${docId}.md`);
+  let source = fs.readFileSync(docPath, "utf8").trimEnd();
+  let next = source;
+
+  if (!hasAnyHeading(next, ["Install", "Installation"])) {
+    next = appendSection(next, "Install", installSection(componentId));
+  }
+
+  for (const section of requiredSections) {
+    if (!hasHeading(next, section)) {
+      next = appendSection(next, section, sectionBody(section, componentId, component));
+    }
+  }
+
+  next = `${next}\n`;
+
+  if (next !== `${source}\n`) {
+    changes.push(path.relative(repoRoot, docPath));
+    if (shouldWrite) fs.writeFileSync(docPath, next, "utf8");
+  }
+}
+
+if (changes.length === 0) {
+  console.log("Component markdown docs are normalized.");
+  process.exit(0);
+}
+
+if (!shouldWrite) {
+  console.error("Component markdown docs need normalization:");
+  for (const change of changes) console.error(`- ${change}`);
+  console.error("Run `npm run docs:normalize`.");
+  process.exit(1);
+}
+
+console.log(`Normalized ${changes.length} component markdown doc(s).`);
+
+function hasHeading(source, heading) {
+  return new RegExp(`^## ${escapeRegExp(heading)}\\s*$`, "m").test(source);
+}
+
+function hasAnyHeading(source, headings) {
+  return headings.some((heading) => hasHeading(source, heading));
+}
+
+function appendSection(source, heading, body) {
+  return `${source}\n\n## ${heading}\n\n${body.trim()}`;
+}
+
+function installSection(componentId) {
+  return `\`\`\`bash
+npx banhaten add ${componentId}
+\`\`\``;
+}
+
+function sectionBody(section, componentId, component) {
+  if (section === "API") return apiSection(componentId, component);
+  if (section === "Examples") return examplesSection(componentId, component);
+  if (section === "Token Contract") return tokenSection(component);
+  if (section === "RTL Rules") return rtlSection(component);
+  if (section === "Accessibility") return accessibilitySection(component);
+
+  return "";
+}
+
+function apiSection(componentId, component) {
+  const parts = component.parts?.length ? component.parts : [pascalCase(componentId)];
+  const capabilityRows = capabilityKeys(component)
+    .map((key) => `| \`${key}\` | ${component[key].map((value) => `\`${value}\``).join(", ")} |`)
+    .join("\n");
+
+  return [
+    `Public exports: ${parts.map((part) => `\`${part}\``).join(", ")}.`,
+    "",
+    capabilityRows
+      ? ["| Contract | Values |", "| --- | --- |", capabilityRows].join("\n")
+      : "Use the live registry docs for the generated API table and source-backed examples.",
+  ].join("\n");
+}
+
+function examplesSection(componentId, component) {
+  const example = component.examples?.[0];
+
+  return [
+    example
+      ? `Primary registry example: \`${example}\`.`
+      : "This component is rendered in the live playground docs from registry metadata.",
+    "",
+    `Open the live component page or run \`npx banhaten docs ${componentId}\` to inspect source files, install command, and examples.`,
+  ].join("\n");
+}
+
+function tokenSection(component) {
+  const files = component.files?.map((file) => `\`${file.source}\``).join(", ");
+
+  return [
+    "Component styles must resolve through Banhaten semantic tokens, component aliases, or documented exception-ledger values.",
+    "Do not add raw colors, pixel values, opacity utilities, z-index values, durations, or shadow literals directly to component source.",
+    files ? `Covered source files: ${files}.` : "",
+  ]
+    .filter(Boolean)
+    .join("\n");
+}
+
+function rtlSection(component) {
+  if (!component.rtl) {
+    return "This component has no special RTL contract beyond inherited document direction and logical spacing.";
+  }
+
+  return Object.entries(component.rtl)
+    .map(([key, value]) => `- \`${key}\`: ${value}`)
+    .join("\n");
+}
+
+function accessibilitySection(component) {
+  const dependencyNames = Object.keys(component.dependencies || {});
+  const radixDependency = dependencyNames.find((name) => name.startsWith("@radix-ui/"));
+
+  if (radixDependency) {
+    return `This component relies on \`${radixDependency}\` for its base accessibility behavior. Keep required labels, titles, descriptions, and focusable trigger/content relationships intact when composing it.`;
+  }
+
+  return "Keep native semantics, accessible names, keyboard reachability, focus-visible treatment, and status/error announcements intact when composing this component.";
+}
+
+function capabilityKeys(component) {
+  return [
+    "variants",
+    "sizes",
+    "styles",
+    "colors",
+    "types",
+    "modes",
+    "states",
+    "features",
+    "tones",
+    "layouts",
+    "orientations",
+    "widths",
+    "sides",
+    "alignments",
+    "options",
+  ].filter((key) => Array.isArray(component[key]) && component[key].length > 0);
+}
+
+function pascalCase(value) {
+  return value
+    .split("-")
+    .filter(Boolean)
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join("");
+}
+
+function escapeRegExp(value) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}

@@ -28,3 +28,22 @@ Passing `dir="rtl"` switches default labels to Arabic and mirrors previous/next 
 ## Accessibility
 
 Wrap pagination in a navigation landmark with a descriptive label. Current page controls should expose current state, and previous/next buttons should have readable labels.
+
+## Install
+
+```bash
+npx banhaten add pagination
+```
+
+## Examples
+
+Primary registry example: `examples/pagination-demo.tsx`.
+
+Open the live component page or run `npx banhaten docs pagination` to inspect source files, install command, and examples.
+
+## RTL Rules
+
+- `inheritsDirection`: true
+- `labels`: Defaults to Arabic labels when dir="rtl" is provided or the document direction is RTL.
+- `directionalIconFlip`: Inline Figma arrow vectors use data-rtl-flip="true" so previous and next controls mirror in RTL.
+- `spacing`: Uses logical flex direction, gap, and text direction so English and Arabic captions align naturally.

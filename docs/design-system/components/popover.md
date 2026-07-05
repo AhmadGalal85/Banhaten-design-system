@@ -37,3 +37,22 @@ Top and bottom alignment use logical start/end behavior. Title and description s
 ## Accessibility
 
 Use popovers for non-modal contextual content. Use Dialog or Sheet for workflows that require focus trapping or stronger dismissal semantics.
+
+## Install
+
+```bash
+npx banhaten add popover
+```
+
+## Examples
+
+Primary registry example: `examples/popover-demo.tsx`.
+
+Open the live component page or run `npx banhaten docs popover` to inspect source files, install command, and examples.
+
+## RTL Rules
+
+- `inheritsDirection`: true
+- `alignment`: Top and bottom alignments use logical start/end so the panel edge and arrow align correctly in LTR and RTL.
+- `spacing`: Uses logical layout and Banhaten spacing tokens for headers, bodies, footers, arrows, and trigger gaps.
+- `textDirection`: Title and description slots use dir="auto" while product content can inherit the nearest direction.

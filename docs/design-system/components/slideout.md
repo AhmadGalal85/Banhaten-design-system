@@ -45,3 +45,19 @@ The local implementation includes these Figma slot-content examples:
 - The panel uses `role="dialog"` with the current title as its accessible label.
 - Close and action controls are real buttons.
 - Slot examples keep text content as real text and mirror layout through `dir="rtl"` rather than separate component APIs.
+
+## Install
+
+```bash
+npx banhaten add slideout
+```
+
+## Token Contract
+
+Component styles must resolve through Banhaten semantic tokens, component aliases, or documented exception-ledger values.
+Do not add raw colors, pixel values, opacity utilities, z-index values, durations, or shadow literals directly to component source.
+Covered source files: `components/expanded/slideout.css`, `components/expanded/Slideout.tsx`.
+
+## RTL Rules
+
+This component has no special RTL contract beyond inherited document direction and logical spacing.

@@ -25,3 +25,20 @@ Aspect Ratio is direction-neutral.
 ## Accessibility
 
 Provide accessible names for media rendered inside the ratio box.
+
+## Install
+
+```bash
+npx banhaten add aspect-ratio
+```
+
+## Examples
+
+Primary registry example: `examples/aspect-ratio-demo.tsx`.
+
+Open the live component page or run `npx banhaten docs aspect-ratio` to inspect source files, install command, and examples.
+
+## RTL Rules
+
+- `inheritsDirection`: false
+- `geometry`: Aspect Ratio controls media geometry and does not alter text direction.

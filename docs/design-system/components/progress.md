@@ -45,3 +45,31 @@ Progress uses existing Banhaten tokens only:
 ## RTL
 
 Progress inherits `dir` from its parent. The fill is anchored to the logical start edge, so LTR fills from the left and RTL fills from the right. Text nodes use `dir="auto"` and tokenized body styles.
+
+## Install
+
+```bash
+npx banhaten add progress
+```
+
+## Examples
+
+Primary registry example: `examples/progress-demo.tsx`.
+
+Open the live component page or run `npx banhaten docs progress` to inspect source files, install command, and examples.
+
+## Token Contract
+
+Component styles must resolve through Banhaten semantic tokens, component aliases, or documented exception-ledger values.
+Do not add raw colors, pixel values, opacity utilities, z-index values, durations, or shadow literals directly to component source.
+Covered source files: `components/progress.tsx`.
+
+## RTL Rules
+
+- `inheritsDirection`: true
+- `valueDirection`: The fill is anchored with logical start positioning, so LTR fills from left and RTL fills from right.
+- `spacing`: Label, optional text, indicator, and helper copy use inherited direction, logical text alignment, and tokenized gaps.
+
+## Accessibility
+
+Keep native semantics, accessible names, keyboard reachability, focus-visible treatment, and status/error announcements intact when composing this component.

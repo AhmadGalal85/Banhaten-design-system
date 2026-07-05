@@ -367,3 +367,31 @@ const filters = [
 - Tags are `24px` tall with a 1px border and `13px / 20px` medium text.
 - Avatar-only and avatar-stack cells use 20px avatars in compact rows and 32px avatars where the `lg` item variant calls for it.
 - Action buttons are fixed `28px` in `sm` rows and `32px` in `lg` rows.
+
+## Install
+
+```bash
+npx banhaten add table
+```
+
+## API
+
+Public exports: `Table`, `DataTable`.
+
+Use the live registry docs for the generated API table and source-backed examples.
+
+## Examples
+
+Primary registry example: `examples/expanded/table-demo.tsx`.
+
+Open the live component page or run `npx banhaten docs table` to inspect source files, install command, and examples.
+
+## Token Contract
+
+Component styles must resolve through Banhaten semantic tokens, component aliases, or documented exception-ledger values.
+Do not add raw colors, pixel values, opacity utilities, z-index values, durations, or shadow literals directly to component source.
+Covered source files: `components/expanded/table.css`, `components/expanded/Table.tsx`.
+
+## RTL Rules
+
+This component has no special RTL contract beyond inherited document direction and logical spacing.

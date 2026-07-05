@@ -25,3 +25,20 @@ Directional icons flip in RTL. Set Embla options through `opts` when you need a 
 ## Accessibility
 
 Carousel exposes a region and button labels for previous and next controls.
+
+## Install
+
+```bash
+npx banhaten add carousel
+```
+
+## Examples
+
+Primary registry example: `examples/carousel-demo.tsx`.
+
+Open the live component page or run `npx banhaten docs carousel` to inspect source files, install command, and examples.
+
+## RTL Rules
+
+- `inheritsDirection`: true
+- `directionalIconFlip`: Previous and next arrow icons flip in RTL.

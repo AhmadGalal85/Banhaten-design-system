@@ -54,7 +54,7 @@ const checks = [
   },
   {
     label: "raw Tailwind opacity",
-    pattern: /(?<!--bh-)opacity-(?:50|55|60|70)\b/,
+    pattern: /(?<!--bh-)opacity-(?:0|50|55|60|70|100)\b/,
   },
   {
     label: "raw compact spacing utility",

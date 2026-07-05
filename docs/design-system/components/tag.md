@@ -53,3 +53,26 @@ The component consumes semantic design-system tokens only:
 - Active tags use selected/brand treatment and a stronger brand border.
 - Disabled tags use disabled background, border, and content tokens.
 - RTL uses logical inline padding and inherited direction so leading media, label, and close button mirror naturally.
+
+## Install
+
+```bash
+npx banhaten add tag
+```
+
+## Examples
+
+Primary registry example: `examples/tag-demo.tsx`.
+
+Open the live component page or run `npx banhaten docs tag` to inspect source files, install command, and examples.
+
+## RTL Rules
+
+- `inheritsDirection`: true
+- `spacing`: Uses logical inline padding and inherited flex direction so the leading media, label, and close button mirror naturally.
+- `textDirection`: Text labels use dir="auto" for short Arabic and English tag labels.
+- `closeButton`: The close affordance is a 16px token-sized icon button using currentColor and the tag disabled state.
+
+## Accessibility
+
+This component relies on `@radix-ui/react-slot` for its base accessibility behavior. Keep required labels, titles, descriptions, and focusable trigger/content relationships intact when composing it.

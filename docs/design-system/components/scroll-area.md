@@ -26,3 +26,20 @@ Scroll Area inherits direction from its parent. Use logical padding inside the v
 ## Accessibility
 
 Use Scroll Area for visual scrollbars around already accessible content, not for hiding essential controls.
+
+## Install
+
+```bash
+npx banhaten add scroll-area
+```
+
+## Examples
+
+Primary registry example: `examples/scroll-area-demo.tsx`.
+
+Open the live component page or run `npx banhaten docs scroll-area` to inspect source files, install command, and examples.
+
+## RTL Rules
+
+- `inheritsDirection`: true
+- `spacing`: Viewport content should use logical padding so scrollable regions mirror with document direction.

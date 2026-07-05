@@ -1,5 +1,5 @@
 {
-  "$schema": "https://banhaten.dev/schema.json",
+  "$schema": ".banhaten/schema/config.schema.json",
   "style": "default",
   "tsx": true,
   "tailwind": {

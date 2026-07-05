@@ -77,3 +77,22 @@ The component consumes existing Banhaten variables:
 - The close affordance is a real button through `ModalCloseButton`.
 - `ConfirmModal` sets `role="alertdialog"`, focuses the cancel action first when present, disables outside-pointer dismissal by default, and can optionally prevent Escape dismissal.
 - `ModalSurface` is presentational and intended for static documentation or visual comparison, not live modal behavior.
+
+## Install
+
+```bash
+npx banhaten add modal
+```
+
+## Examples
+
+Primary registry example: `examples/modal-demo.tsx`.
+
+Open the live component page or run `npx banhaten docs modal` to inspect source files, install command, and examples.
+
+## RTL Rules
+
+- `inheritsDirection`: true
+- `closePlacement`: Close uses logical inline-end placement so it moves to the left side in RTL.
+- `footerOrder`: The checkbox and action cluster use inherited direction and logical gaps so their order mirrors naturally.
+- `textDirection`: Title, description, checkbox label, confirm labels, and actions use dir="auto" for Arabic and English copy.

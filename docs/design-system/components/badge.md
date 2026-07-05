@@ -31,3 +31,23 @@ Use `data-icon="inline-start"` or `data-icon="inline-end"` on icons. Directional
 ## Accessibility
 
 Badges are usually descriptive text. Do not use color alone for critical status; include a readable label such as `Failed`, `Warning`, or `Active`.
+
+## Install
+
+```bash
+npx banhaten add badge
+```
+
+## Examples
+
+Primary registry example: `examples/badge-demo.tsx`.
+
+Open the live component page or run `npx banhaten docs badge` to inspect source files, install command, and examples.
+
+## RTL Rules
+
+- `inheritsDirection`: true
+- `iconPlacement`: Set type="leading-icon" or type="trailing-icon" and use data-icon="inline-start" or data-icon="inline-end". Add splitAction to give a trailing icon its own token-sized compartment.
+- `directionalIconFlip`: Use data-rtl-flip="true" on arrows that should mirror.
+- `textDirection`: Uses dir="auto" by default for short Arabic and English labels.
+- `legacyVariants`: The previous variant prop is still accepted as a compatibility shim.

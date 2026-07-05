@@ -53,3 +53,22 @@ Autocomplete consumes tokens through the primitives it composes:
 - Menu surface, item rows, hover state, selected check, and item media slots from `Select`.
 - Removable selected chips from `Tag`.
 - Additional layout uses spacing, content, and z-index tokens only.
+
+## Install
+
+```bash
+npx banhaten add autocomplete
+```
+
+## Examples
+
+Primary registry example: `examples/autocomplete-demo.tsx`.
+
+Open the live component page or run `npx banhaten docs autocomplete` to inspect source files, install command, and examples.
+
+## RTL Rules
+
+- `inheritsDirection`: true
+- `composition`: Uses the existing Input field, Select menu and menu item rows, and Tag chips instead of introducing new visual primitives.
+- `spacing`: Uses logical positioning, logical gaps, and inherited direction so the input, menu rows, checks, helper text, and selected tags mirror naturally.
+- `textDirection`: Labels, option text, helper text, and tag labels use dir="auto" through the composed primitives.

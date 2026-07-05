@@ -37,3 +37,19 @@ Empty State is a reusable result-state composition for no-results, first-run, or
 ## RTL Rules
 
 `EmptyState` inherits logical alignment through `dir`. Text uses `dir="auto"` so Arabic and English copy resolve naturally, while the action row preserves logical order in RTL containers.
+
+## Install
+
+```bash
+npx banhaten add empty-state
+```
+
+## Examples
+
+Primary registry example: `examples/expanded/empty-state-demo.tsx`.
+
+Open the live component page or run `npx banhaten docs empty-state` to inspect source files, install command, and examples.
+
+## Accessibility
+
+Keep native semantics, accessible names, keyboard reachability, focus-visible treatment, and status/error announcements intact when composing this component.

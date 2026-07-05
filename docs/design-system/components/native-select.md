@@ -32,3 +32,21 @@ Native Select accepts `dir` and uses logical padding plus an inline-end chevron.
 ## Accessibility
 
 Prefer `label` or an external `<Label htmlFor>` and use helper or error copy for validation context.
+
+## Install
+
+```bash
+npx banhaten add native-select
+```
+
+## Examples
+
+Primary registry example: `examples/native-select-demo.tsx`.
+
+Open the live component page or run `npx banhaten docs native-select` to inspect source files, install command, and examples.
+
+## RTL Rules
+
+- `inheritsDirection`: true
+- `spacing`: Uses logical padding and inline-end chevron placement.
+- `textDirection`: Label and helper copy use dir="auto" through Label and helper text.

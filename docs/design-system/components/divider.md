@@ -76,3 +76,26 @@ Do not hard-code the Figma fallback values in component code. The current Figma 
 - Prefer `border-top` or a 1px block rule instead of a filled rectangle.
 - Use `border-style: dashed` for the Figma dotted variant unless the platform has a distinct dotted token or renderer.
 - Compose labeled section breaks outside `Divider`; the core primitive should stay a small separator.
+
+## Install
+
+```bash
+npx banhaten add divider
+```
+
+## Examples
+
+Primary registry example: `examples/divider-demo.tsx`.
+
+Open the live component page or run `npx banhaten docs divider` to inspect source files, install command, and examples.
+
+## Token Contract
+
+Component styles must resolve through Banhaten semantic tokens, component aliases, or documented exception-ledger values.
+Do not add raw colors, pixel values, opacity utilities, z-index values, durations, or shadow literals directly to component source.
+Covered source files: `components/divider.tsx`.
+
+## RTL Rules
+
+- `inheritsDirection`: false
+- `geometry`: Direction maps to component orientation, not document text direction.

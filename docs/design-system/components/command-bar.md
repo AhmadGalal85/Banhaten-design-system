@@ -35,3 +35,23 @@ The component consumes Banhaten semantic tokens and component aliases. Do not ha
 - Result filters use `36px` chips with `12px` horizontal padding.
 - Items use `32px` leading visuals, `12px` gaps, and a `56px` minimum row height.
 - RTL mirrors row order and uses Arabic labels from the Figma variants.
+
+## Install
+
+```bash
+npx banhaten add command-bar
+```
+
+## Examples
+
+Primary registry example: `examples/expanded/command-bar-demo.tsx`.
+
+Open the live component page or run `npx banhaten docs command-bar` to inspect source files, install command, and examples.
+
+## RTL Rules
+
+This component has no special RTL contract beyond inherited document direction and logical spacing.
+
+## Accessibility
+
+Keep native semantics, accessible names, keyboard reachability, focus-visible treatment, and status/error announcements intact when composing this component.

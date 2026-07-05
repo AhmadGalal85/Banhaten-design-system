@@ -29,3 +29,20 @@ The list and content inherit direction. Links use logical text alignment.
 ## Accessibility
 
 Radix handles trigger relationships, viewport sizing, keyboard navigation, and focus.
+
+## Install
+
+```bash
+npx banhaten add navigation-menu
+```
+
+## Examples
+
+Primary registry example: `examples/navigation-menu-demo.tsx`.
+
+Open the live component page or run `npx banhaten docs navigation-menu` to inspect source files, install command, and examples.
+
+## RTL Rules
+
+- `inheritsDirection`: true
+- `spacing`: Triggers, links, and content use logical layout and inherited direction.
