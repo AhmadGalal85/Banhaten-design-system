@@ -110,7 +110,6 @@ function FieldLabel({ htmlFor, ...props }: FieldLabelProps) {
     <Label
       data-slot="field-label"
       htmlFor={htmlFor ?? context.controlId}
-      required={props.required ?? context.invalid}
       {...props}
     />
   )
