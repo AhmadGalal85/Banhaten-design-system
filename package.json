@@ -1,6 +1,6 @@
 {
   "name": "banhaten",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Banhaten design system: an Arabic and English-first React design system with shadcn-style component installation.",
   "type": "module",
   "bin": {
