@@ -1252,7 +1252,7 @@
         "class-variance-authority": "^0.7.1",
         "lucide-react": "^1.17.0"
       },
-      "registryDependencies": ["button"],
+      "registryDependencies": [],
       "parts": [
         "Sheet",
         "SheetTrigger",
