@@ -44,6 +44,7 @@ npx banhaten add chart
 npx banhaten add date-picker
 npx banhaten add slider
 npx banhaten add skeleton
+npx banhaten add spinner
 npx banhaten add progress
 npx banhaten add progress-slider
 npx banhaten add textarea
