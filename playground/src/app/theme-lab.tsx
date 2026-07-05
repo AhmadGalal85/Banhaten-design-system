@@ -10,7 +10,7 @@ import {
 } from "lucide-react"
 
 import { Banner } from "@/banban-components/Banner"
-import { Tabs } from "@/banban-components/Tabs"
+import { Tabs } from "@/components/ui/tabs"
 import {
   Accordion,
   AccordionContent,

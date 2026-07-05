@@ -1,7 +1,7 @@
 import { LockIcon } from "lucide-react"
 
 import { Breadcrumbs } from "@/banban-components/Breadcrumbs"
-import { Tabs } from "@/banban-components/Tabs"
+import { Tabs } from "@/components/ui/tabs"
 import { ToggleField } from "@/components/ui/toggle"
 import {
   ActivityIcon,

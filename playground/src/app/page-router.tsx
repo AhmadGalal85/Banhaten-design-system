@@ -4,6 +4,7 @@ import { NewComponentsPage } from "../new-components-page"
 import { AccordionPage as AccordionComponentPage } from "../pages/AccordionPage"
 import { AlertDialogPage as AlertDialogComponentPage } from "../pages/AlertDialogPage"
 import { AlertPage as AlertComponentPage } from "../pages/AlertPage"
+import { AspectRatioPage as AspectRatioComponentPage } from "../pages/AspectRatioPage"
 import { AutocompletePage as AutocompleteComponentPage } from "../pages/AutocompletePage"
 import { AssetsPage } from "../pages/AssetsPage"
 import { AttributePage as AttributeComponentPage } from "../pages/AttributePage"
@@ -12,33 +13,48 @@ import { BadgePage as BadgeComponentPage } from "../pages/BadgePage"
 import { ButtonPage as ButtonComponentPage } from "../pages/ButtonPage"
 import { ButtonGroupPage as ButtonGroupComponentPage } from "../pages/ButtonGroupPage"
 import { CardPage as CardComponentPage } from "../pages/CardPage"
+import { CarouselPage as CarouselComponentPage } from "../pages/CarouselPage"
+import { ChartPage as ChartComponentPage } from "../pages/ChartPage"
 import { CheckboxPage as CheckboxComponentPage } from "../pages/CheckboxPage"
+import { CollapsiblePage as CollapsibleComponentPage } from "../pages/CollapsiblePage"
+import { CommandPage as CommandComponentPage } from "../pages/CommandPage"
+import { ContextMenuPage as ContextMenuComponentPage } from "../pages/ContextMenuPage"
 import { DatePickerPage as DatePickerComponentPage } from "../pages/DatePickerPage"
 import { DividerPage as DividerComponentPage } from "../pages/DividerPage"
 import { FieldPage as FieldComponentPage } from "../pages/FieldPage"
 import { InputOtpPage as InputOtpComponentPage } from "../pages/InputOtpPage"
+import { InputGroupPage as InputGroupComponentPage } from "../pages/InputGroupPage"
 import { InputPage as InputComponentPage } from "../pages/InputPage"
+import { KbdPage as KbdComponentPage } from "../pages/KbdPage"
 import { LabelPage as LabelComponentPage } from "../pages/LabelPage"
 import { MenuPage as MenuComponentPage } from "../pages/MenuPage"
+import { MenubarPage as MenubarComponentPage } from "../pages/MenubarPage"
 import { ModalPage as ModalComponentPage } from "../pages/ModalPage"
+import { NativeSelectPage as NativeSelectComponentPage } from "../pages/NativeSelectPage"
+import { NavigationMenuPage as NavigationMenuComponentPage } from "../pages/NavigationMenuPage"
 import { PaginationPage as PaginationComponentPage } from "../pages/PaginationPage"
 import { PopoverPage as PopoverComponentPage } from "../pages/PopoverPage"
 import { ProgressPage as ProgressComponentPage } from "../pages/ProgressPage"
 import { ProgressSliderPage as ProgressSliderComponentPage } from "../pages/ProgressSliderPage"
 import { RadioCardPage as RadioCardComponentPage } from "../pages/RadioCardPage"
 import { RadioGroupPage as RadioGroupComponentPage } from "../pages/RadioGroupPage"
+import { ResizablePage as ResizableComponentPage } from "../pages/ResizablePage"
 import { SelectPage as SelectComponentPage } from "../pages/SelectPage"
 import { SheetPage as SheetComponentPage } from "../pages/SheetPage"
+import { SidebarPage as SidebarComponentPage } from "../pages/SidebarPage"
 import { SkeletonPage as SkeletonComponentPage } from "../pages/SkeletonPage"
 import { SliderPage as SliderComponentPage } from "../pages/SliderPage"
 import { SocialButtonPage as SocialButtonComponentPage } from "../pages/SocialButtonPage"
 import { SpinnerPage as SpinnerComponentPage } from "../pages/SpinnerPage"
+import { ScrollAreaPage as ScrollAreaComponentPage } from "../pages/ScrollAreaPage"
 import { TagPage as TagComponentPage } from "../pages/TagPage"
+import { TabsPage as TabsComponentPage } from "../pages/TabsPage"
 import { TextareaPage as TextareaComponentPage } from "../pages/TextareaPage"
 import { ToastPage as ToastComponentPage } from "../pages/ToastPage"
 import { TogglePage as ToggleComponentPage } from "../pages/TogglePage"
 import { ToolbarPage as ToolbarComponentPage } from "../pages/ToolbarPage"
 import { TooltipPage as TooltipComponentPage } from "../pages/TooltipPage"
+import { HoverCardPage as HoverCardComponentPage } from "../pages/HoverCardPage"
 import {
   getBackgroundIdFromPageId,
   isBackgroundPageId,
@@ -106,6 +122,9 @@ const staticPageRoutes = {
   card: ({ direction, tokens }) => (
     <CardComponentPage direction={direction} tokens={tokens} />
   ),
+  carousel: () => <CarouselComponentPage />,
+  chart: () => <ChartComponentPage />,
+  "aspect-ratio": () => <AspectRatioComponentPage />,
   "button-group": ({ direction, tokens }) => (
     <ButtonGroupComponentPage direction={direction} tokens={tokens} />
   ),
@@ -123,6 +142,10 @@ const staticPageRoutes = {
   menu: ({ direction, tokens }) => (
     <MenuComponentPage direction={direction} tokens={tokens} />
   ),
+  menubar: () => <MenubarComponentPage />,
+  command: () => <CommandComponentPage />,
+  "context-menu": () => <ContextMenuComponentPage />,
+  collapsible: () => <CollapsibleComponentPage />,
   tooltip: ({ direction, tokens }) => (
     <TooltipComponentPage direction={direction} tokens={tokens} />
   ),
@@ -135,6 +158,7 @@ const staticPageRoutes = {
   popover: ({ direction, tokens }) => (
     <PopoverComponentPage direction={direction} tokens={tokens} />
   ),
+  "hover-card": () => <HoverCardComponentPage />,
   toolbar: ({ direction, tokens }) => (
     <ToolbarComponentPage direction={direction} tokens={tokens} />
   ),
@@ -144,13 +168,20 @@ const staticPageRoutes = {
   input: ({ direction, tokens }) => (
     <InputComponentPage direction={direction} tokens={tokens} />
   ),
+  "input-group": () => <InputGroupComponentPage />,
   "input-otp": ({ direction, tokens }) => (
     <InputOtpComponentPage direction={direction} tokens={tokens} />
   ),
+  kbd: () => <KbdComponentPage />,
   select: ({ direction, tokens }) => (
     <SelectComponentPage direction={direction} tokens={tokens} />
   ),
+  "native-select": () => <NativeSelectComponentPage />,
+  "navigation-menu": () => <NavigationMenuComponentPage />,
   sheet: () => <SheetComponentPage />,
+  sidebar: () => <SidebarComponentPage />,
+  "scroll-area": () => <ScrollAreaComponentPage />,
+  resizable: () => <ResizableComponentPage />,
   skeleton: () => <SkeletonComponentPage />,
   "date-picker": ({ direction, tokens }) => (
     <DatePickerComponentPage direction={direction} tokens={tokens} />
@@ -175,6 +206,7 @@ const staticPageRoutes = {
   tag: ({ direction, tokens }) => (
     <TagComponentPage direction={direction} tokens={tokens} />
   ),
+  tabs: () => <TabsComponentPage />,
   attribute: ({ direction, tokens }) => (
     <AttributeComponentPage direction={direction} tokens={tokens} />
   ),

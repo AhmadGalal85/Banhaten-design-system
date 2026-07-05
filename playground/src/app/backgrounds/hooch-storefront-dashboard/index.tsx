@@ -5,7 +5,7 @@ import {
   XIcon,
 } from "lucide-react"
 
-import { Tabs } from "@/banban-components/Tabs"
+import { Tabs } from "@/components/ui/tabs"
 
 import {
   Avatar,

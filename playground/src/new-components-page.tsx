@@ -11,7 +11,6 @@ import { OnboardingStepPage } from "./pages/new-components/OnboardingStepPage"
 import { PageHeaderPage } from "./pages/new-components/PageHeaderPage"
 import { SlideoutPage } from "./pages/new-components/SlideoutPage"
 import { StepsPage } from "./pages/new-components/StepsPage"
-import { TabsPage } from "./pages/new-components/TabsPage"
 import { TablePage } from "./pages/new-components/TablePage"
 import { TimelinePage } from "./pages/new-components/TimelinePage"
 import { RegistryComponentDocs } from "./pages/shared/registry-docs"
@@ -29,7 +28,6 @@ const pageComponents: Record<NewComponentPageId, ComponentType> = {
   breadcrumbs: BreadcrumbsPage,
   "file-upload": FileUploadPage,
   icons: IconsPage,
-  tabs: TabsPage,
   table: TablePage,
   slideout: SlideoutPage,
   steps: StepsPage,

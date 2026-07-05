@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react"
 import { describe, expect, it, vi } from "vitest"
 import type { ReactElement } from "react"
+import { Line, LineChart, XAxis } from "recharts"
 
 import {
   Accordion,
@@ -22,6 +23,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog"
+import { AspectRatio } from "@/components/ui/aspect-ratio"
 import { Autocomplete } from "@/components/ui/autocomplete"
 import {
   AttributeCard,
@@ -32,8 +34,44 @@ import { Avatar, AvatarBadge, AvatarFallback } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { ButtonGroup, ButtonGroupItem } from "@/components/ui/button-group"
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel"
 import { Card } from "@/components/ui/card"
+import {
+  ChartContainer,
+  ChartLegend,
+  ChartLegendContent,
+  ChartTooltip,
+  ChartTooltipContent,
+} from "@/components/ui/chart"
 import { Checkbox, CheckboxCard } from "@/components/ui/checkbox"
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible"
+import {
+  Command,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+  CommandShortcut,
+} from "@/components/ui/command"
+import {
+  ContextMenu,
+  ContextMenuContent,
+  ContextMenuItem,
+  ContextMenuLabel,
+  ContextMenuSeparator,
+  ContextMenuTrigger,
+} from "@/components/ui/context-menu"
 import { Calendar, DatePicker, DateRangePicker, RangeCalendar } from "@/components/ui/date-picker"
 import { Divider } from "@/components/ui/divider"
 import {
@@ -43,8 +81,20 @@ import {
   FieldError,
   FieldLabel,
 } from "@/components/ui/field"
+import {
+  HoverCard,
+  HoverCardContent,
+  HoverCardTrigger,
+} from "@/components/ui/hover-card"
 import { Input } from "@/components/ui/input"
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupInput,
+} from "@/components/ui/input-group"
 import { InputOTP } from "@/components/ui/input-otp"
+import { Kbd } from "@/components/ui/kbd"
 import { Label } from "@/components/ui/label"
 import {
   Menu,
@@ -53,6 +103,15 @@ import {
   MenuProgress,
   MenuSeparator,
 } from "@/components/ui/menu"
+import {
+  Menubar,
+  MenubarContent,
+  MenubarItem,
+  MenubarMenu,
+  MenubarSeparator,
+  MenubarShortcut,
+  MenubarTrigger,
+} from "@/components/ui/menubar"
 import {
   ConfirmModal,
   ModalActionButton,
@@ -63,6 +122,16 @@ import {
   ModalHeaderIcon,
   ModalSurface,
 } from "@/components/ui/modal"
+import { NativeSelect } from "@/components/ui/native-select"
+import {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+  NavigationMenuViewport,
+} from "@/components/ui/navigation-menu"
 import { Pagination } from "@/components/ui/pagination"
 import {
   Popover,
@@ -75,6 +144,12 @@ import { Progress } from "@/components/ui/progress"
 import { ProgressSlider } from "@/components/ui/progress-slider"
 import { RadioCard } from "@/components/ui/radio-card"
 import { RadioField, RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
+import {
+  ResizableHandle,
+  ResizablePanel,
+  ResizablePanelGroup,
+} from "@/components/ui/resizable"
+import { ScrollArea } from "@/components/ui/scroll-area"
 import { Select, SelectMenuItem } from "@/components/ui/select"
 import {
   Sheet,
@@ -85,6 +160,18 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet"
+import {
+  Sidebar,
+  SidebarBody,
+  SidebarGroup,
+  SidebarGroupLabel,
+  SidebarHeader,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarProvider,
+  SidebarToggle,
+} from "@/components/ui/sidebar"
 import {
   Skeleton,
   SkeletonAvatar,
@@ -145,7 +232,7 @@ import {
   type TableColumn,
   type TableRowBase,
 } from "@/banban-components/Table"
-import { Tabs as ExpandedTabs } from "@/banban-components/Tabs"
+import { Tabs } from "@/components/ui/tabs"
 import { Timeline, TimelineItem } from "@/banban-components/Timeline"
 import { TimelineShowcase } from "@/banban-components/TimelineShowcase"
 
@@ -210,6 +297,12 @@ const autocompleteOptions = [
   { value: "layla", label: "Layla Hassan", addonText: "Engineering", itemType: "avatar" as const },
 ]
 
+const chartData = [
+  { month: "Jan", visitors: 186 },
+  { month: "Feb", visitors: 305 },
+  { month: "Mar", visitors: 237 },
+]
+
 const coreCases: SmokeCase[] = [
   {
     name: "Accordion",
@@ -269,6 +362,14 @@ const coreCases: SmokeCase[] = [
     ),
   },
   {
+    name: "AspectRatio",
+    renderCase: () => (
+      <AspectRatio ratio={4 / 3}>
+        <div>Preview</div>
+      </AspectRatio>
+    ),
+  },
+  {
     name: "Autocomplete",
     renderCase: (direction) => (
       <Autocomplete
@@ -311,6 +412,30 @@ const coreCases: SmokeCase[] = [
     ),
   },
   {
+    name: "Chart",
+    renderCase: () => (
+      <ChartContainer
+        config={{
+          visitors: {
+            color: "var(--bh-chart-1)",
+            label: "Visitors",
+          },
+        }}
+      >
+        <LineChart data={chartData}>
+          <XAxis dataKey="month" />
+          <ChartTooltip content={<ChartTooltipContent />} />
+          <ChartLegend content={<ChartLegendContent />} />
+          <Line
+            dataKey="visitors"
+            stroke="var(--color-visitors)"
+            type="monotone"
+          />
+        </LineChart>
+      </ChartContainer>
+    ),
+  },
+  {
     name: "ButtonGroup",
     renderCase: () => (
       <ButtonGroup>
@@ -320,12 +445,65 @@ const coreCases: SmokeCase[] = [
     ),
   },
   {
+    name: "Carousel",
+    renderCase: (direction) => (
+      <Carousel dir={direction}>
+        <CarouselContent>
+          <CarouselItem>Revenue</CarouselItem>
+          <CarouselItem>Activation</CarouselItem>
+        </CarouselContent>
+        <CarouselPrevious />
+        <CarouselNext />
+      </Carousel>
+    ),
+  },
+  {
     name: "Checkbox",
     renderCase: () => (
       <div>
         <Checkbox aria-label="Accept" defaultChecked />
         <CheckboxCard defaultChecked label="Email updates" />
       </div>
+    ),
+  },
+  {
+    name: "Collapsible",
+    renderCase: () => (
+      <Collapsible defaultOpen>
+        <CollapsibleTrigger>Workspace details</CollapsibleTrigger>
+        <CollapsibleContent>Billing and team settings.</CollapsibleContent>
+      </Collapsible>
+    ),
+  },
+  {
+    name: "Command",
+    renderCase: () => (
+      <Command>
+        <CommandInput />
+        <CommandList>
+          <CommandEmpty>No results</CommandEmpty>
+          <CommandGroup heading="Pages">
+            <CommandItem value="overview">
+              Overview
+              <CommandShortcut>⌘O</CommandShortcut>
+            </CommandItem>
+          </CommandGroup>
+        </CommandList>
+      </Command>
+    ),
+  },
+  {
+    name: "ContextMenu",
+    renderCase: (direction) => (
+      <ContextMenu>
+        <ContextMenuTrigger dir={direction}>Open actions</ContextMenuTrigger>
+        <ContextMenuContent>
+          <ContextMenuLabel>Workspace</ContextMenuLabel>
+          <ContextMenuItem>Open</ContextMenuItem>
+          <ContextMenuSeparator />
+          <ContextMenuItem>Duplicate</ContextMenuItem>
+        </ContextMenuContent>
+      </ContextMenu>
     ),
   },
   {
@@ -383,9 +561,30 @@ const coreCases: SmokeCase[] = [
     ),
   },
   {
+    name: "HoverCard",
+    renderCase: (direction) => (
+      <HoverCard defaultOpen>
+        <HoverCardTrigger dir={direction}>Ahmed Galal</HoverCardTrigger>
+        <HoverCardContent dir={direction}>
+          Product design systems and component libraries.
+        </HoverCardContent>
+      </HoverCard>
+    ),
+  },
+  {
     name: "Input",
     renderCase: (direction) => (
       <Input dir={direction} label="Project" state="filled" valueText="Banhaten" />
+    ),
+  },
+  {
+    name: "InputGroup",
+    renderCase: () => (
+      <InputGroup>
+        <InputGroupAddon>https://</InputGroupAddon>
+        <InputGroupInput aria-label="Workspace URL" defaultValue="banhaten.design" />
+        <InputGroupButton>Save</InputGroupButton>
+      </InputGroup>
     ),
   },
   {
@@ -396,6 +595,15 @@ const coreCases: SmokeCase[] = [
         <Label htmlFor={`smoke-label-${direction}`} required>
           Accept terms
         </Label>
+      </div>
+    ),
+  },
+  {
+    name: "Kbd",
+    renderCase: () => (
+      <div>
+        <Kbd>⌘</Kbd>
+        <Kbd>K</Kbd>
       </div>
     ),
   },
@@ -425,6 +633,24 @@ const coreCases: SmokeCase[] = [
     ),
   },
   {
+    name: "Menubar",
+    renderCase: (direction) => (
+      <Menubar dir={direction}>
+        <MenubarMenu>
+          <MenubarTrigger>File</MenubarTrigger>
+          <MenubarContent>
+            <MenubarItem>
+              New
+              <MenubarShortcut>⌘N</MenubarShortcut>
+            </MenubarItem>
+            <MenubarSeparator />
+            <MenubarItem>Export</MenubarItem>
+          </MenubarContent>
+        </MenubarMenu>
+      </Menubar>
+    ),
+  },
+  {
     name: "Modal",
     renderCase: (direction) => (
       <ModalSurface dir={direction} size="sm">
@@ -440,6 +666,36 @@ const coreCases: SmokeCase[] = [
           </ModalActions>
         </ModalFooter>
       </ModalSurface>
+    ),
+  },
+  {
+    name: "NativeSelect",
+    renderCase: (direction) => (
+      <NativeSelect
+        defaultValue="design"
+        dir={direction}
+        label="Workspace"
+        options={[
+          { label: "Design", value: "design" },
+          { label: "Engineering", value: "engineering" },
+        ]}
+      />
+    ),
+  },
+  {
+    name: "NavigationMenu",
+    renderCase: (direction) => (
+      <NavigationMenu dir={direction}>
+        <NavigationMenuList>
+          <NavigationMenuItem>
+            <NavigationMenuTrigger>Platform</NavigationMenuTrigger>
+            <NavigationMenuContent>
+              <NavigationMenuLink href="#overview">Overview</NavigationMenuLink>
+            </NavigationMenuContent>
+          </NavigationMenuItem>
+        </NavigationMenuList>
+        <NavigationMenuViewport />
+      </NavigationMenu>
     ),
   },
   {
@@ -540,6 +796,28 @@ const coreCases: SmokeCase[] = [
     ),
   },
   {
+    name: "Resizable",
+    renderCase: () => (
+      <ResizablePanelGroup className="h-24" direction="horizontal">
+        <ResizablePanel defaultSize={60}>Preview</ResizablePanel>
+        <ResizableHandle withHandle />
+        <ResizablePanel defaultSize={40}>Details</ResizablePanel>
+      </ResizablePanelGroup>
+    ),
+  },
+  {
+    name: "ScrollArea",
+    renderCase: () => (
+      <ScrollArea className="h-24 w-48">
+        <div>
+          {Array.from({ length: 6 }, (_, index) => (
+            <p key={index}>Row {index + 1}</p>
+          ))}
+        </div>
+      </ScrollArea>
+    ),
+  },
+  {
     name: "Sheet",
     renderCase: (direction) => (
       <Sheet defaultOpen>
@@ -556,6 +834,29 @@ const coreCases: SmokeCase[] = [
           <SheetBody>Sheet body</SheetBody>
         </SheetContent>
       </Sheet>
+    ),
+  },
+  {
+    name: "Sidebar",
+    renderCase: (direction) => (
+      <SidebarProvider dir={direction}>
+        <Sidebar>
+          <SidebarHeader>
+            Workspace
+            <SidebarToggle />
+          </SidebarHeader>
+          <SidebarBody>
+            <SidebarGroup>
+              <SidebarGroupLabel>Main</SidebarGroupLabel>
+              <SidebarMenu>
+                <SidebarMenuItem>
+                  <SidebarMenuButton active>Overview</SidebarMenuButton>
+                </SidebarMenuItem>
+              </SidebarMenu>
+            </SidebarGroup>
+          </SidebarBody>
+        </Sidebar>
+      </SidebarProvider>
     ),
   },
   {
@@ -757,7 +1058,7 @@ const expandedCases: SmokeCase[] = [
   {
     name: "Tabs",
     renderCase: (direction) => (
-      <ExpandedTabs dir={direction} items={["Overview", "Tokens", "Components"]} />
+      <Tabs dir={direction} items={["Overview", "Tokens", "Components"]} />
     ),
   },
   {

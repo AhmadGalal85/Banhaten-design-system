@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { HomeIcon as LucideHomeIcon } from "lucide-react";
-import { Tabs, type TabsProps } from "./Tabs";
+import { Tabs, type TabsProps } from "../tabs";
 import "./pageHeader.css";
 
 export type PageHeaderBreadcrumb = {

@@ -3,6 +3,7 @@ import * as React from "react"
 import { AccordionDemo } from "../../../../registry/examples/accordion-demo"
 import { AlertDialogDemo } from "../../../../registry/examples/alert-dialog-demo"
 import { AlertDemo } from "../../../../registry/examples/alert-demo"
+import { AspectRatioDemo } from "../../../../registry/examples/aspect-ratio-demo"
 import { AutocompleteDemo } from "../../../../registry/examples/autocomplete-demo"
 import { AttributeDemo } from "../../../../registry/examples/attribute-demo"
 import { AvatarDemo } from "../../../../registry/examples/avatar-demo"
@@ -10,33 +11,48 @@ import { BadgeDemo } from "../../../../registry/examples/badge-demo"
 import { ButtonDemo } from "../../../../registry/examples/button-demo"
 import { ButtonGroupDemo } from "../../../../registry/examples/button-group-demo"
 import { CardDemo } from "../../../../registry/examples/card-demo"
+import { CarouselDemo } from "../../../../registry/examples/carousel-demo"
+import { ChartDemo } from "../../../../registry/examples/chart-demo"
 import { CheckboxDemo } from "../../../../registry/examples/checkbox-demo"
+import { CollapsibleDemo } from "../../../../registry/examples/collapsible-demo"
+import { CommandDemo } from "../../../../registry/examples/command-demo"
+import { ContextMenuDemo } from "../../../../registry/examples/context-menu-demo"
 import { DatePickerDemo } from "../../../../registry/examples/date-picker-demo"
 import { DividerDemo } from "../../../../registry/examples/divider-demo"
 import { FieldDemo } from "../../../../registry/examples/field-demo"
 import { InputOTPDemo } from "../../../../registry/examples/input-otp-demo"
+import { InputGroupDemo } from "../../../../registry/examples/input-group-demo"
 import { InputDemo } from "../../../../registry/examples/input-demo"
+import { KbdDemo } from "../../../../registry/examples/kbd-demo"
 import { LabelDemo } from "../../../../registry/examples/label-demo"
 import { MenuDemo } from "../../../../registry/examples/menu-demo"
+import { MenubarDemo } from "../../../../registry/examples/menubar-demo"
 import { ModalDemo } from "../../../../registry/examples/modal-demo"
+import { NativeSelectDemo } from "../../../../registry/examples/native-select-demo"
+import { NavigationMenuDemo } from "../../../../registry/examples/navigation-menu-demo"
 import { PaginationDemo } from "../../../../registry/examples/pagination-demo"
 import { PopoverDemo } from "../../../../registry/examples/popover-demo"
 import { ProgressDemo } from "../../../../registry/examples/progress-demo"
 import { ProgressSliderDemo } from "../../../../registry/examples/progress-slider-demo"
 import { RadioCardDemo } from "../../../../registry/examples/radio-card-demo"
 import { RadioGroupDemo } from "../../../../registry/examples/radio-group-demo"
+import { ResizableDemo } from "../../../../registry/examples/resizable-demo"
 import { SelectDemo } from "../../../../registry/examples/select-demo"
 import { SheetDemo } from "../../../../registry/examples/sheet-demo"
+import { SidebarDemo } from "../../../../registry/examples/sidebar-demo"
 import { SkeletonDemo } from "../../../../registry/examples/skeleton-demo"
 import { SliderDemo } from "../../../../registry/examples/slider-demo"
 import { SocialButtonDemo } from "../../../../registry/examples/social-button-demo"
 import { SpinnerDemo } from "../../../../registry/examples/spinner-demo"
+import { ScrollAreaDemo } from "../../../../registry/examples/scroll-area-demo"
 import { TagDemo } from "../../../../registry/examples/tag-demo"
+import { TabsDemo } from "../../../../registry/examples/tabs-demo"
 import { TextareaDemo } from "../../../../registry/examples/textarea-demo"
 import { ToastDemo } from "../../../../registry/examples/toast-demo"
 import { ToggleDemo } from "../../../../registry/examples/toggle-demo"
 import { ToolbarDemo } from "../../../../registry/examples/toolbar-demo"
 import { TooltipDemo } from "../../../../registry/examples/tooltip-demo"
+import { HoverCardDemo } from "../../../../registry/examples/hover-card-demo"
 import { ActivityFeedDemo } from "../../../../registry/examples/expanded/activity-feed-demo"
 import { BannerDemo } from "../../../../registry/examples/expanded/banner-demo"
 import { BreadcrumbsDemo } from "../../../../registry/examples/expanded/breadcrumbs-demo"
@@ -49,7 +65,6 @@ import { OnboardingStepDemo } from "../../../../registry/examples/expanded/onboa
 import { PageHeaderDemo } from "../../../../registry/examples/expanded/page-header-demo"
 import { SlideoutDemo } from "../../../../registry/examples/expanded/slideout-demo"
 import { StepsDemo } from "../../../../registry/examples/expanded/steps-demo"
-import { TabsDemo } from "../../../../registry/examples/expanded/tabs-demo"
 import { TableDemo } from "../../../../registry/examples/expanded/table-demo"
 import { TimelineDemo } from "../../../../registry/examples/expanded/timeline-demo"
 
@@ -74,6 +89,7 @@ const livePreviewComponents: Record<string, React.ComponentType> = {
   accordion: AccordionDemo,
   alert: AlertDemo,
   "alert-dialog": AlertDialogDemo,
+  "aspect-ratio": AspectRatioDemo,
   autocomplete: AutocompleteDemo,
   attribute: AttributeDemo,
   avatar: AvatarDemo,
@@ -81,33 +97,48 @@ const livePreviewComponents: Record<string, React.ComponentType> = {
   button: ButtonDemo,
   "button-group": ButtonGroupDemo,
   card: CardDemo,
+  carousel: CarouselDemo,
+  chart: ChartDemo,
   checkbox: CheckboxDemo,
+  collapsible: CollapsibleDemo,
+  command: CommandDemo,
+  "context-menu": ContextMenuDemo,
   "date-picker": DatePickerDemo,
   divider: DividerDemo,
   field: FieldDemo,
   input: InputDemo,
+  "input-group": InputGroupDemo,
   "input-otp": InputOTPDemo,
+  kbd: KbdDemo,
   label: LabelDemo,
   menu: MenuDemo,
+  menubar: MenubarDemo,
   modal: ModalDemo,
+  "native-select": NativeSelectDemo,
+  "navigation-menu": NavigationMenuDemo,
   pagination: PaginationDemo,
   popover: PopoverDemo,
   progress: ProgressDemo,
   "progress-slider": ProgressSliderDemo,
   "radio-card": RadioCardDemo,
   "radio-group": RadioGroupDemo,
+  resizable: ResizableDemo,
   select: SelectDemo,
   sheet: SheetDemo,
+  sidebar: SidebarDemo,
   skeleton: SkeletonDemo,
+  "scroll-area": ScrollAreaDemo,
   slider: SliderDemo,
   "social-button": SocialButtonDemo,
   spinner: SpinnerDemo,
   tag: TagDemo,
+  tabs: TabsDemo,
   textarea: TextareaDemo,
   toast: ToastDemo,
   toggle: ToggleDemo,
   toolbar: ToolbarDemo,
   tooltip: TooltipDemo,
+  "hover-card": HoverCardDemo,
   "activity-feed": ActivityFeedDemo,
   banner: BannerDemo,
   breadcrumbs: BreadcrumbsDemo,
@@ -120,7 +151,6 @@ const livePreviewComponents: Record<string, React.ComponentType> = {
   "page-header": PageHeaderDemo,
   slideout: SlideoutDemo,
   steps: StepsDemo,
-  tabs: TabsDemo,
   timeline: TimelineDemo,
 }
 

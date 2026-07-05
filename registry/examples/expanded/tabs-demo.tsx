@@ -1,4 +1,4 @@
-import { Tabs } from "@/components/ui/expanded/Tabs"
+import { Tabs } from "@/components/ui/tabs"
 
 const tabItems = ["Overview", "Details", "Settings", "Activity", "Files"]
 
