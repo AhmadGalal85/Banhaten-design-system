@@ -166,10 +166,12 @@ import {
   SidebarGroup,
   SidebarGroupLabel,
   SidebarHeader,
+  SidebarInset,
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarProvider,
+  SidebarTrigger,
   SidebarToggle,
 } from "@/components/ui/sidebar"
 import {
@@ -188,7 +190,7 @@ import { SocialButton } from "@/components/ui/social-button"
 import { DynamicSpinner, Spinner } from "@/components/ui/spinner"
 import { Tag } from "@/components/ui/tag"
 import { Textarea } from "@/components/ui/textarea"
-import { Toaster } from "@/components/ui/toast"
+import { Toaster, toast } from "@/components/ui/toast"
 import { Toggle, ToggleField } from "@/components/ui/toggle"
 import {
   Tooltip,
@@ -844,6 +846,7 @@ const coreCases: SmokeCase[] = [
           <SidebarHeader>
             Workspace
             <SidebarToggle />
+            <SidebarTrigger aria-label="Sidebar trigger" />
           </SidebarHeader>
           <SidebarBody>
             <SidebarGroup>
@@ -856,6 +859,7 @@ const coreCases: SmokeCase[] = [
             </SidebarGroup>
           </SidebarBody>
         </Sidebar>
+        <SidebarInset>Content</SidebarInset>
       </SidebarProvider>
     ),
   },
@@ -1129,6 +1133,34 @@ it("RadioGroup updates the selected native radio", () => {
   expect(changes).toContain("team")
 })
 
+it("FieldLabel does not mark optional invalid fields as required", () => {
+  const { container } = render(
+    <Field invalid>
+      <FieldLabel>Email</FieldLabel>
+      <FieldControl>
+        <Input state="error" valueText="invalid-email" />
+      </FieldControl>
+      <FieldError>Enter a valid email address.</FieldError>
+    </Field>
+  )
+
+  expect(container.querySelector('[data-slot="label-required"]')).toBeNull()
+})
+
+it("Sidebar composition parts require SidebarProvider", () => {
+  const consoleError = vi
+    .spyOn(console, "error")
+    .mockImplementation(() => undefined)
+
+  try {
+    expect(() => render(<SidebarMenuButton>Overview</SidebarMenuButton>)).toThrow(
+      "Sidebar components must be used within SidebarProvider"
+    )
+  } finally {
+    consoleError.mockRestore()
+  }
+})
+
 it("Autocomplete filters and selects an option", () => {
   render(
     <Autocomplete
@@ -1144,6 +1176,46 @@ it("Autocomplete filters and selects an option", () => {
   fireEvent.click(screen.getByRole("option", { name: /Nora Ali/ }))
 
   expect(input).toHaveValue("Nora Ali")
+})
+
+it("Toast renders semantic intents and action callbacks", async () => {
+  const onUndo = vi.fn()
+
+  render(<Toaster />)
+
+  toast.success("Project saved")
+  toast.warning("Review required")
+  toast.danger("Unable to publish")
+  toast.info("Invite sent", {
+    action: {
+      label: "Undo",
+      onClick: onUndo,
+    },
+  })
+
+  await waitFor(() => {
+    expect(screen.getByText("Project saved")).toBeInTheDocument()
+    expect(screen.getByText("Review required")).toBeInTheDocument()
+    expect(screen.getByText("Unable to publish")).toBeInTheDocument()
+    expect(screen.getByText("Invite sent")).toBeInTheDocument()
+  })
+
+  expect(
+    screen.getByText("Project saved").closest("[data-sonner-toast]")?.getAttribute("class")
+  ).toContain("--bh-content-success-default")
+  expect(
+    screen.getByText("Review required").closest("[data-sonner-toast]")?.getAttribute("class")
+  ).toContain("--bh-content-warning-default")
+  expect(
+    screen.getByText("Unable to publish").closest("[data-sonner-toast]")?.getAttribute("class")
+  ).toContain("--bh-content-danger-default")
+  expect(
+    screen.getByText("Invite sent").closest("[data-sonner-toast]")?.getAttribute("class")
+  ).toContain("--bh-bg-info-subtle")
+
+  fireEvent.click(screen.getByRole("button", { name: "Undo" }))
+  expect(onUndo).toHaveBeenCalledTimes(1)
+  toast.dismiss()
 })
 
 it("Spinner renders steady motion and DynamicSpinner renders dynamic motion", () => {
