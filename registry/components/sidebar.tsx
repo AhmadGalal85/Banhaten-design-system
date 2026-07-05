@@ -32,7 +32,9 @@ type SidebarMenuButtonProps = React.ComponentProps<"button"> & {
   icon?: React.ReactNode
 }
 type SidebarToggleProps = React.ComponentProps<"button">
+type SidebarTriggerProps = SidebarToggleProps
 type SidebarRailProps = React.ComponentProps<"button">
+type SidebarInsetProps = React.ComponentProps<"main">
 
 const SidebarContext = React.createContext<SidebarContextValue | null>(null)
 
@@ -262,7 +264,7 @@ const SidebarToggle = React.forwardRef<HTMLButtonElement, SidebarToggleProps>(
         {children ?? (
           <PanelLeftIcon
             aria-hidden="true"
-            className="size-[var(--bh-space-5xl-24)]"
+            className="size-[var(--bh-space-5xl-24)] rtl:-scale-x-100"
             strokeWidth={2}
           />
         )}
@@ -270,6 +272,8 @@ const SidebarToggle = React.forwardRef<HTMLButtonElement, SidebarToggleProps>(
     )
   }
 )
+
+const SidebarTrigger = SidebarToggle
 
 const SidebarRail = React.forwardRef<HTMLButtonElement, SidebarRailProps>(
   function SidebarRail({ className, onClick, type = "button", ...props }, ref) {
@@ -295,15 +299,23 @@ const SidebarRail = React.forwardRef<HTMLButtonElement, SidebarRailProps>(
   }
 )
 
+const SidebarInset = React.forwardRef<HTMLElement, SidebarInsetProps>(
+  function SidebarInset({ className, ...props }, ref) {
+    return (
+      <main
+        data-slot="sidebar-inset"
+        ref={ref}
+        className={cn("min-w-0 flex-1", className)}
+        {...props}
+      />
+    )
+  }
+)
+
 function useSidebarContext() {
   const context = React.useContext(SidebarContext)
   if (!context) {
-    return {
-      collapsed: false,
-      dir: undefined,
-      setCollapsed: () => {},
-      toggle: () => {},
-    } satisfies SidebarContextValue
+    throw new Error("Sidebar components must be used within SidebarProvider")
   }
 
   return context
@@ -316,21 +328,25 @@ export {
   SidebarGroup,
   SidebarGroupLabel,
   SidebarHeader,
+  SidebarInset,
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarProvider,
   SidebarRail,
+  SidebarTrigger,
   SidebarToggle,
 }
 export type {
   SidebarGroupLabelProps,
+  SidebarInsetProps,
   SidebarMenuButtonProps,
   SidebarMenuItemProps,
   SidebarMenuProps,
   SidebarProps,
   SidebarProviderProps,
   SidebarRailProps,
+  SidebarTriggerProps,
   SidebarSectionProps,
   SidebarToggleProps,
 }

@@ -7,20 +7,23 @@ import {
   SidebarGroup,
   SidebarGroupLabel,
   SidebarHeader,
+  SidebarInset,
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarProvider,
-  SidebarToggle,
+  SidebarTrigger,
 } from "@/components/ui/sidebar"
 
 export function SidebarDemo() {
   return (
-    <SidebarProvider className="h-80" defaultCollapsed={false}>
+    <SidebarProvider className="flex h-80" defaultCollapsed={false}>
       <Sidebar>
         <SidebarHeader>
-          <div className="min-w-0 flex-1 text-sm font-semibold">Banhaten</div>
-          <SidebarToggle />
+          <div className="min-w-0 flex-1 text-sm font-semibold group-data-[collapsed=true]/sidebar:hidden">
+            Banhaten
+          </div>
+          <SidebarTrigger />
         </SidebarHeader>
         <SidebarBody>
           <SidebarGroup>
@@ -44,6 +47,9 @@ export function SidebarDemo() {
           <SidebarMenuButton icon={<SettingsIcon />}>Admin</SidebarMenuButton>
         </SidebarFooter>
       </Sidebar>
+      <SidebarInset className="grid place-items-center bg-[var(--bh-bg-subtle)] p-[var(--bh-space-4xl-20)] text-sm text-[var(--bh-content-subtle)]">
+        App content
+      </SidebarInset>
     </SidebarProvider>
   )
 }

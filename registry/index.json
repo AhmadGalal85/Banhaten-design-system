@@ -1309,6 +1309,8 @@
         "SidebarMenuItem",
         "SidebarMenuButton",
         "SidebarToggle",
+        "SidebarTrigger",
+        "SidebarInset",
         "SidebarRail"
       ],
       "features": [

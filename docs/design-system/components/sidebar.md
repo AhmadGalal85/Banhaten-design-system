@@ -33,6 +33,8 @@ Sidebar is a composable app navigation surface with collapse state, grouped menu
 | `SidebarGroup`, `SidebarGroupLabel` | grouped navigation |
 | `SidebarMenu`, `SidebarMenuItem`, `SidebarMenuButton` | menu structure |
 | `SidebarToggle`, `SidebarRail` | collapse controls |
+| `SidebarTrigger` | shadcn-compatible alias for `SidebarToggle` |
+| `SidebarInset` | main content wrapper for app-shell layouts |
 
 ## Token Contract
 
@@ -45,3 +47,4 @@ Use `dir="rtl"` on `SidebarProvider` and `side="start"` or `side="end"` for logi
 ## Accessibility
 
 Use clear labels for collapsed icon-only menu buttons. `SidebarToggle` announces the pressed collapse state.
+Sidebar composition parts must be rendered inside `SidebarProvider`.
