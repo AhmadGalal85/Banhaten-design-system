@@ -17,11 +17,14 @@ const HoverCard = HoverCardPrimitive.Root
 const HoverCardTrigger = HoverCardPrimitive.Trigger
 const HoverCardPortal = HoverCardPrimitive.Portal
 
+// Radix sideOffset is numeric; this mirrors --bh-space-md-8.
+const HOVER_CARD_SIDE_OFFSET_PX = 8
+
 const HoverCardContent = React.forwardRef<
   React.ElementRef<typeof HoverCardPrimitive.Content>,
   HoverCardContentProps
 >(function HoverCardContent(
-  { align = "center", className, sideOffset = 8, ...props },
+  { align = "center", className, sideOffset = HOVER_CARD_SIDE_OFFSET_PX, ...props },
   ref
 ) {
   return (

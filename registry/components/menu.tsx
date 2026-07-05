@@ -32,6 +32,8 @@ type MenuResizeObserverConstructor = new (
 
 // Default Radix collisionPadding mirrors --bh-space-md-8.
 const MENU_COLLISION_PADDING_PX = 8
+// Radix sideOffset is numeric; this mirrors --bh-space-xs-4.
+const MENU_SUBCONTENT_SIDE_OFFSET_PX = 4
 const zeroMenuCollisionShift: MenuCollisionShift = { x: 0, y: 0 }
 const useSafeLayoutEffect =
   typeof window === "undefined" ? React.useEffect : React.useLayoutEffect
@@ -327,7 +329,7 @@ const MenuSubContent = React.forwardRef<HTMLDivElement, MenuSubContentProps>(fun
   children,
   className,
   collisionPadding = MENU_COLLISION_PADDING_PX,
-  sideOffset = 4,
+  sideOffset = MENU_SUBCONTENT_SIDE_OFFSET_PX,
   width,
   asChild = false,
   role = "menu",
