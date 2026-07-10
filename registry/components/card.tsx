@@ -121,15 +121,15 @@ const Card = React.forwardRef<HTMLElement, CardProps>(function Card({
   moreButtonLabel = "Open card menu",
   onMoreClick,
   orientation = "vertical",
-  primaryActionLabel = "Button",
+  primaryActionLabel,
   primaryActionProps,
-  secondaryActionLabel = "Button",
+  secondaryActionLabel,
   secondaryActionProps,
-  showDescription = true,
-  showFooter = true,
-  showImage = true,
-  showMoreButton = true,
-  showSubtitle = true,
+  showDescription,
+  showFooter,
+  showImage,
+  showMoreButton,
+  showSubtitle,
   subtitle,
   title,
   type = "leading-image",
@@ -142,13 +142,15 @@ const Card = React.forwardRef<HTMLElement, CardProps>(function Card({
       ? "leading-image"
       : type ?? "leading-image"
   const fullImage = cardOrientation === "vertical" && cardType === "full-image"
-  const renderedTitle = title ?? "Card Title"
-  const renderedSubtitle = subtitle ?? "Card Subtitle"
-  const renderedDescription =
-    description ??
-    "Journey through time as we explore the mysteries of the Great Pyramids and the Sphinx."
+  const shouldShowDescription = showDescription ?? description !== undefined
+  const shouldShowFooter =
+    showFooter ??
+    Boolean(footer || actions || primaryActionLabel || secondaryActionLabel)
+  const shouldShowImage = showImage ?? Boolean(imageSrc)
+  const shouldShowMoreButton = showMoreButton ?? Boolean(onMoreClick)
+  const shouldShowSubtitle = showSubtitle ?? subtitle !== undefined
 
-  const media = showImage ? (
+  const media = shouldShowImage ? (
     <CardMedia
       imageAlt={imageAlt}
       imageSrc={imageSrc}
@@ -160,7 +162,7 @@ const Card = React.forwardRef<HTMLElement, CardProps>(function Card({
     <CardBody
       actions={actions}
       breakpoint={cardBreakpoint}
-      description={renderedDescription}
+      description={description}
       footer={footer}
       moreButtonLabel={moreButtonLabel}
       onMoreClick={onMoreClick}
@@ -169,12 +171,12 @@ const Card = React.forwardRef<HTMLElement, CardProps>(function Card({
       primaryActionProps={primaryActionProps}
       secondaryActionLabel={secondaryActionLabel}
       secondaryActionProps={secondaryActionProps}
-      showDescription={showDescription}
-      showFooter={showFooter && !fullImage}
-      showMoreButton={showMoreButton}
-      showSubtitle={showSubtitle}
-      subtitle={renderedSubtitle}
-      title={renderedTitle}
+      showDescription={shouldShowDescription}
+      showFooter={shouldShowFooter && !fullImage}
+      showMoreButton={shouldShowMoreButton}
+      showSubtitle={shouldShowSubtitle}
+      subtitle={subtitle}
+      title={title}
     />
   )
 
@@ -206,10 +208,10 @@ const Card = React.forwardRef<HTMLElement, CardProps>(function Card({
             breakpoint={cardBreakpoint}
             moreButtonLabel={moreButtonLabel}
             onMoreClick={onMoreClick}
-            showMoreButton={showMoreButton}
-            showSubtitle={showSubtitle}
-            subtitle={renderedSubtitle}
-            title={renderedTitle}
+            showMoreButton={shouldShowMoreButton}
+            showSubtitle={shouldShowSubtitle}
+            subtitle={subtitle}
+            title={title}
           />
         </>
       ) : cardOrientation === "horizontal" &&
@@ -275,9 +277,9 @@ const CardActions = React.forwardRef<HTMLDivElement, CardActionsProps>(
   function CardActions({
     children,
     className,
-    primaryLabel = "Button",
+    primaryLabel,
     primaryProps,
-    secondaryLabel = "Button",
+    secondaryLabel,
     secondaryProps,
     ...props
   }, ref) {
@@ -286,23 +288,28 @@ const CardActions = React.forwardRef<HTMLDivElement, CardActionsProps>(
         data-slot="card-actions"
         ref={ref}
         className={cn(
-          "grid w-full max-w-[var(--bh-card-actions-max-width)] grid-cols-2 gap-[var(--bh-space-xl-12)]",
+          "grid w-full max-w-[var(--bh-card-actions-max-width)] gap-[var(--bh-space-xl-12)]",
+          primaryLabel && secondaryLabel ? "grid-cols-2" : "grid-cols-1",
           className
         )}
         {...props}
       >
         {children ?? (
           <>
-            <Button {...primaryProps} className={cn("min-w-0", primaryProps?.className)}>
-              {primaryLabel}
-            </Button>
-            <Button
-              variant="soft"
-              {...secondaryProps}
-              className={cn("min-w-0", secondaryProps?.className)}
-            >
-              {secondaryLabel}
-            </Button>
+            {primaryLabel ? (
+              <Button {...primaryProps} className={cn("min-w-0", primaryProps?.className)}>
+                {primaryLabel}
+              </Button>
+            ) : null}
+            {secondaryLabel ? (
+              <Button
+                variant="soft"
+                {...secondaryProps}
+                className={cn("min-w-0", secondaryProps?.className)}
+              >
+                {secondaryLabel}
+              </Button>
+            ) : null}
           </>
         )}
       </div>
@@ -331,21 +338,21 @@ function CardBody({
 }: {
   actions?: React.ReactNode
   breakpoint: CardBreakpoint
-  description: React.ReactNode
+  description?: React.ReactNode
   footer?: React.ReactNode
   moreButtonLabel: string
   onMoreClick?: React.MouseEventHandler<HTMLButtonElement>
   orientation: CardOrientation
-  primaryActionLabel: React.ReactNode
+  primaryActionLabel?: React.ReactNode
   primaryActionProps?: ButtonProps
-  secondaryActionLabel: React.ReactNode
+  secondaryActionLabel?: React.ReactNode
   secondaryActionProps?: ButtonProps
   showDescription: boolean
   showFooter: boolean
   showMoreButton: boolean
   showSubtitle: boolean
-  subtitle: React.ReactNode
-  title: React.ReactNode
+  subtitle?: React.ReactNode
+  title?: React.ReactNode
 }) {
   const horizontal = orientation === "horizontal"
 
@@ -378,7 +385,7 @@ function CardBody({
           title={title}
           subtitleClassName={getSubtitleClassName(breakpoint)}
         />
-        {showDescription ? (
+        {showDescription && description !== undefined ? (
           <p
             data-slot="card-description"
             dir="auto"
@@ -423,8 +430,8 @@ function CardFullImageContent({
   onMoreClick?: React.MouseEventHandler<HTMLButtonElement>
   showMoreButton: boolean
   showSubtitle: boolean
-  subtitle: React.ReactNode
-  title: React.ReactNode
+  subtitle?: React.ReactNode
+  title?: React.ReactNode
 }) {
   return (
     <div
@@ -475,20 +482,22 @@ function CardHeader({
       className="flex min-w-0 items-start gap-[var(--bh-space-3xl-16)]"
     >
       <div className="flex min-w-0 flex-1 flex-col gap-[var(--bh-space-xxs-2)]">
-        <h3
-          data-slot="card-title"
-          dir="auto"
-          className={cn(
-            "min-w-0 break-words text-[length:var(--bh-text-heading-sm-semibold-font-size)]",
-            "font-[var(--bh-text-heading-sm-semibold-font-weight)]",
-            "leading-[var(--bh-text-heading-sm-semibold-line-height)]",
-            "tracking-[var(--bh-text-heading-sm-semibold-letter-spacing)]",
-            onImage ? "text-[var(--bh-content-on-color)]" : "text-[var(--bh-content-default)]"
-          )}
-        >
-          {title}
-        </h3>
-        {showSubtitle ? (
+        {title !== undefined ? (
+          <h3
+            data-slot="card-title"
+            dir="auto"
+            className={cn(
+              "min-w-0 break-words text-[length:var(--bh-text-heading-sm-semibold-font-size)]",
+              "font-[var(--bh-text-heading-sm-semibold-font-weight)]",
+              "leading-[var(--bh-text-heading-sm-semibold-line-height)]",
+              "tracking-[var(--bh-text-heading-sm-semibold-letter-spacing)]",
+              onImage ? "text-[var(--bh-content-on-color)]" : "text-[var(--bh-content-default)]"
+            )}
+          >
+            {title}
+          </h3>
+        ) : null}
+        {showSubtitle && subtitle !== undefined ? (
           <p
             data-slot="card-subtitle"
             dir="auto"

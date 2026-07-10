@@ -93,7 +93,7 @@
 .ds-tabs__tab:disabled,
 .ds-tabs__tab[data-disabled] {
   cursor: not-allowed;
-  opacity: var(--bh-opacity-disabled);
+  opacity: var(--bh-opacity-60);
 }
 
 .ds-tabs__tab:focus-visible {

@@ -37,6 +37,17 @@ type ChartLegendContentProps = React.ComponentProps<"div"> & {
   payload?: ChartPayloadItem[]
 }
 
+const chartCategoricalTokens = [
+  "--bh-chart-categorical-brand",
+  "--bh-chart-categorical-success",
+  "--bh-chart-categorical-warning",
+  "--bh-chart-categorical-danger",
+  "--bh-chart-categorical-information",
+  "--bh-chart-categorical-purple",
+  "--bh-chart-categorical-aqua",
+  "--bh-chart-categorical-fuchsia",
+] as const
+
 function ChartContainer({
   children,
   className,
@@ -146,7 +157,9 @@ function getChartStyle(config?: ChartConfig): React.CSSProperties {
   return Object.entries(config).reduce<React.CSSProperties>(
     (style, [key, value], index) => ({
       ...style,
-      [`--color-${key}`]: value.color ?? `var(--bh-chart-${(index % 5) + 1})`,
+      [`--color-${key}`]:
+        value.color ??
+        `var(${chartCategoricalTokens[index % chartCategoricalTokens.length]})`,
     }),
     {}
   )

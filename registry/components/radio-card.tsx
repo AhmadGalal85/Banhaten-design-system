@@ -2,6 +2,7 @@ import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import { Building2Icon, CreditCardIcon, UserIcon } from "lucide-react"
 
+import { useResolvedDirection, type Direction } from "@/hooks/use-direction"
 import { cn } from "@/lib/utils"
 
 type RadioCardType =
@@ -14,7 +15,7 @@ type RadioCardType =
   | "radio-label"
 
 type RadioCardState = "default" | "active" | "disabled"
-type RadioCardDirection = "ltr" | "rtl"
+type RadioCardDirection = Direction
 
 const radioCardVariants = cva(
   [
@@ -69,91 +70,119 @@ type RadioCardProps = Omit<
     inputProps?: Omit<React.ComponentProps<"input">, "type">
   }
 
-function RadioCard({
-  className,
-  type = "with-icon",
-  state = "default",
-  direction = "ltr",
-  checked,
-  disabled,
-  label,
-  description,
-  supportLabel,
-  supportDescription,
-  showDescription = true,
-  showSupportItems = true,
-  showSupportDescription = true,
-  icon,
-  media,
-  inputProps,
-  ...props
-}: RadioCardProps) {
-  const hasControlledChecked =
-    checked !== undefined || inputProps?.checked !== undefined
-  const controlledChecked = checked ?? inputProps?.checked
-  const inputChecked =
-    controlledChecked ?? Boolean(inputProps?.defaultChecked)
-  const inputReadOnly =
-    inputProps?.readOnly ??
-    (hasControlledChecked && inputProps?.onChange === undefined
-      ? true
-      : undefined)
-  const isDisabled = disabled ?? inputProps?.disabled ?? state === "disabled"
-  const visualState: RadioCardState = isDisabled
-    ? "disabled"
-    : inputChecked || state === "active"
-      ? "active"
-      : state ?? "default"
-  const isRtl = direction === "rtl"
-  const textLabel = label
-  const textDescription = description
+const RadioCard = React.forwardRef<HTMLLabelElement, RadioCardProps>(
+  function RadioCard(
+    {
+      className,
+      type = "with-icon",
+      state = "default",
+      direction,
+      dir,
+      checked,
+      disabled,
+      label,
+      description,
+      supportLabel,
+      supportDescription,
+      showDescription = true,
+      showSupportItems = true,
+      showSupportDescription = true,
+      icon,
+      media,
+      inputProps,
+      ...props
+    },
+    forwardedRef
+  ) {
+    const directionBoundaryRef = React.useRef<HTMLLabelElement>(null)
+    const explicitDirection =
+      direction ?? (dir === "ltr" || dir === "rtl" ? dir : undefined)
+    const resolvedDirection = useResolvedDirection(
+      explicitDirection,
+      directionBoundaryRef
+    )
+    const setDirectionBoundaryRef = React.useCallback(
+      (node: HTMLLabelElement | null) => {
+        directionBoundaryRef.current = node
 
-  return (
-    <label
-      data-slot="radio-card"
-      data-state={visualState}
-      data-type={type}
-      data-direction={direction}
-      {...props}
-      dir="ltr"
-      className={cn(radioCardVariants({ state: visualState }), className)}
-    >
-      <input
-        aria-label={typeof textLabel === "string" ? textLabel : undefined}
-        {...inputProps}
-        checked={hasControlledChecked ? controlledChecked : undefined}
-        className={cn("sr-only", inputProps?.className)}
-        defaultChecked={hasControlledChecked ? undefined : inputProps?.defaultChecked}
-        disabled={isDisabled}
-        readOnly={inputReadOnly}
-        type="radio"
-      />
-      <span
-        data-slot="radio-card-layout"
-        className={cn(
-          "flex min-w-0 items-start [direction:ltr]",
-          type === "radio-label" && "items-center",
-          getCardGapClass(type, isRtl)
-        )}
+        if (typeof forwardedRef === "function") {
+          forwardedRef(node)
+        } else if (forwardedRef) {
+          forwardedRef.current = node
+        }
+      },
+      [forwardedRef]
+    )
+    const hasControlledChecked =
+      checked !== undefined || inputProps?.checked !== undefined
+    const controlledChecked = checked ?? inputProps?.checked
+    const inputChecked =
+      controlledChecked ?? Boolean(inputProps?.defaultChecked)
+    const inputReadOnly =
+      inputProps?.readOnly ??
+      (hasControlledChecked && inputProps?.onChange === undefined
+        ? true
+        : undefined)
+    const isDisabled = disabled ?? inputProps?.disabled ?? state === "disabled"
+    const visualState: RadioCardState = isDisabled
+      ? "disabled"
+      : inputChecked || state === "active"
+        ? "active"
+        : state ?? "default"
+    const isRtl = resolvedDirection === "rtl"
+    const textLabel = label
+    const textDescription = description
+
+    return (
+      <label
+        data-slot="radio-card"
+        data-state={visualState}
+        data-type={type}
+        {...props}
+        ref={setDirectionBoundaryRef}
+        data-direction={resolvedDirection}
+        dir={resolvedDirection}
+        className={cn(radioCardVariants({ state: visualState }), className)}
       >
-        {renderRadioCardContent({
-          type,
-          direction,
-          state: visualState,
-          label: textLabel,
-          description: textDescription,
-          supportLabel,
-          supportDescription,
-          showDescription,
-          showSupportItems,
-          showSupportDescription,
-          icon,
-          media,
-        })}
-      </span>
-    </label>
-  )
-}
+        <input
+          aria-label={typeof textLabel === "string" ? textLabel : undefined}
+          {...inputProps}
+          checked={hasControlledChecked ? controlledChecked : undefined}
+          className={cn("sr-only", inputProps?.className)}
+          defaultChecked={
+            hasControlledChecked ? undefined : inputProps?.defaultChecked
+          }
+          disabled={isDisabled}
+          readOnly={inputReadOnly}
+          type="radio"
+        />
+        <span
+          data-slot="radio-card-layout"
+          className={cn(
+            "flex min-w-0 items-start [direction:ltr]",
+            type === "radio-label" && "items-center",
+            getCardGapClass(type, isRtl)
+          )}
+        >
+          {renderRadioCardContent({
+            type,
+            direction: resolvedDirection,
+            state: visualState,
+            label: textLabel,
+            description: textDescription,
+            supportLabel,
+            supportDescription,
+            showDescription,
+            showSupportItems,
+            showSupportDescription,
+            icon,
+            media,
+          })}
+        </span>
+      </label>
+    )
+  }
+)
 
 function renderRadioCardContent({
   type,
@@ -564,7 +593,7 @@ function RadioCardUserIcon() {
     <UserIcon
       aria-hidden="true"
       className="size-[var(--bh-space-4xl-20)]"
-      strokeWidth={2}
+      strokeWidth="var(--bh-icon-stroke-200)"
     />
   )
 }
@@ -578,7 +607,7 @@ function RadioCardPaymentIcon() {
       <CreditCardIcon
         aria-hidden="true"
         className="h-[var(--bh-radio-card-payment-logo-height)] w-[var(--bh-radio-card-payment-logo-width)]"
-        strokeWidth={2}
+        strokeWidth="var(--bh-icon-stroke-200)"
       />
     </span>
   )
@@ -610,7 +639,7 @@ function RadioCardCompanyIcon({ disabled }: { disabled: boolean }) {
       <Building2Icon
         aria-hidden="true"
         className="size-[var(--bh-space-5xl-24)] text-[var(--bh-radio-card-company-mark-color)]"
-        strokeWidth={1.8}
+        strokeWidth="var(--bh-icon-stroke-180)"
       />
     </span>
   )

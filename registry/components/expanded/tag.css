@@ -16,7 +16,7 @@
   color: var(--tag-color);
   font-family: var(--bh-font-family);
   font-weight: var(--bh-font-weight-medium);
-  letter-spacing: 0;
+  letter-spacing: var(--bh-text-base-letter-spacing);
   white-space: nowrap;
 }
 

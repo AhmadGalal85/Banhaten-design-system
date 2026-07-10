@@ -20,7 +20,7 @@
   box-sizing: border-box;
   color: var(--timeline-content-default);
   font-family: inherit;
-  letter-spacing: 0;
+  letter-spacing: var(--bh-text-base-letter-spacing);
 }
 
 .ds-timeline {
@@ -221,7 +221,7 @@
   min-width: 0;
   margin: 0;
   overflow-wrap: anywhere;
-  letter-spacing: 0;
+  letter-spacing: var(--bh-text-base-letter-spacing);
 }
 
 .ds-timeline__label {

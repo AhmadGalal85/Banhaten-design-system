@@ -104,7 +104,7 @@ function SelectItemCompanyLogo({
         aria-hidden="true"
         className="size-[var(--bh-select-company-icon-size)]"
         focusable="false"
-        strokeWidth={2.2}
+        strokeWidth="var(--bh-icon-stroke-220)"
       />
     </span>
   )
@@ -177,7 +177,7 @@ function SelectIcon({
     "aria-hidden": true,
     className: iconClassName,
     focusable: false,
-    strokeWidth: 2,
+    strokeWidth: "var(--bh-icon-stroke-200)",
   } as const
 
   if (name === "user") {

@@ -63,13 +63,13 @@ const Checkbox = React.forwardRef<
           aria-hidden="true"
           className="size-[var(--bh-checkbox-icon-size)] group-data-[state=indeterminate]/checkbox:hidden"
           focusable="false"
-          strokeWidth={3}
+          strokeWidth="var(--bh-icon-stroke-300)"
         />
         <MinusIcon
           aria-hidden="true"
           className="hidden size-[var(--bh-checkbox-icon-size)] group-data-[state=indeterminate]/checkbox:block"
           focusable="false"
-          strokeWidth={3}
+          strokeWidth="var(--bh-icon-stroke-300)"
         />
       </CheckboxPrimitive.Indicator>
     </CheckboxPrimitive.Root>
@@ -231,7 +231,7 @@ function CheckboxCardIndicator({
           aria-hidden="true"
           className="absolute top-1/2 left-1/2 size-[var(--bh-checkbox-icon-size)] -translate-x-1/2 -translate-y-1/2 text-[var(--bh-content-on-color)]"
           focusable="false"
-          strokeWidth={3}
+          strokeWidth="var(--bh-icon-stroke-300)"
         />
       ) : null}
     </span>

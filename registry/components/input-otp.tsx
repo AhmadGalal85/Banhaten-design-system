@@ -2,6 +2,7 @@ import * as React from "react"
 import { cva } from "class-variance-authority"
 
 import { cn } from "@/lib/utils"
+import { useResolvedDirection } from "@/hooks/use-direction"
 import {
   inputControl,
   inputRoot,
@@ -154,6 +155,11 @@ const InputOTP = React.forwardRef<HTMLInputElement, InputOTPProps>(
       normalizeValue(defaultValue, slotCount)
     )
     const slotRefs = React.useRef<Array<HTMLInputElement | null>>([])
+    const rootRef = React.useRef<HTMLDivElement | null>(null)
+    const resolvedDirection = useResolvedDirection(
+      dir === "ltr" || dir === "rtl" ? dir : undefined,
+      rootRef
+    )
     const currentValue = normalizeValue(
       isControlled ? value : internalValue,
       slotCount
@@ -235,8 +241,10 @@ const InputOTP = React.forwardRef<HTMLInputElement, InputOTPProps>(
       onKeyDown?.(event)
       if (event.defaultPrevented) return
 
-      const previousKey = dir === "rtl" ? "ArrowRight" : "ArrowLeft"
-      const nextKey = dir === "rtl" ? "ArrowLeft" : "ArrowRight"
+      const previousKey =
+        resolvedDirection === "rtl" ? "ArrowRight" : "ArrowLeft"
+      const nextKey =
+        resolvedDirection === "rtl" ? "ArrowLeft" : "ArrowRight"
 
       if (event.key === previousKey) {
         event.preventDefault()
@@ -302,7 +310,8 @@ const InputOTP = React.forwardRef<HTMLInputElement, InputOTPProps>(
         data-slot="input-otp-root"
         data-state={visualState}
         data-variant={variant}
-        dir={dir}
+        dir={dir === "auto" ? "auto" : resolvedDirection}
+        ref={rootRef}
         role="group"
         className={cn(
           inputRoot(),

@@ -9,6 +9,7 @@ import {
 } from "sonner"
 
 import { cn } from "@/lib/utils"
+import { useResolvedDirection } from "@/hooks/use-direction"
 
 type ToastIntent = "default" | "success" | "danger" | "warning" | "info"
 type ToastSide = "start" | "end"
@@ -54,7 +55,9 @@ function Toaster({
   toastOptions,
   ...props
 }: ToasterProps) {
-  const resolvedPosition = position ?? getToastPosition(dir, side)
+  const directionBoundaryRef = React.useRef<HTMLSpanElement | null>(null)
+  const resolvedDirection = useResolvedDirection(dir, directionBoundaryRef)
+  const resolvedPosition = position ?? getToastPosition(resolvedDirection, side)
   const mergedToastOptions: ToasterProps["toastOptions"] = {
     ...toastOptions,
     classNames: {
@@ -69,7 +72,7 @@ function Toaster({
         toastOptions?.classNames?.description
       ),
       actionButton: cn(
-        "rounded-[var(--bh-control-default)] bg-[var(--bh-interactive-primary-default)] px-[var(--bh-space-lg-10)] py-[var(--bh-space-xs-4)] text-[var(--bh-content-on-color)]",
+        "rounded-[var(--bh-control-default)] bg-[var(--bh-interactive-brand-default)] px-[var(--bh-space-lg-10)] py-[var(--bh-space-xs-4)] text-[var(--bh-content-on-brand)]",
         toastOptions?.classNames?.actionButton
       ),
       cancelButton: cn(
@@ -80,15 +83,17 @@ function Toaster({
   }
 
   return (
-    <SonnerToaster
-      className={cn("toaster group", className)}
-      closeButton={closeButton}
-      dir={dir}
-      position={resolvedPosition}
-      richColors={richColors}
-      toastOptions={mergedToastOptions}
-      {...props}
-    />
+    <span className="contents" data-slot="toaster-direction-boundary" ref={directionBoundaryRef}>
+      <SonnerToaster
+        className={cn("toaster group", className)}
+        closeButton={closeButton}
+        dir={resolvedDirection}
+        position={resolvedPosition}
+        richColors={richColors}
+        toastOptions={mergedToastOptions}
+        {...props}
+      />
+    </span>
   )
 }
 

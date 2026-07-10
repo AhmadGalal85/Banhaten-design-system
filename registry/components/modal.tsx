@@ -302,7 +302,7 @@ const ConfirmModalCloseButton = React.forwardRef<
           <XIcon
             aria-hidden="true"
             className="size-[var(--bh-space-5xl-24)]"
-            strokeWidth={2}
+            strokeWidth="var(--bh-icon-stroke-200)"
           />
         )}
       </button>
@@ -377,7 +377,7 @@ function ModalHeaderIcon({
       {...props}
     >
       {children ?? (
-        <InfoIcon className="size-[var(--bh-space-3xl-16)]" strokeWidth={2} />
+        <InfoIcon className="size-[var(--bh-space-3xl-16)]" strokeWidth="var(--bh-icon-stroke-200)" />
       )}
     </span>
   )
@@ -405,7 +405,7 @@ const ModalCloseButton = React.forwardRef<HTMLButtonElement, ModalCloseButtonPro
             <XIcon
               aria-hidden="true"
               className="size-[var(--bh-space-5xl-24)]"
-              strokeWidth={2}
+              strokeWidth="var(--bh-icon-stroke-200)"
             />
           )}
         </button>
@@ -730,12 +730,12 @@ function ConfirmModal({
               {intent === "default" ? (
                 <InfoIcon
                   className="size-[var(--bh-space-3xl-16)]"
-                  strokeWidth={2}
+                  strokeWidth="var(--bh-icon-stroke-200)"
                 />
               ) : (
                 <TriangleAlertIcon
                   className="size-[var(--bh-space-3xl-16)]"
-                  strokeWidth={2}
+                  strokeWidth="var(--bh-icon-stroke-200)"
                 />
               )}
             </ModalHeaderIcon>

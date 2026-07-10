@@ -231,7 +231,7 @@ function ToggleCheckIcon({ className }: { className?: string }) {
       aria-hidden="true"
       className={className}
       focusable="false"
-      strokeWidth={2.5}
+      strokeWidth="var(--bh-icon-stroke-250)"
     />
   )
 }
@@ -242,7 +242,7 @@ function ToggleCloseIcon({ className }: { className?: string }) {
       aria-hidden="true"
       className={className}
       focusable="false"
-      strokeWidth={2.5}
+      strokeWidth="var(--bh-icon-stroke-250)"
     />
   )
 }

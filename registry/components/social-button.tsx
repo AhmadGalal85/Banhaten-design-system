@@ -20,7 +20,7 @@ type SocialButtonVariant = "solid" | "outline"
 type SocialButtonSize = "default" | "icon"
 type SocialButtonIconComponent = React.ComponentType<
   React.SVGProps<SVGSVGElement> & {
-    strokeWidth?: number
+    strokeWidth?: number | string
   }
 >
 
@@ -270,7 +270,11 @@ function SocialButtonIcon({
       className="size-[var(--bh-social-button-icon-size)]"
       data-slot="social-button-icon"
       focusable="false"
-      strokeWidth={platform === "apple" ? 2 : 2.25}
+      strokeWidth={
+        platform === "apple"
+          ? "var(--bh-icon-stroke-200)"
+          : "var(--bh-icon-stroke-225)"
+      }
       style={{ color: "var(--bh-social-button-icon)" }}
     />
   )
@@ -280,7 +284,7 @@ function FacebookBrandIcon({
   strokeWidth: _strokeWidth,
   ...props
 }: React.SVGProps<SVGSVGElement> & {
-  strokeWidth?: number
+  strokeWidth?: number | string
 }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" {...props}>
@@ -296,7 +300,7 @@ function GoogleBrandIcon({
   strokeWidth: _strokeWidth,
   ...props
 }: React.SVGProps<SVGSVGElement> & {
-  strokeWidth?: number
+  strokeWidth?: number | string
 }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" {...props}>
@@ -312,7 +316,7 @@ function LinkedinBrandIcon({
   strokeWidth: _strokeWidth,
   ...props
 }: React.SVGProps<SVGSVGElement> & {
-  strokeWidth?: number
+  strokeWidth?: number | string
 }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" {...props}>
@@ -328,7 +332,7 @@ function TwitterBrandIcon({
   strokeWidth: _strokeWidth,
   ...props
 }: React.SVGProps<SVGSVGElement> & {
-  strokeWidth?: number
+  strokeWidth?: number | string
 }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" {...props}>

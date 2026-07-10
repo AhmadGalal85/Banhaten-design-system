@@ -593,7 +593,7 @@ function InputLeadingIcon({
           aria-hidden="true"
           className="size-[var(--bh-input-icon-size)]"
           focusable="false"
-          strokeWidth={2.25}
+          strokeWidth="var(--bh-icon-stroke-225)"
         />
       )}
     </span>
@@ -624,7 +624,7 @@ function InputInfoIcon({
           aria-hidden="true"
           className="size-[var(--bh-input-info-icon-size)]"
           focusable="false"
-          strokeWidth={2.25}
+          strokeWidth="var(--bh-icon-stroke-225)"
         />
       )}
     </span>
@@ -886,7 +886,7 @@ function ChevronIcon() {
       aria-hidden="true"
       className="size-[var(--bh-input-chevron-size)]"
       focusable="false"
-      strokeWidth={2.25}
+      strokeWidth="var(--bh-icon-stroke-225)"
     />
   )
 }
@@ -897,7 +897,7 @@ function MinusIcon() {
       aria-hidden="true"
       className="size-[var(--bh-input-stepper-icon-size)]"
       focusable="false"
-      strokeWidth={2.25}
+      strokeWidth="var(--bh-icon-stroke-225)"
     />
   )
 }
@@ -908,7 +908,7 @@ function PlusIcon() {
       aria-hidden="true"
       className="size-[var(--bh-input-stepper-icon-size)]"
       focusable="false"
-      strokeWidth={2.25}
+      strokeWidth="var(--bh-icon-stroke-225)"
     />
   )
 }

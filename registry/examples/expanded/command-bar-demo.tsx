@@ -21,7 +21,7 @@ import { Avatar, AvatarIcon, AvatarStatus } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
-  Menu,
+  MenuPreview,
   MenuItem,
   MenuItemDescription,
   MenuItemText,
@@ -100,7 +100,7 @@ export function CommandBarDemo() {
   return (
     <div className="grid gap-6">
       <CommandBar />
-      <CommandBar type="results" />
+      <CommandBar defaultValue="Search text" type="results" />
     </div>
   )
 }
@@ -197,7 +197,7 @@ function ToolRow({ item }: { item: ToolItem }) {
   const tone = item.tone ?? "neutral"
 
   return (
-    <Menu
+    <MenuPreview
       aria-label={`${item.title} tool action`}
       className="w-full bg-transparent p-0 shadow-none"
       width="auto"
@@ -241,6 +241,6 @@ function ToolRow({ item }: { item: ToolItem }) {
           ) : null}
         </MenuItemText>
       </MenuItem>
-    </Menu>
+    </MenuPreview>
   )
 }

@@ -1,6 +1,11 @@
 import { PlusIcon } from "lucide-react"
 
-import { ButtonGroup, ButtonGroupItem } from "@/components/ui/button-group"
+import {
+  ButtonGroup,
+  ButtonGroupItem,
+  ToggleGroup,
+  ToggleGroupItem,
+} from "@/components/ui/button-group"
 
 export function ButtonGroupDemo() {
   return (
@@ -37,6 +42,22 @@ export function ButtonGroupDemo() {
           ))}
         </ButtonGroup>
       </div>
+
+      <ToggleGroup aria-label="Text alignment" defaultValue="start">
+        <ToggleGroupItem value="start">Start</ToggleGroupItem>
+        <ToggleGroupItem value="center">Center</ToggleGroupItem>
+        <ToggleGroupItem value="end">End</ToggleGroupItem>
+      </ToggleGroup>
+
+      <ToggleGroup
+        aria-label="Text styles"
+        defaultValue={["bold"]}
+        type="multiple"
+      >
+        <ToggleGroupItem value="bold">Bold</ToggleGroupItem>
+        <ToggleGroupItem value="italic">Italic</ToggleGroupItem>
+        <ToggleGroupItem value="underline">Underline</ToggleGroupItem>
+      </ToggleGroup>
     </div>
   )
 }

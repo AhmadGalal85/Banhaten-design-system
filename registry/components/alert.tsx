@@ -10,6 +10,7 @@ import {
 } from "lucide-react"
 
 import { cn } from "@/lib/utils"
+import { useResolvedDirection } from "@/hooks/use-direction"
 
 const alertVariants = cva(
   [
@@ -39,7 +40,7 @@ const alertVariants = cva(
       },
     },
     defaultVariants: {
-      status: "danger",
+      status: "neutral",
       isExpandable: false,
     },
   }
@@ -50,7 +51,7 @@ type AlertDirection = "ltr" | "rtl"
 
 type AlertAction = {
   label: React.ReactNode
-  onClick?: () => void
+  onClick: () => void
 }
 
 type AlertProps = Omit<
@@ -69,28 +70,6 @@ type AlertProps = Omit<
     title?: React.ReactNode
   }
 
-const defaultActions: Record<AlertDirection, AlertAction[]> = {
-  ltr: [{ label: "Action" }, { label: "Action" }],
-  rtl: [
-    { label: "\u0632\u0631 \u0627\u0644\u0631\u0627\u0628\u0637" },
-    { label: "\u0632\u0631 \u0627\u0644\u0631\u0627\u0628\u0637" },
-  ],
-}
-
-const defaultCopy = {
-  ltr: {
-    title: "Alert title",
-    description:
-      "Lorem ipsum dolor sit amet consectetur. Libero feugiat velit risus egestas blandit eget curabitur.",
-  },
-  rtl: {
-    title:
-      "\u0623\u062f\u062e\u0644 \u0639\u0646\u0648\u0627\u0646 \u0627\u0644\u062a\u0646\u0628\u064a\u0647 \u0627\u0644\u062e\u0627\u0635 \u0628\u0643 \u0647\u0646\u0627!",
-    description:
-      "\u0623\u062f\u062e\u0644 \u0648\u0635\u0641 \u0627\u0644\u062a\u0646\u0628\u064a\u0647 \u0647\u0646\u0627\u060c \u0633\u064a\u0628\u062f\u0648 \u0623\u0641\u0636\u0644 \u0643\u0633\u0637\u0631\u064a\u0646 \u0645\u0646 \u0627\u0644\u0646\u0635.",
-  },
-}
-
 const Alert = React.forwardRef<HTMLElement, AlertProps>(function Alert(
   {
     actions,
@@ -98,37 +77,57 @@ const Alert = React.forwardRef<HTMLElement, AlertProps>(function Alert(
     className,
     closeLabel,
     description,
-    dir = "ltr",
+    dir,
     isExpandable = false,
     onClose,
-    showActions = true,
-    showCloseButton = true,
-    status = "danger",
+    role,
+    showActions,
+    showCloseButton,
+    status = "neutral",
     title,
     ...props
   },
   ref
 ) {
+  const rootRef = React.useRef<HTMLElement | null>(null)
+  const resolvedDirection = useResolvedDirection(dir, rootRef)
+  const setRootRef = React.useCallback(
+    (node: HTMLElement | null) => {
+      rootRef.current = node
+      if (typeof ref === "function") ref(node)
+      else if (ref) ref.current = node
+    },
+    [ref]
+  )
   const expanded = Boolean(isExpandable)
-  const resolvedStatus = status ?? "danger"
-  const copy = defaultCopy[dir]
-  const renderedTitle = title ?? children ?? copy.title
-  const renderedDescription = description ?? copy.description
-  const actionItems = actions ?? defaultActions[dir]
-  const visibleActions = showActions ? actionItems.slice(0, expanded ? 2 : 1) : []
+  const resolvedStatus = status ?? "neutral"
+  const renderedTitle = title ?? children
+  const visibleActions = (showActions ?? Boolean(actions?.length))
+    ? (actions ?? []).slice(0, expanded ? 2 : 1)
+    : []
+  const visibleCloseButton = showCloseButton ?? Boolean(onClose)
+  const resolvedCloseLabel =
+    closeLabel ??
+    (resolvedDirection === "rtl" ? "\u0625\u063a\u0644\u0627\u0642 \u0627\u0644\u062a\u0646\u0628\u064a\u0647" : "Close alert")
+  const resolvedRole =
+    role ??
+    (resolvedStatus === "danger" || resolvedStatus === "warning"
+      ? "alert"
+      : "status")
 
   return (
     <section
       data-slot="alert"
       data-status={resolvedStatus}
       data-expandable={expanded ? "true" : "false"}
-      dir={dir}
-      ref={ref}
+      dir={resolvedDirection}
+      ref={setRootRef}
+      role={resolvedRole}
       className={cn(
         alertVariants({ status: resolvedStatus, isExpandable: expanded }),
-        expanded && dir === "rtl" && "h-[var(--bh-alert-expanded-rtl-height)]",
+        expanded && resolvedDirection === "rtl" && "h-[var(--bh-alert-expanded-rtl-height)]",
         expanded &&
-          dir === "ltr" &&
+          resolvedDirection === "ltr" &&
           resolvedStatus === "neutral" &&
           "[--alert-border:var(--bh-border-default)]",
         className
@@ -155,35 +154,37 @@ const Alert = React.forwardRef<HTMLElement, AlertProps>(function Alert(
           className={cn(
             "flex flex-[1_0_0] min-w-0 text-start",
             expanded && "flex-col justify-center gap-[var(--bh-space-xl-12)]",
-            dir === "rtl" && "text-right"
+            resolvedDirection === "rtl" && "text-right"
           )}
         >
           <div
             data-slot="alert-info"
             className={cn(
               "flex w-full min-w-0 flex-[1_0_0] flex-col justify-center gap-[var(--bh-space-xs-4)]",
-              dir === "rtl" && "items-end text-right"
+              resolvedDirection === "rtl" && "items-end text-right"
             )}
           >
-            <p
-              data-slot="alert-title"
-              dir="auto"
-              className={cn(
-                "m-0 min-w-0 w-full break-words text-[length:var(--bh-text-body-md-medium-font-size)] font-[var(--bh-font-weight-medium)] leading-[var(--bh-text-body-md-medium-line-height)] tracking-[var(--bh-text-body-md-medium-letter-spacing)] text-[var(--alert-title)]",
-                dir === "rtl" && "[direction:rtl] text-right leading-[var(--bh-text-body-sm-regular-line-height)]"
-              )}
-            >
-              {renderedTitle}
-            </p>
-            {expanded && (
+            {renderedTitle !== undefined ? (
+              <p
+                data-slot="alert-title"
+                dir="auto"
+                className={cn(
+                  "m-0 min-w-0 w-full break-words text-[length:var(--bh-text-body-md-medium-font-size)] font-[var(--bh-font-weight-medium)] leading-[var(--bh-text-body-md-medium-line-height)] tracking-[var(--bh-text-body-md-medium-letter-spacing)] text-[var(--alert-title)]",
+                  resolvedDirection === "rtl" && "[direction:rtl] text-right leading-[var(--bh-text-body-sm-regular-line-height)]"
+                )}
+              >
+                {renderedTitle}
+              </p>
+            ) : null}
+            {expanded && description !== undefined ? (
               <p
                 data-slot="alert-description"
                 dir="auto"
                 className="m-0 w-full break-words text-[length:var(--bh-text-body-sm-regular-font-size)] font-[var(--bh-font-weight-regular)] leading-[var(--bh-text-body-sm-regular-line-height)] tracking-[var(--bh-text-body-sm-regular-letter-spacing)] text-[var(--alert-description)] opacity-[var(--bh-opacity-80)]"
               >
-                {renderedDescription}
+                {description}
               </p>
-            )}
+            ) : null}
           </div>
 
           {expanded && visibleActions.length > 0 && (
@@ -196,10 +197,10 @@ const Alert = React.forwardRef<HTMLElement, AlertProps>(function Alert(
         <AlertActions actions={visibleActions} />
       )}
 
-      {showCloseButton && (
+      {visibleCloseButton && (
         <button
           data-slot="alert-close"
-          aria-label={closeLabel}
+          aria-label={resolvedCloseLabel}
           className="inline-flex size-[var(--bh-alert-icon-size)] shrink-0 cursor-pointer items-center justify-center rounded-[var(--bh-radius-full)] border-0 bg-transparent p-0 text-[var(--bh-content-subtle)] outline-none focus-visible:shadow-[var(--shadow-button-focus)]"
           onClick={onClose}
           type="button"
@@ -234,27 +235,27 @@ function AlertActions({ actions }: { actions: AlertAction[] }) {
 
 function AlertStatusIcon({ status }: { status: AlertStatus }) {
   if (status === "success") {
-    return <CircleCheckIcon aria-hidden="true" className="size-[var(--bh-alert-icon-size)]" strokeWidth={2.25} />
+    return <CircleCheckIcon aria-hidden="true" className="size-[var(--bh-alert-icon-size)]" strokeWidth="var(--bh-icon-stroke-225)" />
   }
 
   if (status === "warning") {
-    return <TriangleAlertIcon aria-hidden="true" className="size-[var(--bh-alert-icon-size)]" strokeWidth={2.25} />
+    return <TriangleAlertIcon aria-hidden="true" className="size-[var(--bh-alert-icon-size)]" strokeWidth="var(--bh-icon-stroke-225)" />
   }
 
   if (status === "info") {
-    return <InfoIcon aria-hidden="true" className="size-[var(--bh-alert-icon-size)]" strokeWidth={2.25} />
+    return <InfoIcon aria-hidden="true" className="size-[var(--bh-alert-icon-size)]" strokeWidth="var(--bh-icon-stroke-225)" />
   }
 
   if (status === "neutral") {
-    return <StarIcon aria-hidden="true" className="size-[var(--bh-alert-icon-size)]" strokeWidth={2.25} />
+    return <StarIcon aria-hidden="true" className="size-[var(--bh-alert-icon-size)]" strokeWidth="var(--bh-icon-stroke-225)" />
   }
 
-  return <CircleAlertIcon aria-hidden="true" className="size-[var(--bh-alert-icon-size)]" strokeWidth={2.25} />
+  return <CircleAlertIcon aria-hidden="true" className="size-[var(--bh-alert-icon-size)]" strokeWidth="var(--bh-icon-stroke-225)" />
 }
 
 function CloseIcon() {
   return (
-    <XIcon aria-hidden="true" className="size-[var(--bh-alert-icon-size)]" strokeWidth={2.25} />
+    <XIcon aria-hidden="true" className="size-[var(--bh-alert-icon-size)]" strokeWidth="var(--bh-icon-stroke-225)" />
   )
 }
 

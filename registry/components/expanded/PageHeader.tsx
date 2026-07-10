@@ -41,7 +41,7 @@ function classes(...names: Array<string | false | undefined>) {
 }
 
 function HomeIcon() {
-  return <LucideHomeIcon aria-hidden="true" className="ds-page-header__home-icon" strokeWidth={1.9} />;
+  return <LucideHomeIcon aria-hidden="true" className="ds-page-header__home-icon" strokeWidth="var(--bh-icon-stroke-190)" />;
 }
 
 function Breadcrumbs({ items, label }: { items: PageHeaderBreadcrumb[]; label?: string }) {
@@ -111,7 +111,7 @@ export function PageHeader({
   breadcrumbs = [],
   className,
   description,
-  dir = "ltr",
+  dir,
   icon,
   metaInfo,
   tabs = {},

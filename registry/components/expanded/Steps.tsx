@@ -61,7 +61,7 @@ export type VerticalStepItemProps = {
 export function Steps({
   alignment = "leading",
   className = "",
-  dir = "ltr",
+  dir,
   direction = "horizontal",
   indicator = "icon",
   items,
@@ -131,7 +131,7 @@ export function HorizontalStepItem({
   label,
   number = 1,
   position = "top",
-  dir = "ltr",
+  dir,
   showLeadingLine = true,
   showTrailingLine = true,
 }: HorizontalStepItemProps) {
@@ -183,7 +183,7 @@ export function VerticalStepItem({
   indicator = "icon",
   label,
   number = 1,
-  dir = "ltr",
+  dir,
   showBottomPadding = true,
   showLine = true,
   slotContent,
@@ -242,7 +242,7 @@ function StepMarker({ indicator, number }: { indicator: StepIndicator; number: R
 
   return (
     <span className="ds-step-marker ds-step-marker--icon">
-      <CheckIcon aria-hidden="true" focusable="false" strokeWidth={3} />
+      <CheckIcon aria-hidden="true" focusable="false" strokeWidth="var(--bh-icon-stroke-300)" />
     </span>
   );
 }

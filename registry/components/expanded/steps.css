@@ -22,7 +22,7 @@
   box-sizing: border-box;
   color: var(--steps-content-default);
   font-family: var(--bh-font-family);
-  letter-spacing: 0;
+  letter-spacing: var(--bh-text-base-letter-spacing);
 }
 
 .ds-steps *,
@@ -70,7 +70,7 @@
   min-width: 0;
   color: var(--steps-content-default);
   font-family: var(--bh-font-family);
-  letter-spacing: 0;
+  letter-spacing: var(--bh-text-base-letter-spacing);
 }
 
 .ds-horizontal-step-item--middle {
@@ -169,7 +169,7 @@
   padding-bottom: var(--bh-space-xs-4);
   color: var(--steps-content-default);
   font-family: var(--bh-font-family);
-  letter-spacing: 0;
+  letter-spacing: var(--bh-text-base-letter-spacing);
 }
 
 .ds-steps--vertical > .ds-vertical-step-item {

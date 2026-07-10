@@ -146,7 +146,7 @@ export function ActivityFeedItem({
   hasTwoActionButtons = true,
   label,
   link,
-  dir = "ltr",
+  dir,
   showLine = true,
   showPaddingBottom = true,
   slotContent,
@@ -215,7 +215,7 @@ export function ActivityFeed({
   ariaLabel,
   avatarSrc = defaultAvatarSrc,
   className,
-  dir = "ltr",
+  dir,
   items = [],
 }: ActivityFeedProps) {
   const rtl = dir === "rtl";

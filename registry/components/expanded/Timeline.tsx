@@ -103,7 +103,7 @@ export function TimelineItem({
   caption,
   className,
   date,
-  dir = "ltr",
+  dir,
   icon,
   label,
   orientation = "vertical",
@@ -175,7 +175,7 @@ export function TimelineItem({
 export function Timeline({
   ariaLabel,
   className,
-  dir = "ltr",
+  dir,
   orientation = "vertical",
   steps = [],
   variant = "default",
@@ -212,5 +212,5 @@ export function Timeline({
 }
 
 function CheckIcon() {
-  return <LucideCheckIcon aria-hidden="true" className="ds-timeline__check" strokeWidth={3} />;
+  return <LucideCheckIcon aria-hidden="true" className="ds-timeline__check" strokeWidth="var(--bh-icon-stroke-300)" />;
 }

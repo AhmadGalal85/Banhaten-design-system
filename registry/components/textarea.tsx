@@ -539,14 +539,14 @@ function TextareaIcon({
           aria-hidden="true"
           className="size-[var(--bh-textarea-helper-icon-size)]"
           focusable="false"
-          strokeWidth={2.25}
+          strokeWidth="var(--bh-icon-stroke-225)"
         />
       ) : (
         <InfoIcon
           aria-hidden="true"
           className="size-[var(--bh-textarea-helper-icon-size)]"
           focusable="false"
-          strokeWidth={2.25}
+          strokeWidth="var(--bh-icon-stroke-225)"
         />
       )}
     </span>
@@ -563,7 +563,7 @@ function CloseIcon() {
         aria-hidden="true"
         className="size-[var(--bh-textarea-close-icon-size)]"
         focusable="false"
-        strokeWidth={2.5}
+        strokeWidth="var(--bh-icon-stroke-250)"
       />
     </span>
   )

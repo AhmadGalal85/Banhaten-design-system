@@ -27,7 +27,7 @@ export function CatalogDivider({ borderStyle = "solid" }: CatalogDividerProps) {
 export function CatalogContentDivider({
   actionLabel,
   borderStyle = "solid",
-  dir = "ltr",
+  dir,
   disabled = false,
   label,
   onAction,

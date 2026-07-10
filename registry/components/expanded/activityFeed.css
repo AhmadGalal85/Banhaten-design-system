@@ -30,7 +30,7 @@
   align-items: flex-start;
   color: var(--activity-feed-content-default);
   font-family: var(--bh-font-family);
-  letter-spacing: 0;
+  letter-spacing: var(--bh-text-base-letter-spacing);
 }
 
 .ds-activity-feed *,

@@ -212,7 +212,7 @@ function AvatarIcon({
         <UserIcon
           aria-hidden="true"
           className="size-[var(--bh-avatar-icon-size)]"
-          strokeWidth={2.1}
+          strokeWidth="var(--bh-icon-stroke-210)"
         />
       )}
     </span>
@@ -253,7 +253,7 @@ function AvatarStatus({
         <BanIcon
           aria-hidden="true"
           className="size-full"
-          strokeWidth={2.4}
+          strokeWidth="var(--bh-icon-stroke-240)"
         />
       ) : null}
     </span>
@@ -298,7 +298,7 @@ function AvatarGroup({ className, ...props }: React.ComponentProps<"div">) {
 function AvatarGroupCount({
   className,
   children,
-  dir = "ltr",
+  dir,
   size,
   ...props
 }: React.ComponentProps<"span"> & VariantProps<typeof avatarVariants>) {
@@ -327,7 +327,7 @@ function AvatarActionIcon({
       <PencilIcon
         aria-hidden="true"
         className="size-[var(--bh-avatar-action-icon-size)]"
-        strokeWidth={2.6}
+        strokeWidth="var(--bh-icon-stroke-260)"
       />
     )
   }
@@ -337,7 +337,7 @@ function AvatarActionIcon({
       <XIcon
         aria-hidden="true"
         className="size-[var(--bh-avatar-action-icon-size)]"
-        strokeWidth={2.8}
+        strokeWidth="var(--bh-icon-stroke-280)"
       />
     )
   }
@@ -347,7 +347,7 @@ function AvatarActionIcon({
       <BadgeCheckIcon
         aria-hidden="true"
         className="size-[var(--bh-avatar-action-size)] fill-current text-[var(--bh-bg-accent-sky-base)] [stroke:var(--bh-content-on-brand)]"
-        strokeWidth={2.4}
+        strokeWidth="var(--bh-icon-stroke-240)"
       />
     )
   }
@@ -356,7 +356,7 @@ function AvatarActionIcon({
     <PlusIcon
       aria-hidden="true"
       className="size-[var(--bh-avatar-action-icon-size)]"
-      strokeWidth={2.6}
+      strokeWidth="var(--bh-icon-stroke-260)"
     />
   )
 }

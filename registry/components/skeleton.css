@@ -1,10 +1,7 @@
 [data-slot="skeleton"] {
   --bh-skeleton-bg: var(--bh-bg-muted);
   --bh-skeleton-highlight: var(--bh-bg-raised-subtle);
-  --bh-skeleton-duration: 1.4s;
   --bh-skeleton-radius: var(--bh-radius-md-6);
-  --bh-skeleton-shimmer-width: 62%;
-  --bh-skeleton-width: 100%;
   --bh-skeleton-height: var(--bh-space-4xl-20);
 }
 

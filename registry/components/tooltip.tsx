@@ -280,7 +280,7 @@ function TooltipCloseButton({
       <XIcon
         aria-hidden="true"
         className="size-[var(--bh-tooltip-close-icon-size)]"
-        strokeWidth={2}
+        strokeWidth="var(--bh-icon-stroke-200)"
       />
     </button>
   )

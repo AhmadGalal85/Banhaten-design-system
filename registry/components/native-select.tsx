@@ -163,7 +163,7 @@ const NativeSelect = React.forwardRef<HTMLSelectElement, NativeSelectProps>(
           <ChevronDownIcon
             aria-hidden="true"
             className="pointer-events-none absolute end-[var(--bh-select-trigger-padding-x)] top-1/2 size-[var(--bh-space-3xl-16)] -translate-y-1/2 text-[var(--bh-select-trigger-icon-color)]"
-            strokeWidth={2}
+            strokeWidth="var(--bh-icon-stroke-200)"
           />
         </div>
         {shouldRenderHelper ? (
@@ -181,7 +181,7 @@ const NativeSelect = React.forwardRef<HTMLSelectElement, NativeSelectProps>(
             <InfoIcon
               aria-hidden="true"
               className="size-[var(--bh-space-3xl-16)] shrink-0"
-              strokeWidth={2}
+              strokeWidth="var(--bh-icon-stroke-200)"
             />
             {helper}
           </p>

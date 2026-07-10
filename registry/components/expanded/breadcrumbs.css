@@ -15,7 +15,7 @@
   font-family: var(--bh-font-family);
   font-size: var(--bh-text-body-md-font-size);
   font-weight: var(--bh-font-weight-medium);
-  letter-spacing: 0;
+  letter-spacing: var(--bh-text-base-letter-spacing);
   line-height: var(--bh-text-body-md-line-height);
 }
 

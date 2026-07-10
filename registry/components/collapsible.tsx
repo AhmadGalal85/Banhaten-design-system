@@ -38,7 +38,7 @@ const CollapsibleTrigger = React.forwardRef<
       <ChevronDownIcon
         aria-hidden="true"
         className="size-[var(--bh-space-3xl-16)] shrink-0 text-[var(--bh-content-subtle)] transition-transform group-data-[state=open]/collapsible-trigger:rotate-180"
-        strokeWidth={2}
+        strokeWidth="var(--bh-icon-stroke-200)"
       />
     </CollapsiblePrimitive.Trigger>
   )

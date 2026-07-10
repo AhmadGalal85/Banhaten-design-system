@@ -11,7 +11,7 @@
   padding: var(--bh-space-6xl-32);
   color: var(--bh-content-default);
   font-family: var(--bh-font-family);
-  letter-spacing: 0;
+  letter-spacing: var(--bh-text-base-letter-spacing);
   text-align: center;
 }
 

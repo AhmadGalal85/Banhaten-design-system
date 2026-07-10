@@ -6,6 +6,8 @@ import { cn } from "@/lib/utils"
 
 type ButtonGroupSize = "md" | "sm" | "xs"
 type ButtonGroupMode = "default" | "iconOnly"
+type ToggleGroupType = "single" | "multiple"
+type ToggleGroupValue = string | string[]
 
 type ButtonGroupContextValue = {
   size: ButtonGroupSize
@@ -16,6 +18,14 @@ const buttonGroupContext = React.createContext<ButtonGroupContextValue>({
   size: "md",
   mode: "default",
 })
+
+type ToggleGroupContextValue = {
+  disabled: boolean
+  isPressed: (value: string) => boolean
+  toggle: (value: string) => void
+}
+
+const toggleGroupContext = React.createContext<ToggleGroupContextValue | null>(null)
 
 const buttonGroupVariants = cva(
   "inline-flex w-fit items-center overflow-hidden rounded-[var(--bh-button-group-radius)] bg-[var(--bh-button-group-bg)] text-[var(--bh-button-group-content)] shadow-[var(--shadow-button-group)] [--shadow-button-group:inset_0px_0px_0px_var(--bh-border-width-default)_var(--bh-button-group-border),var(--shadow-component-default)]",
@@ -237,10 +247,174 @@ function getTextAlternative(children: React.ReactNode) {
   return text.trim() || undefined
 }
 
-export { ButtonGroup, ButtonGroupItem, buttonGroupVariants, buttonGroupItemVariants }
+type ToggleGroupProps = Omit<ButtonGroupProps, "onChange"> & {
+  defaultValue?: ToggleGroupValue
+  disabled?: boolean
+  onValueChange?: (value: ToggleGroupValue) => void
+  type?: ToggleGroupType
+  value?: ToggleGroupValue
+}
+
+const ToggleGroup = React.forwardRef<HTMLDivElement, ToggleGroupProps>(
+  function ToggleGroup(
+    {
+      children,
+      defaultValue,
+      disabled = false,
+      onKeyDown,
+      onValueChange,
+      type = "single",
+      value,
+      ...props
+    },
+    ref
+  ) {
+    const controlled = value !== undefined
+    const [internalValue, setInternalValue] = React.useState<ToggleGroupValue>(
+      defaultValue ?? (type === "multiple" ? [] : "")
+    )
+    const selectedValue = normalizeToggleGroupValue(
+      controlled ? value : internalValue,
+      type
+    )
+
+    const updateValue = React.useCallback(
+      (nextValue: ToggleGroupValue) => {
+        if (!controlled) setInternalValue(nextValue)
+        onValueChange?.(nextValue)
+      },
+      [controlled, onValueChange]
+    )
+
+    const context = React.useMemo<ToggleGroupContextValue>(
+      () => ({
+        disabled,
+        isPressed: (itemValue) =>
+          Array.isArray(selectedValue)
+            ? selectedValue.includes(itemValue)
+            : selectedValue === itemValue,
+        toggle: (itemValue) => {
+          if (disabled) return
+          if (type === "multiple") {
+            const values = Array.isArray(selectedValue) ? selectedValue : []
+            updateValue(
+              values.includes(itemValue)
+                ? values.filter((entry) => entry !== itemValue)
+                : [...values, itemValue]
+            )
+            return
+          }
+          updateValue(selectedValue === itemValue ? "" : itemValue)
+        },
+      }),
+      [disabled, selectedValue, type, updateValue]
+    )
+
+    return (
+      <toggleGroupContext.Provider value={context}>
+        <ButtonGroup
+          aria-disabled={disabled || undefined}
+          data-selection-type={type}
+          data-slot="toggle-group"
+          onKeyDown={(event) => {
+            onKeyDown?.(event)
+            if (!event.defaultPrevented) moveToggleGroupFocus(event)
+          }}
+          ref={ref}
+          {...props}
+        >
+          {children}
+        </ButtonGroup>
+      </toggleGroupContext.Provider>
+    )
+  }
+)
+
+type ToggleGroupItemProps = Omit<ButtonGroupItemProps, "aria-pressed"> & {
+  value: string
+}
+
+const ToggleGroupItem = React.forwardRef<
+  HTMLButtonElement,
+  ToggleGroupItemProps
+>(function ToggleGroupItem(
+  { disabled, onClick, value, ...props },
+  ref
+) {
+  const context = React.useContext(toggleGroupContext)
+  if (!context) {
+    throw new Error("ToggleGroupItem must be used within ToggleGroup")
+  }
+
+  const pressed = context.isPressed(value)
+  const isDisabled = disabled || context.disabled
+
+  return (
+    <ButtonGroupItem
+      aria-pressed={pressed}
+      data-slot="toggle-group-item"
+      data-value={value}
+      disabled={isDisabled}
+      onClick={(event) => {
+        onClick?.(event)
+        if (!event.defaultPrevented) context.toggle(value)
+      }}
+      ref={ref}
+      {...props}
+    />
+  )
+})
+
+function normalizeToggleGroupValue(
+  value: ToggleGroupValue,
+  type: ToggleGroupType
+): ToggleGroupValue {
+  if (type === "multiple") return Array.isArray(value) ? value : value ? [value] : []
+  return Array.isArray(value) ? value[0] ?? "" : value
+}
+
+function moveToggleGroupFocus(event: React.KeyboardEvent<HTMLDivElement>) {
+  const horizontalKeys = ["ArrowLeft", "ArrowRight"]
+  const verticalKeys = ["ArrowUp", "ArrowDown"]
+  if (![...horizontalKeys, ...verticalKeys, "Home", "End"].includes(event.key)) {
+    return
+  }
+
+  const items = [...event.currentTarget.querySelectorAll<HTMLButtonElement>(
+    '[data-slot="toggle-group-item"]:not(:disabled)'
+  )]
+  if (!items.length) return
+
+  const currentIndex = Math.max(0, items.indexOf(document.activeElement as HTMLButtonElement))
+  const rtl = getComputedStyle(event.currentTarget).direction === "rtl"
+  let nextIndex = currentIndex
+
+  if (event.key === "Home") nextIndex = 0
+  else if (event.key === "End") nextIndex = items.length - 1
+  else if (event.key === "ArrowRight") nextIndex += rtl ? -1 : 1
+  else if (event.key === "ArrowLeft") nextIndex += rtl ? 1 : -1
+  else if (event.key === "ArrowDown") nextIndex += 1
+  else if (event.key === "ArrowUp") nextIndex -= 1
+
+  event.preventDefault()
+  items[(nextIndex + items.length) % items.length]?.focus()
+}
+
+export {
+  ButtonGroup,
+  ButtonGroupItem,
+  ToggleGroup,
+  ToggleGroupItem,
+  buttonGroupVariants,
+  buttonGroupItemVariants,
+}
 export type {
   ButtonGroupItemProps,
   ButtonGroupMode,
   ButtonGroupProps,
   ButtonGroupSize,
+  ToggleGroupItemProps,
+  ToggleGroupProps,
+  ToggleGroupType,
+  ToggleGroupValue,
 }

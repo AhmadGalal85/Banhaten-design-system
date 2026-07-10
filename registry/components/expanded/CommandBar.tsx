@@ -8,6 +8,7 @@ import {
   SearchIcon as LucideSearchIcon,
   XIcon,
 } from "lucide-react";
+import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
 
@@ -17,9 +18,15 @@ export type CommandBarBreakpoint = "desktop" | "mobile";
 export type CommandBarProps = {
   breakpoint?: CommandBarBreakpoint;
   className?: string;
+  defaultValue?: string;
   dir?: "ltr" | "rtl";
+  inputLabel?: string;
   nodeId?: string;
+  onClear?: () => void;
+  onSubmit?: (value: string) => void;
+  onValueChange?: (value: string) => void;
   type?: CommandBarType;
+  value?: string;
 };
 
 type CommandBarCopy = {
@@ -123,15 +130,33 @@ const resultRows = [
 export function CommandBar({
   breakpoint = "desktop",
   className = "",
-  dir = "ltr",
+  defaultValue = "",
+  dir,
+  inputLabel,
   nodeId,
+  onClear,
+  onSubmit,
+  onValueChange,
   type = "default",
+  value,
 }: CommandBarProps) {
   const rtl = dir === "rtl";
   const copy = rtl ? rtlCopy : ltrCopy;
-  const filled = type === "results" || type === "no-result";
+  const [internalValue, setInternalValue] = useState(defaultValue);
+  const searchValue = value ?? internalValue;
+  const filled = searchValue.length > 0;
   const hasPanel = type !== "default";
   const hasFooter = breakpoint === "desktop" && (type === "recent" || type === "results");
+
+  function updateValue(nextValue: string) {
+    if (value === undefined) setInternalValue(nextValue);
+    onValueChange?.(nextValue);
+  }
+
+  function clearValue() {
+    updateValue("");
+    onClear?.();
+  }
 
   return (
     <section
@@ -154,6 +179,11 @@ export function CommandBar({
           copy={copy}
           filled={filled}
           hasDivider={hasPanel && breakpoint === "desktop"}
+          inputLabel={inputLabel ?? copy.placeholder}
+          value={searchValue}
+          onClear={clearValue}
+          onSubmit={onSubmit}
+          onValueChange={updateValue}
         />
       </div>
 
@@ -170,11 +200,21 @@ function SearchInput({
   copy,
   filled,
   hasDivider,
+  inputLabel,
+  onClear,
+  onSubmit,
+  onValueChange,
+  value,
 }: {
   breakpoint: CommandBarBreakpoint;
   copy: CommandBarCopy;
   filled: boolean;
   hasDivider: boolean;
+  inputLabel: string;
+  onClear: () => void;
+  onSubmit?: (value: string) => void;
+  onValueChange: (value: string) => void;
+  value: string;
 }) {
   const className = [
     "ds-command-bar__search",
@@ -183,37 +223,34 @@ function SearchInput({
   ]
     .filter(Boolean)
     .join(" ");
-  const iconSize = breakpoint === "mobile" ? 20 : 24;
-  const content = (
-    <>
+  const iconSize =
+    breakpoint === "mobile"
+      ? "var(--command-space-4xl)"
+      : "var(--command-space-5xl)";
+  return (
+    <div className={className} role="search">
       <span className="ds-command-bar__search-content">
         <SearchIcon size={iconSize} />
-        <span className={filled ? "ds-command-bar__search-text" : "ds-command-bar__placeholder"}>
-          {filled ? copy.searchText : copy.placeholder}
-        </span>
+        <input
+          aria-label={inputLabel}
+          className="ds-command-bar__search-input"
+          onChange={(event) => onValueChange(event.currentTarget.value)}
+          onKeyDown={(event) => {
+            if (event.key === "Enter") onSubmit?.(value);
+          }}
+          placeholder={copy.placeholder}
+          type="search"
+          value={value}
+        />
       </span>
       {filled ? (
-        <button aria-label={copy.clear} className="ds-command-bar__close" type="button">
+        <button aria-label={copy.clear} className="ds-command-bar__close" onClick={onClear} type="button">
           <CloseIcon />
         </button>
       ) : (
         breakpoint === "desktop" && <Shortcut />
       )}
-    </>
-  );
-
-  if (filled) {
-    return (
-      <div className={className} role="search">
-        {content}
-      </div>
-    );
-  }
-
-  return (
-    <button className={className} type="button">
-      {content}
-    </button>
+    </div>
   );
 }
 
@@ -244,7 +281,7 @@ function EmptyPanel({ copy }: { copy: CommandBarCopy }) {
     <div className="ds-command-bar__empty">
       <div className="ds-command-bar__empty-wrap">
         <span className="ds-command-bar__empty-icon">
-          <SearchIcon size={24} />
+          <SearchIcon size="var(--command-space-5xl)" />
         </span>
         <strong>{copy.noResults}</strong>
         <span>{copy.tryDifferent}</span>
@@ -365,22 +402,26 @@ function Avatar() {
   return <span aria-hidden="true" className="ds-command-bar__avatar" />;
 }
 
-function SearchIcon({ size = 24 }: { size?: number }) {
-  return <LucideSearchIcon aria-hidden="true" height={size} strokeWidth={2} width={size} />;
+function SearchIcon({
+  size = "var(--command-space-5xl)",
+}: {
+  size?: string;
+}) {
+  return <LucideSearchIcon aria-hidden="true" height={size} strokeWidth="var(--bh-icon-stroke-200)" width={size} />;
 }
 
 function CloseIcon() {
-  return <XIcon aria-hidden="true" height="20" strokeWidth={2.2} width="20" />;
+  return <XIcon aria-hidden="true" height="var(--command-space-4xl)" strokeWidth="var(--bh-icon-stroke-220)" width="var(--command-space-4xl)" />;
 }
 
 function BookIcon() {
-  return <BookOpenIcon aria-hidden="true" height="20" strokeWidth={1.8} width="20" />;
+  return <BookOpenIcon aria-hidden="true" height="var(--command-space-4xl)" strokeWidth="var(--bh-icon-stroke-180)" width="var(--command-space-4xl)" />;
 }
 
 function ArrowUpDownIcon() {
-  return <LucideArrowUpDownIcon aria-hidden="true" height="16" strokeWidth={1.9} width="16" />;
+  return <LucideArrowUpDownIcon aria-hidden="true" height="var(--command-shortcut-icon-size)" strokeWidth="var(--bh-icon-stroke-190)" width="var(--command-shortcut-icon-size)" />;
 }
 
 function EnterIcon() {
-  return <CornerDownLeftIcon aria-hidden="true" height="16" strokeWidth={1.9} width="16" />;
+  return <CornerDownLeftIcon aria-hidden="true" height="var(--command-shortcut-icon-size)" strokeWidth="var(--bh-icon-stroke-190)" width="var(--command-shortcut-icon-size)" />;
 }

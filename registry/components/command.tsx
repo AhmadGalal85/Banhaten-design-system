@@ -44,7 +44,7 @@ const CommandInput = React.forwardRef<HTMLInputElement, CommandInputProps>(
         <SearchIcon
           aria-hidden="true"
           className="size-[var(--bh-space-5xl-24)] shrink-0 text-[var(--bh-content-muted)]"
-          strokeWidth={2}
+          strokeWidth="var(--bh-icon-stroke-200)"
         />
         <CommandPrimitive.Input
           data-slot="command-input"

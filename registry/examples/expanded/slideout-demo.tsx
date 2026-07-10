@@ -1,4 +1,4 @@
-import { Slideout, SlideoutFiltersExample } from "@/components/ui/expanded/Slideout"
+import { Slideout } from "@/components/ui/expanded/Slideout"
 
 export function SlideoutDemo() {
   return (
@@ -9,7 +9,7 @@ export function SlideoutDemo() {
       secondaryActionLabel="Cancel"
       title="Heading"
     >
-      <SlideoutFiltersExample />
+      <p>Slideout content</p>
     </Slideout>
   )
 }

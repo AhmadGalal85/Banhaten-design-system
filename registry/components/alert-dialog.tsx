@@ -223,7 +223,7 @@ function AlertDialogIcon({
       {children ?? (
         <TriangleAlertIcon
           className="size-[var(--bh-space-3xl-16)]"
-          strokeWidth={2}
+          strokeWidth="var(--bh-icon-stroke-200)"
         />
       )}
     </span>

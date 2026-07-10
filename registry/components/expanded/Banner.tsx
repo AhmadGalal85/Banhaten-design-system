@@ -35,11 +35,11 @@ export type BannerProps = {
 };
 
 function MegaphoneIcon() {
-  return <LucideMegaphoneIcon aria-hidden="true" className="ds-banner__icon" strokeWidth={2.1} />;
+  return <LucideMegaphoneIcon aria-hidden="true" className="ds-banner__icon" strokeWidth="var(--bh-icon-stroke-210)" />;
 }
 
 function CloseIcon() {
-  return <XIcon aria-hidden="true" className="ds-banner__close-icon" strokeWidth={2.25} />;
+  return <XIcon aria-hidden="true" className="ds-banner__close-icon" strokeWidth="var(--bh-icon-stroke-225)" />;
 }
 
 function getBannerActionVariant(color: BannerColor): ButtonProps["variant"] {
@@ -60,7 +60,7 @@ export function Banner({
   color = "brand",
   content = "title",
   description,
-  dir = "ltr",
+  dir,
   icon,
   inputAriaLabel,
   inputPlaceholder,

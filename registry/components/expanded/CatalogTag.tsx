@@ -33,7 +33,7 @@ export function CatalogTag({
   avatar,
   children,
   closeLabel,
-  dir = "ltr",
+  dir,
   disabled = false,
   flag,
   icon,
@@ -77,9 +77,9 @@ export function CatalogTag({
 }
 
 function PlusIcon() {
-  return <LucidePlusIcon aria-hidden="true" strokeWidth={2.25} />;
+  return <LucidePlusIcon aria-hidden="true" strokeWidth="var(--bh-icon-stroke-225)" />;
 }
 
 function CloseIcon() {
-  return <XIcon aria-hidden="true" strokeWidth={2.25} />;
+  return <XIcon aria-hidden="true" strokeWidth="var(--bh-icon-stroke-225)" />;
 }

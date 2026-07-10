@@ -3,6 +3,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
+import { useResolvedDirection } from "@/hooks/use-direction"
 
 type PaginationType = "numeric" | "simple" | "summary"
 type PaginationVariant = "soft" | "ghost"
@@ -173,9 +174,21 @@ const Pagination = React.forwardRef<HTMLElement, PaginationProps>(function Pagin
   dir,
   ...props
 }, ref) {
+  const rootRef = React.useRef<HTMLElement | null>(null)
+  const selectedDirection = useResolvedDirection(
+    dir === "ltr" || dir === "rtl" ? dir : undefined,
+    rootRef
+  )
+  const setRootRef = React.useCallback(
+    (node: HTMLElement | null) => {
+      rootRef.current = node
+      if (typeof ref === "function") ref(node)
+      else if (ref) ref.current = node
+    },
+    [ref]
+  )
   const selectedType = type || "numeric"
   const selectedVariant = variant || "soft"
-  const selectedDirection = getPaginationDirection(dir)
   const labels = getDefaultPaginationLabels(selectedDirection)
   const captionContent = caption ?? labels.caption
   const summaryContent = summary ?? labels.summary
@@ -189,8 +202,8 @@ const Pagination = React.forwardRef<HTMLElement, PaginationProps>(function Pagin
       data-slot="pagination"
       data-type={selectedType}
       data-variant={selectedVariant}
-      dir={dir}
-      ref={ref}
+      dir={selectedDirection}
+      ref={setRootRef}
       className={cn(
         paginationVariants({
           type: selectedType,
@@ -453,7 +466,7 @@ function PaginationArrowIcon({ type }: { type: "previous" | "next" }) {
       data-rtl-flip="true"
       data-slot="pagination-icon"
       focusable="false"
-      strokeWidth={2.25}
+      strokeWidth="var(--bh-icon-stroke-225)"
     />
   )
 }
@@ -480,16 +493,6 @@ function getPaginationPageKey(item: PaginationPage, index: number) {
   return `ellipsis-${index}`
 }
 
-function getPaginationDirection(
-  dir: React.HTMLAttributes<HTMLElement>["dir"]
-): PaginationDirection {
-  if (dir === "rtl" || dir === "ltr") {
-    return dir
-  }
-
-  return "ltr"
-}
-
 function getDefaultPaginationLabels(direction: PaginationDirection) {
   if (direction === "rtl") {
     return {
@@ -497,7 +500,7 @@ function getDefaultPaginationLabels(direction: PaginationDirection) {
       caption:
         "\u0639\u0631\u0636 1 \u0625\u0644\u0649 10 \u0645\u0646 20 \u0646\u062a\u064a\u062c\u0629",
       summary: "\u0627\u0644\u0635\u0641\u062d\u0629 1 \u0645\u0646 10",
-      previous: "\u0645\u0639\u0627\u064a\u0646\u0629",
+      previous: "\u0627\u0644\u0633\u0627\u0628\u0642",
       next: "\u0627\u0644\u062a\u0627\u0644\u064a",
       previousAriaLabel:
         "\u0627\u0644\u0635\u0641\u062d\u0629 \u0627\u0644\u0633\u0627\u0628\u0642\u0629",

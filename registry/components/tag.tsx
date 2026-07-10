@@ -372,7 +372,7 @@ function TagIcon({
       )}
       {...props}
     >
-      {children ?? <PlusIcon aria-hidden="true" strokeWidth={2.25} />}
+      {children ?? <PlusIcon aria-hidden="true" strokeWidth="var(--bh-icon-stroke-225)" />}
     </span>
   )
 }
@@ -405,7 +405,7 @@ function TagCloseButton({
       <XIcon
         aria-hidden="true"
         className="size-[var(--bh-space-xl-12)]"
-        strokeWidth={2}
+        strokeWidth="var(--bh-icon-stroke-200)"
       />
     </button>
   )

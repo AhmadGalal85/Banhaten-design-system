@@ -10,6 +10,7 @@
       "description": "Banhaten base utilities, direction hook, and generated token stylesheet required by registry components.",
       "author": "Ahmad Galal",
       "dependencies": [
+        "@fontsource/ibm-plex-sans-arabic@^5.2.9",
         "@fontsource/inter@^5.2.8",
         "class-variance-authority@^0.7.1",
         "clsx@^2.1.1",
@@ -172,7 +173,8 @@
       "description": "Accessible button primitive with semantic variants, size scale, loading composition, and RTL-safe icon behavior.",
       "author": "Ahmad Galal",
       "registryDependencies": [
-        "base"
+        "base",
+        "spinner"
       ],
       "dependencies": [
         "@radix-ui/react-slot@^1.2.3",
@@ -183,11 +185,6 @@
           "path": "registry/components/button.tsx",
           "type": "registry:component",
           "target": "@ui/button.tsx"
-        },
-        {
-          "path": "registry/components/spinner.tsx",
-          "type": "registry:component",
-          "target": "@ui/spinner.tsx"
         }
       ]
     },
@@ -292,7 +289,8 @@
       ],
       "dependencies": [
         "@radix-ui/react-switch@^1.3.0",
-        "class-variance-authority@^0.7.1"
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.17.0"
       ],
       "files": [
         {
@@ -416,17 +414,10 @@
       "description": "Token-built popover primitive with click, focus, and hover-capable triggers, positioned content, optional arrow, alignment and offset controls, close affordance, small to large surfaces, and RTL-safe composition.",
       "author": "Ahmad Galal",
       "registryDependencies": [
-        "base",
-        "badge",
-        "button",
-        "checkbox",
-        "input",
-        "menu",
-        "select",
-        "toggle"
+        "base"
       ],
       "dependencies": [
-        "@radix-ui/react-slot@^1.2.3",
+        "@radix-ui/react-popover@^1.1.19",
         "class-variance-authority@^0.7.1",
         "lucide-react@^1.17.0"
       ],
@@ -518,7 +509,8 @@
       ],
       "dependencies": [
         "@radix-ui/react-checkbox@^1.3.3",
-        "class-variance-authority@^0.7.1"
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.17.0"
       ],
       "files": [
         {
@@ -579,7 +571,8 @@
         "base"
       ],
       "dependencies": [
-        "class-variance-authority@^0.7.1"
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.17.0"
       ],
       "files": [
         {
@@ -619,7 +612,8 @@
         "base"
       ],
       "dependencies": [
-        "class-variance-authority@^0.7.1"
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.17.0"
       ],
       "files": [
         {
@@ -662,7 +656,8 @@
       ],
       "dependencies": [
         "@radix-ui/react-slot@^1.2.3",
-        "class-variance-authority@^0.7.1"
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.17.0"
       ],
       "files": [
         {
@@ -682,7 +677,8 @@
         "base"
       ],
       "dependencies": [
-        "class-variance-authority@^0.7.1"
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.17.0"
       ],
       "files": [
         {
@@ -757,6 +753,27 @@
           "path": "registry/components/kbd.tsx",
           "type": "registry:component",
           "target": "@ui/kbd.tsx"
+        }
+      ]
+    },
+    {
+      "name": "item",
+      "type": "registry:component",
+      "title": "Item",
+      "description": "Composable Banhaten list item with media, content, title, description, actions, grouping, separators, three surface variants, three sizes, and RTL-safe logical layout.",
+      "author": "Ahmad Galal",
+      "registryDependencies": [
+        "base"
+      ],
+      "dependencies": [
+        "@radix-ui/react-slot@^1.2.3",
+        "class-variance-authority@^0.7.1"
+      ],
+      "files": [
+        {
+          "path": "registry/components/item.tsx",
+          "type": "registry:component",
+          "target": "@ui/item.tsx"
         }
       ]
     },
@@ -965,6 +982,7 @@
       "registryDependencies": [
         "base",
         "input",
+        "popover",
         "select",
         "tag"
       ],
@@ -986,7 +1004,8 @@
       "description": "Figma-matched Calendar, Range Calendar, Date Picker, and Date Range Picker suite with single, month/year, double calendar, preset list, open/closed, time row, range selection, and RTL use cases.",
       "author": "Ahmad Galal",
       "registryDependencies": [
-        "base"
+        "base",
+        "popover"
       ],
       "dependencies": [
         "class-variance-authority@^0.7.1",
@@ -1078,7 +1097,8 @@
         "base"
       ],
       "dependencies": [
-        "class-variance-authority@^0.7.1"
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.17.0"
       ],
       "files": [
         {
@@ -1190,7 +1210,8 @@
         "base"
       ],
       "dependencies": [
-        "class-variance-authority@^0.7.1"
+        "class-variance-authority@^0.7.1",
+        "lucide-react@^1.17.0"
       ],
       "files": [
         {
@@ -1211,7 +1232,9 @@
         "button",
         "input"
       ],
-      "dependencies": [],
+      "dependencies": [
+        "lucide-react@^1.17.0"
+      ],
       "files": [
         {
           "path": "registry/components/expanded/banner.css",
@@ -1238,22 +1261,15 @@
       "author": "Ahmad Galal",
       "registryDependencies": [
         "base",
-        "button"
+        "breadcrumbs",
+        "button",
+        "file-upload",
+        "table"
       ],
       "dependencies": [
         "lucide-react@^1.17.0"
       ],
       "files": [
-        {
-          "path": "registry/components/expanded/breadcrumbs.css",
-          "type": "registry:style",
-          "target": "@ui/expanded/breadcrumbs.css"
-        },
-        {
-          "path": "registry/components/expanded/Breadcrumbs.tsx",
-          "type": "registry:component",
-          "target": "@ui/expanded/Breadcrumbs.tsx"
-        },
         {
           "path": "registry/components/expanded/catalogComponentsShowcase.css",
           "type": "registry:style",
@@ -1273,26 +1289,6 @@
           "path": "registry/components/expanded/CatalogDivider.tsx",
           "type": "registry:component",
           "target": "@ui/expanded/CatalogDivider.tsx"
-        },
-        {
-          "path": "registry/components/expanded/fileUpload.css",
-          "type": "registry:style",
-          "target": "@ui/expanded/fileUpload.css"
-        },
-        {
-          "path": "registry/components/expanded/FileUpload.tsx",
-          "type": "registry:component",
-          "target": "@ui/expanded/FileUpload.tsx"
-        },
-        {
-          "path": "registry/components/expanded/table.css",
-          "type": "registry:style",
-          "target": "@ui/expanded/table.css"
-        },
-        {
-          "path": "registry/components/expanded/Table.tsx",
-          "type": "registry:component",
-          "target": "@ui/expanded/Table.tsx"
         },
         {
           "path": "registry/components/expanded/tag.css",
@@ -1315,7 +1311,9 @@
       "registryDependencies": [
         "base"
       ],
-      "dependencies": [],
+      "dependencies": [
+        "lucide-react@^1.17.0"
+      ],
       "files": [
         {
           "path": "registry/components/expanded/breadcrumbs.css",
@@ -1363,11 +1361,20 @@
       "author": "Ahmad Galal",
       "registryDependencies": [
         "base",
-        "toolbar",
+        "avatar",
+        "badge",
+        "button",
+        "checkbox",
         "pagination",
-        "spinner"
+        "progress",
+        "spinner",
+        "tag",
+        "toggle",
+        "toolbar"
       ],
-      "dependencies": [],
+      "dependencies": [
+        "lucide-react@^1.17.0"
+      ],
       "files": [
         {
           "path": "registry/components/expanded/table.css",
@@ -1434,34 +1441,6 @@
       ]
     },
     {
-      "name": "icons",
-      "type": "registry:block",
-      "title": "Icons",
-      "description": "Expanded icon explorer for open-source icon pack review, semantic mapping, shortlist comparison, and Iconify catalog inspection.",
-      "author": "Ahmad Galal",
-      "registryDependencies": [
-        "base"
-      ],
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/components/expanded/iconExplorer.css",
-          "type": "registry:style",
-          "target": "@ui/expanded/iconExplorer.css"
-        },
-        {
-          "path": "registry/components/expanded/iconPacks.ts",
-          "type": "registry:component",
-          "target": "@ui/expanded/iconPacks.ts"
-        },
-        {
-          "path": "registry/components/expanded/IconExplorer.tsx",
-          "type": "registry:component",
-          "target": "@ui/expanded/IconExplorer.tsx"
-        }
-      ]
-    },
-    {
       "name": "onboarding-step",
       "type": "registry:block",
       "title": "Onboarding Step",
@@ -1470,7 +1449,9 @@
       "registryDependencies": [
         "base"
       ],
-      "dependencies": [],
+      "dependencies": [
+        "lucide-react@^1.17.0"
+      ],
       "files": [
         {
           "path": "registry/components/expanded/onboardingStepListItem.css",
@@ -1494,7 +1475,9 @@
         "base",
         "tabs"
       ],
-      "dependencies": [],
+      "dependencies": [
+        "lucide-react@^1.17.0"
+      ],
       "files": [
         {
           "path": "registry/components/expanded/pageHeader.css",
@@ -1517,7 +1500,9 @@
       "registryDependencies": [
         "base"
       ],
-      "dependencies": [],
+      "dependencies": [
+        "lucide-react@^1.17.0"
+      ],
       "files": [
         {
           "path": "registry/components/expanded/slideout.css",
@@ -1541,7 +1526,9 @@
         "base",
         "button"
       ],
-      "dependencies": [],
+      "dependencies": [
+        "lucide-react@^1.17.0"
+      ],
       "files": [
         {
           "path": "registry/components/expanded/steps.css",
@@ -1589,7 +1576,9 @@
       "registryDependencies": [
         "base"
       ],
-      "dependencies": [],
+      "dependencies": [
+        "lucide-react@^1.17.0"
+      ],
       "files": [
         {
           "path": "registry/components/expanded/timeline.css",

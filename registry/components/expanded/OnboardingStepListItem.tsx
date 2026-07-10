@@ -15,7 +15,7 @@ export type OnboardingStepListItemProps = {
 
 export function OnboardingStepListItem({
   className = "",
-  dir = "ltr",
+  dir,
   label,
   showLeadingLine = true,
   showTrailingLine = true,
@@ -55,9 +55,7 @@ function CheckCircleIcon() {
     <CircleCheckIcon
       aria-hidden="true"
       className="ds-onboarding-step__check"
-      height="20"
-      strokeWidth={2.25}
-      width="20"
+      strokeWidth="var(--bh-icon-stroke-225)"
     />
   );
 }

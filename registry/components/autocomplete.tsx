@@ -13,6 +13,7 @@ import {
   type SelectItemType,
 } from "./select"
 import { Tag, type TagSize } from "./tag"
+import { Popover, PopoverAnchor, PopoverContent } from "./popover"
 
 import { cn } from "@/lib/utils"
 
@@ -404,8 +405,13 @@ const Autocomplete = React.forwardRef<HTMLDivElement, AutocompleteProps>(
           </div>
         ) : null}
 
-        <div data-slot="autocomplete-control" className="relative w-full">
-          <Input
+        <Popover
+          className="w-full"
+          open={menuOpen}
+          onOpenChange={setMenuOpen}
+        >
+          <PopoverAnchor asChild>
+            <Input
             aria-activedescendant={activeOptionId}
             aria-autocomplete="list"
             aria-controls={menuOpen ? listboxId : undefined}
@@ -424,7 +430,7 @@ const Autocomplete = React.forwardRef<HTMLDivElement, AutocompleteProps>(
                 aria-hidden="true"
                 className="size-[var(--bh-input-icon-size)]"
                 focusable="false"
-                strokeWidth={2.25}
+                strokeWidth="var(--bh-icon-stroke-225)"
               />
             }
             placeholder={placeholder}
@@ -439,14 +445,22 @@ const Autocomplete = React.forwardRef<HTMLDivElement, AutocompleteProps>(
             onClick={handleInputClick}
             onFocus={handleInputFocus}
             onKeyDown={handleInputKeyDown}
-          />
+            />
+          </PopoverAnchor>
 
-          {menuOpen ? (
+          <PopoverContent
+            align="start"
+            role="presentation"
+            showArrow={false}
+            size="auto"
+            className="w-[var(--bh-select-menu-width)] bg-transparent p-0 shadow-none"
+            onOpenAutoFocus={(event) => event.preventDefault()}
+          >
             <SelectMenu
               aria-multiselectable={isMultiple || undefined}
               id={listboxId}
               className={cn(
-                "absolute start-0 top-[calc(100%+var(--bh-select-menu-offset))] z-[var(--bh-z-popover)] max-h-[var(--bh-autocomplete-menu-max-height,var(--bh-space-18xl-320))] overflow-y-auto",
+                "max-h-[var(--bh-autocomplete-menu-max-height,var(--bh-space-18xl-320))] overflow-y-auto",
                 menuClassName
               )}
             >
@@ -486,8 +500,8 @@ const Autocomplete = React.forwardRef<HTMLDivElement, AutocompleteProps>(
                 </div>
               )}
             </SelectMenu>
-          ) : null}
-        </div>
+          </PopoverContent>
+        </Popover>
 
         {shouldRenderHelper ? (
           <SelectHelperText

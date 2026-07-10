@@ -49,7 +49,7 @@ function visibleItems(
 
 export function Breadcrumbs({
   "aria-label": ariaLabel,
-  dir = "ltr",
+  dir,
   iconOnly = false,
   items,
   maxItems,
@@ -112,17 +112,17 @@ function Separator({ separator }: { separator: BreadcrumbSeparator }) {
 }
 
 export function BreadcrumbHomeIcon() {
-  return <HomeIcon aria-hidden="true" strokeWidth={1.9} />;
+  return <HomeIcon aria-hidden="true" strokeWidth="var(--bh-icon-stroke-190)" />;
 }
 
 export function BreadcrumbFolderIcon() {
-  return <FolderIcon aria-hidden="true" strokeWidth={1.9} />;
+  return <FolderIcon aria-hidden="true" strokeWidth="var(--bh-icon-stroke-190)" />;
 }
 
 function ChevronIcon() {
-  return <ChevronRightIcon aria-hidden="true" strokeWidth={2} />;
+  return <ChevronRightIcon aria-hidden="true" strokeWidth="var(--bh-icon-stroke-200)" />;
 }
 
 function OverflowIcon() {
-  return <EllipsisIcon aria-hidden="true" strokeWidth={2.25} />;
+  return <EllipsisIcon aria-hidden="true" strokeWidth="var(--bh-icon-stroke-225)" />;
 }

@@ -7,7 +7,7 @@
   gap: var(--bh-space-xl-12);
   color: var(--bh-content-default);
   font-family: var(--bh-font-family);
-  letter-spacing: 0;
+  letter-spacing: var(--bh-text-base-letter-spacing);
 }
 
 .ds-file-upload *,
@@ -90,7 +90,7 @@
 .ds-file-upload__icon svg {
   width: var(--bh-space-5xl-24);
   height: var(--bh-space-5xl-24);
-  stroke-width: 2;
+  stroke-width: var(--bh-icon-stroke-200);
 }
 
 .ds-file-upload__copy {
@@ -257,7 +257,7 @@
   font-family: var(--bh-font-family);
   font-size: calc(var(--bh-space-lg-10) - var(--bh-space-xxxs-1));
   font-weight: var(--bh-font-weight-bold);
-  letter-spacing: 0;
+  letter-spacing: var(--bh-text-base-letter-spacing);
   line-height: 1;
   pointer-events: none;
   text-rendering: geometricPrecision;
@@ -352,7 +352,7 @@
 .ds-file-upload-row__status svg {
   width: var(--bh-space-3xl-16);
   height: var(--bh-space-3xl-16);
-  stroke-width: 2.2;
+  stroke-width: var(--bh-icon-stroke-220);
 }
 
 .ds-file-upload-row__status--standalone {
@@ -372,7 +372,7 @@
 }
 
 .ds-file-upload-row__status--uploading svg {
-  animation: ds-file-upload-spin 1s linear infinite;
+  animation: ds-file-upload-spin var(--bh-file-upload-spin-duration) linear infinite;
 }
 
 .ds-file-upload-row--error .ds-file-upload-row__state,
@@ -391,7 +391,7 @@
   font-weight: var(--bh-font-weight-medium);
   line-height: var(--bh-text-body-md-medium-line-height);
   text-decoration-line: underline;
-  text-underline-offset: 0.125em;
+  text-underline-offset: var(--bh-underline-offset-default);
   cursor: pointer;
 }
 

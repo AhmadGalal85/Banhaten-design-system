@@ -52,7 +52,7 @@ export function FileUpload({
   accept,
   browseLabel,
   cancelLabel = "Cancel upload",
-  dir = "ltr",
+  dir,
   disabled = false,
   dropzoneState = "default",
   files = [],
@@ -251,7 +251,14 @@ function FileUploadRow({
           )}
 
           {isProgress && (
-            <div className="ds-file-upload-row__progress" aria-label={`Upload progress ${progressLabel}`}>
+            <div
+              aria-label={`Upload progress ${progressLabel}`}
+              aria-valuemax={100}
+              aria-valuemin={0}
+              aria-valuenow={progressValue}
+              className="ds-file-upload-row__progress"
+              role="progressbar"
+            >
               <span className="ds-file-upload-row__progress-track">
                 <span className="ds-file-upload-row__progress-fill" style={{ width: `${progressValue}%` }} />
               </span>

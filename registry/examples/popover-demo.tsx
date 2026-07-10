@@ -19,7 +19,7 @@ import { Checkbox } from "@/components/ui/checkbox"
 import { Input } from "@/components/ui/input"
 import { cn } from "@/lib/utils"
 import {
-  Menu,
+  MenuPreview,
   MenuItem,
   MenuItemIcon,
   MenuItemText,
@@ -501,7 +501,7 @@ function SettingsContent() {
 
 function ActionsContent() {
   return (
-    <Menu
+    <MenuPreview
       aria-label="Popover actions"
       className="w-[var(--bh-popover-action-width,var(--bh-menu-width))] bg-transparent py-0 shadow-none"
       width="auto"
@@ -541,6 +541,6 @@ function ActionsContent() {
           </MenuItemTitle>
         </MenuItemText>
       </MenuItem>
-    </Menu>
+    </MenuPreview>
   )
 }

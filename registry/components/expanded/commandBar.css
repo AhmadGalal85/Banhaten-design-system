@@ -159,8 +159,14 @@
   min-width: 0;
 }
 
-.ds-command-bar__placeholder,
-.ds-command-bar__search-text {
+.ds-command-bar__search-input {
+  appearance: none;
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--command-content-default);
+  font: inherit;
   display: block;
   flex: 1 0 0;
   min-width: 0;
@@ -172,12 +178,12 @@
   word-break: break-word;
 }
 
-.ds-command-bar__placeholder {
+.ds-command-bar__search-input::placeholder {
   color: var(--command-content-muted);
 }
 
-.ds-command-bar__search-text {
-  color: var(--command-content-default);
+.ds-command-bar__search-input::-webkit-search-cancel-button {
+  display: none;
 }
 
 .ds-command-bar__shortcut {
@@ -203,7 +209,7 @@
 .ds-command-bar__shortcut-icon {
   width: var(--command-shortcut-icon-size);
   height: var(--command-shortcut-icon-size);
-  stroke-width: 1.8;
+  stroke-width: var(--bh-icon-stroke-180);
 }
 
 .ds-command-bar__shortcut-key {
@@ -227,7 +233,7 @@
 }
 
 .ds-command-bar__close:focus-visible,
-.ds-command-bar__search:focus-visible,
+.ds-command-bar__search:focus-within,
 .ds-command-bar__item:focus-visible {
   outline: var(--bh-focus-ring-width) solid var(--bh-border-focus);
   outline-offset: var(--bh-space-xxs-2);

@@ -8,6 +8,7 @@ import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
+import { useResolvedDirection, type Direction } from "@/hooks/use-direction"
 
 type CarouselApi = UseEmblaCarouselType[1]
 type UseCarouselParameters = Parameters<typeof useEmblaCarousel>
@@ -29,6 +30,7 @@ type CarouselContextValue = {
   api: CarouselApi
   canScrollNext: boolean
   canScrollPrev: boolean
+  direction: Direction
   orientation: CarouselOrientation
   scrollNext: () => void
   scrollPrev: () => void
@@ -41,6 +43,7 @@ const Carousel = React.forwardRef<HTMLDivElement, CarouselProps>(
     {
       children,
       className,
+      dir,
       opts,
       orientation = "horizontal",
       plugins,
@@ -49,10 +52,24 @@ const Carousel = React.forwardRef<HTMLDivElement, CarouselProps>(
     },
     ref
   ) {
+    const rootRef = React.useRef<HTMLDivElement | null>(null)
+    const direction = useResolvedDirection(
+      dir === "ltr" || dir === "rtl" ? dir : undefined,
+      rootRef
+    )
+    const setRootRef = React.useCallback(
+      (node: HTMLDivElement | null) => {
+        rootRef.current = node
+        if (typeof ref === "function") ref(node)
+        else if (ref) ref.current = node
+      },
+      [ref]
+    )
     const [carouselRef, api] = useEmblaCarousel(
       {
         ...opts,
         axis: orientation === "horizontal" ? "x" : "y",
+        direction,
       },
       plugins
     )
@@ -86,6 +103,7 @@ const Carousel = React.forwardRef<HTMLDivElement, CarouselProps>(
           api,
           canScrollNext,
           canScrollPrev,
+          direction,
           orientation,
           scrollNext,
           scrollPrev,
@@ -94,7 +112,8 @@ const Carousel = React.forwardRef<HTMLDivElement, CarouselProps>(
         <div
           data-orientation={orientation}
           data-slot="carousel"
-          ref={ref}
+          dir={direction}
+          ref={setRootRef}
           role="region"
           className={cn("relative", className)}
           {...props}
@@ -153,11 +172,14 @@ const CarouselItem = React.forwardRef<HTMLDivElement, CarouselItemProps>(
 
 const CarouselPrevious = React.forwardRef<HTMLButtonElement, CarouselButtonProps>(
   function CarouselPrevious({ className, variant = "outline", size = "icon", ...props }, ref) {
-    const { canScrollPrev, orientation, scrollPrev } = useCarousel()
+    const { canScrollPrev, direction, orientation, scrollPrev } = useCarousel()
 
     return (
       <Button
-        aria-label="Previous slide"
+        aria-label={
+          props["aria-label"] ??
+          (direction === "rtl" ? "\u0627\u0644\u0634\u0631\u064a\u062d\u0629 \u0627\u0644\u0633\u0627\u0628\u0642\u0629" : "Previous slide")
+        }
         className={cn(
           "absolute size-[var(--bh-space-7xl-40)] rounded-[var(--bh-radius-full)]",
           orientation === "horizontal"
@@ -181,11 +203,14 @@ const CarouselPrevious = React.forwardRef<HTMLButtonElement, CarouselButtonProps
 
 const CarouselNext = React.forwardRef<HTMLButtonElement, CarouselButtonProps>(
   function CarouselNext({ className, variant = "outline", size = "icon", ...props }, ref) {
-    const { canScrollNext, orientation, scrollNext } = useCarousel()
+    const { canScrollNext, direction, orientation, scrollNext } = useCarousel()
 
     return (
       <Button
-        aria-label="Next slide"
+        aria-label={
+          props["aria-label"] ??
+          (direction === "rtl" ? "\u0627\u0644\u0634\u0631\u064a\u062d\u0629 \u0627\u0644\u062a\u0627\u0644\u064a\u0629" : "Next slide")
+        }
         className={cn(
           "absolute size-[var(--bh-space-7xl-40)] rounded-[var(--bh-radius-full)]",
           orientation === "horizontal"

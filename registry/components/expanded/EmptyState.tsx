@@ -38,7 +38,7 @@ export function EmptyState({
   align = "center",
   className,
   description,
-  dir = "ltr",
+  dir,
   icon,
   iconLabel,
   size = "default",

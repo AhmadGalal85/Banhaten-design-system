@@ -4,6 +4,7 @@ import * as React from "react"
 import * as TabsPrimitive from "@radix-ui/react-tabs"
 
 import { cn } from "@/lib/utils"
+import { useResolvedDirection } from "@/hooks/use-direction"
 
 import "./tabs.css"
 
@@ -84,7 +85,7 @@ const TabsList = React.forwardRef<
         `ds-tabs--${variant}`,
         `ds-tabs--${size}`,
         fullWidth ? "ds-tabs--full" : "ds-tabs--hug",
-        isRtl ? "ds-tabs--rtl" : "ds-tabs--ltr",
+        isRtl ? "ds-tabs--rtl" : dir === "ltr" ? "ds-tabs--ltr" : undefined,
         className
       )}
       {...props}
@@ -133,7 +134,7 @@ function Tabs({
   className = "",
   defaultActiveIndex = 0,
   defaultValue,
-  dir = "ltr",
+  dir,
   fullWidth = false,
   items = [],
   onActiveIndexChange,
@@ -144,6 +145,8 @@ function Tabs({
   variant = "underline",
   ...props
 }: TabsProps) {
+  const rootRef = React.useRef<React.ElementRef<typeof TabsPrimitive.Root>>(null)
+  const resolvedDirection = useResolvedDirection(dir, rootRef)
   const normalizedItems = items.map(normalizeTabsItem)
   const activeValue =
     value ?? (activeIndex === undefined ? undefined : normalizedItems[activeIndex]?.value)
@@ -166,7 +169,8 @@ function Tabs({
     <TabsRoot
       data-slot="tabs-root"
       defaultValue={activeValue === undefined ? uncontrolledDefaultValue : undefined}
-      dir={dir}
+      dir={resolvedDirection}
+      ref={rootRef}
       value={activeValue}
       onValueChange={handleValueChange}
       className={rootClassName}
@@ -175,7 +179,7 @@ function Tabs({
       <TabsList
         aria-label={ariaLabel}
         className={className}
-        dir={dir}
+        dir={resolvedDirection}
         fullWidth={fullWidth}
         size={size}
         variant={variant}

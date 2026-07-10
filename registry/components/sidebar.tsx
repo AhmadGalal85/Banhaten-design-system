@@ -265,7 +265,7 @@ const SidebarToggle = React.forwardRef<HTMLButtonElement, SidebarToggleProps>(
           <PanelLeftIcon
             aria-hidden="true"
             className="size-[var(--bh-space-5xl-24)] rtl:-scale-x-100"
-            strokeWidth={2}
+            strokeWidth="var(--bh-icon-stroke-200)"
           />
         )}
       </button>
