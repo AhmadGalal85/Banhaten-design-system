@@ -3,6 +3,11 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import {
+  registryContractBlock,
+  registryContractEnd,
+  registryContractStart,
+} from "./component-doc-contract.mjs";
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const registryPath = path.join(repoRoot, "registry", "index.json");
@@ -38,6 +43,8 @@ for (const [componentId, component] of Object.entries(registry.components)) {
     }
   }
 
+  next = upsertRegistryContract(next, registryContractBlock(component));
+
   next = `${next}\n`;
 
   if (next !== `${source}\n`) {
@@ -70,6 +77,20 @@ function hasAnyHeading(source, headings) {
 
 function appendSection(source, heading, body) {
   return `${source}\n\n## ${heading}\n\n${body.trim()}`;
+}
+
+function upsertRegistryContract(source, block) {
+  const start = source.indexOf(registryContractStart);
+  const end = source.indexOf(registryContractEnd, start);
+
+  if (start === -1 && end === -1) {
+    return `${source}\n\n${block}`;
+  }
+  if (start === -1 || end === -1) {
+    throw new Error("Malformed generated registry contract block");
+  }
+
+  return `${source.slice(0, start)}${block}${source.slice(end + registryContractEnd.length)}`;
 }
 
 function installSection(componentId) {
@@ -149,23 +170,12 @@ function accessibilitySection(component) {
 }
 
 function capabilityKeys(component) {
-  return [
-    "variants",
-    "sizes",
-    "styles",
-    "colors",
-    "types",
-    "modes",
-    "states",
-    "features",
-    "tones",
-    "layouts",
-    "orientations",
-    "widths",
-    "sides",
-    "alignments",
-    "options",
-  ].filter((key) => Array.isArray(component[key]) && component[key].length > 0);
+  return Object.keys(component).filter(
+    (key) =>
+      !["parts", "files", "examples", "registryDependencies"].includes(key) &&
+      Array.isArray(component[key]) &&
+      component[key].length > 0
+  );
 }
 
 function pascalCase(value) {

@@ -9,6 +9,7 @@ dist/
 playground/node_modules/
 playground/dist/
 playground/.generated/
+playground/output/
 
 # Local font source drops; extracted app fonts live in playground/src/assets/fonts.
 Arabic fonts/

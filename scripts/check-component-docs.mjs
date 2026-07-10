@@ -3,6 +3,7 @@
 import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
+import { registryContractBlock } from "./component-doc-contract.mjs"
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const registryPath = path.join(repoRoot, "registry", "index.json")
@@ -56,6 +57,11 @@ for (const componentId of componentIds) {
     if (!hasHeading(docSource, section)) {
       failures.push(`${componentId}: ${relativeDocPath} missing ## ${section}`)
     }
+  }
+
+  const expectedContract = registryContractBlock(registry.components[componentId])
+  if (!docSource.includes(expectedContract)) {
+    failures.push(`${componentId}: ${relativeDocPath} registry contract is stale`)
   }
 }
 

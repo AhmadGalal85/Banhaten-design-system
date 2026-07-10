@@ -1,7 +1,5 @@
 {
   "$schema": ".banhaten/schema/config.schema.json",
-  "style": "default",
-  "tsx": true,
   "tailwind": {
     "css": "app/globals.css"
   },

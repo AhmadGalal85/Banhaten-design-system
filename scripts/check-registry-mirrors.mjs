@@ -48,15 +48,17 @@ const legacyComponentMirrorResult = shouldWrite
   : await checkLegacyComponentMirrorTargets()
 const aliasDiffs = await checkPlaygroundRegistryAliases()
 const ownershipDiffs = await checkExpandedRegistryOwnership()
+const contractDiffs = await checkRegistryContract()
 
 if (
   assetMirrorChangedCount === 0 &&
   legacyComponentMirrorResult.diffs.length === 0 &&
   aliasDiffs.length === 0 &&
-  ownershipDiffs.length === 0
+  ownershipDiffs.length === 0 &&
+  contractDiffs.length === 0
 ) {
   console.log(
-    `Registry assets, playground runtime aliases, and expanded ownership match (${totalFiles} files checked).`
+    `Registry assets, dependency closure, file ownership, playground runtime aliases, and expanded ownership match (${totalFiles} mirrored files checked).`
   )
   process.exit(0)
 }
@@ -79,7 +81,8 @@ if (shouldWrite) {
   if (
     legacyComponentMirrorResult.diffs.length === 0 &&
     aliasDiffs.length === 0 &&
-    ownershipDiffs.length === 0
+    ownershipDiffs.length === 0 &&
+    contractDiffs.length === 0
   ) {
     process.exit(0)
   }
@@ -114,6 +117,13 @@ if (aliasDiffs.length > 0) {
 if (ownershipDiffs.length > 0) {
   console.error("\nExpanded registry ownership drift detected.")
   for (const diff of ownershipDiffs) {
+    console.error(`- ${diff}`)
+  }
+}
+
+if (contractDiffs.length > 0) {
+  console.error("\nRegistry contract violations detected.")
+  for (const diff of contractDiffs) {
     console.error(`- ${diff}`)
   }
 }
@@ -434,6 +444,114 @@ async function checkExpandedRegistryOwnership() {
   return diffs
 }
 
+async function checkRegistryContract() {
+  const diffs = []
+  const registry = JSON.parse(await fs.readFile(registryIndexPath, "utf8"))
+  const components = registry.components || {}
+  const targetOwners = new Map()
+  const allowedBaseDependencies = new Set([
+    ...Object.keys(registry.base?.dependencies || {}),
+    "react",
+    "react-dom",
+  ])
+
+  for (const [name, component] of Object.entries(components)) {
+    const declaredDependencies = new Set([
+      ...allowedBaseDependencies,
+      ...Object.keys(component.dependencies || {}),
+    ])
+
+    for (const dependency of component.registryDependencies || []) {
+      if (!components[dependency]) {
+        diffs.push(`component "${name}" references unknown registry dependency "${dependency}"`)
+      }
+    }
+
+    for (const file of component.files || []) {
+      const normalizedTarget = normalizeSlashes(file.target || "")
+      const existingOwner = targetOwners.get(normalizedTarget)
+      if (existingOwner) {
+        diffs.push(
+          `target "${normalizedTarget}" is owned by both "${existingOwner}" and "${name}"`
+        )
+      } else if (normalizedTarget) {
+        targetOwners.set(normalizedTarget, name)
+      }
+
+      if (!/\.[cm]?[jt]sx?$/.test(file.source || "")) continue
+
+      const sourcePath = path.join(resolvePath("registry"), file.source)
+      if (!(await pathExists(sourcePath))) continue
+
+      const source = await fs.readFile(sourcePath, "utf8")
+      for (const specifier of readModuleSpecifiers(source)) {
+        const packageName = getPackageName(specifier)
+        if (!packageName || declaredDependencies.has(packageName)) continue
+
+        diffs.push(
+          `component "${name}" imports "${packageName}" in ${file.source} without declaring it`
+        )
+      }
+    }
+  }
+
+  for (const name of Object.keys(components)) {
+    visit(name, [])
+  }
+
+  return [...new Set(diffs)].sort()
+
+  function visit(name, ancestry) {
+    if (ancestry.includes(name)) {
+      diffs.push(
+        `registry dependency cycle: ${[...ancestry.slice(ancestry.indexOf(name)), name].join(" -> ")}`
+      )
+      return
+    }
+
+    for (const dependency of components[name]?.registryDependencies || []) {
+      if (components[dependency]) visit(dependency, [...ancestry, name])
+    }
+  }
+}
+
+function readModuleSpecifiers(source) {
+  const specifiers = []
+  const staticImportPattern =
+    /(?:import|export)\s+(?:type\s+)?(?:[^"']*?\s+from\s+)?["']([^"']+)["']/g
+  const dynamicImportPattern = /import\(\s*["']([^"']+)["']\s*\)/g
+
+  for (const match of source.matchAll(staticImportPattern)) {
+    specifiers.push(match[1])
+  }
+  for (const match of source.matchAll(dynamicImportPattern)) {
+    specifiers.push(match[1])
+  }
+
+  return specifiers
+}
+
+function getPackageName(specifier) {
+  if (
+    specifier.startsWith(".") ||
+    specifier.startsWith("@/") ||
+    specifier.startsWith("~/") ||
+    specifier.startsWith("node:")
+  ) {
+    return undefined
+  }
+
+  if (specifier.startsWith("@")) {
+    return specifier.split("/").slice(0, 2).join("/")
+  }
+
+  return specifier.split("/")[0]
+}
+
+function normalizeSlashes(value) {
+  return String(value).split("\\").join("/")
+}
+
 async function readNewComponentPageIds() {
   const source = await fs.readFile(
     resolvePath("playground/src/app/page-definitions.ts"),
@@ -448,8 +566,9 @@ async function readNewComponentPageIds() {
     .map((definition) => {
       const id = definition.match(/\bid:\s*"([^"]+)"/)?.[1]
       const kind = definition.match(/\bkind:\s*"([^"]+)"/)?.[1]
+      const installable = !/\binstallable:\s*false\b/.test(definition)
 
-      return kind === "new-component" ? id : undefined
+      return kind === "new-component" && installable ? id : undefined
     })
     .filter(Boolean)
 }

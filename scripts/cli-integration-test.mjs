@@ -24,9 +24,9 @@ try {
   "compilerOptions": {
     "target": "es2022",
     /* Vite projects commonly keep comments in tsconfig files. */
-    "moduleResolution": "bundler"
+    "moduleResolution": "bundler",
   },
-  "include": ["src"]
+  "include": ["src"],
 }
 `,
     "utf8"
@@ -52,8 +52,13 @@ export default defineConfig({
   assert.match(initResult.stdout, /updated tsconfig\.app\.json/)
   assert.match(initResult.stdout, /updated vite\.config\.ts/)
 
-  const tsconfig = JSON.parse(await fs.readFile(path.join(tempRoot, "tsconfig.app.json"), "utf8"))
-  assert.deepEqual(tsconfig.compilerOptions.paths["@/*"], ["./src/*"])
+  const tsconfigSource = await fs.readFile(
+    path.join(tempRoot, "tsconfig.app.json"),
+    "utf8"
+  )
+  assert.match(tsconfigSource, /"@\/\*": \["\.\/src\/\*"\]/)
+  assert.match(tsconfigSource, /Vite projects commonly keep comments/)
+  assert.match(tsconfigSource, /"moduleResolution": "bundler",/)
 
   const viteConfig = await fs.readFile(path.join(tempRoot, "vite.config.ts"), "utf8")
   const globalCss = await fs.readFile(path.join(tempRoot, "src", "app", "globals.css"), "utf8")
@@ -62,7 +67,11 @@ export default defineConfig({
 
   assert.match(globalCss, /^@import "tailwindcss";/)
   assert.equal(globalCss.match(/@import "tailwindcss";/g).length, 1)
+  assert.match(globalCss, /@fontsource\/ibm-plex-sans-arabic\/arabic-400\.css/)
+  assert.match(globalCss, /@fontsource\/ibm-plex-sans-arabic\/arabic-700\.css/)
   assert.equal(banhatenConfig.$schema, ".banhaten/schema/config.schema.json")
+  assert.equal("style" in banhatenConfig, false)
+  assert.equal("tsx" in banhatenConfig, false)
   await fs.access(path.join(tempRoot, ".banhaten", "schema", "config.schema.json"))
   await fs.access(path.join(tempRoot, ".banhaten", "schema", "registry.schema.json"))
   await fs.access(path.join(tempRoot, ".banhaten", "schema", "tokens.schema.json"))
@@ -72,6 +81,7 @@ export default defineConfig({
   assert.match(viteConfig, /plugins: \[react\(\), tailwindcss\(\)\]/)
   assert.equal(packageJson.devDependencies.tailwindcss, "^4.0.0")
   assert.equal(packageJson.devDependencies["@tailwindcss/vite"], "^4.0.0")
+  assert.ok(packageJson.dependencies["@fontsource/ibm-plex-sans-arabic"])
 
   const listJson = JSON.parse((await runCli("list", "--json")).stdout)
   assert.ok(
@@ -117,9 +127,23 @@ export default defineConfig({
     "utf8"
   )
   assert.match(jsoncAliasTsconfig, /"@\/\*": \["\.\/src\/\*"\]/)
+  assert.match(jsoncAliasTsconfig, /Banhaten should keep this quoted alias/)
 
   const addResult = await runCli("add", "button", "--cwd", tempRoot)
   assert.match(addResult.stdout, /Added button/)
+
+  const installReceipt = JSON.parse(
+    await fs.readFile(path.join(tempRoot, ".banhaten", "installed.json"), "utf8")
+  )
+  assert.equal(installReceipt.schemaVersion, 1)
+  assert.equal(installReceipt.registryVersion, packageJsonSource.version)
+  assert.deepEqual(Object.keys(installReceipt.components).sort(), ["button", "spinner"])
+  assert.ok(installReceipt.managedFiles["src/components/ui/button.tsx"])
+  assert.equal(installReceipt.tokenCss.target, "src/app/globals.css")
+  assert.match(
+    installReceipt.components.button.files[0].sha256,
+    /^[a-f0-9]{64}$/
+  )
 
   const buttonPath = path.join(tempRoot, "src", "components", "ui", "button.tsx")
   const initialButton = await fs.readFile(buttonPath, "utf8")
@@ -129,18 +153,41 @@ export default defineConfig({
   const initialTokenCss = await fs.readFile(cssPath, "utf8")
   await fs.writeFile(
     cssPath,
-    initialTokenCss.replace("--bh-font-family: Inter;", "--bh-font-family: Stale;"),
+    initialTokenCss.replace(
+      "--bh-font-family: var(--bh-font-family-english), var(--bh-font-family-arabic), var(--bh-font-family-fallback);",
+      "--bh-font-family: Stale;"
+    ),
     "utf8"
   )
 
   const tokenDiffResult = await runCli("diff", "button", "--cwd", tempRoot)
   assert.match(tokenDiffResult.stdout, /would update src\/app\/globals\.css/)
+  assert.match(tokenDiffResult.stdout, /--- a\/src\/app\/globals\.css/)
+  assert.match(tokenDiffResult.stdout, /\+\+\+ b\/src\/app\/globals\.css/)
 
-  const tokenUpdateResult = await runCli("update", "button", "--cwd", tempRoot)
+  const protectedTokenUpdateResult = await runCliFailure(
+    "update",
+    "button",
+    "--cwd",
+    tempRoot
+  )
+  assert.match(protectedTokenUpdateResult.stderr, /local changes inside the generated Banhaten token block/)
+  assert.match(await fs.readFile(cssPath, "utf8"), /--bh-font-family: Stale;/)
+
+  const tokenUpdateResult = await runCli(
+    "update",
+    "button",
+    "--cwd",
+    tempRoot,
+    "--force"
+  )
   assert.match(tokenUpdateResult.stdout, /updated src\/app\/globals\.css/)
 
   const refreshedTokenCss = await fs.readFile(cssPath, "utf8")
-  assert.match(refreshedTokenCss, /--bh-font-family: Inter;/)
+  assert.match(
+    refreshedTokenCss,
+    /--bh-font-family: var\(--bh-font-family-english\), var\(--bh-font-family-arabic\), var\(--bh-font-family-fallback\);/
+  )
   assert.doesNotMatch(refreshedTokenCss, /--bh-font-family: Stale;/)
 
   const cleanUpdateResult = await runCli("update", "button", "--cwd", tempRoot)
@@ -150,11 +197,17 @@ export default defineConfig({
 
   const diffResult = await runCli("diff", "--cwd", tempRoot)
   assert.match(diffResult.stdout, /would update src\/components\/ui\/button\.tsx/)
+  assert.match(diffResult.stdout, /--- a\/src\/components\/ui\/button\.tsx/)
+  assert.match(diffResult.stdout, /\+\+\+ b\/src\/components\/ui\/button\.tsx/)
 
   const staleButton = await fs.readFile(buttonPath, "utf8")
   assert.match(staleButton, /stale local copy/)
 
-  const updateResult = await runCli("update", "--cwd", tempRoot)
+  const protectedUpdateResult = await runCliFailure("update", "--cwd", tempRoot)
+  assert.match(protectedUpdateResult.stderr, /has local changes since Banhaten installed it/)
+  assert.match(await fs.readFile(buttonPath, "utf8"), /stale local copy/)
+
+  const updateResult = await runCli("update", "--cwd", tempRoot, "--force")
   assert.match(updateResult.stdout, /updated src\/components\/ui\/button\.tsx/)
 
   const updatedButton = await fs.readFile(buttonPath, "utf8")
@@ -162,7 +215,16 @@ export default defineConfig({
 
   await fs.writeFile(buttonPath, `${initialButton}\n// stale local copy\n`, "utf8")
 
-  const addUpdateResult = await runCli("add", "button", "--cwd", tempRoot)
+  const protectedAddResult = await runCliFailure("add", "button", "--cwd", tempRoot)
+  assert.match(protectedAddResult.stderr, /has local changes since Banhaten installed it/)
+
+  const addUpdateResult = await runCli(
+    "add",
+    "button",
+    "--cwd",
+    tempRoot,
+    "--force"
+  )
   assert.match(addUpdateResult.stdout, /updated src\/components\/ui\/button\.tsx/)
 
   const addUpdatedButton = await fs.readFile(buttonPath, "utf8")
@@ -175,6 +237,44 @@ export default defineConfig({
 
   await fs.access(path.join(tempRoot, "src", "components", "ui", "tabs.css"))
   await fs.access(path.join(tempRoot, "src", "components", "ui", "expanded", "pageHeader.css"))
+
+  const legacyInferenceRoot = path.join(tempRoot, "legacy-inference")
+  await writeMinimalProject(legacyInferenceRoot)
+  const legacySpinnerPath = path.join(
+    legacyInferenceRoot,
+    "src",
+    "components",
+    "ui",
+    "spinner.tsx"
+  )
+  await fs.mkdir(path.dirname(legacySpinnerPath), { recursive: true })
+  await fs.copyFile(path.join(repoRoot, "registry", "components", "spinner.tsx"), legacySpinnerPath)
+
+  const legacyDiffResult = await runCli("diff", "--cwd", legacyInferenceRoot)
+  assert.match(legacyDiffResult.stdout, /spinner\.tsx/)
+  assert.doesNotMatch(legacyDiffResult.stdout, /button\.tsx/)
+
+  const dependencyConflictRoot = path.join(tempRoot, "dependency-conflict")
+  await writeMinimalProject(dependencyConflictRoot, {
+    packageJson: {
+      name: "dependency-conflict",
+      private: true,
+      dependencies: {
+        "lucide-react": "^0.468.0",
+      },
+    },
+  })
+  const dependencyConflictResult = await runCliFailure(
+    "add",
+    "pagination",
+    "--cwd",
+    dependencyConflictRoot
+  )
+  assert.match(dependencyConflictResult.stderr, /dependency version conflict for "lucide-react"/)
+  await assertMissing(path.join(dependencyConflictRoot, "banhaten.config.json"))
+  await assertMissing(
+    path.join(dependencyConflictRoot, "src", "components", "ui", "pagination.tsx")
+  )
 
   const objectConfigRoot = path.join(tempRoot, "object-config")
   await writeMinimalProject(objectConfigRoot, {
@@ -215,6 +315,40 @@ export default {
   const pnpmResult = await runCli("init", "--cwd", pnpmRoot)
   assert.match(pnpmResult.stdout, /Next: run pnpm install/)
 
+  for (const packageManager of ["yarn", "bun", "npm"]) {
+    const managerRoot = path.join(tempRoot, `${packageManager}-project`)
+    await writeMinimalProject(managerRoot, {
+      packageJson: {
+        name: `${packageManager}-project`,
+        private: true,
+        packageManager: `${packageManager}@1.0.0`,
+      },
+    })
+    const managerResult = await runCli("init", "--cwd", managerRoot)
+    assert.match(managerResult.stdout, new RegExp(`Next: run ${packageManager} install`))
+  }
+
+  const nextRoot = path.join(tempRoot, "next-project")
+  await writeMinimalProject(nextRoot, {
+    packageJson: {
+      name: "next-project",
+      private: true,
+      dependencies: {
+        next: "^15.0.0",
+        react: "^19.0.0",
+        "react-dom": "^19.0.0",
+      },
+    },
+  })
+  const nextResult = await runCli("init", "--cwd", nextRoot)
+  assert.match(nextResult.stdout, /Initialized Banhaten design system/)
+  const nextPackageJson = JSON.parse(
+    await fs.readFile(path.join(nextRoot, "package.json"), "utf8")
+  )
+  assert.equal(nextPackageJson.devDependencies.tailwindcss, "^4.0.0")
+  assert.equal(nextPackageJson.devDependencies["@tailwindcss/vite"], undefined)
+  assert.equal(nextPackageJson.dependencies.next, "^15.0.0")
+
   const staleSchemaRoot = path.join(tempRoot, "stale-schema-project")
   await writeMinimalProject(staleSchemaRoot)
   await fs.writeFile(
@@ -243,6 +377,8 @@ export default {
     await fs.readFile(path.join(staleSchemaRoot, "banhaten.config.json"), "utf8")
   )
   assert.equal(migratedConfig.$schema, ".banhaten/schema/config.schema.json")
+  assert.equal("style" in migratedConfig, false)
+  assert.equal("tsx" in migratedConfig, false)
 
   const unsupportedConfigRoot = path.join(tempRoot, "unsupported-config")
   await writeMinimalProject(unsupportedConfigRoot, {
@@ -263,6 +399,17 @@ export default defineConfig(({ mode }) => ({
     unsupportedConfigResult.stderr,
     /vite\.config\.ts: unsupported Vite config: defineConfig must receive a config object literal/
   )
+  assert.equal(unsupportedConfigResult.stdout, "")
+  await assertMissing(path.join(unsupportedConfigRoot, "banhaten.config.json"))
+  await assertMissing(path.join(unsupportedConfigRoot, "package.json"))
+  assert.equal(
+    await fs.readFile(path.join(unsupportedConfigRoot, "src", "app", "globals.css"), "utf8"),
+    "@import \"tailwindcss\";\n"
+  )
+  assert.doesNotMatch(
+    await fs.readFile(path.join(unsupportedConfigRoot, "tsconfig.app.json"), "utf8"),
+    /"paths"/
+  )
 
   const malformedCssRoot = path.join(tempRoot, "malformed-css")
   await writeMinimalProject(malformedCssRoot, {
@@ -280,6 +427,8 @@ export default defineConfig(({ mode }) => ({
     malformedCssResult.stderr,
     /src\/app\/globals\.css: Banhaten token block is missing its end marker/
   )
+  await assertMissing(path.join(malformedCssRoot, "banhaten.config.json"))
+  await assertMissing(path.join(malformedCssRoot, "package.json"))
 
   console.log("CLI integration test passed")
 } finally {
@@ -305,6 +454,10 @@ async function runCliFailure(...args) {
   }
 
   assert.fail(`expected CLI command to fail: ${args.join(" ")}`)
+}
+
+async function assertMissing(targetPath) {
+  await assert.rejects(fs.access(targetPath), { code: "ENOENT" })
 }
 
 async function writeMinimalProject(root, { globalCss, packageJson, tsconfig, viteConfig } = {}) {

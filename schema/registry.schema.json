@@ -6,79 +6,113 @@
   "required": ["name", "base", "components"],
   "additionalProperties": false,
   "properties": {
-    "$schema": {
-      "type": "string"
-    },
-    "name": {
-      "type": "string"
-    },
-    "base": {
-      "$ref": "#/$defs/registryEntry"
-    },
+    "$schema": { "type": "string" },
+    "name": { "type": "string", "minLength": 1 },
+    "base": { "$ref": "#/$defs/baseEntry" },
     "components": {
       "type": "object",
-      "additionalProperties": {
-        "$ref": "#/$defs/registryEntry"
-      }
+      "minProperties": 1,
+      "additionalProperties": { "$ref": "#/$defs/componentEntry" }
     }
   },
   "$defs": {
-    "registryEntry": {
+    "baseEntry": {
       "type": "object",
-      "additionalProperties": true,
+      "required": ["dependencies", "files"],
+      "additionalProperties": false,
       "properties": {
-        "description": {
-          "type": "string"
-        },
-        "dependencies": {
-          "type": "object",
-          "additionalProperties": {
-            "type": "string"
-          }
-        },
-        "registryDependencies": {
+        "dependencies": { "$ref": "#/$defs/dependencies" },
+        "files": {
           "type": "array",
-          "items": {
-            "type": "string"
-          }
-        },
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/registryFile" }
+        }
+      }
+    },
+    "componentEntry": {
+      "type": "object",
+      "required": ["description", "dependencies", "parts", "files", "examples"],
+      "additionalProperties": false,
+      "properties": {
+        "description": { "type": "string", "minLength": 1 },
+        "status": { "enum": ["expanded"] },
+        "dependencies": { "$ref": "#/$defs/dependencies" },
+        "registryDependencies": { "$ref": "#/$defs/stringArray" },
         "parts": {
           "type": "array",
-          "items": {
-            "type": "string"
-          }
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
         },
         "files": {
           "type": "array",
-          "items": {
-            "$ref": "#/$defs/registryFile"
-          }
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/registryFile" }
         },
         "examples": {
           "type": "array",
-          "items": {
-            "type": "string"
-          }
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
         },
         "rtl": {
           "type": "object",
-          "additionalProperties": {
-            "type": ["string", "boolean"]
-          }
-        }
+          "minProperties": 1,
+          "additionalProperties": { "type": ["string", "boolean"] }
+        },
+        "actions": { "$ref": "#/$defs/stringArray" },
+        "alignments": { "$ref": "#/$defs/stringArray" },
+        "breakpoints": { "$ref": "#/$defs/stringArray" },
+        "cardPositions": { "$ref": "#/$defs/stringArray" },
+        "colors": { "$ref": "#/$defs/stringArray" },
+        "controlPositions": { "$ref": "#/$defs/stringArray" },
+        "densities": { "$ref": "#/$defs/stringArray" },
+        "directions": { "$ref": "#/$defs/stringArray" },
+        "features": { "$ref": "#/$defs/stringArray" },
+        "forms": { "$ref": "#/$defs/stringArray" },
+        "indicators": { "$ref": "#/$defs/stringArray" },
+        "intents": { "$ref": "#/$defs/stringArray" },
+        "itemKinds": { "$ref": "#/$defs/stringArray" },
+        "itemTypes": { "$ref": "#/$defs/stringArray" },
+        "kinds": { "$ref": "#/$defs/stringArray" },
+        "labelPositions": { "$ref": "#/$defs/stringArray" },
+        "layouts": { "$ref": "#/$defs/stringArray" },
+        "modes": { "$ref": "#/$defs/stringArray" },
+        "offsets": { "$ref": "#/$defs/stringArray" },
+        "options": { "$ref": "#/$defs/stringArray" },
+        "orientations": { "$ref": "#/$defs/stringArray" },
+        "platforms": { "$ref": "#/$defs/stringArray" },
+        "pointerPositions": { "$ref": "#/$defs/stringArray" },
+        "selectionTypes": { "$ref": "#/$defs/stringArray" },
+        "shapes": { "$ref": "#/$defs/stringArray" },
+        "sides": { "$ref": "#/$defs/stringArray" },
+        "sizes": { "$ref": "#/$defs/stringArray" },
+        "states": { "$ref": "#/$defs/stringArray" },
+        "statusColors": { "$ref": "#/$defs/stringArray" },
+        "styles": { "$ref": "#/$defs/stringArray" },
+        "tokens": { "$ref": "#/$defs/stringArray" },
+        "tones": { "$ref": "#/$defs/stringArray" },
+        "types": { "$ref": "#/$defs/stringArray" },
+        "valueModes": { "$ref": "#/$defs/stringArray" },
+        "variants": { "$ref": "#/$defs/stringArray" },
+        "widths": { "$ref": "#/$defs/stringArray" }
       }
+    },
+    "dependencies": {
+      "type": "object",
+      "additionalProperties": { "type": "string", "minLength": 1 }
+    },
+    "stringArray": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 }
     },
     "registryFile": {
       "type": "object",
       "required": ["source", "target"],
       "additionalProperties": false,
       "properties": {
-        "source": {
-          "type": "string"
-        },
-        "target": {
-          "type": "string"
-        }
+        "source": { "type": "string", "minLength": 1 },
+        "target": { "type": "string", "minLength": 1 }
       }
     }
   }

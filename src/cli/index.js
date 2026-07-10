@@ -1,9 +1,37 @@
 #!/usr/bin/env node
 
+import { createHash } from "node:crypto"
 import fs from "node:fs/promises"
 import path from "node:path"
 import process from "node:process"
 import { fileURLToPath } from "node:url"
+import {
+  parseJsonc,
+  updateJsoncAliasSource,
+  updateViteConfigSource,
+} from "./config-editors.js"
+import {
+  deferUntilApplied,
+  formatUnifiedDiff,
+  runFileTransaction,
+  writeFile,
+} from "./file-transaction.js"
+import {
+  findPackageDependency,
+  semverRangesOverlap,
+} from "./package-version.js"
+import {
+  ensureGlobalCssImports,
+  removeExistingTokenBlock,
+} from "./global-css.js"
+import { printInstallHint, printResult } from "./reporting.js"
+import { assertSchema } from "./schema-validation.js"
+import {
+  listComponents,
+  searchComponents,
+  showComponentDocs,
+  viewComponent,
+} from "./registry-query.js"
 
 const packageRoot = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
@@ -16,23 +44,15 @@ const packageJsonPath = path.join(packageRoot, "package.json")
 const schemaRoot = path.join(packageRoot, "schema")
 
 const CONFIG_FILE = "banhaten.config.json"
-const FONT_IMPORTS = [
-  '@import "@fontsource/inter/400.css";',
-  '@import "@fontsource/inter/500.css";',
-  '@import "@fontsource/inter/600.css";',
-  '@import "@fontsource/inter/700.css";',
-]
-const TAILWIND_IMPORT = '@import "tailwindcss";'
+const INSTALL_RECEIPT_FILE = ".banhaten/installed.json"
 const SETUP_DEV_DEPENDENCIES = {
   tailwindcss: "^4.0.0",
 }
 const VITE_DEV_DEPENDENCIES = {
   "@tailwindcss/vite": "^4.0.0",
 }
-const CSS_START = "/* Banhaten design system tokens:"
-const CSS_END = "/* End Banhaten design system tokens. */"
 const syncExistsCache = new Map()
-const VALUE_FLAGS = new Set(["cwd", "file", "format"])
+const VALUE_FLAGS = new Set(["cwd", "file"])
 let runtimeOptions = {
   json: false,
   silent: false,
@@ -40,8 +60,6 @@ let runtimeOptions = {
 
 const DEFAULT_CONFIG = {
   $schema: ".banhaten/schema/config.schema.json",
-  style: "default",
-  tsx: true,
   tailwind: {
     css: "app/globals.css",
   },
@@ -54,6 +72,9 @@ const DEFAULT_CONFIG = {
 
 const registry = await readJson(registryIndexPath)
 const packageManifest = await readJson(packageJsonPath)
+const registrySchema = await readJson(path.join(schemaRoot, "registry.schema.json"))
+const configSchema = await readJson(path.join(schemaRoot, "config.schema.json"))
+assertSchema(registry, registrySchema, "registry/index.json")
 
 main().catch((error) => {
   console.error(`banhaten: ${error.message}`)
@@ -78,42 +99,48 @@ async function main() {
   }
 
   if (command === "list") {
-    listComponents(flags)
+    listComponents(registry, runtimeOptions)
     return
   }
 
   if (command === "search") {
-    searchComponents(positionals, flags)
+    searchComponents(registry, positionals, runtimeOptions)
     return
   }
 
   if (command === "docs") {
-    showComponentDocs(positionals, flags)
+    await showComponentDocs(registry, packageRoot, positionals, runtimeOptions)
     return
   }
 
   if (command === "view") {
-    await viewComponent(positionals, flags)
+    await viewComponent(
+      registry,
+      registryRoot,
+      positionals,
+      flags,
+      runtimeOptions
+    )
     return
   }
 
   if (command === "init") {
-    await initProject(flags)
+    await runFileTransaction(() => initProject(flags))
     return
   }
 
   if (command === "add") {
-    await addComponents(positionals, flags)
+    await runFileTransaction(() => addComponents(positionals, flags))
     return
   }
 
   if (command === "diff") {
-    await diffComponents(positionals, flags)
+    await runFileTransaction(() => diffComponents(positionals, flags))
     return
   }
 
   if (command === "update") {
-    await updateComponents(positionals, flags)
+    await runFileTransaction(() => updateComponents(positionals, flags))
     return
   }
 
@@ -180,7 +207,7 @@ function printHelp() {
 Usage:
   banhaten init [--cwd <path>] [--force] [--dry-run]
   banhaten add <component...> [--cwd <path>] [--force] [--dry-run]
-  banhaten diff [component...] [--cwd <path>] [--force]
+  banhaten diff [component...] [--cwd <path>]
   banhaten update [component...] [--cwd <path>] [--force] [--dry-run]
   banhaten list [--json]
   banhaten search <query> [--json]
@@ -200,178 +227,12 @@ Examples:
 Global flags:
   --cwd <path>     Run against a project directory.
   --dry-run        Preview writes without changing files.
-  --force          Rewrite generated files even when already current.
+  --force          Replace locally modified generated files after review.
   --json           Print machine-readable output where supported.
   --silent, -s     Suppress normal command output.
   --yes, -y        Accepted for non-interactive scripts.
   --version, -v    Print the installed CLI version.
 `)
-}
-
-function listComponents() {
-  const components = Object.entries(registry.components).map(([name, component]) => ({
-    name,
-    description: component.description || "",
-    dependencies: Object.keys(component.dependencies || {}),
-    registryDependencies: component.registryDependencies || [],
-  }))
-
-  if (runtimeOptions.json) {
-    writeJson({ components })
-    return
-  }
-
-  if (runtimeOptions.silent) return
-
-  console.log("Available Banhaten design system components:")
-  for (const { name, description } of components) {
-    console.log(`- ${name}: ${description}`)
-  }
-}
-
-function searchComponents(positionals) {
-  const query = positionals.join(" ").trim().toLowerCase()
-  if (!query) {
-    throw new Error("missing search query. Try `banhaten search input`.")
-  }
-
-  const matches = Object.entries(registry.components)
-    .filter(([name, component]) => {
-      const haystack = [
-        name,
-        component.description,
-        ...(component.parts || []),
-        ...(component.registryDependencies || []),
-      ]
-        .filter(Boolean)
-        .join(" ")
-        .toLowerCase()
-
-      return haystack.includes(query)
-    })
-    .map(([name, component]) => ({
-      name,
-      description: component.description || "",
-      parts: component.parts || [],
-    }))
-
-  if (runtimeOptions.json) {
-    writeJson({ query, matches })
-    return
-  }
-
-  if (runtimeOptions.silent) return
-
-  if (matches.length === 0) {
-    console.log(`No Banhaten components matched "${query}".`)
-    return
-  }
-
-  console.log(`Banhaten components matching "${query}":`)
-  for (const match of matches) {
-    console.log(`- ${match.name}: ${match.description}`)
-  }
-}
-
-function showComponentDocs(positionals) {
-  const [name] = positionals
-  const component = getComponentOrThrow(name)
-  const docsPath = getComponentDocPath(name)
-  const result = {
-    name,
-    description: component.description || "",
-    install: `npx banhaten add ${name}`,
-    docsPath,
-    files: component.files || [],
-    examples: component.examples || [],
-  }
-
-  if (runtimeOptions.json) {
-    writeJson(result)
-    return
-  }
-
-  if (runtimeOptions.silent) return
-
-  console.log(`${name}: ${result.description}`)
-  console.log(`Install: ${result.install}`)
-  console.log(`Docs: ${docsPath}`)
-
-  if (result.files.length > 0) {
-    console.log("Files:")
-    for (const file of result.files) {
-      console.log(`- ${file.source} -> ${file.target}`)
-    }
-  }
-
-  if (result.examples.length > 0) {
-    console.log("Examples:")
-    for (const example of result.examples) {
-      console.log(`- ${example}`)
-    }
-  }
-}
-
-async function viewComponent(positionals, flags) {
-  const [name] = positionals
-  const component = getComponentOrThrow(name)
-  const files = component.files || []
-  const requestedFile = typeof flags.file === "string" ? flags.file : null
-  const file =
-    (requestedFile
-      ? files.find((entry) => entry.source === requestedFile)
-      : files.find((entry) => /\.(ts|tsx|css)$/.test(entry.source)) || files[0]) ||
-    null
-
-  if (!file) {
-    throw new Error(`component "${name}" has no viewable registry files.`)
-  }
-
-  const sourcePath = path.join(registryRoot, file.source)
-  const content = await fs.readFile(
-    sourcePath,
-    isTextRegistryFile(file.source) ? "utf8" : undefined
-  )
-
-  if (runtimeOptions.json) {
-    writeJson({
-      name,
-      file,
-      content: Buffer.isBuffer(content) ? content.toString("base64") : content,
-      encoding: Buffer.isBuffer(content) ? "base64" : "utf8",
-    })
-    return
-  }
-
-  if (runtimeOptions.silent) return
-
-  console.log(Buffer.isBuffer(content) ? content.toString("base64") : content)
-}
-
-function getComponentOrThrow(name) {
-  if (!name) {
-    throw new Error("missing component name. Try `banhaten docs button`.")
-  }
-
-  const component = registry.components[name]
-  if (!component) {
-    throw new Error(`unknown component "${name}". Run \`banhaten list\`.`)
-  }
-
-  return component
-}
-
-function getComponentDocPath(name) {
-  const docAliases = {
-    "onboarding-step": "onboarding-step-list-item",
-  }
-  const docId = docAliases[name] || name
-
-  return `docs/design-system/components/${docId}.md`
-}
-
-function writeJson(value) {
-  console.log(JSON.stringify(value, null, 2))
 }
 
 async function initProject(flags) {
@@ -380,13 +241,15 @@ async function initProject(flags) {
   const force = Boolean(flags.force)
   await warmPathHints(cwd)
   const config = await loadConfig(cwd)
+  const receipt = await readInstallReceipt(cwd)
+  const managedOptions = { dryRun, force, receipt }
   const writes = []
 
   writes.push(
     ...(await writeConfig(cwd, config, { dryRun, force })),
     ...(await writeProjectSchemaFiles(cwd, { dryRun, force })),
-    ...(await writeBaseFiles(cwd, config, { dryRun, force })),
-    ...(await writeGlobalCss(cwd, config, { dryRun, force })),
+    ...(await writeBaseFiles(cwd, config, managedOptions)),
+    ...(await writeGlobalCss(cwd, config, managedOptions)),
     ...(await writeAliasConfig(cwd, config, { dryRun, force }))
   )
 
@@ -396,9 +259,12 @@ async function initProject(flags) {
     { dryRun }
   )
   writes.push(...dependencyWrites)
+  writes.push(...(await writeInstallReceipt(cwd, config, [], { dryRun })))
 
-  printResult("Initialized Banhaten design system", writes, dryRun)
-  await printInstallHint(cwd, writes, dryRun)
+  deferUntilApplied(async () => {
+    printResult("Initialized Banhaten design system", writes, dryRun, runtimeOptions)
+    await printInstallHint(cwd, writes, dryRun, runtimeOptions)
+  })
 }
 
 async function addComponents(names, flags) {
@@ -413,7 +279,7 @@ async function addComponents(names, flags) {
 }
 
 async function diffComponents(names, flags) {
-  await writeComponents(names, { ...flags, "dry-run": true }, {
+  await writeComponents(names, { ...flags, "dry-run": true, "show-diff": true }, {
     inferInstalled: true,
     title: names.length
       ? `Checked ${names.join(", ")} for updates`
@@ -434,8 +300,11 @@ async function writeComponents(requestedNames, flags, options) {
   const cwd = path.resolve(String(flags.cwd || process.cwd()))
   const dryRun = Boolean(flags["dry-run"])
   const force = Boolean(flags.force)
+  const showDiff = Boolean(flags["show-diff"])
   await warmPathHints(cwd)
   const config = await loadConfig(cwd)
+  const receipt = await readInstallReceipt(cwd)
+  const managedOptions = { dryRun, force, receipt, showDiff }
   const selectedNames =
     requestedNames.length > 0
       ? requestedNames
@@ -457,8 +326,8 @@ async function writeComponents(requestedNames, flags, options) {
   writes.push(
     ...(await writeConfig(cwd, config, { dryRun, force })),
     ...(await writeProjectSchemaFiles(cwd, { dryRun, force })),
-    ...(await writeBaseFiles(cwd, config, { dryRun, force })),
-    ...(await writeGlobalCss(cwd, config, { dryRun, force })),
+    ...(await writeBaseFiles(cwd, config, managedOptions)),
+    ...(await writeGlobalCss(cwd, config, managedOptions)),
     ...(await writeAliasConfig(cwd, config, { dryRun, force }))
   )
 
@@ -471,8 +340,8 @@ async function writeComponents(requestedNames, flags, options) {
     Object.assign(deps, component.dependencies || {})
     writes.push(
       ...(await writeRegistryFiles(cwd, config, component.files || [], {
-        dryRun,
-        force,
+        ...managedOptions,
+        owner: name,
       }))
     )
   }
@@ -482,25 +351,142 @@ async function writeComponents(requestedNames, flags, options) {
     await getPackageChanges(cwd, deps),
     { dryRun }
   )))
+  writes.push(...(await writeInstallReceipt(cwd, config, names, { dryRun })))
 
-  printResult(options.title, writes, dryRun)
-  await printInstallHint(cwd, writes, dryRun)
+  deferUntilApplied(async () => {
+    printResult(options.title, writes, dryRun, runtimeOptions)
+    await printInstallHint(cwd, writes, dryRun, runtimeOptions)
+  })
+}
+
+async function readInstallReceipt(cwd) {
+  const receipt = await readJsonIfExists(path.join(cwd, INSTALL_RECEIPT_FILE))
+  if (!receipt) return null
+  if (receipt.schemaVersion !== 1 || !receipt.components) {
+    throw new Error(
+      `${INSTALL_RECEIPT_FILE} is invalid. Re-run an explicit \`banhaten add <component> --force\` command to rebuild it.`
+    )
+  }
+  return receipt
 }
 
 async function findInstalledComponents(cwd, config) {
+  const receiptPath = path.join(cwd, INSTALL_RECEIPT_FILE)
+  const receipt = await readInstallReceipt(cwd)
+  if (receipt) {
+    const installed = []
+    for (const [name, record] of Object.entries(receipt.components)) {
+      if (!registry.components[name] || !Array.isArray(record.files)) continue
+      if (
+        record.files.length > 0 &&
+        (await allPathsExist(record.files.map((file) => path.join(cwd, file.target))))
+      ) {
+        installed.push(name)
+      }
+    }
+
+    return installed
+  }
+
   const installed = []
 
   for (const [name, component] of Object.entries(registry.components)) {
-    for (const file of component.files || []) {
-      const targetPath = path.join(cwd, resolveTarget(cwd, config, file.target))
-      if (await exists(targetPath)) {
-        installed.push(name)
-        break
-      }
+    const files = component.files || []
+    if (files.length === 0) continue
+
+    const targetPaths = files.map((file) =>
+      path.join(cwd, resolveTarget(cwd, config, file.target))
+    )
+    if (await allPathsExist(targetPaths)) {
+      installed.push(name)
     }
   }
 
   return installed
+}
+
+async function writeInstallReceipt(cwd, config, names, options) {
+  const receiptPath = path.join(cwd, INSTALL_RECEIPT_FILE)
+  const current = (await readJsonIfExists(receiptPath)) || {
+    schemaVersion: 1,
+    components: {},
+  }
+  const components = { ...(current.components || {}) }
+  const managedFiles = { ...(current.managedFiles || {}) }
+
+  await addManagedFileRecords(managedFiles, cwd, config, registry.base.files || [], "base")
+
+  for (const name of names) {
+    const component = registry.components[name]
+    await addManagedFileRecords(
+      managedFiles,
+      cwd,
+      config,
+      component.files || [],
+      name
+    )
+    components[name] = {
+      files: await Promise.all(
+        (component.files || []).map(async (file) => {
+          const sourcePath = path.join(registryRoot, file.source)
+          const source = await fs.readFile(sourcePath)
+          const content = isTextRegistryFile(file.source)
+            ? applyTemplate(source.toString("utf8"), config)
+            : source
+
+          return {
+            target: resolveTarget(cwd, config, file.target),
+            sha256: createHash("sha256").update(content).digest("hex"),
+          }
+        })
+      ),
+    }
+  }
+
+  const next = {
+    schemaVersion: 1,
+    registryVersion: packageManifest.version,
+    components: sortObject(components),
+    managedFiles: sortObject(managedFiles),
+    tokenCss: await createTokenCssReceipt(cwd, config),
+  }
+  const status = await writeFile(
+    receiptPath,
+    `${JSON.stringify(next, null, 2)}\n`,
+    { dryRun: options.dryRun, force: true }
+  )
+
+  return [`${status} ${INSTALL_RECEIPT_FILE}`]
+}
+
+async function addManagedFileRecords(records, cwd, config, files, owner) {
+  for (const file of files) {
+    const source = await fs.readFile(path.join(registryRoot, file.source))
+    const content = isTextRegistryFile(file.source)
+      ? applyTemplate(source.toString("utf8"), config)
+      : source
+    const target = resolveTarget(cwd, config, file.target)
+    records[target] = {
+      owner,
+      sha256: hashContent(content),
+    }
+  }
+}
+
+async function createTokenCssReceipt(cwd, config) {
+  const tokenCss = await fs.readFile(
+    path.join(registryRoot, "styles", "globals.css"),
+    "utf8"
+  )
+  return {
+    target: config.tailwind.css,
+    sha256: hashNormalizedText(tokenCss),
+  }
+}
+
+async function allPathsExist(paths) {
+  const results = await Promise.all(paths.map((targetPath) => exists(targetPath)))
+  return results.every(Boolean)
 }
 
 function resolveRegistryDependencies(names) {
@@ -558,8 +544,6 @@ async function loadConfig(cwd) {
 
   const localConfig = await readJsonIfExists(configPath)
   if (localConfig) {
-    config.style = localConfig.style || config.style
-    config.tsx = localConfig.tsx ?? config.tsx
     if (localConfig.tailwind?.css) hasExplicitCssPath = true
     config.tailwind = { ...config.tailwind, ...(localConfig.tailwind || {}) }
     config.aliases = { ...config.aliases, ...(localConfig.aliases || {}) }
@@ -568,6 +552,8 @@ async function loadConfig(cwd) {
   if (!hasExplicitCssPath) {
     config.tailwind.css = await detectCssPath(cwd, config.tailwind.css)
   }
+
+  assertSchema(config, configSchema, CONFIG_FILE)
 
   return config
 }
@@ -595,13 +581,13 @@ async function writeConfig(cwd, config, options) {
   if ((await exists(configPath)) && !options.force) {
     const current = await fs.readFile(configPath, "utf8")
     const currentConfig = JSON.parse(current)
+    const nextConfig = {
+      $schema: DEFAULT_CONFIG.$schema,
+      tailwind: config.tailwind,
+      aliases: config.aliases,
+    }
 
-    if (currentConfig.$schema !== DEFAULT_CONFIG.$schema) {
-      const nextConfig = {
-        $schema: DEFAULT_CONFIG.$schema,
-        ...currentConfig,
-      }
-      nextConfig.$schema = DEFAULT_CONFIG.$schema
+    if (JSON.stringify(currentConfig) !== JSON.stringify(nextConfig)) {
       const status = await writeFile(
         configPath,
         `${JSON.stringify(nextConfig, null, 2)}\n`,
@@ -643,7 +629,10 @@ async function writeProjectSchemaFiles(cwd, options) {
 }
 
 async function writeBaseFiles(cwd, config, options) {
-  return writeRegistryFiles(cwd, config, registry.base.files || [], options)
+  return writeRegistryFiles(cwd, config, registry.base.files || [], {
+    ...options,
+    owner: "base",
+  })
 }
 
 async function writeRegistryFiles(cwd, config, files, options) {
@@ -656,9 +645,19 @@ async function writeRegistryFiles(cwd, config, files, options) {
     const content = isTextRegistryFile(file.source)
       ? applyTemplate(source.toString("utf8"), config)
       : source
+    const target = relative(cwd, targetPath)
+
+    await assertManagedFileSafe(targetPath, content, target, options)
 
     const status = await writeFile(targetPath, content, options)
-    writes.push(`${status} ${relative(cwd, targetPath)}`)
+    writes.push(`${status} ${target}`)
+    if (options.showDiff && status === "would update") {
+      const current = await fs.readFile(
+        targetPath,
+        isTextRegistryFile(file.source) ? "utf8" : undefined
+      )
+      writes.push(formatUnifiedDiff(target, current, content))
+    }
   }
 
   return writes
@@ -678,8 +677,29 @@ async function writeGlobalCss(cwd, config, options) {
     : `${tokenCss}\n`
   const next = ensureGlobalCssImports(nextCss)
 
+  if (
+    current &&
+    tokenBlock.found &&
+    next !== current &&
+    !options.dryRun &&
+    !options.force
+  ) {
+    const expectedHash = options.receipt?.tokenCss?.sha256
+    const currentHash = hashNormalizedText(tokenBlock.block)
+    if (!expectedHash || currentHash !== expectedHash) {
+      throw new Error(
+        `${relative(cwd, cssPath)} contains local changes inside the generated Banhaten token block. ` +
+        "Run `banhaten diff` to inspect them, move intentional overrides outside the generated block, or re-run with `--force`."
+      )
+    }
+  }
+
   const status = await writeFile(cssPath, next, options)
-  return [`${status} ${relative(cwd, cssPath)}`]
+  const writes = [`${status} ${relative(cwd, cssPath)}`]
+  if (options.showDiff && status === "would update" && current !== null) {
+    writes.push(formatUnifiedDiff(relative(cwd, cssPath), current, next))
+  }
+  return writes
 }
 
 async function writeAliasConfig(cwd, config, options) {
@@ -701,7 +721,8 @@ async function writeTypescriptAliasConfig(cwd, aliasRoot, options) {
   const tsconfigPath = await findTypescriptConfigPath(cwd)
   if (!tsconfigPath) return []
 
-  const config = await readJsonc(tsconfigPath)
+  const current = await fs.readFile(tsconfigPath, "utf8")
+  const config = parseJsonc(current)
   const compilerOptions = config.compilerOptions || {}
   const paths = compilerOptions.paths || {}
   const sourceRoot = shouldUseSrcDirectory(cwd) ? "./src" : "."
@@ -712,15 +733,10 @@ async function writeTypescriptAliasConfig(cwd, aliasRoot, options) {
     return [`kept ${relative(cwd, tsconfigPath)}`]
   }
 
-  config.compilerOptions = {
-    ...compilerOptions,
-    paths: {
-      ...paths,
-      [aliasPattern]: [targetPattern],
-    },
-  }
+  const next = updateJsoncAliasSource(current, { aliasPattern, targetPattern })
+  parseJsonc(next)
 
-  const status = await writeFile(tsconfigPath, `${JSON.stringify(config, null, 2)}\n`, {
+  const status = await writeFile(tsconfigPath, next, {
     dryRun: options.dryRun,
     force: true,
   })
@@ -783,812 +799,6 @@ async function findViteConfigPath(cwd) {
   return null
 }
 
-function ensureNodeUrlImport(source) {
-  const imports = parseImportDeclarations(source)
-  const nodeUrlImports = imports.filter((entry) => entry.moduleSpecifier === "node:url")
-  const importedLocals = new Set(nodeUrlImports.flatMap((entry) => entry.namedLocals))
-  const missing = ["fileURLToPath", "URL"].filter((name) => !importedLocals.has(name))
-
-  if (missing.length === 0) return source
-
-  return prependImportLines(
-    source,
-    [`import { ${missing.join(", ")} } from "node:url"`]
-  )
-}
-
-function ensureTailwindViteImport(source, localName) {
-  const imports = parseImportDeclarations(source)
-  const tailwindImport = imports.find(
-    (entry) => entry.moduleSpecifier === "@tailwindcss/vite"
-  )
-
-  if (!tailwindImport) {
-    return prependImportLines(
-      source,
-      [`import ${localName} from "@tailwindcss/vite"`]
-    )
-  }
-
-  if (!tailwindImport.defaultLocal) {
-    throw new Error(
-      "unsupported Vite config: @tailwindcss/vite must be imported with a default binding."
-    )
-  }
-
-  return source
-}
-
-function updateViteConfigSource(source, { aliasRoot, sourceRoot }) {
-  const tailwindLocalName = getTailwindViteLocalName(source)
-  let next = addViteResolveAlias(source, aliasRoot, sourceRoot)
-  next = addVitePluginCall(next, `${tailwindLocalName}()`, tailwindLocalName)
-  next = ensureTailwindViteImport(next, tailwindLocalName)
-  next = ensureNodeUrlImport(next)
-  return next
-}
-
-function getTailwindViteLocalName(source) {
-  const tailwindImport = parseImportDeclarations(source).find(
-    (entry) => entry.moduleSpecifier === "@tailwindcss/vite"
-  )
-
-  if (!tailwindImport) return "tailwindcss"
-  if (tailwindImport.defaultLocal) return tailwindImport.defaultLocal
-
-  throw new Error(
-    "unsupported Vite config: @tailwindcss/vite must be imported with a default binding."
-  )
-}
-
-function addViteResolveAlias(source, aliasRoot, sourceRoot) {
-  const configObject = findViteConfigObject(source)
-  const resolveProperty = findObjectProperty(source, configObject, "resolve")
-  const aliasEntry = `${JSON.stringify(aliasRoot)}: fileURLToPath(new URL(${JSON.stringify(
-    sourceRoot
-  )}, import.meta.url))`
-
-  if (!resolveProperty) {
-    return insertObjectProperty(
-      source,
-      configObject,
-      [
-        "resolve: {",
-        "  alias: {",
-        `    ${aliasEntry},`,
-        "  },",
-        "},",
-      ].join("\n")
-    )
-  }
-
-  const resolveObject = expectObjectLiteralValue(
-    source,
-    resolveProperty,
-    "unsupported Vite config: resolve must be an object literal."
-  )
-  const aliasProperty = findObjectProperty(source, resolveObject, "alias")
-
-  if (!aliasProperty) {
-    return insertObjectProperty(
-      source,
-      resolveObject,
-      [
-        "alias: {",
-        `  ${aliasEntry},`,
-        "},",
-      ].join("\n")
-    )
-  }
-
-  const aliasObject = expectObjectLiteralValue(
-    source,
-    aliasProperty,
-    "unsupported Vite config: resolve.alias must be an object literal."
-  )
-
-  if (findObjectProperty(source, aliasObject, aliasRoot)) {
-    return source
-  }
-
-  return insertObjectProperty(source, aliasObject, `${aliasEntry},`)
-}
-
-function addVitePluginCall(source, pluginCall, pluginLocalName) {
-  const configObject = findViteConfigObject(source)
-  const pluginsProperty = findObjectProperty(source, configObject, "plugins")
-
-  if (!pluginsProperty) {
-    return insertObjectProperty(source, configObject, `plugins: [${pluginCall}],`)
-  }
-
-  const pluginsArray = expectArrayLiteralValue(
-    source,
-    pluginsProperty,
-    "unsupported Vite config: plugins must be an array literal."
-  )
-
-  if (arrayHasCallExpression(source, pluginsArray, pluginLocalName)) {
-    return source
-  }
-
-  return appendArrayElement(source, pluginsArray, pluginCall)
-}
-
-function findViteConfigObject(source) {
-  const expressionStart = findExportDefaultExpressionStart(source)
-
-  if (expressionStart === -1) {
-    throw new Error(
-      "unsupported Vite config: expected `export default defineConfig({ ... })` or `export default { ... }`."
-    )
-  }
-
-  if (source[expressionStart] === "{") {
-    return createBracketRange(source, expressionStart, "{")
-  }
-
-  const callee = readIdentifierAt(source, expressionStart)
-  if (callee?.name !== "defineConfig") {
-    throw new Error(
-      "unsupported Vite config: default export must be `defineConfig({ ... })` or an object literal."
-    )
-  }
-
-  let index = skipWhitespaceAndComments(source, callee.end)
-  if (source[index] !== "(") {
-    throw new Error("unsupported Vite config: malformed defineConfig call.")
-  }
-
-  index = skipWhitespaceAndComments(source, index + 1)
-  if (source[index] !== "{") {
-    throw new Error(
-      "unsupported Vite config: defineConfig must receive a config object literal."
-    )
-  }
-
-  return createBracketRange(source, index, "{")
-}
-
-function findExportDefaultExpressionStart(source) {
-  let index = 0
-
-  while (index < source.length) {
-    const next = skipIgnoredSyntax(source, index)
-    if (next !== index) {
-      index = next
-      continue
-    }
-
-    if (!matchIdentifier(source, index, "export")) {
-      index += 1
-      continue
-    }
-
-    const defaultStart = skipWhitespaceAndComments(source, index + "export".length)
-    if (!matchIdentifier(source, defaultStart, "default")) {
-      index += "export".length
-      continue
-    }
-
-    return skipWhitespaceAndComments(source, defaultStart + "default".length)
-  }
-
-  return -1
-}
-
-function createBracketRange(source, start, open) {
-  const close = open === "{" ? "}" : open === "[" ? "]" : ")"
-  const end = findMatchingBracket(source, start, open, close)
-  return { start, end: end + 1 }
-}
-
-function expectObjectLiteralValue(source, property, message) {
-  const valueStart = skipWhitespaceAndComments(source, property.valueStart)
-  if (source[valueStart] !== "{") throw new Error(message)
-  return createBracketRange(source, valueStart, "{")
-}
-
-function expectArrayLiteralValue(source, property, message) {
-  const valueStart = skipWhitespaceAndComments(source, property.valueStart)
-  if (source[valueStart] !== "[") throw new Error(message)
-  return createBracketRange(source, valueStart, "[")
-}
-
-function findObjectProperty(source, objectRange, propertyName) {
-  const bodyEnd = objectRange.end - 1
-  let index = objectRange.start + 1
-
-  while (index < bodyEnd) {
-    index = skipWhitespaceCommentsAndCommas(source, index, bodyEnd)
-    if (index >= bodyEnd) return null
-
-    const propertyStart = index
-    const name = readPropertyName(source, index)
-    const propertyEnd = findTopLevelCommaOrEnd(source, propertyStart, bodyEnd)
-
-    if (!name) {
-      index = propertyEnd + 1
-      continue
-    }
-
-    index = skipWhitespaceAndComments(source, name.end)
-    if (source[index] !== ":") {
-      if (name.name === propertyName) {
-        throw new Error(
-          `unsupported Vite config: ${propertyName} must be a normal object property.`
-        )
-      }
-      index = propertyEnd + 1
-      continue
-    }
-
-    if (name.name === propertyName) {
-      return {
-        name: name.name,
-        start: propertyStart,
-        end: propertyEnd,
-        valueStart: skipWhitespaceAndComments(source, index + 1),
-        valueEnd: propertyEnd,
-      }
-    }
-
-    index = propertyEnd + 1
-  }
-
-  return null
-}
-
-function readPropertyName(source, index) {
-  if (source[index] === "\"" || source[index] === "'") {
-    const literal = readStringLiteral(source, index)
-    return literal ? { name: literal.value, end: literal.end } : null
-  }
-
-  return readIdentifierAt(source, index)
-}
-
-function insertObjectProperty(source, objectRange, propertyText) {
-  const insertAt = objectRange.start + 1
-  const bodyEnd = objectRange.end - 1
-  const body = source.slice(insertAt, bodyEnd)
-  const hasContent = body.trim().length > 0
-  const propertyIndent = detectObjectChildIndent(source, objectRange)
-  const closeIndent = getLineIndent(source, bodyEnd)
-  const indentedProperty = indentMultiline(propertyText, propertyIndent)
-
-  if (!hasContent) {
-    return `${source.slice(0, insertAt)}\n${indentedProperty}\n${closeIndent}${source.slice(insertAt)}`
-  }
-
-  const needsTrailingNewline = source[insertAt] !== "\n" && source[insertAt] !== "\r"
-  const insertion = `\n${indentedProperty}${needsTrailingNewline ? "\n" : ""}`
-  return `${source.slice(0, insertAt)}${insertion}${source.slice(insertAt)}`
-}
-
-function detectObjectChildIndent(source, objectRange) {
-  const bodyEnd = objectRange.end - 1
-  let index = objectRange.start + 1
-
-  while (index < bodyEnd) {
-    if (source[index] === "\n") {
-      const next = skipHorizontalWhitespace(source, index + 1)
-      if (next < bodyEnd && source[next] !== "\n" && source[next] !== "\r") {
-        return source.slice(index + 1, next)
-      }
-    }
-    index += 1
-  }
-
-  return `${getLineIndent(source, objectRange.start)}  `
-}
-
-function appendArrayElement(source, arrayRange, elementText) {
-  const bodyStart = arrayRange.start + 1
-  const bodyEnd = arrayRange.end - 1
-  const body = source.slice(bodyStart, bodyEnd)
-
-  if (body.trim().length === 0) {
-    return `${source.slice(0, bodyStart)}${elementText}${source.slice(bodyStart)}`
-  }
-
-  const contentEnd = trimEndIndex(source, bodyStart, bodyEnd)
-  const hasNewline = bodyIncludesNewline(source, bodyStart, bodyEnd)
-  const hasTrailingComma = previousCodeChar(source, contentEnd) === ","
-
-  if (!hasNewline) {
-    const separator = hasTrailingComma ? " " : ", "
-    return `${source.slice(0, contentEnd)}${separator}${elementText}${source.slice(contentEnd)}`
-  }
-
-  const closeIndent = getLineIndent(source, bodyEnd)
-  const elementIndent = `${closeIndent}  `
-  const separator = hasTrailingComma ? "\n" : ",\n"
-  return `${source.slice(0, contentEnd)}${separator}${elementIndent}${elementText},${source.slice(contentEnd)}`
-}
-
-function arrayHasCallExpression(source, arrayRange, localName) {
-  const bodyEnd = arrayRange.end - 1
-  let index = arrayRange.start + 1
-
-  while (index < bodyEnd) {
-    index = skipWhitespaceCommentsAndCommas(source, index, bodyEnd)
-    if (index >= bodyEnd) return false
-
-    const elementEnd = findTopLevelCommaOrEnd(source, index, bodyEnd)
-    if (startsWithCallExpression(source, index, elementEnd, localName)) {
-      return true
-    }
-    index = elementEnd + 1
-  }
-
-  return false
-}
-
-function startsWithCallExpression(source, start, end, localName) {
-  const index = skipWhitespaceAndComments(source, start)
-  if (!matchIdentifier(source, index, localName)) return false
-
-  const callStart = skipWhitespaceAndComments(source, index + localName.length)
-  if (source[callStart] !== "(") return false
-
-  const callEnd = createBracketRange(source, callStart, "(").end
-  const next = skipWhitespaceAndComments(source, callEnd)
-  return next <= end
-}
-
-function parseImportDeclarations(source) {
-  const declarations = []
-  let index = 0
-
-  while (index < source.length) {
-    const next = skipIgnoredSyntax(source, index)
-    if (next !== index) {
-      index = next
-      continue
-    }
-
-    if (!matchIdentifier(source, index, "import")) {
-      index += 1
-      continue
-    }
-
-    const clauseStart = skipWhitespaceAndComments(source, index + "import".length)
-    if (source[clauseStart] === ".") {
-      index = clauseStart + 1
-      continue
-    }
-    if (source[clauseStart] === "(") {
-      index = clauseStart + 1
-      continue
-    }
-
-    const end = findImportDeclarationEnd(source, index)
-    const declaration = source.slice(index, end)
-    const moduleSpecifier = getImportModuleSpecifier(declaration)
-
-    if (moduleSpecifier) {
-      declarations.push({
-        start: index,
-        end,
-        moduleSpecifier,
-        defaultLocal: getDefaultImportLocal(declaration),
-        namedLocals: getNamedImportLocals(declaration),
-      })
-    }
-
-    index = end
-  }
-
-  return declarations
-}
-
-function findImportDeclarationEnd(source, start) {
-  const stack = []
-  let sawModuleSpecifier = false
-  let index = start
-
-  while (index < source.length) {
-    const skipped = skipComment(source, index)
-    if (skipped !== index) {
-      index = skipped
-      continue
-    }
-
-    if (source[index] === "\"" || source[index] === "'") {
-      const literal = readStringLiteral(source, index)
-      if (!literal) return source.length
-      sawModuleSpecifier = true
-      index = literal.end
-      continue
-    }
-
-    if (isOpeningBracket(source[index])) {
-      stack.push(expectedClosingBracket(source[index]))
-      index += 1
-      continue
-    }
-
-    if (isClosingBracket(source[index])) {
-      if (stack.at(-1) === source[index]) stack.pop()
-      index += 1
-      continue
-    }
-
-    if (stack.length === 0 && source[index] === ";") return index + 1
-    if (
-      stack.length === 0 &&
-      sawModuleSpecifier &&
-      (source[index] === "\n" || source[index] === "\r")
-    ) {
-      return index + 1
-    }
-
-    index += 1
-  }
-
-  return source.length
-}
-
-function getImportModuleSpecifier(declaration) {
-  let moduleSpecifier = null
-  let index = 0
-
-  while (index < declaration.length) {
-    const skipped = skipComment(declaration, index)
-    if (skipped !== index) {
-      index = skipped
-      continue
-    }
-
-    if (declaration[index] === "\"" || declaration[index] === "'") {
-      const literal = readStringLiteral(declaration, index)
-      if (!literal) break
-      moduleSpecifier = literal.value
-      index = literal.end
-      continue
-    }
-
-    index += 1
-  }
-
-  return moduleSpecifier
-}
-
-function getDefaultImportLocal(declaration) {
-  let index = skipWhitespaceAndComments(declaration, "import".length)
-
-  if (matchIdentifier(declaration, index, "type")) {
-    index = skipWhitespaceAndComments(declaration, index + "type".length)
-  }
-
-  if (declaration[index] === "\"" || declaration[index] === "{" || declaration[index] === "*") {
-    return null
-  }
-
-  const local = readIdentifierAt(declaration, index)
-  return local?.name ?? null
-}
-
-function getNamedImportLocals(declaration) {
-  const open = declaration.indexOf("{")
-  if (open === -1) return []
-
-  const close = findMatchingBracket(declaration, open, "{", "}")
-  const namedImportBody = declaration.slice(open + 1, close)
-  const locals = []
-
-  for (const specifier of splitTopLevelList(namedImportBody)) {
-    const trimmed = specifier.trim()
-    if (!trimmed) continue
-
-    const withoutType = trimmed.startsWith("type ")
-      ? trimmed.slice("type ".length).trim()
-      : trimmed
-    const asIndex = withoutType.toLowerCase().lastIndexOf(" as ")
-    const localName = asIndex === -1
-      ? withoutType
-      : withoutType.slice(asIndex + " as ".length).trim()
-    const local = readIdentifierAt(localName, 0)
-
-    if (local) locals.push(local.name)
-  }
-
-  return locals
-}
-
-function splitTopLevelList(source) {
-  const items = []
-  let start = 0
-  let index = 0
-
-  while (index < source.length) {
-    const skipped = skipIgnoredSyntax(source, index)
-    if (skipped !== index) {
-      index = skipped
-      continue
-    }
-
-    if (source[index] === ",") {
-      items.push(source.slice(start, index))
-      start = index + 1
-    }
-    index += 1
-  }
-
-  items.push(source.slice(start))
-  return items
-}
-
-function prependImportLines(source, lines) {
-  if (lines.length === 0) return source
-
-  let insertAt = 0
-  if (source.startsWith("#!")) {
-    const lineEnd = source.indexOf("\n")
-    insertAt = lineEnd === -1 ? source.length : lineEnd + 1
-  }
-
-  const prefix = `${lines.join("\n")}\n`
-  return `${source.slice(0, insertAt)}${prefix}${source.slice(insertAt)}`
-}
-
-function findTopLevelCommaOrEnd(source, start, end) {
-  const stack = []
-  let index = start
-
-  while (index < end) {
-    const next = skipIgnoredSyntax(source, index)
-    if (next !== index) {
-      index = next
-      continue
-    }
-
-    if (isOpeningBracket(source[index])) {
-      stack.push(expectedClosingBracket(source[index]))
-      index += 1
-      continue
-    }
-
-    if (isClosingBracket(source[index])) {
-      if (stack.at(-1) === source[index]) stack.pop()
-      index += 1
-      continue
-    }
-
-    if (stack.length === 0 && source[index] === ",") return index
-    index += 1
-  }
-
-  return end
-}
-
-function findMatchingBracket(source, start, open, close) {
-  if (source[start] !== open) {
-    throw new Error("unsupported Vite config: malformed JavaScript object.")
-  }
-
-  const stack = []
-  let index = start
-
-  while (index < source.length) {
-    const next = skipIgnoredSyntax(source, index)
-    if (next !== index) {
-      index = next
-      continue
-    }
-
-    if (isOpeningBracket(source[index])) {
-      stack.push(expectedClosingBracket(source[index]))
-      index += 1
-      continue
-    }
-
-    if (isClosingBracket(source[index])) {
-      const expected = stack.pop()
-      if (expected !== source[index]) {
-        throw new Error("unsupported Vite config: malformed JavaScript brackets.")
-      }
-      if (stack.length === 0) return index
-      index += 1
-      continue
-    }
-
-    index += 1
-  }
-
-  throw new Error(`unsupported Vite config: missing closing ${close}.`)
-}
-
-function skipIgnoredSyntax(source, index) {
-  const commentEnd = skipComment(source, index)
-  if (commentEnd !== index) return commentEnd
-
-  if (source[index] === "\"" || source[index] === "'" || source[index] === "`") {
-    return skipQuotedText(source, index)
-  }
-
-  return index
-}
-
-function skipComment(source, index) {
-  if (source[index] !== "/") return index
-
-  if (source[index + 1] === "/") {
-    const lineEnd = source.indexOf("\n", index + 2)
-    return lineEnd === -1 ? source.length : lineEnd + 1
-  }
-
-  if (source[index + 1] === "*") {
-    const blockEnd = source.indexOf("*/", index + 2)
-    return blockEnd === -1 ? source.length : blockEnd + 2
-  }
-
-  return index
-}
-
-function skipQuotedText(source, index) {
-  const quote = source[index]
-  index += 1
-
-  while (index < source.length) {
-    if (source[index] === "\\") {
-      index += 2
-      continue
-    }
-
-    if (source[index] === quote) return index + 1
-    index += 1
-  }
-
-  return source.length
-}
-
-function readStringLiteral(source, index) {
-  const quote = source[index]
-  if (quote !== "\"" && quote !== "'") return null
-
-  let value = ""
-  index += 1
-
-  while (index < source.length) {
-    if (source[index] === "\\") {
-      value += source[index + 1] ?? ""
-      index += 2
-      continue
-    }
-
-    if (source[index] === quote) {
-      return { value, end: index + 1 }
-    }
-
-    value += source[index]
-    index += 1
-  }
-
-  return null
-}
-
-function readIdentifierAt(source, index) {
-  if (!isIdentifierStart(source[index])) return null
-
-  let end = index + 1
-  while (end < source.length && isIdentifierPart(source[end])) {
-    end += 1
-  }
-
-  return { name: source.slice(index, end), end }
-}
-
-function matchIdentifier(source, index, name) {
-  if (source.slice(index, index + name.length) !== name) return false
-
-  const before = source[index - 1]
-  const after = source[index + name.length]
-  return !isIdentifierPart(before) && !isIdentifierPart(after)
-}
-
-function isIdentifierStart(char) {
-  return Boolean(char && /[A-Za-z_$]/.test(char))
-}
-
-function isIdentifierPart(char) {
-  return Boolean(char && /[A-Za-z0-9_$]/.test(char))
-}
-
-function isOpeningBracket(char) {
-  return char === "{" || char === "[" || char === "("
-}
-
-function isClosingBracket(char) {
-  return char === "}" || char === "]" || char === ")"
-}
-
-function expectedClosingBracket(char) {
-  if (char === "{") return "}"
-  if (char === "[") return "]"
-  return ")"
-}
-
-function skipWhitespaceAndComments(source, index) {
-  while (index < source.length) {
-    const next = skipComment(source, index)
-    if (next !== index) {
-      index = next
-      continue
-    }
-
-    if (!isWhitespace(source[index])) return index
-    index += 1
-  }
-
-  return index
-}
-
-function skipWhitespaceCommentsAndCommas(source, index, end) {
-  while (index < end) {
-    const next = skipWhitespaceAndComments(source, index)
-    if (next !== index) {
-      index = next
-      continue
-    }
-
-    if (source[index] !== ",") return index
-    index += 1
-  }
-
-  return index
-}
-
-function skipHorizontalWhitespace(source, index) {
-  while (source[index] === " " || source[index] === "\t") {
-    index += 1
-  }
-  return index
-}
-
-function isWhitespace(char) {
-  return char === " " || char === "\t" || char === "\n" || char === "\r"
-}
-
-function indentMultiline(text, indent) {
-  return text
-    .split("\n")
-    .map((line) => `${indent}${line}`)
-    .join("\n")
-}
-
-function getLineIndent(source, index) {
-  let lineStart = index
-  while (lineStart > 0 && source[lineStart - 1] !== "\n") {
-    lineStart -= 1
-  }
-
-  return source.slice(lineStart, skipHorizontalWhitespace(source, lineStart))
-}
-
-function trimEndIndex(source, start, end) {
-  while (end > start && isWhitespace(source[end - 1])) {
-    end -= 1
-  }
-  return end
-}
-
-function previousCodeChar(source, index) {
-  index -= 1
-  while (index >= 0 && isWhitespace(source[index])) {
-    index -= 1
-  }
-  return source[index]
-}
-
-function bodyIncludesNewline(source, start, end) {
-  for (let index = start; index < end; index += 1) {
-    if (source[index] === "\n" || source[index] === "\r") return true
-  }
-  return false
-}
-
 async function getPackageChanges(cwd, dependencies) {
   const devDependencies = { ...SETUP_DEV_DEPENDENCIES }
   if (await findViteConfigPath(cwd)) {
@@ -1634,7 +844,15 @@ function addPackageSection(packageJson, section, dependencies) {
   const existing = packageJson[section] || {}
 
   for (const [name, version] of Object.entries(dependencies)) {
-    if (hasPackageDependency(packageJson, name)) continue
+    const declared = findPackageDependency(packageJson, name)
+    if (declared) {
+      if (!semverRangesOverlap(declared.version, version)) {
+        throw new Error(
+          `dependency version conflict for "${name}": ${declared.section} declares "${declared.version}", but Banhaten requires "${version}".`
+        )
+      }
+      continue
+    }
 
     existing[name] = version
     added.push(name)
@@ -1645,15 +863,6 @@ function addPackageSection(packageJson, section, dependencies) {
   }
 
   return added
-}
-
-function hasPackageDependency(packageJson, name) {
-  return Boolean(
-    packageJson.dependencies?.[name] ||
-    packageJson.devDependencies?.[name] ||
-    packageJson.peerDependencies?.[name] ||
-    packageJson.optionalDependencies?.[name]
-  )
 }
 
 function applyTemplate(source, config) {
@@ -1710,115 +919,8 @@ async function warmPathHints(cwd) {
   }
 }
 
-async function writeFile(targetPath, content, options) {
-  const alreadyExists = await exists(targetPath)
-  const isBinary = Buffer.isBuffer(content)
-
-  if (options.dryRun) {
-    if (!alreadyExists) return "would write"
-
-    const current = await fs.readFile(targetPath)
-    const isEqual = isBinary
-      ? current.equals(content)
-      : current.toString("utf8") === content
-    if (isEqual) return "would keep"
-
-    return "would update"
-  }
-
-  if (alreadyExists && !options.force) {
-    const current = await fs.readFile(targetPath)
-    const isEqual = isBinary
-      ? current.equals(content)
-      : current.toString("utf8") === content
-    if (isEqual) return "kept"
-  }
-
-  await fs.mkdir(path.dirname(targetPath), { recursive: true })
-  await fs.writeFile(targetPath, content, isBinary ? undefined : "utf8")
-  return alreadyExists ? "updated" : "wrote"
-}
-
 async function readJson(filePath) {
   return JSON.parse(await fs.readFile(filePath, "utf8"))
-}
-
-async function readJsonc(filePath) {
-  const content = await fs.readFile(filePath, "utf8")
-  return JSON.parse(stripJsonComments(content))
-}
-
-function stripJsonComments(content) {
-  let output = ""
-  let inString = false
-  let escaped = false
-
-  for (let index = 0; index < content.length; index += 1) {
-    const char = content[index]
-    const next = content[index + 1]
-
-    if (inString) {
-      output += char
-
-      if (escaped) {
-        escaped = false
-      } else if (char === "\\") {
-        escaped = true
-      } else if (char === "\"") {
-        inString = false
-      }
-
-      continue
-    }
-
-    if (char === "\"") {
-      inString = true
-      output += char
-      continue
-    }
-
-    if (char === "/" && next === "/") {
-      output += "  "
-      index += 2
-
-      while (index < content.length && content[index] !== "\n" && content[index] !== "\r") {
-        output += " "
-        index += 1
-      }
-
-      if (index < content.length) {
-        output += content[index]
-        if (content[index] === "\r" && content[index + 1] === "\n") {
-          index += 1
-          output += content[index]
-        }
-      }
-
-      continue
-    }
-
-    if (char === "/" && next === "*") {
-      output += "  "
-      index += 2
-
-      while (index < content.length) {
-        if (content[index] === "*" && content[index + 1] === "/") {
-          output += "  "
-          index += 1
-          break
-        }
-
-        output += content[index] === "\n" || content[index] === "\r" ? content[index] : " "
-        index += 1
-      }
-
-      continue
-    }
-
-    output += char
-  }
-
-  return output
 }
 
 async function readJsonIfExists(filePath) {
@@ -1839,6 +941,52 @@ async function readTextIfExists(filePath) {
   }
 }
 
+async function assertManagedFileSafe(targetPath, nextContent, target, options) {
+  if (options.dryRun || options.force || !(await exists(targetPath))) return
+
+  const current = await fs.readFile(targetPath)
+  const next = Buffer.isBuffer(nextContent)
+    ? nextContent
+    : Buffer.from(nextContent, "utf8")
+  if (current.equals(next)) return
+
+  const expectedHash = findManagedFileHash(options.receipt, target)
+  const currentHash = hashContent(current)
+  if (expectedHash && currentHash === expectedHash) return
+
+  const owner = options.owner ? ` (${options.owner})` : ""
+  const reason = expectedHash
+    ? "has local changes since Banhaten installed it"
+    : "already exists without a Banhaten ownership receipt"
+  const diffCommand = ["banhaten", "diff", options.owner === "base" ? "" : options.owner]
+    .filter(Boolean)
+    .join(" ")
+  throw new Error(
+    `${target}${owner} ${reason}. Run \`${diffCommand}\` to inspect the registry version, ` +
+    "or re-run the command with `--force` to replace the file."
+  )
+}
+
+function findManagedFileHash(receipt, target) {
+  const direct = receipt?.managedFiles?.[target]?.sha256
+  if (direct) return direct
+
+  for (const component of Object.values(receipt?.components || {})) {
+    const match = component.files?.find((file) => file.target === target)
+    if (match?.sha256) return match.sha256
+  }
+
+  return null
+}
+
+function hashContent(content) {
+  return createHash("sha256").update(content).digest("hex")
+}
+
+function hashNormalizedText(content) {
+  return hashContent(String(content).replace(/\r\n/g, "\n").trim())
+}
+
 async function exists(filePath) {
   try {
     await fs.access(filePath)
@@ -1846,136 +994,6 @@ async function exists(filePath) {
   } catch {
     return false
   }
-}
-
-function removeExistingTokenBlock(content, fileLabel = "CSS file") {
-  const lines = splitLinesPreservingEndings(content)
-  const kept = []
-  let found = false
-  let inTokenBlock = false
-
-  for (const line of lines) {
-    const trimmed = line.trimStart()
-
-    if (trimmed.startsWith(CSS_START)) {
-      if (found || inTokenBlock) {
-        throw new Error(`${fileLabel}: multiple Banhaten token blocks found.`)
-      }
-      found = true
-      inTokenBlock = true
-      continue
-    }
-
-    if (trimmed.startsWith(CSS_END)) {
-      if (!inTokenBlock) {
-        throw new Error(`${fileLabel}: Banhaten token end marker has no start marker.`)
-      }
-      inTokenBlock = false
-      continue
-    }
-
-    if (!inTokenBlock) {
-      kept.push(line)
-    }
-  }
-
-  if (inTokenBlock) {
-    throw new Error(`${fileLabel}: Banhaten token block is missing its end marker.`)
-  }
-
-  return { content: kept.join(""), found }
-}
-
-function ensureGlobalCssImports(content) {
-  const cleaned = splitLinesPreservingEndings(content)
-    .filter((line) => {
-      const importSpecifier = readCssImportSpecifier(line)
-      return (
-        importSpecifier !== "tailwindcss" &&
-        !isManagedInterFontImport(importSpecifier)
-      )
-    })
-    .join("")
-    .trimStart()
-  return `${TAILWIND_IMPORT}\n${FONT_IMPORTS.join("\n")}\n${cleaned}`
-}
-
-function splitLinesPreservingEndings(content) {
-  const lines = []
-  let lineStart = 0
-  let index = 0
-
-  while (index < content.length) {
-    if (content[index] === "\r" && content[index + 1] === "\n") {
-      lines.push(content.slice(lineStart, index + 2))
-      index += 2
-      lineStart = index
-      continue
-    }
-
-    if (content[index] === "\n") {
-      lines.push(content.slice(lineStart, index + 1))
-      index += 1
-      lineStart = index
-      continue
-    }
-
-    index += 1
-  }
-
-  if (lineStart < content.length) {
-    lines.push(content.slice(lineStart))
-  }
-
-  return lines
-}
-
-function readCssImportSpecifier(line) {
-  const trimmed = line.trim()
-  const importPrefix = "@import"
-  if (!trimmed.startsWith(importPrefix)) return null
-
-  let index = importPrefix.length
-  while (trimmed[index] === " " || trimmed[index] === "\t") {
-    index += 1
-  }
-
-  const quote = trimmed[index]
-  if (quote !== "\"" && quote !== "'") return null
-
-  const start = index + 1
-  index = start
-  while (index < trimmed.length && trimmed[index] !== quote) {
-    index += 1
-  }
-
-  if (index >= trimmed.length) return null
-  const specifier = trimmed.slice(start, index)
-  index += 1
-
-  while (trimmed[index] === " " || trimmed[index] === "\t") {
-    index += 1
-  }
-
-  if (trimmed[index] === ";") index += 1
-
-  while (trimmed[index] === " " || trimmed[index] === "\t") {
-    index += 1
-  }
-
-  return index === trimmed.length ? specifier : null
-}
-
-function isManagedInterFontImport(specifier) {
-  if (!specifier) return false
-  if (specifier === "@fontsource/inter") return true
-  if (specifier === "@fontsource-variable/inter") return true
-
-  for (const weight of ["400", "500", "600", "700"]) {
-    if (specifier === `@fontsource/inter/${weight}.css`) return true
-  }
-
-  return false
 }
 
 function appendAliasSegment(alias, segment) {
@@ -1995,61 +1013,4 @@ function sortObject(value) {
 
 function relative(cwd, targetPath) {
   return path.relative(cwd, targetPath).replaceAll("\\", "/")
-}
-
-function printResult(title, writes, dryRun) {
-  if (runtimeOptions.json) {
-    writeJson({ dryRun, title, writes })
-    return
-  }
-
-  if (runtimeOptions.silent) return
-
-  console.log(`${dryRun ? "Dry run: " : ""}${title}`)
-  for (const write of writes) {
-    console.log(`- ${write}`)
-  }
-}
-
-async function printInstallHint(cwd, writes, dryRun) {
-  if (dryRun || runtimeOptions.json || runtimeOptions.silent) return
-
-  const packageJsonChanged = writes.some((write) =>
-    /^(wrote|updated) package\.json$/.test(write)
-  )
-
-  if (packageJsonChanged) {
-    console.log(`\nNext: run ${await getInstallCommand(cwd)} to install the added dependencies.`)
-  }
-}
-
-async function getInstallCommand(cwd) {
-  const packageJson = await readJsonIfExists(path.join(cwd, "package.json"))
-  const declaredPackageManager = parsePackageManager(packageJson?.packageManager)
-
-  if (declaredPackageManager) return `${declaredPackageManager} install`
-
-  const lockfileManagers = [
-    ["pnpm-lock.yaml", "pnpm"],
-    ["yarn.lock", "yarn"],
-    ["bun.lockb", "bun"],
-    ["bun.lock", "bun"],
-    ["package-lock.json", "npm"],
-    ["npm-shrinkwrap.json", "npm"],
-  ]
-
-  for (const [lockfile, manager] of lockfileManagers) {
-    if (await exists(path.join(cwd, lockfile))) return `${manager} install`
-  }
-
-  return "npm install"
-}
-
-function parsePackageManager(packageManager) {
-  if (typeof packageManager !== "string") return null
-
-  const name = packageManager.split("@")[0]
-  if (["npm", "pnpm", "yarn", "bun"].includes(name)) return name
-
-  return null
 }
