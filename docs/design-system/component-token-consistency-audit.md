@@ -16,7 +16,7 @@ This audit is focused on whether component color, spacing, sizing, radius, typog
 
 Current automated coverage:
 
-- `scripts/generate-token-css.mjs` imports `componentAliasDeclarations()` and emits component aliases into `registry/styles/globals.css`.
+- `scripts/generate-token-css.mjs` reads every system, typography, effect, and component variable from the canonical `cssVariables` section of `tokens/banhaten.tokens.json` and emits them into `registry/styles/globals.css`.
 - `scripts/check-token-contract.mjs` verifies those component aliases exist in the generated CSS.
 - `scripts/check-component-token-usage.mjs` scans `registry/components` for raw component-source values.
 - `scripts/check-registry-mirrors.mjs` verifies playground mirrors stay in sync with registry files.
@@ -25,7 +25,7 @@ Current automated coverage:
 
 The component library is mostly token-consistent now. The major items from the previous audit have been completed:
 
-- Component aliases are centralized in `scripts/component-token-aliases.mjs`.
+- Component aliases are centralized in `tokens/banhaten.tokens.json`; JavaScript no longer carries a second token source.
 - Generated CSS is current.
 - Component aliases are contract-checked.
 - Registry component source passes the token-usage check.
@@ -58,7 +58,7 @@ Recommended pattern target:
 
 ### P2: Create A Formal Exception Ledger For Non-Token Literals In Alias Source
 
-Raw values inside `scripts/component-token-aliases.mjs` are no longer leaking into component source, but several are intentional external or Figma-specific values. Document them so future cleanup does not accidentally erase brand/media fidelity.
+Raw contract values inside `tokens/banhaten.tokens.json` are no longer leaking into component source. Intentional external or Figma-specific values carry a type and stay reviewable in the canonical contract so future cleanup does not accidentally erase brand/media fidelity.
 
 Document as approved exceptions or promote into a clearer token group:
 

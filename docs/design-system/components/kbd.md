@@ -42,3 +42,16 @@ Open the live component page or run `npx banhaten docs kbd` to inspect source fi
 
 - `inheritsDirection`: false
 - `semantics`: Kbd is direction-neutral and should be paired with surrounding text labels.
+
+<!-- registry-contract:start -->
+## Registry Contract
+
+This table is generated from `registry/index.json`; edit the registry contract, not this table.
+
+| Field | Values |
+| --- | --- |
+| `parts` | `Kbd` |
+| `registryDependencies` | None |
+| `sizes` | `sm`, `md` |
+| `tokens` | `--bh-border-default`, `--bh-content-subtle`, `--bh-font-family`, `--bh-interactive-soft-default`, `--bh-radius-md-6`, `--bh-space-5xl-24`, `--bh-space-6xl-32`, `--bh-space-md-8`, `--bh-space-sm-6`, `--bh-space-xs-4`, `--bh-space-xxs-2`, `--bh-text-body-xs-medium-font-size`, `--bh-text-body-xs-medium-font-weight`, `--bh-text-body-xs-medium-letter-spacing`, `--bh-text-body-xs-medium-line-height`, `--shadow-button-soft` |
+<!-- registry-contract:end -->

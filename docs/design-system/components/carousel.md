@@ -42,3 +42,17 @@ Open the live component page or run `npx banhaten docs carousel` to inspect sour
 
 - `inheritsDirection`: true
 - `directionalIconFlip`: Previous and next arrow icons flip in RTL.
+
+<!-- registry-contract:start -->
+## Registry Contract
+
+This table is generated from `registry/index.json`; edit the registry contract, not this table.
+
+| Field | Values |
+| --- | --- |
+| `parts` | `Carousel`, `CarouselContent`, `CarouselItem`, `CarouselPrevious`, `CarouselNext` |
+| `registryDependencies` | `button` |
+| `features` | `Embla API`, `previous and next controls`, `plugin support` |
+| `orientations` | `horizontal`, `vertical` |
+| `tokens` | `--bh-radius-full`, `--bh-space-3xl-16`, `--bh-space-7xl-40`, `--bh-space-8xl-48` |
+<!-- registry-contract:end -->

@@ -59,3 +59,17 @@ This component has no special RTL contract beyond inherited document direction a
 ## Accessibility
 
 Keep native semantics, accessible names, keyboard reachability, focus-visible treatment, and status/error announcements intact when composing this component.
+
+<!-- registry-contract:start -->
+## Registry Contract
+
+This table is generated from `registry/index.json`; edit the registry contract, not this table.
+
+| Field | Values |
+| --- | --- |
+| `parts` | `Spinner`, `DynamicSpinner` |
+| `registryDependencies` | None |
+| `features` | `steady arc rotation`, `dynamic arc length`, `slower continuous rotation`, `text color inheritance`, `CSS variable sizing` |
+| `modes` | `steady`, `dynamic` |
+| `tokens` | `--bh-opacity-25`, `--bh-spinner-duration-dynamic`, `--bh-spinner-duration-steady`, `--bh-spinner-easing`, `--bh-spinner-size`, `--bh-spinner-stroke-width` |
+<!-- registry-contract:end -->

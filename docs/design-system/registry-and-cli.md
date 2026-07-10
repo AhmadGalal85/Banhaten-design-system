@@ -11,9 +11,9 @@ Run `npm run registry:export` after editing `registry/index.json`.
 
 ## Generated Files
 
-Installed files are generated source. `banhaten add` and `banhaten update` compare installed files to registry files and replace stale generated files by default. Use `banhaten diff` before updating when a project has local edits inside generated components.
+Installed files are generated source with receipt-backed ownership hashes. `banhaten add` and `banhaten update` replace a stale file automatically only when its current hash still matches the version Banhaten installed. A locally modified file stops the transaction and remains untouched unless the caller reviews `banhaten diff` and explicitly passes `--force`.
 
-The token stylesheet is generated-owned too. `init`, `add`, and `update` refresh the managed Banhaten token block while preserving CSS outside the block.
+The token stylesheet is generated-owned too. `init`, `add`, and `update` refresh the marked Banhaten token block while preserving CSS outside the block. Local edits inside the marked block receive the same drift protection; place product overrides after the block.
 
 ## CLI Commands
 
@@ -21,7 +21,7 @@ The token stylesheet is generated-owned too. `init`, `add`, and `update` refresh
 npx banhaten init
 npx banhaten add button input select
 npx banhaten diff
-npx banhaten update button
+npx banhaten update button --force
 npx banhaten list --json
 npx banhaten search input
 npx banhaten docs button

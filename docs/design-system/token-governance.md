@@ -3,7 +3,7 @@
 Banhaten components must be built from Banhaten tokens. Component source may use:
 
 - Generated `--bh-*` semantic tokens.
-- Component aliases emitted by `scripts/component-token-aliases.mjs`.
+- System, typography, effect, and component variables in the canonical `cssVariables` section of `tokens/banhaten.tokens.json`.
 - shadcn alias bridge variables such as `--background`, `--foreground`, and `--ring` only when they point back to Banhaten tokens.
 - Documented exception-ledger values when the value is external, brand-owned, or required by a third-party primitive API.
 
@@ -17,6 +17,10 @@ Do not add raw component styling literals directly to `registry/components`:
 - Legacy `--ds-*` fallbacks.
 
 `npm run tokens:check` enforces the generated CSS contract and component token usage.
+
+The generator emits the complete default-theme graph once, then emits only declarations whose values differ for each alternate theme. Dark mode and alternate themes inherit unchanged scoped aliases through the cascade. This keeps the live graph auditable without duplicating identical declarations.
+
+Color values are design-owned. The generated Color Contrast page reports failing combinations and recommendations, but automation must not silently change source colors. A color change requires an explicit design review and regeneration of the contrast baseline.
 
 ## Exception Ledger
 

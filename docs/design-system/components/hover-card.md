@@ -44,3 +44,16 @@ Open the live component page or run `npx banhaten docs hover-card` to inspect so
 
 - `inheritsDirection`: true
 - `textDirection`: Content inherits direction and uses logical text alignment.
+
+<!-- registry-contract:start -->
+## Registry Contract
+
+This table is generated from `registry/index.json`; edit the registry contract, not this table.
+
+| Field | Values |
+| --- | --- |
+| `parts` | `HoverCard`, `HoverCardTrigger`, `HoverCardContent`, `HoverCardPortal` |
+| `registryDependencies` | None |
+| `features` | `hover preview`, `focus preview`, `open delay`, `close delay` |
+| `tokens` | `--bh-bg-raised`, `--bh-content-default`, `--bh-radius-2xl-12`, `--bh-space-18xl-320`, `--bh-space-3xl-16`, `--bh-space-md-8`, `--bh-z-popover`, `--shadow-popover` |
+<!-- registry-contract:end -->

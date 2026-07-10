@@ -43,3 +43,16 @@ Open the live component page or run `npx banhaten docs scroll-area` to inspect s
 
 - `inheritsDirection`: true
 - `spacing`: Viewport content should use logical padding so scrollable regions mirror with document direction.
+
+<!-- registry-contract:start -->
+## Registry Contract
+
+This table is generated from `registry/index.json`; edit the registry contract, not this table.
+
+| Field | Values |
+| --- | --- |
+| `parts` | `ScrollArea`, `ScrollBar` |
+| `registryDependencies` | None |
+| `features` | `vertical scrollbar`, `horizontal scrollbar`, `viewport clipping` |
+| `tokens` | `--bh-border-default`, `--bh-radius-full`, `--bh-space-lg-10`, `--bh-space-xxs-2` |
+<!-- registry-contract:end -->

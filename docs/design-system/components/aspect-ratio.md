@@ -42,3 +42,16 @@ Open the live component page or run `npx banhaten docs aspect-ratio` to inspect 
 
 - `inheritsDirection`: false
 - `geometry`: Aspect Ratio controls media geometry and does not alter text direction.
+
+<!-- registry-contract:start -->
+## Registry Contract
+
+This table is generated from `registry/index.json`; edit the registry contract, not this table.
+
+| Field | Values |
+| --- | --- |
+| `parts` | `AspectRatio` |
+| `registryDependencies` | None |
+| `features` | `fixed media ratios`, `preview surfaces`, `responsive sizing` |
+| `tokens` | `--bh-bg-neutral-subtle`, `--bh-radius-xl-10` |
+<!-- registry-contract:end -->

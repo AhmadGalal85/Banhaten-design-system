@@ -46,3 +46,16 @@ Open the live component page or run `npx banhaten docs collapsible` to inspect s
 - `inheritsDirection`: true
 - `textAlignment`: Trigger and content use logical text alignment and inherit direction.
 - `spacing`: Icon and label spacing uses flex gap so it mirrors with document direction.
+
+<!-- registry-contract:start -->
+## Registry Contract
+
+This table is generated from `registry/index.json`; edit the registry contract, not this table.
+
+| Field | Values |
+| --- | --- |
+| `parts` | `Collapsible`, `CollapsibleTrigger`, `CollapsibleContent` |
+| `registryDependencies` | None |
+| `features` | `controlled state`, `uncontrolled state`, `keyboard trigger`, `RTL` |
+| `tokens` | `--bh-content-default`, `--bh-content-subtle`, `--bh-icon-stroke-200`, `--bh-interactive-ghost-hover`, `--bh-radius-lg-8`, `--bh-space-3xl-16`, `--bh-space-lg-10`, `--bh-space-md-8`, `--bh-space-xl-12`, `--bh-text-body-md-medium-font-size`, `--bh-text-body-md-medium-font-weight`, `--bh-text-body-md-medium-letter-spacing`, `--bh-text-body-md-medium-line-height`, `--bh-text-body-sm-regular-font-size`, `--bh-text-body-sm-regular-font-weight`, `--bh-text-body-sm-regular-letter-spacing`, `--bh-text-body-sm-regular-line-height`, `--shadow-button-focus` |
+<!-- registry-contract:end -->

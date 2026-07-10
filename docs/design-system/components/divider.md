@@ -99,3 +99,17 @@ Covered source files: `components/divider.tsx`.
 
 - `inheritsDirection`: false
 - `geometry`: Direction maps to component orientation, not document text direction.
+
+<!-- registry-contract:start -->
+## Registry Contract
+
+This table is generated from `registry/index.json`; edit the registry contract, not this table.
+
+| Field | Values |
+| --- | --- |
+| `parts` | `Divider` |
+| `registryDependencies` | None |
+| `directions` | `horizontal`, `vertical` |
+| `tokens` | `--bh-border-subtle`, `--bh-space-15xl-224`, `--bh-space-xxs-2`, `--bh-space-xxxs-1` |
+| `types` | `solid`, `dotted` |
+<!-- registry-contract:end -->

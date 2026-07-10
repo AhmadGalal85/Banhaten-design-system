@@ -17,20 +17,20 @@ The implementation covers the Alert matrix from Figma:
 ## API
 
 ```tsx
-<Alert status="danger" />
-<Alert status="success" isExpandable dir="rtl" />
+<Alert status="danger" title="Unable to save" />
+<Alert status="success" isExpandable dir="rtl" title="تم الحفظ" />
 ```
 
 | Prop | Default |
 | --- | --- |
-| `status` | `danger` |
+| `status` | `neutral` |
 | `isExpandable` | `false` |
-| `dir` | `ltr` |
-| `title` | localized demo title |
-| `description` | localized demo description |
-| `actions` | localized link actions |
-| `showActions` | `true` |
-| `showCloseButton` | `true` |
+| `dir` | inherited |
+| `title` | none |
+| `description` | none |
+| `actions` | none |
+| `showActions` | auto when actions exist |
+| `showCloseButton` | auto when `onClose` exists |
 | `onClose` | none |
 
 ## Pixel Rules
@@ -58,7 +58,9 @@ The component consumes Banhaten semantic tokens and component aliases. Do not ha
 
 - The close affordance is a real button.
 - Action links are rendered as real buttons to support product actions.
-- `dir` controls visual and reading direction for English and Arabic states.
+- Warning and danger use `role="alert"`; other statuses use `role="status"` unless overridden.
+- `dir` inherits by default and controls visual and reading direction for English and Arabic states.
+- Product copy and action behavior are always explicit; the component does not ship demo text or no-op controls.
 
 ## Install
 
@@ -74,6 +76,19 @@ Open the live component page or run `npx banhaten docs alert` to inspect source 
 
 ## RTL Rules
 
-- `inheritsDirection`: false
+- `inheritsDirection`: true
 - `textAlignment`: Uses dir="auto" on title and description while the root dir prop mirrors icon, action, and close placement.
 - `spacing`: Uses flexbox, gap, and logical direction so compact and expandable RTL layouts match the Figma matrix.
+
+<!-- registry-contract:start -->
+## Registry Contract
+
+This table is generated from `registry/index.json`; edit the registry contract, not this table.
+
+| Field | Values |
+| --- | --- |
+| `parts` | `Alert` |
+| `registryDependencies` | None |
+| `tokens` | `--bh-alert-compact-height`, `--bh-alert-compact-padding`, `--bh-alert-compact-radius`, `--bh-alert-compact-width`, `--bh-alert-expanded-height`, `--bh-alert-expanded-padding-x`, `--bh-alert-expanded-padding-y`, `--bh-alert-expanded-radius`, `--bh-alert-expanded-rtl-height`, `--bh-alert-expanded-width`, `--bh-alert-icon-size`, `--bh-bg-danger-subtle`, `--bh-bg-info-subtle`, `--bh-bg-neutral-subtle`, `--bh-bg-success-subtle`, `--bh-bg-warning-subtle`, `--bh-border-danger-subtle`, `--bh-border-default`, `--bh-border-info-subtle`, `--bh-border-subtle`, `--bh-border-success-subtle`, `--bh-border-warning-subtle`, `--bh-border-width-default`, `--bh-content-brand-default`, `--bh-content-brand-strong`, `--bh-content-danger-default`, `--bh-content-danger-strong`, `--bh-content-default`, `--bh-content-subtle`, `--bh-content-success-default`, `--bh-content-success-strong`, `--bh-content-warning-default`, `--bh-content-warning-strong`, `--bh-font-family`, `--bh-font-weight-medium`, `--bh-font-weight-regular`, `--bh-icon-stroke-225`, `--bh-opacity-80`, `--bh-radius-full`, `--bh-space-3xl-16`, `--bh-space-md-8`, `--bh-space-xl-12`, `--bh-space-xs-4`, `--bh-space-xxs-2`, `--bh-text-base-letter-spacing`, `--bh-text-body-md-medium-font-size`, `--bh-text-body-md-medium-letter-spacing`, `--bh-text-body-md-medium-line-height`, `--bh-text-body-md-underline-font-size`, `--bh-text-body-md-underline-font-weight`, `--bh-text-body-md-underline-letter-spacing`, `--bh-text-body-md-underline-line-height`, `--bh-text-body-sm-regular-font-size`, `--bh-text-body-sm-regular-letter-spacing`, `--bh-text-body-sm-regular-line-height`, `--shadow-button-focus` |
+| `variants` | `danger`, `success`, `warning`, `info`, `neutral` |
+<!-- registry-contract:end -->

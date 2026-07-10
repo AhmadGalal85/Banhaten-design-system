@@ -46,3 +46,17 @@ Open the live component page or run `npx banhaten docs label` to inspect source 
 - `inheritsDirection`: true
 - `textDirection`: Label and optional text use dir="auto" so Arabic and English labels resolve naturally.
 - `spacing`: Uses logical inline spacing between label text, required marker, and optional text.
+
+<!-- registry-contract:start -->
+## Registry Contract
+
+This table is generated from `registry/index.json`; edit the registry contract, not this table.
+
+| Field | Values |
+| --- | --- |
+| `parts` | `Label` |
+| `registryDependencies` | None |
+| `features` | `required marker`, `optional text`, `disabled styling` |
+| `tokens` | `--bh-content-danger-default`, `--bh-content-default`, `--bh-content-disabled`, `--bh-content-subtle`, `--bh-space-xs-4`, `--bh-text-body-sm-medium-font-size`, `--bh-text-body-sm-medium-font-weight`, `--bh-text-body-sm-medium-letter-spacing`, `--bh-text-body-sm-medium-line-height`, `--bh-text-body-xs-regular-font-size`, `--bh-text-body-xs-regular-font-weight`, `--bh-text-body-xs-regular-letter-spacing`, `--bh-text-body-xs-regular-line-height` |
+| `tones` | `default`, `subtle`, `danger` |
+<!-- registry-contract:end -->

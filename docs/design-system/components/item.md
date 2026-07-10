@@ -1,0 +1,70 @@
+# Item
+
+Item is Banhaten’s composable row primitive for lists, settings, search results, files, and compact summaries. It keeps media, copy, and actions on one logical layout contract without embedding product behavior or placeholder content.
+
+## API
+
+```tsx
+<ItemGroup aria-label="Recent documents">
+  <Item role="listitem" variant="outline">
+    <ItemMedia><FileTextIcon aria-hidden="true" /></ItemMedia>
+    <ItemContent>
+      <ItemTitle>Launch checklist</ItemTitle>
+      <ItemDescription>Updated five minutes ago</ItemDescription>
+    </ItemContent>
+    <ItemActions>{/* real controls */}</ItemActions>
+  </Item>
+</ItemGroup>
+```
+
+Use `asChild` when the whole row should be a native link or button. Interactive controls inside `ItemActions` must retain their own accessible names.
+
+## Variants
+
+| Prop | Values |
+| --- | --- |
+| `variant` | `default`, `muted`, `outline` |
+| `size` | `sm`, `md`, `lg` |
+| `disabled` | `boolean` |
+| `ItemMedia variant` | `icon`, `avatar`, `image` |
+
+## Install
+
+```bash
+npx banhaten add item
+```
+
+## Accessibility
+
+`ItemGroup` defaults to `role="list"`; give rows `role="listitem"` when using the default non-semantic `div`. Prefer native anchors or buttons through `asChild` for interactive rows. Disabled styling maps to `aria-disabled` and does not invent click behavior.
+
+## RTL Rules
+
+- `inheritsDirection`: true
+- `layout`: media, content, and actions follow logical flex order.
+- `textDirection`: title and description use `dir="auto"`.
+
+## Token Contract
+
+Every dimension, surface, color, radius, type style, focus treatment, and transition resolves through Banhaten tokens. Covered source file: `components/item.tsx`.
+
+## Examples
+
+Primary registry example: `examples/item-demo.tsx`.
+
+Open the live component page or run `npx banhaten docs item` to inspect source files, install command, and examples.
+
+<!-- registry-contract:start -->
+## Registry Contract
+
+This table is generated from `registry/index.json`; edit the registry contract, not this table.
+
+| Field | Values |
+| --- | --- |
+| `parts` | `Item`, `ItemGroup`, `ItemMedia`, `ItemContent`, `ItemTitle`, `ItemDescription`, `ItemActions`, `ItemSeparator` |
+| `registryDependencies` | None |
+| `features` | `media slot`, `content slots`, `action slot`, `asChild composition`, `disabled semantics` |
+| `sizes` | `sm`, `md`, `lg` |
+| `tokens` | `--bh-bg-default`, `--bh-bg-neutral-default`, `--bh-bg-neutral-soft`, `--bh-bg-neutral-subtle`, `--bh-bg-raised`, `--bh-bg-raised-hover`, `--bh-border-subtle`, `--bh-border-width-default`, `--bh-content-default`, `--bh-content-disabled`, `--bh-content-on-color`, `--bh-content-subtle`, `--bh-interactive-ghost-hover`, `--bh-item-actions-gap`, `--bh-item-content-gap`, `--bh-item-gap`, `--bh-item-group-gap`, `--bh-item-icon-size`, `--bh-item-media-radius`, `--bh-item-media-size`, `--bh-item-min-height-lg`, `--bh-item-min-height-md`, `--bh-item-min-height-sm`, `--bh-item-padding-x`, `--bh-item-padding-y`, `--bh-item-radius`, `--bh-radius-full`, `--bh-text-body-md-medium-font-size`, `--bh-text-body-md-medium-font-weight`, `--bh-text-body-md-medium-letter-spacing`, `--bh-text-body-md-medium-line-height`, `--bh-text-body-sm-regular-font-size`, `--bh-text-body-sm-regular-font-weight`, `--bh-text-body-sm-regular-letter-spacing`, `--bh-text-body-sm-regular-line-height`, `--shadow-button-focus` |
+| `variants` | `default`, `muted`, `outline` |
+<!-- registry-contract:end -->

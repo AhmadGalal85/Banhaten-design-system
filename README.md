@@ -37,7 +37,7 @@ bun install
 ```bash
 npx banhaten init [--cwd <path>] [--force] [--dry-run]
 npx banhaten add <component...> [--cwd <path>] [--force] [--dry-run]
-npx banhaten diff [component...] [--cwd <path>] [--force]
+npx banhaten diff [component...] [--cwd <path>]
 npx banhaten update [component...] [--cwd <path>] [--force] [--dry-run]
 npx banhaten list [--json]
 npx banhaten search <query> [--json]
@@ -50,7 +50,7 @@ Global flags:
 
 - `--cwd <path>` runs against another project directory.
 - `--dry-run` previews writes.
-- `--force` rewrites generated files even when already current.
+- `--force` replaces locally modified generated files after you review `banhaten diff`.
 - `--json` prints machine-readable output where supported.
 - `--silent` or `-s` suppresses normal command output.
 - `--yes` or `-y` is accepted for non-interactive scripts.
@@ -58,13 +58,13 @@ Global flags:
 
 ## Generated File Ownership
 
-Banhaten is a source registry. Installed component files are generated from the registry and are replaceable by `banhaten add` or `banhaten update` when registry content differs.
+Banhaten is a source registry. The install receipt records the exact generated hash for every managed file. Unmodified files update automatically; locally modified component files and token blocks are never replaced unless you pass `--force`.
 
 Use `banhaten diff` before updating if you edit generated component files locally:
 
 ```bash
 npx banhaten diff
-npx banhaten update button
+npx banhaten update button --force # only after reviewing intentional replacement
 ```
 
 Keep product-specific composition outside generated files when possible. Use local wrapper components for app behavior and keep Banhaten files focused on tokens, layout, accessibility primitives, and direction behavior.
@@ -111,6 +111,10 @@ npm run registry:export
 Primary docs live in the playground and render live registry-backed previews, install commands, source snippets, API tables, registry files, RTL behavior, and copyable code panels.
 
 Markdown docs live in `docs/design-system/components`. They are checked for install, API, examples, token contract, RTL rules, and accessibility sections.
+
+Launch guides cover [installation](docs/design-system/installation.md), [direction and localization](docs/design-system/direction-and-localization.md), [form recipes](docs/design-system/form-recipes.md), [density and elevation](docs/design-system/density-and-elevation.md), the [support matrix](docs/design-system/support-matrix.md), and the [release policy](docs/design-system/release-policy.md).
+
+The durable [launch comparison with shadcn/ui](docs/design-system/launch-comparison-shadcn.md) records every audited area, remediation, verification gate, contrast exception, and deliberate non-copying decision.
 
 Useful commands:
 
