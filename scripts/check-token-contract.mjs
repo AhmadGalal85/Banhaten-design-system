@@ -3,7 +3,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { componentAliasDeclarations } from "./component-token-aliases.mjs";
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const tokensPath = path.join(repoRoot, "tokens", "banhaten.tokens.json");
@@ -39,6 +38,22 @@ function escapeRegExp(value) {
 
 function definedCustomProperties(css) {
   return new Set([...css.matchAll(/(--[A-Za-z0-9_-]+)\s*:/g)].map((match) => match[1]));
+}
+
+function assertCustomPropertyClosure(css, failures) {
+  const defined = definedCustomProperties(css);
+  const missing = new Set();
+
+  for (const match of css.matchAll(/var\(\s*(--bh-[A-Za-z0-9_-]+)\s*(,)?/g)) {
+    const [, customProperty, hasFallback] = match;
+    if (!hasFallback && !defined.has(customProperty)) {
+      missing.add(customProperty);
+    }
+  }
+
+  for (const customProperty of [...missing].sort()) {
+    failures.push(`Undefined custom property reference without fallback: ${customProperty}`);
+  }
 }
 
 function ruleBody(css, selector) {
@@ -111,103 +126,49 @@ function assertCssContract(tokens, css, failures) {
   }
 }
 
-function paginationAliasDeclarations() {
-  return [
-    ["--bh-pagination-active-bg", "var(--bh-interactive-brand-default)"],
-    ["--bh-pagination-active-border", "var(--bh-border-subtle)"],
-    ["--bh-pagination-active-content", "var(--bh-content-on-brand)"],
-    ["--bh-pagination-caption-content", "var(--bh-content-subtle)"],
-    ["--bh-pagination-control-content", "var(--bh-content-default)"],
-    ["--bh-pagination-control-ghost-bg", "var(--bh-interactive-ghost-default)"],
-    ["--bh-pagination-control-ghost-hover", "var(--bh-interactive-ghost-hover)"],
-    ["--bh-pagination-control-ghost-pressed", "var(--bh-interactive-ghost-pressed)"],
-    ["--bh-pagination-control-soft-bg", "var(--bh-interactive-soft-default)"],
-    ["--bh-pagination-control-soft-hover", "var(--bh-interactive-soft-hover)"],
-    ["--bh-pagination-control-soft-pressed", "var(--bh-interactive-soft-pressed)"],
-    ["--bh-pagination-page-bg", "var(--bh-interactive-ghost-default)"],
-    ["--bh-pagination-page-content", "var(--bh-content-subtle)"],
-    ["--bh-pagination-page-hover", "var(--bh-interactive-ghost-hover)"],
-    ["--bh-pagination-page-pressed", "var(--bh-interactive-ghost-pressed)"],
-  ];
-}
-
-function selectAliasDeclarations() {
-  return [
-    ["--bh-select-check-color", "var(--bh-interactive-indicator-default)"],
-    ["--bh-select-item-hover-bg", "var(--bh-interactive-ghost-hover)"],
-    ["--bh-select-menu-bg", "var(--bh-bg-raised)"],
-    ["--bh-select-menu-border", "var(--bh-border-subtle)"],
-    ["--bh-select-trigger-bg", "var(--bh-interactive-input-default)"],
-    ["--bh-select-trigger-bg-disabled", "var(--bh-interactive-input-disabled)"],
-    ["--bh-select-trigger-bg-soft", "var(--bh-interactive-input-soft)"],
-    ["--bh-select-trigger-border", "var(--bh-border-input)"],
-    ["--bh-select-trigger-border-disabled", "var(--bh-border-disabled)"],
-    ["--bh-select-trigger-border-error", "var(--bh-border-danger-strong)"],
-    ["--bh-select-trigger-border-focus", "var(--bh-border-focus)"],
-    ["--bh-select-trigger-icon-color", "var(--bh-content-muted)"],
-    [
-      "--shadow-select-checkbox",
-      "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-checkbox-border, var(--bh-border-input)), var(--shadow-component-default)",
-    ],
-    [
-      "--shadow-select-danger-focus-ring",
-      "var(--shadow-component-danger-focus-stroke)",
-    ],
-    [
-      "--shadow-select-focus-ring",
-      "var(--shadow-component-focus-stroke)",
-    ],
-    [
-      "--shadow-select-menu",
-      "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-menu-border), var(--shadow-component-default)",
-    ],
-    [
-      "--shadow-select-trigger",
-      "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-trigger-border-current, var(--bh-select-trigger-border)), var(--shadow-component-default)",
-    ],
-  ];
-}
-
 function scopedAliasDeclarations(tokens) {
   return [
-    ...Object.entries(tokens.cssContract?.shadcnAliases ?? {}),
-    ...paginationAliasDeclarations(),
-    ...selectAliasDeclarations(),
+    ...Object.entries(tokens.cssContract?.shadcnAliases ?? {}).map(
+      ([name, target]) => [name, `var(${target})`],
+    ),
+    ...Object.entries(tokens.cssVariables?.scopedAliases ?? {}).map(
+      ([name, token]) => [name, token.value],
+    ),
   ];
-}
-
-function aliasDeclarationValue(target) {
-  return target.startsWith("--") ? `var(${target})` : target;
 }
 
 function assertThemeScopedShadcnAliases(tokens, css, failures) {
   const aliases = scopedAliasDeclarations(tokens);
   const defaultTheme = tokens.cssContract?.defaultTheme ?? "blue";
 
-  for (const theme of tokens.modes?.theme ?? []) {
-    const selectors = [
-      `[data-theme="${theme}"]`,
-      theme === defaultTheme
-        ? `.dark,\n.dark[data-theme="${theme}"],\n.dark [data-theme="${theme}"]`
-        : `.dark[data-theme="${theme}"],\n.dark [data-theme="${theme}"]`,
-    ];
+  const inheritanceRoots = [
+    `:root,\n[data-theme="${defaultTheme}"]`,
+    `.dark,\n.dark[data-theme="${defaultTheme}"],\n.dark [data-theme="${defaultTheme}"]`,
+  ];
 
-    for (const selector of selectors) {
-      const body = ruleBody(css, selector);
+  for (const selector of inheritanceRoots) {
+    const body = ruleBody(css, selector);
+    assert(body !== null, `Missing selector body for scoped aliases: ${selector}`, failures);
+    if (body === null) continue;
 
-      assert(body !== null, `Missing selector body for shadcn aliases: ${selector}`, failures);
-      if (body === null) continue;
-
-      for (const [alias, target] of aliases) {
-        const value = aliasDeclarationValue(target);
-        const aliasPattern = new RegExp(`${escapeRegExp(alias)}:\\s*${escapeRegExp(value)}\\s*;`);
-        assert(
-          aliasPattern.test(body),
-          `Missing scoped alias ${alias}: ${value} in ${selector}`,
-          failures,
-        );
-      }
+    for (const [alias, value] of aliases) {
+      const aliasPattern = new RegExp(`${escapeRegExp(alias)}:\\s*${escapeRegExp(value)}\\s*;`);
+      assert(
+        aliasPattern.test(body),
+        `Missing inherited scoped alias ${alias}: ${value} in ${selector}`,
+        failures,
+      );
     }
+  }
+
+  for (const theme of (tokens.modes?.theme ?? []).filter(
+    (theme) => theme !== defaultTheme,
+  )) {
+    assert(
+      ruleBody(css, `[data-theme="${theme}"]`) !== null,
+      `Missing deduplicated theme override body: [data-theme="${theme}"]`,
+      failures,
+    );
   }
 }
 
@@ -245,9 +206,58 @@ function assertComponentAliases(tokens, css, failures) {
   assert(body !== null, `Missing selector body for component aliases: ${rootSelector}`, failures);
   if (body === null) return;
 
-  for (const [alias, value] of componentAliasDeclarations()) {
+  const declarations = ["system", "typography", "effects", "components"].flatMap(
+    (group) =>
+      Object.entries(tokens.cssVariables?.[group] ?? {}).map(([name, token]) => [
+        name,
+        token.value,
+      ]),
+  );
+
+  for (const [alias, value] of declarations) {
     const aliasPattern = new RegExp(`${escapeRegExp(alias)}:\\s*${escapeRegExp(value)}\\s*;`);
     assert(aliasPattern.test(body), `Missing component alias ${alias}: ${value}`, failures);
+  }
+}
+
+function assertLiveAliasGraph(tokens, css, failures) {
+  const groups = [
+    ...Object.entries(tokens.tokens?.colorMode ?? {}).map(([name, values]) => [
+      `colorMode.${name}`,
+      values,
+    ]),
+    ...Object.entries(tokens.tokens?.theme ?? {}).map(([name, values]) => [
+      `theme.${name}`,
+      values,
+    ]),
+  ];
+
+  for (const [groupName, values] of groups) {
+    const aliasValues = new Map();
+
+    for (const [tokenName, token] of Object.entries(values)) {
+      if (typeof token.alias !== "string") continue;
+
+      const previous = aliasValues.get(token.alias);
+      if (previous !== undefined && previous !== token.value) {
+        failures.push(
+          `Alias ${token.alias} resolves to conflicting values in ${groupName}: ${previous} and ${token.value}`,
+        );
+      } else {
+        aliasValues.set(token.alias, token.value);
+      }
+
+      const customProperty = tokenToCustomProperty(tokenName);
+      const target = tokenToCustomProperty(token.alias);
+      const aliasPattern = new RegExp(
+        `${escapeRegExp(customProperty)}:\\s*var\\(${escapeRegExp(target)}\\)\\s*;`,
+      );
+      assert(
+        aliasPattern.test(css),
+        `Flattened alias in ${groupName}: expected ${customProperty}: var(${target})`,
+        failures,
+      );
+    }
   }
 }
 
@@ -265,6 +275,29 @@ function assertNoRetiredThemeSelectors(css, failures) {
   }
 }
 
+function assertAdaptiveSystemModes(css, failures) {
+  assert(
+    css.includes("@media (prefers-reduced-motion: reduce)"),
+    "Missing prefers-reduced-motion system contract",
+    failures,
+  );
+  assert(
+    css.includes("@media (forced-colors: active), (prefers-contrast: more)"),
+    "Missing forced-colors and higher-contrast focus contract",
+    failures,
+  );
+  assert(
+    css.includes("--default-border-width: var(--bh-border-width-default)"),
+    "Tailwind default border width must resolve through --bh-border-width-default",
+    failures,
+  );
+  assert(
+    css.includes("--default-transition-duration: var(--bh-duration-default)"),
+    "Tailwind default transition duration must resolve through --bh-duration-default",
+    failures,
+  );
+}
+
 const tokens = readJson(tokensPath);
 const css = readFileSync(cssPath, "utf8");
 const failures = [];
@@ -275,8 +308,11 @@ assertCssContract(tokens, css, failures);
 assertThemeScopedShadcnAliases(tokens, css, failures);
 assertTokenVariables(tokens, css, failures);
 assertComponentAliases(tokens, css, failures);
+assertLiveAliasGraph(tokens, css, failures);
+assertCustomPropertyClosure(css, failures);
 assertNoKnownTypos(css, failures);
 assertNoRetiredThemeSelectors(css, failures);
+assertAdaptiveSystemModes(css, failures);
 
 if (failures.length > 0) {
   console.error("Token contract check failed:");

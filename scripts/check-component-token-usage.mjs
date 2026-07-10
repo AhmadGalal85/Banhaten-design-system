@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const componentsRoot = path.join(repoRoot, "registry", "components");
+const globalCssPath = path.join(repoRoot, "registry", "styles", "globals.css");
 const maxReportedFailures = 120;
 
 const checks = [
@@ -15,7 +16,7 @@ const checks = [
   },
   {
     label: "raw length or duration",
-    pattern: /(^|[^\w-])(?:[1-9]\d*|0?\.\d+)(?:px|rem|ms)\b/,
+    pattern: /(^|[^\w-])(?:[1-9]\d*|0?\.\d+)(?:px|rem|ms|s)\b/,
     allowLine: isApprovedMediaQueryBreakpoint,
   },
   {
@@ -53,6 +54,25 @@ const checks = [
     pattern: /\bduration-\d+\b/,
   },
   {
+    label: "raw SVG stroke width",
+    pattern:
+      /strokeWidth\s*=\s*(?:\{|["'])\s*\d|strokeWidth\s*:\s*\d|stroke-width\s*:\s*\d/,
+  },
+  {
+    label: "raw underline offset",
+    pattern: /text-underline-offset\s*:/,
+    allowLine: (line) => line.includes("var("),
+  },
+  {
+    label: "raw letter spacing",
+    pattern: /letter-spacing\s*:/,
+    allowLine: (line) => line.includes("var(") || line.includes("inherit"),
+  },
+  {
+    label: "unbounded transition",
+    pattern: /\btransition-all\b|\btransition\s*:\s*all\b/,
+  },
+  {
     label: "raw Tailwind opacity",
     pattern: /(?<!--bh-)opacity-(?:0|50|55|60|70|100)\b/,
   },
@@ -71,6 +91,11 @@ const checks = [
   {
     label: "legacy --ds-* fallback",
     pattern: /\bvar\(\s*--ds-[a-z0-9-]+\s*,/i,
+  },
+  {
+    label: "internal shadcn compatibility alias",
+    pattern:
+      /(?:^|[\s"'`])(?:[a-z-]+:)*(?:bg|text|border|ring)-(?:primary|secondary|destructive|success|warning|foreground|background|muted|accent)(?:$|[\s"'`/])|var\(--(?:primary|secondary|destructive|success|warning|foreground|background|muted|accent)(?:\)|-)/,
   },
 ];
 
@@ -102,10 +127,14 @@ function shouldSkipLine(line) {
 }
 
 const failures = [];
+const componentFiles = walk(componentsRoot);
+const componentSources = new Map(
+  componentFiles.map((filePath) => [filePath, readFileSync(filePath, "utf8")]),
+);
 
-for (const filePath of walk(componentsRoot)) {
+for (const filePath of componentFiles) {
   const relativePath = path.relative(repoRoot, filePath);
-  const lines = readFileSync(filePath, "utf8").split(/\r?\n/);
+  const lines = componentSources.get(filePath).split(/\r?\n/);
 
   lines.forEach((line, index) => {
     if (shouldSkipLine(line)) return;
@@ -118,6 +147,8 @@ for (const filePath of walk(componentsRoot)) {
     }
   });
 }
+
+assertComponentCustomPropertyClosure(componentSources, failures);
 
 if (failures.length > 0) {
   console.error("Component token usage check failed:");
@@ -133,3 +164,38 @@ if (failures.length > 0) {
 }
 
 console.log("Component token usage check passed.");
+
+function assertComponentCustomPropertyClosure(sources, failures) {
+  const definitions = new Set([
+    ...readFileSync(globalCssPath, "utf8").matchAll(/(--(?:bh|shadow)-[A-Za-z0-9_-]+)\s*:/g),
+    ...[...sources.values()]
+      .join("\n")
+      .matchAll(/(--(?:bh|shadow)-[A-Za-z0-9_-]+)["']?\s*:/g),
+  ].map((match) => match[1]));
+  const missing = new Map();
+
+  for (const [filePath, source] of sources) {
+    const lines = source.split(/\r?\n/);
+    lines.forEach((line, index) => {
+      for (const match of line.matchAll(/var\(\s*(--(?:bh|shadow)-[A-Za-z0-9_-]+)\s*(,)?/g)) {
+        const [, customProperty, hasFallback] = match;
+        if (
+          hasFallback ||
+          customProperty.endsWith("-") ||
+          definitions.has(customProperty)
+        ) continue;
+
+        const locations = missing.get(customProperty) || [];
+        locations.push(`${path.relative(repoRoot, filePath)}:${index + 1}`);
+        missing.set(customProperty, locations);
+      }
+    });
+  }
+
+  for (const [customProperty, locations] of [...missing.entries()].sort()) {
+    failures.push(
+      `${locations[0]}: undefined Banhaten custom property ${customProperty}` +
+        (locations.length > 1 ? ` (${locations.length} references)` : ""),
+    );
+  }
+}
