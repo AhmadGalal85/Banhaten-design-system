@@ -923,6 +923,7 @@ const matrixSourceRows: MatrixSourceRow[] = [
     id: "icons",
     component: "Icons",
     category: "Layout",
+    banhaten: "Composable",
     shadcn: "Pattern",
     base: "No",
     hero: "No",
@@ -1473,17 +1474,28 @@ function ComponentPreviewDialog({
   row: MatrixRow
   src: string
 }) {
+  const dialogRef = React.useRef<HTMLElement>(null)
+  const closeRef = React.useRef<HTMLButtonElement>(null)
+
   React.useEffect(() => {
+    const previouslyFocused = document.activeElement as HTMLElement | null
+    const focusFrame = window.requestAnimationFrame(() => closeRef.current?.focus())
+
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
+        event.preventDefault()
         onClose()
+      } else if (event.key === "Tab") {
+        trapPreviewDialogFocus(event, dialogRef.current)
       }
     }
 
     document.addEventListener("keydown", handleKeyDown)
 
     return () => {
+      window.cancelAnimationFrame(focusFrame)
       document.removeEventListener("keydown", handleKeyDown)
+      previouslyFocused?.focus()
     }
   }, [onClose])
 
@@ -1502,6 +1514,7 @@ function ComponentPreviewDialog({
         aria-modal="true"
         className="m-auto flex max-h-[calc(100vh-2rem)] w-full max-w-[min(96vw,96rem)] flex-col overflow-hidden rounded-md border border-border bg-card shadow-2xl"
         data-component-preview-dialog={row.id}
+        ref={dialogRef}
         role="dialog"
         onMouseDown={(event) => event.stopPropagation()}
       >
@@ -1528,6 +1541,7 @@ function ComponentPreviewDialog({
           <button
             aria-label="Close preview"
             className="grid size-9 shrink-0 place-items-center rounded-md border border-border bg-background text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+            ref={closeRef}
             type="button"
             onClick={onClose}
           >
@@ -1550,6 +1564,24 @@ function ComponentPreviewDialog({
       </section>
     </div>
   )
+}
+
+function trapPreviewDialogFocus(event: KeyboardEvent, dialog: HTMLElement | null) {
+  if (!dialog) return
+  const focusable = [...dialog.querySelectorAll<HTMLElement>(
+    'a[href],button:not(:disabled),input:not(:disabled),select:not(:disabled),textarea:not(:disabled),[tabindex]:not([tabindex="-1"])'
+  )]
+  if (focusable.length === 0) return
+
+  const first = focusable[0]
+  const last = focusable[focusable.length - 1]
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault()
+    last?.focus()
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault()
+    first?.focus()
+  }
 }
 
 type ListPreviewIcon = React.ComponentType<React.SVGProps<SVGSVGElement>>

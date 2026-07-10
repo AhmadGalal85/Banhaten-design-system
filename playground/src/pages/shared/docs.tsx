@@ -85,6 +85,27 @@ export function DocsExampleCard({
   title: string
 }) {
   const [view, setView] = React.useState<"preview" | "code">(defaultView)
+  const generatedId = React.useId()
+  const previewTabId = `${generatedId}-preview-tab`
+  const codeTabId = `${generatedId}-code-tab`
+  const panelId = `${generatedId}-panel`
+
+  function handleTabKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
+    if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return
+    event.preventDefault()
+    const nextView =
+      event.key === "Home"
+        ? "preview"
+        : event.key === "End"
+          ? "code"
+          : view === "preview"
+            ? "code"
+            : "preview"
+    setView(nextView)
+    window.requestAnimationFrame(() => {
+      document.getElementById(nextView === "preview" ? previewTabId : codeTabId)?.focus()
+    })
+  }
 
   return (
     <article
@@ -102,11 +123,15 @@ export function DocsExampleCard({
           aria-label={`${title} view`}
           className="flex shrink-0 items-center gap-1 rounded-md border border-border bg-muted p-1"
           role="tablist"
+          onKeyDown={handleTabKeyDown}
         >
           <Button
+            aria-controls={panelId}
             aria-selected={view === "preview"}
+            id={previewTabId}
             role="tab"
             size="xs"
+            tabIndex={view === "preview" ? 0 : -1}
             type="button"
             variant={view === "preview" ? "default" : "ghost"}
             onClick={() => setView("preview")}
@@ -114,9 +139,12 @@ export function DocsExampleCard({
             Preview
           </Button>
           <Button
+            aria-controls={panelId}
             aria-selected={view === "code"}
+            id={codeTabId}
             role="tab"
             size="xs"
+            tabIndex={view === "code" ? 0 : -1}
             type="button"
             variant={view === "code" ? "default" : "ghost"}
             onClick={() => setView("code")}
@@ -128,13 +156,22 @@ export function DocsExampleCard({
 
       {view === "preview" ? (
         <div
+          aria-labelledby={previewTabId}
           className="flex min-h-40 items-center justify-center overflow-auto p-4 md:p-6"
+          id={panelId}
           role="tabpanel"
+          tabIndex={0}
         >
           {children}
         </div>
       ) : (
-        <div className="p-4" role="tabpanel">
+        <div
+          aria-labelledby={codeTabId}
+          className="p-4"
+          id={panelId}
+          role="tabpanel"
+          tabIndex={0}
+        >
           <CodeBlock code={code} />
         </div>
       )}
@@ -196,7 +233,11 @@ export function CodeBlock({ code }: { code: string }) {
           <CopyIcon className="!size-3.5" />
         )}
       </Button>
-      <pre className="max-h-[28rem] w-full max-w-full overflow-auto rounded-md bg-muted p-4 pe-12 text-xs leading-6 text-foreground">
+      <pre
+        aria-label="Scrollable code example"
+        className="max-h-[28rem] w-full max-w-full overflow-auto rounded-md bg-muted p-4 pe-12 text-xs leading-6 text-foreground"
+        tabIndex={0}
+      >
         <code className="block min-w-max">{code}</code>
       </pre>
     </div>
@@ -254,7 +295,12 @@ export function DocsDataTable<Row>({
   rows: Row[]
 }) {
   return (
-    <div className="mt-3 w-full min-w-0 overflow-x-auto rounded-lg border border-border">
+    <div
+      aria-label="Scrollable data table"
+      className="mt-3 w-full min-w-0 overflow-x-auto rounded-lg border border-border"
+      role="region"
+      tabIndex={0}
+    >
       <table
         className="w-full border-collapse text-sm"
         style={{ minWidth }}

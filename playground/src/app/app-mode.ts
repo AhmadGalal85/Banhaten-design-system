@@ -28,7 +28,6 @@ import {
   englishFontOptions,
 } from "./font-options"
 import { brandThemes, getPageFromHash, type PlaygroundPage } from "./navigation"
-import { catalogCssTokenNames } from "./token-pages"
 import type {
   ArabicFont,
   BrandTheme,
@@ -72,8 +71,13 @@ export function useTokenValues(
 
   React.useLayoutEffect(() => {
     const styles = getComputedStyle(document.documentElement)
+    const computedCssTokenNames = Array.from(
+      { length: styles.length },
+      (_, index) => styles.item(index)
+    ).filter((name) => name.startsWith("--"))
     const allTokenNames = Array.from(
       new Set([
+        ...computedCssTokenNames,
         ...tokenNames,
         ...avatarTokenNames,
         ...accordionTokenNames,
@@ -95,7 +99,6 @@ export function useTokenValues(
         ...socialButtonTokenNames,
         ...textareaTokenNames,
         ...typographyTokenNames,
-        ...catalogCssTokenNames,
       ])
     )
 

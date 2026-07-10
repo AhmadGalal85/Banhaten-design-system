@@ -3,6 +3,7 @@
 import * as React from "react"
 
 import registryIndex from "../../../../registry/index.json"
+import componentContract from "../../../../registry/component-contract.json"
 import {
   ApiTable,
   DocsAnchorNav,
@@ -49,14 +50,21 @@ type RegistryDocsSectionKey =
 
 const registry = registryIndex as RegistryIndex
 
-const registryExampleSources = import.meta.glob(
+const registryExampleSourceLoaders = import.meta.glob(
   "../../../../registry/examples/**/*.tsx",
   {
-    eager: true,
     import: "default",
     query: "?raw",
   }
-) as Record<string, string>
+) as Record<string, () => Promise<string>>
+
+const registryComponentSourceLoaders = import.meta.glob(
+  "../../../../registry/components/**/*.tsx",
+  {
+    import: "default",
+    query: "?raw",
+  }
+) as Record<string, () => Promise<string>>
 
 const componentTitleOverrides: Record<string, string> = {
   "activity-feed": "Activity Feed",
@@ -74,37 +82,7 @@ const componentTitleOverrides: Record<string, string> = {
   "social-button": "Social Button",
 }
 
-const capabilityLabels: Record<string, string> = {
-  alignments: "Alignments",
-  breakpoints: "Breakpoints",
-  cardPositions: "Card Positions",
-  colors: "Colors",
-  densities: "Densities",
-  features: "Features",
-  indicators: "Indicators",
-  intents: "Intents",
-  itemKinds: "Item Kinds",
-  itemTypes: "Item Types",
-  labelPositions: "Label Positions",
-  layouts: "Layouts",
-  modes: "Modes",
-  orientations: "Orientations",
-  offsets: "Offsets",
-  options: "Options",
-  pointerPositions: "Pointer Positions",
-  selectionTypes: "Selection Types",
-  shapes: "Shapes",
-  sides: "Sides",
-  sizes: "Sizes",
-  states: "States",
-  styles: "Styles",
-  tones: "Tones",
-  types: "Types",
-  valueModes: "Value Modes",
-  variants: "Variants",
-  widths: "Widths",
-}
-
+const capabilityLabels = componentContract.capabilities as Record<string, string>
 const capabilityKeys = Object.keys(capabilityLabels)
 
 export function RegistryComponentDocs({
@@ -125,8 +103,9 @@ export function RegistryComponentDocs({
   const navItems = getDocsNavItems(componentId)
   const importCode = getImportSnippet(componentId, component)
   const installCode = `npx banhaten add ${componentId}`
-  const usageCode = getUsageSnippet(componentId, component)
-  const exampleCode = getExampleSnippet(componentId, component)
+  const exampleCode = useExampleSnippet(componentId, component)
+  const usageCode = getUsageSnippet(componentId, component, exampleCode)
+  const apiCode = useComponentApiSnippet(component)
   const compositionCode = `${installCode}\n\n${importCode}`
   const omittedSections = new Set(omitSections)
 
@@ -247,6 +226,27 @@ export function RegistryComponentDocs({
                 Public Contract
               </h3>
               <ApiTable rows={getApiRows(componentId, component)} />
+            </div>
+
+            <DocsCodePanel title="TypeScript Props" code={apiCode} />
+
+            <div className="grid gap-5 lg:grid-cols-2">
+              <RegistryPillList
+                emptyLabel="No component-specific variables"
+                items={Array.isArray(component.tokens) ? component.tokens.map(String) : []}
+                label="Token Contract"
+              />
+              <div className="rounded-md border border-border bg-background p-4">
+                <SectionHeader
+                  title="Accessibility Contract"
+                  description="Keep native or Radix semantics, visible tokenized focus, keyboard reachability, inherited direction, and explicit product labels when composing this source."
+                />
+                <ul className="mt-4 grid gap-2 text-sm leading-6 text-muted-foreground">
+                  <li>Do not remove accessible names, roles, states, descriptions, or live-region behavior.</li>
+                  <li>Keep product copy and callbacks explicit; examples are not production defaults.</li>
+                  <li>Verify focus order and directional keyboard behavior in both LTR and RTL.</li>
+                </ul>
+              </div>
             </div>
 
             <RegistryComponentRtlApi componentId={componentId} />
@@ -412,8 +412,11 @@ function getImportSnippet(componentId: string, component: RegistryComponent) {
   return [...cssImports, namedImport].join("\n")
 }
 
-function getUsageSnippet(componentId: string, component: RegistryComponent) {
-  const exampleCode = getExampleSnippet(componentId, component)
+function getUsageSnippet(
+  componentId: string,
+  component: RegistryComponent,
+  exampleCode: string
+) {
 
   if (exampleCode !== fallbackExampleSnippet(componentId, component)) {
     return exampleCode
@@ -430,19 +433,118 @@ export function Example() {
 }`
 }
 
-function getExampleSnippet(componentId: string, component: RegistryComponent) {
+function useExampleSnippet(
+  componentId: string,
+  component: RegistryComponent
+) {
+  const fallback = React.useMemo(
+    () => fallbackExampleSnippet(componentId, component),
+    [componentId, component]
+  )
+  const [source, setSource] = React.useState(fallback)
+
+  React.useEffect(() => {
+    let active = true
+    const loader = getExampleSourceLoader(component)
+
+    setSource(fallback)
+
+    if (!loader) {
+      return () => {
+        active = false
+      }
+    }
+
+    void loader().then((loadedSource) => {
+      if (active) {
+        setSource(loadedSource.trim())
+      }
+    })
+
+    return () => {
+      active = false
+    }
+  }, [component, fallback])
+
+  return source
+}
+
+function useComponentApiSnippet(component: RegistryComponent) {
+  const fallback = "// This component exposes native element props through its public exports."
+  const [source, setSource] = React.useState(fallback)
+
+  React.useEffect(() => {
+    let active = true
+    const componentFiles = (component.files || []).filter((file) =>
+      file.source.endsWith(".tsx")
+    )
+    const loaders = componentFiles
+      .map((file) =>
+        Object.entries(registryComponentSourceLoaders).find(([key]) =>
+          key.replace(/\\/g, "/").endsWith(file.source.replace(/\\/g, "/"))
+        )?.[1]
+      )
+      .filter((loader): loader is () => Promise<string> => Boolean(loader))
+
+    setSource(fallback)
+    void Promise.all(loaders.map((loader) => loader())).then((sources) => {
+      if (!active) return
+      const declarations = sources.flatMap(extractPropsDeclarations)
+      setSource(declarations.length > 0 ? declarations.join("\n\n") : fallback)
+    })
+
+    return () => {
+      active = false
+    }
+  }, [component])
+
+  return source
+}
+
+function extractPropsDeclarations(source: string) {
+  const declarations: string[] = []
+  const pattern = /(?:export\s+)?(?:type|interface)\s+[A-Za-z0-9_]*Props\b/g
+
+  for (const match of source.matchAll(pattern)) {
+    const start = match.index ?? 0
+    const openingBrace = source.indexOf("{", start)
+    const nextStatement = source.indexOf("\nconst ", start)
+    if (openingBrace < 0 || (nextStatement >= 0 && nextStatement < openingBrace)) continue
+
+    let depth = 0
+    let end = openingBrace
+    for (; end < source.length; end += 1) {
+      if (source[end] === "{") depth += 1
+      if (source[end] === "}") {
+        depth -= 1
+        if (depth === 0) {
+          end += 1
+          break
+        }
+      }
+    }
+
+    const declaration = source.slice(start, end).trim()
+    if (declaration && declaration.length < 8000) declarations.push(declaration)
+    if (declarations.length === 6) break
+  }
+
+  return declarations
+}
+
+function getExampleSourceLoader(component: RegistryComponent) {
   for (const examplePath of component.examples || []) {
     const normalizedPath = examplePath.replace(/\\/g, "/")
-    const sourceKey = Object.keys(registryExampleSources).find((key) =>
+    const sourceKey = Object.keys(registryExampleSourceLoaders).find((key) =>
       key.replace(/\\/g, "/").endsWith(normalizedPath)
     )
 
     if (sourceKey) {
-      return registryExampleSources[sourceKey].trim()
+      return registryExampleSourceLoaders[sourceKey]
     }
   }
 
-  return fallbackExampleSnippet(componentId, component)
+  return undefined
 }
 
 function fallbackExampleSnippet(

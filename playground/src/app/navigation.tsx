@@ -100,7 +100,7 @@ const staticNavGroups = staticPageGroupDefinitions.map((group) => ({
 export const navGroups = [
   ...staticNavGroups,
   {
-    title: "Testing the design system",
+    title: "Visual QA lab",
     icon: FlaskConicalIcon,
     pages: [...backgroundTestingPageIds],
   },

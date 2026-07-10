@@ -42,11 +42,11 @@ const rtlCardCopy = {
 }
 
 const ltrCardCopy = {
-  action: "Button",
+  action: "Explore",
   description:
     "Journey through time as we explore the mysteries of the Great Pyramids and the Sphinx.",
-  subtitle: "Card Subtitle",
-  title: "Card Title",
+  subtitle: "Ancient Egypt",
+  title: "The Great Pyramids",
 }
 
 const cardDocNavItems = [
@@ -77,19 +77,30 @@ export function Example() {
 }`
 
 const cardPreviewCode = `<div className="grid gap-4">
-  <Card imageSrc="/assets/images/art-01.jpg" />
-  <Card orientation="horizontal" imageSrc="/assets/images/art-01.jpg" />
+  <Card
+    title="The Great Pyramids"
+    subtitle="Ancient Egypt"
+    description="Journey through time..."
+    imageSrc="/assets/images/art-01.jpg"
+  />
+  <Card
+    orientation="horizontal"
+    title="The Great Pyramids"
+    subtitle="Ancient Egypt"
+    description="Journey through time..."
+    imageSrc="/assets/images/art-01.jpg"
+  />
 </div>`
 
 const cardVariantCode = `<div className="flex flex-wrap items-start gap-4">
-  <Card imageSrc="/assets/images/art-01.jpg" />
-  <Card type="full-image" imageSrc="/assets/images/art-01.jpg" />
-  <Card breakpoint="mobile" imageSrc="/assets/images/art-01.jpg" />
+  <Card title="The Great Pyramids" imageSrc="/assets/images/art-01.jpg" />
+  <Card title="The Great Pyramids" type="full-image" imageSrc="/assets/images/art-01.jpg" />
+  <Card title="The Great Pyramids" breakpoint="mobile" imageSrc="/assets/images/art-01.jpg" />
 </div>`
 
 const cardHorizontalCode = `<div className="grid gap-4">
-  <Card orientation="horizontal" imageSrc="/assets/images/art-01.jpg" />
-  <Card orientation="horizontal" type="trailing-image" imageSrc="/assets/images/art-01.jpg" />
+  <Card title="The Great Pyramids" orientation="horizontal" imageSrc="/assets/images/art-01.jpg" />
+  <Card title="The Great Pyramids" orientation="horizontal" type="trailing-image" imageSrc="/assets/images/art-01.jpg" />
 </div>`
 
 const cardRtlCode = `<div dir="rtl" className="grid gap-4">
@@ -139,31 +150,31 @@ const cardPropRows = [
     name: "imageSrc",
     type: "string",
     defaultValue: "-",
-    description: "Renders a cover image. Without one, Card uses a tokenized placeholder surface.",
+    description: "Renders a cover image. Without one, Card renders no media unless showImage is true.",
   },
   {
     name: "title, subtitle, description",
     type: "ReactNode",
-    defaultValue: "Card copy",
-    description: "Content slots for the title section and body copy. Text uses dir auto.",
+    defaultValue: "-",
+    description: "Optional content slots for the title section and body copy. Text uses dir auto.",
   },
   {
     name: "showFooter",
     type: "boolean",
-    defaultValue: "true",
-    description: "Shows the footer action area for non full-image cards.",
+    defaultValue: "auto",
+    description: "Shows the footer when footer, actions, or action labels are provided.",
   },
   {
     name: "footer, actions",
     type: "ReactNode",
-    defaultValue: "CardActions",
-    description: "Overrides the default two-button footer while keeping the Card layout.",
+    defaultValue: "-",
+    description: "Provides custom footer content or an action group while keeping the Card layout.",
   },
   {
     name: "showMoreButton",
     type: "boolean",
-    defaultValue: "true",
-    description: "Shows the 32px menu affordance in the title section.",
+    defaultValue: "auto",
+    description: "Shows the menu affordance when an onMoreClick handler is provided.",
   },
 ]
 
@@ -233,7 +244,7 @@ function CardInstallationDocs() {
     <DocsSection
       id="card-installation"
       title="Installation"
-      description="Install Card from the registry. The Button registry item is pulled in because the default footer composes Button actions."
+      description="Install Card from the registry. Button is pulled in so action labels can compose token-backed controls."
     >
       <div className="grid gap-4">
         <DocsCodePanel title="CLI" code={cardInstallCode} language="bash" />

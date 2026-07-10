@@ -47,35 +47,35 @@ const alertImportCode = `import { Alert } from "@/components/ui/alert"`
 const alertUsageCode = `import { Alert } from "@/components/ui/alert"
 
 export function Example() {
-  return <Alert status="danger" />
+  return <Alert status="danger" title="Payment failed" />
 }`
 
 const alertPreviewCode = `<div className="grid gap-4">
-  <Alert status="danger" />
-  <Alert status="success" />
-  <Alert isExpandable status="warning" />
-  <Alert dir="rtl" isExpandable status="info" />
+  <Alert status="danger" title="Payment failed" />
+  <Alert status="success" title="Changes saved" />
+  <Alert isExpandable status="warning" title="Payment method expires soon" description="Update it before the next billing attempt." />
+  <Alert dir="rtl" isExpandable status="info" title="..." description="..." />
 </div>`
 
 const alertStatusExampleCode = `<div className="grid gap-4">
-  <Alert status="danger" />
-  <Alert status="success" />
-  <Alert status="warning" />
-  <Alert status="info" />
-  <Alert status="neutral" />
+  <Alert status="danger" title="Payment failed" />
+  <Alert status="success" title="Changes saved" />
+  <Alert status="warning" title="Payment method expires soon" />
+  <Alert status="info" title="A new report is available" />
+  <Alert status="neutral" title="Scheduled maintenance is complete" />
 </div>`
 
 const alertLayoutExampleCode = `<div className="grid gap-4">
-  <Alert status="info" />
-  <Alert isExpandable status="info" />
+  <Alert status="info" title="A new report is available" />
+  <Alert isExpandable status="info" title="A new report is available" description="View the report from your dashboard." />
 </div>`
 
 const alertCompositionCode = `function BillingAlert({ onDismiss }: { onDismiss: () => void }) {
   return (
     <Alert
       actions={[
-        { label: "Update payment" },
-        { label: "Contact support" },
+        { label: "Update payment", onClick: () => openBilling() },
+        { label: "Contact support", onClick: () => openSupport() },
       ]}
       description="Your renewal needs a valid payment method before the next billing date."
       isExpandable
@@ -98,7 +98,7 @@ const alertPropRows = [
   {
     name: "status",
     type: "AlertStatus",
-    defaultValue: "danger",
+    defaultValue: "neutral",
     description: "Maps the alert to danger, success, warning, info, or neutral semantic tokens.",
   },
   {
@@ -110,38 +110,38 @@ const alertPropRows = [
   {
     name: "dir",
     type: "ltr | rtl",
-    defaultValue: "ltr",
-    description: "Controls physical order, alignment, and localized default copy.",
+    defaultValue: "inherited",
+    description: "Overrides inherited document or ancestor direction when explicitly provided.",
   },
   {
     name: "title",
     type: "ReactNode",
-    defaultValue: "localized",
-    description: "Overrides the title copy. The title also accepts children.",
+    defaultValue: "-",
+    description: "Alert title content. The title also accepts children.",
   },
   {
     name: "description",
     type: "ReactNode",
-    defaultValue: "localized",
+    defaultValue: "-",
     description: "Expandable body copy. It is hidden in compact alerts.",
   },
   {
     name: "actions",
     type: "AlertAction[]",
-    defaultValue: "localized",
+    defaultValue: "-",
     description: "One compact action or two expandable actions rendered as inline action buttons.",
   },
   {
     name: "showActions",
     type: "boolean",
-    defaultValue: "true",
-    description: "Toggles the action area while preserving the alert geometry.",
+    defaultValue: "auto",
+    description: "Shows the action area when actions are provided; pass false to suppress it.",
   },
   {
     name: "showCloseButton",
     type: "boolean",
-    defaultValue: "true",
-    description: "Toggles the close affordance.",
+    defaultValue: "auto",
+    description: "Shows the close affordance when onClose is provided; pass false to suppress it.",
   },
   {
     name: "onClose",
@@ -155,8 +155,8 @@ const rtlRows = [
   {
     name: 'dir="rtl"',
     type: "prop",
-    defaultValue: "ltr",
-    description: "Mirrors the root flex order and switches to Arabic default copy.",
+    defaultValue: "inherited",
+    description: "Mirrors layout and localizes the built-in close label; product copy remains explicit.",
   },
   {
     name: "expandable RTL height",
@@ -226,10 +226,10 @@ function AlertDocsPreview() {
         defaultView="preview"
       >
         <div className="grid gap-4">
-          <Alert data-audit-alert status="danger" />
-          <Alert data-audit-alert status="success" />
-          <Alert data-audit-alert isExpandable status="warning" />
-          <Alert data-audit-alert dir="rtl" isExpandable status="info" />
+          <AlertPreview data-audit-alert status="danger" />
+          <AlertPreview data-audit-alert status="success" />
+          <AlertPreview data-audit-alert isExpandable status="warning" />
+          <AlertPreview data-audit-alert dir="rtl" isExpandable status="info" />
         </div>
       </DocsExampleCard>
     </DocsSection>
@@ -279,7 +279,7 @@ function AlertExamplesDocs() {
         >
           <div className="grid gap-4">
             {alertStatuses.map((status) => (
-              <Alert key={status.id} data-audit-alert status={status.id} />
+              <AlertPreview key={status.id} data-audit-alert status={status.id} />
             ))}
           </div>
         </DocsExampleCard>
@@ -291,15 +291,15 @@ function AlertExamplesDocs() {
           code={alertLayoutExampleCode}
         >
           <div className="grid gap-4">
-            <Alert data-audit-alert status="info" />
-            <Alert data-audit-alert isExpandable status="info" />
+            <AlertPreview data-audit-alert status="info" />
+            <AlertPreview data-audit-alert isExpandable status="info" />
           </div>
         </DocsExampleCard>
 
         <DocsExampleCard
           id="alert-example-rtl"
           title="RTL"
-          description="RTL switches root direction, action order, close placement, and localized default geometry."
+          description="RTL switches root direction, action order, close placement, and the built-in close label. Product copy is always supplied by the caller."
           code={alertRtlExampleCode}
         >
           <Alert
@@ -490,7 +490,7 @@ function AlertMatrixReference() {
                 width: item.width,
               }}
             >
-              <Alert
+              <AlertPreview
                 data-audit-alert
                 dir={item.dir}
                 isExpandable={item.isExpandable}
@@ -501,6 +501,61 @@ function AlertMatrixReference() {
         </div>
       </div>
           </section>
+  )
+}
+
+const alertPreviewCopy: Record<AlertStatus, { description: string; title: string }> = {
+  danger: {
+    description: "Review the payment details and try again.",
+    title: "Payment failed",
+  },
+  success: {
+    description: "Your latest account changes are now active.",
+    title: "Changes saved",
+  },
+  warning: {
+    description: "Update it before the next billing attempt.",
+    title: "Payment method expires soon",
+  },
+  info: {
+    description: "View the report from your dashboard.",
+    title: "A new report is available",
+  },
+  neutral: {
+    description: "No action is required.",
+    title: "Scheduled maintenance is complete",
+  },
+}
+
+function AlertPreview({
+  dir,
+  isExpandable,
+  status = "neutral",
+  ...props
+}: React.ComponentProps<typeof Alert>) {
+  if (dir === "rtl") {
+    return (
+      <Alert
+        {...props}
+        description={isExpandable ? rtlDescription : undefined}
+        dir={dir}
+        isExpandable={isExpandable}
+        status={status}
+        title={rtlTitle}
+      />
+    )
+  }
+
+  const copy = alertPreviewCopy[status]
+  return (
+    <Alert
+      {...props}
+      description={isExpandable ? copy.description : undefined}
+      dir={dir}
+      isExpandable={isExpandable}
+      status={status}
+      title={copy.title}
+    />
   )
 }
 

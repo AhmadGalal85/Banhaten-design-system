@@ -1,0 +1,100 @@
+import { fireEvent, render, screen, waitFor } from "@testing-library/react"
+import { expect, it, vi } from "vitest"
+
+import {
+  Menu,
+  MenuContent,
+  MenuItem,
+  MenuTrigger,
+} from "@/components/ui/menu"
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover"
+
+it("dismisses popovers on Escape and restores focus to the trigger", async () => {
+  render(
+    <Popover>
+      <PopoverTrigger>Open details</PopoverTrigger>
+      <PopoverContent>
+        <button type="button">Inside action</button>
+      </PopoverContent>
+    </Popover>
+  )
+
+  const trigger = screen.getByRole("button", { name: "Open details" })
+  fireEvent.click(trigger)
+  expect(screen.getByRole("dialog")).toBeInTheDocument()
+
+  fireEvent.keyDown(document, { key: "Escape" })
+
+  await waitFor(() => {
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument()
+    expect(trigger).toHaveFocus()
+  })
+})
+
+it("dismisses popovers on an outside pointer interaction", async () => {
+  render(
+    <>
+      <button type="button">Outside target</button>
+      <Popover>
+        <PopoverTrigger>Open options</PopoverTrigger>
+        <PopoverContent>Options</PopoverContent>
+      </Popover>
+    </>
+  )
+
+  fireEvent.click(screen.getByRole("button", { name: "Open options" }))
+  await waitFor(() => {
+    expect(screen.getByRole("dialog")).toBeInTheDocument()
+  })
+  await new Promise((resolve) => setTimeout(resolve, 0))
+  const outsideTarget = screen.getByRole("button", { name: "Outside target" })
+  outsideTarget.focus()
+  fireEvent.focusIn(outsideTarget)
+
+  await waitFor(() => {
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument()
+  })
+})
+
+it("keeps portalled overlays in an inherited RTL direction", async () => {
+  render(
+    <div dir="rtl">
+      <Popover defaultOpen>
+        <PopoverTrigger>RTL options</PopoverTrigger>
+        <PopoverContent>RTL content</PopoverContent>
+      </Popover>
+    </div>
+  )
+
+  await waitFor(() => {
+    expect(screen.getByRole("dialog")).toHaveAttribute("dir", "rtl")
+  })
+})
+
+it("uses the canonical interactive menu for keyboard selection", async () => {
+  const onSelect = vi.fn()
+
+  render(
+    <Menu>
+      <MenuTrigger asChild>
+        <button type="button">Open menu</button>
+      </MenuTrigger>
+      <MenuContent>
+        <MenuItem onSelect={onSelect}>First action</MenuItem>
+      </MenuContent>
+    </Menu>
+  )
+
+  const trigger = screen.getByRole("button", { name: "Open menu" })
+  trigger.focus()
+  fireEvent.keyDown(trigger, { key: "ArrowDown" })
+
+  const item = await screen.findByRole("menuitem", { name: "First action" })
+  expect(item).toHaveFocus()
+  fireEvent.keyDown(item, { key: "Enter" })
+  expect(onSelect).toHaveBeenCalledOnce()
+})

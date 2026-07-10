@@ -49,6 +49,13 @@ export function CommandBarPage() {
               <div className="overflow-auto rounded-md bg-background p-4">
                 <CommandBar
                   breakpoint={state.breakpoint}
+                  defaultValue={
+                    state.type === "results" || state.type === "no-result"
+                      ? state.rtl
+                        ? "نص البحث"
+                        : "Search text"
+                      : undefined
+                  }
                   dir={state.rtl ? "rtl" : "ltr"}
                   type={state.type}
                 />

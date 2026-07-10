@@ -71,6 +71,7 @@ import {
   MenuItemIcon,
   MenuItemText,
   MenuItemTitle,
+  MenuPreview,
   MenuSeparator,
 } from "@/components/ui/menu"
 import { Select, SelectMenuItem } from "@/components/ui/select"
@@ -129,6 +130,7 @@ export {
   MenuItemIcon,
   MenuItemText,
   MenuItemTitle,
+  MenuPreview,
   MenuSeparator,
   MessageCircleIcon,
   MicIcon,

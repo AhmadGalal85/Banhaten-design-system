@@ -3,13 +3,15 @@ import * as React from "react"
 import { Button } from "@/components/ui/button"
 import {
   Slideout,
+  type SlideoutBreakpoint,
+  type SlideoutSize,
+} from "@/banban-components/Slideout"
+import {
   SlideoutFiltersExample,
   SlideoutPaymentDetailExample,
   SlideoutPaymentFormExample,
   SlideoutUserProfileExample,
-  type SlideoutBreakpoint,
-  type SlideoutSize,
-} from "@/banban-components/Slideout"
+} from "./slideout-examples"
 import {
   PropertySection,
   SectionHeader,

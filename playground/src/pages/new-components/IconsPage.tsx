@@ -1,4 +1,4 @@
-import { IconExplorer } from "@/banban-components/IconExplorer"
+import { IconExplorer } from "./IconExplorer"
 
 export function IconsPage() {
   return (

@@ -1,0 +1,211 @@
+import { expect, test } from "@playwright/test"
+import AxeBuilder from "@axe-core/playwright"
+import { backgroundTestManifest } from "../src/app/backgrounds/manifest"
+
+test.describe("popover", () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto("/#popover")
+    await expect(page.getByRole("heading", { level: 1, name: "Popover" })).toBeVisible()
+  })
+
+  test("owns dismissal, focus return, and portalled RTL", async ({ page }) => {
+    const docs = page.locator('[data-registry-component-docs="popover"]')
+    const trigger = docs.getByRole("button", { name: "Open popover" }).first()
+
+    await trigger.click()
+    await expect(page.getByRole("dialog")).toBeVisible()
+    await page.keyboard.press("Escape")
+    await expect(page.getByRole("dialog")).toBeHidden()
+    await expect(trigger).toBeFocused()
+
+    const rtlTrigger = docs.getByRole("button", { name: "افتح المنبثق" }).first()
+    await rtlTrigger.click()
+    await expect(page.getByRole("dialog")).toHaveAttribute("dir", "rtl")
+  })
+
+  test("preview matches the reviewed visual baseline", async ({ page }) => {
+    const preview = page
+      .locator('[data-registry-component-docs="popover"]')
+      .locator('[data-registry-live-preview="popover"]')
+      .first()
+
+    await expect(preview).toBeVisible()
+    await expect(preview).toHaveScreenshot("popover-preview.png", {
+      animations: "disabled",
+      caret: "hide",
+      maxDiffPixelRatio: 0.01,
+    })
+  })
+
+  test("has no serious or critical accessibility violations", async ({ page }) => {
+    const results = await new AxeBuilder({ page })
+      .include('[data-registry-component-docs="popover"]')
+      .analyze()
+    const blockingViolations = results.violations.filter(
+      (violation) =>
+        violation.impact === "serious" || violation.impact === "critical"
+    )
+
+    expect(blockingViolations).toEqual([])
+  })
+})
+
+test.describe("documentation shell", () => {
+  test("searches navigation and traps focus in Customize", async ({ page }) => {
+    await page.goto("/#overview")
+    const search = page.getByRole("searchbox", { name: "Search documentation" })
+    await search.fill("color contrast")
+    await expect(page.getByRole("link", { name: "Color Contrast", exact: true })).toBeVisible()
+    await expect(page.getByRole("link", { name: "Button", exact: true })).toBeHidden()
+
+    const trigger = page.getByRole("button", { name: "Customize settings" })
+    await trigger.click()
+    const dialog = page.getByRole("dialog", { name: "Customize" })
+    await expect(dialog).toBeVisible()
+    await expect(dialog.getByRole("button").first()).toBeFocused()
+    await page.keyboard.press("Escape")
+    await expect(dialog).toBeHidden()
+    await expect(trigger).toBeFocused()
+  })
+
+  test("preview/code tabs expose a complete keyboard tab contract", async ({ page }) => {
+    await page.goto("/#item")
+    const docs = page.locator('[data-registry-component-docs="item"]')
+    const previewTab = docs.getByRole("tab", { name: "Preview" }).first()
+    const codeTab = docs.getByRole("tab", { name: "Code" }).first()
+    const panelId = await previewTab.getAttribute("aria-controls")
+
+    expect(panelId).toBeTruthy()
+    await expect(page.locator(`[id="${panelId}"]`)).toHaveAttribute(
+      "aria-labelledby",
+      await previewTab.getAttribute("id") || ""
+    )
+    await previewTab.focus()
+    await page.keyboard.press("End")
+    await expect(codeTab).toBeFocused()
+    await expect(codeTab).toHaveAttribute("aria-selected", "true")
+  })
+
+  test("overview has no blocking non-contrast accessibility violations", async ({ page }) => {
+    await page.goto("/#overview")
+    const results = await new AxeBuilder({ page })
+      .include("main")
+      .disableRules(["color-contrast"])
+      .analyze()
+    expect(
+      results.violations.filter(
+        (violation) => violation.impact === "serious" || violation.impact === "critical"
+      )
+    ).toEqual([])
+  })
+})
+
+test.describe("mobile documentation shell", () => {
+  test("keeps the large navigation collapsed and searchable", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto("/#overview")
+    const menu = page.locator("summary").first()
+    await expect(menu).toBeVisible()
+    await page.getByRole("searchbox", { name: "Search documentation" }).fill("pagination")
+    await menu.click()
+    await expect(page.getByRole("link", { name: "Pagination", exact: true })).toBeVisible()
+  })
+})
+
+test.describe("token and contrast documentation", () => {
+  test("filters and copies canonical token usage", async ({ page, context, browserName }) => {
+    if (browserName === "chromium") {
+      await context.grantPermissions(["clipboard-read", "clipboard-write"])
+    }
+    await page.goto("/#colors")
+    const search = page.getByRole("searchbox", { name: "Search tokens" })
+    await search.fill("--bh-bg-default")
+    await expect(page.getByText(/of .* tokens/).first()).toBeVisible()
+
+    const copy = page.getByRole("button", { name: "Copy var(--bh-bg-default)" }).first()
+    await copy.click()
+    await expect(copy).toHaveText("Copied")
+    if (browserName === "chromium") {
+      expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
+        "var(--bh-bg-default)"
+      )
+    }
+  })
+
+  test("reports the frozen full contrast audit and supports pass/fail filtering", async ({ page }) => {
+    await page.goto("/#color-contrast")
+    await expect(page.getByText("742", { exact: true })).toBeVisible()
+    await expect(page.getByText("274", { exact: true })).toBeVisible()
+    await page.getByLabel("Status").selectOption("pass")
+    await expect(page.getByText(/Showing 468 of 742/)).toBeVisible()
+    await page.getByRole("searchbox", { name: "Search", exact: true }).fill("focus")
+    await expect(page.getByText(/Showing .* of 742/)).toBeVisible()
+  })
+
+  test("keeps semantic tokens live across theme overrides", async ({ page }) => {
+    await page.goto("/#button")
+    const before = await page.evaluate(() =>
+      getComputedStyle(document.documentElement)
+        .getPropertyValue("--bh-content-brand-default")
+        .trim()
+    )
+    await page.getByRole("button", { name: "Customize settings" }).click()
+    await page.getByRole("group", { name: "Brand theme" }).getByRole("button", { name: "Gray" }).click()
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "gray")
+    const after = await page.evaluate(() =>
+      getComputedStyle(document.documentElement)
+        .getPropertyValue("--bh-content-brand-default")
+        .trim()
+    )
+    expect(after).not.toBe(before)
+  })
+})
+
+test.describe("adaptive system modes", () => {
+  test("honors reduced motion and forced colors", async ({ page, browserName }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" })
+    await page.goto("/#spinner")
+    expect(await page.evaluate(() => matchMedia("(prefers-reduced-motion: reduce)").matches)).toBe(true)
+    const animationDuration = await page
+      .locator('[data-slot="spinner-arc"]')
+      .first()
+      .evaluate((element) => getComputedStyle(element).animationDuration)
+    expect(["0s", "0.001s", "0.01ms", "1e-05s", "0.00001s"]).toContain(animationDuration)
+
+    if (browserName === "chromium") {
+      await page.emulateMedia({ forcedColors: "active" })
+      expect(await page.evaluate(() => matchMedia("(forced-colors: active)").matches)).toBe(true)
+    }
+  })
+})
+
+test.describe("background visual audit", () => {
+  for (const background of backgroundTestManifest) {
+    test(`renders ${background.id} without runtime errors`, async ({ page }) => {
+      const pageErrors: string[] = []
+      page.on("pageerror", (error) => pageErrors.push(error.message))
+
+      await page.goto(`/${background.href}`)
+      await expect(
+        page.getByRole("region", { name: background.title })
+      ).toBeVisible()
+      await expect(
+        page.locator('[data-background-direction="ltr"]')
+      ).toBeVisible()
+      expect(pageErrors).toEqual([])
+    })
+  }
+
+  test("split comparison matches the reviewed visual baseline", async ({ page }) => {
+    await page.goto("/#background-login-card")
+    await page.getByRole("button", { name: "Split" }).click()
+
+    const comparison = page.locator('[data-split-position="50"]')
+    await expect(comparison).toBeVisible()
+    await expect(comparison).toHaveScreenshot("login-card-split.png", {
+      animations: "disabled",
+      caret: "hide",
+      maxDiffPixelRatio: 0.01,
+    })
+  })
+})

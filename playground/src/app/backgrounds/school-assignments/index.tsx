@@ -14,7 +14,7 @@ import {
   LayersIcon,
   LayoutDashboardIcon,
   ListIcon,
-  Menu,
+  MenuPreview,
   MenuItem,
   MenuItemIcon,
   MenuItemText,
@@ -139,7 +139,7 @@ export function SchoolAssignmentsBackground() {
               <ChevronDownIcon aria-hidden="true" />
             </button>
 
-            <Menu
+            <MenuPreview
               aria-label="School navigation"
               className="school-nav-menu school-gap"
               data-gap="component"
@@ -163,7 +163,7 @@ export function SchoolAssignmentsBackground() {
                   </MenuItemText>
                 </MenuItem>
               ))}
-            </Menu>
+            </MenuPreview>
 
             <section
               className="school-students school-gap"

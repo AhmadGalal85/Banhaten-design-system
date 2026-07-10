@@ -33,7 +33,12 @@ import {
 import { Avatar, AvatarBadge, AvatarFallback } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { ButtonGroup, ButtonGroupItem } from "@/components/ui/button-group"
+import {
+  ButtonGroup,
+  ButtonGroupItem,
+  ToggleGroup,
+  ToggleGroupItem,
+} from "@/components/ui/button-group"
 import {
   Carousel,
   CarouselContent,
@@ -94,10 +99,20 @@ import {
   InputGroupInput,
 } from "@/components/ui/input-group"
 import { InputOTP } from "@/components/ui/input-otp"
+import {
+  Item,
+  ItemActions,
+  ItemContent,
+  ItemDescription,
+  ItemGroup,
+  ItemMedia,
+  ItemSeparator,
+  ItemTitle,
+} from "@/components/ui/item"
 import { Kbd } from "@/components/ui/kbd"
 import { Label } from "@/components/ui/label"
 import {
-  Menu,
+  MenuPreview,
   MenuItem,
   MenuLabel,
   MenuProgress,
@@ -223,7 +238,6 @@ import {
 import { CatalogTag } from "@/banban-components/CatalogTag"
 import { CommandBar } from "@/banban-components/CommandBar"
 import { FileUpload } from "@/banban-components/FileUpload"
-import { IconExplorer } from "@/banban-components/IconExplorer"
 import { OnboardingStepListItem } from "@/banban-components/OnboardingStepListItem"
 import { PageHeader } from "@/banban-components/PageHeader"
 import { Slideout } from "@/banban-components/Slideout"
@@ -235,6 +249,7 @@ import {
   type TableRowBase,
 } from "@/banban-components/Table"
 import { Tabs } from "@/components/ui/tabs"
+import { DirectionProvider } from "@/hooks/use-direction"
 import { Timeline, TimelineItem } from "@/banban-components/Timeline"
 import { TimelineShowcase } from "@/banban-components/TimelineShowcase"
 
@@ -624,14 +639,14 @@ const coreCases: SmokeCase[] = [
   {
     name: "Menu",
     renderCase: () => (
-      <Menu>
+      <MenuPreview>
         <MenuLabel label="Workspace" />
         <MenuItem>Dashboard</MenuItem>
         <MenuSeparator />
         <MenuItem kind="progress">
           <MenuProgress indicator="65%" label="Syncing" value={65} />
         </MenuItem>
-      </Menu>
+      </MenuPreview>
     ),
   },
   {
@@ -1005,10 +1020,6 @@ const expandedCases: SmokeCase[] = [
     renderCase: (direction) => <FileUpload dir={direction} />,
   },
   {
-    name: "IconExplorer",
-    renderCase: () => <IconExplorer />,
-  },
-  {
     name: "OnboardingStepListItem",
     renderCase: (direction) => (
       <OnboardingStepListItem dir={direction} label="Step" state="active" />
@@ -1233,20 +1244,133 @@ it("Spinner renders steady motion and DynamicSpinner renders dynamic motion", ()
     '[data-slot="spinner"][data-motion="dynamic"]'
   )
 
-  expect(
-    dynamicSpinner?.querySelector('animate[attributeName="stroke-dasharray"]')
-  ).toBeInTheDocument()
-  expect(
-    dynamicSpinner?.querySelector('animate[attributeName="stroke-dashoffset"]')
-  ).toBeInTheDocument()
-  expect(
-    steadySpinner?.querySelector('animate[attributeName="stroke-dasharray"]')
-  ).not.toBeInTheDocument()
-  expect(
-    steadySpinner?.querySelector(
-      'animateTransform[attributeName="transform"][dur="1.5s"]'
-    )
-  ).toBeInTheDocument()
+  const steadyArc = steadySpinner?.querySelector('[data-slot="spinner-arc"]')
+  const dynamicArc = dynamicSpinner?.querySelector('[data-slot="spinner-arc"]')
+
+  expect(dynamicArc).toHaveStyle({
+    animationDuration: "var(--bh-spinner-duration-dynamic)",
+    animationName: "bh-spinner-dynamic",
+  })
+  expect(steadyArc).toHaveStyle({
+    animationDuration: "var(--bh-spinner-duration-steady)",
+    animationName: "bh-spinner-steady",
+  })
+  expect(dynamicSpinner?.querySelector("animate, animateTransform")).toBeNull()
+})
+
+it("ToggleGroup supports single and multiple selection without hiding button semantics", () => {
+  const onSingleChange = vi.fn()
+  const { rerender } = render(
+    <ToggleGroup defaultValue="day" onValueChange={onSingleChange}>
+      <ToggleGroupItem value="day">Day</ToggleGroupItem>
+      <ToggleGroupItem value="week">Week</ToggleGroupItem>
+    </ToggleGroup>
+  )
+
+  const day = screen.getByRole("button", { name: "Day" })
+  const week = screen.getByRole("button", { name: "Week" })
+  expect(day).toHaveAttribute("aria-pressed", "true")
+  expect(week).toHaveAttribute("aria-pressed", "false")
+
+  fireEvent.click(week)
+  expect(onSingleChange).toHaveBeenLastCalledWith("week")
+  expect(day).toHaveAttribute("aria-pressed", "false")
+  expect(week).toHaveAttribute("aria-pressed", "true")
+
+  rerender(
+    <ToggleGroup defaultValue={["bold"]} key="multiple" type="multiple">
+      <ToggleGroupItem value="bold">Bold</ToggleGroupItem>
+      <ToggleGroupItem value="italic">Italic</ToggleGroupItem>
+    </ToggleGroup>
+  )
+
+  fireEvent.click(screen.getByRole("button", { name: "Italic" }))
+  expect(screen.getByRole("button", { name: "Bold" })).toHaveAttribute(
+    "aria-pressed",
+    "true"
+  )
+  expect(screen.getByRole("button", { name: "Italic" })).toHaveAttribute(
+    "aria-pressed",
+    "true"
+  )
+})
+
+it("ToggleGroup keyboard navigation follows RTL direction and skips disabled items", () => {
+  render(
+    <ToggleGroup dir="rtl">
+      <ToggleGroupItem value="one">One</ToggleGroupItem>
+      <ToggleGroupItem disabled value="two">Two</ToggleGroupItem>
+      <ToggleGroupItem value="three">Three</ToggleGroupItem>
+    </ToggleGroup>
+  )
+
+  const one = screen.getByRole("button", { name: "One" })
+  const three = screen.getByRole("button", { name: "Three" })
+  one.focus()
+  fireEvent.keyDown(one, { key: "ArrowLeft" })
+  expect(three).toHaveFocus()
+  fireEvent.keyDown(three, { key: "Home" })
+  expect(one).toHaveFocus()
+})
+
+it("Item composes list semantics and keeps media decorative by default", () => {
+  const { container } = render(
+    <ItemGroup aria-label="Workspace members">
+      <Item role="listitem" variant="outline">
+        <ItemMedia>AG</ItemMedia>
+        <ItemContent>
+          <ItemTitle>Ahmed Galal</ItemTitle>
+          <ItemDescription>Design systems</ItemDescription>
+        </ItemContent>
+        <ItemActions><Button size="sm">Open</Button></ItemActions>
+      </Item>
+      <ItemSeparator />
+    </ItemGroup>
+  )
+
+  expect(screen.getByRole("list", { name: "Workspace members" })).toBeInTheDocument()
+  expect(screen.getByRole("listitem")).toHaveAttribute("data-variant", "outline")
+  expect(container.querySelector('[data-slot="item-media"]')).toHaveAttribute(
+    "aria-hidden",
+    "true"
+  )
+  expect(screen.getByRole("button", { name: "Open" })).toBeInTheDocument()
+})
+
+it("DirectionProvider supplies inherited RTL behavior to navigation components", async () => {
+  render(
+    <DirectionProvider dir="rtl">
+      <Pagination type="simple" />
+      <InputOTP defaultValue="12" length={3} label="رمز التحقق" />
+    </DirectionProvider>
+  )
+
+  expect(screen.getByRole("navigation")).toHaveAttribute("dir", "rtl")
+  expect(screen.getByRole("button", { name: "الصفحة السابقة" })).toBeInTheDocument()
+
+  const slots = screen.getAllByRole("textbox")
+  slots[0]?.focus()
+  fireEvent.keyDown(slots[0]!, { key: "ArrowLeft" })
+  await waitFor(() => expect(slots[1]).toHaveFocus())
+})
+
+it("Card and Alert production defaults do not invent product content or actions", () => {
+  const { container } = render(
+    <div>
+      <Card />
+      <Alert />
+    </div>
+  )
+
+  const card = container.querySelector('[data-slot="card"]')
+  const alert = container.querySelector('[data-slot="alert"]')
+  expect(card).toBeInTheDocument()
+  expect(card?.querySelector("img, button")).toBeNull()
+  expect(card).toHaveTextContent("")
+  expect(alert).toHaveAttribute("data-status", "neutral")
+  expect(alert).toHaveAttribute("role", "status")
+  expect(alert?.querySelector('[data-slot="alert-title"]')).toBeNull()
+  expect(alert?.querySelector("button")).toBeNull()
 })
 
 it("ConfirmModal renders alert-dialog semantics and safe actions", async () => {
@@ -1404,6 +1528,29 @@ it("keeps timeline connector lines centered on markers across variants and state
 
     unmount()
   }
+})
+
+it("inherits and reacts to the nearest direction boundary in RadioCard", async () => {
+  const { container, rerender } = render(
+    <div dir="rtl">
+      <RadioCard label="خطة المؤسسة" />
+    </div>
+  )
+  const card = container.querySelector('[data-slot="radio-card"]')
+
+  expect(card).toHaveAttribute("dir", "rtl")
+  expect(card).toHaveAttribute("data-direction", "rtl")
+
+  rerender(
+    <div dir="ltr">
+      <RadioCard label="Enterprise plan" />
+    </div>
+  )
+
+  await waitFor(() => {
+    expect(card).toHaveAttribute("dir", "ltr")
+    expect(card).toHaveAttribute("data-direction", "ltr")
+  })
 })
 
 describe.each(directions)("component smoke render in %s", (direction) => {

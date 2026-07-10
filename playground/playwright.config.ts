@@ -1,0 +1,41 @@
+import { defineConfig, devices } from "@playwright/test"
+
+export default defineConfig({
+  testDir: "./e2e",
+  outputDir: "./output/playwright",
+  fullyParallel: false,
+  retries: process.env.CI ? 2 : 0,
+  reporter: "list",
+  projects: [
+    {
+      name: "chromium",
+      use: { ...devices["Desktop Chrome"] },
+    },
+    {
+      name: "webkit",
+      grepInvert: /visual baseline|background visual audit/,
+      use: { ...devices["Desktop Safari"] },
+    },
+    {
+      name: "firefox",
+      grepInvert: /visual baseline|background visual audit/,
+      use: { ...devices["Desktop Firefox"] },
+    },
+  ],
+  snapshotPathTemplate: "{testDir}/__screenshots__/{arg}{ext}",
+  use: {
+    ...devices["Desktop Chrome"],
+    baseURL: "http://127.0.0.1:41773",
+    colorScheme: "light",
+    locale: "en-US",
+    reducedMotion: "reduce",
+    timezoneId: "Africa/Cairo",
+    trace: "retain-on-failure",
+  },
+  webServer: {
+    command: "npm run dev -- --port 41773",
+    reuseExistingServer: !process.env.CI,
+    timeout: 120_000,
+    url: "http://127.0.0.1:41773",
+  },
+})

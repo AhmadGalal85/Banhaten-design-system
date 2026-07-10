@@ -1,72 +1,5 @@
 import * as React from "react"
-
-import { AccordionDemo } from "../../../../registry/examples/accordion-demo"
-import { AlertDialogDemo } from "../../../../registry/examples/alert-dialog-demo"
-import { AlertDemo } from "../../../../registry/examples/alert-demo"
-import { AspectRatioDemo } from "../../../../registry/examples/aspect-ratio-demo"
-import { AutocompleteDemo } from "../../../../registry/examples/autocomplete-demo"
-import { AttributeDemo } from "../../../../registry/examples/attribute-demo"
-import { AvatarDemo } from "../../../../registry/examples/avatar-demo"
-import { BadgeDemo } from "../../../../registry/examples/badge-demo"
-import { ButtonDemo } from "../../../../registry/examples/button-demo"
-import { ButtonGroupDemo } from "../../../../registry/examples/button-group-demo"
-import { CardDemo } from "../../../../registry/examples/card-demo"
-import { CarouselDemo } from "../../../../registry/examples/carousel-demo"
-import { ChartDemo } from "../../../../registry/examples/chart-demo"
-import { CheckboxDemo } from "../../../../registry/examples/checkbox-demo"
-import { CollapsibleDemo } from "../../../../registry/examples/collapsible-demo"
-import { CommandDemo } from "../../../../registry/examples/command-demo"
-import { ContextMenuDemo } from "../../../../registry/examples/context-menu-demo"
-import { DatePickerDemo } from "../../../../registry/examples/date-picker-demo"
-import { DividerDemo } from "../../../../registry/examples/divider-demo"
-import { FieldDemo } from "../../../../registry/examples/field-demo"
-import { InputOTPDemo } from "../../../../registry/examples/input-otp-demo"
-import { InputGroupDemo } from "../../../../registry/examples/input-group-demo"
-import { InputDemo } from "../../../../registry/examples/input-demo"
-import { KbdDemo } from "../../../../registry/examples/kbd-demo"
-import { LabelDemo } from "../../../../registry/examples/label-demo"
-import { MenuDemo } from "../../../../registry/examples/menu-demo"
-import { MenubarDemo } from "../../../../registry/examples/menubar-demo"
-import { ModalDemo } from "../../../../registry/examples/modal-demo"
-import { NativeSelectDemo } from "../../../../registry/examples/native-select-demo"
-import { NavigationMenuDemo } from "../../../../registry/examples/navigation-menu-demo"
-import { PaginationDemo } from "../../../../registry/examples/pagination-demo"
-import { PopoverDemo } from "../../../../registry/examples/popover-demo"
-import { ProgressDemo } from "../../../../registry/examples/progress-demo"
-import { ProgressSliderDemo } from "../../../../registry/examples/progress-slider-demo"
-import { RadioCardDemo } from "../../../../registry/examples/radio-card-demo"
-import { RadioGroupDemo } from "../../../../registry/examples/radio-group-demo"
-import { ResizableDemo } from "../../../../registry/examples/resizable-demo"
-import { SelectDemo } from "../../../../registry/examples/select-demo"
-import { SheetDemo } from "../../../../registry/examples/sheet-demo"
-import { SidebarDemo } from "../../../../registry/examples/sidebar-demo"
-import { SkeletonDemo } from "../../../../registry/examples/skeleton-demo"
-import { SliderDemo } from "../../../../registry/examples/slider-demo"
-import { SocialButtonDemo } from "../../../../registry/examples/social-button-demo"
-import { SpinnerDemo } from "../../../../registry/examples/spinner-demo"
-import { ScrollAreaDemo } from "../../../../registry/examples/scroll-area-demo"
-import { TagDemo } from "../../../../registry/examples/tag-demo"
-import { TabsDemo } from "../../../../registry/examples/tabs-demo"
-import { TextareaDemo } from "../../../../registry/examples/textarea-demo"
-import { ToastDemo } from "../../../../registry/examples/toast-demo"
-import { ToggleDemo } from "../../../../registry/examples/toggle-demo"
-import { ToolbarDemo } from "../../../../registry/examples/toolbar-demo"
-import { TooltipDemo } from "../../../../registry/examples/tooltip-demo"
-import { HoverCardDemo } from "../../../../registry/examples/hover-card-demo"
-import { ActivityFeedDemo } from "../../../../registry/examples/expanded/activity-feed-demo"
-import { BannerDemo } from "../../../../registry/examples/expanded/banner-demo"
-import { BreadcrumbsDemo } from "../../../../registry/examples/expanded/breadcrumbs-demo"
-import { CatalogComponentsDemo } from "../../../../registry/examples/expanded/catalog-components-demo"
-import { CommandBarDemo } from "../../../../registry/examples/expanded/command-bar-demo"
-import { EmptyStateDemo } from "../../../../registry/examples/expanded/empty-state-demo"
-import { FileUploadDemo } from "../../../../registry/examples/expanded/file-upload-demo"
-import { IconsDemo } from "../../../../registry/examples/expanded/icons-demo"
-import { OnboardingStepDemo } from "../../../../registry/examples/expanded/onboarding-step-demo"
-import { PageHeaderDemo } from "../../../../registry/examples/expanded/page-header-demo"
-import { SlideoutDemo } from "../../../../registry/examples/expanded/slideout-demo"
-import { StepsDemo } from "../../../../registry/examples/expanded/steps-demo"
-import { TableDemo } from "../../../../registry/examples/expanded/table-demo"
-import { TimelineDemo } from "../../../../registry/examples/expanded/timeline-demo"
+import componentContract from "../../../../registry/component-contract.json"
 
 type RegistryFile = {
   source: string
@@ -75,6 +8,7 @@ type RegistryFile = {
 
 export type RegistryLivePreviewComponent = {
   dependencies?: Record<string, string>
+  examples?: string[]
   files?: RegistryFile[]
   parts?: string[]
   registryDependencies?: string[]
@@ -85,105 +19,17 @@ export type RegistryLivePreviewComponent = {
 
 type LivePreviewMode = "example" | "reference"
 
-const livePreviewComponents: Record<string, React.ComponentType> = {
-  accordion: AccordionDemo,
-  alert: AlertDemo,
-  "alert-dialog": AlertDialogDemo,
-  "aspect-ratio": AspectRatioDemo,
-  autocomplete: AutocompleteDemo,
-  attribute: AttributeDemo,
-  avatar: AvatarDemo,
-  badge: BadgeDemo,
-  button: ButtonDemo,
-  "button-group": ButtonGroupDemo,
-  card: CardDemo,
-  carousel: CarouselDemo,
-  chart: ChartDemo,
-  checkbox: CheckboxDemo,
-  collapsible: CollapsibleDemo,
-  command: CommandDemo,
-  "context-menu": ContextMenuDemo,
-  "date-picker": DatePickerDemo,
-  divider: DividerDemo,
-  field: FieldDemo,
-  input: InputDemo,
-  "input-group": InputGroupDemo,
-  "input-otp": InputOTPDemo,
-  kbd: KbdDemo,
-  label: LabelDemo,
-  menu: MenuDemo,
-  menubar: MenubarDemo,
-  modal: ModalDemo,
-  "native-select": NativeSelectDemo,
-  "navigation-menu": NavigationMenuDemo,
-  pagination: PaginationDemo,
-  popover: PopoverDemo,
-  progress: ProgressDemo,
-  "progress-slider": ProgressSliderDemo,
-  "radio-card": RadioCardDemo,
-  "radio-group": RadioGroupDemo,
-  resizable: ResizableDemo,
-  select: SelectDemo,
-  sheet: SheetDemo,
-  sidebar: SidebarDemo,
-  skeleton: SkeletonDemo,
-  "scroll-area": ScrollAreaDemo,
-  slider: SliderDemo,
-  "social-button": SocialButtonDemo,
-  spinner: SpinnerDemo,
-  tag: TagDemo,
-  tabs: TabsDemo,
-  textarea: TextareaDemo,
-  toast: ToastDemo,
-  toggle: ToggleDemo,
-  toolbar: ToolbarDemo,
-  tooltip: TooltipDemo,
-  "hover-card": HoverCardDemo,
-  "activity-feed": ActivityFeedDemo,
-  banner: BannerDemo,
-  breadcrumbs: BreadcrumbsDemo,
-  "file-upload": FileUploadDemo,
-  table: TableDemo,
-  "command-bar": CommandBarDemo,
-  "empty-state": EmptyStateDemo,
-  icons: IconsDemo,
-  "onboarding-step": OnboardingStepDemo,
-  "page-header": PageHeaderDemo,
-  slideout: SlideoutDemo,
-  steps: StepsDemo,
-  timeline: TimelineDemo,
-}
+type PreviewModule = Record<string, unknown>
 
-const capabilityLabels: Record<string, string> = {
-  alignments: "Alignments",
-  breakpoints: "Breakpoints",
-  cardPositions: "Card positions",
-  colors: "Colors",
-  densities: "Densities",
-  features: "Features",
-  indicators: "Indicators",
-  intents: "Intents",
-  itemKinds: "Item kinds",
-  itemTypes: "Item types",
-  labelPositions: "Label positions",
-  layouts: "Layouts",
-  modes: "Modes",
-  orientations: "Orientations",
-  offsets: "Offsets",
-  pointerPositions: "Pointer positions",
-  selectionTypes: "Selection types",
-  shapes: "Shapes",
-  sides: "Sides",
-  sizes: "Sizes",
-  states: "States",
-  styles: "Styles",
-  tones: "Tones",
-  types: "Types",
-  valueModes: "Value modes",
-  variants: "Variants",
-  widths: "Widths",
-}
+const livePreviewLoaders = import.meta.glob(
+  "../../../../registry/examples/**/*.tsx"
+) as Record<string, () => Promise<PreviewModule>>
+const livePreviewComponents = new Map<
+  string,
+  React.LazyExoticComponent<React.ComponentType>
+>()
 
+const capabilityLabels = componentContract.capabilities as Record<string, string>
 const capabilityKeys = Object.keys(capabilityLabels)
 const previewFocusRingInsetComponentIds = new Set([
   "autocomplete",
@@ -203,7 +49,7 @@ export function RegistryLivePreview({
   mode?: LivePreviewMode
   title: string
 }) {
-  const PreviewComponent = livePreviewComponents[componentId]
+  const PreviewComponent = getLivePreviewComponent(component)
 
   if (!PreviewComponent) {
     return (
@@ -226,8 +72,57 @@ export function RegistryLivePreview({
       }
       data-registry-live-preview={componentId}
     >
-      <PreviewComponent />
+      <React.Suspense fallback={<PreviewLoadingState />}>
+        <PreviewComponent />
+      </React.Suspense>
     </div>
+  )
+}
+
+function getLivePreviewComponent(component: RegistryLivePreviewComponent) {
+  for (const examplePath of component.examples || []) {
+    const normalizedPath = examplePath.replace(/\\/g, "/")
+    const sourceKey = Object.keys(livePreviewLoaders).find((key) =>
+      key.replace(/\\/g, "/").endsWith(normalizedPath)
+    )
+
+    if (!sourceKey) {
+      continue
+    }
+
+    const cached = livePreviewComponents.get(sourceKey)
+
+    if (cached) {
+      return cached
+    }
+
+    const PreviewComponent = React.lazy(async () => {
+      const previewModule = await livePreviewLoaders[sourceKey]()
+      const demoExport = Object.entries(previewModule).find(
+        ([name, value]) => name.endsWith("Demo") && typeof value === "function"
+      )?.[1]
+
+      if (!demoExport) {
+        throw new Error(`Registry example ${examplePath} does not export a *Demo component.`)
+      }
+
+      return { default: demoExport as React.ComponentType }
+    })
+
+    livePreviewComponents.set(sourceKey, PreviewComponent)
+    return PreviewComponent
+  }
+
+  return undefined
+}
+
+function PreviewLoadingState() {
+  return (
+    <div
+      aria-label="Loading component preview"
+      className="h-24 w-full animate-pulse rounded-md bg-muted"
+      role="status"
+    />
   )
 }
 

@@ -8,9 +8,9 @@ import {
   parseShadowLayers,
 } from "../playground/shared"
 import {
-  navItems,
+  getNavItem,
+  navGroups,
   pageIcons,
-  tokenPageIds,
   type PlaygroundPage,
 } from "./navigation"
 import type { BrandTheme, RadiusMode, Theme } from "./types"
@@ -405,20 +405,40 @@ export const catalogCssTokenNames = Array.from(
 )
 
 export function OverviewPage() {
-  const tokenPages = navItems.filter((item) => tokenPageIds.has(item.id))
-  const componentPages = navItems.filter(
-    (item) => item.id !== "overview" && !tokenPageIds.has(item.id)
-  )
+  const overviewGroups = navGroups
+    .map((group) => ({
+      title: group.title,
+      items: group.pages
+        .filter((page) => page !== "overview")
+        .map(getNavItem),
+    }))
+    .filter((group) => group.items.length > 0)
 
   return (
     <section id="overview" className="pb-8">
       <PageLead
-        title="Playground Pages"
-        description="Dedicated inspection pages for Banhaten tokens and components, with visual previews, raw token values, and computed CSS readouts."
+        title="Banhaten Design System"
+        description="Arabic and English-first React components built from one canonical token contract, with inherited RTL behavior, source installation, accessible interaction, and explicit launch-quality evidence."
       />
 
-      <OverviewLinkGrid title="Token Pages" items={tokenPages} />
-      <OverviewLinkGrid title="Component Pages" items={componentPages} />
+      <section className="border-b border-border py-8 first:pt-5">
+        <SectionHeader
+          title="Quick Start"
+          description="Initialize a React project, install only the source components you need, then review changes safely before updating."
+        />
+        <div className="mt-5 grid gap-4 lg:grid-cols-2">
+          <pre className="overflow-x-auto rounded-md border border-border bg-card p-4 text-sm"><code>{`npx banhaten init\nnpx banhaten add button input select`}</code></pre>
+          <div className="rounded-md border border-border bg-card p-4 text-sm leading-6 text-muted-foreground">
+            <p><strong className="text-foreground">Token rule:</strong> distributable components consume Banhaten variables only.</p>
+            <p className="mt-2"><strong className="text-foreground">Update rule:</strong> <code>banhaten diff</code> shows a unified diff and local edits require explicit <code>--force</code>.</p>
+            <p className="mt-2"><strong className="text-foreground">Contrast rule:</strong> current color values are preserved and every failing combination is documented on Color Contrast.</p>
+          </div>
+        </div>
+      </section>
+
+      {overviewGroups.map((group) => (
+        <OverviewLinkGrid key={group.title} title={group.title} items={group.items} />
+      ))}
     </section>
   )
 }
@@ -469,6 +489,17 @@ export function ColorsPage({
   tokens: Record<string, string>
 }) {
   const modes = tokenCatalog.modes.color
+  const [query, setQuery] = React.useState("")
+  const total = modes.reduce(
+    (count, mode) =>
+      count + Object.keys(tokenCatalog.tokens.colorMode[mode] || {}).length,
+    0
+  )
+  const filteredTotal = modes.reduce(
+    (count, mode) =>
+      count + filterTokenEntries(tokenEntries(tokenCatalog.tokens.colorMode[mode] || {}), query).length,
+    0
+  )
 
   return (
     <section id="colors" className="pb-8">
@@ -483,18 +514,24 @@ export function ColorsPage({
           ["Modes", modes.join(", ")],
           [
             "Tokens",
-            `${modes.reduce(
-              (count, mode) =>
-                count + Object.keys(tokenCatalog.tokens.colorMode[mode] || {}).length,
-              0
-            )} color values`,
+            `${total} color values`,
           ],
         ]}
       />
 
+      <TokenSearchField
+        filteredCount={filteredTotal}
+        query={query}
+        totalCount={total}
+        onQueryChange={setQuery}
+      />
+
       <div className="mt-8 grid gap-10">
         {modes.map((mode) => {
-          const entries = tokenEntries(tokenCatalog.tokens.colorMode[mode] || {})
+          const entries = filterTokenEntries(
+            tokenEntries(tokenCatalog.tokens.colorMode[mode] || {}),
+            query
+          )
           const groups = groupCatalogTokens(entries, (path) =>
             getTokenCategory(path)
           )
@@ -539,11 +576,13 @@ export function ColorsPage({
 }
 
 export function SpacingPage({ tokens }: { tokens: Record<string, string> }) {
-  const entries = sortedNumericTokens(
+  const [query, setQuery] = React.useState("")
+  const allEntries = sortedNumericTokens(
     tokenEntries(tokenCatalog.tokens.numbers).filter((token) =>
       token.path.startsWith("space/")
     )
   )
+  const entries = filterTokenEntries(allEntries, query)
 
   return (
     <section id="spacing" className="pb-8">
@@ -555,10 +594,12 @@ export function SpacingPage({ tokens }: { tokens: Record<string, string> }) {
       <TokenSummaryGrid
         items={[
           ["Source", "Numbers.zip"],
-          ["Scale", `${entries.length} spacing steps`],
-          ["Range", `${entries[0]?.value ?? 0}px - ${entries.at(-1)?.value ?? 0}px`],
+          ["Scale", `${allEntries.length} spacing steps`],
+          ["Range", `${allEntries[0]?.value ?? 0}px - ${allEntries.at(-1)?.value ?? 0}px`],
         ]}
       />
+
+      <TokenSearchField filteredCount={entries.length} query={query} totalCount={allEntries.length} onQueryChange={setQuery} />
 
       <div className="mt-8 grid gap-3">
         {entries.map((token) => (
@@ -570,11 +611,13 @@ export function SpacingPage({ tokens }: { tokens: Record<string, string> }) {
 }
 
 export function OpacityPage({ tokens }: { tokens: Record<string, string> }) {
-  const entries = sortedNumericTokens(
+  const [query, setQuery] = React.useState("")
+  const allEntries = sortedNumericTokens(
     tokenEntries(tokenCatalog.tokens.numbers).filter((token) =>
       token.path.startsWith("opacity/")
     )
   )
+  const entries = filterTokenEntries(allEntries, query)
 
   return (
     <section id="opacity" className="pb-8">
@@ -586,10 +629,12 @@ export function OpacityPage({ tokens }: { tokens: Record<string, string> }) {
       <TokenSummaryGrid
         items={[
           ["Source", "Numbers.zip"],
-          ["Scale", `${entries.length} opacity steps`],
-          ["Range", `${entries[0]?.value ?? 0}% - ${entries.at(-1)?.value ?? 0}%`],
+          ["Scale", `${allEntries.length} opacity steps`],
+          ["Range", `${allEntries[0]?.value ?? 0}% - ${allEntries.at(-1)?.value ?? 0}%`],
         ]}
       />
+
+      <TokenSearchField filteredCount={entries.length} query={query} totalCount={allEntries.length} onQueryChange={setQuery} />
 
       <div className="mt-8 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
         {entries.map((token) => (
@@ -608,6 +653,16 @@ export function RadiusTokensPage({
   tokens: Record<string, string>
 }) {
   const modes = tokenCatalog.modes.radius
+  const [query, setQuery] = React.useState("")
+  const total = modes.reduce(
+    (count, mode) => count + Object.keys(tokenCatalog.tokens.radius[mode] || {}).length,
+    0
+  )
+  const filteredTotal = modes.reduce(
+    (count, mode) =>
+      count + filterTokenEntries(tokenEntries(tokenCatalog.tokens.radius[mode] || {}), query).length,
+    0
+  )
 
   return (
     <section id="radius" className="pb-8">
@@ -624,11 +679,14 @@ export function RadiusTokensPage({
         ]}
       />
 
+      <TokenSearchField filteredCount={filteredTotal} query={query} totalCount={total} onQueryChange={setQuery} />
+
       <div className="mt-8 grid gap-10">
         {modes.map((mode) => {
-          const entries = sortedNumericTokens(
-            tokenEntries(tokenCatalog.tokens.radius[mode] || {})
-          )
+          const entries = sortedNumericTokens(filterTokenEntries(
+            tokenEntries(tokenCatalog.tokens.radius[mode] || {}),
+            query
+          ))
           const groups = groupCatalogTokens(entries, (path) =>
             getTokenCategory(path)
           )
@@ -682,7 +740,18 @@ export function RadiusTokensPage({
 }
 
 export function ShadowsPage({ tokens }: { tokens: Record<string, string> }) {
-  const groups = groupShadowFamilies()
+  const [query, setQuery] = React.useState("")
+  const normalizedQuery = query.trim().toLowerCase()
+  const filteredShadows = shadowFamilies.filter((shadow) =>
+    [shadow.title, shadow.token, shadow.usage, ...(shadow.aliases || []).map((alias) => alias.token)]
+      .join(" ")
+      .toLowerCase()
+      .includes(normalizedQuery)
+  )
+  const filteredNoElevation = noElevationShadowAliases.filter((alias) =>
+    `${alias.token} ${alias.description || ""}`.toLowerCase().includes(normalizedQuery)
+  )
+  const groups = groupShadowFamilies(filteredShadows)
   const coreShadowCount = shadowFamilies.filter(
     (shadow) =>
       shadow.group === "General Shadow Scale" ||
@@ -710,6 +779,13 @@ export function ShadowsPage({ tokens }: { tokens: Record<string, string> }) {
         ]}
       />
 
+      <TokenSearchField
+        filteredCount={filteredShadows.length + filteredNoElevation.length}
+        query={query}
+        totalCount={shadowFamilies.length + noElevationShadowAliases.length}
+        onQueryChange={setQuery}
+      />
+
       <div className="mt-8 grid gap-8">
         {groups.map((group) => (
           <CatalogTokenGroup
@@ -731,11 +807,11 @@ export function ShadowsPage({ tokens }: { tokens: Record<string, string> }) {
         ))}
 
         <CatalogTokenGroup
-          count={noElevationShadowAliases.length}
+          count={filteredNoElevation.length}
           title="No Elevation"
         >
           <div className="grid gap-4 lg:grid-cols-3">
-            {noElevationShadowAliases.map((alias) => (
+            {filteredNoElevation.map((alias) => (
               <NoElevationShadowCard
                 key={alias.token}
                 alias={alias}
@@ -757,6 +833,16 @@ export function ThemesPage({
   tokens: Record<string, string>
 }) {
   const modes = tokenCatalog.modes.theme
+  const [query, setQuery] = React.useState("")
+  const total = modes.reduce(
+    (count, mode) => count + Object.keys(tokenCatalog.tokens.theme[mode] || {}).length,
+    0
+  )
+  const filteredTotal = modes.reduce(
+    (count, mode) =>
+      count + filterTokenEntries(tokenEntries(tokenCatalog.tokens.theme[mode] || {}), query).length,
+    0
+  )
 
   return (
     <section id="themes" className="pb-8">
@@ -773,9 +859,14 @@ export function ThemesPage({
         ]}
       />
 
+      <TokenSearchField filteredCount={filteredTotal} query={query} totalCount={total} onQueryChange={setQuery} />
+
       <div className="mt-8 grid gap-10">
         {modes.map((mode) => {
-          const entries = tokenEntries(tokenCatalog.tokens.theme[mode] || {})
+          const entries = filterTokenEntries(
+            tokenEntries(tokenCatalog.tokens.theme[mode] || {}),
+            query
+          )
           const groups = groupCatalogTokens(entries, getThemeColorCategory)
 
           return (
@@ -823,6 +914,37 @@ function TokenSummaryGrid({ items }: { items: [string, string][] }) {
       {items.map(([label, value]) => (
         <TypographySummaryItem key={label} label={label} value={value} />
       ))}
+    </div>
+  )
+}
+
+function TokenSearchField({
+  filteredCount,
+  onQueryChange,
+  query,
+  totalCount,
+}: {
+  filteredCount: number
+  onQueryChange: (query: string) => void
+  query: string
+  totalCount: number
+}) {
+  return (
+    <div className="mt-6 flex flex-wrap items-center gap-3 rounded-md border border-border bg-card p-3">
+      <label className="min-w-[min(100%,20rem)] flex-1">
+        <span className="sr-only">Search tokens</span>
+        <input
+          aria-label="Search tokens"
+          className="h-9 w-full rounded-[var(--bh-control-default)] border border-border bg-background px-3 text-sm outline-none placeholder:text-muted-foreground focus-visible:shadow-[var(--shadow-input-focus-ring)]"
+          placeholder="Search by token, value, alias, or CSS variable"
+          type="search"
+          value={query}
+          onChange={(event) => onQueryChange(event.target.value)}
+        />
+      </label>
+      <p aria-live="polite" className="text-xs text-muted-foreground">
+        {filteredCount} of {totalCount} tokens
+      </p>
     </div>
   )
 }
@@ -1116,6 +1238,7 @@ function ShadowFamilyCard({
       <div className="rounded-md bg-muted px-3 py-2 font-mono text-[11px] leading-5 text-muted-foreground [overflow-wrap:anywhere]">
         {cssValue}
       </div>
+      <TokenCssLine computedValue={value} cssVar={shadow.token} compact />
 
       {shadow.aliases?.length ? (
         <div className="grid gap-2 border-t border-border pt-4">
@@ -1178,6 +1301,7 @@ function NoElevationShadowCard({
       <div className="rounded-md bg-muted px-3 py-2 font-mono text-[11px] leading-5 text-muted-foreground [overflow-wrap:anywhere]">
         {value || "-"}
       </div>
+      <TokenCssLine computedValue={value} cssVar={alias.token} compact />
     </article>
   )
 }
@@ -1227,10 +1351,10 @@ function getShadowPreviewClassName(preview: ShadowPreviewType) {
   return `${base} h-16 w-24 rounded-[var(--bh-radius-lg-8)]`
 }
 
-function groupShadowFamilies() {
+function groupShadowFamilies(families: readonly ShadowFamily[] = shadowFamilies) {
   const grouped = new Map<string, ShadowFamily[]>()
 
-  shadowFamilies.forEach((shadow) => {
+  families.forEach((shadow) => {
     grouped.set(shadow.group, [...(grouped.get(shadow.group) || []), shadow])
   })
 
@@ -1253,16 +1377,37 @@ function TokenCssLine({
   computedValue?: string
   cssVar: string
 }) {
+  const [copied, setCopied] = React.useState(false)
+
+  async function handleCopy() {
+    await copyTextToClipboard(`var(${cssVar})`)
+    setCopied(true)
+    window.setTimeout(() => setCopied(false), 1500)
+  }
+
   return (
     <div className={compact ? "mt-1 text-xs" : "mt-3 grid gap-1 text-xs"}>
-      <p className="truncate text-muted-foreground" title={cssVar}>
-        {cssVar}
-      </p>
+      <div className="flex min-w-0 items-center gap-2">
+        <code className="min-w-0 flex-1 truncate text-muted-foreground" title={cssVar}>
+          {cssVar}
+        </code>
+        <button
+          aria-label={`Copy var(${cssVar})`}
+          className="shrink-0 rounded-[var(--bh-control-default)] px-2 py-1 font-medium text-[var(--bh-content-brand-default)] outline-none hover:bg-accent focus-visible:shadow-[var(--shadow-button-focus)]"
+          type="button"
+          onClick={handleCopy}
+        >
+          {copied ? "Copied" : "Copy"}
+        </button>
+      </div>
       {computedValue && (
         <p className="truncate text-muted-foreground" title={computedValue}>
           CSS {computedValue}
         </p>
       )}
+      <p className="truncate text-muted-foreground" title={`var(${cssVar})`}>
+        Use <code>var({cssVar})</code>
+      </p>
     </div>
   )
 }
@@ -1286,6 +1431,36 @@ function tokenEntries(group: TokenGroup): CatalogToken[] {
     alias: token.alias,
     cssVar: toCssCustomProperty(path),
   }))
+}
+
+function filterTokenEntries(entries: CatalogToken[], query: string) {
+  const normalized = query.trim().toLowerCase()
+  if (!normalized) return entries
+
+  return entries.filter((token) =>
+    [token.path, token.cssVar, token.value, token.alias]
+      .filter((value) => value !== undefined && value !== null)
+      .join(" ")
+      .toLowerCase()
+      .includes(normalized)
+  )
+}
+
+async function copyTextToClipboard(value: string) {
+  if (navigator.clipboard?.writeText) {
+    await navigator.clipboard.writeText(value)
+    return
+  }
+
+  const textarea = document.createElement("textarea")
+  textarea.value = value
+  textarea.setAttribute("readonly", "")
+  textarea.style.position = "fixed"
+  textarea.style.opacity = "0"
+  document.body.append(textarea)
+  textarea.select()
+  document.execCommand("copy")
+  textarea.remove()
 }
 
 function groupCatalogTokens(

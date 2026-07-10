@@ -6,8 +6,10 @@ import {
   CircleDotIcon,
   LanguagesIcon,
   MoonIcon,
+  SearchIcon,
   SunIcon,
 } from "lucide-react"
+import packageManifest from "../../package.json"
 
 import { Button } from "@/components/ui/button"
 import { Select, SelectMenuItem } from "@/components/ui/select"
@@ -71,9 +73,13 @@ export function App() {
   const [arabicFont, setArabicFont] = React.useState<ArabicFont>(() =>
     getInitialArabicFont()
   )
+  const [navQuery, setNavQuery] = React.useState("")
   const page = usePlaygroundPage()
   const isFullCanvas = isFullCanvasPage(page)
-  const filteredNavGroups = React.useMemo(() => getFilteredNavGroups(""), [])
+  const filteredNavGroups = React.useMemo(
+    () => getFilteredNavGroups(navQuery),
+    [navQuery]
+  )
 
   useDocumentMode(
     theme,
@@ -102,8 +108,18 @@ export function App() {
   const activeNavItem = getNavItem(page)
   const showDocsToc = shouldShowDocsToc(page)
 
+  React.useEffect(() => {
+    document.title = `${activeNavItem.label} – Banhaten design system`
+  }, [activeNavItem.label])
+
   return (
     <div className="min-h-screen bg-background text-foreground">
+      <a
+        className="fixed start-4 top-4 z-[var(--bh-z-overlay)] -translate-y-[calc(100%+var(--bh-space-4xl-20))] rounded-[var(--bh-control-default)] bg-[var(--bh-bg-raised)] px-[var(--bh-space-3xl-16)] py-[var(--bh-space-lg-10)] text-sm font-medium text-[var(--bh-content-default)] shadow-[var(--shadow-button-focus)] transition-transform focus:translate-y-0"
+        href="#main-content"
+      >
+        Skip to main content
+      </a>
       <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/75">
         <div className="flex h-14 w-full items-center gap-4 px-4 lg:px-6">
           <a
@@ -151,6 +167,28 @@ export function App() {
       >
         {!isFullCanvas && (
           <aside className="border-b border-border bg-background px-4 py-4 lg:sticky lg:top-14 lg:h-[calc(100vh-3.5rem)] lg:overflow-y-auto lg:border-b-0 lg:border-e lg:px-6 lg:py-5">
+            <label className="relative mb-4 block">
+              <span className="sr-only">Search documentation</span>
+              <SearchIcon
+                aria-hidden="true"
+                className="pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+              />
+              <input
+                aria-label="Search documentation"
+                className="h-9 w-full rounded-[var(--bh-control-default)] border border-border bg-background ps-9 pe-3 text-sm text-foreground outline-none placeholder:text-muted-foreground focus-visible:shadow-[var(--shadow-input-focus-ring)]"
+                placeholder="Search pages and components"
+                type="search"
+                value={navQuery}
+                onChange={(event) => setNavQuery(event.target.value)}
+              />
+            </label>
+
+            {filteredNavGroups.length === 0 ? (
+              <p className="rounded-md border border-border bg-muted/25 p-3 text-sm text-muted-foreground">
+                No documentation pages match “{navQuery}”.
+              </p>
+            ) : null}
+
             <details className="group lg:hidden">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-md border border-border bg-muted/25 px-3 py-2 text-sm [&::-webkit-details-marker]:hidden">
                 <span className="flex min-w-0 items-center gap-2">
@@ -186,12 +224,18 @@ export function App() {
                 />
               ))}
             </nav>
+
+            <p className="mt-6 border-t border-border pt-4 text-xs text-muted-foreground">
+              Banhaten v{packageManifest.version} · Launch candidate
+            </p>
           </aside>
         )}
 
         <main
           className={getMainContentClassName(page)}
           data-docs-content="true"
+          id="main-content"
+          tabIndex={-1}
         >
           <div
             className={
@@ -248,12 +292,19 @@ function DisplaySettingsMenu({
 }) {
   const [open, setOpen] = React.useState(false)
   const rootRef = React.useRef<HTMLDivElement>(null)
+  const panelRef = React.useRef<HTMLDivElement>(null)
+  const triggerRef = React.useRef<HTMLButtonElement>(null)
   const panelId = React.useId()
+  const panelTitleId = React.useId()
   const activeEnglishFont = getEnglishFontOption(englishFont)
   const activeArabicFont = getArabicFontOption(arabicFont)
 
   React.useEffect(() => {
     if (!open) return
+
+    const focusFrame = window.requestAnimationFrame(() => {
+      getDialogFocusableElements(panelRef.current)[0]?.focus()
+    })
 
     function handlePointerDown(event: PointerEvent) {
       const target = event.target
@@ -267,7 +318,13 @@ function DisplaySettingsMenu({
 
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
+        event.preventDefault()
         setOpen(false)
+        return
+      }
+
+      if (event.key === "Tab") {
+        keepFocusInsideDialog(event, panelRef.current)
       }
     }
 
@@ -275,8 +332,10 @@ function DisplaySettingsMenu({
     document.addEventListener("keydown", handleKeyDown)
 
     return () => {
+      window.cancelAnimationFrame(focusFrame)
       document.removeEventListener("pointerdown", handlePointerDown)
       document.removeEventListener("keydown", handleKeyDown)
+      triggerRef.current?.focus()
     }
   }, [open])
 
@@ -288,14 +347,10 @@ function DisplaySettingsMenu({
         aria-haspopup="dialog"
         aria-label="Customize settings"
         className="shrink-0 justify-between px-3"
+        ref={triggerRef}
         size="sm"
         title="Customize settings"
         variant="outline"
-        onMouseDown={(event) => {
-          if (event.button === 0) {
-            event.preventDefault()
-          }
-        }}
         onClick={() => setOpen((value) => !value)}
       >
         <span className="min-w-0 px-1">Customize</span>
@@ -316,16 +371,21 @@ function DisplaySettingsMenu({
 
       {open ? (
         <div
-          aria-label="Customize settings"
+          aria-labelledby={panelTitleId}
+          aria-modal="true"
           className="fixed inset-x-4 top-14 z-50 max-h-[calc(100vh-var(--bh-space-8xl-64))] w-auto max-w-none overflow-y-auto rounded-[var(--bh-menu-radius)] bg-[var(--bh-menu-bg)] shadow-[var(--shadow-menu)] sm:absolute sm:inset-x-auto sm:end-0 sm:top-[calc(100%+var(--bh-space-xs-4))] sm:max-h-[min(80vh,42rem)] sm:w-[calc(100vw-var(--bh-space-6xl-32))] sm:max-w-[25rem]"
           data-display-panel="true"
           id={panelId}
+          ref={panelRef}
           role="dialog"
         >
           <div className="grid w-full gap-4 p-4">
             <div className="flex min-w-0 items-start justify-between gap-3">
               <div className="min-w-0">
-                <h2 className="truncate text-sm font-semibold text-[var(--bh-content-default)]">
+                <h2
+                  className="truncate text-sm font-semibold text-[var(--bh-content-default)]"
+                  id={panelTitleId}
+                >
                   Customize
                 </h2>
                 <p className="mt-0.5 truncate text-xs text-[var(--bh-content-subtle)]">
@@ -449,6 +509,44 @@ function DisplaySettingsMenu({
       ) : null}
     </div>
   )
+}
+
+const dialogFocusableSelector = [
+  "a[href]",
+  "button:not(:disabled)",
+  "input:not(:disabled)",
+  "select:not(:disabled)",
+  "textarea:not(:disabled)",
+  "[tabindex]:not([tabindex='-1'])",
+].join(",")
+
+function getDialogFocusableElements(dialog: HTMLElement | null) {
+  if (!dialog) return []
+
+  return [...dialog.querySelectorAll<HTMLElement>(dialogFocusableSelector)].filter(
+    (element) => !element.hasAttribute("hidden") && element.getAttribute("aria-hidden") !== "true"
+  )
+}
+
+function keepFocusInsideDialog(event: KeyboardEvent, dialog: HTMLElement | null) {
+  const focusable = getDialogFocusableElements(dialog)
+  if (focusable.length === 0) {
+    event.preventDefault()
+    dialog?.focus()
+    return
+  }
+
+  const first = focusable[0]
+  const last = focusable[focusable.length - 1]
+  const active = document.activeElement
+
+  if (event.shiftKey && (active === first || !dialog?.contains(active))) {
+    event.preventDefault()
+    last?.focus()
+  } else if (!event.shiftKey && (active === last || !dialog?.contains(active))) {
+    event.preventDefault()
+    first?.focus()
+  }
 }
 
 function isSelectMenuPointerEvent(event: PointerEvent) {

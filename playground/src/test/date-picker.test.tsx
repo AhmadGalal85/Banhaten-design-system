@@ -129,10 +129,56 @@ it("normalizes controlled RTL date ranges without losing inherited direction", (
     "dir",
     "rtl"
   )
-  expect(container.querySelector('[data-slot="range-calendar"]')).toHaveAttribute(
+  expect(document.querySelector('[data-slot="range-calendar"]')).toHaveAttribute(
     "dir",
     "rtl"
   )
   expect(cell("July 15")).toHaveAttribute("aria-selected", "true")
   expect(cell("August 23")).toHaveAttribute("aria-selected", "true")
+})
+
+it("inherits RTL from an ancestor when no direction prop is supplied", () => {
+  render(
+    <div dir="rtl">
+      <DatePicker defaultOpen placeholder="Inherited direction" />
+    </div>
+  )
+
+  const picker = screen.getByRole("button", { name: "Inherited direction" })
+    .closest('[data-slot="date-picker"]')
+  const calendar = document.querySelector('[data-slot="calendar"]')
+
+  expect(picker).not.toHaveAttribute("dir")
+  expect(picker?.closest("[dir]")).toHaveAttribute("dir", "rtl")
+  expect(calendar).not.toHaveAttribute("dir")
+  expect(calendar?.closest("[dir]")).toHaveAttribute("dir", "rtl")
+})
+
+it("opens on the current month without inventing a selected date or time row", () => {
+  const now = new Date()
+  const currentMonth = new Intl.DateTimeFormat(undefined, {
+    month: "long",
+    year: "numeric",
+  }).format(now)
+  const { container } = render(<Calendar />)
+
+  expect(screen.getByText(currentMonth)).toBeInTheDocument()
+  expect(container.querySelector('[aria-selected="true"]')).toBeNull()
+  expect(container.querySelector('[data-slot="calendar-time"]')).toBeNull()
+})
+
+it("default range presets select real ranges relative to today", () => {
+  const onSelect = vi.fn()
+  const today = new Date()
+  const expectedTo = new Date(today.getFullYear(), today.getMonth(), today.getDate())
+  const expectedFrom = new Date(expectedTo)
+  expectedFrom.setDate(expectedFrom.getDate() - 6)
+
+  render(<RangeCalendar onSelect={onSelect} type="double-with-presets" />)
+  fireEvent.click(screen.getByRole("button", { name: "Last 7 days" }))
+
+  expect(onSelect).toHaveBeenCalledWith({
+    from: expectedFrom,
+    to: expectedTo,
+  })
 })

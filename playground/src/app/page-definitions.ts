@@ -10,6 +10,7 @@ import {
   ComponentIcon,
   DatabaseIcon,
   FileCheckIcon,
+  FlaskConicalIcon,
   GaugeIcon,
   Grid2X2Icon,
   ImageIcon,
@@ -30,7 +31,7 @@ import {
   UploadIcon,
 } from "lucide-react"
 
-export type StaticPageGroup = "Foundation" | "Components"
+export type StaticPageGroup = "Foundation" | "Components" | "Patterns" | "Lab"
 export type StaticPageKind =
   | "background-index"
   | "component"
@@ -57,6 +58,7 @@ export type StaticPageDefinition = {
   href: string
   icon: React.ElementType
   id: string
+  installable?: boolean
   kind: StaticPageKind
   label: string
   layout?: StaticPageLayout
@@ -66,6 +68,8 @@ export type StaticPageDefinition = {
 export const staticPageGroupDefinitions = [
   { icon: LayersIcon, id: "Foundation", title: "Foundation" },
   { icon: ComponentIcon, id: "Components", title: "Components" },
+  { icon: BlocksIcon, id: "Patterns", title: "Patterns" },
+  { icon: FlaskConicalIcon, id: "Lab", title: "Lab" },
 ] as const satisfies readonly {
   icon: React.ElementType
   id: StaticPageGroup
@@ -84,7 +88,7 @@ export const staticPageDefinitions = [
   },
   {
     aliases: ["componentmatrix", "comparison", "coverage", "roadmap", "matrix"],
-    group: "Foundation",
+    group: "Lab",
     href: "#component-matrix",
     icon: DatabaseIcon,
     id: "component-matrix",
@@ -100,6 +104,16 @@ export const staticPageDefinitions = [
     id: "colors",
     kind: "token",
     label: "Colors",
+  },
+  {
+    aliases: ["contrast", "color-accessibility", "wcag-colors"],
+    group: "Foundation",
+    href: "#color-contrast",
+    icon: BadgeCheckIcon,
+    id: "color-contrast",
+    kind: "token",
+    label: "Color Contrast",
+    layout: { wideContent: true },
   },
   {
     aliases: ["space", "numbers"],
@@ -147,7 +161,7 @@ export const staticPageDefinitions = [
   },
   {
     aliases: ["themetest", "examples"],
-    group: "Foundation",
+    group: "Lab",
     href: "#theme-test",
     icon: PaletteIcon,
     id: "theme-test",
@@ -157,7 +171,7 @@ export const staticPageDefinitions = [
   },
   {
     aliases: ["themelab"],
-    group: "Foundation",
+    group: "Lab",
     href: "#theme-lab",
     icon: PaletteIcon,
     id: "theme-lab",
@@ -188,6 +202,7 @@ export const staticPageDefinitions = [
     href: "#icons",
     icon: Code2Icon,
     id: "icons",
+    installable: false,
     kind: "new-component",
     label: "Icons",
     layout: { mainPadding: "inline-none", wideContent: true },
@@ -209,7 +224,7 @@ export const staticPageDefinitions = [
   },
   {
     aliases: ["activity", "feed"],
-    group: "Components",
+    group: "Patterns",
     href: "#activity-feed",
     icon: ActivityIcon,
     id: "activity-feed",
@@ -284,7 +299,7 @@ export const staticPageDefinitions = [
     label: "Badge",
   },
   {
-    group: "Components",
+    group: "Patterns",
     href: "#banner",
     icon: BadgeCheckIcon,
     id: "banner",
@@ -299,7 +314,7 @@ export const staticPageDefinitions = [
   },
   {
     aliases: ["catalog", "catalog-components", "catalogcomponents", "breadcrumb"],
-    group: "Components",
+    group: "Patterns",
     href: "#breadcrumbs",
     icon: LayersIcon,
     id: "breadcrumbs",
@@ -368,7 +383,7 @@ export const staticPageDefinitions = [
   },
   {
     aliases: ["commandbar"],
-    group: "Components",
+    group: "Patterns",
     href: "#command-bar",
     icon: CommandIcon,
     id: "command-bar",
@@ -410,7 +425,7 @@ export const staticPageDefinitions = [
   },
   {
     aliases: ["empty", "empty-result", "emptyresult", "result", "no-results"],
-    group: "Components",
+    group: "Patterns",
     href: "#empty-state",
     icon: SearchIcon,
     id: "empty-state",
@@ -442,7 +457,7 @@ export const staticPageDefinitions = [
   },
   {
     aliases: ["fileupload", "upload"],
-    group: "Components",
+    group: "Patterns",
     href: "#file-upload",
     icon: UploadIcon,
     id: "file-upload",
@@ -463,6 +478,15 @@ export const staticPageDefinitions = [
     id: "input",
     kind: "component",
     label: "Input",
+  },
+  {
+    aliases: ["list-item", "listitem", "row"],
+    group: "Components",
+    href: "#item",
+    icon: LayersIcon,
+    id: "item",
+    kind: "component",
+    label: "Item",
   },
   {
     aliases: ["inputgroup", "input-addon", "input-addons"],
@@ -582,7 +606,7 @@ export const staticPageDefinitions = [
   },
   {
     aliases: ["onboarding", "onboardingstep"],
-    group: "Components",
+    group: "Patterns",
     href: "#onboarding-step",
     icon: FileCheckIcon,
     id: "onboarding-step",
@@ -606,7 +630,7 @@ export const staticPageDefinitions = [
   },
   {
     aliases: ["pageheader", "header"],
-    group: "Components",
+    group: "Patterns",
     href: "#page-header",
     icon: LayersIcon,
     id: "page-header",
@@ -720,7 +744,7 @@ export const staticPageDefinitions = [
   },
   {
     aliases: ["slide-out", "drawer"],
-    group: "Components",
+    group: "Patterns",
     href: "#slideout",
     icon: LayersIcon,
     id: "slideout",
@@ -762,7 +786,7 @@ export const staticPageDefinitions = [
   },
   {
     aliases: ["step"],
-    group: "Components",
+    group: "Patterns",
     href: "#steps",
     icon: ActivityIcon,
     id: "steps",
@@ -777,7 +801,7 @@ export const staticPageDefinitions = [
   },
   {
     aliases: ["tables"],
-    group: "Components",
+    group: "Patterns",
     href: "#table",
     icon: TablePropertiesIcon,
     id: "table",
@@ -827,7 +851,7 @@ export const staticPageDefinitions = [
     label: "Toast",
   },
   {
-    group: "Components",
+    group: "Patterns",
     href: "#timeline",
     icon: ActivityIcon,
     id: "timeline",

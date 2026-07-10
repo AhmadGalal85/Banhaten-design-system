@@ -21,7 +21,7 @@ import { RegistryComponentDocs } from "./shared/registry-docs"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
-  Menu,
+  MenuPreview,
   MenuCaption,
   MenuItem,
   MenuItemAction,
@@ -142,7 +142,7 @@ function MenuCompactPreview({ direction }: { direction: MenuDirection }) {
 
   return (
     <div dir={direction}>
-      <Menu aria-label={`${direction} compact menu`}>
+      <MenuPreview aria-label={`${direction} compact menu`}>
         <MenuLabel label={labels.menu} />
         <MenuItem>
           <MenuItemIcon>
@@ -207,7 +207,7 @@ function MenuCompactPreview({ direction }: { direction: MenuDirection }) {
             <MenuItemTitle>{labels.archive}</MenuItemTitle>
           </MenuItemText>
         </MenuItem>
-      </Menu>
+      </MenuPreview>
     </div>
   )
 }
@@ -234,7 +234,7 @@ function MenuMatrixRow({
       </div>
       <div className="grid min-w-0 gap-2 overflow-x-auto rounded-md bg-background p-3">
         {states.map((state) => (
-          <MenuPreview
+          <MenuItemPreview
             key={`${direction}-${kind}-${state.id}`}
             dataAudit
             direction={direction}
@@ -247,7 +247,7 @@ function MenuMatrixRow({
   )
 }
 
-function MenuPreview({
+function MenuItemPreview({
   dataAudit = false,
   direction,
   kind,
@@ -271,7 +271,7 @@ function MenuPreview({
   if (kind === "label") {
     return (
       <div dir={direction}>
-        <Menu aria-label={`${direction} label menu`} width="action">
+        <MenuPreview aria-label={`${direction} label menu`} width="action">
           <MenuLabel
             {...auditProps}
             data-kind="label"
@@ -279,7 +279,7 @@ function MenuPreview({
             caption="Caption"
             label="Label"
           />
-        </Menu>
+        </MenuPreview>
       </div>
     )
   }
@@ -287,7 +287,7 @@ function MenuPreview({
   if (kind === "caption") {
     return (
       <div dir={direction}>
-        <Menu aria-label={`${direction} caption menu`} width="action">
+        <MenuPreview aria-label={`${direction} caption menu`} width="action">
           <MenuCaption
             {...auditProps}
             data-kind="caption"
@@ -295,7 +295,7 @@ function MenuPreview({
           >
             Lorem ipsum dolor sit amet
           </MenuCaption>
-        </Menu>
+        </MenuPreview>
       </div>
     )
   }
@@ -303,20 +303,20 @@ function MenuPreview({
   if (kind === "divider") {
     return (
       <div dir={direction}>
-        <Menu aria-label={`${direction} divider menu`}>
+        <MenuPreview aria-label={`${direction} divider menu`}>
           <MenuSeparator
             {...auditProps}
             data-kind="divider"
             data-state="default"
           />
-        </Menu>
+        </MenuPreview>
       </div>
     )
   }
 
   return (
     <div dir={direction}>
-      <Menu aria-label={`${direction} ${kind} menu`} width={getMenuWidth(kind)}>
+      <MenuPreview aria-label={`${direction} ${kind} menu`} width={getMenuWidth(kind)}>
         <MenuItem
           {...auditProps}
           disabled={isDisabled}
@@ -369,7 +369,7 @@ function MenuPreview({
             </>
           )}
         </MenuItem>
-      </Menu>
+      </MenuPreview>
     </div>
   )
 }

@@ -41,6 +41,10 @@ const packageEntryAliases = [
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  build: {
+    chunkSizeWarningLimit: 550,
+    manifest: true,
+  },
   resolve: {
     alias: [
       ...packageEntryAliases.map(([packageName, entrypoint]) => ({

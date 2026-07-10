@@ -1,86 +1,106 @@
+import * as React from "react"
 import type { ReactNode } from "react"
 
-import { NewComponentsPage } from "../new-components-page"
-import { AccordionPage as AccordionComponentPage } from "../pages/AccordionPage"
-import { AlertDialogPage as AlertDialogComponentPage } from "../pages/AlertDialogPage"
-import { AlertPage as AlertComponentPage } from "../pages/AlertPage"
-import { AspectRatioPage as AspectRatioComponentPage } from "../pages/AspectRatioPage"
-import { AutocompletePage as AutocompleteComponentPage } from "../pages/AutocompletePage"
-import { AssetsPage } from "../pages/AssetsPage"
-import { AttributePage as AttributeComponentPage } from "../pages/AttributePage"
-import { AvatarPage as AvatarComponentPage } from "../pages/AvatarPage"
-import { BadgePage as BadgeComponentPage } from "../pages/BadgePage"
-import { ButtonPage as ButtonComponentPage } from "../pages/ButtonPage"
-import { ButtonGroupPage as ButtonGroupComponentPage } from "../pages/ButtonGroupPage"
-import { CardPage as CardComponentPage } from "../pages/CardPage"
-import { CarouselPage as CarouselComponentPage } from "../pages/CarouselPage"
-import { ChartPage as ChartComponentPage } from "../pages/ChartPage"
-import { CheckboxPage as CheckboxComponentPage } from "../pages/CheckboxPage"
-import { CollapsiblePage as CollapsibleComponentPage } from "../pages/CollapsiblePage"
-import { CommandPage as CommandComponentPage } from "../pages/CommandPage"
-import { ContextMenuPage as ContextMenuComponentPage } from "../pages/ContextMenuPage"
-import { DatePickerPage as DatePickerComponentPage } from "../pages/DatePickerPage"
-import { DividerPage as DividerComponentPage } from "../pages/DividerPage"
-import { FieldPage as FieldComponentPage } from "../pages/FieldPage"
-import { InputOtpPage as InputOtpComponentPage } from "../pages/InputOtpPage"
-import { InputGroupPage as InputGroupComponentPage } from "../pages/InputGroupPage"
-import { InputPage as InputComponentPage } from "../pages/InputPage"
-import { KbdPage as KbdComponentPage } from "../pages/KbdPage"
-import { LabelPage as LabelComponentPage } from "../pages/LabelPage"
-import { MenuPage as MenuComponentPage } from "../pages/MenuPage"
-import { MenubarPage as MenubarComponentPage } from "../pages/MenubarPage"
-import { ModalPage as ModalComponentPage } from "../pages/ModalPage"
-import { NativeSelectPage as NativeSelectComponentPage } from "../pages/NativeSelectPage"
-import { NavigationMenuPage as NavigationMenuComponentPage } from "../pages/NavigationMenuPage"
-import { PaginationPage as PaginationComponentPage } from "../pages/PaginationPage"
-import { PopoverPage as PopoverComponentPage } from "../pages/PopoverPage"
-import { ProgressPage as ProgressComponentPage } from "../pages/ProgressPage"
-import { ProgressSliderPage as ProgressSliderComponentPage } from "../pages/ProgressSliderPage"
-import { RadioCardPage as RadioCardComponentPage } from "../pages/RadioCardPage"
-import { RadioGroupPage as RadioGroupComponentPage } from "../pages/RadioGroupPage"
-import { ResizablePage as ResizableComponentPage } from "../pages/ResizablePage"
-import { SelectPage as SelectComponentPage } from "../pages/SelectPage"
-import { SheetPage as SheetComponentPage } from "../pages/SheetPage"
-import { SidebarPage as SidebarComponentPage } from "../pages/SidebarPage"
-import { SkeletonPage as SkeletonComponentPage } from "../pages/SkeletonPage"
-import { SliderPage as SliderComponentPage } from "../pages/SliderPage"
-import { SocialButtonPage as SocialButtonComponentPage } from "../pages/SocialButtonPage"
-import { SpinnerPage as SpinnerComponentPage } from "../pages/SpinnerPage"
-import { ScrollAreaPage as ScrollAreaComponentPage } from "../pages/ScrollAreaPage"
-import { TagPage as TagComponentPage } from "../pages/TagPage"
-import { TabsPage as TabsComponentPage } from "../pages/TabsPage"
-import { TextareaPage as TextareaComponentPage } from "../pages/TextareaPage"
-import { ToastPage as ToastComponentPage } from "../pages/ToastPage"
-import { TogglePage as ToggleComponentPage } from "../pages/TogglePage"
-import { ToolbarPage as ToolbarComponentPage } from "../pages/ToolbarPage"
-import { TooltipPage as TooltipComponentPage } from "../pages/TooltipPage"
-import { HoverCardPage as HoverCardComponentPage } from "../pages/HoverCardPage"
 import {
   getBackgroundIdFromPageId,
   isBackgroundPageId,
 } from "./backgrounds/manifest"
-import { BackgroundsPage, MissingItemsPage } from "./backgrounds"
-import { ComponentMatrixPage } from "./component-matrix"
 import {
   newComponentPageDefinitions,
   staticPageDefinitions,
   type NewComponentPageId,
   type StaticPlaygroundPage,
 } from "./page-definitions"
-import {
-  ColorsPage,
-  OpacityPage,
-  OverviewPage,
-  RadiusTokensPage,
-  ShadowsPage,
-  SpacingPage,
-  ThemesPage,
-  TypographyPage,
-} from "./token-pages"
-import { ThemeLabPage } from "./theme-lab"
-import { ThemeTestPage } from "./theme-test"
 import type { PlaygroundPage } from "./navigation"
 import type { BrandTheme, Direction, RadiusMode, Theme } from "./types"
+
+type LazyPageModule = Record<string, unknown>
+
+function lazyNamedPage(
+  loader: () => Promise<LazyPageModule>,
+  exportName: string
+) {
+  return React.lazy(async () => ({
+    default: (await loader())[exportName] as React.ComponentType<
+      Record<string, unknown>
+    >,
+  }))
+}
+
+const NewComponentsPage = lazyNamedPage(
+  () => import("../new-components-page"),
+  "NewComponentsPage"
+)
+const AssetsPage = lazyNamedPage(() => import("../pages/AssetsPage"), "AssetsPage")
+const AccordionComponentPage = lazyNamedPage(() => import("../pages/AccordionPage"), "AccordionPage")
+const AlertDialogComponentPage = lazyNamedPage(() => import("../pages/AlertDialogPage"), "AlertDialogPage")
+const AlertComponentPage = lazyNamedPage(() => import("../pages/AlertPage"), "AlertPage")
+const AspectRatioComponentPage = lazyNamedPage(() => import("../pages/AspectRatioPage"), "AspectRatioPage")
+const AutocompleteComponentPage = lazyNamedPage(() => import("../pages/AutocompletePage"), "AutocompletePage")
+const AttributeComponentPage = lazyNamedPage(() => import("../pages/AttributePage"), "AttributePage")
+const AvatarComponentPage = lazyNamedPage(() => import("../pages/AvatarPage"), "AvatarPage")
+const BadgeComponentPage = lazyNamedPage(() => import("../pages/BadgePage"), "BadgePage")
+const ButtonComponentPage = lazyNamedPage(() => import("../pages/ButtonPage"), "ButtonPage")
+const ButtonGroupComponentPage = lazyNamedPage(() => import("../pages/ButtonGroupPage"), "ButtonGroupPage")
+const CardComponentPage = lazyNamedPage(() => import("../pages/CardPage"), "CardPage")
+const CarouselComponentPage = lazyNamedPage(() => import("../pages/CarouselPage"), "CarouselPage")
+const ChartComponentPage = lazyNamedPage(() => import("../pages/ChartPage"), "ChartPage")
+const CheckboxComponentPage = lazyNamedPage(() => import("../pages/CheckboxPage"), "CheckboxPage")
+const CollapsibleComponentPage = lazyNamedPage(() => import("../pages/CollapsiblePage"), "CollapsiblePage")
+const CommandComponentPage = lazyNamedPage(() => import("../pages/CommandPage"), "CommandPage")
+const ContextMenuComponentPage = lazyNamedPage(() => import("../pages/ContextMenuPage"), "ContextMenuPage")
+const DatePickerComponentPage = lazyNamedPage(() => import("../pages/DatePickerPage"), "DatePickerPage")
+const DividerComponentPage = lazyNamedPage(() => import("../pages/DividerPage"), "DividerPage")
+const FieldComponentPage = lazyNamedPage(() => import("../pages/FieldPage"), "FieldPage")
+const InputOtpComponentPage = lazyNamedPage(() => import("../pages/InputOtpPage"), "InputOtpPage")
+const InputGroupComponentPage = lazyNamedPage(() => import("../pages/InputGroupPage"), "InputGroupPage")
+const InputComponentPage = lazyNamedPage(() => import("../pages/InputPage"), "InputPage")
+const ItemComponentPage = lazyNamedPage(() => import("../pages/ItemPage"), "ItemPage")
+const KbdComponentPage = lazyNamedPage(() => import("../pages/KbdPage"), "KbdPage")
+const LabelComponentPage = lazyNamedPage(() => import("../pages/LabelPage"), "LabelPage")
+const MenuComponentPage = lazyNamedPage(() => import("../pages/MenuPage"), "MenuPage")
+const MenubarComponentPage = lazyNamedPage(() => import("../pages/MenubarPage"), "MenubarPage")
+const ModalComponentPage = lazyNamedPage(() => import("../pages/ModalPage"), "ModalPage")
+const NativeSelectComponentPage = lazyNamedPage(() => import("../pages/NativeSelectPage"), "NativeSelectPage")
+const NavigationMenuComponentPage = lazyNamedPage(() => import("../pages/NavigationMenuPage"), "NavigationMenuPage")
+const PaginationComponentPage = lazyNamedPage(() => import("../pages/PaginationPage"), "PaginationPage")
+const PopoverComponentPage = lazyNamedPage(() => import("../pages/PopoverPage"), "PopoverPage")
+const ProgressComponentPage = lazyNamedPage(() => import("../pages/ProgressPage"), "ProgressPage")
+const ProgressSliderComponentPage = lazyNamedPage(() => import("../pages/ProgressSliderPage"), "ProgressSliderPage")
+const RadioCardComponentPage = lazyNamedPage(() => import("../pages/RadioCardPage"), "RadioCardPage")
+const RadioGroupComponentPage = lazyNamedPage(() => import("../pages/RadioGroupPage"), "RadioGroupPage")
+const ResizableComponentPage = lazyNamedPage(() => import("../pages/ResizablePage"), "ResizablePage")
+const SelectComponentPage = lazyNamedPage(() => import("../pages/SelectPage"), "SelectPage")
+const SheetComponentPage = lazyNamedPage(() => import("../pages/SheetPage"), "SheetPage")
+const SidebarComponentPage = lazyNamedPage(() => import("../pages/SidebarPage"), "SidebarPage")
+const SkeletonComponentPage = lazyNamedPage(() => import("../pages/SkeletonPage"), "SkeletonPage")
+const SliderComponentPage = lazyNamedPage(() => import("../pages/SliderPage"), "SliderPage")
+const SocialButtonComponentPage = lazyNamedPage(() => import("../pages/SocialButtonPage"), "SocialButtonPage")
+const SpinnerComponentPage = lazyNamedPage(() => import("../pages/SpinnerPage"), "SpinnerPage")
+const ScrollAreaComponentPage = lazyNamedPage(() => import("../pages/ScrollAreaPage"), "ScrollAreaPage")
+const TagComponentPage = lazyNamedPage(() => import("../pages/TagPage"), "TagPage")
+const TabsComponentPage = lazyNamedPage(() => import("../pages/TabsPage"), "TabsPage")
+const TextareaComponentPage = lazyNamedPage(() => import("../pages/TextareaPage"), "TextareaPage")
+const ToastComponentPage = lazyNamedPage(() => import("../pages/ToastPage"), "ToastPage")
+const ToggleComponentPage = lazyNamedPage(() => import("../pages/TogglePage"), "TogglePage")
+const ToolbarComponentPage = lazyNamedPage(() => import("../pages/ToolbarPage"), "ToolbarPage")
+const TooltipComponentPage = lazyNamedPage(() => import("../pages/TooltipPage"), "TooltipPage")
+const HoverCardComponentPage = lazyNamedPage(() => import("../pages/HoverCardPage"), "HoverCardPage")
+
+const BackgroundsPage = lazyNamedPage(() => import("./backgrounds"), "BackgroundsPage")
+const MissingItemsPage = lazyNamedPage(() => import("./backgrounds"), "MissingItemsPage")
+const ComponentMatrixPage = lazyNamedPage(() => import("./component-matrix"), "ComponentMatrixPage")
+const ColorContrastPage = lazyNamedPage(() => import("./color-contrast-page"), "ColorContrastPage")
+const ColorsPage = lazyNamedPage(() => import("./token-pages"), "ColorsPage")
+const OpacityPage = lazyNamedPage(() => import("./token-pages"), "OpacityPage")
+const OverviewPage = lazyNamedPage(() => import("./token-pages"), "OverviewPage")
+const RadiusTokensPage = lazyNamedPage(() => import("./token-pages"), "RadiusTokensPage")
+const ShadowsPage = lazyNamedPage(() => import("./token-pages"), "ShadowsPage")
+const SpacingPage = lazyNamedPage(() => import("./token-pages"), "SpacingPage")
+const ThemesPage = lazyNamedPage(() => import("./token-pages"), "ThemesPage")
+const TypographyPage = lazyNamedPage(() => import("./token-pages"), "TypographyPage")
+const ThemeLabPage = lazyNamedPage(() => import("./theme-lab"), "ThemeLabPage")
+const ThemeTestPage = lazyNamedPage(() => import("./theme-test"), "ThemeTestPage")
 
 type RouteContext = {
   brandTheme: BrandTheme
@@ -103,6 +123,7 @@ const staticPageRoutes = {
   overview: () => <OverviewPage />,
   "component-matrix": () => <ComponentMatrixPage />,
   colors: ({ theme, tokens }) => <ColorsPage activeMode={theme} tokens={tokens} />,
+  "color-contrast": () => <ColorContrastPage />,
   spacing: ({ tokens }) => <SpacingPage tokens={tokens} />,
   opacity: ({ tokens }) => <OpacityPage tokens={tokens} />,
   radius: ({ radiusMode, tokens }) => (
@@ -168,6 +189,7 @@ const staticPageRoutes = {
   input: ({ direction, tokens }) => (
     <InputComponentPage direction={direction} tokens={tokens} />
   ),
+  item: () => <ItemComponentPage />,
   "input-group": () => <InputGroupComponentPage />,
   "input-otp": ({ direction, tokens }) => (
     <InputOtpComponentPage direction={direction} tokens={tokens} />
@@ -245,18 +267,36 @@ export function PlaygroundRoute({
   theme: Theme
   tokens: Record<string, string>
 }) {
-  if (page === "missing") return <MissingItemsPage />
+  if (page === "missing") {
+    return (
+      <React.Suspense fallback={<RouteLoadingState />}>
+        <MissingItemsPage />
+      </React.Suspense>
+    )
+  }
 
   if (isBackgroundPageId(page)) {
-    return <BackgroundsPage activeBackgroundId={getBackgroundIdFromPageId(page)} />
+    return (
+      <React.Suspense fallback={<RouteLoadingState />}>
+        <BackgroundsPage
+          activeBackgroundId={getBackgroundIdFromPageId(page)}
+        />
+      </React.Suspense>
+    )
   }
 
   const renderPage = staticPageRouteMap.get(page)
 
-  if (!renderPage) return <OverviewPage />
+  if (!renderPage) {
+    return (
+      <React.Suspense fallback={<RouteLoadingState />}>
+        <OverviewPage />
+      </React.Suspense>
+    )
+  }
 
   return (
-    <>
+    <React.Suspense fallback={<RouteLoadingState />}>
       {renderPage({
         brandTheme,
         direction,
@@ -264,6 +304,16 @@ export function PlaygroundRoute({
         theme,
         tokens,
       })}
-    </>
+    </React.Suspense>
+  )
+}
+
+function RouteLoadingState() {
+  return (
+    <div
+      aria-label="Loading playground page"
+      className="m-6 h-48 animate-pulse rounded-lg border border-border bg-muted/30"
+      role="status"
+    />
   )
 }

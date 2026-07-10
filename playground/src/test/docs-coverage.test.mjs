@@ -190,12 +190,12 @@ console.log(
 function getComponentPageIds(source) {
   const pageIds = Array.from(
     source.matchAll(
-      /\{\s*[\s\S]*?group:\s*"Components"[\s\S]*?id:\s*"([^"]+)"/g
+      /\{\s*[\s\S]*?group:\s*"(?:Components|Patterns)"[\s\S]*?id:\s*"([^"]+)"/g
     ),
     (match) => match[1]
   )
 
-  assert.ok(pageIds.length > 0, "could not find Components page definitions")
+  assert.ok(pageIds.length > 0, "could not find Components or Patterns page definitions")
 
   if (registry.components.icons) {
     pageIds.push("icons")

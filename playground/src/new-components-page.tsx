@@ -1,18 +1,4 @@
-import type { ComponentType } from "react"
-
-import { ActivityFeedPage } from "./pages/new-components/ActivityFeedPage"
-import { BannerPage } from "./pages/new-components/BannerPage"
-import { BreadcrumbsPage } from "./pages/new-components/BreadcrumbsPage"
-import { CommandBarPage } from "./pages/new-components/CommandBarPage"
-import { EmptyStatePage } from "./pages/new-components/EmptyStatePage"
-import { FileUploadPage } from "./pages/new-components/FileUploadPage"
-import { IconsPage } from "./pages/new-components/IconsPage"
-import { OnboardingStepPage } from "./pages/new-components/OnboardingStepPage"
-import { PageHeaderPage } from "./pages/new-components/PageHeaderPage"
-import { SlideoutPage } from "./pages/new-components/SlideoutPage"
-import { StepsPage } from "./pages/new-components/StepsPage"
-import { TablePage } from "./pages/new-components/TablePage"
-import { TimelinePage } from "./pages/new-components/TimelinePage"
+import * as React from "react"
 import { RegistryComponentDocs } from "./pages/shared/registry-docs"
 import { ComponentPageHeader } from "./playground/shared"
 import {
@@ -24,20 +10,62 @@ import "./new-components-page.css"
 
 export type { NewComponentPageId } from "./app/page-definitions"
 
-const pageComponents: Record<NewComponentPageId, ComponentType> = {
-  breadcrumbs: BreadcrumbsPage,
-  "file-upload": FileUploadPage,
-  icons: IconsPage,
-  table: TablePage,
-  slideout: SlideoutPage,
-  steps: StepsPage,
-  "onboarding-step": OnboardingStepPage,
-  timeline: TimelinePage,
-  "activity-feed": ActivityFeedPage,
-  "page-header": PageHeaderPage,
-  banner: BannerPage,
-  "command-bar": CommandBarPage,
-  "empty-state": EmptyStatePage,
+const pageComponents: Record<
+  NewComponentPageId,
+  React.LazyExoticComponent<React.ComponentType>
+> = {
+  breadcrumbs: lazyNamedPage(
+    () => import("./pages/new-components/BreadcrumbsPage"),
+    "BreadcrumbsPage"
+  ),
+  "file-upload": lazyNamedPage(
+    () => import("./pages/new-components/FileUploadPage"),
+    "FileUploadPage"
+  ),
+  icons: lazyNamedPage(
+    () => import("./pages/new-components/IconsPage"),
+    "IconsPage"
+  ),
+  table: lazyNamedPage(
+    () => import("./pages/new-components/TablePage"),
+    "TablePage"
+  ),
+  slideout: lazyNamedPage(
+    () => import("./pages/new-components/SlideoutPage"),
+    "SlideoutPage"
+  ),
+  steps: lazyNamedPage(
+    () => import("./pages/new-components/StepsPage"),
+    "StepsPage"
+  ),
+  "onboarding-step": lazyNamedPage(
+    () => import("./pages/new-components/OnboardingStepPage"),
+    "OnboardingStepPage"
+  ),
+  timeline: lazyNamedPage(
+    () => import("./pages/new-components/TimelinePage"),
+    "TimelinePage"
+  ),
+  "activity-feed": lazyNamedPage(
+    () => import("./pages/new-components/ActivityFeedPage"),
+    "ActivityFeedPage"
+  ),
+  "page-header": lazyNamedPage(
+    () => import("./pages/new-components/PageHeaderPage"),
+    "PageHeaderPage"
+  ),
+  banner: lazyNamedPage(
+    () => import("./pages/new-components/BannerPage"),
+    "BannerPage"
+  ),
+  "command-bar": lazyNamedPage(
+    () => import("./pages/new-components/CommandBarPage"),
+    "CommandBarPage"
+  ),
+  "empty-state": lazyNamedPage(
+    () => import("./pages/new-components/EmptyStatePage"),
+    "EmptyStatePage"
+  ),
 }
 
 export function NewComponentsPage({ page }: { page: NewComponentPageId }) {
@@ -59,8 +87,29 @@ export function NewComponentsPage({ page }: { page: NewComponentPageId }) {
       <RegistryComponentDocs componentId={page} />
 
       <div className="w-full min-w-0 max-w-full [&>*]:w-full [&>*]:min-w-0 [&>*]:max-w-full">
-        <Page />
+        <React.Suspense fallback={<PageLoadingState />}>
+          <Page />
+        </React.Suspense>
       </div>
     </section>
+  )
+}
+
+function lazyNamedPage(
+  loader: () => Promise<Record<string, unknown>>,
+  exportName: string
+) {
+  return React.lazy(async () => ({
+    default: (await loader())[exportName] as React.ComponentType,
+  }))
+}
+
+function PageLoadingState() {
+  return (
+    <div
+      aria-label="Loading component examples"
+      className="h-48 animate-pulse rounded-lg border border-border bg-muted/30"
+      role="status"
+    />
   )
 }

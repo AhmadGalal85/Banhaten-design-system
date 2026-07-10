@@ -18,7 +18,19 @@ export function ComponentPageHeader({
 
   const copyPageUrl = async () => {
     try {
-      await window.navigator.clipboard?.writeText(window.location.href)
+      if (window.navigator.clipboard?.writeText) {
+        await window.navigator.clipboard.writeText(window.location.href)
+      } else {
+        const textarea = document.createElement("textarea")
+        textarea.value = window.location.href
+        textarea.setAttribute("readonly", "")
+        textarea.style.position = "fixed"
+        textarea.style.opacity = "0"
+        document.body.append(textarea)
+        textarea.select()
+        document.execCommand("copy")
+        textarea.remove()
+      }
     } catch {
       return
     }
@@ -44,13 +56,14 @@ export function ComponentPageHeader({
           size="sm"
           type="button"
           variant="ghost"
+          aria-label={copied ? "Page link copied" : "Copy page link"}
         >
           {copied ? (
             <CheckIcon data-icon="inline-start" />
           ) : (
             <CopyIcon data-icon="inline-start" />
           )}
-          {copied ? "Copied" : "Copy Page"}
+          {copied ? "Link copied" : "Copy page link"}
         </Button>
       </div>
     </div>
@@ -60,13 +73,15 @@ export function ComponentPageHeader({
 export function SectionHeader({
   title,
   description,
+  id,
 }: {
   title: string
   description: string
+  id?: string
 }) {
   return (
     <div className="max-w-3xl">
-      <h2 className="text-2xl font-semibold tracking-normal">{title}</h2>
+      <h2 className="text-2xl font-semibold tracking-normal" id={id}>{title}</h2>
       <p dir="auto" className="mt-1 text-sm leading-6 text-muted-foreground">
         {description}
       </p>

@@ -17,7 +17,7 @@ import {
   CreditCardIcon,
   Grid2X2Icon,
   LayoutDashboardIcon,
-  Menu,
+  MenuPreview,
   MenuItem,
   MenuItemIcon,
   MenuItemText,
@@ -427,7 +427,7 @@ function AcmeSidebar({ copy }: { copy: AcmeCopy }) {
         {copy.newReport}
       </Button>
 
-      <Menu
+      <MenuPreview
         aria-label={copy.navigation}
         className="acme-sidebar-menu"
         role="navigation"
@@ -436,18 +436,18 @@ function AcmeSidebar({ copy }: { copy: AcmeCopy }) {
         {primaryNav.map((item) => (
           <SidebarMenuItem item={item} key={item.label} />
         ))}
-      </Menu>
+      </MenuPreview>
 
       <div className="acme-report-row">
         <ChevronRightIcon aria-hidden="true" data-rtl-flip="true" />
         <span>{copy.reports}</span>
       </div>
 
-      <Menu className="acme-sidebar-menu acme-sidebar-footer" role="navigation" width="auto">
+      <MenuPreview className="acme-sidebar-menu acme-sidebar-footer" role="navigation" width="auto">
         {footerNav.map((item) => (
           <SidebarMenuItem item={item} key={item.label} />
         ))}
-      </Menu>
+      </MenuPreview>
     </aside>
   )
 }
