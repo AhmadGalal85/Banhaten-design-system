@@ -209,12 +209,221 @@ function ensureTailwindViteImport(source, localName) {
 }
 
 export function updateViteConfigSource(source, { aliasRoot, sourceRoot }) {
+  validateViteConfigStructure(source)
   const tailwindLocalName = getTailwindViteLocalName(source)
-  let next = addViteResolveAlias(source, aliasRoot, sourceRoot)
+  let next = aliasRoot
+    ? addViteResolveAlias(source, aliasRoot, sourceRoot)
+    : source
+  const addedFileUrlAlias = Boolean(aliasRoot) && next !== source
   next = addVitePluginCall(next, `${tailwindLocalName}()`, tailwindLocalName)
   next = ensureTailwindViteImport(next, tailwindLocalName)
-  next = ensureNodeUrlImport(next)
+  if (addedFileUrlAlias) next = ensureNodeUrlImport(next)
   return next
+}
+
+export function readViteAliasSourceRoot(source, { aliasRoot }) {
+  validateViteConfigStructure(source)
+  const configObject = findViteConfigObject(source)
+  const resolveProperty = findObjectProperty(source, configObject, "resolve")
+  if (!resolveProperty) return null
+
+  const resolveObject = expectObjectLiteralValue(
+    source,
+    resolveProperty,
+    "unsupported Vite config: resolve must be an object literal."
+  )
+  const aliasProperty = findObjectProperty(source, resolveObject, "alias")
+  if (!aliasProperty) return null
+
+  const aliasObject = expectObjectLiteralValue(
+    source,
+    aliasProperty,
+    "unsupported Vite config: resolve.alias must be an object literal."
+  )
+  const rootProperty = findObjectProperty(source, aliasObject, aliasRoot)
+  if (!rootProperty) return null
+
+  const expression = source
+    .slice(rootProperty.valueStart, rootProperty.valueEnd)
+    .trim()
+  const staticRoot = readStaticAliasRoot(expression)
+  if (staticRoot !== null) {
+    assertStaticAliasBinding(source, staticRoot)
+    return staticRoot
+  }
+
+  throw new Error(
+    `unsupported Vite config: resolve.alias[${JSON.stringify(aliasRoot)}] must use a static string, ` +
+      "fileURLToPath(new URL(..., import.meta.url)), or path.resolve(__dirname, ...)."
+  )
+}
+
+export function readViteAliasKeys(source) {
+  validateViteConfigStructure(source)
+  const configObject = findViteConfigObject(source)
+  const resolveProperty = findObjectProperty(source, configObject, "resolve")
+  if (!resolveProperty) return []
+
+  const resolveObject = expectObjectLiteralValue(
+    source,
+    resolveProperty,
+    "unsupported Vite config: resolve must be an object literal."
+  )
+  const aliasProperty = findObjectProperty(source, resolveObject, "alias")
+  if (!aliasProperty) return []
+
+  const aliasObject = expectObjectLiteralValue(
+    source,
+    aliasProperty,
+    "unsupported Vite config: resolve.alias must be an object literal."
+  )
+  return readObjectPropertyNames(source, aliasObject)
+}
+
+function readStaticAliasRoot(expression) {
+  const directLiteral = readStringLiteral(expression, 0)
+  if (
+    directLiteral &&
+    skipWhitespaceAndComments(expression, directLiteral.end) === expression.length
+  ) {
+    return { kind: "literal", value: directLiteral.value }
+  }
+
+  const patterns = [
+    {
+      kind: "file-url",
+      pattern: /^fileURLToPath\s*\(\s*new\s+URL\s*\(\s*(["'])(.*?)\1\s*,\s*import\.meta\.url\s*\)\s*\)$/s,
+    },
+    {
+      kind: "path-default",
+      pattern: /^path\.resolve\s*\(\s*(?:__dirname|import\.meta\.dirname)\s*,\s*(["'])(.*?)\1\s*\)$/s,
+    },
+    {
+      kind: "path-named",
+      pattern: /^resolve\s*\(\s*(?:__dirname|import\.meta\.dirname)\s*,\s*(["'])(.*?)\1\s*\)$/s,
+    },
+  ]
+
+  for (const candidate of patterns) {
+    const match = expression.match(candidate.pattern)
+    if (match) {
+      return {
+        kind: candidate.kind,
+        value: match[2].replace(/\\(.)/g, "$1"),
+      }
+    }
+  }
+
+  return null
+}
+
+function assertStaticAliasBinding(source, staticRoot) {
+  const imports = parseImportDeclarations(source)
+
+  if (staticRoot.kind === "file-url") {
+    const nodeUrlImport = imports.find(
+      (entry) =>
+        (entry.moduleSpecifier === "node:url" || entry.moduleSpecifier === "url") &&
+        entry.namedLocals.includes("fileURLToPath")
+    )
+    if (!nodeUrlImport) {
+      throw new Error(
+        "unsupported Vite config: fileURLToPath must be imported by name from node:url."
+      )
+    }
+  }
+
+  if (staticRoot.kind === "path-default") {
+    const nodePathImport = imports.find(
+      (entry) =>
+        (entry.moduleSpecifier === "node:path" || entry.moduleSpecifier === "path") &&
+        entry.defaultLocal === "path"
+    )
+    if (!nodePathImport) {
+      throw new Error(
+        "unsupported Vite config: path must be a default import from node:path."
+      )
+    }
+  }
+
+  if (staticRoot.kind === "path-named") {
+    const nodePathImport = imports.find(
+      (entry) =>
+        (entry.moduleSpecifier === "node:path" || entry.moduleSpecifier === "path") &&
+        entry.namedLocals.includes("resolve")
+    )
+    if (!nodePathImport) {
+      throw new Error(
+        "unsupported Vite config: resolve must be imported by name from node:path."
+      )
+    }
+  }
+}
+
+function validateViteConfigStructure(source) {
+  const configObject = findViteConfigObject(source)
+  assertStaticObjectStructure(source, configObject, "config")
+
+  const resolveProperty = findObjectProperty(source, configObject, "resolve")
+  if (!resolveProperty) return
+
+  const resolveObject = expectObjectLiteralValue(
+    source,
+    resolveProperty,
+    "unsupported Vite config: resolve must be an object literal."
+  )
+  assertStaticObjectStructure(source, resolveObject, "resolve")
+
+  const aliasProperty = findObjectProperty(source, resolveObject, "alias")
+  if (!aliasProperty) return
+
+  const aliasObject = expectObjectLiteralValue(
+    source,
+    aliasProperty,
+    "unsupported Vite config: resolve.alias must be an object literal."
+  )
+  assertStaticObjectStructure(source, aliasObject, "resolve.alias")
+}
+
+function assertStaticObjectStructure(source, objectRange, label) {
+  const bodyEnd = objectRange.end - 1
+  const seen = new Set()
+  let index = objectRange.start + 1
+
+  while (index < bodyEnd) {
+    index = skipWhitespaceCommentsAndCommas(source, index, bodyEnd)
+    if (index >= bodyEnd) return
+
+    const propertyStart = index
+    const propertyEnd = findTopLevelCommaOrEnd(
+      source,
+      propertyStart,
+      bodyEnd
+    )
+
+    if (source.startsWith("...", propertyStart)) {
+      throw new Error(
+        `unsupported Vite config: ${label} cannot contain spread properties.`
+      )
+    }
+    if (source[propertyStart] === "[") {
+      throw new Error(
+        `unsupported Vite config: ${label} cannot contain computed properties.`
+      )
+    }
+
+    const name = readPropertyName(source, propertyStart)
+    if (name) {
+      if (seen.has(name.name)) {
+        throw new Error(
+          `unsupported Vite config: ${label} contains duplicate property ${JSON.stringify(name.name)}.`
+        )
+      }
+      seen.add(name.name)
+    }
+
+    index = propertyEnd + 1
+  }
 }
 
 function getTailwindViteLocalName(source) {
@@ -280,7 +489,7 @@ function addViteResolveAlias(source, aliasRoot, sourceRoot) {
     return source
   }
 
-  return insertObjectProperty(source, aliasObject, `${aliasEntry},`)
+  return appendObjectProperty(source, aliasObject, `${aliasEntry},`)
 }
 
 function addVitePluginCall(source, pluginCall, pluginLocalName) {
@@ -428,6 +637,24 @@ function findObjectProperty(source, objectRange, propertyName) {
   return null
 }
 
+function readObjectPropertyNames(source, objectRange) {
+  const bodyEnd = objectRange.end - 1
+  const names = []
+  let index = objectRange.start + 1
+
+  while (index < bodyEnd) {
+    index = skipWhitespaceCommentsAndCommas(source, index, bodyEnd)
+    if (index >= bodyEnd) break
+
+    const propertyEnd = findTopLevelCommaOrEnd(source, index, bodyEnd)
+    const name = readPropertyName(source, index)
+    if (name) names.push(name.name)
+    index = propertyEnd + 1
+  }
+
+  return names
+}
+
 function readPropertyName(source, index) {
   if (source[index] === "\"" || source[index] === "'") {
     const literal = readStringLiteral(source, index)
@@ -453,6 +680,30 @@ function insertObjectProperty(source, objectRange, propertyText) {
   const needsTrailingNewline = source[insertAt] !== "\n" && source[insertAt] !== "\r"
   const insertion = `\n${indentedProperty}${needsTrailingNewline ? "\n" : ""}`
   return `${source.slice(0, insertAt)}${insertion}${source.slice(insertAt)}`
+}
+
+function appendObjectProperty(source, objectRange, propertyText) {
+  const bodyStart = objectRange.start + 1
+  const bodyEnd = objectRange.end - 1
+  const body = source.slice(bodyStart, bodyEnd)
+
+  if (body.trim().length === 0) {
+    return insertObjectProperty(source, objectRange, propertyText)
+  }
+
+  const contentEnd = trimEndIndex(source, bodyStart, bodyEnd)
+  const hasNewline = bodyIncludesNewline(source, bodyStart, bodyEnd)
+  const hasTrailingComma = previousCodeChar(source, contentEnd) === ","
+  const propertyIndent = detectObjectChildIndent(source, objectRange)
+  const indentedProperty = indentMultiline(propertyText, propertyIndent)
+
+  if (!hasNewline) {
+    const separator = hasTrailingComma ? " " : ", "
+    return `${source.slice(0, contentEnd)}${separator}${propertyText}${source.slice(contentEnd)}`
+  }
+
+  const separator = hasTrailingComma ? "\n" : ",\n"
+  return `${source.slice(0, contentEnd)}${separator}${indentedProperty}${source.slice(contentEnd)}`
 }
 
 function detectObjectChildIndent(source, objectRange) {

@@ -1,9 +1,17 @@
-import fs from "node:fs/promises"
 import path from "node:path"
+import process from "node:process"
 
-export function printResult(title, writes, dryRun, runtimeOptions) {
+import { resolvePackageManagerContext } from "./package-manager.js"
+
+export function printResult(
+  title,
+  writes,
+  dryRun,
+  runtimeOptions,
+  install = { command: null, cwd: null, required: false }
+) {
   if (runtimeOptions.json) {
-    console.log(JSON.stringify({ dryRun, title, writes }, null, 2))
+    console.log(JSON.stringify({ dryRun, title, writes, install }, null, 2))
     return
   }
 
@@ -15,63 +23,26 @@ export function printResult(title, writes, dryRun, runtimeOptions) {
   }
 }
 
-export async function printInstallHint(cwd, writes, dryRun, runtimeOptions) {
+export function printInstallHint(install, dryRun, runtimeOptions) {
   if (dryRun || runtimeOptions.json || runtimeOptions.silent) return
 
-  const packageJsonChanged = writes.some((write) =>
-    /^(wrote|updated) package\.json$/.test(write)
-  )
-
-  if (packageJsonChanged) {
-    console.log(`\nNext: run ${await getInstallCommand(cwd)} to install the added dependencies.`)
+  if (install.required) {
+    const location = path.resolve(process.cwd()) === install.cwd
+      ? ""
+      : ` in ${install.cwd}`
+    console.log(`\nNext: run ${install.command}${location} to install the dependency changes.`)
   }
 }
 
-async function getInstallCommand(cwd) {
-  const packageJson = await readJsonIfExists(path.join(cwd, "package.json"))
-  const declaredPackageManager = parsePackageManager(packageJson?.packageManager)
-
-  if (declaredPackageManager) return `${declaredPackageManager} install`
-
-  const lockfileManagers = [
-    ["pnpm-lock.yaml", "pnpm"],
-    ["yarn.lock", "yarn"],
-    ["bun.lockb", "bun"],
-    ["bun.lock", "bun"],
-    ["package-lock.json", "npm"],
-    ["npm-shrinkwrap.json", "npm"],
-  ]
-
-  for (const [lockfile, manager] of lockfileManagers) {
-    if (await exists(path.join(cwd, lockfile))) return `${manager} install`
+export async function resolveInstallAction(cwd, required) {
+  if (!required) {
+    return { command: null, cwd: null, required: false }
   }
 
-  return "npm install"
-}
-
-async function readJsonIfExists(filePath) {
-  try {
-    return JSON.parse(await fs.readFile(filePath, "utf8"))
-  } catch (error) {
-    if (error.code === "ENOENT") return null
-    throw error
+  const context = await resolvePackageManagerContext(cwd)
+  return {
+    command: `${context.manager} install`,
+    cwd: context.root,
+    required: true,
   }
-}
-
-async function exists(filePath) {
-  try {
-    await fs.access(filePath)
-    return true
-  } catch {
-    return false
-  }
-}
-
-function parsePackageManager(packageManager) {
-  if (typeof packageManager !== "string") return null
-
-  const name = packageManager.split("@")[0]
-  if (["npm", "pnpm", "yarn", "bun"].includes(name)) return name
-
-  return null
 }

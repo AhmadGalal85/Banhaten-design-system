@@ -35,10 +35,10 @@ bun install
 ## CLI
 
 ```bash
-npx banhaten init [--cwd <path>] [--force] [--dry-run]
-npx banhaten add <component...> [--cwd <path>] [--force] [--dry-run]
-npx banhaten diff [component...] [--cwd <path>]
-npx banhaten update [component...] [--cwd <path>] [--force] [--dry-run]
+npx banhaten init [--cwd <path>] [--force] [--dry-run] [--json]
+npx banhaten add <component...> [--cwd <path>] [--force] [--dry-run] [--json]
+npx banhaten diff [component...] [--cwd <path>] [--json]
+npx banhaten update [component...] [--cwd <path>] [--force] [--dry-run] [--json]
 npx banhaten list [--json]
 npx banhaten search <query> [--json]
 npx banhaten docs <component> [--json]
@@ -46,12 +46,32 @@ npx banhaten view <component> [--file <registry-source>] [--json]
 npx banhaten version
 ```
 
+The CLI validates each command before doing project work: unknown flags, missing
+flag values, duplicate flags, and unexpected arguments fail without writing.
+Mutating commands then compute one install plan from the configured destinations
+and the existing TypeScript/Vite root aliases. An alias declared on only one side
+is mirrored to the other; conflicting, ambiguous, or dynamic aliases stop before
+files are staged. The install receipt records the resolved destinations so later
+runs cannot silently create a second generated tree.
+
+Dependency ranges follow a guarantee policy: every version admitted by the
+consumer declaration must satisfy Banhaten's requirement. Broader semver ranges
+are safely narrowed when possible and trigger an install hint; partial overlaps,
+disjoint ranges, and opaque package protocols fail without writes. A lockfile is
+never accepted instead of that manifest guarantee. When the manifest is already
+safe, the CLI verifies the bounded installed resolution and npm lock state;
+stale or unverifiable lock state keeps a project-rooted install action visible.
+
+Command flags:
+
+- `--cwd <path>` runs `init`, `add`, `diff`, or `update` against another project directory.
+- `--dry-run` previews `init`, `add`, or `update` writes.
+- `--force` replaces locally modified generated files after you review `banhaten diff`.
+- `--json` prints machine-readable output for commands that show it above.
+
 Global flags:
 
-- `--cwd <path>` runs against another project directory.
-- `--dry-run` previews writes.
-- `--force` replaces locally modified generated files after you review `banhaten diff`.
-- `--json` prints machine-readable output where supported.
+- `--help` or `-h` prints help.
 - `--silent` or `-s` suppresses normal command output.
 - `--yes` or `-y` is accepted for non-interactive scripts.
 - `--version` or `-v` prints the CLI version.
@@ -72,6 +92,8 @@ Keep product-specific composition outside generated files when possible. Use loc
 ## Tokens
 
 Every component must style through Banhaten CSS variables, component aliases, or documented exception-ledger values. Raw colors, pixel values, opacity utilities, z-index utilities, durations, and shadow literals are blocked by the component token check.
+
+Structured token values and aliases are authored in `tokens/banhaten.tokens.json`. Tailwind mappings, keyframes, global and accessibility rules, and typography utilities are authored in `tokens/banhaten.utilities.css`. `registry/styles/globals.css` is generated from those two sources and must not be edited directly.
 
 Token modes:
 

@@ -16,6 +16,8 @@
       "properties": {
         "css": {
           "type": "string",
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
           "description": "Path to the global CSS file that imports Tailwind and receives Banhaten tokens."
         }
       }
@@ -27,14 +29,20 @@
       "properties": {
         "ui": {
           "type": "string",
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
           "description": "Import alias where Banhaten UI components are installed."
         },
         "utils": {
           "type": "string",
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
           "description": "Import alias for the cn utility file."
         },
         "hooks": {
           "type": "string",
+          "minLength": 1,
+          "pattern": "^\\S(?:.*\\S)?$",
           "description": "Import alias for generated hooks."
         }
       }

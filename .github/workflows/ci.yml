@@ -8,6 +8,26 @@ on:
       - master
 
 jobs:
+  cli-engine-floor:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up minimum Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18.18
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install root dependencies
+        run: npm ci
+
+      - name: Test CLI on minimum Node.js
+        run: npm run cli:test
+
   check:
     runs-on: ubuntu-latest
 
@@ -20,13 +40,15 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: playground/package-lock.json
+          cache-dependency-path: |
+            package-lock.json
+            playground/package-lock.json
+
+      - name: Install root dependencies
+        run: npm ci
 
       - name: Install playground dependencies
         run: npm --prefix playground ci
 
       - name: Run repository checks
         run: npm run check
-
-      - name: Build playground
-        run: npm run playground:build

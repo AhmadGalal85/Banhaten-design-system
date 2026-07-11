@@ -3,10 +3,14 @@ import { execFile } from "node:child_process"
 import fs from "node:fs/promises"
 import os from "node:os"
 import path from "node:path"
+import { fileURLToPath } from "node:url"
 import { promisify } from "node:util"
 
 const execFileAsync = promisify(execFile)
-const repoRoot = path.resolve(import.meta.dirname, "..")
+const repoRoot = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  ".."
+)
 const cliPath = path.join(repoRoot, "src", "cli", "index.js")
 
 const tempRoot = await fs.mkdtemp(path.join(os.tmpdir(), "banhaten-cli-"))

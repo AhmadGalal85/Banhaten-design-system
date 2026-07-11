@@ -12,6 +12,7 @@ export async function runFileTransaction(action) {
 
   const transaction = {
     writes: new Map(),
+    preconditions: new Map(),
     afterApply: [],
   }
   activeFileTransaction = transaction
@@ -45,6 +46,8 @@ async function commitFileTransaction(transaction) {
   const committed = []
 
   try {
+    await assertTransactionPreconditions(transaction)
+
     for (const entry of transaction.writes.values()) {
       await fs.mkdir(path.dirname(entry.targetPath), { recursive: true })
       const tempPath = `${entry.targetPath}.banhaten-${process.pid}-${transactionFileCounter += 1}.tmp`
@@ -56,6 +59,8 @@ async function commitFileTransaction(transaction) {
       }
       staged.push({ ...entry, tempPath, previous })
     }
+
+    await assertTransactionPreconditions(transaction)
 
     for (const entry of staged) {
       await fs.rename(entry.tempPath, entry.targetPath)
@@ -71,6 +76,13 @@ async function commitFileTransaction(transaction) {
     await Promise.all(
       staged.map((entry) => fs.rm(entry.tempPath, { force: true }).catch(() => {}))
     )
+  }
+}
+
+async function assertTransactionPreconditions(transaction) {
+  for (const [targetPath, expectedCurrent] of transaction.preconditions) {
+    const current = await readFileSnapshot(targetPath)
+    assertExpectedCurrent(targetPath, current?.content ?? null, expectedCurrent)
   }
 }
 
@@ -105,6 +117,11 @@ export async function writeFile(targetPath, content, options) {
   const contentBuffer = isBinary ? content : Buffer.from(content, "utf8")
   const current = alreadyExists ? await fs.readFile(targetPath) : null
   const isEqual = current?.equals(contentBuffer) || false
+  if (options.expectedCurrent !== undefined) {
+    const expectedCurrent = toExpectedBuffer(options.expectedCurrent)
+    assertExpectedCurrent(targetPath, current, expectedCurrent)
+    registerPrecondition(targetPath, expectedCurrent)
+  }
 
   if (options.dryRun) {
     if (!alreadyExists) return "would write"
@@ -125,9 +142,62 @@ export async function writeFile(targetPath, content, options) {
   if (existingPlan && !existingPlan.content.equals(contentBuffer)) {
     throw new Error(`conflicting planned writes for ${targetPath}`)
   }
-  activeFileTransaction.writes.set(targetPath, { targetPath, content: contentBuffer })
+  activeFileTransaction.writes.set(targetPath, {
+    targetPath,
+    content: contentBuffer,
+  })
 
   return alreadyExists ? "updated" : "wrote"
+}
+
+export async function assertFileUnchanged(targetPath, expectedCurrent) {
+  if (!activeFileTransaction) {
+    throw new Error(`refusing non-transactional precondition for ${targetPath}`)
+  }
+
+  const expectedBuffer = toExpectedBuffer(expectedCurrent)
+  const current = await readFileContent(targetPath)
+  assertExpectedCurrent(targetPath, current, expectedBuffer)
+  registerPrecondition(targetPath, expectedBuffer)
+}
+
+function registerPrecondition(targetPath, expectedCurrent) {
+  if (!activeFileTransaction) {
+    throw new Error(`refusing non-transactional precondition for ${targetPath}`)
+  }
+
+  const existing = activeFileTransaction.preconditions.get(targetPath)
+  if (existing !== undefined) {
+    assertExpectedCurrent(targetPath, existing, expectedCurrent)
+    return
+  }
+  activeFileTransaction.preconditions.set(targetPath, expectedCurrent)
+}
+
+function assertExpectedCurrent(targetPath, current, expected) {
+  const matches = expected === null
+    ? current === null
+    : current?.equals(expected) || false
+  if (!matches) {
+    throw new Error(
+      `${targetPath} changed while Banhaten was preparing the install plan`
+    )
+  }
+}
+
+function toExpectedBuffer(expectedCurrent) {
+  return expectedCurrent === null
+    ? null
+    : Buffer.from(expectedCurrent)
+}
+
+async function readFileContent(targetPath) {
+  try {
+    return await fs.readFile(targetPath)
+  } catch (error) {
+    if (error.code === "ENOENT") return null
+    throw error
+  }
 }
 
 export function formatUnifiedDiff(fileLabel, currentContent, nextContent) {
