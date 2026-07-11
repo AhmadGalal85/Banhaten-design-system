@@ -1,0 +1,65 @@
+{
+  "owner": "button",
+  "values": {
+    "--bh-button-icon-offset": {
+      "type": "string",
+      "value": "calc(var(--bh-space-xxs-2) * -1)"
+    },
+    "--bh-button-icon-size": {
+      "type": "alias",
+      "value": "var(--bh-space-4xl-20)"
+    },
+    "--bh-button-label-padding-x": {
+      "type": "alias",
+      "value": "var(--bh-space-xs-4)"
+    },
+    "--bh-button-lg-height": {
+      "type": "alias",
+      "value": "var(--bh-space-8xl-48)"
+    },
+    "--bh-button-lg-padding-x": {
+      "type": "alias",
+      "value": "var(--bh-space-xl-12)"
+    },
+    "--bh-button-lg-padding-y": {
+      "type": "alias",
+      "value": "var(--bh-space-xl-12)"
+    },
+    "--bh-button-md-height": {
+      "type": "alias",
+      "value": "var(--bh-space-7xl-40)"
+    },
+    "--bh-button-md-padding-x": {
+      "type": "alias",
+      "value": "var(--bh-space-lg-10)"
+    },
+    "--bh-button-sm-height": {
+      "type": "string",
+      "value": "calc(var(--bh-space-6xl-32) + var(--bh-space-xs-4))"
+    },
+    "--bh-button-sm-padding-x": {
+      "type": "alias",
+      "value": "var(--bh-space-md-8)"
+    },
+    "--bh-button-sm-padding-y": {
+      "type": "alias",
+      "value": "var(--bh-space-md-8)"
+    },
+    "--bh-button-xl-height": {
+      "type": "string",
+      "value": "calc(var(--bh-space-8xl-48) + var(--bh-space-xs-4))"
+    },
+    "--bh-button-xl-padding-y": {
+      "type": "alias",
+      "value": "var(--bh-space-2xl-14)"
+    },
+    "--bh-button-xs-height": {
+      "type": "alias",
+      "value": "var(--bh-space-6xl-32)"
+    },
+    "--bh-button-xs-padding-x": {
+      "type": "alias",
+      "value": "var(--bh-space-sm-6)"
+    }
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "owner": "popover",
+  "values": {
+    "--bh-popover-arrow-depth": {
+      "type": "alias",
+      "value": "var(--bh-space-md-8)"
+    },
+    "--bh-popover-arrow-inline-offset": {
+      "type": "alias",
+      "value": "var(--bh-space-xl-12)"
+    },
+    "--bh-popover-arrow-offset": {
+      "type": "string",
+      "value": "calc(var(--bh-popover-arrow-depth) * -1)"
+    },
+    "--bh-popover-arrow-overlap": {
+      "type": "alias",
+      "value": "var(--bh-border-width-default)"
+    },
+    "--bh-popover-arrow-width": {
+      "type": "alias",
+      "value": "var(--bh-space-xl-12)"
+    },
+    "--bh-popover-bg": {
+      "type": "alias",
+      "value": "var(--bh-bg-raised)"
+    },
+    "--bh-popover-body-gap": {
+      "type": "alias",
+      "value": "var(--bh-space-md-8)"
+    },
+    "--bh-popover-border": {
+      "type": "alias",
+      "value": "var(--bh-border-subtle)"
+    },
+    "--bh-popover-close-icon-size": {
+      "type": "alias",
+      "value": "var(--bh-space-3xl-16)"
+    },
+    "--bh-popover-close-size": {
+      "type": "alias",
+      "value": "var(--bh-space-5xl-24)"
+    },
+    "--bh-popover-content-gap": {
+      "type": "alias",
+      "value": "var(--bh-space-lg-10)"
+    },
+    "--bh-popover-footer-gap": {
+      "type": "alias",
+      "value": "var(--bh-space-md-8)"
+    },
+    "--bh-popover-header-gap": {
+      "type": "alias",
+      "value": "var(--bh-space-md-8)"
+    },
+    "--bh-popover-lg-width": {
+      "type": "alias",
+      "value": "var(--bh-space-19xl-384)"
+    },
+    "--bh-popover-max-width": {
+      "type": "string",
+      "value": "calc(100vw - var(--bh-space-6xl-32))"
+    },
+    "--bh-popover-md-width": {
+      "type": "alias",
+      "value": "var(--bh-space-17xl-288)"
+    },
+    "--bh-popover-offset": {
+      "type": "alias",
+      "value": "var(--bh-popover-offset-default)"
+    },
+    "--bh-popover-offset-default": {
+      "type": "alias",
+      "value": "var(--bh-space-md-8)"
+    },
+    "--bh-popover-offset-loose": {
+      "type": "alias",
+      "value": "var(--bh-space-3xl-16)"
+    },
+    "--bh-popover-offset-tight": {
+      "type": "alias",
+      "value": "var(--bh-space-xs-4)"
+    },
+    "--bh-popover-padding": {
+      "type": "alias",
+      "value": "var(--bh-space-xl-12)"
+    },
+    "--bh-popover-radius": {
+      "type": "alias",
+      "value": "var(--bh-radius-xl-10)"
+    },
+    "--bh-popover-sm-width": {
+      "type": "alias",
+      "value": "var(--bh-space-15xl-224)"
+    },
+    "--bh-popover-trigger-gap": {
+      "type": "alias",
+      "value": "var(--bh-space-xs-4)"
+    }
+  }
+}

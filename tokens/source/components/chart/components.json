@@ -1,0 +1,57 @@
+{
+  "owner": "chart",
+  "values": {
+    "--bh-chart-1": {
+      "type": "alias",
+      "value": "var(--bh-chart-categorical-brand)"
+    },
+    "--bh-chart-2": {
+      "type": "alias",
+      "value": "var(--bh-chart-categorical-success)"
+    },
+    "--bh-chart-3": {
+      "type": "alias",
+      "value": "var(--bh-chart-categorical-warning)"
+    },
+    "--bh-chart-4": {
+      "type": "alias",
+      "value": "var(--bh-chart-categorical-danger)"
+    },
+    "--bh-chart-5": {
+      "type": "alias",
+      "value": "var(--bh-chart-categorical-information)"
+    },
+    "--bh-chart-categorical-aqua": {
+      "type": "alias",
+      "value": "var(--bh-content-accent-aqua-default)"
+    },
+    "--bh-chart-categorical-brand": {
+      "type": "alias",
+      "value": "var(--bh-content-brand-default)"
+    },
+    "--bh-chart-categorical-danger": {
+      "type": "alias",
+      "value": "var(--bh-content-danger-default)"
+    },
+    "--bh-chart-categorical-fuchsia": {
+      "type": "alias",
+      "value": "var(--bh-content-accent-fuchsia-default)"
+    },
+    "--bh-chart-categorical-information": {
+      "type": "alias",
+      "value": "var(--bh-content-information-default)"
+    },
+    "--bh-chart-categorical-purple": {
+      "type": "alias",
+      "value": "var(--bh-content-accent-purple-default)"
+    },
+    "--bh-chart-categorical-success": {
+      "type": "alias",
+      "value": "var(--bh-content-success-default)"
+    },
+    "--bh-chart-categorical-warning": {
+      "type": "alias",
+      "value": "var(--bh-content-warning-default)"
+    }
+  }
+}

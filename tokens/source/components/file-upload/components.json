@@ -1,0 +1,17 @@
+{
+  "owner": "file-upload",
+  "values": {
+    "--bh-file-upload-content-max-width": {
+      "type": "dimension",
+      "value": "343px"
+    },
+    "--bh-file-upload-root-max-width": {
+      "type": "dimension",
+      "value": "500px"
+    },
+    "--bh-file-upload-spin-duration": {
+      "type": "duration",
+      "value": "1s"
+    }
+  }
+}

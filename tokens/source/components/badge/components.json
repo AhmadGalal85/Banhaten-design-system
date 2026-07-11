@@ -1,0 +1,13 @@
+{
+  "owner": "badge",
+  "values": {
+    "--bh-badge-focus-ring-width": {
+      "type": "alias",
+      "value": "var(--bh-space-xs-4)"
+    },
+    "--bh-badge-outline-border-width": {
+      "type": "string",
+      "value": "calc(var(--bh-border-width-default) + (var(--bh-border-width-default) / 2))"
+    }
+  }
+}

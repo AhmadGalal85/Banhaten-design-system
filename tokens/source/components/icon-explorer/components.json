@@ -1,0 +1,89 @@
+{
+  "owner": "icon-explorer",
+  "values": {
+    "--bh-icon-explorer-canvas-max-width": {
+      "type": "dimension",
+      "value": "1280px"
+    },
+    "--bh-icon-explorer-detail-max-width": {
+      "type": "dimension",
+      "value": "760px"
+    },
+    "--bh-icon-explorer-detail-preview-size": {
+      "type": "dimension",
+      "value": "86px"
+    },
+    "--bh-icon-explorer-drawer-column": {
+      "type": "dimension",
+      "value": "170px"
+    },
+    "--bh-icon-explorer-family-card-min": {
+      "type": "dimension",
+      "value": "220px"
+    },
+    "--bh-icon-explorer-grid-card-min": {
+      "type": "dimension",
+      "value": "118px"
+    },
+    "--bh-icon-explorer-grid-card-min-height": {
+      "type": "dimension",
+      "value": "112px"
+    },
+    "--bh-icon-explorer-grid-column-min": {
+      "type": "dimension",
+      "value": "64px"
+    },
+    "--bh-icon-explorer-group-column": {
+      "type": "dimension",
+      "value": "180px"
+    },
+    "--bh-icon-explorer-list-column": {
+      "type": "dimension",
+      "value": "28px"
+    },
+    "--bh-icon-explorer-mobile-card-min": {
+      "type": "dimension",
+      "value": "210px"
+    },
+    "--bh-icon-explorer-nav-column": {
+      "type": "dimension",
+      "value": "300px"
+    },
+    "--bh-icon-explorer-pack-column": {
+      "type": "dimension",
+      "value": "42px"
+    },
+    "--bh-icon-explorer-preview-column": {
+      "type": "dimension",
+      "value": "280px"
+    },
+    "--bh-icon-explorer-request-max-width": {
+      "type": "dimension",
+      "value": "360px"
+    },
+    "--bh-icon-explorer-row-icon-column": {
+      "type": "dimension",
+      "value": "26px"
+    },
+    "--bh-icon-explorer-selected-min-height": {
+      "type": "dimension",
+      "value": "176px"
+    },
+    "--bh-icon-explorer-style-card-min-height": {
+      "type": "dimension",
+      "value": "74px"
+    },
+    "--bh-icon-explorer-swatch-width": {
+      "type": "dimension",
+      "value": "150px"
+    },
+    "--bh-icon-explorer-topbar-bg": {
+      "type": "string",
+      "value": "color-mix(in srgb, var(--bh-bg-grouped) 92%, transparent)"
+    },
+    "--bh-icon-explorer-topbar-min-height": {
+      "type": "dimension",
+      "value": "74px"
+    }
+  }
+}

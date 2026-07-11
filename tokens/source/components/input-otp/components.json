@@ -1,0 +1,33 @@
+{
+  "owner": "input-otp",
+  "values": {
+    "--bh-input-otp-group-gap": {
+      "type": "alias",
+      "value": "var(--bh-space-md-8)"
+    },
+    "--bh-input-otp-separator-height": {
+      "type": "alias",
+      "value": "var(--bh-border-width-strong)"
+    },
+    "--bh-input-otp-separator-width": {
+      "type": "alias",
+      "value": "var(--bh-space-md-8)"
+    },
+    "--bh-input-otp-slot-gap": {
+      "type": "alias",
+      "value": "var(--bh-space-xs-4)"
+    },
+    "--bh-input-otp-slot-lg-width": {
+      "type": "alias",
+      "value": "var(--bh-input-lg-height)"
+    },
+    "--bh-input-otp-slot-md-width": {
+      "type": "alias",
+      "value": "var(--bh-input-md-height)"
+    },
+    "--bh-input-otp-width": {
+      "type": "string",
+      "value": "max-content"
+    }
+  }
+}

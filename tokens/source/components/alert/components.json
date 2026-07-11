@@ -1,0 +1,49 @@
+{
+  "owner": "alert",
+  "values": {
+    "--bh-alert-compact-height": {
+      "type": "string",
+      "value": "calc(var(--bh-space-8xl-48) + var(--bh-space-md-8))"
+    },
+    "--bh-alert-compact-padding": {
+      "type": "alias",
+      "value": "var(--bh-space-3xl-16)"
+    },
+    "--bh-alert-compact-radius": {
+      "type": "alias",
+      "value": "var(--bh-radius-lg-8)"
+    },
+    "--bh-alert-compact-width": {
+      "type": "dimension",
+      "value": "470px"
+    },
+    "--bh-alert-expanded-height": {
+      "type": "string",
+      "value": "calc(var(--bh-space-12xl-128) + var(--bh-space-3xl-16))"
+    },
+    "--bh-alert-expanded-padding-x": {
+      "type": "alias",
+      "value": "var(--bh-space-3xl-16)"
+    },
+    "--bh-alert-expanded-padding-y": {
+      "type": "alias",
+      "value": "var(--bh-space-4xl-20)"
+    },
+    "--bh-alert-expanded-radius": {
+      "type": "alias",
+      "value": "var(--bh-radius-xl-10)"
+    },
+    "--bh-alert-expanded-rtl-height": {
+      "type": "string",
+      "value": "calc(var(--bh-space-11xl-96) + var(--bh-space-5xl-24))"
+    },
+    "--bh-alert-expanded-width": {
+      "type": "dimension",
+      "value": "500px"
+    },
+    "--bh-alert-icon-size": {
+      "type": "alias",
+      "value": "var(--bh-space-4xl-20)"
+    }
+  }
+}

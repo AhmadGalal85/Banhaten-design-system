@@ -1,0 +1,25 @@
+{
+  "owner": "opacity",
+  "values": {
+    "--bh-opacity-completed": {
+      "type": "alias",
+      "value": "var(--bh-opacity-55)"
+    },
+    "--bh-opacity-disabled-media": {
+      "type": "alias",
+      "value": "var(--bh-opacity-60)"
+    },
+    "--bh-opacity-muted": {
+      "type": "alias",
+      "value": "var(--bh-opacity-55)"
+    },
+    "--bh-opacity-subtle": {
+      "type": "alias",
+      "value": "var(--bh-opacity-70)"
+    },
+    "--bh-opacity-tag-muted": {
+      "type": "alias",
+      "value": "var(--bh-opacity-70)"
+    }
+  }
+}

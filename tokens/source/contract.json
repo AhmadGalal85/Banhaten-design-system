@@ -1,0 +1,119 @@
+{
+  "owner": "catalog-contract",
+  "values": {
+    "$schema": "../schema/tokens.schema.json",
+    "name": "Banhaten design system",
+    "sourceStatus": "manually-curated-from-reference-archives",
+    "sourceFiles": [
+      "tokens/Color mode.zip",
+      "tokens/Theme.zip",
+      "tokens/Numbers.zip",
+      "tokens/Radius.zip"
+    ],
+    "provenance": {
+      "method": "The aggregate is manually curated; the archives are reference inputs and are not claimed to be reproducibly imported.",
+      "lastReviewed": "2026-07-09",
+      "themeSources": {
+        "blue": "Imported from tokens/Theme.zip (Blue.tokens.json).",
+        "brown": "Imported from tokens/Theme.zip (Brown.tokens.json).",
+        "gray": "Imported from tokens/Theme.zip (Gray.tokens.json).",
+        "green": "Banhaten extension curated from the emerald palette and reviewed against the semantic color-mode contract.",
+        "orange": "Banhaten extension curated from the orange palette and reviewed against the semantic color-mode contract.",
+        "purple": "Banhaten extension curated from the violet palette and reviewed against the semantic color-mode contract.",
+        "teal": "Banhaten extension curated from the teal palette and reviewed against the semantic color-mode contract."
+      },
+      "notes": [
+        "Yellow remains in the historical source archive but is intentionally retired from the supported theme modes.",
+        "Green and teal dark brand values preserve their reviewed values and use explicit derived aliases where the upstream palette alias was not value-accurate."
+      ]
+    },
+    "modes": {
+      "color": [
+        "light",
+        "dark"
+      ],
+      "theme": [
+        "blue",
+        "gray",
+        "brown",
+        "orange",
+        "green",
+        "purple",
+        "teal"
+      ],
+      "radius": [
+        "default",
+        "rounded",
+        "sharp"
+      ],
+      "numbers": [
+        "mode 1"
+      ]
+    },
+    "cssContract": {
+      "semanticPrefix": "--bh-",
+      "fontFamily": "var(--bh-font-family-english), var(--bh-font-family-arabic), var(--bh-font-family-fallback)",
+      "fontFamilies": {
+        "english": "Inter",
+        "arabic": "\"IBM Plex Sans Arabic\"",
+        "fallback": "sans-serif"
+      },
+      "defaultTheme": "blue",
+      "defaultRadius": "default",
+      "shadcnAliases": {
+        "--background": "--bh-bg-default",
+        "--foreground": "--bh-content-default",
+        "--card": "--bh-bg-raised",
+        "--card-foreground": "--bh-content-default",
+        "--popover": "--bh-bg-raised",
+        "--popover-foreground": "--bh-content-default",
+        "--primary": "--bh-interactive-brand-default",
+        "--primary-hover": "--bh-interactive-brand-hover",
+        "--primary-pressed": "--bh-interactive-brand-pressed",
+        "--primary-foreground": "--bh-content-on-brand",
+        "--secondary": "--bh-interactive-secondary-default",
+        "--secondary-hover": "--bh-interactive-secondary-hover",
+        "--secondary-pressed": "--bh-interactive-secondary-pressed",
+        "--secondary-foreground": "--bh-content-default",
+        "--muted": "--bh-bg-muted",
+        "--muted-foreground": "--bh-content-muted",
+        "--accent": "--bh-interactive-ghost-hover",
+        "--accent-hover": "--bh-interactive-ghost-pressed",
+        "--accent-foreground": "--bh-content-default",
+        "--success": "--bh-bg-success-default",
+        "--success-hover": "--bh-bg-success-bold",
+        "--success-pressed": "--bh-bg-success-strong",
+        "--success-foreground": "--bh-content-on-color",
+        "--warning": "--bh-bg-warning-default",
+        "--warning-hover": "--bh-bg-warning-bold",
+        "--warning-pressed": "--bh-bg-warning-strong",
+        "--warning-foreground": "--bh-content-on-light",
+        "--warning-soft": "--bh-bg-warning-subtle",
+        "--warning-soft-hover": "--bh-bg-warning-soft",
+        "--warning-soft-foreground": "--bh-content-warning-default",
+        "--destructive": "--bh-interactive-danger-default",
+        "--destructive-hover": "--bh-interactive-danger-hover",
+        "--destructive-pressed": "--bh-interactive-danger-pressed",
+        "--destructive-foreground": "--bh-content-on-color",
+        "--destructive-soft": "--bh-interactive-danger-soft-default",
+        "--destructive-soft-hover": "--bh-interactive-danger-soft-hover",
+        "--destructive-soft-pressed": "--bh-interactive-danger-soft-pressed",
+        "--destructive-soft-foreground": "--bh-content-danger-default",
+        "--outline": "--bh-interactive-outlined-default",
+        "--outline-hover": "--bh-interactive-outlined-hover",
+        "--outline-pressed": "--bh-interactive-outlined-pressed",
+        "--soft": "--bh-interactive-soft-default",
+        "--soft-hover": "--bh-interactive-soft-hover",
+        "--soft-pressed": "--bh-interactive-soft-pressed",
+        "--ghost": "--bh-interactive-ghost-default",
+        "--ghost-hover": "--bh-interactive-ghost-hover",
+        "--ghost-pressed": "--bh-interactive-ghost-pressed",
+        "--border": "--bh-border-default",
+        "--input": "--bh-border-input",
+        "--ring": "--bh-border-focus",
+        "--danger-ring": "--bh-border-focus-danger"
+      },
+      "shadowTokens": "none; no effect/shadow tokens were present in the provided zip sources"
+    }
+  }
+}

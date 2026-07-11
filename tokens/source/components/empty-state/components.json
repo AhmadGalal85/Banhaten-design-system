@@ -1,0 +1,9 @@
+{
+  "owner": "empty-state",
+  "values": {
+    "--bh-empty-state-icon-stroke-width": {
+      "type": "number",
+      "value": "2"
+    }
+  }
+}

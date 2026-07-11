@@ -1,0 +1,12 @@
+{
+  "owner": "menu",
+  "projections": {
+    "darkEffects": true
+  },
+  "values": {
+    "--shadow-menu": {
+      "type": "shadow",
+      "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-menu-border), var(--shadow-component-default)"
+    }
+  }
+}

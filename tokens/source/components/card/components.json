@@ -1,0 +1,69 @@
+{
+  "owner": "card",
+  "values": {
+    "--bh-card-actions-max-width": {
+      "type": "string",
+      "value": "calc(var(--bh-space-18xl-320) + var(--bh-space-7xl-40))"
+    },
+    "--bh-card-desktop-content-padding": {
+      "type": "alias",
+      "value": "var(--bh-space-5xl-24)"
+    },
+    "--bh-card-desktop-full-height": {
+      "type": "dimension",
+      "value": "341px"
+    },
+    "--bh-card-desktop-horizontal-padding": {
+      "type": "alias",
+      "value": "var(--bh-space-6xl-32)"
+    },
+    "--bh-card-desktop-media-height": {
+      "type": "dimension",
+      "value": "280px"
+    },
+    "--bh-card-horizontal-media-width": {
+      "type": "dimension",
+      "value": "480px"
+    },
+    "--bh-card-horizontal-min-height": {
+      "type": "alias",
+      "value": "var(--bh-space-18xl-320)"
+    },
+    "--bh-card-horizontal-width": {
+      "type": "dimension",
+      "value": "1020px"
+    },
+    "--bh-card-media-overlay": {
+      "type": "string",
+      "value": "color-mix(in srgb, var(--bh-bg-always-dark) 80%, transparent)"
+    },
+    "--bh-card-mobile-content-padding": {
+      "type": "alias",
+      "value": "var(--bh-space-4xl-20)"
+    },
+    "--bh-card-mobile-full-height": {
+      "type": "dimension",
+      "value": "300px"
+    },
+    "--bh-card-mobile-horizontal-padding": {
+      "type": "alias",
+      "value": "var(--bh-space-4xl-20)"
+    },
+    "--bh-card-mobile-media-height": {
+      "type": "dimension",
+      "value": "240px"
+    },
+    "--bh-card-more-icon-size": {
+      "type": "alias",
+      "value": "var(--bh-space-5xl-24)"
+    },
+    "--bh-card-more-size": {
+      "type": "alias",
+      "value": "var(--bh-space-6xl-32)"
+    },
+    "--bh-card-vertical-width": {
+      "type": "dimension",
+      "value": "420px"
+    }
+  }
+}

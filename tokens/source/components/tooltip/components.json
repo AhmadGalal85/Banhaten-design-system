@@ -1,0 +1,81 @@
+{
+  "owner": "tooltip",
+  "values": {
+    "--bh-tooltip-close-icon-size": {
+      "type": "alias",
+      "value": "var(--bh-space-xl-12)"
+    },
+    "--bh-tooltip-close-size": {
+      "type": "alias",
+      "value": "var(--bh-space-3xl-16)"
+    },
+    "--bh-tooltip-lg-padding": {
+      "type": "alias",
+      "value": "var(--bh-space-xl-12)"
+    },
+    "--bh-tooltip-lg-radius": {
+      "type": "alias",
+      "value": "var(--bh-radius-lg-8)"
+    },
+    "--bh-tooltip-lg-width": {
+      "type": "alias",
+      "value": "var(--bh-space-18xl-320)"
+    },
+    "--bh-tooltip-max-width": {
+      "type": "string",
+      "value": "calc(100vw - var(--bh-space-6xl-32))"
+    },
+    "--bh-tooltip-pointer-border-depth": {
+      "type": "alias",
+      "value": "var(--bh-space-md-8)"
+    },
+    "--bh-tooltip-pointer-border-half-width": {
+      "type": "string",
+      "value": "calc(var(--bh-space-sm-6) + var(--bh-space-xxxs-1))"
+    },
+    "--bh-tooltip-pointer-border-offset": {
+      "type": "string",
+      "value": "calc(var(--bh-space-xxxs-1) * -1)"
+    },
+    "--bh-tooltip-pointer-depth": {
+      "type": "string",
+      "value": "calc(var(--bh-space-md-8) - var(--bh-space-xxxs-1))"
+    },
+    "--bh-tooltip-pointer-half-width": {
+      "type": "alias",
+      "value": "var(--bh-space-sm-6)"
+    },
+    "--bh-tooltip-pointer-inline-offset": {
+      "type": "alias",
+      "value": "var(--bh-space-xl-12)"
+    },
+    "--bh-tooltip-pointer-offset": {
+      "type": "string",
+      "value": "calc(var(--bh-tooltip-pointer-depth) * -1)"
+    },
+    "--bh-tooltip-pointer-width": {
+      "type": "alias",
+      "value": "var(--bh-space-xl-12)"
+    },
+    "--bh-tooltip-shortcut-height": {
+      "type": "alias",
+      "value": "var(--bh-space-3xl-16)"
+    },
+    "--bh-tooltip-shortcut-min-width": {
+      "type": "alias",
+      "value": "var(--bh-space-3xl-16)"
+    },
+    "--bh-tooltip-sm-padding-x": {
+      "type": "alias",
+      "value": "var(--bh-space-md-8)"
+    },
+    "--bh-tooltip-sm-padding-y": {
+      "type": "alias",
+      "value": "var(--bh-space-sm-6)"
+    },
+    "--bh-tooltip-sm-radius": {
+      "type": "alias",
+      "value": "var(--bh-radius-md-6)"
+    }
+  }
+}

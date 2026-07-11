@@ -1,0 +1,9 @@
+{
+  "owner": "radio-group",
+  "values": {
+    "--bh-radio-group-message-max-width": {
+      "type": "dimension",
+      "value": "42rem"
+    }
+  }
+}

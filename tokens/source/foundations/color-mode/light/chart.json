@@ -1,0 +1,55 @@
+{
+  "owner": "color-mode/light/chart",
+  "values": {
+    "chart/brand/default": {
+      "type": "color",
+      "value": "#3276FF",
+      "alias": "colors/brand/surface/base"
+    },
+    "chart/neutral/default": {
+      "type": "color",
+      "value": "#D8E0E8",
+      "alias": "colors/neutral/400"
+    },
+    "chart/categorical/1": {
+      "type": "color",
+      "value": "#0C85C3",
+      "alias": "sky/600"
+    },
+    "chart/categorical/2": {
+      "type": "color",
+      "value": "#610FAD",
+      "alias": "purple/700"
+    },
+    "chart/categorical/3": {
+      "type": "color",
+      "value": "#EE7300",
+      "alias": "amber/500"
+    },
+    "chart/categorical/4": {
+      "type": "color",
+      "value": "#A7094D",
+      "alias": "rose/700"
+    },
+    "chart/categorical/5": {
+      "type": "color",
+      "value": "#0A1B63",
+      "alias": "blue/900"
+    },
+    "chart/categorical/6": {
+      "type": "color",
+      "value": "#A135FA",
+      "alias": "purple/500"
+    },
+    "chart/categorical/7": {
+      "type": "color",
+      "value": "#44071F",
+      "alias": "rose/950"
+    },
+    "chart/categorical/8": {
+      "type": "color",
+      "value": "#AC4C03",
+      "alias": "amber/700"
+    }
+  }
+}

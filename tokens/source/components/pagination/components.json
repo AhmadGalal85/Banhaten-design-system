@@ -1,0 +1,152 @@
+{
+  "owner": "pagination",
+  "projections": {
+    "scopedAliases": true
+  },
+  "values": {
+    "--bh-pagination-action-gap": {
+      "type": "alias",
+      "value": "var(--bh-space-md-8)"
+    },
+    "--bh-pagination-active-bg": {
+      "type": "alias",
+      "value": "var(--bh-interactive-brand-default)"
+    },
+    "--bh-pagination-active-border": {
+      "type": "alias",
+      "value": "var(--bh-border-subtle)"
+    },
+    "--bh-pagination-active-content": {
+      "type": "alias",
+      "value": "var(--bh-content-on-brand)"
+    },
+    "--bh-pagination-caption-content": {
+      "type": "alias",
+      "value": "var(--bh-content-subtle)"
+    },
+    "--bh-pagination-caption-font-weight": {
+      "type": "alias",
+      "value": "var(--bh-text-body-md-regular-font-weight)"
+    },
+    "--bh-pagination-caption-width": {
+      "type": "dimension",
+      "value": "254px"
+    },
+    "--bh-pagination-control-content": {
+      "type": "alias",
+      "value": "var(--bh-content-default)"
+    },
+    "--bh-pagination-control-gap": {
+      "type": "alias",
+      "value": "var(--bh-space-lg-10)"
+    },
+    "--bh-pagination-control-ghost-bg": {
+      "type": "alias",
+      "value": "var(--bh-interactive-ghost-default)"
+    },
+    "--bh-pagination-control-ghost-hover": {
+      "type": "alias",
+      "value": "var(--bh-interactive-ghost-hover)"
+    },
+    "--bh-pagination-control-ghost-pressed": {
+      "type": "alias",
+      "value": "var(--bh-interactive-ghost-pressed)"
+    },
+    "--bh-pagination-control-label-padding-x": {
+      "type": "alias",
+      "value": "var(--bh-space-xxs-2)"
+    },
+    "--bh-pagination-control-label-rtl-padding-x": {
+      "type": "alias",
+      "value": "var(--bh-space-xs-4)"
+    },
+    "--bh-pagination-control-soft-bg": {
+      "type": "alias",
+      "value": "var(--bh-interactive-soft-default)"
+    },
+    "--bh-pagination-control-soft-hover": {
+      "type": "alias",
+      "value": "var(--bh-interactive-soft-hover)"
+    },
+    "--bh-pagination-control-soft-pressed": {
+      "type": "alias",
+      "value": "var(--bh-interactive-soft-pressed)"
+    },
+    "--bh-pagination-control-text-gap": {
+      "type": "alias",
+      "value": "var(--bh-space-xs-4)"
+    },
+    "--bh-pagination-control-text-padding-x": {
+      "type": "alias",
+      "value": "var(--bh-space-md-8)"
+    },
+    "--bh-pagination-control-text-rtl-gap": {
+      "type": "alias",
+      "value": "var(--bh-space-xxs-2)"
+    },
+    "--bh-pagination-control-text-rtl-padding-x": {
+      "type": "alias",
+      "value": "var(--bh-space-sm-6)"
+    },
+    "--bh-pagination-font-size": {
+      "type": "alias",
+      "value": "var(--bh-text-body-md-medium-font-size)"
+    },
+    "--bh-pagination-icon-size": {
+      "type": "alias",
+      "value": "var(--bh-space-4xl-20)"
+    },
+    "--bh-pagination-item-size": {
+      "type": "alias",
+      "value": "var(--bh-space-6xl-32)"
+    },
+    "--bh-pagination-label-font-weight": {
+      "type": "alias",
+      "value": "var(--bh-text-body-md-medium-font-weight)"
+    },
+    "--bh-pagination-letter-spacing": {
+      "type": "alias",
+      "value": "var(--bh-text-body-md-medium-letter-spacing)"
+    },
+    "--bh-pagination-line-height": {
+      "type": "alias",
+      "value": "var(--bh-text-body-md-medium-line-height)"
+    },
+    "--bh-pagination-numeric-width": {
+      "type": "dimension",
+      "value": "560px"
+    },
+    "--bh-pagination-page-bg": {
+      "type": "alias",
+      "value": "var(--bh-interactive-ghost-default)"
+    },
+    "--bh-pagination-page-content": {
+      "type": "alias",
+      "value": "var(--bh-content-subtle)"
+    },
+    "--bh-pagination-page-gap": {
+      "type": "alias",
+      "value": "var(--bh-space-xs-4)"
+    },
+    "--bh-pagination-page-hover": {
+      "type": "alias",
+      "value": "var(--bh-interactive-ghost-hover)"
+    },
+    "--bh-pagination-page-pressed": {
+      "type": "alias",
+      "value": "var(--bh-interactive-ghost-pressed)"
+    },
+    "--bh-pagination-radius": {
+      "type": "alias",
+      "value": "var(--bh-control-default)"
+    },
+    "--bh-pagination-root-gap": {
+      "type": "alias",
+      "value": "var(--bh-space-3xl-16)"
+    },
+    "--bh-pagination-simple-width": {
+      "type": "dimension",
+      "value": "458px"
+    }
+  }
+}

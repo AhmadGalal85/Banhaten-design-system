@@ -1,0 +1,13 @@
+{
+  "owner": "activity-feed",
+  "values": {
+    "--bh-activity-feed-compact-width": {
+      "type": "dimension",
+      "value": "600px"
+    },
+    "--bh-activity-feed-completed-brightness": {
+      "type": "number",
+      "value": "0.99"
+    }
+  }
+}

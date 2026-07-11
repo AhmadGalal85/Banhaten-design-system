@@ -1,0 +1,17 @@
+{
+  "owner": "attribute",
+  "values": {
+    "--bh-attribute-header-icon-size": {
+      "type": "alias",
+      "value": "var(--bh-space-6xl-32)"
+    },
+    "--bh-attribute-header-icon-size-lg": {
+      "type": "alias",
+      "value": "var(--bh-space-8xl-48)"
+    },
+    "--bh-attribute-label-width": {
+      "type": "dimension",
+      "value": "220px"
+    }
+  }
+}

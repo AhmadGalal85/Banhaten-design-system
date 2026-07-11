@@ -1,0 +1,20 @@
+{
+  "owner": "button-group",
+  "projections": {
+    "darkEffects": true
+  },
+  "values": {
+    "--shadow-button-group": {
+      "type": "shadow",
+      "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-button-group-border), var(--shadow-component-default)"
+    },
+    "--shadow-button-group-focus": {
+      "type": "alias",
+      "value": "var(--shadow-button-group), var(--shadow-component-focus-ring)"
+    },
+    "--shadow-button-group-focus-ring": {
+      "type": "alias",
+      "value": "var(--shadow-component-focus-ring)"
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "owner": "progress-slider",
+  "values": {
+    "--bh-progress-slider-border-width-lg": {
+      "type": "string",
+      "value": "calc(var(--bh-border-width-strong) + var(--bh-border-width-default))"
+    },
+    "--bh-progress-slider-border-width-md": {
+      "type": "alias",
+      "value": "var(--bh-border-width-strong)"
+    },
+    "--bh-progress-slider-grip-height-lg": {
+      "type": "alias",
+      "value": "var(--bh-space-6xl-32)"
+    },
+    "--bh-progress-slider-grip-height-md": {
+      "type": "alias",
+      "value": "var(--bh-space-5xl-24)"
+    },
+    "--bh-progress-slider-grip-width": {
+      "type": "string",
+      "value": "calc(var(--bh-border-width-strong) + var(--bh-border-width-default))"
+    },
+    "--bh-progress-slider-handle-width-lg": {
+      "type": "dimension",
+      "value": "44px"
+    },
+    "--bh-progress-slider-handle-width-md": {
+      "type": "alias",
+      "value": "var(--bh-button-sm-height)"
+    },
+    "--bh-progress-slider-height-lg": {
+      "type": "dimension",
+      "value": "72px"
+    },
+    "--bh-progress-slider-height-md": {
+      "type": "dimension",
+      "value": "56px"
+    },
+    "--bh-progress-slider-radius": {
+      "type": "alias",
+      "value": "var(--bh-radius-5xl-24)"
+    },
+    "--bh-progress-slider-tick-bg": {
+      "type": "string",
+      "value": "color-mix(in srgb, var(--bh-progress-slider-grip-bg, var(--bh-border-brand-strong)) 34%, transparent)"
+    },
+    "--bh-progress-slider-tick-gap": {
+      "type": "alias",
+      "value": "var(--bh-space-xl-12)"
+    },
+    "--bh-progress-slider-tick-padding": {
+      "type": "alias",
+      "value": "var(--bh-space-6xl-32)"
+    },
+    "--bh-progress-slider-tick-size": {
+      "type": "alias",
+      "value": "var(--bh-space-sm-6)"
+    },
+    "--bh-progress-slider-width-lg": {
+      "type": "dimension",
+      "value": "472px"
+    },
+    "--bh-progress-slider-width-md": {
+      "type": "string",
+      "value": "calc(var(--bh-space-18xl-320) + var(--bh-space-7xl-40))"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "owner": "slider",
+  "projections": {
+    "darkEffects": [
+      "--shadow-slider-thumb-focus",
+      "--shadow-slider-tooltip"
+    ]
+  },
+  "values": {
+    "--shadow-slider-thumb": {
+      "type": "shadow",
+      "value": "0px 1.75px 4px -1px rgb(15 17 20 / 0.1)"
+    },
+    "--shadow-slider-thumb-focus": {
+      "type": "alias",
+      "value": "var(--shadow-slider-thumb), var(--shadow-component-focus-ring)"
+    },
+    "--shadow-slider-tooltip": {
+      "type": "alias",
+      "value": "var(--shadow-md)"
+    }
+  }
+}

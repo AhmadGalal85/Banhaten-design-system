@@ -1,0 +1,20 @@
+{
+  "owner": "color-mode/dark/alpha",
+  "values": {
+    "alpha/alpha-transparent-to-100": {
+      "type": "color",
+      "value": "rgb(217 229 247 / 0.13)",
+      "alias": "colors/neutral alpha dark/300"
+    },
+    "alpha/alpha-transparent-to-500": {
+      "type": "color",
+      "value": "rgb(198 219 247 / 0.3)",
+      "alias": "colors/neutral alpha dark/500"
+    },
+    "alpha/alpha-transparent": {
+      "type": "color",
+      "value": "rgb(14 13 13 / 0)",
+      "alias": null
+    }
+  }
+}

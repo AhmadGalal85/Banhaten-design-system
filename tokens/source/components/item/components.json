@@ -1,0 +1,57 @@
+{
+  "owner": "item",
+  "values": {
+    "--bh-item-actions-gap": {
+      "type": "alias",
+      "value": "var(--bh-space-md-8)"
+    },
+    "--bh-item-content-gap": {
+      "type": "alias",
+      "value": "var(--bh-space-xxs-2)"
+    },
+    "--bh-item-gap": {
+      "type": "alias",
+      "value": "var(--bh-space-xl-12)"
+    },
+    "--bh-item-group-gap": {
+      "type": "alias",
+      "value": "var(--bh-space-xs-4)"
+    },
+    "--bh-item-icon-size": {
+      "type": "alias",
+      "value": "var(--bh-space-4xl-20)"
+    },
+    "--bh-item-media-radius": {
+      "type": "alias",
+      "value": "var(--bh-radius-lg-8)"
+    },
+    "--bh-item-media-size": {
+      "type": "alias",
+      "value": "var(--bh-space-7xl-40)"
+    },
+    "--bh-item-min-height-lg": {
+      "type": "alias",
+      "value": "var(--bh-space-11xl-96)"
+    },
+    "--bh-item-min-height-md": {
+      "type": "alias",
+      "value": "var(--bh-space-9xl-64)"
+    },
+    "--bh-item-min-height-sm": {
+      "type": "alias",
+      "value": "var(--bh-space-8xl-48)"
+    },
+    "--bh-item-padding-x": {
+      "type": "alias",
+      "value": "var(--bh-space-3xl-16)"
+    },
+    "--bh-item-padding-y": {
+      "type": "alias",
+      "value": "var(--bh-space-xl-12)"
+    },
+    "--bh-item-radius": {
+      "type": "alias",
+      "value": "var(--bh-radius-xl-10)"
+    }
+  }
+}

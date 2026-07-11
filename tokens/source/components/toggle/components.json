@@ -1,0 +1,13 @@
+{
+  "owner": "toggle",
+  "values": {
+    "--bh-toggle-icon-size-md": {
+      "type": "alias",
+      "value": "var(--bh-space-2xl-14)"
+    },
+    "--bh-toggle-icon-size-sm": {
+      "type": "alias",
+      "value": "var(--bh-space-xl-12)"
+    }
+  }
+}

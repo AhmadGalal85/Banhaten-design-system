@@ -1,0 +1,241 @@
+{
+  "owner": "social-button",
+  "values": {
+    "--bh-social-apple-bg": {
+      "type": "alias",
+      "value": "var(--bh-bg-always-dark)"
+    },
+    "--bh-social-apple-border": {
+      "type": "alias",
+      "value": "var(--bh-border-subtle)"
+    },
+    "--bh-social-apple-fg": {
+      "type": "alias",
+      "value": "var(--bh-content-on-color)"
+    },
+    "--bh-social-apple-hover": {
+      "type": "string",
+      "value": "color-mix(in srgb, var(--bh-bg-always-dark) 88%, var(--bh-bg-always-white))"
+    },
+    "--bh-social-apple-icon": {
+      "type": "alias",
+      "value": "var(--bh-content-on-color)"
+    },
+    "--bh-social-apple-icon-border": {
+      "type": "alias",
+      "value": "var(--bh-border-subtle)"
+    },
+    "--bh-social-apple-outline-icon": {
+      "type": "alias",
+      "value": "var(--bh-bg-always-dark)"
+    },
+    "--bh-social-apple-width": {
+      "type": "dimension",
+      "value": "181px"
+    },
+    "--bh-social-apple-width-rtl": {
+      "type": "dimension",
+      "value": "222px"
+    },
+    "--bh-social-button-gap": {
+      "type": "alias",
+      "value": "var(--bh-space-md-8)"
+    },
+    "--bh-social-button-height": {
+      "type": "string",
+      "value": "calc(var(--bh-space-6xl-32) + var(--bh-space-xs-4))"
+    },
+    "--bh-social-button-icon-size": {
+      "type": "dimension",
+      "value": "18px"
+    },
+    "--bh-social-button-label-padding-inline-end": {
+      "type": "alias",
+      "value": "var(--bh-space-xxs-2)"
+    },
+    "--bh-social-button-padding-x": {
+      "type": "alias",
+      "value": "var(--bh-space-xl-12)"
+    },
+    "--bh-social-button-padding-y": {
+      "type": "alias",
+      "value": "var(--bh-space-sm-6)"
+    },
+    "--bh-social-button-radius": {
+      "type": "alias",
+      "value": "var(--bh-control-default)"
+    },
+    "--bh-social-facebook-bg": {
+      "type": "string",
+      "value": "#1877F2"
+    },
+    "--bh-social-facebook-border": {
+      "type": "string",
+      "value": "transparent"
+    },
+    "--bh-social-facebook-fg": {
+      "type": "alias",
+      "value": "var(--bh-content-on-color)"
+    },
+    "--bh-social-facebook-hover": {
+      "type": "string",
+      "value": "#1465CE"
+    },
+    "--bh-social-facebook-icon": {
+      "type": "alias",
+      "value": "var(--bh-content-on-color)"
+    },
+    "--bh-social-facebook-outline-icon": {
+      "type": "alias",
+      "value": "var(--bh-social-facebook-bg)"
+    },
+    "--bh-social-facebook-width": {
+      "type": "dimension",
+      "value": "210px"
+    },
+    "--bh-social-facebook-width-rtl": {
+      "type": "dimension",
+      "value": "254px"
+    },
+    "--bh-social-google-bg": {
+      "type": "alias",
+      "value": "var(--bh-bg-always-dark)"
+    },
+    "--bh-social-google-blue": {
+      "type": "string",
+      "value": "#4285F4"
+    },
+    "--bh-social-google-border": {
+      "type": "alias",
+      "value": "var(--bh-border-subtle)"
+    },
+    "--bh-social-google-fg": {
+      "type": "alias",
+      "value": "var(--bh-content-on-color)"
+    },
+    "--bh-social-google-green": {
+      "type": "string",
+      "value": "#34A853"
+    },
+    "--bh-social-google-hover": {
+      "type": "string",
+      "value": "color-mix(in srgb, var(--bh-bg-always-dark) 88%, var(--bh-bg-always-white))"
+    },
+    "--bh-social-google-red": {
+      "type": "string",
+      "value": "#EA4335"
+    },
+    "--bh-social-google-width": {
+      "type": "dimension",
+      "value": "191px"
+    },
+    "--bh-social-google-width-rtl": {
+      "type": "dimension",
+      "value": "239px"
+    },
+    "--bh-social-google-yellow": {
+      "type": "string",
+      "value": "#FBBC05"
+    },
+    "--bh-social-linkedin-bg": {
+      "type": "string",
+      "value": "#0077B7"
+    },
+    "--bh-social-linkedin-border": {
+      "type": "string",
+      "value": "transparent"
+    },
+    "--bh-social-linkedin-fg": {
+      "type": "alias",
+      "value": "var(--bh-content-on-color)"
+    },
+    "--bh-social-linkedin-hover": {
+      "type": "string",
+      "value": "#006BA5"
+    },
+    "--bh-social-linkedin-icon": {
+      "type": "alias",
+      "value": "var(--bh-content-on-color)"
+    },
+    "--bh-social-linkedin-outline-icon": {
+      "type": "alias",
+      "value": "var(--bh-social-linkedin-bg)"
+    },
+    "--bh-social-linkedin-width": {
+      "type": "dimension",
+      "value": "200px"
+    },
+    "--bh-social-linkedin-width-rtl": {
+      "type": "dimension",
+      "value": "252px"
+    },
+    "--bh-social-twitter-bg": {
+      "type": "alias",
+      "value": "var(--bh-bg-always-dark)"
+    },
+    "--bh-social-twitter-border": {
+      "type": "alias",
+      "value": "var(--bh-border-subtle)"
+    },
+    "--bh-social-twitter-fg": {
+      "type": "alias",
+      "value": "var(--bh-content-on-color)"
+    },
+    "--bh-social-twitter-hover": {
+      "type": "string",
+      "value": "color-mix(in srgb, var(--bh-bg-always-dark) 88%, var(--bh-bg-always-white))"
+    },
+    "--bh-social-twitter-icon": {
+      "type": "alias",
+      "value": "var(--bh-content-on-color)"
+    },
+    "--bh-social-twitter-icon-border": {
+      "type": "alias",
+      "value": "var(--bh-border-subtle)"
+    },
+    "--bh-social-twitter-outline-icon": {
+      "type": "alias",
+      "value": "var(--bh-bg-always-dark)"
+    },
+    "--bh-social-twitter-width": {
+      "type": "dimension",
+      "value": "190px"
+    },
+    "--bh-social-twitter-width-rtl": {
+      "type": "dimension",
+      "value": "231px"
+    },
+    "--bh-social-whatsapp-bg": {
+      "type": "string",
+      "value": "#09B248"
+    },
+    "--bh-social-whatsapp-border": {
+      "type": "string",
+      "value": "transparent"
+    },
+    "--bh-social-whatsapp-fg": {
+      "type": "alias",
+      "value": "var(--bh-content-on-color)"
+    },
+    "--bh-social-whatsapp-hover": {
+      "type": "string",
+      "value": "#08973D"
+    },
+    "--bh-social-whatsapp-icon": {
+      "type": "alias",
+      "value": "var(--bh-content-on-color)"
+    },
+    "--bh-social-whatsapp-outline-icon": {
+      "type": "alias",
+      "value": "var(--bh-social-whatsapp-bg)"
+    },
+    "--bh-social-whatsapp-width": {
+      "type": "dimension",
+      "value": "214px"
+    },
+    "--bh-social-whatsapp-width-rtl": {
+      "type": "dimension",
+      "value": "250px"
+    }
+  }
+}

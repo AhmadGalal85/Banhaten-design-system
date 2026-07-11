@@ -1,0 +1,169 @@
+{
+  "owner": "menu",
+  "values": {
+    "--bh-menu-action-gap": {
+      "type": "alias",
+      "value": "var(--bh-space-xxs-2)"
+    },
+    "--bh-menu-action-height": {
+      "type": "alias",
+      "value": "var(--bh-space-6xl-32)"
+    },
+    "--bh-menu-action-padding-x": {
+      "type": "alias",
+      "value": "var(--bh-space-sm-6)"
+    },
+    "--bh-menu-badge-height": {
+      "type": "alias",
+      "value": "var(--bh-space-5xl-24)"
+    },
+    "--bh-menu-badge-padding-x": {
+      "type": "alias",
+      "value": "var(--bh-space-md-8)"
+    },
+    "--bh-menu-bg": {
+      "type": "alias",
+      "value": "var(--bh-bg-raised)"
+    },
+    "--bh-menu-border": {
+      "type": "alias",
+      "value": "var(--bh-border-subtle)"
+    },
+    "--bh-menu-divider-padding-y": {
+      "type": "alias",
+      "value": "var(--bh-space-xxs-2)"
+    },
+    "--bh-menu-gap": {
+      "type": "alias",
+      "value": "var(--bh-space-xs-4)"
+    },
+    "--bh-menu-icon-padding": {
+      "type": "alias",
+      "value": "var(--bh-space-xxs-2)"
+    },
+    "--bh-menu-item-action-height": {
+      "type": "alias",
+      "value": "var(--bh-space-8xl-48)"
+    },
+    "--bh-menu-item-action-width": {
+      "type": "dimension",
+      "value": "240px"
+    },
+    "--bh-menu-item-bg": {
+      "type": "alias",
+      "value": "var(--bh-interactive-ghost-default)"
+    },
+    "--bh-menu-item-button-height": {
+      "type": "alias",
+      "value": "var(--bh-space-7xl-40)"
+    },
+    "--bh-menu-item-caption-height": {
+      "type": "alias",
+      "value": "var(--bh-radius-6xl-28)"
+    },
+    "--bh-menu-item-content-compact-padding-y": {
+      "type": "alias",
+      "value": "var(--bh-space-xs-4)"
+    },
+    "--bh-menu-item-content-padding": {
+      "type": "alias",
+      "value": "var(--bh-space-sm-6)"
+    },
+    "--bh-menu-item-default-height": {
+      "type": "alias",
+      "value": "var(--bh-button-sm-height)"
+    },
+    "--bh-menu-item-default-width": {
+      "type": "dimension",
+      "value": "355px"
+    },
+    "--bh-menu-item-divider-height": {
+      "type": "alias",
+      "value": "var(--bh-space-xs-4)"
+    },
+    "--bh-menu-item-gap": {
+      "type": "alias",
+      "value": "var(--bh-space-xs-4)"
+    },
+    "--bh-menu-item-hover-bg": {
+      "type": "alias",
+      "value": "var(--bh-interactive-ghost-hover)"
+    },
+    "--bh-menu-item-label-height": {
+      "type": "alias",
+      "value": "var(--bh-radius-6xl-28)"
+    },
+    "--bh-menu-item-multiline-height": {
+      "type": "alias",
+      "value": "var(--bh-space-8xl-48)"
+    },
+    "--bh-menu-item-multiline-width": {
+      "type": "dimension",
+      "value": "402px"
+    },
+    "--bh-menu-item-padding-x": {
+      "type": "alias",
+      "value": "var(--bh-space-sm-6)"
+    },
+    "--bh-menu-item-progress-height": {
+      "type": "dimension",
+      "value": "44px"
+    },
+    "--bh-menu-item-radius": {
+      "type": "alias",
+      "value": "var(--bh-radius-md-6)"
+    },
+    "--bh-menu-item-slot-gap": {
+      "type": "alias",
+      "value": "var(--bh-space-md-8)"
+    },
+    "--bh-menu-label-padding-x": {
+      "type": "alias",
+      "value": "var(--bh-space-3xl-16)"
+    },
+    "--bh-menu-leading-icon-size": {
+      "type": "alias",
+      "value": "var(--bh-space-4xl-20)"
+    },
+    "--bh-menu-padding-y": {
+      "type": "alias",
+      "value": "var(--bh-space-sm-6)"
+    },
+    "--bh-menu-progress-gap": {
+      "type": "alias",
+      "value": "var(--bh-space-md-8)"
+    },
+    "--bh-menu-progress-height": {
+      "type": "alias",
+      "value": "var(--bh-space-md-8)"
+    },
+    "--bh-menu-radius": {
+      "type": "alias",
+      "value": "var(--bh-radius-xl-10)"
+    },
+    "--bh-menu-switch-handle-size": {
+      "type": "alias",
+      "value": "var(--bh-space-2xl-14)"
+    },
+    "--bh-menu-switch-height": {
+      "type": "alias",
+      "value": "var(--bh-space-4xl-20)"
+    },
+    "--bh-menu-switch-padding": {
+      "type": "string",
+      "value": "calc(var(--bh-space-xxs-2) + var(--bh-space-xxxs-1))"
+    },
+    "--bh-menu-switch-width": {
+      "type": "alias",
+      "value": "var(--bh-space-6xl-32)"
+    },
+    "--bh-menu-trailing-icon-size": {
+      "type": "alias",
+      "value": "var(--bh-space-3xl-16)"
+    },
+    "--bh-menu-width": {
+      "type": "dimension",
+      "value": "228px"
+    }
+  }
+}

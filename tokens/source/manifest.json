@@ -1,0 +1,215 @@
+{
+  "contract": "contract.json",
+  "tokens": [
+    {
+      "name": "colorMode",
+      "maps": [
+        {
+          "name": "light",
+          "sources": [
+            "foundations/color-mode/light/background.json",
+            "foundations/color-mode/light/border.json",
+            "foundations/color-mode/light/content.json",
+            "foundations/color-mode/light/interactive.json",
+            "foundations/color-mode/light/chart.json",
+            "foundations/color-mode/light/alpha.json"
+          ]
+        },
+        {
+          "name": "dark",
+          "sources": [
+            "foundations/color-mode/dark/background.json",
+            "foundations/color-mode/dark/border.json",
+            "foundations/color-mode/dark/content.json",
+            "foundations/color-mode/dark/interactive.json",
+            "foundations/color-mode/dark/chart.json",
+            "foundations/color-mode/dark/alpha.json"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "theme",
+      "maps": [
+        {
+          "name": "blue",
+          "sources": [
+            "foundations/themes/blue.json"
+          ]
+        },
+        {
+          "name": "gray",
+          "sources": [
+            "foundations/themes/gray.json"
+          ]
+        },
+        {
+          "name": "brown",
+          "sources": [
+            "foundations/themes/brown.json"
+          ]
+        },
+        {
+          "name": "orange",
+          "sources": [
+            "foundations/themes/orange.json"
+          ]
+        },
+        {
+          "name": "green",
+          "sources": [
+            "foundations/themes/green.json"
+          ]
+        },
+        {
+          "name": "purple",
+          "sources": [
+            "foundations/themes/purple.json"
+          ]
+        },
+        {
+          "name": "teal",
+          "sources": [
+            "foundations/themes/teal.json"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "numbers",
+      "sources": [
+        "foundations/numbers.json"
+      ]
+    },
+    {
+      "name": "radius",
+      "maps": [
+        {
+          "name": "default",
+          "sources": [
+            "foundations/radius/default.json"
+          ]
+        },
+        {
+          "name": "rounded",
+          "sources": [
+            "foundations/radius/rounded.json"
+          ]
+        },
+        {
+          "name": "sharp",
+          "sources": [
+            "foundations/radius/sharp.json"
+          ]
+        }
+      ]
+    }
+  ],
+  "cssVariables": [
+    {
+      "name": "system",
+      "sources": [
+        "foundations/css/system.json"
+      ]
+    },
+    {
+      "name": "typography",
+      "sources": [
+        "foundations/css/typography.json"
+      ]
+    },
+    {
+      "name": "effects",
+      "sources": [
+        "components/accordion/effects.json",
+        "components/avatar/effects.json",
+        "components/badge/effects.json",
+        "components/button/effects-part-1.json",
+        "components/button-group/effects.json",
+        "components/button/effects-part-2.json",
+        "components/checkbox/effects.json",
+        "foundations/effects/shared.json",
+        "components/date-picker/effects.json",
+        "components/input/effects.json",
+        "foundations/effects/elevation-part-1.json",
+        "components/menu/effects.json",
+        "components/pagination/effects.json",
+        "components/popover/effects.json",
+        "components/progress-slider/effects.json",
+        "components/radio-card/effects.json",
+        "components/radio-group/effects.json",
+        "components/select/effects.json",
+        "components/sidebar/effects.json",
+        "components/slider/effects.json",
+        "foundations/effects/elevation-part-2.json",
+        "components/social-button/effects.json",
+        "components/textarea/effects.json",
+        "foundations/effects/elevation-part-3.json"
+      ]
+    },
+    {
+      "name": "components",
+      "sources": [
+        "components/activity-feed/components.json",
+        "components/alert/components.json",
+        "components/attribute/components.json",
+        "components/avatar/components.json",
+        "components/badge/components.json",
+        "components/button/components-part-1.json",
+        "components/button-group/components.json",
+        "components/button/components-part-2.json",
+        "components/card/components.json",
+        "components/catalog-components/components.json",
+        "components/chart/components.json",
+        "components/checkbox/components.json",
+        "components/date-picker/components.json",
+        "components/empty-state/components.json",
+        "components/expanded-components/components.json",
+        "components/file-upload/components.json",
+        "components/item/components.json",
+        "components/icon-explorer/components.json",
+        "components/input/components-part-1.json",
+        "components/input-otp/components.json",
+        "components/input/components-part-2.json",
+        "components/menu/components.json",
+        "foundations/opacity/components.json",
+        "components/pagination/components.json",
+        "components/popover/components.json",
+        "components/progress-slider/components.json",
+        "components/radio-card/components.json",
+        "components/radio-group/components.json",
+        "components/select/components.json",
+        "components/sidebar/components.json",
+        "components/skeleton/components.json",
+        "components/slider/components.json",
+        "components/social-button/components.json",
+        "components/steps/components.json",
+        "components/table/components.json",
+        "components/tag/components.json",
+        "components/textarea/components.json",
+        "components/timeline/components.json",
+        "components/toggle/components.json",
+        "components/tooltip/components.json"
+      ]
+    },
+    {
+      "name": "darkEffects",
+      "derivedFrom": [
+        "effects"
+      ],
+      "overrides": [
+        "foundations/effects/shared-dark.json",
+        "foundations/effects/elevation-dark-part-1.json",
+        "foundations/effects/elevation-dark-part-2.json",
+        "foundations/effects/elevation-dark-part-3.json"
+      ]
+    },
+    {
+      "name": "scopedAliases",
+      "derivedFrom": [
+        "components",
+        "effects"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "owner": "catalog-components",
+  "values": {
+    "--bh-catalog-file-grid-max": {
+      "type": "dimension",
+      "value": "500px"
+    },
+    "--bh-catalog-file-grid-min": {
+      "type": "alias",
+      "value": "var(--bh-space-18xl-320)"
+    },
+    "--bh-catalog-file-preview-max": {
+      "type": "dimension",
+      "value": "343px"
+    },
+    "--bh-catalog-file-preview-min": {
+      "type": "dimension",
+      "value": "260px"
+    },
+    "--bh-catalog-showcase-breakpoint-lg": {
+      "type": "dimension",
+      "value": "1100px"
+    },
+    "--bh-catalog-showcase-breakpoint-sm": {
+      "type": "dimension",
+      "value": "640px"
+    }
+  }
+}

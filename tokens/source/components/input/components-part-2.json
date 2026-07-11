@@ -1,0 +1,41 @@
+{
+  "owner": "input",
+  "values": {
+    "--bh-input-radius": {
+      "type": "alias",
+      "value": "var(--bh-control-default)"
+    },
+    "--bh-input-segment-gap": {
+      "type": "alias",
+      "value": "var(--bh-space-xs-4)"
+    },
+    "--bh-input-segment-padding-x": {
+      "type": "alias",
+      "value": "var(--bh-space-lg-10)"
+    },
+    "--bh-input-shortcut-height": {
+      "type": "alias",
+      "value": "var(--bh-space-5xl-24)"
+    },
+    "--bh-input-shortcut-padding-x": {
+      "type": "alias",
+      "value": "var(--bh-space-xs-4)"
+    },
+    "--bh-input-stepper-icon-size": {
+      "type": "alias",
+      "value": "var(--bh-space-3xl-16)"
+    },
+    "--bh-input-tag-height": {
+      "type": "alias",
+      "value": "var(--bh-space-5xl-24)"
+    },
+    "--bh-input-tag-padding-x": {
+      "type": "alias",
+      "value": "var(--bh-space-sm-6)"
+    },
+    "--bh-input-width": {
+      "type": "alias",
+      "value": "var(--bh-space-18xl-320)"
+    }
+  }
+}

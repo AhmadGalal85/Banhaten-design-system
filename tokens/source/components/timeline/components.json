@@ -1,0 +1,17 @@
+{
+  "owner": "timeline",
+  "values": {
+    "--bh-timeline-grid-width": {
+      "type": "dimension",
+      "value": "1000px"
+    },
+    "--bh-timeline-narrow-width": {
+      "type": "dimension",
+      "value": "600px"
+    },
+    "--bh-timeline-sidebar-width": {
+      "type": "dimension",
+      "value": "240px"
+    }
+  }
+}

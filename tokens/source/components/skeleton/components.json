@@ -1,0 +1,17 @@
+{
+  "owner": "skeleton",
+  "values": {
+    "--bh-skeleton-duration": {
+      "type": "duration",
+      "value": "1.4s"
+    },
+    "--bh-skeleton-shimmer-width": {
+      "type": "string",
+      "value": "62%"
+    },
+    "--bh-skeleton-width": {
+      "type": "string",
+      "value": "100%"
+    }
+  }
+}

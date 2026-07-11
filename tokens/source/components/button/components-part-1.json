@@ -1,0 +1,13 @@
+{
+  "owner": "button",
+  "values": {
+    "--bh-button-gap": {
+      "type": "alias",
+      "value": "var(--bh-space-xs-4)"
+    },
+    "--bh-button-gap-xs": {
+      "type": "alias",
+      "value": "var(--bh-space-xxs-2)"
+    }
+  }
+}

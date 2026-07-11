@@ -1,0 +1,69 @@
+{
+  "owner": "radius/sharp",
+  "values": {
+    "radius/none": {
+      "type": "number",
+      "value": 0
+    },
+    "radius/xs-2": {
+      "type": "number",
+      "value": 0
+    },
+    "radius/sm-4": {
+      "type": "number",
+      "value": 0
+    },
+    "radius/md-6": {
+      "type": "number",
+      "value": 0
+    },
+    "radius/lg-8": {
+      "type": "number",
+      "value": 0
+    },
+    "radius/xl-10": {
+      "type": "number",
+      "value": 0
+    },
+    "radius/2xl-12": {
+      "type": "number",
+      "value": 0
+    },
+    "radius/3xl-16": {
+      "type": "number",
+      "value": 0
+    },
+    "radius/4xl-20": {
+      "type": "number",
+      "value": 0
+    },
+    "radius/5xl-24": {
+      "type": "number",
+      "value": 0
+    },
+    "radius/6xl-28": {
+      "type": "number",
+      "value": 0
+    },
+    "radius/full": {
+      "type": "number",
+      "value": 9999
+    },
+    "control/lg": {
+      "type": "number",
+      "value": 0
+    },
+    "control/default": {
+      "type": "number",
+      "value": 0
+    },
+    "control/md": {
+      "type": "number",
+      "value": 0
+    },
+    "control/sm": {
+      "type": "number",
+      "value": 0
+    }
+  }
+}

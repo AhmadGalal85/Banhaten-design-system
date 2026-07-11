@@ -1,0 +1,17 @@
+{
+  "owner": "pagination",
+  "values": {
+    "--shadow-pagination-active": {
+      "type": "alias",
+      "value": "var(--shadow-button-raised)"
+    },
+    "--shadow-pagination-control": {
+      "type": "alias",
+      "value": "var(--shadow-button-soft)"
+    },
+    "--shadow-pagination-focus": {
+      "type": "alias",
+      "value": "var(--shadow-button-focus)"
+    }
+  }
+}

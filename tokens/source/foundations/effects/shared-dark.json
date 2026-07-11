@@ -1,0 +1,17 @@
+{
+  "owner": "shared-effects",
+  "values": {
+    "--shadow-component-default": {
+      "type": "shadow",
+      "value": "0px 1px 2px 0px rgb(0 0 0 / 0.36), inset 0px 1px 0px 0px rgb(255 255 255 / 0.05), inset 0px -1px 0px 0px rgb(0 0 0 / 0.28)"
+    },
+    "--shadow-component-raised": {
+      "type": "shadow",
+      "value": "inset 0px 1px 0px 0px rgb(255 255 255 / 0.05), inset 0px -1px 0px 0px rgb(0 0 0 / 0.32), 0px 1px 2px 0px rgb(0 0 0 / 0.32)"
+    },
+    "--shadow-component-surface": {
+      "type": "shadow",
+      "value": "inset 0px -1px 0px 0px rgb(0 0 0 / 0.32), 0px 1px 2px 0px rgb(0 0 0 / 0.32)"
+    }
+  }
+}

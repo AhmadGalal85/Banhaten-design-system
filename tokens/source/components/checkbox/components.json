@@ -1,0 +1,69 @@
+{
+  "owner": "checkbox",
+  "values": {
+    "--bh-checkbox-card-border-width": {
+      "type": "alias",
+      "value": "var(--bh-border-width-default)"
+    },
+    "--bh-checkbox-card-border-width-active": {
+      "type": "alias",
+      "value": "var(--bh-border-width-strong)"
+    },
+    "--bh-checkbox-card-content-gap": {
+      "type": "alias",
+      "value": "var(--bh-space-xl-12)"
+    },
+    "--bh-checkbox-card-gap": {
+      "type": "alias",
+      "value": "var(--bh-space-3xl-16)"
+    },
+    "--bh-checkbox-card-label-gap": {
+      "type": "alias",
+      "value": "var(--bh-space-xl-12)"
+    },
+    "--bh-checkbox-card-media-icon-size": {
+      "type": "alias",
+      "value": "var(--bh-space-5xl-24)"
+    },
+    "--bh-checkbox-card-padding": {
+      "type": "alias",
+      "value": "var(--bh-space-3xl-16)"
+    },
+    "--bh-checkbox-card-radius": {
+      "type": "alias",
+      "value": "var(--bh-radius-xl-10)"
+    },
+    "--bh-checkbox-card-text-gap": {
+      "type": "alias",
+      "value": "var(--bh-space-xxs-2)"
+    },
+    "--bh-checkbox-card-width": {
+      "type": "dimension",
+      "value": "338px"
+    },
+    "--bh-checkbox-control-radius": {
+      "type": "alias",
+      "value": "var(--bh-radius-sm-4)"
+    },
+    "--bh-checkbox-control-size": {
+      "type": "alias",
+      "value": "var(--bh-space-3xl-16)"
+    },
+    "--bh-checkbox-icon-size": {
+      "type": "alias",
+      "value": "var(--bh-space-xl-12)"
+    },
+    "--bh-checkbox-indeterminate-height": {
+      "type": "alias",
+      "value": "var(--bh-space-xxs-2)"
+    },
+    "--bh-checkbox-indeterminate-width": {
+      "type": "alias",
+      "value": "var(--bh-space-md-8)"
+    },
+    "--bh-checkbox-root-size": {
+      "type": "alias",
+      "value": "var(--bh-space-4xl-20)"
+    }
+  }
+}

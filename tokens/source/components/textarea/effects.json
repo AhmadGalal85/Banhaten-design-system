@@ -1,0 +1,12 @@
+{
+  "owner": "textarea",
+  "projections": {
+    "darkEffects": true
+  },
+  "values": {
+    "--shadow-textarea": {
+      "type": "shadow",
+      "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-textarea-border, var(--bh-border-input)), var(--shadow-component-default)"
+    }
+  }
+}

@@ -1,0 +1,240 @@
+{
+  "owner": "color-mode/light/interactive",
+  "values": {
+    "interactive/brand/default": {
+      "type": "color",
+      "value": "#2B6BED",
+      "alias": null
+    },
+    "interactive/brand/hover": {
+      "type": "color",
+      "value": "#245DED",
+      "alias": "colors/brand/interactive/hover"
+    },
+    "interactive/brand/pressed": {
+      "type": "color",
+      "value": "#1D49BF",
+      "alias": "colors/brand/interactive/pressed"
+    },
+    "interactive/brand/disabled": {
+      "type": "color",
+      "value": "rgb(88 123 140 / 0.1)",
+      "alias": "colors/neutral alpha/100"
+    },
+    "interactive/secondary/default": {
+      "type": "color",
+      "value": "#F9FBFC",
+      "alias": "colors/neutral/50"
+    },
+    "interactive/secondary/hover": {
+      "type": "color",
+      "value": "#F2F4F5",
+      "alias": "colors/neutral/100"
+    },
+    "interactive/secondary/pressed": {
+      "type": "color",
+      "value": "#EBEEF0",
+      "alias": "colors/neutral/200"
+    },
+    "interactive/secondary/disabled": {
+      "type": "color",
+      "value": "rgb(88 123 140 / 0.1)",
+      "alias": "colors/neutral alpha/100"
+    },
+    "interactive/soft/default": {
+      "type": "color",
+      "value": "rgb(88 123 140 / 0.1)",
+      "alias": "colors/neutral alpha/100"
+    },
+    "interactive/soft/hover": {
+      "type": "color",
+      "value": "rgb(88 123 140 / 0.13)",
+      "alias": "colors/neutral alpha/200"
+    },
+    "interactive/soft/pressed": {
+      "type": "color",
+      "value": "rgb(55 83 122 / 0.13)",
+      "alias": "colors/neutral alpha/300"
+    },
+    "interactive/soft/disabled": {
+      "type": "color",
+      "value": "rgb(88 123 140 / 0.1)",
+      "alias": "colors/neutral alpha/100"
+    },
+    "interactive/ghost/default": {
+      "type": "color",
+      "value": "rgb(0 0 0 / 0)",
+      "alias": null
+    },
+    "interactive/ghost/hover": {
+      "type": "color",
+      "value": "rgb(88 123 140 / 0.07)",
+      "alias": "colors/neutral alpha/50"
+    },
+    "interactive/ghost/pressed": {
+      "type": "color",
+      "value": "rgb(88 123 140 / 0.1)",
+      "alias": "colors/neutral alpha/100"
+    },
+    "interactive/ghost/active": {
+      "type": "color",
+      "value": "rgb(88 123 140 / 0.1)",
+      "alias": "colors/neutral alpha/100"
+    },
+    "interactive/ghost/disabled": {
+      "type": "color",
+      "value": "rgb(0 0 0 / 0)",
+      "alias": null
+    },
+    "interactive/outlined/default": {
+      "type": "color",
+      "value": "rgb(0 0 0 / 0)",
+      "alias": null
+    },
+    "interactive/outlined/hover": {
+      "type": "color",
+      "value": "rgb(88 123 140 / 0.07)",
+      "alias": "colors/neutral alpha/50"
+    },
+    "interactive/outlined/pressed": {
+      "type": "color",
+      "value": "rgb(88 123 140 / 0.1)",
+      "alias": "colors/neutral alpha/100"
+    },
+    "interactive/outlined/disabled": {
+      "type": "color",
+      "value": "rgb(0 0 0 / 0)",
+      "alias": null
+    },
+    "interactive/danger/default": {
+      "type": "color",
+      "value": "#E8172C",
+      "alias": "red/500"
+    },
+    "interactive/danger/hover": {
+      "type": "color",
+      "value": "#CA1224",
+      "alias": "red/600"
+    },
+    "interactive/danger/pressed": {
+      "type": "color",
+      "value": "#E8172C",
+      "alias": "red/500"
+    },
+    "interactive/danger/disabled": {
+      "type": "color",
+      "value": "rgb(88 123 140 / 0.1)",
+      "alias": "colors/neutral alpha/100"
+    },
+    "interactive/danger/soft-default": {
+      "type": "color",
+      "value": "#FFEDEF",
+      "alias": "red/50"
+    },
+    "interactive/danger/soft-hover": {
+      "type": "color",
+      "value": "#FFDBDF",
+      "alias": "red/100"
+    },
+    "interactive/danger/soft-pressed": {
+      "type": "color",
+      "value": "#FFEDEF",
+      "alias": "red/50"
+    },
+    "interactive/danger/soft-disabled": {
+      "type": "color",
+      "value": "rgb(88 123 140 / 0.1)",
+      "alias": "colors/neutral alpha/100"
+    },
+    "interactive/input/default": {
+      "type": "color",
+      "value": "#FFFFFF",
+      "alias": "base/white"
+    },
+    "interactive/input/disabled": {
+      "type": "color",
+      "value": "rgb(88 123 140 / 0.07)",
+      "alias": "colors/neutral alpha/50"
+    },
+    "interactive/input/soft": {
+      "type": "color",
+      "value": "rgb(88 123 140 / 0.1)",
+      "alias": "colors/neutral alpha/100"
+    },
+    "interactive/input/soft-disabled": {
+      "type": "color",
+      "value": "rgb(88 123 140 / 0.07)",
+      "alias": "colors/neutral alpha/50"
+    },
+    "interactive/switch/default": {
+      "type": "color",
+      "value": "#D8E0E8",
+      "alias": "colors/neutral/400"
+    },
+    "interactive/switch/hover": {
+      "type": "color",
+      "value": "#C3D0DE",
+      "alias": "colors/neutral/500"
+    },
+    "interactive/switch/disabled": {
+      "type": "color",
+      "value": "rgb(88 123 140 / 0.1)",
+      "alias": "colors/neutral alpha/100"
+    },
+    "interactive/switch/handle": {
+      "type": "color",
+      "value": "#FFFFFF",
+      "alias": "base/white"
+    },
+    "interactive/switch/handle-disabled": {
+      "type": "color",
+      "value": "#F9FBFC",
+      "alias": "colors/neutral/50"
+    },
+    "interactive/switch/active": {
+      "type": "color",
+      "value": "#0BAE45",
+      "alias": "green/500"
+    },
+    "interactive/switch/active-hover": {
+      "type": "color",
+      "value": "#039536",
+      "alias": "green/600"
+    },
+    "interactive/switch/active-disabled": {
+      "type": "color",
+      "value": "#BCFAD2",
+      "alias": "green/100"
+    },
+    "interactive/checkbox/default": {
+      "type": "color",
+      "value": "#245DED",
+      "alias": "colors/brand/checkbox/bg-default"
+    },
+    "interactive/checkbox/hover": {
+      "type": "color",
+      "value": "#245DED",
+      "alias": "colors/brand/checkbox/bg-hover"
+    },
+    "interactive/radiobutton/default": {
+      "type": "color",
+      "value": "#245DED",
+      "alias": "colors/brand/radiobutton/bg-default"
+    },
+    "interactive/radiobutton/hover": {
+      "type": "color",
+      "value": "#245DED",
+      "alias": "colors/brand/radiobutton/bg-hover"
+    },
+    "interactive/table/header": {
+      "type": "color",
+      "value": "rgb(88 123 140 / 0.07)",
+      "alias": "colors/neutral alpha/50"
+    },
+    "interactive/indicator/default": {
+      "type": "color",
+      "value": "#3276FF",
+      "alias": "colors/brand/indicator"
+    }
+  }
+}

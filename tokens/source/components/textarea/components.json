@@ -1,0 +1,65 @@
+{
+  "owner": "textarea",
+  "values": {
+    "--bh-textarea-close-button-size": {
+      "type": "alias",
+      "value": "var(--bh-space-xl-12)"
+    },
+    "--bh-textarea-close-icon-size": {
+      "type": "dimension",
+      "value": "6.364px"
+    },
+    "--bh-textarea-focus-ring-inset": {
+      "type": "string",
+      "value": "calc(var(--bh-space-xxxs-1) * -1)"
+    },
+    "--bh-textarea-focus-ring-width": {
+      "type": "alias",
+      "value": "var(--bh-space-xs-4)"
+    },
+    "--bh-textarea-gap": {
+      "type": "alias",
+      "value": "var(--bh-space-md-8)"
+    },
+    "--bh-textarea-helper-icon-size": {
+      "type": "dimension",
+      "value": "13.333px"
+    },
+    "--bh-textarea-icon-size": {
+      "type": "alias",
+      "value": "var(--bh-space-3xl-16)"
+    },
+    "--bh-textarea-inline-gap": {
+      "type": "alias",
+      "value": "var(--bh-space-xs-4)"
+    },
+    "--bh-textarea-min-height": {
+      "type": "alias",
+      "value": "var(--bh-space-10xl-80)"
+    },
+    "--bh-textarea-padding": {
+      "type": "alias",
+      "value": "var(--bh-space-lg-10)"
+    },
+    "--bh-textarea-radius": {
+      "type": "alias",
+      "value": "var(--bh-radius-lg-8)"
+    },
+    "--bh-textarea-tag-avatar-font-size": {
+      "type": "dimension",
+      "value": "9px"
+    },
+    "--bh-textarea-tag-avatar-size": {
+      "type": "alias",
+      "value": "var(--bh-space-3xl-16)"
+    },
+    "--bh-textarea-tag-height": {
+      "type": "alias",
+      "value": "var(--bh-space-5xl-24)"
+    },
+    "--bh-textarea-width": {
+      "type": "alias",
+      "value": "var(--bh-space-18xl-320)"
+    }
+  }
+}

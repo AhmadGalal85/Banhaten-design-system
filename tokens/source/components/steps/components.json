@@ -1,0 +1,17 @@
+{
+  "owner": "steps",
+  "values": {
+    "--bh-steps-horizontal-width": {
+      "type": "dimension",
+      "value": "900px"
+    },
+    "--bh-steps-indicator-panel-width": {
+      "type": "dimension",
+      "value": "400px"
+    },
+    "--bh-steps-vertical-width": {
+      "type": "dimension",
+      "value": "240px"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "owner": "progress-slider",
+  "projections": {
+    "darkEffects": true
+  },
+  "values": {
+    "--shadow-progress-slider-thumb-focus": {
+      "type": "alias",
+      "value": "var(--shadow-component-focus-ring)"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "owner": "color-mode/light/alpha",
+  "values": {
+    "alpha/alpha-transparent-to-100": {
+      "type": "color",
+      "value": "rgb(255 255 255 / 0)",
+      "alias": null
+    },
+    "alpha/alpha-transparent-to-500": {
+      "type": "color",
+      "value": "rgb(255 255 255 / 0)",
+      "alias": null
+    },
+    "alpha/alpha-transparent": {
+      "type": "color",
+      "value": "rgb(255 255 255 / 0)",
+      "alias": null
+    }
+  }
+}

@@ -12,8 +12,8 @@ const execFileAsync = promisify(execFile)
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const tempRoot = await fs.mkdtemp(path.join(os.tmpdir(), "banhaten-token-css-"))
 const sourceFiles = [
+  "scripts/compile-token-catalog.mjs",
   "scripts/generate-token-css.mjs",
-  "tokens/banhaten.tokens.json",
   "tokens/banhaten.utilities.css",
 ]
 
@@ -23,6 +23,31 @@ try {
     await fs.mkdir(path.dirname(targetPath), { recursive: true })
     await fs.copyFile(path.join(repoRoot, relativePath), targetPath)
   }
+  await fs.cp(
+    path.join(repoRoot, "tokens", "source"),
+    path.join(tempRoot, "tokens", "source"),
+    { recursive: true },
+  )
+
+  const compilerPath = path.join(
+    tempRoot,
+    "scripts",
+    "compile-token-catalog.mjs",
+  )
+  await execFileAsync(process.execPath, [compilerPath, "--write"], {
+    cwd: tempRoot,
+    encoding: "utf8",
+  })
+
+  const [compiledTokens, expectedTokens] = await Promise.all([
+    fs.readFile(path.join(tempRoot, "tokens", "banhaten.tokens.json"), "utf8"),
+    fs.readFile(path.join(repoRoot, "tokens", "banhaten.tokens.json"), "utf8"),
+  ])
+  assert.equal(
+    normalizeLineEndings(compiledTokens),
+    normalizeLineEndings(expectedTokens),
+    "clean-room token catalog compilation must match tokens/banhaten.tokens.json",
+  )
 
   const generatorPath = path.join(tempRoot, "scripts", "generate-token-css.mjs")
   const { stdout } = await execFileAsync(process.execPath, [generatorPath], {
@@ -49,7 +74,9 @@ try {
   await fs.rm(tempRoot, { force: true, recursive: true })
 }
 
-console.log("Clean-room token CSS generation passed without a previous globals.css.")
+console.log(
+  "Clean-room token catalog and CSS generation passed without previous aggregate artifacts.",
+)
 
 function normalizeLineEndings(value) {
   return value.replace(/\r\n?/g, "\n")

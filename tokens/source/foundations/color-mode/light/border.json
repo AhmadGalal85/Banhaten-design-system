@@ -1,0 +1,210 @@
+{
+  "owner": "color-mode/light/border",
+  "values": {
+    "border/default": {
+      "type": "color",
+      "value": "rgb(22 64 112 / 0.15)",
+      "alias": "colors/neutral alpha/400"
+    },
+    "border/subtle": {
+      "type": "color",
+      "value": "rgb(55 83 122 / 0.13)",
+      "alias": "colors/neutral alpha/300"
+    },
+    "border/strong": {
+      "type": "color",
+      "value": "#4E596E",
+      "alias": "colors/neutral/800"
+    },
+    "border/disabled": {
+      "type": "color",
+      "value": "rgb(88 123 140 / 0.13)",
+      "alias": "colors/neutral alpha/200"
+    },
+    "border/focus": {
+      "type": "color",
+      "value": "#3276FF",
+      "alias": "colors/brand/focused-light"
+    },
+    "border/focus-danger": {
+      "type": "color",
+      "value": "#FC5666",
+      "alias": "red/400"
+    },
+    "border/inverse": {
+      "type": "color",
+      "value": "#FFFFFF",
+      "alias": "base/white"
+    },
+    "border/inverse-subtle": {
+      "type": "color",
+      "value": "rgb(255 255 255 / 0.15)",
+      "alias": null
+    },
+    "border/input": {
+      "type": "color",
+      "value": "rgb(22 64 112 / 0.15)",
+      "alias": "colors/neutral alpha/400"
+    },
+    "border/accent/red/subtle": {
+      "type": "color",
+      "value": "#FFBFC6",
+      "alias": "red/200"
+    },
+    "border/accent/red/strong": {
+      "type": "color",
+      "value": "#E8172C",
+      "alias": "red/500"
+    },
+    "border/accent/amber/subtle": {
+      "type": "color",
+      "value": "#FFC369",
+      "alias": "amber/300"
+    },
+    "border/accent/amber/strong": {
+      "type": "color",
+      "value": "#EE7300",
+      "alias": "amber/500"
+    },
+    "border/accent/golden/subtle": {
+      "type": "color",
+      "value": "#FAD658",
+      "alias": "golden/300"
+    },
+    "border/accent/golden/strong": {
+      "type": "color",
+      "value": "#C98B04",
+      "alias": "golden/600"
+    },
+    "border/accent/lime/subtle": {
+      "type": "color",
+      "value": "#D4F273",
+      "alias": "lime/200"
+    },
+    "border/accent/lime/strong": {
+      "type": "color",
+      "value": "#7CA203",
+      "alias": "lime/600"
+    },
+    "border/accent/green/subtle": {
+      "type": "color",
+      "value": "#89EBAC",
+      "alias": "green/200"
+    },
+    "border/accent/green/strong": {
+      "type": "color",
+      "value": "#0BAE45",
+      "alias": "green/500"
+    },
+    "border/accent/aqua/subtle": {
+      "type": "color",
+      "value": "#87F0D5",
+      "alias": "aqua/200"
+    },
+    "border/accent/aqua/strong": {
+      "type": "color",
+      "value": "#03A980",
+      "alias": "aqua/500"
+    },
+    "border/accent/sky/subtle": {
+      "type": "color",
+      "value": "#A4E2FF",
+      "alias": "sky/200"
+    },
+    "border/accent/sky/strong": {
+      "type": "color",
+      "value": "#059FE5",
+      "alias": "sky/500"
+    },
+    "border/accent/blue/subtle": {
+      "type": "color",
+      "value": "#BBDAFF",
+      "alias": "blue/200"
+    },
+    "border/accent/blue/strong": {
+      "type": "color",
+      "value": "#3276FF",
+      "alias": "blue/500"
+    },
+    "border/accent/purple/subtle": {
+      "type": "color",
+      "value": "#E3C3FF",
+      "alias": "purple/200"
+    },
+    "border/accent/purple/strong": {
+      "type": "color",
+      "value": "#A135FA",
+      "alias": "purple/500"
+    },
+    "border/accent/fuchsia/subtle": {
+      "type": "color",
+      "value": "#FEB9FF",
+      "alias": "fuchsia/200"
+    },
+    "border/accent/fuchsia/strong": {
+      "type": "color",
+      "value": "#E703EB",
+      "alias": "fuchsia/500"
+    },
+    "border/accent/rose/subtle": {
+      "type": "color",
+      "value": "#FFB9D7",
+      "alias": "rose/200"
+    },
+    "border/accent/rose/strong": {
+      "type": "color",
+      "value": "#F01071",
+      "alias": "rose/500"
+    },
+    "border/danger/subtle": {
+      "type": "color",
+      "value": "#FF96A1",
+      "alias": "red/300"
+    },
+    "border/danger/strong": {
+      "type": "color",
+      "value": "#E8172C",
+      "alias": "red/500"
+    },
+    "border/success/subtle": {
+      "type": "color",
+      "value": "#89EBAC",
+      "alias": "green/200"
+    },
+    "border/success/strong": {
+      "type": "color",
+      "value": "#0BAE45",
+      "alias": "green/500"
+    },
+    "border/warning/subtle": {
+      "type": "color",
+      "value": "#FFC369",
+      "alias": "amber/300"
+    },
+    "border/warning/strong": {
+      "type": "color",
+      "value": "#EE7300",
+      "alias": "amber/500"
+    },
+    "border/info/subtle": {
+      "type": "color",
+      "value": "#BBDAFF",
+      "alias": "blue/200"
+    },
+    "border/info/strong": {
+      "type": "color",
+      "value": "#3276FF",
+      "alias": "blue/500"
+    },
+    "border/brand/subtle": {
+      "type": "color",
+      "value": "#8DBDFF",
+      "alias": "colors/brand/border/border-subtle"
+    },
+    "border/brand/strong": {
+      "type": "color",
+      "value": "#245DED",
+      "alias": "colors/brand/border/border-strong"
+    }
+  }
+}

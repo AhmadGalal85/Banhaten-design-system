@@ -1,0 +1,17 @@
+{
+  "owner": "tag",
+  "values": {
+    "--bh-tag-active-border-width": {
+      "type": "string",
+      "value": "calc(var(--bh-border-width-default) + (var(--bh-border-width-default) / 2))"
+    },
+    "--bh-tag-focus-ring-inset": {
+      "type": "string",
+      "value": "calc(var(--bh-space-xxxs-1) * -1)"
+    },
+    "--bh-tag-focus-ring-width": {
+      "type": "alias",
+      "value": "var(--bh-space-xs-4)"
+    }
+  }
+}

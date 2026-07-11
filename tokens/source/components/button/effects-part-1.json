@@ -1,0 +1,27 @@
+{
+  "owner": "button",
+  "projections": {
+    "darkEffects": [
+      "--shadow-button-danger-focus",
+      "--shadow-button-focus"
+    ]
+  },
+  "values": {
+    "--shadow-button": {
+      "type": "alias",
+      "value": "var(--shadow-button-raised)"
+    },
+    "--shadow-button-active": {
+      "type": "alias",
+      "value": "var(--shadow-button-raised)"
+    },
+    "--shadow-button-danger-focus": {
+      "type": "alias",
+      "value": "var(--shadow-component-danger-focus-ring)"
+    },
+    "--shadow-button-focus": {
+      "type": "alias",
+      "value": "var(--shadow-component-focus-ring)"
+    }
+  }
+}

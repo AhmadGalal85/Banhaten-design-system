@@ -1,0 +1,9 @@
+{
+  "owner": "accordion",
+  "values": {
+    "--shadow-accordion-item": {
+      "type": "shadow",
+      "value": "none"
+    }
+  }
+}

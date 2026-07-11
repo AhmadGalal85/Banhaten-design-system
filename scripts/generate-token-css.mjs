@@ -123,7 +123,6 @@ function fontDeclarations(tokens) {
         "var(--bh-font-family-english), var(--bh-font-family-arabic), var(--bh-font-family-fallback)",
     ],
     ["--font-sans", "var(--bh-font-family)"],
-    ["--bh-text-body-md-font-weight", "var(--bh-text-body-md-regular-font-weight)"],
   ]
 }
 
@@ -147,7 +146,15 @@ function rootContractDeclarations(tokens) {
 function mergeDeclarations(...groups) {
   const merged = new Map()
   for (const group of groups) {
-    for (const [name, value] of group) merged.set(name, value)
+    for (const [name, value] of group) {
+      const existing = merged.get(name)
+      if (existing !== undefined && existing !== value) {
+        throw new Error(
+          `Conflicting generated declarations for ${name}: ${existing} and ${value}`,
+        )
+      }
+      merged.set(name, value)
+    }
   }
   return [...merged].sort(([left], [right]) => left.localeCompare(right))
 }

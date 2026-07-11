@@ -1,0 +1,21 @@
+{
+  "owner": "table",
+  "values": {
+    "--bh-table-checkbox-opacity": {
+      "type": "alias",
+      "value": "var(--bh-opacity-100)"
+    },
+    "--bh-table-checkbox-opacity-hidden": {
+      "type": "alias",
+      "value": "var(--bh-opacity-0)"
+    },
+    "--bh-table-min-width": {
+      "type": "dimension",
+      "value": "960px"
+    },
+    "--bh-table-selection-column-min-width": {
+      "type": "dimension",
+      "value": "118px"
+    }
+  }
+}

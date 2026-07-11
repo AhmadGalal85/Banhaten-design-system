@@ -1,0 +1,20 @@
+{
+  "owner": "social-button",
+  "projections": {
+    "darkEffects": true
+  },
+  "values": {
+    "--shadow-social-button": {
+      "type": "shadow",
+      "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-social-button-border, transparent), var(--shadow-component-default)"
+    },
+    "--shadow-social-button-focus": {
+      "type": "alias",
+      "value": "var(--shadow-social-button), var(--shadow-component-focus-ring)"
+    },
+    "--shadow-social-button-focus-ring": {
+      "type": "alias",
+      "value": "var(--shadow-component-focus-ring)"
+    }
+  }
+}

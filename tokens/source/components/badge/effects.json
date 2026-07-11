@@ -1,0 +1,9 @@
+{
+  "owner": "badge",
+  "values": {
+    "--shadow-badge": {
+      "type": "shadow",
+      "value": "none"
+    }
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "owner": "date-picker",
+  "values": {
+    "--bh-date-day-cell-height": {
+      "type": "alias",
+      "value": "var(--bh-space-6xl-32)"
+    },
+    "--bh-date-event-dot-offset-bottom": {
+      "type": "alias",
+      "value": "var(--bh-space-xxs-2)"
+    },
+    "--bh-date-event-dot-size": {
+      "type": "alias",
+      "value": "var(--bh-space-xs-4)"
+    },
+    "--bh-date-list-item-height": {
+      "type": "alias",
+      "value": "var(--bh-button-sm-height)"
+    },
+    "--bh-date-month-year-item-height": {
+      "type": "alias",
+      "value": "var(--bh-space-6xl-32)"
+    },
+    "--bh-date-month-year-list-top": {
+      "type": "string",
+      "value": "calc(var(--bh-space-8xl-48) + var(--bh-space-xs-4))"
+    },
+    "--bh-date-month-year-list-width": {
+      "type": "alias",
+      "value": "var(--bh-date-range-month-width)"
+    },
+    "--bh-date-month-year-spacer-height": {
+      "type": "dimension",
+      "value": "252px"
+    },
+    "--bh-date-nav-button-size": {
+      "type": "alias",
+      "value": "var(--bh-button-xs-height)"
+    },
+    "--bh-date-nav-icon-size": {
+      "type": "alias",
+      "value": "var(--bh-button-icon-size)"
+    },
+    "--bh-date-picker-width": {
+      "type": "alias",
+      "value": "var(--bh-date-trigger-width)"
+    },
+    "--bh-date-presets-width": {
+      "type": "dimension",
+      "value": "144px"
+    },
+    "--bh-date-range-month-width": {
+      "type": "alias",
+      "value": "var(--bh-space-15xl-224)"
+    },
+    "--bh-date-range-surface-max-width": {
+      "type": "string",
+      "value": "calc(100vw - var(--bh-space-6xl-32))"
+    },
+    "--bh-date-surface-width-calendar": {
+      "type": "dimension",
+      "value": "240px"
+    },
+    "--bh-date-surface-width-picker": {
+      "type": "alias",
+      "value": "var(--bh-space-16xl-256)"
+    },
+    "--bh-date-time-input-min-height": {
+      "type": "alias",
+      "value": "var(--bh-space-6xl-32)"
+    },
+    "--bh-date-title-chevron-size": {
+      "type": "alias",
+      "value": "var(--bh-space-3xl-16)"
+    },
+    "--bh-date-title-height": {
+      "type": "alias",
+      "value": "var(--bh-button-xs-height)"
+    },
+    "--bh-date-trigger-height": {
+      "type": "alias",
+      "value": "var(--bh-button-md-height)"
+    },
+    "--bh-date-trigger-icon-size": {
+      "type": "alias",
+      "value": "var(--bh-button-icon-size)"
+    },
+    "--bh-date-trigger-width": {
+      "type": "dimension",
+      "value": "260px"
+    }
+  }
+}

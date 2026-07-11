@@ -1,0 +1,31 @@
+{
+  "owner": "checkbox",
+  "projections": {
+    "darkEffects": [
+      "--shadow-checkbox-card",
+      "--shadow-checkbox-control"
+    ]
+  },
+  "values": {
+    "--shadow-checkbox": {
+      "type": "alias",
+      "value": "var(--shadow-checkbox-control)"
+    },
+    "--shadow-checkbox-card": {
+      "type": "shadow",
+      "value": "inset 0px 0px 0px var(--bh-checkbox-card-border-width, var(--bh-border-width-default)) var(--bh-checkbox-card-border, var(--bh-border-subtle)), var(--shadow-component-default)"
+    },
+    "--shadow-checkbox-card-focus": {
+      "type": "alias",
+      "value": "var(--shadow-checkbox-card), var(--shadow-button-focus)"
+    },
+    "--shadow-checkbox-control": {
+      "type": "shadow",
+      "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-checkbox-control-border, var(--bh-border-input)), var(--shadow-component-default)"
+    },
+    "--shadow-checkbox-focus": {
+      "type": "alias",
+      "value": "var(--shadow-checkbox), var(--shadow-button-focus)"
+    }
+  }
+}
