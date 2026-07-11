@@ -237,7 +237,6 @@ export type BackgroundReviewMode =
   | "reference"
   | "implementation"
   | "rtl"
-  | "close-enough"
   | "inspection"
   | "split"
 export type GapKind =
@@ -296,7 +295,6 @@ export type BackgroundTestMetadata = {
   implementationMap?: readonly BackgroundImplementationMapItem[]
   referenceImage: string
   gaps: readonly BackgroundGap[]
-  reviewModes?: readonly BackgroundReviewMode[]
 }
 
 export type BackgroundTest = BackgroundTestMetadata & {

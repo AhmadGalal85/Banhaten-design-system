@@ -3,6 +3,11 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 import ts from "typescript"
 
+import {
+  readBackgroundScenarioSources,
+  verifyBackgroundCatalog,
+} from "./generate-catalog.mjs"
+
 const playgroundRoot = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
   "../../.."
@@ -15,6 +20,10 @@ const expectedReviewModes = ["implementation", "reference", "rtl", "inspection",
 
 const manifestPath = path.join(backgroundsDir, "manifest.ts")
 const registryPath = path.join(backgroundsDir, "registry.ts")
+const scenarioDefinitionPath = path.join(backgroundsDir, "scenario-definition.ts")
+const comparisonPath = path.join(backgroundsDir, "comparison.tsx")
+const stylesPath = path.join(backgroundsDir, "styles.css")
+const sharedPath = path.join(backgroundsDir, "shared.tsx")
 const navigationPath = path.join(srcRoot, "app", "navigation.tsx")
 const routerPath = path.join(srcRoot, "app", "page-router.tsx")
 const reviewModesPath = path.join(backgroundsDir, "review-modes.ts")
@@ -22,20 +31,38 @@ const backgroundPagesPath = path.join(backgroundsDir, "pages.tsx")
 
 const manifestSource = readFile(manifestPath)
 const registrySource = readFile(registryPath)
+const scenarioDefinitionSource = readFile(scenarioDefinitionPath)
+const comparisonSource = readFile(comparisonPath)
+const stylesSource = readFile(stylesPath)
+const sharedSource = readFile(sharedPath)
 const navigationSource = readFile(navigationPath)
 const routerSource = readFile(routerPath)
 const reviewModesSource = readFile(reviewModesPath)
 const backgroundPagesSource = readFile(backgroundPagesPath)
-const manifestFile = parseSource(manifestPath, manifestSource)
-const backgroundTests = extractBackgroundTests(manifestFile)
+let scenarioSources = []
+try {
+  verifyBackgroundCatalog()
+  scenarioSources = readBackgroundScenarioSources()
+} catch (error) {
+  fail(error instanceof Error ? error.message : String(error))
+}
+const backgroundTests = extractBackgroundTests(scenarioSources)
 
 validateRegistry(backgroundTests)
 validateReviewModeContracts(backgroundTests, reviewModesSource, backgroundPagesSource)
 validateRouteAndNavigationContracts(
   manifestSource,
   registrySource,
+  scenarioDefinitionSource,
   navigationSource,
   routerSource
+)
+validateRemovedReviewModes(
+  reviewModesSource,
+  backgroundPagesSource,
+  comparisonSource,
+  stylesSource,
+  sharedSource
 )
 validateGapTargets(backgroundTests)
 validateThemeTokenContracts(backgroundTests)
@@ -69,31 +96,17 @@ function parseSource(filePath, source) {
   )
 }
 
-function extractBackgroundTests(sourceFile) {
-  const declaration = findVariableDeclaration(sourceFile, "backgroundTestManifest")
-  if (!declaration?.initializer) {
-    fail("manifest.ts must export backgroundTestManifest")
-    return []
-  }
-
-  const initializer = unwrapExpression(declaration.initializer)
-  if (!ts.isArrayLiteralExpression(initializer)) {
-    fail("backgroundTestManifest must be an array literal")
-    return []
-  }
-
-  return initializer.elements.flatMap((element, testIndex) => {
-    const testObject = unwrapExpression(element)
-    if (!ts.isObjectLiteralExpression(testObject)) {
-      fail(`backgroundTestManifest[${testIndex}] must be an object literal`)
-      return []
-    }
+function extractBackgroundTests(scenarios) {
+  return scenarios.flatMap((scenario, testIndex) => {
+    const testObject = scenario.descriptor
+    const sourceFile = scenario.sourceFile
 
     const id = readStringProperty(testObject, "id")
     const href = readStringProperty(testObject, "href")
     const title = readStringProperty(testObject, "title")
     const aliases = readStringArrayProperty(testObject, "aliases")
-    const frame = readFrameProperty(testObject, id || `backgroundTestManifest[${testIndex}]`)
+    const testLabel = id || `${scenario.directory}/scenario.ts`
+    const frame = readFrameProperty(testObject, testLabel)
     const referenceImage = readStringProperty(testObject, "referenceImage")
     const reviewModes = readStringArrayProperty(testObject, "reviewModes")
     const gapsProperty = readProperty(testObject, "gaps")
@@ -101,12 +114,12 @@ function extractBackgroundTests(sourceFile) {
       ? unwrapExpression(gapsProperty.initializer)
       : null
 
-    if (!id) fail(`backgroundTestManifest[${testIndex}] is missing id`)
-    if (!href) fail(`backgroundTestManifest[${testIndex}] is missing href`)
-    if (!title) fail(`backgroundTestManifest[${testIndex}] is missing title`)
-    if (!referenceImage) fail(`${id || `backgroundTestManifest[${testIndex}]`} is missing referenceImage`)
+    if (!id) fail(`${testLabel} is missing id`)
+    if (!href) fail(`${testLabel} is missing href`)
+    if (!title) fail(`${testLabel} is missing title`)
+    if (!referenceImage) fail(`${testLabel} is missing referenceImage`)
     if (!gapsInitializer || !ts.isArrayLiteralExpression(gapsInitializer)) {
-      fail(`${id || `backgroundTestManifest[${testIndex}]`} is missing gaps array`)
+      fail(`${testLabel} is missing gaps array`)
     }
 
     return [
@@ -121,7 +134,7 @@ function extractBackgroundTests(sourceFile) {
         title,
         gaps:
           gapsInitializer && ts.isArrayLiteralExpression(gapsInitializer)
-            ? extractGaps(gapsInitializer, id || `backgroundTestManifest[${testIndex}]`)
+            ? extractGaps(gapsInitializer, testLabel)
             : [],
       },
     ]
@@ -336,28 +349,17 @@ function validateReviewModeContracts(tests, reviewModesSourceText, backgroundPag
   }
 
   for (const test of tests) {
-    if (test.reviewModes.length === 0) continue
-
-    const missingModes = expectedReviewModes.filter(
-      (mode) => !test.reviewModes.includes(mode)
-    )
-    const extraModes = test.reviewModes.filter(
-      (mode) => !expectedReviewModes.includes(mode)
-    )
-
-    if (missingModes.length > 0 || extraModes.length > 0) {
+    if (test.reviewModes.length > 0) {
       fail(
-        `${test.id} reviewModes must include exactly ${expectedReviewModes.join(
-          ", "
-        )}; missing [${missingModes.join(", ")}], extra [${extraModes.join(", ")}]`
+        `${test.id} must inherit the shared review-mode catalog instead of declaring reviewModes`
       )
     }
   }
 
   expectSource(
     backgroundPagesSourceText,
-    /const\s+defaultReviewModes\s*=\s*reviewModes\b/,
-    "pages.tsx must use all shared review modes by default"
+    /reviewModes\.map\(/,
+    "pages.tsx must render the shared review-mode catalog"
   )
   expectSource(
     backgroundPagesSourceText,
@@ -370,9 +372,15 @@ function validateReviewModeContracts(tests, reviewModesSourceText, backgroundPag
 function validateRouteAndNavigationContracts(
   manifestSourceText,
   registrySourceText,
+  scenarioDefinitionSourceText,
   navigationSourceText,
   routerSourceText
 ) {
+  expectSource(
+    manifestSourceText,
+    /backgroundTestManifest\s*=\s*backgroundScenarios\.map/,
+    "manifest.ts must derive backgroundTestManifest from the scenario catalog"
+  )
   expectSource(
     manifestSourceText,
     /backgroundPageItems\s*=\s*backgroundTestManifest\.map/,
@@ -390,8 +398,19 @@ function validateRouteAndNavigationContracts(
   )
   expectSource(
     registrySourceText,
-    /React\.lazy/,
-    "registry.ts must lazy-load background implementations"
+    /backgroundScenarios\.map\(\s*createBackgroundTest\s*\)/,
+    "registry.ts must derive backgroundTests from the scenario catalog"
+  )
+  expectSource(
+    registrySourceText,
+    /backgroundImplementations/,
+    "registry.ts must not define a parallel implementation map",
+    { negate: true }
+  )
+  expectSource(
+    scenarioDefinitionSourceText,
+    /React\.lazy\(scenario\.loadImplementation\)/,
+    "scenario-definition.ts must lazy-load each co-located implementation"
   )
   expectSource(
     registrySourceText,
@@ -424,6 +443,17 @@ function validateRouteAndNavigationContracts(
     /getBackgroundIdFromPageId\(page\)/,
     "page-router.tsx must derive active background ids from generated page ids"
   )
+}
+
+function validateRemovedReviewModes(...sourceTexts) {
+  const retiredMode = ["close", "enough"].join("-")
+
+  for (const sourceText of sourceTexts) {
+    if (sourceText.includes(retiredMode)) {
+      fail("The retired review-mode protocol must not remain in playground source")
+      return
+    }
+  }
 }
 
 function validateGapTargets(tests) {
@@ -540,22 +570,6 @@ function readJsxAttributeStringValues(attribute) {
   }
 
   return values
-}
-
-function findVariableDeclaration(sourceFile, name) {
-  let found = null
-
-  visit(sourceFile, (node) => {
-    if (
-      ts.isVariableDeclaration(node) &&
-      ts.isIdentifier(node.name) &&
-      node.name.text === name
-    ) {
-      found = node
-    }
-  })
-
-  return found
 }
 
 function readProperty(objectLiteral, propertyName) {

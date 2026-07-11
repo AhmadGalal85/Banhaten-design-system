@@ -1,6 +1,22 @@
+import fs from "node:fs"
+import path from "node:path"
+import { fileURLToPath } from "node:url"
+
 import { expect, test } from "@playwright/test"
 import AxeBuilder from "@axe-core/playwright"
-import { backgroundTestManifest } from "../src/app/backgrounds/manifest"
+
+const backgroundsDirectory = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  "../src/app/backgrounds"
+)
+const backgroundIds = fs
+  .readdirSync(backgroundsDirectory, { withFileTypes: true })
+  .filter((entry) => entry.isDirectory())
+  .map((entry) => entry.name)
+  .filter((id) =>
+    fs.existsSync(path.join(backgroundsDirectory, id, "scenario.ts"))
+  )
+  .sort((left, right) => left.localeCompare(right))
 
 test.describe("popover", () => {
   test.beforeEach(async ({ page }) => {
@@ -180,19 +196,31 @@ test.describe("adaptive system modes", () => {
 })
 
 test.describe("background visual audit", () => {
-  for (const background of backgroundTestManifest) {
-    test(`renders ${background.id} without runtime errors`, async ({ page }) => {
+  for (const backgroundId of backgroundIds) {
+    test(`renders ${backgroundId} without runtime errors`, async ({ page }) => {
+      const consoleErrors: string[] = []
       const pageErrors: string[] = []
+      page.on("console", (message) => {
+        if (message.type() === "error") consoleErrors.push(message.text())
+      })
       page.on("pageerror", (error) => pageErrors.push(error.message))
 
-      await page.goto(`/${background.href}`)
+      await page.goto(`/#background-${backgroundId}`)
       await expect(
-        page.getByRole("region", { name: background.title })
+        page.locator(
+          `#background-${backgroundId} [data-background-direction="ltr"][data-background-implementation-ready="true"]`
+        )
       ).toBeVisible()
-      await expect(
-        page.locator('[data-background-direction="ltr"]')
-      ).toBeVisible()
+
+      await page.evaluate(
+        () =>
+          new Promise<void>((resolve) =>
+            requestAnimationFrame(() => requestAnimationFrame(() => resolve()))
+          )
+      )
+
       expect(pageErrors).toEqual([])
+      expect(consoleErrors).toEqual([])
     })
   }
 

@@ -9,8 +9,6 @@ import { BackgroundMissingInventory, GapDetails } from "./inventory"
 import { backgroundTests } from "./registry"
 import { reviewModes } from "./review-modes"
 
-const defaultReviewModes = reviewModes
-
 export function BackgroundsPage({
   activeBackgroundId,
 }: {
@@ -22,23 +20,6 @@ export function BackgroundsPage({
   const selectedTest =
     backgroundTests.find((test) => test.id === activeBackgroundId) ||
     backgroundTests[0]
-  const availableReviewModes = React.useMemo(() => {
-    const selectedReviewModes = selectedTest.reviewModes as
-      | readonly BackgroundReviewMode[]
-      | undefined
-    if (!selectedReviewModes) return defaultReviewModes
-
-    return reviewModes.filter((mode) => selectedReviewModes.includes(mode.id))
-  }, [selectedTest])
-  const activeReviewMode = availableReviewModes.some((mode) => mode.id === reviewMode)
-    ? reviewMode
-    : availableReviewModes[0]?.id || "implementation"
-
-  React.useEffect(() => {
-    if (activeReviewMode !== reviewMode) {
-      setReviewMode(activeReviewMode)
-    }
-  }, [activeReviewMode, reviewMode])
 
   if (isInventoryView) {
     return (
@@ -66,9 +47,9 @@ export function BackgroundsPage({
             className="background-review-toggle"
             size="sm"
           >
-            {availableReviewModes.map((mode) => (
+            {reviewModes.map((mode) => (
               <ButtonGroupItem
-                aria-pressed={activeReviewMode === mode.id}
+                aria-pressed={reviewMode === mode.id}
                 className="background-review-toggle__item"
                 key={mode.id}
                 onMouseDown={(event) => event.preventDefault()}
@@ -81,8 +62,8 @@ export function BackgroundsPage({
         </div>
 
         <BackgroundComparison
-          key={`${selectedTest.id}-${activeReviewMode}`}
-          mode={activeReviewMode}
+          key={`${selectedTest.id}-${reviewMode}`}
+          mode={reviewMode}
           test={selectedTest}
         />
 

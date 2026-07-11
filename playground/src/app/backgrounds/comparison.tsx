@@ -1,18 +1,11 @@
 import {
   React,
-  Badge,
-  ButtonGroup,
-  ButtonGroupItem,
   cn,
   type BackgroundFrame,
-  type BackgroundGap,
   type BackgroundImplementationComponent,
   type BackgroundReviewMode,
   type BackgroundTest,
-  type GapKind,
 } from "./shared"
-import { getGapAlternative } from "./gap-alternatives"
-import { reviewModes } from "./review-modes"
 import { translateBackgroundText } from "./rtl-translations"
 
 export function BackgroundComparison({
@@ -38,7 +31,6 @@ export function BackgroundComparison({
 
   return (
     <ImplementationFrame
-      closeEnough={mode === "close-enough"}
       inspection={mode === "inspection"}
       test={test}
       variant={mode === "rtl" ? "rtl" : "implementation"}
@@ -149,13 +141,11 @@ function ReferenceFrame({
 }
 
 function ImplementationFrame({
-  closeEnough = false,
   compact = false,
   inspection = false,
   test,
   variant = "implementation",
 }: {
-  closeEnough?: boolean
   compact?: boolean
   inspection?: boolean
   test: BackgroundTest
@@ -205,8 +195,10 @@ function ImplementationFrame({
         "background-preview-frame",
         compact && "background-preview-frame--compact"
       )}
-      data-background-close-enough={closeEnough ? "true" : "false"}
       data-background-direction={isRtl ? "rtl" : "ltr"}
+      data-background-implementation-ready={
+        readyImplementationKey === implementationKey ? "true" : "false"
+      }
       data-background-inspection={inspection ? "true" : "false"}
       data-background-rtl={isRtl ? "true" : "false"}
       dir={isRtl ? "rtl" : "ltr"}
@@ -260,73 +252,6 @@ function BackgroundImplementation({
   }, [onReady])
 
   return <Component rtl={rtl} />
-}
-
-function CloseEnoughDetails({ test }: { test: BackgroundTest }) {
-  return (
-    <section className="background-close-enough-card">
-      <div className="background-close-enough-card__header">
-        <div>
-          <h3>Close enough replacement map</h3>
-          <p>
-            This version keeps the visual target, removes the missing-item audit
-            treatment, and uses the nearest Banhaten primitives or foundation
-            tokens listed below.
-          </p>
-        </div>
-        <BackgroundTabsPreview activeMode="close-enough" />
-        <Badge badgeStyle="light" color="blue">
-          {test.gaps.length} mapped
-        </Badge>
-      </div>
-
-      <div className="background-close-enough-list">
-        {test.gaps.map((gap) => (
-          <CloseEnoughRow gap={gap} key={`${test.id}-${gap.kind}-${gap.label}`} />
-        ))}
-      </div>
-    </section>
-  )
-}
-
-function BackgroundTabsPreview({
-  activeMode,
-}: {
-  activeMode: BackgroundReviewMode
-}) {
-  return (
-    <div className="background-tabs-preview" aria-label="Comparison tabs preview">
-      {reviewModes.map((mode) => (
-        <span
-          data-active={activeMode === mode.id ? "true" : "false"}
-          key={mode.id}
-        >
-          {mode.label}
-        </span>
-      ))}
-    </div>
-  )
-}
-
-function CloseEnoughRow({ gap }: { gap: BackgroundGap }) {
-  return (
-    <article className="background-close-enough-row">
-      <div>
-        <Badge badgeStyle="light" color={getCloseEnoughBadgeColor(gap.kind)}>
-          {gap.kind}
-        </Badge>
-        <h4>{gap.label}</h4>
-      </div>
-      <p>{getGapAlternative(gap)}</p>
-    </article>
-  )
-}
-
-function getCloseEnoughBadgeColor(gapKind: GapKind) {
-  if (gapKind === "component") return "blue"
-  if (gapKind === "layout/composition pattern") return "purple"
-  if (gapKind === "token") return "sky"
-  return "neutral"
 }
 
 export function getFrameStyle(frame: BackgroundFrame) {
