@@ -5,7 +5,7 @@ Carousel is an Embla-backed carousel with content, item, previous, and next cont
 ## API
 
 ```tsx
-<Carousel>
+<Carousel messages={{ previousSlide: "Previous item", nextSlide: "Next item" }}>
   <CarouselContent>
     <CarouselItem>Slide</CarouselItem>
   </CarouselContent>
@@ -20,11 +20,11 @@ Carousel controls use Banhaten Button tokens, spacing, radius, and directional i
 
 ## RTL
 
-Directional icons flip in RTL. Set Embla options through `opts` when you need a custom direction strategy.
+Directional icons flip in RTL. Direction does not select a language; pass `messages` on `Carousel` or `aria-label` on an individual control. Set Embla options through `opts` when you need a custom direction strategy.
 
 ## Accessibility
 
-Carousel exposes a region and button labels for previous and next controls.
+Carousel exposes a region and English button-label defaults for previous and next controls. `messages` accepts partial localized overrides, while a control's direct `aria-label` has highest precedence.
 
 ## Install
 
@@ -42,6 +42,7 @@ Open the live component page or run `npx banhaten docs carousel` to inspect sour
 
 - `inheritsDirection`: true
 - `directionalIconFlip`: Previous and next arrow icons flip in RTL.
+- `messages`: Direction does not select language. Pass messages or direct aria-label overrides for localized control names.
 
 <!-- registry-contract:start -->
 ## Registry Contract

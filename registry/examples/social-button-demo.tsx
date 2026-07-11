@@ -1,4 +1,8 @@
-import { SocialButton, type SocialPlatform } from "@/components/ui/social-button"
+import {
+  arabicSocialButtonMessages,
+  SocialButton,
+  type SocialPlatform,
+} from "@/components/ui/social-button"
 
 const socialPlatforms: SocialPlatform[] = [
   "apple",
@@ -32,7 +36,12 @@ export function SocialButtonDemo() {
 
       <div dir="rtl" className="flex flex-wrap items-center gap-3">
         {socialPlatforms.map((platform) => (
-          <SocialButton key={platform} dir="rtl" platform={platform} />
+          <SocialButton
+            key={platform}
+            dir="rtl"
+            messages={arabicSocialButtonMessages}
+            platform={platform}
+          />
         ))}
       </div>
 
@@ -41,6 +50,7 @@ export function SocialButtonDemo() {
           <SocialButton
             key={platform}
             dir="rtl"
+            messages={arabicSocialButtonMessages}
             platform={platform}
             variant="outline"
           />

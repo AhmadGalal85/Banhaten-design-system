@@ -17,7 +17,7 @@ The implementation covers the six-node Modal matrix from Figma:
 
 ```tsx
 <Modal size="default" />
-<Modal dir="rtl" size="lg" />
+<Modal dir="rtl" messages={arabicModalMessages} size="lg" />
 <ConfirmModal intent="danger" confirmLabel="Delete project" />
 ```
 
@@ -25,8 +25,10 @@ The implementation covers the six-node Modal matrix from Figma:
 | --- | --- |
 | `size` | `sm` |
 | `dir` | inherited |
-| `title` | localized demo title |
-| `description` | localized demo description |
+| `title` | English default; overrides `messages.title` |
+| `description` | English default; overrides `messages.description` |
+| `messages` | partial localized Modal message catalog |
+| `closeLabel` | overrides `messages.closeLabel` |
 | `showIcon` | `true` |
 | `showCloseButton` | `true` |
 | `showDivider` | `true` |
@@ -39,7 +41,8 @@ The implementation covers the six-node Modal matrix from Figma:
 | Prop | Default |
 | --- | --- |
 | `intent` | `danger` |
-| `confirmLabel` / `cancelLabel` | localized |
+| `messages` | partial localized ConfirmModal message catalog |
+| `confirmLabel` / `cancelLabel` | English; direct props override `messages` |
 | `confirmLoading` | `false` |
 | `confirmDisabled` | `false` |
 | `preventOutsideDismiss` | `true` |
@@ -77,6 +80,7 @@ The component consumes existing Banhaten variables:
 - The close affordance is a real button through `ModalCloseButton`.
 - `ConfirmModal` sets `role="alertdialog"`, focuses the cancel action first when present, disables outside-pointer dismissal by default, and can optionally prevent Escape dismissal.
 - `ModalSurface` is presentational and intended for static documentation or visual comparison, not live modal behavior.
+- Direction never selects modal copy. Choose `messages` from the product locale; direct title, description, action, and close-label props have highest precedence.
 
 ## Install
 
@@ -95,6 +99,7 @@ Open the live component page or run `npx banhaten docs modal` to inspect source 
 - `inheritsDirection`: true
 - `closePlacement`: Close uses logical inline-end placement so it moves to the left side in RTL.
 - `footerOrder`: The checkbox and action cluster use inherited direction and logical gaps so their order mirrors naturally.
+- `messages`: Direction does not select language. Modal and ConfirmModal accept explicit message catalogs plus direct label overrides.
 - `textDirection`: Title, description, checkbox label, confirm labels, and actions use dir="auto" for Arabic and English copy.
 
 <!-- registry-contract:start -->

@@ -22,9 +22,46 @@ type PaginationPage =
       ariaLabel?: string
     }
 
-type PaginationDirection = "ltr" | "rtl"
+type PaginationMessages = {
+  caption: React.ReactNode
+  morePagesAriaLabel: string
+  navigation: string
+  next: React.ReactNode
+  nextAriaLabel: string
+  pageAriaLabel: (page: number) => string
+  previous: React.ReactNode
+  previousAriaLabel: string
+  summary: React.ReactNode
+}
 
 const defaultPaginationPages: PaginationPage[] = [1, 2, 3, 4, "ellipsis", 10]
+
+const defaultPaginationMessages: PaginationMessages = {
+  caption: "Showing 1 to 10 of 20 results",
+  morePagesAriaLabel: "More pages",
+  navigation: "Pagination",
+  next: "Next",
+  nextAriaLabel: "Next page",
+  pageAriaLabel: (page) => `Page ${page}`,
+  previous: "Previous",
+  previousAriaLabel: "Previous page",
+  summary: "Page 1 of 10",
+}
+
+const arabicPaginationMessages: PaginationMessages = {
+  caption:
+    "\u0639\u0631\u0636 1 \u0625\u0644\u0649 10 \u0645\u0646 20 \u0646\u062a\u064a\u062c\u0629",
+  morePagesAriaLabel: "\u0635\u0641\u062d\u0627\u062a \u0625\u0636\u0627\u0641\u064a\u0629",
+  navigation: "\u0627\u0644\u062a\u0631\u0642\u064a\u0645",
+  next: "\u0627\u0644\u062a\u0627\u0644\u064a",
+  nextAriaLabel:
+    "\u0627\u0644\u0635\u0641\u062d\u0629 \u0627\u0644\u062a\u0627\u0644\u064a\u0629",
+  pageAriaLabel: (page) => `\u0627\u0644\u0635\u0641\u062d\u0629 ${page}`,
+  previous: "\u0627\u0644\u0633\u0627\u0628\u0642",
+  previousAriaLabel:
+    "\u0627\u0644\u0635\u0641\u062d\u0629 \u0627\u0644\u0633\u0627\u0628\u0642\u0629",
+  summary: "\u0627\u0644\u0635\u0641\u062d\u0629 1 \u0645\u0646 10",
+}
 
 const paginationVariants = cva(
   [
@@ -142,6 +179,7 @@ type PaginationProps = Omit<React.ComponentProps<"nav">, "children"> &
     variant?: PaginationVariant
     page?: number
     pages?: PaginationPage[]
+    messages?: Partial<PaginationMessages>
     showCaption?: boolean
     caption?: React.ReactNode
     summary?: React.ReactNode
@@ -160,6 +198,7 @@ const Pagination = React.forwardRef<HTMLElement, PaginationProps>(function Pagin
   variant = "soft",
   page = 2,
   pages = defaultPaginationPages,
+  messages: messageOverrides,
   showCaption = true,
   caption,
   summary,
@@ -189,15 +228,15 @@ const Pagination = React.forwardRef<HTMLElement, PaginationProps>(function Pagin
   )
   const selectedType = type || "numeric"
   const selectedVariant = variant || "soft"
-  const labels = getDefaultPaginationLabels(selectedDirection)
-  const captionContent = caption ?? labels.caption
-  const summaryContent = summary ?? labels.summary
-  const previousContent = previousLabel ?? labels.previous
-  const nextContent = nextLabel ?? labels.next
+  const messages = { ...defaultPaginationMessages, ...messageOverrides }
+  const captionContent = caption ?? messages.caption
+  const summaryContent = summary ?? messages.summary
+  const previousContent = previousLabel ?? messages.previous
+  const nextContent = nextLabel ?? messages.next
 
   return (
     <nav
-      aria-label={ariaLabel || labels.navigation}
+      aria-label={ariaLabel ?? messages.navigation}
       data-show-caption={showCaption ? "true" : "false"}
       data-slot="pagination"
       data-type={selectedType}
@@ -220,7 +259,7 @@ const Pagination = React.forwardRef<HTMLElement, PaginationProps>(function Pagin
           ) : null}
           <PaginationControls type="actions">
             <PaginationTextButton
-              ariaLabel={previousAriaLabel || labels.previousAriaLabel}
+              ariaLabel={previousAriaLabel ?? messages.previousAriaLabel}
               disabled={previousDisabled}
               label={previousContent}
               onClick={() => onPageChange?.(Math.max(1, page - 1))}
@@ -228,7 +267,7 @@ const Pagination = React.forwardRef<HTMLElement, PaginationProps>(function Pagin
               variant={selectedVariant}
             />
             <PaginationTextButton
-              ariaLabel={nextAriaLabel || labels.nextAriaLabel}
+              ariaLabel={nextAriaLabel ?? messages.nextAriaLabel}
               disabled={nextDisabled}
               label={nextContent}
               onClick={() => onPageChange?.(page + 1)}
@@ -242,7 +281,7 @@ const Pagination = React.forwardRef<HTMLElement, PaginationProps>(function Pagin
       {selectedType === "summary" ? (
         <>
           <PaginationTextButton
-            ariaLabel={previousAriaLabel || labels.previousAriaLabel}
+            ariaLabel={previousAriaLabel ?? messages.previousAriaLabel}
             disabled={previousDisabled}
             label={previousContent}
             onClick={() => onPageChange?.(Math.max(1, page - 1))}
@@ -257,7 +296,7 @@ const Pagination = React.forwardRef<HTMLElement, PaginationProps>(function Pagin
             {summaryContent}
           </span>
           <PaginationTextButton
-            ariaLabel={nextAriaLabel || labels.nextAriaLabel}
+            ariaLabel={nextAriaLabel ?? messages.nextAriaLabel}
             disabled={nextDisabled}
             label={nextContent}
             onClick={() => onPageChange?.(page + 1)}
@@ -274,7 +313,7 @@ const Pagination = React.forwardRef<HTMLElement, PaginationProps>(function Pagin
           ) : null}
           <PaginationControls type="numeric">
             <PaginationIconButton
-              ariaLabel={previousAriaLabel || labels.previousAriaLabel}
+              ariaLabel={previousAriaLabel ?? messages.previousAriaLabel}
               disabled={previousDisabled}
               onClick={() => onPageChange?.(Math.max(1, page - 1))}
               type="previous"
@@ -288,13 +327,14 @@ const Pagination = React.forwardRef<HTMLElement, PaginationProps>(function Pagin
                 <PaginationPageItem
                   key={getPaginationPageKey(item, index)}
                   item={item}
+                  messages={messages}
                   page={page}
                   onPageChange={onPageChange}
                 />
               ))}
             </div>
             <PaginationIconButton
-              ariaLabel={nextAriaLabel || labels.nextAriaLabel}
+              ariaLabel={nextAriaLabel ?? messages.nextAriaLabel}
               disabled={nextDisabled}
               onClick={() => onPageChange?.(page + 1)}
               type="next"
@@ -418,10 +458,12 @@ function PaginationTextButton({
 
 function PaginationPageItem({
   item,
+  messages,
   page,
   onPageChange,
 }: {
   item: PaginationPage
+  messages: PaginationMessages
   page: number
   onPageChange?: (page: number) => void
 }) {
@@ -430,12 +472,12 @@ function PaginationPageItem({
   if (normalizedItem.type === "ellipsis") {
     return (
       <span
-        aria-label={normalizedItem.ariaLabel || "More pages"}
+        aria-label={normalizedItem.ariaLabel ?? messages.morePagesAriaLabel}
         data-slot="pagination-ellipsis"
         role="separator"
         className={cn(paginationItemVariants({ active: false }))}
       >
-        {normalizedItem.label || "..."}
+        {normalizedItem.label ?? "..."}
       </span>
     )
   }
@@ -445,14 +487,16 @@ function PaginationPageItem({
   return (
     <button
       aria-current={isActive ? "page" : undefined}
-      aria-label={normalizedItem.ariaLabel || `Page ${normalizedItem.value}`}
+      aria-label={
+        normalizedItem.ariaLabel ?? messages.pageAriaLabel(normalizedItem.value)
+      }
       data-page={normalizedItem.value}
       data-slot="pagination-page"
       type="button"
       className={cn(paginationItemVariants({ active: isActive }))}
       onClick={() => onPageChange?.(normalizedItem.value)}
     >
-      {normalizedItem.label || normalizedItem.value}
+      {normalizedItem.label ?? normalizedItem.value}
     </button>
   )
 }
@@ -493,34 +537,8 @@ function getPaginationPageKey(item: PaginationPage, index: number) {
   return `ellipsis-${index}`
 }
 
-function getDefaultPaginationLabels(direction: PaginationDirection) {
-  if (direction === "rtl") {
-    return {
-      navigation: "\u0627\u0644\u062a\u0631\u0642\u064a\u0645",
-      caption:
-        "\u0639\u0631\u0636 1 \u0625\u0644\u0649 10 \u0645\u0646 20 \u0646\u062a\u064a\u062c\u0629",
-      summary: "\u0627\u0644\u0635\u0641\u062d\u0629 1 \u0645\u0646 10",
-      previous: "\u0627\u0644\u0633\u0627\u0628\u0642",
-      next: "\u0627\u0644\u062a\u0627\u0644\u064a",
-      previousAriaLabel:
-        "\u0627\u0644\u0635\u0641\u062d\u0629 \u0627\u0644\u0633\u0627\u0628\u0642\u0629",
-      nextAriaLabel:
-        "\u0627\u0644\u0635\u0641\u062d\u0629 \u0627\u0644\u062a\u0627\u0644\u064a\u0629",
-    }
-  }
-
-  return {
-    navigation: "Pagination",
-    caption: "Showing 1 to 10 of 20 results",
-    summary: "Page 1 of 10",
-    previous: "Previous",
-    next: "Next",
-    previousAriaLabel: "Previous page",
-    nextAriaLabel: "Next page",
-  }
-}
-
 export {
+  arabicPaginationMessages,
   Pagination,
   paginationControlVariants,
   paginationItemVariants,
@@ -528,6 +546,7 @@ export {
 }
 export type {
   PaginationPage,
+  PaginationMessages,
   PaginationProps,
   PaginationType,
   PaginationVariant,

@@ -606,7 +606,7 @@
       "name": "pagination",
       "type": "registry:component",
       "title": "Pagination",
-      "description": "Figma-matched pagination primitive with numeric, simple, and summary layouts, soft and ghost styles, exact 32px controls, caption variants, and RTL labels.",
+      "description": "Figma-matched pagination primitive with numeric, simple, and summary layouts, soft and ghost styles, exact 32px controls, caption variants, and explicit localized messages.",
       "author": "Ahmad Galal",
       "registryDependencies": [
         "base"
@@ -649,7 +649,7 @@
       "name": "social-button",
       "type": "registry:component",
       "title": "Social Button",
-      "description": "Social sign-in button primitive with Figma-matched platform styles, solid and outlined variants, icon-only mode, native focus-visible styling, and RTL labels.",
+      "description": "Social sign-in button primitive with Figma-matched platform styles, solid and outlined variants, icon-only mode, native focus-visible styling, and explicit localized messages.",
       "author": "Ahmad Galal",
       "registryDependencies": [
         "base"

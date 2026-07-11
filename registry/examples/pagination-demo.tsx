@@ -1,4 +1,7 @@
-import { Pagination } from "@/components/ui/pagination"
+import {
+  arabicPaginationMessages,
+  Pagination,
+} from "@/components/ui/pagination"
 
 export function PaginationDemo() {
   return (
@@ -10,7 +13,7 @@ export function PaginationDemo() {
       <Pagination type="summary" />
 
       <div dir="rtl">
-        <Pagination dir="rtl" />
+        <Pagination dir="rtl" messages={arabicPaginationMessages} />
       </div>
     </div>
   )

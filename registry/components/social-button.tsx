@@ -7,6 +7,7 @@ import {
 } from "lucide-react"
 
 import { cn } from "@/lib/utils"
+import { useResolvedDirection } from "@/hooks/use-direction"
 
 type SocialPlatform =
   | "apple"
@@ -18,6 +19,7 @@ type SocialPlatform =
 
 type SocialButtonVariant = "solid" | "outline"
 type SocialButtonSize = "default" | "icon"
+type SocialButtonMessages = Record<SocialPlatform, string>
 type SocialButtonIconComponent = React.ComponentType<
   React.SVGProps<SVGSVGElement> & {
     strokeWidth?: number | string
@@ -26,7 +28,6 @@ type SocialButtonIconComponent = React.ComponentType<
 
 type SocialPlatformConfig = {
   label: string
-  labelAr: string
   solidBg: string
   solidHover: string
   solidBorder: string
@@ -43,7 +44,6 @@ type SocialPlatformConfig = {
 const socialPlatformConfig: Record<SocialPlatform, SocialPlatformConfig> = {
   apple: {
     label: "Sign in with Apple",
-    labelAr: "تسجيل الدخول بأبل",
     solidBg: "var(--bh-social-apple-bg)",
     solidHover: "var(--bh-social-apple-hover)",
     solidBorder: "var(--bh-social-apple-border)",
@@ -55,7 +55,6 @@ const socialPlatformConfig: Record<SocialPlatform, SocialPlatformConfig> = {
   },
   facebook: {
     label: "Sign in with Facebook",
-    labelAr: "تسجيل الدخول بفيسبوك",
     solidBg: "var(--bh-social-facebook-bg)",
     solidHover: "var(--bh-social-facebook-hover)",
     solidBorder: "transparent",
@@ -66,7 +65,6 @@ const socialPlatformConfig: Record<SocialPlatform, SocialPlatformConfig> = {
   },
   google: {
     label: "Sign in with Google",
-    labelAr: "تسجيل الدخول بجوجل",
     solidBg: "var(--bh-social-google-bg)",
     solidHover: "var(--bh-social-google-hover)",
     solidBorder: "var(--bh-social-google-border)",
@@ -77,7 +75,6 @@ const socialPlatformConfig: Record<SocialPlatform, SocialPlatformConfig> = {
   },
   linkedin: {
     label: "Sign in with LinkedIn",
-    labelAr: "تسجيل الدخول باستخدام لينكد إن",
     solidBg: "var(--bh-social-linkedin-bg)",
     solidHover: "var(--bh-social-linkedin-hover)",
     solidBorder: "transparent",
@@ -88,7 +85,6 @@ const socialPlatformConfig: Record<SocialPlatform, SocialPlatformConfig> = {
   },
   twitter: {
     label: "Sign in with Twitter",
-    labelAr: "تسجيل الدخول باستخدام تويتر",
     solidBg: "var(--bh-social-twitter-bg)",
     solidHover: "var(--bh-social-twitter-hover)",
     solidBorder: "var(--bh-social-twitter-border)",
@@ -100,7 +96,6 @@ const socialPlatformConfig: Record<SocialPlatform, SocialPlatformConfig> = {
   },
   whatsapp: {
     label: "Sign in with WhatsApp",
-    labelAr: "تسجيل الدخول باستخدام واتساب",
     solidBg: "var(--bh-social-whatsapp-bg)",
     solidHover: "var(--bh-social-whatsapp-hover)",
     solidBorder: "transparent",
@@ -109,6 +104,15 @@ const socialPlatformConfig: Record<SocialPlatform, SocialPlatformConfig> = {
     outlineIcon: "var(--bh-social-whatsapp-outline-icon)",
     width: { ltr: "var(--bh-social-whatsapp-width)", rtl: "var(--bh-social-whatsapp-width-rtl)" },
   },
+}
+
+const arabicSocialButtonMessages: SocialButtonMessages = {
+  apple: "تسجيل الدخول بأبل",
+  facebook: "تسجيل الدخول بفيسبوك",
+  google: "تسجيل الدخول بجوجل",
+  linkedin: "تسجيل الدخول باستخدام لينكد إن",
+  twitter: "تسجيل الدخول باستخدام تويتر",
+  whatsapp: "تسجيل الدخول باستخدام واتساب",
 }
 
 const socialButtonVariants = cva(
@@ -138,6 +142,7 @@ type SocialButtonProps = Omit<React.ComponentProps<"button">, "children"> &
     asChild?: boolean
     children?: React.ReactNode
     label?: string
+    messages?: Partial<SocialButtonMessages>
   }
 
 const SocialButton = React.forwardRef<HTMLButtonElement, SocialButtonProps>(function SocialButton({
@@ -146,6 +151,7 @@ const SocialButton = React.forwardRef<HTMLButtonElement, SocialButtonProps>(func
   variant = "solid",
   size = "default",
   label,
+  messages,
   asChild = false,
   children,
   dir,
@@ -154,12 +160,25 @@ const SocialButton = React.forwardRef<HTMLButtonElement, SocialButtonProps>(func
   "aria-label": ariaLabel,
   ...props
 }, ref) {
+  const rootRef = React.useRef<HTMLButtonElement | null>(null)
+  const resolvedDirection = useResolvedDirection(
+    dir === "ltr" || dir === "rtl" ? dir : undefined,
+    rootRef
+  )
+  const setRootRef = React.useCallback(
+    (node: HTMLButtonElement | null) => {
+      rootRef.current = node
+      if (typeof ref === "function") ref(node)
+      else if (ref) ref.current = node
+    },
+    [ref]
+  )
   const config = socialPlatformConfig[platform]
   const selectedVariant = variant || "solid"
   const selectedSize = size || "default"
   const isIcon = selectedSize === "icon"
-  const defaultLabel = getDefaultLabel(config, dir)
-  const visibleLabel = label || (isSimpleLabel(children) ? children : defaultLabel)
+  const defaultLabel = messages?.[platform] ?? config.label
+  const visibleLabel = label ?? (isSimpleLabel(children) ? children : defaultLabel)
   const accessibleLabel =
     typeof visibleLabel === "string" || typeof visibleLabel === "number"
       ? String(visibleLabel)
@@ -192,8 +211,8 @@ const SocialButton = React.forwardRef<HTMLButtonElement, SocialButtonProps>(func
       data-size={selectedSize}
       data-slot="social-button"
       data-variant={selectedVariant}
-      dir={dir}
-      ref={ref}
+      dir={resolvedDirection}
+      ref={setRootRef}
       className={cn(
         socialButtonVariants({
           variant: selectedVariant,
@@ -214,13 +233,6 @@ function isSimpleLabel(
   value: React.ReactNode
 ): value is string | number {
   return typeof value === "string" || typeof value === "number"
-}
-
-function getDefaultLabel(
-  config: SocialPlatformConfig,
-  dir: React.HTMLAttributes<HTMLElement>["dir"]
-) {
-  return dir === "rtl" ? config.labelAr : config.label
 }
 
 function getSocialButtonVars(
@@ -353,8 +365,14 @@ const socialButtonIcons: Record<SocialPlatform, SocialButtonIconComponent> = {
   whatsapp: MessageCircleIcon,
 }
 
-export { SocialButton, socialButtonVariants, socialPlatformConfig }
+export {
+  arabicSocialButtonMessages,
+  SocialButton,
+  socialButtonVariants,
+  socialPlatformConfig,
+}
 export type {
+  SocialButtonMessages,
   SocialButtonProps,
   SocialButtonSize,
   SocialButtonVariant,

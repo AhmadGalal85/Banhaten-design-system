@@ -34,7 +34,10 @@ import {
   ToolbarSearch,
   ToolbarSection,
 } from "@/components/ui/toolbar"
-import { CommandBar } from "@/components/ui/expanded/CommandBar"
+import {
+  arabicCommandBarMessages,
+  CommandBar,
+} from "@/components/ui/expanded/CommandBar"
 
 type ToolTone = "neutral" | "blue" | "green" | "amber" | "purple" | "sky"
 type ToolIcon = React.ComponentType<React.SVGProps<SVGSVGElement>>
@@ -101,6 +104,11 @@ export function CommandBarDemo() {
     <div className="grid gap-6">
       <CommandBar />
       <CommandBar defaultValue="Search text" type="results" />
+      <CommandBar
+        dir="rtl"
+        messages={arabicCommandBarMessages}
+        type="no-result"
+      />
     </div>
   )
 }

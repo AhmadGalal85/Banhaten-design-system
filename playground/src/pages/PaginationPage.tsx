@@ -7,7 +7,10 @@ import {
 } from "./shared/inspector"
 import { RegistryComponentDocs } from "./shared/registry-docs"
 import { Button } from "@/components/ui/button"
-import { Pagination } from "@/components/ui/pagination"
+import {
+  arabicPaginationMessages,
+  Pagination,
+} from "@/components/ui/pagination"
 import {
   paginationTokenNames,
   paginationTypes,
@@ -32,7 +35,7 @@ export function PaginationPage({
     <section id="pagination" className="pb-8">
       <ComponentPageHeader
         title="Pagination"
-        description="Focused inspection page for Figma node 407:69033: numeric, simple, and summary pagination with soft and ghost styles, exact 32px controls, captions, shadows, and RTL labels."
+        description="Focused inspection page for Figma node 407:69033: numeric, simple, and summary pagination with soft and ghost styles, exact 32px controls, captions, shadows, RTL layout, and explicit messages."
       />
 
       <RegistryComponentDocs componentId="pagination" omitSections={["visualReference"]} />
@@ -57,7 +60,7 @@ export function PaginationPage({
                   </h3>
                   <p className="text-xs text-muted-foreground">
                     {paginationDirection.id === "rtl"
-                      ? "Arabic labels and mirrored directional arrows"
+                      ? "Explicit Arabic messages and mirrored directional arrows"
                       : "English labels and Figma default ordering"}
                   </p>
                 </div>
@@ -115,6 +118,7 @@ function PaginationMatrixRow({
         <Pagination
           data-audit-pagination
           dir={direction}
+          messages={direction === "rtl" ? arabicPaginationMessages : undefined}
           type={typeSpec.id}
           variant={variantSpec.id}
         />

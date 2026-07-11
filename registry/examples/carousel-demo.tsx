@@ -1,4 +1,5 @@
 import {
+  arabicCarouselMessages,
   Carousel,
   CarouselContent,
   CarouselItem,
@@ -8,7 +9,24 @@ import {
 
 export function CarouselDemo() {
   return (
-    <Carousel className="w-full max-w-sm">
+    <div className="grid gap-6">
+      <Carousel className="w-full max-w-sm">
+        <CarouselSlides />
+      </Carousel>
+      <Carousel
+        className="w-full max-w-sm"
+        dir="rtl"
+        messages={arabicCarouselMessages}
+      >
+        <CarouselSlides />
+      </Carousel>
+    </div>
+  )
+}
+
+function CarouselSlides() {
+  return (
+    <>
       <CarouselContent>
         {[1, 2, 3].map((item) => (
           <CarouselItem key={item}>
@@ -20,6 +38,6 @@ export function CarouselDemo() {
       </CarouselContent>
       <CarouselPrevious />
       <CarouselNext />
-    </Carousel>
+    </>
   )
 }

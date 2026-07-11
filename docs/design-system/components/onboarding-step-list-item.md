@@ -38,7 +38,7 @@ Code uses lowercase semantic state values: `finished`, `active`, and `inactive`.
 
 ## Token Contract
 
-The component consumes Banhaten semantic tokens and component aliases. Do not hard-code Figma fallback literals in component source; promote any Figma value into `registry/styles/globals.css` as a `--bh-*` token or alias first.
+The component consumes Banhaten semantic tokens and component aliases. Do not hard-code Figma fallback literals in component source; promote any Figma value into `tokens/banhaten.tokens.json` as a `--bh-*` token or alias first.
 
 - Backgrounds: `--bh-bg-raised`
 - Borders: `--bh-border-brand-strong`, `--bh-border-default`

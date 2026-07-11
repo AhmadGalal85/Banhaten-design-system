@@ -156,7 +156,7 @@ const rtlRows = [
     name: 'dir="rtl"',
     type: "prop",
     defaultValue: "inherited",
-    description: "Mirrors layout and localizes the built-in close label; product copy remains explicit.",
+    description: "Mirrors layout without selecting a language; product copy and close labels remain explicit.",
   },
   {
     name: "expandable RTL height",
@@ -299,7 +299,7 @@ function AlertExamplesDocs() {
         <DocsExampleCard
           id="alert-example-rtl"
           title="RTL"
-          description="RTL switches root direction, action order, close placement, and the built-in close label. Product copy is always supplied by the caller."
+          description="RTL switches root direction, action order, and close placement without changing the selected language. Product copy is always supplied by the caller."
           code={alertRtlExampleCode}
         >
           <Alert

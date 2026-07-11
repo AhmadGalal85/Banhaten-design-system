@@ -7,18 +7,24 @@ The implementation follows the Figma component at `Design system 3.0 Copy / Comm
 ## API
 
 ```tsx
-<CommandBar type="results" breakpoint="desktop" dir="ltr" />
+<CommandBar
+  type="results"
+  breakpoint="desktop"
+  dir="rtl"
+  messages={arabicCommandBarMessages}
+/>
 ```
 
 | Prop | Values | Default |
 | --- | --- | --- |
 | `type` | `default`, `recent`, `results`, `no-result` | `default` |
 | `breakpoint` | `desktop`, `mobile` | `desktop` |
-| `dir` | `ltr`, `rtl` | `ltr` |
+| `dir` | `ltr`, `rtl` | inherited |
+| `messages` | partial localized message catalog | English defaults |
 
 ## Token Contract
 
-The component consumes Banhaten semantic tokens and component aliases. Do not hard-code Figma fallback literals in component source; promote any Figma value into `registry/styles/globals.css` as a `--bh-*` token or alias first.
+The component consumes Banhaten semantic tokens and component aliases. Do not hard-code Figma fallback literals in component source; promote any Figma value into `tokens/banhaten.tokens.json` as a `--bh-*` token or alias first.
 
 - Backgrounds: `--bh-bg-raised`, `--bh-bg-neutral-soft`, `--bh-bg-neutral-subtle`
 - Borders: `--bh-border-default`, `--bh-border-input`, `--bh-border-subtle`
@@ -34,7 +40,7 @@ The component consumes Banhaten semantic tokens and component aliases. Do not ha
 - Expanded desktop content uses a clipped results area and a `48px` footer for recent/results.
 - Result filters use `36px` chips with `12px` horizontal padding.
 - Items use `32px` leading visuals, `12px` gaps, and a `56px` minimum row height.
-- RTL mirrors row order and uses Arabic labels from the Figma variants.
+- RTL mirrors row order without changing language. Pass `messages` to select localized labels and accessible names.
 
 ## Install
 
@@ -50,7 +56,8 @@ Open the live component page or run `npx banhaten docs command-bar` to inspect s
 
 ## RTL Rules
 
-This component has no special RTL contract beyond inherited document direction and logical spacing.
+- `inheritsDirection`: true
+- `messages`: Direction controls layout only. Pass messages to localize the command bar copy and accessible names.
 
 ## Accessibility
 

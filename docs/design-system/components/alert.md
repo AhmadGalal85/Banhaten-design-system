@@ -28,6 +28,8 @@ The implementation covers the Alert matrix from Figma:
 | `dir` | inherited |
 | `title` | none |
 | `description` | none |
+| `messages` | English close-button message; accepts partial localized overrides |
+| `closeLabel` | overrides `messages.close` |
 | `actions` | none |
 | `showActions` | auto when actions exist |
 | `showCloseButton` | auto when `onClose` exists |
@@ -46,7 +48,7 @@ The implementation covers the Alert matrix from Figma:
 
 ## Token Contract
 
-The component consumes Banhaten semantic tokens and component aliases. Do not hard-code Figma fallback literals in component source; promote any Figma value into `registry/styles/globals.css` as a `--bh-*` token or alias first.
+The component consumes Banhaten semantic tokens and component aliases. Do not hard-code Figma fallback literals in component source; promote any Figma value into `tokens/banhaten.tokens.json` as a `--bh-*` token or alias first.
 
 - Backgrounds: `--bh-bg-danger-subtle`, `--bh-bg-success-subtle`, `--bh-bg-warning-subtle`, `--bh-bg-info-subtle`, `--bh-bg-neutral-subtle`
 - Borders: `--bh-border-danger-subtle`, `--bh-border-success-subtle`, `--bh-border-warning-subtle`, `--bh-border-info-subtle`, `--bh-border-subtle`, `--bh-border-default`
@@ -59,7 +61,8 @@ The component consumes Banhaten semantic tokens and component aliases. Do not ha
 - The close affordance is a real button.
 - Action links are rendered as real buttons to support product actions.
 - Warning and danger use `role="alert"`; other statuses use `role="status"` unless overridden.
-- `dir` inherits by default and controls visual and reading direction for English and Arabic states.
+- `dir` inherits by default and controls visual and reading direction only.
+- The close button keeps its English default under RTL. Pass `closeLabel` or `messages` for localized accessibility copy.
 - Product copy and action behavior are always explicit; the component does not ship demo text or no-op controls.
 
 ## Install
@@ -77,6 +80,7 @@ Open the live component page or run `npx banhaten docs alert` to inspect source 
 ## RTL Rules
 
 - `inheritsDirection`: true
+- `messages`: Direction does not select the close-button language. Pass closeLabel or messages explicitly.
 - `textAlignment`: Uses dir="auto" on title and description while the root dir prop mirrors icon, action, and close placement.
 - `spacing`: Uses flexbox, gap, and logical direction so compact and expandable RTL layouts match the Figma matrix.
 

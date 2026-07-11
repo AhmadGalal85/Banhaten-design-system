@@ -941,7 +941,8 @@
       ],
       "rtl": {
         "inheritsDirection": true,
-        "directionalIconFlip": "Previous and next arrow icons flip in RTL."
+        "directionalIconFlip": "Previous and next arrow icons flip in RTL.",
+        "messages": "Direction does not select language. Pass messages or direct aria-label overrides for localized control names."
       },
       "files": [
         {
@@ -1830,6 +1831,7 @@
         "inheritsDirection": true,
         "closePlacement": "Close uses logical inline-end placement so it moves to the left side in RTL.",
         "footerOrder": "The checkbox and action cluster use inherited direction and logical gaps so their order mirrors naturally.",
+        "messages": "Direction does not select language. Modal and ConfirmModal accept explicit message catalogs plus direct label overrides.",
         "textDirection": "Title, description, checkbox label, confirm labels, and actions use dir=\"auto\" for Arabic and English copy."
       },
       "files": [
@@ -2344,7 +2346,7 @@
       ]
     },
     "pagination": {
-      "description": "Figma-matched pagination primitive with numeric, simple, and summary layouts, soft and ghost styles, exact 32px controls, caption variants, and RTL labels.",
+      "description": "Figma-matched pagination primitive with numeric, simple, and summary layouts, soft and ghost styles, exact 32px controls, caption variants, and explicit localized messages.",
       "dependencies": {
         "class-variance-authority": "^0.7.1",
         "lucide-react": "^1.17.0"
@@ -2363,7 +2365,7 @@
       ],
       "rtl": {
         "inheritsDirection": true,
-        "labels": "Defaults to Arabic labels when dir=\"rtl\" is provided or the document direction is RTL.",
+        "messages": "Direction does not select language. English defaults are stable; pass messages for Arabic, Hebrew, Persian, Urdu, or another locale.",
         "directionalIconFlip": "Inline Figma arrow vectors use data-rtl-flip=\"true\" so previous and next controls mirror in RTL.",
         "spacing": "Uses logical flex direction, gap, and text direction so English and Arabic captions align naturally."
       },
@@ -2557,7 +2559,7 @@
       ]
     },
     "social-button": {
-      "description": "Social sign-in button primitive with Figma-matched platform styles, solid and outlined variants, icon-only mode, native focus-visible styling, and RTL labels.",
+      "description": "Social sign-in button primitive with Figma-matched platform styles, solid and outlined variants, icon-only mode, native focus-visible styling, and explicit localized messages.",
       "dependencies": {
         "@radix-ui/react-slot": "^1.2.3",
         "class-variance-authority": "^0.7.1",
@@ -2584,7 +2586,7 @@
       ],
       "rtl": {
         "inheritsDirection": true,
-        "labels": "Defaults to the Arabic platform label when the document direction is RTL, and accepts an explicit label for nested RTL surfaces.",
+        "messages": "Direction controls layout only. Pass label, children, aria-label, or messages to localize provider names.",
         "spacing": "Uses logical label padding and flex gap so the icon/label order follows inherited direction."
       },
       "files": [
@@ -4738,7 +4740,8 @@
         "neutral"
       ],
       "rtl": {
-        "inheritsDirection": false,
+        "inheritsDirection": true,
+        "messages": "Direction does not select the close-button language. Pass closeLabel or messages explicitly.",
         "textAlignment": "Uses dir=\"auto\" on title and description while the root dir prop mirrors icon, action, and close placement.",
         "spacing": "Uses flexbox, gap, and logical direction so compact and expandable RTL layouts match the Figma matrix."
       },
@@ -5281,6 +5284,10 @@
       "parts": [
         "CommandBar"
       ],
+      "rtl": {
+        "inheritsDirection": true,
+        "messages": "Direction controls layout only. Pass messages to localize the command bar copy and accessible names."
+      },
       "files": [
         {
           "source": "components/expanded/commandBar.css",

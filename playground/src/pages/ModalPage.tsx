@@ -153,18 +153,18 @@ const modalPropRows = [
     name: "dir",
     type: "ltr | rtl",
     defaultValue: "inherited",
-    description: "Mirrors close placement, title alignment, footer order, and localized defaults.",
+    description: "Mirrors close placement, title alignment, and footer order without changing language.",
   },
   {
     name: "title",
     type: "ReactNode",
-    defaultValue: "localized",
+    defaultValue: "English",
     description: "Rendered through Dialog Title for accessible naming.",
   },
   {
     name: "description",
     type: "ReactNode",
-    defaultValue: "localized",
+    defaultValue: "English",
     description: "Rendered through Dialog Description unless custom children are provided.",
   },
   {
@@ -215,7 +215,7 @@ const confirmModalPropRows = [
   {
     name: "confirmLabel / cancelLabel",
     type: "ReactNode",
-    defaultValue: "localized",
+    defaultValue: "English",
     description: "Labels the two decision actions without requiring custom footer composition.",
   },
   {
@@ -258,10 +258,10 @@ const modalRtlRows = [
     description: "Uses logical padding and inline-end close placement so the shell mirrors without physical overrides.",
   },
   {
-    name: "localized defaults",
+    name: "message catalog",
     type: "copy",
-    defaultValue: "built in",
-    description: "Title, message, checkbox, and action labels switch when dir is explicitly rtl.",
+    defaultValue: "English",
+    description: "Direction never changes title, message, checkbox, or action copy; pass messages or direct props to localize it.",
   },
   {
     name: "footer order",

@@ -18,9 +18,28 @@ import { Button, type ButtonProps } from "@/components/ui/button"
 import { Checkbox, type CheckboxProps } from "@/components/ui/checkbox"
 import { Spinner } from "@/components/ui/spinner"
 import { cn } from "@/lib/utils"
+import { useResolvedDirection } from "@/hooks/use-direction"
 
 type ModalSize = "sm" | "default" | "lg"
 type ModalIntent = "default" | "warning" | "danger"
+
+type ModalMessages = {
+  checkboxLabel: React.ReactNode
+  closeLabel: string
+  description: React.ReactNode
+  primaryActionLabel: React.ReactNode
+  secondaryActionLabel: React.ReactNode
+  title: React.ReactNode
+}
+
+type ConfirmModalMessages = {
+  cancelLabel: React.ReactNode
+  closeLabel: string
+  confirmLabel: React.ReactNode
+  confirmLoadingLabel: React.ReactNode
+  description: React.ReactNode
+  title: React.ReactNode
+}
 
 const modalSurfaceBaseClassName = [
   "flex max-h-[calc(100vh-(var(--bh-space-8xl-48)*2))] w-[var(--bh-modal-width)] max-w-[calc(100vw-(var(--bh-space-4xl-20)*2))] flex-col overflow-hidden rounded-[var(--bh-radius-2xl-12)] bg-[var(--bh-bg-raised)] text-[var(--bh-content-default)] shadow-[var(--shadow-modal)] outline-none",
@@ -109,9 +128,11 @@ type ModalProps = Omit<ModalRootProps, "children"> &
     checkboxLabel?: React.ReactNode
     children?: React.ReactNode
     className?: string
+    closeLabel?: string
     description?: React.ReactNode
     dir?: "ltr" | "rtl"
     footer?: React.ReactNode
+    messages?: Partial<ModalMessages>
     overlayClassName?: string
     primaryActionLabel?: React.ReactNode
     secondaryActionLabel?: React.ReactNode
@@ -127,6 +148,7 @@ type ConfirmModalProps = Omit<
   ModalProps,
   | "checkboxLabel"
   | "footer"
+  | "messages"
   | "primaryActionLabel"
   | "secondaryActionLabel"
   | "showCheckbox"
@@ -142,6 +164,7 @@ type ConfirmModalProps = Omit<
   confirmLoadingLabel?: React.ReactNode
   confirmVariant?: ModalActionButtonProps["variant"]
   intent?: ModalIntent
+  messages?: Partial<ConfirmModalMessages>
   onCancel?: React.MouseEventHandler<HTMLButtonElement>
   onConfirm?: React.MouseEventHandler<HTMLButtonElement>
   onEscapeKeyDown?: ModalContentProps["onEscapeKeyDown"]
@@ -153,27 +176,45 @@ type ConfirmModalProps = Omit<
   showCancelButton?: boolean
 }
 
-const defaultModalTitle = "Modal Title"
-const defaultModalDescription =
-  "Are you sure you want to proceed with this action? Please review your choices before confirming."
-const defaultModalCheckboxLabel = "Don't show me again"
-const defaultConfirmTitle = "Confirm action"
-const defaultConfirmDescription =
-  "This action may affect saved data. Review the details before confirming."
-const defaultConfirmCancelLabel = "Cancel"
-const defaultConfirmActionLabel = "Confirm"
-const defaultConfirmLoadingLabel = "Confirming"
-const defaultRtlModalTitle = "\u0639\u0646\u0648\u0627\u0646 \u0627\u0644\u0646\u0645\u0648\u0630\u062c"
-const defaultRtlModalDescription =
-  "\u0647\u0644 \u0623\u0646\u062a \u0645\u062a\u0623\u0643\u062f \u0623\u0646\u0643 \u062a\u0631\u064a\u062f \u0627\u0644\u0645\u062a\u0627\u0628\u0639\u0629 \u0645\u0639 \u0647\u0630\u0627 \u0627\u0644\u0625\u062c\u0631\u0627\u0621\u061f \u064a\u0631\u062c\u0649 \u0645\u0631\u0627\u062c\u0639\u0629 \u062e\u064a\u0627\u0631\u0627\u062a\u0643 \u0642\u0628\u0644 \u0627\u0644\u062a\u0623\u0643\u064a\u062f."
-const defaultRtlModalCheckboxLabel = "\u0627\u0644\u062a\u0633\u0645\u064a\u0629"
-const defaultRtlActionLabel = "\u0627\u0646\u0642\u0631 \u0647\u0646\u0627"
-const defaultRtlConfirmTitle = "\u062a\u0623\u0643\u064a\u062f \u0627\u0644\u0625\u062c\u0631\u0627\u0621"
-const defaultRtlConfirmDescription =
-  "\u0642\u062f \u064a\u0624\u062b\u0631 \u0647\u0630\u0627 \u0627\u0644\u0625\u062c\u0631\u0627\u0621 \u0639\u0644\u0649 \u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a \u0627\u0644\u0645\u062d\u0641\u0648\u0638\u0629. \u0631\u0627\u062c\u0639 \u0627\u0644\u062a\u0641\u0627\u0635\u064a\u0644 \u0642\u0628\u0644 \u0627\u0644\u062a\u0623\u0643\u064a\u062f."
-const defaultRtlConfirmCancelLabel = "\u0625\u0644\u063a\u0627\u0621"
-const defaultRtlConfirmActionLabel = "\u062a\u0623\u0643\u064a\u062f"
-const defaultRtlConfirmLoadingLabel = "\u062c\u0627\u0631\u064a \u0627\u0644\u062a\u0623\u0643\u064a\u062f"
+const defaultModalMessages: ModalMessages = {
+  checkboxLabel: "Don't show me again",
+  closeLabel: "Close modal",
+  description:
+    "Are you sure you want to proceed with this action? Please review your choices before confirming.",
+  primaryActionLabel: "Action",
+  secondaryActionLabel: "Action",
+  title: "Modal Title",
+}
+
+const arabicModalMessages: ModalMessages = {
+  checkboxLabel: "\u0627\u0644\u062a\u0633\u0645\u064a\u0629",
+  closeLabel: "\u0625\u063a\u0644\u0627\u0642 \u0627\u0644\u0646\u0645\u0648\u0630\u062c",
+  description:
+    "\u0647\u0644 \u0623\u0646\u062a \u0645\u062a\u0623\u0643\u062f \u0623\u0646\u0643 \u062a\u0631\u064a\u062f \u0627\u0644\u0645\u062a\u0627\u0628\u0639\u0629 \u0645\u0639 \u0647\u0630\u0627 \u0627\u0644\u0625\u062c\u0631\u0627\u0621\u061f \u064a\u0631\u062c\u0649 \u0645\u0631\u0627\u062c\u0639\u0629 \u062e\u064a\u0627\u0631\u0627\u062a\u0643 \u0642\u0628\u0644 \u0627\u0644\u062a\u0623\u0643\u064a\u062f.",
+  primaryActionLabel: "\u0627\u0646\u0642\u0631 \u0647\u0646\u0627",
+  secondaryActionLabel: "\u0627\u0646\u0642\u0631 \u0647\u0646\u0627",
+  title: "\u0639\u0646\u0648\u0627\u0646 \u0627\u0644\u0646\u0645\u0648\u0630\u062c",
+}
+
+const defaultConfirmModalMessages: ConfirmModalMessages = {
+  cancelLabel: "Cancel",
+  closeLabel: "Close modal",
+  confirmLabel: "Confirm",
+  confirmLoadingLabel: "Confirming",
+  description:
+    "This action may affect saved data. Review the details before confirming.",
+  title: "Confirm action",
+}
+
+const arabicConfirmModalMessages: ConfirmModalMessages = {
+  cancelLabel: "\u0625\u0644\u063a\u0627\u0621",
+  closeLabel: "\u0625\u063a\u0644\u0627\u0642 \u0627\u0644\u0646\u0645\u0648\u0630\u062c",
+  confirmLabel: "\u062a\u0623\u0643\u064a\u062f",
+  confirmLoadingLabel: "\u062c\u0627\u0631\u064a \u0627\u0644\u062a\u0623\u0643\u064a\u062f",
+  description:
+    "\u0642\u062f \u064a\u0624\u062b\u0631 \u0647\u0630\u0627 \u0627\u0644\u0625\u062c\u0631\u0627\u0621 \u0639\u0644\u0649 \u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a \u0627\u0644\u0645\u062d\u0641\u0648\u0638\u0629. \u0631\u0627\u062c\u0639 \u0627\u0644\u062a\u0641\u0627\u0635\u064a\u0644 \u0642\u0628\u0644 \u0627\u0644\u062a\u0623\u0643\u064a\u062f.",
+  title: "\u062a\u0623\u0643\u064a\u062f \u0627\u0644\u0625\u062c\u0631\u0627\u0621",
+}
 
 const ModalRoot = DialogPrimitive.Root
 const ModalTrigger = DialogPrimitive.Trigger
@@ -198,16 +239,33 @@ const ModalContent = React.forwardRef<
   React.ElementRef<typeof DialogPrimitive.Content>,
   ModalContentProps
 >(function ModalContent(
-  { children, className, overlayClassName, size, ...props },
+  { children, className, dir, overlayClassName, size, ...props },
   ref
 ) {
+  const contentRef = React.useRef<
+    React.ElementRef<typeof DialogPrimitive.Content> | null
+  >(null)
+  const resolvedDirection = useResolvedDirection(
+    dir === "ltr" || dir === "rtl" ? dir : undefined,
+    contentRef
+  )
+  const setContentRef = React.useCallback(
+    (node: React.ElementRef<typeof DialogPrimitive.Content> | null) => {
+      contentRef.current = node
+      if (typeof ref === "function") ref(node)
+      else if (ref) ref.current = node
+    },
+    [ref]
+  )
+
   return (
     <ModalPortal>
       <ModalOverlay className={overlayClassName} />
       <DialogPrimitive.Content
         data-size={size ?? "sm"}
         data-slot="modal-content"
-        ref={ref}
+        dir={resolvedDirection}
+        ref={setContentRef}
         className={cn(modalContentVariants({ size, className }))}
         {...props}
       >
@@ -419,7 +477,7 @@ function ModalFooterCheckbox({
   className,
   defaultChecked,
   disabled,
-  label = defaultModalCheckboxLabel,
+  label = defaultModalMessages.checkboxLabel,
   onCheckedChange,
   ...props
 }: ModalFooterCheckboxProps) {
@@ -491,10 +549,12 @@ function Modal({
   checkboxLabel,
   children,
   className,
+  closeLabel,
   defaultOpen = true,
   description,
   dir,
   footer,
+  messages: messageOverrides,
   modal = true,
   onOpenChange,
   open,
@@ -510,20 +570,21 @@ function Modal({
   title,
   ...props
 }: ModalProps) {
-  const isRtl = dir === "rtl"
   const rootProps =
     open === undefined
       ? { defaultOpen, modal, onOpenChange }
       : { modal, onOpenChange, open }
-  const resolvedTitle = title ?? (isRtl ? defaultRtlModalTitle : defaultModalTitle)
+  const messages = { ...defaultModalMessages, ...messageOverrides }
+  const resolvedTitle = title ?? messages.title
   const resolvedDescription =
-    description ?? (isRtl ? defaultRtlModalDescription : defaultModalDescription)
+    description ?? messages.description
   const resolvedCheckboxLabel =
-    checkboxLabel ?? (isRtl ? defaultRtlModalCheckboxLabel : defaultModalCheckboxLabel)
+    checkboxLabel ?? messages.checkboxLabel
   const resolvedPrimaryAction =
-    primaryActionLabel ?? (isRtl ? defaultRtlActionLabel : "Action")
+    primaryActionLabel ?? messages.primaryActionLabel
   const resolvedSecondaryAction =
-    secondaryActionLabel ?? (isRtl ? defaultRtlActionLabel : "Action")
+    secondaryActionLabel ?? messages.secondaryActionLabel
+  const resolvedCloseLabel = closeLabel ?? messages.closeLabel
 
   return (
     <ModalRoot {...rootProps}>
@@ -538,7 +599,7 @@ function Modal({
         <ModalHeader>
           {showIcon ? <ModalHeaderIcon /> : null}
           <ModalTitle>{resolvedTitle}</ModalTitle>
-          {showCloseButton ? <ModalCloseButton /> : null}
+          {showCloseButton ? <ModalCloseButton label={resolvedCloseLabel} /> : null}
         </ModalHeader>
         <ModalBody>
           {children ?? <ModalDescription>{resolvedDescription}</ModalDescription>}
@@ -569,6 +630,7 @@ function ConfirmModal({
   cancelLabel,
   children,
   className,
+  closeLabel,
   closeOnCancel = true,
   closeOnConfirm = true,
   confirmButtonProps,
@@ -581,6 +643,7 @@ function ConfirmModal({
   description,
   dir,
   intent = "danger",
+  messages: messageOverrides,
   modal: _modal = true,
   onCancel,
   onConfirm,
@@ -604,21 +667,25 @@ function ConfirmModal({
 }: ConfirmModalProps) {
   const cancelButtonRef = React.useRef<HTMLButtonElement>(null)
   const confirmButtonRef = React.useRef<HTMLButtonElement>(null)
-  const isRtl = dir === "rtl"
+  const directionBoundaryRef = React.useRef<
+    React.ElementRef<typeof AlertDialogContent> | null
+  >(null)
+  const resolvedDirection = useResolvedDirection(dir, directionBoundaryRef)
   const rootProps =
     open === undefined
       ? { defaultOpen, onOpenChange }
       : { onOpenChange, open }
-  const resolvedTitle = title ?? (isRtl ? defaultRtlConfirmTitle : defaultConfirmTitle)
+  const messages = { ...defaultConfirmModalMessages, ...messageOverrides }
+  const resolvedTitle = title ?? messages.title
   const resolvedDescription =
-    description ?? (isRtl ? defaultRtlConfirmDescription : defaultConfirmDescription)
+    description ?? messages.description
   const resolvedCancelLabel =
-    cancelLabel ?? (isRtl ? defaultRtlConfirmCancelLabel : defaultConfirmCancelLabel)
+    cancelLabel ?? messages.cancelLabel
   const resolvedConfirmLabel =
-    confirmLabel ?? (isRtl ? defaultRtlConfirmActionLabel : defaultConfirmActionLabel)
+    confirmLabel ?? messages.confirmLabel
   const resolvedConfirmLoadingLabel =
-    confirmLoadingLabel ??
-    (isRtl ? defaultRtlConfirmLoadingLabel : defaultConfirmLoadingLabel)
+    confirmLoadingLabel ?? messages.confirmLoadingLabel
+  const resolvedCloseLabel = closeLabel ?? messages.closeLabel
   const {
     children: cancelButtonChildren,
     onClick: cancelButtonOnClick,
@@ -717,7 +784,8 @@ function ConfirmModal({
         data-intent={intent}
         data-size={size}
         data-slot="confirm-modal"
-        dir={dir}
+        dir={resolvedDirection}
+        ref={directionBoundaryRef}
         className={cn(modalContentVariants({ size, className }))}
         overlayClassName={overlayClassName}
         onEscapeKeyDown={handleEscapeKeyDown}
@@ -746,7 +814,9 @@ function ConfirmModal({
           >
             {resolvedTitle}
           </AlertDialogTitle>
-          {showCloseButton ? <ConfirmModalCloseButton /> : null}
+          {showCloseButton ? (
+            <ConfirmModalCloseButton label={resolvedCloseLabel} />
+          ) : null}
         </ModalHeader>
         <ModalBody>
           {children ?? (
@@ -789,6 +859,8 @@ function getConfirmActionVariant(
 }
 
 export {
+  arabicConfirmModalMessages,
+  arabicModalMessages,
   ConfirmModal,
   Modal,
   ModalActionButton,
@@ -813,6 +885,7 @@ export {
   modalSurfaceVariants,
 }
 export type {
+  ConfirmModalMessages,
   ConfirmModalProps,
   ModalActionButtonProps,
   ModalActionsProps,
@@ -824,6 +897,7 @@ export type {
   ModalHeaderIconProps,
   ModalHeaderProps,
   ModalIntent,
+  ModalMessages,
   ModalOverlayProps,
   ModalProps,
   ModalRootProps,

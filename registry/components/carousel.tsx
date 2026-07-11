@@ -16,7 +16,23 @@ type CarouselOptions = UseCarouselParameters[0]
 type CarouselPlugin = UseCarouselParameters[1]
 type CarouselOrientation = "horizontal" | "vertical"
 
+type CarouselMessages = {
+  nextSlide: string
+  previousSlide: string
+}
+
+const defaultCarouselMessages: CarouselMessages = {
+  nextSlide: "Next slide",
+  previousSlide: "Previous slide",
+}
+
+const arabicCarouselMessages: CarouselMessages = {
+  nextSlide: "\u0627\u0644\u0634\u0631\u064a\u062d\u0629 \u0627\u0644\u062a\u0627\u0644\u064a\u0629",
+  previousSlide: "\u0627\u0644\u0634\u0631\u064a\u062d\u0629 \u0627\u0644\u0633\u0627\u0628\u0642\u0629",
+}
+
 type CarouselProps = React.ComponentProps<"div"> & {
+  messages?: Partial<CarouselMessages>
   opts?: CarouselOptions
   orientation?: CarouselOrientation
   plugins?: CarouselPlugin
@@ -31,6 +47,7 @@ type CarouselContextValue = {
   canScrollNext: boolean
   canScrollPrev: boolean
   direction: Direction
+  messages: CarouselMessages
   orientation: CarouselOrientation
   scrollNext: () => void
   scrollPrev: () => void
@@ -44,6 +61,7 @@ const Carousel = React.forwardRef<HTMLDivElement, CarouselProps>(
       children,
       className,
       dir,
+      messages: messageOverrides,
       opts,
       orientation = "horizontal",
       plugins,
@@ -75,6 +93,10 @@ const Carousel = React.forwardRef<HTMLDivElement, CarouselProps>(
     )
     const [canScrollPrev, setCanScrollPrev] = React.useState(false)
     const [canScrollNext, setCanScrollNext] = React.useState(false)
+    const messages = React.useMemo(
+      () => ({ ...defaultCarouselMessages, ...messageOverrides }),
+      [messageOverrides]
+    )
 
     const onSelect = React.useCallback((nextApi: CarouselApi) => {
       if (!nextApi) return
@@ -104,6 +126,7 @@ const Carousel = React.forwardRef<HTMLDivElement, CarouselProps>(
           canScrollNext,
           canScrollPrev,
           direction,
+          messages,
           orientation,
           scrollNext,
           scrollPrev,
@@ -172,13 +195,12 @@ const CarouselItem = React.forwardRef<HTMLDivElement, CarouselItemProps>(
 
 const CarouselPrevious = React.forwardRef<HTMLButtonElement, CarouselButtonProps>(
   function CarouselPrevious({ className, variant = "outline", size = "icon", ...props }, ref) {
-    const { canScrollPrev, direction, orientation, scrollPrev } = useCarousel()
+    const { canScrollPrev, messages, orientation, scrollPrev } = useCarousel()
 
     return (
       <Button
         aria-label={
-          props["aria-label"] ??
-          (direction === "rtl" ? "\u0627\u0644\u0634\u0631\u064a\u062d\u0629 \u0627\u0644\u0633\u0627\u0628\u0642\u0629" : "Previous slide")
+          props["aria-label"] ?? messages.previousSlide
         }
         className={cn(
           "absolute size-[var(--bh-space-7xl-40)] rounded-[var(--bh-radius-full)]",
@@ -203,13 +225,12 @@ const CarouselPrevious = React.forwardRef<HTMLButtonElement, CarouselButtonProps
 
 const CarouselNext = React.forwardRef<HTMLButtonElement, CarouselButtonProps>(
   function CarouselNext({ className, variant = "outline", size = "icon", ...props }, ref) {
-    const { canScrollNext, direction, orientation, scrollNext } = useCarousel()
+    const { canScrollNext, messages, orientation, scrollNext } = useCarousel()
 
     return (
       <Button
         aria-label={
-          props["aria-label"] ??
-          (direction === "rtl" ? "\u0627\u0644\u0634\u0631\u064a\u062d\u0629 \u0627\u0644\u062a\u0627\u0644\u064a\u0629" : "Next slide")
+          props["aria-label"] ?? messages.nextSlide
         }
         className={cn(
           "absolute size-[var(--bh-space-7xl-40)] rounded-[var(--bh-radius-full)]",
@@ -241,6 +262,7 @@ function useCarousel() {
 }
 
 export {
+  arabicCarouselMessages,
   Carousel,
   CarouselContent,
   CarouselItem,
@@ -252,6 +274,7 @@ export type {
   CarouselButtonProps,
   CarouselContentProps,
   CarouselItemProps,
+  CarouselMessages,
   CarouselOptions,
   CarouselOrientation,
   CarouselPlugin,

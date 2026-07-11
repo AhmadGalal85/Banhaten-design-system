@@ -47,7 +47,7 @@ The Figma component defines these top-level variants:
 
 ## Token Contract
 
-The component consumes Banhaten semantic tokens and component aliases. Do not hard-code Figma fallback literals in component source; promote any Figma value into `registry/styles/globals.css` as a `--bh-*` token or alias first.
+The component consumes Banhaten semantic tokens and component aliases. Do not hard-code Figma fallback literals in component source; promote any Figma value into `tokens/banhaten.tokens.json` as a `--bh-*` token or alias first.
 
 - Backgrounds: `--bh-bg-raised`, `--bh-bg-success-default`
 - Borders: `--bh-border-default`, `--bh-border-subtle`

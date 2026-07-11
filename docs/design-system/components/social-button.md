@@ -1,6 +1,6 @@
 # Social Button
 
-Social Button is the sign-in action primitive for supported identity providers. It includes Figma-matched platform styling, solid and outlined variants, icon-only mode, native focus-visible styling, and RTL labels.
+Social Button is the sign-in action primitive for supported identity providers. It includes Figma-matched platform styling, solid and outlined variants, icon-only mode, native focus-visible styling, RTL layout, and explicit localized messages.
 
 ## API
 
@@ -15,6 +15,7 @@ Social Button is the sign-in action primitive for supported identity providers. 
 | `variant` | `solid`, `outline` |
 | `size` | `default`, `icon` |
 | `label` | localized label override |
+| `messages` | partial provider-label catalog selected by product locale |
 
 ## Token Contract
 
@@ -22,7 +23,7 @@ Social Button uses Banhaten control, typography, radius, focus, spacing, and sha
 
 ## RTL
 
-When direction is RTL, platform labels default to Arabic where provided. Icon and label spacing uses logical flex rhythm.
+Icon and label spacing uses logical flex rhythm in RTL. Labels remain English unless `messages`, `label`, or text children select another language; `arabicSocialButtonMessages` is available for an explicit Arabic locale.
 
 ## Accessibility
 
@@ -43,7 +44,7 @@ Open the live component page or run `npx banhaten docs social-button` to inspect
 ## RTL Rules
 
 - `inheritsDirection`: true
-- `labels`: Defaults to the Arabic platform label when the document direction is RTL, and accepts an explicit label for nested RTL surfaces.
+- `messages`: Direction controls layout only. Pass label, children, aria-label, or messages to localize provider names.
 - `spacing`: Uses logical label padding and flex gap so the icon/label order follows inherited direction.
 
 <!-- registry-contract:start -->

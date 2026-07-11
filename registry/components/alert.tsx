@@ -49,6 +49,18 @@ const alertVariants = cva(
 type AlertStatus = "danger" | "success" | "warning" | "info" | "neutral"
 type AlertDirection = "ltr" | "rtl"
 
+type AlertMessages = {
+  close: string
+}
+
+const defaultAlertMessages: AlertMessages = {
+  close: "Close alert",
+}
+
+const arabicAlertMessages: AlertMessages = {
+  close: "\u0625\u063a\u0644\u0627\u0642 \u0627\u0644\u062a\u0646\u0628\u064a\u0647",
+}
+
 type AlertAction = {
   label: React.ReactNode
   onClick: () => void
@@ -63,6 +75,7 @@ type AlertProps = Omit<
     closeLabel?: string
     description?: React.ReactNode
     dir?: AlertDirection
+    messages?: Partial<AlertMessages>
     onClose?: () => void
     showActions?: boolean
     showCloseButton?: boolean
@@ -79,6 +92,7 @@ const Alert = React.forwardRef<HTMLElement, AlertProps>(function Alert(
     description,
     dir,
     isExpandable = false,
+    messages: messageOverrides,
     onClose,
     role,
     showActions,
@@ -107,8 +121,7 @@ const Alert = React.forwardRef<HTMLElement, AlertProps>(function Alert(
     : []
   const visibleCloseButton = showCloseButton ?? Boolean(onClose)
   const resolvedCloseLabel =
-    closeLabel ??
-    (resolvedDirection === "rtl" ? "\u0625\u063a\u0644\u0627\u0642 \u0627\u0644\u062a\u0646\u0628\u064a\u0647" : "Close alert")
+    closeLabel ?? messageOverrides?.close ?? defaultAlertMessages.close
   const resolvedRole =
     role ??
     (resolvedStatus === "danger" || resolvedStatus === "warning"
@@ -260,10 +273,12 @@ function CloseIcon() {
 }
 
 export {
+  arabicAlertMessages,
   Alert,
   alertVariants,
   type AlertAction,
   type AlertDirection,
+  type AlertMessages,
   type AlertProps,
   type AlertStatus,
 }

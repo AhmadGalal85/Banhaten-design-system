@@ -1346,7 +1346,7 @@ it("DirectionProvider supplies inherited RTL behavior to navigation components",
   )
 
   expect(screen.getByRole("navigation")).toHaveAttribute("dir", "rtl")
-  expect(screen.getByRole("button", { name: "الصفحة السابقة" })).toBeInTheDocument()
+  expect(screen.getByRole("button", { name: "Previous page" })).toBeInTheDocument()
 
   const slots = screen.getAllByRole("textbox")
   slots[0]?.focus()

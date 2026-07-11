@@ -8,9 +8,10 @@ import {
   SearchIcon as LucideSearchIcon,
   XIcon,
 } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 import { Button } from "@/components/ui/button";
+import { useResolvedDirection } from "@/hooks/use-direction";
 
 export type CommandBarType = "default" | "recent" | "results" | "no-result";
 export type CommandBarBreakpoint = "desktop" | "mobile";
@@ -21,6 +22,7 @@ export type CommandBarProps = {
   defaultValue?: string;
   dir?: "ltr" | "rtl";
   inputLabel?: string;
+  messages?: Partial<CommandBarMessages>;
   nodeId?: string;
   onClear?: () => void;
   onSubmit?: (value: string) => void;
@@ -29,7 +31,7 @@ export type CommandBarProps = {
   value?: string;
 };
 
-type CommandBarCopy = {
+export type CommandBarMessages = {
   clear: string;
   commands: string;
   description: string;
@@ -39,8 +41,10 @@ type CommandBarCopy = {
   placeholder: string;
   recent: string;
   results: string;
+  rootLabel: string;
   searchFor: string;
   searchText: string;
+  shortcutLabel: string;
   tags: string[];
   title: string;
   tryDifferent: string;
@@ -52,9 +56,7 @@ type CommandRow = {
   readonly visual: "avatar" | "icon";
 };
 
-const shortcutLabel = "Command K";
-
-const ltrCopy: CommandBarCopy = {
+const defaultCommandBarMessages: CommandBarMessages = {
   clear: "Clear search",
   commands: "Commands",
   description: "Item description",
@@ -64,14 +66,16 @@ const ltrCopy: CommandBarCopy = {
   placeholder: "Search or type a command",
   recent: "Recent",
   results: "Results",
+  rootLabel: "Command bar",
   searchFor: "Search for",
   searchText: "Search Text",
+  shortcutLabel: "Command K",
   tags: ["All", "Tasks", "People", "Files", "Docs", "Comments"],
   title: "Title",
   tryDifferent: "Try using different keywords",
 };
 
-const rtlCopy: CommandBarCopy = {
+const arabicCommandBarMessages: CommandBarMessages = {
   clear: "\u0645\u0633\u062d \u0627\u0644\u0628\u062d\u062b",
   commands: "\u0627\u0644\u0623\u0648\u0627\u0645\u0631",
   description: "\u0627\u0644\u0646\u0635 \u0627\u0644\u062b\u0627\u0646\u0648\u064a",
@@ -83,8 +87,10 @@ const rtlCopy: CommandBarCopy = {
     "\u0627\u0628\u062d\u062b \u0623\u0648 \u0627\u0643\u062a\u0628 \u0623\u0645\u0631\u064b\u0627",
   recent: "\u0627\u0644\u0623\u062e\u064a\u0631\u0629",
   results: "\u0627\u0644\u0646\u062a\u0627\u0626\u062c",
+  rootLabel: "\u0634\u0631\u064a\u0637 \u0627\u0644\u0623\u0648\u0627\u0645\u0631",
   searchFor: "\u0627\u0628\u062d\u062b \u0639\u0646",
   searchText: "\u0646\u0635 \u0627\u0644\u0628\u062d\u062b",
+  shortcutLabel: "\u0627\u0644\u0623\u0645\u0631 K",
   tags: [
     "\u0627\u0644\u0643\u0644",
     "\u0627\u0644\u0645\u0647\u0627\u0645",
@@ -133,6 +139,7 @@ export function CommandBar({
   defaultValue = "",
   dir,
   inputLabel,
+  messages: messageOverrides,
   nodeId,
   onClear,
   onSubmit,
@@ -140,8 +147,10 @@ export function CommandBar({
   type = "default",
   value,
 }: CommandBarProps) {
-  const rtl = dir === "rtl";
-  const copy = rtl ? rtlCopy : ltrCopy;
+  const rootRef = useRef<HTMLElement | null>(null);
+  const resolvedDirection = useResolvedDirection(dir, rootRef);
+  const rtl = resolvedDirection === "rtl";
+  const copy = { ...defaultCommandBarMessages, ...messageOverrides };
   const [internalValue, setInternalValue] = useState(defaultValue);
   const searchValue = value ?? internalValue;
   const filled = searchValue.length > 0;
@@ -160,7 +169,7 @@ export function CommandBar({
 
   return (
     <section
-      aria-label="Command bar"
+      aria-label={copy.rootLabel}
       className={[
         "ds-command-bar",
         `ds-command-bar--${breakpoint}`,
@@ -171,7 +180,8 @@ export function CommandBar({
         .filter(Boolean)
         .join(" ")}
       data-node-id={nodeId}
-      dir={dir}
+      dir={resolvedDirection}
+      ref={rootRef}
     >
       <div className={breakpoint === "mobile" ? "ds-command-bar__input-wrap" : undefined}>
         <SearchInput
@@ -207,7 +217,7 @@ function SearchInput({
   value,
 }: {
   breakpoint: CommandBarBreakpoint;
-  copy: CommandBarCopy;
+  copy: CommandBarMessages;
   filled: boolean;
   hasDivider: boolean;
   inputLabel: string;
@@ -248,13 +258,13 @@ function SearchInput({
           <CloseIcon />
         </button>
       ) : (
-        breakpoint === "desktop" && <Shortcut />
+        breakpoint === "desktop" && <Shortcut label={copy.shortcutLabel} />
       )}
     </div>
   );
 }
 
-function RecentPanel({ copy }: { copy: CommandBarCopy }) {
+function RecentPanel({ copy }: { copy: CommandBarMessages }) {
   return (
     <div className="ds-command-bar__content">
       <div className="ds-command-bar__main">
@@ -265,7 +275,7 @@ function RecentPanel({ copy }: { copy: CommandBarCopy }) {
   );
 }
 
-function ResultsPanel({ copy }: { copy: CommandBarCopy }) {
+function ResultsPanel({ copy }: { copy: CommandBarMessages }) {
   return (
     <div className="ds-command-bar__content">
       <div className="ds-command-bar__main">
@@ -276,7 +286,7 @@ function ResultsPanel({ copy }: { copy: CommandBarCopy }) {
   );
 }
 
-function EmptyPanel({ copy }: { copy: CommandBarCopy }) {
+function EmptyPanel({ copy }: { copy: CommandBarMessages }) {
   return (
     <div className="ds-command-bar__empty">
       <div className="ds-command-bar__empty-wrap">
@@ -290,7 +300,7 @@ function EmptyPanel({ copy }: { copy: CommandBarCopy }) {
   );
 }
 
-function FilterSection({ copy }: { copy: CommandBarCopy }) {
+function FilterSection({ copy }: { copy: CommandBarMessages }) {
   return (
     <div className="ds-command-bar__filter">
       <SectionHeading>{copy.searchFor}</SectionHeading>
@@ -316,7 +326,7 @@ function CommandSection({
   items,
   label,
 }: {
-  copy: CommandBarCopy;
+  copy: CommandBarMessages;
   items: ReadonlyArray<CommandRow>;
   label: string;
 }) {
@@ -344,7 +354,7 @@ function CommandItem({
   copy,
   item,
 }: {
-  copy: CommandBarCopy;
+  copy: CommandBarMessages;
   item: CommandRow;
 }) {
   return (
@@ -357,12 +367,12 @@ function CommandItem({
         <strong>{copy.title}</strong>
         <span>{copy.description}</span>
       </span>
-      {item.shortcut && <Shortcut />}
+      {item.shortcut && <Shortcut label={copy.shortcutLabel} />}
     </button>
   );
 }
 
-function CommandFooter({ copy }: { copy: CommandBarCopy }) {
+function CommandFooter({ copy }: { copy: CommandBarMessages }) {
   return (
     <footer className="ds-command-bar__footer">
       <span className="ds-command-bar__footer-content">
@@ -379,9 +389,9 @@ function CommandFooter({ copy }: { copy: CommandBarCopy }) {
   );
 }
 
-function Shortcut() {
+function Shortcut({ label }: { label: string }) {
   return (
-    <kbd aria-label={shortcutLabel} className="ds-command-bar__shortcut">
+    <kbd aria-label={label} className="ds-command-bar__shortcut">
       <CommandIcon aria-hidden="true" className="ds-command-bar__shortcut-icon" />
       <span aria-hidden="true" className="ds-command-bar__shortcut-key">
         K
@@ -389,6 +399,8 @@ function Shortcut() {
     </kbd>
   );
 }
+
+export { arabicCommandBarMessages };
 
 function IconWrap() {
   return (

@@ -33,7 +33,7 @@ export function SocialButtonPage({
     <section id="social-button" className="pb-8">
       <ComponentPageHeader
         title="Social Button"
-        description="Focused inspection page for Figma node 165:12883: platform colors, 36px rhythm, 8px radius, social button shadow, focus ring, icon-only mode, and RTL labels."
+        description="Focused inspection page for Figma node 165:12883: platform colors, 36px rhythm, 8px radius, social button shadow, focus ring, icon-only mode, RTL layout, and explicit localized labels."
       />
 
       <RegistryComponentDocs componentId="social-button" omitSections={["visualReference"]} />
@@ -178,7 +178,7 @@ export function SocialButtonPage({
       <section id="social-button-rtl" className="border-b border-border py-8">
         <SectionHeader
           title="Arabic And RTL"
-          description="The same platform variants rendered with Arabic labels and inherited RTL layout."
+          description="The same platform variants rendered with explicit Arabic labels and inherited RTL layout."
         />
 
         <div dir="rtl" className="mt-5 rounded-md border border-border bg-card p-4">

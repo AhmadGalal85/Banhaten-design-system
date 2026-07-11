@@ -1,21 +1,27 @@
 # Pagination
 
-Pagination navigates paged result sets, tables, and long lists. It supports numeric, simple, and summary layouts, soft and ghost styles, exact control geometry, captions, and RTL labels.
+Pagination navigates paged result sets, tables, and long lists. It supports numeric, simple, and summary layouts, soft and ghost styles, exact control geometry, captions, RTL layout, and explicit localized messages.
 
 ## API
 
 ```tsx
-<Pagination page={3} totalPages={12} type="numeric" />
-<Pagination dir="rtl" page={2} totalPages={8} type="summary" />
+<Pagination page={3} pages={[1, 2, 3, "ellipsis", 12]} type="numeric" />
+<Pagination
+  dir="rtl"
+  messages={{ previous: "הקודם", next: "הבא" }}
+  page={2}
+  type="summary"
+/>
 ```
 
 | Prop | Values | Default |
 | --- | --- | --- |
 | `type` | `numeric`, `simple`, `summary` | `numeric` |
 | `variant` | `soft`, `ghost` | `soft` |
-| `page` | number | `1` |
-| `totalPages` | number | required |
-| `labels` | localized label overrides | direction-aware defaults |
+| `page` | number | `2` |
+| `pages` | page numbers, page descriptors, `ellipsis` | built-in demo sequence |
+| `messages` | partial localized message catalog | English defaults |
+| `caption`, `summary`, previous/next label and ARIA props | direct overrides | matching message value |
 
 ## Token Contract
 
@@ -23,7 +29,7 @@ Pagination uses Banhaten control height, radius, border, background, content, fo
 
 ## RTL
 
-Passing `dir="rtl"` switches default labels to Arabic and mirrors previous/next directional icons with `data-rtl-flip="true"`.
+Passing `dir="rtl"` mirrors previous/next directional icons with `data-rtl-flip="true"` and leaves the selected message catalog unchanged. Use `arabicPaginationMessages` or product-owned messages when the locale is Arabic.
 
 ## Accessibility
 
@@ -44,7 +50,7 @@ Open the live component page or run `npx banhaten docs pagination` to inspect so
 ## RTL Rules
 
 - `inheritsDirection`: true
-- `labels`: Defaults to Arabic labels when dir="rtl" is provided or the document direction is RTL.
+- `messages`: Direction does not select language. English defaults are stable; pass messages for Arabic, Hebrew, Persian, Urdu, or another locale.
 - `directionalIconFlip`: Inline Figma arrow vectors use data-rtl-flip="true" so previous and next controls mirror in RTL.
 - `spacing`: Uses logical flex direction, gap, and text direction so English and Arabic captions align naturally.
 

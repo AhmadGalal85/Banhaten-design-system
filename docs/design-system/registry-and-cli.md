@@ -28,7 +28,7 @@ npx banhaten docs button
 npx banhaten view button
 ```
 
-The CLI detects `packageManager` and common lockfiles before printing dependency install hints.
+The CLI resolves one package-manager root before printing dependency install hints. Dependency requirements use `semver` containment rather than range overlap: already-narrow consumer ranges are preserved, broader ranges are narrowed only when the complete Banhaten range fits inside them, and partial/disjoint or non-semver declarations stop atomically. A narrowed manifest always produces an install hint; an unchanged manifest suppresses that action only when bounded installed packages and a supported npm lock agree. Other lock formats remain conservative and are reconciled by their selected package manager.
 
 ## Schema Files
 
