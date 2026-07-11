@@ -1,0 +1,512 @@
+/* Banhaten authored token utilities. */
+
+@theme inline {
+  --font-sans: var(--bh-font-family);
+  --default-border-width: var(--bh-border-width-default);
+  --default-transition-duration: var(--bh-duration-default);
+  --default-transition-timing-function: var(--bh-easing-standard);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: var(--bh-radius-sm-4);
+  --radius-md: var(--bh-radius-md-6);
+  --radius-lg: var(--bh-radius-lg-8);
+  --radius-xl: var(--bh-radius-xl-10);
+}
+
+@custom-variant rtl (&:where([dir="rtl"], [dir="rtl"] *));
+@custom-variant ltr (&:where([dir="ltr"], [dir="ltr"] *));
+
+@keyframes accordion-down {
+  from {
+    height: 0;
+  }
+
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+
+  to {
+    height: 0;
+  }
+}
+
+@keyframes bh-spinner-steady {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes bh-spinner-dynamic {
+  0% {
+    stroke-dasharray: 22 78;
+    stroke-dashoffset: 0;
+    transform: rotate(0deg);
+  }
+
+  25% {
+    stroke-dasharray: 38 62;
+    stroke-dashoffset: -16;
+    transform: rotate(270deg);
+  }
+
+  50% {
+    stroke-dasharray: 30 70;
+    stroke-dashoffset: -44;
+    transform: rotate(540deg);
+  }
+
+  75% {
+    stroke-dasharray: 42 58;
+    stroke-dashoffset: -72;
+    transform: rotate(810deg);
+  }
+
+  100% {
+    stroke-dasharray: 22 78;
+    stroke-dashoffset: -100;
+    transform: rotate(1080deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: var(--bh-duration-reduced-motion) !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: var(--bh-duration-reduced-motion) !important;
+  }
+}
+
+@media (forced-colors: active), (prefers-contrast: more) {
+  :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    box-shadow: none !important;
+    outline: var(--bh-border-width-strong) solid Highlight !important;
+    outline-offset: var(--bh-focus-ring-offset);
+  }
+}
+
+@layer base {
+  html {
+    font-family: var(--bh-font-family);
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-base-font-size);
+    font-weight: var(--bh-text-base-font-weight);
+    -webkit-font-smoothing: antialiased;
+    letter-spacing: var(--bh-text-base-letter-spacing);
+    line-height: var(--bh-text-base-line-height);
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer utilities {
+  .bh-text-display-xl {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-display-xl-font-size);
+    font-weight: var(--bh-text-display-xl-font-weight);
+    letter-spacing: var(--bh-text-display-xl-letter-spacing);
+    line-height: var(--bh-text-display-xl-line-height);
+  }
+
+  .bh-text-display-lg {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-display-lg-font-size);
+    font-weight: var(--bh-text-display-lg-font-weight);
+    letter-spacing: var(--bh-text-display-lg-letter-spacing);
+    line-height: var(--bh-text-display-lg-line-height);
+  }
+
+  .bh-text-display-md {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-display-md-font-size);
+    font-weight: var(--bh-text-display-md-font-weight);
+    letter-spacing: var(--bh-text-display-md-letter-spacing);
+    line-height: var(--bh-text-display-md-line-height);
+  }
+
+  .bh-text-display-sm {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-display-sm-font-size);
+    font-weight: var(--bh-text-display-sm-font-weight);
+    letter-spacing: var(--bh-text-display-sm-letter-spacing);
+    line-height: var(--bh-text-display-sm-line-height);
+  }
+
+  .bh-text-heading-3xl-bold {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-heading-3xl-bold-font-size);
+    font-weight: var(--bh-text-heading-3xl-bold-font-weight);
+    letter-spacing: var(--bh-text-heading-3xl-bold-letter-spacing);
+    line-height: var(--bh-text-heading-3xl-bold-line-height);
+  }
+
+  .bh-text-heading-3xl-medium {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-heading-3xl-medium-font-size);
+    font-weight: var(--bh-text-heading-3xl-medium-font-weight);
+    letter-spacing: var(--bh-text-heading-3xl-medium-letter-spacing);
+    line-height: var(--bh-text-heading-3xl-medium-line-height);
+  }
+
+  .bh-text-heading-2xl-bold {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-heading-2xl-bold-font-size);
+    font-weight: var(--bh-text-heading-2xl-bold-font-weight);
+    letter-spacing: var(--bh-text-heading-2xl-bold-letter-spacing);
+    line-height: var(--bh-text-heading-2xl-bold-line-height);
+  }
+
+  .bh-text-heading-2xl-medium {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-heading-2xl-medium-font-size);
+    font-weight: var(--bh-text-heading-2xl-medium-font-weight);
+    letter-spacing: var(--bh-text-heading-2xl-medium-letter-spacing);
+    line-height: var(--bh-text-heading-2xl-medium-line-height);
+  }
+
+  .bh-text-heading-xl-bold {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-heading-xl-bold-font-size);
+    font-weight: var(--bh-text-heading-xl-bold-font-weight);
+    letter-spacing: var(--bh-text-heading-xl-bold-letter-spacing);
+    line-height: var(--bh-text-heading-xl-bold-line-height);
+  }
+
+  .bh-text-heading-xl-medium {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-heading-xl-medium-font-size);
+    font-weight: var(--bh-text-heading-xl-medium-font-weight);
+    letter-spacing: var(--bh-text-heading-xl-medium-letter-spacing);
+    line-height: var(--bh-text-heading-xl-medium-line-height);
+  }
+
+  .bh-text-heading-lg-semibold {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-heading-lg-semibold-font-size);
+    font-weight: var(--bh-text-heading-lg-semibold-font-weight);
+    letter-spacing: var(--bh-text-heading-lg-semibold-letter-spacing);
+    line-height: var(--bh-text-heading-lg-semibold-line-height);
+  }
+
+  .bh-text-heading-lg-medium {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-heading-lg-medium-font-size);
+    font-weight: var(--bh-text-heading-lg-medium-font-weight);
+    letter-spacing: var(--bh-text-heading-lg-medium-letter-spacing);
+    line-height: var(--bh-text-heading-lg-medium-line-height);
+  }
+
+  .bh-text-heading-md-semibold {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-heading-md-semibold-font-size);
+    font-weight: var(--bh-text-heading-md-semibold-font-weight);
+    letter-spacing: var(--bh-text-heading-md-semibold-letter-spacing);
+    line-height: var(--bh-text-heading-md-semibold-line-height);
+  }
+
+  .bh-text-heading-md-medium {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-heading-md-medium-font-size);
+    font-weight: var(--bh-text-heading-md-medium-font-weight);
+    letter-spacing: var(--bh-text-heading-md-medium-letter-spacing);
+    line-height: var(--bh-text-heading-md-medium-line-height);
+  }
+
+  .bh-text-heading-sm-semibold {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-heading-sm-semibold-font-size);
+    font-weight: var(--bh-text-heading-sm-semibold-font-weight);
+    letter-spacing: var(--bh-text-heading-sm-semibold-letter-spacing);
+    line-height: var(--bh-text-heading-sm-semibold-line-height);
+  }
+
+  .bh-text-heading-sm-medium {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-heading-sm-medium-font-size);
+    font-weight: var(--bh-text-heading-sm-medium-font-weight);
+    letter-spacing: var(--bh-text-heading-sm-medium-letter-spacing);
+    line-height: var(--bh-text-heading-sm-medium-line-height);
+  }
+
+  .bh-text-heading-xs-semibold {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-heading-xs-semibold-font-size);
+    font-weight: var(--bh-text-heading-xs-semibold-font-weight);
+    letter-spacing: var(--bh-text-heading-xs-semibold-letter-spacing);
+    line-height: var(--bh-text-heading-xs-semibold-line-height);
+  }
+
+  .bh-text-heading-xs-medium {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-heading-xs-medium-font-size);
+    font-weight: var(--bh-text-heading-xs-medium-font-weight);
+    letter-spacing: var(--bh-text-heading-xs-medium-letter-spacing);
+    line-height: var(--bh-text-heading-xs-medium-line-height);
+  }
+
+  .bh-text-body-xl-semibold {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-body-xl-semibold-font-size);
+    font-weight: var(--bh-text-body-xl-semibold-font-weight);
+    letter-spacing: var(--bh-text-body-xl-semibold-letter-spacing);
+    line-height: var(--bh-text-body-xl-semibold-line-height);
+  }
+
+  .bh-text-body-xl-medium {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-body-xl-medium-font-size);
+    font-weight: var(--bh-text-body-xl-medium-font-weight);
+    letter-spacing: var(--bh-text-body-xl-medium-letter-spacing);
+    line-height: var(--bh-text-body-xl-medium-line-height);
+  }
+
+  .bh-text-body-xl-regular {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-body-xl-regular-font-size);
+    font-weight: var(--bh-text-body-xl-regular-font-weight);
+    letter-spacing: var(--bh-text-body-xl-regular-letter-spacing);
+    line-height: var(--bh-text-body-xl-regular-line-height);
+  }
+
+  .bh-text-body-lg-semibold {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-body-lg-semibold-font-size);
+    font-weight: var(--bh-text-body-lg-semibold-font-weight);
+    letter-spacing: var(--bh-text-body-lg-semibold-letter-spacing);
+    line-height: var(--bh-text-body-lg-semibold-line-height);
+  }
+
+  .bh-text-body-lg-medium {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-body-lg-medium-font-size);
+    font-weight: var(--bh-text-body-lg-medium-font-weight);
+    letter-spacing: var(--bh-text-body-lg-medium-letter-spacing);
+    line-height: var(--bh-text-body-lg-medium-line-height);
+  }
+
+  .bh-text-body-lg-regular {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-body-lg-regular-font-size);
+    font-weight: var(--bh-text-body-lg-regular-font-weight);
+    letter-spacing: var(--bh-text-body-lg-regular-letter-spacing);
+    line-height: var(--bh-text-body-lg-regular-line-height);
+  }
+
+  .bh-text-body-lg-underline {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-body-lg-underline-font-size);
+    font-weight: var(--bh-text-body-lg-underline-font-weight);
+    letter-spacing: var(--bh-text-body-lg-underline-letter-spacing);
+    line-height: var(--bh-text-body-lg-underline-line-height);
+    text-decoration-line: underline;
+    text-underline-offset: var(--bh-underline-offset-default);
+  }
+
+  .bh-text-body-md-semibold {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-body-md-semibold-font-size);
+    font-weight: var(--bh-text-body-md-semibold-font-weight);
+    letter-spacing: var(--bh-text-body-md-semibold-letter-spacing);
+    line-height: var(--bh-text-body-md-semibold-line-height);
+  }
+
+  .bh-text-body-md-medium {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-body-md-medium-font-size);
+    font-weight: var(--bh-text-body-md-medium-font-weight);
+    letter-spacing: var(--bh-text-body-md-medium-letter-spacing);
+    line-height: var(--bh-text-body-md-medium-line-height);
+  }
+
+  .bh-text-body-md-regular {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-body-md-regular-font-size);
+    font-weight: var(--bh-text-body-md-regular-font-weight);
+    letter-spacing: var(--bh-text-body-md-regular-letter-spacing);
+    line-height: var(--bh-text-body-md-regular-line-height);
+  }
+
+  .bh-text-body-md-underline {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-body-md-underline-font-size);
+    font-weight: var(--bh-text-body-md-underline-font-weight);
+    letter-spacing: var(--bh-text-body-md-underline-letter-spacing);
+    line-height: var(--bh-text-body-md-underline-line-height);
+    text-decoration-line: underline;
+    text-underline-offset: var(--bh-underline-offset-default);
+  }
+
+  .bh-text-body-sm-semibold {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-body-sm-semibold-font-size);
+    font-weight: var(--bh-text-body-sm-semibold-font-weight);
+    letter-spacing: var(--bh-text-body-sm-semibold-letter-spacing);
+    line-height: var(--bh-text-body-sm-semibold-line-height);
+  }
+
+  .bh-text-body-sm-medium {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-body-sm-medium-font-size);
+    font-weight: var(--bh-text-body-sm-medium-font-weight);
+    letter-spacing: var(--bh-text-body-sm-medium-letter-spacing);
+    line-height: var(--bh-text-body-sm-medium-line-height);
+  }
+
+  .bh-text-body-sm-regular {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-body-sm-regular-font-size);
+    font-weight: var(--bh-text-body-sm-regular-font-weight);
+    letter-spacing: var(--bh-text-body-sm-regular-letter-spacing);
+    line-height: var(--bh-text-body-sm-regular-line-height);
+  }
+
+  .bh-text-body-xs-semibold {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-body-xs-semibold-font-size);
+    font-weight: var(--bh-text-body-xs-semibold-font-weight);
+    letter-spacing: var(--bh-text-body-xs-semibold-letter-spacing);
+    line-height: var(--bh-text-body-xs-semibold-line-height);
+  }
+
+  .bh-text-body-xs-medium {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-body-xs-medium-font-size);
+    font-weight: var(--bh-text-body-xs-medium-font-weight);
+    letter-spacing: var(--bh-text-body-xs-medium-letter-spacing);
+    line-height: var(--bh-text-body-xs-medium-line-height);
+  }
+
+  .bh-text-body-xs-regular {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-body-xs-regular-font-size);
+    font-weight: var(--bh-text-body-xs-regular-font-weight);
+    letter-spacing: var(--bh-text-body-xs-regular-letter-spacing);
+    line-height: var(--bh-text-body-xs-regular-line-height);
+  }
+
+  .bh-text-body-xs-underline {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-body-xs-underline-font-size);
+    font-weight: var(--bh-text-body-xs-underline-font-weight);
+    letter-spacing: var(--bh-text-body-xs-underline-letter-spacing);
+    line-height: var(--bh-text-body-xs-underline-line-height);
+    text-decoration-line: underline;
+    text-underline-offset: var(--bh-underline-offset-default);
+  }
+
+  .bh-text-body-2xs-semibold {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-body-2xs-semibold-font-size);
+    font-weight: var(--bh-text-body-2xs-semibold-font-weight);
+    letter-spacing: var(--bh-text-body-2xs-semibold-letter-spacing);
+    line-height: var(--bh-text-body-2xs-semibold-line-height);
+  }
+
+  .bh-text-body-2xs-medium {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-body-2xs-medium-font-size);
+    font-weight: var(--bh-text-body-2xs-medium-font-weight);
+    letter-spacing: var(--bh-text-body-2xs-medium-letter-spacing);
+    line-height: var(--bh-text-body-2xs-medium-line-height);
+  }
+
+  .bh-text-body-2xs-regular {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-body-2xs-regular-font-size);
+    font-weight: var(--bh-text-body-2xs-regular-font-weight);
+    letter-spacing: var(--bh-text-body-2xs-regular-letter-spacing);
+    line-height: var(--bh-text-body-2xs-regular-line-height);
+  }
+
+  .bh-text-body-2xs-underline {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-body-2xs-underline-font-size);
+    font-weight: var(--bh-text-body-2xs-underline-font-weight);
+    letter-spacing: var(--bh-text-body-2xs-underline-letter-spacing);
+    line-height: var(--bh-text-body-2xs-underline-line-height);
+    text-decoration-line: underline;
+    text-underline-offset: var(--bh-underline-offset-default);
+  }
+
+  .bh-text-body-3xs-semibold {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-body-3xs-semibold-font-size);
+    font-weight: var(--bh-text-body-3xs-semibold-font-weight);
+    letter-spacing: var(--bh-text-body-3xs-semibold-letter-spacing);
+    line-height: var(--bh-text-body-3xs-semibold-line-height);
+  }
+
+  .bh-text-body-3xs-medium {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-body-3xs-medium-font-size);
+    font-weight: var(--bh-text-body-3xs-medium-font-weight);
+    letter-spacing: var(--bh-text-body-3xs-medium-letter-spacing);
+    line-height: var(--bh-text-body-3xs-medium-line-height);
+  }
+
+  .bh-text-body-3xs-regular {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-body-3xs-regular-font-size);
+    font-weight: var(--bh-text-body-3xs-regular-font-weight);
+    letter-spacing: var(--bh-text-body-3xs-regular-letter-spacing);
+    line-height: var(--bh-text-body-3xs-regular-line-height);
+  }
+
+  .bh-text-body-md {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-body-md-font-size);
+    font-weight: var(--bh-text-body-md-font-weight);
+    letter-spacing: var(--bh-text-body-md-letter-spacing);
+    line-height: var(--bh-text-body-md-line-height);
+  }
+
+  .bh-text-base {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-base-font-size);
+    font-weight: var(--bh-text-base-font-weight);
+    letter-spacing: var(--bh-text-base-letter-spacing);
+    line-height: var(--bh-text-base-line-height);
+  }
+
+  .bh-text-button {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-button-font-size);
+    font-weight: var(--bh-text-button-font-weight);
+    letter-spacing: var(--bh-text-button-letter-spacing);
+    line-height: var(--bh-text-button-line-height);
+  }
+}
+

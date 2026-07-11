@@ -16,7 +16,8 @@ This audit is focused on whether component color, spacing, sizing, radius, typog
 
 Current automated coverage:
 
-- `scripts/generate-token-css.mjs` reads every system, typography, effect, and component variable from the canonical `cssVariables` section of `tokens/banhaten.tokens.json` and emits them into `registry/styles/globals.css`.
+- `scripts/generate-token-css.mjs` reads every system, typography, effect, and component variable from the canonical `cssVariables` section of `tokens/banhaten.tokens.json`, combines them with the explicit authored CSS source in `tokens/banhaten.utilities.css`, and emits `registry/styles/globals.css` without reading that generated output as input.
+- `scripts/check-token-css-reproducibility.mjs` runs the generator in a clean temporary tree with no previous `globals.css` and verifies equivalent generated content after line-ending normalization.
 - `scripts/check-token-contract.mjs` verifies those component aliases exist in the generated CSS.
 - `scripts/check-component-token-usage.mjs` scans `registry/components` for raw component-source values.
 - `scripts/check-registry-mirrors.mjs` verifies playground mirrors stay in sync with registry files.
@@ -26,6 +27,7 @@ Current automated coverage:
 The component library is mostly token-consistent now. The major items from the previous audit have been completed:
 
 - Component aliases are centralized in `tokens/banhaten.tokens.json`; JavaScript no longer carries a second token source.
+- Tailwind mappings, keyframes, global rules, accessibility rules, and typography utilities are authored in `tokens/banhaten.utilities.css`; generated CSS is output-only.
 - Generated CSS is current.
 - Component aliases are contract-checked.
 - Registry component source passes the token-usage check.

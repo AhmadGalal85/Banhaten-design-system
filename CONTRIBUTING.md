@@ -20,6 +20,11 @@ The full check validates schemas, CLI behavior, token generation, token-only com
 
 ## Generated artifacts
 
+Edit `tokens/banhaten.tokens.json` for structured tokens and aliases. Edit
+`tokens/banhaten.utilities.css` for authored Tailwind mappings, keyframes,
+global rules, accessibility rules, and typography utilities. The generated
+`registry/styles/globals.css` is rebuilt from those two canonical sources.
+
 After token or registry metadata changes, run:
 
 ```bash
@@ -29,4 +34,4 @@ npm run registry:export
 npm run docs:normalize
 ```
 
-Do not hand-edit the generated token block in `registry/styles/globals.css`, `registry.json`, or generated registry contract tables.
+Do not hand-edit `registry/styles/globals.css`, `registry.json`, or generated registry contract tables.

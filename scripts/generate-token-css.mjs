@@ -6,6 +6,11 @@ import { fileURLToPath } from "node:url"
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const tokensPath = path.join(repoRoot, "tokens", "banhaten.tokens.json")
+const authoredUtilitiesPath = path.join(
+  repoRoot,
+  "tokens",
+  "banhaten.utilities.css",
+)
 const cssPath = path.join(repoRoot, "registry", "styles", "globals.css")
 const args = new Set(process.argv.slice(2))
 const lightThemeSectionStart =
@@ -181,33 +186,30 @@ function formatRule(selector, declarations) {
     .join("\n")}\n}`
 }
 
-function detectLineEnding(value) {
-  return value.includes("\r\n") ? "\r\n" : "\n"
+function normalizeLineEndings(value) {
+  return value.replace(/\r\n?/g, "\n")
 }
 
-function normalizeLineEndings(value, lineEnding) {
-  return value.replace(/\r?\n/g, lineEnding)
-}
-
-function extractAuthoredUtilities(currentCss) {
-  const markerIndex = currentCss.indexOf(authoredUtilitiesSectionStart)
-  const start =
-    markerIndex === -1
-      ? currentCss.indexOf("@theme inline {")
-      : markerIndex + authoredUtilitiesSectionStart.length
-  const end = currentCss.indexOf(tokenSectionEnd, start)
-  if (start === -1 || end === -1) {
-    throw new Error("Unable to find the authored token utilities section.")
+function readAuthoredUtilities(filePath) {
+  const source = normalizeLineEndings(readFileSync(filePath, "utf8")).trim()
+  if (!source.startsWith(authoredUtilitiesSectionStart)) {
+    throw new Error(
+      `${path.relative(repoRoot, filePath)} must start with ${authoredUtilitiesSectionStart}`,
+    )
   }
-  return currentCss.slice(start, end).trim()
+  if (source.includes(tokenSectionEnd)) {
+    throw new Error(
+      `${path.relative(repoRoot, filePath)} must not contain ${tokenSectionEnd}`,
+    )
+  }
+  return source
 }
 
-function generateCss(currentCss, tokens) {
+function generateCss(tokens, authoredUtilities) {
   const defaultTheme = tokens.cssContract?.defaultTheme ?? "blue"
   const defaultRadius = tokens.cssContract?.defaultRadius ?? "default"
   const themes = themeNames(tokens)
   const rootSelector = `:root,\n[data-theme="${defaultTheme}"]`
-  const authoredUtilities = extractAuthoredUtilities(currentCss)
   const rootDeclarations = mergeDeclarations(
     rootContractDeclarations(tokens),
     fontDeclarations(tokens),
@@ -223,7 +225,7 @@ function generateCss(currentCss, tokens) {
     "light",
   )
   const sections = [
-    "/* Banhaten design system tokens: deterministically generated from tokens/banhaten.tokens.json. */",
+    "/* Banhaten design system tokens: deterministically generated from tokens/banhaten.tokens.json and tokens/banhaten.utilities.css. */",
     formatRule(rootSelector, rootDeclarations),
     lightThemeSectionStart,
   ]
@@ -263,18 +265,16 @@ function generateCss(currentCss, tokens) {
     )
   }
 
-  sections.push(authoredUtilitiesSectionStart, authoredUtilities, tokenSectionEnd)
+  sections.push(authoredUtilities, tokenSectionEnd)
   return `${sections.join("\n\n")}\n`
 }
 
 const tokens = readJson(tokensPath)
-const currentCss = readFileSync(cssPath, "utf8")
-const generatedCss = normalizeLineEndings(
-  generateCss(currentCss, tokens),
-  detectLineEnding(currentCss),
-)
+const authoredUtilities = readAuthoredUtilities(authoredUtilitiesPath)
+const generatedCss = generateCss(tokens, authoredUtilities)
 
 if (args.has("--check")) {
+  const currentCss = normalizeLineEndings(readFileSync(cssPath, "utf8"))
   if (generatedCss !== currentCss) {
     console.error("Generated token CSS is out of date. Run npm run tokens:build.")
     process.exit(1)
