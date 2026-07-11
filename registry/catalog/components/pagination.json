@@ -1,0 +1,91 @@
+{
+  "description": "Figma-matched pagination primitive with numeric, simple, and summary layouts, soft and ghost styles, exact 32px controls, caption variants, and explicit localized messages.",
+  "dependencies": {
+    "class-variance-authority": "^0.7.1",
+    "lucide-react": "^1.17.0"
+  },
+  "parts": [
+    "Pagination"
+  ],
+  "supportedExports": [
+    {
+      "source": "components/pagination.tsx",
+      "values": [
+        "Pagination",
+        "arabicPaginationMessages",
+        "paginationControlVariants",
+        "paginationItemVariants",
+        "paginationVariants"
+      ]
+    }
+  ],
+  "types": [
+    "numeric",
+    "simple",
+    "summary"
+  ],
+  "variants": [
+    "soft",
+    "ghost"
+  ],
+  "rtl": {
+    "inheritsDirection": true,
+    "messages": "Direction does not select language. English defaults are stable; pass messages for Arabic, Hebrew, Persian, Urdu, or another locale.",
+    "directionalIconFlip": "Inline Figma arrow vectors use data-rtl-flip=\"true\" so previous and next controls mirror in RTL.",
+    "spacing": "Uses logical flex direction, gap, and text direction so English and Arabic captions align naturally."
+  },
+  "files": [
+    {
+      "source": "components/pagination.tsx",
+      "target": "{{ui}}/pagination.tsx"
+    }
+  ],
+  "examples": [
+    "examples/pagination-demo.tsx"
+  ],
+  "tokens": [
+    "--bh-border-brand-strong",
+    "--bh-content-disabled",
+    "--bh-icon-stroke-225",
+    "--bh-pagination-action-gap",
+    "--bh-pagination-active-bg",
+    "--bh-pagination-active-border",
+    "--bh-pagination-active-content",
+    "--bh-pagination-caption-content",
+    "--bh-pagination-caption-font-weight",
+    "--bh-pagination-caption-width",
+    "--bh-pagination-control-content",
+    "--bh-pagination-control-gap",
+    "--bh-pagination-control-ghost-bg",
+    "--bh-pagination-control-ghost-hover",
+    "--bh-pagination-control-ghost-pressed",
+    "--bh-pagination-control-label-padding-x",
+    "--bh-pagination-control-label-rtl-padding-x",
+    "--bh-pagination-control-soft-bg",
+    "--bh-pagination-control-soft-hover",
+    "--bh-pagination-control-soft-pressed",
+    "--bh-pagination-control-text-gap",
+    "--bh-pagination-control-text-padding-x",
+    "--bh-pagination-control-text-rtl-gap",
+    "--bh-pagination-control-text-rtl-padding-x",
+    "--bh-pagination-font-size",
+    "--bh-pagination-icon-size",
+    "--bh-pagination-item-size",
+    "--bh-pagination-label-font-weight",
+    "--bh-pagination-letter-spacing",
+    "--bh-pagination-line-height",
+    "--bh-pagination-numeric-width",
+    "--bh-pagination-page-bg",
+    "--bh-pagination-page-content",
+    "--bh-pagination-page-gap",
+    "--bh-pagination-page-hover",
+    "--bh-pagination-page-pressed",
+    "--bh-pagination-radius",
+    "--bh-pagination-root-gap",
+    "--bh-pagination-simple-width",
+    "--bh-space-md-8",
+    "--shadow-pagination-active",
+    "--shadow-pagination-control",
+    "--shadow-pagination-focus"
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "description": "Embla-backed carousel with content, item, previous, and next controls, horizontal or vertical orientation, and RTL-safe directional icons.",
+  "dependencies": {
+    "embla-carousel-react": "^8.6.0",
+    "lucide-react": "^1.17.0"
+  },
+  "registryDependencies": [
+    "button"
+  ],
+  "parts": [
+    "Carousel",
+    "CarouselContent",
+    "CarouselItem",
+    "CarouselPrevious",
+    "CarouselNext"
+  ],
+  "supportedExports": [
+    {
+      "source": "components/carousel.tsx",
+      "values": [
+        "Carousel",
+        "CarouselContent",
+        "CarouselItem",
+        "CarouselNext",
+        "CarouselPrevious",
+        "arabicCarouselMessages"
+      ]
+    }
+  ],
+  "orientations": [
+    "horizontal",
+    "vertical"
+  ],
+  "features": [
+    "Embla API",
+    "previous and next controls",
+    "plugin support"
+  ],
+  "rtl": {
+    "inheritsDirection": true,
+    "directionalIconFlip": "Previous and next arrow icons flip in RTL.",
+    "messages": "Direction does not select language. Pass messages or direct aria-label overrides for localized control names."
+  },
+  "files": [
+    {
+      "source": "components/carousel.tsx",
+      "target": "{{ui}}/carousel.tsx"
+    }
+  ],
+  "examples": [
+    "examples/carousel-demo.tsx"
+  ],
+  "tokens": [
+    "--bh-radius-full",
+    "--bh-space-3xl-16",
+    "--bh-space-7xl-40",
+    "--bh-space-8xl-48"
+  ]
+}

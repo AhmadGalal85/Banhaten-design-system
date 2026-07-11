@@ -1,0 +1,120 @@
+{
+  "description": "Radix AlertDialog-backed confirmation primitive for destructive or consequential actions with tokenized alert surface, semantic intent icon, safe cancel/action buttons, focus management, and RTL-safe layout.",
+  "dependencies": {
+    "@radix-ui/react-alert-dialog": "^1.1.18",
+    "class-variance-authority": "^0.7.1",
+    "lucide-react": "^1.17.0"
+  },
+  "registryDependencies": [
+    "button"
+  ],
+  "parts": [
+    "AlertDialog",
+    "AlertDialogTrigger",
+    "AlertDialogContent",
+    "AlertDialogPortal",
+    "AlertDialogOverlay",
+    "AlertDialogHeader",
+    "AlertDialogIcon",
+    "AlertDialogTitle",
+    "AlertDialogDescription",
+    "AlertDialogBody",
+    "AlertDialogFooter",
+    "AlertDialogCancel",
+    "AlertDialogAction"
+  ],
+  "supportedExports": [
+    {
+      "source": "components/alert-dialog.tsx",
+      "values": [
+        "AlertDialog",
+        "AlertDialogAction",
+        "AlertDialogBody",
+        "AlertDialogCancel",
+        "AlertDialogContent",
+        "AlertDialogDescription",
+        "AlertDialogFooter",
+        "AlertDialogHeader",
+        "AlertDialogIcon",
+        "AlertDialogOverlay",
+        "AlertDialogPortal",
+        "AlertDialogTitle",
+        "AlertDialogTrigger",
+        "alertDialogContentVariants"
+      ]
+    }
+  ],
+  "intents": [
+    "default",
+    "warning",
+    "danger"
+  ],
+  "sizes": [
+    "sm",
+    "default",
+    "lg"
+  ],
+  "features": [
+    "alert-dialog semantics",
+    "cancel focus pattern",
+    "safe cancel action",
+    "destructive action",
+    "semantic intent icon"
+  ],
+  "rtl": {
+    "inheritsDirection": true,
+    "textDirection": "Title and description use dir=\"auto\" for Arabic and English copy.",
+    "spacing": "Header, body, and footer use logical layout and Banhaten spacing tokens so action order and copy mirror naturally.",
+    "semantics": "Radix AlertDialog provides the modal alert role, focus trap, and safe cancellation behavior."
+  },
+  "files": [
+    {
+      "source": "components/alert-dialog.tsx",
+      "target": "{{ui}}/alert-dialog.tsx"
+    }
+  ],
+  "examples": [
+    "examples/alert-dialog-demo.tsx"
+  ],
+  "tokens": [
+    "--bh-alert-dialog-border",
+    "--bh-alert-dialog-width",
+    "--bh-bg-backdrop",
+    "--bh-bg-danger-subtle",
+    "--bh-bg-neutral-subtle",
+    "--bh-bg-raised",
+    "--bh-bg-warning-subtle",
+    "--bh-border-subtle",
+    "--bh-border-width-default",
+    "--bh-content-danger-default",
+    "--bh-content-default",
+    "--bh-content-subtle",
+    "--bh-content-warning-default",
+    "--bh-icon-stroke-200",
+    "--bh-radius-2xl-12",
+    "--bh-radius-full",
+    "--bh-space-12xl-128",
+    "--bh-space-16xl-256",
+    "--bh-space-19xl-384",
+    "--bh-space-3xl-16",
+    "--bh-space-4xl-20",
+    "--bh-space-5xl-24",
+    "--bh-space-8xl-48",
+    "--bh-space-9xl-64",
+    "--bh-space-lg-10",
+    "--bh-space-md-8",
+    "--bh-space-sm-6",
+    "--bh-space-xs-4",
+    "--bh-text-body-md-regular-font-size",
+    "--bh-text-body-md-regular-font-weight",
+    "--bh-text-body-md-regular-letter-spacing",
+    "--bh-text-body-md-regular-line-height",
+    "--bh-text-heading-sm-semibold-font-size",
+    "--bh-text-heading-sm-semibold-font-weight",
+    "--bh-text-heading-sm-semibold-letter-spacing",
+    "--bh-text-heading-sm-semibold-line-height",
+    "--bh-z-overlay",
+    "--shadow-component-default",
+    "--shadow-modal"
+  ]
+}

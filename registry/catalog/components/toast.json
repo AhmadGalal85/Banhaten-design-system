@@ -1,0 +1,88 @@
+{
+  "description": "Sonner-style transient feedback primitive with Banhaten token styling, success, danger, warning, info, and default intents, action slot support, and logical RTL placement.",
+  "dependencies": {
+    "sonner": "^2.0.7"
+  },
+  "parts": [
+    "Toaster"
+  ],
+  "supportedExports": [
+    {
+      "source": "components/toast.tsx",
+      "values": [
+        "Toaster",
+        "toast"
+      ]
+    }
+  ],
+  "intents": [
+    "default",
+    "success",
+    "danger",
+    "warning",
+    "info"
+  ],
+  "sides": [
+    "start",
+    "end"
+  ],
+  "features": [
+    "semantic shortcuts",
+    "action slot",
+    "close button",
+    "logical placement",
+    "toast promise support"
+  ],
+  "rtl": {
+    "inheritsDirection": true,
+    "placement": "side=\"end\" resolves to top-right in LTR and top-left in RTL; side=\"start\" resolves to the opposite edge.",
+    "textDirection": "Toast content inherits the Toaster direction and uses tokenized typography classes."
+  },
+  "files": [
+    {
+      "source": "components/toast.tsx",
+      "target": "{{ui}}/toast.tsx"
+    }
+  ],
+  "examples": [
+    "examples/toast-demo.tsx"
+  ],
+  "tokens": [
+    "--bh-bg-brand-subtle",
+    "--bh-bg-danger-subtle",
+    "--bh-bg-info-subtle",
+    "--bh-bg-neutral-soft",
+    "--bh-bg-raised",
+    "--bh-bg-success-subtle",
+    "--bh-bg-warning-subtle",
+    "--bh-border-danger-subtle",
+    "--bh-border-info-subtle",
+    "--bh-border-subtle",
+    "--bh-border-success-subtle",
+    "--bh-border-warning-subtle",
+    "--bh-content-brand-default",
+    "--bh-content-danger-default",
+    "--bh-content-default",
+    "--bh-content-on-brand",
+    "--bh-content-subtle",
+    "--bh-content-success-default",
+    "--bh-content-warning-default",
+    "--bh-control-default",
+    "--bh-font-family",
+    "--bh-interactive-brand-default",
+    "--bh-radius-xl-10",
+    "--bh-space-lg-10",
+    "--bh-space-xs-4",
+    "--bh-text-body-sm-semibold-font-size",
+    "--bh-text-body-sm-semibold-font-weight",
+    "--bh-text-body-sm-semibold-letter-spacing",
+    "--bh-text-body-sm-semibold-line-height",
+    "--bh-text-body-xs-regular-font-size",
+    "--bh-text-body-xs-regular-font-weight",
+    "--bh-text-body-xs-regular-letter-spacing",
+    "--bh-text-body-xs-regular-line-height",
+    "--bh-toast-accent",
+    "--bh-toast-accent-bg",
+    "--shadow-component-default"
+  ]
+}

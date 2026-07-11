@@ -1,0 +1,173 @@
+{
+  "description": "Figma-matched user avatar primitive with image, initials, icon fallback, circular and rounded forms, status dots, call-to-action overlays, stacked group count, size scale, and RTL-safe overlap.",
+  "dependencies": {
+    "@radix-ui/react-avatar": "^1.1.10",
+    "class-variance-authority": "^0.7.1",
+    "lucide-react": "^1.17.0"
+  },
+  "parts": [
+    "Avatar",
+    "AvatarImage",
+    "AvatarFallback",
+    "AvatarIcon",
+    "AvatarBadge",
+    "AvatarStatus",
+    "AvatarAction",
+    "AvatarGroup",
+    "AvatarGroupCount"
+  ],
+  "supportedExports": [
+    {
+      "source": "components/avatar.tsx",
+      "values": [
+        "Avatar",
+        "AvatarAction",
+        "AvatarBadge",
+        "AvatarFallback",
+        "AvatarGroup",
+        "AvatarGroupCount",
+        "AvatarIcon",
+        "AvatarImage",
+        "AvatarStatus",
+        "avatarActionVariants",
+        "avatarStatusVariants",
+        "avatarVariants"
+      ]
+    }
+  ],
+  "sizes": [
+    "2xs",
+    "xs",
+    "sm",
+    "md",
+    "lg",
+    "xl",
+    "2xl",
+    "3xl",
+    "4xl"
+  ],
+  "forms": [
+    "circular",
+    "rounded"
+  ],
+  "statusColors": [
+    "offline",
+    "busy",
+    "blocked",
+    "available",
+    "away"
+  ],
+  "actions": [
+    "custom",
+    "edit",
+    "verified",
+    "remove"
+  ],
+  "rtl": {
+    "inheritsDirection": true,
+    "groupOverlap": "Uses logical -ms spacing so overlap reverses naturally in RTL.",
+    "badgePlacement": "Status dots use logical end/bottom positioning; avatar actions use logical end/top positioning."
+  },
+  "files": [
+    {
+      "source": "components/avatar.tsx",
+      "target": "{{ui}}/avatar.tsx"
+    },
+    {
+      "source": "assets/avatars/avatar-01.jpg",
+      "target": "{{ui}}/assets/avatars/avatar-01.jpg"
+    }
+  ],
+  "examples": [
+    "examples/avatar-demo.tsx"
+  ],
+  "tokens": [
+    "--bh-avatar-action-icon-size",
+    "--bh-avatar-action-icon-size-2xl",
+    "--bh-avatar-action-icon-size-3xl",
+    "--bh-avatar-action-icon-size-4xl",
+    "--bh-avatar-action-icon-size-large",
+    "--bh-avatar-action-icon-size-medium",
+    "--bh-avatar-action-icon-size-small",
+    "--bh-avatar-action-icon-size-tiny",
+    "--bh-avatar-action-icon-size-xlarge",
+    "--bh-avatar-action-icon-size-xsmall",
+    "--bh-avatar-action-size",
+    "--bh-avatar-action-size-2xl",
+    "--bh-avatar-action-size-3xl",
+    "--bh-avatar-action-size-4xl",
+    "--bh-avatar-action-size-large",
+    "--bh-avatar-action-size-medium",
+    "--bh-avatar-action-size-small",
+    "--bh-avatar-action-size-tiny",
+    "--bh-avatar-action-size-xlarge",
+    "--bh-avatar-action-size-xsmall",
+    "--bh-avatar-fallback-font-size-2xl",
+    "--bh-avatar-fallback-font-size-2xs",
+    "--bh-avatar-fallback-font-size-3xl",
+    "--bh-avatar-fallback-font-size-4xl",
+    "--bh-avatar-fallback-font-size-lg",
+    "--bh-avatar-fallback-font-size-md",
+    "--bh-avatar-fallback-font-size-sm",
+    "--bh-avatar-fallback-font-size-xl",
+    "--bh-avatar-fallback-font-size-xs",
+    "--bh-avatar-fallback-size",
+    "--bh-avatar-icon-size",
+    "--bh-avatar-icon-size-2xl",
+    "--bh-avatar-icon-size-2xs",
+    "--bh-avatar-icon-size-3xl",
+    "--bh-avatar-icon-size-4xl",
+    "--bh-avatar-icon-size-lg",
+    "--bh-avatar-icon-size-md",
+    "--bh-avatar-icon-size-sm",
+    "--bh-avatar-icon-size-xl",
+    "--bh-avatar-icon-size-xs",
+    "--bh-avatar-radius",
+    "--bh-avatar-size",
+    "--bh-avatar-size-2xl",
+    "--bh-avatar-size-2xs",
+    "--bh-avatar-size-3xl",
+    "--bh-avatar-size-4xl",
+    "--bh-avatar-size-lg",
+    "--bh-avatar-size-md",
+    "--bh-avatar-size-sm",
+    "--bh-avatar-size-xl",
+    "--bh-avatar-size-xs",
+    "--bh-avatar-status-ring",
+    "--bh-avatar-status-ring-default",
+    "--bh-avatar-status-ring-thin",
+    "--bh-avatar-status-size",
+    "--bh-avatar-status-size-large",
+    "--bh-avatar-status-size-medium",
+    "--bh-avatar-status-size-small",
+    "--bh-avatar-status-size-tiny",
+    "--bh-avatar-status-size-xlarge",
+    "--bh-avatar-status-size-xsmall",
+    "--bh-bg-accent-golden-default",
+    "--bh-bg-accent-red-default",
+    "--bh-bg-accent-sky-base",
+    "--bh-bg-default",
+    "--bh-bg-neutral-default",
+    "--bh-bg-neutral-medium",
+    "--bh-bg-neutral-subtle",
+    "--bh-bg-success-default",
+    "--bh-border-width-default",
+    "--bh-content-on-brand",
+    "--bh-content-subtle",
+    "--bh-font-weight-semibold",
+    "--bh-icon-stroke-210",
+    "--bh-icon-stroke-240",
+    "--bh-icon-stroke-260",
+    "--bh-icon-stroke-280",
+    "--bh-interactive-brand-default",
+    "--bh-interactive-danger-default",
+    "--bh-radius-full",
+    "--bh-radius-lg-8",
+    "--bh-space-md-8",
+    "--bh-space-none",
+    "--bh-space-xl-12",
+    "--bh-space-xxs-2",
+    "--bh-text-body-sm-medium-font-size",
+    "--shadow-avatar-badge"
+  ]
+}

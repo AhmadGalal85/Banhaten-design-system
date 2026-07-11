@@ -1,0 +1,116 @@
+{
+  "description": "Expanded slideout panel with desktop and mobile breakpoints, header and footer actions, slotted content, and RTL coverage.",
+  "status": "expanded",
+  "dependencies": {
+    "lucide-react": "^1.17.0"
+  },
+  "parts": [
+    "Slideout"
+  ],
+  "supportedExports": [
+    {
+      "source": "components/expanded/Slideout.tsx",
+      "values": [
+        "Slideout"
+      ]
+    }
+  ],
+  "files": [
+    {
+      "source": "components/expanded/slideout.css",
+      "target": "{{ui}}/expanded/slideout.css"
+    },
+    {
+      "source": "components/expanded/Slideout.tsx",
+      "target": "{{ui}}/expanded/Slideout.tsx"
+    }
+  ],
+  "examples": [
+    "examples/expanded/slideout-demo.tsx"
+  ],
+  "tokens": [
+    "--bh-bg-accent-amber-soft",
+    "--bh-bg-accent-aqua-soft",
+    "--bh-bg-accent-purple-default",
+    "--bh-bg-accent-rose-soft",
+    "--bh-bg-always-dark",
+    "--bh-bg-always-white",
+    "--bh-bg-brand-default",
+    "--bh-bg-default",
+    "--bh-bg-dim",
+    "--bh-bg-inverse",
+    "--bh-bg-muted",
+    "--bh-bg-neutral-medium",
+    "--bh-bg-neutral-subtle",
+    "--bh-bg-raised",
+    "--bh-bg-success-default",
+    "--bh-bg-warning-soft",
+    "--bh-bg-warning-subtle",
+    "--bh-border-default",
+    "--bh-border-input",
+    "--bh-border-subtle",
+    "--bh-content-brand-default",
+    "--bh-content-default",
+    "--bh-content-link",
+    "--bh-content-on-brand",
+    "--bh-content-on-color",
+    "--bh-content-subtle",
+    "--bh-content-success-default",
+    "--bh-control-default",
+    "--bh-font-family",
+    "--bh-font-weight-bold",
+    "--bh-font-weight-medium",
+    "--bh-icon-stroke-220",
+    "--bh-interactive-brand-default",
+    "--bh-interactive-ghost-hover",
+    "--bh-radius-2xl-12",
+    "--bh-radius-full",
+    "--bh-radius-lg-8",
+    "--bh-radius-sm-4",
+    "--bh-space-11xl-96",
+    "--bh-space-12xl-128",
+    "--bh-space-18xl-320",
+    "--bh-space-19xl-384",
+    "--bh-space-2xl-14",
+    "--bh-space-3xl-16",
+    "--bh-space-4xl-20",
+    "--bh-space-5xl-24",
+    "--bh-space-6xl-32",
+    "--bh-space-7xl-40",
+    "--bh-space-8xl-48",
+    "--bh-space-9xl-64",
+    "--bh-space-lg-10",
+    "--bh-space-md-8",
+    "--bh-space-sm-6",
+    "--bh-space-xl-12",
+    "--bh-space-xs-4",
+    "--bh-space-xxs-2",
+    "--bh-space-xxxs-1",
+    "--bh-text-body-2xs-regular-font-size",
+    "--bh-text-body-2xs-regular-line-height",
+    "--bh-text-body-3xs-semibold-font-size",
+    "--bh-text-body-3xs-semibold-font-weight",
+    "--bh-text-body-3xs-semibold-line-height",
+    "--bh-text-body-lg-regular-font-size",
+    "--bh-text-body-lg-regular-line-height",
+    "--bh-text-body-md-medium-font-size",
+    "--bh-text-body-md-medium-line-height",
+    "--bh-text-body-md-regular-font-size",
+    "--bh-text-body-md-regular-letter-spacing",
+    "--bh-text-body-md-regular-line-height",
+    "--bh-text-body-xs-medium-font-size",
+    "--bh-text-heading-md-semibold-font-size",
+    "--bh-text-heading-md-semibold-line-height",
+    "--bh-text-heading-sm-medium-font-size",
+    "--bh-text-heading-sm-medium-font-weight",
+    "--bh-text-heading-sm-medium-line-height",
+    "--bh-text-heading-xs-medium-font-size",
+    "--bh-text-heading-xs-medium-font-weight",
+    "--bh-text-heading-xs-medium-line-height",
+    "--shadow-button-raised",
+    "--shadow-button-soft",
+    "--shadow-checkbox-control",
+    "--shadow-component-default",
+    "--shadow-input"
+  ]
+}

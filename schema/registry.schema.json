@@ -31,7 +31,14 @@
     },
     "componentEntry": {
       "type": "object",
-      "required": ["description", "dependencies", "parts", "files", "examples"],
+      "required": [
+        "description",
+        "dependencies",
+        "parts",
+        "supportedExports",
+        "files",
+        "examples"
+      ],
       "additionalProperties": false,
       "properties": {
         "description": { "type": "string", "minLength": 1 },
@@ -39,10 +46,18 @@
         "dependencies": { "$ref": "#/$defs/dependencies" },
         "registryDependencies": { "$ref": "#/$defs/stringArray" },
         "parts": {
+          "description": "Ordered, non-exhaustive component anatomy. The first value is the primary renderable part; every value must also appear in supportedExports.",
           "type": "array",
           "minItems": 1,
           "uniqueItems": true,
-          "items": { "type": "string", "minLength": 1 }
+          "items": { "$ref": "#/$defs/componentPartName" }
+        },
+        "supportedExports": {
+          "description": "Exhaustive runtime value exports, grouped by the installed source module that owns each import path. Type-only exports are intentionally excluded.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/supportedExportModule" }
         },
         "files": {
           "type": "array",
@@ -105,6 +120,32 @@
       "type": "array",
       "uniqueItems": true,
       "items": { "type": "string", "minLength": 1 }
+    },
+    "exportName": {
+      "type": "string",
+      "pattern": "^[A-Za-z_$][A-Za-z0-9_$]*$"
+    },
+    "componentPartName": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Za-z0-9_$]*$"
+    },
+    "supportedExportModule": {
+      "type": "object",
+      "required": ["source", "values"],
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "description": "Exact TypeScript source path from this component's files array.",
+          "type": "string",
+          "pattern": "^(?!.*\\.d\\.[cm]?[jt]sx?$).+\\.[cm]?[jt]sx?$"
+        },
+        "values": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/exportName" }
+        }
+      }
     },
     "registryFile": {
       "type": "object",

@@ -1,0 +1,76 @@
+{
+  "description": "Expanded steps composition with horizontal and vertical progress indicators, icon markers, number markers, item alignment, and RTL layouts.",
+  "status": "expanded",
+  "dependencies": {
+    "lucide-react": "^1.17.0"
+  },
+  "registryDependencies": [
+    "button"
+  ],
+  "parts": [
+    "HorizontalStepItem",
+    "Steps",
+    "VerticalStepItem"
+  ],
+  "supportedExports": [
+    {
+      "source": "components/expanded/Steps.tsx",
+      "values": [
+        "HorizontalStepItem",
+        "Steps",
+        "VerticalStepItem"
+      ]
+    }
+  ],
+  "files": [
+    {
+      "source": "components/expanded/steps.css",
+      "target": "{{ui}}/expanded/steps.css"
+    },
+    {
+      "source": "components/expanded/Steps.tsx",
+      "target": "{{ui}}/expanded/Steps.tsx"
+    }
+  ],
+  "examples": [
+    "examples/expanded/steps-demo.tsx"
+  ],
+  "tokens": [
+    "--bh-bg-accent-purple-subtle",
+    "--bh-bg-inverse",
+    "--bh-border-accent-purple-strong",
+    "--bh-border-default",
+    "--bh-content-default",
+    "--bh-content-inverse",
+    "--bh-content-on-brand",
+    "--bh-content-subtle",
+    "--bh-control-default",
+    "--bh-font-family",
+    "--bh-font-weight-medium",
+    "--bh-font-weight-regular",
+    "--bh-font-weight-semibold",
+    "--bh-icon-stroke-300",
+    "--bh-interactive-brand-default",
+    "--bh-interactive-secondary-default",
+    "--bh-radius-full",
+    "--bh-radius-sm-4",
+    "--bh-space-3xl-16",
+    "--bh-space-5xl-24",
+    "--bh-space-9xl-64",
+    "--bh-space-md-8",
+    "--bh-space-xl-12",
+    "--bh-space-xs-4",
+    "--bh-space-xxxs-1",
+    "--bh-steps-horizontal-width",
+    "--bh-steps-indicator-panel-width",
+    "--bh-steps-vertical-width",
+    "--bh-text-base-letter-spacing",
+    "--bh-text-body-lg-medium-font-size",
+    "--bh-text-body-lg-medium-line-height",
+    "--bh-text-body-md-font-size",
+    "--bh-text-body-md-line-height",
+    "--bh-text-body-sm-regular-font-size",
+    "--bh-text-body-sm-regular-line-height",
+    "--bh-text-body-xs-regular-font-size"
+  ]
+}

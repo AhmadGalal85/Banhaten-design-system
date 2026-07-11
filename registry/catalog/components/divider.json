@@ -1,0 +1,45 @@
+{
+  "description": "Figma-matched divider primitive with horizontal and vertical directions plus solid and dotted types.",
+  "dependencies": {
+    "class-variance-authority": "^0.7.1"
+  },
+  "parts": [
+    "Divider"
+  ],
+  "supportedExports": [
+    {
+      "source": "components/divider.tsx",
+      "values": [
+        "Divider",
+        "dividerVariants"
+      ]
+    }
+  ],
+  "directions": [
+    "horizontal",
+    "vertical"
+  ],
+  "types": [
+    "solid",
+    "dotted"
+  ],
+  "rtl": {
+    "inheritsDirection": false,
+    "geometry": "Direction maps to component orientation, not document text direction."
+  },
+  "files": [
+    {
+      "source": "components/divider.tsx",
+      "target": "{{ui}}/divider.tsx"
+    }
+  ],
+  "examples": [
+    "examples/divider-demo.tsx"
+  ],
+  "tokens": [
+    "--bh-border-subtle",
+    "--bh-space-15xl-224",
+    "--bh-space-xxs-2",
+    "--bh-space-xxxs-1"
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "description": "Native-input radio primitive and group composition with field rows, group label, description, error and disabled states, horizontal and vertical layouts, controlled or uncontrolled value, and RTL-safe tokenized copy.",
+  "dependencies": {
+    "class-variance-authority": "^0.7.1"
+  },
+  "parts": [
+    "Radio",
+    "RadioField",
+    "RadioGroup",
+    "RadioGroupItem"
+  ],
+  "supportedExports": [
+    {
+      "source": "components/radio-group.tsx",
+      "values": [
+        "Radio",
+        "RadioField",
+        "RadioGroup",
+        "RadioGroupItem",
+        "radioControl",
+        "radioField",
+        "radioGroupItems",
+        "radioGroupRoot",
+        "radioRoot"
+      ]
+    }
+  ],
+  "orientations": [
+    "vertical",
+    "horizontal"
+  ],
+  "states": [
+    "default",
+    "error",
+    "disabled"
+  ],
+  "controlPositions": [
+    "start",
+    "end"
+  ],
+  "rtl": {
+    "inheritsDirection": true,
+    "controlPlacement": "RadioField and RadioGroupItem use start/end control placement so the radio mirrors correctly in RTL.",
+    "textDirection": "Group labels, item labels, descriptions, and error text use dir=\"auto\" with tokenized body typography.",
+    "semantics": "Uses native radio inputs with a shared group name, fieldset grouping, and label wrapping for platform keyboard and form behavior."
+  },
+  "files": [
+    {
+      "source": "components/radio-group.tsx",
+      "target": "{{ui}}/radio-group.tsx"
+    }
+  ],
+  "examples": [
+    "examples/radio-group-demo.tsx"
+  ],
+  "tokens": [
+    "--bh-bg-always-white",
+    "--bh-bg-default",
+    "--bh-bg-disabled",
+    "--bh-border-brand-strong",
+    "--bh-border-danger-strong",
+    "--bh-border-disabled",
+    "--bh-border-input",
+    "--bh-border-width-default",
+    "--bh-content-danger-default",
+    "--bh-content-default",
+    "--bh-content-disabled",
+    "--bh-content-subtle",
+    "--bh-interactive-radiobutton-default",
+    "--bh-opacity-0",
+    "--bh-opacity-100",
+    "--bh-radio-control-border",
+    "--bh-radio-group-message-max-width",
+    "--bh-radius-full",
+    "--bh-space-3xl-16",
+    "--bh-space-4xl-20",
+    "--bh-space-lg-10",
+    "--bh-space-md-8",
+    "--bh-space-sm-6",
+    "--bh-space-xl-12",
+    "--bh-space-xs-4",
+    "--bh-space-xxs-2",
+    "--bh-text-body-md-medium-font-weight",
+    "--bh-text-body-md-regular-font-size",
+    "--bh-text-body-md-regular-font-weight",
+    "--bh-text-body-md-regular-letter-spacing",
+    "--bh-text-body-md-regular-line-height",
+    "--bh-text-body-sm-medium-font-size",
+    "--bh-text-body-sm-medium-font-weight",
+    "--bh-text-body-sm-medium-letter-spacing",
+    "--bh-text-body-sm-medium-line-height",
+    "--bh-text-body-sm-regular-font-size",
+    "--bh-text-body-sm-regular-font-weight",
+    "--bh-text-body-sm-regular-letter-spacing",
+    "--bh-text-body-sm-regular-line-height",
+    "--bh-text-body-xs-regular-font-size",
+    "--bh-text-body-xs-regular-font-weight",
+    "--bh-text-body-xs-regular-letter-spacing",
+    "--bh-text-body-xs-regular-line-height",
+    "--bh-z-raised",
+    "--shadow-button-focus",
+    "--shadow-radio-control"
+  ]
+}

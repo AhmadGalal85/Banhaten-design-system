@@ -1,0 +1,102 @@
+{
+  "description": "Composable Banhaten list item with media, content, title, description, actions, grouping, separators, three surface variants, three sizes, and RTL-safe logical layout.",
+  "dependencies": {
+    "@radix-ui/react-slot": "^1.2.3",
+    "class-variance-authority": "^0.7.1"
+  },
+  "parts": [
+    "Item",
+    "ItemGroup",
+    "ItemMedia",
+    "ItemContent",
+    "ItemTitle",
+    "ItemDescription",
+    "ItemActions",
+    "ItemSeparator"
+  ],
+  "supportedExports": [
+    {
+      "source": "components/item.tsx",
+      "values": [
+        "Item",
+        "ItemActions",
+        "ItemContent",
+        "ItemDescription",
+        "ItemGroup",
+        "ItemMedia",
+        "ItemSeparator",
+        "ItemTitle",
+        "itemVariants"
+      ]
+    }
+  ],
+  "variants": [
+    "default",
+    "muted",
+    "outline"
+  ],
+  "sizes": [
+    "sm",
+    "md",
+    "lg"
+  ],
+  "features": [
+    "media slot",
+    "content slots",
+    "action slot",
+    "asChild composition",
+    "disabled semantics"
+  ],
+  "rtl": {
+    "inheritsDirection": true,
+    "layout": "Media, content, and actions follow logical flex order in inherited LTR or RTL direction.",
+    "textDirection": "Title and description use dir=\"auto\" for mixed Arabic and English copy."
+  },
+  "files": [
+    {
+      "source": "components/item.tsx",
+      "target": "{{ui}}/item.tsx"
+    }
+  ],
+  "examples": [
+    "examples/item-demo.tsx"
+  ],
+  "tokens": [
+    "--bh-bg-default",
+    "--bh-bg-neutral-default",
+    "--bh-bg-neutral-soft",
+    "--bh-bg-neutral-subtle",
+    "--bh-bg-raised",
+    "--bh-bg-raised-hover",
+    "--bh-border-subtle",
+    "--bh-border-width-default",
+    "--bh-content-default",
+    "--bh-content-disabled",
+    "--bh-content-on-color",
+    "--bh-content-subtle",
+    "--bh-interactive-ghost-hover",
+    "--bh-item-actions-gap",
+    "--bh-item-content-gap",
+    "--bh-item-gap",
+    "--bh-item-group-gap",
+    "--bh-item-icon-size",
+    "--bh-item-media-radius",
+    "--bh-item-media-size",
+    "--bh-item-min-height-lg",
+    "--bh-item-min-height-md",
+    "--bh-item-min-height-sm",
+    "--bh-item-padding-x",
+    "--bh-item-padding-y",
+    "--bh-item-radius",
+    "--bh-radius-full",
+    "--bh-text-body-md-medium-font-size",
+    "--bh-text-body-md-medium-font-weight",
+    "--bh-text-body-md-medium-letter-spacing",
+    "--bh-text-body-md-medium-line-height",
+    "--bh-text-body-sm-regular-font-size",
+    "--bh-text-body-sm-regular-font-weight",
+    "--bh-text-body-sm-regular-letter-spacing",
+    "--bh-text-body-sm-regular-line-height",
+    "--shadow-button-focus"
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "description": "Token-built loading placeholder primitive with text, avatar, button, input, card, list, table, and form compositions, shimmer motion, reduced-motion fallback, and RTL-safe direction.",
+  "dependencies": {
+    "class-variance-authority": "^0.7.1"
+  },
+  "parts": [
+    "Skeleton",
+    "SkeletonText",
+    "SkeletonAvatar",
+    "SkeletonButton",
+    "SkeletonInput",
+    "SkeletonCard",
+    "SkeletonList",
+    "SkeletonTable",
+    "SkeletonForm"
+  ],
+  "supportedExports": [
+    {
+      "source": "components/skeleton.tsx",
+      "values": [
+        "Skeleton",
+        "SkeletonAvatar",
+        "SkeletonButton",
+        "SkeletonCard",
+        "SkeletonForm",
+        "SkeletonInput",
+        "SkeletonList",
+        "SkeletonTable",
+        "SkeletonText",
+        "skeletonVariants"
+      ]
+    }
+  ],
+  "shapes": [
+    "block",
+    "text",
+    "circle"
+  ],
+  "sizes": [
+    "xs",
+    "sm",
+    "md",
+    "lg",
+    "xl"
+  ],
+  "tones": [
+    "default",
+    "subtle",
+    "surface",
+    "brand"
+  ],
+  "features": [
+    "shimmer animation",
+    "reduced motion",
+    "text lines",
+    "avatar placeholders",
+    "button placeholders",
+    "input placeholders",
+    "card placeholders",
+    "list placeholders",
+    "table placeholders",
+    "form placeholders"
+  ],
+  "rtl": {
+    "inheritsDirection": true,
+    "motion": "The shimmer direction mirrors inside RTL containers while preserving logical layout.",
+    "composition": "Composed card, list, table, and form placeholders use logical gaps, inherited direction, and token-sized rows.",
+    "accessibility": "Skeletons are decorative by default; set aria-busy on the loading region and pair with a status label when loading progress needs to be announced."
+  },
+  "files": [
+    {
+      "source": "components/skeleton.css",
+      "target": "{{ui}}/skeleton.css"
+    },
+    {
+      "source": "components/skeleton.tsx",
+      "target": "{{ui}}/skeleton.tsx"
+    }
+  ],
+  "examples": [
+    "examples/skeleton-demo.tsx"
+  ],
+  "tokens": [
+    "--bh-alpha-alpha-transparent",
+    "--bh-bg-brand-soft",
+    "--bh-bg-brand-subtle",
+    "--bh-bg-default",
+    "--bh-bg-default-hover",
+    "--bh-bg-muted",
+    "--bh-bg-raised",
+    "--bh-bg-raised-subtle",
+    "--bh-bg-subtle",
+    "--bh-border-default",
+    "--bh-border-subtle",
+    "--bh-button-lg-height",
+    "--bh-button-md-height",
+    "--bh-button-sm-height",
+    "--bh-button-xl-height",
+    "--bh-card-desktop-content-padding",
+    "--bh-control-default",
+    "--bh-radius-full",
+    "--bh-radius-lg-8",
+    "--bh-radius-md-6",
+    "--bh-radius-xl-10",
+    "--bh-skeleton-bg",
+    "--bh-skeleton-duration",
+    "--bh-skeleton-height",
+    "--bh-skeleton-highlight",
+    "--bh-skeleton-radius",
+    "--bh-skeleton-shimmer-width",
+    "--bh-skeleton-table-columns",
+    "--bh-skeleton-width",
+    "--bh-space-11xl-96",
+    "--bh-space-12xl-128",
+    "--bh-space-13xl-160",
+    "--bh-space-14xl-192",
+    "--bh-space-3xl-16",
+    "--bh-space-4xl-20",
+    "--bh-space-5xl-24",
+    "--bh-space-6xl-32",
+    "--bh-space-7xl-40",
+    "--bh-space-8xl-48",
+    "--bh-space-9xl-64",
+    "--bh-space-md-8",
+    "--bh-space-sm-6",
+    "--bh-space-xl-12",
+    "--bh-space-xs-4",
+    "--bh-text-body-md-regular-line-height",
+    "--shadow-component-default"
+  ]
+}

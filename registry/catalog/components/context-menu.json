@@ -1,0 +1,93 @@
+{
+  "description": "Radix ContextMenu-backed right-click menu with item, checkbox, radio, label, separator, shortcut, and submenu parts.",
+  "dependencies": {
+    "@radix-ui/react-context-menu": "^2.3.2",
+    "lucide-react": "^1.17.0"
+  },
+  "parts": [
+    "ContextMenu",
+    "ContextMenuTrigger",
+    "ContextMenuContent",
+    "ContextMenuItem",
+    "ContextMenuCheckboxItem",
+    "ContextMenuRadioItem",
+    "ContextMenuLabel",
+    "ContextMenuSeparator",
+    "ContextMenuShortcut",
+    "ContextMenuSub",
+    "ContextMenuSubTrigger",
+    "ContextMenuSubContent"
+  ],
+  "supportedExports": [
+    {
+      "source": "components/context-menu.tsx",
+      "values": [
+        "ContextMenu",
+        "ContextMenuCheckboxItem",
+        "ContextMenuContent",
+        "ContextMenuGroup",
+        "ContextMenuItem",
+        "ContextMenuLabel",
+        "ContextMenuPortal",
+        "ContextMenuRadioGroup",
+        "ContextMenuRadioItem",
+        "ContextMenuSeparator",
+        "ContextMenuShortcut",
+        "ContextMenuSub",
+        "ContextMenuSubContent",
+        "ContextMenuSubTrigger",
+        "ContextMenuTrigger"
+      ]
+    }
+  ],
+  "features": [
+    "right click trigger",
+    "submenus",
+    "checkbox items",
+    "radio items",
+    "shortcuts"
+  ],
+  "rtl": {
+    "inheritsDirection": true,
+    "directionalIconFlip": "Submenu chevrons flip in RTL.",
+    "spacing": "Items and shortcuts use logical spacing."
+  },
+  "files": [
+    {
+      "source": "components/context-menu.tsx",
+      "target": "{{ui}}/context-menu.tsx"
+    }
+  ],
+  "examples": [
+    "examples/context-menu-demo.tsx"
+  ],
+  "tokens": [
+    "--bh-bg-raised",
+    "--bh-border-subtle",
+    "--bh-border-width-default",
+    "--bh-content-default",
+    "--bh-content-disabled",
+    "--bh-content-muted",
+    "--bh-menu-item-default-height",
+    "--bh-menu-item-hover-bg",
+    "--bh-menu-width",
+    "--bh-radius-md-6",
+    "--bh-radius-xl-10",
+    "--bh-space-3xl-16",
+    "--bh-space-5xl-24",
+    "--bh-space-8xl-48",
+    "--bh-space-md-8",
+    "--bh-space-sm-6",
+    "--bh-space-xs-4",
+    "--bh-text-body-sm-regular-font-size",
+    "--bh-text-body-sm-regular-font-weight",
+    "--bh-text-body-sm-regular-letter-spacing",
+    "--bh-text-body-sm-regular-line-height",
+    "--bh-text-body-xs-medium-font-size",
+    "--bh-text-body-xs-medium-font-weight",
+    "--bh-text-body-xs-medium-letter-spacing",
+    "--bh-text-body-xs-medium-line-height",
+    "--bh-z-popover",
+    "--shadow-menu"
+  ]
+}

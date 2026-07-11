@@ -1,0 +1,80 @@
+{
+  "description": "Read-only progress meter with Figma-matched value fill, sm/lg track sizes, top/bottom/helper/inline label compositions, tokenized indicator colors, helper text, info icon, spinner, and RTL-safe start anchoring.",
+  "dependencies": {
+    "class-variance-authority": "^0.7.1",
+    "lucide-react": "^1.17.0"
+  },
+  "parts": [
+    "Progress"
+  ],
+  "supportedExports": [
+    {
+      "source": "components/progress.tsx",
+      "values": [
+        "Progress",
+        "progressTrackVariants",
+        "progressVariants"
+      ]
+    }
+  ],
+  "sizes": [
+    "sm",
+    "lg"
+  ],
+  "labelPositions": [
+    "top",
+    "bottom",
+    "none",
+    "inline"
+  ],
+  "features": [
+    "progressbar semantics",
+    "helper text",
+    "optional label text",
+    "info icon",
+    "spinner indicator",
+    "logical start fill"
+  ],
+  "rtl": {
+    "inheritsDirection": true,
+    "valueDirection": "The fill is anchored with logical start positioning, so LTR fills from left and RTL fills from right.",
+    "spacing": "Label, optional text, indicator, and helper copy use inherited direction, logical text alignment, and tokenized gaps."
+  },
+  "files": [
+    {
+      "source": "components/progress.tsx",
+      "target": "{{ui}}/progress.tsx"
+    }
+  ],
+  "examples": [
+    "examples/progress-demo.tsx"
+  ],
+  "tokens": [
+    "--bh-bg-neutral-soft",
+    "--bh-content-default",
+    "--bh-content-muted",
+    "--bh-content-subtle",
+    "--bh-interactive-indicator-default",
+    "--bh-progress-gap",
+    "--bh-progress-indicator-size",
+    "--bh-progress-track-height-current",
+    "--bh-radius-full",
+    "--bh-space-3xl-16",
+    "--bh-space-md-8",
+    "--bh-space-sm-6",
+    "--bh-space-xs-4",
+    "--bh-space-xxs-2",
+    "--bh-text-body-2xs-regular-font-size",
+    "--bh-text-body-2xs-regular-font-weight",
+    "--bh-text-body-2xs-regular-letter-spacing",
+    "--bh-text-body-2xs-regular-line-height",
+    "--bh-text-body-xs-medium-font-size",
+    "--bh-text-body-xs-medium-font-weight",
+    "--bh-text-body-xs-medium-letter-spacing",
+    "--bh-text-body-xs-medium-line-height",
+    "--bh-text-body-xs-regular-font-size",
+    "--bh-text-body-xs-regular-font-weight",
+    "--bh-text-body-xs-regular-letter-spacing",
+    "--bh-text-body-xs-regular-line-height"
+  ]
+}

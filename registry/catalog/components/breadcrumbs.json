@@ -1,0 +1,61 @@
+{
+  "description": "Expanded breadcrumbs navigation with default, raised, icon, overflow, separator, and RTL variants.",
+  "status": "expanded",
+  "dependencies": {
+    "lucide-react": "^1.17.0"
+  },
+  "parts": [
+    "Breadcrumbs"
+  ],
+  "supportedExports": [
+    {
+      "source": "components/expanded/Breadcrumbs.tsx",
+      "values": [
+        "BreadcrumbFolderIcon",
+        "BreadcrumbHomeIcon",
+        "Breadcrumbs"
+      ]
+    }
+  ],
+  "files": [
+    {
+      "source": "components/expanded/breadcrumbs.css",
+      "target": "{{ui}}/expanded/breadcrumbs.css"
+    },
+    {
+      "source": "components/expanded/Breadcrumbs.tsx",
+      "target": "{{ui}}/expanded/Breadcrumbs.tsx"
+    }
+  ],
+  "examples": [
+    "examples/expanded/breadcrumbs-demo.tsx"
+  ],
+  "tokens": [
+    "--bh-bg-raised",
+    "--bh-border-focus",
+    "--bh-border-subtle",
+    "--bh-content-default",
+    "--bh-content-subtle",
+    "--bh-focus-ring-width",
+    "--bh-font-family",
+    "--bh-font-weight-medium",
+    "--bh-icon-stroke-190",
+    "--bh-icon-stroke-200",
+    "--bh-icon-stroke-225",
+    "--bh-interactive-ghost-hover",
+    "--bh-radius-lg-8",
+    "--bh-radius-sm-4",
+    "--bh-space-3xl-16",
+    "--bh-space-4xl-20",
+    "--bh-space-6xl-32",
+    "--bh-space-md-8",
+    "--bh-space-xl-12",
+    "--bh-space-xs-4",
+    "--bh-space-xxs-2",
+    "--bh-space-xxxs-1",
+    "--bh-text-base-letter-spacing",
+    "--bh-text-body-2xs-regular-line-height",
+    "--bh-text-body-md-font-size",
+    "--bh-text-body-md-line-height"
+  ]
+}

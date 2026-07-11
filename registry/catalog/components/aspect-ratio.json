@@ -1,0 +1,39 @@
+{
+  "description": "Radix AspectRatio wrapper for fixed-format media, screenshots, previews, and product surfaces with Banhaten radius and neutral background tokens.",
+  "dependencies": {
+    "@radix-ui/react-aspect-ratio": "^1.1.11"
+  },
+  "parts": [
+    "AspectRatio"
+  ],
+  "supportedExports": [
+    {
+      "source": "components/aspect-ratio.tsx",
+      "values": [
+        "AspectRatio"
+      ]
+    }
+  ],
+  "features": [
+    "fixed media ratios",
+    "preview surfaces",
+    "responsive sizing"
+  ],
+  "rtl": {
+    "inheritsDirection": false,
+    "geometry": "Aspect Ratio controls media geometry and does not alter text direction."
+  },
+  "files": [
+    {
+      "source": "components/aspect-ratio.tsx",
+      "target": "{{ui}}/aspect-ratio.tsx"
+    }
+  ],
+  "examples": [
+    "examples/aspect-ratio-demo.tsx"
+  ],
+  "tokens": [
+    "--bh-bg-neutral-subtle",
+    "--bh-radius-xl-10"
+  ]
+}

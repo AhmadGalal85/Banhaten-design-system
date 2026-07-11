@@ -1,0 +1,115 @@
+{
+  "description": "Token-built card primitive with vertical and horizontal image layouts, full-image treatment, desktop/mobile spacing, Button-composed footer actions, and RTL-safe copy.",
+  "dependencies": {
+    "class-variance-authority": "^0.7.1",
+    "lucide-react": "^1.17.0"
+  },
+  "registryDependencies": [
+    "button"
+  ],
+  "parts": [
+    "Card",
+    "CardMedia",
+    "CardFooter",
+    "CardActions"
+  ],
+  "supportedExports": [
+    {
+      "source": "components/card.tsx",
+      "values": [
+        "Card",
+        "CardActions",
+        "CardFooter",
+        "CardMedia",
+        "cardVariants"
+      ]
+    }
+  ],
+  "orientations": [
+    "vertical",
+    "horizontal"
+  ],
+  "types": [
+    "leading-image",
+    "trailing-image",
+    "full-image"
+  ],
+  "breakpoints": [
+    "desktop",
+    "mobile"
+  ],
+  "rtl": {
+    "inheritsDirection": true,
+    "spacing": "Uses logical direction, text-start behavior, and dir=\"auto\" copy so title, subtitle, description, footer actions, and menu affordance mirror naturally.",
+    "actions": "The default footer composes the existing Button primitive and keeps action order logical in LTR and RTL."
+  },
+  "files": [
+    {
+      "source": "components/card.tsx",
+      "target": "{{ui}}/card.tsx"
+    },
+    {
+      "source": "assets/images/art-01.jpg",
+      "target": "{{ui}}/assets/images/art-01.jpg"
+    }
+  ],
+  "examples": [
+    "examples/card-demo.tsx"
+  ],
+  "tokens": [
+    "--bh-bg-accent-green-subtle",
+    "--bh-bg-accent-sky-subtle",
+    "--bh-bg-neutral-subtle",
+    "--bh-bg-raised",
+    "--bh-border-subtle",
+    "--bh-border-width-default",
+    "--bh-card-actions-max-width",
+    "--bh-card-bg",
+    "--bh-card-border",
+    "--bh-card-content-padding",
+    "--bh-card-desktop-content-padding",
+    "--bh-card-desktop-full-height",
+    "--bh-card-desktop-horizontal-padding",
+    "--bh-card-desktop-media-height",
+    "--bh-card-full-height",
+    "--bh-card-horizontal-media-width",
+    "--bh-card-horizontal-min-height",
+    "--bh-card-horizontal-padding",
+    "--bh-card-horizontal-width",
+    "--bh-card-media-height",
+    "--bh-card-media-overlay",
+    "--bh-card-mobile-content-padding",
+    "--bh-card-mobile-full-height",
+    "--bh-card-mobile-horizontal-padding",
+    "--bh-card-mobile-media-height",
+    "--bh-card-more-icon-size",
+    "--bh-card-more-size",
+    "--bh-card-radius",
+    "--bh-card-vertical-width",
+    "--bh-content-default",
+    "--bh-content-on-color",
+    "--bh-content-subtle",
+    "--bh-control-default",
+    "--bh-interactive-ghost-hover",
+    "--bh-radius-3xl-16",
+    "--bh-space-3xl-16",
+    "--bh-space-5xl-24",
+    "--bh-space-6xl-32",
+    "--bh-space-md-8",
+    "--bh-space-xl-12",
+    "--bh-space-xxs-2",
+    "--bh-text-body-lg-regular-font-size",
+    "--bh-text-body-lg-regular-font-weight",
+    "--bh-text-body-lg-regular-letter-spacing",
+    "--bh-text-body-lg-regular-line-height",
+    "--bh-text-body-md-regular-font-size",
+    "--bh-text-body-md-regular-font-weight",
+    "--bh-text-body-md-regular-letter-spacing",
+    "--bh-text-body-md-regular-line-height",
+    "--bh-text-heading-sm-semibold-font-size",
+    "--bh-text-heading-sm-semibold-font-weight",
+    "--bh-text-heading-sm-semibold-letter-spacing",
+    "--bh-text-heading-sm-semibold-line-height",
+    "--shadow-button-focus"
+  ]
+}

@@ -34,6 +34,18 @@
         "AccordionTrigger",
         "AccordionContent"
       ],
+      "supportedExports": [
+        {
+          "source": "components/accordion.tsx",
+          "values": [
+            "Accordion",
+            "AccordionContent",
+            "AccordionItem",
+            "AccordionTrigger",
+            "accordionVariants"
+          ]
+        }
+      ],
       "variants": [
         "default",
         "bordered",
@@ -107,6 +119,14 @@
       "parts": [
         "AspectRatio"
       ],
+      "supportedExports": [
+        {
+          "source": "components/aspect-ratio.tsx",
+          "values": [
+            "AspectRatio"
+          ]
+        }
+      ],
       "features": [
         "fixed media ratios",
         "preview surfaces",
@@ -147,6 +167,25 @@
         "AvatarAction",
         "AvatarGroup",
         "AvatarGroupCount"
+      ],
+      "supportedExports": [
+        {
+          "source": "components/avatar.tsx",
+          "values": [
+            "Avatar",
+            "AvatarAction",
+            "AvatarBadge",
+            "AvatarFallback",
+            "AvatarGroup",
+            "AvatarGroupCount",
+            "AvatarIcon",
+            "AvatarImage",
+            "AvatarStatus",
+            "avatarActionVariants",
+            "avatarStatusVariants",
+            "avatarVariants"
+          ]
+        }
       ],
       "sizes": [
         "2xs",
@@ -292,6 +331,15 @@
       },
       "parts": [
         "Badge"
+      ],
+      "supportedExports": [
+        {
+          "source": "components/badge.tsx",
+          "values": [
+            "Badge",
+            "badgeVariants"
+          ]
+        }
       ],
       "styles": [
         "light",
@@ -449,6 +497,20 @@
         "TagIcon",
         "TagCloseButton"
       ],
+      "supportedExports": [
+        {
+          "source": "components/tag.tsx",
+          "values": [
+            "Tag",
+            "TagAvatar",
+            "TagCloseButton",
+            "TagDot",
+            "TagFlag",
+            "TagIcon",
+            "tagVariants"
+          ]
+        }
+      ],
       "types": [
         "simple",
         "dot",
@@ -554,6 +616,25 @@
         "AttributeLabel",
         "AttributeValue"
       ],
+      "supportedExports": [
+        {
+          "source": "components/attribute.tsx",
+          "values": [
+            "AttributeCard",
+            "AttributeHeader",
+            "AttributeItem",
+            "AttributeLabel",
+            "AttributeList",
+            "AttributeValue",
+            "attributeCardVariants",
+            "attributeHeaderVariants",
+            "attributeItemVariants",
+            "attributeLabelVariants",
+            "attributeListVariants",
+            "attributeValueVariants"
+          ]
+        }
+      ],
       "layouts": [
         "inline",
         "end",
@@ -624,8 +705,16 @@
         "spinner"
       ],
       "parts": [
-        "Button",
-        "buttonVariants"
+        "Button"
+      ],
+      "supportedExports": [
+        {
+          "source": "components/button.tsx",
+          "values": [
+            "Button",
+            "buttonVariants"
+          ]
+        }
       ],
       "variants": [
         "default",
@@ -762,6 +851,18 @@
         "CardFooter",
         "CardActions"
       ],
+      "supportedExports": [
+        {
+          "source": "components/card.tsx",
+          "values": [
+            "Card",
+            "CardActions",
+            "CardFooter",
+            "CardMedia",
+            "cardVariants"
+          ]
+        }
+      ],
       "orientations": [
         "vertical",
         "horizontal"
@@ -862,6 +963,18 @@
         "ChartLegend",
         "ChartLegendContent"
       ],
+      "supportedExports": [
+        {
+          "source": "components/chart.tsx",
+          "values": [
+            "ChartContainer",
+            "ChartLegend",
+            "ChartLegendContent",
+            "ChartTooltip",
+            "ChartTooltipContent"
+          ]
+        }
+      ],
       "tokens": [
         "--bh-bg-neutral-subtle",
         "--bh-bg-raised",
@@ -930,6 +1043,19 @@
         "CarouselPrevious",
         "CarouselNext"
       ],
+      "supportedExports": [
+        {
+          "source": "components/carousel.tsx",
+          "values": [
+            "Carousel",
+            "CarouselContent",
+            "CarouselItem",
+            "CarouselNext",
+            "CarouselPrevious",
+            "arabicCarouselMessages"
+          ]
+        }
+      ],
       "orientations": [
         "horizontal",
         "vertical"
@@ -971,6 +1097,19 @@
         "ButtonGroupItem",
         "ToggleGroup",
         "ToggleGroupItem"
+      ],
+      "supportedExports": [
+        {
+          "source": "components/button-group.tsx",
+          "values": [
+            "ButtonGroup",
+            "ButtonGroupItem",
+            "ToggleGroup",
+            "ToggleGroupItem",
+            "buttonGroupItemVariants",
+            "buttonGroupVariants"
+          ]
+        }
       ],
       "modes": [
         "default",
@@ -1053,6 +1192,17 @@
       "parts": [
         "Toggle",
         "ToggleField"
+      ],
+      "supportedExports": [
+        {
+          "source": "components/toggle.tsx",
+          "values": [
+            "Toggle",
+            "ToggleField",
+            "toggleFieldVariants",
+            "toggleVariants"
+          ]
+        }
       ],
       "sizes": [
         "sm",
@@ -1162,6 +1312,42 @@
         "MenuSeparator",
         "MenuLabel",
         "MenuCaption"
+      ],
+      "supportedExports": [
+        {
+          "source": "components/menu.tsx",
+          "values": [
+            "Menu",
+            "MenuCaption",
+            "MenuContent",
+            "MenuItem",
+            "MenuItemAction",
+            "MenuItemAvatar",
+            "MenuItemBadge",
+            "MenuItemContent",
+            "MenuItemDescription",
+            "MenuItemIcon",
+            "MenuItemMeta",
+            "MenuItemSwitch",
+            "MenuItemText",
+            "MenuItemTitle",
+            "MenuLabel",
+            "MenuPortal",
+            "MenuPreview",
+            "MenuProgress",
+            "MenuRoot",
+            "MenuSeparator",
+            "MenuSub",
+            "MenuSubContent",
+            "MenuSubTrigger",
+            "MenuSurface",
+            "MenuTrigger",
+            "menuItemContentVariants",
+            "menuItemIconVariants",
+            "menuItemVariants",
+            "menuVariants"
+          ]
+        }
       ],
       "widths": [
         "menu",
@@ -1308,6 +1494,27 @@
         "MenubarSeparator",
         "MenubarShortcut"
       ],
+      "supportedExports": [
+        {
+          "source": "components/menubar.tsx",
+          "values": [
+            "Menubar",
+            "MenubarCheckboxItem",
+            "MenubarContent",
+            "MenubarGroup",
+            "MenubarItem",
+            "MenubarLabel",
+            "MenubarMenu",
+            "MenubarPortal",
+            "MenubarRadioGroup",
+            "MenubarRadioItem",
+            "MenubarSeparator",
+            "MenubarShortcut",
+            "MenubarSub",
+            "MenubarTrigger"
+          ]
+        }
+      ],
       "features": [
         "top menu",
         "keyboard navigation",
@@ -1383,6 +1590,21 @@
         "CommandItem",
         "CommandSeparator",
         "CommandShortcut"
+      ],
+      "supportedExports": [
+        {
+          "source": "components/command.tsx",
+          "values": [
+            "Command",
+            "CommandEmpty",
+            "CommandGroup",
+            "CommandInput",
+            "CommandItem",
+            "CommandList",
+            "CommandSeparator",
+            "CommandShortcut"
+          ]
+        }
       ],
       "features": [
         "search filtering",
@@ -1463,6 +1685,28 @@
         "ContextMenuSubTrigger",
         "ContextMenuSubContent"
       ],
+      "supportedExports": [
+        {
+          "source": "components/context-menu.tsx",
+          "values": [
+            "ContextMenu",
+            "ContextMenuCheckboxItem",
+            "ContextMenuContent",
+            "ContextMenuGroup",
+            "ContextMenuItem",
+            "ContextMenuLabel",
+            "ContextMenuPortal",
+            "ContextMenuRadioGroup",
+            "ContextMenuRadioItem",
+            "ContextMenuSeparator",
+            "ContextMenuShortcut",
+            "ContextMenuSub",
+            "ContextMenuSubContent",
+            "ContextMenuSubTrigger",
+            "ContextMenuTrigger"
+          ]
+        }
+      ],
       "features": [
         "right click trigger",
         "submenus",
@@ -1530,6 +1774,22 @@
         "TooltipPortal",
         "TooltipShortcut",
         "TooltipCloseButton"
+      ],
+      "supportedExports": [
+        {
+          "source": "components/tooltip.tsx",
+          "values": [
+            "Tooltip",
+            "TooltipCloseButton",
+            "TooltipContent",
+            "TooltipPortal",
+            "TooltipProvider",
+            "TooltipRoot",
+            "TooltipShortcut",
+            "TooltipTrigger",
+            "tooltipContentVariants"
+          ]
+        }
       ],
       "variants": [
         "dark",
@@ -1650,6 +1910,25 @@
         "PopoverFooter",
         "PopoverClose"
       ],
+      "supportedExports": [
+        {
+          "source": "components/popover.tsx",
+          "values": [
+            "Popover",
+            "PopoverAnchor",
+            "PopoverBody",
+            "PopoverClose",
+            "PopoverContent",
+            "PopoverDescription",
+            "PopoverFooter",
+            "PopoverHeader",
+            "PopoverRoot",
+            "PopoverTitle",
+            "PopoverTrigger",
+            "popoverContentVariants"
+          ]
+        }
+      ],
       "sides": [
         "top",
         "right",
@@ -1752,6 +2031,17 @@
         "HoverCardContent",
         "HoverCardPortal"
       ],
+      "supportedExports": [
+        {
+          "source": "components/hover-card.tsx",
+          "values": [
+            "HoverCard",
+            "HoverCardContent",
+            "HoverCardPortal",
+            "HoverCardTrigger"
+          ]
+        }
+      ],
       "features": [
         "hover preview",
         "focus preview",
@@ -1816,6 +2106,37 @@
         "ModalClose",
         "ModalCloseButton",
         "ModalSurface"
+      ],
+      "supportedExports": [
+        {
+          "source": "components/modal.tsx",
+          "values": [
+            "ConfirmModal",
+            "Modal",
+            "ModalActionButton",
+            "ModalActions",
+            "ModalBody",
+            "ModalClose",
+            "ModalCloseButton",
+            "ModalContent",
+            "ModalDescription",
+            "ModalDivider",
+            "ModalFooter",
+            "ModalFooterCheckbox",
+            "ModalHeader",
+            "ModalHeaderIcon",
+            "ModalOverlay",
+            "ModalPortal",
+            "ModalRoot",
+            "ModalSurface",
+            "ModalTitle",
+            "ModalTrigger",
+            "arabicConfirmModalMessages",
+            "arabicModalMessages",
+            "modalContentVariants",
+            "modalSurfaceVariants"
+          ]
+        }
       ],
       "intents": [
         "default",
@@ -1913,6 +2234,27 @@
         "AlertDialogCancel",
         "AlertDialogAction"
       ],
+      "supportedExports": [
+        {
+          "source": "components/alert-dialog.tsx",
+          "values": [
+            "AlertDialog",
+            "AlertDialogAction",
+            "AlertDialogBody",
+            "AlertDialogCancel",
+            "AlertDialogContent",
+            "AlertDialogDescription",
+            "AlertDialogFooter",
+            "AlertDialogHeader",
+            "AlertDialogIcon",
+            "AlertDialogOverlay",
+            "AlertDialogPortal",
+            "AlertDialogTitle",
+            "AlertDialogTrigger",
+            "alertDialogContentVariants"
+          ]
+        }
+      ],
       "intents": [
         "default",
         "warning",
@@ -1997,6 +2339,17 @@
       "parts": [
         "Checkbox",
         "CheckboxCard"
+      ],
+      "supportedExports": [
+        {
+          "source": "components/checkbox.tsx",
+          "values": [
+            "Checkbox",
+            "CheckboxCard",
+            "checkboxCardVariants",
+            "checkboxVariants"
+          ]
+        }
       ],
       "states": [
         "unchecked",
@@ -2084,6 +2437,16 @@
         "CollapsibleTrigger",
         "CollapsibleContent"
       ],
+      "supportedExports": [
+        {
+          "source": "components/collapsible.tsx",
+          "values": [
+            "Collapsible",
+            "CollapsibleContent",
+            "CollapsibleTrigger"
+          ]
+        }
+      ],
       "features": [
         "controlled state",
         "uncontrolled state",
@@ -2135,6 +2498,22 @@
         "RadioField",
         "RadioGroup",
         "RadioGroupItem"
+      ],
+      "supportedExports": [
+        {
+          "source": "components/radio-group.tsx",
+          "values": [
+            "Radio",
+            "RadioField",
+            "RadioGroup",
+            "RadioGroupItem",
+            "radioControl",
+            "radioField",
+            "radioGroupItems",
+            "radioGroupRoot",
+            "radioRoot"
+          ]
+        }
       ],
       "orientations": [
         "vertical",
@@ -2221,6 +2600,15 @@
       },
       "parts": [
         "RadioCard"
+      ],
+      "supportedExports": [
+        {
+          "source": "components/radio-card.tsx",
+          "values": [
+            "RadioCard",
+            "radioCardVariants"
+          ]
+        }
       ],
       "types": [
         "with-icon",
@@ -2317,6 +2705,15 @@
       "parts": [
         "Divider"
       ],
+      "supportedExports": [
+        {
+          "source": "components/divider.tsx",
+          "values": [
+            "Divider",
+            "dividerVariants"
+          ]
+        }
+      ],
       "directions": [
         "horizontal",
         "vertical"
@@ -2353,6 +2750,18 @@
       },
       "parts": [
         "Pagination"
+      ],
+      "supportedExports": [
+        {
+          "source": "components/pagination.tsx",
+          "values": [
+            "Pagination",
+            "arabicPaginationMessages",
+            "paginationControlVariants",
+            "paginationItemVariants",
+            "paginationVariants"
+          ]
+        }
       ],
       "types": [
         "numeric",
@@ -2443,6 +2852,30 @@
         "ToolbarBadge",
         "ToolbarText",
         "ToolbarSpacer"
+      ],
+      "supportedExports": [
+        {
+          "source": "components/toolbar.tsx",
+          "values": [
+            "Toolbar",
+            "ToolbarBadge",
+            "ToolbarButton",
+            "ToolbarFilterButton",
+            "ToolbarIconButton",
+            "ToolbarMoreButton",
+            "ToolbarSearch",
+            "ToolbarSection",
+            "ToolbarSelect",
+            "ToolbarSpacer",
+            "ToolbarText",
+            "toolbarBadgeVariants",
+            "toolbarButtonVariants",
+            "toolbarSearchVariants",
+            "toolbarSectionVariants",
+            "toolbarSelectVariants",
+            "toolbarVariants"
+          ]
+        }
       ],
       "styles": [
         "filter-fields",
@@ -2568,6 +3001,17 @@
       "parts": [
         "SocialButton"
       ],
+      "supportedExports": [
+        {
+          "source": "components/social-button.tsx",
+          "values": [
+            "SocialButton",
+            "arabicSocialButtonMessages",
+            "socialButtonVariants",
+            "socialPlatformConfig"
+          ]
+        }
+      ],
       "platforms": [
         "apple",
         "facebook",
@@ -2686,6 +3130,28 @@
       },
       "parts": [
         "Input"
+      ],
+      "supportedExports": [
+        {
+          "source": "components/input-content.ts",
+          "values": [
+            "getInputDefaultValue",
+            "getInputHelperText",
+            "getInputPlaceholder",
+            "getInputTags",
+            "inputCopy"
+          ]
+        },
+        {
+          "source": "components/input.tsx",
+          "values": [
+            "Input",
+            "inputContent",
+            "inputControl",
+            "inputRoot",
+            "inputSurface"
+          ]
+        }
       ],
       "kinds": [
         "default",
@@ -2823,6 +3289,18 @@
         "InputGroupAddon",
         "InputGroupButton"
       ],
+      "supportedExports": [
+        {
+          "source": "components/input-group.tsx",
+          "values": [
+            "InputGroup",
+            "InputGroupAddon",
+            "InputGroupButton",
+            "InputGroupInput",
+            "inputGroupVariants"
+          ]
+        }
+      ],
       "sizes": [
         "md",
         "lg"
@@ -2892,6 +3370,15 @@
       "parts": [
         "Label"
       ],
+      "supportedExports": [
+        {
+          "source": "components/label.tsx",
+          "values": [
+            "Label",
+            "labelVariants"
+          ]
+        }
+      ],
       "tones": [
         "default",
         "subtle",
@@ -2939,6 +3426,15 @@
       },
       "parts": [
         "Kbd"
+      ],
+      "supportedExports": [
+        {
+          "source": "components/kbd.tsx",
+          "values": [
+            "Kbd",
+            "kbdVariants"
+          ]
+        }
       ],
       "sizes": [
         "sm",
@@ -2991,6 +3487,22 @@
         "ItemDescription",
         "ItemActions",
         "ItemSeparator"
+      ],
+      "supportedExports": [
+        {
+          "source": "components/item.tsx",
+          "values": [
+            "Item",
+            "ItemActions",
+            "ItemContent",
+            "ItemDescription",
+            "ItemGroup",
+            "ItemMedia",
+            "ItemSeparator",
+            "ItemTitle",
+            "itemVariants"
+          ]
+        }
       ],
       "variants": [
         "default",
@@ -3081,6 +3593,22 @@
         "FieldLegend",
         "FieldContent"
       ],
+      "supportedExports": [
+        {
+          "source": "components/field.tsx",
+          "values": [
+            "Field",
+            "FieldContent",
+            "FieldControl",
+            "FieldDescription",
+            "FieldError",
+            "FieldGroup",
+            "FieldLabel",
+            "FieldLegend",
+            "FieldSet"
+          ]
+        }
+      ],
       "orientations": [
         "vertical",
         "horizontal",
@@ -3143,6 +3671,15 @@
       "parts": [
         "InputOTP",
         "InputOTPSeparator"
+      ],
+      "supportedExports": [
+        {
+          "source": "components/input-otp.tsx",
+          "values": [
+            "InputOTP",
+            "InputOTPSeparator"
+          ]
+        }
       ],
       "variants": [
         "default",
@@ -3234,6 +3771,40 @@
         "SelectItemCompanyLogo",
         "SelectItemPaymentIcon",
         "SelectItemStatusDot"
+      ],
+      "supportedExports": [
+        {
+          "source": "components/select-content.tsx",
+          "values": [
+            "SelectIcon",
+            "SelectItemAvatar",
+            "SelectItemCompanyLogo",
+            "SelectItemPaymentIcon",
+            "SelectItemStatusDot",
+            "getDefaultSelectItemMedia"
+          ]
+        },
+        {
+          "source": "components/select.tsx",
+          "values": [
+            "Select",
+            "SelectCheckboxIndicator",
+            "SelectHelperText",
+            "SelectItemAvatar",
+            "SelectItemCompanyLogo",
+            "SelectItemPaymentIcon",
+            "SelectItemStatusDot",
+            "SelectLabel",
+            "SelectMenu",
+            "SelectMenuItem",
+            "SelectRoot",
+            "SelectTrigger",
+            "selectMenu",
+            "selectMenuItem",
+            "selectRoot",
+            "selectTrigger"
+          ]
+        }
       ],
       "variants": [
         "default",
@@ -3404,6 +3975,16 @@
       "parts": [
         "NativeSelect"
       ],
+      "supportedExports": [
+        {
+          "source": "components/native-select.tsx",
+          "values": [
+            "NativeSelect",
+            "nativeSelectControlVariants",
+            "nativeSelectRootVariants"
+          ]
+        }
+      ],
       "sizes": [
         "md",
         "lg"
@@ -3501,6 +4082,26 @@
         "SheetOverlay",
         "SheetPortal"
       ],
+      "supportedExports": [
+        {
+          "source": "components/sheet.tsx",
+          "values": [
+            "Sheet",
+            "SheetBody",
+            "SheetClose",
+            "SheetCloseButton",
+            "SheetContent",
+            "SheetDescription",
+            "SheetFooter",
+            "SheetHeader",
+            "SheetOverlay",
+            "SheetPortal",
+            "SheetTitle",
+            "SheetTrigger",
+            "sheetContentVariants"
+          ]
+        }
+      ],
       "sides": [
         "start",
         "end",
@@ -3593,6 +4194,27 @@
         "SidebarInset",
         "SidebarRail"
       ],
+      "supportedExports": [
+        {
+          "source": "components/sidebar.tsx",
+          "values": [
+            "Sidebar",
+            "SidebarBody",
+            "SidebarFooter",
+            "SidebarGroup",
+            "SidebarGroupLabel",
+            "SidebarHeader",
+            "SidebarInset",
+            "SidebarMenu",
+            "SidebarMenuButton",
+            "SidebarMenuItem",
+            "SidebarProvider",
+            "SidebarRail",
+            "SidebarToggle",
+            "SidebarTrigger"
+          ]
+        }
+      ],
       "features": [
         "controlled collapse",
         "uncontrolled collapse",
@@ -3669,6 +4291,21 @@
         "NavigationMenuViewport",
         "NavigationMenuIndicator"
       ],
+      "supportedExports": [
+        {
+          "source": "components/navigation-menu.tsx",
+          "values": [
+            "NavigationMenu",
+            "NavigationMenuContent",
+            "NavigationMenuIndicator",
+            "NavigationMenuItem",
+            "NavigationMenuLink",
+            "NavigationMenuList",
+            "NavigationMenuTrigger",
+            "NavigationMenuViewport"
+          ]
+        }
+      ],
       "features": [
         "top navigation",
         "viewport",
@@ -3725,6 +4362,15 @@
         "ScrollArea",
         "ScrollBar"
       ],
+      "supportedExports": [
+        {
+          "source": "components/scroll-area.tsx",
+          "values": [
+            "ScrollArea",
+            "ScrollBar"
+          ]
+        }
+      ],
       "features": [
         "vertical scrollbar",
         "horizontal scrollbar",
@@ -3760,6 +4406,16 @@
         "ResizablePanelGroup",
         "ResizablePanel",
         "ResizableHandle"
+      ],
+      "supportedExports": [
+        {
+          "source": "components/resizable.tsx",
+          "values": [
+            "ResizableHandle",
+            "ResizablePanel",
+            "ResizablePanelGroup"
+          ]
+        }
       ],
       "features": [
         "horizontal panels",
@@ -3806,6 +4462,15 @@
       ],
       "parts": [
         "Autocomplete"
+      ],
+      "supportedExports": [
+        {
+          "source": "components/autocomplete.tsx",
+          "values": [
+            "Autocomplete",
+            "defaultFilterOptions"
+          ]
+        }
       ],
       "modes": [
         "single",
@@ -3883,6 +4548,43 @@
         "DatePicker",
         "DateRangePicker",
         "DatePickerTrigger"
+      ],
+      "supportedExports": [
+        {
+          "source": "components/date-picker.tsx",
+          "values": [
+            "Calendar",
+            "DatePicker",
+            "DatePickerTrigger",
+            "DateRangePicker",
+            "RangeCalendar",
+            "calendarSurface",
+            "pickerTrigger"
+          ]
+        },
+        {
+          "source": "components/date-picker-state.ts",
+          "values": [
+            "addDays",
+            "addMonths",
+            "formatCalendarDate",
+            "formatCalendarRange",
+            "formatMonthTitle",
+            "getCalendarCells",
+            "getCalendarDayState",
+            "getCalendarKeyboardTarget",
+            "getNextRange",
+            "isAfterOrSameDay",
+            "isBeforeDay",
+            "isBeforeOrSameDay",
+            "isSameDay",
+            "isSameMonth",
+            "normalizeRange",
+            "startOfDay",
+            "startOfMonth",
+            "toCalendarDateId"
+          ]
+        }
       ],
       "modes": [
         "single-calendar",
@@ -4011,6 +4713,15 @@
       },
       "parts": [
         "Slider"
+      ],
+      "supportedExports": [
+        {
+          "source": "components/slider.tsx",
+          "values": [
+            "Slider",
+            "sliderVariants"
+          ]
+        }
       ],
       "sizes": [
         "sm",
@@ -4167,6 +4878,16 @@
       "parts": [
         "Progress"
       ],
+      "supportedExports": [
+        {
+          "source": "components/progress.tsx",
+          "values": [
+            "Progress",
+            "progressTrackVariants",
+            "progressVariants"
+          ]
+        }
+      ],
       "sizes": [
         "sm",
         "lg"
@@ -4236,6 +4957,15 @@
       },
       "parts": [
         "ProgressSlider"
+      ],
+      "supportedExports": [
+        {
+          "source": "components/progress-slider.tsx",
+          "values": [
+            "ProgressSlider",
+            "progressSliderVariants"
+          ]
+        }
       ],
       "sizes": [
         "default",
@@ -4334,6 +5064,14 @@
       },
       "parts": [
         "Textarea"
+      ],
+      "supportedExports": [
+        {
+          "source": "components/textarea.tsx",
+          "values": [
+            "Textarea"
+          ]
+        }
       ],
       "modes": [
         "default",
@@ -4437,6 +5175,23 @@
         "SkeletonList",
         "SkeletonTable",
         "SkeletonForm"
+      ],
+      "supportedExports": [
+        {
+          "source": "components/skeleton.tsx",
+          "values": [
+            "Skeleton",
+            "SkeletonAvatar",
+            "SkeletonButton",
+            "SkeletonCard",
+            "SkeletonForm",
+            "SkeletonInput",
+            "SkeletonList",
+            "SkeletonTable",
+            "SkeletonText",
+            "skeletonVariants"
+          ]
+        }
       ],
       "shapes": [
         "block",
@@ -4543,6 +5298,15 @@
         "Spinner",
         "DynamicSpinner"
       ],
+      "supportedExports": [
+        {
+          "source": "components/spinner.tsx",
+          "values": [
+            "DynamicSpinner",
+            "Spinner"
+          ]
+        }
+      ],
       "modes": [
         "steady",
         "dynamic"
@@ -4578,8 +5342,16 @@
         "sonner": "^2.0.7"
       },
       "parts": [
-        "Toaster",
-        "toast"
+        "Toaster"
+      ],
+      "supportedExports": [
+        {
+          "source": "components/toast.tsx",
+          "values": [
+            "Toaster",
+            "toast"
+          ]
+        }
       ],
       "intents": [
         "default",
@@ -4663,6 +5435,15 @@
         "ActivityFeed",
         "ActivityFeedItem"
       ],
+      "supportedExports": [
+        {
+          "source": "components/expanded/ActivityFeed.tsx",
+          "values": [
+            "ActivityFeed",
+            "ActivityFeedItem"
+          ]
+        }
+      ],
       "files": [
         {
           "source": "components/expanded/activityFeed.css",
@@ -4731,6 +5512,16 @@
       },
       "parts": [
         "Alert"
+      ],
+      "supportedExports": [
+        {
+          "source": "components/alert.tsx",
+          "values": [
+            "Alert",
+            "alertVariants",
+            "arabicAlertMessages"
+          ]
+        }
       ],
       "variants": [
         "danger",
@@ -4827,6 +5618,20 @@
         "Banner",
         "BannerBoard"
       ],
+      "supportedExports": [
+        {
+          "source": "components/expanded/Banner.tsx",
+          "values": [
+            "Banner"
+          ]
+        },
+        {
+          "source": "components/expanded/BannerBoard.tsx",
+          "values": [
+            "BannerBoard"
+          ]
+        }
+      ],
       "files": [
         {
           "source": "components/expanded/banner.css",
@@ -4899,6 +5704,27 @@
         "CatalogDivider",
         "CatalogComponentsShowcase",
         "CatalogTag"
+      ],
+      "supportedExports": [
+        {
+          "source": "components/expanded/CatalogComponentsShowcase.tsx",
+          "values": [
+            "CatalogComponentsShowcase"
+          ]
+        },
+        {
+          "source": "components/expanded/CatalogDivider.tsx",
+          "values": [
+            "CatalogContentDivider",
+            "CatalogDivider"
+          ]
+        },
+        {
+          "source": "components/expanded/CatalogTag.tsx",
+          "values": [
+            "CatalogTag"
+          ]
+        }
       ],
       "files": [
         {
@@ -4999,6 +5825,16 @@
       "parts": [
         "Breadcrumbs"
       ],
+      "supportedExports": [
+        {
+          "source": "components/expanded/Breadcrumbs.tsx",
+          "values": [
+            "BreadcrumbFolderIcon",
+            "BreadcrumbHomeIcon",
+            "Breadcrumbs"
+          ]
+        }
+      ],
       "files": [
         {
           "source": "components/expanded/breadcrumbs.css",
@@ -5052,6 +5888,14 @@
       ],
       "parts": [
         "FileUpload"
+      ],
+      "supportedExports": [
+        {
+          "source": "components/expanded/FileUpload.tsx",
+          "values": [
+            "FileUpload"
+          ]
+        }
       ],
       "files": [
         {
@@ -5176,6 +6020,15 @@
         "Table",
         "DataTable"
       ],
+      "supportedExports": [
+        {
+          "source": "components/expanded/Table.tsx",
+          "values": [
+            "DataTable",
+            "Table"
+          ]
+        }
+      ],
       "files": [
         {
           "source": "components/expanded/table.css",
@@ -5284,6 +6137,15 @@
       "parts": [
         "CommandBar"
       ],
+      "supportedExports": [
+        {
+          "source": "components/expanded/CommandBar.tsx",
+          "values": [
+            "CommandBar",
+            "arabicCommandBarMessages"
+          ]
+        }
+      ],
       "rtl": {
         "inheritsDirection": true,
         "messages": "Direction controls layout only. Pass messages to localize the command bar copy and accessible names."
@@ -5378,6 +6240,14 @@
       "parts": [
         "EmptyState"
       ],
+      "supportedExports": [
+        {
+          "source": "components/expanded/EmptyState.tsx",
+          "values": [
+            "EmptyState"
+          ]
+        }
+      ],
       "sizes": [
         "default",
         "compact"
@@ -5449,6 +6319,14 @@
       "parts": [
         "OnboardingStepListItem"
       ],
+      "supportedExports": [
+        {
+          "source": "components/expanded/OnboardingStepListItem.tsx",
+          "values": [
+            "OnboardingStepListItem"
+          ]
+        }
+      ],
       "files": [
         {
           "source": "components/expanded/onboardingStepListItem.css",
@@ -5501,6 +6379,14 @@
       ],
       "parts": [
         "PageHeader"
+      ],
+      "supportedExports": [
+        {
+          "source": "components/expanded/PageHeader.tsx",
+          "values": [
+            "PageHeader"
+          ]
+        }
       ],
       "files": [
         {
@@ -5564,6 +6450,14 @@
       },
       "parts": [
         "Slideout"
+      ],
+      "supportedExports": [
+        {
+          "source": "components/expanded/Slideout.tsx",
+          "values": [
+            "Slideout"
+          ]
+        }
       ],
       "files": [
         {
@@ -5678,6 +6572,16 @@
         "Steps",
         "VerticalStepItem"
       ],
+      "supportedExports": [
+        {
+          "source": "components/expanded/Steps.tsx",
+          "values": [
+            "HorizontalStepItem",
+            "Steps",
+            "VerticalStepItem"
+          ]
+        }
+      ],
       "files": [
         {
           "source": "components/expanded/steps.css",
@@ -5741,6 +6645,18 @@
         "TabsList",
         "TabsTrigger",
         "TabsContent"
+      ],
+      "supportedExports": [
+        {
+          "source": "components/tabs.tsx",
+          "values": [
+            "Tabs",
+            "TabsContent",
+            "TabsList",
+            "TabsRoot",
+            "TabsTrigger"
+          ]
+        }
       ],
       "variants": [
         "underline",
@@ -5819,6 +6735,21 @@
         "Timeline",
         "TimelineItem",
         "TimelineShowcase"
+      ],
+      "supportedExports": [
+        {
+          "source": "components/expanded/Timeline.tsx",
+          "values": [
+            "Timeline",
+            "TimelineItem"
+          ]
+        },
+        {
+          "source": "components/expanded/TimelineShowcase.tsx",
+          "values": [
+            "TimelineShowcase"
+          ]
+        }
       ],
       "files": [
         {

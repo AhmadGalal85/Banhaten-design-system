@@ -1,0 +1,45 @@
+{
+  "description": "Small composable loading indicators with a steady Spinner and a smoother variable-arc DynamicSpinner, both inheriting text color and CSS variable sizing.",
+  "dependencies": {},
+  "parts": [
+    "Spinner",
+    "DynamicSpinner"
+  ],
+  "supportedExports": [
+    {
+      "source": "components/spinner.tsx",
+      "values": [
+        "DynamicSpinner",
+        "Spinner"
+      ]
+    }
+  ],
+  "modes": [
+    "steady",
+    "dynamic"
+  ],
+  "features": [
+    "steady arc rotation",
+    "dynamic arc length",
+    "slower continuous rotation",
+    "text color inheritance",
+    "CSS variable sizing"
+  ],
+  "files": [
+    {
+      "source": "components/spinner.tsx",
+      "target": "{{ui}}/spinner.tsx"
+    }
+  ],
+  "examples": [
+    "examples/spinner-demo.tsx"
+  ],
+  "tokens": [
+    "--bh-opacity-25",
+    "--bh-spinner-duration-dynamic",
+    "--bh-spinner-duration-steady",
+    "--bh-spinner-easing",
+    "--bh-spinner-size",
+    "--bh-spinner-stroke-width"
+  ]
+}

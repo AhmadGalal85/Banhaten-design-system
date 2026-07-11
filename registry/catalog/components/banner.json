@@ -1,0 +1,83 @@
+{
+  "description": "Expanded banner system with slim, inline action, single action, input, floating, full-width, brand, grey, brand-light, and RTL variants.",
+  "status": "expanded",
+  "dependencies": {
+    "lucide-react": "^1.17.0"
+  },
+  "registryDependencies": [
+    "button",
+    "input"
+  ],
+  "parts": [
+    "Banner",
+    "BannerBoard"
+  ],
+  "supportedExports": [
+    {
+      "source": "components/expanded/Banner.tsx",
+      "values": [
+        "Banner"
+      ]
+    },
+    {
+      "source": "components/expanded/BannerBoard.tsx",
+      "values": [
+        "BannerBoard"
+      ]
+    }
+  ],
+  "files": [
+    {
+      "source": "components/expanded/banner.css",
+      "target": "{{ui}}/expanded/banner.css"
+    },
+    {
+      "source": "components/expanded/Banner.tsx",
+      "target": "{{ui}}/expanded/Banner.tsx"
+    },
+    {
+      "source": "components/expanded/BannerBoard.tsx",
+      "target": "{{ui}}/expanded/BannerBoard.tsx"
+    }
+  ],
+  "examples": [
+    "examples/expanded/banner-demo.tsx"
+  ],
+  "tokens": [
+    "--bh-bg-brand-default",
+    "--bh-bg-brand-soft",
+    "--bh-bg-muted",
+    "--bh-border-subtle",
+    "--bh-content-default",
+    "--bh-content-inverse",
+    "--bh-content-link",
+    "--bh-content-subtle",
+    "--bh-font-family",
+    "--bh-font-weight-regular",
+    "--bh-font-weight-semibold",
+    "--bh-icon-stroke-210",
+    "--bh-icon-stroke-225",
+    "--bh-input-width",
+    "--bh-radius-xl-10",
+    "--bh-space-3xl-16",
+    "--bh-space-4xl-20",
+    "--bh-space-8xl-48",
+    "--bh-space-lg-10",
+    "--bh-space-md-8",
+    "--bh-space-xl-12",
+    "--bh-space-xs-4",
+    "--bh-space-xxs-2",
+    "--bh-space-xxxs-1",
+    "--bh-text-body-2xs-medium-font-size",
+    "--bh-text-body-2xs-medium-font-weight",
+    "--bh-text-body-2xs-medium-line-height",
+    "--bh-text-body-lg-medium-font-size",
+    "--bh-text-body-lg-medium-font-weight",
+    "--bh-text-body-lg-medium-line-height",
+    "--bh-text-body-md-medium-font-size",
+    "--bh-text-body-md-medium-font-weight",
+    "--bh-text-body-md-medium-letter-spacing",
+    "--bh-text-body-md-medium-line-height",
+    "--shadow-component-default"
+  ]
+}

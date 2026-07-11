@@ -1,0 +1,97 @@
+{
+  "description": "Tokenized native select field for platform forms, mobile fallback, lightweight option sets, validation state, helper text, and RTL layout.",
+  "dependencies": {
+    "class-variance-authority": "^0.7.1",
+    "lucide-react": "^1.17.0"
+  },
+  "registryDependencies": [
+    "label"
+  ],
+  "parts": [
+    "NativeSelect"
+  ],
+  "supportedExports": [
+    {
+      "source": "components/native-select.tsx",
+      "values": [
+        "NativeSelect",
+        "nativeSelectControlVariants",
+        "nativeSelectRootVariants"
+      ]
+    }
+  ],
+  "sizes": [
+    "md",
+    "lg"
+  ],
+  "variants": [
+    "default",
+    "soft"
+  ],
+  "states": [
+    "default",
+    "filled",
+    "error",
+    "disabled"
+  ],
+  "features": [
+    "options array",
+    "native children",
+    "label",
+    "helper text",
+    "error text"
+  ],
+  "rtl": {
+    "inheritsDirection": true,
+    "spacing": "Uses logical padding and inline-end chevron placement.",
+    "textDirection": "Label and helper copy use dir=\"auto\" through Label and helper text."
+  },
+  "files": [
+    {
+      "source": "components/native-select.tsx",
+      "target": "{{ui}}/native-select.tsx"
+    }
+  ],
+  "examples": [
+    "examples/native-select-demo.tsx"
+  ],
+  "tokens": [
+    "--bh-border-width-default",
+    "--bh-content-danger-default",
+    "--bh-content-default",
+    "--bh-content-disabled",
+    "--bh-content-subtle",
+    "--bh-icon-stroke-200",
+    "--bh-input-lg-height",
+    "--bh-input-md-height",
+    "--bh-select-field-gap",
+    "--bh-select-trigger-bg",
+    "--bh-select-trigger-bg-disabled",
+    "--bh-select-trigger-bg-soft",
+    "--bh-select-trigger-border",
+    "--bh-select-trigger-border-current",
+    "--bh-select-trigger-border-disabled",
+    "--bh-select-trigger-border-error",
+    "--bh-select-trigger-border-focus",
+    "--bh-select-trigger-icon-color",
+    "--bh-select-trigger-padding-x",
+    "--bh-select-trigger-radius",
+    "--bh-select-width",
+    "--bh-space-3xl-16",
+    "--bh-space-8xl-48",
+    "--bh-space-sm-6",
+    "--bh-space-xs-4",
+    "--bh-text-body-md-regular-font-size",
+    "--bh-text-body-md-regular-font-weight",
+    "--bh-text-body-md-regular-letter-spacing",
+    "--bh-text-body-md-regular-line-height",
+    "--bh-text-body-xs-regular-font-size",
+    "--bh-text-body-xs-regular-font-weight",
+    "--bh-text-body-xs-regular-letter-spacing",
+    "--bh-text-body-xs-regular-line-height",
+    "--shadow-component-default",
+    "--shadow-select-danger-focus-ring",
+    "--shadow-select-focus-ring",
+    "--shadow-select-trigger"
+  ]
+}

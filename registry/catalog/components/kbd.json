@@ -1,0 +1,53 @@
+{
+  "description": "Keyboard hint primitive for shortcuts, command rows, and form help text with tokenized border, soft surface, and body-xs typography.",
+  "dependencies": {
+    "class-variance-authority": "^0.7.1"
+  },
+  "parts": [
+    "Kbd"
+  ],
+  "supportedExports": [
+    {
+      "source": "components/kbd.tsx",
+      "values": [
+        "Kbd",
+        "kbdVariants"
+      ]
+    }
+  ],
+  "sizes": [
+    "sm",
+    "md"
+  ],
+  "rtl": {
+    "inheritsDirection": false,
+    "semantics": "Kbd is direction-neutral and should be paired with surrounding text labels."
+  },
+  "files": [
+    {
+      "source": "components/kbd.tsx",
+      "target": "{{ui}}/kbd.tsx"
+    }
+  ],
+  "examples": [
+    "examples/kbd-demo.tsx"
+  ],
+  "tokens": [
+    "--bh-border-default",
+    "--bh-content-subtle",
+    "--bh-font-family",
+    "--bh-interactive-soft-default",
+    "--bh-radius-md-6",
+    "--bh-space-5xl-24",
+    "--bh-space-6xl-32",
+    "--bh-space-md-8",
+    "--bh-space-sm-6",
+    "--bh-space-xs-4",
+    "--bh-space-xxs-2",
+    "--bh-text-body-xs-medium-font-size",
+    "--bh-text-body-xs-medium-font-weight",
+    "--bh-text-body-xs-medium-letter-spacing",
+    "--bh-text-body-xs-medium-line-height",
+    "--shadow-button-soft"
+  ]
+}

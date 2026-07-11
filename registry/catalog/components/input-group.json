@@ -1,0 +1,87 @@
+{
+  "description": "Grouped input shell for protocol add-ons, inline actions, prefixes, suffixes, compact field rows, and RTL-safe native input composition.",
+  "dependencies": {
+    "@radix-ui/react-slot": "^1.2.3",
+    "class-variance-authority": "^0.7.1"
+  },
+  "registryDependencies": [
+    "button"
+  ],
+  "parts": [
+    "InputGroup",
+    "InputGroupInput",
+    "InputGroupAddon",
+    "InputGroupButton"
+  ],
+  "supportedExports": [
+    {
+      "source": "components/input-group.tsx",
+      "values": [
+        "InputGroup",
+        "InputGroupAddon",
+        "InputGroupButton",
+        "InputGroupInput",
+        "inputGroupVariants"
+      ]
+    }
+  ],
+  "sizes": [
+    "md",
+    "lg"
+  ],
+  "variants": [
+    "default",
+    "soft"
+  ],
+  "states": [
+    "default",
+    "error"
+  ],
+  "rtl": {
+    "inheritsDirection": true,
+    "spacing": "Add-ons and input segments use logical borders and inherited direction.",
+    "textDirection": "Input text uses text-start so mixed Arabic and English values align naturally."
+  },
+  "files": [
+    {
+      "source": "components/input-group.tsx",
+      "target": "{{ui}}/input-group.tsx"
+    }
+  ],
+  "examples": [
+    "examples/input-group-demo.tsx"
+  ],
+  "tokens": [
+    "--bh-border-danger-strong",
+    "--bh-border-disabled",
+    "--bh-border-input",
+    "--bh-border-width-default",
+    "--bh-content-default",
+    "--bh-content-disabled",
+    "--bh-content-muted",
+    "--bh-content-subtle",
+    "--bh-input-border",
+    "--bh-input-lg-height",
+    "--bh-input-lg-padding-x",
+    "--bh-input-md-height",
+    "--bh-input-radius",
+    "--bh-input-width",
+    "--bh-interactive-input-default",
+    "--bh-interactive-input-disabled",
+    "--bh-interactive-input-soft",
+    "--bh-space-sm-6",
+    "--bh-space-xl-12",
+    "--bh-space-xs-4",
+    "--bh-text-body-md-regular-font-size",
+    "--bh-text-body-md-regular-font-weight",
+    "--bh-text-body-md-regular-letter-spacing",
+    "--bh-text-body-md-regular-line-height",
+    "--bh-text-body-sm-medium-font-size",
+    "--bh-text-body-sm-medium-font-weight",
+    "--bh-text-body-sm-medium-letter-spacing",
+    "--bh-text-body-sm-medium-line-height",
+    "--shadow-component-default",
+    "--shadow-input",
+    "--shadow-input-focus-ring"
+  ]
+}

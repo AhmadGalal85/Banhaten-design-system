@@ -1,0 +1,43 @@
+{
+  "description": "Radix ScrollArea wrapper with tokenized viewport, scrollbar, thumb, and corner styling for bounded panels and menus.",
+  "dependencies": {
+    "@radix-ui/react-scroll-area": "^1.2.13"
+  },
+  "parts": [
+    "ScrollArea",
+    "ScrollBar"
+  ],
+  "supportedExports": [
+    {
+      "source": "components/scroll-area.tsx",
+      "values": [
+        "ScrollArea",
+        "ScrollBar"
+      ]
+    }
+  ],
+  "features": [
+    "vertical scrollbar",
+    "horizontal scrollbar",
+    "viewport clipping"
+  ],
+  "rtl": {
+    "inheritsDirection": true,
+    "spacing": "Viewport content should use logical padding so scrollable regions mirror with document direction."
+  },
+  "files": [
+    {
+      "source": "components/scroll-area.tsx",
+      "target": "{{ui}}/scroll-area.tsx"
+    }
+  ],
+  "examples": [
+    "examples/scroll-area-demo.tsx"
+  ],
+  "tokens": [
+    "--bh-border-default",
+    "--bh-radius-full",
+    "--bh-space-lg-10",
+    "--bh-space-xxs-2"
+  ]
+}

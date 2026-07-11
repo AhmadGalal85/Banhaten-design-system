@@ -1,0 +1,52 @@
+{
+  "description": "Radix HoverCard-backed preview surface for rich hover and focus context with tokenized raised content.",
+  "dependencies": {
+    "@radix-ui/react-hover-card": "^1.1.18"
+  },
+  "parts": [
+    "HoverCard",
+    "HoverCardTrigger",
+    "HoverCardContent",
+    "HoverCardPortal"
+  ],
+  "supportedExports": [
+    {
+      "source": "components/hover-card.tsx",
+      "values": [
+        "HoverCard",
+        "HoverCardContent",
+        "HoverCardPortal",
+        "HoverCardTrigger"
+      ]
+    }
+  ],
+  "features": [
+    "hover preview",
+    "focus preview",
+    "open delay",
+    "close delay"
+  ],
+  "rtl": {
+    "inheritsDirection": true,
+    "textDirection": "Content inherits direction and uses logical text alignment."
+  },
+  "files": [
+    {
+      "source": "components/hover-card.tsx",
+      "target": "{{ui}}/hover-card.tsx"
+    }
+  ],
+  "examples": [
+    "examples/hover-card-demo.tsx"
+  ],
+  "tokens": [
+    "--bh-bg-raised",
+    "--bh-content-default",
+    "--bh-radius-2xl-12",
+    "--bh-space-18xl-320",
+    "--bh-space-3xl-16",
+    "--bh-space-md-8",
+    "--bh-z-popover",
+    "--shadow-popover"
+  ]
+}

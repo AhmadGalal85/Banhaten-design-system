@@ -1,0 +1,53 @@
+{
+  "description": "react-resizable-panels-backed split pane primitive with horizontal and vertical panel groups plus tokenized resize handle.",
+  "dependencies": {
+    "lucide-react": "^1.17.0",
+    "react-resizable-panels": "^4.12.1"
+  },
+  "parts": [
+    "ResizablePanelGroup",
+    "ResizablePanel",
+    "ResizableHandle"
+  ],
+  "supportedExports": [
+    {
+      "source": "components/resizable.tsx",
+      "values": [
+        "ResizableHandle",
+        "ResizablePanel",
+        "ResizablePanelGroup"
+      ]
+    }
+  ],
+  "features": [
+    "horizontal panels",
+    "vertical panels",
+    "keyboard resize handle"
+  ],
+  "rtl": {
+    "inheritsDirection": true,
+    "layout": "Panel order follows DOM order; use logical shell layout for RTL workspaces."
+  },
+  "files": [
+    {
+      "source": "components/resizable.tsx",
+      "target": "{{ui}}/resizable.tsx"
+    }
+  ],
+  "examples": [
+    "examples/resizable-demo.tsx"
+  ],
+  "tokens": [
+    "--bh-bg-raised",
+    "--bh-border-subtle",
+    "--bh-border-width-default",
+    "--bh-content-muted",
+    "--bh-radius-full",
+    "--bh-space-3xl-16",
+    "--bh-space-4xl-20",
+    "--bh-space-5xl-24",
+    "--bh-space-6xl-32",
+    "--bh-z-raised",
+    "--shadow-button-focus"
+  ]
+}

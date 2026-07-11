@@ -1,0 +1,130 @@
+{
+  "description": "Token-built popover primitive with click, focus, and hover-capable triggers, positioned content, optional arrow, alignment and offset controls, close affordance, small to large surfaces, and RTL-safe composition.",
+  "dependencies": {
+    "@radix-ui/react-popover": "^1.1.19",
+    "class-variance-authority": "^0.7.1",
+    "lucide-react": "^1.17.0"
+  },
+  "parts": [
+    "Popover",
+    "PopoverRoot",
+    "PopoverAnchor",
+    "PopoverTrigger",
+    "PopoverContent",
+    "PopoverHeader",
+    "PopoverTitle",
+    "PopoverDescription",
+    "PopoverBody",
+    "PopoverFooter",
+    "PopoverClose"
+  ],
+  "supportedExports": [
+    {
+      "source": "components/popover.tsx",
+      "values": [
+        "Popover",
+        "PopoverAnchor",
+        "PopoverBody",
+        "PopoverClose",
+        "PopoverContent",
+        "PopoverDescription",
+        "PopoverFooter",
+        "PopoverHeader",
+        "PopoverRoot",
+        "PopoverTitle",
+        "PopoverTrigger",
+        "popoverContentVariants"
+      ]
+    }
+  ],
+  "sides": [
+    "top",
+    "right",
+    "bottom",
+    "left"
+  ],
+  "alignments": [
+    "start",
+    "center",
+    "end"
+  ],
+  "sizes": [
+    "sm",
+    "md",
+    "lg",
+    "auto"
+  ],
+  "offsets": [
+    "tight",
+    "default",
+    "loose"
+  ],
+  "features": [
+    "filter popover",
+    "settings popover",
+    "actions popover",
+    "focus trigger",
+    "text link trigger",
+    "icon button trigger",
+    "optional arrow",
+    "RTL"
+  ],
+  "rtl": {
+    "inheritsDirection": true,
+    "alignment": "Top and bottom alignments use logical start/end so the panel edge and arrow align correctly in LTR and RTL.",
+    "spacing": "Uses logical layout and Banhaten spacing tokens for headers, bodies, footers, arrows, and trigger gaps.",
+    "textDirection": "Title and description slots use dir=\"auto\" while product content can inherit the nearest direction."
+  },
+  "files": [
+    {
+      "source": "components/popover.tsx",
+      "target": "{{ui}}/popover.tsx"
+    }
+  ],
+  "examples": [
+    "examples/popover-demo.tsx"
+  ],
+  "tokens": [
+    "--bh-content-default",
+    "--bh-content-disabled",
+    "--bh-content-subtle",
+    "--bh-control-default",
+    "--bh-font-family",
+    "--bh-icon-stroke-200",
+    "--bh-interactive-ghost-hover",
+    "--bh-popover-arrow-depth",
+    "--bh-popover-arrow-width",
+    "--bh-popover-bg",
+    "--bh-popover-body-gap",
+    "--bh-popover-border",
+    "--bh-popover-close-icon-size",
+    "--bh-popover-close-size",
+    "--bh-popover-content-gap",
+    "--bh-popover-footer-gap",
+    "--bh-popover-header-gap",
+    "--bh-popover-lg-width",
+    "--bh-popover-max-width",
+    "--bh-popover-md-width",
+    "--bh-popover-offset",
+    "--bh-popover-offset-default",
+    "--bh-popover-offset-loose",
+    "--bh-popover-offset-tight",
+    "--bh-popover-padding",
+    "--bh-popover-radius",
+    "--bh-popover-sm-width",
+    "--bh-popover-trigger-gap",
+    "--bh-radius-full",
+    "--bh-text-base-letter-spacing",
+    "--bh-text-body-sm-medium-font-size",
+    "--bh-text-body-sm-medium-font-weight",
+    "--bh-text-body-sm-medium-letter-spacing",
+    "--bh-text-body-sm-medium-line-height",
+    "--bh-text-body-xs-regular-font-size",
+    "--bh-text-body-xs-regular-font-weight",
+    "--bh-text-body-xs-regular-letter-spacing",
+    "--bh-text-body-xs-regular-line-height",
+    "--bh-z-popover",
+    "--shadow-button-focus",
+    "--shadow-popover"
+  ]
+}

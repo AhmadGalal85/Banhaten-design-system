@@ -1,0 +1,92 @@
+{
+  "description": "Figma Attribute Card primitive for semantic description lists, key-value rows, detail cards, status values, copyable values, loading rows, two-column summaries, and RTL-safe layouts.",
+  "dependencies": {
+    "class-variance-authority": "^0.7.1"
+  },
+  "parts": [
+    "AttributeCard",
+    "AttributeHeader",
+    "AttributeList",
+    "AttributeItem",
+    "AttributeLabel",
+    "AttributeValue"
+  ],
+  "supportedExports": [
+    {
+      "source": "components/attribute.tsx",
+      "values": [
+        "AttributeCard",
+        "AttributeHeader",
+        "AttributeItem",
+        "AttributeLabel",
+        "AttributeList",
+        "AttributeValue",
+        "attributeCardVariants",
+        "attributeHeaderVariants",
+        "attributeItemVariants",
+        "attributeLabelVariants",
+        "attributeListVariants",
+        "attributeValueVariants"
+      ]
+    }
+  ],
+  "layouts": [
+    "inline",
+    "end",
+    "stacked",
+    "two-column"
+  ],
+  "densities": [
+    "compact",
+    "default",
+    "comfortable"
+  ],
+  "rtl": {
+    "inheritsDirection": true,
+    "layout": "Uses logical text alignment and inherited direction so label and value columns mirror naturally.",
+    "textDirection": "String labels and values use dir=\"auto\" wrappers while custom slots can control their own direction.",
+    "composition": "Rows accept ReactNode values, so badges, buttons, links, progress bars, skeletons, files, and custom content can be composed from existing Banhaten primitives."
+  },
+  "files": [
+    {
+      "source": "components/attribute.tsx",
+      "target": "{{ui}}/attribute.tsx"
+    }
+  ],
+  "examples": [
+    "examples/attribute-demo.tsx"
+  ],
+  "tokens": [
+    "--bh-attribute-header-icon-size",
+    "--bh-attribute-header-icon-size-lg",
+    "--bh-attribute-label-width",
+    "--bh-bg-default",
+    "--bh-bg-neutral-soft",
+    "--bh-border-subtle",
+    "--bh-content-default",
+    "--bh-content-subtle",
+    "--bh-radius-2xl-12",
+    "--bh-radius-full",
+    "--bh-radius-lg-8",
+    "--bh-space-3xl-16",
+    "--bh-space-4xl-20",
+    "--bh-space-5xl-24",
+    "--bh-space-6xl-32",
+    "--bh-space-md-8",
+    "--bh-space-sm-6",
+    "--bh-space-xl-12",
+    "--bh-space-xs-4",
+    "--bh-text-body-md-medium-font-size",
+    "--bh-text-body-md-medium-font-weight",
+    "--bh-text-body-md-medium-letter-spacing",
+    "--bh-text-body-md-medium-line-height",
+    "--bh-text-body-md-regular-font-size",
+    "--bh-text-body-md-regular-font-weight",
+    "--bh-text-body-md-regular-letter-spacing",
+    "--bh-text-body-md-regular-line-height",
+    "--bh-text-heading-sm-medium-font-size",
+    "--bh-text-heading-sm-medium-font-weight",
+    "--bh-text-heading-sm-medium-letter-spacing",
+    "--bh-text-heading-sm-medium-line-height"
+  ]
+}

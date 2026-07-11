@@ -1,0 +1,58 @@
+{
+  "description": "Expanded onboarding step list item with finished, active, and inactive progress states for compact setup flows in LTR and RTL.",
+  "status": "expanded",
+  "dependencies": {
+    "lucide-react": "^1.17.0"
+  },
+  "parts": [
+    "OnboardingStepListItem"
+  ],
+  "supportedExports": [
+    {
+      "source": "components/expanded/OnboardingStepListItem.tsx",
+      "values": [
+        "OnboardingStepListItem"
+      ]
+    }
+  ],
+  "files": [
+    {
+      "source": "components/expanded/onboardingStepListItem.css",
+      "target": "{{ui}}/expanded/onboardingStepListItem.css"
+    },
+    {
+      "source": "components/expanded/OnboardingStepListItem.tsx",
+      "target": "{{ui}}/expanded/OnboardingStepListItem.tsx"
+    }
+  ],
+  "examples": [
+    "examples/expanded/onboarding-step-demo.tsx"
+  ],
+  "tokens": [
+    "--bh-bg-raised",
+    "--bh-border-brand-strong",
+    "--bh-border-default",
+    "--bh-content-brand-default",
+    "--bh-content-default",
+    "--bh-content-subtle",
+    "--bh-content-success-default",
+    "--bh-control-default",
+    "--bh-font-family",
+    "--bh-icon-stroke-225",
+    "--bh-space-17xl-288",
+    "--bh-space-2xl-14",
+    "--bh-space-4xl-20",
+    "--bh-space-5xl-24",
+    "--bh-space-7xl-40",
+    "--bh-space-lg-10",
+    "--bh-space-md-8",
+    "--bh-space-xl-12",
+    "--bh-space-xxs-2",
+    "--bh-space-xxxs-1",
+    "--bh-text-body-md-medium-font-size",
+    "--bh-text-body-md-medium-font-weight",
+    "--bh-text-body-md-medium-letter-spacing",
+    "--bh-text-body-md-medium-line-height",
+    "--shadow-component-default"
+  ]
+}

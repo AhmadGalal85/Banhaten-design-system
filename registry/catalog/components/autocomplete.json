@@ -1,0 +1,84 @@
+{
+  "description": "Composable autocomplete and combobox field built from Banhaten Input, Select menu items, and Tag selections with filtering, single or multiple selection, keyboard navigation, error/disabled states, and RTL-safe layout.",
+  "dependencies": {
+    "lucide-react": "^1.17.0"
+  },
+  "registryDependencies": [
+    "input",
+    "popover",
+    "select",
+    "tag"
+  ],
+  "parts": [
+    "Autocomplete"
+  ],
+  "supportedExports": [
+    {
+      "source": "components/autocomplete.tsx",
+      "values": [
+        "Autocomplete",
+        "defaultFilterOptions"
+      ]
+    }
+  ],
+  "modes": [
+    "single",
+    "multiple"
+  ],
+  "states": [
+    "default",
+    "filled",
+    "error",
+    "disabled"
+  ],
+  "variants": [
+    "default",
+    "soft"
+  ],
+  "sizes": [
+    "md",
+    "lg"
+  ],
+  "features": [
+    "filtering",
+    "keyboard navigation",
+    "controlled value",
+    "controlled input value",
+    "controlled open state",
+    "selected tags",
+    "empty state"
+  ],
+  "rtl": {
+    "inheritsDirection": true,
+    "composition": "Uses the existing Input field, Select menu and menu item rows, and Tag chips instead of introducing new visual primitives.",
+    "spacing": "Uses logical positioning, logical gaps, and inherited direction so the input, menu rows, checks, helper text, and selected tags mirror naturally.",
+    "textDirection": "Labels, option text, helper text, and tag labels use dir=\"auto\" through the composed primitives."
+  },
+  "files": [
+    {
+      "source": "components/autocomplete.tsx",
+      "target": "{{ui}}/autocomplete.tsx"
+    }
+  ],
+  "examples": [
+    "examples/autocomplete-demo.tsx"
+  ],
+  "tokens": [
+    "--bh-autocomplete-menu-max-height",
+    "--bh-content-subtle",
+    "--bh-icon-stroke-225",
+    "--bh-input-icon-size",
+    "--bh-input-width",
+    "--bh-select-item-hover-bg",
+    "--bh-select-item-padding-x",
+    "--bh-select-menu-width",
+    "--bh-select-width",
+    "--bh-space-18xl-320",
+    "--bh-space-md-8",
+    "--bh-space-xs-4",
+    "--bh-text-body-sm-regular-font-size",
+    "--bh-text-body-sm-regular-font-weight",
+    "--bh-text-body-sm-regular-letter-spacing",
+    "--bh-text-body-sm-regular-line-height"
+  ]
+}

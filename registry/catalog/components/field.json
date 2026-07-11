@@ -1,0 +1,86 @@
+{
+  "description": "Accessible form field composition with label, control slot, description, error message, grouped fields, fieldsets, validation state, and responsive or horizontal layout.",
+  "dependencies": {
+    "@radix-ui/react-slot": "^1.2.3"
+  },
+  "registryDependencies": [
+    "label"
+  ],
+  "parts": [
+    "Field",
+    "FieldLabel",
+    "FieldControl",
+    "FieldDescription",
+    "FieldError",
+    "FieldGroup",
+    "FieldSet",
+    "FieldLegend",
+    "FieldContent"
+  ],
+  "supportedExports": [
+    {
+      "source": "components/field.tsx",
+      "values": [
+        "Field",
+        "FieldContent",
+        "FieldControl",
+        "FieldDescription",
+        "FieldError",
+        "FieldGroup",
+        "FieldLabel",
+        "FieldLegend",
+        "FieldSet"
+      ]
+    }
+  ],
+  "orientations": [
+    "vertical",
+    "horizontal",
+    "responsive"
+  ],
+  "states": [
+    "default",
+    "invalid",
+    "disabled"
+  ],
+  "features": [
+    "generated ids",
+    "control slot",
+    "description text",
+    "error text",
+    "field groups",
+    "validation mapping"
+  ],
+  "rtl": {
+    "inheritsDirection": true,
+    "layout": "Vertical, horizontal, and responsive layouts use CSS grid and logical text alignment so field rows mirror naturally.",
+    "textDirection": "Labels, descriptions, and errors use dir=\"auto\" through Label and field text parts.",
+    "semantics": "FieldControl wires the generated control id, invalid state, disabled announcement, and description/error ids into the child control."
+  },
+  "files": [
+    {
+      "source": "components/field.tsx",
+      "target": "{{ui}}/field.tsx"
+    }
+  ],
+  "examples": [
+    "examples/field-demo.tsx"
+  ],
+  "tokens": [
+    "--bh-content-danger-default",
+    "--bh-content-default",
+    "--bh-content-subtle",
+    "--bh-space-17xl-288",
+    "--bh-space-3xl-16",
+    "--bh-space-md-8",
+    "--bh-space-xs-4",
+    "--bh-text-body-md-semibold-font-size",
+    "--bh-text-body-md-semibold-font-weight",
+    "--bh-text-body-md-semibold-letter-spacing",
+    "--bh-text-body-md-semibold-line-height",
+    "--bh-text-body-xs-regular-font-size",
+    "--bh-text-body-xs-regular-font-weight",
+    "--bh-text-body-xs-regular-letter-spacing",
+    "--bh-text-body-xs-regular-line-height"
+  ]
+}
