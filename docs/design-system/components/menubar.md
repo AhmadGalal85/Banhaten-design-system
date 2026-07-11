@@ -47,10 +47,12 @@ Open the live component page or run `npx banhaten docs menubar` to inspect sourc
 <!-- registry-contract:start -->
 ## Registry Contract
 
-This table is generated from `registry/index.json`; edit the registry contract, not this table.
+This table is generated from `registry/index.json`; edit the component-owned source under `registry/catalog/components/`, not this table or the compiled index.
+`supportedExports` is the exhaustive runtime import contract grouped by source module. `parts` is an ordered, non-exhaustive anatomy list.
 
 | Field | Values |
 | --- | --- |
+| `supportedExports` | `components/menubar.tsx: Menubar, MenubarCheckboxItem, MenubarContent, MenubarGroup, MenubarItem, MenubarLabel, MenubarMenu, MenubarPortal, MenubarRadioGroup, MenubarRadioItem, MenubarSeparator, MenubarShortcut, MenubarSub, MenubarTrigger` |
 | `parts` | `Menubar`, `MenubarMenu`, `MenubarTrigger`, `MenubarContent`, `MenubarItem`, `MenubarCheckboxItem`, `MenubarRadioItem`, `MenubarLabel`, `MenubarSeparator`, `MenubarShortcut` |
 | `registryDependencies` | None |
 | `features` | `top menu`, `keyboard navigation`, `checkbox items`, `radio items`, `shortcuts` |

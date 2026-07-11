@@ -93,7 +93,12 @@ Keep product-specific composition outside generated files when possible. Use loc
 
 Every component must style through Banhaten CSS variables, component aliases, or documented exception-ledger values. Raw colors, pixel values, opacity utilities, z-index utilities, durations, and shadow literals are blocked by the component token check.
 
-Structured token values and aliases are authored in `tokens/banhaten.tokens.json`. Tailwind mappings, keyframes, global and accessibility rules, and typography utilities are authored in `tokens/banhaten.utilities.css`. `registry/styles/globals.css` is generated from those two sources and must not be edited directly.
+Structured token values and aliases are authored in the owned fragments under
+`tokens/source/`; `tokens/banhaten.tokens.json` is their compiled publication
+artifact. Tailwind mappings, keyframes, global and accessibility rules, and
+typography utilities are authored in `tokens/banhaten.utilities.css`.
+`registry/styles/globals.css` is generated from the compiled token catalog and
+the utility source; neither generated file should be edited directly.
 
 Token modes:
 
@@ -117,16 +122,30 @@ Typography utilities are generated as `.bh-text-*` classes and map directly to t
 
 ## Registry Formats
 
-Banhaten maintains two registry artifacts:
+Banhaten maintains component-owned registry sources and two compiled
+publication artifacts:
 
-- `registry/index.json` is the Banhaten source of truth used by the Banhaten CLI. It includes rich metadata for RTL behavior, parts, examples, files, and dependencies.
+- `registry/catalog/components/<id>.json` owns each component contract, while
+  `registry/catalog/base.json` and `manifest.json` own the shared contract and
+  publication order.
+- `registry/index.json` is the compiled Banhaten artifact used by the CLI. It
+  includes an exhaustive, module-aware `supportedExports` runtime contract plus
+  non-exhaustive `parts` anatomy, RTL behavior, examples, files, and
+  dependencies.
 - `registry.json` is a generated shadcn-compatible export for tools that expect the public shadcn registry schema.
 
-Regenerate the shadcn-compatible export after registry changes:
+Compile both registry publication artifacts after authored catalog changes:
 
 ```bash
 npm run registry:export
 ```
+
+`supportedExports` is checked against the installed TypeScript modules during
+`npm run registry:check`; a renamed, moved, added, or removed runtime export
+fails the release gate. Run `npm run registry:exports` only after reviewing an
+intentional public runtime API change. Type-only exports are outside this
+manifest. `parts` remains an ordered composition aid and does not claim API
+completeness.
 
 ## Documentation
 

@@ -29,7 +29,7 @@ The implementation follows the Figma component at `Design system 3.0 Copy / Tabs
 
 ## Token Contract
 
-The component consumes Banhaten semantic tokens and component aliases. Do not hard-code Figma fallback literals in component source; promote any Figma value into `tokens/banhaten.tokens.json` as a `--bh-*` token or alias first.
+The component consumes Banhaten semantic tokens and component aliases. Do not hard-code Figma fallback literals in component source; promote any Figma value into its owned `tokens/source/` fragment as a `--bh-*` token or alias first.
 
 - Backgrounds: `--bh-bg-neutral-subtle`, `--bh-bg-default`
 - Borders: `--bh-border-default`

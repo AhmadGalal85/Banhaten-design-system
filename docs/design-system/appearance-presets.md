@@ -131,7 +131,12 @@ The design system should use semantic tokens instead of importing naming pattern
 
 Components consume semantic tokens and component-scoped aliases. They must not hard-code preset-specific values or Figma fallback literals in component source.
 
-If a Figma reference exposes a literal color, size, radius, shadow, or opacity, promote it into the structured token contract or a component-level `--bh-*` alias in `tokens/banhaten.tokens.json`, then consume that token from the component. Reserve `tokens/banhaten.utilities.css` for authored global CSS that cannot be represented as token data. Component docs may record Figma references for audit and QA, but those literals are not implementation fallbacks.
+If a Figma reference exposes a literal color, size, radius, shadow, or opacity,
+promote it into the appropriate owned fragment under `tokens/source/`, then
+consume that token from the component. Reserve `tokens/banhaten.utilities.css`
+for authored global CSS that cannot be represented as token data. Component
+docs may record Figma references for audit and QA, but those literals are not
+implementation fallbacks.
 
 Good:
 

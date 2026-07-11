@@ -40,7 +40,9 @@ The only intentionally unresolved visual exception is color contrast. Source col
 ### Colors and tokens
 
 - Preserved every requested source color value and moved all failing combinations into the generated Color Contrast report.
-- Consolidated system, typography, effects, component variables, dark effects, and scoped aliases into `tokens/banhaten.tokens.json`.
+- Split system, typography, effects, component variables, dark effects, and
+  scoped aliases into owned `tokens/source/` fragments that compile to
+  `tokens/banhaten.tokens.json`.
 - Generated live `var(...)` alias graphs rather than flattened semantic values and verified custom-property closure.
 - Added named categorical chart semantics, spinner/skeleton/motion tokens, exact icon stroke tokens, Item tokens, default border/transition wiring, reduced motion, and forced-color focus rules.
 - Generated exact component token metadata from source. All 67 registry components have non-empty token contracts.

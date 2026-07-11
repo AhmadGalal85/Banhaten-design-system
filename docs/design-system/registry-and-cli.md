@@ -1,13 +1,31 @@
 # Registry And CLI
 
-Banhaten publishes two registry shapes.
+Banhaten maintains one authored registry catalog and publishes two compiled
+registry shapes.
 
 | Artifact | Purpose |
 | --- | --- |
-| `registry/index.json` | Banhaten source of truth for the Banhaten CLI. Includes rich metadata for files, examples, dependencies, parts, RTL behavior, and design-system capabilities. |
+| `registry/catalog/` | Authored base and component-owned contracts plus the intentional publication order. |
+| `registry/index.json` | Compiled artifact consumed by the Banhaten CLI. Includes exhaustive module-aware runtime exports, non-exhaustive composition parts, files, examples, dependencies, RTL behavior, and design-system capabilities. |
 | `registry.json` | Generated shadcn-compatible export for tools that expect `https://ui.shadcn.com/schema/registry.json`. |
 
-Run `npm run registry:export` after editing `registry/index.json`.
+Edit `registry/catalog/components/<id>.json` for a component or
+`registry/catalog/base.json` for shared installation metadata, then run
+`npm run registry:export` to compile `registry/index.json` and `registry.json`.
+
+`npm run package:check` verifies the actual npm tarball rather than the
+worktree: it extracts the archive, derives every required registry source and
+example from the packed index, checks byte-for-byte closure, then runs the
+packed CLI and installs the full component catalog into a clean project.
+
+Each component groups its exhaustive runtime value API under
+`supportedExports`, keyed by the exact registry source module that owns the
+installed import path. The release gate resolves those modules with TypeScript
+and rejects missing, stale, moved, type-only, or newly unlisted runtime values.
+Run `npm run registry:exports` only after reviewing an intentional runtime API
+change. The separate `parts` list is ordered component anatomy for examples and
+composition; it is deliberately non-exhaustive and every part must resolve to a
+supported runtime export.
 
 ## Generated Files
 
@@ -28,7 +46,7 @@ npx banhaten docs button
 npx banhaten view button
 ```
 
-The CLI resolves one package-manager root before printing dependency install hints. Dependency requirements use `semver` containment rather than range overlap: already-narrow consumer ranges are preserved, broader ranges are narrowed only when the complete Banhaten range fits inside them, and partial/disjoint or non-semver declarations stop atomically. A narrowed manifest always produces an install hint; an unchanged manifest suppresses that action only when bounded installed packages and a supported npm lock agree. Other lock formats remain conservative and are reconciled by their selected package manager.
+The CLI resolves one unambiguous package-manager root before printing dependency install hints. Dependency requirements use `semver` containment rather than range overlap: already-narrow consumer ranges are preserved, broader ranges are narrowed only when the complete Banhaten range fits inside them, and partial/disjoint or non-semver declarations stop atomically. A narrowed manifest always produces an install hint; an unchanged manifest suppresses that action only when bounded installed packages and a supported npm lock agree. Other lock formats remain conservative and are reconciled by their selected package manager.
 
 ## Schema Files
 

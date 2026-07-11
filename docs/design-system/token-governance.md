@@ -3,7 +3,8 @@
 Banhaten components must be built from Banhaten tokens. Component source may use:
 
 - Generated `--bh-*` semantic tokens.
-- System, typography, effect, and component variables in the canonical `cssVariables` section of `tokens/banhaten.tokens.json`.
+- System, typography, effect, and component variables compiled from their owned
+  fragments under `tokens/source/` into the published `cssVariables` contract.
 - shadcn alias bridge variables such as `--background`, `--foreground`, and `--ring` only when they point back to Banhaten tokens.
 - Documented exception-ledger values when the value is external, brand-owned, or required by a third-party primitive API.
 
@@ -18,7 +19,13 @@ Do not add raw component styling literals directly to `registry/components`:
 
 `npm run tokens:check` enforces the generated CSS contract and component token usage.
 
-Structured tokens and aliases are authored in `tokens/banhaten.tokens.json`. Authored Tailwind mappings, keyframes, global and accessibility rules, and typography utilities live in `tokens/banhaten.utilities.css`. The distributable `registry/styles/globals.css` is output-only and is regenerated from those two canonical sources.
+Structured tokens and aliases are authored in the domain and component-owned
+fragments under `tokens/source/`. `tokens/banhaten.tokens.json` is output-only
+and deterministically compiled from that manifest. Authored Tailwind mappings,
+keyframes, global and accessibility rules, and typography utilities live in
+`tokens/banhaten.utilities.css`. The distributable
+`registry/styles/globals.css` is regenerated from the compiled token catalog and
+that authored CSS source.
 
 The generator emits the complete default-theme graph once, then emits only declarations whose values differ for each alternate theme. Dark mode and alternate themes inherit unchanged scoped aliases through the cascade. This keeps the live graph auditable without duplicating identical declarations.
 

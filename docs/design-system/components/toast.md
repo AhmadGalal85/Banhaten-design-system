@@ -58,11 +58,13 @@ Open the live component page or run `npx banhaten docs toast` to inspect source 
 <!-- registry-contract:start -->
 ## Registry Contract
 
-This table is generated from `registry/index.json`; edit the registry contract, not this table.
+This table is generated from `registry/index.json`; edit the component-owned source under `registry/catalog/components/`, not this table or the compiled index.
+`supportedExports` is the exhaustive runtime import contract grouped by source module. `parts` is an ordered, non-exhaustive anatomy list.
 
 | Field | Values |
 | --- | --- |
-| `parts` | `Toaster`, `toast` |
+| `supportedExports` | `components/toast.tsx: Toaster, toast` |
+| `parts` | `Toaster` |
 | `registryDependencies` | None |
 | `features` | `semantic shortcuts`, `action slot`, `close button`, `logical placement`, `toast promise support` |
 | `intents` | `default`, `success`, `danger`, `warning`, `info` |

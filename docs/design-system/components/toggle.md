@@ -81,10 +81,12 @@ This component relies on `@radix-ui/react-switch` for its base accessibility beh
 <!-- registry-contract:start -->
 ## Registry Contract
 
-This table is generated from `registry/index.json`; edit the registry contract, not this table.
+This table is generated from `registry/index.json`; edit the component-owned source under `registry/catalog/components/`, not this table or the compiled index.
+`supportedExports` is the exhaustive runtime import contract grouped by source module. `parts` is an ordered, non-exhaustive anatomy list.
 
 | Field | Values |
 | --- | --- |
+| `supportedExports` | `components/toggle.tsx: Toggle, ToggleField, toggleFieldVariants, toggleVariants` |
 | `parts` | `Toggle`, `ToggleField` |
 | `registryDependencies` | None |
 | `features` | `optional handle icons`, `leading label`, `trailing label`, `supporting text` |

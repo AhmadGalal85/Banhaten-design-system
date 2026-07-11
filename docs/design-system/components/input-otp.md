@@ -57,10 +57,12 @@ Open the live component page or run `npx banhaten docs input-otp` to inspect sou
 <!-- registry-contract:start -->
 ## Registry Contract
 
-This table is generated from `registry/index.json`; edit the registry contract, not this table.
+This table is generated from `registry/index.json`; edit the component-owned source under `registry/catalog/components/`, not this table or the compiled index.
+`supportedExports` is the exhaustive runtime import contract grouped by source module. `parts` is an ordered, non-exhaustive anatomy list.
 
 | Field | Values |
 | --- | --- |
+| `supportedExports` | `components/input-otp.tsx: InputOTP, InputOTPSeparator` |
 | `parts` | `InputOTP`, `InputOTPSeparator` |
 | `registryDependencies` | `input` |
 | `features` | `controlled value`, `uncontrolled value`, `paste distribution`, `hidden form value`, `masked slots`, `custom length`, `custom grouping` |

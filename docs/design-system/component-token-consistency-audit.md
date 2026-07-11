@@ -16,7 +16,11 @@ This audit is focused on whether component color, spacing, sizing, radius, typog
 
 Current automated coverage:
 
-- `scripts/generate-token-css.mjs` reads every system, typography, effect, and component variable from the canonical `cssVariables` section of `tokens/banhaten.tokens.json`, combines them with the explicit authored CSS source in `tokens/banhaten.utilities.css`, and emits `registry/styles/globals.css` without reading that generated output as input.
+- The token catalog compiler merges the owned `tokens/source/` fragments into
+  `tokens/banhaten.tokens.json`; `scripts/generate-token-css.mjs` combines that
+  compiled contract with `tokens/banhaten.utilities.css` and emits
+  `registry/styles/globals.css` without reading either generated output as an
+  authored input.
 - `scripts/check-token-css-reproducibility.mjs` runs the generator in a clean temporary tree with no previous `globals.css` and verifies equivalent generated content after line-ending normalization.
 - `scripts/check-token-contract.mjs` verifies those component aliases exist in the generated CSS.
 - `scripts/check-component-token-usage.mjs` scans `registry/components` for raw component-source values.
@@ -26,7 +30,8 @@ Current automated coverage:
 
 The component library is mostly token-consistent now. The major items from the previous audit have been completed:
 
-- Component aliases are centralized in `tokens/banhaten.tokens.json`; JavaScript no longer carries a second token source.
+- Component aliases have explicit owners under `tokens/source/` and compile into
+  one publication artifact; JavaScript no longer carries a second token source.
 - Tailwind mappings, keyframes, global rules, accessibility rules, and typography utilities are authored in `tokens/banhaten.utilities.css`; generated CSS is output-only.
 - Generated CSS is current.
 - Component aliases are contract-checked.
@@ -60,7 +65,10 @@ Recommended pattern target:
 
 ### P2: Create A Formal Exception Ledger For Non-Token Literals In Alias Source
 
-Raw contract values inside `tokens/banhaten.tokens.json` are no longer leaking into component source. Intentional external or Figma-specific values carry a type and stay reviewable in the canonical contract so future cleanup does not accidentally erase brand/media fidelity.
+Raw contract values in the authored token fragments are no longer leaking into
+component source. Intentional external or Figma-specific values carry a type and
+stay reviewable under their canonical owner so future cleanup does not
+accidentally erase brand/media fidelity.
 
 Document as approved exceptions or promote into a clearer token group:
 
