@@ -8,25 +8,94 @@ on:
       - master
 
 jobs:
-  cli-engine-floor:
+  node-compatibility:
+    name: Node ${{ matrix.node }} packed CLI
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node:
+          - 18.18.0
+          - 20
+          - 22
 
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Set up minimum Node.js
+      - name: Set up Node.js ${{ matrix.node }}
         uses: actions/setup-node@v4
         with:
-          node-version: 18.18
+          node-version: ${{ matrix.node }}
           cache: npm
           cache-dependency-path: package-lock.json
 
       - name: Install root dependencies
         run: npm ci
 
-      - name: Test CLI on minimum Node.js
+      - name: Test CLI
         run: npm run cli:test
+
+      - name: Verify packed artifact
+        run: npm run package:check
+
+  react-compatibility:
+    name: React ${{ matrix.react }} packed registry
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - react: 18.2
+            react-version: 18.2.0
+            react-dom-version: 18.2.0
+            react-types-version: 18.2.79
+            react-dom-types-version: 18.2.25
+          - react: 19.0
+            react-version: 19.0.0
+            react-dom-version: 19.0.0
+            react-types-version: 19.0.0
+            react-dom-types-version: 19.0.0
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            playground/package-lock.json
+
+      - name: Install root dependencies
+        run: npm ci
+
+      - name: Install playground dependencies
+        run: npm --prefix playground ci --include=dev --include=optional
+
+      - name: Select React ${{ matrix.react }} compatibility floor
+        run: >-
+          node scripts/select-react-compatibility.mjs
+          --react ${{ matrix.react-version }}
+          --react-dom ${{ matrix.react-dom-version }}
+          --react-types ${{ matrix.react-types-version }}
+          --react-dom-types ${{ matrix.react-dom-types-version }}
+
+      - name: Verify selected React versions
+        working-directory: playground
+        run: npm ls react react-dom @types/react @types/react-dom --all
+
+      - name: Compile packed registry against React ${{ matrix.react }}
+        run: >-
+          node scripts/check-isolated-registry-installs.mjs
+          --packed
+          --node-modules playground/node_modules
+
+      - name: Build and test playground against React ${{ matrix.react }}
+        run: npm --prefix playground run build
 
   check:
     runs-on: ubuntu-latest
@@ -48,7 +117,11 @@ jobs:
         run: npm ci
 
       - name: Install playground dependencies
-        run: npm --prefix playground ci
+        run: npm --prefix playground ci --include=dev --include=optional
+
+      - name: Install Playwright browsers
+        working-directory: playground
+        run: npm exec -- playwright install --with-deps chromium firefox webkit
 
       - name: Run repository checks
         run: npm run check

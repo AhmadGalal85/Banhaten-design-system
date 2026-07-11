@@ -33,7 +33,7 @@
     "build": "npm --prefix playground ci --include=dev --include=optional && npm --prefix playground run build",
     "build:railway": "npm --prefix playground ci --include=dev --include=optional && npm --prefix playground run build:railway",
     "start": "node playground/scripts/serve-static.mjs playground/dist",
-    "check": "node --check src/cli/index.js && node --check src/cli/command-line.js && node --check src/cli/install-plan.js && node --check src/cli/install-receipt.js && node --check src/cli/package-install-state.js && node --check src/cli/package-manager.js && node --check src/cli/package-plan.js && node --check src/cli/package-version.js && node --check scripts/generate-shadcn-registry.mjs && node --check scripts/normalize-component-docs.mjs && npm run contracts:check && npm run cli:test && npm run tokens:check && npm run registry:check && npm run docs:check && npm run package:check && npm run playground:build && npm run playground:test:browser && npm run playground:audit",
+    "check": "node --check src/cli/index.js && node --check src/cli/command-line.js && node --check src/cli/install-plan.js && node --check src/cli/install-receipt.js && node --check src/cli/package-install-state.js && node --check src/cli/package-manager.js && node --check src/cli/package-plan.js && node --check src/cli/package-version.js && node --check scripts/compile-token-catalog.mjs && node --check scripts/token-catalog-test.mjs && node --check scripts/registry-catalog.mjs && node --check scripts/generate-registry-index.mjs && node --check scripts/generate-shadcn-registry.mjs && node --check scripts/normalize-component-docs.mjs && node --check scripts/package-artifact.mjs && node --check scripts/check-package-contents.mjs && node --check scripts/select-react-compatibility.mjs && npm run contracts:check && npm run cli:test && npm run tokens:check && npm run registry:check && npm run docs:check && npm run package:check && npm run playground:build && npm run playground:test:browser && npm run playground:audit",
     "contracts:check": "node scripts/validate-contracts.mjs",
     "cli:test": "node scripts/cli-argument-test.mjs && node scripts/cli-dependency-test.mjs && node scripts/cli-install-plan-test.mjs && node scripts/cli-integration-test.mjs",
     "playground:build": "npm --prefix playground run build",
@@ -41,24 +41,26 @@
     "playground:test": "npm --prefix playground run test",
     "playground:test:browser": "npm --prefix playground run test:browser",
     "playground:audit": "npm --prefix playground audit --audit-level=high",
-    "package:check": "node scripts/check-package-contents.mjs",
-    "registry:check": "node scripts/check-registry-mirrors.mjs && node scripts/generate-shadcn-registry.mjs --check && node scripts/check-isolated-registry-installs.mjs",
-    "registry:export": "node scripts/generate-shadcn-registry.mjs --write",
+    "package:check": "node scripts/generate-registry-index.mjs --check && node scripts/compile-token-catalog.mjs --check && node scripts/check-package-contents.mjs",
+    "registry:build": "node scripts/generate-registry-index.mjs --write",
+    "registry:check": "node scripts/generate-registry-index.mjs --check && node scripts/check-registry-mirrors.mjs && node scripts/generate-shadcn-registry.mjs --check && node scripts/registry-runtime-exports-test.mjs && node scripts/check-isolated-registry-installs.mjs --packed",
+    "registry:export": "node scripts/generate-registry-index.mjs --write && node scripts/generate-shadcn-registry.mjs --write",
+    "registry:exports": "node scripts/check-isolated-registry-installs.mjs --write-exports",
     "registry:sync": "node scripts/check-registry-mirrors.mjs --write",
     "components:tokens:check": "node scripts/check-component-token-usage.mjs",
     "components:tokens:metadata": "node scripts/sync-component-token-metadata.mjs",
     "docs:check": "node scripts/check-component-docs.mjs && node scripts/normalize-component-docs.mjs",
     "docs:normalize": "node scripts/normalize-component-docs.mjs --write",
     "smoke": "node src/cli/index.js list",
-    "tokens:build": "node scripts/generate-token-css.mjs --write",
-    "tokens:check": "node scripts/generate-token-css.mjs --check && node scripts/check-token-css-reproducibility.mjs && node scripts/check-token-contract.mjs && npm run components:tokens:check && npm run components:tokens:metadata"
+    "tokens:build": "node scripts/compile-token-catalog.mjs --write && node scripts/generate-token-css.mjs --write",
+    "tokens:check": "node scripts/compile-token-catalog.mjs --check && node scripts/token-catalog-test.mjs && node scripts/generate-token-css.mjs --check && node scripts/check-token-css-reproducibility.mjs && node scripts/check-token-contract.mjs && npm run components:tokens:check && npm run components:tokens:metadata"
   },
   "engines": {
     "node": ">=18.18"
   },
   "peerDependencies": {
-    "react": ">=18.2.0 || >=19.0.0",
-    "react-dom": ">=18.2.0 || >=19.0.0",
+    "react": "^18.2.0 || ^19.0.0",
+    "react-dom": "^18.2.0 || ^19.0.0",
     "tailwindcss": "^4.0.0"
   },
   "keywords": [

@@ -94,7 +94,7 @@ const RadioCard = React.forwardRef<HTMLLabelElement, RadioCardProps>(
     },
     forwardedRef
   ) {
-    const directionBoundaryRef = React.useRef<HTMLLabelElement>(null)
+    const directionBoundaryRef = React.useRef<HTMLLabelElement | null>(null)
     const explicitDirection =
       direction ?? (dir === "ltr" || dir === "rtl" ? dir : undefined)
     const resolvedDirection = useResolvedDirection(
