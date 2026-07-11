@@ -4,11 +4,19 @@ import fs from "node:fs/promises"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 
+import {
+  compileRegistryCatalog,
+  readRegistryCatalog,
+  writeRegistryComponent,
+  writeRegistryIndex,
+} from "./registry-catalog.mjs"
+
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
-const registryPath = path.join(repoRoot, "registry", "index.json")
 const write = process.argv.includes("--write")
-const registry = JSON.parse(await fs.readFile(registryPath, "utf8"))
+const catalog = await readRegistryCatalog()
+const registry = compileRegistryCatalog(catalog)
 const failures = []
+const updates = new Map()
 
 for (const [componentName, component] of Object.entries(registry.components)) {
   const tokenNames = new Set()
@@ -27,7 +35,10 @@ for (const [componentName, component] of Object.entries(registry.components)) {
   const actual = [...(component.tokens ?? [])].sort()
 
   if (write) {
-    component.tokens = expected
+    if (JSON.stringify(component.tokens ?? []) !== JSON.stringify(expected)) {
+      component.tokens = expected
+      updates.set(componentName, component)
+    }
     continue
   }
 
@@ -43,9 +54,14 @@ for (const [componentName, component] of Object.entries(registry.components)) {
 }
 
 if (write) {
-  await fs.writeFile(registryPath, `${JSON.stringify(registry, null, 2)}\n`)
+  await Promise.all(
+    [...updates].map(([name, component]) =>
+      writeRegistryComponent(name, component)
+    )
+  )
+  await writeRegistryIndex()
   console.log(
-    `Synchronized token metadata for ${Object.keys(registry.components).length} registry components.`,
+    `Synchronized token metadata in ${updates.size} component catalog entries and compiled registry/index.json.`,
   )
 } else if (failures.length) {
   console.error("Component token metadata check failed:")

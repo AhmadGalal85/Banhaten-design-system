@@ -13,6 +13,7 @@ export const registryContractEnd = "<!-- registry-contract:end -->"
 
 export function registryContractBlock(component) {
   const rows = [
+    ["supportedExports", formatSupportedExportModules(component.supportedExports)],
     ["parts", component.parts],
     ["registryDependencies", component.registryDependencies ?? []],
     ...capabilityKeys
@@ -24,7 +25,8 @@ export function registryContractBlock(component) {
     registryContractStart,
     "## Registry Contract",
     "",
-    "This table is generated from `registry/index.json`; edit the registry contract, not this table.",
+    "This table is generated from `registry/index.json`; edit the component-owned source under `registry/catalog/components/`, not this table or the compiled index.",
+    "`supportedExports` is the exhaustive runtime import contract grouped by source module. `parts` is an ordered, non-exhaustive anatomy list.",
     "",
     "| Field | Values |",
     "| --- | --- |",
@@ -34,4 +36,10 @@ export function registryContractBlock(component) {
     ),
     registryContractEnd,
   ].join("\n")
+}
+
+function formatSupportedExportModules(modules = []) {
+  return modules.map(
+    (module) => `${module.source}: ${module.values.join(", ")}`
+  )
 }

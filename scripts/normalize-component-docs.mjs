@@ -44,6 +44,7 @@ for (const [componentId, component] of Object.entries(registry.components)) {
   }
 
   next = upsertRegistryContract(next, registryContractBlock(component));
+  next = normalizeSupportedExportSummary(next, component);
 
   next = `${next}\n`;
 
@@ -116,7 +117,8 @@ function apiSection(componentId, component) {
     .join("\n");
 
   return [
-    `Public exports: ${parts.map((part) => `\`${part}\``).join(", ")}.`,
+    supportedExportsSummary(component),
+    `Documented composition parts: ${parts.map((part) => `\`${part}\``).join(", ")}.`,
     "",
     capabilityRows
       ? ["| Contract | Values |", "| --- | --- |", capabilityRows].join("\n")
@@ -172,10 +174,35 @@ function accessibilitySection(component) {
 function capabilityKeys(component) {
   return Object.keys(component).filter(
     (key) =>
-      !["parts", "files", "examples", "registryDependencies"].includes(key) &&
+      ![
+        "parts",
+        "supportedExports",
+        "files",
+        "examples",
+        "registryDependencies",
+      ].includes(key) &&
       Array.isArray(component[key]) &&
       component[key].length > 0
   );
+}
+
+function normalizeSupportedExportSummary(source, component) {
+  return source.replace(
+    /^(?:Public exports|Supported runtime exports):.*$/gm,
+    supportedExportsSummary(component)
+  );
+}
+
+function supportedExportsSummary(component) {
+  const exports = [
+    ...new Set(
+      (component.supportedExports || []).flatMap((module) => module.values)
+    ),
+  ];
+
+  return `Supported runtime exports: ${exports
+    .map((exportName) => `\`${exportName}\``)
+    .join(", ")}.`;
 }
 
 function pascalCase(value) {

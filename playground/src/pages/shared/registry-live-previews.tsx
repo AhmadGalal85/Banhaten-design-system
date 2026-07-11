@@ -14,6 +14,7 @@ export type RegistryLivePreviewComponent = {
   registryDependencies?: string[]
   rtl?: Record<string, string | boolean>
   status?: string
+  supportedExports?: Array<{ source: string; values: string[] }>
   [key: string]: unknown
 }
 
@@ -135,7 +136,12 @@ function RegistryContractPreview({
   componentId: string
   title: string
 }) {
-  const parts = component.parts?.length ? component.parts : [toPascalCase(componentId)]
+  const parts = component.parts || []
+  const supportedExports = [
+    ...new Set(
+      (component.supportedExports || []).flatMap((module) => module.values)
+    ),
+  ]
   const capabilities = getCapabilityEntries(component)
   const dependencyNames = Object.keys(component.dependencies || {})
   const files = component.files || []
@@ -150,12 +156,16 @@ function RegistryContractPreview({
         <h3 className="text-sm font-semibold">{title} Contract</h3>
         <p className="mt-1 text-sm leading-6 text-muted-foreground">
           No dedicated live demo is registered yet, so this panel renders the
-          public contract from registry metadata.
+          validated public runtime contract from registry metadata.
         </p>
       </div>
 
       <div className="mt-5 grid gap-4">
-        <ContractSection title="Parts">
+        <ContractSection title="Supported runtime exports">
+          <ChipList items={supportedExports} />
+        </ContractSection>
+
+        <ContractSection title="Composition parts">
           <ChipList items={parts} />
         </ContractSection>
 
@@ -282,12 +292,4 @@ function getCapabilityEntries(component: RegistryLivePreviewComponent) {
     .filter((entry): entry is { key: string; label: string; values: string[] } =>
       Boolean(entry)
     )
-}
-
-function toPascalCase(value: string) {
-  return value
-    .split("-")
-    .filter(Boolean)
-    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
-    .join("")
 }

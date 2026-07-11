@@ -16,22 +16,25 @@ import {
   type DocsAnchorNavItem,
 } from "./docs"
 import { SectionHeader } from "./inspector"
+import {
+  buildRegistryImportSnippet,
+  resolveSupportedExportModules,
+  type RegistryExportComponent,
+  type RegistryExportFile,
+  type RegistrySupportedExportModule,
+} from "./registry-export-contract"
 import { RegistryLivePreview } from "./registry-live-previews"
 
-type RegistryFile = {
-  source: string
-  target: string
-}
-
-type RegistryComponent = {
+type RegistryComponent = RegistryExportComponent & {
   dependencies?: Record<string, string>
   description?: string
   examples?: string[]
-  files?: RegistryFile[]
-  parts?: string[]
+  files: RegistryExportFile[]
+  parts: string[]
   registryDependencies?: string[]
   rtl?: Record<string, string | boolean>
   status?: string
+  supportedExports: RegistrySupportedExportModule[]
   [key: string]: unknown
 }
 
@@ -99,9 +102,9 @@ export function RegistryComponentDocs({
   }
 
   const title = getComponentTitle(componentId)
-  const parts = getComponentParts(componentId, component)
+  const parts = getComponentParts(component)
   const navItems = getDocsNavItems(componentId)
-  const importCode = getImportSnippet(componentId, component)
+  const importCode = buildRegistryImportSnippet(component)
   const installCode = `npx banhaten add ${componentId}`
   const exampleCode = useExampleSnippet(componentId, component)
   const usageCode = getUsageSnippet(componentId, component, exampleCode)
@@ -139,7 +142,7 @@ export function RegistryComponentDocs({
         <DocsSection
           id={`${componentId}-installation`}
           title="Installation"
-          description="Install the registry item, then import its public parts from your configured UI folder."
+          description="Install the registry item, then import its documented composition parts from their configured UI modules."
         >
           <div className="grid gap-4">
             <DocsCodePanel title="CLI" code={installCode} language="bash" />
@@ -180,14 +183,15 @@ export function RegistryComponentDocs({
 
             <DocsExampleCard
               id={`${componentId}-example-parts`}
-              title="Parts And Assets"
-              description="The exported parts and registry files that make up this component."
+              title="Anatomy And Assets"
+              description="The curated composition anatomy and registry files that make up this component."
               code={compositionCode}
             >
               <RegistryPillList
+                description="Curated, non-exhaustive composition anatomy from registry metadata."
                 emptyLabel="Single component export"
                 items={parts}
-                label="Parts"
+                label="Composition Parts"
               />
             </DocsExampleCard>
           </div>
@@ -218,7 +222,7 @@ export function RegistryComponentDocs({
         <DocsSection
           id={`${componentId}-api`}
           title="API Reference"
-          description="Reference the public parts, supported values, dependencies, files, and RTL behavior exposed by the registry entry."
+          description="Reference the exhaustive runtime exports by module, composition anatomy, supported values, dependencies, files, and RTL behavior exposed by the registry entry."
         >
           <div className="grid gap-8">
             <div className="min-w-0">
@@ -232,6 +236,7 @@ export function RegistryComponentDocs({
 
             <div className="grid gap-5 lg:grid-cols-2">
               <RegistryPillList
+                description="Semantic token variables declared by this registry entry."
                 emptyLabel="No component-specific variables"
                 items={Array.isArray(component.tokens) ? component.tokens.map(String) : []}
                 label="Token Contract"
@@ -339,10 +344,12 @@ function RegistryFilesTable({ component }: { component: RegistryComponent }) {
 }
 
 function RegistryPillList({
+  description,
   emptyLabel,
   items,
   label,
 }: {
+  description: string
   emptyLabel: string
   items: string[]
   label: string
@@ -351,11 +358,7 @@ function RegistryPillList({
     <div className="w-full rounded-md border border-border bg-muted/20 p-4">
       <SectionHeader
         title={label}
-        description={
-          items.length > 0
-            ? "Public exports from the registry metadata."
-            : emptyLabel
-        }
+        description={items.length > 0 ? description : emptyLabel}
       />
       <div className="mt-4 flex flex-wrap gap-2">
         {(items.length > 0 ? items : [emptyLabel]).map((item) => (
@@ -392,24 +395,8 @@ function getComponentTitle(componentId: string) {
   return componentTitleOverrides[componentId] || toTitleCase(componentId)
 }
 
-function getComponentParts(componentId: string, component: RegistryComponent) {
-  return component.parts && component.parts.length > 0
-    ? component.parts
-    : [toPascalCase(componentId)]
-}
-
-function getImportSnippet(componentId: string, component: RegistryComponent) {
-  const parts = getComponentParts(componentId, component)
-  const importPath = getPrimaryImportPath(componentId, component)
-  const cssImports = (component.files || [])
-    .filter((file) => file.target.endsWith(".css"))
-    .map((file) => `import "${toImportPath(file.target)}"`)
-  const namedImport =
-    parts.length > 3
-      ? `import {\n  ${parts.join(",\n  ")},\n} from "${importPath}"`
-      : `import { ${parts.join(", ")} } from "${importPath}"`
-
-  return [...cssImports, namedImport].join("\n")
+function getComponentParts(component: RegistryComponent) {
+  return component.parts
 }
 
 function getUsageSnippet(
@@ -422,12 +409,12 @@ function getUsageSnippet(
     return exampleCode
   }
 
-  return `${getImportSnippet(componentId, component)}
+  return `${buildRegistryImportSnippet(component)}
 
 export function Example() {
   return (
     <div className="flex flex-col gap-3">
-      <${getComponentParts(componentId, component)[0]} />
+      <${getComponentParts(component)[0]} />
     </div>
   )
 }`
@@ -551,10 +538,10 @@ function fallbackExampleSnippet(
   componentId: string,
   component: RegistryComponent
 ) {
-  return `${getImportSnippet(componentId, component)}
+  return `${buildRegistryImportSnippet(component)}
 
 export function ${toPascalCase(componentId)}Example() {
-  return <${getComponentParts(componentId, component)[0]} />
+  return <${getComponentParts(component)[0]} />
 }`
 }
 
@@ -565,7 +552,7 @@ function getCompositionNotes(
   const title = getComponentTitle(componentId)
   const notes = [
     `Install ${title} with the registry CLI so source, dependencies, and companion files stay together.`,
-    "Use exported parts from the component package instead of rebuilding tokenized markup locally.",
+    "Use supported runtime exports from their documented modules instead of rebuilding tokenized markup locally.",
   ]
 
   if (component.registryDependencies?.length) {
@@ -583,13 +570,19 @@ function getCompositionNotes(
   return notes
 }
 
-function getApiRows(componentId: string, component: RegistryComponent) {
+function getApiRows(_componentId: string, component: RegistryComponent) {
   const rows: ApiTableRow[] = [
+    ...resolveSupportedExportModules(component).map((module) => ({
+      name: module.importPath,
+      type: "runtime exports",
+      defaultValue: "-",
+      description: module.values.join(", "),
+    })),
     {
       name: "parts",
-      type: "exports",
+      type: "anatomy subset",
       defaultValue: "-",
-      description: getComponentParts(componentId, component).join(", "),
+      description: getComponentParts(component).join(", "),
     },
   ]
 
@@ -652,29 +645,8 @@ function getRtlRows(component: RegistryComponent) {
   })) satisfies ApiTableRow[]
 }
 
-function getPrimaryImportPath(componentId: string, component: RegistryComponent) {
-  const codeFiles = (component.files || []).filter((file) =>
-    /\.(ts|tsx)$/.test(file.target)
-  )
-  const exactFile =
-    codeFiles.find((file) => {
-      const sourceName = file.source.split(/[\\/]/).pop() || ""
-      return toKebabCase(sourceName.replace(/\.(ts|tsx)$/, "")) === componentId
-    }) || codeFiles[0]
-
-  return exactFile
-    ? toImportPath(exactFile.target)
-    : `@/components/ui/${componentId}`
-}
-
 function getRegistrySourceUrl(source: string) {
   return `https://github.com/AhmadGalal85/Banhaten-design-system/blob/main/registry/${source}`
-}
-
-function toImportPath(target: string) {
-  return target
-    .replace("{{ui}}", "@/components/ui")
-    .replace(/\.(ts|tsx)$/, "")
 }
 
 function toPascalCase(value: string) {
@@ -691,11 +663,4 @@ function toTitleCase(value: string) {
     .filter(Boolean)
     .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
     .join(" ")
-}
-
-function toKebabCase(value: string) {
-  return value
-    .replace(/([a-z0-9])([A-Z])/g, "$1-$2")
-    .replace(/[_\s]+/g, "-")
-    .toLowerCase()
 }
