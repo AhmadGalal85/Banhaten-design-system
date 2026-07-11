@@ -18,7 +18,7 @@ const timelineOrientations: TimelineOrientation[] = ["vertical", "horizontal"]
 const timelineVariants: TimelineVariant[] = ["default", "icon"]
 const timelineStates: TimelineItemState[] = ["finished", "active", "inactive"]
 
-export function TimelinePage() {
+export default function TimelinePage() {
   return (
     <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-8">
       

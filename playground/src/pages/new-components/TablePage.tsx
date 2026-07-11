@@ -471,7 +471,7 @@ const dataTableColumns: TableColumn<ProjectDataRow>[] = [
   { id: "actions", width: 44, kind: "actions", item: () => ({ type: "action", icon: "more", label: "Open row actions" }) },
 ]
 
-export function TablePage() {
+export default function TablePage() {
   const [selectedRows, setSelectedRows] = React.useState<string[]>([])
   const [selectedDataRows, setSelectedDataRows] = React.useState<string[]>(["token-contract"])
   const [dataFilter, setDataFilter] = React.useState<ProjectDataFilter>("All")

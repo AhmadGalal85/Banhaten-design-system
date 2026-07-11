@@ -43,7 +43,7 @@ function getPageHeaderDemoProps(dir: "ltr" | "rtl"): React.ComponentProps<typeof
   }
 }
 
-export function PageHeaderPage() {
+export default function PageHeaderPage() {
   return (
     <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-8">
       

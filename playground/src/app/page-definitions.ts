@@ -938,6 +938,9 @@ const staticPageDefinitionsById = new Map(
 const newComponentPageDefinitionsById = new Map(
   newComponentPageDefinitions.map((definition) => [definition.id, definition])
 )
+const newComponentPageIdSet = new Set<string>(
+  newComponentPageDefinitions.map((definition) => definition.id)
+)
 
 export function getStaticPageDefinition(page: StaticPlaygroundPage) {
   return staticPageDefinitionsById.get(page) || staticPageDefinitions[0]
@@ -951,4 +954,10 @@ export function getNewComponentPageDefinition(page: NewComponentPageId) {
   }
 
   return definition
+}
+
+export function isNewComponentPageId(
+  page: string
+): page is NewComponentPageId {
+  return newComponentPageIdSet.has(page)
 }

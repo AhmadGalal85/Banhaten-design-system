@@ -13,7 +13,7 @@ import { DemoCard } from "./shared"
 
 const onboardingStates: OnboardingStepState[] = ["finished", "active", "inactive"]
 
-export function OnboardingStepPage() {
+export default function OnboardingStepPage() {
   return (
     <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-8">
       

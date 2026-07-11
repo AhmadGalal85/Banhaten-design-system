@@ -22,7 +22,7 @@ const commandStates: Array<{
   { type: "no-result", breakpoint: "mobile", rtl: true },
 ]
 
-export function CommandBarPage() {
+export default function CommandBarPage() {
   return (
     <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-[var(--bh-space-6xl-32)]">
       <section className="border-t border-[var(--bh-border-subtle)] pt-[var(--bh-space-5xl-24)]">

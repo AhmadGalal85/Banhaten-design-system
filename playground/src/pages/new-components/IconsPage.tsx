@@ -1,6 +1,6 @@
 import { IconExplorer } from "./IconExplorer"
 
-export function IconsPage() {
+export default function IconsPage() {
   return (
     <div className="bh-expanded-icons overflow-hidden rounded-md border border-border bg-card">
       <IconExplorer />

@@ -40,7 +40,7 @@ const rtlBreadcrumbItems: BreadcrumbItem[] = [
 const separators: BreadcrumbSeparator[] = ["slash", "chevron"]
 const styles: BreadcrumbStyle[] = ["default", "raised"]
 
-export function BreadcrumbsPage() {
+export default function BreadcrumbsPage() {
   return (
     <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-8">
       

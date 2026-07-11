@@ -42,7 +42,7 @@ function getActivityFeedDemoItems(rtl: boolean): ActivityFeedItemProps[] {
   }))
 }
 
-export function ActivityFeedPage() {
+export default function ActivityFeedPage() {
   return (
     <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-8">
       

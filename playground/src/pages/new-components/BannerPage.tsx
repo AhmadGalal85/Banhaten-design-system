@@ -27,7 +27,7 @@ const bannerColors: BannerColor[] = ["brand", "grey", "brand-light"]
 const bannerContents: BannerContent[] = ["title", "title-description"]
 const bannerDirections: BannerDirection[] = ["ltr", "rtl"]
 
-export function BannerPage() {
+export default function BannerPage() {
   return (
     <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-8">
       

@@ -47,7 +47,7 @@ function getSlideoutChromeProps(rtl: boolean) {
       }
 }
 
-export function SlideoutPage() {
+export default function SlideoutPage() {
   const examples: Array<{
     breakpoint: SlideoutBreakpoint
     children: React.ReactNode

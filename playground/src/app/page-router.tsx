@@ -6,7 +6,7 @@ import {
   isBackgroundPageId,
 } from "./backgrounds/manifest"
 import {
-  newComponentPageDefinitions,
+  isNewComponentPageId,
   staticPageDefinitions,
   type NewComponentPageId,
   type StaticPlaygroundPage,
@@ -14,93 +14,215 @@ import {
 import type { PlaygroundPage } from "./navigation"
 import type { BrandTheme, Direction, RadiusMode, Theme } from "./types"
 
-type LazyPageModule = Record<string, unknown>
+const NewComponentsPage = React.lazy(() => import("../new-components-page"))
+const AssetsPage = React.lazy(async () => ({
+  default: (await import("../pages/AssetsPage")).AssetsPage,
+}))
+const AccordionComponentPage = React.lazy(async () => ({
+  default: (await import("../pages/AccordionPage")).AccordionPage,
+}))
+const AlertDialogComponentPage = React.lazy(async () => ({
+  default: (await import("../pages/AlertDialogPage")).AlertDialogPage,
+}))
+const AlertComponentPage = React.lazy(async () => ({
+  default: (await import("../pages/AlertPage")).AlertPage,
+}))
+const AspectRatioComponentPage = React.lazy(async () => ({
+  default: (await import("../pages/AspectRatioPage")).AspectRatioPage,
+}))
+const AutocompleteComponentPage = React.lazy(async () => ({
+  default: (await import("../pages/AutocompletePage")).AutocompletePage,
+}))
+const AttributeComponentPage = React.lazy(async () => ({
+  default: (await import("../pages/AttributePage")).AttributePage,
+}))
+const AvatarComponentPage = React.lazy(async () => ({
+  default: (await import("../pages/AvatarPage")).AvatarPage,
+}))
+const BadgeComponentPage = React.lazy(async () => ({
+  default: (await import("../pages/BadgePage")).BadgePage,
+}))
+const ButtonComponentPage = React.lazy(async () => ({
+  default: (await import("../pages/ButtonPage")).ButtonPage,
+}))
+const ButtonGroupComponentPage = React.lazy(async () => ({
+  default: (await import("../pages/ButtonGroupPage")).ButtonGroupPage,
+}))
+const CardComponentPage = React.lazy(async () => ({
+  default: (await import("../pages/CardPage")).CardPage,
+}))
+const CarouselComponentPage = React.lazy(async () => ({
+  default: (await import("../pages/CarouselPage")).CarouselPage,
+}))
+const ChartComponentPage = React.lazy(async () => ({
+  default: (await import("../pages/ChartPage")).ChartPage,
+}))
+const CheckboxComponentPage = React.lazy(async () => ({
+  default: (await import("../pages/CheckboxPage")).CheckboxPage,
+}))
+const CollapsibleComponentPage = React.lazy(async () => ({
+  default: (await import("../pages/CollapsiblePage")).CollapsiblePage,
+}))
+const CommandComponentPage = React.lazy(async () => ({
+  default: (await import("../pages/CommandPage")).CommandPage,
+}))
+const ContextMenuComponentPage = React.lazy(async () => ({
+  default: (await import("../pages/ContextMenuPage")).ContextMenuPage,
+}))
+const DatePickerComponentPage = React.lazy(async () => ({
+  default: (await import("../pages/DatePickerPage")).DatePickerPage,
+}))
+const DividerComponentPage = React.lazy(async () => ({
+  default: (await import("../pages/DividerPage")).DividerPage,
+}))
+const FieldComponentPage = React.lazy(async () => ({
+  default: (await import("../pages/FieldPage")).FieldPage,
+}))
+const InputOtpComponentPage = React.lazy(async () => ({
+  default: (await import("../pages/InputOtpPage")).InputOtpPage,
+}))
+const InputGroupComponentPage = React.lazy(async () => ({
+  default: (await import("../pages/InputGroupPage")).InputGroupPage,
+}))
+const InputComponentPage = React.lazy(async () => ({
+  default: (await import("../pages/InputPage")).InputPage,
+}))
+const ItemComponentPage = React.lazy(async () => ({
+  default: (await import("../pages/ItemPage")).ItemPage,
+}))
+const KbdComponentPage = React.lazy(async () => ({
+  default: (await import("../pages/KbdPage")).KbdPage,
+}))
+const LabelComponentPage = React.lazy(async () => ({
+  default: (await import("../pages/LabelPage")).LabelPage,
+}))
+const MenuComponentPage = React.lazy(async () => ({
+  default: (await import("../pages/MenuPage")).MenuPage,
+}))
+const MenubarComponentPage = React.lazy(async () => ({
+  default: (await import("../pages/MenubarPage")).MenubarPage,
+}))
+const ModalComponentPage = React.lazy(async () => ({
+  default: (await import("../pages/ModalPage")).ModalPage,
+}))
+const NativeSelectComponentPage = React.lazy(async () => ({
+  default: (await import("../pages/NativeSelectPage")).NativeSelectPage,
+}))
+const NavigationMenuComponentPage = React.lazy(async () => ({
+  default: (await import("../pages/NavigationMenuPage")).NavigationMenuPage,
+}))
+const PaginationComponentPage = React.lazy(async () => ({
+  default: (await import("../pages/PaginationPage")).PaginationPage,
+}))
+const PopoverComponentPage = React.lazy(async () => ({
+  default: (await import("../pages/PopoverPage")).PopoverPage,
+}))
+const ProgressComponentPage = React.lazy(async () => ({
+  default: (await import("../pages/ProgressPage")).ProgressPage,
+}))
+const ProgressSliderComponentPage = React.lazy(async () => ({
+  default: (await import("../pages/ProgressSliderPage")).ProgressSliderPage,
+}))
+const RadioCardComponentPage = React.lazy(async () => ({
+  default: (await import("../pages/RadioCardPage")).RadioCardPage,
+}))
+const RadioGroupComponentPage = React.lazy(async () => ({
+  default: (await import("../pages/RadioGroupPage")).RadioGroupPage,
+}))
+const ResizableComponentPage = React.lazy(async () => ({
+  default: (await import("../pages/ResizablePage")).ResizablePage,
+}))
+const SelectComponentPage = React.lazy(async () => ({
+  default: (await import("../pages/SelectPage")).SelectPage,
+}))
+const SheetComponentPage = React.lazy(async () => ({
+  default: (await import("../pages/SheetPage")).SheetPage,
+}))
+const SidebarComponentPage = React.lazy(async () => ({
+  default: (await import("../pages/SidebarPage")).SidebarPage,
+}))
+const SkeletonComponentPage = React.lazy(async () => ({
+  default: (await import("../pages/SkeletonPage")).SkeletonPage,
+}))
+const SliderComponentPage = React.lazy(async () => ({
+  default: (await import("../pages/SliderPage")).SliderPage,
+}))
+const SocialButtonComponentPage = React.lazy(async () => ({
+  default: (await import("../pages/SocialButtonPage")).SocialButtonPage,
+}))
+const SpinnerComponentPage = React.lazy(async () => ({
+  default: (await import("../pages/SpinnerPage")).SpinnerPage,
+}))
+const ScrollAreaComponentPage = React.lazy(async () => ({
+  default: (await import("../pages/ScrollAreaPage")).ScrollAreaPage,
+}))
+const TagComponentPage = React.lazy(async () => ({
+  default: (await import("../pages/TagPage")).TagPage,
+}))
+const TabsComponentPage = React.lazy(async () => ({
+  default: (await import("../pages/TabsPage")).TabsPage,
+}))
+const TextareaComponentPage = React.lazy(async () => ({
+  default: (await import("../pages/TextareaPage")).TextareaPage,
+}))
+const ToastComponentPage = React.lazy(async () => ({
+  default: (await import("../pages/ToastPage")).ToastPage,
+}))
+const ToggleComponentPage = React.lazy(async () => ({
+  default: (await import("../pages/TogglePage")).TogglePage,
+}))
+const ToolbarComponentPage = React.lazy(async () => ({
+  default: (await import("../pages/ToolbarPage")).ToolbarPage,
+}))
+const TooltipComponentPage = React.lazy(async () => ({
+  default: (await import("../pages/TooltipPage")).TooltipPage,
+}))
+const HoverCardComponentPage = React.lazy(async () => ({
+  default: (await import("../pages/HoverCardPage")).HoverCardPage,
+}))
 
-function lazyNamedPage(
-  loader: () => Promise<LazyPageModule>,
-  exportName: string
-) {
-  return React.lazy(async () => ({
-    default: (await loader())[exportName] as React.ComponentType<
-      Record<string, unknown>
-    >,
-  }))
-}
-
-const NewComponentsPage = lazyNamedPage(
-  () => import("../new-components-page"),
-  "NewComponentsPage"
-)
-const AssetsPage = lazyNamedPage(() => import("../pages/AssetsPage"), "AssetsPage")
-const AccordionComponentPage = lazyNamedPage(() => import("../pages/AccordionPage"), "AccordionPage")
-const AlertDialogComponentPage = lazyNamedPage(() => import("../pages/AlertDialogPage"), "AlertDialogPage")
-const AlertComponentPage = lazyNamedPage(() => import("../pages/AlertPage"), "AlertPage")
-const AspectRatioComponentPage = lazyNamedPage(() => import("../pages/AspectRatioPage"), "AspectRatioPage")
-const AutocompleteComponentPage = lazyNamedPage(() => import("../pages/AutocompletePage"), "AutocompletePage")
-const AttributeComponentPage = lazyNamedPage(() => import("../pages/AttributePage"), "AttributePage")
-const AvatarComponentPage = lazyNamedPage(() => import("../pages/AvatarPage"), "AvatarPage")
-const BadgeComponentPage = lazyNamedPage(() => import("../pages/BadgePage"), "BadgePage")
-const ButtonComponentPage = lazyNamedPage(() => import("../pages/ButtonPage"), "ButtonPage")
-const ButtonGroupComponentPage = lazyNamedPage(() => import("../pages/ButtonGroupPage"), "ButtonGroupPage")
-const CardComponentPage = lazyNamedPage(() => import("../pages/CardPage"), "CardPage")
-const CarouselComponentPage = lazyNamedPage(() => import("../pages/CarouselPage"), "CarouselPage")
-const ChartComponentPage = lazyNamedPage(() => import("../pages/ChartPage"), "ChartPage")
-const CheckboxComponentPage = lazyNamedPage(() => import("../pages/CheckboxPage"), "CheckboxPage")
-const CollapsibleComponentPage = lazyNamedPage(() => import("../pages/CollapsiblePage"), "CollapsiblePage")
-const CommandComponentPage = lazyNamedPage(() => import("../pages/CommandPage"), "CommandPage")
-const ContextMenuComponentPage = lazyNamedPage(() => import("../pages/ContextMenuPage"), "ContextMenuPage")
-const DatePickerComponentPage = lazyNamedPage(() => import("../pages/DatePickerPage"), "DatePickerPage")
-const DividerComponentPage = lazyNamedPage(() => import("../pages/DividerPage"), "DividerPage")
-const FieldComponentPage = lazyNamedPage(() => import("../pages/FieldPage"), "FieldPage")
-const InputOtpComponentPage = lazyNamedPage(() => import("../pages/InputOtpPage"), "InputOtpPage")
-const InputGroupComponentPage = lazyNamedPage(() => import("../pages/InputGroupPage"), "InputGroupPage")
-const InputComponentPage = lazyNamedPage(() => import("../pages/InputPage"), "InputPage")
-const ItemComponentPage = lazyNamedPage(() => import("../pages/ItemPage"), "ItemPage")
-const KbdComponentPage = lazyNamedPage(() => import("../pages/KbdPage"), "KbdPage")
-const LabelComponentPage = lazyNamedPage(() => import("../pages/LabelPage"), "LabelPage")
-const MenuComponentPage = lazyNamedPage(() => import("../pages/MenuPage"), "MenuPage")
-const MenubarComponentPage = lazyNamedPage(() => import("../pages/MenubarPage"), "MenubarPage")
-const ModalComponentPage = lazyNamedPage(() => import("../pages/ModalPage"), "ModalPage")
-const NativeSelectComponentPage = lazyNamedPage(() => import("../pages/NativeSelectPage"), "NativeSelectPage")
-const NavigationMenuComponentPage = lazyNamedPage(() => import("../pages/NavigationMenuPage"), "NavigationMenuPage")
-const PaginationComponentPage = lazyNamedPage(() => import("../pages/PaginationPage"), "PaginationPage")
-const PopoverComponentPage = lazyNamedPage(() => import("../pages/PopoverPage"), "PopoverPage")
-const ProgressComponentPage = lazyNamedPage(() => import("../pages/ProgressPage"), "ProgressPage")
-const ProgressSliderComponentPage = lazyNamedPage(() => import("../pages/ProgressSliderPage"), "ProgressSliderPage")
-const RadioCardComponentPage = lazyNamedPage(() => import("../pages/RadioCardPage"), "RadioCardPage")
-const RadioGroupComponentPage = lazyNamedPage(() => import("../pages/RadioGroupPage"), "RadioGroupPage")
-const ResizableComponentPage = lazyNamedPage(() => import("../pages/ResizablePage"), "ResizablePage")
-const SelectComponentPage = lazyNamedPage(() => import("../pages/SelectPage"), "SelectPage")
-const SheetComponentPage = lazyNamedPage(() => import("../pages/SheetPage"), "SheetPage")
-const SidebarComponentPage = lazyNamedPage(() => import("../pages/SidebarPage"), "SidebarPage")
-const SkeletonComponentPage = lazyNamedPage(() => import("../pages/SkeletonPage"), "SkeletonPage")
-const SliderComponentPage = lazyNamedPage(() => import("../pages/SliderPage"), "SliderPage")
-const SocialButtonComponentPage = lazyNamedPage(() => import("../pages/SocialButtonPage"), "SocialButtonPage")
-const SpinnerComponentPage = lazyNamedPage(() => import("../pages/SpinnerPage"), "SpinnerPage")
-const ScrollAreaComponentPage = lazyNamedPage(() => import("../pages/ScrollAreaPage"), "ScrollAreaPage")
-const TagComponentPage = lazyNamedPage(() => import("../pages/TagPage"), "TagPage")
-const TabsComponentPage = lazyNamedPage(() => import("../pages/TabsPage"), "TabsPage")
-const TextareaComponentPage = lazyNamedPage(() => import("../pages/TextareaPage"), "TextareaPage")
-const ToastComponentPage = lazyNamedPage(() => import("../pages/ToastPage"), "ToastPage")
-const ToggleComponentPage = lazyNamedPage(() => import("../pages/TogglePage"), "TogglePage")
-const ToolbarComponentPage = lazyNamedPage(() => import("../pages/ToolbarPage"), "ToolbarPage")
-const TooltipComponentPage = lazyNamedPage(() => import("../pages/TooltipPage"), "TooltipPage")
-const HoverCardComponentPage = lazyNamedPage(() => import("../pages/HoverCardPage"), "HoverCardPage")
-
-const BackgroundsPage = lazyNamedPage(() => import("./backgrounds"), "BackgroundsPage")
-const MissingItemsPage = lazyNamedPage(() => import("./backgrounds"), "MissingItemsPage")
-const ComponentMatrixPage = lazyNamedPage(() => import("./component-matrix"), "ComponentMatrixPage")
-const ColorContrastPage = lazyNamedPage(() => import("./color-contrast-page"), "ColorContrastPage")
-const ColorsPage = lazyNamedPage(() => import("./token-pages"), "ColorsPage")
-const OpacityPage = lazyNamedPage(() => import("./token-pages"), "OpacityPage")
-const OverviewPage = lazyNamedPage(() => import("./token-pages"), "OverviewPage")
-const RadiusTokensPage = lazyNamedPage(() => import("./token-pages"), "RadiusTokensPage")
-const ShadowsPage = lazyNamedPage(() => import("./token-pages"), "ShadowsPage")
-const SpacingPage = lazyNamedPage(() => import("./token-pages"), "SpacingPage")
-const ThemesPage = lazyNamedPage(() => import("./token-pages"), "ThemesPage")
-const TypographyPage = lazyNamedPage(() => import("./token-pages"), "TypographyPage")
-const ThemeLabPage = lazyNamedPage(() => import("./theme-lab"), "ThemeLabPage")
-const ThemeTestPage = lazyNamedPage(() => import("./theme-test"), "ThemeTestPage")
+const BackgroundsPage = React.lazy(async () => ({
+  default: (await import("./backgrounds")).BackgroundsPage,
+}))
+const MissingItemsPage = React.lazy(async () => ({
+  default: (await import("./backgrounds")).MissingItemsPage,
+}))
+const ComponentMatrixPage = React.lazy(async () => ({
+  default: (await import("./component-matrix")).ComponentMatrixPage,
+}))
+const ColorContrastPage = React.lazy(async () => ({
+  default: (await import("./color-contrast-page")).ColorContrastPage,
+}))
+const ColorsPage = React.lazy(async () => ({
+  default: (await import("./token-pages")).ColorsPage,
+}))
+const OpacityPage = React.lazy(async () => ({
+  default: (await import("./token-pages")).OpacityPage,
+}))
+const OverviewPage = React.lazy(async () => ({
+  default: (await import("./token-pages")).OverviewPage,
+}))
+const RadiusTokensPage = React.lazy(async () => ({
+  default: (await import("./token-pages")).RadiusTokensPage,
+}))
+const ShadowsPage = React.lazy(async () => ({
+  default: (await import("./token-pages")).ShadowsPage,
+}))
+const SpacingPage = React.lazy(async () => ({
+  default: (await import("./token-pages")).SpacingPage,
+}))
+const ThemesPage = React.lazy(async () => ({
+  default: (await import("./token-pages")).ThemesPage,
+}))
+const TypographyPage = React.lazy(async () => ({
+  default: (await import("./token-pages")).TypographyPage,
+}))
+const ThemeLabPage = React.lazy(async () => ({
+  default: (await import("./theme-lab")).ThemeLabPage,
+}))
+const ThemeTestPage = React.lazy(async () => ({
+  default: (await import("./theme-test")).ThemeTestPage,
+}))
 
 type RouteContext = {
   brandTheme: BrandTheme
@@ -111,13 +233,7 @@ type RouteContext = {
 }
 
 type StaticPageRenderer = (context: RouteContext) => ReactNode
-
-const newComponentPageRoutes = Object.fromEntries(
-  newComponentPageDefinitions.map((definition) => [
-    definition.id,
-    () => <NewComponentsPage page={definition.id} />,
-  ])
-) as unknown as Record<NewComponentPageId, StaticPageRenderer>
+type DirectStaticPageId = Exclude<StaticPlaygroundPage, NewComponentPageId>
 
 const staticPageRoutes = {
   overview: () => <OverviewPage />,
@@ -242,14 +358,15 @@ const staticPageRoutes = {
     <AutocompleteComponentPage direction={direction} tokens={tokens} />
   ),
   backgrounds: () => <BackgroundsPage />,
-  ...newComponentPageRoutes,
-} satisfies Record<StaticPlaygroundPage, StaticPageRenderer>
+} satisfies Record<DirectStaticPageId, StaticPageRenderer>
 
 const staticPageRouteMap = new Map(
-  staticPageDefinitions.map((definition) => [
-    definition.id,
-    staticPageRoutes[definition.id],
-  ])
+  staticPageDefinitions
+    .filter((definition) => definition.kind !== "new-component")
+    .map((definition) => [
+      definition.id,
+      staticPageRoutes[definition.id],
+    ])
 )
 
 export function PlaygroundRoute({
@@ -281,6 +398,14 @@ export function PlaygroundRoute({
         <BackgroundsPage
           activeBackgroundId={getBackgroundIdFromPageId(page)}
         />
+      </React.Suspense>
+    )
+  }
+
+  if (isNewComponentPageId(page)) {
+    return (
+      <React.Suspense fallback={<RouteLoadingState />}>
+        <NewComponentsPage page={page} />
       </React.Suspense>
     )
   }

@@ -64,7 +64,10 @@ assert.ok(
   "navigation must derive static pages and groups from canonical page definitions"
 )
 assert.ok(
-  pageRouterSource.includes("staticPageDefinitions.map") &&
+  pageRouterSource.includes("staticPageDefinitions") &&
+    pageRouterSource.includes(
+      '.filter((definition) => definition.kind !== "new-component")'
+    ) &&
     pageRouterSource.includes("staticPageRoutes[definition.id]"),
   "page-router must derive its route map from canonical page definitions"
 )

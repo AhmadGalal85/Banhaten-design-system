@@ -28,7 +28,7 @@ const rtlDescription =
 const rtlTitle =
   "\u0644\u0627 \u062a\u0648\u062c\u062f \u0646\u062a\u0627\u0626\u062c"
 
-export function EmptyStatePage() {
+export default function EmptyStatePage() {
   return (
     <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-8">
       <section>
