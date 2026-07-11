@@ -176,6 +176,27 @@ try {
     }).compatible,
     false
   )
+  assert.equal(
+    inspectNpmLock({
+      cwd: "/workspace/packages/app",
+      lock: {
+        lockfileVersion: 3,
+        packages: {
+          "packages/app": { dependencies: lockManifest.dependencies },
+          "packages/app/node_modules/example": {
+            link: true,
+            resolved: "packages/example",
+          },
+          "node_modules/example": { version: "1.5.0" },
+        },
+      },
+      lockRoot: "/workspace",
+      packageJson: lockManifest,
+      requirements: [{ name: "example", range: "^1.2.3" }],
+    }).compatible,
+    false,
+    "a nearer link entry must not fall through to a hoisted version"
+  )
 
   const preconditionRoot = path.join(tempRoot, "package-precondition")
   const guardedPackage = path.join(preconditionRoot, "package.json")
@@ -227,6 +248,42 @@ try {
     fs.writeFile = originalWriteFile
   }
   await assert.rejects(fs.access(stagedDuringRace), { code: "ENOENT" })
+
+  const absenceGuardRoot = path.join(tempRoot, "absence-precondition")
+  const absentLock = path.join(absenceGuardRoot, "package-lock.json")
+  const stagedDirectory = path.join(absenceGuardRoot, "new", "nested")
+  const stagedWithAbsentLock = path.join(stagedDirectory, "staged.txt")
+  await fs.mkdir(absenceGuardRoot, { recursive: true })
+  const writeBeforeLockRace = fs.writeFile
+  let lockCreatedDuringStaging = false
+  fs.writeFile = async (...args) => {
+    const result = await writeBeforeLockRace(...args)
+    if (
+      !lockCreatedDuringStaging &&
+      String(args[0]).includes(".banhaten-") &&
+      String(args[0]).endsWith(".tmp")
+    ) {
+      lockCreatedDuringStaging = true
+      await writeBeforeLockRace(absentLock, "{}\n", "utf8")
+    }
+    return result
+  }
+  try {
+    await assert.rejects(
+      runFileTransaction(async () => {
+        await assertFileUnchanged(absentLock, null)
+        await writeFile(stagedWithAbsentLock, "planned\n", { force: true })
+      }),
+      /package-lock\.json changed while Banhaten was preparing the install plan/
+    )
+  } finally {
+    fs.writeFile = writeBeforeLockRace
+  }
+  await assert.rejects(fs.access(stagedWithAbsentLock), { code: "ENOENT" })
+  await assert.rejects(
+    fs.access(path.join(absenceGuardRoot, "new")),
+    { code: "ENOENT" }
+  )
 
   const broadRoot = path.join(tempRoot, "broad-with-stale-lock")
   await prepareDependencyProject(broadRoot, { lucideRange: ">=1.0.0" })
@@ -413,7 +470,6 @@ try {
   ]) {
     const managerRoot = path.join(tempRoot, `${packageManager}-${lockfile}`)
     await prepareDependencyProject(managerRoot, {
-      installDependencies: true,
       lockedVersion: "1.17.4",
       lucideRange: "1.17.x",
     })
@@ -468,6 +524,102 @@ try {
     new RegExp(escapeRegExp(await fs.realpath(workspaceRoot)))
   )
 
+  const excludedWorkspaceRoot = path.join(tempRoot, "excluded-pnpm-workspace")
+  const excludedWorkspaceApp = path.join(
+    excludedWorkspaceRoot,
+    "tools",
+    "app"
+  )
+  await fs.mkdir(excludedWorkspaceRoot, { recursive: true })
+  await fs.writeFile(
+    path.join(excludedWorkspaceRoot, "package.json"),
+    `${JSON.stringify({
+      name: "excluded-pnpm-workspace",
+      packageManager: "pnpm@10.0.0",
+      private: true,
+    }, null, 2)}\n`
+  )
+  await fs.writeFile(
+    path.join(excludedWorkspaceRoot, "pnpm-lock.yaml"),
+    "lockfileVersion: '9.0'\n"
+  )
+  await fs.writeFile(
+    path.join(excludedWorkspaceRoot, "pnpm-workspace.yaml"),
+    "packages:\n  - 'packages/*'\n  - '!tools/**'\n"
+  )
+  await prepareDependencyProject(excludedWorkspaceApp, {
+    lockedVersion: "1.17.4",
+    lucideRange: "1.17.x",
+  })
+  await fs.rm(path.join(excludedWorkspaceApp, "package-lock.json"))
+  const excludedWorkspaceResult = JSON.parse(
+    (await runCliFrom(
+      excludedWorkspaceApp,
+      "add",
+      "pagination",
+      "--json"
+    )).stdout
+  )
+  assert.deepEqual(excludedWorkspaceResult.install, {
+    command: "npm install",
+    cwd: await fs.realpath(excludedWorkspaceApp),
+    required: true,
+  })
+
+  const managerConflictRoot = path.join(tempRoot, "manager-conflict-workspace")
+  const managerConflictApp = path.join(
+    managerConflictRoot,
+    "packages",
+    "app"
+  )
+  await fs.mkdir(managerConflictRoot, { recursive: true })
+  await fs.writeFile(
+    path.join(managerConflictRoot, "package.json"),
+    `${JSON.stringify({
+      name: "manager-conflict-workspace",
+      packageManager: "pnpm@10.0.0",
+      private: true,
+    }, null, 2)}\n`
+  )
+  await fs.writeFile(
+    path.join(managerConflictRoot, "pnpm-lock.yaml"),
+    "lockfileVersion: '9.0'\n"
+  )
+  await fs.writeFile(
+    path.join(managerConflictRoot, "pnpm-workspace.yaml"),
+    "packages:\n  - 'packages/*'\n"
+  )
+  await prepareDependencyProject(managerConflictApp, {
+    lockedVersion: "1.17.4",
+    lucideRange: "1.17.x",
+  })
+  const managerConflictPackagePath = path.join(
+    managerConflictApp,
+    "package.json"
+  )
+  const managerConflictPackage = JSON.parse(
+    await fs.readFile(managerConflictPackagePath, "utf8")
+  )
+  managerConflictPackage.packageManager = "npm@10.0.0"
+  await fs.writeFile(
+    managerConflictPackagePath,
+    `${JSON.stringify(managerConflictPackage, null, 2)}\n`
+  )
+  const managerConflictBefore = await snapshotDirectory(managerConflictRoot)
+  const managerConflictResult = await runCliFailureFrom(
+    managerConflictApp,
+    "add",
+    "pagination"
+  )
+  assert.match(
+    managerConflictResult.stderr,
+    /declares packageManager "npm", but its workspace root uses "pnpm"/
+  )
+  assert.deepEqual(
+    await snapshotDirectory(managerConflictRoot),
+    managerConflictBefore
+  )
+
   const npmWorkspaceRoot = path.join(tempRoot, "npm-workspace")
   const npmWorkspaceApp = path.join(npmWorkspaceRoot, "packages", "app")
   await fs.mkdir(npmWorkspaceRoot, { recursive: true })
@@ -486,6 +638,11 @@ try {
   const workspacePackage = JSON.parse(
     await fs.readFile(path.join(npmWorkspaceApp, "package.json"), "utf8")
   )
+  workspacePackage.packageManager = "npm@10.0.0"
+  await fs.writeFile(
+    path.join(npmWorkspaceApp, "package.json"),
+    `${JSON.stringify(workspacePackage, null, 2)}\n`
+  )
   const workspaceVersions = resolvePackageVersions(workspacePackage, {
     "lucide-react": "1.17.4",
   })
@@ -500,6 +657,20 @@ try {
     "pagination"
   )
   assert.doesNotMatch(npmWorkspaceResult.stdout, /Next: run/)
+  await fs.rm(
+    path.join(npmWorkspaceRoot, "node_modules", "lucide-react"),
+    { recursive: true }
+  )
+  const npmWorkspaceMissingResult = await runCliFrom(
+    npmWorkspaceApp,
+    "add",
+    "pagination"
+  )
+  assert.match(npmWorkspaceMissingResult.stdout, /Next: run npm install/)
+  assert.match(
+    npmWorkspaceMissingResult.stdout,
+    new RegExp(escapeRegExp(await fs.realpath(npmWorkspaceRoot)))
+  )
 
   const boundaryRoot = path.join(tempRoot, "repository-boundary")
   const boundaryProject = path.join(boundaryRoot, "standalone")
@@ -550,6 +721,24 @@ try {
   )
   assert.match(cwdResult.stdout, /Next: run npm install/)
   assert.match(cwdResult.stdout, new RegExp(escapeRegExp(cwdTarget)))
+
+  const mixedLockRoot = path.join(tempRoot, "mixed-lockfiles")
+  await prepareDependencyProject(mixedLockRoot, {
+    lockedVersion: "1.17.4",
+    lucideRange: "1.17.x",
+  })
+  await fs.writeFile(
+    path.join(mixedLockRoot, "pnpm-lock.yaml"),
+    "lockfileVersion: '9.0'\n"
+  )
+  const mixedLockBefore = await snapshotDirectory(mixedLockRoot)
+  const mixedLockResult = await runCliFailureFrom(
+    mixedLockRoot,
+    "add",
+    "pagination"
+  )
+  assert.match(mixedLockResult.stderr, /lockfiles for multiple package managers/)
+  assert.deepEqual(await snapshotDirectory(mixedLockRoot), mixedLockBefore)
 
   const failures = [
     {

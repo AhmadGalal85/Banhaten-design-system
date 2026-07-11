@@ -221,10 +221,14 @@ async function initProject(flags) {
   )
   writes.push(...packageResult.writes)
   writes.push(...(await writeInstallReceipt(installPlan, [], { dryRun })))
-  const install = await resolveInstallAction(
+  const installResolution = await resolveInstallAction(
     cwd,
     packageResult.installRequired
   )
+  for (const evidence of installResolution.evidence) {
+    await assertFileUnchanged(evidence.path, evidence.source)
+  }
+  const { install } = installResolution
 
   deferUntilApplied(() => {
     printResult(
@@ -340,10 +344,14 @@ async function writeComponents(requestedNames, flags, options) {
   )
   writes.push(...packageResult.writes)
   writes.push(...(await writeInstallReceipt(installPlan, names, { dryRun })))
-  const install = await resolveInstallAction(
+  const installResolution = await resolveInstallAction(
     cwd,
     packageResult.installRequired
   )
+  for (const evidence of installResolution.evidence) {
+    await assertFileUnchanged(evidence.path, evidence.source)
+  }
+  const { install } = installResolution
 
   deferUntilApplied(() => {
     printResult(options.title, writes, dryRun, runtimeOptions, install)

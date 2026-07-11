@@ -1,7 +1,7 @@
 import fs from "node:fs/promises"
 import path from "node:path"
 
-import { resolvePackageManagerContext } from "./package-manager.js"
+import { inspectPackageManagerContext } from "./package-manager.js"
 import {
   dependencyVersionSatisfies,
   findPackageDependencies,
@@ -19,7 +19,8 @@ export async function inspectPackageInstallState({
   packageJson,
   requirements,
 }) {
-  const context = await resolvePackageManagerContext(cwd)
+  const managerState = await inspectPackageManagerContext(cwd)
+  const { context } = managerState
   const installedPackages = new Map()
 
   for (const requirement of requirements) {
@@ -39,7 +40,7 @@ export async function inspectPackageInstallState({
 
   if (!context.lockfilePath) {
     return {
-      evidence: [...installedPackages.values()].map(toEvidence),
+      evidence: createCleanEvidence(managerState, installedPackages),
       required: false,
     }
   }
@@ -67,12 +68,25 @@ export async function inspectPackageInstallState({
   }
 
   return {
-    evidence: [
-      lockEvidence,
-      ...[...installedPackages.values()].map(toEvidence),
-    ],
+    evidence: createCleanEvidence(
+      managerState,
+      installedPackages,
+      [lockEvidence]
+    ),
     required: false,
   }
+}
+
+function createCleanEvidence(
+  managerState,
+  installedPackages,
+  extra = []
+) {
+  return [
+    ...managerState.evidence,
+    ...extra,
+    ...[...installedPackages.values()].map(toEvidence),
+  ]
 }
 
 export function inspectNpmLock({
@@ -152,9 +166,12 @@ function findModernLockedVersion(packages, importerKey, name) {
 
   while (true) {
     const prefix = directory ? `${directory}/` : ""
-    const entry = packages[`${prefix}node_modules/${name}`]
-    if (entry && typeof entry.version === "string" && !entry.link) {
-      return entry.version
+    const entryKey = `${prefix}node_modules/${name}`
+    if (Object.hasOwn(packages, entryKey)) {
+      const entry = packages[entryKey]
+      return entry && typeof entry.version === "string" && !entry.link
+        ? entry.version
+        : null
     }
 
     if (!directory) return null
@@ -209,15 +226,25 @@ function isWithin(directory, boundary) {
 }
 
 async function readJsonEvidence(filePath) {
+  const evidence = await readFileEvidence(filePath)
+  if (!evidence) return null
+
   try {
-    const source = await fs.readFile(filePath)
     return {
-      path: filePath,
-      source,
-      value: JSON.parse(source.toString("utf8")),
+      ...evidence,
+      value: JSON.parse(evidence.source.toString("utf8")),
     }
   } catch (error) {
-    if (error.code === "ENOENT" || error instanceof SyntaxError) return null
+    if (error instanceof SyntaxError) return null
+    throw error
+  }
+}
+
+async function readFileEvidence(filePath) {
+  try {
+    return { path: filePath, source: await fs.readFile(filePath) }
+  } catch (error) {
+    if (error.code === "ENOENT") return null
     throw error
   }
 }

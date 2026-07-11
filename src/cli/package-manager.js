@@ -1,5 +1,7 @@
 import fs from "node:fs/promises"
 import path from "node:path"
+import { minimatch } from "minimatch"
+import { parse as parseYaml } from "yaml"
 
 const LOCKFILES = [
   { manager: "pnpm", name: "pnpm-lock.yaml" },
@@ -10,18 +12,63 @@ const LOCKFILES = [
   { manager: "npm", name: "package-lock.json" },
 ]
 
+export function packageManagerStatePaths(root) {
+  return [
+    path.join(root, "package.json"),
+    path.join(root, "pnpm-workspace.yaml"),
+    ...LOCKFILES.map(({ name }) => path.join(root, name)),
+  ]
+}
+
+export async function inspectPackageManagerContext(cwd) {
+  const context = await resolvePackageManagerContext(cwd)
+  const paths = new Set(
+    context.evidenceRoots.flatMap((root) => packageManagerStatePaths(root))
+  )
+  const evidence = await Promise.all(
+    [...paths].map(async (filePath) => {
+      try {
+        return { path: filePath, source: await fs.readFile(filePath) }
+      } catch (error) {
+        if (error.code === "ENOENT") return { path: filePath, source: null }
+        throw error
+      }
+    })
+  )
+  const confirmedContext = await resolvePackageManagerContext(cwd)
+  if (!samePackageManagerContext(context, confirmedContext)) {
+    throw new Error("package-manager context changed while preparing the install plan")
+  }
+
+  return { context, evidence }
+}
+
 export async function resolvePackageManagerContext(cwd) {
   const projectRoot = path.resolve(cwd)
   const localContext = await inspectPackageManagerRoot(projectRoot)
-  if (localContext) return localContext
+  const workspace = await findWorkspaceRoot(projectRoot)
+  if (workspace.root) {
+    const workspaceContext = await inspectPackageManagerRoot(workspace.root)
+    if (workspaceContext) {
+      if (
+        localContext &&
+        localContext.manager !== workspaceContext.manager
+      ) {
+        throw new Error(
+          `${projectRoot} declares packageManager "${localContext.manager}", ` +
+            `but its workspace root uses "${workspaceContext.manager}".`
+        )
+      }
+      return withEvidenceRoots(workspaceContext, workspace.evidenceRoots)
+    }
+  }
 
-  const workspaceRoot = await findWorkspaceRoot(projectRoot)
-  if (workspaceRoot) {
-    const workspaceContext = await inspectPackageManagerRoot(workspaceRoot)
-    if (workspaceContext) return workspaceContext
+  if (localContext) {
+    return withEvidenceRoots(localContext, workspace.evidenceRoots)
   }
 
   return {
+    evidenceRoots: workspace.evidenceRoots,
     lockfilePath: null,
     manager: "npm",
     root: projectRoot,
@@ -41,13 +88,24 @@ async function inspectPackageManagerRoot(root) {
     }
   }
 
+  const lockfiles = []
   for (const lockfile of LOCKFILES) {
-    if (await exists(path.join(root, lockfile.name))) {
-      return {
-        lockfilePath: path.join(root, lockfile.name),
-        manager: lockfile.manager,
-        root,
-      }
+    if (await exists(path.join(root, lockfile.name))) lockfiles.push(lockfile)
+  }
+
+  const managers = new Set(lockfiles.map(({ manager }) => manager))
+  if (managers.size > 1) {
+    throw new Error(
+      `${root} contains lockfiles for multiple package managers. ` +
+        "Remove stale lockfiles or declare packageManager in package.json."
+    )
+  }
+
+  if (lockfiles.length > 0) {
+    return {
+      lockfilePath: path.join(root, lockfiles[0].name),
+      manager: lockfiles[0].manager,
+      root,
     }
   }
 
@@ -56,22 +114,45 @@ async function inspectPackageManagerRoot(root) {
 
 async function findWorkspaceRoot(projectRoot) {
   let directory = projectRoot
+  const evidenceRoots = []
 
   while (true) {
+    evidenceRoots.push(directory)
     if (directory !== projectRoot) {
-      if (await isWorkspaceRoot(directory, projectRoot)) return directory
+      if (await isWorkspaceRoot(directory, projectRoot)) {
+        return { evidenceRoots, root: directory }
+      }
     }
 
-    if (await exists(path.join(directory, ".git"))) return null
+    if (await exists(path.join(directory, ".git"))) {
+      return { evidenceRoots, root: null }
+    }
 
     const parent = path.dirname(directory)
-    if (parent === directory) return null
+    if (parent === directory) return { evidenceRoots, root: null }
     directory = parent
   }
 }
 
+function withEvidenceRoots(context, evidenceRoots) {
+  return { ...context, evidenceRoots }
+}
+
+function samePackageManagerContext(left, right) {
+  return left.manager === right.manager &&
+    left.root === right.root &&
+    left.lockfilePath === right.lockfilePath &&
+    left.evidenceRoots.join("\0") === right.evidenceRoots.join("\0")
+}
+
 async function isWorkspaceRoot(candidate, projectRoot) {
-  if (await exists(path.join(candidate, "pnpm-workspace.yaml"))) return true
+  const relativeProject = path.relative(candidate, projectRoot).replaceAll("\\", "/")
+  const pnpmPatterns = await readPnpmWorkspacePatterns(
+    path.join(candidate, "pnpm-workspace.yaml")
+  )
+  if (pnpmPatterns && workspacePatternsMatch(pnpmPatterns, relativeProject)) {
+    return true
+  }
 
   const packageJson = await readJsonIfValid(path.join(candidate, "package.json"))
   const patterns = Array.isArray(packageJson?.workspaces)
@@ -79,42 +160,43 @@ async function isWorkspaceRoot(candidate, projectRoot) {
     : packageJson?.workspaces?.packages
 
   if (!Array.isArray(patterns)) return false
+  return workspacePatternsMatch(patterns, relativeProject)
+}
 
-  const relativeProject = path.relative(candidate, projectRoot).replaceAll("\\", "/")
-  let matches = false
+function workspacePatternsMatch(patterns, value) {
+  const validPatterns = patterns.filter(
+    (pattern) => typeof pattern === "string" && pattern.length <= 512
+  )
+  const included = validPatterns
+    .filter((pattern) => !pattern.startsWith("!"))
+    .some((pattern) => workspacePatternMatches(pattern, value))
+  const excluded = validPatterns
+    .filter((pattern) => pattern.startsWith("!"))
+    .some((pattern) => workspacePatternMatches(pattern.slice(1), value))
 
-  for (const value of patterns) {
-    if (typeof value !== "string") continue
-    const negated = value.startsWith("!")
-    const pattern = negated ? value.slice(1) : value
-    if (workspacePatternMatches(pattern, relativeProject)) {
-      matches = !negated
-    }
-  }
-
-  return matches
+  return included && !excluded
 }
 
 function workspacePatternMatches(pattern, value) {
-  const normalized = pattern.replace(/^\.\//, "").replace(/\/$/, "")
-  if (!normalized || /[{}[\]()]/.test(normalized)) return false
-
-  let expression = "^"
-  for (let index = 0; index < normalized.length; index += 1) {
-    const character = normalized[index]
-    if (character === "*" && normalized[index + 1] === "*") {
-      expression += ".*"
-      index += 1
-    } else if (character === "*") {
-      expression += "[^/]*"
-    } else if (character === "?") {
-      expression += "[^/]"
-    } else {
-      expression += character.replace(/[\\^$.*+?()[\]{}|]/g, "\\$&")
-    }
+  try {
+    return minimatch(value, pattern.replace(/^\.\//, "").replace(/\/$/, ""), {
+      dot: true,
+      nocomment: true,
+      nonegate: true,
+    })
+  } catch {
+    return false
   }
+}
 
-  return new RegExp(`${expression}$`).test(value)
+async function readPnpmWorkspacePatterns(filePath) {
+  try {
+    const workspace = parseYaml(await fs.readFile(filePath, "utf8"))
+    return Array.isArray(workspace?.packages) ? workspace.packages : null
+  } catch (error) {
+    if (error.code === "ENOENT" || error.name === "YAMLParseError") return null
+    throw error
+  }
 }
 
 async function findManagerLockfile(root, manager) {

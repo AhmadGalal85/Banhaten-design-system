@@ -1,7 +1,7 @@
 import path from "node:path"
 import process from "node:process"
 
-import { resolvePackageManagerContext } from "./package-manager.js"
+import { inspectPackageManagerContext } from "./package-manager.js"
 
 export function printResult(
   title,
@@ -36,13 +36,20 @@ export function printInstallHint(install, dryRun, runtimeOptions) {
 
 export async function resolveInstallAction(cwd, required) {
   if (!required) {
-    return { command: null, cwd: null, required: false }
+    return {
+      evidence: [],
+      install: { command: null, cwd: null, required: false },
+    }
   }
 
-  const context = await resolvePackageManagerContext(cwd)
+  const managerState = await inspectPackageManagerContext(cwd)
+  const { context } = managerState
   return {
-    command: `${context.manager} install`,
-    cwd: context.root,
-    required: true,
+    evidence: managerState.evidence,
+    install: {
+      command: `${context.manager} install`,
+      cwd: context.root,
+      required: true,
+    },
   }
 }

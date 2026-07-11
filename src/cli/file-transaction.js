@@ -44,12 +44,17 @@ export function deferUntilApplied(callback) {
 async function commitFileTransaction(transaction) {
   const staged = []
   const committed = []
+  const createdDirectories = new Set()
+  let failed = false
 
   try {
     await assertTransactionPreconditions(transaction)
 
     for (const entry of transaction.writes.values()) {
-      await fs.mkdir(path.dirname(entry.targetPath), { recursive: true })
+      await ensureDirectory(
+        path.dirname(entry.targetPath),
+        createdDirectories
+      )
       const tempPath = `${entry.targetPath}.banhaten-${process.pid}-${transactionFileCounter += 1}.tmp`
       const previous = await readFileSnapshot(entry.targetPath)
 
@@ -67,6 +72,7 @@ async function commitFileTransaction(transaction) {
       committed.push(entry)
     }
   } catch (error) {
+    failed = true
     for (const entry of [...committed].reverse()) {
       await restoreFileSnapshot(entry.targetPath, entry.previous)
     }
@@ -76,6 +82,36 @@ async function commitFileTransaction(transaction) {
     await Promise.all(
       staged.map((entry) => fs.rm(entry.tempPath, { force: true }).catch(() => {}))
     )
+    if (failed) {
+      await removeCreatedDirectories(createdDirectories)
+    }
+  }
+}
+
+async function ensureDirectory(targetPath, createdDirectories) {
+  const missing = []
+  let directory = targetPath
+
+  while (!(await exists(directory))) {
+    missing.push(directory)
+    const parent = path.dirname(directory)
+    if (parent === directory) break
+    directory = parent
+  }
+
+  for (const missingDirectory of missing.reverse()) {
+    try {
+      await fs.mkdir(missingDirectory)
+      createdDirectories.add(missingDirectory)
+    } catch (error) {
+      if (error.code !== "EEXIST") throw error
+    }
+  }
+}
+
+async function removeCreatedDirectories(createdDirectories) {
+  for (const directory of [...createdDirectories].reverse()) {
+    await fs.rmdir(directory).catch(() => {})
   }
 }
 
