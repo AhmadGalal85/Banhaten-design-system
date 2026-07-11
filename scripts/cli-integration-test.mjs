@@ -99,6 +99,32 @@ export default defineConfig({
     "search --json must include button"
   )
 
+  const exportSearchJson = JSON.parse(
+    (await runCli("search", "getCalendarCells", "--json")).stdout
+  )
+  assert.ok(
+    exportSearchJson.matches.some(
+      (component) => component.name === "date-picker"
+    ),
+    "search --json must index supported runtime exports outside anatomy parts"
+  )
+
+  const menubarDocsJson = JSON.parse(
+    (await runCli("docs", "menubar", "--json")).stdout
+  )
+  assert.ok(
+    menubarDocsJson.supportedExports.some(
+      (module) =>
+        module.source === "components/menubar.tsx" &&
+        module.values.includes("MenubarPortal")
+    ),
+    "docs --json must expose the module-aware supported export contract"
+  )
+  assert.ok(
+    menubarDocsJson.parts.includes("Menubar"),
+    "docs --json must keep anatomy parts distinct from supported exports"
+  )
+
   const docsResult = await runCli("docs", "button")
   assert.match(docsResult.stdout, /Install: npx banhaten add button/)
   assert.match(docsResult.stdout, /docs\/design-system\/components\/button\.md/)

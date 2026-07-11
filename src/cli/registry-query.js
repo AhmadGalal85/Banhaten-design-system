@@ -35,6 +35,7 @@ export function searchComponents(registry, positionals, runtimeOptions) {
         name,
         component.description,
         ...(component.parts || []),
+        ...getSupportedExportNames(component),
         ...(component.registryDependencies || []),
       ]
         .filter(Boolean)
@@ -48,6 +49,7 @@ export function searchComponents(registry, positionals, runtimeOptions) {
       stability: component.status === "expanded" ? "pattern" : "stable",
       description: component.description || "",
       parts: component.parts || [],
+      supportedExports: component.supportedExports || [],
     }))
 
   if (runtimeOptions.json) {
@@ -82,6 +84,7 @@ export async function showComponentDocs(registry, packageRoot, positionals, runt
     files: component.files || [],
     examples: component.examples || [],
     parts: component.parts || [],
+    supportedExports: component.supportedExports || [],
     tokens: component.tokens || [],
     rtl: component.rtl || null,
     content,
@@ -164,13 +167,19 @@ function getComponentOrThrow(registry, name) {
   return component
 }
 
-function getComponentDocPath(name) {
+export function getComponentDocPath(name) {
   const docAliases = {
     "onboarding-step": "onboarding-step-list-item",
   }
   const docId = docAliases[name] || name
 
   return `docs/design-system/components/${docId}.md`
+}
+
+function getSupportedExportNames(component) {
+  return (component.supportedExports || []).flatMap(
+    (module) => module.values || []
+  )
 }
 
 function writeJson(value) {
