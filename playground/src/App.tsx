@@ -56,6 +56,14 @@ import type {
 
 const banhatenLogoUrl = new URL("../../Logo/Banhaten logo.png", import.meta.url).href
 
+type DisplaySettingsPreview = Partial<{
+  arabicFont: ArabicFont
+  brandTheme: BrandTheme
+  englishFont: EnglishFont
+  radiusMode: RadiusMode
+  theme: Theme
+}>
+
 export function App() {
   const [theme, setTheme] = React.useState<Theme>(() => getInitialTheme())
   const [brandTheme, setBrandTheme] = React.useState<BrandTheme>(() =>
@@ -73,6 +81,8 @@ export function App() {
   const [arabicFont, setArabicFont] = React.useState<ArabicFont>(() =>
     getInitialArabicFont()
   )
+  const [displayPreview, setDisplayPreview] =
+    React.useState<DisplaySettingsPreview | null>(null)
   const [navQuery, setNavQuery] = React.useState("")
   const page = usePlaygroundPage()
   const isFullCanvas = isFullCanvasPage(page)
@@ -81,13 +91,19 @@ export function App() {
     [navQuery]
   )
 
+  const previewTheme = displayPreview?.theme ?? theme
+  const previewBrandTheme = displayPreview?.brandTheme ?? brandTheme
+  const previewRadiusMode = displayPreview?.radiusMode ?? radiusMode
+  const previewEnglishFont = displayPreview?.englishFont ?? englishFont
+  const previewArabicFont = displayPreview?.arabicFont ?? arabicFont
+
   useDocumentMode(
-    theme,
+    previewTheme,
     direction,
-    brandTheme,
-    radiusMode,
-    englishFont,
-    arabicFont
+    previewBrandTheme,
+    previewRadiusMode,
+    previewEnglishFont,
+    previewArabicFont
   )
 
   React.useLayoutEffect(() => {
@@ -95,12 +111,12 @@ export function App() {
   }, [page])
 
   const tokens = useTokenValues(
-    theme,
-    brandTheme,
-    radiusMode,
+    previewTheme,
+    previewBrandTheme,
+    previewRadiusMode,
     direction,
-    englishFont,
-    arabicFont
+    previewEnglishFont,
+    previewArabicFont
   )
   const activeBrandTheme =
     brandThemes.find((item) => item.id === brandTheme) || brandThemes[0]
@@ -151,6 +167,7 @@ export function App() {
             onBrandThemeChange={setBrandTheme}
             onDirectionChange={setDirection}
             onEnglishFontChange={setEnglishFont}
+            onPreviewChange={setDisplayPreview}
             onRadiusModeChange={setRadiusMode}
             onThemeChange={setTheme}
           />
@@ -245,11 +262,11 @@ export function App() {
             }
           >
             <PlaygroundRoute
-              brandTheme={brandTheme}
+              brandTheme={previewBrandTheme}
               direction={direction}
               page={page}
-              radiusMode={radiusMode}
-              theme={theme}
+              radiusMode={previewRadiusMode}
+              theme={previewTheme}
               tokens={tokens}
             />
           </div>
@@ -271,6 +288,7 @@ function DisplaySettingsMenu({
   onBrandThemeChange,
   onDirectionChange,
   onEnglishFontChange,
+  onPreviewChange,
   onRadiusModeChange,
   onThemeChange,
   radiusMode,
@@ -285,6 +303,7 @@ function DisplaySettingsMenu({
   onBrandThemeChange: (theme: BrandTheme) => void
   onDirectionChange: (direction: Direction) => void
   onEnglishFontChange: (font: EnglishFont) => void
+  onPreviewChange: (preview: DisplaySettingsPreview | null) => void
   onRadiusModeChange: (radiusMode: RadiusMode) => void
   onThemeChange: (theme: Theme) => void
   radiusMode: RadiusMode
@@ -298,6 +317,23 @@ function DisplaySettingsMenu({
   const panelTitleId = React.useId()
   const activeEnglishFont = getEnglishFontOption(englishFont)
   const activeArabicFont = getArabicFontOption(arabicFont)
+
+  React.useEffect(
+    () => () => {
+      onPreviewChange(null)
+    },
+    [onPreviewChange]
+  )
+
+  const closeMenu = React.useCallback(() => {
+    onPreviewChange(null)
+    setOpen(false)
+  }, [onPreviewChange])
+
+  const commitChange = React.useCallback((change: () => void) => {
+    change()
+    onPreviewChange(null)
+  }, [onPreviewChange])
 
   React.useEffect(() => {
     if (!open) return
@@ -313,13 +349,13 @@ function DisplaySettingsMenu({
       if (rootRef.current?.contains(target)) return
       if (isSelectMenuPointerEvent(event)) return
 
-      setOpen(false)
+      closeMenu()
     }
 
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
         event.preventDefault()
-        setOpen(false)
+        closeMenu()
         return
       }
 
@@ -337,7 +373,7 @@ function DisplaySettingsMenu({
       document.removeEventListener("keydown", handleKeyDown)
       triggerRef.current?.focus()
     }
-  }, [open])
+  }, [closeMenu, open])
 
   return (
     <div ref={rootRef} className="relative ms-auto shrink-0">
@@ -351,7 +387,10 @@ function DisplaySettingsMenu({
         size="sm"
         title="Customize settings"
         variant="outline"
-        onClick={() => setOpen((value) => !value)}
+        onClick={() => {
+          if (open) onPreviewChange(null)
+          setOpen((value) => !value)
+        }}
       >
         <span className="min-w-0 px-1">Customize</span>
         <span
@@ -406,7 +445,11 @@ function DisplaySettingsMenu({
                   size="sm"
                   type="button"
                   variant={theme === "light" ? "default" : "outline"}
-                  onClick={() => onThemeChange("light")}
+                  onClick={() => commitChange(() => onThemeChange("light"))}
+                  {...getDisplayPreviewProps(
+                    { theme: "light" },
+                    onPreviewChange
+                  )}
                 >
                   <SunIcon aria-hidden="true" data-icon="inline-start" />
                   Light
@@ -417,7 +460,11 @@ function DisplaySettingsMenu({
                   size="sm"
                   type="button"
                   variant={theme === "dark" ? "default" : "outline"}
-                  onClick={() => onThemeChange("dark")}
+                  onClick={() => commitChange(() => onThemeChange("dark"))}
+                  {...getDisplayPreviewProps(
+                    { theme: "dark" },
+                    onPreviewChange
+                  )}
                 >
                   <MoonIcon aria-hidden="true" data-icon="inline-start" />
                   Dark
@@ -436,7 +483,10 @@ function DisplaySettingsMenu({
                     key={item.id}
                     selected={brandTheme === item.id}
                     theme={item}
-                    onSelect={() => onBrandThemeChange(item.id)}
+                    onPreviewChange={onPreviewChange}
+                    onSelect={() =>
+                      commitChange(() => onBrandThemeChange(item.id))
+                    }
                   />
                 ))}
               </div>
@@ -473,7 +523,14 @@ function DisplaySettingsMenu({
                   label="English"
                   options={englishFontOptions}
                   value={englishFont}
-                  onChange={onEnglishFontChange}
+                  onChange={(value) =>
+                    commitChange(() => onEnglishFontChange(value))
+                  }
+                  onPreviewChange={(value) =>
+                    onPreviewChange(
+                      value ? { englishFont: value } : null
+                    )
+                  }
                 />
                 <FontSelect
                   ariaLabel="Arabic font"
@@ -481,7 +538,14 @@ function DisplaySettingsMenu({
                   label="Arabic"
                   options={arabicFontOptions}
                   value={arabicFont}
-                  onChange={onArabicFontChange}
+                  onChange={(value) =>
+                    commitChange(() => onArabicFontChange(value))
+                  }
+                  onPreviewChange={(value) =>
+                    onPreviewChange(
+                      value ? { arabicFont: value } : null
+                    )
+                  }
                 />
               </div>
             </DisplayMenuSection>
@@ -496,7 +560,13 @@ function DisplaySettingsMenu({
                     size="sm"
                     type="button"
                     variant={radiusMode === item.id ? "default" : "outline"}
-                    onClick={() => onRadiusModeChange(item.id)}
+                    onClick={() =>
+                      commitChange(() => onRadiusModeChange(item.id))
+                    }
+                    {...getDisplayPreviewProps(
+                      { radiusMode: item.id },
+                      onPreviewChange
+                    )}
                   >
                     <CircleDotIcon aria-hidden="true" data-icon="inline-start" />
                     {item.label}
@@ -562,11 +632,22 @@ function isSelectMenuPointerEvent(event: PointerEvent) {
   })
 }
 
+function getDisplayPreviewProps(
+  preview: DisplaySettingsPreview,
+  onPreviewChange: (preview: DisplaySettingsPreview | null) => void
+) {
+  return {
+    onPointerEnter: () => onPreviewChange(preview),
+    onPointerLeave: () => onPreviewChange(null),
+  }
+}
+
 function FontSelect<T extends string>({
   ariaLabel,
   dir,
   label,
   onChange,
+  onPreviewChange,
   options,
   value,
 }: {
@@ -574,6 +655,7 @@ function FontSelect<T extends string>({
   dir: Direction
   label: string
   onChange: (value: T) => void
+  onPreviewChange: (value: T | null) => void
   options: FontOption<T>[]
   value: T
 }) {
@@ -612,6 +694,8 @@ function FontSelect<T extends string>({
           }
           selected={value === option.id}
           value={option.id}
+          onPointerEnter={() => onPreviewChange(option.id)}
+          onPointerLeave={() => onPreviewChange(null)}
         />
       ))}
     </Select>
@@ -636,10 +720,12 @@ function DisplayMenuSection({
 }
 
 function ThemeTile({
+  onPreviewChange,
   onSelect,
   selected,
   theme,
 }: {
+  onPreviewChange: (preview: DisplaySettingsPreview | null) => void
   onSelect: () => void
   selected: boolean
   theme: { id: BrandTheme; label: string; swatch: string }
@@ -656,6 +742,10 @@ function ThemeTile({
       }
       type="button"
       onClick={onSelect}
+      {...getDisplayPreviewProps(
+        { brandTheme: theme.id },
+        onPreviewChange
+      )}
     >
       <span
         aria-hidden="true"

@@ -84,6 +84,69 @@ test.describe("documentation shell", () => {
     await expect(trigger).toBeFocused()
   })
 
+  test("previews display settings on hover and commits them only on click", async ({ page }) => {
+    await page.goto("/#overview")
+    await page.getByRole("button", { name: "Customize settings" }).click()
+
+    const dialog = page.getByRole("dialog", { name: "Customize" })
+    const dialogHeading = dialog.getByRole("heading", { name: "Customize" })
+    const grayTheme = dialog.getByRole("button", { name: "Gray" })
+    const greenTheme = dialog.getByRole("button", { name: "Green" })
+    const darkMode = dialog.getByRole("button", { name: "Dark", exact: true })
+    const roundedRadius = dialog.getByRole("button", {
+      name: "Rounded",
+      exact: true,
+    })
+
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "blue")
+    await grayTheme.hover()
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "gray")
+    await dialogHeading.hover()
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "blue")
+
+    await grayTheme.click()
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "gray")
+    await greenTheme.hover()
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "green")
+    await dialogHeading.hover()
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "gray")
+
+    await darkMode.hover()
+    await expect(page.locator("html")).toHaveClass(/\bdark\b/)
+    await dialogHeading.hover()
+    await expect(page.locator("html")).not.toHaveClass(/\bdark\b/)
+
+    await roundedRadius.hover()
+    await expect(page.locator("html")).toHaveAttribute("data-radius", "rounded")
+    await dialogHeading.hover()
+    await expect(page.locator("html")).toHaveAttribute("data-radius", "default")
+
+    await dialog.getByRole("combobox", { name: "English font" }).click()
+    const geistSans = page.getByRole("option", {
+      name: "Aa Geist Sans",
+      exact: true,
+    })
+    const inter = page.getByRole("option", {
+      name: "Aa Inter Default",
+      exact: true,
+    })
+    await geistSans.hover()
+    await expect(page.locator("html")).toHaveAttribute(
+      "data-english-font",
+      "geist-sans"
+    )
+    await inter.hover()
+    await expect(page.locator("html")).toHaveAttribute(
+      "data-english-font",
+      "inter"
+    )
+    await geistSans.click()
+    await expect(page.locator("html")).toHaveAttribute(
+      "data-english-font",
+      "geist-sans"
+    )
+  })
+
   test("preview/code tabs expose a complete keyboard tab contract", async ({ page }) => {
     await page.goto("/#item")
     const docs = page.locator('[data-registry-component-docs="item"]')
