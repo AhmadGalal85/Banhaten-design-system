@@ -85,20 +85,55 @@ test.describe("documentation shell", () => {
   })
 
   test("previews display settings on hover and commits them only on click", async ({ page }) => {
-    await page.goto("/#overview")
+    await page.goto("/#background-delivery-tracking")
     await page.getByRole("button", { name: "Customize settings" }).click()
 
     const dialog = page.getByRole("dialog", { name: "Customize" })
     const dialogHeading = dialog.getByRole("heading", { name: "Customize" })
     const grayTheme = dialog.getByRole("button", { name: "Gray" })
     const greenTheme = dialog.getByRole("button", { name: "Green" })
+    const purpleTheme = dialog.getByRole("button", { name: "Purple" })
+    const lightMode = dialog.getByRole("button", { name: "Light", exact: true })
     const darkMode = dialog.getByRole("button", { name: "Dark", exact: true })
     const roundedRadius = dialog.getByRole("button", {
       name: "Rounded",
       exact: true,
     })
+    const getSelectedModeBackground = () =>
+      lightMode.evaluate((element) => getComputedStyle(element).backgroundColor)
 
     await expect(page.locator("html")).toHaveAttribute("data-theme", "blue")
+    const initialModeBackground = await getSelectedModeBackground()
+
+    await greenTheme.hover()
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "green")
+    await expect(greenTheme).toHaveAttribute("data-previewing", "true")
+    await expect(
+      dialog.getByText("Previewing Green · move away to restore", { exact: true })
+    ).toBeVisible()
+    await expect.poll(getSelectedModeBackground).not.toBe(initialModeBackground)
+
+    const greenBox = await greenTheme.boundingBox()
+    const purpleBox = await purpleTheme.boundingBox()
+    expect(greenBox).not.toBeNull()
+    expect(purpleBox).not.toBeNull()
+    if (greenBox && purpleBox) {
+      await page.mouse.move(
+        (greenBox.x + greenBox.width + purpleBox.x) / 2,
+        greenBox.y + greenBox.height / 2
+      )
+    }
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "green")
+
+    await purpleTheme.hover()
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "purple")
+    await expect(
+      dialog.getByText("Previewing Purple · move away to restore", { exact: true })
+    ).toBeVisible()
+    await dialogHeading.hover()
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "blue")
+    await expect.poll(getSelectedModeBackground).toBe(initialModeBackground)
+
     await grayTheme.hover()
     await expect(page.locator("html")).toHaveAttribute("data-theme", "gray")
     await dialogHeading.hover()

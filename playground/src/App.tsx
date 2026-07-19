@@ -163,6 +163,7 @@ export function App() {
             englishFont={englishFont}
             radiusMode={radiusMode}
             theme={theme}
+            previewedBrandTheme={displayPreview?.brandTheme}
             onArabicFontChange={setArabicFont}
             onBrandThemeChange={setBrandTheme}
             onDirectionChange={setDirection}
@@ -291,6 +292,7 @@ function DisplaySettingsMenu({
   onPreviewChange,
   onRadiusModeChange,
   onThemeChange,
+  previewedBrandTheme,
   radiusMode,
   theme,
 }: {
@@ -306,6 +308,7 @@ function DisplaySettingsMenu({
   onPreviewChange: (preview: DisplaySettingsPreview | null) => void
   onRadiusModeChange: (radiusMode: RadiusMode) => void
   onThemeChange: (theme: Theme) => void
+  previewedBrandTheme?: BrandTheme
   radiusMode: RadiusMode
   theme: Theme
 }) {
@@ -317,6 +320,10 @@ function DisplaySettingsMenu({
   const panelTitleId = React.useId()
   const activeEnglishFont = getEnglishFontOption(englishFont)
   const activeArabicFont = getArabicFontOption(arabicFont)
+  const previewedBrandThemeOption = previewedBrandTheme
+    ? brandThemes.find((item) => item.id === previewedBrandTheme)
+    : undefined
+  const visibleBrandTheme = previewedBrandThemeOption || activeBrandTheme
 
   React.useEffect(
     () => () => {
@@ -396,7 +403,7 @@ function DisplaySettingsMenu({
         <span
           aria-hidden="true"
           className="size-3 shrink-0 rounded-full border border-border"
-          style={{ background: activeBrandTheme.swatch }}
+          style={{ background: visibleBrandTheme.swatch }}
         />
         <ChevronDownIcon
           aria-hidden="true"
@@ -428,11 +435,15 @@ function DisplaySettingsMenu({
                   Customize
                 </h2>
                 <p className="mt-0.5 truncate text-xs text-[var(--bh-content-subtle)]">
-                  {activeBrandTheme.label} / {theme === "light" ? "Light" : "Dark"} /{" "}
-                  {direction.toUpperCase()} /{" "}
-                  {radiusModes.find((item) => item.id === radiusMode)?.label} /{" "}
-                  {getFontOptionLabel(activeEnglishFont)} /{" "}
-                  {getFontOptionLabel(activeArabicFont)}
+                  {previewedBrandThemeOption
+                    ? `Previewing ${previewedBrandThemeOption.label} · move away to restore`
+                    : `${activeBrandTheme.label} / ${
+                        theme === "light" ? "Light" : "Dark"
+                      } / ${direction.toUpperCase()} / ${
+                        radiusModes.find((item) => item.id === radiusMode)?.label
+                      } / ${getFontOptionLabel(activeEnglishFont)} / ${getFontOptionLabel(
+                        activeArabicFont
+                      )}`}
                 </p>
               </div>
             </div>
@@ -477,10 +488,12 @@ function DisplaySettingsMenu({
                 className="grid grid-cols-2 gap-2 sm:grid-cols-4"
                 role="group"
                 aria-label="Brand theme"
+                onPointerLeave={() => onPreviewChange(null)}
               >
                 {brandThemes.map((item) => (
                   <ThemeTile
                     key={item.id}
+                    previewed={previewedBrandTheme === item.id}
                     selected={brandTheme === item.id}
                     theme={item}
                     onPreviewChange={onPreviewChange}
@@ -722,11 +735,13 @@ function DisplayMenuSection({
 function ThemeTile({
   onPreviewChange,
   onSelect,
+  previewed,
   selected,
   theme,
 }: {
   onPreviewChange: (preview: DisplaySettingsPreview | null) => void
   onSelect: () => void
+  previewed: boolean
   selected: boolean
   theme: { id: BrandTheme; label: string; swatch: string }
 }) {
@@ -735,17 +750,20 @@ function ThemeTile({
       aria-label={`Use ${theme.label} brand theme`}
       aria-pressed={selected}
       data-display-option={`theme-${theme.id}`}
+      data-previewing={previewed ? "true" : undefined}
       className={
         selected
           ? "relative grid min-h-14 min-w-0 place-items-center gap-1 rounded-[var(--bh-control-default)] border border-[var(--bh-border-brand-strong)] bg-[var(--bh-bg-brand-subtle)] px-2 py-2 text-center text-xs font-medium text-[var(--bh-content-brand-default)] outline-none transition-[background-color,border-color,box-shadow] focus-visible:shadow-[var(--shadow-button-focus)]"
           : "relative grid min-h-14 min-w-0 place-items-center gap-1 rounded-[var(--bh-control-default)] border border-[var(--bh-border-default)] bg-[var(--bh-interactive-outlined-default)] px-2 py-2 text-center text-xs font-medium text-[var(--bh-content-default)] outline-none transition-[background-color,border-color,box-shadow] hover:bg-[var(--bh-interactive-outlined-hover)] focus-visible:border-[var(--bh-border-brand-strong)] focus-visible:shadow-[var(--shadow-button-focus)]"
       }
+      style={
+        previewed
+          ? { boxShadow: "0 0 0 2px var(--bh-border-brand-strong)" }
+          : undefined
+      }
       type="button"
       onClick={onSelect}
-      {...getDisplayPreviewProps(
-        { brandTheme: theme.id },
-        onPreviewChange
-      )}
+      onPointerEnter={() => onPreviewChange({ brandTheme: theme.id })}
     >
       <span
         aria-hidden="true"
