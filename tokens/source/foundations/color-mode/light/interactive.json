@@ -4,7 +4,7 @@
     "interactive/brand/default": {
       "type": "color",
       "value": "#2B6BED",
-      "alias": null
+      "alias": "colors/brand/interactive/default"
     },
     "interactive/brand/hover": {
       "type": "color",

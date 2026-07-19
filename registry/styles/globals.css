@@ -595,7 +595,7 @@
   --bh-input-tag-height: var(--bh-space-5xl-24);
   --bh-input-tag-padding-x: var(--bh-space-sm-6);
   --bh-input-width: var(--bh-space-18xl-320);
-  --bh-interactive-brand-default: #2B6BED;
+  --bh-interactive-brand-default: var(--bh-colors-brand-interactive-default);
   --bh-interactive-brand-disabled: var(--bh-colors-neutral-alpha-100);
   --bh-interactive-brand-hover: var(--bh-colors-brand-interactive-hover);
   --bh-interactive-brand-pressed: var(--bh-colors-brand-interactive-pressed);
