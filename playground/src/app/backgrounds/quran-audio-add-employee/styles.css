@@ -1,0 +1,578 @@
+.quran-audio-canvas {
+  position: relative;
+  isolation: isolate;
+  width: var(--background-frame-width, 1440px);
+  height: var(--background-frame-height, 1414px);
+  overflow: hidden;
+  background: var(--bh-bg-subtle);
+  color: var(--bh-content-default);
+  direction: ltr;
+  font-family: var(--bh-font-family);
+}
+
+.quran-audio-canvas.is-rtl {
+  direction: rtl;
+}
+
+.quran-audio-canvas *,
+.quran-audio-canvas *::before,
+.quran-audio-canvas *::after {
+  box-sizing: border-box;
+}
+
+.quran-audio-workspace {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 224px minmax(0, 1fr);
+  grid-template-rows: 72px minmax(0, 1fr);
+  gap: var(--bh-space-xl-12);
+  padding: var(--bh-space-3xl-16);
+  background: var(--bh-bg-subtle);
+}
+
+.quran-audio-canvas.is-rtl .quran-audio-workspace {
+  grid-template-columns: minmax(0, 1fr) 224px;
+}
+
+.quran-audio-organization,
+.quran-audio-account-header,
+.quran-audio-sidebar,
+.quran-audio-main {
+  min-width: 0;
+  border-radius: var(--bh-radius-3xl-16);
+  background: var(--bh-bg-raised);
+}
+
+.quran-audio-organization {
+  grid-column: 1;
+  grid-row: 1;
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) 18px;
+  align-items: center;
+  gap: var(--bh-space-md-8);
+  padding: 10px var(--bh-space-md-8);
+  box-shadow: inset 0 0 0 8px var(--bh-bg-subtle);
+}
+
+.quran-audio-canvas.is-rtl .quran-audio-organization {
+  grid-column: 2;
+}
+
+.quran-audio-organization-icon {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border-radius: var(--bh-radius-md-6);
+  background: var(--bh-bg-accent-blue-subtle);
+  color: var(--bh-content-brand-default);
+}
+
+.quran-audio-organization-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.quran-audio-organization strong {
+  min-width: 0;
+  overflow: hidden;
+  font-size: var(--bh-text-body-xs-semibold-font-size);
+  font-weight: var(--bh-text-body-xs-semibold-font-weight);
+  line-height: var(--bh-text-body-xs-semibold-line-height);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.quran-audio-organization > svg {
+  width: 16px;
+  height: 16px;
+  color: var(--bh-content-subtle);
+}
+
+.quran-audio-account-header {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--bh-space-4xl-20);
+  padding: var(--bh-space-3xl-16) var(--bh-space-5xl-24);
+}
+
+.quran-audio-canvas.is-rtl .quran-audio-account-header {
+  grid-column: 1;
+}
+
+.quran-audio-welcome,
+.quran-audio-account-actions {
+  display: flex;
+  align-items: center;
+}
+
+.quran-audio-welcome {
+  gap: var(--bh-space-md-8);
+}
+
+.quran-audio-welcome strong,
+.quran-audio-account-actions strong {
+  font-size: var(--bh-text-body-md-semibold-font-size);
+  font-weight: var(--bh-text-body-md-semibold-font-weight);
+  line-height: var(--bh-text-body-md-semibold-line-height);
+  white-space: nowrap;
+}
+
+.quran-audio-welcome > span {
+  font-size: var(--bh-text-heading-sm-semibold-font-size);
+  line-height: 1;
+}
+
+.quran-audio-account-actions {
+  gap: var(--bh-space-md-8);
+}
+
+.quran-audio-notification {
+  width: 32px;
+  height: 32px;
+  color: var(--bh-content-default);
+}
+
+.quran-audio-notification svg {
+  width: 19px;
+  height: 19px;
+}
+
+.quran-audio-account-divider {
+  width: 1px;
+  height: 40px;
+  margin-inline: var(--bh-space-md-8);
+  background: var(--bh-border-subtle);
+}
+
+.quran-audio-avatar {
+  width: 32px;
+  height: 32px;
+}
+
+.quran-audio-avatar-fallback {
+  background: var(--bh-bg-brand-default);
+  color: var(--bh-content-on-brand);
+  font-size: var(--bh-text-body-2xs-semibold-font-size);
+}
+
+.quran-audio-account-actions > svg {
+  width: 20px;
+  height: 20px;
+}
+
+.quran-audio-sidebar {
+  grid-column: 1;
+  grid-row: 2;
+  position: relative;
+  align-self: start;
+  height: 832px;
+  overflow: hidden;
+  padding: var(--bh-space-md-8);
+}
+
+.quran-audio-canvas.is-rtl .quran-audio-sidebar {
+  grid-column: 2;
+}
+
+.quran-audio-sidebar nav {
+  display: grid;
+  gap: var(--bh-space-md-8);
+}
+
+.quran-audio-nav-item {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--bh-space-md-8);
+  min-height: 52px;
+  border-radius: var(--bh-radius-xl-12);
+  color: var(--bh-content-default);
+  padding-inline: var(--bh-space-3xl-16);
+  text-decoration: none;
+}
+
+.quran-audio-nav-item svg {
+  width: 19px;
+  height: 19px;
+  stroke-width: 1.9;
+}
+
+.quran-audio-nav-item svg:last-child:not(:first-child) {
+  width: 17px;
+  height: 17px;
+}
+
+.quran-audio-canvas.is-rtl [data-rtl-flip="true"] {
+  transform: scaleX(-1);
+}
+
+.quran-audio-nav-item span,
+.quran-audio-logout span {
+  min-width: 0;
+  overflow: hidden;
+  font-size: var(--bh-text-body-xs-medium-font-size);
+  font-weight: var(--bh-text-body-xs-medium-font-weight);
+  line-height: var(--bh-text-body-xs-medium-line-height);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.quran-audio-nav-item.is-active {
+  background: var(--bh-bg-brand-default);
+  color: var(--bh-content-on-brand);
+}
+
+.quran-audio-logout {
+  position: absolute;
+  inset-inline: var(--bh-space-3xl-16);
+  bottom: var(--bh-space-3xl-16);
+  display: flex;
+  align-items: center;
+  gap: var(--bh-space-md-8);
+  min-height: 52px;
+  border-top: 1px solid var(--bh-border-subtle);
+  color: var(--bh-content-danger-default);
+  padding-top: var(--bh-space-3xl-16);
+  text-decoration: none;
+}
+
+.quran-audio-logout svg {
+  width: 20px;
+  height: 20px;
+}
+
+.quran-audio-main {
+  grid-column: 2;
+  grid-row: 2;
+  position: relative;
+  height: 1298px;
+  overflow: hidden;
+  padding: var(--bh-space-5xl-24) var(--bh-space-6xl-32) var(--bh-space-5xl-24);
+}
+
+.quran-audio-canvas.is-rtl .quran-audio-main {
+  grid-column: 1;
+}
+
+.quran-audio-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: var(--bh-space-xs-4);
+  min-height: 24px;
+}
+
+.quran-audio-breadcrumb svg {
+  width: 24px;
+  height: 24px;
+}
+
+.quran-audio-breadcrumb strong,
+.quran-audio-breadcrumb span {
+  font-size: var(--bh-text-body-md-medium-font-size);
+  font-weight: var(--bh-text-body-md-medium-font-weight);
+  line-height: var(--bh-text-body-md-medium-line-height);
+  white-space: nowrap;
+}
+
+.quran-audio-breadcrumb span {
+  color: var(--bh-content-subtle);
+}
+
+.quran-audio-main-divider {
+  height: 1px;
+  margin-top: var(--bh-space-4xl-20);
+  background: var(--bh-border-subtle);
+}
+
+.quran-audio-stepper {
+  position: relative;
+  display: grid;
+  height: 107px;
+  margin-top: var(--bh-space-4xl-20);
+  place-items: center;
+  border-radius: var(--bh-radius-3xl-16);
+  background: var(--bh-bg-subtle);
+}
+
+.quran-audio-stepper-track {
+  display: flex;
+  width: 720px;
+  align-items: flex-start;
+  justify-content: center;
+  gap: var(--bh-space-md-8);
+}
+
+.quran-audio-step {
+  display: grid;
+  flex: 0 0 160px;
+  place-items: center;
+  gap: var(--bh-space-md-8);
+  text-align: center;
+}
+
+.quran-audio-step > span {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border: 1px solid var(--bh-border-brand-strong);
+  border-radius: var(--bh-radius-full);
+  background: var(--bh-bg-raised);
+  color: var(--bh-content-default);
+  font-size: var(--bh-text-body-md-medium-font-size);
+  font-weight: var(--bh-text-body-md-medium-font-weight);
+  line-height: 1;
+}
+
+.quran-audio-step.is-complete > span {
+  border-color: var(--bh-bg-brand-default);
+  background: var(--bh-bg-brand-default);
+  color: var(--bh-content-on-brand);
+}
+
+.quran-audio-step:not(.is-complete, .is-active) > span {
+  border-color: var(--bh-border-subtle);
+  color: var(--bh-content-subtle);
+}
+
+.quran-audio-step strong {
+  min-width: 0;
+  font-size: var(--bh-text-body-sm-medium-font-size);
+  font-weight: var(--bh-text-body-sm-medium-font-weight);
+  line-height: var(--bh-text-body-sm-medium-line-height);
+  white-space: nowrap;
+}
+
+.quran-audio-step:not(.is-complete, .is-active) strong {
+  color: var(--bh-content-subtle);
+}
+
+.quran-audio-step-line {
+  display: block;
+  width: 220px;
+  height: 1px;
+  flex: 0 0 220px;
+  margin-top: var(--bh-space-4xl-20);
+  background: var(--bh-border-subtle);
+}
+
+.quran-audio-step-line.is-complete {
+  background: var(--bh-bg-brand-default);
+}
+
+.quran-audio-employment {
+  position: relative;
+  margin-top: var(--bh-space-6xl-32);
+}
+
+.quran-audio-employment h2 {
+  margin: 0 0 var(--bh-space-4xl-20);
+  color: var(--bh-content-default);
+  font-size: var(--bh-text-heading-sm-medium-font-size);
+  font-weight: var(--bh-text-heading-sm-medium-font-weight);
+  line-height: var(--bh-text-heading-sm-medium-line-height);
+}
+
+.quran-audio-field-rows {
+  display: grid;
+  gap: var(--bh-space-4xl-20);
+}
+
+.quran-audio-field-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: end;
+  gap: var(--bh-space-3xl-16);
+  min-height: 79px;
+}
+
+.quran-audio-field {
+  display: grid;
+  min-width: 0;
+  gap: var(--bh-space-md-8);
+}
+
+.quran-audio-field-label {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--bh-content-default);
+  font-size: var(--bh-text-body-md-medium-font-size);
+  font-weight: var(--bh-text-body-md-medium-font-weight);
+  line-height: var(--bh-text-body-md-medium-line-height);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.quran-audio-input,
+.quran-audio-select {
+  --bh-input-width: 100%;
+  --bh-select-width: 100%;
+}
+
+.quran-audio-input [data-slot="input-surface"],
+.quran-audio-select-trigger {
+  height: 48px;
+  min-height: 48px;
+  border-radius: var(--bh-radius-xl-12);
+  background: var(--bh-bg-raised);
+  box-shadow: inset 0 0 0 1px var(--bh-border-subtle);
+}
+
+.quran-audio-input [data-slot="input-surface"]::after {
+  box-shadow: none;
+}
+
+.quran-audio-input-control,
+.quran-audio-select-trigger {
+  font-size: var(--bh-text-body-xs-regular-font-size);
+  font-weight: var(--bh-text-body-xs-regular-font-weight);
+  line-height: var(--bh-text-body-xs-regular-line-height);
+}
+
+.quran-audio-select-trigger {
+  padding-inline: var(--bh-space-3xl-16);
+}
+
+.quran-audio-select-trigger > [data-slot="select-trigger-content"] {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.quran-audio-field:has(.quran-audio-select) {
+  position: relative;
+}
+
+.quran-audio-field:has(.quran-audio-select)::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: var(--bh-space-4xl-20);
+  bottom: 19px;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--bh-content-default);
+  border-bottom: 2px solid var(--bh-content-default);
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+.quran-audio-input[data-state="disabled"] [data-slot="input-surface"] {
+  background: var(--bh-bg-subtle);
+  box-shadow: none;
+}
+
+.quran-audio-final-row {
+  align-items: start;
+}
+
+.quran-audio-inferred {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  gap: var(--bh-space-md-8);
+}
+
+.quran-audio-exemption {
+  --bh-button-group-sm-item-width: 128px;
+  --bh-button-group-sm-item-rtl-width: 128px;
+
+  width: 100%;
+  height: 48px;
+  border-radius: var(--bh-radius-xl-12);
+}
+
+.quran-audio-exemption [data-slot="button-group-item"] {
+  width: 50%;
+  height: 48px;
+  font-size: var(--bh-text-body-xs-medium-font-size);
+}
+
+.quran-audio-form-actions {
+  position: absolute;
+  inset-inline-end: var(--bh-space-6xl-32);
+  bottom: var(--bh-space-5xl-24);
+  display: grid;
+  grid-template-columns: 158px 158px;
+  gap: var(--bh-space-xl-12);
+}
+
+.quran-audio-form-actions button {
+  height: 48px;
+  border-radius: var(--bh-radius-xl-12);
+}
+
+.quran-audio-back {
+  border-color: var(--bh-border-brand-strong);
+}
+
+.quran-audio-next {
+  background: var(--bh-bg-brand-default);
+  color: var(--bh-content-on-brand);
+}
+
+.quran-audio-form-actions svg {
+  width: 18px;
+  height: 18px;
+}
+
+.quran-audio-marker {
+  --quran-audio-marker-bg: var(--bh-bg-accent-red-default);
+  --quran-audio-marker-border: var(--bh-border-accent-red-strong);
+}
+
+.quran-audio-marker--approx {
+  --quran-audio-marker-bg: var(--bh-bg-accent-purple-default);
+  --quran-audio-marker-border: var(--bh-border-accent-purple-strong);
+}
+
+.quran-audio-marker--inferred {
+  --quran-audio-marker-bg: var(--bh-bg-accent-blue-default);
+  --quran-audio-marker-border: var(--bh-border-accent-blue-strong);
+}
+
+:is(.background-preview-frame[data-background-inspection="true"], .missing-preview-stage)
+  .quran-audio-marker {
+  outline: 2px solid var(--quran-audio-marker-border);
+  outline-offset: 5px;
+}
+
+:is(.background-preview-frame[data-background-inspection="true"], .missing-preview-stage)
+  .quran-audio-marker::after {
+  content: attr(data-gap);
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  z-index: 70;
+  max-width: 18rem;
+  border-radius: var(--bh-radius-sm-4);
+  background: var(--quran-audio-marker-bg);
+  color: var(--bh-content-on-color);
+  padding: var(--bh-space-xxs-2) var(--bh-space-xs-4);
+  font-size: var(--bh-text-body-3xs-semibold-font-size);
+  font-weight: var(--bh-text-body-3xs-semibold-font-weight);
+  line-height: var(--bh-text-body-3xs-semibold-line-height);
+  transform: translateY(calc(-100% - var(--bh-space-xs-4)));
+  white-space: nowrap;
+}
+
+.quran-audio-workspace.quran-audio-marker::after {
+  inset-block-start: var(--bh-space-3xl-16);
+  inset-inline-start: var(--bh-space-3xl-16);
+  transform: none;
+}
+
+.quran-audio-canvas.is-rtl .quran-audio-marker::after {
+  transform: translateY(calc(-100% - var(--bh-space-xs-4)));
+}
+
+.quran-audio-canvas.is-rtl
+  .quran-audio-workspace.quran-audio-marker::after {
+  transform: none;
+}
