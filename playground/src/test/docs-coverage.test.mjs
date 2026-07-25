@@ -228,6 +228,15 @@ function getPagePath(pageId) {
 }
 
 function pageUsesSharedDocs(pageId, pagePath, pageSource) {
+  // ComponentDocPage is the page shell: it renders the Base, Anatomy, and
+  // Alternatives sections and then delegates the rest to RegistryComponentDocs.
+  if (
+    pageSource.includes("ComponentDocPage") &&
+    pageSource.includes(`componentId="${pageId}"`)
+  ) {
+    return true
+  }
+
   if (
     pageSource.includes("RegistryComponentDocs") &&
     pageSource.includes(`componentId="${pageId}"`)

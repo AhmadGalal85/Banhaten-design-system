@@ -1,10 +1,5 @@
-import * as React from "react"
-import {
-  ComponentPageHeader,
-  SectionHeader,
-  type Direction,
-} from "./shared/inspector"
-import { RegistryComponentDocs } from "./shared/registry-docs"
+import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
+import type { Direction } from "./shared/inspector"
 import { Autocomplete } from "@/components/ui/autocomplete"
 import {
   autocompleteDirections,
@@ -99,6 +94,156 @@ const rtlProjectOptions = [
   },
 ]
 
+const baseCode = `import { Autocomplete } from "@/components/ui/autocomplete"
+
+const peopleOptions = [
+  { value: "ahmed", label: "Ahmed Galal", addonText: "Design system", itemType: "avatar" },
+  { value: "nora", label: "Nora Ali", addonText: "Product", itemType: "avatar" },
+  { value: "layla", label: "Layla Hassan", addonText: "Engineering", itemType: "avatar" },
+  { value: "omar", label: "Omar Saleh", addonText: "Unavailable", itemType: "avatar", disabled: true },
+]
+
+export function AutocompleteBase() {
+  return (
+    <Autocomplete
+      helperText="Search by name, team, or keyword."
+      label="Owner"
+      options={peopleOptions}
+      placeholder="Search people"
+    />
+  )
+}`
+
+const modesCode = `{["ltr", "rtl"].map((dir) => (
+  <div key={dir} dir={dir}>
+    {["single", "multiple"].map((mode) => (
+      <Autocomplete
+        key={mode}
+        defaultOpen
+        defaultValue={mode === "multiple" ? ["tokens", "inputs"] : "ahmed"}
+        dir={dir}
+        helperText="Search by name, team, or keyword."
+        label={mode === "multiple" ? "Related work" : "Owner"}
+        options={mode === "multiple" ? projectOptions : peopleOptions}
+        placeholder="Search people"
+        selectionMode={mode}
+        state="filled"
+      />
+    ))}
+  </div>
+))}`
+
+const variantsCode = `<div className="grid gap-4 md:grid-cols-2">
+  <Autocomplete
+    helperText="Search by name, team, or keyword."
+    label="Owner"
+    options={peopleOptions}
+    placeholder="Search people"
+    variant="default"
+  />
+  <Autocomplete
+    helperText="Search by name, team, or keyword."
+    label="Owner"
+    options={peopleOptions}
+    placeholder="Search people"
+    variant="soft"
+  />
+</div>`
+
+const sizesCode = `<div className="grid gap-4 md:grid-cols-2">
+  <Autocomplete
+    label="Owner"
+    options={peopleOptions}
+    placeholder="Search people"
+    size="lg"
+  />
+  <Autocomplete
+    label="Owner"
+    options={peopleOptions}
+    placeholder="Search people"
+    size="md"
+  />
+</div>`
+
+const statesCode = `<div className="grid gap-4 md:grid-cols-2">
+  <Autocomplete label="Owner" options={peopleOptions} state="default" />
+  <Autocomplete
+    defaultValue="ahmed"
+    label="Owner"
+    options={peopleOptions}
+    state="filled"
+  />
+  <Autocomplete
+    errorMessage="Choose an available option."
+    label="Owner"
+    options={peopleOptions}
+    state="error"
+  />
+  <Autocomplete label="Owner" options={peopleOptions} state="disabled" />
+</div>`
+
+const stateMatrixCode = `{["default", "soft"].map((variant) => (
+  <div key={variant}>
+    {["lg", "md"].map((size) => (
+      <div key={size} className="grid gap-3 md:grid-cols-2">
+        {["default", "filled", "error", "disabled"].map((state) => (
+          <Autocomplete
+            key={state}
+            defaultValue={state === "filled" ? "ahmed" : undefined}
+            errorMessage="Choose an available option."
+            helperText="Search by name, team, or keyword."
+            label="Owner"
+            options={peopleOptions}
+            placeholder="Search people"
+            size={size}
+            state={state}
+            variant={variant}
+          />
+        ))}
+      </div>
+    ))}
+  </div>
+))}`
+
+const multipleCode = `<Autocomplete
+  defaultValue={["tokens", "inputs"]}
+  helperText="Selected values render with the Tag component. Backspace removes the last tag."
+  label="Related work"
+  options={projectOptions}
+  placeholder="Add projects"
+  selectionMode="multiple"
+/>`
+
+const emptyCode = `<Autocomplete
+  defaultInputValue="zzz"
+  emptyText="No teammates match that search"
+  helperText='The empty state is announced with role="status".'
+  label="Owner"
+  options={peopleOptions}
+  placeholder="Search people"
+/>`
+
+const rtlCode = `<div dir="rtl" className="grid gap-4">
+  <Autocomplete
+    defaultValue="nora"
+    dir="rtl"
+    helperText="ابحث بالاسم أو الفريق."
+    label="المالك"
+    options={rtlPeopleOptions}
+    placeholder="ابحث عن شخص"
+    state="filled"
+  />
+  <Autocomplete
+    defaultValue={["tokens", "inputs"]}
+    dir="rtl"
+    helperText="ابحث بالاسم أو الفريق."
+    label="أعمال مرتبطة"
+    options={rtlProjectOptions}
+    placeholder="ابحث عن شخص"
+    selectionMode="multiple"
+  />
+</div>`
+
 export function AutocompletePage({
   direction,
   tokens,
@@ -107,89 +252,69 @@ export function AutocompletePage({
   tokens: Record<string, string>
 }) {
   void direction
-  void tokens
 
   return (
-    <section id="autocomplete" className="pb-8">
-      <ComponentPageHeader
-        title="Autocomplete"
-        description="Composable combobox field built from Input, Select menu rows, and Tag selections with filtering, keyboard navigation, single and multiple modes, and RTL layout."
-      />
-
-      <RegistryComponentDocs componentId="autocomplete" />
-
-      <section id="autocomplete-modes" className="border-b border-border py-8">
-        <SectionHeader
-          title="Modes"
-          description="Single-value autocomplete and multiple-value autocomplete using the same Input and Select menu anatomy."
-        />
-
-        <div className="mt-5 grid gap-5 xl:grid-cols-2">
-          {autocompleteDirections.map((itemDirection) => (
-            <div
-              key={itemDirection.id}
-              className="min-w-0 rounded-md border border-border bg-card p-4"
-              dir={itemDirection.id}
-            >
-              <h3 className="text-sm font-semibold">{itemDirection.label}</h3>
-              <div className="mt-4 grid gap-5">
-                {autocompleteModes.map((mode) => (
-                  <AutocompletePreview
-                    key={`${itemDirection.id}-${mode.id}`}
-                    direction={itemDirection.id}
-                    mode={mode.id}
-                    open
-                    state="filled"
-                  />
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section id="autocomplete-states" className="border-b border-border py-8">
-        <SectionHeader
-          title="States And Styles"
-          description="Default and soft fields across sizes and visual states, with menu rows supplied by the Select component."
-        />
-
-        <div className="mt-5 grid gap-5 xl:grid-cols-2">
-          {autocompleteVariants.map((variant) => (
-            <div
-              key={variant.id}
-              className="min-w-0 rounded-md border border-border bg-card p-4"
-            >
-              <h3 className="text-sm font-semibold">{variant.label}</h3>
-              <div className="mt-4 grid gap-4">
-                {autocompleteSizes.map((size) => (
-                  <div key={`${variant.id}-${size.id}`} className="grid gap-3">
-                    <div className="flex items-center justify-between gap-3 text-xs">
-                      <p className="font-medium">{size.label}</p>
-                      <p className="text-muted-foreground">
-                        {size.fieldHeight}px input field
-                      </p>
-                    </div>
-                    <div className="grid gap-3 md:grid-cols-2">
-                      {autocompleteStates.map((state) => (
-                        <AutocompletePreview
-                          key={`${variant.id}-${size.id}-${state.id}`}
-                          direction="ltr"
-                          mode="single"
-                          size={size.id}
-                          state={state.id}
-                          variant={variant.id}
-                        />
-                      ))}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-    </section>
+    <ComponentDocPage
+      componentId="autocomplete"
+      title="Autocomplete"
+      description="Composable combobox field built from Input, Select menu rows, and Tag selections: single and multiple modes, default and soft styles, lg and md sizes, filled, error and disabled states, filtering with an empty state, and RTL layout."
+      tokens={tokens}
+      base={{
+        children: (
+          <Autocomplete
+            helperText="Search by name, team, or keyword."
+            label="Owner"
+            options={peopleOptions}
+            placeholder="Search people"
+          />
+        ),
+        code: baseCode,
+        description:
+          "A single-selection combobox with a label, placeholder, and helper text. Everything below adds one axis of variation to this component.",
+      }}
+      anatomy={{
+        description:
+          "Measured from the input surface the combobox renders, the only inline root of the field. The menu is a popover and is measured through the Select menu rows instead.",
+        measureSelector: "[data-slot=input-surface]",
+        options: [
+          {
+            id: "size",
+            label: "Size",
+            values: autocompleteSizes.map((size) => ({
+              id: size.id,
+              label: size.id,
+            })),
+          },
+          {
+            id: "variant",
+            label: "Variant",
+            values: autocompleteVariants.map((variant) => ({
+              id: variant.id,
+              label: variant.label,
+            })),
+          },
+          {
+            id: "state",
+            label: "State",
+            values: autocompleteStates.map((state) => ({
+              id: state.id,
+              label: state.label,
+            })),
+          },
+        ],
+        render: (selection) => (
+          <Autocomplete
+            defaultValue={selection.state === "filled" ? "ahmed" : undefined}
+            options={peopleOptions}
+            placeholder="Search people"
+            size={selection.size as AutocompleteSize}
+            state={selection.state as AutocompleteState}
+            variant={selection.variant as AutocompleteVariant}
+          />
+        ),
+      }}
+      alternatives={autocompleteAlternatives}
+    />
   )
 }
 
@@ -256,3 +381,192 @@ function AutocompletePreview({
     />
   )
 }
+
+const autocompleteAlternatives: DocAlternative[] = [
+  {
+    id: "modes",
+    title: "Modes",
+    description:
+      "Single-value autocomplete and multiple-value autocomplete using the same Input and Select menu anatomy, in both directions with the menu open.",
+    code: modesCode,
+    children: (
+      <div className="grid w-full gap-5 xl:grid-cols-2">
+        {autocompleteDirections.map((itemDirection) => (
+          <div
+            key={itemDirection.id}
+            className="min-w-0 rounded-md border border-border bg-card p-4"
+            dir={itemDirection.id}
+          >
+            <h3 className="text-sm font-semibold">{itemDirection.label}</h3>
+            <div className="mt-4 grid gap-5">
+              {autocompleteModes.map((mode) => (
+                <AutocompletePreview
+                  key={`${itemDirection.id}-${mode.id}`}
+                  direction={itemDirection.id}
+                  mode={mode.id}
+                  open
+                  state="filled"
+                />
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    ),
+  },
+  {
+    id: "variants",
+    title: "Variants",
+    description:
+      "Default draws the tokenized input border and component shadow; soft drops the border for a filled surface only.",
+    code: variantsCode,
+    children: (
+      <div className="grid w-full gap-4 md:grid-cols-2">
+        {autocompleteVariants.map((variant) => (
+          <AutocompletePreview
+            key={variant.id}
+            direction="ltr"
+            mode="single"
+            variant={variant.id}
+          />
+        ))}
+      </div>
+    ),
+  },
+  {
+    id: "sizes",
+    title: "Sizes",
+    description:
+      "Large and medium fields. The size also picks the tag size used for multiple selections: md for lg fields, xs for md fields.",
+    code: sizesCode,
+    children: (
+      <div className="grid w-full gap-4 md:grid-cols-2">
+        {autocompleteSizes.map((size) => (
+          <AutocompletePreview
+            key={size.id}
+            direction="ltr"
+            mode="single"
+            size={size.id}
+          />
+        ))}
+      </div>
+    ),
+  },
+  {
+    id: "states",
+    title: "States",
+    description:
+      "Default, filled, error, and disabled. Error swaps the border token and the helper text for the error message; disabled blocks the menu from opening.",
+    code: statesCode,
+    children: (
+      <div className="grid w-full gap-4 md:grid-cols-2">
+        {autocompleteStates.map((state) => (
+          <AutocompletePreview
+            key={state.id}
+            direction="ltr"
+            mode="single"
+            state={state.id}
+          />
+        ))}
+      </div>
+    ),
+  },
+  {
+    id: "state-matrix",
+    title: "States and styles",
+    description:
+      "Default and soft fields across sizes and visual states, with menu rows supplied by the Select component.",
+    code: stateMatrixCode,
+    children: (
+      <div className="grid w-full gap-5 xl:grid-cols-2">
+        {autocompleteVariants.map((variant) => (
+          <div
+            key={variant.id}
+            className="min-w-0 rounded-md border border-border bg-card p-4"
+          >
+            <h3 className="text-sm font-semibold">{variant.label}</h3>
+            <div className="mt-4 grid gap-4">
+              {autocompleteSizes.map((size) => (
+                <div key={`${variant.id}-${size.id}`} className="grid gap-3">
+                  <div className="flex items-center justify-between gap-3 text-xs">
+                    <p className="font-medium">{size.label}</p>
+                    <p className="text-muted-foreground">
+                      {size.fieldHeight}px input field
+                    </p>
+                  </div>
+                  <div className="grid gap-3 md:grid-cols-2">
+                    {autocompleteStates.map((state) => (
+                      <AutocompletePreview
+                        key={`${variant.id}-${size.id}-${state.id}`}
+                        direction="ltr"
+                        mode="single"
+                        size={size.id}
+                        state={state.id}
+                        variant={variant.id}
+                      />
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    ),
+  },
+  {
+    id: "multiple",
+    title: "Multiple selection",
+    description:
+      "Selected values render as Tags above the field, each with its own remove control; Backspace on an empty query removes the last one.",
+    code: multipleCode,
+    children: (
+      <div className="grid w-full max-w-[420px]">
+        <Autocomplete
+          defaultValue={["tokens", "inputs"]}
+          helperText="Selected values render with the Tag component. Backspace removes the last tag."
+          label="Related work"
+          options={projectOptions}
+          placeholder="Add projects"
+          selectionMode="multiple"
+        />
+      </div>
+    ),
+  },
+  {
+    id: "empty",
+    title: "Filtering and empty state",
+    description:
+      "Filtering matches the label, the value, and any keywords on the option. When nothing matches, the menu renders the empty message as a live status.",
+    code: emptyCode,
+    children: (
+      <div className="grid w-full max-w-[420px]">
+        <Autocomplete
+          defaultInputValue="zzz"
+          emptyText="No teammates match that search"
+          helperText='The empty state is announced with role="status".'
+          label="Owner"
+          options={peopleOptions}
+          placeholder="Search people"
+        />
+      </div>
+    ),
+  },
+  {
+    id: "rtl",
+    title: "RTL",
+    description:
+      "Arabic content mirrors the search icon, the tag row, and the selected check inside the menu without any per-locale overrides.",
+    code: rtlCode,
+    children: (
+      <div dir="rtl" className="grid w-full gap-4">
+        <AutocompletePreview
+          direction="rtl"
+          mode="single"
+          state="filled"
+        />
+        <AutocompletePreview direction="rtl" mode="multiple" />
+      </div>
+    ),
+  },
+]

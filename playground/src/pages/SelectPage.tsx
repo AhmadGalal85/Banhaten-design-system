@@ -1,13 +1,7 @@
 import * as React from "react"
-import {
-  ComponentPageHeader,
-  PropertySection,
-  SectionHeader,
-  type Direction,
-} from "./shared/inspector"
-import { RegistryComponentDocs } from "./shared/registry-docs"
-import { Button } from "@/components/ui/button"
-import { Menu } from "@/components/ui/menu"
+
+import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
+import type { Direction } from "./shared/inspector"
 import {
   Select,
   SelectHelperText,
@@ -19,13 +13,10 @@ import {
 } from "@/components/ui/select"
 import {
   selectDirections,
-  selectItemStates,
   selectItemTypes,
   selectSelectionTypes,
-  selectShadowSpecs,
   selectSizes,
   selectStates,
-  selectTokenNames,
   selectVariants,
   type SelectDirection,
   type SelectItemState,
@@ -36,6 +27,203 @@ import {
   type SelectVariant,
 } from "./shared/specs"
 
+const baseCode = `import { Select, SelectMenuItem } from "@/components/ui/select"
+
+export function SelectBase() {
+  return (
+    <Select
+      helperText="This is a hint text"
+      label="Label"
+      placeholder="Select User"
+    >
+      <SelectMenuItem itemType="avatar" label="Select user" addonText="Add on Text" />
+      <SelectMenuItem itemType="company" label="Company" addonText="Add on Text" />
+      <SelectMenuItem itemType="payment" label="Payment method" addonText="Add on Text" />
+    </Select>
+  )
+}`
+
+const variantsCode = `<div className="grid gap-4 md:grid-cols-2">
+  <Select
+    helperText="This is a hint text"
+    label="Label"
+    placeholder="Select User"
+    variant="default"
+  >
+    {items}
+  </Select>
+  <Select
+    helperText="This is a hint text"
+    label="Label"
+    placeholder="Select User"
+    variant="soft"
+  >
+    {items}
+  </Select>
+</div>`
+
+const sizesCode = `<div className="grid gap-4 md:grid-cols-2">
+  <Select label="Label" placeholder="Select User" size="lg" value="Username">
+    {items}
+  </Select>
+  <Select label="Label" placeholder="Select User" size="md" value="Username">
+    {items}
+  </Select>
+</div>`
+
+const statesCode = `<div className="grid gap-4 md:grid-cols-2">
+  <Select label="Label" placeholder="Select User" state="default">{items}</Select>
+  <Select label="Label" placeholder="Select User" state="filled" value="Username">
+    {items}
+  </Select>
+  <Select
+    errorMessage="Error message"
+    label="Label"
+    placeholder="Select User"
+    state="error"
+  >
+    {items}
+  </Select>
+  <Select
+    label="Label"
+    placeholder="Select User"
+    state="disabled"
+    triggerProps={{ disabled: true }}
+  >
+    {items}
+  </Select>
+</div>`
+
+const triggerMatrixCode = `{["default", "soft"].map((variant) => (
+  <div key={variant}>
+    {["lg", "md"].map((size) => (
+      <div key={size} className="grid gap-3 md:grid-cols-2">
+        {["default", "filled", "error", "disabled"].map((state) => (
+          <Select
+            key={state}
+            dir="ltr"
+            errorMessage="Error message"
+            helperText="This is a hint text"
+            label="Label"
+            placeholder="Select User"
+            size={size}
+            state={state}
+            triggerProps={{ disabled: state === "disabled" }}
+            value={state === "filled" ? "Username" : undefined}
+            variant={variant}
+          >
+            {items}
+          </Select>
+        ))}
+      </div>
+    ))}
+  </div>
+))}`
+
+const itemTypesCode = `<SelectMenu className="w-full">
+  <SelectMenuItem itemType="default" label="Select item" addonText="Add on Text" />
+  <SelectMenuItem itemType="icon" label="Add item" addonText="Add on Text" />
+  <SelectMenuItem itemType="avatar" label="Select user" addonText="Add on Text" />
+  <SelectMenuItem itemType="company" label="Company" addonText="Add on Text" selected />
+  <SelectMenuItem itemType="payment" label="Payment method" addonText="Add on Text" />
+  <SelectMenuItem itemType="dot" label="Status" addonText="Add on Text" disabled />
+</SelectMenu>`
+
+const selectionTypesCode = `<SelectMenu className="w-full">
+  <SelectMenuItem
+    itemType="avatar"
+    label="Select user"
+    selected
+    selectionType="default"
+  />
+  <SelectMenuItem itemType="avatar" label="Select user" selectionType="default" />
+</SelectMenu>
+
+<SelectMenu className="w-full">
+  <SelectMenuItem
+    itemType="avatar"
+    label="Select user"
+    selected
+    selectionType="checkbox"
+  />
+  <SelectMenuItem itemType="avatar" label="Select user" selectionType="checkbox" />
+</SelectMenu>`
+
+const menuItemMatrixCode = `{["ltr", "rtl"].map((dir) => (
+  <div key={dir} dir={dir}>
+    {["default", "checkbox"].map((selectionType) => (
+      <SelectMenu key={selectionType} className="w-full">
+        {["default", "icon", "avatar", "company", "payment", "dot"].map(
+          (itemType, index) => (
+            <SelectMenuItem
+              key={itemType}
+              addonText="Add on Text"
+              dir={dir}
+              disabled={index === 6}
+              itemType={itemType}
+              label={labelFor(itemType, dir)}
+              selected={index === 3}
+              selectionType={selectionType}
+            />
+          )
+        )}
+      </SelectMenu>
+    ))}
+  </div>
+))}`
+
+const openMenuCode = `<SelectRoot data-state="filled" data-variant="default" dir="ltr">
+  <SelectLabel htmlFor={selectId}>Label</SelectLabel>
+
+  <div data-slot="select-control" className="relative w-full">
+    <SelectTrigger
+      aria-describedby={helperId}
+      aria-expanded
+      aria-haspopup="listbox"
+      id={selectId}
+      placeholder="Select User"
+      size="lg"
+      state="filled"
+      value="Username"
+      variant="default"
+    />
+    <SelectMenu className="absolute start-0 top-[calc(100%+var(--bh-select-menu-offset))] z-[var(--bh-z-popover)]">
+      {items}
+    </SelectMenu>
+  </div>
+
+  <SelectHelperText id={helperId} type="default">
+    This is a hint text
+  </SelectHelperText>
+</SelectRoot>`
+
+const rtlCode = `<div dir="rtl" className="grid gap-4">
+  <Select
+    dir="rtl"
+    helperText="نص توضيحي"
+    label="ملصق"
+    placeholder="اختر مستخدم"
+    state="filled"
+    value="اسم المستخدم"
+  >
+    <SelectMenuItem dir="rtl" itemType="avatar" label="مستخدم" addonText="إضافة نص" />
+    <SelectMenuItem dir="rtl" itemType="company" label="شركة" addonText="إضافة نص" />
+  </Select>
+
+  <SelectMenu className="w-full">
+    <SelectMenuItem dir="rtl" itemType="default" label="حدد" addonText="إضافة نص" />
+    <SelectMenuItem dir="rtl" itemType="icon" label="إضافة" addonText="إضافة نص" />
+    <SelectMenuItem
+      dir="rtl"
+      itemType="avatar"
+      label="مستخدم"
+      addonText="إضافة نص"
+      selected
+    />
+    <SelectMenuItem dir="rtl" itemType="payment" label="دفع" addonText="إضافة نص" />
+  </SelectMenu>
+</div>`
+
 export function SelectPage({
   direction,
   tokens,
@@ -43,113 +231,90 @@ export function SelectPage({
   direction: Direction
   tokens: Record<string, string>
 }) {
+  void direction
+
   return (
-    <section id="select" className="pb-8">
-      <ComponentPageHeader
-        title="Select"
-        description="Focused inspection page for Figma nodes 473:77743 and 188:19634: select trigger styles, lg/md sizes, error/filled/disabled states, menu surface, check and checkbox selection, item media types, and RTL layout."
-      />
-
-      <RegistryComponentDocs componentId="select" />
-
-      
-      <section id="select-trigger-matrix" className="border-b border-border py-8">
-        <SectionHeader
-          title="Trigger Matrix"
-          description="Default and soft trigger styles across lg/md sizes and the supported visual states."
-        />
-
-        <div className="mt-5 grid gap-5 xl:grid-cols-2">
-          {selectVariants.map((variant) => (
-            <div
-              key={variant.id}
-              className="min-w-0 rounded-md border border-border bg-card p-4"
-            >
-              <h3 className="text-sm font-semibold">{variant.label}</h3>
-              <div className="mt-4 grid gap-4">
-                {selectSizes.map((size) => (
-                  <div key={`${variant.id}-${size.id}`} className="grid gap-3">
-                    <div className="flex items-center justify-between gap-3 text-xs">
-                      <p className="font-medium">{size.label}</p>
-                      <p className="text-muted-foreground">
-                        {size.fieldHeight}px field / {size.triggerPaddingY}px vertical padding
-                      </p>
-                    </div>
-                    <div className="grid gap-3 md:grid-cols-2">
-                      {selectStates.map((state) => (
-                        <SelectPreview
-                          key={`${variant.id}-${size.id}-${state.id}`}
-                          direction="ltr"
-                          itemType="avatar"
-                          selectionType="default"
-                          size={size.id}
-                          state={state.id}
-                          variant={variant.id}
-                        />
-                      ))}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section id="select-item-matrix" className="border-b border-border py-8">
-        <SectionHeader
-          title="Menu Item Use Cases"
-          description="Every supported row type from the Figma menu-item matrix, shown with default check selection and checkbox selection in both directions."
-        />
-
-        <div className="mt-5 grid gap-5 xl:grid-cols-2">
-          {selectDirections.map((itemDirection) => (
-            <div
-              key={itemDirection.id}
-              className="min-w-0 rounded-md border border-border bg-card p-4"
-              dir={itemDirection.id}
-            >
-              <div className="flex flex-wrap items-start justify-between gap-3">
-                <div>
-                  <h3 className="text-sm font-semibold">{itemDirection.label}</h3>
-                  <p className="text-xs text-muted-foreground">
-                    {itemDirection.id === "rtl"
-                      ? "Selected check moves to inline-start"
-                      : "Selected check sits at inline-end"}
-                  </p>
-                </div>
-                <p className="text-xs text-muted-foreground">400px Figma rows</p>
-              </div>
-
-              <div className="mt-4 grid gap-4">
-                {selectSelectionTypes.map((selectionType) => (
-                  <div key={`${itemDirection.id}-${selectionType.id}`} className="grid gap-2">
-                    <p className="text-xs font-medium">{selectionType.label}</p>
-                    <SelectMenu className="w-full">
-                      {selectItemTypes.map((itemType, index) => (
-                        <SelectMenuItem
-                          key={`${itemDirection.id}-${selectionType.id}-${itemType.id}`}
-                          addonText={itemDirection.itemAddon}
-                          dir={itemDirection.id}
-                          itemType={itemType.id}
-                          label={getSelectItemLabel(itemType.id, itemDirection)}
-                          selected={index === 3}
-                          selectionType={selectionType.id}
-                          disabled={index === 6}
-                        />
-                      ))}
-                    </SelectMenu>
-                  </div>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-          </section>
+    <ComponentDocPage
+      componentId="select"
+      title="Select"
+      description="Select trigger styles, lg and md sizes, filled, error and disabled states, the menu surface, check and checkbox selection, every menu-item media type, open-menu composition, and RTL layout."
+      tokens={tokens}
+      base={{
+        children: (
+          <Select
+            helperText="This is a hint text"
+            label="Label"
+            placeholder="Select User"
+          >
+            <SelectMenuItem
+              addonText="Add on Text"
+              itemType="avatar"
+              label="Select user"
+            />
+            <SelectMenuItem
+              addonText="Add on Text"
+              itemType="company"
+              label="Company"
+            />
+            <SelectMenuItem
+              addonText="Add on Text"
+              itemType="payment"
+              label="Payment method"
+            />
+          </Select>
+        ),
+        code: baseCode,
+        description:
+          "A default large select with a label, placeholder, and helper text. Everything below adds one axis of variation to this component.",
+      }}
+      anatomy={{
+        description:
+          "Measured from the trigger button, the only inline root of the select. The leading and trailing icon slots are turned off here so the expand icon and the value run can be read separately.",
+        measureSelector: "[data-slot=select-trigger]",
+        options: [
+          {
+            id: "size",
+            label: "Size",
+            values: selectSizes.map((size) => ({
+              id: size.id,
+              label: size.id,
+            })),
+          },
+          {
+            id: "variant",
+            label: "Variant",
+            values: selectVariants.map((variant) => ({
+              id: variant.id,
+              label: variant.label,
+            })),
+          },
+          {
+            id: "state",
+            label: "State",
+            values: selectStates.map((state) => ({
+              id: state.id,
+              label: state.label,
+            })),
+          },
+        ],
+        render: (selection) => (
+          <Select
+            hasLeadingIcon={false}
+            hasTrailingIcon={false}
+            placeholder="Select User"
+            size={selection.size as SelectSize}
+            state={selection.state as SelectState}
+            triggerProps={{ disabled: selection.state === "disabled" }}
+            value={selection.state === "filled" ? "Username" : undefined}
+            variant={selection.variant as SelectVariant}
+          />
+        ),
+      }}
+      alternatives={selectAlternatives}
+    />
   )
 }
+
 function SelectPreview({
   direction,
   itemState = "default",
@@ -173,13 +338,13 @@ function SelectPreview({
   const isFilled = state === "filled"
   const selectId = React.useId()
   const helperId = `${selectId}-helper`
-  const label = direction === "rtl" ? "\u0645\u0644\u0635\u0642" : "Label"
+  const label = direction === "rtl" ? "ملصق" : "Label"
   const helperText =
     direction === "rtl"
-      ? "\u0646\u0635 \u062a\u0648\u0636\u064a\u062d\u064a"
+      ? "نص توضيحي"
       : "This is a hint text"
   const errorMessage =
-    direction === "rtl" ? "\u0631\u0633\u0627\u0644\u0629 \u062e\u0637\u0623" : "Error message"
+    direction === "rtl" ? "رسالة خطأ" : "Error message"
   const helperContent = state === "error" ? errorMessage : helperText
   const menuItems = selectItemTypes.slice(0, 6).map((type, index) => (
     <SelectMenuItem
@@ -252,6 +417,7 @@ function SelectPreview({
     </Select>
   )
 }
+
 function getSelectDirectionConfig(direction: SelectDirection) {
   return (
     selectDirections.find((item) => item.id === direction) ||
@@ -265,12 +431,12 @@ function getSelectItemLabel(
 ) {
   if (directionConfig.id === "rtl") {
     const labels: Record<SelectItemType, string> = {
-      default: "\u062d\u062f\u062f",
-      icon: "\u0625\u0636\u0627\u0641\u0629",
-      avatar: "\u0645\u0633\u062a\u062e\u062f\u0645",
-      company: "\u0634\u0631\u0643\u0629",
-      payment: "\u062f\u0641\u0639",
-      dot: "\u062d\u0627\u0644\u0629",
+      default: "حدد",
+      icon: "إضافة",
+      avatar: "مستخدم",
+      company: "شركة",
+      payment: "دفع",
+      dot: "حالة",
     }
 
     return labels[itemType]
@@ -288,8 +454,285 @@ function getSelectItemLabel(
   return labels[itemType]
 }
 
-function getSelectShadowToken(state: SelectState, variant: SelectVariant) {
-  if (state === "disabled" || variant === "soft") return "none"
+const ltrDirectionConfig = getSelectDirectionConfig("ltr")
 
-  return "--shadow-select-trigger"
-}
+const selectAlternatives: DocAlternative[] = [
+  {
+    id: "variants",
+    title: "Variants",
+    description:
+      "Default draws the tokenized trigger border and component shadow; soft drops both for a filled surface only.",
+    code: variantsCode,
+    children: (
+      <div className="grid w-full gap-4 md:grid-cols-2">
+        {selectVariants.map((variant) => (
+          <SelectPreview
+            key={variant.id}
+            direction="ltr"
+            itemType="avatar"
+            selectionType="default"
+            size="lg"
+            state="default"
+            variant={variant.id}
+          />
+        ))}
+      </div>
+    ),
+  },
+  {
+    id: "sizes",
+    title: "Sizes",
+    description:
+      "Large and medium. Only the trigger's vertical padding changes; the icon slots, radius, and type scale stay identical.",
+    code: sizesCode,
+    children: (
+      <div className="grid w-full gap-4 md:grid-cols-2">
+        {selectSizes.map((size) => (
+          <SelectPreview
+            key={size.id}
+            direction="ltr"
+            itemType="avatar"
+            selectionType="default"
+            size={size.id}
+            state="filled"
+            variant="default"
+          />
+        ))}
+      </div>
+    ),
+  },
+  {
+    id: "states",
+    title: "States",
+    description:
+      "Default, filled, error, and disabled. Error swaps the border token and helper text for the error message; disabled removes pointer events.",
+    code: statesCode,
+    children: (
+      <div className="grid w-full gap-4 md:grid-cols-2">
+        {selectStates.map((state) => (
+          <SelectPreview
+            key={state.id}
+            direction="ltr"
+            itemType="avatar"
+            selectionType="default"
+            size="lg"
+            state={state.id}
+            variant="default"
+          />
+        ))}
+      </div>
+    ),
+  },
+  {
+    id: "trigger-matrix",
+    title: "Trigger matrix",
+    description:
+      "Default and soft trigger styles across lg/md sizes and the supported visual states.",
+    code: triggerMatrixCode,
+    children: (
+      <div className="grid w-full gap-5 xl:grid-cols-2">
+        {selectVariants.map((variant) => (
+          <div
+            key={variant.id}
+            className="min-w-0 rounded-md border border-border bg-card p-4"
+          >
+            <h3 className="text-sm font-semibold">{variant.label}</h3>
+            <div className="mt-4 grid gap-4">
+              {selectSizes.map((size) => (
+                <div key={`${variant.id}-${size.id}`} className="grid gap-3">
+                  <div className="flex items-center justify-between gap-3 text-xs">
+                    <p className="font-medium">{size.label}</p>
+                    <p className="text-muted-foreground">
+                      {size.fieldHeight}px field / {size.triggerPaddingY}px vertical padding
+                    </p>
+                  </div>
+                  <div className="grid gap-3 md:grid-cols-2">
+                    {selectStates.map((state) => (
+                      <SelectPreview
+                        key={`${variant.id}-${size.id}-${state.id}`}
+                        direction="ltr"
+                        itemType="avatar"
+                        selectionType="default"
+                        size={size.id}
+                        state={state.id}
+                        variant={variant.id}
+                      />
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    ),
+  },
+  {
+    id: "item-types",
+    title: "Menu item media types",
+    description:
+      "Every supported row media: plain text, icon, avatar, company mark, payment card, and status dot, plus the selected and disabled row treatments.",
+    code: itemTypesCode,
+    children: (
+      <SelectMenu className="w-full max-w-[400px]">
+        {selectItemTypes.map((itemType, index) => (
+          <SelectMenuItem
+            key={itemType.id}
+            addonText={ltrDirectionConfig.itemAddon}
+            dir="ltr"
+            disabled={index === 5}
+            itemType={itemType.id}
+            label={getSelectItemLabel(itemType.id, ltrDirectionConfig)}
+            selected={index === 3}
+            selectionType="default"
+          />
+        ))}
+      </SelectMenu>
+    ),
+  },
+  {
+    id: "selection-types",
+    title: "Selection types",
+    description:
+      "Check at the inline-end for single selection, or a leading checkbox for multi-selection menus.",
+    code: selectionTypesCode,
+    children: (
+      <div className="grid w-full gap-4 md:grid-cols-2">
+        {selectSelectionTypes.map((selectionType) => (
+          <div key={selectionType.id} className="grid min-w-0 gap-2">
+            <p className="text-xs font-medium">{selectionType.label}</p>
+            <SelectMenu className="w-full">
+              <SelectMenuItem
+                addonText={ltrDirectionConfig.itemAddon}
+                dir="ltr"
+                itemType="avatar"
+                label="Select user"
+                selected
+                selectionType={selectionType.id}
+              />
+              <SelectMenuItem
+                addonText={ltrDirectionConfig.itemAddon}
+                dir="ltr"
+                itemType="company"
+                label="Company"
+                selectionType={selectionType.id}
+              />
+              <SelectMenuItem
+                addonText={ltrDirectionConfig.itemAddon}
+                dir="ltr"
+                disabled
+                itemType="dot"
+                label="Status"
+                selectionType={selectionType.id}
+              />
+            </SelectMenu>
+          </div>
+        ))}
+      </div>
+    ),
+  },
+  {
+    id: "menu-item-matrix",
+    title: "Menu item use cases",
+    description:
+      "Every supported row type from the Figma menu-item matrix, shown with default check selection and checkbox selection in both directions.",
+    code: menuItemMatrixCode,
+    children: (
+      <div className="grid w-full gap-5 xl:grid-cols-2">
+        {selectDirections.map((itemDirection) => (
+          <div
+            key={itemDirection.id}
+            className="min-w-0 rounded-md border border-border bg-card p-4"
+            dir={itemDirection.id}
+          >
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <h3 className="text-sm font-semibold">{itemDirection.label}</h3>
+                <p className="text-xs text-muted-foreground">
+                  {itemDirection.id === "rtl"
+                    ? "Selected check moves to inline-start"
+                    : "Selected check sits at inline-end"}
+                </p>
+              </div>
+              <p className="text-xs text-muted-foreground">400px Figma rows</p>
+            </div>
+
+            <div className="mt-4 grid gap-4">
+              {selectSelectionTypes.map((selectionType) => (
+                <div key={`${itemDirection.id}-${selectionType.id}`} className="grid gap-2">
+                  <p className="text-xs font-medium">{selectionType.label}</p>
+                  <SelectMenu className="w-full">
+                    {selectItemTypes.map((itemType, index) => (
+                      <SelectMenuItem
+                        key={`${itemDirection.id}-${selectionType.id}-${itemType.id}`}
+                        addonText={itemDirection.itemAddon}
+                        dir={itemDirection.id}
+                        itemType={itemType.id}
+                        label={getSelectItemLabel(itemType.id, itemDirection)}
+                        selected={index === 3}
+                        selectionType={selectionType.id}
+                        disabled={index === 6}
+                      />
+                    ))}
+                  </SelectMenu>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    ),
+  },
+  {
+    id: "open-menu",
+    title: "Open menu composition",
+    description:
+      "The unbundled parts: SelectRoot, SelectLabel, SelectTrigger, an inline SelectMenu anchored under the control, and SelectHelperText.",
+    code: openMenuCode,
+    children: (
+      <div className="grid min-h-[380px] w-full items-start">
+        <SelectPreview
+          direction="ltr"
+          itemType="avatar"
+          openMenu
+          selectionType="default"
+          size="lg"
+          state="filled"
+          variant="default"
+        />
+      </div>
+    ),
+  },
+  {
+    id: "rtl",
+    title: "RTL",
+    description:
+      "Arabic content mirrors the trigger padding, the expand icon side, and the selected check, which moves to the inline-start edge.",
+    code: rtlCode,
+    children: (
+      <div dir="rtl" className="grid w-full gap-4">
+        <SelectPreview
+          direction="rtl"
+          itemType="avatar"
+          selectionType="default"
+          size="lg"
+          state="filled"
+          variant="default"
+        />
+        <SelectMenu className="w-full">
+          {selectItemTypes.slice(0, 4).map((itemType, index) => (
+            <SelectMenuItem
+              key={itemType.id}
+              addonText={selectDirections[1].itemAddon}
+              dir="rtl"
+              itemType={itemType.id}
+              label={getSelectItemLabel(itemType.id, selectDirections[1])}
+              selected={index === 2}
+              selectionType="default"
+            />
+          ))}
+        </SelectMenu>
+      </div>
+    ),
+  },
+]

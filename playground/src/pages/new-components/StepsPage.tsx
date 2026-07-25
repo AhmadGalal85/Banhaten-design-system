@@ -12,9 +12,9 @@ import {
   type StepPosition,
 } from "@/banban-components/Steps"
 import {
-  PropertySection,
-  SectionHeader,
-} from "../../playground/shared"
+  ComponentDocPage,
+  type DocAlternative,
+} from "../shared/component-doc-page"
 import { DemoCard } from "./shared"
 
 const stepIndicators: StepIndicator[] = ["icon", "number"]
@@ -27,106 +27,396 @@ function getStepItems(rtl: boolean): StepItem[] {
     actions: (
       <>
         <Button size="sm" type="button" variant="default">
-          {rtl ? "\u0627\u0646\u0642\u0631 \u0647\u0646\u0627" : "Button"}
+          {rtl ? "انقر هنا" : "Button"}
         </Button>
         <Button size="sm" type="button" variant="secondary">
-          {rtl ? "\u0627\u0646\u0642\u0631 \u0647\u0646\u0627" : "Button"}
+          {rtl ? "انقر هنا" : "Button"}
         </Button>
       </>
     ),
-    caption: rtl ? "\u062a\u0633\u0645\u064a\u0629" : "Caption",
-    label: rtl ? "\u0645\u0644\u0635\u0642" : "Label",
+    caption: rtl ? "تسمية" : "Caption",
+    label: rtl ? "ملصق" : "Label",
     number: index + 1,
     slotContent: (
       <div className="ds-step-slot">
-        {rtl ? "\u0645\u062d\u062a\u0648\u0649" : "Slot content"}
+        {rtl ? "محتوى" : "Slot content"}
       </div>
     ),
-    supportText: rtl ? "\u062f\u0639\u0645" : "Support",
+    supportText: rtl ? "دعم" : "Support",
   }))
 }
 
+const stepBaseItems: StepItem[] = Array.from({ length: 4 }, (_, index) => ({
+  caption: "Caption",
+  label: "Label",
+  number: index + 1,
+}))
+
+const baseCode = `import { Steps, type StepItem } from "@/banban-components/Steps"
+
+const items: StepItem[] = Array.from({ length: 4 }, (_, index) => ({
+  caption: "Caption",
+  label: "Label",
+  number: index + 1,
+}))
+
+export function StepsBase() {
+  return <Steps items={items} />
+}`
+
+const groupedHorizontalCode = `{["icon", "number"].map((indicator) => (
+  <Steps
+    key={indicator}
+    direction="horizontal"
+    indicator={indicator}
+    items={getStepItems(false)}
+  />
+))}`
+
+const groupedVerticalCode = `{["icon", "number"].map((indicator) => (
+  <div key={indicator} className="grid max-w-md gap-2">
+    <Steps direction="vertical" indicator={indicator} items={getStepItems(false)} />
+  </div>
+))}`
+
+const verticalItemsCode = `{["leading", "trailing"].map((alignment) => (
+  <VerticalStepItem
+    {...getStepItems(false)[0]}
+    key={alignment}
+    alignment={alignment}
+    indicator="icon"
+  />
+))}`
+
+const horizontalItemsCode = `{["top", "bottom"].map((position) => (
+  <HorizontalStepItem
+    {...getStepItems(false)[0]}
+    key={position}
+    alignment="middle"
+    indicator="icon"
+    position={position}
+  />
+))}`
+
+const contentTogglesCode = `<VerticalStepItem
+  {...getStepItems(false)[0]}
+  hasActionButtons={false}
+  hasSlotContent={false}
+  indicator="number"
+/>
+
+<VerticalStepItem
+  {...getStepItems(false)[0]}
+  hasCaption={false}
+  hasSlotContent={false}
+  hasSupportText={false}
+  indicator="number"
+/>
+
+<VerticalStepItem
+  {...getStepItems(false)[0]}
+  indicator="number"
+  showBottomPadding={false}
+  showLine={false}
+/>`
+
+const rtlCode = `{["icon", "number"].map((indicator) => (
+  <div key={indicator} className="grid gap-4" dir="rtl">
+    <Steps
+      direction="horizontal"
+      dir="rtl"
+      indicator={indicator}
+      items={getStepItems(true)}
+    />
+    <Steps
+      direction="vertical"
+      dir="rtl"
+      indicator={indicator}
+      items={getStepItems(true)}
+    />
+  </div>
+))}
+
+<VerticalStepItem
+  {...getStepItems(true)[0]}
+  alignment="leading"
+  dir="rtl"
+  indicator="number"
+/>
+
+<HorizontalStepItem
+  {...getStepItems(true)[0]}
+  alignment="trailing"
+  dir="rtl"
+  indicator="number"
+  position="top"
+/>`
+
 export default function StepsPage() {
   return (
-    <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-8">
-      
-      <section>
-        <SectionHeader
-          title="Steps Matrix"
-          description="Grouped horizontal and vertical progress indicators, standalone step items, icon markers, number markers, and RTL layouts."
-        />
-        <div className="mt-5 grid gap-5">
-          <DemoCard title="Grouped steps">
-            <div className="grid gap-6">
-              {stepIndicators.map((indicator) => (
-                <div key={indicator} className="grid gap-4">
-                  <div className="grid gap-2">
-                    <p className="text-xs font-medium uppercase tracking-normal text-muted-foreground">
-                      LTR / horizontal / {indicator}
-                    </p>
-                    <Steps direction="horizontal" indicator={indicator} items={getStepItems(false)} />
-                  </div>
-                  <div className="grid gap-2" dir="rtl">
-                    <p className="text-xs font-medium uppercase tracking-normal text-muted-foreground">
-                      RTL / horizontal / {indicator}
-                    </p>
-                    <Steps direction="horizontal" dir="rtl" indicator={indicator} items={getStepItems(true)} />
-                  </div>
-                  <div className="grid max-w-md gap-2">
-                    <p className="text-xs font-medium uppercase tracking-normal text-muted-foreground">
-                      LTR / vertical / {indicator}
-                    </p>
-                    <Steps direction="vertical" indicator={indicator} items={getStepItems(false)} />
-                  </div>
-                  <div className="grid max-w-md gap-2" dir="rtl">
-                    <p className="text-xs font-medium uppercase tracking-normal text-muted-foreground">
-                      RTL / vertical / {indicator}
-                    </p>
-                    <Steps direction="vertical" dir="rtl" indicator={indicator} items={getStepItems(true)} />
-                  </div>
-                </div>
-              ))}
-            </div>
-          </DemoCard>
+    <ComponentDocPage
+      componentId="steps"
+      title="Steps"
+      description="Grouped progress indicators plus the standalone step items behind them: horizontal and vertical tracks, icon and number markers, leading, middle and trailing alignment, marker position, content toggles, and RTL layouts."
+      base={{
+        children: <Steps items={stepBaseItems} />,
+        code: baseCode,
+        description:
+          "A horizontal track with icon markers and no slotted content. Every alternative below varies one axis of this component.",
+      }}
+      anatomy={{
+        description:
+          "Measured from a single step item, the atomic unit both tracks repeat. Rows are the horizontal and vertical items; the indicator and alignment toggles re-measure the same item.",
+        options: [
+          {
+            id: "item",
+            label: "Item",
+            values: stepDirections.map((stepDirection) => ({
+              id: stepDirection,
+              label: stepDirection,
+            })),
+          },
+          {
+            id: "indicator",
+            label: "Indicator",
+            values: stepIndicators.map((indicator) => ({
+              id: indicator,
+              label: indicator,
+            })),
+          },
+          {
+            id: "alignment",
+            label: "Alignment",
+            values: stepAlignments.map((alignment) => ({
+              id: alignment,
+              label: alignment,
+            })),
+          },
+        ],
+        render: (selection) => {
+          const alignment =
+            selection.alignment === "trailing" ? "trailing" : "leading"
+          const indicator = selection.indicator as StepIndicator
 
-          <div className="grid gap-5 xl:grid-cols-2">
-            <DemoCard title="Vertical step items">
-              <div className="grid gap-5">
-                {stepAlignments.map((alignment) => (
-                  <VerticalStepItem
-                    {...getStepItems(false)[0]}
-                    key={alignment}
-                    alignment={alignment}
-                    indicator="icon"
-                  />
-                ))}
-                <VerticalStepItem {...getStepItems(true)[0]} alignment="leading" dir="rtl" indicator="number" />
-              </div>
-            </DemoCard>
+          if (selection.item === "vertical") {
+            return (
+              <VerticalStepItem
+                alignment={alignment}
+                caption="Caption"
+                hasActionButtons={false}
+                hasSlotContent={false}
+                indicator={indicator}
+                label="Label"
+                number={1}
+                showBottomPadding={false}
+                showLine={false}
+                supportText="Support"
+              />
+            )
+          }
 
-            <DemoCard title="Horizontal step items">
-              <div className="grid gap-5">
-                {horizontalPositions.map((position) => (
-                  <HorizontalStepItem
-                    {...getStepItems(false)[0]}
-                    key={position}
-                    alignment="middle"
-                    indicator="icon"
-                    position={position}
-                  />
-                ))}
-                <HorizontalStepItem
-                  {...getStepItems(true)[0]}
-                  alignment="trailing"
-                  dir="rtl"
-                  indicator="number"
-                  position="top"
-                />
-              </div>
-            </DemoCard>
-          </div>
-        </div>
-      </section>
-    </div>
+          return (
+            <HorizontalStepItem
+              alignment={alignment}
+              caption="Caption"
+              indicator={indicator}
+              label="Label"
+              number={1}
+            />
+          )
+        },
+      }}
+      alternatives={stepsAlternatives}
+    />
   )
 }
+
+const stepsAlternatives: DocAlternative[] = [
+  {
+    id: "grouped-horizontal",
+    title: "Horizontal track",
+    description:
+      "Six grouped steps laid out horizontally with icon markers and with number markers. Connector lines fill the space between markers.",
+    code: groupedHorizontalCode,
+    children: (
+      <DemoCard title="Grouped steps / horizontal">
+        <div className="grid gap-6">
+          {stepIndicators.map((indicator) => (
+            <div key={indicator} className="grid gap-2">
+              <p className="text-xs font-medium uppercase tracking-normal text-muted-foreground">
+                LTR / horizontal / {indicator}
+              </p>
+              <Steps
+                direction="horizontal"
+                indicator={indicator}
+                items={getStepItems(false)}
+              />
+            </div>
+          ))}
+        </div>
+      </DemoCard>
+    ),
+  },
+  {
+    id: "grouped-vertical",
+    title: "Vertical track",
+    description:
+      "The same six steps stacked vertically, where each item carries support text, slot content, and action buttons alongside the connector rail.",
+    code: groupedVerticalCode,
+    children: (
+      <DemoCard title="Grouped steps / vertical">
+        <div className="grid gap-6">
+          {stepIndicators.map((indicator) => (
+            <div key={indicator} className="grid max-w-md gap-2">
+              <p className="text-xs font-medium uppercase tracking-normal text-muted-foreground">
+                LTR / vertical / {indicator}
+              </p>
+              <Steps
+                direction="vertical"
+                indicator={indicator}
+                items={getStepItems(false)}
+              />
+            </div>
+          ))}
+        </div>
+      </DemoCard>
+    ),
+  },
+  {
+    id: "vertical-items",
+    title: "Vertical step items",
+    description:
+      "`VerticalStepItem` on its own. Leading alignment puts the marker rail before the copy, trailing puts it after.",
+    code: verticalItemsCode,
+    children: (
+      <DemoCard title="Vertical step items">
+        <div className="grid gap-5">
+          {stepAlignments.map((alignment) => (
+            <VerticalStepItem
+              {...getStepItems(false)[0]}
+              key={alignment}
+              alignment={alignment}
+              indicator="icon"
+            />
+          ))}
+        </div>
+      </DemoCard>
+    ),
+  },
+  {
+    id: "horizontal-items",
+    title: "Horizontal step items",
+    description:
+      "`HorizontalStepItem` on its own. `position` moves the marker track above or below the label, and middle alignment centers the copy under the marker.",
+    code: horizontalItemsCode,
+    children: (
+      <DemoCard title="Horizontal step items">
+        <div className="grid gap-5">
+          {horizontalPositions.map((position) => (
+            <HorizontalStepItem
+              {...getStepItems(false)[0]}
+              key={position}
+              alignment="middle"
+              indicator="icon"
+              position={position}
+            />
+          ))}
+        </div>
+      </DemoCard>
+    ),
+  },
+  {
+    id: "content-toggles",
+    title: "Content toggles",
+    description:
+      "`hasActionButtons`, `hasSlotContent`, `hasCaption`, `hasSupportText`, `showLine`, and `showBottomPadding` strip a vertical item down to the parts a flow actually needs.",
+    code: contentTogglesCode,
+    children: (
+      <DemoCard title="Vertical item content toggles">
+        <div className="grid gap-5">
+          <VerticalStepItem
+            {...getStepItems(false)[0]}
+            hasActionButtons={false}
+            hasSlotContent={false}
+            indicator="number"
+          />
+          <VerticalStepItem
+            {...getStepItems(false)[0]}
+            hasCaption={false}
+            hasSlotContent={false}
+            hasSupportText={false}
+            indicator="number"
+          />
+          <VerticalStepItem
+            {...getStepItems(false)[0]}
+            indicator="number"
+            showBottomPadding={false}
+            showLine={false}
+          />
+        </div>
+      </DemoCard>
+    ),
+  },
+  {
+    id: "rtl",
+    title: "RTL",
+    description:
+      "Arabic copy across both tracks and both standalone items: markers, connector lines, support text, and action rows all mirror from the dir attribute.",
+    code: rtlCode,
+    children: (
+      <div className="grid gap-5">
+        <DemoCard title="Grouped steps RTL">
+          <div className="grid gap-6">
+            {stepIndicators.map((indicator) => (
+              <div key={indicator} className="grid gap-4">
+                <div className="grid gap-2" dir="rtl">
+                  <p className="text-xs font-medium uppercase tracking-normal text-muted-foreground">
+                    RTL / horizontal / {indicator}
+                  </p>
+                  <Steps
+                    direction="horizontal"
+                    dir="rtl"
+                    indicator={indicator}
+                    items={getStepItems(true)}
+                  />
+                </div>
+                <div className="grid max-w-md gap-2" dir="rtl">
+                  <p className="text-xs font-medium uppercase tracking-normal text-muted-foreground">
+                    RTL / vertical / {indicator}
+                  </p>
+                  <Steps
+                    direction="vertical"
+                    dir="rtl"
+                    indicator={indicator}
+                    items={getStepItems(true)}
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+        </DemoCard>
+
+        <div className="grid gap-5 xl:grid-cols-2">
+          <DemoCard title="Vertical step item RTL">
+            <VerticalStepItem
+              {...getStepItems(true)[0]}
+              alignment="leading"
+              dir="rtl"
+              indicator="number"
+            />
+          </DemoCard>
+
+          <DemoCard title="Horizontal step item RTL">
+            <HorizontalStepItem
+              {...getStepItems(true)[0]}
+              alignment="trailing"
+              dir="rtl"
+              indicator="number"
+              position="top"
+            />
+          </DemoCard>
+        </div>
+      </div>
+    ),
+  },
+]

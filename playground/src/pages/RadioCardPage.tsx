@@ -1,22 +1,161 @@
 import * as React from "react"
-import {
-  ComponentPageHeader,
-  PropertySection,
-  SectionHeader,
-  type Direction,
-} from "./shared/inspector"
-import { RegistryComponentDocs } from "./shared/registry-docs"
-import { Button } from "@/components/ui/button"
+import { LandmarkIcon, WalletIcon } from "lucide-react"
+
+import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
+import { type Direction } from "./shared/inspector"
 import { RadioCard } from "@/components/ui/radio-card"
 import {
-  radioCardDirections,
   radioCardStates,
-  radioCardTokenNames,
   radioCardTypes,
   type RadioCardDirection,
   type RadioCardState,
   type RadioCardType,
 } from "./shared/specs"
+
+const baseCode = `import { RadioCard } from "@/components/ui/radio-card"
+
+export function RadioCardBase() {
+  return <RadioCard description="checkbox card description" label="Label" />
+}`
+
+const typesCode = `<div className="flex flex-wrap items-start gap-4">
+  {radioCardTypes.map((cardType) => (
+    <RadioCard
+      key={cardType.id}
+      data-audit-radio-card
+      description="checkbox card description"
+      direction="ltr"
+      inputProps={{ readOnly: true }}
+      label="Label"
+      supportDescription="Support Description"
+      supportLabel="Support"
+      type={cardType.id}
+    />
+  ))}
+</div>`
+
+const statesCode = `const demoProps = {
+  description: "checkbox card description",
+  label: "Label",
+  supportDescription: "Support Description",
+  supportLabel: "Support",
+}
+
+<div className="grid gap-3 xl:grid-cols-2">
+  {radioCardStates.map((state) => (
+    <RadioCard
+      {...demoProps}
+      key={state.id}
+      data-audit-radio-card
+      checked={state.id === "active"}
+      direction="ltr"
+      disabled={state.id === "disabled"}
+      inputProps={{ readOnly: true }}
+      state={state.id}
+      type="with-icon"
+    />
+  ))}
+</div>`
+
+const supportCode = `<div className="flex flex-wrap items-start gap-4">
+  <RadioCard
+    data-audit-radio-card
+    description="checkbox card description"
+    inputProps={{ readOnly: true }}
+    label="Label"
+    supportDescription="Support Description"
+    supportLabel="Support"
+    type="icon-radio-left"
+  />
+  <RadioCard
+    data-audit-radio-card
+    description="checkbox card description"
+    inputProps={{ readOnly: true }}
+    label="Label"
+    showSupportDescription={false}
+    supportDescription="Support Description"
+    supportLabel="Support"
+    type="icon-radio-left"
+  />
+  <RadioCard
+    data-audit-radio-card
+    description="checkbox card description"
+    inputProps={{ readOnly: true }}
+    label="Label"
+    showSupportItems={false}
+    supportDescription="Support Description"
+    supportLabel="Support"
+    type="icon-radio-left"
+  />
+  <RadioCard
+    data-audit-radio-card
+    description="checkbox card description"
+    inputProps={{ readOnly: true }}
+    label="Label"
+    showDescription={false}
+    type="with-icon"
+  />
+</div>`
+
+const mediaCode = `import { LandmarkIcon, WalletIcon } from "lucide-react"
+
+<div className="flex flex-wrap items-start gap-4">
+  <RadioCard
+    data-audit-radio-card
+    description="Pay from your linked account"
+    icon={<WalletIcon aria-hidden="true" className="size-[var(--bh-space-4xl-20)]" />}
+    inputProps={{ readOnly: true }}
+    label="Wallet"
+    type="with-icon"
+  />
+  <RadioCard
+    data-audit-radio-card
+    checked
+    description="Transfer settles in one business day"
+    icon={<LandmarkIcon aria-hidden="true" className="size-[var(--bh-space-4xl-20)]" />}
+    inputProps={{ readOnly: true }}
+    label="Bank transfer"
+    type="with-icon"
+  />
+  <RadioCard
+    data-audit-radio-card
+    description="checkbox card description"
+    inputProps={{ readOnly: true }}
+    label="Label"
+    media={
+      <span
+        aria-hidden="true"
+        className="flex size-[var(--bh-space-7xl-40)] items-center justify-center rounded-[var(--bh-radius-full)] bg-[var(--bh-bg-accent-purple-soft)] text-sm font-medium"
+      >
+        AG
+      </span>
+    }
+    type="with-avatar"
+  />
+</div>`
+
+const rtlCode = `const rtlDemoProps = {
+  description: "وصف بطاقة مربع الاختيار",
+  label: "التسمية",
+  supportDescription: "وصف داعم",
+  supportLabel: "دعم",
+}
+
+<div className="grid gap-3 xl:grid-cols-2">
+  {radioCardStates.map((state) => (
+    <RadioCard
+      {...rtlDemoProps}
+      key={state.id}
+      data-audit-radio-card
+      checked={state.id === "active"}
+      direction="rtl"
+      disabled={state.id === "disabled"}
+      inputProps={{ readOnly: true }}
+      state={state.id}
+      type="company-icon"
+    />
+  ))}
+</div>`
 
 export function RadioCardPage({
   direction,
@@ -26,72 +165,76 @@ export function RadioCardPage({
   tokens: Record<string, string>
 }) {
   return (
-    <section id="radio-card" className="pb-8">
-      <ComponentPageHeader
-        title="Radio Card"
-        description="Focused inspection page for Figma node 197:46462: seven content types, four visual states, RTL variants, 338px card width, radio control geometry, typography, spacing, and surface shadow."
-      />
+    <ComponentDocPage
+      componentId="radio-card"
+      title="Radio Card"
+      description="Selectable card control from Figma node 197:46462: seven content types, default, active and disabled states, support slots, custom media, 338px card width, and the explicit Figma RTL order."
+      tokens={tokens}
+      base={{
+        children: (
+          <RadioCard
+            data-audit-radio-card
+            description="checkbox card description"
+            label="Label"
+          />
+        ),
+        code: baseCode,
+        description:
+          "A single with-icon radio card in its default, unselected state. Every alternative below varies one axis of this component.",
+      }}
+      anatomy={{
+        description:
+          "Measured from the live card. Rows are the seven Figma content types; the state and direction toggles re-measure the same card, including the 12px RTL gap used by the company icon and icon-radio-left types.",
+        options: [
+          {
+            id: "type",
+            label: "Type",
+            values: radioCardTypes.map((cardType) => ({
+              id: cardType.id,
+              label: cardType.label,
+            })),
+          },
+          {
+            id: "state",
+            label: "State",
+            values: radioCardStates.map((state) => ({
+              id: state.id,
+              label: state.label,
+            })),
+          },
+          {
+            id: "direction",
+            label: "Direction",
+            values: [
+              { id: "ltr", label: "ltr" },
+              { id: "rtl", label: "rtl" },
+            ],
+          },
+        ],
+        render: (selection) => {
+          const rtl = selection.direction === "rtl"
 
-      <RegistryComponentDocs componentId="radio-card" omitSections={["visualReference"]} />
-
-      
-      <section id="radio-card-matrix" className="border-b border-border py-8">
-        <SectionHeader
-          title="Figma Matrix"
-          description="All semantic variants from the Radio Card component set: seven types, default, active, disabled, and both LTR and RTL layout orders. Hover styling is native."
-        />
-
-        <div className="mt-5 grid gap-5 2xl:grid-cols-2">
-          {radioCardDirections.map((item) => (
-            <div
-              key={item.id}
-              className="min-w-0 rounded-md border border-border bg-card p-4"
-            >
-              <div className="flex flex-wrap items-start justify-between gap-3">
-                <div>
-                  <h3 className="text-sm font-semibold">{item.label}</h3>
-                  <p className="text-xs text-muted-foreground">
-                    {item.id === "rtl"
-                      ? "Explicit Figma RTL order with right-aligned Arabic text"
-                      : "Default English order from the component set"}
-                  </p>
-                </div>
-                <p className="text-xs text-muted-foreground">
-                  {radioCardTypes.length * radioCardStates.length} cards
-                </p>
-              </div>
-
-              <div className="mt-4 grid gap-5">
-                {radioCardTypes.map((cardType) => (
-                  <div key={`${item.id}-${cardType.id}`} className="grid gap-2">
-                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                      <p className="font-medium">{cardType.label}</p>
-                      <p className="text-muted-foreground">
-                        {item.id === "rtl" ? cardType.rtlHeight : cardType.ltrHeight}
-                      </p>
-                    </div>
-                    <div className="grid gap-3 xl:grid-cols-2">
-                      {radioCardStates.map((state) => (
-                        <RadioCardPreview
-                          key={`${item.id}-${cardType.id}-${state.id}`}
-                          dataAudit
-                          direction={item.id}
-                          state={state.id}
-                          type={cardType.id}
-                        />
-                      ))}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-          </section>
+          return (
+            <RadioCard
+              checked={selection.state === "active"}
+              description={rtl ? "وصف البطاقة" : "Description"}
+              direction={selection.direction as RadioCardDirection}
+              disabled={selection.state === "disabled"}
+              inputProps={{ readOnly: true }}
+              label={rtl ? "التسمية" : "Label"}
+              state={selection.state as RadioCardState}
+              supportDescription={rtl ? "وصف داعم" : "Support Description"}
+              supportLabel={rtl ? "دعم" : "Support"}
+              type={selection.type as RadioCardType}
+            />
+          )
+        },
+      }}
+      alternatives={radioCardAlternatives}
+    />
   )
 }
+
 function RadioCardPreview({
   type,
   state,
@@ -107,10 +250,10 @@ function RadioCardPreview({
     direction === "rtl"
       ? {
           description:
-            "\u0648\u0635\u0641 \u0628\u0637\u0627\u0642\u0629 \u0645\u0631\u0628\u0639 \u0627\u0644\u0627\u062e\u062a\u064a\u0627\u0631",
-          label: "\u0627\u0644\u062a\u0633\u0645\u064a\u0629",
-          supportDescription: "\u0648\u0635\u0641 \u062f\u0627\u0639\u0645",
-          supportLabel: "\u062f\u0639\u0645",
+            "وصف بطاقة مربع الاختيار",
+          label: "التسمية",
+          supportDescription: "وصف داعم",
+          supportLabel: "دعم",
         }
       : {
           description: "checkbox card description",
@@ -132,13 +275,179 @@ function RadioCardPreview({
     />
   )
 }
-function getRadioCardExpectedGap(
-  type: RadioCardType,
-  direction: RadioCardDirection
-) {
-  if (direction === "rtl" && (type === "company-icon" || type === "icon-radio-left")) {
-    return "12px"
-  }
 
-  return "10px"
+/**
+ * The Figma component-set matrix for one direction: every content type crossed
+ * with every state, annotated with the Figma height for that pairing.
+ */
+function RadioCardStateMatrix({
+  direction,
+}: {
+  direction: RadioCardDirection
+}) {
+  return (
+    <div className="grid gap-5">
+      {radioCardTypes.map((cardType) => (
+        <div key={`${direction}-${cardType.id}`} className="grid gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <p className="font-medium">{cardType.label}</p>
+            <p className="text-muted-foreground">
+              {direction === "rtl" ? cardType.rtlHeight : cardType.ltrHeight}
+            </p>
+          </div>
+          <div className="grid gap-3 xl:grid-cols-2">
+            {radioCardStates.map((state) => (
+              <RadioCardPreview
+                key={`${direction}-${cardType.id}-${state.id}`}
+                dataAudit
+                direction={direction}
+                state={state.id}
+                type={cardType.id}
+              />
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  )
 }
+
+const radioCardAlternatives: DocAlternative[] = [
+  {
+    id: "types",
+    title: "Types",
+    description:
+      "The seven content types from the Figma component set, all unselected: icon, right and left radio placement, payment, avatar, company icon, and the compact radio + label row.",
+    code: typesCode,
+    children: (
+      <div className="flex flex-wrap items-start gap-4">
+        {radioCardTypes.map((cardType) => (
+          <RadioCardPreview
+            key={cardType.id}
+            dataAudit
+            direction="ltr"
+            state="default"
+            type={cardType.id}
+          />
+        ))}
+      </div>
+    ),
+  },
+  {
+    id: "states",
+    title: "States",
+    description:
+      "Every type crossed with default, active, and disabled in the LTR order - 21 cards, each annotated with its Figma height. Hover styling is native.",
+    code: statesCode,
+    children: <RadioCardStateMatrix direction="ltr" />,
+  },
+  {
+    id: "support-slots",
+    title: "Support slots and toggles",
+    description:
+      "`showSupportItems`, `showSupportDescription`, and `showDescription` drop a text row without changing the card width or padding.",
+    code: supportCode,
+    children: (
+      <div className="flex flex-wrap items-start gap-4">
+        <RadioCard
+          data-audit-radio-card
+          description="checkbox card description"
+          inputProps={{ readOnly: true }}
+          label="Label"
+          supportDescription="Support Description"
+          supportLabel="Support"
+          type="icon-radio-left"
+        />
+        <RadioCard
+          data-audit-radio-card
+          description="checkbox card description"
+          inputProps={{ readOnly: true }}
+          label="Label"
+          showSupportDescription={false}
+          supportDescription="Support Description"
+          supportLabel="Support"
+          type="icon-radio-left"
+        />
+        <RadioCard
+          data-audit-radio-card
+          description="checkbox card description"
+          inputProps={{ readOnly: true }}
+          label="Label"
+          showSupportItems={false}
+          supportDescription="Support Description"
+          supportLabel="Support"
+          type="icon-radio-left"
+        />
+        <RadioCard
+          data-audit-radio-card
+          description="checkbox card description"
+          inputProps={{ readOnly: true }}
+          label="Label"
+          showDescription={false}
+          type="with-icon"
+        />
+      </div>
+    ),
+  },
+  {
+    id: "media",
+    title: "Custom icon and media",
+    description:
+      "`icon` swaps the default user glyph while keeping the 20px icon box; `media` replaces the whole visual slot, so an avatar or brand mark can be dropped in.",
+    code: mediaCode,
+    children: (
+      <div className="flex flex-wrap items-start gap-4">
+        <RadioCard
+          data-audit-radio-card
+          description="Pay from your linked account"
+          icon={
+            <WalletIcon
+              aria-hidden="true"
+              className="size-[var(--bh-space-4xl-20)]"
+            />
+          }
+          inputProps={{ readOnly: true }}
+          label="Wallet"
+          type="with-icon"
+        />
+        <RadioCard
+          data-audit-radio-card
+          checked
+          description="Transfer settles in one business day"
+          icon={
+            <LandmarkIcon
+              aria-hidden="true"
+              className="size-[var(--bh-space-4xl-20)]"
+            />
+          }
+          inputProps={{ readOnly: true }}
+          label="Bank transfer"
+          type="with-icon"
+        />
+        <RadioCard
+          data-audit-radio-card
+          description="checkbox card description"
+          inputProps={{ readOnly: true }}
+          label="Label"
+          media={
+            <span
+              aria-hidden="true"
+              className="flex size-[var(--bh-space-7xl-40)] items-center justify-center rounded-[var(--bh-radius-full)] bg-[var(--bh-bg-accent-purple-soft)] text-sm font-medium"
+            >
+              AG
+            </span>
+          }
+          type="with-avatar"
+        />
+      </div>
+    ),
+  },
+  {
+    id: "rtl",
+    title: "RTL",
+    description:
+      "The same 21-card matrix in the explicit Figma RTL order with Arabic copy: the radio moves to the start edge, text right-aligns, and the company icon and icon-radio-left types switch to the 12px card gap.",
+    code: rtlCode,
+    children: <RadioCardStateMatrix direction="rtl" />,
+  },
+]

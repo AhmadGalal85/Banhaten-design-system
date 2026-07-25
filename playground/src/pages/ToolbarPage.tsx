@@ -1,89 +1,12 @@
 import * as React from "react"
-import { DownloadIcon, FilterIcon, PlusIcon } from "lucide-react"
+import {
+  DownloadIcon,
+  FilterIcon,
+  MoreVerticalIcon,
+  PlusIcon,
+} from "lucide-react"
 
 import {
-  Toolbar,
-  ToolbarBadge,
-  ToolbarButton,
-  ToolbarFilterButton,
-  ToolbarMoreButton,
-  ToolbarSearch,
-  ToolbarSection,
-  ToolbarSelect,
-  ToolbarText,
-} from "@/components/ui/toolbar"
-import { cn } from "@/lib/utils"
-import {
-  ComponentPageHeader,
-  PropertyRow,
-  PropertySection,
-  resolveTokenValue,
-  SummaryChip,
-  TokenReadout,
-  type Direction,
-} from "./shared/inspector"
-import {
-  ApiTable,
-  DocsAnchorNav,
-  DocsCodePanel,
-  DocsDataTable,
-  DocsExampleCard,
-  DocsSection,
-  InlineCode,
-  type DocsAnchorNavItem,
-} from "./shared/docs"
-import {
-  toolbarBreakpoints,
-  toolbarButtonVariants as toolbarButtonVariantSpecs,
-  toolbarControlWidths,
-  toolbarDirections,
-  toolbarParts,
-  toolbarStyles,
-  toolbarTokenNames,
-  type ToolbarBreakpoint,
-  type ToolbarDirection,
-  type ToolbarStyleId,
-} from "./shared/specs"
-
-const toolbarDocNavItems = [
-  { label: "Preview", href: "#toolbar-preview" },
-  { label: "Installation", href: "#toolbar-installation" },
-  { label: "Usage", href: "#toolbar-usage" },
-  { label: "Examples", href: "#toolbar-examples" },
-  { label: "Composition", href: "#toolbar-composition" },
-  { label: "API Reference", href: "#toolbar-api" },
-  { label: "Visual Reference", href: "#toolbar-matrix" },
-] satisfies DocsAnchorNavItem[]
-
-const toolbarInstallCode = `npx banhaten add toolbar`
-
-const toolbarUsageCode = `import {
-  Toolbar,
-  ToolbarButton,
-  ToolbarFilterButton,
-  ToolbarSearch,
-  ToolbarSection,
-  ToolbarSelect,
-} from "@/components/ui/toolbar"
-
-export function Example() {
-  return (
-    <Toolbar layout="split" wrap>
-      <ToolbarSection grow wrap>
-        <ToolbarSearch aria-label="Search objects" />
-        <ToolbarSelect value="Status" />
-        <ToolbarSelect value="Owner" />
-        <ToolbarFilterButton />
-      </ToolbarSection>
-      <ToolbarSection align="end" wrap>
-        <ToolbarButton variant="soft">Export</ToolbarButton>
-        <ToolbarButton>Create Object</ToolbarButton>
-      </ToolbarSection>
-    </Toolbar>
-  )
-}`
-
-const toolbarImportCode = `import {
   Toolbar,
   ToolbarBadge,
   ToolbarButton,
@@ -95,9 +18,22 @@ const toolbarImportCode = `import {
   ToolbarSelect,
   ToolbarSpacer,
   ToolbarText,
-} from "@/components/ui/toolbar"`
+} from "@/components/ui/toolbar"
+import { cn } from "@/lib/utils"
+import {
+  ComponentDocPage,
+  type DocAlternative,
+} from "./shared/component-doc-page"
+import { type Direction } from "./shared/inspector"
+import {
+  toolbarControlWidths,
+  toolbarStyles,
+  type ToolbarBreakpoint,
+  type ToolbarDirection,
+  type ToolbarStyleId,
+} from "./shared/specs"
 
-const toolbarPreviewCode = `import { DownloadIcon, PlusIcon } from "lucide-react"
+const baseCode = `import { DownloadIcon, PlusIcon } from "lucide-react"
 
 import {
   Toolbar,
@@ -109,14 +45,16 @@ import {
   ToolbarSelect,
 } from "@/components/ui/toolbar"
 
-export function ToolbarPreview() {
+export function ToolbarBase() {
   return (
-    <Toolbar layout="split" wrap>
+    <Toolbar aria-label="Style 02 toolbar" layout="split" wrap className="w-full">
       <ToolbarSection grow wrap>
-        <ToolbarSearch aria-label="Search objects" />
-        <ToolbarSelect value="Status" />
-        <ToolbarSelect value="Owner" />
-        <ToolbarFilterButton />
+        <ToolbarSearch aria-label="Search objects" width="default" />
+        <ToolbarSection wrap>
+          <ToolbarSelect value="Status" width="compact" />
+          <ToolbarSelect value="Owner" width="compact" />
+          <ToolbarFilterButton />
+        </ToolbarSection>
       </ToolbarSection>
       <ToolbarSection align="end" wrap>
         <ToolbarMoreButton />
@@ -133,11 +71,27 @@ export function ToolbarPreview() {
   )
 }`
 
-const toolbarSelectionExampleCode = `<Toolbar layout="split" wrap>
+const filterFieldsCode = `<Toolbar aria-label="Style 01 toolbar" layout="split" wrap className="w-full">
   <ToolbarSection grow wrap>
-    <ToolbarSearch aria-label="Search selected rows" />
-    <ToolbarButton variant="link">Clear filters</ToolbarButton>
-    <ToolbarBadge>24 selected</ToolbarBadge>
+    <ToolbarSearch aria-label="Search objects" width="default" />
+    <ToolbarSection wrap>
+      <ToolbarSelect value="Status" width="compact" />
+      <ToolbarSelect value="Owner" width="compact" />
+      <ToolbarFilterButton />
+    </ToolbarSection>
+  </ToolbarSection>
+  <ToolbarSection align="end">
+    <ToolbarSelect value="Value" width="compact" />
+  </ToolbarSection>
+</Toolbar>`
+
+const selectionActionsCode = `<Toolbar aria-label="Style 03 toolbar" layout="split" wrap className="w-full">
+  <ToolbarSection grow wrap>
+    <ToolbarSearch aria-label="Search selected rows" width="default" />
+    <ToolbarSection wrap>
+      <ToolbarButton variant="link">Clear filters</ToolbarButton>
+      <ToolbarBadge>24 selected</ToolbarBadge>
+    </ToolbarSection>
   </ToolbarSection>
   <ToolbarSection align="end" wrap>
     <ToolbarMoreButton />
@@ -146,9 +100,47 @@ const toolbarSelectionExampleCode = `<Toolbar layout="split" wrap>
   </ToolbarSection>
 </Toolbar>`
 
-const toolbarChipExampleCode = `<Toolbar wrap>
+const groupedFieldsCode = `<Toolbar aria-label="Style 04 toolbar" layout="split" wrap className="w-full">
+  <ToolbarSection grow wrap>
+    <ToolbarSelect value="Status" width="compact" />
+    <ToolbarSelect value="Owner" width="compact" />
+    <ToolbarFilterButton />
+  </ToolbarSection>
+  <ToolbarSection align="end" wrap>
+    <ToolbarSearch aria-label="Search groups" width="default" />
+    <ToolbarSelect value="Group by Value" width="default" />
+  </ToolbarSection>
+</Toolbar>`
+
+const fieldGridCode = `<Toolbar aria-label="Style 05 toolbar" layout="stack" className="w-full">
+  <ToolbarSection wrap>
+    {["Status", "Owner", "Type", "Date", "Priority"].map((value) => (
+      <ToolbarSelect key={value} className="flex-1" value={value} width="compact" />
+    ))}
+  </ToolbarSection>
+  <ToolbarSection>
+    <ToolbarButton variant="link">Show all filters</ToolbarButton>
+  </ToolbarSection>
+</Toolbar>`
+
+const inlineSearchCode = `<Toolbar aria-label="Style 06 toolbar" layout="wrap" wrap className="w-full">
+  <ToolbarSection grow wrap>
+    <ToolbarSelect value="Status" width="compact" />
+    <ToolbarSelect value="Owner" width="compact" />
+    <ToolbarSelect value="Type" width="compact" />
+    <ToolbarFilterButton />
+    <ToolbarSearch
+      aria-label="Search filtered records"
+      className="ms-auto"
+      width="default"
+    />
+  </ToolbarSection>
+</Toolbar>`
+
+const filterChipsCode = `<Toolbar aria-label="Style 07 toolbar" layout="wrap" wrap className="w-full">
   <ToolbarSection wrap>
     <ToolbarButton>Filter 1</ToolbarButton>
+    <ToolbarButton variant="soft">Filter</ToolbarButton>
     <ToolbarButton variant="soft">Filter</ToolbarButton>
     <ToolbarButton variant="soft">Filter</ToolbarButton>
     <ToolbarButton variant="soft">
@@ -159,130 +151,154 @@ const toolbarChipExampleCode = `<Toolbar wrap>
   </ToolbarSection>
 </Toolbar>`
 
-const toolbarSegmentExampleCode = `<Toolbar layout="split" wrap>
-  <ToolbarSection wrap>
+const savedSegmentCode = `<Toolbar aria-label="Style 08 toolbar" layout="split" wrap className="w-full">
+  <ToolbarSection grow wrap>
     <ToolbarText>Filter by</ToolbarText>
-    <ToolbarSelect value="Label" />
+    <ToolbarSelect value="Label" width="compact" />
     <ToolbarButton variant="soft">More filters</ToolbarButton>
     <ToolbarButton variant="ghost">Save segment</ToolbarButton>
   </ToolbarSection>
-  <ToolbarSection align="end" grow>
-    <ToolbarSearch aria-label="Search segment" />
+  <ToolbarSection align="end">
+    <ToolbarSearch aria-label="Search segment" width="default" />
   </ToolbarSection>
 </Toolbar>`
 
-const toolbarRtlExampleCode = `<Toolbar dir="rtl" layout="split" wrap>
+const layoutsCode = `{["inline", "split", "stack", "wrap"].map((layout) => (
+  <Toolbar
+    key={layout}
+    aria-label={\`\${layout} layout toolbar\`}
+    layout={layout}
+    wrap={layout === "wrap"}
+  >
+    <ToolbarSection grow>
+      <ToolbarSearch aria-label="Search objects" width="default" />
+    </ToolbarSection>
+    <ToolbarSection align="end">
+      <ToolbarSelect value="Status" width="compact" />
+      <ToolbarButton>Create</ToolbarButton>
+    </ToolbarSection>
+  </Toolbar>
+))}`
+
+const buttonVariantsCode = `<Toolbar aria-label="Toolbar button variants" wrap>
+  <ToolbarSection wrap>
+    <ToolbarButton variant="default">Primary</ToolbarButton>
+    <ToolbarButton variant="soft">Soft</ToolbarButton>
+    <ToolbarButton variant="outline">Outline</ToolbarButton>
+    <ToolbarButton variant="ghost">Ghost</ToolbarButton>
+    <ToolbarButton variant="link">Link</ToolbarButton>
+  </ToolbarSection>
+</Toolbar>
+
+<Toolbar aria-label="Toolbar button sizes" wrap>
+  <ToolbarSection wrap>
+    <ToolbarButton size="sm">Small</ToolbarButton>
+    <ToolbarButton size="default">Default</ToolbarButton>
+    <ToolbarIconButton aria-label="Filters" size="icon-sm">
+      <FilterIcon />
+    </ToolbarIconButton>
+    <ToolbarIconButton aria-label="More actions" size="icon">
+      <MoreVerticalIcon />
+    </ToolbarIconButton>
+  </ToolbarSection>
+</Toolbar>`
+
+const controlWidthsCode = `{["compact", "default", "full", "auto"].map((width) => (
+  <Toolbar key={width} aria-label={\`\${width} control width\`} wrap>
+    <ToolbarSection grow wrap>
+      <ToolbarSearch aria-label={\`Search (\${width})\`} width={width} />
+      <ToolbarSelect value="Status" width={width} />
+    </ToolbarSection>
+  </Toolbar>
+))}`
+
+const partsCode = `<Toolbar aria-label="Toolbar parts" wrap>
+  <ToolbarSection wrap>
+    <ToolbarText>Filter by</ToolbarText>
+    <ToolbarSelect value="Label" width="compact" />
+    <ToolbarBadge>24 selected</ToolbarBadge>
+    <ToolbarBadge variant="brand">3 filters</ToolbarBadge>
+  </ToolbarSection>
+  <ToolbarSpacer />
+  <ToolbarSection align="end">
+    <ToolbarFilterButton />
+    <ToolbarMoreButton />
+  </ToolbarSection>
+</Toolbar>`
+
+const statesCode = `<Toolbar aria-label="Toolbar disabled and invalid states" layout="split" wrap>
   <ToolbarSection grow wrap>
-    <ToolbarSearch aria-label="\\u0628\\u062d\\u062b" placeholder="\\u0628\\u062d\\u062b..." />
-    <ToolbarSelect value="\\u0627\\u0644\\u062d\\u0627\\u0644\\u0629" />
-    <ToolbarSelect value="\\u0627\\u0644\\u0645\\u0627\\u0644\\u0643" />
-    <ToolbarFilterButton label="\\u0627\\u0644\\u0641\\u0644\\u0627\\u062a\\u0631" />
+    <ToolbarSearch aria-label="Search objects" disabled width="default" />
+    <ToolbarSelect disabled value="Status" width="compact" />
+    <ToolbarFilterButton disabled />
   </ToolbarSection>
   <ToolbarSection align="end" wrap>
-    <ToolbarButton variant="soft">\\u062a\\u0635\\u062f\\u064a\\u0631</ToolbarButton>
-    <ToolbarButton>\\u0625\\u0646\\u0634\\u0627\\u0621</ToolbarButton>
+    <ToolbarButton disabled variant="soft">Export</ToolbarButton>
+    <ToolbarButton disabled>Create Object</ToolbarButton>
+    <ToolbarButton aria-invalid variant="outline">Invalid filter</ToolbarButton>
   </ToolbarSection>
 </Toolbar>`
 
-const toolbarCompositionCode = `type FilterField = {
-  id: string
-  label: string
-  value: string
-}
+const mobileCode = `<Toolbar
+  aria-label="Style 02 toolbar"
+  layout="stack"
+  className="w-[390px] max-w-full"
+>
+  <ToolbarSection grow stack className="w-full">
+    <ToolbarSearch aria-label="Search objects" width="full" />
+    <ToolbarSection wrap className="w-full">
+      <ToolbarSelect className="flex-1" value="Status" width="full" />
+      <ToolbarSelect className="flex-1" value="Owner" width="full" />
+      <ToolbarFilterButton />
+    </ToolbarSection>
+  </ToolbarSection>
+  <ToolbarSection align="end" wrap className="w-full justify-start">
+    <ToolbarMoreButton />
+    <ToolbarButton variant="soft">
+      <DownloadIcon data-icon="inline-start" />
+      Export
+    </ToolbarButton>
+    <ToolbarButton>
+      <PlusIcon data-icon="inline-start" />
+      Create Object
+    </ToolbarButton>
+  </ToolbarSection>
+</Toolbar>`
 
-function DataToolbar({
-  fields,
-  selectedCount,
-}: {
-  fields: FilterField[]
-  selectedCount: number
-}) {
-  return (
-    <Toolbar layout="split" wrap>
-      <ToolbarSection grow wrap>
-        <ToolbarSearch aria-label="Search records" />
-        {fields.map((field) => (
-          <ToolbarSelect key={field.id} value={field.value || field.label} />
-        ))}
-        <ToolbarFilterButton />
-      </ToolbarSection>
-      <ToolbarSection align="end" wrap>
-        {selectedCount > 0 && <ToolbarBadge>{selectedCount} selected</ToolbarBadge>}
-        <ToolbarButton variant="soft">Export</ToolbarButton>
-        <ToolbarButton>Create Object</ToolbarButton>
-      </ToolbarSection>
-    </Toolbar>
-  )
-}`
+const rtlCode = `<div dir="rtl" className="grid w-full gap-4">
+  <Toolbar aria-label="شريط أدوات التصفية" dir="rtl" layout="split" wrap>
+    <ToolbarSection grow wrap>
+      <ToolbarSearch aria-label="بحث" placeholder="بحث..." width="default" />
+      <ToolbarSelect value="الحالة" width="compact" />
+      <ToolbarSelect value="المالك" width="compact" />
+      <ToolbarFilterButton label="الفلاتر" />
+    </ToolbarSection>
+    <ToolbarSection align="end" wrap>
+      <ToolbarMoreButton label="إجراءات أخرى" />
+      <ToolbarButton variant="soft">
+        <DownloadIcon data-icon="inline-start" />
+        تصدير
+      </ToolbarButton>
+      <ToolbarButton>
+        <PlusIcon data-icon="inline-start" />
+        إنشاء عنصر
+      </ToolbarButton>
+    </ToolbarSection>
+  </Toolbar>
 
-const toolbarApiRows = [
-  {
-    name: "Toolbar",
-    type: 'React.ComponentProps<"div"> & { layout?: "inline" | "split" | "stack" | "wrap"; wrap?: boolean }',
-    defaultValue: 'layout="inline", role="toolbar"',
-    description:
-      "Root layout surface. Use split for start/end groups, stack for mobile rows, and wrap when filters can move to the next line.",
-  },
-  {
-    name: "ToolbarSection",
-    type: 'React.ComponentProps<"div"> & { align?: "start" | "center" | "end" | "between"; grow?: boolean; stack?: boolean; wrap?: boolean }',
-    defaultValue: 'align="start"',
-    description:
-      "Groups related toolbar children so search, fields, actions, and summaries keep Figma spacing.",
-  },
-  {
-    name: "ToolbarSearch",
-    type: 'Omit<React.ComponentProps<"input">, "size" | "width"> & { width?: "compact" | "default" | "full" | "auto"; icon?: React.ReactNode }',
-    defaultValue: 'width="default"',
-    description:
-      "Tokenized search control with input height, radius, typography, placeholder color, and focus ring.",
-  },
-  {
-    name: "ToolbarSelect",
-    type: 'React.ComponentProps<"button"> & { width?: "compact" | "default" | "full" | "auto"; value?: React.ReactNode; placeholder?: React.ReactNode }',
-    defaultValue: 'width="compact"',
-    description:
-      "Button-backed field trigger for toolbar filters. Wire it to a menu, popover, or native listbox in product code.",
-  },
-  {
-    name: "ToolbarButton",
-    type: 'React.ComponentProps<"button"> & { variant?: "default" | "soft" | "outline" | "ghost" | "link"; size?: "sm" | "default" | "icon-sm" | "icon"; asChild?: boolean }',
-    defaultValue: 'variant="soft", size="default"',
-    description:
-      "Action primitive that follows Button construction, including Slot support and automatic text-label wrapping.",
-  },
-  {
-    name: "ToolbarBadge",
-    type: 'React.ComponentProps<"span"> & { variant?: "neutral" | "brand"; asChild?: boolean }',
-    defaultValue: 'variant="neutral"',
-    description:
-      "Compact count or state badge for selected rows, applied filters, and saved segment metadata.",
-  },
-]
-
-const toolbarRtlRows = [
-  {
-    name: "dir",
-    type: '"ltr" | "rtl"',
-    defaultValue: "inherited",
-    description:
-      "Toolbar, sections, search, selects, text, and buttons inherit document direction. Set dir on Toolbar for nested RTL islands.",
-  },
-  {
-    name: "dir=auto labels",
-    type: "string | number children",
-    defaultValue: "enabled",
-    description:
-      "Text labels in buttons, badges, select values, and user-entered search text can choose their own text direction.",
-  },
-  {
-    name: "data-rtl-flip",
-    type: '"true"',
-    defaultValue: "manual",
-    description:
-      "Directional icons inside ToolbarButton use the same icon-flip attribute as Button when a product action needs mirroring.",
-  },
-]
+  <Toolbar aria-label="شريط التحديد" dir="rtl" layout="split" wrap>
+    <ToolbarSection grow wrap>
+      <ToolbarText>تصفية حسب</ToolbarText>
+      <ToolbarSelect value="التصنيف" width="compact" />
+      <ToolbarBadge>24 محدد</ToolbarBadge>
+      <ToolbarButton variant="link">مسح الفلاتر</ToolbarButton>
+    </ToolbarSection>
+    <ToolbarSection align="end" wrap>
+      <ToolbarButton variant="soft">Export selected</ToolbarButton>
+      <ToolbarButton>تعديل جماعي</ToolbarButton>
+    </ToolbarSection>
+  </Toolbar>
+</div>`
 
 export function ToolbarPage({
   direction,
@@ -292,32 +308,13 @@ export function ToolbarPage({
   tokens: Record<string, string>
 }) {
   return (
-    <>
-      <ComponentPageHeader
-        title="Toolbar"
-        description="Filter Toolbar from the Figma component set, built as a token-only compound primitive for search, fields, chips, summaries, and actions."
-      />
-
-      <div className="mb-8 flex flex-wrap gap-2">
-        <SummaryChip label="Registry" value="Core" tone="success" />
-        <SummaryChip label="Figma" value="Filter Toolbar / 8 styles" />
-        <SummaryChip label="Breakpoints" value="Desktop + Mobile" />
-        <SummaryChip label="Direction" value="LTR + RTL" />
-      </div>
-
-      <DocsAnchorNav items={toolbarDocNavItems} />
-
-      <DocsSection
-        id="toolbar-preview"
-        title="Preview"
-        description="The default preview maps the Style 02 desktop toolbar: search and fields at the start, overflow/export/create actions at the end."
-      >
-        <DocsExampleCard
-          id="toolbar-preview-card"
-          title="Filter toolbar with actions"
-          description="A responsive split toolbar using search, select triggers, icon buttons, and action buttons."
-          code={toolbarPreviewCode}
-        >
+    <ComponentDocPage
+      componentId="toolbar"
+      title="Toolbar"
+      description="Filter Toolbar from the Figma component set, built as a token-only compound primitive: all eight filter and action styles, four root layouts, search and select field widths, button variants, chips, summaries, desktop and mobile breakpoints, and bilingual RTL layout."
+      tokens={tokens}
+      base={{
+        children: (
           <div className="w-full">
             <ToolbarPattern
               breakpoint="desktop"
@@ -325,230 +322,436 @@ export function ToolbarPage({
               styleId="style-02"
             />
           </div>
-        </DocsExampleCard>
-      </DocsSection>
+        ),
+        code: baseCode,
+        description:
+          "The Style 02 desktop toolbar: search and field filters at the start, overflow, export, and primary create actions at the end. Every alternative below varies one axis of this same construction.",
+      }}
+      anatomy={{
+        description:
+          "Toolbar is a compound primitive, so each measurable inline part is inspected on its own: the search field, the select trigger, the action button, and the summary badge.",
+        options: [
+          {
+            id: "part",
+            label: "Part",
+            values: [
+              { id: "search", label: "Search" },
+              { id: "select", label: "Select" },
+              { id: "button", label: "Button" },
+              { id: "badge", label: "Badge" },
+            ],
+          },
+          {
+            id: "width",
+            label: "Width",
+            values: [
+              { id: "compact", label: "compact" },
+              { id: "default", label: "default" },
+              { id: "auto", label: "auto" },
+            ],
+          },
+          {
+            id: "variant",
+            label: "Variant",
+            values: [
+              { id: "default", label: "primary" },
+              { id: "soft", label: "soft" },
+              { id: "outline", label: "outline" },
+              { id: "ghost", label: "ghost" },
+              { id: "link", label: "link" },
+            ],
+          },
+        ],
+        render: (selection) => {
+          const width = selection.width as "compact" | "default" | "auto"
 
-      <DocsSection
-        id="toolbar-installation"
-        title="Installation"
-        description="Install the Toolbar primitive from the registry. It does not install other Banhaten UI components."
-      >
-        <div className="grid gap-4">
-          <DocsCodePanel code={toolbarInstallCode} language="bash" title="CLI" />
-          <DocsCodePanel code={toolbarImportCode} title="Imports" />
-        </div>
-      </DocsSection>
+          if (selection.part === "search") {
+            return <ToolbarSearch aria-label="Search objects" width={width} />
+          }
 
-      <DocsSection
-        id="toolbar-usage"
-        title="Usage"
-        description="Compose the root with semantic sections, then add search, select triggers, icon buttons, summaries, and actions as needed."
-      >
-        <DocsCodePanel code={toolbarUsageCode} title="Basic usage" />
-      </DocsSection>
+          if (selection.part === "select") {
+            return <ToolbarSelect value="Status" width={width} />
+          }
 
-      <DocsSection
-        id="toolbar-examples"
-        title="Examples"
-        description="Common product toolbar states from the Figma set: selection actions, filter chips, saved segments, and RTL."
-      >
-        <div className="grid gap-4">
-          <DocsExampleCard
-            id="toolbar-selection-example"
-            title="Selection actions"
-            description="Clear link, selected-count badge, overflow, export selected, and bulk edit."
-            code={toolbarSelectionExampleCode}
-          >
-            <ToolbarPattern
-              breakpoint="desktop"
-              direction={direction}
-              styleId="style-03"
-            />
-          </DocsExampleCard>
+          if (selection.part === "badge") {
+            return <ToolbarBadge>24 selected</ToolbarBadge>
+          }
 
-          <DocsExampleCard
-            id="toolbar-chip-example"
-            title="Filter chips"
-            description="Active quick filter, soft filter buttons, applied-filter count, and clear link."
-            code={toolbarChipExampleCode}
-          >
-            <ToolbarPattern
-              breakpoint="desktop"
-              direction={direction}
-              styleId="style-07"
-            />
-          </DocsExampleCard>
-
-          <DocsExampleCard
-            id="toolbar-segment-example"
-            title="Saved segment"
-            description="Filter-by label, active field, more filters, save segment, and trailing search."
-            code={toolbarSegmentExampleCode}
-          >
-            <ToolbarPattern
-              breakpoint="desktop"
-              direction={direction}
-              styleId="style-08"
-            />
-          </DocsExampleCard>
-
-          <DocsExampleCard
-            id="toolbar-rtl-example"
-            title="RTL toolbar"
-            description="The same construction mirrors by direction without alternate component APIs."
-            code={toolbarRtlExampleCode}
-          >
-            <ToolbarPattern breakpoint="desktop" direction="rtl" styleId="style-02" />
-          </DocsExampleCard>
-        </div>
-      </DocsSection>
-
-      <DocsSection
-        id="toolbar-composition"
-        title="Composition"
-        description="Keep domain state outside the primitive. Map filters, selected counts, and commands into the Toolbar slots."
-      >
-        <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(20rem,0.6fr)]">
-          <DocsCodePanel code={toolbarCompositionCode} title="Composed data toolbar" />
-          <div className="rounded-lg border border-border bg-background p-4">
-            <h3 className="text-sm font-semibold">Parts</h3>
-            <div className="mt-3 flex flex-wrap gap-2">
-              {toolbarParts.map((part) => (
-                <span
-                  key={part}
-                  className="rounded-md border border-border bg-muted px-2 py-1 text-xs font-medium"
-                >
-                  {part}
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
-      </DocsSection>
-
-      <DocsSection
-        id="toolbar-api"
-        title="API Reference"
-        description="Toolbar exposes layout primitives and field/action slots rather than product-specific filter logic."
-      >
-        <div className="grid gap-8">
-          <div className="min-w-0">
-            <h3 className="text-lg font-semibold tracking-normal">Components</h3>
-            <ApiTable rows={toolbarApiRows} />
-          </div>
-
-          <div className="min-w-0">
-            <h3 className="text-lg font-semibold tracking-normal">
-              Button Variants
-            </h3>
-            <DocsDataTable
-              columns={[
-                {
-                  id: "name",
-                  header: "Name",
-                  render: (variant) => <InlineCode>{variant.id}</InlineCode>,
-                },
-                {
-                  id: "label",
-                  header: "Label",
-                  render: (variant) => variant.label,
-                },
-                {
-                  id: "description",
-                  header: "Description",
-                  cellClassName: "text-muted-foreground",
-                  render: (variant) => variant.description,
-                },
-              ]}
-              getRowKey={(variant) => variant.id}
-              minWidth="640px"
-              rows={toolbarButtonVariantSpecs}
-            />
-          </div>
-
-          <div className="min-w-0">
-            <h3 className="text-lg font-semibold tracking-normal">
-              Control Widths
-            </h3>
-            <DocsDataTable
-              columns={[
-                {
-                  id: "name",
-                  header: "Name",
-                  render: (width) => <InlineCode>{width.id}</InlineCode>,
-                },
-                {
-                  id: "label",
-                  header: "Label",
-                  render: (width) => width.label,
-                },
-                {
-                  id: "token",
-                  header: "Token",
-                  cellClassName: "text-muted-foreground",
-                  render: (width) => width.token,
-                },
-              ]}
-              getRowKey={(width) => width.id}
-              minWidth="560px"
-              rows={toolbarControlWidths}
-            />
-          </div>
-
-          <div className="min-w-0">
-            <h3 id="toolbar-rtl-api" className="text-lg font-semibold tracking-normal">
-              RTL And Direction
-            </h3>
-            <ApiTable rows={toolbarRtlRows} />
-          </div>
-        </div>
-      </DocsSection>
-
-      
-      <DocsSection
-        id="toolbar-matrix"
-        title="Visual Reference"
-        description="All eight Figma toolbar styles are rendered from the same primitive parts across desktop and mobile."
-      >
-        <ToolbarVisualMatrix direction={direction} />
-      </DocsSection>
-    </>
+          return (
+            <ToolbarButton
+              variant={
+                selection.variant as
+                  | "default"
+                  | "soft"
+                  | "outline"
+                  | "ghost"
+                  | "link"
+              }
+            >
+              <PlusIcon data-anatomy-label="icon" data-icon="inline-start" />
+              Create
+            </ToolbarButton>
+          )
+        },
+      }}
+      alternatives={getToolbarAlternatives(direction)}
+    />
   )
 }
-function ToolbarVisualMatrix({ direction }: { direction: Direction }) {
-  return (
-    <div className="grid gap-4">
-      {toolbarStyles.map((style) => (
-        <article
-          key={style.id}
-          className="min-w-0 overflow-hidden rounded-lg border border-border bg-background"
-        >
-          <div className="border-b border-border px-4 py-4">
-            <h3 className="text-sm font-semibold">{style.label}</h3>
-            <p className="mt-1 text-sm leading-6 text-muted-foreground">
-              {style.summary}
-            </p>
-          </div>
-          <div className="grid gap-4 p-4 xl:grid-cols-[minmax(0,1fr)_26rem]">
-            <div className="min-w-0 overflow-auto rounded-md border border-border bg-muted/20 p-4">
-              <ToolbarPattern
-                breakpoint="desktop"
-                direction={direction}
-                styleId={style.id}
-              />
+
+function getToolbarAlternatives(direction: Direction): DocAlternative[] {
+  return [
+    {
+      id: "filter-fields",
+      title: "Filter fields",
+      description:
+        "Style 01: a leading search group with two field filters and the filter icon, plus one trailing value select.",
+      code: filterFieldsCode,
+      children: (
+        <div className="w-full">
+          <ToolbarPattern
+            breakpoint="desktop"
+            direction={direction}
+            styleId="style-01"
+          />
+        </div>
+      ),
+    },
+    {
+      id: "selection-actions",
+      title: "Selection actions",
+      description:
+        "Style 03: clear link, selected-count badge, overflow, export selected, and bulk edit once rows are selected.",
+      code: selectionActionsCode,
+      children: (
+        <div className="w-full">
+          <ToolbarPattern
+            breakpoint="desktop"
+            direction={direction}
+            styleId="style-03"
+          />
+        </div>
+      ),
+    },
+    {
+      id: "grouped-fields",
+      title: "Grouped fields",
+      description:
+        "Style 04: compact filter fields on the start side balanced by search and a group-by field at the end.",
+      code: groupedFieldsCode,
+      children: (
+        <div className="w-full">
+          <ToolbarPattern
+            breakpoint="desktop"
+            direction={direction}
+            styleId="style-04"
+          />
+        </div>
+      ),
+    },
+    {
+      id: "field-grid",
+      title: "Field grid",
+      description:
+        "Style 05: a dense five-field filter row stacked above a show-all-filters link, for dashboards where density beats actions.",
+      code: fieldGridCode,
+      children: (
+        <div className="w-full">
+          <ToolbarPattern
+            breakpoint="desktop"
+            direction={direction}
+            styleId="style-05"
+          />
+        </div>
+      ),
+    },
+    {
+      id: "inline-search",
+      title: "Inline search",
+      description:
+        "Style 06: three filters and the filter icon read before a trailing search pushed to the end with a logical margin.",
+      code: inlineSearchCode,
+      children: (
+        <div className="w-full">
+          <ToolbarPattern
+            breakpoint="desktop"
+            direction={direction}
+            styleId="style-06"
+          />
+        </div>
+      ),
+    },
+    {
+      id: "filter-chips",
+      title: "Filter chips",
+      description:
+        "Style 07: an active quick filter, soft filter buttons, an applied-filter count, and a clear link behaving as a button group.",
+      code: filterChipsCode,
+      children: (
+        <div className="w-full">
+          <ToolbarPattern
+            breakpoint="desktop"
+            direction={direction}
+            styleId="style-07"
+          />
+        </div>
+      ),
+    },
+    {
+      id: "saved-segment",
+      title: "Saved segment",
+      description:
+        "Style 08: a filter-by label, the active field, more filters, save segment, and a trailing search.",
+      code: savedSegmentCode,
+      children: (
+        <div className="w-full">
+          <ToolbarPattern
+            breakpoint="desktop"
+            direction={direction}
+            styleId="style-08"
+          />
+        </div>
+      ),
+    },
+    {
+      id: "layouts",
+      title: "Layouts",
+      description:
+        "The four root layouts: inline packs children from the start, split pushes groups apart, stack becomes rows, and wrap centers a single wrapped line.",
+      code: layoutsCode,
+      children: (
+        <div className="grid w-full gap-6">
+          {(["inline", "split", "stack", "wrap"] as const).map((layout) => (
+            <div key={layout} className="grid min-w-0 gap-2">
+              <p className="font-mono text-[11px] uppercase tracking-normal text-muted-foreground">
+                {layout}
+              </p>
+              <Toolbar
+                aria-label={`${layout} layout toolbar`}
+                dir={direction}
+                layout={layout}
+                wrap={layout === "wrap"}
+              >
+                <ToolbarSection grow>
+                  <ToolbarSearch aria-label="Search objects" width="default" />
+                </ToolbarSection>
+                <ToolbarSection align="end">
+                  <ToolbarSelect value="Status" width="compact" />
+                  <ToolbarButton>Create</ToolbarButton>
+                </ToolbarSection>
+              </Toolbar>
             </div>
-            <div className="min-w-0 overflow-auto rounded-md border border-border bg-muted/20 p-4">
-              <ToolbarPattern
-                breakpoint="mobile"
-                direction={direction}
-                styleId={style.id}
-              />
+          ))}
+        </div>
+      ),
+    },
+    {
+      id: "button-variants",
+      title: "Button variants and sizes",
+      description:
+        "ToolbarButton follows Button construction: five emphasis levels and four sizes, including the two square icon sizes used by the filter and overflow buttons.",
+      code: buttonVariantsCode,
+      children: (
+        <div className="grid w-full gap-4">
+          <Toolbar aria-label="Toolbar button variants" dir={direction} wrap>
+            <ToolbarSection wrap>
+              <ToolbarButton variant="default">Primary</ToolbarButton>
+              <ToolbarButton variant="soft">Soft</ToolbarButton>
+              <ToolbarButton variant="outline">Outline</ToolbarButton>
+              <ToolbarButton variant="ghost">Ghost</ToolbarButton>
+              <ToolbarButton variant="link">Link</ToolbarButton>
+            </ToolbarSection>
+          </Toolbar>
+          <Toolbar aria-label="Toolbar button sizes" dir={direction} wrap>
+            <ToolbarSection wrap>
+              <ToolbarButton size="sm">Small</ToolbarButton>
+              <ToolbarButton size="default">Default</ToolbarButton>
+              <ToolbarIconButton aria-label="Filters" size="icon-sm">
+                <FilterIcon />
+              </ToolbarIconButton>
+              <ToolbarIconButton aria-label="More actions" size="icon">
+                <MoreVerticalIcon />
+              </ToolbarIconButton>
+            </ToolbarSection>
+          </Toolbar>
+        </div>
+      ),
+    },
+    {
+      id: "control-widths",
+      title: "Control widths",
+      description:
+        "Search and select triggers share one width scale: compact is half the field token, default is the full field token, full fills the row, and auto hugs its content.",
+      code: controlWidthsCode,
+      children: (
+        <div className="grid w-full gap-5">
+          {toolbarControlWidths.map((width) => (
+            <div key={width.id} className="grid min-w-0 gap-2">
+              <p className="font-mono text-[11px] uppercase tracking-normal text-muted-foreground">
+                {width.label} · {width.token}
+              </p>
+              <Toolbar
+                aria-label={`${width.label} control width toolbar`}
+                dir={direction}
+                wrap
+              >
+                <ToolbarSection grow wrap>
+                  <ToolbarSearch
+                    aria-label={`Search objects (${width.label})`}
+                    width={width.id}
+                  />
+                  <ToolbarSelect value="Status" width={width.id} />
+                </ToolbarSection>
+              </Toolbar>
             </div>
-          </div>
-        </article>
-      ))}
-    </div>
-  )
+          ))}
+        </div>
+      ),
+    },
+    {
+      id: "parts",
+      title: "Text, badges, and spacer",
+      description:
+        "ToolbarText labels a field group, ToolbarBadge carries neutral or brand summaries, and ToolbarSpacer pushes the trailing icon actions to the end edge.",
+      code: partsCode,
+      children: (
+        <div className="w-full">
+          <Toolbar aria-label="Toolbar parts" dir={direction} wrap>
+            <ToolbarSection wrap>
+              <ToolbarText>Filter by</ToolbarText>
+              <ToolbarSelect value="Label" width="compact" />
+              <ToolbarBadge>24 selected</ToolbarBadge>
+              <ToolbarBadge variant="brand">3 filters</ToolbarBadge>
+            </ToolbarSection>
+            <ToolbarSpacer />
+            <ToolbarSection align="end">
+              <ToolbarFilterButton />
+              <ToolbarMoreButton />
+            </ToolbarSection>
+          </Toolbar>
+        </div>
+      ),
+    },
+    {
+      id: "states",
+      title: "Disabled and invalid",
+      description:
+        "Disabled search, select, and action buttons drop to the disabled interactive tokens, and aria-invalid switches a button to the danger border and focus shadow.",
+      code: statesCode,
+      children: (
+        <div className="w-full">
+          <Toolbar
+            aria-label="Toolbar disabled and invalid states"
+            dir={direction}
+            layout="split"
+            wrap
+          >
+            <ToolbarSection grow wrap>
+              <ToolbarSearch
+                aria-label="Search objects"
+                disabled
+                width="default"
+              />
+              <ToolbarSelect disabled value="Status" width="compact" />
+              <ToolbarFilterButton disabled />
+            </ToolbarSection>
+            <ToolbarSection align="end" wrap>
+              <ToolbarButton disabled variant="soft">
+                Export
+              </ToolbarButton>
+              <ToolbarButton disabled>Create Object</ToolbarButton>
+              <ToolbarButton aria-invalid variant="outline">
+                Invalid filter
+              </ToolbarButton>
+            </ToolbarSection>
+          </Toolbar>
+        </div>
+      ),
+    },
+    {
+      id: "mobile",
+      title: "Mobile breakpoint",
+      description:
+        "All eight Figma styles at 390px: the root switches to the stack layout, sections stack, and fields take the full row width without any alternate component API.",
+      code: mobileCode,
+      children: (
+        <div className="grid w-full gap-4 xl:grid-cols-2">
+          {toolbarStyles.map((style) => (
+            <article
+              key={style.id}
+              className="min-w-0 overflow-hidden rounded-lg border border-border bg-background"
+            >
+              <div className="border-b border-border px-4 py-3">
+                <h4 className="text-sm font-semibold">{style.label}</h4>
+                <p className="mt-1 text-sm leading-6 text-muted-foreground">
+                  {style.summary}
+                </p>
+              </div>
+              <div className="min-w-0 overflow-auto bg-muted/20 p-4">
+                <ToolbarPattern
+                  breakpoint="mobile"
+                  direction={direction}
+                  styleId={style.id}
+                />
+              </div>
+            </article>
+          ))}
+        </div>
+      ),
+    },
+    {
+      id: "rtl",
+      title: "RTL",
+      description:
+        "Arabic content mirrors section order, search and select icon sides, and button icon offsets. Mixed English labels still resolve their own direction through dir=\"auto\".",
+      code: rtlCode,
+      children: (
+        <div dir="rtl" className="grid w-full gap-4">
+          <Toolbar
+            aria-label="شريط أدوات التصفية"
+            dir="rtl"
+            layout="split"
+            wrap
+          >
+            <ToolbarSection grow wrap>
+              <ToolbarSearch
+                aria-label="بحث"
+                placeholder="بحث..."
+                width="default"
+              />
+              <ToolbarSelect value="الحالة" width="compact" />
+              <ToolbarSelect value="المالك" width="compact" />
+              <ToolbarFilterButton label="الفلاتر" />
+            </ToolbarSection>
+            <ToolbarSection align="end" wrap>
+              <ToolbarMoreButton label="إجراءات أخرى" />
+              <ToolbarButton variant="soft">
+                <DownloadIcon data-icon="inline-start" />
+                تصدير
+              </ToolbarButton>
+              <ToolbarButton>
+                <PlusIcon data-icon="inline-start" />
+                إنشاء عنصر
+              </ToolbarButton>
+            </ToolbarSection>
+          </Toolbar>
+
+          <Toolbar aria-label="شريط التحديد" dir="rtl" layout="split" wrap>
+            <ToolbarSection grow wrap>
+              <ToolbarText>تصفية حسب</ToolbarText>
+              <ToolbarSelect value="التصنيف" width="compact" />
+              <ToolbarBadge>24 محدد</ToolbarBadge>
+              <ToolbarButton variant="link">مسح الفلاتر</ToolbarButton>
+            </ToolbarSection>
+            <ToolbarSection align="end" wrap>
+              <ToolbarButton variant="soft">Export selected</ToolbarButton>
+              <ToolbarButton>تعديل جماعي</ToolbarButton>
+            </ToolbarSection>
+          </Toolbar>
+        </div>
+      ),
+    },
+  ]
 }
 
 function ToolbarPattern({

@@ -1,63 +1,39 @@
 import * as React from "react"
 
-import { Alert } from "@/components/ui/alert"
-import { Button } from "@/components/ui/button"
+import { Alert, arabicAlertMessages } from "@/components/ui/alert"
+import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
 import {
-  ComponentPageHeader,
-  PropertySection,
-  SectionHeader,
-  SummaryChip,
-} from "./shared/inspector"
-import {
-  ApiTable,
-  DocsAnchorNav,
-  DocsCodePanel,
-  DocsDataTable,
-  DocsExampleCard,
-  DocsSection,
-  InlineCode,
-  type DocsAnchorNavItem,
-} from "./shared/docs"
-import {
-  alertDirections,
-  alertLayouts,
   alertMatrixItems,
   alertStatuses,
-  alertTokenNames,
   type AlertDirection,
-  type AlertLayout,
   type AlertStatus,
 } from "./shared/specs"
 
-const alertDocNavItems = [
-  { label: "Preview", href: "#alert-preview" },
-  { label: "Installation", href: "#alert-installation" },
-  { label: "Usage", href: "#alert-usage" },
-  { label: "Examples", href: "#alert-examples" },
-  { label: "Composition", href: "#alert-composition" },
-  { label: "API Reference", href: "#alert-api" },
-  { label: "RTL", href: "#alert-rtl-api" },
-  { label: "Visual Reference", href: "#alert-matrix" },
-] satisfies DocsAnchorNavItem[]
+const baseCode = `import { Alert } from "@/components/ui/alert"
 
-const alertInstallCode = `npx banhaten add alert`
-
-const alertImportCode = `import { Alert } from "@/components/ui/alert"`
-
-const alertUsageCode = `import { Alert } from "@/components/ui/alert"
-
-export function Example() {
-  return <Alert status="danger" title="Payment failed" />
+export function AlertBase() {
+  return <Alert title="Scheduled maintenance is complete" />
 }`
 
-const alertPreviewCode = `<div className="grid gap-4">
+const overviewCode = `<div className="grid gap-4">
   <Alert status="danger" title="Payment failed" />
   <Alert status="success" title="Changes saved" />
-  <Alert isExpandable status="warning" title="Payment method expires soon" description="Update it before the next billing attempt." />
-  <Alert dir="rtl" isExpandable status="info" title="..." description="..." />
+  <Alert
+    description="Update it before the next billing attempt."
+    isExpandable
+    status="warning"
+    title="Payment method expires soon"
+  />
+  <Alert
+    description="يمكنك مراجعة التفاصيل أو المتابعة من لوحة التحكم."
+    dir="rtl"
+    isExpandable
+    status="info"
+    title="تم حفظ التغييرات"
+  />
 </div>`
 
-const alertStatusExampleCode = `<div className="grid gap-4">
+const statusesCode = `<div className="grid gap-4">
   <Alert status="danger" title="Payment failed" />
   <Alert status="success" title="Changes saved" />
   <Alert status="warning" title="Payment method expires soon" />
@@ -65,116 +41,81 @@ const alertStatusExampleCode = `<div className="grid gap-4">
   <Alert status="neutral" title="Scheduled maintenance is complete" />
 </div>`
 
-const alertLayoutExampleCode = `<div className="grid gap-4">
+const layoutsCode = `<div className="grid gap-4">
   <Alert status="info" title="A new report is available" />
-  <Alert isExpandable status="info" title="A new report is available" description="View the report from your dashboard." />
+  <Alert
+    description="View the report from your dashboard."
+    isExpandable
+    status="info"
+    title="A new report is available"
+  />
 </div>`
 
-const alertCompositionCode = `function BillingAlert({ onDismiss }: { onDismiss: () => void }) {
-  return (
-    <Alert
-      actions={[
-        { label: "Update payment", onClick: () => openBilling() },
-        { label: "Contact support", onClick: () => openSupport() },
-      ]}
-      description="Your renewal needs a valid payment method before the next billing date."
-      isExpandable
-      onClose={onDismiss}
-      status="warning"
-      title="Payment method required"
-    />
-  )
-}`
+const actionsCode = `<div className="grid gap-4">
+  <Alert
+    actions={[{ label: "Retry", onClick: retryPayment }]}
+    onClose={dismissAlert}
+    status="danger"
+    title="Payment failed"
+  />
+  <Alert
+    actions={[
+      { label: "Update payment", onClick: openBilling },
+      { label: "Contact support", onClick: openSupport },
+    ]}
+    description="Your renewal needs a valid payment method before the next billing date."
+    isExpandable
+    onClose={dismissAlert}
+    status="warning"
+    title="Payment method required"
+  />
+</div>`
 
-const alertRtlExampleCode = `<Alert
-  dir="rtl"
-  isExpandable
-  status="success"
-  title="\\u062a\\u0645 \\u062d\\u0641\\u0638 \\u0627\\u0644\\u062a\\u063a\\u064a\\u064a\\u0631\\u0627\\u062a"
-  description="\\u064a\\u0645\\u0643\\u0646\\u0643 \\u0645\\u0631\\u0627\\u062c\\u0639\\u0629 \\u0627\\u0644\\u062a\\u0641\\u0627\\u0635\\u064a\\u0644 \\u0623\\u0648 \\u0627\\u0644\\u0645\\u062a\\u0627\\u0628\\u0639\\u0629 \\u0645\\u0646 \\u0644\\u0648\\u062d\\u0629 \\u0627\\u0644\\u062a\\u062d\\u0643\\u0645."
-/>`
+const rtlCode = `<div dir="rtl" className="grid gap-4">
+  <Alert
+    description="يمكنك مراجعة التفاصيل أو المتابعة من لوحة التحكم."
+    dir="rtl"
+    isExpandable
+    status="success"
+    title="تم حفظ التغييرات"
+  />
+  <Alert dir="rtl" status="danger" title="فشلت عملية الدفع" />
+  <Alert
+    actions={[{ label: "تحديث الدفع", onClick: openBilling }]}
+    description="يلزم تحديث طريقة الدفع قبل موعد التجديد القادم."
+    dir="rtl"
+    isExpandable
+    messages={arabicAlertMessages}
+    onClose={dismissAlert}
+    status="warning"
+    title="تحديث طريقة الدفع مطلوب"
+  />
+</div>`
 
-const alertPropRows = [
-  {
-    name: "status",
-    type: "AlertStatus",
-    defaultValue: "neutral",
-    description: "Maps the alert to danger, success, warning, info, or neutral semantic tokens.",
-  },
-  {
-    name: "isExpandable",
-    type: "boolean",
-    defaultValue: "false",
-    description: "Switches from the 470 by 56 compact row to the expandable description layout.",
-  },
-  {
-    name: "dir",
-    type: "ltr | rtl",
-    defaultValue: "inherited",
-    description: "Overrides inherited document or ancestor direction when explicitly provided.",
-  },
-  {
-    name: "title",
-    type: "ReactNode",
-    defaultValue: "-",
-    description: "Alert title content. The title also accepts children.",
-  },
-  {
-    name: "description",
-    type: "ReactNode",
-    defaultValue: "-",
-    description: "Expandable body copy. It is hidden in compact alerts.",
-  },
-  {
-    name: "actions",
-    type: "AlertAction[]",
-    defaultValue: "-",
-    description: "One compact action or two expandable actions rendered as inline action buttons.",
-  },
-  {
-    name: "showActions",
-    type: "boolean",
-    defaultValue: "auto",
-    description: "Shows the action area when actions are provided; pass false to suppress it.",
-  },
-  {
-    name: "showCloseButton",
-    type: "boolean",
-    defaultValue: "auto",
-    description: "Shows the close affordance when onClose is provided; pass false to suppress it.",
-  },
-  {
-    name: "onClose",
-    type: "() => void",
-    defaultValue: "-",
-    description: "Receives close-button clicks.",
-  },
-]
+const matrixCode = `<div className="relative" data-alert-matrix style={{ height: 2332, width: 1472 }}>
+  {alertMatrixItems.map((item) => (
+    <div
+      key={item.id}
+      className="absolute"
+      data-alert-matrix-item={item.id}
+      data-dir={item.dir}
+      data-expandable={item.isExpandable ? "true" : "false"}
+      data-status={item.status}
+      style={{ height: item.height, left: item.x, top: item.y, width: item.width }}
+    >
+      <Alert
+        dir={item.dir}
+        isExpandable={item.isExpandable}
+        status={item.status}
+        title={alertCopy[item.status].title}
+      />
+    </div>
+  ))}
+</div>`
 
-const rtlRows = [
-  {
-    name: 'dir="rtl"',
-    type: "prop",
-    defaultValue: "inherited",
-    description: "Mirrors layout without selecting a language; product copy and close labels remain explicit.",
-  },
-  {
-    name: "expandable RTL height",
-    type: "geometry",
-    defaultValue: "120px",
-    description: "The Figma RTL expandable rows use the shorter 120px height.",
-  },
-  {
-    name: 'dir="auto"',
-    type: "text behavior",
-    defaultValue: "built in",
-    description: "Title and description keep punctuation stable for mixed Arabic and English text.",
-  },
-]
-
-const rtlTitle = "\u062a\u0645 \u062d\u0641\u0638 \u0627\u0644\u062a\u063a\u064a\u064a\u0631\u0627\u062a"
+const rtlTitle = "تم حفظ التغييرات"
 const rtlDescription =
-  "\u064a\u0645\u0643\u0646\u0643 \u0645\u0631\u0627\u062c\u0639\u0629 \u0627\u0644\u062a\u0641\u0627\u0635\u064a\u0644 \u0623\u0648 \u0627\u0644\u0645\u062a\u0627\u0628\u0639\u0629 \u0645\u0646 \u0644\u0648\u062d\u0629 \u0627\u0644\u062a\u062d\u0643\u0645."
+  "يمكنك مراجعة التفاصيل أو المتابعة من لوحة التحكم."
 
 export function AlertPage({
   direction,
@@ -184,277 +125,184 @@ export function AlertPage({
   tokens: Record<string, string>
 }) {
   return (
-    <section id="alert" className="pb-8">
-      <ComponentPageHeader
-        title="Alert"
-        description="Contextual feedback primitive with compact and expandable layouts, five semantic statuses, action links, close control, RTL behavior, and the exact Figma matrix reference."
-      />
+    <ComponentDocPage
+      componentId="alert"
+      title="Alert"
+      description="Contextual feedback primitive with compact and expandable layouts, five semantic statuses, inline actions, a close control, bilingual RTL behavior, and the exact Figma matrix reference."
+      tokens={tokens}
+      base={{
+        children: (
+          <Alert data-audit-alert title="Scheduled maintenance is complete" />
+        ),
+        code: baseCode,
+        description:
+          "A neutral compact alert with no options applied. Everything below adds one axis of variation to this component.",
+      }}
+      anatomy={{
+        options: [
+          {
+            id: "layout",
+            label: "Layout",
+            values: [
+              { id: "compact", label: "compact" },
+              { id: "expandable", label: "expandable" },
+            ],
+          },
+          {
+            id: "status",
+            label: "Status",
+            values: alertStatuses.map((status) => ({
+              id: status.id,
+              label: status.label,
+            })),
+          },
+          {
+            id: "dir",
+            label: "Direction",
+            values: [
+              { id: "ltr", label: "LTR" },
+              { id: "rtl", label: "RTL" },
+            ],
+          },
+        ],
+        render: (selection) => {
+          const expandable = selection.layout === "expandable"
+          const rtl = selection.dir === "rtl"
 
-      <div className="-mt-4 mb-8 flex flex-wrap gap-2">
-        <SummaryChip label="Statuses" value={String(alertStatuses.length)} />
-        <SummaryChip label="Layouts" value={String(alertLayouts.length)} />
-        <SummaryChip label="RTL" value="Ready" tone="success" />
-        <SummaryChip label="Figma nodes" value={String(alertMatrixItems.length)} tone="neutral" />
-      </div>
-
-      <DocsAnchorNav items={alertDocNavItems} />
-
-      <AlertDocsPreview />
-      <AlertInstallationDocs />
-      <AlertUsageDocs />
-      <AlertExamplesDocs />
-      <AlertCompositionDocs />
-      <AlertApiReference />
-      <AlertRtlReference />
-            <AlertMatrixReference />
-    </section>
+          return (
+            <Alert
+              description={
+                expandable
+                  ? rtl
+                    ? rtlDescription
+                    : "Review the details before continuing."
+                  : undefined
+              }
+              dir={selection.dir as AlertDirection}
+              isExpandable={expandable}
+              status={selection.status as AlertStatus}
+              title={rtl ? rtlTitle : "Alert title"}
+            />
+          )
+        },
+      }}
+      alternatives={alertAlternatives}
+    />
   )
 }
 
-function AlertDocsPreview() {
-  return (
-    <DocsSection
-      id="alert-preview"
-      title="Preview"
-      description="The production Alert component rendered across the common compact, expandable, and RTL states."
-    >
-      <DocsExampleCard
-        id="alert-main-example"
-        title="Default Alert Set"
-        description="Danger, success, warning, and RTL info examples using the installed component."
-        code={alertPreviewCode}
-        defaultView="preview"
-      >
-        <div className="grid gap-4">
-          <AlertPreview data-audit-alert status="danger" />
-          <AlertPreview data-audit-alert status="success" />
-          <AlertPreview data-audit-alert isExpandable status="warning" />
-          <AlertPreview data-audit-alert dir="rtl" isExpandable status="info" />
-        </div>
-      </DocsExampleCard>
-    </DocsSection>
-  )
-}
-
-function AlertInstallationDocs() {
-  return (
-    <DocsSection
-      id="alert-installation"
-      title="Installation"
-      description="Install the registry item and import it from the generated UI folder."
-    >
+const alertAlternatives: DocAlternative[] = [
+  {
+    id: "overview",
+    title: "Default alert set",
+    description:
+      "Danger, success, warning, and RTL info examples using the installed component.",
+    code: overviewCode,
+    children: (
       <div className="grid gap-4">
-        <DocsCodePanel title="CLI" code={alertInstallCode} language="bash" />
-        <DocsCodePanel title="Imports" code={alertImportCode} />
+        <AlertPreview data-audit-alert status="danger" />
+        <AlertPreview data-audit-alert status="success" />
+        <AlertPreview data-audit-alert isExpandable status="warning" />
+        <AlertPreview data-audit-alert dir="rtl" isExpandable status="info" />
       </div>
-    </DocsSection>
-  )
-}
-
-function AlertUsageDocs() {
-  return (
-    <DocsSection
-      id="alert-usage"
-      title="Usage"
-      description="Render Alert with native section props plus Banhaten status, layout, direction, action, and close controls."
-    >
-      <DocsCodePanel title="Basic Usage" code={alertUsageCode} />
-    </DocsSection>
-  )
-}
-
-function AlertExamplesDocs() {
-  return (
-    <DocsSection
-      id="alert-examples"
-      title="Examples"
-      description="Use the same primitive for each semantic status, compact rows, expandable details, and RTL copy."
-    >
-      <div className="grid gap-5">
-        <DocsExampleCard
-          id="alert-example-statuses"
-          title="Statuses"
-          description="Five semantic tones from the Figma Alert component set."
-          code={alertStatusExampleCode}
-        >
-          <div className="grid gap-4">
-            {alertStatuses.map((status) => (
-              <AlertPreview key={status.id} data-audit-alert status={status.id} />
-            ))}
-          </div>
-        </DocsExampleCard>
-
-        <DocsExampleCard
-          id="alert-example-layouts"
-          title="Layouts"
-          description="Compact is 470 by 56; expandable is 500 by 144 in LTR."
-          code={alertLayoutExampleCode}
-        >
-          <div className="grid gap-4">
-            <AlertPreview data-audit-alert status="info" />
-            <AlertPreview data-audit-alert isExpandable status="info" />
-          </div>
-        </DocsExampleCard>
-
-        <DocsExampleCard
-          id="alert-example-rtl"
-          title="RTL"
-          description="RTL switches root direction, action order, and close placement without changing the selected language. Product copy is always supplied by the caller."
-          code={alertRtlExampleCode}
-        >
-          <Alert
-            data-audit-alert
-            dir="rtl"
-            description={rtlDescription}
-            isExpandable
-            status="success"
-            title={rtlTitle}
-          />
-        </DocsExampleCard>
+    ),
+  },
+  {
+    id: "statuses",
+    title: "Statuses",
+    description:
+      "Five semantic tones from the Figma Alert component set. Danger and warning also switch the root role to alert.",
+    code: statusesCode,
+    children: (
+      <div className="grid gap-4">
+        {alertStatuses.map((status) => (
+          <AlertPreview key={status.id} data-audit-alert status={status.id} />
+        ))}
       </div>
-    </DocsSection>
-  )
-}
-
-function AlertCompositionDocs() {
-  return (
-    <DocsSection
-      id="alert-composition"
-      title="Composition"
-      description="Alert owns the visual shell, while product behavior stays explicit through action handlers and close callbacks."
-    >
-      <div className="grid min-w-0 gap-5 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
-        <div className="min-w-0 rounded-lg border border-border bg-background p-4">
-          <h3 className="text-sm font-semibold">Pattern Notes</h3>
-          <ul className="mt-3 grid gap-2 text-sm leading-6 text-muted-foreground">
-            <li>Use compact alerts for short inline feedback and expandable alerts when a description is required.</li>
-            <li>Keep actions short. Compact shows one action; expandable shows up to two.</li>
-            <li>Use `onClose` for dismissible notices and keep removal state in the parent.</li>
-          </ul>
-        </div>
-        <DocsCodePanel title="Controlled Composition" code={alertCompositionCode} />
+    ),
+  },
+  {
+    id: "layouts",
+    title: "Layouts",
+    description:
+      "Compact is a single title row; expandable adds the description and stacks the actions under it.",
+    code: layoutsCode,
+    children: (
+      <div className="grid gap-4">
+        <AlertPreview data-audit-alert status="info" />
+        <AlertPreview data-audit-alert isExpandable status="info" />
       </div>
-    </DocsSection>
-  )
-}
-
-function AlertApiReference() {
-  return (
-    <DocsSection
-      id="alert-api"
-      title="API Reference"
-      description="Alert props, status tokens, and exact layout dimensions from the Figma node."
-    >
-      <div className="grid gap-6">
-        <ApiTable rows={alertPropRows} />
-        <DocsDataTable
-          columns={[
-            {
-              id: "status",
-              header: "Status",
-              render: (row) => <InlineCode>{row.id}</InlineCode>,
-            },
-            {
-              id: "tone",
-              header: "Use",
-              cellClassName: "text-muted-foreground",
-              render: (row) => row.tone,
-            },
-            {
-              id: "background",
-              header: "Background",
-              render: (row) => <InlineCode>{row.backgroundToken}</InlineCode>,
-            },
-            {
-              id: "content",
-              header: "Content",
-              render: (row) => <InlineCode>{row.titleToken}</InlineCode>,
-            },
-          ]}
-          getRowKey={(row) => row.id}
-          rows={alertStatuses}
+    ),
+  },
+  {
+    id: "actions",
+    title: "Actions and close",
+    description:
+      "Compact alerts show one inline action, expandable alerts show two, and onClose reveals the dismiss control.",
+    code: actionsCode,
+    children: (
+      <div className="grid gap-4">
+        <Alert
+          data-audit-alert
+          actions={[{ label: "Retry", onClick: noop }]}
+          onClose={noop}
+          status="danger"
+          title="Payment failed"
         />
-        <DocsDataTable
-          columns={[
-            {
-              id: "layout",
-              header: "Layout",
-              render: (row) => <InlineCode>{row.id}</InlineCode>,
-            },
-            {
-              id: "size",
-              header: "Size",
-              render: (row) => `${row.width} x ${row.height}`,
-            },
-            {
-              id: "rtlSize",
-              header: "RTL Size",
-              render: (row) => `${row.width} x ${row.rtlHeight}`,
-            },
-            {
-              id: "padding",
-              header: "Padding",
-              render: (row) => row.padding,
-            },
-            {
-              id: "radius",
-              header: "Radius",
-              render: (row) => row.radius,
-            },
+        <Alert
+          data-audit-alert
+          actions={[
+            { label: "Update payment", onClick: noop },
+            { label: "Contact support", onClick: noop },
           ]}
-          getRowKey={(row) => row.id}
-          rows={alertLayouts}
+          description="Your renewal needs a valid payment method before the next billing date."
+          isExpandable
+          onClose={noop}
+          status="warning"
+          title="Payment method required"
         />
       </div>
-    </DocsSection>
-  )
-}
-
-function AlertRtlReference() {
-  return (
-    <DocsSection
-      id="alert-rtl-api"
-      title="RTL"
-      description="RTL is a first-class prop because the Figma matrix defines separate compact and expandable RTL outputs."
-    >
-      <DocsDataTable
-        columns={[
-          {
-            id: "name",
-            header: "Rule",
-            render: (row) => <InlineCode>{row.name}</InlineCode>,
-          },
-          {
-            id: "type",
-            header: "Type",
-            render: (row) => row.type,
-          },
-          {
-            id: "defaultValue",
-            header: "Default",
-            render: (row) => row.defaultValue,
-          },
-          {
-            id: "description",
-            header: "Description",
-            cellClassName: "text-muted-foreground",
-            render: (row) => row.description,
-          },
-        ]}
-        getRowKey={(row) => row.name}
-        rows={rtlRows}
-      />
-    </DocsSection>
-  )
-}
-function AlertMatrixReference() {
-  return (
-    <section id="alert-matrix" className="border-b border-border py-8">
-      <SectionHeader
-        title="Visual Reference"
-        description="Exact Figma node positions for all compact, expandable, LTR, RTL, and status variants."
-      />
-      <div className="mt-5 overflow-auto rounded-lg border border-border bg-muted/20 p-4">
+    ),
+  },
+  {
+    id: "rtl",
+    title: "RTL",
+    description:
+      "RTL switches root direction, action order, and close placement without changing the selected language. Product copy and the close label are always supplied by the caller.",
+    code: rtlCode,
+    children: (
+      <div dir="rtl" className="grid gap-4">
+        <Alert
+          data-audit-alert
+          dir="rtl"
+          description={rtlDescription}
+          isExpandable
+          status="success"
+          title={rtlTitle}
+        />
+        <Alert data-audit-alert dir="rtl" status="danger" title="فشلت عملية الدفع" />
+        <Alert
+          data-audit-alert
+          actions={[{ label: "تحديث الدفع", onClick: noop }]}
+          description="يلزم تحديث طريقة الدفع قبل موعد التجديد القادم."
+          dir="rtl"
+          isExpandable
+          messages={arabicAlertMessages}
+          onClose={noop}
+          status="warning"
+          title="تحديث طريقة الدفع مطلوب"
+        />
+      </div>
+    ),
+  },
+  {
+    id: "matrix",
+    title: "Figma matrix",
+    description:
+      "Exact Figma node positions for all compact, expandable, LTR, RTL, and status variants.",
+    code: matrixCode,
+    children: (
+      <div className="max-h-[600px] w-full overflow-auto rounded-lg border border-border bg-muted/20 p-4">
         <div
           className="relative shrink-0 bg-background"
           data-alert-matrix
@@ -500,9 +348,11 @@ function AlertMatrixReference() {
           ))}
         </div>
       </div>
-          </section>
-  )
-}
+    ),
+  },
+]
+
+function noop() {}
 
 const alertPreviewCopy: Record<AlertStatus, { description: string; title: string }> = {
   danger: {

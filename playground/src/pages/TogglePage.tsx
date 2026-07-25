@@ -1,197 +1,144 @@
 import * as React from "react"
-import {
-  ComponentPageHeader,
-  PropertySection,
-  SectionHeader,
-  SummaryChip,
-  type Direction,
-} from "./shared/inspector"
-import {
-  ApiTable,
-  DocsAnchorNav,
-  DocsCodePanel,
-  DocsDataTable,
-  DocsExampleCard,
-  DocsSection,
-  InlineCode,
-  type DocsAnchorNavItem,
-} from "./shared/docs"
-import { RegistryComponentRtlApi } from "./shared/registry-docs"
-import { Button } from "@/components/ui/button"
+
+import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
 import { Toggle, ToggleField } from "@/components/ui/toggle"
+import { type Direction } from "./shared/inspector"
 import {
-  toggleFieldControlPositions,
   toggleSizes,
   toggleStates,
-  toggleTokenNames,
-  type ToggleFieldControlPosition,
   type ToggleSize,
   type ToggleState,
 } from "./shared/specs"
 
-const toggleDocNavItems = [
-  { label: "Preview", href: "#toggle-preview" },
-  { label: "Installation", href: "#toggle-installation" },
-  { label: "Usage", href: "#toggle-usage" },
-  { label: "Examples", href: "#toggle-examples" },
-  { label: "Composition", href: "#toggle-composition" },
-  { label: "API Reference", href: "#toggle-api" },
-  { label: "Visual Reference", href: "#toggle-matrix" },
-] satisfies DocsAnchorNavItem[]
+// Installation, usage, composition, API reference, RTL, and live variants come
+// from the shared RegistryComponentDocs sections that ComponentDocPage renders.
 
-const toggleInstallCode = `npx banhaten add toggle`
+const baseCode = `import { Toggle } from "@/components/ui/toggle"
 
-const toggleImportCode = `import { Toggle, ToggleField } from "@/components/ui/toggle"`
-
-const toggleUsageCode = `import * as React from "react"
-
-import { Toggle } from "@/components/ui/toggle"
-
-export function Example() {
-  const [enabled, setEnabled] = React.useState(false)
-
-  return (
-    <Toggle
-      aria-label="Enable notifications"
-      checked={enabled}
-      onCheckedChange={setEnabled}
-    />
-  )
+export function ToggleBase() {
+  return <Toggle aria-label="Enable notifications" />
 }`
 
-const togglePreviewCode = `import { Toggle, ToggleField } from "@/components/ui/toggle"
+const statesCode = `<div className="flex flex-wrap items-center gap-4">
+  <Toggle aria-label="Inactive toggle" />
+  <Toggle aria-label="Active toggle" defaultChecked />
+  <Toggle aria-label="Icon toggle" defaultChecked showIcon />
+  <Toggle aria-label="Disabled toggle" disabled />
+  <Toggle aria-label="Disabled active toggle" defaultChecked disabled />
+</div>`
 
-export function TogglePreview() {
-  return (
-    <div className="grid gap-4">
-      <div className="flex flex-wrap items-center gap-4">
-        <Toggle aria-label="Inactive toggle" />
-        <Toggle aria-label="Active toggle" defaultChecked />
-        <Toggle aria-label="Icon toggle" defaultChecked showIcon />
-      </div>
-      <ToggleField
-        defaultChecked
-        label="Label"
-        description="Supporting text"
-      />
-    </div>
-  )
-}`
-
-const toggleSizeExampleCode = `<div className="flex flex-wrap items-center gap-4">
+const sizesCode = `<div className="flex flex-wrap items-center gap-4">
   <Toggle size="sm" aria-label="Small toggle" />
   <Toggle aria-label="Medium toggle" />
   <Toggle size="sm" showIcon defaultChecked aria-label="Small icon toggle" />
   <Toggle showIcon defaultChecked aria-label="Medium icon toggle" />
 </div>`
 
-const toggleFieldExampleCode = `<div className="grid gap-4 sm:grid-cols-2">
+const fieldsCode = `<div className="grid gap-4 sm:grid-cols-2">
   <ToggleField label="Label" description="Supporting text" />
   <ToggleField controlPosition="end" className="w-56" label="Label" />
 </div>`
 
-const toggleRtlExampleCode = `<div dir="rtl" className="grid gap-4 sm:grid-cols-2">
-  <ToggleField
-    defaultChecked
-    label={"\u0627\u0644\u062a\u0633\u0645\u064a\u0629"}
-    description={"\u0646\u0635 \u0645\u0633\u0627\u0639\u062f"}
-  />
-  <ToggleField
-    className="w-56"
-    controlPosition="end"
-    label={"\u0627\u0644\u062a\u0633\u0645\u064a\u0629"}
-  />
+const fieldStatesCode = `<div className="grid gap-4 sm:grid-cols-2">
+  <ToggleField disabled label="Label" description="Supporting text" />
+  <ToggleField defaultChecked disabled label="Label" description="Supporting text" />
+  <ToggleField defaultChecked showIcon size="sm" label="Label" />
 </div>`
 
-const toggleCompositionCode = `function NotificationSetting({
-  enabled,
-  onEnabledChange,
-}: {
-  enabled: boolean
-  onEnabledChange: (enabled: boolean) => void
-}) {
+const controlledCode = `import * as React from "react"
+
+import { Toggle } from "@/components/ui/toggle"
+
+export function ControlledToggle() {
+  const [enabled, setEnabled] = React.useState(true)
+
   return (
-    <ToggleField
-      checked={enabled}
-      controlPosition="end"
-      description="Send product updates and billing activity."
-      label="Email notifications"
-      onCheckedChange={onEnabledChange}
-    />
+    <div className="flex flex-wrap items-center gap-3">
+      <Toggle
+        aria-label="Enable notifications"
+        checked={enabled}
+        onCheckedChange={setEnabled}
+        showIcon
+      />
+      <span className="text-sm text-muted-foreground">
+        {enabled ? "Notifications on" : "Notifications off"}
+      </span>
+    </div>
   )
 }`
 
-const togglePropRows = [
-  {
-    name: "checked",
-    type: "boolean",
-    defaultValue: "-",
-    description: "Controls the switch state. Pair with onCheckedChange.",
-  },
-  {
-    name: "defaultChecked",
-    type: "boolean",
-    defaultValue: "false",
-    description: "Initial uncontrolled switch state.",
-  },
-  {
-    name: "onCheckedChange",
-    type: "(checked: boolean) => void",
-    defaultValue: "-",
-    description: "Called when the user toggles the switch.",
-  },
-  {
-    name: "size",
-    type: '"sm" | "md"',
-    defaultValue: '"md"',
-    description: "Controls track and handle geometry. The md size maps to the Figma label lg size.",
-  },
-  {
-    name: "showIcon",
-    type: "boolean",
-    defaultValue: "false",
-    description: "Shows check and close glyphs inside the handle.",
-  },
-  {
-    name: "disabled",
-    type: "boolean",
-    defaultValue: "false",
-    description: "Applies Radix disabled behavior and tokenized disabled colors.",
-  },
-  {
-    name: "className",
-    type: "string",
-    defaultValue: "-",
-    description: "Appends local layout or state-preview classes to the primitive.",
-  },
-]
+const settingsCode = `<div className="grid w-full max-w-md gap-4 rounded-lg border border-border bg-background p-4">
+  <ToggleField
+    controlPosition="end"
+    defaultChecked
+    description="Send product updates and billing activity."
+    label="Email notifications"
+  />
+  <ToggleField
+    controlPosition="end"
+    description="Alert me when a deployment fails."
+    label="Deployment alerts"
+  />
+  <ToggleField
+    controlPosition="end"
+    disabled
+    description="Managed by your workspace owner."
+    label="Security digest"
+  />
+</div>`
 
-const toggleFieldPropRows = [
-  {
-    name: "label",
-    type: "ReactNode",
-    defaultValue: "-",
-    description: "Visible label associated with the switch control.",
-  },
-  {
-    name: "description",
-    type: "ReactNode",
-    defaultValue: "-",
-    description: "Optional supporting text rendered below the label.",
-  },
-  {
-    name: "controlPosition",
-    type: '"start" | "end"',
-    defaultValue: '"start"',
-    description: "Places the toggle before or after the text using logical order.",
-  },
-  {
-    name: "toggleClassName",
-    type: "string",
-    defaultValue: "-",
-    description: "Passes local classes to the nested Toggle.",
-  },
-]
+const statesMatrixCode = `function ToggleStatePreview({ checked, showIcon, size, state }) {
+  return (
+    <Toggle
+      aria-label={size + " " + state + " toggle"}
+      checked={checked}
+      className={getToggleStateClassName(state)}
+      disabled={state === "disabled"}
+      showIcon={showIcon}
+      size={size}
+    />
+  )
+}
+
+function getToggleStateClassName(state) {
+  if (state === "hover") {
+    return "[&[data-state=unchecked]]:bg-[var(--bh-interactive-switch-hover)] [&[data-state=checked]]:bg-[var(--bh-interactive-switch-active-hover)]"
+  }
+
+  if (state === "focused") {
+    return "shadow-[var(--shadow-social-button-focus-ring)]"
+  }
+
+  return undefined
+}
+
+<div className="grid min-w-[760px] grid-cols-[8rem_7rem_repeat(4,minmax(7rem,1fr))] gap-px bg-border text-sm">
+  {/* Header cells: Size, Active, then one column per state. */}
+  {toggleSizes.flatMap((size) =>
+    [false, true].flatMap((checked) =>
+      toggleStates.map((state) => (
+        <ToggleStatePreview
+          key={size.id + "-" + checked + "-" + state.id}
+          checked={checked}
+          showIcon
+          size={size.id}
+          state={state.id}
+        />
+      ))
+    )
+  )}
+</div>`
+
+const rtlCode = `<div dir="rtl" className="grid gap-4">
+  <div className="flex flex-wrap items-center gap-4">
+    <Toggle aria-label="مفعل" defaultChecked showIcon />
+    <Toggle aria-label="غير مفعل" />
+  </div>
+  <div className="grid gap-4 sm:grid-cols-2">
+    <ToggleField defaultChecked label="التسمية" description="نص مساعد" />
+    <ToggleField className="w-56" controlPosition="end" label="التسمية" />
+  </div>
+</div>`
 
 export function TogglePage({
   direction,
@@ -201,294 +148,75 @@ export function TogglePage({
   tokens: Record<string, string>
 }) {
   return (
-    <section id="toggle" className="pb-8">
-      <ComponentPageHeader
-        title="Toggle"
-        description="Radix-backed switch toggle with Figma-matched sm/md geometry, active and disabled states, optional handle icons, labeled leading/trailing compositions, RTL behavior, and token-only styling."
-      />
-
-      <div className="-mt-4 mb-8 flex flex-wrap gap-2">
-        <SummaryChip label="Sizes" value={String(toggleSizes.length)} />
-        <SummaryChip label="States" value={String(toggleStates.length)} />
-        <SummaryChip label="Icons" value="Optional" />
-        <SummaryChip label="RTL" value="Ready" tone="success" />
-              </div>
-
-      <DocsAnchorNav items={toggleDocNavItems} />
-
-      <ToggleDocsPreview />
-      <ToggleInstallationDocs />
-      <ToggleUsageDocs />
-      <ToggleExamplesDocs />
-      <ToggleCompositionDocs />
-      <ToggleApiReference />
-            <ToggleVisualReference tokens={tokens} />
-    </section>
-  )
-}
-
-function ToggleDocsPreview() {
-  return (
-    <DocsSection
-      id="toggle-preview"
-      title="Preview"
-      description="The common Toggle compositions are shown first, with the production snippet beside the rendered component."
-    >
-      <DocsExampleCard
-        id="toggle-main-example"
-        title="Default Toggle Set"
-        description="Inactive, active, icon, and labeled switch compositions."
-        code={togglePreviewCode}
-        defaultView="preview"
-      >
-        <div className="grid gap-4">
-          <div className="flex flex-wrap items-center gap-4">
-            <Toggle aria-label="Inactive toggle" />
-            <Toggle aria-label="Active toggle" defaultChecked />
-            <Toggle aria-label="Icon toggle" defaultChecked showIcon />
-          </div>
-          <ToggleField
-            defaultChecked
-            label="Label"
-            description="Supporting text"
+    <ComponentDocPage
+      componentId="toggle"
+      title="Toggle"
+      description="Radix-backed switch toggle with Figma-matched sm/md geometry, active and disabled states, optional handle icons, labeled leading/trailing compositions, RTL behavior, and token-only styling."
+      tokens={tokens}
+      base={{
+        children: <Toggle aria-label="Enable notifications" />,
+        code: baseCode,
+        description:
+          "An unchecked md switch with no options applied. Everything below adds one axis of variation to this component.",
+      }}
+      anatomy={{
+        description:
+          "Track, padding, and handle travel measured from the live switch. The handle offset appears as the gap between the track padding and the handle.",
+        options: [
+          {
+            id: "size",
+            label: "Size",
+            values: toggleSizes.map((size) => ({
+              id: size.id,
+              label: size.label,
+            })),
+          },
+          {
+            id: "state",
+            label: "State",
+            values: [
+              { id: "unchecked", label: "Off" },
+              { id: "checked", label: "On" },
+            ],
+          },
+          {
+            id: "icon",
+            label: "Icon",
+            values: [
+              { id: "hidden", label: "None" },
+              { id: "shown", label: "Handle icon" },
+            ],
+          },
+        ],
+        render: (selection) => (
+          <Toggle
+            aria-label="Toggle anatomy preview"
+            checked={selection.state === "checked"}
+            showIcon={selection.icon === "shown"}
+            size={selection.size as ToggleSize}
           />
-        </div>
-      </DocsExampleCard>
-    </DocsSection>
+        ),
+      }}
+      alternatives={toggleAlternatives}
+    />
   )
 }
 
-function ToggleInstallationDocs() {
+function ToggleControlledExample() {
+  const [enabled, setEnabled] = React.useState(true)
+
   return (
-    <DocsSection
-      id="toggle-installation"
-      title="Installation"
-      description="Install the registry item and import the primitive or labeled composition from your UI folder."
-    >
-      <div className="grid gap-4">
-        <DocsCodePanel title="CLI" code={toggleInstallCode} language="bash" />
-        <DocsCodePanel title="Imports" code={toggleImportCode} />
-      </div>
-    </DocsSection>
-  )
-}
-
-function ToggleUsageDocs() {
-  return (
-    <DocsSection
-      id="toggle-usage"
-      title="Usage"
-      description="Import Toggle and render it with controlled or uncontrolled Radix switch props."
-    >
-      <DocsCodePanel title="Controlled Usage" code={toggleUsageCode} />
-    </DocsSection>
-  )
-}
-
-function ToggleExamplesDocs() {
-  return (
-    <DocsSection
-      id="toggle-examples"
-      title="Examples"
-      description="Use the same primitive for compact controls, icon handles, settings rows, and RTL labels."
-    >
-      <div className="grid gap-5">
-        <DocsExampleCard
-          id="toggle-example-sizes"
-          title="Sizes And Icons"
-          description="The Figma switch matrix covers sm and md primitives, with optional check and close glyphs."
-          code={toggleSizeExampleCode}
-        >
-          <div className="flex flex-wrap items-center gap-4">
-            <Toggle size="sm" aria-label="Small toggle" />
-            <Toggle aria-label="Medium toggle" />
-            <Toggle
-              size="sm"
-              showIcon
-              defaultChecked
-              aria-label="Small icon toggle"
-            />
-            <Toggle
-              showIcon
-              defaultChecked
-              aria-label="Medium icon toggle"
-            />
-          </div>
-        </DocsExampleCard>
-
-        <DocsExampleCard
-          id="toggle-example-fields"
-          title="Labeled Rows"
-          description="ToggleField mirrors the Figma leading and trailing label compositions."
-          code={toggleFieldExampleCode}
-        >
-          <div className="grid gap-4 sm:grid-cols-2">
-            <ToggleField label="Label" description="Supporting text" />
-            <ToggleField
-              controlPosition="end"
-              className="w-56"
-              label="Label"
-            />
-          </div>
-        </DocsExampleCard>
-
-        <DocsExampleCard
-          id="toggle-example-rtl"
-          title="RTL"
-          description="The same component uses logical order and transforms so handle movement mirrors in RTL."
-          code={toggleRtlExampleCode}
-        >
-          <div dir="rtl" className="grid gap-4 sm:grid-cols-2">
-            <ToggleField
-              defaultChecked
-              label={"\u0627\u0644\u062a\u0633\u0645\u064a\u0629"}
-              description={"\u0646\u0635 \u0645\u0633\u0627\u0639\u062f"}
-            />
-            <ToggleField
-              className="w-56"
-              controlPosition="end"
-              label={"\u0627\u0644\u062a\u0633\u0645\u064a\u0629"}
-            />
-          </div>
-        </DocsExampleCard>
-      </div>
-    </DocsSection>
-  )
-}
-
-function ToggleCompositionDocs() {
-  return (
-    <DocsSection
-      id="toggle-composition"
-      title="Composition"
-      description="ToggleField keeps settings rows explicit while preserving the same primitive state and accessibility contract."
-    >
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
-        <div className="rounded-lg border border-border bg-background p-4">
-          <h3 className="text-sm font-semibold">Pattern Notes</h3>
-          <ul className="mt-3 grid gap-2 text-sm leading-6 text-muted-foreground">
-            <li>Use Toggle for standalone switch controls with an aria-label.</li>
-            <li>Use ToggleField when visible label and supporting text should name the control.</li>
-            <li>Use controlPosition for leading or trailing layouts instead of manually reordering children.</li>
-          </ul>
-        </div>
-        <DocsCodePanel title="Settings Composition" code={toggleCompositionCode} />
-      </div>
-    </DocsSection>
-  )
-}
-
-function ToggleApiReference() {
-  return (
-    <DocsSection
-      id="toggle-api"
-      title="API Reference"
-      description="Toggle forwards Radix Switch props. ToggleField adds Banhaten label composition props."
-    >
-      <div className="grid gap-6">
-        <div>
-          <h3 className="text-sm font-semibold">Toggle</h3>
-          <ApiTable rows={togglePropRows} />
-        </div>
-        <div>
-          <h3 className="text-sm font-semibold">ToggleField</h3>
-          <ApiTable rows={toggleFieldPropRows} />
-        </div>
-        <RegistryComponentRtlApi componentId="toggle" />
-        <ToggleSizeTable />
-      </div>
-    </DocsSection>
-  )
-}
-
-function ToggleSizeTable() {
-  return (
-    <div>
-      <h3 className="text-sm font-semibold">Size Reference</h3>
-      <DocsDataTable
-        rows={toggleSizes}
-        getRowKey={(row) => row.id}
-        minWidth="720px"
-        columns={[
-          {
-            id: "id",
-            header: "Size",
-            render: (row) => <InlineCode>{row.id}</InlineCode>,
-          },
-          {
-            id: "figma",
-            header: "Figma",
-            render: (row) => row.figmaLabel,
-          },
-          {
-            id: "track",
-            header: "Track",
-            render: (row) => `${row.width} x ${row.height}`,
-          },
-          {
-            id: "handle",
-            header: "Handle",
-            render: (row) => row.handleSize,
-          },
-          {
-            id: "offset",
-            header: "Checked Offset",
-            render: (row) => row.offset,
-          },
-        ]}
+    <div className="flex flex-wrap items-center gap-3">
+      <Toggle
+        aria-label="Enable notifications"
+        checked={enabled}
+        onCheckedChange={setEnabled}
+        showIcon
       />
+      <span className="text-sm text-muted-foreground">
+        {enabled ? "Notifications on" : "Notifications off"}
+      </span>
     </div>
-  )
-}
-function ToggleVisualReference({ tokens }: { tokens: Record<string, string> }) {
-  return (
-    <section id="toggle-matrix" className="pt-8">
-      <SectionHeader
-        title="Visual Reference"
-        description="State matrix for the installed Toggle component, using the Figma switch token set."
-      />
-
-      <div className="mt-5 grid gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(20rem,0.8fr)]">
-        <div className="overflow-x-auto rounded-md border border-border">
-          <div className="grid min-w-[760px] grid-cols-[8rem_7rem_repeat(4,minmax(7rem,1fr))] gap-px bg-border text-sm">
-            <div className="bg-card px-3 py-2 font-medium">Size</div>
-            <div className="bg-card px-3 py-2 font-medium">Active</div>
-            {toggleStates.map((state) => (
-              <div key={state.id} className="bg-card px-3 py-2 font-medium">
-                {state.label}
-              </div>
-            ))}
-            {toggleSizes.flatMap((size) =>
-              [false, true].map((checked) => (
-                <React.Fragment key={`${size.id}-${checked}`}>
-                  <div className="bg-card px-3 py-3">
-                    <p className="font-medium">{size.label}</p>
-                    <p className="text-xs text-muted-foreground">{size.figmaLabel}</p>
-                  </div>
-                  <div className="bg-card px-3 py-3 text-xs text-muted-foreground">
-                    {checked ? "True" : "False"}
-                  </div>
-                  {toggleStates.map((state) => (
-                    <div
-                      key={`${size.id}-${checked}-${state.id}`}
-                      className="flex items-center bg-background px-3 py-3"
-                    >
-                      <ToggleStatePreview
-                        checked={checked}
-                        showIcon
-                        size={size.id}
-                        state={state.id}
-                      />
-                    </div>
-                  ))}
-                </React.Fragment>
-              ))
-            )}
-          </div>
-        </div>
-
-              </div>
-    </section>
   )
 }
 
@@ -514,6 +242,7 @@ function ToggleStatePreview({
     />
   )
 }
+
 function getToggleStateClassName(state: ToggleState) {
   if (state === "hover") {
     return "[&[data-state=unchecked]]:bg-[var(--bh-interactive-switch-hover)] [&[data-state=checked]]:bg-[var(--bh-interactive-switch-active-hover)]"
@@ -526,10 +255,184 @@ function getToggleStateClassName(state: ToggleState) {
   return undefined
 }
 
-function getToggleLabel(direction: Direction) {
-  return direction === "rtl" ? "\u0627\u0644\u062a\u0633\u0645\u064a\u0629" : "Label"
-}
-
-function getToggleDescription(direction: Direction) {
-  return direction === "rtl" ? "\u0646\u0635 \u0645\u0633\u0627\u0639\u062f" : "Supporting text"
-}
+const toggleAlternatives: DocAlternative[] = [
+  {
+    id: "states",
+    title: "States",
+    description:
+      "Inactive, active, icon handle, and both disabled states. Disabled keeps the switch geometry and swaps only the tokenized colors.",
+    code: statesCode,
+    children: (
+      <div className="flex flex-wrap items-center gap-4">
+        <Toggle aria-label="Inactive toggle" />
+        <Toggle aria-label="Active toggle" defaultChecked />
+        <Toggle aria-label="Icon toggle" defaultChecked showIcon />
+        <Toggle aria-label="Disabled toggle" disabled />
+        <Toggle aria-label="Disabled active toggle" defaultChecked disabled />
+      </div>
+    ),
+  },
+  {
+    id: "sizes",
+    title: "Sizes and icons",
+    description:
+      "The Figma switch matrix covers sm and md primitives, with optional check and close glyphs inside the handle.",
+    code: sizesCode,
+    children: (
+      <div className="flex flex-wrap items-center gap-4">
+        <Toggle size="sm" aria-label="Small toggle" />
+        <Toggle aria-label="Medium toggle" />
+        <Toggle
+          size="sm"
+          showIcon
+          defaultChecked
+          aria-label="Small icon toggle"
+        />
+        <Toggle showIcon defaultChecked aria-label="Medium icon toggle" />
+      </div>
+    ),
+  },
+  {
+    id: "fields",
+    title: "Labeled rows",
+    description:
+      "ToggleField mirrors the Figma leading and trailing label compositions and wires the label, description, and control together.",
+    code: fieldsCode,
+    children: (
+      <div className="grid gap-4 sm:grid-cols-2">
+        <ToggleField label="Label" description="Supporting text" />
+        <ToggleField controlPosition="end" className="w-56" label="Label" />
+      </div>
+    ),
+  },
+  {
+    id: "field-states",
+    title: "Field states",
+    description:
+      "Disabled fields dim the label and description with content tokens; size and showIcon pass straight through to the nested switch.",
+    code: fieldStatesCode,
+    children: (
+      <div className="grid gap-4 sm:grid-cols-2">
+        <ToggleField disabled label="Label" description="Supporting text" />
+        <ToggleField
+          defaultChecked
+          disabled
+          label="Label"
+          description="Supporting text"
+        />
+        <ToggleField defaultChecked showIcon size="sm" label="Label" />
+      </div>
+    ),
+  },
+  {
+    id: "controlled",
+    title: "Controlled",
+    description:
+      "Pair checked with onCheckedChange when the switch state lives in application state.",
+    code: controlledCode,
+    children: <ToggleControlledExample />,
+  },
+  {
+    id: "settings",
+    title: "Settings composition",
+    description:
+      "Trailing control rows keep the label first and the switch on the inline end, the usual layout for a settings list.",
+    code: settingsCode,
+    children: (
+      <div className="grid w-full max-w-md gap-4 rounded-lg border border-border bg-background p-4">
+        <ToggleField
+          controlPosition="end"
+          defaultChecked
+          description="Send product updates and billing activity."
+          label="Email notifications"
+        />
+        <ToggleField
+          controlPosition="end"
+          description="Alert me when a deployment fails."
+          label="Deployment alerts"
+        />
+        <ToggleField
+          controlPosition="end"
+          disabled
+          description="Managed by your workspace owner."
+          label="Security digest"
+        />
+      </div>
+    ),
+  },
+  {
+    id: "state-matrix",
+    title: "State matrix",
+    description:
+      "Every size and checked value across the default, hover, focused, and disabled states, using the Figma switch token set.",
+    code: statesMatrixCode,
+    children: (
+      <div className="min-w-0 overflow-x-auto rounded-md border border-border">
+        <div className="grid min-w-[760px] grid-cols-[8rem_7rem_repeat(4,minmax(7rem,1fr))] gap-px bg-border text-sm">
+          <div className="bg-card px-3 py-2 font-medium">Size</div>
+          <div className="bg-card px-3 py-2 font-medium">Active</div>
+          {toggleStates.map((state) => (
+            <div key={state.id} className="bg-card px-3 py-2 font-medium">
+              {state.label}
+            </div>
+          ))}
+          {toggleSizes.flatMap((size) =>
+            [false, true].map((checked) => (
+              <React.Fragment key={`${size.id}-${checked}`}>
+                <div className="bg-card px-3 py-3">
+                  <p className="font-medium">{size.label}</p>
+                  <p className="text-xs text-muted-foreground">
+                    {size.figmaLabel}
+                  </p>
+                </div>
+                <div className="bg-card px-3 py-3 text-xs text-muted-foreground">
+                  {checked ? "True" : "False"}
+                </div>
+                {toggleStates.map((state) => (
+                  <div
+                    key={`${size.id}-${checked}-${state.id}`}
+                    className="flex items-center bg-background px-3 py-3"
+                  >
+                    <ToggleStatePreview
+                      checked={checked}
+                      showIcon
+                      size={size.id}
+                      state={state.id}
+                    />
+                  </div>
+                ))}
+              </React.Fragment>
+            ))
+          )}
+        </div>
+      </div>
+    ),
+  },
+  {
+    id: "rtl",
+    title: "RTL",
+    description:
+      "Arabic content uses logical order and a mirrored handle transform, so the same component works in both directions with no per-locale overrides.",
+    code: rtlCode,
+    children: (
+      <div dir="rtl" className="grid gap-4">
+        <div className="flex flex-wrap items-center gap-4">
+          <Toggle aria-label="مفعل" defaultChecked showIcon />
+          <Toggle aria-label="غير مفعل" />
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <ToggleField
+            defaultChecked
+            label={"التسمية"}
+            description={"نص مساعد"}
+          />
+          <ToggleField
+            className="w-56"
+            controlPosition="end"
+            label={"التسمية"}
+          />
+        </div>
+      </div>
+    ),
+  },
+]

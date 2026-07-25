@@ -1,23 +1,93 @@
 import * as React from "react"
 import { PlusIcon } from "lucide-react"
-import {
-  ComponentPageHeader,
-  PropertySection,
-  SectionHeader,
-  type Direction,
-} from "./shared/inspector"
-import { RegistryComponentDocs } from "./shared/registry-docs"
-import { Button } from "@/components/ui/button"
+
+import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
+import type { Direction } from "./shared/inspector"
 import { Tag } from "@/components/ui/tag"
 import {
   tagSizes,
   tagStates,
-  tagTokenNames,
   tagTypes,
   type TagSize,
   type TagState,
   type TagType,
 } from "./shared/specs"
+
+const baseCode = `import { Tag } from "@/components/ui/tag"
+
+export function TagBase() {
+  return <Tag>Label</Tag>
+}`
+
+const typesCode = `<div className="flex flex-wrap items-center gap-2">
+  <Tag closeLabel="Remove tag" showCloseButton type="simple">
+    Label
+  </Tag>
+  <Tag closeLabel="Remove tag" showCloseButton type="dot">
+    Label
+  </Tag>
+  <Tag closeLabel="Remove tag" showCloseButton type="flag">
+    Label
+  </Tag>
+  <Tag avatar="AG" closeLabel="Remove tag" showCloseButton type="avatar">
+    Label
+  </Tag>
+  <Tag
+    closeLabel="Remove tag"
+    icon={<PlusIcon aria-hidden="true" />}
+    showCloseButton
+    type="icon"
+  >
+    Label
+  </Tag>
+</div>`
+
+const statesCode = `<div className="flex flex-wrap items-center gap-2">
+  <Tag state="default">Default</Tag>
+  <Tag state="active" type="dot">
+    Active
+  </Tag>
+  <Tag state="disabled">Disabled</Tag>
+</div>`
+
+const sizesCode = `<div className="flex flex-wrap items-center gap-2">
+  <Tag size="xs">Extra small</Tag>
+  <Tag closeLabel="Remove tag" showCloseButton size="xs">
+    Extra small
+  </Tag>
+  <Tag size="md">Medium</Tag>
+  <Tag closeLabel="Remove tag" showCloseButton size="md">
+    Medium
+  </Tag>
+  <Tag size="lg">Large</Tag>
+  <Tag closeLabel="Remove tag" showCloseButton size="lg">
+    Large
+  </Tag>
+</div>`
+
+const rtlCode = `<div dir="rtl" className="flex flex-wrap items-center gap-2">
+  <Tag closeLabel="إزالة وسم" dir="rtl" showCloseButton>
+    ملصق
+  </Tag>
+  <Tag closeLabel="إزالة وسم" dir="rtl" showCloseButton type="dot">
+    مباشر
+  </Tag>
+  <Tag closeLabel="إزالة وسم" dir="rtl" showCloseButton type="flag">
+    مصر
+  </Tag>
+  <Tag
+    closeLabel="إزالة وسم"
+    dir="rtl"
+    icon={<PlusIcon aria-hidden="true" />}
+    showCloseButton
+    state="active"
+    type="icon"
+  >
+    إضافة
+  </Tag>
+</div>`
+
+const rtlCloseLabel = "إزالة وسم"
 
 export function TagPage({
   direction,
@@ -27,130 +97,211 @@ export function TagPage({
   tokens: Record<string, string>
 }) {
   return (
-    <section id="tag" className="border-b border-border py-8">
-      <ComponentPageHeader
-        title="Tag"
-        description="Focused inspection page for Tag types, states, sizes, close-button variants, and RTL behavior."
-      />
-
-      <RegistryComponentDocs componentId="tag" />
-      
-      <SectionHeader
-        title="Tag"
-        description="Simple, dot, flag, avatar, icon, close-button, active, disabled, and RTL tag variants. Hover and focus-visible are native styles."
-      />
-
-      <div className="mt-5 grid gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(20rem,0.8fr)]">
-        <div className="grid gap-5">
-          <div className="rounded-md border border-border bg-card p-4">
-            <h3 className="text-sm font-semibold">Types</h3>
-            <div className="mt-4 flex flex-wrap items-center gap-2">
-              {tagTypes.map((type) => (
-                <TagPreview
-                  key={type.id}
-                  dataAudit
-                  showCloseButton
-                  type={type.id}
-                />
-              ))}
-            </div>
-          </div>
-
-          <div className="rounded-md border border-border bg-card p-4">
-            <h3 className="text-sm font-semibold">States</h3>
-            <div className="mt-4 flex flex-wrap items-center gap-2">
-              {tagStates.map((state) => (
-                <TagPreview
-                  key={state.id}
-                  dataAudit
-                  state={state.id}
-                  type={state.id === "active" ? "dot" : "simple"}
-                >
-                  {state.label}
-                </TagPreview>
-              ))}
-            </div>
-          </div>
-
-          <div className="rounded-md border border-border bg-card p-4">
-            <h3 className="text-sm font-semibold">Sizes and close button</h3>
-            <div className="mt-4 flex flex-wrap items-center gap-2">
-              {tagSizes.map((size) => (
-                <React.Fragment key={size.id}>
-                  <TagPreview dataAudit size={size.id}>
-                    {size.label}
-                  </TagPreview>
-                  <TagPreview dataAudit showCloseButton size={size.id}>
-                    {size.label}
-                  </TagPreview>
-                </React.Fragment>
-              ))}
-            </div>
-          </div>
-
-          <div dir="rtl" className="rounded-md border border-border bg-card p-4">
-            <h3 className="text-sm font-semibold">RTL</h3>
-            <div className="mt-4 flex flex-wrap items-center gap-2">
-              <TagPreview dataAudit direction="rtl" showCloseButton>
-                ملصق
-              </TagPreview>
-              <TagPreview dataAudit direction="rtl" showCloseButton type="dot">
-                مباشر
-              </TagPreview>
-              <TagPreview dataAudit direction="rtl" showCloseButton type="flag">
-                مصر
-              </TagPreview>
-              <TagPreview
-                dataAudit
-                direction="rtl"
-                showCloseButton
-                state="active"
-                type="icon"
-              >
-                إضافة
-              </TagPreview>
-            </div>
-          </div>
-        </div>
-
-              </div>
-    </section>
+    <ComponentDocPage
+      componentId="tag"
+      title="Tag"
+      description="Removable content chips: five leading-part types, default, active, and disabled states, three sizes, the optional close button, and mirrored RTL layout."
+      tokens={tokens}
+      base={{
+        children: <Tag data-audit-tag>Label</Tag>,
+        code: baseCode,
+        description:
+          "A medium, simple tag in its default state with no close button. Everything below adds one axis of variation to this component.",
+      }}
+      anatomy={{
+        options: [
+          {
+            id: "size",
+            label: "Size",
+            values: tagSizes.map((size) => ({
+              id: size.id,
+              label: size.id,
+            })),
+          },
+          {
+            id: "type",
+            label: "Type",
+            values: tagTypes.map((type) => ({
+              id: type.id,
+              label: type.label,
+            })),
+          },
+          {
+            id: "state",
+            label: "State",
+            values: tagStates.map((state) => ({
+              id: state.id,
+              label: state.label,
+            })),
+          },
+          {
+            id: "close",
+            label: "Close",
+            values: [
+              { id: "off", label: "None" },
+              { id: "on", label: "Close" },
+            ],
+          },
+        ],
+        render: (selection) => (
+          <Tag
+            avatar="AG"
+            closeLabel="Remove tag"
+            icon={<PlusIcon aria-hidden="true" />}
+            showCloseButton={selection.close === "on"}
+            size={selection.size as TagSize}
+            state={selection.state as TagState}
+            type={selection.type as TagType}
+          >
+            Label
+          </Tag>
+        ),
+      }}
+      alternatives={tagAlternatives}
+    />
   )
 }
-function TagPreview({
-  children,
-  dataAudit = false,
-  direction = "ltr",
-  showCloseButton = false,
-  size = "md",
-  state = "default",
-  type = "simple",
-}: {
-  children?: React.ReactNode
-  dataAudit?: boolean
-  direction?: Direction
-  showCloseButton?: boolean
-  size?: TagSize
-  state?: TagState
-  type?: TagType
-}) {
-  return (
-    <Tag
-      closeLabel={
-        direction === "rtl"
-          ? "\u0625\u0632\u0627\u0644\u0629 \u0648\u0633\u0645"
-          : "Remove tag"
-      }
-      data-audit-tag={dataAudit ? true : undefined}
-      avatar="AG"
-      dir={direction}
-      icon={<PlusIcon aria-hidden="true" />}
-      showCloseButton={showCloseButton}
-      size={size}
-      state={state}
-      type={type}
-    >
-      {children ?? (direction === "rtl" ? "\u0645\u0644\u0635\u0642" : "Label")}
-    </Tag>
-  )
-}
+
+const tagAlternatives: DocAlternative[] = [
+  {
+    id: "types",
+    title: "Types",
+    description:
+      "Simple, dot, flag, avatar, and icon leading parts. Every type keeps the same height and only changes the start slot and its gap.",
+    code: typesCode,
+    children: (
+      <div className="flex flex-wrap items-center gap-2">
+        {tagTypes.map((type) => (
+          <Tag
+            key={type.id}
+            data-audit-tag
+            avatar="AG"
+            closeLabel="Remove tag"
+            dir="ltr"
+            icon={<PlusIcon aria-hidden="true" />}
+            showCloseButton
+            type={type.id}
+          >
+            Label
+          </Tag>
+        ))}
+      </div>
+    ),
+  },
+  {
+    id: "states",
+    title: "States",
+    description:
+      "Default, active, and disabled. Hover and focus-visible are native styles on top of these three resting states.",
+    code: statesCode,
+    children: (
+      <div className="flex flex-wrap items-center gap-2">
+        {tagStates.map((state) => (
+          <Tag
+            key={state.id}
+            data-audit-tag
+            avatar="AG"
+            closeLabel="Remove tag"
+            dir="ltr"
+            icon={<PlusIcon aria-hidden="true" />}
+            state={state.id}
+            type={state.id === "active" ? "dot" : "simple"}
+          >
+            {state.label}
+          </Tag>
+        ))}
+      </div>
+    ),
+  },
+  {
+    id: "sizes",
+    title: "Sizes and close button",
+    description:
+      "Extra small, medium, and large, each shown with and without the close button so the asymmetric end padding is visible.",
+    code: sizesCode,
+    children: (
+      <div className="flex flex-wrap items-center gap-2">
+        {tagSizes.map((size) => (
+          <React.Fragment key={size.id}>
+            <Tag
+              data-audit-tag
+              avatar="AG"
+              closeLabel="Remove tag"
+              dir="ltr"
+              icon={<PlusIcon aria-hidden="true" />}
+              size={size.id}
+            >
+              {size.label}
+            </Tag>
+            <Tag
+              data-audit-tag
+              avatar="AG"
+              closeLabel="Remove tag"
+              dir="ltr"
+              icon={<PlusIcon aria-hidden="true" />}
+              showCloseButton
+              size={size.id}
+            >
+              {size.label}
+            </Tag>
+          </React.Fragment>
+        ))}
+      </div>
+    ),
+  },
+  {
+    id: "rtl",
+    title: "RTL",
+    description:
+      "Arabic content mirrors the leading part, the close button, and the asymmetric padding without any per-locale overrides.",
+    code: rtlCode,
+    children: (
+      <div dir="rtl" className="flex flex-wrap items-center gap-2">
+        <Tag
+          data-audit-tag
+          avatar="AG"
+          closeLabel={rtlCloseLabel}
+          dir="rtl"
+          icon={<PlusIcon aria-hidden="true" />}
+          showCloseButton
+        >
+          {"ملصق"}
+        </Tag>
+        <Tag
+          data-audit-tag
+          avatar="AG"
+          closeLabel={rtlCloseLabel}
+          dir="rtl"
+          icon={<PlusIcon aria-hidden="true" />}
+          showCloseButton
+          type="dot"
+        >
+          {"مباشر"}
+        </Tag>
+        <Tag
+          data-audit-tag
+          avatar="AG"
+          closeLabel={rtlCloseLabel}
+          dir="rtl"
+          icon={<PlusIcon aria-hidden="true" />}
+          showCloseButton
+          type="flag"
+        >
+          {"مصر"}
+        </Tag>
+        <Tag
+          data-audit-tag
+          avatar="AG"
+          closeLabel={rtlCloseLabel}
+          dir="rtl"
+          icon={<PlusIcon aria-hidden="true" />}
+          showCloseButton
+          state="active"
+          type="icon"
+        >
+          {"إضافة"}
+        </Tag>
+      </div>
+    ),
+  },
+]

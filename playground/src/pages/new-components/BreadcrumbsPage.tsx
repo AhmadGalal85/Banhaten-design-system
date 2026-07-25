@@ -1,19 +1,15 @@
-import * as React from "react"
-
-import { Button } from "@/components/ui/button"
 import {
   BreadcrumbFolderIcon,
   BreadcrumbHomeIcon,
   Breadcrumbs,
   type BreadcrumbItem,
-  type BreadcrumbSeparator,
   type BreadcrumbStyle,
 } from "@/banban-components/Breadcrumbs"
+
 import {
-  PropertySection,
-  SectionHeader,
-} from "../../playground/shared"
-import { DemoCard } from "./shared"
+  ComponentDocPage,
+  type DocAlternative,
+} from "../shared/component-doc-page"
 
 const breadcrumbItems: BreadcrumbItem[] = [
   { label: "Home", href: "#", icon: <BreadcrumbHomeIcon /> },
@@ -37,39 +33,293 @@ const rtlBreadcrumbItems: BreadcrumbItem[] = [
   { label: "المكونات", current: true },
 ]
 
-const separators: BreadcrumbSeparator[] = ["slash", "chevron"]
-const styles: BreadcrumbStyle[] = ["default", "raised"]
+/** Label-only trails keep the measured `ol` box free of nested icon boxes. */
+const anatomyItems: BreadcrumbItem[] = [
+  { label: "Home", href: "#" },
+  { label: "Components", href: "#" },
+  { label: "Badge", current: true },
+]
+
+const anatomyRtlItems: BreadcrumbItem[] = [
+  { label: "الرئيسية", href: "#" },
+  { label: "المكونات", href: "#" },
+  { label: "الشارة", current: true },
+]
+
+const baseCode = `import {
+  BreadcrumbFolderIcon,
+  BreadcrumbHomeIcon,
+  Breadcrumbs,
+  type BreadcrumbItem,
+} from "@/components/ui/expanded/Breadcrumbs"
+
+const items: BreadcrumbItem[] = [
+  { label: "Home", href: "#", icon: <BreadcrumbHomeIcon /> },
+  { label: "Design system", href: "#", icon: <BreadcrumbFolderIcon /> },
+  { label: "Components", href: "#" },
+  { label: "Playground", current: true },
+]
+
+export function BreadcrumbsBase() {
+  return <Breadcrumbs aria-label="Breadcrumb" items={items} overflowLabel="More" />
+}`
+
+const separatorsCode = `<div className="grid gap-4">
+  <Breadcrumbs aria-label="Breadcrumb" items={items} overflowLabel="More" />
+  <Breadcrumbs
+    aria-label="Breadcrumb"
+    items={items}
+    overflowLabel="More"
+    separator="chevron"
+  />
+</div>`
+
+const stylesCode = `<div className="grid gap-4">
+  <Breadcrumbs
+    aria-label="Breadcrumb"
+    items={items}
+    overflowLabel="More"
+    separator="chevron"
+  />
+  <Breadcrumbs
+    aria-label="Breadcrumb"
+    items={items}
+    overflowLabel="More"
+    separator="chevron"
+    style="raised"
+  />
+</div>`
+
+const iconOnlyCode = `<div className="grid gap-4">
+  <Breadcrumbs
+    aria-label="Breadcrumb"
+    iconOnly
+    items={items}
+    overflowLabel="More"
+    separator="chevron"
+    style="raised"
+  />
+  <Breadcrumbs aria-label="Breadcrumb" iconOnly items={items} overflowLabel="More" />
+</div>`
+
+const overflowCode = `<div className="grid gap-4">
+  <Breadcrumbs
+    aria-label="Breadcrumb"
+    items={longItems}
+    maxItems={4}
+    overflowLabel="More"
+    separator="chevron"
+    style="raised"
+  />
+  <Breadcrumbs
+    aria-label="Breadcrumb"
+    items={longItems}
+    maxItems={3}
+    overflowLabel="More"
+    separator="chevron"
+  />
+</div>`
+
+const rtlCode = `const rtlItems: BreadcrumbItem[] = [
+  { label: "الرئيسية", href: "#", icon: <BreadcrumbHomeIcon /> },
+  { label: "النظام", href: "#", icon: <BreadcrumbFolderIcon /> },
+  { label: "المكونات", current: true },
+]
+
+<div className="grid gap-4">
+  <Breadcrumbs
+    aria-label="المسار"
+    dir="rtl"
+    items={rtlItems}
+    overflowLabel="المزيد"
+    separator="chevron"
+    style="raised"
+  />
+  <Breadcrumbs
+    aria-label="المسار"
+    dir="rtl"
+    items={rtlItems}
+    overflowLabel="المزيد"
+  />
+</div>`
 
 export default function BreadcrumbsPage() {
   return (
-    <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-8">
-      
-      <section>
-        <SectionHeader
-          title="Breadcrumbs Matrix"
-          description="Default, raised, overflow, icon-only, separator, and RTL breadcrumb variants."
-        />
-        <div className="mt-5 grid gap-5 xl:grid-cols-2">
-          <DemoCard title="Default">
-            <div className="grid gap-4">
-              <Breadcrumbs aria-label="Breadcrumb" items={breadcrumbItems} overflowLabel="More" />
-              <Breadcrumbs aria-label="Breadcrumb" items={breadcrumbItems} overflowLabel="More" separator="chevron" />
-            </div>
-          </DemoCard>
-          <DemoCard title="Raised">
-            <div className="grid gap-4">
-              <Breadcrumbs aria-label="Breadcrumb" items={breadcrumbItems} overflowLabel="More" separator="chevron" style="raised" />
-              <Breadcrumbs aria-label="Breadcrumb" iconOnly items={breadcrumbItems} overflowLabel="More" separator="chevron" style="raised" />
-            </div>
-          </DemoCard>
-          <DemoCard title="Overflow">
-            <Breadcrumbs aria-label="Breadcrumb" maxItems={4} items={longBreadcrumbItems} overflowLabel="More" separator="chevron" style="raised" />
-          </DemoCard>
-          <DemoCard title="RTL">
-            <Breadcrumbs aria-label={"\u0627\u0644\u0645\u0633\u0627\u0631"} dir="rtl" items={rtlBreadcrumbItems} overflowLabel={"\u0627\u0644\u0645\u0632\u064a\u062f"} separator="chevron" style="raised" />
-          </DemoCard>
-        </div>
-      </section>
-    </div>
+    <ComponentDocPage
+      componentId="breadcrumbs"
+      title="Breadcrumbs"
+      description="Hierarchical trail navigation: slash and chevron separators, default and raised surfaces, icon-only labels, overflow collapsing, and mirrored RTL layout."
+      base={{
+        children: (
+          <Breadcrumbs
+            aria-label="Breadcrumb"
+            items={breadcrumbItems}
+            overflowLabel="More"
+          />
+        ),
+        code: baseCode,
+        description:
+          "A default trail with slash separators and no surface. Every alternative below changes one axis of this component.",
+      }}
+      anatomy={{
+        description:
+          "The list box carries the surface, so the raised style is where padding, radius, and border become measurable. Values are read from the rendered list.",
+        measureSelector: "ol",
+        options: [
+          {
+            id: "style",
+            label: "Style",
+            values: [
+              { id: "default", label: "default" },
+              { id: "raised", label: "raised" },
+            ],
+          },
+          {
+            id: "direction",
+            label: "Direction",
+            values: [
+              { id: "ltr", label: "ltr" },
+              { id: "rtl", label: "rtl" },
+            ],
+          },
+        ],
+        render: (selection) => (
+          <Breadcrumbs
+            aria-label={selection.direction === "rtl" ? "المسار" : "Breadcrumb"}
+            dir={selection.direction as "ltr" | "rtl"}
+            items={
+              selection.direction === "rtl" ? anatomyRtlItems : anatomyItems
+            }
+            style={selection.style as BreadcrumbStyle}
+          />
+        ),
+      }}
+      alternatives={breadcrumbsAlternatives}
+    />
   )
 }
+
+const breadcrumbsAlternatives: DocAlternative[] = [
+  {
+    id: "separators",
+    title: "Separators",
+    description:
+      "A slash separator is the default; the chevron separator reads as forward motion and flips with direction.",
+    code: separatorsCode,
+    children: (
+      <div className="grid gap-4">
+        <Breadcrumbs
+          aria-label="Breadcrumb"
+          items={breadcrumbItems}
+          overflowLabel="More"
+        />
+        <Breadcrumbs
+          aria-label="Breadcrumb"
+          items={breadcrumbItems}
+          overflowLabel="More"
+          separator="chevron"
+        />
+      </div>
+    ),
+  },
+  {
+    id: "styles",
+    title: "Styles",
+    description:
+      "The default style sits directly on the page; the raised style adds the card surface, border, radius, and padding.",
+    code: stylesCode,
+    children: (
+      <div className="grid gap-4">
+        <Breadcrumbs
+          aria-label="Breadcrumb"
+          items={breadcrumbItems}
+          overflowLabel="More"
+          separator="chevron"
+        />
+        <Breadcrumbs
+          aria-label="Breadcrumb"
+          items={breadcrumbItems}
+          overflowLabel="More"
+          separator="chevron"
+          style="raised"
+        />
+      </div>
+    ),
+  },
+  {
+    id: "icon-only",
+    title: "Icon only",
+    description:
+      "`iconOnly` hides the labels visually while keeping them in the accessibility tree for screen readers.",
+    code: iconOnlyCode,
+    children: (
+      <div className="grid gap-4">
+        <Breadcrumbs
+          aria-label="Breadcrumb"
+          iconOnly
+          items={breadcrumbItems}
+          overflowLabel="More"
+          separator="chevron"
+          style="raised"
+        />
+        <Breadcrumbs
+          aria-label="Breadcrumb"
+          iconOnly
+          items={breadcrumbItems}
+          overflowLabel="More"
+        />
+      </div>
+    ),
+  },
+  {
+    id: "overflow",
+    title: "Overflow",
+    description:
+      "`maxItems` collapses the middle of a long trail into an ellipsis while the first and last crumbs stay visible.",
+    code: overflowCode,
+    children: (
+      <div className="grid gap-4">
+        <Breadcrumbs
+          aria-label="Breadcrumb"
+          items={longBreadcrumbItems}
+          maxItems={4}
+          overflowLabel="More"
+          separator="chevron"
+          style="raised"
+        />
+        <Breadcrumbs
+          aria-label="Breadcrumb"
+          items={longBreadcrumbItems}
+          maxItems={3}
+          overflowLabel="More"
+          separator="chevron"
+        />
+      </div>
+    ),
+  },
+  {
+    id: "rtl",
+    title: "RTL",
+    description:
+      "Arabic content mirrors item order, icon side, and separator direction from `dir` alone, with no per-locale overrides.",
+    code: rtlCode,
+    children: (
+      <div className="grid gap-4">
+        <Breadcrumbs
+          aria-label="المسار"
+          dir="rtl"
+          items={rtlBreadcrumbItems}
+          overflowLabel="المزيد"
+          separator="chevron"
+          style="raised"
+        />
+        <Breadcrumbs
+          aria-label="المسار"
+          dir="rtl"
+          items={rtlBreadcrumbItems}
+          overflowLabel="المزيد"
+        />
+      </div>
+    ),
+  },
+]

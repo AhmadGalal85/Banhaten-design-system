@@ -1,37 +1,27 @@
 import * as React from "react"
-import {
-  ComponentPageHeader,
-  PropertySection,
-  SectionHeader,
-  type Direction,
-} from "./shared/inspector"
-import { RegistryComponentDocs } from "./shared/registry-docs"
-import { Button } from "@/components/ui/button"
+import { CreditCardIcon, SearchIcon } from "lucide-react"
+
+import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
+import type { Direction } from "./shared/inspector"
 import { Input } from "@/components/ui/input"
 import {
-  inputDirections,
   inputKinds,
-  inputShadowSpecs,
   inputSizes,
   inputStates,
-  inputTokenNames,
   inputVariants,
   type InputDirection,
   type InputKind,
-  type InputSize,
   type InputState,
-  type InputVariant,
 } from "./shared/specs"
 
-const inputDemoTags = [
-  { label: "Label" },
-  { label: "Label" },
-  { label: "Label" },
-]
+// Rendered through the shared shell, which appends RegistryComponentDocs
+// (installation, usage, composition, API reference, RTL, live variants).
+
+const inputDemoTags = [{ label: "Label" }, { label: "Label" }, { label: "Label" }]
 const inputDemoRtlTags = [
-  { label: "\u0645\u0644\u0635\u0642" },
-  { label: "\u0645\u0644\u0635\u0642" },
-  { label: "\u0645\u0644\u0635\u0642" },
+  { label: "ملصق" },
+  { label: "ملصق" },
+  { label: "ملصق" },
 ]
 
 function getInputDemoProps(
@@ -42,22 +32,18 @@ function getInputDemoProps(
 
   return {
     buttonLabel: "Button",
-    errorMessage:
-      direction === "rtl" ? "\u0631\u0633\u0627\u0644\u0629 \u062e\u0637\u0623" : "Error message",
+    errorMessage: direction === "rtl" ? "رسالة خطأ" : "Error message",
     inlineLeadingAddon: "https://",
     inlineTrailingAddon: ".com",
-    label: direction === "rtl" ? "\u0645\u0644\u0635\u0642" : "Label",
+    label: direction === "rtl" ? "ملصق" : "Label",
     leadingAddon: "https://",
-    message:
-      direction === "rtl"
-        ? "\u0646\u0635 \u062a\u0648\u0636\u064a\u062d\u064a"
-        : "This is a hint text",
-    optionalText: direction === "rtl" ? "(\u062e\u064a\u0627\u0631\u064a)" : "(Optional)",
+    message: direction === "rtl" ? "نص توضيحي" : "This is a hint text",
+    optionalText: direction === "rtl" ? "(خياري)" : "(Optional)",
     placeholder:
       direction === "rtl"
         ? isTagKind
-          ? "\u0623\u0636\u0641 \u0648\u0633\u0645"
-          : "\u0627\u0644\u0646\u0635"
+          ? "أضف وسم"
+          : "النص"
         : isTagKind
           ? "Add tag"
           : "Placeholder",
@@ -72,109 +58,11 @@ function getInputDemoProps(
       kind === "quantity" || kind === "quantity-2"
         ? "1"
         : direction === "rtl"
-          ? "\u0646\u0635 \u0647\u0646\u0627"
+          ? "نص هنا"
           : "Text here",
   }
 }
 
-export function InputPage({
-  direction,
-  tokens,
-}: {
-  direction: Direction
-  tokens: Record<string, string>
-}) {
-  return (
-    <section id="input" className="pb-8">
-      <ComponentPageHeader
-        title="Input"
-        description="Focused inspection page for Figma node 465:7062: 480 variants across type, default/soft style, lg/md size, default/focus/filled/error/disabled state, and LTR/RTL direction."
-      />
-
-      <RegistryComponentDocs componentId="input" omitSections={["visualReference"]} />
-
-      
-      <section id="input-matrix" className="border-b border-border py-8">
-        <SectionHeader
-          title="Figma Matrix"
-          description="The 12 Figma input types rendered in LTR and RTL, using filled examples where the slot needs visible content."
-        />
-
-        <div className="mt-5 grid gap-5 xl:grid-cols-2">
-          {inputDirections.map((item) => (
-            <InputMatrixCard key={item.id} direction={item.id} />
-          ))}
-        </div>
-      </section>
-
-      <section id="input-states" className="border-b border-border py-8">
-        <SectionHeader
-          title="States And Styles"
-          description="Default input type across all Figma states, both surface styles, and both sizes."
-        />
-
-        <div className="mt-5 grid gap-5 xl:grid-cols-2">
-          {inputVariants.map((variant) => (
-            <div key={variant.id} className="rounded-md border border-border bg-card p-4">
-              <h3 className="text-sm font-semibold">{variant.label}</h3>
-              <div className="mt-4 grid gap-4">
-                {inputSizes.map((size) => (
-                  <div key={`${variant.id}-${size.id}`} className="grid gap-3">
-                    <p className="text-xs font-medium text-muted-foreground">
-                      {size.label}
-                    </p>
-                    <div className="grid gap-4 sm:grid-cols-2">
-                      {inputStates.map((state) => (
-                        <Input
-                          {...getInputDemoProps("ltr", "default")}
-                          key={`${variant.id}-${size.id}-${state.id}`}
-                          size={size.id}
-                          state={state.id}
-                          variant={variant.id}
-                        />
-                      ))}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-          </section>
-  )
-}
-function InputMatrixCard({ direction }: { direction: InputDirection }) {
-  return (
-    <div className="rounded-md border border-border bg-card p-4">
-      <div className="flex min-w-0 items-start justify-between gap-3">
-        <div>
-          <h3 className="text-sm font-semibold">{direction.toUpperCase()}</h3>
-          <p className="text-xs text-muted-foreground">
-            All Figma input types in default style and lg size.
-          </p>
-        </div>
-      </div>
-
-      <div className="mt-4 grid gap-4">
-        {inputKinds.map((kind) => (
-          <div key={`${direction}-${kind.id}`} className="grid gap-2">
-            <p className="text-xs font-medium text-muted-foreground">
-              {kind.label}
-            </p>
-            <Input
-              {...getInputDemoProps(direction, kind.id)}
-              dir={direction}
-              kind={kind.id}
-              state={getInputPreviewState(kind.id, "default")}
-            />
-          </div>
-        ))}
-      </div>
-    </div>
-  )
-}
 function getInputPreviewState(kind: InputKind, state: InputState) {
   if (
     state === "default" &&
@@ -185,3 +73,382 @@ function getInputPreviewState(kind: InputKind, state: InputState) {
 
   return state
 }
+
+const baseCode = `import { Input } from "@/components/ui/input"
+
+export function InputBase() {
+  return (
+    <Input
+      label="Label"
+      message="This is a hint text"
+      placeholder="Placeholder"
+    />
+  )
+}`
+
+const demoPropsCode = `const demoProps = {
+  buttonLabel: "Button",
+  errorMessage: "Error message",
+  inlineLeadingAddon: "https://",
+  inlineTrailingAddon: ".com",
+  label: "Label",
+  leadingAddon: "https://",
+  message: "This is a hint text",
+  optionalText: "(Optional)",
+  placeholder: "Placeholder",
+  quantityLabel: "Quantity",
+  trailingAddon: ".com",
+  valueText: "Text here",
+}
+const demoTags = [{ label: "Label" }, { label: "Label" }, { label: "Label" }]`
+
+const kindsCode = `${demoPropsCode}
+
+<div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+  {inputKinds.map(({ id, label }) => {
+    const isTagKind = id === "tags" || id === "inline-tags"
+    const isQuantity = id === "quantity" || id === "quantity-2"
+
+    return (
+      <div key={id} className="grid min-w-0 gap-2">
+        <p className="text-xs font-medium text-muted-foreground">{label}</p>
+        <Input
+          {...demoProps}
+          kind={id}
+          placeholder={isTagKind ? "Add tag" : "Placeholder"}
+          state={isTagKind || isQuantity ? "filled" : "default"}
+          tags={isTagKind ? demoTags : undefined}
+          valueText={isQuantity ? "1" : "Text here"}
+        />
+      </div>
+    )
+  })}
+</div>`
+
+const statesCode = `<div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+  <Input {...demoProps} state="default" />
+  <Input {...demoProps} state="filled" />
+  <Input {...demoProps} state="error" />
+  <Input {...demoProps} state="disabled" />
+</div>`
+
+const sizesCode = `<div className="grid gap-5 sm:grid-cols-2">
+  <Input {...demoProps} size="lg" state="filled" />
+  <Input {...demoProps} size="md" state="filled" />
+</div>`
+
+const stylesCode = `<div className="grid gap-5 xl:grid-cols-2">
+  {inputVariants.map((variant) => (
+    <div key={variant.id} className="grid gap-4">
+      {inputSizes.map((size) => (
+        <div key={size.id} className="grid gap-4 sm:grid-cols-2">
+          {inputStates.map((state) => (
+            <Input
+              key={state.id}
+              {...demoProps}
+              size={size.id}
+              state={state.id}
+              variant={variant.id}
+            />
+          ))}
+        </div>
+      ))}
+    </div>
+  ))}
+</div>`
+
+const iconsCode = `import { CreditCardIcon, SearchIcon } from "lucide-react"
+
+<div className="grid gap-5 sm:grid-cols-2">
+  <Input {...demoProps} leadingIcon={<SearchIcon aria-hidden="true" />} />
+  <Input
+    {...demoProps}
+    state="filled"
+    trailingIcon={<CreditCardIcon aria-hidden="true" />}
+  />
+  <Input {...demoProps} hasInformationIcon={false} state="filled" />
+  <Input {...demoProps} kind="shortcut" shortcut="⌘K" />
+</div>`
+
+const labelCode = `<div className="grid gap-5 sm:grid-cols-2">
+  <Input {...demoProps} isRequired />
+  <Input {...demoProps} isOptional />
+  <Input {...demoProps} hasLabel={false} hasHelperText={false} />
+  <Input {...demoProps} hasHelperText={false} />
+</div>`
+
+const rtlCode = `const rtlProps = {
+  ...demoProps,
+  errorMessage: "رسالة خطأ",
+  label: "ملصق",
+  message: "نص توضيحي",
+  optionalText: "(خياري)",
+  placeholder: "النص",
+  valueText: "نص هنا",
+}
+const rtlTags = [{ label: "ملصق" }, { label: "ملصق" }, { label: "ملصق" }]
+
+<div dir="rtl" className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+  {inputKinds.map(({ id, label }) => {
+    const isTagKind = id === "tags" || id === "inline-tags"
+    const isQuantity = id === "quantity" || id === "quantity-2"
+
+    return (
+      <div key={id} className="grid min-w-0 gap-2">
+        <p className="text-xs font-medium text-muted-foreground">{label}</p>
+        <Input
+          {...rtlProps}
+          dir="rtl"
+          kind={id}
+          placeholder={isTagKind ? "أضف وسم" : "النص"}
+          state={isTagKind || isQuantity ? "filled" : "default"}
+          tags={isTagKind ? rtlTags : undefined}
+          valueText={isQuantity ? "1" : "نص هنا"}
+        />
+      </div>
+    )
+  })}
+</div>`
+
+export function InputPage({
+  direction,
+  tokens,
+}: {
+  direction: Direction
+  tokens: Record<string, string>
+}) {
+  return (
+    <ComponentDocPage
+      componentId="input"
+      title="Input"
+      description="Single-line text control from Figma node 465:7062: twelve composition kinds, default and soft surfaces, lg and md sizes, default/filled/error/disabled states, and bilingual RTL layout."
+      tokens={tokens}
+      base={{
+        children: (
+          <Input
+            label="Label"
+            message="This is a hint text"
+            placeholder="Placeholder"
+          />
+        ),
+        code: baseCode,
+        description:
+          "A default input with a label, hint text, and placeholder. Every alternative below changes one axis of this component.",
+      }}
+      anatomy={{
+        measureSelector: "[data-slot=input-content]",
+        options: [
+          {
+            id: "size",
+            label: "Size",
+            values: inputSizes.map((size) => ({
+              id: size.id,
+              label: size.id,
+            })),
+          },
+          {
+            id: "variant",
+            label: "Variant",
+            values: inputVariants.map((variant) => ({
+              id: variant.id,
+              label: variant.label,
+            })),
+          },
+          {
+            id: "state",
+            label: "State",
+            values: inputStates.map((state) => ({
+              id: state.id,
+              label: state.label,
+            })),
+          },
+        ],
+        render: (selection) => (
+          <Input
+            placeholder="Placeholder"
+            size={selection.size as "lg" | "md"}
+            state={
+              selection.state as "default" | "filled" | "error" | "disabled"
+            }
+            valueText="Text here"
+            variant={selection.variant as "default" | "soft"}
+          />
+        ),
+      }}
+      alternatives={inputAlternatives}
+    />
+  )
+}
+
+const inputAlternatives: DocAlternative[] = [
+  {
+    id: "kinds",
+    title: "Kinds",
+    description:
+      "All twelve Figma composition kinds: shortcut chip, segmented add-ons, inline add-ons, tag lists, dropdown and button segments, and both quantity steppers.",
+    code: kindsCode,
+    children: (
+      <div className="grid w-full gap-5 sm:grid-cols-2 xl:grid-cols-3">
+        {inputKinds.map((kind) => (
+          <div key={kind.id} className="grid min-w-0 gap-2">
+            <p className="text-xs font-medium text-muted-foreground">
+              {kind.label}
+            </p>
+            <Input
+              {...getInputDemoProps("ltr", kind.id)}
+              kind={kind.id}
+              state={getInputPreviewState(kind.id, "default")}
+            />
+          </div>
+        ))}
+      </div>
+    ),
+  },
+  {
+    id: "states",
+    title: "States",
+    description:
+      "Default, filled, error, and disabled. Error swaps the inset ring to the danger alias and sets `aria-invalid` on the control.",
+    code: statesCode,
+    children: (
+      <div className="grid w-full gap-5 sm:grid-cols-2 xl:grid-cols-4">
+        {inputStates.map((state) => (
+          <Input
+            {...getInputDemoProps("ltr", "default")}
+            key={state.id}
+            state={state.id}
+          />
+        ))}
+      </div>
+    ),
+  },
+  {
+    id: "sizes",
+    title: "Sizes",
+    description:
+      "Large and medium. Only the surface height and the inline padding change; type scale and radius stay on the same aliases.",
+    code: sizesCode,
+    children: (
+      <div className="grid w-full gap-5 sm:grid-cols-2">
+        {inputSizes.map((size) => (
+          <Input
+            {...getInputDemoProps("ltr", "default")}
+            key={size.id}
+            size={size.id}
+            state="filled"
+          />
+        ))}
+      </div>
+    ),
+  },
+  {
+    id: "styles",
+    title: "Styles and sizes",
+    description:
+      "The default and soft surfaces across both sizes and all four states, the way the Figma component set is organised.",
+    code: stylesCode,
+    children: (
+      <div className="grid w-full gap-5 xl:grid-cols-2">
+        {inputVariants.map((variant) => (
+          <div
+            key={variant.id}
+            className="grid min-w-0 gap-4 rounded-md border border-border bg-background p-4"
+          >
+            <p className="text-sm font-medium">{variant.label}</p>
+            {inputSizes.map((size) => (
+              <div key={`${variant.id}-${size.id}`} className="grid gap-3">
+                <p className="text-xs font-medium text-muted-foreground">
+                  {size.label}
+                </p>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  {inputStates.map((state) => (
+                    <Input
+                      {...getInputDemoProps("ltr", "default")}
+                      key={`${variant.id}-${size.id}-${state.id}`}
+                      size={size.id}
+                      state={state.id}
+                      variant={variant.id}
+                    />
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+    ),
+  },
+  {
+    id: "icons",
+    title: "Icons and shortcut",
+    description:
+      "The leading and trailing icon slots take any node, the information icon can be dropped, and the shortcut kind renders a tokenized key chip.",
+    code: iconsCode,
+    children: (
+      <div className="grid w-full gap-5 sm:grid-cols-2">
+        <Input
+          {...getInputDemoProps("ltr", "default")}
+          leadingIcon={<SearchIcon aria-hidden="true" />}
+        />
+        <Input
+          {...getInputDemoProps("ltr", "default")}
+          state="filled"
+          trailingIcon={<CreditCardIcon aria-hidden="true" />}
+        />
+        <Input
+          {...getInputDemoProps("ltr", "default")}
+          hasInformationIcon={false}
+          state="filled"
+        />
+        <Input
+          {...getInputDemoProps("ltr", "shortcut")}
+          kind="shortcut"
+          shortcut="⌘K"
+        />
+      </div>
+    ),
+  },
+  {
+    id: "label-and-helper",
+    title: "Label and helper",
+    description:
+      "Required marker, optional suffix, the helper row on its own, and the bare surface with both the label and helper removed.",
+    code: labelCode,
+    children: (
+      <div className="grid w-full gap-5 sm:grid-cols-2">
+        <Input {...getInputDemoProps("ltr", "default")} isRequired />
+        <Input {...getInputDemoProps("ltr", "default")} isOptional />
+        <Input
+          {...getInputDemoProps("ltr", "default")}
+          hasHelperText={false}
+          hasLabel={false}
+        />
+        <Input {...getInputDemoProps("ltr", "default")} hasHelperText={false} />
+      </div>
+    ),
+  },
+  {
+    id: "rtl",
+    title: "RTL",
+    description:
+      "All twelve kinds with Arabic copy. Segments, steppers, tags, and addons swap sides from logical properties with no per-locale override.",
+    code: rtlCode,
+    children: (
+      <div dir="rtl" className="grid w-full gap-5 sm:grid-cols-2 xl:grid-cols-3">
+        {inputKinds.map((kind) => (
+          <div key={kind.id} className="grid min-w-0 gap-2">
+            <p className="text-xs font-medium text-muted-foreground">
+              {kind.label}
+            </p>
+            <Input
+              {...getInputDemoProps("rtl", kind.id)}
+              dir="rtl"
+              kind={kind.id}
+              state={getInputPreviewState(kind.id, "default")}
+            />
+          </div>
+        ))}
+      </div>
+    ),
+  },
+]

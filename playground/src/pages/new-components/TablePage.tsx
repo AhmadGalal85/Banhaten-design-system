@@ -1,6 +1,5 @@
 import * as React from "react"
 
-import { Button } from "@/components/ui/button"
 import {
   DataTable,
   Table,
@@ -13,10 +12,9 @@ import {
   type TableSortState,
 } from "@/banban-components/Table"
 import {
-  PropertySection,
-  SectionHeader,
-} from "../../playground/shared"
-import { DemoCard } from "./shared"
+  ComponentDocPage,
+  type DocAlternative,
+} from "../shared/component-doc-page"
 
 type VariantRow = TableRowBase & {
   example: TableItem
@@ -25,7 +23,9 @@ type VariantRow = TableRowBase & {
 }
 
 type VariantGroup = {
+  code: string
   columns?: TableColumn<VariantRow>[]
+  description: string
   dir?: TableDirection
   id: string
   rows: VariantRow[]
@@ -38,6 +38,16 @@ const previewImageGreen = "/component-previews/avatar-variations.png"
 
 const compactTableStyle = {
   "--ds-table-min-width": "0px",
+} as React.CSSProperties
+
+/**
+ * The base and anatomy examples render a two-column table at its natural width
+ * so the measured root stays the same size in the inspector rack and in the
+ * scaled diagram.
+ */
+const fittedTableStyle = {
+  "--bh-table-min-width": "0px",
+  width: 340,
 } as React.CSSProperties
 
 const baseVariantColumns: TableColumn<VariantRow>[] = [
@@ -302,36 +312,184 @@ const rtlRows: VariantRow[] = [
   },
 ]
 
+const identityCode = `const rows: VariantRow[] = [
+  { id: "identity-checkbox", variant: "Checkbox item", note: "Mixed state",
+    example: { type: "checkbox", checked: true, indeterminate: true } },
+  { id: "identity-avatar-text", variant: "Avatar + text", note: "Name + caption",
+    example: { type: "avatarText", name: "Maya Chen", caption: "Product designer" } },
+  { id: "identity-only-avatar", variant: "Only avatar", note: "Initials fallback",
+    example: { type: "onlyAvatar", alt: "Ahmed Galal" } },
+  { id: "identity-avatar-stack", variant: "Avatar stack", note: "Group + add",
+    example: {
+      type: "avatarStack",
+      avatars: [{ alt: "Maya Chen" }, { alt: "Nora Ali" }, { alt: "Sam Rivera" }],
+      canAdd: true,
+      count: 4,
+    } },
+]
+
+<Table
+  columns={[{ id: "selection", width: 42, kind: "selection" }, ...baseVariantColumns]}
+  onSelectedRowIdsChange={setSelectedRows}
+  rows={rows}
+  selectedRowIds={selectedRows}
+/>`
+
+const contentCode = `const rows: VariantRow[] = [
+  { id: "content-leading", variant: "Base leading", note: "Strong text",
+    example: { type: "text", value: "Component audit", weight: "medium" } },
+  { id: "content-regular", variant: "Base regular", note: "Default text",
+    example: { type: "text", value: "Design review" } },
+  { id: "content-subtle", variant: "Subtle", note: "Muted text",
+    example: { type: "text", value: "Updated 2 min ago", tone: "subtle" } },
+  { id: "content-file", variant: "File", note: "File row",
+    example: { type: "file", label: "Report.pdf" } },
+  { id: "content-brand", variant: "Brand logo + text", note: "Logo cell",
+    example: { type: "brandLogoText", label: "Banhaten" } },
+  { id: "content-image", variant: "Image", note: "Media cell",
+    example: { type: "image", src: "/component-previews/image-media-variations.png", label: "Workspace" } },
+]
+
+<Table columns={baseVariantColumns} rows={rows} />`
+
+const labelsCode = `const rows: VariantRow[] = [
+  { id: "labels-badges", variant: "Badges", note: "Overflow +1",
+    example: {
+      type: "badges",
+      items: [
+        { dot: true, label: "Label", tone: "blue" },
+        { label: "Label", tone: "fuchsia" },
+        { label: "Label", tone: "amber" },
+        { label: "Label", tone: "neutral" },
+      ],
+      maxVisible: 3,
+    } },
+  { id: "labels-status", variant: "Status badges", note: "Token tones",
+    example: {
+      type: "badges",
+      items: [
+        { dot: true, label: "Label", tone: "success" },
+        { dot: true, label: "Label", tone: "warning" },
+        { dot: true, label: "Label", tone: "danger" },
+      ],
+    } },
+  { id: "labels-tags", variant: "Tags", note: "Inline chips",
+    example: { type: "tags", items: ["Label", "Label", "Label"] } },
+  { id: "labels-tags-overflow", variant: "Tags overflow", note: "Overflow +2",
+    example: { type: "tags", items: ["Label", "Label", "Label", "Label", "Label"], maxVisible: 3 } },
+]
+
+<Table columns={baseVariantColumns} rows={rows} />`
+
+const controlsCode = `const rows: VariantRow[] = [
+  { id: "controls-rating", variant: "Rating", note: "4 of 5",
+    example: { type: "rating", value: 4 } },
+  { id: "controls-progress-brand", variant: "Progress", note: "Brand meter",
+    example: { type: "progress", value: 40, label: "40%", tone: "brand" } },
+  { id: "controls-progress-success", variant: "Progress success", note: "Success meter",
+    example: { type: "progress", value: 82, label: "82%", tone: "success" } },
+  { id: "controls-toggle-on", variant: "Toggle on", note: "Active",
+    example: { type: "toggle", checked: true } },
+  { id: "controls-toggle-off", variant: "Toggle off", note: "Default",
+    example: { type: "toggle", checked: false } },
+  { id: "controls-disabled", variant: "Disabled row", note: "Read only", state: "disabled",
+    example: { type: "toggle", checked: false, disabled: true } },
+]
+
+<Table columns={baseVariantColumns} rows={rows} />`
+
+const commerceActionsCode = `const rows: VariantRow[] = [
+  { id: "commerce-payment", variant: "Payment", note: "Card brand",
+    example: { type: "payment", brand: "maestro", label: "Maestro" } },
+  { id: "commerce-payment-alt", variant: "Payment alt", note: "Second brand",
+    example: { type: "payment", brand: "visa", label: "Visa" } },
+  { id: "commerce-image-alt", variant: "Image alt", note: "Thumbnail",
+    example: { type: "image", src: "/component-previews/chart-variations.png", label: "Dashboard" } },
+  { id: "commerce-action", variant: "Action", note: "Single icon",
+    example: { type: "action", icon: "more", label: "Open row actions" } },
+  { id: "commerce-action-group", variant: "Action Group", note: "View / edit / delete",
+    example: {
+      type: "actionGroup",
+      actions: [
+        { icon: "view", label: "View row" },
+        { icon: "edit", label: "Edit row" },
+        { icon: "delete", label: "Delete row" },
+      ],
+    } },
+]
+
+<Table columns={baseVariantColumns} rows={rows} />`
+
+const rtlGroupCode = `const rows: VariantRow[] = [
+  { id: "rtl-avatar-text", variant: "Avatar + text", note: "RTL",
+    example: { type: "avatarText", name: "Nora Ali", caption: "Localization lead" } },
+  { id: "rtl-tags", variant: "Tags", note: "Mirrored",
+    example: { type: "tags", items: ["Label", "Label", "Label"] } },
+  { id: "rtl-progress", variant: "Progress", note: "RTL fill",
+    example: { type: "progress", value: 64, label: "64%", tone: "brand" } },
+  { id: "rtl-image", variant: "Image", note: "Media",
+    example: { type: "image", src: "/component-previews/avatar-variations.png", label: "Profile" } },
+  { id: "rtl-actions", variant: "Action Group", note: "Mirrored",
+    example: {
+      type: "actionGroup",
+      actions: [
+        { icon: "view", label: "View row" },
+        { icon: "edit", label: "Edit row" },
+        { icon: "delete", label: "Delete row" },
+      ],
+    } },
+]
+
+<Table columns={baseVariantColumns} dir="rtl" rows={rows} />`
+
 const variantGroups: VariantGroup[] = [
   {
     id: "identity",
     title: "Selection and Identity",
+    description:
+      "Selection checkboxes plus the identity cell items: avatar with text, avatar only, and an avatar stack with an add affordance.",
+    code: identityCode,
     columns: selectableVariantColumns,
     rows: identityRows,
   },
   {
     id: "content",
     title: "Text and Media",
+    description:
+      "Text weights and tones alongside the file, brand logo, and image cell items.",
+    code: contentCode,
     rows: contentRows,
   },
   {
     id: "labels",
     title: "Labels and Tags",
+    description:
+      "Badge and tag cells, including accent tones, status tones, and the maxVisible overflow counter.",
+    code: labelsCode,
     rows: labelRows,
   },
   {
     id: "controls",
     title: "Progress and Controls",
+    description:
+      "Rating, progress meters, toggles, and a disabled row that dims its cells and blocks selection.",
+    code: controlsCode,
     rows: controlRows,
   },
   {
     id: "commerce-actions",
     title: "Payment and Actions",
+    description:
+      "Payment brand cells, thumbnails, a single icon action, and the view/edit/delete action group.",
+    code: commerceActionsCode,
     rows: commerceActionRows,
   },
   {
     id: "rtl",
     title: "RTL Mirror",
+    description:
+      "The same cell items with dir=\"rtl\": column order, avatar side, progress fill, and action group all mirror without per-locale overrides.",
+    code: rtlGroupCode,
     dir: "rtl",
     rows: rtlRows,
   },
@@ -471,6 +629,201 @@ const dataTableColumns: TableColumn<ProjectDataRow>[] = [
   { id: "actions", width: 44, kind: "actions", item: () => ({ type: "action", icon: "more", label: "Open row actions" }) },
 ]
 
+const densityColumns: TableColumn<ProjectDataRow>[] = [
+  {
+    id: "project",
+    header: "Project",
+    width: "fill",
+    minWidth: 200,
+    item: (row) => ({ type: "text", value: row.project, weight: "medium" }),
+  },
+  {
+    id: "owner",
+    header: "Owner",
+    width: 180,
+    item: (row) => ({ type: "avatarText", name: row.owner, caption: row.priority }),
+  },
+  {
+    id: "updated",
+    header: "Updated",
+    width: 118,
+    item: (row) => ({ type: "text", value: row.updated, tone: "subtle" }),
+  },
+]
+
+const densityRows = dataTableRows.slice(0, 3)
+
+const emptyDataRows: ProjectDataRow[] = []
+
+type RowStateRow = TableRowBase & {
+  note: string
+  project: string
+}
+
+const rowStateColumns: TableColumn<RowStateRow>[] = [
+  { id: "selection", width: 42, kind: "selection" },
+  {
+    id: "project",
+    header: "Project",
+    width: "fill",
+    minWidth: 200,
+    item: (row) => ({ type: "text", value: row.project, weight: "medium" }),
+  },
+  {
+    id: "note",
+    header: "Row state",
+    width: 140,
+    item: (row) => ({ type: "text", value: row.note, tone: "subtle" }),
+  },
+]
+
+const rowStateRows: RowStateRow[] = [
+  { id: "row-state-default", project: "Token contract", note: "default" },
+  { id: "row-state-selected", project: "RTL matrix", note: "selected" },
+  {
+    id: "row-state-disabled",
+    project: "Audit backgrounds",
+    note: "disabled",
+    state: "disabled",
+  },
+]
+
+type AnatomyRow = TableRowBase & {
+  name: string
+  status: "Ready" | "Review"
+}
+
+const anatomyRows: AnatomyRow[] = [
+  { id: "anatomy-ready", name: "Token contract", status: "Ready" },
+  { id: "anatomy-review", name: "RTL matrix", status: "Review" },
+]
+
+const anatomyColumns: TableColumn<AnatomyRow>[] = [
+  {
+    id: "name",
+    header: "Name",
+    width: 200,
+    item: (row) => ({ type: "text", value: row.name, weight: "medium" }),
+  },
+  {
+    id: "status",
+    header: "Status",
+    width: 140,
+    item: (row) => ({
+      type: "badges",
+      items: [
+        {
+          dot: true,
+          label: row.status,
+          tone: row.status === "Ready" ? "success" : "amber",
+        },
+      ],
+    }),
+  },
+]
+
+const baseCode = `import { Table, type TableColumn, type TableRowBase } from "@/components/ui/expanded/Table"
+
+type ProjectRow = TableRowBase & { name: string; status: "Ready" | "Review" }
+
+const columns: TableColumn<ProjectRow>[] = [
+  {
+    id: "name",
+    header: "Name",
+    width: 200,
+    item: (row) => ({ type: "text", value: row.name, weight: "medium" }),
+  },
+  {
+    id: "status",
+    header: "Status",
+    width: 140,
+    item: (row) => ({
+      type: "badges",
+      items: [{ dot: true, label: row.status, tone: row.status === "Ready" ? "success" : "amber" }],
+    }),
+  },
+]
+
+const rows: ProjectRow[] = [
+  { id: "anatomy-ready", name: "Token contract", status: "Ready" },
+  { id: "anatomy-review", name: "RTL matrix", status: "Review" },
+]
+
+export function TableBase() {
+  return <Table columns={columns} rows={rows} />
+}`
+
+const dataTableCode = `const filters: DataTableFilter<ProjectDataRow>[] = [
+  { id: "all", label: "All", active: dataFilter === "All", onAction: () => setDataFilter("All") },
+  ...(["Ready", "Review", "Blocked"] as const).map((status) => ({
+    active: dataFilter === status,
+    id: status.toLowerCase(),
+    label: "Status",
+    onAction: () => setDataFilter(status),
+    predicate: (row: ProjectDataRow) => row.status === status,
+    value: status,
+  })),
+]
+
+<DataTable
+  actions={[
+    { label: "Export", variant: "soft" },
+    { label: "Create", variant: "default" },
+  ]}
+  bulkActions={[{ label: "Archive", variant: "outline" }]}
+  columns={dataTableColumns}
+  defaultSort={dataSort}
+  description="A complete table workflow built from Banhaten Table, Toolbar, Pagination, Spinner, and tokens."
+  emptyState={{
+    description: "Try another search or return to all statuses.",
+    title: "No matching projects",
+  }}
+  filters={filters}
+  onSelectedRowIdsChange={setSelectedDataRows}
+  onSortChange={setDataSort}
+  pagination={{ pageSize: 3 }}
+  rows={dataTableRows}
+  search={{ label: "Search projects", placeholder: "Search projects..." }}
+  selectedRowIds={selectedDataRows}
+  sort={dataSort}
+  title="Component Operations"
+/>`
+
+const sizesCode = `<div className="grid gap-4">
+  <Table columns={densityColumns} rows={densityRows} size="sm" />
+  <Table columns={densityColumns} rows={densityRows} size="lg" />
+</div>`
+
+const statesCode = `{/* Row states: default, selected, and disabled. */}
+<Table
+  columns={rowStateColumns}
+  rows={[
+    { id: "row-state-default", project: "Token contract", note: "default" },
+    { id: "row-state-selected", project: "RTL matrix", note: "selected" },
+    { id: "row-state-disabled", project: "Audit backgrounds", note: "disabled", state: "disabled" },
+  ]}
+  selectedRowIds={["row-state-selected"]}
+/>
+
+{/* Dataset states: loading, empty, and error. */}
+<DataTable columns={densityColumns} loading pagination={false} rows={densityRows} search={false} title="Loading" />
+<DataTable
+  columns={densityColumns}
+  emptyState={{ description: "Try another search or return to all statuses.", title: "No matching projects" }}
+  pagination={false}
+  rows={[]}
+  search={false}
+  title="Empty"
+/>
+<DataTable
+  columns={densityColumns}
+  error="The projects service did not respond."
+  pagination={false}
+  rows={densityRows}
+  search={false}
+  title="Error"
+/>`
+
 export default function TablePage() {
   const [selectedRows, setSelectedRows] = React.useState<string[]>([])
   const [selectedDataRows, setSelectedDataRows] = React.useState<string[]>(["token-contract"])
@@ -496,15 +849,15 @@ export default function TablePage() {
     })),
   ]
 
-  return (
-    <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-8">
-      
-      <section>
-        <SectionHeader
-          title="Data Table Workflow"
-          description="Composed dataset controls for search, filters, sorting, selection, bulk actions, pagination, and empty states."
-        />
-        <DemoCard title="Operational dataset">
+  const alternatives: DocAlternative[] = [
+    {
+      id: "data-table",
+      title: "Data table workflow",
+      description:
+        "Composed dataset controls for search, filters, sorting, selection, bulk actions, pagination, and empty states.",
+      code: dataTableCode,
+      children: (
+        <div className="w-full min-w-0">
           <DataTable
             actions={[
               { label: "Export", variant: "soft" },
@@ -528,30 +881,144 @@ export default function TablePage() {
             sort={dataSort}
             title="Component Operations"
           />
-        </DemoCard>
-      </section>
-
-      <section>
-        <SectionHeader
-          title="Table Matrix"
-          description="Figma table item coverage is grouped into vertical rows so each use case can be reviewed by scrolling down."
-        />
-        <div className="mt-5 grid gap-5">
-          {variantGroups.map((group) => (
-            <DemoCard key={group.id} title={group.title}>
-              <div style={compactTableStyle}>
-                <Table
-                  columns={group.columns ?? baseVariantColumns}
-                  dir={group.dir}
-                  rows={group.rows}
-                  selectedRowIds={selectedRows}
-                  onSelectedRowIdsChange={setSelectedRows}
-                />
+        </div>
+      ),
+    },
+    ...variantGroups.map((group) => ({
+      id: group.id,
+      title: group.title,
+      description: group.description,
+      code: group.code,
+      children: (
+        <div className="w-full min-w-0" style={compactTableStyle}>
+          <Table
+            columns={group.columns ?? baseVariantColumns}
+            dir={group.dir}
+            rows={group.rows}
+            selectedRowIds={selectedRows}
+            onSelectedRowIdsChange={setSelectedRows}
+          />
+        </div>
+      ),
+    })),
+    {
+      id: "sizes",
+      title: "Sizes",
+      description:
+        "Row density only. `lg` adds one space step to every body row while the header height, cell padding, radius, and type scale stay on the same tokens. The measured numbers are in Anatomy above.",
+      code: sizesCode,
+      children: (
+        <div className="grid w-full min-w-0 gap-4">
+          {tableSizes.map((size) => (
+            <div key={size} className="grid min-w-0 gap-2">
+              <p className="font-mono text-[11px] uppercase tracking-normal text-muted-foreground">
+                {size}
+              </p>
+              <div className="w-full min-w-0" style={compactTableStyle}>
+                <Table columns={densityColumns} rows={densityRows} size={size} />
               </div>
-            </DemoCard>
+            </div>
           ))}
         </div>
-      </section>
-    </div>
+      ),
+    },
+    {
+      id: "states",
+      title: "States",
+      description:
+        "Row states (default, selected, disabled) and the dataset states the DataTable renders in place of rows: loading, empty, and error.",
+      code: statesCode,
+      children: (
+        <div className="grid w-full min-w-0 gap-4">
+          <div className="w-full min-w-0" style={compactTableStyle}>
+            <Table
+              columns={rowStateColumns}
+              rows={rowStateRows}
+              selectedRowIds={["row-state-selected"]}
+            />
+          </div>
+          <div className="w-full min-w-0" style={compactTableStyle}>
+            <DataTable
+              columns={densityColumns}
+              loading
+              pagination={false}
+              rows={densityRows}
+              search={false}
+              title="Loading"
+            />
+          </div>
+          <div className="w-full min-w-0" style={compactTableStyle}>
+            <DataTable
+              columns={densityColumns}
+              emptyState={{
+                description: "Try another search or return to all statuses.",
+                title: "No matching projects",
+              }}
+              pagination={false}
+              rows={emptyDataRows}
+              search={false}
+              title="Empty"
+            />
+          </div>
+          <div className="w-full min-w-0" style={compactTableStyle}>
+            <DataTable
+              columns={densityColumns}
+              error="The projects service did not respond."
+              pagination={false}
+              rows={densityRows}
+              search={false}
+              title="Error"
+            />
+          </div>
+        </div>
+      ),
+    },
+  ]
+
+  return (
+    <ComponentDocPage
+      componentId="table"
+      title="Table"
+      description="Tabular data surface with typed cell items, sortable headers, selection, row states, two densities, RTL mirroring, and the composed DataTable workflow for search, filters, bulk actions, pagination, and dataset states."
+      base={{
+        children: (
+          <div style={fittedTableStyle}>
+            <Table columns={anatomyColumns} rows={anatomyRows} />
+          </div>
+        ),
+        code: baseCode,
+        description:
+          "A two-column table with the default sm density and no selection, sorting, or toolbar. Every alternative below adds one axis of variation to this component.",
+      }}
+      anatomy={{
+        measureSelector: ".ds-table-wrap",
+        options: [
+          {
+            id: "size",
+            label: "Size",
+            values: tableSizes.map((size) => ({ id: size, label: size })),
+          },
+          {
+            id: "dir",
+            label: "Direction",
+            values: [
+              { id: "ltr", label: "LTR" },
+              { id: "rtl", label: "RTL" },
+            ],
+          },
+        ],
+        render: (selection) => (
+          <div style={fittedTableStyle}>
+            <Table
+              columns={anatomyColumns}
+              dir={selection.dir as TableDirection}
+              rows={anatomyRows}
+              size={selection.size as TableSize}
+            />
+          </div>
+        ),
+      }}
+      alternatives={alternatives}
+    />
   )
 }

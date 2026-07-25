@@ -6,198 +6,600 @@ import {
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
-  type TooltipPointerPosition,
 } from "@/components/ui/tooltip"
+import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
+import type { Direction } from "./shared/inspector"
 import { tooltipPointerPositions } from "./shared/specs"
-import {
-  ComponentPageHeader,
-  SectionHeader,
-  type Direction,
-} from "./shared/inspector"
-import { RegistryComponentDocs } from "./shared/registry-docs"
+
+// Rendered through the shared shell, which appends RegistryComponentDocs
+// (installation, usage, composition, API reference, RTL, live variants).
 
 const supportText =
   "You may notice that we've made some updates to our look and feel."
-const rtlLabel = "\u0645\u0639\u0644\u0648\u0645\u0627\u062a \u0627\u0643\u062b\u0631"
+const rtlLabel = "معلومات اكثر"
 const rtlSupportText =
-  "\u0642\u062f \u062a\u0644\u0627\u062d\u0638 \u0623\u0646\u0646\u0627 \u0623\u062c\u0631\u064a\u0646\u0627 \u0628\u0639\u0636 \u0627\u0644\u062a\u062d\u062f\u064a\u062b\u0627\u062a \u0639\u0644\u0649 \u0634\u0643\u0644\u0646\u0627 \u0648\u0645\u0638\u0647\u0631\u0646\u0627."
+  "قد تلاحظ أننا أجرينا بعض التحديثات على شكلنا ومظهرنا."
+
+const baseCode = `import { InfoIcon } from "lucide-react"
+
+import { Button } from "@/components/ui/button"
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip"
+
+export function TooltipBase() {
+  return (
+    <TooltipProvider delayDuration={0}>
+      <Tooltip open>
+        <TooltipTrigger asChild>
+          <Button aria-label="More information" size="icon-sm" variant="secondary">
+            <InfoIcon aria-hidden="true" />
+          </Button>
+        </TooltipTrigger>
+        <TooltipContent forceMount pointerPosition="top-left">
+          More information
+        </TooltipContent>
+      </Tooltip>
+    </TooltipProvider>
+  )
+}`
+
+const variantsCode = `<TooltipProvider delayDuration={0}>
+  <div className="grid grid-cols-2 place-items-center gap-x-10 gap-y-16 pt-12">
+    <Tooltip open>
+      <TooltipTrigger asChild>
+        <Button aria-label="Dark surface" size="icon-sm" variant="secondary">
+          <InfoIcon aria-hidden="true" />
+        </Button>
+      </TooltipTrigger>
+      <TooltipContent forceMount pointerPosition="top-left" variant="dark">
+        More information
+      </TooltipContent>
+    </Tooltip>
+
+    <Tooltip open>
+      <TooltipTrigger asChild>
+        <Button aria-label="Default surface" size="icon-sm" variant="outline">
+          <InfoIcon aria-hidden="true" />
+        </Button>
+      </TooltipTrigger>
+      <TooltipContent
+        forceMount
+        pointerPosition="bottom-center"
+        variant="default"
+      >
+        More information
+      </TooltipContent>
+    </Tooltip>
+  </div>
+</TooltipProvider>`
+
+const sizesCode = `<TooltipProvider delayDuration={0}>
+  <div className="grid gap-x-20 gap-y-24 py-12 sm:grid-cols-2 sm:place-items-center">
+    <Tooltip open>
+      <TooltipTrigger asChild>
+        <Button variant="secondary">Dark large</Button>
+      </TooltipTrigger>
+      <TooltipContent
+        forceMount
+        pointerPosition="top-center"
+        size="lg"
+        supportText="You may notice that we've made some updates to our look and feel."
+      >
+        More information
+      </TooltipContent>
+    </Tooltip>
+
+    <Tooltip open>
+      <TooltipTrigger asChild>
+        <Button variant="outline">Default large</Button>
+      </TooltipTrigger>
+      <TooltipContent
+        forceMount
+        pointerPosition="top-center"
+        size="lg"
+        supportText="You may notice that we've made some updates to our look and feel."
+        variant="default"
+      >
+        More information
+      </TooltipContent>
+    </Tooltip>
+  </div>
+</TooltipProvider>`
+
+const shortcutCode = `<TooltipProvider delayDuration={0}>
+  <div className="grid grid-cols-3 place-items-center gap-x-8 gap-y-16 pt-12">
+    {/* Small tooltips render the "/" shortcut chip by default. */}
+    <Tooltip open>
+      <TooltipTrigger asChild>
+        <Button aria-label="Default shortcut" size="icon-sm" variant="secondary">
+          <InfoIcon aria-hidden="true" />
+        </Button>
+      </TooltipTrigger>
+      <TooltipContent forceMount pointerPosition="top-center">
+        Search
+      </TooltipContent>
+    </Tooltip>
+
+    <Tooltip open>
+      <TooltipTrigger asChild>
+        <Button aria-label="Custom shortcut" size="icon-sm" variant="outline">
+          <SettingsIcon aria-hidden="true" />
+        </Button>
+      </TooltipTrigger>
+      <TooltipContent
+        forceMount
+        pointerPosition="top-center"
+        shortcut="⌘K"
+        variant="default"
+      >
+        Command palette
+      </TooltipContent>
+    </Tooltip>
+
+    <Tooltip open>
+      <TooltipTrigger asChild>
+        <Button aria-label="No shortcut" size="icon-sm" variant="secondary">
+          <InfoIcon aria-hidden="true" />
+        </Button>
+      </TooltipTrigger>
+      <TooltipContent
+        forceMount
+        pointerPosition="top-center"
+        showShortcut={false}
+      >
+        No shortcut
+      </TooltipContent>
+    </Tooltip>
+  </div>
+</TooltipProvider>`
+
+const pointerCode = `<TooltipProvider delayDuration={0}>
+  <div className="grid grid-cols-2 place-items-center gap-x-10 gap-y-16 pt-12">
+    <Tooltip open>
+      <TooltipTrigger asChild>
+        <Button aria-label="With pointer" size="icon-sm" variant="secondary">
+          <InfoIcon aria-hidden="true" />
+        </Button>
+      </TooltipTrigger>
+      <TooltipContent forceMount pointerPosition="top-center">
+        With pointer
+      </TooltipContent>
+    </Tooltip>
+
+    <Tooltip open>
+      <TooltipTrigger asChild>
+        <Button aria-label="No pointer" size="icon-sm" variant="secondary">
+          <SettingsIcon aria-hidden="true" />
+        </Button>
+      </TooltipTrigger>
+      <TooltipContent forceMount pointerPosition="none" showPointer={false}>
+        No pointer
+      </TooltipContent>
+    </Tooltip>
+  </div>
+</TooltipProvider>`
+
+const pointerPositionsCode = `import { tooltipPointerPositions } from "./shared/specs"
+
+<TooltipProvider delayDuration={0}>
+  <div
+    dir="ltr"
+    className="grid min-h-[560px] grid-cols-1 gap-x-16 gap-y-20 sm:grid-cols-2 lg:grid-cols-3"
+  >
+    {tooltipPointerPositions.map((pointerPosition) => (
+      <Tooltip key={pointerPosition} open>
+        <TooltipTrigger asChild>
+          <Button
+            aria-label={pointerPosition}
+            size="icon-sm"
+            variant={pointerPosition.includes("bottom") ? "outline" : "secondary"}
+          >
+            <InfoIcon aria-hidden="true" />
+          </Button>
+        </TooltipTrigger>
+        <TooltipContent
+          forceMount
+          pointerPosition={pointerPosition}
+          showPointer={pointerPosition !== "none"}
+          variant={pointerPosition.includes("bottom") ? "default" : "dark"}
+        >
+          More information
+        </TooltipContent>
+      </Tooltip>
+    ))}
+  </div>
+</TooltipProvider>`
+
+const rtlCode = `<TooltipProvider delayDuration={0}>
+  <div dir="rtl" className="grid gap-y-24">
+    <div className="grid min-h-[560px] grid-cols-1 gap-x-16 gap-y-20 sm:grid-cols-2 lg:grid-cols-3">
+      {tooltipPointerPositions.map((pointerPosition) => (
+        <Tooltip key={pointerPosition} open>
+          <TooltipTrigger asChild>
+            <Button aria-label="معلومات اكثر" size="icon-sm" variant="secondary">
+              <InfoIcon aria-hidden="true" />
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent
+            dir="rtl"
+            forceMount
+            pointerPosition={pointerPosition}
+            showPointer={pointerPosition !== "none"}
+            variant={pointerPosition.includes("bottom") ? "default" : "dark"}
+          >
+            معلومات اكثر
+          </TooltipContent>
+        </Tooltip>
+      ))}
+    </div>
+
+    <div className="grid place-items-center pb-12 pt-12">
+      <Tooltip open>
+        <TooltipTrigger asChild>
+          <Button variant="outline">معلومات اكثر</Button>
+        </TooltipTrigger>
+        <TooltipContent
+          dir="rtl"
+          forceMount
+          pointerPosition="top-left"
+          size="lg"
+          supportText="قد تلاحظ أننا أجرينا بعض التحديثات على شكلنا ومظهرنا."
+          variant="default"
+        >
+          معلومات اكثر
+        </TooltipContent>
+      </Tooltip>
+    </div>
+  </div>
+</TooltipProvider>`
 
 export function TooltipPage({
   direction,
+  tokens,
 }: {
   direction: Direction
   tokens: Record<string, string>
 }) {
   return (
-    <section id="tooltip" data-direction={direction} className="pb-8">
-      <ComponentPageHeader
-        title="Tooltip"
-        description="Radix-backed tooltip primitive matched to the Figma Tooltip matrix: dark/default surfaces, small and large sizes, pointer positions, shortcut, close affordance, and RTL."
-      />
-
-      <RegistryComponentDocs componentId="tooltip" omitSections={["preview", "visualReference"]} />
-
-      <section id="tooltip-preview" className="border-b border-border py-8">
-        <SectionHeader
-          title="Preview"
-          description="Open examples using Banhaten Button triggers and tokenized tooltip surfaces."
-        />
-        <div className="mt-5 rounded-md border border-border bg-card p-6">
+    <ComponentDocPage
+      componentId="tooltip"
+      title="Tooltip"
+      description="Radix-backed tooltip primitive matched to the Figma Tooltip matrix: dark and default surfaces, small and large sizes, every pointer position, shortcut chip, close affordance, and bilingual RTL layout."
+      tokens={tokens}
+      base={{
+        children: (
           <TooltipProvider delayDuration={0}>
-            <div className="grid gap-y-16">
-              <div className="grid min-h-[170px] grid-cols-3 place-items-center gap-x-8 gap-y-16 pt-12">
-                <TooltipPreview
-                  label="More information"
-                  pointerPosition="top-left"
-                  triggerLabel="Dark small"
-                />
-                <TooltipPreview
-                  label="More information"
-                  pointerPosition="bottom-center"
-                  triggerLabel="Default small"
-                  variant="default"
-                />
-                <TooltipPreview
-                  label="More information"
-                  pointerPosition="none"
-                  showPointer={false}
-                  triggerLabel="No pointer"
-                />
-              </div>
-
-              <div className="grid min-h-[220px] gap-x-20 gap-y-20 py-12 sm:grid-cols-2 sm:place-items-center">
-                <TooltipPreview
-                  label="More information"
-                  pointerPosition="top-center"
-                  size="lg"
-                  supportText={supportText}
-                  triggerLabel="Dark large"
-                />
-                <TooltipPreview
-                  label="More information"
-                  pointerPosition="top-center"
-                  size="lg"
-                  supportText={supportText}
-                  triggerLabel="Default large"
-                  variant="default"
-                />
-              </div>
-
-              <div
-                dir="rtl"
-                className="grid min-h-[190px] grid-cols-2 place-items-center gap-x-10 gap-y-16 pt-12 xl:max-w-[620px]"
-              >
-                <TooltipPreview
-                  direction="rtl"
-                  label={rtlLabel}
-                  pointerPosition="top-left"
-                  triggerLabel={rtlLabel}
-                  variant="dark"
-                />
-                <TooltipPreview
-                  direction="rtl"
-                  label={rtlLabel}
-                  pointerPosition="top-left"
-                  size="lg"
-                  supportText={rtlSupportText}
-                  triggerLabel={rtlLabel}
-                  variant="default"
-                />
-              </div>
+            <div className="flex min-h-[120px] w-full items-end justify-center pb-8">
+              <Tooltip open>
+                <TooltipTrigger asChild>
+                  <Button
+                    aria-label="More information"
+                    size="icon-sm"
+                    variant="secondary"
+                  >
+                    <InfoIcon aria-hidden="true" />
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent forceMount pointerPosition="top-left">
+                  More information
+                </TooltipContent>
+              </Tooltip>
             </div>
           </TooltipProvider>
+        ),
+        code: baseCode,
+        description:
+          "A dark, small tooltip anchored to an icon trigger with the default top-left pointer. Every alternative below changes one axis of this component.",
+      }}
+      alternatives={tooltipAlternatives}
+    />
+  )
+}
+
+const tooltipAlternatives: DocAlternative[] = [
+  {
+    id: "variants",
+    title: "Variants",
+    description:
+      "Dark is the default high-contrast help surface; default is the raised light surface for dense or dark product areas.",
+    code: variantsCode,
+    children: (
+      <TooltipProvider delayDuration={0}>
+        <div className="grid w-full grid-cols-2 place-items-center gap-x-10 gap-y-16 pt-12">
+          <Tooltip open>
+            <TooltipTrigger asChild>
+              <Button
+                aria-label="Dark surface"
+                size="icon-sm"
+                variant="secondary"
+              >
+                <InfoIcon aria-hidden="true" />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent
+              forceMount
+              pointerPosition="top-left"
+              variant="dark"
+            >
+              More information
+            </TooltipContent>
+          </Tooltip>
+
+          <Tooltip open>
+            <TooltipTrigger asChild>
+              <Button
+                aria-label="Default surface"
+                size="icon-sm"
+                variant="outline"
+              >
+                <InfoIcon aria-hidden="true" />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent
+              forceMount
+              pointerPosition="bottom-center"
+              variant="default"
+            >
+              More information
+            </TooltipContent>
+          </Tooltip>
         </div>
-      </section>
+      </TooltipProvider>
+    ),
+  },
+  {
+    id: "sizes",
+    title: "Sizes",
+    description:
+      "Small is a single line with an optional shortcut; large adds support text and a close affordance on both surfaces.",
+    code: sizesCode,
+    children: (
+      <TooltipProvider delayDuration={0}>
+        <div className="grid w-full gap-x-20 gap-y-24 py-12 sm:grid-cols-2 sm:place-items-center">
+          <Tooltip open>
+            <TooltipTrigger asChild>
+              <Button variant="secondary">Dark large</Button>
+            </TooltipTrigger>
+            <TooltipContent
+              forceMount
+              pointerPosition="top-center"
+              size="lg"
+              supportText={supportText}
+            >
+              More information
+            </TooltipContent>
+          </Tooltip>
 
-      <section id="tooltip-matrix" className="pt-8">
-        <SectionHeader
-          title="Pointer Matrix"
-          description="Every Figma pointer position is available. Top and bottom left/right use logical start/end so the current document direction is respected."
-        />
-        <TooltipProvider delayDuration={0}>
-          <div className="mt-5 grid gap-5">
-            <TooltipMatrixCard direction="ltr" />
-            <TooltipMatrixCard direction="rtl" />
-          </div>
-        </TooltipProvider>
-      </section>
-    </section>
-  )
-}
+          <Tooltip open>
+            <TooltipTrigger asChild>
+              <Button variant="outline">Default large</Button>
+            </TooltipTrigger>
+            <TooltipContent
+              forceMount
+              pointerPosition="top-center"
+              size="lg"
+              supportText={supportText}
+              variant="default"
+            >
+              More information
+            </TooltipContent>
+          </Tooltip>
+        </div>
+      </TooltipProvider>
+    ),
+  },
+  {
+    id: "shortcut",
+    title: "Shortcut",
+    description:
+      "Small tooltips render the `/` shortcut chip by default; pass `shortcut` for a custom key or `showShortcut={false}` to drop it.",
+    code: shortcutCode,
+    children: (
+      <TooltipProvider delayDuration={0}>
+        <div className="grid w-full grid-cols-3 place-items-center gap-x-8 gap-y-16 pt-12">
+          <Tooltip open>
+            <TooltipTrigger asChild>
+              <Button
+                aria-label="Default shortcut"
+                size="icon-sm"
+                variant="secondary"
+              >
+                <InfoIcon aria-hidden="true" />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent forceMount pointerPosition="top-center">
+              Search
+            </TooltipContent>
+          </Tooltip>
 
-function TooltipMatrixCard({ direction }: { direction: Direction }) {
-  return (
-    <div
-      dir={direction}
-      className="min-w-0 rounded-md border border-border bg-card p-4"
-    >
-      <h3 className="text-sm font-semibold">
-        {direction === "rtl" ? "RTL" : "LTR"}
-      </h3>
-      <div className="mt-6 grid min-h-[560px] grid-cols-1 gap-x-16 gap-y-20 sm:grid-cols-2 lg:grid-cols-3">
-        {tooltipPointerPositions.map((pointerPosition) => (
-          <TooltipPreview
-            key={`${direction}-${pointerPosition}`}
-            direction={direction}
-            label={direction === "rtl" ? rtlLabel : "More information"}
-            pointerPosition={pointerPosition}
-            showPointer={pointerPosition !== "none"}
-            triggerLabel={pointerPosition}
-            variant={pointerPosition.includes("bottom") ? "default" : "dark"}
-          />
-        ))}
-      </div>
-    </div>
-  )
-}
+          <Tooltip open>
+            <TooltipTrigger asChild>
+              <Button
+                aria-label="Custom shortcut"
+                size="icon-sm"
+                variant="outline"
+              >
+                <SettingsIcon aria-hidden="true" />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent
+              forceMount
+              pointerPosition="top-center"
+              shortcut="⌘K"
+              variant="default"
+            >
+              Command palette
+            </TooltipContent>
+          </Tooltip>
 
-function TooltipPreview({
-  direction,
-  label,
-  pointerPosition,
-  showPointer,
-  size = "sm",
-  supportText,
-  triggerLabel,
-  variant = "dark",
-}: {
-  direction?: Direction
-  label: string
-  pointerPosition: TooltipPointerPosition
-  showPointer?: boolean
-  size?: "sm" | "lg"
-  supportText?: string
-  triggerLabel: string
-  variant?: "dark" | "default"
-}) {
-  return (
-    <Tooltip open>
-      <TooltipTrigger asChild>
-        <Button
-          aria-label={triggerLabel}
-          size={size === "lg" ? "sm" : "icon-sm"}
-          variant={variant === "default" ? "outline" : "secondary"}
+          <Tooltip open>
+            <TooltipTrigger asChild>
+              <Button
+                aria-label="No shortcut"
+                size="icon-sm"
+                variant="secondary"
+              >
+                <InfoIcon aria-hidden="true" />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent
+              forceMount
+              pointerPosition="top-center"
+              showShortcut={false}
+            >
+              No shortcut
+            </TooltipContent>
+          </Tooltip>
+        </div>
+      </TooltipProvider>
+    ),
+  },
+  {
+    id: "pointer",
+    title: "Pointer",
+    description:
+      "The pointer can be dropped entirely; `pointerPosition=\"none\"` also tightens the side offset to the pointerless spacing alias.",
+    code: pointerCode,
+    children: (
+      <TooltipProvider delayDuration={0}>
+        <div className="grid w-full grid-cols-2 place-items-center gap-x-10 gap-y-16 pt-12">
+          <Tooltip open>
+            <TooltipTrigger asChild>
+              <Button
+                aria-label="With pointer"
+                size="icon-sm"
+                variant="secondary"
+              >
+                <InfoIcon aria-hidden="true" />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent forceMount pointerPosition="top-center">
+              With pointer
+            </TooltipContent>
+          </Tooltip>
+
+          <Tooltip open>
+            <TooltipTrigger asChild>
+              <Button
+                aria-label="No pointer"
+                size="icon-sm"
+                variant="secondary"
+              >
+                <SettingsIcon aria-hidden="true" />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent
+              forceMount
+              pointerPosition="none"
+              showPointer={false}
+            >
+              No pointer
+            </TooltipContent>
+          </Tooltip>
+        </div>
+      </TooltipProvider>
+    ),
+  },
+  {
+    id: "pointer-positions",
+    title: "Pointer positions",
+    description:
+      "Every Figma pointer position. Top and bottom left/right resolve through logical start/end so the document direction is respected.",
+    code: pointerPositionsCode,
+    children: (
+      <TooltipProvider delayDuration={0}>
+        <div
+          dir="ltr"
+          className="grid min-h-[560px] w-full grid-cols-1 gap-x-16 gap-y-20 sm:grid-cols-2 lg:grid-cols-3"
         >
-          {size === "lg" ? (
-            triggerLabel
-          ) : pointerPosition === "none" ? (
-            <SettingsIcon aria-hidden="true" />
-          ) : (
-            <InfoIcon aria-hidden="true" />
-          )}
-        </Button>
-      </TooltipTrigger>
-      <TooltipContent
-        dir={direction}
-        forceMount
-        pointerPosition={pointerPosition}
-        showPointer={showPointer}
-        size={size}
-        supportText={supportText}
-        variant={variant}
-      >
-        {label}
-      </TooltipContent>
-    </Tooltip>
-  )
-}
+          {tooltipPointerPositions.map((pointerPosition) => (
+            <Tooltip key={pointerPosition} open>
+              <TooltipTrigger asChild>
+                <Button
+                  aria-label={pointerPosition}
+                  size="icon-sm"
+                  variant={
+                    pointerPosition.includes("bottom") ? "outline" : "secondary"
+                  }
+                >
+                  <InfoIcon aria-hidden="true" />
+                </Button>
+              </TooltipTrigger>
+              <TooltipContent
+                forceMount
+                pointerPosition={pointerPosition}
+                showPointer={pointerPosition !== "none"}
+                variant={
+                  pointerPosition.includes("bottom") ? "default" : "dark"
+                }
+              >
+                More information
+              </TooltipContent>
+            </Tooltip>
+          ))}
+        </div>
+      </TooltipProvider>
+    ),
+  },
+  {
+    id: "rtl",
+    title: "RTL",
+    description:
+      "Arabic content mirrors the pointer inline offsets, the large-tooltip text block, and the close affordance without any per-locale override.",
+    code: rtlCode,
+    children: (
+      <TooltipProvider delayDuration={0}>
+        <div dir="rtl" className="grid w-full gap-y-24">
+          <div className="grid min-h-[560px] grid-cols-1 gap-x-16 gap-y-20 sm:grid-cols-2 lg:grid-cols-3">
+            {tooltipPointerPositions.map((pointerPosition) => (
+              <Tooltip key={pointerPosition} open>
+                <TooltipTrigger asChild>
+                  <Button
+                    aria-label={rtlLabel}
+                    size="icon-sm"
+                    variant="secondary"
+                  >
+                    <InfoIcon aria-hidden="true" />
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent
+                  dir="rtl"
+                  forceMount
+                  pointerPosition={pointerPosition}
+                  showPointer={pointerPosition !== "none"}
+                  variant={
+                    pointerPosition.includes("bottom") ? "default" : "dark"
+                  }
+                >
+                  {rtlLabel}
+                </TooltipContent>
+              </Tooltip>
+            ))}
+          </div>
+
+          <div className="grid place-items-center py-12">
+            <Tooltip open>
+              <TooltipTrigger asChild>
+                <Button variant="outline">{rtlLabel}</Button>
+              </TooltipTrigger>
+              <TooltipContent
+                dir="rtl"
+                forceMount
+                pointerPosition="top-left"
+                size="lg"
+                supportText={rtlSupportText}
+                variant="default"
+              >
+                {rtlLabel}
+              </TooltipContent>
+            </Tooltip>
+          </div>
+        </div>
+      </TooltipProvider>
+    ),
+  },
+]

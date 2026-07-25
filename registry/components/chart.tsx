@@ -73,6 +73,26 @@ function ChartContainer({
 const ChartTooltip = RechartsTooltip
 const ChartLegend = RechartsLegend
 
+/**
+ * Recharts clones the element passed as `content` and injects its own internal
+ * props (`iconSize`, `verticalAlign`, `chartWidth`, `itemSorter`, …). Those are
+ * not valid DOM attributes, so forward only what a presentational element can
+ * legitimately receive.
+ */
+function forwardableDomProps(props: Record<string, unknown>) {
+  return Object.fromEntries(
+    Object.entries(props).filter(
+      ([key]) =>
+        key === "id" ||
+        key === "role" ||
+        key === "style" ||
+        key === "tabIndex" ||
+        key.startsWith("aria-") ||
+        key.startsWith("data-")
+    )
+  )
+}
+
 function ChartTooltipContent({
   active,
   className,
@@ -90,7 +110,7 @@ function ChartTooltipContent({
         "grid min-w-[var(--bh-space-17xl-288)] gap-[var(--bh-space-sm-6)] rounded-[var(--bh-radius-lg-8)] bg-[var(--bh-bg-raised)] p-[var(--bh-space-xl-12)] text-[length:var(--bh-text-body-xs-regular-font-size)] font-[var(--bh-text-body-xs-regular-font-weight)] leading-[var(--bh-text-body-xs-regular-line-height)] tracking-[var(--bh-text-body-xs-regular-letter-spacing)] text-[var(--bh-content-default)] shadow-[var(--shadow-popover)]",
         className
       )}
-      {...props}
+      {...forwardableDomProps(props)}
     >
       {!hideLabel && label ? (
         <div className="font-[var(--bh-text-body-xs-medium-font-weight)]">
@@ -132,7 +152,7 @@ function ChartLegendContent({
     <div
       data-slot="chart-legend"
       className={cn("flex flex-wrap items-center justify-center gap-[var(--bh-space-3xl-16)]", className)}
-      {...props}
+      {...forwardableDomProps(props)}
     >
       {payload.map((item, index) => (
         <div

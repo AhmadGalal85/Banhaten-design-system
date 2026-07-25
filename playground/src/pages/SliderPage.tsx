@@ -1,96 +1,53 @@
 import * as React from "react"
 
-import { Button } from "@/components/ui/button"
 import {
   Slider,
   type SliderIndicator,
   type SliderSize,
-  type SliderTone,
   type SliderVariant,
 } from "@/components/ui/slider"
 import {
-  ComponentPageHeader,
-  PropertySection,
-  SectionHeader,
-  SummaryChip,
-  type Direction,
-} from "./shared/inspector"
-import {
-  ApiTable,
-  DocsAnchorNav,
-  DocsCodePanel,
-  DocsDataTable,
-  DocsExampleCard,
-  DocsSection,
-  InlineCode,
-  type DocsAnchorNavItem,
-} from "./shared/docs"
+  ComponentDocPage,
+  type DocAlternative,
+} from "./shared/component-doc-page"
+import { type Direction } from "./shared/inspector"
 import {
   sliderIndicators,
   sliderSizes,
-  sliderTokenNames,
   sliderTones,
-  sliderValueModes,
   sliderVariants,
-  type SliderValueMode,
 } from "./shared/specs"
 
-const sliderDocNavItems = [
-  { label: "Preview", href: "#slider-preview" },
-  { label: "Installation", href: "#slider-installation" },
-  { label: "Usage", href: "#slider-usage" },
-  { label: "Examples", href: "#slider-examples" },
-  { label: "Composition", href: "#slider-composition" },
-  { label: "API Reference", href: "#slider-api" },
-  { label: "Visual Reference", href: "#slider-matrix" },
-] satisfies DocsAnchorNavItem[]
+const baseCode = `import { Slider } from "@/components/ui/slider"
 
-const sliderInstallCode = `npx banhaten add slider`
-
-const sliderImportCode = `import { Slider } from "@/components/ui/slider"`
-
-const sliderUsageCode = `import { Slider } from "@/components/ui/slider"
-
-export function Example() {
-  return (
-    <Slider
-      aria-label="Budget amount"
-      defaultValue={[40]}
-      indicator="upper-tooltip"
-    />
-  )
+export function SliderBase() {
+  return <Slider aria-label="Budget amount" defaultValue={[40]} />
 }`
 
-const sliderPreviewCode = `import { Slider } from "@/components/ui/slider"
-
-export function SliderPreview() {
-  return (
-    <div className="grid gap-8">
-      <Slider
-        aria-label="Budget amount"
-        defaultValue={[40]}
-        indicator="upper-tooltip"
-      />
-      <Slider
-        aria-label="Savings range"
-        ariaLabels={["Minimum savings", "Maximum savings"]}
-        defaultValue={[25, 75]}
-        indicator="lower-text"
-        minStepsBetweenThumbs={4}
-      />
-    </div>
-  )
-}`
-
-const sliderIndicatorExampleCode = `<div className="grid gap-8">
-  <Slider aria-label="Only line" defaultValue={[40]} />
-  <Slider aria-label="Lower text" defaultValue={[40]} indicator="lower-text" />
-  <Slider aria-label="Upper text" defaultValue={[40]} indicator="upper-text" />
-  <Slider aria-label="Lower tooltip" defaultValue={[40]} indicator="lower-tooltip" />
-  <Slider aria-label="Upper tooltip" defaultValue={[40]} indicator="upper-tooltip" />
+const defaultSetCode = `<div className="grid gap-10">
+  <Slider
+    aria-label="Budget amount"
+    defaultValue={[40]}
+    indicator="upper-tooltip"
+  />
+  <Slider
+    aria-label="Savings range"
+    ariaLabels={["Minimum savings", "Maximum savings"]}
+    defaultValue={[25, 75]}
+    indicator="lower-text"
+    minStepsBetweenThumbs={4}
+  />
 </div>`
 
-const sliderRangeExampleCode = `<Slider
+const indicatorsCode = `<div className="grid gap-10">
+  <Slider aria-label="Only Line slider" defaultValue={[40]} indicator="none" />
+  <Slider aria-label="Lower Text slider" defaultValue={[40]} indicator="lower-text" />
+  <Slider aria-label="Upper Text slider" defaultValue={[40]} indicator="upper-text" />
+  <Slider aria-label="Lower Tooltip slider" defaultValue={[40]} indicator="lower-tooltip" />
+  <Slider aria-label="Upper Tooltip slider" defaultValue={[40]} indicator="upper-tooltip" />
+</div>`
+
+const rangeCode = `<Slider
   aria-label="Savings range"
   ariaLabels={["Minimum savings", "Maximum savings"]}
   defaultValue={[25, 75]}
@@ -98,25 +55,90 @@ const sliderRangeExampleCode = `<Slider
   minStepsBetweenThumbs={4}
 />`
 
-const sliderToneExampleCode = `<div className="grid gap-8">
-  <Slider aria-label="Brand slider" defaultValue={[38]} indicator="upper-text" />
+const multiThumbCode = `<Slider
+  aria-label="Allocation bands"
+  ariaLabels={["First band", "Second band", "Third band"]}
+  defaultValue={[18, 48, 82]}
+  indicator="upper-text"
+  minStepsBetweenThumbs={4}
+/>`
+
+const tonesCode = `<div className="grid gap-10">
+  <Slider aria-label="Brand slider" defaultValue={[38]} indicator="upper-text" tone="brand" />
+  <Slider aria-label="Neutral slider" defaultValue={[45]} indicator="upper-text" tone="neutral" />
   <Slider aria-label="Success slider" defaultValue={[52]} indicator="upper-text" tone="success" />
+  <Slider aria-label="Warning slider" defaultValue={[58]} indicator="upper-text" tone="warning" />
   <Slider aria-label="Danger slider" defaultValue={[64]} indicator="upper-text" tone="danger" />
 </div>`
 
-const sliderLayoutExampleCode = `<div className="grid gap-8">
-  <div dir="rtl">
-    <Slider
-      aria-label="RTL range slider"
-      ariaLabels={["RTL minimum", "RTL maximum"]}
-      defaultValue={[20, 68]}
-      indicator="upper-tooltip"
-    />
-  </div>
-  <Slider aria-label="Disabled slider" defaultValue={[35]} disabled indicator="lower-text" />
+const sizesCode = `<div className="grid gap-10">
+  <Slider aria-label="Small slider" defaultValue={[40]} indicator="upper-text" size="sm" />
+  <Slider aria-label="Default slider" defaultValue={[40]} indicator="upper-text" size="default" />
+  <Slider aria-label="Large slider" defaultValue={[40]} indicator="upper-text" size="lg" />
 </div>`
 
-const sliderCompositionCode = `function BudgetRangeControl() {
+const variantsCode = `<div className="grid gap-10">
+  <Slider aria-label="Default variant" defaultValue={[40]} indicator="upper-text" />
+  <Slider
+    aria-label="Pill variant"
+    defaultValue={[28]}
+    thumbLabel={(value) => value + "%"}
+    variant="pill"
+  />
+</div>`
+
+const ticksCode = `<div className="grid gap-10">
+  <Slider aria-label="Ticked slider" defaultValue={[40]} indicator="upper-text" showTicks />
+  <Slider
+    aria-label="Ticked range"
+    ariaLabels={["Minimum", "Maximum"]}
+    defaultValue={[20, 80]}
+    indicator="lower-text"
+    showTicks
+    tickCount={12}
+  />
+</div>`
+
+const orientationCode = `<div className="flex h-44 items-center">
+  <Slider
+    aria-label="Risk tolerance"
+    className="h-40"
+    defaultValue={[60]}
+    orientation="vertical"
+    tone="warning"
+  />
+</div>`
+
+const statesCode = `<div className="grid gap-10">
+  <Slider aria-label="Disabled slider" defaultValue={[35]} disabled indicator="lower-text" />
+  <Slider
+    aria-label="Disabled range"
+    ariaLabels={["Minimum", "Maximum"]}
+    defaultValue={[25, 70]}
+    disabled
+    indicator="upper-tooltip"
+  />
+  <Slider
+    aria-label="Disabled pill"
+    defaultValue={[28]}
+    disabled
+    thumbLabel={(value) => value + "%"}
+    variant="pill"
+  />
+</div>`
+
+const stepCode = `<Slider
+  aria-label="Room temperature"
+  ariaValueText={(value) => value + " degrees"}
+  defaultValue={[22]}
+  indicator="upper-tooltip"
+  max={30}
+  min={16}
+  step={0.5}
+  thumbLabel={(value) => value + "°"}
+/>`
+
+const controlledCode = `function BudgetRangeControl() {
   const [value, setValue] = React.useState([25, 75])
 
   return (
@@ -133,101 +155,69 @@ const sliderCompositionCode = `function BudgetRangeControl() {
   )
 }`
 
-const sliderPropRows = [
-  {
-    name: "variant",
-    type: "SliderVariant",
-    defaultValue: "default",
-    description: "Switches between the Figma default rail and the larger pill treatment.",
-  },
-  {
-    name: "size",
-    type: "SliderSize",
-    defaultValue: "default",
-    description: "Controls track, thumb, and ring geometry through slider aliases.",
-  },
-  {
-    name: "tone",
-    type: "SliderTone",
-    defaultValue: "brand",
-    description: "Maps the active range and thumb center to semantic brand or status colors.",
-  },
-  {
-    name: "indicator",
-    type: "SliderIndicator",
-    defaultValue: "none",
-    description: "Shows Figma text or tooltip indicators above or below each thumb.",
-  },
-  {
-    name: "defaultValue",
-    type: "number[]",
-    defaultValue: "[min]",
-    description: "Initial uncontrolled value. Pass one value for single-node and two values for range.",
-  },
-  {
-    name: "value",
-    type: "number[]",
-    defaultValue: "-",
-    description: "Controlled value array for one or more thumbs.",
-  },
-  {
-    name: "ariaLabels",
-    type: "string[]",
-    defaultValue: "-",
-    description: "Per-thumb accessible labels. Use this for range sliders.",
-  },
-  {
-    name: "ariaValueText",
-    type: "string | string[] | function",
-    defaultValue: "-",
-    description: "Formats the value announced by assistive technology.",
-  },
-  {
-    name: "thumbLabel",
-    type: "ReactNode | function",
-    defaultValue: "-",
-    description: "Custom label content for indicators or the pill thumb.",
-  },
-  {
-    name: "thumbLabels",
-    type: "ReactNode[]",
-    defaultValue: "-",
-    description: "Per-thumb custom indicator or pill label content.",
-  },
-  {
-    name: "showTicks",
-    type: "boolean",
-    defaultValue: "false",
-    description: "Adds decorative tick dots inside the track.",
-  },
-  {
-    name: "disabled",
-    type: "boolean",
-    defaultValue: "false",
-    description: "Uses Radix disabled behavior and tokenized disabled styling.",
-  },
-]
+const singleMatrixCode = `{[0, 20, 40, 60, 80, 100].map((progress) =>
+  ["none", "lower-text", "upper-text", "lower-tooltip", "upper-tooltip"].map(
+    (indicator) => (
+      <Slider
+        key={progress + "-" + indicator}
+        aria-label={indicator + " " + progress + "% slider"}
+        defaultValue={[progress]}
+        indicator={indicator}
+      />
+    )
+  )
+)}`
 
-const sliderRtlRows = [
-  {
-    name: 'dir="rtl"',
-    type: "HTML attribute",
-    defaultValue: "inherited",
-    description: "Radix Slider mirrors value direction and keyboard behavior from the inherited direction.",
-  },
-  {
-    name: "ariaLabels",
-    type: "string[]",
-    defaultValue: "-",
-    description: "Keep thumb labels explicit because visual order changes in range sliders.",
-  },
-  {
-    name: "indicator",
-    type: "SliderIndicator",
-    defaultValue: "none",
-    description: "Text and tooltip indicators stay centered on their thumb in both LTR and RTL.",
-  },
-]
+const doubleMatrixCode = `{[[0, 25], [0, 50], [0, 75], [0, 100], [25, 50], [25, 75], [25, 100], [50, 75], [50, 100], [75, 100]].map(
+  ([start, end]) =>
+    ["none", "lower-text", "upper-text", "lower-tooltip", "upper-tooltip"].map(
+      (indicator) => (
+        <Slider
+          key={start + "-" + end + "-" + indicator}
+          aria-label={indicator + " " + start + "% to " + end + "% range"}
+          ariaLabels={["Start node", "End node"]}
+          defaultValue={[start, end]}
+          indicator={indicator}
+          minStepsBetweenThumbs={4}
+        />
+      )
+    )
+)}`
+
+const rtlCode = `<div className="grid gap-4 md:grid-cols-2">
+  <Slider aria-label="LTR slider" defaultValue={[40]} indicator="upper-tooltip" />
+  <div dir="rtl">
+    <Slider
+      aria-label="نطاق الادخار"
+      ariaLabels={["الحد الأدنى للادخار", "الحد الأقصى للادخار"]}
+      defaultValue={[25, 75]}
+      indicator="upper-tooltip"
+      thumbLabel={(value) => value + "٪"}
+    />
+  </div>
+</div>
+
+<div dir="rtl" className="grid gap-10">
+  <Slider
+    aria-label="المبلغ المتاح"
+    defaultValue={[40]}
+    indicator="upper-tooltip"
+    thumbLabel={(value) => value + "٪"}
+  />
+  <Slider
+    aria-label="نطاق الميزانية"
+    ariaLabels={["الحد الأدنى", "الحد الأقصى"]}
+    defaultValue={[20, 68]}
+    indicator="lower-text"
+    minStepsBetweenThumbs={4}
+  />
+  <Slider
+    aria-label="نسبة المخاطرة"
+    defaultValue={[64]}
+    indicator="upper-text"
+    tone="danger"
+  />
+</div>`
 
 const singleProgressValues = [0, 20, 40, 60, 80, 100]
 
@@ -252,215 +242,64 @@ export function SliderPage({
   tokens: Record<string, string>
 }) {
   return (
-    <section id="slider" className="pb-8">
-      <ComponentPageHeader
-        title="Slider"
-        description="Figma-matched Radix Slider primitive for single and double-node values, upper and lower text indicators, tooltip indicators, RTL, disabled states, tone variants, and the larger pill control."
-      />
-
-      <div className="-mt-4 mb-8 flex flex-wrap gap-2">
-        <SummaryChip label="Value Modes" value={String(sliderValueModes.length)} />
-        <SummaryChip label="Indicators" value={String(sliderIndicators.length)} />
-        <SummaryChip label="Sizes" value={String(sliderSizes.length)} />
-        <SummaryChip label="RTL" value="Ready" tone="success" />
-        <SummaryChip label="Figma" value="Matched" tone="neutral" />
-      </div>
-
-      <DocsAnchorNav items={sliderDocNavItems} />
-
-      <SliderDocsPreview />
-      <SliderInstallationDocs />
-      <SliderUsageDocs />
-      <SliderExamplesDocs />
-      <SliderCompositionDocs />
-      <SliderApiReference />
-            <SliderVisualReference />
-      <SliderRtlExamples />
-          </section>
-  )
-}
-
-function SliderDocsPreview() {
-  return (
-    <DocsSection
-      id="slider-preview"
-      title="Preview"
-      description="Single-node and double-node slider compositions are shown first with the production snippet beside the rendered component."
-    >
-      <DocsExampleCard
-        id="slider-main-example"
-        title="Default Slider Set"
-        description="Upper tooltip for a single value and lower text indicators for a range."
-        code={sliderPreviewCode}
-        defaultView="preview"
-      >
-        <div className="grid w-full max-w-md gap-10">
-          <Slider
-            aria-label="Budget amount"
-            defaultValue={[40]}
-            indicator="upper-tooltip"
-          />
-          <Slider
-            aria-label="Savings range"
-            ariaLabels={["Minimum savings", "Maximum savings"]}
-            defaultValue={[25, 75]}
-            indicator="lower-text"
-            minStepsBetweenThumbs={4}
-          />
-        </div>
-      </DocsExampleCard>
-    </DocsSection>
-  )
-}
-
-function SliderInstallationDocs() {
-  return (
-    <DocsSection
-      id="slider-installation"
-      title="Installation"
-      description="Install the registry item and import Slider from your UI folder."
-    >
-      <div className="grid gap-4">
-        <DocsCodePanel title="CLI" code={sliderInstallCode} language="bash" />
-        <DocsCodePanel title="Imports" code={sliderImportCode} />
-      </div>
-    </DocsSection>
-  )
-}
-
-function SliderUsageDocs() {
-  return (
-    <DocsSection
-      id="slider-usage"
-      title="Usage"
-      description="Render Slider with Radix value props plus Banhaten size, tone, variant, and indicator props."
-    >
-      <DocsCodePanel title="Basic Usage" code={sliderUsageCode} />
-    </DocsSection>
-  )
-}
-
-function SliderExamplesDocs() {
-  return (
-    <DocsSection
-      id="slider-examples"
-      title="Examples"
-      description="Use the same primitive for only-line, text indicator, tooltip indicator, range, status tone, disabled, and RTL compositions."
-    >
-      <div className="grid gap-5">
-        <DocsExampleCard
-          id="slider-example-indicators"
-          title="Single Node Indicators"
-          description="The five Figma single-node types map to the indicator prop."
-          code={sliderIndicatorExampleCode}
-        >
-          <div className="grid w-full max-w-md gap-10">
-            {sliderIndicators.map((indicator) => (
-              <Slider
-                aria-label={`${indicator.label} slider`}
-                defaultValue={[40]}
-                indicator={indicator.id}
-                key={indicator.id}
-              />
-            ))}
-          </div>
-        </DocsExampleCard>
-
-        <DocsExampleCard
-          id="slider-example-range"
-          title="Double Node Range"
-          description="Two values render a range segment and one indicator per thumb."
-          code={sliderRangeExampleCode}
-        >
+    <ComponentDocPage
+      componentId="slider"
+      title="Slider"
+      description="Figma-matched Radix Slider primitive: single, range, and multi-thumb values, five indicator types, three sizes, five tones, the larger pill control, ticks, vertical orientation, disabled state, and RTL."
+      tokens={tokens}
+      base={{
+        children: (
           <div className="w-full max-w-md">
-            <Slider
-              aria-label="Savings range"
-              ariaLabels={["Minimum savings", "Maximum savings"]}
-              defaultValue={[25, 75]}
-              indicator="lower-text"
-              minStepsBetweenThumbs={4}
-            />
+            <Slider aria-label="Budget amount" defaultValue={[40]} />
           </div>
-        </DocsExampleCard>
-
-        <DocsExampleCard
-          id="slider-example-tones"
-          title="Tones"
-          description="The active segment and thumb center resolve through semantic color aliases."
-          code={sliderToneExampleCode}
-        >
-          <div className="grid w-full max-w-md gap-10">
-            <Slider aria-label="Brand slider" defaultValue={[38]} indicator="upper-text" />
-            <Slider
-              aria-label="Success slider"
-              defaultValue={[52]}
-              indicator="upper-text"
-              tone="success"
-            />
-            <Slider
-              aria-label="Danger slider"
-              defaultValue={[64]}
-              indicator="upper-text"
-              tone="danger"
-            />
-          </div>
-        </DocsExampleCard>
-
-        <DocsExampleCard
-          id="slider-example-layouts"
-          title="RTL And Disabled"
-          description="Direction is inherited, while disabled state uses Radix behavior and tokenized opacity."
-          code={sliderLayoutExampleCode}
-        >
-          <div className="grid w-full max-w-md gap-10">
-            <div dir="rtl">
-              <Slider
-                aria-label="RTL range slider"
-                ariaLabels={["RTL minimum", "RTL maximum"]}
-                defaultValue={[20, 68]}
-                indicator="upper-tooltip"
-              />
-            </div>
-            <Slider
-              aria-label="Disabled slider"
-              defaultValue={[35]}
-              disabled
-              indicator="lower-text"
-            />
-          </div>
-        </DocsExampleCard>
-      </div>
-    </DocsSection>
-  )
-}
-
-function SliderCompositionDocs() {
-  return (
-    <DocsSection
-      id="slider-composition"
-      title="Composition"
-      description="Slider keeps value state in application code, while labels and accessible value text can be formatted separately."
-    >
-      <div className="grid min-w-0 gap-5 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
-        <div className="min-w-0 rounded-lg border border-border bg-background p-4">
-          <h3 className="text-sm font-semibold">Pattern Notes</h3>
-          <ul className="mt-3 grid gap-2 text-sm leading-6 text-muted-foreground">
-            <li>Use one value for a single-node slider and two values for a range slider.</li>
-            <li>Use ariaLabels for range thumbs so each handle has a stable accessible name.</li>
-            <li>Use thumbLabel or thumbLabels when visible indicator text needs product formatting.</li>
-          </ul>
-        </div>
-
-        <DocsExampleCard
-          id="slider-composition-example"
-          title="Controlled Range"
-          description="A controlled range with tooltip indicators and formatted value text."
-          code={sliderCompositionCode}
-        >
-          <BudgetRangeComposition />
-        </DocsExampleCard>
-      </div>
-    </DocsSection>
+        ),
+        code: baseCode,
+        description:
+          "A single-node horizontal slider with no indicator, tone, size, or variant applied. Every alternative below adds one axis of variation to this component.",
+      }}
+      anatomy={{
+        description:
+          "The rail is measured from the live slider. Sizes swap the track size, thumb size, and thumb ring aliases; the pill variant replaces the track height and radius with the pill tokens.",
+        measureSelector: "[data-slot=slider-track]",
+        options: [
+          {
+            id: "size",
+            label: "Size",
+            values: sliderSizes.map((size) => ({
+              id: size.id,
+              label: size.id,
+            })),
+          },
+          {
+            id: "variant",
+            label: "Variant",
+            values: sliderVariants.map((variant) => ({
+              id: variant.id,
+              label: variant.label,
+            })),
+          },
+          {
+            id: "indicator",
+            label: "Indicator",
+            values: sliderIndicators.map((indicator) => ({
+              id: indicator.id,
+              label: indicator.label,
+            })),
+          },
+        ],
+        render: (selection) => (
+          <Slider
+            aria-label="Slider"
+            defaultValue={[40]}
+            indicator={selection.indicator as SliderIndicator}
+            size={selection.size as SliderSize}
+            thumbLabel={selection.variant === "pill" ? "40%" : undefined}
+            variant={selection.variant as SliderVariant}
+          />
+        ),
+      }}
+      alternatives={sliderAlternatives}
+    />
   )
 }
 
@@ -483,160 +322,6 @@ function BudgetRangeComposition() {
   )
 }
 
-function SliderApiReference() {
-  return (
-    <DocsSection
-      id="slider-api"
-      title="API Reference"
-      description="Reference for props, variants, indicators, value modes, RTL behavior, and data slots."
-    >
-      <div className="grid gap-6">
-        <ApiTable rows={sliderPropRows} />
-
-        <div>
-          <h3 className="text-lg font-semibold tracking-normal">
-            Indicator Values
-          </h3>
-          <DocsDataTable
-            columns={[
-              {
-                id: "id",
-                header: "Prop Value",
-                render: (row) => <InlineCode>{row.id}</InlineCode>,
-              },
-              {
-                id: "figmaName",
-                header: "Figma Name",
-                render: (row) => row.figmaName,
-              },
-              {
-                id: "label",
-                header: "Label",
-                render: (row) => row.label,
-              },
-            ]}
-            getRowKey={(row) => row.id}
-            rows={sliderIndicators}
-          />
-        </div>
-
-        <div>
-          <h3 id="slider-rtl-api" className="text-lg font-semibold tracking-normal">
-            RTL Behavior
-          </h3>
-          <DocsDataTable
-            columns={[
-              {
-                id: "name",
-                header: "Name",
-                render: (row) => <InlineCode>{row.name}</InlineCode>,
-              },
-              {
-                id: "type",
-                header: "Type",
-                render: (row) => <InlineCode>{row.type}</InlineCode>,
-              },
-              {
-                id: "defaultValue",
-                header: "Default",
-                render: (row) => row.defaultValue,
-              },
-              {
-                id: "description",
-                header: "Description",
-                cellClassName: "leading-6 text-muted-foreground",
-                render: (row) => row.description,
-              },
-            ]}
-            getRowKey={(row) => row.name}
-            rows={sliderRtlRows}
-          />
-        </div>
-      </div>
-    </DocsSection>
-  )
-}
-
-type SliderInspectorMode = SliderValueMode | "pill" | "vertical"
-function SliderVisualReference() {
-  return (
-    <section id="slider-matrix" className="border-b border-border py-8">
-      <SectionHeader
-        title="Visual Reference"
-        description="Figma single-node and double-node combinations rendered with the installed component as the source of truth."
-      />
-      <div className="mt-5 grid gap-6">
-        <SingleNodeMatrix />
-        <DoubleNodeMatrix />
-      </div>
-    </section>
-  )
-}
-
-function SingleNodeMatrix() {
-  return (
-    <MatrixPanel
-      title="Single Node Slider"
-      description="Progress values from 0% to 100% across the five Figma indicator types."
-    >
-      <div className="grid min-w-[1840px] grid-cols-[9rem_repeat(5,minmax(20rem,1fr))] gap-px bg-border text-sm">
-        <MatrixHeader>Progress</MatrixHeader>
-        {sliderIndicators.map((indicator) => (
-          <MatrixHeader key={indicator.id}>{indicator.label}</MatrixHeader>
-        ))}
-        {singleProgressValues.map((progress) => (
-          <React.Fragment key={progress}>
-            <MatrixLabel>{progress}%</MatrixLabel>
-            {sliderIndicators.map((indicator) => (
-              <MatrixCell key={`${progress}-${indicator.id}`}>
-                <Slider
-                  aria-label={`${indicator.label} ${progress}% slider`}
-                  defaultValue={[progress]}
-                  indicator={indicator.id}
-                />
-              </MatrixCell>
-            ))}
-          </React.Fragment>
-        ))}
-      </div>
-    </MatrixPanel>
-  )
-}
-
-function DoubleNodeMatrix() {
-  return (
-    <MatrixPanel
-      title="Double Node Slider"
-      description="Range pairs from the Figma matrix across the same indicator types."
-    >
-      <div className="grid min-w-[1840px] grid-cols-[9rem_repeat(5,minmax(20rem,1fr))] gap-px bg-border text-sm">
-        <MatrixHeader>Range</MatrixHeader>
-        {sliderIndicators.map((indicator) => (
-          <MatrixHeader key={indicator.id}>{indicator.label}</MatrixHeader>
-        ))}
-        {rangeProgressValues.map(([start, end]) => (
-          <React.Fragment key={`${start}-${end}`}>
-            <MatrixLabel>
-              {start}% to {end}%
-            </MatrixLabel>
-            {sliderIndicators.map((indicator) => (
-              <MatrixCell key={`${start}-${end}-${indicator.id}`}>
-                <Slider
-                  aria-label={`${indicator.label} ${start}% to ${end}% range`}
-                  ariaLabels={["Start node", "End node"]}
-                  defaultValue={[start, end]}
-                  indicator={indicator.id}
-                  minStepsBetweenThumbs={4}
-                />
-              </MatrixCell>
-            ))}
-          </React.Fragment>
-        ))}
-      </div>
-    </MatrixPanel>
-  )
-}
-
 function MatrixPanel({
   children,
   description,
@@ -647,9 +332,9 @@ function MatrixPanel({
   title: string
 }) {
   return (
-    <article className="overflow-hidden rounded-lg border border-border bg-background">
+    <article className="min-w-0 overflow-hidden rounded-lg border border-border bg-background">
       <div className="border-b border-border px-4 py-3">
-        <h3 className="text-sm font-semibold">{title}</h3>
+        <h4 className="text-sm font-semibold">{title}</h4>
         <p className="mt-1 text-sm leading-6 text-muted-foreground">
           {description}
         </p>
@@ -660,11 +345,7 @@ function MatrixPanel({
 }
 
 function MatrixHeader({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="bg-card px-3 py-2 text-sm font-medium">
-      {children}
-    </div>
-  )
+  return <div className="bg-card px-3 py-2 text-sm font-medium">{children}</div>
 }
 
 function MatrixLabel({ children }: { children: React.ReactNode }) {
@@ -683,35 +364,6 @@ function MatrixCell({ children }: { children: React.ReactNode }) {
   )
 }
 
-function SliderRtlExamples() {
-  return (
-    <section id="slider-rtl" className="border-b border-border py-8">
-      <SectionHeader
-        title="RTL"
-        description="The same component inherits document direction and keeps indicators centered on their owning thumb."
-      />
-      <div className="mt-5 grid gap-4 md:grid-cols-2">
-        <PreviewCard label="LTR" meta="single / upper tooltip">
-          <Slider
-            aria-label="LTR slider"
-            defaultValue={[40]}
-            indicator="upper-tooltip"
-          />
-        </PreviewCard>
-        <PreviewCard label="RTL" meta="range / upper tooltip">
-          <div dir="rtl">
-            <Slider
-              aria-label="RTL slider"
-              ariaLabels={["RTL start", "RTL end"]}
-              defaultValue={[25, 75]}
-              indicator="upper-tooltip"
-            />
-          </div>
-        </PreviewCard>
-      </div>
-    </section>
-  )
-}
 function PreviewCard({
   children,
   label,
@@ -722,9 +374,9 @@ function PreviewCard({
   meta: string
 }) {
   return (
-    <article className="rounded-md border border-border bg-card p-4">
+    <article className="min-w-0 rounded-md border border-border bg-card p-4">
       <div className="mb-6 flex items-center justify-between gap-3">
-        <h3 className="text-sm font-semibold">{label}</h3>
+        <h4 className="text-sm font-semibold">{label}</h4>
         <span className="text-xs text-muted-foreground">{meta}</span>
       </div>
       <div className="flex min-h-28 items-center justify-center">{children}</div>
@@ -732,15 +384,373 @@ function PreviewCard({
   )
 }
 
-function getModeValues(mode: SliderInspectorMode) {
-  if (mode === "range") return [25, 75]
-  if (mode === "multi") return [18, 48, 82]
-  if (mode === "vertical") return [60]
-  if (mode === "pill") return [28]
-  return [40]
-}
+const sliderAlternatives: DocAlternative[] = [
+  {
+    id: "default-set",
+    title: "Default slider set",
+    description:
+      "The canonical pairing: an upper tooltip for a single value and lower text indicators for a range.",
+    code: defaultSetCode,
+    children: (
+      <div className="grid w-full max-w-md gap-10">
+        <Slider
+          aria-label="Budget amount"
+          defaultValue={[40]}
+          indicator="upper-tooltip"
+        />
+        <Slider
+          aria-label="Savings range"
+          ariaLabels={["Minimum savings", "Maximum savings"]}
+          defaultValue={[25, 75]}
+          indicator="lower-text"
+          minStepsBetweenThumbs={4}
+        />
+      </div>
+    ),
+  },
+  {
+    id: "indicators",
+    title: "Indicators",
+    description:
+      "The five Figma single-node types map to the indicator prop: only line, lower and upper text, lower and upper tooltip.",
+    code: indicatorsCode,
+    children: (
+      <div className="grid w-full max-w-md gap-10">
+        {sliderIndicators.map((indicator) => (
+          <Slider
+            aria-label={`${indicator.label} slider`}
+            defaultValue={[40]}
+            indicator={indicator.id}
+            key={indicator.id}
+          />
+        ))}
+      </div>
+    ),
+  },
+  {
+    id: "range",
+    title: "Double node range",
+    description:
+      "Two values render a filled range segment and one indicator per thumb, with a minimum step gap between handles.",
+    code: rangeCode,
+    children: (
+      <div className="w-full max-w-md">
+        <Slider
+          aria-label="Savings range"
+          ariaLabels={["Minimum savings", "Maximum savings"]}
+          defaultValue={[25, 75]}
+          indicator="lower-text"
+          minStepsBetweenThumbs={4}
+        />
+      </div>
+    ),
+  },
+  {
+    id: "multi-thumb",
+    title: "Multi-thumb",
+    description:
+      "More than two values keep working: every thumb gets its own accessible label and its own indicator.",
+    code: multiThumbCode,
+    children: (
+      <div className="w-full max-w-md">
+        <Slider
+          aria-label="Allocation bands"
+          ariaLabels={["First band", "Second band", "Third band"]}
+          defaultValue={[18, 48, 82]}
+          indicator="upper-text"
+          minStepsBetweenThumbs={4}
+        />
+      </div>
+    ),
+  },
+  {
+    id: "tones",
+    title: "Tones",
+    description:
+      "The active segment, thumb center, and pill surface resolve through semantic color aliases for brand, neutral, success, warning, and danger.",
+    code: tonesCode,
+    children: (
+      <div className="grid w-full max-w-md gap-10">
+        {sliderTones.map((tone, index) => (
+          <Slider
+            aria-label={`${tone.label} slider`}
+            defaultValue={[38 + index * 6]}
+            indicator="upper-text"
+            key={tone.id}
+            tone={tone.id}
+          />
+        ))}
+      </div>
+    ),
+  },
+  {
+    id: "sizes",
+    title: "Sizes",
+    description:
+      "Small, default, and large swap the track size, thumb size, and thumb ring width aliases; nothing else changes.",
+    code: sizesCode,
+    children: (
+      <div className="grid w-full max-w-md gap-10">
+        {sliderSizes.map((size) => (
+          <Slider
+            aria-label={`${size.label} slider`}
+            defaultValue={[40]}
+            indicator="upper-text"
+            key={size.id}
+            size={size.id}
+          />
+        ))}
+      </div>
+    ),
+  },
+  {
+    id: "variants",
+    title: "Variants",
+    description:
+      "The pill variant replaces the thin rail with the taller pill control, an inline thumb label, and a grip; the default variant keeps the Figma rail.",
+    code: variantsCode,
+    children: (
+      <div className="grid w-full max-w-md gap-10">
+        <Slider
+          aria-label="Default variant"
+          defaultValue={[40]}
+          indicator="upper-text"
+        />
+        <Slider
+          aria-label="Pill variant"
+          defaultValue={[28]}
+          thumbLabel={(currentValue) => `${currentValue}%`}
+          variant="pill"
+        />
+      </div>
+    ),
+  },
+  {
+    id: "ticks",
+    title: "Ticks",
+    description:
+      "Decorative tick dots sit inside the track and are hidden from assistive technology; tickCount controls the density.",
+    code: ticksCode,
+    children: (
+      <div className="grid w-full max-w-md gap-10">
+        <Slider
+          aria-label="Ticked slider"
+          defaultValue={[40]}
+          indicator="upper-text"
+          showTicks
+        />
+        <Slider
+          aria-label="Ticked range"
+          ariaLabels={["Minimum", "Maximum"]}
+          defaultValue={[20, 80]}
+          indicator="lower-text"
+          showTicks
+          tickCount={12}
+        />
+      </div>
+    ),
+  },
+  {
+    id: "orientation",
+    title: "Vertical orientation",
+    description:
+      "Setting orientation to vertical flips the track and range to the block axis while keeping the same tokens.",
+    code: orientationCode,
+    children: (
+      <div className="flex h-44 items-center">
+        <Slider
+          aria-label="Risk tolerance"
+          className="h-40"
+          defaultValue={[60]}
+          orientation="vertical"
+          tone="warning"
+        />
+      </div>
+    ),
+  },
+  {
+    id: "states",
+    title: "Disabled",
+    description:
+      "Disabled uses Radix disabled behavior with the tokenized opacity, disabled thumb border, and disabled pill surface.",
+    code: statesCode,
+    children: (
+      <div className="grid w-full max-w-md gap-10">
+        <Slider
+          aria-label="Disabled slider"
+          defaultValue={[35]}
+          disabled
+          indicator="lower-text"
+        />
+        <Slider
+          aria-label="Disabled range"
+          ariaLabels={["Minimum", "Maximum"]}
+          defaultValue={[25, 70]}
+          disabled
+          indicator="upper-tooltip"
+        />
+        <Slider
+          aria-label="Disabled pill"
+          defaultValue={[28]}
+          disabled
+          thumbLabel={(currentValue) => `${currentValue}%`}
+          variant="pill"
+        />
+      </div>
+    ),
+  },
+  {
+    id: "min-max-step",
+    title: "Custom range and step",
+    description:
+      "min, max, and step come straight from Radix, while thumbLabel and ariaValueText format the visible and announced values.",
+    code: stepCode,
+    children: (
+      <div className="w-full max-w-md">
+        <Slider
+          aria-label="Room temperature"
+          ariaValueText={(currentValue) => `${currentValue} degrees`}
+          defaultValue={[22]}
+          indicator="upper-tooltip"
+          max={30}
+          min={16}
+          step={0.5}
+          thumbLabel={(currentValue) => `${currentValue}°`}
+        />
+      </div>
+    ),
+  },
+  {
+    id: "controlled",
+    title: "Controlled range",
+    description:
+      "Value state lives in application code; ariaLabels name each handle and ariaValueText formats what assistive technology announces.",
+    code: controlledCode,
+    children: <BudgetRangeComposition />,
+  },
+  {
+    id: "single-node-matrix",
+    title: "Single node matrix",
+    description:
+      "Progress values from 0% to 100% rendered across all five indicator types from the installed component.",
+    code: singleMatrixCode,
+    children: (
+      <MatrixPanel
+        title="Single Node Slider"
+        description="Progress values from 0% to 100% across the five Figma indicator types."
+      >
+        <div className="grid min-w-[1840px] grid-cols-[9rem_repeat(5,minmax(20rem,1fr))] gap-px bg-border text-sm">
+          <MatrixHeader>Progress</MatrixHeader>
+          {sliderIndicators.map((indicator) => (
+            <MatrixHeader key={indicator.id}>{indicator.label}</MatrixHeader>
+          ))}
+          {singleProgressValues.map((progress) => (
+            <React.Fragment key={progress}>
+              <MatrixLabel>{progress}%</MatrixLabel>
+              {sliderIndicators.map((indicator) => (
+                <MatrixCell key={`${progress}-${indicator.id}`}>
+                  <Slider
+                    aria-label={`${indicator.label} ${progress}% slider`}
+                    defaultValue={[progress]}
+                    indicator={indicator.id}
+                  />
+                </MatrixCell>
+              ))}
+            </React.Fragment>
+          ))}
+        </div>
+      </MatrixPanel>
+    ),
+  },
+  {
+    id: "double-node-matrix",
+    title: "Double node matrix",
+    description:
+      "The Figma range pairs rendered across the same five indicator types, so start and end offsets can be compared at a glance.",
+    code: doubleMatrixCode,
+    children: (
+      <MatrixPanel
+        title="Double Node Slider"
+        description="Range pairs from the Figma matrix across the same indicator types."
+      >
+        <div className="grid min-w-[1840px] grid-cols-[9rem_repeat(5,minmax(20rem,1fr))] gap-px bg-border text-sm">
+          <MatrixHeader>Range</MatrixHeader>
+          {sliderIndicators.map((indicator) => (
+            <MatrixHeader key={indicator.id}>{indicator.label}</MatrixHeader>
+          ))}
+          {rangeProgressValues.map(([start, end]) => (
+            <React.Fragment key={`${start}-${end}`}>
+              <MatrixLabel>
+                {start}% to {end}%
+              </MatrixLabel>
+              {sliderIndicators.map((indicator) => (
+                <MatrixCell key={`${start}-${end}-${indicator.id}`}>
+                  <Slider
+                    aria-label={`${indicator.label} ${start}% to ${end}% range`}
+                    ariaLabels={["Start node", "End node"]}
+                    defaultValue={[start, end]}
+                    indicator={indicator.id}
+                    minStepsBetweenThumbs={4}
+                  />
+                </MatrixCell>
+              ))}
+            </React.Fragment>
+          ))}
+        </div>
+      </MatrixPanel>
+    ),
+  },
+  {
+    id: "rtl",
+    title: "RTL",
+    description:
+      "Direction is inherited: Radix mirrors value direction and keyboard behavior, and indicators stay centered on their owning thumb with Arabic labels.",
+    code: rtlCode,
+    children: (
+      <div className="grid w-full gap-6">
+        <div className="grid gap-4 md:grid-cols-2">
+          <PreviewCard label="LTR" meta="single / upper tooltip">
+            <Slider
+              aria-label="LTR slider"
+              defaultValue={[40]}
+              indicator="upper-tooltip"
+            />
+          </PreviewCard>
+          <PreviewCard label="RTL" meta="range / upper tooltip">
+            <div dir="rtl">
+              <Slider
+                aria-label="نطاق الادخار"
+                ariaLabels={["الحد الأدنى للادخار", "الحد الأقصى للادخار"]}
+                defaultValue={[25, 75]}
+                indicator="upper-tooltip"
+                thumbLabel={(currentValue) => `${currentValue}٪`}
+              />
+            </div>
+          </PreviewCard>
+        </div>
 
-function getModeLabel(mode: SliderInspectorMode) {
-  if (mode === "multi") return "Multi"
-  return mode.charAt(0).toUpperCase() + mode.slice(1)
-}
+        <div dir="rtl" className="grid w-full max-w-md gap-10">
+          <Slider
+            aria-label="المبلغ المتاح"
+            defaultValue={[40]}
+            indicator="upper-tooltip"
+            thumbLabel={(currentValue) => `${currentValue}٪`}
+          />
+          <Slider
+            aria-label="نطاق الميزانية"
+            ariaLabels={["الحد الأدنى", "الحد الأقصى"]}
+            defaultValue={[20, 68]}
+            indicator="lower-text"
+            minStepsBetweenThumbs={4}
+          />
+          <Slider
+            aria-label="نسبة المخاطرة"
+            defaultValue={[64]}
+            indicator="upper-text"
+            tone="danger"
+          />
+        </div>
+      </div>
+    ),
+  },
+]

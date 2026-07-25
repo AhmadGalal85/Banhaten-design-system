@@ -40,10 +40,9 @@ test.describe("popover", () => {
   })
 
   test("preview matches the reviewed visual baseline", async ({ page }) => {
-    const preview = page
-      .locator('[data-registry-component-docs="popover"]')
-      .locator('[data-registry-live-preview="popover"]')
-      .first()
+    // The reviewed surface is the shell's Base card, which is now the canonical
+    // popover preview; the registry block keeps only the variants grid.
+    const preview = page.locator("#popover-base-card").first()
 
     await expect(preview).toBeVisible()
     await expect(preview).toHaveScreenshot("popover-preview.png", {
@@ -184,7 +183,8 @@ test.describe("documentation shell", () => {
 
   test("preview/code tabs expose a complete keyboard tab contract", async ({ page }) => {
     await page.goto("/#item")
-    const docs = page.locator('[data-registry-component-docs="item"]')
+    // The canonical preview now lives in the page shell's Base section.
+    const docs = page.locator("#item-base")
     const previewTab = docs.getByRole("tab", { name: "Preview" }).first()
     const codeTab = docs.getByRole("tab", { name: "Code" }).first()
     const panelId = await previewTab.getAttribute("aria-controls")

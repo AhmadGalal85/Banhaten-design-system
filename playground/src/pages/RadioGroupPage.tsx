@@ -1,26 +1,17 @@
 import * as React from "react"
-import {
-  ComponentPageHeader,
-  PropertySection,
-  SectionHeader,
-  type Direction,
-} from "./shared/inspector"
-import { RegistryComponentDocs } from "./shared/registry-docs"
-import { Button } from "@/components/ui/button"
+
+import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
+import type { Direction } from "./shared/inspector"
 import {
   Radio,
   RadioField,
   RadioGroup,
   RadioGroupItem,
 } from "@/components/ui/radio-group"
-import {
-  radioFieldControlPositions,
-  radioGroupOrientations,
-  radioGroupStates,
-  radioGroupTokenNames,
-  type RadioFieldControlPosition,
-  type RadioGroupOrientation,
-  type RadioGroupVisualState,
+import type {
+  RadioFieldControlPosition,
+  RadioGroupOrientation,
+  RadioGroupVisualState,
 } from "./shared/specs"
 
 const radioOptions = [
@@ -45,18 +36,18 @@ const radioOptions = [
 const rtlRadioOptions = [
   {
     value: "starter",
-    label: "\u0627\u0644\u0628\u062f\u0627\u064a\u0629",
-    description: "\u0639\u0646\u0627\u0635\u0631 \u062a\u062d\u0643\u0645 \u0623\u0633\u0627\u0633\u064a\u0629 \u0644\u0644\u0641\u0631\u0642 \u0627\u0644\u0635\u063a\u064a\u0631\u0629.",
+    label: "البداية",
+    description: "عناصر تحكم أساسية للفرق الصغيرة.",
   },
   {
     value: "team",
-    label: "\u0627\u0644\u0641\u0631\u064a\u0642",
-    description: "\u0625\u0639\u062f\u0627\u062f\u0627\u062a \u0645\u0634\u062a\u0631\u0643\u0629 \u0648\u0645\u0648\u0627\u0641\u0642\u0627\u062a \u0648\u0636\u0648\u0627\u0628\u0637 \u0645\u0633\u0627\u062d\u0629 \u0627\u0644\u0639\u0645\u0644.",
+    label: "الفريق",
+    description: "إعدادات مشتركة وموافقات وضوابط مساحة العمل.",
   },
   {
     value: "enterprise",
-    label: "\u0627\u0644\u0645\u0624\u0633\u0633\u0629",
-    description: "\u062d\u0648\u0643\u0645\u0629 \u0645\u062a\u0642\u062f\u0645\u0629 \u0648\u062f\u0639\u0645 \u062a\u0639\u0627\u0642\u062f\u064a.",
+    label: "المؤسسة",
+    description: "حوكمة متقدمة ودعم تعاقدي.",
     disabled: true,
   },
 ]
@@ -64,17 +55,187 @@ const rtlRadioOptions = [
 const rtlBillingOptions = [
   {
     value: "monthly",
-    label: "\u0634\u0647\u0631\u064a",
+    label: "شهري",
   },
   {
     value: "quarterly",
-    label: "\u0631\u0628\u0639 \u0633\u0646\u0648\u064a",
+    label: "ربع سنوي",
   },
   {
     value: "annual",
-    label: "\u0633\u0646\u0648\u064a",
+    label: "سنوي",
   },
 ]
+
+const baseCode = `import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
+
+export function RadioGroupBase() {
+  return (
+    <RadioGroup
+      defaultValue="team"
+      label="Workspace plan"
+      name="radio-group-base"
+    >
+      <RadioGroupItem label="Starter" value="starter" />
+      <RadioGroupItem label="Team" value="team" />
+      <RadioGroupItem label="Enterprise" value="enterprise" />
+    </RadioGroup>
+  )
+}`
+
+const primitiveCode = `const [value, setValue] = React.useState("selected")
+
+return (
+  <div className="flex flex-wrap items-center gap-5">
+    <Radio
+      aria-label="Selected radio"
+      checked={value === "selected"}
+      name="radio-primitive"
+      onChange={() => setValue("selected")}
+      value="selected"
+    />
+    <Radio
+      aria-label="Unselected radio"
+      checked={value === "unselected"}
+      name="radio-primitive"
+      onChange={() => setValue("unselected")}
+      value="unselected"
+    />
+    <Radio aria-label="Disabled radio" disabled name="radio-disabled" />
+    <Radio
+      aria-label="Invalid radio"
+      invalid
+      name="radio-invalid"
+      value="invalid"
+    />
+  </div>
+)`
+
+const fieldsCode = `<div className="grid gap-4 lg:grid-cols-2">
+  <RadioField
+    defaultChecked
+    label="Default plan"
+    name="radio-field-default"
+    value="default"
+  />
+  <RadioField
+    controlPosition="end"
+    description="Route invoices through approval before sending."
+    label="Require approval"
+    name="radio-field-approval"
+    value="approval"
+  />
+  <RadioField
+    description="This option is not available for the selected workspace."
+    disabled
+    label="Archived workspace"
+    name="radio-field-disabled"
+    value="archived"
+  />
+  <RadioField
+    description="Resolve the billing address before selecting this method."
+    invalid
+    label="Invoice account"
+    name="radio-field-invalid"
+    value="invoice"
+  />
+</div>`
+
+const layoutsCode = `<RadioGroup
+  defaultValue="team"
+  description="Choose the right level for workspace settings."
+  label="Workspace plan"
+  name="workspace-plan-vertical"
+  orientation="vertical"
+>
+  <RadioGroupItem
+    description="Basic controls for small teams."
+    label="Starter"
+    value="starter"
+  />
+  <RadioGroupItem
+    description="Shared settings, approvals, and workspace controls."
+    label="Team"
+    value="team"
+  />
+  <RadioGroupItem
+    description="Advanced governance and contract support."
+    disabled
+    label="Enterprise"
+    value="enterprise"
+  />
+</RadioGroup>
+
+<RadioGroup
+  defaultValue="team"
+  description="Choose the right level for workspace settings."
+  label="Workspace plan"
+  name="workspace-plan-horizontal"
+  orientation="horizontal"
+>
+  {/* same items, laid out inline with wrapping */}
+</RadioGroup>`
+
+const statesCode = `<RadioGroup
+  errorMessage="Choose one plan before continuing."
+  label="Plan required"
+  name="workspace-plan-error"
+  state="error"
+>
+  <RadioGroupItem label="Starter" value="starter" />
+  <RadioGroupItem label="Team" value="team" />
+</RadioGroup>
+
+<RadioGroup
+  disabled
+  label="Disabled group"
+  name="workspace-plan-disabled"
+  state="disabled"
+>
+  <RadioGroupItem label="Starter" value="starter" />
+  <RadioGroupItem label="Team" value="team" />
+</RadioGroup>`
+
+const rtlCode = `<div dir="rtl" className="grid gap-6 lg:grid-cols-2">
+  <RadioGroup
+    defaultValue="team"
+    description="حدد المستوى المناسب لإعدادات مساحة العمل."
+    dir="rtl"
+    label="خطة مساحة العمل"
+    name="workspace-plan-rtl"
+    orientation="vertical"
+  >
+    <RadioGroupItem
+      description="عناصر تحكم أساسية للفرق الصغيرة."
+      label="البداية"
+      value="starter"
+    />
+    <RadioGroupItem
+      description="إعدادات مشتركة وموافقات وضوابط مساحة العمل."
+      label="الفريق"
+      value="team"
+    />
+    <RadioGroupItem
+      description="حوكمة متقدمة ودعم تعاقدي."
+      disabled
+      label="المؤسسة"
+      value="enterprise"
+    />
+  </RadioGroup>
+
+  <RadioGroup
+    defaultValue="monthly"
+    description="اختر دورة الدفع المناسبة."
+    dir="rtl"
+    label="مدة الفوترة"
+    name="billing-cycle-rtl"
+    orientation="horizontal"
+  >
+    <RadioGroupItem label="شهري" value="monthly" />
+    <RadioGroupItem label="ربع سنوي" value="quarterly" />
+    <RadioGroupItem label="سنوي" value="annual" />
+  </RadioGroup>
+</div>`
 
 export function RadioGroupPage({
   direction,
@@ -83,149 +244,110 @@ export function RadioGroupPage({
   direction: Direction
   tokens: Record<string, string>
 }) {
+  return (
+    <ComponentDocPage
+      componentId="radio-group"
+      title="Radio Group"
+      description="Native-input radio primitives with grouped labels, descriptions, error messaging, disabled states, start and end control placement, horizontal and vertical layouts, and RTL-safe text using Banhaten tokens only."
+      tokens={tokens}
+      base={{
+        children: (
+          <RadioGroup
+            defaultValue="team"
+            label="Workspace plan"
+            name="radio-group-base"
+          >
+            <RadioGroupItem label="Starter" value="starter" />
+            <RadioGroupItem label="Team" value="team" />
+            <RadioGroupItem label="Enterprise" value="enterprise" />
+          </RadioGroup>
+        ),
+        code: baseCode,
+        description:
+          "A vertical group with a legend and three items, no descriptions and no group state. Everything below adds one axis of variation to this component.",
+      }}
+      anatomy={{
+        description:
+          "Measured from the field row a group item renders: the 20px radio root, the label content column, and the gap between them. Scrub density to add a description and state to switch the control treatment.",
+        options: [
+          {
+            id: "control",
+            label: "Control",
+            values: [
+              { id: "start", label: "Start" },
+              { id: "end", label: "End" },
+            ],
+          },
+          {
+            id: "density",
+            label: "Density",
+            values: [
+              { id: "compact", label: "Compact" },
+              { id: "stacked", label: "Stacked" },
+            ],
+          },
+          {
+            id: "state",
+            label: "State",
+            values: [
+              { id: "default", label: "Default" },
+              { id: "checked", label: "Checked" },
+              { id: "disabled", label: "Disabled" },
+              { id: "invalid", label: "Invalid" },
+            ],
+          },
+        ],
+        render: (selection) => (
+          <RadioField
+            checked={selection.state === "checked"}
+            controlPosition={selection.control as RadioFieldControlPosition}
+            description={
+              selection.density === "stacked"
+                ? "Shared settings and approvals."
+                : undefined
+            }
+            disabled={selection.state === "disabled"}
+            invalid={selection.state === "invalid"}
+            label="Label"
+            value="anatomy"
+          />
+        ),
+      }}
+      alternatives={createRadioGroupAlternatives(direction)}
+    />
+  )
+}
+
+function RadioPrimitives() {
   const [primitiveValue, setPrimitiveValue] = React.useState("selected")
 
   return (
-    <section id="radio-group" className="pb-8">
-      <ComponentPageHeader
-        title="Radio Group"
-        description="Native-input radio primitives with grouped labels, descriptions, error messaging, disabled states, horizontal and vertical layouts, and RTL-safe text using Banhaten tokens only."
+    <div className="flex flex-wrap items-center gap-5">
+      <Radio
+        aria-label="Selected radio"
+        checked={primitiveValue === "selected"}
+        name="radio-primitive"
+        onChange={() => setPrimitiveValue("selected")}
+        value="selected"
       />
-
-      <RegistryComponentDocs componentId="radio-group" />
-
-      
-      <section id="radio-group-primitive" className="border-b border-border py-8">
-        <SectionHeader
-          title="Primitive"
-          description="The radio primitive uses the same 20px root, 16px control, and 6px selected dot geometry used by Radio Card."
-        />
-        <div className="mt-5 flex flex-wrap items-center gap-5 rounded-md border border-border bg-card p-4">
-          <Radio
-            aria-label="Selected radio"
-            checked={primitiveValue === "selected"}
-            name="radio-primitive"
-            onChange={() => setPrimitiveValue("selected")}
-            value="selected"
-          />
-          <Radio
-            aria-label="Unselected radio"
-            checked={primitiveValue === "unselected"}
-            name="radio-primitive"
-            onChange={() => setPrimitiveValue("unselected")}
-            value="unselected"
-          />
-          <Radio aria-label="Disabled radio" disabled name="radio-disabled" />
-          <Radio
-            aria-label="Invalid radio"
-            invalid
-            name="radio-invalid"
-            value="invalid"
-          />
-        </div>
-      </section>
-
-      <section id="radio-group-fields" className="border-b border-border py-8">
-        <SectionHeader
-          title="Fields"
-          description="RadioField composes the primitive with tokenized body copy, optional descriptions, and start or end control placement."
-        />
-        <div className="mt-5 grid gap-4 lg:grid-cols-2">
-          <RadioField
-            defaultChecked
-            label="Default plan"
-            name="radio-field-default"
-            value="default"
-          />
-          <RadioField
-            controlPosition="end"
-            description="Route invoices through approval before sending."
-            label="Require approval"
-            name="radio-field-approval"
-            value="approval"
-          />
-          <RadioField
-            description="This option is not available for the selected workspace."
-            disabled
-            label="Archived workspace"
-            name="radio-field-disabled"
-            value="archived"
-          />
-          <RadioField
-            description="Resolve the billing address before selecting this method."
-            invalid
-            label="Invoice account"
-            name="radio-field-invalid"
-            value="invoice"
-          />
-        </div>
-      </section>
-
-      <section id="radio-group-layouts" className="border-b border-border py-8">
-        <SectionHeader
-          title="Group Layouts"
-          description="RadioGroup provides group label, description, native shared name, controlled or uncontrolled value, and vertical or horizontal item layout."
-        />
-        <div className="mt-5 grid gap-6 lg:grid-cols-2">
-          <RadioGroupPreview
-            direction={direction}
-            label="Workspace plan"
-            orientation="vertical"
-          />
-          <RadioGroupPreview
-            direction={direction}
-            label="Workspace plan"
-            orientation="horizontal"
-          />
-        </div>
-      </section>
-
-      <section id="radio-group-states" className="border-b border-border py-8">
-        <SectionHeader
-          title="Group States"
-          description="Group-level error and disabled states propagate to the native inputs and visual controls."
-        />
-        <div className="mt-5 grid gap-6 lg:grid-cols-2">
-          <RadioGroupPreview
-            direction={direction}
-            errorMessage="Choose one plan before continuing."
-            label="Plan required"
-            state="error"
-          />
-          <RadioGroupPreview
-            direction={direction}
-            disabled
-            label="Disabled group"
-            state="disabled"
-          />
-        </div>
-      </section>
-
-      <section id="radio-group-rtl" className="border-b border-border py-8">
-        <SectionHeader
-          title="Arabic And RTL"
-          description="The group inherits document direction, mirrors layout with logical spacing, and keeps item labels self-directed."
-        />
-        <div dir="rtl" className="mt-5 grid gap-6 lg:grid-cols-2">
-          <RadioGroupPreview
-            direction="rtl"
-            label={"\u062e\u0637\u0629 \u0645\u0633\u0627\u062d\u0629 \u0627\u0644\u0639\u0645\u0644"}
-            orientation="vertical"
-          />
-          <RadioGroupPreview
-            defaultValue="monthly"
-            description={"\u0627\u062e\u062a\u0631 \u062f\u0648\u0631\u0629 \u0627\u0644\u062f\u0641\u0639 \u0627\u0644\u0645\u0646\u0627\u0633\u0628\u0629."}
-            direction="rtl"
-            label={"\u0645\u062f\u0629 \u0627\u0644\u0641\u0648\u062a\u0631\u0629"}
-            options={rtlBillingOptions}
-            orientation="horizontal"
-          />
-        </div>
-      </section>
-
-          </section>
+      <Radio
+        aria-label="Unselected radio"
+        checked={primitiveValue === "unselected"}
+        name="radio-primitive"
+        onChange={() => setPrimitiveValue("unselected")}
+        value="unselected"
+      />
+      <Radio aria-label="Disabled radio" disabled name="radio-disabled" />
+      <Radio
+        aria-label="Invalid radio"
+        invalid
+        name="radio-invalid"
+        value="invalid"
+      />
+    </div>
   )
 }
+
 function RadioGroupPreview({
   controlPosition = "start",
   defaultValue,
@@ -273,7 +395,7 @@ function RadioGroupPreview({
         description={
           description ??
           (direction === "rtl"
-            ? "\u062d\u062f\u062f \u0627\u0644\u0645\u0633\u062a\u0648\u0649 \u0627\u0644\u0645\u0646\u0627\u0633\u0628 \u0644\u0625\u0639\u062f\u0627\u062f\u0627\u062a \u0645\u0633\u0627\u062d\u0629 \u0627\u0644\u0639\u0645\u0644."
+            ? "حدد المستوى المناسب لإعدادات مساحة العمل."
             : "Choose the right level for workspace settings.")
         }
         dir={direction}
@@ -299,4 +421,123 @@ function RadioGroupPreview({
       </RadioGroup>
     </div>
   )
+}
+
+function createRadioGroupAlternatives(direction: Direction): DocAlternative[] {
+  return [
+    {
+      id: "primitive",
+      title: "Primitive",
+      description:
+        "The radio primitive uses the same 20px root, 16px control, and 6px selected dot geometry used by Radio Card.",
+      code: primitiveCode,
+      children: <RadioPrimitives />,
+    },
+    {
+      id: "fields",
+      title: "Fields",
+      description:
+        "RadioField composes the primitive with tokenized body copy, optional descriptions, start or end control placement, and disabled or invalid treatment.",
+      code: fieldsCode,
+      children: (
+        <div className="grid w-full gap-4 lg:grid-cols-2">
+          <RadioField
+            defaultChecked
+            label="Default plan"
+            name="radio-field-default"
+            value="default"
+          />
+          <RadioField
+            controlPosition="end"
+            description="Route invoices through approval before sending."
+            label="Require approval"
+            name="radio-field-approval"
+            value="approval"
+          />
+          <RadioField
+            description="This option is not available for the selected workspace."
+            disabled
+            label="Archived workspace"
+            name="radio-field-disabled"
+            value="archived"
+          />
+          <RadioField
+            description="Resolve the billing address before selecting this method."
+            invalid
+            label="Invoice account"
+            name="radio-field-invalid"
+            value="invoice"
+          />
+        </div>
+      ),
+    },
+    {
+      id: "layouts",
+      title: "Group layouts",
+      description:
+        "RadioGroup provides the group label, description, shared native name, controlled or uncontrolled value, and vertical or horizontal item layout.",
+      code: layoutsCode,
+      children: (
+        <div className="grid w-full gap-6 lg:grid-cols-2">
+          <RadioGroupPreview
+            direction={direction}
+            label="Workspace plan"
+            orientation="vertical"
+          />
+          <RadioGroupPreview
+            direction={direction}
+            label="Workspace plan"
+            orientation="horizontal"
+          />
+        </div>
+      ),
+    },
+    {
+      id: "states",
+      title: "Group states",
+      description:
+        "Group-level error and disabled states propagate to the native inputs and the visual controls, and the error message is wired through aria-describedby.",
+      code: statesCode,
+      children: (
+        <div className="grid w-full gap-6 lg:grid-cols-2">
+          <RadioGroupPreview
+            direction={direction}
+            errorMessage="Choose one plan before continuing."
+            label="Plan required"
+            state="error"
+          />
+          <RadioGroupPreview
+            direction={direction}
+            disabled
+            label="Disabled group"
+            state="disabled"
+          />
+        </div>
+      ),
+    },
+    {
+      id: "rtl",
+      title: "RTL",
+      description:
+        "The group inherits document direction, mirrors layout with logical spacing, and keeps item labels self-directed.",
+      code: rtlCode,
+      children: (
+        <div dir="rtl" className="grid w-full gap-6 lg:grid-cols-2">
+          <RadioGroupPreview
+            direction="rtl"
+            label={"خطة مساحة العمل"}
+            orientation="vertical"
+          />
+          <RadioGroupPreview
+            defaultValue="monthly"
+            description={"اختر دورة الدفع المناسبة."}
+            direction="rtl"
+            label={"مدة الفوترة"}
+            options={rtlBillingOptions}
+            orientation="horizontal"
+          />
+        </div>
+      ),
+    },
+  ]
 }

@@ -1,75 +1,347 @@
-import * as React from "react"
+import { LayersIcon } from "lucide-react"
 
-import { Button } from "@/components/ui/button"
-import { PageHeader } from "@/banban-components/PageHeader"
 import {
-  PropertySection,
-  SectionHeader,
-} from "../../playground/shared"
-import { DemoCard } from "./shared"
+  PageHeader,
+  type PageHeaderProps,
+} from "@/banban-components/PageHeader"
 
-function getPageHeaderDemoProps(dir: "ltr" | "rtl"): React.ComponentProps<typeof PageHeader> {
-  const rtl = dir === "rtl"
+import {
+  ComponentDocPage,
+  type DocAlternative,
+} from "../shared/component-doc-page"
 
-  return {
-    actions: rtl
-      ? [
-          { label: "\u062a\u0635\u062f\u064a\u0631" },
-          { label: "\u0645\u0634\u0627\u0631\u0643\u0629" },
-        ]
-      : [{ label: "Export" }, { label: "Share" }],
-    breadcrumbLabel: rtl ? "\u0645\u0633\u0627\u0631 \u0627\u0644\u062a\u0646\u0642\u0644" : "Breadcrumb",
+const ltrBreadcrumbs: PageHeaderProps["breadcrumbs"] = [
+  { label: "Home" },
+  { label: "Design system" },
+  { label: "Components", current: true },
+]
+
+const rtlBreadcrumbs: PageHeaderProps["breadcrumbs"] = [
+  { label: "الرئيسية" },
+  { label: "النظام" },
+  { label: "المكونات", current: true },
+]
+
+/**
+ * Anatomy measures the header root, whose only full-width child is the section
+ * wrapper. The leading icon lives inside that wrapper, so it is dropped here to
+ * keep the wrapper from being reported as an icon box; the `icon` alternative
+ * below documents it instead.
+ */
+function anatomyHeaderProps(layout: string, direction: string): PageHeaderProps {
+  const rtl = direction === "rtl"
+
+  const full: PageHeaderProps = {
+    actions: rtl ? [{ label: "تصدير" }] : [{ label: "Export" }],
+    breadcrumbLabel: rtl ? "مسار التنقل" : "Breadcrumb",
     breadcrumbs: rtl
-      ? [
-          { label: "\u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629" },
-          { label: "\u0627\u0644\u0646\u0638\u0627\u0645" },
-          { label: "\u0627\u0644\u0645\u0643\u0648\u0646\u0627\u062a", current: true },
-        ]
-      : [
-          { label: "Home" },
-          { label: "Design system" },
-          { label: "Components", current: true },
-        ],
-    description: rtl ? "\u0648\u0635\u0641 \u0627\u0644\u0642\u0633\u0645" : "Section description",
-    dir,
-    metaInfo: rtl ? "\u0645\u0639\u0644\u0648\u0645\u0627\u062a" : "Meta info",
+      ? [{ label: "الرئيسية", href: "#" }, { label: "المكونات", current: true }]
+      : [{ label: "Home", href: "#" }, { label: "Components", current: true }],
+    description: rtl ? "وصف القسم" : "Section description",
+    dir: rtl ? "rtl" : "ltr",
+    icon: false,
+    metaInfo: rtl ? "معلومات" : "Meta info",
     tabs: {
-      ariaLabel: rtl ? "\u0623\u0642\u0633\u0627\u0645 \u0627\u0644\u0635\u0641\u062d\u0629" : "Page sections",
-      items: rtl
-        ? ["\u0646\u0638\u0631\u0629", "\u062a\u0641\u0627\u0635\u064a\u0644", "\u0625\u0639\u062f\u0627\u062f\u0627\u062a"]
-        : ["Overview", "Details", "Settings"],
+      ariaLabel: rtl ? "أقسام الصفحة" : "Page sections",
+      items: rtl ? ["نظرة", "تفاصيل"] : ["Overview", "Details"],
     },
-    title: rtl ? "\u0639\u0646\u0648\u0627\u0646 \u0627\u0644\u0642\u0633\u0645" : "Section Title",
+    title: rtl ? "عنوان القسم" : "Section title",
   }
+
+  if (layout === "compact") {
+    return { ...full, tabs: false }
+  }
+
+  if (layout === "minimal") {
+    return {
+      ...full,
+      actions: false,
+      breadcrumbs: false,
+      description: undefined,
+      metaInfo: undefined,
+      tabs: false,
+    }
+  }
+
+  return full
 }
+
+const baseCode = `import { PageHeader } from "@/components/ui/expanded/PageHeader"
+
+export function PageHeaderBase() {
+  return (
+    <PageHeader
+      actions={[{ label: "Export" }, { label: "Share" }]}
+      breadcrumbLabel="Breadcrumb"
+      breadcrumbs={[
+        { label: "Home" },
+        { label: "Design system" },
+        { label: "Components", current: true },
+      ]}
+      description="Section description"
+      dir="ltr"
+      metaInfo="Meta info"
+      tabs={{
+        ariaLabel: "Page sections",
+        items: ["Overview", "Details", "Settings"],
+      }}
+      title="Section Title"
+    />
+  )
+}`
+
+const compactCode = `<PageHeader
+  actions={[{ label: "Export" }, { label: "Share" }]}
+  breadcrumbLabel="Breadcrumb"
+  breadcrumbs={[
+    { label: "Home" },
+    { label: "Design system" },
+    { label: "Components", current: true },
+  ]}
+  description="Section description"
+  dir="ltr"
+  metaInfo="12 members"
+  tabs={false}
+  title="Workspace"
+/>`
+
+const actionsCode = `<PageHeader
+  actions={[
+    { label: "Export", href: "#page-header" },
+    { label: "Share", ariaLabel: "Share this workspace" },
+    { disabled: true, label: "Publish" },
+  ]}
+  breadcrumbs={false}
+  description="Actions render as links when given an href and stay in the flow when disabled."
+  dir="ltr"
+  tabs={false}
+  title="Actions"
+/>`
+
+const iconCode = `<div className="grid w-full gap-4">
+  <PageHeader
+    actions={false}
+    breadcrumbs={false}
+    dir="ltr"
+    icon={<LayersIcon aria-hidden="true" strokeWidth="var(--bh-icon-stroke-190)" />}
+    metaInfo="Custom icon"
+    tabs={false}
+    title="Design tokens"
+  />
+  <PageHeader
+    actions={false}
+    breadcrumbs={false}
+    dir="ltr"
+    icon={false}
+    metaInfo="No icon"
+    tabs={false}
+    title="Design tokens"
+  />
+</div>`
+
+const minimalCode = `<PageHeader
+  actions={false}
+  breadcrumbs={false}
+  description="Only the title and description survive; every other region is opt-out."
+  dir="ltr"
+  icon={false}
+  tabs={false}
+  title="Section Title"
+/>`
+
+const rtlCode = `<PageHeader
+  actions={[{ label: "تصدير" }, { label: "مشاركة" }]}
+  breadcrumbLabel="مسار التنقل"
+  breadcrumbs={[
+    { label: "الرئيسية" },
+    { label: "النظام" },
+    { label: "المكونات", current: true },
+  ]}
+  description="وصف القسم"
+  dir="rtl"
+  metaInfo="معلومات"
+  tabs={{
+    ariaLabel: "أقسام الصفحة",
+    items: ["نظرة", "تفاصيل", "إعدادات"],
+  }}
+  title="عنوان القسم"
+/>`
 
 export default function PageHeaderPage() {
   return (
-    <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-8">
-      
-      <section>
-        <SectionHeader
-          title="Page Header Examples"
-          description="Page hierarchy, title metadata, description copy, actions, breadcrumbs, local tabs, and RTL direction."
-        />
-        <div className="mt-5 grid gap-5">
-          <DemoCard title="Default page header">
-            <PageHeader {...getPageHeaderDemoProps("ltr")} />
-          </DemoCard>
-          <DemoCard title="Compact without tabs">
+    <ComponentDocPage
+      componentId="page-header"
+      title="Page Header"
+      description="Page hierarchy in one block: breadcrumbs, title with icon and metadata, description copy, action groups, optional local tabs, and mirrored RTL layout."
+      base={{
+        children: (
+          <PageHeader
+            actions={[{ label: "Export" }, { label: "Share" }]}
+            breadcrumbLabel="Breadcrumb"
+            breadcrumbs={ltrBreadcrumbs}
+            description="Section description"
+            dir="ltr"
+            metaInfo="Meta info"
+            tabs={{
+              ariaLabel: "Page sections",
+              items: ["Overview", "Details", "Settings"],
+            }}
+            title="Section Title"
+          />
+        ),
+        code: baseCode,
+        description:
+          "The full header with every region present. Each alternative below removes or replaces exactly one of them.",
+      }}
+      anatomy={{
+        description:
+          "The header is a block-direction stack, so height and block padding are the measured axes. Width is pinned to a token so the reading stays stable.",
+        measureSelector: ".ds-page-header",
+        options: [
+          {
+            id: "layout",
+            label: "Layout",
+            values: [
+              { id: "full", label: "full" },
+              { id: "compact", label: "compact" },
+              { id: "minimal", label: "minimal" },
+            ],
+          },
+          {
+            id: "direction",
+            label: "Direction",
+            values: [
+              { id: "ltr", label: "ltr" },
+              { id: "rtl", label: "rtl" },
+            ],
+          },
+        ],
+        render: (selection) => (
+          <div style={{ width: "var(--bh-space-19xl-384)" }}>
             <PageHeader
-              {...getPageHeaderDemoProps("ltr")}
-              tabs={false}
-              actions={[{ label: "Export" }, { label: "Share" }]}
-              title="Workspace"
-              metaInfo="12 members"
+              {...anatomyHeaderProps(selection.layout, selection.direction)}
             />
-          </DemoCard>
-          <DemoCard title="RTL page header">
-            <PageHeader {...getPageHeaderDemoProps("rtl")} />
-          </DemoCard>
-        </div>
-      </section>
-    </div>
+          </div>
+        ),
+      }}
+      alternatives={pageHeaderAlternatives}
+    />
   )
 }
+
+const pageHeaderAlternatives: DocAlternative[] = [
+  {
+    id: "compact",
+    title: "Compact without tabs",
+    description:
+      "`tabs={false}` drops the local navigation row, leaving the header at its shortest full-content height.",
+    code: compactCode,
+    children: (
+      <PageHeader
+        actions={[{ label: "Export" }, { label: "Share" }]}
+        breadcrumbLabel="Breadcrumb"
+        breadcrumbs={ltrBreadcrumbs}
+        description="Section description"
+        dir="ltr"
+        metaInfo="12 members"
+        tabs={false}
+        title="Workspace"
+      />
+    ),
+  },
+  {
+    id: "actions",
+    title: "Actions",
+    description:
+      "Actions accept an `href` to render as links, an `ariaLabel` for icon-thin labels, and `disabled` for unavailable operations.",
+    code: actionsCode,
+    children: (
+      <PageHeader
+        actions={[
+          { label: "Export", href: "#page-header" },
+          { label: "Share", ariaLabel: "Share this workspace" },
+          { disabled: true, label: "Publish" },
+        ]}
+        breadcrumbs={false}
+        description="Actions render as links when given an href and stay in the flow when disabled."
+        dir="ltr"
+        tabs={false}
+        title="Actions"
+      />
+    ),
+  },
+  {
+    id: "icon",
+    title: "Icon",
+    description:
+      "The leading icon defaults to a home glyph, accepts any node, and is removed entirely with `icon={false}`.",
+    code: iconCode,
+    children: (
+      <div className="grid w-full gap-4">
+        <PageHeader
+          actions={false}
+          breadcrumbs={false}
+          dir="ltr"
+          icon={
+            <LayersIcon
+              aria-hidden="true"
+              strokeWidth="var(--bh-icon-stroke-190)"
+            />
+          }
+          metaInfo="Custom icon"
+          tabs={false}
+          title="Design tokens"
+        />
+        <PageHeader
+          actions={false}
+          breadcrumbs={false}
+          dir="ltr"
+          icon={false}
+          metaInfo="No icon"
+          tabs={false}
+          title="Design tokens"
+        />
+      </div>
+    ),
+  },
+  {
+    id: "minimal",
+    title: "Minimal",
+    description:
+      "Every region is optional, so a title and description alone still keep the header's spacing contract.",
+    code: minimalCode,
+    children: (
+      <PageHeader
+        actions={false}
+        breadcrumbs={false}
+        description="Only the title and description survive; every other region is opt-out."
+        dir="ltr"
+        icon={false}
+        tabs={false}
+        title="Section Title"
+      />
+    ),
+  },
+  {
+    id: "rtl",
+    title: "RTL",
+    description:
+      "Arabic content mirrors breadcrumbs, meta placement, action order, and the tab underline from `dir` alone.",
+    code: rtlCode,
+    children: (
+      <PageHeader
+        actions={[{ label: "تصدير" }, { label: "مشاركة" }]}
+        breadcrumbLabel="مسار التنقل"
+        breadcrumbs={rtlBreadcrumbs}
+        description="وصف القسم"
+        dir="rtl"
+        metaInfo="معلومات"
+        tabs={{
+          ariaLabel: "أقسام الصفحة",
+          items: ["نظرة", "تفاصيل", "إعدادات"],
+        }}
+        title="عنوان القسم"
+      />
+    ),
+  },
+]

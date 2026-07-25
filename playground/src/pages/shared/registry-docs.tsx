@@ -91,9 +91,12 @@ const capabilityKeys = Object.keys(capabilityLabels)
 export function RegistryComponentDocs({
   componentId,
   omitSections = [],
+  showNav = true,
 }: {
   componentId: string
   omitSections?: RegistryDocsSectionKey[]
+  /** Hidden when a page shell already renders a combined anchor nav. */
+  showNav?: boolean
 }) {
   const component = getRegistryComponent(componentId)
 
@@ -114,7 +117,7 @@ export function RegistryComponentDocs({
 
   return (
     <div data-registry-component-docs={componentId}>
-      <DocsAnchorNav items={navItems} />
+      {showNav && <DocsAnchorNav items={navItems} />}
 
       {!omittedSections.has("preview") && (
         <DocsSection

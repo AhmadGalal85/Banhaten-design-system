@@ -1,28 +1,89 @@
 import * as React from "react"
-import {
-  ComponentPageHeader,
-  PropertySection,
-  SectionHeader,
-  type Direction,
-} from "./shared/inspector"
-import { RegistryComponentDocs } from "./shared/registry-docs"
-import { Button } from "@/components/ui/button"
+
+import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
+import type { Direction } from "./shared/inspector"
 import {
   arabicPaginationMessages,
   Pagination,
+  type PaginationPage as PaginationPageItemSpec,
+  type PaginationType,
+  type PaginationVariant,
 } from "@/components/ui/pagination"
 import {
-  paginationTokenNames,
   paginationTypes,
   paginationVariants,
   type PaginationTypeSpec,
   type PaginationVariantSpec,
 } from "./shared/specs"
 
-const paginationDirections: { id: Direction; label: string }[] = [
-  { id: "ltr", label: "LTR" },
-  { id: "rtl", label: "RTL" },
+const baseCode = `import { Pagination } from "@/components/ui/pagination"
+
+export function PaginationBase() {
+  return <Pagination />
+}`
+
+const matrixCode = `<div className="grid gap-4">
+  {(["numeric", "simple", "summary"] as const).map((type) => (
+    <div key={type} className="grid gap-3">
+      {(["soft", "ghost"] as const).map((variant) => (
+        <Pagination key={variant} type={type} variant={variant} />
+      ))}
+    </div>
+  ))}
+</div>`
+
+const captionCode = `<div className="grid gap-4">
+  <Pagination showCaption={false} type="numeric" />
+  <Pagination showCaption={false} type="simple" />
+  <Pagination caption="Showing 21 to 30 of 200 results" type="numeric" />
+  <Pagination summary="Page 3 of 20" type="summary" />
+</div>`
+
+const pagesCode = `const focusedPages: PaginationPage[] = [1, "ellipsis", 6, 7, 8, "ellipsis", 20]
+
+<Pagination
+  caption="Showing 61 to 70 of 200 results"
+  page={7}
+  pages={focusedPages}
+/>`
+
+const disabledCode = `<div className="grid gap-4">
+  <Pagination page={1} previousDisabled />
+  <Pagination
+    nextDisabled
+    page={10}
+    pages={[1, "ellipsis", 8, 9, 10]}
+  />
+  <Pagination nextDisabled previousDisabled type="simple" />
+</div>`
+
+const rtlCode = `<div dir="rtl" className="grid gap-4">
+  {(["numeric", "simple", "summary"] as const).map((type) => (
+    <div key={type} className="grid gap-3">
+      {(["soft", "ghost"] as const).map((variant) => (
+        <Pagination
+          key={variant}
+          dir="rtl"
+          messages={arabicPaginationMessages}
+          type={type}
+          variant={variant}
+        />
+      ))}
+    </div>
+  ))}
+</div>`
+
+const focusedPages: PaginationPageItemSpec[] = [
+  1,
+  "ellipsis",
+  6,
+  7,
+  8,
+  "ellipsis",
+  20,
 ]
+
+const lastPages: PaginationPageItemSpec[] = [1, "ellipsis", 8, 9, 10]
 
 export function PaginationPage({
   direction,
@@ -32,73 +93,50 @@ export function PaginationPage({
   tokens: Record<string, string>
 }) {
   return (
-    <section id="pagination" className="pb-8">
-      <ComponentPageHeader
-        title="Pagination"
-        description="Focused inspection page for Figma node 407:69033: numeric, simple, and summary pagination with soft and ghost styles, exact 32px controls, captions, shadows, RTL layout, and explicit messages."
-      />
-
-      <RegistryComponentDocs componentId="pagination" omitSections={["visualReference"]} />
-
-      
-      <section id="pagination-matrix" className="border-b border-border py-8">
-        <SectionHeader
-          title="Figma Matrix"
-          description="The component set combinations from the Figma node: three pagination types, two styles, and both document directions."
-        />
-
-        <div className="mt-5 grid gap-5 xl:grid-cols-2">
-          {paginationDirections.map((paginationDirection) => (
-            <div
-              key={paginationDirection.id}
-              className="min-w-0 rounded-md border border-border bg-card p-4"
-            >
-              <div className="flex flex-wrap items-start justify-between gap-3">
-                <div>
-                  <h3 className="text-sm font-semibold">
-                    {paginationDirection.label}
-                  </h3>
-                  <p className="text-xs text-muted-foreground">
-                    {paginationDirection.id === "rtl"
-                      ? "Explicit Arabic messages and mirrored directional arrows"
-                      : "English labels and Figma default ordering"}
-                  </p>
-                </div>
-                <p className="text-xs text-muted-foreground">
-                  3 types / 2 styles
-                </p>
-              </div>
-
-              <div className="mt-4 grid gap-4">
-                {paginationTypes.map((typeSpec) => (
-                  <div
-                    key={`${paginationDirection.id}-${typeSpec.id}`}
-                    className="grid gap-3"
-                  >
-                    <div className="flex items-center justify-between gap-3 text-xs">
-                      <p className="font-medium">
-                        {typeSpec.label} / {typeSpec.width}px
-                      </p>
-                    </div>
-                    {paginationVariants.map((variantSpec) => (
-                      <PaginationMatrixRow
-                        key={`${paginationDirection.id}-${typeSpec.id}-${variantSpec.id}`}
-                        direction={paginationDirection.id}
-                        typeSpec={typeSpec}
-                        variantSpec={variantSpec}
-                      />
-                    ))}
-                  </div>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-          </section>
+    <ComponentDocPage
+      componentId="pagination"
+      title="Pagination"
+      description="Numeric, simple, and summary pagination with soft and ghost control styles, 32px controls, optional captions and summaries, disabled boundaries, custom page lists, and mirrored RTL layout with explicit Arabic messages."
+      tokens={tokens}
+      base={{
+        children: <Pagination data-audit-pagination />,
+        code: baseCode,
+        description:
+          "Numeric pagination with the soft control style, the default six-item page list, and the caption turned on. Everything below adds one axis of variation to this component.",
+      }}
+      anatomy={{
+        description:
+          "Measured from the nav root in its captioned configuration. The ICON run is the whole control cluster, which is where the 32px items and their gaps live.",
+        options: [
+          {
+            id: "type",
+            label: "Type",
+            values: paginationTypes.map((typeSpec) => ({
+              id: typeSpec.id,
+              label: typeSpec.label,
+            })),
+          },
+          {
+            id: "variant",
+            label: "Style",
+            values: paginationVariants.map((variantSpec) => ({
+              id: variantSpec.id,
+              label: variantSpec.label,
+            })),
+          },
+        ],
+        render: (selection) => (
+          <Pagination
+            type={selection.type as PaginationType}
+            variant={selection.variant as PaginationVariant}
+          />
+        ),
+      }}
+      alternatives={paginationAlternatives}
+    />
   )
 }
+
 function PaginationMatrixRow({
   direction,
   typeSpec,
@@ -126,21 +164,133 @@ function PaginationMatrixRow({
     </div>
   )
 }
-const paginationShadowSpecs = [
+
+function PaginationMatrix({ direction }: { direction: Direction }) {
+  return (
+    <div className="grid min-w-0 gap-4">
+      {paginationTypes.map((typeSpec) => (
+        <div key={`${direction}-${typeSpec.id}`} className="grid gap-3">
+          <div className="flex items-center justify-between gap-3 text-xs">
+            <p className="font-medium">
+              {typeSpec.label} / {typeSpec.width}px
+            </p>
+            <p className="text-muted-foreground">2 styles</p>
+          </div>
+          {paginationVariants.map((variantSpec) => (
+            <PaginationMatrixRow
+              key={`${direction}-${typeSpec.id}-${variantSpec.id}`}
+              direction={direction}
+              typeSpec={typeSpec}
+              variantSpec={variantSpec}
+            />
+          ))}
+        </div>
+      ))}
+    </div>
+  )
+}
+
+const paginationAlternatives: DocAlternative[] = [
   {
-    token: "--shadow-pagination-control",
-    layers: 1,
-    usage: "Soft pagination buttons use the Figma transparent top inset.",
+    id: "matrix",
+    title: "Types and styles",
+    description:
+      "The full Figma component set: numeric, simple, and summary pagination, each in the soft and ghost control styles.",
+    code: matrixCode,
+    children: (
+      <div className="w-full min-w-0">
+        <PaginationMatrix direction="ltr" />
+      </div>
+    ),
   },
   {
-    token: "--shadow-pagination-active",
-    layers: 3,
-    usage:
-      "Active numeric page uses the brand button shadow from the Figma color-button effect.",
+    id: "caption",
+    title: "Captions and summaries",
+    description:
+      "`showCaption` drops the leading result count and centers the controls; `caption` and `summary` replace the default copy.",
+    code: captionCode,
+    children: (
+      <div className="grid w-full min-w-0 gap-4">
+        <div className="min-w-0 overflow-x-auto rounded-md bg-background p-3">
+          <Pagination data-audit-pagination showCaption={false} type="numeric" />
+        </div>
+        <div className="min-w-0 overflow-x-auto rounded-md bg-background p-3">
+          <Pagination data-audit-pagination showCaption={false} type="simple" />
+        </div>
+        <div className="min-w-0 overflow-x-auto rounded-md bg-background p-3">
+          <Pagination
+            data-audit-pagination
+            caption="Showing 21 to 30 of 200 results"
+            type="numeric"
+          />
+        </div>
+        <div className="min-w-0 overflow-x-auto rounded-md bg-background p-3">
+          <Pagination
+            data-audit-pagination
+            summary="Page 3 of 20"
+            type="summary"
+          />
+        </div>
+      </div>
+    ),
   },
   {
-    token: "--shadow-pagination-focus",
-    layers: 1,
-    usage: "Keyboard focus ring reuses the Banhaten brand focus token.",
+    id: "pages",
+    title: "Custom page list",
+    description:
+      "`pages` accepts numbers and `ellipsis` markers, and `page` marks the active item with `aria-current=\"page\"` and the brand shadow.",
+    code: pagesCode,
+    children: (
+      <div className="min-w-0 overflow-x-auto rounded-md bg-background p-3">
+        <Pagination
+          data-audit-pagination
+          caption="Showing 61 to 70 of 200 results"
+          page={7}
+          pages={focusedPages}
+        />
+      </div>
+    ),
+  },
+  {
+    id: "disabled",
+    title: "Boundaries",
+    description:
+      "`previousDisabled` and `nextDisabled` freeze the controls at the first and last page while keeping the layout width stable.",
+    code: disabledCode,
+    children: (
+      <div className="grid w-full min-w-0 gap-4">
+        <div className="min-w-0 overflow-x-auto rounded-md bg-background p-3">
+          <Pagination data-audit-pagination page={1} previousDisabled />
+        </div>
+        <div className="min-w-0 overflow-x-auto rounded-md bg-background p-3">
+          <Pagination
+            data-audit-pagination
+            nextDisabled
+            page={10}
+            pages={lastPages}
+          />
+        </div>
+        <div className="min-w-0 overflow-x-auto rounded-md bg-background p-3">
+          <Pagination
+            data-audit-pagination
+            nextDisabled
+            previousDisabled
+            type="simple"
+          />
+        </div>
+      </div>
+    ),
+  },
+  {
+    id: "rtl",
+    title: "RTL",
+    description:
+      "The same matrix with explicit Arabic messages: the caption, controls, and directional arrows all mirror without per-locale overrides.",
+    code: rtlCode,
+    children: (
+      <div dir="rtl" className="w-full min-w-0">
+        <PaginationMatrix direction="rtl" />
+      </div>
+    ),
   },
 ]

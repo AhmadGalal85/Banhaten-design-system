@@ -1,67 +1,185 @@
-import * as React from "react"
-import {
-  ComponentPageHeader,
-  PropertySection,
-  SectionHeader,
-  type Direction,
-} from "./shared/inspector"
-import { RegistryComponentDocs } from "./shared/registry-docs"
-import { Button } from "@/components/ui/button"
+import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
+import type { Direction } from "./shared/inspector"
 import { Textarea } from "@/components/ui/textarea"
-import {
-  textareaDirections,
-  textareaModes,
-  textareaShadowSpecs,
-  textareaStates,
-  textareaTokenNames,
-  type TextareaDirection,
-  type TextareaMode,
-  type TextareaState,
-} from "./shared/specs"
+import { textareaModes, textareaStates } from "./shared/specs"
+
+// Rendered through the shared shell, which appends RegistryComponentDocs
+// (installation, usage, composition, API reference, RTL, live variants).
 
 const textareaDemoTags = [{ label: "Label", removeLabel: "Remove tag" }]
-const textareaDemoRtlTags = [
-  {
-    label: "\u0645\u0644\u0635\u0642",
-    removeLabel: "\u0625\u0632\u0627\u0644\u0629 \u0648\u0633\u0645",
-  },
-]
+const textareaDemoRtlTags = [{ label: "ملصق", removeLabel: "إزالة وسم" }]
 
-function getTextareaDemoProps(
-  direction: TextareaDirection,
-  mode: TextareaMode
-): React.ComponentProps<typeof Textarea> {
-  const isTags = mode === "tags"
-
-  return {
-    bodyText:
-      direction === "rtl"
-        ? "\u062a\u0648\u0641\u0631 \u0628\u0646\u064a\u062a\u0646\u0627 \u0627\u0644\u062a\u062d\u062a\u064a\u0629 \u0627\u0644\u0645\u062a\u0642\u062f\u0645\u0629 \u0644\u0644\u0625\u0633\u062a\u062f\u0644\u0627\u0644 \u0623\u0648\u0642\u0627\u062a \u0627\u0633\u062a\u062c\u0627\u0628\u0629 \u0642\u0635\u064a\u0631\u0629 \u0644\u0644\u063a\u0627\u064a\u0629."
-        : "Our advanced inference infrastructure provides extremely short response.",
-    errorMessage:
-      direction === "rtl" ? "\u0631\u0633\u0627\u0644\u0629 \u062e\u0637\u0623" : "Error message",
-    label: direction === "rtl" ? "\u0645\u0644\u0635\u0642" : "Label",
-    message:
-      direction === "rtl"
-        ? "\u0646\u0635 \u062a\u0648\u0636\u064a\u062d\u064a"
-        : "This is a hint text",
-    optionalText: direction === "rtl" ? "(\u062e\u064a\u0627\u0631\u064a)" : "(Optional)",
-    placeholder:
-      direction === "rtl"
-        ? isTags
-          ? "\u0625\u0636\u0627\u0641\u0629 \u0627\u0644\u0639\u0644\u0627\u0645\u0627\u062a"
-          : "\u0627\u0643\u062a\u0628 \u0627\u0644\u0646\u0635 \u0647\u0646\u0627"
-        : isTags
-          ? "Add tags"
-          : "Type text here",
-    tagInputText: direction === "rtl" ? "\u0628\u0631\u0627\u0646\u062f\u0648..." : "Brando...",
-    tags: isTags
-      ? direction === "rtl"
-        ? textareaDemoRtlTags
-        : textareaDemoTags
-      : undefined,
-  }
+const textareaDemoProps = {
+  bodyText:
+    "Our advanced inference infrastructure provides extremely short response.",
+  errorMessage: "Error message",
+  label: "Label",
+  message: "This is a hint text",
+  optionalText: "(Optional)",
+  placeholder: "Type text here",
+  tagInputText: "Brando...",
 }
+
+const textareaRtlDemoProps = {
+  bodyText:
+    "توفر بنيتنا التحتية المتقدمة للإستدلال أوقات استجابة قصيرة للغاية.",
+  errorMessage: "رسالة خطأ",
+  label: "ملصق",
+  message: "نص توضيحي",
+  optionalText: "(خياري)",
+  placeholder: "اكتب النص هنا",
+  tagInputText: "براندو...",
+}
+
+const tagsPlaceholder = "Add tags"
+const rtlTagsPlaceholder = "إضافة العلامات"
+
+const baseCode = `import { Textarea } from "@/components/ui/textarea"
+
+export function TextareaBase() {
+  return (
+    <Textarea
+      label="Label"
+      message="This is a hint text"
+      placeholder="Type text here"
+    />
+  )
+}`
+
+const demoPropsCode = `const demoProps = {
+  bodyText:
+    "Our advanced inference infrastructure provides extremely short response.",
+  errorMessage: "Error message",
+  label: "Label",
+  message: "This is a hint text",
+  optionalText: "(Optional)",
+  placeholder: "Type text here",
+  tagInputText: "Brando...",
+}`
+
+const statesCode = `${demoPropsCode}
+
+<div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+  <Textarea {...demoProps} state="placeholder" />
+  <Textarea {...demoProps} state="filled" />
+  <Textarea {...demoProps} state="disabled" />
+</div>`
+
+const tagsCode = `const demoTags = [{ label: "Label", removeLabel: "Remove tag" }]
+
+<div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+  <Textarea
+    {...demoProps}
+    placeholder="Add tags"
+    state="placeholder"
+    tags={demoTags}
+    type="tags"
+  />
+  <Textarea
+    {...demoProps}
+    placeholder="Add tags"
+    state="filled"
+    tags={demoTags}
+    type="tags"
+  />
+  <Textarea
+    {...demoProps}
+    placeholder="Add tags"
+    state="disabled"
+    tags={demoTags}
+    type="tags"
+  />
+</div>`
+
+const errorCode = `<div className="grid gap-5 sm:grid-cols-2">
+  <Textarea {...demoProps} hasError state="placeholder" />
+  <Textarea {...demoProps} hasError state="filled" />
+  <Textarea
+    {...demoProps}
+    hasError
+    placeholder="Add tags"
+    state="placeholder"
+    tags={demoTags}
+    type="tags"
+  />
+  <Textarea
+    {...demoProps}
+    hasError
+    placeholder="Add tags"
+    state="filled"
+    tags={demoTags}
+    type="tags"
+  />
+</div>`
+
+const labelCode = `<div className="grid gap-5 sm:grid-cols-2">
+  <Textarea {...demoProps} isRequired />
+  <Textarea {...demoProps} isOptional />
+  <Textarea {...demoProps} hasInformationIcon={false} />
+  <Textarea {...demoProps} hasLabel={false} hasHelperText={false} />
+</div>`
+
+const rtlCode = `const rtlProps = {
+  bodyText:
+    "توفر بنيتنا التحتية المتقدمة للإستدلال أوقات استجابة قصيرة للغاية.",
+  errorMessage: "رسالة خطأ",
+  label: "ملصق",
+  message: "نص توضيحي",
+  optionalText: "(خياري)",
+  placeholder: "اكتب النص هنا",
+  tagInputText: "براندو...",
+}
+const rtlTags = [{ label: "ملصق", removeLabel: "إزالة وسم" }]
+
+<div dir="rtl" className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+  <Textarea {...rtlProps} dir="rtl" state="placeholder" />
+  <Textarea {...rtlProps} dir="rtl" state="filled" />
+  <Textarea {...rtlProps} dir="rtl" state="disabled" />
+  <Textarea {...rtlProps} dir="rtl" hasError state="placeholder" />
+  <Textarea {...rtlProps} dir="rtl" hasError state="filled" />
+  <Textarea
+    {...rtlProps}
+    dir="rtl"
+    placeholder="إضافة العلامات"
+    state="placeholder"
+    tags={rtlTags}
+    type="tags"
+  />
+  <Textarea
+    {...rtlProps}
+    dir="rtl"
+    placeholder="إضافة العلامات"
+    state="filled"
+    tags={rtlTags}
+    type="tags"
+  />
+  <Textarea
+    {...rtlProps}
+    dir="rtl"
+    placeholder="إضافة العلامات"
+    state="disabled"
+    tags={rtlTags}
+    type="tags"
+  />
+  <Textarea
+    {...rtlProps}
+    dir="rtl"
+    hasError
+    placeholder="إضافة العلامات"
+    state="placeholder"
+    tags={rtlTags}
+    type="tags"
+  />
+  <Textarea
+    {...rtlProps}
+    dir="rtl"
+    hasError
+    placeholder="إضافة العلامات"
+    state="filled"
+    tags={rtlTags}
+    type="tags"
+  />
+</div>`
 
 export function TextareaPage({
   direction,
@@ -71,129 +189,217 @@ export function TextareaPage({
   tokens: Record<string, string>
 }) {
   return (
-    <section id="textarea" className="pb-8">
-      <ComponentPageHeader
-        title="Textarea"
-        description="Focused inspection page for Figma node 204:38558: default and tags modes, label and helper text, placeholder, filled, disabled, error, and RTL states."
-      />
-
-      <RegistryComponentDocs componentId="textarea" omitSections={["visualReference"]} />
-
-      
-      <section id="textarea-matrix" className="border-b border-border py-8">
-        <SectionHeader
-          title="Figma Matrix"
-          description="The 24 variants from the component set: default and tags modes across LTR and RTL, including error states where Figma defines them."
-        />
-
-        <div className="mt-5 grid gap-5 xl:grid-cols-2">
-          {textareaDirections.map((item) => (
-            <TextareaMatrixCard key={item.id} direction={item.id} />
-          ))}
-        </div>
-      </section>
-
-          </section>
-  )
-}
-function TextareaMatrixCard({
-  direction,
-}: {
-  direction: TextareaDirection
-}) {
-  return (
-    <div className="min-w-0 rounded-md border border-border bg-card p-4">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <h3 className="text-sm font-semibold">
-            {direction === "rtl" ? "RTL" : "LTR"}
-          </h3>
-          <p className="text-xs text-muted-foreground">
-            Placeholder, filled, disabled, and supported error rows
-          </p>
-        </div>
-      </div>
-
-      <div className="mt-4 grid gap-5">
-        <TextareaMatrixSection direction={direction} hasError={false} />
-        <TextareaMatrixSection direction={direction} hasError />
-      </div>
-    </div>
-  )
-}
-
-function TextareaMatrixSection({
-  direction,
-  hasError,
-}: {
-  direction: TextareaDirection
-  hasError: boolean
-}) {
-  const states = hasError
-    ? textareaStates.filter((item) => item.supportsError)
-    : textareaStates
-
-  return (
-    <div className="grid gap-3">
-      <p className="text-xs font-medium text-muted-foreground">
-        {hasError ? "Error" : "Base"}
-      </p>
-      <div className="grid gap-4">
-        {textareaModes.map((mode) => (
-          <div key={`${direction}-${mode.id}-${hasError}`} className="grid gap-3">
-            <p className="text-xs font-medium">{mode.label}</p>
-            <div className="grid gap-4">
-              {states.map((state) => (
-                <TextareaMatrixPreview
-                  key={`${direction}-${mode.id}-${state.id}-${hasError}`}
-                  direction={direction}
-                  hasError={hasError}
-                  mode={mode.id}
-                  state={state.id}
-                />
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
+    <ComponentDocPage
+      componentId="textarea"
+      title="Textarea"
+      description="Multi-line text control from Figma node 204:38558: default and tags modes, label and helper text, placeholder, filled, disabled, and error states, and bilingual RTL layout."
+      tokens={tokens}
+      base={{
+        children: (
+          <Textarea
+            label="Label"
+            message="This is a hint text"
+            placeholder="Type text here"
+          />
+        ),
+        code: baseCode,
+        description:
+          "A default textarea with a label, hint text, and placeholder. Every alternative below changes one axis of this component.",
+      }}
+      anatomy={{
+        measureSelector: "[data-slot=textarea-surface]",
+        options: [
+          {
+            id: "type",
+            label: "Type",
+            values: textareaModes.map((mode) => ({
+              id: mode.id,
+              label: mode.label,
+            })),
+          },
+          {
+            id: "state",
+            label: "State",
+            values: textareaStates.map((state) => ({
+              id: state.id,
+              label: state.label,
+            })),
+          },
+        ],
+        render: (selection) => (
+          <Textarea
+            bodyText="Body text"
+            placeholder={
+              selection.type === "tags" ? tagsPlaceholder : "Type text here"
+            }
+            state={selection.state as "placeholder" | "filled" | "disabled"}
+            tagInputText="Brando..."
+            tags={selection.type === "tags" ? textareaDemoTags : undefined}
+            type={selection.type as "default" | "tags"}
+          />
+        ),
+      }}
+      alternatives={textareaAlternatives}
+    />
   )
 }
 
-function TextareaMatrixPreview({
-  direction,
-  hasError,
-  mode,
-  state,
-}: {
-  direction: TextareaDirection
-  hasError: boolean
-  mode: TextareaMode
-  state: TextareaState
-}) {
-  return (
-    <div className="grid gap-2">
-      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-        <p className="font-medium">
-          {mode} / {state}
-        </p>
-        <p className="text-muted-foreground">
-          {direction}
-          {hasError ? " / error" : ""}
-        </p>
+const textareaAlternatives: DocAlternative[] = [
+  {
+    id: "states",
+    title: "States",
+    description:
+      "Placeholder, filled, and disabled for the default mode. Disabled swaps the surface and border to the disabled aliases and hides the focus ring.",
+    code: statesCode,
+    children: (
+      <div className="grid w-full gap-5 sm:grid-cols-2 xl:grid-cols-3">
+        <Textarea {...textareaDemoProps} state="placeholder" />
+        <Textarea {...textareaDemoProps} state="filled" />
+        <Textarea {...textareaDemoProps} state="disabled" />
       </div>
-      <div className="min-w-0 overflow-x-auto rounded-md bg-background p-3">
+    ),
+  },
+  {
+    id: "tags",
+    title: "Tags mode",
+    description:
+      "`type=\"tags\"` renders removable chips above a single-line input; chips only appear in the filled and disabled states.",
+    code: tagsCode,
+    children: (
+      <div className="grid w-full gap-5 sm:grid-cols-2 xl:grid-cols-3">
         <Textarea
-          {...getTextareaDemoProps(direction, mode)}
-          dir={direction}
-          hasError={hasError}
-          state={state}
-          type={mode}
+          {...textareaDemoProps}
+          placeholder={tagsPlaceholder}
+          state="placeholder"
+          tags={textareaDemoTags}
+          type="tags"
+        />
+        <Textarea
+          {...textareaDemoProps}
+          placeholder={tagsPlaceholder}
+          state="filled"
+          tags={textareaDemoTags}
+          type="tags"
+        />
+        <Textarea
+          {...textareaDemoProps}
+          placeholder={tagsPlaceholder}
+          state="disabled"
+          tags={textareaDemoTags}
+          type="tags"
         />
       </div>
-    </div>
-  )
-}
-function supportsTextareaError(state: TextareaState) {
-  return state === "placeholder" || state === "filled"
-}
+    ),
+  },
+  {
+    id: "error",
+    title: "Error",
+    description:
+      "`hasError` swaps the border to the danger alias, sets `aria-invalid` on the control, and replaces the hint with the error message. Figma defines it for placeholder and filled only.",
+    code: errorCode,
+    children: (
+      <div className="grid w-full gap-5 sm:grid-cols-2">
+        <Textarea {...textareaDemoProps} hasError state="placeholder" />
+        <Textarea {...textareaDemoProps} hasError state="filled" />
+        <Textarea
+          {...textareaDemoProps}
+          hasError
+          placeholder={tagsPlaceholder}
+          state="placeholder"
+          tags={textareaDemoTags}
+          type="tags"
+        />
+        <Textarea
+          {...textareaDemoProps}
+          hasError
+          placeholder={tagsPlaceholder}
+          state="filled"
+          tags={textareaDemoTags}
+          type="tags"
+        />
+      </div>
+    ),
+  },
+  {
+    id: "label-and-helper",
+    title: "Label and helper",
+    description:
+      "Required marker, optional suffix, the label information icon, and the bare surface with both the label and helper row removed.",
+    code: labelCode,
+    children: (
+      <div className="grid w-full gap-5 sm:grid-cols-2">
+        <Textarea {...textareaDemoProps} isRequired />
+        <Textarea {...textareaDemoProps} isOptional />
+        <Textarea {...textareaDemoProps} hasInformationIcon={false} />
+        <Textarea
+          {...textareaDemoProps}
+          hasHelperText={false}
+          hasLabel={false}
+        />
+      </div>
+    ),
+  },
+  {
+    id: "rtl",
+    title: "RTL",
+    description:
+      "The full Arabic matrix: default and tags modes across placeholder, filled, disabled, and the supported error rows, all mirrored from logical properties.",
+    code: rtlCode,
+    children: (
+      <div dir="rtl" className="grid w-full gap-5 sm:grid-cols-2 xl:grid-cols-3">
+        <Textarea {...textareaRtlDemoProps} dir="rtl" state="placeholder" />
+        <Textarea {...textareaRtlDemoProps} dir="rtl" state="filled" />
+        <Textarea {...textareaRtlDemoProps} dir="rtl" state="disabled" />
+        <Textarea
+          {...textareaRtlDemoProps}
+          dir="rtl"
+          hasError
+          state="placeholder"
+        />
+        <Textarea {...textareaRtlDemoProps} dir="rtl" hasError state="filled" />
+        <Textarea
+          {...textareaRtlDemoProps}
+          dir="rtl"
+          placeholder={rtlTagsPlaceholder}
+          state="placeholder"
+          tags={textareaDemoRtlTags}
+          type="tags"
+        />
+        <Textarea
+          {...textareaRtlDemoProps}
+          dir="rtl"
+          placeholder={rtlTagsPlaceholder}
+          state="filled"
+          tags={textareaDemoRtlTags}
+          type="tags"
+        />
+        <Textarea
+          {...textareaRtlDemoProps}
+          dir="rtl"
+          placeholder={rtlTagsPlaceholder}
+          state="disabled"
+          tags={textareaDemoRtlTags}
+          type="tags"
+        />
+        <Textarea
+          {...textareaRtlDemoProps}
+          dir="rtl"
+          hasError
+          placeholder={rtlTagsPlaceholder}
+          state="placeholder"
+          tags={textareaDemoRtlTags}
+          type="tags"
+        />
+        <Textarea
+          {...textareaRtlDemoProps}
+          dir="rtl"
+          hasError
+          placeholder={rtlTagsPlaceholder}
+          state="filled"
+          tags={textareaDemoRtlTags}
+          type="tags"
+        />
+      </div>
+    ),
+  },
+]

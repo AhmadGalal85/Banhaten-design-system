@@ -1,19 +1,17 @@
-import * as React from "react"
+import { RocketIcon } from "lucide-react"
 
-import { Button } from "@/components/ui/button"
 import {
   Banner,
   type BannerColor,
   type BannerContent,
-  type BannerDirection,
   type BannerSize,
   type BannerType,
 } from "@/banban-components/Banner"
 import { BannerBoard } from "@/banban-components/BannerBoard"
 import {
-  PropertySection,
-  SectionHeader,
-} from "../../playground/shared"
+  ComponentDocPage,
+  type DocAlternative,
+} from "../shared/component-doc-page"
 import { MatrixFrame } from "./shared"
 
 const bannerTypes: BannerType[] = [
@@ -25,23 +23,311 @@ const bannerTypes: BannerType[] = [
 const bannerSizes: BannerSize[] = ["floating", "full-width"]
 const bannerColors: BannerColor[] = ["brand", "grey", "brand-light"]
 const bannerContents: BannerContent[] = ["title", "title-description"]
-const bannerDirections: BannerDirection[] = ["ltr", "rtl"]
+
+const bannerCopy = {
+  actionLabel: "Button",
+  ariaLabel: "Announcement banner",
+  closeLabel: "Dismiss banner",
+  description: "Discover the Latest Updates in Our New Release",
+  inputAriaLabel: "Banner input",
+  inputPlaceholder: "Placeholder",
+  linkLabel: "Link button",
+  title: "Big news!",
+}
+
+const rtlBannerCopy = {
+  actionLabel: "تطبيق",
+  ariaLabel: "شريط إعلان",
+  closeLabel: "إغلاق",
+  description: "اكتشف آخر التحديثات في إصدارنا الجديد",
+  inputAriaLabel: "حقل البانر",
+  inputPlaceholder: "النص",
+  linkLabel: "الرابط",
+  title: "أخبار مهمة!",
+}
+
+const baseCode = `import { Banner } from "@/components/ui/expanded/Banner"
+
+export function BannerBase() {
+  return (
+    <Banner
+      ariaLabel="Announcement banner"
+      closeLabel="Dismiss banner"
+      linkLabel="Link button"
+      title="Big news!"
+    />
+  )
+}`
+
+const typesCode = `<div className="grid w-full gap-4">
+  <Banner {...bannerCopy} type="slim" />
+  <Banner {...bannerCopy} type="single-action-inline" />
+  <Banner {...bannerCopy} type="single-action" />
+  <Banner {...bannerCopy} type="input" />
+</div>`
+
+const sizesCode = `<div className="grid w-full gap-4">
+  <Banner {...bannerCopy} size="floating" type="single-action" />
+  <Banner {...bannerCopy} size="full-width" type="single-action" />
+</div>`
+
+const colorsCode = `<div className="grid w-full gap-4">
+  <Banner {...bannerCopy} color="brand" type="single-action-inline" />
+  <Banner {...bannerCopy} color="grey" type="single-action-inline" />
+  <Banner {...bannerCopy} color="brand-light" type="single-action-inline" />
+</div>`
+
+const contentCode = `<div className="grid w-full gap-4">
+  <Banner {...bannerCopy} content="title" type="single-action" />
+  <Banner {...bannerCopy} content="title-description" type="single-action" />
+</div>`
+
+const iconsCode = `<div className="grid w-full gap-4">
+  <Banner {...bannerCopy} type="single-action-inline" />
+  <Banner
+    {...bannerCopy}
+    color="grey"
+    icon={
+      <RocketIcon
+        aria-hidden="true"
+        className="ds-banner__icon"
+        strokeWidth="var(--bh-icon-stroke-210)"
+      />
+    }
+    type="single-action-inline"
+  />
+  <Banner
+    {...bannerCopy}
+    color="brand-light"
+    showIcon={false}
+    type="single-action-inline"
+  />
+</div>`
+
+const rtlCode = `<div dir="rtl" className="grid w-full gap-4">
+  <Banner {...rtlBannerCopy} dir="rtl" type="slim" />
+  <Banner
+    {...rtlBannerCopy}
+    content="title-description"
+    dir="rtl"
+    type="single-action-inline"
+  />
+  <Banner {...rtlBannerCopy} color="grey" dir="rtl" type="single-action" />
+  <Banner {...rtlBannerCopy} color="brand-light" dir="rtl" type="input" />
+</div>`
+
+const matrixCode = `import { BannerBoard } from "@/components/ui/expanded/BannerBoard"
+
+<MatrixFrame label="Banner matrix">
+  <BannerBoard />
+</MatrixFrame>`
 
 export default function BannerPage() {
   return (
-    <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-8">
-      
-      <section>
-        <SectionHeader
-          title="Banner Matrix"
-          description="Slim, action, inline-action, input, floating, full-width, brand, grey, brand-light, and RTL banner states."
-        />
-        <div className="mt-5">
-          <MatrixFrame label="Banner matrix">
-            <BannerBoard />
-          </MatrixFrame>
-        </div>
-      </section>
-    </div>
+    <ComponentDocPage
+      componentId="banner"
+      title="Banner"
+      description="Full-bleed announcement surface: slim, inline-action, single-action, and input types across floating and full-width sizes, three brand colors, title and description content, and bilingual RTL layout."
+      base={{
+        children: (
+          <Banner
+            ariaLabel="Announcement banner"
+            closeLabel="Dismiss banner"
+            linkLabel="Link button"
+            title="Big news!"
+          />
+        ),
+        code: baseCode,
+        description:
+          "A floating brand banner carrying a title, an inline link, and a dismiss control. Everything below varies one axis of this component.",
+      }}
+      anatomy={{
+        options: [
+          {
+            id: "type",
+            label: "Type",
+            values: bannerTypes.map((type) => ({ id: type, label: type })),
+          },
+          {
+            id: "size",
+            label: "Size",
+            values: bannerSizes.map((size) => ({ id: size, label: size })),
+          },
+          {
+            id: "color",
+            label: "Color",
+            values: bannerColors.map((color) => ({ id: color, label: color })),
+          },
+          {
+            id: "content",
+            label: "Content",
+            values: bannerContents.map((content) => ({
+              id: content,
+              label: content,
+            })),
+          },
+        ],
+        render: (selection) => (
+          <Banner
+            actionLabel="Button"
+            ariaLabel="Banner anatomy"
+            closeLabel="Dismiss banner"
+            color={selection.color as BannerColor}
+            content={selection.content as BannerContent}
+            description="Update"
+            inputAriaLabel="Banner input"
+            inputPlaceholder="Placeholder"
+            linkLabel="Link"
+            size={selection.size as BannerSize}
+            title="Big news!"
+            type={selection.type as BannerType}
+          />
+        ),
+      }}
+      alternatives={bannerAlternatives}
+    />
   )
 }
+
+const bannerAlternatives: DocAlternative[] = [
+  {
+    id: "types",
+    title: "Types",
+    description:
+      "Slim keeps a link affordance inline, single-action-inline promotes it to a button, single-action moves the button into a trailing group, and input pairs a field with the action.",
+    code: typesCode,
+    children: (
+      <div className="grid w-full gap-4">
+        {bannerTypes.map((type) => (
+          <Banner key={type} {...bannerCopy} type={type} />
+        ))}
+      </div>
+    ),
+  },
+  {
+    id: "sizes",
+    title: "Sizes",
+    description:
+      "Floating rounds its corners and picks up the component shadow; full-width squares off so the banner can sit flush against an app frame.",
+    code: sizesCode,
+    children: (
+      <div className="grid w-full gap-4">
+        {bannerSizes.map((size) => (
+          <Banner
+            key={size}
+            {...bannerCopy}
+            size={size}
+            type="single-action"
+          />
+        ))}
+      </div>
+    ),
+  },
+  {
+    id: "colors",
+    title: "Colors",
+    description:
+      "Brand inverts the content color on a solid brand surface, grey adds a subtle border on a muted surface, and brand-light tints the surface while keeping default content.",
+    code: colorsCode,
+    children: (
+      <div className="grid w-full gap-4">
+        {bannerColors.map((color) => (
+          <Banner
+            key={color}
+            {...bannerCopy}
+            color={color}
+            type="single-action-inline"
+          />
+        ))}
+      </div>
+    ),
+  },
+  {
+    id: "content",
+    title: "Content",
+    description:
+      "Title renders a single message line; title-description splits the message into a semibold title and a regular description joined by a middot separator.",
+    code: contentCode,
+    children: (
+      <div className="grid w-full gap-4">
+        {bannerContents.map((content) => (
+          <Banner
+            key={content}
+            {...bannerCopy}
+            content={content}
+            type="single-action"
+          />
+        ))}
+      </div>
+    ),
+  },
+  {
+    id: "icons",
+    title: "Icons",
+    description:
+      "The leading megaphone is the default, `icon` swaps in any glyph that inherits the banner content color, and `showIcon={false}` removes the slot entirely.",
+    code: iconsCode,
+    children: (
+      <div className="grid w-full gap-4">
+        <Banner {...bannerCopy} type="single-action-inline" />
+        <Banner
+          {...bannerCopy}
+          color="grey"
+          icon={
+            <RocketIcon
+              aria-hidden="true"
+              className="ds-banner__icon"
+              strokeWidth="var(--bh-icon-stroke-210)"
+            />
+          }
+          type="single-action-inline"
+        />
+        <Banner
+          {...bannerCopy}
+          color="brand-light"
+          showIcon={false}
+          type="single-action-inline"
+        />
+      </div>
+    ),
+  },
+  {
+    id: "rtl",
+    title: "RTL",
+    description:
+      "Arabic copy mirrors the icon side, the inline action, the input group, and the dismiss control with no per-locale overrides.",
+    code: rtlCode,
+    children: (
+      <div dir="rtl" className="grid w-full gap-4">
+        <Banner {...rtlBannerCopy} dir="rtl" type="slim" />
+        <Banner
+          {...rtlBannerCopy}
+          content="title-description"
+          dir="rtl"
+          type="single-action-inline"
+        />
+        <Banner {...rtlBannerCopy} color="grey" dir="rtl" type="single-action" />
+        <Banner
+          {...rtlBannerCopy}
+          color="brand-light"
+          dir="rtl"
+          type="input"
+        />
+      </div>
+    ),
+  },
+  {
+    id: "matrix",
+    title: "Figma parity matrix",
+    description:
+      "Every Figma Banner node rendered from the shipped component: all types, sizes, colors, content modes, and both directions on one board.",
+    code: matrixCode,
+    children: (
+      <div className="w-full min-w-0">
+        <MatrixFrame label="Banner matrix">
+          <BannerBoard />
+        </MatrixFrame>
+      </div>
+    ),
+  },
+]

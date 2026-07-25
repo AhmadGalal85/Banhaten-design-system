@@ -13,6 +13,7 @@ Use these docs with the live playground.
 - [Release Policy](./release-policy.md): stability tiers, versioning, deprecation, and launch gates.
 - [Roadmap](./roadmap.md): explicitly deferred product-specific components and promotion gates.
 - [Launch Comparison](./launch-comparison-shadcn.md): the complete shadcn/ui benchmark, remediation register, and deliberate differences.
+- [Component Docs Pattern](./component-docs-pattern.md): the Base / Anatomy / Alternatives shape every playground component page follows.
 - [Components](./components/README.md): component markdown catalog.
 - [Icon System](./icons.md): icon guidance and explorer notes.
 
