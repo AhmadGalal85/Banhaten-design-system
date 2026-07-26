@@ -18,6 +18,71 @@ const backgroundIds = fs
   )
   .sort((left, right) => left.localeCompare(right))
 
+test.describe("alert", () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto("/#alert")
+    await expect(page.getByRole("heading", { level: 1, name: "Alert" })).toBeVisible()
+  })
+
+  test("keeps expanded spacing invariant as copy wraps", async ({ page }) => {
+    const measure = (caseId: string) =>
+      page
+        .locator(`[data-alert-spacing-case="${caseId}"]`)
+        .evaluate((element) => {
+          const icon = element.querySelector<HTMLElement>('[data-slot="alert-icon"]')
+          const title = element.querySelector<HTMLElement>('[data-slot="alert-title"]')
+          const description = element.querySelector<HTMLElement>(
+            '[data-slot="alert-description"]'
+          )
+          const actions = element.querySelector<HTMLElement>(
+            '[data-slot="alert-actions"]'
+          )
+
+          if (!icon || !title || !description || !actions) {
+            throw new Error("Expanded alert anatomy is incomplete")
+          }
+
+          const rootRect = element.getBoundingClientRect()
+          const iconRect = icon.getBoundingClientRect()
+          const titleRect = title.getBoundingClientRect()
+          const descriptionRect = description.getBoundingClientRect()
+          const actionsRect = actions.getBoundingClientRect()
+          const titleLineHeight = Number.parseFloat(
+            getComputedStyle(title).lineHeight
+          )
+
+          return {
+            actionsToBottom: rootRect.bottom - actionsRect.bottom,
+            height: rootRect.height,
+            messageToActions: actionsRect.top - descriptionRect.bottom,
+            scrollOverflow: element.scrollHeight - element.clientHeight,
+            titleIconTop: titleRect.top - iconRect.top,
+            titleLines: titleRect.height / titleLineHeight,
+            width: rootRect.width,
+          }
+        })
+
+    const [singleLine, twoLine, multilineTitle, rtl] = await Promise.all([
+      measure("single-line-message"),
+      measure("two-line-message"),
+      measure("multiline-title"),
+      measure("rtl-message"),
+    ])
+
+    for (const result of [singleLine, twoLine, multilineTitle, rtl]) {
+      expect(result.titleIconTop).toBeCloseTo(0, 1)
+      expect(result.messageToActions).toBeCloseTo(12, 1)
+      expect(result.actionsToBottom).toBeCloseTo(20, 1)
+      expect(result.scrollOverflow).toBe(0)
+    }
+
+    expect(twoLine.height).toBeGreaterThan(singleLine.height)
+    expect(multilineTitle.height).toBeGreaterThan(singleLine.height)
+    expect(multilineTitle.titleLines).toBeGreaterThan(1)
+    expect(multilineTitle.width).toBeCloseTo(singleLine.width, 1)
+  })
+})
+
 test.describe("popover", () => {
   test.beforeEach(async ({ page }) => {
     await page.goto("/#popover")

@@ -61,6 +61,16 @@ const layoutsCode = `<div className="grid gap-4">
     status="info"
     title="A new report is available"
   />
+  <Alert
+    actions={[
+      { label: "View details", onClick: openReport },
+      { label: "Dismiss", onClick: dismissAlert },
+    ]}
+    description="Review the maintenance details."
+    isExpandable
+    status="neutral"
+    title="A scheduled platform maintenance update requires your immediate attention before continuing"
+  />
 </div>`
 
 const actionsCode = `<div className="grid gap-4">
@@ -286,7 +296,20 @@ const alertAlternatives: DocAlternative[] = [
     children: (
       <div className="grid gap-4">
         <AlertPreview data-audit-alert status="info" />
-        <AlertPreview data-audit-alert isExpandable status="info" />
+        <AlertPreview
+          data-alert-spacing-case="single-line-message"
+          data-audit-alert
+          isExpandable
+          status="info"
+        />
+        <Alert
+          actions={alertPreviewActions}
+          data-alert-spacing-case="multiline-title"
+          description="Review the maintenance details."
+          isExpandable
+          status="neutral"
+          title="A scheduled platform maintenance update requires your immediate attention before continuing"
+        />
       </div>
     ),
   },
@@ -307,6 +330,7 @@ const alertAlternatives: DocAlternative[] = [
         />
         <Alert
           data-audit-alert
+          data-alert-spacing-case="two-line-message"
           actions={[
             { label: "Update payment", onClick: noop },
             { label: "Contact support", onClick: noop },
@@ -330,6 +354,7 @@ const alertAlternatives: DocAlternative[] = [
       <div dir="rtl" className="grid gap-4">
         <Alert
           actions={rtlAlertPreviewActions}
+          data-alert-spacing-case="rtl-message"
           data-audit-alert
           dir="rtl"
           description={rtlDescription}
