@@ -2,6 +2,12 @@ import * as React from "react"
 import { CheckIcon, CopyIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
+import {
+  TabsContent,
+  TabsList,
+  TabsRoot,
+  TabsTrigger,
+} from "@/components/ui/tabs"
 import { SectionHeader } from "./inspector"
 
 export type ApiTableRow = {
@@ -85,26 +91,11 @@ export function DocsExampleCard({
   title: string
 }) {
   const [view, setView] = React.useState<"preview" | "code">(defaultView)
-  const generatedId = React.useId()
-  const previewTabId = `${generatedId}-preview-tab`
-  const codeTabId = `${generatedId}-code-tab`
-  const panelId = `${generatedId}-panel`
 
-  function handleTabKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
-    if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return
-    event.preventDefault()
-    const nextView =
-      event.key === "Home"
-        ? "preview"
-        : event.key === "End"
-          ? "code"
-          : view === "preview"
-            ? "code"
-            : "preview"
-    setView(nextView)
-    window.requestAnimationFrame(() => {
-      document.getElementById(nextView === "preview" ? previewTabId : codeTabId)?.focus()
-    })
+  function handleViewChange(nextView: string) {
+    if (nextView === "preview" || nextView === "code") {
+      setView(nextView)
+    }
   }
 
   return (
@@ -112,69 +103,37 @@ export function DocsExampleCard({
       id={id}
       className="min-w-0 overflow-hidden rounded-lg border border-border bg-background"
     >
-      <div className="flex flex-wrap items-start justify-between gap-3 border-b border-border px-4 py-4">
-        <div className="min-w-0">
-          <h3 className="text-sm font-semibold">{title}</h3>
-          <p className="mt-1 text-sm leading-6 text-muted-foreground">
-            {description}
-          </p>
-        </div>
-        <div
-          aria-label={`${title} view`}
-          className="flex shrink-0 items-center gap-1 rounded-md border border-border bg-muted p-1"
-          role="tablist"
-          onKeyDown={handleTabKeyDown}
-        >
-          <Button
-            aria-controls={panelId}
-            aria-selected={view === "preview"}
-            id={previewTabId}
-            role="tab"
+      <TabsRoot value={view} onValueChange={handleViewChange}>
+        <div className="flex flex-wrap items-start justify-between gap-3 border-b border-border px-4 py-4">
+          <div className="min-w-0">
+            <h3 className="text-sm font-semibold">{title}</h3>
+            <p className="mt-1 text-sm leading-6 text-muted-foreground">
+              {description}
+            </p>
+          </div>
+          <TabsList
+            aria-label={`${title} view`}
             size="xs"
-            tabIndex={view === "preview" ? 0 : -1}
-            type="button"
-            variant={view === "preview" ? "default" : "ghost"}
-            onClick={() => setView("preview")}
+            variant="segment"
           >
-            Preview
-          </Button>
-          <Button
-            aria-controls={panelId}
-            aria-selected={view === "code"}
-            id={codeTabId}
-            role="tab"
-            size="xs"
-            tabIndex={view === "code" ? 0 : -1}
-            type="button"
-            variant={view === "code" ? "default" : "ghost"}
-            onClick={() => setView("code")}
-          >
-            Code
-          </Button>
+            <TabsTrigger value="preview">Preview</TabsTrigger>
+            <TabsTrigger value="code">Code</TabsTrigger>
+          </TabsList>
         </div>
-      </div>
 
-      {view === "preview" ? (
-        <div
-          aria-labelledby={previewTabId}
-          className="flex min-h-40 items-center justify-center overflow-auto p-4 md:p-6"
-          id={panelId}
-          role="tabpanel"
-          tabIndex={0}
+        <TabsContent
+          className="!mt-0 flex min-h-40 items-center justify-center overflow-auto p-4 md:p-6"
+          value="preview"
         >
           {children}
-        </div>
-      ) : (
-        <div
-          aria-labelledby={codeTabId}
-          className="p-4"
-          id={panelId}
-          role="tabpanel"
-          tabIndex={0}
+        </TabsContent>
+        <TabsContent
+          className="!mt-0 p-4"
+          value="code"
         >
           <CodeBlock code={code} />
-        </div>
-      )}
+        </TabsContent>
+      </TabsRoot>
     </article>
   )
 }

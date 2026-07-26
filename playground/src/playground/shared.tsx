@@ -1,7 +1,5 @@
 import * as React from "react"
-import { CheckIcon, CopyIcon } from "lucide-react"
 
-import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { shadowSpecs } from "../button-spec"
 
@@ -14,57 +12,15 @@ export function ComponentPageHeader({
   title: string
   description: string
 }) {
-  const [copied, setCopied] = React.useState(false)
-
-  const copyPageUrl = async () => {
-    try {
-      if (window.navigator.clipboard?.writeText) {
-        await window.navigator.clipboard.writeText(window.location.href)
-      } else {
-        const textarea = document.createElement("textarea")
-        textarea.value = window.location.href
-        textarea.setAttribute("readonly", "")
-        textarea.style.position = "fixed"
-        textarea.style.opacity = "0"
-        document.body.append(textarea)
-        textarea.select()
-        document.execCommand("copy")
-        textarea.remove()
-      }
-    } catch {
-      return
-    }
-
-    setCopied(true)
-    window.setTimeout(() => setCopied(false), 1600)
-  }
-
   return (
     <div className="mb-10 border-b border-border pb-8">
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div className="min-w-0">
-          <h1 className="text-3xl font-semibold tracking-normal md:text-4xl">
-            {title}
-          </h1>
-          <p dir="auto" className="mt-3 max-w-3xl text-base leading-7 text-muted-foreground">
-            {description}
-          </p>
-        </div>
-        <Button
-          className="shrink-0"
-          onClick={copyPageUrl}
-          size="sm"
-          type="button"
-          variant="ghost"
-          aria-label={copied ? "Page link copied" : "Copy page link"}
-        >
-          {copied ? (
-            <CheckIcon data-icon="inline-start" />
-          ) : (
-            <CopyIcon data-icon="inline-start" />
-          )}
-          {copied ? "Link copied" : "Copy page link"}
-        </Button>
+      <div className="min-w-0">
+        <h1 className="text-3xl font-semibold tracking-normal md:text-4xl">
+          {title}
+        </h1>
+        <p dir="auto" className="mt-3 max-w-3xl text-base leading-7 text-muted-foreground">
+          {description}
+        </p>
       </div>
     </div>
   )
