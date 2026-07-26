@@ -19,12 +19,20 @@ const overviewCode = `<div className="grid gap-4">
   <Alert status="danger" title="Payment failed" />
   <Alert status="success" title="Changes saved" />
   <Alert
+    actions={[
+      { label: "Review details", onClick: openAlertDetails },
+      { label: "Dismiss", onClick: dismissAlert },
+    ]}
     description="Update it before the next billing attempt."
     isExpandable
     status="warning"
     title="Payment method expires soon"
   />
   <Alert
+    actions={[
+      { label: "عرض التفاصيل", onClick: openAlertDetails },
+      { label: "متابعة", onClick: continueFlow },
+    ]}
     description="يمكنك مراجعة التفاصيل أو المتابعة من لوحة التحكم."
     dir="rtl"
     isExpandable
@@ -44,6 +52,10 @@ const statusesCode = `<div className="grid gap-4">
 const layoutsCode = `<div className="grid gap-4">
   <Alert status="info" title="A new report is available" />
   <Alert
+    actions={[
+      { label: "View report", onClick: openReport },
+      { label: "Dismiss", onClick: dismissAlert },
+    ]}
     description="View the report from your dashboard."
     isExpandable
     status="info"
@@ -73,6 +85,10 @@ const actionsCode = `<div className="grid gap-4">
 
 const rtlCode = `<div dir="rtl" className="grid gap-4">
   <Alert
+    actions={[
+      { label: "عرض التفاصيل", onClick: openAlertDetails },
+      { label: "متابعة", onClick: continueFlow },
+    ]}
     description="يمكنك مراجعة التفاصيل أو المتابعة من لوحة التحكم."
     dir="rtl"
     isExpandable
@@ -92,7 +108,16 @@ const rtlCode = `<div dir="rtl" className="grid gap-4">
   />
 </div>`
 
-const matrixCode = `<div className="relative" data-alert-matrix style={{ height: 2332, width: 1472 }}>
+const matrixCode = `const ltrActions = [
+  { label: "View details", onClick: openAlertDetails },
+  { label: "Dismiss", onClick: dismissAlert },
+]
+const rtlActions = [
+  { label: "عرض التفاصيل", onClick: openAlertDetails },
+  { label: "متابعة", onClick: continueFlow },
+]
+
+<div className="relative" data-alert-matrix style={{ height: 2332, width: 1472 }}>
   {alertMatrixItems.map((item) => (
     <div
       key={item.id}
@@ -104,6 +129,18 @@ const matrixCode = `<div className="relative" data-alert-matrix style={{ height:
       style={{ height: item.height, left: item.x, top: item.y, width: item.width }}
     >
       <Alert
+        actions={
+          item.isExpandable
+            ? item.dir === "rtl"
+              ? rtlActions
+              : ltrActions
+            : undefined
+        }
+        description={
+          item.isExpandable
+            ? alertCopy[item.status].description
+            : undefined
+        }
         dir={item.dir}
         isExpandable={item.isExpandable}
         status={item.status}
@@ -116,6 +153,18 @@ const matrixCode = `<div className="relative" data-alert-matrix style={{ height:
 const rtlTitle = "تم حفظ التغييرات"
 const rtlDescription =
   "يمكنك مراجعة التفاصيل أو المتابعة من لوحة التحكم."
+
+function noop() {}
+
+const alertPreviewActions = [
+  { label: "View details", onClick: noop },
+  { label: "Dismiss", onClick: noop },
+]
+
+const rtlAlertPreviewActions = [
+  { label: "عرض التفاصيل", onClick: noop },
+  { label: "متابعة", onClick: noop },
+]
 
 export function AlertPage({
   direction,
@@ -171,6 +220,13 @@ export function AlertPage({
 
           return (
             <Alert
+              actions={
+                expandable
+                  ? rtl
+                    ? rtlAlertPreviewActions
+                    : alertPreviewActions
+                  : undefined
+              }
               description={
                 expandable
                   ? rtl
@@ -273,6 +329,7 @@ const alertAlternatives: DocAlternative[] = [
     children: (
       <div dir="rtl" className="grid gap-4">
         <Alert
+          actions={rtlAlertPreviewActions}
           data-audit-alert
           dir="rtl"
           description={rtlDescription}
@@ -352,8 +409,6 @@ const alertAlternatives: DocAlternative[] = [
   },
 ]
 
-function noop() {}
-
 const alertPreviewCopy: Record<AlertStatus, { description: string; title: string }> = {
   danger: {
     description: "Review the payment details and try again.",
@@ -378,6 +433,7 @@ const alertPreviewCopy: Record<AlertStatus, { description: string; title: string
 }
 
 function AlertPreview({
+  actions,
   dir,
   isExpandable,
   status = "neutral",
@@ -387,6 +443,9 @@ function AlertPreview({
     return (
       <Alert
         {...props}
+        actions={
+          actions ?? (isExpandable ? rtlAlertPreviewActions : undefined)
+        }
         description={isExpandable ? rtlDescription : undefined}
         dir={dir}
         isExpandable={isExpandable}
@@ -400,6 +459,7 @@ function AlertPreview({
   return (
     <Alert
       {...props}
+      actions={actions ?? (isExpandable ? alertPreviewActions : undefined)}
       description={isExpandable ? copy.description : undefined}
       dir={dir}
       isExpandable={isExpandable}

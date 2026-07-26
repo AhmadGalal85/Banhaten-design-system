@@ -6,6 +6,10 @@ export function AlertDemo() {
       <Alert status="danger" title="Payment failed" />
       <Alert status="success" title="Changes saved" />
       <Alert
+        actions={[
+          { label: "Review details", onClick: noop },
+          { label: "Dismiss", onClick: noop },
+        ]}
         description="Update the payment method before the next billing attempt."
         isExpandable
         status="warning"
@@ -13,12 +17,18 @@ export function AlertDemo() {
       />
       <div dir="rtl">
         <Alert
-          description="\u064a\u0645\u0643\u0646\u0643 \u0645\u0631\u0627\u062c\u0639\u0629 \u0627\u0644\u062a\u0641\u0627\u0635\u064a\u0644 \u0645\u0646 \u0644\u0648\u062d\u0629 \u0627\u0644\u062a\u062d\u0643\u0645."
+          actions={[
+            { label: "عرض التفاصيل", onClick: noop },
+            { label: "متابعة", onClick: noop },
+          ]}
+          description="يمكنك مراجعة التفاصيل أو المتابعة من لوحة التحكم."
           isExpandable
           status="info"
-          title="\u062a\u0645 \u062a\u062d\u062f\u064a\u062b \u062d\u0633\u0627\u0628\u0643"
+          title="تم تحديث حسابك"
         />
       </div>
     </div>
   )
 }
+
+function noop() {}

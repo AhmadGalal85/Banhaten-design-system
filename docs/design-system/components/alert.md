@@ -18,13 +18,19 @@ The implementation covers the Alert matrix from Figma:
 
 ```tsx
 <Alert status="danger" title="Unable to save" />
-<Alert status="success" isExpandable dir="rtl" title="تم الحفظ" />
+<Alert
+  actions={[{ label: "عرض التفاصيل", onClick: openDetails }]}
+  status="success"
+  isExpandable
+  dir="rtl"
+  title="تم الحفظ"
+/>
 ```
 
 | Prop | Default |
 | --- | --- |
 | `status` | `neutral` |
-| `isExpandable` | `false` |
+| `isExpandable` | `false`; requires at least one visible action |
 | `dir` | inherited |
 | `title` | none |
 | `description` | none |
@@ -39,10 +45,12 @@ The implementation covers the Alert matrix from Figma:
 
 - Compact alerts are `470px` wide and `56px` tall with `16px` padding.
 - Expandable alerts are `500px` wide with `20px 16px` padding.
+- `isExpandable` falls back to the compact layout when no action is visible.
 - Compact rows use `8px` radius; expandable rows use `10px` radius.
 - Status icons and close controls are `20px`; the close glyph is `16px`.
 - Compact content uses `8px` between icon and title.
 - Expandable content uses `12px` between icon, copy, close, and action rows.
+- Expanded action rows stay anchored `20px` from the block-end edge.
 - Titles use `15px / 24px` medium text.
 - Descriptions use `14px / 20px` regular text at `80%` opacity.
 
