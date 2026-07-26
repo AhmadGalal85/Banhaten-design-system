@@ -31,11 +31,18 @@ type RegistryComponent = RegistryExportComponent & {
   examples?: string[]
   files: RegistryExportFile[]
   parts: string[]
+  props?: Record<string, RegistryComponentProp>
   registryDependencies?: string[]
   rtl?: Record<string, string | boolean>
   status?: string
   supportedExports: RegistrySupportedExportModule[]
   [key: string]: unknown
+}
+
+type RegistryComponentProp = {
+  default: boolean | null | number | string
+  description: string
+  type: string
 }
 
 type RegistryIndex = {
@@ -225,7 +232,7 @@ export function RegistryComponentDocs({
         <DocsSection
           id={`${componentId}-api`}
           title="API Reference"
-          description="Reference the exhaustive runtime exports by module, composition anatomy, supported values, dependencies, files, and RTL behavior exposed by the registry entry."
+          description="Reference machine-readable props and defaults, exhaustive runtime exports by module, composition anatomy, supported values, dependencies, files, and RTL behavior exposed by the registry entry."
         >
           <div className="grid gap-8">
             <div className="min-w-0">
@@ -587,6 +594,12 @@ function getApiRows(_componentId: string, component: RegistryComponent) {
       defaultValue: "-",
       description: getComponentParts(component).join(", "),
     },
+    ...Object.entries(component.props ?? {}).map(([name, prop]) => ({
+      name,
+      type: prop.type,
+      defaultValue: formatRegistryPropDefault(prop.default),
+      description: prop.description,
+    })),
   ]
 
   for (const key of capabilityKeys) {
@@ -625,6 +638,10 @@ function getApiRows(_componentId: string, component: RegistryComponent) {
   }
 
   return rows
+}
+
+function formatRegistryPropDefault(value: RegistryComponentProp["default"]) {
+  return value === null ? "null" : String(value)
 }
 
 function getRtlRows(component: RegistryComponent) {

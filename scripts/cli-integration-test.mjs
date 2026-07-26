@@ -109,6 +109,14 @@ export default defineConfig({
     "search --json must index supported runtime exports outside anatomy parts"
   )
 
+  const propSearchJson = JSON.parse(
+    (await runCli("search", "hasLeadingIcon", "--json")).stdout
+  )
+  assert.ok(
+    propSearchJson.matches.some((component) => component.name === "input"),
+    "search --json must index machine-readable component props"
+  )
+
   const menubarDocsJson = JSON.parse(
     (await runCli("docs", "menubar", "--json")).stdout
   )
@@ -124,6 +132,20 @@ export default defineConfig({
     menubarDocsJson.parts.includes("Menubar"),
     "docs --json must keep anatomy parts distinct from supported exports"
   )
+
+  const inputDocsJson = JSON.parse(
+    (await runCli("docs", "input", "--json")).stdout
+  )
+  assert.equal(inputDocsJson.props.hasLeadingIcon.type, "boolean")
+  assert.equal(inputDocsJson.props.hasLeadingIcon.default, false)
+  assert.equal(inputDocsJson.props.hasInformationIcon.default, false)
+
+  const selectDocsJson = JSON.parse(
+    (await runCli("docs", "select", "--json")).stdout
+  )
+  assert.equal(selectDocsJson.props.hasLeadingIcon.default, false)
+  assert.equal(selectDocsJson.props.hasTrailingIcon.default, false)
+  assert.equal(selectDocsJson.props.expandIcon.default, "chevron-down")
 
   const docsResult = await runCli("docs", "button")
   assert.match(docsResult.stdout, /Install: npx banhaten add button/)

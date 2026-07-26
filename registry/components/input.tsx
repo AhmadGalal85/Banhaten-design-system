@@ -68,16 +68,17 @@ type InputCommonProps = InputNativeProps & {
   errorMessage?: React.ReactNode
   hasHelperText?: boolean
   hasInformationIcon?: boolean
+  hasLeadingIcon?: boolean
   hasLabel?: boolean
   isOptional?: boolean
   isRequired?: boolean
   label?: React.ReactNode
-  leadingIcon?: React.ReactNode
+  leadingIcon?: React.ReactNode | false
   message?: React.ReactNode
   optionalText?: React.ReactNode
   size?: InputSize
   state?: InputVisualState
-  trailingIcon?: React.ReactNode
+  trailingIcon?: React.ReactNode | false
   valueText?: string
   variant?: InputVariant
   dir?: "ltr" | "rtl" | "auto"
@@ -260,7 +261,8 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
       disabled,
       errorMessage,
       hasHelperText,
-      hasInformationIcon = true,
+      hasInformationIcon,
+      hasLeadingIcon,
       hasLabel,
       id,
       inlineLeadingAddon,
@@ -320,6 +322,15 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
     const shouldRenderHelperText =
       hasHelperText ?? hasRenderableContent(helperText)
     const selectedTags = getInputTags({ kind, tags })
+    const shouldShowLeadingIcon =
+      shouldRenderLeadingIcon(kind) &&
+      leadingIcon !== false &&
+      (hasLeadingIcon ?? hasRenderableContent(leadingIcon))
+    const shouldShowInformationIcon = shouldRenderInfoIcon(
+      kind,
+      trailingIcon !== false &&
+        (hasInformationIcon ?? hasRenderableContent(trailingIcon))
+    )
 
     function focusInput() {
       if (!isDisabled) inputRef.current?.focus()
@@ -391,7 +402,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
             })}
 
             <span data-slot="input-content" className={cn(inputContent({ size }))}>
-              {shouldRenderLeadingIcon(kind) ? (
+              {shouldShowLeadingIcon ? (
                 <InputLeadingIcon disabled={isDisabled} icon={leadingIcon} />
               ) : null}
 
@@ -430,7 +441,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
                 </InputInlineAddon>
               ) : null}
 
-              {shouldRenderInfoIcon(kind, hasInformationIcon) ? (
+              {shouldShowInformationIcon ? (
                 <InputInfoIcon
                   disabled={isDisabled}
                   invalid={isInvalid}
@@ -588,7 +599,7 @@ function InputLeadingIcon({
         disabled && "text-[var(--bh-content-disabled)]"
       )}
     >
-      {icon || (
+      {icon ?? (
         <AtSignIcon
           aria-hidden="true"
           className="size-[var(--bh-input-icon-size)]"
@@ -619,7 +630,7 @@ function InputInfoIcon({
         disabled && "text-[var(--bh-content-disabled)]"
       )}
     >
-      {icon || (
+      {icon ?? (
         <InfoIcon
           aria-hidden="true"
           className="size-[var(--bh-input-info-icon-size)]"

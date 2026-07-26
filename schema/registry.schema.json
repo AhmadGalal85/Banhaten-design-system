@@ -69,6 +69,12 @@
           "minItems": 1,
           "items": { "type": "string", "minLength": 1 }
         },
+        "props": {
+          "description": "Machine-readable public prop behavior, including rendered defaults for optional visual slots.",
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": { "$ref": "#/$defs/componentProp" }
+        },
         "rtl": {
           "type": "object",
           "minProperties": 1,
@@ -128,6 +134,18 @@
     "componentPartName": {
       "type": "string",
       "pattern": "^[A-Z][A-Za-z0-9_$]*$"
+    },
+    "componentProp": {
+      "type": "object",
+      "required": ["type", "default", "description"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "type": "string", "minLength": 1 },
+        "default": {
+          "type": ["string", "number", "boolean", "null"]
+        },
+        "description": { "type": "string", "minLength": 1 }
+      }
     },
     "supportedExportModule": {
       "type": "object",

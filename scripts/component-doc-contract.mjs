@@ -16,6 +16,10 @@ export function registryContractBlock(component) {
     ["supportedExports", formatSupportedExportModules(component.supportedExports)],
     ["parts", component.parts],
     ["registryDependencies", component.registryDependencies ?? []],
+    ...Object.entries(component.props ?? {}).map(([name, prop]) => [
+      `props.${name}`,
+      [formatComponentProp(prop)],
+    ]),
     ...capabilityKeys
       .filter((key) => Array.isArray(component[key]) && component[key].length > 0)
       .map((key) => [key, component[key]]),
@@ -42,4 +46,16 @@ function formatSupportedExportModules(modules = []) {
   return modules.map(
     (module) => `${module.source}: ${module.values.join(", ")}`
   )
+}
+
+function formatComponentProp(prop) {
+  return `${escapeTableCell(prop.type)}; default ${formatDefaultValue(prop.default)}; ${escapeTableCell(prop.description)}`
+}
+
+function formatDefaultValue(value) {
+  return value === null ? "null" : JSON.stringify(value)
+}
+
+function escapeTableCell(value) {
+  return String(value).replaceAll("|", "\\|")
 }

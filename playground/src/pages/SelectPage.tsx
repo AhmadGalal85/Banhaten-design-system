@@ -269,7 +269,7 @@ export function SelectPage({
       }}
       anatomy={{
         description:
-          "Measured from the trigger button, the only inline root of the select. The leading and trailing icon slots are turned off here so the expand icon and the value run can be read separately.",
+          "Measured from the trigger button, the only inline root of the select. Optional leading and trailing icon slots are absent by default so the expand icon and value run can be read separately.",
         measureSelector: "[data-slot=select-trigger]",
         options: [
           {

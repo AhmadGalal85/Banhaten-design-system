@@ -133,7 +133,7 @@ type SelectProps = Omit<React.ComponentProps<"div">, "children" | "dir"> & {
   isOptional?: boolean
   isRequired?: boolean
   label?: React.ReactNode
-  leadingIcon?: React.ReactNode
+  leadingIcon?: React.ReactNode | false
   onOpenChange?: (open: boolean) => void
   onTriggerClick?: React.MouseEventHandler<HTMLButtonElement>
   onValueChange?: (value: string) => void
@@ -158,7 +158,7 @@ type SelectProps = Omit<React.ComponentProps<"div">, "children" | "dir"> & {
     | "value"
     | "variant"
   >
-  trailingIcon?: React.ReactNode
+  trailingIcon?: React.ReactNode | false
   value?: React.ReactNode
   variant?: SelectVariant
 }
@@ -174,8 +174,8 @@ const Select = React.forwardRef<HTMLDivElement, SelectProps>(function Select({
   hasHelperText,
   hasInformationIcon = false,
   hasLabel,
-  hasLeadingIcon = true,
-  hasTrailingIcon = true,
+  hasLeadingIcon,
+  hasTrailingIcon,
   helperText,
   isOptional = false,
   isRequired = false,
@@ -210,6 +210,12 @@ const Select = React.forwardRef<HTMLDivElement, SelectProps>(function Select({
   const shouldRenderLabel = hasLabel ?? hasRenderableContent(selectedLabel)
   const shouldRenderHelperText =
     hasHelperText ?? hasRenderableContent(selectedHelper)
+  const shouldShowLeadingIcon =
+    leadingIcon !== false &&
+    (hasLeadingIcon ?? hasRenderableContent(leadingIcon))
+  const shouldShowTrailingIcon =
+    trailingIcon !== false &&
+    (hasTrailingIcon ?? hasRenderableContent(trailingIcon))
   const shouldRenderMenu = React.Children.count(children) > 0
   const selectId = triggerId || generatedId
   const helperId = `${selectId}-helper`
@@ -254,12 +260,20 @@ const Select = React.forwardRef<HTMLDivElement, SelectProps>(function Select({
               aria-invalid={isError || undefined}
               expandIcon={expandIcon}
               id={selectId}
-              leadingIcon={hasLeadingIcon ? leadingIcon : false}
+              leadingIcon={
+                shouldShowLeadingIcon
+                  ? (leadingIcon ?? <SelectIcon name="user" />)
+                  : false
+              }
               onClick={onTriggerClick}
               placeholder={selectedPlaceholder}
               size={size}
               state={triggerVisualState}
-              trailingIcon={hasTrailingIcon ? trailingIcon : false}
+              trailingIcon={
+                shouldShowTrailingIcon
+                  ? (trailingIcon ?? <SelectIcon name="info" />)
+                  : false
+              }
               value={selectedValue}
               variant={variant}
               className={triggerClassName}
@@ -512,12 +526,12 @@ const SelectTrigger = React.forwardRef<HTMLButtonElement, SelectTriggerProps>(
           data-slot="select-trigger-main"
           className="flex min-w-0 flex-1 items-center gap-[var(--bh-select-content-gap)]"
         >
-          {leadingIcon !== false ? (
+          {hasRenderableContent(leadingIcon) ? (
             <span
               data-slot="select-leading-icon"
               className="flex size-[var(--bh-select-icon-slot-size)] shrink-0 items-center justify-center text-[var(--bh-select-trigger-icon-color)] group-data-[state=disabled]/select-trigger:text-[var(--bh-content-disabled)] [&_svg:not([class*='size-'])]:size-[var(--bh-select-icon-size)]"
             >
-              {leadingIcon ?? <SelectIcon name="user" />}
+              {leadingIcon}
             </span>
           ) : null}
 
@@ -541,12 +555,12 @@ const SelectTrigger = React.forwardRef<HTMLButtonElement, SelectTriggerProps>(
           </span>
         </span>
 
-        {trailingIcon !== false ? (
+        {hasRenderableContent(trailingIcon) ? (
           <span
             data-slot="select-trailing-icon"
             className="flex size-[var(--bh-select-icon-slot-size)] shrink-0 items-center justify-center text-[var(--bh-select-trigger-icon-color)] group-data-[state=disabled]/select-trigger:text-[var(--bh-content-disabled)] [&_svg:not([class*='size-'])]:size-[var(--bh-select-icon-size)]"
           >
-            {trailingIcon ?? <SelectIcon name="info" />}
+            {trailingIcon}
           </span>
         ) : null}
 

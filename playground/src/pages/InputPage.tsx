@@ -166,7 +166,7 @@ const iconsCode = `import { CreditCardIcon, SearchIcon } from "lucide-react"
     state="filled"
     trailingIcon={<CreditCardIcon aria-hidden="true" />}
   />
-  <Input {...demoProps} hasInformationIcon={false} state="filled" />
+  <Input {...demoProps} hasLeadingIcon hasInformationIcon state="filled" />
   <Input {...demoProps} kind="shortcut" shortcut="⌘K" />
 </div>`
 
@@ -380,9 +380,9 @@ const inputAlternatives: DocAlternative[] = [
   },
   {
     id: "icons",
-    title: "Icons and shortcut",
+    title: "Optional icons and shortcut",
     description:
-      "The leading and trailing icon slots take any node, the information icon can be dropped, and the shortcut kind renders a tokenized key chip.",
+      "Custom icon nodes enable their slots, the explicit booleans restore the built-in icons, and the shortcut kind renders a tokenized key chip.",
     code: iconsCode,
     children: (
       <div className="grid w-full gap-5 sm:grid-cols-2">
@@ -397,7 +397,8 @@ const inputAlternatives: DocAlternative[] = [
         />
         <Input
           {...getInputDemoProps("ltr", "default")}
-          hasInformationIcon={false}
+          hasInformationIcon
+          hasLeadingIcon
           state="filled"
         />
         <Input

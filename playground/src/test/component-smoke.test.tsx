@@ -165,7 +165,7 @@ import {
   ResizablePanelGroup,
 } from "@/components/ui/resizable"
 import { ScrollArea } from "@/components/ui/scroll-area"
-import { Select, SelectMenuItem } from "@/components/ui/select"
+import { Select, SelectMenuItem, SelectTrigger } from "@/components/ui/select"
 import {
   Sheet,
   SheetBody,
@@ -348,7 +348,12 @@ const coreCases: SmokeCase[] = [
   {
     name: "Alert",
     renderCase: (direction) => (
-      <Alert dir={direction} isExpandable status="warning" />
+      <Alert
+        actions={[{ label: "Review", onClick: () => undefined }]}
+        dir={direction}
+        isExpandable
+        status="warning"
+      />
     ),
   },
   {
@@ -1371,6 +1376,156 @@ it("Card and Alert production defaults do not invent product content or actions"
   expect(alert).toHaveAttribute("role", "status")
   expect(alert?.querySelector('[data-slot="alert-title"]')).toBeNull()
   expect(alert?.querySelector("button")).toBeNull()
+})
+
+it("Input optional icon slots default off, infer custom nodes, and preserve false", () => {
+  const { container, rerender } = render(<Input aria-label="Project name" />)
+
+  expect(container.querySelector('[data-slot="input-leading-icon"]')).toBeNull()
+  expect(container.querySelector('[data-slot="input-info-icon"]')).toBeNull()
+
+  rerender(
+    <Input
+      aria-label="Project name"
+      leadingIcon={<span data-testid="custom-input-leading" />}
+      trailingIcon={<span data-testid="custom-input-trailing" />}
+    />
+  )
+
+  expect(container.querySelector('[data-slot="input-leading-icon"]')).toContainElement(
+    screen.getByTestId("custom-input-leading")
+  )
+  expect(container.querySelector('[data-slot="input-info-icon"]')).toContainElement(
+    screen.getByTestId("custom-input-trailing")
+  )
+
+  rerender(
+    <Input
+      aria-label="Project name"
+      hasInformationIcon
+      hasLeadingIcon
+    />
+  )
+
+  expect(container.querySelector('[data-slot="input-leading-icon"]')).toBeInTheDocument()
+  expect(container.querySelector('[data-slot="input-info-icon"]')).toBeInTheDocument()
+
+  rerender(
+    <Input
+      aria-label="Project name"
+      hasInformationIcon
+      hasLeadingIcon
+      leadingIcon={false}
+      trailingIcon={false}
+    />
+  )
+
+  expect(container.querySelector('[data-slot="input-leading-icon"]')).toBeNull()
+  expect(container.querySelector('[data-slot="input-info-icon"]')).toBeNull()
+})
+
+it("Select keeps only its expand affordance by default and preserves false", () => {
+  const { container, rerender } = render(<Select value="Ahmed Galal" />)
+
+  expect(container.querySelector('[data-slot="select-leading-icon"]')).toBeNull()
+  expect(container.querySelector('[data-slot="select-trailing-icon"]')).toBeNull()
+  expect(container.querySelector('[data-slot="select-expand-icon"]')).toBeInTheDocument()
+
+  rerender(
+    <Select
+      leadingIcon={<span data-testid="custom-select-leading" />}
+      trailingIcon={<span data-testid="custom-select-trailing" />}
+      value="Ahmed Galal"
+    />
+  )
+
+  expect(container.querySelector('[data-slot="select-leading-icon"]')).toContainElement(
+    screen.getByTestId("custom-select-leading")
+  )
+  expect(container.querySelector('[data-slot="select-trailing-icon"]')).toContainElement(
+    screen.getByTestId("custom-select-trailing")
+  )
+
+  rerender(
+    <Select hasLeadingIcon hasTrailingIcon value="Ahmed Galal" />
+  )
+
+  expect(container.querySelector('[data-slot="select-leading-icon"]')).toBeInTheDocument()
+  expect(container.querySelector('[data-slot="select-trailing-icon"]')).toBeInTheDocument()
+
+  rerender(
+    <Select
+      hasLeadingIcon
+      hasTrailingIcon
+      leadingIcon={false}
+      trailingIcon={false}
+      value="Ahmed Galal"
+    />
+  )
+
+  expect(container.querySelector('[data-slot="select-leading-icon"]')).toBeNull()
+  expect(container.querySelector('[data-slot="select-trailing-icon"]')).toBeNull()
+
+  rerender(<SelectTrigger value="Ahmed Galal" />)
+
+  expect(container.querySelector('[data-slot="select-leading-icon"]')).toBeNull()
+  expect(container.querySelector('[data-slot="select-trailing-icon"]')).toBeNull()
+  expect(container.querySelector('[data-slot="select-expand-icon"]')).toBeInTheDocument()
+})
+
+it("Alert only expands when at least one action is visible", () => {
+  const action = { label: "Review details", onClick: vi.fn() }
+  const { container, rerender } = render(
+    <Alert
+      description="Review the payment details."
+      isExpandable
+      title="Payment failed"
+    />
+  )
+
+  let alert = container.querySelector('[data-slot="alert"]')
+  expect(alert).toHaveAttribute("data-expandable", "false")
+  expect(alert?.querySelector('[data-slot="alert-description"]')).toBeNull()
+
+  rerender(
+    <Alert
+      actions={[action]}
+      description="Review the payment details."
+      isExpandable
+      title="Payment failed"
+    />
+  )
+
+  alert = container.querySelector('[data-slot="alert"]')
+  expect(alert).toHaveAttribute("data-expandable", "true")
+  expect(alert).toHaveClass("items-stretch")
+  expect(alert?.querySelector('[data-slot="alert-main"]')).toHaveClass(
+    "items-stretch"
+  )
+  expect(alert?.querySelector('[data-slot="alert-copy"]')).not.toHaveClass(
+    "justify-center"
+  )
+  expect(alert?.querySelector('[data-slot="alert-info"]')).toHaveClass("flex-none")
+  expect(alert?.querySelector('[data-slot="alert-actions"]')).toHaveClass("mt-auto")
+  expect(alert?.querySelector('[data-slot="alert-description"]')).toHaveTextContent(
+    "Review the payment details."
+  )
+  expect(screen.getByRole("button", { name: "Review details" })).toBeInTheDocument()
+
+  rerender(
+    <Alert
+      actions={[action]}
+      description="Review the payment details."
+      isExpandable
+      showActions={false}
+      title="Payment failed"
+    />
+  )
+
+  expect(container.querySelector('[data-slot="alert"]')).toHaveAttribute(
+    "data-expandable",
+    "false"
+  )
 })
 
 it("ConfirmModal renders alert-dialog semantics and safe actions", async () => {

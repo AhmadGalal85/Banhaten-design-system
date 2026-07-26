@@ -37,6 +37,11 @@ export function searchComponents(registry, positionals, runtimeOptions) {
         ...(component.parts || []),
         ...getSupportedExportNames(component),
         ...(component.registryDependencies || []),
+        ...Object.entries(component.props || {}).flatMap(([name, prop]) => [
+          name,
+          prop.type,
+          prop.description,
+        ]),
       ]
         .filter(Boolean)
         .join(" ")
@@ -84,6 +89,7 @@ export async function showComponentDocs(registry, packageRoot, positionals, runt
     files: component.files || [],
     examples: component.examples || [],
     parts: component.parts || [],
+    props: component.props || {},
     supportedExports: component.supportedExports || [],
     tokens: component.tokens || [],
     rtl: component.rtl || null,

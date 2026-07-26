@@ -53,6 +53,38 @@
       ]
     }
   ],
+  "props": {
+    "hasInformationIcon": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows an information icon beside the field label."
+    },
+    "hasLeadingIcon": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows the default user leading icon when no leadingIcon is supplied."
+    },
+    "leadingIcon": {
+      "type": "React.ReactNode | false",
+      "default": null,
+      "description": "Supplies and enables a custom leading icon; false always removes the leading slot."
+    },
+    "hasTrailingIcon": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows the default information trailing icon when no trailingIcon is supplied."
+    },
+    "trailingIcon": {
+      "type": "React.ReactNode | false",
+      "default": null,
+      "description": "Supplies and enables a custom trailing icon; false always removes the trailing slot."
+    },
+    "expandIcon": {
+      "type": "React.ReactNode | false",
+      "default": "chevron-down",
+      "description": "Uses the default expand chevron when omitted, accepts a replacement node, and hides the slot when false."
+    }
+  },
   "variants": [
     "default",
     "soft"

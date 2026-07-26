@@ -29,6 +29,28 @@
       ]
     }
   ],
+  "props": {
+    "hasLeadingIcon": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows the default at-sign leading icon when no leadingIcon is supplied."
+    },
+    "leadingIcon": {
+      "type": "React.ReactNode | false",
+      "default": null,
+      "description": "Supplies and enables a custom leading icon; false always removes the leading slot."
+    },
+    "hasInformationIcon": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows the default information icon at the end of supported input kinds."
+    },
+    "trailingIcon": {
+      "type": "React.ReactNode | false",
+      "default": null,
+      "description": "Supplies and enables a custom trailing icon; false always removes the information slot."
+    }
+  },
   "kinds": [
     "default",
     "shortcut",

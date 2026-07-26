@@ -15,6 +15,8 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 ### Changed
 
 - Production components no longer invent demo content, fake actions, or fixed sample dates.
+- Input and Select no longer invent optional leading, information, or trailing icons when those props are omitted; explicit flags retain the previous built-in adornments.
+- Registry component metadata now publishes machine-readable prop types, rendered defaults, and descriptions for optional visual slots.
 - Registry component token metadata is generated from source references.
 - Pagination, OTP, Carousel, Alert, and Toast direction behavior now resolves from explicit props, provider context, or the nearest document boundary.
 

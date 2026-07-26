@@ -9,13 +9,21 @@ Input is the text-entry field primitive for forms, filters, search, numeric entr
 <Input state="error" label="Amount" message="Enter a valid amount" />
 ```
 
-| Prop | Values |
-| --- | --- |
-| `kind` | `default`, `shortcut`, `add-on`, `inline-add-on`, `tags`, `inline-tags`, `trailing-dropdown`, `leading-dropdown`, `quantity`, `quantity-2`, `trailing-button`, `leading-button` |
-| `variant` | `default`, `soft` |
-| `size` | `md`, `lg` |
-| `state` | `default`, `filled`, `error`, `disabled` |
-| `label`, `message` | `ReactNode` |
+| Prop | Type / values | Default | Notes |
+| --- | --- | --- | --- |
+| `kind` | `default`, `shortcut`, `add-on`, `inline-add-on`, `tags`, `inline-tags`, `trailing-dropdown`, `leading-dropdown`, `quantity`, `quantity-2`, `trailing-button`, `leading-button` | `default` | Selects the input composition. |
+| `variant` | `default`, `soft` | `default` | Selects the input surface. |
+| `size` | `md`, `lg` | `lg` | Selects the control height. |
+| `state` | `default`, `filled`, `error`, `disabled` | `default` | Selects the visual state. |
+| `label`, `message` | `ReactNode` | `null` | Their presence enables the corresponding text rows unless explicitly disabled. |
+| `hasLeadingIcon` | `boolean` | `false` | Set true to show the default at-sign icon. |
+| `leadingIcon` | `ReactNode \| false` | `null` | A node enables the leading slot; false always removes it. |
+| `hasInformationIcon` | `boolean` | `false` | Set true to show the default information icon. |
+| `trailingIcon` | `ReactNode \| false` | `null` | A node enables the trailing slot; false always removes it. |
+
+## Migration
+
+Input no longer adds the default at-sign or information icon when their props are omitted. Add `hasLeadingIcon` or `hasInformationIcon` to retain either previous default, or supply a custom `leadingIcon` or `trailingIcon` to enable that slot. Explicit `false` always removes the corresponding slot.
 
 ## Token Contract
 
@@ -58,6 +66,10 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 | `supportedExports` | `components/input-content.ts: getInputDefaultValue, getInputHelperText, getInputPlaceholder, getInputTags, inputCopy`, `components/input.tsx: Input, inputContent, inputControl, inputRoot, inputSurface` |
 | `parts` | `Input` |
 | `registryDependencies` | None |
+| `props.hasLeadingIcon` | `boolean; default false; Shows the default at-sign leading icon when no leadingIcon is supplied.` |
+| `props.leadingIcon` | `React.ReactNode \| false; default null; Supplies and enables a custom leading icon; false always removes the leading slot.` |
+| `props.hasInformationIcon` | `boolean; default false; Shows the default information icon at the end of supported input kinds.` |
+| `props.trailingIcon` | `React.ReactNode \| false; default null; Supplies and enables a custom trailing icon; false always removes the information slot.` |
 | `kinds` | `default`, `shortcut`, `add-on`, `inline-add-on`, `tags`, `inline-tags`, `trailing-dropdown`, `leading-dropdown`, `quantity`, `quantity-2`, `trailing-button`, `leading-button` |
 | `sizes` | `md`, `lg` |
 | `states` | `default`, `filled`, `error`, `disabled` |

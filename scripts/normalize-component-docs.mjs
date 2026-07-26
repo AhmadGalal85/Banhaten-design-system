@@ -112,16 +112,27 @@ function sectionBody(section, componentId, component) {
 
 function apiSection(componentId, component) {
   const parts = component.parts?.length ? component.parts : [pascalCase(componentId)];
-  const capabilityRows = capabilityKeys(component)
-    .map((key) => `| \`${key}\` | ${component[key].map((value) => `\`${value}\``).join(", ")} |`)
-    .join("\n");
+  const contractRows = [
+    ...Object.entries(component.props ?? {}).map(
+      ([name, prop]) =>
+        `| \`${name}\` | \`${escapeTableCell(prop.type)}\` | \`${formatDefaultValue(prop.default)}\` | ${escapeTableCell(prop.description)} |`
+    ),
+    ...capabilityKeys(component).map(
+      (key) =>
+        `| \`${key}\` | ${component[key].map((value) => `\`${value}\``).join(", ")} | - | Supported values |`
+    ),
+  ].join("\n");
 
   return [
     supportedExportsSummary(component),
     `Documented composition parts: ${parts.map((part) => `\`${part}\``).join(", ")}.`,
     "",
-    capabilityRows
-      ? ["| Contract | Values |", "| --- | --- |", capabilityRows].join("\n")
+    contractRows
+      ? [
+          "| Contract | Type / values | Default | Description |",
+          "| --- | --- | --- | --- |",
+          contractRows,
+        ].join("\n")
       : "Use the live registry docs for the generated API table and source-backed examples.",
   ].join("\n");
 }
@@ -203,6 +214,14 @@ function supportedExportsSummary(component) {
   return `Supported runtime exports: ${exports
     .map((exportName) => `\`${exportName}\``)
     .join(", ")}.`;
+}
+
+function formatDefaultValue(value) {
+  return value === null ? "null" : String(value);
+}
+
+function escapeTableCell(value) {
+  return String(value).replaceAll("|", "\\|");
 }
 
 function pascalCase(value) {
