@@ -1498,15 +1498,18 @@ it("Alert only expands when at least one action is visible", () => {
 
   alert = container.querySelector('[data-slot="alert"]')
   expect(alert).toHaveAttribute("data-expandable", "true")
-  expect(alert).toHaveClass("items-stretch")
+  expect(alert).toHaveClass("items-start")
+  expect(alert).not.toHaveClass("h-[var(--bh-alert-expanded-height)]")
   expect(alert?.querySelector('[data-slot="alert-main"]')).toHaveClass(
-    "items-stretch"
+    "items-start"
   )
   expect(alert?.querySelector('[data-slot="alert-copy"]')).not.toHaveClass(
     "justify-center"
   )
   expect(alert?.querySelector('[data-slot="alert-info"]')).toHaveClass("flex-none")
-  expect(alert?.querySelector('[data-slot="alert-actions"]')).toHaveClass("mt-auto")
+  expect(alert?.querySelector('[data-slot="alert-actions"]')).not.toHaveClass(
+    "mt-auto"
+  )
   expect(alert?.querySelector('[data-slot="alert-description"]')).toHaveTextContent(
     "Review the payment details."
   )

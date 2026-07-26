@@ -36,7 +36,7 @@ const alertVariants = cva(
         false:
           "h-[var(--bh-alert-compact-height)] w-[var(--bh-alert-compact-width)] items-center gap-[var(--bh-space-xl-12)] rounded-[var(--bh-alert-compact-radius)] p-[var(--bh-alert-compact-padding)]",
         true:
-          "h-[var(--bh-alert-expanded-height)] w-[var(--bh-alert-expanded-width)] items-stretch gap-[var(--bh-space-xl-12)] rounded-[var(--bh-alert-expanded-radius)] px-[var(--bh-alert-expanded-padding-x)] py-[var(--bh-alert-expanded-padding-y)]",
+          "w-[var(--bh-alert-expanded-width)] items-start gap-[var(--bh-space-xl-12)] rounded-[var(--bh-alert-expanded-radius)] px-[var(--bh-alert-expanded-padding-x)] py-[var(--bh-alert-expanded-padding-y)]",
       },
     },
     defaultVariants: {
@@ -139,7 +139,6 @@ const Alert = React.forwardRef<HTMLElement, AlertProps>(function Alert(
       role={resolvedRole}
       className={cn(
         alertVariants({ status: resolvedStatus, isExpandable: expanded }),
-        expanded && resolvedDirection === "rtl" && "h-[var(--bh-alert-expanded-rtl-height)]",
         expanded &&
           resolvedDirection === "ltr" &&
           resolvedStatus === "neutral" &&
@@ -153,7 +152,7 @@ const Alert = React.forwardRef<HTMLElement, AlertProps>(function Alert(
         className={cn(
           "flex flex-[1_0_0] min-w-0",
           expanded
-            ? "items-stretch gap-[var(--bh-space-xl-12)]"
+            ? "items-start gap-[var(--bh-space-xl-12)]"
             : "items-center gap-[var(--bh-space-md-8)]"
         )}
       >
@@ -203,7 +202,7 @@ const Alert = React.forwardRef<HTMLElement, AlertProps>(function Alert(
           </div>
 
           {expanded && visibleActions.length > 0 && (
-            <AlertActions actions={visibleActions} className="mt-auto" />
+            <AlertActions actions={visibleActions} />
           )}
         </div>
       </div>
@@ -229,18 +228,13 @@ const Alert = React.forwardRef<HTMLElement, AlertProps>(function Alert(
 
 function AlertActions({
   actions,
-  className,
 }: {
   actions: AlertAction[]
-  className?: string
 }) {
   return (
     <div
       data-slot="alert-actions"
-      className={cn(
-        "flex shrink-0 items-center gap-[var(--bh-space-3xl-16)]",
-        className
-      )}
+      className="flex shrink-0 items-center gap-[var(--bh-space-3xl-16)]"
     >
       {actions.map((action, index) => (
         <button
