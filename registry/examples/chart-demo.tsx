@@ -24,7 +24,7 @@ export function ChartDemo() {
           dataKey="revenue"
           type="monotone"
           stroke="var(--color-revenue)"
-          strokeWidth={2}
+          strokeWidth="var(--bh-icon-stroke-200)"
           dot={false}
         />
       </LineChart>
