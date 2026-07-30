@@ -19,12 +19,12 @@ export function CommandDemo() {
         <CommandEmpty>No results found.</CommandEmpty>
         <CommandGroup heading="Pages">
           <CommandItem value="profile">
-            <UserIcon className="size-4" />
+            <UserIcon className="size-[var(--bh-space-3xl-16)]" />
             Profile
             <CommandShortcut>⌘P</CommandShortcut>
           </CommandItem>
           <CommandItem value="docs">
-            <FileTextIcon className="size-4" />
+            <FileTextIcon className="size-[var(--bh-space-3xl-16)]" />
             Docs
             <CommandShortcut>⌘D</CommandShortcut>
           </CommandItem>
@@ -32,7 +32,7 @@ export function CommandDemo() {
         <CommandSeparator />
         <CommandGroup heading="Actions">
           <CommandItem value="settings">
-            <SettingsIcon className="size-4" />
+            <SettingsIcon className="size-[var(--bh-space-3xl-16)]" />
             Settings
           </CommandItem>
         </CommandGroup>
