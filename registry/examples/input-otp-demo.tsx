@@ -2,8 +2,8 @@ import { InputOTP } from "@/components/ui/input-otp"
 
 export function InputOTPDemo() {
   return (
-    <div className="grid gap-6">
-      <div className="flex flex-wrap items-start gap-6">
+    <div className="grid gap-[var(--bh-space-5xl-24)]">
+      <div className="flex flex-wrap items-start gap-[var(--bh-space-5xl-24)]">
         <InputOTP
           label="Verification code"
           message="Enter the code from your authenticator."
@@ -27,7 +27,7 @@ export function InputOTPDemo() {
         />
       </div>
 
-      <div className="flex flex-wrap items-start gap-6">
+      <div className="flex flex-wrap items-start gap-[var(--bh-space-5xl-24)]">
         <InputOTP
           defaultValue="482159"
           label="Masked code"
@@ -52,7 +52,7 @@ export function InputOTPDemo() {
         />
       </div>
 
-      <div dir="rtl" className="flex flex-wrap items-start gap-6">
+      <div dir="rtl" className="flex flex-wrap items-start gap-[var(--bh-space-5xl-24)]">
         <InputOTP
           defaultValue="482159"
           dir="rtl"
