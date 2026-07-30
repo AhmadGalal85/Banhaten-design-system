@@ -46,7 +46,7 @@ function HomeIcon() {
 
 function Breadcrumbs({ items, label }: { items: PageHeaderBreadcrumb[]; label?: string }) {
   return (
-    <nav aria-label={label} className="ds-page-header__breadcrumbs" data-node-id="1134:39921">
+    <nav aria-label={label} className="ds-page-header__breadcrumbs">
       <ol>
         {items.map((item, index) => {
           const isLast = index === items.length - 1;
@@ -122,32 +122,32 @@ export function PageHeader({
   const showIcon = icon !== false;
 
   return (
-    <header className={classes("ds-page-header", className)} data-node-id="1154:2816" dir={dir}>
+    <header className={classes("ds-page-header", className)} dir={dir}>
       {breadcrumbItems.length > 0 && <Breadcrumbs items={breadcrumbItems} label={breadcrumbLabel} />}
 
-      <div className="ds-page-header__section" data-node-id="1134:40171">
-        <div className="ds-page-header__topline" data-node-id="1134:40048">
-          <div className="ds-page-header__copy" data-node-id="1134:40046">
-            <div className="ds-page-header__heading-row" data-node-id="1136:40843">
-              <div className="ds-page-header__heading-main" data-node-id="1157:13000">
+      <div className="ds-page-header__section">
+        <div className="ds-page-header__topline">
+          <div className="ds-page-header__copy">
+            <div className="ds-page-header__heading-row">
+              <div className="ds-page-header__heading-main">
                 {showIcon && <span className="ds-page-header__icon">{icon ?? <HomeIcon />}</span>}
-                {title && <h1 data-node-id="1134:39780">{title}</h1>}
+                {title && <h1>{title}</h1>}
               </div>
               {metaInfo && (
-                <span className="ds-page-header__meta" data-node-id="1134:40045">
+                <span className="ds-page-header__meta">
                   {metaInfo}
                 </span>
               )}
             </div>
             {description && (
-              <p className="ds-page-header__description" data-node-id="1136:40842">
+              <p className="ds-page-header__description">
                 {description}
               </p>
             )}
           </div>
 
           {actionItems.length > 0 && (
-            <div className="ds-page-header__actions" data-node-id="1156:2489">
+            <div className="ds-page-header__actions">
               {actionItems.map((action, index) => (
                 <Action action={action} key={`${action.label}-${index}`} />
               ))}
