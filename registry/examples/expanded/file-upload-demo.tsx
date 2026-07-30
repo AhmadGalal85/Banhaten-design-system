@@ -37,7 +37,7 @@ const uploadFiles: FileUploadFile[] = [
 
 export function FileUploadDemo() {
   return (
-    <div className="grid items-start gap-5 xl:grid-cols-2">
+    <div className="grid items-start gap-[var(--bh-space-4xl-20)] xl:grid-cols-2">
       <FileUpload
         files={uploadFiles}
         multiple
