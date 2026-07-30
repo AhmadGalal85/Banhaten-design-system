@@ -8,7 +8,7 @@ export function ResizableDemo() {
   return (
     <ResizablePanelGroup
       direction="horizontal"
-      className="h-48 rounded-xl border border-[var(--bh-border-subtle)]"
+      className="h-[var(--bh-space-14xl-192)] rounded-xl border border-[var(--bh-border-subtle)]"
     >
       <ResizablePanel defaultSize={35}>
         <div className="flex size-full items-center justify-center text-sm">Sidebar</div>
