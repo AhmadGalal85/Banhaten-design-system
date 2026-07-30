@@ -17,21 +17,21 @@ const radioCardRtlDemoProps = {
 
 export function RadioCardDemo() {
   return (
-    <div className="grid gap-6">
-      <div className="flex flex-wrap items-start gap-4">
+    <div className="grid gap-[var(--bh-space-5xl-24)]">
+      <div className="flex flex-wrap items-start gap-[var(--bh-space-3xl-16)]">
         <RadioCard {...radioCardDemoProps} type="with-icon" />
         <RadioCard {...radioCardDemoProps} type="icon-radio-right" />
         <RadioCard {...radioCardDemoProps} type="icon-radio-left" />
         <RadioCard {...radioCardDemoProps} type="radio-label" />
       </div>
 
-      <div className="flex flex-wrap items-start gap-4">
+      <div className="flex flex-wrap items-start gap-[var(--bh-space-3xl-16)]">
         <RadioCard {...radioCardDemoProps} checked type="with-avatar" />
         <RadioCard {...radioCardDemoProps} checked type="payment" />
         <RadioCard {...radioCardDemoProps} checked type="company-icon" />
       </div>
 
-      <div className="flex flex-wrap items-start gap-4" dir="rtl">
+      <div className="flex flex-wrap items-start gap-[var(--bh-space-3xl-16)]" dir="rtl">
         <RadioCard {...radioCardRtlDemoProps} direction="rtl" type="with-icon" />
         <RadioCard
           {...radioCardRtlDemoProps}
