@@ -34,15 +34,15 @@ const demoRtlInputProps = {
 
 export function InputDemo() {
   return (
-    <div className="grid gap-6">
-      <div className="flex flex-wrap items-start gap-6">
+    <div className="grid gap-[var(--bh-space-5xl-24)]">
+      <div className="flex flex-wrap items-start gap-[var(--bh-space-5xl-24)]">
         <Input {...demoInputProps} />
         <Input {...demoInputProps} state="filled" />
         <Input {...demoInputProps} state="error" />
         <Input {...demoInputProps} state="disabled" />
       </div>
 
-      <div className="flex flex-wrap items-start gap-6">
+      <div className="flex flex-wrap items-start gap-[var(--bh-space-5xl-24)]">
         <Input {...demoInputProps} kind="shortcut" />
         <Input {...demoInputProps} kind="add-on" />
         <Input {...demoInputProps} kind="inline-add-on" />
@@ -55,7 +55,7 @@ export function InputDemo() {
         />
       </div>
 
-      <div className="flex flex-wrap items-start gap-6">
+      <div className="flex flex-wrap items-start gap-[var(--bh-space-5xl-24)]">
         <Input {...demoInputProps} kind="leading-dropdown" />
         <Input {...demoInputProps} kind="trailing-dropdown" />
         <Input {...demoInputProps} kind="leading-button" />
@@ -64,13 +64,13 @@ export function InputDemo() {
         <Input {...demoInputProps} kind="quantity-2" state="filled" valueText="1" />
       </div>
 
-      <div className="flex flex-wrap items-start gap-6">
+      <div className="flex flex-wrap items-start gap-[var(--bh-space-5xl-24)]">
         <Input {...demoInputProps} size="md" />
         <Input {...demoInputProps} size="md" variant="soft" />
         <Input {...demoInputProps} size="md" variant="soft" state="error" />
       </div>
 
-      <div dir="rtl" className="flex flex-wrap items-start gap-6">
+      <div dir="rtl" className="flex flex-wrap items-start gap-[var(--bh-space-5xl-24)]">
         <Input {...demoRtlInputProps} dir="rtl" />
         <Input {...demoRtlInputProps} dir="rtl" state="filled" />
         <Input {...demoRtlInputProps} dir="rtl" state="error" />
