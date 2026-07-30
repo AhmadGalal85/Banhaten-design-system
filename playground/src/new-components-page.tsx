@@ -34,9 +34,6 @@ const pageComponents = {
     () => import("./pages/new-components/PageHeaderPage")
   ),
   banner: React.lazy(() => import("./pages/new-components/BannerPage")),
-  "command-bar": React.lazy(
-    () => import("./pages/new-components/CommandBarPage")
-  ),
   "empty-state": React.lazy(
     () => import("./pages/new-components/EmptyStatePage")
   ),

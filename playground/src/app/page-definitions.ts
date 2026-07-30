@@ -382,22 +382,7 @@ export const staticPageDefinitions = [
     label: "Checkbox",
   },
   {
-    aliases: ["commandbar"],
-    group: "Patterns",
-    href: "#command-bar",
-    icon: CommandIcon,
-    id: "command-bar",
-    kind: "new-component",
-    label: "Command Bar",
-    newComponent: {
-      description:
-        "Default, recent, results, and empty command-palette states across desktop, mobile, LTR, and RTL.",
-      eyebrow: "Command",
-      title: "Command Bar",
-    },
-  },
-  {
-    aliases: ["cmdk", "command-menu", "command-palette", "palette"],
+    aliases: ["cmdk", "command-menu", "command-palette", "palette", "commandbar", "command-bar"],
     group: "Components",
     href: "#command",
     icon: CommandIcon,

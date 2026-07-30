@@ -31,10 +31,6 @@ import {
   SocialButton,
 } from "@/components/ui/social-button"
 import {
-  arabicCommandBarMessages,
-  CommandBar,
-} from "@/banban-components/CommandBar"
-import {
   DirectionProvider,
   useResolvedDirection,
 } from "@/hooks/use-direction"
@@ -242,7 +238,6 @@ describe("direction and localization boundaries", () => {
           <CarouselNext />
         </Carousel>
         <Pagination type="simple" />
-        <CommandBar type="no-result" />
         <SocialButton platform="google" />
       </DirectionProvider>
     )
@@ -258,10 +253,6 @@ describe("direction and localization boundaries", () => {
     expect(screen.getByRole("button", { name: "Next slide" })).toBeInTheDocument()
     expect(screen.getByRole("button", { name: "Previous page" })).toBeInTheDocument()
     expect(screen.getByRole("button", { name: "Next page" })).toBeInTheDocument()
-    expect(screen.getByRole("region", { name: "Command bar" })).toHaveAttribute(
-      "dir",
-      "rtl"
-    )
     expect(screen.getByRole("button", { name: "Sign in with Google" })).toHaveAttribute(
       "dir",
       "rtl"
@@ -285,7 +276,6 @@ describe("direction and localization boundaries", () => {
           <CarouselNext />
         </Carousel>
         <Pagination messages={arabicPaginationMessages} type="numeric" />
-        <CommandBar messages={arabicCommandBarMessages} type="no-result" />
         <SocialButton
           messages={arabicSocialButtonMessages}
           platform="google"
@@ -304,10 +294,6 @@ describe("direction and localization boundaries", () => {
     expect(
       screen.getByRole("separator", { name: "صفحات إضافية" })
     ).toBeInTheDocument()
-    expect(screen.getByRole("region", { name: "شريط الأوامر" })).toHaveAttribute(
-      "dir",
-      "ltr"
-    )
     expect(screen.getByRole("button", { name: "تسجيل الدخول بجوجل" })).toBeInTheDocument()
   })
 

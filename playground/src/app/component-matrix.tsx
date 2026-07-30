@@ -475,7 +475,7 @@ const matrixSourceRows: MatrixSourceRow[] = [
     decision: "Promote as an app composition pattern, not a primitive.",
   },
   {
-    id: "command-bar",
+    id: "command",
     component: "Command Bar / Command Palette",
     category: "Navigation",
     registryId: "command",
@@ -485,7 +485,7 @@ const matrixSourceRows: MatrixSourceRow[] = [
     ant: "No",
     kibo: "Pattern",
     priority: "P2",
-    decision: "Core Command is cmdk-backed; expanded Command Bar remains a visual composition.",
+    decision: "Core Command is cmdk-backed; the palette layout ships as the command-palette example recipe.",
   },
   {
     id: "sidebar",

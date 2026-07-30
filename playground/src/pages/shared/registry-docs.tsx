@@ -79,7 +79,6 @@ const registryComponentSourceLoaders = import.meta.glob(
 const componentTitleOverrides: Record<string, string> = {
   "activity-feed": "Activity Feed",
   "button-group": "Button Group",
-  "command-bar": "Command Bar",
   "date-picker": "Date Picker",
   "empty-state": "Empty State",
   "file-upload": "File Upload",

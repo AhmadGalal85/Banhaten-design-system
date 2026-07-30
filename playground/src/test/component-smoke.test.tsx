@@ -236,7 +236,6 @@ import {
   CatalogDivider,
 } from "@/banban-components/CatalogDivider"
 import { CatalogTag } from "@/banban-components/CatalogTag"
-import { CommandBar } from "@/banban-components/CommandBar"
 import { FileUpload } from "@/banban-components/FileUpload"
 import { OnboardingStepListItem } from "@/banban-components/OnboardingStepListItem"
 import { PageHeader } from "@/banban-components/PageHeader"
@@ -1004,12 +1003,6 @@ const expandedCases: SmokeCase[] = [
   {
     name: "CatalogComponentsShowcase",
     renderCase: () => <CatalogComponentsShowcase />,
-  },
-  {
-    name: "CommandBar",
-    renderCase: (direction) => (
-      <CommandBar dir={direction} type="results" />
-    ),
   },
   {
     name: "Expanded Divider",
