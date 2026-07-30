@@ -1549,11 +1549,6 @@
           "path": "registry/components/expanded/Timeline.tsx",
           "type": "registry:component",
           "target": "@ui/expanded/Timeline.tsx"
-        },
-        {
-          "path": "registry/components/expanded/TimelineShowcase.tsx",
-          "type": "registry:component",
-          "target": "@ui/expanded/TimelineShowcase.tsx"
         }
       ]
     }

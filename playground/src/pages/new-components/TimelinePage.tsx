@@ -6,7 +6,6 @@ import {
   type TimelineStep,
   type TimelineVariant,
 } from "@/banban-components/Timeline"
-import { TimelineShowcase } from "@/banban-components/TimelineShowcase"
 import {
   ComponentDocPage,
   type DocAlternative,
@@ -170,11 +169,73 @@ const rtlCode = `<div dir="rtl" className="grid w-full gap-8">
   />
 </div>`
 
-const matrixCode = `import { TimelineShowcase } from "@/components/ui/expanded/TimelineShowcase"
+const matrixCode = `const timelineOrientations: TimelineOrientation[] = ["vertical", "horizontal"]
+const timelineVariants: TimelineVariant[] = ["default", "icon"]
+const timelineStates: TimelineItemState[] = ["finished", "active", "inactive"]
 
 <MatrixFrame label="Timeline matrix">
-  <TimelineShowcase />
+  {timelineOrientations.map((orientation) =>
+    timelineVariants.map((variant) => (
+      <Timeline
+        ariaLabel={\`\${orientation} \${variant} timeline\`}
+        key={\`\${orientation}-\${variant}\`}
+        orientation={orientation}
+        steps={baseSteps}
+        variant={variant}
+      />
+    )),
+  )}
 </MatrixFrame>`
+
+function TimelineMatrix({ dir = "ltr" }: { dir?: "ltr" | "rtl" }) {
+  const steps = dir === "rtl" ? rtlSteps : baseSteps
+  const itemLabel = dir === "rtl" ? "ملصق" : "Label"
+  const itemCaption = dir === "rtl" ? "تسمية" : "Caption"
+  const itemDate = dir === "rtl" ? "١٥ مارس ٢٠٥٠" : "Mar 15. 2050"
+
+  return (
+    <div className="grid gap-[var(--bh-space-8xl-48)]">
+      {timelineOrientations.map((orientation) => (
+        <section className="grid gap-[var(--bh-space-5xl-24)]" key={orientation}>
+          <h3 className="text-[length:var(--bh-text-body-sm-medium-font-size)] font-[var(--bh-text-body-sm-medium-font-weight)] text-[var(--bh-content-subtle)]">
+            {orientation}
+          </h3>
+
+          <div className="grid gap-[var(--bh-space-6xl-32)]">
+            {timelineVariants.map((variant) => (
+              <Timeline
+                ariaLabel={`${dir.toUpperCase()} ${variant} ${orientation} timeline`}
+                dir={dir}
+                key={`${orientation}-${variant}`}
+                orientation={orientation}
+                steps={steps}
+                variant={variant}
+              />
+            ))}
+          </div>
+
+          <div className="grid gap-[var(--bh-space-4xl-20)]">
+            {timelineVariants.map((variant) =>
+              timelineStates.map((state) => (
+                <TimelineItem
+                  caption={itemCaption}
+                  date={itemDate}
+                  dir={dir}
+                  key={`${orientation}-${variant}-${state}`}
+                  label={itemLabel}
+                  orientation={orientation}
+                  showTopDate
+                  state={state}
+                  variant={variant}
+                />
+              )),
+            )}
+          </div>
+        </section>
+      ))}
+    </div>
+  )
+}
 
 export default function TimelinePage() {
   return (
@@ -350,14 +411,17 @@ const timelineAlternatives: DocAlternative[] = [
   },
   {
     id: "matrix",
-    title: "Figma parity matrix",
+    title: "Variant matrix",
     description:
-      "Every Figma Timeline node rendered from the shipped component: vertical and horizontal boards, both marker variants, all item states, and both directions.",
+      "Every combination of the exported TimelineOrientation, TimelineVariant, and TimelineItemState unions, in both directions. Adding a member to any union adds a row here automatically.",
     code: matrixCode,
     children: (
-      <div className="w-full min-w-0">
+      <div className="grid w-full min-w-0 gap-[var(--bh-space-8xl-48)]">
         <MatrixFrame label="Timeline matrix">
-          <TimelineShowcase />
+          <TimelineMatrix />
+        </MatrixFrame>
+        <MatrixFrame label="Timeline matrix (RTL)">
+          <TimelineMatrix dir="rtl" />
         </MatrixFrame>
       </div>
     ),

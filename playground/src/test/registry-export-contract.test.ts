@@ -74,7 +74,6 @@ describe("registry supported export contract", () => {
       "timeline",
       [
         'import { Timeline, TimelineItem } from "@/components/ui/expanded/Timeline"',
-        'import { TimelineShowcase } from "@/components/ui/expanded/TimelineShowcase"',
       ],
     ],
   ] as const)("generates source-correct imports for %s", (componentId, imports) => {

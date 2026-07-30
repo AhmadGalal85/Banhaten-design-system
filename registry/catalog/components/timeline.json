@@ -6,8 +6,7 @@
   },
   "parts": [
     "Timeline",
-    "TimelineItem",
-    "TimelineShowcase"
+    "TimelineItem"
   ],
   "supportedExports": [
     {
@@ -15,12 +14,6 @@
       "values": [
         "Timeline",
         "TimelineItem"
-      ]
-    },
-    {
-      "source": "components/expanded/TimelineShowcase.tsx",
-      "values": [
-        "TimelineShowcase"
       ]
     }
   ],
@@ -32,10 +25,6 @@
     {
       "source": "components/expanded/Timeline.tsx",
       "target": "{{ui}}/expanded/Timeline.tsx"
-    },
-    {
-      "source": "components/expanded/TimelineShowcase.tsx",
-      "target": "{{ui}}/expanded/TimelineShowcase.tsx"
     }
   ],
   "examples": [

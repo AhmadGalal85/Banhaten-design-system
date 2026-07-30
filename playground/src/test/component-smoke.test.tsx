@@ -248,7 +248,6 @@ import {
 import { Tabs } from "@/components/ui/tabs"
 import { DirectionProvider } from "@/hooks/use-direction"
 import { Timeline, TimelineItem } from "@/banban-components/Timeline"
-import { TimelineShowcase } from "@/banban-components/TimelineShowcase"
 
 const directions = ["ltr", "rtl"] as const
 
@@ -1073,10 +1072,6 @@ const expandedCases: SmokeCase[] = [
     renderCase: (direction) => (
       <Timeline dir={direction} orientation="horizontal" />
     ),
-  },
-  {
-    name: "TimelineShowcase",
-    renderCase: () => <TimelineShowcase />,
   },
 ]
 
