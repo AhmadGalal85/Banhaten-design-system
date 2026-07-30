@@ -2,7 +2,7 @@ import { Alert } from "@/components/ui/alert"
 
 export function AlertDemo() {
   return (
-    <div className="grid gap-4">
+    <div className="grid gap-[var(--bh-space-3xl-16)]">
       <Alert status="danger" title="Payment failed" />
       <Alert status="success" title="Changes saved" />
       <Alert
