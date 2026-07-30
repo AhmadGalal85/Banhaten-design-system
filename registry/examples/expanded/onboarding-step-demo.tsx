@@ -2,7 +2,7 @@ import { OnboardingStepListItem } from "@/components/ui/expanded/OnboardingStepL
 
 export function OnboardingStepDemo() {
   return (
-    <div className="flex gap-2">
+    <div className="flex gap-[var(--bh-space-md-8)]">
       <OnboardingStepListItem label="Finished" state="finished" />
       <OnboardingStepListItem label="Active" state="active" />
       <OnboardingStepListItem label="Inactive" state="inactive" />
