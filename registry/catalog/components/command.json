@@ -48,7 +48,8 @@
     }
   ],
   "examples": [
-    "examples/command-demo.tsx"
+    "examples/command-demo.tsx",
+    "examples/command-palette-demo.tsx"
   ],
   "tokens": [
     "--bh-bg-raised",
