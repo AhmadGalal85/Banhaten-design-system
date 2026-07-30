@@ -31,15 +31,15 @@ const demoRtlTextareaProps = {
 
 export function TextareaDemo() {
   return (
-    <div className="grid gap-6">
-      <div className="flex flex-wrap items-start gap-6">
+    <div className="grid gap-[var(--bh-space-5xl-24)]">
+      <div className="flex flex-wrap items-start gap-[var(--bh-space-5xl-24)]">
         <Textarea {...demoTextareaProps} />
         <Textarea {...demoTextareaProps} state="filled" />
         <Textarea {...demoTextareaProps} hasError state="placeholder" />
         <Textarea {...demoTextareaProps} state="disabled" />
       </div>
 
-      <div className="flex flex-wrap items-start gap-6">
+      <div className="flex flex-wrap items-start gap-[var(--bh-space-5xl-24)]">
         <Textarea {...demoTextareaProps} type="tags" state="placeholder" />
         <Textarea
           {...demoTextareaProps}
@@ -62,7 +62,7 @@ export function TextareaDemo() {
         />
       </div>
 
-      <div dir="rtl" className="flex flex-wrap items-start gap-6">
+      <div dir="rtl" className="flex flex-wrap items-start gap-[var(--bh-space-5xl-24)]">
         <Textarea {...demoRtlTextareaProps} dir="rtl" />
         <Textarea {...demoRtlTextareaProps} dir="rtl" state="filled" />
         <Textarea {...demoRtlTextareaProps} dir="rtl" hasError state="placeholder" />
