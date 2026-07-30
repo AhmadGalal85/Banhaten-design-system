@@ -164,11 +164,8 @@ type ConfirmModalProps = Omit<
   onCancel?: React.MouseEventHandler<HTMLButtonElement>
   onConfirm?: React.MouseEventHandler<HTMLButtonElement>
   onEscapeKeyDown?: ModalContentProps["onEscapeKeyDown"]
-  onInteractOutside?: ModalContentProps["onInteractOutside"]
   onOpenAutoFocus?: ModalContentProps["onOpenAutoFocus"]
-  onPointerDownOutside?: ModalContentProps["onPointerDownOutside"]
   preventEscapeDismiss?: boolean
-  preventOutsideDismiss?: boolean
   showCancelButton?: boolean
 }
 
@@ -618,18 +615,15 @@ function ConfirmModal({
   dir,
   intent = "danger",
   messages: messageOverrides,
-  modal: _modal = true,
+  modal = true,
   onCancel,
   onConfirm,
   onEscapeKeyDown,
   onOpenAutoFocus,
   onOpenChange,
-  onInteractOutside: _onInteractOutside,
-  onPointerDownOutside: _onPointerDownOutside,
   open,
   overlayClassName,
   preventEscapeDismiss = false,
-  preventOutsideDismiss: _preventOutsideDismiss = true,
   showCancelButton = true,
   showCloseButton = false,
   showDivider = true,
@@ -647,8 +641,8 @@ function ConfirmModal({
   const resolvedDirection = useResolvedDirection(dir, directionBoundaryRef)
   const rootProps =
     open === undefined
-      ? { defaultOpen, onOpenChange }
-      : { onOpenChange, open }
+      ? { defaultOpen, modal, onOpenChange }
+      : { modal, onOpenChange, open }
   const messages = { ...defaultConfirmModalMessages, ...messageOverrides }
   const resolvedTitle = title
   const resolvedDescription = description
