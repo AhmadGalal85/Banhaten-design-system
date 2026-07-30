@@ -5,8 +5,8 @@ import { Spinner } from "@/components/ui/spinner"
 
 export function ButtonDemo() {
   return (
-    <div className="flex flex-col gap-6">
-      <div className="flex flex-wrap items-center gap-3">
+    <div className="flex flex-col gap-[var(--bh-space-5xl-24)]">
+      <div className="flex flex-wrap items-center gap-[var(--bh-space-xl-12)]">
         <Button>Primary</Button>
         <Button variant="secondary">Secondary</Button>
         <Button variant="soft">Soft</Button>
@@ -18,7 +18,7 @@ export function ButtonDemo() {
         <Button variant="white">White</Button>
       </div>
 
-      <div className="flex flex-wrap items-center gap-3">
+      <div className="flex flex-wrap items-center gap-[var(--bh-space-xl-12)]">
         <Button size="xs">XS</Button>
         <Button size="sm">Small</Button>
         <Button>Medium</Button>
@@ -26,7 +26,7 @@ export function ButtonDemo() {
         <Button size="xl">XL</Button>
       </div>
 
-      <div className="flex flex-wrap items-center gap-3">
+      <div className="flex flex-wrap items-center gap-[var(--bh-space-xl-12)]">
         <Button size="icon-xs" aria-label="Add item">
           <PlusIcon />
         </Button>
@@ -44,7 +44,7 @@ export function ButtonDemo() {
         </Button>
       </div>
 
-      <div className="flex flex-wrap items-center gap-3">
+      <div className="flex flex-wrap items-center gap-[var(--bh-space-xl-12)]">
         <Button>
           <PlusIcon data-icon="inline-start" />
           New item
@@ -63,7 +63,7 @@ export function ButtonDemo() {
         </Button>
       </div>
 
-      <div dir="rtl" className="flex flex-wrap items-center gap-3">
+      <div dir="rtl" className="flex flex-wrap items-center gap-[var(--bh-space-xl-12)]">
         <Button>إرسال</Button>
         <Button variant="outline">
           متابعة
