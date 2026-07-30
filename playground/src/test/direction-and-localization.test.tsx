@@ -312,29 +312,45 @@ describe("direction and localization boundaries", () => {
   })
 
   it("keeps modal direction separate from modal and confirmation messages", async () => {
+    // Both components must be opened explicitly: neither opens itself.
     const modalView = render(
       <DirectionProvider dir="rtl">
-        <Modal />
+        <Modal defaultOpen title="عنوان المشروع" />
       </DirectionProvider>
     )
 
     expect(await screen.findByRole("dialog")).toHaveAttribute("dir", "rtl")
-    expect(screen.getByRole("heading", { name: "Modal Title" })).toBeInTheDocument()
+    // The heading is the caller's content, never a placeholder baked into the
+    // component. Asserting a passed-in title is what keeps it that way.
+    expect(
+      screen.getByRole("heading", { name: "عنوان المشروع" })
+    ).toBeInTheDocument()
     expect(screen.getByRole("button", { name: "Close modal" })).toBeInTheDocument()
     modalView.unmount()
 
     render(
       <ConfirmModal
+        defaultOpen
         dir="ltr"
         messages={arabicConfirmModalMessages}
         showCloseButton
+        title="تأكيد الحذف"
       />
     )
 
     expect(await screen.findByRole("alertdialog")).toHaveAttribute("dir", "ltr")
-    expect(screen.getByRole("heading", { name: "تأكيد الإجراء" })).toBeInTheDocument()
+    expect(screen.getByRole("heading", { name: "تأكيد الحذف" })).toBeInTheDocument()
+    // Chrome labels still come from the message catalog; only content moved out.
     expect(screen.getByRole("button", { name: "إغلاق النموذج" })).toBeInTheDocument()
-    expect(arabicModalMessages.title).toBe("عنوان النموذج")
+    expect(arabicModalMessages.closeLabel).toBe("إغلاق النموذج")
+  })
+
+  it("does not open a modal that was never asked to open", () => {
+    render(<Modal title="Unopened" />)
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument()
+
+    render(<ConfirmModal title="Unopened confirm" />)
+    expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument()
   })
 })
 

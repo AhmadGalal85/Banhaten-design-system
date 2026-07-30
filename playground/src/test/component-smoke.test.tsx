@@ -1538,6 +1538,7 @@ it("ConfirmModal renders alert-dialog semantics and safe actions", async () => {
     <ConfirmModal
       closeOnConfirm={false}
       confirmLabel="Delete project"
+      defaultOpen
       description="This cannot be undone."
       onConfirm={onConfirm}
       title="Delete project"

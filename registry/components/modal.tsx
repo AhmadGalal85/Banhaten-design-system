@@ -26,10 +26,8 @@ type ModalIntent = "default" | "warning" | "danger"
 type ModalMessages = {
   checkboxLabel: React.ReactNode
   closeLabel: string
-  description: React.ReactNode
   primaryActionLabel: React.ReactNode
   secondaryActionLabel: React.ReactNode
-  title: React.ReactNode
 }
 
 type ConfirmModalMessages = {
@@ -37,8 +35,6 @@ type ConfirmModalMessages = {
   closeLabel: string
   confirmLabel: React.ReactNode
   confirmLoadingLabel: React.ReactNode
-  description: React.ReactNode
-  title: React.ReactNode
 }
 
 const modalSurfaceBaseClassName = [
@@ -141,7 +137,7 @@ type ModalProps = Omit<ModalRootProps, "children"> &
     showDivider?: boolean
     showFooter?: boolean
     showIcon?: boolean
-    title?: React.ReactNode
+    title: React.ReactNode
   }
 
 type ConfirmModalProps = Omit<
@@ -179,21 +175,15 @@ type ConfirmModalProps = Omit<
 const defaultModalMessages: ModalMessages = {
   checkboxLabel: "Don't show me again",
   closeLabel: "Close modal",
-  description:
-    "Are you sure you want to proceed with this action? Please review your choices before confirming.",
   primaryActionLabel: "Action",
   secondaryActionLabel: "Action",
-  title: "Modal Title",
 }
 
 const arabicModalMessages: ModalMessages = {
   checkboxLabel: "\u0627\u0644\u062a\u0633\u0645\u064a\u0629",
   closeLabel: "\u0625\u063a\u0644\u0627\u0642 \u0627\u0644\u0646\u0645\u0648\u0630\u062c",
-  description:
-    "\u0647\u0644 \u0623\u0646\u062a \u0645\u062a\u0623\u0643\u062f \u0623\u0646\u0643 \u062a\u0631\u064a\u062f \u0627\u0644\u0645\u062a\u0627\u0628\u0639\u0629 \u0645\u0639 \u0647\u0630\u0627 \u0627\u0644\u0625\u062c\u0631\u0627\u0621\u061f \u064a\u0631\u062c\u0649 \u0645\u0631\u0627\u062c\u0639\u0629 \u062e\u064a\u0627\u0631\u0627\u062a\u0643 \u0642\u0628\u0644 \u0627\u0644\u062a\u0623\u0643\u064a\u062f.",
   primaryActionLabel: "\u0627\u0646\u0642\u0631 \u0647\u0646\u0627",
   secondaryActionLabel: "\u0627\u0646\u0642\u0631 \u0647\u0646\u0627",
-  title: "\u0639\u0646\u0648\u0627\u0646 \u0627\u0644\u0646\u0645\u0648\u0630\u062c",
 }
 
 const defaultConfirmModalMessages: ConfirmModalMessages = {
@@ -201,9 +191,6 @@ const defaultConfirmModalMessages: ConfirmModalMessages = {
   closeLabel: "Close modal",
   confirmLabel: "Confirm",
   confirmLoadingLabel: "Confirming",
-  description:
-    "This action may affect saved data. Review the details before confirming.",
-  title: "Confirm action",
 }
 
 const arabicConfirmModalMessages: ConfirmModalMessages = {
@@ -211,9 +198,6 @@ const arabicConfirmModalMessages: ConfirmModalMessages = {
   closeLabel: "\u0625\u063a\u0644\u0627\u0642 \u0627\u0644\u0646\u0645\u0648\u0630\u062c",
   confirmLabel: "\u062a\u0623\u0643\u064a\u062f",
   confirmLoadingLabel: "\u062c\u0627\u0631\u064a \u0627\u0644\u062a\u0623\u0643\u064a\u062f",
-  description:
-    "\u0642\u062f \u064a\u0624\u062b\u0631 \u0647\u0630\u0627 \u0627\u0644\u0625\u062c\u0631\u0627\u0621 \u0639\u0644\u0649 \u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a \u0627\u0644\u0645\u062d\u0641\u0648\u0638\u0629. \u0631\u0627\u062c\u0639 \u0627\u0644\u062a\u0641\u0627\u0635\u064a\u0644 \u0642\u0628\u0644 \u0627\u0644\u062a\u0623\u0643\u064a\u062f.",
-  title: "\u062a\u0623\u0643\u064a\u062f \u0627\u0644\u0625\u062c\u0631\u0627\u0621",
 }
 
 const ModalRoot = DialogPrimitive.Root
@@ -541,7 +525,7 @@ function Modal({
   children,
   className,
   closeLabel,
-  defaultOpen = true,
+  defaultOpen = false,
   description,
   dir,
   footer,
@@ -566,9 +550,8 @@ function Modal({
       ? { defaultOpen, modal, onOpenChange }
       : { modal, onOpenChange, open }
   const messages = { ...defaultModalMessages, ...messageOverrides }
-  const resolvedTitle = title ?? messages.title
-  const resolvedDescription =
-    description ?? messages.description
+  const resolvedTitle = title
+  const resolvedDescription = description
   const resolvedCheckboxLabel =
     checkboxLabel ?? messages.checkboxLabel
   const resolvedPrimaryAction =
@@ -630,7 +613,7 @@ function ConfirmModal({
   confirmLoading = false,
   confirmLoadingLabel,
   confirmVariant,
-  defaultOpen = true,
+  defaultOpen = false,
   description,
   dir,
   intent = "danger",
@@ -667,9 +650,8 @@ function ConfirmModal({
       ? { defaultOpen, onOpenChange }
       : { onOpenChange, open }
   const messages = { ...defaultConfirmModalMessages, ...messageOverrides }
-  const resolvedTitle = title ?? messages.title
-  const resolvedDescription =
-    description ?? messages.description
+  const resolvedTitle = title
+  const resolvedDescription = description
   const resolvedCancelLabel =
     cancelLabel ?? messages.cancelLabel
   const resolvedConfirmLabel =
@@ -721,7 +703,6 @@ function ConfirmModal({
     },
     [onEscapeKeyDown, preventEscapeDismiss]
   )
-
   const handleCancel: React.MouseEventHandler<HTMLButtonElement> = (event) => {
     cancelButtonOnClick?.(event)
     if (!event.defaultPrevented) {

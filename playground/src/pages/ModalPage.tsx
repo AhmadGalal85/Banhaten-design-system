@@ -23,16 +23,32 @@ import {
   type ModalSize,
 } from "./shared/specs"
 
-const baseCode = `import { Modal } from "@/components/ui/modal"
+const baseCode = `import * as React from "react"
+
+import { Button } from "@/components/ui/button"
+import { Modal } from "@/components/ui/modal"
 
 export function ModalBase() {
-  return <Modal size="default" />
+  const [open, setOpen] = React.useState(false)
+
+  return (
+    <>
+      <Button onClick={() => setOpen(true)}>Publish release</Button>
+      <Modal
+        description="Everyone on the team will see the new version immediately."
+        onOpenChange={setOpen}
+        open={open}
+        size="default"
+        title="Publish this release?"
+      />
+    </>
+  )
 }`
 
 const sizesCode = `<div className="grid gap-6">
-  <Modal size="sm" />
-  <Modal size="default" />
-  <Modal size="lg" />
+  <Modal open size="sm" title="Small" />
+  <Modal open size="default" title="Default" />
+  <Modal open size="lg" title="Large" />
 </div>`
 
 const optionsCode = `<Modal
@@ -61,9 +77,9 @@ const confirmCode = `<ConfirmModal
 />`
 
 const intentsCode = `<div className="grid gap-6">
-  <ConfirmModal intent="default" size="sm" />
-  <ConfirmModal intent="warning" size="sm" />
-  <ConfirmModal intent="danger" size="sm" />
+  <ConfirmModal intent="default" open size="sm" title="Archive project?" />
+  <ConfirmModal intent="warning" open size="sm" title="Reset billing period?" />
+  <ConfirmModal intent="danger" open size="sm" title="Delete project?" />
 </div>`
 
 const matrixCode = `<div className="relative" data-modal-matrix>
@@ -76,7 +92,7 @@ const matrixCode = `<div className="relative" data-modal-matrix>
       data-size={item.size}
       style={{ height: item.height, left: item.x, top: item.y, width: item.width }}
     >
-      <Modal dir={item.dir} size={item.size} />
+      <Modal dir={item.dir} open size={item.size} title="Publish this release?" />
     </div>
   ))}
 </div>`
@@ -84,8 +100,14 @@ const matrixCode = `<div className="relative" data-modal-matrix>
 const rtlCode = `import { arabicModalMessages, ConfirmModal, Modal } from "@/components/ui/modal"
 
 <div className="grid gap-6">
-  <Modal dir="rtl" messages={arabicModalMessages} size="default" />
-  <ConfirmModal dir="rtl" intent="danger" size="default" />
+  <Modal
+    dir="rtl"
+    messages={arabicModalMessages}
+    open
+    size="default"
+    title="هل تريد نشر هذا الإصدار؟"
+  />
+  <ConfirmModal dir="rtl" intent="danger" open size="default" title="حذف المشروع؟" />
 </div>`
 
 export function ModalPage({
