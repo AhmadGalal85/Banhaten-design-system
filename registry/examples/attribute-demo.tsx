@@ -11,7 +11,7 @@ import { Button } from "@/components/ui/button"
 
 export function AttributeDemo() {
   return (
-    <div className="grid max-w-5xl gap-4 lg:grid-cols-2">
+    <div className="grid max-w-5xl gap-[var(--bh-space-3xl-16)] lg:grid-cols-2">
       <AttributeCard>
         <AttributeHeader
           title="Company profile"
