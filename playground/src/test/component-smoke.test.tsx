@@ -234,7 +234,6 @@ import {
   CatalogContentDivider,
   CatalogDivider,
 } from "@/banban-components/CatalogDivider"
-import { CatalogTag } from "@/banban-components/CatalogTag"
 import { FileUpload } from "@/banban-components/FileUpload"
 import { OnboardingStepListItem } from "@/banban-components/OnboardingStepListItem"
 import { PageHeader } from "@/banban-components/PageHeader"
@@ -1067,14 +1066,6 @@ const expandedCases: SmokeCase[] = [
     name: "Tabs",
     renderCase: (direction) => (
       <Tabs dir={direction} items={["Overview", "Tokens", "Components"]} />
-    ),
-  },
-  {
-    name: "Expanded Tag",
-    renderCase: (direction) => (
-      <CatalogTag dir={direction} showCloseButton type="dot">
-        Beta
-      </CatalogTag>
     ),
   },
   {

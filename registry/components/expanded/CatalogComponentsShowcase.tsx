@@ -8,7 +8,7 @@ import {
 import { CatalogContentDivider, CatalogDivider } from "./CatalogDivider";
 import { FileUpload, type FileUploadFile } from "./FileUpload";
 import { Table, type TableColumn, type TableRowBase } from "./Table";
-import { CatalogTag, type CatalogTagState, type CatalogTagType } from "./CatalogTag";
+import { Tag, type TagState, type TagType } from "@/components/ui/tag";
 import "./catalogComponentsShowcase.css";
 
 type ProjectRow = TableRowBase & {
@@ -99,8 +99,8 @@ const columns: TableColumn<ProjectRow>[] = [
   { id: "actions", width: 44, kind: "actions", item: () => ({ type: "action", icon: "more", label: "Open row actions" }) },
 ];
 
-const tagTypes: CatalogTagType[] = ["simple", "dot", "flag", "avatar", "icon"];
-const tagStates: CatalogTagState[] = ["default", "active", "disabled"];
+const tagTypes: TagType[] = ["simple", "dot", "flag", "avatar", "icon"];
+const tagStates: TagState[] = ["default", "active", "disabled"];
 
 export function CatalogComponentsShowcase() {
   const [selectedRows, setSelectedRows] = useState(["1", "2"]);
@@ -136,7 +136,7 @@ export function CatalogComponentsShowcase() {
       <ShowcaseCard title="Tags" description="Type, state, size, close button, and RTL coverage.">
         <div className="catalog-showcase__tag-grid">
           {tagTypes.map((type) => (
-            <CatalogTag
+            <Tag
               closeLabel="Remove tag"
               key={type}
               showCloseButton={type === "simple"}
@@ -144,19 +144,19 @@ export function CatalogComponentsShowcase() {
               avatar={type === "avatar" ? "A" : undefined}
             >
               {type}
-            </CatalogTag>
+            </Tag>
           ))}
           {tagStates.map((state) => (
-            <CatalogTag key={state} state={state} type="dot">
+            <Tag key={state} state={state} type="dot">
               {state}
-            </CatalogTag>
+            </Tag>
           ))}
-          <CatalogTag size="xs">xs</CatalogTag>
-          <CatalogTag size="md">md</CatalogTag>
-          <CatalogTag closeLabel="Remove tag" size="lg" showCloseButton>
+          <Tag size="xs">xs</Tag>
+          <Tag size="md">md</Tag>
+          <Tag closeLabel="Remove tag" size="lg" showCloseButton>
             large
-          </CatalogTag>
-          <CatalogTag
+          </Tag>
+          <Tag
             avatar={"\u0645"}
             closeLabel={"\u0625\u0632\u0627\u0644\u0629 \u0648\u0633\u0645"}
             dir="rtl"
@@ -164,7 +164,7 @@ export function CatalogComponentsShowcase() {
             showCloseButton
           >
             {"\u0645\u0644\u0635\u0642"}
-          </CatalogTag>
+          </Tag>
         </div>
       </ShowcaseCard>
 

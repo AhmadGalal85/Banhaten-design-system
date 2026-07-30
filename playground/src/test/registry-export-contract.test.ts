@@ -68,7 +68,6 @@ describe("registry supported export contract", () => {
       [
         'import { CatalogComponentsShowcase } from "@/components/ui/expanded/CatalogComponentsShowcase"',
         'import { CatalogContentDivider, CatalogDivider } from "@/components/ui/expanded/CatalogDivider"',
-        'import { CatalogTag } from "@/components/ui/expanded/CatalogTag"',
       ],
     ],
     [

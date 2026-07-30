@@ -1252,14 +1252,15 @@
       "name": "catalog-components",
       "type": "registry:block",
       "title": "Catalog Components",
-      "description": "Expanded catalog showcase with breadcrumbs, catalog-only content dividers, catalog tag previews, file upload states, and table previews.",
+      "description": "Expanded catalog showcase with breadcrumbs, catalog-only content dividers, tag previews, file upload states, and table previews.",
       "author": "Ahmad Galal",
       "registryDependencies": [
         "base",
         "breadcrumbs",
         "button",
         "file-upload",
-        "table"
+        "table",
+        "tag"
       ],
       "dependencies": [
         "lucide-react@^1.17.0"
@@ -1284,16 +1285,6 @@
           "path": "registry/components/expanded/CatalogDivider.tsx",
           "type": "registry:component",
           "target": "@ui/expanded/CatalogDivider.tsx"
-        },
-        {
-          "path": "registry/components/expanded/tag.css",
-          "type": "registry:style",
-          "target": "@ui/expanded/tag.css"
-        },
-        {
-          "path": "registry/components/expanded/CatalogTag.tsx",
-          "type": "registry:component",
-          "target": "@ui/expanded/CatalogTag.tsx"
         }
       ]
     },
