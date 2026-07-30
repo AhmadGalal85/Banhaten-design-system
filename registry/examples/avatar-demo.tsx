@@ -30,8 +30,8 @@ const secondaryStatusColumns = [
 
 export function AvatarDemo() {
   return (
-    <div className="flex flex-col gap-7">
-      <div className="grid w-fit grid-cols-5 gap-x-4 gap-y-4">
+    <div className="flex flex-col gap-[calc(var(--bh-space-5xl-24)_+_var(--bh-space-xs-4))]">
+      <div className="grid w-fit grid-cols-5 gap-x-[var(--bh-space-3xl-16)] gap-y-[var(--bh-space-3xl-16)]">
         {statusColumns.map((status, index) => (
           <Avatar key={`icon-${status}-${index}`} size="2xl">
             <AvatarIcon />
@@ -56,7 +56,7 @@ export function AvatarDemo() {
         ))}
       </div>
 
-      <div className="flex flex-wrap items-center gap-5 ps-7">
+      <div className="flex flex-wrap items-center gap-[var(--bh-space-4xl-20)] ps-[calc(var(--bh-space-5xl-24)_+_var(--bh-space-xs-4))]">
         <Avatar size="2xl">
           <AvatarImage src={avatarUrl} alt="Profile portrait" />
           <AvatarFallback>AG</AvatarFallback>
@@ -74,7 +74,7 @@ export function AvatarDemo() {
         </Avatar>
       </div>
 
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-[var(--bh-space-xl-12)]">
         <AvatarGroup>
           {Array.from({ length: 7 }).map((_, index) => (
             <Avatar key={index} size="md">
@@ -89,11 +89,11 @@ export function AvatarDemo() {
           className="border border-dashed border-[var(--bh-border-subtle)] bg-[var(--bh-bg-default)] text-[var(--bh-content-subtle)]"
           size="md"
         >
-          <PlusIcon aria-hidden="true" className="size-4" />
+          <PlusIcon aria-hidden="true" className="size-[var(--bh-space-3xl-16)]" />
         </Avatar>
       </div>
 
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-[var(--bh-space-xl-12)]">
         <Avatar size="xl">
           <AvatarImage src={avatarUrl} alt="John Doe" />
           <AvatarFallback>JD</AvatarFallback>
@@ -109,7 +109,7 @@ export function AvatarDemo() {
         </div>
       </div>
 
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-[var(--bh-space-xl-12)]">
         <Avatar size="md">
           <AvatarImage src={avatarUrl} alt="John Doe" />
           <AvatarFallback>JD</AvatarFallback>
