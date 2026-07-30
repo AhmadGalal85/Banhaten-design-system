@@ -19,7 +19,7 @@ const inboxActions: EmptyStateAction[] = [
 
 export function EmptyStateDemo() {
   return (
-    <div className="grid gap-6">
+    <div className="grid gap-[var(--bh-space-5xl-24)]">
       <EmptyState
         actions={searchActions}
         description="Try adjusting your search or filters"
