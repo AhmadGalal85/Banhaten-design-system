@@ -60,7 +60,6 @@ export function Slideout({
         rtl && "ds-slideout--rtl",
         className,
       )}
-      data-node-id="256:19065"
       dir={dir}
     >
       <section aria-label={title} className="ds-slideout__panel" role="dialog">
