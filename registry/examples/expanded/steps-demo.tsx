@@ -21,7 +21,7 @@ const stepItems: StepItem[] = Array.from({ length: 6 }, (_, index) => ({
 
 export function StepsDemo() {
   return (
-    <div className="grid gap-8">
+    <div className="grid gap-[var(--bh-space-6xl-32)]">
       <Steps items={stepItems} />
       <Steps direction="vertical" items={stepItems} />
     </div>
