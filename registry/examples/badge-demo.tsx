@@ -10,7 +10,7 @@ import { Spinner } from "@/components/ui/spinner"
 
 export function BadgeDemo() {
   return (
-    <div className="flex flex-wrap items-center gap-2">
+    <div className="flex flex-wrap items-center gap-[var(--bh-space-md-8)]">
       <Badge>Badge</Badge>
       <Badge badgeStyle="outline">Outline</Badge>
       <Badge badgeStyle="solid" color="blue">
