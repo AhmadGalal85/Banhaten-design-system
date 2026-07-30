@@ -4,7 +4,7 @@ import { Tag } from "@/components/ui/tag"
 
 export function TagDemo() {
   return (
-    <div className="flex flex-wrap items-center gap-2">
+    <div className="flex flex-wrap items-center gap-[var(--bh-space-md-8)]">
       <Tag>Label</Tag>
       <Tag state="active">Active</Tag>
       <Tag state="disabled">Disabled</Tag>
