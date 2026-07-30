@@ -1389,32 +1389,6 @@
       ]
     },
     {
-      "name": "command-bar",
-      "type": "registry:block",
-      "title": "Command Bar",
-      "description": "Expanded command bar composition for default, recent, results, and empty command-palette states across desktop, mobile, LTR, and RTL.",
-      "author": "Ahmad Galal",
-      "registryDependencies": [
-        "base",
-        "button"
-      ],
-      "dependencies": [
-        "lucide-react@^1.17.0"
-      ],
-      "files": [
-        {
-          "path": "registry/components/expanded/commandBar.css",
-          "type": "registry:style",
-          "target": "@ui/expanded/commandBar.css"
-        },
-        {
-          "path": "registry/components/expanded/CommandBar.tsx",
-          "type": "registry:component",
-          "target": "@ui/expanded/CommandBar.tsx"
-        }
-      ]
-    },
-    {
       "name": "empty-state",
       "type": "registry:block",
       "title": "Empty State",

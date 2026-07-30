@@ -24,7 +24,6 @@ Design-system components use semantic props and tokens. Appearance presets may c
 - [Checkbox](./checkbox.md): Radix checkbox primitive plus checkbox-card composition with selected, disabled, hover, and RTL states.
 - [Collapsible](./collapsible.md): Radix Collapsible wrapper for disclosure sections with tokenized trigger and content slots.
 - [Command](./command.md): cmdk-backed command menu with search, groups, shortcuts, separators, and empty state.
-- [Command Bar](./command-bar.md): keyboard-friendly command palette with search, recent items, results, empty states, and RTL support.
 - [Context Menu](./context-menu.md): Radix ContextMenu-backed right-click menu with labels, separators, submenus, checks, radios, and shortcuts.
 - [Date Picker](./date-picker.md): calendar and range-picker suite with presets, open states, triggers, time rows, and RTL support.
 - [Divider](./divider.md): horizontal and vertical separator with solid or dotted rules.
