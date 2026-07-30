@@ -15,7 +15,7 @@ export function NavigationMenuDemo() {
         <NavigationMenuItem>
           <NavigationMenuTrigger>Product</NavigationMenuTrigger>
           <NavigationMenuContent>
-            <div className="grid gap-2">
+            <div className="grid gap-[var(--bh-space-md-8)]">
               <NavigationMenuLink href="#">Components</NavigationMenuLink>
               <NavigationMenuLink href="#">Tokens</NavigationMenuLink>
               <NavigationMenuLink href="#">Patterns</NavigationMenuLink>
