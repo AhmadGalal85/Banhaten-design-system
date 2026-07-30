@@ -2,7 +2,7 @@ import { Slider } from "@/components/ui/slider"
 
 export function SliderDemo() {
   return (
-    <div className="grid gap-8">
+    <div className="grid gap-[var(--bh-space-6xl-32)]">
       <Slider
         aria-label="Budget amount"
         defaultValue={[40]}
@@ -17,10 +17,10 @@ export function SliderDemo() {
         minStepsBetweenThumbs={4}
       />
 
-      <div className="flex h-44 items-center">
+      <div className="flex h-[calc(var(--bh-space-13xl-160)_+_var(--bh-space-3xl-16))] items-center">
         <Slider
           aria-label="Risk tolerance"
-          className="h-40"
+          className="h-[var(--bh-space-13xl-160)]"
           defaultValue={[60]}
           orientation="vertical"
           tone="warning"
