@@ -17,7 +17,7 @@ import {
 
 export function SidebarDemo() {
   return (
-    <SidebarProvider className="flex h-80" defaultCollapsed={false}>
+    <SidebarProvider className="flex h-[var(--bh-space-18xl-320)]" defaultCollapsed={false}>
       <Sidebar>
         <SidebarHeader>
           <div className="min-w-0 flex-1 text-sm font-semibold group-data-[collapsed=true]/sidebar:hidden">
