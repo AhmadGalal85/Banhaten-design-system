@@ -6,7 +6,7 @@ import {
 
 export function RadioGroupDemo() {
   return (
-    <div className="grid gap-6">
+    <div className="grid gap-[var(--bh-space-5xl-24)]">
       <RadioGroup
         defaultValue="monthly"
         description="Choose the cadence for generated invoices."
@@ -42,7 +42,7 @@ export function RadioGroupDemo() {
         <RadioGroupItem value="wallet" label="Wallet" />
       </RadioGroup>
 
-      <div className="grid gap-3">
+      <div className="grid gap-[var(--bh-space-xl-12)]">
         <RadioField
           defaultChecked
           label="Use as default"
