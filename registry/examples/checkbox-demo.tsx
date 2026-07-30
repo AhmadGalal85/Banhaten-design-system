@@ -8,8 +8,8 @@ export function CheckboxDemo() {
   const [checked, setChecked] = React.useState(true)
 
   return (
-    <div className="grid gap-6">
-      <div className="flex flex-wrap items-center gap-4">
+    <div className="grid gap-[var(--bh-space-5xl-24)]">
+      <div className="flex flex-wrap items-center gap-[var(--bh-space-3xl-16)]">
         <Checkbox
           checked={checked}
           onCheckedChange={(value) => setChecked(value === true)}
@@ -20,7 +20,7 @@ export function CheckboxDemo() {
         <Checkbox disabled aria-label="Disabled option" />
       </div>
 
-      <div className="grid gap-3">
+      <div className="grid gap-[var(--bh-space-xl-12)]">
         <CheckboxCard
           checked
           label="Label"
@@ -40,7 +40,7 @@ export function CheckboxDemo() {
         />
       </div>
 
-      <div dir="rtl" className="grid gap-3">
+      <div dir="rtl" className="grid gap-[var(--bh-space-xl-12)]">
         <CheckboxCard
           checked
           label={"\u0627\u0644\u062a\u0633\u0645\u064a\u0629"}
@@ -58,5 +58,5 @@ export function CheckboxDemo() {
 }
 
 function UserLineIcon() {
-  return <UserIcon aria-hidden="true" focusable="false" strokeWidth={2.1} />
+  return <UserIcon aria-hidden="true" focusable="false" strokeWidth="var(--bh-icon-stroke-210)" />
 }
