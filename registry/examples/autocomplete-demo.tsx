@@ -61,8 +61,8 @@ const rtlOptions = [
 
 export function AutocompleteDemo() {
   return (
-    <div className="grid w-full gap-5 lg:grid-cols-2">
-      <div className="grid min-w-0 content-start gap-5">
+    <div className="grid w-full gap-[var(--bh-space-4xl-20)] lg:grid-cols-2">
+      <div className="grid min-w-0 content-start gap-[var(--bh-space-4xl-20)]">
         <Autocomplete
           className="mb-[var(--bh-space-13xl-160)]"
           defaultOpen
@@ -83,7 +83,7 @@ export function AutocompleteDemo() {
         />
       </div>
 
-      <div className="grid min-w-0 content-start gap-5">
+      <div className="grid min-w-0 content-start gap-[var(--bh-space-4xl-20)]">
         <Autocomplete
           label="Project"
           options={projectOptions}
