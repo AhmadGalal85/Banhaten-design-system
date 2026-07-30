@@ -336,34 +336,46 @@ const ModalDescription = React.forwardRef<
   )
 })
 
-const ConfirmModalCloseButton = React.forwardRef<
+// One close affordance, two dismissal wrappers. Dialog uses ModalClose and
+// AlertDialog uses AlertDialogCancel, but the button itself is identical — so
+// an a11y or focus-ring fix here reaches both instead of one.
+const ModalCloseButtonSurface = React.forwardRef<
   HTMLButtonElement,
   ModalCloseButtonProps
->(function ConfirmModalCloseButton(
+>(function ModalCloseButtonSurface(
   { children, className, label = "Close modal", type = "button", ...props },
   ref
 ) {
   return (
+    <button
+      aria-label={label}
+      data-slot="modal-close"
+      ref={ref}
+      type={type}
+      className={cn(
+        "absolute end-[var(--bh-space-3xl-16)] top-1/2 inline-flex size-[var(--bh-space-6xl-32)] -translate-y-1/2 items-center justify-center rounded-[var(--bh-radius-full)] border-0 bg-transparent p-0 text-[var(--bh-content-subtle)] outline-none transition-[background-color,box-shadow,color] hover:bg-[var(--bh-interactive-ghost-hover)] hover:text-[var(--bh-content-default)] focus-visible:shadow-[var(--shadow-button-focus)]",
+        className
+      )}
+      {...props}
+    >
+      {children ?? (
+        <XIcon
+          aria-hidden="true"
+          className="size-[var(--bh-space-5xl-24)]"
+          strokeWidth="var(--bh-icon-stroke-200)"
+        />
+      )}
+    </button>
+  )
+})
+
+const ConfirmModalCloseButton = React.forwardRef<
+  HTMLButtonElement,
+  ModalCloseButtonProps
+>(function ConfirmModalCloseButton(props, ref) {
+  return (
     <AlertDialogCancel asChild>
-      <button
-        aria-label={label}
-        data-slot="modal-close"
-        ref={ref}
-        type={type}
-        className={cn(
-          "absolute end-[var(--bh-space-3xl-16)] top-1/2 inline-flex size-[var(--bh-space-6xl-32)] -translate-y-1/2 items-center justify-center rounded-[var(--bh-radius-full)] border-0 bg-transparent p-0 text-[var(--bh-content-subtle)] outline-none transition-[background-color,box-shadow,color] hover:bg-[var(--bh-interactive-ghost-hover)] hover:text-[var(--bh-content-default)] focus-visible:shadow-[var(--shadow-button-focus)]",
-          className
-        )}
-        {...props}
-      >
-        {children ?? (
-          <XIcon
-            aria-hidden="true"
-            className="size-[var(--bh-space-5xl-24)]"
-            strokeWidth="var(--bh-icon-stroke-200)"
-          />
-        )}
-      </button>
+      <ModalCloseButtonSurface ref={ref} {...props} />
     </AlertDialogCancel>
   )
 })
@@ -442,31 +454,10 @@ function ModalHeaderIcon({
 }
 
 const ModalCloseButton = React.forwardRef<HTMLButtonElement, ModalCloseButtonProps>(
-  function ModalCloseButton(
-    { children, className, label = "Close modal", type = "button", ...props },
-    ref
-  ) {
+  function ModalCloseButton(props, ref) {
     return (
       <ModalClose asChild>
-        <button
-          aria-label={label}
-          data-slot="modal-close"
-          ref={ref}
-          type={type}
-          className={cn(
-            "absolute end-[var(--bh-space-3xl-16)] top-1/2 inline-flex size-[var(--bh-space-6xl-32)] -translate-y-1/2 items-center justify-center rounded-[var(--bh-radius-full)] border-0 bg-transparent p-0 text-[var(--bh-content-subtle)] outline-none transition-[background-color,box-shadow,color] hover:bg-[var(--bh-interactive-ghost-hover)] hover:text-[var(--bh-content-default)] focus-visible:shadow-[var(--shadow-button-focus)]",
-            className
-          )}
-          {...props}
-        >
-          {children ?? (
-            <XIcon
-              aria-hidden="true"
-              className="size-[var(--bh-space-5xl-24)]"
-              strokeWidth="var(--bh-icon-stroke-200)"
-            />
-          )}
-        </button>
+        <ModalCloseButtonSurface ref={ref} {...props} />
       </ModalClose>
     )
   }
