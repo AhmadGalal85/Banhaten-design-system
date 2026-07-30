@@ -2,7 +2,7 @@ import { Progress } from "@/components/ui/progress"
 
 export function ProgressDemo() {
   return (
-    <div className="grid w-full max-w-md gap-6">
+    <div className="grid w-full max-w-md gap-[var(--bh-space-5xl-24)]">
       <Progress
         aria-label="Upload progress"
         helperText="Preparing the final file"
