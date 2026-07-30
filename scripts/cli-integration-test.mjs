@@ -432,13 +432,41 @@ export default {
   assert.equal("style" in migratedConfig, false)
   assert.equal("tsx" in migratedConfig, false)
 
+  // The function form of a Vite config is documented and common whenever the
+  // config depends on `mode` or `command`. It must install like any other.
+  const functionConfigRoot = path.join(tempRoot, "function-config")
+  await writeMinimalProject(functionConfigRoot, {
+    viteConfig: `import { defineConfig } from "vite"
+
+export default defineConfig(({ mode }) => ({
+  define: { __MODE__: JSON.stringify(mode) },
+  plugins: [],
+}))
+`,
+  })
+
+  const functionConfigResult = await runCli("init", "--cwd", functionConfigRoot)
+  assert.match(functionConfigResult.stdout, /updated vite\.config\.ts/)
+
+  const functionConfigSource = await fs.readFile(
+    path.join(functionConfigRoot, "vite.config.ts"),
+    "utf8"
+  )
+  // The arrow form and its existing options survive the edit.
+  assert.match(functionConfigSource, /defineConfig\(\(\{ mode \}\) => \(\{/)
+  assert.match(functionConfigSource, /__MODE__: JSON\.stringify\(mode\)/)
+  assert.match(functionConfigSource, /plugins: \[tailwindcss\(\)\]/)
+  assert.match(functionConfigSource, /"@": fileURLToPath\(new URL\("\.\/src", import\.meta\.url\)\)/)
+
+  // A block-bodied arrow still cannot be edited safely, but must say so clearly
+  // rather than reporting a generic object-literal failure.
   const unsupportedConfigRoot = path.join(tempRoot, "unsupported-config")
   await writeMinimalProject(unsupportedConfigRoot, {
     viteConfig: `import { defineConfig } from "vite"
 
-export default defineConfig(({ mode }) => ({
-  plugins: [],
-}))
+export default defineConfig(({ mode }) => {
+  return { plugins: [] }
+})
 `,
   })
 
@@ -449,7 +477,7 @@ export default defineConfig(({ mode }) => ({
   )
   assert.match(
     unsupportedConfigResult.stderr,
-    /vite\.config\.ts: unsupported Vite config: defineConfig must receive a config object literal/
+    /vite\.config\.ts: unsupported Vite config: defineConfig must receive a config object literal or an arrow function returning one/
   )
   assert.equal(unsupportedConfigResult.stdout, "")
   await assertMissing(path.join(unsupportedConfigRoot, "banhaten.config.json"))
@@ -461,6 +489,20 @@ export default defineConfig(({ mode }) => ({
   assert.doesNotMatch(
     await fs.readFile(path.join(unsupportedConfigRoot, "tsconfig.app.json"), "utf8"),
     /"paths"/
+  )
+
+  // The scanner is shared with the TypeScript config editor, so its errors must
+  // never name Vite. Guarding this keeps the two dialects' messages separate.
+  const { updateJsoncAliasSource } = await import("../src/cli/jsonc.js")
+  assert.throws(
+    () =>
+      updateJsoncAliasSource(`{\n  "compilerOptions": {\n    "paths": {\n`, {
+        aliasPattern: "@/*",
+        targetPattern: "./src/*",
+      }),
+    (error) =>
+      /^TypeScript config: /.test(error.message) &&
+      !/Vite/.test(error.message)
   )
 
   const malformedCssRoot = path.join(tempRoot, "malformed-css")
