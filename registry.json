@@ -1245,11 +1245,6 @@
           "path": "registry/components/expanded/Banner.tsx",
           "type": "registry:component",
           "target": "@ui/expanded/Banner.tsx"
-        },
-        {
-          "path": "registry/components/expanded/BannerBoard.tsx",
-          "type": "registry:component",
-          "target": "@ui/expanded/BannerBoard.tsx"
         }
       ]
     },

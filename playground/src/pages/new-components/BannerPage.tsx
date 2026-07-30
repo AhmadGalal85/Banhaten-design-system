@@ -7,7 +7,6 @@ import {
   type BannerSize,
   type BannerType,
 } from "@/banban-components/Banner"
-import { BannerBoard } from "@/banban-components/BannerBoard"
 import {
   ComponentDocPage,
   type DocAlternative,
@@ -116,11 +115,63 @@ const rtlCode = `<div dir="rtl" className="grid w-full gap-4">
   <Banner {...rtlBannerCopy} color="brand-light" dir="rtl" type="input" />
 </div>`
 
-const matrixCode = `import { BannerBoard } from "@/components/ui/expanded/BannerBoard"
+const matrixCode = `const bannerTypes: BannerType[] = ["slim", "single-action-inline", "single-action", "input"]
+const bannerSizes: BannerSize[] = ["floating", "full-width"]
+const bannerColors: BannerColor[] = ["brand", "grey", "brand-light"]
+const bannerContents: BannerContent[] = ["title", "title-description"]
 
 <MatrixFrame label="Banner matrix">
-  <BannerBoard />
+  {bannerSizes.map((size) =>
+    bannerColors.map((color) =>
+      bannerContents.map((content) =>
+        bannerTypes.map((type) => (
+          <Banner
+            {...bannerCopy}
+            color={color}
+            content={content}
+            key={\`\${size}-\${color}-\${content}-\${type}\`}
+            size={size}
+            type={type}
+          />
+        )),
+      ),
+    ),
+  )}
 </MatrixFrame>`
+
+function BannerMatrix({ dir = "ltr" }: { dir?: "ltr" | "rtl" }) {
+  const copy = dir === "rtl" ? rtlBannerCopy : bannerCopy
+
+  return (
+    <div className="grid gap-[var(--bh-space-6xl-32)]">
+      {bannerSizes.map((size) => (
+        <section className="grid gap-[var(--bh-space-4xl-20)]" key={size}>
+          <h3 className="text-[length:var(--bh-text-body-sm-medium-font-size)] font-[var(--bh-text-body-sm-medium-font-weight)] text-[var(--bh-content-subtle)]">
+            {size}
+          </h3>
+          {bannerColors.map((color) => (
+            <div className="grid gap-[var(--bh-space-xl-12)]" key={color}>
+              {bannerContents.map((content) =>
+                bannerTypes.map((type) => (
+                  <Banner
+                    {...copy}
+                    color={color}
+                    content={content}
+                    dir={dir}
+                    key={`${size}-${color}-${content}-${type}`}
+                    showInlineAction={!(type === "slim" && color === "brand-light")}
+                    size={size}
+                    type={type}
+                  />
+                )),
+              )}
+            </div>
+          ))}
+        </section>
+      ))}
+    </div>
+  )
+}
 
 export default function BannerPage() {
   return (
@@ -318,14 +369,17 @@ const bannerAlternatives: DocAlternative[] = [
   },
   {
     id: "matrix",
-    title: "Figma parity matrix",
+    title: "Variant matrix",
     description:
-      "Every Figma Banner node rendered from the shipped component: all types, sizes, colors, content modes, and both directions on one board.",
+      "Every combination of the exported BannerType, BannerSize, BannerColor, and BannerContent unions, rendered in both directions. Adding a member to any union adds a row here automatically.",
     code: matrixCode,
     children: (
-      <div className="w-full min-w-0">
+      <div className="grid w-full min-w-0 gap-[var(--bh-space-8xl-48)]">
         <MatrixFrame label="Banner matrix">
-          <BannerBoard />
+          <BannerMatrix />
+        </MatrixFrame>
+        <MatrixFrame label="Banner matrix (RTL)">
+          <BannerMatrix dir="rtl" />
         </MatrixFrame>
       </div>
     ),

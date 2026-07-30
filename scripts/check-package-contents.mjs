@@ -338,14 +338,14 @@ async function smokeTestPackedCli(
           "view",
           "banner",
           "--file",
-          "components/expanded/BannerBoard.tsx",
+          "components/expanded/Banner.tsx",
           "--json",
         ],
         smokeCwd
       )
     ).stdout
   )
-  assert.match(bannerView.content, /function BannerBoard/)
+  assert.match(bannerView.content, /function Banner/)
 
   const avatarView = JSON.parse(
     (

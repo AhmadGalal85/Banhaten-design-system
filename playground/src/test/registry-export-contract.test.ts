@@ -61,7 +61,6 @@ describe("registry supported export contract", () => {
       "banner",
       [
         'import { Banner } from "@/components/ui/expanded/Banner"',
-        'import { BannerBoard } from "@/components/ui/expanded/BannerBoard"',
       ],
     ],
     [

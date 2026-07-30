@@ -224,7 +224,6 @@ import {
 
 import { ActivityFeed } from "@/banban-components/ActivityFeed"
 import { Banner } from "@/banban-components/Banner"
-import { BannerBoard } from "@/banban-components/BannerBoard"
 import {
   BreadcrumbFolderIcon,
   BreadcrumbHomeIcon,
@@ -981,10 +980,6 @@ const expandedCases: SmokeCase[] = [
     renderCase: (direction) => (
       <Banner content="title-description" dir={direction} type="single-action" />
     ),
-  },
-  {
-    name: "BannerBoard",
-    renderCase: () => <BannerBoard />,
   },
   {
     name: "Breadcrumbs",

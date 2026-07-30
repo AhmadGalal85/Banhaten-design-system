@@ -9,20 +9,13 @@
     "input"
   ],
   "parts": [
-    "Banner",
-    "BannerBoard"
+    "Banner"
   ],
   "supportedExports": [
     {
       "source": "components/expanded/Banner.tsx",
       "values": [
         "Banner"
-      ]
-    },
-    {
-      "source": "components/expanded/BannerBoard.tsx",
-      "values": [
-        "BannerBoard"
       ]
     }
   ],
@@ -34,10 +27,6 @@
     {
       "source": "components/expanded/Banner.tsx",
       "target": "{{ui}}/expanded/Banner.tsx"
-    },
-    {
-      "source": "components/expanded/BannerBoard.tsx",
-      "target": "{{ui}}/expanded/BannerBoard.tsx"
     }
   ],
   "examples": [
