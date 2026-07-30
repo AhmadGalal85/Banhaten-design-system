@@ -7,11 +7,11 @@ import {
 export function HoverCardDemo() {
   return (
     <HoverCard>
-      <HoverCardTrigger className="underline underline-offset-4">
+      <HoverCardTrigger className="underline underline-offset-[var(--bh-space-xs-4)]">
         Workspace profile
       </HoverCardTrigger>
       <HoverCardContent>
-        <div className="grid gap-1">
+        <div className="grid gap-[var(--bh-space-xs-4)]">
           <strong>Design System</strong>
           <span className="text-sm text-[var(--bh-content-subtle)]">
             Tokens, components, and RTL-ready examples.
