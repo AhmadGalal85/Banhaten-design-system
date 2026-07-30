@@ -22,8 +22,8 @@ const ltrCardCopy = {
 
 export function CardDemo() {
   return (
-    <div className="grid gap-6">
-      <div className="flex flex-wrap items-start gap-4">
+    <div className="grid gap-[var(--bh-space-5xl-24)]">
+      <div className="flex flex-wrap items-start gap-[var(--bh-space-3xl-16)]">
         <Card
           description={ltrCardCopy.description}
           imageSrc={cardImage}
@@ -39,7 +39,7 @@ export function CardDemo() {
         />
       </div>
 
-      <div className="grid gap-4">
+      <div className="grid gap-[var(--bh-space-3xl-16)]">
         <Card
           description={ltrCardCopy.description}
           imageSrc={cardImage}
@@ -59,7 +59,7 @@ export function CardDemo() {
         />
       </div>
 
-      <div dir="rtl" className="flex flex-wrap items-start gap-4">
+      <div dir="rtl" className="flex flex-wrap items-start gap-[var(--bh-space-3xl-16)]">
         <Card
           dir="rtl"
           description={rtlCardCopy.description}
