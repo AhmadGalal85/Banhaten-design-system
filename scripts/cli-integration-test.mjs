@@ -432,6 +432,45 @@ export default {
   assert.equal("style" in migratedConfig, false)
   assert.equal("tsx" in migratedConfig, false)
 
+  // Legacy keys migrate away, but the removal must be reported rather than
+  // silent — that report is what separates a migration from data loss.
+  assert.match(staleSchemaResult.stdout, /removed legacy config keys "style", "tsx"/)
+
+  // An unrecognized top-level key is the user's data, not a legacy artifact.
+  // It must fail loudly and leave the file untouched.
+  const unknownKeyRoot = path.join(tempRoot, "unknown-config-key")
+  await writeMinimalProject(unknownKeyRoot)
+  const unknownKeyConfig = `{
+  "$schema": ".banhaten/schema/config.schema.json",
+  "tailwind": {
+    "css": "src/app/globals.css"
+  },
+  "aliases": {
+    "ui": "@/components/ui",
+    "utils": "@/lib/utils",
+    "hooks": "@/hooks"
+  },
+  "myTeamSetting": {
+    "iconSet": "internal"
+  }
+}
+`
+  await fs.writeFile(
+    path.join(unknownKeyRoot, "banhaten.config.json"),
+    unknownKeyConfig,
+    "utf8"
+  )
+
+  const unknownKeyResult = await runCliFailure("init", "--cwd", unknownKeyRoot)
+  assert.match(
+    unknownKeyResult.stderr,
+    /banhaten\.config\.json failed schema validation: .*must NOT have additional properties/
+  )
+  assert.equal(
+    await fs.readFile(path.join(unknownKeyRoot, "banhaten.config.json"), "utf8"),
+    unknownKeyConfig
+  )
+
   // The function form of a Vite config is documented and common whenever the
   // config depends on `mode` or `command`. It must install like any other.
   const functionConfigRoot = path.join(tempRoot, "function-config")

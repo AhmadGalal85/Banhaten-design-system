@@ -81,6 +81,23 @@ const DEFAULT_CONFIG = {
   },
 }
 
+// Top-level keys from the shadcn-shaped config this CLI grew out of. They are
+// deliberately migrated away rather than rejected, so an existing project can
+// upgrade in place. Every *other* unknown key is a real error: without this
+// list, dropping unknown keys wholesale is indistinguishable from silently
+// destroying a setting the user meant to keep.
+const LEGACY_CONFIG_KEYS = Object.freeze(["style", "tsx", "rsc", "iconLibrary"])
+
+function stripLegacyConfigKeys(config) {
+  const next = { ...config }
+  for (const key of LEGACY_CONFIG_KEYS) delete next[key]
+  return next
+}
+
+function findLegacyConfigKeys(config) {
+  return LEGACY_CONFIG_KEYS.filter((key) => key in config)
+}
+
 const registry = await readJson(registryIndexPath)
 const packageManifest = await readJson(packageJsonPath)
 const registrySchema = await readJson(path.join(schemaRoot, "registry.schema.json"))
@@ -561,6 +578,14 @@ async function loadConfig(cwd) {
 
   const localConfig = await readJsonIfExists(configPath)
   if (localConfig) {
+    // Validate what the user actually wrote, before it is merged onto the
+    // defaults. Validating the merged object instead would apply
+    // `additionalProperties: false` to something that structurally cannot carry
+    // an unknown top-level key, so a stray key would pass here and then be
+    // silently dropped by writeConfig. Known legacy keys are stripped first so
+    // they migrate instead of failing.
+    assertSchema(stripLegacyConfigKeys(localConfig), configSchema, CONFIG_FILE)
+
     if (localConfig.tailwind?.css) hasExplicitCssPath = true
     config.tailwind = { ...config.tailwind, ...(localConfig.tailwind || {}) }
     config.aliases = { ...config.aliases, ...(localConfig.aliases || {}) }
@@ -598,7 +623,13 @@ async function writeConfig(cwd, config, options) {
   if ((await exists(configPath)) && !options.force) {
     const current = await fs.readFile(configPath, "utf8")
     const currentConfig = JSON.parse(current)
+    // Spread the existing file first so any key this version does not manage
+    // survives the rewrite. Rebuilding from a fixed whitelist would delete it
+    // and still report the write as a plain "updated". Legacy keys are the one
+    // intentional exception, and the removal is reported rather than silent.
+    const legacyKeys = findLegacyConfigKeys(currentConfig)
     const nextConfig = {
+      ...stripLegacyConfigKeys(currentConfig),
       $schema: DEFAULT_CONFIG.$schema,
       tailwind: config.tailwind,
       aliases: config.aliases,
@@ -611,7 +642,15 @@ async function writeConfig(cwd, config, options) {
         { dryRun: options.dryRun }
       )
 
-      return [`${status} ${relative(cwd, configPath)}`]
+      const notes = [`${status} ${relative(cwd, configPath)}`]
+      if (legacyKeys.length > 0) {
+        notes.push(
+          `removed legacy config ${legacyKeys.length === 1 ? "key" : "keys"} ` +
+            `${legacyKeys.map((key) => JSON.stringify(key)).join(", ")} from ` +
+            `${relative(cwd, configPath)}`
+        )
+      }
+      return notes
     }
 
     return [`kept ${relative(cwd, configPath)}`]
