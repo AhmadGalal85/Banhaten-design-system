@@ -54,8 +54,8 @@ function classes(...names: Array<string | false | undefined>) {
 
 function StatusDot() {
   return (
-    <span className="ds-activity-feed-item__status" aria-hidden="true" data-node-id="188:64134">
-      <span data-node-id="188:64135" />
+    <span className="ds-activity-feed-item__status" aria-hidden="true">
+      <span />
     </span>
   );
 }
@@ -63,21 +63,15 @@ function StatusDot() {
 function Indicator({
   avatarAlt,
   avatarSrc,
-  rtl,
   showLine,
-  type,
 }: {
   avatarAlt: string;
   avatarSrc: string;
-  rtl: boolean;
   showLine: boolean;
-  type: ActivityFeedItemType;
 }) {
-  const avatarNodeId = rtl ? (type === "caption" ? "587:18722" : "587:18703") : type === "caption" ? "584:18593" : "584:10955";
-
   return (
     <span className="ds-activity-feed-item__indicator" aria-hidden={avatarAlt ? undefined : "true"}>
-      <span className="ds-activity-feed-item__avatar" data-node-id={avatarNodeId}>
+      <span className="ds-activity-feed-item__avatar">
         <img alt={avatarAlt} src={avatarSrc} />
       </span>
       {showLine && <span className="ds-activity-feed-item__line" />}
@@ -156,7 +150,6 @@ export function ActivityFeedItem({
 }: ActivityFeedItemProps) {
   const actionItems = actions === false || !hasActionButtons ? [] : (actions ?? []).slice(0, hasTwoActionButtons ? 2 : 1);
   const rtl = dir === "rtl";
-  const nodeId = rtl ? (type === "caption" ? "587:18720" : "587:18701") : type === "caption" ? "584:18591" : "584:10411";
 
   const textParts = [
     label && <strong key="label">{label}</strong>,
@@ -172,10 +165,9 @@ export function ActivityFeedItem({
         rtl ? "ds-activity-feed-item--rtl" : "ds-activity-feed-item--ltr",
         className,
       )}
-      data-node-id={nodeId}
       dir={rtl ? "rtl" : "ltr"}
     >
-      <Indicator avatarAlt={avatarAlt} avatarSrc={avatarSrc} rtl={rtl} showLine={showLine} type={type} />
+      <Indicator avatarAlt={avatarAlt} avatarSrc={avatarSrc} showLine={showLine} />
 
       <div className="ds-activity-feed-item__content">
         <div className="ds-activity-feed-item__container">
@@ -224,7 +216,6 @@ export function ActivityFeed({
     <section
       aria-label={ariaLabel}
       className={classes("ds-activity-feed", rtl ? "ds-activity-feed--rtl" : "ds-activity-feed--ltr", className)}
-      data-node-id={rtl ? "587:19711" : "587:19381"}
       dir={rtl ? "rtl" : "ltr"}
     >
       {items.map((item, index) => (
