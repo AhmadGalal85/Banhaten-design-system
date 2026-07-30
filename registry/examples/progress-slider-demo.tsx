@@ -2,7 +2,7 @@ import { ProgressSlider } from "@/components/ui/progress-slider"
 
 export function ProgressSliderDemo() {
   return (
-    <div className="grid gap-6">
+    <div className="grid gap-[var(--bh-space-5xl-24)]">
       <ProgressSlider
         aria-label="Investment amount"
         defaultValue={28}
