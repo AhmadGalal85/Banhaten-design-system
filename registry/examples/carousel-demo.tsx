@@ -9,7 +9,7 @@ import {
 
 export function CarouselDemo() {
   return (
-    <div className="grid gap-6">
+    <div className="grid gap-[var(--bh-space-5xl-24)]">
       <Carousel className="w-full max-w-sm">
         <CarouselSlides />
       </Carousel>
