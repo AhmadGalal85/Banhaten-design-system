@@ -9,7 +9,7 @@ import {
 
 export function ButtonGroupDemo() {
   return (
-    <div className="grid gap-6">
+    <div className="grid gap-[var(--bh-space-5xl-24)]">
       <ButtonGroup aria-label="Button group">
         {Array.from({ length: 7 }).map((_, index) => (
           <ButtonGroupItem
