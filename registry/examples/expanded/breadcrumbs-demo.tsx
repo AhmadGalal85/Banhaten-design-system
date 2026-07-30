@@ -29,7 +29,7 @@ const rtlBreadcrumbItems: BreadcrumbItem[] = [
 
 export function BreadcrumbsDemo() {
   return (
-    <div className="grid gap-4">
+    <div className="grid gap-[var(--bh-space-3xl-16)]">
       <Breadcrumbs aria-label="Breadcrumb" items={breadcrumbItems} overflowLabel="More" />
       <Breadcrumbs
         aria-label="Breadcrumb"
