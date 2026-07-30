@@ -46,8 +46,8 @@ const rtlDescription = "يظهر هذا المحتوى في الاتجاه من 
 
 export function PopoverDemo() {
   return (
-    <div className="grid min-w-0 gap-4">
-      <div className="grid gap-4 xl:grid-cols-2 2xl:grid-cols-3">
+    <div className="grid min-w-0 gap-[var(--bh-space-3xl-16)]">
+      <div className="grid gap-[var(--bh-space-3xl-16)] xl:grid-cols-2 2xl:grid-cols-3">
         <PopoverExample title="Basic Bottom">
           <Popover defaultOpen>
             <PopoverTrigger asChild>
@@ -122,7 +122,7 @@ export function PopoverDemo() {
         </PopoverExample>
       </div>
 
-      <div className="grid gap-4 xl:grid-cols-2 2xl:grid-cols-3">
+      <div className="grid gap-[var(--bh-space-3xl-16)] xl:grid-cols-2 2xl:grid-cols-3">
         <PopoverExample title="Icon Button Trigger">
           <Popover defaultOpen>
             <PopoverTrigger asChild>
@@ -199,7 +199,7 @@ export function PopoverDemo() {
         </PopoverExample>
       </div>
 
-      <div className="grid gap-4 2xl:grid-cols-2">
+      <div className="grid gap-[var(--bh-space-3xl-16)] 2xl:grid-cols-2">
         <PopoverExample density="large" title="Large Content">
           <Popover defaultOpen>
             <PopoverTrigger asChild>
@@ -256,7 +256,7 @@ export function PopoverDemo() {
         </PopoverExample>
       </div>
 
-      <div className="grid gap-4 2xl:grid-cols-2">
+      <div className="grid gap-[var(--bh-space-3xl-16)] 2xl:grid-cols-2">
         <PopoverExample density="matrix" title="Arrow Alignment">
           <div className="grid min-w-[calc(var(--bh-popover-sm-width)+var(--bh-popover-sm-width)+var(--bh-popover-sm-width)+var(--bh-space-18xl-320))] grid-cols-3 place-items-start gap-[var(--bh-space-6xl-32)]">
             {(["start", "center", "end"] as const).map((align) => (
@@ -304,7 +304,7 @@ export function PopoverDemo() {
               </PopoverTrigger>
               <PopoverContent align="start" dir="rtl" side="right" size="md">
                 <PopoverHeader>
-                  <div className="grid min-w-0 gap-1">
+                  <div className="grid min-w-0 gap-[var(--bh-space-xs-4)]">
                     <PopoverTitle>{rtlTitle}</PopoverTitle>
                     <PopoverDescription>{rtlDescription}</PopoverDescription>
                   </div>
@@ -337,14 +337,14 @@ function PopoverExample({
     <div
       data-popover-example={title}
       className={cn(
-        "rounded-md border border-border bg-background p-4",
+        "rounded-md border border-border bg-background p-[var(--bh-space-3xl-16)]",
         popoverExampleWidthClasses[density]
       )}
     >
       <p className="text-xs font-semibold text-muted-foreground">{title}</p>
       <div
         className={cn(
-          "mt-4 flex overflow-visible",
+          "mt-[var(--bh-space-3xl-16)] flex overflow-visible",
           popoverExampleStageHeightClasses[density],
           popoverExamplePlacementClasses[placement]
         )}
@@ -391,7 +391,7 @@ function LargeContent() {
   return (
     <>
       <PopoverHeader>
-        <div className="grid min-w-0 gap-1">
+        <div className="grid min-w-0 gap-[var(--bh-space-xs-4)]">
           <PopoverTitle>Details</PopoverTitle>
           <PopoverDescription>
             Larger content can hold explanations, lists, images, and actions.
@@ -400,9 +400,9 @@ function LargeContent() {
         <PopoverClose />
       </PopoverHeader>
       <PopoverBody>
-        <div className="grid gap-3 rounded-[var(--bh-radius-lg-8)] bg-[var(--bh-bg-neutral-subtle)] p-3">
-          <div className="h-16 rounded-[var(--bh-radius-md-6)] bg-[var(--bh-bg-raised)]" />
-          <div className="flex flex-wrap gap-2">
+        <div className="grid gap-[var(--bh-space-xl-12)] rounded-[var(--bh-radius-lg-8)] bg-[var(--bh-bg-neutral-subtle)] p-[var(--bh-space-xl-12)]">
+          <div className="h-[var(--bh-space-9xl-64)] rounded-[var(--bh-radius-md-6)] bg-[var(--bh-bg-raised)]" />
+          <div className="flex flex-wrap gap-[var(--bh-space-md-8)]">
             <Badge color="green" type="dot">
               Ready
             </Badge>
@@ -424,7 +424,7 @@ function FilterContent() {
   return (
     <>
       <PopoverHeader>
-        <div className="grid min-w-0 gap-1">
+        <div className="grid min-w-0 gap-[var(--bh-space-xs-4)]">
           <PopoverTitle>Status</PopoverTitle>
           <PopoverDescription>Narrow the table results.</PopoverDescription>
         </div>
@@ -438,10 +438,10 @@ function FilterContent() {
           placeholder="Search filters"
           size="md"
         />
-        <div className="grid gap-2">
+        <div className="grid gap-[var(--bh-space-md-8)]">
           {filterOptions.map((option, index) => (
             <label
-              className="flex items-center gap-2 text-[length:var(--bh-text-body-xs-regular-font-size)] font-[var(--bh-text-body-xs-regular-font-weight)] leading-[var(--bh-text-body-xs-regular-line-height)] tracking-[var(--bh-text-body-xs-regular-letter-spacing)] text-[var(--bh-content-default)]"
+              className="flex items-center gap-[var(--bh-space-md-8)] text-[length:var(--bh-text-body-xs-regular-font-size)] font-[var(--bh-text-body-xs-regular-font-weight)] leading-[var(--bh-text-body-xs-regular-line-height)] tracking-[var(--bh-text-body-xs-regular-letter-spacing)] text-[var(--bh-content-default)]"
               key={option}
             >
               <Checkbox defaultChecked={index === 0} />
@@ -472,7 +472,7 @@ function SettingsContent() {
   return (
     <>
       <PopoverHeader>
-        <div className="grid min-w-0 gap-1">
+        <div className="grid min-w-0 gap-[var(--bh-space-xs-4)]">
           <PopoverTitle>Settings</PopoverTitle>
           <PopoverDescription>Update notification preferences.</PopoverDescription>
         </div>
