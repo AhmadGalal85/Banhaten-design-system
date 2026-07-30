@@ -17,8 +17,8 @@ const rtlSupportText =
 export function TooltipDemo() {
   return (
     <TooltipProvider delayDuration={0}>
-      <div className="grid gap-8">
-        <div className="flex flex-wrap items-center gap-8">
+      <div className="grid gap-[var(--bh-space-6xl-32)]">
+        <div className="flex flex-wrap items-center gap-[var(--bh-space-6xl-32)]">
           <Tooltip defaultOpen>
             <TooltipTrigger asChild>
               <Button size="icon" variant="secondary" aria-label="More information">
@@ -53,7 +53,7 @@ export function TooltipDemo() {
           </Tooltip>
         </div>
 
-        <div className="flex flex-wrap items-center gap-8">
+        <div className="flex flex-wrap items-center gap-[var(--bh-space-6xl-32)]">
           <Tooltip defaultOpen>
             <TooltipTrigger asChild>
               <Button variant="secondary">Dark large</Button>
@@ -82,7 +82,7 @@ export function TooltipDemo() {
           </Tooltip>
         </div>
 
-        <div dir="rtl" className="flex flex-wrap items-center gap-8">
+        <div dir="rtl" className="flex flex-wrap items-center gap-[var(--bh-space-6xl-32)]">
           <Tooltip defaultOpen>
             <TooltipTrigger asChild>
               <Button size="icon" variant="secondary" aria-label={rtlLabel}>
