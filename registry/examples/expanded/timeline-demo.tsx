@@ -10,7 +10,7 @@ const timelineSteps: TimelineStep[] = Array.from({ length: 6 }, (_, index) => ({
 
 export function TimelineDemo() {
   return (
-    <div className="grid gap-8">
+    <div className="grid gap-[var(--bh-space-6xl-32)]">
       <Timeline ariaLabel="Timeline" steps={timelineSteps} />
       <Timeline ariaLabel="Timeline" orientation="horizontal" steps={timelineSteps} />
     </div>
