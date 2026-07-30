@@ -13,15 +13,15 @@ const selectedRange: CalendarRange = {
 }
 
 const staticPopoverClassName =
-  "static left-auto top-auto mt-2 translate-x-0"
+  "static left-auto top-auto mt-[var(--bh-space-md-8)] translate-x-0"
 const datePickerClassName =
   "w-[var(--bh-date-surface-width-picker)] max-w-full"
 const dateRangePickerClassName = "w-max max-w-none"
 
 export function DatePickerDemo() {
   return (
-    <div className="grid gap-8">
-      <div className="grid gap-6 lg:grid-cols-[repeat(auto-fit,minmax(260px,max-content))]">
+    <div className="grid gap-[var(--bh-space-6xl-32)]">
+      <div className="grid gap-[var(--bh-space-5xl-24)] lg:grid-cols-[repeat(auto-fit,minmax(calc(var(--bh-space-16xl-256)_+_var(--bh-space-xs-4)),max-content))]">
         <div data-date-demo-item>
           <Calendar value={selectedDate} />
         </div>
@@ -30,7 +30,7 @@ export function DatePickerDemo() {
         </div>
       </div>
 
-      <div className="grid gap-6 xl:grid-cols-2">
+      <div className="grid gap-[var(--bh-space-5xl-24)] xl:grid-cols-2">
         <div data-date-demo-item>
           <DatePicker
             calendarProps={{ className: staticPopoverClassName }}
@@ -48,7 +48,7 @@ export function DatePickerDemo() {
         </div>
       </div>
 
-      <div className="grid gap-6 xl:grid-cols-2">
+      <div className="grid gap-[var(--bh-space-5xl-24)] xl:grid-cols-2">
         <div data-date-demo-item>
           <DatePicker
             calendarProps={{ className: staticPopoverClassName }}
@@ -69,7 +69,7 @@ export function DatePickerDemo() {
         </div>
       </div>
 
-      <div className="grid gap-6 overflow-x-auto">
+      <div className="grid gap-[var(--bh-space-5xl-24)] overflow-x-auto">
         <div data-date-demo-item>
           <RangeCalendar value={selectedRange} />
         </div>
@@ -81,15 +81,15 @@ export function DatePickerDemo() {
         </div>
       </div>
 
-      <div className="grid gap-6 xl:grid-cols-2">
-        <div data-date-demo-item className="overflow-x-auto pb-2">
+      <div className="grid gap-[var(--bh-space-5xl-24)] xl:grid-cols-2">
+        <div data-date-demo-item className="overflow-x-auto pb-[var(--bh-space-md-8)]">
           <DateRangePicker
             calendarProps={{ className: staticPopoverClassName }}
             className={dateRangePickerClassName}
             value={selectedRange}
           />
         </div>
-        <div data-date-demo-item className="overflow-x-auto pb-2" dir="rtl">
+        <div data-date-demo-item className="overflow-x-auto pb-[var(--bh-space-md-8)]" dir="rtl">
           <DateRangePicker
             calendarProps={{ className: staticPopoverClassName }}
             className={dateRangePickerClassName}
@@ -100,8 +100,8 @@ export function DatePickerDemo() {
         </div>
       </div>
 
-      <div className="grid gap-6">
-        <div data-date-demo-item className="overflow-x-auto pb-2">
+      <div className="grid gap-[var(--bh-space-5xl-24)]">
+        <div data-date-demo-item className="overflow-x-auto pb-[var(--bh-space-md-8)]">
           <DateRangePicker
             calendarProps={{ className: staticPopoverClassName }}
             className={dateRangePickerClassName}
@@ -110,7 +110,7 @@ export function DatePickerDemo() {
             value={selectedRange}
           />
         </div>
-        <div data-date-demo-item className="overflow-x-auto pb-2" dir="rtl">
+        <div data-date-demo-item className="overflow-x-auto pb-[var(--bh-space-md-8)]" dir="rtl">
           <DateRangePicker
             calendarProps={{ className: staticPopoverClassName }}
             className={dateRangePickerClassName}
