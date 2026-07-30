@@ -3,7 +3,7 @@ import { Toaster, toast } from "@/components/ui/toast"
 
 export function ToastDemo() {
   return (
-    <div className="grid gap-4">
+    <div className="grid gap-[var(--bh-space-3xl-16)]">
       <div className="flex flex-wrap gap-[var(--bh-space-md-8)]">
         <Button size="sm" onClick={() => toast.success("Project saved")}>
           Success
