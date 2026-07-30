@@ -20,7 +20,7 @@ const rtlBannerDemoCopy = {
 
 export function BannerDemo() {
   return (
-    <div className="grid gap-4">
+    <div className="grid gap-[var(--bh-space-3xl-16)]">
       <Banner {...bannerDemoCopy} />
       <Banner {...bannerDemoCopy} type="single-action-inline" />
       <Banner {...bannerDemoCopy} size="full-width" type="single-action" />
