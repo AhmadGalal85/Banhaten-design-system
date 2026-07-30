@@ -7,7 +7,7 @@ import {
 
 export function SelectDemo() {
   return (
-    <div className="grid gap-8">
+    <div className="grid gap-[var(--bh-space-6xl-32)]">
       <Select
         helperText="This is a hint text"
         label="Label"
