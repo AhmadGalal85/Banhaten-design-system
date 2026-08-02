@@ -1,5 +1,6 @@
 export {
   ComponentAnatomy,
+  type AnatomyMode,
   type AnatomyOption,
   type AnatomyOptionValue,
   type AnatomySelection,

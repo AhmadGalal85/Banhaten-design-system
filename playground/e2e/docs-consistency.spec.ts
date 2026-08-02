@@ -69,14 +69,15 @@ test.describe("documentation consistency", () => {
           `${definition.id} is missing its Anatomy inspector`
         ).toBeVisible()
 
-        // One row per measured variant. Scoped to the spec matrix itself so a
-        // previewed table's own rows cannot satisfy this assertion.
+        // Every component uses one stable measured shape. Variant controls are
+        // documented below as alternatives instead of changing anatomy on hover.
         await expect(
-          inspector
-            .locator("[data-anatomy-spec-matrix] tbody tr")
-            .first(),
-          `${definition.id} anatomy produced no measured rows`
+          inspector.locator("[data-anatomy-hover-surface]"),
+          `${definition.id} anatomy produced no measured output`
         ).toBeVisible({ timeout: 10_000 })
+        await expect(
+          inspector.locator("[data-anatomy-spec-matrix]")
+        ).toHaveCount(0)
       }
 
       expect(
@@ -85,4 +86,102 @@ test.describe("documentation consistency", () => {
       ).toEqual([])
     })
   }
+
+  test("Alert anatomy highlights spacing without swapping layouts", async ({
+    page,
+  }) => {
+    await page.goto("/#alert")
+
+    const inspector = page.locator("#alert-anatomy [data-anatomy-inspector]")
+    const diagram = inspector.locator("[data-anatomy-hover-diagram]")
+    const hoverSurface = diagram.locator("[data-anatomy-hover-surface]")
+    const alert = diagram.locator('[data-slot="alert"]')
+
+    await expect(hoverSurface).toBeVisible()
+    await expect(inspector.locator("[data-anatomy-spec-matrix]")).toHaveCount(0)
+    await expect(alert).toHaveAttribute("data-expandable", "false")
+
+    await inspector.getByRole("button", { name: "3×" }).click()
+
+    const initialBox = await alert.boundingBox()
+    expect(initialBox).not.toBeNull()
+
+    await hoverSurface.hover({ position: { x: 54, y: 84 } })
+    await expect(
+      inspector.locator('[data-anatomy-highlight="part-0"]')
+    ).toBeVisible()
+
+    await hoverSurface.hover({ position: { x: 300, y: 12 } })
+    await expect(
+      inspector.locator('[data-anatomy-highlight="padding-block-start"]')
+    ).toBeVisible()
+
+    const finalBox = await alert.boundingBox()
+    expect(finalBox).not.toBeNull()
+    expect({ height: finalBox?.height, width: finalBox?.width }).toEqual({
+      height: initialBox?.height,
+      width: initialBox?.width,
+    })
+  })
+
+  test("Anatomy rulers keep one uniform 2px dotted stroke at 3×", async ({ page }) => {
+    await page.goto("/#checkbox")
+
+    const inspector = page.locator("#checkbox-anatomy [data-anatomy-inspector]")
+    await expect(inspector.locator("[data-anatomy-hover-surface]")).toBeVisible()
+    await inspector.getByRole("button", { name: "3×" }).click()
+
+    const inlineBoundaries = await inspector
+      .locator('[data-anatomy-ruler-boundary="inline"]')
+      .evaluateAll((nodes) =>
+        nodes.map((node) => {
+          const style = getComputedStyle(node)
+          return {
+            offset: node.getAttribute("data-anatomy-ruler-offset"),
+            strokeStyle: style.borderInlineStartStyle,
+            strokeWidth: style.borderInlineStartWidth,
+          }
+        })
+      )
+    const blockBoundaries = await inspector
+      .locator('[data-anatomy-ruler-boundary="block"]')
+      .evaluateAll((nodes) =>
+        nodes.map((node) => {
+          const style = getComputedStyle(node)
+          return {
+            offset: node.getAttribute("data-anatomy-ruler-offset"),
+            strokeStyle: style.borderTopStyle,
+            strokeWidth: style.borderTopWidth,
+          }
+        })
+      )
+    const inlineBaseline = await inspector
+      .locator('[data-anatomy-ruler-baseline="inline"]')
+      .evaluate((node) => {
+        const style = getComputedStyle(node)
+        return {
+          strokeStyle: style.borderBottomStyle,
+          strokeWidth: style.borderBottomWidth,
+        }
+      })
+
+    expect(inlineBoundaries.length).toBeGreaterThan(2)
+    expect(blockBoundaries.length).toBeGreaterThan(2)
+    expect(
+      new Set(inlineBoundaries.map((boundary) => boundary.offset)).size
+    ).toBe(inlineBoundaries.length)
+    expect(
+      new Set(blockBoundaries.map((boundary) => boundary.offset)).size
+    ).toBe(blockBoundaries.length)
+    expect(
+      [...inlineBoundaries, ...blockBoundaries].every(
+        (boundary) =>
+          boundary.strokeStyle === "dotted" && boundary.strokeWidth === "2px"
+      )
+    ).toBe(true)
+    expect(inlineBaseline).toEqual({
+      strokeStyle: "dotted",
+      strokeWidth: "2px",
+    })
+  })
 })

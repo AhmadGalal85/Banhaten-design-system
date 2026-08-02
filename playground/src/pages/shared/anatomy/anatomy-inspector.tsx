@@ -21,6 +21,7 @@ export type AnatomyOption = {
 }
 
 export type AnatomySelection = Record<string, string>
+export type AnatomyMode = "hover" | "matrix"
 
 export type ComponentAnatomyProps = {
   /**
@@ -33,6 +34,10 @@ export type ComponentAnatomyProps = {
   tokens?: Record<string, string>
   /** CSS selector for the element to measure, when the rendered root is a wrapper. */
   measureSelector?: string
+  /** Optional descendants to treat as the component's measurable content runs. */
+  partSelector?: string
+  /** Matrix compares variants; hover inspects one stable shape directly. */
+  mode?: AnatomyMode
   /** Extra description shown under the section heading. */
   description?: string
   title?: string
@@ -83,7 +88,9 @@ function formatRuler(px: number) {
 export function ComponentAnatomy({
   description,
   measureSelector,
+  mode = "hover",
   options,
+  partSelector,
   render,
   title = "Anatomy",
   tokens: providedTokens,
@@ -122,7 +129,7 @@ export function ComponentAnatomy({
           `[data-anatomy-row="${index}"]`
         )
         const target = resolveMeasureTarget(host, measureSelector)
-        const measurement = measureAnatomy(target, 1)
+        const measurement = measureAnatomy(target, 1, partSelector)
 
         if (!measurement) return
 
@@ -153,7 +160,7 @@ export function ComponentAnatomy({
       window.cancelAnimationFrame(frame)
       observer.disconnect()
     }
-  }, [measureSelector, rowOption, selection, tokens])
+  }, [measureSelector, partSelector, rowOption, selection, tokens])
 
   React.useEffect(() => {
     const rack = rackRef.current
@@ -187,7 +194,9 @@ export function ComponentAnatomy({
           <h3 className="text-sm font-semibold">{title}</h3>
           <p className="mt-1 text-sm leading-6 text-muted-foreground">
             {description ||
-              "Measured from the live component. Hover a spec to highlight it on the diagram."}
+              (mode === "hover"
+                ? "Measured from the live component. Hover the shape to highlight each spacing region."
+                : "Measured from the live component. Hover a spec to highlight it on the diagram.")}
           </p>
         </div>
         <div
@@ -217,11 +226,17 @@ export function ComponentAnatomy({
         </div>
       </header>
 
-      <div className="grid gap-8 p-4 md:p-6">
+      <div
+        className={cn(
+          "grid p-4 md:p-6",
+          mode === "hover" ? "gap-4" : "gap-8"
+        )}
+      >
         {activeRow ? (
           <AnatomyDiagram
             highlighted={hoveredSegments}
             measurement={activeRow.measurement}
+            onHoverSegments={mode === "hover" ? setHoveredSegments : undefined}
             zoom={zoom}
           >
             {render({ ...selection, [rowOption.id]: activeRow.value.id })}
@@ -230,57 +245,61 @@ export function ComponentAnatomy({
           <div className="h-32 animate-pulse rounded-md bg-muted/40" />
         )}
 
-        <SpecMatrix
-          activeRowId={activeRow?.value.id}
-          columns={columns}
-          onHoverSegments={setHoveredSegments}
-          onSelectRow={(rowId) =>
-            setSelection((current) => ({ ...current, [rowOption.id]: rowId }))
-          }
-          rowLabel={rowOption.label}
-          rows={rows}
-          tokens={tokens}
-        />
+        {mode === "matrix" && (
+          <>
+            <SpecMatrix
+              activeRowId={activeRow?.value.id}
+              columns={columns}
+              onHoverSegments={setHoveredSegments}
+              onSelectRow={(rowId) =>
+                setSelection((current) => ({ ...current, [rowOption.id]: rowId }))
+              }
+              rowLabel={rowOption.label}
+              rows={rows}
+              tokens={tokens}
+            />
 
-        {scrubOptions.length > 0 && (
-          <div className="grid gap-2">
-            {scrubOptions.map((option) => (
-              <div
-                key={option.id}
-                className="flex flex-wrap items-baseline gap-x-4 gap-y-1"
-              >
-                <span className="w-24 shrink-0 font-mono text-[11px] uppercase tracking-normal text-muted-foreground">
-                  {option.label}
-                </span>
-                <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                  {option.values.map((value) => {
-                    const active = selection[option.id] === value.id
-                    return (
-                      <button
-                        key={value.id}
-                        aria-pressed={active}
-                        className={cn(
-                          "font-mono text-[11px] uppercase tracking-normal transition-colors",
-                          active
-                            ? "text-foreground"
-                            : "text-muted-foreground/60 hover:text-muted-foreground"
-                        )}
-                        onClick={() =>
-                          setSelection((current) => ({
-                            ...current,
-                            [option.id]: value.id,
-                          }))
-                        }
-                        type="button"
-                      >
-                        {value.label}
-                      </button>
-                    )
-                  })}
-                </div>
+            {scrubOptions.length > 0 && (
+              <div className="grid gap-2">
+                {scrubOptions.map((option) => (
+                  <div
+                    key={option.id}
+                    className="flex flex-wrap items-baseline gap-x-4 gap-y-1"
+                  >
+                    <span className="w-24 shrink-0 font-mono text-[11px] uppercase tracking-normal text-muted-foreground">
+                      {option.label}
+                    </span>
+                    <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                      {option.values.map((value) => {
+                        const active = selection[option.id] === value.id
+                        return (
+                          <button
+                            key={value.id}
+                            aria-pressed={active}
+                            className={cn(
+                              "font-mono text-[11px] uppercase tracking-normal transition-colors",
+                              active
+                                ? "text-foreground"
+                                : "text-muted-foreground/60 hover:text-muted-foreground"
+                            )}
+                            onClick={() =>
+                              setSelection((current) => ({
+                                ...current,
+                                [option.id]: value.id,
+                              }))
+                            }
+                            type="button"
+                          >
+                            {value.label}
+                          </button>
+                        )
+                      })}
+                    </div>
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
+            )}
+          </>
         )}
       </div>
 
@@ -305,11 +324,13 @@ function AnatomyDiagram({
   children,
   highlighted,
   measurement,
+  onHoverSegments,
   zoom,
 }: {
   children: React.ReactNode
   highlighted: string[]
   measurement: AnatomyMeasurement
+  onHoverSegments?: (segmentIds: string[]) => void
   zoom: number
 }) {
   const inlineSegments = measurement.segments.filter(
@@ -336,6 +357,7 @@ function AnatomyDiagram({
         <div className="grid gap-2">
           <div
             className="relative"
+            data-anatomy-hover-diagram={onHoverSegments ? "" : undefined}
             style={{ height: scaledBlock, width: scaledInline }}
           >
             <div
@@ -344,6 +366,14 @@ function AnatomyDiagram({
             >
               {children}
             </div>
+            {onHoverSegments && (
+              <AnatomyHoverRegions
+                highlighted={highlighted}
+                measurement={measurement}
+                onHoverSegments={onHoverSegments}
+                zoom={zoom}
+              />
+            )}
           </div>
 
           <InlineRuler
@@ -359,6 +389,142 @@ function AnatomyDiagram({
   )
 }
 
+function AnatomyHoverRegions({
+  highlighted,
+  measurement,
+  onHoverSegments,
+  zoom,
+}: {
+  highlighted: string[]
+  measurement: AnatomyMeasurement
+  onHoverSegments: (segmentIds: string[]) => void
+  zoom: number
+}) {
+  const activeSegments = measurement.segments.filter((segment) =>
+    highlighted.includes(segment.id)
+  )
+  const lastSegmentRef = React.useRef("")
+
+  const highlight = React.useCallback(
+    (segmentId: string) => {
+      if (lastSegmentRef.current === segmentId) return
+      lastSegmentRef.current = segmentId
+      onHoverSegments(segmentId ? [segmentId] : [])
+    },
+    [onHoverSegments]
+  )
+
+  const handlePointerMove = React.useCallback(
+    (event: React.PointerEvent<HTMLDivElement>) => {
+      const rect = event.currentTarget.getBoundingClientRect()
+      const physicalInline = event.clientX - rect.left
+      const inlineCoordinate =
+        (measurement.direction === "rtl"
+          ? rect.width - physicalInline
+          : physicalInline) / zoom
+      const blockCoordinate = (event.clientY - rect.top) / zoom
+      const blockSegment = measurement.segments.find(
+        (segment) =>
+          segment.axis === "block" &&
+          blockCoordinate >= segment.offset &&
+          blockCoordinate < segment.offset + segment.size
+      )
+      const inlineSegment = measurement.segments.find(
+        (segment) =>
+          segment.axis === "inline" &&
+          inlineCoordinate >= segment.offset &&
+          inlineCoordinate < segment.offset + segment.size
+      )
+
+      // The outer block padding owns the top and bottom edges. Within the
+      // content row, the inline runs expose padding, icon, gap, and text.
+      const segment =
+        blockSegment && blockSegment.kind !== "size"
+          ? blockSegment
+          : inlineSegment || blockSegment
+
+      highlight(segment?.id || "")
+    },
+    [highlight, measurement, zoom]
+  )
+
+  return (
+    <div
+      aria-hidden="true"
+      className="absolute inset-0 z-10 cursor-crosshair overflow-hidden"
+      data-anatomy-hover-surface=""
+      dir={measurement.direction}
+      onPointerLeave={() => highlight("")}
+      onPointerMove={handlePointerMove}
+      style={{ borderRadius: measurement.radius * zoom }}
+    >
+      {activeSegments.map((segment) => {
+        const scaled = getScaledSegmentStyle(segment, zoom)
+        const style: React.CSSProperties =
+          segment.axis === "inline"
+            ? {
+                bottom: 0,
+                insetInlineStart: scaled.start,
+                top: 0,
+                width: scaled.size,
+              }
+            : {
+                height: scaled.size,
+                insetInline: 0,
+                top: scaled.start,
+              }
+
+        return (
+          <span
+            key={segment.id}
+            className={cn(
+              "pointer-events-none absolute border-2 border-dotted",
+              segment.kind === "part" || segment.kind === "size"
+                ? "border-foreground/50 bg-foreground/10"
+                : "border-primary/60 bg-primary/15"
+            )}
+            data-anatomy-highlight={segment.id}
+            style={style}
+          />
+        )
+      })}
+    </div>
+  )
+}
+
+type RulerBoundary = {
+  key: string
+  offset: number
+}
+
+/**
+ * Adjacent segments share boundaries. Drawing both segment borders stacks two
+ * strokes at the same coordinate, so collect each position once and snap it to
+ * the CSS pixel grid when rendered.
+ */
+function getRulerBoundaries(segments: AnatomySegment[]): RulerBoundary[] {
+  const offsets = new Map<string, number>()
+
+  segments.forEach((segment) => {
+    const segmentBoundaries = [segment.offset, segment.offset + segment.size]
+    segmentBoundaries.forEach((offset) => {
+      const key = offset.toFixed(3)
+      if (!offsets.has(key)) offsets.set(key, offset)
+    })
+  })
+
+  return Array.from(offsets, ([key, offset]) => ({ key, offset })).sort(
+    (a, b) => a.offset - b.offset
+  )
+}
+
+function getScaledSegmentStyle(segment: AnatomySegment, zoom: number) {
+  const start = Math.round(segment.offset * zoom)
+  const end = Math.round((segment.offset + segment.size) * zoom)
+
+  return { size: Math.max(end - start, 1), start }
+}
+
 function InlineRuler({
   anyHighlighted,
   highlighted,
@@ -372,30 +538,45 @@ function InlineRuler({
   width: number
   zoom: number
 }) {
+  const boundaries = getRulerBoundaries(segments)
+
   return (
     <div className="grid gap-1">
       <div className="relative h-6" style={{ width }}>
         {segments.map((segment) => {
           const active = highlighted.includes(segment.id)
+          if (!active) return null
+
+          const scaled = getScaledSegmentStyle(segment, zoom)
           return (
             <span
               key={segment.id}
-              className={cn(
-                "absolute top-0 h-6 border-x border-dashed transition-colors",
-                active
-                  ? "border-foreground bg-foreground/15"
-                  : anyHighlighted
-                    ? "border-border/50"
-                    : "border-border"
-              )}
+              className="absolute top-0 h-6 bg-foreground/15 transition-colors"
               style={{
-                insetInlineStart: segment.offset * zoom,
-                width: Math.max(segment.size * zoom, 1),
+                insetInlineStart: scaled.start,
+                width: scaled.size,
               }}
             />
           )
         })}
-        <span className="absolute inset-x-0 bottom-0 border-b border-dashed border-border" />
+        {boundaries.map((boundary) => (
+          <span
+            key={boundary.key}
+            className="absolute inset-y-0 border-border"
+            data-anatomy-ruler-boundary="inline"
+            data-anatomy-ruler-offset={boundary.key}
+            style={{
+              borderInlineStartStyle: "dotted",
+              borderInlineStartWidth: 2,
+              insetInlineStart: Math.round(boundary.offset * zoom),
+            }}
+          />
+        ))}
+        <span
+          className="absolute inset-x-0 bottom-0 border-border"
+          data-anatomy-ruler-baseline="inline"
+          style={{ borderBottomStyle: "dotted", borderBottomWidth: 2 }}
+        />
       </div>
       <div className="relative h-4" style={{ width }}>
         {segments.map((segment) => {
@@ -441,6 +622,8 @@ function BlockRuler({
   segments: AnatomySegment[]
   zoom: number
 }) {
+  const boundaries = getRulerBoundaries(segments)
+
   return (
     <div className="flex items-start gap-1">
       <div className="relative w-10" style={{ height }}>
@@ -473,24 +656,33 @@ function BlockRuler({
       <div className="relative w-3" style={{ height }}>
         {segments.map((segment) => {
           const active = highlighted.includes(segment.id)
+          if (!active) return null
+
+          const scaled = getScaledSegmentStyle(segment, zoom)
           return (
             <span
               key={segment.id}
-              className={cn(
-                "absolute start-0 w-3 border-y border-dashed transition-colors",
-                active
-                  ? "border-foreground bg-foreground/15"
-                  : anyHighlighted
-                    ? "border-border/50"
-                    : "border-border"
-              )}
+              className="absolute start-0 w-3 bg-foreground/15 transition-colors"
               style={{
-                height: Math.max(segment.size * zoom, 1),
-                top: segment.offset * zoom,
+                height: scaled.size,
+                top: scaled.start,
               }}
             />
           )
         })}
+        {boundaries.map((boundary) => (
+          <span
+            key={boundary.key}
+            className="absolute inset-x-0 border-border"
+            data-anatomy-ruler-boundary="block"
+            data-anatomy-ruler-offset={boundary.key}
+            style={{
+              borderTopStyle: "dotted",
+              borderTopWidth: 2,
+              top: Math.round(boundary.offset * zoom),
+            }}
+          />
+        ))}
       </div>
     </div>
   )

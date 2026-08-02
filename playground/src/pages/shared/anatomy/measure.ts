@@ -43,7 +43,8 @@ const MIN_VISIBLE_SEGMENT = 0.4
 
 export function measureAnatomy(
   root: HTMLElement | null,
-  zoom = 1
+  zoom = 1,
+  partSelector?: string
 ): AnatomyMeasurement | null {
   if (!root || !root.isConnected) return null
 
@@ -83,7 +84,7 @@ export function measureAnatomy(
   const radius = toPx(styles.borderTopLeftRadius)
   const radiusIsPill = radius > 0 && radius >= blockSize / 2 - 0.5
 
-  const parts = collectParts(root, rect, zoom, isRtl)
+  const parts = collectParts(root, rect, zoom, isRtl, partSelector)
   const segments: AnatomySegment[] = []
 
   // Inline axis, walked in logical order from the logical start edge.
@@ -251,11 +252,15 @@ function collectParts(
   root: HTMLElement,
   rootRect: DOMRect,
   zoom: number,
-  isRtl: boolean
+  isRtl: boolean,
+  partSelector?: string
 ): PartBox[] {
   const boxes: PartBox[] = []
+  const nodes: Node[] = partSelector
+    ? Array.from(root.querySelectorAll<HTMLElement>(partSelector))
+    : Array.from(root.childNodes)
 
-  for (const node of Array.from(root.childNodes)) {
+  for (const node of nodes) {
     if (node.nodeType === Node.TEXT_NODE) {
       const text = node.textContent || ""
       if (!text.trim()) continue
@@ -310,6 +315,10 @@ function toPartBox(
 function labelForElement(element: HTMLElement) {
   const explicit = element.dataset.anatomyLabel
   if (explicit) return explicit.toUpperCase()
+
+  const slot = element.dataset.slot
+  if (slot?.includes("icon")) return "ICON"
+  if (slot && /(?:copy|label|text|title)/.test(slot)) return "TEXT"
 
   const tag = element.tagName.toLowerCase()
   if (tag === "img") return "IMAGE"

@@ -198,59 +198,18 @@ export function AlertPage({
           "A neutral compact alert with no options applied. Everything below adds one axis of variation to this component.",
       }}
       anatomy={{
+        description:
+          "Hover the alert to inspect its outer padding, icon, gap, and title without changing the rendered shape.",
         options: [
           {
-            id: "layout",
-            label: "Layout",
-            values: [
-              { id: "compact", label: "compact" },
-              { id: "expandable", label: "expandable" },
-            ],
-          },
-          {
-            id: "status",
-            label: "Status",
-            values: alertStatuses.map((status) => ({
-              id: status.id,
-              label: status.label,
-            })),
-          },
-          {
-            id: "dir",
-            label: "Direction",
-            values: [
-              { id: "ltr", label: "LTR" },
-              { id: "rtl", label: "RTL" },
-            ],
+            id: "shape",
+            label: "Shape",
+            values: [{ id: "default", label: "Default" }],
           },
         ],
-        render: (selection) => {
-          const expandable = selection.layout === "expandable"
-          const rtl = selection.dir === "rtl"
-
-          return (
-            <Alert
-              actions={
-                expandable
-                  ? rtl
-                    ? rtlAlertPreviewActions
-                    : alertPreviewActions
-                  : undefined
-              }
-              description={
-                expandable
-                  ? rtl
-                    ? rtlDescription
-                    : "Review the details before continuing."
-                  : undefined
-              }
-              dir={selection.dir as AlertDirection}
-              isExpandable={expandable}
-              status={selection.status as AlertStatus}
-              title={rtl ? rtlTitle : "Alert title"}
-            />
-          )
-        },
+        partSelector:
+          '[data-slot="alert-icon"], [data-slot="alert-title"]',
+        render: () => <Alert status="danger" title="Alert title" />,
       }}
       alternatives={alertAlternatives}
     />

@@ -8,7 +8,11 @@ import {
   type DocsAnchorNavItem,
 } from "./docs"
 import { RegistryComponentDocs } from "./registry-docs"
-import { ComponentAnatomy, type AnatomyOption } from "./anatomy"
+import {
+  ComponentAnatomy,
+  type AnatomyMode,
+  type AnatomyOption,
+} from "./anatomy"
 
 export type DocAlternative = {
   /** Rendered live inside a preview/code card. */
@@ -40,7 +44,9 @@ export type ComponentDocPageProps = {
   anatomy?: {
     description?: string
     measureSelector?: string
+    mode?: AnatomyMode
     options: AnatomyOption[]
+    partSelector?: string
     render: (selection: Record<string, string>) => React.ReactNode
   }
   /** Extra page-specific sections appended after Alternatives. */
@@ -108,7 +114,9 @@ export function ComponentDocPage({
           <ComponentAnatomy
             description={anatomy.description}
             measureSelector={anatomy.measureSelector}
+            mode={anatomy.mode}
             options={anatomy.options}
+            partSelector={anatomy.partSelector}
             render={anatomy.render}
             title={`${title} specs`}
             tokens={tokens}
