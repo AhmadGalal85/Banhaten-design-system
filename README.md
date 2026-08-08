@@ -26,6 +26,7 @@ bun install
 
 - `banhaten.config.json` with schema-backed aliases.
 - The base `cn` utility and `use-direction` hook.
+- `.banhaten/USAGE.md` with agent-readable defaults, recipes, and component-selection rules.
 - The generated Banhaten token stylesheet in your configured CSS file.
 - Tailwind v4 and Vite alias setup when those files are detected.
 - Required package dependencies.
@@ -43,6 +44,7 @@ npx banhaten list [--json]
 npx banhaten search <query> [--json]
 npx banhaten docs <component> [--json]
 npx banhaten view <component> [--file <registry-source>] [--json]
+npx banhaten doctor [--cwd <path>] [--json]
 npx banhaten version
 ```
 
@@ -64,7 +66,7 @@ stale or unverifiable lock state keeps a project-rooted install action visible.
 
 Command flags:
 
-- `--cwd <path>` runs `init`, `add`, `diff`, or `update` against another project directory.
+- `--cwd <path>` runs `init`, `add`, `diff`, `update`, or `doctor` against another project directory.
 - `--dry-run` previews `init`, `add`, or `update` writes.
 - `--force` replaces locally modified generated files after you review `banhaten diff`.
 - `--json` prints machine-readable output for commands that show it above.
@@ -106,6 +108,11 @@ Token modes:
 - Brand theme: `blue`, `gray`, `brown`, `orange`, `green`, `purple`, `teal`.
 - Radius mode: `default`, `rounded`, `sharp`.
 - Direction: inherited LTR or RTL, with component-level `dir` support where needed.
+
+The default appearance is the `blue` brand theme composed with the achromatic
+`gray` neutral scale. This keeps page, card, border, and muted surfaces neutral
+while links, focus states, and primary actions remain blue. The `gray` theme is
+still a separate monochrome brand option; it changes the brand roles as well.
 
 Example:
 

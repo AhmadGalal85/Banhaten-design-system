@@ -139,6 +139,8 @@ export default defineConfig({
   assert.equal(inputDocsJson.props.hasLeadingIcon.type, "boolean")
   assert.equal(inputDocsJson.props.hasLeadingIcon.default, false)
   assert.equal(inputDocsJson.props.hasInformationIcon.default, false)
+  assert.equal(inputDocsJson.props.density.default, "default")
+  assert.equal(inputDocsJson.defaults.densities, "default")
 
   const selectDocsJson = JSON.parse(
     (await runCli("docs", "select", "--json")).stdout
@@ -146,6 +148,19 @@ export default defineConfig({
   assert.equal(selectDocsJson.props.hasLeadingIcon.default, false)
   assert.equal(selectDocsJson.props.hasTrailingIcon.default, false)
   assert.equal(selectDocsJson.props.expandIcon.default, "chevron-down")
+  assert.equal(selectDocsJson.defaults.densities, "default")
+
+  const buttonDocsJson = JSON.parse(
+    (await runCli("docs", "button", "--json")).stdout
+  )
+  assert.equal(buttonDocsJson.props.density.default, "comfortable")
+  assert.equal(buttonDocsJson.defaults.densities, "comfortable")
+
+  const toolbarDocsJson = JSON.parse(
+    (await runCli("docs", "toolbar", "--json")).stdout
+  )
+  assert.equal(toolbarDocsJson.props.density.default, "default")
+  assert.equal(toolbarDocsJson.defaults.layouts, "inline")
 
   const docsResult = await runCli("docs", "button")
   assert.match(docsResult.stdout, /Install: npx banhaten add button/)
