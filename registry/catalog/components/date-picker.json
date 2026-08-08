@@ -1,5 +1,5 @@
 {
-  "description": "Figma-matched Calendar, Range Calendar, Date Picker, and Date Range Picker suite with single, month/year, double calendar, preset list, open/closed, time row, range selection, and RTL use cases.",
+  "description": "Calendar, Range Calendar, Date Picker, and Date Range Picker suite with semantic trigger density, explicit calendar affordances, presets, time, range selection, and RTL support.",
   "dependencies": {
     "class-variance-authority": "^0.7.1",
     "lucide-react": "^1.17.0"
@@ -51,6 +51,32 @@
       ]
     }
   ],
+  "props": {
+    "density": {
+      "type": "\"compact\" | \"default\" | \"comfortable\"",
+      "default": "comfortable",
+      "description": "Aligns DatePicker and DateRangePicker triggers to the shared 32px, 36px, or 40px control contract."
+    },
+    "icon": {
+      "type": "React.ReactNode",
+      "default": "calendar",
+      "description": "Uses the calendar icon by default or accepts an explicit replacement node."
+    },
+    "triggerProps": {
+      "type": "React.ComponentProps<\"button\">",
+      "default": null,
+      "description": "Forwards accessible trigger attributes such as id and aria-label without replacing DatePicker geometry."
+    }
+  },
+  "defaults": {
+    "densities": "comfortable",
+    "states": "closed"
+  },
+  "densities": [
+    "compact",
+    "default",
+    "comfortable"
+  ],
   "modes": [
     "single-calendar",
     "single-month-year",
@@ -63,6 +89,17 @@
   "states": [
     "open",
     "closed"
+  ],
+  "recommendedFor": [
+    "Single date selection",
+    "Date-range filters with a calendar UI"
+  ],
+  "avoidWhen": [
+    "Building calendar fields from a generic Input and browser date affordances"
+  ],
+  "recipes": [
+    "Collection filter bar",
+    "Controlled date range"
   ],
   "rtl": {
     "inheritsDirection": true,
@@ -93,6 +130,8 @@
     "--bh-border-input",
     "--bh-border-subtle",
     "--bh-border-width-default",
+    "--bh-button-sm-height",
+    "--bh-button-xs-height",
     "--bh-content-brand-default",
     "--bh-content-brand-strong",
     "--bh-content-default",
@@ -143,6 +182,7 @@
     "--bh-space-lg-10",
     "--bh-space-md-8",
     "--bh-space-sm-6",
+    "--bh-space-xl-12",
     "--bh-space-xs-4",
     "--bh-space-xxs-2",
     "--bh-text-body-2xs-medium-font-size",

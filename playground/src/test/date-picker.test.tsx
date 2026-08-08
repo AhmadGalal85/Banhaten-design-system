@@ -26,6 +26,7 @@ it("orders range selections when the end date is chosen before the start date", 
   render(
     <RangeCalendar
       defaultValue={{}}
+      displayMonth={new Date(2050, 6, 1)}
       onSelect={(range) => selections.push(range)}
       type="single"
     />
@@ -109,6 +110,20 @@ it("supports uncontrolled and controlled popover open state", () => {
   fireEvent.click(screen.getByRole("button", { name: "Controlled day" }))
   expect(controlledOpenChanges).toEqual([true])
   expect(screen.queryByRole("grid")).not.toBeInTheDocument()
+})
+
+it("forwards accessible trigger attributes while density owns geometry", () => {
+  render(
+    <DatePicker
+      density="compact"
+      placeholder="Pick day"
+      triggerProps={{ "aria-label": "Start date", id: "start-date" }}
+    />
+  )
+
+  const trigger = screen.getByRole("button", { name: "Start date" })
+  expect(trigger).toHaveAttribute("id", "start-date")
+  expect(trigger).toHaveAttribute("data-density", "compact")
 })
 
 it("normalizes controlled RTL date ranges without losing inherited direction", () => {

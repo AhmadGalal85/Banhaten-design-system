@@ -100,7 +100,7 @@ export function DatePickerPage({
       anatomy={{
         description:
           "Measured from the closed trigger, the only inline surface the pickers share. The calendar itself is an overlay and is documented in the alternatives below.",
-        measureSelector: "[data-slot=date-picker-trigger]",
+        measureSelector: "[data-date-picker-trigger]",
         options: [
           {
             id: "picker",

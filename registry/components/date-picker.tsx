@@ -35,6 +35,8 @@ import type {
   RangeCalendarType,
 } from "./date-picker-state"
 
+type ControlDensity = "compact" | "default" | "comfortable"
+
 type CalendarTimeValue = {
   hours?: string
   minutes?: string
@@ -113,6 +115,7 @@ type DatePickerProps = Omit<
   >
   defaultOpen?: boolean
   defaultValue?: Date
+  density?: ControlDensity
   dir?: DatePickerDirection
   disabled?: boolean
   icon?: React.ReactNode
@@ -121,6 +124,10 @@ type DatePickerProps = Omit<
   open?: boolean
   placeholder?: React.ReactNode
   triggerClassName?: string
+  triggerProps?: Omit<
+    DatePickerTriggerProps,
+    "density" | "icon" | "open" | "placeholder" | "value"
+  >
   value?: Date
 }
 
@@ -134,6 +141,7 @@ type DateRangePickerProps = Omit<
   >
   defaultOpen?: boolean
   defaultValue?: CalendarRange
+  density?: ControlDensity
   dir?: DatePickerDirection
   disabled?: boolean
   icon?: React.ReactNode
@@ -142,6 +150,10 @@ type DateRangePickerProps = Omit<
   open?: boolean
   placeholder?: React.ReactNode
   triggerClassName?: string
+  triggerProps?: Omit<
+    DatePickerTriggerProps,
+    "density" | "icon" | "open" | "placeholder" | "value"
+  >
   type?: RangeCalendarType
   value?: CalendarRange
 }
@@ -177,14 +189,26 @@ const calendarSurface = cva(
 
 const pickerTrigger = cva(
   [
-    "group/date-trigger relative flex h-[var(--bh-date-trigger-height)] w-[var(--bh-date-trigger-width)] max-w-full items-center gap-[var(--bh-space-md-8)] rounded-[var(--bh-radius-lg-8)]",
-    "bg-[var(--bh-interactive-input-default)] px-[var(--bh-space-lg-10)] text-start outline-none",
+    "group/date-trigger relative flex w-[var(--bh-date-trigger-width)] max-w-full items-center gap-[var(--bh-space-md-8)] rounded-[var(--bh-radius-lg-8)]",
+    "bg-[var(--bh-interactive-input-default)] text-start outline-none",
     "[--bh-date-trigger-border:var(--bh-border-input)] [--bh-date-trigger-shadow:inset_0px_0px_0px_var(--bh-border-width-default)_var(--bh-date-trigger-border),var(--shadow-component-default)]",
     "text-[length:var(--bh-text-body-md-regular-font-size)] font-[var(--bh-text-body-md-regular-font-weight)] leading-[var(--bh-text-body-md-regular-line-height)] tracking-[var(--bh-text-body-md-regular-letter-spacing)]",
     "text-[var(--bh-content-default)] shadow-[var(--bh-date-trigger-shadow)] transition-[background-color,box-shadow]",
     "hover:bg-[var(--bh-bg-default-hover)] focus-visible:shadow-[var(--shadow-input-focus-ring)]",
     "disabled:pointer-events-none disabled:bg-[var(--bh-interactive-input-disabled)] disabled:text-[var(--bh-content-disabled)] disabled:shadow-[inset_0px_0px_0px_var(--bh-border-width-default)_var(--bh-border-disabled)]",
-  ]
+  ],
+  {
+    variants: {
+      density: {
+        compact: "h-[var(--bh-button-xs-height)] px-[var(--bh-space-md-8)]",
+        default: "h-[var(--bh-button-sm-height)] px-[var(--bh-space-lg-10)]",
+        comfortable: "h-[var(--bh-date-trigger-height)] px-[var(--bh-space-xl-12)]",
+      },
+    },
+    defaultVariants: {
+      density: "comfortable",
+    },
+  }
 )
 
 const monthButton = cva(
@@ -489,6 +513,7 @@ function DatePicker({
   className,
   defaultOpen = false,
   defaultValue,
+  density,
   dir,
   disabled,
   icon,
@@ -497,6 +522,7 @@ function DatePicker({
   open,
   placeholder = "Select date",
   triggerClassName,
+  triggerProps,
   value,
   ...props
 }: DatePickerProps) {
@@ -549,12 +575,14 @@ function DatePicker({
     >
       <PopoverTrigger asChild>
         <DatePickerTrigger
-          disabled={disabled}
+          {...triggerProps}
+          disabled={disabled ?? triggerProps?.disabled}
+          density={density}
           icon={icon}
           open={isOpen}
           placeholder={placeholder}
           value={selected ? formatCalendarDate(selected, { month: "long" }) : undefined}
-          className={triggerClassName}
+          className={cn(triggerClassName, triggerProps?.className)}
         />
       </PopoverTrigger>
 
@@ -588,6 +616,7 @@ function DateRangePicker({
   className,
   defaultOpen = false,
   defaultValue,
+  density,
   dir,
   disabled,
   icon,
@@ -596,6 +625,7 @@ function DateRangePicker({
   open,
   placeholder = "Select date range",
   triggerClassName,
+  triggerProps,
   type = "double",
   value,
   ...props
@@ -650,12 +680,14 @@ function DateRangePicker({
     >
       <PopoverTrigger asChild>
         <DatePickerTrigger
-          disabled={disabled}
+          {...triggerProps}
+          disabled={disabled ?? triggerProps?.disabled}
+          density={density}
           icon={icon}
           open={isOpen}
           placeholder={placeholder}
           value={formatCalendarRange(selectedRange)}
-          className={triggerClassName}
+          className={cn(triggerClassName, triggerProps?.className)}
         />
       </PopoverTrigger>
 
@@ -684,33 +716,42 @@ function DateRangePicker({
   )
 }
 
+type DatePickerTriggerProps = Omit<
+  React.ComponentProps<"button">,
+  "children" | "value"
+> & {
+  density?: ControlDensity
+  icon?: React.ReactNode
+  open?: boolean
+  placeholder: React.ReactNode
+  value?: React.ReactNode
+}
+
 function DatePickerTrigger({
   className,
+  density,
   disabled,
   icon,
   onClick,
   open,
   placeholder,
+  type = "button",
   value,
-}: {
-  className?: string
-  disabled?: boolean
-  icon?: React.ReactNode
-  onClick?: React.MouseEventHandler<HTMLButtonElement>
-  open?: boolean
-  placeholder: React.ReactNode
-  value?: React.ReactNode
-}) {
+  ...props
+}: DatePickerTriggerProps) {
   const hasValue = hasRenderableContent(value)
 
   return (
     <button
       aria-expanded={open || undefined}
+      data-date-picker-trigger=""
+      data-density={density ?? "comfortable"}
       data-slot="date-picker-trigger"
       disabled={disabled}
-      type="button"
-      className={cn(pickerTrigger(), className)}
+      type={type}
+      className={cn(pickerTrigger({ density }), className)}
       onClick={onClick}
+      {...props}
     >
       <span
         aria-hidden="true"
@@ -1192,7 +1233,9 @@ export type {
   CalendarView,
   DatePickerDirection,
   DatePickerProps,
+  DatePickerTriggerProps,
   DateRangePickerProps,
+  ControlDensity,
   RangeCalendarProps,
   RangeCalendarType,
 }
