@@ -2,7 +2,7 @@ import { ArrowUpIcon, CommandIcon, SearchIcon } from "lucide-react"
 
 import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
 import { Button } from "@/components/ui/button"
-import { Kbd } from "@/components/ui/kbd"
+import { Kbd, KbdShortcut } from "@/components/ui/kbd"
 
 const baseCode = `import { Kbd } from "@/components/ui/kbd"
 
@@ -24,20 +24,13 @@ const keysCode = `<div className="flex flex-wrap items-center gap-2">
 </div>`
 
 const combosCode = `<div className="flex flex-wrap items-center gap-6">
-  <span className="inline-flex items-center gap-[var(--bh-space-xs-4)]">
-    <Kbd>⌘</Kbd>
-    <Kbd>K</Kbd>
-  </span>
+  <KbdShortcut keys={["Mod", "K"]} />
   <span className="inline-flex items-center gap-[var(--bh-space-xs-4)] text-sm text-muted-foreground">
     <Kbd>⌘</Kbd>
     <span>then</span>
     <Kbd>P</Kbd>
   </span>
-  <span className="inline-flex items-center gap-[var(--bh-space-xs-4)]">
-    <Kbd size="md">⌘</Kbd>
-    <Kbd size="md">⇧</Kbd>
-    <Kbd size="md">F</Kbd>
-  </span>
+  <KbdShortcut keys={["Mod", "Shift", "F"]} size="md" />
 </div>`
 
 const iconsCode = `<div className="flex flex-wrap items-center gap-2">
@@ -184,20 +177,13 @@ const kbdAlternatives: DocAlternative[] = [
     code: combosCode,
     children: (
       <div className="flex flex-wrap items-center gap-6">
-        <span className="inline-flex items-center gap-[var(--bh-space-xs-4)]">
-          <Kbd>⌘</Kbd>
-          <Kbd>K</Kbd>
-        </span>
+        <KbdShortcut keys={["Mod", "K"]} />
         <span className="inline-flex items-center gap-[var(--bh-space-xs-4)] text-sm text-muted-foreground">
           <Kbd>⌘</Kbd>
           <span>then</span>
           <Kbd>P</Kbd>
         </span>
-        <span className="inline-flex items-center gap-[var(--bh-space-xs-4)]">
-          <Kbd size="md">⌘</Kbd>
-          <Kbd size="md">⇧</Kbd>
-          <Kbd size="md">F</Kbd>
-        </span>
+        <KbdShortcut keys={["Mod", "Shift", "F"]} size="md" />
       </div>
     ),
   },

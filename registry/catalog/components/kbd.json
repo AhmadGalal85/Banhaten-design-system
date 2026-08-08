@@ -1,23 +1,52 @@
 {
-  "description": "Keyboard hint primitive for shortcuts, command rows, and form help text with tokenized border, soft surface, and body-xs typography.",
+  "description": "Keyboard key and platform-aware shortcut primitives for search fields, command rows, and help text with shared tokenized surfaces.",
   "dependencies": {
     "class-variance-authority": "^0.7.1"
   },
   "parts": [
-    "Kbd"
+    "Kbd",
+    "KbdShortcut"
   ],
   "supportedExports": [
     {
       "source": "components/kbd.tsx",
       "values": [
         "Kbd",
+        "KbdShortcut",
         "kbdVariants"
       ]
     }
   ],
+  "props": {
+    "keys": {
+      "type": "readonly string[]",
+      "default": null,
+      "description": "Required by KbdShortcut. Each entry renders as its own keycap; use Mod for the platform primary modifier."
+    },
+    "platform": {
+      "type": "\"auto\" | \"mac\" | \"windows\" | \"linux\"",
+      "default": "auto",
+      "description": "Resolves Mod to Command on Apple platforms and Control elsewhere."
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "description": "Uses disabled border, surface, content, and shadow tokens for shortcuts inside disabled controls."
+    }
+  },
   "sizes": [
     "sm",
     "md"
+  ],
+  "defaults": {
+    "sizes": "sm"
+  },
+  "recommendedFor": [
+    "Single keyboard keys",
+    "Multi-key shortcuts rendered as separate, consistently spaced keycaps"
+  ],
+  "avoidWhen": [
+    "Rendering an entire shortcut chord as one bespoke badge"
   ],
   "rtl": {
     "inheritsDirection": false,
@@ -34,9 +63,12 @@
   ],
   "tokens": [
     "--bh-border-default",
+    "--bh-border-disabled",
+    "--bh-content-disabled",
     "--bh-content-subtle",
     "--bh-font-family",
     "--bh-interactive-soft-default",
+    "--bh-interactive-soft-disabled",
     "--bh-radius-md-6",
     "--bh-space-5xl-24",
     "--bh-space-6xl-32",

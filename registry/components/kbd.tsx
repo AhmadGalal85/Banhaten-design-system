@@ -1,3 +1,5 @@
+"use client"
+
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 
@@ -9,6 +11,7 @@ const kbdVariants = cva(
     "border border-[var(--bh-border-default)] bg-[var(--bh-interactive-soft-default)] text-[var(--bh-content-subtle)]",
     "font-[var(--bh-font-family)] text-[length:var(--bh-text-body-xs-medium-font-size)] font-[var(--bh-text-body-xs-medium-font-weight)]",
     "leading-[var(--bh-text-body-xs-medium-line-height)] tracking-[var(--bh-text-body-xs-medium-letter-spacing)] shadow-[var(--shadow-button-soft)]",
+    "data-[disabled=true]:border-[var(--bh-border-disabled)] data-[disabled=true]:bg-[var(--bh-interactive-soft-disabled)] data-[disabled=true]:text-[var(--bh-content-disabled)] data-[disabled=true]:shadow-none",
   ],
   {
     variants: {
@@ -24,14 +27,17 @@ const kbdVariants = cva(
 )
 
 type KbdProps = React.ComponentProps<"kbd"> &
-  VariantProps<typeof kbdVariants>
+  VariantProps<typeof kbdVariants> & {
+    disabled?: boolean
+  }
 
 const Kbd = React.forwardRef<HTMLElement, KbdProps>(function Kbd(
-  { className, size, ...props },
+  { className, disabled = false, size, ...props },
   ref
 ) {
   return (
     <kbd
+      data-disabled={disabled ? "true" : undefined}
       data-slot="kbd"
       ref={ref}
       className={cn(kbdVariants({ size, className }))}
@@ -40,5 +46,106 @@ const Kbd = React.forwardRef<HTMLElement, KbdProps>(function Kbd(
   )
 })
 
-export { Kbd, kbdVariants }
-export type { KbdProps }
+type ShortcutPlatform = "auto" | "mac" | "windows" | "linux"
+
+type KbdShortcutProps = Omit<React.ComponentProps<"span">, "children"> & {
+  disabled?: boolean
+  keys: readonly string[]
+  platform?: ShortcutPlatform
+  size?: KbdProps["size"]
+}
+
+const KbdShortcut = React.forwardRef<HTMLSpanElement, KbdShortcutProps>(
+  function KbdShortcut(
+    {
+      "aria-label": ariaLabel,
+      className,
+      disabled = false,
+      keys,
+      platform = "auto",
+      size = "sm",
+      ...props
+    },
+    ref
+  ) {
+    const [resolvedPlatform, setResolvedPlatform] = React.useState<
+      Exclude<ShortcutPlatform, "auto">
+    >(platform === "auto" ? "mac" : platform)
+
+    React.useEffect(() => {
+      if (platform !== "auto") {
+        setResolvedPlatform(platform)
+        return
+      }
+
+      setResolvedPlatform(detectShortcutPlatform())
+    }, [platform])
+
+    const resolvedKeys = keys.map((key) =>
+      resolveShortcutKey(key, resolvedPlatform)
+    )
+    const accessibleLabel =
+      ariaLabel ?? resolvedKeys.map(readableShortcutKey).join(" plus ")
+
+    return (
+      <span
+        aria-label={accessibleLabel}
+        className={cn(
+          "inline-flex shrink-0 items-center gap-[var(--bh-space-xs-4)]",
+          className
+        )}
+        data-disabled={disabled ? "true" : undefined}
+        data-platform={resolvedPlatform}
+        data-slot="kbd-shortcut"
+        dir="ltr"
+        ref={ref}
+        role="group"
+        {...props}
+      >
+        {resolvedKeys.map((key, index) => (
+          <Kbd
+            aria-hidden="true"
+            disabled={disabled}
+            key={`${key}-${index}`}
+            size={size}
+          >
+            {key}
+          </Kbd>
+        ))}
+      </span>
+    )
+  }
+)
+
+function detectShortcutPlatform(): Exclude<ShortcutPlatform, "auto"> {
+  if (typeof navigator === "undefined") return "mac"
+  const platform = navigator.platform.toLowerCase()
+  if (
+    platform.includes("mac") ||
+    platform.includes("iphone") ||
+    platform.includes("ipad")
+  ) {
+    return "mac"
+  }
+  if (platform.includes("linux")) return "linux"
+  return "windows"
+}
+
+function resolveShortcutKey(
+  key: string,
+  platform: Exclude<ShortcutPlatform, "auto">
+) {
+  if (key !== "Mod") return key
+  return platform === "mac" ? "⌘" : "Ctrl"
+}
+
+function readableShortcutKey(key: string) {
+  if (key === "⌘") return "Command"
+  if (key === "⌥") return "Option"
+  if (key === "⇧") return "Shift"
+  if (key === "⌃") return "Control"
+  return key
+}
+
+export { Kbd, KbdShortcut, kbdVariants }
+export type { KbdProps, KbdShortcutProps, ShortcutPlatform }
