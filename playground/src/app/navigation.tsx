@@ -125,7 +125,14 @@ export const pageIcons = {
 
 export function getPageFromHash(hash: string): PlaygroundPage {
   const key = hash.replace(/^#/, "")
-  return pageAliases[key] || "overview"
+  const directPage = pageAliases[key]
+  if (directPage) return directPage
+
+  const sectionOwner = Object.keys(pageAliases)
+    .sort((left, right) => right.length - left.length)
+    .find((alias) => key.startsWith(`${alias}-`))
+
+  return sectionOwner ? pageAliases[sectionOwner] : "overview"
 }
 
 export function isFullCanvasPage(page: PlaygroundPage) {
