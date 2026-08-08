@@ -1,5 +1,5 @@
 {
-  "description": "Radix Select-backed, Figma-matched select field and menu item primitives with default and soft trigger styles, lg/md sizes, error/filled/disabled states, menu surface, checkbox and check selection, and item media for text, icons, avatars, company, payment, and status dots.",
+  "description": "Radix Select-backed field and menu primitives with semantic control density, default and soft trigger styles, error/filled/disabled states, checkbox and check selection, and rich item media.",
   "dependencies": {
     "@radix-ui/react-select": "^2.3.0",
     "class-variance-authority": "^0.7.1",
@@ -54,6 +54,11 @@
     }
   ],
   "props": {
+    "density": {
+      "type": "\"compact\" | \"default\" | \"comfortable\"",
+      "default": "default",
+      "description": "Preferred cross-component sizing contract. Overrides the legacy size prop with 32px, 36px, or 40px control heights."
+    },
     "hasInformationIcon": {
       "type": "boolean",
       "default": false,
@@ -85,13 +90,27 @@
       "description": "Uses the default expand chevron when omitted, accepts a replacement node, and hides the slot when false."
     }
   },
+  "defaults": {
+    "densities": "default",
+    "variants": "default",
+    "sizes": "lg",
+    "states": "default",
+    "itemTypes": "default",
+    "selectionTypes": "default"
+  },
+  "densities": [
+    "compact",
+    "default",
+    "comfortable"
+  ],
   "variants": [
     "default",
     "soft"
   ],
   "sizes": [
     "lg",
-    "md"
+    "md",
+    "comfortable"
   ],
   "states": [
     "default",
@@ -110,6 +129,19 @@
   "selectionTypes": [
     "default",
     "checkbox"
+  ],
+  "recommendedFor": [
+    "Bounded option sets where the complete list is available in a menu",
+    "Filter bars that need a fully functional selection control"
+  ],
+  "avoidWhen": [
+    "Free-form text entry; use Input",
+    "Searchable or very large option sets; use Autocomplete",
+    "Using ToolbarSelect as a functional replacement without wiring a menu"
+  ],
+  "recipes": [
+    "Labeled bounded selection",
+    "Collection filter bar"
   ],
   "rtl": {
     "inheritsDirection": true,
@@ -206,6 +238,7 @@
     "--bh-select-trigger-gap",
     "--bh-select-trigger-icon-color",
     "--bh-select-trigger-padding-x",
+    "--bh-select-trigger-padding-y-comfortable",
     "--bh-select-trigger-padding-y-lg",
     "--bh-select-trigger-padding-y-md",
     "--bh-select-trigger-radius",

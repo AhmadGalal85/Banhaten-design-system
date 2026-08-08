@@ -1,4 +1,4 @@
-export type SelectSize = "lg" | "md"
+export type SelectSize = "lg" | "md" | "comfortable"
 export type SelectVariant = "default" | "soft"
 export type SelectState = "default" | "filled" | "error" | "disabled"
 export type SelectDirection = "ltr" | "rtl"
@@ -20,6 +20,7 @@ export type SelectSizeSpec = {
 }
 
 export const selectSizes: SelectSizeSpec[] = [
+  { id: "comfortable", label: "Comfortable", fieldHeight: 92, triggerPaddingY: 8 },
   { id: "lg", label: "LG", fieldHeight: 88, triggerPaddingY: 6 },
   { id: "md", label: "MD", fieldHeight: 84, triggerPaddingY: 4 },
 ]
@@ -134,6 +135,7 @@ export const selectTokenNames = [
   "--bh-select-trigger-border-disabled",
   "--bh-select-trigger-gap",
   "--bh-select-trigger-padding-x",
+  "--bh-select-trigger-padding-y-comfortable",
   "--bh-select-trigger-padding-y-lg",
   "--bh-select-trigger-padding-y-md",
   "--bh-select-trigger-icon-color",

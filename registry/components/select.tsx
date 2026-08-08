@@ -16,7 +16,8 @@ import {
   type SelectStatusTone,
 } from "./select-content"
 
-type SelectSize = "lg" | "md"
+type ControlDensity = "compact" | "default" | "comfortable"
+type SelectSize = "lg" | "md" | "comfortable"
 type SelectVisualState = "default" | "filled" | "error" | "disabled"
 type SelectVariant = "default" | "soft"
 type SelectSelectionType = "default" | "checkbox"
@@ -39,6 +40,7 @@ const selectTrigger = cva(
   {
     variants: {
       size: {
+        comfortable: "py-[var(--bh-select-trigger-padding-y-comfortable)]",
         lg: "py-[var(--bh-select-trigger-padding-y-lg)]",
         md: "py-[var(--bh-select-trigger-padding-y-md)]",
       },
@@ -120,6 +122,7 @@ const SelectRadixItemContext = React.createContext(false)
 type SelectProps = Omit<React.ComponentProps<"div">, "children" | "dir"> & {
   children?: React.ReactNode
   defaultSelectValue?: string
+  density?: ControlDensity
   dir?: "ltr" | "rtl" | "auto"
   errorMessage?: React.ReactNode
   expandIcon?: React.ReactNode | false
@@ -167,6 +170,7 @@ const Select = React.forwardRef<HTMLDivElement, SelectProps>(function Select({
   children,
   className,
   defaultSelectValue,
+  density,
   dir,
   errorMessage,
   expandIcon,
@@ -188,7 +192,7 @@ const Select = React.forwardRef<HTMLDivElement, SelectProps>(function Select({
   optionalText,
   placeholder,
   selectValue,
-  size = "lg",
+  size,
   state = "default",
   triggerClassName,
   triggerId,
@@ -199,6 +203,7 @@ const Select = React.forwardRef<HTMLDivElement, SelectProps>(function Select({
   ...props
 }, ref) {
   const generatedId = React.useId()
+  const resolvedSize = resolveSelectSize(density, size)
   const resolvedDir = dir
   const triggerVisualState = triggerProps?.disabled ? "disabled" : state
   const isError = triggerVisualState === "error"
@@ -232,6 +237,8 @@ const Select = React.forwardRef<HTMLDivElement, SelectProps>(function Select({
       {...rootOpenProps}
     >
       <SelectRoot
+        data-density={density}
+        data-size={resolvedSize}
         data-state={triggerVisualState}
         data-variant={variant}
         dir={resolvedDir}
@@ -267,7 +274,7 @@ const Select = React.forwardRef<HTMLDivElement, SelectProps>(function Select({
               }
               onClick={onTriggerClick}
               placeholder={selectedPlaceholder}
-              size={size}
+              size={resolvedSize}
               state={triggerVisualState}
               trailingIcon={
                 shouldShowTrailingIcon
@@ -478,6 +485,7 @@ type SelectTriggerProps = Omit<
   "children" | "value"
 > &
   VariantProps<typeof selectTrigger> & {
+    density?: ControlDensity
     expandIcon?: React.ReactNode | false
     leadingIcon?: React.ReactNode | false
     placeholder?: React.ReactNode
@@ -489,11 +497,12 @@ const SelectTrigger = React.forwardRef<HTMLButtonElement, SelectTriggerProps>(
   (
     {
       className,
+      density,
       disabled,
       expandIcon,
       leadingIcon,
       placeholder,
-      size = "lg",
+      size,
       state,
       trailingIcon,
       type = "button",
@@ -503,13 +512,15 @@ const SelectTrigger = React.forwardRef<HTMLButtonElement, SelectTriggerProps>(
     },
     ref
   ) => {
+    const resolvedSize = resolveSelectSize(density, size)
     const hasValue = value !== undefined && value !== null && value !== ""
     const visualState = disabled ? "disabled" : state ?? (hasValue ? "filled" : "default")
     const isDisabled = visualState === "disabled"
 
     return (
       <button
-        data-size={size}
+        data-density={density}
+        data-size={resolvedSize}
         data-slot="select-trigger"
         data-state={visualState}
         data-variant={variant}
@@ -517,7 +528,7 @@ const SelectTrigger = React.forwardRef<HTMLButtonElement, SelectTriggerProps>(
         ref={ref}
         type={type}
         className={cn(
-          selectTrigger({ size, state: visualState, variant }),
+          selectTrigger({ size: resolvedSize, state: visualState, variant }),
           className
         )}
         {...props}
@@ -813,6 +824,16 @@ function getFocusableSelectItems(root: HTMLElement) {
   ).filter((item) => !item.hasAttribute("disabled"))
 }
 
+function resolveSelectSize(
+  density: ControlDensity | undefined,
+  size: SelectSize | null | undefined
+): SelectSize {
+  if (density === "compact") return "md"
+  if (density === "default") return "lg"
+  if (density === "comfortable") return "comfortable"
+  return size ?? "lg"
+}
+
 type SelectCheckboxIndicatorProps = {
   checked?: boolean
   className?: string
@@ -874,6 +895,7 @@ export {
   selectTrigger,
 }
 export type {
+  ControlDensity,
   SelectItemType,
   SelectMenuItemProps,
   SelectProps,
