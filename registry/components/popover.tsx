@@ -248,10 +248,8 @@ const PopoverContent = React.forwardRef<
       >
         {showArrow ? (
           <PopoverPrimitive.Arrow
-            className="fill-[var(--bh-popover-bg)] stroke-[var(--bh-popover-border)]"
+            className="h-[var(--bh-popover-arrow-depth)] w-[var(--bh-popover-arrow-width)] fill-[var(--bh-popover-bg)] stroke-[var(--bh-popover-border)]"
             data-slot="popover-arrow"
-            height="var(--bh-popover-arrow-depth)"
-            width="var(--bh-popover-arrow-width)"
           />
         ) : null}
         {children}
