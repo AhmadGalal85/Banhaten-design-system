@@ -104,7 +104,7 @@ const demoTags = [{ label: "Label" }, { label: "Label" }, { label: "Label" }]`
 
 const kindsCode = `${demoPropsCode}
 
-<div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+<div className="grid gap-5 [grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--bh-input-width)),1fr))]">
   {inputKinds.map(({ id, label }) => {
     const isTagKind = id === "tags" || id === "inline-tags"
     const isQuantity = id === "quantity" || id === "quantity-2"
@@ -125,7 +125,7 @@ const kindsCode = `${demoPropsCode}
   })}
 </div>`
 
-const statesCode = `<div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+const statesCode = `<div className="grid gap-5 [grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--bh-input-width)),1fr))]">
   <Input {...demoProps} state="default" />
   <Input {...demoProps} state="filled" />
   <Input {...demoProps} state="error" />
@@ -166,8 +166,8 @@ const iconsCode = `import { CreditCardIcon, SearchIcon } from "lucide-react"
     state="filled"
     trailingIcon={<CreditCardIcon aria-hidden="true" />}
   />
-  <Input {...demoProps} hasLeadingIcon hasInformationIcon state="filled" />
-  <Input {...demoProps} kind="shortcut" shortcut="⌘K" />
+  <Input {...demoProps} showAtSign showInfo state="filled" />
+  <Input {...demoProps} kind="shortcut" shortcutKeys={["Mod", "K"]} />
 </div>`
 
 const labelCode = `<div className="grid gap-5 sm:grid-cols-2">
@@ -188,7 +188,7 @@ const rtlCode = `const rtlProps = {
 }
 const rtlTags = [{ label: "ملصق" }, { label: "ملصق" }, { label: "ملصق" }]
 
-<div dir="rtl" className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+<div dir="rtl" className="grid gap-5 [grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--bh-input-width)),1fr))]">
   {inputKinds.map(({ id, label }) => {
     const isTagKind = id === "tags" || id === "inline-tags"
     const isQuantity = id === "quantity" || id === "quantity-2"
@@ -266,7 +266,7 @@ export function InputPage({
         render: (selection) => (
           <Input
             placeholder="Placeholder"
-            size={selection.size as "lg" | "md"}
+            size={selection.size as "lg" | "md" | "comfortable"}
             state={
               selection.state as "default" | "filled" | "error" | "disabled"
             }
@@ -288,7 +288,7 @@ const inputAlternatives: DocAlternative[] = [
       "All twelve Figma composition kinds: shortcut chip, segmented add-ons, inline add-ons, tag lists, dropdown and button segments, and both quantity steppers.",
     code: kindsCode,
     children: (
-      <div className="grid w-full gap-5 sm:grid-cols-2 xl:grid-cols-3">
+      <div className="grid w-full gap-5 [grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--bh-input-width)),1fr))]">
         {inputKinds.map((kind) => (
           <div key={kind.id} className="grid min-w-0 gap-2">
             <p className="text-xs font-medium text-muted-foreground">
@@ -311,7 +311,7 @@ const inputAlternatives: DocAlternative[] = [
       "Default, filled, error, and disabled. Error swaps the inset ring to the danger alias and sets `aria-invalid` on the control.",
     code: statesCode,
     children: (
-      <div className="grid w-full gap-5 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid w-full gap-5 [grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--bh-input-width)),1fr))]">
         {inputStates.map((state) => (
           <Input
             {...getInputDemoProps("ltr", "default")}
@@ -382,7 +382,7 @@ const inputAlternatives: DocAlternative[] = [
     id: "icons",
     title: "Optional icons and shortcut",
     description:
-      "Custom icon nodes enable their slots, the explicit booleans restore the built-in icons, and the shortcut kind renders a tokenized key chip.",
+      "Custom icon nodes enable their slots, semantic booleans request the at-sign or information affordance explicitly, and shortcutKeys renders shared platform-aware keycaps.",
     code: iconsCode,
     children: (
       <div className="grid w-full gap-5 sm:grid-cols-2">
@@ -397,14 +397,14 @@ const inputAlternatives: DocAlternative[] = [
         />
         <Input
           {...getInputDemoProps("ltr", "default")}
-          hasInformationIcon
-          hasLeadingIcon
+          showAtSign
+          showInfo
           state="filled"
         />
         <Input
           {...getInputDemoProps("ltr", "shortcut")}
           kind="shortcut"
-          shortcut="⌘K"
+          shortcutKeys={["Mod", "K"]}
         />
       </div>
     ),
@@ -435,7 +435,7 @@ const inputAlternatives: DocAlternative[] = [
       "All twelve kinds with Arabic copy. Segments, steppers, tags, and addons swap sides from logical properties with no per-locale override.",
     code: rtlCode,
     children: (
-      <div dir="rtl" className="grid w-full gap-5 sm:grid-cols-2 xl:grid-cols-3">
+      <div dir="rtl" className="grid w-full gap-5 [grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--bh-input-width)),1fr))]">
         {inputKinds.map((kind) => (
           <div key={kind.id} className="grid min-w-0 gap-2">
             <p className="text-xs font-medium text-muted-foreground">

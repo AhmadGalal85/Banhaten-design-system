@@ -37,6 +37,14 @@
       "type": "dimension",
       "value": "15px"
     },
+    "--bh-input-comfortable-height": {
+      "type": "alias",
+      "value": "var(--bh-button-md-height)"
+    },
+    "--bh-input-comfortable-padding-x": {
+      "type": "alias",
+      "value": "var(--bh-space-xl-12)"
+    },
     "--bh-input-lg-height": {
       "type": "alias",
       "value": "var(--bh-button-sm-height)"

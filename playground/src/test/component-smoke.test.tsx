@@ -1396,6 +1396,13 @@ it("Input optional icon slots default off, infer custom nodes, and preserve fals
 
   expect(container.querySelector('[data-slot="input-leading-icon"]')).toBeNull()
   expect(container.querySelector('[data-slot="input-info-icon"]')).toBeNull()
+
+  rerender(<Input aria-label="Project name" showAtSign showInfo />)
+
+  expect(
+    container.querySelector('[data-slot="input-leading-icon"] .lucide-at-sign')
+  ).toBeInTheDocument()
+  expect(container.querySelector('[data-slot="input-info-icon"]')).toBeInTheDocument()
 })
 
 it("Select keeps only its expand affordance by default and preserves false", () => {

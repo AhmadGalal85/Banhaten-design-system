@@ -22,6 +22,7 @@ type InputTag = {
 
 const inputCopy = {
   shortcut: "\u2318K",
+  shortcutKeys: ["Mod", "K"] as const,
 } as const
 
 function getInputPlaceholder({

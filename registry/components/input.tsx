@@ -9,6 +9,7 @@ import {
 } from "lucide-react"
 
 import { cn } from "@/lib/utils"
+import { Kbd, KbdShortcut } from "@/components/ui/kbd"
 import {
   getInputDefaultValue,
   getInputHelperText,
@@ -20,7 +21,8 @@ import {
   type InputVisualState,
 } from "./input-content"
 
-type InputSize = "md" | "lg"
+type ControlDensity = "compact" | "default" | "comfortable"
+type InputSize = "md" | "lg" | "comfortable"
 type InputVariant = "default" | "soft"
 
 type InputNativeProps = Omit<
@@ -36,6 +38,7 @@ type InputModeRenderProps = {
   leadingAddon?: React.ReactNode
   quantityLabel?: React.ReactNode
   shortcut?: React.ReactNode
+  shortcutKeys?: readonly string[]
   tags?: InputTag[]
   trailingAddon?: React.ReactNode
 }
@@ -62,12 +65,15 @@ type InputDynamicKindProps = { kind?: InputKind } & InputModeRenderProps
 type InputCommonProps = InputNativeProps & {
   className?: string
   controlClassName?: string
+  density?: ControlDensity
   helperClassName?: string
   labelClassName?: string
   surfaceClassName?: string
   errorMessage?: React.ReactNode
   hasHelperText?: boolean
+  /** @deprecated Use showInfo or an explicit trailingIcon. */
   hasInformationIcon?: boolean
+  /** @deprecated Use showAtSign or an explicit leadingIcon. */
   hasLeadingIcon?: boolean
   hasLabel?: boolean
   isOptional?: boolean
@@ -76,6 +82,8 @@ type InputCommonProps = InputNativeProps & {
   leadingIcon?: React.ReactNode | false
   message?: React.ReactNode
   optionalText?: React.ReactNode
+  showAtSign?: boolean
+  showInfo?: boolean
   size?: InputSize
   state?: InputVisualState
   trailingIcon?: React.ReactNode | false
@@ -106,6 +114,7 @@ const inputSurface = cva(
       size: {
         md: "h-[var(--bh-input-md-height)]",
         lg: "h-[var(--bh-input-lg-height)]",
+        comfortable: "h-[var(--bh-input-comfortable-height)]",
       },
       variant: {
         default: "bg-[var(--bh-interactive-input-default)]",
@@ -144,6 +153,7 @@ const inputContent = cva(
       size: {
         md: "px-[var(--bh-input-md-padding-x)]",
         lg: "px-[var(--bh-input-lg-padding-x)]",
+        comfortable: "px-[var(--bh-input-comfortable-padding-x)]",
       },
     },
     defaultVariants: {
@@ -257,6 +267,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
       surfaceClassName,
       buttonLabel,
       defaultValue,
+      density,
       dir,
       disabled,
       errorMessage,
@@ -279,8 +290,11 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
       quantityLabel,
       readOnly,
       required,
-      shortcut = inputCopy.shortcut,
-      size = "lg",
+      shortcut,
+      shortcutKeys = inputCopy.shortcutKeys,
+      showAtSign = false,
+      showInfo = false,
+      size,
       state = "default",
       tags,
       trailingAddon,
@@ -293,6 +307,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
     ref
   ) => {
     const generatedId = React.useId()
+    const resolvedSize = resolveInputSize(density, size)
     const inputId = id || generatedId
     const helperId = `${inputId}-helper`
     const inputRef = React.useRef<HTMLInputElement | null>(null)
@@ -325,11 +340,11 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
     const shouldShowLeadingIcon =
       shouldRenderLeadingIcon(kind) &&
       leadingIcon !== false &&
-      (hasLeadingIcon ?? hasRenderableContent(leadingIcon))
+      (hasRenderableContent(leadingIcon) || showAtSign || Boolean(hasLeadingIcon))
     const shouldShowInformationIcon = shouldRenderInfoIcon(
       kind,
       trailingIcon !== false &&
-        (hasInformationIcon ?? hasRenderableContent(trailingIcon))
+        (hasRenderableContent(trailingIcon) || showInfo || Boolean(hasInformationIcon))
     )
 
     function focusInput() {
@@ -349,7 +364,8 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
     return (
       <div
         data-kind={kind}
-        data-size={size}
+        data-density={density}
+        data-size={resolvedSize}
         data-slot="input-root"
         data-state={visualState}
         data-variant={variant}
@@ -383,7 +399,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
             data-state={visualState}
             className={cn(
               inputSurface({
-                size,
+                size: resolvedSize,
                 state: visualState,
                 variant,
               }),
@@ -397,11 +413,14 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
               kind,
               leadingAddon,
               quantityLabel,
-              size,
+              size: resolvedSize,
               trailingAddon,
             })}
 
-            <span data-slot="input-content" className={cn(inputContent({ size }))}>
+            <span
+              data-slot="input-content"
+              className={cn(inputContent({ size: resolvedSize }))}
+            >
               {shouldShowLeadingIcon ? (
                 <InputLeadingIcon disabled={isDisabled} icon={leadingIcon} />
               ) : null}
@@ -450,7 +469,11 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
               ) : null}
 
               {kind === "shortcut" ? (
-                <InputShortcut disabled={isDisabled}>{shortcut}</InputShortcut>
+                hasRenderableContent(shortcut) ? (
+                  <Kbd disabled={isDisabled}>{shortcut}</Kbd>
+                ) : (
+                  <KbdShortcut disabled={isDisabled} keys={shortcutKeys} />
+                )
               ) : null}
             </span>
 
@@ -460,7 +483,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
               kind,
               leadingAddon,
               quantityLabel,
-              size,
+              size: resolvedSize,
               trailingAddon,
             })}
           </div>
@@ -663,27 +686,6 @@ function InputInlineAddon({
   )
 }
 
-function InputShortcut({
-  children,
-  disabled,
-}: {
-  children: React.ReactNode
-  disabled: boolean
-}) {
-  return (
-    <span
-      data-slot="input-shortcut"
-      className={cn(
-        "inline-flex h-[var(--bh-input-shortcut-height)] shrink-0 items-center rounded-[var(--bh-radius-md-6)] border border-[var(--bh-border-default)] bg-[var(--bh-interactive-secondary-default)] px-[var(--bh-input-shortcut-padding-x)] text-[length:var(--bh-text-body-2xs-medium-font-size)] font-[var(--bh-text-body-2xs-medium-font-weight)] leading-[var(--bh-text-body-2xs-medium-line-height)] tracking-[var(--bh-text-body-2xs-medium-letter-spacing)] text-[var(--bh-content-subtle)]",
-        disabled &&
-          "border-[var(--bh-border-disabled)] bg-[var(--bh-interactive-secondary-disabled)] text-[var(--bh-content-disabled)]"
-      )}
-    >
-      {children}
-    </span>
-  )
-}
-
 function InputTagList({
   className,
   disabled,
@@ -770,7 +772,8 @@ function InputStepperButton({
       type="button"
       className={cn(
         inputStepperButton({ side }),
-        size === "md" && "w-[var(--bh-input-md-height)]"
+        size === "md" && "w-[var(--bh-input-md-height)]",
+        size === "comfortable" && "w-[var(--bh-input-comfortable-height)]"
       )}
       onClick={(event) => {
         event.stopPropagation()
@@ -947,8 +950,19 @@ function shouldRenderInfoIcon(kind: InputKind, hasInformationIcon: boolean) {
   ].includes(kind)
 }
 
+function resolveInputSize(
+  density: ControlDensity | undefined,
+  size: InputSize | undefined
+): InputSize {
+  if (density === "compact") return "md"
+  if (density === "default") return "lg"
+  if (density === "comfortable") return "comfortable"
+  return size ?? "lg"
+}
+
 export { Input, inputContent, inputControl, inputRoot, inputSurface }
 export type {
+  ControlDensity,
   InputKind,
   InputProps,
   InputSize,

@@ -1,9 +1,12 @@
 {
-  "description": "Figma-matched input field with labels, helper and error text, add-ons, shortcuts, tags, dropdown/button/quantity adornments, default and soft styles, md/lg sizes, and RTL states.",
+  "description": "Tokenized input field with semantic control density, labels, helper and error text, explicit icons, shared keyboard shortcuts, add-ons, tags, default and soft styles, and RTL states.",
   "dependencies": {
     "class-variance-authority": "^0.7.1",
     "lucide-react": "^1.17.0"
   },
+  "registryDependencies": [
+    "kbd"
+  ],
   "parts": [
     "Input"
   ],
@@ -30,10 +33,16 @@
     }
   ],
   "props": {
+    "density": {
+      "type": "\"compact\" | \"default\" | \"comfortable\"",
+      "default": "default",
+      "description": "Preferred cross-component sizing contract. Overrides the legacy size prop with 32px, 36px, or 40px control heights."
+    },
     "hasLeadingIcon": {
       "type": "boolean",
       "default": false,
-      "description": "Shows the default at-sign leading icon when no leadingIcon is supplied."
+      "description": "Deprecated compatibility alias for showAtSign.",
+      "deprecated": true
     },
     "leadingIcon": {
       "type": "React.ReactNode | false",
@@ -43,14 +52,48 @@
     "hasInformationIcon": {
       "type": "boolean",
       "default": false,
-      "description": "Shows the default information icon at the end of supported input kinds."
+      "description": "Deprecated compatibility alias for showInfo.",
+      "deprecated": true
     },
     "trailingIcon": {
       "type": "React.ReactNode | false",
       "default": null,
       "description": "Supplies and enables a custom trailing icon; false always removes the information slot."
+    },
+    "showAtSign": {
+      "type": "boolean",
+      "default": false,
+      "description": "Explicitly shows the semantic at-sign affordance when no leadingIcon is supplied."
+    },
+    "showInfo": {
+      "type": "boolean",
+      "default": false,
+      "description": "Explicitly shows the semantic information affordance when no trailingIcon is supplied."
+    },
+    "shortcutKeys": {
+      "type": "readonly string[]",
+      "default": "Mod,K",
+      "description": "Renders the shortcut kind with shared Kbd keycaps. Use Mod for a platform-aware primary modifier."
+    },
+    "shortcut": {
+      "type": "React.ReactNode",
+      "default": null,
+      "description": "Deprecated single-keycap escape hatch. Prefer shortcutKeys for a structured shortcut chord.",
+      "deprecated": true
     }
   },
+  "defaults": {
+    "densities": "default",
+    "kinds": "default",
+    "variants": "default",
+    "sizes": "lg",
+    "states": "default"
+  },
+  "densities": [
+    "compact",
+    "default",
+    "comfortable"
+  ],
   "kinds": [
     "default",
     "shortcut",
@@ -71,13 +114,28 @@
   ],
   "sizes": [
     "md",
-    "lg"
+    "lg",
+    "comfortable"
   ],
   "states": [
     "default",
     "filled",
     "error",
     "disabled"
+  ],
+  "recommendedFor": [
+    "Text, email, URL, number, and other native text-entry controls",
+    "Search fields when composed with an explicit search icon and shared shortcut keycaps"
+  ],
+  "avoidWhen": [
+    "Calendar date or date-range selection; use DatePicker or DateRangePicker",
+    "Bounded option selection; use Select or Autocomplete",
+    "Showing a generic icon by enabling a semantic icon boolean without choosing the icon"
+  ],
+  "recipes": [
+    "Labeled field with validation",
+    "Search field with keyboard shortcut",
+    "Collection filter bar"
   ],
   "rtl": {
     "inheritsDirection": true,
@@ -112,6 +170,8 @@
     "--bh-icon-stroke-225",
     "--bh-input-border",
     "--bh-input-chevron-size",
+    "--bh-input-comfortable-height",
+    "--bh-input-comfortable-padding-x",
     "--bh-input-content-gap",
     "--bh-input-helper-gap",
     "--bh-input-icon-size",
@@ -126,8 +186,6 @@
     "--bh-input-radius",
     "--bh-input-segment-gap",
     "--bh-input-segment-padding-x",
-    "--bh-input-shortcut-height",
-    "--bh-input-shortcut-padding-x",
     "--bh-input-stepper-icon-size",
     "--bh-input-stepper-width",
     "--bh-input-tag-height",
@@ -140,11 +198,6 @@
     "--bh-interactive-secondary-default",
     "--bh-interactive-secondary-disabled",
     "--bh-interactive-secondary-hover",
-    "--bh-radius-md-6",
-    "--bh-text-body-2xs-medium-font-size",
-    "--bh-text-body-2xs-medium-font-weight",
-    "--bh-text-body-2xs-medium-letter-spacing",
-    "--bh-text-body-2xs-medium-line-height",
     "--bh-text-body-md-regular-font-size",
     "--bh-text-body-md-regular-font-weight",
     "--bh-text-body-md-regular-letter-spacing",

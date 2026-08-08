@@ -1,4 +1,4 @@
-export type InputSize = "lg" | "md"
+export type InputSize = "lg" | "md" | "comfortable"
 export type InputVariant = "default" | "soft"
 export type InputState = "default" | "filled" | "error" | "disabled"
 export type InputKind =
@@ -22,6 +22,7 @@ export const inputSizes: {
   fieldHeight: number
   rootHeight: number
 }[] = [
+  { id: "comfortable", label: "Comfortable", fieldHeight: 40, rootHeight: 92 },
   { id: "lg", label: "LG", fieldHeight: 36, rootHeight: 88 },
   { id: "md", label: "MD", fieldHeight: 32, rootHeight: 84 },
 ]
@@ -91,6 +92,8 @@ export const inputShadowSpecs = [
 
 export const inputTokenNames = [
   "--bh-input-width",
+  "--bh-input-comfortable-height",
+  "--bh-input-comfortable-padding-x",
   "--bh-input-md-height",
   "--bh-input-lg-height",
   "--bh-input-radius",
@@ -107,8 +110,6 @@ export const inputTokenNames = [
   "--bh-input-stepper-icon-size",
   "--bh-input-tag-height",
   "--bh-input-tag-padding-x",
-  "--bh-input-shortcut-height",
-  "--bh-input-shortcut-padding-x",
   "--bh-input-segment-padding-x",
   "--bh-input-segment-gap",
   "--bh-text-body-sm-medium-font-size",
