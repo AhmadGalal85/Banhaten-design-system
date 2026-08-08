@@ -1,5 +1,5 @@
 {
-  "description": "Connected Button Group primitive with seven-item default and icon-only layouts, md/sm/xs size scale, reusable surface shadow, dividers, RTL-safe content spacing, native hover/focus/pressed styling, and active/disabled states.",
+  "description": "Connected Button Group and Toggle Group primitives with semantic control density, fixed or content-width items, reusable surface styling, RTL-safe spacing, and accessible pressed states.",
   "dependencies": {
     "@radix-ui/react-slot": "^1.2.3",
     "class-variance-authority": "^0.7.1"
@@ -7,6 +7,7 @@
   "parts": [
     "ButtonGroup",
     "ButtonGroupItem",
+    "ButtonGroupLabel",
     "ToggleGroup",
     "ToggleGroupItem"
   ],
@@ -16,12 +17,38 @@
       "values": [
         "ButtonGroup",
         "ButtonGroupItem",
+        "ButtonGroupLabel",
         "ToggleGroup",
         "ToggleGroupItem",
         "buttonGroupItemVariants",
+        "buttonGroupLabelVariants",
         "buttonGroupVariants"
       ]
     }
+  ],
+  "props": {
+    "density": {
+      "type": "\"compact\" | \"default\" | \"comfortable\"",
+      "default": "comfortable",
+      "description": "Preferred cross-component sizing contract. Maps to legacy xs, sm, or md group sizes."
+    },
+    "itemWidth": {
+      "type": "\"fixed\" | \"content\"",
+      "default": "fixed",
+      "description": "Uses the reviewed fixed matrix widths or lets each text item hug its content."
+    }
+  },
+  "defaults": {
+    "densities": "comfortable",
+    "modes": "default",
+    "sizes": "md",
+    "selectionTypes": "single",
+    "widths": "fixed"
+  },
+  "densities": [
+    "compact",
+    "default",
+    "comfortable"
   ],
   "modes": [
     "default",
@@ -35,6 +62,22 @@
   "selectionTypes": [
     "single",
     "multiple"
+  ],
+  "widths": [
+    "fixed",
+    "content"
+  ],
+  "recommendedFor": [
+    "Connected actions with a shared visual surface",
+    "Toggle groups that use the reviewed fixed item matrix"
+  ],
+  "avoidWhen": [
+    "Compact numeric or text choices that require a label segment; use Segmented Control",
+    "Unrelated actions that do not form one interaction set"
+  ],
+  "recipes": [
+    "Connected action group",
+    "Text formatting toggle group"
   ],
   "rtl": {
     "inheritsDirection": true,
