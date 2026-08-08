@@ -26,6 +26,7 @@ import {
 import { RegistryLivePreview } from "./registry-live-previews"
 
 type RegistryComponent = RegistryExportComponent & {
+  defaults?: Record<string, boolean | null | number | string>
   dependencies?: Record<string, string>
   description?: string
   examples?: string[]
@@ -611,7 +612,10 @@ function getApiRows(_componentId: string, component: RegistryComponent) {
     rows.push({
       name: key,
       type: capabilityLabels[key],
-      defaultValue: String(value[0]),
+      defaultValue: component.defaults &&
+        Object.prototype.hasOwnProperty.call(component.defaults, key)
+        ? formatRegistryPropDefault(component.defaults?.[key])
+        : "-",
       description: value.map(String).join(", "),
     })
   }

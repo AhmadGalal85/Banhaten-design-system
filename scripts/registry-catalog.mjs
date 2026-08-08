@@ -56,6 +56,7 @@ export async function readRegistryCatalog() {
   assertPlainObject(base, "registry catalog base")
   for (const [name, component] of componentEntries) {
     assertPlainObject(component, `registry catalog component ${name}`)
+    assertCapabilityDefaults(name, component)
   }
 
   return {
@@ -144,6 +145,25 @@ function assertComponentName(name) {
 function assertPlainObject(value, label) {
   if (!value || typeof value !== "object" || Array.isArray(value)) {
     throw new Error(`${label} must be a JSON object`)
+  }
+}
+
+function assertCapabilityDefaults(name, component) {
+  if (component.defaults === undefined) return
+  assertPlainObject(component.defaults, `registry catalog component ${name} defaults`)
+
+  for (const [capability, defaultValue] of Object.entries(component.defaults)) {
+    const values = component[capability]
+    if (!Array.isArray(values)) {
+      throw new Error(
+        `Registry catalog component ${name} default "${capability}" does not name an array capability.`
+      )
+    }
+    if (!values.includes(defaultValue)) {
+      throw new Error(
+        `Registry catalog component ${name} default "${capability}" must be one of: ${values.join(", ")}`
+      )
+    }
   }
 }
 
