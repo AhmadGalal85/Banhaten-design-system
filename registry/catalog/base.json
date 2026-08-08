@@ -14,6 +14,10 @@
     {
       "source": "hooks/use-direction.ts",
       "target": "{{hooks}}/use-direction.ts"
+    },
+    {
+      "source": "guidance/USAGE.md",
+      "target": ".banhaten/USAGE.md"
     }
   ]
 }

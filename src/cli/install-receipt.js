@@ -103,14 +103,23 @@ function validateLegacyReceiptDestinations(
   }
 
   for (const [owner, targets] of targetsByOwner) {
-    const allowedRoots = owner === "base"
-      ? [
-          path.posix.dirname(installPlan.destinations.utils),
-          installPlan.destinations.hooks,
-        ]
-      : registry.components[owner]
-        ? [installPlan.destinations.ui]
-        : []
+    if (owner === "base") {
+      const allowedTargets = new Set(
+        (registry.base.files || []).map((file) =>
+          resolveLegacyRegistryTarget(installPlan, file.target)
+        )
+      )
+      for (const target of targets) {
+        if (!allowedTargets.has(normalizeReceiptTarget(target))) {
+          conflicts.push(`${target} (${owner})`)
+        }
+      }
+      continue
+    }
+
+    const allowedRoots = registry.components[owner]
+      ? [installPlan.destinations.ui]
+      : []
 
     for (const target of targets) {
       if (
@@ -121,6 +130,19 @@ function validateLegacyReceiptDestinations(
       }
     }
   }
+}
+
+function resolveLegacyRegistryTarget(installPlan, target) {
+  const replacements = {
+    "{{hooks}}": installPlan.destinations.hooks,
+    "{{ui}}": installPlan.destinations.ui,
+    "{{utils}}": installPlan.destinations.utils,
+  }
+  let resolved = target
+  for (const [placeholder, destination] of Object.entries(replacements)) {
+    resolved = resolved.replaceAll(placeholder, destination)
+  }
+  return normalizeReceiptTarget(resolved)
 }
 
 function addRecordedTarget(targetsByOwner, owner, target) {
