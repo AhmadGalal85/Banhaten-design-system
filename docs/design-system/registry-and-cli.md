@@ -44,7 +44,12 @@ npx banhaten list --json
 npx banhaten search input
 npx banhaten docs button
 npx banhaten view button
+npx banhaten doctor
 ```
+
+`doctor` is read-only. It reports installed-version drift, missing or modified
+managed files, missing agent guidance, deprecated ambiguous props, local raw
+control geometry, and native date/select controls that bypass the registry.
 
 The CLI resolves one unambiguous package-manager root before printing dependency install hints. Dependency requirements use `semver` containment rather than range overlap: already-narrow consumer ranges are preserved, broader ranges are narrowed only when the complete Banhaten range fits inside them, and partial/disjoint or non-semver declarations stop atomically. A narrowed manifest always produces an install hint; an unchanged manifest suppresses that action only when bounded installed packages and a supported npm lock agree. Other lock formats remain conservative and are reconciled by their selected package manager.
 

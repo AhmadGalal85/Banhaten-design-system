@@ -29,6 +29,10 @@ const COMMAND_SCHEMAS = {
     maxPositionals: 1,
     options: ["json"],
   }),
+  doctor: commandSchema({
+    maxPositionals: 0,
+    options: ["cwd", "json"],
+  }),
   help: commandSchema(),
   init: commandSchema({
     maxPositionals: 0,

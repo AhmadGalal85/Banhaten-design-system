@@ -7,6 +7,10 @@ import process from "node:process"
 import { fileURLToPath } from "node:url"
 import { parseCommandLine } from "./command-line.js"
 import {
+  inspectBanhatenProject,
+  printBanhatenDoctor,
+} from "./doctor.js"
+import {
   assertFileUnchanged,
   deferUntilApplied,
   formatUnifiedDiff,
@@ -152,6 +156,16 @@ async function main() {
     return
   }
 
+  if (command === "doctor") {
+    const report = await inspectBanhatenProject({
+      cwd: path.resolve(flags.cwd || process.cwd()),
+      registryVersion: packageManifest.version,
+    })
+    printBanhatenDoctor(report, runtimeOptions)
+    if (report.summary.errors > 0) process.exitCode = 1
+    return
+  }
+
   if (command === "init") {
     await runFileTransaction(() => initProject(flags))
     return
@@ -187,6 +201,7 @@ Usage:
   banhaten search <query> [--json]
   banhaten docs <component> [--json]
   banhaten view <component> [--file <registry-source>] [--json]
+  banhaten doctor [--cwd <path>] [--json]
   banhaten version
 
 Examples:
@@ -197,9 +212,10 @@ Examples:
   npx banhaten search input
   npx banhaten docs button
   npx banhaten view button
+  npx banhaten doctor
 
 Command flags:
-  --cwd <path>     Run mutating commands against a project directory.
+  --cwd <path>     Run project-aware commands against a project directory.
   --dry-run        Preview init, add, or update writes.
   --force          Replace locally modified generated files after review.
   --json           Print machine-readable output where shown above.
