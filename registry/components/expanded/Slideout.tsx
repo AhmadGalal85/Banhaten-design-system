@@ -99,5 +99,5 @@ export function Slideout({
 }
 
 function CloseIcon() {
-  return <XIcon aria-hidden="true" height="var(--slideout-space-4xl)" strokeWidth="var(--bh-icon-stroke-220)" width="var(--slideout-space-4xl)" />;
+  return <XIcon aria-hidden="true" className="ds-slideout__close-icon" />;
 }

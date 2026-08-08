@@ -127,6 +127,12 @@
   padding-left: var(--slideout-space-3xl);
 }
 
+.ds-slideout__close-icon {
+  width: var(--slideout-space-4xl);
+  height: var(--slideout-space-4xl);
+  stroke-width: var(--bh-icon-stroke-220);
+}
+
 .ds-slideout__heading-wrap {
   display: flex;
   flex: 1 1 0;
