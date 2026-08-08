@@ -21,6 +21,10 @@
       "type": "alias",
       "value": "var(--bh-input-lg-height)"
     },
+    "--bh-input-otp-slot-comfortable-width": {
+      "type": "alias",
+      "value": "var(--bh-input-comfortable-height)"
+    },
     "--bh-input-otp-slot-md-width": {
       "type": "alias",
       "value": "var(--bh-input-md-height)"

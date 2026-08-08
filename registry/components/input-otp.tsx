@@ -72,6 +72,7 @@ const inputOtpSlotGroup = cva(
 const inputOtpSlot = cva("shrink-0", {
   variants: {
     size: {
+      comfortable: "w-[var(--bh-input-otp-slot-comfortable-width)]",
       md: "w-[var(--bh-input-otp-slot-md-width)]",
       lg: "w-[var(--bh-input-otp-slot-lg-width)]",
     },

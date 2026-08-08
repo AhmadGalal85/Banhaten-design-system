@@ -71,6 +71,7 @@
     "--bh-input-otp-group-gap",
     "--bh-input-otp-separator-height",
     "--bh-input-otp-separator-width",
+    "--bh-input-otp-slot-comfortable-width",
     "--bh-input-otp-slot-gap",
     "--bh-input-otp-slot-lg-width",
     "--bh-input-otp-slot-md-width",
