@@ -16,6 +16,8 @@ import {
   MicIcon,
   PencilLineIcon,
   SparklesIcon,
+  SegmentedControl,
+  SegmentedControlItem,
   Tag,
   TagIcon,
   TargetIcon,
@@ -396,27 +398,21 @@ function WorkspacePanel() {
         />
       </div>
 
-      <div
-        className="crm-segmented-control crm-missing"
-        data-gap-id="segmented-control"
-        role="tablist"
-      >
-        <button
-          aria-selected={activeSegment === "Essentials"}
-          onClick={() => setActiveSegment("Essentials")}
-          role="tab"
-          type="button"
+      <div className="crm-segmented-control-wrap">
+        <SegmentedControl
+          aria-label="Workspace configuration"
+          className="crm-segmented-control"
+          density="comfortable"
+          onValueChange={(value) =>
+            setActiveSegment(typeof value === "string" ? value : "")
+          }
+          value={activeSegment}
         >
+          <SegmentedControlItem value="Essentials">
           Essentials
-        </button>
-        <button
-          aria-selected={activeSegment === "Signals"}
-          onClick={() => setActiveSegment("Signals")}
-          role="tab"
-          type="button"
-        >
-          Signals
-        </button>
+          </SegmentedControlItem>
+          <SegmentedControlItem value="Signals">Signals</SegmentedControlItem>
+        </SegmentedControl>
       </div>
 
       <div className="crm-checklist crm-missing" data-gap-id="checklist-panel">

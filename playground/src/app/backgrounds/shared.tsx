@@ -75,6 +75,10 @@ import {
   MenuSeparator,
 } from "@/components/ui/menu"
 import { Select, SelectMenuItem } from "@/components/ui/select"
+import {
+  SegmentedControl,
+  SegmentedControlItem,
+} from "@/components/ui/segmented-control"
 import { Tag } from "@/components/ui/tag"
 import { Textarea } from "@/components/ui/textarea"
 import { cn } from "@/lib/utils"
@@ -141,6 +145,8 @@ export {
   PlusIcon,
   RefreshCwIcon,
   SearchIcon,
+  SegmentedControl,
+  SegmentedControlItem,
   Select,
   SelectMenuItem,
   SendIcon,
@@ -250,6 +256,7 @@ export type BackgroundGap = {
   id: string
   kind: GapKind
   label: string
+  promotionKey?: string
   severity?: "missing" | "approximation"
   targetId?: string
   detail: string

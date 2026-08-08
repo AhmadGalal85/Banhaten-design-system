@@ -74,8 +74,6 @@ const gapAlternativesById: Record<string, string> = {
     "Closest look: Lucide/CSS placeholder in a tokenized icon tile until the brand asset exists.",
   "media-upload":
     "Closest look: FileUpload expanded component, or Input/Button composition with dashed border tokens.",
-  "segmented-control":
-    "Closest look: Tabs segment variant or ButtonGroup with selected state.",
   "switch":
     "Closest look: Banhaten Toggle or ToggleField with local sizing around the reference layout.",
   "meeting-thumbnails":

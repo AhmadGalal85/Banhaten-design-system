@@ -443,41 +443,16 @@
   line-height: var(--bh-text-body-lg-regular-line-height);
 }
 
-.crm-segmented-control {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--bh-space-xxs-2);
-  width: 340px;
-  max-width: 100%;
-  border: 1px solid var(--crm-missing-border);
-  border-radius: var(--bh-radius-xl-10);
-  background: var(--crm-missing-bg);
+.crm-segmented-control-wrap {
   margin-top: 184px;
-  padding: var(--bh-space-xs-4);
 }
 
-.crm-segmented-control button {
-  min-height: 44px;
-  border: 0;
-  border-radius: var(--bh-radius-lg-8);
-  background: transparent;
-  color: var(--crm-missing-content);
-  font: inherit;
-  font-size: var(--bh-text-body-lg-medium-font-size);
-  font-weight: var(--bh-text-body-lg-medium-font-weight);
-  letter-spacing: var(--bh-text-body-lg-medium-letter-spacing);
-  line-height: var(--bh-text-body-lg-medium-line-height);
-  outline: none;
+.crm-segmented-control {
+  max-width: 100%;
 }
 
-.crm-segmented-control button[aria-selected="true"] {
-  background: var(--bh-bg-raised);
-  color: var(--bh-content-default);
-  box-shadow: var(--shadow-component-default);
-}
-
-.crm-segmented-control button:focus-visible {
-  box-shadow: var(--shadow-button-danger-focus);
+.crm-segmented-control [data-slot="toggle-group-item"] {
+  flex: 1 1 auto;
 }
 
 .crm-checklist {

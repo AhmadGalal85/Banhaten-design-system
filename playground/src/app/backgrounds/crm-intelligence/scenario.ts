@@ -52,13 +52,6 @@ export default defineBackgroundScenario({
         "The dashed logo upload area is a local fallback. The system has inputs, but not this media-upload/drop-zone pattern.",
     },
     {
-      id: "segmented-control",
-      kind: "component",
-      label: "segmented control",
-      detail:
-        "The reference control is implemented locally here. It should become a first-class tabs/segment variant before the red marker is removed.",
-    },
-    {
       id: "switch",
       kind: "component",
       severity: "approximation",
