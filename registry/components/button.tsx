@@ -4,6 +4,8 @@ import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@/lib/utils"
 
+type ControlDensity = "compact" | "default" | "comfortable"
+
 const buttonVariants = cva(
   "group/button inline-flex min-w-0 items-center justify-center whitespace-nowrap rounded-[var(--bh-control-default)] text-[length:var(--bh-text-button-font-size)] font-[var(--bh-text-button-font-weight)] leading-[var(--bh-text-button-line-height)] tracking-[var(--bh-text-button-letter-spacing)] outline-none transition-[background-color,border-color,color,box-shadow] focus-visible:shadow-[var(--shadow-button-focus)] disabled:pointer-events-none disabled:shadow-none aria-invalid:border-[length:var(--bh-border-width-default)] aria-invalid:border-[var(--bh-border-danger-strong)] aria-invalid:shadow-[var(--shadow-button-danger-focus)] [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-[var(--bh-button-icon-size)] [&_svg[data-icon='inline-start']]:ms-[var(--bh-button-icon-offset)] [&_svg[data-icon='inline-end']]:me-[var(--bh-button-icon-offset)] rtl:[&_svg[data-rtl-flip='true']]:-scale-x-100",
   {
@@ -60,23 +62,30 @@ const buttonVariants = cva(
 type ButtonProps = React.ComponentProps<"button"> &
   VariantProps<typeof buttonVariants> & {
     asChild?: boolean
+    density?: ControlDensity
   }
+
+type ButtonSize = NonNullable<VariantProps<typeof buttonVariants>["size"]>
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function Button({
   className,
   variant,
   size,
+  density,
   asChild = false,
   children,
   ...props
 }, ref) {
   const Comp = asChild ? Slot : "button"
+  const resolvedSize = resolveButtonSize(density, size)
 
   return (
     <Comp
+      data-density={density}
+      data-size={resolvedSize}
       data-slot="button"
       ref={ref}
-      className={cn(buttonVariants({ variant, size, className }))}
+      className={cn(buttonVariants({ variant, size: resolvedSize, className }))}
       {...props}
     >
       {asChild ? children : <ButtonChildren>{children}</ButtonChildren>}
@@ -98,5 +107,17 @@ function ButtonChildren({ children }: { children: React.ReactNode }) {
   })
 }
 
+function resolveButtonSize(
+  density: ControlDensity | undefined,
+  size: ButtonSize | null | undefined
+): ButtonSize | null | undefined {
+  if (!density) return size
+
+  const iconOnly = size?.startsWith("icon") ?? false
+  if (density === "compact") return iconOnly ? "icon-xs" : "xs"
+  if (density === "default") return iconOnly ? "icon-sm" : "sm"
+  return iconOnly ? "icon" : "default"
+}
+
 export { Button, buttonVariants }
-export type { ButtonProps }
+export type { ButtonProps, ControlDensity }

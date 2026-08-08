@@ -19,6 +19,23 @@
       ]
     }
   ],
+  "props": {
+    "density": {
+      "type": "\"compact\" | \"default\" | \"comfortable\"",
+      "default": "comfortable",
+      "description": "Preferred cross-component sizing contract. Maps to legacy xs, sm, or default sizes while preserving icon-only sizing."
+    }
+  },
+  "defaults": {
+    "densities": "comfortable",
+    "variants": "default",
+    "sizes": "default"
+  },
+  "densities": [
+    "compact",
+    "default",
+    "comfortable"
+  ],
   "variants": [
     "default",
     "secondary",
@@ -41,6 +58,18 @@
     "icon",
     "icon-lg",
     "icon-xl"
+  ],
+  "recommendedFor": [
+    "Primary, secondary, quiet, and destructive actions",
+    "Actions aligned with fields through the semantic density prop"
+  ],
+  "avoidWhen": [
+    "Mutually exclusive value selection; use Segmented Control or Toggle Group",
+    "Navigation that should remain a semantic link"
+  ],
+  "recipes": [
+    "Results toolbar action",
+    "Collection filter reset"
   ],
   "rtl": {
     "inheritsDirection": true,
