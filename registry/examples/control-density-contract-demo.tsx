@@ -1,0 +1,61 @@
+import { Button } from "@/components/ui/button"
+import { DatePicker } from "@/components/ui/date-picker"
+import { Input } from "@/components/ui/input"
+import {
+  SegmentedControl,
+  SegmentedControlItem,
+} from "@/components/ui/segmented-control"
+import { Select } from "@/components/ui/select"
+import { ToolbarSearch } from "@/components/ui/toolbar"
+
+const densities = ["compact", "default", "comfortable"] as const
+
+export function ControlDensityContractDemo() {
+  return (
+    <div
+      id="control-density-contract"
+      className="grid w-full min-w-0 gap-[var(--bh-space-3xl-16)]"
+    >
+      {densities.map((density) => (
+        <section
+          key={density}
+          data-control-density-row={density}
+          className="grid min-w-0 gap-[var(--bh-space-md-8)] rounded-[var(--bh-radius-xl-10)] bg-[var(--bh-bg-default)] p-[var(--bh-space-xl-12)]"
+        >
+          <p className="font-mono text-[length:var(--bh-text-body-xs-medium-font-size)] font-[var(--bh-text-body-xs-medium-font-weight)] uppercase text-[var(--bh-content-subtle)]">
+            {density}
+          </p>
+          <div className="flex min-w-0 flex-wrap items-center gap-[var(--bh-space-xl-12)]">
+            <Input
+              density={density}
+              hasHelperText={false}
+              hasLabel={false}
+              placeholder="Input"
+            />
+            <Select density={density} value="Select" />
+            <DatePicker
+              density={density}
+              placeholder="Date"
+              triggerProps={{ "aria-label": `${density} date` }}
+            />
+            <Button density={density}>Button</Button>
+            <SegmentedControl
+              aria-label={`${density} view`}
+              defaultValue="grid"
+              density={density}
+            >
+              <SegmentedControlItem value="grid">Grid</SegmentedControlItem>
+              <SegmentedControlItem value="list">List</SegmentedControlItem>
+            </SegmentedControl>
+            <ToolbarSearch
+              aria-label={`${density} search`}
+              density={density}
+              placeholder="Search"
+              width="compact"
+            />
+          </div>
+        </section>
+      ))}
+    </div>
+  )
+}

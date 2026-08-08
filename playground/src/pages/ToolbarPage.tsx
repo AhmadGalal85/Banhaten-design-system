@@ -1,3 +1,5 @@
+/// <reference types="vite/client" />
+
 import * as React from "react"
 import {
   DownloadIcon,
@@ -20,6 +22,12 @@ import {
   ToolbarText,
 } from "@/components/ui/toolbar"
 import { cn } from "@/lib/utils"
+import { CollectionFilterBarDemo } from "../../../registry/examples/collection-filter-bar-demo"
+import collectionFilterBarSource from "../../../registry/examples/collection-filter-bar-demo.tsx?raw"
+import { ControlDensityContractDemo } from "../../../registry/examples/control-density-contract-demo"
+import controlDensityContractSource from "../../../registry/examples/control-density-contract-demo.tsx?raw"
+import { ResultsToolbarDemo } from "../../../registry/examples/results-toolbar-demo"
+import resultsToolbarSource from "../../../registry/examples/results-toolbar-demo.tsx?raw"
 import {
   ComponentDocPage,
   type DocAlternative,
@@ -401,6 +409,38 @@ export function ToolbarPage({
 
 function getToolbarAlternatives(direction: Direction): DocAlternative[] {
   return [
+    {
+      id: "collection-filter-bar",
+      title: "Golden recipe: collection filters",
+      description:
+        "A full-width search with a platform-aware shortcut, two real date pickers, two functional selects, and one reset action. Every control uses the default 36px density contract; width utilities only control responsive layout.",
+      code: collectionFilterBarSource,
+      children: (
+        <div dir={direction} className="w-full">
+          <CollectionFilterBarDemo />
+        </div>
+      ),
+    },
+    {
+      id: "results-toolbar",
+      title: "Golden recipe: results toolbar",
+      description:
+        "Result context, a content-width cards-per-row segmented control, and a selection action share one semantic density without hand-built numeric buttons.",
+      code: resultsToolbarSource,
+      children: (
+        <div dir={direction} className="w-full">
+          <ResultsToolbarDemo />
+        </div>
+      ),
+    },
+    {
+      id: "control-density-contract",
+      title: "Control density contract",
+      description:
+        "Input, Select, Date Picker, Button, Segmented Control, and Toolbar Search align to the same measured 32px, 36px, and 40px rows without local geometry overrides.",
+      code: controlDensityContractSource,
+      children: <ControlDensityContractDemo />,
+    },
     {
       id: "filter-fields",
       title: "Filter fields",

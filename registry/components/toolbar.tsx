@@ -9,6 +9,12 @@ import {
 } from "lucide-react"
 
 import { cn } from "@/lib/utils"
+import {
+  KbdShortcut,
+  type ShortcutPlatform,
+} from "@/components/ui/kbd"
+
+type ControlDensity = "compact" | "default" | "comfortable"
 
 const toolbarVariants = cva(
   "flex w-full max-w-full min-w-0 gap-[var(--bh-space-3xl-16)] text-[var(--bh-content-default)]",
@@ -79,23 +85,30 @@ const toolbarButtonVariants = cva(
         link: "border-[length:var(--bh-border-width-default)] border-transparent bg-[var(--bh-interactive-ghost-default)] text-[var(--bh-content-brand-default)] hover:bg-[var(--bh-interactive-ghost-hover)] active:bg-[var(--bh-interactive-ghost-pressed)] focus-visible:border-[var(--bh-border-brand-strong)] disabled:bg-[var(--bh-interactive-ghost-disabled)] disabled:text-[var(--bh-content-disabled)]",
       },
       size: {
+        xs: "h-[var(--bh-button-xs-height)] gap-[var(--bh-button-gap-xs)] px-[var(--bh-button-xs-padding-x)] py-[var(--bh-button-sm-padding-y)] has-[>svg]:px-[var(--bh-button-xs-padding-x)]",
         sm: "h-[var(--bh-button-sm-height)] gap-[var(--bh-button-gap)] px-[var(--bh-button-sm-padding-x)] py-[var(--bh-button-sm-padding-y)] has-[>svg]:px-[var(--bh-button-sm-padding-x)]",
         default: "h-[var(--bh-button-md-height)] gap-[var(--bh-button-gap)] px-[var(--bh-button-md-padding-x)] py-[var(--bh-button-sm-padding-y)] has-[>svg]:px-[var(--bh-button-md-padding-x)]",
+        "icon-xs": "size-[var(--bh-button-xs-height)] gap-[var(--bh-space-none)] p-[var(--bh-space-none)]",
         "icon-sm": "size-[var(--bh-button-sm-height)] gap-[var(--bh-space-none)] p-[var(--bh-space-none)]",
         icon: "size-[var(--bh-button-md-height)] gap-[var(--bh-space-none)] p-[var(--bh-space-none)]",
       },
     },
     defaultVariants: {
       variant: "soft",
-      size: "default",
+      size: "sm",
     },
   }
 )
 
 const toolbarSearchVariants = cva(
-  "flex h-[var(--bh-input-lg-height)] max-w-full min-w-0 items-center gap-[var(--bh-input-content-gap)] rounded-[var(--bh-input-radius)] bg-[var(--bh-interactive-input-default)] px-[var(--bh-input-lg-padding-x)] text-[var(--bh-content-default)] shadow-[var(--shadow-input)] transition-[background-color,box-shadow] focus-within:shadow-[var(--shadow-input-focus-ring)] data-[disabled=true]:pointer-events-none data-[disabled=true]:bg-[var(--bh-interactive-input-disabled)] data-[disabled=true]:text-[var(--bh-content-disabled)]",
+  "flex max-w-full min-w-0 items-center gap-[var(--bh-input-content-gap)] rounded-[var(--bh-input-radius)] bg-[var(--bh-interactive-input-default)] text-[var(--bh-content-default)] shadow-[var(--shadow-input)] transition-[background-color,box-shadow] focus-within:shadow-[var(--shadow-input-focus-ring)] data-[disabled=true]:pointer-events-none data-[disabled=true]:bg-[var(--bh-interactive-input-disabled)] data-[disabled=true]:text-[var(--bh-content-disabled)]",
   {
     variants: {
+      density: {
+        compact: "h-[var(--bh-input-md-height)] px-[var(--bh-input-md-padding-x)]",
+        default: "h-[var(--bh-input-lg-height)] px-[var(--bh-input-lg-padding-x)]",
+        comfortable: "h-[var(--bh-input-comfortable-height)] px-[var(--bh-input-comfortable-padding-x)]",
+      },
       width: {
         compact: "w-[calc(var(--bh-input-width)/2)]",
         default: "w-[var(--bh-input-width)]",
@@ -104,15 +117,21 @@ const toolbarSearchVariants = cva(
       },
     },
     defaultVariants: {
+      density: "default",
       width: "default",
     },
   }
 )
 
 const toolbarSelectVariants = cva(
-  "inline-flex h-[var(--bh-input-lg-height)] max-w-full min-w-0 items-center justify-between gap-[var(--bh-space-md-8)] rounded-[var(--bh-input-radius)] bg-[var(--bh-interactive-input-default)] px-[var(--bh-select-trigger-padding-x)] text-start text-[length:var(--bh-text-body-md-regular-font-size)] font-[var(--bh-text-body-md-regular-font-weight)] leading-[var(--bh-text-body-md-regular-line-height)] tracking-[var(--bh-text-body-md-regular-letter-spacing)] text-[var(--bh-content-default)] shadow-[var(--shadow-select-trigger)] outline-none transition-[background-color,box-shadow] hover:bg-[var(--bh-bg-default-hover)] focus-visible:shadow-[var(--shadow-input-focus-ring)] disabled:pointer-events-none disabled:bg-[var(--bh-interactive-input-disabled)] disabled:text-[var(--bh-content-disabled)]",
+  "inline-flex max-w-full min-w-0 items-center justify-between gap-[var(--bh-space-md-8)] rounded-[var(--bh-input-radius)] bg-[var(--bh-interactive-input-default)] px-[var(--bh-select-trigger-padding-x)] text-start text-[length:var(--bh-text-body-md-regular-font-size)] font-[var(--bh-text-body-md-regular-font-weight)] leading-[var(--bh-text-body-md-regular-line-height)] tracking-[var(--bh-text-body-md-regular-letter-spacing)] text-[var(--bh-content-default)] shadow-[var(--shadow-select-trigger)] outline-none transition-[background-color,box-shadow] hover:bg-[var(--bh-bg-default-hover)] focus-visible:shadow-[var(--shadow-input-focus-ring)] disabled:pointer-events-none disabled:bg-[var(--bh-interactive-input-disabled)] disabled:text-[var(--bh-content-disabled)]",
   {
     variants: {
+      density: {
+        compact: "h-[var(--bh-input-md-height)]",
+        default: "h-[var(--bh-input-lg-height)]",
+        comfortable: "h-[var(--bh-input-comfortable-height)]",
+      },
       width: {
         compact: "w-[calc(var(--bh-select-width)/2)]",
         default: "w-[var(--bh-select-width)]",
@@ -121,6 +140,7 @@ const toolbarSelectVariants = cva(
       },
     },
     defaultVariants: {
+      density: "default",
       width: "compact",
     },
   }
@@ -201,20 +221,39 @@ const ToolbarSpacer = React.forwardRef<HTMLDivElement, ToolbarSpacerProps>(
 type ToolbarButtonProps = React.ComponentProps<"button"> &
   VariantProps<typeof toolbarButtonVariants> & {
     asChild?: boolean
+    density?: ControlDensity
   }
+
+type ToolbarButtonSize = NonNullable<
+  VariantProps<typeof toolbarButtonVariants>["size"]
+>
 
 const ToolbarButton = React.forwardRef<HTMLButtonElement, ToolbarButtonProps>(
   function ToolbarButton(
-    { className, variant, size, asChild = false, children, type = "button", ...props },
+    {
+      asChild = false,
+      children,
+      className,
+      density,
+      size,
+      type = "button",
+      variant,
+      ...props
+    },
     ref
   ) {
     const Comp = asChild ? Slot : "button"
+    const resolvedSize = resolveToolbarButtonSize(density, size)
 
     return (
       <Comp
+        data-density={density}
+        data-size={resolvedSize}
         data-slot="toolbar-button"
         ref={ref}
-        className={cn(toolbarButtonVariants({ variant, size, className }))}
+        className={cn(
+          toolbarButtonVariants({ variant, size: resolvedSize, className })
+        )}
         {...(!asChild ? { type } : {})}
         {...props}
       >
@@ -271,7 +310,7 @@ const ToolbarMoreButton = React.forwardRef<
   HTMLButtonElement,
   ToolbarMoreButtonProps
 >(function ToolbarMoreButton(
-  { label = "More actions", size = "icon", ...props },
+  { label = "More actions", size = "icon-sm", ...props },
   ref
 ) {
   return (
@@ -289,6 +328,8 @@ type ToolbarSearchProps = Omit<
     className?: string
     inputClassName?: string
     icon?: React.ReactNode
+    shortcutKeys?: readonly string[]
+    shortcutPlatform?: ShortcutPlatform
   }
 
 const ToolbarSearch = React.forwardRef<HTMLInputElement, ToolbarSearchProps>(
@@ -299,7 +340,10 @@ const ToolbarSearch = React.forwardRef<HTMLInputElement, ToolbarSearchProps>(
       icon,
       inputClassName,
       placeholder = "Search...",
+      shortcutKeys,
+      shortcutPlatform,
       type = "search",
+      density,
       width,
       ...props
     },
@@ -308,8 +352,9 @@ const ToolbarSearch = React.forwardRef<HTMLInputElement, ToolbarSearchProps>(
     return (
       <div
         data-disabled={disabled ? "true" : undefined}
+        data-density={density ?? "default"}
         data-slot="toolbar-search"
-        className={cn(toolbarSearchVariants({ width, className }))}
+        className={cn(toolbarSearchVariants({ density, width, className }))}
       >
         <span
           aria-hidden="true"
@@ -329,6 +374,13 @@ const ToolbarSearch = React.forwardRef<HTMLInputElement, ToolbarSearchProps>(
           type={type}
           {...props}
         />
+        {shortcutKeys?.length ? (
+          <KbdShortcut
+            disabled={disabled}
+            keys={shortcutKeys}
+            platform={shortcutPlatform}
+          />
+        ) : null}
       </div>
     )
   }
@@ -349,6 +401,7 @@ const ToolbarSelect = React.forwardRef<HTMLButtonElement, ToolbarSelectProps>(
       placeholder = "Select",
       type = "button",
       value,
+      density,
       width,
       ...props
     },
@@ -357,10 +410,11 @@ const ToolbarSelect = React.forwardRef<HTMLButtonElement, ToolbarSelectProps>(
     return (
       <button
         aria-haspopup="listbox"
+        data-density={density ?? "default"}
         data-slot="toolbar-select"
         ref={ref}
         type={type}
-        className={cn(toolbarSelectVariants({ width, className }))}
+        className={cn(toolbarSelectVariants({ density, width, className }))}
         {...props}
       >
         <span
@@ -415,16 +469,22 @@ const ToolbarBadge = React.forwardRef<HTMLSpanElement, ToolbarBadgeProps>(
   }
 )
 
-type ToolbarTextProps = React.ComponentProps<"span">
+type ToolbarTextProps = React.ComponentProps<"span"> & {
+  density?: ControlDensity
+}
 
 const ToolbarText = React.forwardRef<HTMLSpanElement, ToolbarTextProps>(
-  function ToolbarText({ className, ...props }, ref) {
+  function ToolbarText({ className, density = "default", ...props }, ref) {
     return (
       <span
         data-slot="toolbar-text"
+        data-density={density}
         ref={ref}
         className={cn(
-          "inline-flex h-[var(--bh-input-lg-height)] min-w-0 items-center text-[length:var(--bh-text-body-md-regular-font-size)] font-[var(--bh-text-body-md-regular-font-weight)] leading-[var(--bh-text-body-md-regular-line-height)] tracking-[var(--bh-text-body-md-regular-letter-spacing)] text-[var(--bh-content-subtle)]",
+          "inline-flex min-w-0 items-center text-[length:var(--bh-text-body-md-regular-font-size)] font-[var(--bh-text-body-md-regular-font-weight)] leading-[var(--bh-text-body-md-regular-line-height)] tracking-[var(--bh-text-body-md-regular-letter-spacing)] text-[var(--bh-content-subtle)]",
+          density === "compact" && "h-[var(--bh-input-md-height)]",
+          density === "default" && "h-[var(--bh-input-lg-height)]",
+          density === "comfortable" && "h-[var(--bh-input-comfortable-height)]",
           className
         )}
         {...props}
@@ -432,6 +492,17 @@ const ToolbarText = React.forwardRef<HTMLSpanElement, ToolbarTextProps>(
     )
   }
 )
+
+function resolveToolbarButtonSize(
+  density: ControlDensity | undefined,
+  size: ToolbarButtonSize | null | undefined
+): ToolbarButtonSize | null | undefined {
+  if (!density) return size
+  const iconOnly = size?.startsWith("icon") ?? false
+  if (density === "compact") return iconOnly ? "icon-xs" : "xs"
+  if (density === "default") return iconOnly ? "icon-sm" : "sm"
+  return iconOnly ? "icon" : "default"
+}
 
 export {
   Toolbar,
@@ -453,6 +524,7 @@ export {
   toolbarVariants,
 }
 export type {
+  ControlDensity,
   ToolbarBadgeProps,
   ToolbarButtonProps,
   ToolbarFilterButtonProps,

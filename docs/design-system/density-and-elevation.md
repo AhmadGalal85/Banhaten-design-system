@@ -2,9 +2,37 @@
 
 ## Density
 
-Banhaten does not expose a global density switch at launch. Component `size` variants are the supported density contract because a global scale can silently break touch targets, typography, and composed layouts. Use the documented `xs`, `sm`, `md`, `lg`, or component-specific size values; do not shrink components with local raw spacing.
+Banhaten exposes one semantic density contract for controls that must align in a
+product surface:
 
-If a future product needs compact mode, it must be introduced as a named token mode with minimum target-size and typography guardrails, then tested across every component and both directions.
+| Density | Height | Typical use |
+| --- | ---: | --- |
+| `compact` | 32px | Dense desktop tables and constrained toolbars |
+| `default` | 36px | Standard forms, search, filters, and actions |
+| `comfortable` | 40px | Prominent forms and less dense product areas |
+
+Use `density` when Input, Select, Date Picker, Button, Button Group, Segmented
+Control, or Toolbar controls sit in the same row. The semantic prop overrides
+the component's legacy `size` prop. Existing `size` values remain supported for
+compatibility and for component-specific variants outside the shared 32/36/40
+control family.
+
+```tsx
+<Input density="default" />
+<Select density="default" />
+<DatePicker density="default" />
+<Button density="default">Apply</Button>
+<ToggleGroup density="default" />
+```
+
+Do not align controls by adding raw `h-*`, padding, radius, or font-size
+utilities. Choose one semantic density at the containing form or toolbar and
+pass it to every control. Compact controls are intended for pointer-led desktop
+interfaces; products with touch requirements should prefer `comfortable` or
+provide a larger interaction target around the control.
+
+This is a component composition contract, not a global scale transform. It does
+not silently resize navigation, cards, typography, or unrelated layout spacing.
 
 ## Elevation
 

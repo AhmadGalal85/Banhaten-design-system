@@ -18,6 +18,125 @@ const backgroundIds = fs
   )
   .sort((left, right) => left.localeCompare(right))
 
+test.describe("control density and golden recipes", () => {
+  test.beforeEach(async ({ page }) => {
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, "platform", {
+        configurable: true,
+        value: "MacIntel",
+      })
+    })
+    await page.goto("/#toolbar")
+    await expect(
+      page.getByRole("heading", { level: 1, name: "Toolbar" })
+    ).toBeVisible()
+  })
+
+  test("keeps the full control family on the 32/36/40 contract", async ({
+    page,
+  }) => {
+    const expectedHeights = {
+      compact: 32,
+      default: 36,
+      comfortable: 40,
+    } as const
+    const selectors = {
+      button: '[data-slot="button"]',
+      date: "[data-date-picker-trigger]",
+      input: '[data-slot="input-surface"]',
+      search: '[data-slot="toolbar-search"]',
+      segmented: '[data-slot="segmented-control"]',
+      select: '[data-slot="select-trigger"]',
+    }
+
+    for (const [density, expectedHeight] of Object.entries(expectedHeights)) {
+      const row = page.locator(`[data-control-density-row="${density}"]`)
+      await expect(row).toBeVisible()
+
+      const heights = await row.evaluate((element, controlSelectors) =>
+        Object.fromEntries(
+          Object.entries(controlSelectors).map(([name, selector]) => {
+            const control = element.querySelector<HTMLElement>(selector)
+            if (!control) throw new Error(`Missing ${name} density control`)
+            return [name, control.getBoundingClientRect().height]
+          })
+        ), selectors)
+
+      for (const [name, height] of Object.entries(heights)) {
+        expect(
+          height,
+          `${density} ${name} must be ${expectedHeight}px`
+        ).toBeCloseTo(expectedHeight, 1)
+      }
+    }
+  })
+
+  test("critical recipe controls pass the text contrast gate", async ({ page }) => {
+    const results = await new AxeBuilder({ page })
+      .include('[data-recipe="collection-filter-bar"]')
+      .include('[data-recipe="results-toolbar"]')
+      .include("#control-density-contract")
+      .withRules(["color-contrast"])
+      .analyze()
+
+    expect(results.violations).toEqual([])
+  })
+
+  test("golden recipes inherit RTL and stay container-safe when narrow", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 760, height: 1000 })
+    await page.goto("/?dir=rtl#toolbar")
+    await expect(page.locator("html")).toHaveAttribute("dir", "rtl")
+
+    for (const selector of [
+      '[data-recipe="collection-filter-bar"]',
+      '[data-recipe="results-toolbar"]',
+    ]) {
+      const recipe = page.locator(selector)
+      await expect(recipe).toBeVisible()
+      const measurement = await recipe.evaluate((element) => ({
+        controlsContained: [...element.querySelectorAll<HTMLElement>("button, input")]
+          .filter((control) => control.getClientRects().length > 0)
+          .every((control) => {
+            const root = element.getBoundingClientRect()
+            const rect = control.getBoundingClientRect()
+            return rect.left >= root.left - 1 && rect.right <= root.right + 1
+          }),
+        direction: getComputedStyle(element).direction,
+        overflow: element.scrollWidth - element.clientWidth,
+      }))
+      expect(measurement.controlsContained).toBe(true)
+      expect(measurement.direction).toBe("rtl")
+      expect(measurement.overflow).toBeLessThanOrEqual(1)
+    }
+  })
+
+  test("golden recipes match their reviewed visual baselines", async ({ page }) => {
+    await expect(
+      page.locator("#toolbar-alternative-collection-filter-bar")
+    ).toHaveScreenshot("collection-filter-bar.png", {
+      animations: "disabled",
+      caret: "hide",
+      maxDiffPixelRatio: 0.01,
+    })
+    await expect(
+      page.locator("#toolbar-alternative-results-toolbar")
+    ).toHaveScreenshot("results-toolbar.png", {
+      animations: "disabled",
+      caret: "hide",
+      maxDiffPixelRatio: 0.01,
+    })
+    await expect(
+      page.locator("#toolbar-alternative-control-density-contract")
+    ).toHaveScreenshot("control-density-contract.png", {
+      animations: "disabled",
+      caret: "hide",
+      maxDiffPixelRatio: 0.01,
+    })
+  })
+})
+
 test.describe("alert", () => {
   test.beforeEach(async ({ page }) => {
     await page.goto("/#alert")
@@ -131,6 +250,24 @@ test.describe("popover", () => {
 })
 
 test.describe("documentation shell", () => {
+  test("keeps section anchors on the owning page without horizontal overflow", async ({
+    page,
+  }) => {
+    await page.goto("/#input")
+    await page.locator('a[href="#input-alternatives"]').first().click()
+
+    await expect(page).toHaveURL(/#input-alternatives$/)
+    await expect(
+      page.getByRole("heading", { level: 1, name: "Input" })
+    ).toBeVisible()
+    await expect(page.locator("#input-alternatives")).toBeVisible()
+
+    const overflow = await page.locator("#input-alternatives").evaluate(
+      (element) => element.scrollWidth - element.clientWidth
+    )
+    expect(overflow).toBeLessThanOrEqual(1)
+  })
+
   test("searches navigation and traps focus in Customize", async ({ page }) => {
     await page.goto("/#overview")
     const search = page.getByRole("searchbox", { name: "Search documentation" })
