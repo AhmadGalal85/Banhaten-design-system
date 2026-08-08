@@ -48,6 +48,9 @@ const ButtonComponentPage = React.lazy(async () => ({
 const ButtonGroupComponentPage = React.lazy(async () => ({
   default: (await import("../pages/ButtonGroupPage")).ButtonGroupPage,
 }))
+const SegmentedControlComponentPage = React.lazy(async () => ({
+  default: (await import("../pages/SegmentedControlPage")).SegmentedControlPage,
+}))
 const CardComponentPage = React.lazy(async () => ({
   default: (await import("../pages/CardPage")).CardPage,
 }))
@@ -265,6 +268,7 @@ const staticPageRoutes = {
   "button-group": ({ direction, tokens }) => (
     <ButtonGroupComponentPage direction={direction} tokens={tokens} />
   ),
+  "segmented-control": () => <SegmentedControlComponentPage />,
   toggle: ({ direction, tokens }) => (
     <ToggleComponentPage direction={direction} tokens={tokens} />
   ),

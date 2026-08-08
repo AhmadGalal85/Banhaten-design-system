@@ -1,0 +1,78 @@
+{
+  "description": "Content-width single or multiple selection control with semantic density, an optional non-interactive label segment, keyboard navigation, pressed states, and RTL support.",
+  "dependencies": {},
+  "registryDependencies": [
+    "button-group"
+  ],
+  "parts": [
+    "SegmentedControl",
+    "SegmentedControlItem",
+    "SegmentedControlLabel"
+  ],
+  "supportedExports": [
+    {
+      "source": "components/segmented-control.tsx",
+      "values": [
+        "SegmentedControl",
+        "SegmentedControlItem",
+        "SegmentedControlLabel"
+      ]
+    }
+  ],
+  "props": {
+    "density": {
+      "type": "\"compact\" | \"default\" | \"comfortable\"",
+      "default": "default",
+      "description": "Uses the shared 32px, 36px, or 40px control height contract."
+    },
+    "type": {
+      "type": "\"single\" | \"multiple\"",
+      "default": "single",
+      "description": "Controls whether one or multiple item values may be active."
+    },
+    "aria-label": {
+      "type": "string",
+      "default": null,
+      "description": "Required accessible name for the complete selection group."
+    }
+  },
+  "defaults": {
+    "densities": "default",
+    "selectionTypes": "single"
+  },
+  "densities": [
+    "compact",
+    "default",
+    "comfortable"
+  ],
+  "selectionTypes": [
+    "single",
+    "multiple"
+  ],
+  "recommendedFor": [
+    "Small mutually exclusive view, density, period, or display choices",
+    "Compact numeric choices with an optional visible label segment"
+  ],
+  "avoidWhen": [
+    "Long option labels or large option sets; use Select or Radio Group",
+    "Unrelated actions that do not represent one value"
+  ],
+  "recipes": [
+    "Cards per row",
+    "Results toolbar"
+  ],
+  "rtl": {
+    "inheritsDirection": true,
+    "keyboard": "Horizontal arrow navigation resolves computed direction through the underlying Toggle Group.",
+    "spacing": "Content-width items and logical dividers follow inherited direction without alternate markup."
+  },
+  "files": [
+    {
+      "source": "components/segmented-control.tsx",
+      "target": "{{ui}}/segmented-control.tsx"
+    }
+  ],
+  "examples": [
+    "examples/segmented-control-demo.tsx"
+  ]
+}

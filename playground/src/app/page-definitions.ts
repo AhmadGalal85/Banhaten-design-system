@@ -346,6 +346,15 @@ export const staticPageDefinitions = [
     label: "Button Group",
   },
   {
+    aliases: ["segment", "segmented", "view-switch", "density-switch"],
+    group: "Components",
+    href: "#segmented-control",
+    icon: SlidersHorizontalIcon,
+    id: "segmented-control",
+    kind: "component",
+    label: "Segmented Control",
+  },
+  {
     aliases: ["cards", "surface", "card-surface"],
     group: "Components",
     href: "#card",
