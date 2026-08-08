@@ -17,6 +17,10 @@
       {
         "source": "hooks/use-direction.ts",
         "target": "{{hooks}}/use-direction.ts"
+      },
+      {
+        "source": "guidance/USAGE.md",
+        "target": ".banhaten/USAGE.md"
       }
     ]
   },
@@ -716,6 +720,23 @@
           ]
         }
       ],
+      "props": {
+        "density": {
+          "type": "\"compact\" | \"default\" | \"comfortable\"",
+          "default": "comfortable",
+          "description": "Preferred cross-component sizing contract. Maps to legacy xs, sm, or default sizes while preserving icon-only sizing."
+        }
+      },
+      "defaults": {
+        "densities": "comfortable",
+        "variants": "default",
+        "sizes": "default"
+      },
+      "densities": [
+        "compact",
+        "default",
+        "comfortable"
+      ],
       "variants": [
         "default",
         "secondary",
@@ -738,6 +759,18 @@
         "icon",
         "icon-lg",
         "icon-xl"
+      ],
+      "recommendedFor": [
+        "Primary, secondary, quiet, and destructive actions",
+        "Actions aligned with fields through the semantic density prop"
+      ],
+      "avoidWhen": [
+        "Mutually exclusive value selection; use Segmented Control or Toggle Group",
+        "Navigation that should remain a semantic link"
+      ],
+      "recipes": [
+        "Results toolbar action",
+        "Collection filter reset"
       ],
       "rtl": {
         "inheritsDirection": true,
@@ -1087,7 +1120,7 @@
       ]
     },
     "button-group": {
-      "description": "Connected Button Group primitive with seven-item default and icon-only layouts, md/sm/xs size scale, reusable surface shadow, dividers, RTL-safe content spacing, native hover/focus/pressed styling, and active/disabled states.",
+      "description": "Connected Button Group and Toggle Group primitives with semantic control density, fixed or content-width items, reusable surface styling, RTL-safe spacing, and accessible pressed states.",
       "dependencies": {
         "@radix-ui/react-slot": "^1.2.3",
         "class-variance-authority": "^0.7.1"
@@ -1095,6 +1128,7 @@
       "parts": [
         "ButtonGroup",
         "ButtonGroupItem",
+        "ButtonGroupLabel",
         "ToggleGroup",
         "ToggleGroupItem"
       ],
@@ -1104,12 +1138,38 @@
           "values": [
             "ButtonGroup",
             "ButtonGroupItem",
+            "ButtonGroupLabel",
             "ToggleGroup",
             "ToggleGroupItem",
             "buttonGroupItemVariants",
+            "buttonGroupLabelVariants",
             "buttonGroupVariants"
           ]
         }
+      ],
+      "props": {
+        "density": {
+          "type": "\"compact\" | \"default\" | \"comfortable\"",
+          "default": "comfortable",
+          "description": "Preferred cross-component sizing contract. Maps to legacy xs, sm, or md group sizes."
+        },
+        "itemWidth": {
+          "type": "\"fixed\" | \"content\"",
+          "default": "fixed",
+          "description": "Uses the reviewed fixed matrix widths or lets each text item hug its content."
+        }
+      },
+      "defaults": {
+        "densities": "comfortable",
+        "modes": "default",
+        "sizes": "md",
+        "selectionTypes": "single",
+        "widths": "fixed"
+      },
+      "densities": [
+        "compact",
+        "default",
+        "comfortable"
       ],
       "modes": [
         "default",
@@ -1123,6 +1183,22 @@
       "selectionTypes": [
         "single",
         "multiple"
+      ],
+      "widths": [
+        "fixed",
+        "content"
+      ],
+      "recommendedFor": [
+        "Connected actions with a shared visual surface",
+        "Toggle groups that use the reviewed fixed item matrix"
+      ],
+      "avoidWhen": [
+        "Compact numeric or text choices that require a label segment; use Segmented Control",
+        "Unrelated actions that do not form one interaction set"
+      ],
+      "recipes": [
+        "Connected action group",
+        "Text formatting toggle group"
       ],
       "rtl": {
         "inheritsDirection": true,
@@ -1180,6 +1256,84 @@
         "--shadow-button-group",
         "--shadow-button-group-focus",
         "--shadow-component-default"
+      ]
+    },
+    "segmented-control": {
+      "description": "Content-width single or multiple selection control with semantic density, an optional non-interactive label segment, keyboard navigation, pressed states, and RTL support.",
+      "dependencies": {},
+      "registryDependencies": [
+        "button-group"
+      ],
+      "parts": [
+        "SegmentedControl",
+        "SegmentedControlItem",
+        "SegmentedControlLabel"
+      ],
+      "supportedExports": [
+        {
+          "source": "components/segmented-control.tsx",
+          "values": [
+            "SegmentedControl",
+            "SegmentedControlItem",
+            "SegmentedControlLabel"
+          ]
+        }
+      ],
+      "props": {
+        "density": {
+          "type": "\"compact\" | \"default\" | \"comfortable\"",
+          "default": "default",
+          "description": "Uses the shared 32px, 36px, or 40px control height contract."
+        },
+        "type": {
+          "type": "\"single\" | \"multiple\"",
+          "default": "single",
+          "description": "Controls whether one or multiple item values may be active."
+        },
+        "aria-label": {
+          "type": "string",
+          "default": null,
+          "description": "Required accessible name for the complete selection group."
+        }
+      },
+      "defaults": {
+        "densities": "default",
+        "selectionTypes": "single"
+      },
+      "densities": [
+        "compact",
+        "default",
+        "comfortable"
+      ],
+      "selectionTypes": [
+        "single",
+        "multiple"
+      ],
+      "recommendedFor": [
+        "Small mutually exclusive view, density, period, or display choices",
+        "Compact numeric choices with an optional visible label segment"
+      ],
+      "avoidWhen": [
+        "Long option labels or large option sets; use Select or Radio Group",
+        "Unrelated actions that do not represent one value"
+      ],
+      "recipes": [
+        "Cards per row",
+        "Results toolbar"
+      ],
+      "rtl": {
+        "inheritsDirection": true,
+        "keyboard": "Horizontal arrow navigation resolves computed direction through the underlying Toggle Group.",
+        "spacing": "Content-width items and logical dividers follow inherited direction without alternate markup."
+      },
+      "files": [
+        {
+          "source": "components/segmented-control.tsx",
+          "target": "{{ui}}/segmented-control.tsx"
+        }
+      ],
+      "examples": [
+        "examples/segmented-control-demo.tsx"
       ]
     },
     "toggle": {
@@ -2841,6 +2995,9 @@
         "class-variance-authority": "^0.7.1",
         "lucide-react": "^1.17.0"
       },
+      "registryDependencies": [
+        "kbd"
+      ],
       "parts": [
         "Toolbar",
         "ToolbarSection",
@@ -2878,6 +3035,27 @@
           ]
         }
       ],
+      "props": {
+        "density": {
+          "type": "\"compact\" | \"default\" | \"comfortable\"",
+          "default": "default",
+          "description": "Aligns Toolbar Search, Select, Text, and Button controls to the shared 32px, 36px, or 40px control contract."
+        },
+        "shortcutKeys": {
+          "type": "readonly string[]",
+          "default": null,
+          "description": "Adds shared, platform-aware Kbd keycaps to ToolbarSearch without rebuilding a shortcut badge locally."
+        }
+      },
+      "densities": [
+        "compact",
+        "default",
+        "comfortable"
+      ],
+      "defaults": {
+        "densities": "default",
+        "layouts": "inline"
+      },
       "styles": [
         "filter-fields",
         "filter-actions",
@@ -2898,6 +3076,19 @@
         "desktop",
         "mobile"
       ],
+      "recommendedFor": [
+        "Search, filter, selection, and results actions that share one horizontal or wrapping surface",
+        "Application recipes that need a single semantic control density"
+      ],
+      "avoidWhen": [
+        "Using ToolbarSelect as a complete select menu without application behavior",
+        "Applying unrelated custom heights or padding to individual toolbar children"
+      ],
+      "recipes": [
+        "Collection filter bar",
+        "Results toolbar",
+        "Search field with keyboard shortcut"
+      ],
       "rtl": {
         "inheritsDirection": true,
         "textAlignment": "Uses logical section layout and dir=\"auto\" labels so mixed English and Arabic filter text aligns naturally.",
@@ -2910,7 +3101,10 @@
         }
       ],
       "examples": [
-        "examples/toolbar-demo.tsx"
+        "examples/toolbar-demo.tsx",
+        "examples/collection-filter-bar-demo.tsx",
+        "examples/results-toolbar-demo.tsx",
+        "examples/control-density-contract-demo.tsx"
       ],
       "tokens": [
         "--bh-bg-brand-subtle",
@@ -2922,6 +3116,7 @@
         "--bh-border-disabled",
         "--bh-border-width-default",
         "--bh-button-gap",
+        "--bh-button-gap-xs",
         "--bh-button-icon-offset",
         "--bh-button-icon-size",
         "--bh-button-label-padding-x",
@@ -2930,6 +3125,8 @@
         "--bh-button-sm-height",
         "--bh-button-sm-padding-x",
         "--bh-button-sm-padding-y",
+        "--bh-button-xs-height",
+        "--bh-button-xs-padding-x",
         "--bh-content-brand-default",
         "--bh-content-default",
         "--bh-content-disabled",
@@ -2937,9 +3134,13 @@
         "--bh-content-on-brand",
         "--bh-content-subtle",
         "--bh-control-default",
+        "--bh-input-comfortable-height",
+        "--bh-input-comfortable-padding-x",
         "--bh-input-content-gap",
         "--bh-input-lg-height",
         "--bh-input-lg-padding-x",
+        "--bh-input-md-height",
+        "--bh-input-md-padding-x",
         "--bh-input-radius",
         "--bh-input-width",
         "--bh-interactive-brand-default",
@@ -3124,11 +3325,14 @@
       ]
     },
     "input": {
-      "description": "Figma-matched input field with labels, helper and error text, add-ons, shortcuts, tags, dropdown/button/quantity adornments, default and soft styles, md/lg sizes, and RTL states.",
+      "description": "Tokenized input field with semantic control density, labels, helper and error text, explicit icons, shared keyboard shortcuts, add-ons, tags, default and soft styles, and RTL states.",
       "dependencies": {
         "class-variance-authority": "^0.7.1",
         "lucide-react": "^1.17.0"
       },
+      "registryDependencies": [
+        "kbd"
+      ],
       "parts": [
         "Input"
       ],
@@ -3155,10 +3359,16 @@
         }
       ],
       "props": {
+        "density": {
+          "type": "\"compact\" | \"default\" | \"comfortable\"",
+          "default": "default",
+          "description": "Preferred cross-component sizing contract. Overrides the legacy size prop with 32px, 36px, or 40px control heights."
+        },
         "hasLeadingIcon": {
           "type": "boolean",
           "default": false,
-          "description": "Shows the default at-sign leading icon when no leadingIcon is supplied."
+          "description": "Deprecated compatibility alias for showAtSign.",
+          "deprecated": true
         },
         "leadingIcon": {
           "type": "React.ReactNode | false",
@@ -3168,14 +3378,48 @@
         "hasInformationIcon": {
           "type": "boolean",
           "default": false,
-          "description": "Shows the default information icon at the end of supported input kinds."
+          "description": "Deprecated compatibility alias for showInfo.",
+          "deprecated": true
         },
         "trailingIcon": {
           "type": "React.ReactNode | false",
           "default": null,
           "description": "Supplies and enables a custom trailing icon; false always removes the information slot."
+        },
+        "showAtSign": {
+          "type": "boolean",
+          "default": false,
+          "description": "Explicitly shows the semantic at-sign affordance when no leadingIcon is supplied."
+        },
+        "showInfo": {
+          "type": "boolean",
+          "default": false,
+          "description": "Explicitly shows the semantic information affordance when no trailingIcon is supplied."
+        },
+        "shortcutKeys": {
+          "type": "readonly string[]",
+          "default": "Mod,K",
+          "description": "Renders the shortcut kind with shared Kbd keycaps. Use Mod for a platform-aware primary modifier."
+        },
+        "shortcut": {
+          "type": "React.ReactNode",
+          "default": null,
+          "description": "Deprecated single-keycap escape hatch. Prefer shortcutKeys for a structured shortcut chord.",
+          "deprecated": true
         }
       },
+      "defaults": {
+        "densities": "default",
+        "kinds": "default",
+        "variants": "default",
+        "sizes": "lg",
+        "states": "default"
+      },
+      "densities": [
+        "compact",
+        "default",
+        "comfortable"
+      ],
       "kinds": [
         "default",
         "shortcut",
@@ -3196,13 +3440,28 @@
       ],
       "sizes": [
         "md",
-        "lg"
+        "lg",
+        "comfortable"
       ],
       "states": [
         "default",
         "filled",
         "error",
         "disabled"
+      ],
+      "recommendedFor": [
+        "Text, email, URL, number, and other native text-entry controls",
+        "Search fields when composed with an explicit search icon and shared shortcut keycaps"
+      ],
+      "avoidWhen": [
+        "Calendar date or date-range selection; use DatePicker or DateRangePicker",
+        "Bounded option selection; use Select or Autocomplete",
+        "Showing a generic icon by enabling a semantic icon boolean without choosing the icon"
+      ],
+      "recipes": [
+        "Labeled field with validation",
+        "Search field with keyboard shortcut",
+        "Collection filter bar"
       ],
       "rtl": {
         "inheritsDirection": true,
@@ -3237,6 +3496,8 @@
         "--bh-icon-stroke-225",
         "--bh-input-border",
         "--bh-input-chevron-size",
+        "--bh-input-comfortable-height",
+        "--bh-input-comfortable-padding-x",
         "--bh-input-content-gap",
         "--bh-input-helper-gap",
         "--bh-input-icon-size",
@@ -3251,8 +3512,6 @@
         "--bh-input-radius",
         "--bh-input-segment-gap",
         "--bh-input-segment-padding-x",
-        "--bh-input-shortcut-height",
-        "--bh-input-shortcut-padding-x",
         "--bh-input-stepper-icon-size",
         "--bh-input-stepper-width",
         "--bh-input-tag-height",
@@ -3265,11 +3524,6 @@
         "--bh-interactive-secondary-default",
         "--bh-interactive-secondary-disabled",
         "--bh-interactive-secondary-hover",
-        "--bh-radius-md-6",
-        "--bh-text-body-2xs-medium-font-size",
-        "--bh-text-body-2xs-medium-font-weight",
-        "--bh-text-body-2xs-medium-letter-spacing",
-        "--bh-text-body-2xs-medium-line-height",
         "--bh-text-body-md-regular-font-size",
         "--bh-text-body-md-regular-font-weight",
         "--bh-text-body-md-regular-letter-spacing",
@@ -3443,25 +3697,54 @@
       ]
     },
     "kbd": {
-      "description": "Keyboard hint primitive for shortcuts, command rows, and form help text with tokenized border, soft surface, and body-xs typography.",
+      "description": "Keyboard key and platform-aware shortcut primitives for search fields, command rows, and help text with shared tokenized surfaces.",
       "dependencies": {
         "class-variance-authority": "^0.7.1"
       },
       "parts": [
-        "Kbd"
+        "Kbd",
+        "KbdShortcut"
       ],
       "supportedExports": [
         {
           "source": "components/kbd.tsx",
           "values": [
             "Kbd",
+            "KbdShortcut",
             "kbdVariants"
           ]
         }
       ],
+      "props": {
+        "keys": {
+          "type": "readonly string[]",
+          "default": null,
+          "description": "Required by KbdShortcut. Each entry renders as its own keycap; use Mod for the platform primary modifier."
+        },
+        "platform": {
+          "type": "\"auto\" | \"mac\" | \"windows\" | \"linux\"",
+          "default": "auto",
+          "description": "Resolves Mod to Command on Apple platforms and Control elsewhere."
+        },
+        "disabled": {
+          "type": "boolean",
+          "default": false,
+          "description": "Uses disabled border, surface, content, and shadow tokens for shortcuts inside disabled controls."
+        }
+      },
       "sizes": [
         "sm",
         "md"
+      ],
+      "defaults": {
+        "sizes": "sm"
+      },
+      "recommendedFor": [
+        "Single keyboard keys",
+        "Multi-key shortcuts rendered as separate, consistently spaced keycaps"
+      ],
+      "avoidWhen": [
+        "Rendering an entire shortcut chord as one bespoke badge"
       ],
       "rtl": {
         "inheritsDirection": false,
@@ -3478,9 +3761,12 @@
       ],
       "tokens": [
         "--bh-border-default",
+        "--bh-border-disabled",
+        "--bh-content-disabled",
         "--bh-content-subtle",
         "--bh-font-family",
         "--bh-interactive-soft-default",
+        "--bh-interactive-soft-disabled",
         "--bh-radius-md-6",
         "--bh-space-5xl-24",
         "--bh-space-6xl-32",
@@ -3756,6 +4042,7 @@
         "--bh-input-otp-group-gap",
         "--bh-input-otp-separator-height",
         "--bh-input-otp-separator-width",
+        "--bh-input-otp-slot-comfortable-width",
         "--bh-input-otp-slot-gap",
         "--bh-input-otp-slot-lg-width",
         "--bh-input-otp-slot-md-width",
@@ -3775,7 +4062,7 @@
       ]
     },
     "select": {
-      "description": "Radix Select-backed, Figma-matched select field and menu item primitives with default and soft trigger styles, lg/md sizes, error/filled/disabled states, menu surface, checkbox and check selection, and item media for text, icons, avatars, company, payment, and status dots.",
+      "description": "Radix Select-backed field and menu primitives with semantic control density, default and soft trigger styles, error/filled/disabled states, checkbox and check selection, and rich item media.",
       "dependencies": {
         "@radix-ui/react-select": "^2.3.0",
         "class-variance-authority": "^0.7.1",
@@ -3830,6 +4117,11 @@
         }
       ],
       "props": {
+        "density": {
+          "type": "\"compact\" | \"default\" | \"comfortable\"",
+          "default": "default",
+          "description": "Preferred cross-component sizing contract. Overrides the legacy size prop with 32px, 36px, or 40px control heights."
+        },
         "hasInformationIcon": {
           "type": "boolean",
           "default": false,
@@ -3861,13 +4153,27 @@
           "description": "Uses the default expand chevron when omitted, accepts a replacement node, and hides the slot when false."
         }
       },
+      "defaults": {
+        "densities": "default",
+        "variants": "default",
+        "sizes": "lg",
+        "states": "default",
+        "itemTypes": "default",
+        "selectionTypes": "default"
+      },
+      "densities": [
+        "compact",
+        "default",
+        "comfortable"
+      ],
       "variants": [
         "default",
         "soft"
       ],
       "sizes": [
         "lg",
-        "md"
+        "md",
+        "comfortable"
       ],
       "states": [
         "default",
@@ -3886,6 +4192,19 @@
       "selectionTypes": [
         "default",
         "checkbox"
+      ],
+      "recommendedFor": [
+        "Bounded option sets where the complete list is available in a menu",
+        "Filter bars that need a fully functional selection control"
+      ],
+      "avoidWhen": [
+        "Free-form text entry; use Input",
+        "Searchable or very large option sets; use Autocomplete",
+        "Using ToolbarSelect as a functional replacement without wiring a menu"
+      ],
+      "recipes": [
+        "Labeled bounded selection",
+        "Collection filter bar"
       ],
       "rtl": {
         "inheritsDirection": true,
@@ -3982,6 +4301,7 @@
         "--bh-select-trigger-gap",
         "--bh-select-trigger-icon-color",
         "--bh-select-trigger-padding-x",
+        "--bh-select-trigger-padding-y-comfortable",
         "--bh-select-trigger-padding-y-lg",
         "--bh-select-trigger-padding-y-md",
         "--bh-select-trigger-radius",
@@ -4589,7 +4909,7 @@
       ]
     },
     "date-picker": {
-      "description": "Figma-matched Calendar, Range Calendar, Date Picker, and Date Range Picker suite with single, month/year, double calendar, preset list, open/closed, time row, range selection, and RTL use cases.",
+      "description": "Calendar, Range Calendar, Date Picker, and Date Range Picker suite with semantic trigger density, explicit calendar affordances, presets, time, range selection, and RTL support.",
       "dependencies": {
         "class-variance-authority": "^0.7.1",
         "lucide-react": "^1.17.0"
@@ -4641,6 +4961,32 @@
           ]
         }
       ],
+      "props": {
+        "density": {
+          "type": "\"compact\" | \"default\" | \"comfortable\"",
+          "default": "comfortable",
+          "description": "Aligns DatePicker and DateRangePicker triggers to the shared 32px, 36px, or 40px control contract."
+        },
+        "icon": {
+          "type": "React.ReactNode",
+          "default": "calendar",
+          "description": "Uses the calendar icon by default or accepts an explicit replacement node."
+        },
+        "triggerProps": {
+          "type": "React.ComponentProps<\"button\">",
+          "default": null,
+          "description": "Forwards accessible trigger attributes such as id and aria-label without replacing DatePicker geometry."
+        }
+      },
+      "defaults": {
+        "densities": "comfortable",
+        "states": "closed"
+      },
+      "densities": [
+        "compact",
+        "default",
+        "comfortable"
+      ],
       "modes": [
         "single-calendar",
         "single-month-year",
@@ -4653,6 +4999,17 @@
       "states": [
         "open",
         "closed"
+      ],
+      "recommendedFor": [
+        "Single date selection",
+        "Date-range filters with a calendar UI"
+      ],
+      "avoidWhen": [
+        "Building calendar fields from a generic Input and browser date affordances"
+      ],
+      "recipes": [
+        "Collection filter bar",
+        "Controlled date range"
       ],
       "rtl": {
         "inheritsDirection": true,
@@ -4683,6 +5040,8 @@
         "--bh-border-input",
         "--bh-border-subtle",
         "--bh-border-width-default",
+        "--bh-button-sm-height",
+        "--bh-button-xs-height",
         "--bh-content-brand-default",
         "--bh-content-brand-strong",
         "--bh-content-default",
@@ -4733,6 +5092,7 @@
         "--bh-space-lg-10",
         "--bh-space-md-8",
         "--bh-space-sm-6",
+        "--bh-space-xl-12",
         "--bh-space-xs-4",
         "--bh-space-xxs-2",
         "--bh-text-body-2xs-medium-font-size",

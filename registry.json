@@ -28,6 +28,11 @@
           "target": "@hooks/use-direction.ts"
         },
         {
+          "path": "registry/guidance/USAGE.md",
+          "type": "registry:file",
+          "target": ".banhaten/USAGE.md"
+        },
+        {
           "path": "registry/styles/globals.css",
           "type": "registry:style",
           "target": "app/globals.css"
@@ -261,7 +266,7 @@
       "name": "button-group",
       "type": "registry:component",
       "title": "Button Group",
-      "description": "Connected Button Group primitive with seven-item default and icon-only layouts, md/sm/xs size scale, reusable surface shadow, dividers, RTL-safe content spacing, native hover/focus/pressed styling, and active/disabled states.",
+      "description": "Connected Button Group and Toggle Group primitives with semantic control density, fixed or content-width items, reusable surface styling, RTL-safe spacing, and accessible pressed states.",
       "author": "Ahmad Galal",
       "registryDependencies": [
         "base"
@@ -275,6 +280,25 @@
           "path": "registry/components/button-group.tsx",
           "type": "registry:component",
           "target": "@ui/button-group.tsx"
+        }
+      ]
+    },
+    {
+      "name": "segmented-control",
+      "type": "registry:component",
+      "title": "Segmented Control",
+      "description": "Content-width single or multiple selection control with semantic density, an optional non-interactive label segment, keyboard navigation, pressed states, and RTL support.",
+      "author": "Ahmad Galal",
+      "registryDependencies": [
+        "base",
+        "button-group"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/segmented-control.tsx",
+          "type": "registry:component",
+          "target": "@ui/segmented-control.tsx"
         }
       ]
     },
@@ -630,7 +654,8 @@
       "description": "Figma Filter Toolbar primitive with eight filter/action styles, search fields, select triggers, icon actions, chips, selected-count badges, desktop/mobile wrapping, and RTL-safe composition.",
       "author": "Ahmad Galal",
       "registryDependencies": [
-        "base"
+        "base",
+        "kbd"
       ],
       "dependencies": [
         "@radix-ui/react-slot@^1.2.3",
@@ -671,10 +696,11 @@
       "name": "input",
       "type": "registry:component",
       "title": "Input",
-      "description": "Figma-matched input field with labels, helper and error text, add-ons, shortcuts, tags, dropdown/button/quantity adornments, default and soft styles, md/lg sizes, and RTL states.",
+      "description": "Tokenized input field with semantic control density, labels, helper and error text, explicit icons, shared keyboard shortcuts, add-ons, tags, default and soft styles, and RTL states.",
       "author": "Ahmad Galal",
       "registryDependencies": [
-        "base"
+        "base",
+        "kbd"
       ],
       "dependencies": [
         "class-variance-authority@^0.7.1",
@@ -740,7 +766,7 @@
       "name": "kbd",
       "type": "registry:component",
       "title": "Kbd",
-      "description": "Keyboard hint primitive for shortcuts, command rows, and form help text with tokenized border, soft surface, and body-xs typography.",
+      "description": "Keyboard key and platform-aware shortcut primitives for search fields, command rows, and help text with shared tokenized surfaces.",
       "author": "Ahmad Galal",
       "registryDependencies": [
         "base"
@@ -823,7 +849,7 @@
       "name": "select",
       "type": "registry:component",
       "title": "Select",
-      "description": "Radix Select-backed, Figma-matched select field and menu item primitives with default and soft trigger styles, lg/md sizes, error/filled/disabled states, menu surface, checkbox and check selection, and item media for text, icons, avatars, company, payment, and status dots.",
+      "description": "Radix Select-backed field and menu primitives with semantic control density, default and soft trigger styles, error/filled/disabled states, checkbox and check selection, and rich item media.",
       "author": "Ahmad Galal",
       "registryDependencies": [
         "base"
@@ -1001,7 +1027,7 @@
       "name": "date-picker",
       "type": "registry:component",
       "title": "Date Picker",
-      "description": "Figma-matched Calendar, Range Calendar, Date Picker, and Date Range Picker suite with single, month/year, double calendar, preset list, open/closed, time row, range selection, and RTL use cases.",
+      "description": "Calendar, Range Calendar, Date Picker, and Date Range Picker suite with semantic trigger density, explicit calendar affordances, presets, time, range selection, and RTL support.",
       "author": "Ahmad Galal",
       "registryDependencies": [
         "base",
