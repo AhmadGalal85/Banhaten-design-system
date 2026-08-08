@@ -24,6 +24,7 @@
       },
       "notes": [
         "Yellow remains in the historical source archive but is intentionally retired from the supported theme modes.",
+        "The default blue brand theme intentionally composes with the gray neutral scale so product surfaces stay achromatic while brand actions stay blue.",
         "Green and teal dark brand values preserve their reviewed values and use explicit derived aliases where the upstream palette alias was not value-accurate."
       ]
     },
@@ -59,6 +60,7 @@
         "fallback": "sans-serif"
       },
       "defaultTheme": "blue",
+      "defaultNeutralTheme": "gray",
       "defaultRadius": "default",
       "shadcnAliases": {
         "--background": "--bh-bg-default",

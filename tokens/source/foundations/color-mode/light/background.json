@@ -8,7 +8,7 @@
     },
     "bg/grouped": {
       "type": "color",
-      "value": "#F2F4F5",
+      "value": "#F5F5F5",
       "alias": "colors/neutral/100"
     },
     "bg/grouped-surface": {
@@ -18,42 +18,42 @@
     },
     "bg/default-hover": {
       "type": "color",
-      "value": "#F9FBFC",
+      "value": "#FAFAFA",
       "alias": "colors/neutral/50"
     },
     "bg/subtle": {
       "type": "color",
-      "value": "#F9FBFC",
+      "value": "#FAFAFA",
       "alias": "colors/neutral/50"
     },
     "bg/subtle-alpha": {
       "type": "color",
-      "value": "#F9FBFC",
+      "value": "#FAFAFA",
       "alias": "colors/neutral/50"
     },
     "bg/subtle-hover": {
       "type": "color",
-      "value": "#F2F4F5",
+      "value": "#F5F5F5",
       "alias": "colors/neutral/100"
     },
     "bg/muted": {
       "type": "color",
-      "value": "#F2F4F5",
+      "value": "#F5F5F5",
       "alias": "colors/neutral/100"
     },
     "bg/muted-hover": {
       "type": "color",
-      "value": "#EBEEF0",
+      "value": "#F0F0F0",
       "alias": "colors/neutral/200"
     },
     "bg/dim": {
       "type": "color",
-      "value": "#EBEEF0",
+      "value": "#F0F0F0",
       "alias": "colors/neutral/200"
     },
     "bg/dim-hover": {
       "type": "color",
-      "value": "#E6EBF0",
+      "value": "#EBEBEB",
       "alias": "colors/neutral/300"
     },
     "bg/raised": {
@@ -63,22 +63,22 @@
     },
     "bg/raised-subtle": {
       "type": "color",
-      "value": "#F9FBFC",
+      "value": "#FAFAFA",
       "alias": "colors/neutral/50"
     },
     "bg/raised-hover": {
       "type": "color",
-      "value": "#F9FBFC",
+      "value": "#FAFAFA",
       "alias": "colors/neutral/50"
     },
     "bg/disabled": {
       "type": "color",
-      "value": "#F9FBFC",
+      "value": "#FAFAFA",
       "alias": "colors/neutral/50"
     },
     "bg/inverse": {
       "type": "color",
-      "value": "#101B2E",
+      "value": "#1A1A1A",
       "alias": "colors/neutral/950"
     },
     "bg/backdrop": {
@@ -93,12 +93,12 @@
     },
     "bg/always-dark": {
       "type": "color",
-      "value": "#232F40",
+      "value": "#2E2E2E",
       "alias": "colors/neutral/900"
     },
     "bg/divider": {
       "type": "color",
-      "value": "rgb(55 83 122 / 0.13)",
+      "value": "rgb(0 0 0 / 0.1)",
       "alias": "colors/neutral alpha/300"
     },
     "bg/accent/red/subtle": {
@@ -388,27 +388,27 @@
     },
     "bg/neutral/subtle": {
       "type": "color",
-      "value": "rgb(88 123 140 / 0.1)",
+      "value": "rgb(0 0 0 / 0.06)",
       "alias": "colors/neutral alpha/100"
     },
     "bg/neutral/soft": {
       "type": "color",
-      "value": "rgb(88 123 140 / 0.13)",
+      "value": "rgb(0 0 0 / 0.08)",
       "alias": "colors/neutral alpha/200"
     },
     "bg/neutral/medium": {
       "type": "color",
-      "value": "#C3D0DE",
+      "value": "#BFBFBF",
       "alias": "colors/neutral/500"
     },
     "bg/neutral/default": {
       "type": "color",
-      "value": "#7F8C9E",
+      "value": "#8C8C8C",
       "alias": "colors/neutral/700"
     },
     "bg/neutral/bold": {
       "type": "color",
-      "value": "#4E596E",
+      "value": "#595959",
       "alias": "colors/neutral/800"
     }
   }

@@ -3,12 +3,12 @@
   "values": {
     "alpha/alpha-transparent-to-100": {
       "type": "color",
-      "value": "rgb(217 229 247 / 0.13)",
+      "value": "rgb(255 255 255 / 0.12)",
       "alias": "colors/neutral alpha dark/300"
     },
     "alpha/alpha-transparent-to-500": {
       "type": "color",
-      "value": "rgb(198 219 247 / 0.3)",
+      "value": "rgb(255 255 255 / 0.3)",
       "alias": "colors/neutral alpha dark/500"
     },
     "alpha/alpha-transparent": {

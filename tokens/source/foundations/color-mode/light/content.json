@@ -3,12 +3,12 @@
   "values": {
     "content/default": {
       "type": "color",
-      "value": "#101B2E",
+      "value": "#1A1A1A",
       "alias": "colors/neutral/950"
     },
     "content/subtle": {
       "type": "color",
-      "value": "#4E596E",
+      "value": "#595959",
       "alias": "colors/neutral/800"
     },
     "content/muted": {
@@ -18,7 +18,7 @@
     },
     "content/disabled": {
       "type": "color",
-      "value": "#ABB8C7",
+      "value": "#ADADAD",
       "alias": "colors/neutral/600"
     },
     "content/inverse": {
@@ -43,7 +43,7 @@
     },
     "content/on-light": {
       "type": "color",
-      "value": "#101B2E",
+      "value": "#1A1A1A",
       "alias": "colors/neutral/950"
     },
     "content/on-brand": {

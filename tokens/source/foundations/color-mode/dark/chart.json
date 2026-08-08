@@ -8,7 +8,7 @@
     },
     "chart/neutral/default": {
       "type": "color",
-      "value": "#2E3742",
+      "value": "#3B3B3B",
       "alias": "colors/neutral dark/400"
     },
     "chart/categorical/1": {

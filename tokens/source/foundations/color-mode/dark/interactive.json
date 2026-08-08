@@ -8,7 +8,7 @@
     },
     "interactive/brand/hover": {
       "type": "color",
-      "value": "#3276FF",
+      "value": "#2B6BED",
       "alias": "colors/brand/interactive/hover-dark"
     },
     "interactive/brand/pressed": {
@@ -18,47 +18,47 @@
     },
     "interactive/brand/disabled": {
       "type": "color",
-      "value": "rgb(195 216 247 / 0.09)",
+      "value": "rgb(255 255 255 / 0.08)",
       "alias": "colors/neutral alpha dark/100"
     },
     "interactive/secondary/default": {
       "type": "color",
-      "value": "rgb(195 216 247 / 0.05)",
+      "value": "rgb(255 255 255 / 0.05)",
       "alias": "colors/neutral alpha dark/50"
     },
     "interactive/secondary/hover": {
       "type": "color",
-      "value": "rgb(195 216 247 / 0.09)",
+      "value": "rgb(255 255 255 / 0.08)",
       "alias": "colors/neutral alpha dark/100"
     },
     "interactive/secondary/pressed": {
       "type": "color",
-      "value": "rgb(195 216 247 / 0.11)",
+      "value": "rgb(255 255 255 / 0.11)",
       "alias": "colors/neutral alpha dark/200"
     },
     "interactive/secondary/disabled": {
       "type": "color",
-      "value": "rgb(195 216 247 / 0.09)",
+      "value": "rgb(255 255 255 / 0.08)",
       "alias": "colors/neutral alpha dark/100"
     },
     "interactive/soft/default": {
       "type": "color",
-      "value": "rgb(195 216 247 / 0.09)",
+      "value": "rgb(255 255 255 / 0.08)",
       "alias": "colors/neutral alpha dark/100"
     },
     "interactive/soft/hover": {
       "type": "color",
-      "value": "rgb(195 216 247 / 0.11)",
+      "value": "rgb(255 255 255 / 0.11)",
       "alias": "colors/neutral alpha dark/200"
     },
     "interactive/soft/pressed": {
       "type": "color",
-      "value": "rgb(217 229 247 / 0.13)",
+      "value": "rgb(255 255 255 / 0.12)",
       "alias": "colors/neutral alpha dark/300"
     },
     "interactive/soft/disabled": {
       "type": "color",
-      "value": "rgb(195 216 247 / 0.09)",
+      "value": "rgb(255 255 255 / 0.08)",
       "alias": "colors/neutral alpha dark/100"
     },
     "interactive/ghost/default": {
@@ -68,17 +68,17 @@
     },
     "interactive/ghost/hover": {
       "type": "color",
-      "value": "rgb(195 216 247 / 0.05)",
+      "value": "rgb(255 255 255 / 0.05)",
       "alias": "colors/neutral alpha dark/50"
     },
     "interactive/ghost/pressed": {
       "type": "color",
-      "value": "rgb(195 216 247 / 0.09)",
+      "value": "rgb(255 255 255 / 0.08)",
       "alias": "colors/neutral alpha dark/100"
     },
     "interactive/ghost/active": {
       "type": "color",
-      "value": "rgb(195 216 247 / 0.09)",
+      "value": "rgb(255 255 255 / 0.08)",
       "alias": "colors/neutral alpha dark/100"
     },
     "interactive/ghost/disabled": {
@@ -93,12 +93,12 @@
     },
     "interactive/outlined/hover": {
       "type": "color",
-      "value": "rgb(195 216 247 / 0.05)",
+      "value": "rgb(255 255 255 / 0.05)",
       "alias": "colors/neutral alpha dark/50"
     },
     "interactive/outlined/pressed": {
       "type": "color",
-      "value": "rgb(195 216 247 / 0.09)",
+      "value": "rgb(255 255 255 / 0.08)",
       "alias": "colors/neutral alpha dark/100"
     },
     "interactive/outlined/disabled": {
@@ -123,7 +123,7 @@
     },
     "interactive/danger/disabled": {
       "type": "color",
-      "value": "rgb(195 216 247 / 0.09)",
+      "value": "rgb(255 255 255 / 0.08)",
       "alias": "colors/neutral alpha dark/100"
     },
     "interactive/danger/soft-default": {
@@ -143,42 +143,42 @@
     },
     "interactive/danger/soft-disabled": {
       "type": "color",
-      "value": "rgb(195 216 247 / 0.09)",
+      "value": "rgb(255 255 255 / 0.08)",
       "alias": "colors/neutral alpha dark/100"
     },
     "interactive/input/default": {
       "type": "color",
-      "value": "rgb(195 216 247 / 0.05)",
+      "value": "rgb(255 255 255 / 0.05)",
       "alias": "colors/neutral alpha dark/50"
     },
     "interactive/input/disabled": {
       "type": "color",
-      "value": "rgb(195 216 247 / 0.05)",
+      "value": "rgb(255 255 255 / 0.05)",
       "alias": "colors/neutral alpha dark/50"
     },
     "interactive/input/soft": {
       "type": "color",
-      "value": "rgb(195 216 247 / 0.09)",
+      "value": "rgb(255 255 255 / 0.08)",
       "alias": "colors/neutral alpha dark/100"
     },
     "interactive/input/soft-disabled": {
       "type": "color",
-      "value": "rgb(195 216 247 / 0.05)",
+      "value": "rgb(255 255 255 / 0.05)",
       "alias": "colors/neutral alpha dark/50"
     },
     "interactive/switch/default": {
       "type": "color",
-      "value": "rgb(195 216 247 / 0.23)",
+      "value": "rgb(255 255 255 / 0.19)",
       "alias": "colors/neutral alpha dark/400"
     },
     "interactive/switch/hover": {
       "type": "color",
-      "value": "rgb(198 219 247 / 0.3)",
+      "value": "rgb(255 255 255 / 0.3)",
       "alias": "colors/neutral alpha dark/500"
     },
     "interactive/switch/disabled": {
       "type": "color",
-      "value": "rgb(195 216 247 / 0.09)",
+      "value": "rgb(255 255 255 / 0.08)",
       "alias": "colors/neutral alpha dark/100"
     },
     "interactive/switch/handle": {
@@ -188,7 +188,7 @@
     },
     "interactive/switch/handle-disabled": {
       "type": "color",
-      "value": "rgb(217 229 247 / 0.13)",
+      "value": "rgb(255 255 255 / 0.12)",
       "alias": "colors/neutral alpha dark/300"
     },
     "interactive/switch/active": {
@@ -228,7 +228,7 @@
     },
     "interactive/table/header": {
       "type": "color",
-      "value": "rgb(195 216 247 / 0.05)",
+      "value": "rgb(255 255 255 / 0.05)",
       "alias": "colors/neutral alpha dark/50"
     },
     "interactive/indicator/default": {

@@ -3,22 +3,22 @@
   "values": {
     "border/default": {
       "type": "color",
-      "value": "rgb(22 64 112 / 0.15)",
+      "value": "rgb(0 0 0 / 0.14)",
       "alias": "colors/neutral alpha/400"
     },
     "border/subtle": {
       "type": "color",
-      "value": "rgb(55 83 122 / 0.13)",
+      "value": "rgb(0 0 0 / 0.1)",
       "alias": "colors/neutral alpha/300"
     },
     "border/strong": {
       "type": "color",
-      "value": "#4E596E",
+      "value": "#595959",
       "alias": "colors/neutral/800"
     },
     "border/disabled": {
       "type": "color",
-      "value": "rgb(88 123 140 / 0.13)",
+      "value": "rgb(0 0 0 / 0.08)",
       "alias": "colors/neutral alpha/200"
     },
     "border/focus": {
@@ -43,7 +43,7 @@
     },
     "border/input": {
       "type": "color",
-      "value": "rgb(22 64 112 / 0.15)",
+      "value": "rgb(0 0 0 / 0.14)",
       "alias": "colors/neutral alpha/400"
     },
     "border/accent/red/subtle": {
