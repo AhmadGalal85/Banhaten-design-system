@@ -31,6 +31,7 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 
 - Undefined token references, raw component values, inaccessible progress semantics, no-op controls, and the Arabic Pagination “Previous” label.
 - Documentation section anchors, narrow Input preview overflow, Popover arrow sizing, Slideout icon geometry, and playground bundle chunking.
+- High-severity playground advisories in Nano ID, PostCSS, and Undici through patched lockfile versions.
 
 ### Migration
 
