@@ -19,6 +19,7 @@ export type BreadcrumbItem = {
 
 export type BreadcrumbsProps = {
   "aria-label"?: string;
+  className?: string;
   dir?: "ltr" | "rtl" | "auto";
   iconOnly?: boolean;
   items: BreadcrumbItem[];
@@ -49,6 +50,7 @@ function visibleItems(
 
 export function Breadcrumbs({
   "aria-label": ariaLabel,
+  className,
   dir,
   iconOnly = false,
   items,
@@ -67,6 +69,7 @@ export function Breadcrumbs({
         `ds-breadcrumbs--${surfaceStyle}`,
         `ds-breadcrumbs--${separator}`,
         iconOnly && "ds-breadcrumbs--icon-only",
+        className,
       )}
       dir={dir}
     >

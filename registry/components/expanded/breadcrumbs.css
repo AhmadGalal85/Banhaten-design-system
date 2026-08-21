@@ -123,7 +123,7 @@
   display: block;
 }
 
-.ds-breadcrumbs[dir="rtl"] .ds-breadcrumbs__separator svg {
+.ds-breadcrumbs:dir(rtl) .ds-breadcrumbs__separator svg {
   transform: scaleX(-1);
 }
 

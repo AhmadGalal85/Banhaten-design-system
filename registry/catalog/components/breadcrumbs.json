@@ -1,6 +1,26 @@
 {
   "description": "Expanded breadcrumbs navigation with default, raised, icon, overflow, separator, and RTL variants.",
   "status": "expanded",
+  "variants": [
+    "default",
+    "raised"
+  ],
+  "states": [
+    "link",
+    "current",
+    "overflow"
+  ],
+  "modes": [
+    "text",
+    "icon-only",
+    "slash",
+    "chevron"
+  ],
+  "rtl": {
+    "inheritsDirection": true,
+    "layout": "The ordered trail follows inherited inline direction, and chevron separators mirror through :dir(rtl).",
+    "semantics": "The root is a named navigation landmark and the final or explicitly current item exposes aria-current=\"page\"."
+  },
   "dependencies": {
     "lucide-react": "^1.17.0"
   },
