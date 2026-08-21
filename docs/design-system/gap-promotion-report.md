@@ -2,7 +2,7 @@
 
 This file is generated from background scenario gap metadata. A candidate appears when the same normalized need occurs in at least three distinct backgrounds. Heuristics cover common shells, navigation, tables, steps, composers, timelines, assets, and elevation; use `promotionKey` on a gap when an explicit cross-background grouping is more accurate.
 
-Scanned 194 gaps across 36 backgrounds. Found 8 promotion candidates at the 3-background threshold.
+Scanned 100 gaps across 38 backgrounds. Found 4 promotion candidates at the 3-background threshold.
 
 ## Application/workspace shell
 
@@ -58,46 +58,6 @@ Backgrounds: `ai-growth-marketing`, `ai-node-detail`, `bauhow-room-planning`, `c
 | `shipment-list` | carrier brand mark (`shipment-carrier-brand-mark`) | icon asset | approximation |
 | `sku-management` | product and assistant icon set (`sku-product-icons`) | icon asset | approximation |
 
-## Sidebar navigation
-
-Key: `sidebar-navigation` · 11 backgrounds
-
-Backgrounds: `acme-finance-advisor`, `ai-growth-marketing`, `audit-log`, `bauhow-room-planning`, `data-source-browser`, `debt-payoff`, `marcohr-people`, `people-add-member`, `shipment-list`, `sku-management`, `stripe-demo-account`
-
-| Background | Gap | Kind | Status |
-| --- | --- | --- | --- |
-| `acme-finance-advisor` | compact app sidebar navigation (`acme-sidebar-navigation`) | component | missing |
-| `ai-growth-marketing` | report sidebar navigation (`report-sidebar-navigation`) | component | missing |
-| `audit-log` | audit sidebar navigation (`audit-sidebar-navigation`) | component | missing |
-| `bauhow-room-planning` | planning sidebar navigation (`room-planning-sidebar-navigation`) | component | missing |
-| `data-source-browser` | sidebar navigation with pinned list (`sidebar-navigation-with-pinned-list`) | component | missing |
-| `debt-payoff` | planning sidebar navigation (`planning-sidebar-navigation`) | component | missing |
-| `marcohr-people` | HR sidebar navigation (`marcohr-sidebar-navigation`) | component | missing |
-| `people-add-member` | HR sidebar navigation (`people-sidebar-navigation`) | component | missing |
-| `shipment-list` | shipment sidebar navigation (`shipment-sidebar-navigation`) | component | missing |
-| `sku-management` | cropped app sidebar navigation (`sku-sidebar-navigation`) | component | missing |
-| `stripe-demo-account` | payments sidebar navigation (`payments-sidebar-navigation`) | component | missing |
-
-## Data table pattern
-
-Key: `data-table-pattern` · 10 backgrounds
-
-Backgrounds: `audit-log`, `debt-payoff`, `inference-providers`, `marcohr-people`, `people-add-member`, `recent-orders`, `school-assignments`, `share-of-voice`, `sku-management`, `stripe-demo-account`
-
-| Background | Gap | Kind | Status |
-| --- | --- | --- | --- |
-| `audit-log` | audit activity table (`audit-activity-table`) | component | missing |
-| `debt-payoff` | debt table and pagination (`debt-table-and-pagination`) | component | approximation |
-| `inference-providers` | expandable provider configuration table (`expandable-provider-table`) | component | missing |
-| `marcohr-people` | employee policy table (`marcohr-employee-table`) | component | approximation |
-| `people-add-member` | people table with status rows (`people-table-and-status-rows`) | component | approximation |
-| `recent-orders` | orders table controls and rows (`orders-table-region`) | component | approximation |
-| `school-assignments` | assignments table (`assignments-table`) | component | missing |
-| `share-of-voice` | analytics table density (`share-of-voice-analytics-table`) | component | approximation |
-| `sku-management` | SKU data table and pagination (`sku-data-table`) | component | approximation |
-| `stripe-demo-account` | metric table cards (`metric-table-cards`) | component | approximation |
-| `stripe-demo-account` | sales tabs and table (`sales-tabs-and-table`) | component | approximation |
-
 ## Elevation/blur semantic effects
 
 Key: `elevation-effects` · 10 backgrounds
@@ -134,32 +94,6 @@ Backgrounds: `delivery-tracking`, `investor-profile`, `mcp-settings`, `profile-m
 | `remove-model` | user and provider avatar crops (`remove-model-provider-assets`) | image asset | approximation |
 | `school-assignments` | teacher avatar (`teacher-avatar`) | image asset | missing |
 | `stripe-demo-account` | Stripe mark and account avatar (`stripe-brand-and-avatar-assets`) | image asset | approximation |
-
-## Progress/step indicator
-
-Key: `progress-step-indicator` · 5 backgrounds
-
-Backgrounds: `accounting-workspace-setup`, `benefits-enrollment`, `mcp-settings`, `quran-audio-add-employee`, `refund-simulation`
-
-| Background | Gap | Kind | Status |
-| --- | --- | --- | --- |
-| `accounting-workspace-setup` | step progress indicator (`setup-progress-indicator`) | component | approximation |
-| `benefits-enrollment` | enrollment progress header (`enrollment-progress-header`) | component | missing |
-| `mcp-settings` | numbered setup steps (`numbered-setup-steps`) | component | missing |
-| `quran-audio-add-employee` | three-step employee progress indicator (`quran-audio-progress-stepper`) | component | approximation |
-| `refund-simulation` | refund progress timeline (`refund-progress-timeline`) | component | missing |
-
-## Composer pattern
-
-Key: `composer-pattern` · 3 backgrounds
-
-Backgrounds: `acme-finance-advisor`, `email-compose`, `order-shipment-timeline`
-
-| Background | Gap | Kind | Status |
-| --- | --- | --- | --- |
-| `acme-finance-advisor` | advisor prompt composer (`acme-advisor-composer`) | component | approximation |
-| `email-compose` | compose modal shell (`compose-modal-shell`) | layout/composition pattern | missing |
-| `order-shipment-timeline` | note composer (`note-composer`) | component | missing |
 
 ## Review rule
 
