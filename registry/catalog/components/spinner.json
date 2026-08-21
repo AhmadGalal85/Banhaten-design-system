@@ -18,6 +18,11 @@
     "steady",
     "dynamic"
   ],
+  "rtl": {
+    "inheritsDirection": true,
+    "motion": "Circular loading motion is direction-neutral; no icon or track mirroring is required.",
+    "semantics": "The indicator keeps the same accessible loading label in either direction; localize that label at the call site."
+  },
   "features": [
     "steady arc rotation",
     "dynamic arc length",
