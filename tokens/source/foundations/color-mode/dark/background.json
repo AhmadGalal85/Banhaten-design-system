@@ -146,6 +146,11 @@
       "value": "#3276FF",
       "alias": "blue/500"
     },
+    "bg/accent/blue/bold": {
+      "type": "color",
+      "value": "#245DED",
+      "alias": "blue/600"
+    },
     "bg/accent/golden/subtle": {
       "type": "color",
       "value": "rgb(229 171 8 / 0.1)",
@@ -270,6 +275,11 @@
       "type": "color",
       "value": "#F01071",
       "alias": "rose/500"
+    },
+    "bg/accent/rose/bold": {
+      "type": "color",
+      "value": "#D10A60",
+      "alias": "rose/600"
     },
     "bg/danger/subtle": {
       "type": "color",
