@@ -104,10 +104,12 @@ const pxSerializingStyleKeys = new Set([
   "width",
 ]);
 
-// CSS custom properties are not reliably supported inside media query
-// conditions, so breakpoint pixels stay literal and are documented at the site.
-function isApprovedMediaQueryBreakpoint(line) {
-  return line.trimStart().startsWith("@media ");
+// CSS custom properties are not reliably supported inside media or container
+// query conditions, so breakpoint values stay literal and are documented at
+// the declaration site.
+function isApprovedQueryBreakpoint(line) {
+  const trimmedLine = line.trimStart();
+  return trimmedLine.startsWith("@media ") || trimmedLine.startsWith("@container ");
 }
 
 // Custom properties injected at runtime rather than declared in CSS. These are
@@ -137,12 +139,12 @@ const checks = [
   {
     label: "raw length or duration",
     pattern: /(^|[^\w-])(?:[1-9]\d*|0?\.\d+)(?:px|rem|ms|s)\b/,
-    allowLine: isApprovedMediaQueryBreakpoint,
+    allowLine: isApprovedQueryBreakpoint,
   },
   {
     label: "raw Tailwind arbitrary length or duration",
     pattern: /_(?:[1-9]\d*|0?\.\d+)(?:px|rem|ms)\b/,
-    allowLine: isApprovedMediaQueryBreakpoint,
+    allowLine: isApprovedQueryBreakpoint,
   },
   {
     label: "raw opacity declaration",
