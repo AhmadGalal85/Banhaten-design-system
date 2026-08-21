@@ -47,8 +47,10 @@ export function SidebarDemo() {
           <SidebarMenuButton icon={<SettingsIcon />}>Admin</SidebarMenuButton>
         </SidebarFooter>
       </Sidebar>
-      <SidebarInset className="grid place-items-center bg-[var(--bh-bg-subtle)] p-[var(--bh-space-4xl-20)] text-sm text-[var(--bh-content-subtle)]">
-        App content
+      <SidebarInset asChild>
+        <div className="grid min-w-0 flex-1 place-items-center bg-[var(--bh-bg-subtle)] p-[var(--bh-space-4xl-20)] text-sm text-[var(--bh-content-subtle)]">
+          App content
+        </div>
       </SidebarInset>
     </SidebarProvider>
   )

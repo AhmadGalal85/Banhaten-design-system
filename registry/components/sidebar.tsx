@@ -34,7 +34,9 @@ type SidebarMenuButtonProps = React.ComponentProps<"button"> & {
 type SidebarToggleProps = React.ComponentProps<"button">
 type SidebarTriggerProps = SidebarToggleProps
 type SidebarRailProps = React.ComponentProps<"button">
-type SidebarInsetProps = React.ComponentProps<"main">
+type SidebarInsetProps = React.ComponentProps<"div"> & {
+  asChild?: boolean
+}
 
 const SidebarContext = React.createContext<SidebarContextValue | null>(null)
 
@@ -301,10 +303,12 @@ const SidebarRail = React.forwardRef<HTMLButtonElement, SidebarRailProps>(
   }
 )
 
-const SidebarInset = React.forwardRef<HTMLElement, SidebarInsetProps>(
-  function SidebarInset({ className, ...props }, ref) {
+const SidebarInset = React.forwardRef<HTMLDivElement, SidebarInsetProps>(
+  function SidebarInset({ asChild = false, className, ...props }, ref) {
+    const Comp = asChild ? Slot : "div"
+
     return (
-      <main
+      <Comp
         data-slot="sidebar-inset"
         ref={ref}
         className={cn("min-w-0 flex-1", className)}
