@@ -8,6 +8,7 @@ import {
   ChevronRightIcon,
   HomeIcon,
   Input,
+  ProgressSteps,
   React,
   SparklesIcon,
   Textarea,
@@ -173,18 +174,18 @@ function AccountingWorkspaceSetupScene({
             </span>
           </div>
 
-          <div
-            className="accounting-progress accounting-marker accounting-marker--approx"
-            data-gap="approximation"
-            data-gap-id="setup-progress-indicator"
-          >
-            <span>{copy.step}</span>
-            <div aria-hidden="true" className="accounting-progress__bars">
-              {Array.from({ length: 5 }).map((_, index) => (
-                <span data-active={index === 0 ? "true" : "false"} key={index} />
-              ))}
-            </div>
-          </div>
+          <ProgressSteps
+            activeIndex={0}
+            ariaLabel={copy.step}
+            className="accounting-progress"
+            classNames={{ track: "accounting-progress__bars" }}
+            dir={direction}
+            items={Array.from({ length: 5 }, (_, index) => ({
+              state: index === 0 ? "active" : "todo",
+            }))}
+            label={copy.step}
+            variant="bars"
+          />
         </header>
 
         <main className="accounting-workspace">

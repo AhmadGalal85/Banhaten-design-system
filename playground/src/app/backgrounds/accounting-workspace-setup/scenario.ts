@@ -25,14 +25,6 @@ export default defineBackgroundScenario({
         "The oversized rounded product frame, fixed topbar, gradient setup canvas, and dotted background treatment are a local background composition. This is marked red because the design system does not expose a reusable onboarding-workspace shell pattern.",
     },
     {
-      id: "setup-progress-indicator",
-      kind: "component",
-      severity: "approximation",
-      label: "step progress indicator",
-      detail:
-        "The centered step label and five rounded progress bars are composed from Banhaten spacing, radius, neutral, and brand tokens. It is close enough for this test and is marked purple rather than red.",
-    },
-    {
       id: "setup-form-step-card",
       kind: "layout/composition pattern",
       severity: "approximation",
