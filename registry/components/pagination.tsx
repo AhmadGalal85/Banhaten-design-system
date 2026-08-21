@@ -5,6 +5,8 @@ import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { useResolvedDirection } from "@/hooks/use-direction"
 
+import "./pagination.css"
+
 type PaginationType = "numeric" | "simple" | "summary"
 type PaginationVariant = "soft" | "ghost"
 type PaginationPage =
@@ -65,7 +67,7 @@ const arabicPaginationMessages: PaginationMessages = {
 
 const paginationVariants = cva(
   [
-    "flex max-w-full items-center",
+    "ds-pagination flex w-full max-w-full min-w-0 flex-wrap items-center",
     "text-[length:var(--bh-pagination-font-size)]",
     "leading-[var(--bh-pagination-line-height)]",
     "tracking-[var(--bh-pagination-letter-spacing)]",
@@ -74,11 +76,11 @@ const paginationVariants = cva(
     variants: {
       type: {
         numeric:
-          "w-[var(--bh-pagination-numeric-width)] justify-between gap-[var(--bh-pagination-root-gap)]",
+          "max-w-[var(--bh-pagination-numeric-width)] justify-between gap-[var(--bh-pagination-root-gap)]",
         simple:
-          "w-[var(--bh-pagination-simple-width)] justify-between gap-[var(--bh-pagination-root-gap)]",
+          "max-w-[var(--bh-pagination-simple-width)] justify-between gap-[var(--bh-pagination-root-gap)]",
         summary:
-          "w-[var(--bh-pagination-simple-width)] justify-between gap-[var(--bh-pagination-root-gap)]",
+          "max-w-[var(--bh-pagination-simple-width)] justify-between gap-[var(--bh-pagination-root-gap)]",
       },
       showCaption: {
         true: "",
@@ -321,7 +323,7 @@ const Pagination = React.forwardRef<HTMLElement, PaginationProps>(function Pagin
             />
             <div
               data-slot="pagination-pages"
-              className="flex shrink-0 items-center gap-[var(--bh-pagination-page-gap)]"
+              className="ds-pagination__pages flex min-w-0 shrink-0 items-center gap-[var(--bh-pagination-page-gap)]"
             >
               {pages.map((item, index) => (
                 <PaginationPageItem
@@ -381,7 +383,7 @@ function PaginationControls({
     <div
       data-slot="pagination-controls"
       className={cn(
-        "flex shrink-0 items-center",
+        "ds-pagination__controls flex max-w-full min-w-0 shrink-0 items-center",
         type === "numeric"
           ? "gap-[var(--bh-pagination-control-gap)]"
           : "gap-[var(--bh-pagination-action-gap)]"

@@ -36,12 +36,21 @@
   },
   "files": [
     {
+      "source": "components/pagination.css",
+      "target": "{{ui}}/pagination.css"
+    },
+    {
       "source": "components/pagination.tsx",
       "target": "{{ui}}/pagination.tsx"
     }
   ],
   "examples": [
     "examples/pagination-demo.tsx"
+  ],
+  "features": [
+    "container-aware compact numeric pages",
+    "contained horizontal control scrolling",
+    "wrapping captions and summaries"
   ],
   "tokens": [
     "--bh-border-brand-strong",

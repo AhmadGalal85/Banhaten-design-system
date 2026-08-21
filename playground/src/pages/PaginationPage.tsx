@@ -107,6 +107,7 @@ export function PaginationPage({
       anatomy={{
         description:
           "Measured from the nav root in its captioned configuration. The ICON run is the whole control cluster, which is where the 32px items and their gaps live.",
+        measureSelector: '[data-slot="pagination"]',
         options: [
           {
             id: "type",
@@ -126,10 +127,12 @@ export function PaginationPage({
           },
         ],
         render: (selection) => (
-          <Pagination
-            type={selection.type as PaginationType}
-            variant={selection.variant as PaginationVariant}
-          />
+          <div className="w-[var(--bh-pagination-numeric-width)]">
+            <Pagination
+              type={selection.type as PaginationType}
+              variant={selection.variant as PaginationVariant}
+            />
+          </div>
         ),
       }}
       alternatives={paginationAlternatives}
