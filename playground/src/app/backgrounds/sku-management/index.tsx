@@ -11,6 +11,7 @@ import {
   ChevronDownIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
+  DataTableSurface,
   FilterIcon,
   FolderIcon,
   Input,
@@ -22,6 +23,7 @@ import {
   SearchIcon,
   Select,
   SelectMenuItem,
+  Sidebar,
   SparklesIcon,
   Tag,
   TagIcon,
@@ -332,11 +334,9 @@ export function SkuManagementRtlBackground() {
 
 function SkuSideRail({ copy, rtl }: { copy: SkuCopy; rtl: boolean }) {
   return (
-    <aside
+    <Sidebar
       aria-label={copy.inventory}
-      className="sku-side-rail sku-management-gap"
-      data-gap="component"
-      data-gap-id="sku-sidebar-navigation"
+      className="sku-side-rail"
     >
       <div className="sku-rail-toolbar">
         <Button aria-label="Toggle sidebar" size="icon-xs" type="button" variant="ghost">
@@ -362,7 +362,7 @@ function SkuSideRail({ copy, rtl }: { copy: SkuCopy; rtl: boolean }) {
         <span>{copy.archive}</span>
         <MoreHorizontalIcon aria-hidden="true" />
       </div>
-    </aside>
+    </Sidebar>
   )
 }
 
@@ -370,9 +370,6 @@ function SkuTableWorkspace({ copy, rtl }: { copy: SkuCopy; rtl: boolean }) {
   return (
     <main
       className="sku-table-shell sku-management-gap"
-      data-gap="component"
-      data-gap-id="sku-table-workflow"
-      data-gap-severity="approximation"
     >
       <header className="sku-table-titlebar">
         <div className="sku-title-lockup">
@@ -467,13 +464,9 @@ function SkuTableWorkspace({ copy, rtl }: { copy: SkuCopy; rtl: boolean }) {
 
 function SkuDataTable({ copy, rtl }: { copy: SkuCopy; rtl: boolean }) {
   return (
-    <section
+    <DataTableSurface
       aria-label={copy.skus}
-      className="sku-data-table sku-management-gap"
-      data-gap="component"
-      data-gap-id="sku-data-table"
-      data-gap-severity="approximation"
-      role="table"
+      className="sku-data-table"
     >
       <div className="sku-table-head" role="row">
         <span role="columnheader">
@@ -545,7 +538,7 @@ function SkuDataTable({ copy, rtl }: { copy: SkuCopy; rtl: boolean }) {
           </div>
         </div>
       </footer>
-    </section>
+    </DataTableSurface>
   )
 }
 
@@ -554,8 +547,6 @@ function SkuAssistantPanel({ copy }: { copy: SkuCopy }) {
     <aside
       aria-label={copy.aiIntro}
       className="sku-ai-panel sku-management-gap"
-      data-gap="component"
-      data-gap-id="sku-ai-assistant-panel"
     >
       <header className="sku-ai-header">
         <Button aria-label="AI assistant" size="icon-sm" type="button" variant="soft">
