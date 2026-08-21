@@ -149,7 +149,6 @@ export function ActivityFeedItem({
   type = "caption",
 }: ActivityFeedItemProps) {
   const actionItems = actions === false || !hasActionButtons ? [] : (actions ?? []).slice(0, hasTwoActionButtons ? 2 : 1);
-  const rtl = dir === "rtl";
 
   const textParts = [
     label && <strong key="label">{label}</strong>,
@@ -162,10 +161,9 @@ export function ActivityFeedItem({
       className={classes(
         "ds-activity-feed-item",
         `ds-activity-feed-item--${type}`,
-        rtl ? "ds-activity-feed-item--rtl" : "ds-activity-feed-item--ltr",
         className,
       )}
-      dir={rtl ? "rtl" : "ltr"}
+      dir={dir}
     >
       <Indicator avatarAlt={avatarAlt} avatarSrc={avatarSrc} showLine={showLine} />
 
@@ -210,13 +208,11 @@ export function ActivityFeed({
   dir,
   items = [],
 }: ActivityFeedProps) {
-  const rtl = dir === "rtl";
-
   return (
     <section
       aria-label={ariaLabel}
-      className={classes("ds-activity-feed", rtl ? "ds-activity-feed--rtl" : "ds-activity-feed--ltr", className)}
-      dir={rtl ? "rtl" : "ltr"}
+      className={classes("ds-activity-feed", className)}
+      dir={dir}
     >
       {items.map((item, index) => (
         <ActivityFeedItem

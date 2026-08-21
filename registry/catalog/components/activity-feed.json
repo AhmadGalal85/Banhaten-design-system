@@ -1,6 +1,21 @@
 {
   "description": "Expanded activity feed composition with avatar indicators, status dots, captions, action buttons, slot rows, timestamps, links, and RTL copy.",
   "status": "expanded",
+  "variants": [
+    "caption",
+    "slot"
+  ],
+  "states": [
+    "default",
+    "with-status",
+    "with-link",
+    "with-actions"
+  ],
+  "rtl": {
+    "inheritsDirection": true,
+    "layout": "The feed and each item inherit direction; marker, copy, timestamps, links, and owned Button actions mirror through logical CSS.",
+    "textDirection": "Labels, captions, support text, and timestamps preserve their supplied content while the row aligns to the inherited direction."
+  },
   "registryDependencies": [
     "button"
   ],
