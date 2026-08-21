@@ -31,13 +31,6 @@ export default defineBackgroundScenario({
         "The reference uses larger rounded corners, layered hairline borders, and softer elevation than the current radius and shadow tokens provide. The red outer marks show this needs explicit production tokens.",
     },
     {
-      id: "profile-summary-card",
-      kind: "component",
-      label: "profile summary card",
-      detail:
-        "The Past Company, School, and AI Summary area is assembled locally from Banhaten typography, border, radius, and spacing tokens. A reusable profile-summary component is missing.",
-    },
-    {
       id: "avatar-artwork",
       kind: "image asset",
       label: "avatar artwork",

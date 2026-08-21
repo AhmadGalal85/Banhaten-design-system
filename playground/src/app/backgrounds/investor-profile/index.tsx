@@ -70,8 +70,6 @@ export function InvestorProfileBackground() {
 
           <div
             className="investor-summary-card investor-gap"
-            data-gap="component"
-            data-gap-id="profile-summary-card"
           >
             <dl className="investor-fact-grid">
               <InvestorFact
