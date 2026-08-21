@@ -19,7 +19,10 @@
   "features": [
     "vertical scrollbar",
     "horizontal scrollbar",
-    "viewport clipping"
+    "two-axis scrollbar composition",
+    "viewport clipping",
+    "keyboard-focusable viewport",
+    "viewportProps escape hatch"
   ],
   "rtl": {
     "inheritsDirection": true,
@@ -38,6 +41,7 @@
     "--bh-border-default",
     "--bh-radius-full",
     "--bh-space-lg-10",
-    "--bh-space-xxs-2"
+    "--bh-space-xxs-2",
+    "--shadow-component-focus-ring"
   ]
 }

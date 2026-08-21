@@ -8,11 +8,15 @@ Scroll Area wraps Radix ScrollArea with tokenized viewport, scrollbar, thumb, an
 <ScrollArea className="h-48">
   <div>Scrollable content</div>
 </ScrollArea>
+
+<ScrollArea className="h-48" orientation="both">
+  <div className="h-max w-max">Two-axis content</div>
+</ScrollArea>
 ```
 
 | Part | Purpose |
 | --- | --- |
-| `ScrollArea` | root and viewport |
+| `ScrollArea` | root and viewport; `orientation` accepts `vertical`, `horizontal`, or `both` |
 | `ScrollBar` | vertical or horizontal scrollbar |
 
 ## Token Contract
@@ -55,6 +59,6 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 | `supportedExports` | `components/scroll-area.tsx: ScrollArea, ScrollBar` |
 | `parts` | `ScrollArea`, `ScrollBar` |
 | `registryDependencies` | None |
-| `features` | `vertical scrollbar`, `horizontal scrollbar`, `viewport clipping` |
-| `tokens` | `--bh-border-default`, `--bh-radius-full`, `--bh-space-lg-10`, `--bh-space-xxs-2` |
+| `features` | `vertical scrollbar`, `horizontal scrollbar`, `two-axis scrollbar composition`, `viewport clipping`, `keyboard-focusable viewport`, `viewportProps escape hatch` |
+| `tokens` | `--bh-border-default`, `--bh-radius-full`, `--bh-space-lg-10`, `--bh-space-xxs-2`, `--shadow-component-focus-ring` |
 <!-- registry-contract:end -->

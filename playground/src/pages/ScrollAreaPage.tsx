@@ -1,7 +1,5 @@
-import * as ScrollAreaPrimitive from "@radix-ui/react-scroll-area"
-
 import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
-import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area"
+import { ScrollArea } from "@/components/ui/scroll-area"
 
 const activityItems = Array.from({ length: 12 }, (_, index) => index + 1)
 
@@ -90,12 +88,10 @@ const visibilityCode = `<div className="flex flex-wrap items-start gap-4">
   </ScrollArea>
 </div>`
 
-const horizontalCode = `import * as ScrollAreaPrimitive from "@radix-ui/react-scroll-area"
-
-import { ScrollBar } from "@/components/ui/scroll-area"
-
-<ScrollAreaPrimitive.Root className="relative w-full max-w-md overflow-hidden rounded-xl border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]">
-  <ScrollAreaPrimitive.Viewport className="size-full rounded-[inherit]">
+const horizontalCode = `<ScrollArea
+  className="relative w-full max-w-md overflow-hidden rounded-xl border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]"
+  orientation="horizontal"
+>
     <div className="flex w-max gap-3 p-4">
       {Array.from({ length: 10 }, (_, index) => (
         <div
@@ -106,13 +102,12 @@ import { ScrollBar } from "@/components/ui/scroll-area"
         </div>
       ))}
     </div>
-  </ScrollAreaPrimitive.Viewport>
-  <ScrollBar orientation="horizontal" />
-  <ScrollAreaPrimitive.Corner />
-</ScrollAreaPrimitive.Root>`
+</ScrollArea>`
 
-const bothAxesCode = `<ScrollAreaPrimitive.Root className="relative h-56 w-full max-w-md overflow-hidden rounded-xl border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]">
-  <ScrollAreaPrimitive.Viewport className="size-full rounded-[inherit]">
+const bothAxesCode = `<ScrollArea
+  className="relative h-56 w-full max-w-md overflow-hidden rounded-xl border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]"
+  orientation="both"
+>
     <div className="grid w-max gap-2 p-4">
       {Array.from({ length: 12 }, (_, row) => (
         <div key={row} className="flex gap-2">
@@ -127,11 +122,7 @@ const bothAxesCode = `<ScrollAreaPrimitive.Root className="relative h-56 w-full 
         </div>
       ))}
     </div>
-  </ScrollAreaPrimitive.Viewport>
-  <ScrollBar orientation="vertical" />
-  <ScrollBar orientation="horizontal" />
-  <ScrollAreaPrimitive.Corner />
-</ScrollAreaPrimitive.Root>`
+</ScrollArea>`
 
 const panelCode = `<div className="w-80 overflow-hidden rounded-xl border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]">
   <header className="border-b border-[var(--bh-border-subtle)] px-4 py-3 text-sm font-semibold">
@@ -301,55 +292,52 @@ const scrollAreaAlternatives: DocAlternative[] = [
     id: "horizontal",
     title: "Horizontal scrollbar",
     description:
-      "The `ScrollArea` wrapper mounts a vertical bar only, so a horizontal rail composes the exported `ScrollBar` onto the Radix root directly.",
+      "Set the owned `orientation` API to `horizontal`; consumers never need to reach through to the underlying vendor primitive.",
     code: horizontalCode,
     children: (
-      <ScrollAreaPrimitive.Root className="relative w-full max-w-md overflow-hidden rounded-xl border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]">
-        <ScrollAreaPrimitive.Viewport className="size-full rounded-[inherit]">
-          <div className="flex w-max gap-3 p-4">
-            {Array.from({ length: 10 }, (_, index) => (
-              <div
-                key={index}
-                className="grid h-24 w-32 shrink-0 place-items-center rounded-lg bg-[var(--bh-bg-neutral-subtle)] text-sm"
-              >
-                Card {index + 1}
-              </div>
-            ))}
-          </div>
-        </ScrollAreaPrimitive.Viewport>
-        <ScrollBar orientation="horizontal" />
-        <ScrollAreaPrimitive.Corner />
-      </ScrollAreaPrimitive.Root>
+      <ScrollArea
+        className="relative w-full max-w-md overflow-hidden rounded-xl border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]"
+        orientation="horizontal"
+      >
+        <div className="flex w-max gap-3 p-4">
+          {Array.from({ length: 10 }, (_, index) => (
+            <div
+              key={index}
+              className="grid h-24 w-32 shrink-0 place-items-center rounded-lg bg-[var(--bh-bg-neutral-subtle)] text-sm"
+            >
+              Card {index + 1}
+            </div>
+          ))}
+        </div>
+      </ScrollArea>
     ),
   },
   {
     id: "both-axes",
     title: "Both axes",
     description:
-      "Mounting both scrollbars plus the corner gives a two-axis viewport — the pattern for wide tables and boards inside a fixed shell.",
+      "The `both` orientation mounts both owned scrollbars and their corner — the pattern for wide tables and boards inside a fixed shell.",
     code: bothAxesCode,
     children: (
-      <ScrollAreaPrimitive.Root className="relative h-56 w-full max-w-md overflow-hidden rounded-xl border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]">
-        <ScrollAreaPrimitive.Viewport className="size-full rounded-[inherit]">
-          <div className="grid w-max gap-2 p-4">
-            {Array.from({ length: 12 }, (_, row) => (
-              <div key={row} className="flex gap-2">
-                {Array.from({ length: 6 }, (_, column) => (
-                  <div
-                    key={column}
-                    className="grid h-10 w-28 shrink-0 place-items-center rounded-lg bg-[var(--bh-bg-neutral-subtle)] text-sm"
-                  >
-                    R{row + 1}C{column + 1}
-                  </div>
-                ))}
-              </div>
-            ))}
-          </div>
-        </ScrollAreaPrimitive.Viewport>
-        <ScrollBar orientation="vertical" />
-        <ScrollBar orientation="horizontal" />
-        <ScrollAreaPrimitive.Corner />
-      </ScrollAreaPrimitive.Root>
+      <ScrollArea
+        className="relative h-56 w-full max-w-md overflow-hidden rounded-xl border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]"
+        orientation="both"
+      >
+        <div className="grid w-max gap-2 p-4">
+          {Array.from({ length: 12 }, (_, row) => (
+            <div key={row} className="flex gap-2">
+              {Array.from({ length: 6 }, (_, column) => (
+                <div
+                  key={column}
+                  className="grid h-10 w-28 shrink-0 place-items-center rounded-lg bg-[var(--bh-bg-neutral-subtle)] text-sm"
+                >
+                  R{row + 1}C{column + 1}
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+      </ScrollArea>
     ),
   },
   {
