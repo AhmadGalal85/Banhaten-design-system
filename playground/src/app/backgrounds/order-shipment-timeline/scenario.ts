@@ -24,27 +24,6 @@ export default defineBackgroundScenario({
         "The full-bleed cropped order-detail workspace is local to this test; the design system does not yet expose this background composition pattern.",
     },
     {
-      id: "collapsible-order-panels",
-      kind: "component",
-      label: "collapsible order panels",
-      detail:
-        "The item total, shipping, and fulfillment cards use local panel structure around existing table, badge, typography, radius, and shadow tokens.",
-    },
-    {
-      id: "shipment-selector-cards",
-      kind: "component",
-      label: "shipment selector cards",
-      detail:
-        "The All / Shipment 1 / Shipment 2 selector is a local segmented-card approximation and should become a production component before the red mark is removed.",
-    },
-    {
-      id: "note-composer",
-      kind: "component",
-      label: "note composer",
-      detail:
-        "Textarea and button primitives are used, but the combined note composer with an embedded send action is not available as a design-system component.",
-    },
-    {
       id: "vertical-shipment-timeline",
       kind: "layout/composition pattern",
       label: "vertical shipment timeline",

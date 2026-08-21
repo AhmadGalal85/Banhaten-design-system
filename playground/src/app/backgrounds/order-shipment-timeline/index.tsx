@@ -2,6 +2,7 @@ import {
   React,
   Badge,
   Button,
+  CardSurface,
   CalendarIcon,
   CheckIcon,
   ChevronDownIcon,
@@ -141,7 +142,6 @@ function OrderSummaryPanel() {
   return (
     <article
       className="shipment-panel shipment-panel--order shipment-missing"
-      data-gap-id="collapsible-order-panels"
     >
       <PanelChevron />
       <div className="shipment-order-table">
@@ -183,7 +183,6 @@ function ShippingPanel() {
   return (
     <article
       className="shipment-panel shipment-panel--shipping shipment-missing"
-      data-gap-id="collapsible-order-panels"
     >
       <PanelChevron />
       <div>
@@ -204,7 +203,6 @@ function FulfillmentPanel() {
   return (
     <article
       className="shipment-panel shipment-panel--fulfillment shipment-missing"
-      data-gap-id="collapsible-order-panels"
     >
       <PanelChevron />
       <div className="shipment-fulfillment-meta">
@@ -271,26 +269,38 @@ function ShipmentTimelinePanel() {
   return (
     <aside className="shipment-timeline-panel">
       <h3>Timeline</h3>
-      <div className="shipment-selector-row" data-gap-id="shipment-selector-cards">
-        <button
+      <div className="shipment-selector-row">
+        <Button
           aria-pressed="true"
           className="shipment-selector-card shipment-missing"
+          size="lg"
           type="button"
+          variant="outline"
         >
           <strong>All</strong>
           <span>2 shipments</span>
-        </button>
-        <button className="shipment-selector-card shipment-missing" type="button">
+        </Button>
+        <Button
+          className="shipment-selector-card shipment-missing"
+          size="lg"
+          type="button"
+          variant="outline"
+        >
           <strong>Shipment 1</strong>
           <span>Est. dispatch: Today</span>
-        </button>
-        <button className="shipment-selector-card shipment-missing" type="button">
+        </Button>
+        <Button
+          className="shipment-selector-card shipment-missing"
+          size="lg"
+          type="button"
+          variant="outline"
+        >
           <strong>Shipment 2</strong>
           <span>Est. dispatch: Tomorrow</span>
-        </button>
+        </Button>
       </div>
 
-      <div className="shipment-note-shell shipment-missing" data-gap-id="note-composer">
+      <CardSurface className="shipment-note-shell">
         <Textarea
           aria-label="Add shipment note"
           className="shipment-note-textarea-root"
@@ -305,7 +315,7 @@ function ShipmentTimelinePanel() {
         <Button aria-label="Send note" size="icon-sm" variant="soft">
           <SendIcon />
         </Button>
-      </div>
+      </CardSurface>
 
       <div
         className="shipment-timeline shipment-missing"
