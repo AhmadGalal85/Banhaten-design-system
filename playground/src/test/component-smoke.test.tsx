@@ -40,6 +40,7 @@ import {
   ToggleGroupItem,
 } from "@/components/ui/button-group"
 import {
+  arabicCarouselMessages,
   Carousel,
   CarouselContent,
   CarouselItem,
@@ -67,6 +68,7 @@ import {
   CommandInput,
   CommandItem,
   CommandList,
+  CommandSeparator,
   CommandShortcut,
 } from "@/components/ui/command"
 import {
@@ -114,6 +116,7 @@ import { Label } from "@/components/ui/label"
 import {
   MenuPreview,
   MenuItem,
+  MenuItemSwitch,
   MenuLabel,
   MenuProgress,
   MenuSeparator,
@@ -165,7 +168,7 @@ import {
   ResizablePanelGroup,
 } from "@/components/ui/resizable"
 import { ScrollArea } from "@/components/ui/scroll-area"
-import { Select, SelectMenuItem, SelectTrigger } from "@/components/ui/select"
+import { Select, SelectMenu, SelectMenuItem, SelectTrigger } from "@/components/ui/select"
 import {
   Sheet,
   SheetBody,
@@ -1706,6 +1709,352 @@ it("inherits and reacts to the nearest direction boundary in RadioCard", async (
     expect(card).toHaveAttribute("dir", "ltr")
     expect(card).toHaveAttribute("data-direction", "ltr")
   })
+})
+
+it("preserves required Select combobox state while closed and open", async () => {
+  render(
+    <Select label="Owner" value="Ahmed Galal">
+      <SelectMenuItem label="Ahmed Galal" value="ahmed" />
+      <SelectMenuItem label="Nora Ali" value="nora" />
+    </Select>
+  )
+
+  const trigger = screen.getByRole("combobox", { name: "Owner" })
+  expect(trigger).toHaveAttribute("aria-expanded", "false")
+
+  fireEvent.click(trigger)
+  await waitFor(() => expect(trigger).toHaveAttribute("aria-expanded", "true"))
+  expect(document.getElementById(trigger.getAttribute("aria-controls") ?? "")).toBeTruthy()
+})
+
+it("renders a matching panel for the selected shorthand Tabs trigger", () => {
+  render(<Tabs ariaLabel="Workspace views" items={["Overview", "Tokens", "Components"]} />)
+
+  const tab = screen.getByRole("tab", { name: "Overview", selected: true })
+  const panelId = tab.getAttribute("aria-controls")
+  expect(panelId).toBeTruthy()
+  expect(document.getElementById(panelId ?? "")).toHaveAttribute(
+    "aria-labelledby",
+    tab.id
+  )
+})
+
+it("keeps Command separators presentational inside its listbox", () => {
+  const { container } = render(
+    <Command>
+      <CommandList>
+        <CommandGroup>
+          <CommandItem>First</CommandItem>
+        </CommandGroup>
+        <CommandSeparator />
+        <CommandGroup>
+          <CommandItem>Second</CommandItem>
+        </CommandGroup>
+      </CommandList>
+    </Command>
+  )
+
+  expect(container.querySelector('[data-slot="command-separator"]')).toHaveAttribute(
+    "role",
+    "presentation"
+  )
+})
+
+it("keeps Command listbox internals valid when no results are available", async () => {
+  const { container } = render(
+    <Command>
+      <CommandList>
+        <CommandEmpty>No results</CommandEmpty>
+      </CommandList>
+    </Command>
+  )
+
+  await waitFor(() => {
+    expect(container.querySelector("[cmdk-list-sizer]")).toHaveAttribute(
+      "role",
+      "presentation"
+    )
+    expect(screen.getByRole("option", { name: "No results" })).toHaveAttribute(
+      "aria-disabled",
+      "true"
+    )
+  })
+  expect(screen.getByRole("option", { name: "No results" })).toHaveAttribute(
+    "aria-selected",
+    "false"
+  )
+})
+
+it("gives standalone Select menus a name and listbox-compatible selection semantics", () => {
+  const { container } = render(
+    <SelectMenu>
+      <SelectMenuItem label="Ahmed Galal" selected selectionType="checkbox" />
+    </SelectMenu>
+  )
+
+  expect(screen.getByRole("listbox", { name: "Options" })).toBeInTheDocument()
+  expect(screen.getByRole("option", { name: "Ahmed Galal" })).toHaveAttribute(
+    "aria-selected",
+    "true"
+  )
+  expect(screen.getByRole("option", { name: "Ahmed Galal" })).not.toHaveAttribute(
+    "aria-checked"
+  )
+  expect(container.querySelector('[data-slot="select-menu-list"]')).toHaveAttribute(
+    "role",
+    "presentation"
+  )
+})
+
+it("exposes switch menu items and progress through their owning semantics", () => {
+  render(
+    <MenuPreview aria-label="Preferences">
+      <MenuItem>
+        Email updates
+        <MenuItemSwitch active />
+      </MenuItem>
+      <MenuItem kind="progress">
+        <MenuProgress label="Syncing" showSpinner={false} value={65} />
+      </MenuItem>
+    </MenuPreview>
+  )
+
+  expect(
+    screen.getByRole("menuitemcheckbox", { name: "Email updates" })
+  ).toHaveAttribute("aria-checked", "true")
+  expect(screen.getByRole("progressbar", { name: "Syncing" })).toHaveAttribute(
+    "aria-valuenow",
+    "65"
+  )
+  expect(document.querySelector('[data-slot="menu-item-switch"]')).toHaveAttribute(
+    "aria-hidden",
+    "true"
+  )
+})
+
+it("gives Carousel a localized named landmark and role description", () => {
+  const { rerender } = render(
+    <Carousel>
+      <CarouselContent>
+        <CarouselItem>Featured story</CarouselItem>
+      </CarouselContent>
+    </Carousel>
+  )
+
+  expect(screen.getByRole("region", { name: "Carousel" })).toHaveAttribute(
+    "aria-roledescription",
+    "carousel"
+  )
+
+  rerender(
+    <Carousel messages={arabicCarouselMessages}>
+      <CarouselContent>
+        <CarouselItem>قصة مميزة</CarouselItem>
+      </CarouselContent>
+    </Carousel>
+  )
+  expect(screen.getByRole("region", { name: "عارض الشرائح" })).toHaveAttribute(
+    "aria-roledescription",
+    "عارض شرائح"
+  )
+})
+
+it("keeps locally scrollable component surfaces keyboard reachable", () => {
+  const { container } = render(
+    <>
+      <ButtonGroup>
+        <ButtonGroupItem>Day</ButtonGroupItem>
+      </ButtonGroup>
+      <ActivityHeatmap ariaLabel="Contribution activity" items={[]} />
+      <ExpandedTable columns={tableColumns} rows={tableRows} />
+    </>
+  )
+
+  expect(container.querySelector('[data-slot="button-group"]')).toHaveAttribute(
+    "tabindex",
+    "0"
+  )
+  expect(screen.getByRole("img", { name: "Contribution activity" })).toHaveAttribute(
+    "tabindex",
+    "0"
+  )
+  expect(screen.getByLabelText("Scrollable table")).toHaveAttribute("tabindex", "0")
+})
+
+it("uses list semantics only when Timeline owns its items", () => {
+  const { container, rerender } = render(<TimelineItem label="Standalone event" />)
+
+  expect(container.querySelector(".ds-timeline-item")).not.toHaveAttribute("role")
+
+  rerender(<Timeline steps={[{ label: "Owned event" }]} />)
+  expect(screen.getByRole("listitem")).toHaveTextContent("Owned event")
+})
+
+it("uses an explicit heading level and opt-in main landmark for PageHeader and SidebarInset", () => {
+  const { rerender } = render(<PageHeader title="Projects" tabs={false} />)
+
+  expect(screen.getByRole("heading", { level: 1, name: "Projects" })).toBeInTheDocument()
+
+  rerender(<PageHeader headingLevel={4} title="Projects" tabs={false} />)
+  expect(screen.getByRole("heading", { level: 4, name: "Projects" })).toBeInTheDocument()
+
+  rerender(<SidebarInset>Workspace</SidebarInset>)
+  expect(screen.queryByRole("main")).not.toBeInTheDocument()
+  expect(document.querySelector('[data-slot="sidebar-inset"]')?.tagName).toBe("DIV")
+
+  rerender(
+    <SidebarInset asChild>
+      <main>Workspace</main>
+    </SidebarInset>
+  )
+  expect(screen.getByRole("main")).toHaveTextContent("Workspace")
+})
+
+it("makes resizable panel overflow content focusable by default", () => {
+  const { container } = render(
+    <ResizablePanelGroup className="h-24" direction="horizontal">
+      <ResizablePanel defaultSize={60}>Preview</ResizablePanel>
+      <ResizableHandle />
+      <ResizablePanel defaultSize={40}>Details</ResizablePanel>
+    </ResizablePanelGroup>
+  )
+
+  const panelContents = container.querySelectorAll(
+    '[data-slot="resizable-panel-content"]'
+  )
+  expect(panelContents).toHaveLength(2)
+  for (const content of panelContents) {
+    expect(content).toHaveAttribute("tabindex", "0")
+  }
+})
+
+it("only describes Field controls with mounted description and error nodes", async () => {
+  function FieldFixture({ description, error }: { description?: boolean; error?: boolean }) {
+    return (
+      <Field invalid={error}>
+        <FieldLabel>Email</FieldLabel>
+        <FieldControl>
+          <Input />
+        </FieldControl>
+        {description ? <FieldDescription>We never share your email.</FieldDescription> : null}
+        {error ? <FieldError>Enter a valid email.</FieldError> : null}
+      </Field>
+    )
+  }
+
+  const { rerender } = render(<FieldFixture />)
+  const control = screen.getByRole("textbox", { name: "Email" })
+  expect(control).not.toHaveAttribute("aria-describedby")
+
+  rerender(<FieldFixture description />)
+  await waitFor(() => {
+    const description = screen.getByText("We never share your email.")
+    expect(control).toHaveAttribute("aria-describedby", description.id)
+  })
+
+  rerender(<FieldFixture description error />)
+  await waitFor(() => {
+    const description = screen.getByText("We never share your email.")
+    const error = screen.getByText("Enter a valid email.")
+    expect(control.getAttribute("aria-describedby")?.split(" ")).toEqual([
+      description.id,
+      error.id,
+    ])
+  })
+
+  rerender(<FieldFixture />)
+  await waitFor(() => expect(control).not.toHaveAttribute("aria-describedby"))
+})
+
+it("makes ScrollArea viewports keyboard reachable and configurable", () => {
+  const { container, rerender } = render(
+    <ScrollArea className="h-16 w-16">
+      <div className="h-64">Scrollable content</div>
+    </ScrollArea>
+  )
+
+  expect(container.querySelector('[data-slot="scroll-area-viewport"]')).toHaveAttribute(
+    "tabindex",
+    "0"
+  )
+
+  rerender(
+    <ScrollArea viewportProps={{ "aria-label": "Release notes", tabIndex: -1 }}>
+      Content
+    </ScrollArea>
+  )
+  expect(
+    screen.getByLabelText("Release notes")
+  ).toHaveAttribute("tabindex", "-1")
+})
+
+it("uses valid image semantics when Avatar receives an accessible label", () => {
+  render(
+    <Avatar aria-label="Ahmed Galal" size="sm">
+      <AvatarFallback>AG</AvatarFallback>
+    </Avatar>
+  )
+
+  expect(screen.getByRole("img", { name: "Ahmed Galal" })).toBeInTheDocument()
+})
+
+it("names expanded Table progress meters", () => {
+  render(<ExpandedTable columns={tableColumns} rows={tableRows.slice(0, 1)} />)
+
+  expect(screen.getByRole("progressbar", { name: "86%" })).toBeInTheDocument()
+})
+
+it("defines Slideout as a named presentational region with owned actions", () => {
+  const { container } = render(
+    <Slideout
+      actionLabel="Reset"
+      closeLabel="Close"
+      primaryActionLabel="Apply"
+      secondaryActionLabel="Cancel"
+      title="Filters"
+    >
+      Filter content
+    </Slideout>
+  )
+
+  expect(screen.queryByRole("dialog")).not.toBeInTheDocument()
+  expect(screen.getByRole("region", { name: "Filters" })).toBeInTheDocument()
+  for (const button of screen.getAllByRole("button")) {
+    expect(button).toHaveAttribute("data-slot", "button")
+  }
+  expect(container.querySelectorAll("button")).toHaveLength(4)
+})
+
+it("keeps expanded components inside an inherited RTL boundary", () => {
+  const { container } = render(
+    <div dir="rtl">
+      <ActivityFeed ariaLabel="النشاط" items={[]} />
+      <Banner ariaLabel="إعلان" title="عنوان" />
+      <Breadcrumbs aria-label="المسار" items={[{ label: "الرئيسية", current: true }]} />
+      <FileUpload files={[]} />
+      <OnboardingStepListItem label="الخطوة" />
+      <PageHeader title="العنوان" tabs={false} />
+      <Slideout title="مرشحات">محتوى</Slideout>
+      <Steps items={[]} />
+      <Timeline ariaLabel="الجدول الزمني" />
+    </div>
+  )
+
+  for (const selector of [
+    ".ds-activity-feed",
+    ".ds-banner",
+    ".ds-breadcrumbs",
+    ".ds-file-upload",
+    ".ds-onboarding-step",
+    ".ds-page-header",
+    ".ds-slideout",
+    ".ds-steps",
+    ".ds-timeline",
+  ]) {
+    const element = container.querySelector(selector)
+    expect(element).not.toHaveAttribute("dir")
+    expect(element?.closest("[dir]")).toHaveAttribute("dir", "rtl")
+  }
 })
 
 describe.each(directions)("component smoke render in %s", (direction) => {
