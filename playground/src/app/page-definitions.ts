@@ -238,6 +238,21 @@ export const staticPageDefinitions = [
     },
   },
   {
+    aliases: ["heatmap", "calendar-heatmap", "contribution-graph"],
+    group: "Patterns",
+    href: "#activity-heatmap",
+    icon: Grid2X2Icon,
+    id: "activity-heatmap",
+    kind: "new-component",
+    label: "Activity Heatmap",
+    newComponent: {
+      description:
+        "Seven-day activity columns with five token-only intensity levels, responsive overflow, and RTL support.",
+      eyebrow: "Data visualization",
+      title: "Activity Heatmap",
+    },
+  },
+  {
     aliases: ["alerts"],
     group: "Components",
     href: "#alert",

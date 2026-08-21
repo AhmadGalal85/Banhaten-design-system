@@ -13,6 +13,9 @@ export type { NewComponentPageId } from "./app/page-definitions"
 type RoutableLeafPage = React.ComponentType<Record<string, never>>
 
 const pageComponents = {
+  "activity-heatmap": React.lazy(
+    () => import("./pages/new-components/ActivityHeatmapPage")
+  ),
   breadcrumbs: React.lazy(
     () => import("./pages/new-components/BreadcrumbsPage")
   ),
