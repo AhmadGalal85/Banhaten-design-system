@@ -8,7 +8,9 @@ import {
   Button,
   ButtonGroup,
   ButtonGroupItem,
+  CardSurface,
   CreditCardIcon,
+  DataTableSurface,
   FilterIcon,
   Grid2X2Icon,
   Input,
@@ -313,9 +315,6 @@ function TopCards({
   return (
     <section
       className="recent-orders-card-grid recent-orders-gap"
-      data-gap="component"
-      data-gap-id="orders-dashboard-stat-cards"
-      data-gap-severity="approximation"
     >
       <article className="recent-orders-intro-card">
         <h3>{copy.orderTitle}</h3>
@@ -372,18 +371,13 @@ function OrdersTable({ copy }: { copy: RecentOrdersCopy }) {
         </div>
       </div>
 
-      <article
-        className="recent-orders-table-card recent-orders-gap"
-        data-gap="component"
-        data-gap-id="orders-table-region"
-        data-gap-severity="approximation"
-      >
+      <CardSurface className="recent-orders-table-card">
         <header>
           <h3>{copy.orders}</h3>
           <p>{copy.ordersDescription}</p>
         </header>
 
-        <div className="recent-orders-table" role="table">
+        <DataTableSurface className="recent-orders-table">
           <div className="recent-orders-table-head" role="row">
             <span role="columnheader">{copy.customer}</span>
             <span role="columnheader">{copy.type}</span>
@@ -412,8 +406,8 @@ function OrdersTable({ copy }: { copy: RecentOrdersCopy }) {
               <span role="cell">{row.amount}</span>
             </div>
           ))}
-        </div>
-      </article>
+        </DataTableSurface>
+      </CardSurface>
     </section>
   )
 }
@@ -422,8 +416,6 @@ function OrderDetailPanel({ copy }: { copy: RecentOrdersCopy }) {
   return (
     <aside
       className="recent-orders-detail-panel recent-orders-gap"
-      data-gap="component"
-      data-gap-id="order-detail-panel"
     >
       <header className="recent-orders-detail-header">
         <div>

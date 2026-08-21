@@ -25,29 +25,6 @@ export default defineBackgroundScenario({
         "The large rounded desktop frame, top navigation, search/avatar area, two-column dashboard canvas, and content spacing are assembled as a local background composition. Banhaten does not yet expose this full operational workspace shell.",
     },
     {
-      id: "orders-dashboard-stat-cards",
-      kind: "component",
-      severity: "approximation",
-      label: "orders intro and stat cards",
-      detail:
-        "The intro card, weekly KPI cards, and progress bars are tokenized Card-like surfaces using existing Banhaten Button, spacing, typography, border, radius, and brand tokens.",
-    },
-    {
-      id: "orders-table-region",
-      kind: "component",
-      severity: "approximation",
-      label: "orders table controls and rows",
-      detail:
-        "The Week/Month/Year segmented control, filter/export actions, recent-orders table, customer subtext, and status pills are composed from ButtonGroup, Button, Badge, typography, dividers, and table-like spacing.",
-    },
-    {
-      id: "order-detail-panel",
-      kind: "component",
-      label: "order detail panel",
-      detail:
-        "The right-side order detail sheet, total rows, shipping/billing split, customer definition rows, payment row, and header actions are a local order-summary composition that should become reusable before this mark is removed.",
-    },
-    {
       id: "recent-orders-brand-avatar-assets",
       kind: "image asset",
       severity: "approximation",
