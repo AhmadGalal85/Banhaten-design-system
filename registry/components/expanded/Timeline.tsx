@@ -8,11 +8,12 @@ export type TimelineItemState = "finished" | "active" | "inactive";
 
 export type TimelineStep = {
   bottomDate?: string;
-  caption?: string;
+  caption?: ReactNode;
+  className?: string;
   date?: string;
   icon?: ReactNode;
   id?: string;
-  label?: string;
+  label?: ReactNode;
   showBottomDate?: boolean;
   showCaption?: boolean;
   showLeadingDate?: boolean;
