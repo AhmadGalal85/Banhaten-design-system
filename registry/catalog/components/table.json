@@ -18,7 +18,14 @@
   ],
   "parts": [
     "Table",
-    "DataTable"
+    "DataTable",
+    "DataTableSurface",
+    "TableRoot",
+    "TableHeader",
+    "TableBody",
+    "TableRowElement",
+    "TableHead",
+    "TableCell"
   ],
   "supportedExports": [
     {
@@ -26,6 +33,18 @@
       "values": [
         "DataTable",
         "Table"
+      ]
+    },
+    {
+      "source": "components/table-elements.tsx",
+      "values": [
+        "DataTableSurface",
+        "TableBody",
+        "TableCell",
+        "TableHead",
+        "TableHeader",
+        "TableRoot",
+        "TableRowElement"
       ]
     }
   ],
@@ -37,6 +56,10 @@
     {
       "source": "components/expanded/Table.tsx",
       "target": "{{ui}}/expanded/Table.tsx"
+    },
+    {
+      "source": "components/table-elements.tsx",
+      "target": "{{ui}}/table-elements.tsx"
     }
   ],
   "examples": [
