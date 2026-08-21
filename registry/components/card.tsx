@@ -109,6 +109,20 @@ type CardActionsProps = React.ComponentProps<"div"> & {
 }
 
 type CardFooterProps = React.ComponentProps<"div">
+type CardSurfaceProps = React.ComponentPropsWithoutRef<"article">
+
+const CardSurface = React.forwardRef<HTMLElement, CardSurfaceProps>(
+  function CardSurface({ className, ...props }, ref) {
+    return (
+      <article
+        data-slot="card-surface"
+        ref={ref}
+        className={cn(cardVariants(), className)}
+        {...props}
+      />
+    )
+  }
+)
 
 const Card = React.forwardRef<HTMLElement, CardProps>(function Card({
   actions,
@@ -611,6 +625,7 @@ export {
   CardActions,
   CardFooter,
   CardMedia,
+  CardSurface,
   cardVariants,
   type CardActionsProps,
   type CardBreakpoint,
@@ -618,5 +633,6 @@ export {
   type CardMediaProps,
   type CardOrientation,
   type CardProps,
+  type CardSurfaceProps,
   type CardType,
 }

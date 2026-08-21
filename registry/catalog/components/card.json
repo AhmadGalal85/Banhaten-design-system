@@ -9,6 +9,7 @@
   ],
   "parts": [
     "Card",
+    "CardSurface",
     "CardMedia",
     "CardFooter",
     "CardActions"
@@ -21,6 +22,7 @@
         "CardActions",
         "CardFooter",
         "CardMedia",
+        "CardSurface",
         "cardVariants"
       ]
     }
