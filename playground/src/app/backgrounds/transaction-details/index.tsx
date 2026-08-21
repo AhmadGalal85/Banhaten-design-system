@@ -18,6 +18,7 @@ import {
   Avatar,
   AvatarFallback,
   Badge,
+  Button,
   React,
   cn,
 } from "../shared"
@@ -139,8 +140,6 @@ export function TransactionDetailsBackground({
 
       <main
         className="transaction-sheet transaction-gap transaction-gap--missing"
-        data-gap="component"
-        data-gap-id="transaction-detail-sheet"
       >
         <header className="transaction-sheet__header">
           <h3>{rtl ? "تفاصيل المعاملة" : "Transaction details"}</h3>
@@ -171,7 +170,6 @@ export function TransactionDetailsBackground({
 
           <div
             className="transaction-field-list transaction-gap transaction-gap--composed"
-            data-gap="component"
             data-gap-id="transaction-metadata-list"
           >
             {rows.map((row) => (
@@ -181,7 +179,6 @@ export function TransactionDetailsBackground({
 
           <section
             className="transaction-billing transaction-gap transaction-gap--composed"
-            data-gap="component"
             data-gap-id="transaction-disclosure-panel"
           >
             <header>
@@ -202,7 +199,6 @@ export function TransactionDetailsBackground({
             <h4>{rtl ? "المرفقات" : "Attachments"}</h4>
             <div
               className="transaction-attachment-row transaction-gap transaction-gap--composed"
-              data-gap="component"
               data-gap-id="transaction-attachment-row"
             >
               <span className="transaction-pdf-icon" aria-hidden="true">
@@ -255,9 +251,15 @@ function IconButton({
   label: string
 }) {
   return (
-    <button className="transaction-icon-button" type="button" aria-label={label}>
+    <Button
+      aria-label={label}
+      className="transaction-icon-button"
+      size="icon-sm"
+      type="button"
+      variant="ghost"
+    >
       {children}
-    </button>
+    </Button>
   )
 }
 
@@ -299,7 +301,6 @@ function PersonChip({
   return (
     <span
       className="transaction-inline-chip transaction-person-chip transaction-gap transaction-gap--composed"
-      data-gap="component"
       data-gap-id="transaction-person-chip"
     >
       <Avatar className="transaction-person-avatar" size="sm">
@@ -332,7 +333,6 @@ function PaymentChip({ digits }: { digits: string }) {
   return (
     <span
       className="transaction-inline-chip transaction-payment-chip transaction-gap transaction-gap--composed"
-      data-gap="component"
       data-gap-id="transaction-payment-chip"
       dir="ltr"
     >

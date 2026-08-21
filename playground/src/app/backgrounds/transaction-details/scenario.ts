@@ -18,13 +18,6 @@ export default defineBackgroundScenario({
   referenceImage: "/references/transaction-details-background.jpg",
   gaps: [
     {
-      id: "transaction-detail-sheet",
-      kind: "component",
-      label: "transaction detail sheet",
-      detail:
-        "The red outline marks the reusable transaction-detail sheet itself: header actions, amount summary, metadata rows, disclosure panel, and attachment area are assembled locally because this full details-sheet component is not available.",
-    },
-    {
       id: "transaction-metadata-list",
       kind: "layout/composition pattern",
       label: "purple composed detail pieces",
