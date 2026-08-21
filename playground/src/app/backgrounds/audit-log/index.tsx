@@ -22,7 +22,9 @@ import {
   PanelLeftIcon,
   PlusIcon,
   SearchIcon,
+  Sidebar,
   SparklesIcon,
+  TableRoot,
   UserIcon,
   UsersIcon,
   XIcon,
@@ -243,11 +245,9 @@ function AuditLogBrowserChrome() {
 
 function AuditLogSidebar() {
   return (
-    <aside
+    <Sidebar
       aria-label="Audit log navigation"
-      className="audit-log-sidebar audit-log-gap"
-      data-gap="component"
-      data-gap-id="audit-sidebar-navigation"
+      className="audit-log-sidebar"
     >
       <a className="audit-log-back-link" href="#background-audit-log">
         <ChevronLeftIcon aria-hidden="true" />
@@ -276,7 +276,7 @@ function AuditLogSidebar() {
           </section>
         ))}
       </div>
-    </aside>
+    </Sidebar>
   )
 }
 
@@ -297,7 +297,7 @@ function AuditLogHeader() {
 
 function AuditLogToolbar() {
   return (
-    <div className="audit-log-toolbar audit-log-gap" data-gap="component">
+    <div className="audit-log-toolbar audit-log-gap">
       <Button className="audit-log-filter-button" size="sm" variant="outline">
         <FilterIcon data-icon="inline-start" />
         Any activities
@@ -324,12 +324,10 @@ function AuditLogTable() {
   return (
     <div
       aria-label="Audit activities"
-      className="audit-log-table-shell audit-log-gap"
-      data-gap="component"
-      data-gap-id="audit-activity-table"
+      className="audit-log-table-shell"
       role="region"
     >
-      <table className="audit-log-table">
+      <TableRoot className="audit-log-table">
         <thead>
           <tr>
             <th className="audit-log-table__check" scope="col">
@@ -363,7 +361,7 @@ function AuditLogTable() {
             </tr>
           ))}
         </tbody>
-      </table>
+      </TableRoot>
     </div>
   )
 }
@@ -402,7 +400,7 @@ function AuditLogFooter() {
   return (
     <footer className="audit-log-footer">
       <span>Viewing 1 to 15 of 145 activities</span>
-      <div className="audit-log-pagination audit-log-gap" data-gap="component">
+      <div className="audit-log-pagination audit-log-gap">
         <Button aria-label="Previous page" disabled size="icon-sm" variant="ghost">
           <ChevronLeftIcon />
         </Button>
@@ -437,8 +435,6 @@ function AuditLogDetailsModal() {
     <section
       aria-label="Log details"
       className="audit-log-modal audit-log-gap"
-      data-gap="component"
-      data-gap-id="log-details-modal"
     >
       <header className="audit-log-modal-header">
         <div>
@@ -483,7 +479,6 @@ function AuditLogDetailsModal() {
           <p>this section shows the data values that were changed by the action.</p>
           <div
             className="audit-log-change-table audit-log-gap"
-            data-gap="component"
           >
             <div className="audit-log-change-table__header">
               <span>Field</span>

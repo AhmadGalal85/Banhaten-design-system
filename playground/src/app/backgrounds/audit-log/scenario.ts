@@ -24,27 +24,6 @@ export default defineBackgroundScenario({
         "The floating browser frame, tab strip, left app sidebar, main audit workspace, backdrop layer, and modal staging are assembled locally. Banhaten does not yet expose this full background/app-shell composition pattern.",
     },
     {
-      id: "audit-sidebar-navigation",
-      kind: "component",
-      label: "audit sidebar navigation",
-      detail:
-        "The sectioned settings/sidebar navigation uses Banhaten typography, spacing, colors, and icon slots, but the grouped sidebar row pattern is local to this test.",
-    },
-    {
-      id: "audit-activity-table",
-      kind: "component",
-      label: "audit activity table",
-      detail:
-        "Checkboxes, badges, typography, and colors come from Banhaten, but the audit-specific table row anatomy, toolbar filters, search placement, and pagination footer are temporary local composition.",
-    },
-    {
-      id: "log-details-modal",
-      kind: "component",
-      label: "log details modal",
-      detail:
-        "The centered activity-detail dialog, metadata rows, affected-resource rows, change-details mini table, and footer action are built locally because a reusable modal/detail component is not available.",
-    },
-    {
       id: "audit-chrome-and-sidebar-glyphs",
       kind: "icon asset",
       label: "audit chrome and sidebar glyphs",
