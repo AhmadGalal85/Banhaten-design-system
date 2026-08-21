@@ -63,35 +63,12 @@ export default defineBackgroundScenario({
   ],
   gaps: [
     {
-      id: "remove-model-modal-anatomy",
-      kind: "component",
-      severity: "approximation",
-      label: "wide destructive confirmation modal anatomy",
-      detail:
-        "The dialog uses the existing Banhaten ModalSurface for the owned surface, radius, border, and shadow. The reference's extra-wide confirmation anatomy with a custom usage strip and split footer action rhythm is a local composition.",
-    },
-    {
-      id: "remove-model-usage-summary",
-      kind: "component",
-      severity: "approximation",
-      label: "recent usage summary strip",
-      detail:
-        "The usage row is a tokenized local composition around Banhaten AvatarGroup and Avatar primitives. Banhaten does not yet expose this exact centered usage-warning strip, but the structure is close enough for a purple mark.",
-    },
-    {
       id: "remove-model-provider-assets",
       kind: "image asset",
       severity: "approximation",
       label: "user and provider avatar crops",
       detail:
         "The small person and provider marks are cropped from the uploaded reference and loaded through Banhaten AvatarImage. They are source-backed assets, but not reusable design-system avatar or provider-logo assets.",
-    },
-    {
-      id: "remove-model-destructive-outline-action",
-      kind: "component",
-      label: "destructive outline button variant",
-      detail:
-        "The reference uses a white raised outline button with danger-colored text for the destructive action. Existing Banhaten Button variants include danger and soft-danger, so this test uses soft-danger as the nearest real component variant and marks the missing destructive-outline variant red.",
     },
   ],
   loadImplementation: () =>

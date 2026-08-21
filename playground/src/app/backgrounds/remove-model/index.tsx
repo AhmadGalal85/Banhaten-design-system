@@ -81,9 +81,6 @@ export function RemoveModelBackground({
           aria-labelledby="remove-model-title"
           aria-modal="true"
           className="remove-model-dialog remove-model-gap"
-          data-gap="component"
-          data-gap-id="remove-model-modal-anatomy"
-          data-gap-severity="approximation"
           role="alertdialog"
           size="lg"
         >
@@ -96,9 +93,6 @@ export function RemoveModelBackground({
             <section
               aria-label={copy.usageIntro}
               className="remove-model-usage remove-model-gap"
-              data-gap="component"
-              data-gap-id="remove-model-usage-summary"
-              data-gap-severity="approximation"
             >
               <span>{copy.usageIntro}</span>
               <AvatarGroup
@@ -132,8 +126,6 @@ export function RemoveModelBackground({
                 </Button>
                 <Button
                   className="remove-model-gap"
-                  data-gap="component"
-                  data-gap-id="remove-model-destructive-outline-action"
                   size="lg"
                   type="button"
                   variant="soft-danger"
