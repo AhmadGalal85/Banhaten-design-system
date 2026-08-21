@@ -127,6 +127,6 @@
     "--bh-z-overlay",
     "--bh-z-raised",
     "--shadow-button-focus",
-    "--shadow-component-default"
+    "--shadow-lg"
   ]
 }

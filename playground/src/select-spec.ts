@@ -112,7 +112,7 @@ export const selectShadowSpecs = [
   {
     token: "--shadow-select-menu",
     layers: 3,
-    usage: "Dropdown menu surface shadow: inset menu border ring plus shared component-default shadow.",
+    usage: "Dropdown menu surface shadow: inset menu border ring plus the Figma Shadow/lg effect.",
   },
   {
     token: "--shadow-select-checkbox",

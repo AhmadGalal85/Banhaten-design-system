@@ -50,6 +50,8 @@
   ],
   "tokens": [
     "--bh-bg-raised",
+    "--bh-border-subtle",
+    "--bh-border-width-default",
     "--bh-content-default",
     "--bh-content-disabled",
     "--bh-interactive-ghost-hover",

@@ -131,7 +131,7 @@
     "--bh-text-heading-sm-semibold-line-height",
     "--bh-z-overlay",
     "--shadow-button-focus",
-    "--shadow-component-default",
+    "--shadow-lg",
     "--shadow-modal"
   ]
 }

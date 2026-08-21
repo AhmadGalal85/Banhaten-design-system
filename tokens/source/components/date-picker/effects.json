@@ -12,7 +12,7 @@
     },
     "--shadow-date-surface": {
       "type": "shadow",
-      "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-date-surface-border, var(--bh-border-subtle)), var(--shadow-md)"
+      "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-date-surface-border, var(--bh-border-subtle)), var(--shadow-lg)"
     },
     "--shadow-date-time-input": {
       "type": "shadow",
