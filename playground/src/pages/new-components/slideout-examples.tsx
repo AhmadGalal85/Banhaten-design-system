@@ -1,4 +1,4 @@
-import type { ReactNode } from "react"
+import { useId, type ReactNode } from "react"
 import {
   Building2Icon,
   ChevronDownIcon,
@@ -74,6 +74,7 @@ function PersonAvatar({
 }
 
 export function SlideoutFiltersExample({ dir = "ltr" }: SlideoutSlotExampleProps) {
+  const instanceId = useId()
   const rtl = dir === "rtl"
   const text = rtl
     ? {
@@ -96,29 +97,29 @@ export function SlideoutFiltersExample({ dir = "ltr" }: SlideoutSlotExampleProps
   return (
     <div className={slotClassName}>
       <FilterSection title={text.status}>
-        <CheckboxRow id="status-1" label={text.label} />
-        <CheckboxRow defaultChecked id="status-2" label={text.label} />
-        <CheckboxRow id="status-3" label={text.label} />
+        <CheckboxRow id={`${instanceId}-status-1`} label={text.label} />
+        <CheckboxRow defaultChecked id={`${instanceId}-status-2`} label={text.label} />
+        <CheckboxRow id={`${instanceId}-status-3`} label={text.label} />
       </FilterSection>
       <Divider />
       <FilterSection title={text.date}>
-        <RadioField label={text.label} name="slideout-date" />
-        <RadioField label={text.label} name="slideout-date" />
-        <RadioField defaultChecked label={text.label} name="slideout-date" />
-        <RadioField label={text.label} name="slideout-date" />
+        <RadioField label={text.label} name={`${instanceId}-date`} />
+        <RadioField label={text.label} name={`${instanceId}-date`} />
+        <RadioField defaultChecked label={text.label} name={`${instanceId}-date`} />
+        <RadioField label={text.label} name={`${instanceId}-date`} />
       </FilterSection>
       <Divider />
       <FilterSection title={text.priority}>
-        <CheckboxRow id="priority-1" label={text.label} />
-        <CheckboxRow defaultChecked id="priority-2" label={text.label} />
-        <CheckboxRow id="priority-3" label={text.label} />
+        <CheckboxRow id={`${instanceId}-priority-1`} label={text.label} />
+        <CheckboxRow defaultChecked id={`${instanceId}-priority-2`} label={text.label} />
+        <CheckboxRow id={`${instanceId}-priority-3`} label={text.label} />
       </FilterSection>
       <Divider />
       <FilterSection title={text.assigned}>
         {text.names.map((name, index) => (
           <CheckboxRow
             defaultChecked={index === 0 || index === 2}
-            id={`assignee-${index}`}
+            id={`${instanceId}-assignee-${index}`}
             key={name}
             label={
               <span className="flex items-center gap-[var(--bh-space-md-8)]">

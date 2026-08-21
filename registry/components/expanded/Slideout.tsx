@@ -1,5 +1,6 @@
-import type { ReactNode } from "react";
+import { useId, type ReactNode } from "react";
 import { XIcon } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import "./slideout.css";
 
 export type SlideoutSize = "small" | "medium" | "large";
@@ -48,7 +49,7 @@ export function Slideout({
   size = "small",
   title,
 }: SlideoutProps) {
-  const rtl = dir === "rtl";
+  const titleId = useId();
   const hasFooterActions = Boolean(primaryActionLabel || (secondaryAction && secondaryActionLabel));
 
   return (
@@ -57,39 +58,43 @@ export function Slideout({
         "ds-slideout",
         `ds-slideout--${size}`,
         `ds-slideout--${breakpoint}`,
-        rtl && "ds-slideout--rtl",
         className,
       )}
       dir={dir}
     >
-      <section aria-label={title} className="ds-slideout__panel" role="dialog">
+      <section
+        aria-labelledby={title ? titleId : undefined}
+        className="ds-slideout__panel"
+        data-slot="slideout-panel"
+        role={title ? "region" : undefined}
+      >
         <header className="ds-slideout__header">
           <div className="ds-slideout__heading-wrap">
-            <h2 className="ds-slideout__title">{title}</h2>
+            {title ? <h2 className="ds-slideout__title" id={titleId}>{title}</h2> : null}
             {headerAction && actionLabel && (
-              <button className="ds-slideout__text-button" type="button" onClick={onAction}>
+              <Button className="ds-slideout__text-button" size="sm" type="button" variant="link" onClick={onAction}>
                 {actionLabel}
-              </button>
+              </Button>
             )}
           </div>
           {closeLabel && (
-            <button aria-label={closeLabel} className="ds-slideout__close" type="button" onClick={onClose}>
+            <Button aria-label={closeLabel} className="ds-slideout__close" size="icon-sm" type="button" variant="ghost" onClick={onClose}>
               <CloseIcon />
-            </button>
+            </Button>
           )}
         </header>
         <div className="ds-slideout__body">{children}</div>
         {footer && hasFooterActions && (
           <footer className="ds-slideout__footer">
             {primaryActionLabel && (
-              <button className="ds-slideout__button ds-slideout__button--primary" type="button" onClick={onPrimaryAction}>
+              <Button className="ds-slideout__button ds-slideout__button--primary" size="sm" type="button" onClick={onPrimaryAction}>
                 {primaryActionLabel}
-              </button>
+              </Button>
             )}
             {secondaryAction && secondaryActionLabel && (
-              <button className="ds-slideout__button ds-slideout__button--secondary" type="button" onClick={onSecondaryAction}>
+              <Button className="ds-slideout__button ds-slideout__button--secondary" size="sm" type="button" variant="secondary" onClick={onSecondaryAction}>
                 {secondaryActionLabel}
-              </button>
+              </Button>
             )}
           </footer>
         )}

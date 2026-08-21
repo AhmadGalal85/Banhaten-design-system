@@ -1,6 +1,30 @@
 {
-  "description": "Expanded slideout panel with desktop and mobile breakpoints, header and footer actions, slotted content, and RTL coverage.",
+  "description": "Expanded presentational slideout panel with desktop and mobile breakpoints, header and footer actions, slotted content, and RTL coverage. Use Sheet or Modal when overlay behavior is required.",
   "status": "expanded",
+  "sizes": [
+    "small",
+    "medium",
+    "large"
+  ],
+  "states": [
+    "header-action",
+    "footer-actions",
+    "without-footer",
+    "primary-only"
+  ],
+  "modes": [
+    "desktop",
+    "mobile"
+  ],
+  "rtl": {
+    "inheritsDirection": true,
+    "layout": "Header, body, and footer use logical spacing and :dir(rtl), including when direction is inherited from an ancestor.",
+    "semantics": "Slideout is a presentational region named by its title, not a modal dialog. Compose Sheet or Modal for focus trapping, Escape dismissal, portals, and focus return.",
+    "composition": "Header and footer actions use the owned Button component."
+  },
+  "registryDependencies": [
+    "button"
+  ],
   "dependencies": {
     "lucide-react": "^1.17.0"
   },

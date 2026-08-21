@@ -168,7 +168,7 @@ export default function SlideoutPage() {
     <ComponentDocPage
       componentId="slideout"
       title="Slideout"
-      description="Side panel surface with desktop and mobile breakpoints, three panel widths, header and footer actions, slotted filter, profile and payment content, and full RTL coverage."
+      description="Presentational side-panel surface with desktop and mobile breakpoints, three panel widths, owned header and footer actions, slotted filter, profile and payment content, and full RTL coverage. Use Sheet or Modal when the panel must behave as an overlay."
       base={{
         children: (
           <SlideoutFrame>
