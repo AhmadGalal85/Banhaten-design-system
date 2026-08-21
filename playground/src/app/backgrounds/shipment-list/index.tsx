@@ -20,6 +20,7 @@ import {
   PencilLineIcon,
   PlusIcon,
   SearchIcon,
+  Sidebar,
   Table,
   TruckIcon,
   cn,
@@ -248,11 +249,7 @@ export function ShipmentListRtlBackground() {
 
 function ShipmentSidebar({ copy }: { copy: ShipmentListCopy }) {
   return (
-    <aside
-      className="shipment-list-sidebar shipment-list-gap"
-      data-gap="component"
-      data-gap-id="shipment-sidebar-navigation"
-    >
+    <Sidebar className="shipment-list-sidebar">
       <div className="shipment-list-brand">
         <span className="shipment-list-brand-icon" aria-hidden="true">
           <Grid2X2Icon />
@@ -287,7 +284,7 @@ function ShipmentSidebar({ copy }: { copy: ShipmentListCopy }) {
           </span>
         ))}
       </nav>
-    </aside>
+    </Sidebar>
   )
 }
 

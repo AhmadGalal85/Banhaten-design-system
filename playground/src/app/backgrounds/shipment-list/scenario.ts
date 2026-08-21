@@ -25,13 +25,6 @@ export default defineBackgroundScenario({
         "The oversized rounded app frame, fixed navigation sidebar, content canvas, header action area, and shipment-list page structure are assembled as a local background composition. Banhaten does not yet expose this full operational workspace shell.",
     },
     {
-      id: "shipment-sidebar-navigation",
-      kind: "component",
-      label: "shipment sidebar navigation",
-      detail:
-        "The logo row, grouped navigation labels, selected shipment row, count pill, and settings links are composed locally from typography, badge-like styling, spacing, borders, and icon primitives until an app-sidebar component exists.",
-    },
-    {
       id: "shipment-carrier-brand-mark",
       kind: "icon asset",
       severity: "approximation",
