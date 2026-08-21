@@ -31,20 +31,6 @@ export default defineBackgroundScenario({
         "The centered Simulations container, nested conversation card, message spacing, and cropped background placement are a local background composition rather than a reusable Banhaten pattern.",
     },
     {
-      id: "refund-progress-timeline",
-      kind: "component",
-      label: "refund progress timeline",
-      detail:
-        "The status checklist uses Banhaten typography, colors, spacing, and icon primitives, but the connected timeline row component is local to this test.",
-    },
-    {
-      id: "customer-and-agent-message-rows",
-      kind: "component",
-      label: "customer and agent message rows",
-      detail:
-        "The chat-style identity rows and long message copy are assembled locally from Avatar, typography, and layout tokens. Banhaten does not yet expose this simulation/message component.",
-    },
-    {
       id: "customer-identity-glyph",
       kind: "icon asset",
       label: "customer identity glyph",

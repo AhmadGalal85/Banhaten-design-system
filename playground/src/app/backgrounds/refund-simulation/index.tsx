@@ -1,5 +1,6 @@
 import {
   CheckIcon,
+  Timeline,
   UserIcon,
   Avatar,
   AvatarFallback,
@@ -34,11 +35,9 @@ export function RefundSimulationBackground() {
         <section
           aria-label="Refund simulation conversation"
           className="refund-conversation-card refund-simulation-gap"
-          data-gap="component"
         >
           <div
             className="refund-message refund-message--customer"
-            data-gap-id="customer-and-agent-message-rows"
           >
             <RefundAvatar kind="customer" />
             <div className="refund-message__body">
@@ -51,7 +50,6 @@ export function RefundSimulationBackground() {
 
           <div
             className="refund-message refund-message--agent"
-            data-gap-id="customer-and-agent-message-rows"
           >
             <RefundAvatar kind="agent" />
             <div className="refund-message__body">
@@ -104,35 +102,28 @@ function RefundAvatar({ kind }: { kind: "agent" | "customer" }) {
 
 function RefundProgressTimeline() {
   return (
-    <div
-      aria-label="Refund progress"
-      className="refund-progress-card refund-simulation-gap"
-      data-gap="component"
-      data-gap-id="refund-progress-timeline"
-      role="list"
-    >
-      {refundSimulationSteps.map((label, index) => {
-        const isLast = index === refundSimulationSteps.length - 1
-        const isRefundStep = label === "$487 refunded to card"
-
-        return (
-          <div className="refund-progress-row" data-current={isLast} key={label} role="listitem">
-            <span className="refund-progress-marker" aria-hidden="true">
-              <CheckIcon />
-            </span>
-            <span className="refund-progress-label">
-              {isRefundStep ? (
-                <>
-                  {label} <CardDots /> 4242
-                </>
-              ) : (
-                label
-              )}
-            </span>
-          </div>
-        )
-      })}
-    </div>
+    <Timeline
+      ariaLabel="Refund progress"
+      className="refund-progress-card"
+      steps={refundSimulationSteps.map((label, index) => ({
+        className: "refund-progress-row",
+        icon: <CheckIcon />,
+        label:
+          label === "$487 refunded to card" ? (
+            <>
+              {label} <CardDots /> 4242
+            </>
+          ) : (
+            label
+          ),
+        showCaption: false,
+        showLeadingDate: false,
+        showLine: index < refundSimulationSteps.length - 1,
+        state:
+          index === refundSimulationSteps.length - 1 ? "active" : "finished",
+      }))}
+      variant="icon"
+    />
   )
 }
 
