@@ -1,12 +1,12 @@
 # Launch Comparison: Banhaten and shadcn/ui
 
-Reviewed against the official shadcn/ui CLI, registry, theming, and RTL documentation on 2026-07-10. shadcn/ui is the distribution and documentation benchmark—not Banhaten’s visual source.
+Benchmark references reviewed against the official shadcn/ui CLI, registry, theming, and RTL documentation on 2026-07-10; Banhaten implementation status refreshed on 2026-08-20. shadcn/ui is the distribution and documentation benchmark—not Banhaten’s visual source.
 
 ## Outcome
 
 Banhaten is a launch candidate with a distinct product contract: Arabic and English-first typography, inherited RTL by default, seven brand themes, three radius modes, stable primitives separated from larger Patterns, and a hard rule that distributable components consume canonical Banhaten tokens.
 
-The only intentionally unresolved visual exception is color contrast. The reviewed default-theme correction composes blue brand roles with the gray neutral ramp; the remaining source color pairs are documented rather than changed automatically. The Color Contrast page evaluates 742 theme/mode scenarios, reports 274 failures and 468 passes, and records the pair, score, threshold, state, swatches, recommendation, and best existing foreground candidate.
+The former color-contrast exception is closed. The reviewed semantic-role corrections preserve the Banhaten palette while selecting valid foreground/background roles across themes and states. The Color Contrast page now evaluates 910 theme/mode scenarios and reports **910 passes and 0 failures**, with every pair, score, threshold, state, and swatch retained as inspectable evidence.
 
 ## Benchmark Summary
 
@@ -14,7 +14,7 @@ The only intentionally unresolved visual exception is color contrast. The review
 | --- | --- | --- | --- |
 | Distribution | Source registry and CLI installation | Canonical Banhaten registry plus generated shadcn-compatible `registry.json` | Verified |
 | Component ownership | Copied source is consumer-owned | Receipt-backed generated ownership; local drift blocks updates unless explicitly forced | Stronger safety |
-| Registry dependencies | Dependency closure and typed registry items | Dependency graph, schema validation, mirror checks, and isolated compilation of all 67 items | Verified |
+| Registry dependencies | Dependency closure and typed registry items | Dependency graph, schema validation, mirror checks, and isolated compilation of all 68 items | Verified |
 | CLI | `init`, `add`, `view`, `docs`, migrations, presets | `init`, `add`, real `diff`, safe `update`, `list`, `search`, full `docs`, and `view` | Launch scope verified |
 | Framework setup | Multiple framework templates | Vite auto-configuration and framework-neutral/Next-style source installation | Verified |
 | Package managers | npm, pnpm, Yarn, Bun | Detection and install hints tested for all four | Verified |
@@ -23,7 +23,7 @@ The only intentionally unresolved visual exception is color contrast. The review
 | RTL | First-class RTL and install-time transformations | Authored logical layout, inherited direction hook/provider, Arabic font, explicit message catalogs, and RTL keyboard tests | Banhaten-specific |
 | Documentation | Live preview/code, component examples, API and CLI docs | Live registry previews, exact example source, extracted TypeScript props, token contract, accessibility contract, RTL, files, navigation/token search, and copy actions | Verified |
 | Components vs blocks | Components and larger blocks | Stable Components and broader Patterns; experiments and visual QA isolated under Lab | Verified |
-| Accessibility | Primitive semantics and per-component guidance | Native/Radix semantics, focus handling, dialog traps, tabs contract, reduced motion, forced colors, axe, Chromium/Firefox/WebKit tests | Verified except documented colors |
+| Accessibility | Primitive semantics and per-component guidance | Native/Radix semantics, focus handling, dialog traps, tabs contract, reduced motion, forced colors, 910/910 contrast, strict route Axe, and Chromium/Firefox/WebKit tests | Verified |
 | Release governance | Changelog and frequent CLI/schema evolution | Changelog, security, contributing, support matrix, stability tiers, deprecation, release gate, and roadmap | Verified |
 
 ## Full Finding Register
@@ -35,18 +35,18 @@ The only intentionally unresolved visual exception is color contrast. The review
 - Repaired Command Bar search/clear/submit behavior, Table disabled/action behavior, File Upload progress semantics, Spinner reduced-motion behavior, and Date Picker presets/month-year interaction.
 - Standardized direction resolution for Alert, Pagination, Input OTP, Carousel, and Toast through explicit props, `DirectionProvider`, nearest `[dir]`, then document direction.
 - Corrected Arabic Pagination copy and kept product strings explicit rather than silently localizing demo text.
-- Added focused behavior tests; the component suite currently runs 171 tests.
+- Added focused behavior tests; the component suite currently runs 205 tests.
 
 ### Colors and tokens
 
-- Preserved every requested source color value and moved all failing combinations into the generated Color Contrast report.
+- Repaired semantic foreground/background role selection across component states while preserving the canonical palette; all 910 generated contrast combinations now pass.
 - Split system, typography, effects, component variables, dark effects, and
   scoped aliases into owned `tokens/source/` fragments that compile to
   `tokens/banhaten.tokens.json`.
 - Generated live `var(...)` alias graphs rather than flattened semantic values and verified custom-property closure.
 - Added named categorical chart semantics, spinner/skeleton/motion tokens, exact icon stroke tokens, Item tokens, default border/transition wiring, reduced motion, and forced-color focus rules.
-- Generated exact component token metadata from source. All 67 registry components have non-empty token contracts.
-- Deduplicated theme CSS against the default cascade without changing values, reducing generated CSS from 466,671 bytes to 154,130 bytes.
+- Generated exact component token metadata from source. All 68 registry components have non-empty, current token contracts.
+- Deduplicated theme CSS against the default cascade and kept generated CSS at 156,729 bytes after the accessibility and component-token additions.
 - Documented the no-global-density decision and the semantic elevation hierarchy.
 
 ### Usage and composition
@@ -70,7 +70,7 @@ The only intentionally unresolved visual exception is color contrast. The review
 ### Documentation and presentation
 
 - Removed launch-blocking `noindex`, added description/social metadata, dynamic page titles, skip link, release status/version, and responsive searchable navigation.
-- Reframed the overview around quick start, token rules, safe updates, and the documented contrast exception.
+- Reframed the overview around quick start, token rules, safe updates, and the now-enforced contrast contract.
 - Added focus trap, Escape, initial focus, and focus return to Customize and Component Matrix dialogs.
 - Completed Preview/Code tab IDs, `aria-controls`, `aria-labelledby`, roving focus, and keyboard navigation.
 - Renamed ambiguous “Copy Page” to “Copy page link” and added clipboard fallback.
@@ -79,7 +79,7 @@ The only intentionally unresolved visual exception is color contrast. The review
 ### Verification and release
 
 - Browser checks cover Chromium, Firefox, and WebKit; visual baselines stay on Chromium for deterministic snapshots.
-- Automated checks cover LTR/RTL behavior, portals, focus return, docs navigation, mobile navigation, token copy/search, live theme overrides, the frozen contrast totals, reduced motion, forced colors, and serious/critical axe findings outside the intentionally documented color rule.
+- Automated checks cover LTR/RTL behavior, portals, focus return, docs navigation, mobile navigation, token copy/search, live theme overrides, the 910/910 contrast totals, reduced motion, forced colors, and strict route-wide Axe findings without a color-rule exception.
 - Bundle budgets, schema validation, token generation, token-only styling, registry mirrors, documentation coverage, CLI integration, isolated installs, package audit, and tarball contents are release gates.
 
 ## Deliberate Differences, Not Missing Copies
