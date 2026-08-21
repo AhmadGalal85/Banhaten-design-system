@@ -116,7 +116,7 @@ const arabicSocialButtonMessages: SocialButtonMessages = {
 }
 
 const socialButtonVariants = cva(
-  "group/social-button relative inline-flex items-center justify-center whitespace-nowrap rounded-[var(--bh-social-button-radius)] bg-[var(--bh-social-button-bg)] text-[var(--bh-social-button-fg)] shadow-[var(--shadow-social-button)] outline-none transition-[background-color,box-shadow,color] [--bh-social-button-current-border:var(--bh-social-button-border)] [--shadow-social-button:inset_0px_0px_0px_var(--bh-border-width-default)_var(--bh-social-button-current-border,var(--bh-social-button-border,transparent)),var(--shadow-component-default)] rtl:[--bh-social-button-width:var(--bh-social-button-width-rtl)] hover:bg-[var(--bh-social-button-bg-hover)] focus-visible:[--bh-social-button-current-border:var(--bh-social-button-focus-border)] focus-visible:shadow-[var(--shadow-social-button-focus)] disabled:pointer-events-none disabled:opacity-[var(--bh-opacity-50)] [&_svg]:pointer-events-none [&_svg]:shrink-0",
+  "group/social-button relative inline-flex max-w-full min-w-0 items-center justify-center whitespace-nowrap rounded-[var(--bh-social-button-radius)] bg-[var(--bh-social-button-bg)] text-[var(--bh-social-button-fg)] shadow-[var(--shadow-social-button)] outline-none transition-[background-color,box-shadow,color] [--bh-social-button-current-border:var(--bh-social-button-border)] [--shadow-social-button:inset_0px_0px_0px_var(--bh-border-width-default)_var(--bh-social-button-current-border,var(--bh-social-button-border,transparent)),var(--shadow-component-default)] hover:bg-[var(--bh-social-button-bg-hover)] focus-visible:[--bh-social-button-current-border:var(--bh-social-button-focus-border)] focus-visible:shadow-[var(--shadow-social-button-focus)] disabled:pointer-events-none disabled:opacity-[var(--bh-opacity-50)] [&_svg]:pointer-events-none [&_svg]:shrink-0",
   {
     variants: {
       variant: {
@@ -184,7 +184,12 @@ const SocialButton = React.forwardRef<HTMLButtonElement, SocialButtonProps>(func
       ? String(visibleLabel)
       : defaultLabel
   const Comp = asChild ? Slot : "button"
-  const cssVars = getSocialButtonVars(config, selectedVariant, isIcon)
+  const cssVars = getSocialButtonVars(
+    config,
+    selectedVariant,
+    isIcon,
+    resolvedDirection
+  )
   const content = (
     <>
       <SocialButtonIcon platform={platform} />
@@ -192,7 +197,8 @@ const SocialButton = React.forwardRef<HTMLButtonElement, SocialButtonProps>(func
         <span
           data-slot="social-button-label"
           dir="auto"
-          className="min-w-0 pe-[var(--bh-social-button-label-padding-inline-end)]"
+          title={typeof visibleLabel === "string" ? visibleLabel : undefined}
+          className="min-w-0 overflow-hidden text-ellipsis pe-[var(--bh-social-button-label-padding-inline-end)]"
         >
           {visibleLabel}
         </span>
@@ -238,7 +244,8 @@ function isSimpleLabel(
 function getSocialButtonVars(
   config: SocialPlatformConfig,
   variant: SocialButtonVariant,
-  isIcon: boolean
+  isIcon: boolean,
+  direction: "ltr" | "rtl"
 ) {
   const isSolid = variant === "solid"
   const border = isSolid
@@ -262,7 +269,7 @@ function getSocialButtonVars(
     "--bh-social-button-icon": isSolid ? config.solidIcon : config.outlineIcon,
     "--bh-social-button-width": isIcon
       ? "var(--bh-social-button-height)"
-      : config.width.ltr,
+      : config.width[direction],
     "--bh-social-button-width-rtl": isIcon
       ? "var(--bh-social-button-height)"
       : config.width.rtl,

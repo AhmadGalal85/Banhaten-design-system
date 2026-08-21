@@ -67,7 +67,7 @@
     },
     "--bh-social-facebook-bg": {
       "type": "string",
-      "value": "#1877F2"
+      "value": "#1465CE"
     },
     "--bh-social-facebook-border": {
       "type": "string",
@@ -79,7 +79,7 @@
     },
     "--bh-social-facebook-hover": {
       "type": "string",
-      "value": "#1465CE"
+      "value": "#0F52A8"
     },
     "--bh-social-facebook-icon": {
       "type": "alias",
@@ -207,7 +207,7 @@
     },
     "--bh-social-whatsapp-bg": {
       "type": "string",
-      "value": "#09B248"
+      "value": "#087D34"
     },
     "--bh-social-whatsapp-border": {
       "type": "string",
@@ -219,7 +219,7 @@
     },
     "--bh-social-whatsapp-hover": {
       "type": "string",
-      "value": "#08973D"
+      "value": "#066428"
     },
     "--bh-social-whatsapp-icon": {
       "type": "alias",
