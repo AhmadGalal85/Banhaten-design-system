@@ -28,6 +28,7 @@ export type TimelineItemProps = TimelineStep & {
   className?: string;
   dir?: "ltr" | "rtl";
   orientation?: TimelineOrientation;
+  role?: "listitem" | "none" | "presentation";
   variant?: TimelineVariant;
 };
 
@@ -47,14 +48,12 @@ function classes(...names: Array<string | false | undefined>) {
 function Indicator({
   icon,
   orientation,
-  rtl,
   showLine,
   state,
   variant,
 }: {
   icon?: ReactNode;
   orientation: TimelineOrientation;
-  rtl: boolean;
   showLine: boolean;
   state: TimelineItemState;
   variant: TimelineVariant;
@@ -80,21 +79,11 @@ function Indicator({
       className={classes(
         "ds-timeline__indicator",
         `ds-timeline__indicator--${orientation}`,
-        rtl && "ds-timeline__indicator--rtl",
       )}
       aria-hidden="true"
     >
-      {orientation === "horizontal" && rtl ? (
-        <>
-          {line}
-          {marker}
-        </>
-      ) : (
-        <>
-          {marker}
-          {line}
-        </>
-      )}
+      {marker}
+      {line}
     </span>
   );
 }
@@ -108,6 +97,7 @@ export function TimelineItem({
   icon,
   label,
   orientation = "vertical",
+  role,
   showBottomDate = false,
   showCaption = true,
   showLeadingDate = true,
@@ -118,7 +108,6 @@ export function TimelineItem({
   topDate,
   variant = "default",
 }: TimelineItemProps) {
-  const rtl = dir === "rtl";
   const displayDate = date;
   const displayLabel = label;
   const displayCaption = caption;
@@ -142,7 +131,6 @@ export function TimelineItem({
     <Indicator
       icon={icon}
       orientation={orientation}
-      rtl={rtl}
       showLine={showLine}
       state={state}
       variant={variant}
@@ -160,11 +148,10 @@ export function TimelineItem({
         `ds-timeline-item--${orientation}`,
         `ds-timeline-item--${variant}`,
         `ds-timeline-item--${state}`,
-        rtl ? "ds-timeline-item--rtl" : "ds-timeline-item--ltr",
         className,
       )}
       dir={dir}
-      role="listitem"
+      role={role}
     >
       {leadingDate}
       {indicator}
@@ -174,15 +161,13 @@ export function TimelineItem({
 }
 
 export function Timeline({
-  ariaLabel,
+  ariaLabel = "Timeline",
   className,
   dir,
   orientation = "vertical",
   steps = [],
   variant = "default",
 }: TimelineProps) {
-  const rtl = dir === "rtl";
-
   return (
     <div
       aria-label={ariaLabel}
@@ -190,11 +175,11 @@ export function Timeline({
         "ds-timeline",
         `ds-timeline--${orientation}`,
         `ds-timeline--${variant}`,
-        rtl ? "ds-timeline--rtl" : "ds-timeline--ltr",
         className,
       )}
       dir={dir}
       role="list"
+      tabIndex={orientation === "horizontal" ? 0 : undefined}
     >
       {steps.map((step, index) => (
         <TimelineItem
@@ -202,6 +187,7 @@ export function Timeline({
           key={step.id ?? index}
           dir={dir}
           orientation={orientation}
+          role="listitem"
           showTopDate={step.showTopDate ?? orientation === "horizontal"}
           showBottomDate={step.showBottomDate ?? false}
           showPaddingBottom={step.showPaddingBottom ?? orientation === "vertical"}

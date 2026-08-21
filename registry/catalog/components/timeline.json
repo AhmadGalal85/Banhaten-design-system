@@ -1,6 +1,24 @@
 {
   "description": "Expanded timeline composition with vertical and horizontal orientations, dates, captions, active states, finished states, item variants, and RTL layouts.",
   "status": "expanded",
+  "variants": [
+    "default",
+    "icon"
+  ],
+  "states": [
+    "finished",
+    "active",
+    "inactive"
+  ],
+  "orientations": [
+    "vertical",
+    "horizontal"
+  ],
+  "rtl": {
+    "inheritsDirection": true,
+    "layout": "Marker, connector, date, title, and caption ordering follows inherited direction through :dir(rtl) and logical padding.",
+    "keyboard": "Horizontal timelines are focusable and own local inline scrolling in narrow containers."
+  },
   "dependencies": {
     "lucide-react": "^1.17.0"
   },
@@ -64,6 +82,7 @@
     "--bh-text-body-sm-regular-line-height",
     "--bh-timeline-grid-width",
     "--bh-timeline-narrow-width",
-    "--bh-timeline-sidebar-width"
+    "--bh-timeline-sidebar-width",
+    "--shadow-component-focus-ring"
   ]
 }

@@ -49,10 +49,17 @@
   align-items: flex-start;
   width: min(var(--bh-timeline-grid-width), 100%);
   min-width: 0;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  outline: none;
 }
 
-.ds-timeline--rtl,
-.ds-timeline-item--rtl {
+.ds-timeline--horizontal:focus-visible {
+  box-shadow: var(--shadow-component-focus-ring);
+}
+
+.ds-timeline:dir(rtl),
+.ds-timeline-item:dir(rtl) {
   font-family: var(--bh-font-family);
 }
 
@@ -68,7 +75,7 @@
   min-height: calc(var(--bh-space-9xl-64) + var(--bh-space-xl-12));
 }
 
-.ds-timeline-item--vertical.ds-timeline-item--rtl {
+.ds-timeline-item--vertical:dir(rtl) {
   justify-content: flex-end;
 }
 
@@ -82,7 +89,7 @@
   width: var(--bh-timeline-sidebar-width);
 }
 
-.ds-timeline-item--horizontal.ds-timeline-item--rtl {
+.ds-timeline-item--horizontal:dir(rtl) {
   align-items: flex-end;
 }
 
@@ -90,7 +97,6 @@
   flex: 0 0 auto;
   display: flex;
   align-items: center;
-  direction: ltr;
 }
 
 .ds-timeline__indicator--vertical {
@@ -190,7 +196,7 @@
   color: var(--timeline-content-default);
 }
 
-.ds-timeline-item--rtl .ds-timeline__body {
+.ds-timeline-item:dir(rtl) .ds-timeline__body {
   align-items: flex-end;
   text-align: right;
 }
@@ -198,12 +204,7 @@
 .ds-timeline-item--horizontal .ds-timeline__body {
   flex: 0 0 auto;
   width: 100%;
-  padding-right: var(--timeline-space-xl);
-}
-
-.ds-timeline-item--horizontal.ds-timeline-item--rtl .ds-timeline__body {
-  padding-right: 0;
-  padding-left: var(--timeline-space-xl);
+  padding-inline-end: var(--timeline-space-xl);
 }
 
 .ds-timeline__copy {
@@ -251,7 +252,7 @@
   padding-top: var(--timeline-space-xs);
 }
 
-.ds-timeline-item--vertical.ds-timeline-item--ltr .ds-timeline__date--leading {
+.ds-timeline-item--vertical:dir(ltr) .ds-timeline__date--leading {
   text-align: right;
 }
 
@@ -261,9 +262,9 @@
   text-align: start;
 }
 
-.ds-timeline-item--rtl .ds-timeline__date--leading,
-.ds-timeline-item--rtl .ds-timeline__date--top,
-.ds-timeline-item--rtl .ds-timeline__date--bottom {
+.ds-timeline-item:dir(rtl) .ds-timeline__date--leading,
+.ds-timeline-item:dir(rtl) .ds-timeline__date--top,
+.ds-timeline-item:dir(rtl) .ds-timeline__date--bottom {
   text-align: right;
 }
 
