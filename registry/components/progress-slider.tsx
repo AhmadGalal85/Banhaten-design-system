@@ -12,7 +12,7 @@ type ProgressSliderSize = "default" | "lg"
 const progressSliderVariants = cva(
   [
     "group/progress-slider relative flex touch-none select-none items-center",
-    "w-[var(--bh-progress-slider-width-current)] max-w-full",
+    "w-full max-w-[var(--bh-progress-slider-width-current)] min-w-0",
     "data-[disabled]:pointer-events-none data-[disabled]:opacity-[var(--bh-opacity-60)]",
     "[--bh-progress-slider-width-current:var(--bh-progress-slider-width-md)]",
     "[--bh-progress-slider-height-current:var(--bh-progress-slider-height-md)]",

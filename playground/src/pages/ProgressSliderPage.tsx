@@ -139,6 +139,7 @@ export function ProgressSliderPage({
       anatomy={{
         description:
           "Measured from the live control. Rows are the two sizes; the tone and ticks toggles re-measure the same pill so the track, grip handle, and radius stay verifiable.",
+        measureSelector: '[data-slot="progress-slider"]',
         options: [
           {
             id: "size",
@@ -166,13 +167,15 @@ export function ProgressSliderPage({
           },
         ],
         render: (selection) => (
-          <ProgressSlider
-            aria-label="Progress"
-            defaultValue={48}
-            showTicks={selection.ticks === "on"}
-            size={selection.size as ProgressSliderSize}
-            tone={selection.tone as ProgressSliderTone}
-          />
+          <div className="w-[var(--bh-progress-slider-width-lg)]">
+            <ProgressSlider
+              aria-label="Progress"
+              defaultValue={48}
+              showTicks={selection.ticks === "on"}
+              size={selection.size as ProgressSliderSize}
+              tone={selection.tone as ProgressSliderTone}
+            />
+          </div>
         ),
       }}
       alternatives={progressSliderAlternatives}
