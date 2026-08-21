@@ -109,6 +109,7 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 | `props.density` | `"compact" \| "default" \| "comfortable"; default "comfortable"; Preferred cross-component sizing contract. Maps to legacy xs, sm, or md group sizes.` |
 | `props.itemWidth` | `"fixed" \| "content"; default "fixed"; Uses the reviewed fixed matrix widths or lets each text item hug its content.` |
 | `densities` | `compact`, `default`, `comfortable` |
+| `features` | `contained horizontal scrolling for narrow containers`, `connected dividers remain intact while scrolling` |
 | `modes` | `default`, `iconOnly` |
 | `selectionTypes` | `single`, `multiple` |
 | `sizes` | `md`, `sm`, `xs` |

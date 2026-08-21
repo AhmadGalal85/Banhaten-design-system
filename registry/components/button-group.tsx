@@ -32,7 +32,7 @@ type ToggleGroupContextValue = {
 const toggleGroupContext = React.createContext<ToggleGroupContextValue | null>(null)
 
 const buttonGroupVariants = cva(
-  "inline-flex w-fit items-center overflow-hidden rounded-[var(--bh-button-group-radius)] bg-[var(--bh-button-group-bg)] text-[var(--bh-button-group-content)] shadow-[var(--shadow-button-group)] [--shadow-button-group:inset_0px_0px_0px_var(--bh-border-width-default)_var(--bh-button-group-border),var(--shadow-component-default)]",
+  "inline-flex w-fit max-w-full items-center overflow-x-auto overflow-y-hidden rounded-[var(--bh-button-group-radius)] bg-[var(--bh-button-group-bg)] text-[var(--bh-button-group-content)] shadow-[var(--shadow-button-group)] outline-none focus-visible:shadow-[var(--shadow-button-group-focus)] [--shadow-button-group:inset_0px_0px_0px_var(--bh-border-width-default)_var(--bh-button-group-border),var(--shadow-component-default)]",
   {
     variants: {
       size: {
@@ -200,6 +200,7 @@ const ButtonGroup = React.forwardRef<HTMLDivElement, ButtonGroupProps>(function 
   mode = "default",
   children,
   role = "group",
+  tabIndex = 0,
   ...props
 }, ref) {
   const resolvedSize = resolveButtonGroupSize(density, size)
@@ -222,6 +223,7 @@ const ButtonGroup = React.forwardRef<HTMLDivElement, ButtonGroupProps>(function 
         data-slot="button-group"
         ref={ref}
         role={role}
+        tabIndex={tabIndex}
         className={cn(buttonGroupVariants({ size: contextValue.size }), className)}
         {...props}
       >

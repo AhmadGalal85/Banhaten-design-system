@@ -79,6 +79,10 @@
     "Connected action group",
     "Text formatting toggle group"
   ],
+  "features": [
+    "contained horizontal scrolling for narrow containers",
+    "connected dividers remain intact while scrolling"
+  ],
   "rtl": {
     "inheritsDirection": true,
     "itemSizing": "LTR and RTL default items keep their fixed Figma matrix widths. Icon-only groups keep the same square dimensions.",
