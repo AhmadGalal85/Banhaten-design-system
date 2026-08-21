@@ -10,6 +10,7 @@ import { Card } from "@/components/ui/card"
 import {
   Badge,
   Button,
+  CardSurface,
   ChartLineIcon,
   ChevronDownIcon,
   ChevronRightIcon,
@@ -28,6 +29,7 @@ import {
   PlusIcon,
   React,
   SendIcon,
+  Sidebar,
   Textarea,
   UsersIcon,
   cn,
@@ -298,9 +300,6 @@ export function AcmeFinanceAdvisorBackground({
               <section
                 aria-label={rtl ? "مؤشرات Acme المالية" : "Acme financial metrics"}
                 className="acme-kpi-grid acme-gap"
-                data-gap="component"
-                data-gap-id="acme-kpi-card-grid"
-                data-gap-severity="approximation"
               >
                 {copy.metrics.map((metric) => (
                   <MetricCard key={metric.id} metric={metric} />
@@ -310,18 +309,12 @@ export function AcmeFinanceAdvisorBackground({
               <SummaryBlock copy={copy} />
             </section>
 
-            <section
+            <CardSurface
               aria-label={rtl ? "مؤلف المستشار" : "Advisor composer"}
-              className="acme-advisor acme-gap"
-              data-gap="component"
-              data-gap-id="acme-advisor-composer"
-              data-gap-severity="approximation"
+              className="acme-advisor"
             >
               <div
-                className="acme-action-pills acme-gap"
-                data-gap="component"
-                data-gap-id="acme-advisor-action-pills"
-                data-gap-severity="approximation"
+                className="acme-action-pills"
               >
                 {copy.reportActions.map(({ icon: Icon, label }) => (
                   <Badge
@@ -376,7 +369,7 @@ export function AcmeFinanceAdvisorBackground({
                   </span>
                 </div>
               </div>
-            </section>
+            </CardSurface>
           </div>
         </main>
       </section>
@@ -400,11 +393,7 @@ function AcmeSidebar({ copy }: { copy: AcmeCopy }) {
   ]
 
   return (
-    <aside
-      className="acme-sidebar acme-gap"
-      data-gap="component"
-      data-gap-id="acme-sidebar-navigation"
-    >
+    <Sidebar className="acme-sidebar">
       <header className="acme-sidebar-brand">
         <span className="acme-brand-lockup">
           <img alt="" src={logoSrc} />
@@ -448,7 +437,7 @@ function AcmeSidebar({ copy }: { copy: AcmeCopy }) {
           <SidebarMenuItem item={item} key={item.label} />
         ))}
       </MenuPreview>
-    </aside>
+    </Sidebar>
   )
 }
 
@@ -520,9 +509,6 @@ function SummaryBlock({ copy }: { copy: AcmeCopy }) {
     <section
       aria-label={copy.summary}
       className="acme-summary acme-gap"
-      data-gap="component"
-      data-gap-id="acme-summary-narrative"
-      data-gap-severity="approximation"
     >
       <div className="acme-summary-rule">
         <span>{copy.summary}</span>
