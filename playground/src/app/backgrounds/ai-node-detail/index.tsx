@@ -239,8 +239,6 @@ function AiNodeDetailScene({ locale }: { locale: Locale }) {
 
         <div
           className="ai-node-graph-canvas ai-node-detail-gap"
-          data-gap="component"
-          data-gap-id="node-graph-canvas-and-nodes"
         >
           <GraphBackdrop copy={t} />
         </div>
@@ -249,9 +247,6 @@ function AiNodeDetailScene({ locale }: { locale: Locale }) {
       <aside
         aria-label={t.title}
         className="ai-node-detail-panel ai-node-detail-gap"
-        data-gap="component"
-        data-gap-id="node-detail-panel-composition"
-        data-gap-severity="approximation"
       >
         <header className="ai-node-panel-header">
           <div className="ai-node-panel-title">
@@ -477,8 +472,6 @@ function GraphNode({
         active && "is-active",
         className
       )}
-      data-gap="component"
-      data-gap-id="node-graph-canvas-and-nodes"
     >
       <span
         className="ai-node-graph-icon ai-node-detail-gap"

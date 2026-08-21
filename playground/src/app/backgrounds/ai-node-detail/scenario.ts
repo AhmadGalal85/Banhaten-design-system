@@ -75,29 +75,6 @@ export default defineBackgroundScenario({
         "The cropped gray stage, rounded product frame, fixed topbar, and dotted graph canvas are assembled locally from Banhaten surface, border, radius, shadow, and spacing tokens. The design system does not yet expose this workflow-editor shell.",
     },
     {
-      id: "node-graph-canvas-and-nodes",
-      kind: "component",
-      label: "node canvas and node cards",
-      detail:
-        "The connector rails, partially cropped node cards, active node styling, and node status chips need a reusable workflow-canvas or node-card component. This test only uses local layout plus Banhaten Badge chips as a visible fallback.",
-    },
-    {
-      id: "node-detail-panel-composition",
-      kind: "component",
-      severity: "approximation",
-      label: "AI node detail side panel",
-      detail:
-        "The side-panel shell is local, but the visible reusable pieces are Banhaten Card, Badge, ButtonGroup, Button, Attribute rows, Lucide icons, and existing spacing, radius, surface, border, and typography tokens.",
-    },
-    {
-      id: "node-detail-metric-and-action-sections",
-      kind: "component",
-      severity: "approximation",
-      label: "metric and action section cards",
-      detail:
-        "The section labels, metric grid, trend chips, quick-action rows, and metadata list are composed from Banhaten Card, Badge, Button, Attribute, icon, spacing, border, radius, and typography primitives. A first-class node-details panel component is still absent.",
-    },
-    {
       id: "node-directional-provider-icons",
       kind: "icon asset",
       severity: "approximation",
