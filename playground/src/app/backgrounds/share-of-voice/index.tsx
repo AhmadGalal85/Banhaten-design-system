@@ -155,9 +155,6 @@ export function ShareOfVoiceBackground({
       >
         <Card
           className="share-of-voice-card share-of-voice-gap"
-          data-gap="component"
-          data-gap-id="share-of-voice-analytics-card"
-          data-gap-severity="approximation"
           footer={
             <ShareOfVoiceCardBody columns={columns} copy={copy} rows={rows} />
           }
@@ -216,9 +213,6 @@ function ShareOfVoiceCardBody({
     <div className="share-of-voice-card-body">
       <div
         className="share-of-voice-summary share-of-voice-gap"
-        data-gap="component"
-        data-gap-id="share-of-voice-chart-summary"
-        data-gap-severity="approximation"
       >
         <div className="share-of-voice-metric">
           <strong>{copy.value}</strong>
@@ -250,9 +244,6 @@ function ShareOfVoiceCardBody({
       <div
         aria-label={copy.shareOfVoice}
         className="share-of-voice-stack share-of-voice-gap"
-        data-gap="component"
-        data-gap-id="share-of-voice-chart-summary"
-        data-gap-severity="approximation"
         role="img"
       >
         {shareSegments.map((segment) => (
@@ -269,10 +260,7 @@ function ShareOfVoiceCardBody({
       </div>
 
       <div
-        className="share-of-voice-table share-of-voice-gap"
-        data-gap="component"
-        data-gap-id="share-of-voice-analytics-table"
-        data-gap-severity="approximation"
+        className="share-of-voice-table"
       >
         <Table columns={columns} rows={rows} size="lg" />
       </div>

@@ -25,30 +25,6 @@ export default defineBackgroundScenario({
         "The full dark presentation stage, guide lines, corner arcs, centered card placement, and reflection staging are local to this background test. Banhaten does not expose this reusable screenshot-comparison shell.",
     },
     {
-      id: "share-of-voice-analytics-card",
-      kind: "component",
-      severity: "approximation",
-      label: "share-of-voice analytics card",
-      detail:
-        "The surface uses the existing Banhaten Card primitive as the root and composes Select, Badge, Button, Table, typography, spacing, radius, border, and shadow tokens inside it. The current Card API does not own metric, chart, table, and footer slots for this analytics-card pattern.",
-    },
-    {
-      id: "share-of-voice-chart-summary",
-      kind: "component",
-      severity: "approximation",
-      label: "metric and stacked share bar",
-      detail:
-        "The large metric, positive trend pill, and segmented share bar are a local composition using Banhaten Badge, typography, radius, spacing, and existing accent tokens. A reusable compact analytics-summary or stacked-bar component is not available yet.",
-    },
-    {
-      id: "share-of-voice-analytics-table",
-      kind: "component",
-      severity: "approximation",
-      label: "analytics table density",
-      detail:
-        "The niche table uses the existing Banhaten Table primitive with custom cell content and a marked local analytics-card density. The Table component covers headers, row semantics, columns, and RTL direction, but does not expose this large dark dashboard-card density as a variant.",
-    },
-    {
       id: "share-of-voice-dark-elevation",
       kind: "token",
       severity: "approximation",
