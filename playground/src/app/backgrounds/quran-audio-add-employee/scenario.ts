@@ -29,30 +29,6 @@ export default defineBackgroundScenario({
         "The paired organization switcher, fixed navigation rail, account header, and long onboarding canvas are assembled locally. Banhaten does not yet expose this complete application-shell pattern as a reusable component.",
     },
     {
-      id: "quran-audio-sidebar-navigation",
-      kind: "component",
-      severity: "approximation",
-      label: "employee administration sidebar",
-      detail:
-        "The selected Employees row, grouped admin destinations, directional chevrons, and logout action are composed from Banhaten surfaces, typography, spacing tokens, and Lucide icons. The composition is close enough to remain purple rather than a missing component.",
-    },
-    {
-      id: "quran-audio-progress-stepper",
-      kind: "component",
-      severity: "approximation",
-      label: "three-step employee progress indicator",
-      detail:
-        "The numbered steps, connector rules, active state, and labels are a local tokenized composition because the current component set does not include this exact horizontal stepper.",
-    },
-    {
-      id: "quran-audio-employment-form-grid",
-      kind: "component",
-      severity: "approximation",
-      label: "dense employment field grid",
-      detail:
-        "The four-column employment form uses Banhaten Input, Select, Button, and Button Group primitives with existing semantic colors, spacing, typography, radii, and shadows. Only the responsive field-grid composition is local.",
-    },
-    {
       id: "quran-audio-inferred-probation-controls",
       kind: "layout/composition pattern",
       severity: "approximation",

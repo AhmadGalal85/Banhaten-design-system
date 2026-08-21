@@ -21,6 +21,7 @@ import {
   ChevronLeftIcon,
   LayoutDashboardIcon,
   LogOutIcon,
+  ProgressSteps,
   Select,
   SelectMenuItem,
   UsersIcon,
@@ -374,8 +375,6 @@ function Sidebar({
   return (
     <aside
       className="quran-audio-sidebar quran-audio-marker quran-audio-marker--approx"
-      data-gap="component approximation"
-      data-gap-id="quran-audio-sidebar-navigation"
     >
       <nav aria-label={rtl ? "التنقل الرئيسي" : "Main navigation"}>
         {navigationItems.map(({ active, expandable, icon: Icon, label }) => (
@@ -429,8 +428,6 @@ function EmployeeForm({
 
       <section
         className="quran-audio-employment quran-audio-marker quran-audio-marker--approx"
-        data-gap="component approximation"
-        data-gap-id="quran-audio-employment-form-grid"
       >
         <h2>{copy.employmentInformation}</h2>
 
@@ -509,38 +506,20 @@ function ProgressStepper({ copy }: { copy: PageCopy }) {
   ]
 
   return (
-    <section
-      aria-label={copy.employmentDetails}
-      className="quran-audio-stepper quran-audio-marker quran-audio-marker--approx"
-      data-gap="component approximation"
-      data-gap-id="quran-audio-progress-stepper"
-    >
-      <div className="quran-audio-stepper-track">
-        {steps.map((label, index) => (
-          <React.Fragment key={label}>
-            <div
-              className={cn(
-                "quran-audio-step",
-                index === 0 && "is-complete",
-                index === 1 && "is-active"
-              )}
-            >
-              <span>{index + 1}</span>
-              <strong>{label}</strong>
-            </div>
-            {index < steps.length - 1 ? (
-              <span
-                aria-hidden="true"
-                className={cn(
-                  "quran-audio-step-line",
-                  index === 0 && "is-complete"
-                )}
-              />
-            ) : null}
-          </React.Fragment>
-        ))}
-      </div>
-    </section>
+    <ProgressSteps
+      activeIndex={1}
+      ariaLabel={copy.employmentDetails}
+      className="quran-audio-stepper quran-audio-stepper-track"
+      classNames={{
+        connector: "quran-audio-step-line",
+        item: "quran-audio-step",
+      }}
+      items={steps.map((label, index) => ({
+        label: <strong>{label}</strong>,
+        marker: index + 1,
+        state: index === 0 ? "complete" : index === 1 ? "active" : "todo",
+      }))}
+    />
   )
 }
 
