@@ -1,6 +1,16 @@
 {
   "description": "Expanded onboarding step list item with finished, active, and inactive progress states for compact setup flows in LTR and RTL.",
   "status": "expanded",
+  "states": [
+    "finished",
+    "active",
+    "inactive"
+  ],
+  "rtl": {
+    "inheritsDirection": true,
+    "layout": "Marker lines and label alignment follow inherited direction through logical CSS and :dir(rtl).",
+    "semantics": "Decorative progress geometry is hidden from assistive technology while the visible label remains readable."
+  },
   "dependencies": {
     "lucide-react": "^1.17.0"
   },

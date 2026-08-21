@@ -21,7 +21,6 @@ export function OnboardingStepListItem({
   showTrailingLine = true,
   state = "finished",
 }: OnboardingStepListItemProps) {
-  const rtl = dir === "rtl";
   const isFinished = state === "finished";
   const isActive = state === "active";
   const isInactive = state === "inactive";
@@ -31,7 +30,6 @@ export function OnboardingStepListItem({
       className={[
         "ds-onboarding-step",
         `ds-onboarding-step--${state}`,
-        rtl ? "ds-onboarding-step--rtl" : "ds-onboarding-step--ltr",
         className,
       ]
         .filter(Boolean)

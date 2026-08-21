@@ -56,7 +56,7 @@
   color: var(--onboarding-step-content-subtle);
 }
 
-.ds-onboarding-step--rtl {
+.ds-onboarding-step:dir(rtl) {
   font-family: var(--bh-font-family);
 }
 
@@ -78,7 +78,7 @@
   word-break: break-word;
 }
 
-.ds-onboarding-step--rtl .ds-onboarding-step__label {
+.ds-onboarding-step:dir(rtl) .ds-onboarding-step__label {
   text-align: right;
 }
 
