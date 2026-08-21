@@ -41,7 +41,7 @@ assert.deepEqual(
   firstCompilation.projectionStats,
   [
     { from: "effects", to: "darkEffects", count: 42 },
-    { from: "overrides", to: "darkEffects", count: 8 },
+    { from: "overrides", to: "darkEffects", count: 3 },
     { from: "components", to: "scopedAliases", count: 86 },
     { from: "effects", to: "scopedAliases", count: 5 },
   ],
@@ -57,8 +57,141 @@ assert.equal(
 )
 assert.deepEqual(
   partitionSharedEntries(effects, darkEffects),
-  { exact: 34, overridden: 8 },
-  "dark effects must project 34 exact effects and explicitly override 8",
+  { exact: 39, overridden: 3 },
+  "dark effects must project 39 exact effects and explicitly override 3",
+)
+
+const figmaShadowScale = {
+  "--shadow-xs": {
+    type: "shadow",
+    value: "0px 1px 2px 0px rgb(15 17 20 / 0.06)",
+  },
+  "--shadow-sm": {
+    type: "shadow",
+    value: "0px 1px 3px 0px rgb(15 17 20 / 0.1)",
+  },
+  "--shadow-md": {
+    type: "shadow",
+    value: "0px 1.75px 4px -1px rgb(15 17 20 / 0.1)",
+  },
+  "--shadow-lg": {
+    type: "shadow",
+    value:
+      "0px 10px 16px -3px rgb(15 17 20 / 0.06), 0px 4px 6px -2px rgb(15 17 20 / 0.04)",
+  },
+  "--shadow-xl": {
+    type: "shadow",
+    value:
+      "0px 20px 25px -5px rgb(15 17 20 / 0.08), 0px 10px 10px -5px rgb(15 17 20 / 0.06)",
+  },
+}
+assert.deepEqual(
+  pickEntries(effects, Object.keys(figmaShadowScale)),
+  figmaShadowScale,
+  "light effects must retain the reviewed Figma Shadow/xs through Shadow/xl recipes",
+)
+assert.deepEqual(
+  pickEntries(darkEffects, Object.keys(figmaShadowScale)),
+  figmaShadowScale,
+  "dark effects must inherit the mode-independent Figma shadow scale unchanged",
+)
+
+const figmaShadowConsumers = {
+  "--shadow-date-surface": {
+    type: "shadow",
+    value:
+      "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-date-surface-border, var(--bh-border-subtle)), var(--shadow-lg)",
+  },
+  "--shadow-menu": {
+    type: "shadow",
+    value:
+      "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-menu-border), var(--shadow-lg)",
+  },
+  "--shadow-popover": {
+    type: "shadow",
+    value:
+      "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-popover-border), var(--shadow-lg)",
+  },
+  "--shadow-select-menu": {
+    type: "shadow",
+    value:
+      "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-menu-border), var(--shadow-lg)",
+  },
+  "--shadow-slider-thumb": {
+    type: "alias",
+    value: "var(--shadow-md)",
+  },
+  "--shadow-slider-tooltip": {
+    type: "alias",
+    value: "var(--shadow-lg)",
+  },
+}
+assert.deepEqual(
+  pickEntries(effects, Object.keys(figmaShadowConsumers)),
+  figmaShadowConsumers,
+  "semantic shadow consumers must retain their reviewed Figma scale assignments",
+)
+
+const componentShadowContracts = [
+  {
+    path: "registry/components/modal.tsx",
+    expected: /--shadow-modal:[^"\n]*var\(--shadow-lg\)/,
+    message: "modal must use the Figma Shadow/lg elevation",
+  },
+  {
+    path: "registry/components/alert-dialog.tsx",
+    expected: /--shadow-modal:[^"\n]*var\(--shadow-lg\)/,
+    message: "alert dialog must use the Figma Shadow/lg elevation",
+  },
+  {
+    path: "registry/components/tooltip.tsx",
+    expected: /--bh-tooltip-shadow:[^"\n]*var\(--shadow-lg\)/,
+    message: "default tooltip must use the Figma Shadow/lg elevation",
+  },
+  {
+    path: "registry/components/toggle.tsx",
+    expected: /shadow-\[var\(--shadow-md\)\]/,
+    message: "toggle handle must use the Figma Shadow/md elevation",
+  },
+  {
+    path: "registry/components/expanded/banner.css",
+    expected: /--banner-shadow-floating:\s*var\(--shadow-md\);/,
+    message: "floating banner must use the Figma Shadow/md elevation",
+  },
+  {
+    path: "registry/components/navigation-menu.tsx",
+    expected:
+      /data-slot="navigation-menu-indicator"[\s\S]*shadow-\[inset_0_0_0_var\(--bh-border-width-default\)_var\(--bh-border-subtle\)\]/,
+    message: "navigation menu indicator must keep a border-only shadow",
+  },
+]
+for (const contract of componentShadowContracts) {
+  const source = await fs.readFile(path.join(repoRoot, contract.path), "utf8")
+  assert.match(source, contract.expected, contract.message)
+}
+
+const uncontrolledShadowUtilityPattern =
+  /(?<![-\w])shadow-(?:sm|md|lg|xl|2xl)(?![-\w])/
+const uncontrolledShadowUtilities = []
+for (const sourceRoot of [
+  path.join(repoRoot, "playground", "src"),
+  path.join(repoRoot, "registry", "components"),
+  path.join(repoRoot, "registry", "examples"),
+]) {
+  for (const sourcePath of await collectSourceFiles(sourceRoot)) {
+    const source = await fs.readFile(sourcePath, "utf8")
+    const match = source.match(uncontrolledShadowUtilityPattern)
+    if (match) {
+      uncontrolledShadowUtilities.push(
+        `${path.relative(repoRoot, sourcePath)}: ${match[0]}`,
+      )
+    }
+  }
+}
+assert.deepEqual(
+  uncontrolledShadowUtilities,
+  [],
+  "component and playground sources must use explicit Banhaten shadow variables",
 )
 
 assert.throws(
@@ -147,6 +280,23 @@ function partitionSharedEntries(left, right) {
     else overridden += 1
   }
   return { exact, overridden }
+}
+
+function pickEntries(source, keys) {
+  return Object.fromEntries(keys.map((key) => [key, source[key]]))
+}
+
+async function collectSourceFiles(root) {
+  const entries = await fs.readdir(root, { withFileTypes: true })
+  const files = await Promise.all(
+    entries.map(async (entry) => {
+      const entryPath = path.join(root, entry.name)
+      if (entry.isDirectory()) return collectSourceFiles(entryPath)
+      if (/\.(?:css|ts|tsx)$/.test(entry.name)) return [entryPath]
+      return []
+    }),
+  )
+  return files.flat()
 }
 
 async function assertRejectsFixture(configure, expected, message) {
