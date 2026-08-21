@@ -8,6 +8,7 @@ import {
   ChevronDownIcon,
   CircleDotIcon,
   ClockIcon,
+  DataTableSurface,
   Grid2X2Icon,
   InfoIcon,
   Input,
@@ -108,7 +109,7 @@ export function SchoolAssignmentsBackground() {
         data-gap="layout"
         data-gap-id="school-app-workspace-shell"
       >
-        <aside className="school-sidebar school-gap" data-gap="component">
+        <aside className="school-sidebar school-gap">
           <div className="school-sidebar__top">
             <div className="school-brand-row">
               <span
@@ -122,10 +123,11 @@ export function SchoolAssignmentsBackground() {
               <span>Cypress High School</span>
             </div>
 
-            <button
+            <Button
               className="school-class-switch school-gap"
-              data-gap="component"
+              size="sm"
               type="button"
+              variant="outline"
             >
               <span
                 aria-hidden="true"
@@ -137,12 +139,11 @@ export function SchoolAssignmentsBackground() {
               </span>
               <span>English 8B - Period 2</span>
               <ChevronDownIcon aria-hidden="true" />
-            </button>
+            </Button>
 
             <MenuPreview
               aria-label="School navigation"
               className="school-nav-menu school-gap"
-              data-gap="component"
               role="navigation"
               width="auto"
             >
@@ -167,8 +168,6 @@ export function SchoolAssignmentsBackground() {
 
             <section
               className="school-students school-gap"
-              data-gap="component"
-              data-gap-id="class-switcher-and-student-roster"
             >
               <div className="school-students__header">
                 <span>Students</span>
@@ -257,26 +256,32 @@ export function SchoolAssignmentsBackground() {
               />
 
               <div className="school-toolbar__right">
-                <button
+                <Button
                   className="school-type-filter school-gap"
-                  data-gap="component"
+                  size="sm"
                   type="button"
+                  variant="outline"
                 >
                   <Grid2X2Icon aria-hidden="true" />
                   <span>Type: All</span>
-                </button>
+                </Button>
                 <div
                   aria-label="Assignment view mode"
                   className="school-view-switch school-gap"
-                  data-gap="component"
                   role="group"
                 >
-                  <button aria-label="Calendar view" type="button">
+                  <Button aria-label="Calendar view" size="icon-sm" type="button" variant="ghost">
                     <CalendarIcon aria-hidden="true" />
-                  </button>
-                  <button aria-label="Table view" className="is-active" type="button">
+                  </Button>
+                  <Button
+                    aria-label="Table view"
+                    className="is-active"
+                    size="icon-sm"
+                    type="button"
+                    variant="ghost"
+                  >
                     <Grid2X2Icon aria-hidden="true" />
-                  </button>
+                  </Button>
                 </div>
               </div>
             </div>
@@ -291,11 +296,7 @@ export function SchoolAssignmentsBackground() {
 
 function SchoolAssignmentsTable() {
   return (
-    <div
-      className="school-table school-gap"
-      data-gap="component"
-      data-gap-id="assignments-table"
-    >
+    <DataTableSurface className="school-table">
       <div className="school-table__header" role="row">
         <span>Name</span>
         <span>Submissions</span>
@@ -328,7 +329,7 @@ function SchoolAssignmentsTable() {
           </span>
         </div>
       ))}
-    </div>
+    </DataTableSurface>
   )
 }
 

@@ -32,20 +32,6 @@ export default defineBackgroundScenario({
         "The reference uses a warm charcoal page backdrop, near-black panels, and broad soft elevation. This test mixes existing Banhaten dark tokens, so the shell stays marked until named backdrop/elevation tokens exist.",
     },
     {
-      id: "class-switcher-and-student-roster",
-      kind: "component",
-      label: "class switcher and student roster",
-      detail:
-        "The class selector, Students count header, keyboard-shortcut search, roster initials, and right-aligned scores are assembled locally from Button, Input, Menu, Avatar, and typography primitives.",
-    },
-    {
-      id: "assignments-table",
-      kind: "component",
-      label: "assignments table",
-      detail:
-        "The table uses Banhaten spacing, borders, badges, and typography, but the exact assignment-table composition with status/type icon cells, grade markers, and row actions is not a reusable component.",
-    },
-    {
       id: "school-subject-and-assignment-glyphs",
       kind: "icon asset",
       label: "school, subject, and assignment glyphs",
