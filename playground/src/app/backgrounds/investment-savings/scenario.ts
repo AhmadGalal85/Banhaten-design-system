@@ -26,14 +26,6 @@ export default defineBackgroundScenario({
       detail:
         "The APY badge, savings headline, vertical divider, and investment-control panel are assembled locally from Banhaten typography, radius, spacing, and accent tokens. This is close enough for the reference and does not need red missing-component treatment.",
     },
-    {
-      id: "investment-amount-range",
-      kind: "component",
-      label: "purple amount range selector",
-      severity: "approximation",
-      detail:
-        "The amount pill is local to this calculator, while the rounded range track, handle grip, tick dots, focus behavior, and RTL handling now use the reusable Banhaten Slider component.",
-    },
   ],
   loadImplementation: () =>
     import("./index").then((module) => ({

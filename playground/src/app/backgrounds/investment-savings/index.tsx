@@ -114,8 +114,6 @@ function InvestmentRange({
       aria-label={label}
       ariaValueText={valueText}
       className="investment-range investment-gap"
-      data-gap="component"
-      data-gap-id="investment-amount-range"
       max={35000}
       min={1000}
       showTicks
