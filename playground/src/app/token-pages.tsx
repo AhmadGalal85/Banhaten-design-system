@@ -66,38 +66,38 @@ type ShadowFamily = {
 const tokenCatalog = tokenCatalogJson as unknown as BanhatenTokenCatalog
 const shadowFamilies: readonly ShadowFamily[] = [
   {
-    group: "General Shadow Scale",
-    title: "Extra small",
+    group: "Shadow",
+    title: "xs",
     token: "--shadow-xs",
-    usage: "Small standalone elevation step for compact raised details.",
+    usage: "Compact elevation used by small raised details and file-upload error surfaces.",
     preview: "surface",
   },
   {
-    group: "General Shadow Scale",
-    title: "Small",
+    group: "Shadow",
+    title: "sm",
     token: "--shadow-sm",
-    usage: "Low elevation for quiet surfaces that need more separation than extra small.",
+    usage: "Low elevation for quiet cards, panels, and staged content surfaces.",
     preview: "surface",
   },
   {
-    group: "General Shadow Scale",
-    title: "Medium",
+    group: "Shadow",
+    title: "md",
     token: "--shadow-md",
-    usage: "Shared overlay elevation used by compact floating surfaces and tooltips.",
+    usage: "Detached-control elevation used by slider and toggle handles and floating banners.",
     preview: "surface",
   },
   {
-    group: "General Shadow Scale",
-    title: "Large",
+    group: "Shadow",
+    title: "lg",
     token: "--shadow-lg",
-    usage: "Stronger elevation for prominent layered surfaces.",
+    usage: "Overlay elevation for menus, tooltips, date surfaces, and dialogs.",
     preview: "surface",
   },
   {
-    group: "General Shadow Scale",
-    title: "Extra large",
+    group: "Shadow",
+    title: "xl",
     token: "--shadow-xl",
-    usage: "Highest general elevation step for the most prominent floating surfaces.",
+    usage: "Maximum elevation reserved for future surfaces that need more separation than dialogs.",
     preview: "surface",
   },
   {
@@ -146,6 +146,13 @@ const shadowFamilies: readonly ShadowFamily[] = [
     aliases: [
       { token: "--shadow-pagination-control", description: "Pagination control alias." },
     ],
+  },
+  {
+    group: "Component Shadows",
+    title: "Sidebar",
+    token: "--shadow-sidebar",
+    usage: "Directional sidebar edge inset stacked with the shared component surface effect.",
+    preview: "surface",
   },
   {
     group: "Control Strokes",
@@ -252,35 +259,35 @@ const shadowFamilies: readonly ShadowFamily[] = [
     group: "Overlay Surfaces",
     title: "Menu",
     token: "--shadow-menu",
-    usage: "Menu surface stroke plus shared component elevation.",
+    usage: "Menu surface stroke stacked with the large Figma shadow.",
     preview: "menu",
   },
   {
     group: "Overlay Surfaces",
     title: "Popover",
     token: "--shadow-popover",
-    usage: "Popover surface stroke plus shared component elevation.",
+    usage: "Popover surface stroke stacked with the large Figma shadow.",
     preview: "menu",
   },
   {
     group: "Overlay Surfaces",
     title: "Select menu",
     token: "--shadow-select-menu",
-    usage: "Select dropdown menu stroke plus shared component elevation.",
+    usage: "Select dropdown menu stroke stacked with the large Figma shadow.",
     preview: "menu",
   },
   {
     group: "Overlay Surfaces",
     title: "Date surface",
     token: "--shadow-date-surface",
-    usage: "Date picker popover surface stroke stacked with medium overlay elevation.",
+    usage: "Date picker popover surface stroke stacked with the large Figma shadow.",
     preview: "menu",
   },
   {
     group: "Overlay Surfaces",
     title: "Slider tooltip",
     token: "--shadow-slider-tooltip",
-    usage: "Slider value tooltip elevation using the medium general scale.",
+    usage: "Slider value tooltip elevation using the large Figma shadow.",
     preview: "menu",
   },
   {
@@ -754,7 +761,7 @@ export function ShadowsPage({ tokens }: { tokens: Record<string, string> }) {
   const groups = groupShadowFamilies(filteredShadows)
   const coreShadowCount = shadowFamilies.filter(
     (shadow) =>
-      shadow.group === "General Shadow Scale" ||
+      shadow.group === "Shadow" ||
       shadow.group === "Component Shadows"
   ).length
   const aliasCount =
@@ -1134,7 +1141,7 @@ function RadiusTokenCard({
     <article className="rounded-md border border-border bg-card p-3">
       <div className="flex h-24 items-center justify-center rounded-md bg-muted">
         <div
-          className="h-14 w-20 border border-primary bg-background shadow-sm"
+          className="h-14 w-20 border border-primary bg-background shadow-[var(--shadow-sm)]"
           style={{ borderRadius: radius }}
         />
       </div>
