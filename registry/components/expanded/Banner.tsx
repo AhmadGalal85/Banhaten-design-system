@@ -101,7 +101,6 @@ export function Banner({
         `ds-banner--${size}`,
         `ds-banner--${color}`,
         `ds-banner--${content}`,
-        dir === "rtl" && "ds-banner--rtl",
         className,
       )}
       dir={dir}

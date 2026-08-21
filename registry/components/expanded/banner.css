@@ -1,10 +1,10 @@
 .ds-banner {
-  --banner-bg-brand: var(--bh-bg-brand-default);
+  --banner-bg-brand: var(--bh-bg-brand-bold);
   --banner-bg-brand-soft: var(--bh-bg-brand-soft);
   --banner-bg-muted: var(--bh-bg-muted);
   --banner-border-subtle: var(--bh-border-subtle);
   --banner-content-default: var(--bh-content-default);
-  --banner-content-inverse: var(--bh-content-inverse);
+  --banner-content-inverse: var(--bh-content-on-brand);
   --banner-content-link: var(--bh-content-link);
   --banner-radius-floating: var(--bh-radius-xl-10);
   --banner-space-xxs: var(--bh-space-xxs-2);
@@ -22,12 +22,13 @@
   box-sizing: border-box;
   position: relative;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
   gap: var(--banner-space-3xl);
   width: 100%;
   min-height: var(--banner-height-slim);
-  height: 100%;
+  height: auto;
   padding: var(--banner-space-xl) var(--banner-space-3xl);
   border: var(--bh-space-xxxs-1) solid transparent;
   border-radius: 0;
@@ -104,6 +105,9 @@
 }
 
 .ds-banner__main {
+  max-width: 100%;
+  flex: 1 1 calc(var(--bh-space-19xl-384) - var(--bh-space-8xl-48));
+  flex-wrap: wrap;
   justify-content: center;
   gap: var(--banner-space-xl);
 }
@@ -114,11 +118,16 @@
 }
 
 .ds-banner__leading {
+  max-width: 100%;
+  flex: 1 1 var(--bh-space-17xl-288);
+  flex-wrap: wrap;
   gap: var(--banner-space-xl);
 }
 
 .ds-banner__tail {
-  flex: 0 0 auto;
+  max-width: 100%;
+  flex: 0 1 auto;
+  flex-wrap: wrap;
   gap: var(--banner-space-3xl);
 }
 
@@ -157,7 +166,7 @@
 .ds-banner__separator,
 .ds-banner__description {
   letter-spacing: var(--bh-text-body-md-medium-letter-spacing);
-  white-space: nowrap;
+  white-space: normal;
   word-break: break-word;
 }
 
@@ -220,26 +229,27 @@
 
 .ds-banner__input {
   flex: 0 1 var(--banner-input-width);
-  width: var(--banner-input-width);
+  width: min(100%, var(--banner-input-width));
+  min-width: 0;
 }
 
-.ds-banner--rtl {
+.ds-banner:dir(rtl) {
   font-family: var(--bh-font-family);
 }
 
-.ds-banner--rtl.ds-banner--title .ds-banner__title-only {
+.ds-banner:dir(rtl).ds-banner--title .ds-banner__title-only {
   font-size: var(--bh-text-body-2xs-medium-font-size);
   font-weight: var(--bh-text-body-2xs-medium-font-weight);
   line-height: var(--bh-text-body-2xs-medium-line-height);
   text-align: right;
 }
 
-.ds-banner--rtl .ds-banner__description {
+.ds-banner:dir(rtl) .ds-banner__description {
   font-size: var(--bh-text-body-2xs-medium-font-size);
   font-weight: var(--bh-text-body-2xs-medium-font-weight);
   line-height: var(--bh-text-body-2xs-medium-line-height);
 }
 
-.ds-banner--rtl .ds-banner__title {
+.ds-banner:dir(rtl) .ds-banner__title {
   text-align: right;
 }
