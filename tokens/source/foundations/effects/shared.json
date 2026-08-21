@@ -6,11 +6,11 @@
   "values": {
     "--shadow-component-danger-focus-ring": {
       "type": "shadow",
-      "value": "0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus-danger) 30%, transparent)"
+      "value": "0px 0px 0px var(--bh-focus-ring-width) var(--bh-border-focus-danger)"
     },
     "--shadow-component-danger-focus-stroke": {
       "type": "shadow",
-      "value": "0px 0px 0px var(--bh-border-width-default) var(--bh-border-focus-danger), 0px 0px 0px calc(var(--bh-border-width-default) + var(--bh-focus-ring-width)) color-mix(in srgb, var(--bh-border-focus-danger) 30%, transparent)"
+      "value": "0px 0px 0px var(--bh-border-width-default) var(--bh-bg-default), 0px 0px 0px calc(var(--bh-border-width-default) + var(--bh-focus-ring-width)) var(--bh-border-focus-danger)"
     },
     "--shadow-component-default": {
       "type": "shadow",
@@ -18,11 +18,11 @@
     },
     "--shadow-component-focus-ring": {
       "type": "shadow",
-      "value": "0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 30%, transparent)"
+      "value": "0px 0px 0px var(--bh-focus-ring-width) var(--bh-border-focus)"
     },
     "--shadow-component-focus-stroke": {
       "type": "shadow",
-      "value": "0px 0px 0px var(--bh-border-width-default) var(--bh-border-focus), 0px 0px 0px calc(var(--bh-border-width-default) + var(--bh-focus-ring-width)) color-mix(in srgb, var(--bh-border-focus) 30%, transparent)"
+      "value": "0px 0px 0px var(--bh-border-width-default) var(--bh-bg-default), 0px 0px 0px calc(var(--bh-border-width-default) + var(--bh-focus-ring-width)) var(--bh-border-focus)"
     },
     "--shadow-component-raised": {
       "type": "shadow",

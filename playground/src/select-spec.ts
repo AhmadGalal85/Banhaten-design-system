@@ -107,7 +107,7 @@ export const selectShadowSpecs = [
   {
     token: "--shadow-select-focus-ring",
     layers: 1,
-    usage: "Focused trigger 4px outside brand ring at 30% opacity.",
+    usage: "Focused trigger with a solid 4px outside brand ring.",
   },
   {
     token: "--shadow-select-menu",

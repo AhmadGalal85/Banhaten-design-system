@@ -49,7 +49,7 @@ The component consumes semantic design-system tokens only:
 - Simple tags use centered text and no leading slot.
 - Dot, flag, avatar, and icon tags use a `20px` leading slot.
 - Close buttons are `16px` with a `12px` icon.
-- Focused tags use a brand border plus an outside focus ring at reduced opacity.
+- Focused tags use a brand border plus a solid outside focus ring.
 - Active tags use selected/brand treatment and a stronger brand border.
 - Disabled tags use disabled background, border, and content tokens.
 - RTL uses logical inline padding and inherited direction so leading media, label, and close button mirror naturally.

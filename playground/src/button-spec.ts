@@ -105,7 +105,7 @@ export const shadowSpecs = [
   {
     token: "--shadow-button-focus",
     layers: 1,
-    usage: "Figma focus rectangle: 4px outside brand ring at 20% opacity.",
+    usage: "Accessible focus rectangle: solid 4px outside brand ring.",
   },
   {
     token: "--shadow-button-secondary-focus",
@@ -116,7 +116,7 @@ export const shadowSpecs = [
   {
     token: "--shadow-button-danger-focus",
     layers: 1,
-    usage: "Figma danger focus rectangle: 4px outside red ring at 20% opacity.",
+    usage: "Accessible danger focus rectangle: solid 4px outside red ring.",
   },
 ]
 

@@ -129,7 +129,7 @@ export const socialButtonShadowSpecs = [
   {
     token: "--shadow-social-button-focus-ring",
     layers: 1,
-    usage: "Figma focus rectangle: 4px outside blue ring at 30% opacity.",
+    usage: "Accessible focus rectangle: solid 4px outside blue ring.",
   },
   {
     token: "--shadow-social-button-focus",
