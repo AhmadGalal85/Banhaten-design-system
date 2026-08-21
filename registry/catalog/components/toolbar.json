@@ -176,6 +176,7 @@
     "--bh-select-icon-slot-size",
     "--bh-select-trigger-padding-x",
     "--bh-select-width",
+    "--bh-space-19xl-384",
     "--bh-space-3xl-16",
     "--bh-space-5xl-24",
     "--bh-space-md-8",

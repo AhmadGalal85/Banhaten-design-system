@@ -39,7 +39,7 @@ const toolbarVariants = cva(
 )
 
 const toolbarSectionVariants = cva(
-  "flex min-w-0 items-center gap-[var(--bh-space-xl-12)]",
+  "flex max-w-full min-w-0 items-center gap-[var(--bh-space-xl-12)]",
   {
     variants: {
       align: {
@@ -49,8 +49,8 @@ const toolbarSectionVariants = cva(
         between: "justify-between",
       },
       grow: {
-        true: "flex-1",
-        false: "shrink-0",
+        true: "flex-[1_1_var(--bh-space-19xl-384)]",
+        false: "flex-[0_1_auto]",
       },
       stack: {
         true: "flex-col items-stretch",
@@ -58,14 +58,14 @@ const toolbarSectionVariants = cva(
       },
       wrap: {
         true: "flex-wrap",
-        false: "",
+        false: "overflow-x-auto",
       },
     },
     defaultVariants: {
       align: "start",
       grow: false,
       stack: false,
-      wrap: false,
+      wrap: true,
     },
   }
 )
