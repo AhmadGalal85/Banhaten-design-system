@@ -1,45 +1,59 @@
-# Design QA — Customize hover previews
+# Design QA — Activity Heatmap
 
 ## Comparison target
 
-- Source visual truth: `/var/folders/bx/spycq20n1dv7h7tkv2nc5g900000gn/T/codex-clipboard-dd33a577-dcbe-4900-b8d4-747e02a10ea3.png`
-- Implementation screenshot: `/Users/ahmadgalal/Downloads/Work/Banhaten-design-system/output/playwright/customize-theme-preview-verified.png`
-- Full-view comparison: `/Users/ahmadgalal/Downloads/Work/Banhaten-design-system/output/playwright/customize-theme-preview-comparison.png`
-- Focused control comparison: `/Users/ahmadgalal/Downloads/Work/Banhaten-design-system/output/playwright/customize-theme-preview-focused-comparison.png`
-- Viewport: 1280 × 720 CSS pixels at 2× device pixel ratio.
-- State: Banhaten Customize dialog open in light mode with the Gray brand theme committed. The source is behavioral inspiration rather than a literal visual target: hover applies a temporary display setting, pointer exit restores the committed setting, and click commits it.
+- Source visual truth: `/var/folders/bx/spycq20n1dv7h7tkv2nc5g900000gn/T/codex-clipboard-6c08c5ea-74f7-4e46-9397-a7a8f6c2fa83.png`
+- Browser-rendered implementation: `/Users/ahmadgalal/Downloads/Work/Banhaten-design-system/output/browser/customer-activity-dashboard-square-cells-final-crop.png`
+- Narrow-layout evidence: `/Users/ahmadgalal/Downloads/Work/Banhaten-design-system/output/browser/activity-heatmap-square-cells-narrow.jpg`
+- RTL evidence: `/Users/ahmadgalal/Downloads/Work/Banhaten-design-system/output/browser/customer-activity-dashboard-square-cells-rtl.jpg`
+- Full-view comparison: `/Users/ahmadgalal/Downloads/Work/Banhaten-design-system/output/browser/customer-activity-dashboard-square-cells-final-comparison.png`
+- Focused heatmap comparison: `/Users/ahmadgalal/Downloads/Work/Banhaten-design-system/output/browser/customer-activity-heatmap-square-final-comparison.png`
+- Browser viewport: 1600 × 1100 CSS pixels for the dashboard capture; 600 × 800 CSS pixels for the narrow component check.
+- Source pixels: 2358 × 1774 at 2× the intended 1179 × 887 CSS frame.
+- Implementation pixels: 1179 × 887 at device pixel ratio 1 after cropping the browser-rendered dashboard canvas.
+- Density normalization: the source was downsampled exactly to 1179 × 887. The source and implementation comparison frames therefore share the same pixel dimensions and crop.
+- State: light/default Banhaten theme, English LTR, weekly activity selected. RTL, monthly, and narrow-width states were checked separately.
 
 ## Findings
 
 - No actionable P0, P1, or P2 differences remain.
-- The implementation deliberately keeps Banhaten's existing Customize panel, tokens, labels, controls, spacing, and icons instead of copying the unrelated shadcn concept shell.
-- The committed setting remains visibly selected while another option is temporarily previewed. This preserves the distinction between preview and selection shown by the source concept.
+- The activity cells now preserve a strict square invariant. Standard cells resolve to exactly 16 × 16 CSS pixels from `--bh-space-3xl-16`; the enlarged intensity anatomy cells resolve to 48 × 48 and remain square.
+- Accepted P3 content variance: the fixture is deterministic rather than a cell-for-cell transcription of the screenshot. It preserves the five-level visual balance without coupling the reusable component to screenshot-specific data.
 
 ## Required fidelity surfaces
 
-- Fonts and typography: Existing Banhaten font tokens and compact hierarchy are preserved. English and Arabic options preview the actual document font without changing the committed select value until click.
-- Spacing and layout rhythm: The existing responsive panel, section gaps, two-column mode controls, theme tile grid, font controls, and radius row remain intact. The 1280 × 720 capture shows the panel fitting without clipped controls.
-- Colors and visual tokens: Brand swatches, light/dark mode, and semantic tokens update live during preview. Pointer exit restores the committed token scope; click retains the new scope.
-- Image quality and asset fidelity: The source avatar and dashboard are not product assets for this implementation. Banhaten continues to use its existing raster logo and library icons; no placeholders or reconstructed source imagery were introduced.
-- Copy and content: Existing Customize labels and the committed-settings summary remain accurate. Previewing does not misleadingly rewrite the summary as though a choice had been saved.
+- Fonts and typography: the surrounding dashboard retains the Banhaten font family, weight, size, line-height, and hierarchy tokens. The heatmap adds no visible text or font override.
+- Spacing and layout rhythm: the dashboard now matches the reference's seven rows and 38 week columns. Each cell is 16 × 16, with tokenized 4px gaps and 4px radii. The final dashboard heatmap reports `759px` client and scroll widths, so the last square is neither squeezed nor clipped.
+- Colors and visual tokens: all five levels resolve through existing neutral and purple semantic tokens. No new token or raw component visual value was introduced.
+- Image quality and asset fidelity: the heatmap contains no raster or illustrative assets. Existing dashboard avatars and icons remain unchanged, with no CSS or SVG substitutes.
+- Copy and content: `ActivityHeatmap` stays domain-neutral. “Activity,” totals, and period controls remain caller-owned; `ariaLabel` supplies the accessible summary.
+- Icons: the component introduces no icons. Existing dashboard icons retain their established library and token treatment.
+- Accessibility: the grid exposes one image-style summary instead of hundreds of focus stops. Per-cell labels remain available as native pointer titles, period controls are real buttons with `aria-current`, and RTL uses logical placement.
 
 ## Interaction and runtime evidence
 
-- Focused browser regression passed in Chromium, WebKit, and Firefox.
-- Verified: brand theme preview and restore, brand theme commit, light/dark preview and restore, radius preview and restore, English font preview and restore, and English font commit.
-- Closing or unmounting the Customize menu clears any temporary preview.
-- In-app browser verification confirmed the dialog stays open after commit and reported no console errors.
-- Production build, 183 component tests, background catalog checks for 35 scenarios, documentation coverage, TypeScript validation, and bundle budget all passed.
+- Weekly → Monthly changed `aria-current`, the accessible label, and the rendered dataset while all 266 dashboard cells remained 16 × 16.
+- RTL inherited `direction: rtl`, kept every cell 16 × 16, placed week one at the logical start edge, and retained `clientWidth === scrollWidth`.
+- At a 600px viewport, every standard cell remains 16 × 16. The component scrolls internally (`519px` client width, `776px` scroll width) while the document remains width-stable.
+- The production build and component, background, registry, token, documentation, TypeScript, and bundle checks provide the final runtime gate. No browser error UI or failed interaction surfaced during the final LTR, RTL, and period-switching checks.
 
 ## Comparison history
 
-1. Initial implementation separated temporary display values from committed settings and applied previews on pointer entry.
-2. The first focused browser run passed theme and mode preview/restore/commit in all three engines.
-3. Radius and font coverage was added. The first font test attempted to move to the dialog heading while the portalled listbox owned pointer interaction; that test transition timed out without exposing a product defect.
-4. The test was corrected to move between font options, matching the real open-listbox interaction. The revised run passed in Chromium, WebKit, and Firefox.
+1. The first token-only pass used fixed 16px cells with 39 dashboard weeks, producing a small horizontal overflow at the reference width.
+2. The attempted overflow fix allowed columns to flex between 12px and the available width. That removed the scrollbar but produced rectangles such as 15.4 × 16 and was a P2 visual-consistency error.
+3. The correction locks both logical dimensions to `--bh-space-3xl-16` and declares a 1:1 aspect ratio. The dashboard fixture now uses the reference's 38-week span, and its logical end padding uses the existing 10px spacing token so all columns fit without squeezing or clipping.
+4. The post-fix focused comparison shows square cells in both the source and implementation. Desktop, narrow, RTL, and interactive period checks all preserve the square invariant.
+
+## Implementation checklist
+
+- Fixed component grid tracks and cells to one shared size token.
+- Removed the 12px minimum-width token and flexible `1fr` column behavior.
+- Matched the dashboard fixture to 38 weeks.
+- Verified standard and enlarged examples remain square.
+- Verified LTR, RTL, narrow overflow, period switching, registry packaging, token compliance, and production build.
 
 ## Follow-up polish
 
-- No P3 follow-up is required for this change.
+- None required for the square-cell correction.
 
 final result: passed
