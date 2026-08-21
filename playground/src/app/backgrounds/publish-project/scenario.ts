@@ -98,22 +98,6 @@ export default defineBackgroundScenario({
       detail:
         "The form rhythm, dotted divider, and centered narrow column are local composition. The visible controls inside it use Banhaten Button, Input, RadioCard, spacing, typography, surface, border, and radius tokens.",
     },
-    {
-      id: "publish-copy-products-choice",
-      kind: "component",
-      severity: "approximation",
-      label: "copy-products decision rows",
-      detail:
-        "The decision rows use the existing Banhaten RadioCard radio-label primitive. This is marked purple because the reference uses a tighter radio-list row density than the current RadioCard component owns.",
-    },
-    {
-      id: "publish-store-preview-card",
-      kind: "component",
-      severity: "approximation",
-      label: "live store preview card",
-      detail:
-        "The preview area uses Banhaten DynamicSpinner and Card primitives plus the extracted ReFramed image from the reference. It remains purple because the exact publish-preview card anatomy and loading-status placement are local to this test.",
-    },
   ],
   loadImplementation: () =>
     import("./index").then((module) => ({

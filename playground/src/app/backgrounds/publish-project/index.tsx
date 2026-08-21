@@ -151,9 +151,6 @@ function PublishForm({ copy, rtl }: { copy: PublishCopy; rtl: boolean }) {
 
         <div
           className="publish-radio-section publish-marker"
-          data-gap="component"
-          data-gap-id="publish-copy-products-choice"
-          data-gap-severity="approximation"
         >
           <span className="publish-field-label">{copy.choiceLabel}</span>
           <div className="publish-radio-stack">
@@ -198,9 +195,6 @@ function PublishPreview({ copy, rtl }: { copy: PublishCopy; rtl: boolean }) {
     <div className="publish-preview-pane">
       <div
         className="publish-preview-stack publish-marker"
-        data-gap="component"
-        data-gap-id="publish-store-preview-card"
-        data-gap-severity="approximation"
       >
         <div className="publish-loading-row">
           <DynamicSpinner className="publish-spinner" />
