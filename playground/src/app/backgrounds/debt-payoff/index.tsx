@@ -22,8 +22,11 @@ import {
   PlusIcon,
   React,
   SearchIcon,
+  Sidebar,
   SparklesIcon,
   TargetIcon,
+  TableRoot,
+  Toggle,
   cn,
 } from "../shared"
 import "./styles.css"
@@ -283,11 +286,9 @@ function DebtSidebar({
   rtl: boolean
 }) {
   return (
-    <aside className="debt-sidebar">
+    <Sidebar className="debt-sidebar">
       <div
-        className="debt-sidebar__annotation debt-payoff-gap debt-payoff-gap--missing"
-        data-gap="component"
-        data-gap-id="planning-sidebar-navigation"
+        className="debt-sidebar__annotation"
       >
         <header className="debt-sidebar__brand">
           <span
@@ -330,7 +331,7 @@ function DebtSidebar({
           </div>
         </nav>
       </div>
-    </aside>
+    </Sidebar>
   )
 }
 
@@ -465,11 +466,9 @@ function DebtTable({
       />
 
       <div
-        className="debt-table-card debt-payoff-gap debt-payoff-gap--composed"
-        data-gap="component"
-        data-gap-id="debt-table-and-pagination"
+        className="debt-table-card"
       >
-        <table className="debt-table">
+        <TableRoot className="debt-table">
           <thead>
             <tr>
               <th>{t.priority}</th>
@@ -504,7 +503,7 @@ function DebtTable({
               </tr>
             ))}
           </tbody>
-        </table>
+        </TableRoot>
 
         <footer className="debt-table-footer">
           <span>
@@ -512,15 +511,15 @@ function DebtTable({
             <ChevronDownIcon aria-hidden="true" />
           </span>
           <div className="debt-pagination">
-            <button type="button" disabled>
+            <Button size="sm" type="button" variant="ghost" disabled>
               <ChevronLeftIcon aria-hidden="true" />
               Prev
-            </button>
+            </Button>
             <strong>1</strong>
-            <button type="button">
+            <Button size="sm" type="button" variant="ghost">
               Next
               <ChevronRightIcon aria-hidden="true" />
-            </button>
+            </Button>
           </div>
         </footer>
       </div>
@@ -550,8 +549,6 @@ function DebtStrategies({ copy: t }: { copy: typeof copy.en | typeof copy.ar }) 
   return (
     <section
       className="debt-strategies debt-payoff-gap debt-payoff-gap--composed"
-      data-gap="component"
-      data-gap-id="strategy-comparison-controls"
     >
       <div className="debt-strategy-main">
         <header className="debt-section-header">
@@ -583,9 +580,7 @@ function DebtStrategies({ copy: t }: { copy: typeof copy.en | typeof copy.ar }) 
           <div className="debt-spread-control">
             <h3>{t.minimumSpread}</h3>
             <p>{t.minimumSpreadDescription}</p>
-            <button aria-pressed="true" className="debt-switch" type="button">
-              <span />
-            </button>
+            <Toggle aria-label={t.minimumSpread} className="debt-switch" defaultChecked />
             <Button className="debt-add-payment-button" size="sm" variant="secondary">
               <PlusIcon aria-hidden="true" />
               {t.addPayment}
@@ -656,9 +651,15 @@ function IconButton({
   label: string
 }) {
   return (
-    <button aria-label={label} className="debt-icon-button" type="button">
+    <Button
+      aria-label={label}
+      className="debt-icon-button"
+      size="icon-sm"
+      type="button"
+      variant="ghost"
+    >
       {children}
-    </button>
+    </Button>
   )
 }
 

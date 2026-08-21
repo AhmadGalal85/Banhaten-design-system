@@ -26,29 +26,6 @@ export default defineBackgroundScenario({
         "The centered desktop window, fixed sidebar, breadcrumb topbar, metrics strip, success banner, table area, and lower strategy panel are assembled as a local background composition. Banhaten does not yet expose this full planning workspace shell.",
     },
     {
-      id: "planning-sidebar-navigation",
-      kind: "component",
-      label: "planning sidebar navigation",
-      detail:
-        "The logo row, command search, grouped planning navigation, notification badge, selected debt-payoff row, and icon slots are composed locally. A reusable app sidebar/navigation component is still missing.",
-    },
-    {
-      id: "debt-table-and-pagination",
-      kind: "component",
-      severity: "approximation",
-      label: "debt table and pagination",
-      detail:
-        "The debt table, search field, status pills, action menu cells, and compact pagination footer are composed from Banhaten Input, Badge, typography, spacing, border, and surface tokens. This is close enough for the test and marked purple.",
-    },
-    {
-      id: "strategy-comparison-controls",
-      kind: "component",
-      severity: "approximation",
-      label: "strategy comparison controls",
-      detail:
-        "The payoff-method radio rows, enabled switch, add-payment button, and impact summary card are local compositions using existing Button, Badge, typography, radius, and color tokens.",
-    },
-    {
       id: "finance-brand-glyphs",
       kind: "icon asset",
       severity: "approximation",
