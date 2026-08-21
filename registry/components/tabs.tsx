@@ -154,7 +154,6 @@ function Tabs({
     defaultValue ??
     normalizedItems[defaultActiveIndex]?.value ??
     normalizedItems[0]?.value
-  const hasPanels = normalizedItems.some((item) => item.content !== undefined)
 
   function handleValueChange(nextValue: string) {
     onValueChange?.(nextValue)
@@ -194,15 +193,11 @@ function Tabs({
           </TabsTrigger>
         ))}
       </TabsList>
-      {hasPanels
-        ? normalizedItems.map((item) =>
-            item.content === undefined ? null : (
-              <TabsContent key={`${item.value}-panel`} value={item.value}>
-                {item.content}
-              </TabsContent>
-            )
-          )
-        : null}
+      {normalizedItems.map((item) => (
+        <TabsContent key={`${item.value}-panel`} value={item.value}>
+          {item.content ?? null}
+        </TabsContent>
+      ))}
       {children}
     </TabsRoot>
   )
