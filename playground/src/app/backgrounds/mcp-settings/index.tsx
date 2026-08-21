@@ -4,6 +4,7 @@ import {
   Code2Icon,
   CreditCardIcon,
   EyeIcon,
+  Steps,
   UserIcon,
   UsersIcon,
   Avatar,
@@ -114,8 +115,6 @@ export function McpSettingsBackground() {
             <h4>Connect tool</h4>
             <div
               className="mcp-tool-grid mcp-gap"
-              data-gap="component"
-              data-gap-id="connect-tool-picker"
             >
               {mcpToolOptions.map((tool) => (
                 <McpToolCard key={tool.id} {...tool} />
@@ -127,19 +126,16 @@ export function McpSettingsBackground() {
             </p>
           </section>
 
-          <section
-            className="mcp-setup-steps mcp-gap"
-            data-gap="component"
-            data-gap-id="numbered-setup-steps"
-          >
-            {mcpSteps.map((step, index) => (
-              <McpSetupStep
-                key={step.title}
-                number={index + 1}
-                {...step}
-              />
-            ))}
-          </section>
+          <Steps
+            className="mcp-setup-steps"
+            direction="vertical"
+            indicator="number"
+            items={mcpSteps.map((step) => ({
+              caption: step.body,
+              label: step.title,
+              slotContent: step.command ? <McpCommandCard /> : undefined,
+            }))}
+          />
         </main>
       </section>
     </div>
@@ -170,48 +166,31 @@ function McpToolCard({
   const isSelected = selected === true
 
   return (
-    <button
+    <Button
       aria-pressed={isSelected}
       className={cn("mcp-tool-card", isSelected && "is-selected")}
+      size="lg"
       type="button"
+      variant="outline"
     >
       <span className="mcp-tool-icon mcp-gap" data-gap="icon asset">
         <span data-tool-icon={id} />
       </span>
       <span>{label}</span>
-    </button>
+    </Button>
   )
 }
 
-function McpSetupStep({
-  body,
-  command = false,
-  number,
-  title,
-}: {
-  body: string
-  command?: boolean
-  number: number
-  title: string
-}) {
+function McpCommandCard() {
   return (
-    <article className="mcp-step">
-      <span className="mcp-step__number">{number}</span>
-      <div className="mcp-step__content">
-        <h5>{title}</h5>
-        <p>{body}</p>
-        {command ? (
-          <div className="mcp-command-card mcp-gap" data-gap="component">
-            <code>
-              <span>claude mcp add mobbin {"\\"}</span>
-              <span>--transport http https://api.mobbin.com/mcp</span>
-            </code>
-            <Button className="mcp-copy-button" size="lg">
-              Copy
-            </Button>
-          </div>
-        ) : null}
-      </div>
-    </article>
+    <div className="mcp-command-card">
+      <code>
+        <span>claude mcp add mobbin {"\\"}</span>
+        <span>--transport http https://api.mobbin.com/mcp</span>
+      </code>
+      <Button className="mcp-copy-button" size="lg">
+        Copy
+      </Button>
+    </div>
   )
 }

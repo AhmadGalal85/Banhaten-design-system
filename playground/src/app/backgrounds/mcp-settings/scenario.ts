@@ -25,20 +25,6 @@ export default defineBackgroundScenario({
         "The oversized rounded account-settings canvas, side navigation, floating profile control, and central setup flow are a local background composition. Banhaten does not yet provide this complete settings-page pattern.",
     },
     {
-      id: "connect-tool-picker",
-      kind: "component",
-      label: "connect-tool picker",
-      detail:
-        "The selectable Claude Code, Lovable, Cursor, Codex, and Other cards use Banhaten radius, border, typography, and spacing tokens, but the card picker itself is a temporary local composition.",
-    },
-    {
-      id: "numbered-setup-steps",
-      kind: "component",
-      label: "numbered setup steps",
-      detail:
-        "The connected numbered rail, step labels, body copy, and terminal command block are assembled locally. A production setup-steps component is missing.",
-    },
-    {
       id: "tool-and-navigation-icons",
       kind: "icon asset",
       label: "tool and navigation icons",
