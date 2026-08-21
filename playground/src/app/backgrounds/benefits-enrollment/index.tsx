@@ -3,6 +3,7 @@ import {
   CheckIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
+  ProgressSteps,
   React,
   cn,
 } from "../shared"
@@ -134,20 +135,21 @@ export function BenefitsEnrollmentBackground({
 
                 <section
                   className="benefits-review-card benefits-gap benefits-gap--composed"
-                  data-gap="component"
-                  data-gap-id="personal-details-review-card"
                 >
                   <header className="benefits-review-card__header">
                     <h4>{copy.cardTitle}</h4>
-                    <button className="benefits-edit-button" type="button">
+                    <Button
+                      className="benefits-edit-button"
+                      size="sm"
+                      type="button"
+                      variant="ghost"
+                    >
                       {copy.edit}
-                    </button>
+                    </Button>
                   </header>
 
                   <dl
                     className="benefits-detail-list benefits-gap benefits-gap--composed"
-                    data-gap="component"
-                    data-gap-id="definition-list-review-rows"
                   >
                     {details.map((row) => (
                       <div className="benefits-detail-row" key={row.label}>
@@ -172,31 +174,26 @@ export function BenefitsEnrollmentRtlBackground() {
 
 function EnrollmentProgress({ steps }: { steps: EnrollmentStep[] }) {
   return (
-    <ol
-      aria-label="Enrollment progress"
-      className="benefits-progress benefits-gap benefits-gap--composed"
-      data-gap="component"
-      data-gap-id="enrollment-progress-header"
-    >
-      {steps.map((step, index) => (
-        <li
-          className={cn("benefits-progress__step", `is-${step.state}`)}
-          data-state={step.state}
-          key={`${step.label}-${index}`}
-        >
-          <span className="benefits-progress__marker">
-            {step.state === "complete" ? (
-              <CheckIcon aria-hidden="true" />
-            ) : (
-              step.number
-            )}
-          </span>
-          <span className="benefits-progress__label">{step.label}</span>
-          {index < steps.length - 1 ? (
-            <span className="benefits-progress__connector" aria-hidden="true" />
-          ) : null}
-        </li>
-      ))}
-    </ol>
+    <ProgressSteps
+      activeIndex={1}
+      ariaLabel="Enrollment progress"
+      className="benefits-progress"
+      classNames={{
+        connector: "benefits-progress__connector",
+        item: "benefits-progress__step",
+        label: "benefits-progress__label",
+        marker: "benefits-progress__marker",
+      }}
+      items={steps.map((step) => ({
+        label: step.label,
+        marker:
+          step.state === "complete" ? (
+            <CheckIcon aria-hidden="true" />
+          ) : (
+            step.number
+          ),
+        state: step.state,
+      }))}
+    />
   )
 }
