@@ -16,12 +16,14 @@ import {
   ChevronLeftIcon,
   ClockIcon,
   CreditCardIcon,
+  DataTableSurface,
   Grid2X2Icon,
   Input,
   LayoutDashboardIcon,
   ListIcon,
   PanelLeftIcon,
   SearchIcon,
+  Sidebar,
   UserIcon,
   UsersIcon,
   cn,
@@ -270,11 +272,7 @@ export function PeopleAddMemberRtlBackground() {
 
 function PeopleSidebar({ copy, rtl }: { copy: PeopleAddCopy; rtl: boolean }) {
   return (
-    <aside
-      className="people-add-sidebar people-add-gap"
-      data-gap="component"
-      data-gap-id="people-sidebar-navigation"
-    >
+    <Sidebar className="people-add-sidebar">
       <div className="people-add-brand">
         <span className="people-add-brand-mark" aria-hidden="true">
           <span />
@@ -315,7 +313,7 @@ function PeopleSidebar({ copy, rtl }: { copy: PeopleAddCopy; rtl: boolean }) {
         </span>
         <ChevronDownIcon aria-hidden="true" />
       </div>
-    </aside>
+    </Sidebar>
   )
 }
 
@@ -370,12 +368,7 @@ function PeopleMain({ copy, rtl }: { copy: PeopleAddCopy; rtl: boolean }) {
 
 function PeopleTable({ copy, rtl }: { copy: PeopleAddCopy; rtl: boolean }) {
   return (
-    <section
-      className="people-add-table people-add-gap"
-      data-gap="component"
-      data-gap-id="people-table-and-status-rows"
-      data-gap-severity="approximation"
-    >
+    <DataTableSurface className="people-add-table">
       <div className="people-add-table-head" role="row">
         <span>
           <Checkbox aria-label={copy.tableName} />
@@ -406,7 +399,7 @@ function PeopleTable({ copy, rtl }: { copy: PeopleAddCopy; rtl: boolean }) {
           </span>
         </div>
       ))}
-    </section>
+    </DataTableSurface>
   )
 }
 
@@ -449,9 +442,6 @@ function AddMemberPanel({ copy, rtl }: { copy: PeopleAddCopy; rtl: boolean }) {
   return (
     <aside
       className="people-add-panel people-add-gap"
-      data-gap="component"
-      data-gap-id="add-member-side-panel"
-      data-gap-severity="approximation"
     >
       <header className="people-add-panel-header">
         <div>
@@ -497,9 +487,6 @@ function AddMemberPanel({ copy, rtl }: { copy: PeopleAddCopy; rtl: boolean }) {
           <a href="#background-people-add-member">{copy.learnMore}</a>
           <RadioGroup
             className="people-add-worker-options people-add-gap"
-            data-gap="component"
-            data-gap-id="worker-type-radio-stack"
-            data-gap-severity="approximation"
             defaultValue="employee"
             hasLabel={false}
             orientation="vertical"
