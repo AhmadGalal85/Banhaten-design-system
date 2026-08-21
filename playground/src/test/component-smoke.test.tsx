@@ -223,6 +223,7 @@ import {
 } from "@/components/ui/toolbar"
 
 import { ActivityFeed } from "@/banban-components/ActivityFeed"
+import { ActivityHeatmap } from "@/banban-components/ActivityHeatmap"
 import { Banner } from "@/banban-components/Banner"
 import {
   BreadcrumbFolderIcon,
@@ -970,6 +971,20 @@ const expandedCases: SmokeCase[] = [
             type: "caption",
           },
         ]}
+      />
+    ),
+  },
+  {
+    name: "ActivityHeatmap",
+    renderCase: (direction) => (
+      <ActivityHeatmap
+        ariaLabel="Activity over two weeks"
+        dir={direction}
+        items={Array.from({ length: 14 }, (_, index) => ({
+          id: String(index),
+          label: `Activity level ${index % 5} of 4`,
+          level: (index % 5) as 0 | 1 | 2 | 3 | 4,
+        }))}
       />
     ),
   },

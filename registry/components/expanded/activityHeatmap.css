@@ -1,0 +1,66 @@
+.ds-activity-heatmap {
+  --activity-heatmap-cell-size: var(--bh-space-3xl-16);
+  --activity-heatmap-gap: var(--bh-space-xs-4);
+  --activity-heatmap-radius: var(--bh-radius-sm-4);
+  --activity-heatmap-level-0: var(--bh-bg-neutral-medium);
+  --activity-heatmap-level-1: var(--bh-bg-accent-purple-subtle);
+  --activity-heatmap-level-2: var(--bh-bg-accent-purple-soft);
+  --activity-heatmap-level-3: var(--bh-bg-accent-purple-default);
+  --activity-heatmap-level-4: var(--bh-content-accent-purple-strong);
+
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  outline: none;
+  color: var(--bh-content-default);
+  font-family: var(--bh-font-family);
+}
+
+.ds-activity-heatmap:focus-visible {
+  box-shadow: var(--shadow-component-focus-ring);
+}
+
+.ds-activity-heatmap *,
+.ds-activity-heatmap *::before,
+.ds-activity-heatmap *::after {
+  box-sizing: border-box;
+}
+
+.ds-activity-heatmap__grid {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: var(--activity-heatmap-cell-size);
+  grid-template-rows: repeat(7, var(--activity-heatmap-cell-size));
+  justify-content: start;
+  gap: var(--activity-heatmap-gap);
+  width: max-content;
+  min-width: 100%;
+}
+
+.ds-activity-heatmap__cell {
+  display: block;
+  inline-size: var(--activity-heatmap-cell-size);
+  block-size: var(--activity-heatmap-cell-size);
+  aspect-ratio: 1;
+  border-radius: var(--activity-heatmap-radius);
+  background: var(--activity-heatmap-level-0);
+}
+
+.ds-activity-heatmap__cell[data-level="1"] {
+  background: var(--activity-heatmap-level-1);
+}
+
+.ds-activity-heatmap__cell[data-level="2"] {
+  background: var(--activity-heatmap-level-2);
+}
+
+.ds-activity-heatmap__cell[data-level="3"] {
+  background: var(--activity-heatmap-level-3);
+}
+
+.ds-activity-heatmap__cell[data-level="4"] {
+  background: var(--activity-heatmap-level-4);
+}
