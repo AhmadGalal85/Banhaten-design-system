@@ -17,7 +17,7 @@
   --banner-height-default: calc(var(--bh-space-8xl-48) + var(--bh-space-xl-12));
   --banner-height-title: calc(var(--bh-space-8xl-48) + var(--bh-space-xs-4));
   --banner-input-width: var(--bh-input-width);
-  --banner-shadow-floating: var(--shadow-component-default);
+  --banner-shadow-floating: var(--shadow-md);
 
   box-sizing: border-box;
   position: relative;

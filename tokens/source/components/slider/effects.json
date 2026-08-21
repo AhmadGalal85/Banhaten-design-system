@@ -8,8 +8,8 @@
   },
   "values": {
     "--shadow-slider-thumb": {
-      "type": "shadow",
-      "value": "0px 1.75px 4px -1px rgb(15 17 20 / 0.1)"
+      "type": "alias",
+      "value": "var(--shadow-md)"
     },
     "--shadow-slider-thumb-focus": {
       "type": "alias",
@@ -17,7 +17,7 @@
     },
     "--shadow-slider-tooltip": {
       "type": "alias",
-      "value": "var(--shadow-md)"
+      "value": "var(--shadow-lg)"
     }
   }
 }
