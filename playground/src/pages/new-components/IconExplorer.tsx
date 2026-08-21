@@ -260,7 +260,7 @@ export function IconExplorer() {
         </div>
       </aside>
 
-      <main className="icons-main">
+      <div className="icons-main">
         <header className="icons-topbar">
           <div>
             <h2>Icon pack explorer</h2>
@@ -435,7 +435,12 @@ export function IconExplorer() {
                       <Icon name={getIconName(activePack, "trash")} size={iconSize} />
                       Delete
                     </button>
-                    <button className="preview-button is-icon-only" style={{ borderRadius: radius }} type="button">
+                    <button
+                      aria-label="Settings"
+                      className="preview-button is-icon-only"
+                      style={{ borderRadius: radius }}
+                      type="button"
+                    >
                       <Icon name={getIconName(activePack, "settings")} size={iconSize} />
                     </button>
                   </div>
@@ -599,7 +604,7 @@ export function IconExplorer() {
             </section>
           </div>
         )}
-      </main>
+      </div>
     </section>
   );
 }
