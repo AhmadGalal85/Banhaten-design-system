@@ -4,6 +4,9 @@
     "class-variance-authority": "^0.7.1",
     "lucide-react": "^1.17.0"
   },
+  "registryDependencies": [
+    "button"
+  ],
   "parts": [
     "Alert"
   ],
@@ -75,7 +78,6 @@
     "--bh-font-weight-medium",
     "--bh-font-weight-regular",
     "--bh-icon-stroke-225",
-    "--bh-opacity-80",
     "--bh-radius-full",
     "--bh-space-3xl-16",
     "--bh-space-md-8",
@@ -92,7 +94,6 @@
     "--bh-text-body-md-underline-line-height",
     "--bh-text-body-sm-regular-font-size",
     "--bh-text-body-sm-regular-letter-spacing",
-    "--bh-text-body-sm-regular-line-height",
-    "--shadow-button-focus"
+    "--bh-text-body-sm-regular-line-height"
   ]
 }
