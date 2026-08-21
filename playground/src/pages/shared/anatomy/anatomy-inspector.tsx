@@ -1,5 +1,9 @@
 import * as React from "react"
 
+import {
+  SegmentedControl,
+  SegmentedControlItem,
+} from "@/components/ui/segmented-control"
 import { cn } from "@/lib/utils"
 import {
   measureAnatomy,
@@ -199,31 +203,31 @@ export function ComponentAnatomy({
                 : "Measured from the live component. Hover a spec to highlight it on the diagram.")}
           </p>
         </div>
-        <div
+        <SegmentedControl
           aria-label="Diagram zoom"
-          className="flex shrink-0 items-center gap-1 rounded-md border border-border bg-muted p-1"
-          role="group"
+          className="shrink-0"
+          density="compact"
+          onValueChange={(value) => {
+            if (Array.isArray(value)) return
+            const nextZoom = ZOOM_LEVELS.find(
+              (level) => String(level) === value
+            )
+            if (!nextZoom) return
+
+            setZoomPinned(true)
+            setZoom(nextZoom)
+          }}
+          value={String(zoom)}
         >
           {ZOOM_LEVELS.map((level) => (
-            <button
+            <SegmentedControlItem
               key={level}
-              aria-pressed={zoom === level}
-              className={cn(
-                "rounded px-2 py-1 font-mono text-[11px] leading-none transition-colors",
-                zoom === level
-                  ? "bg-background text-foreground shadow-sm"
-                  : "text-muted-foreground hover:text-foreground"
-              )}
-              onClick={() => {
-                setZoomPinned(true)
-                setZoom(level)
-              }}
-              type="button"
+              value={String(level)}
             >
-              {level}×
-            </button>
+              {`${level}×`}
+            </SegmentedControlItem>
           ))}
-        </div>
+        </SegmentedControl>
       </header>
 
       <div
