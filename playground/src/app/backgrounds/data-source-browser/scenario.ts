@@ -24,20 +24,6 @@ export default defineBackgroundScenario({
         "The macOS-style browser chrome, oversized cropped window, sidebar split, and content staging are a local background composition. Banhaten has tokens for the surfaces, but no reusable browser/app-shell background pattern.",
     },
     {
-      id: "sidebar-navigation-with-pinned-list",
-      kind: "component",
-      label: "sidebar navigation with pinned list",
-      detail:
-        "Quick Search uses the Banhaten Input and the rows use Banhaten typography and spacing, but the workspace switcher, icon nav, pinned section, and selected row are assembled locally because there is no sidebar navigation component.",
-    },
-    {
-      id: "tab-strip-and-recent-menu",
-      kind: "component",
-      label: "tab strip and recent menu",
-      detail:
-        "The tab strip and floating Recently viewed menu are temporary local compositions. The current Menu component does not provide this browser-tab plus command-history pattern.",
-    },
-    {
       id: "programa-and-vendor-glyphs",
       kind: "icon asset",
       label: "Programa and vendor glyphs",
@@ -57,13 +43,6 @@ export default defineBackgroundScenario({
       label: "browser chrome radius and elevation",
       detail:
         "Banhaten radius and shadow tokens are used, but the reference has softer browser-specific chrome elevation and pill shadows that are not available as named tokens.",
-    },
-    {
-      id: "dataset-list-panel",
-      kind: "component",
-      label: "dataset list panel",
-      detail:
-        "Checkbox comes from Banhaten, but the dataset list row anatomy, large right-aligned panel, and footer count are local. A reusable data-resource list component is missing.",
     },
   ],
   loadImplementation: () =>

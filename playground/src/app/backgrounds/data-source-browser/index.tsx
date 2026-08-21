@@ -13,6 +13,7 @@ import {
   PanelLeftIcon,
   PlusIcon,
   SearchIcon,
+  Sidebar,
   SparklesIcon,
   XIcon,
   cn,
@@ -94,11 +95,7 @@ export function DataSourceBrowserBackground() {
         </div>
 
         <div className="data-source-app">
-          <aside
-            className="data-source-sidebar data-source-gap"
-            data-gap="component"
-            data-gap-id="sidebar-navigation-with-pinned-list"
-          >
+          <Sidebar className="data-source-sidebar">
             <div className="data-source-workspace-row">
               <span
                 className="data-source-logo data-source-gap"
@@ -156,45 +153,49 @@ export function DataSourceBrowserBackground() {
                 ))}
               </div>
             </section>
-          </aside>
+          </Sidebar>
 
           <main className="data-source-main">
             <div
               className="data-source-tabbar data-source-gap"
-              data-gap="component"
-              data-gap-id="tab-strip-and-recent-menu"
             >
-              <button className="data-source-tab data-source-tab--icon" type="button">
+              <Button
+                aria-label="Recently viewed"
+                className="data-source-tab data-source-tab--icon"
+                size="icon-sm"
+                type="button"
+                variant="ghost"
+              >
                 <ClockIcon aria-hidden="true" />
-              </button>
-              <button className="data-source-tab" type="button">
+              </Button>
+              <Button className="data-source-tab" size="sm" type="button" variant="ghost">
                 <DatabaseIcon aria-hidden="true" />
                 <span>Snowflake-T...</span>
                 <XIcon aria-hidden="true" />
-              </button>
-              <button className="data-source-tab" type="button">
+              </Button>
+              <Button className="data-source-tab" size="sm" type="button" variant="ghost">
                 <FolderIcon aria-hidden="true" />
                 <span>Quarterly P&amp;L</span>
                 <XIcon aria-hidden="true" />
-              </button>
+              </Button>
             </div>
 
             <div
               className="data-source-recent-menu data-source-gap"
-              data-gap="component"
-              data-gap-id="tab-strip-and-recent-menu"
             >
               <p>Recently viewed</p>
               {dataSourceRecentItems.map(({ active, icon: Icon, label }) => (
-                <button
+                <Button
                   className={cn("data-source-recent-row", active && "is-active")}
                   key={label}
+                  size="sm"
                   type="button"
+                  variant="ghost"
                 >
                   <Icon aria-hidden="true" />
                   <span>{label}</span>
                   {active ? <ChevronRightIcon aria-hidden="true" /> : null}
-                </button>
+                </Button>
               ))}
             </div>
 
@@ -216,16 +217,19 @@ export function DataSourceBrowserBackground() {
                 <span className="data-source-status" aria-label="Connected" />
               </div>
 
-              <button className="data-source-secret-button" type="button">
+              <Button
+                className="data-source-secret-button"
+                size="sm"
+                type="button"
+                variant="ghost"
+              >
                 Configuration &amp; Stored secrets
-              </button>
+              </Button>
 
               <section className="data-source-datasets">
                 <h4>Datasets</h4>
                 <div
                   className="data-source-dataset-panel data-source-gap"
-                  data-gap="component"
-                  data-gap-id="dataset-list-panel"
                 >
                   {dataSourceDatasetRows.map((row) => (
                     <label className="data-source-dataset-row" key={row.label}>
