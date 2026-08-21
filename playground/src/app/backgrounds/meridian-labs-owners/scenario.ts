@@ -33,29 +33,6 @@ export default defineBackgroundScenario({
         "The Meridian Labs mark and bottom account avatar use tokenized CSS and Banhaten Avatar fallback treatments because the exact brand and user artwork are not available as reusable assets.",
     },
     {
-      id: "meridian-sidebar-stepper",
-      kind: "component",
-      label: "status-aware setup stepper sidebar",
-      detail:
-        "The left setup navigation needs completed, current, and disabled states with captions and a compact vertical rail. Existing primitives cover typography and tokens, but no status-aware onboarding-sidebar stepper is available.",
-    },
-    {
-      id: "meridian-owner-card-list",
-      kind: "component",
-      severity: "approximation",
-      label: "owner identity card list",
-      detail:
-        "The owner rows are composed from Banhaten Avatar, Badge, Button, typography, border, radius, shadow, and spacing tokens inside a local row surface. The reusable owner-card/list pattern is not first-class yet.",
-    },
-    {
-      id: "meridian-owner-alert",
-      kind: "component",
-      severity: "approximation",
-      label: "inline owner requirement alert",
-      detail:
-        "The missing-ID strip uses the Banhaten Alert warning component inside the owner card. It is marked purple because the compact attached alert anatomy is local to this background.",
-    },
-    {
       id: "meridian-owner-form-sections",
       kind: "layout/composition pattern",
       severity: "approximation",

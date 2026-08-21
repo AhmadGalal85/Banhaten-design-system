@@ -315,8 +315,6 @@ function Sidebar({ copy, rtl }: { copy: MeridianCopy; rtl: boolean }) {
     <aside
       aria-label={copy.setupTitle}
       className="meridian-sidebar meridian-gap"
-      data-gap="component"
-      data-gap-id="meridian-sidebar-stepper"
     >
       <div className="meridian-sidebar-heading">
         <UsersIcon aria-hidden="true" />
@@ -373,9 +371,6 @@ function OwnersWorkspace({ copy, rtl }: { copy: MeridianCopy; rtl: boolean }) {
 
         <div
           className="meridian-owner-list meridian-gap"
-          data-gap="component"
-          data-gap-id="meridian-owner-card-list"
-          data-gap-severity="approximation"
         >
           <OwnerCard copy={copy} owner={ownerRows[0]} rtl={rtl} />
           <OwnerCard copy={copy} owner={ownerRows[1]} rtl={rtl} />
@@ -451,9 +446,6 @@ function OwnerCard({
       {owner.status === "action" ? (
         <Alert
           className="meridian-owner-alert meridian-gap"
-          data-gap="component"
-          data-gap-id="meridian-owner-alert"
-          data-gap-severity="approximation"
           dir={rtl ? "rtl" : "ltr"}
           showActions={false}
           showCloseButton={false}
