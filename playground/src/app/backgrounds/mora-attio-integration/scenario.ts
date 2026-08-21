@@ -25,30 +25,6 @@ export default defineBackgroundScenario({
         "The dark patterned stage, oversized browser frame, announcement strip, white page canvas, content grid, and lower dotted rules are a local background composition. Banhaten does not expose this full marketing-page/browser-frame shell as a reusable pattern.",
     },
     {
-      id: "mora-marketing-navigation",
-      kind: "component",
-      severity: "approximation",
-      label: "marketing navigation bar",
-      detail:
-        "The top Mora logo row, dropdown-style navigation links, and login/sign-up actions are assembled from Banhaten typography, Button, spacing, and icon primitives. This is close enough for the test and marked purple.",
-    },
-    {
-      id: "connector-documentation-layout",
-      kind: "component",
-      severity: "approximation",
-      label: "connector documentation content",
-      detail:
-        "The overview, sync notes, and setup instructions use Banhaten typography and spacing inside a local documentation layout. A specialized connector-documentation template is not required before this can be composed.",
-    },
-    {
-      id: "connector-resource-sidebar",
-      kind: "component",
-      severity: "approximation",
-      label: "connector resource sidebar",
-      detail:
-        "The category/type/resource rail is a compact local composition using existing icon, Button, typography, border, and spacing primitives.",
-    },
-    {
       id: "mora-attio-brand-assets",
       kind: "icon asset",
       severity: "approximation",

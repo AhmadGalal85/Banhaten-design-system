@@ -151,9 +151,6 @@ export function MoraAttioIntegrationBackground({ rtl = false }: { rtl?: boolean 
 
         <header
           className="mora-attio-nav mora-attio-gap"
-          data-gap="component"
-          data-gap-id="mora-marketing-navigation"
-          data-gap-severity="approximation"
         >
           <MoraLogo />
           <nav aria-label={rtl ? "تنقل Mora" : "Mora navigation"}>
@@ -219,9 +216,6 @@ export function MoraAttioIntegrationBackground({ rtl = false }: { rtl?: boolean 
           <section className="mora-attio-lower">
             <article
               className="mora-attio-document mora-attio-gap"
-              data-gap="component"
-              data-gap-id="connector-documentation-layout"
-              data-gap-severity="approximation"
             >
               <h2>{copy.overviewTitle}</h2>
               <p>{copy.overviewBody}</p>
@@ -241,9 +235,6 @@ export function MoraAttioIntegrationBackground({ rtl = false }: { rtl?: boolean 
             <aside
               aria-label={copy.resourcesTitle}
               className="mora-attio-sidebar mora-attio-gap"
-              data-gap="component"
-              data-gap-id="connector-resource-sidebar"
-              data-gap-severity="approximation"
             >
               {copy.meta.map(({ icon: Icon, label, value }) => (
                 <div className="mora-attio-meta-group" key={label}>
