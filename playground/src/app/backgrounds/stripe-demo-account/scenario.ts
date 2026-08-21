@@ -25,37 +25,6 @@ export default defineBackgroundScenario({
         "The rounded account workspace, fixed sidebar, content canvas, metric area, and lower transaction region are assembled as a local background composition. Banhaten does not yet expose a reusable payments dashboard shell.",
     },
     {
-      id: "payments-sidebar-navigation",
-      kind: "component",
-      label: "payments sidebar navigation",
-      detail:
-        "The account switcher, command search, selected navigation row, icon list, and footer utilities use existing Input, Button, icon, spacing, and typography primitives, but the app-sidebar navigation pattern is still local to this test.",
-    },
-    {
-      id: "summary-kpi-cards",
-      kind: "component",
-      severity: "approximation",
-      label: "summary KPI cards",
-      detail:
-        "The four summary cards are tokenized Card-like surfaces using Banhaten border, radius, background, typography, and spacing. This is close enough for the test and stays purple.",
-    },
-    {
-      id: "metric-table-cards",
-      kind: "component",
-      severity: "approximation",
-      label: "metric table cards",
-      detail:
-        "The metric cards, avatar initials, action menus, and compact embedded tables are local compositions made from Banhaten surfaces, Button, typography, and table-like spacing.",
-    },
-    {
-      id: "sales-tabs-and-table",
-      kind: "component",
-      severity: "approximation",
-      label: "sales tabs and table",
-      detail:
-        "The Sales/Payouts tabs and transaction table are composed with Banhaten typography, borders, and spacing until this dashboard-specific tabular region becomes reusable.",
-    },
-    {
       id: "stripe-brand-and-avatar-assets",
       kind: "image asset",
       severity: "approximation",

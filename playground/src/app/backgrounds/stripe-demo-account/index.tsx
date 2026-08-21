@@ -4,8 +4,10 @@ import {
   React,
   BarChart3Icon,
   Button,
+  CardSurface,
   CreditCardIcon,
   DollarSignIcon,
+  DataTableSurface,
   InfoIcon,
   Input,
   LayersIcon,
@@ -15,6 +17,7 @@ import {
   MoreHorizontalIcon,
   PlusIcon,
   SearchIcon,
+  Sidebar,
   cn,
   type BackgroundImplementationProps,
 } from "../shared"
@@ -186,9 +189,6 @@ export function StripeDemoAccountBackground({
           <section
             aria-label="Account summary"
             className="stripe-stat-grid stripe-demo-gap"
-            data-gap="component"
-            data-gap-id="summary-kpi-cards"
-            data-gap-severity="approximation"
           >
             {[copy.totalSale, copy.totalSpend, copy.paidOut, copy.returns].map(
               (label, index) => (
@@ -213,10 +213,7 @@ export function StripeDemoAccountBackground({
 
           <section
             aria-label={copy.metrics}
-            className="stripe-metric-grid stripe-demo-gap"
-            data-gap="component"
-            data-gap-id="metric-table-cards"
-            data-gap-severity="approximation"
+            className="stripe-metric-grid"
           >
             {metricCards.map((card) => (
               <MetricCard
@@ -229,10 +226,7 @@ export function StripeDemoAccountBackground({
           </section>
 
           <section
-            className="stripe-sales-area stripe-demo-gap"
-            data-gap="component"
-            data-gap-id="sales-tabs-and-table"
-            data-gap-severity="approximation"
+            className="stripe-sales-area"
           >
             <nav aria-label="Sales data views" className="stripe-tabs">
               <span className="is-active">{copy.sales}</span>
@@ -252,11 +246,7 @@ export function StripeDemoAccountRtlBackground() {
 
 function StripeSidebar({ copy }: { copy: StripeDemoCopy }) {
   return (
-    <aside
-      className="stripe-sidebar stripe-demo-gap"
-      data-gap="component"
-      data-gap-id="payments-sidebar-navigation"
-    >
+    <Sidebar className="stripe-sidebar">
       <div className="stripe-profile-card">
         <span
           aria-hidden="true"
@@ -305,7 +295,7 @@ function StripeSidebar({ copy }: { copy: StripeDemoCopy }) {
           <span>{copy.settings}</span>
         </span>
       </div>
-    </aside>
+    </Sidebar>
   )
 }
 
@@ -319,7 +309,7 @@ function MetricCard({
   title: string
 }) {
   return (
-    <article className="stripe-metric-card">
+    <CardSurface className="stripe-metric-card">
       <header>
         <span className="stripe-metric-avatar" aria-hidden="true">
           {initial}
@@ -341,7 +331,7 @@ function MetricCard({
         <strong>$3,243</strong>
       </div>
 
-      <div className="stripe-mini-table">
+      <DataTableSurface aria-label={title} className="stripe-mini-table">
         <div className="stripe-mini-head">
           <span>{copy.type}</span>
           <span>{copy.metricName}</span>
@@ -354,14 +344,17 @@ function MetricCard({
             <span>$180</span>
           </div>
         ))}
-      </div>
-    </article>
+      </DataTableSurface>
+    </CardSurface>
   )
 }
 
 function SalesTable({ rtl }: { rtl: boolean }) {
   return (
-    <div className="stripe-sales-table">
+    <DataTableSurface
+      aria-label={rtl ? "المبيعات" : "Sales"}
+      className="stripe-sales-table"
+    >
       <div className="stripe-sales-head">
         <span>{rtl ? "رقم الطلب" : "OrderId"}</span>
         <span>{rtl ? "التاريخ" : "Date"}</span>
@@ -376,6 +369,6 @@ function SalesTable({ rtl }: { rtl: boolean }) {
           <span>{row.fees}</span>
         </div>
       ))}
-    </div>
+    </DataTableSurface>
   )
 }
