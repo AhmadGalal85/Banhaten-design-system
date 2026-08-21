@@ -1,11 +1,14 @@
 import {
   React,
   Button,
+  ButtonGroup,
+  CardSurface,
   CheckIcon,
   ChevronDownIcon,
   MailIcon,
   PlusIcon,
   SparklesIcon,
+  Tag,
   UserPlusIcon,
   XIcon,
   Avatar,
@@ -30,7 +33,7 @@ export function ComposeEmailBackground() {
       className="email-compose-canvas"
       role="group"
     >
-      <article
+      <CardSurface
         className="email-composer email-compose-gap"
         data-gap="token"
         data-gap-id="compose-modal-shell"
@@ -63,7 +66,7 @@ export function ComposeEmailBackground() {
             {emailRecipients.map((recipient) => (
               <EmailPersonChip key={recipient.name} {...recipient} />
             ))}
-            <span className="email-add-people email-compose-gap" data-gap="component">
+            <span className="email-add-people email-compose-gap">
               <UserPlusIcon aria-hidden="true" />
               Add people
             </span>
@@ -101,15 +104,17 @@ export function ComposeEmailBackground() {
             >
               <PlusIcon />
             </Button>
-            <button
+            <Button
               className="email-model-chip email-compose-gap"
               data-gap="icon asset"
               data-gap-id="verified-badge-and-model-mark"
+              size="lg"
               type="button"
+              variant="outline"
             >
               <SparklesIcon aria-hidden="true" />
               Sonnet 4.5
-            </button>
+            </Button>
           </div>
 
           <div className="email-footer-send">
@@ -117,11 +122,7 @@ export function ComposeEmailBackground() {
               <span aria-hidden="true" />
               DRAFT
             </span>
-            <div
-              className="email-send-split email-compose-gap"
-              data-gap="component"
-              data-gap-id="split-send-button"
-            >
+            <ButtonGroup className="email-send-split" size="md">
               <Button className="email-send-button email-send-button--main" size="xl">
                 Send
               </Button>
@@ -132,10 +133,10 @@ export function ComposeEmailBackground() {
               >
                 <ChevronDownIcon />
               </Button>
-            </div>
+            </ButtonGroup>
           </div>
         </footer>
-      </article>
+      </CardSurface>
     </div>
   )
 }
@@ -150,21 +151,23 @@ function EmailPersonChip({
   tone: "fuchsia" | "neutral" | "sky"
 }) {
   return (
-    <span
-      className="email-person-chip email-compose-gap"
-      data-gap="component"
-      data-gap-id="person-chip"
+    <Tag
+      avatar={
+        <Avatar
+          className="email-person-avatar"
+          data-gap-id="contact-avatars"
+          size="sm"
+        >
+          <AvatarFallback className="email-person-avatar__fallback" size="sm">
+            {initials}
+          </AvatarFallback>
+        </Avatar>
+      }
+      className="email-person-chip"
       data-tone={tone}
+      size="lg"
+      type="avatar"
     >
-      <Avatar
-        className="email-person-avatar"
-        data-gap-id="contact-avatars"
-        size="sm"
-      >
-        <AvatarFallback className="email-person-avatar__fallback" size="sm">
-          {initials}
-        </AvatarFallback>
-      </Avatar>
       <span>{name}</span>
       <span
         aria-label="Verified badge placeholder"
@@ -176,7 +179,7 @@ function EmailPersonChip({
       >
         <CheckIcon aria-hidden="true" />
       </span>
-    </span>
+    </Tag>
   )
 }
 
@@ -205,13 +208,12 @@ function EmailVariable({
   tone: "fuchsia" | "sky"
 }) {
   return (
-    <span
-      className="email-variable email-compose-gap"
-      data-gap="component"
-      data-gap-id="inline-template-variable"
+    <Tag
+      className="email-variable"
       data-tone={tone}
+      size="xs"
     >
       {children}
-    </span>
+    </Tag>
   )
 }
