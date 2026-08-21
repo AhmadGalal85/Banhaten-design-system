@@ -91,6 +91,63 @@ export function DocsExampleCard({
   title: string
 }) {
   const [view, setView] = React.useState<"preview" | "code">(defaultView)
+  const articleRef = React.useRef<HTMLElement | null>(null)
+  const landmarkScopeId = React.useId().replace(/:/g, "")
+
+  React.useLayoutEffect(() => {
+    const article = articleRef.current
+    if (!article || view !== "preview") return
+
+    const landmarks = article.querySelectorAll<HTMLElement>(
+      [
+        "nav",
+        '[role="region"]',
+        'section[aria-label], section[aria-labelledby]',
+        'aside[aria-label], aside[aria-labelledby]',
+        'main[aria-label], main[aria-labelledby]',
+        'form[aria-label], form[aria-labelledby]',
+        'header[aria-label], header[aria-labelledby]',
+        'footer[aria-label], footer[aria-labelledby]',
+      ].join(",")
+    )
+    const repeatedNames = new Map<string, number>()
+
+    landmarks.forEach((landmark, index) => {
+      if (landmark.dataset.docsLandmarkScoped === "true") return
+
+      const labelledBy = landmark.getAttribute("aria-labelledby")
+      const ariaLabel = landmark.getAttribute("aria-label")?.trim()
+      const labelledText = labelledBy
+        ?.split(/\s+/)
+        .map((id) => document.getElementById(id)?.textContent?.trim() ?? "")
+        .filter(Boolean)
+        .join(" ")
+      const originalName = ariaLabel || labelledText
+      if (!originalName) return
+
+      const role = landmark.getAttribute("role") || landmark.tagName.toLowerCase()
+      const nameKey = `${role}:${originalName}`
+      const occurrence = (repeatedNames.get(nameKey) ?? 0) + 1
+      repeatedNames.set(nameKey, occurrence)
+      const context = `${title}${occurrence > 1 ? ` example ${occurrence}` : ""}`
+
+      if (labelledBy) {
+        const contextLabel = document.createElement("span")
+        contextLabel.className = "sr-only"
+        contextLabel.id = `${landmarkScopeId}-landmark-${index}`
+        contextLabel.textContent = `in ${context}`
+        landmark.prepend(contextLabel)
+        landmark.setAttribute(
+          "aria-labelledby",
+          `${labelledBy} ${contextLabel.id}`
+        )
+      } else {
+        landmark.setAttribute("aria-label", `${originalName} — ${context}`)
+      }
+
+      landmark.dataset.docsLandmarkScoped = "true"
+    })
+  }, [landmarkScopeId, title, view])
 
   function handleViewChange(nextView: string) {
     if (nextView === "preview" || nextView === "code") {
@@ -101,6 +158,7 @@ export function DocsExampleCard({
   return (
     <article
       id={id}
+      ref={articleRef}
       className="min-w-0 overflow-hidden rounded-lg border border-border bg-background"
     >
       <TabsRoot value={view} onValueChange={handleViewChange}>
@@ -116,8 +174,12 @@ export function DocsExampleCard({
             size="xs"
             variant="segment"
           >
-            <TabsTrigger value="preview">Preview</TabsTrigger>
-            <TabsTrigger value="code">Code</TabsTrigger>
+            <TabsTrigger value="preview">
+              Preview<span className="sr-only"> {title}</span>
+            </TabsTrigger>
+            <TabsTrigger value="code">
+              Code<span className="sr-only"> {title}</span>
+            </TabsTrigger>
           </TabsList>
         </div>
 
@@ -203,9 +265,16 @@ export function CodeBlock({ code }: { code: string }) {
   )
 }
 
-export function ApiTable({ rows }: { rows: ApiTableRow[] }) {
+export function ApiTable({
+  ariaLabel,
+  rows,
+}: {
+  ariaLabel: string
+  rows: ApiTableRow[]
+}) {
   return (
     <DocsDataTable
+      ariaLabel={ariaLabel}
       columns={[
         {
           id: "name",
@@ -243,11 +312,13 @@ export function ApiTable({ rows }: { rows: ApiTableRow[] }) {
 }
 
 export function DocsDataTable<Row>({
+  ariaLabel,
   columns,
   getRowKey,
   minWidth = "640px",
   rows,
 }: {
+  ariaLabel: string
   columns: DocsDataTableColumn<Row>[]
   getRowKey: (row: Row) => React.Key
   minWidth?: string
@@ -255,7 +326,7 @@ export function DocsDataTable<Row>({
 }) {
   return (
     <div
-      aria-label="Scrollable data table"
+      aria-label={ariaLabel}
       className="mt-3 w-full min-w-0 overflow-x-auto rounded-lg border border-border"
       role="region"
       tabIndex={0}

@@ -78,7 +78,6 @@ export function ComponentDocPage({
     { label: "Composition", href: `#${componentId}-composition` },
     { label: "API Reference", href: `#${componentId}-api` },
     { label: "RTL", href: `#${componentId}-rtl-api` },
-    { label: "Live Variants", href: `#${componentId}-matrix` },
   ]
 
   return (
@@ -148,7 +147,7 @@ export function ComponentDocPage({
 
       <RegistryComponentDocs
         componentId={componentId}
-        omitSections={["preview", "examples"]}
+        omitSections={["preview", "examples", "visualReference"]}
         showNav={false}
       />
     </section>

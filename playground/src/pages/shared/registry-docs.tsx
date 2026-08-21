@@ -239,7 +239,10 @@ export function RegistryComponentDocs({
               <h3 className="text-lg font-semibold tracking-normal">
                 Public Contract
               </h3>
-              <ApiTable rows={getApiRows(componentId, component)} />
+              <ApiTable
+                ariaLabel={`${title} public API`}
+                rows={getApiRows(componentId, component)}
+              />
             </div>
 
             <DocsCodePanel title="TypeScript Props" code={apiCode} />
@@ -308,7 +311,10 @@ export function RegistryComponentRtlApi({
       >
         RTL Behavior
       </h3>
-      <ApiTable rows={getRtlRows(component)} />
+      <ApiTable
+        ariaLabel={`${getComponentTitle(componentId)} RTL API`}
+        rows={getRtlRows(component)}
+      />
     </div>
   )
 }
@@ -324,6 +330,7 @@ function RegistryFilesTable({ component }: { component: RegistryComponent }) {
     <div className="min-w-0">
       <h3 className="text-lg font-semibold tracking-normal">Registry Files</h3>
       <DocsDataTable
+        ariaLabel="Registry files"
         columns={[
           {
             id: "source",
