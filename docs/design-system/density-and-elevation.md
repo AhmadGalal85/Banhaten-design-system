@@ -41,4 +41,21 @@ Elevation uses two layers:
 - General steps: `--shadow-xs` through `--shadow-xl`.
 - Semantic component aliases: `--shadow-component-*`, focus/danger rings, menus, controls, and component-specific aliases.
 
-Components consume the semantic alias that describes purpose rather than selecting a visual step directly. The Shadows documentation groups aliases under their canonical effect and distinguishes surface elevation, control strokes, focus rings, overlay elevation, and intentional `none` values.
+The five general steps mirror the Figma `Shadow/xs`, `Shadow/sm`, `Shadow/md`,
+`Shadow/lg`, and `Shadow/xl` effect styles. They have no mode-specific bindings
+in Figma, so the same recipes are used in light and dark modes.
+
+| Step | Current component roles |
+| --- | --- |
+| `xs` | Compact raised details and file-upload error surfaces |
+| `sm` | Quiet cards, panels, and staged content surfaces |
+| `md` | Slider and toggle handles and floating banners |
+| `lg` | Menus, select menus, popovers, tooltips, date surfaces, and dialogs |
+| `xl` | Reserved for surfaces that need more separation than current dialogs |
+
+Components consume the semantic alias that describes purpose rather than
+selecting a visual step directly. Focus rings, inset borders, and the Figma
+`Shadow/component/*` control effects remain separate from surface elevation.
+The Shadows documentation groups aliases under their canonical effect and
+distinguishes surface elevation, control strokes, focus rings, overlay
+elevation, and intentional `none` values.

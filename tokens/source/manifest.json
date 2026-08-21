@@ -198,10 +198,7 @@
         "effects"
       ],
       "overrides": [
-        "foundations/effects/shared-dark.json",
-        "foundations/effects/elevation-dark-part-1.json",
-        "foundations/effects/elevation-dark-part-2.json",
-        "foundations/effects/elevation-dark-part-3.json"
+        "foundations/effects/shared-dark.json"
       ]
     },
     {
