@@ -5,6 +5,7 @@ import {
   EllipsisIcon,
   EyeIcon,
   FileIcon as LucideFileIcon,
+  StarIcon,
   Trash2Icon,
 } from "lucide-react";
 import { Pagination, type PaginationPage, type PaginationProps } from "@/components/ui/pagination";
@@ -135,6 +136,7 @@ export type DataTableSearch<Row extends TableRowBase> =
     };
 
 export type DataTablePagination = {
+  ariaLabel?: string;
   defaultPage?: number;
   manual?: boolean;
   onPageChange?: (page: number) => void;
@@ -216,7 +218,12 @@ export function Table<Row extends TableRowBase>({
   }
 
   return (
-    <div className={`ds-table-wrap ds-table-wrap--${size}`} dir={dir}>
+    <div
+      aria-label="Scrollable table"
+      className={`ds-table-wrap ds-table-wrap--${size}`}
+      dir={dir}
+      tabIndex={0}
+    >
       <table className="ds-table">
         <thead>
           <tr>
@@ -238,18 +245,20 @@ export function Table<Row extends TableRowBase>({
                 ) : column.header ? (
                   column.sortable ? (
                     onSortChange ? (
-                      <button
+                      <Button
                         aria-label={`Sort by ${column.header}`}
                         className={cx(
                           "ds-table__sort",
                           sort?.columnId === column.id && `ds-table__sort--${sort.direction}`,
                         )}
                         onClick={() => onSortChange(getNextSort(sort, column.id))}
+                        size="xs"
                         type="button"
+                        variant="ghost"
                       >
                         <span>{column.header}</span>
                         <SortIcon direction={sort?.columnId === column.id ? sort.direction : undefined} />
-                      </button>
+                      </Button>
                     ) : (
                       <span className="ds-table__sort ds-table__sort--static">
                         <span>{column.header}</span>
@@ -259,7 +268,11 @@ export function Table<Row extends TableRowBase>({
                   ) : (
                     column.header
                   )
-                ) : null}
+                ) : (
+                  <span className="sr-only">
+                    {column.kind === "actions" ? "Actions" : column.id}
+                  </span>
+                )}
               </th>
             ))}
           </tr>
@@ -283,7 +296,7 @@ export function Table<Row extends TableRowBase>({
                     ) : column.renderCell ? (
                       column.renderCell(row)
                     ) : column.item ? (
-                      renderTableItem(column.item(row))
+                      renderTableItem(column.item(row), size)
                     ) : null}
                   </td>
                 ))}
@@ -492,6 +505,10 @@ export function DataTable<Row extends TableRowBase>({
         <footer className="ds-data-table__footer">
           <ToolbarText>{labels.resultsSummary({ from: visibleFrom, to: visibleTo, total: totalRows })}</ToolbarText>
           <Pagination
+            aria-label={
+              paginationConfig.ariaLabel ??
+              (typeof title === "string" ? `${title} pagination` : "Table pagination")
+            }
             dir={dir}
             nextDisabled={currentPage >= pageCount}
             onPageChange={setDataTablePage}
@@ -755,7 +772,7 @@ function clampNumber(value: number, min: number, max: number) {
   return Math.min(max, Math.max(min, Math.floor(value)));
 }
 
-function renderTableItem(item: TableItem) {
+function renderTableItem(item: TableItem, tableSize: TableSize) {
   switch (item.type) {
     case "checkbox":
       return (
@@ -772,7 +789,7 @@ function renderTableItem(item: TableItem) {
     case "avatarText":
       return (
         <span className="ds-table-avatar-text">
-          <Avatar name={item.name} src={item.src} />
+          <Avatar name={item.name} size={tableSize === "lg" ? "md" : "sm"} src={item.src} />
           <span>
             <strong>{item.name}</strong>
             {item.caption && <em>{item.caption}</em>}
@@ -796,7 +813,7 @@ function renderTableItem(item: TableItem) {
     case "badges":
       return <BadgeList items={item.items} maxVisible={item.maxVisible} />;
     case "onlyAvatar":
-      return <Avatar name={item.alt} src={item.src} />;
+      return <Avatar name={item.alt} size={tableSize === "lg" ? "md" : "xs"} src={item.src} />;
     case "avatarStack":
       return (
         <AvatarStack
@@ -805,6 +822,7 @@ function renderTableItem(item: TableItem) {
           canAdd={item.canAdd}
           count={item.count}
           onAdd={item.onAdd}
+          size={tableSize}
         />
       );
     case "tags":
@@ -855,7 +873,9 @@ function SelectionCheckbox({
   );
 }
 
-function Avatar({ name, src }: { name: string; src?: string }) {
+type TableAvatarSize = "xs" | "sm" | "md";
+
+function Avatar({ name, size, src }: { name: string; size: TableAvatarSize; src?: string }) {
   const initials = name
     .split(" ")
     .map((part) => part[0])
@@ -864,9 +884,9 @@ function Avatar({ name, src }: { name: string; src?: string }) {
     .toUpperCase();
 
   return (
-    <AvatarPrimitive className="ds-table-avatar" size="sm">
+    <AvatarPrimitive className="ds-table-avatar" size={size}>
       {src ? <AvatarImage alt="" src={src} /> : null}
-      <AvatarFallback>{initials}</AvatarFallback>
+      <AvatarFallback size={size}>{initials}</AvatarFallback>
     </AvatarPrimitive>
   );
 }
@@ -877,23 +897,25 @@ function AvatarStack({
   canAdd,
   count,
   onAdd,
+  size,
 }: {
   addLabel?: string;
   avatars: AvatarItem[];
   canAdd?: boolean;
   count?: number;
   onAdd?: () => void;
+  size: TableSize;
 }) {
   return (
-    <span className="ds-table-avatar-stack">
+    <span className={`ds-table-avatar-stack ds-table-avatar-stack--${size}`}>
       {avatars.slice(0, 3).map((avatar) => (
-        <Avatar key={avatar.alt} name={avatar.alt} src={avatar.src} />
+        <Avatar key={avatar.alt} name={avatar.alt} size={size === "lg" ? "md" : "xs"} src={avatar.src} />
       ))}
       {count ? <span className="ds-table-avatar ds-table-avatar--count">+{count}</span> : null}
       {canAdd ? (
-        <button aria-label={addLabel} disabled={!onAdd} onClick={onAdd} type="button">
+        <Button aria-label={addLabel} disabled={!onAdd} onClick={onAdd} size="icon-xs" type="button" variant="ghost">
           +
-        </button>
+        </Button>
       ) : null}
     </span>
   );
@@ -938,10 +960,11 @@ function TagList({ items, maxVisible = items.length }: { items: string[]; maxVis
 function Progress({ label, tone, value }: { label?: string; tone: "success" | "brand"; value: number }) {
   return (
     <ProgressPrimitive
+      aria-label={label ?? "Progress"}
       className={`ds-table-progress ds-table-progress--${tone}`}
       indicator={label}
       labelPosition="inline"
-      size="sm"
+      size="lg"
       value={value}
     />
   );
@@ -949,9 +972,18 @@ function Progress({ label, tone, value }: { label?: string; tone: "success" | "b
 
 function Rating({ max, value }: { max: number; value: number }) {
   return (
-    <span className="ds-table-rating" aria-label={`${value} out of ${max}`}>
+    <span
+      aria-label={`${value} out of ${max}`}
+      className="ds-table-rating"
+      role="img"
+    >
       {Array.from({ length: max }, (_, index) => (
-        <span className={index < value ? "is-filled" : undefined} key={index}>*</span>
+        <StarIcon
+          aria-hidden="true"
+          className={index < value ? "is-filled" : undefined}
+          key={index}
+          strokeWidth="var(--bh-icon-stroke-190)"
+        />
       ))}
     </span>
   );

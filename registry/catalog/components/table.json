@@ -1,6 +1,28 @@
 {
   "description": "Expanded table and data table composition with selection, stateful sortable headers, search, filters, bulk actions, pagination, empty/loading/error states, status badges, progress cells, actions, row states, and RTL mirroring.",
   "status": "expanded",
+  "sizes": [
+    "sm",
+    "lg"
+  ],
+  "states": [
+    "default",
+    "selected",
+    "disabled",
+    "loading",
+    "empty",
+    "error"
+  ],
+  "modes": [
+    "table",
+    "data-table"
+  ],
+  "rtl": {
+    "inheritsDirection": true,
+    "layout": "Headers, cells, search/filter tools, selection, pagination, and actions inherit direction and use logical alignment.",
+    "semantics": "Sortable headers are owned Buttons, selection uses Checkbox, progress cells are named, and row actions expose accessible labels.",
+    "narrowContainers": "The toolbar wraps and the table owns local horizontal scrolling instead of overlapping controls or overflowing the page."
+  },
   "dependencies": {
     "lucide-react": "^1.17.0"
   },
@@ -66,6 +88,10 @@
     "examples/expanded/table-demo.tsx"
   ],
   "tokens": [
+    "--bh-avatar-fallback-font-size-md",
+    "--bh-avatar-fallback-font-size-xs",
+    "--bh-avatar-size-md",
+    "--bh-avatar-size-xs",
     "--bh-bg-accent-amber-subtle",
     "--bh-bg-accent-fuchsia-subtle",
     "--bh-bg-accent-golden-default",
@@ -101,10 +127,10 @@
     "--bh-easing-standard",
     "--bh-focus-ring-width",
     "--bh-font-family",
-    "--bh-font-weight-bold",
     "--bh-font-weight-semibold",
     "--bh-icon-stroke-190",
     "--bh-icon-stroke-225",
+    "--bh-input-width",
     "--bh-interactive-ghost-hover",
     "--bh-opacity-0",
     "--bh-opacity-100",
@@ -142,9 +168,11 @@
     "--bh-text-body-md-semibold-font-size",
     "--bh-text-body-md-semibold-font-weight",
     "--bh-text-body-md-semibold-line-height",
+    "--bh-text-body-sm-medium-font-weight",
     "--bh-text-body-sm-regular-font-size",
     "--bh-text-body-sm-regular-font-weight",
     "--bh-text-body-sm-regular-line-height",
-    "--bh-text-body-xs-regular-font-size"
+    "--bh-text-body-xs-regular-font-size",
+    "--shadow-component-focus-ring"
   ]
 }
