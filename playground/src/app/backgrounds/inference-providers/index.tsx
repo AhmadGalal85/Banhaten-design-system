@@ -5,7 +5,9 @@ import {
   Badge,
   Button,
   ChevronDownIcon,
+  DataTableSurface,
   Input,
+  Toggle,
   cn,
 } from "../shared"
 import {
@@ -233,12 +235,9 @@ function InferenceProvidersScene({ locale }: { locale: Locale }) {
           <p>{String(t.subtitle)}</p>
         </header>
 
-        <div
+        <DataTableSurface
           aria-label={String(t.title)}
-          className="inference-provider-table inference-gap"
-          data-gap="component"
-          data-gap-id="expandable-provider-table"
-          role="table"
+          className="inference-provider-table"
         >
           <div className="inference-table-row inference-table-row--header" role="row">
             {providerColumnKeys.map((key) => (
@@ -251,7 +250,7 @@ function InferenceProvidersScene({ locale }: { locale: Locale }) {
           {providerRows.map((provider) => (
             <ProviderTableBlock key={provider.id} locale={locale} provider={provider} />
           ))}
-        </div>
+        </DataTableSurface>
       </section>
     </div>
   )
@@ -389,8 +388,6 @@ function SettingRow({
       {children ? (
         <div
           className="inference-setting-row__field inference-approx"
-          data-gap="approximation"
-          data-gap-id="status-and-field-compositions"
         >
           {children}
         </div>
@@ -401,17 +398,11 @@ function SettingRow({
 
 function SwitchControl() {
   return (
-    <button
-      aria-checked="true"
+    <Toggle
       aria-label="Enabled"
       className="inference-switch inference-gap"
-      data-gap="component"
-      data-gap-id="switch-control"
-      role="switch"
-      type="button"
-    >
-      <span />
-    </button>
+      defaultChecked
+    />
   )
 }
 
