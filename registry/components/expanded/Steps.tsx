@@ -94,13 +94,12 @@ export function Steps({
   indicator = "icon",
   items,
 }: StepsProps) {
-  const rtl = dir === "rtl";
   const stepItems = items ?? [];
 
   if (direction === "vertical") {
     return (
       <div
-        className={["ds-steps", "ds-steps--vertical", rtl ? "ds-steps--rtl" : "ds-steps--ltr", className]
+        className={["ds-steps", "ds-steps--vertical", className]
           .filter(Boolean)
           .join(" ")}
         dir={dir}
@@ -130,7 +129,7 @@ export function Steps({
 
   return (
     <div
-      className={["ds-steps", "ds-steps--horizontal", rtl ? "ds-steps--rtl" : "ds-steps--ltr", className]
+      className={["ds-steps", "ds-steps--horizontal", className]
         .filter(Boolean)
         .join(" ")}
       dir={dir}
@@ -279,7 +278,6 @@ export function HorizontalStepItem({
   showLeadingLine = true,
   showTrailingLine = true,
 }: HorizontalStepItemProps) {
-  const rtl = dir === "rtl";
   const linePlacement = getHorizontalLinePlacement(alignment, showLeadingLine, showTrailingLine);
   const text = (
     <div className="ds-horizontal-step-item__text">
@@ -301,7 +299,6 @@ export function HorizontalStepItem({
         "ds-horizontal-step-item",
         `ds-horizontal-step-item--${alignment}`,
         `ds-horizontal-step-item--${position}`,
-        rtl ? "ds-horizontal-step-item--rtl" : "ds-horizontal-step-item--ltr",
         className,
       ]
         .filter(Boolean)
@@ -333,7 +330,6 @@ export function VerticalStepItem({
   slotContent,
   supportText,
 }: VerticalStepItemProps & { children?: ReactNode }) {
-  const rtl = dir === "rtl";
   const marker = (
     <div className="ds-vertical-step-item__rail" aria-hidden="true">
       <StepMarker indicator={indicator} number={number} />
@@ -349,7 +345,6 @@ export function VerticalStepItem({
       className={[
         "ds-vertical-step-item",
         `ds-vertical-step-item--${alignment}`,
-        rtl ? "ds-vertical-step-item--rtl" : "ds-vertical-step-item--ltr",
         className,
       ]
         .filter(Boolean)
@@ -360,9 +355,8 @@ export function VerticalStepItem({
       <div className="ds-vertical-step-item__content">
         <div className="ds-vertical-step-item__copy">
           <div className="ds-vertical-step-item__header">
-            {rtl && hasSupportText && supportText && <div className="ds-vertical-step-item__support">{supportText}</div>}
             {label && <div className="ds-vertical-step-item__label">{label}</div>}
-            {!rtl && hasSupportText && supportText && <div className="ds-vertical-step-item__support">{supportText}</div>}
+            {hasSupportText && supportText && <div className="ds-vertical-step-item__support">{supportText}</div>}
           </div>
           {hasCaption && caption && <div className="ds-vertical-step-item__caption">{caption}</div>}
         </div>

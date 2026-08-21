@@ -1,6 +1,30 @@
 {
   "description": "Expanded steps composition with horizontal and vertical progress indicators, icon markers, number markers, item alignment, and RTL layouts.",
   "status": "expanded",
+  "variants": [
+    "icon",
+    "number"
+  ],
+  "states": [
+    "complete",
+    "active",
+    "todo"
+  ],
+  "modes": [
+    "steps",
+    "progress-steps",
+    "horizontal-item",
+    "vertical-item"
+  ],
+  "orientations": [
+    "horizontal",
+    "vertical"
+  ],
+  "rtl": {
+    "inheritsDirection": true,
+    "layout": "Markers, connectors, labels, support copy, and actions follow inherited direction through :dir(rtl) and logical spacing.",
+    "composition": "Step actions compose Button, and ordered progress structures preserve their semantic list order."
+  },
   "dependencies": {
     "lucide-react": "^1.17.0"
   },
