@@ -17,16 +17,22 @@ type CarouselPlugin = UseCarouselParameters[1]
 type CarouselOrientation = "horizontal" | "vertical"
 
 type CarouselMessages = {
+  carouselLabel: string
+  carouselRoleDescription: string
   nextSlide: string
   previousSlide: string
 }
 
 const defaultCarouselMessages: CarouselMessages = {
+  carouselLabel: "Carousel",
+  carouselRoleDescription: "carousel",
   nextSlide: "Next slide",
   previousSlide: "Previous slide",
 }
 
 const arabicCarouselMessages: CarouselMessages = {
+  carouselLabel: "\u0639\u0627\u0631\u0636 \u0627\u0644\u0634\u0631\u0627\u0626\u062d",
+  carouselRoleDescription: "\u0639\u0627\u0631\u0636 \u0634\u0631\u0627\u0626\u062d",
   nextSlide: "\u0627\u0644\u0634\u0631\u064a\u062d\u0629 \u0627\u0644\u062a\u0627\u0644\u064a\u0629",
   previousSlide: "\u0627\u0644\u0634\u0631\u064a\u062d\u0629 \u0627\u0644\u0633\u0627\u0628\u0642\u0629",
 }
@@ -58,6 +64,9 @@ const CarouselContext = React.createContext<CarouselContextValue | null>(null)
 const Carousel = React.forwardRef<HTMLDivElement, CarouselProps>(
   function Carousel(
     {
+      "aria-label": ariaLabel,
+      "aria-labelledby": ariaLabelledBy,
+      "aria-roledescription": ariaRoleDescription,
       children,
       className,
       dir,
@@ -138,6 +147,11 @@ const Carousel = React.forwardRef<HTMLDivElement, CarouselProps>(
           dir={direction}
           ref={setRootRef}
           role="region"
+          aria-label={ariaLabelledBy ? undefined : (ariaLabel ?? messages.carouselLabel)}
+          aria-labelledby={ariaLabelledBy}
+          aria-roledescription={
+            ariaRoleDescription ?? messages.carouselRoleDescription
+          }
           className={cn("relative", className)}
           {...props}
         >
