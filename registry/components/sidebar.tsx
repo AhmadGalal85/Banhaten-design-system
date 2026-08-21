@@ -91,7 +91,9 @@ const Sidebar = React.forwardRef<HTMLElement, SidebarProps>(function Sidebar(
   { className, side = "start", ...props },
   ref
 ) {
-  const { collapsed, dir } = useSidebarContext()
+  const context = React.useContext(SidebarContext)
+  const collapsed = context?.collapsed ?? false
+  const dir = context?.dir
 
   return (
     <aside

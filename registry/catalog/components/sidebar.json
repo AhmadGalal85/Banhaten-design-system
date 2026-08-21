@@ -42,6 +42,7 @@
     }
   ],
   "features": [
+    "standalone static surface",
     "controlled collapse",
     "uncontrolled collapse",
     "group labels",
