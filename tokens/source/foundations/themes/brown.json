@@ -173,8 +173,8 @@
     },
     "colors/brand/link-light": {
       "type": "color",
-      "value": "#CD6103",
-      "alias": "amber/600"
+      "value": "#AC4C03",
+      "alias": "amber/700"
     },
     "colors/brand/link-hover-light": {
       "type": "color",
@@ -193,8 +193,8 @@
     },
     "colors/brand/content-light": {
       "type": "color",
-      "value": "#CD6103",
-      "alias": "amber/600"
+      "value": "#AC4C03",
+      "alias": "amber/700"
     },
     "colors/brand/content-dark": {
       "type": "color",
@@ -203,8 +203,8 @@
     },
     "colors/brand/content-strong-light": {
       "type": "color",
-      "value": "#AC4C03",
-      "alias": "amber/700"
+      "value": "#863E07",
+      "alias": "amber/800"
     },
     "colors/brand/content-strong-dark": {
       "type": "color",
@@ -213,8 +213,8 @@
     },
     "colors/brand/focused-light": {
       "type": "color",
-      "value": "#EE7300",
-      "alias": "amber/500"
+      "value": "#AC4C03",
+      "alias": "amber/700"
     },
     "colors/brand/focused-dark": {
       "type": "color",
@@ -313,33 +313,33 @@
     },
     "colors/brand/interactive/default": {
       "type": "color",
-      "value": "#CD6103",
-      "alias": "amber/600"
+      "value": "#AC4C03",
+      "alias": "amber/700"
     },
     "colors/brand/interactive/hover": {
       "type": "color",
-      "value": "#AC4C03",
-      "alias": "amber/700"
+      "value": "#863E07",
+      "alias": "amber/800"
     },
     "colors/brand/interactive/pressed": {
       "type": "color",
-      "value": "#CD6103",
-      "alias": "amber/600"
+      "value": "#863E07",
+      "alias": "amber/800"
     },
     "colors/brand/interactive/default-dark": {
-      "type": "color",
-      "value": "#CD6103",
-      "alias": "amber/600"
-    },
-    "colors/brand/interactive/hover-dark": {
       "type": "color",
       "value": "#AC4C03",
       "alias": "amber/700"
     },
+    "colors/brand/interactive/hover-dark": {
+      "type": "color",
+      "value": "#863E07",
+      "alias": "amber/800"
+    },
     "colors/brand/interactive/pressed-dark": {
       "type": "color",
-      "value": "#CD6103",
-      "alias": "amber/600"
+      "value": "#863E07",
+      "alias": "amber/800"
     },
     "colors/brand/checkbox/bg-default": {
       "type": "color",
