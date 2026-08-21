@@ -58,7 +58,7 @@ const cardVariants = cva(
         orientation: "horizontal",
         breakpoint: "desktop",
         class:
-          "min-h-[var(--bh-card-horizontal-min-height)] w-[min(100%,var(--bh-card-horizontal-width))]",
+          "min-h-[var(--bh-card-horizontal-min-height)] w-[min(100%,var(--bh-card-horizontal-width))] flex-wrap",
       },
       {
         orientation: "horizontal",
@@ -376,7 +376,7 @@ function CardBody({
       className={cn(
         "flex min-w-0 flex-col",
         horizontal
-          ? "flex-1 gap-[var(--bh-space-5xl-24)] p-[var(--bh-card-horizontal-padding)]"
+          ? "min-w-[min(100%,var(--bh-card-vertical-width))] flex-[1_1_var(--bh-card-vertical-width)] gap-[var(--bh-space-5xl-24)] p-[var(--bh-card-horizontal-padding)]"
           : "w-full gap-[var(--bh-space-5xl-24)] p-[var(--bh-card-content-padding)]"
       )}
     >
@@ -580,7 +580,7 @@ function getCardMediaClassName(
   breakpoint: CardBreakpoint
 ) {
   if (orientation === "horizontal" && breakpoint === "desktop") {
-    return "h-auto w-[var(--bh-card-horizontal-media-width)]"
+    return "min-h-[var(--bh-card-media-height)] w-[min(100%,var(--bh-card-horizontal-media-width))] shrink flex-[1_1_var(--bh-card-horizontal-media-width)]"
   }
 
   return "h-[var(--bh-card-media-height)] w-full"
