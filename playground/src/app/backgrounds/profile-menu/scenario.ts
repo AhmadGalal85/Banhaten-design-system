@@ -31,20 +31,6 @@ export default defineBackgroundScenario({
         "The reference uses much larger panel radii, double hairline borders, and a soft floor reflection. Banhaten radius and shadow tokens are used, but the red marks show the missing mega-radius/elevation token set.",
     },
     {
-      id: "account-header-row",
-      kind: "component",
-      label: "account header row",
-      detail:
-        "The profile identity row is assembled locally from Banhaten typography and avatar primitives. There is no large account-summary/menu-header component for this layout.",
-    },
-    {
-      id: "jumbo-menu-item-with-accessories",
-      kind: "component",
-      label: "jumbo menu item with accessories",
-      detail:
-        "The selected Profile row, Community plus action, Subscription plan pill, and large divided menu rows are local variants. The current Menu component does not expose this oversized social-profile navigation pattern.",
-    },
-    {
       id: "reference-icon-family",
       kind: "icon asset",
       label: "reference icon family",

@@ -82,7 +82,6 @@ export function ProfileMenuBackground() {
         <nav
           aria-label="Profile navigation"
           className="profile-menu-list profile-menu-gap profile-menu-gap--quiet"
-          data-gap="component"
         >
           {profileMenuItems.map((item) => (
             <React.Fragment key={item.label}>
@@ -107,8 +106,6 @@ function ProfileAccountCard() {
   return (
     <header
       className="profile-account-card profile-menu-gap"
-      data-gap="component"
-      data-gap-id="account-header-row"
     >
       <div className="profile-account-card__copy">
         <h3>Sophie Bennett</h3>
@@ -168,7 +165,6 @@ function ProfileMenuRow({
           badgeStyle="solid"
           className="profile-pro-badge profile-menu-gap"
           color="green"
-          data-gap="component"
           size="lg"
         >
           <ZapIcon aria-hidden="true" />
