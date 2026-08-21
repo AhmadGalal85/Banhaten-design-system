@@ -446,7 +446,7 @@
   height: var(--bh-space-4xl-20);
 }
 
-.ds-file-upload[dir="rtl"] {
+.ds-file-upload:dir(rtl) {
   font-family: var(--bh-font-family);
 }
 

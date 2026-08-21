@@ -154,9 +154,9 @@ export function FileUpload({
               <p className="ds-file-upload__title">
                 {resolvedPrompt}{" "}
                 {resolvedBrowseLabel && (
-                  <button className="ds-file-upload__browse" disabled={disabled} onClick={browse} type="button">
+                  <Button className="ds-file-upload__browse" disabled={disabled} onClick={browse} size="xs" type="button" variant="link">
                     {resolvedBrowseLabel}
-                  </button>
+                  </Button>
                 )}
               </p>
             )}
@@ -267,9 +267,9 @@ function FileUploadRow({
           )}
 
           {!isSmall && file.status === "error" && (
-            <button className="ds-file-upload-row__retry" onClick={() => onRetry?.(file.id)} type="button">
+            <Button className="ds-file-upload-row__retry" onClick={() => onRetry?.(file.id)} size="xs" type="button" variant="link">
               {retryLabel}
-            </button>
+            </Button>
           )}
         </div>
       </div>
@@ -404,12 +404,14 @@ function StatusIcon({
 }) {
   return (
     <span
+      aria-hidden={standalone ? undefined : "true"}
+      aria-label={standalone ? getStatusLabel(status) : undefined}
       className={cx(
         "ds-file-upload-row__status",
         standalone && "ds-file-upload-row__status--standalone",
         `ds-file-upload-row__status--${status}`
       )}
-      aria-label={getStatusLabel(status)}
+      role={standalone ? "img" : undefined}
     >
       {status === "uploaded" && <CheckboxCircleFillIcon />}
       {status === "uploading" && <Loader2LineIcon />}

@@ -1,6 +1,32 @@
 {
   "description": "Expanded file upload composition with drag-and-drop zones, file rows, upload states, disabled behavior, and RTL direction.",
   "status": "expanded",
+  "variants": [
+    "default",
+    "button"
+  ],
+  "sizes": [
+    "lg",
+    "sm"
+  ],
+  "states": [
+    "default",
+    "hover",
+    "disabled",
+    "uploaded",
+    "uploading",
+    "uploading-progress",
+    "error"
+  ],
+  "modes": [
+    "single",
+    "multiple"
+  ],
+  "rtl": {
+    "inheritsDirection": true,
+    "layout": "Dropzone copy, file metadata, progress, and owned Button actions mirror from inherited direction using logical spacing.",
+    "semantics": "The native file input remains the owned component's intrinsic control; status graphics are decorative in rows and named only when standalone."
+  },
   "dependencies": {
     "lucide-react": "^1.17.0"
   },
