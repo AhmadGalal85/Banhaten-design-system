@@ -17,7 +17,9 @@ import { cn } from "@/lib/utils"
 type ResizablePanelGroupProps = Omit<GroupProps, "orientation"> & {
   direction?: Orientation
 }
-type ResizablePanelProps = PanelProps
+type ResizablePanelProps = PanelProps & {
+  contentTabIndex?: number
+}
 type ResizableHandleProps = SeparatorProps & {
   withHandle?: boolean
 }
@@ -41,7 +43,39 @@ function ResizablePanelGroup({
   )
 }
 
-const ResizablePanel = Panel
+function ResizablePanel({
+  className,
+  contentTabIndex = 0,
+  elementRef,
+  ...props
+}: ResizablePanelProps) {
+  const setElementRef = React.useCallback(
+    (node: HTMLDivElement | null) => {
+      const content = node?.firstElementChild
+      if (content instanceof HTMLElement) {
+        content.tabIndex = contentTabIndex
+        content.setAttribute("data-slot", "resizable-panel-content")
+      }
+
+      if (typeof elementRef === "function") elementRef(node)
+      else if (elementRef) {
+        ;(elementRef as React.MutableRefObject<HTMLDivElement | null>).current = node
+      }
+    },
+    [contentTabIndex, elementRef]
+  )
+
+  return (
+    <Panel
+      className={cn(
+        "outline-none focus-visible:shadow-[var(--shadow-component-focus-ring)]",
+        className
+      )}
+      elementRef={setElementRef}
+      {...props}
+    />
+  )
+}
 
 function ResizableHandle({
   className,
