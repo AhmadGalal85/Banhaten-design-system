@@ -27,10 +27,7 @@ const registryDocsSource = fs.readFileSync(registryDocsPath, "utf8")
 const registryLivePreviewsSource = fs.readFileSync(registryLivePreviewsPath, "utf8")
 const registry = JSON.parse(fs.readFileSync(registryPath, "utf8"))
 
-const registryComponentCoverageAliases = {
-  "catalog-components":
-    "Covered by the Breadcrumbs, File Upload, Table, and Tag component pages.",
-}
+const registryComponentCoverageAliases = {}
 const requiredDocsSections = {
   preview: (pageId) => `${pageId}-preview`,
   installation: (pageId) => `${pageId}-installation`,
@@ -186,7 +183,7 @@ console.log(
   [
     `Component docs coverage audit passed for ${documentedRegistryPages.length} registry-backed page(s).`,
     "Registry-backed component pages pending rollout: 0.",
-    `Registry bundle aliases: ${Object.keys(registryComponentCoverageAliases).join(", ")}.`,
+    `Registry bundle aliases: ${Object.keys(registryComponentCoverageAliases).join(", ") || "none"}.`,
   ].join("\n")
 )
 

@@ -19,6 +19,9 @@ const pageComponents = {
   breadcrumbs: React.lazy(
     () => import("./pages/new-components/BreadcrumbsPage")
   ),
+  "catalog-components": React.lazy(
+    () => import("./pages/new-components/CatalogComponentsPage")
+  ),
   "file-upload": React.lazy(
     () => import("./pages/new-components/FileUploadPage")
   ),

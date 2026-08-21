@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import "./divider.css";
 
 export type DividerBorderStyle = "solid" | "dotted";
@@ -36,9 +37,9 @@ export function CatalogContentDivider({
     <div className={`ds-content-divider ds-content-divider--${borderStyle}`} dir={dir}>
       <span aria-hidden="true" className="ds-content-divider__rule" />
       {actionLabel && onAction ? (
-        <button className="ds-content-divider__button" disabled={disabled} onClick={onAction} type="button">
+        <Button className="ds-content-divider__button" disabled={disabled} onClick={onAction} size="sm" type="button" variant="soft">
           {actionLabel}
-        </button>
+        </Button>
       ) : label ? (
         <span className="ds-content-divider__label">{label}</span>
       ) : null}

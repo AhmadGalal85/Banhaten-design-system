@@ -328,7 +328,7 @@ export const staticPageDefinitions = [
     },
   },
   {
-    aliases: ["catalog", "catalog-components", "catalogcomponents", "breadcrumb"],
+    aliases: ["breadcrumb"],
     group: "Patterns",
     href: "#breadcrumbs",
     icon: LayersIcon,
@@ -340,6 +340,21 @@ export const staticPageDefinitions = [
         "Default, raised, icon-only, overflow, separator, and RTL breadcrumb variants.",
       eyebrow: "Navigation",
       title: "Breadcrumbs",
+    },
+  },
+  {
+    aliases: ["catalog", "catalogcomponents", "component-catalog"],
+    group: "Patterns",
+    href: "#catalog-components",
+    icon: BlocksIcon,
+    id: "catalog-components",
+    kind: "new-component",
+    label: "Catalog Components",
+    newComponent: {
+      description:
+        "A composed catalog surface that proves Breadcrumbs, dividers, Tags, File Upload, and Table together in LTR and RTL.",
+      eyebrow: "Composition",
+      title: "Catalog Components",
     },
   },
   {
@@ -761,8 +776,8 @@ export const staticPageDefinitions = [
     label: "Slideout",
     newComponent: {
       description:
-        "Desktop and mobile side panels with header actions, footer actions, slotted content, and RTL coverage.",
-      eyebrow: "Overlay",
+        "Desktop and mobile presentational side panels with header actions, footer actions, slotted content, and RTL coverage. Use Sheet or Modal for overlays.",
+      eyebrow: "Layout",
       title: "Slideout",
     },
   },
