@@ -28,29 +28,6 @@ export default defineBackgroundScenario({
         "The centered gray stage, rounded product frame, fixed sidebar, content canvas, and policy-table page structure are assembled as a local background composition. Banhaten does not yet expose this complete operational workspace shell.",
     },
     {
-      id: "marcohr-sidebar-navigation",
-      kind: "component",
-      label: "HR sidebar navigation",
-      detail:
-        "The logo row, selected people row, grouped navigation links, support/settings links, and account switcher are composed locally. A reusable app-sidebar navigation pattern is still missing.",
-    },
-    {
-      id: "marcohr-people-tabs-toolbar",
-      kind: "component",
-      severity: "approximation",
-      label: "people status tabs and controls",
-      detail:
-        "The Active/Onboarding/Offboarding/Dismissed tabs, search field, filter action, and sort action are composed from Banhaten ButtonGroup, Input, Button, spacing, border, and icon primitives. This is close enough for the test and marked purple.",
-    },
-    {
-      id: "marcohr-employee-table",
-      kind: "component",
-      severity: "approximation",
-      label: "employee policy table",
-      detail:
-        "The employee table uses Banhaten Checkbox, Avatar fallback, typography, row dividers, icon buttons, and surface tokens inside a local table layout. It is a practical approximation while a richer people-table component remains outside the component set.",
-    },
-    {
       id: "marcohr-logo-mark",
       kind: "image asset",
       severity: "approximation",

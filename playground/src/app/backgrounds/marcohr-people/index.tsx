@@ -20,12 +20,14 @@ import {
   Checkbox,
   ClockIcon,
   CreditCardIcon,
+  DataTableSurface,
   Input,
   LayoutDashboardIcon,
   MoreHorizontalIcon,
   PanelLeftIcon,
   PlusIcon,
   SearchIcon,
+  Sidebar,
   UserIcon,
   UsersIcon,
   cn,
@@ -342,9 +344,6 @@ export function MarcoHrPeopleBackground({
 
           <section
             className="marcohr-controls marcohr-gap"
-            data-gap="component"
-            data-gap-id="marcohr-people-tabs-toolbar"
-            data-gap-severity="approximation"
           >
             <ButtonGroup
               aria-label={copy.people}
@@ -416,11 +415,7 @@ export function MarcoHrPeopleRtlBackground() {
 
 function MarcoHrSidebar({ copy }: { copy: MarcoHrCopy }) {
   return (
-    <aside
-      className="marcohr-sidebar marcohr-gap"
-      data-gap="component"
-      data-gap-id="marcohr-sidebar-navigation"
-    >
+    <Sidebar className="marcohr-sidebar">
       <div className="marcohr-brand">
         <span
           aria-hidden="true"
@@ -466,7 +461,7 @@ function MarcoHrSidebar({ copy }: { copy: MarcoHrCopy }) {
           <ChevronDownIcon aria-hidden="true" />
         </div>
       </div>
-    </aside>
+    </Sidebar>
   )
 }
 
@@ -478,13 +473,9 @@ function EmployeesTable({
   rtl: boolean
 }) {
   return (
-    <section
+    <DataTableSurface
       aria-label={copy.policyTitle}
-      className="marcohr-employee-table marcohr-gap"
-      data-gap="component"
-      data-gap-id="marcohr-employee-table"
-      data-gap-severity="approximation"
-      role="table"
+      className="marcohr-employee-table"
     >
       <div className="marcohr-table-head" role="row">
         <span role="columnheader">
@@ -543,7 +534,7 @@ function EmployeesTable({
           </div>
         ))}
       </div>
-    </section>
+    </DataTableSurface>
   )
 }
 
