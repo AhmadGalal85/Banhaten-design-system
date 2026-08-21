@@ -23,13 +23,6 @@ export default defineBackgroundScenario({
         "The large modal over a blurred model-catalog page is a local background composition. Banhaten does not yet expose this full-page modal/backdrop scene pattern.",
     },
     {
-      id: "model-overview-detail-panel",
-      kind: "component",
-      label: "model overview detail panel",
-      detail:
-        "The modal header, identity block, KPI strip, metric cards, and property rows are assembled locally from Banhaten tokens and primitives instead of a reusable model-detail component.",
-    },
-    {
       id: "mistral-logo",
       kind: "icon asset",
       label: "Mistral logo",

@@ -79,8 +79,6 @@ export function ModelOverviewBackground() {
 
       <article
         className="model-overview-modal model-overview-gap"
-        data-gap="component"
-        data-gap-id="model-overview-detail-panel"
       >
         <header className="model-overview-header">
           <h3>Model overview</h3>
@@ -122,7 +120,6 @@ export function ModelOverviewBackground() {
         <section
           aria-label="Accuracy metric"
           className="model-overview-accuracy model-overview-gap"
-          data-gap="component"
         >
           <div>
             <h5>Accuracy</h5>
@@ -143,7 +140,6 @@ export function ModelOverviewBackground() {
         <dl
           aria-label="Model details"
           className="model-overview-properties model-overview-gap"
-          data-gap="component"
         >
           {modelOverviewProperties.map((property) => (
             <ModelPropertyRow key={property.label} {...property} />
