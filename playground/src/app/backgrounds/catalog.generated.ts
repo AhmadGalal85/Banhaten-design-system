@@ -35,6 +35,8 @@ import hoochStorefrontDashboardScenario from "./hooch-storefront-dashboard/scena
 import publishProjectScenario from "./publish-project/scenario"
 import loginCardScenario from "./login-card/scenario"
 import quranAudioAddEmployeeScenario from "./quran-audio-add-employee/scenario"
+import tableVariationsScenario from "./table-variations/scenario"
+import customerActivityDashboardScenario from "./customer-activity-dashboard/scenario"
 
 export const backgroundScenarioTuple = [
   accountingWorkspaceSetupScenario,
@@ -73,4 +75,6 @@ export const backgroundScenarioTuple = [
   publishProjectScenario,
   loginCardScenario,
   quranAudioAddEmployeeScenario,
+  tableVariationsScenario,
+  customerActivityDashboardScenario,
 ] as const
