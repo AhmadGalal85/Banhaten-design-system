@@ -8,6 +8,7 @@ import {
   AvatarImage,
   AvatarStatus,
 } from "@/components/ui/avatar"
+import { Button } from "@/components/ui/button"
 import { PlusIcon } from "lucide-react"
 
 const avatarUrl = new URL("../assets/avatars/avatar-01.jpg", import.meta.url).href
@@ -84,13 +85,15 @@ export function AvatarDemo() {
           ))}
           <AvatarGroupCount size="md">+10</AvatarGroupCount>
         </AvatarGroup>
-        <Avatar
+        <Button
           aria-label="Add member"
-          className="border border-dashed border-[var(--bh-border-subtle)] bg-[var(--bh-bg-default)] text-[var(--bh-content-subtle)]"
-          size="md"
+          className="size-[var(--bh-avatar-size-md)] rounded-[var(--bh-radius-full)] border-dashed"
+          size="icon-sm"
+          type="button"
+          variant="outline"
         >
           <PlusIcon aria-hidden="true" className="size-[var(--bh-space-3xl-16)]" />
-        </Avatar>
+        </Button>
       </div>
 
       <div className="flex items-center gap-[var(--bh-space-xl-12)]">
