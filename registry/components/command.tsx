@@ -63,10 +63,27 @@ const CommandInput = React.forwardRef<HTMLInputElement, CommandInputProps>(
 
 const CommandList = React.forwardRef<HTMLDivElement, CommandListProps>(
   function CommandList({ className, ...props }, ref) {
+    const listRef = React.useRef<HTMLDivElement | null>(null)
+    React.useLayoutEffect(() => {
+      listRef.current
+        ?.querySelector<HTMLElement>("[cmdk-list-sizer]")
+        ?.setAttribute("role", "presentation")
+    })
+
+    const setListRef = React.useCallback(
+      (node: HTMLDivElement | null) => {
+        listRef.current = node
+
+        if (typeof ref === "function") ref(node)
+        else if (ref) ref.current = node
+      },
+      [ref]
+    )
+
     return (
       <CommandPrimitive.List
         data-slot="command-list"
-        ref={ref}
+        ref={setListRef}
         className={cn(
           "max-h-[calc(var(--bh-space-19xl-384)+var(--bh-space-8xl-48))] overflow-y-auto overflow-x-hidden p-[var(--bh-space-md-8)]",
           className
@@ -79,10 +96,25 @@ const CommandList = React.forwardRef<HTMLDivElement, CommandListProps>(
 
 const CommandEmpty = React.forwardRef<HTMLDivElement, CommandEmptyProps>(
   function CommandEmpty({ className, ...props }, ref) {
+    const emptyRef = React.useRef<HTMLDivElement | null>(null)
+    React.useLayoutEffect(() => {
+      emptyRef.current?.setAttribute("role", "option")
+      emptyRef.current?.setAttribute("aria-disabled", "true")
+      emptyRef.current?.setAttribute("aria-selected", "false")
+    })
+    const setEmptyRef = React.useCallback(
+      (node: HTMLDivElement | null) => {
+        emptyRef.current = node
+        if (typeof ref === "function") ref(node)
+        else if (ref) ref.current = node
+      },
+      [ref]
+    )
+
     return (
       <CommandPrimitive.Empty
         data-slot="command-empty"
-        ref={ref}
+        ref={setEmptyRef}
         className={cn(
           "py-[var(--bh-space-8xl-48)] text-center text-[length:var(--bh-text-body-sm-regular-font-size)] font-[var(--bh-text-body-sm-regular-font-weight)] leading-[var(--bh-text-body-sm-regular-line-height)] tracking-[var(--bh-text-body-sm-regular-letter-spacing)] text-[var(--bh-content-subtle)]",
           className
@@ -130,9 +162,11 @@ const CommandSeparator = React.forwardRef<
   CommandSeparatorProps
 >(function CommandSeparator({ className, ...props }, ref) {
   return (
-    <CommandPrimitive.Separator
+    <div
       data-slot="command-separator"
       ref={ref}
+      role="presentation"
+      aria-hidden="true"
       className={cn("-mx-[var(--bh-space-md-8)] my-[var(--bh-space-md-8)] h-[var(--bh-border-width-default)] bg-[var(--bh-border-subtle)]", className)}
       {...props}
     />
