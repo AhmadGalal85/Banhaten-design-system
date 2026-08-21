@@ -16,7 +16,7 @@ export function ColorContrastPage() {
   const [mode, setMode] = React.useState("all")
   const [page, setPage] = React.useState(1)
   const [query, setQuery] = React.useState("")
-  const [status, setStatus] = React.useState<StatusFilter>("fail")
+  const [status, setStatus] = React.useState<StatusFilter>("all")
   const [theme, setTheme] = React.useState("all")
 
   const failing = audit.filter((result) => result.ratio < result.threshold)
@@ -64,14 +64,14 @@ export function ColorContrastPage() {
     <div className="space-y-[var(--bh-space-8xl-48)]">
       <ComponentPageHeader
         title="Color Contrast"
-        description="A complete, generated review of Banhaten text, component-state, badge, alert, and focus-indicator color pairs across every theme and light/dark mode. This page documents the problems and proposed remedies without changing the source color tokens."
+        description="A complete generated regression audit of Banhaten text, component-state, badge, alert, social-button, and focus-indicator color pairs across every theme and light/dark mode."
       />
 
       <section className="space-y-[var(--bh-space-3xl-16)]" aria-labelledby="contrast-summary">
         <SectionHeader
           id="contrast-summary"
           title="Audit summary"
-          description="Scores use the WCAG 2.x sRGB contrast formula. Normal text is checked at 4.5:1 and focus indicators at 3:1. Alert description opacity and translucent colors are composited before scoring."
+          description="Scores use the WCAG 2.x sRGB contrast formula. Normal text is checked at 4.5:1 and focus indicators at 3:1; translucent colors are composited before scoring."
         />
         <div className="grid gap-[var(--bh-space-xl-12)] sm:grid-cols-2 lg:grid-cols-4">
           <SummaryCard label="Scenarios checked" value={audit.length} />
@@ -84,9 +84,9 @@ export function ColorContrastPage() {
           />
         </div>
         <div className="rounded-[var(--bh-radius-xl-10)] border-[length:var(--bh-border-width-default)] border-[var(--bh-border-info-subtle)] bg-[var(--bh-bg-info-subtle)] p-[var(--bh-space-3xl-16)] text-[var(--bh-content-information-strong)]">
-          No color values are changed by this page. Each failure includes the current pair,
-          score, required threshold, affected component/state, and a recommended direction for
-          the future color-token decision.
+          The source token corrections are complete. This page now acts as a regression gate:
+          every scenario must continue to meet its threshold as themes, modes, and component
+          states evolve.
         </div>
       </section>
 
@@ -94,7 +94,7 @@ export function ColorContrastPage() {
         <SectionHeader
           id="contrast-results"
           title="Contrast results"
-          description="Failures are shown by default. Filter by component, theme, mode, status, token, or state."
+          description="All results are shown by default. Filter by component, theme, mode, status, token, or state."
         />
 
         <div className="grid gap-[var(--bh-space-xl-12)] rounded-[var(--bh-radius-xl-10)] border-[length:var(--bh-border-width-default)] border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)] p-[var(--bh-space-3xl-16)] md:grid-cols-2 xl:grid-cols-5">
@@ -229,13 +229,13 @@ export function ColorContrastPage() {
       <section className="space-y-[var(--bh-space-3xl-16)]">
         <SectionHeader
           title="How to use this page"
-          description="Treat each row as a color-token decision, not a component-local override."
+          description="Treat each row as a semantic token contract, not a component-local override."
         />
         <ol className="grid gap-[var(--bh-space-xl-12)] ps-[var(--bh-space-5xl-24)] text-[var(--bh-content-subtle)]">
-          <li>Group repeated failures by semantic foreground/background token pair.</li>
-          <li>Choose a context-specific on-color or stronger semantic foreground token.</li>
-          <li>Review the proposed value across all seven themes and both modes.</li>
-          <li>Update the canonical tokens only after design approval, then rerun this generated audit.</li>
+          <li>Review semantic foreground/background pairs across all seven themes and both modes.</li>
+          <li>Keep interaction states on intent-specific background and on-color tokens.</li>
+          <li>Reject changes that make any normal text or focus-indicator scenario fail.</li>
+          <li>Update canonical sources, rebuild generated CSS, and rerun this audit after approved color changes.</li>
         </ol>
       </section>
     </div>

@@ -54,8 +54,10 @@ export type ContrastAuditResult = {
 }
 
 type ContrastScenario = {
+  backgroundValue?: string
   backgroundToken: string
   component: string
+  foregroundValue?: string
   foregroundOpacity?: number
   foregroundToken: string
   id: string
@@ -82,21 +84,21 @@ const buttonScenarios: ContrastScenario[] = [
   ...buttonStates(
     "success",
     "Success button",
-    "content/on-color",
+    "content/on-success",
     [
-      ["default", "bg/success/default"],
-      ["hover", "bg/success/bold"],
-      ["pressed", "bg/success/strong"],
+      ["default", "interactive/success/default"],
+      ["hover", "interactive/success/hover"],
+      ["pressed", "interactive/success/pressed"],
     ]
   ),
   ...buttonStates(
     "warning",
     "Warning button",
-    "content/on-light",
+    "content/on-warning",
     [
-      ["default", "bg/warning/default"],
-      ["hover", "bg/warning/bold"],
-      ["pressed", "bg/warning/strong"],
+      ["default", "interactive/warning/default"],
+      ["hover", "interactive/warning/hover"],
+      ["pressed", "interactive/warning/pressed"],
     ]
   ),
   ...buttonStates(
@@ -112,15 +114,15 @@ const buttonScenarios: ContrastScenario[] = [
 ]
 
 const badgeColors = [
-  ["neutral", "bg/neutral/default", "content/on-color"],
-  ["blue", "bg/accent/blue/default", "content/on-color"],
-  ["green", "bg/accent/green/default", "content/on-color"],
-  ["amber", "bg/accent/amber/default", "content/on-color"],
+  ["neutral", "bg/neutral/bold", "content/on-neutral"],
+  ["blue", "bg/accent/blue/bold", "content/on-color"],
+  ["green", "bg/accent/green/default", "content/on-light"],
+  ["amber", "bg/accent/amber/default", "content/on-light"],
   ["danger", "bg/accent/red/default", "content/on-color"],
   ["purple", "bg/accent/purple/default", "content/on-color"],
-  ["fuchsia", "bg/accent/fuchsia/default", "content/on-color"],
-  ["rose", "bg/accent/rose/default", "content/on-color"],
-  ["sky", "bg/accent/sky/base", "content/on-color"],
+  ["fuchsia", "bg/accent/fuchsia/default", "content/on-light"],
+  ["rose", "bg/accent/rose/bold", "content/on-color"],
+  ["sky", "bg/accent/sky/base", "content/on-light"],
   ["golden", "bg/accent/golden/default", "content/on-light"],
 ] as const
 
@@ -132,7 +134,7 @@ const badgeScenarios: ContrastScenario[] = badgeColors.flatMap(
     const lightForeground =
       color === "neutral" ? "content/default" : `content/accent/${accent}/strong`
     const outlineForeground =
-      color === "neutral" ? "content/subtle" : `content/accent/${accent}/default`
+      color === "neutral" ? "content/default" : `content/accent/${accent}/strong`
 
     return [
       {
@@ -170,16 +172,15 @@ const badgeScenarios: ContrastScenario[] = badgeColors.flatMap(
 )
 
 const alertScenarios: ContrastScenario[] = [
-  ["danger", "content/danger/default", "bg/danger/subtle"],
-  ["success", "content/success/default", "bg/success/subtle"],
-  ["warning", "content/warning/default", "bg/warning/subtle"],
-  ["info", "content/brand/default", "bg/info/subtle"],
+  ["danger", "content/danger/strong", "bg/danger/subtle"],
+  ["success", "content/success/strong", "bg/success/subtle"],
+  ["warning", "content/warning/strong", "bg/warning/subtle"],
+  ["info", "content/brand/strong", "bg/info/subtle"],
   ["neutral", "content/default", "bg/neutral/subtle"],
 ].flatMap(([status, foregroundToken, backgroundToken]) => [
   {
     backgroundToken,
     component: "Alert",
-    foregroundOpacity: 0.8,
     foregroundToken,
     id: `alert-${status}-description`,
     name: `${titleCase(status)} alert description`,
@@ -236,7 +237,6 @@ const focusScenarios: ContrastScenario[] = [
   {
     backgroundToken: "bg/default",
     component: "Focus indicator",
-    foregroundOpacity: 0.3,
     foregroundToken: "border/focus",
     id: "focus-ring-default",
     kind: "focus",
@@ -249,7 +249,6 @@ const focusScenarios: ContrastScenario[] = [
   {
     backgroundToken: "bg/default",
     component: "Focus indicator",
-    foregroundOpacity: 0.3,
     foregroundToken: "border/focus-danger",
     id: "focus-ring-danger",
     kind: "focus",
@@ -261,12 +260,98 @@ const focusScenarios: ContrastScenario[] = [
   },
 ]
 
+const implementationScenarios: ContrastScenario[] = [
+  {
+    backgroundToken: "bg/neutral/bold",
+    component: "Tag",
+    foregroundToken: "content/on-neutral",
+    id: "tag-avatar-fallback",
+    name: "Tag avatar fallback",
+    recommendation:
+      "Keep compact avatar initials on the mode-aware neutral foreground pairing.",
+    state: "avatar fallback",
+  },
+  {
+    backgroundToken: "bg/neutral/subtle",
+    component: "Avatar",
+    foregroundToken: "content/default",
+    id: "avatar-fallback",
+    name: "Avatar fallback",
+    recommendation:
+      "Use the default foreground for small initials on the subtle neutral surface.",
+    state: "fallback",
+  },
+  {
+    backgroundToken: "bg/default",
+    component: "Toggle",
+    foregroundToken: "content/subtle",
+    id: "toggle-description",
+    name: "Toggle description",
+    recommendation:
+      "Keep supporting copy on the readable subtle foreground even when the control is disabled.",
+    state: "description",
+  },
+  {
+    backgroundToken: "bg/brand/bold",
+    component: "Date Picker",
+    foregroundToken: "content/on-brand",
+    id: "date-picker-selected",
+    name: "Selected date",
+    recommendation:
+      "Use the bold brand surface for selected dates so normal-size day text remains readable.",
+    state: "selected",
+  },
+  {
+    backgroundToken: "bg/brand/bold",
+    component: "Date Picker",
+    foregroundToken: "content/on-brand",
+    id: "date-picker-selected-hover",
+    name: "Selected date hover",
+    recommendation:
+      "Keep the selected hover state on a strong brand surface with an on-color foreground.",
+    state: "selected hover",
+  },
+  {
+    backgroundToken: "bg/brand/bold",
+    component: "Banner",
+    foregroundToken: "content/on-brand",
+    id: "banner-brand",
+    name: "Brand banner copy",
+    recommendation:
+      "Pair brand banners with the theme-owned on-brand foreground.",
+    state: "brand",
+  },
+]
+
+const socialButtonScenarios: ContrastScenario[] = [
+  ["apple", "Apple", "bg/always-dark"],
+  ["facebook", "Facebook", "#1465CE"],
+  ["google", "Google", "bg/always-dark"],
+  ["linkedin", "LinkedIn", "#0077B7"],
+  ["twitter", "Twitter", "bg/always-dark"],
+  ["whatsapp", "WhatsApp", "#087D34"],
+].map(([id, name, background]) => ({
+  ...(background.startsWith("#") ? { backgroundValue: background } : {}),
+  backgroundToken: background.startsWith("#")
+    ? `social/${id}/default`
+    : background,
+  component: "Social Button",
+  foregroundToken: "content/on-color",
+  id: `social-button-${id}`,
+  name: `${name} solid button`,
+  recommendation:
+    "Use a provider fill that preserves the brand identity while keeping normal button text at 4.5:1.",
+  state: "solid",
+}))
+
 export const contrastScenarios: readonly ContrastScenario[] = [
   ...contentScenarios,
   ...buttonScenarios,
   ...badgeScenarios,
   ...alertScenarios,
   ...focusScenarios,
+  ...implementationScenarios,
+  ...socialButtonScenarios,
 ]
 
 export function buildContrastAudit(): ContrastAuditResult[] {
@@ -277,16 +362,12 @@ export function buildContrastAudit(): ContrastAuditResult[] {
       const backgroundCanvas = resolveColorToken("bg/default", theme, mode)
 
       for (const scenario of contrastScenarios) {
-        const backgroundRaw = resolveColorToken(
-          scenario.backgroundToken,
-          theme,
-          mode
-        )
-        const foregroundRaw = resolveColorToken(
-          scenario.foregroundToken,
-          theme,
-          mode
-        )
+        const backgroundRaw = scenario.backgroundValue
+          ? parseColor(scenario.backgroundValue)
+          : resolveColorToken(scenario.backgroundToken, theme, mode)
+        const foregroundRaw = scenario.foregroundValue
+          ? parseColor(scenario.foregroundValue)
+          : resolveColorToken(scenario.foregroundToken, theme, mode)
         const background = composite(backgroundRaw, backgroundCanvas)
         const foregroundOpacity = scenario.foregroundOpacity ?? 1
         const renderedForeground = composite(
