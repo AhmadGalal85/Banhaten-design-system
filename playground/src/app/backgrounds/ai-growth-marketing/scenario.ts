@@ -32,20 +32,6 @@ export default defineBackgroundScenario({
         "The reference uses a large dark report workspace floating over a scenic background. Banhaten tokens cover the surfaces, but there is no reusable background composition pattern for this scene.",
     },
     {
-      id: "report-sidebar-navigation",
-      kind: "component",
-      label: "report sidebar navigation",
-      detail:
-        "The workspace switcher, inbox counts, grouped navigation, favorites, and saved searches are assembled locally from Menu, Badge, Avatar, icon, spacing, and typography primitives.",
-    },
-    {
-      id: "ai-report-dashboard-cards",
-      kind: "component",
-      label: "AI report dashboard cards",
-      detail:
-        "The KPI strip, chart cards, citation-rank table, and report toolbar are local compositions. The design system does not yet expose a production analytics dashboard/card-grid component set.",
-    },
-    {
       id: "ai-provider-and-company-marks",
       kind: "icon asset",
       label: "AI provider and company marks",

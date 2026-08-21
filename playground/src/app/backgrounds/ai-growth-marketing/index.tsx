@@ -16,6 +16,7 @@ import {
   PlusIcon,
   SearchIcon,
   SendIcon,
+  Sidebar,
   SparklesIcon,
   UserCheckIcon,
   UsersIcon,
@@ -112,11 +113,7 @@ export function AiGrowthMarketingBackground() {
           data-gap-id="near-black-overlay-and-chart-glow"
         />
 
-        <aside
-          className="ai-growth-sidebar ai-growth-gap"
-          data-gap="component"
-          data-gap-id="report-sidebar-navigation"
-        >
+        <Sidebar className="ai-growth-sidebar">
           <div className="ai-growth-sidebar__top">
             <div className="ai-growth-workspace-row">
               <span
@@ -177,7 +174,7 @@ export function AiGrowthMarketingBackground() {
               </div>
             </AiGrowthSidebarSection>
           </div>
-        </aside>
+        </Sidebar>
 
         <main className="ai-growth-main">
           <header className="ai-growth-topbar">
@@ -225,8 +222,6 @@ export function AiGrowthMarketingBackground() {
 
             <div
               className="ai-growth-dashboard-grid ai-growth-gap"
-              data-gap="component"
-              data-gap-id="ai-report-dashboard-cards"
             >
               <AiGrowthChartCard
                 className="ai-growth-card--visitors"
