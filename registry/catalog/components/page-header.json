@@ -1,10 +1,30 @@
 {
   "description": "Expanded page header composition with breadcrumbs, metadata, description copy, action groups, responsive layout, and optional local tabs.",
   "status": "expanded",
+  "states": [
+    "default",
+    "without-icon",
+    "without-actions",
+    "without-tabs"
+  ],
+  "modes": [
+    "breadcrumbs",
+    "metadata",
+    "description",
+    "actions",
+    "tabs"
+  ],
+  "rtl": {
+    "inheritsDirection": true,
+    "layout": "Heading, metadata, owned Breadcrumbs, Button actions, and Tabs mirror through inherited direction and logical spacing.",
+    "semantics": "Every tab trigger owns a matching panel, and breadcrumb navigation receives a stable accessible label."
+  },
   "dependencies": {
     "lucide-react": "^1.17.0"
   },
   "registryDependencies": [
+    "breadcrumbs",
+    "button",
     "tabs"
   ],
   "parts": [

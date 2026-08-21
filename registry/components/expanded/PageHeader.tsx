@@ -1,5 +1,7 @@
-import type { ReactNode } from "react";
+import type { ElementType, ReactNode } from "react";
 import { HomeIcon as LucideHomeIcon } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Breadcrumbs as OwnedBreadcrumbs } from "./Breadcrumbs";
 import { Tabs, type TabsProps } from "../tabs";
 import "./pageHeader.css";
 
@@ -31,6 +33,7 @@ export type PageHeaderProps = {
   description?: string;
   dir?: "ltr" | "rtl";
   icon?: ReactNode | false;
+  headingLevel?: 1 | 2 | 3 | 4 | 5 | 6;
   metaInfo?: string;
   tabs?: PageHeaderTabs | false;
   title?: string;
@@ -44,64 +47,43 @@ function HomeIcon() {
   return <LucideHomeIcon aria-hidden="true" className="ds-page-header__home-icon" strokeWidth="var(--bh-icon-stroke-190)" />;
 }
 
-function Breadcrumbs({ items, label }: { items: PageHeaderBreadcrumb[]; label?: string }) {
-  return (
-    <nav aria-label={label} className="ds-page-header__breadcrumbs">
-      <ol>
-        {items.map((item, index) => {
-          const isLast = index === items.length - 1;
-          const isCurrent = item.current === true;
-          const content = (
-            <>
-              {item.icon && <span className="ds-page-header__breadcrumb-icon">{item.icon}</span>}
-              <span className="ds-page-header__breadcrumb-label">{item.label}</span>
-            </>
-          );
-
-          return (
-            <li key={`${item.label}-${index}`}>
-              {item.href && !isCurrent ? (
-                <a href={item.href}>{content}</a>
-              ) : (
-                <span aria-current={isCurrent ? "page" : undefined} className={isCurrent ? "is-current" : undefined}>
-                  {content}
-                </span>
-              )}
-              {!isLast && (
-                <span aria-hidden="true" className="ds-page-header__breadcrumb-separator">
-                  /
-                </span>
-              )}
-            </li>
-          );
-        })}
-      </ol>
-    </nav>
-  );
-}
-
 function Action({ action }: { action: PageHeaderAction }) {
   const className = "ds-page-header__action";
   const label = <span>{action.label}</span>;
 
   if (action.href) {
     return (
-      <a aria-label={action.ariaLabel} className={className} href={action.href}>
-        {label}
-      </a>
+      <Button asChild className={className} variant="secondary">
+        <a
+          aria-disabled={action.disabled || undefined}
+          aria-label={action.ariaLabel}
+          href={action.disabled ? undefined : action.href}
+          onClick={(event) => {
+            if (action.disabled) {
+              event.preventDefault();
+              return;
+            }
+            action.onClick?.();
+          }}
+          tabIndex={action.disabled ? -1 : undefined}
+        >
+          {label}
+        </a>
+      </Button>
     );
   }
 
   return (
-    <button
+    <Button
       aria-label={action.ariaLabel}
       className={className}
       disabled={action.disabled}
       onClick={action.onClick}
       type="button"
+      variant="secondary"
     >
       {label}
-    </button>
+    </Button>
   );
 }
 
@@ -112,6 +94,7 @@ export function PageHeader({
   className,
   description,
   dir,
+  headingLevel = 1,
   icon,
   metaInfo,
   tabs = {},
@@ -120,10 +103,18 @@ export function PageHeader({
   const breadcrumbItems = breadcrumbs === false ? [] : breadcrumbs;
   const actionItems = actions === false ? [] : actions;
   const showIcon = icon !== false;
+  const Heading = `h${headingLevel}` as ElementType;
 
   return (
     <header className={classes("ds-page-header", className)} dir={dir}>
-      {breadcrumbItems.length > 0 && <Breadcrumbs items={breadcrumbItems} label={breadcrumbLabel} />}
+      {breadcrumbItems.length > 0 && (
+        <OwnedBreadcrumbs
+          aria-label={breadcrumbLabel ?? "Breadcrumb"}
+          className="ds-page-header__breadcrumbs"
+          dir={dir}
+          items={breadcrumbItems}
+        />
+      )}
 
       <div className="ds-page-header__section">
         <div className="ds-page-header__topline">
@@ -131,7 +122,7 @@ export function PageHeader({
             <div className="ds-page-header__heading-row">
               <div className="ds-page-header__heading-main">
                 {showIcon && <span className="ds-page-header__icon">{icon ?? <HomeIcon />}</span>}
-                {title && <h1>{title}</h1>}
+                {title && <Heading className="ds-page-header__title">{title}</Heading>}
               </div>
               {metaInfo && (
                 <span className="ds-page-header__meta">

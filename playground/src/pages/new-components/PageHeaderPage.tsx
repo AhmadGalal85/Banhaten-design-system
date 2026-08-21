@@ -33,12 +33,13 @@ function anatomyHeaderProps(layout: string, direction: string): PageHeaderProps 
 
   const full: PageHeaderProps = {
     actions: rtl ? [{ label: "تصدير" }] : [{ label: "Export" }],
-    breadcrumbLabel: rtl ? "مسار التنقل" : "Breadcrumb",
+    breadcrumbLabel: rtl ? "مسار تنقل معاينة البنية" : "Page Header anatomy breadcrumb",
     breadcrumbs: rtl
       ? [{ label: "الرئيسية", href: "#" }, { label: "المكونات", current: true }]
       : [{ label: "Home", href: "#" }, { label: "Components", current: true }],
     description: rtl ? "وصف القسم" : "Section description",
     dir: rtl ? "rtl" : "ltr",
+    headingLevel: 4,
     icon: false,
     metaInfo: rtl ? "معلومات" : "Meta info",
     tabs: {
@@ -72,7 +73,7 @@ export function PageHeaderBase() {
   return (
     <PageHeader
       actions={[{ label: "Export" }, { label: "Share" }]}
-      breadcrumbLabel="Breadcrumb"
+      breadcrumbLabel="Page Header base breadcrumb"
       breadcrumbs={[
         { label: "Home" },
         { label: "Design system" },
@@ -92,7 +93,7 @@ export function PageHeaderBase() {
 
 const compactCode = `<PageHeader
   actions={[{ label: "Export" }, { label: "Share" }]}
-  breadcrumbLabel="Breadcrumb"
+  breadcrumbLabel="Compact header breadcrumb"
   breadcrumbs={[
     { label: "Home" },
     { label: "Design system" },
@@ -177,10 +178,11 @@ export default function PageHeaderPage() {
         children: (
           <PageHeader
             actions={[{ label: "Export" }, { label: "Share" }]}
-            breadcrumbLabel="Breadcrumb"
+            breadcrumbLabel="Page Header base breadcrumb"
             breadcrumbs={ltrBreadcrumbs}
             description="Section description"
             dir="ltr"
+            headingLevel={4}
             metaInfo="Meta info"
             tabs={{
               ariaLabel: "Page sections",
@@ -239,10 +241,11 @@ const pageHeaderAlternatives: DocAlternative[] = [
     children: (
       <PageHeader
         actions={[{ label: "Export" }, { label: "Share" }]}
-        breadcrumbLabel="Breadcrumb"
+        breadcrumbLabel="Compact header breadcrumb"
         breadcrumbs={ltrBreadcrumbs}
         description="Section description"
         dir="ltr"
+        headingLevel={4}
         metaInfo="12 members"
         tabs={false}
         title="Workspace"
@@ -265,6 +268,7 @@ const pageHeaderAlternatives: DocAlternative[] = [
         breadcrumbs={false}
         description="Actions render as links when given an href and stay in the flow when disabled."
         dir="ltr"
+        headingLevel={4}
         tabs={false}
         title="Actions"
       />
@@ -282,6 +286,7 @@ const pageHeaderAlternatives: DocAlternative[] = [
           actions={false}
           breadcrumbs={false}
           dir="ltr"
+          headingLevel={4}
           icon={
             <LayersIcon
               aria-hidden="true"
@@ -296,6 +301,7 @@ const pageHeaderAlternatives: DocAlternative[] = [
           actions={false}
           breadcrumbs={false}
           dir="ltr"
+          headingLevel={4}
           icon={false}
           metaInfo="No icon"
           tabs={false}
@@ -316,6 +322,7 @@ const pageHeaderAlternatives: DocAlternative[] = [
         breadcrumbs={false}
         description="Only the title and description survive; every other region is opt-out."
         dir="ltr"
+        headingLevel={4}
         icon={false}
         tabs={false}
         title="Section Title"
@@ -335,6 +342,7 @@ const pageHeaderAlternatives: DocAlternative[] = [
         breadcrumbs={rtlBreadcrumbs}
         description="وصف القسم"
         dir="rtl"
+        headingLevel={4}
         metaInfo="معلومات"
         tabs={{
           ariaLabel: "أقسام الصفحة",
