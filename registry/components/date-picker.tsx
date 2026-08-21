@@ -159,7 +159,15 @@ type DateRangePickerProps = Omit<
 }
 
 const defaultTimeValue = getCurrentTimeValue()
-const defaultDayLabels = ["S", "M", "T", "W", "T", "F", "S"]
+const defaultDayLabels = [
+  { full: "Sunday", short: "S" },
+  { full: "Monday", short: "M" },
+  { full: "Tuesday", short: "T" },
+  { full: "Wednesday", short: "W" },
+  { full: "Thursday", short: "T" },
+  { full: "Friday", short: "F" },
+  { full: "Saturday", short: "S" },
+] as const
 
 const calendarSurface = cva(
   [
@@ -262,7 +270,7 @@ const dayCellButton = cva(
         event:
           "rounded-[var(--bh-control-default)] text-[var(--bh-content-brand-default)] after:absolute after:bottom-[var(--bh-date-event-dot-offset-bottom)] after:left-1/2 after:size-[var(--bh-date-event-dot-size)] after:-translate-x-1/2 after:rounded-[var(--bh-radius-full)] after:bg-[var(--bh-content-brand-default)] rtl:after:translate-x-1/2",
         selected:
-          "rounded-[var(--bh-control-default)] bg-[var(--bh-bg-brand-default)] text-[var(--bh-content-on-color)] hover:bg-[var(--bh-bg-brand-default)]",
+          "rounded-[var(--bh-control-default)] bg-[var(--bh-bg-brand-bold)] text-[var(--bh-content-on-brand)] hover:bg-[var(--bh-bg-brand-bold)] hover:shadow-[inset_0_0_0_var(--bh-border-width-default)_var(--bh-border-focus)]",
         range:
           "rounded-none bg-[var(--bh-bg-brand-subtle)] text-[var(--bh-content-brand-strong)] hover:bg-[var(--bh-bg-brand-subtle)]",
       },
@@ -816,6 +824,7 @@ function CalendarMonth({
 }) {
   const cells = React.useMemo(() => getCalendarCells(displayMonth), [displayMonth])
   const gridRef = React.useRef<HTMLDivElement>(null)
+  const titleId = React.useId()
   const pendingFocusDateRef = React.useRef<Date | undefined>(undefined)
   const monthTitle = title ?? formatMonthTitle(displayMonth)
   const hasMonthToggle = mode === "single"
@@ -871,6 +880,7 @@ function CalendarMonth({
           <button
             aria-expanded={view === "month-year"}
             data-slot="calendar-title"
+            id={titleId}
             type="button"
             className={calendarTitleButton({
               active: view === "month-year",
@@ -888,6 +898,7 @@ function CalendarMonth({
         ) : (
           <div
             data-slot="calendar-title"
+            id={titleId}
             className={calendarTitleButton({ framed: false })}
           >
             <span className="min-w-0 truncate">{monthTitle}</span>
@@ -908,39 +919,54 @@ function CalendarMonth({
       {view === "days" ? (
         <>
           <div
-            aria-hidden="true"
-            data-slot="calendar-weekdays"
-            className="grid w-full grid-cols-7"
-          >
-            {defaultDayLabels.map((day, index) => (
-              <div
-                className="flex h-[var(--bh-date-day-cell-height)] min-w-0 items-center justify-center rounded-[var(--bh-radius-lg-8)] text-center text-[length:var(--bh-text-body-md-regular-font-size)] font-[var(--bh-text-body-md-regular-font-weight)] leading-[var(--bh-text-body-md-regular-line-height)] tracking-[var(--bh-text-body-md-regular-letter-spacing)] text-[var(--bh-content-subtle)]"
-                key={`${day}-${index}`}
-              >
-                {day}
-              </div>
-            ))}
-          </div>
-
-          <div
+            aria-colcount={7}
+            aria-labelledby={titleId}
+            aria-rowcount={Math.ceil(cells.length / 7) + 1}
             data-slot="calendar-grid"
             role="grid"
             ref={gridRef}
-            className="grid w-full grid-cols-7"
+            className="grid w-full gap-[var(--bh-space-md-8)]"
           >
-            {cells.map((cell) => (
-              <CalendarDayCell
-                cell={cell}
-                displayMonth={displayMonth}
-                eventDates={eventDates}
-                key={cell.date.toISOString()}
-                mode={mode}
-                onKeyboardNavigateDate={handleKeyboardNavigateDate}
-                onSelectDate={onSelectDate}
-                range={range}
-                selectedDate={selectedDate}
-              />
-            ))}
+            <div
+              data-slot="calendar-weekdays"
+              role="row"
+              className="grid w-full grid-cols-7"
+            >
+              {defaultDayLabels.map((day) => (
+                <div
+                  aria-label={day.full}
+                  className="flex h-[var(--bh-date-day-cell-height)] min-w-0 items-center justify-center rounded-[var(--bh-radius-lg-8)] text-center text-[length:var(--bh-text-body-md-regular-font-size)] font-[var(--bh-text-body-md-regular-font-weight)] leading-[var(--bh-text-body-md-regular-line-height)] tracking-[var(--bh-text-body-md-regular-letter-spacing)] text-[var(--bh-content-subtle)]"
+                  key={day.full}
+                  role="columnheader"
+                >
+                  {day.short}
+                </div>
+              ))}
+            </div>
+
+            <div role="rowgroup" className="grid w-full">
+              {chunkCalendarRows(cells).map((row, rowIndex) => (
+                <div
+                  className="grid w-full grid-cols-7"
+                  key={row[0]?.date.toISOString() ?? rowIndex}
+                  role="row"
+                >
+                  {row.map((cell) => (
+                    <CalendarDayCell
+                      cell={cell}
+                      displayMonth={displayMonth}
+                      eventDates={eventDates}
+                      key={cell.date.toISOString()}
+                      mode={mode}
+                      onKeyboardNavigateDate={handleKeyboardNavigateDate}
+                      onSelectDate={onSelectDate}
+                      range={range}
+                      selectedDate={selectedDate}
+                    />
+                  ))}
+                </div>
+              ))}
+            </div>
           </div>
 
           {showTime ? (
@@ -953,6 +979,16 @@ function CalendarMonth({
       ) : null}
     </div>
   )
+}
+
+function chunkCalendarRows(cells: CalendarCell[]) {
+  const rows: CalendarCell[][] = []
+
+  for (let index = 0; index < cells.length; index += 7) {
+    rows.push(cells.slice(index, index + 7))
+  }
+
+  return rows
 }
 
 function CalendarDayCell({

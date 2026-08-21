@@ -121,12 +121,13 @@
     "examples/date-picker-demo.tsx"
   ],
   "tokens": [
-    "--bh-bg-brand-default",
+    "--bh-bg-brand-bold",
     "--bh-bg-brand-subtle",
     "--bh-bg-default",
     "--bh-bg-default-hover",
     "--bh-bg-raised",
     "--bh-border-disabled",
+    "--bh-border-focus",
     "--bh-border-input",
     "--bh-border-subtle",
     "--bh-border-width-default",
@@ -137,7 +138,7 @@
     "--bh-content-default",
     "--bh-content-disabled",
     "--bh-content-muted",
-    "--bh-content-on-color",
+    "--bh-content-on-brand",
     "--bh-content-subtle",
     "--bh-control-default",
     "--bh-date-day-cell-height",

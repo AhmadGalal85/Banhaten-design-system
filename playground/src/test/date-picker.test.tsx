@@ -20,6 +20,26 @@ function dayRange(range: CalendarRange) {
   }
 }
 
+it("renders a valid row-based ARIA grid hierarchy", () => {
+  const { container } = render(
+    <Calendar displayMonth={new Date(2050, 6, 1)} value={new Date(2050, 6, 18)} />
+  )
+
+  const grid = screen.getByRole("grid", { name: "July 2050" })
+  expect(grid).toHaveAttribute("aria-colcount", "7")
+  expect(grid).toHaveAttribute("aria-rowcount", "7")
+  expect(screen.getAllByRole("columnheader")).toHaveLength(7)
+
+  for (const gridCell of screen.getAllByRole("gridcell")) {
+    expect(gridCell.closest('[role="row"]')).toBeTruthy()
+    expect(gridCell.closest('[role="grid"]')).toBe(grid)
+  }
+
+  expect(container.querySelector('[role="rowgroup"]')).toContainElement(
+    cell("July 18").closest('[role="row"]')
+  )
+})
+
 it("orders range selections when the end date is chosen before the start date", () => {
   const selections: CalendarRange[] = []
 
