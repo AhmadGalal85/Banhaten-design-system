@@ -372,11 +372,11 @@
   box-shadow: var(--shadow-component-default);
 }
 
-.crm-switch[data-checked="false"] {
+.crm-switch[data-state="unchecked"] {
   background: var(--crm-missing-bg);
 }
 
-.crm-switch[data-checked="false"] span {
+.crm-switch[data-state="unchecked"] span {
   inset-inline-start: var(--bh-space-xxs-2);
   inset-inline-end: auto;
 }

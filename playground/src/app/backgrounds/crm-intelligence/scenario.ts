@@ -31,33 +31,11 @@ export default defineBackgroundScenario({
         "The CRM deal card layout is a local composition built from Banhaten typography, badges, avatar, and colors.",
     },
     {
-      id: "icon-tile",
-      kind: "component",
-      label: "icon tile",
-      detail:
-        "The red icon boxes mean the tile container is missing as a component. Some glyphs are also Lucide stand-ins, so icon accuracy should be reviewed separately.",
-    },
-    {
       id: "brand-logo-mark",
       kind: "icon asset",
       label: "brand logo mark",
       detail:
         "The WorkOS-style logo mark from the reference is not in the design system; a red placeholder glyph is used.",
-    },
-    {
-      id: "media-upload",
-      kind: "component",
-      label: "media upload",
-      detail:
-        "The dashed logo upload area is a local fallback. The system has inputs, but not this media-upload/drop-zone pattern.",
-    },
-    {
-      id: "switch",
-      kind: "component",
-      severity: "approximation",
-      label: "switch",
-      detail:
-        "The Banhaten Toggle and ToggleField primitives now cover this switch-style binary control; this background keeps local sizing around the reference layout.",
     },
     {
       id: "meeting-thumbnails",

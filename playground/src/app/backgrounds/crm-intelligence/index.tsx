@@ -21,6 +21,7 @@ import {
   Tag,
   TagIcon,
   TargetIcon,
+  Toggle,
   UserIcon,
   UsersIcon,
   VideoIcon,
@@ -274,7 +275,6 @@ function IconTile({ children }: { children: React.ReactNode }) {
   return (
     <span
       className="crm-icon-tile crm-missing"
-      data-gap-id="icon-tile"
       aria-hidden="true"
     >
       {children}
@@ -332,18 +332,13 @@ function MissingSwitch({
   onCheckedChange?: (checked: boolean) => void
 }) {
   return (
-    <button
-      aria-checked={checked}
+    <Toggle
       aria-label="Toggle setting"
+      checked={checked}
       className="crm-switch crm-missing"
-      data-checked={checked ? "true" : "false"}
-      data-gap-id="switch"
-      onClick={() => onCheckedChange?.(!checked)}
-      role="switch"
-      type="button"
-    >
-      <span />
-    </button>
+      onCheckedChange={onCheckedChange}
+      size="md"
+    />
   )
 }
 
@@ -372,7 +367,7 @@ function WorkspacePanel() {
 
       <div className="crm-workspace-form">
         <div className="crm-upload-row">
-          <div className="crm-upload-box crm-missing" data-gap-id="media-upload">
+          <div className="crm-upload-box crm-missing">
             <ImageIcon aria-hidden="true" />
           </div>
           <div>
