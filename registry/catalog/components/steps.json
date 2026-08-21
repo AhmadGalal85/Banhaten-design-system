@@ -9,6 +9,7 @@
   ],
   "parts": [
     "HorizontalStepItem",
+    "ProgressSteps",
     "Steps",
     "VerticalStepItem"
   ],
@@ -17,6 +18,7 @@
       "source": "components/expanded/Steps.tsx",
       "values": [
         "HorizontalStepItem",
+        "ProgressSteps",
         "Steps",
         "VerticalStepItem"
       ]

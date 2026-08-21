@@ -291,3 +291,75 @@
   height: var(--bh-space-5xl-24);
   flex: 0 0 auto;
 }
+
+.ds-progress-steps {
+  margin: 0;
+  padding: 0;
+  font-family: var(--bh-font-family);
+}
+
+.ds-progress-steps--markers {
+  display: flex;
+  align-items: flex-start;
+  list-style: none;
+}
+
+.ds-progress-steps__item {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: var(--bh-space-md-8);
+}
+
+.ds-progress-steps__marker {
+  display: inline-grid;
+  width: var(--bh-space-5xl-24);
+  height: var(--bh-space-5xl-24);
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: var(--bh-radius-full);
+  background: var(--bh-interactive-secondary-default);
+  color: var(--bh-content-default);
+}
+
+.ds-progress-steps__item.is-complete .ds-progress-steps__marker,
+.ds-progress-steps__item.is-active .ds-progress-steps__marker {
+  background: var(--bh-interactive-brand-default);
+  color: var(--bh-content-on-brand);
+}
+
+.ds-progress-steps__connector {
+  display: block;
+  width: var(--bh-space-9xl-64);
+  height: var(--bh-space-xxxs-1);
+  flex: 0 0 auto;
+  background: var(--bh-border-default);
+}
+
+.ds-progress-steps__connector.is-complete {
+  background: var(--bh-border-accent-purple-strong);
+}
+
+.ds-progress-steps--bars {
+  display: grid;
+  gap: var(--bh-space-md-8);
+}
+
+.ds-progress-steps__track {
+  display: flex;
+  gap: var(--bh-space-xs-4);
+}
+
+.ds-progress-steps__segment {
+  display: block;
+  min-width: var(--bh-space-3xl-16);
+  height: var(--bh-space-xs-4);
+  flex: 1 1 0;
+  border-radius: var(--bh-radius-full);
+  background: var(--bh-interactive-secondary-default);
+}
+
+.ds-progress-steps__segment[data-active="true"] {
+  background: var(--bh-interactive-brand-default);
+}

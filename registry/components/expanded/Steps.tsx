@@ -25,6 +25,34 @@ export type StepsProps = {
   items?: StepItem[];
 };
 
+export type ProgressStepState = "complete" | "active" | "todo";
+
+export type ProgressStep = {
+  label?: ReactNode;
+  marker?: ReactNode;
+  state?: ProgressStepState;
+};
+
+export type ProgressStepsClassNames = {
+  connector?: string;
+  item?: string;
+  label?: string;
+  marker?: string;
+  segment?: string;
+  track?: string;
+};
+
+export type ProgressStepsProps = {
+  activeIndex?: number;
+  ariaLabel: string;
+  className?: string;
+  classNames?: ProgressStepsClassNames;
+  dir?: "ltr" | "rtl";
+  items: ProgressStep[];
+  label?: ReactNode;
+  variant?: "bars" | "markers";
+};
+
 export type HorizontalStepItemProps = {
   alignment?: StepAlignment;
   caption?: ReactNode;
@@ -119,6 +147,122 @@ export function Steps({
         />
       ))}
     </div>
+  );
+}
+
+export function ProgressSteps({
+  activeIndex = 0,
+  ariaLabel,
+  className = "",
+  classNames = {},
+  dir,
+  items,
+  label,
+  variant = "markers",
+}: ProgressStepsProps) {
+  const rootClassName = [
+    "ds-progress-steps",
+    `ds-progress-steps--${variant}`,
+    className,
+  ]
+    .filter(Boolean)
+    .join(" ");
+
+  if (variant === "bars") {
+    return (
+      <div
+        aria-label={ariaLabel}
+        aria-valuemax={items.length}
+        aria-valuemin={1}
+        aria-valuenow={Math.min(activeIndex + 1, items.length)}
+        className={rootClassName}
+        dir={dir}
+        role="progressbar"
+      >
+        {label ? <span data-slot="progress-steps-label">{label}</span> : null}
+        <div
+          aria-hidden="true"
+          className={["ds-progress-steps__track", classNames.track]
+            .filter(Boolean)
+            .join(" ")}
+          data-slot="progress-steps-track"
+        >
+          {items.map((item, index) => (
+            <span
+              className={["ds-progress-steps__segment", classNames.segment]
+                .filter(Boolean)
+                .join(" ")}
+              data-active={index <= activeIndex ? "true" : "false"}
+              data-slot="progress-steps-segment"
+              data-state={item.state ?? (index < activeIndex ? "complete" : index === activeIndex ? "active" : "todo")}
+              key={index}
+            />
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <ol aria-label={ariaLabel} className={rootClassName} dir={dir}>
+      {items.map((item, index) => {
+        const state =
+          item.state ??
+          (index < activeIndex
+            ? "complete"
+            : index === activeIndex
+              ? "active"
+              : "todo");
+
+        return (
+          <li
+            className={[
+              "ds-progress-steps__item",
+              `is-${state}`,
+              classNames.item,
+            ]
+              .filter(Boolean)
+              .join(" ")}
+            data-slot="progress-steps-item"
+            data-state={state}
+            key={index}
+          >
+            <span
+              aria-hidden="true"
+              className={["ds-progress-steps__marker", classNames.marker]
+                .filter(Boolean)
+                .join(" ")}
+              data-slot="progress-steps-marker"
+            >
+              {item.marker ?? index + 1}
+            </span>
+            {item.label ? (
+              <span
+                className={["ds-progress-steps__label", classNames.label]
+                  .filter(Boolean)
+                  .join(" ")}
+                data-slot="progress-steps-item-label"
+              >
+                {item.label}
+              </span>
+            ) : null}
+            {index < items.length - 1 ? (
+              <span
+                aria-hidden="true"
+                className={[
+                  "ds-progress-steps__connector",
+                  state === "complete" && "is-complete",
+                  classNames.connector,
+                ]
+                  .filter(Boolean)
+                  .join(" ")}
+                data-slot="progress-steps-connector"
+              />
+            ) : null}
+          </li>
+        );
+      })}
+    </ol>
   );
 }
 
