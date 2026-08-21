@@ -21,6 +21,7 @@ import {
   MapPinIcon,
   PackageIcon,
   StarIcon,
+  Toggle,
   TruckIcon,
   cn,
   type BackgroundImplementationProps,
@@ -468,9 +469,6 @@ export function DeliveryTrackingBackground({
         <section
           aria-label={copy.totals.title}
           className="delivery-column delivery-column--details delivery-info-stack delivery-gap"
-          data-gap="component"
-          data-gap-id="shipment-detail-card-stack"
-          data-gap-severity="approximation"
         >
           <ShipmentItemsCard copy={copy} />
           <OrderTotalCard copy={copy} />
@@ -598,8 +596,6 @@ function RatingCard({ copy }: { copy: DeliveryCopy }) {
   return (
     <article
       className="delivery-card delivery-rating-card delivery-gap"
-      data-gap="component"
-      data-gap-id="delivery-rating-control"
     >
       <p>{copy.ratingQuestion}</p>
       <div className="delivery-stars" aria-label="4 out of 5 stars">
@@ -759,9 +755,6 @@ function NotificationsCard({ copy }: { copy: DeliveryCopy }) {
   return (
     <article
       className="delivery-card delivery-notifications-card delivery-gap"
-      data-gap="component"
-      data-gap-id="notification-toggle-stack"
-      data-gap-severity="approximation"
     >
       <header className="delivery-section-heading">
         <BellIcon aria-hidden="true" />
@@ -774,13 +767,12 @@ function NotificationsCard({ copy }: { copy: DeliveryCopy }) {
               <strong>{item.title}</strong>
               <span>{item.detail}</span>
             </div>
-            <span
-              aria-checked={item.checked}
+            <Toggle
+              aria-label={item.title}
+              checked={item.checked}
               className="delivery-switch"
-              role="switch"
-            >
-              <span />
-            </span>
+              size="sm"
+            />
           </div>
         ))}
       </div>
@@ -792,8 +784,6 @@ function TimelineCard({ copy }: { copy: DeliveryCopy }) {
   return (
     <article
       className="delivery-card delivery-timeline-card delivery-gap"
-      data-gap="component"
-      data-gap-id="consumer-delivery-timeline"
     >
       <div className="delivery-timeline">
         {copy.timeline.steps.map((step, index) => (

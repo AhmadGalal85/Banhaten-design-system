@@ -776,7 +776,7 @@
   background: var(--bh-border-subtle);
 }
 
-.delivery-switch[aria-checked="true"] {
+.delivery-switch[data-state="checked"] {
   background: var(--bh-bg-accent-red-default);
 }
 
@@ -791,11 +791,11 @@
   box-shadow: 0 1px 2px rgb(16 27 46 / 0.22);
 }
 
-.delivery-switch[aria-checked="true"] span {
+.delivery-switch[data-state="checked"] span {
   inset-inline-start: 19px;
 }
 
-.delivery-tracking-canvas.is-rtl .delivery-switch[aria-checked="true"] span {
+.delivery-tracking-canvas.is-rtl .delivery-switch[data-state="checked"] span {
   inset-inline-start: 3px;
   inset-inline-end: 19px;
 }
