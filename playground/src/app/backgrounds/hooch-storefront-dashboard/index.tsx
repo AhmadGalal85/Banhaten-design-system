@@ -196,9 +196,6 @@ function AppTopbar({ copy, rtl }: { copy: HoochCopy; rtl: boolean }) {
   return (
     <header
       className="hooch-topbar hooch-gap"
-      data-gap="component"
-      data-gap-id="hooch-topbar-controls"
-      data-gap-severity="approximation"
     >
       <div className="hooch-topbar-start">
         <Button aria-label="Workspace settings" size="icon-sm" type="button" variant="ghost">
@@ -278,8 +275,6 @@ function ProductionCard({ copy }: { copy: HoochCopy }) {
     <section
       aria-label={copy.production}
       className="hooch-production-card hooch-gap"
-      data-gap="component"
-      data-gap-id="hooch-production-card"
     >
       <div className="hooch-storefront-preview">
         <img
@@ -339,8 +334,6 @@ function SessionsBoard({ copy, rtl }: { copy: HoochCopy; rtl: boolean }) {
     <section
       aria-label={copy.sessions}
       className="hooch-session-panel hooch-gap"
-      data-gap="component"
-      data-gap-id="hooch-session-board"
     >
       <header className="hooch-session-header">
         <h2>{copy.sessions}</h2>
@@ -359,9 +352,6 @@ function SessionsBoard({ copy, rtl }: { copy: HoochCopy; rtl: boolean }) {
 
       <div
         className="hooch-session-columns hooch-gap"
-        data-gap="component"
-        data-gap-id="hooch-session-rows"
-        data-gap-severity="approximation"
       >
         <SessionColumn
           count={3}

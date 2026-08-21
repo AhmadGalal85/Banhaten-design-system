@@ -90,36 +90,6 @@ export default defineBackgroundScenario({
         "The centered browser frame, product topbar, tab strip, wide content stage, and vertical dashboard spacing are assembled as a local background composition. Banhaten does not yet expose this complete storefront-management workspace shell.",
     },
     {
-      id: "hooch-topbar-controls",
-      kind: "component",
-      severity: "approximation",
-      label: "compact topbar switchers and account controls",
-      detail:
-        "The organization picker, project picker, credits cluster, upgrade action, notification/help controls, and avatar are composed from Banhaten Button and Avatar primitives with Lucide icons. This is close enough for this test, but a reusable app-topbar/workspace-switcher component is not first-class.",
-    },
-    {
-      id: "hooch-production-card",
-      kind: "component",
-      label: "storefront production detail card",
-      detail:
-        "The split preview-and-details Production card is a local composition. It uses the extracted storefront preview, Banhaten Badge, Avatar, and Button primitives, but the full project/environment card pattern is not available as a reusable component.",
-    },
-    {
-      id: "hooch-session-board",
-      kind: "component",
-      label: "two-column session workflow board",
-      detail:
-        "The Sessions panel, status columns, column headers, and board structure are locally composed with Banhaten surfaces, Input, Button, spacing, and typography tokens. Banhaten does not yet expose this compact session/approval board component.",
-    },
-    {
-      id: "hooch-session-rows",
-      kind: "component",
-      severity: "approximation",
-      label: "session row cards and actions",
-      detail:
-        "The individual session cards use local row layout with Banhaten Button primitives for Open, Review, Deploy, and overflow actions. The reusable row-card density and paired action layout remain an approximation.",
-    },
-    {
       id: "hooch-brand-assets",
       kind: "image asset",
       severity: "approximation",
