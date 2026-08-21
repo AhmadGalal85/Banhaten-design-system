@@ -76,7 +76,7 @@ const sizesCode = `{/* sm | default | lg */}
 
 const singleCode = `<Accordion type="single" collapsible defaultValue="support" variant="bordered">
   <AccordionItem value="support">
-    <AccordionTrigger>What support channels are included?</AccordionTrigger>
+    <AccordionTrigger>Which support options are available?</AccordionTrigger>
     <AccordionContent>
       Email, chat, and priority escalation are available. Critical production
       issues receive the fastest response window.
@@ -125,7 +125,7 @@ const multipleCode = `<Accordion
 
 const autoDirectionCode = `<Accordion type="single" collapsible defaultValue="support" variant="bordered">
   <AccordionItem value="support">
-    <AccordionTrigger>What support channels are included?</AccordionTrigger>
+    <AccordionTrigger>What multilingual support is available?</AccordionTrigger>
     <AccordionContent>
       Email, chat, and priority escalation are available.
     </AccordionContent>
@@ -371,7 +371,7 @@ const accordionAlternatives: DocAlternative[] = [
         >
           <AccordionItem value="support">
             <AccordionTrigger>
-              What support channels are included?
+              Which support options are available?
             </AccordionTrigger>
             <AccordionContent>
               Email, chat, and priority escalation are available. Critical
@@ -456,7 +456,7 @@ const accordionAlternatives: DocAlternative[] = [
         >
           <AccordionItem value="support">
             <AccordionTrigger>
-              What support channels are included?
+              What multilingual support is available?
             </AccordionTrigger>
             <AccordionContent>
               Email, chat, and priority escalation are available.
