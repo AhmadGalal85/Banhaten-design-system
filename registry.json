@@ -641,6 +641,11 @@
       ],
       "files": [
         {
+          "path": "registry/components/pagination.css",
+          "type": "registry:style",
+          "target": "@ui/pagination.css"
+        },
+        {
           "path": "registry/components/pagination.tsx",
           "type": "registry:component",
           "target": "@ui/pagination.tsx"
@@ -1227,13 +1232,37 @@
       ]
     },
     {
+      "name": "activity-heatmap",
+      "type": "registry:block",
+      "title": "Activity Heatmap",
+      "description": "Token-only calendar activity heatmap with seven-day columns, five semantic intensity levels, responsive horizontal overflow, cell labels, and RTL support.",
+      "author": "Ahmad Galal",
+      "registryDependencies": [
+        "base"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/expanded/activityHeatmap.css",
+          "type": "registry:style",
+          "target": "@ui/expanded/activityHeatmap.css"
+        },
+        {
+          "path": "registry/components/expanded/ActivityHeatmap.tsx",
+          "type": "registry:component",
+          "target": "@ui/expanded/ActivityHeatmap.tsx"
+        }
+      ]
+    },
+    {
       "name": "alert",
       "type": "registry:component",
       "title": "Alert",
       "description": "Contextual feedback primitive with danger, success, warning, info, neutral, compact, expandable, action, close, and RTL variants.",
       "author": "Ahmad Galal",
       "registryDependencies": [
-        "base"
+        "base",
+        "button"
       ],
       "dependencies": [
         "class-variance-authority@^0.7.1",
@@ -1397,6 +1426,11 @@
           "path": "registry/components/expanded/Table.tsx",
           "type": "registry:component",
           "target": "@ui/expanded/Table.tsx"
+        },
+        {
+          "path": "registry/components/table-elements.tsx",
+          "type": "registry:component",
+          "target": "@ui/table-elements.tsx"
         }
       ]
     },
@@ -1459,6 +1493,8 @@
       "author": "Ahmad Galal",
       "registryDependencies": [
         "base",
+        "breadcrumbs",
+        "button",
         "tabs"
       ],
       "dependencies": [
@@ -1481,10 +1517,11 @@
       "name": "slideout",
       "type": "registry:block",
       "title": "Slideout",
-      "description": "Expanded slideout panel with desktop and mobile breakpoints, header and footer actions, slotted content, and RTL coverage.",
+      "description": "Expanded presentational slideout panel with desktop and mobile breakpoints, header and footer actions, slotted content, and RTL coverage. Use Sheet or Modal when overlay behavior is required.",
       "author": "Ahmad Galal",
       "registryDependencies": [
-        "base"
+        "base",
+        "button"
       ],
       "dependencies": [
         "lucide-react@^1.17.0"
