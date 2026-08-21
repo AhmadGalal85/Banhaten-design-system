@@ -58,6 +58,12 @@ describe("registry supported export contract", () => {
 
   it.each([
     [
+      "activity-heatmap",
+      [
+        'import { ActivityHeatmap } from "@/components/ui/expanded/ActivityHeatmap"',
+      ],
+    ],
+    [
       "banner",
       [
         'import { Banner } from "@/components/ui/expanded/Banner"',

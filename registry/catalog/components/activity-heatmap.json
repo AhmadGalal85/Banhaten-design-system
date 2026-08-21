@@ -1,0 +1,70 @@
+{
+  "description": "Token-only calendar activity heatmap with seven-day columns, five semantic intensity levels, responsive horizontal overflow, cell labels, and RTL support.",
+  "status": "expanded",
+  "dependencies": {},
+  "parts": [
+    "ActivityHeatmap"
+  ],
+  "supportedExports": [
+    {
+      "source": "components/expanded/ActivityHeatmap.tsx",
+      "values": [
+        "ActivityHeatmap"
+      ]
+    }
+  ],
+  "files": [
+    {
+      "source": "components/expanded/activityHeatmap.css",
+      "target": "{{ui}}/expanded/activityHeatmap.css"
+    },
+    {
+      "source": "components/expanded/ActivityHeatmap.tsx",
+      "target": "{{ui}}/expanded/ActivityHeatmap.tsx"
+    }
+  ],
+  "examples": [
+    "examples/expanded/activity-heatmap-demo.tsx"
+  ],
+  "props": {
+    "ariaLabel": {
+      "type": "string",
+      "default": "Activity heatmap",
+      "description": "Accessible summary for the full visualized period."
+    },
+    "dir": {
+      "type": "ltr | rtl",
+      "default": "inherited",
+      "description": "Places the first activity column at the logical start edge."
+    },
+    "items": {
+      "type": "readonly ActivityHeatmapItem[]",
+      "default": "[]",
+      "description": "Column-major cells grouped into seven-day weeks, each with a level from zero through four."
+    }
+  },
+  "states": [
+    "level-0",
+    "level-1",
+    "level-2",
+    "level-3",
+    "level-4"
+  ],
+  "rtl": {
+    "inheritsDirection": true,
+    "layout": "Grid auto-placement follows logical inline direction while preserving the supplied item order."
+  },
+  "tokens": [
+    "--bh-bg-accent-purple-default",
+    "--bh-bg-accent-purple-soft",
+    "--bh-bg-accent-purple-subtle",
+    "--bh-bg-neutral-medium",
+    "--bh-content-accent-purple-strong",
+    "--bh-content-default",
+    "--bh-font-family",
+    "--bh-radius-sm-4",
+    "--bh-space-3xl-16",
+    "--bh-space-xs-4",
+    "--shadow-component-focus-ring"
+  ]
+}
