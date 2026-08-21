@@ -283,11 +283,12 @@ type MenuSubTriggerProps = React.ComponentProps<"div"> &
   }
 
 const MenuItem = React.forwardRef<HTMLDivElement, MenuItemProps>(function MenuItem({
+  "aria-checked": ariaChecked,
   className,
   kind = "default",
   disabled = false,
   asChild = false,
-  role = "menuitem",
+  role,
   tabIndex,
   children,
   onSelect,
@@ -298,15 +299,23 @@ const MenuItem = React.forwardRef<HTMLDivElement, MenuItemProps>(function MenuIt
   const isStaticMenu = React.useContext(MenuStaticContext)
   const selectedKind: MenuItemKind = kind ?? "default"
   const isDisabled = disabled
+  const switchState = findMenuItemSwitchState(children)
+  const resolvedRole = role ??
+    (switchState === undefined ? "menuitem" : "menuitemcheckbox")
+  const resolvedChecked =
+    resolvedRole === "menuitemcheckbox"
+      ? (ariaChecked ?? switchState ?? false)
+      : undefined
 
   const item = (
     <Comp
+      aria-checked={resolvedChecked}
       aria-disabled={isDisabled ? true : undefined}
       data-disabled={isDisabled ? "true" : "false"}
       data-kind={selectedKind}
       data-slot="menu-item"
       ref={ref}
-      role={role}
+      role={resolvedRole}
       tabIndex={isDisabled ? -1 : (tabIndex ?? 0)}
       className={cn(menuItemVariants({ kind: selectedKind, className }))}
       {...props}
@@ -318,6 +327,20 @@ const MenuItem = React.forwardRef<HTMLDivElement, MenuItemProps>(function MenuIt
   )
 
   if (isStaticMenu) return item
+
+  if (switchState !== undefined) {
+    return (
+      <DropdownMenuPrimitive.CheckboxItem
+        asChild
+        checked={switchState}
+        disabled={isDisabled}
+        onSelect={onSelect}
+        textValue={textValue ?? getMenuItemTextValue(children)}
+      >
+        {item}
+      </DropdownMenuPrimitive.CheckboxItem>
+    )
+  }
 
   return (
     <DropdownMenuPrimitive.Item
@@ -332,6 +355,27 @@ const MenuItem = React.forwardRef<HTMLDivElement, MenuItemProps>(function MenuIt
 })
 
 MenuItem.displayName = "MenuItem"
+
+function findMenuItemSwitchState(children: React.ReactNode): boolean | undefined {
+  let state: boolean | undefined
+
+  React.Children.forEach(children, (child) => {
+    if (state !== undefined || !React.isValidElement(child)) return
+
+    const element = child as React.ReactElement<{
+      active?: boolean
+      children?: React.ReactNode
+    }>
+    if (element.type === MenuItemSwitch) {
+      state = Boolean(element.props.active)
+      return
+    }
+
+    state = findMenuItemSwitchState(element.props.children)
+  })
+
+  return state
+}
 
 const MenuSubTrigger = React.forwardRef<HTMLDivElement, MenuSubTriggerProps>(function MenuSubTrigger({
   className,
@@ -576,7 +620,10 @@ function MenuItemBadge({
   )
 }
 
-type MenuItemSwitchProps = Omit<React.ComponentProps<"span">, "role"> & {
+type MenuItemSwitchProps = Omit<
+  React.ComponentProps<"span">,
+  "aria-checked" | "aria-label" | "aria-labelledby" | "role"
+> & {
   active?: boolean
   disabled?: boolean
 }
@@ -589,12 +636,10 @@ function MenuItemSwitch({
 }: MenuItemSwitchProps) {
   return (
     <span
-      aria-checked={active}
-      aria-disabled={disabled || undefined}
+      aria-hidden="true"
       data-active={active ? "true" : "false"}
       data-disabled={disabled ? "true" : "false"}
       data-slot="menu-item-switch"
-      role="switch"
       className={cn(
         "flex h-[var(--bh-menu-switch-height)] w-[var(--bh-menu-switch-width)] shrink-0 items-center rounded-[var(--bh-radius-full)] p-[var(--bh-menu-switch-padding)] group-data-[disabled=true]/menu-item:bg-[var(--bh-interactive-switch-disabled)]",
         active
@@ -677,6 +722,8 @@ function MenuProgress({
   ...props
 }: MenuProgressProps) {
   const clampedValue = Math.min(100, Math.max(0, value))
+  const labelId = React.useId()
+  const hasLabel = hasRenderableContent(label)
 
   return (
     <div
@@ -688,6 +735,8 @@ function MenuProgress({
       {...props}
     >
       <div
+        aria-label={hasLabel ? undefined : "Progress"}
+        aria-labelledby={hasLabel ? labelId : undefined}
         aria-valuemax={100}
         aria-valuemin={0}
         aria-valuenow={clampedValue}
@@ -717,6 +766,7 @@ function MenuProgress({
             >
               {hasRenderableContent(label) ? (
                 <span
+                  id={labelId}
                   data-slot="menu-progress-label-text"
                   dir="auto"
                   className="truncate text-[length:var(--bh-text-body-xs-medium-font-size)] font-[var(--bh-text-body-xs-medium-font-weight)] leading-[var(--bh-text-body-xs-medium-line-height)] tracking-[var(--bh-text-body-xs-medium-letter-spacing)] text-[var(--bh-content-default)]"

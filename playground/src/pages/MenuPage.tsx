@@ -240,15 +240,15 @@ const kindsCode = `{/* default: single line, fixed 36px row */}
   <MenuItem kind="button">Button</MenuItem>
 </MenuPreview>`
 
-const structuralCode = `<MenuPreview width="action">
+const structuralCode = `<MenuPreview role="presentation" width="action">
   <MenuLabel caption="Caption" label="Label" />
 </MenuPreview>
 
-<MenuPreview width="action">
+<MenuPreview role="presentation" width="action">
   <MenuCaption>Lorem ipsum dolor sit amet</MenuCaption>
 </MenuPreview>
 
-<MenuPreview>
+<MenuPreview role="presentation">
   <MenuSeparator />
 </MenuPreview>`
 
@@ -1164,7 +1164,7 @@ function MenuItemPreview({
   if (kind === "label") {
     return (
       <div dir={direction}>
-        <MenuPreview aria-label={`${direction} label menu`} width="action">
+        <MenuPreview role="presentation" width="action">
           <MenuLabel
             {...auditProps}
             data-kind="label"
@@ -1180,7 +1180,7 @@ function MenuItemPreview({
   if (kind === "caption") {
     return (
       <div dir={direction}>
-        <MenuPreview aria-label={`${direction} caption menu`} width="action">
+        <MenuPreview role="presentation" width="action">
           <MenuCaption
             {...auditProps}
             data-kind="caption"
@@ -1196,7 +1196,7 @@ function MenuItemPreview({
   if (kind === "divider") {
     return (
       <div dir={direction}>
-        <MenuPreview aria-label={`${direction} divider menu`}>
+        <MenuPreview role="presentation">
           <MenuSeparator
             {...auditProps}
             data-kind="divider"
