@@ -10,10 +10,14 @@ type FieldOrientation = "vertical" | "horizontal" | "responsive"
 
 type FieldContextValue = {
   controlId: string
-  descriptionId: string
+  defaultDescriptionId: string
+  defaultErrorId: string
+  descriptionIds: readonly string[]
   disabled?: boolean
-  errorId: string
+  errorIds: readonly string[]
   invalid?: boolean
+  registerDescription: (id: string) => () => void
+  registerError: (id: string) => () => void
 }
 
 type FieldProps = React.ComponentProps<"div"> & {
@@ -48,15 +52,38 @@ function Field({
 }: FieldProps) {
   const generatedId = React.useId()
   const resolvedControlId = controlId ?? `${generatedId}-control`
+  const [descriptionIds, setDescriptionIds] = React.useState<string[]>([])
+  const [errorIds, setErrorIds] = React.useState<string[]>([])
+  const registerDescription = React.useCallback(
+    (id: string) => registerFieldReference(setDescriptionIds, id),
+    []
+  )
+  const registerError = React.useCallback(
+    (id: string) => registerFieldReference(setErrorIds, id),
+    []
+  )
   const context = React.useMemo<FieldContextValue>(
     () => ({
       controlId: resolvedControlId,
-      descriptionId: `${generatedId}-description`,
+      defaultDescriptionId: `${generatedId}-description`,
+      defaultErrorId: `${generatedId}-error`,
+      descriptionIds,
       disabled,
-      errorId: `${generatedId}-error`,
+      errorIds,
       invalid,
+      registerDescription,
+      registerError,
     }),
-    [disabled, generatedId, invalid, resolvedControlId]
+    [
+      descriptionIds,
+      disabled,
+      errorIds,
+      generatedId,
+      invalid,
+      registerDescription,
+      registerError,
+      resolvedControlId,
+    ]
   )
 
   return (
@@ -86,7 +113,10 @@ function FieldControl({ className, ...props }: FieldControlProps) {
   const context = useFieldContext("FieldControl")
   const describedBy =
     props["aria-describedby"] ??
-    [context.descriptionId, context.invalid ? context.errorId : undefined]
+    [
+      ...context.descriptionIds,
+      ...(context.invalid ? context.errorIds : []),
+    ]
       .filter(Boolean)
       .join(" ")
 
@@ -117,12 +147,18 @@ function FieldLabel({ htmlFor, ...props }: FieldLabelProps) {
 
 function FieldDescription({ className, id, ...props }: FieldDescriptionProps) {
   const context = useFieldContext("FieldDescription")
+  const resolvedId = id ?? context.defaultDescriptionId
+
+  React.useEffect(
+    () => context.registerDescription(resolvedId),
+    [context.registerDescription, resolvedId]
+  )
 
   return (
     <p
       data-slot="field-description"
       dir="auto"
-      id={id ?? context.descriptionId}
+      id={resolvedId}
       className={cn(
         "m-0 text-[length:var(--bh-text-body-xs-regular-font-size)] font-[var(--bh-text-body-xs-regular-font-weight)] leading-[var(--bh-text-body-xs-regular-line-height)] tracking-[var(--bh-text-body-xs-regular-letter-spacing)] text-[var(--bh-content-subtle)]",
         className
@@ -134,12 +170,18 @@ function FieldDescription({ className, id, ...props }: FieldDescriptionProps) {
 
 function FieldError({ className, id, role = "alert", ...props }: FieldErrorProps) {
   const context = useFieldContext("FieldError")
+  const resolvedId = id ?? context.defaultErrorId
+
+  React.useEffect(
+    () => context.registerError(resolvedId),
+    [context.registerError, resolvedId]
+  )
 
   return (
     <p
       data-slot="field-error"
       dir="auto"
-      id={id ?? context.errorId}
+      id={resolvedId}
       role={role}
       className={cn(
         "m-0 text-[length:var(--bh-text-body-xs-regular-font-size)] font-[var(--bh-text-body-xs-regular-font-weight)] leading-[var(--bh-text-body-xs-regular-line-height)] tracking-[var(--bh-text-body-xs-regular-letter-spacing)] text-[var(--bh-content-danger-default)]",
@@ -148,6 +190,17 @@ function FieldError({ className, id, role = "alert", ...props }: FieldErrorProps
       {...props}
     />
   )
+}
+
+function registerFieldReference(
+  setIds: React.Dispatch<React.SetStateAction<string[]>>,
+  id: string
+) {
+  setIds((current) => (current.includes(id) ? current : [...current, id]))
+
+  return () => {
+    setIds((current) => current.filter((candidate) => candidate !== id))
+  }
 }
 
 function FieldGroup({ className, ...props }: FieldGroupProps) {
