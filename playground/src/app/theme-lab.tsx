@@ -255,7 +255,7 @@ function SegmentedControl<T extends string>({
             key={option.id}
             className={
               value === option.id
-                ? "min-w-0 flex-1 rounded-sm bg-background px-2 py-1.5 text-xs font-medium text-foreground shadow-sm"
+                ? "min-w-0 flex-1 rounded-sm bg-background px-2 py-1.5 text-xs font-medium text-foreground shadow-[var(--shadow-sm)]"
                 : "min-w-0 flex-1 rounded-sm px-2 py-1.5 text-xs font-medium text-muted-foreground hover:text-foreground"
             }
             type="button"
@@ -309,7 +309,7 @@ function ThemePreviewCell({
   return (
     <div className={mode === "dark" ? "dark" : undefined}>
       <div
-        className="overflow-hidden rounded-md border border-[var(--bh-border-default)] bg-[var(--bh-bg-default)] text-[var(--bh-content-default)] shadow-sm"
+        className="overflow-hidden rounded-md border border-[var(--bh-border-default)] bg-[var(--bh-bg-default)] text-[var(--bh-content-default)] shadow-[var(--shadow-sm)]"
         data-density={density}
         data-radius={radiusMode}
         data-theme={theme}

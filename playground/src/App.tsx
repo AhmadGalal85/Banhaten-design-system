@@ -767,7 +767,7 @@ function ThemeTile({
     >
       <span
         aria-hidden="true"
-        className="size-5 rounded-full border border-[var(--bh-border-subtle)] shadow-sm"
+        className="size-5 rounded-full border border-[var(--bh-border-subtle)] shadow-[var(--shadow-sm)]"
         style={{ background: theme.swatch }}
       />
       <span className="w-full truncate">{theme.label}</span>

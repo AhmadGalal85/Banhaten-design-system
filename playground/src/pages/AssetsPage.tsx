@@ -253,7 +253,7 @@ function AssetCard({
           className={cn(
             "bg-background object-cover",
             isAvatar
-              ? "size-24 rounded-full border border-border shadow-sm"
+              ? "size-24 rounded-full border border-border shadow-[var(--shadow-sm)]"
               : "size-full transition-transform duration-300 group-hover:scale-[1.02]"
           )}
           height={asset.height}
