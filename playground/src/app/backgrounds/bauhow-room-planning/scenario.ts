@@ -25,29 +25,6 @@ export default defineBackgroundScenario({
         "The cropped product window, fixed sidebar, top breadcrumb bar, page header, and content canvas are assembled as a local background composition. Banhaten does not yet expose this complete operational workspace shell.",
     },
     {
-      id: "room-planning-sidebar-navigation",
-      kind: "component",
-      label: "planning sidebar navigation",
-      detail:
-        "The Bauhow brand row, search affordance, selected Projects item, grouped Planning links, and locked feature indicator are composed locally with Banhaten tokens, Badge, Button, and Lucide icons because there is no reusable app-sidebar navigation component.",
-    },
-    {
-      id: "room-planning-breadcrumb-tabs",
-      kind: "component",
-      severity: "approximation",
-      label: "breadcrumb and tab top navigation",
-      detail:
-        "The top path and page tabs use the existing Banhaten Breadcrumbs and Tabs primitives inside a local topbar shell. This is close enough for the test and marked purple rather than red.",
-    },
-    {
-      id: "room-planning-form-sections",
-      kind: "component",
-      severity: "approximation",
-      label: "room-planning form sections",
-      detail:
-        "The section copy, two-column form rhythm, dividers, and stacked control groups are local composition, while the controls themselves are actual Banhaten Input, Select, ToggleField, Button, and typography tokens.",
-    },
-    {
       id: "room-planning-brand-glyphs",
       kind: "icon asset",
       severity: "approximation",

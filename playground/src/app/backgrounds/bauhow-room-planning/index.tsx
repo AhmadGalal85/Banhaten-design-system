@@ -19,6 +19,7 @@ import {
   MoreHorizontalIcon,
   React,
   SearchIcon,
+  Sidebar,
   Select,
   SparklesIcon,
   UsersIcon,
@@ -238,11 +239,7 @@ function BauhowRoomPlanningScene({
 
 function RoomPlanningSidebar({ copy }: { copy: RoomPlanningCopy }) {
   return (
-    <aside
-      className="room-planning-sidebar room-planning-marker room-planning-marker--missing"
-      data-gap="component"
-      data-gap-id="room-planning-sidebar-navigation"
-    >
+    <Sidebar className="room-planning-sidebar">
       <div
         className="room-planning-brand room-planning-marker room-planning-marker--approx"
         data-gap="icon asset"
@@ -301,7 +298,7 @@ function RoomPlanningSidebar({ copy }: { copy: RoomPlanningCopy }) {
           </span>
         ))}
       </nav>
-    </aside>
+    </Sidebar>
   )
 }
 
@@ -315,8 +312,6 @@ function RoomPlanningTopbar({
   return (
     <header
       className="room-planning-topbar room-planning-marker room-planning-marker--approx"
-      data-gap="component"
-      data-gap-id="room-planning-breadcrumb-tabs"
     >
       <Breadcrumbs
         aria-label={copy.roomPlanning}
@@ -387,8 +382,6 @@ function RoomPlanningContent({
 
       <div
         className="room-planning-form room-planning-marker room-planning-marker--approx"
-        data-gap="component"
-        data-gap-id="room-planning-form-sections"
       >
         <RoomPlanningSection
           description={copy.generalDescription}
