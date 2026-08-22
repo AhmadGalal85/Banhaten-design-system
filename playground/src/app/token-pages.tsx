@@ -1405,7 +1405,11 @@ function TokenCssLine({
   }
 
   return (
-    <div className={compact ? "mt-1 text-xs" : "mt-3 grid gap-1 text-xs"}>
+    <div
+      className={
+        compact ? "mt-1 min-w-0 text-xs" : "mt-3 grid min-w-0 gap-1 text-xs"
+      }
+    >
       <div className="flex min-w-0 items-center gap-2">
         <code className="min-w-0 flex-1 truncate text-muted-foreground" title={cssVar}>
           {cssVar}
