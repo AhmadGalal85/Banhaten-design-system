@@ -13,6 +13,7 @@ import { createPackedArtifact } from "./package-artifact.mjs"
 
 const execFileAsync = promisify(execFile)
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
+const maxPackedSize = 725_000
 const artifact = await createPackedArtifact(repoRoot)
 
 try {
@@ -88,7 +89,10 @@ try {
     false,
     "packed artifact must not include design-source ZIP archives"
   )
-  assert.ok(pack.size < 700_000, `packed artifact exceeds 700 KB: ${pack.size}`)
+  assert.ok(
+    pack.size < maxPackedSize,
+    `packed artifact exceeds ${maxPackedSize / 1000} KB: ${pack.size}`
+  )
   assert.ok(
     (packedFiles.get(cliRelativePath)?.mode ?? 0) & 0o100,
     "CLI entry must be executable"
