@@ -79,6 +79,8 @@
     "--bh-content-on-neutral",
     "--bh-control-default",
     "--bh-control-md",
+    "--bh-icon-size-default",
+    "--bh-icon-slot-size-default",
     "--bh-icon-stroke-200",
     "--bh-icon-stroke-225",
     "--bh-interactive-ghost-hover",
