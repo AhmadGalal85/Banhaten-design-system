@@ -771,7 +771,7 @@
       "name": "kbd",
       "type": "registry:component",
       "title": "Kbd",
-      "description": "Keyboard key and platform-aware shortcut primitives for search fields, command rows, and help text with shared tokenized surfaces.",
+      "description": "Keyboard key and platform-aware shortcut primitives: physical keycaps, separated chords, and compact combined hints for inputs and command rows.",
       "author": "Ahmad Galal",
       "registryDependencies": [
         "base"
@@ -925,10 +925,11 @@
       "name": "sidebar",
       "type": "registry:component",
       "title": "Sidebar",
-      "description": "Composable app sidebar with controlled or uncontrolled collapse state, grouped menu items, logical start/end placement, RTL mirroring, and generated sidebar tokens.",
+      "description": "Figma-aligned application sidebar with 280px expanded and 48px collapsed shells, brand and workspace headers, search and actions, default/avatar/nested/tree menu variants, badges, group actions, user footers, controlled state, tooltips, logical placement, and RTL mirroring.",
       "author": "Ahmad Galal",
       "registryDependencies": [
-        "base"
+        "base",
+        "tooltip"
       ],
       "dependencies": [
         "@radix-ui/react-slot@^1.2.3",
