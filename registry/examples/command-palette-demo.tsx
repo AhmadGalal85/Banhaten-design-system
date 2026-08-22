@@ -202,7 +202,6 @@ function ToolRow({ item }: { item: ToolItem }) {
           <AvatarIcon
             className={[
               "border border-[var(--bh-border-subtle)]",
-              "[&_svg]:size-[var(--bh-space-4xl-20)]",
               toolToneClassNames[tone],
             ].join(" ")}
             size="lg"
