@@ -103,7 +103,7 @@ const mediaCode = `import { LandmarkIcon, WalletIcon } from "lucide-react"
   <RadioCard
     data-audit-radio-card
     description="Pay from your linked account"
-    icon={<WalletIcon aria-hidden="true" className="size-[var(--bh-space-4xl-20)]" />}
+    icon={<WalletIcon aria-hidden="true" />}
     inputProps={{ readOnly: true }}
     label="Wallet"
     type="with-icon"
@@ -112,7 +112,7 @@ const mediaCode = `import { LandmarkIcon, WalletIcon } from "lucide-react"
     data-audit-radio-card
     checked
     description="Transfer settles in one business day"
-    icon={<LandmarkIcon aria-hidden="true" className="size-[var(--bh-space-4xl-20)]" />}
+    icon={<LandmarkIcon aria-hidden="true" />}
     inputProps={{ readOnly: true }}
     label="Bank transfer"
     type="with-icon"
@@ -393,7 +393,7 @@ const radioCardAlternatives: DocAlternative[] = [
     id: "media",
     title: "Custom icon and media",
     description:
-      "`icon` swaps the default user glyph while keeping the 20px icon box; `media` replaces the whole visual slot, so an avatar or brand mark can be dropped in.",
+      "`icon` swaps the default 18px user glyph while keeping the 20px icon box; `media` replaces the whole visual slot, so an avatar or brand mark can be dropped in.",
     code: mediaCode,
     children: (
       <div className="flex flex-wrap items-start gap-4">
@@ -403,7 +403,6 @@ const radioCardAlternatives: DocAlternative[] = [
           icon={
             <WalletIcon
               aria-hidden="true"
-              className="size-[var(--bh-space-4xl-20)]"
             />
           }
           inputProps={{ readOnly: true }}
@@ -417,7 +416,6 @@ const radioCardAlternatives: DocAlternative[] = [
           icon={
             <LandmarkIcon
               aria-hidden="true"
-              className="size-[var(--bh-space-4xl-20)]"
             />
           }
           inputProps={{ readOnly: true }}

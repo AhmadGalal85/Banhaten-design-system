@@ -60,6 +60,8 @@
     "--bh-content-default",
     "--bh-content-disabled",
     "--bh-content-subtle",
+    "--bh-icon-size-default",
+    "--bh-icon-slot-size-default",
     "--bh-icon-stroke-180",
     "--bh-icon-stroke-200",
     "--bh-interactive-radiobutton-default",

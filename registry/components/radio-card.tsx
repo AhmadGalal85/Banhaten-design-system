@@ -579,7 +579,7 @@ function RadioCardMedia({
     <span
       data-slot="radio-card-icon"
       className={cn(
-        "flex size-[var(--bh-space-4xl-20)] shrink-0 items-center justify-center text-[var(--bh-content-subtle)]",
+        "flex size-[var(--bh-icon-slot-size-default)] shrink-0 items-center justify-center text-[var(--bh-content-subtle)] [&_svg]:size-[var(--bh-icon-size-default)]",
         disabled && "text-[var(--bh-content-disabled)]"
       )}
     >
@@ -592,7 +592,6 @@ function RadioCardUserIcon() {
   return (
     <UserIcon
       aria-hidden="true"
-      className="size-[var(--bh-space-4xl-20)]"
       strokeWidth="var(--bh-icon-stroke-200)"
     />
   )
