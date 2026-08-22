@@ -129,6 +129,7 @@
     "--bh-button-gap-xs",
     "--bh-button-icon-offset",
     "--bh-button-icon-size",
+    "--bh-button-icon-slot-size",
     "--bh-button-label-padding-x",
     "--bh-button-md-height",
     "--bh-button-md-padding-x",
