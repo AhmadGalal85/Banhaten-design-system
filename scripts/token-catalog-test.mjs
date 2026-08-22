@@ -40,9 +40,9 @@ assert(
 assert.deepEqual(
   firstCompilation.projectionStats,
   [
-    { from: "effects", to: "darkEffects", count: 42 },
-    { from: "overrides", to: "darkEffects", count: 3 },
-    { from: "components", to: "scopedAliases", count: 86 },
+    { from: "effects", to: "darkEffects", count: 44 },
+    { from: "overrides", to: "darkEffects", count: 10 },
+    { from: "components", to: "scopedAliases", count: 87 },
     { from: "effects", to: "scopedAliases", count: 5 },
   ],
   "derived CSS-variable maps must retain their reviewed projection boundaries",
@@ -52,8 +52,8 @@ const { effects, components, darkEffects, scopedAliases } =
   firstCompilation.catalog.cssVariables
 assert.equal(
   sharedEntries(components, scopedAliases).length,
-  86,
-  "scoped aliases must project 86 component variables",
+  87,
+  "scoped aliases must project 87 component variables",
 )
 assert.deepEqual(
   partitionSharedEntries(effects, darkEffects),
@@ -186,28 +186,33 @@ assert.deepEqual(
 const componentShadowContracts = [
   {
     path: "registry/components/modal.tsx",
-    expected: /--shadow-modal:[^"\n]*var\(--shadow-lg\)/,
-    message: "modal must use the Figma Shadow/lg elevation",
+    expected: /--shadow-modal:[^"\n]*var\(--shadow-2xl\)/,
+    message: "modal must use Figma elevation/06",
   },
   {
     path: "registry/components/alert-dialog.tsx",
-    expected: /--shadow-modal:[^"\n]*var\(--shadow-lg\)/,
-    message: "alert dialog must use the Figma Shadow/lg elevation",
+    expected: /--shadow-modal:[^"\n]*var\(--shadow-2xl\)/,
+    message: "alert dialog must use Figma elevation/06",
   },
   {
     path: "registry/components/tooltip.tsx",
     expected: /--bh-tooltip-shadow:[^"\n]*var\(--shadow-lg\)/,
-    message: "default tooltip must use the Figma Shadow/lg elevation",
+    message: "default tooltip must use Figma elevation/04",
   },
   {
     path: "registry/components/toggle.tsx",
     expected: /shadow-\[var\(--shadow-md\)\]/,
-    message: "toggle handle must use the Figma Shadow/md elevation",
+    message: "toggle handle must use Figma elevation/03",
   },
   {
     path: "registry/components/expanded/banner.css",
-    expected: /--banner-shadow-floating:\s*var\(--shadow-md\);/,
-    message: "floating banner must use the Figma Shadow/md elevation",
+    expected: /--banner-shadow-floating:\s*var\(--shadow-xl\);/,
+    message: "floating banner must use Figma elevation/05",
+  },
+  {
+    path: "registry/components/expanded/fileUpload.css",
+    expected: /var\(--shadow-sm\)/,
+    message: "file-upload detail surface must use Figma elevation/02",
   },
   {
     path: "registry/components/navigation-menu.tsx",
