@@ -1,59 +1,78 @@
-# Design QA — Activity Heatmap
+# Design QA — Test Lab V2
 
 ## Comparison target
 
-- Source visual truth: `/var/folders/bx/spycq20n1dv7h7tkv2nc5g900000gn/T/codex-clipboard-6c08c5ea-74f7-4e46-9397-a7a8f6c2fa83.png`
-- Browser-rendered implementation: `/Users/ahmadgalal/Downloads/Work/Banhaten-design-system/output/browser/customer-activity-dashboard-square-cells-final-crop.png`
-- Narrow-layout evidence: `/Users/ahmadgalal/Downloads/Work/Banhaten-design-system/output/browser/activity-heatmap-square-cells-narrow.jpg`
-- RTL evidence: `/Users/ahmadgalal/Downloads/Work/Banhaten-design-system/output/browser/customer-activity-dashboard-square-cells-rtl.jpg`
-- Full-view comparison: `/Users/ahmadgalal/Downloads/Work/Banhaten-design-system/output/browser/customer-activity-dashboard-square-cells-final-comparison.png`
-- Focused heatmap comparison: `/Users/ahmadgalal/Downloads/Work/Banhaten-design-system/output/browser/customer-activity-heatmap-square-final-comparison.png`
-- Browser viewport: 1600 × 1100 CSS pixels for the dashboard capture; 600 × 800 CSS pixels for the narrow component check.
-- Source pixels: 2358 × 1774 at 2× the intended 1179 × 887 CSS frame.
-- Implementation pixels: 1179 × 887 at device pixel ratio 1 after cropping the browser-rendered dashboard canvas.
-- Density normalization: the source was downsampled exactly to 1179 × 887. The source and implementation comparison frames therefore share the same pixel dimensions and crop.
-- State: light/default Banhaten theme, English LTR, weekly activity selected. RTL, monthly, and narrow-width states were checked separately.
+- Source visual truth — Scenario Navigator: `/Users/ahmadgalal/.codex/generated_images/01a028f0-10d7-7983-a748-b00210d2cbf6/exec-44bd41e1-c866-4e0d-9c66-633ce1edfa5a.png`
+- Source visual truth — Focused Inspector: `/Users/ahmadgalal/.codex/generated_images/01a028f0-10d7-7983-a748-b00210d2cbf6/exec-b19b5986-c6d7-4910-99d4-b16ec21e6f1f.png`
+- Source visual truth — State Comparison Board: `/Users/ahmadgalal/.codex/generated_images/01a028f0-10d7-7983-a748-b00210d2cbf6/exec-dcbecd54-1414-4b9c-b269-c15c55884b40.png`
+- Browser-rendered implementations:
+  - `/Users/ahmadgalal/Downloads/Work/Banhaten-design-system/output/design-qa/test-lab-v2/navigator.png`
+  - `/Users/ahmadgalal/Downloads/Work/Banhaten-design-system/output/design-qa/test-lab-v2/inspector.png`
+  - `/Users/ahmadgalal/Downloads/Work/Banhaten-design-system/output/design-qa/test-lab-v2/compare.png`
+  - `/Users/ahmadgalal/Downloads/Work/Banhaten-design-system/output/design-qa/test-lab-v2/old.png`
+- Full-view comparison evidence:
+  - `/Users/ahmadgalal/Downloads/Work/Banhaten-design-system/output/design-qa/test-lab-v2/navigator-comparison.png`
+  - `/Users/ahmadgalal/Downloads/Work/Banhaten-design-system/output/design-qa/test-lab-v2/inspector-comparison.png`
+  - `/Users/ahmadgalal/Downloads/Work/Banhaten-design-system/output/design-qa/test-lab-v2/compare-comparison.png`
+- Focused comparison evidence:
+  - `/Users/ahmadgalal/Downloads/Work/Banhaten-design-system/output/design-qa/test-lab-v2/navigator-focused-comparison.png`
+  - `/Users/ahmadgalal/Downloads/Work/Banhaten-design-system/output/design-qa/test-lab-v2/inspector-focused-comparison.png`
+  - `/Users/ahmadgalal/Downloads/Work/Banhaten-design-system/output/design-qa/test-lab-v2/compare-focused-comparison.png`
+- Route: `http://127.0.0.1:5175/#test-lab-v2`
+- Browser viewport: 1645 × 1306 CSS pixels; document content measured 1630 × 1306 CSS pixels; browser device pixel ratio 2.
+- Source pixels: each generated reference is 1487 × 1058.
+- Implementation pixels: each final in-app browser capture is 1630 × 1294. The browser returned CSS-resolution evidence despite the host DPR of 2.
+- Density normalization: full-view comparisons fit both source and implementation into a maximum 1200 × 900 frame without cropping. Focused comparisons use view-specific crops and normalize both halves to a maximum 1200 × 800 frame. The references and implementation have different viewport aspect ratios, so comparison is based on visible hierarchy, proportions, and component treatment rather than false pixel-perfect claims.
+- State: Blue theme, light mode, default density/radius, English LTR, desktop preview. The Inspector is captured in the default interaction state; the comparison board is captured with the Payout Threshold error cell selected.
 
 ## Findings
 
 - No actionable P0, P1, or P2 differences remain.
-- The activity cells now preserve a strict square invariant. Standard cells resolve to exactly 16 × 16 CSS pixels from `--bh-space-3xl-16`; the enlarged intensity anatomy cells resolve to 48 × 48 and remain square.
-- Accepted P3 content variance: the fixture is deterministic rather than a cell-for-cell transcription of the screenshot. It preserves the five-level visual balance without coupling the reusable component to screenshot-specific data.
+- Accepted P3 structural variance: the three concepts now share one compact Test Lab shell and view switcher. The standalone concept art used a larger title block in each view; the shared shell avoids repeating it and preserves more working space.
+- Accepted P3 content variance: the Navigator uses 20 curated, working scenarios instead of the illustrative count of 312 in the generated concept. The categories, counts, copy, and live data are internally consistent.
+- Accepted P3 visual variance: the Inspector scenario list uses semantic Lucide icons rather than mini screenshot thumbnails. This improves legibility at the implemented pane width while retaining the same list hierarchy.
 
 ## Required fidelity surfaces
 
-- Fonts and typography: the surrounding dashboard retains the Banhaten font family, weight, size, line-height, and hierarchy tokens. The heatmap adds no visible text or font override.
-- Spacing and layout rhythm: the dashboard now matches the reference's seven rows and 38 week columns. Each cell is 16 × 16, with tokenized 4px gaps and 4px radii. The final dashboard heatmap reports `759px` client and scroll widths, so the last square is neither squeezed nor clipped.
-- Colors and visual tokens: all five levels resolve through existing neutral and purple semantic tokens. No new token or raw component visual value was introduced.
-- Image quality and asset fidelity: the heatmap contains no raster or illustrative assets. Existing dashboard avatars and icons remain unchanged, with no CSS or SVG substitutes.
-- Copy and content: `ActivityHeatmap` stays domain-neutral. “Activity,” totals, and period controls remain caller-owned; `ariaLabel` supplies the accessible summary.
-- Icons: the component introduces no icons. Existing dashboard icons retain their established library and token treatment.
-- Accessibility: the grid exposes one image-style summary instead of hundreds of focus stops. Per-cell labels remain available as native pointer titles, period controls are real buttons with `aria-current`, and RTL uses logical placement.
+- Fonts and typography: the implementation uses the existing Banhaten typography stack and tokens. Titles, labels, helper copy, table headers, small metadata, and state badges preserve the compact hierarchy visible in the references. No wrapping or truncation hides a primary action or persistent control in the final desktop captures.
+- Spacing and layout rhythm: the Navigator retains the reference's toolbar/sidebar/gallery structure; the Inspector retains the three-pane list/canvas/inspector structure and state filmstrip; the comparison view now uses a continuous table grid instead of a second layer of rounded cards. The focused Inspector correction constrains form scenarios to 32rem at 100% zoom, matching the reference's portrait-like canvas proportion.
+- Colors and visual tokens: every surface, border, state color, focus ring, shadow, disabled treatment, and brand accent resolves through existing Banhaten semantic tokens. Light/default/Blue is the captured baseline; dark, theme, density, and direction controls were exercised in the live UI.
+- Image quality and asset fidelity: the concepts are interface-only and require no raster product imagery. The implementation uses Lucide for icons and Recharts for chart rendering. No custom inline SVG, emoji, CSS illustration, placeholder image, or hand-drawn asset replaces a source asset in the new views.
+- Copy and content: labels and scenario content are coherent in the standalone lab. Payout Threshold was aligned to the source's preferred currency, $2,500 value, $50–$10,000 range, Notes label, and full-width primary action. Sweep, baseline, issue, and review copy reflects the actual interaction state.
+- Icons: navigation, viewport, filter, status, scenario, accessibility, and review icons come from one existing icon family and use consistent optical sizes.
+- Accessibility: all primary controls are real buttons, inputs, selects, toggles, or sliders with accessible names. The Inspector state thumbnails and comparison cells use a sibling overlay button rather than nesting interactive controls. Keyboard focus styling is visible, state selection uses `aria-pressed`, and issues-only uses an explicitly named switch.
 
 ## Interaction and runtime evidence
 
-- Weekly → Monthly changed `aria-current`, the accessible label, and the rendered dataset while all 266 dashboard cells remained 16 × 16.
-- RTL inherited `direction: rtl`, kept every cell 16 × 16, placed week one at the logical start edge, and retained `clientWidth === scrollWidth`.
-- At a 600px viewport, every standard cell remains 16 × 16. The component scrolls internally (`519px` client width, `776px` scroll width) while the document remains width-stable.
-- The production build and component, background, registry, token, documentation, TypeScript, and bundle checks provide the final runtime gate. No browser error UI or failed interaction surfaced during the final LTR, RTL, and period-switching checks.
+- Navigator search reduced the gallery to the File Upload scenario and exposed exactly one matching Inspect action.
+- Run visual sweep completed and reported the visible scenario count as passed.
+- Selecting a scenario moved directly into the Inspector.
+- Inspector error-state selection set `aria-pressed="true"`; split comparison set `aria-pressed="true"`; viewport, zoom, theme, density, radius, direction, state, and locale controls are live.
+- Comparison issues-only changed the switch to `data-state="checked"`; Run suite completed with a passed/flagged result; selecting a cell updates the review drawer; Open inspector returns to the chosen scenario.
+- Old opened the preserved legacy `Theme Test` screen inside the new shell.
+- Final in-app browser run at `2026-08-22T11:35:01.439Z` reported no console errors and no console warnings.
+- `npm run build` passed: 12 test files, 220 tests, TypeScript, Vite production build, docs/background/ownership checks, and bundle budget.
 
 ## Comparison history
 
-1. The first token-only pass used fixed 16px cells with 39 dashboard weeks, producing a small horizontal overflow at the reference width.
-2. The attempted overflow fix allowed columns to flex between 12px and the available width. That removed the scrollbar but produced rectangles such as 15.4 × 16 and was a P2 visual-consistency error.
-3. The correction locks both logical dimensions to `--bh-space-3xl-16` and declares a 1:1 aspect ratio. The dashboard fixture now uses the reference's 38-week span, and its logical end padding uses the existing 10px spacing token so all columns fit without squeezing or clipping.
-4. The post-fix focused comparison shows square cells in both the source and implementation. Desktop, narrow, RTL, and interactive period checks all preserve the square invariant.
+1. First implementation pass exposed a P1 semantic error in the Inspector state filmstrip: a thumbnail button contained Select and Button descendants. Browser evidence reported invalid nested `<button>` markup. The thumbnail was changed to a non-interactive article with a single accessible overlay button and a pointer-events-disabled preview. The targeted Vitest test and final browser log check show no console errors.
+2. The first visual comparison found a P2 Inspector proportion mismatch: the selected form filled too much horizontal space while rendering at 82% zoom, unlike the narrow 100% form canvas in the source. Form-like scenarios are now capped at 32rem and the default/reset zoom is 100%. Post-fix evidence: `inspector-comparison.png` and `inspector-focused-comparison.png`.
+3. The first comparison-board pass found a P2 density mismatch: each matrix cell had an outer rounded card plus an inner preview card, recreating a card-wall treatment absent from the source. Headers and rows now share a continuous bordered table grid; selection and issue state use inset emphasis rather than another card layer. Post-fix evidence: `compare-comparison.png` and `compare-focused-comparison.png`.
+4. The focused Inspector pass found a P2 Payout Threshold composition drift: value range, field naming, textarea width, and primary-action width differed from the source. The scenario now uses $2,500, a $50–$10,000 range, Preferred currency, Notes, a full-width textarea, and a full-width Save threshold action. The final focused comparison confirms the corrected composition.
+5. A P2 accessibility/polish issue in the Inspector category chips exposed a visible horizontal scrollbar. The scrolling behavior remains available while the scrollbar is visually suppressed. The final full-view Inspector capture shows the corrected treatment.
 
 ## Implementation checklist
 
-- Fixed component grid tracks and cells to one shared size token.
-- Removed the 12px minimum-width token and flexible `1fr` column behavior.
-- Matched the dashboard fixture to 38 weeks.
-- Verified standard and enlarged examples remain square.
-- Verified LTR, RTL, narrow overflow, period switching, registry packaging, token compliance, and production build.
+- Added `#test-lab-v2` and labeled the retained `#theme-test` route as Test Lab Old.
+- Implemented Navigator search, categories, live preview controls, scenario gallery, and sweep state.
+- Implemented Inspector selection, viewport, zoom, split, visual states, theme controls, accessibility summary, and baseline actions.
+- Implemented the comparison suite toolbar, state matrix, issues-only filtering, runnable results, selected-cell review, and review actions.
+- Preserved the original lab without modifying its component implementation.
+- Added route and cross-view integration coverage.
+- Completed source-to-implementation full-view and focused comparisons after fixing all P0/P1/P2 findings.
 
 ## Follow-up polish
 
-- None required for the square-cell correction.
+- P3: Miniature scenario screenshots could replace the Inspector list icons if denser visual recognition becomes more important than compact scanning.
 
 final result: passed
