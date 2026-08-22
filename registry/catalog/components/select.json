@@ -188,6 +188,7 @@
     "--bh-content-on-color",
     "--bh-content-subtle",
     "--bh-font-weight-semibold",
+    "--bh-icon-size-default",
     "--bh-icon-stroke-200",
     "--bh-icon-stroke-220",
     "--bh-interactive-checkbox-default",
