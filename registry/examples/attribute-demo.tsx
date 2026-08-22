@@ -54,7 +54,7 @@ export function AttributeDemo() {
           </AttributeItem>
           <AttributeItem label="Invoice">
             <span className="inline-flex min-w-0 items-center gap-[var(--bh-space-md-8)]">
-              <PaperclipIcon className="size-[var(--bh-space-4xl-20)] shrink-0 text-[var(--bh-content-muted)]" />
+              <PaperclipIcon className="m-[var(--bh-icon-slot-inset-default)] size-[var(--bh-icon-size-default)] shrink-0 text-[var(--bh-content-muted)]" />
               INV-2024-00123.pdf
             </span>
           </AttributeItem>

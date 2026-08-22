@@ -183,7 +183,7 @@ const iconsCode = `<AttributeList labelWidth="132px">
   <AttributeItem
     label={
       <span className="inline-flex items-center gap-[var(--bh-space-md-8)]">
-        <MapPinIcon className="size-[var(--bh-space-4xl-20)]" />
+        <MapPinIcon className="m-[var(--bh-icon-slot-inset-default)] size-[var(--bh-icon-size-default)]" />
         Location
       </span>
     }
@@ -193,7 +193,7 @@ const iconsCode = `<AttributeList labelWidth="132px">
   <AttributeItem
     label={
       <span className="inline-flex items-center gap-[var(--bh-space-md-8)]">
-        <GlobeIcon className="size-[var(--bh-space-4xl-20)]" />
+        <GlobeIcon className="m-[var(--bh-icon-slot-inset-default)] size-[var(--bh-icon-size-default)]" />
         Website
       </span>
     }
@@ -209,7 +209,7 @@ const attachmentsCode = `<AttributeCard>
       <div className="w-full overflow-hidden rounded-[var(--bh-radius-lg-8)] border border-[var(--bh-border-subtle)]">
         <div className="flex items-center justify-between gap-[var(--bh-space-xl-12)] px-[var(--bh-space-lg-10)] py-[var(--bh-space-md-8)]">
           <span className="flex min-w-0 items-center gap-[var(--bh-space-md-8)]">
-            <PaperclipIcon aria-hidden="true" className="size-[var(--bh-space-4xl-20)] shrink-0" />
+            <PaperclipIcon aria-hidden="true" className="m-[var(--bh-icon-slot-inset-default)] size-[var(--bh-icon-size-default)] shrink-0" />
             <span className="min-w-0 truncate">file-name.pdf</span>
           </span>
           <a href="#attribute">Download</a>
@@ -561,7 +561,7 @@ function IconAttributeCard() {
         <AttributeItem
           label={
             <span className="inline-flex items-center gap-[var(--bh-space-md-8)]">
-              <MapPinIcon className="size-[var(--bh-space-4xl-20)]" />
+              <MapPinIcon className="m-[var(--bh-icon-slot-inset-default)] size-[var(--bh-icon-size-default)]" />
               Location
             </span>
           }
@@ -571,7 +571,7 @@ function IconAttributeCard() {
         <AttributeItem
           label={
             <span className="inline-flex items-center gap-[var(--bh-space-md-8)]">
-              <GlobeIcon className="size-[var(--bh-space-4xl-20)]" />
+              <GlobeIcon className="m-[var(--bh-icon-slot-inset-default)] size-[var(--bh-icon-size-default)]" />
               Website
             </span>
           }
@@ -581,7 +581,7 @@ function IconAttributeCard() {
         <AttributeItem
           label={
             <span className="inline-flex items-center gap-[var(--bh-space-md-8)]">
-              <FileTextIcon className="size-[var(--bh-space-4xl-20)]" />
+              <FileTextIcon className="m-[var(--bh-icon-slot-inset-default)] size-[var(--bh-icon-size-default)]" />
               Support
             </span>
           }
@@ -619,7 +619,7 @@ function FileRow({ name }: { name: string }) {
     <span className="flex min-w-0 items-center gap-[var(--bh-space-md-8)]">
       <PaperclipIcon
         aria-hidden="true"
-        className="size-[var(--bh-space-4xl-20)] shrink-0 text-[var(--bh-content-muted)]"
+        className="m-[var(--bh-icon-slot-inset-default)] size-[var(--bh-icon-size-default)] shrink-0 text-[var(--bh-content-muted)]"
       />
       <span className="min-w-0 truncate">{name}</span>
     </span>
