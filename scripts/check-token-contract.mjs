@@ -298,6 +298,66 @@ function assertAdaptiveSystemModes(css, failures) {
   );
 }
 
+function assertDefaultIconGeometry(tokens, failures) {
+  const system = tokens.cssVariables?.system ?? {};
+  const components = tokens.cssVariables?.components ?? {};
+  const expectedSystemValues = {
+    "--bh-icon-size-default": "18px",
+    "--bh-icon-slot-inset-default":
+      "calc((var(--bh-icon-slot-size-default) - var(--bh-icon-size-default)) / 2)",
+    "--bh-icon-slot-size-default": "var(--bh-space-4xl-20)",
+  };
+  const defaultGlyphAliases = [
+    "--bh-alert-icon-size",
+    "--bh-avatar-icon-size-lg",
+    "--bh-avatar-icon-size-md",
+    "--bh-button-group-icon-size",
+    "--bh-button-icon-size",
+    "--bh-date-nav-icon-size",
+    "--bh-date-trigger-icon-size",
+    "--bh-item-icon-size",
+    "--bh-menu-leading-icon-size",
+    "--bh-pagination-icon-size",
+    "--bh-sidebar-icon-size",
+    "--bh-sidebar-icon-size-collapsed",
+  ];
+  const defaultSlotAliases = [
+    "--bh-alert-icon-slot-size",
+    "--bh-button-group-icon-slot-size",
+    "--bh-button-icon-slot-size",
+    "--bh-date-nav-icon-slot-size",
+    "--bh-date-trigger-icon-slot-size",
+    "--bh-item-icon-slot-size",
+    "--bh-menu-leading-icon-slot-size",
+    "--bh-pagination-icon-slot-size",
+    "--bh-sidebar-icon-slot-size",
+  ];
+
+  for (const [name, expectedValue] of Object.entries(expectedSystemValues)) {
+    assert(
+      system[name]?.value === expectedValue,
+      `Default icon geometry token ${name} must resolve to ${expectedValue}`,
+      failures,
+    );
+  }
+
+  for (const name of defaultGlyphAliases) {
+    assert(
+      components[name]?.value === "var(--bh-icon-size-default)",
+      `Default icon glyph alias ${name} must resolve through --bh-icon-size-default`,
+      failures,
+    );
+  }
+
+  for (const name of defaultSlotAliases) {
+    assert(
+      components[name]?.value === "var(--bh-icon-slot-size-default)",
+      `Default icon slot alias ${name} must resolve through --bh-icon-slot-size-default`,
+      failures,
+    );
+  }
+}
+
 const tokens = readJson(tokensPath);
 const css = readFileSync(cssPath, "utf8");
 const failures = [];
@@ -313,6 +373,7 @@ assertCustomPropertyClosure(css, failures);
 assertNoKnownTypos(css, failures);
 assertNoRetiredThemeSelectors(css, failures);
 assertAdaptiveSystemModes(css, failures);
+assertDefaultIconGeometry(tokens, failures);
 
 if (failures.length > 0) {
   console.error("Token contract check failed:");
