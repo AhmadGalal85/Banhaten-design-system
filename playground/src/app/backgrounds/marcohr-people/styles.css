@@ -378,7 +378,7 @@
   --bh-button-gap: var(--bh-space-sm-6);
   --bh-button-sm-padding-x: var(--bh-space-md-8);
   --bh-button-sm-padding-y: 0px;
-  --bh-button-icon-size: var(--bh-space-4xl-20);
+  --bh-button-icon-size: var(--bh-icon-size-default);
   --bh-button-icon-offset: 0px;
   --bh-button-label-padding-x: 0px;
   --bh-text-button-font-size: var(--bh-text-body-xs-medium-font-size);
