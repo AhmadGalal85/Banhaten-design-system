@@ -104,6 +104,7 @@
     "--bh-font-weight-medium",
     "--bh-font-weight-regular",
     "--bh-font-weight-semibold",
+    "--bh-icon-size-default",
     "--bh-icon-stroke-200",
     "--bh-icon-stroke-220",
     "--bh-radius-2xl-12",
@@ -142,6 +143,6 @@
     "--bh-text-body-xs-regular-line-height",
     "--bh-underline-offset-default",
     "--shadow-component-default",
-    "--shadow-xs"
+    "--shadow-sm"
   ]
 }

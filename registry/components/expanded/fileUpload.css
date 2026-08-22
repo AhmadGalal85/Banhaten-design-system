@@ -195,7 +195,7 @@
   --ds-file-upload-row-border: var(--bh-border-danger-strong);
   --ds-file-upload-row-shadow:
     inset 0px 0px 0px var(--bh-border-width-default) var(--ds-file-upload-row-border),
-    var(--shadow-xs);
+    var(--shadow-sm);
 }
 
 .ds-file-upload-row__content {
@@ -442,8 +442,8 @@
 }
 
 .ds-file-upload-row__action svg {
-  width: var(--bh-space-4xl-20);
-  height: var(--bh-space-4xl-20);
+  width: var(--bh-icon-size-default);
+  height: var(--bh-icon-size-default);
 }
 
 .ds-file-upload:dir(rtl) {
