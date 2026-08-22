@@ -216,7 +216,7 @@
 
 :root {
   --bh-font-family-english: "Inter";
-  --bh-font-family-arabic: "KO Sans";
+  --bh-font-family-arabic: "Noto Sans Arabic";
   --bh-font-family-fallback: sans-serif;
   --bh-font-family: var(--bh-font-family-english), var(--bh-font-family-arabic), var(--bh-font-family-fallback);
   --font-sans: var(--bh-font-family);
@@ -251,6 +251,10 @@
 
 :root[data-arabic-font="ko-sans"] {
   --bh-font-family-arabic: "KO Sans";
+}
+
+:root[data-arabic-font="noto-sans-arabic"] {
+  --bh-font-family-arabic: "Noto Sans Arabic";
 }
 
 :root[data-arabic-font="palestine"] {

@@ -7,6 +7,7 @@ export type ArabicFont =
   | "ibm-plex-sans-arabic"
   | "ko-gali-modern"
   | "ko-sans"
+  | "noto-sans-arabic"
   | "palestine"
   | "rubik"
   | "tajawal"
