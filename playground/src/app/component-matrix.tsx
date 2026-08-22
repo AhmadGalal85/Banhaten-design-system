@@ -2017,7 +2017,7 @@ function ListPreviewIconFrame({
       {Icon ? (
         <Icon
           aria-hidden="true"
-          className="size-[var(--bh-space-4xl-20)]"
+          className="m-[var(--bh-icon-slot-inset-default)] size-[var(--bh-icon-size-default)]"
         />
       ) : null}
     </span>

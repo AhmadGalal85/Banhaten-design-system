@@ -411,7 +411,10 @@ const progressAlternatives: DocAlternative[] = [
       <div className="grid w-full max-w-md gap-4 rounded-lg border border-border bg-background p-4">
         <div className="flex items-center gap-3">
           <span className="grid size-10 shrink-0 place-items-center rounded-md border border-border bg-card text-muted-foreground">
-            <UploadCloudIcon className="size-5" aria-hidden="true" />
+            <UploadCloudIcon
+              aria-hidden="true"
+              className="m-[var(--bh-icon-slot-inset-default)] size-[var(--bh-icon-size-default)]"
+            />
           </span>
           <div className="min-w-0">
             <h3 className="text-sm font-semibold">Upload Progress</h3>

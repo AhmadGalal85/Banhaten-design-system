@@ -207,7 +207,9 @@ export function IconExplorer() {
       <aside className="icons-sidebar">
         <div className="icons-sidebar__header">
           <span className="icons-mark">
-            <Icon name="lucide:boxes" size={20} />
+            <span className="inline-flex size-[var(--bh-icon-slot-size-default)] items-center justify-center">
+              <Icon name="lucide:boxes" size={18} />
+            </span>
           </span>
           <div>
             <h1>Icons</h1>

@@ -978,7 +978,10 @@ function SideNavigationCard() {
                   )}
                   key={item}
                 >
-                  <PanelLeftIcon aria-hidden="true" className="size-5 shrink-0 stroke-[1.8]" />
+                  <PanelLeftIcon
+                    aria-hidden="true"
+                    className="m-[var(--bh-icon-slot-inset-default)] size-[var(--bh-icon-size-default)] shrink-0 stroke-[1.8]"
+                  />
                   <span className="min-w-0 truncate">{item}</span>
                 </span>
               ))}
