@@ -223,6 +223,9 @@ const TypographyPage = React.lazy(async () => ({
 const ThemeLabPage = React.lazy(async () => ({
   default: (await import("./theme-lab")).ThemeLabPage,
 }))
+const TestLabV2Page = React.lazy(async () => ({
+  default: (await import("./test-lab-v2")).TestLabV2Page,
+}))
 const ThemeTestPage = React.lazy(async () => ({
   default: (await import("./theme-test")).ThemeTestPage,
 }))
@@ -252,6 +255,7 @@ const staticPageRoutes = {
   themes: ({ brandTheme, tokens }) => (
     <ThemesPage activeTheme={brandTheme} tokens={tokens} />
   ),
+  "test-lab-v2": () => <TestLabV2Page />,
   "theme-test": () => <ThemeTestPage />,
   "theme-lab": () => <ThemeLabPage />,
   typography: ({ tokens }) => <TypographyPage tokens={tokens} />,
