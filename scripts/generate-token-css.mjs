@@ -213,7 +213,7 @@ function readAuthoredUtilities(filePath) {
 }
 
 function generateCss(tokens, authoredUtilities) {
-  const defaultTheme = tokens.cssContract?.defaultTheme ?? "blue"
+  const defaultTheme = tokens.cssContract?.defaultTheme ?? "gray"
   const defaultRadius = tokens.cssContract?.defaultRadius ?? "default"
   const themes = themeNames(tokens)
   const rootSelector = `:root,\n[data-theme="${defaultTheme}"]`

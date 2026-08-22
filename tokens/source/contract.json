@@ -24,7 +24,7 @@
       },
       "notes": [
         "Yellow remains in the historical source archive but is intentionally retired from the supported theme modes.",
-        "The default blue brand theme intentionally composes with the gray neutral scale so product surfaces stay achromatic while brand actions stay blue.",
+        "The default gray brand theme keeps both product surfaces and brand actions monochrome; blue remains available as an alternate brand theme.",
         "Green and teal dark brand values preserve their reviewed values and use explicit derived aliases where the upstream palette alias was not value-accurate."
       ]
     },
@@ -59,7 +59,7 @@
         "arabic": "\"IBM Plex Sans Arabic\"",
         "fallback": "sans-serif"
       },
-      "defaultTheme": "blue",
+      "defaultTheme": "gray",
       "defaultNeutralTheme": "gray",
       "defaultRadius": "default",
       "shadcnAliases": {

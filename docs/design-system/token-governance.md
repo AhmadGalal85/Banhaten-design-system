@@ -29,14 +29,13 @@ that authored CSS source.
 
 The generator emits the complete default-theme graph once, then emits only declarations whose values differ for each alternate theme. Dark mode and alternate themes inherit unchanged scoped aliases through the cascade. This keeps the live graph auditable without duplicating identical declarations.
 
-The default appearance deliberately composes two concerns: `blue` owns brand
-roles and `gray` owns the neutral ramp. As a result, default product surfaces
-are achromatic, while links, focus states, and primary actions remain blue.
-`cssContract.defaultTheme` and `cssContract.defaultNeutralTheme` record that
-composition. `npm run tokens:build` synchronizes it into the authored default
-theme and semantic color-mode values before compiling the public artifacts.
-Alternate brand themes keep their reviewed neutral ramps unless their source is
-explicitly changed.
+The default appearance uses `gray` for both brand roles and the neutral ramp.
+As a result, product surfaces, links, focus states, and primary actions are
+monochrome by default. `cssContract.defaultTheme` and
+`cssContract.defaultNeutralTheme` record that composition. `npm run
+tokens:build` synchronizes it into the authored default theme and semantic
+color-mode values before compiling the public artifacts. Alternate brand themes
+keep their reviewed neutral ramps unless their source is explicitly changed.
 
 Color values are design-owned. The generated Color Contrast page reports failing combinations and recommendations, but automation must not silently change source colors. A color change requires an explicit design review and regeneration of the contrast baseline.
 

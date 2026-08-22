@@ -144,7 +144,7 @@ export function getInitialBrandTheme(): BrandTheme {
 
   return brandThemes.some((theme) => theme.id === brandTheme)
     ? (brandTheme as BrandTheme)
-    : "blue"
+    : "gray"
 }
 
 export function getInitialRadiusMode(): RadiusMode {

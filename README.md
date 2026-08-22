@@ -109,10 +109,10 @@ Token modes:
 - Radius mode: `default`, `rounded`, `sharp`.
 - Direction: inherited LTR or RTL, with component-level `dir` support where needed.
 
-The default appearance is the `blue` brand theme composed with the achromatic
-`gray` neutral scale. This keeps page, card, border, and muted surfaces neutral
-while links, focus states, and primary actions remain blue. The `gray` theme is
-still a separate monochrome brand option; it changes the brand roles as well.
+The default appearance is the monochrome `gray` brand theme. It keeps page,
+card, border, and muted surfaces neutral while applying gray to links, focus
+states, and primary actions as well. `blue` remains available as an alternate
+brand theme.
 
 Example:
 

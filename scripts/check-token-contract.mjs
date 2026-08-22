@@ -139,7 +139,7 @@ function scopedAliasDeclarations(tokens) {
 
 function assertThemeScopedShadcnAliases(tokens, css, failures) {
   const aliases = scopedAliasDeclarations(tokens);
-  const defaultTheme = tokens.cssContract?.defaultTheme ?? "blue";
+  const defaultTheme = tokens.cssContract?.defaultTheme ?? "gray";
 
   const inheritanceRoots = [
     `:root,\n[data-theme="${defaultTheme}"]`,
@@ -199,7 +199,7 @@ function assertTokenVariables(tokens, css, failures) {
 }
 
 function assertComponentAliases(tokens, css, failures) {
-  const defaultTheme = tokens.cssContract?.defaultTheme ?? "blue";
+  const defaultTheme = tokens.cssContract?.defaultTheme ?? "gray";
   const rootSelector = `:root,\n[data-theme="${defaultTheme}"]`;
   const body = ruleBody(css, rootSelector);
 
