@@ -65,6 +65,8 @@
     "--bh-border-subtle",
     "--bh-content-default",
     "--bh-content-subtle",
+    "--bh-icon-size-default",
+    "--bh-icon-slot-size-default",
     "--bh-radius-2xl-12",
     "--bh-radius-full",
     "--bh-radius-lg-8",
