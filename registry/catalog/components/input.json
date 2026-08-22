@@ -47,7 +47,7 @@
     "leadingIcon": {
       "type": "React.ReactNode | false",
       "default": null,
-      "description": "Supplies and enables a custom leading icon; false always removes the leading slot."
+      "description": "Supplies and enables a custom 16px glyph inside the shared 20px leading slot; false always removes the slot."
     },
     "hasInformationIcon": {
       "type": "boolean",
@@ -73,12 +73,12 @@
     "shortcutKeys": {
       "type": "readonly string[]",
       "default": "Mod,K",
-      "description": "Renders the shortcut kind with shared Kbd keycaps. Use Mod for a platform-aware primary modifier."
+      "description": "Renders the shortcut kind as one compact platform-aware Shortcut chip. Use Mod for the primary modifier."
     },
     "shortcut": {
       "type": "React.ReactNode",
       "default": null,
-      "description": "Deprecated single-keycap escape hatch. Prefer shortcutKeys for a structured shortcut chord.",
+      "description": "Deprecated compact-chip content escape hatch. Prefer shortcutKeys for a structured platform-aware chord.",
       "deprecated": true
     }
   },
@@ -125,7 +125,7 @@
   ],
   "recommendedFor": [
     "Text, email, URL, number, and other native text-entry controls",
-    "Search fields when composed with an explicit search icon and shared shortcut keycaps"
+    "Search fields composed with a 16px search glyph in the shared 20px icon slot and a compact Shortcut chip"
   ],
   "avoidWhen": [
     "Calendar date or date-range selection; use DatePicker or DateRangePicker",
@@ -175,6 +175,7 @@
     "--bh-input-content-gap",
     "--bh-input-helper-gap",
     "--bh-input-icon-size",
+    "--bh-input-icon-slot-size",
     "--bh-input-info-icon-size",
     "--bh-input-inline-gap",
     "--bh-input-inline-tags-gap",

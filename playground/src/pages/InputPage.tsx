@@ -382,7 +382,7 @@ const inputAlternatives: DocAlternative[] = [
     id: "icons",
     title: "Optional icons and shortcut",
     description:
-      "Custom icon nodes enable their slots, semantic booleans request the at-sign or information affordance explicitly, and shortcutKeys renders shared platform-aware keycaps.",
+      "Custom icon nodes enable their 20px slots, semantic booleans request the at-sign or information affordance explicitly, and shortcutKeys renders one compact platform-aware shortcut chip.",
     code: iconsCode,
     children: (
       <div className="grid w-full gap-5 sm:grid-cols-2">
