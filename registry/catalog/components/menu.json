@@ -151,6 +151,7 @@
     "--bh-menu-item-slot-gap",
     "--bh-menu-label-padding-x",
     "--bh-menu-leading-icon-size",
+    "--bh-menu-leading-icon-slot-size",
     "--bh-menu-padding-y",
     "--bh-menu-progress-gap",
     "--bh-menu-progress-height",

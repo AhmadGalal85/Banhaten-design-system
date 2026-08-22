@@ -123,7 +123,11 @@
     },
     "--bh-menu-leading-icon-size": {
       "type": "alias",
-      "value": "var(--bh-space-4xl-20)"
+      "value": "var(--bh-icon-size-default)"
+    },
+    "--bh-menu-leading-icon-slot-size": {
+      "type": "alias",
+      "value": "var(--bh-icon-slot-size-default)"
     },
     "--bh-menu-padding-y": {
       "type": "alias",
