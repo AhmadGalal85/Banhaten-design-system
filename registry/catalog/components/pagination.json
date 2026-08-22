@@ -79,6 +79,7 @@
     "--bh-pagination-control-text-rtl-padding-x",
     "--bh-pagination-font-size",
     "--bh-pagination-icon-size",
+    "--bh-pagination-icon-slot-size",
     "--bh-pagination-item-size",
     "--bh-pagination-label-font-weight",
     "--bh-pagination-letter-spacing",

@@ -94,7 +94,11 @@
     },
     "--bh-pagination-icon-size": {
       "type": "alias",
-      "value": "var(--bh-space-4xl-20)"
+      "value": "var(--bh-icon-size-default)"
+    },
+    "--bh-pagination-icon-slot-size": {
+      "type": "alias",
+      "value": "var(--bh-icon-slot-size-default)"
     },
     "--bh-pagination-item-size": {
       "type": "alias",
