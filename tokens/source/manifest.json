@@ -131,7 +131,7 @@
         "foundations/effects/shared.json",
         "components/date-picker/effects.json",
         "components/input/effects.json",
-        "foundations/effects/elevation-part-1.json",
+        "foundations/effects/elevation.json",
         "components/menu/effects.json",
         "components/pagination/effects.json",
         "components/popover/effects.json",
@@ -141,10 +141,8 @@
         "components/select/effects.json",
         "components/sidebar/effects.json",
         "components/slider/effects.json",
-        "foundations/effects/elevation-part-2.json",
         "components/social-button/effects.json",
-        "components/textarea/effects.json",
-        "foundations/effects/elevation-part-3.json"
+        "components/textarea/effects.json"
       ]
     },
     {
@@ -198,7 +196,8 @@
         "effects"
       ],
       "overrides": [
-        "foundations/effects/shared-dark.json"
+        "foundations/effects/shared-dark.json",
+        "foundations/effects/elevation-dark.json"
       ]
     },
     {

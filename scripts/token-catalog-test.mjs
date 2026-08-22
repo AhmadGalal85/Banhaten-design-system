@@ -57,43 +57,94 @@ assert.equal(
 )
 assert.deepEqual(
   partitionSharedEntries(effects, darkEffects),
-  { exact: 39, overridden: 3 },
-  "dark effects must project 39 exact effects and explicitly override 3",
+  { exact: 34, overridden: 10 },
+  "dark effects must project 34 exact effects and explicitly override 10",
 )
 
-const figmaShadowScale = {
+const figmaLightElevationScale = {
   "--shadow-xs": {
     type: "shadow",
-    value: "0px 1px 2px 0px rgb(15 17 20 / 0.06)",
+    value:
+      "0px 0px 0px 1px rgb(0 0 0 / 0.06), inset 0px 0px 0px 1px rgb(255 255 255 / 0)",
   },
   "--shadow-sm": {
     type: "shadow",
-    value: "0px 1px 3px 0px rgb(15 17 20 / 0.1)",
+    value:
+      "0px 0px 0px 1px rgb(0 0 0 / 0.06), 0px 1px 1px -0.5px rgb(0 0 0 / 0.06), inset 0px 1px 0px 0px rgb(255 255 255 / 0), inset 0px 0px 0px 1px rgb(255 255 255 / 0)",
   },
   "--shadow-md": {
     type: "shadow",
-    value: "0px 1.75px 4px -1px rgb(15 17 20 / 0.1)",
+    value:
+      "0px 0px 0px 1px rgb(0 0 0 / 0.06), 0px 1px 1px -0.5px rgb(0 0 0 / 0.06), 0px 3px 3px -1.5px rgb(0 0 0 / 0.06), inset 0px 1px 0px 0px rgb(255 255 255 / 0), inset 0px 0px 0px 1px rgb(255 255 255 / 0)",
   },
   "--shadow-lg": {
     type: "shadow",
     value:
-      "0px 10px 16px -3px rgb(15 17 20 / 0.06), 0px 4px 6px -2px rgb(15 17 20 / 0.04)",
+      "0px 0px 0px 1px rgb(0 0 0 / 0.06), 0px 1px 1px -0.5px rgb(0 0 0 / 0.06), 0px 3px 3px -1.5px rgb(0 0 0 / 0.06), 0px 6px 6px -3px rgb(0 0 0 / 0.06), inset 0px 1px 0px 0px rgb(255 255 255 / 0), inset 0px 0px 0px 1px rgb(255 255 255 / 0)",
   },
   "--shadow-xl": {
     type: "shadow",
     value:
-      "0px 20px 25px -5px rgb(15 17 20 / 0.08), 0px 10px 10px -5px rgb(15 17 20 / 0.06)",
+      "0px 0px 0px 1px rgb(0 0 0 / 0.06), 0px 1px 1px -0.5px rgb(0 0 0 / 0.06), 0px 3px 3px -1.5px rgb(0 0 0 / 0.06), 0px 6px 6px -3px rgb(0 0 0 / 0.06), 0px 12px 12px -6px rgb(0 0 0 / 0.06), inset 0px 1px 0px 0px rgb(255 255 255 / 0), inset 0px 0px 0px 1px rgb(255 255 255 / 0)",
+  },
+  "--shadow-2xl": {
+    type: "shadow",
+    value:
+      "0px 0px 0px 1px rgb(0 0 0 / 0.06), 0px 1px 1px -0.5px rgb(0 0 0 / 0.06), 0px 3px 3px -1.5px rgb(0 0 0 / 0.06), 0px 6px 6px -3px rgb(0 0 0 / 0.06), 0px 12px 12px -6px rgb(0 0 0 / 0.06), 0px 24px 24px -12px rgb(0 0 0 / 0.06), inset 0px 1px 0px 0px rgb(255 255 255 / 0), inset 0px 0px 0px 1px rgb(255 255 255 / 0)",
+  },
+  "--shadow-3xl": {
+    type: "shadow",
+    value:
+      "0px 0px 0px 1px rgb(0 0 0 / 0.06), 0px 1px 1px -0.5px rgb(0 0 0 / 0.06), 0px 3px 3px -1.5px rgb(0 0 0 / 0.06), 0px 6px 6px -3px rgb(0 0 0 / 0.06), 0px 12px 12px -6px rgb(0 0 0 / 0.06), 0px 24px 24px -12px rgb(0 0 0 / 0.06), 0px 48px 48px -24px rgb(0 0 0 / 0.06), inset 0px 1px 0px 0px rgb(255 255 255 / 0), inset 0px 0px 0px 1px rgb(255 255 255 / 0)",
   },
 }
 assert.deepEqual(
-  pickEntries(effects, Object.keys(figmaShadowScale)),
-  figmaShadowScale,
-  "light effects must retain the reviewed Figma Shadow/xs through Shadow/xl recipes",
+  pickEntries(effects, Object.keys(figmaLightElevationScale)),
+  figmaLightElevationScale,
+  "light effects must retain Figma elevation/01 through elevation/07 exactly",
 )
+
+const figmaDarkElevationScale = {
+  "--shadow-xs": {
+    type: "shadow",
+    value:
+      "0px 0px 0px 1px rgb(0 0 0 / 0), inset 0px 0px 0px 1px rgb(255 255 255 / 0.04)",
+  },
+  "--shadow-sm": {
+    type: "shadow",
+    value:
+      "0px 0px 0px 1px rgb(0 0 0 / 0), 0px 1px 1px -0.5px rgb(0 0 0 / 0.18), inset 0px 1px 0px 0px rgb(255 255 255 / 0.04), inset 0px 0px 0px 1px rgb(255 255 255 / 0.04)",
+  },
+  "--shadow-md": {
+    type: "shadow",
+    value:
+      "0px 0px 0px 1px rgb(0 0 0 / 0.16), 0px 1px 1px -0.5px rgb(0 0 0 / 0.18), 0px 3px 3px -1.5px rgb(0 0 0 / 0.18), inset 0px 1px 0px 0px rgb(255 255 255 / 0.06), inset 0px 0px 0px 1px rgb(255 255 255 / 0.04)",
+  },
+  "--shadow-lg": {
+    type: "shadow",
+    value:
+      "0px 0px 0px 1px rgb(0 0 0 / 0.16), 0px 1px 1px -0.5px rgb(0 0 0 / 0.18), 0px 3px 3px -1.5px rgb(0 0 0 / 0.18), 0px 6px 6px -3px rgb(0 0 0 / 0.18), inset 0px 1px 0px 0px rgb(255 255 255 / 0.06), inset 0px 0px 0px 1px rgb(255 255 255 / 0.04)",
+  },
+  "--shadow-xl": {
+    type: "shadow",
+    value:
+      "0px 0px 0px 1px rgb(0 0 0 / 0.16), 0px 1px 1px -0.5px rgb(0 0 0 / 0.18), 0px 3px 3px -1.5px rgb(0 0 0 / 0.18), 0px 6px 6px -3px rgb(0 0 0 / 0.18), 0px 12px 12px -6px rgb(0 0 0 / 0.18), inset 0px 1px 0px 0px rgb(255 255 255 / 0.08), inset 0px 0px 0px 1px rgb(255 255 255 / 0.04)",
+  },
+  "--shadow-2xl": {
+    type: "shadow",
+    value:
+      "0px 0px 0px 1px rgb(0 0 0 / 0.16), 0px 1px 1px -0.5px rgb(0 0 0 / 0.18), 0px 3px 3px -1.5px rgb(0 0 0 / 0.18), 0px 6px 6px -3px rgb(0 0 0 / 0.18), 0px 12px 12px -6px rgb(0 0 0 / 0.18), 0px 24px 24px -12px rgb(0 0 0 / 0.18), inset 0px 1px 0px 0px rgb(255 255 255 / 0.08), inset 0px 0px 0px 1px rgb(255 255 255 / 0.06)",
+  },
+  "--shadow-3xl": {
+    type: "shadow",
+    value:
+      "0px 0px 0px 1px rgb(0 0 0 / 0.2), 0px 1px 1px -0.5px rgb(0 0 0 / 0.18), 0px 3px 3px -1.5px rgb(0 0 0 / 0.18), 0px 6px 6px -3px rgb(0 0 0 / 0.18), 0px 12px 12px -6px rgb(0 0 0 / 0.18), 0px 24px 24px -12px rgb(0 0 0 / 0.18), 0px 48px 48px -24px rgb(0 0 0 / 0.18), inset 0px 1px 0px 0px rgb(255 255 255 / 0.11), inset 0px 0px 0px 1px rgb(255 255 255 / 0.06)",
+  },
+}
 assert.deepEqual(
-  pickEntries(darkEffects, Object.keys(figmaShadowScale)),
-  figmaShadowScale,
-  "dark effects must inherit the mode-independent Figma shadow scale unchanged",
+  pickEntries(darkEffects, Object.keys(figmaDarkElevationScale)),
+  figmaDarkElevationScale,
+  "dark effects must retain Figma's bound elevation color variables exactly",
 )
 
 const figmaShadowConsumers = {
@@ -171,7 +222,7 @@ for (const contract of componentShadowContracts) {
 }
 
 const uncontrolledShadowUtilityPattern =
-  /(?<![-\w])shadow-(?:sm|md|lg|xl|2xl)(?![-\w])/
+  /(?<![-\w])shadow-(?:sm|md|lg|xl|2xl|3xl)(?![-\w])/
 const uncontrolledShadowUtilities = []
 for (const sourceRoot of [
   path.join(repoRoot, "playground", "src"),

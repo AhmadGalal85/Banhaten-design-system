@@ -115,7 +115,7 @@
         "--ring": "--bh-border-focus",
         "--danger-ring": "--bh-border-focus-danger"
       },
-      "shadowTokens": "none; no effect/shadow tokens were present in the provided zip sources"
+      "shadowTokens": "Figma elevation/01 through elevation/07 are published as --shadow-xs through --shadow-3xl with exact light and dark color-variable resolutions; no effect tokens were present in the provided zip archives"
     }
   }
 }

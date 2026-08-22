@@ -15,10 +15,12 @@ Each JSON fragment declares one `owner` and one canonical `values` map. An
 optional `projections` object marks all (`true`) or selected owned keys for a
 derived output map. `scopedAliases` is derived from component and effect
 projections. `darkEffects` is derived from effect projections, with only three
-genuinely different dark component effects kept as an authored override
-fragment. The five Figma shadow-scale values are mode-independent and project
-unchanged into dark mode. The published aggregate may therefore repeat values
-for consumers, but those values have one authored owner.
+genuinely different dark component effects and seven mode-aware Figma elevation
+recipes kept as authored override fragments. The `--shadow-xs` through
+`--shadow-3xl` scale mirrors Figma `elevation/01` through `elevation/07`; its
+geometry is shared while its bound drop, ring, and highlight colors differ by
+mode. The published aggregate may therefore repeat projected values for
+consumers, but those values have one authored owner.
 
 The compiler rejects duplicate keys within a map and any cross-map collision
 that does not share explicit projection lineage. It also rejects unreferenced

@@ -66,38 +66,52 @@ type ShadowFamily = {
 const tokenCatalog = tokenCatalogJson as unknown as BanhatenTokenCatalog
 const shadowFamilies: readonly ShadowFamily[] = [
   {
-    group: "Shadow",
-    title: "xs",
+    group: "Elevation",
+    title: "xs · Elevation 01",
     token: "--shadow-xs",
-    usage: "Compact elevation used by small raised details and file-upload error surfaces.",
+    usage: "Flat surfaces that need only the ambient ring defined by Figma elevation/01.",
     preview: "surface",
   },
   {
-    group: "Shadow",
-    title: "sm",
+    group: "Elevation",
+    title: "sm · Elevation 02",
     token: "--shadow-sm",
-    usage: "Low elevation for quiet cards, panels, and staged content surfaces.",
+    usage: "Subtle lift for inner cards, inset panels, and compact raised details.",
     preview: "surface",
   },
   {
-    group: "Shadow",
-    title: "md",
+    group: "Elevation",
+    title: "md · Elevation 03",
     token: "--shadow-md",
-    usage: "Detached-control elevation used by slider and toggle handles and floating banners.",
+    usage: "Card and surface elevation, including detached slider and toggle handles.",
     preview: "surface",
   },
   {
-    group: "Shadow",
-    title: "lg",
+    group: "Elevation",
+    title: "lg · Elevation 04",
     token: "--shadow-lg",
-    usage: "Overlay elevation for menus, tooltips, date surfaces, and dialogs.",
+    usage: "Popover and dropdown elevation for menus, tooltips, and date surfaces.",
     preview: "surface",
   },
   {
-    group: "Shadow",
-    title: "xl",
+    group: "Elevation",
+    title: "xl · Elevation 05",
     token: "--shadow-xl",
-    usage: "Maximum elevation reserved for future surfaces that need more separation than dialogs.",
+    usage: "Sticky and floating surfaces such as detached banners.",
+    preview: "surface",
+  },
+  {
+    group: "Elevation",
+    title: "2xl · Elevation 06",
+    token: "--shadow-2xl",
+    usage: "Modal and dialog elevation.",
+    preview: "surface",
+  },
+  {
+    group: "Elevation",
+    title: "3xl · Elevation 07",
+    token: "--shadow-3xl",
+    usage: "Maximum depth for full-overlay surfaces.",
     preview: "surface",
   },
   {
@@ -259,42 +273,42 @@ const shadowFamilies: readonly ShadowFamily[] = [
     group: "Overlay Surfaces",
     title: "Menu",
     token: "--shadow-menu",
-    usage: "Menu surface stroke stacked with the large Figma shadow.",
+    usage: "Menu surface stroke stacked with Figma elevation/04.",
     preview: "menu",
   },
   {
     group: "Overlay Surfaces",
     title: "Popover",
     token: "--shadow-popover",
-    usage: "Popover surface stroke stacked with the large Figma shadow.",
+    usage: "Popover surface stroke stacked with Figma elevation/04.",
     preview: "menu",
   },
   {
     group: "Overlay Surfaces",
     title: "Select menu",
     token: "--shadow-select-menu",
-    usage: "Select dropdown menu stroke stacked with the large Figma shadow.",
+    usage: "Select dropdown menu stroke stacked with Figma elevation/04.",
     preview: "menu",
   },
   {
     group: "Overlay Surfaces",
     title: "Date surface",
     token: "--shadow-date-surface",
-    usage: "Date picker popover surface stroke stacked with the large Figma shadow.",
+    usage: "Date picker popover surface stroke stacked with Figma elevation/04.",
     preview: "menu",
   },
   {
     group: "Overlay Surfaces",
     title: "Slider tooltip",
     token: "--shadow-slider-tooltip",
-    usage: "Slider value tooltip elevation using the large Figma shadow.",
+    usage: "Slider value tooltip using Figma elevation/04.",
     preview: "menu",
   },
   {
     group: "Slider",
     title: "Slider thumb",
     token: "--shadow-slider-thumb",
-    usage: "Slider thumb drop shadow.",
+    usage: "Slider thumb using Figma elevation/03.",
     preview: "thumb",
   },
   {
@@ -759,10 +773,8 @@ export function ShadowsPage({ tokens }: { tokens: Record<string, string> }) {
     `${alias.token} ${alias.description || ""}`.toLowerCase().includes(normalizedQuery)
   )
   const groups = groupShadowFamilies(filteredShadows)
-  const coreShadowCount = shadowFamilies.filter(
-    (shadow) =>
-      shadow.group === "Shadow" ||
-      shadow.group === "Component Shadows"
+  const elevationCount = shadowFamilies.filter(
+    (shadow) => shadow.group === "Elevation"
   ).length
   const aliasCount =
     shadowFamilies.reduce(
@@ -774,13 +786,13 @@ export function ShadowsPage({ tokens }: { tokens: Record<string, string> }) {
     <section id="shadows" className="pb-8">
       <ComponentPageHeader
         title="Shadows"
-        description="Canonical Banhaten shadow families with semantic component aliases folded under the matching visual effect."
+        description="The seven-level Figma elevation scale, plus semantic component shadows, strokes, and focus treatments."
       />
 
       <TokenSummaryGrid
         items={[
           ["Source", "registry/styles/globals.css"],
-          ["Core", `${coreShadowCount} elevation shadows`],
+          ["Elevation", `${elevationCount} Figma levels`],
           ["Aliases", `${aliasCount} folded aliases`],
           ["Tokens", `${shadowCssTokenNames.length} documented vars`],
         ]}
