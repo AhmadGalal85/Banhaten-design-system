@@ -127,11 +127,11 @@
     },
     "--bh-avatar-icon-size-lg": {
       "type": "alias",
-      "value": "var(--bh-space-4xl-20)"
+      "value": "var(--bh-icon-size-default)"
     },
     "--bh-avatar-icon-size-md": {
       "type": "alias",
-      "value": "var(--bh-space-4xl-20)"
+      "value": "var(--bh-icon-size-default)"
     },
     "--bh-avatar-icon-size-sm": {
       "type": "alias",
