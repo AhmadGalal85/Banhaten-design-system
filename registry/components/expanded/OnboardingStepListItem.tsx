@@ -50,10 +50,11 @@ export function OnboardingStepListItem({
 
 function CheckCircleIcon() {
   return (
-    <CircleCheckIcon
-      aria-hidden="true"
-      className="ds-onboarding-step__check"
-      strokeWidth="var(--bh-icon-stroke-225)"
-    />
+    <span className="ds-onboarding-step__check-slot" aria-hidden="true">
+      <CircleCheckIcon
+        className="ds-onboarding-step__check"
+        strokeWidth="var(--bh-icon-stroke-225)"
+      />
+    </span>
   );
 }

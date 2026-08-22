@@ -52,7 +52,7 @@ The component consumes Banhaten semantic tokens and component aliases. Do not ha
 - Padding is `8px 12px` with a `10px` gap between the line wrap and label.
 - Text uses Inter Medium `15px / 24px` with zero letter spacing.
 - The line wrap is `24px` square.
-- Finished uses a `20px` success check-circle icon with `2px` default connector lines.
+- Finished uses an `18px` success check-circle glyph in a `20px` slot with `2px` default connector lines.
 - Active uses a `2px x 20px` brand line, a default border, white raised fill, `8px` radius, and component shadow.
 - Inactive uses a `2px x 40px` default connector line and subtle content color.
 - RTL mirrors visual order through `dir="rtl"` and right-aligns the label.
@@ -91,5 +91,5 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 | `parts` | `OnboardingStepListItem` |
 | `registryDependencies` | None |
 | `states` | `finished`, `active`, `inactive` |
-| `tokens` | `--bh-bg-raised`, `--bh-border-brand-strong`, `--bh-border-default`, `--bh-content-brand-default`, `--bh-content-default`, `--bh-content-subtle`, `--bh-content-success-default`, `--bh-control-default`, `--bh-font-family`, `--bh-icon-stroke-225`, `--bh-space-17xl-288`, `--bh-space-2xl-14`, `--bh-space-4xl-20`, `--bh-space-5xl-24`, `--bh-space-7xl-40`, `--bh-space-lg-10`, `--bh-space-md-8`, `--bh-space-xl-12`, `--bh-space-xxs-2`, `--bh-space-xxxs-1`, `--bh-text-body-md-medium-font-size`, `--bh-text-body-md-medium-font-weight`, `--bh-text-body-md-medium-letter-spacing`, `--bh-text-body-md-medium-line-height`, `--shadow-component-default` |
+| `tokens` | `--bh-bg-raised`, `--bh-border-brand-strong`, `--bh-border-default`, `--bh-content-brand-default`, `--bh-content-default`, `--bh-content-subtle`, `--bh-content-success-default`, `--bh-control-default`, `--bh-font-family`, `--bh-icon-size-default`, `--bh-icon-slot-size-default`, `--bh-icon-stroke-225`, `--bh-space-17xl-288`, `--bh-space-2xl-14`, `--bh-space-5xl-24`, `--bh-space-7xl-40`, `--bh-space-lg-10`, `--bh-space-md-8`, `--bh-space-xl-12`, `--bh-space-xxs-2`, `--bh-space-xxxs-1`, `--bh-text-body-md-medium-font-size`, `--bh-text-body-md-medium-font-weight`, `--bh-text-body-md-medium-letter-spacing`, `--bh-text-body-md-medium-line-height`, `--shadow-component-default` |
 <!-- registry-contract:end -->

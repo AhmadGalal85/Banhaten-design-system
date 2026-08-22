@@ -13,7 +13,8 @@
   --onboarding-step-width: calc(var(--bh-space-17xl-288) - var(--bh-space-md-8));
   --onboarding-step-height: var(--bh-space-7xl-40);
   --onboarding-step-line-wrap-size: var(--bh-space-5xl-24);
-  --onboarding-step-check-size: var(--bh-space-4xl-20);
+  --onboarding-step-check-size: var(--bh-icon-size-default);
+  --onboarding-step-check-slot-size: var(--bh-icon-slot-size-default);
   --onboarding-step-line-width: var(--bh-space-xxs-2);
   --onboarding-step-line-offset: calc(-1 * var(--bh-space-md-8));
   --onboarding-step-line-segment-height: calc(var(--bh-space-2xl-14) - var(--bh-space-xxxs-1));
@@ -82,14 +83,22 @@
   text-align: right;
 }
 
-.ds-onboarding-step__check {
+.ds-onboarding-step__check-slot {
   position: relative;
   z-index: 1;
-  display: block;
+  display: inline-flex;
   flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: var(--onboarding-step-check-slot-size);
+  height: var(--onboarding-step-check-slot-size);
+  color: var(--onboarding-step-content-success);
+}
+
+.ds-onboarding-step__check {
+  display: block;
   width: var(--onboarding-step-check-size);
   height: var(--onboarding-step-check-size);
-  color: var(--onboarding-step-content-success);
 }
 
 .ds-onboarding-step__line {
@@ -113,7 +122,7 @@
 .ds-onboarding-step__line--active {
   position: relative;
   left: auto;
-  height: var(--onboarding-step-check-size);
+  height: var(--onboarding-step-check-slot-size);
   transform: none;
   background: var(--onboarding-step-border-brand-strong);
 }
