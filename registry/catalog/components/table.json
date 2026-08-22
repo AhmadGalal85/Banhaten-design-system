@@ -128,6 +128,8 @@
     "--bh-focus-ring-width",
     "--bh-font-family",
     "--bh-font-weight-semibold",
+    "--bh-icon-size-default",
+    "--bh-icon-slot-size-default",
     "--bh-icon-stroke-190",
     "--bh-icon-stroke-225",
     "--bh-input-width",
