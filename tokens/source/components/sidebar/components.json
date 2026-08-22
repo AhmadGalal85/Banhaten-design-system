@@ -3,7 +3,7 @@
   "values": {
     "--bh-sidebar-bg": {
       "type": "alias",
-      "value": "var(--bh-bg-raised)"
+      "value": "var(--bh-bg-default)"
     },
     "--bh-sidebar-bg-collapsed": {
       "type": "alias",
@@ -15,7 +15,15 @@
     },
     "--bh-sidebar-icon-size": {
       "type": "alias",
-      "value": "var(--bh-space-5xl-24)"
+      "value": "var(--bh-icon-size-default)"
+    },
+    "--bh-sidebar-icon-size-collapsed": {
+      "type": "alias",
+      "value": "var(--bh-icon-size-default)"
+    },
+    "--bh-sidebar-icon-slot-size": {
+      "type": "alias",
+      "value": "var(--bh-icon-slot-size-default)"
     },
     "--bh-sidebar-item-bg-active": {
       "type": "alias",
@@ -39,15 +47,59 @@
     },
     "--bh-sidebar-item-height": {
       "type": "alias",
+      "value": "var(--bh-space-6xl-32)"
+    },
+    "--bh-sidebar-item-height-collapsed": {
+      "type": "alias",
       "value": "var(--bh-space-7xl-40)"
     },
     "--bh-sidebar-item-padding-x": {
       "type": "alias",
-      "value": "var(--bh-space-xl-12)"
+      "value": "var(--bh-space-sm-6)"
     },
     "--bh-sidebar-padding": {
       "type": "alias",
-      "value": "var(--bh-space-3xl-16)"
+      "value": "var(--bh-space-lg-10)"
+    },
+    "--bh-sidebar-header-action-size": {
+      "type": "dimension",
+      "value": "28px"
+    },
+    "--bh-sidebar-brand-height": {
+      "type": "dimension",
+      "value": "38px"
+    },
+    "--bh-sidebar-compact-control-size": {
+      "type": "dimension",
+      "value": "36px"
+    },
+    "--bh-sidebar-workspace-card-height": {
+      "type": "dimension",
+      "value": "50px"
+    },
+    "--bh-sidebar-workspace-trigger-width": {
+      "type": "dimension",
+      "value": "143px"
+    },
+    "--bh-sidebar-workspace-trigger-max-width": {
+      "type": "dimension",
+      "value": "148px"
+    },
+    "--bh-sidebar-active-guide-height": {
+      "type": "dimension",
+      "value": "15px"
+    },
+    "--bh-sidebar-level-2-indent-width": {
+      "type": "dimension",
+      "value": "44px"
+    },
+    "--bh-sidebar-tree-item-height": {
+      "type": "dimension",
+      "value": "28px"
+    },
+    "--bh-sidebar-tree-indent-step": {
+      "type": "dimension",
+      "value": "22px"
     },
     "--bh-sidebar-rail-width": {
       "type": "dimension",
@@ -63,7 +115,7 @@
     },
     "--bh-sidebar-width-collapsed": {
       "type": "dimension",
-      "value": "72px"
+      "value": "48px"
     }
   }
 }
