@@ -80,6 +80,7 @@
     "--bh-item-gap",
     "--bh-item-group-gap",
     "--bh-item-icon-size",
+    "--bh-item-icon-slot-size",
     "--bh-item-media-radius",
     "--bh-item-media-size",
     "--bh-item-min-height-lg",
