@@ -39,7 +39,11 @@
     },
     "--bh-date-nav-icon-size": {
       "type": "alias",
-      "value": "var(--bh-button-icon-size)"
+      "value": "var(--bh-icon-size-default)"
+    },
+    "--bh-date-nav-icon-slot-size": {
+      "type": "alias",
+      "value": "var(--bh-icon-slot-size-default)"
     },
     "--bh-date-picker-width": {
       "type": "alias",
@@ -83,7 +87,11 @@
     },
     "--bh-date-trigger-icon-size": {
       "type": "alias",
-      "value": "var(--bh-button-icon-size)"
+      "value": "var(--bh-icon-size-default)"
+    },
+    "--bh-date-trigger-icon-slot-size": {
+      "type": "alias",
+      "value": "var(--bh-icon-slot-size-default)"
     },
     "--bh-date-trigger-width": {
       "type": "dimension",

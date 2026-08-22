@@ -224,7 +224,7 @@ const monthButton = cva(
     "flex size-[var(--bh-date-nav-button-size)] shrink-0 items-center justify-center rounded-[var(--bh-control-default)]",
     "bg-[var(--bh-interactive-soft-default)] text-[var(--bh-content-default)] outline-none transition-[background-color,box-shadow,color]",
     "hover:bg-[var(--bh-interactive-soft-hover)] focus-visible:shadow-[var(--shadow-button-focus)] disabled:opacity-[var(--bh-opacity-0)]",
-    "[&_svg]:size-[var(--bh-date-nav-icon-size)]",
+    "[&_[data-slot=date-picker-nav-icon]>svg]:size-[var(--bh-date-nav-icon-size)]",
   ]
 )
 
@@ -764,7 +764,7 @@ function DatePickerTrigger({
       <span
         aria-hidden="true"
         data-slot="date-picker-trigger-icon"
-        className="flex size-[var(--bh-date-trigger-icon-size)] shrink-0 items-center justify-center text-[var(--bh-content-muted)] group-disabled/date-trigger:text-[var(--bh-content-disabled)] [&_svg:not([class*='size-'])]:size-[var(--bh-date-trigger-icon-size)]"
+        className="flex size-[var(--bh-date-trigger-icon-slot-size)] shrink-0 items-center justify-center text-[var(--bh-content-muted)] group-disabled/date-trigger:text-[var(--bh-content-disabled)] [&_svg:not([class*='size-'])]:size-[var(--bh-date-trigger-icon-size)]"
       >
         {icon ?? <CalendarDaysIcon strokeWidth="var(--bh-icon-stroke-180)" />}
       </span>
@@ -873,7 +873,13 @@ function CalendarMonth({
           className={monthButton()}
           onClick={() => onDisplayMonthChange(addMonths(displayMonth, -1))}
         >
-          <ChevronLeftIcon aria-hidden="true" data-rtl-flip="true" />
+          <span
+            aria-hidden="true"
+            data-slot="date-picker-nav-icon"
+            className="inline-flex size-[var(--bh-date-nav-icon-slot-size)] items-center justify-center"
+          >
+            <ChevronLeftIcon data-rtl-flip="true" />
+          </span>
         </button>
 
         {hasMonthToggle ? (
@@ -912,7 +918,13 @@ function CalendarMonth({
           className={monthButton()}
           onClick={() => onDisplayMonthChange(addMonths(displayMonth, 1))}
         >
-          <ChevronRightIcon aria-hidden="true" data-rtl-flip="true" />
+          <span
+            aria-hidden="true"
+            data-slot="date-picker-nav-icon"
+            className="inline-flex size-[var(--bh-date-nav-icon-slot-size)] items-center justify-center"
+          >
+            <ChevronRightIcon data-rtl-flip="true" />
+          </span>
         </button>
       </div>
 
