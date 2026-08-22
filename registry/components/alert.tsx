@@ -159,7 +159,7 @@ const Alert = React.forwardRef<HTMLElement, AlertProps>(function Alert(
       >
         <span
           data-slot="alert-icon"
-          className="inline-flex size-[var(--bh-alert-icon-size)] shrink-0 items-center justify-center text-[var(--alert-icon)]"
+          className="inline-flex size-[var(--bh-alert-icon-slot-size)] shrink-0 items-center justify-center text-[var(--alert-icon)]"
         >
           <AlertStatusIcon status={resolvedStatus} />
         </span>
@@ -216,7 +216,7 @@ const Alert = React.forwardRef<HTMLElement, AlertProps>(function Alert(
         <Button
           data-slot="alert-close"
           aria-label={resolvedCloseLabel}
-          className="size-[var(--bh-alert-icon-size)] shrink-0 rounded-[var(--bh-radius-full)] p-0 text-[var(--bh-content-subtle)]"
+          className="size-[var(--bh-alert-icon-slot-size)] shrink-0 rounded-[var(--bh-radius-full)] p-0 text-[var(--bh-content-subtle)]"
           onClick={onClose}
           size="icon-xs"
           type="button"
@@ -277,7 +277,7 @@ function AlertStatusIcon({ status }: { status: AlertStatus }) {
 
 function CloseIcon() {
   return (
-    <XIcon aria-hidden="true" className="size-[var(--bh-alert-icon-size)]" strokeWidth="var(--bh-icon-stroke-225)" />
+    <XIcon aria-hidden="true" className="size-[var(--bh-space-3xl-16)]" strokeWidth="var(--bh-icon-stroke-225)" />
   )
 }
 

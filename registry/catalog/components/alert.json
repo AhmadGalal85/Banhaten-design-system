@@ -52,6 +52,7 @@
     "--bh-alert-expanded-radius",
     "--bh-alert-expanded-width",
     "--bh-alert-icon-size",
+    "--bh-alert-icon-slot-size",
     "--bh-bg-danger-subtle",
     "--bh-bg-info-subtle",
     "--bh-bg-neutral-subtle",
