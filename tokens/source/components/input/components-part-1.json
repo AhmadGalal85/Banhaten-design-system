@@ -17,6 +17,10 @@
       "type": "alias",
       "value": "var(--bh-space-3xl-16)"
     },
+    "--bh-input-icon-slot-size": {
+      "type": "alias",
+      "value": "var(--bh-space-4xl-20)"
+    },
     "--bh-input-info-icon-size": {
       "type": "dimension",
       "value": "13.333px"

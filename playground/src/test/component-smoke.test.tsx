@@ -1423,6 +1423,31 @@ it("Input optional icon slots default off, infer custom nodes, and preserve fals
   expect(container.querySelector('[data-slot="input-info-icon"]')).toBeInTheDocument()
 })
 
+it("Input defaults to the large control and uses the compact shortcut contract", () => {
+  const { container } = render(
+    <Input
+      aria-label="Search"
+      kind="shortcut"
+      leadingIcon={<svg data-testid="search-icon" />}
+      shortcutKeys={["Mod", "K"]}
+    />
+  )
+
+  expect(container.querySelector('[data-slot="input-root"]')).toHaveAttribute(
+    "data-size",
+    "lg"
+  )
+  expect(container.querySelector('[data-slot="input-content"]')).toHaveClass(
+    "px-[var(--bh-input-md-padding-x)]"
+  )
+  expect(container.querySelector('[data-slot="input-leading-icon"]')).toHaveClass(
+    "size-[var(--bh-input-icon-slot-size)]"
+  )
+  expect(screen.getByTestId("search-icon")).toBeInTheDocument()
+  expect(container.querySelectorAll('[data-slot="shortcut"]')).toHaveLength(1)
+  expect(container.querySelector('[data-slot="kbd-shortcut"]')).toBeNull()
+})
+
 it("Select keeps only its expand affordance by default and preserves false", () => {
   const { container, rerender } = render(<Select value="Ahmed Galal" />)
 
