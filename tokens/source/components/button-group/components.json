@@ -31,7 +31,11 @@
     },
     "--bh-button-group-icon-size": {
       "type": "alias",
-      "value": "var(--bh-space-4xl-20)"
+      "value": "var(--bh-icon-size-default)"
+    },
+    "--bh-button-group-icon-slot-size": {
+      "type": "alias",
+      "value": "var(--bh-icon-slot-size-default)"
     },
     "--bh-button-group-item-active-bg": {
       "type": "alias",

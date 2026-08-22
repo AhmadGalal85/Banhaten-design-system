@@ -106,6 +106,7 @@
     "--bh-button-group-content-disabled",
     "--bh-button-group-divider",
     "--bh-button-group-icon-size",
+    "--bh-button-group-icon-slot-size",
     "--bh-button-group-item-active-bg",
     "--bh-button-group-item-bg",
     "--bh-button-group-item-disabled-bg",
