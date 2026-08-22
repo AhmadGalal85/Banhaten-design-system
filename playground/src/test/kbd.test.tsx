@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react"
 import { expect, it } from "vitest"
 
-import { KbdShortcut } from "@/components/ui/kbd"
+import { KbdShortcut, Shortcut } from "@/components/ui/kbd"
 
 it("renders platform-aware shortcut chords as separate keycaps", () => {
   const { container, rerender } = render(
@@ -19,4 +19,26 @@ it("renders platform-aware shortcut chords as separate keycaps", () => {
     screen.getByRole("group", { name: "Ctrl plus F" })
   ).toHaveAttribute("data-platform", "windows")
   expect(container.querySelectorAll('[data-slot="kbd"]')[0]).toHaveTextContent("Ctrl")
+})
+
+it("renders compact shortcuts as one platform-aware chip", () => {
+  const { container, rerender } = render(
+    <Shortcut keys={["Mod", "K"]} platform="mac" />
+  )
+
+  const shortcut = container.querySelector('[data-slot="shortcut"]')
+  expect(shortcut).toHaveAttribute("aria-label", "Command plus K")
+  expect(shortcut).toHaveAttribute("data-platform", "mac")
+  expect(shortcut).toHaveTextContent("⌘K")
+  expect(container.querySelectorAll('[data-slot="shortcut"]')).toHaveLength(1)
+  expect(container.querySelector('[data-slot="kbd"]')).toBeNull()
+
+  rerender(<Shortcut keys={["Mod", "K"]} platform="windows" />)
+  expect(container.querySelector('[data-slot="shortcut"]')).toHaveAttribute(
+    "aria-label",
+    "Ctrl plus K"
+  )
+  expect(container.querySelector('[data-slot="shortcut"]')).toHaveTextContent(
+    "Ctrl K"
+  )
 })
