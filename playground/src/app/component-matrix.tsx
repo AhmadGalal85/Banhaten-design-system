@@ -1512,7 +1512,7 @@ function ComponentPreviewDialog({
       <section
         aria-labelledby="component-preview-dialog-title"
         aria-modal="true"
-        className="m-auto flex max-h-[calc(100vh-2rem)] w-full max-w-[min(96vw,96rem)] flex-col overflow-hidden rounded-md border border-border bg-card shadow-[var(--shadow-lg)]"
+        className="m-auto flex max-h-[calc(100vh-2rem)] w-full max-w-[min(96vw,96rem)] flex-col overflow-hidden rounded-md border border-border bg-card shadow-[var(--shadow-2xl)]"
         data-component-preview-dialog={row.id}
         ref={dialogRef}
         role="dialog"
