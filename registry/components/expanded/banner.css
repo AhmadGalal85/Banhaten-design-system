@@ -17,7 +17,7 @@
   --banner-height-default: calc(var(--bh-space-8xl-48) + var(--bh-space-xl-12));
   --banner-height-title: calc(var(--bh-space-8xl-48) + var(--bh-space-xs-4));
   --banner-input-width: var(--bh-input-width);
-  --banner-shadow-floating: var(--shadow-md);
+  --banner-shadow-floating: var(--shadow-xl);
 
   box-sizing: border-box;
   position: relative;
@@ -148,10 +148,15 @@
   color: var(--banner-icon-fg);
 }
 
-.ds-banner__icon-wrap,
-.ds-banner__icon {
-  width: var(--bh-space-4xl-20);
-  height: var(--bh-space-4xl-20);
+.ds-banner__icon-wrap {
+  width: var(--bh-icon-slot-size-default);
+  height: var(--bh-icon-slot-size-default);
+}
+
+.ds-banner__icon,
+.ds-banner__icon-wrap > svg {
+  width: var(--bh-icon-size-default);
+  height: var(--bh-icon-size-default);
 }
 
 .ds-banner__icon,
