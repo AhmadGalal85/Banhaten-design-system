@@ -1,11 +1,12 @@
 {
-  "description": "Keyboard key and platform-aware shortcut primitives for search fields, command rows, and help text with shared tokenized surfaces.",
+  "description": "Keyboard key and platform-aware shortcut primitives: physical keycaps, separated chords, and compact combined hints for inputs and command rows.",
   "dependencies": {
     "class-variance-authority": "^0.7.1"
   },
   "parts": [
     "Kbd",
-    "KbdShortcut"
+    "KbdShortcut",
+    "Shortcut"
   ],
   "supportedExports": [
     {
@@ -13,7 +14,9 @@
       "values": [
         "Kbd",
         "KbdShortcut",
-        "kbdVariants"
+        "Shortcut",
+        "kbdVariants",
+        "shortcutVariants"
       ]
     }
   ],
@@ -21,7 +24,7 @@
     "keys": {
       "type": "readonly string[]",
       "default": null,
-      "description": "Required by KbdShortcut. Each entry renders as its own keycap; use Mod for the platform primary modifier."
+      "description": "Used by KbdShortcut and Shortcut. Use Mod for the platform primary modifier; KbdShortcut separates keys while Shortcut combines them."
     },
     "platform": {
       "type": "\"auto\" | \"mac\" | \"windows\" | \"linux\"",
@@ -43,10 +46,11 @@
   },
   "recommendedFor": [
     "Single keyboard keys",
-    "Multi-key shortcuts rendered as separate, consistently spaced keycaps"
+    "Multi-key shortcuts rendered as separate, consistently spaced keycaps",
+    "Compact combined shortcut hints inside inputs and constrained action rows"
   ],
   "avoidWhen": [
-    "Rendering an entire shortcut chord as one bespoke badge"
+    "Rebuilding shortcut badges locally instead of using Shortcut or KbdShortcut"
   ],
   "rtl": {
     "inheritsDirection": false,
@@ -70,12 +74,18 @@
     "--bh-interactive-soft-default",
     "--bh-interactive-soft-disabled",
     "--bh-radius-md-6",
+    "--bh-radius-sm-4",
+    "--bh-space-4xl-20",
     "--bh-space-5xl-24",
     "--bh-space-6xl-32",
     "--bh-space-md-8",
     "--bh-space-sm-6",
     "--bh-space-xs-4",
     "--bh-space-xxs-2",
+    "--bh-text-body-2xs-medium-font-size",
+    "--bh-text-body-2xs-medium-font-weight",
+    "--bh-text-body-2xs-medium-letter-spacing",
+    "--bh-text-body-2xs-medium-line-height",
     "--bh-text-body-xs-medium-font-size",
     "--bh-text-body-xs-medium-font-weight",
     "--bh-text-body-xs-medium-letter-spacing",

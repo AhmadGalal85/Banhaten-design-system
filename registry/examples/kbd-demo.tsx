@@ -1,4 +1,4 @@
-import { Kbd } from "@/components/ui/kbd"
+import { Kbd, Shortcut } from "@/components/ui/kbd"
 
 export function KbdDemo() {
   return (
@@ -6,6 +6,7 @@ export function KbdDemo() {
       <Kbd>⌘</Kbd>
       <Kbd>K</Kbd>
       <Kbd size="md">Shift</Kbd>
+      <Shortcut keys={["Mod", "K"]} />
     </div>
   )
 }

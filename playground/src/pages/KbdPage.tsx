@@ -2,7 +2,7 @@ import { ArrowUpIcon, CommandIcon, SearchIcon } from "lucide-react"
 
 import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
 import { Button } from "@/components/ui/button"
-import { Kbd, KbdShortcut } from "@/components/ui/kbd"
+import { Kbd, KbdShortcut, Shortcut } from "@/components/ui/kbd"
 
 const baseCode = `import { Kbd } from "@/components/ui/kbd"
 
@@ -24,6 +24,7 @@ const keysCode = `<div className="flex flex-wrap items-center gap-2">
 </div>`
 
 const combosCode = `<div className="flex flex-wrap items-center gap-6">
+  <Shortcut keys={["Mod", "K"]} />
   <KbdShortcut keys={["Mod", "K"]} />
   <span className="inline-flex items-center gap-[var(--bh-space-xs-4)] text-sm text-muted-foreground">
     <Kbd>⌘</Kbd>
@@ -66,7 +67,7 @@ const inContextCode = `<div className="grid gap-4">
   <div className="flex flex-wrap items-center gap-4">
     <Button variant="secondary">
       Search
-      <Kbd size="sm">⌘K</Kbd>
+      <Shortcut keys={["Mod", "K"]} />
     </Button>
     <p className="text-sm text-muted-foreground">
       Press <Kbd>Esc</Kbd> to dismiss this panel.
@@ -173,10 +174,11 @@ const kbdAlternatives: DocAlternative[] = [
     id: "combos",
     title: "Combinations",
     description:
-      "Chords and sequences are composed from separate keys so each glyph keeps its own surface and shadow.",
+      "Shortcut combines a compact chord into one chip, while KbdShortcut keeps physical keys on separate surfaces.",
     code: combosCode,
     children: (
       <div className="flex flex-wrap items-center gap-6">
+        <Shortcut keys={["Mod", "K"]} />
         <KbdShortcut keys={["Mod", "K"]} />
         <span className="inline-flex items-center gap-[var(--bh-space-xs-4)] text-sm text-muted-foreground">
           <Kbd>⌘</Kbd>
@@ -235,7 +237,7 @@ const kbdAlternatives: DocAlternative[] = [
         <div className="flex flex-wrap items-center gap-4">
           <Button variant="secondary">
             Search
-            <Kbd size="sm">⌘K</Kbd>
+            <Shortcut keys={["Mod", "K"]} />
           </Button>
           <p className="text-sm text-muted-foreground">
             Press <Kbd>Esc</Kbd> to dismiss this panel.
