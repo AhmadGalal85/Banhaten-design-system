@@ -10,7 +10,7 @@ export type FontOption<T extends string> = {
 }
 
 export const defaultEnglishFont = "inter" satisfies EnglishFont
-export const defaultArabicFont = "ko-sans" satisfies ArabicFont
+export const defaultArabicFont = "noto-sans-arabic" satisfies ArabicFont
 
 export const englishFontOptions = [
   {
@@ -38,6 +38,14 @@ export const englishFontOptions = [
 ] satisfies FontOption<EnglishFont>[]
 
 export const arabicFontOptions = [
+  {
+    id: "noto-sans-arabic",
+    isDefault: true,
+    label: "Noto Sans Arabic",
+    sample: "\u0639\u0631\u0628\u064a",
+    cssFamily: '"Noto Sans Arabic", sans-serif',
+    weights: [100, 200, 300, 400, 500, 600, 700, 800, 900],
+  },
   {
     id: "ibm-plex-sans-arabic",
     label: "IBM Plex Sans Arabic",
@@ -82,7 +90,6 @@ export const arabicFontOptions = [
   },
   {
     id: "ko-sans",
-    isDefault: true,
     label: "KO Sans",
     sample: "\u0639\u0631\u0628\u064a",
     cssFamily: '"KO Sans", sans-serif',
