@@ -512,8 +512,22 @@ function extractPropsDeclarations(source: string) {
   for (const match of source.matchAll(pattern)) {
     const start = match.index ?? 0
     const openingBrace = source.indexOf("{", start)
+    const afterName = start + match[0].length
+    const nextDeclarationOffset = source
+      .slice(afterName)
+      .search(/\n(?:export\s+)?(?:type|interface)\s+/)
+    const nextDeclaration =
+      nextDeclarationOffset < 0
+        ? -1
+        : afterName + nextDeclarationOffset
     const nextStatement = source.indexOf("\nconst ", start)
-    if (openingBrace < 0 || (nextStatement >= 0 && nextStatement < openingBrace)) continue
+    if (
+      openingBrace < 0 ||
+      (nextDeclaration >= 0 && nextDeclaration < openingBrace) ||
+      (nextStatement >= 0 && nextStatement < openingBrace)
+    ) {
+      continue
+    }
 
     let depth = 0
     let end = openingBrace
