@@ -2333,7 +2333,7 @@
   --bh-interactive-ghost-disabled: rgb(255 255 255 / 0);
   --bh-interactive-ghost-hover: var(--bh-colors-neutral-alpha-dark-50);
   --bh-interactive-ghost-pressed: var(--bh-colors-neutral-alpha-dark-100);
-  --bh-interactive-indicator-default: var(--bh-colors-brand-indicator);
+  --bh-interactive-indicator-default: var(--bh-colors-brand-indicator-dark);
   --bh-interactive-input-default: var(--bh-colors-neutral-alpha-dark-50);
   --bh-interactive-input-disabled: var(--bh-colors-neutral-alpha-dark-50);
   --bh-interactive-input-soft: var(--bh-colors-neutral-alpha-dark-100);

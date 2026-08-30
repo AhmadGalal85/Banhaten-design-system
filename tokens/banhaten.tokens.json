@@ -2413,7 +2413,7 @@
         "interactive/indicator/default": {
           "type": "color",
           "value": "#3276FF",
-          "alias": "colors/brand/indicator"
+          "alias": "colors/brand/indicator-dark"
         },
         "chart/brand/default": {
           "type": "color",

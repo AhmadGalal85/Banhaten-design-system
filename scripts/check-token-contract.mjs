@@ -261,6 +261,33 @@ function assertLiveAliasGraph(tokens, css, failures) {
   }
 }
 
+function assertColorModeIndicatorAliases(tokens, failures) {
+  const lightIndicator =
+    tokens.tokens?.colorMode?.light?.["interactive/indicator/default"];
+  const darkIndicator =
+    tokens.tokens?.colorMode?.dark?.["interactive/indicator/default"];
+
+  assert(
+    lightIndicator?.alias === "colors/brand/indicator",
+    "Light interactive indicator must resolve through colors/brand/indicator",
+    failures,
+  );
+  assert(
+    darkIndicator?.alias === "colors/brand/indicator-dark",
+    "Dark interactive indicator must resolve through colors/brand/indicator-dark",
+    failures,
+  );
+
+  for (const theme of tokens.modes?.theme ?? []) {
+    const themeTokens = tokens.tokens?.theme?.[theme] ?? {};
+    assert(
+      themeTokens["colors/brand/indicator-dark"] !== undefined,
+      `Theme ${theme} must define colors/brand/indicator-dark`,
+      failures,
+    );
+  }
+}
+
 function assertNoKnownTypos(css, failures) {
   for (const tokenName of knownTypoTokens) {
     const typoPattern = new RegExp(`${tokenName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![A-Za-z0-9_-])`);
@@ -369,6 +396,7 @@ assertThemeScopedShadcnAliases(tokens, css, failures);
 assertTokenVariables(tokens, css, failures);
 assertComponentAliases(tokens, css, failures);
 assertLiveAliasGraph(tokens, css, failures);
+assertColorModeIndicatorAliases(tokens, failures);
 assertCustomPropertyClosure(css, failures);
 assertNoKnownTypos(css, failures);
 assertNoRetiredThemeSelectors(css, failures);
