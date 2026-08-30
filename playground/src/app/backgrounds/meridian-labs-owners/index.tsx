@@ -30,6 +30,7 @@ type MeridianCopy = {
   citizenshipDescription: string
   citizenshipLabel: string
   citizenshipTitle: string
+  countryCodeLabel: string
   dateBirthQuestion: string
   dateBirthTitle: string
   day: string
@@ -123,6 +124,7 @@ const ltrCopy: MeridianCopy = {
     "If Jeff is not a citizen, that's okay. We support founders across the globe.",
   citizenshipLabel: "Citizenship status",
   citizenshipTitle: "Citizenship status",
+  countryCodeLabel: "Country code",
   dateBirthQuestion: "What is Jeff's date of birth?",
   dateBirthTitle: "Date of Birth",
   day: "Day",
@@ -163,6 +165,7 @@ const rtlCopy: MeridianCopy = {
     "إذا لم يكن جيف مواطنا، فلا بأس. نحن ندعم المؤسسين حول العالم.",
   citizenshipLabel: "حالة الجنسية",
   citizenshipTitle: "حالة الجنسية",
+  countryCodeLabel: "رمز الدولة",
   dateBirthQuestion: "ما تاريخ ميلاد جيف؟",
   dateBirthTitle: "تاريخ الميلاد",
   day: "اليوم",
@@ -494,6 +497,7 @@ function OwnerForm({ copy, rtl }: { copy: MeridianCopy; rtl: boolean }) {
           <span className="meridian-field-label">{copy.phoneLabel}</span>
           <div className="meridian-phone-controls">
             <Select
+              aria-label={copy.countryCodeLabel}
               className="meridian-country-select"
               defaultSelectValue="us"
               dir={rtl ? "rtl" : "ltr"}

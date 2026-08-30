@@ -56,6 +56,7 @@ type DashboardCopy = {
   apply: string
   browse: string
   calendarTitle: string
+  calendarYear: string
   cancel: string
   completed: string
   contribution: string
@@ -83,9 +84,13 @@ type DashboardCopy = {
   previous: string
   previousMonth: string
   price: string
+  priceFilter: string
   primaryButton: string
+  productFilter: string
   processing: string
   purchase: string
+  purchaseStatusFor: string
+  regionFilter: string
   search: string
   secondaryButton: string
   shipped: string
@@ -107,6 +112,7 @@ const copyByLocale: Record<Locale, DashboardCopy> = {
     apply: "Apply",
     browse: "select",
     calendarTitle: "August 2026",
+    calendarYear: "Calendar year",
     cancel: "Cancel",
     completed: "Completed",
     contribution: "Contributions this year",
@@ -145,9 +151,13 @@ const copyByLocale: Record<Locale, DashboardCopy> = {
     previous: "Previous",
     previousMonth: "Previous month",
     price: "Price",
+    priceFilter: "Price filter",
     primaryButton: "Primary button",
+    productFilter: "Product filter",
     processing: "Processing",
     purchase: "Purchase",
+    purchaseStatusFor: "Purchase status for",
+    regionFilter: "Region filter",
     search: "Search",
     secondaryButton: "Secondary button",
     shipped: "Shipped",
@@ -167,6 +177,7 @@ const copyByLocale: Record<Locale, DashboardCopy> = {
     apply: "تطبيق",
     browse: "اختر",
     calendarTitle: "أغسطس ٢٠٢٦",
+    calendarYear: "السنة التقويمية",
     cancel: "إلغاء",
     completed: "مكتمل",
     contribution: "مساهمات هذا العام",
@@ -205,9 +216,13 @@ const copyByLocale: Record<Locale, DashboardCopy> = {
     previous: "السابق",
     previousMonth: "الشهر السابق",
     price: "السعر",
+    priceFilter: "تصفية حسب السعر",
     primaryButton: "زر أساسي",
+    productFilter: "تصفية حسب المنتج",
     processing: "قيد المعالجة",
     purchase: "الشراء",
+    purchaseStatusFor: "حالة الشراء للعميل",
+    regionFilter: "تصفية حسب المنطقة",
     search: "بحث",
     secondaryButton: "زر ثانوي",
     shipped: "تم الشحن",
@@ -404,6 +419,7 @@ function DateRangePanel({
 
       <footer className="customer-activity-calendar-footer">
         <Select
+          aria-label={copy.calendarYear}
           className="customer-activity-year-select"
           defaultSelectValue="2026"
           density="default"
@@ -481,7 +497,12 @@ function CustomerTable({
         header: copy.purchase,
         id: "purchase",
         renderCell: (row) => (
-          <PurchaseSelect copy={copy} locale={locale} state={row.purchase} />
+          <PurchaseSelect
+            copy={copy}
+            customerName={row.name}
+            locale={locale}
+            state={row.purchase}
+          />
         ),
         width: 170,
       },
@@ -533,19 +554,22 @@ function CustomerTable({
 
         <div className="customer-activity-filters">
           <FilterSelect
-            label={copy.allPrices}
+            ariaLabel={copy.priceFilter}
             locale={locale}
             options={copy.filters.priceOptions}
+            value={copy.allPrices}
           />
           <FilterSelect
-            label={copy.allProducts}
+            ariaLabel={copy.productFilter}
             locale={locale}
             options={copy.filters.productOptions}
+            value={copy.allProducts}
           />
           <FilterSelect
-            label={copy.allRegions}
+            ariaLabel={copy.regionFilter}
             locale={locale}
             options={copy.filters.regionOptions}
+            value={copy.allRegions}
           />
           <Input
             className="customer-activity-search"
@@ -596,16 +620,19 @@ function CustomerTable({
 }
 
 function FilterSelect({
-  label,
+  ariaLabel,
   locale,
   options,
+  value,
 }: {
-  label: string
+  ariaLabel: string
   locale: Locale
   options: string[]
+  value: string
 }) {
   return (
     <Select
+      aria-label={ariaLabel}
       className="customer-activity-filter"
       defaultSelectValue={options[0]}
       density="default"
@@ -619,7 +646,7 @@ function FilterSelect({
       label={undefined}
       leadingIcon={false}
       trailingIcon={false}
-      value={label}
+      value={value}
     >
       {options.map((option) => (
         <SelectMenuItem key={option} value={option}>
@@ -632,10 +659,12 @@ function FilterSelect({
 
 function PurchaseSelect({
   copy,
+  customerName,
   locale,
   state,
 }: {
   copy: DashboardCopy
+  customerName: string
   locale: Locale
   state: PurchaseState
 }) {
@@ -643,6 +672,7 @@ function PurchaseSelect({
 
   return (
     <Select
+      aria-label={`${copy.purchaseStatusFor} ${customerName}`}
       className="customer-activity-purchase-select"
       defaultSelectValue={state}
       density="default"

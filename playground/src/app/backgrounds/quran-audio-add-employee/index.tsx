@@ -535,12 +535,16 @@ function EmploymentField({
   const label = definition.label[locale]
   const value = definition.value[locale]
   const direction = rtl ? "rtl" : definition.valueDirection || "ltr"
+  const labelId = React.useId()
 
   return (
     <div className="quran-audio-field">
-      <span className="quran-audio-field-label">{label}</span>
+      <span className="quran-audio-field-label" id={labelId}>
+        {label}
+      </span>
       {definition.kind === "select" ? (
         <Select
+          aria-labelledby={labelId}
           className="quran-audio-select"
           dir={direction}
           expandIcon={false}
@@ -556,6 +560,7 @@ function EmploymentField({
         </Select>
       ) : (
         <Input
+          aria-labelledby={labelId}
           className="quran-audio-input"
           controlClassName="quran-audio-input-control"
           dir={direction}

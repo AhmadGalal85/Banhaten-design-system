@@ -59,6 +59,7 @@ type ShipmentListCopy = {
   shipment: string
   shipmentEvent: string
   shipmentId: string
+  shipmentStatusFilter: string
   showing: string
   status: string
   view: string
@@ -94,6 +95,7 @@ const ltrCopy: ShipmentListCopy = {
   shipment: "Shipment",
   shipmentEvent: "Shipment Event",
   shipmentId: "Shipment ID",
+  shipmentStatusFilter: "Shipment status filter",
   showing: "Showing 1 to 10 of 20 results",
   status: "Status",
   view: "View",
@@ -129,6 +131,7 @@ const rtlCopy: ShipmentListCopy = {
   shipment: "الشحنات",
   shipmentEvent: "حدث الشحنة",
   shipmentId: "معرف الشحنة",
+  shipmentStatusFilter: "تصفية حسب حالة الشحنة",
   showing: "عرض 1 إلى 10 من 20 نتيجة",
   status: "الحالة",
   view: "عرض",
@@ -312,15 +315,17 @@ function ShipmentFilters({ copy }: { copy: ShipmentListCopy }) {
           type="single"
         />
         <ShipmentSelect
+          ariaLabel={copy.shipmentStatusFilter}
           copy={copy}
-          label={copy.allShipmentStatus}
           options={[copy.allShipmentStatus, copy.inProgress, copy.arrived, copy.draft]}
+          value={copy.allShipmentStatus}
           width="status"
         />
         <ShipmentSelect
+          ariaLabel={copy.advancedFilters}
           copy={copy}
-          label={copy.advancedFilters}
           options={[copy.advancedFilters, copy.carrier, copy.expectedArrived, copy.order]}
+          value={copy.advancedFilters}
           width="advanced"
         />
         <a href="#background-shipment-list">{copy.hide}</a>
@@ -340,18 +345,21 @@ function ShipmentFilters({ copy }: { copy: ShipmentListCopy }) {
 }
 
 function ShipmentSelect({
+  ariaLabel,
   copy,
-  label,
   options,
+  value,
   width,
 }: {
+  ariaLabel: string
   copy: ShipmentListCopy
-  label: string
   options: string[]
+  value: string
   width: "advanced" | "status"
 }) {
   return (
     <Select
+      aria-label={ariaLabel}
       className={cn("shipment-list-select", `shipment-list-select--${width}`)}
       dir={copy === rtlCopy ? "rtl" : "ltr"}
       hasLeadingIcon={false}
@@ -359,7 +367,7 @@ function ShipmentSelect({
       hasTrailingIcon={false}
       size="md"
       triggerClassName="shipment-list-select-trigger"
-      value={label}
+      value={value}
     >
       {options.map((option, index) => (
         <SelectMenuItem
