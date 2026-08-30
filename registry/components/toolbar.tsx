@@ -167,7 +167,7 @@ type ToolbarProps = React.ComponentProps<"div"> &
   VariantProps<typeof toolbarVariants>
 
 const Toolbar = React.forwardRef<HTMLDivElement, ToolbarProps>(function Toolbar(
-  { className, layout, wrap, role = "toolbar", ...props },
+  { className, layout, wrap, role = "group", ...props },
   ref
 ) {
   return (

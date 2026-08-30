@@ -1,5 +1,5 @@
 {
-  "description": "Figma Filter Toolbar primitive with eight filter/action styles, search fields, select triggers, icon actions, chips, selected-count badges, desktop/mobile wrapping, and RTL-safe composition.",
+  "description": "Figma Filter Toolbar layout primitive with native Tab-order group semantics, eight filter/action styles, search fields, select triggers, icon actions, chips, selected-count badges, desktop/mobile wrapping, and RTL-safe composition.",
   "dependencies": {
     "@radix-ui/react-slot": "^1.2.3",
     "class-variance-authority": "^0.7.1",
@@ -55,8 +55,16 @@
       "type": "readonly string[]",
       "default": null,
       "description": "Adds shared, platform-aware Kbd keycaps to ToolbarSearch without rebuilding a shortcut badge locally."
+    },
+    "role": {
+      "type": "React.AriaRole",
+      "default": "group",
+      "description": "Uses layout-group semantics and native Tab order by default. Applications that override this to toolbar own the complete roving-focus and arrow-key contract."
     }
   },
+  "features": [
+    "native Tab-order layout grouping"
+  ],
   "densities": [
     "compact",
     "default",
@@ -92,7 +100,8 @@
   ],
   "avoidWhen": [
     "Using ToolbarSelect as a complete select menu without application behavior",
-    "Applying unrelated custom heights or padding to individual toolbar children"
+    "Applying unrelated custom heights or padding to individual toolbar children",
+    "Using role=\"toolbar\" without application-owned roving focus and arrow-key behavior"
   ],
   "recipes": [
     "Collection filter bar",

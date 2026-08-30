@@ -319,7 +319,7 @@ export function ToolbarPage({
     <ComponentDocPage
       componentId="toolbar"
       title="Toolbar"
-      description="Filter Toolbar from the Figma component set, built as a token-only compound primitive: all eight filter and action styles, four root layouts, search and select field widths, button variants, chips, summaries, desktop and mobile breakpoints, and bilingual RTL layout."
+      description="Filter Toolbar from the Figma component set, built as a token-only layout primitive: native Tab-order group semantics, all eight filter and action styles, four root layouts, search and select field widths, button variants, chips, summaries, desktop and mobile breakpoints, and bilingual RTL layout."
       tokens={tokens}
       base={{
         children: (
@@ -333,7 +333,7 @@ export function ToolbarPage({
         ),
         code: baseCode,
         description:
-          "The Style 02 desktop toolbar: search and field filters at the start, overflow, export, and primary create actions at the end. Every alternative below varies one axis of this same construction.",
+          "The Style 02 desktop layout group: search and field filters at the start, overflow, export, and primary create actions at the end. Each enabled control remains in the native Tab sequence.",
       }}
       anatomy={{
         description:
@@ -445,7 +445,7 @@ function getToolbarAlternatives(direction: Direction): DocAlternative[] {
       id: "filter-fields",
       title: "Filter fields",
       description:
-        "Style 01: a leading search group with two field filters and the filter icon, plus one trailing value select.",
+        "Style 01: a native Tab-order group with a leading search, two field filters, the filter icon, and one trailing value select.",
       code: filterFieldsCode,
       children: (
         <div className="w-full">
