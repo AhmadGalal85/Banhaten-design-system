@@ -1527,6 +1527,13 @@
           ]
         }
       ],
+      "props": {
+        "onSelect": {
+          "type": "(event: Event) => void",
+          "default": null,
+          "description": "MenuItem selection handler. Uses Radix's native selection Event, not React's DOM text-selection event; call event.preventDefault() to keep toggle or multi-select menus open."
+        }
+      },
       "widths": [
         "menu",
         "default",
@@ -1971,6 +1978,13 @@
           ]
         }
       ],
+      "props": {
+        "dir": {
+          "type": "\"ltr\" | \"rtl\" | \"auto\"",
+          "default": "ltr",
+          "description": "TooltipShortcut only: keeps key glyphs in physical order inside RTL tooltips. Override only for localized non-shortcut text."
+        }
+      },
       "variants": [
         "dark",
         "default"
@@ -1994,7 +2008,8 @@
         "inheritsDirection": true,
         "spacing": "Uses inherited direction with flex layout so label/shortcut and text/close order mirror naturally.",
         "pointerPlacement": "Top and bottom left/right positions map to logical start/end in RTL. Center-left and center-right remain physical sides to match the Figma matrix.",
-        "textDirection": "Labels and support text use dir=\"auto\" for Arabic and English copy."
+        "textDirection": "Labels and support text use dir=\"auto\" for Arabic and English copy.",
+        "shortcutDirection": "TooltipShortcut defaults to dir=\"ltr\" so physical key order remains stable inside RTL content."
       },
       "files": [
         {
@@ -2043,6 +2058,7 @@
         "--bh-tooltip-close-fg",
         "--bh-tooltip-close-icon-size",
         "--bh-tooltip-close-size",
+        "--bh-tooltip-elevation",
         "--bh-tooltip-fg",
         "--bh-tooltip-lg-padding",
         "--bh-tooltip-lg-radius",
@@ -2056,7 +2072,6 @@
         "--bh-tooltip-pointer-inline-offset",
         "--bh-tooltip-pointer-offset",
         "--bh-tooltip-pointer-width",
-        "--bh-tooltip-elevation",
         "--bh-tooltip-shortcut-bg",
         "--bh-tooltip-shortcut-border",
         "--bh-tooltip-shortcut-height",
@@ -2066,8 +2081,8 @@
         "--bh-tooltip-sm-radius",
         "--bh-z-overlay",
         "--bh-z-raised",
-        "--elevation-button-focus",
-        "--elevation-04"
+        "--elevation-04",
+        "--elevation-button-focus"
       ]
     },
     "popover": {
@@ -3026,7 +3041,7 @@
       ]
     },
     "toolbar": {
-      "description": "Figma Filter Toolbar primitive with eight filter/action styles, search fields, select triggers, icon actions, chips, selected-count badges, desktop/mobile wrapping, and RTL-safe composition.",
+      "description": "Figma Filter Toolbar layout primitive with native Tab-order group semantics, eight filter/action styles, search fields, select triggers, icon actions, chips, selected-count badges, desktop/mobile wrapping, and RTL-safe composition.",
       "dependencies": {
         "@radix-ui/react-slot": "^1.2.3",
         "class-variance-authority": "^0.7.1",
@@ -3082,8 +3097,16 @@
           "type": "readonly string[]",
           "default": null,
           "description": "Adds shared, platform-aware Kbd keycaps to ToolbarSearch without rebuilding a shortcut badge locally."
+        },
+        "role": {
+          "type": "React.AriaRole",
+          "default": "group",
+          "description": "Uses layout-group semantics and native Tab order by default. Applications that override this to toolbar own the complete roving-focus and arrow-key contract."
         }
       },
+      "features": [
+        "native Tab-order layout grouping"
+      ],
       "densities": [
         "compact",
         "default",
@@ -3119,7 +3142,8 @@
       ],
       "avoidWhen": [
         "Using ToolbarSelect as a complete select menu without application behavior",
-        "Applying unrelated custom heights or padding to individual toolbar children"
+        "Applying unrelated custom heights or padding to individual toolbar children",
+        "Using role=\"toolbar\" without application-owned roving focus and arrow-key behavior"
       ],
       "recipes": [
         "Collection filter bar",
@@ -3419,6 +3443,11 @@
           "default": false,
           "description": "Deprecated compatibility alias for showInfo.",
           "deprecated": true
+        },
+        "isRequired": {
+          "type": "boolean",
+          "default": false,
+          "description": "Shows the required marker and exposes aria-required on the input without enabling native browser validation. Use the native required prop when constraint validation is intended."
         },
         "trailingIcon": {
           "type": "React.ReactNode | false",
@@ -3759,6 +3788,11 @@
         }
       ],
       "props": {
+        "dir": {
+          "type": "\"ltr\" | \"rtl\" | \"auto\"",
+          "default": "ltr",
+          "description": "Keeps physical key and modifier order stable inside RTL interfaces. Override only for localized non-shortcut key names."
+        },
         "keys": {
           "type": "readonly string[]",
           "default": null,
@@ -3792,7 +3826,7 @@
       ],
       "rtl": {
         "inheritsDirection": false,
-        "semantics": "Kbd is direction-neutral and should be paired with surrounding text labels."
+        "semantics": "Kbd defaults to dir=\"ltr\" so physical key order stays stable, while surrounding shortcut descriptions keep their own text direction."
       },
       "files": [
         {
@@ -5300,10 +5334,10 @@
         "--bh-date-title-chevron-size",
         "--bh-date-title-height",
         "--bh-date-trigger-border",
+        "--bh-date-trigger-elevation",
         "--bh-date-trigger-height",
         "--bh-date-trigger-icon-size",
         "--bh-date-trigger-icon-slot-size",
-        "--bh-date-trigger-elevation",
         "--bh-date-trigger-width",
         "--bh-icon-stroke-180",
         "--bh-interactive-ghost-hover",
@@ -6575,6 +6609,7 @@
       "rtl": {
         "inheritsDirection": true,
         "layout": "The ordered trail follows inherited inline direction, and chevron separators mirror through :dir(rtl).",
+        "textDirection": "Each label uses dir=\"auto\" so Arabic and Latin crumbs resolve independently and truncate at their content end without changing trail order.",
         "semantics": "The root is a named navigation landmark and the final or explicitly current item exposes aria-current=\"page\"."
       },
       "dependencies": {
@@ -6780,8 +6815,8 @@
         "--bh-text-body-xs-regular-font-size",
         "--bh-text-body-xs-regular-line-height",
         "--bh-underline-offset-default",
-        "--elevation-component-default",
-        "--elevation-02"
+        "--elevation-02",
+        "--elevation-component-default"
       ]
     },
     "table": {
