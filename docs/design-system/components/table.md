@@ -98,7 +98,7 @@ Cell padding is `12px` on the inline axis. The fixed `44px` action column keeps 
 | `selected` | Selected row background and checked selection control. |
 | `disabled` | Disabled content color and no row actions. |
 
-The selected checkbox uses the brand or checkbox fill and a white check icon. Header checkbox supports checked, unchecked, and indeterminate states.
+The selected checkbox uses the brand or checkbox fill and a mode-aware contrasting check icon. Header checkbox supports checked, unchecked, and indeterminate states.
 
 ## Token Mapping
 
