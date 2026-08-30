@@ -1356,33 +1356,11 @@
   --destructive-soft-foreground: var(--bh-content-danger-default);
   --destructive-soft-hover: var(--bh-interactive-danger-soft-hover);
   --destructive-soft-pressed: var(--bh-interactive-danger-soft-pressed);
-  --font-sans: var(--bh-font-family);
-  --foreground: var(--bh-content-default);
-  --ghost: var(--bh-interactive-ghost-default);
-  --ghost-hover: var(--bh-interactive-ghost-hover);
-  --ghost-pressed: var(--bh-interactive-ghost-pressed);
-  --input: var(--bh-border-input);
-  --muted: var(--bh-bg-muted);
-  --muted-foreground: var(--bh-content-muted);
-  --outline: var(--bh-interactive-outlined-default);
-  --outline-hover: var(--bh-interactive-outlined-hover);
-  --outline-pressed: var(--bh-interactive-outlined-pressed);
-  --popover: var(--bh-bg-raised);
-  --popover-foreground: var(--bh-content-default);
-  --primary: var(--bh-interactive-brand-default);
-  --primary-foreground: var(--bh-content-on-brand);
-  --primary-hover: var(--bh-interactive-brand-hover);
-  --primary-pressed: var(--bh-interactive-brand-pressed);
-  --radius: var(--bh-control-default);
-  --radius-lg: var(--bh-radius-lg-8);
-  --radius-md: var(--bh-radius-md-6);
-  --radius-sm: var(--bh-radius-sm-4);
-  --radius-xl: var(--bh-radius-xl-10);
-  --ring: var(--bh-border-focus);
-  --secondary: var(--bh-interactive-secondary-default);
-  --secondary-foreground: var(--bh-content-default);
-  --secondary-hover: var(--bh-interactive-secondary-hover);
-  --secondary-pressed: var(--bh-interactive-secondary-pressed);
+  --elevation-01: 0px 0px 0px 1px rgb(0 0 0 / 0.06), inset 0px 0px 0px 1px rgb(255 255 255 / 0);
+  --elevation-02: 0px 0px 0px 1px rgb(0 0 0 / 0.06), 0px 1px 1px -0.5px rgb(0 0 0 / 0.06), inset 0px 1px 0px 0px rgb(255 255 255 / 0), inset 0px 0px 0px 1px rgb(255 255 255 / 0);
+  --elevation-03: 0px 0px 0px 1px rgb(0 0 0 / 0.06), 0px 1px 1px -0.5px rgb(0 0 0 / 0.06), 0px 3px 3px -1.5px rgb(0 0 0 / 0.06), inset 0px 1px 0px 0px rgb(255 255 255 / 0), inset 0px 0px 0px 1px rgb(255 255 255 / 0);
+  --elevation-04: 0px 0px 0px 1px rgb(0 0 0 / 0.06), 0px 1px 1px -0.5px rgb(0 0 0 / 0.06), 0px 3px 3px -1.5px rgb(0 0 0 / 0.06), 0px 6px 6px -3px rgb(0 0 0 / 0.06), inset 0px 1px 0px 0px rgb(255 255 255 / 0), inset 0px 0px 0px 1px rgb(255 255 255 / 0);
+  --elevation-05: 0px 0px 0px 1px rgb(0 0 0 / 0.06), 0px 1px 1px -0.5px rgb(0 0 0 / 0.06), 0px 3px 3px -1.5px rgb(0 0 0 / 0.06), 0px 6px 6px -3px rgb(0 0 0 / 0.06), 0px 12px 12px -6px rgb(0 0 0 / 0.06), inset 0px 1px 0px 0px rgb(255 255 255 / 0), inset 0px 0px 0px 1px rgb(255 255 255 / 0);
   --elevation-06: 0px 0px 0px 1px rgb(0 0 0 / 0.06), 0px 1px 1px -0.5px rgb(0 0 0 / 0.06), 0px 3px 3px -1.5px rgb(0 0 0 / 0.06), 0px 6px 6px -3px rgb(0 0 0 / 0.06), 0px 12px 12px -6px rgb(0 0 0 / 0.06), 0px 24px 24px -12px rgb(0 0 0 / 0.06), inset 0px 1px 0px 0px rgb(255 255 255 / 0), inset 0px 0px 0px 1px rgb(255 255 255 / 0);
   --elevation-07: 0px 0px 0px 1px rgb(0 0 0 / 0.06), 0px 1px 1px -0.5px rgb(0 0 0 / 0.06), 0px 3px 3px -1.5px rgb(0 0 0 / 0.06), 0px 6px 6px -3px rgb(0 0 0 / 0.06), 0px 12px 12px -6px rgb(0 0 0 / 0.06), 0px 24px 24px -12px rgb(0 0 0 / 0.06), 0px 48px 48px -24px rgb(0 0 0 / 0.06), inset 0px 1px 0px 0px rgb(255 255 255 / 0), inset 0px 0px 0px 1px rgb(255 255 255 / 0);
   --elevation-accordion-item: none;
@@ -1418,8 +1396,6 @@
   --elevation-date-time-input: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-border-input);
   --elevation-input: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-input-border, var(--bh-border-input)), var(--elevation-component-default);
   --elevation-input-focus-ring: var(--elevation-component-focus-stroke);
-  --elevation-04: 0px 0px 0px 1px rgb(0 0 0 / 0.06), 0px 1px 1px -0.5px rgb(0 0 0 / 0.06), 0px 3px 3px -1.5px rgb(0 0 0 / 0.06), 0px 6px 6px -3px rgb(0 0 0 / 0.06), inset 0px 1px 0px 0px rgb(255 255 255 / 0), inset 0px 0px 0px 1px rgb(255 255 255 / 0);
-  --elevation-03: 0px 0px 0px 1px rgb(0 0 0 / 0.06), 0px 1px 1px -0.5px rgb(0 0 0 / 0.06), 0px 3px 3px -1.5px rgb(0 0 0 / 0.06), inset 0px 1px 0px 0px rgb(255 255 255 / 0), inset 0px 0px 0px 1px rgb(255 255 255 / 0);
   --elevation-menu: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-menu-border), var(--elevation-04);
   --elevation-pagination-active: var(--elevation-button-raised);
   --elevation-pagination-control: var(--elevation-button-soft);
@@ -1439,13 +1415,37 @@
   --elevation-slider-thumb: var(--elevation-03);
   --elevation-slider-thumb-focus: var(--elevation-slider-thumb), var(--elevation-component-focus-ring);
   --elevation-slider-tooltip: var(--elevation-04);
-  --elevation-02: 0px 0px 0px 1px rgb(0 0 0 / 0.06), 0px 1px 1px -0.5px rgb(0 0 0 / 0.06), inset 0px 1px 0px 0px rgb(255 255 255 / 0), inset 0px 0px 0px 1px rgb(255 255 255 / 0);
   --elevation-social-button: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-social-button-border, transparent), var(--elevation-component-default);
   --elevation-social-button-focus: var(--elevation-social-button), var(--elevation-component-focus-ring);
   --elevation-social-button-focus-ring: var(--elevation-component-focus-ring);
   --elevation-textarea: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-textarea-border, var(--bh-border-input)), var(--elevation-component-default);
-  --elevation-05: 0px 0px 0px 1px rgb(0 0 0 / 0.06), 0px 1px 1px -0.5px rgb(0 0 0 / 0.06), 0px 3px 3px -1.5px rgb(0 0 0 / 0.06), 0px 6px 6px -3px rgb(0 0 0 / 0.06), 0px 12px 12px -6px rgb(0 0 0 / 0.06), inset 0px 1px 0px 0px rgb(255 255 255 / 0), inset 0px 0px 0px 1px rgb(255 255 255 / 0);
-  --elevation-01: 0px 0px 0px 1px rgb(0 0 0 / 0.06), inset 0px 0px 0px 1px rgb(255 255 255 / 0);
+  --font-sans: var(--bh-font-family);
+  --foreground: var(--bh-content-default);
+  --ghost: var(--bh-interactive-ghost-default);
+  --ghost-hover: var(--bh-interactive-ghost-hover);
+  --ghost-pressed: var(--bh-interactive-ghost-pressed);
+  --input: var(--bh-border-input);
+  --muted: var(--bh-bg-muted);
+  --muted-foreground: var(--bh-content-muted);
+  --outline: var(--bh-interactive-outlined-default);
+  --outline-hover: var(--bh-interactive-outlined-hover);
+  --outline-pressed: var(--bh-interactive-outlined-pressed);
+  --popover: var(--bh-bg-raised);
+  --popover-foreground: var(--bh-content-default);
+  --primary: var(--bh-interactive-brand-default);
+  --primary-foreground: var(--bh-content-on-brand);
+  --primary-hover: var(--bh-interactive-brand-hover);
+  --primary-pressed: var(--bh-interactive-brand-pressed);
+  --radius: var(--bh-control-default);
+  --radius-lg: var(--bh-radius-lg-8);
+  --radius-md: var(--bh-radius-md-6);
+  --radius-sm: var(--bh-radius-sm-4);
+  --radius-xl: var(--bh-radius-xl-10);
+  --ring: var(--bh-border-focus);
+  --secondary: var(--bh-interactive-secondary-default);
+  --secondary-foreground: var(--bh-content-default);
+  --secondary-hover: var(--bh-interactive-secondary-hover);
+  --secondary-pressed: var(--bh-interactive-secondary-pressed);
   --soft: var(--bh-interactive-soft-default);
   --soft-hover: var(--bh-interactive-soft-hover);
   --soft-pressed: var(--bh-interactive-soft-pressed);
@@ -2500,27 +2500,11 @@
   --destructive-soft-foreground: var(--bh-content-danger-default);
   --destructive-soft-hover: var(--bh-interactive-danger-soft-hover);
   --destructive-soft-pressed: var(--bh-interactive-danger-soft-pressed);
-  --foreground: var(--bh-content-default);
-  --ghost: var(--bh-interactive-ghost-default);
-  --ghost-hover: var(--bh-interactive-ghost-hover);
-  --ghost-pressed: var(--bh-interactive-ghost-pressed);
-  --input: var(--bh-border-input);
-  --muted: var(--bh-bg-muted);
-  --muted-foreground: var(--bh-content-muted);
-  --outline: var(--bh-interactive-outlined-default);
-  --outline-hover: var(--bh-interactive-outlined-hover);
-  --outline-pressed: var(--bh-interactive-outlined-pressed);
-  --popover: var(--bh-bg-raised);
-  --popover-foreground: var(--bh-content-default);
-  --primary: var(--bh-interactive-brand-default);
-  --primary-foreground: var(--bh-content-on-brand);
-  --primary-hover: var(--bh-interactive-brand-hover);
-  --primary-pressed: var(--bh-interactive-brand-pressed);
-  --ring: var(--bh-border-focus);
-  --secondary: var(--bh-interactive-secondary-default);
-  --secondary-foreground: var(--bh-content-default);
-  --secondary-hover: var(--bh-interactive-secondary-hover);
-  --secondary-pressed: var(--bh-interactive-secondary-pressed);
+  --elevation-01: 0px 0px 0px 1px rgb(0 0 0 / 0), inset 0px 0px 0px 1px rgb(255 255 255 / 0.04);
+  --elevation-02: 0px 0px 0px 1px rgb(0 0 0 / 0), 0px 1px 1px -0.5px rgb(0 0 0 / 0.18), inset 0px 1px 0px 0px rgb(255 255 255 / 0.04), inset 0px 0px 0px 1px rgb(255 255 255 / 0.04);
+  --elevation-03: 0px 0px 0px 1px rgb(0 0 0 / 0.16), 0px 1px 1px -0.5px rgb(0 0 0 / 0.18), 0px 3px 3px -1.5px rgb(0 0 0 / 0.18), inset 0px 1px 0px 0px rgb(255 255 255 / 0.06), inset 0px 0px 0px 1px rgb(255 255 255 / 0.04);
+  --elevation-04: 0px 0px 0px 1px rgb(0 0 0 / 0.16), 0px 1px 1px -0.5px rgb(0 0 0 / 0.18), 0px 3px 3px -1.5px rgb(0 0 0 / 0.18), 0px 6px 6px -3px rgb(0 0 0 / 0.18), inset 0px 1px 0px 0px rgb(255 255 255 / 0.06), inset 0px 0px 0px 1px rgb(255 255 255 / 0.04);
+  --elevation-05: 0px 0px 0px 1px rgb(0 0 0 / 0.16), 0px 1px 1px -0.5px rgb(0 0 0 / 0.18), 0px 3px 3px -1.5px rgb(0 0 0 / 0.18), 0px 6px 6px -3px rgb(0 0 0 / 0.18), 0px 12px 12px -6px rgb(0 0 0 / 0.18), inset 0px 1px 0px 0px rgb(255 255 255 / 0.08), inset 0px 0px 0px 1px rgb(255 255 255 / 0.04);
   --elevation-06: 0px 0px 0px 1px rgb(0 0 0 / 0.16), 0px 1px 1px -0.5px rgb(0 0 0 / 0.18), 0px 3px 3px -1.5px rgb(0 0 0 / 0.18), 0px 6px 6px -3px rgb(0 0 0 / 0.18), 0px 12px 12px -6px rgb(0 0 0 / 0.18), 0px 24px 24px -12px rgb(0 0 0 / 0.18), inset 0px 1px 0px 0px rgb(255 255 255 / 0.08), inset 0px 0px 0px 1px rgb(255 255 255 / 0.06);
   --elevation-07: 0px 0px 0px 1px rgb(0 0 0 / 0.2), 0px 1px 1px -0.5px rgb(0 0 0 / 0.18), 0px 3px 3px -1.5px rgb(0 0 0 / 0.18), 0px 6px 6px -3px rgb(0 0 0 / 0.18), 0px 12px 12px -6px rgb(0 0 0 / 0.18), 0px 24px 24px -12px rgb(0 0 0 / 0.18), 0px 48px 48px -24px rgb(0 0 0 / 0.18), inset 0px 1px 0px 0px rgb(255 255 255 / 0.11), inset 0px 0px 0px 1px rgb(255 255 255 / 0.06);
   --elevation-button-danger-focus: var(--elevation-component-danger-focus-ring);
@@ -2544,8 +2528,6 @@
   --elevation-date-surface: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-date-surface-border, var(--bh-border-subtle)), var(--elevation-04);
   --elevation-input: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-input-border, var(--bh-border-input)), var(--elevation-component-default);
   --elevation-input-focus-ring: var(--elevation-component-focus-stroke);
-  --elevation-04: 0px 0px 0px 1px rgb(0 0 0 / 0.16), 0px 1px 1px -0.5px rgb(0 0 0 / 0.18), 0px 3px 3px -1.5px rgb(0 0 0 / 0.18), 0px 6px 6px -3px rgb(0 0 0 / 0.18), inset 0px 1px 0px 0px rgb(255 255 255 / 0.06), inset 0px 0px 0px 1px rgb(255 255 255 / 0.04);
-  --elevation-03: 0px 0px 0px 1px rgb(0 0 0 / 0.16), 0px 1px 1px -0.5px rgb(0 0 0 / 0.18), 0px 3px 3px -1.5px rgb(0 0 0 / 0.18), inset 0px 1px 0px 0px rgb(255 255 255 / 0.06), inset 0px 0px 0px 1px rgb(255 255 255 / 0.04);
   --elevation-menu: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-menu-border), var(--elevation-04);
   --elevation-progress-slider-thumb-focus: var(--elevation-component-focus-ring);
   --elevation-radio-card: inset 0px 0px 0px var(--bh-radio-card-border-width, var(--bh-border-width-default)) var(--bh-radio-card-border, var(--bh-border-default)), var(--elevation-radio-card-surface);
@@ -2558,13 +2540,31 @@
   --elevation-select-trigger: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-trigger-border-current, var(--bh-select-trigger-border)), var(--elevation-component-default);
   --elevation-slider-thumb-focus: var(--elevation-slider-thumb), var(--elevation-component-focus-ring);
   --elevation-slider-tooltip: var(--elevation-04);
-  --elevation-02: 0px 0px 0px 1px rgb(0 0 0 / 0), 0px 1px 1px -0.5px rgb(0 0 0 / 0.18), inset 0px 1px 0px 0px rgb(255 255 255 / 0.04), inset 0px 0px 0px 1px rgb(255 255 255 / 0.04);
   --elevation-social-button: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-social-button-border, transparent), var(--elevation-component-default);
   --elevation-social-button-focus: var(--elevation-social-button), var(--elevation-component-focus-ring);
   --elevation-social-button-focus-ring: var(--elevation-component-focus-ring);
   --elevation-textarea: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-textarea-border, var(--bh-border-input)), var(--elevation-component-default);
-  --elevation-05: 0px 0px 0px 1px rgb(0 0 0 / 0.16), 0px 1px 1px -0.5px rgb(0 0 0 / 0.18), 0px 3px 3px -1.5px rgb(0 0 0 / 0.18), 0px 6px 6px -3px rgb(0 0 0 / 0.18), 0px 12px 12px -6px rgb(0 0 0 / 0.18), inset 0px 1px 0px 0px rgb(255 255 255 / 0.08), inset 0px 0px 0px 1px rgb(255 255 255 / 0.04);
-  --elevation-01: 0px 0px 0px 1px rgb(0 0 0 / 0), inset 0px 0px 0px 1px rgb(255 255 255 / 0.04);
+  --foreground: var(--bh-content-default);
+  --ghost: var(--bh-interactive-ghost-default);
+  --ghost-hover: var(--bh-interactive-ghost-hover);
+  --ghost-pressed: var(--bh-interactive-ghost-pressed);
+  --input: var(--bh-border-input);
+  --muted: var(--bh-bg-muted);
+  --muted-foreground: var(--bh-content-muted);
+  --outline: var(--bh-interactive-outlined-default);
+  --outline-hover: var(--bh-interactive-outlined-hover);
+  --outline-pressed: var(--bh-interactive-outlined-pressed);
+  --popover: var(--bh-bg-raised);
+  --popover-foreground: var(--bh-content-default);
+  --primary: var(--bh-interactive-brand-default);
+  --primary-foreground: var(--bh-content-on-brand);
+  --primary-hover: var(--bh-interactive-brand-hover);
+  --primary-pressed: var(--bh-interactive-brand-pressed);
+  --ring: var(--bh-border-focus);
+  --secondary: var(--bh-interactive-secondary-default);
+  --secondary-foreground: var(--bh-content-default);
+  --secondary-hover: var(--bh-interactive-secondary-hover);
+  --secondary-pressed: var(--bh-interactive-secondary-pressed);
   --soft: var(--bh-interactive-soft-default);
   --soft-hover: var(--bh-interactive-soft-hover);
   --soft-pressed: var(--bh-interactive-soft-pressed);
@@ -2658,6 +2658,40 @@
 }
 
 /* Banhaten authored token utilities. */
+
+/* Remove Tailwind's parallel depth scale; Banhaten publishes elevation only. */
+@theme {
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+  --text-shadow-*: initial;
+}
+
+/* Neutralize Tailwind's emitted defaults when this file is imported after it. */
+:root,
+:host {
+  --shadow-2xs: unset;
+  --shadow-xs: unset;
+  --shadow-sm: unset;
+  --shadow-md: unset;
+  --shadow-lg: unset;
+  --shadow-xl: unset;
+  --shadow-2xl: unset;
+  --inset-shadow-2xs: initial;
+  --inset-shadow-xs: initial;
+  --inset-shadow-sm: initial;
+  --drop-shadow-xs: initial;
+  --drop-shadow-sm: initial;
+  --drop-shadow-md: initial;
+  --drop-shadow-lg: initial;
+  --drop-shadow-xl: initial;
+  --drop-shadow-2xl: initial;
+  --text-shadow-2xs: initial;
+  --text-shadow-xs: initial;
+  --text-shadow-sm: initial;
+  --text-shadow-md: initial;
+  --text-shadow-lg: initial;
+}
 
 @theme inline {
   --font-sans: var(--bh-font-family);

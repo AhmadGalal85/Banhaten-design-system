@@ -113,7 +113,7 @@
       "--ring": "--bh-border-focus",
       "--danger-ring": "--bh-border-focus-danger"
     },
-    "elevationTokens": "Figma elevation/01 through elevation/07 are published as --elevation-01 through --elevation-07 with exact light and dark color-variable resolutions; no effect tokens were present in the provided zip archives"
+    "elevationTokens": "Figma elevation/01 through elevation/07 are published as --elevation-01 through --elevation-07 with exact light and dark color-variable resolutions; CSS box-shadow remains the browser rendering mechanism"
   },
   "tokens": {
     "colorMode": {
