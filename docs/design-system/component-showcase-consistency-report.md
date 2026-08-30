@@ -74,15 +74,15 @@ Every public component page should use this consistent pattern:
 ### What Button Is Missing Or Inconsistent
 
 - Registry size metadata now matches the implementation and examples, including `xl` and `icon-xl`.
-- Source supports compatibility variants that are not part of the visible registry contract: `destructive`, `soft-destructive`, `success`, `warning`, and `link`. Decide whether these are public aliases, deprecated aliases, or should be removed.
+- The visible contract now publishes `success`, `warning`, and `link` as canonical variants. `destructive` and `soft-destructive` remain documented compatibility aliases for `danger` and `soft-danger`.
 - Button now has a component markdown page and is listed in the component docs index.
 - The interactive inspector has been removed from the Button page, matching the new page direction.
 - The page is a high-quality bespoke file rather than a scalable shared template. Copying it component by component would increase drift.
-- Test coverage only smoke-renders a basic Button. It does not assert the variant/size contract, `asChild`, loading composition, icon sizing, or source/metadata parity.
+- Focused parity coverage now locks Button's runtime variant union, canonical catalog/index/spec values, manual API and example lists, distinct recipes, and exact compatibility aliases. Broader behavior such as `asChild`, loading composition, and icon sizing remains covered by shared component and browser checks rather than this focused contract test.
 
 ### Verdict
 
-Button should be the content-quality model, not the code-shape model. Its opening preview, registry size metadata, and component markdown docs now match the proposed standard. The remaining work is the source-supported alias policy and a metadata parity check.
+Button should be the content-quality model, not the code-shape model. Its opening preview, registry metadata, canonical variant policy, component markdown docs, and source parity check now match the proposed standard.
 
 ## Presentation Families
 
@@ -145,8 +145,8 @@ Button should be the content-quality model, not the code-shape model. Its openin
 
 ### P0: Fix Contract Drift
 
-- Decide the public/deprecated status of Button compatibility variants: `destructive`, `soft-destructive`, `success`, `warning`, and `link`.
-- Add a parity check that compares registry metadata values against obvious exported spec/example usage for variants and sizes.
+- Button's variant policy is resolved: `success`, `warning`, and `link` are canonical; `destructive` and `soft-destructive` are deprecated aliases for `danger` and `soft-danger`.
+- Button now has a focused parity check across its runtime types, registry metadata, generated index, playground spec, Markdown API, and examples. Apply that pattern to other components when drift is found.
 
 ### P0: Pick One Page Standard
 

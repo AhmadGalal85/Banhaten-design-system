@@ -17,6 +17,7 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 - Elevation now publishes the complete seven-level Figma scale as `--elevation-01` through `--elevation-07`, with dedicated reviewed light and dark values and updated token documentation.
 - Shared icon and icon-slot geometry is tokenized across controls, navigation, feedback, and data-display components for more consistent alignment.
 - Sidebar defaults now use a 280px expanded shell and a 48px collapsed rail, with logical placement and spacing throughout.
+- Button now publishes `success`, `warning`, and `link` as canonical variants across its catalog, documentation, examples, and playground.
 
 ### Fixed
 
@@ -29,6 +30,7 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 
 - To retain the previous blue default, set `data-theme="blue"` on the themed root; roots without `data-theme` now resolve to gray.
 - Review custom Sidebar shells before updating because the canonical expanded and collapsed widths and the recommended header, menu, and footer composition have changed. Run `npx banhaten diff sidebar` before `npx banhaten update sidebar`, and use `--force` only after reviewing local generated-file changes.
+- Button's `destructive` and `soft-destructive` values remain accepted as deprecated compatibility aliases; migrate to `danger` and `soft-danger`, respectively.
 
 ## 0.3.0 - 2026-08-21
 

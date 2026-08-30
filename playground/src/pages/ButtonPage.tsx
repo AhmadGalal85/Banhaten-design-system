@@ -57,6 +57,9 @@ const variantsCode = `<div className="flex flex-wrap items-center gap-3">
   <Button variant="danger">Danger</Button>
   <Button variant="soft-danger">Soft Danger</Button>
   <Button variant="white">White</Button>
+  <Button variant="success">Success</Button>
+  <Button variant="warning">Warning</Button>
+  <Button variant="link">Link</Button>
 </div>`
 
 const sizesCode = `<div className="flex flex-wrap items-center gap-3">
@@ -170,7 +173,7 @@ export function ButtonPage({
     <ComponentDocPage
       componentId="button"
       title="Button"
-      description="The action primitive: nine semantic variants, a five-step size scale plus icon-only sizes, icon composition, loading and disabled states, link rendering through asChild, and bilingual RTL layout."
+      description="The action primitive: twelve canonical semantic variants, a five-step size scale plus icon-only sizes, icon composition, loading and disabled states, link rendering through asChild, and bilingual RTL layout."
       tokens={tokens}
       base={{
         children: (
@@ -282,7 +285,7 @@ const buttonAlternatives: DocAlternative[] = [
     id: "variants",
     title: "Variants",
     description:
-      "Nine documented variants. Emphasis drops from the raised primary fill down to ghost, and danger keeps its own filled and soft pair.",
+      "Twelve canonical variants. Success, warning, and link are first-class treatments; the deprecated destructive aliases are accepted for compatibility but are not duplicated here.",
     code: variantsCode,
     children: (
       <div className="flex flex-wrap items-center gap-3">

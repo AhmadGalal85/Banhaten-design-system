@@ -16,6 +16,9 @@ export function ButtonDemo() {
         <Button variant="danger">Danger</Button>
         <Button variant="soft-danger">Soft Danger</Button>
         <Button variant="white">White</Button>
+        <Button variant="success">Success</Button>
+        <Button variant="warning">Warning</Button>
+        <Button variant="link">Link</Button>
       </div>
 
       <div className="flex flex-wrap items-center gap-[var(--bh-space-xl-12)]">

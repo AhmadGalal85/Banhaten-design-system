@@ -1,0 +1,130 @@
+/// <reference types="vite/client" />
+
+import { describe, expect, it } from "vitest"
+
+import buttonCatalog from "../../../registry/catalog/components/button.json"
+import buttonMarkdown from "../../../docs/design-system/components/button.md?raw"
+import {
+  buttonVariants as runtimeButtonVariants,
+  type ButtonProps,
+} from "../../../registry/components/button"
+import buttonDemoSource from "../../../registry/examples/button-demo.tsx?raw"
+import registryIndex from "../../../registry/index.json"
+import { buttonVariants as documentedButtonVariants } from "../button-spec"
+import buttonPageSource from "../pages/ButtonPage.tsx?raw"
+
+const canonicalButtonVariants = [
+  "default",
+  "secondary",
+  "soft",
+  "outline",
+  "ghost",
+  "ghost-primary",
+  "danger",
+  "soft-danger",
+  "white",
+  "success",
+  "warning",
+  "link",
+] as const
+
+const acceptedButtonVariants = [
+  ...canonicalButtonVariants,
+  "destructive",
+  "soft-destructive",
+] as const satisfies readonly NonNullable<ButtonProps["variant"]>[]
+
+type AcceptedButtonVariant = (typeof acceptedButtonVariants)[number]
+type RuntimeButtonVariant = NonNullable<ButtonProps["variant"]>
+type AssertNever<T extends never> = T
+type _NoMissingRuntimeVariants = AssertNever<
+  Exclude<RuntimeButtonVariant, AcceptedButtonVariant>
+>
+type _NoUnexpectedRuntimeVariants = AssertNever<
+  Exclude<AcceptedButtonVariant, RuntimeButtonVariant>
+>
+
+describe("Button variant contract", () => {
+  it("publishes every canonical treatment and accepted compatibility alias", () => {
+    expect(buttonCatalog.variants).toEqual(canonicalButtonVariants)
+    expect(registryIndex.components.button.variants).toEqual(
+      canonicalButtonVariants
+    )
+    expect(documentedButtonVariants.map(({ id }) => id)).toEqual(
+      canonicalButtonVariants
+    )
+
+    expect(extractQuotedValues(buttonCatalog.props.variant.type)).toEqual(
+      acceptedButtonVariants
+    )
+    expect(
+      extractQuotedValues(registryIndex.components.button.props.variant.type)
+    ).toEqual(acceptedButtonVariants)
+    expect(buttonCatalog.props.variant.description).toContain(
+      "destructive and soft-destructive compatibility aliases"
+    )
+  })
+
+  it("keeps canonical recipes distinct and compatibility aliases exact", () => {
+    const canonicalRecipes = canonicalButtonVariants.map((variant) =>
+      runtimeButtonVariants({ variant })
+    )
+
+    expect(canonicalRecipes.every(Boolean)).toBe(true)
+    expect(new Set(canonicalRecipes)).toHaveLength(
+      canonicalButtonVariants.length
+    )
+    expect(runtimeButtonVariants({ variant: "destructive" })).toBe(
+      runtimeButtonVariants({ variant: "danger" })
+    )
+    expect(runtimeButtonVariants({ variant: "soft-destructive" })).toBe(
+      runtimeButtonVariants({ variant: "soft-danger" })
+    )
+    expect(runtimeButtonVariants({ variant: "success" })).toContain(
+      "--bh-interactive-success-default"
+    )
+    expect(runtimeButtonVariants({ variant: "warning" })).toContain(
+      "--bh-interactive-warning-default"
+    )
+    expect(runtimeButtonVariants({ variant: "link" })).toContain(
+      "--bh-content-brand-default"
+    )
+  })
+
+  it("keeps the hand-authored API and examples on the canonical list", () => {
+    const apiValuesCell = buttonMarkdown.match(
+      /^\| `variant` \| (?<values>[^|]+) \|/m
+    )?.groups?.values
+    const variantsCode = buttonPageSource.match(
+      /const variantsCode = `(?<code>[\s\S]*?)`/
+    )?.groups?.code
+    const registryVariantRow = buttonDemoSource.match(
+      /<div className="flex flex-wrap items-center gap-\[var\(--bh-space-xl-12\)\]">(?<code>[\s\S]*?)<\/div>/
+    )?.groups?.code
+
+    expect(extractBacktickValues(apiValuesCell)).toEqual(
+      canonicalButtonVariants
+    )
+    expect(extractButtonVariants(variantsCode)).toEqual(
+      canonicalButtonVariants
+    )
+    expect(extractButtonVariants(registryVariantRow)).toEqual(
+      canonicalButtonVariants
+    )
+  })
+})
+
+function extractQuotedValues(type: string) {
+  return Array.from(type.matchAll(/"([^"]+)"/g), ([, value]) => value)
+}
+
+function extractBacktickValues(source: string | undefined) {
+  return Array.from(source?.matchAll(/`([^`]+)`/g) ?? [], ([, value]) => value)
+}
+
+function extractButtonVariants(source: string | undefined) {
+  return Array.from(
+    source?.matchAll(/<Button(?:\s+variant="([^"]+)")?[^>]*>/g) ?? [],
+    ([, variant]) => variant ?? "default"
+  )
+}

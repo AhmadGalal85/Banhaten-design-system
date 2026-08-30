@@ -9,6 +9,9 @@ export type ButtonVariant = {
     | "danger"
     | "soft-danger"
     | "white"
+    | "success"
+    | "warning"
+    | "link"
   label: string
   arabic: string
   shadow: "raised" | "surface" | "soft" | "none"
@@ -56,6 +59,9 @@ export const buttonVariants: ButtonVariant[] = [
     shadow: "none",
   },
   { id: "white", label: "White", arabic: "انقر هنا", shadow: "none" },
+  { id: "success", label: "Success", arabic: "انقر هنا", shadow: "raised" },
+  { id: "warning", label: "Warning", arabic: "انقر هنا", shadow: "raised" },
+  { id: "link", label: "Link", arabic: "انقر هنا", shadow: "none" },
 ]
 
 export const buttonSizes: ButtonSize[] = [

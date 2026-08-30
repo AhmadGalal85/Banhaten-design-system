@@ -20,6 +20,11 @@
     }
   ],
   "props": {
+    "variant": {
+      "type": "\"default\" | \"secondary\" | \"soft\" | \"outline\" | \"ghost\" | \"ghost-primary\" | \"danger\" | \"soft-danger\" | \"white\" | \"success\" | \"warning\" | \"link\" | \"destructive\" | \"soft-destructive\"",
+      "default": "default",
+      "description": "Twelve canonical semantic treatments. The deprecated destructive and soft-destructive compatibility aliases remain accepted and map to danger and soft-danger, respectively."
+    },
     "density": {
       "type": "\"compact\" | \"default\" | \"comfortable\"",
       "default": "comfortable",
@@ -45,7 +50,10 @@
     "ghost-primary",
     "danger",
     "soft-danger",
-    "white"
+    "white",
+    "success",
+    "warning",
+    "link"
   ],
   "sizes": [
     "xs",
