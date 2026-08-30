@@ -688,6 +688,21 @@ const rowStateRows: RowStateRow[] = [
   },
 ]
 
+type KeyedValueRow = TableRowBase & {
+  amount: number
+  reference: string
+}
+
+const keyedValueColumns: TableColumn<KeyedValueRow>[] = [
+  { id: "reference", header: "Reference", width: "fill" },
+  { align: "end", id: "amount", header: "Amount", width: 160 },
+]
+
+const keyedValueRows: KeyedValueRow[] = [
+  { amount: 1250, id: "invoice-1042", reference: "INV-1042" },
+  { amount: 0, id: "invoice-1043", reference: "INV-1043" },
+]
+
 type AnatomyRow = TableRowBase & {
   name: string
   status: "Ready" | "Review"
@@ -789,6 +804,22 @@ const dataTableCode = `const filters: DataTableFilter<ProjectDataRow>[] = [
   title="Component Operations"
 />`
 
+const keyedValuesCode = `import { Table, type TableColumn, type TableRowBase } from "@/components/ui/expanded/Table"
+
+type InvoiceRow = TableRowBase & { amount: number; reference: string }
+
+const columns: TableColumn<InvoiceRow>[] = [
+  { id: "reference", header: "Reference", width: "fill" },
+  { align: "end", id: "amount", header: "Amount", width: 160 },
+]
+
+const rows: InvoiceRow[] = [
+  { amount: 1250, id: "invoice-1042", reference: "INV-1042" },
+  { amount: 0, id: "invoice-1043", reference: "INV-1043" },
+]
+
+<Table columns={columns} rows={rows} />`
+
 const sizesCode = `<div className="grid gap-4">
   <Table columns={densityColumns} rows={densityRows} size="sm" />
   <Table columns={densityColumns} rows={densityRows} size="lg" />
@@ -881,6 +912,18 @@ export default function TablePage() {
             sort={dataSort}
             title="Component Operations"
           />
+        </div>
+      ),
+    },
+    {
+      id: "keyed-values",
+      title: "Keyed primitive values",
+      description:
+        "A data column without item or renderCell safely reads a matching string or number field from the row. Use an explicit renderer for formatted or complex values.",
+      code: keyedValuesCode,
+      children: (
+        <div className="w-full min-w-0" style={compactTableStyle}>
+          <Table columns={keyedValueColumns} rows={keyedValueRows} />
         </div>
       ),
     },

@@ -293,11 +293,9 @@ export function Table<Row extends TableRowBase>({
                         label={`Select row ${row.id}`}
                         onChange={(checked) => toggleRow(row, checked)}
                       />
-                    ) : column.renderCell ? (
-                      column.renderCell(row)
-                    ) : column.item ? (
-                      renderTableItem(column.item(row), size)
-                    ) : null}
+                    ) : (
+                      renderTableCell(column, row, size)
+                    )}
                   </td>
                 ))}
               </tr>
@@ -307,6 +305,22 @@ export function Table<Row extends TableRowBase>({
       </table>
     </div>
   );
+}
+
+function renderTableCell<Row extends TableRowBase>(
+  column: TableColumn<Row>,
+  row: Row,
+  size: TableSize,
+) {
+  if (column.renderCell) return column.renderCell(row);
+  if (column.item) return renderTableItem(column.item(row), size);
+  if ((column.kind ?? "data") !== "data") return null;
+  if (!Object.prototype.hasOwnProperty.call(row, column.id)) return null;
+
+  const value: unknown = Reflect.get(row, column.id);
+  if (typeof value !== "string" && typeof value !== "number") return null;
+
+  return renderTableItem({ type: "text", value: String(value) }, size);
 }
 
 const defaultDataTablePagination: DataTablePagination = {};

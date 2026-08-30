@@ -7012,6 +7012,9 @@
         "--bh-text-body-sm-regular-line-height",
         "--bh-text-body-xs-regular-font-size",
         "--elevation-component-focus-ring"
+      ],
+      "features": [
+        "safe row-key cell fallback"
       ]
     },
     "empty-state": {
