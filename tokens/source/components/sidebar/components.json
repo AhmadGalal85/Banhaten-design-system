@@ -73,6 +73,18 @@
       "type": "dimension",
       "value": "36px"
     },
+    "--bh-sidebar-user-preview-gap": {
+      "type": "alias",
+      "value": "var(--bh-space-md-8)"
+    },
+    "--bh-sidebar-user-preview-height": {
+      "type": "dimension",
+      "value": "56px"
+    },
+    "--bh-sidebar-user-preview-width": {
+      "type": "dimension",
+      "value": "232px"
+    },
     "--bh-sidebar-workspace-card-height": {
       "type": "dimension",
       "value": "50px"
@@ -90,8 +102,8 @@
       "value": "15px"
     },
     "--bh-sidebar-level-2-indent-width": {
-      "type": "dimension",
-      "value": "44px"
+      "type": "alias",
+      "value": "var(--bh-sidebar-icon-slot-size)"
     },
     "--bh-sidebar-tree-item-height": {
       "type": "dimension",
@@ -108,6 +120,26 @@
     "--bh-sidebar-section-gap": {
       "type": "alias",
       "value": "var(--bh-space-3xl-16)"
+    },
+    "--bh-sidebar-motion-duration": {
+      "type": "alias",
+      "value": "var(--bh-duration-default)"
+    },
+    "--bh-sidebar-motion-duration-content": {
+      "type": "alias",
+      "value": "var(--bh-duration-fast)"
+    },
+    "--bh-sidebar-motion-delay-content": {
+      "type": "duration",
+      "value": "40ms"
+    },
+    "--bh-sidebar-motion-easing": {
+      "type": "cubicBezier",
+      "value": "cubic-bezier(0.2, 0, 0.38, 0.9)"
+    },
+    "--bh-sidebar-min-height": {
+      "type": "dimension",
+      "value": "900px"
     },
     "--bh-sidebar-width": {
       "type": "dimension",
