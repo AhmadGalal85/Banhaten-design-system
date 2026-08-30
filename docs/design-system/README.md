@@ -12,6 +12,8 @@ Use these docs with the live playground.
 - [Support Matrix](./support-matrix.md): framework, runtime, browser, font, and package-manager baseline.
 - [Release Policy](./release-policy.md): stability tiers, versioning, deprecation, and launch gates.
 - [Roadmap](./roadmap.md): explicitly deferred product-specific components and promotion gates.
+- [Templates](./templates.md): 60 page, flow, and widget compositions built from Banhaten tokens and components.
+- [Template Gap Audit](./template-gap-audit.md): composition friction and prioritized candidates revealed by the template catalog.
 - [Launch Comparison](./launch-comparison-shadcn.md): the complete shadcn/ui benchmark, remediation register, and deliberate differences.
 - [Component Docs Pattern](./component-docs-pattern.md): the Base / Anatomy / Alternatives shape every playground component page follows.
 - [Components](./components/README.md): component markdown catalog.
