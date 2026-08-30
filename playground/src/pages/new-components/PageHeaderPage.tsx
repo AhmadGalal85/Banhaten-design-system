@@ -22,6 +22,28 @@ const rtlBreadcrumbs: PageHeaderProps["breadcrumbs"] = [
   { label: "المكونات", current: true },
 ]
 
+const billTabItems = [
+  "All",
+  "Draft 13",
+  "Awaiting approval 1",
+  "Awaiting payment 6",
+  "Paid",
+  "Repeating",
+]
+
+const rtlBillTabItems = [
+  "الكل",
+  "مسودة 13",
+  "في انتظار الموافقة 1",
+  "في انتظار الدفع 6",
+  "مدفوع",
+  "متكرر",
+]
+
+const tabOverflowStyle = {
+  maxWidth: "var(--bh-space-19xl-384)",
+}
+
 /**
  * Anatomy measures the header root, whose only full-width child is the section
  * wrapper. The leading icon lives inside that wrapper, so it is dropped here to
@@ -90,6 +112,63 @@ export function PageHeaderBase() {
     />
   )
 }`
+
+const tabOverflowCode = `const billTabItems = [
+  "All",
+  "Draft 13",
+  "Awaiting approval 1",
+  "Awaiting payment 6",
+  "Paid",
+  "Repeating",
+]
+
+const rtlBillTabItems = [
+  "الكل",
+  "مسودة 13",
+  "في انتظار الموافقة 1",
+  "في انتظار الدفع 6",
+  "مدفوع",
+  "متكرر",
+]
+
+const tabOverflowStyle = {
+  maxWidth: "var(--bh-space-19xl-384)",
+}
+
+<div className="grid gap-6">
+  <div className="w-full" style={tabOverflowStyle}>
+    <PageHeader
+      actions={false}
+      breadcrumbs={false}
+      icon={false}
+      tabs={{ ariaLabel: "Bills status", items: billTabItems }}
+      title="Full width"
+    />
+  </div>
+  <div className="w-full" style={tabOverflowStyle}>
+    <PageHeader
+      actions={false}
+      breadcrumbs={false}
+      icon={false}
+      tabs={{
+        ariaLabel: "Bills status content width",
+        fullWidth: false,
+        items: billTabItems,
+      }}
+      title="Content width"
+    />
+  </div>
+  <div className="w-full" style={tabOverflowStyle}>
+    <PageHeader
+      actions={false}
+      breadcrumbs={false}
+      dir="rtl"
+      icon={false}
+      tabs={{ ariaLabel: "حالات الفواتير", items: rtlBillTabItems }}
+      title="عرض كامل"
+    />
+  </div>
+</div>`
 
 const compactCode = `<PageHeader
   actions={[{ label: "Export" }, { label: "Share" }]}
@@ -232,6 +311,66 @@ export default function PageHeaderPage() {
 }
 
 const pageHeaderAlternatives: DocAlternative[] = [
+  {
+    id: "tab-overflow",
+    title: "Long tab labels",
+    description:
+      "Equal-share tabs preserve their intrinsic label widths and scroll when needed. `tabs.fullWidth: false` switches to content-width triggers with the same non-overlap guarantee; RTL uses the same local overflow contract.",
+    code: tabOverflowCode,
+    children: (
+      <div className="grid w-full gap-6">
+        <div
+          className="w-full"
+          data-page-header-tab-overflow="full-ltr"
+          style={tabOverflowStyle}
+        >
+          <PageHeader
+            actions={false}
+            breadcrumbs={false}
+            dir="ltr"
+            headingLevel={4}
+            icon={false}
+            tabs={{ ariaLabel: "Bills status", items: billTabItems }}
+            title="Full width"
+          />
+        </div>
+        <div
+          className="w-full"
+          data-page-header-tab-overflow="hug-ltr"
+          style={tabOverflowStyle}
+        >
+          <PageHeader
+            actions={false}
+            breadcrumbs={false}
+            dir="ltr"
+            headingLevel={4}
+            icon={false}
+            tabs={{
+              ariaLabel: "Bills status content width",
+              fullWidth: false,
+              items: billTabItems,
+            }}
+            title="Content width"
+          />
+        </div>
+        <div
+          className="w-full"
+          data-page-header-tab-overflow="full-rtl"
+          style={tabOverflowStyle}
+        >
+          <PageHeader
+            actions={false}
+            breadcrumbs={false}
+            dir="rtl"
+            headingLevel={4}
+            icon={false}
+            tabs={{ ariaLabel: "حالات الفواتير", items: rtlBillTabItems }}
+            title="عرض كامل"
+          />
+        </div>
+      </div>
+    ),
+  },
   {
     id: "compact",
     title: "Compact without tabs",

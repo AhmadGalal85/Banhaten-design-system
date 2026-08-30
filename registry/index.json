@@ -7166,7 +7166,7 @@
       ]
     },
     "page-header": {
-      "description": "Expanded page header composition with breadcrumbs, metadata, description copy, action groups, responsive layout, and optional local tabs.",
+      "description": "Expanded page header composition with breadcrumbs, metadata, description copy, action groups, responsive layout, and content-safe scrollable local tabs.",
       "status": "expanded",
       "states": [
         "default",
@@ -7183,8 +7183,8 @@
       ],
       "rtl": {
         "inheritsDirection": true,
-        "layout": "Heading, metadata, owned Breadcrumbs, Button actions, and Tabs mirror through inherited direction and logical spacing.",
-        "semantics": "Every tab trigger owns a matching panel, and breadcrumb navigation receives a stable accessible label.",
+        "layout": "Heading, metadata, owned Breadcrumbs, Button actions, and content-safe scrolling Tabs mirror through inherited direction and logical spacing.",
+        "semantics": "Every complete tab label remains available inside its trigger, every trigger owns a matching panel, and breadcrumb navigation receives a stable accessible label.",
         "textDirection": "Title and description use dir=\"auto\" so Arabic and Latin copy resolve independently and terminal punctuation stays at the content end."
       },
       "dependencies": {
@@ -7253,7 +7253,9 @@
       ],
       "features": [
         "Button-owned default-density secondary action styling",
-        "Breadcrumb-owned icon-slot visibility"
+        "Breadcrumb-owned icon-slot visibility",
+        "content-safe horizontal tab overflow",
+        "full-width tab opt-out"
       ]
     },
     "slideout": {

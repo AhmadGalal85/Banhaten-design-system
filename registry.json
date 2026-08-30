@@ -1490,7 +1490,7 @@
       "name": "page-header",
       "type": "registry:block",
       "title": "Page Header",
-      "description": "Expanded page header composition with breadcrumbs, metadata, description copy, action groups, responsive layout, and optional local tabs.",
+      "description": "Expanded page header composition with breadcrumbs, metadata, description copy, action groups, responsive layout, and content-safe scrollable local tabs.",
       "author": "Ahmad Galal",
       "registryDependencies": [
         "base",

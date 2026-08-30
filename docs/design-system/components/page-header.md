@@ -26,6 +26,7 @@ Figma reference: `Page Header`, node `1154:2816` in `Design system 3.0 Copy`.
 | `breadcrumbs` | `PageHeaderBreadcrumb[]` or `false` | four `Home` items |
 | `actions` | `PageHeaderAction[]` or `false` | four `Button` actions |
 | `tabs` | `PageHeaderTabs` or `false` | underline `Tabs` |
+| `tabs.fullWidth` | `boolean` | `true`; set `false` for content-width triggers |
 | `dir` | `ltr` or `rtl` | `ltr` |
 
 ## Structure
@@ -36,7 +37,7 @@ The implementation follows the Figma hierarchy:
 - Title row with optional icon, title, and meta text.
 - Action group aligned to the end of the title row.
 - Optional body description below the title row.
-- Underline `Tabs` spanning the full header width.
+- Underline `Tabs` spanning the full header width. Triggers take equal shares by default and can opt into content width with `tabs.fullWidth: false`.
 
 The title and description each resolve their own content direction. This keeps punctuation attached to the content when its script opposes the surrounding page direction, without changing the mirrored header layout.
 
@@ -61,7 +62,7 @@ The component consumes Banhaten semantic tokens and component aliases. Do not ha
 - Title row and action group are separated by `40px`.
 - Populated breadcrumb icon slots remain `20px`; empty slots collapse to `0px`.
 - Actions use Button's `secondary`, `density="default"` contract (`36px` high, resolving to `sm`); PageHeader owns only action-group placement and gap.
-- Tabs use the existing `underline`, `md`, `fullWidth` tab treatment.
+- Tabs use the existing `underline`, `md`, `fullWidth` treatment by default. Full-width triggers keep equal shares while labels fit; both full and content-width modes preserve intrinsic label width and scroll horizontally when the row is narrower than its labels.
 
 ## Accessibility
 
@@ -70,6 +71,7 @@ The component consumes Banhaten semantic tokens and component aliases. Do not ha
 - Separators are decorative and hidden from assistive technology.
 - Action items render as real buttons or anchors.
 - Action focus and disabled states come from Button; breadcrumb focus remains visible for keyboard users.
+- Tab labels remain complete and non-overlapping; constrained rows scroll locally instead of truncating or painting one label over another.
 
 ## Install
 
@@ -85,7 +87,7 @@ Open the live component page or run `npx banhaten docs page-header` to inspect s
 
 ## RTL Rules
 
-The header layout inherits document direction and uses logical spacing. The title and description independently use `dir="auto"`, so Latin copy in an RTL header (and Arabic copy in an LTR header) keeps neutral punctuation at its content end while breadcrumbs, actions, metadata, and tabs retain the header direction.
+The header layout inherits document direction and uses logical spacing. The title and description independently use `dir="auto"`, so Latin copy in an RTL header (and Arabic copy in an LTR header) keeps neutral punctuation at its content end while breadcrumbs, actions, metadata, and tabs retain the header direction. Horizontal tab overflow follows that inherited direction without changing or truncating label copy.
 
 <!-- registry-contract:start -->
 ## Registry Contract
@@ -98,7 +100,7 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 | `supportedExports` | `components/expanded/PageHeader.tsx: PageHeader` |
 | `parts` | `PageHeader` |
 | `registryDependencies` | `breadcrumbs`, `button`, `tabs` |
-| `features` | `Button-owned default-density secondary action styling`, `Breadcrumb-owned icon-slot visibility` |
+| `features` | `Button-owned default-density secondary action styling`, `Breadcrumb-owned icon-slot visibility`, `content-safe horizontal tab overflow`, `full-width tab opt-out` |
 | `modes` | `breadcrumbs`, `metadata`, `description`, `actions`, `tabs` |
 | `states` | `default`, `without-icon`, `without-actions`, `without-tabs` |
 | `tokens` | `--bh-button-label-padding-x`, `--bh-content-brand-default`, `--bh-content-default`, `--bh-content-muted`, `--bh-content-subtle`, `--bh-focus-ring-width`, `--bh-font-family`, `--bh-icon-stroke-190`, `--bh-space-2xl-14`, `--bh-space-3xl-16`, `--bh-space-4xl-20`, `--bh-space-5xl-24`, `--bh-space-7xl-40`, `--bh-space-lg-10`, `--bh-space-md-8`, `--bh-space-xs-4`, `--bh-space-xxs-2`, `--bh-text-body-2xs-regular-font-size`, `--bh-text-body-2xs-regular-font-weight`, `--bh-text-body-2xs-regular-line-height`, `--bh-text-body-md-medium-font-size`, `--bh-text-body-md-medium-font-weight`, `--bh-text-body-md-medium-line-height`, `--bh-text-body-md-regular-font-size`, `--bh-text-body-md-regular-font-weight`, `--bh-text-body-md-regular-letter-spacing`, `--bh-text-body-md-regular-line-height`, `--bh-text-heading-md-semibold-font-size`, `--bh-text-heading-md-semibold-font-weight`, `--bh-text-heading-md-semibold-line-height` |

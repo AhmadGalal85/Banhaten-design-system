@@ -22,7 +22,12 @@ export type PageHeaderAction = {
 
 export type PageHeaderTabs = Pick<
   TabsProps,
-  "activeIndex" | "ariaLabel" | "defaultActiveIndex" | "items" | "onActiveIndexChange"
+  | "activeIndex"
+  | "ariaLabel"
+  | "defaultActiveIndex"
+  | "fullWidth"
+  | "items"
+  | "onActiveIndexChange"
 >;
 
 export type PageHeaderProps = {
@@ -157,11 +162,12 @@ export function PageHeader({
           <Tabs
             ariaLabel={tabs.ariaLabel}
             className="ds-page-header__tabs"
-            fullWidth
+            fullWidth={tabs.fullWidth ?? true}
             items={tabs.items}
             activeIndex={tabs.activeIndex}
             defaultActiveIndex={tabs.defaultActiveIndex}
             onActiveIndexChange={tabs.onActiveIndexChange}
+            rootClassName="ds-page-header__tabs-root"
             size="md"
             variant="underline"
             dir={dir}
