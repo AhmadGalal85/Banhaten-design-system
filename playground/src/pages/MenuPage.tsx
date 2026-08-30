@@ -389,7 +389,7 @@ const dropdownCode = `<MenuRoot>
         </MenuSubContent>
       </MenuSub>
       <MenuSeparator />
-      <MenuItem>
+      <MenuItem onSelect={(event: Event) => event.preventDefault()}>
         <MenuItemIcon>
           <PanelRightIcon aria-hidden="true" />
         </MenuItemIcon>
@@ -809,7 +809,7 @@ const menuAlternatives: DocAlternative[] = [
     id: "dropdown",
     title: "Dropdown behavior",
     description:
-      "The portalled Radix path: a trigger, collision-aware content, a submenu, a divider, a toggle row, and a disabled row. Open it to check keyboard navigation and focus return.",
+      "The portalled Radix path: a trigger, collision-aware content, a submenu, and a toggle row whose native selection Event is prevented so the menu remains open. Open it to check selection, keyboard navigation, and focus return.",
     code: dropdownCode,
     children: (
       <div className="flex min-h-[var(--bh-space-16xl-256)] items-start justify-center p-6">
@@ -869,7 +869,7 @@ const menuAlternatives: DocAlternative[] = [
                 </MenuSubContent>
               </MenuSub>
               <MenuSeparator />
-              <MenuItem>
+              <MenuItem onSelect={(event: Event) => event.preventDefault()}>
                 <MenuItemIcon>
                   <PanelRightIcon aria-hidden="true" />
                 </MenuItemIcon>

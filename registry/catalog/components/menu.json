@@ -68,6 +68,13 @@
       ]
     }
   ],
+  "props": {
+    "onSelect": {
+      "type": "(event: Event) => void",
+      "default": null,
+      "description": "MenuItem selection handler. Uses Radix's native selection Event, not React's DOM text-selection event; call event.preventDefault() to keep toggle or multi-select menus open."
+    }
+  },
   "widths": [
     "menu",
     "default",

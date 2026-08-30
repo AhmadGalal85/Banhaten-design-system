@@ -89,7 +89,7 @@ export function MenuDemo() {
               </MenuSubContent>
             </MenuSub>
             <MenuSeparator />
-            <MenuItem>
+            <MenuItem onSelect={(event: Event) => event.preventDefault()}>
               <MenuItemIcon>
                 <PanelRightIcon aria-hidden="true" />
               </MenuItemIcon>

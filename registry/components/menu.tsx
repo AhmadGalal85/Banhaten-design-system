@@ -258,17 +258,9 @@ function getMenuItemTextValue(children: React.ReactNode) {
   return undefined
 }
 
-type MenuItemPrimitiveProps = Pick<
-  React.ComponentProps<typeof DropdownMenuPrimitive.Item>,
-  "onSelect" | "textValue"
->
-
-type MenuItemProps = React.ComponentProps<"div"> &
-  VariantProps<typeof menuItemVariants> &
-  MenuItemPrimitiveProps & {
-    asChild?: boolean
-    disabled?: boolean
-  }
+type MenuItemProps =
+  React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Item> &
+  VariantProps<typeof menuItemVariants>
 
 type MenuSubTriggerPrimitiveProps = Pick<
   React.ComponentProps<typeof DropdownMenuPrimitive.SubTrigger>,

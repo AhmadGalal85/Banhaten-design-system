@@ -98,3 +98,39 @@ it("uses the canonical interactive menu for keyboard selection", async () => {
   fireEvent.keyDown(item, { key: "Enter" })
   expect(onSelect).toHaveBeenCalledOnce()
 })
+
+it("keeps the menu open only when item selection is prevented", async () => {
+  const onKeepOpen = vi.fn()
+
+  render(
+    <Menu defaultOpen>
+      <MenuTrigger asChild>
+        <button type="button">Open persistent menu</button>
+      </MenuTrigger>
+      <MenuContent>
+        <MenuItem
+          onSelect={(event: Event) => {
+            onKeepOpen(event)
+            event.preventDefault()
+          }}
+        >
+          Keep menu open
+        </MenuItem>
+        <MenuItem>Close menu</MenuItem>
+      </MenuContent>
+    </Menu>
+  )
+
+  expect(await screen.findByRole("menu")).toBeInTheDocument()
+
+  fireEvent.click(screen.getByRole("menuitem", { name: "Keep menu open" }))
+
+  expect(onKeepOpen).toHaveBeenCalledOnce()
+  expect(screen.getByRole("menu")).toBeInTheDocument()
+
+  fireEvent.click(screen.getByRole("menuitem", { name: "Close menu" }))
+
+  await waitFor(() => {
+    expect(screen.queryByRole("menu")).not.toBeInTheDocument()
+  })
+})
