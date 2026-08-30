@@ -305,6 +305,7 @@ export function InspectorView({
               <h3 id="inspector-appearance" className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">Appearance</h3>
               <LabField label="Theme">
                 <LabSelect
+                  ariaLabel="Inspector theme"
                   onChange={(value) => updateContext("theme", value)}
                   options={brandThemes.map((theme) => ({ label: theme.label, value: theme.id }))}
                   value={context.theme}
@@ -321,6 +322,7 @@ export function InspectorView({
               </LabField>
               <LabField label="Density">
                 <LabSelect
+                  ariaLabel="Inspector density"
                   onChange={(value) => updateContext("density", value)}
                   options={[
                     { label: "Compact", value: "compact" },
@@ -332,6 +334,7 @@ export function InspectorView({
               </LabField>
               <LabField label="Radius">
                 <LabSelect
+                  ariaLabel="Inspector radius"
                   onChange={(value) => updateContext("radius", value)}
                   options={radiusModes.map((radius) => ({ label: radius.label, value: radius.id }))}
                   value={context.radius}
@@ -348,6 +351,7 @@ export function InspectorView({
               </LabField>
               <LabField label="State">
                 <LabSelect
+                  ariaLabel="Inspector visual state"
                   onChange={setVisualState}
                   options={visualStates.map((item) => ({ label: item.label, value: item.id }))}
                   value={visualState}
@@ -355,6 +359,7 @@ export function InspectorView({
               </LabField>
               <LabField label="Locale">
                 <LabSelect
+                  ariaLabel="Inspector locale"
                   onChange={setLocale}
                   options={[
                     { label: "English · US", value: "en-US" },

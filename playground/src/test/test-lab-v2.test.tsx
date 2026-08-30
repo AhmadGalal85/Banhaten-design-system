@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react"
+import { fireEvent, render, screen, within } from "@testing-library/react"
 import { describe, expect, it, vi } from "vitest"
 
 import { staticPageDefinitions } from "../app/page-definitions"
@@ -40,6 +40,24 @@ describe("Test Lab V2", () => {
         name: "Inspect Payout threshold in Error state",
       })
     ).toBeInTheDocument()
+    const appearanceSection = screen
+      .getByRole("heading", { name: "Appearance" })
+      .closest("section")
+    if (!appearanceSection) {
+      throw new Error("Inspector appearance section is missing")
+    }
+
+    const appearance = within(appearanceSection)
+    expect(appearance.getAllByRole("combobox")).toHaveLength(5)
+    for (const name of [
+      "Inspector theme",
+      "Inspector density",
+      "Inspector radius",
+      "Inspector visual state",
+      "Inspector locale",
+    ]) {
+      expect(appearance.getByRole("combobox", { name })).toBeInTheDocument()
+    }
 
     fireEvent.click(screen.getByRole("button", { name: /3 · Compare/i }))
     expect(
