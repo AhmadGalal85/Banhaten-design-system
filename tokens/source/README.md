@@ -22,6 +22,10 @@ geometry is shared while its bound drop, ring, and highlight colors differ by
 mode. The published aggregate may therefore repeat projected values for
 consumers, but those values have one authored owner.
 
+Elevation is the only public depth namespace. Components use semantic
+`--elevation-*` aliases; the underlying token primitive remains `shadow`
+because CSS renders elevation with `box-shadow`.
+
 The compiler rejects duplicate keys within a map and any cross-map collision
 that does not share explicit projection lineage. It also rejects unreferenced
 or reused fragments, filesystem aliases to the same file identity, symlink
