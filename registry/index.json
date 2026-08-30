@@ -7184,7 +7184,8 @@
       "rtl": {
         "inheritsDirection": true,
         "layout": "Heading, metadata, owned Breadcrumbs, Button actions, and Tabs mirror through inherited direction and logical spacing.",
-        "semantics": "Every tab trigger owns a matching panel, and breadcrumb navigation receives a stable accessible label."
+        "semantics": "Every tab trigger owns a matching panel, and breadcrumb navigation receives a stable accessible label.",
+        "textDirection": "Title and description use dir=\"auto\" so Arabic and Latin copy resolve independently and terminal punctuation stays at the content end."
       },
       "dependencies": {
         "lucide-react": "^1.17.0"

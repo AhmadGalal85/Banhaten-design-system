@@ -158,14 +158,14 @@ const rtlCode = `<PageHeader
     { label: "النظام" },
     { label: "المكونات", current: true },
   ]}
-  description="وصف القسم"
+  description="Every completed transaction across Retail, Online and Wholesale."
   dir="rtl"
   metaInfo="معلومات"
   tabs={{
     ariaLabel: "أقسام الصفحة",
     items: ["نظرة", "تفاصيل", "إعدادات"],
   }}
-  title="عنوان القسم"
+  title="Purchases overview"
 />`
 
 export default function PageHeaderPage() {
@@ -333,14 +333,14 @@ const pageHeaderAlternatives: DocAlternative[] = [
     id: "rtl",
     title: "RTL",
     description:
-      "Arabic content mirrors breadcrumbs, meta placement, action order, and the tab underline from `dir` alone.",
+      "The layout mirrors from `dir`, while the Latin title and description resolve their own direction so terminal punctuation stays at the content end.",
     code: rtlCode,
     children: (
       <PageHeader
         actions={[{ label: "تصدير" }, { label: "مشاركة" }]}
         breadcrumbLabel="مسار التنقل"
         breadcrumbs={rtlBreadcrumbs}
-        description="وصف القسم"
+        description="Every completed transaction across Retail, Online and Wholesale."
         dir="rtl"
         headingLevel={4}
         metaInfo="معلومات"
@@ -348,7 +348,7 @@ const pageHeaderAlternatives: DocAlternative[] = [
           ariaLabel: "أقسام الصفحة",
           items: ["نظرة", "تفاصيل", "إعدادات"],
         }}
-        title="عنوان القسم"
+        title="Purchases overview"
       />
     ),
   },

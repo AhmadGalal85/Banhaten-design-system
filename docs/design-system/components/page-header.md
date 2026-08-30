@@ -38,6 +38,8 @@ The implementation follows the Figma hierarchy:
 - Optional body description below the title row.
 - Underline `Tabs` spanning the full header width.
 
+The title and description each resolve their own content direction. This keeps punctuation attached to the content when its script opposes the surrounding page direction, without changing the mirrored header layout.
+
 `PageHeader` reuses the existing `Tabs` component instead of duplicating tab behavior.
 
 ## Token Contract
@@ -81,7 +83,7 @@ Open the live component page or run `npx banhaten docs page-header` to inspect s
 
 ## RTL Rules
 
-This component has no special RTL contract beyond inherited document direction and logical spacing.
+The header layout inherits document direction and uses logical spacing. The title and description independently use `dir="auto"`, so Latin copy in an RTL header (and Arabic copy in an LTR header) keeps neutral punctuation at its content end while breadcrumbs, actions, metadata, and tabs retain the header direction.
 
 <!-- registry-contract:start -->
 ## Registry Contract
