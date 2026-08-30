@@ -17,6 +17,7 @@ import {
   InfoIcon,
   KeyRoundIcon,
   LayersIcon,
+  LayoutTemplateIcon,
   LoaderCircleIcon,
   MenuIcon,
   MinusIcon,
@@ -31,7 +32,12 @@ import {
   UploadIcon,
 } from "lucide-react"
 
-export type StaticPageGroup = "Foundation" | "Components" | "Patterns" | "Lab"
+export type StaticPageGroup =
+  | "Foundation"
+  | "Components"
+  | "Patterns"
+  | "Templates"
+  | "Lab"
 export type StaticPageKind =
   | "background-index"
   | "component"
@@ -40,6 +46,7 @@ export type StaticPageKind =
   | "token"
 
 export type StaticPageLayout = {
+  docsToc?: boolean
   fullCanvas?: boolean
   mainPadding?: "default" | "inline-none" | "none"
   wideContent?: boolean
@@ -69,6 +76,7 @@ export const staticPageGroupDefinitions = [
   { icon: LayersIcon, id: "Foundation", title: "Foundation" },
   { icon: ComponentIcon, id: "Components", title: "Components" },
   { icon: BlocksIcon, id: "Patterns", title: "Patterns" },
+  { icon: LayoutTemplateIcon, id: "Templates", title: "Templates" },
   { icon: FlaskConicalIcon, id: "Lab", title: "Lab" },
 ] as const satisfies readonly {
   icon: React.ElementType
@@ -85,6 +93,16 @@ export const staticPageDefinitions = [
     id: "overview",
     kind: "foundation",
     label: "Overview",
+  },
+  {
+    aliases: ["blocks", "compositions", "page-templates", "widgets"],
+    group: "Templates",
+    href: "#templates",
+    icon: LayoutTemplateIcon,
+    id: "templates",
+    kind: "foundation",
+    label: "Template Gallery",
+    layout: { docsToc: false, wideContent: true },
   },
   {
     aliases: ["componentmatrix", "comparison", "coverage", "roadmap", "matrix"],

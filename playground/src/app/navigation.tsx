@@ -152,7 +152,11 @@ export function isWideContentPage(page: PlaygroundPage) {
 }
 
 export function shouldShowDocsToc(page: PlaygroundPage) {
-  return !isBackgroundPageId(page) && !isFullCanvasPage(page)
+  return (
+    !isBackgroundPageId(page) &&
+    !isFullCanvasPage(page) &&
+    getStaticPageLayout(page)?.docsToc !== false
+  )
 }
 
 export function getMainContentClassName(page: PlaygroundPage) {
