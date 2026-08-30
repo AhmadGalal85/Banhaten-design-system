@@ -26,7 +26,7 @@ type RgbaColor = {
   a: number
 }
 
-export type ContrastKind = "focus" | "text"
+export type ContrastKind = "focus" | "non-text" | "text"
 
 export type ContrastAuditResult = {
   background: string
@@ -260,6 +260,33 @@ const focusScenarios: ContrastScenario[] = [
   },
 ]
 
+const checkboxScenarios: ContrastScenario[] = [
+  {
+    backgroundToken: "interactive/checkbox/default",
+    component: "Checkbox",
+    foregroundToken: "interactive/checkbox/content",
+    id: "checkbox-checked",
+    kind: "non-text",
+    name: "Checked checkbox indicator",
+    recommendation:
+      "Use the mode-aware checkbox content token so the checked mark remains visible on every themed fill.",
+    state: "checked",
+    threshold: 3,
+  },
+  {
+    backgroundToken: "interactive/checkbox/hover",
+    component: "Checkbox",
+    foregroundToken: "interactive/checkbox/content",
+    id: "checkbox-checked-hover",
+    kind: "non-text",
+    name: "Checked checkbox indicator",
+    recommendation:
+      "Keep the mode-aware checkbox content token at 3:1 or better on the checked hover fill.",
+    state: "checked hover",
+    threshold: 3,
+  },
+]
+
 const implementationScenarios: ContrastScenario[] = [
   {
     backgroundToken: "bg/neutral/bold",
@@ -350,6 +377,7 @@ export const contrastScenarios: readonly ContrastScenario[] = [
   ...badgeScenarios,
   ...alertScenarios,
   ...focusScenarios,
+  ...checkboxScenarios,
   ...implementationScenarios,
   ...socialButtonScenarios,
 ]

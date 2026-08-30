@@ -647,6 +647,7 @@
   --bh-interactive-brand-disabled: var(--bh-colors-neutral-alpha-100);
   --bh-interactive-brand-hover: var(--bh-colors-brand-interactive-hover);
   --bh-interactive-brand-pressed: var(--bh-colors-brand-interactive-pressed);
+  --bh-interactive-checkbox-content: var(--bh-base-white);
   --bh-interactive-checkbox-default: var(--bh-colors-brand-checkbox-bg-default);
   --bh-interactive-checkbox-hover: var(--bh-colors-brand-checkbox-bg-hover);
   --bh-interactive-danger-default: var(--bh-red-500);
@@ -2318,6 +2319,7 @@
   --bh-interactive-brand-disabled: var(--bh-colors-neutral-alpha-dark-100);
   --bh-interactive-brand-hover: var(--bh-colors-brand-interactive-hover-dark);
   --bh-interactive-brand-pressed: var(--bh-colors-brand-interactive-pressed-dark);
+  --bh-interactive-checkbox-content: var(--bh-colors-brand-color-on-brand-dark);
   --bh-interactive-checkbox-default: var(--bh-colors-brand-checkbox-bg-default-dark);
   --bh-interactive-checkbox-hover: var(--bh-colors-brand-checkbox-bg-hover-dark);
   --bh-interactive-danger-default: var(--bh-red-600);

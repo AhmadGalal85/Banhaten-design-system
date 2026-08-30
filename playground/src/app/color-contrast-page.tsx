@@ -71,7 +71,7 @@ export function ColorContrastPage() {
         <SectionHeader
           id="contrast-summary"
           title="Audit summary"
-          description="Scores use the WCAG 2.x sRGB contrast formula. Normal text is checked at 4.5:1 and focus indicators at 3:1; translucent colors are composited before scoring."
+          description="Scores use the WCAG 2.x sRGB contrast formula. Normal text is checked at 4.5:1 and non-text state and focus indicators at 3:1; translucent colors are composited before scoring."
         />
         <div className="grid gap-[var(--bh-space-xl-12)] sm:grid-cols-2 lg:grid-cols-4">
           <SummaryCard label="Scenarios checked" value={audit.length} />
@@ -234,7 +234,7 @@ export function ColorContrastPage() {
         <ol className="grid gap-[var(--bh-space-xl-12)] ps-[var(--bh-space-5xl-24)] text-[var(--bh-content-subtle)]">
           <li>Review semantic foreground/background pairs across all seven themes and both modes.</li>
           <li>Keep interaction states on intent-specific background and on-color tokens.</li>
-          <li>Reject changes that make any normal text or focus-indicator scenario fail.</li>
+          <li>Reject changes that make any normal text, non-text state, or focus-indicator scenario fail.</li>
           <li>Update canonical sources, rebuild generated CSS, and rerun this audit after approved color changes.</li>
         </ol>
       </section>
@@ -272,7 +272,11 @@ function ContrastResultCard({ result }: { result: ContrastAuditResult }) {
                 {result.name}
               </h3>
               <p className="mt-[var(--bh-space-xs-4)] text-[length:var(--bh-text-body-sm-regular-font-size)] text-[var(--bh-content-subtle)]">
-                {result.component} · {result.kind === "focus" ? "Non-text focus indicator" : "Normal text"}
+                {result.component} · {result.kind === "focus"
+                  ? "Non-text focus indicator"
+                  : result.kind === "non-text"
+                    ? "Non-text state indicator"
+                    : "Normal text"}
               </p>
             </div>
             <div className="text-end">

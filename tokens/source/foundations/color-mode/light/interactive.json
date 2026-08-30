@@ -246,6 +246,11 @@
       "value": "#245DED",
       "alias": "colors/brand/checkbox/bg-hover"
     },
+    "interactive/checkbox/content": {
+      "type": "color",
+      "value": "#FFFFFF",
+      "alias": "base/white"
+    },
     "interactive/radiobutton/default": {
       "type": "color",
       "value": "#245DED",

@@ -57,7 +57,7 @@ const Checkbox = React.forwardRef<
       />
       <CheckboxPrimitive.Indicator
         data-slot="checkbox-indicator"
-        className="pointer-events-none absolute top-1/2 left-1/2 flex size-[var(--bh-checkbox-icon-size)] -translate-x-1/2 -translate-y-1/2 items-center justify-center text-[var(--bh-content-on-color)] group-data-[disabled]/checkbox:text-[var(--bh-content-disabled)]"
+        className="pointer-events-none absolute top-1/2 left-1/2 flex size-[var(--bh-checkbox-icon-size)] -translate-x-1/2 -translate-y-1/2 items-center justify-center text-[var(--bh-interactive-checkbox-content)] group-data-[disabled]/checkbox:text-[var(--bh-content-disabled)]"
       >
         <CheckIcon
           aria-hidden="true"
@@ -229,7 +229,7 @@ function CheckboxCardIndicator({
       {checked ? (
         <CheckIcon
           aria-hidden="true"
-          className="absolute top-1/2 left-1/2 size-[var(--bh-checkbox-icon-size)] -translate-x-1/2 -translate-y-1/2 text-[var(--bh-content-on-color)]"
+          className="absolute top-1/2 left-1/2 size-[var(--bh-checkbox-icon-size)] -translate-x-1/2 -translate-y-1/2 text-[var(--bh-interactive-checkbox-content)]"
           focusable="false"
           strokeWidth="var(--bh-icon-stroke-300)"
         />
