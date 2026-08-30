@@ -2,22 +2,22 @@
   "owner": "radio-card",
   "projections": {
     "darkEffects": [
-      "--shadow-radio-card",
-      "--shadow-radio-card-disabled"
+      "--elevation-radio-card",
+      "--elevation-radio-card-disabled"
     ]
   },
   "values": {
-    "--shadow-radio-card": {
+    "--elevation-radio-card": {
       "type": "shadow",
-      "value": "inset 0px 0px 0px var(--bh-radio-card-border-width, var(--bh-border-width-default)) var(--bh-radio-card-border, var(--bh-border-default)), var(--shadow-radio-card-surface)"
+      "value": "inset 0px 0px 0px var(--bh-radio-card-border-width, var(--bh-border-width-default)) var(--bh-radio-card-border, var(--bh-border-default)), var(--elevation-radio-card-surface)"
     },
-    "--shadow-radio-card-disabled": {
+    "--elevation-radio-card-disabled": {
       "type": "shadow",
       "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-border-disabled)"
     },
-    "--shadow-radio-card-surface": {
+    "--elevation-radio-card-surface": {
       "type": "alias",
-      "value": "var(--shadow-component-default)"
+      "value": "var(--elevation-component-default)"
     }
   }
 }

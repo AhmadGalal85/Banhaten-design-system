@@ -100,22 +100,22 @@ export const selectItemStates: {
 
 export const selectShadowSpecs = [
   {
-    token: "--shadow-select-trigger",
+    token: "--elevation-select-trigger",
     layers: 3,
     usage: "Select trigger surface: inset border ring plus shared component-default shadow.",
   },
   {
-    token: "--shadow-select-focus-ring",
+    token: "--elevation-select-focus-ring",
     layers: 1,
     usage: "Focused trigger with a solid 4px outside brand ring.",
   },
   {
-    token: "--shadow-select-menu",
+    token: "--elevation-select-menu",
     layers: 3,
     usage: "Dropdown menu surface shadow: inset menu border ring plus the Figma Shadow/lg effect.",
   },
   {
-    token: "--shadow-select-checkbox",
+    token: "--elevation-select-checkbox",
     layers: 3,
     usage: "Checkbox surface inside checkbox menu rows.",
   },
@@ -184,9 +184,9 @@ export const selectTokenNames = [
   "--bh-text-body-2xs-regular-line-height",
   "--bh-text-body-2xs-regular-letter-spacing",
   "--bh-text-body-2xs-regular-font-weight",
-  "--shadow-select-trigger",
-  "--shadow-select-focus-ring",
-  "--shadow-select-danger-focus-ring",
-  "--shadow-select-menu",
-  "--shadow-select-checkbox",
+  "--elevation-select-trigger",
+  "--elevation-select-focus-ring",
+  "--elevation-select-danger-focus-ring",
+  "--elevation-select-menu",
+  "--elevation-select-checkbox",
 ]

@@ -175,6 +175,6 @@
     "--bh-text-body-sm-regular-font-weight",
     "--bh-text-body-sm-regular-line-height",
     "--bh-text-body-xs-regular-font-size",
-    "--shadow-component-focus-ring"
+    "--elevation-component-focus-ring"
   ]
 }

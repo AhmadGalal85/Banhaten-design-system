@@ -69,18 +69,18 @@ export const buttonGroupDirections: {
 
 export const buttonGroupShadowSpecs = [
   {
-    token: "--shadow-button-group",
+    token: "--elevation-button-group",
     layers: 3,
     usage:
       "Default Button Group container: inset border ring plus shared component-default shadow.",
   },
   {
-    token: "--shadow-button-group-focus-ring",
+    token: "--elevation-button-group-focus-ring",
     layers: 1,
     usage: "Focused group item: solid 4px outside blue ring.",
   },
   {
-    token: "--shadow-button-group-focus",
+    token: "--elevation-button-group-focus",
     layers: 4,
     usage:
       "Focused Button Group item: surface shadow plus the 4px focus ring.",
@@ -125,7 +125,7 @@ export const buttonGroupTokenNames = [
   "--bh-text-button-line-height",
   "--bh-text-button-letter-spacing",
   "--bh-text-button-font-weight",
-  "--shadow-button-group",
-  "--shadow-button-group-focus-ring",
-  "--shadow-button-group-focus",
+  "--elevation-button-group",
+  "--elevation-button-group-focus-ring",
+  "--elevation-button-group-focus",
 ]

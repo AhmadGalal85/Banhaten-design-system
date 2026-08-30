@@ -85,7 +85,7 @@ export function LabSegment<T extends string>({
             className={cn(
               "relative inline-flex h-7 min-w-0 items-center justify-center rounded-[calc(var(--bh-control-default)-2px)] px-2.5 text-xs font-medium outline-none transition-colors focus-visible:ring-[3px] focus-visible:ring-ring",
               active
-                ? "bg-background text-foreground shadow-[var(--shadow-sm)]"
+                ? "bg-background text-foreground shadow-[var(--elevation-02)]"
                 : "text-muted-foreground hover:bg-background/60 hover:text-foreground"
             )}
             type="button"

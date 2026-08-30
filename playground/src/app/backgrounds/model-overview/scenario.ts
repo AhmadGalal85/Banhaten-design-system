@@ -42,7 +42,7 @@ export default defineBackgroundScenario({
       kind: "token",
       label: "backdrop blur and modal elevation",
       detail:
-        "The reference uses a strong blurred dim layer plus a very soft oversized panel elevation. Existing backdrop, radius, and shadow tokens are used where possible, with red marks showing the missing tokenized treatment.",
+        "The reference uses a strong blurred dim layer plus a very soft oversized panel elevation. Existing backdrop, radius, and elevation tokens are used where possible, with red marks showing the missing tokenized treatment.",
     },
   ],
   loadImplementation: () =>

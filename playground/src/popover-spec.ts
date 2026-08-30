@@ -133,5 +133,5 @@ export const popoverTokenNames = [
   "--bh-popover-arrow-depth",
   "--bh-popover-arrow-overlap",
   "--bh-popover-arrow-width",
-  "--shadow-popover",
+  "--elevation-popover",
 ]

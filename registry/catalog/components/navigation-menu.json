@@ -75,6 +75,6 @@
     "--bh-text-body-sm-regular-line-height",
     "--bh-z-popover",
     "--bh-z-raised",
-    "--shadow-popover"
+    "--elevation-popover"
   ]
 }

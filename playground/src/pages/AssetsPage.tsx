@@ -145,7 +145,7 @@ export function AssetsPage() {
               className="pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
             />
             <input
-              className="h-10 w-full rounded-md border border-border bg-background ps-9 pe-3 text-sm outline-none transition-[border-color,box-shadow] placeholder:text-muted-foreground focus:border-[var(--bh-border-brand-strong)] focus:shadow-[var(--shadow-button-secondary-focus)]"
+              className="h-10 w-full rounded-md border border-border bg-background ps-9 pe-3 text-sm outline-none transition-[border-color,box-shadow] placeholder:text-muted-foreground focus:border-[var(--bh-border-brand-strong)] focus:shadow-[var(--elevation-button-secondary-focus)]"
               onChange={(event) => setQuery(event.currentTarget.value)}
               placeholder="Search by id, type, or path"
               type="search"
@@ -253,7 +253,7 @@ function AssetCard({
           className={cn(
             "bg-background object-cover",
             isAvatar
-              ? "size-24 rounded-full border border-border shadow-[var(--shadow-sm)]"
+              ? "size-24 rounded-full border border-border shadow-[var(--elevation-02)]"
               : "size-full transition-transform duration-300 group-hover:scale-[1.02]"
           )}
           height={asset.height}

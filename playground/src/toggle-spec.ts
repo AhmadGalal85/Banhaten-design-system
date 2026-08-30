@@ -80,6 +80,6 @@ export const toggleTokenNames = [
   "--bh-text-body-xs-regular-font-size",
   "--bh-text-body-xs-regular-line-height",
   "--bh-text-body-xs-regular-font-weight",
-  "--shadow-component-default",
-  "--shadow-social-button-focus-ring",
+  "--elevation-component-default",
+  "--elevation-social-button-focus-ring",
 ]

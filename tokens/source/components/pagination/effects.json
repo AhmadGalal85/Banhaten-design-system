@@ -1,17 +1,17 @@
 {
   "owner": "pagination",
   "values": {
-    "--shadow-pagination-active": {
+    "--elevation-pagination-active": {
       "type": "alias",
-      "value": "var(--shadow-button-raised)"
+      "value": "var(--elevation-button-raised)"
     },
-    "--shadow-pagination-control": {
+    "--elevation-pagination-control": {
       "type": "alias",
-      "value": "var(--shadow-button-soft)"
+      "value": "var(--elevation-button-soft)"
     },
-    "--shadow-pagination-focus": {
+    "--elevation-pagination-focus": {
       "type": "alias",
-      "value": "var(--shadow-button-focus)"
+      "value": "var(--elevation-button-focus)"
     }
   }
 }

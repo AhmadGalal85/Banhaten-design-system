@@ -21,15 +21,15 @@ const radioCardVariants = cva(
   [
     "group/radio-card relative inline-block w-[var(--bh-radio-card-width)] max-w-full shrink-0",
     "rounded-[var(--bh-radius-xl-10)] p-[var(--bh-space-3xl-16)]",
-    "bg-[var(--bh-radio-card-bg)] text-start shadow-[var(--shadow-radio-card-current)] outline-none",
+    "bg-[var(--bh-radio-card-bg)] text-start shadow-[var(--elevation-radio-card-current)] outline-none",
     "transition-[background-color,box-shadow]",
     "[--bh-radio-card-bg:var(--bh-bg-raised)]",
     "[--bh-radio-card-border:var(--bh-border-default)]",
-    "[--shadow-radio-card-current:var(--shadow-radio-card)]",
+    "[--elevation-radio-card-current:var(--elevation-radio-card)]",
     "has-[:focus-visible]:[--bh-radio-card-border:var(--bh-border-brand-strong)]",
     "has-[:disabled]:pointer-events-none",
     "has-[:disabled]:[--bh-radio-card-border:var(--bh-border-disabled)]",
-    "has-[:disabled]:[--shadow-radio-card-current:var(--shadow-radio-card-disabled)]",
+    "has-[:disabled]:[--elevation-radio-card-current:var(--elevation-radio-card-disabled)]",
     "has-[:disabled]:[--bh-radio-card-bg:var(--bh-bg-raised)]",
   ],
   {
@@ -40,7 +40,7 @@ const radioCardVariants = cva(
         active:
           "[--bh-radio-card-border:var(--bh-border-brand-strong)] [--bh-radio-card-border-width:var(--bh-radio-card-border-width-active)]",
         disabled:
-          "pointer-events-none [--bh-radio-card-bg:var(--bh-bg-raised)] [--bh-radio-card-border:var(--bh-border-disabled)] [--shadow-radio-card-current:var(--shadow-radio-card-disabled)]",
+          "pointer-events-none [--bh-radio-card-bg:var(--bh-bg-raised)] [--bh-radio-card-border:var(--bh-border-disabled)] [--elevation-radio-card-current:var(--elevation-radio-card-disabled)]",
       },
     },
     defaultVariants: {
@@ -528,12 +528,12 @@ function RadioCardIndicator({
     >
       <span
         className={cn(
-          "flex size-[var(--bh-space-3xl-16)] items-center justify-center rounded-[var(--bh-radius-full)] [--shadow-radio-control:inset_0px_0px_0px_var(--bh-border-width-default)_var(--bh-radio-control-border,var(--bh-border-input)),var(--shadow-component-default)]",
+          "flex size-[var(--bh-space-3xl-16)] items-center justify-center rounded-[var(--bh-radius-full)] [--elevation-radio-control:inset_0px_0px_0px_var(--bh-border-width-default)_var(--bh-radio-control-border,var(--bh-border-input)),var(--elevation-component-default)]",
           checked
-            ? "bg-[var(--bh-interactive-radiobutton-default)] shadow-[var(--shadow-radio-control)] [--bh-radio-control-border:transparent]"
+            ? "bg-[var(--bh-interactive-radiobutton-default)] shadow-[var(--elevation-radio-control)] [--bh-radio-control-border:transparent]"
             : disabled
               ? "bg-[var(--bh-bg-raised)] shadow-[inset_0px_0px_0px_var(--bh-border-width-default)_var(--bh-border-disabled)]"
-              : "bg-[var(--bh-bg-raised)] shadow-[var(--shadow-radio-control)] [--bh-radio-control-border:var(--bh-border-input)]"
+              : "bg-[var(--bh-bg-raised)] shadow-[var(--elevation-radio-control)] [--bh-radio-control-border:var(--bh-border-input)]"
         )}
       >
         {checked ? (

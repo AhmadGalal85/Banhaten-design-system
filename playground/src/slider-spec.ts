@@ -78,7 +78,7 @@ export const sliderTokenNames = [
   "--bh-interactive-indicator-default",
   "--bh-bg-always-white",
   "--bh-bg-neutral-soft",
-  "--shadow-slider-thumb",
-  "--shadow-slider-thumb-focus",
-  "--shadow-slider-tooltip",
+  "--elevation-slider-thumb",
+  "--elevation-slider-thumb-focus",
+  "--elevation-slider-tooltip",
 ]

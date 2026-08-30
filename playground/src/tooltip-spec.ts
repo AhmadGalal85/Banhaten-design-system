@@ -78,5 +78,5 @@ export const tooltipTokenNames = [
   "--bh-text-body-xs-medium-line-height",
   "--bh-text-body-sm-medium-font-size",
   "--bh-text-body-sm-medium-line-height",
-  "--shadow-component-default",
+  "--elevation-component-default",
 ]

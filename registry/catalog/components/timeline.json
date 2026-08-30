@@ -83,6 +83,6 @@
     "--bh-timeline-grid-width",
     "--bh-timeline-narrow-width",
     "--bh-timeline-sidebar-width",
-    "--shadow-component-focus-ring"
+    "--elevation-component-focus-ring"
   ]
 }

@@ -74,6 +74,6 @@ export const radioGroupTokenNames = [
   "--bh-space-4xl-20",
   "--bh-space-sm-6",
   "--bh-radius-full",
-  "--shadow-radio-control",
-  "--shadow-button-focus",
+  "--elevation-radio-control",
+  "--elevation-button-focus",
 ]

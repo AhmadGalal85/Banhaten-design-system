@@ -290,7 +290,7 @@
 .people-add-tabs [aria-pressed="true"] {
   background: var(--bh-bg-raised);
   color: var(--bh-content-default);
-  box-shadow: var(--shadow-component-default);
+  box-shadow: var(--elevation-component-default);
 }
 
 .people-add-search {
@@ -480,7 +480,7 @@
   border-inline-start: 1px solid var(--bh-border-subtle);
   border-radius: 0 var(--bh-radius-3xl-16) var(--bh-radius-3xl-16) 0;
   background: var(--bh-bg-raised);
-  box-shadow: var(--shadow-component-default);
+  box-shadow: var(--elevation-component-default);
 }
 
 .people-add-canvas.is-rtl .people-add-panel {
@@ -775,7 +775,7 @@
 .people-add-save {
   background: var(--bh-bg-brand-default);
   color: var(--bh-content-on-brand);
-  box-shadow: var(--shadow-button-raised);
+  box-shadow: var(--elevation-button-raised);
 }
 
 .people-add-gap {

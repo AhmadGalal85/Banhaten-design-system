@@ -196,12 +196,12 @@
     "--bh-text-button-font-weight",
     "--bh-text-button-letter-spacing",
     "--bh-text-button-line-height",
-    "--shadow-button-danger-focus",
-    "--shadow-button-focus",
-    "--shadow-button-raised",
-    "--shadow-button-soft",
-    "--shadow-input",
-    "--shadow-input-focus-ring",
-    "--shadow-select-trigger"
+    "--elevation-button-danger-focus",
+    "--elevation-button-focus",
+    "--elevation-button-raised",
+    "--elevation-button-soft",
+    "--elevation-input",
+    "--elevation-input-focus-ring",
+    "--elevation-select-trigger"
   ]
 }

@@ -113,7 +113,7 @@
       "--ring": "--bh-border-focus",
       "--danger-ring": "--bh-border-focus-danger"
     },
-    "shadowTokens": "Figma elevation/01 through elevation/07 are published as --shadow-xs through --shadow-3xl with exact light and dark color-variable resolutions; no effect tokens were present in the provided zip archives"
+    "elevationTokens": "Figma elevation/01 through elevation/07 are published as --elevation-01 through --elevation-07 with exact light and dark color-variable resolutions; no effect tokens were present in the provided zip archives"
   },
   "tokens": {
     "colorMode": {
@@ -6467,257 +6467,257 @@
       }
     },
     "effects": {
-      "--shadow-accordion-item": {
+      "--elevation-accordion-item": {
         "type": "shadow",
         "value": "none"
       },
-      "--shadow-avatar-badge": {
+      "--elevation-avatar-badge": {
         "type": "shadow",
         "value": "none"
       },
-      "--shadow-badge": {
+      "--elevation-badge": {
         "type": "shadow",
         "value": "none"
       },
-      "--shadow-button": {
+      "--elevation-button": {
         "type": "alias",
-        "value": "var(--shadow-button-raised)"
+        "value": "var(--elevation-button-raised)"
       },
-      "--shadow-button-active": {
+      "--elevation-button-active": {
         "type": "alias",
-        "value": "var(--shadow-button-raised)"
+        "value": "var(--elevation-button-raised)"
       },
-      "--shadow-button-danger-focus": {
+      "--elevation-button-danger-focus": {
         "type": "alias",
-        "value": "var(--shadow-component-danger-focus-ring)"
+        "value": "var(--elevation-component-danger-focus-ring)"
       },
-      "--shadow-button-focus": {
+      "--elevation-button-focus": {
         "type": "alias",
-        "value": "var(--shadow-component-focus-ring)"
+        "value": "var(--elevation-component-focus-ring)"
       },
-      "--shadow-button-group": {
+      "--elevation-button-group": {
         "type": "shadow",
-        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-button-group-border), var(--shadow-component-default)"
+        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-button-group-border), var(--elevation-component-default)"
       },
-      "--shadow-button-group-focus": {
+      "--elevation-button-group-focus": {
         "type": "alias",
-        "value": "var(--shadow-button-group), var(--shadow-component-focus-ring)"
+        "value": "var(--elevation-button-group), var(--elevation-component-focus-ring)"
       },
-      "--shadow-button-group-focus-ring": {
+      "--elevation-button-group-focus-ring": {
         "type": "alias",
-        "value": "var(--shadow-component-focus-ring)"
+        "value": "var(--elevation-component-focus-ring)"
       },
-      "--shadow-button-hover": {
+      "--elevation-button-hover": {
         "type": "alias",
-        "value": "var(--shadow-button-raised)"
+        "value": "var(--elevation-button-raised)"
       },
-      "--shadow-button-raised": {
+      "--elevation-button-raised": {
         "type": "alias",
-        "value": "var(--shadow-component-raised)"
+        "value": "var(--elevation-component-raised)"
       },
-      "--shadow-button-secondary": {
+      "--elevation-button-secondary": {
         "type": "shadow",
-        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-button-secondary-border, var(--bh-border-default)), var(--shadow-button-surface)"
+        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-button-secondary-border, var(--bh-border-default)), var(--elevation-button-surface)"
       },
-      "--shadow-button-secondary-focus": {
+      "--elevation-button-secondary-focus": {
         "type": "shadow",
-        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-button-secondary-focus-border, var(--bh-border-brand-strong)), var(--shadow-button-surface), var(--shadow-button-focus)"
+        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-button-secondary-focus-border, var(--bh-border-brand-strong)), var(--elevation-button-surface), var(--elevation-button-focus)"
       },
-      "--shadow-button-soft": {
+      "--elevation-button-soft": {
         "type": "shadow",
         "value": "inset 0px 1px 0px 0px rgb(255 255 255 / 0)"
       },
-      "--shadow-button-surface": {
+      "--elevation-button-surface": {
         "type": "alias",
-        "value": "var(--shadow-component-surface)"
+        "value": "var(--elevation-component-surface)"
       },
-      "--shadow-checkbox": {
+      "--elevation-checkbox": {
         "type": "alias",
-        "value": "var(--shadow-checkbox-control)"
+        "value": "var(--elevation-checkbox-control)"
       },
-      "--shadow-checkbox-card": {
+      "--elevation-checkbox-card": {
         "type": "shadow",
-        "value": "inset 0px 0px 0px var(--bh-checkbox-card-border-width, var(--bh-border-width-default)) var(--bh-checkbox-card-border, var(--bh-border-subtle)), var(--shadow-component-default)"
+        "value": "inset 0px 0px 0px var(--bh-checkbox-card-border-width, var(--bh-border-width-default)) var(--bh-checkbox-card-border, var(--bh-border-subtle)), var(--elevation-component-default)"
       },
-      "--shadow-checkbox-card-focus": {
+      "--elevation-checkbox-card-focus": {
         "type": "alias",
-        "value": "var(--shadow-checkbox-card), var(--shadow-button-focus)"
+        "value": "var(--elevation-checkbox-card), var(--elevation-button-focus)"
       },
-      "--shadow-checkbox-control": {
+      "--elevation-checkbox-control": {
         "type": "shadow",
-        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-checkbox-control-border, var(--bh-border-input)), var(--shadow-component-default)"
+        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-checkbox-control-border, var(--bh-border-input)), var(--elevation-component-default)"
       },
-      "--shadow-checkbox-focus": {
+      "--elevation-checkbox-focus": {
         "type": "alias",
-        "value": "var(--shadow-checkbox), var(--shadow-button-focus)"
+        "value": "var(--elevation-checkbox), var(--elevation-button-focus)"
       },
-      "--shadow-component-danger-focus-ring": {
+      "--elevation-component-danger-focus-ring": {
         "type": "shadow",
         "value": "0px 0px 0px var(--bh-focus-ring-width) var(--bh-border-focus-danger)"
       },
-      "--shadow-component-danger-focus-stroke": {
+      "--elevation-component-danger-focus-stroke": {
         "type": "shadow",
         "value": "0px 0px 0px var(--bh-border-width-default) var(--bh-bg-default), 0px 0px 0px calc(var(--bh-border-width-default) + var(--bh-focus-ring-width)) var(--bh-border-focus-danger)"
       },
-      "--shadow-component-default": {
+      "--elevation-component-default": {
         "type": "shadow",
         "value": "0px 1px 2px 0px rgb(15 17 20 / 0.05), inset 0px -1px 0px 0px rgb(0 0 0 / 0.08)"
       },
-      "--shadow-component-focus-ring": {
+      "--elevation-component-focus-ring": {
         "type": "shadow",
         "value": "0px 0px 0px var(--bh-focus-ring-width) var(--bh-border-focus)"
       },
-      "--shadow-component-focus-stroke": {
+      "--elevation-component-focus-stroke": {
         "type": "shadow",
         "value": "0px 0px 0px var(--bh-border-width-default) var(--bh-bg-default), 0px 0px 0px calc(var(--bh-border-width-default) + var(--bh-focus-ring-width)) var(--bh-border-focus)"
       },
-      "--shadow-component-raised": {
+      "--elevation-component-raised": {
         "type": "shadow",
         "value": "inset 0px 1px 0px 0px rgb(255 255 255 / 0), inset 0px -1px 0px 0px rgb(0 0 0 / 0.08), 0px 1px 2px 0px rgb(15 17 20 / 0.05)"
       },
-      "--shadow-component-surface": {
+      "--elevation-component-surface": {
         "type": "shadow",
         "value": "inset 0px -1px 0px 0px rgb(0 0 0 / 0.08), 0px 1px 2px 0px rgb(15 17 20 / 0.05)"
       },
-      "--shadow-date-month-year-list": {
+      "--elevation-date-month-year-list": {
         "type": "shadow",
         "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-border-subtle)"
       },
-      "--shadow-date-surface": {
+      "--elevation-date-surface": {
         "type": "shadow",
-        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-date-surface-border, var(--bh-border-subtle)), var(--shadow-lg)"
+        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-date-surface-border, var(--bh-border-subtle)), var(--elevation-04)"
       },
-      "--shadow-date-time-input": {
+      "--elevation-date-time-input": {
         "type": "shadow",
         "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-border-input)"
       },
-      "--shadow-input": {
+      "--elevation-input": {
         "type": "shadow",
-        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-input-border, var(--bh-border-input)), var(--shadow-component-default)"
+        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-input-border, var(--bh-border-input)), var(--elevation-component-default)"
       },
-      "--shadow-input-focus-ring": {
+      "--elevation-input-focus-ring": {
         "type": "alias",
-        "value": "var(--shadow-component-focus-stroke)"
+        "value": "var(--elevation-component-focus-stroke)"
       },
-      "--shadow-xs": {
+      "--elevation-01": {
         "type": "shadow",
         "value": "0px 0px 0px 1px rgb(0 0 0 / 0.06), inset 0px 0px 0px 1px rgb(255 255 255 / 0)"
       },
-      "--shadow-sm": {
+      "--elevation-02": {
         "type": "shadow",
         "value": "0px 0px 0px 1px rgb(0 0 0 / 0.06), 0px 1px 1px -0.5px rgb(0 0 0 / 0.06), inset 0px 1px 0px 0px rgb(255 255 255 / 0), inset 0px 0px 0px 1px rgb(255 255 255 / 0)"
       },
-      "--shadow-md": {
+      "--elevation-03": {
         "type": "shadow",
         "value": "0px 0px 0px 1px rgb(0 0 0 / 0.06), 0px 1px 1px -0.5px rgb(0 0 0 / 0.06), 0px 3px 3px -1.5px rgb(0 0 0 / 0.06), inset 0px 1px 0px 0px rgb(255 255 255 / 0), inset 0px 0px 0px 1px rgb(255 255 255 / 0)"
       },
-      "--shadow-lg": {
+      "--elevation-04": {
         "type": "shadow",
         "value": "0px 0px 0px 1px rgb(0 0 0 / 0.06), 0px 1px 1px -0.5px rgb(0 0 0 / 0.06), 0px 3px 3px -1.5px rgb(0 0 0 / 0.06), 0px 6px 6px -3px rgb(0 0 0 / 0.06), inset 0px 1px 0px 0px rgb(255 255 255 / 0), inset 0px 0px 0px 1px rgb(255 255 255 / 0)"
       },
-      "--shadow-xl": {
+      "--elevation-05": {
         "type": "shadow",
         "value": "0px 0px 0px 1px rgb(0 0 0 / 0.06), 0px 1px 1px -0.5px rgb(0 0 0 / 0.06), 0px 3px 3px -1.5px rgb(0 0 0 / 0.06), 0px 6px 6px -3px rgb(0 0 0 / 0.06), 0px 12px 12px -6px rgb(0 0 0 / 0.06), inset 0px 1px 0px 0px rgb(255 255 255 / 0), inset 0px 0px 0px 1px rgb(255 255 255 / 0)"
       },
-      "--shadow-2xl": {
+      "--elevation-06": {
         "type": "shadow",
         "value": "0px 0px 0px 1px rgb(0 0 0 / 0.06), 0px 1px 1px -0.5px rgb(0 0 0 / 0.06), 0px 3px 3px -1.5px rgb(0 0 0 / 0.06), 0px 6px 6px -3px rgb(0 0 0 / 0.06), 0px 12px 12px -6px rgb(0 0 0 / 0.06), 0px 24px 24px -12px rgb(0 0 0 / 0.06), inset 0px 1px 0px 0px rgb(255 255 255 / 0), inset 0px 0px 0px 1px rgb(255 255 255 / 0)"
       },
-      "--shadow-3xl": {
+      "--elevation-07": {
         "type": "shadow",
         "value": "0px 0px 0px 1px rgb(0 0 0 / 0.06), 0px 1px 1px -0.5px rgb(0 0 0 / 0.06), 0px 3px 3px -1.5px rgb(0 0 0 / 0.06), 0px 6px 6px -3px rgb(0 0 0 / 0.06), 0px 12px 12px -6px rgb(0 0 0 / 0.06), 0px 24px 24px -12px rgb(0 0 0 / 0.06), 0px 48px 48px -24px rgb(0 0 0 / 0.06), inset 0px 1px 0px 0px rgb(255 255 255 / 0), inset 0px 0px 0px 1px rgb(255 255 255 / 0)"
       },
-      "--shadow-menu": {
+      "--elevation-menu": {
         "type": "shadow",
-        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-menu-border), var(--shadow-lg)"
+        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-menu-border), var(--elevation-04)"
       },
-      "--shadow-pagination-active": {
+      "--elevation-pagination-active": {
         "type": "alias",
-        "value": "var(--shadow-button-raised)"
+        "value": "var(--elevation-button-raised)"
       },
-      "--shadow-pagination-control": {
+      "--elevation-pagination-control": {
         "type": "alias",
-        "value": "var(--shadow-button-soft)"
+        "value": "var(--elevation-button-soft)"
       },
-      "--shadow-pagination-focus": {
+      "--elevation-pagination-focus": {
         "type": "alias",
-        "value": "var(--shadow-button-focus)"
+        "value": "var(--elevation-button-focus)"
       },
-      "--shadow-popover": {
+      "--elevation-popover": {
         "type": "shadow",
-        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-popover-border), var(--shadow-lg)"
+        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-popover-border), var(--elevation-04)"
       },
-      "--shadow-progress-slider-thumb-focus": {
+      "--elevation-progress-slider-thumb-focus": {
         "type": "alias",
-        "value": "var(--shadow-component-focus-ring)"
+        "value": "var(--elevation-component-focus-ring)"
       },
-      "--shadow-radio-card": {
+      "--elevation-radio-card": {
         "type": "shadow",
-        "value": "inset 0px 0px 0px var(--bh-radio-card-border-width, var(--bh-border-width-default)) var(--bh-radio-card-border, var(--bh-border-default)), var(--shadow-radio-card-surface)"
+        "value": "inset 0px 0px 0px var(--bh-radio-card-border-width, var(--bh-border-width-default)) var(--bh-radio-card-border, var(--bh-border-default)), var(--elevation-radio-card-surface)"
       },
-      "--shadow-radio-card-disabled": {
+      "--elevation-radio-card-disabled": {
         "type": "shadow",
         "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-border-disabled)"
       },
-      "--shadow-radio-card-surface": {
+      "--elevation-radio-card-surface": {
         "type": "alias",
-        "value": "var(--shadow-component-default)"
+        "value": "var(--elevation-component-default)"
       },
-      "--shadow-radio-control": {
+      "--elevation-radio-control": {
         "type": "shadow",
-        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-radio-control-border, var(--bh-border-input)), var(--shadow-component-default)"
+        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-radio-control-border, var(--bh-border-input)), var(--elevation-component-default)"
       },
-      "--shadow-select-checkbox": {
+      "--elevation-select-checkbox": {
         "type": "shadow",
-        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-checkbox-border, var(--bh-border-input)), var(--shadow-component-default)"
+        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-checkbox-border, var(--bh-border-input)), var(--elevation-component-default)"
       },
-      "--shadow-select-danger-focus-ring": {
+      "--elevation-select-danger-focus-ring": {
         "type": "alias",
-        "value": "var(--shadow-component-danger-focus-stroke)"
+        "value": "var(--elevation-component-danger-focus-stroke)"
       },
-      "--shadow-select-focus-ring": {
+      "--elevation-select-focus-ring": {
         "type": "alias",
-        "value": "var(--shadow-component-focus-stroke)"
+        "value": "var(--elevation-component-focus-stroke)"
       },
-      "--shadow-select-menu": {
+      "--elevation-select-menu": {
         "type": "shadow",
-        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-menu-border), var(--shadow-lg)"
+        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-menu-border), var(--elevation-04)"
       },
-      "--shadow-select-trigger": {
+      "--elevation-select-trigger": {
         "type": "shadow",
-        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-trigger-border-current, var(--bh-select-trigger-border)), var(--shadow-component-default)"
+        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-trigger-border-current, var(--bh-select-trigger-border)), var(--elevation-component-default)"
       },
-      "--shadow-sidebar": {
+      "--elevation-sidebar": {
         "type": "shadow",
-        "value": "inset calc(var(--bh-border-width-default) * -1) 0px 0px 0px var(--bh-sidebar-border), var(--shadow-component-surface)"
+        "value": "inset calc(var(--bh-border-width-default) * -1) 0px 0px 0px var(--bh-sidebar-border), var(--elevation-component-surface)"
       },
-      "--shadow-slider-thumb": {
+      "--elevation-slider-thumb": {
         "type": "alias",
-        "value": "var(--shadow-md)"
+        "value": "var(--elevation-03)"
       },
-      "--shadow-slider-thumb-focus": {
+      "--elevation-slider-thumb-focus": {
         "type": "alias",
-        "value": "var(--shadow-slider-thumb), var(--shadow-component-focus-ring)"
+        "value": "var(--elevation-slider-thumb), var(--elevation-component-focus-ring)"
       },
-      "--shadow-slider-tooltip": {
+      "--elevation-slider-tooltip": {
         "type": "alias",
-        "value": "var(--shadow-lg)"
+        "value": "var(--elevation-04)"
       },
-      "--shadow-social-button": {
+      "--elevation-social-button": {
         "type": "shadow",
-        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-social-button-border, transparent), var(--shadow-component-default)"
+        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-social-button-border, transparent), var(--elevation-component-default)"
       },
-      "--shadow-social-button-focus": {
+      "--elevation-social-button-focus": {
         "type": "alias",
-        "value": "var(--shadow-social-button), var(--shadow-component-focus-ring)"
+        "value": "var(--elevation-social-button), var(--elevation-component-focus-ring)"
       },
-      "--shadow-social-button-focus-ring": {
+      "--elevation-social-button-focus-ring": {
         "type": "alias",
-        "value": "var(--shadow-component-focus-ring)"
+        "value": "var(--elevation-component-focus-ring)"
       },
-      "--shadow-textarea": {
+      "--elevation-textarea": {
         "type": "shadow",
-        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-textarea-border, var(--bh-border-input)), var(--shadow-component-default)"
+        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-textarea-border, var(--bh-border-input)), var(--elevation-component-default)"
       }
     },
     "components": {
@@ -9207,181 +9207,181 @@
       }
     },
     "darkEffects": {
-      "--shadow-button-danger-focus": {
+      "--elevation-button-danger-focus": {
         "type": "alias",
-        "value": "var(--shadow-component-danger-focus-ring)"
+        "value": "var(--elevation-component-danger-focus-ring)"
       },
-      "--shadow-button-focus": {
+      "--elevation-button-focus": {
         "type": "alias",
-        "value": "var(--shadow-component-focus-ring)"
+        "value": "var(--elevation-component-focus-ring)"
       },
-      "--shadow-button-group": {
+      "--elevation-button-group": {
         "type": "shadow",
-        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-button-group-border), var(--shadow-component-default)"
+        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-button-group-border), var(--elevation-component-default)"
       },
-      "--shadow-button-group-focus": {
+      "--elevation-button-group-focus": {
         "type": "alias",
-        "value": "var(--shadow-button-group), var(--shadow-component-focus-ring)"
+        "value": "var(--elevation-button-group), var(--elevation-component-focus-ring)"
       },
-      "--shadow-button-group-focus-ring": {
+      "--elevation-button-group-focus-ring": {
         "type": "alias",
-        "value": "var(--shadow-component-focus-ring)"
+        "value": "var(--elevation-component-focus-ring)"
       },
-      "--shadow-button-raised": {
+      "--elevation-button-raised": {
         "type": "alias",
-        "value": "var(--shadow-component-raised)"
+        "value": "var(--elevation-component-raised)"
       },
-      "--shadow-button-secondary": {
+      "--elevation-button-secondary": {
         "type": "shadow",
-        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-button-secondary-border, var(--bh-border-default)), var(--shadow-button-surface)"
+        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-button-secondary-border, var(--bh-border-default)), var(--elevation-button-surface)"
       },
-      "--shadow-button-secondary-focus": {
+      "--elevation-button-secondary-focus": {
         "type": "shadow",
-        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-button-secondary-focus-border, var(--bh-border-brand-strong)), var(--shadow-button-surface), var(--shadow-button-focus)"
+        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-button-secondary-focus-border, var(--bh-border-brand-strong)), var(--elevation-button-surface), var(--elevation-button-focus)"
       },
-      "--shadow-button-surface": {
+      "--elevation-button-surface": {
         "type": "alias",
-        "value": "var(--shadow-component-surface)"
+        "value": "var(--elevation-component-surface)"
       },
-      "--shadow-checkbox-card": {
+      "--elevation-checkbox-card": {
         "type": "shadow",
-        "value": "inset 0px 0px 0px var(--bh-checkbox-card-border-width, var(--bh-border-width-default)) var(--bh-checkbox-card-border, var(--bh-border-subtle)), var(--shadow-component-default)"
+        "value": "inset 0px 0px 0px var(--bh-checkbox-card-border-width, var(--bh-border-width-default)) var(--bh-checkbox-card-border, var(--bh-border-subtle)), var(--elevation-component-default)"
       },
-      "--shadow-checkbox-control": {
+      "--elevation-checkbox-control": {
         "type": "shadow",
-        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-checkbox-control-border, var(--bh-border-input)), var(--shadow-component-default)"
+        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-checkbox-control-border, var(--bh-border-input)), var(--elevation-component-default)"
       },
-      "--shadow-component-danger-focus-ring": {
+      "--elevation-component-danger-focus-ring": {
         "type": "shadow",
         "value": "0px 0px 0px var(--bh-focus-ring-width) var(--bh-border-focus-danger)"
       },
-      "--shadow-component-danger-focus-stroke": {
+      "--elevation-component-danger-focus-stroke": {
         "type": "shadow",
         "value": "0px 0px 0px var(--bh-border-width-default) var(--bh-bg-default), 0px 0px 0px calc(var(--bh-border-width-default) + var(--bh-focus-ring-width)) var(--bh-border-focus-danger)"
       },
-      "--shadow-component-default": {
+      "--elevation-component-default": {
         "type": "shadow",
         "value": "0px 1px 2px 0px rgb(0 0 0 / 0.36), inset 0px 1px 0px 0px rgb(255 255 255 / 0.05), inset 0px -1px 0px 0px rgb(0 0 0 / 0.28)"
       },
-      "--shadow-component-focus-ring": {
+      "--elevation-component-focus-ring": {
         "type": "shadow",
         "value": "0px 0px 0px var(--bh-focus-ring-width) var(--bh-border-focus)"
       },
-      "--shadow-component-focus-stroke": {
+      "--elevation-component-focus-stroke": {
         "type": "shadow",
         "value": "0px 0px 0px var(--bh-border-width-default) var(--bh-bg-default), 0px 0px 0px calc(var(--bh-border-width-default) + var(--bh-focus-ring-width)) var(--bh-border-focus)"
       },
-      "--shadow-component-raised": {
+      "--elevation-component-raised": {
         "type": "shadow",
         "value": "inset 0px 1px 0px 0px rgb(255 255 255 / 0.05), inset 0px -1px 0px 0px rgb(0 0 0 / 0.32), 0px 1px 2px 0px rgb(0 0 0 / 0.32)"
       },
-      "--shadow-component-surface": {
+      "--elevation-component-surface": {
         "type": "shadow",
         "value": "inset 0px -1px 0px 0px rgb(0 0 0 / 0.32), 0px 1px 2px 0px rgb(0 0 0 / 0.32)"
       },
-      "--shadow-date-surface": {
+      "--elevation-date-surface": {
         "type": "shadow",
-        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-date-surface-border, var(--bh-border-subtle)), var(--shadow-lg)"
+        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-date-surface-border, var(--bh-border-subtle)), var(--elevation-04)"
       },
-      "--shadow-input": {
+      "--elevation-input": {
         "type": "shadow",
-        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-input-border, var(--bh-border-input)), var(--shadow-component-default)"
+        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-input-border, var(--bh-border-input)), var(--elevation-component-default)"
       },
-      "--shadow-input-focus-ring": {
+      "--elevation-input-focus-ring": {
         "type": "alias",
-        "value": "var(--shadow-component-focus-stroke)"
+        "value": "var(--elevation-component-focus-stroke)"
       },
-      "--shadow-xs": {
+      "--elevation-01": {
         "type": "shadow",
         "value": "0px 0px 0px 1px rgb(0 0 0 / 0), inset 0px 0px 0px 1px rgb(255 255 255 / 0.04)"
       },
-      "--shadow-sm": {
+      "--elevation-02": {
         "type": "shadow",
         "value": "0px 0px 0px 1px rgb(0 0 0 / 0), 0px 1px 1px -0.5px rgb(0 0 0 / 0.18), inset 0px 1px 0px 0px rgb(255 255 255 / 0.04), inset 0px 0px 0px 1px rgb(255 255 255 / 0.04)"
       },
-      "--shadow-md": {
+      "--elevation-03": {
         "type": "shadow",
         "value": "0px 0px 0px 1px rgb(0 0 0 / 0.16), 0px 1px 1px -0.5px rgb(0 0 0 / 0.18), 0px 3px 3px -1.5px rgb(0 0 0 / 0.18), inset 0px 1px 0px 0px rgb(255 255 255 / 0.06), inset 0px 0px 0px 1px rgb(255 255 255 / 0.04)"
       },
-      "--shadow-lg": {
+      "--elevation-04": {
         "type": "shadow",
         "value": "0px 0px 0px 1px rgb(0 0 0 / 0.16), 0px 1px 1px -0.5px rgb(0 0 0 / 0.18), 0px 3px 3px -1.5px rgb(0 0 0 / 0.18), 0px 6px 6px -3px rgb(0 0 0 / 0.18), inset 0px 1px 0px 0px rgb(255 255 255 / 0.06), inset 0px 0px 0px 1px rgb(255 255 255 / 0.04)"
       },
-      "--shadow-xl": {
+      "--elevation-05": {
         "type": "shadow",
         "value": "0px 0px 0px 1px rgb(0 0 0 / 0.16), 0px 1px 1px -0.5px rgb(0 0 0 / 0.18), 0px 3px 3px -1.5px rgb(0 0 0 / 0.18), 0px 6px 6px -3px rgb(0 0 0 / 0.18), 0px 12px 12px -6px rgb(0 0 0 / 0.18), inset 0px 1px 0px 0px rgb(255 255 255 / 0.08), inset 0px 0px 0px 1px rgb(255 255 255 / 0.04)"
       },
-      "--shadow-2xl": {
+      "--elevation-06": {
         "type": "shadow",
         "value": "0px 0px 0px 1px rgb(0 0 0 / 0.16), 0px 1px 1px -0.5px rgb(0 0 0 / 0.18), 0px 3px 3px -1.5px rgb(0 0 0 / 0.18), 0px 6px 6px -3px rgb(0 0 0 / 0.18), 0px 12px 12px -6px rgb(0 0 0 / 0.18), 0px 24px 24px -12px rgb(0 0 0 / 0.18), inset 0px 1px 0px 0px rgb(255 255 255 / 0.08), inset 0px 0px 0px 1px rgb(255 255 255 / 0.06)"
       },
-      "--shadow-3xl": {
+      "--elevation-07": {
         "type": "shadow",
         "value": "0px 0px 0px 1px rgb(0 0 0 / 0.2), 0px 1px 1px -0.5px rgb(0 0 0 / 0.18), 0px 3px 3px -1.5px rgb(0 0 0 / 0.18), 0px 6px 6px -3px rgb(0 0 0 / 0.18), 0px 12px 12px -6px rgb(0 0 0 / 0.18), 0px 24px 24px -12px rgb(0 0 0 / 0.18), 0px 48px 48px -24px rgb(0 0 0 / 0.18), inset 0px 1px 0px 0px rgb(255 255 255 / 0.11), inset 0px 0px 0px 1px rgb(255 255 255 / 0.06)"
       },
-      "--shadow-menu": {
+      "--elevation-menu": {
         "type": "shadow",
-        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-menu-border), var(--shadow-lg)"
+        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-menu-border), var(--elevation-04)"
       },
-      "--shadow-progress-slider-thumb-focus": {
+      "--elevation-progress-slider-thumb-focus": {
         "type": "alias",
-        "value": "var(--shadow-component-focus-ring)"
+        "value": "var(--elevation-component-focus-ring)"
       },
-      "--shadow-radio-card": {
+      "--elevation-radio-card": {
         "type": "shadow",
-        "value": "inset 0px 0px 0px var(--bh-radio-card-border-width, var(--bh-border-width-default)) var(--bh-radio-card-border, var(--bh-border-default)), var(--shadow-radio-card-surface)"
+        "value": "inset 0px 0px 0px var(--bh-radio-card-border-width, var(--bh-border-width-default)) var(--bh-radio-card-border, var(--bh-border-default)), var(--elevation-radio-card-surface)"
       },
-      "--shadow-radio-card-disabled": {
+      "--elevation-radio-card-disabled": {
         "type": "shadow",
         "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-border-disabled)"
       },
-      "--shadow-radio-control": {
+      "--elevation-radio-control": {
         "type": "shadow",
-        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-radio-control-border, var(--bh-border-input)), var(--shadow-component-default)"
+        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-radio-control-border, var(--bh-border-input)), var(--elevation-component-default)"
       },
-      "--shadow-select-checkbox": {
+      "--elevation-select-checkbox": {
         "type": "shadow",
-        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-checkbox-border, var(--bh-border-input)), var(--shadow-component-default)"
+        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-checkbox-border, var(--bh-border-input)), var(--elevation-component-default)"
       },
-      "--shadow-select-danger-focus-ring": {
+      "--elevation-select-danger-focus-ring": {
         "type": "alias",
-        "value": "var(--shadow-component-danger-focus-stroke)"
+        "value": "var(--elevation-component-danger-focus-stroke)"
       },
-      "--shadow-select-focus-ring": {
+      "--elevation-select-focus-ring": {
         "type": "alias",
-        "value": "var(--shadow-component-focus-stroke)"
+        "value": "var(--elevation-component-focus-stroke)"
       },
-      "--shadow-select-menu": {
+      "--elevation-select-menu": {
         "type": "shadow",
-        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-menu-border), var(--shadow-lg)"
+        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-menu-border), var(--elevation-04)"
       },
-      "--shadow-select-trigger": {
+      "--elevation-select-trigger": {
         "type": "shadow",
-        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-trigger-border-current, var(--bh-select-trigger-border)), var(--shadow-component-default)"
+        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-trigger-border-current, var(--bh-select-trigger-border)), var(--elevation-component-default)"
       },
-      "--shadow-slider-thumb-focus": {
+      "--elevation-slider-thumb-focus": {
         "type": "alias",
-        "value": "var(--shadow-slider-thumb), var(--shadow-component-focus-ring)"
+        "value": "var(--elevation-slider-thumb), var(--elevation-component-focus-ring)"
       },
-      "--shadow-slider-tooltip": {
+      "--elevation-slider-tooltip": {
         "type": "alias",
-        "value": "var(--shadow-lg)"
+        "value": "var(--elevation-04)"
       },
-      "--shadow-social-button": {
+      "--elevation-social-button": {
         "type": "shadow",
-        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-social-button-border, transparent), var(--shadow-component-default)"
+        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-social-button-border, transparent), var(--elevation-component-default)"
       },
-      "--shadow-social-button-focus": {
+      "--elevation-social-button-focus": {
         "type": "alias",
-        "value": "var(--shadow-social-button), var(--shadow-component-focus-ring)"
+        "value": "var(--elevation-social-button), var(--elevation-component-focus-ring)"
       },
-      "--shadow-social-button-focus-ring": {
+      "--elevation-social-button-focus-ring": {
         "type": "alias",
-        "value": "var(--shadow-component-focus-ring)"
+        "value": "var(--elevation-component-focus-ring)"
       },
-      "--shadow-textarea": {
+      "--elevation-textarea": {
         "type": "shadow",
-        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-textarea-border, var(--bh-border-input)), var(--shadow-component-default)"
+        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-textarea-border, var(--bh-border-input)), var(--elevation-component-default)"
       }
     },
     "scopedAliases": {
@@ -9733,25 +9733,25 @@
         "type": "alias",
         "value": "var(--bh-space-18xl-320)"
       },
-      "--shadow-select-checkbox": {
+      "--elevation-select-checkbox": {
         "type": "shadow",
-        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-checkbox-border, var(--bh-border-input)), var(--shadow-component-default)"
+        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-checkbox-border, var(--bh-border-input)), var(--elevation-component-default)"
       },
-      "--shadow-select-danger-focus-ring": {
+      "--elevation-select-danger-focus-ring": {
         "type": "alias",
-        "value": "var(--shadow-component-danger-focus-stroke)"
+        "value": "var(--elevation-component-danger-focus-stroke)"
       },
-      "--shadow-select-focus-ring": {
+      "--elevation-select-focus-ring": {
         "type": "alias",
-        "value": "var(--shadow-component-focus-stroke)"
+        "value": "var(--elevation-component-focus-stroke)"
       },
-      "--shadow-select-menu": {
+      "--elevation-select-menu": {
         "type": "shadow",
-        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-menu-border), var(--shadow-lg)"
+        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-menu-border), var(--elevation-04)"
       },
-      "--shadow-select-trigger": {
+      "--elevation-select-trigger": {
         "type": "shadow",
-        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-trigger-border-current, var(--bh-select-trigger-border)), var(--shadow-component-default)"
+        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-trigger-border-current, var(--bh-select-trigger-border)), var(--elevation-component-default)"
       }
     }
   }

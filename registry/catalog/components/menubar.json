@@ -93,7 +93,7 @@
     "--bh-text-body-xs-medium-letter-spacing",
     "--bh-text-body-xs-medium-line-height",
     "--bh-z-popover",
-    "--shadow-component-default",
-    "--shadow-menu"
+    "--elevation-component-default",
+    "--elevation-menu"
   ]
 }

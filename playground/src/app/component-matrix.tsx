@@ -1512,7 +1512,7 @@ function ComponentPreviewDialog({
       <section
         aria-labelledby="component-preview-dialog-title"
         aria-modal="true"
-        className="m-auto flex max-h-[calc(100vh-2rem)] w-full max-w-[min(96vw,96rem)] flex-col overflow-hidden rounded-md border border-border bg-card shadow-[var(--shadow-2xl)]"
+        className="m-auto flex max-h-[calc(100vh-2rem)] w-full max-w-[min(96vw,96rem)] flex-col overflow-hidden rounded-md border border-border bg-card shadow-[var(--elevation-06)]"
         data-component-preview-dialog={row.id}
         ref={dialogRef}
         role="dialog"
@@ -1784,7 +1784,7 @@ function ListPatternPreview() {
 
   return (
     <div
-      className="mx-auto grid w-full max-w-[74rem] min-w-0 gap-[var(--bh-space-4xl-20)] overflow-hidden rounded-[var(--bh-radius-lg-8)] border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-default)] p-[var(--bh-space-4xl-20)] text-[var(--bh-content-default)] shadow-[var(--shadow-component-default)] [--bh-list-preview-panel-width:21.25rem]"
+      className="mx-auto grid w-full max-w-[74rem] min-w-0 gap-[var(--bh-space-4xl-20)] overflow-hidden rounded-[var(--bh-radius-lg-8)] border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-default)] p-[var(--bh-space-4xl-20)] text-[var(--bh-content-default)] shadow-[var(--elevation-component-default)] [--bh-list-preview-panel-width:21.25rem]"
       data-list-pattern-preview="true"
     >
       <div className="grid min-w-0 gap-[var(--bh-space-xs-4)]">
@@ -1899,7 +1899,7 @@ function ListPatternPreview() {
             {selectableListRows.map((row) => (
               <CheckboxCard
                 checked={selectedRows.has(row.id)}
-                className="[--bh-checkbox-card-width:100%] [--shadow-checkbox-card:inset_0px_0px_0px_var(--bh-checkbox-card-border-width-current,var(--bh-border-width-default))_var(--bh-checkbox-card-border,var(--bh-border-subtle)),var(--shadow-component-default)]"
+                className="[--bh-checkbox-card-width:100%] [--elevation-checkbox-card:inset_0px_0px_0px_var(--bh-checkbox-card-border-width-current,var(--bh-border-width-default))_var(--bh-checkbox-card-border,var(--bh-border-subtle)),var(--elevation-component-default)]"
                 controlPosition="start"
                 description={row.description}
                 key={row.id}
@@ -2029,7 +2029,7 @@ function FieldFormLabelPreview() {
 
   return (
     <div
-      className="mx-auto grid w-full max-w-[74rem] min-w-0 gap-[var(--bh-space-4xl-20)] overflow-hidden rounded-[var(--bh-radius-lg-8)] border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-default)] p-[var(--bh-space-4xl-20)] text-[var(--bh-content-default)] shadow-[var(--shadow-component-default)]"
+      className="mx-auto grid w-full max-w-[74rem] min-w-0 gap-[var(--bh-space-4xl-20)] overflow-hidden rounded-[var(--bh-radius-lg-8)] border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-default)] p-[var(--bh-space-4xl-20)] text-[var(--bh-content-default)] shadow-[var(--elevation-component-default)]"
       data-field-form-label-preview="true"
     >
       <div className="flex flex-wrap items-start justify-between gap-[var(--bh-space-3xl-16)]">

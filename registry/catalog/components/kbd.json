@@ -90,6 +90,6 @@
     "--bh-text-body-xs-medium-font-weight",
     "--bh-text-body-xs-medium-letter-spacing",
     "--bh-text-body-xs-medium-line-height",
-    "--shadow-button-soft"
+    "--elevation-button-soft"
   ]
 }

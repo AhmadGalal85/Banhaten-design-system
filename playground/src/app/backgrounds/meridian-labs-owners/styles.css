@@ -29,7 +29,7 @@
   overflow: hidden;
   border-radius: var(--bh-radius-6xl-28);
   background: var(--bh-bg-raised);
-  box-shadow: var(--shadow-component-default);
+  box-shadow: var(--elevation-component-default);
 }
 
 .meridian-topbar {
@@ -298,7 +298,7 @@
   border-radius: var(--bh-radius-md-6);
   background: var(--bh-bg-raised);
   padding: var(--bh-space-xs-4);
-  box-shadow: var(--shadow-component-default);
+  box-shadow: var(--elevation-component-default);
 }
 
 .meridian-account-avatar {
@@ -422,7 +422,7 @@
   border: 1px solid var(--bh-border-subtle);
   border-radius: var(--bh-radius-xl-10);
   background: var(--bh-bg-raised);
-  box-shadow: var(--shadow-component-default);
+  box-shadow: var(--elevation-component-default);
 }
 
 .meridian-owner-card.has-alert {

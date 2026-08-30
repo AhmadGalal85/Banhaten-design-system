@@ -124,8 +124,8 @@
     "--bh-text-button-font-weight",
     "--bh-text-button-letter-spacing",
     "--bh-text-button-line-height",
-    "--shadow-component-default",
-    "--shadow-social-button",
-    "--shadow-social-button-focus"
+    "--elevation-component-default",
+    "--elevation-social-button",
+    "--elevation-social-button-focus"
   ]
 }

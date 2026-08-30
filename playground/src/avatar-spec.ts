@@ -118,5 +118,5 @@ export const avatarTokenNames = [
   "--bh-content-subtle",
   "--bh-content-on-brand",
   "--bh-bg-default",
-  "--shadow-avatar-badge",
+  "--elevation-avatar-badge",
 ]

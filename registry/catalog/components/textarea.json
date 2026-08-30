@@ -98,7 +98,7 @@
     "--bh-textarea-tag-avatar-size",
     "--bh-textarea-tag-height",
     "--bh-textarea-width",
-    "--shadow-component-default",
-    "--shadow-textarea"
+    "--elevation-component-default",
+    "--elevation-textarea"
   ]
 }

@@ -62,7 +62,7 @@ export const menuDirections: {
 
 export const menuShadowSpecs = [
   {
-    token: "--shadow-menu",
+    token: "--elevation-menu",
     layers: 3,
     usage:
       "Menu surface shadow: inset border ring stacked above the shared component-default shadow.",
@@ -106,5 +106,5 @@ export const menuTokenNames = [
   "--bh-text-body-2xs-regular-line-height",
   "--bh-text-body-xs-medium-font-size",
   "--bh-text-body-xs-medium-line-height",
-  "--shadow-menu",
+  "--elevation-menu",
 ]

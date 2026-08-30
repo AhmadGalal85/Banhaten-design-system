@@ -64,7 +64,7 @@
   opacity: var(--bh-opacity-70);
   box-shadow:
     0 0 0 1px color-mix(in srgb, var(--bh-border-subtle) 55%, transparent),
-    var(--shadow-component-default);
+    var(--elevation-component-default);
 }
 
 .profile-menu-shell--back {
@@ -85,7 +85,7 @@
   overflow: hidden;
   border-radius: calc(var(--bh-radius-6xl-28) + var(--bh-radius-md-6));
   box-shadow:
-    var(--shadow-component-default),
+    var(--elevation-component-default),
     0 22px 58px rgb(15 17 20 / 0.08);
 }
 
@@ -100,7 +100,7 @@
   border-radius: calc(var(--bh-radius-6xl-28) + var(--bh-radius-xs-2));
   background: var(--bh-bg-raised);
   padding: var(--bh-space-3xl-16) var(--bh-space-5xl-24) var(--bh-space-3xl-16) var(--bh-space-5xl-24);
-  box-shadow: var(--shadow-component-default);
+  box-shadow: var(--elevation-component-default);
 }
 
 .profile-account-card::after {
@@ -301,7 +301,7 @@
   height: 56px;
   border-radius: var(--bh-radius-full);
   color: var(--bh-content-default);
-  box-shadow: var(--shadow-component-default);
+  box-shadow: var(--elevation-component-default);
 }
 
 .profile-menu-plus-button svg {
@@ -322,7 +322,7 @@
   font-weight: var(--bh-text-heading-lg-semibold-font-weight);
   letter-spacing: 0;
   line-height: var(--bh-text-heading-lg-semibold-line-height);
-  box-shadow: var(--shadow-component-default);
+  box-shadow: var(--elevation-component-default);
 }
 
 .profile-pro-badge::after {

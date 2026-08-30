@@ -28,7 +28,7 @@ export default defineBackgroundScenario({
       kind: "token",
       label: "large card radius and soft elevation",
       detail:
-        "The reference uses larger rounded corners, layered hairline borders, and softer elevation than the current radius and shadow tokens provide. The red outer marks show this needs explicit production tokens.",
+        "The reference uses larger rounded corners, layered hairline borders, and softer elevation than the current radius and elevation tokens provide. The red outer marks show this needs explicit production tokens.",
     },
     {
       id: "avatar-artwork",

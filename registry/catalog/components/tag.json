@@ -118,6 +118,6 @@
     "--bh-text-body-xs-medium-letter-spacing",
     "--bh-text-body-xs-medium-line-height",
     "--bh-z-raised",
-    "--shadow-button-focus"
+    "--elevation-button-focus"
   ]
 }

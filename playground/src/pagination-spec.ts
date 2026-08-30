@@ -59,7 +59,7 @@ export const paginationTokenNames = [
   "--bh-pagination-letter-spacing",
   "--bh-pagination-label-font-weight",
   "--bh-pagination-caption-font-weight",
-  "--shadow-pagination-control",
-  "--shadow-pagination-active",
-  "--shadow-pagination-focus",
+  "--elevation-pagination-control",
+  "--elevation-pagination-active",
+  "--elevation-pagination-focus",
 ]

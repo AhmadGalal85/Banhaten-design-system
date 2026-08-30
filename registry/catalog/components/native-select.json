@@ -89,9 +89,9 @@
     "--bh-text-body-xs-regular-font-weight",
     "--bh-text-body-xs-regular-letter-spacing",
     "--bh-text-body-xs-regular-line-height",
-    "--shadow-component-default",
-    "--shadow-select-danger-focus-ring",
-    "--shadow-select-focus-ring",
-    "--shadow-select-trigger"
+    "--elevation-component-default",
+    "--elevation-select-danger-focus-ring",
+    "--elevation-select-focus-ring",
+    "--elevation-select-trigger"
   ]
 }

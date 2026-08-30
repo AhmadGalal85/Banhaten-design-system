@@ -81,5 +81,5 @@ export const tagTokenNames = [
   "--bh-content-brand-default",
   "--bh-content-muted",
   "--bh-content-on-color",
-  "--shadow-button-focus",
+  "--elevation-button-focus",
 ]

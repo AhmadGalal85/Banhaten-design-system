@@ -602,7 +602,7 @@ function AttributeLink({
 }) {
   return (
     <a
-      className="inline-flex min-w-0 items-center gap-[var(--bh-space-xxs-2)] text-[var(--bh-content-link)] outline-none hover:text-[var(--bh-content-link-hover)] focus-visible:rounded-sm focus-visible:shadow-[var(--shadow-button-focus)]"
+      className="inline-flex min-w-0 items-center gap-[var(--bh-space-xxs-2)] text-[var(--bh-content-link)] outline-none hover:text-[var(--bh-content-link-hover)] focus-visible:rounded-sm focus-visible:shadow-[var(--elevation-button-focus)]"
       href={href}
     >
       <span className="truncate">{children}</span>
@@ -632,7 +632,7 @@ function AttachmentAttributeCard() {
       <AttributeHeader title="Attachments" description="Files as rich values." />
       <AttributeList layout="stacked">
         <AttributeItem label="Files" valueAlign="stretch">
-          <div className="w-full overflow-hidden rounded-[var(--bh-radius-lg-8)] border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-default)] shadow-[var(--shadow-component-default)]">
+          <div className="w-full overflow-hidden rounded-[var(--bh-radius-lg-8)] border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-default)] shadow-[var(--elevation-component-default)]">
             <div className="flex items-center justify-between gap-[var(--bh-space-xl-12)] px-[var(--bh-space-lg-10)] py-[var(--bh-space-md-8)]">
               <FileRow name="file-name.pdf" />
               <AttributeLink href="#attribute">Download</AttributeLink>

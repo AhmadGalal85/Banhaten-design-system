@@ -216,13 +216,13 @@
     "--bh-text-body-xs-regular-letter-spacing",
     "--bh-text-body-xs-regular-line-height",
     "--bh-z-raised",
-    "--shadow-component-default",
-    "--shadow-input",
-    "--shadow-input-disabled-overlay",
-    "--shadow-input-focus-overlay",
-    "--shadow-input-focus-ring",
-    "--shadow-input-focus-surface",
-    "--shadow-input-overlay",
-    "--shadow-input-surface"
+    "--elevation-component-default",
+    "--elevation-input",
+    "--elevation-input-disabled-overlay",
+    "--elevation-input-focus-overlay",
+    "--elevation-input-focus-ring",
+    "--elevation-input-focus-surface",
+    "--elevation-input-overlay",
+    "--elevation-input-surface"
   ]
 }

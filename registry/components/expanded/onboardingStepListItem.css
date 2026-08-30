@@ -18,7 +18,7 @@
   --onboarding-step-line-width: var(--bh-space-xxs-2);
   --onboarding-step-line-offset: calc(-1 * var(--bh-space-md-8));
   --onboarding-step-line-segment-height: calc(var(--bh-space-2xl-14) - var(--bh-space-xxxs-1));
-  --onboarding-step-shadow: var(--shadow-component-default);
+  --onboarding-step-elevation: var(--elevation-component-default);
 
   box-sizing: border-box;
   position: relative;
@@ -50,7 +50,7 @@
   border-color: var(--onboarding-step-border-default);
   color: var(--onboarding-step-content-brand);
   background: var(--onboarding-step-bg-raised);
-  box-shadow: var(--onboarding-step-shadow);
+  box-shadow: var(--onboarding-step-elevation);
 }
 
 .ds-onboarding-step--inactive {

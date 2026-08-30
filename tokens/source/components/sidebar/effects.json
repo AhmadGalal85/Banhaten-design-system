@@ -1,9 +1,9 @@
 {
   "owner": "sidebar",
   "values": {
-    "--shadow-sidebar": {
+    "--elevation-sidebar": {
       "type": "shadow",
-      "value": "inset calc(var(--bh-border-width-default) * -1) 0px 0px 0px var(--bh-sidebar-border), var(--shadow-component-surface)"
+      "value": "inset calc(var(--bh-border-width-default) * -1) 0px 0px 0px var(--bh-sidebar-border), var(--elevation-component-surface)"
     }
   }
 }

@@ -90,15 +90,15 @@ export function ScenarioPreview({
       <div
       aria-label={`${scenario.name} preview in ${state} state`}
       className={cn(
-        "relative min-w-0 overflow-hidden rounded-[var(--bh-radius-xl-10)] border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)] text-[var(--bh-content-default)] shadow-[var(--shadow-component-default)] transition-[background-color,box-shadow,opacity]",
+        "relative min-w-0 overflow-hidden rounded-[var(--bh-radius-xl-10)] border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)] text-[var(--bh-content-default)] shadow-[var(--elevation-component-default)] transition-[background-color,box-shadow,opacity]",
         size === "gallery" && "h-[12rem]",
         size === "canvas" && "min-h-[26rem] w-full",
         size === "matrix" && "h-[8.5rem]",
-        state === "hover" && "bg-[var(--bh-bg-raised-hover)] shadow-[var(--shadow-md)]",
+        state === "hover" && "bg-[var(--bh-bg-raised-hover)] shadow-[var(--elevation-03)]",
         state === "focus" &&
-          "border-[var(--bh-border-brand-strong)] shadow-[var(--shadow-social-button-focus-ring)]",
+          "border-[var(--bh-border-brand-strong)] shadow-[var(--elevation-social-button-focus-ring)]",
         state === "error" &&
-          "border-[var(--bh-border-danger-strong)] shadow-[var(--shadow-button-danger-focus)]",
+          "border-[var(--bh-border-danger-strong)] shadow-[var(--elevation-button-danger-focus)]",
         disabled && "pointer-events-none opacity-[var(--bh-opacity-50)]"
       )}
       data-preview-density={density}
@@ -109,7 +109,7 @@ export function ScenarioPreview({
       {state !== "default" && size !== "canvas" ? (
         <span
           className={cn(
-            "absolute end-2 top-2 rounded-full border px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide shadow-[var(--shadow-sm)]",
+            "absolute end-2 top-2 rounded-full border px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide shadow-[var(--elevation-02)]",
             error
               ? "border-[var(--bh-border-danger-subtle)] bg-[var(--bh-bg-danger-subtle)] text-[var(--bh-content-danger-default)]"
               : "border-[var(--bh-border-subtle)] bg-[var(--bh-bg-default)] text-[var(--bh-content-subtle)]"
@@ -715,7 +715,7 @@ function UploadDemo({ disabled, error, micro, size }: DemoProps) {
         disabled={disabled}
         type="button"
       >
-        <span className={cn("grid place-items-center rounded-full bg-[var(--bh-bg-default)] text-[var(--bh-content-brand-default)] shadow-[var(--shadow-sm)]", micro ? "size-7" : "size-10")}>
+        <span className={cn("grid place-items-center rounded-full bg-[var(--bh-bg-default)] text-[var(--bh-content-brand-default)] shadow-[var(--elevation-02)]", micro ? "size-7" : "size-10")}>
           <UploadCloudIcon className={micro ? "size-3.5" : "size-5"} />
         </span>
         <p className={cn("font-semibold", micro ? "mt-1 text-[9px]" : "mt-2 text-xs")}>{error ? "Upload failed" : "Drop a statement here"}</p>
@@ -772,7 +772,7 @@ function SidebarDemo({ disabled, micro, size }: DemoProps) {
         </div>
         <nav className={cn("grid", micro ? "mt-2 gap-0.5" : "mt-4 gap-1")}>
           {items.slice(0, micro ? 3 : 4).map(([Icon, label], index) => (
-            <button key={label} className={cn("flex items-center gap-2 rounded-md text-start", micro ? "px-1.5 py-1 text-[8px]" : "px-2 py-1.5 text-[10px]", index === 0 ? "bg-[var(--bh-bg-default)] font-semibold shadow-[var(--shadow-sm)]" : "text-[var(--bh-content-subtle)] hover:bg-[var(--bh-bg-default)]")} disabled={disabled} type="button"><Icon className="size-3 shrink-0" /><span className="truncate">{label}</span></button>
+            <button key={label} className={cn("flex items-center gap-2 rounded-md text-start", micro ? "px-1.5 py-1 text-[8px]" : "px-2 py-1.5 text-[10px]", index === 0 ? "bg-[var(--bh-bg-default)] font-semibold shadow-[var(--elevation-02)]" : "text-[var(--bh-content-subtle)] hover:bg-[var(--bh-bg-default)]")} disabled={disabled} type="button"><Icon className="size-3 shrink-0" /><span className="truncate">{label}</span></button>
           ))}
         </nav>
         {!micro ? <div className="mt-auto flex items-center gap-2 rounded-md bg-[var(--bh-bg-default)] p-2"><span className="grid size-6 place-items-center rounded-full bg-[var(--bh-bg-brand-subtle)] text-[10px] font-semibold text-[var(--bh-content-brand-default)]">AG</span><div className="min-w-0"><p className="truncate text-[10px] font-medium">Amina Galal</p><p className="truncate text-[8px] text-[var(--bh-content-muted)]">admin@northstar.co</p></div></div> : null}
@@ -796,7 +796,7 @@ function CommandDemo({ disabled, micro, size }: DemoProps) {
 
   return (
     <DemoShell icon={CommandIcon} micro={micro} size={size} title="Quick actions">
-      <div className={cn("mx-auto overflow-hidden rounded-lg border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-default)] shadow-[var(--shadow-lg)]", size === "canvas" ? "max-w-xl" : "w-full")}>
+      <div className={cn("mx-auto overflow-hidden rounded-lg border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-default)] shadow-[var(--elevation-04)]", size === "canvas" ? "max-w-xl" : "w-full")}>
         <div className="border-b border-[var(--bh-border-subtle)] p-2">
           <Input aria-label="Search commands" className="[--bh-input-width:100%]" density="compact" disabled={disabled} kind="shortcut" leadingIcon={<SearchIcon />} placeholder="Search commands" shortcutKeys={["Mod", "K"]} variant="soft" />
         </div>

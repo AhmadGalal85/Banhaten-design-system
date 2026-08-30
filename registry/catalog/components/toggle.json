@@ -91,7 +91,7 @@
     "--bh-toggle-icon-size-md",
     "--bh-toggle-icon-size-sm",
     "--bh-toggle-offset",
-    "--shadow-md",
-    "--shadow-social-button-focus-ring"
+    "--elevation-03",
+    "--elevation-social-button-focus-ring"
   ]
 }

@@ -95,7 +95,7 @@ export function TestLabV2Page() {
                   className={cn(
                     "inline-flex h-8 min-w-0 items-center gap-1.5 rounded-md px-2.5 text-xs font-medium outline-none transition-colors focus-visible:ring-[3px] focus-visible:ring-ring",
                     active
-                      ? "bg-background text-foreground shadow-[var(--shadow-sm)]"
+                      ? "bg-background text-foreground shadow-[var(--elevation-02)]"
                       : "text-muted-foreground hover:bg-background/70 hover:text-foreground"
                   )}
                   type="button"

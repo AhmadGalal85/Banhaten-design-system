@@ -49,281 +49,281 @@ type CatalogToken = {
   alias?: string | null
   cssVar: string
 }
-type ShadowPreviewType = "surface" | "control" | "ring" | "menu" | "thumb" | "none"
-type ShadowAlias = {
+type ElevationPreviewType = "surface" | "control" | "ring" | "menu" | "thumb" | "none"
+type ElevationAlias = {
   token: string
   description?: string
 }
-type ShadowFamily = {
+type ElevationFamily = {
   group: string
   title: string
   token: string
   usage: string
-  preview: ShadowPreviewType
-  aliases?: readonly ShadowAlias[]
+  preview: ElevationPreviewType
+  aliases?: readonly ElevationAlias[]
 }
 
 const tokenCatalog = tokenCatalogJson as unknown as BanhatenTokenCatalog
-const shadowFamilies: readonly ShadowFamily[] = [
+const elevationFamilies: readonly ElevationFamily[] = [
   {
     group: "Elevation",
-    title: "xs · Elevation 01",
-    token: "--shadow-xs",
+    title: "Elevation 01",
+    token: "--elevation-01",
     usage: "Flat surfaces that need only the ambient ring defined by Figma elevation/01.",
     preview: "surface",
   },
   {
     group: "Elevation",
-    title: "sm · Elevation 02",
-    token: "--shadow-sm",
+    title: "Elevation 02",
+    token: "--elevation-02",
     usage: "Subtle lift for inner cards, inset panels, and compact raised details.",
     preview: "surface",
   },
   {
     group: "Elevation",
-    title: "md · Elevation 03",
-    token: "--shadow-md",
+    title: "Elevation 03",
+    token: "--elevation-03",
     usage: "Card and surface elevation, including detached slider and toggle handles.",
     preview: "surface",
   },
   {
     group: "Elevation",
-    title: "lg · Elevation 04",
-    token: "--shadow-lg",
+    title: "Elevation 04",
+    token: "--elevation-04",
     usage: "Popover and dropdown elevation for menus, tooltips, and date surfaces.",
     preview: "surface",
   },
   {
     group: "Elevation",
-    title: "xl · Elevation 05",
-    token: "--shadow-xl",
+    title: "Elevation 05",
+    token: "--elevation-05",
     usage: "Sticky and floating surfaces such as detached banners.",
     preview: "surface",
   },
   {
     group: "Elevation",
-    title: "2xl · Elevation 06",
-    token: "--shadow-2xl",
+    title: "Elevation 06",
+    token: "--elevation-06",
     usage: "Modal and dialog elevation.",
     preview: "surface",
   },
   {
     group: "Elevation",
-    title: "3xl · Elevation 07",
-    token: "--shadow-3xl",
+    title: "Elevation 07",
+    token: "--elevation-07",
     usage: "Maximum depth for full-overlay surfaces.",
     preview: "surface",
   },
   {
-    group: "Component Shadows",
+    group: "Component Elevation",
     title: "Component default",
-    token: "--shadow-component-default",
-    usage: "Default component surface shadow for cards, panels, handles, and composed shells.",
+    token: "--elevation-component-default",
+    usage: "Default component elevation for cards, panels, handles, and composed shells.",
     preview: "surface",
     aliases: [
       {
-        token: "--shadow-radio-card-surface",
+        token: "--elevation-radio-card-surface",
         description: "Radio card surface alias.",
       },
     ],
   },
   {
-    group: "Component Shadows",
+    group: "Component Elevation",
     title: "Component raised",
-    token: "--shadow-component-raised",
-    usage: "Raised control shadow with inset affordance and compact drop lift.",
+    token: "--elevation-component-raised",
+    usage: "Raised control elevation with inset affordance and compact drop lift.",
     preview: "control",
     aliases: [
-      { token: "--shadow-button-raised", description: "Filled button raised surface." },
-      { token: "--shadow-button", description: "Base button alias." },
-      { token: "--shadow-button-hover", description: "Button hover alias." },
-      { token: "--shadow-button-active", description: "Button active alias." },
-      { token: "--shadow-pagination-active", description: "Active pagination item." },
+      { token: "--elevation-button-raised", description: "Filled button raised surface." },
+      { token: "--elevation-button", description: "Base button alias." },
+      { token: "--elevation-button-hover", description: "Button hover alias." },
+      { token: "--elevation-button-active", description: "Button active alias." },
+      { token: "--elevation-pagination-active", description: "Active pagination item." },
     ],
   },
   {
-    group: "Component Shadows",
+    group: "Component Elevation",
     title: "Component surface",
-    token: "--shadow-component-surface",
+    token: "--elevation-component-surface",
     usage: "Shared pressed-surface lift for secondary and outlined control treatments.",
     preview: "control",
     aliases: [
-      { token: "--shadow-button-surface", description: "Secondary button surface lift." },
+      { token: "--elevation-button-surface", description: "Secondary button surface lift." },
     ],
   },
   {
-    group: "Component Shadows",
+    group: "Component Elevation",
     title: "Soft inset",
-    token: "--shadow-button-soft",
+    token: "--elevation-button-soft",
     usage: "Soft control inset treatment with no visible drop lift.",
     preview: "control",
     aliases: [
-      { token: "--shadow-pagination-control", description: "Pagination control alias." },
+      { token: "--elevation-pagination-control", description: "Pagination control alias." },
     ],
   },
   {
-    group: "Component Shadows",
+    group: "Component Elevation",
     title: "Sidebar",
-    token: "--shadow-sidebar",
+    token: "--elevation-sidebar",
     usage: "Directional sidebar edge inset stacked with the shared component surface effect.",
     preview: "surface",
   },
   {
     group: "Control Strokes",
     title: "Secondary button",
-    token: "--shadow-button-secondary",
-    usage: "Secondary button border stroke stacked with the shared surface shadow.",
+    token: "--elevation-button-secondary",
+    usage: "Secondary button border stroke stacked with the shared surface elevation.",
     preview: "control",
   },
   {
     group: "Control Strokes",
     title: "Button group",
-    token: "--shadow-button-group",
+    token: "--elevation-button-group",
     usage: "Connected button group container stroke plus shared component elevation.",
     preview: "control",
   },
   {
     group: "Control Strokes",
     title: "Social button",
-    token: "--shadow-social-button",
+    token: "--elevation-social-button",
     usage: "Social sign-in button stroke plus shared component elevation.",
     preview: "control",
   },
   {
     group: "Control Strokes",
     title: "Input",
-    token: "--shadow-input",
+    token: "--elevation-input",
     usage: "Input border stroke stacked above shared component elevation.",
     preview: "control",
   },
   {
     group: "Control Strokes",
     title: "Textarea",
-    token: "--shadow-textarea",
+    token: "--elevation-textarea",
     usage: "Textarea border stroke stacked above shared component elevation.",
     preview: "surface",
   },
   {
     group: "Control Strokes",
     title: "Select trigger",
-    token: "--shadow-select-trigger",
+    token: "--elevation-select-trigger",
     usage: "Select trigger border stroke plus shared component elevation.",
     preview: "control",
   },
   {
     group: "Control Strokes",
     title: "Select checkbox",
-    token: "--shadow-select-checkbox",
+    token: "--elevation-select-checkbox",
     usage: "Select menu checkbox stroke plus shared component elevation.",
     preview: "thumb",
   },
   {
     group: "Control Strokes",
     title: "Checkbox control",
-    token: "--shadow-checkbox-control",
+    token: "--elevation-checkbox-control",
     usage: "Checkbox control stroke plus shared component elevation.",
     preview: "thumb",
     aliases: [
-      { token: "--shadow-checkbox", description: "Checkbox root alias." },
+      { token: "--elevation-checkbox", description: "Checkbox root alias." },
     ],
   },
   {
     group: "Control Strokes",
     title: "Checkbox card",
-    token: "--shadow-checkbox-card",
+    token: "--elevation-checkbox-card",
     usage: "Checkbox card border stroke stacked above shared component elevation.",
     preview: "surface",
   },
   {
     group: "Control Strokes",
     title: "Radio card",
-    token: "--shadow-radio-card",
+    token: "--elevation-radio-card",
     usage: "Radio card border stroke stacked above the default component surface.",
     preview: "surface",
   },
   {
     group: "Control Strokes",
     title: "Radio card disabled",
-    token: "--shadow-radio-card-disabled",
+    token: "--elevation-radio-card-disabled",
     usage: "Disabled radio card border-only treatment with no elevation.",
     preview: "surface",
   },
   {
     group: "Control Strokes",
     title: "Radio control",
-    token: "--shadow-radio-control",
+    token: "--elevation-radio-control",
     usage: "Radio control border stroke plus shared component elevation.",
     preview: "thumb",
   },
   {
     group: "Control Strokes",
     title: "Date time input",
-    token: "--shadow-date-time-input",
+    token: "--elevation-date-time-input",
     usage: "Date picker time input border-only inset.",
     preview: "control",
   },
   {
     group: "Control Strokes",
     title: "Date month/year list",
-    token: "--shadow-date-month-year-list",
+    token: "--elevation-date-month-year-list",
     usage: "Month and year list inset border.",
     preview: "menu",
   },
   {
     group: "Overlay Surfaces",
     title: "Menu",
-    token: "--shadow-menu",
+    token: "--elevation-menu",
     usage: "Menu surface stroke stacked with Figma elevation/04.",
     preview: "menu",
   },
   {
     group: "Overlay Surfaces",
     title: "Popover",
-    token: "--shadow-popover",
+    token: "--elevation-popover",
     usage: "Popover surface stroke stacked with Figma elevation/04.",
     preview: "menu",
   },
   {
     group: "Overlay Surfaces",
     title: "Select menu",
-    token: "--shadow-select-menu",
+    token: "--elevation-select-menu",
     usage: "Select dropdown menu stroke stacked with Figma elevation/04.",
     preview: "menu",
   },
   {
     group: "Overlay Surfaces",
     title: "Date surface",
-    token: "--shadow-date-surface",
+    token: "--elevation-date-surface",
     usage: "Date picker popover surface stroke stacked with Figma elevation/04.",
     preview: "menu",
   },
   {
     group: "Overlay Surfaces",
     title: "Slider tooltip",
-    token: "--shadow-slider-tooltip",
+    token: "--elevation-slider-tooltip",
     usage: "Slider value tooltip using Figma elevation/04.",
     preview: "menu",
   },
   {
     group: "Slider",
     title: "Slider thumb",
-    token: "--shadow-slider-thumb",
+    token: "--elevation-slider-thumb",
     usage: "Slider thumb using Figma elevation/03.",
     preview: "thumb",
   },
   {
     group: "Focus Strokes",
     title: "Component focus ring",
-    token: "--shadow-component-focus-ring",
+    token: "--elevation-component-focus-ring",
     usage: "Shared ring-only focus treatment for controls that already own their border or surface.",
     preview: "ring",
     aliases: [
-      { token: "--shadow-button-focus", description: "Button focus ring." },
-      { token: "--shadow-button-group-focus-ring", description: "Button group focus ring." },
-      { token: "--shadow-pagination-focus", description: "Pagination focus alias." },
-      { token: "--shadow-social-button-focus-ring", description: "Social button focus ring." },
+      { token: "--elevation-button-focus", description: "Button focus ring." },
+      { token: "--elevation-button-group-focus-ring", description: "Button group focus ring." },
+      { token: "--elevation-pagination-focus", description: "Pagination focus alias." },
+      { token: "--elevation-social-button-focus-ring", description: "Social button focus ring." },
       {
-        token: "--shadow-progress-slider-thumb-focus",
+        token: "--elevation-progress-slider-thumb-focus",
         description: "Progress slider thumb focus ring.",
       },
     ],
@@ -331,33 +331,33 @@ const shadowFamilies: readonly ShadowFamily[] = [
   {
     group: "Focus Strokes",
     title: "Component focus stroke",
-    token: "--shadow-component-focus-stroke",
+    token: "--elevation-component-focus-stroke",
     usage: "Shared 1px focus outline plus adjacent outer focus ring for field-like components.",
     preview: "ring",
     aliases: [
-      { token: "--shadow-input-focus-ring", description: "Input focus stroke." },
-      { token: "--shadow-select-focus-ring", description: "Select trigger focus stroke." },
+      { token: "--elevation-input-focus-ring", description: "Input focus stroke." },
+      { token: "--elevation-select-focus-ring", description: "Select trigger focus stroke." },
     ],
   },
   {
     group: "Focus Strokes",
     title: "Danger focus ring",
-    token: "--shadow-component-danger-focus-ring",
+    token: "--elevation-component-danger-focus-ring",
     usage: "Danger action focus ring.",
     preview: "ring",
     aliases: [
-      { token: "--shadow-button-danger-focus", description: "Danger button focus ring." },
+      { token: "--elevation-button-danger-focus", description: "Danger button focus ring." },
     ],
   },
   {
     group: "Focus Strokes",
     title: "Danger focus stroke",
-    token: "--shadow-component-danger-focus-stroke",
+    token: "--elevation-component-danger-focus-stroke",
     usage: "Danger 1px focus outline plus adjacent outer focus ring for field-like components.",
     preview: "ring",
     aliases: [
       {
-        token: "--shadow-select-danger-focus-ring",
+        token: "--elevation-select-danger-focus-ring",
         description: "Error select trigger focus stroke.",
       },
     ],
@@ -365,64 +365,64 @@ const shadowFamilies: readonly ShadowFamily[] = [
   {
     group: "Focus Strokes",
     title: "Secondary button focus",
-    token: "--shadow-button-secondary-focus",
+    token: "--elevation-button-secondary-focus",
     usage: "Secondary button focus state with border, surface lift, and shared focus ring.",
     preview: "ring",
   },
   {
     group: "Focus Strokes",
     title: "Button group focus",
-    token: "--shadow-button-group-focus",
+    token: "--elevation-button-group-focus",
     usage: "Focused button group item with container stroke and shared focus ring.",
     preview: "ring",
   },
   {
     group: "Focus Strokes",
     title: "Slider thumb focus",
-    token: "--shadow-slider-thumb-focus",
-    usage: "Focused slider thumb with thumb shadow and focus ring.",
+    token: "--elevation-slider-thumb-focus",
+    usage: "Focused slider thumb with thumb elevation and focus ring.",
     preview: "ring",
   },
   {
     group: "Focus Strokes",
     title: "Social button focus",
-    token: "--shadow-social-button-focus",
+    token: "--elevation-social-button-focus",
     usage: "Focused social button with the default social surface and shared focus ring.",
     preview: "ring",
   },
   {
     group: "Focus Strokes",
     title: "Checkbox focus",
-    token: "--shadow-checkbox-focus",
-    usage: "Focused checkbox control with the checkbox shadow and focus ring.",
+    token: "--elevation-checkbox-focus",
+    usage: "Focused checkbox control with the checkbox elevation and focus ring.",
     preview: "ring",
   },
   {
     group: "Focus Strokes",
     title: "Checkbox card focus",
-    token: "--shadow-checkbox-card-focus",
+    token: "--elevation-checkbox-card-focus",
     usage: "Focused checkbox card with border, surface elevation, and focus ring.",
     preview: "ring",
   },
 ] as const
 
-const noElevationShadowAliases = [
-  { token: "--shadow-avatar-badge", description: "Avatar badge." },
-  { token: "--shadow-accordion-item", description: "Accordion item." },
-  { token: "--shadow-badge", description: "Badge." },
-] as const satisfies readonly ShadowAlias[]
+const noElevationAliases = [
+  { token: "--elevation-avatar-badge", description: "Avatar badge." },
+  { token: "--elevation-accordion-item", description: "Accordion item." },
+  { token: "--elevation-badge", description: "Badge." },
+] as const satisfies readonly ElevationAlias[]
 
-const shadowCssTokenNames = Array.from(
+const elevationCssTokenNames = Array.from(
   new Set([
-    ...shadowFamilies.flatMap((shadow) => [
-      shadow.token,
-      ...(shadow.aliases || []).map((alias) => alias.token),
+    ...elevationFamilies.flatMap((elevation) => [
+      elevation.token,
+      ...(elevation.aliases || []).map((alias) => alias.token),
     ]),
-    ...noElevationShadowAliases.map((alias) => alias.token),
+    ...noElevationAliases.map((alias) => alias.token),
   ])
 )
 export const catalogCssTokenNames = Array.from(
-  new Set([...collectCatalogTokenPaths().map(toCssCustomProperty), ...shadowCssTokenNames])
+  new Set([...collectCatalogTokenPaths().map(toCssCustomProperty), ...elevationCssTokenNames])
 )
 
 export function OverviewPage() {
@@ -760,33 +760,33 @@ export function RadiusTokensPage({
   )
 }
 
-export function ShadowsPage({ tokens }: { tokens: Record<string, string> }) {
+export function ElevationPage({ tokens }: { tokens: Record<string, string> }) {
   const [query, setQuery] = React.useState("")
   const normalizedQuery = query.trim().toLowerCase()
-  const filteredShadows = shadowFamilies.filter((shadow) =>
-    [shadow.title, shadow.token, shadow.usage, ...(shadow.aliases || []).map((alias) => alias.token)]
+  const filteredElevations = elevationFamilies.filter((elevation) =>
+    [elevation.title, elevation.token, elevation.usage, ...(elevation.aliases || []).map((alias) => alias.token)]
       .join(" ")
       .toLowerCase()
       .includes(normalizedQuery)
   )
-  const filteredNoElevation = noElevationShadowAliases.filter((alias) =>
+  const filteredNoElevation = noElevationAliases.filter((alias) =>
     `${alias.token} ${alias.description || ""}`.toLowerCase().includes(normalizedQuery)
   )
-  const groups = groupShadowFamilies(filteredShadows)
-  const elevationCount = shadowFamilies.filter(
-    (shadow) => shadow.group === "Elevation"
+  const groups = groupElevationFamilies(filteredElevations)
+  const elevationCount = elevationFamilies.filter(
+    (elevation) => elevation.group === "Elevation"
   ).length
   const aliasCount =
-    shadowFamilies.reduce(
-      (count, shadow) => count + (shadow.aliases?.length || 0),
+    elevationFamilies.reduce(
+      (count, elevation) => count + (elevation.aliases?.length || 0),
       0
-    ) + noElevationShadowAliases.length
+    ) + noElevationAliases.length
 
   return (
-    <section id="shadows" className="pb-8">
+    <section id="elevation" className="pb-8">
       <ComponentPageHeader
-        title="Shadows"
-        description="The seven-level Figma elevation scale, plus semantic component shadows, strokes, and focus treatments."
+        title="Elevation"
+        description="The seven-level Figma elevation scale, plus semantic component elevation, strokes, and focus treatments."
       />
 
       <TokenSummaryGrid
@@ -794,14 +794,14 @@ export function ShadowsPage({ tokens }: { tokens: Record<string, string> }) {
           ["Source", "registry/styles/globals.css"],
           ["Elevation", `${elevationCount} Figma levels`],
           ["Aliases", `${aliasCount} folded aliases`],
-          ["Tokens", `${shadowCssTokenNames.length} documented vars`],
+          ["Tokens", `${elevationCssTokenNames.length} documented vars`],
         ]}
       />
 
       <TokenSearchField
-        filteredCount={filteredShadows.length + filteredNoElevation.length}
+        filteredCount={filteredElevations.length + filteredNoElevation.length}
         query={query}
-        totalCount={shadowFamilies.length + noElevationShadowAliases.length}
+        totalCount={elevationFamilies.length + noElevationAliases.length}
         onQueryChange={setQuery}
       />
 
@@ -813,11 +813,11 @@ export function ShadowsPage({ tokens }: { tokens: Record<string, string> }) {
             title={group.label}
           >
             <div className="grid gap-4 lg:grid-cols-2">
-              {group.tokens.map((shadow) => (
-                <ShadowFamilyCard
-                  key={shadow.token}
-                  shadow={shadow}
-                  value={tokens[shadow.token]}
+              {group.tokens.map((elevation) => (
+                <ElevationFamilyCard
+                  key={elevation.token}
+                  elevation={elevation}
+                  value={tokens[elevation.token]}
                   aliasValues={tokens}
                 />
               ))}
@@ -831,7 +831,7 @@ export function ShadowsPage({ tokens }: { tokens: Record<string, string> }) {
         >
           <div className="grid gap-4 lg:grid-cols-3">
             {filteredNoElevation.map((alias) => (
-              <NoElevationShadowCard
+              <NoElevationCard
                 key={alias.token}
                 alias={alias}
                 value={tokens[alias.token]}
@@ -954,7 +954,7 @@ function TokenSearchField({
         <span className="sr-only">Search tokens</span>
         <input
           aria-label="Search tokens"
-          className="h-9 w-full rounded-[var(--bh-control-default)] border border-border bg-background px-3 text-sm outline-none placeholder:text-muted-foreground focus-visible:shadow-[var(--shadow-input-focus-ring)]"
+          className="h-9 w-full rounded-[var(--bh-control-default)] border border-border bg-background px-3 text-sm outline-none placeholder:text-muted-foreground focus-visible:shadow-[var(--elevation-input-focus-ring)]"
           placeholder="Search by token, value, alias, or CSS variable"
           type="search"
           value={query}
@@ -1153,7 +1153,7 @@ function RadiusTokenCard({
     <article className="rounded-md border border-border bg-card p-3">
       <div className="flex h-24 items-center justify-center rounded-md bg-muted">
         <div
-          className="h-14 w-20 border border-primary bg-background shadow-[var(--shadow-sm)]"
+          className="h-14 w-20 border border-primary bg-background shadow-[var(--elevation-02)]"
           style={{ borderRadius: radius }}
         />
       </div>
@@ -1213,13 +1213,13 @@ function RadiusComparisonTable() {
   )
 }
 
-function ShadowFamilyCard({
+function ElevationFamilyCard({
   aliasValues,
-  shadow,
+  elevation,
   value,
 }: {
   aliasValues: Record<string, string>
-  shadow: ShadowFamily
+  elevation: ElevationFamily
   value?: string
 }) {
   const cssValue = value || "-"
@@ -1227,21 +1227,21 @@ function ShadowFamilyCard({
   const layerLabel =
     cssValue === "none"
       ? "No layers"
-      : isShadowAlias(cssValue)
+      : isElevationAlias(cssValue)
         ? "Alias"
         : `${layers.length} ${layers.length === 1 ? "layer" : "layers"}`
 
   return (
     <article className="grid min-w-0 gap-4 rounded-md border border-border bg-card p-4">
       <div className="grid min-w-0 gap-4">
-        <ShadowPreview preview={shadow.preview} token={shadow.token} />
+        <ElevationPreview preview={elevation.preview} token={elevation.token} />
 
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-start justify-between gap-2">
             <div className="min-w-0">
-              <p className="text-sm font-semibold">{shadow.title}</p>
+              <p className="text-sm font-semibold">{elevation.title}</p>
               <code className="mt-1 block min-w-0 font-mono text-[11px] text-muted-foreground [overflow-wrap:anywhere]">
-                {shadow.token}
+                {elevation.token}
               </code>
             </div>
             <span className="shrink-0 rounded-sm bg-secondary px-2 py-1 text-xs font-medium">
@@ -1249,7 +1249,7 @@ function ShadowFamilyCard({
             </span>
           </div>
           <p className="mt-2 text-sm leading-6 text-muted-foreground">
-            {shadow.usage}
+            {elevation.usage}
           </p>
         </div>
       </div>
@@ -1257,16 +1257,16 @@ function ShadowFamilyCard({
       <div className="rounded-md bg-muted px-3 py-2 font-mono text-[11px] leading-5 text-muted-foreground [overflow-wrap:anywhere]">
         {cssValue}
       </div>
-      <TokenCssLine computedValue={value} cssVar={shadow.token} compact />
+      <TokenCssLine computedValue={value} cssVar={elevation.token} compact />
 
-      {shadow.aliases?.length ? (
+      {elevation.aliases?.length ? (
         <div className="grid gap-2 border-t border-border pt-4">
           <p className="text-xs font-medium text-muted-foreground">
             Aliases
           </p>
           <div className="flex flex-wrap gap-2">
-            {shadow.aliases.map((alias) => (
-              <ShadowAliasChip
+            {elevation.aliases.map((alias) => (
+              <ElevationAliasChip
                 alias={alias}
                 key={alias.token}
                 value={aliasValues[alias.token]}
@@ -1279,11 +1279,11 @@ function ShadowFamilyCard({
   )
 }
 
-function ShadowAliasChip({
+function ElevationAliasChip({
   alias,
   value,
 }: {
-  alias: ShadowAlias
+  alias: ElevationAlias
   value?: string
 }) {
   return (
@@ -1294,23 +1294,23 @@ function ShadowAliasChip({
       <code className="min-w-0 font-mono [overflow-wrap:anywhere]">
         {alias.token}
       </code>
-      {value && isShadowAlias(value) ? (
+      {value && isElevationAlias(value) ? (
         <span className="shrink-0 text-muted-foreground">alias</span>
       ) : null}
     </span>
   )
 }
 
-function NoElevationShadowCard({
+function NoElevationCard({
   alias,
   value,
 }: {
-  alias: ShadowAlias
+  alias: ElevationAlias
   value?: string
 }) {
   return (
     <article className="grid min-w-0 gap-4 rounded-md border border-border bg-card p-4">
-      <ShadowPreview preview="none" token={alias.token} />
+      <ElevationPreview preview="none" token={alias.token} />
       <div className="min-w-0">
         <p className="text-sm font-semibold">{alias.description}</p>
         <code className="mt-1 block font-mono text-[11px] text-muted-foreground [overflow-wrap:anywhere]">
@@ -1325,11 +1325,11 @@ function NoElevationShadowCard({
   )
 }
 
-function ShadowPreview({
+function ElevationPreview({
   preview,
   token,
 }: {
-  preview: ShadowPreviewType
+  preview: ElevationPreviewType
   token: string
 }) {
   const previewStyle: React.CSSProperties = {
@@ -1340,7 +1340,7 @@ function ShadowPreview({
     <div className="flex h-32 w-full shrink-0 items-center justify-center rounded-md bg-[var(--bh-bg-grouped)] p-8">
       <div
         aria-hidden="true"
-        className={getShadowPreviewClassName(preview)}
+        className={getElevationPreviewClassName(preview)}
         style={previewStyle}
       >
         {preview === "none" ? (
@@ -1351,9 +1351,9 @@ function ShadowPreview({
   )
 }
 
-function getShadowPreviewClassName(preview: ShadowPreviewType) {
+function getElevationPreviewClassName(preview: ElevationPreviewType) {
   const base =
-    "grid place-items-center bg-[var(--bh-bg-always-white)] text-[var(--bh-bg-always-dark)]"
+    "grid place-items-center bg-[var(--bh-bg-grouped-surface)] text-[var(--bh-content-default)]"
 
   if (preview === "menu") {
     return `${base} h-20 w-28 rounded-[var(--bh-radius-lg-8)]`
@@ -1370,11 +1370,11 @@ function getShadowPreviewClassName(preview: ShadowPreviewType) {
   return `${base} h-16 w-24 rounded-[var(--bh-radius-lg-8)]`
 }
 
-function groupShadowFamilies(families: readonly ShadowFamily[] = shadowFamilies) {
-  const grouped = new Map<string, ShadowFamily[]>()
+function groupElevationFamilies(families: readonly ElevationFamily[] = elevationFamilies) {
+  const grouped = new Map<string, ElevationFamily[]>()
 
-  families.forEach((shadow) => {
-    grouped.set(shadow.group, [...(grouped.get(shadow.group) || []), shadow])
+  families.forEach((elevation) => {
+    grouped.set(elevation.group, [...(grouped.get(elevation.group) || []), elevation])
   })
 
   return Array.from(grouped, ([label, groupTokens]) => ({
@@ -1383,8 +1383,8 @@ function groupShadowFamilies(families: readonly ShadowFamily[] = shadowFamilies)
   }))
 }
 
-function isShadowAlias(value: string) {
-  return /^var\(--shadow-[^)]+\)$/.test(value)
+function isElevationAlias(value: string) {
+  return /^var\(--elevation-[^)]+\)$/.test(value)
 }
 
 function TokenCssLine({
@@ -1416,7 +1416,7 @@ function TokenCssLine({
         </code>
         <button
           aria-label={`Copy var(${cssVar})`}
-          className="shrink-0 rounded-[var(--bh-control-default)] px-2 py-1 font-medium text-[var(--bh-content-brand-default)] outline-none hover:bg-accent focus-visible:shadow-[var(--shadow-button-focus)]"
+          className="shrink-0 rounded-[var(--bh-control-default)] px-2 py-1 font-medium text-[var(--bh-content-brand-default)] outline-none hover:bg-accent focus-visible:shadow-[var(--elevation-button-focus)]"
           type="button"
           onClick={handleCopy}
         >
@@ -1631,7 +1631,7 @@ function TypographyRhythmLab() {
         />
         <ToggleField
           checked={showGrid}
-          className="w-full rounded-md border border-border bg-card p-[var(--bh-space-3xl-16)] shadow-[var(--shadow-component-default)] lg:w-[18rem]"
+          className="w-full rounded-md border border-border bg-card p-[var(--bh-space-3xl-16)] shadow-[var(--elevation-component-default)] lg:w-[18rem]"
           controlPosition="end"
           description="Show baseline overlay"
           label="Vertical grid"
@@ -1640,7 +1640,7 @@ function TypographyRhythmLab() {
         />
       </div>
 
-      <div className="mt-[var(--bh-space-5xl-24)] overflow-hidden rounded-md border border-border bg-card shadow-[var(--shadow-component-default)]">
+      <div className="mt-[var(--bh-space-5xl-24)] overflow-hidden rounded-md border border-border bg-card shadow-[var(--elevation-component-default)]">
         <div className="relative isolate">
           {showGrid ? (
             <div

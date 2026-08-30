@@ -142,13 +142,13 @@ export const staticPageDefinitions = [
     label: "Radius",
   },
   {
-    aliases: ["shadow", "elevation", "effects"],
+    aliases: ["shadow", "shadows", "effects"],
     group: "Foundation",
-    href: "#shadows",
+    href: "#elevation",
     icon: LayersIcon,
-    id: "shadows",
+    id: "elevation",
     kind: "token",
-    label: "Shadows",
+    label: "Elevation",
   },
   {
     aliases: ["theme"],

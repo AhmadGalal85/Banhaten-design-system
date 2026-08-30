@@ -44,8 +44,8 @@
   --slideout-choice-size: var(--bh-space-3xl-16);
   --slideout-dot-size: var(--bh-space-sm-6);
   --slideout-avatar-status-offset: calc(-1 * var(--bh-space-xxxs-1));
-  --slideout-shadow-control: var(--shadow-button-raised);
-  --slideout-shadow-surface: var(--shadow-component-default);
+  --slideout-elevation-control: var(--elevation-button-raised);
+  --slideout-elevation-surface: var(--elevation-component-default);
 
   box-sizing: border-box;
   display: flex;
@@ -246,13 +246,13 @@
 .ds-slideout__button--primary {
   color: var(--slideout-on-brand);
   background: var(--slideout-brand-action);
-  box-shadow: var(--slideout-shadow-control);
+  box-shadow: var(--slideout-elevation-control);
 }
 
 .ds-slideout__button--secondary {
   color: var(--slideout-content-default);
   background: var(--slideout-bg-neutral);
-  box-shadow: var(--shadow-button-soft);
+  box-shadow: var(--elevation-button-soft);
 }
 
 .ds-slideout__text-button:hover,

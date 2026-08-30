@@ -45,7 +45,7 @@ const sizesCode = `<div className="grid gap-4 md:grid-cols-2">
 const statesCode = `<div className="grid gap-4 md:grid-cols-2">
   <ProgressSlider
     aria-label="Focused progress slider"
-    className="[&_[data-slot=progress-slider-thumb]]:shadow-[var(--shadow-progress-slider-thumb-focus)]"
+    className="[&_[data-slot=progress-slider-thumb]]:shadow-[var(--elevation-progress-slider-thumb-focus)]"
     defaultValue={36}
     tone="success"
   />
@@ -257,7 +257,7 @@ const progressSliderAlternatives: DocAlternative[] = [
         <PreviewCard label="Focused" meta="focus token">
           <ProgressSlider
             aria-label="Focused progress slider"
-            className="[&_[data-slot=progress-slider-thumb]]:shadow-[var(--shadow-progress-slider-thumb-focus)]"
+            className="[&_[data-slot=progress-slider-thumb]]:shadow-[var(--elevation-progress-slider-thumb-focus)]"
             defaultValue={36}
             tone="success"
           />

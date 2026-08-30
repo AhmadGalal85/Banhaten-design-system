@@ -15,7 +15,7 @@
   border-radius: var(--bh-radius-lg-8);
   background: var(--bh-bg-raised);
   padding: var(--bh-space-4xl-20);
-  box-shadow: var(--shadow-component-default);
+  box-shadow: var(--elevation-component-default);
 }
 
 .catalog-showcase__card:nth-child(4),

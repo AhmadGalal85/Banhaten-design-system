@@ -98,7 +98,7 @@
     "--bh-text-body-xs-regular-letter-spacing",
     "--bh-text-body-xs-regular-line-height",
     "--bh-z-raised",
-    "--shadow-button-focus",
-    "--shadow-radio-control"
+    "--elevation-button-focus",
+    "--elevation-radio-control"
   ]
 }

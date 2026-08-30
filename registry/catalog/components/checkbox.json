@@ -88,10 +88,10 @@
     "--bh-text-body-sm-regular-font-weight",
     "--bh-text-body-sm-regular-letter-spacing",
     "--bh-text-body-sm-regular-line-height",
-    "--shadow-checkbox-card",
-    "--shadow-checkbox-card-focus",
-    "--shadow-checkbox-control",
-    "--shadow-checkbox-focus",
-    "--shadow-component-default"
+    "--elevation-checkbox-card",
+    "--elevation-checkbox-card-focus",
+    "--elevation-checkbox-control",
+    "--elevation-checkbox-focus",
+    "--elevation-component-default"
   ]
 }

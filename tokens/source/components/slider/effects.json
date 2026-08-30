@@ -2,22 +2,22 @@
   "owner": "slider",
   "projections": {
     "darkEffects": [
-      "--shadow-slider-thumb-focus",
-      "--shadow-slider-tooltip"
+      "--elevation-slider-thumb-focus",
+      "--elevation-slider-tooltip"
     ]
   },
   "values": {
-    "--shadow-slider-thumb": {
+    "--elevation-slider-thumb": {
       "type": "alias",
-      "value": "var(--shadow-md)"
+      "value": "var(--elevation-03)"
     },
-    "--shadow-slider-thumb-focus": {
+    "--elevation-slider-thumb-focus": {
       "type": "alias",
-      "value": "var(--shadow-slider-thumb), var(--shadow-component-focus-ring)"
+      "value": "var(--elevation-slider-thumb), var(--elevation-component-focus-ring)"
     },
-    "--shadow-slider-tooltip": {
+    "--elevation-slider-tooltip": {
       "type": "alias",
-      "value": "var(--shadow-lg)"
+      "value": "var(--elevation-04)"
     }
   }
 }

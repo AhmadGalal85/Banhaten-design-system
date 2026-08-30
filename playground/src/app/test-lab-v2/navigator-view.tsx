@@ -278,7 +278,7 @@ function ScenarioCard({
   scenario: ScenarioSpec
 }) {
   return (
-    <article className="group min-w-0 overflow-hidden rounded-xl border border-border bg-background shadow-[var(--shadow-sm)] transition-[border-color,box-shadow,transform] hover:-translate-y-0.5 hover:border-[var(--bh-border-strong)] hover:shadow-[var(--shadow-md)]">
+    <article className="group min-w-0 overflow-hidden rounded-xl border border-border bg-background shadow-[var(--elevation-02)] transition-[border-color,box-shadow,transform] hover:-translate-y-0.5 hover:border-[var(--bh-border-strong)] hover:shadow-[var(--elevation-03)]">
       <div className="bg-muted/35 p-2">
         <ScopeFrame context={context} label={`${scenario.name} themed preview`}>
           <ScenarioPreview density={context.density} scenario={scenario} />

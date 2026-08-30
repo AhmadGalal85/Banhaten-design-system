@@ -98,10 +98,10 @@
     "--bh-text-body-sm-regular-font-weight",
     "--bh-text-body-sm-regular-letter-spacing",
     "--bh-text-body-sm-regular-line-height",
-    "--shadow-component-default",
-    "--shadow-radio-card",
-    "--shadow-radio-card-current",
-    "--shadow-radio-card-disabled",
-    "--shadow-radio-control"
+    "--elevation-component-default",
+    "--elevation-radio-card",
+    "--elevation-radio-card-current",
+    "--elevation-radio-card-disabled",
+    "--elevation-radio-control"
   ]
 }

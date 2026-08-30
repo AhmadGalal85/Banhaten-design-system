@@ -47,6 +47,6 @@
     "--bh-space-3xl-16",
     "--bh-space-md-8",
     "--bh-z-popover",
-    "--shadow-popover"
+    "--elevation-popover"
   ]
 }

@@ -26,7 +26,7 @@ for (const [componentName, component] of Object.entries(registry.components)) {
 
     const sourcePath = path.join(repoRoot, "registry", file.source)
     const source = await fs.readFile(sourcePath, "utf8")
-    for (const match of source.matchAll(/--(?:bh|shadow)-[A-Za-z0-9_-]+/g)) {
+    for (const match of source.matchAll(/--(?:bh|elevation)-[A-Za-z0-9_-]+/g)) {
       if (!match[0].endsWith("-")) tokenNames.add(match[0])
     }
   }

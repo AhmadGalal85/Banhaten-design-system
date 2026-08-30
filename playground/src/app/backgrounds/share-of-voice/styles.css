@@ -283,7 +283,7 @@
   color: var(--bh-content-default);
   box-shadow:
     inset 0 0 0 1px color-mix(in srgb, var(--bh-border-subtle) 78%, transparent),
-    var(--shadow-component-default);
+    var(--elevation-component-default);
 }
 
 .share-of-voice-select [data-slot="select-value"] {

@@ -4,31 +4,31 @@
     "darkEffects": true
   },
   "values": {
-    "--shadow-component-danger-focus-ring": {
+    "--elevation-component-danger-focus-ring": {
       "type": "shadow",
       "value": "0px 0px 0px var(--bh-focus-ring-width) var(--bh-border-focus-danger)"
     },
-    "--shadow-component-danger-focus-stroke": {
+    "--elevation-component-danger-focus-stroke": {
       "type": "shadow",
       "value": "0px 0px 0px var(--bh-border-width-default) var(--bh-bg-default), 0px 0px 0px calc(var(--bh-border-width-default) + var(--bh-focus-ring-width)) var(--bh-border-focus-danger)"
     },
-    "--shadow-component-default": {
+    "--elevation-component-default": {
       "type": "shadow",
       "value": "0px 1px 2px 0px rgb(15 17 20 / 0.05), inset 0px -1px 0px 0px rgb(0 0 0 / 0.08)"
     },
-    "--shadow-component-focus-ring": {
+    "--elevation-component-focus-ring": {
       "type": "shadow",
       "value": "0px 0px 0px var(--bh-focus-ring-width) var(--bh-border-focus)"
     },
-    "--shadow-component-focus-stroke": {
+    "--elevation-component-focus-stroke": {
       "type": "shadow",
       "value": "0px 0px 0px var(--bh-border-width-default) var(--bh-bg-default), 0px 0px 0px calc(var(--bh-border-width-default) + var(--bh-focus-ring-width)) var(--bh-border-focus)"
     },
-    "--shadow-component-raised": {
+    "--elevation-component-raised": {
       "type": "shadow",
       "value": "inset 0px 1px 0px 0px rgb(255 255 255 / 0), inset 0px -1px 0px 0px rgb(0 0 0 / 0.08), 0px 1px 2px 0px rgb(15 17 20 / 0.05)"
     },
-    "--shadow-component-surface": {
+    "--elevation-component-surface": {
       "type": "shadow",
       "value": "inset 0px -1px 0px 0px rgb(0 0 0 / 0.08), 0px 1px 2px 0px rgb(15 17 20 / 0.05)"
     }

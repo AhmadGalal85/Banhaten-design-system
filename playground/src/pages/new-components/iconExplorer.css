@@ -13,7 +13,7 @@
   --icons-warm-soft: var(--bh-bg-warning-subtle);
   --icons-danger: var(--bh-content-danger-default);
   --icons-radius: var(--bh-radius-lg-8);
-  --icons-shadow: var(--shadow-component-default);
+  --icons-elevation: var(--elevation-component-default);
 
   min-height: 100vh;
   display: grid;
@@ -123,7 +123,7 @@
 .icons-input:focus,
 .icons-select:focus {
   border-color: var(--icons-brand);
-  box-shadow: var(--shadow-button-focus);
+  box-shadow: var(--elevation-button-focus);
 }
 
 .icons-pack-list {
@@ -253,7 +253,7 @@
   background: var(--icons-surface);
   border: var(--bh-space-xxxs-1) solid var(--icons-border);
   border-radius: var(--icons-radius);
-  box-shadow: var(--icons-shadow);
+  box-shadow: var(--icons-elevation);
 }
 
 .icons-summary-grid {

@@ -170,6 +170,6 @@
     "--bh-space-xl-12",
     "--bh-space-xxs-2",
     "--bh-text-body-sm-medium-font-size",
-    "--shadow-avatar-badge"
+    "--elevation-avatar-badge"
   ]
 }

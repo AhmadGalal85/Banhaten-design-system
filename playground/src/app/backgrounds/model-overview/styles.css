@@ -63,7 +63,7 @@
   border: 1px solid var(--bh-border-subtle);
   border-radius: var(--bh-radius-3xl-16);
   background: var(--bh-bg-always-dark);
-  box-shadow: var(--shadow-component-default);
+  box-shadow: var(--elevation-component-default);
 }
 
 .model-overview-hero-scene {
@@ -207,7 +207,7 @@
   box-shadow:
     0 0 0 1px rgb(255 255 255 / 0.7),
     0 24px 64px rgb(15 17 20 / 0.08),
-    var(--shadow-component-default);
+    var(--elevation-component-default);
 }
 
 .model-overview-header {
@@ -234,7 +234,7 @@
   border-color: var(--bh-border-subtle);
   border-radius: var(--bh-radius-xl-10);
   color: var(--bh-content-muted);
-  box-shadow: var(--shadow-component-default);
+  box-shadow: var(--elevation-component-default);
 }
 
 .model-overview-close svg {

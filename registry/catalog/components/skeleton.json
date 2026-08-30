@@ -126,6 +126,6 @@
     "--bh-space-xl-12",
     "--bh-space-xs-4",
     "--bh-text-body-md-regular-line-height",
-    "--shadow-component-default"
+    "--elevation-component-default"
   ]
 }

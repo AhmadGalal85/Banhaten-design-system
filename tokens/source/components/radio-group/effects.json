@@ -4,9 +4,9 @@
     "darkEffects": true
   },
   "values": {
-    "--shadow-radio-control": {
+    "--elevation-radio-control": {
       "type": "shadow",
-      "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-radio-control-border, var(--bh-border-input)), var(--shadow-component-default)"
+      "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-radio-control-border, var(--bh-border-input)), var(--elevation-component-default)"
     }
   }
 }

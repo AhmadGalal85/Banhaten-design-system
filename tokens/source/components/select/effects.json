@@ -5,25 +5,25 @@
     "scopedAliases": true
   },
   "values": {
-    "--shadow-select-checkbox": {
+    "--elevation-select-checkbox": {
       "type": "shadow",
-      "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-checkbox-border, var(--bh-border-input)), var(--shadow-component-default)"
+      "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-checkbox-border, var(--bh-border-input)), var(--elevation-component-default)"
     },
-    "--shadow-select-danger-focus-ring": {
+    "--elevation-select-danger-focus-ring": {
       "type": "alias",
-      "value": "var(--shadow-component-danger-focus-stroke)"
+      "value": "var(--elevation-component-danger-focus-stroke)"
     },
-    "--shadow-select-focus-ring": {
+    "--elevation-select-focus-ring": {
       "type": "alias",
-      "value": "var(--shadow-component-focus-stroke)"
+      "value": "var(--elevation-component-focus-stroke)"
     },
-    "--shadow-select-menu": {
+    "--elevation-select-menu": {
       "type": "shadow",
-      "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-menu-border), var(--shadow-lg)"
+      "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-menu-border), var(--elevation-04)"
     },
-    "--shadow-select-trigger": {
+    "--elevation-select-trigger": {
       "type": "shadow",
-      "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-trigger-border-current, var(--bh-select-trigger-border)), var(--shadow-component-default)"
+      "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-trigger-border-current, var(--bh-select-trigger-border)), var(--elevation-component-default)"
     }
   }
 }

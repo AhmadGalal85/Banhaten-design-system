@@ -94,6 +94,6 @@
     "--bh-text-body-md-medium-font-weight",
     "--bh-text-body-md-medium-letter-spacing",
     "--bh-text-body-md-medium-line-height",
-    "--shadow-xl"
+    "--elevation-05"
   ]
 }

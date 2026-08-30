@@ -111,8 +111,8 @@
         "--bh-text-body-xs-medium-line-height",
         "--bh-text-body-xs-regular-font-size",
         "--bh-text-body-xs-regular-line-height",
-        "--shadow-accordion-item",
-        "--shadow-button-focus"
+        "--elevation-accordion-item",
+        "--elevation-button-focus"
       ]
     },
     "aspect-ratio": {
@@ -326,7 +326,7 @@
         "--bh-space-xl-12",
         "--bh-space-xxs-2",
         "--bh-text-body-sm-medium-font-size",
-        "--shadow-avatar-badge"
+        "--elevation-avatar-badge"
       ]
     },
     "badge": {
@@ -608,7 +608,7 @@
         "--bh-text-body-xs-medium-letter-spacing",
         "--bh-text-body-xs-medium-line-height",
         "--bh-z-raised",
-        "--shadow-button-focus"
+        "--elevation-button-focus"
       ]
     },
     "attribute": {
@@ -870,12 +870,12 @@
         "--bh-text-button-font-weight",
         "--bh-text-button-letter-spacing",
         "--bh-text-button-line-height",
-        "--shadow-button-danger-focus",
-        "--shadow-button-focus",
-        "--shadow-button-raised",
-        "--shadow-button-secondary",
-        "--shadow-button-secondary-focus",
-        "--shadow-button-soft"
+        "--elevation-button-danger-focus",
+        "--elevation-button-focus",
+        "--elevation-button-raised",
+        "--elevation-button-secondary",
+        "--elevation-button-secondary-focus",
+        "--elevation-button-soft"
       ]
     },
     "card": {
@@ -992,7 +992,7 @@
         "--bh-text-heading-sm-semibold-font-weight",
         "--bh-text-heading-sm-semibold-letter-spacing",
         "--bh-text-heading-sm-semibold-line-height",
-        "--shadow-button-focus"
+        "--elevation-button-focus"
       ]
     },
     "chart": {
@@ -1049,7 +1049,7 @@
         "--bh-text-body-xs-regular-font-weight",
         "--bh-text-body-xs-regular-letter-spacing",
         "--bh-text-body-xs-regular-line-height",
-        "--shadow-popover"
+        "--elevation-popover"
       ],
       "features": [
         "responsive container",
@@ -1269,9 +1269,9 @@
         "--bh-text-button-letter-spacing",
         "--bh-text-button-line-height",
         "--bh-z-raised",
-        "--shadow-button-group",
-        "--shadow-button-group-focus",
-        "--shadow-component-default"
+        "--elevation-button-group",
+        "--elevation-button-group-focus",
+        "--elevation-component-default"
       ]
     },
     "segmented-control": {
@@ -1445,8 +1445,8 @@
         "--bh-toggle-icon-size-md",
         "--bh-toggle-icon-size-sm",
         "--bh-toggle-offset",
-        "--shadow-md",
-        "--shadow-social-button-focus-ring"
+        "--elevation-03",
+        "--elevation-social-button-focus-ring"
       ]
     },
     "menu": {
@@ -1644,7 +1644,7 @@
         "--bh-text-body-xs-regular-font-weight",
         "--bh-text-body-xs-regular-letter-spacing",
         "--bh-text-body-xs-regular-line-height",
-        "--shadow-menu"
+        "--elevation-menu"
       ]
     },
     "menubar": {
@@ -1742,8 +1742,8 @@
         "--bh-text-body-xs-medium-letter-spacing",
         "--bh-text-body-xs-medium-line-height",
         "--bh-z-popover",
-        "--shadow-component-default",
-        "--shadow-menu"
+        "--elevation-component-default",
+        "--elevation-menu"
       ]
     },
     "command": {
@@ -1834,7 +1834,7 @@
         "--bh-text-body-xs-medium-font-weight",
         "--bh-text-body-xs-medium-letter-spacing",
         "--bh-text-body-xs-medium-line-height",
-        "--shadow-menu"
+        "--elevation-menu"
       ]
     },
     "context-menu": {
@@ -1927,7 +1927,7 @@
         "--bh-text-body-xs-medium-letter-spacing",
         "--bh-text-body-xs-medium-line-height",
         "--bh-z-popover",
-        "--shadow-menu"
+        "--elevation-menu"
       ]
     },
     "tooltip": {
@@ -2048,7 +2048,7 @@
         "--bh-tooltip-pointer-inline-offset",
         "--bh-tooltip-pointer-offset",
         "--bh-tooltip-pointer-width",
-        "--bh-tooltip-shadow",
+        "--bh-tooltip-elevation",
         "--bh-tooltip-shortcut-bg",
         "--bh-tooltip-shortcut-border",
         "--bh-tooltip-shortcut-height",
@@ -2058,8 +2058,8 @@
         "--bh-tooltip-sm-radius",
         "--bh-z-overlay",
         "--bh-z-raised",
-        "--shadow-button-focus",
-        "--shadow-lg"
+        "--elevation-button-focus",
+        "--elevation-04"
       ]
     },
     "popover": {
@@ -2188,8 +2188,8 @@
         "--bh-text-body-xs-regular-letter-spacing",
         "--bh-text-body-xs-regular-line-height",
         "--bh-z-popover",
-        "--shadow-button-focus",
-        "--shadow-popover"
+        "--elevation-button-focus",
+        "--elevation-popover"
       ]
     },
     "hover-card": {
@@ -2241,7 +2241,7 @@
         "--bh-space-3xl-16",
         "--bh-space-md-8",
         "--bh-z-popover",
-        "--shadow-popover"
+        "--elevation-popover"
       ]
     },
     "modal": {
@@ -2376,9 +2376,9 @@
         "--bh-text-heading-sm-semibold-letter-spacing",
         "--bh-text-heading-sm-semibold-line-height",
         "--bh-z-overlay",
-        "--shadow-2xl",
-        "--shadow-button-focus",
-        "--shadow-modal"
+        "--elevation-06",
+        "--elevation-button-focus",
+        "--elevation-modal"
       ]
     },
     "alert-dialog": {
@@ -2497,8 +2497,8 @@
         "--bh-text-heading-sm-semibold-letter-spacing",
         "--bh-text-heading-sm-semibold-line-height",
         "--bh-z-overlay",
-        "--shadow-2xl",
-        "--shadow-modal"
+        "--elevation-06",
+        "--elevation-modal"
       ]
     },
     "checkbox": {
@@ -2591,11 +2591,11 @@
         "--bh-text-body-sm-regular-font-weight",
         "--bh-text-body-sm-regular-letter-spacing",
         "--bh-text-body-sm-regular-line-height",
-        "--shadow-checkbox-card",
-        "--shadow-checkbox-card-focus",
-        "--shadow-checkbox-control",
-        "--shadow-checkbox-focus",
-        "--shadow-component-default"
+        "--elevation-checkbox-card",
+        "--elevation-checkbox-card-focus",
+        "--elevation-checkbox-control",
+        "--elevation-checkbox-focus",
+        "--elevation-component-default"
       ]
     },
     "collapsible": {
@@ -2657,7 +2657,7 @@
         "--bh-text-body-sm-regular-font-weight",
         "--bh-text-body-sm-regular-letter-spacing",
         "--bh-text-body-sm-regular-line-height",
-        "--shadow-button-focus"
+        "--elevation-button-focus"
       ]
     },
     "radio-group": {
@@ -2760,8 +2760,8 @@
         "--bh-text-body-xs-regular-letter-spacing",
         "--bh-text-body-xs-regular-line-height",
         "--bh-z-raised",
-        "--shadow-button-focus",
-        "--shadow-radio-control"
+        "--elevation-button-focus",
+        "--elevation-radio-control"
       ]
     },
     "radio-card": {
@@ -2864,11 +2864,11 @@
         "--bh-text-body-sm-regular-font-weight",
         "--bh-text-body-sm-regular-letter-spacing",
         "--bh-text-body-sm-regular-line-height",
-        "--shadow-component-default",
-        "--shadow-radio-card",
-        "--shadow-radio-card-current",
-        "--shadow-radio-card-disabled",
-        "--shadow-radio-control"
+        "--elevation-component-default",
+        "--elevation-radio-card",
+        "--elevation-radio-card-current",
+        "--elevation-radio-card-disabled",
+        "--elevation-radio-control"
       ]
     },
     "divider": {
@@ -3012,9 +3012,9 @@
         "--bh-pagination-root-gap",
         "--bh-pagination-simple-width",
         "--bh-space-md-8",
-        "--shadow-pagination-active",
-        "--shadow-pagination-control",
-        "--shadow-pagination-focus"
+        "--elevation-pagination-active",
+        "--elevation-pagination-control",
+        "--elevation-pagination-focus"
       ]
     },
     "toolbar": {
@@ -3215,13 +3215,13 @@
         "--bh-text-button-font-weight",
         "--bh-text-button-letter-spacing",
         "--bh-text-button-line-height",
-        "--shadow-button-danger-focus",
-        "--shadow-button-focus",
-        "--shadow-button-raised",
-        "--shadow-button-soft",
-        "--shadow-input",
-        "--shadow-input-focus-ring",
-        "--shadow-select-trigger"
+        "--elevation-button-danger-focus",
+        "--elevation-button-focus",
+        "--elevation-button-raised",
+        "--elevation-button-soft",
+        "--elevation-input",
+        "--elevation-input-focus-ring",
+        "--elevation-select-trigger"
       ]
     },
     "social-button": {
@@ -3350,9 +3350,9 @@
         "--bh-text-button-font-weight",
         "--bh-text-button-letter-spacing",
         "--bh-text-button-line-height",
-        "--shadow-component-default",
-        "--shadow-social-button",
-        "--shadow-social-button-focus"
+        "--elevation-component-default",
+        "--elevation-social-button",
+        "--elevation-social-button-focus"
       ]
     },
     "input": {
@@ -3573,14 +3573,14 @@
         "--bh-text-body-xs-regular-letter-spacing",
         "--bh-text-body-xs-regular-line-height",
         "--bh-z-raised",
-        "--shadow-component-default",
-        "--shadow-input",
-        "--shadow-input-disabled-overlay",
-        "--shadow-input-focus-overlay",
-        "--shadow-input-focus-ring",
-        "--shadow-input-focus-surface",
-        "--shadow-input-overlay",
-        "--shadow-input-surface"
+        "--elevation-component-default",
+        "--elevation-input",
+        "--elevation-input-disabled-overlay",
+        "--elevation-input-focus-overlay",
+        "--elevation-input-focus-ring",
+        "--elevation-input-focus-surface",
+        "--elevation-input-overlay",
+        "--elevation-input-surface"
       ]
     },
     "input-group": {
@@ -3665,9 +3665,9 @@
         "--bh-text-body-sm-medium-font-weight",
         "--bh-text-body-sm-medium-letter-spacing",
         "--bh-text-body-sm-medium-line-height",
-        "--shadow-component-default",
-        "--shadow-input",
-        "--shadow-input-focus-ring"
+        "--elevation-component-default",
+        "--elevation-input",
+        "--elevation-input-focus-ring"
       ]
     },
     "label": {
@@ -3820,7 +3820,7 @@
         "--bh-text-body-xs-medium-font-weight",
         "--bh-text-body-xs-medium-letter-spacing",
         "--bh-text-body-xs-medium-line-height",
-        "--shadow-button-soft"
+        "--elevation-button-soft"
       ]
     },
     "item": {
@@ -3923,7 +3923,7 @@
         "--bh-text-body-sm-regular-font-weight",
         "--bh-text-body-sm-regular-letter-spacing",
         "--bh-text-body-sm-regular-line-height",
-        "--shadow-button-focus"
+        "--elevation-button-focus"
       ]
     },
     "field": {
@@ -4374,12 +4374,12 @@
         "--bh-text-body-xs-regular-letter-spacing",
         "--bh-text-body-xs-regular-line-height",
         "--bh-z-popover",
-        "--shadow-component-default",
-        "--shadow-select-checkbox",
-        "--shadow-select-danger-focus-ring",
-        "--shadow-select-focus-ring",
-        "--shadow-select-menu",
-        "--shadow-select-trigger"
+        "--elevation-component-default",
+        "--elevation-select-checkbox",
+        "--elevation-select-danger-focus-ring",
+        "--elevation-select-focus-ring",
+        "--elevation-select-menu",
+        "--elevation-select-trigger"
       ]
     },
     "native-select": {
@@ -4473,10 +4473,10 @@
         "--bh-text-body-xs-regular-font-weight",
         "--bh-text-body-xs-regular-letter-spacing",
         "--bh-text-body-xs-regular-line-height",
-        "--shadow-component-default",
-        "--shadow-select-danger-focus-ring",
-        "--shadow-select-focus-ring",
-        "--shadow-select-trigger"
+        "--elevation-component-default",
+        "--elevation-select-danger-focus-ring",
+        "--elevation-select-focus-ring",
+        "--elevation-select-trigger"
       ]
     },
     "sheet": {
@@ -4587,8 +4587,8 @@
         "--bh-text-heading-sm-semibold-letter-spacing",
         "--bh-text-heading-sm-semibold-line-height",
         "--bh-z-overlay",
-        "--shadow-button-focus",
-        "--shadow-component-default"
+        "--elevation-button-focus",
+        "--elevation-component-default"
       ]
     },
     "sidebar": {
@@ -4844,7 +4844,7 @@
         "--bh-text-body-xs-regular-letter-spacing",
         "--bh-text-body-xs-regular-line-height",
         "--bh-text-body-xs-semibold-font-weight",
-        "--shadow-button-focus"
+        "--elevation-button-focus"
       ],
       "rtl": {
         "inheritsDirection": true,
@@ -4939,7 +4939,7 @@
         "--bh-text-body-sm-regular-line-height",
         "--bh-z-popover",
         "--bh-z-raised",
-        "--shadow-popover"
+        "--elevation-popover"
       ]
     },
     "scroll-area": {
@@ -4986,7 +4986,7 @@
         "--bh-radius-full",
         "--bh-space-lg-10",
         "--bh-space-xxs-2",
-        "--shadow-component-focus-ring"
+        "--elevation-component-focus-ring"
       ]
     },
     "resizable": {
@@ -5039,8 +5039,8 @@
         "--bh-space-5xl-24",
         "--bh-space-6xl-32",
         "--bh-z-raised",
-        "--shadow-button-focus",
-        "--shadow-component-focus-ring"
+        "--elevation-button-focus",
+        "--elevation-component-focus-ring"
       ]
     },
     "autocomplete": {
@@ -5295,7 +5295,7 @@
         "--bh-date-trigger-height",
         "--bh-date-trigger-icon-size",
         "--bh-date-trigger-icon-slot-size",
-        "--bh-date-trigger-shadow",
+        "--bh-date-trigger-elevation",
         "--bh-date-trigger-width",
         "--bh-icon-stroke-180",
         "--bh-interactive-ghost-hover",
@@ -5334,12 +5334,12 @@
         "--bh-text-body-md-regular-letter-spacing",
         "--bh-text-body-md-regular-line-height",
         "--bh-z-raised",
-        "--shadow-button-focus",
-        "--shadow-component-default",
-        "--shadow-date-month-year-list",
-        "--shadow-date-surface",
-        "--shadow-date-time-input",
-        "--shadow-input-focus-ring"
+        "--elevation-button-focus",
+        "--elevation-component-default",
+        "--elevation-date-month-year-list",
+        "--elevation-date-surface",
+        "--elevation-date-time-input",
+        "--elevation-input-focus-ring"
       ]
     },
     "slider": {
@@ -5501,9 +5501,9 @@
         "--bh-z-overlay",
         "--bh-z-popover",
         "--bh-z-raised",
-        "--shadow-slider-thumb",
-        "--shadow-slider-thumb-focus",
-        "--shadow-slider-tooltip"
+        "--elevation-slider-thumb",
+        "--elevation-slider-thumb-focus",
+        "--elevation-slider-tooltip"
       ]
     },
     "progress": {
@@ -5690,7 +5690,7 @@
         "--bh-z-overlay",
         "--bh-z-popover",
         "--bh-z-raised",
-        "--shadow-progress-slider-thumb-focus"
+        "--elevation-progress-slider-thumb-focus"
       ]
     },
     "textarea": {
@@ -5793,8 +5793,8 @@
         "--bh-textarea-tag-avatar-size",
         "--bh-textarea-tag-height",
         "--bh-textarea-width",
-        "--shadow-component-default",
-        "--shadow-textarea"
+        "--elevation-component-default",
+        "--elevation-textarea"
       ]
     },
     "skeleton": {
@@ -5925,7 +5925,7 @@
         "--bh-space-xl-12",
         "--bh-space-xs-4",
         "--bh-text-body-md-regular-line-height",
-        "--shadow-component-default"
+        "--elevation-component-default"
       ]
     },
     "spinner": {
@@ -6063,7 +6063,7 @@
         "--bh-text-body-xs-regular-line-height",
         "--bh-toast-accent",
         "--bh-toast-accent-bg",
-        "--shadow-component-default"
+        "--elevation-component-default"
       ]
     },
     "activity-feed": {
@@ -6157,8 +6157,8 @@
         "--bh-text-body-sm-regular-font-size",
         "--bh-text-body-sm-regular-line-height",
         "--bh-text-body-xs-regular-font-size",
-        "--shadow-button-raised",
-        "--shadow-component-default"
+        "--elevation-button-raised",
+        "--elevation-component-default"
       ]
     },
     "activity-heatmap": {
@@ -6228,7 +6228,7 @@
         "--bh-radius-sm-4",
         "--bh-space-3xl-16",
         "--bh-space-xs-4",
-        "--shadow-component-focus-ring"
+        "--elevation-component-focus-ring"
       ]
     },
     "alert": {
@@ -6427,7 +6427,7 @@
         "--bh-text-body-md-medium-font-weight",
         "--bh-text-body-md-medium-letter-spacing",
         "--bh-text-body-md-medium-line-height",
-        "--shadow-xl"
+        "--elevation-05"
       ]
     },
     "catalog-components": {
@@ -6543,7 +6543,7 @@
         "--bh-text-heading-xs-semibold-font-size",
         "--bh-text-heading-xs-semibold-font-weight",
         "--bh-text-heading-xs-semibold-line-height",
-        "--shadow-component-default"
+        "--elevation-component-default"
       ]
     },
     "breadcrumbs": {
@@ -6772,8 +6772,8 @@
         "--bh-text-body-xs-regular-font-size",
         "--bh-text-body-xs-regular-line-height",
         "--bh-underline-offset-default",
-        "--shadow-component-default",
-        "--shadow-sm"
+        "--elevation-component-default",
+        "--elevation-02"
       ]
     },
     "table": {
@@ -6953,7 +6953,7 @@
         "--bh-text-body-sm-regular-font-weight",
         "--bh-text-body-sm-regular-line-height",
         "--bh-text-body-xs-regular-font-size",
-        "--shadow-component-focus-ring"
+        "--elevation-component-focus-ring"
       ]
     },
     "empty-state": {
@@ -7104,7 +7104,7 @@
         "--bh-text-body-md-medium-font-weight",
         "--bh-text-body-md-medium-letter-spacing",
         "--bh-text-body-md-medium-line-height",
-        "--shadow-component-default"
+        "--elevation-component-default"
       ]
     },
     "page-header": {
@@ -7198,7 +7198,7 @@
         "--bh-text-heading-md-semibold-font-size",
         "--bh-text-heading-md-semibold-font-weight",
         "--bh-text-heading-md-semibold-line-height",
-        "--shadow-button-secondary"
+        "--elevation-button-secondary"
       ]
     },
     "slideout": {
@@ -7308,9 +7308,9 @@
         "--bh-text-heading-sm-medium-line-height",
         "--bh-text-heading-xs-medium-font-size",
         "--bh-text-heading-xs-medium-line-height",
-        "--shadow-button-raised",
-        "--shadow-button-soft",
-        "--shadow-component-default"
+        "--elevation-button-raised",
+        "--elevation-button-soft",
+        "--elevation-component-default"
       ]
     },
     "steps": {
@@ -7503,7 +7503,7 @@
         "--bh-text-body-md-regular-font-weight",
         "--bh-text-body-md-regular-letter-spacing",
         "--bh-text-body-md-regular-line-height",
-        "--shadow-button-soft"
+        "--elevation-button-soft"
       ]
     },
     "timeline": {
@@ -7591,7 +7591,7 @@
         "--bh-timeline-grid-width",
         "--bh-timeline-narrow-width",
         "--bh-timeline-sidebar-width",
-        "--shadow-component-focus-ring"
+        "--elevation-component-focus-ring"
       ]
     }
   }

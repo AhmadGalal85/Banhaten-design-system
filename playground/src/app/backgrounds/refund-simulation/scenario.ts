@@ -21,7 +21,7 @@ export default defineBackgroundScenario({
       kind: "token",
       label: "warm canvas and large elevation",
       detail:
-        "The reference uses a warmer off-white canvas, a large rounded shell, and a softer oversized elevation. This test uses the closest Banhaten background, radius, border, and shadow tokens, so the shell stays marked red until matching semantic tokens exist.",
+        "The reference uses a warmer off-white canvas, a large rounded shell, and a softer oversized elevation. This test uses the closest Banhaten background, radius, border, and elevation tokens, so the shell stays marked red until matching semantic tokens exist.",
     },
     {
       id: "simulation-conversation-shell",

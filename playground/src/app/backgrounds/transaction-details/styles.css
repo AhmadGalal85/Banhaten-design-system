@@ -119,7 +119,7 @@
   border: 1px solid var(--bh-border-subtle);
   border-radius: var(--bh-radius-5xl-24);
   background: var(--bh-bg-raised);
-  box-shadow: var(--shadow-component-default);
+  box-shadow: var(--elevation-component-default);
 }
 
 .transaction-sheet::after {
@@ -320,7 +320,7 @@
   background: var(--bh-bg-raised);
   color: var(--bh-content-default);
   padding: var(--bh-space-xxs-2) var(--bh-space-md-8);
-  box-shadow: var(--shadow-component-default);
+  box-shadow: var(--elevation-component-default);
   vertical-align: middle;
 }
 
@@ -498,7 +498,7 @@
   background: var(--bh-bg-raised);
   padding: var(--bh-space-md-8) var(--bh-space-lg-10) var(--bh-space-md-8)
     var(--bh-space-3xl-16);
-  box-shadow: var(--shadow-component-default);
+  box-shadow: var(--elevation-component-default);
 }
 
 .transaction-pdf-icon {

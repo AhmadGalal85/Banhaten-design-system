@@ -81,40 +81,40 @@ export const buttonStates: ButtonState[] = [
 
 export const shadowSpecs = [
   {
-    token: "--shadow-button-raised",
+    token: "--elevation-button-raised",
     layers: 3,
     usage:
       "Primary and danger filled buttons: top transparent inset, bottom inset, and subtle raised drop shadow.",
   },
   {
-    token: "--shadow-button-surface",
+    token: "--elevation-button-surface",
     layers: 2,
     usage: "Shared surface lift: bottom inset stacked above the subtle drop shadow.",
   },
   {
-    token: "--shadow-button-secondary",
+    token: "--elevation-button-secondary",
     layers: 3,
     usage:
       "Secondary buttons: default border ring stacked above the surface inset and drop shadow.",
   },
   {
-    token: "--shadow-button-soft",
+    token: "--elevation-button-soft",
     layers: 1,
     usage: "Soft button transparent top inset from Figma.",
   },
   {
-    token: "--shadow-button-focus",
+    token: "--elevation-button-focus",
     layers: 1,
     usage: "Accessible focus rectangle: solid 4px outside brand ring.",
   },
   {
-    token: "--shadow-button-secondary-focus",
+    token: "--elevation-button-secondary-focus",
     layers: 4,
     usage:
       "Focused secondary buttons: secondary surface stack plus the 4px Figma focus ring.",
   },
   {
-    token: "--shadow-button-danger-focus",
+    token: "--elevation-button-danger-focus",
     layers: 1,
     usage: "Accessible danger focus rectangle: solid 4px outside red ring.",
   },
@@ -164,14 +164,14 @@ export const tokenNames = [
   "--radius-md",
   "--radius-lg",
   "--radius-xl",
-  "--shadow-button",
-  "--shadow-button-raised",
-  "--shadow-button-surface",
-  "--shadow-button-secondary",
-  "--shadow-button-soft",
-  "--shadow-button-focus",
-  "--shadow-button-secondary-focus",
-  "--shadow-button-danger-focus",
-  "--shadow-button-hover",
-  "--shadow-button-active",
+  "--elevation-button",
+  "--elevation-button-raised",
+  "--elevation-button-surface",
+  "--elevation-button-secondary",
+  "--elevation-button-soft",
+  "--elevation-button-focus",
+  "--elevation-button-secondary-focus",
+  "--elevation-button-danger-focus",
+  "--elevation-button-hover",
+  "--elevation-button-active",
 ]

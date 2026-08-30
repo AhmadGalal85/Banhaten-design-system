@@ -60,5 +60,5 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 | `parts` | `ScrollArea`, `ScrollBar` |
 | `registryDependencies` | None |
 | `features` | `vertical scrollbar`, `horizontal scrollbar`, `two-axis scrollbar composition`, `viewport clipping`, `keyboard-focusable viewport`, `viewportProps escape hatch` |
-| `tokens` | `--bh-border-default`, `--bh-radius-full`, `--bh-space-lg-10`, `--bh-space-xxs-2`, `--shadow-component-focus-ring` |
+| `tokens` | `--bh-border-default`, `--bh-radius-full`, `--bh-space-lg-10`, `--bh-space-xxs-2`, `--elevation-component-focus-ring` |
 <!-- registry-contract:end -->

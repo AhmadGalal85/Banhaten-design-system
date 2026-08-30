@@ -121,18 +121,18 @@ export const socialButtonSizes: {
 
 export const socialButtonShadowSpecs = [
   {
-    token: "--shadow-social-button",
+    token: "--elevation-social-button",
     layers: 3,
     usage:
       "Social buttons: inset platform border ring plus shared component-default shadow.",
   },
   {
-    token: "--shadow-social-button-focus-ring",
+    token: "--elevation-social-button-focus-ring",
     layers: 1,
     usage: "Accessible focus rectangle: solid 4px outside blue ring.",
   },
   {
-    token: "--shadow-social-button-focus",
+    token: "--elevation-social-button-focus",
     layers: 4,
     usage:
       "Focused social buttons: surface shadow plus the 4px Figma focus ring.",
@@ -150,9 +150,9 @@ export const socialButtonTokenNames = [
   "--bh-text-button-line-height",
   "--bh-text-button-letter-spacing",
   "--bh-text-button-font-weight",
-  "--shadow-social-button",
-  "--shadow-social-button-focus-ring",
-  "--shadow-social-button-focus",
+  "--elevation-social-button",
+  "--elevation-social-button-focus-ring",
+  "--elevation-social-button-focus",
   "--bh-border-focus",
   "--bh-control-default",
 ]

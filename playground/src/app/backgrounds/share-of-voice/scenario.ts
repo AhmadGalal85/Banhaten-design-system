@@ -30,7 +30,7 @@ export default defineBackgroundScenario({
       severity: "approximation",
       label: "dark translucent elevation and reflection",
       detail:
-        "The reference relies on a translucent near-black card, soft inner borders, broad shadow, and a reflected footer glow. Existing dark surfaces, borders, radius, opacity, and component shadow tokens are used, but the exact elevation/reflection treatment is not named.",
+        "The reference relies on a translucent near-black card, soft inner borders, broad shadow, and a reflected footer glow. Existing dark surfaces, borders, radius, opacity, and component elevation tokens are used, but the exact elevation/reflection treatment is not named.",
     },
   ],
   loadImplementation: () =>

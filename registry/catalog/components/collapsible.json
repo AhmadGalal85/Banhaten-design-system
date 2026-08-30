@@ -57,6 +57,6 @@
     "--bh-text-body-sm-regular-font-weight",
     "--bh-text-body-sm-regular-letter-spacing",
     "--bh-text-body-sm-regular-line-height",
-    "--shadow-button-focus"
+    "--elevation-button-focus"
   ]
 }

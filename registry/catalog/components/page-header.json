@@ -89,6 +89,6 @@
     "--bh-text-heading-md-semibold-font-size",
     "--bh-text-heading-md-semibold-font-weight",
     "--bh-text-heading-md-semibold-line-height",
-    "--shadow-button-secondary"
+    "--elevation-button-secondary"
   ]
 }

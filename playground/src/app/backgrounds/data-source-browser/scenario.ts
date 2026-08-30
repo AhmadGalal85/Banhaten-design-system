@@ -42,7 +42,7 @@ export default defineBackgroundScenario({
       kind: "token",
       label: "browser chrome radius and elevation",
       detail:
-        "Banhaten radius and shadow tokens are used, but the reference has softer browser-specific chrome elevation and pill shadows that are not available as named tokens.",
+        "Banhaten radius and elevation tokens are used, but the reference has softer browser-specific chrome elevation and pill shadows that are not available as named tokens.",
     },
   ],
   loadImplementation: () =>

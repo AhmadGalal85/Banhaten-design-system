@@ -80,8 +80,8 @@
     "--bh-text-body-sm-medium-font-weight",
     "--bh-text-body-sm-medium-letter-spacing",
     "--bh-text-body-sm-medium-line-height",
-    "--shadow-component-default",
-    "--shadow-input",
-    "--shadow-input-focus-ring"
+    "--elevation-component-default",
+    "--elevation-input",
+    "--elevation-input-focus-ring"
   ]
 }

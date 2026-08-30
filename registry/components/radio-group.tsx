@@ -15,12 +15,12 @@ const radioRoot = cva(
 
 const radioControl = cva([
   "pointer-events-none flex size-[var(--bh-space-3xl-16)] items-center justify-center rounded-[var(--bh-radius-full)]",
-  "bg-[var(--bh-bg-default)] shadow-[var(--shadow-radio-control)] transition-[background-color,box-shadow]",
+  "bg-[var(--bh-bg-default)] shadow-[var(--elevation-radio-control)] transition-[background-color,box-shadow]",
   "[--bh-radio-control-border:var(--bh-border-input)]",
   "group-data-[invalid=true]/radio:[--bh-radio-control-border:var(--bh-border-danger-strong)]",
   "group-hover/radio-field:[--bh-radio-control-border:var(--bh-border-brand-strong)]",
   "peer-checked:bg-[var(--bh-interactive-radiobutton-default)] peer-checked:[--bh-radio-control-border:transparent]",
-  "peer-focus-visible:shadow-[var(--shadow-radio-control),var(--shadow-button-focus)]",
+  "peer-focus-visible:shadow-[var(--elevation-radio-control),var(--elevation-button-focus)]",
   "peer-disabled:bg-[var(--bh-bg-disabled)] peer-disabled:shadow-[inset_0px_0px_0px_var(--bh-border-width-default)_var(--bh-border-disabled)]",
 ])
 

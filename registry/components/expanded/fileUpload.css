@@ -76,7 +76,7 @@
   color: var(--bh-content-default);
   box-shadow:
     inset 0px 0px 0px var(--bh-border-width-default) var(--bh-border-subtle),
-    var(--shadow-component-default);
+    var(--elevation-component-default);
 }
 
 .ds-file-upload__dropzone:hover .ds-file-upload__icon,
@@ -84,7 +84,7 @@
 .ds-file-upload__dropzone[aria-disabled="true"] .ds-file-upload__icon {
   box-shadow:
     inset 0px 0px 0px var(--bh-border-width-default) var(--bh-border-subtle),
-    var(--shadow-component-default);
+    var(--elevation-component-default);
 }
 
 .ds-file-upload__icon svg {
@@ -160,9 +160,9 @@
 
 .ds-file-upload-row {
   --ds-file-upload-row-border: var(--bh-border-subtle);
-  --ds-file-upload-row-shadow:
+  --ds-file-upload-row-elevation:
     inset 0px 0px 0px var(--bh-border-width-default) var(--ds-file-upload-row-border),
-    var(--shadow-component-default);
+    var(--elevation-component-default);
 
   min-height: calc(var(--bh-space-9xl-64) + var(--bh-space-xl-12));
   display: flex;
@@ -172,7 +172,7 @@
   border: 0;
   border-radius: var(--bh-radius-2xl-12);
   background: var(--bh-bg-raised);
-  box-shadow: var(--ds-file-upload-row-shadow);
+  box-shadow: var(--ds-file-upload-row-elevation);
   overflow: clip;
 }
 
@@ -193,9 +193,9 @@
 
 .ds-file-upload-row--error {
   --ds-file-upload-row-border: var(--bh-border-danger-strong);
-  --ds-file-upload-row-shadow:
+  --ds-file-upload-row-elevation:
     inset 0px 0px 0px var(--bh-border-width-default) var(--ds-file-upload-row-border),
-    var(--shadow-sm);
+    var(--elevation-02);
 }
 
 .ds-file-upload-row__content {

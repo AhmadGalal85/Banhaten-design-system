@@ -4,9 +4,9 @@
     "darkEffects": true
   },
   "values": {
-    "--shadow-progress-slider-thumb-focus": {
+    "--elevation-progress-slider-thumb-focus": {
       "type": "alias",
-      "value": "var(--shadow-component-focus-ring)"
+      "value": "var(--elevation-component-focus-ring)"
     }
   }
 }

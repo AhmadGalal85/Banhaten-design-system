@@ -292,7 +292,7 @@
   border-radius: var(--bh-radius-md-6);
   background: var(--bh-bg-brand-default);
   color: var(--bh-content-on-brand);
-  box-shadow: var(--shadow-button-raised);
+  box-shadow: var(--elevation-button-raised);
 }
 
 .marcohr-add-button svg {

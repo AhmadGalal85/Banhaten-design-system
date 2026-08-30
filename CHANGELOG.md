@@ -14,7 +14,7 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 ### Changed
 
 - The default brand theme is now monochrome `gray`; `blue` remains available as an explicit alternate theme.
-- Elevation now publishes the complete seven-level Figma scale as `--shadow-xs` through `--shadow-3xl`, with dedicated reviewed light and dark values and updated token documentation.
+- Elevation now publishes the complete seven-level Figma scale as `--elevation-01` through `--elevation-07`, with dedicated reviewed light and dark values and updated token documentation.
 - Shared icon and icon-slot geometry is tokenized across controls, navigation, feedback, and data-display components for more consistent alignment.
 - Sidebar defaults now use a 280px expanded shell and a 48px collapsed rail, with logical placement and spacing throughout.
 

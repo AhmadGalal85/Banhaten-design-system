@@ -24,7 +24,7 @@ const popoverContentVariants = cva(
   [
     "z-[var(--bh-z-popover)] grid max-w-[var(--bh-popover-max-width)] gap-[var(--bh-popover-content-gap)]",
     "rounded-[var(--bh-popover-radius)] bg-[var(--bh-popover-bg)] p-[var(--bh-popover-padding)]",
-    "text-start text-[var(--bh-content-default)] shadow-[var(--shadow-popover)] outline-none",
+    "text-start text-[var(--bh-content-default)] shadow-[var(--elevation-popover)] outline-none",
     "font-[var(--bh-font-family)] tracking-[var(--bh-text-base-letter-spacing)]",
     "data-[state=open]:animate-in data-[state=closed]:animate-out",
   ],
@@ -185,7 +185,7 @@ const PopoverTrigger = React.forwardRef<
       className={cn(
         "inline-flex min-w-0 items-center justify-center gap-[var(--bh-popover-trigger-gap)]",
         "rounded-[var(--bh-control-default)] text-start outline-none transition-[background-color,border-color,box-shadow]",
-        "focus-visible:shadow-[var(--shadow-button-focus)] disabled:pointer-events-none disabled:text-[var(--bh-content-disabled)]",
+        "focus-visible:shadow-[var(--elevation-button-focus)] disabled:pointer-events-none disabled:text-[var(--bh-content-disabled)]",
         className
       )}
       data-slot="popover-trigger"
@@ -290,7 +290,7 @@ const PopoverClose = React.forwardRef<HTMLButtonElement, PopoverCloseProps>(
         className={cn(
           "inline-flex size-[var(--bh-popover-close-size)] shrink-0 items-center justify-center rounded-[var(--bh-radius-full)]",
           "border-0 bg-transparent p-0 text-[var(--bh-content-subtle)] outline-none transition-[background-color,box-shadow,color]",
-          "hover:bg-[var(--bh-interactive-ghost-hover)] hover:text-[var(--bh-content-default)] focus-visible:shadow-[var(--shadow-button-focus)]",
+          "hover:bg-[var(--bh-interactive-ghost-hover)] hover:text-[var(--bh-content-default)] focus-visible:shadow-[var(--elevation-button-focus)]",
           className
         )}
         data-slot="popover-close"

@@ -1,7 +1,7 @@
 {
   "owner": "avatar",
   "values": {
-    "--shadow-avatar-badge": {
+    "--elevation-avatar-badge": {
       "type": "shadow",
       "value": "none"
     }

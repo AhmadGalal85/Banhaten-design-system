@@ -15,7 +15,7 @@ const defaultGapAlternatives: Record<GapKind, string> = {
 
 const gapAlternativesById: Record<string, string> = {
   "setup-onboarding-shell":
-    "Closest look: a local app shell using raised surfaces, border/radius/shadow tokens, and background gradients until an onboarding shell pattern exists.",
+    "Closest look: a local app shell using raised surfaces, border/radius/elevation tokens, and background gradients until an onboarding shell pattern exists.",
   "setup-progress-indicator":
     "Closest look: Steps or ButtonGroup-style primitives with tokenized pill bars.",
   "setup-form-step-card":
@@ -37,7 +37,7 @@ const gapAlternativesById: Record<string, string> = {
   "scenic-meadow-backdrop":
     "Closest look: a tokenized CSS scenic approximation until a final raster background asset exists.",
   "floating-report-dashboard-scene":
-    "Closest look: a local absolute-positioned app shell using Banhaten dark surfaces, borders, spacing, radius, and shadow tokens.",
+    "Closest look: a local absolute-positioned app shell using Banhaten dark surfaces, borders, spacing, radius, and elevation tokens.",
   "report-sidebar-navigation":
     "Closest look: Menu, Badge, Avatar, Button, typography, and icon wrappers composed into a sidebar until an app-sidebar component exists.",
   "ai-report-dashboard-cards":
@@ -45,19 +45,19 @@ const gapAlternativesById: Record<string, string> = {
   "ai-provider-and-company-marks":
     "Closest look: Lucide or CSS placeholders inside tokenized icon wrappers until the exact brand/provider assets are added.",
   "near-black-overlay-and-chart-glow":
-    "Closest look: existing dark theme surfaces, subtle borders, brand/sky accents, and component shadow tokens.",
+    "Closest look: existing dark theme surfaces, subtle borders, brand/sky accents, and component elevation tokens.",
   "share-of-voice-presentation-shell":
-    "Closest look: local absolute-positioned background stage with Banhaten dark surfaces, borders, opacity, radius, and shadow tokens.",
+    "Closest look: local absolute-positioned background stage with Banhaten dark surfaces, borders, opacity, radius, and elevation tokens.",
   "share-of-voice-analytics-card":
-    "Closest look: Banhaten Card root with Select, Badge, Button, Table, typography, spacing, border, radius, and shadow tokens composed inside.",
+    "Closest look: Banhaten Card root with Select, Badge, Button, Table, typography, spacing, border, radius, and elevation tokens composed inside.",
   "share-of-voice-chart-summary":
     "Closest look: Badge plus tokenized typography and accent-color stacked-bar CSS until analytics summary and stacked-bar components exist.",
   "share-of-voice-analytics-table":
     "Closest look: Banhaten Table with custom niche cell content and a marked local analytics-card density.",
   "share-of-voice-dark-elevation":
-    "Closest look: existing dark surfaces, border, opacity, radius, and shadow tokens with local reflection layers.",
+    "Closest look: existing dark surfaces, border, opacity, radius, and elevation tokens with local reflection layers.",
   "angled-benefits-screen-shell":
-    "Closest look: local app stage using Banhaten background, border, radius, and shadow tokens.",
+    "Closest look: local app stage using Banhaten background, border, radius, and elevation tokens.",
   "enrollment-progress-header":
     "Closest look: Steps-style composition with tokenized markers, connector lines, and label typography.",
   "personal-details-review-card":
@@ -65,7 +65,7 @@ const gapAlternativesById: Record<string, string> = {
   "definition-list-review-rows":
     "Closest look: Banhaten Attribute rows inside a tokenized review card surface.",
   "background-shell":
-    "Closest look: layout primitives with background, border, radius, and shadow tokens; no reusable background shell yet.",
+    "Closest look: layout primitives with background, border, radius, and elevation tokens; no reusable background shell yet.",
   "deal-card":
     "Closest look: card-like surface composed from Avatar, Badge, Button, typography, and spacing tokens.",
   "icon-tile":
@@ -81,7 +81,7 @@ const gapAlternativesById: Record<string, string> = {
   "checklist-panel":
     "Closest look: Checkbox or CheckboxCard rows inside a tokenized surface.",
   "modal-over-background-scene":
-    "Closest look: centered raised surface with local overlay/backdrop CSS, radius, and shadow tokens.",
+    "Closest look: centered raised surface with local overlay/backdrop CSS, radius, and elevation tokens.",
   "model-overview-detail-panel":
     "Closest look: PageHeader, Badge, Button, Table/list rows, and tokenized surface.",
   "mistral-logo":
@@ -119,7 +119,7 @@ const gapAlternativesById: Record<string, string> = {
   "node-graph-canvas-and-nodes":
     "Closest look: marked local node-card and connector composition with Banhaten Badge status chips until workflow canvas and node components exist.",
   "node-detail-panel-composition":
-    "Closest look: local side panel composed from Banhaten Card, Badge, ButtonGroup, Button, Attribute, typography, spacing, radius, border, and shadow tokens.",
+    "Closest look: local side panel composed from Banhaten Card, Badge, ButtonGroup, Button, Attribute, typography, spacing, radius, border, and elevation tokens.",
   "node-detail-metric-and-action-sections":
     "Closest look: Banhaten Card sections with Badge trend pills, Button action rows, Attribute metadata rows, and Lucide icons.",
   "node-directional-provider-icons":
@@ -257,9 +257,9 @@ const gapAlternativesById: Record<string, string> = {
   "audit-author-avatars":
     "Closest look: Avatar fallback until production portrait assets are supplied.",
   "audit-blur-and-elevation":
-    "Closest look: background, border, radius, opacity, and component-shadow tokens plus local backdrop blur.",
+    "Closest look: background, border, radius, opacity, and component-elevation tokens plus local backdrop blur.",
   "transaction-detail-sheet":
-    "Closest look: a raised surface composed from Button, Badge, Avatar, typography, spacing, radius, and shadow tokens until a reusable transaction-detail component exists.",
+    "Closest look: a raised surface composed from Button, Badge, Avatar, typography, spacing, radius, and elevation tokens until a reusable transaction-detail component exists.",
   "transaction-metadata-list":
     "Closest look: existing primitives and local tokenized wrappers. Purple marks identify pieces that are acceptable compositions, not red missing components.",
   "cropped-order-workspace-shell":
@@ -329,7 +329,7 @@ const gapAlternativesById: Record<string, string> = {
   "meridian-sidebar-stepper":
     "Closest look: Steps-style local rail using Banhaten typography, spacing, border, green accent, and disabled-state tokens until a compact status-aware setup stepper exists.",
   "meridian-owner-card-list":
-    "Closest look: Banhaten Avatar, Badge, Button, icon buttons, typography, spacing, border, radius, and shadow tokens composed into owner identity rows.",
+    "Closest look: Banhaten Avatar, Badge, Button, icon buttons, typography, spacing, border, radius, and elevation tokens composed into owner identity rows.",
   "meridian-owner-alert":
     "Closest look: Banhaten Alert warning component attached to the owner-card surface until compact attached alerts are a supported pattern.",
   "meridian-owner-form-sections":
@@ -347,7 +347,7 @@ const gapAlternativesById: Record<string, string> = {
   "hooch-session-board":
     "Closest look: local two-column workflow board with Banhaten Input search, Button actions, surfaces, dividers, spacing, and typography tokens.",
   "hooch-session-rows":
-    "Closest look: local row cards with Banhaten Button action clusters, tokenized typography, radius, borders, and component shadows.",
+    "Closest look: local row cards with Banhaten Button action clusters, tokenized typography, radius, borders, and component elevation.",
   "hooch-brand-assets":
     "Closest look: extracted storefront preview crop plus Avatar fallback and tokenized CSS marks until exact small product and user assets are available.",
 }

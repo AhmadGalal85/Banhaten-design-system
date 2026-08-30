@@ -102,6 +102,6 @@
     "--bh-z-overlay",
     "--bh-z-popover",
     "--bh-z-raised",
-    "--shadow-progress-slider-thumb-focus"
+    "--elevation-progress-slider-thumb-focus"
   ]
 }

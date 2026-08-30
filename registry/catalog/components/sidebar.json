@@ -251,7 +251,7 @@
     "--bh-text-body-xs-regular-letter-spacing",
     "--bh-text-body-xs-regular-line-height",
     "--bh-text-body-xs-semibold-font-weight",
-    "--shadow-button-focus"
+    "--elevation-button-focus"
   ],
   "rtl": {
     "inheritsDirection": true,

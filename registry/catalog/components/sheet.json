@@ -106,7 +106,7 @@
     "--bh-text-heading-sm-semibold-letter-spacing",
     "--bh-text-heading-sm-semibold-line-height",
     "--bh-z-overlay",
-    "--shadow-button-focus",
-    "--shadow-component-default"
+    "--elevation-button-focus",
+    "--elevation-component-default"
   ]
 }

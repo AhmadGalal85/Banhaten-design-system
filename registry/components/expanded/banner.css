@@ -17,7 +17,7 @@
   --banner-height-default: calc(var(--bh-space-8xl-48) + var(--bh-space-xl-12));
   --banner-height-title: calc(var(--bh-space-8xl-48) + var(--bh-space-xs-4));
   --banner-input-width: var(--bh-input-width);
-  --banner-shadow-floating: var(--shadow-xl);
+  --banner-elevation-floating: var(--elevation-05);
 
   box-sizing: border-box;
   position: relative;
@@ -92,7 +92,7 @@
 .ds-banner--floating.ds-banner--brand.ds-banner--single-action-inline,
 .ds-banner--floating.ds-banner--brand.ds-banner--input,
 .ds-banner--floating.ds-banner--brand.ds-banner--title-description {
-  box-shadow: var(--banner-shadow-floating);
+  box-shadow: var(--banner-elevation-floating);
 }
 
 .ds-banner__main,

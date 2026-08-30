@@ -36,10 +36,10 @@ not silently resize navigation, cards, typography, or unrelated layout spacing.
 
 ## Elevation
 
-Elevation uses two layers:
+Elevation uses two layers in one public namespace:
 
-- General steps: `--shadow-xs` through `--shadow-3xl`.
-- Semantic component aliases: `--shadow-component-*`, focus/danger rings, menus, controls, and component-specific aliases.
+- General steps: `--elevation-01` through `--elevation-07`.
+- Semantic aliases: `--elevation-component-*`, focus/danger rings, menus, controls, and component-specific treatments.
 
 The seven general steps mirror the current Figma `elevation/01` through
 `elevation/07` effect styles in [Shadow tests → With Variables](https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=6436-13190).
@@ -47,19 +47,19 @@ The geometry is shared across modes. Figma's bound shadow color variables make
 the dark-mode drops, rings, and highlights stronger, so Banhaten publishes a
 separate exact recipe for each mode.
 
-| CSS step | Figma style | Current component roles |
+| CSS token | Figma style | Current component roles |
 | --- | --- | --- |
-| `xs` | `elevation/01` | Flat surfaces with an ambient ring only |
-| `sm` | `elevation/02` | Subtle lift for inner cards, inset panels, and compact raised details |
-| `md` | `elevation/03` | Cards, surfaces, slider thumbs, and toggle handles |
-| `lg` | `elevation/04` | Menus, select menus, popovers, tooltips, and date surfaces |
-| `xl` | `elevation/05` | Sticky and floating surfaces, including floating banners |
-| `2xl` | `elevation/06` | Modals and dialogs |
-| `3xl` | `elevation/07` | Full-overlay surfaces that require maximum depth |
+| `--elevation-01` | `elevation/01` | Flat surfaces with an ambient ring only |
+| `--elevation-02` | `elevation/02` | Subtle lift for inner cards, inset panels, and compact raised details |
+| `--elevation-03` | `elevation/03` | Cards, surfaces, slider thumbs, and toggle handles |
+| `--elevation-04` | `elevation/04` | Menus, select menus, popovers, tooltips, and date surfaces |
+| `--elevation-05` | `elevation/05` | Sticky and floating surfaces, including floating banners |
+| `--elevation-06` | `elevation/06` | Modals and dialogs |
+| `--elevation-07` | `elevation/07` | Full-overlay surfaces that require maximum depth |
 
 Components consume the semantic alias that describes purpose rather than
-selecting a visual step directly. Focus rings, inset borders, and the Figma
-`Shadow/component/*` control effects remain separate from surface elevation.
-The Shadows documentation groups aliases under their canonical effect and
-distinguishes surface elevation, control strokes, focus rings, overlay
-elevation, and intentional `none` values.
+selecting a visual step directly. Focus rings and inset borders remain distinct
+effect recipes, but they share the `--elevation-*` public namespace so there is
+no parallel shadow-token API. CSS `box-shadow` is only the browser rendering
+mechanism. The Elevation documentation distinguishes surface depth, control
+strokes, focus rings, overlay elevation, and intentional `none` values.

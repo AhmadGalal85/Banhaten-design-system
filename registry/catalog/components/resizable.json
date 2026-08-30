@@ -48,7 +48,7 @@
     "--bh-space-5xl-24",
     "--bh-space-6xl-32",
     "--bh-z-raised",
-    "--shadow-button-focus",
-    "--shadow-component-focus-ring"
+    "--elevation-button-focus",
+    "--elevation-component-focus-ring"
   ]
 }

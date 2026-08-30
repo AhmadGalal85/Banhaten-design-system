@@ -157,8 +157,8 @@
     "--bh-z-overlay",
     "--bh-z-popover",
     "--bh-z-raised",
-    "--shadow-slider-thumb",
-    "--shadow-slider-thumb-focus",
-    "--shadow-slider-tooltip"
+    "--elevation-slider-thumb",
+    "--elevation-slider-thumb-focus",
+    "--elevation-slider-tooltip"
   ]
 }

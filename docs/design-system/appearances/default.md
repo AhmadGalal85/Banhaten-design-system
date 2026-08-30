@@ -10,7 +10,7 @@ It should feel practical, calm, and balanced: a gray application background, whi
 - Cards and primary content areas are white.
 - Actions and controls have a modest radius.
 - Spacing is comfortable but compact enough for daily product use.
-- Shadows are subtle and used only to separate floating or raised elements.
+- Elevation is subtle and used only to separate floating or raised elements.
 
 ## Token Direction
 

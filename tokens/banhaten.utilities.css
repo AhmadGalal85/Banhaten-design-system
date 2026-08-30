@@ -1,5 +1,39 @@
 /* Banhaten authored token utilities. */
 
+/* Remove Tailwind's parallel depth scale; Banhaten publishes elevation only. */
+@theme {
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+  --text-shadow-*: initial;
+}
+
+/* Neutralize Tailwind's emitted defaults when this file is imported after it. */
+:root,
+:host {
+  --shadow-2xs: unset;
+  --shadow-xs: unset;
+  --shadow-sm: unset;
+  --shadow-md: unset;
+  --shadow-lg: unset;
+  --shadow-xl: unset;
+  --shadow-2xl: unset;
+  --inset-shadow-2xs: initial;
+  --inset-shadow-xs: initial;
+  --inset-shadow-sm: initial;
+  --drop-shadow-xs: initial;
+  --drop-shadow-sm: initial;
+  --drop-shadow-md: initial;
+  --drop-shadow-lg: initial;
+  --drop-shadow-xl: initial;
+  --drop-shadow-2xl: initial;
+  --text-shadow-2xs: initial;
+  --text-shadow-xs: initial;
+  --text-shadow-sm: initial;
+  --text-shadow-md: initial;
+  --text-shadow-lg: initial;
+}
+
 @theme inline {
   --font-sans: var(--bh-font-family);
   --default-border-width: var(--bh-border-width-default);
@@ -509,4 +543,3 @@
     line-height: var(--bh-text-button-line-height);
   }
 }
-

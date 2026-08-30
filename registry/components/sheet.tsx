@@ -13,7 +13,7 @@ type SheetSize = "sm" | "default" | "lg"
 const sheetContentVariants = cva(
   [
     "fixed z-[var(--bh-z-overlay)] flex flex-col overflow-hidden bg-[var(--bh-bg-raised)] text-[var(--bh-content-default)]",
-    "shadow-[var(--shadow-component-default)] outline-none",
+    "shadow-[var(--elevation-component-default)] outline-none",
     "data-[state=open]:animate-in data-[state=closed]:animate-out",
   ],
   {
@@ -255,7 +255,7 @@ const SheetCloseButton = React.forwardRef<
         ref={ref}
         type={type}
         className={cn(
-          "absolute end-[var(--bh-space-3xl-16)] top-[var(--bh-space-3xl-16)] inline-flex size-[var(--bh-space-6xl-32)] items-center justify-center rounded-[var(--bh-radius-full)] border-0 bg-transparent p-0 text-[var(--bh-content-subtle)] outline-none transition-[background-color,box-shadow,color] hover:bg-[var(--bh-interactive-ghost-hover)] hover:text-[var(--bh-content-default)] focus-visible:shadow-[var(--shadow-button-focus)]",
+          "absolute end-[var(--bh-space-3xl-16)] top-[var(--bh-space-3xl-16)] inline-flex size-[var(--bh-space-6xl-32)] items-center justify-center rounded-[var(--bh-radius-full)] border-0 bg-transparent p-0 text-[var(--bh-content-subtle)] outline-none transition-[background-color,box-shadow,color] hover:bg-[var(--bh-interactive-ghost-hover)] hover:text-[var(--bh-content-default)] focus-visible:shadow-[var(--elevation-button-focus)]",
           className
         )}
         {...props}

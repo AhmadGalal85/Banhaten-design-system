@@ -42,6 +42,6 @@
     "--bh-radius-full",
     "--bh-space-lg-10",
     "--bh-space-xxs-2",
-    "--shadow-component-focus-ring"
+    "--elevation-component-focus-ring"
   ]
 }

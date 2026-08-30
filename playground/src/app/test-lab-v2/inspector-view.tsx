@@ -206,7 +206,7 @@ export function InspectorView({
                     key={option.value}
                     aria-label={option.label}
                     aria-pressed={active}
-                    className={cn("grid size-7 place-items-center rounded outline-none focus-visible:ring-[3px] focus-visible:ring-ring", active ? "bg-background text-foreground shadow-[var(--shadow-sm)]" : "text-muted-foreground hover:text-foreground")}
+                    className={cn("grid size-7 place-items-center rounded outline-none focus-visible:ring-[3px] focus-visible:ring-ring", active ? "bg-background text-foreground shadow-[var(--elevation-02)]" : "text-muted-foreground hover:text-foreground")}
                     type="button"
                     onClick={() => updateContext("viewport", option.value)}
                   >
@@ -269,7 +269,7 @@ export function InspectorView({
                 key={item.id}
                 className={cn(
                   "relative min-w-0 overflow-hidden rounded-lg border bg-muted/35 p-1.5 text-start transition-[border-color,box-shadow]",
-                  visualState === item.id ? "border-[var(--bh-border-brand-strong)] shadow-[var(--shadow-sm)]" : "border-border hover:border-[var(--bh-border-strong)]"
+                  visualState === item.id ? "border-[var(--bh-border-brand-strong)] shadow-[var(--elevation-02)]" : "border-border hover:border-[var(--bh-border-strong)]"
                 )}
               >
                 <button

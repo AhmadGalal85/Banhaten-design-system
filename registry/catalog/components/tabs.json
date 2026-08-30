@@ -86,6 +86,6 @@
     "--bh-text-body-md-regular-font-weight",
     "--bh-text-body-md-regular-letter-spacing",
     "--bh-text-body-md-regular-line-height",
-    "--shadow-button-soft"
+    "--elevation-button-soft"
   ]
 }

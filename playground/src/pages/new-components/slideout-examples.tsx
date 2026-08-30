@@ -25,7 +25,7 @@ const slotClassName =
 const cardClassName = [
   "grid gap-[var(--bh-space-xl-12)] rounded-[var(--bh-radius-2xl-12)]",
   "border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]",
-  "p-[var(--bh-space-4xl-20)] shadow-[var(--shadow-component-default)]",
+  "p-[var(--bh-space-4xl-20)] shadow-[var(--elevation-component-default)]",
 ].join(" ")
 
 const cardTitleClassName = [

@@ -116,7 +116,7 @@
     "--bh-tooltip-pointer-inline-offset",
     "--bh-tooltip-pointer-offset",
     "--bh-tooltip-pointer-width",
-    "--bh-tooltip-shadow",
+    "--bh-tooltip-elevation",
     "--bh-tooltip-shortcut-bg",
     "--bh-tooltip-shortcut-border",
     "--bh-tooltip-shortcut-height",
@@ -126,7 +126,7 @@
     "--bh-tooltip-sm-radius",
     "--bh-z-overlay",
     "--bh-z-raised",
-    "--shadow-button-focus",
-    "--shadow-lg"
+    "--elevation-button-focus",
+    "--elevation-04"
   ]
 }

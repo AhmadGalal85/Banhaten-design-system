@@ -2,30 +2,30 @@
   "owner": "checkbox",
   "projections": {
     "darkEffects": [
-      "--shadow-checkbox-card",
-      "--shadow-checkbox-control"
+      "--elevation-checkbox-card",
+      "--elevation-checkbox-control"
     ]
   },
   "values": {
-    "--shadow-checkbox": {
+    "--elevation-checkbox": {
       "type": "alias",
-      "value": "var(--shadow-checkbox-control)"
+      "value": "var(--elevation-checkbox-control)"
     },
-    "--shadow-checkbox-card": {
+    "--elevation-checkbox-card": {
       "type": "shadow",
-      "value": "inset 0px 0px 0px var(--bh-checkbox-card-border-width, var(--bh-border-width-default)) var(--bh-checkbox-card-border, var(--bh-border-subtle)), var(--shadow-component-default)"
+      "value": "inset 0px 0px 0px var(--bh-checkbox-card-border-width, var(--bh-border-width-default)) var(--bh-checkbox-card-border, var(--bh-border-subtle)), var(--elevation-component-default)"
     },
-    "--shadow-checkbox-card-focus": {
+    "--elevation-checkbox-card-focus": {
       "type": "alias",
-      "value": "var(--shadow-checkbox-card), var(--shadow-button-focus)"
+      "value": "var(--elevation-checkbox-card), var(--elevation-button-focus)"
     },
-    "--shadow-checkbox-control": {
+    "--elevation-checkbox-control": {
       "type": "shadow",
-      "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-checkbox-control-border, var(--bh-border-input)), var(--shadow-component-default)"
+      "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-checkbox-control-border, var(--bh-border-input)), var(--elevation-component-default)"
     },
-    "--shadow-checkbox-focus": {
+    "--elevation-checkbox-focus": {
       "type": "alias",
-      "value": "var(--shadow-checkbox), var(--shadow-button-focus)"
+      "value": "var(--elevation-checkbox), var(--elevation-button-focus)"
     }
   }
 }

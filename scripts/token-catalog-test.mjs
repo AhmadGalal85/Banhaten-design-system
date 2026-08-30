@@ -50,6 +50,19 @@ assert.deepEqual(
 
 const { effects, components, darkEffects, scopedAliases } =
   firstCompilation.catalog.cssVariables
+const legacyShadowPrefix = ["--", "shadow-"].join("")
+for (const [mapName, tokenMap] of Object.entries({
+  effects,
+  components,
+  darkEffects,
+  scopedAliases,
+})) {
+  assert.deepEqual(
+    Object.keys(tokenMap).filter((token) => token.startsWith(legacyShadowPrefix)),
+    [],
+    `${mapName} must publish elevation tokens instead of the legacy shadow namespace`,
+  )
+}
 assert.equal(
   sharedEntries(components, scopedAliases).length,
   87,
@@ -62,37 +75,37 @@ assert.deepEqual(
 )
 
 const figmaLightElevationScale = {
-  "--shadow-xs": {
+  "--elevation-01": {
     type: "shadow",
     value:
       "0px 0px 0px 1px rgb(0 0 0 / 0.06), inset 0px 0px 0px 1px rgb(255 255 255 / 0)",
   },
-  "--shadow-sm": {
+  "--elevation-02": {
     type: "shadow",
     value:
       "0px 0px 0px 1px rgb(0 0 0 / 0.06), 0px 1px 1px -0.5px rgb(0 0 0 / 0.06), inset 0px 1px 0px 0px rgb(255 255 255 / 0), inset 0px 0px 0px 1px rgb(255 255 255 / 0)",
   },
-  "--shadow-md": {
+  "--elevation-03": {
     type: "shadow",
     value:
       "0px 0px 0px 1px rgb(0 0 0 / 0.06), 0px 1px 1px -0.5px rgb(0 0 0 / 0.06), 0px 3px 3px -1.5px rgb(0 0 0 / 0.06), inset 0px 1px 0px 0px rgb(255 255 255 / 0), inset 0px 0px 0px 1px rgb(255 255 255 / 0)",
   },
-  "--shadow-lg": {
+  "--elevation-04": {
     type: "shadow",
     value:
       "0px 0px 0px 1px rgb(0 0 0 / 0.06), 0px 1px 1px -0.5px rgb(0 0 0 / 0.06), 0px 3px 3px -1.5px rgb(0 0 0 / 0.06), 0px 6px 6px -3px rgb(0 0 0 / 0.06), inset 0px 1px 0px 0px rgb(255 255 255 / 0), inset 0px 0px 0px 1px rgb(255 255 255 / 0)",
   },
-  "--shadow-xl": {
+  "--elevation-05": {
     type: "shadow",
     value:
       "0px 0px 0px 1px rgb(0 0 0 / 0.06), 0px 1px 1px -0.5px rgb(0 0 0 / 0.06), 0px 3px 3px -1.5px rgb(0 0 0 / 0.06), 0px 6px 6px -3px rgb(0 0 0 / 0.06), 0px 12px 12px -6px rgb(0 0 0 / 0.06), inset 0px 1px 0px 0px rgb(255 255 255 / 0), inset 0px 0px 0px 1px rgb(255 255 255 / 0)",
   },
-  "--shadow-2xl": {
+  "--elevation-06": {
     type: "shadow",
     value:
       "0px 0px 0px 1px rgb(0 0 0 / 0.06), 0px 1px 1px -0.5px rgb(0 0 0 / 0.06), 0px 3px 3px -1.5px rgb(0 0 0 / 0.06), 0px 6px 6px -3px rgb(0 0 0 / 0.06), 0px 12px 12px -6px rgb(0 0 0 / 0.06), 0px 24px 24px -12px rgb(0 0 0 / 0.06), inset 0px 1px 0px 0px rgb(255 255 255 / 0), inset 0px 0px 0px 1px rgb(255 255 255 / 0)",
   },
-  "--shadow-3xl": {
+  "--elevation-07": {
     type: "shadow",
     value:
       "0px 0px 0px 1px rgb(0 0 0 / 0.06), 0px 1px 1px -0.5px rgb(0 0 0 / 0.06), 0px 3px 3px -1.5px rgb(0 0 0 / 0.06), 0px 6px 6px -3px rgb(0 0 0 / 0.06), 0px 12px 12px -6px rgb(0 0 0 / 0.06), 0px 24px 24px -12px rgb(0 0 0 / 0.06), 0px 48px 48px -24px rgb(0 0 0 / 0.06), inset 0px 1px 0px 0px rgb(255 255 255 / 0), inset 0px 0px 0px 1px rgb(255 255 255 / 0)",
@@ -105,37 +118,37 @@ assert.deepEqual(
 )
 
 const figmaDarkElevationScale = {
-  "--shadow-xs": {
+  "--elevation-01": {
     type: "shadow",
     value:
       "0px 0px 0px 1px rgb(0 0 0 / 0), inset 0px 0px 0px 1px rgb(255 255 255 / 0.04)",
   },
-  "--shadow-sm": {
+  "--elevation-02": {
     type: "shadow",
     value:
       "0px 0px 0px 1px rgb(0 0 0 / 0), 0px 1px 1px -0.5px rgb(0 0 0 / 0.18), inset 0px 1px 0px 0px rgb(255 255 255 / 0.04), inset 0px 0px 0px 1px rgb(255 255 255 / 0.04)",
   },
-  "--shadow-md": {
+  "--elevation-03": {
     type: "shadow",
     value:
       "0px 0px 0px 1px rgb(0 0 0 / 0.16), 0px 1px 1px -0.5px rgb(0 0 0 / 0.18), 0px 3px 3px -1.5px rgb(0 0 0 / 0.18), inset 0px 1px 0px 0px rgb(255 255 255 / 0.06), inset 0px 0px 0px 1px rgb(255 255 255 / 0.04)",
   },
-  "--shadow-lg": {
+  "--elevation-04": {
     type: "shadow",
     value:
       "0px 0px 0px 1px rgb(0 0 0 / 0.16), 0px 1px 1px -0.5px rgb(0 0 0 / 0.18), 0px 3px 3px -1.5px rgb(0 0 0 / 0.18), 0px 6px 6px -3px rgb(0 0 0 / 0.18), inset 0px 1px 0px 0px rgb(255 255 255 / 0.06), inset 0px 0px 0px 1px rgb(255 255 255 / 0.04)",
   },
-  "--shadow-xl": {
+  "--elevation-05": {
     type: "shadow",
     value:
       "0px 0px 0px 1px rgb(0 0 0 / 0.16), 0px 1px 1px -0.5px rgb(0 0 0 / 0.18), 0px 3px 3px -1.5px rgb(0 0 0 / 0.18), 0px 6px 6px -3px rgb(0 0 0 / 0.18), 0px 12px 12px -6px rgb(0 0 0 / 0.18), inset 0px 1px 0px 0px rgb(255 255 255 / 0.08), inset 0px 0px 0px 1px rgb(255 255 255 / 0.04)",
   },
-  "--shadow-2xl": {
+  "--elevation-06": {
     type: "shadow",
     value:
       "0px 0px 0px 1px rgb(0 0 0 / 0.16), 0px 1px 1px -0.5px rgb(0 0 0 / 0.18), 0px 3px 3px -1.5px rgb(0 0 0 / 0.18), 0px 6px 6px -3px rgb(0 0 0 / 0.18), 0px 12px 12px -6px rgb(0 0 0 / 0.18), 0px 24px 24px -12px rgb(0 0 0 / 0.18), inset 0px 1px 0px 0px rgb(255 255 255 / 0.08), inset 0px 0px 0px 1px rgb(255 255 255 / 0.06)",
   },
-  "--shadow-3xl": {
+  "--elevation-07": {
     type: "shadow",
     value:
       "0px 0px 0px 1px rgb(0 0 0 / 0.2), 0px 1px 1px -0.5px rgb(0 0 0 / 0.18), 0px 3px 3px -1.5px rgb(0 0 0 / 0.18), 0px 6px 6px -3px rgb(0 0 0 / 0.18), 0px 12px 12px -6px rgb(0 0 0 / 0.18), 0px 24px 24px -12px rgb(0 0 0 / 0.18), 0px 48px 48px -24px rgb(0 0 0 / 0.18), inset 0px 1px 0px 0px rgb(255 255 255 / 0.11), inset 0px 0px 0px 1px rgb(255 255 255 / 0.06)",
@@ -147,81 +160,81 @@ assert.deepEqual(
   "dark effects must retain Figma's bound elevation color variables exactly",
 )
 
-const figmaShadowConsumers = {
-  "--shadow-date-surface": {
+const figmaElevationConsumers = {
+  "--elevation-date-surface": {
     type: "shadow",
     value:
-      "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-date-surface-border, var(--bh-border-subtle)), var(--shadow-lg)",
+      "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-date-surface-border, var(--bh-border-subtle)), var(--elevation-04)",
   },
-  "--shadow-menu": {
+  "--elevation-menu": {
     type: "shadow",
     value:
-      "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-menu-border), var(--shadow-lg)",
+      "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-menu-border), var(--elevation-04)",
   },
-  "--shadow-popover": {
+  "--elevation-popover": {
     type: "shadow",
     value:
-      "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-popover-border), var(--shadow-lg)",
+      "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-popover-border), var(--elevation-04)",
   },
-  "--shadow-select-menu": {
+  "--elevation-select-menu": {
     type: "shadow",
     value:
-      "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-menu-border), var(--shadow-lg)",
+      "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-menu-border), var(--elevation-04)",
   },
-  "--shadow-slider-thumb": {
+  "--elevation-slider-thumb": {
     type: "alias",
-    value: "var(--shadow-md)",
+    value: "var(--elevation-03)",
   },
-  "--shadow-slider-tooltip": {
+  "--elevation-slider-tooltip": {
     type: "alias",
-    value: "var(--shadow-lg)",
+    value: "var(--elevation-04)",
   },
 }
 assert.deepEqual(
-  pickEntries(effects, Object.keys(figmaShadowConsumers)),
-  figmaShadowConsumers,
-  "semantic shadow consumers must retain their reviewed Figma scale assignments",
+  pickEntries(effects, Object.keys(figmaElevationConsumers)),
+  figmaElevationConsumers,
+  "semantic elevation consumers must retain their reviewed Figma scale assignments",
 )
 
-const componentShadowContracts = [
+const componentElevationContracts = [
   {
     path: "registry/components/modal.tsx",
-    expected: /--shadow-modal:[^"\n]*var\(--shadow-2xl\)/,
+    expected: /--elevation-modal:[^"\n]*var\(--elevation-06\)/,
     message: "modal must use Figma elevation/06",
   },
   {
     path: "registry/components/alert-dialog.tsx",
-    expected: /--shadow-modal:[^"\n]*var\(--shadow-2xl\)/,
+    expected: /--elevation-modal:[^"\n]*var\(--elevation-06\)/,
     message: "alert dialog must use Figma elevation/06",
   },
   {
     path: "registry/components/tooltip.tsx",
-    expected: /--bh-tooltip-shadow:[^"\n]*var\(--shadow-lg\)/,
+    expected: /--bh-tooltip-elevation:[^"\n]*var\(--elevation-04\)/,
     message: "default tooltip must use Figma elevation/04",
   },
   {
     path: "registry/components/toggle.tsx",
-    expected: /shadow-\[var\(--shadow-md\)\]/,
+    expected: /shadow-\[var\(--elevation-03\)\]/,
     message: "toggle handle must use Figma elevation/03",
   },
   {
     path: "registry/components/expanded/banner.css",
-    expected: /--banner-shadow-floating:\s*var\(--shadow-xl\);/,
+    expected: /--banner-elevation-floating:\s*var\(--elevation-05\);/,
     message: "floating banner must use Figma elevation/05",
   },
   {
     path: "registry/components/expanded/fileUpload.css",
-    expected: /var\(--shadow-sm\)/,
+    expected: /var\(--elevation-02\)/,
     message: "file-upload detail surface must use Figma elevation/02",
   },
   {
     path: "registry/components/navigation-menu.tsx",
     expected:
       /data-slot="navigation-menu-indicator"[\s\S]*shadow-\[inset_0_0_0_var\(--bh-border-width-default\)_var\(--bh-border-subtle\)\]/,
-    message: "navigation menu indicator must keep a border-only shadow",
+    message: "navigation menu indicator must keep its inset border effect",
   },
 ]
-for (const contract of componentShadowContracts) {
+for (const contract of componentElevationContracts) {
   const source = await fs.readFile(path.join(repoRoot, contract.path), "utf8")
   assert.match(source, contract.expected, contract.message)
 }
@@ -247,7 +260,26 @@ for (const sourceRoot of [
 assert.deepEqual(
   uncontrolledShadowUtilities,
   [],
-  "component and playground sources must use explicit Banhaten shadow variables",
+  "component and playground sources must use explicit Banhaten elevation variables",
+)
+
+const legacyShadowConsumers = []
+for (const sourceRoot of [
+  path.join(repoRoot, "playground", "src"),
+  path.join(repoRoot, "registry", "components"),
+  path.join(repoRoot, "registry", "examples"),
+]) {
+  for (const sourcePath of await collectSourceFiles(sourceRoot)) {
+    const source = await fs.readFile(sourcePath, "utf8")
+    if (source.includes(legacyShadowPrefix)) {
+      legacyShadowConsumers.push(path.relative(repoRoot, sourcePath))
+    }
+  }
+}
+assert.deepEqual(
+  legacyShadowConsumers,
+  [],
+  "component and playground sources must not reference the removed shadow-token namespace",
 )
 
 assert.throws(

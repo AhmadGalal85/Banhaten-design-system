@@ -268,11 +268,11 @@
     "--bh-text-body-xs-regular-letter-spacing",
     "--bh-text-body-xs-regular-line-height",
     "--bh-z-popover",
-    "--shadow-component-default",
-    "--shadow-select-checkbox",
-    "--shadow-select-danger-focus-ring",
-    "--shadow-select-focus-ring",
-    "--shadow-select-menu",
-    "--shadow-select-trigger"
+    "--elevation-component-default",
+    "--elevation-select-checkbox",
+    "--elevation-select-danger-focus-ring",
+    "--elevation-select-focus-ring",
+    "--elevation-select-menu",
+    "--elevation-select-trigger"
   ]
 }

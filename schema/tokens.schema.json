@@ -47,7 +47,7 @@
     },
     "cssContract": {
       "type": "object",
-      "required": ["semanticPrefix", "fontFamily", "fontFamilies", "defaultTheme", "defaultNeutralTheme", "defaultRadius", "shadcnAliases", "shadowTokens"],
+      "required": ["semanticPrefix", "fontFamily", "fontFamilies", "defaultTheme", "defaultNeutralTheme", "defaultRadius", "shadcnAliases", "elevationTokens"],
       "additionalProperties": false,
       "properties": {
         "semanticPrefix": { "type": "string", "minLength": 1 },
@@ -65,7 +65,7 @@
         "defaultTheme": { "type": "string", "minLength": 1 },
         "defaultNeutralTheme": { "type": "string", "minLength": 1 },
         "defaultRadius": { "type": "string", "minLength": 1 },
-        "shadowTokens": { "type": "string" },
+        "elevationTokens": { "type": "string" },
         "shadcnAliases": {
           "type": "object",
           "minProperties": 1,

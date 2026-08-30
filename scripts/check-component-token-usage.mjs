@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 // Enforces the Banhaten invariant: every design value shipped under registry/
-// resolves through a --bh-* / --shadow-* token.
+// resolves through a --bh-* / --elevation-* token.
 //
 // The rule is an allowlist, not a denylist. Anything that looks like a design
 // value — a Tailwind utility carrying a numeric scale, a Tailwind arbitrary
@@ -358,7 +358,7 @@ console.log(
 
 // Every custom property a registry file reads must be defined somewhere the
 // consumer will actually receive — globals.css or a shipped registry file.
-// This covers all --* properties, not just --bh-*/--shadow-*, because the
+// This covers all --* properties, not just --bh-*/--elevation-*, because the
 // expanded tier re-aliases tokens into private namespaces.
 function assertComponentCustomPropertyClosure(sources, failures) {
   const definitions = new Set(

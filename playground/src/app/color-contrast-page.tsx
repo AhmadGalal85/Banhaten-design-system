@@ -249,7 +249,7 @@ function ContrastResultCard({ result }: { result: ContrastAuditResult }) {
     bestSuggestion && bestSuggestion.ratio >= result.threshold
 
   return (
-    <article className="overflow-hidden rounded-[var(--bh-radius-xl-10)] border-[length:var(--bh-border-width-default)] border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)] shadow-[var(--shadow-component-default)]">
+    <article className="overflow-hidden rounded-[var(--bh-radius-xl-10)] border-[length:var(--bh-border-width-default)] border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)] shadow-[var(--elevation-component-default)]">
       <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(16rem,0.72fr)]">
         <div className="grid gap-[var(--bh-space-3xl-16)] p-[var(--bh-space-4xl-20)]">
           <div className="flex flex-wrap items-start justify-between gap-[var(--bh-space-xl-12)]">
@@ -414,7 +414,7 @@ function SummaryCard({
   }[tone]
 
   return (
-    <div className="rounded-[var(--bh-radius-xl-10)] border-[length:var(--bh-border-width-default)] border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)] p-[var(--bh-space-3xl-16)] shadow-[var(--shadow-component-default)]">
+    <div className="rounded-[var(--bh-radius-xl-10)] border-[length:var(--bh-border-width-default)] border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)] p-[var(--bh-space-3xl-16)] shadow-[var(--elevation-component-default)]">
       <p className={`text-[length:var(--bh-text-heading-lg-semibold-font-size)] font-[var(--bh-text-heading-lg-semibold-font-weight)] ${toneClassName}`}>
         {value}
       </p>
@@ -426,7 +426,7 @@ function SummaryCard({
 }
 
 const filterControlClassName =
-  "h-[var(--bh-input-lg-height)] w-full rounded-[var(--bh-input-radius)] border-[length:var(--bh-border-width-default)] border-[var(--bh-border-input)] bg-[var(--bh-interactive-input-default)] px-[var(--bh-input-lg-padding-x)] text-[length:var(--bh-text-body-sm-regular-font-size)] text-[var(--bh-content-default)] outline-none focus-visible:shadow-[var(--shadow-input-focus-ring)]"
+  "h-[var(--bh-input-lg-height)] w-full rounded-[var(--bh-input-radius)] border-[length:var(--bh-border-width-default)] border-[var(--bh-border-input)] bg-[var(--bh-interactive-input-default)] px-[var(--bh-input-lg-padding-x)] text-[length:var(--bh-text-body-sm-regular-font-size)] text-[var(--bh-content-default)] outline-none focus-visible:shadow-[var(--elevation-input-focus-ring)]"
 
 function unique(values: string[]) {
   return [...new Set(values)].sort((a, b) => a.localeCompare(b))

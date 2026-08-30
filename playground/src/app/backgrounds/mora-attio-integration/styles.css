@@ -238,7 +238,7 @@
   border-radius: var(--bh-radius-lg-8);
   background: var(--bh-content-default);
   color: var(--bh-bg-raised);
-  box-shadow: var(--shadow-component-default);
+  box-shadow: var(--elevation-component-default);
 }
 
 .mora-attio-glyph {

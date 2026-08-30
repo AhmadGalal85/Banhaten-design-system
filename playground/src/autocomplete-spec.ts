@@ -93,7 +93,7 @@ export const autocompleteTokenNames = [
   "--bh-content-default",
   "--bh-content-subtle",
   "--bh-content-disabled",
-  "--shadow-input",
-  "--shadow-input-focus-ring",
-  "--shadow-select-menu",
+  "--elevation-input",
+  "--elevation-input-focus-ring",
+  "--elevation-select-menu",
 ]

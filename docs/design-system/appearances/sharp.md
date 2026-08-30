@@ -11,7 +11,7 @@ It should feel structured, architectural, and efficient: square edges, tighter s
 - Radius is zero or nearly zero across most UI.
 - Spacing is tighter than `default`.
 - Borders carry most of the separation work.
-- Shadows are reserved for overlays only.
+- Elevation is reserved for overlays only.
 
 ## Token Direction
 

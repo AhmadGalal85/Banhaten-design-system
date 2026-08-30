@@ -73,18 +73,18 @@ export const inputDirections: {
 
 export const inputShadowSpecs = [
   {
-    token: "--shadow-component-default",
+    token: "--elevation-component-default",
     layers: 2,
     usage:
       "Figma Shadow/component/default: 0 1 2 drop shadow plus bottom inset.",
   },
   {
-    token: "--shadow-input",
+    token: "--elevation-input",
     layers: 3,
     usage: "Input surface: inset border ring stacked above the shared component-default shadow.",
   },
   {
-    token: "--shadow-input-focus-ring",
+    token: "--elevation-input-focus-ring",
     layers: 1,
     usage: "Focused input ring from the Figma focus state.",
   },
@@ -144,7 +144,7 @@ export const inputTokenNames = [
   "--bh-content-muted",
   "--bh-content-disabled",
   "--bh-content-danger-default",
-  "--shadow-component-default",
-  "--shadow-input",
-  "--shadow-input-focus-ring",
+  "--elevation-component-default",
+  "--elevation-input",
+  "--elevation-input-focus-ring",
 ]

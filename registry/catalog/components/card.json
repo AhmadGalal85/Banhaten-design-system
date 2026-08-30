@@ -112,6 +112,6 @@
     "--bh-text-heading-sm-semibold-font-weight",
     "--bh-text-heading-sm-semibold-letter-spacing",
     "--bh-text-heading-sm-semibold-line-height",
-    "--shadow-button-focus"
+    "--elevation-button-focus"
   ]
 }

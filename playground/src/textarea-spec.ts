@@ -34,13 +34,13 @@ export const textareaDirections: {
 
 export const textareaShadowSpecs = [
   {
-    token: "--shadow-component-default",
+    token: "--elevation-component-default",
     layers: 2,
     usage:
       "Figma Shadow/component/default: 0 1 2 drop shadow plus bottom inset.",
   },
   {
-    token: "--shadow-textarea",
+    token: "--elevation-textarea",
     layers: 3,
     usage: "Textarea surface: inset border ring stacked above the shared component-default shadow.",
   },
@@ -87,6 +87,6 @@ export const textareaTokenNames = [
   "--bh-content-muted",
   "--bh-content-disabled",
   "--bh-content-danger-default",
-  "--shadow-component-default",
-  "--shadow-textarea",
+  "--elevation-component-default",
+  "--elevation-textarea",
 ]

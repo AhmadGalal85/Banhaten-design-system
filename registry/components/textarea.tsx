@@ -53,7 +53,7 @@ const textareaSurface = cva(
     "relative flex w-full rounded-[var(--bh-textarea-radius)]",
     "min-h-[var(--bh-textarea-min-height)] p-[var(--bh-textarea-padding)]",
     "transition-[background-color,box-shadow]",
-    "[--bh-textarea-border:var(--bh-border-input)] [--shadow-textarea:inset_0px_0px_0px_var(--bh-border-width-default)_var(--bh-textarea-border,var(--bh-border-input)),var(--shadow-component-default)]",
+    "[--bh-textarea-border:var(--bh-border-input)] [--elevation-textarea:inset_0px_0px_0px_var(--bh-border-width-default)_var(--bh-textarea-border,var(--bh-border-input)),var(--elevation-component-default)]",
     "after:pointer-events-none after:absolute after:inset-[var(--bh-textarea-focus-ring-inset)] after:rounded-[var(--bh-textarea-radius)] after:border-[length:var(--bh-textarea-focus-ring-width)] after:border-[var(--bh-border-focus)] after:opacity-[var(--bh-opacity-0)] after:content-['']",
     "focus-within:after:opacity-[var(--bh-opacity-30)]",
   ],
@@ -65,15 +65,15 @@ const textareaSurface = cva(
       },
       state: {
         placeholder:
-          "bg-[var(--bh-interactive-input-default)] [box-shadow:var(--shadow-textarea)]",
+          "bg-[var(--bh-interactive-input-default)] [box-shadow:var(--elevation-textarea)]",
         filled:
-          "bg-[var(--bh-interactive-input-default)] [box-shadow:var(--shadow-textarea)]",
+          "bg-[var(--bh-interactive-input-default)] [box-shadow:var(--elevation-textarea)]",
         disabled:
           "bg-[var(--bh-interactive-input-disabled)] [box-shadow:inset_0px_0px_0px_var(--bh-border-width-default)_var(--bh-border-disabled)] after:hidden",
       },
       invalid: {
         true:
-          "[--bh-textarea-border:var(--bh-border-danger-strong)] [box-shadow:var(--shadow-textarea)] focus-within:after:hidden",
+          "[--bh-textarea-border:var(--bh-border-danger-strong)] [box-shadow:var(--elevation-textarea)] focus-within:after:hidden",
         false: "",
       },
     },

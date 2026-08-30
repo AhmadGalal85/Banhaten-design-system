@@ -35,8 +35,8 @@ export const datePickerTokenNames = [
   "--bh-control-default",
   "--bh-radius-lg-8",
   "--bh-radius-2xl-12",
-  "--shadow-component-default",
-  "--shadow-input-focus-ring",
+  "--elevation-component-default",
+  "--elevation-input-focus-ring",
 ] as const
 
 export const datePickerUseCases = [

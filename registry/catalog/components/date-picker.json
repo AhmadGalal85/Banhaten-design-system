@@ -163,10 +163,10 @@
     "--bh-date-title-chevron-size",
     "--bh-date-title-height",
     "--bh-date-trigger-border",
+    "--bh-date-trigger-elevation",
     "--bh-date-trigger-height",
     "--bh-date-trigger-icon-size",
     "--bh-date-trigger-icon-slot-size",
-    "--bh-date-trigger-shadow",
     "--bh-date-trigger-width",
     "--bh-icon-stroke-180",
     "--bh-interactive-ghost-hover",
@@ -205,11 +205,11 @@
     "--bh-text-body-md-regular-letter-spacing",
     "--bh-text-body-md-regular-line-height",
     "--bh-z-raised",
-    "--shadow-button-focus",
-    "--shadow-component-default",
-    "--shadow-date-month-year-list",
-    "--shadow-date-surface",
-    "--shadow-date-time-input",
-    "--shadow-input-focus-ring"
+    "--elevation-button-focus",
+    "--elevation-component-default",
+    "--elevation-date-month-year-list",
+    "--elevation-date-surface",
+    "--elevation-date-time-input",
+    "--elevation-input-focus-ring"
   ]
 }

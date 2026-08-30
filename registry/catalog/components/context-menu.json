@@ -88,6 +88,6 @@
     "--bh-text-body-xs-medium-letter-spacing",
     "--bh-text-body-xs-medium-line-height",
     "--bh-z-popover",
-    "--shadow-menu"
+    "--elevation-menu"
   ]
 }

@@ -7,7 +7,7 @@
   border: 1px solid var(--bh-border-subtle);
   border-radius: var(--bh-radius-xl-10);
   background: var(--bh-bg-raised);
-  box-shadow: var(--shadow-component-default);
+  box-shadow: var(--elevation-component-default);
 }
 
 .background-gap-card__header {
@@ -51,7 +51,7 @@
   border-radius: var(--bh-radius-xl-10);
   background: var(--bh-bg-raised);
   padding: var(--bh-space-5xl-24);
-  box-shadow: var(--shadow-component-default);
+  box-shadow: var(--elevation-component-default);
 }
 
 .background-inventory__header p,
@@ -135,7 +135,7 @@
   border: 1px solid var(--bh-border-subtle);
   border-radius: var(--bh-radius-xl-10);
   background: var(--bh-bg-raised);
-  box-shadow: var(--shadow-component-default);
+  box-shadow: var(--elevation-component-default);
 }
 
 .missing-list-card {
@@ -310,7 +310,7 @@
   font-weight: var(--bh-text-body-xs-semibold-font-weight);
   letter-spacing: 0;
   line-height: var(--bh-text-body-xs-semibold-line-height);
-  box-shadow: var(--shadow-component-default);
+  box-shadow: var(--elevation-component-default);
 }
 
 .missing-preview-details {
@@ -383,7 +383,7 @@
   border: 1px solid var(--bh-border-subtle);
   border-radius: var(--bh-radius-xl-10);
   background: var(--bh-bg-raised);
-  box-shadow: var(--shadow-component-default);
+  box-shadow: var(--elevation-component-default);
 }
 
 .background-inventory-section__header {
@@ -432,7 +432,7 @@
   border: 1px solid var(--bh-border-subtle);
   border-radius: var(--bh-radius-xl-10);
   background: var(--bh-bg-raised);
-  box-shadow: var(--shadow-component-default);
+  box-shadow: var(--elevation-component-default);
 }
 
 .background-test-card__header {
@@ -665,7 +665,7 @@
   z-index: 5;
   width: 2px;
   background: var(--bh-bg-raised);
-  box-shadow: 0 0 0 1px var(--bh-border-default), var(--shadow-component-default);
+  box-shadow: 0 0 0 1px var(--bh-border-default), var(--elevation-component-default);
 }
 
 .background-slider-divider span {
@@ -680,7 +680,7 @@
   background:
     linear-gradient(90deg, transparent 12px, var(--bh-content-subtle) 12px 14px, transparent 14px 18px, var(--bh-content-subtle) 18px 20px, transparent 20px),
     var(--bh-bg-raised);
-  box-shadow: var(--shadow-component-default);
+  box-shadow: var(--elevation-component-default);
   transform: translate(-50%, -50%);
 }
 
@@ -696,7 +696,7 @@
 }
 
 .background-slider-frame:focus-within .background-slider-divider span {
-  box-shadow: var(--shadow-button-focus), var(--shadow-component-default);
+  box-shadow: var(--elevation-button-focus), var(--elevation-component-default);
 }
 
 @media (max-width: 900px) {

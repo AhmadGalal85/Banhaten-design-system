@@ -124,7 +124,7 @@
     "--bh-text-body-xs-regular-letter-spacing",
     "--bh-text-body-xs-regular-line-height",
     "--bh-z-popover",
-    "--shadow-button-focus",
-    "--shadow-popover"
+    "--elevation-button-focus",
+    "--elevation-popover"
   ]
 }

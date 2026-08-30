@@ -73,7 +73,7 @@
   background: var(--bh-bg-raised);
   box-shadow:
     inset 0 0 0 1px var(--bh-border-subtle),
-    var(--shadow-component-default);
+    var(--elevation-component-default);
 }
 
 .inference-topbar {
@@ -220,7 +220,7 @@
   border: 1px solid var(--bh-border-subtle);
   border-radius: var(--bh-radius-3xl-16);
   background: var(--bh-bg-raised);
-  box-shadow: var(--shadow-component-default);
+  box-shadow: var(--elevation-component-default);
 }
 
 .inference-panel::after {
@@ -512,7 +512,7 @@
   border-radius: var(--bh-radius-full);
   background: var(--bh-bg-brand-default);
   padding: 2px;
-  box-shadow: var(--shadow-component-default);
+  box-shadow: var(--elevation-component-default);
 }
 
 .inference-switch::after {
@@ -526,7 +526,7 @@
   height: 28px;
   border-radius: var(--bh-radius-full);
   background: var(--bh-bg-always-white);
-  box-shadow: var(--shadow-component-default);
+  box-shadow: var(--elevation-component-default);
 }
 
 .inference-canvas[dir="rtl"] .inference-provider-mark--anthropic svg {

@@ -22,7 +22,7 @@ export default defineBackgroundScenario({
       kind: "layout/composition pattern",
       label: "benefits enrollment screen shell",
       detail:
-        "The full benefits enrollment screen shell, top navigation, progress area, and centered content stage are a local background composition made from Banhaten surfaces, radius, borders, and shadow tokens.",
+        "The full benefits enrollment screen shell, top navigation, progress area, and centered content stage are a local background composition made from Banhaten surfaces, radius, borders, and elevation tokens.",
     },
   ],
   loadImplementation: () =>

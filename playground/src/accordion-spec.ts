@@ -29,5 +29,5 @@ export const accordionTokenNames = [
   "--muted-foreground",
   "--border",
   "--ring",
-  "--shadow-accordion-item",
+  "--elevation-accordion-item",
 ]

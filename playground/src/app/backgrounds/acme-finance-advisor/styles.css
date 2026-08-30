@@ -30,7 +30,7 @@
   height: 675px;
   overflow: hidden;
   background: color-mix(in srgb, var(--bh-bg-subtle) 88%, var(--bh-bg-raised));
-  box-shadow: var(--shadow-component-default);
+  box-shadow: var(--elevation-component-default);
 }
 
 .acme-finance-canvas.is-rtl .acme-shell {
@@ -212,7 +212,7 @@
   border: 1px solid var(--bh-border-subtle);
   border-radius: var(--bh-radius-3xl-16);
   background: var(--bh-bg-raised);
-  box-shadow: var(--shadow-component-default);
+  box-shadow: var(--elevation-component-default);
 }
 
 .acme-report {
@@ -278,7 +278,7 @@
   min-height: 84px;
   box-shadow:
     inset 0 0 0 var(--bh-border-width-default) var(--bh-card-border),
-    var(--shadow-component-default);
+    var(--elevation-component-default);
 }
 
 .acme-kpi-card [data-slot="card-content"] {
@@ -422,7 +422,7 @@
   background: var(--bh-bg-raised);
   box-shadow:
     inset 0 0 0 var(--bh-border-width-default) var(--bh-border-subtle),
-    var(--shadow-component-default);
+    var(--elevation-component-default);
 }
 
 .acme-composer-control {

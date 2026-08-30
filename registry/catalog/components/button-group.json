@@ -137,8 +137,8 @@
     "--bh-text-button-letter-spacing",
     "--bh-text-button-line-height",
     "--bh-z-raised",
-    "--shadow-button-group",
-    "--shadow-button-group-focus",
-    "--shadow-component-default"
+    "--elevation-button-group",
+    "--elevation-button-group-focus",
+    "--elevation-component-default"
   ]
 }

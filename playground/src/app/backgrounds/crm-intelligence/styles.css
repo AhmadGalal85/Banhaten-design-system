@@ -71,7 +71,7 @@
   border: 1px solid var(--crm-missing-border);
   border-radius: var(--bh-radius-3xl-16);
   background: var(--bh-bg-raised);
-  box-shadow: var(--shadow-component-default);
+  box-shadow: var(--elevation-component-default);
 }
 
 .crm-selection-card {
@@ -129,7 +129,7 @@
   border: 1px solid var(--crm-missing-border);
   border-radius: var(--bh-radius-3xl-16);
   background: var(--bh-bg-raised);
-  box-shadow: var(--shadow-component-default);
+  box-shadow: var(--elevation-component-default);
 }
 
 .crm-deal--cropped {
@@ -271,7 +271,7 @@
   border-radius: var(--bh-radius-3xl-16);
   background: var(--bh-bg-raised);
   padding: var(--bh-space-xl-12) var(--bh-space-4xl-20) var(--bh-space-xl-12) var(--bh-space-xl-12);
-  box-shadow: var(--shadow-component-default);
+  box-shadow: var(--elevation-component-default);
 }
 
 .crm-feature-card__media {
@@ -325,7 +325,7 @@
     linear-gradient(var(--bh-border-subtle), var(--bh-border-subtle)) 16px 34px / 62px 4px no-repeat,
     linear-gradient(var(--bh-border-subtle), var(--bh-border-subtle)) 16px 48px / 70px 4px no-repeat,
     var(--bh-bg-raised);
-  box-shadow: var(--shadow-component-default);
+  box-shadow: var(--elevation-component-default);
 }
 
 .crm-feature-card__content {
@@ -357,7 +357,7 @@
   border: 1px solid var(--crm-missing-border-strong);
   border-radius: var(--bh-radius-full);
   background: var(--bh-bg-accent-red-default);
-  box-shadow: var(--shadow-component-default);
+  box-shadow: var(--elevation-component-default);
   cursor: pointer;
 }
 
@@ -369,7 +369,7 @@
   height: 26px;
   border-radius: var(--bh-radius-full);
   background: var(--bh-bg-always-white);
-  box-shadow: var(--shadow-component-default);
+  box-shadow: var(--elevation-component-default);
 }
 
 .crm-switch[data-state="unchecked"] {
@@ -461,7 +461,7 @@
   border: 1px solid var(--crm-missing-border);
   border-radius: var(--bh-radius-xl-10);
   background: var(--bh-bg-raised);
-  box-shadow: var(--shadow-component-default);
+  box-shadow: var(--elevation-component-default);
 }
 
 .crm-checklist-row {
@@ -509,7 +509,7 @@
   border-radius: var(--bh-radius-full);
   background: var(--crm-missing-bg);
   color: var(--crm-missing-content);
-  box-shadow: var(--shadow-component-default);
+  box-shadow: var(--elevation-component-default);
 }
 
 .crm-floating-camera svg {

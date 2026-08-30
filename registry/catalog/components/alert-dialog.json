@@ -114,7 +114,7 @@
     "--bh-text-heading-sm-semibold-letter-spacing",
     "--bh-text-heading-sm-semibold-line-height",
     "--bh-z-overlay",
-    "--shadow-2xl",
-    "--shadow-modal"
+    "--elevation-06",
+    "--elevation-modal"
   ]
 }

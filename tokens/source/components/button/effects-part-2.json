@@ -2,36 +2,36 @@
   "owner": "button",
   "projections": {
     "darkEffects": [
-      "--shadow-button-raised",
-      "--shadow-button-secondary",
-      "--shadow-button-secondary-focus",
-      "--shadow-button-surface"
+      "--elevation-button-raised",
+      "--elevation-button-secondary",
+      "--elevation-button-secondary-focus",
+      "--elevation-button-surface"
     ]
   },
   "values": {
-    "--shadow-button-hover": {
+    "--elevation-button-hover": {
       "type": "alias",
-      "value": "var(--shadow-button-raised)"
+      "value": "var(--elevation-button-raised)"
     },
-    "--shadow-button-raised": {
+    "--elevation-button-raised": {
       "type": "alias",
-      "value": "var(--shadow-component-raised)"
+      "value": "var(--elevation-component-raised)"
     },
-    "--shadow-button-secondary": {
+    "--elevation-button-secondary": {
       "type": "shadow",
-      "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-button-secondary-border, var(--bh-border-default)), var(--shadow-button-surface)"
+      "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-button-secondary-border, var(--bh-border-default)), var(--elevation-button-surface)"
     },
-    "--shadow-button-secondary-focus": {
+    "--elevation-button-secondary-focus": {
       "type": "shadow",
-      "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-button-secondary-focus-border, var(--bh-border-brand-strong)), var(--shadow-button-surface), var(--shadow-button-focus)"
+      "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-button-secondary-focus-border, var(--bh-border-brand-strong)), var(--elevation-button-surface), var(--elevation-button-focus)"
     },
-    "--shadow-button-soft": {
+    "--elevation-button-soft": {
       "type": "shadow",
       "value": "inset 0px 1px 0px 0px rgb(255 255 255 / 0)"
     },
-    "--shadow-button-surface": {
+    "--elevation-button-surface": {
       "type": "alias",
-      "value": "var(--shadow-component-surface)"
+      "value": "var(--elevation-component-surface)"
     }
   }
 }

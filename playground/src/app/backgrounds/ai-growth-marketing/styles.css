@@ -135,7 +135,7 @@
   border: 1px solid var(--bh-border-subtle);
   background: var(--bh-bg-default);
   box-shadow:
-    var(--shadow-component-default),
+    var(--elevation-component-default),
     0 24px 56px color-mix(in srgb, var(--bh-bg-always-dark) 24%, transparent);
 }
 
@@ -515,7 +515,7 @@
   border: 1px solid var(--bh-border-subtle);
   border-radius: var(--bh-radius-lg-8);
   background: color-mix(in srgb, var(--bh-bg-raised) 58%, var(--bh-bg-default) 42%);
-  box-shadow: var(--shadow-component-default);
+  box-shadow: var(--elevation-component-default);
 }
 
 .ai-growth-card--visitors,

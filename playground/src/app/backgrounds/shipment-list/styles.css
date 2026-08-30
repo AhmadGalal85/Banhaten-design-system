@@ -225,7 +225,7 @@
 .shipment-list-add-button {
   background: var(--bh-bg-brand-default);
   color: var(--bh-content-on-brand);
-  box-shadow: var(--shadow-button-raised);
+  box-shadow: var(--elevation-button-raised);
 }
 
 .shipment-list-settings-button svg,
@@ -381,7 +381,7 @@
   border-radius: var(--bh-radius-lg-8);
   background: var(--bh-bg-raised);
   color: var(--bh-content-default);
-  box-shadow: var(--shadow-component-default);
+  box-shadow: var(--elevation-component-default);
 }
 
 .shipment-list-filter-row a {

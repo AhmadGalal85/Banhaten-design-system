@@ -166,7 +166,7 @@ function ThemeCard({
   return (
     <article
       className={cn(
-        "min-w-0 overflow-hidden rounded-[var(--bh-radius-xl-10)] border border-border bg-card text-card-foreground shadow-[var(--shadow-component-default)]",
+        "min-w-0 overflow-hidden rounded-[var(--bh-radius-xl-10)] border border-border bg-card text-card-foreground shadow-[var(--elevation-component-default)]",
         className
       )}
     >
@@ -863,7 +863,7 @@ function MobileQrCard() {
   return (
     <ThemeCard>
       <CardBody className="grid place-items-center text-center">
-        <div className="rounded-[var(--bh-radius-xl-10)] bg-background p-3 shadow-[var(--shadow-sm)]">
+        <div className="rounded-[var(--bh-radius-xl-10)] bg-background p-3 shadow-[var(--elevation-02)]">
           <QrPattern />
         </div>
         <h2 className="mt-5 text-sm font-semibold">Scan to connect your mobile device</h2>
@@ -2030,7 +2030,7 @@ function AnalyticsCard() {
         <div className="relative mt-5">
           <Badge className="absolute start-20 top-1" badgeStyle="solid" color="neutral">+10%</Badge>
           <Sparkline className="h-36" path="M0 80 C38 44 70 20 108 54 C136 78 154 96 186 66 C206 48 224 50 240 48" />
-          <div className="absolute bottom-4 end-8 rounded-full bg-background px-3 py-1 text-[11px] shadow-[var(--shadow-sm)]">
+          <div className="absolute bottom-4 end-8 rounded-full bg-background px-3 py-1 text-[11px] shadow-[var(--elevation-02)]">
             Visitors <strong>237</strong>
           </div>
         </div>

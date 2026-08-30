@@ -11,7 +11,7 @@ It should feel open, approachable, and more polished: a white application backgr
 - Primary actions can be pill-shaped.
 - Panels and cards have visibly larger radius.
 - Spacing is a little more relaxed than `default`.
-- Shadows are soft and optional.
+- Elevation is soft and optional.
 
 ## Token Direction
 

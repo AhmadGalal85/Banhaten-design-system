@@ -4,17 +4,17 @@
     "darkEffects": true
   },
   "values": {
-    "--shadow-social-button": {
+    "--elevation-social-button": {
       "type": "shadow",
-      "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-social-button-border, transparent), var(--shadow-component-default)"
+      "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-social-button-border, transparent), var(--elevation-component-default)"
     },
-    "--shadow-social-button-focus": {
+    "--elevation-social-button-focus": {
       "type": "alias",
-      "value": "var(--shadow-social-button), var(--shadow-component-focus-ring)"
+      "value": "var(--elevation-social-button), var(--elevation-component-focus-ring)"
     },
-    "--shadow-social-button-focus-ring": {
+    "--elevation-social-button-focus-ring": {
       "type": "alias",
-      "value": "var(--shadow-component-focus-ring)"
+      "value": "var(--elevation-component-focus-ring)"
     }
   }
 }

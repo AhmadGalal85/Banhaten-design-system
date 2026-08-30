@@ -48,7 +48,7 @@
   background: var(--bh-bg-subtle);
   padding: var(--bh-space-5xl-24) var(--bh-space-sm-6) var(--bh-space-sm-6);
   box-shadow:
-    var(--shadow-component-default),
+    var(--elevation-component-default),
     0 18px 48px rgb(15 17 20 / 0.08);
 }
 
@@ -73,7 +73,7 @@
   border-radius: var(--bh-radius-5xl-24);
   background: var(--bh-bg-raised);
   padding: var(--bh-space-6xl-32) var(--bh-space-5xl-24) var(--bh-space-5xl-24);
-  box-shadow: var(--shadow-component-default);
+  box-shadow: var(--elevation-component-default);
 }
 
 .refund-conversation-card::after {

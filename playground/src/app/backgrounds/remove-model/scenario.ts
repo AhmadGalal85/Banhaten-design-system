@@ -28,7 +28,7 @@ export default defineBackgroundScenario({
     {
       element: "Destructive confirmation dialog shell",
       mapsTo:
-        "Banhaten ModalSurface with large size, modal surface, border, radius, and shadow tokens",
+        "Banhaten ModalSurface with large size, modal surface, border, radius, and elevation tokens",
       tokenFamilies: "modal, surface, border, radius, shadow",
       status: "approximated",
     },

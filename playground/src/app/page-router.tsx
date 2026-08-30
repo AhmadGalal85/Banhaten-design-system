@@ -208,8 +208,8 @@ const OverviewPage = React.lazy(async () => ({
 const RadiusTokensPage = React.lazy(async () => ({
   default: (await import("./token-pages")).RadiusTokensPage,
 }))
-const ShadowsPage = React.lazy(async () => ({
-  default: (await import("./token-pages")).ShadowsPage,
+const ElevationPage = React.lazy(async () => ({
+  default: (await import("./token-pages")).ElevationPage,
 }))
 const SpacingPage = React.lazy(async () => ({
   default: (await import("./token-pages")).SpacingPage,
@@ -251,7 +251,7 @@ const staticPageRoutes = {
   radius: ({ radiusMode, tokens }) => (
     <RadiusTokensPage activeMode={radiusMode} tokens={tokens} />
   ),
-  shadows: ({ tokens }) => <ShadowsPage tokens={tokens} />,
+  elevation: ({ tokens }) => <ElevationPage tokens={tokens} />,
   themes: ({ brandTheme, tokens }) => (
     <ThemesPage activeTheme={brandTheme} tokens={tokens} />
   ),

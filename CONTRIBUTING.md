@@ -12,7 +12,7 @@ The full check validates schemas, CLI behavior, token generation, token-only com
 
 ## Component rules
 
-- Build component styling from canonical `--bh-*` and `--shadow-*` tokens. Add
+- Build component styling from canonical `--bh-*` and `--elevation-*` tokens. Add
   new values to the appropriate owned fragment under `tokens/source/` before
   using them in component source.
 - Keep product copy, sample dates, and product actions in examples rather than production defaults.

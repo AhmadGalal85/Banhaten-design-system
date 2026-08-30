@@ -2,19 +2,19 @@
   "owner": "date-picker",
   "projections": {
     "darkEffects": [
-      "--shadow-date-surface"
+      "--elevation-date-surface"
     ]
   },
   "values": {
-    "--shadow-date-month-year-list": {
+    "--elevation-date-month-year-list": {
       "type": "shadow",
       "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-border-subtle)"
     },
-    "--shadow-date-surface": {
+    "--elevation-date-surface": {
       "type": "shadow",
-      "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-date-surface-border, var(--bh-border-subtle)), var(--shadow-lg)"
+      "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-date-surface-border, var(--bh-border-subtle)), var(--elevation-04)"
     },
-    "--shadow-date-time-input": {
+    "--elevation-date-time-input": {
       "type": "shadow",
       "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-border-input)"
     }

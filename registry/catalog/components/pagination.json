@@ -94,8 +94,8 @@
     "--bh-pagination-root-gap",
     "--bh-pagination-simple-width",
     "--bh-space-md-8",
-    "--shadow-pagination-active",
-    "--shadow-pagination-control",
-    "--shadow-pagination-focus"
+    "--elevation-pagination-active",
+    "--elevation-pagination-control",
+    "--elevation-pagination-focus"
   ]
 }

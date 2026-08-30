@@ -89,7 +89,7 @@
     "--bh-text-body-sm-regular-font-size",
     "--bh-text-body-sm-regular-line-height",
     "--bh-text-body-xs-regular-font-size",
-    "--shadow-button-raised",
-    "--shadow-component-default"
+    "--elevation-button-raised",
+    "--elevation-component-default"
   ]
 }

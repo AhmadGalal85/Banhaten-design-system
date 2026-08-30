@@ -30,7 +30,7 @@
   background: var(--bh-bg-raised);
   box-shadow:
     inset 0 0 0 1px var(--bh-border-subtle),
-    var(--shadow-component-default);
+    var(--elevation-component-default);
   transform: translateX(8px);
 }
 
@@ -119,7 +119,7 @@
   line-height: var(--bh-text-heading-sm-medium-line-height);
   box-shadow:
     inset 0 0 0 1px var(--bh-border-default),
-    var(--shadow-component-default);
+    var(--elevation-component-default);
 }
 
 .email-person-avatar {
@@ -275,7 +275,7 @@
   line-height: var(--bh-text-heading-sm-medium-line-height);
   box-shadow:
     inset 0 0 0 1px var(--bh-border-default),
-    var(--shadow-component-default);
+    var(--elevation-component-default);
 }
 
 .email-model-chip svg {
@@ -310,7 +310,7 @@
   background: var(--bh-bg-always-dark);
   box-shadow:
     inset 0 0 0 1px rgb(255 255 255 / 0.08),
-    var(--shadow-component-default);
+    var(--elevation-component-default);
 }
 
 .email-send-button {

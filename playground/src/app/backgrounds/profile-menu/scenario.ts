@@ -28,7 +28,7 @@ export default defineBackgroundScenario({
       kind: "token",
       label: "large radius and reflection elevation",
       detail:
-        "The reference uses much larger panel radii, double hairline borders, and a soft floor reflection. Banhaten radius and shadow tokens are used, but the red marks show the missing mega-radius/elevation token set.",
+        "The reference uses much larger panel radii, double hairline borders, and a soft floor reflection. Banhaten radius and elevation tokens are used, but the red marks show the missing mega-radius/elevation token set.",
     },
     {
       id: "reference-icon-family",

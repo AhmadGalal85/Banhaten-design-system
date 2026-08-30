@@ -37,7 +37,7 @@
   border: 1px solid var(--bh-border-subtle);
   border-radius: var(--bh-radius-xl-10);
   background: var(--bh-bg-default);
-  box-shadow: var(--shadow-component-default);
+  box-shadow: var(--elevation-component-default);
   pointer-events: auto;
 }
 
@@ -238,7 +238,7 @@
   border-color: var(--bh-border-subtle);
   background: var(--bh-bg-default);
   color: var(--bh-content-accent-green-strong);
-  box-shadow: var(--shadow-component-default);
+  box-shadow: var(--elevation-component-default);
 }
 
 .debt-main {
@@ -372,7 +372,7 @@
   color: var(--bh-bg-always-white);
   box-shadow:
     inset 0 1px 0 color-mix(in srgb, var(--bh-bg-always-white) 24%, transparent),
-    var(--shadow-component-default);
+    var(--elevation-component-default);
 }
 
 .debt-metrics {
@@ -633,7 +633,7 @@
   border: 1px solid var(--bh-border-subtle);
   border-radius: var(--bh-radius-md-6);
   background: var(--bh-bg-default);
-  box-shadow: var(--shadow-component-default);
+  box-shadow: var(--elevation-component-default);
 }
 
 .debt-strategies {
@@ -767,7 +767,7 @@
   height: var(--bh-space-5xl-24);
   border-radius: var(--bh-radius-full);
   background: var(--bh-bg-default);
-  box-shadow: var(--shadow-component-default);
+  box-shadow: var(--elevation-component-default);
   transform: translateX(18px);
 }
 
@@ -784,7 +784,7 @@
   border: 1px solid var(--bh-border-subtle);
   border-radius: var(--bh-radius-lg-8);
   background: var(--bh-bg-default);
-  box-shadow: var(--shadow-component-default);
+  box-shadow: var(--elevation-component-default);
 }
 
 .debt-impact-card h3 {

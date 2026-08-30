@@ -53,5 +53,5 @@ export const progressSliderTokenNames = [
   "--bh-bg-brand-subtle",
   "--bh-border-brand-subtle",
   "--bh-border-brand-strong",
-  "--shadow-progress-slider-thumb-focus",
+  "--elevation-progress-slider-thumb-focus",
 ]

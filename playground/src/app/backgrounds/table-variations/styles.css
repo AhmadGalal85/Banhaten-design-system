@@ -104,7 +104,7 @@
   border: var(--bh-space-xxxs-1) solid var(--bh-border-subtle);
   border-radius: var(--bh-radius-xl-10);
   background: var(--bh-bg-raised);
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--elevation-02);
 }
 
 .table-variations-card__header {

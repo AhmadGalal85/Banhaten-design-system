@@ -106,7 +106,7 @@ function getToggleStateClassName(state) {
   }
 
   if (state === "focused") {
-    return "shadow-[var(--shadow-social-button-focus-ring)]"
+    return "shadow-[var(--elevation-social-button-focus-ring)]"
   }
 
   return undefined
@@ -249,7 +249,7 @@ function getToggleStateClassName(state: ToggleState) {
   }
 
   if (state === "focused") {
-    return "shadow-[var(--shadow-social-button-focus-ring)]"
+    return "shadow-[var(--elevation-social-button-focus-ring)]"
   }
 
   return undefined

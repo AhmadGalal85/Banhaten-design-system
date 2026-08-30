@@ -94,5 +94,5 @@ export const attributeTokenNames = [
   "--bh-space-6xl-32",
   "--bh-radius-lg-8",
   "--bh-radius-2xl-12",
-  "--shadow-component-default",
+  "--elevation-component-default",
 ]

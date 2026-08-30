@@ -43,7 +43,7 @@ export default defineBackgroundScenario({
       kind: "token",
       label: "large composer radius/elevation",
       detail:
-        "The reference uses a large modal radius and soft oversized elevation. The closest Banhaten radius and shadow tokens are used, and the container stays marked until matching semantic tokens exist.",
+        "The reference uses a large modal radius and soft oversized elevation. The closest Banhaten radius and elevation tokens are used, and the container stays marked until matching semantic tokens exist.",
     },
   ],
   loadImplementation: () =>

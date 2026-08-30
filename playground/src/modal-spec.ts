@@ -143,7 +143,7 @@ export const modalTokenNames = [
   "--bh-text-body-md-regular-font-size",
   "--bh-text-body-md-regular-line-height",
   "--bh-text-body-md-regular-font-weight",
-  "--shadow-component-default",
-  "--shadow-button-focus",
-  "--shadow-button-danger-focus",
+  "--elevation-component-default",
+  "--elevation-button-focus",
+  "--elevation-button-danger-focus",
 ]

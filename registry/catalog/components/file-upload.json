@@ -142,7 +142,7 @@
     "--bh-text-body-xs-regular-font-size",
     "--bh-text-body-xs-regular-line-height",
     "--bh-underline-offset-default",
-    "--shadow-component-default",
-    "--shadow-sm"
+    "--elevation-02",
+    "--elevation-component-default"
   ]
 }

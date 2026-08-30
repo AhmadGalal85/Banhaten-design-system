@@ -52,7 +52,7 @@
   box-shadow:
     0 0 0 2px var(--investor-gap-border),
     0 16px 28px rgb(15 17 20 / 0.045),
-    var(--shadow-component-default);
+    var(--elevation-component-default);
 }
 
 .investor-profile-shell h3 {
@@ -75,7 +75,7 @@
   box-shadow:
     0 0 0 1px var(--investor-gap-border),
     inset 0 0 0 1px var(--bh-border-subtle),
-    var(--shadow-component-default);
+    var(--elevation-component-default);
 }
 
 .investor-profile-card__header {

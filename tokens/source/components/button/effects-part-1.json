@@ -2,26 +2,26 @@
   "owner": "button",
   "projections": {
     "darkEffects": [
-      "--shadow-button-danger-focus",
-      "--shadow-button-focus"
+      "--elevation-button-danger-focus",
+      "--elevation-button-focus"
     ]
   },
   "values": {
-    "--shadow-button": {
+    "--elevation-button": {
       "type": "alias",
-      "value": "var(--shadow-button-raised)"
+      "value": "var(--elevation-button-raised)"
     },
-    "--shadow-button-active": {
+    "--elevation-button-active": {
       "type": "alias",
-      "value": "var(--shadow-button-raised)"
+      "value": "var(--elevation-button-raised)"
     },
-    "--shadow-button-danger-focus": {
+    "--elevation-button-danger-focus": {
       "type": "alias",
-      "value": "var(--shadow-component-danger-focus-ring)"
+      "value": "var(--elevation-component-danger-focus-ring)"
     },
-    "--shadow-button-focus": {
+    "--elevation-button-focus": {
       "type": "alias",
-      "value": "var(--shadow-component-focus-ring)"
+      "value": "var(--elevation-component-focus-ring)"
     }
   }
 }

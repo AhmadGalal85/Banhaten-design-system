@@ -131,7 +131,7 @@ export function App() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <a
-        className="fixed start-4 top-4 z-[var(--bh-z-overlay)] -translate-y-[calc(100%+var(--bh-space-4xl-20))] rounded-[var(--bh-control-default)] bg-[var(--bh-bg-raised)] px-[var(--bh-space-3xl-16)] py-[var(--bh-space-lg-10)] text-sm font-medium text-[var(--bh-content-default)] shadow-[var(--shadow-button-focus)] transition-transform focus:translate-y-0"
+        className="fixed start-4 top-4 z-[var(--bh-z-overlay)] -translate-y-[calc(100%+var(--bh-space-4xl-20))] rounded-[var(--bh-control-default)] bg-[var(--bh-bg-raised)] px-[var(--bh-space-3xl-16)] py-[var(--bh-space-lg-10)] text-sm font-medium text-[var(--bh-content-default)] shadow-[var(--elevation-button-focus)] transition-transform focus:translate-y-0"
         href="#main-content"
       >
         Skip to main content
@@ -193,7 +193,7 @@ export function App() {
               />
               <input
                 aria-label="Search documentation"
-                className="h-9 w-full rounded-[var(--bh-control-default)] border border-border bg-background ps-9 pe-3 text-sm text-foreground outline-none placeholder:text-muted-foreground focus-visible:shadow-[var(--shadow-input-focus-ring)]"
+                className="h-9 w-full rounded-[var(--bh-control-default)] border border-border bg-background ps-9 pe-3 text-sm text-foreground outline-none placeholder:text-muted-foreground focus-visible:shadow-[var(--elevation-input-focus-ring)]"
                 placeholder="Search pages and components"
                 type="search"
                 value={navQuery}
@@ -419,7 +419,7 @@ function DisplaySettingsMenu({
         <div
           aria-labelledby={panelTitleId}
           aria-modal="true"
-          className="fixed inset-x-4 top-14 z-50 max-h-[calc(100vh-var(--bh-space-8xl-64))] w-auto max-w-none overflow-y-auto rounded-[var(--bh-menu-radius)] bg-[var(--bh-menu-bg)] shadow-[var(--shadow-menu)] sm:absolute sm:inset-x-auto sm:end-0 sm:top-[calc(100%+var(--bh-space-xs-4))] sm:max-h-[min(80vh,42rem)] sm:w-[calc(100vw-var(--bh-space-6xl-32))] sm:max-w-[25rem]"
+          className="fixed inset-x-4 top-14 z-50 max-h-[calc(100vh-var(--bh-space-8xl-64))] w-auto max-w-none overflow-y-auto rounded-[var(--bh-menu-radius)] bg-[var(--bh-menu-bg)] shadow-[var(--elevation-menu)] sm:absolute sm:inset-x-auto sm:end-0 sm:top-[calc(100%+var(--bh-space-xs-4))] sm:max-h-[min(80vh,42rem)] sm:w-[calc(100vw-var(--bh-space-6xl-32))] sm:max-w-[25rem]"
           data-display-panel="true"
           id={panelId}
           ref={panelRef}
@@ -753,8 +753,8 @@ function ThemeTile({
       data-previewing={previewed ? "true" : undefined}
       className={
         selected
-          ? "relative grid min-h-14 min-w-0 place-items-center gap-1 rounded-[var(--bh-control-default)] border border-[var(--bh-border-brand-strong)] bg-[var(--bh-bg-brand-subtle)] px-2 py-2 text-center text-xs font-medium text-[var(--bh-content-brand-default)] outline-none transition-[background-color,border-color,box-shadow] focus-visible:shadow-[var(--shadow-button-focus)]"
-          : "relative grid min-h-14 min-w-0 place-items-center gap-1 rounded-[var(--bh-control-default)] border border-[var(--bh-border-default)] bg-[var(--bh-interactive-outlined-default)] px-2 py-2 text-center text-xs font-medium text-[var(--bh-content-default)] outline-none transition-[background-color,border-color,box-shadow] hover:bg-[var(--bh-interactive-outlined-hover)] focus-visible:border-[var(--bh-border-brand-strong)] focus-visible:shadow-[var(--shadow-button-focus)]"
+          ? "relative grid min-h-14 min-w-0 place-items-center gap-1 rounded-[var(--bh-control-default)] border border-[var(--bh-border-brand-strong)] bg-[var(--bh-bg-brand-subtle)] px-2 py-2 text-center text-xs font-medium text-[var(--bh-content-brand-default)] outline-none transition-[background-color,border-color,box-shadow] focus-visible:shadow-[var(--elevation-button-focus)]"
+          : "relative grid min-h-14 min-w-0 place-items-center gap-1 rounded-[var(--bh-control-default)] border border-[var(--bh-border-default)] bg-[var(--bh-interactive-outlined-default)] px-2 py-2 text-center text-xs font-medium text-[var(--bh-content-default)] outline-none transition-[background-color,border-color,box-shadow] hover:bg-[var(--bh-interactive-outlined-hover)] focus-visible:border-[var(--bh-border-brand-strong)] focus-visible:shadow-[var(--elevation-button-focus)]"
       }
       style={
         previewed
@@ -767,7 +767,7 @@ function ThemeTile({
     >
       <span
         aria-hidden="true"
-        className="size-5 rounded-full border border-[var(--bh-border-subtle)] shadow-[var(--shadow-sm)]"
+        className="size-5 rounded-full border border-[var(--bh-border-subtle)] shadow-[var(--elevation-02)]"
         style={{ background: theme.swatch }}
       />
       <span className="w-full truncate">{theme.label}</span>

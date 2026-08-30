@@ -42,7 +42,7 @@ export default defineBackgroundScenario({
       kind: "token",
       label: "audit blur and elevation",
       detail:
-        "The reference has a very soft page blur, faded background table, rounded chrome, and modal elevation. Existing background, radius, border, opacity, and shadow tokens are used, but the exact semantic blur/elevation treatment is missing.",
+        "The reference has a very soft page blur, faded background table, rounded chrome, and modal elevation. Existing background, radius, border, opacity, and elevation tokens are used, but the exact semantic blur/elevation treatment is missing.",
     },
   ],
   loadImplementation: () =>
