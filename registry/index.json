@@ -7512,13 +7512,15 @@
         "controlled active index",
         "controlled value",
         "optional panels",
-        "full-width tabs"
+        "content-hug tabs",
+        "content-safe full-width tabs",
+        "horizontal overflow without label overlap"
       ],
       "rtl": {
         "inheritsDirection": true,
         "keyboard": "Radix receives dir so arrow-key navigation follows the document direction.",
         "textDirection": "Trigger labels use dir=\"auto\" by default for Arabic and English tab labels.",
-        "spacing": "Uses inherited direction and logical inline spacing so underline, segmented, and rounded treatments mirror naturally."
+        "spacing": "Uses inherited direction and logical inline spacing so underline, segmented, and rounded treatments mirror naturally, including horizontal overflow."
       },
       "files": [
         {

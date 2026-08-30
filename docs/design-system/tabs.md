@@ -49,5 +49,6 @@ The component consumes Banhaten semantic tokens and component aliases. Do not ha
 - `sm` segment and rounded tabs are `36px` tall inside a `40px` container.
 - `xs` segment and rounded tabs are `32px` tall inside a `36px` container.
 - `md` underline rows are `56px`; `sm` and `xs` underline rows are `48px`.
-- Full-width tabs stretch equally inside their parent width.
+- Full-width tabs stretch equally while every label fits. Intrinsic label width is the minimum; narrower rows scroll horizontally instead of shrinking triggers beneath their copy.
+- Hug-content tabs keep their intrinsic widths and use the same local horizontal overflow behavior under pressure.
 - RTL uses `dir="rtl"` on the tablist so the active first item appears on the right edge.

@@ -81,13 +81,17 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  min-width: 0;
+  min-inline-size: max-content;
   color: var(--tabs-content-subtle);
   background: transparent;
   font: inherit;
   text-align: start;
   white-space: nowrap;
   cursor: pointer;
+}
+
+.ds-tabs--hug .ds-tabs__tab {
+  flex: 0 0 auto;
 }
 
 .ds-tabs__tab:disabled,

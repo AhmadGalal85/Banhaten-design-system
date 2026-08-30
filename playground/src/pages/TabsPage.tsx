@@ -314,7 +314,7 @@ const tabsAlternatives: DocAlternative[] = [
     id: "full-width",
     title: "Full width",
     description:
-      "`fullWidth` stretches the list to its container and lets every trigger flex to an equal share, for tabs that own a whole panel header.",
+      "`fullWidth` stretches the list and gives triggers equal shares while labels fit. Intrinsic label width wins under pressure, so the list scrolls instead of letting labels overlap.",
     code: fullWidthCode,
     children: (
       <div className="grid w-full gap-6">
