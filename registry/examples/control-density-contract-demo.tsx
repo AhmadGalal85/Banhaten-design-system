@@ -32,7 +32,11 @@ export function ControlDensityContractDemo() {
               hasLabel={false}
               placeholder="Input"
             />
-            <Select density={density} value="Select" />
+            <Select
+              aria-label={`${density} density select`}
+              density={density}
+              value="Select"
+            />
             <DatePicker
               density={density}
               placeholder="Date"
