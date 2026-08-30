@@ -85,6 +85,7 @@
     "--bh-text-heading-md-semibold-line-height"
   ],
   "features": [
-    "Button-owned default-density secondary action styling"
+    "Button-owned default-density secondary action styling",
+    "Breadcrumb-owned icon-slot visibility"
   ]
 }
