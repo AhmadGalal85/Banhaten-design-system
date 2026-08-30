@@ -450,6 +450,7 @@ function FilterContent() {
           ))}
         </div>
         <Select
+          aria-label="Date range"
           className="[--bh-select-width:100%]"
           expandIcon={<ChevronDownIcon aria-hidden="true" />}
           hasLabel={false}
