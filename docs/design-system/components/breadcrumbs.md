@@ -58,6 +58,7 @@ type BreadcrumbsProps = {
 - Item glyphs are 18px square inside 20px slots.
 - Slash and chevron separators are 16px square and should be decorative.
 - LTR chevrons point right; RTL chevrons point left.
+- Each label resolves its own content direction, so an opposing script truncates at its actual end while the trail keeps the inherited layout direction.
 - The icon-only type keeps the same item and separator rhythm but hides visible labels.
 - Do not allow wrapping inside individual breadcrumb labels unless the component has a deliberate collapsed or overflow mode.
 
@@ -171,7 +172,7 @@ Covered source files: `components/expanded/breadcrumbs.css`, `components/expande
 
 ## RTL Rules
 
-This component has no special RTL contract beyond inherited document direction and logical spacing.
+The ordered trail inherits document direction and uses logical spacing. Each independently truncated label uses `dir="auto"`, preserving the identifying start of Latin content in an RTL trail (and Arabic content in an LTR trail) without changing item order, icon placement, or separator mirroring.
 
 <!-- registry-contract:start -->
 ## Registry Contract

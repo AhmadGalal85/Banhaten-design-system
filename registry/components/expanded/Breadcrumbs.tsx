@@ -82,7 +82,7 @@ export function Breadcrumbs({
               <span className="ds-breadcrumbs__icon" aria-hidden={item.icon ? "true" : undefined}>
                 {item.overflow ? <OverflowIcon /> : item.icon}
               </span>
-              <span className={cx("ds-breadcrumbs__label", iconOnly && "ds-breadcrumbs__label--hidden")}>
+              <span className={cx("ds-breadcrumbs__label", iconOnly && "ds-breadcrumbs__label--hidden")} dir="auto">
                 {item.label}
               </span>
             </>

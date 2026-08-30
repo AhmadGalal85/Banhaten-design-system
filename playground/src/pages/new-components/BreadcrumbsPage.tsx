@@ -30,7 +30,10 @@ const longBreadcrumbItems: BreadcrumbItem[] = [
 const rtlBreadcrumbItems: BreadcrumbItem[] = [
   { label: "الرئيسية", href: "#", icon: <BreadcrumbHomeIcon /> },
   { label: "النظام", href: "#", icon: <BreadcrumbFolderIcon /> },
-  { label: "المكونات", current: true },
+  {
+    label: "Maximiliano Alessandro Fernández de la Vega y Santibáñez",
+    current: true,
+  },
 ]
 
 /** Label-only trails keep the measured `ol` box free of nested icon boxes. */
@@ -123,7 +126,10 @@ const overflowCode = `<div className="grid gap-4">
 const rtlCode = `const rtlItems: BreadcrumbItem[] = [
   { label: "الرئيسية", href: "#", icon: <BreadcrumbHomeIcon /> },
   { label: "النظام", href: "#", icon: <BreadcrumbFolderIcon /> },
-  { label: "المكونات", current: true },
+  {
+    label: "Maximiliano Alessandro Fernández de la Vega y Santibáñez",
+    current: true,
+  },
 ]
 
 <div className="grid gap-4">
@@ -301,7 +307,7 @@ const breadcrumbsAlternatives: DocAlternative[] = [
     id: "rtl",
     title: "RTL",
     description:
-      "Arabic content mirrors item order, icon side, and separator direction from `dir` alone, with no per-locale overrides.",
+      "The trail mirrors from `dir`, while each Arabic or Latin label resolves its own content direction and truncates at its actual end.",
     code: rtlCode,
     children: (
       <div className="grid gap-4">

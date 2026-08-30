@@ -19,6 +19,7 @@
   "rtl": {
     "inheritsDirection": true,
     "layout": "The ordered trail follows inherited inline direction, and chevron separators mirror through :dir(rtl).",
+    "textDirection": "Each label uses dir=\"auto\" so Arabic and Latin crumbs resolve independently and truncate at their content end without changing trail order.",
     "semantics": "The root is a named navigation landmark and the final or explicitly current item exposes aria-current=\"page\"."
   },
   "dependencies": {
