@@ -184,7 +184,7 @@ export function App() {
         data-docs-toc={showDocsToc ? "true" : "false"}
       >
         {!isFullCanvas && (
-          <aside className="border-b border-border bg-background px-4 py-4 lg:sticky lg:top-14 lg:h-[calc(100vh-3.5rem)] lg:overflow-y-auto lg:border-b-0 lg:border-e lg:px-6 lg:py-5">
+          <aside className="docs-sidebar-scroll border-b border-border bg-background px-4 py-4 lg:sticky lg:top-14 lg:h-[calc(100vh-3.5rem)] lg:overflow-y-auto lg:border-b-0 lg:border-e lg:px-6 lg:py-5">
             <label className="relative mb-4 block">
               <span className="sr-only">Search documentation</span>
               <SearchIcon
