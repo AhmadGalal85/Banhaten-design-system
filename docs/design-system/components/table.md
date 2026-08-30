@@ -77,7 +77,7 @@ const exampleColumns = [
 ];
 ```
 
-RTL tables reverse the visual column order and align cell content to the end. The selection cell moves to the far right, and the action cell moves to the far left. The row data order should not change.
+RTL tables reverse the visual column order and align cell content to the end. The selection cell moves to the far right, and the action cell moves to the far left. The row data order should not change. An `avatarText` name and caption each resolve their own content direction, so an opposing script truncates at its actual end without changing the avatar layout.
 
 ## Sizing
 
@@ -165,7 +165,7 @@ The item catalog in Figma supports these cell content variants. Code may normali
 | `baseLeading` | Primary label | Medium body label. |
 | `baseRegular` | Standard body text | Regular body label. |
 | `subtle` | Secondary text | Uses subtle content color. |
-| `avatarText` | Person, owner, assignee | Avatar plus label; `lg` may include caption. |
+| `avatarText` | Person, owner, assignee | Avatar plus label; `lg` may include caption. Name and caption resolve direction independently. |
 | `rating` | Star rating | Five 20px stars with full, half, and empty states. |
 | `progress` | Percent completion | 8px track, percent label, mirrored fill in RTL. |
 | `toggle` | Binary row setting | 32px switch in `sm`; preserve native button semantics. |
@@ -413,7 +413,7 @@ Covered source files: `components/expanded/table.css`, `components/expanded/Tabl
 
 ## RTL Rules
 
-This component has no special RTL contract beyond inherited document direction and logical spacing.
+The table layout inherits document direction and uses logical spacing. Within `avatarText`, the independently truncated name and caption use `dir="auto"`; this preserves the identifying start of Latin content in an RTL table (and Arabic content in an LTR table) while the avatar and columns continue to mirror with the table.
 
 <!-- registry-contract:start -->
 ## Registry Contract

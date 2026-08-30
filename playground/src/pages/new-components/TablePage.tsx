@@ -30,6 +30,7 @@ type VariantGroup = {
   description: string
   dir?: TableDirection
   id: string
+  previewStyle?: React.CSSProperties
   rows: VariantRow[]
   title: string
 }
@@ -50,6 +51,11 @@ const compactTableStyle = {
 const fittedTableStyle = {
   "--bh-table-min-width": "0px",
   width: 340,
+} as React.CSSProperties
+
+const mixedDirectionTableStyle = {
+  "--bh-table-min-width": "0px",
+  maxWidth: 560,
 } as React.CSSProperties
 
 const baseVariantColumns: TableColumn<VariantRow>[] = [
@@ -278,8 +284,12 @@ const rtlRows: VariantRow[] = [
   {
     id: "rtl-avatar-text",
     variant: "Avatar + text",
-    example: { type: "avatarText", name: "Nora Ali", caption: "Localization lead" },
-    note: "RTL",
+    example: {
+      type: "avatarText",
+      name: "Maximiliano Alessandro Fernández de la Vega y Santibáñez",
+      caption: "maximiliano.alessandro.fernandez@enterprise-procurement.example.com",
+    },
+    note: "Mixed direction",
   },
   {
     id: "rtl-tags",
@@ -423,8 +433,12 @@ const commerceActionsCode = `const rows: VariantRow[] = [
 <Table columns={baseVariantColumns} rows={rows} />`
 
 const rtlGroupCode = `const rows: VariantRow[] = [
-  { id: "rtl-avatar-text", variant: "Avatar + text", note: "RTL",
-    example: { type: "avatarText", name: "Nora Ali", caption: "Localization lead" } },
+  { id: "rtl-avatar-text", variant: "Avatar + text", note: "Mixed direction",
+    example: {
+      type: "avatarText",
+      name: "Maximiliano Alessandro Fernández de la Vega y Santibáñez",
+      caption: "maximiliano.alessandro.fernandez@enterprise-procurement.example.com",
+    } },
   { id: "rtl-tags", variant: "Tags", note: "Mirrored",
     example: { type: "tags", items: ["Label", "Label", "Label"] } },
   { id: "rtl-progress", variant: "Progress", note: "RTL fill",
@@ -490,9 +504,10 @@ const variantGroups: VariantGroup[] = [
     id: "rtl",
     title: "RTL Mirror",
     description:
-      "The same cell items with dir=\"rtl\": column order, avatar side, progress fill, and action group all mirror without per-locale overrides.",
+      "The same cell items with dir=\"rtl\": layout mirrors while each truncated name and caption resolves its own content direction.",
     code: rtlGroupCode,
     dir: "rtl",
+    previewStyle: mixedDirectionTableStyle,
     rows: rtlRows,
   },
 ]
@@ -987,7 +1002,10 @@ export default function TablePage() {
       description: group.description,
       code: group.code,
       children: (
-        <div className="w-full min-w-0" style={compactTableStyle}>
+        <div
+          className="w-full min-w-0"
+          style={group.previewStyle ?? compactTableStyle}
+        >
           <Table
             columns={group.columns ?? baseVariantColumns}
             dir={group.dir}

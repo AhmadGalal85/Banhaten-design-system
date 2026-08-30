@@ -812,8 +812,8 @@ function renderTableItem(item: TableItem, tableSize: TableSize) {
         <span className="ds-table-avatar-text">
           <Avatar name={item.name} size={tableSize === "lg" ? "md" : "sm"} src={item.src} />
           <span>
-            <strong>{item.name}</strong>
-            {item.caption && <em>{item.caption}</em>}
+            <strong dir="auto">{item.name}</strong>
+            {item.caption && <em dir="auto">{item.caption}</em>}
           </span>
         </span>
       );
