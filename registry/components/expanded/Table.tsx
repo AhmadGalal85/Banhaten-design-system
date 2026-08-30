@@ -139,6 +139,7 @@ export type DataTablePagination = {
   ariaLabel?: string;
   defaultPage?: number;
   manual?: boolean;
+  messages?: PaginationProps["messages"];
   onPageChange?: (page: number) => void;
   page?: number;
   pageSize?: number;
@@ -403,6 +404,9 @@ export function DataTable<Row extends TableRowBase>({
   const displayedRows = paginationConfig?.manual ? processedRows : paginationConfig ? processedRows.slice(startIndex, startIndex + pageSize) : processedRows;
   const visibleFrom = totalRows === 0 ? 0 : startIndex + 1;
   const visibleTo = paginationConfig?.manual ? Math.min(currentPage * pageSize, totalRows) : Math.min(startIndex + displayedRows.length, totalRows);
+  const resultsSummary = paginationConfig
+    ? labels.resultsSummary({ from: visibleFrom, to: visibleTo, total: totalRows })
+    : null;
   const hasHeader = Boolean(title || description || actions.length > 0);
   const hasToolbar = Boolean(searchConfig || filters.length > 0 || selectedRowIds.length > 0 || bulkActions.length > 0);
   const activeBulkActions = selectedRowIds.length > 0 ? bulkActions : [];
@@ -517,20 +521,23 @@ export function DataTable<Row extends TableRowBase>({
 
       {paginationConfig && (
         <footer className="ds-data-table__footer">
-          <ToolbarText>{labels.resultsSummary({ from: visibleFrom, to: visibleTo, total: totalRows })}</ToolbarText>
+          <ToolbarText>{resultsSummary}</ToolbarText>
           <Pagination
             aria-label={
               paginationConfig.ariaLabel ??
+              paginationConfig.messages?.navigation ??
               (typeof title === "string" ? `${title} pagination` : "Table pagination")
             }
             dir={dir}
+            messages={paginationConfig.messages}
             nextDisabled={currentPage >= pageCount}
             onPageChange={setDataTablePage}
             page={currentPage}
             pages={paginationConfig.pages ?? getDataTablePaginationPages(currentPage, pageCount)}
             previousDisabled={currentPage <= 1}
+            caption={resultsSummary}
             showCaption={paginationConfig.showCaption ?? false}
-            summary={labels.resultsSummary({ from: visibleFrom, to: visibleTo, total: totalRows })}
+            summary={resultsSummary}
             type={paginationConfig.type ?? "numeric"}
             variant={paginationConfig.variant ?? "soft"}
           />

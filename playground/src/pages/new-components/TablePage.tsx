@@ -4,6 +4,7 @@ import {
   DataTable,
   Table,
   type DataTableFilter,
+  type DataTableLabels,
   type TableColumn,
   type TableDirection,
   type TableItem,
@@ -11,6 +12,7 @@ import {
   type TableSize,
   type TableSortState,
 } from "@/banban-components/Table"
+import { arabicPaginationMessages } from "@/components/ui/pagination"
 import {
   ComponentDocPage,
   type DocAlternative,
@@ -796,12 +798,39 @@ const dataTableCode = `const filters: DataTableFilter<ProjectDataRow>[] = [
   filters={filters}
   onSelectedRowIdsChange={setSelectedDataRows}
   onSortChange={setDataSort}
-  pagination={{ pageSize: 3 }}
+  pagination={{ pageSize: 3, showCaption: true }}
   rows={dataTableRows}
   search={{ label: "Search projects", placeholder: "Search projects..." }}
   selectedRowIds={selectedDataRows}
   sort={dataSort}
   title="Component Operations"
+/>`
+
+const arabicResultsSummary: DataTableLabels["resultsSummary"] = ({
+  from,
+  to,
+  total,
+}) => `عرض ${from} إلى ${to} من ${total} صفوف`
+
+const localizedDataTableCode = `import { DataTable, type DataTableLabels } from "@/components/ui/expanded/Table"
+import { arabicPaginationMessages } from "@/components/ui/pagination"
+
+const arabicResultsSummary: DataTableLabels["resultsSummary"] = ({ from, to, total }) =>
+  "عرض " + from + " إلى " + to + " من " + total + " صفوف"
+
+<DataTable
+  columns={columns}
+  dir="rtl"
+  labels={{ resultsSummary: arabicResultsSummary }}
+  pagination={{
+    messages: arabicPaginationMessages,
+    pageSize: 3,
+    showCaption: true,
+    type: "simple",
+  }}
+  rows={rows}
+  search={false}
+  title="المشاريع"
 />`
 
 const keyedValuesCode = `import { Table, type TableColumn, type TableRowBase } from "@/components/ui/expanded/Table"
@@ -885,7 +914,7 @@ export default function TablePage() {
       id: "data-table",
       title: "Data table workflow",
       description:
-        "Composed dataset controls for search, filters, sorting, selection, bulk actions, pagination, and empty states.",
+        "Composed dataset controls with a Pagination caption derived from the same measured range as the footer summary.",
       code: dataTableCode,
       children: (
         <div className="w-full min-w-0">
@@ -905,12 +934,37 @@ export default function TablePage() {
             filters={dataFilters}
             onSelectedRowIdsChange={setSelectedDataRows}
             onSortChange={setDataSort}
-            pagination={{ pageSize: 3 }}
+            pagination={{ pageSize: 3, showCaption: true }}
             rows={dataTableRows}
             search={{ label: "Search projects", placeholder: "Search projects..." }}
             selectedRowIds={selectedDataRows}
             sort={dataSort}
             title="Component Operations"
+          />
+        </div>
+      ),
+    },
+    {
+      id: "localized-data-table",
+      title: "Localized pagination",
+      description:
+        "Direction and language stay independent: the Pagination message catalog localizes controls and accessible names, while the DataTable results formatter owns the measured row count.",
+      code: localizedDataTableCode,
+      children: (
+        <div className="w-full min-w-0">
+          <DataTable
+            columns={densityColumns}
+            dir="rtl"
+            labels={{ resultsSummary: arabicResultsSummary }}
+            pagination={{
+              messages: arabicPaginationMessages,
+              pageSize: 3,
+              showCaption: true,
+              type: "simple",
+            }}
+            rows={dataTableRows}
+            search={false}
+            title="المشاريع"
           />
         </div>
       ),

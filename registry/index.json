@@ -7014,7 +7014,9 @@
         "--elevation-component-focus-ring"
       ],
       "features": [
-        "safe row-key cell fallback"
+        "safe row-key cell fallback",
+        "measured DataTable pagination captions",
+        "explicit DataTable pagination message catalogs"
       ]
     },
     "empty-state": {
