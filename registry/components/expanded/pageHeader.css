@@ -1,22 +1,16 @@
 .ds-page-header {
-  --page-header-border-default: var(--bh-border-default);
   --page-header-content-brand: var(--bh-content-brand-default);
   --page-header-content-default: var(--bh-content-default);
   --page-header-content-heading: var(--bh-content-default);
   --page-header-content-muted: var(--bh-content-muted);
   --page-header-content-subtle: var(--bh-content-subtle);
-  --page-header-interactive-secondary: var(--bh-interactive-secondary-default);
-  --page-header-interactive-secondary-hover: var(--bh-bg-raised);
-  --page-header-control-radius: var(--bh-control-default);
   --page-header-space-xs: var(--bh-space-xs-4);
   --page-header-space-md: var(--bh-space-md-8);
   --page-header-space-lg: var(--bh-space-lg-10);
-  --page-header-space-xl: var(--bh-space-xl-12);
   --page-header-space-2xl: var(--bh-space-2xl-14);
   --page-header-space-3xl: var(--bh-space-3xl-16);
   --page-header-space-4xl: var(--bh-space-4xl-20);
   --page-header-space-7xl: var(--bh-space-7xl-40);
-  --page-header-action-height: calc(var(--bh-space-6xl-32) + var(--bh-space-xs-4));
 
   box-sizing: border-box;
   width: 100%;
@@ -42,12 +36,8 @@
   margin: 0;
 }
 
-.ds-page-header button,
-.ds-page-header a {
+.ds-page-header__breadcrumbs a {
   font: inherit;
-}
-
-.ds-page-header a {
   color: inherit;
   text-decoration: none;
 }
@@ -200,35 +190,6 @@
   gap: var(--page-header-space-md);
 }
 
-.ds-page-header__action {
-  min-width: 0;
-  height: var(--page-header-action-height);
-  border: var(--bh-space-xxxs-1) solid var(--page-header-border-default);
-  border-radius: var(--page-header-control-radius);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0 var(--page-header-space-xl);
-  background: var(--page-header-interactive-secondary);
-  box-shadow: var(--elevation-button-secondary);
-  color: var(--page-header-content-default);
-  cursor: pointer;
-  font-size: var(--bh-text-body-md-medium-font-size);
-  font-weight: var(--bh-text-body-md-medium-font-weight);
-  line-height: var(--bh-text-body-md-medium-line-height);
-  white-space: nowrap;
-}
-
-.ds-page-header__action:hover {
-  background: var(--page-header-interactive-secondary-hover);
-}
-
-.ds-page-header__action:disabled {
-  cursor: not-allowed;
-  opacity: var(--bh-opacity-muted);
-}
-
-.ds-page-header__action:focus-visible,
 .ds-page-header__breadcrumbs a:focus-visible {
   outline: var(--bh-focus-ring-width) solid var(--page-header-content-brand);
   outline-offset: var(--bh-space-xxs-2);

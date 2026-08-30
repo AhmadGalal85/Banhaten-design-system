@@ -113,7 +113,7 @@ const actionsCode = `<PageHeader
     { disabled: true, label: "Publish" },
   ]}
   breadcrumbs={false}
-  description="Actions render as links when given an href and stay in the flow when disabled."
+  description="Actions reuse the default-density secondary Button contract, render as links when given an href, and stay in the flow when disabled."
   dir="ltr"
   tabs={false}
   title="Actions"
@@ -256,7 +256,7 @@ const pageHeaderAlternatives: DocAlternative[] = [
     id: "actions",
     title: "Actions",
     description:
-      "Actions accept an `href` to render as links, an `ariaLabel` for icon-thin labels, and `disabled` for unavailable operations.",
+      "Every action uses Button's default-density `secondary` visual contract. Actions accept an `href` to render as links, an `ariaLabel` for icon-thin labels, and `disabled` for unavailable operations.",
     code: actionsCode,
     children: (
       <PageHeader
@@ -266,7 +266,7 @@ const pageHeaderAlternatives: DocAlternative[] = [
           { disabled: true, label: "Publish" },
         ]}
         breadcrumbs={false}
-        description="Actions render as links when given an href and stay in the flow when disabled."
+        description="Actions reuse the default-density secondary Button contract, render as links when given an href, and stay in the flow when disabled."
         dir="ltr"
         headingLevel={4}
         tabs={false}

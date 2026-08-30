@@ -48,12 +48,19 @@ function HomeIcon() {
 }
 
 function Action({ action }: { action: PageHeaderAction }) {
-  const className = "ds-page-header__action";
-  const label = <span>{action.label}</span>;
+  const label = (
+    <span
+      className="min-w-0 px-[var(--bh-button-label-padding-x)]"
+      data-slot="button-label"
+      dir="auto"
+    >
+      {action.label}
+    </span>
+  );
 
   if (action.href) {
     return (
-      <Button asChild className={className} variant="secondary">
+      <Button asChild density="default" variant="secondary">
         <a
           aria-disabled={action.disabled || undefined}
           aria-label={action.ariaLabel}
@@ -76,9 +83,9 @@ function Action({ action }: { action: PageHeaderAction }) {
   return (
     <Button
       aria-label={action.ariaLabel}
-      className={className}
       disabled={action.disabled}
       onClick={action.onClick}
+      density="default"
       type="button"
       variant="secondary"
     >
