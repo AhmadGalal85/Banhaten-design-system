@@ -14,6 +14,7 @@ import {
   InboxIcon,
   KeyRoundIcon,
   LayoutGridIcon,
+  LogOutIcon,
   MoreHorizontalIcon,
   PaletteIcon,
   PlusIcon,
@@ -21,6 +22,7 @@ import {
   SlidersHorizontalIcon,
   SparklesIcon,
   TestTube2Icon,
+  UserRoundIcon,
   UsersIcon,
   WrenchIcon,
   ZapIcon,
@@ -31,6 +33,17 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
+import {
+  MenuContent,
+  MenuItem as AccountMenuItem,
+  MenuItemIcon,
+  MenuItemText,
+  MenuItemTitle,
+  MenuPortal,
+  MenuRoot,
+  MenuSeparator,
+  MenuTrigger,
+} from "@/components/ui/menu"
 import {
   Sidebar,
   SidebarBody,
@@ -57,9 +70,29 @@ import {
 type MenuVariant = "default" | "avatar" | "level2" | "level2-line"
 type MenuState = "default" | "hover" | "active" | "focus"
 
-const previewHeight = "h-[600px]"
+const previewHeight = "h-[var(--bh-sidebar-min-height)]"
+const previewCanvasWidth =
+  "max-w-[calc(var(--bh-sidebar-width)_+_var(--bh-sidebar-width))]"
 
-const baseCode = `import { BarChart3Icon, CreditCardIcon, LayoutGridIcon } from "lucide-react"
+const baseCode = `import {
+  BarChart3Icon,
+  CreditCardIcon,
+  LayoutGridIcon,
+  MoreHorizontalIcon,
+  SettingsIcon,
+  UserRoundIcon,
+} from "lucide-react"
+
+import {
+  MenuContent,
+  MenuItem,
+  MenuItemIcon,
+  MenuItemText,
+  MenuItemTitle,
+  MenuPortal,
+  MenuRoot,
+  MenuTrigger,
+} from "@/components/ui/menu"
 
 import {
   Sidebar,
@@ -79,7 +112,7 @@ import {
 
 export function WorkspaceSidebar() {
   return (
-    <SidebarProvider className="h-[600px]">
+    <SidebarProvider className="h-[var(--bh-sidebar-min-height)]">
       <Sidebar>
         <SidebarHeader>
           <SidebarHeaderWorkspaceSwitch
@@ -111,19 +144,41 @@ export function WorkspaceSidebar() {
           </SidebarGroup>
         </SidebarBody>
         <SidebarFooter>
-          <SidebarFooterUser avatar={<Avatar />} name="Olivia Rhye" supportText="olivia@acme.com" />
+          <MenuRoot>
+            <MenuTrigger asChild>
+              <SidebarFooterUser
+                avatar={<Avatar />}
+                name="Olivia Rhye"
+                supportText="olivia@acme.com"
+                trailingIcon={<MoreHorizontalIcon />}
+              />
+            </MenuTrigger>
+            <MenuPortal>
+              <MenuContent align="end" side="right" sideOffset={8} width="default">
+                <MenuItem>
+                  <MenuItemIcon><UserRoundIcon /></MenuItemIcon>
+                  <MenuItemText><MenuItemTitle>View profile</MenuItemTitle></MenuItemText>
+                </MenuItem>
+                <MenuItem>
+                  <MenuItemIcon><SettingsIcon /></MenuItemIcon>
+                  <MenuItemText><MenuItemTitle>Account settings</MenuItemTitle></MenuItemText>
+                </MenuItem>
+              </MenuContent>
+            </MenuPortal>
+          </MenuRoot>
         </SidebarFooter>
       </Sidebar>
     </SidebarProvider>
   )
 }`
 
-const collapsedCode = `<SidebarProvider className="h-[600px]" defaultCollapsed>
+const collapsedCode = `<SidebarProvider className="h-[var(--bh-sidebar-min-height)]" defaultCollapsed>
   <WorkspaceNavigationSidebar />
 </SidebarProvider>
 
 // Brand, workspace, menu, avatar, and footer controls all resolve to the
-// Figma 48px rail. Nested rows and labels unmount; menu labels become tooltips.`
+// Figma 48px rail. Hover or focus the avatar to reveal the user's identity;
+// click it to open the account menu.`
 
 const nestedCode = `<SidebarMenuItem>
   <SidebarMenuButton icon={<CreditCardIcon />}>Transactions</SidebarMenuButton>
@@ -232,7 +287,7 @@ const controlledCode = `export function ControlledSidebar() {
     <SidebarProvider
       collapsed={collapsed}
       onCollapsedChange={setCollapsed}
-      className="h-[420px]"
+      className="h-[var(--bh-sidebar-min-height)]"
     >
       <Sidebar>
         <SidebarHeader>
@@ -244,14 +299,14 @@ const controlledCode = `export function ControlledSidebar() {
   )
 }`
 
-const rtlCode = `<SidebarProvider className="flex h-[440px]" dir="rtl">
-  <SidebarInset>محتوى التطبيق</SidebarInset>
-  <Sidebar side="end">
+const rtlCode = `<SidebarProvider className="flex h-[var(--bh-sidebar-min-height)]" dir="rtl">
+  <Sidebar side="start">
     <SidebarHeader>
       <SidebarHeaderBrand brand="بنهاتن" />
     </SidebarHeader>
     {/* Logical padding, borders, placement, and chevrons mirror. */}
   </Sidebar>
+  <SidebarInset>محتوى التطبيق</SidebarInset>
 </SidebarProvider>`
 
 export function SidebarPage() {
@@ -259,19 +314,12 @@ export function SidebarPage() {
     <ComponentDocPage
       componentId="sidebar"
       title="Sidebar"
-      description="The complete Figma sidebar system: 280px expanded and 48px collapsed shells, brand and workspace headers, search, action and card treatments, menu slots, avatar and nested rows, group actions, tree navigation, footers, tooltips, controlled state, logical placement, and RTL."
+      description="The complete Figma sidebar system: a 900px minimum-height shell, staged motion between 280px expanded and 48px collapsed widths, brand and workspace headers, search, action and card treatments, menu slots, avatar and nested rows, account hover previews, selectable user menus, group actions, tree navigation, tooltips, controlled state, logical placement, and RTL."
       base={{
-        children: (
-          <div
-            className="border-y border-s border-[var(--bh-sidebar-border)]"
-            data-sidebar-visual="base"
-          >
-            <WorkspaceNavigationSidebar />
-          </div>
-        ),
+        children: <WorkspaceNavigationSidebar />,
         code: baseCode,
         description:
-          "The canonical expanded workspace composition from the Figma examples: action header, default menu rows, a line-guided Level 2 submenu, and a supporting-text user footer.",
+          "The canonical expanded workspace composition from the Figma examples: action header, default menu rows, a line-guided Level 2 submenu, and a selectable account footer.",
       }}
       anatomy={{
         description:
@@ -349,9 +397,9 @@ export function SidebarPage() {
 const sidebarAlternatives: DocAlternative[] = [
   {
     id: "collapsed",
-    title: "Expanded and collapsed shells",
+    title: "Expanded, collapsed, and account states",
     description:
-      "The shell contracts from 280px to the Figma 48px rail. Header and footer controls adopt their compact treatment, labels and nested rows unmount, and each remaining icon receives a tooltip.",
+      "The shell contracts from 280px to the Figma 48px rail with tokenized easing, stable icon tracks, staged labels, and reduced-motion support. Hover or focus the avatar to reveal name and email, then click it to open the selectable account menu. Other rail icons keep their tooltips.",
     code: collapsedCode,
     children: (
       <SidebarPair>
@@ -434,7 +482,15 @@ const sidebarAlternatives: DocAlternative[] = [
     description:
       "Tree groups add a 28px hierarchy row, four indentation levels, expanded and leaf semantics, active selection, and logical chevrons for project and file browsers.",
     code: treeCode,
-    children: <TreeNavigationSidebar />,
+    children: (
+      <div
+        className={`mx-auto flex w-full ${previewCanvasWidth} self-stretch items-start justify-start`}
+        data-sidebar-preview-alignment="start"
+        data-sidebar-preview-placement="centered-canvas"
+      >
+        <TreeNavigationSidebar />
+      </div>
+    ),
   },
   {
     id: "controlled",
@@ -445,12 +501,12 @@ const sidebarAlternatives: DocAlternative[] = [
     children: <ControlledSidebarExample />,
   },
   {
-    id: "rtl-end",
-    title: "RTL and logical end placement",
+    id: "rtl-start",
+    title: "RTL and logical start placement",
     description:
-      "Logical inline padding, borders, placement, labels, submenu guides, and directional glyphs mirror when dir is RTL; side=end keeps the sidebar on the reading-end edge.",
+      "Logical inline padding, borders, placement, labels, submenu guides, and directional glyphs mirror when dir is RTL; side=start keeps the sidebar on the right reading-start edge.",
     code: rtlCode,
-    children: <RtlEndSidebar />,
+    children: <RtlStartSidebar />,
   },
 ]
 
@@ -460,73 +516,150 @@ function WorkspaceNavigationSidebar({
   collapsed?: boolean
 }) {
   return (
-    <SidebarProvider
-      className={`${previewHeight} shrink-0`}
-      defaultCollapsed={collapsed}
-    >
-      <Sidebar data-figma-example="workspace-navigation">
-        <SidebarHeader>
-          <SidebarHeaderWorkspaceSwitch
-            image={<WorkspaceImage />}
-            label="Acme Inc"
-          />
-        </SidebarHeader>
-        <SidebarBody>
-          <SidebarGroup>
-            <SidebarMenu>
-              <MenuItem icon={<LayoutGridIcon />} label="Overview" />
-              <MenuItem icon={<BarChart3Icon />} label="Reports" />
-              <SidebarMenuItem>
-                <SidebarMenuButton
-                  icon={<CreditCardIcon />}
-                  supportText="⌘2"
-                >
-                  Transactions
-                </SidebarMenuButton>
-                <SidebarMenuSub>
-                  <SidebarMenuItem>
-                    <SidebarMenuSubButton showLine>
-                      Payments
-                    </SidebarMenuSubButton>
-                  </SidebarMenuItem>
-                  <SidebarMenuItem>
-                    <SidebarMenuSubButton active showLine>
-                      Refunds
-                    </SidebarMenuSubButton>
-                  </SidebarMenuItem>
-                  <SidebarMenuItem>
-                    <SidebarMenuSubButton showLine>
-                      Payouts
-                    </SidebarMenuSubButton>
-                  </SidebarMenuItem>
-                </SidebarMenuSub>
-              </SidebarMenuItem>
-              <MenuItem icon={<UsersIcon />} label="Customers" />
-              <MenuItem
-                badge={<SidebarMenuBadge>8</SidebarMenuBadge>}
-                icon={<InboxIcon />}
-                label="Inbox"
-              />
-              <MenuItem icon={<SlidersHorizontalIcon />} label="Settings" />
-            </SidebarMenu>
-          </SidebarGroup>
-        </SidebarBody>
-        <SidebarFooter>
+    <SidebarPreviewShell>
+      <SidebarProvider
+        className={`${previewHeight} shrink-0`}
+        defaultCollapsed={collapsed}
+      >
+        <Sidebar data-figma-example="workspace-navigation">
+          <SidebarHeader>
+            <SidebarHeaderWorkspaceSwitch
+              image={<WorkspaceImage />}
+              label="Acme Inc"
+            />
+          </SidebarHeader>
+          <SidebarBody>
+            <SidebarGroup>
+              <SidebarMenu>
+                <MenuItem icon={<LayoutGridIcon />} label="Overview" />
+                <MenuItem icon={<BarChart3Icon />} label="Reports" />
+                <SidebarMenuItem>
+                  <SidebarMenuButton
+                    icon={<CreditCardIcon />}
+                    supportText="⌘2"
+                  >
+                    Transactions
+                  </SidebarMenuButton>
+                  <SidebarMenuSub>
+                    <SidebarMenuItem>
+                      <SidebarMenuSubButton showLine>
+                        Payments
+                      </SidebarMenuSubButton>
+                    </SidebarMenuItem>
+                    <SidebarMenuItem>
+                      <SidebarMenuSubButton active showLine>
+                        Refunds
+                      </SidebarMenuSubButton>
+                    </SidebarMenuItem>
+                    <SidebarMenuItem>
+                      <SidebarMenuSubButton showLine>
+                        Payouts
+                      </SidebarMenuSubButton>
+                    </SidebarMenuItem>
+                  </SidebarMenuSub>
+                </SidebarMenuItem>
+                <MenuItem icon={<UsersIcon />} label="Customers" />
+                <MenuItem
+                  badge={<SidebarMenuBadge>8</SidebarMenuBadge>}
+                  icon={<InboxIcon />}
+                  label="Inbox"
+                />
+                <MenuItem icon={<SlidersHorizontalIcon />} label="Settings" />
+              </SidebarMenu>
+            </SidebarGroup>
+          </SidebarBody>
+          <SidebarFooter>
+            <SidebarAccountMenu
+              avatar={<UserAvatar name="Olivia Rhye" />}
+              name="Olivia Rhye"
+              supportText="olivia@acme.com"
+            />
+          </SidebarFooter>
+        </Sidebar>
+      </SidebarProvider>
+    </SidebarPreviewShell>
+  )
+}
+
+function SidebarAccountMenu({
+  avatar,
+  name,
+  supportText,
+}: {
+  avatar: React.ReactNode
+  name: string
+  supportText: string
+}) {
+  const [lastAction, setLastAction] = React.useState<string>()
+
+  return (
+    <>
+      <MenuRoot>
+        <MenuTrigger asChild>
           <SidebarFooterUser
-            avatar={<UserAvatar name="Olivia Rhye" />}
-            name="Olivia Rhye"
-            supportText="olivia@acme.com"
+            avatar={avatar}
+            name={name}
+            supportText={supportText}
+            trailingIcon={<MoreHorizontalIcon />}
           />
-        </SidebarFooter>
-      </Sidebar>
-    </SidebarProvider>
+        </MenuTrigger>
+        <MenuPortal>
+          <MenuContent
+            align="end"
+            aria-label={`Account menu for ${name}`}
+            data-account-menu="true"
+            side="right"
+            sideOffset={8}
+            width="default"
+          >
+            <AccountMenuItem onSelect={() => setLastAction("View profile")}>
+              <MenuItemIcon>
+                <UserRoundIcon />
+              </MenuItemIcon>
+              <MenuItemText>
+                <MenuItemTitle>View profile</MenuItemTitle>
+              </MenuItemText>
+            </AccountMenuItem>
+            <AccountMenuItem onSelect={() => setLastAction("Account settings")}>
+              <MenuItemIcon>
+                <SettingsIcon />
+              </MenuItemIcon>
+              <MenuItemText>
+                <MenuItemTitle>Account settings</MenuItemTitle>
+              </MenuItemText>
+            </AccountMenuItem>
+            <AccountMenuItem onSelect={() => setLastAction("Appearance")}>
+              <MenuItemIcon>
+                <PaletteIcon />
+              </MenuItemIcon>
+              <MenuItemText>
+                <MenuItemTitle>Appearance</MenuItemTitle>
+              </MenuItemText>
+            </AccountMenuItem>
+            <MenuSeparator />
+            <AccountMenuItem onSelect={() => setLastAction("Sign out")}>
+              <MenuItemIcon>
+                <LogOutIcon />
+              </MenuItemIcon>
+              <MenuItemText>
+                <MenuItemTitle>Sign out</MenuItemTitle>
+              </MenuItemText>
+            </AccountMenuItem>
+          </MenuContent>
+        </MenuPortal>
+      </MenuRoot>
+      <span aria-live="polite" className="sr-only">
+        {lastAction ? `${lastAction} selected` : null}
+      </span>
+    </>
   )
 }
 
 function NestedNavigationSidebar({ showLine }: { showLine: boolean }) {
   return (
-    <SidebarProvider className="h-[430px] shrink-0">
-      <Sidebar>
+    <SidebarPreviewShell>
+      <SidebarProvider className={`${previewHeight} shrink-0`}>
+        <Sidebar>
         <SidebarHeader>
           <SidebarHeaderWorkspaceSwitch
             image={<WorkspaceImage />}
@@ -570,18 +703,20 @@ function NestedNavigationSidebar({ showLine }: { showLine: boolean }) {
             variant="default"
           />
         </SidebarFooter>
-      </Sidebar>
-    </SidebarProvider>
+        </Sidebar>
+      </SidebarProvider>
+    </SidebarPreviewShell>
   )
 }
 
 function BrandSearchSidebar({ collapsed = false }: { collapsed?: boolean }) {
   return (
-    <SidebarProvider
-      className={`${previewHeight} shrink-0`}
-      defaultCollapsed={collapsed}
-    >
-      <Sidebar data-figma-example="brand-search">
+    <SidebarPreviewShell>
+      <SidebarProvider
+        className={`${previewHeight} shrink-0`}
+        defaultCollapsed={collapsed}
+      >
+        <Sidebar data-figma-example="brand-search">
         <SidebarHeader>
           <SidebarHeaderBrand
             brand="Banhaten"
@@ -643,8 +778,9 @@ function BrandSearchSidebar({ collapsed = false }: { collapsed?: boolean }) {
             supportText="ahmad@banhaten.com"
           />
         </SidebarFooter>
-      </Sidebar>
-    </SidebarProvider>
+        </Sidebar>
+      </SidebarProvider>
+    </SidebarPreviewShell>
   )
 }
 
@@ -654,11 +790,12 @@ function WorkspaceWithoutHeaderSearchSidebar({
   collapsed?: boolean
 }) {
   return (
-    <SidebarProvider
-      className="h-[500px] shrink-0"
-      defaultCollapsed={collapsed}
-    >
-      <Sidebar>
+    <SidebarPreviewShell>
+      <SidebarProvider
+        className={`${previewHeight} shrink-0`}
+        defaultCollapsed={collapsed}
+      >
+        <Sidebar>
         <SidebarHeader>
           <SidebarHeaderWorkspaceSwitch
             image={<WorkspaceImage />}
@@ -712,8 +849,9 @@ function WorkspaceWithoutHeaderSearchSidebar({
             variant="default"
           />
         </SidebarFooter>
-      </Sidebar>
-    </SidebarProvider>
+        </Sidebar>
+      </SidebarProvider>
+    </SidebarPreviewShell>
   )
 }
 
@@ -730,11 +868,12 @@ function GroupedBrandSidebar({ collapsed = false }: { collapsed?: boolean }) {
   )
 
   return (
-    <SidebarProvider
-      className={`${previewHeight} shrink-0`}
-      defaultCollapsed={collapsed}
-    >
-      <Sidebar>
+    <SidebarPreviewShell>
+      <SidebarProvider
+        className={`${previewHeight} shrink-0`}
+        defaultCollapsed={collapsed}
+      >
+        <Sidebar>
         <SidebarHeader>
           <SidebarHeaderBrand
             brand="Banhaten"
@@ -793,8 +932,9 @@ function GroupedBrandSidebar({ collapsed = false }: { collapsed?: boolean }) {
             <MenuItem icon={<SettingsIcon />} label="Settings" />
           </SidebarMenu>
         </SidebarFooter>
-      </Sidebar>
-    </SidebarProvider>
+        </Sidebar>
+      </SidebarProvider>
+    </SidebarPreviewShell>
   )
 }
 
@@ -823,12 +963,13 @@ function HeaderFooterPreview({
   headerVariant: "actions" | "card"
 }) {
   return (
-    <div className="grid min-w-0 place-items-center rounded-[var(--bh-radius-lg-8)] bg-[var(--bh-bg-subtle)] p-[var(--bh-space-xl-12)]">
-      <SidebarProvider
-        className="h-[var(--bh-space-19xl-384)] shrink-0"
-        defaultCollapsed={collapsed}
-      >
-        <Sidebar>
+    <div className="grid min-w-0 place-items-center">
+      <SidebarPreviewShell>
+        <SidebarProvider
+          className={`${previewHeight} shrink-0`}
+          defaultCollapsed={collapsed}
+        >
+          <Sidebar>
           <SidebarHeader>
             <SidebarHeaderWorkspaceSwitch
               image={<WorkspaceImage />}
@@ -853,8 +994,9 @@ function HeaderFooterPreview({
               variant={footerVariant}
             />
           </SidebarFooter>
-        </Sidebar>
-      </SidebarProvider>
+          </Sidebar>
+        </SidebarProvider>
+      </SidebarPreviewShell>
     </div>
   )
 }
@@ -916,8 +1058,9 @@ function MenuVariantStateMatrix() {
 
 function TreeNavigationSidebar() {
   return (
-    <SidebarProvider className="h-[610px] shrink-0">
-      <Sidebar data-figma-example="tree-navigation">
+    <SidebarPreviewShell>
+      <SidebarProvider className={`${previewHeight} shrink-0`}>
+        <Sidebar data-figma-example="tree-navigation">
         <SidebarHeader>
           <SidebarHeaderBrand
             brand="Banhaten"
@@ -986,8 +1129,9 @@ function TreeNavigationSidebar() {
             <MenuItem icon={<SettingsIcon />} label="Settings" />
           </SidebarMenu>
         </SidebarFooter>
-      </Sidebar>
-    </SidebarProvider>
+        </Sidebar>
+      </SidebarProvider>
+    </SidebarPreviewShell>
   )
 }
 
@@ -1009,13 +1153,18 @@ function ControlledSidebarExample() {
           {collapsed ? "Expand" : "Collapse"}
         </Button>
       </div>
-      <div className="grid place-items-center rounded-[var(--bh-radius-lg-8)] bg-[var(--bh-bg-subtle)] p-[var(--bh-space-xl-12)]">
-        <SidebarProvider
-          className="h-[420px] shrink-0"
-          collapsed={collapsed}
-          onCollapsedChange={setCollapsed}
-        >
-          <Sidebar>
+      <div
+        className={`mx-auto flex w-full ${previewCanvasWidth} items-start justify-start`}
+        data-sidebar-preview-alignment="start"
+        data-sidebar-preview-placement="centered-canvas"
+      >
+        <SidebarPreviewShell>
+          <SidebarProvider
+            className={`${previewHeight} shrink-0`}
+            collapsed={collapsed}
+            onCollapsedChange={setCollapsed}
+          >
+            <Sidebar>
             <SidebarHeader>
               <SidebarHeaderBrand
                 brand="Banhaten"
@@ -1039,20 +1188,22 @@ function ControlledSidebarExample() {
                 name="Olivia Rhye"
               />
             </SidebarFooter>
-          </Sidebar>
-        </SidebarProvider>
+            </Sidebar>
+          </SidebarProvider>
+        </SidebarPreviewShell>
       </div>
     </div>
   )
 }
 
-function RtlEndSidebar() {
+function RtlStartSidebar() {
   return (
-    <SidebarProvider className="flex h-[440px] w-full" dir="rtl">
-      <SidebarInset className="grid min-h-0 place-items-center bg-[var(--bh-bg-subtle)] p-[var(--bh-space-4xl-20)] text-sm text-[var(--bh-content-subtle)]">
-        محتوى التطبيق
-      </SidebarInset>
-      <Sidebar side="end">
+    <SidebarPreviewShell
+      className={`mx-auto w-full ${previewCanvasWidth}`}
+      dir="rtl"
+    >
+      <SidebarProvider className={`flex w-full ${previewHeight}`} dir="rtl">
+        <Sidebar side="start">
         <SidebarHeader>
           <SidebarHeaderBrand
             brand="بنهاتن"
@@ -1064,7 +1215,7 @@ function RtlEndSidebar() {
           <SidebarGroup>
             <SidebarGroupLabel>مساحة العمل</SidebarGroupLabel>
             <SidebarMenu>
-              <MenuItem active icon={<LayoutGridIcon />} label="نظرة عامة" />
+              <MenuItem icon={<LayoutGridIcon />} label="نظرة عامة" />
               <SidebarMenuItem>
                 <SidebarMenuButton icon={<CreditCardIcon />}>
                   المعاملات
@@ -1093,8 +1244,12 @@ function RtlEndSidebar() {
             supportText="ahmad@banhaten.com"
           />
         </SidebarFooter>
-      </Sidebar>
-    </SidebarProvider>
+        </Sidebar>
+        <SidebarInset className="grid min-h-0 place-items-center bg-[var(--bh-bg-subtle)] p-[var(--bh-space-4xl-20)] text-sm text-[var(--bh-content-subtle)]">
+          محتوى التطبيق
+        </SidebarInset>
+      </SidebarProvider>
+    </SidebarPreviewShell>
   )
 }
 
@@ -1134,7 +1289,23 @@ function MenuItem({
 
 function SidebarPair({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex w-full flex-wrap items-start justify-center gap-[var(--bh-space-4xl-20)] rounded-[var(--bh-radius-lg-8)] bg-[var(--bh-bg-subtle)] p-[var(--bh-space-4xl-20)]">
+    <div className="mx-auto flex w-full flex-wrap items-start justify-center gap-[var(--bh-space-4xl-20)]">
+      {children}
+    </div>
+  )
+}
+
+function SidebarPreviewShell({
+  children,
+  className = "",
+  ...props
+}: React.ComponentProps<"div">) {
+  return (
+    <div
+      className={`shrink-0 border-y border-s border-[var(--bh-sidebar-border)] ${className}`}
+      data-sidebar-preview-shell="true"
+      {...props}
+    >
       {children}
     </div>
   )
