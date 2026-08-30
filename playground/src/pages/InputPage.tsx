@@ -413,7 +413,7 @@ const inputAlternatives: DocAlternative[] = [
     id: "label-and-helper",
     title: "Label and helper",
     description:
-      "Required marker, optional suffix, the helper row on its own, and the bare surface with both the label and helper removed.",
+      "The required marker also exposes aria-required without enabling native validation. This group also covers the optional suffix, helper-only row, and bare surface.",
     code: labelCode,
     children: (
       <div className="grid w-full gap-5 sm:grid-cols-2">

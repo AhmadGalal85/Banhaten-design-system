@@ -77,6 +77,7 @@ type InputCommonProps = InputNativeProps & {
   hasLeadingIcon?: boolean
   hasLabel?: boolean
   isOptional?: boolean
+  /** Shows the marker and exposes aria-required without enabling native validation. */
   isRequired?: boolean
   label?: React.ReactNode
   leadingIcon?: React.ReactNode | false
@@ -315,6 +316,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
     const visualState = disabled ? "disabled" : state
     const isDisabled = visualState === "disabled"
     const isInvalid = visualState === "error" && !isDisabled
+    const isSemanticallyRequired = isRequired || Boolean(required)
     const isTagInput = kind === "tags" || kind === "inline-tags"
     const selectedLabel = label
     const selectedOptionalText = optionalText
@@ -377,7 +379,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
             className={labelClassName}
             htmlFor={inputId}
             isOptional={isOptional}
-            isRequired={isRequired || Boolean(required)}
+            isRequired={isSemanticallyRequired}
             label={selectedLabel}
             optionalText={selectedOptionalText}
           />
@@ -444,6 +446,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
               <input
                 aria-describedby={shouldRenderHelperText ? helperId : undefined}
                 aria-invalid={isInvalid || undefined}
+                aria-required={isSemanticallyRequired || undefined}
                 data-slot="input-control"
                 data-state={visualState}
                 defaultValue={inferredDefaultValue}

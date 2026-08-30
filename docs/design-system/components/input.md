@@ -6,6 +6,7 @@ Input is the text-entry field primitive for forms, filters, search, numeric entr
 
 ```tsx
 <Input label="Email" placeholder="name@example.com" />
+<Input label="Email" isRequired placeholder="name@example.com" />
 <Input state="error" label="Amount" message="Enter a valid amount" />
 ```
 
@@ -16,6 +17,7 @@ Input is the text-entry field primitive for forms, filters, search, numeric entr
 | `size` | `md`, `lg` | `lg` | Selects the control height. |
 | `state` | `default`, `filled`, `error`, `disabled` | `default` | Selects the visual state. |
 | `label`, `message` | `ReactNode` | `null` | Their presence enables the corresponding text rows unless explicitly disabled. |
+| `isRequired` | `boolean` | `false` | Shows the required marker and sets `aria-required="true"` without enabling native browser validation. Use the native `required` prop when constraint validation is intended. |
 | `hasLeadingIcon` | `boolean` | `false` | Set true to show the default at-sign icon. |
 | `leadingIcon` | `ReactNode \| false` | `null` | A node enables the 20px leading slot; direct SVG/image glyphs normalize to 16px. `false` removes it. |
 | `hasInformationIcon` | `boolean` | `false` | Set true to show the default information icon. |
@@ -37,7 +39,7 @@ Input uses logical start/end slots and `text-start`. Labels, values, add-ons, ta
 
 ## Accessibility
 
-Connect labels and helper/error text through the component props when possible. Use `state="error"` with visible error copy instead of relying only on red borders.
+Connect labels and helper/error text through the component props when possible. `isRequired` communicates the required state to assistive technology without changing form-submission behavior; use native `required` when the browser should enforce the constraint. Use `state="error"` with visible error copy instead of relying only on red borders.
 
 ## Install
 
@@ -72,6 +74,7 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 | `props.hasLeadingIcon` | `boolean; default false; Deprecated compatibility alias for showAtSign.` |
 | `props.leadingIcon` | `React.ReactNode \| false; default null; Supplies and enables a custom 16px glyph inside the shared 20px leading slot; false always removes the slot.` |
 | `props.hasInformationIcon` | `boolean; default false; Deprecated compatibility alias for showInfo.` |
+| `props.isRequired` | `boolean; default false; Shows the required marker and exposes aria-required on the input without enabling native browser validation. Use the native required prop when constraint validation is intended.` |
 | `props.trailingIcon` | `React.ReactNode \| false; default null; Supplies and enables a custom trailing icon; false always removes the information slot.` |
 | `props.showAtSign` | `boolean; default false; Explicitly shows the semantic at-sign affordance when no leadingIcon is supplied.` |
 | `props.showInfo` | `boolean; default false; Explicitly shows the semantic information affordance when no trailingIcon is supplied.` |

@@ -55,6 +55,11 @@
       "description": "Deprecated compatibility alias for showInfo.",
       "deprecated": true
     },
+    "isRequired": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows the required marker and exposes aria-required on the input without enabling native browser validation. Use the native required prop when constraint validation is intended."
+    },
     "trailingIcon": {
       "type": "React.ReactNode | false",
       "default": null,
