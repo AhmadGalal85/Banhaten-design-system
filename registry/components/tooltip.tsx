@@ -244,11 +244,13 @@ function TooltipLargeContent({
 function TooltipShortcut({
   children = "/",
   className,
+  dir = "ltr",
   ...props
 }: TooltipShortcutProps) {
   return (
     <span
       data-slot="tooltip-shortcut"
+      dir={dir}
       className={cn(
         "flex h-[var(--bh-tooltip-shortcut-height)] min-w-[var(--bh-tooltip-shortcut-min-width)] shrink-0 items-center justify-center rounded-[var(--bh-radius-sm-4)] border border-[var(--bh-tooltip-shortcut-border)] bg-[var(--bh-tooltip-shortcut-bg)] px-[var(--bh-space-xs-4)] text-center text-[length:var(--bh-text-body-2xs-medium-font-size)] font-[var(--bh-text-body-2xs-medium-font-weight)] leading-[var(--bh-text-body-2xs-medium-line-height)] tracking-[var(--bh-text-body-2xs-medium-letter-spacing)]",
         className

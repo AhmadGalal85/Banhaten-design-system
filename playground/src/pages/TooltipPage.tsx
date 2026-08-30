@@ -237,6 +237,23 @@ const rtlCode = `<TooltipProvider delayDuration={0}>
       ))}
     </div>
 
+    <div className="grid place-items-center py-12">
+      <Tooltip open>
+        <TooltipTrigger asChild>
+          <Button variant="secondary">غامق</Button>
+        </TooltipTrigger>
+        <TooltipContent
+          data-bidi-probe="tooltip-shortcut-rtl"
+          dir="rtl"
+          forceMount
+          pointerPosition="top-center"
+          shortcut="⌘B"
+        >
+          غامق
+        </TooltipContent>
+      </Tooltip>
+    </div>
+
     <div className="grid place-items-center pb-12 pt-12">
       <Tooltip open>
         <TooltipTrigger asChild>
@@ -549,7 +566,7 @@ const tooltipAlternatives: DocAlternative[] = [
     id: "rtl",
     title: "RTL",
     description:
-      "Arabic content mirrors the pointer inline offsets, the large-tooltip text block, and the close affordance without any per-locale override.",
+      "Arabic content mirrors pointer offsets and slot placement, while the physical shortcut remains left to right inside the RTL tooltip.",
     code: rtlCode,
     children: (
       <TooltipProvider delayDuration={0}>
@@ -579,6 +596,23 @@ const tooltipAlternatives: DocAlternative[] = [
                 </TooltipContent>
               </Tooltip>
             ))}
+          </div>
+
+          <div className="grid place-items-center py-12">
+            <Tooltip open>
+              <TooltipTrigger asChild>
+                <Button variant="secondary">غامق</Button>
+              </TooltipTrigger>
+              <TooltipContent
+                data-bidi-probe="tooltip-shortcut-rtl"
+                dir="rtl"
+                forceMount
+                pointerPosition="top-center"
+                shortcut="⌘B"
+              >
+                غامق
+              </TooltipContent>
+            </Tooltip>
           </div>
 
           <div className="grid place-items-center py-12">

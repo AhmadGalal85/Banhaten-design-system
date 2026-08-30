@@ -31,6 +31,13 @@
       ]
     }
   ],
+  "props": {
+    "dir": {
+      "type": "\"ltr\" | \"rtl\" | \"auto\"",
+      "default": "ltr",
+      "description": "TooltipShortcut only: keeps key glyphs in physical order inside RTL tooltips. Override only for localized non-shortcut text."
+    }
+  },
   "variants": [
     "dark",
     "default"
@@ -54,7 +61,8 @@
     "inheritsDirection": true,
     "spacing": "Uses inherited direction with flex layout so label/shortcut and text/close order mirror naturally.",
     "pointerPlacement": "Top and bottom left/right positions map to logical start/end in RTL. Center-left and center-right remain physical sides to match the Figma matrix.",
-    "textDirection": "Labels and support text use dir=\"auto\" for Arabic and English copy."
+    "textDirection": "Labels and support text use dir=\"auto\" for Arabic and English copy.",
+    "shortcutDirection": "TooltipShortcut defaults to dir=\"ltr\" so physical key order remains stable inside RTL content."
   },
   "files": [
     {
@@ -103,6 +111,7 @@
     "--bh-tooltip-close-fg",
     "--bh-tooltip-close-icon-size",
     "--bh-tooltip-close-size",
+    "--bh-tooltip-elevation",
     "--bh-tooltip-fg",
     "--bh-tooltip-lg-padding",
     "--bh-tooltip-lg-radius",
@@ -116,7 +125,6 @@
     "--bh-tooltip-pointer-inline-offset",
     "--bh-tooltip-pointer-offset",
     "--bh-tooltip-pointer-width",
-    "--bh-tooltip-elevation",
     "--bh-tooltip-shortcut-bg",
     "--bh-tooltip-shortcut-border",
     "--bh-tooltip-shortcut-height",
@@ -126,7 +134,7 @@
     "--bh-tooltip-sm-radius",
     "--bh-z-overlay",
     "--bh-z-raised",
-    "--elevation-button-focus",
-    "--elevation-04"
+    "--elevation-04",
+    "--elevation-button-focus"
   ]
 }
