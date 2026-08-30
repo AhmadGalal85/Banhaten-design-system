@@ -426,7 +426,7 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 | `supportedExports` | `components/expanded/Table.tsx: DataTable, Table`, `components/table-elements.tsx: DataTableSurface, TableBody, TableCell, TableHead, TableHeader, TableRoot, TableRowElement` |
 | `parts` | `Table`, `DataTable`, `DataTableSurface`, `TableRoot`, `TableHeader`, `TableBody`, `TableRowElement`, `TableHead`, `TableCell` |
 | `registryDependencies` | `avatar`, `badge`, `button`, `checkbox`, `pagination`, `progress`, `spinner`, `tag`, `toggle`, `toolbar` |
-| `features` | `safe row-key cell fallback`, `measured DataTable pagination captions`, `explicit DataTable pagination message catalogs` |
+| `features` | `measured DataTable pagination captions`, `explicit DataTable pagination message catalogs`, `safe row-key cell fallback` |
 | `modes` | `table`, `data-table` |
 | `sizes` | `sm`, `lg` |
 | `states` | `default`, `selected`, `disabled`, `loading`, `empty`, `error` |

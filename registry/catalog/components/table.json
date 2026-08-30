@@ -17,6 +17,11 @@
     "table",
     "data-table"
   ],
+  "features": [
+    "measured DataTable pagination captions",
+    "explicit DataTable pagination message catalogs",
+    "safe row-key cell fallback"
+  ],
   "rtl": {
     "inheritsDirection": true,
     "layout": "Headers, cells, search/filter tools, selection, pagination, and actions inherit direction and use logical alignment.",
@@ -177,10 +182,5 @@
     "--bh-text-body-sm-regular-line-height",
     "--bh-text-body-xs-regular-font-size",
     "--elevation-component-focus-ring"
-  ],
-  "features": [
-    "safe row-key cell fallback",
-    "measured DataTable pagination captions",
-    "explicit DataTable pagination message catalogs"
   ]
 }

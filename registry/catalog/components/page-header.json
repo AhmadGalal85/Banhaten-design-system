@@ -14,11 +14,17 @@
     "actions",
     "tabs"
   ],
+  "features": [
+    "Breadcrumb-owned icon-slot visibility",
+    "Button-owned default-density secondary action styling",
+    "content-safe horizontal tab overflow",
+    "full-width tab opt-out"
+  ],
   "rtl": {
     "inheritsDirection": true,
     "layout": "Heading, metadata, owned Breadcrumbs, Button actions, and content-safe scrolling Tabs mirror through inherited direction and logical spacing.",
-    "semantics": "Every complete tab label remains available inside its trigger, every trigger owns a matching panel, and breadcrumb navigation receives a stable accessible label.",
-    "textDirection": "Title and description use dir=\"auto\" so Arabic and Latin copy resolve independently and terminal punctuation stays at the content end."
+    "textDirection": "Title and description use dir=\"auto\" so Arabic and Latin copy resolve independently and terminal punctuation stays at the content end.",
+    "semantics": "Every complete tab label remains available inside its trigger, every trigger owns a matching panel, and breadcrumb navigation receives a stable accessible label."
   },
   "dependencies": {
     "lucide-react": "^1.17.0"
@@ -83,11 +89,5 @@
     "--bh-text-heading-md-semibold-font-size",
     "--bh-text-heading-md-semibold-font-weight",
     "--bh-text-heading-md-semibold-line-height"
-  ],
-  "features": [
-    "Button-owned default-density secondary action styling",
-    "Breadcrumb-owned icon-slot visibility",
-    "content-safe horizontal tab overflow",
-    "full-width tab opt-out"
   ]
 }
