@@ -13,17 +13,18 @@ Kbd renders physical keyboard keys. Shortcut renders a compact combined hint for
 
 | Prop | Values |
 | --- | --- |
+| `dir` | `ltr` by default on Kbd; override only for localized non-shortcut key names |
 | `size` | `sm`, `md` |
 | `keys` | `readonly string[]`; use `Mod` for Command on Apple platforms and Control elsewhere |
 | `platform` | `auto`, `mac`, `windows`, `linux` |
 
 ## Token Contract
 
-Kbd uses Banhaten border, soft interactive background, radius, body-xs typography, and button shadow tokens. Shortcut uses the Figma compact contract: 20px height/minimum width, 4px inline padding and radius, body-2xs medium typography, and no keycap shadow.
+Kbd uses Banhaten border, soft interactive background, radius, body-xs typography, and button elevation tokens. Shortcut uses the Figma compact contract: 20px height/minimum width, 4px inline padding and radius, body-2xs medium typography, and no keycap elevation.
 
 ## RTL
 
-Kbd is direction-neutral. Use surrounding text direction for shortcut descriptions.
+Kbd defaults to `dir="ltr"` so physical modifiers and keys keep their canonical order inside RTL interfaces. Surrounding shortcut descriptions retain their own text direction; pass an explicit `dir` only for localized, non-shortcut key names.
 
 ## Accessibility
 
@@ -44,7 +45,7 @@ Open the live component page or run `npx banhaten docs kbd` to inspect source fi
 ## RTL Rules
 
 - `inheritsDirection`: false
-- `semantics`: Kbd is direction-neutral and should be paired with surrounding text labels.
+- `semantics`: Kbd defaults to dir="ltr" so physical key order stays stable, while surrounding shortcut descriptions keep their own text direction.
 
 <!-- registry-contract:start -->
 ## Registry Contract
@@ -57,6 +58,7 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 | `supportedExports` | `components/kbd.tsx: Kbd, KbdShortcut, Shortcut, kbdVariants, shortcutVariants` |
 | `parts` | `Kbd`, `KbdShortcut`, `Shortcut` |
 | `registryDependencies` | None |
+| `props.dir` | `"ltr" \| "rtl" \| "auto"; default "ltr"; Keeps physical key and modifier order stable inside RTL interfaces. Override only for localized non-shortcut key names.` |
 | `props.keys` | `readonly string[]; default null; Used by KbdShortcut and Shortcut. Use Mod for the platform primary modifier; KbdShortcut separates keys while Shortcut combines them.` |
 | `props.platform` | `"auto" \| "mac" \| "windows" \| "linux"; default "auto"; Resolves Mod to Command on Apple platforms and Control elsewhere.` |
 | `props.disabled` | `boolean; default false; Uses disabled border, surface, content, and shadow tokens for shortcuts inside disabled controls.` |

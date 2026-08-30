@@ -78,11 +78,13 @@ const inContextCode = `<div className="grid gap-4">
 const rtlCode = `<div dir="rtl" className="grid gap-3">
   <p className="inline-flex flex-wrap items-center gap-[var(--bh-space-xs-4)] text-sm text-muted-foreground">
     اضغط
-    <span dir="ltr" className="inline-flex items-center gap-[var(--bh-space-xs-4)]">
-      <Kbd>⌘</Kbd>
-      <Kbd>K</Kbd>
-    </span>
+    <Kbd aria-label="Command plus K">⌘K</Kbd>
     لفتح لوحة الأوامر
+  </p>
+  <p className="inline-flex flex-wrap items-center gap-[var(--bh-space-xs-4)] text-sm text-muted-foreground">
+    اضغط
+    <Kbd aria-label="Shift plus Command plus P">⇧⌘P</Kbd>
+    لفتح لوحة المشاريع
   </p>
   <p className="inline-flex flex-wrap items-center gap-[var(--bh-space-xs-4)] text-sm text-muted-foreground">
     اضغط
@@ -250,20 +252,19 @@ const kbdAlternatives: DocAlternative[] = [
     id: "rtl",
     title: "RTL",
     description:
-      "Kbd is direction-neutral, so Arabic help text flows right to left while a key chord stays in its canonical left-to-right order.",
+      "Kbd defaults to left-to-right direction, so Arabic help text flows right to left while a physical key chord stays in its canonical order.",
     code: rtlCode,
     children: (
       <div dir="rtl" className="grid gap-3">
         <p className="inline-flex flex-wrap items-center gap-[var(--bh-space-xs-4)] text-sm text-muted-foreground">
           اضغط
-          <span
-            dir="ltr"
-            className="inline-flex items-center gap-[var(--bh-space-xs-4)]"
-          >
-            <Kbd>⌘</Kbd>
-            <Kbd>K</Kbd>
-          </span>
+          <Kbd aria-label="Command plus K">⌘K</Kbd>
           لفتح لوحة الأوامر
+        </p>
+        <p className="inline-flex flex-wrap items-center gap-[var(--bh-space-xs-4)] text-sm text-muted-foreground">
+          اضغط
+          <Kbd aria-label="Shift plus Command plus P">⇧⌘P</Kbd>
+          لفتح لوحة المشاريع
         </p>
         <p className="inline-flex flex-wrap items-center gap-[var(--bh-space-xs-4)] text-sm text-muted-foreground">
           اضغط

@@ -1,7 +1,30 @@
 import { render, screen } from "@testing-library/react"
 import { expect, it } from "vitest"
 
-import { KbdShortcut, Shortcut } from "@/components/ui/kbd"
+import { Kbd, KbdShortcut, Shortcut } from "@/components/ui/kbd"
+
+it("keeps bare physical shortcuts left-to-right inside RTL content", () => {
+  const { container, rerender } = render(
+    <div dir="rtl">
+      <Kbd>⌘K</Kbd>
+    </div>
+  )
+
+  const chord = container.querySelector('[data-slot="kbd"]')
+  expect(chord).toHaveAttribute("dir", "ltr")
+  expect(chord).toHaveTextContent("⌘K")
+
+  rerender(
+    <div dir="rtl">
+      <Kbd dir="auto">إدخال</Kbd>
+    </div>
+  )
+
+  expect(container.querySelector('[data-slot="kbd"]')).toHaveAttribute(
+    "dir",
+    "auto"
+  )
+})
 
 it("renders platform-aware shortcut chords as separate keycaps", () => {
   const { container, rerender } = render(

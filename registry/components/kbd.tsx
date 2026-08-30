@@ -40,13 +40,14 @@ type KbdProps = React.ComponentProps<"kbd"> &
   }
 
 const Kbd = React.forwardRef<HTMLElement, KbdProps>(function Kbd(
-  { className, disabled = false, size, ...props },
+  { className, dir = "ltr", disabled = false, size, ...props },
   ref
 ) {
   return (
     <kbd
       data-disabled={disabled ? "true" : undefined}
       data-slot="kbd"
+      dir={dir}
       ref={ref}
       className={cn(kbdVariants({ size, className }))}
       {...props}

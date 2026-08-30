@@ -21,6 +21,11 @@
     }
   ],
   "props": {
+    "dir": {
+      "type": "\"ltr\" | \"rtl\" | \"auto\"",
+      "default": "ltr",
+      "description": "Keeps physical key and modifier order stable inside RTL interfaces. Override only for localized non-shortcut key names."
+    },
     "keys": {
       "type": "readonly string[]",
       "default": null,
@@ -54,7 +59,7 @@
   ],
   "rtl": {
     "inheritsDirection": false,
-    "semantics": "Kbd is direction-neutral and should be paired with surrounding text labels."
+    "semantics": "Kbd defaults to dir=\"ltr\" so physical key order stays stable, while surrounding shortcut descriptions keep their own text direction."
   },
   "files": [
     {
