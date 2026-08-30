@@ -224,6 +224,28 @@ const rtlCode = `<div dir="rtl" className="grid gap-4">
   </SelectMenu>
 </div>`
 
+const labelLessNamesCode = `function LabelLessFieldSelect() {
+  const [field, setField] = React.useState("stock")
+  const options = [
+    { label: "Stock", value: "stock" },
+    { label: "Price", value: "price" },
+  ]
+  const selected = options.find((option) => option.value === field) ?? options[0]
+
+  return (
+    <Select
+      aria-label="Filter field"
+      onValueChange={setField}
+      selectValue={field}
+      value={selected.label}
+    >
+      {options.map((option) => (
+        <SelectMenuItem key={option.value} {...option} />
+      ))}
+    </Select>
+  )
+}`
+
 export function SelectPage({
   direction,
   tokens,
@@ -299,6 +321,7 @@ export function SelectPage({
         ],
         render: (selection) => (
           <Select
+            aria-label="Select preview"
             hasLeadingIcon={false}
             hasTrailingIcon={false}
             placeholder="Select User"
@@ -312,6 +335,81 @@ export function SelectPage({
       }}
       alternatives={selectAlternatives}
     />
+  )
+}
+
+function StableNameSelect({
+  accessibleName,
+  options,
+  purpose,
+}: {
+  accessibleName: string
+  options: Array<{ label: string; value: string }>
+  purpose: string
+}) {
+  const [selectedValue, setSelectedValue] = React.useState(options[0].value)
+  const selectedOption =
+    options.find((option) => option.value === selectedValue) ?? options[0]
+
+  return (
+    <Select
+      aria-label={accessibleName}
+      className="[--bh-select-width:100%]"
+      data-select-purpose={purpose}
+      onValueChange={setSelectedValue}
+      selectValue={selectedValue}
+      value={selectedOption.label}
+    >
+      {options.map((option) => (
+        <SelectMenuItem
+          key={option.value}
+          label={option.label}
+          value={option.value}
+        />
+      ))}
+    </Select>
+  )
+}
+
+function SelectAccessibleNameFixture() {
+  return (
+    <div
+      data-select-accessible-name-fixture
+      className="grid w-full gap-3 md:grid-cols-2 xl:grid-cols-4"
+    >
+      <StableNameSelect
+        accessibleName="Filter field"
+        purpose="field"
+        options={[
+          { label: "Stock", value: "stock" },
+          { label: "Price", value: "price" },
+        ]}
+      />
+      <StableNameSelect
+        accessibleName="Filter operator"
+        purpose="operator"
+        options={[
+          { label: "Greater than or equal", value: "gte" },
+          { label: "Less than", value: "lt" },
+        ]}
+      />
+      <StableNameSelect
+        accessibleName="Rows per page"
+        purpose="rows"
+        options={[
+          { label: "50", value: "50" },
+          { label: "100", value: "100" },
+        ]}
+      />
+      <StableNameSelect
+        accessibleName="Offset"
+        purpose="offset"
+        options={[
+          { label: "0", value: "0" },
+          { label: "50", value: "50" },
+        ]}
+      />
+    </div>
   )
 }
 
@@ -457,6 +555,14 @@ function getSelectItemLabel(
 const ltrDirectionConfig = getSelectDirectionConfig("ltr")
 
 const selectAlternatives: DocAlternative[] = [
+  {
+    id: "label-less-names",
+    title: "Label-less accessible names",
+    description:
+      "Compact selects use stable purpose-based names on their triggers. Changing a selected value never changes the control name.",
+    code: labelLessNamesCode,
+    children: <SelectAccessibleNameFixture />,
+  },
   {
     id: "variants",
     title: "Variants",

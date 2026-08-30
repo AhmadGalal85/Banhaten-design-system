@@ -54,6 +54,16 @@
     }
   ],
   "props": {
+    "aria-label": {
+      "type": "string",
+      "default": null,
+      "description": "Provides a stable purpose-based accessible name for a label-less Select and is forwarded to its trigger."
+    },
+    "aria-labelledby": {
+      "type": "string",
+      "default": null,
+      "description": "Names a label-less Select trigger from external text without placing the relationship on the inert root."
+    },
     "density": {
       "type": "\"compact\" | \"default\" | \"comfortable\"",
       "default": "default",
@@ -88,6 +98,11 @@
       "type": "React.ReactNode | false",
       "default": "chevron-down",
       "description": "Uses the default expand chevron when omitted, accepts a replacement node, and hides the slot when false."
+    },
+    "triggerProps": {
+      "type": "React.ComponentProps<\"button\">",
+      "default": null,
+      "description": "Forwards advanced trigger attributes and is spread last, so matching attributes override the top-level trigger defaults."
     }
   },
   "defaults": {

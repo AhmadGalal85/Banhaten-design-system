@@ -167,6 +167,8 @@ type SelectProps = Omit<React.ComponentProps<"div">, "children" | "dir"> & {
 }
 
 const Select = React.forwardRef<HTMLDivElement, SelectProps>(function Select({
+  "aria-label": ariaLabel,
+  "aria-labelledby": ariaLabelledBy,
   children,
   className,
   defaultSelectValue,
@@ -224,9 +226,11 @@ const Select = React.forwardRef<HTMLDivElement, SelectProps>(function Select({
   const shouldRenderMenu = React.Children.count(children) > 0
   const selectId = triggerId || generatedId
   const helperId = `${selectId}-helper`
-  const triggerAccessibleLabel = shouldRenderLabel
-    ? undefined
-    : getAccessibleText(selectedValue) ?? getAccessibleText(selectedPlaceholder)
+  const triggerAccessibleLabel =
+    ariaLabel ??
+    (!shouldRenderLabel && !ariaLabelledBy
+      ? getAccessibleText(selectedLabel)
+      : undefined)
   const rootOpenProps =
     open === undefined ? { onOpenChange } : { open, onOpenChange }
 
@@ -265,6 +269,7 @@ const Select = React.forwardRef<HTMLDivElement, SelectProps>(function Select({
           <SelectPrimitive.Trigger asChild>
             <SelectTrigger
               aria-label={triggerAccessibleLabel}
+              aria-labelledby={ariaLabelledBy}
               aria-describedby={shouldRenderHelperText ? helperId : undefined}
               aria-haspopup="listbox"
               aria-invalid={isError || undefined}
