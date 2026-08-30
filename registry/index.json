@@ -4649,7 +4649,7 @@
       ]
     },
     "sidebar": {
-      "description": "Figma-aligned application sidebar with 280px expanded and 48px collapsed shells, brand and workspace headers, search and actions, default/avatar/nested/tree menu variants, badges, group actions, user footers, controlled state, tooltips, logical placement, and RTL mirroring.",
+      "description": "Figma-aligned application sidebar with a tokenized 900px minimum height, staged motion between 280px expanded and 48px collapsed shells, brand and workspace headers, search and actions, default/avatar/nested/tree menu variants, badges, group actions, user footers with hover identity previews, controlled state, tooltips, logical placement, and RTL mirroring.",
       "dependencies": {
         "@radix-ui/react-slot": "^1.2.3",
         "lucide-react": "^1.17.0"
@@ -4724,6 +4724,11 @@
           "type": "boolean",
           "default": false,
           "description": "Sets the initial rail state when SidebarProvider owns collapse state internally."
+        },
+        "showIdentityPreview": {
+          "type": "boolean",
+          "default": true,
+          "description": "Reveals the collapsed footer user's name and supporting text beside the rail on hover or keyboard focus."
         },
         "side": {
           "type": "\"start\" | \"end\"",
@@ -4804,11 +4809,15 @@
         "uncontrolled collapse",
         "brand header with search and collapse actions",
         "workspace action and card headers",
+        "visible collapsed-header expand action",
         "default, avatar, Level 2, and Level 2 line menu rows",
         "supporting text, count badge, and trailing action slots",
         "group labels with disclosure and icon actions",
         "four-level tree navigation",
         "supporting-text and bordered user footers",
+        "collapsed footer identity preview on hover and keyboard focus",
+        "tokenized staged expand and collapse motion",
+        "reduced-motion fallback",
         "icon-only rail with tooltips",
         "logical side placement and RTL mirroring"
       ],
@@ -4817,6 +4826,7 @@
         "--bh-bg-default",
         "--bh-bg-default-hover",
         "--bh-bg-neutral-subtle",
+        "--bh-bg-raised",
         "--bh-border-focus",
         "--bh-border-subtle",
         "--bh-border-width-default",
@@ -4836,6 +4846,7 @@
         "--bh-radius-full",
         "--bh-radius-lg-8",
         "--bh-radius-md-6",
+        "--bh-radius-xl-10",
         "--bh-sidebar-active-guide-height",
         "--bh-sidebar-bg",
         "--bh-sidebar-bg-collapsed",
@@ -4854,16 +4865,24 @@
         "--bh-sidebar-item-height-collapsed",
         "--bh-sidebar-item-padding-x",
         "--bh-sidebar-level-2-indent-width",
+        "--bh-sidebar-min-height",
+        "--bh-sidebar-motion-delay-content",
+        "--bh-sidebar-motion-duration",
+        "--bh-sidebar-motion-duration-content",
+        "--bh-sidebar-motion-easing",
         "--bh-sidebar-padding",
         "--bh-sidebar-rail-width",
         "--bh-sidebar-tree-indent-step",
         "--bh-sidebar-tree-item-height",
+        "--bh-sidebar-user-preview-gap",
+        "--bh-sidebar-user-preview-height",
+        "--bh-sidebar-user-preview-width",
         "--bh-sidebar-width",
         "--bh-sidebar-width-collapsed",
         "--bh-sidebar-workspace-card-height",
         "--bh-sidebar-workspace-trigger-max-width",
         "--bh-sidebar-workspace-trigger-width",
-        "--bh-space-19xl-384",
+        "--bh-space-10xl-80",
         "--bh-space-3xl-16",
         "--bh-space-4xl-20",
         "--bh-space-5xl-24",
@@ -4901,7 +4920,9 @@
         "--bh-text-body-xs-regular-letter-spacing",
         "--bh-text-body-xs-regular-line-height",
         "--bh-text-body-xs-semibold-font-weight",
-        "--elevation-button-focus"
+        "--bh-z-overlay",
+        "--elevation-button-focus",
+        "--elevation-component-default"
       ],
       "rtl": {
         "inheritsDirection": true,

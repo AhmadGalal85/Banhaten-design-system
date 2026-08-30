@@ -63,6 +63,7 @@ describe("Sidebar", () => {
 
     const sidebar = container.querySelector('[data-slot="sidebar"]')
     expect(sidebar).toHaveAttribute("data-collapsed", "false")
+    expect(sidebar).toHaveClass("min-h-[var(--bh-sidebar-min-height)]")
     expect(screen.getByText("Banhaten")).toBeInTheDocument()
     expect(screen.getByText("Workspace")).toBeInTheDocument()
     expect(screen.getByText("Nested route")).toBeInTheDocument()
@@ -71,18 +72,33 @@ describe("Sidebar", () => {
     fireEvent.click(screen.getByRole("button", { name: "Collapse sidebar" }))
 
     expect(sidebar).toHaveAttribute("data-collapsed", "true")
-    expect(screen.queryByText("Banhaten")).not.toBeInTheDocument()
-    expect(screen.queryByText("Workspace")).not.toBeInTheDocument()
-    expect(screen.queryByText("Nested route")).not.toBeInTheDocument()
-    expect(screen.queryByText("olivia@acme.com")).not.toBeInTheDocument()
+    expect(sidebar).toHaveAttribute("data-overflow-visible", "false")
+    expect(screen.getByText("Banhaten")).toHaveAttribute("aria-hidden", "true")
+    expect(
+      screen.getByText("Workspace").closest('[data-slot="sidebar-group-label-motion"]')
+    ).toHaveAttribute("aria-hidden", "true")
+    expect(
+      container.querySelector(
+        '[data-slot="sidebar-menu-button"][aria-label="Nested route"]'
+      )
+    ).toHaveAttribute("aria-hidden", "true")
+    expect(
+      container.querySelector('[data-slot="sidebar-footer-user-preview"]')
+    ).toHaveAttribute("aria-hidden", "true")
+    expect(
+      container.querySelector('[data-slot="sidebar-footer-user-preview"]')
+    ).toHaveTextContent("Olivia Rhyeolivia@acme.com")
     expect(screen.getByRole("button", { name: "Overview" })).toHaveAttribute(
       "data-collapsed",
       "true"
     )
-    expect(screen.getByRole("button", { name: "Olivia Rhye" })).toHaveAttribute(
-      "data-collapsed",
-      "true"
-    )
+    expect(screen.getByRole("button", { name: "Olivia Rhye" }))
+      .toHaveAttribute("data-collapsed", "true")
+    expect(screen.getByRole("button", { name: "Olivia Rhye" }))
+      .toHaveClass("mx-auto")
+
+    fireEvent.transitionEnd(sidebar as Element, { propertyName: "width" })
+    expect(sidebar).toHaveAttribute("data-overflow-visible", "true")
 
     fireEvent.click(screen.getByRole("button", { name: "Toggle sidebar" }))
     expect(sidebar).toHaveAttribute("data-collapsed", "false")
@@ -197,7 +213,11 @@ describe("Sidebar", () => {
               />
             </SidebarHeader>
             <SidebarFooter>
-              <SidebarFooterUser name="Rail user" variant="default" />
+              <SidebarFooterUser
+                name="Rail user"
+                showIdentityPreview={false}
+                variant="default"
+              />
             </SidebarFooter>
           </Sidebar>
         </SidebarProvider>
@@ -217,7 +237,31 @@ describe("Sidebar", () => {
     expect(
       container.querySelector('[data-slot="sidebar-footer-user"][data-variant="default"]')
     ).toHaveAttribute("data-collapsed", "true")
-    expect(screen.queryByText("Rail workspace")).not.toBeInTheDocument()
+    expect(
+      container.querySelector('[data-slot="sidebar-footer-user-preview"]')
+    ).not.toBeInTheDocument()
+    expect(
+      screen.getByText("Rail workspace").closest('[aria-hidden="true"]')
+    ).toBeInTheDocument()
+
+    fireEvent.click(screen.getByRole("button", { name: "Expand sidebar" }))
+
+    expect(screen.getByText("Rail workspace")).toBeInTheDocument()
+    expect(
+      screen.getAllByRole("button", { name: "Collapse sidebar" })
+    ).toHaveLength(2)
+  })
+
+  it("right-aligns mixed-direction footer identity text in RTL", () => {
+    const { container } = render(
+      <SidebarProvider dir="rtl">
+        <SidebarFooterUser name="أحمد جلال" supportText="ahmad@banhaten.com" />
+      </SidebarProvider>
+    )
+
+    expect(
+      container.querySelector('[data-slot="sidebar-footer-user-text"]')
+    ).toHaveClass("rtl:items-end", "rtl:text-right")
   })
 
   it("exposes tree levels, expansion, leaf, and active semantics", () => {
@@ -265,7 +309,7 @@ describe("Sidebar", () => {
   })
 
   it("removes tree navigation from the collapsed icon rail", () => {
-    render(
+    const { container } = render(
       <SidebarProvider defaultCollapsed>
         <SidebarTreeGroup expandable label="Project files">
           <SidebarMenuTreeItem expanded level={1}>
@@ -276,9 +320,19 @@ describe("Sidebar", () => {
       </SidebarProvider>
     )
 
-    expect(screen.queryByText("Project files")).not.toBeInTheDocument()
-    expect(screen.queryByText("components")).not.toBeInTheDocument()
-    expect(screen.queryByText("standalone tree item")).not.toBeInTheDocument()
+    expect(
+      screen.getByText("Project files").closest('[data-slot="sidebar-tree-group-motion"]')
+    ).toHaveAttribute("aria-hidden", "true")
+    expect(
+      container.querySelector(
+        '[data-slot="sidebar-menu-tree-item"][aria-label="components"]'
+      )
+    ).toHaveAttribute("aria-hidden", "true")
+    expect(
+      container.querySelector(
+        '[data-slot="sidebar-menu-tree-item"][aria-label="standalone tree item"]'
+      )
+    ).toHaveAttribute("aria-hidden", "true")
   })
 
   it("renders navigation rows through asChild without losing sidebar content", () => {
