@@ -15,14 +15,17 @@ const documentedPages = staticPageDefinitions.filter(
 )
 
 /**
- * Components with no inline measurable root. Two shapes qualify:
- * portal-only overlays whose surface exists only while open, and canvases whose
- * every dimension is supplied by the caller. Anything else must ship anatomy.
+ * Components with no single inline measurable root. Three shapes qualify:
+ * portal-only overlays whose surface exists only while open, canvases whose
+ * every dimension is supplied by the caller, and installable composition
+ * bundles that intentionally aggregate several independent component roots.
+ * Anything else must ship anatomy.
  */
 const pagesWithoutAnatomy = new Set<string>([
   "alert-dialog",
   "aspect-ratio",
   "carousel",
+  "catalog-components",
   "chart",
   "context-menu",
   "file-upload",
