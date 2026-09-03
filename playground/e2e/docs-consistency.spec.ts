@@ -127,6 +127,24 @@ test.describe("documentation consistency", () => {
     })
   })
 
+  test("Anatomy zoom uses the design-system segmented control", async ({ page }) => {
+    await page.goto("/#toggle")
+
+    const inspector = page.locator("#toggle-anatomy [data-anatomy-inspector]")
+    const zoom = inspector.getByRole("group", { name: "Diagram zoom" })
+    await expect(zoom).toHaveAttribute("data-slot", "segmented-control")
+    await expect(zoom).toHaveAttribute("data-density", "compact")
+
+    const oneTime = zoom.getByRole("button", { name: "1×" })
+    const threeTimes = zoom.getByRole("button", { name: "3×" })
+    await expect(zoom.locator('button[aria-pressed="true"]')).toHaveCount(1)
+    await oneTime.click()
+    await expect(oneTime).toHaveAttribute("aria-pressed", "true")
+    await threeTimes.click()
+    await expect(threeTimes).toHaveAttribute("aria-pressed", "true")
+    await expect(oneTime).toHaveAttribute("aria-pressed", "false")
+  })
+
   test("Anatomy rulers keep one uniform 2px dotted stroke at 3×", async ({ page }) => {
     await page.goto("/#checkbox")
 
