@@ -209,8 +209,9 @@ test.describe("popover", () => {
   })
 
   test("owns dismissal, focus return, and portalled RTL", async ({ page }) => {
-    const docs = page.locator('[data-registry-component-docs="popover"]')
-    const trigger = docs.getByRole("button", { name: "Open popover" }).first()
+    const trigger = page
+      .locator("#popover-base-card")
+      .getByRole("button", { name: "Open popover" })
 
     await trigger.click()
     await expect(page.getByRole("dialog")).toBeVisible()
@@ -218,7 +219,9 @@ test.describe("popover", () => {
     await expect(page.getByRole("dialog")).toBeHidden()
     await expect(trigger).toBeFocused()
 
-    const rtlTrigger = docs.getByRole("button", { name: "افتح المنبثق" }).first()
+    const rtlTrigger = page
+      .locator("#popover-alternative-rtl")
+      .getByRole("button", { name: "افتح المنبثق" })
     await rtlTrigger.click()
     await expect(page.getByRole("dialog")).toHaveAttribute("dir", "rtl")
   })
