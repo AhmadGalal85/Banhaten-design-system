@@ -629,8 +629,8 @@ test.describe("token and contrast documentation", () => {
         .trim()
     )
     await page.getByRole("button", { name: "Customize settings" }).click()
-    await page.getByRole("group", { name: "Brand theme" }).getByRole("button", { name: "Gray" }).click()
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "gray")
+    await page.getByRole("group", { name: "Brand theme" }).getByRole("button", { name: "Blue" }).click()
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "blue")
     const after = await page.evaluate(() =>
       getComputedStyle(document.documentElement)
         .getPropertyValue("--bh-content-brand-default")
