@@ -658,6 +658,182 @@ test.describe("adaptive system modes", () => {
   })
 })
 
+test.describe("table variations background", () => {
+  test("catalogs every table item across focused LTR and RTL examples", async ({
+    page,
+  }) => {
+    await page.goto("/#background-table-variations")
+    await expect(page.getByRole("link", { name: "37. Tables" })).toBeVisible()
+
+    const frame = page.locator(
+      '#background-table-variations [data-background-implementation-ready="true"]'
+    )
+    await expect(frame).toBeVisible()
+
+    const groups = frame.locator("[data-table-variation-group]")
+    await expect(groups).toHaveCount(6)
+    await expect(frame.getByRole("table")).toHaveCount(7)
+
+    const surfaceShadows = await groups.first().evaluate((card) => {
+      const body = card.querySelector<HTMLElement>(".table-variations-card__body")
+      const table = card.querySelector<HTMLElement>(".ds-table-wrap")
+      if (!body || !table) throw new Error("Incomplete table variation card")
+
+      const resolveShadow = (token: string) => {
+        const probe = document.createElement("div")
+        probe.style.boxShadow = `var(${token})`
+        card.append(probe)
+        const value = getComputedStyle(probe).boxShadow
+        probe.remove()
+        return value
+      }
+
+      return {
+        body: getComputedStyle(body).boxShadow,
+        card: getComputedStyle(card).boxShadow,
+        componentDefault: resolveShadow("--elevation-component-default"),
+        small: resolveShadow("--elevation-02"),
+        table: getComputedStyle(table).boxShadow,
+      }
+    })
+
+    expect(surfaceShadows.card).toBe(surfaceShadows.small)
+    expect(surfaceShadows.card).not.toBe(surfaceShadows.componentDefault)
+    expect(surfaceShadows.body).toBe("none")
+    expect(surfaceShadows.table).toBe("none")
+
+    const renderedItemTypes = await groups.evaluateAll((elements) =>
+      Array.from(
+        new Set(
+          elements.flatMap((element) =>
+            (element.getAttribute("data-cell-types") || "")
+              .split(/\s+/)
+              .filter(Boolean)
+          )
+        )
+      ).sort()
+    )
+    expect(renderedItemTypes).toEqual(
+      [
+        "action",
+        "actionGroup",
+        "avatarStack",
+        "avatarText",
+        "badges",
+        "brandLogoText",
+        "checkbox",
+        "file",
+        "image",
+        "onlyAvatar",
+        "payment",
+        "progress",
+        "rating",
+        "tags",
+        "text",
+        "toggle",
+      ].sort()
+    )
+
+    await expect(frame.getByRole("progressbar")).toHaveCount(2)
+    await expect(frame.getByRole("switch")).toHaveCount(3)
+    await expect(frame.getByText("40%", { exact: true })).toBeVisible()
+    await expect(frame.getByText("82%", { exact: true })).toBeVisible()
+
+    const assertNoClipping = async () => {
+      const clipped = await frame
+        .locator(".table-variations-card, .table-variations-card td")
+        .evaluateAll((elements) =>
+          elements
+            .filter(
+              (element) =>
+                element.scrollWidth > element.clientWidth + 1 ||
+                element.scrollHeight > element.clientHeight + 1
+            )
+            .map((element) => (element.textContent || "").trim().replace(/\s+/g, " "))
+        )
+      expect(clipped).toEqual([])
+    }
+
+    const assertTablesMeetTheirInlineEnd = async () => {
+      const measurements = await frame.locator(".ds-table-wrap").evaluateAll((elements) =>
+        elements.map((element) => {
+          const table = element.querySelector<HTMLElement>(".ds-table")
+          if (!table) throw new Error("Missing table inside its scroll wrapper")
+
+          const wrapRect = element.getBoundingClientRect()
+          const tableRect = table.getBoundingClientRect()
+          const style = getComputedStyle(element)
+          const borderLeft = Number.parseFloat(style.borderLeftWidth)
+          const borderRight = Number.parseFloat(style.borderRightWidth)
+          const edgeGap = style.direction === "rtl"
+            ? Math.abs(tableRect.left - wrapRect.left - borderLeft)
+            : Math.abs(wrapRect.right - borderRight - tableRect.right)
+
+          return {
+            edgeGap,
+            scrollbarGutter: style.scrollbarGutter,
+          }
+        })
+      )
+
+      expect(measurements).toHaveLength(7)
+      for (const measurement of measurements) {
+        expect(measurement.scrollbarGutter).toBe("auto")
+        expect(measurement.edgeGap).toBeLessThanOrEqual(1)
+      }
+    }
+
+    const assertSelectionControlsShareColumnCenter = async () => {
+      const offsets = await frame
+        .locator(
+          '[data-table-variation-group="identity"] .ds-table__cell--selection [data-slot="checkbox"]'
+        )
+        .evaluateAll((elements) =>
+          elements.map((element) => {
+            const cell = element.closest<HTMLElement>(".ds-table__cell--selection")
+            if (!cell) throw new Error("Selection checkbox is missing its table cell")
+
+            const cellRect = cell.getBoundingClientRect()
+            const checkboxRect = element.getBoundingClientRect()
+            const cellCenter = (cellRect.left + cellRect.right) / 2
+            const checkboxCenter = (checkboxRect.left + checkboxRect.right) / 2
+            return Math.abs(checkboxCenter - cellCenter)
+          })
+        )
+
+      expect(offsets).toHaveLength(5)
+      for (const offset of offsets) expect(offset).toBeLessThanOrEqual(0.5)
+    }
+
+    await assertNoClipping()
+    await assertTablesMeetTheirInlineEnd()
+    await assertSelectionControlsShareColumnCenter()
+
+    await page.getByRole("button", { name: "RTL", exact: true }).click()
+    const rtlFrame = page.locator(
+      '#background-table-variations [data-background-direction="rtl"][data-background-implementation-ready="true"]'
+    )
+    await expect(rtlFrame.getByRole("heading", { level: 1, name: "تنويعات الجداول" })).toBeVisible()
+    await expect(rtlFrame.locator(".ds-table-wrap[dir=rtl]")).toHaveCount(7)
+    await assertNoClipping()
+    await assertTablesMeetTheirInlineEnd()
+    await assertSelectionControlsShareColumnCenter()
+
+    await page.getByRole("button", { name: "Original", exact: true }).click()
+    await expect(page.getByAltText("Tables original reference")).toBeVisible()
+
+    await page.getByRole("button", { name: "Missing", exact: true }).click()
+    await expect(
+      page.locator(
+        '#background-table-variations [data-background-inspection="true"]'
+      )
+    ).toBeVisible()
+
+    await page.getByRole("button", { name: "Split", exact: true }).click()
+    await expect(page.locator('[data-split-position="50"]')).toBeVisible()
+  })
+})
+
 test.describe("background visual audit", () => {
   for (const backgroundId of backgroundIds) {
     test(`renders ${backgroundId} without runtime errors`, async ({ page }) => {
