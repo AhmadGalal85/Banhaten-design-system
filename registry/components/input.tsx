@@ -30,8 +30,15 @@ type InputNativeProps = Omit<
   "className" | "dir" | "size"
 >
 
+type InputActionButtonProps = Omit<React.ComponentProps<"button">, "children">
+type InputStepperButtonProps = Omit<InputActionButtonProps, "type">
+
 type InputModeRenderProps = {
   buttonLabel?: React.ReactNode
+  /** Native props for the button or dropdown segment, including events and ARIA. */
+  buttonProps?: InputActionButtonProps
+  decreaseButtonProps?: InputStepperButtonProps
+  increaseButtonProps?: InputStepperButtonProps
   inlineLeadingAddon?: React.ReactNode
   inlineTagsClassName?: string
   inlineTrailingAddon?: React.ReactNode
@@ -267,6 +274,8 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
       labelClassName,
       surfaceClassName,
       buttonLabel,
+      buttonProps,
+      decreaseButtonProps,
       defaultValue,
       density,
       dir,
@@ -277,6 +286,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
       hasLeadingIcon,
       hasLabel,
       id,
+      increaseButtonProps,
       inlineLeadingAddon,
       inlineTrailingAddon,
       isOptional = false,
@@ -300,6 +310,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
       tags,
       trailingAddon,
       trailingIcon,
+      type,
       value,
       valueText,
       variant = "default",
@@ -318,6 +329,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
     const isInvalid = visualState === "error" && !isDisabled
     const isSemanticallyRequired = isRequired || Boolean(required)
     const isTagInput = kind === "tags" || kind === "inline-tags"
+    const isQuantity = kind === "quantity" || kind === "quantity-2"
     const selectedLabel = label
     const selectedOptionalText = optionalText
     const inferredPlaceholder = getInputPlaceholder({
@@ -349,8 +361,32 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
         (hasRenderableContent(trailingIcon) || showInfo || Boolean(hasInformationIcon))
     )
 
-    function focusInput() {
-      if (!isDisabled) inputRef.current?.focus()
+    function focusInput(event: React.MouseEvent<HTMLDivElement>) {
+      if (isDisabled || event.defaultPrevented) return
+      if (event.target instanceof Element && event.target.closest("button, input, a, [tabindex]")) return
+      inputRef.current?.focus()
+    }
+
+    function stepInput(direction: -1 | 1) {
+      const input = inputRef.current
+      if (!input || input.disabled || input.readOnly) return
+      const previousValue = input.value
+      const hasAnyStep = input.step === "any"
+      // Native stepping owns min/max, decimal precision, and the step base.
+      // `any` permits free entry; its buttons move by one unit.
+      if (hasAnyStep) input.step = "1"
+      try {
+        if (direction === 1) input.stepUp()
+        else input.stepDown()
+      } finally {
+        if (hasAnyStep) input.step = "any"
+      }
+      if (input.value !== previousValue) {
+        // stepUp/stepDown do not emit input events. Dispatch through the native
+        // event path so React onChange and controlled-value restoration work.
+        const EventConstructor = input.ownerDocument.defaultView?.Event ?? Event
+        input.dispatchEvent(new EventConstructor("input", { bubbles: true, composed: true }))
+      }
     }
 
     function setInputRef(node: HTMLInputElement | null) {
@@ -361,6 +397,21 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
       } else if (ref) {
         ref.current = node
       }
+    }
+
+    const segmentContext = {
+      buttonLabel,
+      buttonProps,
+      decreaseButtonProps,
+      increaseButtonProps,
+      disabled: isDisabled,
+      kind,
+      leadingAddon,
+      quantityLabel,
+      readOnly: Boolean(readOnly),
+      onStep: stepInput,
+      size: resolvedSize,
+      trailingAddon,
     }
 
     return (
@@ -409,15 +460,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
             )}
             onClick={focusInput}
           >
-            {renderLeadingSegment({
-              buttonLabel,
-              disabled: isDisabled,
-              kind,
-              leadingAddon,
-              quantityLabel,
-              size: resolvedSize,
-              trailingAddon,
-            })}
+            {renderInputSegment({ ...segmentContext, side: "leading" })}
 
             <span
               data-slot="input-content"
@@ -456,8 +499,13 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
                 readOnly={readOnly}
                 ref={setInputRef}
                 required={required}
+                type={isQuantity ? "number" : type}
                 value={value}
-                className={cn(inputControl(), controlClassName)}
+                className={cn(
+                  inputControl(),
+                  isQuantity && "[appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none",
+                  controlClassName
+                )}
                 {...props}
               />
 
@@ -485,15 +533,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
               ) : null}
             </span>
 
-            {renderTrailingSegment({
-              buttonLabel,
-              disabled: isDisabled,
-              kind,
-              leadingAddon,
-              quantityLabel,
-              size: resolvedSize,
-              trailingAddon,
-            })}
+            {renderInputSegment({ ...segmentContext, side: "trailing" })}
           </div>
 
           {selectedTags.inline.length > 0 ? (
@@ -733,60 +773,75 @@ function InputTagList({
 }
 
 function InputSegment({
+  buttonProps,
   children,
   disabled,
   interactive = false,
   side,
 }: {
+  buttonProps?: InputActionButtonProps
   children: React.ReactNode
   disabled: boolean
   interactive?: boolean
   side: "leading" | "trailing"
 }) {
-  const Comp = interactive ? "button" : "span"
+  const isDisabled = disabled || Boolean(interactive && buttonProps?.disabled)
+  const className = cn(
+    inputSegment({ disabled: isDisabled, interactive, side }),
+    interactive && buttonProps?.className
+  )
+
+  if (!interactive) {
+    return <span data-slot="input-segment" className={className}>{children}</span>
+  }
 
   return (
-    <Comp
+    <button
+      {...buttonProps}
       data-slot="input-segment"
-      disabled={interactive ? disabled : undefined}
-      type={interactive ? "button" : undefined}
-      className={cn(inputSegment({ disabled, interactive, side }))}
-      onClick={(event) => {
-        if (interactive) event.stopPropagation()
-      }}
+      disabled={isDisabled}
+      type={buttonProps?.type ?? "button"}
+      className={className}
     >
       {children}
-    </Comp>
+    </button>
   )
 }
 
 function InputStepperButton({
+  buttonProps,
   children,
   disabled,
   label,
+  onStep,
   side,
   size,
 }: {
+  buttonProps?: InputStepperButtonProps
   children: React.ReactNode
   disabled: boolean
   label: string
+  onStep: () => void
   side: "leading" | "trailing"
   size: InputSize
 }) {
   return (
     <button
-      aria-label={label}
+      {...buttonProps}
+      aria-label={buttonProps?.["aria-label"] ?? label}
       data-side={side}
       data-slot="input-stepper-button"
-      disabled={disabled}
+      disabled={disabled || buttonProps?.disabled}
       type="button"
       className={cn(
         inputStepperButton({ side }),
         size === "md" && "w-[var(--bh-input-md-height)]",
-        size === "comfortable" && "w-[var(--bh-input-comfortable-height)]"
+        size === "comfortable" && "w-[var(--bh-input-comfortable-height)]",
+        buttonProps?.className
       )}
       onClick={(event) => {
-        event.stopPropagation()
+        buttonProps?.onClick?.(event)
+        if (!event.defaultPrevented) onStep()
       }}
     >
       {children}
@@ -796,106 +851,57 @@ function InputStepperButton({
 
 type InputSegmentRenderContext = {
   buttonLabel?: React.ReactNode
+  buttonProps?: InputActionButtonProps
+  decreaseButtonProps?: InputStepperButtonProps
+  increaseButtonProps?: InputStepperButtonProps
   disabled: boolean
   kind: InputKind
   leadingAddon?: React.ReactNode
   quantityLabel?: React.ReactNode
+  readOnly: boolean
+  onStep: (direction: -1 | 1) => void
+  side: "leading" | "trailing"
   size: InputSize
   trailingAddon?: React.ReactNode
 }
 
-type InputSegmentRenderer = (
-  context: InputSegmentRenderContext
-) => React.ReactNode
+function renderInputSegment({
+  buttonLabel, buttonProps, decreaseButtonProps, increaseButtonProps,
+  disabled, kind, leadingAddon, onStep, quantityLabel, readOnly, side, size, trailingAddon,
+}: InputSegmentRenderContext) {
+  if (kind === "quantity" || kind === "quantity-2") {
+    const isDecrease = side === "leading"
+    return (
+      <InputStepperButton
+        buttonProps={isDecrease ? decreaseButtonProps : increaseButtonProps}
+        disabled={disabled || readOnly}
+        label={formatStepperLabel(isDecrease ? "Decrease" : "Increase", quantityLabel)}
+        onStep={() => onStep(isDecrease ? -1 : 1)}
+        side={side}
+        size={size}
+      >
+        {isDecrease ? <MinusIcon /> : <PlusIcon />}
+      </InputStepperButton>
+    )
+  }
 
-const leadingSegmentRenderers: Partial<Record<InputKind, InputSegmentRenderer>> = {
-  "add-on": ({ disabled, leadingAddon }) =>
-    hasRenderableContent(leadingAddon) ? (
-      <InputSegment disabled={disabled} side="leading">
-        {leadingAddon}
-      </InputSegment>
-    ) : null,
-  "leading-button": ({ buttonLabel, disabled }) =>
-    hasRenderableContent(buttonLabel) ? (
-      <InputSegment disabled={disabled} interactive side="leading">
+  if (kind === "add-on") {
+    const addon = side === "leading" ? leadingAddon : trailingAddon
+    return hasRenderableContent(addon) ? (
+      <InputSegment disabled={disabled} side={side}>{addon}</InputSegment>
+    ) : null
+  }
+
+  const isDropdown = kind === `${side}-dropdown`
+  if (isDropdown || (kind === `${side}-button` && hasRenderableContent(buttonLabel))) {
+    return (
+      <InputSegment buttonProps={buttonProps} disabled={disabled} interactive side={side}>
         {buttonLabel}
+        {isDropdown ? <ChevronIcon /> : null}
       </InputSegment>
-    ) : null,
-  "leading-dropdown": ({ buttonLabel, disabled }) => (
-    <InputSegment disabled={disabled} interactive side="leading">
-      {buttonLabel}
-      <ChevronIcon />
-    </InputSegment>
-  ),
-  quantity: ({ disabled, quantityLabel, size }) => (
-    <InputStepperButton
-      disabled={disabled}
-      label={formatStepperLabel("Decrease", quantityLabel)}
-      side="leading"
-      size={size}
-    >
-      <MinusIcon />
-    </InputStepperButton>
-  ),
-  "quantity-2": ({ disabled, quantityLabel, size }) => (
-    <InputStepperButton
-      disabled={disabled}
-      label={formatStepperLabel("Decrease", quantityLabel)}
-      side="leading"
-      size={size}
-    >
-      <MinusIcon />
-    </InputStepperButton>
-  ),
-}
-
-const trailingSegmentRenderers: Partial<Record<InputKind, InputSegmentRenderer>> = {
-  "add-on": ({ disabled, trailingAddon }) =>
-    hasRenderableContent(trailingAddon) ? (
-      <InputSegment disabled={disabled} side="trailing">
-        {trailingAddon}
-      </InputSegment>
-    ) : null,
-  "trailing-button": ({ buttonLabel, disabled }) =>
-    hasRenderableContent(buttonLabel) ? (
-      <InputSegment disabled={disabled} interactive side="trailing">
-        {buttonLabel}
-      </InputSegment>
-    ) : null,
-  "trailing-dropdown": ({ buttonLabel, disabled }) => (
-    <InputSegment disabled={disabled} interactive side="trailing">
-      {buttonLabel}
-      <ChevronIcon />
-    </InputSegment>
-  ),
-  quantity: ({ disabled, quantityLabel, size }) => (
-    <InputStepperButton
-      disabled={disabled}
-      label={formatStepperLabel("Increase", quantityLabel)}
-      side="trailing"
-      size={size}
-    >
-      <PlusIcon />
-    </InputStepperButton>
-  ),
-  "quantity-2": ({ disabled, quantityLabel, size }) => (
-    <InputStepperButton
-      disabled={disabled}
-      label={formatStepperLabel("Increase", quantityLabel)}
-      side="trailing"
-      size={size}
-    >
-      <PlusIcon />
-    </InputStepperButton>
-  ),
-}
-
-function renderLeadingSegment(context: InputSegmentRenderContext) {
-  return leadingSegmentRenderers[context.kind]?.(context) ?? null
-}
-
-function renderTrailingSegment(context: InputSegmentRenderContext) {
-  return trailingSegmentRenderers[context.kind]?.(context) ?? null
+    )
+  }
+  return null
 }
 
 function formatStepperLabel(action: "Decrease" | "Increase", quantityLabel?: React.ReactNode) {
@@ -973,9 +979,11 @@ function resolveInputSize(
 export { Input, inputContent, inputControl, inputRoot, inputSurface }
 export type {
   ControlDensity,
+  InputActionButtonProps,
   InputKind,
   InputProps,
   InputSize,
+  InputStepperButtonProps,
   InputTag,
   InputVariant,
   InputVisualState,
