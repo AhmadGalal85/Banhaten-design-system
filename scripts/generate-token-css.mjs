@@ -129,9 +129,41 @@ function fontDeclarations(tokens) {
 }
 
 function scopedAliasDeclarations(tokens) {
+  // Custom properties inherit their computed values, not a live var() graph.
+  // Rebind every component alias that depends on a theme, color, or effect token.
+  const dependencies = new Set([
+    ...[tokens.tokens?.theme, tokens.tokens?.colorMode].flatMap((modes) =>
+      Object.values(modes ?? {}).flatMap((values) =>
+        Object.keys(values).map(tokenToCustomProperty),
+      ),
+    ),
+    ...Object.keys(tokens.cssVariables?.effects ?? {}),
+    ...Object.keys(tokens.cssVariables?.darkEffects ?? {}),
+    ...Object.keys(tokens.cssContract?.shadcnAliases ?? {}),
+  ])
+  const remaining = new Map(
+    cssVariableDeclarations(tokens, "system", "typography", "components"),
+  )
+  const dependentAliases = []
+  let addedAlias
+
+  do {
+    addedAlias = false
+    for (const [name, value] of remaining) {
+      const references = [...value.matchAll(/var\(\s*(--[a-z0-9-]+)/gi)]
+      if (!references.some(([, reference]) => dependencies.has(reference))) continue
+
+      dependentAliases.push([name, value])
+      dependencies.add(name)
+      remaining.delete(name)
+      addedAlias = true
+    }
+  } while (addedAlias)
+
   return mergeDeclarations(
     aliasDeclarations(tokens.cssContract?.shadcnAliases),
     cssVariableDeclarations(tokens, "scopedAliases"),
+    dependentAliases,
   )
 }
 
@@ -161,11 +193,6 @@ function mergeDeclarations(...groups) {
   return [...merged].sort(([left], [right]) => left.localeCompare(right))
 }
 
-function declarationsChangedFrom(base, next) {
-  const baseValues = new Map(base)
-  return next.filter(([name, value]) => baseValues.get(name) !== value)
-}
-
 function themeNames(tokens) {
   const themeValues = tokens.tokens?.theme ?? {}
   const modes = tokens.modes?.theme ?? Object.keys(themeValues)
@@ -178,13 +205,25 @@ function themeNames(tokens) {
 
 function themeDeclarations(tokens, theme, colorMode) {
   const themeValues = tokens.tokens?.theme?.[theme] ?? {}
-  const modeValues = tokens.tokens?.colorMode?.[colorMode] ?? {}
 
   return mergeDeclarations(
     primitiveAliasDeclarations(themeValues),
     liveTokenDeclarations(themeValues),
+    colorModeDeclarations(tokens, colorMode),
+  )
+}
+
+function colorModeDeclarations(tokens, colorMode) {
+  const modeValues = tokens.tokens?.colorMode?.[colorMode] ?? {}
+  const effects = {
+    ...tokens.cssVariables?.effects,
+    ...(colorMode === "dark" ? tokens.cssVariables?.darkEffects : {}),
+  }
+
+  return mergeDeclarations(
     primitiveAliasDeclarations(modeValues, ["colors/"]),
     liveTokenDeclarations(modeValues),
+    Object.entries(effects).map(([name, token]) => [name, token.value]),
     scopedAliasDeclarations(tokens),
   )
 }
@@ -193,6 +232,28 @@ function formatRule(selector, declarations) {
   return `${selector} {\n${declarations
     .map(([name, value]) => `  ${name}: ${value};`)
     .join("\n")}\n}`
+}
+
+function formatThemeRules(rules) {
+  // Factor equal declarations into selector groups. Each theme still declares
+  // every value locally; this never relies on inheritance from another theme.
+  const sharedDeclarations = new Map()
+  for (const { selectors, declarations } of rules) {
+    for (const [name, value] of declarations) {
+      const key = JSON.stringify([name, value])
+      if (!sharedDeclarations.has(key)) {
+        sharedDeclarations.set(key, { declaration: [name, value], selectors: [] })
+      }
+      sharedDeclarations.get(key).selectors.push(...selectors)
+    }
+  }
+  const groups = new Map()
+  for (const { declaration, selectors } of sharedDeclarations.values()) {
+    const selector = selectors.join(",\n")
+    if (!groups.has(selector)) groups.set(selector, [])
+    groups.get(selector).push(declaration)
+  }
+  return [...groups].map(([selector, declarations]) => formatRule(selector, declarations))
 }
 
 function normalizeLineEndings(value) {
@@ -218,7 +279,7 @@ function generateCss(tokens, authoredUtilities) {
   const defaultTheme = tokens.cssContract?.defaultTheme ?? "gray"
   const defaultRadius = tokens.cssContract?.defaultRadius ?? "default"
   const themes = themeNames(tokens)
-  const rootSelector = `:root,\n[data-theme="${defaultTheme}"]`
+  const alternateThemes = themes.filter((theme) => theme !== defaultTheme)
   const rootDeclarations = mergeDeclarations(
     rootContractDeclarations(tokens),
     fontDeclarations(tokens),
@@ -228,42 +289,46 @@ function generateCss(tokens, authoredUtilities) {
     aliasDeclarations(tokens.cssContract?.shadcnAliases),
     radiusAliasDeclarations(),
   )
-  const defaultLightDeclarations = themeDeclarations(
-    tokens,
-    defaultTheme,
-    "light",
+  const lightRules = [
+    { selectors: [":root", `[data-theme="${defaultTheme}"]`], declarations: rootDeclarations },
+    ...alternateThemes.map((theme) => ({
+      selectors: [`[data-theme="${theme}"]`],
+      declarations: themeDeclarations(tokens, theme, "light"),
+    })),
+  ]
+  const darkSelectors = [".dark", ...themes.flatMap((theme) => [
+    `.dark[data-theme="${theme}"]`,
+    `.dark [data-theme="${theme}"]`,
+  ])]
+  const darkDeclarations = colorModeDeclarations(tokens, "dark")
+  const lightValues = lightRules.map(({ declarations }) => new Map(declarations))
+  const commonDeclarations = darkDeclarations.filter(([name, value]) =>
+    lightValues.every((values) => values.get(name) === value),
   )
+  const commonNames = new Set(commonDeclarations.map(([name]) => name))
+  const modeSpecific = (declarations) => declarations.filter(([name]) => !commonNames.has(name))
   const sections = [
     "/* Banhaten design system tokens: deterministically generated from tokens/banhaten.tokens.json and tokens/banhaten.utilities.css. */",
-    formatRule(rootSelector, rootDeclarations),
+    formatRule(
+      [...lightRules.flatMap(({ selectors }) => selectors), ...darkSelectors].join(",\n"),
+      commonDeclarations,
+    ),
     lightThemeSectionStart,
+    ...formatThemeRules(lightRules.map((rule) => ({
+      ...rule,
+      declarations: modeSpecific(rule.declarations),
+    }))),
   ]
 
-  for (const theme of themes.filter((theme) => theme !== defaultTheme)) {
-    const overrides = declarationsChangedFrom(
-      defaultLightDeclarations,
-      themeDeclarations(tokens, theme, "light"),
-    )
-    sections.push(
-      formatRule(`[data-theme="${theme}"]`, overrides),
-    )
-  }
-
-  sections.push(lightThemeSectionEnd)
   sections.push(
+    lightThemeSectionEnd,
+    darkThemeSectionStart,
     formatRule(
-      `.dark,\n.dark[data-theme="${defaultTheme}"],\n.dark [data-theme="${defaultTheme}"]`,
-      mergeDeclarations(
-        primitiveAliasDeclarations(tokens.tokens?.colorMode?.dark, ["colors/"]),
-        liveTokenDeclarations(tokens.tokens?.colorMode?.dark),
-        cssVariableDeclarations(tokens, "darkEffects"),
-        scopedAliasDeclarations(tokens),
-      ),
+      darkSelectors.join(",\n"),
+      modeSpecific(darkDeclarations),
     ),
+    darkThemeSectionEnd,
   )
-  sections.push(darkThemeSectionStart)
-
-  sections.push(darkThemeSectionEnd)
 
   for (const [radius, values] of Object.entries(tokens.tokens?.radius ?? {})) {
     sections.push(

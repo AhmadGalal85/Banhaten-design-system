@@ -58,39 +58,6 @@ function assertCustomPropertyClosure(css, failures) {
   }
 }
 
-function ruleBody(css, selector) {
-  const marker = `${selector} {`;
-  let start = findMarker(css, marker);
-
-  if (!selector.includes("\n")) {
-    while (start !== -1) {
-      if (!css.slice(0, start).trimEnd().endsWith(",")) {
-        break;
-      }
-
-      start = findMarker(css, marker, start + marker.length);
-    }
-  }
-
-  if (start === -1) return null;
-
-  const open = css.indexOf("{", start);
-  const close = css.indexOf("\n}", open);
-
-  if (open === -1 || close === -1) return null;
-
-  return css.slice(open + 1, close);
-}
-
-function findMarker(css, marker, fromIndex = 0) {
-  const start = css.indexOf(marker, fromIndex);
-  if (start !== -1 || !marker.includes("\n")) return start;
-
-  const normalizedLineEndingMarker = escapeRegExp(marker).replace(/\n/g, "\\r?\\n");
-  const match = new RegExp(normalizedLineEndingMarker).exec(css.slice(fromIndex));
-  return match ? fromIndex + match.index : -1;
-}
-
 function assert(condition, message, failures) {
   if (!condition) failures.push(message);
 }
@@ -129,6 +96,26 @@ function assertCssContract(tokens, css, failures) {
 }
 
 function scopedAliasDeclarations(tokens) {
+  const definitions = Object.assign({}, ...["system", "typography", "components"].map(
+    (group) => tokens.cssVariables?.[group] ?? {},
+  ));
+  const scopeTokens = new Set([
+    ...[tokens.tokens?.theme, tokens.tokens?.colorMode].flatMap((modes) =>
+      Object.values(modes ?? {}).flatMap((values) => Object.keys(values).map(tokenToCustomProperty)),
+    ),
+    ...Object.keys(tokens.cssVariables?.effects ?? {}),
+    ...Object.keys(tokens.cssVariables?.darkEffects ?? {}),
+    ...Object.keys(tokens.cssContract?.shadcnAliases ?? {}),
+  ]);
+
+  function dependsOnScope(value, visited = new Set()) {
+    return [...value.matchAll(/var\(\s*(--[a-z0-9-]+)/gi)].some(([, reference]) => {
+      if (scopeTokens.has(reference)) return true;
+      if (visited.has(reference) || !definitions[reference]) return false;
+      return dependsOnScope(definitions[reference].value, new Set([...visited, reference]));
+    });
+  }
+
   return [
     ...Object.entries(tokens.cssContract?.shadcnAliases ?? {}).map(
       ([name, target]) => [name, `var(${target})`],
@@ -136,41 +123,58 @@ function scopedAliasDeclarations(tokens) {
     ...Object.entries(tokens.cssVariables?.scopedAliases ?? {}).map(
       ([name, token]) => [name, token.value],
     ),
+    ...Object.entries(definitions)
+      .filter(([, token]) => dependsOnScope(token.value))
+      .map(([name, token]) => [name, token.value]),
   ];
 }
 
-function assertThemeScopedShadcnAliases(tokens, css, failures) {
-  const aliases = scopedAliasDeclarations(tokens);
-  const defaultTheme = tokens.cssContract?.defaultTheme ?? "gray";
-
-  const inheritanceRoots = [
-    `:root,\n[data-theme="${defaultTheme}"]`,
-    `.dark,\n.dark[data-theme="${defaultTheme}"],\n.dark [data-theme="${defaultTheme}"]`,
-  ];
-
-  for (const selector of inheritanceRoots) {
-    const body = ruleBody(css, selector);
-    assert(body !== null, `Missing selector body for scoped aliases: ${selector}`, failures);
-    if (body === null) continue;
-
-    for (const [alias, value] of aliases) {
-      const aliasPattern = new RegExp(`${escapeRegExp(alias)}:\\s*${escapeRegExp(value)}\\s*;`);
-      assert(
-        aliasPattern.test(body),
-        `Missing inherited scoped alias ${alias}: ${value} in ${selector}`,
-        failures,
-      );
+function declarationsForSelectors(css, selectors) {
+  const declarations = new Map();
+  const withoutComments = css.replace(/\/\*[\s\S]*?\*\//g, "");
+  for (const [, selectorList, body] of withoutComments.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+    if (!selectorList.split(",").some((selector) => selectors.includes(selector.trim()))) continue;
+    for (const [, name, value] of body.matchAll(/(--[a-z0-9-]+)\s*:\s*([^;]+);/gi)) {
+      declarations.set(name, value.trim());
     }
   }
+  return declarations;
+}
 
-  for (const theme of (tokens.modes?.theme ?? []).filter(
-    (theme) => theme !== defaultTheme,
-  )) {
-    assert(
-      ruleBody(css, `[data-theme="${theme}"]`) !== null,
-      `Missing deduplicated theme override body: [data-theme="${theme}"]`,
-      failures,
-    );
+function assertThemeScopedTokenGraphs(tokens, css, failures) {
+  const aliases = scopedAliasDeclarations(tokens);
+  for (const theme of tokens.modes?.theme ?? []) {
+    const themeSelector = `[data-theme="${theme}"]`;
+    for (const mode of ["light", "dark"]) {
+      const expected = [
+        ...aliases,
+        ...Object.entries({
+          ...tokens.tokens.theme[theme],
+          ...tokens.tokens.colorMode[mode],
+        }).map(([name, token]) => [
+          tokenToCustomProperty(name),
+          token.alias ? `var(${tokenToCustomProperty(token.alias)})` : String(token.value),
+        ]),
+        ...Object.entries({
+          ...tokens.cssVariables.effects,
+          ...(mode === "dark" ? tokens.cssVariables.darkEffects : {}),
+        }).map(([name, token]) => [name, token.value]),
+      ];
+      const scopes = mode === "light"
+        ? [[themeSelector]]
+        : [[themeSelector, ".dark", `.dark${themeSelector}`], [themeSelector, `.dark ${themeSelector}`]];
+
+      for (const selectors of scopes) {
+        const declarations = declarationsForSelectors(css, selectors);
+        for (const [name, value] of expected) {
+          assert(
+            declarations.get(name) === value,
+            `Missing or incorrect ${mode} scoped token ${name} in ${selectors.join(" + ")}; expected ${value}`,
+            failures,
+          );
+        }
+      }
+    }
   }
 }
 
@@ -202,11 +206,7 @@ function assertTokenVariables(tokens, css, failures) {
 
 function assertComponentAliases(tokens, css, failures) {
   const defaultTheme = tokens.cssContract?.defaultTheme ?? "gray";
-  const rootSelector = `:root,\n[data-theme="${defaultTheme}"]`;
-  const body = ruleBody(css, rootSelector);
-
-  assert(body !== null, `Missing selector body for component aliases: ${rootSelector}`, failures);
-  if (body === null) return;
+  const actual = declarationsForSelectors(css, [":root", `[data-theme="${defaultTheme}"]`]);
 
   const declarations = ["system", "typography", "effects", "components"].flatMap(
     (group) =>
@@ -217,8 +217,7 @@ function assertComponentAliases(tokens, css, failures) {
   );
 
   for (const [alias, value] of declarations) {
-    const aliasPattern = new RegExp(`${escapeRegExp(alias)}:\\s*${escapeRegExp(value)}\\s*;`);
-    assert(aliasPattern.test(body), `Missing component alias ${alias}: ${value}`, failures);
+    assert(actual.get(alias) === value, `Missing component alias ${alias}: ${value}`, failures);
   }
 }
 
@@ -394,7 +393,7 @@ const failures = [];
 assertSourceFilesExist(tokens, failures);
 assertSelectors(tokens, css, failures);
 assertCssContract(tokens, css, failures);
-assertThemeScopedShadcnAliases(tokens, css, failures);
+assertThemeScopedTokenGraphs(tokens, css, failures);
 assertTokenVariables(tokens, css, failures);
 assertComponentAliases(tokens, css, failures);
 assertLiveAliasGraph(tokens, css, failures);
