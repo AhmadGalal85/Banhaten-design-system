@@ -1,6 +1,9 @@
 import * as React from "react"
 import { CreditCardIcon, SearchIcon } from "lucide-react"
 
+import { InputActionsDemo } from "../../../registry/examples/input-actions-demo"
+import inputActionsSource from "../../../registry/examples/input-actions-demo.tsx?raw"
+
 import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
 import type { Direction } from "./shared/inspector"
 import { Input } from "@/components/ui/input"
@@ -281,6 +284,14 @@ export function InputPage({
 }
 
 const inputAlternatives: DocAlternative[] = [
+  {
+    id: "actions",
+    title: "Quantity and actions",
+    description:
+      "Quantity buttons and typing share native onChange. The Apply segment uses buttonProps.onClick to submit the current values to this example.",
+    code: inputActionsSource,
+    children: <InputActionsDemo />,
+  },
   {
     id: "kinds",
     title: "Kinds",
