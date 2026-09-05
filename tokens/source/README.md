@@ -26,6 +26,12 @@ Elevation is the only public depth namespace. Components use semantic
 `--elevation-*` aliases; the underlying token primitive remains `shadow`
 because CSS renders elevation with `box-shadow`.
 
+The public naming rule is defined once in
+`schema/tokens.schema.json#/$defs/cssVariableName`. The compiler validates the
+complete catalog against that schema before returning or publishing it. CSS
+generation validates its input against the same schema, and metadata and CSS
+reference scanners reuse its naming rule through `scripts/token-schema.mjs`.
+
 The compiler rejects duplicate keys within a map and any cross-map collision
 that does not share explicit projection lineage. It also rejects unreferenced
 or reused fragments, filesystem aliases to the same file identity, symlink

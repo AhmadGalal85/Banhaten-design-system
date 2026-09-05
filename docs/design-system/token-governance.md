@@ -17,7 +17,14 @@ Do not add raw component styling literals directly to `registry/components`:
 - Component-local `color-mix()` percentages.
 - Legacy `--ds-*` fallbacks.
 
-`npm run tokens:check` enforces the generated CSS contract and component token usage.
+`npm run tokens:check` enforces the public token schema, generated CSS contract,
+and component token usage. `schema/tokens.schema.json#/$defs/cssVariableName`
+owns the naming rule for published variables and alias targets: `--bh-*` and
+`--elevation-*`. The compiler, CSS generator, component metadata scanner, and CSS
+reference checks share that contract through `scripts/token-schema.mjs`.
+Compilation and direct CSS generation validate the full catalog before comparing
+or writing artifacts, so schema failures stop both `tokens:check` and
+`contracts:check`.
 
 Structured tokens and aliases are authored in the domain and component-owned
 fragments under `tokens/source/`. `tokens/banhaten.tokens.json` is output-only
