@@ -4,6 +4,8 @@ import fs from "node:fs/promises"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 
+import { assertTokenCatalog } from "./token-schema.mjs"
+
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const defaultCatalogRoot = path.join(repoRoot, "tokens", "source")
 const defaultOutputPath = path.join(repoRoot, "tokens", "banhaten.tokens.json")
@@ -334,6 +336,7 @@ export async function compileTokenCatalog({
     tokens,
     cssVariables,
   }
+  assertTokenCatalog(catalog)
 
   return {
     catalog,

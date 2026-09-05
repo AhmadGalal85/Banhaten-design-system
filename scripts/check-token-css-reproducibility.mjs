@@ -12,8 +12,12 @@ const execFileAsync = promisify(execFile)
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const tempRoot = await fs.mkdtemp(path.join(os.tmpdir(), "banhaten-token-css-"))
 const sourceFiles = [
+  "package.json",
+  "schema/tokens.schema.json",
+  "src/cli/schema-validation.js",
   "scripts/compile-token-catalog.mjs",
   "scripts/generate-token-css.mjs",
+  "scripts/token-schema.mjs",
   "tokens/banhaten.utilities.css",
 ]
 
@@ -28,6 +32,7 @@ try {
     path.join(tempRoot, "tokens", "source"),
     { recursive: true },
   )
+  await fs.symlink(path.join(repoRoot, "node_modules"), path.join(tempRoot, "node_modules"), "dir")
 
   const compilerPath = path.join(
     tempRoot,
@@ -70,12 +75,47 @@ try {
     { code: "ENOENT" },
     "stdout generation must not require or create a previous globals.css",
   )
+
+  const contractPath = path.join(tempRoot, "tokens", "source", "contract.json")
+  const contract = JSON.parse(await fs.readFile(contractPath, "utf8"))
+  delete contract.values.sourceStatus
+  await fs.writeFile(contractPath, JSON.stringify(contract))
+  for (const flag of ["--check", "--write"]) {
+    await assert.rejects(
+      execFileAsync(process.execPath, [compilerPath, flag], { cwd: tempRoot }),
+      (error) => {
+        assert.match(error.stderr, /Compiled token catalog failed schema validation:.*sourceStatus/)
+        return true
+      },
+      `${flag} must validate the compiled catalog before comparing or writing artifacts`,
+    )
+    assert.equal(await fs.readFile(path.join(tempRoot, "tokens", "banhaten.tokens.json"), "utf8"), compiledTokens)
+  }
+
+  const invalidTokens = JSON.parse(compiledTokens)
+  invalidTokens.cssVariables.system["--shadow-fixture"] = { type: "shadow", value: "none" }
+  await fs.writeFile(path.join(tempRoot, "tokens", "banhaten.tokens.json"), JSON.stringify(invalidTokens))
+  const outputCssPath = path.join(tempRoot, "registry", "styles", "globals.css")
+  await fs.mkdir(path.dirname(outputCssPath), { recursive: true })
+  await fs.writeFile(outputCssPath, expectedCss)
+  for (const flags of [[], ["--check"], ["--write"]]) {
+    await assert.rejects(
+      execFileAsync(process.execPath, [generatorPath, ...flags], { cwd: tempRoot }),
+      (error) => {
+        assert.match(error.stderr, /tokens\/banhaten.tokens.json failed schema validation:.*property name must be valid/)
+        assert.equal(error.stdout, "", "invalid tokens must not emit CSS")
+        return true
+      },
+      "direct CSS generation must reject invalid published tokens",
+    )
+    assert.equal(await fs.readFile(outputCssPath, "utf8"), expectedCss)
+  }
 } finally {
   await fs.rm(tempRoot, { force: true, recursive: true })
 }
 
 console.log(
-  "Clean-room token catalog and CSS generation passed without previous aggregate artifacts.",
+  "Clean-room token catalog and CSS generation passed; invalid contracts cannot publish artifacts.",
 )
 
 function normalizeLineEndings(value) {

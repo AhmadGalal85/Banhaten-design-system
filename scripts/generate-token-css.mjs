@@ -4,6 +4,8 @@ import { readFileSync, writeFileSync } from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 
+import { assertTokenCatalog } from "./token-schema.mjs"
+
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const tokensPath = path.join(repoRoot, "tokens", "banhaten.tokens.json")
 const authoredUtilitiesPath = path.join(
@@ -277,6 +279,7 @@ function generateCss(tokens, authoredUtilities) {
 }
 
 const tokens = readJson(tokensPath)
+assertTokenCatalog(tokens, "tokens/banhaten.tokens.json")
 const authoredUtilities = readAuthoredUtilities(authoredUtilitiesPath)
 const generatedCss = generateCss(tokens, authoredUtilities)
 

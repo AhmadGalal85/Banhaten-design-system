@@ -11,6 +11,10 @@ import {
   MAX_TOKEN_SOURCE_LINES,
   mergeOwnedFragments,
 } from "./compile-token-catalog.mjs"
+import {
+  assertTokenCatalog,
+  isTokenCustomProperty,
+} from "./token-schema.mjs"
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const aggregatePath = path.join(repoRoot, "tokens", "banhaten.tokens.json")
@@ -31,6 +35,10 @@ assert.equal(
   aggregate,
   "the published aggregate must be compiled from owned token sources",
 )
+assert.doesNotThrow(() => assertTokenCatalog(firstCompilation.catalog))
+for (const name of ["--bh-bg-default", "--elevation-01", "--elevation-popover"]) {
+  assert.equal(isTokenCustomProperty(name), true, `${name} is a public token name`)
+}
 assert(
   firstCompilation.sourceFiles.every(
     ({ lineCount }) => lineCount <= MAX_TOKEN_SOURCE_LINES,
@@ -352,6 +360,44 @@ await assertRejectsFixture(
   "cross-map token collisions require an explicit projection",
 )
 
+for (const name of [
+  "--shadow-fixture",
+  "--ds-fixture",
+  "--bh-Fixture",
+  "--bh-fixture_invalid",
+  "--elevation-",
+]) {
+  assert.equal(isTokenCustomProperty(name), false, `${name} is not a public token name`)
+  await assertRejectsFixture(
+    async ({ root }) => {
+      await writeJson(path.join(root, "system.json"), ownedSource("system", {
+        [name]: { type: "number", value: "1" },
+      }))
+    },
+    /Compiled token catalog failed schema validation:.*\/cssVariables\/system.*property name must be valid/,
+    `compilation must reject the unsupported public token name ${name}`,
+  )
+}
+
+await assertRejectsFixture(
+  async ({ root }) => {
+    await writeJson(path.join(root, "system.json"), ownedSource("system", cssValue(1)))
+  },
+  /Compiled token catalog failed schema validation:.*\/cssVariables\/system\/--bh-fixture\/value must be string/,
+  "compilation must enforce token values as well as naming rules",
+)
+
+await assertRejectsFixture(
+  async ({ root }) => {
+    const contractPath = path.join(root, "contract.json")
+    const contract = JSON.parse(await fs.readFile(contractPath, "utf8"))
+    delete contract.values.sourceStatus
+    await writeJson(contractPath, contract)
+  },
+  /Compiled token catalog failed schema validation:.*must have required property 'sourceStatus'/,
+  "compilation must enforce the entire public catalog schema",
+)
+
 console.log(
   `Token catalog ownership passed for ${firstCompilation.sourceFiles.length} deterministic sources.`,
 )
@@ -391,15 +437,26 @@ async function assertRejectsFixture(configure, expected, message) {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), "banhaten-token-source-"))
   const manifest = {
     contract: "contract.json",
-    tokens: [{ name: "numbers", sources: ["tokens.json"] }],
-    cssVariables: [{ name: "system", sources: ["system.json"] }],
+    tokens: [
+      { name: "numbers", sources: ["tokens.json"] },
+      ...Object.entries({ colorMode: "light", theme: "gray", radius: "default" })
+        .map(([name, mode]) => ({
+          name,
+          maps: [{ name: mode, sources: [`${name}.json`] }],
+        })),
+    ],
+    cssVariables: ["system", "typography", "effects", "components", "darkEffects", "scopedAliases"]
+      .map((name) => ({ name, sources: [`${name}.json`] })),
   }
+  const contract = { ...firstCompilation.catalog, name: "fixture" }
+  delete contract.tokens
+  delete contract.cssVariables
   let extraCleanup
   try {
     await Promise.all([
       writeJson(
         path.join(root, "contract.json"),
-        ownedSource("contract", { name: "fixture" }),
+        ownedSource("contract", contract),
       ),
       writeJson(
         path.join(root, "tokens.json"),
@@ -407,11 +464,19 @@ async function assertRejectsFixture(configure, expected, message) {
           "space/none": { type: "number", value: 0 },
         }),
       ),
-      writeJson(
-        path.join(root, "system.json"),
-        ownedSource("system", cssValue("1")),
-      ),
+      ...["colorMode", "theme", "radius"].map((name) => writeJson(
+        path.join(root, `${name}.json`),
+        ownedSource(name, { "fixture/value": { type: "number", value: 0 } }),
+      )),
+      ...manifest.cssVariables.map(({ name }) => writeJson(
+        path.join(root, `${name}.json`),
+        ownedSource(name, name === "system" ? cssValue("1") : {
+          [`--bh-fixture-${name.toLowerCase()}`]: { type: "number", value: "1" },
+        }),
+      )),
     ])
+    await writeJson(path.join(root, "manifest.json"), manifest)
+    await compileTokenCatalog({ catalogRoot: root })
     const configured = await configure({ root, manifest })
     extraCleanup = configured?.extraCleanup
     await writeJson(path.join(root, "manifest.json"), manifest)

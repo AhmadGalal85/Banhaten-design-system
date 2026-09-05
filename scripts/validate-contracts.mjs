@@ -6,16 +6,21 @@ import { fileURLToPath } from "node:url"
 
 import { assertSchema } from "../src/cli/schema-validation.js"
 import { compileTokenCatalog } from "./compile-token-catalog.mjs"
+import { tokenSchema } from "./token-schema.mjs"
 import {
   compileRegistryIndex,
   serializeRegistryJson,
 } from "./registry-catalog.mjs"
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
+const [registrySchema, configSchema] = await Promise.all([
+  readJson("schema/registry.schema.json"),
+  readJson("schema/config.schema.json"),
+])
 const contracts = [
-  ["registry/index.json", "schema/registry.schema.json"],
-  ["tokens/banhaten.tokens.json", "schema/tokens.schema.json"],
-  ["banhaten.config.example.json", "schema/config.schema.json"],
+  ["registry/index.json", registrySchema],
+  ["tokens/banhaten.tokens.json", tokenSchema],
+  ["banhaten.config.example.json", configSchema],
 ]
 
 const [compiledRegistry, publishedRegistry, compiledTokens, publishedTokens] =
@@ -36,11 +41,8 @@ if (publishedTokens !== compiledTokens.output) {
   )
 }
 
-for (const [dataFile, schemaFile] of contracts) {
-  const [data, schema] = await Promise.all([
-    readJson(dataFile),
-    readJson(schemaFile),
-  ])
+for (const [dataFile, schema] of contracts) {
+  const data = await readJson(dataFile)
   assertSchema(data, schema, dataFile)
 }
 
