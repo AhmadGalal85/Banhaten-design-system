@@ -137,6 +137,166 @@ test.describe("control density and golden recipes", () => {
   })
 })
 
+test.describe("table", () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto("/#table")
+    await expect(page.getByRole("heading", { level: 1, name: "Table" })).toBeVisible()
+  })
+
+  test("renders ratings as readable star icons", async ({ page }) => {
+    const rating = page.locator('#table-alternative-controls .ds-table-rating')
+    await expect(rating).toHaveAttribute("aria-label", "4 out of 5")
+
+    const stars = rating.locator("svg")
+    await expect(stars).toHaveCount(5)
+    await expect(rating.locator("svg.is-filled")).toHaveCount(4)
+
+    const measurement = await rating.evaluate((element) => ({
+      height: element.getBoundingClientRect().height,
+      stars: Array.from(element.querySelectorAll("svg")).map((star) => {
+        const rect = star.getBoundingClientRect()
+        return { height: rect.height, width: rect.width }
+      }),
+      width: element.getBoundingClientRect().width,
+    }))
+
+    expect(measurement.height).toBeCloseTo(16, 1)
+    expect(measurement.width).toBeCloseTo(84, 1)
+    for (const star of measurement.stars) {
+      expect(star.height).toBeCloseTo(16, 1)
+      expect(star.width).toBeCloseTo(16, 1)
+    }
+  })
+
+  test("keeps progress indicators unclipped and preserves meter tones", async ({
+    page,
+  }) => {
+    const controls = page.locator("#table-alternative-controls")
+    await expect(controls).toBeVisible()
+
+    const meters = controls.locator('[data-slot="progress"]')
+    await expect(meters).toHaveCount(2)
+
+    const measurements = await meters.evaluateAll((elements) =>
+      elements.map((element) => {
+        const track = element.querySelector<HTMLElement>('[data-slot="progress-track"]')
+        const fill = element.querySelector<HTMLElement>('[data-slot="progress-fill"]')
+        const indicator = element.querySelector<HTMLElement>('[data-slot="progress-indicator"]')
+        const value = element.querySelector<HTMLElement>('[data-slot="progress-indicator-value"]')
+
+        if (!track || !fill || !indicator || !value) {
+          throw new Error("Incomplete table progress anatomy")
+        }
+
+        return {
+          fillColor: getComputedStyle(fill).backgroundColor,
+          indicatorHeight: indicator.getBoundingClientRect().height,
+          indicatorOverflow: getComputedStyle(indicator).overflow,
+          rootHeight: element.getBoundingClientRect().height,
+          size: element.getAttribute("data-size"),
+          trackHeight: track.getBoundingClientRect().height,
+          value: value.textContent,
+        }
+      })
+    )
+
+    expect(measurements.map(({ value }) => value)).toEqual(["40%", "82%"])
+    expect(measurements[0].fillColor).not.toBe(measurements[1].fillColor)
+
+    for (const measurement of measurements) {
+      expect(measurement.size).toBe("lg")
+      expect(measurement.trackHeight).toBeCloseTo(8, 1)
+      expect(measurement.rootHeight).toBeGreaterThanOrEqual(16)
+      expect(measurement.indicatorHeight).toBeGreaterThanOrEqual(16)
+      expect(measurement.indicatorOverflow).toBe("visible")
+    }
+
+    const rtlMeter = page.locator('#table-alternative-rtl [data-slot="progress"]').first()
+    const rtlMeasurement = await rtlMeter.evaluate((element) => {
+      const track = element.querySelector<HTMLElement>('[data-slot="progress-track"]')
+      const fill = element.querySelector<HTMLElement>('[data-slot="progress-fill"]')
+
+      if (!track || !fill) throw new Error("Incomplete RTL progress anatomy")
+
+      return {
+        direction: getComputedStyle(element).direction,
+        fillRight: fill.getBoundingClientRect().right,
+        trackRight: track.getBoundingClientRect().right,
+      }
+    })
+
+    expect(rtlMeasurement.direction).toBe("rtl")
+    expect(rtlMeasurement.fillRight).toBeCloseTo(rtlMeasurement.trackRight, 1)
+  })
+
+  test("renders shared tags without styling their inner labels as nested pills", async ({
+    page,
+  }) => {
+    const labels = page.locator("#table-alternative-labels")
+    await expect(labels).toBeVisible()
+
+    const tags = labels.locator('[data-slot="tag"]')
+    await expect(tags).toHaveCount(7)
+
+    const anatomy = await tags.evaluateAll((elements) =>
+      elements.map((element) => {
+        const label = element.querySelector<HTMLElement>('[data-slot="tag-label"]')
+        if (!label) throw new Error("Missing shared Tag label")
+
+        const rootStyle = getComputedStyle(element)
+        const labelStyle = getComputedStyle(label)
+
+        return {
+          labelBorderWidth: labelStyle.borderWidth,
+          labelMinHeight: labelStyle.minHeight,
+          labelPaddingInlineEnd: labelStyle.paddingInlineEnd,
+          labelPaddingInlineStart: labelStyle.paddingInlineStart,
+          rootBorderWidth: rootStyle.borderWidth,
+          rootHeight: element.getBoundingClientRect().height,
+        }
+      })
+    )
+
+    for (const item of anatomy) {
+      expect(item.rootHeight).toBeCloseTo(24, 1)
+      expect(item.rootBorderWidth).toBe("1px")
+      expect(item.labelBorderWidth).toBe("0px")
+      expect(item.labelMinHeight).toBe("auto")
+      expect(item.labelPaddingInlineStart).toBe("0px")
+      expect(item.labelPaddingInlineEnd).toBe("0px")
+    }
+  })
+
+  test("does not reserve an empty scrollbar gutter beside the final column", async ({
+    page,
+  }) => {
+    for (const { direction, selector } of [
+      { direction: "ltr", selector: "#table-alternative-labels" },
+      { direction: "rtl", selector: "#table-alternative-rtl" },
+    ]) {
+      const wrap = page.locator(`${selector} .ds-table-wrap`)
+      await expect(wrap).toBeVisible()
+
+      const measurement = await wrap.evaluate((element) => {
+        const style = getComputedStyle(element)
+        const borderWidth =
+          Number.parseFloat(style.borderLeftWidth) +
+          Number.parseFloat(style.borderRightWidth)
+
+        return {
+          direction: style.direction,
+          reservedGutter: element.offsetWidth - element.clientWidth - borderWidth,
+          scrollbarGutter: style.scrollbarGutter,
+        }
+      })
+
+      expect(measurement.direction).toBe(direction)
+      expect(measurement.scrollbarGutter).toBe("auto")
+      expect(measurement.reservedGutter).toBeLessThanOrEqual(1)
+    }
+  })
+})
+
 test.describe("alert", () => {
   test.beforeEach(async ({ page }) => {
     await page.goto("/#alert")
