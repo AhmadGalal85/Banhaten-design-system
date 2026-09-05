@@ -34,7 +34,13 @@ keyframes, global and accessibility rules, and typography utilities live in
 `registry/styles/globals.css` is regenerated from the compiled token catalog and
 that authored CSS source.
 
-The generator emits the complete default-theme graph once, then emits only declarations whose values differ for each alternate theme. Dark mode and alternate themes inherit unchanged scoped aliases through the cascade. This keeps the live graph auditable without duplicating identical declarations.
+Each theme boundary emits its complete palette, semantic aliases, effects, and
+dependent component aliases. Dark mode rebinds the semantic and component graph
+both on `.dark` elements and on themed descendants. CSS custom properties inherit
+computed values, so identical `var()` declarations must be repeated at these
+boundaries to resolve against the local theme. Other typography and layout tokens
+retain their existing inheritance behavior. The token contract check verifies
+these graphs for every supported light and dark theme scope.
 
 The default appearance uses `gray` for both brand roles and the neutral ramp.
 As a result, product surfaces, links, focus states, and primary actions are
