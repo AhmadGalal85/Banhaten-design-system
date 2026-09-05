@@ -148,15 +148,18 @@ async function restoreFileSnapshot(targetPath, snapshot) {
 }
 
 export async function writeFile(targetPath, content, options) {
-  const alreadyExists = await exists(targetPath)
+  if (!activeFileTransaction) {
+    throw new Error(`refusing non-transactional write to ${targetPath}`)
+  }
+
+  const current = await readFileForUpdate(targetPath)
+  const alreadyExists = current !== null
   const isBinary = Buffer.isBuffer(content)
   const contentBuffer = isBinary ? content : Buffer.from(content, "utf8")
-  const current = alreadyExists ? await fs.readFile(targetPath) : null
   const isEqual = current?.equals(contentBuffer) || false
   if (options.expectedCurrent !== undefined) {
     const expectedCurrent = toExpectedBuffer(options.expectedCurrent)
     assertExpectedCurrent(targetPath, current, expectedCurrent)
-    registerPrecondition(targetPath, expectedCurrent)
   }
 
   if (options.dryRun) {
@@ -170,10 +173,6 @@ export async function writeFile(targetPath, content, options) {
     return "kept"
   }
 
-  if (!activeFileTransaction) {
-    throw new Error(`refusing non-transactional write to ${targetPath}`)
-  }
-
   const existingPlan = activeFileTransaction.writes.get(targetPath)
   if (existingPlan && !existingPlan.content.equals(contentBuffer)) {
     throw new Error(`conflicting planned writes for ${targetPath}`)
@@ -184,6 +183,14 @@ export async function writeFile(targetPath, content, options) {
   })
 
   return alreadyExists ? "updated" : "wrote"
+}
+
+// Pin the bytes (or absence) used for ownership checks and read/modify/write
+// planning. Later reads and writes must agree with this first observation.
+export async function readFileForUpdate(targetPath) {
+  const current = await readFileContent(targetPath)
+  registerPrecondition(targetPath, current)
+  return current
 }
 
 export async function assertFileUnchanged(targetPath, expectedCurrent) {
@@ -207,7 +214,7 @@ function registerPrecondition(targetPath, expectedCurrent) {
     assertExpectedCurrent(targetPath, existing, expectedCurrent)
     return
   }
-  activeFileTransaction.preconditions.set(targetPath, expectedCurrent)
+  activeFileTransaction.preconditions.set(targetPath, toExpectedBuffer(expectedCurrent))
 }
 
 function assertExpectedCurrent(targetPath, current, expected) {
