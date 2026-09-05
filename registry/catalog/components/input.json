@@ -1,5 +1,5 @@
 {
-  "description": "Tokenized input field with semantic control density, labels, helper and error text, explicit icons, shared keyboard shortcuts, add-ons, tags, default and soft styles, and RTL states.",
+  "description": "Tokenized input field with native quantity stepping, action-button contracts, semantic control density, labels, helper and error text, icons, shortcuts, add-ons, tags, default and soft styles, and RTL states.",
   "dependencies": {
     "class-variance-authority": "^0.7.1",
     "lucide-react": "^1.17.0"
@@ -33,6 +33,26 @@
     }
   ],
   "props": {
+    "buttonProps": {
+      "type": "InputActionButtonProps",
+      "default": null,
+      "description": "Native button props for leading/trailing button and dropdown kinds, including onClick, keyboard handlers, ref, disabled, and ARIA attributes. Defaults to type=button; consumers supply the action or popup."
+    },
+    "decreaseButtonProps": {
+      "type": "InputStepperButtonProps",
+      "default": null,
+      "description": "Native props for the decrease button, excluding children and type. Supports localized aria-label, ref, and onClick; preventDefault cancels the step. Field disabled and readOnly always disable the stepper."
+    },
+    "increaseButtonProps": {
+      "type": "InputStepperButtonProps",
+      "default": null,
+      "description": "Native props for the increase button, excluding children and type. Supports localized aria-label, ref, and onClick; preventDefault cancels the step. Field disabled and readOnly always disable the stepper."
+    },
+    "onChange": {
+      "type": "React.ChangeEventHandler<HTMLInputElement>",
+      "default": null,
+      "description": "Receives native input changes from typing and quantity buttons. Quantity kinds use type=number, respect min/max/step, and support controlled value or uncontrolled defaultValue. step=any uses one-unit button increments."
+    },
     "density": {
       "type": "\"compact\" | \"default\" | \"comfortable\"",
       "default": "default",
@@ -158,7 +178,8 @@
     }
   ],
   "examples": [
-    "examples/input-demo.tsx"
+    "examples/input-demo.tsx",
+    "examples/input-actions-demo.tsx"
   ],
   "tokens": [
     "--bh-border-danger-strong",

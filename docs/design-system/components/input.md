@@ -24,6 +24,48 @@ Input is the text-entry field primitive for forms, filters, search, numeric entr
 | `trailingIcon` | `ReactNode \| false` | `null` | A node enables the trailing slot; false always removes it. |
 | `shortcutKeys` | `readonly string[]` | `["Mod", "K"]` | For `kind="shortcut"`, renders one compact, platform-aware Shortcut chip. |
 | `shortcut` | `ReactNode` | `null` | Deprecated compact-chip content escape hatch; prefer `shortcutKeys`. |
+| `buttonProps` | `InputActionButtonProps` | `undefined` | Native button events, ref, disabled state, class name, and ARIA attributes for button and dropdown kinds. Defaults to `type="button"`. |
+| `decreaseButtonProps`, `increaseButtonProps` | `InputStepperButtonProps` | `undefined` | Native stepper-button props, excluding children and type. Override `aria-label` for localization. Calling `preventDefault()` in `onClick` cancels the step. |
+| `value`, `defaultValue`, `onChange` | Native input props | `undefined` | Quantity buttons and typing use the same `onChange` contract. Use `value` with `onChange` for controlled fields, or `defaultValue` for uncontrolled fields. |
+| `min`, `max`, `step` | Native number-input props | Native defaults | Quantity kinds always render `type="number"` and use browser stepping rules. With `step="any"`, the buttons step by one while typing remains unrestricted. |
+
+## Quantity and actions
+
+```tsx
+const [quantity, setQuantity] = React.useState("1")
+
+<Input
+  kind="quantity"
+  label="Quantity"
+  quantityLabel="Quantity"
+  min={0}
+  max={10}
+  step={1}
+  value={quantity}
+  onChange={(event) => setQuantity(event.currentTarget.value)}
+/>
+
+<Input
+  kind="trailing-button"
+  label="Search"
+  buttonLabel="Search"
+  value={query}
+  onChange={(event) => setQuery(event.currentTarget.value)}
+  buttonProps={{ onClick: () => runSearch(query) }}
+/>
+```
+
+Quantity buttons do not submit forms. They update uncontrolled values directly,
+notify `onInput` and `onChange`, and let the parent accept or reject a controlled
+change. Steps that cannot move within the bounds emit no change. `disabled`,
+`state="disabled"`, and `readOnly` disable both steppers; per-button `disabled`
+can restrict one direction.
+
+Dropdown kinds expose a trigger. Connect the popup action and its accessibility
+state through `buttonProps.onClick`, `aria-haspopup`, `aria-expanded`,
+`aria-controls`, and `ref`. For a menu library that composes its trigger with
+`asChild`, use `InputGroup` with `InputGroupButton` and the library's trigger.
+Button events bubble normally and retain button focus.
 
 ## Migration
 
@@ -54,6 +96,7 @@ npx banhaten add input
 ## Examples
 
 Primary registry example: `examples/input-demo.tsx`.
+Controlled quantity and action example: `examples/input-actions-demo.tsx`.
 
 Open the live component page or run `npx banhaten docs input` to inspect source files, install command, and examples.
 
@@ -74,6 +117,10 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 | `supportedExports` | `components/input-content.ts: getInputDefaultValue, getInputHelperText, getInputPlaceholder, getInputTags, inputCopy`, `components/input.tsx: Input, inputContent, inputControl, inputRoot, inputSurface` |
 | `parts` | `Input` |
 | `registryDependencies` | `kbd` |
+| `props.buttonProps` | `InputActionButtonProps; default null; Native button props for leading/trailing button and dropdown kinds, including onClick, keyboard handlers, ref, disabled, and ARIA attributes. Defaults to type=button; consumers supply the action or popup.` |
+| `props.decreaseButtonProps` | `InputStepperButtonProps; default null; Native props for the decrease button, excluding children and type. Supports localized aria-label, ref, and onClick; preventDefault cancels the step. Field disabled and readOnly always disable the stepper.` |
+| `props.increaseButtonProps` | `InputStepperButtonProps; default null; Native props for the increase button, excluding children and type. Supports localized aria-label, ref, and onClick; preventDefault cancels the step. Field disabled and readOnly always disable the stepper.` |
+| `props.onChange` | `React.ChangeEventHandler<HTMLInputElement>; default null; Receives native input changes from typing and quantity buttons. Quantity kinds use type=number, respect min/max/step, and support controlled value or uncontrolled defaultValue. step=any uses one-unit button increments.` |
 | `props.density` | `"compact" \| "default" \| "comfortable"; default "default"; Preferred cross-component sizing contract. Overrides the legacy size prop with 32px, 36px, or 40px control heights.` |
 | `props.hasLeadingIcon` | `boolean; default false; Deprecated compatibility alias for showAtSign.` |
 | `props.leadingIcon` | `React.ReactNode \| false; default null; Supplies and enables a custom 16px glyph inside the shared 20px leading slot; false always removes the slot.` |

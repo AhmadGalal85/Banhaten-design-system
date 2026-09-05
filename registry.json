@@ -701,7 +701,7 @@
       "name": "input",
       "type": "registry:component",
       "title": "Input",
-      "description": "Tokenized input field with semantic control density, labels, helper and error text, explicit icons, shared keyboard shortcuts, add-ons, tags, default and soft styles, and RTL states.",
+      "description": "Tokenized input field with native quantity stepping, action-button contracts, semantic control density, labels, helper and error text, icons, shortcuts, add-ons, tags, default and soft styles, and RTL states.",
       "author": "Ahmad Galal",
       "registryDependencies": [
         "base",
