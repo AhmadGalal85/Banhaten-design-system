@@ -29,6 +29,14 @@ output/playwright/banhaten-create-mobile-preview.png
 output/playwright/banhaten-create-mobile.png
 output/playwright/banhaten-display-menu.png
 output/playwright/banhaten-variation-overlay.png
+
+# Local visual QA evidence and review renders.
+output/design-audit-feedback-validation/
+output/design-audit/bh-prototype-feedback/
+output/templates/
+output/playwright/elevation-*
+output/playwright/sidebar-*
+
 .claude/launch.json
 playground/e2e/__screenshots__/tooltip-base-card.png
 playground/e2e/__screenshots__/toolbar-base-card.png
