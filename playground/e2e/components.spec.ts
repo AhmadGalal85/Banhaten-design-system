@@ -454,7 +454,7 @@ test.describe("documentation shell", () => {
 
     const dialog = page.getByRole("dialog", { name: "Customize" })
     const dialogHeading = dialog.getByRole("heading", { name: "Customize" })
-    const grayTheme = dialog.getByRole("button", { name: "Gray" })
+    const blueTheme = dialog.getByRole("button", { name: "Blue" })
     const greenTheme = dialog.getByRole("button", { name: "Green" })
     const purpleTheme = dialog.getByRole("button", { name: "Purple" })
     const lightMode = dialog.getByRole("button", { name: "Light", exact: true })
@@ -466,7 +466,7 @@ test.describe("documentation shell", () => {
     const getSelectedModeBackground = () =>
       lightMode.evaluate((element) => getComputedStyle(element).backgroundColor)
 
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "blue")
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "gray")
     const initialModeBackground = await getSelectedModeBackground()
 
     await greenTheme.hover()
@@ -495,20 +495,20 @@ test.describe("documentation shell", () => {
       dialog.getByText("Previewing Purple · move away to restore", { exact: true })
     ).toBeVisible()
     await dialogHeading.hover()
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "blue")
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "gray")
     await expect.poll(getSelectedModeBackground).toBe(initialModeBackground)
 
-    await grayTheme.hover()
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "gray")
-    await dialogHeading.hover()
+    await blueTheme.hover()
     await expect(page.locator("html")).toHaveAttribute("data-theme", "blue")
-
-    await grayTheme.click()
+    await dialogHeading.hover()
     await expect(page.locator("html")).toHaveAttribute("data-theme", "gray")
+
+    await blueTheme.click()
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "blue")
     await greenTheme.hover()
     await expect(page.locator("html")).toHaveAttribute("data-theme", "green")
     await dialogHeading.hover()
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "gray")
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "blue")
 
     await darkMode.hover()
     await expect(page.locator("html")).toHaveClass(/\bdark\b/)
