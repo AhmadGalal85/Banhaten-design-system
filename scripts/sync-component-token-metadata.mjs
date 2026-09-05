@@ -4,6 +4,8 @@ import fs from "node:fs/promises"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 
+import { isTokenCustomProperty } from "./token-schema.mjs"
+
 import {
   compileRegistryCatalog,
   readRegistryCatalog,
@@ -26,8 +28,8 @@ for (const [componentName, component] of Object.entries(registry.components)) {
 
     const sourcePath = path.join(repoRoot, "registry", file.source)
     const source = await fs.readFile(sourcePath, "utf8")
-    for (const match of source.matchAll(/--(?:bh|elevation)-[A-Za-z0-9_-]+/g)) {
-      if (!match[0].endsWith("-")) tokenNames.add(match[0])
+    for (const [name] of source.matchAll(/--[A-Za-z0-9_-]+/g)) {
+      if (isTokenCustomProperty(name) && !name.endsWith("-")) tokenNames.add(name)
     }
   }
 

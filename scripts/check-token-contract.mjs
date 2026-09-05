@@ -4,6 +4,8 @@ import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { isTokenCustomProperty } from "./token-schema.mjs";
+
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const tokensPath = path.join(repoRoot, "tokens", "banhaten.tokens.json");
 const cssPath = path.join(repoRoot, "registry", "styles", "globals.css");
@@ -44,9 +46,9 @@ function assertCustomPropertyClosure(css, failures) {
   const defined = definedCustomProperties(css);
   const missing = new Set();
 
-  for (const match of css.matchAll(/var\(\s*(--bh-[A-Za-z0-9_-]+)\s*(,)?/g)) {
+  for (const match of css.matchAll(/var\(\s*(--[A-Za-z0-9_-]+)\s*(,)?/g)) {
     const [, customProperty, hasFallback] = match;
-    if (!hasFallback && !defined.has(customProperty)) {
+    if (isTokenCustomProperty(customProperty) && !hasFallback && !defined.has(customProperty)) {
       missing.add(customProperty);
     }
   }

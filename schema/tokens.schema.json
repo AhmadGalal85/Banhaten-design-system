@@ -69,7 +69,7 @@
         "shadcnAliases": {
           "type": "object",
           "minProperties": 1,
-          "additionalProperties": { "type": "string", "pattern": "^--" }
+          "additionalProperties": { "$ref": "#/$defs/cssVariableName" }
         }
       }
     },
@@ -142,10 +142,14 @@
         }
       ]
     },
+    "cssVariableName": {
+      "type": "string",
+      "pattern": "^--(?:bh|elevation)-[a-z0-9-]+$"
+    },
     "cssVariableMap": {
       "type": "object",
       "minProperties": 1,
-      "propertyNames": { "pattern": "^--(?:bh|shadow)-[a-z0-9-]+$" },
+      "propertyNames": { "$ref": "#/$defs/cssVariableName" },
       "additionalProperties": { "$ref": "#/$defs/cssVariableToken" }
     },
     "cssVariableToken": {
