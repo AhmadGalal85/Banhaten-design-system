@@ -611,14 +611,14 @@ test.describe("token and contrast documentation", () => {
     }
   })
 
-  test("reports the frozen full contrast audit and supports pass/fail filtering", async ({ page }) => {
+  test("reports the full clean contrast audit and supports pass/fail filtering", async ({ page }) => {
     await page.goto("/#color-contrast")
-    await expect(page.getByText("742", { exact: true })).toBeVisible()
-    await expect(page.getByText("274", { exact: true })).toBeVisible()
+    await expect(page.getByText("938", { exact: true })).toHaveCount(2)
+    await expect(page.getByText("0", { exact: true })).toBeVisible()
     await page.getByLabel("Status").selectOption("pass")
-    await expect(page.getByText(/Showing 468 of 742/)).toBeVisible()
+    await expect(page.getByText(/Showing 938 of 938/)).toBeVisible()
     await page.getByRole("searchbox", { name: "Search", exact: true }).fill("focus")
-    await expect(page.getByText(/Showing .* of 742/)).toBeVisible()
+    await expect(page.getByText(/Showing .* of 938/)).toBeVisible()
   })
 
   test("keeps semantic tokens live across theme overrides", async ({ page }) => {
