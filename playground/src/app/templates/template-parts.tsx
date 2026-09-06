@@ -51,11 +51,13 @@ export function TemplateCanvasFrame({
   children,
   className,
   expanded = false,
+  showHeader = true,
   template,
 }: {
   children: React.ReactNode
   className?: string
   expanded?: boolean
+  showHeader?: boolean
   template: TemplateDefinition
 }) {
   return (
@@ -65,7 +67,7 @@ export function TemplateCanvasFrame({
       data-expanded={expanded ? "true" : "false"}
       data-layout={template.layout}
     >
-      {template.kind !== "widget" ? <CanvasHeader template={template} /> : null}
+      {showHeader && template.kind !== "widget" ? <CanvasHeader template={template} /> : null}
       <div className="bh-template-canvas__body">{children}</div>
     </section>
   )
@@ -367,7 +369,7 @@ export function SectionHeading({
   title: React.ReactNode
 }) {
   return (
-    <div className="flex min-w-0 flex-wrap items-end justify-between gap-[var(--bh-space-lg-10)]">
+    <div className="flex min-w-0 flex-wrap items-end justify-start gap-[var(--bh-space-lg-10)]">
       <div className="min-w-0">
         {eyebrow ? (
           <span className="block text-[length:var(--bh-text-body-3xs-medium-font-size)] font-[var(--bh-text-body-3xs-medium-font-weight)] uppercase tracking-[var(--bh-text-body-3xs-medium-letter-spacing)] text-[var(--bh-content-muted)]">
@@ -397,7 +399,7 @@ export function ActionPanel({
   title: React.ReactNode
 }) {
   return (
-    <CardSurface className="bh-template-surface flex flex-wrap items-center justify-between gap-[var(--bh-space-xl-12)] bg-[var(--bh-bg-brand-subtle)]">
+    <CardSurface className="bh-template-surface flex flex-wrap items-center justify-start gap-[var(--bh-space-xl-12)] bg-[var(--bh-bg-brand-subtle)]">
       <div className="min-w-0 flex-1">
         <strong className="block text-[length:var(--bh-text-body-sm-semibold-font-size)] font-[var(--bh-text-body-sm-semibold-font-weight)] text-[var(--bh-content-default)]">
           {title}

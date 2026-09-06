@@ -153,7 +153,7 @@ export function TemplateDetailPage({ template }: { template: TemplateDefinition 
         </div>
 
         {mode === "preview" ? (
-          <div className="bh-template-detail__viewport">
+          <div className="bh-template-detail__viewport" data-kind={template.kind}>
             <TemplateCanvas expanded template={template} />
           </div>
         ) : (

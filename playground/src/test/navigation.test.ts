@@ -12,3 +12,11 @@ it("resolves direct aliases and falls back only for unknown hashes", () => {
   expect(getPageFromHash("#inputs")).toBe("input")
   expect(getPageFromHash("#not-a-page-or-section")).toBe("overview")
 })
+
+it("routes each template collection and preserves existing template links", () => {
+  expect(getPageFromHash("#templates-pages")).toBe("templates-pages")
+  expect(getPageFromHash("#templates-flows")).toBe("templates-flows")
+  expect(getPageFromHash("#templates-widgets")).toBe("templates-widgets")
+  expect(getPageFromHash("#templates")).toBe("templates-pages")
+  expect(getPageFromHash("#templates-task-progress-widget")).toBe("templates-pages")
+})

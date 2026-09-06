@@ -246,7 +246,9 @@ type DirectStaticPageId = Exclude<StaticPlaygroundPage, NewComponentPageId>
 
 const staticPageRoutes = {
   overview: () => <OverviewPage />,
-  templates: () => <TemplatesPage />,
+  "templates-pages": () => <TemplatesPage kind="page" />,
+  "templates-flows": () => <TemplatesPage kind="flow" />,
+  "templates-widgets": () => <TemplatesPage kind="widget" />,
   "component-matrix": () => <ComponentMatrixPage />,
   colors: ({ theme, tokens }) => <ColorsPage activeMode={theme} tokens={tokens} />,
   "color-contrast": () => <ColorContrastPage />,

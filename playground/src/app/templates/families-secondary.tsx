@@ -14,10 +14,8 @@ import {
   PackageIcon,
   ReceiptTextIcon,
   SendIcon,
-  ServerIcon,
   ShieldAlertIcon,
   SparklesIcon,
-  TrendingUpIcon,
   TruckIcon,
   UserPlusIcon,
   UsersIcon,
@@ -58,7 +56,7 @@ export function CollaborationFamily({ template }: FamilyProps) {
   if (variant === 0) {
     return (
       <div className="grid gap-[var(--bh-space-xl-12)]">
-        <div className="flex flex-wrap items-center justify-between gap-[var(--bh-space-md-8)]">
+        <div className="flex flex-wrap items-center justify-start gap-[var(--bh-space-md-8)]">
           <SearchField label="Search teammates" />
           <Button size="sm"><UserPlusIcon aria-hidden="true" />{action}</Button>
         </div>
@@ -129,7 +127,7 @@ export function CollaborationFamily({ template }: FamilyProps) {
   if (variant === 4) {
     return (
       <div className="grid gap-[var(--bh-space-xl-12)]">
-        <div className="flex flex-wrap items-center justify-between gap-[var(--bh-space-md-8)]">
+        <div className="flex flex-wrap items-center justify-start gap-[var(--bh-space-md-8)]">
           <div>
             <strong className="bh-template-display block">{primaryValue}</strong>
             <Badge badgeStyle="light" color="green">{secondaryValue}</Badge>
@@ -216,7 +214,7 @@ export function OperationsFamily({ template }: FamilyProps) {
   if (variant === 3) {
     return (
       <div className="grid gap-[var(--bh-space-xl-12)]">
-        <div className="flex flex-wrap items-center justify-between gap-[var(--bh-space-md-8)]">
+        <div className="flex flex-wrap items-center justify-start gap-[var(--bh-space-md-8)]">
           <div>
             <strong className="bh-template-display block">{primaryValue}</strong>
             <Badge badgeStyle="light" color="purple">{secondaryValue}</Badge>
@@ -244,7 +242,7 @@ export function OperationsFamily({ template }: FamilyProps) {
 
   return (
     <div className="grid gap-[var(--bh-space-xl-12)]">
-      <div className="flex flex-wrap items-center justify-between gap-[var(--bh-space-md-8)]">
+      <div className="flex flex-wrap items-center justify-start gap-[var(--bh-space-md-8)]">
         <div>
           <strong className="bh-template-display block">{primaryValue}</strong>
           <span className="text-[length:var(--bh-text-body-xs-regular-font-size)] text-[var(--bh-content-subtle)]">{secondaryValue}</span>
@@ -331,7 +329,7 @@ export function SettingsFamily({ template }: FamilyProps) {
 
   return (
     <div className="grid gap-[var(--bh-space-xl-12)]">
-      <div className="flex flex-wrap items-center justify-between gap-[var(--bh-space-md-8)]">
+      <div className="flex flex-wrap items-center justify-start gap-[var(--bh-space-md-8)]">
         <div>
           <strong className="bh-template-display block">{primaryValue}</strong>
           <Badge badgeStyle="light" color="amber">{secondaryValue}</Badge>
@@ -340,7 +338,7 @@ export function SettingsFamily({ template }: FamilyProps) {
       </div>
       <div className="bh-template-card-grid">
         {items.map((item, index) => (
-          <CardSurface className="bh-template-surface flex items-center justify-between gap-[var(--bh-space-xl-12)]" key={item}>
+          <CardSurface className="bh-template-surface flex items-center justify-start gap-[var(--bh-space-xl-12)]" key={item}>
             <div className="min-w-0">
               <strong className="block truncate text-[length:var(--bh-text-body-xs-medium-font-size)]">{item}</strong>
               <span className="block text-[length:var(--bh-text-body-3xs-regular-font-size)] text-[var(--bh-content-subtle)]">
@@ -392,7 +390,7 @@ export function MarketingFamily({ template }: FamilyProps) {
   if (variant === 3) {
     return (
       <div className="grid gap-[var(--bh-space-xl-12)]">
-        <div className="flex flex-wrap items-center justify-between gap-[var(--bh-space-md-8)]">
+        <div className="flex flex-wrap items-center justify-start gap-[var(--bh-space-md-8)]">
           <SearchField label="Search assets" />
           <Button size="sm">{action}</Button>
         </div>
@@ -447,114 +445,6 @@ export function MarketingFamily({ template }: FamilyProps) {
       <CardSurface className="bh-template-surface">
         <SectionHeading action={action} title="Campaign movement" />
         <MiniChart type="area" />
-      </CardSurface>
-    </div>
-  )
-}
-
-export function WidgetFamily({ template }: FamilyProps) {
-  const { action, items, primaryValue, secondaryValue, variant } = template
-
-  if (variant === 1) {
-    return (
-      <WidgetShell template={template} icon={<TrendingUpIcon aria-hidden="true" />}>
-        <strong className="bh-template-display">{primaryValue}</strong>
-        <Badge badgeStyle="light" color="danger">{secondaryValue}</Badge>
-        <TemplateProgressList items={items} values={[100, 42, 18]} />
-      </WidgetShell>
-    )
-  }
-
-  if (variant === 2) {
-    return (
-      <WidgetShell template={template} icon={<CheckCircle2Icon aria-hidden="true" />}>
-        <div className="flex items-end justify-between gap-[var(--bh-space-md-8)]">
-          <strong className="bh-template-display">{primaryValue}</strong>
-          <Badge badgeStyle="light" color="green">{secondaryValue}</Badge>
-        </div>
-        <Progress label={items[0]} size="lg" value={75} />
-        <PeopleRow />
-      </WidgetShell>
-    )
-  }
-
-  if (variant === 3) {
-    return (
-      <WidgetShell template={template} icon={<TrendingUpIcon aria-hidden="true" />}>
-        <div className="flex items-end justify-between gap-[var(--bh-space-md-8)]">
-          <strong className="bh-template-story__metric">{primaryValue}</strong>
-          <Badge badgeStyle="light" color="green">{secondaryValue}</Badge>
-        </div>
-        <MiniChart type="line" />
-        <Button className="justify-self-start" size="xs" variant="ghost-primary">{action}</Button>
-      </WidgetShell>
-    )
-  }
-
-  if (variant === 4) {
-    return (
-      <WidgetShell template={template} icon={<ServerIcon aria-hidden="true" />}>
-        <div className="flex items-center gap-[var(--bh-space-md-8)]">
-          <StatusIcon />
-          <div>
-            <strong className="bh-template-display block">{primaryValue}</strong>
-            <span className="text-[length:var(--bh-text-body-xs-regular-font-size)] text-[var(--bh-content-subtle)]">{secondaryValue}</span>
-          </div>
-        </div>
-        <TemplateProgressList items={items} values={[99, 98, 100]} />
-      </WidgetShell>
-    )
-  }
-
-  if (variant === 5) {
-    return (
-      <WidgetShell template={template} icon={<ReceiptTextIcon aria-hidden="true" />}>
-        <div className="flex items-end justify-between gap-[var(--bh-space-md-8)]">
-          <strong className="bh-template-display">{primaryValue}</strong>
-          <Badge badgeStyle="light" color="neutral">{secondaryValue}</Badge>
-        </div>
-        <TemplateList activeIndex={2} items={items} />
-      </WidgetShell>
-    )
-  }
-
-  return (
-    <WidgetShell template={template} icon={<TrendingUpIcon aria-hidden="true" />}>
-      <div className="flex items-end justify-between gap-[var(--bh-space-md-8)]">
-        <strong className="bh-template-story__metric">{primaryValue}</strong>
-        <Badge badgeStyle="light" color="green">{secondaryValue}</Badge>
-      </div>
-      <MiniChart type="bar" />
-      <Tabs fullWidth items={[...items]} size="sm" variant="segment" />
-    </WidgetShell>
-  )
-}
-
-function WidgetShell({
-  children,
-  icon,
-  template,
-}: {
-  children: React.ReactNode
-  icon: React.ReactNode
-  template: TemplateDefinition
-}) {
-  return (
-    <div className="bh-template-widget-stage">
-      <CardSurface className="bh-template-widget">
-        <div className="flex items-center justify-between gap-[var(--bh-space-md-8)]">
-          <div className="flex min-w-0 items-center gap-[var(--bh-space-md-8)]">
-            <span className="grid size-[var(--bh-space-6xl-32)] shrink-0 place-items-center rounded-[var(--bh-control-md)] bg-[var(--bh-bg-brand-subtle)] text-[var(--bh-content-brand-default)] [&>svg]:size-[var(--bh-icon-size-default)]">
-              {icon}
-            </span>
-            <div className="min-w-0">
-              <strong className="block truncate text-[length:var(--bh-text-body-xs-medium-font-size)]">{template.title}</strong>
-              <span className="block truncate text-[length:var(--bh-text-body-3xs-regular-font-size)] text-[var(--bh-content-subtle)]">{template.eyebrow}</span>
-            </div>
-          </div>
-          <Badge badgeStyle="light" color="sky">Widget</Badge>
-        </div>
-        {children}
       </CardSurface>
     </div>
   )

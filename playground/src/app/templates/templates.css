@@ -405,24 +405,6 @@
   line-height: var(--bh-text-heading-lg-semibold-line-height);
 }
 
-.bh-template-widget-stage {
-  display: grid;
-  min-height: 100%;
-  place-items: center;
-  padding: var(--bh-space-4xl-20);
-  background: var(--bh-bg-grouped);
-}
-
-.bh-template-widget {
-  display: grid;
-  width: min(100%, var(--bh-space-19xl-384));
-  max-width: none;
-  gap: var(--bh-space-xl-12);
-  padding: var(--bh-space-3xl-16);
-  border-radius: var(--bh-radius-3xl-16);
-  box-shadow: var(--elevation-05);
-}
-
 .bh-template-preview-modal {
   --bh-modal-width: calc(var(--bh-space-19xl-384) * 3);
   max-height: calc(100vh - (var(--bh-space-6xl-32) * 2));

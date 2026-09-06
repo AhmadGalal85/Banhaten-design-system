@@ -1,13 +1,14 @@
 import * as React from "react"
 
-import { getTemplateById } from "./catalog"
+import { getTemplateById, type TemplateKind } from "./catalog"
 import { TemplateDetailPage } from "./template-detail"
 import { TemplateDirectory } from "./template-directory"
 import { getTemplateIdFromHash } from "./template-route"
+import { TemplateSpacingInspector } from "./spacing-inspector"
 import "./templates.css"
 import "./template-browser.css"
 
-export function TemplatesPage() {
+export function TemplatesPage({ kind = "page" }: { kind?: TemplateKind }) {
   const [templateId, setTemplateId] = React.useState<string | null>(() =>
     getTemplateIdFromHash(window.location.hash)
   )
@@ -23,19 +24,19 @@ export function TemplatesPage() {
 
   React.useLayoutEffect(() => {
     window.scrollTo({ left: 0, top: 0 })
-  }, [activeTemplate?.id])
+  }, [activeTemplate?.id, kind])
 
   React.useEffect(() => {
     document.title = activeTemplate
       ? `${activeTemplate.title} – Templates – Banhaten design system`
-      : "Template Catalog – Banhaten design system"
-  }, [activeTemplate])
+      : `${kind === "page" ? "Pages" : kind === "flow" ? "Flows" : "Widgets"} – Templates – Banhaten design system`
+  }, [activeTemplate, kind])
 
-  return activeTemplate ? (
+  return <TemplateSpacingInspector key={activeTemplate?.id ?? kind}>{activeTemplate ? (
     <TemplateDetailPage template={activeTemplate} />
   ) : (
-    <TemplateDirectory />
-  )
+    <TemplateDirectory key={kind} kind={kind} />
+  )}</TemplateSpacingInspector>
 }
 
 export default TemplatesPage

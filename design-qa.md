@@ -333,3 +333,46 @@ final result: passed
 - P3: If future product research produces measured real-user preference data, the three sidebar motion tokens can be tuned without changing component structure.
 
 final result: passed
+
+## Reference-inspired business widgets — September 6, 2026
+
+Source: `/var/folders/bx/spycq20n1dv7h7tkv2nc5g900000gn/T/codex-clipboard-ac106b91-e946-44d5-bacc-e5ef6a172d46.png` (1440 × 1440 cropped dashboard).
+Implementation: `http://127.0.0.1:5176/#templates-widgets`, first four widgets. Desktop and mobile browser captures are recorded in the task.
+
+The requested target is a Banhaten adaptation, not a pixel-identical clone. The source is dark and cropped; the implementation follows the selected playground theme, the existing responsive grid, neutral surfaces, and Banhaten tokens. These intentional differences supersede source colors and dimensions.
+
+- Typography: existing Banhaten heading/body tokens; message previews truncate with full text available in the conversation view.
+- Layout: retains action center/messages above revenue/summary; cropped headings and missing action details are completed. Cards retain natural heights. All four cards fit the mobile viewport without horizontal overflow.
+- Colors: neutral surfaces and badges; existing foreground and chart tokens. No authored hardcoded visual values or blended colors; token contract check passed.
+- Assets: existing library avatars and Lucide icons replace reference portraits and channel artwork as a design-system adaptation.
+- Content: distinct messages, invoice/job metadata, chart axes and legend, and reconciled revenue/ticket/job statistics. Actions and summary answers use local sample data.
+- Behavior: reminder completion, message read/unread, summary answers, series totals, and assignment selection/completion verified. No browser console errors.
+
+No actionable P0/P1/P2 findings remain in the requested adaptation. The test matcher for the unread badge was corrected to use its accessible label; this did not change visible styling.
+
+final result: passed
+
+## Today’s jobs widget — September 6, 2026
+
+Source: `/var/folders/bx/spycq20n1dv7h7tkv2nc5g900000gn/T/codex-clipboard-bb5e528a-0c19-4e7c-b16f-c7af55da66aa.png`.
+Implementation: first widget at `http://127.0.0.1:5176/#templates-widgets`.
+
+Banhaten adaptation retains the heading, View all action, three counted status filters, vehicle/service/time rows, status borders, and assigned-person avatars. System typography, spacing, colors, neutral surfaces, and library assets intentionally replace the source styling. Three in-progress records and one scheduled record correct the source's inconsistent count and duplicate car. Details and status transitions complete the interaction.
+
+The first mobile inspection found a horizontally scrolling segmented control. Its existing system items now use equal grid columns with stacked labels/counts, sized and spaced exclusively with tokens. The subsequent mobile capture shows all three filters in full (261 CSS pixels available and 261 pixels scroll width). Vehicle titles and metadata wrap; job details remain accessible. Desktop layout inspected. Token contract, catalog, interaction tests, and TypeScript pass. No remaining P0/P1/P2 findings.
+
+final result: passed
+
+## Widget anatomy video — September 6, 2026
+
+Source: `/Users/ahmadgalal/Downloads/zSoI0USg-HjyRZIU.mp4` (960 × 592, 33.43 seconds). Inspected a contact sheet across the clip plus full-resolution frames: music at 0s, focus/flight at 5–6s, weather anatomy at 8s, inbox anatomy at 15s, quick note/mood board at 17s, note editing at 24s, and upcoming event at 26s.
+
+Lessons applied: each widget has one dominant content element; spacing groups related information before borders are added; small secondary typography supports the focal point; controls belong beside the content they change. The source's pixel grid, padding overlays, and type anatomy are explanatory views, not additional gallery widgets.
+
+Added six designs at the top of Widgets: personal music, coastal weather, flight itinerary, quick note, mood board, and up next. Existing focus and inbox widgets remain available. There are now 23 widgets and 77 templates. This is an intentional Banhaten adaptation: existing type/space/radius/border tokens, neutral surfaces, existing accent foreground tokens, system controls, and library images replace the source's custom colors, serif type, and assets. No new visual tokens or colored card backgrounds were added.
+
+Desktop and 390-wide mobile previews inspected in the local browser. The first mobile check found the note field's intrinsic grid width overflowing; setting its grid track to minmax(0, 1fr) fixed it. All six cards then measured 309 client width and 309 scroll width. Weather conversion, flight disclosure, and note saving verified in-browser. Music loaded a 12-second silent local fixture, played successfully, sought to 10 seconds, and paused; no console errors. The fixture is outside the project, and the preview was reset after testing.
+
+Checks passed: TypeScript; catalog; gallery/detail route rendering; token contract; six focused interaction tests covering temperature conversion, flight disclosure, note state, image preview, event reminder, and audio seeking/object-URL cleanup. Sample weather, flight, and event data are labeled; note/reminder state is local to the preview. No remaining actionable findings in this adaptation.
+
+final result: passed

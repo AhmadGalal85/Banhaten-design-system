@@ -11,19 +11,21 @@ import {
   MarketingFamily,
   OperationsFamily,
   SettingsFamily,
-  WidgetFamily,
 } from "./families-secondary"
+import { WidgetFamily } from "./families-widget"
 import { TemplateCanvasFrame } from "./template-parts"
 
 export function TemplateCanvas({
   expanded = false,
+  showHeader = true,
   template,
 }: {
   expanded?: boolean
+  showHeader?: boolean
   template: TemplateDefinition
 }) {
   return (
-    <TemplateCanvasFrame expanded={expanded} template={template}>
+    <TemplateCanvasFrame expanded={expanded} showHeader={showHeader} template={template}>
       <TemplateFamily template={template} />
     </TemplateCanvasFrame>
   )

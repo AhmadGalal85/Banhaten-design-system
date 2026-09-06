@@ -6,14 +6,17 @@ import { TemplateDetailPage } from "../app/templates/template-detail"
 import { TemplateDirectory } from "../app/templates/template-directory"
 
 describe("template browsing experience", () => {
-  it("keeps the catalog text-first instead of mounting sixty compressed previews", () => {
-    const { container } = render(<TemplateDirectory />)
-    const links = screen.getAllByRole("link", { name: /View template/i })
+  it.each(["page", "flow", "widget"] as const)("shows only %s designs without gallery labels or opening links", (kind) => {
+    const { container } = render(<TemplateDirectory kind={kind} />)
 
-    expect(links).toHaveLength(60)
-    expect(links[0]).toHaveAttribute("href", "#templates-sign-in-centered")
-    expect(container.querySelectorAll(".bh-template-canvas")).toHaveLength(0)
-    expect(screen.getByRole("heading", { name: "Authentication" })).toBeVisible()
+    expect(container.querySelectorAll(".bh-template-directory__grid")).toHaveLength(1)
+    expect(container.querySelectorAll(`.bh-template-thumbnail[data-kind="${kind}"]`)).toHaveLength(
+      templates.filter((template) => template.kind === kind).length
+    )
+    expect(screen.queryByRole("heading")).not.toBeInTheDocument()
+    expect(screen.queryByRole("link")).not.toBeInTheDocument()
+    expect(screen.queryByLabelText("Search templates")).not.toBeInTheDocument()
+    expect(container.querySelector("[inert]")).not.toBeInTheDocument()
   })
 
   it("shows exactly one full template on a dedicated detail page", () => {
@@ -32,17 +35,6 @@ describe("template browsing experience", () => {
   })
 
   it("uses the large design-system default for template fields", () => {
-    const directory = render(<TemplateDirectory />)
-    const directoryControls = directory.container.querySelectorAll(
-      '[data-slot="input-root"], [data-slot="select-root"]'
-    )
-
-    expect(directoryControls.length).toBeGreaterThan(0)
-    for (const control of directoryControls) {
-      expect(control).toHaveAttribute("data-size", "lg")
-    }
-    directory.unmount()
-
     for (const template of templates) {
       const { container, unmount } = render(
         <TemplateDetailPage template={template} />

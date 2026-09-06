@@ -779,15 +779,285 @@ const marketingTemplates = defineTemplates(
 
 const widgetTemplates = defineTemplates("Widgets", "widget", "widget", [
   {
+    "id": "personal-music-widget",
+    "title": "Personal music",
+    "description": "A compact local audio player with artwork, playback controls, and seeking.",
+    "eyebrow": "Music",
+    "primaryValue": "Your soundtrack",
+    "secondaryValue": "On your device",
+    "items": [
+      "Play and pause",
+      "Seek",
+      "Choose audio"
+    ],
+    "action": "Choose audio",
+    "components": [
+      "Card",
+      "Button",
+      "Input",
+      "Slider"
+    ],
+    "references": [
+      "User-provided widget anatomy video",
+      "Banhaten design system"
+    ]
+  },
+  {
+    "id": "coastal-weather-widget",
+    "title": "Coastal weather",
+    "description": "A neutral weather card with a five-day outlook and temperature conversion.",
+    "eyebrow": "Weather",
+    "primaryValue": "19°",
+    "secondaryValue": "Bodega Bay",
+    "items": [
+      "Current conditions",
+      "Five-day forecast",
+      "Temperature units"
+    ],
+    "action": "Switch temperature unit",
+    "components": [
+      "Card",
+      "Segmented Control"
+    ],
+    "references": [
+      "User-provided widget anatomy video",
+      "Banhaten design system"
+    ]
+  },
+  {
+    "id": "flight-itinerary-widget",
+    "title": "Flight itinerary",
+    "description": "A compact itinerary with clear airport hierarchy and expandable boarding details.",
+    "eyebrow": "Travel",
+    "primaryValue": "SFO → JFK",
+    "secondaryValue": "5h 25m",
+    "items": [
+      "Departure",
+      "Arrival",
+      "Boarding details"
+    ],
+    "action": "Flight details",
+    "components": [
+      "Card",
+      "Badge",
+      "Button"
+    ],
+    "references": [
+      "User-provided widget anatomy video",
+      "Banhaten design system"
+    ]
+  },
+  {
+    "id": "quick-note-widget",
+    "title": "Quick note",
+    "description": "An editable note with a character count and explicit preview save state.",
+    "eyebrow": "Personal",
+    "primaryValue": "Room for an idea",
+    "secondaryValue": "This preview",
+    "items": [
+      "Edit note",
+      "Character count",
+      "Save note"
+    ],
+    "action": "Save note",
+    "components": [
+      "Card",
+      "Textarea",
+      "Badge",
+      "Button"
+    ],
+    "references": [
+      "User-provided widget anatomy video",
+      "Banhaten design system"
+    ]
+  },
+  {
+    "id": "mood-board-widget",
+    "title": "Mood board",
+    "description": "A compact collection of Banhaten library artwork with expandable image previews.",
+    "eyebrow": "Inspiration",
+    "primaryValue": "4 references",
+    "secondaryValue": "Banhaten library",
+    "items": [
+      "Art",
+      "Nature",
+      "Image preview"
+    ],
+    "action": "Preview artwork",
+    "components": [
+      "Card",
+      "Button"
+    ],
+    "references": [
+      "User-provided widget anatomy video",
+      "Banhaten design system"
+    ]
+  },
+  {
+    "id": "up-next-widget",
+    "title": "Up next",
+    "description": "An upcoming event with an attendee, venue details, and a local reminder toggle.",
+    "eyebrow": "Calendar",
+    "primaryValue": "7:30 PM",
+    "secondaryValue": "Omakase dinner",
+    "items": [
+      "Event time",
+      "Attendee",
+      "Venue details"
+    ],
+    "action": "Remind me",
+    "components": [
+      "Card",
+      "Avatar",
+      "Button"
+    ],
+    "references": [
+      "User-provided widget anatomy video",
+      "Banhaten design system"
+    ]
+  },
+  {
+    id: "todays-jobs-widget",
+    title: "Today’s jobs",
+    description: "A daily service schedule with status filters, technician avatars, and job details.",
+    eyebrow: "Today’s schedule",
+    primaryValue: "3 in progress",
+    secondaryValue: "1 scheduled",
+    items: ["In progress", "Scheduled", "Completed"],
+    action: "View job details",
+    components: ["Card", "Segmented Control", "Avatar", "Button", "Badge"],
+    references: ["User-provided Today’s Jobs reference", "Banhaten design system"],
+  },
+  {
+    id: "action-center-widget",
+    title: "Action center",
+    description: "A prioritized action queue for reminders, technician assignments, and estimate reviews.",
+    eyebrow: "Needs attention",
+    primaryValue: "3 pending",
+    secondaryValue: "1 completed",
+    items: ["Overdue invoice", "Unassigned job", "Estimate review"],
+    action: "Review action",
+    components: ["Card", "Segmented Control", "Button", "Input", "Select", "Badge"],
+    references: ["User-provided service dashboard reference", "Banhaten design system"],
+  },
+  {
+    id: "new-messages-widget",
+    title: "New messages",
+    description: "A unified inbox with avatars, channel labels, unread states, and conversation details.",
+    eyebrow: "Inbox",
+    primaryValue: "2 unread",
+    secondaryValue: "6 conversations",
+    items: ["Email", "Chat", "Read and unread"],
+    action: "View conversation",
+    components: ["Card", "Avatar", "Badge", "Button"],
+    references: ["User-provided service dashboard reference", "Banhaten design system"],
+  },
+  {
+    id: "service-revenue-widget",
+    title: "Service revenue",
+    description: "Current and previous revenue with complete axes, a shared reporting period, and business metrics.",
+    eyebrow: "Revenue",
+    primaryValue: "$28,000",
+    secondaryValue: "12% growth",
+    items: ["Current period", "Previous period", "Average ticket"],
+    action: "Change reporting period",
+    components: ["Card", "Chart", "Select", "Badge"],
+    references: ["User-provided service dashboard reference", "Banhaten design system"],
+  },
+  {
+    id: "business-summary-widget",
+    title: "AI business summary",
+    description: "A source-backed sample summary with key drivers and local questions about the displayed snapshot.",
+    eyebrow: "Business insights",
+    primaryValue: "12% revenue growth",
+    secondaryValue: "42% from PPF",
+    items: ["Revenue growth", "Completed jobs", "Service mix"],
+    action: "Ask about this snapshot",
+    components: ["Card", "Select", "Input", "Button"],
+    references: ["User-provided service dashboard reference", "Banhaten design system"],
+  },
+  {
+    id: "focus-session-widget",
+    title: "Focus session",
+    description: "A lavender focus timer with pause, reset, and a short-break mode.",
+    eyebrow: "Deep work",
+    primaryValue: "25:00",
+    secondaryValue: "One thing at a time",
+    items: ["Focus", "Short break", "Reset"],
+    action: "Start session",
+    components: ["Card", "Segmented Control", "Badge", "Button"],
+    references: ["Banhaten design system"],
+  },
+  {
+    id: "weekly-agenda-widget",
+    title: "Weekly agenda",
+    description: "A warm weekly calendar with colored appointments and expandable meeting details.",
+    eyebrow: "Your week",
+    primaryValue: "September 7–11",
+    secondaryValue: "UTC+4",
+    items: ["Weekly planning", "Design critique", "Weekly wins"],
+    action: "Meeting details",
+    components: ["Card", "Badge", "Button"],
+    references: ["Banhaten design system"],
+  },
+  {
+    id: "savings-goal-widget",
+    title: "Savings goal",
+    description: "A mint savings card with a clear goal and interactive demo contributions.",
+    eyebrow: "Studio upgrade",
+    primaryValue: "$3,600",
+    secondaryValue: "72% saved",
+    items: ["Saved amount", "Goal progress", "Demo contribution"],
+    action: "Add to demo goal",
+    components: ["Card", "Progress", "Button"],
+    references: ["Banhaten design system"],
+  },
+  {
+    id: "workspace-storage-widget",
+    title: "Workspace storage",
+    description: "A multicolor storage breakdown with file categories and workspace details.",
+    eyebrow: "Studio workspace",
+    primaryValue: "84 GB",
+    secondaryValue: "36 GB available",
+    items: ["Images", "Videos", "Documents"],
+    action: "Storage details",
+    components: ["Card", "Badge", "Button"],
+    references: ["Banhaten design system"],
+  },
+  {
+    id: "learning-progress-widget",
+    title: "Learning progress",
+    description: "An aqua course card with a graphic cover and an interactive lesson checklist.",
+    eyebrow: "The design series",
+    primaryValue: "25% complete",
+    secondaryValue: "4 bite-size lessons",
+    items: ["Foundations", "Components", "Interaction states"],
+    action: "Complete next demo lesson",
+    components: ["Card", "Badge", "Progress", "Button"],
+    references: ["Banhaten design system"],
+  },
+  {
+    id: "customer-happiness-widget",
+    title: "Customer happiness",
+    description: "Warm amber ratings with response distributions and switchable feedback periods.",
+    eyebrow: "Customer feedback",
+    primaryValue: "4.5 / 5",
+    secondaryValue: "800 conversations",
+    items: ["Rating distribution", "Happy customers", "Average reply"],
+    action: "Switch feedback period",
+    components: ["Card", "Segmented Control"],
+    references: ["Banhaten design system"],
+  },
+  {
     id: "metric-comparison-widget",
     title: "Metric comparison",
-    description: "A compact KPI with baseline, movement, and period context.",
+    description: "Revenue trends, month-over-month comparisons, and progress toward a monthly target.",
     eyebrow: "Monthly revenue",
-    primaryValue: "$184K",
+    primaryValue: "$184,240",
     secondaryValue: "+12.8%",
     items: ["This month", "Last month", "Target"],
     action: "View metric",
-    components: ["Card", "Badge", "Chart"],
+    components: ["Card", "Badge", "Chart", "Segmented Control", "Button"],
     references: ["Shopify Polaris", "Tailwind Plus"],
   },
   {
@@ -796,34 +1066,34 @@ const widgetTemplates = defineTemplates("Widgets", "widget", "widget", [
     description: "Stage conversion with volume and the largest drop-off highlighted.",
     eyebrow: "Activation funnel",
     primaryValue: "18.4% converted",
-    secondaryValue: "−4.2% at setup",
-    items: ["Visited 12K", "Started 4.8K", "Activated 2.2K"],
+    secondaryValue: "60% leave before signup",
+    items: ["Visitors 12,000", "Signups 4,800", "Activated 2,210"],
     action: "Inspect funnel",
-    components: ["Card", "Progress", "Badge"],
+    components: ["Card", "Progress", "Badge", "Segmented Control", "Button"],
     references: ["Ant Design", "Tailwind Plus"],
   },
   {
     id: "task-progress-widget",
     title: "Task progress",
-    description: "A small delivery widget for scope, progress, and next work.",
+    description: "A release checklist with interactive progress, team ownership, and a clear next step.",
     eyebrow: "Mobile release",
     primaryValue: "18 / 24 tasks",
     secondaryValue: "75% complete",
-    items: ["Design complete", "QA in progress", "Launch pending"],
+    items: ["Release progress", "Project team", "Launch checklist"],
     action: "Open project",
-    components: ["Card", "Progress", "Avatar Group", "Tag"],
+    components: ["Card", "Progress", "Avatar Group", "Checkbox", "Badge", "Button"],
     references: ["Atlassian", "Shopify Polaris"],
   },
   {
     id: "exchange-rate-widget",
     title: "Exchange rate",
-    description: "A focused quote widget with change and timestamp context.",
+    description: "Currency trends, editable conversion, and a sample rate alert in one focused card.",
     eyebrow: "USD / EGP",
     primaryValue: "48.62",
-    secondaryValue: "+0.18% today",
+    secondaryValue: "+0.23% today",
     items: ["Open 48.51", "High 48.68", "Low 48.44"],
     action: "Set rate alert",
-    components: ["Card", "Chart", "Badge", "Button"],
+    components: ["Card", "Chart", "Input", "Segmented Control", "Badge", "Button"],
     references: ["MUI", "Tailwind Plus"],
   },
   {
@@ -833,21 +1103,21 @@ const widgetTemplates = defineTemplates("Widgets", "widget", "widget", [
     eyebrow: "Production",
     primaryValue: "Operational",
     secondaryValue: "48 ms average",
-    items: ["API healthy", "Queue healthy", "Database healthy"],
+    items: ["30-day availability", "Service latency", "Incident history"],
     action: "View status",
-    components: ["Card", "Badge", "Progress", "Alert"],
+    components: ["Card", "Badge", "Chart", "Button"],
     references: ["Carbon", "Atlassian"],
   },
   {
     id: "recent-transactions-widget",
     title: "Recent transactions",
-    description: "A short transaction list with merchant, status, and amount.",
+    description: "Account activity with merchant details, money-in and money-out filters, and payment status.",
     eyebrow: "Latest activity",
     primaryValue: "$2,840 spent",
     secondaryValue: "This week",
     items: ["Atlas Hotel −$420", "Cloud Hosting −$184", "Refund +$86"],
     action: "View all activity",
-    components: ["Card", "Item", "Badge", "Button"],
+    components: ["Card", "Segmented Control", "Badge", "Button"],
     references: ["Tailwind Plus", "MUI"],
   },
 ])

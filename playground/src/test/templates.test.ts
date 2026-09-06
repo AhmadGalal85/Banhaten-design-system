@@ -12,23 +12,23 @@ import {
 
 describe("template catalog", () => {
   it("ships at least fifty distinct compositions", () => {
-    expect(templates).toHaveLength(60)
-    expect(new Set(templates.map((template) => template.id)).size).toBe(60)
-    expect(new Set(templates.map((template) => template.title)).size).toBe(60)
+    expect(templates).toHaveLength(77)
+    expect(new Set(templates.map((template) => template.id)).size).toBe(77)
+    expect(new Set(templates.map((template) => template.title)).size).toBe(77)
     expect(
       new Set(
         templates.map(
           (template) => `${template.layout}:${template.variant}`
         )
       ).size
-    ).toBe(60)
+    ).toBe(77)
   })
 
-  it("balances the catalog across every category", () => {
+  it("includes every category and an expanded widget collection", () => {
     expect(templateCategories).toHaveLength(10)
 
     for (const category of templateCategories) {
-      expect(getTemplateCountByCategory(category)).toBe(6)
+      expect(getTemplateCountByCategory(category)).toBe(category === "Widgets" ? 23 : 6)
     }
   })
 
