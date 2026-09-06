@@ -78,7 +78,7 @@
   display: flex;
   min-height: 146px;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: var(--bh-space-xl-12);
   padding: var(--bh-space-4xl-20) var(--bh-space-5xl-24);
   color: var(--bh-content-default);
@@ -175,7 +175,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--bh-space-sm-6);
-  margin-inline-start: auto;
+  margin-inline-start: var(--bh-space-md-8);
   color: var(--bh-content-default);
   font-size: var(--bh-text-body-lg-medium-font-size);
   font-weight: var(--bh-text-body-lg-medium-font-weight);

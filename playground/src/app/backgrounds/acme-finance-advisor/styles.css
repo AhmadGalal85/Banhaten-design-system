@@ -297,7 +297,7 @@
 .acme-kpi-heading {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: var(--bh-space-md-8);
   width: 100%;
 }
@@ -437,7 +437,7 @@
   inset-block-end: var(--bh-space-md-8);
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: var(--bh-space-md-8);
 }
 

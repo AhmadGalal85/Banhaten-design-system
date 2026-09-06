@@ -45,7 +45,7 @@
 .background-inventory__header {
   display: flex;
   align-items: end;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: var(--bh-space-5xl-24);
   border: 1px solid var(--bh-border-subtle);
   border-radius: var(--bh-radius-xl-10);
@@ -150,7 +150,7 @@
 .missing-preview-card__header {
   display: flex;
   align-items: flex-start;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: var(--bh-space-3xl-16);
   border-bottom: 1px solid var(--bh-border-subtle);
   padding: var(--bh-space-3xl-16);
@@ -389,7 +389,7 @@
 .background-inventory-section__header {
   display: flex;
   align-items: flex-start;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: var(--bh-space-4xl-20);
   border-bottom: 1px solid var(--bh-border-subtle);
   padding: var(--bh-space-3xl-16);
@@ -438,7 +438,7 @@
 .background-test-card__header {
   display: flex;
   align-items: flex-start;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: var(--bh-space-4xl-20);
   border-bottom: 1px solid var(--bh-border-subtle);
   padding: var(--bh-space-4xl-20);

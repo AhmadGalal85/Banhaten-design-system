@@ -301,7 +301,7 @@
   display: flex;
   min-height: 126px;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: var(--bh-space-5xl-24);
   border-bottom: 1px solid var(--bh-border-subtle);
   padding: var(--bh-space-6xl-32) 76px var(--bh-space-5xl-24);
@@ -358,7 +358,7 @@
 .school-toolbar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: var(--bh-space-5xl-24);
   width: 1110px;
   max-width: 100%;

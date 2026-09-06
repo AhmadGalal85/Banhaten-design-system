@@ -64,7 +64,7 @@ export function TestLabV2Page() {
       className="flex h-[calc(100vh-3.5rem)] min-h-[44rem] min-w-0 flex-col overflow-hidden bg-background text-foreground"
     >
       <header className="shrink-0 border-b border-border bg-background px-4 py-3 xl:px-5">
-        <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center justify-start gap-3">
           <div className="flex min-w-0 items-center gap-3">
             <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-[var(--bh-bg-brand-subtle)] text-[var(--bh-content-brand-default)]">
               <FlaskConicalIcon className="size-4.5" />

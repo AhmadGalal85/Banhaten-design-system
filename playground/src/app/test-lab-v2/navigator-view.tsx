@@ -144,7 +144,7 @@ export function NavigatorView({
 
       <div className="flex min-h-0 flex-1">
         <aside className="hidden w-52 shrink-0 border-e border-border bg-background px-3 py-4 lg:flex lg:flex-col">
-          <div className="flex items-center justify-between gap-2 px-2">
+          <div className="flex items-center justify-start gap-2 px-2">
             <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
               Scenarios
             </p>
@@ -183,7 +183,7 @@ export function NavigatorView({
 
         <main className="min-w-0 flex-1 overflow-auto [scrollbar-gutter:stable]">
           <div className="mx-auto max-w-[104rem] px-4 py-5 xl:px-6">
-            <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+            <div className="mb-5 flex flex-wrap items-end justify-start gap-3">
               <div>
                 <div className="flex items-center gap-2">
                   <SlidersHorizontalIcon className="size-4 text-muted-foreground" />

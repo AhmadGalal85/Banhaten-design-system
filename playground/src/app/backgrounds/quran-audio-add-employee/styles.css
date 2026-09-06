@@ -95,7 +95,7 @@
   grid-row: 1;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: var(--bh-space-4xl-20);
   padding: var(--bh-space-3xl-16) var(--bh-space-5xl-24);
 }

@@ -255,7 +255,7 @@
 .marcohr-topbar {
   display: flex;
   align-items: flex-start;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: var(--bh-space-4xl-20);
   min-height: 35px;
 }
@@ -304,7 +304,7 @@
   position: relative;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: var(--bh-space-4xl-20);
   margin-top: var(--bh-space-6xl-32);
 }

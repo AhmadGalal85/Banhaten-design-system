@@ -214,7 +214,7 @@
 .room-planning-page-title {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: var(--bh-space-xl-12);
   height: 52px;
   padding: 14px 22px 0;

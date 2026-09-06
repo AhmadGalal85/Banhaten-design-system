@@ -94,7 +94,7 @@
   z-index: 5;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: var(--bh-space-5xl-24);
   min-height: 80px;
   border-bottom: 1px solid var(--bh-border-subtle);
@@ -297,7 +297,7 @@
 .benefits-review-card__header {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: var(--bh-space-5xl-24);
   padding: var(--bh-space-2xl-14) var(--bh-space-5xl-24) var(--bh-space-lg-10);
 }
@@ -378,7 +378,9 @@
 }
 
 .benefits-canvas[data-rtl="true"] .benefits-topbar {
-  justify-content: space-between;
+  justify-content: flex-start;
+
+  gap: var(--bh-space-xl-12);
 }
 
 .benefits-canvas[data-rtl="true"] .benefits-content {

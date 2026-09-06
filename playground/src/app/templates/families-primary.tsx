@@ -288,7 +288,7 @@ export function FinanceFamily({ template }: FamilyProps) {
 
   return (
     <div className="grid gap-[var(--bh-space-xl-12)]">
-      <CardSurface className="bh-template-surface flex flex-wrap items-center justify-between gap-[var(--bh-space-xl-12)]">
+      <CardSurface className="bh-template-surface flex flex-wrap items-center justify-start gap-[var(--bh-space-xl-12)]">
         <div>
           <span className="block text-[length:var(--bh-text-body-3xs-medium-font-size)] text-[var(--bh-content-subtle)]">
             {template.eyebrow}
@@ -338,7 +338,7 @@ export function CommerceFamily({ template }: FamilyProps) {
   if (variant === 2) {
     return (
       <div className="grid gap-[var(--bh-space-xl-12)]">
-        <div className="flex flex-wrap items-center justify-between gap-[var(--bh-space-md-8)]">
+        <div className="flex flex-wrap items-center justify-start gap-[var(--bh-space-md-8)]">
           <SearchField label="Search products" />
           <Button size="sm">{action}</Button>
         </div>
@@ -443,7 +443,7 @@ export function DataFamily({ template }: FamilyProps) {
   if (variant === 4) {
     return (
       <div className="grid gap-[var(--bh-space-xl-12)]">
-        <div className="flex flex-wrap items-center justify-between gap-[var(--bh-space-md-8)]">
+        <div className="flex flex-wrap items-center justify-start gap-[var(--bh-space-md-8)]">
           <Badge badgeStyle="light" color="neutral">{primaryValue}</Badge>
           <Badge badgeStyle="light" color="blue">{secondaryValue}</Badge>
         </div>
@@ -469,7 +469,7 @@ export function DataFamily({ template }: FamilyProps) {
 
   return (
     <div className="grid gap-[var(--bh-space-xl-12)]">
-      <div className="flex flex-wrap items-center justify-between gap-[var(--bh-space-md-8)]">
+      <div className="flex flex-wrap items-center justify-start gap-[var(--bh-space-md-8)]">
         <SearchField label="Search records" />
         <Button size="sm">{action}</Button>
       </div>

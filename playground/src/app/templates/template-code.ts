@@ -24,7 +24,7 @@ export function ${componentName}() {
       className="grid w-full max-w-[var(--bh-popover-lg-width)] gap-[var(--bh-space-xl-12)] p-[var(--bh-space-3xl-16)]"
     >
       {/* Preview composition: ${template.components.join(", ")} */}
-      <div className="flex items-center justify-between gap-[var(--bh-space-md-8)]">
+      <div className="flex items-center justify-start gap-[var(--bh-space-md-8)]">
         <strong>${template.title}</strong>
         <Badge badgeStyle="light" color="sky">${template.category}</Badge>
       </div>

@@ -239,7 +239,7 @@
 .accounting-action-footer {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: var(--bh-space-xl-12);
   border-top: 1px solid var(--bh-border-subtle);
   padding-top: var(--bh-space-3xl-16);

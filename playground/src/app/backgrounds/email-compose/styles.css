@@ -38,7 +38,7 @@
   display: flex;
   min-height: 56px;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: var(--bh-space-4xl-20);
   padding: var(--bh-space-xl-12) var(--bh-space-4xl-20) var(--bh-space-md-8);
 }
@@ -245,7 +245,7 @@
   display: flex;
   min-height: 82px;
   align-items: flex-end;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: var(--bh-space-5xl-24);
   padding: 0 var(--bh-space-4xl-20) var(--bh-space-4xl-20);
 }

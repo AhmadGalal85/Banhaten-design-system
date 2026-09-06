@@ -113,7 +113,7 @@ export function InspectorView({
     >
       <aside className="hidden min-h-0 flex-col border-e border-border bg-background lg:flex">
         <div className="shrink-0 border-b border-border p-3">
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center justify-start gap-2">
             <div>
               <p className="text-xs font-semibold">Scenarios</p>
               <p className="mt-0.5 text-[10px] text-muted-foreground">Choose a composed surface</p>
@@ -185,7 +185,7 @@ export function InspectorView({
       </aside>
 
       <main className="flex min-h-0 min-w-0 flex-col">
-        <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-border bg-background px-3 py-2">
+        <div className="flex shrink-0 flex-wrap items-center justify-start gap-2 border-b border-border bg-background px-3 py-2">
           <div className="flex min-w-0 items-center gap-2">
             <span className="grid size-7 shrink-0 place-items-center rounded-md bg-[var(--bh-bg-brand-subtle)] text-[var(--bh-content-brand-default)]">
               <scenario.icon className="size-3.5" />
@@ -256,7 +256,7 @@ export function InspectorView({
         </div>
 
         <div className="shrink-0 border-t border-border bg-background p-3">
-          <div className="mb-2 flex items-center justify-between gap-3">
+          <div className="mb-2 flex items-center justify-start gap-3">
             <div>
               <p className="text-[10px] font-semibold">Interaction states</p>
               <p className="text-[9px] text-muted-foreground">Select a state to inspect in the main canvas.</p>
@@ -293,7 +293,7 @@ export function InspectorView({
 
       {inspectorOpen ? (
         <aside className="hidden min-h-0 flex-col border-s border-border bg-background lg:flex">
-          <div className="flex shrink-0 items-center justify-between gap-2 border-b border-border px-3 py-2.5">
+          <div className="flex shrink-0 items-center justify-start gap-2 border-b border-border px-3 py-2.5">
             <div className="flex items-center gap-2">
               <FocusIcon className="size-3.5 text-muted-foreground" />
               <p className="text-xs font-semibold">Inspector</p>
@@ -374,7 +374,7 @@ export function InspectorView({
             <div className="my-4 h-px bg-border" />
 
             <section aria-labelledby="inspector-accessibility">
-              <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center justify-start gap-2">
                 <h3 id="inspector-accessibility" className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground"><AccessibilityIcon className="size-3" />Accessibility</h3>
                 <Badge size="sm" variant="soft-success">6 / 6</Badge>
               </div>
@@ -423,7 +423,7 @@ function PreviewCanvas({
 }) {
   return (
     <div className="flex w-full min-w-0 flex-col items-center">
-      <div className="mb-2 flex w-full max-w-4xl items-center justify-between gap-3 px-1 text-[9px] text-muted-foreground">
+      <div className="mb-2 flex w-full max-w-4xl items-center justify-start gap-3 px-1 text-[9px] text-muted-foreground">
         <span className="flex items-center gap-1.5"><CircleIcon className="size-2.5 fill-[var(--bh-bg-success-default)] text-[var(--bh-bg-success-default)]" />{context.mode} · {context.theme} · {context.direction.toUpperCase()}</span>
         <span className="flex items-center gap-1"><LaptopIcon className="size-3" />{context.viewport} · {zoom}%</span>
       </div>

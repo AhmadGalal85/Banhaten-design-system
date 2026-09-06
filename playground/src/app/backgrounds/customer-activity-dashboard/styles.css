@@ -305,7 +305,7 @@
   min-width: 0;
   height: 65px;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: var(--bh-space-xl-12);
   padding: 10px var(--bh-space-xl-12);
   border-bottom: var(--bh-border-width-default) solid var(--bh-border-subtle);
@@ -672,7 +672,7 @@
   min-width: 0;
   height: auto;
   align-items: baseline;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: var(--bh-space-3xl-16);
 }
 

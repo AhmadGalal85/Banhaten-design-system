@@ -249,8 +249,10 @@
 }
 
 .debt-topbar {
-  justify-content: space-between;
+  justify-content: flex-start;
   padding: 0 var(--bh-space-5xl-24);
+
+  gap: var(--bh-space-xl-12);
 }
 
 .debt-breadcrumb {
@@ -317,7 +319,7 @@
 .debt-page-header {
   display: flex;
   align-items: flex-start;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: var(--bh-space-4xl-20);
 }
 

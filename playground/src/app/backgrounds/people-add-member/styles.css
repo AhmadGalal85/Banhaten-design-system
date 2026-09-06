@@ -500,13 +500,15 @@
 }
 
 .people-add-panel-header {
-  justify-content: space-between;
+  justify-content: flex-start;
   border-bottom: 1px solid var(--bh-border-subtle);
   padding:
     var(--bh-space-none)
     var(--bh-space-2xl-14)
     var(--bh-space-none)
     calc(var(--bh-space-3xl-16) + var(--bh-space-xxs-2));
+
+  gap: var(--bh-space-xl-12);
 }
 
 .people-add-panel-header > div {

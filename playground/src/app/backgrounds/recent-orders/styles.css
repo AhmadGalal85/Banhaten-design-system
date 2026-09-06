@@ -288,7 +288,7 @@
 .recent-orders-controls {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: var(--bh-space-4xl-20);
 }
 
@@ -430,7 +430,7 @@
   display: flex;
   min-height: 95px;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: var(--bh-space-3xl-16);
   background: var(--bh-bg-subtle);
   padding: 0 22px;

@@ -204,7 +204,7 @@
 .sku-table-titlebar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: var(--bh-space-4xl-20);
   min-width: 0;
   border-bottom: 1px solid var(--bh-border-subtle);
@@ -273,7 +273,7 @@
 .sku-table-controls {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: var(--bh-space-3xl-16);
   border-bottom: 1px solid var(--bh-border-subtle);
   padding-inline: 18px var(--bh-space-4xl-20);
@@ -633,7 +633,7 @@
 }
 
 .sku-ai-composer-actions {
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: var(--bh-space-xl-12);
 }
 

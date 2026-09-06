@@ -179,7 +179,7 @@
 }
 
 .shipment-list-topbar {
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: var(--bh-space-5xl-24);
 }
 
@@ -279,7 +279,7 @@
 }
 
 .shipment-list-filters {
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: var(--bh-space-4xl-20);
   margin-top: var(--bh-space-3xl-16);
 }

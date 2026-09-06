@@ -213,7 +213,7 @@
 .model-overview-header {
   display: flex;
   align-items: flex-start;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: var(--bh-space-5xl-24);
   border-bottom: 1px solid var(--bh-border-subtle);
   padding-block-end: var(--bh-space-8xl-48);
@@ -342,7 +342,7 @@
   display: flex;
   min-height: 92px;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: var(--bh-space-5xl-24);
   border: 1px solid var(--bh-border-subtle);
   border-radius: var(--bh-radius-2xl-12);

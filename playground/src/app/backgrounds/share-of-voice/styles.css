@@ -239,7 +239,7 @@
 .share-of-voice-summary {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: var(--bh-space-5xl-24);
   min-height: 64px;
 }
@@ -432,7 +432,7 @@
   width: 684px;
   height: 106px;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: var(--bh-space-5xl-24);
   margin-top: -1px;
   overflow: hidden;

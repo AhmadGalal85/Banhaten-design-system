@@ -196,7 +196,7 @@ export function ComparisonView({
     <div className="flex h-full min-h-0 flex-col bg-muted/35">
       <div className="shrink-0 border-b border-border bg-background px-4 py-3">
         <div className="flex flex-wrap items-center gap-2.5">
-          <div className="me-auto min-w-[12rem]">
+          <div className="min-w-[12rem]">
             <div className="flex items-center gap-2">
               <Columns3Icon className="size-4 text-muted-foreground" />
               <h2 className="text-sm font-semibold">State comparison board</h2>
@@ -266,7 +266,7 @@ export function ComparisonView({
             </div>
             {comparisonStates.map((state) => (
               <div key={state.id} className="border-s border-border bg-background px-3 py-2">
-                <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center justify-start gap-2">
                   <p className="text-[11px] font-semibold">{state.label}</p>
                   {state.id === "focus" ? <FocusIcon className="size-3 text-muted-foreground" /> : null}
                   {state.id === "error" ? <AlertTriangleIcon className="size-3 text-[var(--bh-content-warning-default)]" /> : null}
@@ -311,7 +311,7 @@ export function ComparisonView({
           state={selected.state}
         />
       ) : (
-        <button className="flex h-9 shrink-0 items-center justify-between border-t border-border bg-background px-4 text-[10px] font-medium hover:bg-muted" type="button" onClick={() => setReviewOpen(true)}>
+        <button className="flex h-9 shrink-0 items-center justify-start gap-[var(--bh-space-md-8)] border-t border-border bg-background px-4 text-[10px] font-medium hover:bg-muted" type="button" onClick={() => setReviewOpen(true)}>
           <span>Review drawer hidden</span>
           <ChevronRightIcon className="size-3 -rotate-90" />
         </button>
@@ -341,7 +341,7 @@ function ComparisonRow({
           <p className="mt-2 truncate text-[11px] font-semibold">{scenario.name}</p>
           <p className="mt-0.5 line-clamp-2 text-[9px] leading-3.5 text-muted-foreground">{scenario.description}</p>
         </div>
-        <div className="mt-2 flex items-center justify-between gap-2">
+        <div className="mt-2 flex items-center justify-start gap-2">
           <Badge size="sm" variant="secondary">{scenario.category}</Badge>
           <span className="text-[9px] text-muted-foreground">{scenario.componentCount} parts</span>
         </div>
@@ -371,7 +371,7 @@ function ComparisonRow({
                 <ScenarioPreview density={context.density} scenario={scenario} size="matrix" state={state.id} />
               </ScopeFrame>
             </div>
-            <div className="mt-1.5 flex items-center justify-between gap-2 px-0.5">
+            <div className="mt-1.5 flex items-center justify-start gap-2 px-0.5">
               <span className="text-[8px] text-muted-foreground">{context.viewport} · {context.direction.toUpperCase()}</span>
               {issue ? (
                 <Badge size="sm" variant={issue.severity === "error" ? "soft-destructive" : "soft-warning"}>

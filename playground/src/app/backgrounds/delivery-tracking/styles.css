@@ -82,7 +82,7 @@
 }
 
 .delivery-status-header {
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: var(--bh-space-xl-12);
 }
 
@@ -255,7 +255,7 @@
 }
 
 .delivery-map-footer {
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: var(--bh-space-3xl-16);
   height: 45px;
   padding: 0 var(--bh-space-5xl-24);
@@ -307,7 +307,7 @@
 
 .delivery-courier-card {
   min-height: 76px;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: var(--bh-space-xl-12);
   padding: 0 var(--bh-space-4xl-20);
 }
@@ -468,7 +468,7 @@
 }
 
 .delivery-card-header {
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: var(--bh-space-3xl-16);
   min-height: 34px;
   border-bottom: 1px solid var(--bh-border-subtle);
@@ -883,7 +883,7 @@
 }
 
 .delivery-timeline-title-row {
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: var(--bh-space-xl-12);
 }
 

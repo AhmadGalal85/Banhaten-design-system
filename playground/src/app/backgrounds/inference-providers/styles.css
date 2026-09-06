@@ -326,7 +326,7 @@
 .inference-provider-chevron {
   width: var(--bh-space-4xl-20);
   height: var(--bh-space-4xl-20);
-  margin-inline-start: auto;
+  margin-inline-start: var(--bh-space-md-8);
   color: var(--bh-content-muted);
 }
 

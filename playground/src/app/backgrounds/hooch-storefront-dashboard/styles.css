@@ -42,9 +42,11 @@
   display: flex;
   min-width: 0;
   align-items: stretch;
-  justify-content: space-between;
+  justify-content: flex-start;
   border-bottom: 1px solid var(--bh-border-subtle);
   background: color-mix(in srgb, var(--bh-bg-raised) 86%, var(--bh-bg-subtle));
+
+  gap: var(--bh-space-xl-12);
 }
 
 .hooch-topbar-start,
@@ -69,8 +71,10 @@
 
 .hooch-workspace-switcher {
   width: 148px;
-  justify-content: space-between;
+  justify-content: flex-start;
   border-inline-end: 1px solid var(--bh-border-subtle);
+
+  gap: var(--bh-space-xl-12);
 }
 
 .hooch-workspace-switcher:nth-child(3) {
@@ -190,7 +194,7 @@
   width: 770px;
   min-width: 0;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: var(--bh-space-4xl-20);
 }
 
@@ -351,7 +355,7 @@
 .hooch-session-header {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: var(--bh-space-4xl-20);
   height: 45px;
   border-bottom: 1px solid var(--bh-border-subtle);

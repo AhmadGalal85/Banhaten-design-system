@@ -132,7 +132,7 @@
   display: flex;
   min-height: 58px;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: var(--bh-space-xl-12);
   border-bottom: 1px solid var(--bh-border-subtle);
   background: color-mix(in srgb, var(--bh-bg-subtle) 64%, var(--bh-bg-raised));
@@ -416,7 +416,7 @@
 .transaction-billing header {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: var(--bh-space-xl-12);
   border-bottom: 1px solid var(--bh-border-subtle);
   padding-block-end: var(--bh-space-xl-12);
