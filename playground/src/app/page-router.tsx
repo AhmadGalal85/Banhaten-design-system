@@ -183,6 +183,33 @@ const TooltipComponentPage = React.lazy(async () => ({
 const HoverCardComponentPage = React.lazy(async () => ({
   default: (await import("../pages/HoverCardPage")).HoverCardPage,
 }))
+const AgentInputComponentPage = React.lazy(async () => ({
+  default: (await import("../pages/AgentInputPage")).AgentInputPage,
+}))
+const ApprovalCardComponentPage = React.lazy(async () => ({
+  default: (await import("../pages/ApprovalCardPage")).ApprovalCardPage,
+}))
+const InlineCitationsComponentPage = React.lazy(async () => ({
+  default: (await import("../pages/InlineCitationsPage")).InlineCitationsPage,
+}))
+const StreamingTextComponentPage = React.lazy(async () => ({
+  default: (await import("../pages/StreamingTextPage")).StreamingTextPage,
+}))
+const TaskListComponentPage = React.lazy(async () => ({
+  default: (await import("../pages/TaskListPage")).TaskListPage,
+}))
+const ThinkingReasoningComponentPage = React.lazy(async () => ({
+  default: (await import("../pages/ThinkingReasoningPage")).ThinkingReasoningPage,
+}))
+const ThinkingStateComponentPage = React.lazy(async () => ({
+  default: (await import("../pages/ThinkingStatePage")).ThinkingStatePage,
+}))
+const ShimmerTextComponentPage = React.lazy(async () => ({
+  default: (await import("../pages/ShimmerTextPage")).ShimmerTextPage,
+}))
+const RollingCountComponentPage = React.lazy(async () => ({
+  default: (await import("../pages/RollingCountPage")).RollingCountPage,
+}))
 
 const BackgroundsPage = React.lazy(async () => ({
   default: (await import("./backgrounds")).BackgroundsPage,
@@ -219,6 +246,9 @@ const ThemesPage = React.lazy(async () => ({
 }))
 const TypographyPage = React.lazy(async () => ({
   default: (await import("./token-pages")).TypographyPage,
+}))
+const AiLabPage = React.lazy(async () => ({
+  default: (await import("../pages/ai-lab")).AiLabPage,
 }))
 const ThemeLabPage = React.lazy(async () => ({
   default: (await import("./theme-lab")).ThemeLabPage,
@@ -264,6 +294,7 @@ const staticPageRoutes = {
   "test-lab-v2": () => <TestLabV2Page />,
   "theme-test": () => <ThemeTestPage />,
   "theme-lab": () => <ThemeLabPage />,
+  "ai-lab": () => <AiLabPage />,
   typography: ({ tokens }) => <TypographyPage tokens={tokens} />,
   assets: () => <AssetsPage />,
   button: ({ direction, tokens }) => (
@@ -279,6 +310,15 @@ const staticPageRoutes = {
     <ButtonGroupComponentPage direction={direction} tokens={tokens} />
   ),
   "segmented-control": () => <SegmentedControlComponentPage />,
+  "agent-input": () => <AgentInputComponentPage />,
+  "approval-card": () => <ApprovalCardComponentPage />,
+  "inline-citations": () => <InlineCitationsComponentPage />,
+  "streaming-text": () => <StreamingTextComponentPage />,
+  "task-list": () => <TaskListComponentPage />,
+  "thinking-reasoning": () => <ThinkingReasoningComponentPage />,
+  "thinking-state": () => <ThinkingStateComponentPage />,
+  "shimmer-text": () => <ShimmerTextComponentPage />,
+  "rolling-count": () => <RollingCountComponentPage />,
   toggle: ({ direction, tokens }) => (
     <ToggleComponentPage direction={direction} tokens={tokens} />
   ),

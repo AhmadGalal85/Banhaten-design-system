@@ -30,6 +30,25 @@ describe("registry supported export contract", () => {
     }
   })
 
+  it("keeps internal modules out of the supported import contract", () => {
+    for (const [componentId, component] of Object.entries(
+      registryIndex.components
+    )) {
+      const internalSources = new Set(
+        component.files
+          .filter((file) => (file as { internal?: boolean }).internal)
+          .map((file) => file.source)
+      )
+
+      for (const module of component.supportedExports) {
+        expect(
+          internalSources.has(module.source),
+          `${componentId}:${module.source}`
+        ).toBe(false)
+      }
+    }
+  })
+
   it("keeps the complete Menubar runtime surface in the supported manifest", () => {
     const names = getSupportedRuntimeExportNames(
       registryIndex.components.menubar

@@ -3,6 +3,8 @@ import {
   ActivityIcon,
   BadgeCheckIcon,
   BlocksIcon,
+  BotIcon,
+  BrainIcon,
   CalendarDaysIcon,
   CircleDotIcon,
   Code2Icon,
@@ -13,29 +15,37 @@ import {
   FlaskConicalIcon,
   GaugeIcon,
   Grid2X2Icon,
+  HashIcon,
   ImageIcon,
   InfoIcon,
   KeyRoundIcon,
   LayersIcon,
   LayoutTemplateIcon,
+  ListChecksIcon,
+  ListTodoIcon,
   LoaderCircleIcon,
   MenuIcon,
   MinusIcon,
   PaletteIcon,
   PlusIcon,
+  QuoteIcon,
   SearchIcon,
   SlidersHorizontalIcon,
+  SparklesIcon,
   SunIcon,
   TablePropertiesIcon,
+  TextCursorInputIcon,
   ToggleLeftIcon,
   TriangleAlertIcon,
   UploadIcon,
+  WandSparklesIcon,
 } from "lucide-react"
 
 export type StaticPageGroup =
   | "Foundation"
   | "Components"
   | "Patterns"
+  | "AI"
   | "Templates"
   | "Lab"
 export type StaticPageKind =
@@ -76,6 +86,7 @@ export const staticPageGroupDefinitions = [
   { icon: LayersIcon, id: "Foundation", title: "Foundation" },
   { icon: ComponentIcon, id: "Components", title: "Components" },
   { icon: BlocksIcon, id: "Patterns", title: "Patterns" },
+  { icon: SparklesIcon, id: "AI", title: "AI" },
   { icon: LayoutTemplateIcon, id: "Templates", title: "Templates" },
   { icon: FlaskConicalIcon, id: "Lab", title: "Lab" },
 ] as const satisfies readonly {
@@ -123,6 +134,15 @@ export const staticPageDefinitions = [
     kind: "foundation",
     label: "Widgets",
     layout: { docsToc: false, wideContent: true },
+  },
+  {
+    aliases: ["ailab", "ai-test", "ai-playground"],
+    group: "Lab",
+    href: "#ai-lab",
+    icon: SparklesIcon,
+    id: "ai-lab",
+    kind: "foundation",
+    label: "AI Lab",
   },
   {
     aliases: ["componentmatrix", "comparison", "coverage", "roadmap", "matrix"],
@@ -301,6 +321,15 @@ export const staticPageDefinitions = [
     },
   },
   {
+    aliases: ["ai-agent-input","prompt-input","chat-input","composer"],
+    group: "AI",
+    href: "#agent-input",
+    icon: BotIcon,
+    id: "agent-input",
+    kind: "component",
+    label: "Agent Input",
+  },
+  {
     aliases: ["alerts"],
     group: "Components",
     href: "#alert",
@@ -326,6 +355,15 @@ export const staticPageDefinitions = [
     id: "autocomplete",
     kind: "component",
     label: "Autocomplete",
+  },
+  {
+    aliases: ["approval","human-in-the-loop","hitl"],
+    group: "AI",
+    href: "#approval-card",
+    icon: ListTodoIcon,
+    id: "approval-card",
+    kind: "component",
+    label: "Approval Card",
   },
   {
     aliases: ["aspect", "ratio", "media-ratio"],
@@ -541,6 +579,15 @@ export const staticPageDefinitions = [
       eyebrow: "Input",
       title: "File Upload",
     },
+  },
+  {
+    aliases: ["citations","citation","sources"],
+    group: "AI",
+    href: "#inline-citations",
+    icon: QuoteIcon,
+    id: "inline-citations",
+    kind: "component",
+    label: "Inline Citations",
   },
   {
     aliases: ["inputs"],
@@ -779,6 +826,15 @@ export const staticPageDefinitions = [
     label: "Resizable",
   },
   {
+    aliases: ["odometer", "rolling-digits", "animated-counter"],
+    group: "Components",
+    href: "#rolling-count",
+    icon: HashIcon,
+    id: "rolling-count",
+    kind: "component",
+    label: "Rolling Count",
+  },
+  {
     aliases: ["drawer", "side-panel", "sidepanel", "edge-panel", "edgepanel"],
     group: "Components",
     href: "#sheet",
@@ -786,6 +842,15 @@ export const staticPageDefinitions = [
     id: "sheet",
     kind: "component",
     label: "Sheet",
+  },
+  {
+    aliases: ["text-shimmer", "shine-text", "shimmer-effect"],
+    group: "Components",
+    href: "#shimmer-text",
+    icon: WandSparklesIcon,
+    id: "shimmer-text",
+    kind: "component",
+    label: "Shimmer Text",
   },
   {
     aliases: ["app-sidebar", "navigation-sidebar", "side-nav", "sidenav"],
@@ -872,6 +937,15 @@ export const staticPageDefinitions = [
     },
   },
   {
+    aliases: ["streaming","typewriter","token-stream"],
+    group: "AI",
+    href: "#streaming-text",
+    icon: TextCursorInputIcon,
+    id: "streaming-text",
+    kind: "component",
+    label: "Streaming Text",
+  },
+  {
     aliases: ["tables"],
     group: "Patterns",
     href: "#table",
@@ -905,6 +979,15 @@ export const staticPageDefinitions = [
     label: "Tag",
   },
   {
+    aliases: ["todo-list","todos","agent-tasks"],
+    group: "AI",
+    href: "#task-list",
+    icon: ListChecksIcon,
+    id: "task-list",
+    kind: "component",
+    label: "Task List",
+  },
+  {
     aliases: ["text-area", "form"],
     group: "Components",
     href: "#textarea",
@@ -921,6 +1004,24 @@ export const staticPageDefinitions = [
     id: "toast",
     kind: "component",
     label: "Toast",
+  },
+  {
+    aliases: ["reasoning","thinking","chain-of-thought"],
+    group: "AI",
+    href: "#thinking-reasoning",
+    icon: BrainIcon,
+    id: "thinking-reasoning",
+    kind: "component",
+    label: "Thinking Reasoning",
+  },
+  {
+    aliases: ["thinking-label", "thinking-status"],
+    group: "AI",
+    href: "#thinking-state",
+    icon: SparklesIcon,
+    id: "thinking-state",
+    kind: "component",
+    label: "Thinking State",
   },
   {
     group: "Patterns",

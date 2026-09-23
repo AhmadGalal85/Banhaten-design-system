@@ -187,19 +187,20 @@ console.log(
   ].join("\n")
 )
 
+// Registry-backed pages are the component and pattern pages, whichever
+// navigation group they sit in, so a new group needs no change here. Each
+// page entry is read on its own, so key order and extra keys do not matter.
 function getComponentPageIds(source) {
-  const pageIds = Array.from(
-    source.matchAll(
-      /\{\s*[\s\S]*?group:\s*"(?:Components|Patterns)"[\s\S]*?id:\s*"([^"]+)"/g
-    ),
-    (match) => match[1]
-  )
+  const pageIds = []
+  const entries = source.replace(/\r\n/g, "\n").matchAll(/^ {2}\{\n([\s\S]*?)^ {2}\},?$/gm)
 
-  assert.ok(pageIds.length > 0, "could not find Components or Patterns page definitions")
-
-  if (registry.components.icons) {
-    pageIds.push("icons")
+  for (const [, entry] of entries) {
+    const id = entry.match(/^ {4}id: "([^"]+)"/m)?.[1]
+    const kind = entry.match(/^ {4}kind: "([^"]+)"/m)?.[1]
+    if (id && (kind === "component" || kind === "new-component")) pageIds.push(id)
   }
+
+  assert.ok(pageIds.length > 0, "could not find component page definitions")
 
   return [...new Set(pageIds)]
 }
