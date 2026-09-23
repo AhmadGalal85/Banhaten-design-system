@@ -1,0 +1,167 @@
+import * as React from "react"
+import { FileSearchIcon, GlobeIcon, SparklesIcon } from "lucide-react"
+
+import {
+  AgentInput,
+  type AgentInputAttachment,
+  type AgentInputPayload,
+} from "@/components/ui/agent-input"
+import { Button } from "@/components/ui/button"
+
+import { Case, Log, useLog } from "./lab-kit"
+
+const models = [
+  { description: "Most capable for complex reasoning.", icon: <SparklesIcon />, id: "xl", meta: "200k", name: "Reasoning XL" },
+  { description: "Fast all-rounder.", id: "pro", name: "General Pro" },
+]
+
+const skills = [
+  { icon: <FileSearchIcon />, id: "deep-research", name: "Deep research" },
+  { id: "code-review", name: "Code review" },
+  { icon: <GlobeIcon />, id: "web-search", name: "Web search" },
+]
+
+// Picked attachments carry a File, which JSON.stringify would print as {}.
+const stringify = (value: unknown) =>
+  JSON.stringify(value, (_key, item: unknown) =>
+    item instanceof File ? `File(${item.name}, ${item.size} B)` : item
+  )
+
+export function AgentInputCases() {
+  const { entries, log } = useLog()
+  const [enhanceMode, setEnhanceMode] = React.useState<"ok" | "fail" | "slow">("ok")
+  const [controlled, setControlled] = React.useState("Controlled draft")
+  const [attachments, setAttachments] = React.useState<AgentInputAttachment[]>([
+    { id: "a1", kind: "image", name: "screenshot.png" },
+    { id: "a2", kind: "file", name: "spec.pdf" },
+  ])
+  const [disabled, setDisabled] = React.useState(false)
+
+  const enhance = async (prompt: string, signal: AbortSignal) => {
+    log(`onEnhance(${JSON.stringify(prompt)}) mode=${enhanceMode}`)
+    await new Promise((resolve) => setTimeout(resolve, enhanceMode === "slow" ? 6000 : 1200))
+    if (signal.aborted) {
+      log("enhance aborted")
+      throw new DOMException("Aborted", "AbortError")
+    }
+    if (enhanceMode === "fail") {
+      log("enhance failed")
+      throw new Error("boom")
+    }
+    return `Enhanced: ${prompt}\n\nGoal, context, constraints, and output format are now explicit.`
+  }
+
+  const onSend = (payload: AgentInputPayload) => log(`onSend ${stringify(payload)}`)
+
+  return (
+    <>
+      <Case
+        id="agent-full"
+        note="Judge the enhancing ring, the frame easing between heights on enhance and revert, chips leaving, and the palette's placement."
+        title="Full featured"
+      >
+        <div className="max-w-[520px]">
+          <AgentInput
+            disabled={disabled}
+            models={models}
+            onEnhance={enhance}
+            onModelChange={(model) => log(`onModelChange ${model}`)}
+            onSelectedSkillsChange={(next) => log(`onSelectedSkillsChange ${JSON.stringify(next)}`)}
+            onSend={onSend}
+            onValueChange={(value) => log(`onValueChange ${JSON.stringify(value)}`)}
+            skills={skills}
+          />
+        </div>
+        <div className="mt-4 flex flex-wrap gap-2">
+          <Button onClick={() => setEnhanceMode("ok")} size="sm" variant={enhanceMode === "ok" ? "default" : "soft"}>
+            Enhance ok
+          </Button>
+          <Button onClick={() => setEnhanceMode("fail")} size="sm" variant={enhanceMode === "fail" ? "default" : "soft"}>
+            Enhance fails
+          </Button>
+          <Button onClick={() => setEnhanceMode("slow")} size="sm" variant={enhanceMode === "slow" ? "default" : "soft"}>
+            Enhance slow (6s)
+          </Button>
+          <Button onClick={() => setDisabled((value) => !value)} size="sm" variant="soft">
+            Disabled: {disabled ? "on" : "off"}
+          </Button>
+        </div>
+        <Log entries={entries} />
+      </Case>
+
+      <Case
+        id="agent-controlled"
+        note="The page owns the value and the attachments; chips the page adds animate in like picked ones."
+        title="Controlled value and attachments"
+      >
+        <div className="max-w-[520px]">
+          <AgentInput
+            attachments={attachments}
+            onAttachmentsChange={(next) => {
+              log(`onAttachmentsChange ${stringify(next)}`)
+              setAttachments(next)
+            }}
+            onSend={onSend}
+            onValueChange={setControlled}
+            value={controlled}
+          />
+        </div>
+        <div className="mt-4 flex flex-wrap gap-2">
+          <Button onClick={() => setControlled("Replaced from outside")} size="sm" variant="soft">
+            Set value externally
+          </Button>
+          <Button
+            onClick={() =>
+              setAttachments((current) => [
+                ...current,
+                { id: `a${current.length + 1}`, kind: "file", name: `file-${current.length + 1}.txt` },
+              ])
+            }
+            size="sm"
+            variant="soft"
+          >
+            Add attachment externally
+          </Button>
+        </div>
+      </Case>
+
+      <Case id="agent-minimal" note="No models, skills, or enhance: just the field and send." title="Minimal">
+        <div className="max-w-[520px]">
+          <AgentInput onSend={onSend} />
+        </div>
+      </Case>
+
+      <Case
+        dir="rtl"
+        id="agent-rtl"
+        note="Chips, the add menu, and the palette open from the start edge; the send arrow keeps pointing up."
+        title="RTL with Arabic labels"
+      >
+        <div className="max-w-[520px]">
+          <AgentInput
+            defaultValue="راجع وسيط المصادقة"
+            labels={{
+              addFiles: "إرفاق ملفات",
+              addMenu: "إضافة مرفق أو تغيير النموذج",
+              addPhotos: "إضافة صور",
+              enhance: "تحسين الطلب",
+              enhancing: "جارٍ تحسين الطلب",
+              model: "النموذج",
+              noSkills: "لا توجد مهارات مطابقة",
+              placeholder: "اسأل الوكيل",
+              removeAttachment: (name) => `إزالة ${name}`,
+              removeSkill: (name) => `إزالة ${name}`,
+              revert: "تراجع",
+              send: "إرسال",
+              skills: "المهارات",
+            }}
+            models={models}
+            onEnhance={enhance}
+            onSend={onSend}
+            skills={skills}
+          />
+        </div>
+      </Case>
+    </>
+  )
+}
