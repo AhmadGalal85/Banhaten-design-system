@@ -1,0 +1,106 @@
+{
+  "description": "Animated, collapsible reasoning block: a shimmering label reveals sentences as they arrive, auto-scrolls behind soft fades, then folds into a Thought for Ns summary that unfolds on demand.",
+  "dependencies": {
+    "lucide-react": "^1.17.0"
+  },
+  "registryDependencies": [
+    "collapsible",
+    "shimmer-text"
+  ],
+  "parts": [
+    "ThinkingReasoning"
+  ],
+  "supportedExports": [
+    {
+      "source": "components/thinking-reasoning.tsx",
+      "values": [
+        "ThinkingReasoning"
+      ]
+    }
+  ],
+  "props": {
+    "steps": {
+      "type": "readonly string[]",
+      "default": null,
+      "description": "Reasoning sentences in arrival order; append to stream new ones."
+    },
+    "status": {
+      "type": "\"thinking\" | \"done\"",
+      "default": "thinking",
+      "description": "Thinking keeps the block open and auto-scrolling; done folds it into the summary."
+    },
+    "duration": {
+      "type": "number",
+      "default": "measured",
+      "description": "Seconds shown in the summary; measured from mount when omitted."
+    },
+    "open": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Controls whether the finished reasoning is unfolded."
+    },
+    "reserveSpace": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Keeps the block height stable while folding so content below does not jump."
+    },
+    "labels": {
+      "type": "Partial<ThinkingReasoningLabels>",
+      "default": "English",
+      "description": "Localized thinking, thought, and duration copy; the finished summary also names the toggle."
+    }
+  },
+  "states": [
+    "thinking",
+    "done",
+    "open",
+    "closed"
+  ],
+  "rtl": {
+    "inheritsDirection": true,
+    "layout": "Header, chevron, and sentences use logical alignment; the vertical auto-scroll and fades are direction-neutral."
+  },
+  "files": [
+    {
+      "source": "components/thinking-reasoning.css",
+      "target": "{{ui}}/thinking-reasoning.css"
+    },
+    {
+      "source": "components/thinking-reasoning.tsx",
+      "target": "{{ui}}/thinking-reasoning.tsx"
+    }
+  ],
+  "examples": [
+    "examples/thinking-reasoning-demo.tsx"
+  ],
+  "tokens": [
+    "--bh-content-muted",
+    "--bh-content-subtle",
+    "--bh-duration-fast",
+    "--bh-duration-moderate",
+    "--bh-duration-slow",
+    "--bh-duration-slower",
+    "--bh-easing-emphasized",
+    "--bh-easing-standard",
+    "--bh-font-family",
+    "--bh-icon-stroke-180",
+    "--bh-opacity-0",
+    "--bh-opacity-100",
+    "--bh-radius-sm-4",
+    "--bh-space-sm-6",
+    "--bh-space-xl-12",
+    "--bh-space-xs-4",
+    "--bh-text-body-xs-medium-font-size",
+    "--bh-text-body-xs-medium-font-weight",
+    "--bh-text-body-xs-medium-letter-spacing",
+    "--bh-text-body-xs-medium-line-height",
+    "--bh-text-body-xs-regular-font-size",
+    "--bh-text-body-xs-regular-font-weight",
+    "--bh-text-body-xs-regular-letter-spacing",
+    "--bh-text-body-xs-regular-line-height",
+    "--bh-thinking-reasoning-fade",
+    "--bh-thinking-reasoning-max-height",
+    "--bh-thinking-reasoning-width",
+    "--elevation-component-focus-ring"
+  ]
+}

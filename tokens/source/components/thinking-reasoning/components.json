@@ -1,0 +1,17 @@
+{
+  "owner": "thinking-reasoning",
+  "values": {
+    "--bh-thinking-reasoning-fade": {
+      "type": "alias",
+      "value": "var(--bh-space-3xl-16)"
+    },
+    "--bh-thinking-reasoning-max-height": {
+      "type": "dimension",
+      "value": "180px"
+    },
+    "--bh-thinking-reasoning-width": {
+      "type": "dimension",
+      "value": "360px"
+    }
+  }
+}

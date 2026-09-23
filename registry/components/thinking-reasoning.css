@@ -1,0 +1,178 @@
+[data-slot="thinking-reasoning"] {
+  --thinking-reasoning-fade: var(--bh-thinking-reasoning-fade);
+  --thinking-reasoning-max-height: var(--bh-thinking-reasoning-max-height);
+  --thinking-reasoning-step-height: calc(
+    2 * var(--bh-text-body-xs-regular-line-height)
+  );
+
+  animation: bh-thinking-reasoning-in var(--bh-duration-slow)
+    var(--bh-easing-emphasized) both;
+  color: var(--bh-content-subtle);
+  font-family: var(--bh-font-family);
+  inline-size: min(var(--bh-thinking-reasoning-width), 100%);
+}
+
+/* Anchor the header: label line + viewport gap + capped viewport. */
+[data-slot="thinking-reasoning"][data-reserve-space="true"] {
+  min-block-size: calc(
+    var(--bh-text-body-xs-medium-line-height) + var(--bh-space-sm-6) +
+      var(--thinking-reasoning-max-height)
+  );
+}
+
+[data-slot="thinking-reasoning-trigger"] {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: var(--bh-radius-sm-4);
+  color: inherit;
+  cursor: default;
+  display: inline-flex;
+  font: inherit;
+  gap: var(--bh-space-sm-6);
+  margin: 0;
+  min-block-size: var(--bh-text-body-xs-medium-line-height);
+  outline: none;
+  padding: 0;
+}
+
+[data-slot="thinking-reasoning-trigger"]:enabled {
+  cursor: pointer;
+}
+
+[data-slot="thinking-reasoning-trigger"]:focus-visible {
+  box-shadow: var(--elevation-component-focus-ring);
+}
+
+[data-slot="thinking-reasoning-label"] {
+  color: var(--bh-content-muted);
+  font-size: var(--bh-text-body-xs-medium-font-size);
+  font-weight: var(--bh-text-body-xs-medium-font-weight);
+  letter-spacing: var(--bh-text-body-xs-medium-letter-spacing);
+  line-height: var(--bh-text-body-xs-medium-line-height);
+}
+
+[data-slot="thinking-reasoning-verb"] {
+  color: var(--bh-content-subtle);
+}
+
+[data-slot="thinking-reasoning-chevron"] {
+  block-size: var(--bh-space-xl-12);
+  color: var(--bh-content-muted);
+  flex: none;
+  inline-size: var(--bh-space-xl-12);
+  transition: color var(--bh-duration-fast) var(--bh-easing-standard),
+    transform var(--bh-duration-moderate) var(--bh-easing-emphasized);
+}
+
+[data-slot="thinking-reasoning-trigger"][aria-expanded="true"]
+  [data-slot="thinking-reasoning-chevron"] {
+  transform: rotate(180deg);
+}
+
+[data-slot="thinking-reasoning-trigger"]:enabled:hover
+  [data-slot="thinking-reasoning-chevron"] {
+  color: var(--bh-content-subtle);
+}
+
+/* The body is a Collapsible panel; this tunes its fold motion. */
+[data-slot="thinking-reasoning-collapsible"] {
+  --collapsible-panel-duration: var(--bh-duration-slow);
+  --collapsible-panel-easing: var(--bh-easing-emphasized);
+
+  inline-size: 100%;
+}
+
+/* Grows with the content until capped; then the stream scrolls behind fades. */
+[data-slot="thinking-reasoning-viewport"] {
+  --thinking-reasoning-fade-top: 0px;
+  --thinking-reasoning-fade-bottom: 0px;
+
+  margin-block-start: var(--bh-space-sm-6);
+  outline: none;
+  overflow: hidden;
+  transition: height var(--bh-duration-slow) var(--bh-easing-emphasized);
+}
+
+[data-slot="thinking-reasoning-viewport"][data-capped="true"] {
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    black var(--thinking-reasoning-fade-top),
+    black calc(100% - var(--thinking-reasoning-fade-bottom)),
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    black var(--thinking-reasoning-fade-top),
+    black calc(100% - var(--thinking-reasoning-fade-bottom)),
+    transparent 100%
+  );
+}
+
+[data-slot="thinking-reasoning-viewport"][data-fade-top="true"] {
+  --thinking-reasoning-fade-top: var(--thinking-reasoning-fade);
+}
+
+[data-slot="thinking-reasoning-viewport"][data-fade-bottom="true"] {
+  --thinking-reasoning-fade-bottom: var(--thinking-reasoning-fade);
+}
+
+[data-slot="thinking-reasoning-viewport"][data-scrollable="true"] {
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+[data-slot="thinking-reasoning-viewport"][data-scrollable="true"]::-webkit-scrollbar {
+  display: none;
+}
+
+[data-slot="thinking-reasoning-viewport"][data-scrollable="true"]:focus-visible {
+  box-shadow: var(--elevation-component-focus-ring);
+}
+
+[data-slot="thinking-reasoning-stream"] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bh-space-xs-4);
+  transition: transform var(--bh-duration-slower)
+    var(--bh-easing-emphasized);
+  will-change: transform;
+}
+
+[data-slot="thinking-reasoning-step"] {
+  animation: bh-thinking-reasoning-step-in var(--bh-duration-slow)
+    var(--bh-easing-emphasized) both;
+  block-size: var(--thinking-reasoning-step-height);
+  -webkit-box-orient: vertical;
+  color: var(--bh-content-subtle);
+  display: -webkit-box;
+  font-size: var(--bh-text-body-xs-regular-font-size);
+  font-weight: var(--bh-text-body-xs-regular-font-weight);
+  letter-spacing: var(--bh-text-body-xs-regular-letter-spacing);
+  -webkit-line-clamp: 2;
+  line-height: var(--bh-text-body-xs-regular-line-height);
+  margin: 0;
+  overflow: hidden;
+}
+
+@keyframes bh-thinking-reasoning-in {
+  from {
+    opacity: var(--bh-opacity-0);
+  }
+
+  to {
+    opacity: var(--bh-opacity-100);
+  }
+}
+
+@keyframes bh-thinking-reasoning-step-in {
+  from {
+    opacity: var(--bh-opacity-0);
+  }
+
+  to {
+    opacity: var(--bh-opacity-100);
+  }
+}
