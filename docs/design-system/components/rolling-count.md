@@ -1,0 +1,61 @@
+# Rolling Count
+
+`RollingCount` shows tabular figures where each changed character rolls into place like an odometer: the old glyph slides out as the new one slides in, up when a digit grows and down when it shrinks, with 9 to 0 continuing upward. Task List uses it for its progress counter and Approval Card for its step badge and countdown seconds.
+
+## API
+
+```tsx
+import { RollingCount } from "@/components/ui/rolling-count"
+
+<RollingCount value={`${done}/${total}`} aria-label={`${done} of ${total} done`} />
+```
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `string` | – | Text to show. Only the characters that change roll; a value that grows a digit keeps the existing glyphs in place. |
+| `aria-label` | `string` | `value` | What assistive technology reads instead of the plain value. |
+| `dir` | `"ltr" \| "rtl"` | `"ltr"` | Glyph order. Stays left-to-right by default so values like 2/5 keep their order inside RTL copy. |
+
+Any other `span` prop passes through.
+
+## Install
+
+```bash
+npx banhaten add rolling-count
+```
+
+## Examples
+
+Primary registry example: `examples/rolling-count-demo.tsx`.
+
+## Token Contract
+
+Glyphs use tabular figures and inherit the surrounding type scale and color. Each roll runs on the `--bh-duration-slow` foundation duration with `--bh-easing-standard`, and a digit returns to plain text when its roll transition ends.
+
+Covered source files: `components/rolling-count.tsx` and `components/rolling-count.css`.
+
+## RTL Rules
+
+- Digits keep left-to-right order inside RTL copy, so separators such as 2/5 stay in reading order.
+- The counter isolates its bidi context so it never reorders surrounding Arabic text.
+
+## Accessibility
+
+Assistive technology reads the plain value, or `aria-label` when given, from a visually hidden span; the rolling glyphs are hidden from it. Under `prefers-reduced-motion` the roll collapses to an instant change.
+
+<!-- registry-contract:start -->
+## Registry Contract
+
+This table is generated from `registry/index.json`; edit the component-owned source under `registry/catalog/components/`, not this table or the compiled index.
+`supportedExports` is the exhaustive runtime import contract grouped by source module. `parts` is an ordered, non-exhaustive anatomy list.
+
+| Field | Values |
+| --- | --- |
+| `supportedExports` | `components/rolling-count.tsx: RollingCount` |
+| `parts` | `RollingCount` |
+| `registryDependencies` | None |
+| `props.value` | `string; default null; Text to show; each changed character rolls up or down into place.` |
+| `props.aria-label` | `string; default null; What assistive technology reads instead of the value, for example 2 of 5 done.` |
+| `props.dir` | `"ltr" \| "rtl"; default "ltr"; Glyph order. Stays left-to-right by default so values like 2/5 keep their order inside RTL copy.` |
+| `tokens` | `--bh-duration-slow`, `--bh-easing-standard` |
+<!-- registry-contract:end -->

@@ -1,0 +1,37 @@
+/* Rolling digits: the old glyph slides out as the new one slides in. */
+[data-slot="rolling-count"] {
+  font-variant-numeric: tabular-nums;
+  unicode-bidi: isolate;
+}
+
+[data-slot="rolling-count-digits"] {
+  display: inline-flex;
+  align-items: baseline;
+}
+
+[data-slot="rolling-digit"] {
+  block-size: 1em;
+  display: inline-block;
+  line-height: 1em;
+  overflow: hidden;
+}
+
+[data-slot="rolling-digit-track"] {
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--bh-duration-slow) var(--bh-easing-standard);
+}
+
+[data-slot="rolling-digit-track"] > span {
+  block-size: 1em;
+  line-height: 1em;
+}
+
+[data-slot="rolling-digit-track"][data-direction="up"][data-shifted="true"],
+[data-slot="rolling-digit-track"][data-direction="down"][data-shifted="false"] {
+  transform: translateY(-1em);
+}
+
+[data-slot="rolling-digit-track"][data-direction="down"][data-shifted="true"] {
+  transform: translateY(0);
+}

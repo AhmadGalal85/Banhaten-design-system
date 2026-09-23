@@ -1,0 +1,53 @@
+{
+  "description": "Tabular figures that roll each changed character into place like an odometer while assistive technology reads the plain value.",
+  "dependencies": {},
+  "parts": [
+    "RollingCount"
+  ],
+  "supportedExports": [
+    {
+      "source": "components/rolling-count.tsx",
+      "values": [
+        "RollingCount"
+      ]
+    }
+  ],
+  "props": {
+    "value": {
+      "type": "string",
+      "default": null,
+      "description": "Text to show; each changed character rolls up or down into place."
+    },
+    "aria-label": {
+      "type": "string",
+      "default": null,
+      "description": "What assistive technology reads instead of the value, for example 2 of 5 done."
+    },
+    "dir": {
+      "type": "\"ltr\" | \"rtl\"",
+      "default": "ltr",
+      "description": "Glyph order. Stays left-to-right by default so values like 2/5 keep their order inside RTL copy."
+    }
+  },
+  "rtl": {
+    "inheritsDirection": false,
+    "layout": "Digits keep left-to-right order inside RTL copy so separators such as 2/5 stay in reading order."
+  },
+  "files": [
+    {
+      "source": "components/rolling-count.css",
+      "target": "{{ui}}/rolling-count.css"
+    },
+    {
+      "source": "components/rolling-count.tsx",
+      "target": "{{ui}}/rolling-count.tsx"
+    }
+  ],
+  "examples": [
+    "examples/rolling-count-demo.tsx"
+  ],
+  "tokens": [
+    "--bh-duration-slow",
+    "--bh-easing-standard"
+  ]
+}
