@@ -181,6 +181,9 @@ function readRuntimeExportContract(component, program, projectRoot) {
 
   for (const file of component.files || []) {
     if (!/\.[cm]?[jt]sx?$/.test(file.source || "")) continue
+    // Internal modules compile with the component but only serve its public
+    // modules, so their exports stay out of the supported import contract.
+    if (file.internal) continue
 
     const installedPath = path.join(projectRoot, resolveTarget(file.target))
     const sourceFile = program.getSourceFile(installedPath)

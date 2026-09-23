@@ -183,7 +183,11 @@
       "additionalProperties": false,
       "properties": {
         "source": { "type": "string", "minLength": 1 },
-        "target": { "type": "string", "minLength": 1 }
+        "target": { "type": "string", "minLength": 1 },
+        "internal": {
+          "type": "boolean",
+          "description": "Installed and compiled with the component, but its exports are not part of the supported import contract. A public module of the same component imports it."
+        }
       }
     }
   }
