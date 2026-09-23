@@ -13,12 +13,14 @@ The full check validates schemas, CLI behavior, token generation, token-only com
 ## Component rules
 
 - Build component styling from canonical `--bh-*` and `--elevation-*` tokens. Add
-  new values to the appropriate owned fragment under `tokens/source/` before
-  using them in component source.
+  new values to the component's own fragment under
+  `tokens/source/components/<id>/`, or to a foundation fragment when several
+  components share them, before using them in component source.
 - Keep product copy, sample dates, and product actions in examples rather than production defaults.
 - Preserve inherited direction and use logical CSS properties. Test both LTR and RTL keyboard behavior.
 - Use native semantics or proven accessible primitives, and document the public API, examples, tokens, RTL behavior, and accessibility contract.
-- Keep stable primitives in Components, larger compositions in Patterns, and experiments in Lab.
+- Keep stable primitives in Components, larger compositions in Patterns, and experiments in Lab. A family built for one product surface, such as AI conversation, may have its own group; the general-purpose primitives it relies on still go in Components.
+- Split a component that nears 1,000 lines into modules by concern. Mark the modules that only serve its public module `"internal": true` in its catalog entry so the split does not publish them.
 
 ## Generated artifacts
 
