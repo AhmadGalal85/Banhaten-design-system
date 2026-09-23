@@ -1,0 +1,67 @@
+# Thinking State
+
+`ThinkingState` is the smallest AI status surface: a shimmering label that tells the user the agent is working before its first token arrives. The shimmer comes from [Shimmer Text](./shimmer-text.md), so labels, active task rows, and enhancing prompts all move the same way.
+
+Use Thinking State for the pre-response beat in a conversation. Use Thinking Reasoning when the agent exposes intermediate reasoning, and Spinner for ordinary non-AI loading.
+
+## API
+
+```tsx
+import { ThinkingState } from "@/components/ui/thinking-state"
+
+<ThinkingState />
+<ThinkingState status="done">Thought</ThinkingState>
+<ThinkingState>جارٍ التفكير</ThinkingState>
+```
+
+`ThinkingState` renders a polite live region with `role="status"`. Its `status` prop matches Thinking Reasoning's, so one flag drives both.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `status` | `"thinking" \| "done"` | `"thinking"` | Thinking runs the brightness sweep; done leaves the label as static text. |
+| `tone` | `"subtle" \| "default"` | `"subtle"` | Secondary or primary text color pair for the sweep. |
+| `children` | `React.ReactNode` | `"Thinking"` | Localized label text. |
+
+## Install
+
+```bash
+npx banhaten add thinking-state
+```
+
+## Examples
+
+Primary registry example: `examples/thinking-state-demo.tsx`.
+
+## Token Contract
+
+Typography uses the `body-xs-medium` scale in `--bh-content-subtle`. The shimmer colors and sweep come from the `shimmer-text` registry dependency.
+
+Covered source files: `components/thinking-state.tsx`, `components/thinking-state.css`, and the `shimmer-text` registry dependency.
+
+## RTL Rules
+
+- The label inherits document direction.
+- The shine sweeps from the reading start to the reading end, so RTL text uses mirrored keyframes automatically.
+
+## Accessibility
+
+`ThinkingState` announces once through `aria-live="polite"`. The shimmer is purely decorative: under `prefers-reduced-motion` it renders as static text in the base color with no gradient.
+
+<!-- registry-contract:start -->
+## Registry Contract
+
+This table is generated from `registry/index.json`; edit the component-owned source under `registry/catalog/components/`, not this table or the compiled index.
+`supportedExports` is the exhaustive runtime import contract grouped by source module. `parts` is an ordered, non-exhaustive anatomy list.
+
+| Field | Values |
+| --- | --- |
+| `supportedExports` | `components/thinking-state.tsx: ThinkingState` |
+| `parts` | `ThinkingState` |
+| `registryDependencies` | `shimmer-text` |
+| `props.status` | `"thinking" \| "done"; default "thinking"; Thinking runs the brightness sweep; done leaves the label as static text.` |
+| `props.tone` | `"subtle" \| "default"; default "subtle"; Secondary or primary text color pair for the sweep.` |
+| `props.children` | `React.ReactNode; default "\"Thinking\""; Localized label text.` |
+| `states` | `thinking`, `done` |
+| `tokens` | `--bh-content-subtle`, `--bh-font-family`, `--bh-text-body-xs-medium-font-size`, `--bh-text-body-xs-medium-font-weight`, `--bh-text-body-xs-medium-letter-spacing`, `--bh-text-body-xs-medium-line-height` |
+| `tones` | `subtle`, `default` |
+<!-- registry-contract:end -->

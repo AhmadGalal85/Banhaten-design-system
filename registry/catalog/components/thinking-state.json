@@ -1,0 +1,68 @@
+{
+  "description": "Minimal shimmering status label that signals an agent is working before its first token arrives.",
+  "dependencies": {},
+  "registryDependencies": [
+    "shimmer-text"
+  ],
+  "parts": [
+    "ThinkingState"
+  ],
+  "supportedExports": [
+    {
+      "source": "components/thinking-state.tsx",
+      "values": [
+        "ThinkingState"
+      ]
+    }
+  ],
+  "props": {
+    "status": {
+      "type": "\"thinking\" | \"done\"",
+      "default": "thinking",
+      "description": "Thinking runs the brightness sweep; done leaves the label as static text."
+    },
+    "tone": {
+      "type": "\"subtle\" | \"default\"",
+      "default": "subtle",
+      "description": "Secondary or primary text color pair for the sweep."
+    },
+    "children": {
+      "type": "React.ReactNode",
+      "default": "\"Thinking\"",
+      "description": "Localized label text."
+    }
+  },
+  "tones": [
+    "subtle",
+    "default"
+  ],
+  "states": [
+    "thinking",
+    "done"
+  ],
+  "rtl": {
+    "inheritsDirection": true,
+    "motion": "The shine sweeps from the reading start to the reading end, so RTL text uses mirrored keyframes."
+  },
+  "files": [
+    {
+      "source": "components/thinking-state.css",
+      "target": "{{ui}}/thinking-state.css"
+    },
+    {
+      "source": "components/thinking-state.tsx",
+      "target": "{{ui}}/thinking-state.tsx"
+    }
+  ],
+  "examples": [
+    "examples/thinking-state-demo.tsx"
+  ],
+  "tokens": [
+    "--bh-content-subtle",
+    "--bh-font-family",
+    "--bh-text-body-xs-medium-font-size",
+    "--bh-text-body-xs-medium-font-weight",
+    "--bh-text-body-xs-medium-letter-spacing",
+    "--bh-text-body-xs-medium-line-height"
+  ]
+}

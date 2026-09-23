@@ -1,0 +1,8 @@
+[data-slot="thinking-state"] {
+  color: var(--bh-content-subtle);
+  font-family: var(--bh-font-family);
+  font-size: var(--bh-text-body-xs-medium-font-size);
+  font-weight: var(--bh-text-body-xs-medium-font-weight);
+  letter-spacing: var(--bh-text-body-xs-medium-letter-spacing);
+  line-height: var(--bh-text-body-xs-medium-line-height);
+}
