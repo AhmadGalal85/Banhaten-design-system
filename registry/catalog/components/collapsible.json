@@ -1,5 +1,5 @@
 {
-  "description": "Radix Collapsible wrapper for disclosure sections with tokenized trigger, icon rotation, and content slots.",
+  "description": "Radix Collapsible wrapper for disclosure sections with tokenized trigger, icon rotation, content slots, and an unstyled animated panel.",
   "dependencies": {
     "@radix-ui/react-collapsible": "^1.1.15",
     "lucide-react": "^1.17.0"
@@ -7,7 +7,8 @@
   "parts": [
     "Collapsible",
     "CollapsibleTrigger",
-    "CollapsibleContent"
+    "CollapsibleContent",
+    "CollapsiblePanel"
   ],
   "supportedExports": [
     {
@@ -15,6 +16,7 @@
       "values": [
         "Collapsible",
         "CollapsibleContent",
+        "CollapsiblePanel",
         "CollapsibleTrigger"
       ]
     }
@@ -23,7 +25,9 @@
     "controlled state",
     "uncontrolled state",
     "keyboard trigger",
-    "RTL"
+    "RTL",
+    "animated panel",
+    "custom trigger with asChild"
   ],
   "rtl": {
     "inheritsDirection": true,
@@ -42,6 +46,8 @@
   "tokens": [
     "--bh-content-default",
     "--bh-content-subtle",
+    "--bh-duration-moderate",
+    "--bh-easing-emphasized",
     "--bh-icon-stroke-200",
     "--bh-interactive-ghost-hover",
     "--bh-radius-lg-8",

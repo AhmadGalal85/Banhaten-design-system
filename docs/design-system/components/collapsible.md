@@ -14,8 +14,22 @@ Collapsible wraps Radix Collapsible for disclosure sections with Banhaten trigge
 | Part | Purpose |
 | --- | --- |
 | `Collapsible` | Radix root |
-| `CollapsibleTrigger` | disclosure button |
+| `CollapsibleTrigger` | disclosure button; with `asChild` your own element becomes the unstyled trigger |
 | `CollapsibleContent` | expandable content region |
+| `CollapsiblePanel` | unstyled content that animates its height open and closed |
+
+Components with their own disclosure design compose the unstyled pieces:
+
+```tsx
+<Collapsible open={open} onOpenChange={setOpen}>
+  <CollapsibleTrigger asChild>
+    <button type="button">Show details</button>
+  </CollapsibleTrigger>
+  <CollapsiblePanel>…</CollapsiblePanel>
+</Collapsible>
+```
+
+`CollapsiblePanel` animates on `--collapsible-panel-duration` (default `--bh-duration-moderate`) and `--collapsible-panel-easing` (default `--bh-easing-emphasized`); set them on the panel to tune the motion.
 
 ## Token Contract
 
@@ -27,7 +41,7 @@ The trigger and content use logical text alignment and inherit document directio
 
 ## Accessibility
 
-Radix manages expanded state, trigger attributes, and content relationships.
+Radix manages expanded state, trigger attributes, and content relationships. Closed content unmounts after its closing animation, so nothing inside a closed section can be focused or read.
 
 ## Install
 
@@ -55,9 +69,9 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 
 | Field | Values |
 | --- | --- |
-| `supportedExports` | `components/collapsible.tsx: Collapsible, CollapsibleContent, CollapsibleTrigger` |
-| `parts` | `Collapsible`, `CollapsibleTrigger`, `CollapsibleContent` |
+| `supportedExports` | `components/collapsible.tsx: Collapsible, CollapsibleContent, CollapsiblePanel, CollapsibleTrigger` |
+| `parts` | `Collapsible`, `CollapsibleTrigger`, `CollapsibleContent`, `CollapsiblePanel` |
 | `registryDependencies` | None |
-| `features` | `controlled state`, `uncontrolled state`, `keyboard trigger`, `RTL` |
-| `tokens` | `--bh-content-default`, `--bh-content-subtle`, `--bh-icon-stroke-200`, `--bh-interactive-ghost-hover`, `--bh-radius-lg-8`, `--bh-space-3xl-16`, `--bh-space-lg-10`, `--bh-space-md-8`, `--bh-space-xl-12`, `--bh-text-body-md-medium-font-size`, `--bh-text-body-md-medium-font-weight`, `--bh-text-body-md-medium-letter-spacing`, `--bh-text-body-md-medium-line-height`, `--bh-text-body-sm-regular-font-size`, `--bh-text-body-sm-regular-font-weight`, `--bh-text-body-sm-regular-letter-spacing`, `--bh-text-body-sm-regular-line-height`, `--elevation-button-focus` |
+| `features` | `controlled state`, `uncontrolled state`, `keyboard trigger`, `RTL`, `animated panel`, `custom trigger with asChild` |
+| `tokens` | `--bh-content-default`, `--bh-content-subtle`, `--bh-duration-moderate`, `--bh-easing-emphasized`, `--bh-icon-stroke-200`, `--bh-interactive-ghost-hover`, `--bh-radius-lg-8`, `--bh-space-3xl-16`, `--bh-space-lg-10`, `--bh-space-md-8`, `--bh-space-xl-12`, `--bh-text-body-md-medium-font-size`, `--bh-text-body-md-medium-font-weight`, `--bh-text-body-md-medium-letter-spacing`, `--bh-text-body-md-medium-line-height`, `--bh-text-body-sm-regular-font-size`, `--bh-text-body-sm-regular-font-weight`, `--bh-text-body-sm-regular-letter-spacing`, `--bh-text-body-sm-regular-line-height`, `--elevation-button-focus` |
 <!-- registry-contract:end -->

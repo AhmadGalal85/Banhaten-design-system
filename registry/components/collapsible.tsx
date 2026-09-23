@@ -13,13 +13,29 @@ type CollapsibleTriggerProps = React.ComponentPropsWithoutRef<
 type CollapsibleContentProps = React.ComponentPropsWithoutRef<
   typeof CollapsiblePrimitive.Content
 >
+type CollapsiblePanelProps = CollapsibleContentProps
 
 const Collapsible = CollapsiblePrimitive.Root
 
 const CollapsibleTrigger = React.forwardRef<
   React.ElementRef<typeof CollapsiblePrimitive.Trigger>,
   CollapsibleTriggerProps
->(function CollapsibleTrigger({ children, className, ...props }, ref) {
+>(function CollapsibleTrigger({ asChild, children, className, ...props }, ref) {
+  // With asChild the consumer supplies and styles the trigger element.
+  if (asChild) {
+    return (
+      <CollapsiblePrimitive.Trigger
+        asChild
+        data-slot="collapsible-trigger"
+        ref={ref}
+        className={className}
+        {...props}
+      >
+        {children}
+      </CollapsiblePrimitive.Trigger>
+    )
+  }
+
   return (
     <CollapsiblePrimitive.Trigger
       data-slot="collapsible-trigger"
@@ -61,9 +77,33 @@ const CollapsibleContent = React.forwardRef<
   )
 })
 
-export { Collapsible, CollapsibleContent, CollapsibleTrigger }
+/**
+ * Unstyled content that animates its height open and closed. Closed content
+ * unmounts once the animation ends, so nothing in it can be focused or read.
+ * Tune the motion with `--collapsible-panel-duration` and
+ * `--collapsible-panel-easing`.
+ */
+const CollapsiblePanel = React.forwardRef<
+  React.ElementRef<typeof CollapsiblePrimitive.Content>,
+  CollapsiblePanelProps
+>(function CollapsiblePanel({ className, ...props }, ref) {
+  return (
+    <CollapsiblePrimitive.Content
+      data-slot="collapsible-panel"
+      ref={ref}
+      className={cn(
+        "overflow-hidden data-[state=closed]:animate-[collapsible-up_var(--collapsible-panel-duration,var(--bh-duration-moderate))_var(--collapsible-panel-easing,var(--bh-easing-emphasized))] data-[state=open]:animate-[collapsible-down_var(--collapsible-panel-duration,var(--bh-duration-moderate))_var(--collapsible-panel-easing,var(--bh-easing-emphasized))]",
+        className
+      )}
+      {...props}
+    />
+  )
+})
+
+export { Collapsible, CollapsibleContent, CollapsiblePanel, CollapsibleTrigger }
 export type {
   CollapsibleContentProps,
+  CollapsiblePanelProps,
   CollapsibleProps,
   CollapsibleTriggerProps,
 }
