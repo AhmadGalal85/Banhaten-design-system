@@ -1,0 +1,126 @@
+[data-slot="inline-citations"],
+[data-slot="citation-prose"] {
+  color: var(--bh-content-default);
+  font-family: var(--bh-font-family);
+  font-size: var(--bh-text-body-sm-regular-font-size);
+  font-weight: var(--bh-text-body-sm-regular-font-weight);
+  letter-spacing: var(--bh-text-body-sm-regular-letter-spacing);
+  line-height: var(--bh-text-body-sm-regular-line-height);
+  overflow-wrap: anywhere;
+}
+
+/* Numbered chip. Sits as a superscript in prose and flush in the list. */
+[data-slot="citation-mark"] {
+  align-items: center;
+  background-color: var(--bh-interactive-soft-default);
+  block-size: var(--bh-citation-mark-size);
+  border-radius: var(--bh-radius-sm-4);
+  color: var(--bh-content-subtle);
+  display: inline-flex;
+  flex: none;
+  font-size: var(--bh-text-body-3xs-semibold-font-size);
+  font-weight: var(--bh-text-body-3xs-semibold-font-weight);
+  justify-content: center;
+  letter-spacing: var(--bh-text-body-3xs-semibold-letter-spacing);
+  line-height: 1;
+  margin-inline: var(--bh-space-xxxs-1);
+  min-inline-size: var(--bh-citation-mark-size);
+  outline: none;
+  padding-inline: var(--bh-space-xxs-2);
+  transition: background-color var(--bh-duration-fast) var(--bh-easing-standard),
+    color var(--bh-duration-fast) var(--bh-easing-standard);
+  vertical-align: super;
+}
+
+a[data-slot="citation-mark"]:hover {
+  background-color: var(--bh-interactive-soft-hover);
+  color: var(--bh-content-default);
+}
+
+a[data-slot="citation-mark"]:focus-visible {
+  box-shadow: var(--elevation-component-focus-ring);
+}
+
+[data-slot="citation-list"] {
+  border-block-start: var(--bh-border-width-default) solid var(--bh-border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: var(--bh-space-sm-6);
+  margin-block-start: var(--bh-space-xl-12);
+  padding-block-start: var(--bh-space-lg-10);
+}
+
+[data-slot="citation-item"] {
+  align-items: center;
+  border-radius: var(--bh-radius-sm-4);
+  color: var(--bh-content-subtle);
+  display: flex;
+  font-size: var(--bh-text-body-2xs-regular-font-size);
+  font-weight: var(--bh-text-body-2xs-regular-font-weight);
+  gap: var(--bh-space-sm-6);
+  letter-spacing: var(--bh-text-body-2xs-regular-letter-spacing);
+  line-height: var(--bh-text-body-2xs-regular-line-height);
+  min-inline-size: 0;
+  outline: none;
+}
+
+[data-slot="citation-item"]:focus-visible {
+  box-shadow: var(--elevation-component-focus-ring);
+}
+
+[data-slot="citation-item"] [data-slot="citation-mark"] {
+  margin-inline: 0;
+  vertical-align: baseline;
+}
+
+[data-slot="citation-item-label"] {
+  color: var(--bh-content-default);
+  flex: 0 1 auto;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+[data-slot="citation-item-separator"],
+[data-slot="citation-item-host"] {
+  color: var(--bh-content-subtle);
+  flex: none;
+  white-space: nowrap;
+}
+
+[data-slot="citation-item-host"] {
+  transition: color var(--bh-duration-fast) var(--bh-easing-standard);
+}
+
+/* Only rows that link react to hover; a source without a web address is text. */
+[data-slot="citation-item"][href]:hover [data-slot="citation-item-host"] {
+  color: var(--bh-content-default);
+}
+
+/* The external arrow only appears on hover and settles into place. */
+[data-slot="citation-item-arrow"] {
+  --citation-item-arrow-scale: 1;
+
+  block-size: var(--bh-space-lg-10);
+  color: var(--bh-content-subtle);
+  flex: none;
+  inline-size: var(--bh-space-lg-10);
+  margin-inline-start: calc(-1 * var(--bh-space-xxs-2));
+  opacity: var(--bh-opacity-0);
+  pointer-events: none;
+  transform: translateY(var(--bh-space-xxs-2))
+    scaleX(var(--citation-item-arrow-scale));
+  transition: opacity var(--bh-duration-fast) var(--bh-easing-standard),
+    transform var(--bh-duration-default) var(--bh-easing-standard);
+}
+
+[dir="rtl"] [data-slot="citation-item-arrow"] {
+  --citation-item-arrow-scale: -1;
+}
+
+[data-slot="citation-item"][href]:hover [data-slot="citation-item-arrow"],
+[data-slot="citation-item"][href]:focus-visible [data-slot="citation-item-arrow"] {
+  opacity: var(--bh-opacity-100);
+  transform: translateY(0) scaleX(var(--citation-item-arrow-scale));
+}

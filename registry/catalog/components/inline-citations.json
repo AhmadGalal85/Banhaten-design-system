@@ -1,0 +1,101 @@
+{
+  "description": "Prose composed with superscript citation marks that link to numbered sources and reveal the reference name on hover, plus a compact source list with host and external-link affordance.",
+  "dependencies": {
+    "lucide-react": "^1.17.0"
+  },
+  "registryDependencies": [
+    "tooltip"
+  ],
+  "parts": [
+    "InlineCitations",
+    "CitationProse",
+    "CitationMark",
+    "CitationList",
+    "CitationItem"
+  ],
+  "supportedExports": [
+    {
+      "source": "components/inline-citations.tsx",
+      "values": [
+        "CitationItem",
+        "CitationList",
+        "CitationMark",
+        "CitationProse",
+        "InlineCitations"
+      ]
+    }
+  ],
+  "props": {
+    "children": {
+      "type": "React.ReactNode",
+      "default": null,
+      "description": "Cited prose: CitationProse paragraphs with CitationMark markers that find their source by number."
+    },
+    "sources": {
+      "type": "readonly CitationSource[]",
+      "default": null,
+      "description": "Cited sources with label, url, optional host, and optional marker number. Only http and https URLs become links."
+    },
+    "showSources": {
+      "type": "boolean",
+      "default": "true",
+      "description": "Renders the compact source list under the prose when there are sources."
+    },
+    "labels": {
+      "type": "Partial<InlineCitationsLabels>",
+      "default": "English",
+      "description": "Localized accessible names for markers and the source list."
+    }
+  },
+  "rtl": {
+    "inheritsDirection": true,
+    "layout": "Chips and list rows use logical margins and gaps; hosts stay LTR and the external arrow mirrors."
+  },
+  "files": [
+    {
+      "source": "components/inline-citations.css",
+      "target": "{{ui}}/inline-citations.css"
+    },
+    {
+      "source": "components/inline-citations.tsx",
+      "target": "{{ui}}/inline-citations.tsx"
+    }
+  ],
+  "examples": [
+    "examples/inline-citations-demo.tsx"
+  ],
+  "tokens": [
+    "--bh-border-subtle",
+    "--bh-border-width-default",
+    "--bh-citation-mark-size",
+    "--bh-content-default",
+    "--bh-content-subtle",
+    "--bh-duration-default",
+    "--bh-duration-fast",
+    "--bh-easing-standard",
+    "--bh-font-family",
+    "--bh-icon-stroke-180",
+    "--bh-interactive-soft-default",
+    "--bh-interactive-soft-hover",
+    "--bh-opacity-0",
+    "--bh-opacity-100",
+    "--bh-radius-sm-4",
+    "--bh-space-lg-10",
+    "--bh-space-sm-6",
+    "--bh-space-xl-12",
+    "--bh-space-xxs-2",
+    "--bh-space-xxxs-1",
+    "--bh-text-body-2xs-regular-font-size",
+    "--bh-text-body-2xs-regular-font-weight",
+    "--bh-text-body-2xs-regular-letter-spacing",
+    "--bh-text-body-2xs-regular-line-height",
+    "--bh-text-body-3xs-semibold-font-size",
+    "--bh-text-body-3xs-semibold-font-weight",
+    "--bh-text-body-3xs-semibold-letter-spacing",
+    "--bh-text-body-sm-regular-font-size",
+    "--bh-text-body-sm-regular-font-weight",
+    "--bh-text-body-sm-regular-letter-spacing",
+    "--bh-text-body-sm-regular-line-height",
+    "--elevation-component-focus-ring"
+  ]
+}

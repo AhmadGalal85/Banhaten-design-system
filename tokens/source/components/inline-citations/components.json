@@ -1,0 +1,9 @@
+{
+  "owner": "inline-citations",
+  "values": {
+    "--bh-citation-mark-size": {
+      "type": "alias",
+      "value": "var(--bh-space-2xl-14)"
+    }
+  }
+}
