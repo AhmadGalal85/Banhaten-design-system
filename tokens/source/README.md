@@ -7,7 +7,10 @@ be edited directly.
 - `contract.json` owns catalog metadata and CSS contract defaults.
 - `foundations/` owns color modes, themes, radii, numbers, typography, system
   variables, opacity aliases, and shared effects.
-- `components/<owner>/` owns component-specific variables and effects.
+- `components/<owner>/` owns one component's variables and effects, named by
+  its registry id. Only the playground's icon explorer and expanded component
+  pages own tokens without being registry components. Values that several
+  components share belong in `foundations/`.
 - `manifest.json` defines the one deterministic composition order used by the
   compiler. A source fragment may appear exactly once.
 

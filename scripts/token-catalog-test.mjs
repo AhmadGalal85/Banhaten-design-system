@@ -11,6 +11,7 @@ import {
   MAX_TOKEN_SOURCE_LINES,
   mergeOwnedFragments,
 } from "./compile-token-catalog.mjs"
+import { readRegistryCatalog } from "./registry-catalog.mjs"
 import {
   assertTokenCatalog,
   isTokenCustomProperty,
@@ -45,6 +46,20 @@ assert(
   ),
   "authored token sources must stay below the ownership line limit",
 )
+
+// Playground pages that own tokens without being registry components.
+const playgroundTokenOwners = new Set(["expanded-components", "icon-explorer"])
+const { components: registryComponents } = await readRegistryCatalog()
+for (const { owner, relativePath } of firstCompilation.sourceFiles) {
+  const folder = relativePath.match(/^components\/([^/]+)\//)?.[1]
+  if (!folder) continue
+  assert.equal(owner, folder, `${relativePath} must be owned by its folder name`)
+  assert(
+    Object.hasOwn(registryComponents, owner) || playgroundTokenOwners.has(owner),
+    `${relativePath} is owned by ${owner}, which is not a registry component; give each component its own source and put shared values in foundations/`,
+  )
+}
+
 assert.deepEqual(
   firstCompilation.projectionStats,
   [
