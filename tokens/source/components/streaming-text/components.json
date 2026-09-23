@@ -1,0 +1,13 @@
+{
+  "owner": "streaming-text",
+  "values": {
+    "--bh-streaming-text-caret-duration": {
+      "type": "duration",
+      "value": "1s"
+    },
+    "--bh-streaming-text-caret-width": {
+      "type": "alias",
+      "value": "var(--bh-space-xxs-2)"
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "description": "Token-by-token text with a slim caret that stays solid while streaming and blinks once the response is complete, plus a useTypewriter hook that reveals a finished text locally.",
+  "dependencies": {},
+  "parts": [
+    "StreamingText"
+  ],
+  "supportedExports": [
+    {
+      "source": "components/streaming-text.tsx",
+      "values": [
+        "StreamingText",
+        "useTypewriter"
+      ]
+    }
+  ],
+  "props": {
+    "text": {
+      "type": "string",
+      "default": null,
+      "description": "The text that has arrived so far."
+    },
+    "streaming": {
+      "type": "boolean",
+      "default": "false",
+      "description": "True while more text is on its way; keeps the caret solid and sets aria-busy."
+    },
+    "caret": {
+      "type": "boolean",
+      "default": "true",
+      "description": "Shows the caret after the visible text."
+    },
+    "as": {
+      "type": "\"p\" | \"div\" | \"span\"",
+      "default": "p",
+      "description": "Rendered element; the ref is an HTMLElement for all three."
+    },
+    "speed": {
+      "type": "number",
+      "default": "220",
+      "description": "useTypewriter option: characters revealed per second."
+    }
+  },
+  "states": [
+    "streaming",
+    "complete"
+  ],
+  "features": [
+    "caller-driven streaming",
+    "local typewriter reveal",
+    "reduced motion",
+    "RTL"
+  ],
+  "rtl": {
+    "inheritsDirection": true,
+    "layout": "The caret follows the text through logical margins, so it trails Arabic text at its end edge."
+  },
+  "files": [
+    {
+      "source": "components/streaming-text.css",
+      "target": "{{ui}}/streaming-text.css"
+    },
+    {
+      "source": "components/streaming-text.tsx",
+      "target": "{{ui}}/streaming-text.tsx"
+    }
+  ],
+  "examples": [
+    "examples/streaming-text-demo.tsx"
+  ],
+  "tokens": [
+    "--bh-content-default",
+    "--bh-font-family",
+    "--bh-opacity-0",
+    "--bh-opacity-100",
+    "--bh-radius-full",
+    "--bh-space-xxs-2",
+    "--bh-streaming-text-caret-duration",
+    "--bh-streaming-text-caret-width",
+    "--bh-text-body-sm-regular-font-size",
+    "--bh-text-body-sm-regular-font-weight",
+    "--bh-text-body-sm-regular-letter-spacing",
+    "--bh-text-body-sm-regular-line-height"
+  ]
+}

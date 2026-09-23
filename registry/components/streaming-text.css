@@ -1,0 +1,45 @@
+[data-slot="streaming-text"] {
+  color: var(--bh-content-default);
+  font-family: var(--bh-font-family);
+  font-size: var(--bh-text-body-sm-regular-font-size);
+  font-weight: var(--bh-text-body-sm-regular-font-weight);
+  letter-spacing: var(--bh-text-body-sm-regular-letter-spacing);
+  line-height: var(--bh-text-body-sm-regular-line-height);
+  overflow-wrap: anywhere;
+}
+
+/* A slim text caret, not a block cursor: caret width comes from the scale. */
+[data-slot="streaming-text-caret"] {
+  animation: bh-streaming-text-caret var(--bh-streaming-text-caret-duration)
+    step-end infinite;
+  background-color: currentColor;
+  block-size: 1em;
+  border-radius: var(--bh-radius-full);
+  display: inline-block;
+  inline-size: var(--bh-streaming-text-caret-width);
+  margin-inline-start: var(--bh-space-xxs-2);
+  vertical-align: text-bottom;
+}
+
+/* Solid while tokens arrive; the blink only starts once the text is complete. */
+[data-slot="streaming-text"][data-state="streaming"]
+  [data-slot="streaming-text-caret"] {
+  animation: none;
+}
+
+@keyframes bh-streaming-text-caret {
+  0%,
+  100% {
+    opacity: var(--bh-opacity-100);
+  }
+
+  50% {
+    opacity: var(--bh-opacity-0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-slot="streaming-text-caret"] {
+    animation: none;
+  }
+}
