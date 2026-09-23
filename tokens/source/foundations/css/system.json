@@ -21,9 +21,25 @@
       "type": "duration",
       "value": "160ms"
     },
+    "--bh-duration-moderate": {
+      "type": "duration",
+      "value": "280ms"
+    },
     "--bh-duration-reduced-motion": {
       "type": "duration",
       "value": "0.01ms"
+    },
+    "--bh-duration-slow": {
+      "type": "duration",
+      "value": "350ms"
+    },
+    "--bh-duration-slower": {
+      "type": "duration",
+      "value": "560ms"
+    },
+    "--bh-easing-emphasized": {
+      "type": "cubicBezier",
+      "value": "cubic-bezier(0.22, 1, 0.36, 1)"
     },
     "--bh-easing-out": {
       "type": "cubicBezier",
@@ -40,6 +56,10 @@
     "--bh-focus-ring-width": {
       "type": "alias",
       "value": "var(--bh-space-xs-4)"
+    },
+    "--bh-font-family-mono": {
+      "type": "string",
+      "value": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
     },
     "--bh-icon-size-default": {
       "type": "dimension",
