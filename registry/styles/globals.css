@@ -352,6 +352,10 @@
 [data-theme="gray"] {
   --bh-activity-feed-compact-width: 600px;
   --bh-activity-feed-completed-brightness: 0.99;
+  --bh-agent-input-field-max-height: var(--bh-space-13xl-160);
+  --bh-agent-input-palette-width: var(--bh-space-15xl-224);
+  --bh-agent-input-ring-duration: 1.1s;
+  --bh-agent-input-ring-width: var(--bh-space-xxxs-1);
   --bh-alert-compact-height: calc(var(--bh-space-8xl-48) + var(--bh-space-md-8));
   --bh-alert-compact-padding: var(--bh-space-3xl-16);
   --bh-alert-compact-radius: var(--bh-radius-lg-8);
@@ -501,6 +505,7 @@
   --bh-checkbox-indeterminate-height: var(--bh-space-xxs-2);
   --bh-checkbox-indeterminate-width: var(--bh-space-md-8);
   --bh-checkbox-root-size: var(--bh-space-4xl-20);
+  --bh-citation-mark-size: var(--bh-space-2xl-14);
   --bh-colors-brand-border-border-strong: var(--bh-gray-950);
   --bh-colors-brand-border-border-strong-dark: var(--bh-gray-dark-950);
   --bh-colors-brand-border-border-subtle: var(--bh-gray-500);
@@ -573,7 +578,11 @@
   --bh-duration-accordion: 180ms;
   --bh-duration-default: 200ms;
   --bh-duration-fast: 160ms;
+  --bh-duration-moderate: 280ms;
   --bh-duration-reduced-motion: 0.01ms;
+  --bh-duration-slow: 350ms;
+  --bh-duration-slower: 560ms;
+  --bh-easing-emphasized: cubic-bezier(0.22, 1, 0.36, 1);
   --bh-easing-out: ease-out;
   --bh-easing-standard: ease;
   --bh-empty-state-icon-stroke-width: 2;
@@ -590,6 +599,7 @@
   --bh-font-family-arabic: "IBM Plex Sans Arabic";
   --bh-font-family-english: Inter;
   --bh-font-family-fallback: sans-serif;
+  --bh-font-family-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --bh-font-weight-bold: 700;
   --bh-font-weight-medium: 500;
   --bh-font-weight-regular: 400;
@@ -802,6 +812,7 @@
   --bh-radius-sm-4: 4px;
   --bh-radius-xl-10: 10px;
   --bh-radius-xs-2: 2px;
+  --bh-shimmer-text-duration: 2.25s;
   --bh-sidebar-active-guide-height: 15px;
   --bh-sidebar-brand-height: 38px;
   --bh-sidebar-compact-control-size: 36px;
@@ -925,6 +936,8 @@
   --bh-steps-horizontal-width: 900px;
   --bh-steps-indicator-panel-width: 400px;
   --bh-steps-vertical-width: 240px;
+  --bh-streaming-text-caret-duration: 1s;
+  --bh-streaming-text-caret-width: var(--bh-space-xxs-2);
   --bh-table-checkbox-opacity: var(--bh-opacity-100);
   --bh-table-checkbox-opacity-hidden: var(--bh-opacity-0);
   --bh-table-min-width: 960px;
@@ -932,6 +945,8 @@
   --bh-tag-active-border-width: calc(var(--bh-border-width-default) + (var(--bh-border-width-default) / 2));
   --bh-tag-focus-ring-inset: calc(var(--bh-space-xxxs-1) * -1);
   --bh-tag-focus-ring-width: var(--bh-space-xs-4);
+  --bh-task-list-icon-size: var(--bh-space-3xl-16);
+  --bh-task-list-stagger: 50ms;
   --bh-text-base-font-size: var(--bh-text-body-md-regular-font-size);
   --bh-text-base-font-weight: var(--bh-text-body-md-regular-font-weight);
   --bh-text-base-letter-spacing: var(--bh-text-body-md-regular-letter-spacing);
@@ -1131,6 +1146,9 @@
   --bh-textarea-tag-avatar-size: var(--bh-space-3xl-16);
   --bh-textarea-tag-height: var(--bh-space-5xl-24);
   --bh-textarea-width: var(--bh-space-18xl-320);
+  --bh-thinking-reasoning-fade: var(--bh-space-3xl-16);
+  --bh-thinking-reasoning-max-height: 180px;
+  --bh-thinking-reasoning-width: 360px;
   --bh-timeline-grid-width: 1000px;
   --bh-timeline-narrow-width: 600px;
   --bh-timeline-sidebar-width: 240px;
@@ -2529,6 +2547,30 @@
 
   to {
     height: 0;
+  }
+}
+
+@keyframes collapsible-down {
+  from {
+    height: 0;
+    opacity: var(--bh-opacity-0);
+  }
+
+  to {
+    height: var(--radix-collapsible-content-height);
+    opacity: var(--bh-opacity-100);
+  }
+}
+
+@keyframes collapsible-up {
+  from {
+    height: var(--radix-collapsible-content-height);
+    opacity: var(--bh-opacity-100);
+  }
+
+  to {
+    height: 0;
+    opacity: var(--bh-opacity-0);
   }
 }
 

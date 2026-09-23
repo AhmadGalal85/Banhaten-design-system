@@ -5581,9 +5581,25 @@
         "type": "duration",
         "value": "160ms"
       },
+      "--bh-duration-moderate": {
+        "type": "duration",
+        "value": "280ms"
+      },
       "--bh-duration-reduced-motion": {
         "type": "duration",
         "value": "0.01ms"
+      },
+      "--bh-duration-slow": {
+        "type": "duration",
+        "value": "350ms"
+      },
+      "--bh-duration-slower": {
+        "type": "duration",
+        "value": "560ms"
+      },
+      "--bh-easing-emphasized": {
+        "type": "cubicBezier",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)"
       },
       "--bh-easing-out": {
         "type": "cubicBezier",
@@ -5600,6 +5616,10 @@
       "--bh-focus-ring-width": {
         "type": "alias",
         "value": "var(--bh-space-xs-4)"
+      },
+      "--bh-font-family-mono": {
+        "type": "string",
+        "value": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
       },
       "--bh-icon-size-default": {
         "type": "dimension",
@@ -6739,6 +6759,22 @@
         "type": "number",
         "value": "0.99"
       },
+      "--bh-agent-input-field-max-height": {
+        "type": "alias",
+        "value": "var(--bh-space-13xl-160)"
+      },
+      "--bh-agent-input-palette-width": {
+        "type": "alias",
+        "value": "var(--bh-space-15xl-224)"
+      },
+      "--bh-agent-input-ring-duration": {
+        "type": "duration",
+        "value": "1.1s"
+      },
+      "--bh-agent-input-ring-width": {
+        "type": "alias",
+        "value": "var(--bh-space-xxxs-1)"
+      },
       "--bh-alert-compact-height": {
         "type": "string",
         "value": "calc(var(--bh-space-8xl-48) + var(--bh-space-md-8))"
@@ -7703,6 +7739,10 @@
         "type": "dimension",
         "value": "74px"
       },
+      "--bh-citation-mark-size": {
+        "type": "alias",
+        "value": "var(--bh-space-2xl-14)"
+      },
       "--bh-input-chevron-size": {
         "type": "alias",
         "value": "var(--bh-space-3xl-16)"
@@ -8563,6 +8603,10 @@
         "type": "alias",
         "value": "var(--bh-space-18xl-320)"
       },
+      "--bh-shimmer-text-duration": {
+        "type": "duration",
+        "value": "2.25s"
+      },
       "--bh-sidebar-bg": {
         "type": "alias",
         "value": "var(--bh-bg-default)"
@@ -9063,6 +9107,14 @@
         "type": "dimension",
         "value": "240px"
       },
+      "--bh-streaming-text-caret-duration": {
+        "type": "duration",
+        "value": "1s"
+      },
+      "--bh-streaming-text-caret-width": {
+        "type": "alias",
+        "value": "var(--bh-space-xxs-2)"
+      },
       "--bh-table-checkbox-opacity": {
         "type": "alias",
         "value": "var(--bh-opacity-100)"
@@ -9090,6 +9142,14 @@
       "--bh-tag-focus-ring-width": {
         "type": "alias",
         "value": "var(--bh-space-xs-4)"
+      },
+      "--bh-task-list-icon-size": {
+        "type": "alias",
+        "value": "var(--bh-space-3xl-16)"
+      },
+      "--bh-task-list-stagger": {
+        "type": "duration",
+        "value": "50ms"
       },
       "--bh-textarea-close-button-size": {
         "type": "alias",
@@ -9150,6 +9210,18 @@
       "--bh-textarea-width": {
         "type": "alias",
         "value": "var(--bh-space-18xl-320)"
+      },
+      "--bh-thinking-reasoning-fade": {
+        "type": "alias",
+        "value": "var(--bh-space-3xl-16)"
+      },
+      "--bh-thinking-reasoning-max-height": {
+        "type": "dimension",
+        "value": "180px"
+      },
+      "--bh-thinking-reasoning-width": {
+        "type": "dimension",
+        "value": "360px"
       },
       "--bh-timeline-grid-width": {
         "type": "dimension",

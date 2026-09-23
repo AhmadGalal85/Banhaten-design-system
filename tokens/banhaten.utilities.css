@@ -91,6 +91,30 @@
   }
 }
 
+@keyframes collapsible-down {
+  from {
+    height: 0;
+    opacity: var(--bh-opacity-0);
+  }
+
+  to {
+    height: var(--radix-collapsible-content-height);
+    opacity: var(--bh-opacity-100);
+  }
+}
+
+@keyframes collapsible-up {
+  from {
+    height: var(--radix-collapsible-content-height);
+    opacity: var(--bh-opacity-100);
+  }
+
+  to {
+    height: 0;
+    opacity: var(--bh-opacity-0);
+  }
+}
+
 @keyframes bh-spinner-steady {
   to {
     transform: rotate(360deg);
