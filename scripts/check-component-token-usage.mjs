@@ -127,6 +127,16 @@ function isRuntimeProvidedCustomProperty(customProperty) {
   );
 }
 
+// Script timings that are behavior rather than motion: they count real time
+// or pace an interaction, so no stylesheet token owns them. Any other timing
+// must wait for the running CSS motion (registry/hooks/use-motion-end.ts)
+// instead of copying a motion token's value into script, where a theme that
+// retunes the token can no longer reach it.
+const approvedScriptTimings = [
+  "ADVANCE_MS", // approval-questions: pause before sliding to the next question
+  "TICK_MS", // approval-card: the auto-approve countdown counts real seconds
+];
+
 // ---------------------------------------------------------------------------
 // Checks
 // ---------------------------------------------------------------------------
@@ -170,6 +180,13 @@ const checks = [
   {
     label: "raw Tailwind duration",
     pattern: /\bduration-\d+\b/,
+  },
+  {
+    label: "script copy of a motion duration",
+    pattern: /\b[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)*_MS\s*=\s*\d|\$\{[^}]+\}ms\b/,
+    allowLine: (line) =>
+      approvedScriptTimings.some((name) => line.includes(name)),
+    scopes: ["component"],
   },
   {
     label: "raw SVG stroke width",
