@@ -1,0 +1,124 @@
+{
+  "description": "Collapsible agent progress tracker with pending, active, and done rows, a header icon that moves from list to pie to check, and rolling counters, plus parts that compose static and folded lists.",
+  "dependencies": {
+    "lucide-react": "^1.17.0"
+  },
+  "registryDependencies": [
+    "collapsible",
+    "rolling-count",
+    "shimmer-text"
+  ],
+  "parts": [
+    "TaskList",
+    "TaskListRoot",
+    "TaskListHeader",
+    "TaskListItems",
+    "TaskListPreview"
+  ],
+  "supportedExports": [
+    {
+      "source": "components/task-list.tsx",
+      "values": [
+        "TaskList",
+        "TaskListHeader",
+        "TaskListItems",
+        "TaskListPreview",
+        "TaskListRoot"
+      ]
+    }
+  ],
+  "props": {
+    "items": {
+      "type": "readonly TaskListItem[]",
+      "default": null,
+      "description": "Rows with id, label, and pending, active, or done status."
+    },
+    "surface": {
+      "type": "\"card\" | \"well\" | \"plain\"",
+      "default": "card",
+      "description": "Raised card, subtle well for embedding, or no surface."
+    },
+    "labels": {
+      "type": "Partial<TaskListLabels>",
+      "default": "English",
+      "description": "Localized counter copy, read after the title in the toggle's name."
+    },
+    "visibleCount": {
+      "type": "number",
+      "default": "3",
+      "description": "TaskListPreview: rows shown before the rest fold behind a more control."
+    }
+  },
+  "states": [
+    "pending",
+    "active",
+    "done"
+  ],
+  "variants": [
+    "card",
+    "well",
+    "plain"
+  ],
+  "features": [
+    "controlled state",
+    "uncontrolled state",
+    "composable parts",
+    "preview fold",
+    "reduced motion",
+    "RTL"
+  ],
+  "rtl": {
+    "inheritsDirection": true,
+    "layout": "Rows, counters, and the collapse chevron use logical placement; the active arrow icon mirrors."
+  },
+  "files": [
+    {
+      "source": "components/task-list.css",
+      "target": "{{ui}}/task-list.css"
+    },
+    {
+      "source": "components/task-list.tsx",
+      "target": "{{ui}}/task-list.tsx"
+    }
+  ],
+  "examples": [
+    "examples/task-list-demo.tsx"
+  ],
+  "tokens": [
+    "--bh-bg-raised",
+    "--bh-bg-subtle",
+    "--bh-content-default",
+    "--bh-content-subtle",
+    "--bh-content-success-default",
+    "--bh-duration-default",
+    "--bh-duration-fast",
+    "--bh-duration-moderate",
+    "--bh-duration-slow",
+    "--bh-easing-standard",
+    "--bh-font-family",
+    "--bh-icon-stroke-180",
+    "--bh-icon-stroke-200",
+    "--bh-opacity-0",
+    "--bh-opacity-100",
+    "--bh-radius-2xl-12",
+    "--bh-radius-full",
+    "--bh-radius-lg-8",
+    "--bh-radius-sm-4",
+    "--bh-space-4xl-20",
+    "--bh-space-lg-10",
+    "--bh-space-md-8",
+    "--bh-space-sm-6",
+    "--bh-space-xl-12",
+    "--bh-space-xxs-2",
+    "--bh-space-xxxs-1",
+    "--bh-task-list-icon-size",
+    "--bh-task-list-stagger",
+    "--bh-text-body-xs-medium-font-weight",
+    "--bh-text-body-xs-regular-font-size",
+    "--bh-text-body-xs-regular-font-weight",
+    "--bh-text-body-xs-regular-letter-spacing",
+    "--bh-text-body-xs-regular-line-height",
+    "--elevation-02",
+    "--elevation-component-focus-ring"
+  ]
+}

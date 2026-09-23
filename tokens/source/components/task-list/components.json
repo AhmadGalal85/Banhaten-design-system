@@ -1,0 +1,13 @@
+{
+  "owner": "task-list",
+  "values": {
+    "--bh-task-list-icon-size": {
+      "type": "alias",
+      "value": "var(--bh-space-3xl-16)"
+    },
+    "--bh-task-list-stagger": {
+      "type": "duration",
+      "value": "50ms"
+    }
+  }
+}
