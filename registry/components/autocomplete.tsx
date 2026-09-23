@@ -16,6 +16,7 @@ import { Tag, type TagSize } from "./tag"
 import { Popover, PopoverAnchor, PopoverContent } from "./popover"
 
 import { cn } from "@/lib/utils"
+import { useListboxNavigation } from "@/hooks/use-listbox-navigation"
 
 type AutocompleteSelectionMode = "single" | "multiple"
 type AutocompleteValue = string | string[] | undefined
@@ -153,7 +154,6 @@ const Autocomplete = React.forwardRef<HTMLDivElement, AutocompleteProps>(
           getInitialInputValue(defaultValue, selectionMode, options)
       )
     const [uncontrolledOpen, setUncontrolledOpen] = React.useState(defaultOpen)
-    const [activeIndex, setActiveIndex] = React.useState(-1)
 
     const selectedValue = isValueControlled ? value : uncontrolledValue
     const selectedValues = normalizeSelectedValues(selectedValue, isMultiple)
@@ -182,27 +182,17 @@ const Autocomplete = React.forwardRef<HTMLDivElement, AutocompleteProps>(
       !isDisabled &&
       (isOpenControlled ? Boolean(open) : uncontrolledOpen) &&
       (filteredOptions.length > 0 || hasRenderableContent(emptyText))
+    const listbox = useListboxNavigation({
+      idPrefix: listboxId,
+      isDisabled: (option) => Boolean(option.disabled),
+      open: menuOpen,
+      options: filteredOptions,
+    })
+    const activeIndex = listbox.activeIndex
     const activeOption = filteredOptions[activeIndex]
-    const activeOptionId =
-      menuOpen && activeOption ? getOptionId(listboxId, activeIndex) : undefined
     const resolvedTagSize =
       tagSize ?? (size === "md" ? ("xs" as const) : ("md" as const))
     const clearOnSelect = clearInputOnSelect ?? isMultiple
-
-    React.useEffect(() => {
-      if (!menuOpen) {
-        setActiveIndex(-1)
-        return
-      }
-
-      setActiveIndex((currentIndex) => {
-        if (currentIndex >= 0 && !filteredOptions[currentIndex]?.disabled) {
-          return currentIndex
-        }
-
-        return getFirstEnabledIndex(filteredOptions)
-      })
-    }, [filteredOptions, menuOpen])
 
     function setRootRef(node: HTMLDivElement | null) {
       rootRef.current = node
@@ -307,30 +297,26 @@ const Autocomplete = React.forwardRef<HTMLDivElement, AutocompleteProps>(
       if (event.key === "ArrowDown") {
         event.preventDefault()
         setMenuOpen(true)
-        setActiveIndex((currentIndex) =>
-          getNextEnabledIndex(filteredOptions, currentIndex, 1)
-        )
+        listbox.move(1)
         return
       }
 
       if (event.key === "ArrowUp") {
         event.preventDefault()
         setMenuOpen(true)
-        setActiveIndex((currentIndex) =>
-          getNextEnabledIndex(filteredOptions, currentIndex, -1)
-        )
+        listbox.move(-1)
         return
       }
 
       if (event.key === "Home" && menuOpen) {
         event.preventDefault()
-        setActiveIndex(getFirstEnabledIndex(filteredOptions))
+        listbox.moveToEdge("first")
         return
       }
 
       if (event.key === "End" && menuOpen) {
         event.preventDefault()
-        setActiveIndex(getLastEnabledIndex(filteredOptions))
+        listbox.moveToEdge("last")
         return
       }
 
@@ -412,7 +398,7 @@ const Autocomplete = React.forwardRef<HTMLDivElement, AutocompleteProps>(
         >
           <PopoverAnchor asChild>
             <Input
-            aria-activedescendant={activeOptionId}
+            aria-activedescendant={listbox.activeOptionId}
             aria-autocomplete="list"
             aria-controls={menuOpen ? listboxId : undefined}
             aria-describedby={shouldRenderHelper ? `${resolvedInputId}-helper` : undefined}
@@ -470,7 +456,7 @@ const Autocomplete = React.forwardRef<HTMLDivElement, AutocompleteProps>(
                     aria-selected={selectedValues.includes(option.value)}
                     data-active={activeIndex === index ? "true" : undefined}
                     disabled={option.disabled}
-                    id={getOptionId(listboxId, index)}
+                    id={listbox.optionId(index)}
                     itemType={option.itemType}
                     key={option.value}
                     label={option.label}
@@ -486,7 +472,7 @@ const Autocomplete = React.forwardRef<HTMLDivElement, AutocompleteProps>(
                     onClick={() => selectOption(option)}
                     onMouseDown={(event) => event.preventDefault()}
                     onMouseEnter={() => {
-                      if (!option.disabled) setActiveIndex(index)
+                      if (!option.disabled) listbox.setActiveIndex(index)
                     }}
                   />
                 ))
@@ -596,45 +582,6 @@ function hasRenderableContent(content: React.ReactNode) {
     content !== false &&
     content !== ""
   )
-}
-
-function getEnabledIndexes(options: AutocompleteOption[]) {
-  return options
-    .map((option, index) => (option.disabled ? -1 : index))
-    .filter((index) => index >= 0)
-}
-
-function getFirstEnabledIndex(options: AutocompleteOption[]) {
-  return getEnabledIndexes(options)[0] ?? -1
-}
-
-function getLastEnabledIndex(options: AutocompleteOption[]) {
-  const enabledIndexes = getEnabledIndexes(options)
-  return enabledIndexes[enabledIndexes.length - 1] ?? -1
-}
-
-function getNextEnabledIndex(
-  options: AutocompleteOption[],
-  currentIndex: number,
-  offset: 1 | -1
-) {
-  const enabledIndexes = getEnabledIndexes(options)
-  if (enabledIndexes.length === 0) return -1
-
-  const currentPosition = enabledIndexes.indexOf(currentIndex)
-  if (currentPosition === -1) {
-    return offset > 0
-      ? enabledIndexes[0]
-      : enabledIndexes[enabledIndexes.length - 1]
-  }
-
-  const nextPosition =
-    (currentPosition + offset + enabledIndexes.length) % enabledIndexes.length
-  return enabledIndexes[nextPosition]
-}
-
-function getOptionId(listboxId: string, index: number) {
-  return `${listboxId}-option-${index}`
 }
 
 function formatRemoveLabel(option: AutocompleteOption) {
