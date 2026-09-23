@@ -1,0 +1,69 @@
+[data-slot="shimmer-text"] {
+  --shimmer-text-color: var(--bh-content-subtle);
+  --shimmer-text-valley: var(--bh-content-disabled);
+
+  color: var(--shimmer-text-color);
+}
+
+[data-slot="shimmer-text"][data-tone="default"] {
+  --shimmer-text-color: var(--bh-content-default);
+  --shimmer-text-valley: var(--bh-content-subtle);
+}
+
+/* The shine is a wide gradient clipped to the glyphs and slid across them. */
+[data-slot="shimmer-text"][data-animated="true"] {
+  animation: bh-shimmer-text var(--bh-shimmer-text-duration)
+    var(--bh-easing-standard) infinite;
+  background-clip: text;
+  -webkit-background-clip: text;
+  background-image: linear-gradient(
+    90deg,
+    var(--shimmer-text-color) 0%,
+    var(--shimmer-text-color) 30%,
+    var(--shimmer-text-valley) 45%,
+    var(--shimmer-text-valley) 55%,
+    var(--shimmer-text-color) 70%,
+    var(--shimmer-text-color) 100%
+  );
+  background-size: 300% 100%;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+[dir="rtl"] [data-slot="shimmer-text"][data-animated="true"],
+[data-slot="shimmer-text"][dir="rtl"][data-animated="true"] {
+  animation-name: bh-shimmer-text-rtl;
+}
+
+@keyframes bh-shimmer-text {
+  0%,
+  18% {
+    background-position: 100% 0;
+  }
+
+  82%,
+  100% {
+    background-position: 0% 0;
+  }
+}
+
+@keyframes bh-shimmer-text-rtl {
+  0%,
+  18% {
+    background-position: 0% 0;
+  }
+
+  82%,
+  100% {
+    background-position: 100% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-slot="shimmer-text"][data-animated="true"] {
+    animation: none;
+    background-image: none;
+    color: var(--shimmer-text-color);
+    -webkit-text-fill-color: var(--shimmer-text-color);
+  }
+}

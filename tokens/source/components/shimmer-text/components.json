@@ -1,0 +1,9 @@
+{
+  "owner": "shimmer-text",
+  "values": {
+    "--bh-shimmer-text-duration": {
+      "type": "duration",
+      "value": "2.25s"
+    }
+  }
+}

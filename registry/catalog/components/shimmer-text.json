@@ -1,0 +1,55 @@
+{
+  "description": "Text with a soft brightness valley sweeping through it in reading direction, for labels of work in progress such as syncing, reading, or thinking.",
+  "dependencies": {},
+  "parts": [
+    "ShimmerText"
+  ],
+  "supportedExports": [
+    {
+      "source": "components/shimmer-text.tsx",
+      "values": [
+        "ShimmerText"
+      ]
+    }
+  ],
+  "props": {
+    "animated": {
+      "type": "boolean",
+      "default": "true",
+      "description": "Runs the brightness sweep; set false to keep the same colors without motion."
+    },
+    "tone": {
+      "type": "\"subtle\" | \"default\"",
+      "default": "subtle",
+      "description": "Secondary or primary text color pair for the sweep."
+    }
+  },
+  "tones": [
+    "subtle",
+    "default"
+  ],
+  "rtl": {
+    "inheritsDirection": true,
+    "motion": "The shine sweeps from the reading start to the reading end, so RTL text uses mirrored keyframes."
+  },
+  "files": [
+    {
+      "source": "components/shimmer-text.css",
+      "target": "{{ui}}/shimmer-text.css"
+    },
+    {
+      "source": "components/shimmer-text.tsx",
+      "target": "{{ui}}/shimmer-text.tsx"
+    }
+  ],
+  "examples": [
+    "examples/shimmer-text-demo.tsx"
+  ],
+  "tokens": [
+    "--bh-content-default",
+    "--bh-content-disabled",
+    "--bh-content-subtle",
+    "--bh-easing-standard",
+    "--bh-shimmer-text-duration"
+  ]
+}
