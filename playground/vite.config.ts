@@ -100,6 +100,22 @@ export default defineConfig({
         replacement: path.resolve(registryRoot, "hooks/use-direction.ts"),
       },
       {
+        find: /^@\/hooks\/use-motion-end$/,
+        replacement: path.resolve(registryRoot, "hooks/use-motion-end.ts"),
+      },
+      {
+        find: /^@\/hooks\/use-controllable-state$/,
+        replacement: path.resolve(registryRoot, "hooks/use-controllable-state.ts"),
+      },
+      {
+        find: /^@\/hooks\/use-reduced-motion$/,
+        replacement: path.resolve(registryRoot, "hooks/use-reduced-motion.ts"),
+      },
+      {
+        find: /^@\/hooks\/use-listbox-navigation$/,
+        replacement: path.resolve(registryRoot, "hooks/use-listbox-navigation.ts"),
+      },
+      {
         find: "@",
         replacement: path.resolve(root, "src"),
       },

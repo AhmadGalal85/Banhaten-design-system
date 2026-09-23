@@ -16,6 +16,22 @@
       "target": "{{hooks}}/use-direction.ts"
     },
     {
+      "source": "hooks/use-controllable-state.ts",
+      "target": "{{hooks}}/use-controllable-state.ts"
+    },
+    {
+      "source": "hooks/use-listbox-navigation.ts",
+      "target": "{{hooks}}/use-listbox-navigation.ts"
+    },
+    {
+      "source": "hooks/use-motion-end.ts",
+      "target": "{{hooks}}/use-motion-end.ts"
+    },
+    {
+      "source": "hooks/use-reduced-motion.ts",
+      "target": "{{hooks}}/use-reduced-motion.ts"
+    },
+    {
       "source": "guidance/USAGE.md",
       "target": ".banhaten/USAGE.md"
     }
