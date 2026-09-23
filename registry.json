@@ -28,6 +28,26 @@
           "target": "@hooks/use-direction.ts"
         },
         {
+          "path": "registry/hooks/use-controllable-state.ts",
+          "type": "registry:hook",
+          "target": "@hooks/use-controllable-state.ts"
+        },
+        {
+          "path": "registry/hooks/use-listbox-navigation.ts",
+          "type": "registry:hook",
+          "target": "@hooks/use-listbox-navigation.ts"
+        },
+        {
+          "path": "registry/hooks/use-motion-end.ts",
+          "type": "registry:hook",
+          "target": "@hooks/use-motion-end.ts"
+        },
+        {
+          "path": "registry/hooks/use-reduced-motion.ts",
+          "type": "registry:hook",
+          "target": "@hooks/use-reduced-motion.ts"
+        },
+        {
           "path": "registry/guidance/USAGE.md",
           "type": "registry:file",
           "target": ".banhaten/USAGE.md"
@@ -548,7 +568,7 @@
       "name": "collapsible",
       "type": "registry:component",
       "title": "Collapsible",
-      "description": "Radix Collapsible wrapper for disclosure sections with tokenized trigger, icon rotation, and content slots.",
+      "description": "Radix Collapsible wrapper for disclosure sections with tokenized trigger, icon rotation, content slots, and an unstyled animated panel.",
       "author": "Ahmad Galal",
       "registryDependencies": [
         "base"
@@ -1613,6 +1633,260 @@
           "path": "registry/components/expanded/Timeline.tsx",
           "type": "registry:component",
           "target": "@ui/expanded/Timeline.tsx"
+        }
+      ]
+    },
+    {
+      "name": "shimmer-text",
+      "type": "registry:component",
+      "title": "Shimmer Text",
+      "description": "Text with a soft brightness valley sweeping through it in reading direction, for labels of work in progress such as syncing, reading, or thinking.",
+      "author": "Ahmad Galal",
+      "registryDependencies": [
+        "base"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/shimmer-text.css",
+          "type": "registry:style",
+          "target": "@ui/shimmer-text.css"
+        },
+        {
+          "path": "registry/components/shimmer-text.tsx",
+          "type": "registry:component",
+          "target": "@ui/shimmer-text.tsx"
+        }
+      ]
+    },
+    {
+      "name": "thinking-state",
+      "type": "registry:component",
+      "title": "Thinking State",
+      "description": "Minimal shimmering status label that signals an agent is working before its first token arrives.",
+      "author": "Ahmad Galal",
+      "registryDependencies": [
+        "base",
+        "shimmer-text"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/thinking-state.css",
+          "type": "registry:style",
+          "target": "@ui/thinking-state.css"
+        },
+        {
+          "path": "registry/components/thinking-state.tsx",
+          "type": "registry:component",
+          "target": "@ui/thinking-state.tsx"
+        }
+      ]
+    },
+    {
+      "name": "thinking-reasoning",
+      "type": "registry:component",
+      "title": "Thinking Reasoning",
+      "description": "Animated, collapsible reasoning block: a shimmering label reveals sentences as they arrive, auto-scrolls behind soft fades, then folds into a Thought for Ns summary that unfolds on demand.",
+      "author": "Ahmad Galal",
+      "registryDependencies": [
+        "base",
+        "collapsible",
+        "shimmer-text"
+      ],
+      "dependencies": [
+        "lucide-react@^1.17.0"
+      ],
+      "files": [
+        {
+          "path": "registry/components/thinking-reasoning.css",
+          "type": "registry:style",
+          "target": "@ui/thinking-reasoning.css"
+        },
+        {
+          "path": "registry/components/thinking-reasoning.tsx",
+          "type": "registry:component",
+          "target": "@ui/thinking-reasoning.tsx"
+        }
+      ]
+    },
+    {
+      "name": "streaming-text",
+      "type": "registry:component",
+      "title": "Streaming Text",
+      "description": "Token-by-token text with a slim caret that stays solid while streaming and blinks once the response is complete, plus a useTypewriter hook that reveals a finished text locally.",
+      "author": "Ahmad Galal",
+      "registryDependencies": [
+        "base"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/streaming-text.css",
+          "type": "registry:style",
+          "target": "@ui/streaming-text.css"
+        },
+        {
+          "path": "registry/components/streaming-text.tsx",
+          "type": "registry:component",
+          "target": "@ui/streaming-text.tsx"
+        }
+      ]
+    },
+    {
+      "name": "inline-citations",
+      "type": "registry:component",
+      "title": "Inline Citations",
+      "description": "Prose composed with superscript citation marks that link to numbered sources and reveal the reference name on hover, plus a compact source list with host and external-link affordance.",
+      "author": "Ahmad Galal",
+      "registryDependencies": [
+        "base",
+        "tooltip"
+      ],
+      "dependencies": [
+        "lucide-react@^1.17.0"
+      ],
+      "files": [
+        {
+          "path": "registry/components/inline-citations.css",
+          "type": "registry:style",
+          "target": "@ui/inline-citations.css"
+        },
+        {
+          "path": "registry/components/inline-citations.tsx",
+          "type": "registry:component",
+          "target": "@ui/inline-citations.tsx"
+        }
+      ]
+    },
+    {
+      "name": "rolling-count",
+      "type": "registry:component",
+      "title": "Rolling Count",
+      "description": "Tabular figures that roll each changed character into place like an odometer while assistive technology reads the plain value.",
+      "author": "Ahmad Galal",
+      "registryDependencies": [
+        "base"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/components/rolling-count.css",
+          "type": "registry:style",
+          "target": "@ui/rolling-count.css"
+        },
+        {
+          "path": "registry/components/rolling-count.tsx",
+          "type": "registry:component",
+          "target": "@ui/rolling-count.tsx"
+        }
+      ]
+    },
+    {
+      "name": "task-list",
+      "type": "registry:component",
+      "title": "Task List",
+      "description": "Collapsible agent progress tracker with pending, active, and done rows, a header icon that moves from list to pie to check, and rolling counters, plus parts that compose static and folded lists.",
+      "author": "Ahmad Galal",
+      "registryDependencies": [
+        "base",
+        "collapsible",
+        "rolling-count",
+        "shimmer-text"
+      ],
+      "dependencies": [
+        "lucide-react@^1.17.0"
+      ],
+      "files": [
+        {
+          "path": "registry/components/task-list.css",
+          "type": "registry:style",
+          "target": "@ui/task-list.css"
+        },
+        {
+          "path": "registry/components/task-list.tsx",
+          "type": "registry:component",
+          "target": "@ui/task-list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "agent-input",
+      "type": "registry:component",
+      "title": "Agent Input",
+      "description": "Composable AI prompt field with an auto-growing editor, slash-command skill palette, skill and attachment chips, an add menu for files, skills, and models, prompt enhancement with a sweeping ring, and a send action.",
+      "author": "Ahmad Galal",
+      "registryDependencies": [
+        "base",
+        "button",
+        "menu",
+        "shimmer-text",
+        "spinner",
+        "tag"
+      ],
+      "dependencies": [
+        "lucide-react@^1.17.0"
+      ],
+      "files": [
+        {
+          "path": "registry/components/agent-input.css",
+          "type": "registry:style",
+          "target": "@ui/agent-input.css"
+        },
+        {
+          "path": "registry/components/agent-input.tsx",
+          "type": "registry:component",
+          "target": "@ui/agent-input.tsx"
+        },
+        {
+          "path": "registry/components/agent-input-parts.tsx",
+          "type": "registry:component",
+          "target": "@ui/agent-input-parts.tsx"
+        },
+        {
+          "path": "registry/components/agent-input-state.ts",
+          "type": "registry:component",
+          "target": "@ui/agent-input-state.ts"
+        }
+      ]
+    },
+    {
+      "name": "approval-card",
+      "type": "registry:component",
+      "title": "Approval Card",
+      "description": "Human-in-the-loop decision cards that pause the agent: ApprovalQuestions for up to a few questions, ApprovalCommand to approve a shell command, and ApprovalPlan to green-light a short plan with an optional auto-approve countdown, all built on the ApprovalFrame shell for custom decisions.",
+      "author": "Ahmad Galal",
+      "registryDependencies": [
+        "base",
+        "button",
+        "kbd",
+        "rolling-count",
+        "task-list",
+        "tooltip"
+      ],
+      "dependencies": [
+        "lucide-react@^1.17.0"
+      ],
+      "files": [
+        {
+          "path": "registry/components/approval-card.css",
+          "type": "registry:style",
+          "target": "@ui/approval-card.css"
+        },
+        {
+          "path": "registry/components/approval-card.tsx",
+          "type": "registry:component",
+          "target": "@ui/approval-card.tsx"
+        },
+        {
+          "path": "registry/components/approval-frame.tsx",
+          "type": "registry:component",
+          "target": "@ui/approval-frame.tsx"
+        },
+        {
+          "path": "registry/components/approval-questions.tsx",
+          "type": "registry:component",
+          "target": "@ui/approval-questions.tsx"
         }
       ]
     }

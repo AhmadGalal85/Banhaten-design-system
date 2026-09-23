@@ -19,6 +19,22 @@
         "target": "{{hooks}}/use-direction.ts"
       },
       {
+        "source": "hooks/use-controllable-state.ts",
+        "target": "{{hooks}}/use-controllable-state.ts"
+      },
+      {
+        "source": "hooks/use-listbox-navigation.ts",
+        "target": "{{hooks}}/use-listbox-navigation.ts"
+      },
+      {
+        "source": "hooks/use-motion-end.ts",
+        "target": "{{hooks}}/use-motion-end.ts"
+      },
+      {
+        "source": "hooks/use-reduced-motion.ts",
+        "target": "{{hooks}}/use-reduced-motion.ts"
+      },
+      {
         "source": "guidance/USAGE.md",
         "target": ".banhaten/USAGE.md"
       }
@@ -2622,7 +2638,7 @@
       ]
     },
     "collapsible": {
-      "description": "Radix Collapsible wrapper for disclosure sections with tokenized trigger, icon rotation, and content slots.",
+      "description": "Radix Collapsible wrapper for disclosure sections with tokenized trigger, icon rotation, content slots, and an unstyled animated panel.",
       "dependencies": {
         "@radix-ui/react-collapsible": "^1.1.15",
         "lucide-react": "^1.17.0"
@@ -2630,7 +2646,8 @@
       "parts": [
         "Collapsible",
         "CollapsibleTrigger",
-        "CollapsibleContent"
+        "CollapsibleContent",
+        "CollapsiblePanel"
       ],
       "supportedExports": [
         {
@@ -2638,6 +2655,7 @@
           "values": [
             "Collapsible",
             "CollapsibleContent",
+            "CollapsiblePanel",
             "CollapsibleTrigger"
           ]
         }
@@ -2646,7 +2664,9 @@
         "controlled state",
         "uncontrolled state",
         "keyboard trigger",
-        "RTL"
+        "RTL",
+        "animated panel",
+        "custom trigger with asChild"
       ],
       "rtl": {
         "inheritsDirection": true,
@@ -2665,6 +2685,8 @@
       "tokens": [
         "--bh-content-default",
         "--bh-content-subtle",
+        "--bh-duration-moderate",
+        "--bh-easing-emphasized",
         "--bh-icon-stroke-200",
         "--bh-interactive-ghost-hover",
         "--bh-radius-lg-8",
@@ -7698,6 +7720,926 @@
         "--bh-timeline-grid-width",
         "--bh-timeline-narrow-width",
         "--bh-timeline-sidebar-width",
+        "--elevation-component-focus-ring"
+      ]
+    },
+    "shimmer-text": {
+      "description": "Text with a soft brightness valley sweeping through it in reading direction, for labels of work in progress such as syncing, reading, or thinking.",
+      "dependencies": {},
+      "parts": [
+        "ShimmerText"
+      ],
+      "supportedExports": [
+        {
+          "source": "components/shimmer-text.tsx",
+          "values": [
+            "ShimmerText"
+          ]
+        }
+      ],
+      "props": {
+        "animated": {
+          "type": "boolean",
+          "default": "true",
+          "description": "Runs the brightness sweep; set false to keep the same colors without motion."
+        },
+        "tone": {
+          "type": "\"subtle\" | \"default\"",
+          "default": "subtle",
+          "description": "Secondary or primary text color pair for the sweep."
+        }
+      },
+      "tones": [
+        "subtle",
+        "default"
+      ],
+      "rtl": {
+        "inheritsDirection": true,
+        "motion": "The shine sweeps from the reading start to the reading end, so RTL text uses mirrored keyframes."
+      },
+      "files": [
+        {
+          "source": "components/shimmer-text.css",
+          "target": "{{ui}}/shimmer-text.css"
+        },
+        {
+          "source": "components/shimmer-text.tsx",
+          "target": "{{ui}}/shimmer-text.tsx"
+        }
+      ],
+      "examples": [
+        "examples/shimmer-text-demo.tsx"
+      ],
+      "tokens": [
+        "--bh-content-default",
+        "--bh-content-disabled",
+        "--bh-content-subtle",
+        "--bh-easing-standard",
+        "--bh-shimmer-text-duration"
+      ]
+    },
+    "thinking-state": {
+      "description": "Minimal shimmering status label that signals an agent is working before its first token arrives.",
+      "dependencies": {},
+      "registryDependencies": [
+        "shimmer-text"
+      ],
+      "parts": [
+        "ThinkingState"
+      ],
+      "supportedExports": [
+        {
+          "source": "components/thinking-state.tsx",
+          "values": [
+            "ThinkingState"
+          ]
+        }
+      ],
+      "props": {
+        "status": {
+          "type": "\"thinking\" | \"done\"",
+          "default": "thinking",
+          "description": "Thinking runs the brightness sweep; done leaves the label as static text."
+        },
+        "tone": {
+          "type": "\"subtle\" | \"default\"",
+          "default": "subtle",
+          "description": "Secondary or primary text color pair for the sweep."
+        },
+        "children": {
+          "type": "React.ReactNode",
+          "default": "\"Thinking\"",
+          "description": "Localized label text."
+        }
+      },
+      "tones": [
+        "subtle",
+        "default"
+      ],
+      "states": [
+        "thinking",
+        "done"
+      ],
+      "rtl": {
+        "inheritsDirection": true,
+        "motion": "The shine sweeps from the reading start to the reading end, so RTL text uses mirrored keyframes."
+      },
+      "files": [
+        {
+          "source": "components/thinking-state.css",
+          "target": "{{ui}}/thinking-state.css"
+        },
+        {
+          "source": "components/thinking-state.tsx",
+          "target": "{{ui}}/thinking-state.tsx"
+        }
+      ],
+      "examples": [
+        "examples/thinking-state-demo.tsx"
+      ],
+      "tokens": [
+        "--bh-content-subtle",
+        "--bh-font-family",
+        "--bh-text-body-xs-medium-font-size",
+        "--bh-text-body-xs-medium-font-weight",
+        "--bh-text-body-xs-medium-letter-spacing",
+        "--bh-text-body-xs-medium-line-height"
+      ]
+    },
+    "thinking-reasoning": {
+      "description": "Animated, collapsible reasoning block: a shimmering label reveals sentences as they arrive, auto-scrolls behind soft fades, then folds into a Thought for Ns summary that unfolds on demand.",
+      "dependencies": {
+        "lucide-react": "^1.17.0"
+      },
+      "registryDependencies": [
+        "collapsible",
+        "shimmer-text"
+      ],
+      "parts": [
+        "ThinkingReasoning"
+      ],
+      "supportedExports": [
+        {
+          "source": "components/thinking-reasoning.tsx",
+          "values": [
+            "ThinkingReasoning"
+          ]
+        }
+      ],
+      "props": {
+        "steps": {
+          "type": "readonly string[]",
+          "default": null,
+          "description": "Reasoning sentences in arrival order; append to stream new ones."
+        },
+        "status": {
+          "type": "\"thinking\" | \"done\"",
+          "default": "thinking",
+          "description": "Thinking keeps the block open and auto-scrolling; done folds it into the summary."
+        },
+        "duration": {
+          "type": "number",
+          "default": "measured",
+          "description": "Seconds shown in the summary; measured from mount when omitted."
+        },
+        "open": {
+          "type": "boolean",
+          "default": "false",
+          "description": "Controls whether the finished reasoning is unfolded."
+        },
+        "reserveSpace": {
+          "type": "boolean",
+          "default": "false",
+          "description": "Keeps the block height stable while folding so content below does not jump."
+        },
+        "labels": {
+          "type": "Partial<ThinkingReasoningLabels>",
+          "default": "English",
+          "description": "Localized thinking, thought, and duration copy; the finished summary also names the toggle."
+        }
+      },
+      "states": [
+        "thinking",
+        "done",
+        "open",
+        "closed"
+      ],
+      "rtl": {
+        "inheritsDirection": true,
+        "layout": "Header, chevron, and sentences use logical alignment; the vertical auto-scroll and fades are direction-neutral."
+      },
+      "files": [
+        {
+          "source": "components/thinking-reasoning.css",
+          "target": "{{ui}}/thinking-reasoning.css"
+        },
+        {
+          "source": "components/thinking-reasoning.tsx",
+          "target": "{{ui}}/thinking-reasoning.tsx"
+        }
+      ],
+      "examples": [
+        "examples/thinking-reasoning-demo.tsx"
+      ],
+      "tokens": [
+        "--bh-content-muted",
+        "--bh-content-subtle",
+        "--bh-duration-fast",
+        "--bh-duration-moderate",
+        "--bh-duration-slow",
+        "--bh-duration-slower",
+        "--bh-easing-emphasized",
+        "--bh-easing-standard",
+        "--bh-font-family",
+        "--bh-icon-stroke-180",
+        "--bh-opacity-0",
+        "--bh-opacity-100",
+        "--bh-radius-sm-4",
+        "--bh-space-sm-6",
+        "--bh-space-xl-12",
+        "--bh-space-xs-4",
+        "--bh-text-body-xs-medium-font-size",
+        "--bh-text-body-xs-medium-font-weight",
+        "--bh-text-body-xs-medium-letter-spacing",
+        "--bh-text-body-xs-medium-line-height",
+        "--bh-text-body-xs-regular-font-size",
+        "--bh-text-body-xs-regular-font-weight",
+        "--bh-text-body-xs-regular-letter-spacing",
+        "--bh-text-body-xs-regular-line-height",
+        "--bh-thinking-reasoning-fade",
+        "--bh-thinking-reasoning-max-height",
+        "--bh-thinking-reasoning-width",
+        "--elevation-component-focus-ring"
+      ]
+    },
+    "streaming-text": {
+      "description": "Token-by-token text with a slim caret that stays solid while streaming and blinks once the response is complete, plus a useTypewriter hook that reveals a finished text locally.",
+      "dependencies": {},
+      "parts": [
+        "StreamingText"
+      ],
+      "supportedExports": [
+        {
+          "source": "components/streaming-text.tsx",
+          "values": [
+            "StreamingText",
+            "useTypewriter"
+          ]
+        }
+      ],
+      "props": {
+        "text": {
+          "type": "string",
+          "default": null,
+          "description": "The text that has arrived so far."
+        },
+        "streaming": {
+          "type": "boolean",
+          "default": "false",
+          "description": "True while more text is on its way; keeps the caret solid and sets aria-busy."
+        },
+        "caret": {
+          "type": "boolean",
+          "default": "true",
+          "description": "Shows the caret after the visible text."
+        },
+        "as": {
+          "type": "\"p\" | \"div\" | \"span\"",
+          "default": "p",
+          "description": "Rendered element; the ref is an HTMLElement for all three."
+        },
+        "speed": {
+          "type": "number",
+          "default": "220",
+          "description": "useTypewriter option: characters revealed per second."
+        }
+      },
+      "states": [
+        "streaming",
+        "complete"
+      ],
+      "features": [
+        "caller-driven streaming",
+        "local typewriter reveal",
+        "reduced motion",
+        "RTL"
+      ],
+      "rtl": {
+        "inheritsDirection": true,
+        "layout": "The caret follows the text through logical margins, so it trails Arabic text at its end edge."
+      },
+      "files": [
+        {
+          "source": "components/streaming-text.css",
+          "target": "{{ui}}/streaming-text.css"
+        },
+        {
+          "source": "components/streaming-text.tsx",
+          "target": "{{ui}}/streaming-text.tsx"
+        }
+      ],
+      "examples": [
+        "examples/streaming-text-demo.tsx"
+      ],
+      "tokens": [
+        "--bh-content-default",
+        "--bh-font-family",
+        "--bh-opacity-0",
+        "--bh-opacity-100",
+        "--bh-radius-full",
+        "--bh-space-xxs-2",
+        "--bh-streaming-text-caret-duration",
+        "--bh-streaming-text-caret-width",
+        "--bh-text-body-sm-regular-font-size",
+        "--bh-text-body-sm-regular-font-weight",
+        "--bh-text-body-sm-regular-letter-spacing",
+        "--bh-text-body-sm-regular-line-height"
+      ]
+    },
+    "inline-citations": {
+      "description": "Prose composed with superscript citation marks that link to numbered sources and reveal the reference name on hover, plus a compact source list with host and external-link affordance.",
+      "dependencies": {
+        "lucide-react": "^1.17.0"
+      },
+      "registryDependencies": [
+        "tooltip"
+      ],
+      "parts": [
+        "InlineCitations",
+        "CitationProse",
+        "CitationMark",
+        "CitationList",
+        "CitationItem"
+      ],
+      "supportedExports": [
+        {
+          "source": "components/inline-citations.tsx",
+          "values": [
+            "CitationItem",
+            "CitationList",
+            "CitationMark",
+            "CitationProse",
+            "InlineCitations"
+          ]
+        }
+      ],
+      "props": {
+        "children": {
+          "type": "React.ReactNode",
+          "default": null,
+          "description": "Cited prose: CitationProse paragraphs with CitationMark markers that find their source by number."
+        },
+        "sources": {
+          "type": "readonly CitationSource[]",
+          "default": null,
+          "description": "Cited sources with label, url, optional host, and optional marker number. Only http and https URLs become links."
+        },
+        "showSources": {
+          "type": "boolean",
+          "default": "true",
+          "description": "Renders the compact source list under the prose when there are sources."
+        },
+        "labels": {
+          "type": "Partial<InlineCitationsLabels>",
+          "default": "English",
+          "description": "Localized accessible names for markers and the source list."
+        }
+      },
+      "rtl": {
+        "inheritsDirection": true,
+        "layout": "Chips and list rows use logical margins and gaps; hosts stay LTR and the external arrow mirrors."
+      },
+      "files": [
+        {
+          "source": "components/inline-citations.css",
+          "target": "{{ui}}/inline-citations.css"
+        },
+        {
+          "source": "components/inline-citations.tsx",
+          "target": "{{ui}}/inline-citations.tsx"
+        }
+      ],
+      "examples": [
+        "examples/inline-citations-demo.tsx"
+      ],
+      "tokens": [
+        "--bh-border-subtle",
+        "--bh-border-width-default",
+        "--bh-citation-mark-size",
+        "--bh-content-default",
+        "--bh-content-subtle",
+        "--bh-duration-default",
+        "--bh-duration-fast",
+        "--bh-easing-standard",
+        "--bh-font-family",
+        "--bh-icon-stroke-180",
+        "--bh-interactive-soft-default",
+        "--bh-interactive-soft-hover",
+        "--bh-opacity-0",
+        "--bh-opacity-100",
+        "--bh-radius-sm-4",
+        "--bh-space-lg-10",
+        "--bh-space-sm-6",
+        "--bh-space-xl-12",
+        "--bh-space-xxs-2",
+        "--bh-space-xxxs-1",
+        "--bh-text-body-2xs-regular-font-size",
+        "--bh-text-body-2xs-regular-font-weight",
+        "--bh-text-body-2xs-regular-letter-spacing",
+        "--bh-text-body-2xs-regular-line-height",
+        "--bh-text-body-3xs-semibold-font-size",
+        "--bh-text-body-3xs-semibold-font-weight",
+        "--bh-text-body-3xs-semibold-letter-spacing",
+        "--bh-text-body-sm-regular-font-size",
+        "--bh-text-body-sm-regular-font-weight",
+        "--bh-text-body-sm-regular-letter-spacing",
+        "--bh-text-body-sm-regular-line-height",
+        "--elevation-component-focus-ring"
+      ]
+    },
+    "rolling-count": {
+      "description": "Tabular figures that roll each changed character into place like an odometer while assistive technology reads the plain value.",
+      "dependencies": {},
+      "parts": [
+        "RollingCount"
+      ],
+      "supportedExports": [
+        {
+          "source": "components/rolling-count.tsx",
+          "values": [
+            "RollingCount"
+          ]
+        }
+      ],
+      "props": {
+        "value": {
+          "type": "string",
+          "default": null,
+          "description": "Text to show; each changed character rolls up or down into place."
+        },
+        "aria-label": {
+          "type": "string",
+          "default": null,
+          "description": "What assistive technology reads instead of the value, for example 2 of 5 done."
+        },
+        "dir": {
+          "type": "\"ltr\" | \"rtl\"",
+          "default": "ltr",
+          "description": "Glyph order. Stays left-to-right by default so values like 2/5 keep their order inside RTL copy."
+        }
+      },
+      "rtl": {
+        "inheritsDirection": false,
+        "layout": "Digits keep left-to-right order inside RTL copy so separators such as 2/5 stay in reading order."
+      },
+      "files": [
+        {
+          "source": "components/rolling-count.css",
+          "target": "{{ui}}/rolling-count.css"
+        },
+        {
+          "source": "components/rolling-count.tsx",
+          "target": "{{ui}}/rolling-count.tsx"
+        }
+      ],
+      "examples": [
+        "examples/rolling-count-demo.tsx"
+      ],
+      "tokens": [
+        "--bh-duration-slow",
+        "--bh-easing-standard"
+      ]
+    },
+    "task-list": {
+      "description": "Collapsible agent progress tracker with pending, active, and done rows, a header icon that moves from list to pie to check, and rolling counters, plus parts that compose static and folded lists.",
+      "dependencies": {
+        "lucide-react": "^1.17.0"
+      },
+      "registryDependencies": [
+        "collapsible",
+        "rolling-count",
+        "shimmer-text"
+      ],
+      "parts": [
+        "TaskList",
+        "TaskListRoot",
+        "TaskListHeader",
+        "TaskListItems",
+        "TaskListPreview"
+      ],
+      "supportedExports": [
+        {
+          "source": "components/task-list.tsx",
+          "values": [
+            "TaskList",
+            "TaskListHeader",
+            "TaskListItems",
+            "TaskListPreview",
+            "TaskListRoot"
+          ]
+        }
+      ],
+      "props": {
+        "items": {
+          "type": "readonly TaskListItem[]",
+          "default": null,
+          "description": "Rows with id, label, and pending, active, or done status."
+        },
+        "surface": {
+          "type": "\"card\" | \"well\" | \"plain\"",
+          "default": "card",
+          "description": "Raised card, subtle well for embedding, or no surface."
+        },
+        "labels": {
+          "type": "Partial<TaskListLabels>",
+          "default": "English",
+          "description": "Localized counter copy, read after the title in the toggle's name."
+        },
+        "visibleCount": {
+          "type": "number",
+          "default": "3",
+          "description": "TaskListPreview: rows shown before the rest fold behind a more control."
+        }
+      },
+      "states": [
+        "pending",
+        "active",
+        "done"
+      ],
+      "variants": [
+        "card",
+        "well",
+        "plain"
+      ],
+      "features": [
+        "controlled state",
+        "uncontrolled state",
+        "composable parts",
+        "preview fold",
+        "reduced motion",
+        "RTL"
+      ],
+      "rtl": {
+        "inheritsDirection": true,
+        "layout": "Rows, counters, and the collapse chevron use logical placement; the active arrow icon mirrors."
+      },
+      "files": [
+        {
+          "source": "components/task-list.css",
+          "target": "{{ui}}/task-list.css"
+        },
+        {
+          "source": "components/task-list.tsx",
+          "target": "{{ui}}/task-list.tsx"
+        }
+      ],
+      "examples": [
+        "examples/task-list-demo.tsx"
+      ],
+      "tokens": [
+        "--bh-bg-raised",
+        "--bh-bg-subtle",
+        "--bh-content-default",
+        "--bh-content-subtle",
+        "--bh-content-success-default",
+        "--bh-duration-default",
+        "--bh-duration-fast",
+        "--bh-duration-moderate",
+        "--bh-duration-slow",
+        "--bh-easing-standard",
+        "--bh-font-family",
+        "--bh-icon-stroke-180",
+        "--bh-icon-stroke-200",
+        "--bh-opacity-0",
+        "--bh-opacity-100",
+        "--bh-radius-2xl-12",
+        "--bh-radius-full",
+        "--bh-radius-lg-8",
+        "--bh-radius-sm-4",
+        "--bh-space-4xl-20",
+        "--bh-space-lg-10",
+        "--bh-space-md-8",
+        "--bh-space-sm-6",
+        "--bh-space-xl-12",
+        "--bh-space-xxs-2",
+        "--bh-space-xxxs-1",
+        "--bh-task-list-icon-size",
+        "--bh-task-list-stagger",
+        "--bh-text-body-xs-medium-font-weight",
+        "--bh-text-body-xs-regular-font-size",
+        "--bh-text-body-xs-regular-font-weight",
+        "--bh-text-body-xs-regular-letter-spacing",
+        "--bh-text-body-xs-regular-line-height",
+        "--elevation-02",
+        "--elevation-component-focus-ring"
+      ]
+    },
+    "agent-input": {
+      "description": "Composable AI prompt field with an auto-growing editor, slash-command skill palette, skill and attachment chips, an add menu for files, skills, and models, prompt enhancement with a sweeping ring, and a send action.",
+      "dependencies": {
+        "lucide-react": "^1.17.0"
+      },
+      "registryDependencies": [
+        "button",
+        "menu",
+        "shimmer-text",
+        "spinner",
+        "tag"
+      ],
+      "parts": [
+        "AgentInput"
+      ],
+      "supportedExports": [
+        {
+          "source": "components/agent-input.tsx",
+          "values": [
+            "AgentInput"
+          ]
+        }
+      ],
+      "props": {
+        "value": {
+          "type": "string",
+          "default": null,
+          "description": "Controlled prompt text; use defaultValue for uncontrolled usage."
+        },
+        "onSend": {
+          "type": "(payload: AgentInputPayload) => void",
+          "default": null,
+          "description": "Receives text, attachments, skills, and the selected model; picked attachments carry their File for upload."
+        },
+        "onEnhance": {
+          "type": "(prompt: string, signal: AbortSignal) => Promise<string>",
+          "default": null,
+          "description": "Enables the Enhance Prompt action; resolves to the rewritten prompt."
+        },
+        "models": {
+          "type": "readonly AgentInputModel[]",
+          "default": "[]",
+          "description": "Selectable models with name, description, meta, and icon."
+        },
+        "skills": {
+          "type": "readonly AgentInputSkill[]",
+          "default": "[]",
+          "description": "Skills available from the add menu and the slash palette."
+        },
+        "attachments": {
+          "type": "readonly AgentInputAttachment[]",
+          "default": null,
+          "description": "Controlled attachment chips; omit to let the field own picked files."
+        },
+        "onAttachmentsChange": {
+          "type": "(attachments: AgentInputAttachment[]) => void",
+          "default": null,
+          "description": "Called when chips are added or removed; picked files arrive with their File, so uploads can start right away."
+        },
+        "labels": {
+          "type": "Partial<AgentInputLabels>",
+          "default": "English",
+          "description": "Localized placeholder, menu, action, and remove copy."
+        }
+      },
+      "states": [
+        "idle",
+        "enhancing",
+        "enhanced"
+      ],
+      "rtl": {
+        "inheritsDirection": true,
+        "layout": "The editor, chips, palette, and action row use logical spacing; the add menu and slash palette open toward the logical start."
+      },
+      "files": [
+        {
+          "source": "components/agent-input.css",
+          "target": "{{ui}}/agent-input.css"
+        },
+        {
+          "source": "components/agent-input.tsx",
+          "target": "{{ui}}/agent-input.tsx"
+        },
+        {
+          "source": "components/agent-input-parts.tsx",
+          "target": "{{ui}}/agent-input-parts.tsx",
+          "internal": true
+        },
+        {
+          "source": "components/agent-input-state.ts",
+          "target": "{{ui}}/agent-input-state.ts",
+          "internal": true
+        }
+      ],
+      "examples": [
+        "examples/agent-input-demo.tsx"
+      ],
+      "tokens": [
+        "--bh-agent-input-field-max-height",
+        "--bh-agent-input-palette-width",
+        "--bh-agent-input-ring-duration",
+        "--bh-agent-input-ring-width",
+        "--bh-bg-raised",
+        "--bh-button-xs-height",
+        "--bh-content-accent-aqua-default",
+        "--bh-content-accent-blue-default",
+        "--bh-content-accent-fuchsia-default",
+        "--bh-content-accent-purple-default",
+        "--bh-content-default",
+        "--bh-content-disabled",
+        "--bh-content-muted",
+        "--bh-content-subtle",
+        "--bh-duration-default",
+        "--bh-duration-moderate",
+        "--bh-easing-emphasized",
+        "--bh-font-family",
+        "--bh-menu-bg",
+        "--bh-menu-item-hover-bg",
+        "--bh-menu-item-radius",
+        "--bh-menu-radius",
+        "--bh-opacity-0",
+        "--bh-opacity-100",
+        "--bh-radius-2xl-12",
+        "--bh-space-2xl-14",
+        "--bh-space-6xl-32",
+        "--bh-space-lg-10",
+        "--bh-space-md-8",
+        "--bh-space-sm-6",
+        "--bh-space-xl-12",
+        "--bh-space-xs-4",
+        "--bh-space-xxs-2",
+        "--bh-text-body-2xs-regular-font-size",
+        "--bh-text-body-2xs-regular-font-weight",
+        "--bh-text-body-2xs-regular-line-height",
+        "--bh-text-body-sm-regular-font-size",
+        "--bh-text-body-sm-regular-font-weight",
+        "--bh-text-body-sm-regular-letter-spacing",
+        "--bh-text-body-sm-regular-line-height",
+        "--bh-text-body-xs-regular-font-size",
+        "--bh-text-body-xs-regular-font-weight",
+        "--bh-text-body-xs-regular-letter-spacing",
+        "--bh-text-body-xs-regular-line-height",
+        "--bh-z-popover",
+        "--elevation-02",
+        "--elevation-menu"
+      ]
+    },
+    "approval-card": {
+      "description": "Human-in-the-loop decision cards that pause the agent: ApprovalQuestions for up to a few questions, ApprovalCommand to approve a shell command, and ApprovalPlan to green-light a short plan with an optional auto-approve countdown, all built on the ApprovalFrame shell for custom decisions.",
+      "dependencies": {
+        "lucide-react": "^1.17.0"
+      },
+      "registryDependencies": [
+        "button",
+        "kbd",
+        "rolling-count",
+        "task-list",
+        "tooltip"
+      ],
+      "parts": [
+        "ApprovalQuestions",
+        "ApprovalCommand",
+        "ApprovalPlan",
+        "ApprovalFrame"
+      ],
+      "supportedExports": [
+        {
+          "source": "components/approval-card.tsx",
+          "values": [
+            "ApprovalCommand",
+            "ApprovalFrame",
+            "ApprovalPlan",
+            "ApprovalQuestions"
+          ]
+        }
+      ],
+      "props": {
+        "questions": {
+          "type": "readonly ApprovalQuestion[]",
+          "default": null,
+          "description": "ApprovalQuestions: single-choice questions, each with a free-text Something else option."
+        },
+        "command": {
+          "type": "string",
+          "default": null,
+          "description": "ApprovalCommand: shell command shown in the mono block."
+        },
+        "cwd": {
+          "type": "string",
+          "default": null,
+          "description": "ApprovalCommand: working directory shown above the command."
+        },
+        "plan": {
+          "type": "readonly ApprovalPlanStep[]",
+          "default": null,
+          "description": "ApprovalPlan: steps with an id and a title, rendered as a pending to-do list. Step details belong in the full plan."
+        },
+        "planPreviewCount": {
+          "type": "number",
+          "default": "3",
+          "description": "ApprovalPlan: steps shown before the more fold."
+        },
+        "autoApproveSeconds": {
+          "type": "number",
+          "default": "0",
+          "description": "ApprovalPlan: opt-in countdown; at zero onApprove fires with source timeout. Either action cancels it. A new value restarts it."
+        },
+        "icon": {
+          "type": "React.ReactNode",
+          "default": null,
+          "description": "ApprovalFrame: header glyph, sized and stroked by the tinted icon tile."
+        },
+        "tone": {
+          "type": "\"info\" | \"warning\" | \"success\"",
+          "default": null,
+          "description": "ApprovalFrame: tint of the icon tile. Questions use info, commands warning, and plans success."
+        },
+        "onApprove": {
+          "type": "callback",
+          "default": null,
+          "description": "Primary action. ApprovalQuestions passes { answers }, ApprovalPlan passes { source: user | timeout }, and ApprovalCommand passes nothing."
+        },
+        "onReject": {
+          "type": "() => void",
+          "default": null,
+          "description": "Skip action on ApprovalQuestions and ApprovalCommand."
+        },
+        "onViewPlan": {
+          "type": "() => void",
+          "default": null,
+          "description": "ApprovalPlan secondary action that opens the full plan; it also stops the countdown."
+        },
+        "labels": {
+          "type": "Partial<ApprovalQuestionsLabels> | Partial<ApprovalPlanLabels>",
+          "default": "English",
+          "description": "Localized navigation, countdown, and helper copy for the card that uses them."
+        }
+      },
+      "rtl": {
+        "inheritsDirection": true,
+        "layout": "Header, options, and actions use logical alignment; the command block and paths stay LTR while the submit arrow mirrors."
+      },
+      "files": [
+        {
+          "source": "components/approval-card.css",
+          "target": "{{ui}}/approval-card.css"
+        },
+        {
+          "source": "components/approval-card.tsx",
+          "target": "{{ui}}/approval-card.tsx"
+        },
+        {
+          "source": "components/approval-frame.tsx",
+          "target": "{{ui}}/approval-frame.tsx",
+          "internal": true
+        },
+        {
+          "source": "components/approval-questions.tsx",
+          "target": "{{ui}}/approval-questions.tsx",
+          "internal": true
+        }
+      ],
+      "examples": [
+        "examples/approval-card-demo.tsx"
+      ],
+      "tokens": [
+        "--bh-bg-info-subtle",
+        "--bh-bg-inverse",
+        "--bh-bg-raised",
+        "--bh-bg-subtle",
+        "--bh-bg-success-subtle",
+        "--bh-bg-warning-subtle",
+        "--bh-border-subtle",
+        "--bh-border-success-subtle",
+        "--bh-border-width-default",
+        "--bh-content-default",
+        "--bh-content-information-default",
+        "--bh-content-inverse",
+        "--bh-content-muted",
+        "--bh-content-subtle",
+        "--bh-content-success-default",
+        "--bh-content-warning-default",
+        "--bh-duration-default",
+        "--bh-duration-fast",
+        "--bh-duration-moderate",
+        "--bh-duration-slow",
+        "--bh-easing-emphasized",
+        "--bh-easing-standard",
+        "--bh-font-family",
+        "--bh-font-family-mono",
+        "--bh-icon-stroke-180",
+        "--bh-icon-stroke-200",
+        "--bh-icon-stroke-250",
+        "--bh-opacity-0",
+        "--bh-opacity-100",
+        "--bh-radius-2xl-12",
+        "--bh-radius-full",
+        "--bh-radius-lg-8",
+        "--bh-radius-md-6",
+        "--bh-space-2xl-14",
+        "--bh-space-3xl-16",
+        "--bh-space-5xl-24",
+        "--bh-space-6xl-32",
+        "--bh-space-lg-10",
+        "--bh-space-md-8",
+        "--bh-space-sm-6",
+        "--bh-space-xl-12",
+        "--bh-space-xs-4",
+        "--bh-space-xxs-2",
+        "--bh-space-xxxs-1",
+        "--bh-text-body-2xs-medium-font-size",
+        "--bh-text-body-2xs-medium-font-weight",
+        "--bh-text-body-2xs-regular-font-size",
+        "--bh-text-body-2xs-regular-line-height",
+        "--bh-text-body-3xs-regular-font-size",
+        "--bh-text-body-3xs-regular-line-height",
+        "--bh-text-body-md-medium-font-size",
+        "--bh-text-body-md-medium-font-weight",
+        "--bh-text-body-md-medium-letter-spacing",
+        "--bh-text-body-md-medium-line-height",
+        "--bh-text-body-xs-medium-font-weight",
+        "--bh-text-body-xs-regular-font-size",
+        "--bh-text-body-xs-regular-font-weight",
+        "--bh-text-body-xs-regular-letter-spacing",
+        "--bh-text-body-xs-regular-line-height",
+        "--elevation-02",
         "--elevation-component-focus-ring"
       ]
     }

@@ -69,6 +69,15 @@
     "slideout",
     "steps",
     "tabs",
-    "timeline"
+    "timeline",
+    "shimmer-text",
+    "thinking-state",
+    "thinking-reasoning",
+    "streaming-text",
+    "inline-citations",
+    "rolling-count",
+    "task-list",
+    "agent-input",
+    "approval-card"
   ]
 }
