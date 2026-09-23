@@ -1,0 +1,182 @@
+{
+  "description": "Human-in-the-loop decision cards that pause the agent: ApprovalQuestions for up to a few questions, ApprovalCommand to approve a shell command, and ApprovalPlan to green-light a short plan with an optional auto-approve countdown, all built on the ApprovalFrame shell for custom decisions.",
+  "dependencies": {
+    "lucide-react": "^1.17.0"
+  },
+  "registryDependencies": [
+    "button",
+    "kbd",
+    "rolling-count",
+    "task-list",
+    "tooltip"
+  ],
+  "parts": [
+    "ApprovalQuestions",
+    "ApprovalCommand",
+    "ApprovalPlan",
+    "ApprovalFrame"
+  ],
+  "supportedExports": [
+    {
+      "source": "components/approval-card.tsx",
+      "values": [
+        "ApprovalCommand",
+        "ApprovalFrame",
+        "ApprovalPlan",
+        "ApprovalQuestions"
+      ]
+    }
+  ],
+  "props": {
+    "questions": {
+      "type": "readonly ApprovalQuestion[]",
+      "default": null,
+      "description": "ApprovalQuestions: single-choice questions, each with a free-text Something else option."
+    },
+    "command": {
+      "type": "string",
+      "default": null,
+      "description": "ApprovalCommand: shell command shown in the mono block."
+    },
+    "cwd": {
+      "type": "string",
+      "default": null,
+      "description": "ApprovalCommand: working directory shown above the command."
+    },
+    "plan": {
+      "type": "readonly ApprovalPlanStep[]",
+      "default": null,
+      "description": "ApprovalPlan: steps with an id and a title, rendered as a pending to-do list. Step details belong in the full plan."
+    },
+    "planPreviewCount": {
+      "type": "number",
+      "default": "3",
+      "description": "ApprovalPlan: steps shown before the more fold."
+    },
+    "autoApproveSeconds": {
+      "type": "number",
+      "default": "0",
+      "description": "ApprovalPlan: opt-in countdown; at zero onApprove fires with source timeout. Either action cancels it. A new value restarts it."
+    },
+    "icon": {
+      "type": "React.ReactNode",
+      "default": null,
+      "description": "ApprovalFrame: header glyph, sized and stroked by the tinted icon tile."
+    },
+    "tone": {
+      "type": "\"info\" | \"warning\" | \"success\"",
+      "default": null,
+      "description": "ApprovalFrame: tint of the icon tile. Questions use info, commands warning, and plans success."
+    },
+    "onApprove": {
+      "type": "callback",
+      "default": null,
+      "description": "Primary action. ApprovalQuestions passes { answers }, ApprovalPlan passes { source: user | timeout }, and ApprovalCommand passes nothing."
+    },
+    "onReject": {
+      "type": "() => void",
+      "default": null,
+      "description": "Skip action on ApprovalQuestions and ApprovalCommand."
+    },
+    "onViewPlan": {
+      "type": "() => void",
+      "default": null,
+      "description": "ApprovalPlan secondary action that opens the full plan; it also stops the countdown."
+    },
+    "labels": {
+      "type": "Partial<ApprovalQuestionsLabels> | Partial<ApprovalPlanLabels>",
+      "default": "English",
+      "description": "Localized navigation, countdown, and helper copy for the card that uses them."
+    }
+  },
+  "rtl": {
+    "inheritsDirection": true,
+    "layout": "Header, options, and actions use logical alignment; the command block and paths stay LTR while the submit arrow mirrors."
+  },
+  "files": [
+    {
+      "source": "components/approval-card.css",
+      "target": "{{ui}}/approval-card.css"
+    },
+    {
+      "source": "components/approval-card.tsx",
+      "target": "{{ui}}/approval-card.tsx"
+    },
+    {
+      "source": "components/approval-frame.tsx",
+      "target": "{{ui}}/approval-frame.tsx",
+      "internal": true
+    },
+    {
+      "source": "components/approval-questions.tsx",
+      "target": "{{ui}}/approval-questions.tsx",
+      "internal": true
+    }
+  ],
+  "examples": [
+    "examples/approval-card-demo.tsx"
+  ],
+  "tokens": [
+    "--bh-bg-info-subtle",
+    "--bh-bg-inverse",
+    "--bh-bg-raised",
+    "--bh-bg-subtle",
+    "--bh-bg-success-subtle",
+    "--bh-bg-warning-subtle",
+    "--bh-border-subtle",
+    "--bh-border-success-subtle",
+    "--bh-border-width-default",
+    "--bh-content-default",
+    "--bh-content-information-default",
+    "--bh-content-inverse",
+    "--bh-content-muted",
+    "--bh-content-subtle",
+    "--bh-content-success-default",
+    "--bh-content-warning-default",
+    "--bh-duration-default",
+    "--bh-duration-fast",
+    "--bh-duration-moderate",
+    "--bh-duration-slow",
+    "--bh-easing-emphasized",
+    "--bh-easing-standard",
+    "--bh-font-family",
+    "--bh-font-family-mono",
+    "--bh-icon-stroke-180",
+    "--bh-icon-stroke-200",
+    "--bh-icon-stroke-250",
+    "--bh-opacity-0",
+    "--bh-opacity-100",
+    "--bh-radius-2xl-12",
+    "--bh-radius-full",
+    "--bh-radius-lg-8",
+    "--bh-radius-md-6",
+    "--bh-space-2xl-14",
+    "--bh-space-3xl-16",
+    "--bh-space-5xl-24",
+    "--bh-space-6xl-32",
+    "--bh-space-lg-10",
+    "--bh-space-md-8",
+    "--bh-space-sm-6",
+    "--bh-space-xl-12",
+    "--bh-space-xs-4",
+    "--bh-space-xxs-2",
+    "--bh-space-xxxs-1",
+    "--bh-text-body-2xs-medium-font-size",
+    "--bh-text-body-2xs-medium-font-weight",
+    "--bh-text-body-2xs-regular-font-size",
+    "--bh-text-body-2xs-regular-line-height",
+    "--bh-text-body-3xs-regular-font-size",
+    "--bh-text-body-3xs-regular-line-height",
+    "--bh-text-body-md-medium-font-size",
+    "--bh-text-body-md-medium-font-weight",
+    "--bh-text-body-md-medium-letter-spacing",
+    "--bh-text-body-md-medium-line-height",
+    "--bh-text-body-xs-medium-font-weight",
+    "--bh-text-body-xs-regular-font-size",
+    "--bh-text-body-xs-regular-font-weight",
+    "--bh-text-body-xs-regular-letter-spacing",
+    "--bh-text-body-xs-regular-line-height",
+    "--elevation-02",
+    "--elevation-component-focus-ring"
+  ]
+}
