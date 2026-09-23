@@ -1,0 +1,147 @@
+{
+  "description": "Composable AI prompt field with an auto-growing editor, slash-command skill palette, skill and attachment chips, an add menu for files, skills, and models, prompt enhancement with a sweeping ring, and a send action.",
+  "dependencies": {
+    "lucide-react": "^1.17.0"
+  },
+  "registryDependencies": [
+    "button",
+    "menu",
+    "shimmer-text",
+    "spinner",
+    "tag"
+  ],
+  "parts": [
+    "AgentInput"
+  ],
+  "supportedExports": [
+    {
+      "source": "components/agent-input.tsx",
+      "values": [
+        "AgentInput"
+      ]
+    }
+  ],
+  "props": {
+    "value": {
+      "type": "string",
+      "default": null,
+      "description": "Controlled prompt text; use defaultValue for uncontrolled usage."
+    },
+    "onSend": {
+      "type": "(payload: AgentInputPayload) => void",
+      "default": null,
+      "description": "Receives text, attachments, skills, and the selected model; picked attachments carry their File for upload."
+    },
+    "onEnhance": {
+      "type": "(prompt: string, signal: AbortSignal) => Promise<string>",
+      "default": null,
+      "description": "Enables the Enhance Prompt action; resolves to the rewritten prompt."
+    },
+    "models": {
+      "type": "readonly AgentInputModel[]",
+      "default": "[]",
+      "description": "Selectable models with name, description, meta, and icon."
+    },
+    "skills": {
+      "type": "readonly AgentInputSkill[]",
+      "default": "[]",
+      "description": "Skills available from the add menu and the slash palette."
+    },
+    "attachments": {
+      "type": "readonly AgentInputAttachment[]",
+      "default": null,
+      "description": "Controlled attachment chips; omit to let the field own picked files."
+    },
+    "onAttachmentsChange": {
+      "type": "(attachments: AgentInputAttachment[]) => void",
+      "default": null,
+      "description": "Called when chips are added or removed; picked files arrive with their File, so uploads can start right away."
+    },
+    "labels": {
+      "type": "Partial<AgentInputLabels>",
+      "default": "English",
+      "description": "Localized placeholder, menu, action, and remove copy."
+    }
+  },
+  "states": [
+    "idle",
+    "enhancing",
+    "enhanced"
+  ],
+  "rtl": {
+    "inheritsDirection": true,
+    "layout": "The editor, chips, palette, and action row use logical spacing; the add menu and slash palette open toward the logical start."
+  },
+  "files": [
+    {
+      "source": "components/agent-input.css",
+      "target": "{{ui}}/agent-input.css"
+    },
+    {
+      "source": "components/agent-input.tsx",
+      "target": "{{ui}}/agent-input.tsx"
+    },
+    {
+      "source": "components/agent-input-parts.tsx",
+      "target": "{{ui}}/agent-input-parts.tsx",
+      "internal": true
+    },
+    {
+      "source": "components/agent-input-state.ts",
+      "target": "{{ui}}/agent-input-state.ts",
+      "internal": true
+    }
+  ],
+  "examples": [
+    "examples/agent-input-demo.tsx"
+  ],
+  "tokens": [
+    "--bh-agent-input-field-max-height",
+    "--bh-agent-input-palette-width",
+    "--bh-agent-input-ring-duration",
+    "--bh-agent-input-ring-width",
+    "--bh-bg-raised",
+    "--bh-button-xs-height",
+    "--bh-content-accent-aqua-default",
+    "--bh-content-accent-blue-default",
+    "--bh-content-accent-fuchsia-default",
+    "--bh-content-accent-purple-default",
+    "--bh-content-default",
+    "--bh-content-disabled",
+    "--bh-content-muted",
+    "--bh-content-subtle",
+    "--bh-duration-default",
+    "--bh-duration-moderate",
+    "--bh-easing-emphasized",
+    "--bh-font-family",
+    "--bh-menu-bg",
+    "--bh-menu-item-hover-bg",
+    "--bh-menu-item-radius",
+    "--bh-menu-radius",
+    "--bh-opacity-0",
+    "--bh-opacity-100",
+    "--bh-radius-2xl-12",
+    "--bh-space-2xl-14",
+    "--bh-space-6xl-32",
+    "--bh-space-lg-10",
+    "--bh-space-md-8",
+    "--bh-space-sm-6",
+    "--bh-space-xl-12",
+    "--bh-space-xs-4",
+    "--bh-space-xxs-2",
+    "--bh-text-body-2xs-regular-font-size",
+    "--bh-text-body-2xs-regular-font-weight",
+    "--bh-text-body-2xs-regular-line-height",
+    "--bh-text-body-sm-regular-font-size",
+    "--bh-text-body-sm-regular-font-weight",
+    "--bh-text-body-sm-regular-letter-spacing",
+    "--bh-text-body-sm-regular-line-height",
+    "--bh-text-body-xs-regular-font-size",
+    "--bh-text-body-xs-regular-font-weight",
+    "--bh-text-body-xs-regular-letter-spacing",
+    "--bh-text-body-xs-regular-line-height",
+    "--bh-z-popover",
+    "--elevation-02",
+    "--elevation-menu"
+  ]
+}

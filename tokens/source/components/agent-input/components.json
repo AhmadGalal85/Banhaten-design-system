@@ -1,0 +1,21 @@
+{
+  "owner": "agent-input",
+  "values": {
+    "--bh-agent-input-field-max-height": {
+      "type": "alias",
+      "value": "var(--bh-space-13xl-160)"
+    },
+    "--bh-agent-input-palette-width": {
+      "type": "alias",
+      "value": "var(--bh-space-15xl-224)"
+    },
+    "--bh-agent-input-ring-duration": {
+      "type": "duration",
+      "value": "1.1s"
+    },
+    "--bh-agent-input-ring-width": {
+      "type": "alias",
+      "value": "var(--bh-space-xxxs-1)"
+    }
+  }
+}
