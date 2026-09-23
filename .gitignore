@@ -43,10 +43,14 @@ playground/e2e/__screenshots__/toolbar-base-card.png
 playground/e2e/__screenshots__/toggle-base-card.png
 playground/e2e/__screenshots__/toast-base-card.png
 playground/e2e/__screenshots__/timeline-base-card.png
+playground/e2e/__screenshots__/thinking-state-base-card.png
+playground/e2e/__screenshots__/thinking-reasoning-base-card.png
 playground/e2e/__screenshots__/textarea-base-card.png
+playground/e2e/__screenshots__/task-list-base-card.png
 playground/e2e/__screenshots__/tag-base-card.png
 playground/e2e/__screenshots__/tabs-base-card.png
 playground/e2e/__screenshots__/table-base-card.png
+playground/e2e/__screenshots__/streaming-text-base-card.png
 playground/e2e/__screenshots__/steps-base-card.png
 playground/e2e/__screenshots__/spinner-base-card.png
 playground/e2e/__screenshots__/social-button-base-card.png
@@ -54,10 +58,12 @@ playground/e2e/__screenshots__/slider-base-card.png
 playground/e2e/__screenshots__/slideout-base-card.png
 playground/e2e/__screenshots__/skeleton-base-card.png
 playground/e2e/__screenshots__/sidebar-base-card.png
+playground/e2e/__screenshots__/shimmer-text-base-card.png
 playground/e2e/__screenshots__/sheet-base-card.png
 playground/e2e/__screenshots__/select-base-card.png
 playground/e2e/__screenshots__/segmented-control-base-card.png
 playground/e2e/__screenshots__/scroll-area-base-card.png
+playground/e2e/__screenshots__/rolling-count-base-card.png
 playground/e2e/__screenshots__/resizable-base-card.png
 playground/e2e/__screenshots__/radio-group-base-card.png
 playground/e2e/__screenshots__/radio-card-base-card.png
@@ -78,6 +84,7 @@ playground/e2e/__screenshots__/item-base-card.png
 playground/e2e/__screenshots__/input-otp-base-card.png
 playground/e2e/__screenshots__/input-group-base-card.png
 playground/e2e/__screenshots__/input-base-card.png
+playground/e2e/__screenshots__/inline-citations-base-card.png
 playground/e2e/__screenshots__/icons-base-card.png
 playground/e2e/__screenshots__/hover-card-base-card.png
 playground/e2e/__screenshots__/file-upload-base-card.png
@@ -102,8 +109,10 @@ playground/e2e/__screenshots__/avatar-base-card.png
 playground/e2e/__screenshots__/autocomplete-base-card.png
 playground/e2e/__screenshots__/attribute-base-card.png
 playground/e2e/__screenshots__/aspect-ratio-base-card.png
+playground/e2e/__screenshots__/approval-card-base-card.png
 playground/e2e/__screenshots__/alert-dialog-base-card.png
 playground/e2e/__screenshots__/alert-base-card.png
+playground/e2e/__screenshots__/agent-input-base-card.png
 playground/e2e/__screenshots__/activity-heatmap-base-card.png
 playground/e2e/__screenshots__/activity-feed-base-card.png
 playground/e2e/__screenshots__/accordion-base-card.png
