@@ -1,6 +1,6 @@
 import { expect, it } from "vitest"
 
-import { getPageFromHash } from "@/app/navigation"
+import { getPageFromHash, navGroups } from "@/app/navigation"
 
 it("keeps component section anchors on their owning documentation page", () => {
   expect(getPageFromHash("#input-alternatives")).toBe("input")
@@ -19,4 +19,22 @@ it("routes each template collection and preserves existing template links", () =
   expect(getPageFromHash("#templates-widgets")).toBe("templates-widgets")
   expect(getPageFromHash("#templates")).toBe("templates-pages")
   expect(getPageFromHash("#templates-task-progress-widget")).toBe("templates-pages")
+})
+
+it("keeps chart collections and their deep links in a dedicated Charts section", () => {
+  const families = ["area", "line", "bar", "composed", "radar", "pie", "radial", "sankey"]
+  const chartPages = ["chart", ...families.map(family => `${family}-chart`), "chart-blocks", "chart-components"]
+
+  expect(navGroups.find(group => group.title === "Charts")?.pages).toEqual(chartPages)
+  expect(navGroups.find(group => group.title === "Components")?.pages).not.toContain("chart")
+  for (const page of chartPages) {
+    expect(getPageFromHash(`#${page}`)).toBe(page)
+    expect(getPageFromHash(`#${page}-examples`)).toBe(page)
+  }
+  expect(getPageFromHash("#charts")).toBe("chart")
+  expect(getPageFromHash("#chart-installation")).toBe("chart")
+  expect(getPageFromHash("#radar")).toBe("radar-chart")
+  expect(getPageFromHash("#sankey")).toBe("sankey-chart")
+  expect(getPageFromHash("#chart-blocks-latency")).toBe("chart-blocks")
+  expect(getPageFromHash("#chart-components-loading")).toBe("chart-components")
 })
