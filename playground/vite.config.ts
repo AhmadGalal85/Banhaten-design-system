@@ -47,6 +47,31 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks(id) {
+          // Keep the optional chart engine out of the app shell, with its
+          // renderer, series, controls, and engine inside the lazy budgets.
+          if (/[\\/]node_modules[\\/]zrender[\\/]/.test(id)) {
+            return "echarts-renderer"
+          }
+          const echartsModule = id
+            .replaceAll("\\", "/")
+            .split("/node_modules/echarts/lib/")[1]
+          if (echartsModule && !echartsModule.startsWith("export/")) {
+            if (
+              /^chart\/(?:line|bar|pictorialBar|pie|radar|sankey|gauge)\//.test(echartsModule)
+            ) {
+              return "echarts-series"
+            }
+            if (
+              /^component\/(?:dataZoom|legend|graphic|aria|axisPointer|grid|polar|radar)\//.test(echartsModule) ||
+              /^component\/tooltip\/(?:Tooltip|install)/.test(echartsModule) ||
+              /^component\/axis\/\w*AxisView\.js$/.test(echartsModule)
+            ) {
+              return "echarts-controls"
+            }
+            // Shared helpers stay with their models. Public export barrels are
+            // left to Rollup so they cannot create cycles between vendor chunks.
+            return "echarts-engine"
+          }
           if (
             /[\\/]node_modules[\\/](?:react|react-dom|scheduler)[\\/]/.test(
               id
