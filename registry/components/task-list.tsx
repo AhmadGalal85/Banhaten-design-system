@@ -116,17 +116,23 @@ type TaskListContextValue = {
 /** Lets the rows of a list take their name from its header. */
 const TaskListContext = React.createContext<TaskListContextValue | null>(null)
 
+/** Ten even dashes: pathLength makes the dash period divide the circle exactly,
+ * and the ring starts at 12 o'clock with a dash centered there, so it stays
+ * symmetric (and unchanged when mirrored in RTL). */
 function DashedCircleIcon(props: React.ComponentProps<"svg">) {
   return (
     <svg aria-hidden="true" fill="none" viewBox="0 0 24 24" {...props}>
       <circle
         cx="12"
         cy="12"
+        pathLength="54"
         r="9"
         stroke="currentColor"
         strokeDasharray="1.8 3.6"
+        strokeDashoffset="0.9"
         strokeLinecap="round"
         strokeWidth="var(--bh-icon-stroke-180)"
+        transform="rotate(-90 12 12)"
       />
     </svg>
   )

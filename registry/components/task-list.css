@@ -74,10 +74,16 @@ button[data-slot="task-list-header"]:focus-visible {
   transition: opacity var(--bh-duration-fast) var(--bh-easing-standard);
 }
 
+/* The ring and the check match the row icons below; only the list glyph and
+   the chevron sit smaller. */
+[data-slot="task-list-header-icon"] > [data-icon="progress"],
 [data-slot="task-list-header-icon"] > [data-icon="done"] {
   block-size: var(--task-list-icon-size);
-  color: var(--task-list-check);
   inline-size: var(--task-list-icon-size);
+}
+
+[data-slot="task-list-header-icon"] > [data-icon="done"] {
+  color: var(--task-list-check);
 }
 
 [data-slot="task-list-header-icon"][data-state="idle"] > [data-icon="list"],
@@ -132,7 +138,8 @@ button[data-slot="task-list-header"]:hover
   background: conic-gradient(currentColor var(--task-list-progress), transparent 0);
   border-radius: var(--bh-radius-full);
   content: "";
-  inset: calc(var(--bh-space-xxs-2) + var(--bh-space-xxxs-1) / 2);
+  /* Leaves a clear gap inside the dashed ring. */
+  inset: var(--bh-space-xs-4);
   position: absolute;
 }
 
