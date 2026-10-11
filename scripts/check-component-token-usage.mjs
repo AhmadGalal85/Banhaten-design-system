@@ -296,7 +296,7 @@ function walk(dir) {
     const fullPath = path.join(dir, entry.name);
 
     if (entry.isDirectory()) return walk(fullPath);
-    if (!/\.(?:css|tsx)$/.test(entry.name)) return [];
+    if (!/\.(?:css|tsx?)$/.test(entry.name)) return [];
     return [fullPath];
   });
 }

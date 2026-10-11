@@ -24,7 +24,7 @@ for (const [componentName, component] of Object.entries(registry.components)) {
   const tokenNames = new Set()
 
   for (const file of component.files ?? []) {
-    if (!/\.(?:css|tsx)$/.test(file.source)) continue
+    if (!/\.(?:css|tsx?)$/.test(file.source)) continue
 
     const sourcePath = path.join(repoRoot, "registry", file.source)
     const source = await fs.readFile(sourcePath, "utf8")
