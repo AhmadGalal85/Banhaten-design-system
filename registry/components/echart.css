@@ -1,0 +1,49 @@
+.bh-echart {
+  position: relative;
+  width: 100%;
+  height: var(--bh-space-17xl-288);
+  min-width: 0;
+  color: var(--bh-content-default);
+  font-family: var(--bh-font-family);
+  font-size: var(--bh-text-body-xs-regular-font-size);
+  font-weight: var(--bh-text-body-xs-regular-font-weight);
+  line-height: var(--bh-text-body-xs-regular-line-height);
+  letter-spacing: var(--bh-text-body-xs-regular-letter-spacing);
+}
+
+.bh-echart__viewport {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+}
+
+/* ECharts positions text in physical SVG coordinates; axes handle RTL order. */
+.bh-echart__viewport svg {
+  direction: ltr;
+}
+
+.bh-echart .bh-echart__tooltip {
+  box-shadow: none !important;
+  font-family: var(--bh-font-family) !important;
+  letter-spacing: var(--bh-text-body-xs-regular-letter-spacing);
+}
+
+.bh-echart__status {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  padding: var(--bh-space-3xl-16);
+  color: var(--bh-content-muted);
+  text-align: center;
+}
+
+.bh-echart__description {
+  position: absolute;
+  width: var(--bh-space-xxxs-1);
+  height: var(--bh-space-xxxs-1);
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
