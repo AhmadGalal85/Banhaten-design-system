@@ -155,6 +155,10 @@ export function App() {
             </span>
           </a>
 
+          <a className="text-sm text-muted-foreground hover:text-foreground" href="#landing">
+            Landing preview
+          </a>
+
           <DisplaySettingsMenu
             activeBrandTheme={activeBrandTheme}
             arabicFont={arabicFont}
