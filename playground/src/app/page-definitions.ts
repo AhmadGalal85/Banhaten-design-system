@@ -6,6 +6,11 @@ import {
   BotIcon,
   BrainIcon,
   CalendarDaysIcon,
+  ChartAreaIcon,
+  ChartColumnIcon,
+  ChartLineIcon,
+  ChartNoAxesCombinedIcon,
+  ChartPieIcon,
   CircleDotIcon,
   Code2Icon,
   CommandIcon,
@@ -29,6 +34,7 @@ import {
   PaletteIcon,
   PlusIcon,
   QuoteIcon,
+  RadarIcon,
   SearchIcon,
   SlidersHorizontalIcon,
   SparklesIcon,
@@ -39,17 +45,20 @@ import {
   TriangleAlertIcon,
   UploadIcon,
   WandSparklesIcon,
+  WaypointsIcon,
 } from "lucide-react"
 
 export type StaticPageGroup =
   | "Foundation"
   | "Components"
+  | "Charts"
   | "Patterns"
   | "AI"
   | "Templates"
   | "Lab"
 export type StaticPageKind =
   | "background-index"
+  | "chart"
   | "component"
   | "foundation"
   | "new-component"
@@ -85,6 +94,7 @@ export type StaticPageDefinition = {
 export const staticPageGroupDefinitions = [
   { icon: LayersIcon, id: "Foundation", title: "Foundation" },
   { icon: ComponentIcon, id: "Components", title: "Components" },
+  { icon: ChartNoAxesCombinedIcon, id: "Charts", title: "Charts" },
   { icon: BlocksIcon, id: "Patterns", title: "Patterns" },
   { icon: SparklesIcon, id: "AI", title: "AI" },
   { icon: LayoutTemplateIcon, id: "Templates", title: "Templates" },
@@ -480,13 +490,95 @@ export const staticPageDefinitions = [
     label: "Card",
   },
   {
-    aliases: ["charts", "graph", "graphs", "recharts"],
-    group: "Components",
+    aliases: ["charts", "graph", "graphs", "recharts", "echarts"],
+    group: "Charts",
     href: "#chart",
     icon: ActivityIcon,
     id: "chart",
     kind: "component",
-    label: "Chart",
+    label: "Overview",
+  },
+  {
+    group: "Charts",
+    href: "#area-chart",
+    icon: ChartAreaIcon,
+    id: "area-chart",
+    kind: "chart",
+    label: "Area Chart",
+  },
+  {
+    group: "Charts",
+    href: "#line-chart",
+    icon: ChartLineIcon,
+    id: "line-chart",
+    kind: "chart",
+    label: "Line Chart",
+  },
+  {
+    group: "Charts",
+    href: "#bar-chart",
+    icon: ChartColumnIcon,
+    id: "bar-chart",
+    kind: "chart",
+    label: "Bar Chart",
+  },
+  {
+    group: "Charts",
+    href: "#composed-chart",
+    icon: ChartNoAxesCombinedIcon,
+    id: "composed-chart",
+    kind: "chart",
+    label: "Composed Chart",
+  },
+  {
+    aliases: ["radar"],
+    group: "Charts",
+    href: "#radar-chart",
+    icon: RadarIcon,
+    id: "radar-chart",
+    kind: "chart",
+    label: "Radar Chart",
+  },
+  {
+    group: "Charts",
+    href: "#pie-chart",
+    icon: ChartPieIcon,
+    id: "pie-chart",
+    kind: "chart",
+    label: "Pie Chart",
+  },
+  {
+    group: "Charts",
+    href: "#radial-chart",
+    icon: GaugeIcon,
+    id: "radial-chart",
+    kind: "chart",
+    label: "Radial Chart",
+  },
+  {
+    aliases: ["sankey"],
+    group: "Charts",
+    href: "#sankey-chart",
+    icon: WaypointsIcon,
+    id: "sankey-chart",
+    kind: "chart",
+    label: "Sankey Chart",
+  },
+  {
+    group: "Charts",
+    href: "#chart-blocks",
+    icon: BlocksIcon,
+    id: "chart-blocks",
+    kind: "chart",
+    label: "Blocks",
+  },
+  {
+    group: "Charts",
+    href: "#chart-components",
+    icon: SlidersHorizontalIcon,
+    id: "chart-components",
+    kind: "chart",
+    label: "Chart Components",
   },
   {
     aliases: ["slider-gallery", "gallery", "embla"],
