@@ -968,7 +968,7 @@ const matrixSourceRows: MatrixSourceRow[] = [
     ant: "Styled",
     kibo: "Pattern",
     priority: "P3",
-    decision: "Core Recharts wrappers now provide config-driven colors, tooltip, legend, responsive container, and generated chart tokens.",
+    decision: "Eight token-driven ECharts families and 18 ready-made blocks, with responsive SVGs, theme-aware typography, legends, tooltips, brushes, and compatible Recharts wrappers.",
   },
   {
     id: "kanban-gantt",
