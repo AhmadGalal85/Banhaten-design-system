@@ -1020,11 +1020,16 @@
       ]
     },
     "chart": {
-      "description": "Recharts wrapper with Banhaten chart color tokens, responsive container, tooltip content, legend content, and config-driven color variables.",
+      "description": "Eight token-driven ECharts families and 18 ready-made chart blocks, with responsive SVG rendering, theme-aware typography, tooltips, legends, brushes, and compatible Recharts wrappers.",
       "dependencies": {
-        "recharts": "^3.9.2"
+        "recharts": "^3.9.2",
+        "echarts": "^6.1.0",
+        "lucide-react": "^1.17.0"
       },
       "parts": [
+        "DataChart",
+        "ChartBlock",
+        "EChart",
         "ChartContainer",
         "ChartTooltip",
         "ChartTooltipContent",
@@ -1041,12 +1046,40 @@
             "ChartTooltip",
             "ChartTooltipContent"
           ]
+        },
+        {
+          "source": "components/echart.tsx",
+          "values": [
+            "EChart"
+          ]
+        },
+        {
+          "source": "components/chart-options.ts",
+          "values": [
+            "createChartOption"
+          ]
+        },
+        {
+          "source": "components/data-chart.tsx",
+          "values": [
+            "DataChart"
+          ]
+        },
+        {
+          "source": "components/chart-block.tsx",
+          "values": [
+            "ChartBlock",
+            "chartBlocks"
+          ]
         }
       ],
       "tokens": [
         "--bh-bg-neutral-subtle",
         "--bh-bg-raised",
+        "--bh-border-default",
+        "--bh-border-focus",
         "--bh-border-subtle",
+        "--bh-border-width-default",
         "--bh-chart-categorical-aqua",
         "--bh-chart-categorical-brand",
         "--bh-chart-categorical-danger",
@@ -1055,44 +1088,209 @@
         "--bh-chart-categorical-purple",
         "--bh-chart-categorical-success",
         "--bh-chart-categorical-warning",
+        "--bh-chart-neutral-default",
+        "--bh-content-brand-default",
         "--bh-content-default",
         "--bh-content-muted",
         "--bh-content-subtle",
+        "--bh-duration-default",
+        "--bh-focus-ring-width",
+        "--bh-font-family",
+        "--bh-font-family-mono",
+        "--bh-icon-stroke-200",
+        "--bh-interactive-ghost-hover",
+        "--bh-opacity-15",
+        "--bh-opacity-30",
+        "--bh-opacity-90",
+        "--bh-opacity-muted",
+        "--bh-radius-3xl-16",
         "--bh-radius-full",
         "--bh-radius-lg-8",
+        "--bh-radius-md-6",
+        "--bh-radius-sm-4",
+        "--bh-radius-xl-10",
+        "--bh-radius-xs-2",
+        "--bh-space-11xl-96",
+        "--bh-space-12xl-128",
+        "--bh-space-15xl-224",
         "--bh-space-17xl-288",
         "--bh-space-19xl-384",
         "--bh-space-3xl-16",
+        "--bh-space-4xl-20",
+        "--bh-space-5xl-24",
+        "--bh-space-6xl-32",
+        "--bh-space-7xl-40",
+        "--bh-space-9xl-64",
+        "--bh-space-lg-10",
         "--bh-space-md-8",
         "--bh-space-sm-6",
         "--bh-space-xl-12",
         "--bh-space-xs-4",
+        "--bh-space-xxs-2",
+        "--bh-space-xxxs-1",
+        "--bh-text-body-2xs-regular-font-size",
+        "--bh-text-body-2xs-regular-line-height",
+        "--bh-text-body-3xs-regular-font-size",
+        "--bh-text-body-3xs-regular-line-height",
+        "--bh-text-body-sm-medium-font-size",
+        "--bh-text-body-sm-medium-line-height",
+        "--bh-text-body-sm-regular-font-size",
+        "--bh-text-body-sm-regular-font-weight",
+        "--bh-text-body-sm-regular-line-height",
         "--bh-text-body-xs-medium-font-size",
         "--bh-text-body-xs-medium-font-weight",
         "--bh-text-body-xs-regular-font-size",
         "--bh-text-body-xs-regular-font-weight",
         "--bh-text-body-xs-regular-letter-spacing",
         "--bh-text-body-xs-regular-line-height",
+        "--bh-text-heading-lg-semibold-font-size",
+        "--bh-text-heading-lg-semibold-font-weight",
+        "--bh-text-heading-lg-semibold-letter-spacing",
+        "--bh-text-heading-lg-semibold-line-height",
+        "--bh-text-heading-md-semibold-font-size",
+        "--bh-text-heading-md-semibold-font-weight",
+        "--bh-text-heading-md-semibold-letter-spacing",
+        "--bh-text-heading-md-semibold-line-height",
+        "--bh-text-heading-xs-semibold-font-size",
+        "--bh-text-heading-xs-semibold-font-weight",
+        "--bh-text-heading-xs-semibold-letter-spacing",
+        "--bh-text-heading-xs-semibold-line-height",
         "--elevation-popover"
       ],
       "features": [
-        "responsive container",
-        "tooltip content",
-        "legend content",
-        "config colors"
+        "eight chart families",
+        "18 ready-made blocks",
+        "live theme and font tokens",
+        "responsive SVG",
+        "tooltips and legends",
+        "range brush",
+        "pattern fills",
+        "reduced motion",
+        "RTL",
+        "Recharts compatibility"
       ],
       "rtl": {
         "inheritsDirection": true,
-        "layout": "Chart labels and legends should use logical layout; chart geometry is controlled by Recharts."
+        "layout": "Labels and block layouts inherit direction. DataChart mirrors Cartesian category axes and value-axis placement. Flow diagrams preserve data-defined direction. Legacy ChartContainer geometry is controlled by Recharts."
       },
       "files": [
         {
           "source": "components/chart.tsx",
           "target": "{{ui}}/chart.tsx"
+        },
+        {
+          "source": "guidance/charts.LICENSE.txt",
+          "target": "{{ui}}/charts.LICENSE.txt"
+        },
+        {
+          "source": "components/chart-block-data.ts",
+          "target": "{{ui}}/chart-block-data.ts",
+          "internal": true
+        },
+        {
+          "source": "components/chart-block.css",
+          "target": "{{ui}}/chart-block.css"
+        },
+        {
+          "source": "components/chart-block.tsx",
+          "target": "{{ui}}/chart-block.tsx"
+        },
+        {
+          "source": "components/chart-interactions.ts",
+          "target": "{{ui}}/chart-interactions.ts",
+          "internal": true
+        },
+        {
+          "source": "components/chart-options.cartesian.ts",
+          "target": "{{ui}}/chart-options.cartesian.ts",
+          "internal": true
+        },
+        {
+          "source": "components/chart-options.paint.ts",
+          "target": "{{ui}}/chart-options.paint.ts",
+          "internal": true
+        },
+        {
+          "source": "components/chart-options.parts.ts",
+          "target": "{{ui}}/chart-options.parts.ts",
+          "internal": true
+        },
+        {
+          "source": "components/chart-options.radial.ts",
+          "target": "{{ui}}/chart-options.radial.ts",
+          "internal": true
+        },
+        {
+          "source": "components/chart-options.ts",
+          "target": "{{ui}}/chart-options.ts"
+        },
+        {
+          "source": "components/chart-options.types.ts",
+          "target": "{{ui}}/chart-options.types.ts",
+          "internal": true
+        },
+        {
+          "source": "components/data-chart.tsx",
+          "target": "{{ui}}/data-chart.tsx"
+        },
+        {
+          "source": "components/echart-theme.ts",
+          "target": "{{ui}}/echart-theme.ts",
+          "internal": true
+        },
+        {
+          "source": "components/echart.css",
+          "target": "{{ui}}/echart.css"
+        },
+        {
+          "source": "components/echart.tsx",
+          "target": "{{ui}}/echart.tsx"
         }
       ],
       "examples": [
-        "examples/chart-demo.tsx"
+        "examples/chart-demo.tsx",
+        "examples/chart-block-demo.tsx"
+      ],
+      "props": {
+        "spec": {
+          "type": "ChartSpec",
+          "default": null,
+          "description": "DataChart: family, data, series, variant, stacking, labels, brush, and interaction options. Series colors are Banhaten palette indices."
+        },
+        "label": {
+          "type": "string",
+          "default": null,
+          "description": "DataChart / EChart: required accessible chart name."
+        },
+        "description": {
+          "type": "string",
+          "default": null,
+          "description": "DataChart / EChart: optional accessible text summary."
+        },
+        "block": {
+          "type": "ChartBlockId",
+          "default": null,
+          "description": "ChartBlock: one of 18 documented blocks, with illustrative data and period controls where applicable."
+        },
+        "option": {
+          "type": "(theme: EChartTheme) => EChartsOption",
+          "default": null,
+          "description": "EChart: advanced option factory receives resolved inherited Banhaten tokens."
+        },
+        "onReady": {
+          "type": "(chart, theme) => void | (() => void)",
+          "default": null,
+          "description": "EChart: attach custom interactions and return their cleanup."
+        },
+        "config": {
+          "type": "ChartConfig",
+          "default": null,
+          "description": "Legacy ChartContainer: maps series names to CSS color variables."
+        }
+      },
+      "registryDependencies": [
+        "button",
+        "progress"
       ]
     },
     "carousel": {

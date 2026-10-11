@@ -244,19 +244,98 @@
       "name": "chart",
       "type": "registry:component",
       "title": "Chart",
-      "description": "Recharts wrapper with Banhaten chart color tokens, responsive container, tooltip content, legend content, and config-driven color variables.",
+      "description": "Eight token-driven ECharts families and 18 ready-made chart blocks, with responsive SVG rendering, theme-aware typography, tooltips, legends, brushes, and compatible Recharts wrappers.",
       "author": "Ahmad Galal",
       "registryDependencies": [
-        "base"
+        "base",
+        "button",
+        "progress"
       ],
       "dependencies": [
-        "recharts@^3.9.2"
+        "recharts@^3.9.2",
+        "echarts@^6.1.0",
+        "lucide-react@^1.17.0"
       ],
       "files": [
         {
           "path": "registry/components/chart.tsx",
           "type": "registry:component",
           "target": "@ui/chart.tsx"
+        },
+        {
+          "path": "registry/guidance/charts.LICENSE.txt",
+          "type": "registry:file",
+          "target": "@ui/charts.LICENSE.txt"
+        },
+        {
+          "path": "registry/components/chart-block-data.ts",
+          "type": "registry:component",
+          "target": "@ui/chart-block-data.ts"
+        },
+        {
+          "path": "registry/components/chart-block.css",
+          "type": "registry:style",
+          "target": "@ui/chart-block.css"
+        },
+        {
+          "path": "registry/components/chart-block.tsx",
+          "type": "registry:component",
+          "target": "@ui/chart-block.tsx"
+        },
+        {
+          "path": "registry/components/chart-interactions.ts",
+          "type": "registry:component",
+          "target": "@ui/chart-interactions.ts"
+        },
+        {
+          "path": "registry/components/chart-options.cartesian.ts",
+          "type": "registry:component",
+          "target": "@ui/chart-options.cartesian.ts"
+        },
+        {
+          "path": "registry/components/chart-options.paint.ts",
+          "type": "registry:component",
+          "target": "@ui/chart-options.paint.ts"
+        },
+        {
+          "path": "registry/components/chart-options.parts.ts",
+          "type": "registry:component",
+          "target": "@ui/chart-options.parts.ts"
+        },
+        {
+          "path": "registry/components/chart-options.radial.ts",
+          "type": "registry:component",
+          "target": "@ui/chart-options.radial.ts"
+        },
+        {
+          "path": "registry/components/chart-options.ts",
+          "type": "registry:component",
+          "target": "@ui/chart-options.ts"
+        },
+        {
+          "path": "registry/components/chart-options.types.ts",
+          "type": "registry:component",
+          "target": "@ui/chart-options.types.ts"
+        },
+        {
+          "path": "registry/components/data-chart.tsx",
+          "type": "registry:component",
+          "target": "@ui/data-chart.tsx"
+        },
+        {
+          "path": "registry/components/echart-theme.ts",
+          "type": "registry:component",
+          "target": "@ui/echart-theme.ts"
+        },
+        {
+          "path": "registry/components/echart.css",
+          "type": "registry:style",
+          "target": "@ui/echart.css"
+        },
+        {
+          "path": "registry/components/echart.tsx",
+          "type": "registry:component",
+          "target": "@ui/echart.tsx"
         }
       ]
     },
