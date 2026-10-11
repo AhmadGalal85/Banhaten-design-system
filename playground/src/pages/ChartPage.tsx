@@ -1,458 +1,147 @@
-import {
-  Area,
-  AreaChart,
-  Bar,
-  BarChart,
-  CartesianGrid,
-  Cell,
-  Line,
-  LineChart,
-  XAxis,
-  YAxis,
-} from "recharts"
+import { ArrowRightIcon } from "lucide-react"
+import { ChartBlock, chartBlocks } from "@/components/ui/chart-block"
+import { DataChart } from "@/components/ui/data-chart"
+import type { ChartFamily } from "@/components/ui/chart-options"
+import { ComponentPageHeader } from "./shared/inspector"
+import { DocsAnchorNav, DocsExampleCard, DocsSection } from "./shared/docs"
+import { RegistryComponentDocs } from "./shared/registry-docs"
+import { ChartGallery, ChartBlockGallery } from "./charts/chart-gallery"
+import { ChartControlsGallery } from "./charts/chart-controls-gallery"
+import { chartExamples, chartFamilyLabels } from "./charts/chart-examples"
 
-import {
-  ChartContainer,
-  ChartLegend,
-  ChartLegendContent,
-  ChartTooltip,
-  ChartTooltipContent,
-  type ChartConfig,
-} from "@/components/ui/chart"
-import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
-
-const revenueData = [
-  { month: "Jan", revenue: 120 },
-  { month: "Feb", revenue: 180 },
-  { month: "Mar", revenue: 150 },
-  { month: "Apr", revenue: 220 },
-]
-
-const channelData = [
-  { direct: 90, month: "Jan", referral: 40, revenue: 120 },
-  { direct: 120, month: "Feb", referral: 70, revenue: 180 },
-  { direct: 100, month: "Mar", referral: 55, revenue: 150 },
-  { direct: 140, month: "Apr", referral: 95, revenue: 220 },
-]
-
-const categoricalData = [
-  { color: "var(--bh-chart-categorical-brand)", name: "Brand", value: 92 },
-  { color: "var(--bh-chart-categorical-success)", name: "Success", value: 78 },
-  { color: "var(--bh-chart-categorical-warning)", name: "Warning", value: 64 },
-  { color: "var(--bh-chart-categorical-danger)", name: "Danger", value: 52 },
-  {
-    color: "var(--bh-chart-categorical-information)",
-    name: "Information",
-    value: 44,
-  },
-  { color: "var(--bh-chart-categorical-purple)", name: "Purple", value: 36 },
-  { color: "var(--bh-chart-categorical-aqua)", name: "Aqua", value: 28 },
-  { color: "var(--bh-chart-categorical-fuchsia)", name: "Fuchsia", value: 20 },
-]
-
-const rtlData = [
-  { month: "يناير", revenue: 120 },
-  { month: "فبراير", revenue: 180 },
-  { month: "مارس", revenue: 150 },
-  { month: "أبريل", revenue: 220 },
-]
-
-const revenueConfig: ChartConfig = {
-  revenue: { color: "var(--bh-chart-1)", label: "Revenue" },
+const chartFamilyDescriptions: Record<ChartFamily, string> = {
+  area: "Show trends and totals with filled, textured, and stacked areas.",
+  line: "Compare trends with curves, point markers, and interactive series.",
+  bar: "Compare categories with grouped, stacked, and patterned bars.",
+  composed: "Combine bars, lines, and areas in a single view.",
+  radar: "Compare multiple dimensions around a shared scale.",
+  pie: "Show a whole and its parts with pie and donut charts.",
+  radial: "Track progress and compare values with circular bars.",
+  sankey: "Follow the size and direction of flows between stages.",
 }
 
-const channelConfig: ChartConfig = {
-  direct: { label: "Direct" },
-  referral: { label: "Referral" },
-}
-
-const rtlConfig: ChartConfig = {
-  revenue: { color: "var(--bh-chart-1)", label: "الإيراد" },
-}
-
-const baseCode = `import { Line, LineChart, XAxis, YAxis } from "recharts"
-
-import {
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
-} from "@/components/ui/chart"
-
-const data = [
-  { month: "Jan", revenue: 120 },
-  { month: "Feb", revenue: 180 },
-  { month: "Mar", revenue: 150 },
-  { month: "Apr", revenue: 220 },
-]
-
-export function ChartBase() {
+function ChartDirectory() {
   return (
-    <ChartContainer config={{ revenue: { color: "var(--bh-chart-1)", label: "Revenue" } }}>
-      <LineChart data={data}>
-        <XAxis dataKey="month" tickLine={false} axisLine={false} />
-        <YAxis tickLine={false} axisLine={false} width={32} />
-        <ChartTooltip content={<ChartTooltipContent />} />
-        <Line
-          dataKey="revenue"
-          type="monotone"
-          stroke="var(--color-revenue)"
-          strokeWidth={2}
-          dot={false}
-        />
-      </LineChart>
-    </ChartContainer>
+    <ul className="bh-chart-directory" aria-label="Chart listing">
+      {(Object.keys(chartFamilyLabels) as ChartFamily[]).map(family => {
+        const blockCount = chartBlocks.filter(block => block.family === family).length
+        return (
+          <li key={family}>
+            <a className="bh-chart-directory__link" href={`#${family}-chart`}>
+              <span className="bh-chart-directory__heading">{chartFamilyLabels[family]} Chart <ArrowRightIcon aria-hidden="true" /></span>
+              <span className="bh-chart-directory__description">{chartFamilyDescriptions[family]}</span>
+              <span className="bh-chart-directory__count">{chartExamples[family].length} examples{blockCount > 0 ? ` · ${blockCount} blocks` : ""}</span>
+            </a>
+          </li>
+        )
+      })}
+      <li>
+        <a className="bh-chart-directory__link" href="#chart-blocks">
+          <span className="bh-chart-directory__heading">Blocks <ArrowRightIcon aria-hidden="true" /></span>
+          <span className="bh-chart-directory__description">Ready-made chart cards with metrics, time ranges, and data tables.</span>
+          <span className="bh-chart-directory__count">{chartBlocks.length} blocks</span>
+        </a>
+      </li>
+      <li>
+        <a className="bh-chart-directory__link" href="#chart-components">
+          <span className="bh-chart-directory__heading">Chart components <ArrowRightIcon aria-hidden="true" /></span>
+          <span className="bh-chart-directory__description">Explore tooltips, legends, markers, brushes, and chart states.</span>
+          <span className="bh-chart-directory__count">Shared controls and styles</span>
+        </a>
+      </li>
+    </ul>
   )
-}`
-
-const barCode = `<ChartContainer
-  className="h-[var(--bh-space-17xl-288)]"
-  config={{ revenue: { color: "var(--bh-chart-1)", label: "Revenue" } }}
->
-  <BarChart data={revenueData}>
-    <CartesianGrid vertical={false} />
-    <XAxis dataKey="month" tickLine={false} axisLine={false} />
-    <YAxis tickLine={false} axisLine={false} width={32} />
-    <ChartTooltip content={<ChartTooltipContent />} />
-    <Bar dataKey="revenue" fill="var(--color-revenue)" radius={4} />
-  </BarChart>
-</ChartContainer>`
-
-const areaCode = `<ChartContainer
-  className="h-[var(--bh-space-17xl-288)]"
-  config={{ revenue: { color: "var(--bh-chart-1)", label: "Revenue" } }}
->
-  <AreaChart data={revenueData}>
-    <CartesianGrid vertical={false} />
-    <XAxis dataKey="month" tickLine={false} axisLine={false} />
-    <YAxis tickLine={false} axisLine={false} width={32} />
-    <ChartTooltip content={<ChartTooltipContent />} />
-    <Area
-      dataKey="revenue"
-      type="monotone"
-      fill="var(--color-revenue)"
-      fillOpacity={0.15}
-      stroke="var(--color-revenue)"
-      strokeWidth={2}
-    />
-  </AreaChart>
-</ChartContainer>`
-
-const seriesCode = `// No explicit colors: the config order maps onto the categorical tokens.
-<ChartContainer
-  className="h-[var(--bh-space-17xl-288)]"
-  config={{ direct: { label: "Direct" }, referral: { label: "Referral" } }}
->
-  <BarChart data={channelData}>
-    <CartesianGrid vertical={false} />
-    <XAxis dataKey="month" tickLine={false} axisLine={false} />
-    <YAxis tickLine={false} axisLine={false} width={32} />
-    <ChartTooltip content={<ChartTooltipContent />} />
-    <ChartLegend content={<ChartLegendContent />} />
-    <Bar dataKey="direct" fill="var(--color-direct)" radius={4} />
-    <Bar dataKey="referral" fill="var(--color-referral)" radius={4} />
-  </BarChart>
-</ChartContainer>`
-
-const tooltipCode = `<div className="grid w-full gap-6 xl:grid-cols-2">
-  <ChartContainer
-    className="h-[var(--bh-space-17xl-288)]"
-    config={{ revenue: { color: "var(--bh-chart-1)", label: "Revenue" } }}
-  >
-    <LineChart data={revenueData}>
-      <XAxis dataKey="month" tickLine={false} axisLine={false} />
-      <ChartTooltip content={<ChartTooltipContent />} />
-      <Line
-        dataKey="revenue"
-        type="monotone"
-        stroke="var(--color-revenue)"
-        strokeWidth={2}
-        dot={false}
-      />
-    </LineChart>
-  </ChartContainer>
-
-  <ChartContainer
-    className="h-[var(--bh-space-17xl-288)]"
-    config={{ revenue: { color: "var(--bh-chart-2)", label: "Revenue" } }}
-  >
-    <LineChart data={revenueData}>
-      <XAxis dataKey="month" tickLine={false} axisLine={false} />
-      <ChartTooltip content={<ChartTooltipContent hideLabel />} />
-      <Line
-        dataKey="revenue"
-        type="monotone"
-        stroke="var(--color-revenue)"
-        strokeWidth={2}
-        dot={false}
-      />
-    </LineChart>
-  </ChartContainer>
-</div>`
-
-const colorsCode = `const categoricalData = [
-  { color: "var(--bh-chart-categorical-brand)", name: "Brand", value: 92 },
-  { color: "var(--bh-chart-categorical-success)", name: "Success", value: 78 },
-  { color: "var(--bh-chart-categorical-warning)", name: "Warning", value: 64 },
-  { color: "var(--bh-chart-categorical-danger)", name: "Danger", value: 52 },
-  { color: "var(--bh-chart-categorical-information)", name: "Information", value: 44 },
-  { color: "var(--bh-chart-categorical-purple)", name: "Purple", value: 36 },
-  { color: "var(--bh-chart-categorical-aqua)", name: "Aqua", value: 28 },
-  { color: "var(--bh-chart-categorical-fuchsia)", name: "Fuchsia", value: 20 },
-]
-
-<ChartContainer className="h-[var(--bh-space-17xl-288)]">
-  <BarChart data={categoricalData}>
-    <CartesianGrid vertical={false} />
-    <XAxis dataKey="name" tickLine={false} axisLine={false} />
-    <YAxis tickLine={false} axisLine={false} width={32} />
-    <ChartTooltip content={<ChartTooltipContent hideLabel />} />
-    <Bar dataKey="value" radius={4}>
-      {categoricalData.map((entry) => (
-        <Cell key={entry.name} fill={entry.color} />
-      ))}
-    </Bar>
-  </BarChart>
-</ChartContainer>`
-
-const rtlCode = `const rtlData = [
-  { month: "يناير", revenue: 120 },
-  { month: "فبراير", revenue: 180 },
-  { month: "مارس", revenue: 150 },
-  { month: "أبريل", revenue: 220 },
-]
-
-<div dir="rtl" className="w-full min-w-0">
-  <ChartContainer
-    className="h-[var(--bh-space-17xl-288)]"
-    config={{ revenue: { color: "var(--bh-chart-1)", label: "الإيراد" } }}
-  >
-    <BarChart data={rtlData}>
-      <CartesianGrid vertical={false} />
-      <XAxis dataKey="month" tickLine={false} axisLine={false} reversed />
-      <YAxis orientation="right" tickLine={false} axisLine={false} width={40} />
-      <ChartTooltip content={<ChartTooltipContent />} />
-      <Bar
-        dataKey="revenue"
-        fill="var(--color-revenue)"
-        name="الإيراد"
-        radius={4}
-      />
-    </BarChart>
-  </ChartContainer>
-</div>`
+}
 
 export function ChartPage() {
   return (
-    <ComponentDocPage
-      componentId="chart"
-      title="Chart"
-      description="Recharts wrapper with Banhaten chart tokens: a responsive container, config-driven categorical colors, tokenized tooltip and legend content, line, area, and bar compositions, and RTL-safe axis placement."
-      base={{
-        children: (
-          <div className="w-full min-w-0">
-            <ChartContainer config={revenueConfig}>
-              <LineChart data={revenueData}>
-                <XAxis dataKey="month" tickLine={false} axisLine={false} />
-                <YAxis tickLine={false} axisLine={false} width={32} />
-                <ChartTooltip content={<ChartTooltipContent />} />
-                <Line
-                  dataKey="revenue"
-                  type="monotone"
-                  stroke="var(--color-revenue)"
-                  strokeWidth={2}
-                  dot={false}
-                />
-              </LineChart>
-            </ChartContainer>
-          </div>
-        ),
-        code: baseCode,
-        description:
-          "A single-series line chart in the default container height, with the tokenized tooltip attached. Every alternative below varies one axis of this component.",
-      }}
-      alternatives={chartAlternatives}
-    />
+    <section id="chart" className="bh-chart-page">
+      <ComponentPageHeader title="Charts" description="Eight chart families and 18 ready-made blocks, built with Banhaten colors, typography, spacing, and interactive legends and tooltips." />
+      <p className="bh-chart-page__intro">
+        Adapted from <a href="https://evilcharts.com/docs/echarts/area-chart/blocks" target="_blank" rel="noreferrer">EvilCharts</a>, powered by Apache ECharts. Change the site theme or typography to see every chart follow your tokens. Colored glows are removed. All preview data is illustrative.
+      </p>
+      <DocsAnchorNav items={[
+        { href: "#chart-directory", label: "Browse charts" },
+        { href: "#chart-preview", label: "Preview" },
+        { href: "#chart-rtl", label: "RTL" },
+        { href: "#chart-installation", label: "Installation" },
+        { href: "#chart-api", label: "API reference" },
+      ]} />
+      <DocsSection id="chart-directory" title="Browse charts" description="Choose a chart family for its full collection of examples, or explore ready-made blocks and shared chart components.">
+        <ChartDirectory />
+      </DocsSection>
+      <DocsSection id="chart-preview" title="Overview" description="A complete latency block with four percentile series, a time range, and the data behind the chart.">
+        <DocsExampleCard id="chart-base-card" title="Latency percentiles" description="Hover for values, toggle a series, or inspect the data table." code={'import { ChartBlock } from "@/components/ui/chart-block"\n\nexport function Example() {\n  return <ChartBlock block="latency" />\n}'}>
+          <ChartBlock block="latency" />
+        </DocsExampleCard>
+      </DocsSection>
+      <DocsSection id="chart-rtl" title="Right to left" description="Inherited direction mirrors Cartesian axes. Text follows the selected Banhaten Arabic and English fonts; flow diagrams preserve the direction defined by the data.">
+        <DocsExampleCard id="chart-rtl-card" title="Arabic monthly revenue" description="The first category begins on the right, with the value axis on the right edge." code={'import { DataChart } from "@/components/ui/data-chart"\n\nexport function Example() {\n  return <DataChart dir="rtl" label="الإيرادات الشهرية" spec={{\n    family: "bar",\n    data: [{ name: "يناير", value: 120 }, { name: "فبراير", value: 180 }, { name: "مارس", value: 150 }, { name: "أبريل", value: 220 }],\n    series: [{ key: "value", label: "الإيرادات" }]\n  }} />\n}'}>
+          <DataChart dir="rtl" label="الإيرادات الشهرية" spec={{ family: "bar", data: [{ name: "يناير", value: 120 }, { name: "فبراير", value: 180 }, { name: "مارس", value: 150 }, { name: "أبريل", value: 220 }], series: [{ key: "value", label: "الإيرادات" }] }} />
+        </DocsExampleCard>
+      </DocsSection>
+      <RegistryComponentDocs componentId="chart" showNav={false} omitSections={["preview", "examples", "visualReference"]} />
+    </section>
   )
 }
 
-const chartAlternatives: DocAlternative[] = [
-  {
-    id: "bar",
-    title: "Bar chart",
-    description:
-      "The same container and tooltip around a bar series. The cartesian grid picks up the subtle border token automatically.",
-    code: barCode,
-    children: (
-      <div className="w-full min-w-0">
-        <ChartContainer
-          className="h-[var(--bh-space-17xl-288)]"
-          config={revenueConfig}
-        >
-          <BarChart data={revenueData}>
-            <CartesianGrid vertical={false} />
-            <XAxis dataKey="month" tickLine={false} axisLine={false} />
-            <YAxis tickLine={false} axisLine={false} width={32} />
-            <ChartTooltip content={<ChartTooltipContent />} />
-            <Bar dataKey="revenue" fill="var(--color-revenue)" radius={4} />
-          </BarChart>
-        </ChartContainer>
-      </div>
-    ),
-  },
-  {
-    id: "area",
-    title: "Area chart",
-    description:
-      "An area series reusing the same `--color-revenue` variable for both stroke and fill, so a single config entry controls the whole mark.",
-    code: areaCode,
-    children: (
-      <div className="w-full min-w-0">
-        <ChartContainer
-          className="h-[var(--bh-space-17xl-288)]"
-          config={revenueConfig}
-        >
-          <AreaChart data={revenueData}>
-            <CartesianGrid vertical={false} />
-            <XAxis dataKey="month" tickLine={false} axisLine={false} />
-            <YAxis tickLine={false} axisLine={false} width={32} />
-            <ChartTooltip content={<ChartTooltipContent />} />
-            <Area
-              dataKey="revenue"
-              type="monotone"
-              fill="var(--color-revenue)"
-              fillOpacity={0.15}
-              stroke="var(--color-revenue)"
-              strokeWidth={2}
-            />
-          </AreaChart>
-        </ChartContainer>
-      </div>
-    ),
-  },
-  {
-    id: "multi-series",
-    title: "Multiple series and legend",
-    description:
-      "A config entry with no explicit color falls back to the categorical token at its position, so two series stay distinguishable without hand-picked hex values. `ChartLegendContent` renders the tokenized key.",
-    code: seriesCode,
-    children: (
-      <div className="w-full min-w-0">
-        <ChartContainer
-          className="h-[var(--bh-space-17xl-288)]"
-          config={channelConfig}
-        >
-          <BarChart data={channelData}>
-            <CartesianGrid vertical={false} />
-            <XAxis dataKey="month" tickLine={false} axisLine={false} />
-            <YAxis tickLine={false} axisLine={false} width={32} />
-            <ChartTooltip content={<ChartTooltipContent />} />
-            <ChartLegend content={<ChartLegendContent />} />
-            <Bar dataKey="direct" fill="var(--color-direct)" radius={4} />
-            <Bar dataKey="referral" fill="var(--color-referral)" radius={4} />
-          </BarChart>
-        </ChartContainer>
-      </div>
-    ),
-  },
-  {
-    id: "tooltip",
-    title: "Tooltip content",
-    description:
-      "`ChartTooltipContent` renders the popover surface, the series swatch, and the value. `hideLabel` drops the category heading when the axis already carries it.",
-    code: tooltipCode,
-    children: (
-      <div className="grid w-full min-w-0 gap-6 xl:grid-cols-2">
-        <ChartContainer
-          className="h-[var(--bh-space-17xl-288)]"
-          config={revenueConfig}
-        >
-          <LineChart data={revenueData}>
-            <XAxis dataKey="month" tickLine={false} axisLine={false} />
-            <ChartTooltip content={<ChartTooltipContent />} />
-            <Line
-              dataKey="revenue"
-              type="monotone"
-              stroke="var(--color-revenue)"
-              strokeWidth={2}
-              dot={false}
-            />
-          </LineChart>
-        </ChartContainer>
+export function ChartFamilyPage({ family }: { family: ChartFamily }) {
+  const id = `${family}-chart`
+  const label = chartFamilyLabels[family]
+  const blockCount = chartBlocks.filter(block => block.family === family).length
+  return (
+    <section id={id} className="bh-chart-page">
+      <ComponentPageHeader title={`${label} Chart`} description={chartFamilyDescriptions[family]} />
+      <DocsAnchorNav items={[
+        { href: "#chart", label: "All charts" },
+        { href: `#${id}-examples`, label: "Examples" },
+        ...(blockCount > 0 ? [{ href: `#${id}-blocks`, label: "Blocks" }] : []),
+        { href: "#chart-components", label: "Chart components" },
+        { href: "#chart-installation", label: "Installation" },
+      ]} />
+      <DocsSection id={`${id}-examples`} title="Examples" description="Every example includes a live preview and copyable code. Colors, typography, and spacing follow your Banhaten theme.">
+        <ChartGallery family={family} idPrefix={`${id}-example`} />
+      </DocsSection>
+      {blockCount > 0 && (
+        <DocsSection id={`${id}-blocks`} title={`${label} chart blocks`} description="Complete chart cards with illustrative data, ready to use in your own layouts.">
+          <ChartBlockGallery family={family} idPrefix={`${id}-block`} />
+        </DocsSection>
+      )}
+    </section>
+  )
+}
 
-        <ChartContainer
-          className="h-[var(--bh-space-17xl-288)]"
-          config={{ revenue: { color: "var(--bh-chart-2)", label: "Revenue" } }}
-        >
-          <LineChart data={revenueData}>
-            <XAxis dataKey="month" tickLine={false} axisLine={false} />
-            <ChartTooltip content={<ChartTooltipContent hideLabel />} />
-            <Line
-              dataKey="revenue"
-              type="monotone"
-              stroke="var(--color-revenue)"
-              strokeWidth={2}
-              dot={false}
-            />
-          </LineChart>
-        </ChartContainer>
-      </div>
-    ),
-  },
-  {
-    id: "colors",
-    title: "Categorical palette",
-    description:
-      "All eight `--bh-chart-categorical-*` tokens in the order the container assigns them, applied per bar with Recharts `Cell`.",
-    code: colorsCode,
-    children: (
-      <div className="w-full min-w-0">
-        <ChartContainer className="h-[var(--bh-space-17xl-288)]">
-          <BarChart data={categoricalData}>
-            <CartesianGrid vertical={false} />
-            <XAxis dataKey="name" tickLine={false} axisLine={false} />
-            <YAxis tickLine={false} axisLine={false} width={32} />
-            <ChartTooltip content={<ChartTooltipContent hideLabel />} />
-            <Bar dataKey="value" radius={4}>
-              {categoricalData.map((entry) => (
-                <Cell key={entry.name} fill={entry.color} />
-              ))}
-            </Bar>
-          </BarChart>
-        </ChartContainer>
-      </div>
-    ),
-  },
-  {
-    id: "rtl",
-    title: "RTL",
-    description:
-      "Arabic series and category keys with a reversed category axis and the value axis moved to the right, so the chart reads from the right edge inward.",
-    code: rtlCode,
-    children: (
-      <div dir="rtl" className="w-full min-w-0">
-        <ChartContainer
-          className="h-[var(--bh-space-17xl-288)]"
-          config={rtlConfig}
-        >
-          <BarChart data={rtlData}>
-            <CartesianGrid vertical={false} />
-            <XAxis dataKey="month" tickLine={false} axisLine={false} reversed />
-            <YAxis
-              orientation="right"
-              tickLine={false}
-              axisLine={false}
-              width={40}
-            />
-            <ChartTooltip content={<ChartTooltipContent />} />
-            <Bar
-              dataKey="revenue"
-              fill="var(--color-revenue)"
-              name="الإيراد"
-              radius={4}
-            />
-          </BarChart>
-        </ChartContainer>
-      </div>
-    ),
-  },
-]
+export function ChartBlocksPage() {
+  return (
+    <section id="chart-blocks" className="bh-chart-page">
+      <ComponentPageHeader title="Chart blocks" description="All 18 ready-made blocks, including trends, comparisons, progress rings, and flow diagrams." />
+      <DocsAnchorNav items={[
+        { href: "#chart", label: "All charts" },
+        { href: "#chart-blocks-gallery", label: "Blocks" },
+        { href: "#chart-components", label: "Chart components" },
+        { href: "#chart-installation", label: "Installation" },
+      ]} />
+      <DocsSection id="chart-blocks-gallery" title="Ready-made blocks" description="Browse the full collection or filter by chart family. Each block includes its own illustrative data and copyable usage code.">
+        <ChartBlockGallery />
+      </DocsSection>
+    </section>
+  )
+}
+
+export function ChartComponentsPage() {
+  return (
+    <section id="chart-components" className="bh-chart-page">
+      <ComponentPageHeader title="Chart components" description="Configure the shared tooltips, legends, point markers, curves, and brushes used throughout the chart collection." />
+      <DocsAnchorNav items={[
+        { href: "#chart", label: "All charts" },
+        { href: "#chart-components-preview", label: "Interactive styles" },
+        { href: "#chart-components-loading", label: "Loading" },
+        { href: "#chart-components-empty", label: "Empty" },
+        { href: "#chart-api", label: "API reference" },
+      ]} />
+      <DocsSection id="chart-components-styles" title="Interactive styles and states" description="Choose your styles, interact with the chart, and copy the updated code. Every option uses Banhaten tokens.">
+        <ChartControlsGallery />
+      </DocsSection>
+    </section>
+  )
+}
