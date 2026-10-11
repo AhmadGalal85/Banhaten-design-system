@@ -60,6 +60,15 @@ const CarouselComponentPage = React.lazy(async () => ({
 const ChartComponentPage = React.lazy(async () => ({
   default: (await import("../pages/ChartPage")).ChartPage,
 }))
+const ChartFamilyPage = React.lazy(async () => ({
+  default: (await import("../pages/ChartPage")).ChartFamilyPage,
+}))
+const ChartBlocksPage = React.lazy(async () => ({
+  default: (await import("../pages/ChartPage")).ChartBlocksPage,
+}))
+const ChartComponentsPage = React.lazy(async () => ({
+  default: (await import("../pages/ChartPage")).ChartComponentsPage,
+}))
 const CheckboxComponentPage = React.lazy(async () => ({
   default: (await import("../pages/CheckboxPage")).CheckboxPage,
 }))
@@ -305,6 +314,16 @@ const staticPageRoutes = {
   ),
   carousel: () => <CarouselComponentPage />,
   chart: () => <ChartComponentPage />,
+  "area-chart": () => <ChartFamilyPage key="area" family="area" />,
+  "line-chart": () => <ChartFamilyPage key="line" family="line" />,
+  "bar-chart": () => <ChartFamilyPage key="bar" family="bar" />,
+  "composed-chart": () => <ChartFamilyPage key="composed" family="composed" />,
+  "radar-chart": () => <ChartFamilyPage key="radar" family="radar" />,
+  "pie-chart": () => <ChartFamilyPage key="pie" family="pie" />,
+  "radial-chart": () => <ChartFamilyPage key="radial" family="radial" />,
+  "sankey-chart": () => <ChartFamilyPage key="sankey" family="sankey" />,
+  "chart-blocks": () => <ChartBlocksPage />,
+  "chart-components": () => <ChartComponentsPage />,
   "aspect-ratio": () => <AspectRatioComponentPage />,
   "button-group": ({ direction, tokens }) => (
     <ButtonGroupComponentPage direction={direction} tokens={tokens} />
