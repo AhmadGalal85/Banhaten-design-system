@@ -1,10 +1,4 @@
-import { Line, LineChart, XAxis, YAxis } from "recharts"
-
-import {
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
-} from "@/components/ui/chart"
+import { DataChart } from "@/components/ui/data-chart"
 
 const data = [
   { month: "Jan", revenue: 120 },
@@ -15,19 +9,10 @@ const data = [
 
 export function ChartDemo() {
   return (
-    <ChartContainer config={{ revenue: { color: "var(--bh-chart-1)" } }}>
-      <LineChart data={data}>
-        <XAxis dataKey="month" tickLine={false} axisLine={false} />
-        <YAxis tickLine={false} axisLine={false} width={32} />
-        <ChartTooltip content={<ChartTooltipContent />} />
-        <Line
-          dataKey="revenue"
-          type="monotone"
-          stroke="var(--color-revenue)"
-          strokeWidth="var(--bh-icon-stroke-200)"
-          dot={false}
-        />
-      </LineChart>
-    </ChartContainer>
+    <DataChart
+      label="Monthly revenue"
+      description="Illustrative revenue from January through April."
+      spec={{ family: "area", data, categoryKey: "month", variant: "gradient", series: [{ key: "revenue", label: "Revenue" }], legend: true }}
+    />
   )
 }
