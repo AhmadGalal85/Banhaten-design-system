@@ -42,8 +42,8 @@ import {
   isFullCanvasPage,
   isWideContentPage,
   shouldShowDocsToc,
-  type PlaygroundPage,
 } from "./app/navigation"
+import { DocsOnThisPage } from "./app/docs-on-this-page"
 import { PlaygroundRoute } from "./app/page-router"
 import type {
   ArabicFont,
@@ -778,94 +778,4 @@ function ThemeTile({
       ) : null}
     </button>
   )
-}
-
-type DocsTocItem = {
-  depth: 2 | 3
-  id: string
-  label: string
-}
-
-function DocsOnThisPage({ page }: { page: PlaygroundPage }) {
-  const [items, setItems] = React.useState<DocsTocItem[]>([])
-
-  React.useEffect(() => {
-    const frame = window.requestAnimationFrame(() => {
-      const content = document.querySelector<HTMLElement>("[data-docs-content]")
-
-      if (!content) {
-        setItems([])
-        return
-      }
-
-      const seen = new Set<string>()
-      const nextItems = Array.from(
-        content.querySelectorAll<HTMLElement>("section[id], h2[id], h3[id]")
-      )
-        .map((node) => {
-          if (!node.id || node.id === page || seen.has(node.id)) {
-            return null
-          }
-
-          seen.add(node.id)
-
-          const heading = node.matches("h2,h3")
-            ? node
-            : node.querySelector<HTMLElement>("h2,h3")
-          const label = heading?.textContent?.trim() || titleFromId(node.id)
-
-          if (!label) {
-            return null
-          }
-
-          return {
-            depth: heading?.tagName === "H3" ? 3 : 2,
-            id: node.id,
-            label,
-          } satisfies DocsTocItem
-        })
-        .filter((item): item is DocsTocItem => Boolean(item))
-        .slice(0, 12)
-
-      setItems(nextItems)
-    })
-
-    return () => window.cancelAnimationFrame(frame)
-  }, [page])
-
-  if (items.length === 0) {
-    return null
-  }
-
-  return (
-    <aside className="hidden border-s border-border px-6 py-10 xl:block">
-      <div className="sticky top-24 grid gap-3 text-sm">
-        <p className="font-medium">On This Page</p>
-        <nav className="grid gap-2">
-          {items.map((item) => (
-            <a
-              key={item.id}
-              className={
-                item.depth === 3
-                  ? "ms-3 block truncate text-xs text-muted-foreground transition-colors hover:text-foreground"
-                  : "block truncate text-xs text-muted-foreground transition-colors hover:text-foreground"
-              }
-              href={`#${item.id}`}
-              title={item.label}
-            >
-              {item.label}
-            </a>
-          ))}
-        </nav>
-      </div>
-    </aside>
-  )
-}
-
-function titleFromId(id: string) {
-  return id
-    .split("-")
-    .filter(Boolean)
-    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
-    .join(" ")
 }
