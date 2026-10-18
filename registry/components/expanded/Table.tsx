@@ -29,7 +29,7 @@ import {
 import "./table.css";
 
 export type TableDirection = "ltr" | "rtl";
-export type TableSize = "sm" | "lg";
+export type TableSize = "sm" | "lg" | "comfortable";
 export type TableRowState = "default" | "selected" | "disabled";
 export type TableSortDirection = "asc" | "desc";
 export type TableSortValue = string | number | boolean | Date | null | undefined;
@@ -295,7 +295,7 @@ export function Table<Row extends TableRowBase>({
                         onChange={(checked) => toggleRow(row, checked)}
                       />
                     ) : (
-                      renderTableCell(column, row, size)
+                      renderTableCell(column, row, size === "comfortable" ? "lg" : size)
                     )}
                   </td>
                 ))}

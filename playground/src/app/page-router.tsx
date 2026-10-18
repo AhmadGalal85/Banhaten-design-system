@@ -48,6 +48,9 @@ const ButtonComponentPage = React.lazy(async () => ({
 const ButtonGroupComponentPage = React.lazy(async () => ({
   default: (await import("../pages/ButtonGroupPage")).ButtonGroupPage,
 }))
+const AppHeaderComponentPage = React.lazy(async () => ({
+  default: (await import("../pages/AppHeaderPage")).AppHeaderPage,
+}))
 const SegmentedControlComponentPage = React.lazy(async () => ({
   default: (await import("../pages/SegmentedControlPage")).SegmentedControlPage,
 }))
@@ -391,6 +394,7 @@ const staticPageRoutes = {
   "navigation-menu": () => <NavigationMenuComponentPage />,
   sheet: () => <SheetComponentPage />,
   sidebar: () => <SidebarComponentPage />,
+  "app-header": () => <AppHeaderComponentPage />,
   "scroll-area": () => <ScrollAreaComponentPage />,
   resizable: () => <ResizableComponentPage />,
   skeleton: () => <SkeletonComponentPage />,

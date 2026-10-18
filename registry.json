@@ -1043,6 +1043,26 @@
       ]
     },
     {
+      "name": "app-header",
+      "type": "registry:component",
+      "title": "App Header",
+      "description": "Workspace bar above page content with a flexible location region, a search landmark, and flush icon or text actions that keep their design footprint while exposing 40px pointer targets.",
+      "author": "Ahmad Galal",
+      "registryDependencies": [
+        "base"
+      ],
+      "dependencies": [
+        "@radix-ui/react-slot@^1.2.3"
+      ],
+      "files": [
+        {
+          "path": "registry/components/app-header.tsx",
+          "type": "registry:component",
+          "target": "@ui/app-header.tsx"
+        }
+      ]
+    },
+    {
       "name": "navigation-menu",
       "type": "registry:component",
       "title": "Navigation Menu",
@@ -1447,7 +1467,7 @@
       "name": "breadcrumbs",
       "type": "registry:block",
       "title": "Breadcrumbs",
-      "description": "Expanded breadcrumbs navigation with default, raised, icon, overflow, separator, and RTL variants.",
+      "description": "Expanded breadcrumbs navigation with default, raised, icon, overflow, separator, small, and RTL variants.",
       "author": "Ahmad Galal",
       "registryDependencies": [
         "base"

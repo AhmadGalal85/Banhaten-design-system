@@ -954,6 +954,15 @@ export const staticPageDefinitions = [
     label: "Sidebar",
   },
   {
+    aliases: ["appheader", "app-bar", "top-bar", "topbar", "workspace-bar", "header-bar"],
+    group: "Components",
+    href: "#app-header",
+    icon: LayersIcon,
+    id: "app-header",
+    kind: "component",
+    label: "App Header",
+  },
+  {
     aliases: ["scroll", "scrollarea", "scroll-panel"],
     group: "Components",
     href: "#scroll-area",

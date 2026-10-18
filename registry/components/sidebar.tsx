@@ -23,10 +23,13 @@ import {
 } from "@/components/ui/tooltip"
 import { cn } from "@/lib/utils"
 
+type SidebarSize = "default" | "comfortable"
+
 type SidebarContextValue = {
   collapsed: boolean
   dir?: "ltr" | "rtl"
   setCollapsed: (collapsed: boolean) => void
+  size: SidebarSize
   toggle: () => void
 }
 
@@ -35,6 +38,7 @@ type SidebarProviderProps = React.ComponentProps<"div"> & {
   defaultCollapsed?: boolean
   dir?: "ltr" | "rtl"
   onCollapsedChange?: (collapsed: boolean) => void
+  size?: SidebarSize
 }
 type SidebarProps = React.ComponentProps<"aside"> & {
   side?: "start" | "end"
@@ -46,10 +50,11 @@ type SidebarHeaderActionProps = React.ComponentProps<"button"> & {
 type SidebarHeaderBrandProps = React.ComponentProps<"div"> & {
   brand?: React.ReactNode
   collapseAction?: React.ReactNode | false
-  logo?: React.ReactNode
+  logo?: React.ReactNode | false
   onSearchClick?: React.MouseEventHandler<HTMLButtonElement>
   searchAction?: React.ReactNode | false
   searchLabel?: string
+  subtitle?: React.ReactNode
 }
 type SidebarWorkspaceVariant = "actions" | "card"
 type SidebarHeaderWorkspaceSwitchProps = React.ComponentProps<"div"> & {
@@ -64,13 +69,16 @@ type SidebarHeaderWorkspaceSwitchProps = React.ComponentProps<"div"> & {
   variant?: SidebarWorkspaceVariant
   workspaceLabel?: string
 }
+type SidebarFooterProps = SidebarSectionProps & {
+  divider?: boolean
+}
 type SidebarFooterUserProps = React.ComponentProps<"button"> & {
-  avatar?: React.ReactNode
+  avatar?: React.ReactNode | false
   name?: React.ReactNode
   showIdentityPreview?: boolean
   supportText?: React.ReactNode
-  trailingIcon?: React.ReactNode
-  variant?: "default" | "supporting-text"
+  trailingIcon?: React.ReactNode | false
+  variant?: "default" | "supporting-text" | "card"
 }
 type SidebarGroupLabelProps = React.ComponentProps<"div"> & {
   actions?: React.ReactNode
@@ -136,6 +144,7 @@ function SidebarProvider({
   defaultCollapsed = false,
   dir,
   onCollapsedChange,
+  size = "default",
   ...props
 }: SidebarProviderProps) {
   const [uncontrolledCollapsed, setUncontrolledCollapsed] =
@@ -158,9 +167,10 @@ function SidebarProvider({
       collapsed: resolvedCollapsed,
       dir,
       setCollapsed,
+      size,
       toggle: () => setCollapsed(!resolvedCollapsed),
     }),
-    [dir, resolvedCollapsed, setCollapsed]
+    [dir, resolvedCollapsed, setCollapsed, size]
   )
 
   return (
@@ -168,6 +178,7 @@ function SidebarProvider({
       <TooltipProvider delayDuration={0}>
         <div
           data-collapsed={resolvedCollapsed ? "true" : "false"}
+          data-size={size}
           data-slot="sidebar-provider"
           dir={dir}
           className={cn("relative min-w-0", className)}
@@ -188,6 +199,7 @@ const Sidebar = React.forwardRef<HTMLElement, SidebarProps>(function Sidebar(
   const context = React.useContext(SidebarContext)
   const collapsed = context?.collapsed ?? false
   const dir = context?.dir
+  const size = context?.size ?? "default"
   const [overflowVisible, setOverflowVisible] = React.useState(collapsed)
   const previousCollapsed = React.useRef(collapsed)
 
@@ -213,6 +225,7 @@ const Sidebar = React.forwardRef<HTMLElement, SidebarProps>(function Sidebar(
       data-collapsed={collapsed ? "true" : "false"}
       data-overflow-visible={overflowVisible ? "true" : "false"}
       data-side={side}
+      data-size={size}
       data-slot="sidebar"
       dir={dir}
       ref={ref}
@@ -247,6 +260,7 @@ function SidebarHeader({ className, ...props }: SidebarSectionProps) {
       className={cn(
         "flex shrink-0 flex-col items-center gap-[var(--bh-space-lg-10)] overflow-hidden bg-[var(--bh-sidebar-bg)] p-[var(--bh-sidebar-padding)] transition-[padding] duration-[var(--bh-sidebar-motion-duration)] ease-[var(--bh-sidebar-motion-easing)] motion-reduce:transition-none",
         "group-data-[collapsed=true]/sidebar:px-[var(--bh-space-xs-4)] group-data-[collapsed=true]/sidebar:py-[var(--bh-space-md-8)]",
+        "group-data-[size=comfortable]/sidebar:group-data-[collapsed=false]/sidebar:px-[var(--bh-sidebar-comfortable-padding)] group-data-[size=comfortable]/sidebar:group-data-[collapsed=false]/sidebar:pb-[var(--bh-space-none)] group-data-[size=comfortable]/sidebar:group-data-[collapsed=false]/sidebar:pt-[var(--bh-sidebar-comfortable-padding)]",
         className
       )}
       {...props}
@@ -286,7 +300,10 @@ const SidebarHeaderAction = React.forwardRef<
   )
 })
 
-/** Brand header with optional search and collapse actions; actions disappear on the icon rail. */
+/**
+ * Brand header with optional search and collapse actions; actions disappear on the icon rail.
+ * Pass logo={false} for a text-only brand and subtitle for a stacked product or module line.
+ */
 function SidebarHeaderBrand({
   brand = "Banhaten",
   className,
@@ -295,17 +312,39 @@ function SidebarHeaderBrand({
   onSearchClick,
   searchAction,
   searchLabel = "Search",
+  subtitle,
   ...props
 }: SidebarHeaderBrandProps) {
   const { collapsed } = useSidebarContext()
   const hasCollapseAction = collapseAction !== false
+  const showLogo = logo !== false
+  const stacked = subtitle !== undefined && subtitle !== null && subtitle !== false
+
+  const name = (
+    <span
+      aria-hidden={collapsed || undefined}
+      data-slot="sidebar-brand-name"
+      dir="auto"
+      className={cn(
+        "max-w-[calc(var(--bh-sidebar-width)-var(--bh-space-10xl-80))] truncate opacity-[var(--bh-opacity-100)] transition-[max-width,opacity] [transition-duration:0ms,var(--bh-sidebar-motion-duration-content)] [transition-delay:0ms,var(--bh-sidebar-motion-delay-content)] ease-[var(--bh-sidebar-motion-easing)] motion-reduce:transition-none",
+        "text-[length:var(--bh-text-body-xl-semibold-font-size)] font-[var(--bh-text-body-xl-semibold-font-weight)] leading-[var(--bh-text-body-xl-semibold-line-height)] tracking-[var(--bh-text-body-xl-semibold-letter-spacing)]",
+        "group-data-[size=comfortable]/sidebar:group-data-[collapsed=false]/sidebar:text-[length:var(--bh-text-heading-md-semibold-font-size)] group-data-[size=comfortable]/sidebar:group-data-[collapsed=false]/sidebar:font-[var(--bh-text-heading-md-semibold-font-weight)] group-data-[size=comfortable]/sidebar:group-data-[collapsed=false]/sidebar:leading-[var(--bh-text-heading-md-semibold-line-height)] group-data-[size=comfortable]/sidebar:group-data-[collapsed=false]/sidebar:tracking-[var(--bh-text-heading-md-semibold-letter-spacing)]",
+        collapsed &&
+          "pointer-events-none max-w-0 opacity-[var(--bh-opacity-0)] [transition-delay:var(--bh-sidebar-motion-duration-content),0ms]"
+      )}
+    >
+      {brand}
+    </span>
+  )
 
   return (
     <div
       data-collapsed={collapsed ? "true" : "false"}
       data-slot="sidebar-header-brand"
+      data-stacked={stacked ? "true" : "false"}
       className={cn(
         "relative h-[var(--bh-sidebar-brand-height)] w-full transition-[width,height] duration-[var(--bh-sidebar-motion-duration)] ease-[var(--bh-sidebar-motion-easing)] motion-reduce:transition-none",
+        stacked && !collapsed && "h-auto",
         collapsed && hasCollapseAction &&
           "h-[calc(var(--bh-sidebar-header-action-size)+var(--bh-space-sm-6)+var(--bh-sidebar-header-action-size))] w-[var(--bh-sidebar-compact-control-size)]",
         collapsed && !hasCollapseAction &&
@@ -318,35 +357,48 @@ function SidebarHeaderBrand({
         data-slot="sidebar-brand-content"
         className={cn(
           "absolute start-[var(--bh-space-sm-6)] top-[var(--bh-space-xs-4)] flex min-w-0 items-center gap-[var(--bh-space-md-8)] transition-[inset-inline-start,top,gap] duration-[var(--bh-sidebar-motion-duration)] ease-[var(--bh-sidebar-motion-easing)] motion-reduce:transition-none",
+          stacked && !collapsed &&
+            "static items-start px-[var(--bh-space-sm-6)] py-[var(--bh-space-xs-4)] group-data-[size=comfortable]/sidebar:p-[var(--bh-sidebar-comfortable-brand-padding)]",
           collapsed && "start-[var(--bh-space-xs-4)] top-0 gap-0"
         )}
       >
-        <span
-          data-slot="sidebar-brand-logo"
-          className="inline-flex size-[var(--bh-sidebar-header-action-size)] shrink-0 items-center justify-center overflow-hidden rounded-[var(--bh-radius-full)] [&>*]:size-full"
-        >
-          {logo ?? (
-            <span className="inline-flex size-full items-center justify-center bg-[var(--bh-bg-brand-default)] text-[var(--bh-content-on-brand)]">
-              <SparklesIcon
-                aria-hidden="true"
-                className="size-[var(--bh-sidebar-icon-size)]"
-              />
+        {showLogo ? (
+          <span
+            data-slot="sidebar-brand-logo"
+            className="inline-flex size-[var(--bh-sidebar-header-action-size)] shrink-0 items-center justify-center overflow-hidden rounded-[var(--bh-radius-full)] [&>*]:size-full"
+          >
+            {logo ?? (
+              <span className="inline-flex size-full items-center justify-center bg-[var(--bh-bg-brand-default)] text-[var(--bh-content-on-brand)]">
+                <SparklesIcon
+                  aria-hidden="true"
+                  className="size-[var(--bh-sidebar-icon-size)]"
+                />
+              </span>
+            )}
+          </span>
+        ) : null}
+        {stacked ? (
+          <span
+            aria-hidden={collapsed || undefined}
+            data-slot="sidebar-brand-text"
+            className={cn(
+              "flex min-w-0 flex-col gap-[var(--bh-space-xs-4)] opacity-[var(--bh-opacity-100)] transition-[max-width,opacity] [transition-duration:0ms,var(--bh-sidebar-motion-duration-content)] [transition-delay:0ms,var(--bh-sidebar-motion-delay-content)] ease-[var(--bh-sidebar-motion-easing)] motion-reduce:transition-none",
+              collapsed &&
+                "pointer-events-none max-w-0 overflow-hidden opacity-[var(--bh-opacity-0)] [transition-delay:var(--bh-sidebar-motion-duration-content),0ms]"
+            )}
+          >
+            {name}
+            <span
+              data-slot="sidebar-brand-subtitle"
+              dir="auto"
+              className="max-w-[calc(var(--bh-sidebar-width)-var(--bh-space-10xl-80))] truncate text-[length:var(--bh-text-body-sm-regular-font-size)] font-[var(--bh-text-body-sm-regular-font-weight)] leading-[var(--bh-text-body-sm-regular-line-height)] tracking-[var(--bh-text-body-sm-regular-letter-spacing)] text-[var(--bh-content-subtle)]"
+            >
+              {subtitle}
             </span>
-          )}
-        </span>
-        <span
-          aria-hidden={collapsed || undefined}
-          data-slot="sidebar-brand-name"
-          dir="auto"
-          className={cn(
-            "max-w-[calc(var(--bh-sidebar-width)-var(--bh-space-10xl-80))] truncate opacity-[var(--bh-opacity-100)] transition-[max-width,opacity] [transition-duration:0ms,var(--bh-sidebar-motion-duration-content)] [transition-delay:0ms,var(--bh-sidebar-motion-delay-content)] ease-[var(--bh-sidebar-motion-easing)] motion-reduce:transition-none",
-            "text-[length:var(--bh-text-body-xl-semibold-font-size)] font-[var(--bh-text-body-xl-semibold-font-weight)] leading-[var(--bh-text-body-xl-semibold-line-height)] tracking-[var(--bh-text-body-xl-semibold-letter-spacing)]",
-            collapsed &&
-              "pointer-events-none max-w-0 opacity-[var(--bh-opacity-0)] [transition-delay:var(--bh-sidebar-motion-duration-content),0ms]"
-          )}
-        >
-          {brand}
-        </span>
+          </span>
+        ) : (
+          name
+        )}
       </span>
 
       {searchAction !== false || hasCollapseAction ? (
@@ -584,6 +636,7 @@ function SidebarBody({ className, ...props }: SidebarSectionProps) {
       className={cn(
         "min-h-0 flex-1 overflow-auto px-[var(--bh-space-xl-12)] py-0 transition-[padding] duration-[var(--bh-sidebar-motion-duration)] ease-[var(--bh-sidebar-motion-easing)] motion-reduce:transition-none",
         "group-data-[collapsed=true]/sidebar:px-0",
+        "group-data-[size=comfortable]/sidebar:group-data-[collapsed=false]/sidebar:flex group-data-[size=comfortable]/sidebar:group-data-[collapsed=false]/sidebar:flex-col group-data-[size=comfortable]/sidebar:group-data-[collapsed=false]/sidebar:gap-[var(--bh-sidebar-comfortable-section-gap)] group-data-[size=comfortable]/sidebar:group-data-[collapsed=false]/sidebar:px-[var(--bh-sidebar-comfortable-padding)] group-data-[size=comfortable]/sidebar:group-data-[collapsed=false]/sidebar:pt-[var(--bh-sidebar-comfortable-section-gap)]",
         className
       )}
       {...props}
@@ -591,14 +644,17 @@ function SidebarBody({ className, ...props }: SidebarSectionProps) {
   )
 }
 
-/** Bottom-pinned footer with the matching expanded and collapsed padding. */
-function SidebarFooter({ className, ...props }: SidebarSectionProps) {
+/** Bottom-pinned footer with the matching expanded and collapsed padding; divider={false} drops the top rule. */
+function SidebarFooter({ className, divider = true, ...props }: SidebarFooterProps) {
   return (
     <div
+      data-divider={divider ? "true" : "false"}
       data-slot="sidebar-footer"
       className={cn(
-        "mt-auto shrink-0 border-t border-[var(--bh-sidebar-border)] bg-[var(--bh-sidebar-bg)] px-[var(--bh-sidebar-padding)] py-[var(--bh-space-md-8)] transition-[padding] duration-[var(--bh-sidebar-motion-duration)] ease-[var(--bh-sidebar-motion-easing)] motion-reduce:transition-none",
+        "mt-auto shrink-0 bg-[var(--bh-sidebar-bg)] px-[var(--bh-sidebar-padding)] py-[var(--bh-space-md-8)] transition-[padding] duration-[var(--bh-sidebar-motion-duration)] ease-[var(--bh-sidebar-motion-easing)] motion-reduce:transition-none",
+        divider && "border-t border-[var(--bh-sidebar-border)]",
         "group-data-[collapsed=true]/sidebar:p-[var(--bh-space-xs-4)]",
+        "group-data-[size=comfortable]/sidebar:group-data-[collapsed=false]/sidebar:p-[var(--bh-sidebar-comfortable-padding)] group-data-[size=comfortable]/sidebar:group-data-[collapsed=false]/sidebar:pt-[var(--bh-sidebar-comfortable-section-gap)]",
         className
       )}
       {...props}
@@ -626,7 +682,16 @@ const SidebarFooterUser = React.forwardRef<
   ref
 ) {
   const { collapsed } = useSidebarContext()
+  const card = variant === "card"
   const supporting = variant === "supporting-text"
+  const showSupport = supporting || card
+  // The card treatment is text-only unless an avatar or trailing icon is passed;
+  // the collapsed rail always keeps a glyph so the control stays visible.
+  const showAvatar =
+    collapsed || (avatar !== false && (!card || (avatar !== undefined && avatar !== null)))
+  const showTrailing =
+    trailingIcon !== false &&
+    (!card || (trailingIcon !== undefined && trailingIcon !== null))
   const resolvedLabel =
     ariaLabel ?? (typeof name === "string" ? name : "Open user menu")
 
@@ -640,12 +705,14 @@ const SidebarFooterUser = React.forwardRef<
       type={type}
       className={cn(
         "group/footer-user relative flex w-full items-center rounded-[var(--bh-radius-lg-8)] text-start outline-none transition-[width,height,gap,padding,border-radius,background-color,border-color,box-shadow] duration-[var(--bh-sidebar-motion-duration)] ease-[var(--bh-sidebar-motion-easing)] motion-reduce:transition-none",
-        supporting
-          ? "h-[var(--bh-space-8xl-48)] gap-[var(--bh-space-xs-4)] p-[var(--bh-space-sm-6)] hover:bg-[var(--bh-interactive-ghost-hover)]"
-          : "h-[var(--bh-sidebar-item-height-collapsed)] gap-[var(--bh-space-xs-4)] border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-default)] px-[var(--bh-space-sm-6)] py-[var(--bh-space-md-8)] hover:bg-[var(--bh-bg-default-hover)]",
+        card
+          ? "gap-[var(--bh-space-xs-4)] bg-[var(--bh-sidebar-user-card-bg)] p-[var(--bh-space-md-8)] hover:bg-[var(--bh-sidebar-user-card-bg-hover)]"
+          : supporting
+            ? "h-[var(--bh-space-8xl-48)] gap-[var(--bh-space-xs-4)] p-[var(--bh-space-sm-6)] hover:bg-[var(--bh-interactive-ghost-hover)]"
+            : "h-[var(--bh-sidebar-item-height-collapsed)] gap-[var(--bh-space-xs-4)] border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-default)] px-[var(--bh-space-sm-6)] py-[var(--bh-space-md-8)] hover:bg-[var(--bh-bg-default-hover)]",
         "focus-visible:border-[length:var(--bh-border-width-strong)] focus-visible:border-[var(--bh-border-focus)] focus-visible:shadow-[var(--elevation-button-focus)]",
         collapsed &&
-          "mx-auto size-[var(--bh-sidebar-compact-control-size)] justify-center gap-0 rounded-[var(--bh-radius-full)] border-0 p-0 hover:bg-[var(--bh-interactive-ghost-hover)]",
+          "mx-auto size-[var(--bh-sidebar-compact-control-size)] justify-center gap-0 rounded-[var(--bh-radius-full)] border-0 bg-[var(--bh-interactive-ghost-default)] p-0 hover:bg-[var(--bh-interactive-ghost-hover)]",
         className
       )}
       {...props}
@@ -654,29 +721,35 @@ const SidebarFooterUser = React.forwardRef<
         data-slot="sidebar-footer-user-content"
         className={cn(
           "flex min-w-0 flex-1 items-center gap-[var(--bh-space-md-8)] overflow-hidden px-[var(--bh-space-xxs-2)] transition-[width,height,gap,padding] duration-[var(--bh-sidebar-motion-duration)] ease-[var(--bh-sidebar-motion-easing)] motion-reduce:transition-none",
+          card && "px-[var(--bh-space-none)]",
           collapsed && "gap-0 p-0"
         )}
       >
-        <span
-          data-slot="sidebar-footer-user-avatar"
-          className={cn(
-            "inline-flex shrink-0 items-center justify-center overflow-hidden rounded-[var(--bh-radius-full)] transition-[width,height,border-radius] duration-[var(--bh-sidebar-motion-duration)] ease-[var(--bh-sidebar-motion-easing)] motion-reduce:transition-none [&>*]:size-full",
-            supporting ? "size-[var(--bh-space-6xl-32)]" : "size-[var(--bh-space-5xl-24)]",
-            collapsed && "size-[var(--bh-sidebar-compact-control-size)]"
-          )}
-        >
-          {avatar ?? (
-            <UserIcon
-              aria-hidden="true"
-              className="size-[var(--bh-sidebar-icon-size)]"
-            />
-          )}
-        </span>
+        {showAvatar ? (
+          <span
+            data-slot="sidebar-footer-user-avatar"
+            className={cn(
+              "inline-flex shrink-0 items-center justify-center overflow-hidden rounded-[var(--bh-radius-full)] transition-[width,height,border-radius] duration-[var(--bh-sidebar-motion-duration)] ease-[var(--bh-sidebar-motion-easing)] motion-reduce:transition-none [&>*]:size-full",
+              supporting || card ? "size-[var(--bh-space-6xl-32)]" : "size-[var(--bh-space-5xl-24)]",
+              collapsed && "size-[var(--bh-sidebar-compact-control-size)]"
+            )}
+          >
+            {avatar === false || avatar === undefined || avatar === null ? (
+              <UserIcon
+                aria-hidden="true"
+                className="size-[var(--bh-sidebar-icon-size)]"
+              />
+            ) : (
+              avatar
+            )}
+          </span>
+        ) : null}
         <span
           aria-hidden={collapsed || undefined}
           data-slot="sidebar-footer-user-text"
           className={cn(
             "flex min-w-0 max-w-[var(--bh-sidebar-width)] flex-1 flex-col items-start justify-center overflow-hidden opacity-[var(--bh-opacity-100)] transition-[max-width,opacity] [transition-duration:0ms,var(--bh-sidebar-motion-duration-content)] [transition-delay:0ms,var(--bh-sidebar-motion-delay-content)] ease-[var(--bh-sidebar-motion-easing)] motion-reduce:transition-none rtl:items-end rtl:text-right",
+            card && "gap-[var(--bh-space-xs-4)]",
             collapsed &&
               "pointer-events-none max-w-0 opacity-[var(--bh-opacity-0)] [transition-delay:var(--bh-sidebar-motion-duration-content),0ms]"
           )}
@@ -684,32 +757,44 @@ const SidebarFooterUser = React.forwardRef<
           <span
             data-slot="sidebar-footer-user-name"
             dir="auto"
-            className="w-full truncate text-[length:var(--bh-text-body-sm-medium-font-size)] font-[var(--bh-text-body-sm-medium-font-weight)] leading-[var(--bh-text-body-sm-medium-line-height)] tracking-[var(--bh-text-body-sm-medium-letter-spacing)]"
+            className={cn(
+              "w-full truncate",
+              card
+                ? "text-[length:var(--bh-text-body-md-medium-font-size)] font-[var(--bh-text-body-md-medium-font-weight)] leading-[var(--bh-text-body-md-medium-line-height)] tracking-[var(--bh-text-body-md-medium-letter-spacing)] text-[var(--bh-content-default)]"
+                : "text-[length:var(--bh-text-body-sm-medium-font-size)] font-[var(--bh-text-body-sm-medium-font-weight)] leading-[var(--bh-text-body-sm-medium-line-height)] tracking-[var(--bh-text-body-sm-medium-letter-spacing)]"
+            )}
           >
             {name}
           </span>
-          {supporting ? (
+          {showSupport ? (
             <span
               data-slot="sidebar-footer-user-support"
               dir="auto"
-              className="w-full truncate text-[length:var(--bh-text-body-2xs-regular-font-size)] font-[var(--bh-text-body-2xs-regular-font-weight)] leading-[var(--bh-text-body-2xs-regular-line-height)] tracking-[var(--bh-text-body-2xs-regular-letter-spacing)] text-[var(--bh-content-subtle)]"
+              className={cn(
+                "w-full truncate text-[var(--bh-content-subtle)]",
+                card
+                  ? "text-[length:var(--bh-text-body-sm-regular-font-size)] font-[var(--bh-text-body-sm-regular-font-weight)] leading-[var(--bh-text-body-sm-regular-line-height)] tracking-[var(--bh-text-body-sm-regular-letter-spacing)]"
+                  : "text-[length:var(--bh-text-body-2xs-regular-font-size)] font-[var(--bh-text-body-2xs-regular-font-weight)] leading-[var(--bh-text-body-2xs-regular-line-height)] tracking-[var(--bh-text-body-2xs-regular-letter-spacing)]"
+              )}
             >
               {supportText}
             </span>
           ) : null}
         </span>
       </span>
-      <span
-        aria-hidden="true"
-        data-slot="sidebar-footer-user-trailing"
-        className={cn(
-          "inline-flex size-[var(--bh-space-4xl-20)] max-w-[var(--bh-space-4xl-20)] shrink-0 items-center justify-center overflow-hidden text-[var(--bh-content-muted)] opacity-[var(--bh-opacity-100)] transition-[max-width,opacity] [transition-duration:0ms,var(--bh-sidebar-motion-duration-content)] [transition-delay:0ms,var(--bh-sidebar-motion-delay-content)] ease-[var(--bh-sidebar-motion-easing)] motion-reduce:transition-none [&_svg]:size-[var(--bh-space-3xl-16)]",
-          collapsed &&
-            "pointer-events-none max-w-0 opacity-[var(--bh-opacity-0)] [transition-delay:var(--bh-sidebar-motion-duration-content),0ms]"
-        )}
-      >
-        {trailingIcon ?? <ChevronsUpDownIcon />}
-      </span>
+      {showTrailing ? (
+        <span
+          aria-hidden="true"
+          data-slot="sidebar-footer-user-trailing"
+          className={cn(
+            "inline-flex size-[var(--bh-space-4xl-20)] max-w-[var(--bh-space-4xl-20)] shrink-0 items-center justify-center overflow-hidden text-[var(--bh-content-muted)] opacity-[var(--bh-opacity-100)] transition-[max-width,opacity] [transition-duration:0ms,var(--bh-sidebar-motion-duration-content)] [transition-delay:0ms,var(--bh-sidebar-motion-delay-content)] ease-[var(--bh-sidebar-motion-easing)] motion-reduce:transition-none [&_svg]:size-[var(--bh-space-3xl-16)]",
+            collapsed &&
+              "pointer-events-none max-w-0 opacity-[var(--bh-opacity-0)] [transition-delay:var(--bh-sidebar-motion-duration-content),0ms]"
+          )}
+        >
+          {trailingIcon ?? <ChevronsUpDownIcon />}
+        </span>
+      ) : null}
       {collapsed && showIdentityPreview ? (
         <span
           aria-hidden="true"
@@ -743,13 +828,17 @@ const SidebarFooterUser = React.forwardRef<
   )
 })
 
-/** A Figma sidebar group: 12px top padding, 6px bottom padding, and no menu gap. */
+/**
+ * A Figma sidebar group: 12px top padding, 6px bottom padding, and no menu gap.
+ * The comfortable size drops the padding (the body's section gap separates groups) and spaces label and rows by 8px.
+ */
 function SidebarGroup({ className, ...props }: SidebarSectionProps) {
   return (
     <div
       data-slot="sidebar-group"
       className={cn(
         "flex w-full flex-col items-start pb-[var(--bh-space-sm-6)] pt-[var(--bh-space-xl-12)]",
+        "group-data-[size=comfortable]/sidebar:group-data-[collapsed=false]/sidebar:gap-[var(--bh-sidebar-comfortable-item-gap)] group-data-[size=comfortable]/sidebar:group-data-[collapsed=false]/sidebar:py-[var(--bh-space-none)]",
         className
       )}
       {...props}
@@ -783,6 +872,7 @@ function SidebarGroupLabel({
         data-slot="sidebar-group-label"
         className={cn(
           "group/label flex min-h-0 h-[var(--bh-space-5xl-24)] w-full items-center gap-[var(--bh-space-xs-4)] overflow-hidden rounded-[var(--bh-radius-lg-8)] px-[var(--bh-space-sm-6)] pb-[var(--bh-space-xs-4)]",
+          "group-data-[size=comfortable]/sidebar:group-data-[collapsed=false]/sidebar:h-[var(--bh-sidebar-comfortable-group-label-height)] group-data-[size=comfortable]/sidebar:group-data-[collapsed=false]/sidebar:px-[var(--bh-space-none)] group-data-[size=comfortable]/sidebar:group-data-[collapsed=false]/sidebar:pb-[var(--bh-space-none)]",
           className
         )}
         {...props}
@@ -794,7 +884,7 @@ function SidebarGroupLabel({
           <span
             data-slot="sidebar-group-label-text"
             dir="auto"
-            className="truncate text-[length:var(--bh-text-body-sm-medium-font-size)] font-[var(--bh-text-body-sm-medium-font-weight)] leading-[var(--bh-text-body-sm-medium-line-height)] tracking-[var(--bh-text-body-sm-medium-letter-spacing)] text-[var(--bh-content-muted)]"
+            className="truncate text-[length:var(--bh-text-body-sm-medium-font-size)] font-[var(--bh-text-body-sm-medium-font-weight)] leading-[var(--bh-text-body-sm-medium-line-height)] tracking-[var(--bh-text-body-sm-medium-letter-spacing)] text-[var(--bh-sidebar-group-label-content)]"
           >
             {children}
           </span>
@@ -848,12 +938,16 @@ const SidebarGroupAction = React.forwardRef<
   )
 })
 
-/** List wrapper for contiguous 32px sidebar menu rows. */
+/** List wrapper for contiguous 32px sidebar menu rows, or 40px rows 8px apart at the comfortable size. */
 function SidebarMenu({ className, ...props }: SidebarMenuProps) {
   return (
     <ul
       data-slot="sidebar-menu"
-      className={cn("m-0 flex w-full list-none flex-col p-0", className)}
+      className={cn(
+        "m-0 flex w-full list-none flex-col p-0",
+        "group-data-[size=comfortable]/sidebar:group-data-[collapsed=false]/sidebar:gap-[var(--bh-sidebar-comfortable-item-gap)]",
+        className
+      )}
       {...props}
     />
   )
@@ -962,6 +1056,7 @@ const SidebarMenuButton = React.forwardRef<
         dir="auto"
         className={cn(
           "min-w-0 max-w-[var(--bh-sidebar-width)] flex-1 truncate ps-[var(--bh-space-xs-4)] opacity-[var(--bh-opacity-100)] transition-[max-width,opacity,padding] [transition-duration:0ms,var(--bh-sidebar-motion-duration-content),0ms] [transition-delay:0ms,var(--bh-sidebar-motion-delay-content),0ms] ease-[var(--bh-sidebar-motion-easing)] motion-reduce:transition-none",
+          "group-data-[size=comfortable]/sidebar:group-data-[collapsed=false]/sidebar:ps-[var(--bh-sidebar-comfortable-label-padding)]",
           collapsed &&
             "pointer-events-none max-w-0 p-0 opacity-[var(--bh-opacity-0)] [transition-delay:var(--bh-sidebar-motion-duration-content),0ms,var(--bh-sidebar-motion-duration-content)]"
         )}
@@ -1023,7 +1118,8 @@ const SidebarMenuButton = React.forwardRef<
     "disabled:pointer-events-none disabled:text-[var(--bh-content-disabled)]",
     variant === "avatar"
       ? "h-[var(--bh-sidebar-compact-control-size)]"
-      : "h-[var(--bh-sidebar-item-height)]",
+      : "h-[var(--bh-sidebar-item-height)] group-data-[size=comfortable]/sidebar:group-data-[collapsed=false]/sidebar:h-[var(--bh-sidebar-comfortable-item-height)]",
+    "group-data-[size=comfortable]/sidebar:group-data-[collapsed=false]/sidebar:text-[length:var(--bh-text-body-md-regular-font-size)] group-data-[size=comfortable]/sidebar:group-data-[collapsed=false]/sidebar:leading-[var(--bh-text-body-md-regular-line-height)] group-data-[size=comfortable]/sidebar:group-data-[collapsed=false]/sidebar:tracking-[var(--bh-text-body-md-regular-letter-spacing)]",
     (active || state === "active") &&
       "rounded-[var(--bh-radius-md-6)] bg-[var(--bh-sidebar-item-bg-active)] font-[var(--bh-text-body-sm-medium-font-weight)] text-[var(--bh-sidebar-item-content-active)]",
     collapsed && !isLevel2 &&
@@ -1406,6 +1502,7 @@ export {
   SidebarTrigger,
 }
 export type {
+  SidebarFooterProps,
   SidebarFooterUserProps,
   SidebarGroupActionProps,
   SidebarGroupLabelProps,
@@ -1426,6 +1523,7 @@ export type {
   SidebarProviderProps,
   SidebarRailProps,
   SidebarSectionProps,
+  SidebarSize,
   SidebarToggleProps,
   SidebarTreeGroupProps,
   SidebarTriggerProps,

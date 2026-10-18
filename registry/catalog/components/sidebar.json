@@ -75,6 +75,36 @@
       "default": false,
       "description": "Sets the initial rail state when SidebarProvider owns collapse state internally."
     },
+    "size": {
+      "type": "\"default\" | \"comfortable\"",
+      "default": "default",
+      "description": "Set on SidebarProvider. comfortable uses 40px rows 8px apart with body-md labels, 16px shell padding, a 24px section gap, a heading-md brand, and 20px group labels; the collapsed rail is unchanged."
+    },
+    "subtitle": {
+      "type": "React.ReactNode",
+      "default": "undefined",
+      "description": "Adds a body-sm content-subtle line under the SidebarHeaderBrand name and switches the brand to a stacked layout."
+    },
+    "logo": {
+      "type": "React.ReactNode | false",
+      "default": "Sparkles glyph",
+      "description": "Replaces the SidebarHeaderBrand mark; false renders a text-only brand with no logo slot."
+    },
+    "divider": {
+      "type": "boolean",
+      "default": true,
+      "description": "Draws the SidebarFooter top rule; false removes it for inset footer cards."
+    },
+    "avatar": {
+      "type": "React.ReactNode | false",
+      "default": "person glyph",
+      "description": "Replaces the SidebarFooterUser avatar; false hides the slot while expanded. The collapsed rail always shows a glyph."
+    },
+    "trailingIcon": {
+      "type": "React.ReactNode | false",
+      "default": "part-specific",
+      "description": "Trailing glyph on menu rows and the footer user; false hides the footer user's chevron."
+    },
     "showIdentityPreview": {
       "type": "boolean",
       "default": true,
@@ -86,9 +116,9 @@
       "description": "Places Sidebar on the logical start or end edge and selects the matching logical border."
     },
     "variant": {
-      "type": "SidebarMenuButtonVariant | SidebarWorkspaceVariant | \"default\" | \"supporting-text\"",
+      "type": "SidebarMenuButtonVariant | SidebarWorkspaceVariant | \"default\" | \"supporting-text\" | \"card\"",
       "default": "part-specific",
-      "description": "Selects default/avatar/nested menu rows, action/card workspace headers, or default/supporting-text footers on the part that owns it."
+      "description": "Selects default/avatar/nested menu rows, action/card workspace headers, or default/supporting-text/card footers on the part that owns it. The card footer is an inset bg-subtle block with a body-md name and body-sm role and no avatar or chevron unless passed."
     },
     "active": {
       "type": "boolean",
@@ -151,20 +181,25 @@
     "workspace actions",
     "workspace card",
     "default footer",
-    "supporting-text footer"
+    "supporting-text footer",
+    "card footer",
+    "comfortable size"
   ],
   "features": [
     "280px expanded and 48px collapsed shells",
+    "comfortable size with 40px rows, 8px row gap, and body-md labels",
     "controlled collapse",
     "uncontrolled collapse",
     "brand header with search and collapse actions",
+    "text-only brand with a stacked subtitle",
     "workspace action and card headers",
     "visible collapsed-header expand action",
     "default, avatar, Level 2, and Level 2 line menu rows",
     "supporting text, count badge, and trailing action slots",
-    "group labels with disclosure and icon actions",
+    "group labels with disclosure, icon actions, and a tokenized label color",
     "four-level tree navigation",
-    "supporting-text and bordered user footers",
+    "supporting-text, bordered, and inset card user footers",
+    "divider-free footer",
     "collapsed footer identity preview on hover and keyboard focus",
     "tokenized staged expand and collapse motion",
     "reduced-motion fallback",
@@ -202,7 +237,15 @@
     "--bh-sidebar-bg-collapsed",
     "--bh-sidebar-border",
     "--bh-sidebar-brand-height",
+    "--bh-sidebar-comfortable-brand-padding",
+    "--bh-sidebar-comfortable-group-label-height",
+    "--bh-sidebar-comfortable-item-gap",
+    "--bh-sidebar-comfortable-item-height",
+    "--bh-sidebar-comfortable-label-padding",
+    "--bh-sidebar-comfortable-padding",
+    "--bh-sidebar-comfortable-section-gap",
     "--bh-sidebar-compact-control-size",
+    "--bh-sidebar-group-label-content",
     "--bh-sidebar-header-action-size",
     "--bh-sidebar-icon-size",
     "--bh-sidebar-icon-size-collapsed",
@@ -224,6 +267,8 @@
     "--bh-sidebar-rail-width",
     "--bh-sidebar-tree-indent-step",
     "--bh-sidebar-tree-item-height",
+    "--bh-sidebar-user-card-bg",
+    "--bh-sidebar-user-card-bg-hover",
     "--bh-sidebar-user-preview-gap",
     "--bh-sidebar-user-preview-height",
     "--bh-sidebar-user-preview-width",
@@ -240,6 +285,7 @@
     "--bh-space-8xl-48",
     "--bh-space-lg-10",
     "--bh-space-md-8",
+    "--bh-space-none",
     "--bh-space-sm-6",
     "--bh-space-xl-12",
     "--bh-space-xs-4",
@@ -253,6 +299,13 @@
     "--bh-text-body-3xs-semibold-font-weight",
     "--bh-text-body-3xs-semibold-letter-spacing",
     "--bh-text-body-3xs-semibold-line-height",
+    "--bh-text-body-md-medium-font-size",
+    "--bh-text-body-md-medium-font-weight",
+    "--bh-text-body-md-medium-letter-spacing",
+    "--bh-text-body-md-medium-line-height",
+    "--bh-text-body-md-regular-font-size",
+    "--bh-text-body-md-regular-letter-spacing",
+    "--bh-text-body-md-regular-line-height",
     "--bh-text-body-sm-medium-font-size",
     "--bh-text-body-sm-medium-font-weight",
     "--bh-text-body-sm-medium-letter-spacing",
@@ -270,6 +323,10 @@
     "--bh-text-body-xs-regular-letter-spacing",
     "--bh-text-body-xs-regular-line-height",
     "--bh-text-body-xs-semibold-font-weight",
+    "--bh-text-heading-md-semibold-font-size",
+    "--bh-text-heading-md-semibold-font-weight",
+    "--bh-text-heading-md-semibold-letter-spacing",
+    "--bh-text-heading-md-semibold-line-height",
     "--bh-z-overlay",
     "--elevation-button-focus",
     "--elevation-component-default"

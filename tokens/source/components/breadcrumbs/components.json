@@ -1,0 +1,9 @@
+{
+  "owner": "breadcrumbs",
+  "values": {
+    "--bh-breadcrumbs-current-content": {
+      "type": "alias",
+      "value": "var(--bh-content-default)"
+    }
+  }
+}

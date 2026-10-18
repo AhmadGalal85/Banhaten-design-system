@@ -28,6 +28,7 @@ Use semantic names in code even if the Figma variant labels are title-cased.
 ```ts
 type BreadcrumbSeparator = "slash" | "chevron";
 type BreadcrumbStyle = "default" | "raised";
+type BreadcrumbSize = "md" | "sm";
 
 type BreadcrumbItem = {
   label: string;
@@ -40,6 +41,7 @@ type BreadcrumbsProps = {
   items: BreadcrumbItem[];
   separator?: BreadcrumbSeparator;
   style?: BreadcrumbStyle;
+  size?: BreadcrumbSize;
   iconOnly?: boolean;
   dir?: "ltr" | "rtl" | "auto";
   maxItems?: number;
@@ -55,6 +57,7 @@ type BreadcrumbsProps = {
 - The default style has no container background and uses a compact inline gap.
 - The raised style adds a surface fill, a 1px border, 12px padding, and an 8px radius in the Figma source.
 - Text items use `Body/body-md (base)/medium` with a 15px size and 24px line height.
+- `size="sm"` uses `Body/body-sm/medium` with a 14px size, a 20px line height, and a 12px separator, so labels sit 20px apart, as in a 14px trail written with two spaces on each side of the slash.
 - Item glyphs are 18px square inside 20px slots.
 - Slash and chevron separators are 16px square and should be decorative.
 - LTR chevrons point right; RTL chevrons point left.
@@ -69,7 +72,7 @@ Breadcrumbs should consume existing semantic tokens:
 ```ts
 export const breadcrumbsTokens = {
   itemColor: "content.subtle",
-  currentItemColor: "content.default",
+  currentItemColor: "content.default", // --bh-breadcrumbs-current-content
   iconColor: "content.subtle",
   separatorColor: "content.subtle",
   raisedBackground: "background.card",
@@ -186,7 +189,8 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 | `parts` | `Breadcrumbs` |
 | `registryDependencies` | None |
 | `modes` | `text`, `icon-only`, `slash`, `chevron` |
+| `sizes` | `md`, `sm` |
 | `states` | `link`, `current`, `overflow` |
-| `tokens` | `--bh-bg-raised`, `--bh-border-focus`, `--bh-border-subtle`, `--bh-content-default`, `--bh-content-subtle`, `--bh-focus-ring-width`, `--bh-font-family`, `--bh-font-weight-medium`, `--bh-icon-size-default`, `--bh-icon-slot-size-default`, `--bh-icon-stroke-190`, `--bh-icon-stroke-200`, `--bh-icon-stroke-225`, `--bh-interactive-ghost-hover`, `--bh-radius-lg-8`, `--bh-radius-sm-4`, `--bh-space-3xl-16`, `--bh-space-6xl-32`, `--bh-space-md-8`, `--bh-space-xl-12`, `--bh-space-xs-4`, `--bh-space-xxs-2`, `--bh-space-xxxs-1`, `--bh-text-base-letter-spacing`, `--bh-text-body-2xs-regular-line-height`, `--bh-text-body-md-font-size`, `--bh-text-body-md-line-height` |
+| `tokens` | `--bh-bg-raised`, `--bh-border-focus`, `--bh-border-subtle`, `--bh-breadcrumbs-current-content`, `--bh-content-default`, `--bh-content-subtle`, `--bh-focus-ring-width`, `--bh-font-family`, `--bh-font-weight-medium`, `--bh-icon-size-default`, `--bh-icon-slot-size-default`, `--bh-icon-stroke-190`, `--bh-icon-stroke-200`, `--bh-icon-stroke-225`, `--bh-interactive-ghost-hover`, `--bh-radius-lg-8`, `--bh-radius-sm-4`, `--bh-space-3xl-16`, `--bh-space-6xl-32`, `--bh-space-md-8`, `--bh-space-xl-12`, `--bh-space-xs-4`, `--bh-space-xxs-2`, `--bh-space-xxxs-1`, `--bh-text-base-letter-spacing`, `--bh-text-body-2xs-regular-line-height`, `--bh-text-body-md-font-size`, `--bh-text-body-md-line-height`, `--bh-text-body-sm-medium-font-size`, `--bh-text-body-sm-medium-font-weight`, `--bh-text-body-sm-medium-letter-spacing`, `--bh-text-body-sm-medium-line-height` |
 | `variants` | `default`, `raised` |
 <!-- registry-contract:end -->
