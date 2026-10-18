@@ -4966,6 +4966,36 @@
           "default": false,
           "description": "Sets the initial rail state when SidebarProvider owns collapse state internally."
         },
+        "size": {
+          "type": "\"default\" | \"comfortable\"",
+          "default": "default",
+          "description": "Set on SidebarProvider. comfortable uses 40px rows 8px apart with body-md labels, 16px shell padding, a 24px section gap, a heading-md brand, and 20px group labels; the collapsed rail is unchanged."
+        },
+        "subtitle": {
+          "type": "React.ReactNode",
+          "default": "undefined",
+          "description": "Adds a body-sm content-subtle line under the SidebarHeaderBrand name and switches the brand to a stacked layout."
+        },
+        "logo": {
+          "type": "React.ReactNode | false",
+          "default": "Sparkles glyph",
+          "description": "Replaces the SidebarHeaderBrand mark; false renders a text-only brand with no logo slot."
+        },
+        "divider": {
+          "type": "boolean",
+          "default": true,
+          "description": "Draws the SidebarFooter top rule; false removes it for inset footer cards."
+        },
+        "avatar": {
+          "type": "React.ReactNode | false",
+          "default": "person glyph",
+          "description": "Replaces the SidebarFooterUser avatar; false hides the slot while expanded. The collapsed rail always shows a glyph."
+        },
+        "trailingIcon": {
+          "type": "React.ReactNode | false",
+          "default": "part-specific",
+          "description": "Trailing glyph on menu rows and the footer user; false hides the footer user's chevron."
+        },
         "showIdentityPreview": {
           "type": "boolean",
           "default": true,
@@ -4977,9 +5007,9 @@
           "description": "Places Sidebar on the logical start or end edge and selects the matching logical border."
         },
         "variant": {
-          "type": "SidebarMenuButtonVariant | SidebarWorkspaceVariant | \"default\" | \"supporting-text\"",
+          "type": "SidebarMenuButtonVariant | SidebarWorkspaceVariant | \"default\" | \"supporting-text\" | \"card\"",
           "default": "part-specific",
-          "description": "Selects default/avatar/nested menu rows, action/card workspace headers, or default/supporting-text footers on the part that owns it."
+          "description": "Selects default/avatar/nested menu rows, action/card workspace headers, or default/supporting-text/card footers on the part that owns it. The card footer is an inset bg-subtle block with a body-md name and body-sm role and no avatar or chevron unless passed."
         },
         "active": {
           "type": "boolean",
@@ -5042,20 +5072,25 @@
         "workspace actions",
         "workspace card",
         "default footer",
-        "supporting-text footer"
+        "supporting-text footer",
+        "card footer",
+        "comfortable size"
       ],
       "features": [
         "280px expanded and 48px collapsed shells",
+        "comfortable size with 40px rows, 8px row gap, and body-md labels",
         "controlled collapse",
         "uncontrolled collapse",
         "brand header with search and collapse actions",
+        "text-only brand with a stacked subtitle",
         "workspace action and card headers",
         "visible collapsed-header expand action",
         "default, avatar, Level 2, and Level 2 line menu rows",
         "supporting text, count badge, and trailing action slots",
-        "group labels with disclosure and icon actions",
+        "group labels with disclosure, icon actions, and a tokenized label color",
         "four-level tree navigation",
-        "supporting-text and bordered user footers",
+        "supporting-text, bordered, and inset card user footers",
+        "divider-free footer",
         "collapsed footer identity preview on hover and keyboard focus",
         "tokenized staged expand and collapse motion",
         "reduced-motion fallback",
@@ -5093,7 +5128,15 @@
         "--bh-sidebar-bg-collapsed",
         "--bh-sidebar-border",
         "--bh-sidebar-brand-height",
+        "--bh-sidebar-comfortable-brand-padding",
+        "--bh-sidebar-comfortable-group-label-height",
+        "--bh-sidebar-comfortable-item-gap",
+        "--bh-sidebar-comfortable-item-height",
+        "--bh-sidebar-comfortable-label-padding",
+        "--bh-sidebar-comfortable-padding",
+        "--bh-sidebar-comfortable-section-gap",
         "--bh-sidebar-compact-control-size",
+        "--bh-sidebar-group-label-content",
         "--bh-sidebar-header-action-size",
         "--bh-sidebar-icon-size",
         "--bh-sidebar-icon-size-collapsed",
@@ -5115,6 +5158,8 @@
         "--bh-sidebar-rail-width",
         "--bh-sidebar-tree-indent-step",
         "--bh-sidebar-tree-item-height",
+        "--bh-sidebar-user-card-bg",
+        "--bh-sidebar-user-card-bg-hover",
         "--bh-sidebar-user-preview-gap",
         "--bh-sidebar-user-preview-height",
         "--bh-sidebar-user-preview-width",
@@ -5131,6 +5176,7 @@
         "--bh-space-8xl-48",
         "--bh-space-lg-10",
         "--bh-space-md-8",
+        "--bh-space-none",
         "--bh-space-sm-6",
         "--bh-space-xl-12",
         "--bh-space-xs-4",
@@ -5144,6 +5190,13 @@
         "--bh-text-body-3xs-semibold-font-weight",
         "--bh-text-body-3xs-semibold-letter-spacing",
         "--bh-text-body-3xs-semibold-line-height",
+        "--bh-text-body-md-medium-font-size",
+        "--bh-text-body-md-medium-font-weight",
+        "--bh-text-body-md-medium-letter-spacing",
+        "--bh-text-body-md-medium-line-height",
+        "--bh-text-body-md-regular-font-size",
+        "--bh-text-body-md-regular-letter-spacing",
+        "--bh-text-body-md-regular-line-height",
         "--bh-text-body-sm-medium-font-size",
         "--bh-text-body-sm-medium-font-weight",
         "--bh-text-body-sm-medium-letter-spacing",
@@ -5161,6 +5214,10 @@
         "--bh-text-body-xs-regular-letter-spacing",
         "--bh-text-body-xs-regular-line-height",
         "--bh-text-body-xs-semibold-font-weight",
+        "--bh-text-heading-md-semibold-font-size",
+        "--bh-text-heading-md-semibold-font-weight",
+        "--bh-text-heading-md-semibold-letter-spacing",
+        "--bh-text-heading-md-semibold-line-height",
         "--bh-z-overlay",
         "--elevation-button-focus",
         "--elevation-component-default"
@@ -5179,6 +5236,126 @@
       ],
       "examples": [
         "examples/sidebar-demo.tsx"
+      ]
+    },
+    "app-header": {
+      "description": "Workspace bar above page content with a flexible location region, a search landmark, and flush icon or text actions that keep their design footprint while exposing 40px pointer targets.",
+      "dependencies": {
+        "@radix-ui/react-slot": "^1.2.3"
+      },
+      "registryDependencies": [],
+      "parts": [
+        "AppHeader",
+        "AppHeaderStart",
+        "AppHeaderEnd",
+        "AppHeaderSearch",
+        "AppHeaderAction"
+      ],
+      "supportedExports": [
+        {
+          "source": "components/app-header.tsx",
+          "values": [
+            "AppHeader",
+            "AppHeaderAction",
+            "AppHeaderEnd",
+            "AppHeaderSearch",
+            "AppHeaderStart"
+          ]
+        }
+      ],
+      "props": {
+        "AppHeaderAction.icon": {
+          "type": "ReactNode",
+          "default": null,
+          "description": "Icon content. Without children the action is icon-only and needs aria-label; the icon occupies 24px and the pointer target is 40px."
+        },
+        "AppHeaderAction.size": {
+          "type": "\"sm\" | \"md\"",
+          "default": "md",
+          "description": "md uses body-md medium default content. sm uses body-sm medium subtle content and reserves 32px at the end edge, so a short label such as a language code can change without moving earlier controls."
+        },
+        "AppHeaderAction.asChild": {
+          "type": "boolean",
+          "default": false,
+          "description": "Renders the action styles on the child element, such as a link."
+        },
+        "AppHeaderSearch.role": {
+          "type": "string",
+          "default": "search",
+          "description": "Search landmark role on the wrapping form. Nest an Input with an accessible name; the header sets its width to the 320px search token."
+        }
+      },
+      "defaults": {
+        "sizes": "md"
+      },
+      "sizes": [
+        "md",
+        "sm"
+      ],
+      "features": [
+        "72px bar with 24px inline padding, a 24px item gap, and a subtle bottom border",
+        "flexible start region for Breadcrumbs or a location label in body-sm medium subtle content",
+        "Breadcrumbs inside the header render their current item in the location color",
+        "search landmark that sizes a nested Input to 320px",
+        "flush icon actions with a 24px footprint and a 40px target",
+        "flush text actions in md and sm sizes",
+        "logical layout that mirrors in RTL"
+      ],
+      "recommendedFor": [
+        "The bar above page content in a sidebar workspace, holding the location trail, workspace search, notifications, help, or language",
+        "Product shells that need workspace tools aligned to the page content edge"
+      ],
+      "avoidWhen": [
+        "Page titles, descriptions, and page actions; use Page Header inside the page",
+        "Marketing or public site navigation with menus; use Navigation Menu",
+        "Toolbars that act on a selection or a document; use Toolbar"
+      ],
+      "rtl": {
+        "inheritsDirection": true,
+        "layout": "Start and End regions, the inline padding, and the reserved width of small text actions use logical properties and mirror with inherited direction.",
+        "semantics": "The root is a header element. AppHeaderSearch is a search landmark. Icon-only actions require aria-label."
+      },
+      "files": [
+        {
+          "source": "components/app-header.tsx",
+          "target": "{{ui}}/app-header.tsx"
+        }
+      ],
+      "examples": [
+        "examples/app-header-demo.tsx"
+      ],
+      "tokens": [
+        "--bh-app-header-action-bg-hover",
+        "--bh-app-header-action-content",
+        "--bh-app-header-action-hit-inset",
+        "--bh-app-header-action-radius",
+        "--bh-app-header-action-sm-content",
+        "--bh-app-header-action-sm-min-width",
+        "--bh-app-header-bg",
+        "--bh-app-header-border",
+        "--bh-app-header-gap",
+        "--bh-app-header-height",
+        "--bh-app-header-icon-size",
+        "--bh-app-header-location-content",
+        "--bh-app-header-padding-x",
+        "--bh-app-header-search-width",
+        "--bh-app-header-start-gap",
+        "--bh-app-header-start-min-width",
+        "--bh-border-width-default",
+        "--bh-breadcrumbs-current-content",
+        "--bh-content-default",
+        "--bh-content-disabled",
+        "--bh-input-width",
+        "--bh-space-xs-4",
+        "--bh-text-body-md-medium-font-size",
+        "--bh-text-body-md-medium-font-weight",
+        "--bh-text-body-md-medium-letter-spacing",
+        "--bh-text-body-md-medium-line-height",
+        "--bh-text-body-sm-medium-font-size",
+        "--bh-text-body-sm-medium-font-weight",
+        "--bh-text-body-sm-medium-letter-spacing",
+        "--bh-text-body-sm-medium-line-height",
+        "--elevation-button-focus"
       ]
     },
     "navigation-menu": {
@@ -6866,7 +7043,7 @@
       ]
     },
     "breadcrumbs": {
-      "description": "Expanded breadcrumbs navigation with default, raised, icon, overflow, separator, and RTL variants.",
+      "description": "Expanded breadcrumbs navigation with default, raised, icon, overflow, separator, small, and RTL variants.",
       "status": "expanded",
       "variants": [
         "default",
@@ -6882,6 +7059,10 @@
         "icon-only",
         "slash",
         "chevron"
+      ],
+      "sizes": [
+        "md",
+        "sm"
       ],
       "rtl": {
         "inheritsDirection": true,
@@ -6922,6 +7103,7 @@
         "--bh-bg-raised",
         "--bh-border-focus",
         "--bh-border-subtle",
+        "--bh-breadcrumbs-current-content",
         "--bh-content-default",
         "--bh-content-subtle",
         "--bh-focus-ring-width",
@@ -6945,7 +7127,11 @@
         "--bh-text-base-letter-spacing",
         "--bh-text-body-2xs-regular-line-height",
         "--bh-text-body-md-font-size",
-        "--bh-text-body-md-line-height"
+        "--bh-text-body-md-line-height",
+        "--bh-text-body-sm-medium-font-size",
+        "--bh-text-body-sm-medium-font-weight",
+        "--bh-text-body-sm-medium-letter-spacing",
+        "--bh-text-body-sm-medium-line-height"
       ]
     },
     "file-upload": {
@@ -7101,8 +7287,29 @@
       "status": "expanded",
       "sizes": [
         "sm",
-        "lg"
+        "lg",
+        "comfortable"
       ],
+      "defaults": {
+        "sizes": "sm"
+      },
+      "props": {
+        "Table.size": {
+          "type": "\"sm\" | \"lg\" | \"comfortable\"",
+          "default": "sm",
+          "description": "sm and lg are 48px and 56px rows. comfortable follows Table item 1.2: 44px headers in body-sm medium on the table-header fill, 64px rows with 8px cells and body-md text, no row rules, and a 12px radius."
+        },
+        "TableRoot.size": {
+          "type": "\"comfortable\"",
+          "default": null,
+          "description": "Applies the comfortable spec to TableHead and TableCell. Without a size the owned elements stay unstyled."
+        },
+        "TableContainer": {
+          "type": "div",
+          "default": null,
+          "description": "Frame for the owned elements: 12px radius, default background, and a 1px subtle border drawn inside the edge. The table scrolls horizontally inside it."
+        }
+      },
       "states": [
         "default",
         "selected",
@@ -7118,7 +7325,10 @@
       "features": [
         "measured DataTable pagination captions",
         "explicit DataTable pagination message catalogs",
-        "safe row-key cell fallback"
+        "safe row-key cell fallback",
+        "comfortable size with 44px headers, 64px rows, 8px cells, body-md text, and no row rules",
+        "TableContainer frame with a 12px radius and an inside border",
+        "comfortable size on the owned table elements through TableRoot size"
       ],
       "rtl": {
         "inheritsDirection": true,
@@ -7146,6 +7356,7 @@
         "Table",
         "DataTable",
         "DataTableSurface",
+        "TableContainer",
         "TableRoot",
         "TableHeader",
         "TableBody",
@@ -7167,6 +7378,7 @@
             "DataTableSurface",
             "TableBody",
             "TableCell",
+            "TableContainer",
             "TableHead",
             "TableHeader",
             "TableRoot",
@@ -7216,6 +7428,7 @@
         "--bh-border-default",
         "--bh-border-focus",
         "--bh-border-subtle",
+        "--bh-border-width-default",
         "--bh-content-accent-amber-strong",
         "--bh-content-accent-fuchsia-strong",
         "--bh-content-brand-default",
@@ -7256,11 +7469,23 @@
         "--bh-space-7xl-40",
         "--bh-space-8xl-48",
         "--bh-space-md-8",
+        "--bh-space-none",
         "--bh-space-sm-6",
         "--bh-space-xl-12",
         "--bh-space-xs-4",
         "--bh-space-xxs-2",
         "--bh-space-xxxs-1",
+        "--bh-table-comfortable-cell-content",
+        "--bh-table-comfortable-cell-padding-x",
+        "--bh-table-comfortable-header-bg",
+        "--bh-table-comfortable-header-content",
+        "--bh-table-comfortable-header-height",
+        "--bh-table-comfortable-min-width",
+        "--bh-table-comfortable-radius",
+        "--bh-table-comfortable-row-height",
+        "--bh-table-container-bg",
+        "--bh-table-container-border",
+        "--bh-table-container-radius",
         "--bh-table-min-width",
         "--bh-table-selection-column-min-width",
         "--bh-text-base-letter-spacing",
@@ -7271,10 +7496,17 @@
         "--bh-text-body-lg-semibold-font-size",
         "--bh-text-body-lg-semibold-font-weight",
         "--bh-text-body-lg-semibold-line-height",
+        "--bh-text-body-md-regular-font-size",
+        "--bh-text-body-md-regular-font-weight",
+        "--bh-text-body-md-regular-letter-spacing",
+        "--bh-text-body-md-regular-line-height",
         "--bh-text-body-md-semibold-font-size",
         "--bh-text-body-md-semibold-font-weight",
         "--bh-text-body-md-semibold-line-height",
+        "--bh-text-body-sm-medium-font-size",
         "--bh-text-body-sm-medium-font-weight",
+        "--bh-text-body-sm-medium-letter-spacing",
+        "--bh-text-body-sm-medium-line-height",
         "--bh-text-body-sm-regular-font-size",
         "--bh-text-body-sm-regular-font-weight",
         "--bh-text-body-sm-regular-line-height",

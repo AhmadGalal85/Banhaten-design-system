@@ -1,0 +1,120 @@
+{
+  "description": "Workspace bar above page content with a flexible location region, a search landmark, and flush icon or text actions that keep their design footprint while exposing 40px pointer targets.",
+  "dependencies": {
+    "@radix-ui/react-slot": "^1.2.3"
+  },
+  "registryDependencies": [],
+  "parts": [
+    "AppHeader",
+    "AppHeaderStart",
+    "AppHeaderEnd",
+    "AppHeaderSearch",
+    "AppHeaderAction"
+  ],
+  "supportedExports": [
+    {
+      "source": "components/app-header.tsx",
+      "values": [
+        "AppHeader",
+        "AppHeaderAction",
+        "AppHeaderEnd",
+        "AppHeaderSearch",
+        "AppHeaderStart"
+      ]
+    }
+  ],
+  "props": {
+    "AppHeaderAction.icon": {
+      "type": "ReactNode",
+      "default": null,
+      "description": "Icon content. Without children the action is icon-only and needs aria-label; the icon occupies 24px and the pointer target is 40px."
+    },
+    "AppHeaderAction.size": {
+      "type": "\"sm\" | \"md\"",
+      "default": "md",
+      "description": "md uses body-md medium default content. sm uses body-sm medium subtle content and reserves 32px at the end edge, so a short label such as a language code can change without moving earlier controls."
+    },
+    "AppHeaderAction.asChild": {
+      "type": "boolean",
+      "default": false,
+      "description": "Renders the action styles on the child element, such as a link."
+    },
+    "AppHeaderSearch.role": {
+      "type": "string",
+      "default": "search",
+      "description": "Search landmark role on the wrapping form. Nest an Input with an accessible name; the header sets its width to the 320px search token."
+    }
+  },
+  "defaults": {
+    "sizes": "md"
+  },
+  "sizes": [
+    "md",
+    "sm"
+  ],
+  "features": [
+    "72px bar with 24px inline padding, a 24px item gap, and a subtle bottom border",
+    "flexible start region for Breadcrumbs or a location label in body-sm medium subtle content",
+    "Breadcrumbs inside the header render their current item in the location color",
+    "search landmark that sizes a nested Input to 320px",
+    "flush icon actions with a 24px footprint and a 40px target",
+    "flush text actions in md and sm sizes",
+    "logical layout that mirrors in RTL"
+  ],
+  "recommendedFor": [
+    "The bar above page content in a sidebar workspace, holding the location trail, workspace search, notifications, help, or language",
+    "Product shells that need workspace tools aligned to the page content edge"
+  ],
+  "avoidWhen": [
+    "Page titles, descriptions, and page actions; use Page Header inside the page",
+    "Marketing or public site navigation with menus; use Navigation Menu",
+    "Toolbars that act on a selection or a document; use Toolbar"
+  ],
+  "rtl": {
+    "inheritsDirection": true,
+    "layout": "Start and End regions, the inline padding, and the reserved width of small text actions use logical properties and mirror with inherited direction.",
+    "semantics": "The root is a header element. AppHeaderSearch is a search landmark. Icon-only actions require aria-label."
+  },
+  "files": [
+    {
+      "source": "components/app-header.tsx",
+      "target": "{{ui}}/app-header.tsx"
+    }
+  ],
+  "examples": [
+    "examples/app-header-demo.tsx"
+  ],
+  "tokens": [
+    "--bh-app-header-action-bg-hover",
+    "--bh-app-header-action-content",
+    "--bh-app-header-action-hit-inset",
+    "--bh-app-header-action-radius",
+    "--bh-app-header-action-sm-content",
+    "--bh-app-header-action-sm-min-width",
+    "--bh-app-header-bg",
+    "--bh-app-header-border",
+    "--bh-app-header-gap",
+    "--bh-app-header-height",
+    "--bh-app-header-icon-size",
+    "--bh-app-header-location-content",
+    "--bh-app-header-padding-x",
+    "--bh-app-header-search-width",
+    "--bh-app-header-start-gap",
+    "--bh-app-header-start-min-width",
+    "--bh-border-width-default",
+    "--bh-breadcrumbs-current-content",
+    "--bh-content-default",
+    "--bh-content-disabled",
+    "--bh-input-width",
+    "--bh-space-xs-4",
+    "--bh-text-body-md-medium-font-size",
+    "--bh-text-body-md-medium-font-weight",
+    "--bh-text-body-md-medium-letter-spacing",
+    "--bh-text-body-md-medium-line-height",
+    "--bh-text-body-sm-medium-font-size",
+    "--bh-text-body-sm-medium-font-weight",
+    "--bh-text-body-sm-medium-letter-spacing",
+    "--bh-text-body-sm-medium-line-height",
+    "--elevation-button-focus"
+  ]
+}

@@ -9,6 +9,7 @@ import "./breadcrumbs.css";
 
 export type BreadcrumbSeparator = "slash" | "chevron";
 export type BreadcrumbStyle = "default" | "raised";
+export type BreadcrumbSize = "md" | "sm";
 
 export type BreadcrumbItem = {
   label: string;
@@ -26,6 +27,7 @@ export type BreadcrumbsProps = {
   maxItems?: number;
   overflowLabel?: string;
   separator?: BreadcrumbSeparator;
+  size?: BreadcrumbSize;
   style?: BreadcrumbStyle;
 };
 
@@ -57,6 +59,7 @@ export function Breadcrumbs({
   maxItems,
   overflowLabel,
   separator = "slash",
+  size = "md",
   style: surfaceStyle = "default",
 }: BreadcrumbsProps) {
   const renderedItems = visibleItems(items, maxItems, overflowLabel);
@@ -68,6 +71,7 @@ export function Breadcrumbs({
         "ds-breadcrumbs",
         `ds-breadcrumbs--${surfaceStyle}`,
         `ds-breadcrumbs--${separator}`,
+        size === "sm" && "ds-breadcrumbs--sm",
         iconOnly && "ds-breadcrumbs--icon-only",
         className,
       )}

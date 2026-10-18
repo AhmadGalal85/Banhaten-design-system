@@ -12,7 +12,17 @@ import {
   type TableSize,
   type TableSortState,
 } from "@/banban-components/Table"
+import { Badge } from "@/components/ui/badge"
 import { arabicPaginationMessages } from "@/components/ui/pagination"
+import {
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableHeader,
+  TableRoot,
+  TableRowElement,
+} from "@/components/ui/table-elements"
 import {
   ComponentDocPage,
   type DocAlternative,
@@ -512,7 +522,7 @@ const variantGroups: VariantGroup[] = [
   },
 ]
 
-const tableSizes: TableSize[] = ["sm", "lg"]
+const tableSizes: TableSize[] = ["sm", "lg", "comfortable"]
 
 type ProjectDataRow = TableRowBase & {
   owner: string
@@ -867,7 +877,37 @@ const rows: InvoiceRow[] = [
 const sizesCode = `<div className="grid gap-4">
   <Table columns={densityColumns} rows={densityRows} size="sm" />
   <Table columns={densityColumns} rows={densityRows} size="lg" />
+  <Table columns={densityColumns} rows={densityRows} size="comfortable" />
 </div>`
+
+const ownedRows = [
+  { approval: "Your approval", color: "amber", department: "Digital", request: "Senior Product Designer" },
+  { approval: "Approved", color: "green", department: "Digital", request: "Frontend Engineer" },
+  { approval: "Returned", color: "amber", department: "IT", request: "IT Specialist" },
+] as const
+
+const ownedCode = `<TableContainer>
+  <TableRoot aria-label="Requisitions" size="comfortable">
+    <TableHeader>
+      <TableRowElement>
+        <TableHead>Request</TableHead>
+        <TableHead>Department</TableHead>
+        <TableHead>Approval</TableHead>
+      </TableRowElement>
+    </TableHeader>
+    <TableBody>
+      {rows.map((row) => (
+        <TableRowElement key={row.request}>
+          <TableCell>{row.request}</TableCell>
+          <TableCell>{row.department}</TableCell>
+          <TableCell>
+            <Badge color={row.color} size="lg">{row.approval}</Badge>
+          </TableCell>
+        </TableRowElement>
+      ))}
+    </TableBody>
+  </TableRoot>
+</TableContainer>`
 
 const statesCode = `{/* Row states: default, selected, and disabled. */}
 <Table
@@ -1020,7 +1060,7 @@ export default function TablePage() {
       id: "sizes",
       title: "Sizes",
       description:
-        "Row density only. `lg` adds one space step to every body row while the header height, cell padding, radius, and type scale stay on the same tokens. The measured numbers are in Anatomy above.",
+        "`lg` adds one space step to every body row of `sm`. `comfortable` follows Table item 1.2: a 44px header in body-sm medium on the table-header fill, 64px rows with 8px cells and body-md text, no row rules, and a 12px radius. The measured numbers are in Anatomy above.",
       code: sizesCode,
       children: (
         <div className="grid w-full min-w-0 gap-4">
@@ -1034,6 +1074,39 @@ export default function TablePage() {
               </div>
             </div>
           ))}
+        </div>
+      ),
+    },
+    {
+      id: "owned-comfortable",
+      title: "Owned elements, comfortable",
+      description:
+        "Product tables written with the owned elements take the same spec through `TableRoot size=\"comfortable\"` inside a `TableContainer`, which draws the 12px frame with its border inside the edge. Status badges use `size=\"lg\"`.",
+      code: ownedCode,
+      children: (
+        <div className="w-full min-w-0" style={compactTableStyle}>
+          <TableContainer>
+            <TableRoot aria-label="Requisitions" className="min-w-0" size="comfortable">
+              <TableHeader>
+                <TableRowElement>
+                  <TableHead>Request</TableHead>
+                  <TableHead>Department</TableHead>
+                  <TableHead>Approval</TableHead>
+                </TableRowElement>
+              </TableHeader>
+              <TableBody>
+                {ownedRows.map((row) => (
+                  <TableRowElement key={row.request}>
+                    <TableCell>{row.request}</TableCell>
+                    <TableCell>{row.department}</TableCell>
+                    <TableCell>
+                      <Badge color={row.color} size="lg">{row.approval}</Badge>
+                    </TableCell>
+                  </TableRowElement>
+                ))}
+              </TableBody>
+            </TableRoot>
+          </TableContainer>
         </div>
       ),
     },

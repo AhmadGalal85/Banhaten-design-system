@@ -9,6 +9,50 @@
       "type": "alias",
       "value": "var(--bh-opacity-0)"
     },
+    "--bh-table-comfortable-cell-content": {
+      "type": "alias",
+      "value": "var(--bh-content-default)"
+    },
+    "--bh-table-comfortable-cell-padding-x": {
+      "type": "alias",
+      "value": "var(--bh-space-md-8)"
+    },
+    "--bh-table-comfortable-header-bg": {
+      "type": "alias",
+      "value": "var(--bh-interactive-table-header)"
+    },
+    "--bh-table-comfortable-header-content": {
+      "type": "alias",
+      "value": "var(--bh-content-subtle)"
+    },
+    "--bh-table-comfortable-header-height": {
+      "type": "string",
+      "value": "calc(var(--bh-space-7xl-40) + var(--bh-space-xs-4))"
+    },
+    "--bh-table-comfortable-min-width": {
+      "type": "string",
+      "value": "calc(var(--bh-space-19xl-384) + var(--bh-space-16xl-256))"
+    },
+    "--bh-table-comfortable-radius": {
+      "type": "alias",
+      "value": "var(--bh-radius-2xl-12)"
+    },
+    "--bh-table-comfortable-row-height": {
+      "type": "alias",
+      "value": "var(--bh-space-9xl-64)"
+    },
+    "--bh-table-container-bg": {
+      "type": "alias",
+      "value": "var(--bh-bg-default)"
+    },
+    "--bh-table-container-border": {
+      "type": "alias",
+      "value": "var(--bh-border-subtle)"
+    },
+    "--bh-table-container-radius": {
+      "type": "alias",
+      "value": "var(--bh-radius-2xl-12)"
+    },
     "--bh-table-min-width": {
       "type": "dimension",
       "value": "960px"

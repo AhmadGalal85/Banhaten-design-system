@@ -190,6 +190,38 @@
   height: calc(var(--bh-space-8xl-48) + var(--bh-space-md-8));
 }
 
+/* Comfortable: the Table item 1.2 spec with 64px rows, 8px cells, body-md text, and no row rules. */
+.ds-table-wrap--comfortable {
+  border-radius: var(--bh-table-comfortable-radius);
+}
+
+.ds-table-wrap--comfortable .ds-table {
+  min-width: var(--bh-table-comfortable-min-width);
+}
+
+.ds-table-wrap--comfortable .ds-table th {
+  height: var(--bh-table-comfortable-header-height);
+  background: var(--bh-table-comfortable-header-bg);
+  color: var(--bh-table-comfortable-header-content);
+  font-size: var(--bh-text-body-sm-medium-font-size);
+  font-weight: var(--bh-text-body-sm-medium-font-weight);
+  letter-spacing: var(--bh-text-body-sm-medium-letter-spacing);
+  line-height: var(--bh-text-body-sm-medium-line-height);
+}
+
+.ds-table-wrap--comfortable .ds-table td {
+  height: var(--bh-table-comfortable-row-height);
+  border-top: 0;
+  color: var(--bh-table-comfortable-cell-content);
+  font-size: var(--bh-text-body-md-regular-font-size);
+  letter-spacing: var(--bh-text-body-md-regular-letter-spacing);
+  line-height: var(--bh-text-body-md-regular-line-height);
+}
+
+.ds-table-wrap--comfortable .ds-table__cell {
+  padding-inline: var(--bh-table-comfortable-cell-padding-x);
+}
+
 .ds-table__cell {
   overflow: hidden;
   padding-block: 0;

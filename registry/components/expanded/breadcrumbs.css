@@ -1,6 +1,7 @@
 .ds-breadcrumbs {
   --breadcrumbs-color: var(--bh-content-subtle);
-  --breadcrumbs-current: var(--bh-content-default);
+  --breadcrumbs-current: var(--bh-breadcrumbs-current-content);
+  --breadcrumbs-hover: var(--bh-content-default);
   --breadcrumbs-border: var(--bh-border-subtle);
   --breadcrumbs-surface: var(--bh-bg-raised);
   --breadcrumbs-radius: var(--bh-radius-lg-8);
@@ -17,6 +18,13 @@
   font-weight: var(--bh-font-weight-medium);
   letter-spacing: var(--bh-text-base-letter-spacing);
   line-height: var(--bh-text-body-md-line-height);
+}
+
+.ds-breadcrumbs--sm {
+  font-size: var(--bh-text-body-sm-medium-font-size);
+  font-weight: var(--bh-text-body-sm-medium-font-weight);
+  letter-spacing: var(--bh-text-body-sm-medium-letter-spacing);
+  line-height: var(--bh-text-body-sm-medium-line-height);
 }
 
 .ds-breadcrumbs *,
@@ -59,7 +67,7 @@
 }
 
 .ds-breadcrumbs a:hover {
-  color: var(--breadcrumbs-current);
+  color: var(--breadcrumbs-hover);
 }
 
 .ds-breadcrumbs a:focus-visible {
@@ -121,6 +129,15 @@
   width: var(--bh-space-3xl-16);
   height: var(--bh-space-3xl-16);
   display: block;
+}
+
+.ds-breadcrumbs--sm .ds-breadcrumbs__separator,
+.ds-breadcrumbs--sm .ds-breadcrumbs__separator svg {
+  width: var(--bh-space-xl-12);
+}
+
+.ds-breadcrumbs--sm .ds-breadcrumbs__separator svg {
+  height: var(--bh-space-xl-12);
 }
 
 .ds-breadcrumbs:dir(rtl) .ds-breadcrumbs__separator svg {

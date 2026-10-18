@@ -1,5 +1,5 @@
 {
-  "description": "Expanded breadcrumbs navigation with default, raised, icon, overflow, separator, and RTL variants.",
+  "description": "Expanded breadcrumbs navigation with default, raised, icon, overflow, separator, small, and RTL variants.",
   "status": "expanded",
   "variants": [
     "default",
@@ -15,6 +15,10 @@
     "icon-only",
     "slash",
     "chevron"
+  ],
+  "sizes": [
+    "md",
+    "sm"
   ],
   "rtl": {
     "inheritsDirection": true,
@@ -55,6 +59,7 @@
     "--bh-bg-raised",
     "--bh-border-focus",
     "--bh-border-subtle",
+    "--bh-breadcrumbs-current-content",
     "--bh-content-default",
     "--bh-content-subtle",
     "--bh-focus-ring-width",
@@ -78,6 +83,10 @@
     "--bh-text-base-letter-spacing",
     "--bh-text-body-2xs-regular-line-height",
     "--bh-text-body-md-font-size",
-    "--bh-text-body-md-line-height"
+    "--bh-text-body-md-line-height",
+    "--bh-text-body-sm-medium-font-size",
+    "--bh-text-body-sm-medium-font-weight",
+    "--bh-text-body-sm-medium-letter-spacing",
+    "--bh-text-body-sm-medium-line-height"
   ]
 }

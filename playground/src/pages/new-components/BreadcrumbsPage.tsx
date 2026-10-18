@@ -93,6 +93,23 @@ const stylesCode = `<div className="grid gap-4">
   />
 </div>`
 
+const sizeItems: BreadcrumbItem[] = [
+  { label: "Recruiting", href: "#" },
+  { label: "Requisitions", href: "#" },
+  { label: "REQ-12525", current: true },
+]
+
+const sizesCode = `const items: BreadcrumbItem[] = [
+  { label: "Recruiting", href: "#" },
+  { label: "Requisitions", href: "#" },
+  { label: "REQ-12525", current: true },
+]
+
+<div className="grid gap-4">
+  <Breadcrumbs aria-label="Breadcrumb" items={items} overflowLabel="More" />
+  <Breadcrumbs aria-label="Breadcrumb" items={items} overflowLabel="More" size="sm" />
+</div>`
+
 const iconOnlyCode = `<div className="grid gap-4">
   <Breadcrumbs
     aria-label="Breadcrumb"
@@ -248,6 +265,28 @@ const breadcrumbsAlternatives: DocAlternative[] = [
           overflowLabel="More"
           separator="chevron"
           style="raised"
+        />
+      </div>
+    ),
+  },
+  {
+    id: "sizes",
+    title: "Sizes",
+    description:
+      "`md` is the 15/24 default. `sm` sets a 14/20 trail with a 12px separator for dense bars such as App Header.",
+    code: sizesCode,
+    children: (
+      <div className="grid gap-4">
+        <Breadcrumbs
+          aria-label="Breadcrumb"
+          items={sizeItems}
+          overflowLabel="More"
+        />
+        <Breadcrumbs
+          aria-label="Breadcrumb"
+          items={sizeItems}
+          overflowLabel="More"
+          size="sm"
         />
       </div>
     ),

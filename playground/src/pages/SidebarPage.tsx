@@ -180,6 +180,43 @@ const collapsedCode = `<SidebarProvider className="h-[var(--bh-sidebar-min-heigh
 // Figma 48px rail. Hover or focus the avatar to reveal the user's identity;
 // click it to open the account menu.`
 
+const comfortableCode = `<SidebarProvider size="comfortable">
+  <Sidebar>
+    <SidebarHeader>
+      <SidebarHeaderBrand
+        brand="ATS360"
+        collapseAction={false}
+        logo={false}
+        searchAction={false}
+        subtitle="Recruiting"
+      />
+    </SidebarHeader>
+    <SidebarBody>
+      <SidebarMenu>
+        <SidebarMenuItem>
+          <SidebarMenuButton active icon={<LayoutGridIcon />}>Overview</SidebarMenuButton>
+        </SidebarMenuItem>
+        {/* 40px rows, 8px apart, body-md labels */}
+      </SidebarMenu>
+      <SidebarGroup className="mt-auto">
+        <SidebarGroupLabel>WORKSPACE</SidebarGroupLabel>
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <SidebarMenuButton>People & Culture</SidebarMenuButton>
+          </SidebarMenuItem>
+        </SidebarMenu>
+      </SidebarGroup>
+    </SidebarBody>
+    <SidebarFooter divider={false}>
+      <SidebarFooterUser
+        name="Omar Ali"
+        supportText="Talent acquisition"
+        variant="card"
+      />
+    </SidebarFooter>
+  </Sidebar>
+</SidebarProvider>`
+
 const nestedCode = `<SidebarMenuItem>
   <SidebarMenuButton icon={<CreditCardIcon />}>Transactions</SidebarMenuButton>
   <SidebarMenuSub>
@@ -409,6 +446,19 @@ const sidebarAlternatives: DocAlternative[] = [
     ),
   },
   {
+    id: "comfortable",
+    title: "Comfortable size, text-only brand, and card footer",
+    description:
+      "size=\"comfortable\" sets 40px rows 8px apart with body-md labels, 16px shell padding, and a 24px section gap. The brand drops its logo and stacks a module subtitle, the workspace group is pinned to the bottom, and the signed-in user is an inset card without a divider. The collapsed rail is the same as the default size.",
+    code: comfortableCode,
+    children: (
+      <SidebarPair>
+        <ComfortableSidebar />
+        <ComfortableSidebar collapsed />
+      </SidebarPair>
+    ),
+  },
+  {
     id: "nested",
     title: "Nested menus: plain and line-guided",
     description:
@@ -573,6 +623,58 @@ function WorkspaceNavigationSidebar({
               avatar={<UserAvatar name="Olivia Rhye" />}
               name="Olivia Rhye"
               supportText="olivia@acme.com"
+            />
+          </SidebarFooter>
+        </Sidebar>
+      </SidebarProvider>
+    </SidebarPreviewShell>
+  )
+}
+
+function ComfortableSidebar({ collapsed = false }: { collapsed?: boolean }) {
+  return (
+    <SidebarPreviewShell>
+      <SidebarProvider
+        className={`${previewHeight} shrink-0`}
+        defaultCollapsed={collapsed}
+        size="comfortable"
+      >
+        <Sidebar data-figma-example="comfortable-navigation">
+          <SidebarHeader>
+            <SidebarHeaderBrand
+              brand="ATS360"
+              collapseAction={false}
+              logo={false}
+              searchAction={false}
+              subtitle="Recruiting"
+            />
+          </SidebarHeader>
+          <SidebarBody>
+            <SidebarMenu>
+              <MenuItem active icon={<LayoutGridIcon />} label="Overview" />
+              <MenuItem icon={<FileIcon />} label="Requisitions" />
+              <MenuItem icon={<FolderIcon />} label="Jobs" />
+              <MenuItem icon={<UsersIcon />} label="Candidates" />
+              <MenuItem icon={<InboxIcon />} label="Interviews" />
+              <MenuItem icon={<SlidersHorizontalIcon />} label="Settings" />
+            </SidebarMenu>
+            <SidebarGroup className="mt-auto">
+              <SidebarGroupLabel>WORKSPACE</SidebarGroupLabel>
+              <SidebarMenu>
+                <SidebarMenuItem>
+                  <SidebarMenuButton>People & Culture</SidebarMenuButton>
+                </SidebarMenuItem>
+                <SidebarMenuItem>
+                  <SidebarMenuButton>E-HUB scheduling</SidebarMenuButton>
+                </SidebarMenuItem>
+              </SidebarMenu>
+            </SidebarGroup>
+          </SidebarBody>
+          <SidebarFooter divider={false}>
+            <SidebarFooterUser
+              name="Omar Ali"
+              supportText="Talent acquisition"
+              variant="card"
             />
           </SidebarFooter>
         </Sidebar>
