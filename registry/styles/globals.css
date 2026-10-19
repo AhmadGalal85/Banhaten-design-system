@@ -254,6 +254,7 @@
   --bh-social-twitter-outline-icon: var(--bh-bg-always-dark);
   --bh-social-whatsapp-fg: var(--bh-content-on-color);
   --bh-social-whatsapp-icon: var(--bh-content-on-color);
+  --bh-table-caption-content: var(--bh-content-subtle);
   --bh-table-comfortable-cell-content: var(--bh-content-default);
   --bh-table-comfortable-header-bg: var(--bh-interactive-table-header);
   --bh-table-comfortable-header-content: var(--bh-content-subtle);
@@ -973,6 +974,7 @@
   --bh-steps-vertical-width: 240px;
   --bh-streaming-text-caret-duration: 1s;
   --bh-streaming-text-caret-width: var(--bh-space-xxs-2);
+  --bh-table-cell-text-gap: var(--bh-space-sm-6);
   --bh-table-checkbox-opacity: var(--bh-opacity-100);
   --bh-table-checkbox-opacity-hidden: var(--bh-opacity-0);
   --bh-table-comfortable-cell-padding-x: var(--bh-space-md-8);

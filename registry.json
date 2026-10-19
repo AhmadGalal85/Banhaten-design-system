@@ -1534,6 +1534,7 @@
         "toolbar"
       ],
       "dependencies": [
+        "@radix-ui/react-slot@^1.2.3",
         "lucide-react@^1.17.0"
       ],
       "files": [

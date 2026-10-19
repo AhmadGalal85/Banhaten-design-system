@@ -9235,6 +9235,14 @@
         "type": "alias",
         "value": "var(--bh-space-xxs-2)"
       },
+      "--bh-table-caption-content": {
+        "type": "alias",
+        "value": "var(--bh-content-subtle)"
+      },
+      "--bh-table-cell-text-gap": {
+        "type": "alias",
+        "value": "var(--bh-space-sm-6)"
+      },
       "--bh-table-checkbox-opacity": {
         "type": "alias",
         "value": "var(--bh-opacity-100)"

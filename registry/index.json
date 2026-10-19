@@ -7335,7 +7335,12 @@
         "Table.size": {
           "type": "\"sm\" | \"lg\" | \"comfortable\"",
           "default": "sm",
-          "description": "sm and lg are 48px and 56px rows. comfortable follows Table item 1.2: 44px headers in body-sm medium on the table-header fill, 64px rows with 8px cells and body-md text, no row rules, and a 12px radius."
+          "description": "sm and lg are 48px and 56px rows; sm uses body-sm text and lg uses body-md, as in the Table item 1.2 sm and lg cells. comfortable follows Table item 1.2: 44px headers in body-sm medium on the table-header fill, 64px rows with 8px cells and body-md text, no row rules, and a 12px radius."
+        },
+        "TableItem.caption": {
+          "type": "string",
+          "default": null,
+          "description": "Second line under the label on text, avatarText, brandLogoText, payment and image items (Table item 1.2 hasCaption): body-2xs in content/subtle with no gap. Use it in lg or comfortable rows; the two lines fill 40px of a 56px row. Search matches captions; sorting uses the label."
         },
         "TableRoot.size": {
           "type": "\"comfortable\"",
@@ -7346,6 +7351,16 @@
           "type": "div",
           "default": null,
           "description": "Frame for the owned elements: 12px radius, default background, and a 1px subtle border drawn inside the edge. The table scrolls horizontally inside it."
+        },
+        "TableCellText": {
+          "type": "span",
+          "default": null,
+          "description": "Text content for an owned TableCell: children are the label, caption adds the second line, leading adds an icon or avatar 6px before the text, and tone (default | subtle) and weight (regular | medium) set the label. The label keeps the cell text size; use TableCellLink when it opens a record."
+        },
+        "TableCellLink": {
+          "type": "button",
+          "default": null,
+          "description": "A cell label that opens a record: it keeps the cell text style and colour, sits flush with the cell padding, underlines on hover and focus, and shows the focus ring 2px outside the text. Renders a button, or its child (such as an anchor) with asChild. Use it as the TableCellText label instead of a padded Button."
         }
       },
       "states": [
@@ -7366,16 +7381,19 @@
         "safe row-key cell fallback",
         "comfortable size with 44px headers, 64px rows, 8px cells, body-md text, and no row rules",
         "TableContainer frame with a 12px radius and an inside border",
-        "comfortable size on the owned table elements through TableRoot size"
+        "comfortable size on the owned table elements through TableRoot size",
+        "line + subline cells: an optional caption under text, avatarText, brandLogoText, payment and image items, and TableCellText for the owned elements",
+        "TableCellLink for flush record links in owned cells"
       ],
       "rtl": {
         "inheritsDirection": true,
         "layout": "Headers, cells, search/filter tools, selection, pagination, and actions inherit direction and use logical alignment.",
-        "textDirection": "Each avatarText name and caption uses dir=\"auto\" to resolve its own content direction, so ellipsis preserves the identifying start without changing the mirrored avatar layout.",
+        "textDirection": "Each label and caption in a line + subline cell (avatarText, captioned items and TableCellText) uses dir=\"auto\" to resolve its own content direction, so ellipsis preserves the identifying start without changing the mirrored cell layout.",
         "semantics": "Sortable headers are owned Buttons, selection uses Checkbox, progress cells are named, and row actions expose accessible labels.",
         "narrowContainers": "The toolbar wraps and the table owns local horizontal scrolling instead of overlapping controls or overflowing the page."
       },
       "dependencies": {
+        "@radix-ui/react-slot": "^1.2.3",
         "lucide-react": "^1.17.0"
       },
       "registryDependencies": [
@@ -7400,7 +7418,9 @@
         "TableBody",
         "TableRowElement",
         "TableHead",
-        "TableCell"
+        "TableCell",
+        "TableCellText",
+        "TableCellLink"
       ],
       "supportedExports": [
         {
@@ -7416,6 +7436,8 @@
             "DataTableSurface",
             "TableBody",
             "TableCell",
+            "TableCellLink",
+            "TableCellText",
             "TableContainer",
             "TableHead",
             "TableHeader",
@@ -7482,6 +7504,8 @@
         "--bh-easing-standard",
         "--bh-focus-ring-width",
         "--bh-font-family",
+        "--bh-font-weight-medium",
+        "--bh-font-weight-regular",
         "--bh-font-weight-semibold",
         "--bh-icon-size-default",
         "--bh-icon-slot-size-default",
@@ -7513,6 +7537,8 @@
         "--bh-space-xs-4",
         "--bh-space-xxs-2",
         "--bh-space-xxxs-1",
+        "--bh-table-caption-content",
+        "--bh-table-cell-text-gap",
         "--bh-table-comfortable-cell-content",
         "--bh-table-comfortable-cell-padding-x",
         "--bh-table-comfortable-header-bg",
@@ -7528,6 +7554,8 @@
         "--bh-table-selection-column-min-width",
         "--bh-text-base-letter-spacing",
         "--bh-text-body-2xs-regular-font-size",
+        "--bh-text-body-2xs-regular-font-weight",
+        "--bh-text-body-2xs-regular-letter-spacing",
         "--bh-text-body-2xs-regular-line-height",
         "--bh-text-body-3xs-regular-font-size",
         "--bh-text-body-3xs-regular-line-height",

@@ -186,8 +186,12 @@
   line-height: var(--bh-text-body-sm-regular-line-height);
 }
 
+/* lg follows the Table item 1.2 lg cells: 56px rows with body-md labels, so a label and caption fill 40px. */
 .ds-table-wrap--lg .ds-table td {
   height: calc(var(--bh-space-8xl-48) + var(--bh-space-md-8));
+  font-size: var(--bh-text-body-md-regular-font-size);
+  letter-spacing: var(--bh-text-body-md-regular-letter-spacing);
+  line-height: var(--bh-text-body-md-regular-line-height);
 }
 
 /* Comfortable: the Table item 1.2 spec with 64px rows, 8px cells, body-md text, and no row rules. */
@@ -260,7 +264,7 @@
 }
 
 .ds-table__row--disabled .ds-table-item-text,
-.ds-table__row--disabled .ds-table-avatar-text em {
+.ds-table__row--disabled .ds-table-caption {
   color: var(--bh-content-default);
 }
 
@@ -384,26 +388,39 @@
   max-width: 100%;
 }
 
-.ds-table-avatar-text > span:last-child {
+/* Line + subline: the label keeps the row's text size and the caption sits directly under it. */
+.ds-table-avatar-text > span:last-child,
+.ds-table-text-stack {
   min-width: 0;
+  max-width: 100%;
   display: grid;
-  gap: var(--bh-space-xxxs-1);
 }
 
-.ds-table-avatar-text strong {
+.ds-table-text-stack > span {
+  min-width: 0;
   overflow: hidden;
-  font-size: var(--bh-text-body-sm-regular-font-size);
-  font-weight: var(--bh-font-weight-semibold);
-  line-height: var(--bh-text-body-sm-regular-line-height);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.ds-table-avatar-text em {
+.ds-table-avatar-text strong {
   overflow: hidden;
-  color: var(--bh-content-default);
+  font-weight: var(--bh-font-weight-medium);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ds-table-icon-label > span:last-child {
+  font-weight: var(--bh-font-weight-medium);
+}
+
+.ds-table-caption {
+  overflow: hidden;
+  color: var(--bh-table-caption-content);
   font-size: var(--bh-text-body-2xs-regular-font-size);
   font-style: normal;
+  font-weight: var(--bh-text-body-2xs-regular-font-weight);
+  letter-spacing: var(--bh-text-body-2xs-regular-letter-spacing);
   line-height: var(--bh-text-body-2xs-regular-line-height);
   text-overflow: ellipsis;
   white-space: nowrap;

@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { Slot } from "@radix-ui/react-slot"
 
 import { cn } from "@/lib/utils"
 
@@ -15,6 +16,18 @@ type TableBodyProps = React.ComponentPropsWithoutRef<"tbody">
 type TableRowElementProps = React.ComponentPropsWithoutRef<"tr">
 type TableHeadProps = React.ComponentPropsWithoutRef<"th">
 type TableCellProps = React.ComponentPropsWithoutRef<"td">
+type TableCellTextProps = React.ComponentPropsWithoutRef<"span"> & {
+  /** Second line under the label, in body-2xs and content/subtle. */
+  caption?: React.ReactNode
+  /** Icon, avatar or logo before the text, 6px from it. */
+  leading?: React.ReactNode
+  tone?: "default" | "subtle"
+  weight?: "regular" | "medium"
+}
+type TableCellLinkProps = React.ComponentPropsWithoutRef<"button"> & {
+  /** Renders the child element, such as an anchor, with the link styling. */
+  asChild?: boolean
+}
 type DataTableSurfaceProps = React.ComponentPropsWithoutRef<"div">
 
 const DataTableSurface = React.forwardRef<
@@ -153,10 +166,106 @@ const TableCell = React.forwardRef<HTMLTableCellElement, TableCellProps>(
   }
 )
 
+/**
+ * Table item 1.2 text content: a label with an optional caption under it
+ * (line + subline) and an optional leading icon or avatar. The label keeps
+ * the cell's text size, so a captioned cell is 40px of text in a 56px or
+ * taller row. When the label opens a record, pass a TableCellLink so the
+ * label and caption keep one start edge.
+ */
+const TableCellText = React.forwardRef<HTMLSpanElement, TableCellTextProps>(
+  function TableCellText(
+    {
+      caption,
+      children,
+      className,
+      leading,
+      tone = "default",
+      weight = "regular",
+      ...props
+    },
+    ref
+  ) {
+    return (
+      <span
+        data-slot="table-cell-text"
+        data-tone={tone}
+        data-weight={weight}
+        ref={ref}
+        className={cn(
+          "inline-flex min-w-0 max-w-full items-center gap-[var(--bh-table-cell-text-gap)] align-middle",
+          className
+        )}
+        {...props}
+      >
+        {leading && (
+          <span
+            data-slot="table-cell-text-leading"
+            className="inline-flex shrink-0 items-center justify-center"
+          >
+            {leading}
+          </span>
+        )}
+        <span className="grid min-w-0 grid-cols-[minmax(0,1fr)]">
+          {/* Label and caption clip long text with an ellipsis; the clip margin leaves room for a link's focus ring and offset. */}
+          <span
+            data-slot="table-cell-text-label"
+            dir="auto"
+            className={cn(
+              "overflow-clip text-ellipsis whitespace-nowrap [overflow-clip-margin:var(--bh-space-md-8)]",
+              weight === "medium"
+                ? "font-[var(--bh-font-weight-medium)]"
+                : "font-[var(--bh-font-weight-regular)]",
+              tone === "subtle" && "text-[var(--bh-content-subtle)]"
+            )}
+          >
+            {children}
+          </span>
+          {caption && (
+            <span
+              data-slot="table-cell-text-caption"
+              dir="auto"
+              className="overflow-clip text-ellipsis whitespace-nowrap [overflow-clip-margin:var(--bh-space-md-8)] text-[length:var(--bh-text-body-2xs-regular-font-size)] font-[var(--bh-text-body-2xs-regular-font-weight)] leading-[var(--bh-text-body-2xs-regular-line-height)] tracking-[var(--bh-text-body-2xs-regular-letter-spacing)] text-[var(--bh-table-caption-content)]"
+            >
+              {caption}
+            </span>
+          )}
+        </span>
+      </span>
+    )
+  }
+)
+
+/**
+ * A cell label that opens a record. It reads as the cell's own text, flush
+ * with the cell padding, and underlines on hover; Table item 1.2 has no
+ * padded control in text cells. Renders a button, or its child with asChild.
+ */
+const TableCellLink = React.forwardRef<HTMLButtonElement, TableCellLinkProps>(
+  function TableCellLink({ asChild = false, className, type, ...props }, ref) {
+    const Comp = asChild ? Slot : "button"
+    return (
+      <Comp
+        data-slot="table-cell-link"
+        ref={ref}
+        type={asChild ? undefined : (type ?? "button")}
+        className={cn(
+          "inline-block max-w-full cursor-pointer truncate rounded-[var(--bh-radius-sm-4)] border-0 bg-transparent p-[var(--bh-space-none)] text-start align-top [color:inherit] [font:inherit] tracking-[inherit] no-underline outline-none hover:underline",
+          "focus-visible:underline focus-visible:outline-solid focus-visible:outline-[length:var(--bh-focus-ring-width)] focus-visible:outline-offset-[var(--bh-space-xxs-2)] focus-visible:outline-[var(--bh-border-focus)]",
+          className
+        )}
+        {...props}
+      />
+    )
+  }
+)
+
 export {
   DataTableSurface,
   TableBody,
   TableCell,
+  TableCellLink,
+  TableCellText,
   TableContainer,
   TableHead,
   TableHeader,
@@ -166,7 +275,9 @@ export {
 export type {
   DataTableSurfaceProps,
   TableBodyProps,
+  TableCellLinkProps,
   TableCellProps,
+  TableCellTextProps,
   TableContainerProps,
   TableElementsSize,
   TableHeadProps,
