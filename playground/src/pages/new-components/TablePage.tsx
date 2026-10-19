@@ -17,6 +17,8 @@ import { arabicPaginationMessages } from "@/components/ui/pagination"
 import {
   TableBody,
   TableCell,
+  TableCellLink,
+  TableCellText,
   TableContainer,
   TableHead,
   TableHeader,
@@ -61,6 +63,11 @@ const compactTableStyle = {
 const fittedTableStyle = {
   "--bh-table-min-width": "0px",
   width: 340,
+} as React.CSSProperties
+
+/** The line + subline example fits its three columns without the 960px table minimum. */
+const sublineTableStyle = {
+  "--bh-table-min-width": "0px",
 } as React.CSSProperties
 
 const mixedDirectionTableStyle = {
@@ -881,10 +888,63 @@ const sizesCode = `<div className="grid gap-4">
 </div>`
 
 const ownedRows = [
-  { approval: "Your approval", color: "amber", department: "Digital", request: "Senior Product Designer" },
-  { approval: "Approved", color: "green", department: "Digital", request: "Frontend Engineer" },
-  { approval: "Returned", color: "amber", department: "IT", request: "IT Specialist" },
+  { approval: "Your approval", color: "amber", department: "Digital", reference: "REQ-1042 · Product", request: "Senior Product Designer" },
+  { approval: "Approved", color: "green", department: "Digital", reference: "REQ-1038 · Platform", request: "Frontend Engineer" },
+  { approval: "Returned", color: "amber", department: "IT", reference: "REQ-1031 · Operations", request: "IT Specialist" },
 ] as const
+
+type SublineRow = TableRowBase & {
+  department: string
+  location: string
+  manager: string
+  managerRole: string
+  reference: string
+  request: string
+}
+
+const sublineRows: SublineRow[] = [
+  { department: "Digital", id: "req-1042", location: "Riyadh", manager: "Maya Chen", managerRole: "Design lead", reference: "REQ-1042 · Product", request: "Senior Product Designer" },
+  { department: "Digital", id: "req-1038", location: "Jeddah", manager: "Nora Ali", managerRole: "Engineering manager", reference: "REQ-1038 · Platform", request: "Frontend Engineer" },
+  { department: "IT", id: "req-1031", location: "Riyadh", manager: "Sam Rivera", managerRole: "IT manager", reference: "REQ-1031 · Operations", request: "IT Specialist" },
+]
+
+const sublineColumns: TableColumn<SublineRow>[] = [
+  {
+    id: "request",
+    header: "Request",
+    width: "fill",
+    minWidth: 220,
+    item: (row) => ({ type: "text", caption: row.reference, value: row.request, weight: "medium" }),
+  },
+  {
+    id: "manager",
+    header: "Hiring manager",
+    width: 220,
+    item: (row) => ({ type: "avatarText", caption: row.managerRole, name: row.manager }),
+  },
+  {
+    id: "department",
+    header: "Department",
+    width: 150,
+    item: (row) => ({ type: "text", caption: row.location, tone: "subtle", value: row.department }),
+  },
+]
+
+const sublineCode = `// Table: set caption on text, avatarText, brandLogoText, payment, or image items.
+const columns: TableColumn<RequestRow>[] = [
+  { id: "request", header: "Request", width: "fill", item: (row) => ({ type: "text", weight: "medium", value: row.request, caption: row.reference }) },
+  { id: "manager", header: "Hiring manager", width: 220, item: (row) => ({ type: "avatarText", name: row.manager, caption: row.managerRole }) },
+  { id: "department", header: "Department", width: 150, item: (row) => ({ type: "text", tone: "subtle", value: row.department, caption: row.location }) },
+]
+
+<Table columns={columns} rows={rows} size="lg" />
+
+// Owned elements: TableCellText inside TableCell, with TableCellLink when the label opens the record.
+<TableCell>
+  <TableCellText caption={row.reference}>
+    <TableCellLink onClick={() => openRequest(row.id)}>{row.request}</TableCellLink>
+  </TableCellText>
+</TableCell>`
 
 const ownedCode = `<TableContainer>
   <TableRoot aria-label="Requisitions" size="comfortable">
@@ -1060,7 +1120,7 @@ export default function TablePage() {
       id: "sizes",
       title: "Sizes",
       description:
-        "`lg` adds one space step to every body row of `sm`. `comfortable` follows Table item 1.2: a 44px header in body-sm medium on the table-header fill, 64px rows with 8px cells and body-md text, no row rules, and a 12px radius. The measured numbers are in Anatomy above.",
+        "`lg` adds one space step to every body row of `sm` and uses body-md text, as the Figma lg cells do. `comfortable` follows Table item 1.2: a 44px header in body-sm medium on the table-header fill, 64px rows with 8px cells and body-md text, no row rules, and a 12px radius. The measured numbers are in Anatomy above.",
       code: sizesCode,
       children: (
         <div className="grid w-full min-w-0 gap-4">
@@ -1074,6 +1134,48 @@ export default function TablePage() {
               </div>
             </div>
           ))}
+        </div>
+      ),
+    },
+    {
+      id: "line-subline",
+      title: "Line + subline",
+      description:
+        "Table item 1.2 lg cells take an optional caption under the label: body-2xs in content/subtle with no gap, so the pair fills 40px of a 56px lg row. Set `caption` on text, avatarText, brandLogoText, payment, or image items, or use `TableCellText` in owned cells, with `TableCellLink` as a label that opens the record.",
+      code: sublineCode,
+      children: (
+        <div className="grid w-full min-w-0 gap-4">
+          <div className="w-full min-w-0" style={sublineTableStyle}>
+            <Table columns={sublineColumns} rows={sublineRows} size="lg" />
+          </div>
+          <div className="w-full min-w-0" style={compactTableStyle}>
+            <TableContainer>
+              <TableRoot aria-label="Requisitions with references" className="min-w-0" size="comfortable">
+                <TableHeader>
+                  <TableRowElement>
+                    <TableHead>Request</TableHead>
+                    <TableHead>Department</TableHead>
+                    <TableHead>Approval</TableHead>
+                  </TableRowElement>
+                </TableHeader>
+                <TableBody>
+                  {ownedRows.map((row) => (
+                    <TableRowElement key={row.request}>
+                      <TableCell>
+                        <TableCellText caption={row.reference}>
+                          <TableCellLink>{row.request}</TableCellLink>
+                        </TableCellText>
+                      </TableCell>
+                      <TableCell>{row.department}</TableCell>
+                      <TableCell>
+                        <Badge color={row.color} size="lg">{row.approval}</Badge>
+                      </TableCell>
+                    </TableRowElement>
+                  ))}
+                </TableBody>
+              </TableRoot>
+            </TableContainer>
+          </div>
         </div>
       ),
     },
