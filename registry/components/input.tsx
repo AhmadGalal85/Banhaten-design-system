@@ -159,8 +159,10 @@ const inputContent = cva(
   {
     variants: {
       size: {
-        md: "px-[var(--bh-input-md-padding-x)]",
-        lg: "px-[var(--bh-input-lg-padding-x)]",
+        // Library Input frame: 8px content padding, and the value starts 4px further in when nothing precedes it,
+        // so text sits 12px from the edge and trailing icons 8px.
+        md: "px-[var(--bh-input-content-padding-x)] [&>[data-slot=input-control]:first-child]:ps-[var(--bh-input-value-inset)]",
+        lg: "px-[var(--bh-input-content-padding-x)] [&>[data-slot=input-control]:first-child]:ps-[var(--bh-input-value-inset)]",
         comfortable: "px-[var(--bh-input-comfortable-padding-x)]",
       },
     },

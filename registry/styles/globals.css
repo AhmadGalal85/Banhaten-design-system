@@ -672,6 +672,7 @@
   --bh-input-comfortable-height: var(--bh-button-md-height);
   --bh-input-comfortable-padding-x: var(--bh-space-xl-12);
   --bh-input-content-gap: var(--bh-space-sm-6);
+  --bh-input-content-padding-x: var(--bh-space-md-8);
   --bh-input-helper-gap: var(--bh-space-sm-6);
   --bh-input-icon-size: var(--bh-space-3xl-16);
   --bh-input-icon-slot-size: var(--bh-space-4xl-20);
@@ -698,6 +699,7 @@
   --bh-input-stepper-icon-size: var(--bh-space-3xl-16);
   --bh-input-tag-height: var(--bh-space-5xl-24);
   --bh-input-tag-padding-x: var(--bh-space-sm-6);
+  --bh-input-value-inset: var(--bh-space-xs-4);
   --bh-input-width: var(--bh-space-18xl-320);
   --bh-item-actions-gap: var(--bh-space-md-8);
   --bh-item-content-gap: var(--bh-space-xxs-2);
