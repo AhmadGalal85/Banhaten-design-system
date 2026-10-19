@@ -151,7 +151,9 @@
 }
 
 .ds-tabs--segment.ds-tabs--md .ds-tabs__tab,
-.ds-tabs--rounded.ds-tabs--md .ds-tabs__tab {
+.ds-tabs--rounded.ds-tabs--md .ds-tabs__tab,
+.ds-tabs--segment.ds-tabs--comfortable .ds-tabs__tab,
+.ds-tabs--rounded.ds-tabs--comfortable .ds-tabs__tab {
   min-height: var(--tabs-height-segment-md);
   padding: var(--tabs-space-md) var(--tabs-space-xl);
 }
@@ -199,6 +201,28 @@
 
 .ds-tabs--underline.ds-tabs--full .ds-tabs__tab {
   flex: 1 0 0;
+}
+
+/* Comfortable: view navigation in an app page. Tabs sit md apart with no divider under the row, and the active
+   indicator is an inset shadow so the label stays centred in the full tab height. */
+.ds-tabs--underline.ds-tabs--comfortable {
+  gap: var(--tabs-space-md);
+  border-bottom: 0;
+}
+
+.ds-tabs--underline.ds-tabs--comfortable .ds-tabs__tab {
+  min-height: var(--tabs-height-underline-sm);
+  border-bottom: 0;
+  box-shadow: inset 0 calc(var(--tabs-space-xxs) * -1) 0 0 transparent;
+}
+
+.ds-tabs--underline.ds-tabs--comfortable .ds-tabs__content {
+  height: var(--tabs-height-underline-content);
+}
+
+.ds-tabs--underline.ds-tabs--comfortable .ds-tabs__tab[aria-selected="true"],
+.ds-tabs--underline.ds-tabs--comfortable .ds-tabs__tab[data-state="active"] {
+  box-shadow: inset 0 calc(var(--tabs-space-xxs) * -1) 0 0 var(--tabs-content-brand);
 }
 
 .ds-tabs--rtl .ds-tabs__tab {
