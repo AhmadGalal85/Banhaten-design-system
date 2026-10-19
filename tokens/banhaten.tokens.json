@@ -8135,6 +8135,14 @@
         "type": "alias",
         "value": "var(--bh-opacity-70)"
       },
+      "--bh-page-header-comfortable-action-min-width": {
+        "type": "string",
+        "value": "calc(var(--bh-space-12xl-128) + var(--bh-space-6xl-32))"
+      },
+      "--bh-page-header-comfortable-primary-action-min-width": {
+        "type": "string",
+        "value": "calc(var(--bh-space-12xl-128) + var(--bh-space-8xl-48))"
+      },
       "--bh-pagination-action-gap": {
         "type": "alias",
         "value": "var(--bh-space-md-8)"

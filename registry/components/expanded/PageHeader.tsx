@@ -1,4 +1,4 @@
-import type { ElementType, ReactNode } from "react";
+import { isValidElement, type ElementType, type ReactNode } from "react";
 import { HomeIcon as LucideHomeIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Breadcrumbs as OwnedBreadcrumbs } from "./Breadcrumbs";
@@ -30,29 +30,47 @@ export type PageHeaderTabs = Pick<
   | "onActiveIndexChange"
 >;
 
+export type PageHeaderSize = "default" | "comfortable";
+
 export type PageHeaderProps = {
-  actions?: PageHeaderAction[] | false;
+  /** Action data rendered as secondary Buttons, or your own action nodes. */
+  actions?: PageHeaderAction[] | ReactNode | false;
   breadcrumbLabel?: string;
   breadcrumbs?: PageHeaderBreadcrumb[] | false;
+  /** Supporting content under the description, such as a status badge. */
+  children?: ReactNode;
   className?: string;
-  description?: string;
+  description?: ReactNode;
   dir?: "ltr" | "rtl";
   icon?: ReactNode | false;
   headingLevel?: 1 | 2 | 3 | 4 | 5 | 6;
   metaInfo?: string;
+  /**
+   * `comfortable` is the page heading inside an app shell whose header already
+   * carries the breadcrumbs: no block padding, 8px between title and
+   * description, 12px between actions, 40px action Buttons, and no icon or tabs
+   * unless you pass them.
+   */
+  size?: PageHeaderSize;
   tabs?: PageHeaderTabs | false;
-  title?: string;
+  /** Heading text; inline content such as a record name and its type is allowed. */
+  title?: ReactNode;
 };
 
 function classes(...names: Array<string | false | undefined>) {
   return names.filter(Boolean).join(" ");
 }
 
+/** Action data is an array of plain `{ label }` objects; anything else is rendered as nodes. */
+function isActionData(actions: PageHeaderProps["actions"]): actions is PageHeaderAction[] {
+  return Array.isArray(actions) && actions.every((action) => action !== null && typeof action === "object" && !isValidElement(action) && "label" in action);
+}
+
 function HomeIcon() {
   return <LucideHomeIcon aria-hidden="true" className="ds-page-header__home-icon" strokeWidth="var(--bh-icon-stroke-190)" />;
 }
 
-function Action({ action }: { action: PageHeaderAction }) {
+function Action({ action, density }: { action: PageHeaderAction; density: "default" | "comfortable" }) {
   const label = (
     <span
       className="min-w-0 px-[var(--bh-button-label-padding-x)]"
@@ -65,7 +83,7 @@ function Action({ action }: { action: PageHeaderAction }) {
 
   if (action.href) {
     return (
-      <Button asChild density="default" variant="secondary">
+      <Button asChild density={density} variant="secondary">
         <a
           aria-disabled={action.disabled || undefined}
           aria-label={action.ariaLabel}
@@ -90,7 +108,7 @@ function Action({ action }: { action: PageHeaderAction }) {
       aria-label={action.ariaLabel}
       disabled={action.disabled}
       onClick={action.onClick}
-      density="default"
+      density={density}
       type="button"
       variant="secondary"
     >
@@ -103,22 +121,32 @@ export function PageHeader({
   actions = [],
   breadcrumbLabel,
   breadcrumbs = [],
+  children,
   className,
   description,
   dir,
   headingLevel = 1,
   icon,
   metaInfo,
-  tabs = {},
+  size = "default",
+  tabs,
   title,
 }: PageHeaderProps) {
+  const comfortable = size === "comfortable";
   const breadcrumbItems = breadcrumbs === false ? [] : breadcrumbs;
-  const actionItems = actions === false ? [] : actions;
-  const showIcon = icon !== false;
+  const actionItems = isActionData(actions) ? actions : [];
+  const actionNodes = actions !== false && !isActionData(actions) ? actions : null;
+  // The comfortable heading has no icon or tabs unless they are passed.
+  const showIcon = icon !== false && !(comfortable && icon === undefined);
+  const tabsConfig = tabs ?? (comfortable ? false : {});
   const Heading = `h${headingLevel}` as ElementType;
 
   return (
-    <header className={classes("ds-page-header", className)} dir={dir}>
+    <header
+      className={classes("ds-page-header", comfortable && "ds-page-header--comfortable", className)}
+      data-size={size}
+      dir={dir}
+    >
       {breadcrumbItems.length > 0 && (
         <OwnedBreadcrumbs
           aria-label={breadcrumbLabel ?? "Breadcrumb"}
@@ -147,26 +175,28 @@ export function PageHeader({
                 {description}
               </p>
             )}
+            {children && <div className="ds-page-header__supporting">{children}</div>}
           </div>
 
           {actionItems.length > 0 && (
             <div className="ds-page-header__actions">
               {actionItems.map((action, index) => (
-                <Action action={action} key={`${action.label}-${index}`} />
+                <Action action={action} density={comfortable ? "comfortable" : "default"} key={`${action.label}-${index}`} />
               ))}
             </div>
           )}
+          {actionNodes && <div className="ds-page-header__actions">{actionNodes}</div>}
         </div>
 
-        {tabs !== false && (
+        {tabsConfig !== false && (
           <Tabs
-            ariaLabel={tabs.ariaLabel}
+            ariaLabel={tabsConfig.ariaLabel}
             className="ds-page-header__tabs"
-            fullWidth={tabs.fullWidth ?? true}
-            items={tabs.items}
-            activeIndex={tabs.activeIndex}
-            defaultActiveIndex={tabs.defaultActiveIndex}
-            onActiveIndexChange={tabs.onActiveIndexChange}
+            fullWidth={tabsConfig.fullWidth ?? true}
+            items={tabsConfig.items}
+            activeIndex={tabsConfig.activeIndex}
+            defaultActiveIndex={tabsConfig.defaultActiveIndex}
+            onActiveIndexChange={tabsConfig.onActiveIndexChange}
             rootClassName="ds-page-header__tabs-root"
             size="md"
             variant="underline"
