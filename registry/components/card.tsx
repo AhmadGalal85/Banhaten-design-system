@@ -8,6 +8,7 @@ import { Button, type ButtonProps } from "./button"
 type CardOrientation = "vertical" | "horizontal"
 type CardType = "leading-image" | "trailing-image" | "full-image"
 type CardBreakpoint = "desktop" | "mobile"
+type CardSize = "default" | "comfortable"
 
 const cardVariants = cva(
   [
@@ -16,10 +17,14 @@ const cardVariants = cva(
     "text-[var(--bh-content-default)] shadow-[inset_0_0_0_var(--bh-border-width-default)_var(--bh-card-border)]",
     "[--bh-card-bg:var(--bh-bg-raised)]",
     "[--bh-card-border:var(--bh-border-subtle)]",
-    "[--bh-card-radius:var(--bh-radius-3xl-16)]",
   ],
   {
     variants: {
+      // comfortable is the app-shell panel: a smaller radius than the library cards.
+      size: {
+        default: "[--bh-card-radius:var(--bh-radius-3xl-16)]",
+        comfortable: "[--bh-card-radius:var(--bh-card-comfortable-radius)]",
+      },
       orientation: {
         vertical: "flex-col",
         horizontal: "items-stretch",
@@ -67,6 +72,7 @@ const cardVariants = cva(
       },
     ],
     defaultVariants: {
+      size: "default",
       orientation: "vertical",
       type: "leading-image",
       breakpoint: "desktop",
@@ -109,15 +115,18 @@ type CardActionsProps = React.ComponentProps<"div"> & {
 }
 
 type CardFooterProps = React.ComponentProps<"div">
-type CardSurfaceProps = React.ComponentPropsWithoutRef<"article">
+type CardSurfaceProps = React.ComponentPropsWithoutRef<"article"> & {
+  size?: CardSize
+}
 
 const CardSurface = React.forwardRef<HTMLElement, CardSurfaceProps>(
-  function CardSurface({ className, ...props }, ref) {
+  function CardSurface({ className, size = "default", ...props }, ref) {
     return (
       <article
         data-slot="card-surface"
+        data-size={size}
         ref={ref}
-        className={cn(cardVariants(), className)}
+        className={cn(cardVariants({ size }), className)}
         {...props}
       />
     )
@@ -144,6 +153,7 @@ const Card = React.forwardRef<HTMLElement, CardProps>(function Card({
   showImage,
   showMoreButton,
   showSubtitle,
+  size = "default",
   subtitle,
   title,
   type = "leading-image",
@@ -199,10 +209,12 @@ const Card = React.forwardRef<HTMLElement, CardProps>(function Card({
       data-slot="card"
       data-breakpoint={cardBreakpoint}
       data-orientation={cardOrientation}
+      data-size={size ?? "default"}
       data-type={cardType}
       ref={ref}
       className={cn(
         cardVariants({
+          size,
           orientation: cardOrientation,
           type: cardType,
           breakpoint: cardBreakpoint,
@@ -633,6 +645,7 @@ export {
   type CardMediaProps,
   type CardOrientation,
   type CardProps,
+  type CardSize,
   type CardSurfaceProps,
   type CardType,
 }

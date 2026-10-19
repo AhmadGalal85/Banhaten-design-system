@@ -7,6 +7,23 @@
   "registryDependencies": [
     "button"
   ],
+  "props": {
+    "Alert.descriptionColor": {
+      "type": "\"status\" | \"default\"",
+      "default": "status",
+      "description": "status sets the description in the status colour, as in the library; default sets it in content/default, as the ATS360 frames do."
+    },
+    "Alert.icon": {
+      "type": "ReactNode",
+      "default": null,
+      "description": "Replaces the status icon in its 20px slot."
+    },
+    "Alert.isExpandable": {
+      "type": "boolean",
+      "default": false,
+      "description": "Uses the expanded layout when the alert has a description or a visible action; otherwise it stays compact."
+    }
+  },
   "parts": [
     "Alert"
   ],

@@ -15,10 +15,25 @@ Tabs is a Radix-backed local navigation primitive with underline, segmented, and
 | Prop | Values |
 | --- | --- |
 | `variant` | `underline`, `segment`, `rounded` |
-| `size` | `md`, `sm`, `xs` |
+| `size` | `md`, `sm`, `xs`, `comfortable` |
 | `fullWidth` | `boolean`; default `false`. Equal shares while labels fit; content-safe scrolling under pressure. |
 | `activeIndex`, `defaultActiveIndex` | controlled or uncontrolled index |
 | `onActiveIndexChange` | selected-index callback |
+
+### Comfortable size
+
+`size="comfortable"` is the view navigation in an app page: the `View navigation` row in the ATS360 product frames.
+
+- Underline tabs are `48px` tall with a `36px` content row and `2px` label padding.
+- Tabs sit `8px` apart, with no divider under the row.
+- The active tab's `2px` brand indicator is an inset shadow, so the label stays centred in the full tab height.
+- Active labels are body-md medium in `content/default`; the others are body-md regular in `content/subtle`.
+
+The library `Tabs` frame keeps `16px` gaps and a `1px` divider; the other sizes still follow it. Segment and rounded tabs render `comfortable` like `md`.
+
+```tsx
+<Tabs ariaLabel="Requisition views" items={["All requests", "Needs my approval", "Drafts"]} size="comfortable" />
+```
 
 ## Token Contract
 
@@ -66,8 +81,8 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 | `supportedExports` | `components/tabs.tsx: Tabs, TabsContent, TabsList, TabsRoot, TabsTrigger` |
 | `parts` | `Tabs`, `TabsRoot`, `TabsList`, `TabsTrigger`, `TabsContent` |
 | `registryDependencies` | None |
-| `features` | `Radix keyboard behavior`, `controlled active index`, `controlled value`, `optional panels`, `content-hug tabs`, `content-safe full-width tabs`, `horizontal overflow without label overlap` |
-| `sizes` | `md`, `sm`, `xs` |
+| `features` | `Radix keyboard behavior`, `controlled active index`, `controlled value`, `optional panels`, `content-hug tabs`, `content-safe full-width tabs`, `horizontal overflow without label overlap`, `comfortable view-navigation size: 48px underline tabs 8px apart, inset indicator, no divider` |
+| `sizes` | `md`, `sm`, `xs`, `comfortable` |
 | `tokens` | `--bh-bg-default`, `--bh-bg-neutral-subtle`, `--bh-border-default`, `--bh-content-brand-default`, `--bh-content-default`, `--bh-content-subtle`, `--bh-font-family`, `--bh-font-weight-medium`, `--bh-opacity-60`, `--bh-radius-full`, `--bh-radius-lg-8`, `--bh-radius-md-6`, `--bh-space-3xl-16`, `--bh-space-6xl-32`, `--bh-space-7xl-40`, `--bh-space-8xl-48`, `--bh-space-lg-10`, `--bh-space-md-8`, `--bh-space-sm-6`, `--bh-space-xl-12`, `--bh-space-xs-4`, `--bh-space-xxs-2`, `--bh-space-xxxs-1`, `--bh-text-body-md-regular-font-size`, `--bh-text-body-md-regular-font-weight`, `--bh-text-body-md-regular-letter-spacing`, `--bh-text-body-md-regular-line-height`, `--elevation-button-soft` |
 | `variants` | `underline`, `segment`, `rounded` |
 <!-- registry-contract:end -->

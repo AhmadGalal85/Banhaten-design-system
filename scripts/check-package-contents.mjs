@@ -13,7 +13,8 @@ import { createPackedArtifact } from "./package-artifact.mjs"
 
 const execFileAsync = promisify(execFile)
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
-const maxPackedSize = 725_000
+// 0.5 adds AI components and ECharts sources; retain a bounded size gate.
+const maxPackedSize = 900_000
 const artifact = await createPackedArtifact(repoRoot)
 
 try {
@@ -93,10 +94,14 @@ try {
     pack.size < maxPackedSize,
     `packed artifact exceeds ${maxPackedSize / 1000} KB: ${pack.size}`
   )
-  assert.ok(
-    (packedFiles.get(cliRelativePath)?.mode ?? 0) & 0o100,
-    "CLI entry must be executable"
-  )
+  // Windows does not preserve POSIX executable bits. Linux CI verifies the
+  // mode; all platforms verify the entry point through the packed CLI smoke.
+  if (process.platform !== "win32") {
+    assert.ok(
+      (packedFiles.get(cliRelativePath)?.mode ?? 0) & 0o100,
+      "CLI entry must be executable"
+    )
+  }
 
   await linkDeclaredRuntimeDependencies(
     packageRoot,

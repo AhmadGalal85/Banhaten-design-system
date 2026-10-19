@@ -19,15 +19,42 @@ Figma reference: `Page Header`, node `1154:2816` in `Design system 3.0 Copy`.
 
 | Prop | Type | Default |
 | --- | --- | --- |
-| `title` | `string` | `Section Tile` |
+| `title` | `ReactNode` (inline content) | `Section Tile` |
 | `metaInfo` | `string` | `Meta info` |
-| `description` | `string` | `Section description` |
-| `icon` | `ReactNode` or `false` | home icon |
+| `description` | `ReactNode` (inline content) | `Section description` |
+| `icon` | `ReactNode` or `false` | home icon; none in `comfortable` unless passed |
 | `breadcrumbs` | `PageHeaderBreadcrumb[]` or `false` | four `Home` items |
-| `actions` | `PageHeaderAction[]` or `false` | four `Button` actions |
-| `tabs` | `PageHeaderTabs` or `false` | underline `Tabs` |
+| `actions` | `PageHeaderAction[]`, your own nodes, or `false` | four `Button` actions |
+| `children` | `ReactNode` | none; supporting content under the description, such as a status badge |
+| `size` | `default` or `comfortable` | `default` |
+| `tabs` | `PageHeaderTabs` or `false` | underline `Tabs`; none in `comfortable` unless passed |
 | `tabs.fullWidth` | `boolean` | `true`; set `false` for content-width triggers |
 | `dir` | `ltr` or `rtl` | `ltr` |
+
+### Comfortable size
+
+`size="comfortable"` is the page heading inside an app shell whose header already carries the breadcrumbs. This is the `Page heading` frame in the ATS360 product files.
+
+- **Spacing:** no block padding; the title and description sit `8px` apart, and actions sit `24px` from the copy and `12px` from each other.
+- **Action data** render as `40px` (`density="comfortable"`) secondary Buttons.
+- **Action widths:** Buttons in the actions keep a minimum width of `160px`, or `176px` for primary Buttons. Longer labels grow past it, and icon-only Buttons keep their own size.
+- **Icon and tabs** appear only when you pass them.
+
+When a page needs a primary action, pass your own nodes instead of action data. The page's Buttons keep their own variants:
+
+```tsx
+<PageHeader
+  size="comfortable"
+  title="Requisitions"
+  description="Track headcount requests, budget checks, and approval ownership."
+  actions={<>
+    <Button variant="outline">Budgets</Button>
+    <Button>Create request</Button>
+  </>}
+/>
+```
+
+`description` takes inline content, for example a record ID followed by its status text. `children` render under it in a wrapping row, for badges or other supporting content.
 
 ## Structure
 
@@ -55,11 +82,12 @@ The component consumes Banhaten semantic tokens and component aliases. Do not ha
 
 ## Pixel Rules
 
-- Header root is vertically padded by `20px`.
+- Header root is vertically padded by `20px`; `comfortable` has no padding.
 - Breadcrumb and body text use `15px / 24px`.
 - Title uses `24px / 28px` at weight `600`.
 - Meta text uses `12px / 16px`.
-- Title row and action group are separated by `40px`.
+- Title row and action group are separated by `40px`; `24px` in `comfortable`.
+- Title and description are `4px` apart; `8px` in `comfortable`. Actions are `8px` apart; `12px` in `comfortable`.
 - Populated breadcrumb icon slots remain `20px`; empty slots collapse to `0px`.
 - Actions use Button's `secondary`, `density="default"` contract (`36px` high, resolving to `sm`); PageHeader owns only action-group placement and gap.
 - Tabs use the existing `underline`, `md`, `fullWidth` treatment by default. Full-width triggers keep equal shares while labels fit; both full and content-width modes preserve intrinsic label width and scroll horizontally when the row is narrower than its labels.
@@ -100,8 +128,14 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 | `supportedExports` | `components/expanded/PageHeader.tsx: PageHeader` |
 | `parts` | `PageHeader` |
 | `registryDependencies` | `breadcrumbs`, `button`, `tabs` |
-| `features` | `Breadcrumb-owned icon-slot visibility`, `Button-owned default-density secondary action styling`, `content-safe horizontal tab overflow`, `full-width tab opt-out` |
+| `props.PageHeader.size` | `"default" \| "comfortable"; default "default"; comfortable is the page heading inside an app shell whose header carries the breadcrumbs: no block padding, 8px between title and description, 24px between copy and actions, 12px between actions, 40px action Buttons with a 160px minimum width (176px for primary), and no icon or tabs unless passed.` |
+| `props.PageHeader.actions` | `PageHeaderAction[] \| ReactNode \| false; default "[]"; Action data renders secondary Buttons at the header density; pass your own nodes for primary actions or other controls.` |
+| `props.PageHeader.description` | `ReactNode; default null; Inline description content under the title, in body-md and content/subtle.` |
+| `props.PageHeader.children` | `ReactNode; default null; Supporting content under the description, such as status badges, in a wrapping row with 8px gaps.` |
+| `props.PageHeader.title` | `ReactNode; default null; Heading content in heading-md semibold (24/28); inline content such as a record name and its type is allowed.` |
+| `features` | `Breadcrumb-owned icon-slot visibility`, `Button-owned default-density secondary action styling`, `content-safe horizontal tab overflow`, `full-width tab opt-out`, `comfortable size for app-shell page headings`, `custom action nodes and rich descriptions` |
 | `modes` | `breadcrumbs`, `metadata`, `description`, `actions`, `tabs` |
+| `sizes` | `default`, `comfortable` |
 | `states` | `default`, `without-icon`, `without-actions`, `without-tabs` |
-| `tokens` | `--bh-button-label-padding-x`, `--bh-content-brand-default`, `--bh-content-default`, `--bh-content-muted`, `--bh-content-subtle`, `--bh-focus-ring-width`, `--bh-font-family`, `--bh-icon-stroke-190`, `--bh-space-2xl-14`, `--bh-space-3xl-16`, `--bh-space-4xl-20`, `--bh-space-5xl-24`, `--bh-space-7xl-40`, `--bh-space-lg-10`, `--bh-space-md-8`, `--bh-space-xs-4`, `--bh-space-xxs-2`, `--bh-text-body-2xs-regular-font-size`, `--bh-text-body-2xs-regular-font-weight`, `--bh-text-body-2xs-regular-line-height`, `--bh-text-body-md-medium-font-size`, `--bh-text-body-md-medium-font-weight`, `--bh-text-body-md-medium-line-height`, `--bh-text-body-md-regular-font-size`, `--bh-text-body-md-regular-font-weight`, `--bh-text-body-md-regular-letter-spacing`, `--bh-text-body-md-regular-line-height`, `--bh-text-heading-md-semibold-font-size`, `--bh-text-heading-md-semibold-font-weight`, `--bh-text-heading-md-semibold-line-height` |
+| `tokens` | `--bh-button-label-padding-x`, `--bh-content-brand-default`, `--bh-content-default`, `--bh-content-muted`, `--bh-content-subtle`, `--bh-focus-ring-width`, `--bh-font-family`, `--bh-icon-stroke-190`, `--bh-page-header-comfortable-action-min-width`, `--bh-page-header-comfortable-primary-action-min-width`, `--bh-space-2xl-14`, `--bh-space-3xl-16`, `--bh-space-4xl-20`, `--bh-space-5xl-24`, `--bh-space-7xl-40`, `--bh-space-lg-10`, `--bh-space-md-8`, `--bh-space-xl-12`, `--bh-space-xs-4`, `--bh-space-xxs-2`, `--bh-text-body-2xs-regular-font-size`, `--bh-text-body-2xs-regular-font-weight`, `--bh-text-body-2xs-regular-line-height`, `--bh-text-body-md-medium-font-size`, `--bh-text-body-md-medium-font-weight`, `--bh-text-body-md-medium-line-height`, `--bh-text-body-md-regular-font-size`, `--bh-text-body-md-regular-font-weight`, `--bh-text-body-md-regular-letter-spacing`, `--bh-text-body-md-regular-line-height`, `--bh-text-heading-md-semibold-font-size`, `--bh-text-heading-md-semibold-font-weight`, `--bh-text-heading-md-semibold-line-height` |
 <!-- registry-contract:end -->

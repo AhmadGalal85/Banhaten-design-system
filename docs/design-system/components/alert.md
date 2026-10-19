@@ -12,6 +12,7 @@ The implementation covers the Alert matrix from Figma:
 | --- | --- |
 | `status` | `danger`, `success`, `warning`, `info`, `neutral` |
 | `isExpandable` | `false`, `true` |
+| `descriptionColor` | `status`, `default` |
 | `dir` | `ltr`, `rtl` |
 
 ## API
@@ -30,10 +31,12 @@ The implementation covers the Alert matrix from Figma:
 | Prop | Default |
 | --- | --- |
 | `status` | `neutral` |
-| `isExpandable` | `false`; requires at least one visible action |
+| `isExpandable` | `false`; expands when there is a description or a visible action |
 | `dir` | inherited |
 | `title` | none |
 | `description` | none |
+| `descriptionColor` | `status`: the description in the status colour; `default` sets it in `content/default`, as the ATS360 frames do |
+| `icon` | the status icon; pass a node to replace it |
 | `messages` | English close-button message; accepts partial localized overrides |
 | `closeLabel` | overrides `messages.close` |
 | `actions` | none |
@@ -45,7 +48,7 @@ The implementation covers the Alert matrix from Figma:
 
 - Compact alerts are `470px` wide and `56px` tall with `16px` padding.
 - Expandable alerts are `500px` wide, content-sized, and use `20px 16px` padding.
-- `isExpandable` falls back to the compact layout when no action is visible.
+- `isExpandable` falls back to the compact layout when there is no description and no visible action. A description without actions matches the library Alert with Actions Links turned off.
 - Compact rows use `8px` radius; expandable rows use `10px` radius.
 - Status glyphs are `18px` in `20px` slots; close controls are `20px` with a `16px` close glyph.
 - Compact content uses `8px` between icon and title.
@@ -55,7 +58,7 @@ The implementation covers the Alert matrix from Figma:
 - Expanded action rows retain `20px` of block-end padding.
 - Expanded height grows with title and description content; direction does not select a height.
 - Titles use `15px / 24px` medium text.
-- Descriptions use `14px / 20px` regular text at `80%` opacity.
+- Descriptions use `14px / 20px` regular text in the status colour (`content/{status}/default`, as in the library), or `content/default` with `descriptionColor="default"`. Titles use the strong status colour.
 
 ## Token Contract
 
@@ -63,7 +66,7 @@ The component consumes Banhaten semantic tokens and component aliases. Do not ha
 
 - Backgrounds: `--bh-bg-danger-subtle`, `--bh-bg-success-subtle`, `--bh-bg-warning-subtle`, `--bh-bg-info-subtle`, `--bh-bg-neutral-subtle`
 - Borders: `--bh-border-danger-subtle`, `--bh-border-success-subtle`, `--bh-border-warning-subtle`, `--bh-border-info-subtle`, `--bh-border-subtle`, `--bh-border-default`
-- Content: `--bh-content-danger-strong`, `--bh-content-success-strong`, `--bh-content-warning-strong`, `--bh-content-brand-strong`, `--bh-content-default`
+- Content: `--bh-content-danger-strong`, `--bh-content-success-strong`, `--bh-content-warning-strong`, `--bh-content-brand-strong` for titles; `--bh-content-danger-default`, `--bh-content-success-default`, `--bh-content-warning-default`, `--bh-content-brand-default` for descriptions and icons; `--bh-content-default`
 - Shape: `--bh-radius-lg-8`, `--bh-radius-xl-10`, `--bh-radius-full`
 - Space: `--bh-space-md-8`, `--bh-space-xl-12`, `--bh-space-3xl-16`, `--bh-space-4xl-20`
 
@@ -106,6 +109,9 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 | `supportedExports` | `components/alert.tsx: Alert, alertVariants, arabicAlertMessages` |
 | `parts` | `Alert` |
 | `registryDependencies` | `button` |
+| `props.Alert.descriptionColor` | `"status" \| "default"; default "status"; status sets the description in the status colour, as in the library; default sets it in content/default, as the ATS360 frames do.` |
+| `props.Alert.icon` | `ReactNode; default null; Replaces the status icon in its 20px slot.` |
+| `props.Alert.isExpandable` | `boolean; default false; Uses the expanded layout when the alert has a description or a visible action; otherwise it stays compact.` |
 | `tokens` | `--bh-alert-compact-height`, `--bh-alert-compact-padding`, `--bh-alert-compact-radius`, `--bh-alert-compact-width`, `--bh-alert-expanded-padding-x`, `--bh-alert-expanded-padding-y`, `--bh-alert-expanded-radius`, `--bh-alert-expanded-width`, `--bh-alert-icon-size`, `--bh-alert-icon-slot-size`, `--bh-bg-danger-subtle`, `--bh-bg-info-subtle`, `--bh-bg-neutral-subtle`, `--bh-bg-success-subtle`, `--bh-bg-warning-subtle`, `--bh-border-danger-subtle`, `--bh-border-default`, `--bh-border-info-subtle`, `--bh-border-subtle`, `--bh-border-success-subtle`, `--bh-border-warning-subtle`, `--bh-border-width-default`, `--bh-content-brand-default`, `--bh-content-brand-strong`, `--bh-content-danger-default`, `--bh-content-danger-strong`, `--bh-content-default`, `--bh-content-subtle`, `--bh-content-success-default`, `--bh-content-success-strong`, `--bh-content-warning-default`, `--bh-content-warning-strong`, `--bh-font-family`, `--bh-font-weight-medium`, `--bh-font-weight-regular`, `--bh-icon-stroke-225`, `--bh-radius-full`, `--bh-space-3xl-16`, `--bh-space-md-8`, `--bh-space-xl-12`, `--bh-space-xs-4`, `--bh-space-xxs-2`, `--bh-text-base-letter-spacing`, `--bh-text-body-md-medium-font-size`, `--bh-text-body-md-medium-letter-spacing`, `--bh-text-body-md-medium-line-height`, `--bh-text-body-md-underline-font-size`, `--bh-text-body-md-underline-font-weight`, `--bh-text-body-md-underline-letter-spacing`, `--bh-text-body-md-underline-line-height`, `--bh-text-body-sm-regular-font-size`, `--bh-text-body-sm-regular-letter-spacing`, `--bh-text-body-sm-regular-line-height` |
 | `variants` | `danger`, `success`, `warning`, `info`, `neutral` |
 <!-- registry-contract:end -->

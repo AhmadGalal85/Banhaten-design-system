@@ -1,6 +1,40 @@
 {
   "description": "Expanded page header composition with breadcrumbs, metadata, description copy, action groups, responsive layout, and content-safe scrollable local tabs.",
   "status": "expanded",
+  "sizes": [
+    "default",
+    "comfortable"
+  ],
+  "defaults": {
+    "sizes": "default"
+  },
+  "props": {
+    "PageHeader.size": {
+      "type": "\"default\" | \"comfortable\"",
+      "default": "default",
+      "description": "comfortable is the page heading inside an app shell whose header carries the breadcrumbs: no block padding, 8px between title and description, 24px between copy and actions, 12px between actions, 40px action Buttons with a 160px minimum width (176px for primary), and no icon or tabs unless passed."
+    },
+    "PageHeader.actions": {
+      "type": "PageHeaderAction[] | ReactNode | false",
+      "default": "[]",
+      "description": "Action data renders secondary Buttons at the header density; pass your own nodes for primary actions or other controls."
+    },
+    "PageHeader.description": {
+      "type": "ReactNode",
+      "default": null,
+      "description": "Inline description content under the title, in body-md and content/subtle."
+    },
+    "PageHeader.children": {
+      "type": "ReactNode",
+      "default": null,
+      "description": "Supporting content under the description, such as status badges, in a wrapping row with 8px gaps."
+    },
+    "PageHeader.title": {
+      "type": "ReactNode",
+      "default": null,
+      "description": "Heading content in heading-md semibold (24/28); inline content such as a record name and its type is allowed."
+    }
+  },
   "states": [
     "default",
     "without-icon",
@@ -18,7 +52,9 @@
     "Breadcrumb-owned icon-slot visibility",
     "Button-owned default-density secondary action styling",
     "content-safe horizontal tab overflow",
-    "full-width tab opt-out"
+    "full-width tab opt-out",
+    "comfortable size for app-shell page headings",
+    "custom action nodes and rich descriptions"
   ],
   "rtl": {
     "inheritsDirection": true,
@@ -67,6 +103,8 @@
     "--bh-focus-ring-width",
     "--bh-font-family",
     "--bh-icon-stroke-190",
+    "--bh-page-header-comfortable-action-min-width",
+    "--bh-page-header-comfortable-primary-action-min-width",
     "--bh-space-2xl-14",
     "--bh-space-3xl-16",
     "--bh-space-4xl-20",
@@ -74,6 +112,7 @@
     "--bh-space-7xl-40",
     "--bh-space-lg-10",
     "--bh-space-md-8",
+    "--bh-space-xl-12",
     "--bh-space-xs-4",
     "--bh-space-xxs-2",
     "--bh-text-body-2xs-regular-font-size",

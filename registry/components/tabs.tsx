@@ -9,7 +9,11 @@ import { useResolvedDirection } from "@/hooks/use-direction"
 import "./tabs.css"
 
 export type TabsVariant = "underline" | "segment" | "rounded"
-export type TabsSize = "md" | "sm" | "xs"
+/**
+ * `comfortable` is the view navigation in an app page (ATS360 frames): underline tabs 48px tall, 8px apart, with the
+ * active indicator drawn inside the tab and no divider under the row. Segment and rounded tabs render it like `md`.
+ */
+export type TabsSize = "md" | "sm" | "xs" | "comfortable"
 
 export type TabsItem = {
   content?: React.ReactNode

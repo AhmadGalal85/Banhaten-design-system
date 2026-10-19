@@ -79,7 +79,7 @@ export type TableAction = {
 
 export type TableItem =
   | { type: "checkbox"; ariaLabel?: string; checked: boolean; disabled?: boolean; indeterminate?: boolean; onCheckedChange?: (checked: boolean) => void }
-  | { type: "text"; tone?: "default" | "subtle"; value: string; weight?: "regular" | "medium" }
+  | { type: "text"; caption?: string; tone?: "default" | "subtle"; value: string; weight?: "regular" | "medium" }
   | { type: "avatarText"; caption?: string; name: string; src?: string; status?: "top" | "bottom" }
   | { type: "rating"; max?: 5; value: number }
   | { type: "progress"; label?: string; tone?: "success" | "brand"; value: number }
@@ -89,9 +89,9 @@ export type TableItem =
   | { type: "avatarStack"; addLabel?: string; avatars: AvatarItem[]; canAdd?: boolean; count?: number; onAdd?: () => void }
   | { type: "tags"; items: string[]; maxVisible?: number }
   | { type: "file"; label?: string }
-  | { type: "brandLogoText"; label: string; logoSrc?: string }
-  | { type: "payment"; brand: string; label?: string }
-  | { type: "image"; label: string; src: string }
+  | { type: "brandLogoText"; caption?: string; label: string; logoSrc?: string }
+  | { type: "payment"; brand: string; caption?: string; label?: string }
+  | { type: "image"; caption?: string; label: string; src: string }
   | { type: "action"; icon: TableAction["icon"]; label: string; onAction?: () => void }
   | { type: "actionGroup"; actions: TableAction[] };
 
@@ -750,7 +750,9 @@ function getTableItemSortValue(item: TableItem): TableSortValue {
 
 function getTableItemText(item: TableItem) {
   const value = getTableItemSortValue(item);
-  return value === null || value === undefined ? "" : String(value);
+  const text = value === null || value === undefined ? "" : String(value);
+  const caption = "caption" in item ? item.caption : undefined;
+  return caption ? `${text} ${caption}` : text;
 }
 
 function getDataTablePaginationPages(currentPage: number, pageCount: number): PaginationPage[] {
@@ -805,15 +807,23 @@ function renderTableItem(item: TableItem, tableSize: TableSize) {
           onChange={item.onCheckedChange}
         />
       );
-    case "text":
-      return <span className={`ds-table-item-text ds-table-item-text--${item.tone ?? "default"} ds-table-item-text--${item.weight ?? "regular"}`}>{item.value}</span>;
+    case "text": {
+      const className = `ds-table-item-text ds-table-item-text--${item.tone ?? "default"} ds-table-item-text--${item.weight ?? "regular"}`;
+      if (!item.caption) return <span className={className}>{item.value}</span>;
+      return (
+        <span className={`${className} ds-table-text-stack`}>
+          <span dir="auto">{item.value}</span>
+          <span className="ds-table-caption" dir="auto">{item.caption}</span>
+        </span>
+      );
+    }
     case "avatarText":
       return (
         <span className="ds-table-avatar-text">
           <Avatar name={item.name} size={tableSize === "lg" ? "md" : "sm"} src={item.src} />
           <span>
             <strong dir="auto">{item.name}</strong>
-            {item.caption && <em dir="auto">{item.caption}</em>}
+            {item.caption && <em className="ds-table-caption" dir="auto">{item.caption}</em>}
           </span>
         </span>
       );
@@ -851,11 +861,11 @@ function renderTableItem(item: TableItem, tableSize: TableSize) {
     case "file":
       return item.label ? <IconLabel icon={<FileIcon />} label={item.label} /> : null;
     case "brandLogoText":
-      return <IconLabel icon={item.logoSrc ? <img alt="" src={item.logoSrc} /> : <BrandIcon />} label={item.label} />;
+      return <IconLabel caption={item.caption} icon={item.logoSrc ? <img alt="" src={item.logoSrc} /> : <BrandIcon />} label={item.label} />;
     case "payment":
-      return <IconLabel icon={<PaymentIcon />} label={item.label ?? item.brand} />;
+      return <IconLabel caption={item.caption} icon={<PaymentIcon />} label={item.label ?? item.brand} />;
     case "image":
-      return <IconLabel icon={<img alt="" src={item.src} />} label={item.label} />;
+      return <IconLabel caption={item.caption} icon={<img alt="" src={item.src} />} label={item.label} />;
     case "action":
       return <IconButton icon={item.icon} label={item.label} onClick={item.onAction} />;
     case "actionGroup":
@@ -1010,11 +1020,18 @@ function Rating({ max, value }: { max: number; value: number }) {
   );
 }
 
-function IconLabel({ icon, label }: { icon: ReactNode; label: string }) {
+function IconLabel({ caption, icon, label }: { caption?: string; icon: ReactNode; label: string }) {
   return (
     <span className="ds-table-icon-label">
       <span aria-hidden="true">{icon}</span>
-      <span>{label}</span>
+      {caption ? (
+        <span className="ds-table-text-stack">
+          <span dir="auto">{label}</span>
+          <span className="ds-table-caption" dir="auto">{caption}</span>
+        </span>
+      ) : (
+        <span>{label}</span>
+      )}
     </span>
   );
 }

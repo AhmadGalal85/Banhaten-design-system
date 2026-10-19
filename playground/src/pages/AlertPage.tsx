@@ -49,6 +49,21 @@ const statusesCode = `<div className="grid gap-4">
   <Alert status="neutral" title="Scheduled maintenance is complete" />
 </div>`
 
+const descriptionOnlyCode = `<Alert
+  status="info"
+  isExpandable
+  title="Existing jobs keep their workflow"
+  description="Updating a pipeline creates a new version."
+/>
+
+<Alert
+  status="info"
+  isExpandable
+  descriptionColor="default"
+  title="Existing jobs keep their workflow"
+  description="Updating a pipeline creates a new version."
+/>`
+
 const layoutsCode = `<div className="grid gap-4">
   <Alert status="info" title="A new report is available" />
   <Alert
@@ -268,6 +283,32 @@ const alertAlternatives: DocAlternative[] = [
           isExpandable
           status="neutral"
           title="A scheduled platform maintenance update requires your immediate attention before continuing"
+        />
+      </div>
+    ),
+  },
+  {
+    id: "description-only",
+    title: "Description without actions",
+    description:
+      "An expandable alert with a description and no actions, as in the library Alert with Actions Links off. The description takes the status colour; `descriptionColor=\"default\"` sets it in content/default, as the ATS360 frames do.",
+    code: descriptionOnlyCode,
+    children: (
+      <div className="grid gap-4">
+        <Alert
+          description="Updating a pipeline creates a new version. Existing jobs retain their saved stages and history."
+          isExpandable
+          showCloseButton={false}
+          status="info"
+          title="Existing jobs keep their workflow"
+        />
+        <Alert
+          description="Updating a pipeline creates a new version. Existing jobs retain their saved stages and history."
+          descriptionColor="default"
+          isExpandable
+          showCloseButton={false}
+          status="info"
+          title="Existing jobs keep their workflow"
         />
       </div>
     ),

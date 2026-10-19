@@ -66,6 +66,12 @@ const sizesCode = `<div className="grid gap-6">
   ))}
 </div>`
 
+const comfortableCode = `<Tabs
+  ariaLabel="Requisition views"
+  items={["All requests · 32", "Needs my approval · 8", "Drafts · 5"]}
+  size="comfortable"
+/>`
+
 const fullWidthCode = `<div className="grid gap-6">
   <Tabs ariaLabel="Sections" fullWidth items={["Overview", "Details", "Settings"]} />
   <Tabs
@@ -308,6 +314,20 @@ const tabsAlternatives: DocAlternative[] = [
           </div>
         ))}
       </div>
+    ),
+  },
+  {
+    id: "comfortable",
+    title: "Comfortable",
+    description:
+      "`size=\"comfortable\"` is the view navigation in an app page: underline tabs 48px tall and 8px apart, the active indicator drawn inside the tab, and no divider under the row.",
+    code: comfortableCode,
+    children: (
+      <Tabs
+        ariaLabel="Requisition views"
+        items={["All requests · 32", "Needs my approval · 8", "Drafts · 5"]}
+        size="comfortable"
+      />
     ),
   },
   {

@@ -23,13 +23,13 @@ const alertVariants = cva(
     variants: {
       status: {
         danger:
-          "[--alert-bg:var(--bh-bg-danger-subtle)] [--alert-border:var(--bh-border-danger-subtle)] [--alert-title:var(--bh-content-danger-strong)] [--alert-description:var(--bh-content-danger-strong)] [--alert-icon:var(--bh-content-danger-default)]",
+          "[--alert-bg:var(--bh-bg-danger-subtle)] [--alert-border:var(--bh-border-danger-subtle)] [--alert-title:var(--bh-content-danger-strong)] [--alert-description:var(--bh-content-danger-default)] [--alert-icon:var(--bh-content-danger-default)]",
         success:
-          "[--alert-bg:var(--bh-bg-success-subtle)] [--alert-border:var(--bh-border-success-subtle)] [--alert-title:var(--bh-content-success-strong)] [--alert-description:var(--bh-content-success-strong)] [--alert-icon:var(--bh-content-success-default)]",
+          "[--alert-bg:var(--bh-bg-success-subtle)] [--alert-border:var(--bh-border-success-subtle)] [--alert-title:var(--bh-content-success-strong)] [--alert-description:var(--bh-content-success-default)] [--alert-icon:var(--bh-content-success-default)]",
         warning:
-          "[--alert-bg:var(--bh-bg-warning-subtle)] [--alert-border:var(--bh-border-warning-subtle)] [--alert-title:var(--bh-content-warning-strong)] [--alert-description:var(--bh-content-warning-strong)] [--alert-icon:var(--bh-content-warning-default)]",
+          "[--alert-bg:var(--bh-bg-warning-subtle)] [--alert-border:var(--bh-border-warning-subtle)] [--alert-title:var(--bh-content-warning-strong)] [--alert-description:var(--bh-content-warning-default)] [--alert-icon:var(--bh-content-warning-default)]",
         info:
-          "[--alert-bg:var(--bh-bg-info-subtle)] [--alert-border:var(--bh-border-info-subtle)] [--alert-title:var(--bh-content-brand-strong)] [--alert-description:var(--bh-content-brand-strong)] [--alert-icon:var(--bh-content-brand-default)]",
+          "[--alert-bg:var(--bh-bg-info-subtle)] [--alert-border:var(--bh-border-info-subtle)] [--alert-title:var(--bh-content-brand-strong)] [--alert-description:var(--bh-content-brand-default)] [--alert-icon:var(--bh-content-brand-default)]",
         neutral:
           "[--alert-bg:var(--bh-bg-neutral-subtle)] [--alert-border:var(--bh-border-subtle)] [--alert-title:var(--bh-content-default)] [--alert-description:var(--bh-content-default)] [--alert-icon:var(--bh-content-default)]",
       },
@@ -48,6 +48,7 @@ const alertVariants = cva(
 )
 
 type AlertStatus = "danger" | "success" | "warning" | "info" | "neutral"
+type AlertDescriptionColor = "status" | "default"
 type AlertDirection = "ltr" | "rtl"
 
 type AlertMessages = {
@@ -75,7 +76,11 @@ type AlertProps = Omit<
     actions?: AlertAction[]
     closeLabel?: string
     description?: React.ReactNode
+    /** "default" sets the description in content/default instead of the status colour. */
+    descriptionColor?: AlertDescriptionColor
     dir?: AlertDirection
+    /** Replaces the status icon. */
+    icon?: React.ReactNode
     messages?: Partial<AlertMessages>
     onClose?: () => void
     showActions?: boolean
@@ -91,7 +96,9 @@ const Alert = React.forwardRef<HTMLElement, AlertProps>(function Alert(
     className,
     closeLabel,
     description,
+    descriptionColor = "status",
     dir,
+    icon,
     isExpandable = false,
     messages: messageOverrides,
     onClose,
@@ -119,7 +126,10 @@ const Alert = React.forwardRef<HTMLElement, AlertProps>(function Alert(
   const requestedActions = (showActions ?? Boolean(actions?.length))
     ? (actions ?? [])
     : []
-  const expanded = Boolean(isExpandable && requestedActions.length > 0)
+  // The expanded layout shows the description, with or without actions.
+  const expanded = Boolean(
+    isExpandable && (description !== undefined || requestedActions.length > 0)
+  )
   const visibleActions = requestedActions.slice(0, expanded ? 2 : 1)
   const visibleCloseButton = showCloseButton ?? Boolean(onClose)
   const resolvedCloseLabel =
@@ -161,7 +171,7 @@ const Alert = React.forwardRef<HTMLElement, AlertProps>(function Alert(
           data-slot="alert-icon"
           className="inline-flex size-[var(--bh-alert-icon-slot-size)] shrink-0 items-center justify-center text-[var(--alert-icon)]"
         >
-          <AlertStatusIcon status={resolvedStatus} />
+          {icon ?? <AlertStatusIcon status={resolvedStatus} />}
         </span>
         <div
           data-slot="alert-copy"
@@ -195,7 +205,12 @@ const Alert = React.forwardRef<HTMLElement, AlertProps>(function Alert(
               <p
                 data-slot="alert-description"
                 dir="auto"
-                className="m-0 w-full break-words text-[length:var(--bh-text-body-sm-regular-font-size)] font-[var(--bh-font-weight-regular)] leading-[var(--bh-text-body-sm-regular-line-height)] tracking-[var(--bh-text-body-sm-regular-letter-spacing)] text-[var(--alert-description)]"
+                className={cn(
+                  "m-0 w-full break-words text-[length:var(--bh-text-body-sm-regular-font-size)] font-[var(--bh-font-weight-regular)] leading-[var(--bh-text-body-sm-regular-line-height)] tracking-[var(--bh-text-body-sm-regular-letter-spacing)]",
+                  descriptionColor === "default"
+                    ? "text-[var(--bh-content-default)]"
+                    : "text-[var(--alert-description)]"
+                )}
               >
                 {description}
               </p>
@@ -286,6 +301,7 @@ export {
   Alert,
   alertVariants,
   type AlertAction,
+  type AlertDescriptionColor,
   type AlertDirection,
   type AlertMessages,
   type AlertProps,

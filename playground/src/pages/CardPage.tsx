@@ -1,5 +1,5 @@
 import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
-import { Card, CardActions } from "@/components/ui/card"
+import { Card, CardActions, CardSurface } from "@/components/ui/card"
 import { type Direction } from "./shared/inspector"
 import {
   cardBreakpoints,
@@ -301,6 +301,27 @@ const matrixCases: {
   },
 ]
 
+const comfortableCode = `<CardSurface size="comfortable" className="flex-col gap-4 p-6">
+  <h2>Position details</h2>
+  <p>Job title, department and requester.</p>
+</CardSurface>
+
+<Card size="comfortable" title="Plan review" subtitle="Updated today" />`
+
+const panelClassName =
+  "w-[min(100%,var(--bh-space-18xl-320))] flex-col gap-[var(--bh-space-3xl-16)] p-[var(--bh-space-5xl-24)]"
+
+function PanelPreview({ size }: { size: "default" | "comfortable" }) {
+  return (
+    <CardSurface className={panelClassName} size={size}>
+      <h2 className="bh-text-heading-xs-semibold">Position details</h2>
+      <p className="text-[var(--bh-content-subtle)]">
+        {size === "comfortable" ? "Comfortable · 12px radius" : "Default · 16px radius"}
+      </p>
+    </CardSurface>
+  )
+}
+
 const cardAlternatives: DocAlternative[] = [
   {
     id: "vertical-variants",
@@ -343,6 +364,19 @@ const cardAlternatives: DocAlternative[] = [
       <div className="flex flex-wrap items-start justify-center gap-4">
         <CardPreview breakpoint="desktop" />
         <CardPreview breakpoint="mobile" />
+      </div>
+    ),
+  },
+  {
+    id: "comfortable",
+    title: "Comfortable size",
+    description:
+      "`size=\"comfortable\"` is the panel inside an app shell: the same surface, background and 1px inset edge, with a 12px radius where the library cards use 16px. Card and CardSurface both take it.",
+    code: comfortableCode,
+    children: (
+      <div className="flex flex-wrap items-start justify-center gap-4">
+        <PanelPreview size="default" />
+        <PanelPreview size="comfortable" />
       </div>
     ),
   },

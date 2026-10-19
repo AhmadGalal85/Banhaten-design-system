@@ -8,8 +8,10 @@
   --page-header-space-md: var(--bh-space-md-8);
   --page-header-space-lg: var(--bh-space-lg-10);
   --page-header-space-2xl: var(--bh-space-2xl-14);
+  --page-header-space-xl: var(--bh-space-xl-12);
   --page-header-space-3xl: var(--bh-space-3xl-16);
   --page-header-space-4xl: var(--bh-space-4xl-20);
+  --page-header-space-5xl: var(--bh-space-5xl-24);
   --page-header-space-7xl: var(--bh-space-7xl-40);
 
   box-sizing: border-box;
@@ -178,6 +180,40 @@
   display: flex;
   align-items: center;
   gap: var(--page-header-space-md);
+}
+
+.ds-page-header__supporting {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--page-header-space-md);
+}
+
+/* Comfortable: the page heading inside an app shell (ATS360 frames). The shell header holds the breadcrumbs,
+   so the heading has no block padding; title and description sit md apart and actions xl apart. */
+.ds-page-header--comfortable {
+  padding-block: 0;
+}
+
+.ds-page-header--comfortable .ds-page-header__topline {
+  gap: var(--page-header-space-5xl);
+}
+
+.ds-page-header--comfortable .ds-page-header__copy {
+  gap: var(--page-header-space-md);
+}
+
+.ds-page-header--comfortable .ds-page-header__actions {
+  gap: var(--page-header-space-xl);
+}
+
+/* Page actions keep the frame's minimum widths: secondary actions and primary actions each line up across pages. */
+.ds-page-header--comfortable .ds-page-header__actions [data-slot="button"]:not([data-size^="icon"]) {
+  min-width: var(--bh-page-header-comfortable-action-min-width);
+}
+
+.ds-page-header--comfortable .ds-page-header__actions [data-slot="button"][data-variant="default"]:not([data-size^="icon"]) {
+  min-width: var(--bh-page-header-comfortable-primary-action-min-width);
 }
 
 .ds-page-header__breadcrumbs a:focus-visible {

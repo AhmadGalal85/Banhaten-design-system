@@ -30,7 +30,8 @@
   "sizes": [
     "md",
     "sm",
-    "xs"
+    "xs",
+    "comfortable"
   ],
   "features": [
     "Radix keyboard behavior",
@@ -39,7 +40,8 @@
     "optional panels",
     "content-hug tabs",
     "content-safe full-width tabs",
-    "horizontal overflow without label overlap"
+    "horizontal overflow without label overlap",
+    "comfortable view-navigation size: 48px underline tabs 8px apart, inset indicator, no divider"
   ],
   "rtl": {
     "inheritsDirection": true,

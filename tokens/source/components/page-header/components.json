@@ -1,0 +1,13 @@
+{
+  "owner": "page-header",
+  "values": {
+    "--bh-page-header-comfortable-action-min-width": {
+      "type": "string",
+      "value": "calc(var(--bh-space-12xl-128) + var(--bh-space-6xl-32))"
+    },
+    "--bh-page-header-comfortable-primary-action-min-width": {
+      "type": "string",
+      "value": "calc(var(--bh-space-12xl-128) + var(--bh-space-8xl-48))"
+    }
+  }
+}

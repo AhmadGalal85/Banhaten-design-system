@@ -254,6 +254,7 @@
   --bh-social-twitter-outline-icon: var(--bh-bg-always-dark);
   --bh-social-whatsapp-fg: var(--bh-content-on-color);
   --bh-social-whatsapp-icon: var(--bh-content-on-color);
+  --bh-table-caption-content: var(--bh-content-subtle);
   --bh-table-comfortable-cell-content: var(--bh-content-default);
   --bh-table-comfortable-header-bg: var(--bh-interactive-table-header);
   --bh-table-comfortable-header-content: var(--bh-content-subtle);
@@ -494,6 +495,7 @@
   --bh-button-xs-height: var(--bh-space-6xl-32);
   --bh-button-xs-padding-x: var(--bh-space-sm-6);
   --bh-card-actions-max-width: calc(var(--bh-space-18xl-320) + var(--bh-space-7xl-40));
+  --bh-card-comfortable-radius: var(--bh-radius-2xl-12);
   --bh-card-desktop-content-padding: var(--bh-space-5xl-24);
   --bh-card-desktop-full-height: 341px;
   --bh-card-desktop-horizontal-padding: var(--bh-space-6xl-32);
@@ -672,6 +674,7 @@
   --bh-input-comfortable-height: var(--bh-button-md-height);
   --bh-input-comfortable-padding-x: var(--bh-space-xl-12);
   --bh-input-content-gap: var(--bh-space-sm-6);
+  --bh-input-content-padding-x: var(--bh-space-md-8);
   --bh-input-helper-gap: var(--bh-space-sm-6);
   --bh-input-icon-size: var(--bh-space-3xl-16);
   --bh-input-icon-slot-size: var(--bh-space-4xl-20);
@@ -698,6 +701,7 @@
   --bh-input-stepper-icon-size: var(--bh-space-3xl-16);
   --bh-input-tag-height: var(--bh-space-5xl-24);
   --bh-input-tag-padding-x: var(--bh-space-sm-6);
+  --bh-input-value-inset: var(--bh-space-xs-4);
   --bh-input-width: var(--bh-space-18xl-320);
   --bh-item-actions-gap: var(--bh-space-md-8);
   --bh-item-content-gap: var(--bh-space-xxs-2);
@@ -778,6 +782,8 @@
   --bh-opacity-muted: var(--bh-opacity-55);
   --bh-opacity-subtle: var(--bh-opacity-70);
   --bh-opacity-tag-muted: var(--bh-opacity-70);
+  --bh-page-header-comfortable-action-min-width: calc(var(--bh-space-12xl-128) + var(--bh-space-6xl-32));
+  --bh-page-header-comfortable-primary-action-min-width: calc(var(--bh-space-12xl-128) + var(--bh-space-8xl-48));
   --bh-popover-arrow-depth: var(--bh-space-md-8);
   --bh-popover-arrow-inline-offset: var(--bh-space-xl-12);
   --bh-popover-arrow-offset: calc(var(--bh-popover-arrow-depth) * -1);
@@ -970,6 +976,7 @@
   --bh-steps-vertical-width: 240px;
   --bh-streaming-text-caret-duration: 1s;
   --bh-streaming-text-caret-width: var(--bh-space-xxs-2);
+  --bh-table-cell-text-gap: var(--bh-space-sm-6);
   --bh-table-checkbox-opacity: var(--bh-opacity-100);
   --bh-table-checkbox-opacity-hidden: var(--bh-opacity-0);
   --bh-table-comfortable-cell-padding-x: var(--bh-space-md-8);

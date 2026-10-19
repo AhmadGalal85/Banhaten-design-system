@@ -175,6 +175,7 @@
         "components/input/components-part-2.json",
         "components/menu/components.json",
         "foundations/opacity/components.json",
+        "components/page-header/components.json",
         "components/pagination/components.json",
         "components/popover/components.json",
         "components/progress-slider/components.json",
