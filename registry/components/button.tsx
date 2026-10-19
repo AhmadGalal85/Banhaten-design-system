@@ -88,6 +88,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function Button(
       data-density={density}
       data-size={resolvedSize}
       data-slot="button"
+      data-variant={variant ?? "default"}
       ref={ref}
       className={cn(buttonVariants({ variant, size: resolvedSize, className }))}
       {...props}
