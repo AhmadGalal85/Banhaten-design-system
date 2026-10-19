@@ -333,8 +333,13 @@ await assertRejectsFixture(
       `${path.basename(root)}-outside-source.json`,
     )
     await writeJson(outsidePath, ownedSource("outside", cssValue("2")))
-    await fs.symlink(outsidePath, path.join(root, "escaped.json"), "file")
-    manifest.cssVariables[0].sources = ["escaped.json"]
+    if (process.platform === "win32") {
+      await fs.symlink(path.dirname(root), path.join(root, "escaped-dir"), "junction")
+      manifest.cssVariables[0].sources = [`escaped-dir/${path.basename(outsidePath)}`]
+    } else {
+      await fs.symlink(outsidePath, path.join(root, "escaped.json"), "file")
+      manifest.cssVariables[0].sources = ["escaped.json"]
+    }
     await fs.rm(path.join(root, "system.json"))
     return { extraCleanup: outsidePath }
   },
@@ -344,8 +349,13 @@ await assertRejectsFixture(
 
 await assertRejectsFixture(
   async ({ root, manifest }) => {
-    await fs.symlink("system.json", path.join(root, "system-alias.json"), "file")
-    manifest.cssVariables[0].sources.push("system-alias.json")
+    if (process.platform === "win32") {
+      await fs.symlink(root, path.join(root, "alias-dir"), "junction")
+      manifest.cssVariables[0].sources.push("alias-dir/system.json")
+    } else {
+      await fs.symlink("system.json", path.join(root, "system-alias.json"), "file")
+      manifest.cssVariables[0].sources.push("system-alias.json")
+    }
   },
   /aliases the same canonical file as system\.json/,
   "two paths may not alias one canonical source file",

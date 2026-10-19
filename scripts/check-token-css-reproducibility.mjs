@@ -32,7 +32,7 @@ try {
     path.join(tempRoot, "tokens", "source"),
     { recursive: true },
   )
-  await fs.symlink(path.join(repoRoot, "node_modules"), path.join(tempRoot, "node_modules"), "dir")
+  await fs.symlink(path.join(repoRoot, "node_modules"), path.join(tempRoot, "node_modules"), process.platform === "win32" ? "junction" : "dir")
 
   const compilerPath = path.join(
     tempRoot,

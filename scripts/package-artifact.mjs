@@ -18,9 +18,14 @@ export async function createPackedArtifact(repoRoot) {
       fs.mkdir(unpackRoot, { recursive: true }),
     ])
 
+    // Windows cannot execute npm.cmd through execFile. Run npm's JS entry
+    // directly so paths remain arguments and never pass through a shell.
+    const npmCli = process.env.npm_execpath ??
+      path.join(path.dirname(process.execPath), "node_modules", "npm", "bin", "npm-cli.js")
     const { stdout } = await execFileAsync(
-      process.platform === "win32" ? "npm.cmd" : "npm",
+      process.platform === "win32" ? process.execPath : "npm",
       [
+        ...(process.platform === "win32" ? [npmCli] : []),
         "pack",
         "--json",
         "--ignore-scripts",
