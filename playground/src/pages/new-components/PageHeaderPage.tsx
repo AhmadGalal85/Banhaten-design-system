@@ -1,5 +1,7 @@
 import { LayersIcon } from "lucide-react"
 
+import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
 import {
   PageHeader,
   type PageHeaderProps,
@@ -184,6 +186,26 @@ const compactCode = `<PageHeader
   tabs={false}
   title="Workspace"
 />`
+
+const comfortableCode = `<PageHeader
+  size="comfortable"
+  title="Requisitions"
+  description="Track headcount requests, budget checks, and approval ownership."
+  actions={<>
+    <Button variant="outline">Budgets</Button>
+    <Button>Create request</Button>
+  </>}
+/>
+
+<PageHeader
+  size="comfortable"
+  headingLevel={2}
+  title="Review requisition"
+  description="REQ-12525 · Pending approval · FY 2026"
+  actions={<Button variant="outline">All requests</Button>}
+>
+  <Badge color="amber" size="lg">Your approval</Badge>
+</PageHeader>`
 
 const actionsCode = `<PageHeader
   actions={[
@@ -389,6 +411,40 @@ const pageHeaderAlternatives: DocAlternative[] = [
         tabs={false}
         title="Workspace"
       />
+    ),
+  },
+  {
+    id: "comfortable",
+    title: "Comfortable size",
+    description:
+      "`size=\"comfortable\"` is the page heading inside an app shell whose header carries the breadcrumbs. It has no block padding, 8px between title and description, 24px between copy and actions, 12px between actions, and no icon or tabs unless passed. Pass your own nodes as `actions` for primary buttons, and supporting content such as a status badge as children.",
+    code: comfortableCode,
+    children: (
+      <div className="grid w-full gap-8">
+        <PageHeader
+          actions={
+            <>
+              <Button variant="outline">Budgets</Button>
+              <Button>Create request</Button>
+            </>
+          }
+          description="Track headcount requests, budget checks, and approval ownership."
+          dir="ltr"
+          headingLevel={4}
+          size="comfortable"
+          title="Requisitions"
+        />
+        <PageHeader
+          actions={<Button variant="outline">All requests</Button>}
+          description="REQ-12525 · Pending approval · FY 2026"
+          dir="ltr"
+          headingLevel={4}
+          size="comfortable"
+          title="Review requisition"
+        >
+          <Badge color="amber" size="lg">Your approval</Badge>
+        </PageHeader>
+      </div>
     ),
   },
   {
