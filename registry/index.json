@@ -911,6 +911,25 @@
       "registryDependencies": [
         "button"
       ],
+      "sizes": [
+        "default",
+        "comfortable"
+      ],
+      "defaults": {
+        "sizes": "default"
+      },
+      "props": {
+        "Card.size": {
+          "type": "\"default\" | \"comfortable\"",
+          "default": "default",
+          "description": "comfortable is the panel inside an app shell: the same surface and 1px inset edge with a 12px radius instead of the library card's 16px."
+        },
+        "CardSurface.size": {
+          "type": "\"default\" | \"comfortable\"",
+          "default": "default",
+          "description": "The same sizes as Card, for compositions that bring their own layout."
+        }
+      },
       "parts": [
         "Card",
         "CardSurface",
@@ -972,6 +991,7 @@
         "--bh-card-actions-max-width",
         "--bh-card-bg",
         "--bh-card-border",
+        "--bh-card-comfortable-radius",
         "--bh-card-content-padding",
         "--bh-card-desktop-content-padding",
         "--bh-card-desktop-full-height",

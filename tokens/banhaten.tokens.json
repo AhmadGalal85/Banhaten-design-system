@@ -7339,6 +7339,10 @@
         "type": "string",
         "value": "calc(var(--bh-space-18xl-320) + var(--bh-space-7xl-40))"
       },
+      "--bh-card-comfortable-radius": {
+        "type": "alias",
+        "value": "var(--bh-radius-2xl-12)"
+      },
       "--bh-card-desktop-content-padding": {
         "type": "alias",
         "value": "var(--bh-space-5xl-24)"

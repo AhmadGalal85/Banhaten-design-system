@@ -494,6 +494,7 @@
   --bh-button-xs-height: var(--bh-space-6xl-32);
   --bh-button-xs-padding-x: var(--bh-space-sm-6);
   --bh-card-actions-max-width: calc(var(--bh-space-18xl-320) + var(--bh-space-7xl-40));
+  --bh-card-comfortable-radius: var(--bh-radius-2xl-12);
   --bh-card-desktop-content-padding: var(--bh-space-5xl-24);
   --bh-card-desktop-full-height: 341px;
   --bh-card-desktop-horizontal-padding: var(--bh-space-6xl-32);
