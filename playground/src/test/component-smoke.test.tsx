@@ -1497,9 +1497,16 @@ it("Select keeps only its expand affordance by default and preserves false", () 
   expect(container.querySelector('[data-slot="select-expand-icon"]')).toBeInTheDocument()
 })
 
-it("Alert only expands when at least one action is visible", () => {
+it("Alert expands when it has a description or a visible action", () => {
   const action = { label: "Review details", onClick: vi.fn() }
   const { container, rerender } = render(
+    <Alert isExpandable title="Payment failed" />
+  )
+
+  let alert = container.querySelector('[data-slot="alert"]')
+  expect(alert).toHaveAttribute("data-expandable", "false")
+
+  rerender(
     <Alert
       description="Review the payment details."
       isExpandable
@@ -1507,9 +1514,12 @@ it("Alert only expands when at least one action is visible", () => {
     />
   )
 
-  let alert = container.querySelector('[data-slot="alert"]')
-  expect(alert).toHaveAttribute("data-expandable", "false")
-  expect(alert?.querySelector('[data-slot="alert-description"]')).toBeNull()
+  alert = container.querySelector('[data-slot="alert"]')
+  expect(alert).toHaveAttribute("data-expandable", "true")
+  expect(alert?.querySelector('[data-slot="alert-description"]')).toHaveTextContent(
+    "Review the payment details."
+  )
+  expect(alert?.querySelector('[data-slot="alert-actions"]')).toBeNull()
 
   rerender(
     <Alert
@@ -1542,7 +1552,6 @@ it("Alert only expands when at least one action is visible", () => {
   rerender(
     <Alert
       actions={[action]}
-      description="Review the payment details."
       isExpandable
       showActions={false}
       title="Payment failed"
@@ -1552,6 +1561,27 @@ it("Alert only expands when at least one action is visible", () => {
   expect(container.querySelector('[data-slot="alert"]')).toHaveAttribute(
     "data-expandable",
     "false"
+  )
+})
+
+it("Alert takes a custom icon and a default-coloured description", () => {
+  const { container } = render(
+    <Alert
+      description="Existing jobs retain their saved stages."
+      descriptionColor="default"
+      icon={<svg data-testid="custom-icon" />}
+      isExpandable
+      status="info"
+      title="Existing jobs keep their workflow"
+    />
+  )
+
+  expect(screen.getByTestId("custom-icon")).toBeInTheDocument()
+  expect(container.querySelector('[data-slot="alert"]')?.className).toContain(
+    "[--alert-description:var(--bh-content-brand-default)]"
+  )
+  expect(container.querySelector('[data-slot="alert-description"]')).toHaveClass(
+    "text-[var(--bh-content-default)]"
   )
 })
 
