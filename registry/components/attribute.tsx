@@ -79,10 +79,17 @@ const attributeListVariants = cva("grid min-w-0", {
         "overflow-hidden rounded-[var(--bh-radius-lg-8)] border border-[var(--bh-border-subtle)] [&>[data-slot='attribute-item']]:px-[var(--bh-space-3xl-16)] sm:[&>[data-slot='attribute-item']]:px-[var(--bh-space-4xl-20)]",
       false: "",
     },
+    // comfortable spaces the rows with a gap instead of row padding, as in the app-shell detail cards.
+    density: {
+      compact: "",
+      default: "",
+      comfortable: "gap-y-[var(--bh-space-3xl-16)]",
+    },
   },
   defaultVariants: {
     layout: "inline",
     bordered: false,
+    density: "default",
   },
 })
 
@@ -99,7 +106,7 @@ const attributeItemVariants = cva("min-w-0", {
     density: {
       compact: "py-[var(--bh-space-md-8)]",
       default: "py-[var(--bh-space-3xl-16)]",
-      comfortable: "py-[var(--bh-space-3xl-16)]",
+      comfortable: "py-[var(--bh-space-none)]",
     },
     divided: {
       true: "border-b border-[var(--bh-border-subtle)] last:border-b-0",
@@ -110,6 +117,13 @@ const attributeItemVariants = cva("min-w-0", {
       false: "",
     },
   },
+  compoundVariants: [
+    {
+      layout: "inline",
+      density: "comfortable",
+      class: "items-start gap-x-[var(--bh-space-3xl-16)]",
+    },
+  ],
   defaultVariants: {
     layout: "inline",
     density: "default",
@@ -119,21 +133,31 @@ const attributeItemVariants = cva("min-w-0", {
 })
 
 const attributeLabelVariants = cva(
-  [
-    "min-w-0 break-words text-[length:var(--bh-text-body-md-regular-font-size)]",
-    "font-[var(--bh-text-body-md-regular-font-weight)]",
-    "leading-[var(--bh-text-body-md-regular-line-height)]",
-    "tracking-[var(--bh-text-body-md-regular-letter-spacing)]",
-    "text-[var(--bh-content-subtle)]",
-  ],
+  ["min-w-0 break-words text-[var(--bh-content-subtle)]"],
   {
     variants: {
+      // Comfortable lists set the label in body-sm, one step below the value.
+      size: {
+        default: [
+          "text-[length:var(--bh-text-body-md-regular-font-size)]",
+          "font-[var(--bh-text-body-md-regular-font-weight)]",
+          "leading-[var(--bh-text-body-md-regular-line-height)]",
+          "tracking-[var(--bh-text-body-md-regular-letter-spacing)]",
+        ],
+        sm: [
+          "text-[length:var(--bh-text-body-sm-regular-font-size)]",
+          "font-[var(--bh-text-body-sm-regular-font-weight)]",
+          "leading-[var(--bh-text-body-sm-regular-line-height)]",
+          "tracking-[var(--bh-text-body-sm-regular-letter-spacing)]",
+        ],
+      },
       truncate: {
         true: "truncate",
         false: "",
       },
     },
     defaultVariants: {
+      size: "default",
       truncate: false,
     },
   }
@@ -258,11 +282,16 @@ const AttributeList = React.forwardRef<HTMLDListElement, AttributeListProps>(
     className,
     density = "default",
     dividers = false,
-    labelWidth = defaultAttributeContext.labelWidth,
+    labelWidth: labelWidthProp,
     layout = "inline",
     style,
     ...props
   }, ref) {
+    const labelWidth =
+      labelWidthProp ??
+      (density === "comfortable"
+        ? "var(--bh-attribute-comfortable-label-width)"
+        : defaultAttributeContext.labelWidth)
     const value = React.useMemo(
       () => ({
         density,
@@ -285,7 +314,7 @@ const AttributeList = React.forwardRef<HTMLDListElement, AttributeListProps>(
           data-slot="attribute-list"
           ref={ref}
           style={attributeStyle}
-          className={cn(attributeListVariants({ layout, bordered, className }))}
+          className={cn(attributeListVariants({ layout, bordered, density, className }))}
           {...props}
         />
       </AttributeContext.Provider>
@@ -343,7 +372,11 @@ const AttributeItem = React.forwardRef<HTMLDivElement, AttributeItemProps>(
         )}
         {...props}
       >
-        <AttributeLabel className={labelClassName} truncate={truncate}>
+        <AttributeLabel
+          className={labelClassName}
+          size={selectedDensity === "comfortable" ? "sm" : undefined}
+          truncate={truncate}
+        >
           {label}
         </AttributeLabel>
         <AttributeValue
@@ -363,12 +396,14 @@ type AttributeLabelProps = React.ComponentProps<"dt"> &
   VariantProps<typeof attributeLabelVariants>
 
 const AttributeLabel = React.forwardRef<HTMLElement, AttributeLabelProps>(
-  function AttributeLabel({ children, className, truncate, ...props }, ref) {
+  function AttributeLabel({ children, className, size, truncate, ...props }, ref) {
+    const context = React.useContext(AttributeContext)
+    const selectedSize = size ?? (context.density === "comfortable" ? "sm" : "default")
     return (
       <dt
         data-slot="attribute-label"
         ref={ref}
-        className={cn(attributeLabelVariants({ truncate, className }))}
+        className={cn(attributeLabelVariants({ size: selectedSize, truncate, className }))}
         {...props}
       >
         {renderAttributeText(children, "attribute-label-text")}
