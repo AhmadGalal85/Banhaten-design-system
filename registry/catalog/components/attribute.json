@@ -3,6 +3,13 @@
   "dependencies": {
     "class-variance-authority": "^0.7.1"
   },
+  "props": {
+    "AttributeList.density": {
+      "type": "\"compact\" | \"default\" | \"comfortable\"",
+      "default": "default",
+      "description": "compact and default set the row padding (8px, 16px). comfortable is the app-shell detail row: no row padding, rows 16px apart, a 14/20 label in a 176px column and 16px before the value."
+    }
+  },
   "parts": [
     "AttributeCard",
     "AttributeHeader",
@@ -57,6 +64,7 @@
     "examples/attribute-demo.tsx"
   ],
   "tokens": [
+    "--bh-attribute-comfortable-label-width",
     "--bh-attribute-header-icon-size",
     "--bh-attribute-header-icon-size-lg",
     "--bh-attribute-label-width",
@@ -75,6 +83,7 @@
     "--bh-space-5xl-24",
     "--bh-space-6xl-32",
     "--bh-space-md-8",
+    "--bh-space-none",
     "--bh-space-sm-6",
     "--bh-space-xl-12",
     "--bh-space-xs-4",
@@ -86,6 +95,10 @@
     "--bh-text-body-md-regular-font-weight",
     "--bh-text-body-md-regular-letter-spacing",
     "--bh-text-body-md-regular-line-height",
+    "--bh-text-body-sm-regular-font-size",
+    "--bh-text-body-sm-regular-font-weight",
+    "--bh-text-body-sm-regular-letter-spacing",
+    "--bh-text-body-sm-regular-line-height",
     "--bh-text-heading-sm-medium-font-size",
     "--bh-text-heading-sm-medium-font-weight",
     "--bh-text-heading-sm-medium-letter-spacing",
