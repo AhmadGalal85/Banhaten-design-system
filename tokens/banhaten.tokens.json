@@ -6887,6 +6887,10 @@
         "type": "alias",
         "value": "var(--bh-space-13xl-160)"
       },
+      "--bh-attribute-comfortable-label-width": {
+        "type": "string",
+        "value": "calc(var(--bh-space-12xl-128) + var(--bh-space-8xl-48))"
+      },
       "--bh-attribute-header-icon-size": {
         "type": "alias",
         "value": "var(--bh-space-6xl-32)"

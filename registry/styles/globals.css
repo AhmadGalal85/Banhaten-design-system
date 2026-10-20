@@ -394,6 +394,7 @@
   --bh-app-header-search-width: var(--bh-space-18xl-320);
   --bh-app-header-start-gap: var(--bh-space-xl-12);
   --bh-app-header-start-min-width: var(--bh-space-13xl-160);
+  --bh-attribute-comfortable-label-width: calc(var(--bh-space-12xl-128) + var(--bh-space-8xl-48));
   --bh-attribute-header-icon-size: var(--bh-space-6xl-32);
   --bh-attribute-header-icon-size-lg: var(--bh-space-8xl-48);
   --bh-attribute-label-width: 220px;
