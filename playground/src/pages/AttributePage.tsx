@@ -667,7 +667,7 @@ const attributeAlternatives: DocAlternative[] = [
     id: "density",
     title: "Density",
     description:
-      "Row block padding comes from the density variant: 8px for compact, 16px for default and comfortable.",
+      "Row block padding comes from the density variant: 8px for compact and 16px for default. Comfortable is the app-shell detail row: no row padding, rows 16px apart, a 14/20 label in a 176px column, and 16px between label and value.",
     code: densityCode,
     children: (
       <div className="grid w-full gap-4 lg:grid-cols-2">
