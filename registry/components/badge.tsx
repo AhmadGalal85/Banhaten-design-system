@@ -67,7 +67,8 @@ const legacyVariantMap: Record<
 const badgeVariants = cva(
   [
     "inline-flex min-w-0 shrink-0 items-center justify-center whitespace-nowrap",
-    "rounded-[var(--bh-radius-full)] border border-transparent outline-none",
+    // The border sits inside the padding, like Figma's inside stroke: each side padding below subtracts its width.
+    "rounded-[var(--bh-radius-full)] border-[length:var(--badge-border-width,var(--bh-border-width-default))] border-transparent outline-none",
     "transition-[background-color,border-color,color,box-shadow]",
     "focus-visible:border-[var(--bh-border-focus)] focus-visible:ring-[length:var(--bh-badge-focus-ring-width)] focus-visible:ring-[var(--ring)]",
     "aria-invalid:border-[var(--bh-border-focus-danger)] aria-invalid:ring-[var(--danger-ring)]",
@@ -78,7 +79,7 @@ const badgeVariants = cva(
     variants: {
       badgeStyle: {
         light: "border-transparent",
-        outline: "border-[length:var(--bh-badge-outline-border-width)] bg-transparent",
+        outline: "[--badge-border-width:var(--bh-badge-outline-border-width)] bg-transparent",
         solid: "border-transparent",
       },
       color: {
@@ -145,30 +146,30 @@ const badgeVariants = cva(
         type: "default",
         size: ["xs", "sm", "default"],
         showNumber: false,
-        class: "px-[var(--bh-space-md-8)]",
+        class: "px-[calc(var(--bh-space-md-8)-var(--badge-border-width,var(--bh-border-width-default)))]",
       },
       {
         type: "default",
         size: "lg",
         showNumber: false,
-        class: "px-[var(--bh-space-xl-12)]",
+        class: "px-[calc(var(--bh-space-xl-12)-var(--badge-border-width,var(--bh-border-width-default)))]",
       },
       {
         type: ["leading-icon", "trailing-icon", "dot"],
         showNumber: false,
         splitAction: false,
-        class: "px-[var(--bh-space-md-8)]",
+        class: "px-[calc(var(--bh-space-md-8)-var(--badge-border-width,var(--bh-border-width-default)))]",
       },
       {
         type: "trailing-icon",
         showNumber: false,
         splitAction: true,
-        class: "ps-[var(--bh-space-md-8)]",
+        class: "ps-[calc(var(--bh-space-md-8)-var(--badge-border-width,var(--bh-border-width-default)))]",
       },
       {
         type: "flag",
         showNumber: false,
-        class: "ps-[var(--bh-space-xs-4)] pe-[var(--bh-space-md-8)]",
+        class: "ps-[calc(var(--bh-space-xs-4)-var(--badge-border-width,var(--bh-border-width-default)))] pe-[calc(var(--bh-space-md-8)-var(--badge-border-width,var(--bh-border-width-default)))]",
       },
       {
         size: ["xs", "sm", "default"],
