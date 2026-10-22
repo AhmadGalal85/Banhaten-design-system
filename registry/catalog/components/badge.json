@@ -109,6 +109,7 @@
     "--bh-border-focus-danger",
     "--bh-border-strong",
     "--bh-border-subtle",
+    "--bh-border-width-default",
     "--bh-content-accent-amber-default",
     "--bh-content-accent-amber-strong",
     "--bh-content-accent-blue-default",
