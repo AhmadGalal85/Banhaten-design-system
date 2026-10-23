@@ -61,6 +61,7 @@ export function Example() {
 | `Calendar view` | `days`, `month-year` |
 | `RangeCalendar type` | `single`, `double`, `double-with-presets` |
 | `DatePicker state` | `open`, `closed` |
+| `DatePicker appearance` | `calendar` (calendar icon, “December 1”), `select` (“15 Nov 2026” and a trailing chevron, like a Select field), `field` (“1 December 2026” and no icon, like a text Input) |
 | `dir` | inherited, `ltr`, `rtl` |
 
 The selected day and range endpoints use `--bh-date-day-selected-bg` (`--bh-bg-brand-default`) with `--bh-date-day-selected-color` (`--bh-content-inverse`); day hover uses `--bh-date-day-hover-bg` (`--bh-bg-brand-subtle`) with `--bh-date-day-hover-color` (`--bh-content-brand-strong`). `RangeCalendar` sizes to its months: `single` 256px, `double` 496px (two 224px months, 16px padding and gap), `double-with-presets` 656px.
@@ -75,12 +76,14 @@ The trigger, calendar header, preset list, day cells, range fill, and time rows 
 
 ## API
 
-Supported runtime exports: `Calendar`, `DatePicker`, `DatePickerTrigger`, `DateRangePicker`, `RangeCalendar`, `calendarSurface`, `pickerTrigger`, `addDays`, `addMonths`, `formatCalendarDate`, `formatCalendarRange`, `formatMonthTitle`, `getCalendarCells`, `getCalendarDayState`, `getCalendarKeyboardTarget`, `getNextRange`, `isAfterOrSameDay`, `isBeforeDay`, `isBeforeOrSameDay`, `isSameDay`, `isSameMonth`, `normalizeRange`, `startOfDay`, `startOfMonth`, `toCalendarDateId`.
+Supported runtime exports: `Calendar`, `DatePicker`, `DatePickerTrigger`, `DateRangePicker`, `RangeCalendar`, `calendarSurface`, `pickerTrigger`, `addDays`, `addMonths`, `formatCalendarDate`, `formatCalendarFullDate`, `formatCalendarRange`, `formatMonthTitle`, `getCalendarCells`, `getCalendarDayState`, `getCalendarKeyboardTarget`, `getNextRange`, `isAfterOrSameDay`, `isBeforeDay`, `isBeforeOrSameDay`, `isSameDay`, `isSameMonth`, `normalizeRange`, `startOfDay`, `startOfMonth`, `toCalendarDateId`.
 
 | Contract | Values |
 | --- | --- |
 | `modes` | `single-calendar`, `single-month-year`, `double-calendar`, `double-calendar-with-presets`, `single-range-calendar`, `date-picker`, `date-range-picker` |
 | `states` | `open`, `closed` |
+
+Use `appearance="select"` where a form’s other fields are Selects, so the date reads “15 Nov 2026” behind the same chevron, and `appearance="field"` where they are text Inputs, so it reads “1 December 2026” with no icon; pass `formatValue` for any other format of the selected date.
 
 ## Examples
 
@@ -163,7 +166,9 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 | `supportedExports` | `components/date-picker.tsx: Calendar, DatePicker, DatePickerTrigger, DateRangePicker, RangeCalendar, calendarSurface, pickerTrigger`, `components/date-picker-state.ts: addDays, addMonths, formatCalendarDate, formatCalendarRange, formatMonthTitle, getCalendarCells, getCalendarDayState, getCalendarKeyboardTarget, getNextRange, isAfterOrSameDay, isBeforeDay, isBeforeOrSameDay, isSameDay, isSameMonth, normalizeRange, startOfDay, startOfMonth, toCalendarDateId` |
 | `parts` | `Calendar`, `RangeCalendar`, `DatePicker`, `DateRangePicker`, `DatePickerTrigger` |
 | `registryDependencies` | `popover` |
+| `props.appearance` | `"calendar" \| "select" \| "field"; default "calendar"; DatePicker only. calendar leads with the calendar icon and shows the day and long month; select reads like a Select field, with the date as day, short month and year (15 Nov 2026) and a trailing chevron; field reads like a text Input, with the date as day, long month and year (1 December 2026) and no icon.` |
 | `props.density` | `"compact" \| "default" \| "comfortable"; default "comfortable"; Aligns DatePicker and DateRangePicker triggers to the shared 32px, 36px, or 40px control contract.` |
+| `props.formatValue` | `(date: Date) => React.ReactNode; default null; DatePicker only. Replaces the trigger text with your own format of the selected date.` |
 | `props.icon` | `React.ReactNode; default "calendar"; Uses the calendar icon by default or accepts an explicit replacement node.` |
 | `props.triggerProps` | `React.ComponentProps<"button">; default null; Forwards accessible trigger attributes such as id and aria-label without replacing DatePicker geometry.` |
 | `props.isDateDisabled` | `(date: Date) => boolean; default null; Calendar and RangeCalendar (and calendarProps on the pickers): marks dates that cannot be picked. They read as disabled and ignore clicks but stay reachable with the arrow keys.; since unreleased` |
