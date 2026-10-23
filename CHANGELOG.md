@@ -52,6 +52,7 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
   - Steps take `color` and `indicator="dot-sm" | "dot-lg"`.
   - `AttributeList layout="end"` and `AttributeItem valueAlign="end"`.
   - Input takes `hasLabelInformationIcon`.
+- DatePicker `appearance="select"` reads like a Select field: the date as day, short month and year (“15 Nov 2026”) with a trailing chevron and no calendar icon, as in the ATS360 form frames. `appearance="field"` reads like a text Input: day, long month and year (“1 December 2026”) and no icon, as in the ATS360 requisition and job frames. `formatValue` replaces the trigger text with your own format, and `formatCalendarFullDate` formats a date either way, with a short or long month.
 
 ### Changed
 
@@ -165,6 +166,7 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
   - **Sidebar items** keep their solid focus border, plus a 1px solid outer line instead of the 4px halo.
   - New tokens: `--elevation-component-focus-ring-sm` (2px), `--elevation-component-focus-ring-md` (3px), `--elevation-radio-focus` and `--elevation-sidebar-item-focus`. `--elevation-component-focus-ring`, `--elevation-component-focus-stroke` and their danger versions, `--elevation-button-focus`, `--elevation-button-danger-focus`, `--elevation-checkbox-focus`, `--elevation-pagination-focus` and `--elevation-slider-thumb-focus` change value.
 - **Accessibility note:** fields still meet WCAG AA through the 1px focus-color border (at least 3:1 on white in every brand theme). Buttons rely on the 20% ring alone, which is below 3:1. This follows Figma.
+- Sidebar `size="comfortable"` rounds hover, focus and active rows to 8px, the radius of the row itself, as in its library frame; they were 6px. Other sizes keep 6px.
 
 ### Fixed
 
