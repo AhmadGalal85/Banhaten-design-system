@@ -56,6 +56,7 @@
         "addDays",
         "addMonths",
         "formatCalendarDate",
+        "formatCalendarFullDate",
         "formatCalendarRange",
         "formatMonthTitle",
         "getCalendarCells",
@@ -75,10 +76,20 @@
     }
   ],
   "props": {
+    "appearance": {
+      "type": "\"calendar\" | \"select\" | \"field\"",
+      "default": "calendar",
+      "description": "DatePicker only. calendar leads with the calendar icon and shows the day and long month; select reads like a Select field, with the date as day, short month and year (15 Nov 2026) and a trailing chevron; field reads like a text Input, with the date as day, long month and year (1 December 2026) and no icon."
+    },
     "density": {
       "type": "\"compact\" | \"default\" | \"comfortable\"",
       "default": "comfortable",
       "description": "Aligns DatePicker and DateRangePicker triggers to the shared 32px, 36px, or 40px control contract."
+    },
+    "formatValue": {
+      "type": "(date: Date) => React.ReactNode",
+      "default": null,
+      "description": "DatePicker only. Replaces the trigger text with your own format of the selected date."
     },
     "icon": {
       "type": "React.ReactNode",
@@ -272,6 +283,8 @@
     "--bh-date-trigger-icon-slot-size",
     "--bh-date-trigger-width",
     "--bh-icon-stroke-180",
+    "--bh-input-content-padding-x",
+    "--bh-input-value-inset",
     "--bh-interactive-ghost-hover",
     "--bh-interactive-input-default",
     "--bh-interactive-input-disabled",
