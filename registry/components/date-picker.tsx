@@ -15,6 +15,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "./popover"
 import {
   addMonths,
   formatCalendarDate,
+  formatCalendarFullDate,
   formatCalendarRange,
   formatMonthTitle,
   getCalendarCells,
@@ -121,6 +122,8 @@ type DatePickerProps = Omit<
   React.ComponentProps<"div">,
   "defaultValue" | "dir" | "onSelect"
 > & {
+  /** `calendar` leads with a calendar icon and shows "December 1"; `select` reads like a Select: "15 Nov 2026" and a trailing chevron; `field` reads like a text Input: "1 December 2026" and no icon. */
+  appearance?: DatePickerAppearance
   calendarProps?: Omit<
     CalendarProps,
     "defaultValue" | "selectedDate" | "value"
@@ -130,6 +133,8 @@ type DatePickerProps = Omit<
   density?: ControlDensity
   dir?: DatePickerDirection
   disabled?: boolean
+  /** Replaces the trigger's date text, for a format of your own. */
+  formatValue?: (date: Date) => React.ReactNode
   icon?: React.ReactNode
   onOpenChange?: (open: boolean) => void
   onSelect?: (date: Date) => void
@@ -138,7 +143,7 @@ type DatePickerProps = Omit<
   triggerClassName?: string
   triggerProps?: Omit<
     DatePickerTriggerProps,
-    "density" | "icon" | "open" | "placeholder" | "value"
+    "appearance" | "density" | "icon" | "open" | "placeholder" | "value"
   >
   value?: Date
 }
@@ -545,6 +550,7 @@ function RangeCalendar({
 }
 
 function DatePicker({
+  appearance = "calendar",
   calendarProps,
   className,
   defaultOpen = false,
@@ -552,6 +558,7 @@ function DatePicker({
   density,
   dir,
   disabled,
+  formatValue,
   icon,
   onOpenChange,
   onSelect,
@@ -612,12 +619,23 @@ function DatePicker({
       <PopoverTrigger asChild className="focus-visible:shadow-[var(--elevation-input-focus-ring)]">
         <DatePickerTrigger
           {...triggerProps}
+          appearance={appearance}
           disabled={disabled ?? triggerProps?.disabled}
           density={density}
           icon={icon}
           open={isOpen}
           placeholder={placeholder}
-          value={selected ? formatCalendarDate(selected, { month: "long" }) : undefined}
+          value={
+            selected
+              ? formatValue
+                ? formatValue(selected)
+                : appearance === "select"
+                  ? formatCalendarFullDate(selected)
+                  : appearance === "field"
+                    ? formatCalendarFullDate(selected, undefined, { month: "long" })
+                    : formatCalendarDate(selected, { month: "long" })
+              : undefined
+          }
           className={cn(triggerClassName, triggerProps?.className)}
         />
       </PopoverTrigger>
@@ -752,10 +770,13 @@ function DateRangePicker({
   )
 }
 
+type DatePickerAppearance = "calendar" | "select" | "field"
+
 type DatePickerTriggerProps = Omit<
   React.ComponentProps<"button">,
   "children" | "value"
 > & {
+  appearance?: DatePickerAppearance
   density?: ControlDensity
   icon?: React.ReactNode
   open?: boolean
@@ -763,7 +784,15 @@ type DatePickerTriggerProps = Omit<
   value?: React.ReactNode
 }
 
+// The field appearance at default density lines its text up with a 36px Input: 8px content padding plus the 4px value inset.
+const fieldDefaultPadding =
+  "ps-[calc(var(--bh-input-content-padding-x)+var(--bh-input-value-inset))] pe-[var(--bh-input-content-padding-x)]"
+
+const triggerIconSlot =
+  "flex size-[var(--bh-date-trigger-icon-slot-size)] shrink-0 items-center justify-center text-[var(--bh-content-muted)] group-disabled/date-trigger:text-[var(--bh-content-disabled)] [&_svg:not([class*='size-'])]:size-[var(--bh-date-trigger-icon-size)]"
+
 function DatePickerTrigger({
+  appearance = "calendar",
   className,
   density,
   disabled,
@@ -776,16 +805,23 @@ function DatePickerTrigger({
   ...props
 }: DatePickerTriggerProps) {
   const hasValue = hasRenderableContent(value)
+  const selectLike = appearance === "select"
+  const iconless = appearance !== "calendar"
 
   return (
     <button
       aria-expanded={open || undefined}
+      data-appearance={appearance}
       data-date-picker-trigger=""
       data-density={density ?? "comfortable"}
       data-slot="date-picker-trigger"
       disabled={disabled}
       type={type}
-      className={cn(pickerTrigger({ density }), className)}
+      className={cn(
+        pickerTrigger({ density }),
+        appearance === "field" && density === "default" && fieldDefaultPadding,
+        className
+      )}
       onClick={onClick}
       {...props}
     >
@@ -793,13 +829,11 @@ function DatePickerTrigger({
         data-slot="date-picker-trigger-content"
         className="flex min-w-0 flex-1 items-center gap-[var(--bh-date-trigger-gap)]"
       >
-        <span
-          aria-hidden="true"
-          data-slot="date-picker-trigger-icon"
-          className="flex size-[var(--bh-date-trigger-icon-slot-size)] shrink-0 items-center justify-center text-[var(--bh-content-muted)] group-disabled/date-trigger:text-[var(--bh-content-disabled)] [&_svg:not([class*='size-'])]:size-[var(--bh-date-trigger-icon-size)]"
-        >
-          {icon ?? <CalendarDaysIcon strokeWidth="var(--bh-icon-stroke-180)" />}
-        </span>
+        {iconless ? null : (
+          <span aria-hidden="true" data-slot="date-picker-trigger-icon" className={triggerIconSlot}>
+            {icon ?? <CalendarDaysIcon strokeWidth="var(--bh-icon-stroke-180)" />}
+          </span>
+        )}
         <span
           data-slot="date-picker-trigger-value"
           dir="auto"
@@ -812,6 +846,11 @@ function DatePickerTrigger({
           {hasValue ? value : placeholder}
         </span>
       </span>
+      {selectLike ? (
+        <span aria-hidden="true" data-slot="date-picker-trigger-chevron" className={triggerIconSlot}>
+          {icon ?? <ChevronDownIcon strokeWidth="var(--bh-icon-stroke-180)" />}
+        </span>
+      ) : null}
     </button>
   )
 }
@@ -1331,6 +1370,7 @@ export type {
   CalendarRange,
   CalendarTimeValue,
   CalendarView,
+  DatePickerAppearance,
   DatePickerDirection,
   DatePickerProps,
   DatePickerTriggerProps,

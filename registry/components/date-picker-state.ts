@@ -203,6 +203,16 @@ export function formatCalendarDate(
   return `${month} ${date.getDate()}`
 }
 
+/** A full date as day, month and year: short for select-style triggers ("15 Nov 2026"), long for field-style ones ("1 December 2026"). */
+export function formatCalendarFullDate(
+  date: Date | undefined,
+  locale = "en-GB",
+  options?: { month?: "short" | "long" }
+) {
+  if (!date) return ""
+  return new Intl.DateTimeFormat(locale, { day: "numeric", month: options?.month ?? "short", year: "numeric" }).format(date)
+}
+
 export function formatMonthTitle(date: Date) {
   return `${date.toLocaleString("en", { month: "long" })} ${date.getFullYear()}`
 }
