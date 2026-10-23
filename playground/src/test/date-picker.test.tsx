@@ -271,3 +271,27 @@ it("hides the today marker when showToday is false", () => {
 
   expect(cell("July 12")).not.toHaveAttribute("data-today")
 })
+
+it("shows a select-style trigger with the full date, or a format of your own", () => {
+  const { rerender } = render(<DatePicker appearance="select" value={new Date(2026, 10, 15)} />)
+
+  const trigger = screen.getByRole("button", { name: "15 Nov 2026" })
+  expect(trigger).toHaveAttribute("data-appearance", "select")
+  expect(trigger.querySelector('[data-slot="date-picker-trigger-icon"]')).toBeNull()
+  expect(trigger.querySelector('[data-slot="date-picker-trigger-chevron"] svg')).toBeTruthy()
+
+  rerender(<DatePicker formatValue={(date) => `Day ${date.getDate()}`} value={new Date(2026, 10, 15)} />)
+  const custom = screen.getByRole("button", { name: "Day 15" })
+  expect(custom).toHaveAttribute("data-appearance", "calendar")
+  expect(custom.querySelector('[data-slot="date-picker-trigger-icon"] svg')).toBeTruthy()
+})
+
+it("shows a field-style trigger with the long date and no icon", () => {
+  render(<DatePicker appearance="field" density="default" value={new Date(2026, 11, 1)} />)
+
+  const trigger = screen.getByRole("button", { name: "1 December 2026" })
+  expect(trigger).toHaveAttribute("data-appearance", "field")
+  expect(trigger.querySelector('[data-slot="date-picker-trigger-icon"]')).toBeNull()
+  expect(trigger.querySelector('[data-slot="date-picker-trigger-chevron"]')).toBeNull()
+  expect(trigger.className).toContain("ps-[calc(var(--bh-input-content-padding-x)+var(--bh-input-value-inset))]")
+})
