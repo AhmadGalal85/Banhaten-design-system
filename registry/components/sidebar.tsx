@@ -235,6 +235,10 @@ const Sidebar = React.forwardRef<HTMLElement, SidebarProps>(function Sidebar(
         "data-[collapsed=true]:w-[var(--bh-sidebar-width-collapsed)] data-[collapsed=true]:bg-[var(--bh-sidebar-bg-collapsed)]",
         collapsed && overflowVisible && "overflow-visible",
         side === "end" && "ms-auto border-e-0 border-s",
+        // Comfortable, expanded: the ATS360 shell rail's 1px inside stroke on all four sides, an outline inset by its own
+        // width so it takes no width and draws above the header and footer fills.
+        size === "comfortable" &&
+          "data-[collapsed=false]:border-0 data-[collapsed=false]:[outline:var(--bh-border-width-default)_solid_var(--bh-sidebar-border)] data-[collapsed=false]:[outline-offset:calc(var(--bh-border-width-default)*-1)]",
         className
       )}
       onTransitionEnd={(event) => {
