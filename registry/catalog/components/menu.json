@@ -3,7 +3,8 @@
   "dependencies": {
     "@radix-ui/react-dropdown-menu": "^2.1.17",
     "@radix-ui/react-slot": "^1.2.3",
-    "class-variance-authority": "^0.7.1"
+    "class-variance-authority": "^0.7.1",
+    "lucide-react": "^1.17.0"
   },
   "parts": [
     "Menu",
@@ -27,6 +28,8 @@
     "MenuItemBadge",
     "MenuItemSwitch",
     "MenuItemAction",
+    "MenuRadioGroup",
+    "MenuRadioItem",
     "MenuProgress",
     "MenuSeparator",
     "MenuLabel",
@@ -54,6 +57,8 @@
         "MenuPortal",
         "MenuPreview",
         "MenuProgress",
+        "MenuRadioGroup",
+        "MenuRadioItem",
         "MenuRoot",
         "MenuSeparator",
         "MenuSub",
@@ -73,6 +78,16 @@
       "type": "(event: Event) => void",
       "default": null,
       "description": "MenuItem selection handler. Uses Radix's native selection Event, not React's DOM text-selection event; call event.preventDefault() to keep toggle or multi-select menus open."
+    },
+    "onValueChange": {
+      "type": "(value: string) => void",
+      "default": null,
+      "description": "MenuRadioGroup only. Receives the value of the MenuRadioItem that was chosen."
+    },
+    "value": {
+      "type": "string",
+      "default": null,
+      "description": "MenuRadioGroup: the chosen value. MenuRadioItem: the value the item stands for; the item matching its group's value is checked, with role menuitemradio, aria-checked and a trailing check."
     }
   },
   "widths": [
@@ -91,7 +106,8 @@
   ],
   "states": [
     "default",
-    "disabled"
+    "disabled",
+    "checked"
   ],
   "rtl": {
     "inheritsDirection": true,
