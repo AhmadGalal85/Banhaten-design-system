@@ -77,6 +77,7 @@ When the rail is collapsed, `SidebarFooterUser` reveals the user's name and supp
 | Row label | body-sm 14/20 | body-md 15/24 |
 | Icon to label | 6px gap + 4px label padding | 6px gap + 2px label padding |
 | Header, body and footer inline padding | 10px / 12px / 10px | 16px (`--bh-sidebar-comfortable-padding`) |
+| Rail edge | 1px end border | 1px stroke inside all four sides, an outline inset by its width (`--bh-sidebar-border`) |
 | Header to first menu, between body sections, and above the footer | header and footer padding | 24px (`--bh-sidebar-comfortable-section-gap`) |
 | Brand name | body-xl semibold 20/30 | heading-md semibold 24/28 |
 | Group label row | 24px with 4px bottom padding, 12px/6px group padding | 20px, no group padding, 8px to the first row |
