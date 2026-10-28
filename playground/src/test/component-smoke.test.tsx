@@ -119,6 +119,8 @@ import {
   MenuItemSwitch,
   MenuLabel,
   MenuProgress,
+  MenuRadioGroup,
+  MenuRadioItem,
   MenuSeparator,
 } from "@/components/ui/menu"
 import {
@@ -1885,6 +1887,25 @@ it("exposes switch menu items and progress through their owning semantics", () =
     "aria-hidden",
     "true"
   )
+})
+
+it("marks the chosen radio menu item in a static preview", () => {
+  const { container } = render(
+    <MenuPreview aria-label="Time zone">
+      <MenuRadioGroup value="Asia/Riyadh">
+        <MenuRadioItem value="Asia/Riyadh">Riyadh · UTC+3</MenuRadioItem>
+        <MenuRadioItem value="Asia/Dubai">Dubai · UTC+4</MenuRadioItem>
+      </MenuRadioGroup>
+    </MenuPreview>
+  )
+
+  expect(screen.getByRole("group")).toHaveAttribute("data-slot", "menu-radio-group")
+  expect(screen.getByRole("menuitemradio", { name: "Riyadh · UTC+3" })).toHaveAttribute("aria-checked", "true")
+  expect(screen.getByRole("menuitemradio", { name: "Dubai · UTC+4" })).toHaveAttribute("aria-checked", "false")
+  expect(container.querySelectorAll('[data-slot="menu-radio-item-indicator"]')).toHaveLength(1)
+  expect(
+    screen.getByRole("menuitemradio", { name: "Riyadh · UTC+3" }).querySelector('[data-slot="menu-radio-item-indicator"]')
+  ).toHaveAttribute("aria-hidden", "true")
 })
 
 it("gives Carousel a localized named landmark and role description", () => {

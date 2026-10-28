@@ -1,6 +1,7 @@
 import * as React from "react"
 import * as DropdownMenuPrimitive from "@radix-ui/react-dropdown-menu"
 import { Slot } from "@radix-ui/react-slot"
+import { CheckIcon } from "lucide-react"
 import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@/lib/utils"
@@ -117,6 +118,8 @@ const MenuRoot = DropdownMenuPrimitive.Root
 const MenuSub = DropdownMenuPrimitive.Sub
 const MenuTrigger = DropdownMenuPrimitive.Trigger
 const MenuStaticContext = React.createContext(false)
+// The chosen value of the MenuRadioGroup around an item in a static MenuPreview (Radix tracks it in a live menu).
+const MenuRadioStaticContext = React.createContext<string | undefined>(undefined)
 
 function Menu({ dir, ...props }: MenuProps) {
   const directionBoundaryRef = React.useRef<HTMLSpanElement | null>(null)
@@ -347,6 +350,112 @@ const MenuItem = React.forwardRef<HTMLDivElement, MenuItemProps>(function MenuIt
 })
 
 MenuItem.displayName = "MenuItem"
+
+type MenuRadioGroupProps = React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.RadioGroup>
+
+// One choice among MenuRadioItems: value is the chosen item's value, onValueChange receives the new one. The group
+// is a full-width column with the menu's item gap, so its items stretch and space as the menu's other items do.
+const menuRadioGroupClassName = "flex w-full flex-col gap-[var(--bh-menu-gap)]"
+
+function MenuRadioGroup({ children, className, onValueChange, value, ...props }: MenuRadioGroupProps) {
+  const isStaticMenu = React.useContext(MenuStaticContext)
+
+  if (isStaticMenu) {
+    return (
+      <MenuRadioStaticContext.Provider value={value}>
+        <div data-slot="menu-radio-group" role="group" className={cn(menuRadioGroupClassName, className)} {...props}>
+          {children}
+        </div>
+      </MenuRadioStaticContext.Provider>
+    )
+  }
+
+  return (
+    <DropdownMenuPrimitive.RadioGroup
+      data-slot="menu-radio-group"
+      className={cn(menuRadioGroupClassName, className)}
+      onValueChange={onValueChange}
+      value={value}
+      {...props}
+    >
+      {children}
+    </DropdownMenuPrimitive.RadioGroup>
+  )
+}
+
+type MenuRadioItemProps =
+  Omit<React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.RadioItem>, "asChild"> &
+  VariantProps<typeof menuItemVariants>
+
+// A menu item that is one of a MenuRadioGroup's choices: role menuitemradio with aria-checked, and a trailing check
+// on the chosen one. Radix sets the role and checked state in a live menu; a static MenuPreview sets them here.
+const MenuRadioItem = React.forwardRef<HTMLDivElement, MenuRadioItemProps>(function MenuRadioItem({
+  className,
+  kind = "default",
+  disabled = false,
+  children,
+  onSelect,
+  textValue,
+  value,
+  ...props
+}, ref) {
+  const isStaticMenu = React.useContext(MenuStaticContext)
+  const staticValue = React.useContext(MenuRadioStaticContext)
+  const selectedKind: MenuItemKind = kind ?? "default"
+  const staticChecked = staticValue === value
+  const indicator = (
+    <MenuItemIcon data-slot="menu-radio-item-indicator" position="trailing">
+      <CheckIcon aria-hidden="true" focusable={false} strokeWidth="var(--bh-icon-stroke-200)" />
+    </MenuItemIcon>
+  )
+  // In a live menu, role, aria-checked and data-state come from Radix and must not be overridden.
+  const staticSemantics = isStaticMenu
+    ? {
+        "aria-checked": staticChecked,
+        "data-state": staticChecked ? "checked" : "unchecked",
+        role: "menuitemradio",
+      }
+    : {}
+
+  const item = (
+    <div
+      {...staticSemantics}
+      aria-disabled={disabled ? true : undefined}
+      data-disabled={disabled ? "true" : "false"}
+      data-kind={selectedKind}
+      data-slot="menu-item"
+      ref={ref}
+      tabIndex={disabled ? -1 : 0}
+      className={cn(menuItemVariants({ kind: selectedKind, className }))}
+      {...props}
+    >
+      <MenuItemContent kind={selectedKind}>
+        <MenuItemChildren kind={selectedKind}>{children}</MenuItemChildren>
+        {isStaticMenu ? (
+          staticChecked ? indicator : null
+        ) : (
+          <DropdownMenuPrimitive.ItemIndicator asChild>{indicator}</DropdownMenuPrimitive.ItemIndicator>
+        )}
+      </MenuItemContent>
+    </div>
+  )
+
+  if (isStaticMenu) return item
+
+  return (
+    <DropdownMenuPrimitive.RadioItem
+      asChild
+      disabled={disabled}
+      onSelect={onSelect}
+      textValue={textValue ?? getMenuItemTextValue(children)}
+      value={value}
+    >
+      {item}
+    </DropdownMenuPrimitive.RadioItem>
+  )
+})
+
+MenuRadioItem.displayName = "MenuRadioItem"
 
 function findMenuItemSwitchState(children: React.ReactNode): boolean | undefined {
   let state: boolean | undefined
@@ -943,6 +1052,8 @@ export {
   MenuProgress,
   MenuPreview,
   MenuPortal,
+  MenuRadioGroup,
+  MenuRadioItem,
   MenuRoot,
   MenuSeparator,
   MenuSub,
@@ -973,6 +1084,8 @@ export type {
   MenuProgressProps,
   MenuProps,
   MenuPreviewProps,
+  MenuRadioGroupProps,
+  MenuRadioItemProps,
   MenuSurfaceProps,
   MenuWidth,
 }

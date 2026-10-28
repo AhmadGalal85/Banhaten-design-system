@@ -5,6 +5,8 @@ import {
   Menu,
   MenuContent,
   MenuItem,
+  MenuRadioGroup,
+  MenuRadioItem,
   MenuTrigger,
 } from "@/components/ui/menu"
 import {
@@ -133,4 +135,58 @@ it("keeps the menu open only when item selection is prevented", async () => {
   await waitFor(() => {
     expect(screen.queryByRole("menu")).not.toBeInTheDocument()
   })
+})
+
+it("chooses one radio menu item by click and reports its value", async () => {
+  const onValueChange = vi.fn()
+
+  render(
+    <Menu defaultOpen>
+      <MenuTrigger asChild>
+        <button type="button">Time zone</button>
+      </MenuTrigger>
+      <MenuContent>
+        <MenuRadioGroup value="Asia/Riyadh" onValueChange={onValueChange}>
+          <MenuRadioItem value="Asia/Riyadh">Riyadh · UTC+3</MenuRadioItem>
+          <MenuRadioItem value="Asia/Dubai">Dubai · UTC+4</MenuRadioItem>
+        </MenuRadioGroup>
+      </MenuContent>
+    </Menu>
+  )
+
+  const riyadh = await screen.findByRole("menuitemradio", { name: "Riyadh · UTC+3" })
+  const dubai = screen.getByRole("menuitemradio", { name: "Dubai · UTC+4" })
+  expect(riyadh).toHaveAttribute("aria-checked", "true")
+  expect(dubai).toHaveAttribute("aria-checked", "false")
+  expect(riyadh.querySelector('[data-slot="menu-radio-item-indicator"]')).toBeInTheDocument()
+  expect(dubai.querySelector('[data-slot="menu-radio-item-indicator"]')).not.toBeInTheDocument()
+
+  fireEvent.click(dubai)
+  expect(onValueChange).toHaveBeenCalledWith("Asia/Dubai")
+  await waitFor(() => {
+    expect(screen.queryByRole("menu")).not.toBeInTheDocument()
+  })
+})
+
+it("selects a radio menu item with Enter", async () => {
+  const onValueChange = vi.fn()
+
+  render(
+    <Menu defaultOpen>
+      <MenuTrigger asChild>
+        <button type="button">Time zone</button>
+      </MenuTrigger>
+      <MenuContent>
+        <MenuRadioGroup value="Asia/Riyadh" onValueChange={onValueChange}>
+          <MenuRadioItem value="Asia/Riyadh">Riyadh · UTC+3</MenuRadioItem>
+          <MenuRadioItem value="Asia/Dubai">Dubai · UTC+4</MenuRadioItem>
+        </MenuRadioGroup>
+      </MenuContent>
+    </Menu>
+  )
+
+  const dubai = await screen.findByRole("menuitemradio", { name: "Dubai · UTC+4" })
+  dubai.focus()
+  fireEvent.keyDown(dubai, { key: "Enter" })
+  expect(onValueChange).toHaveBeenCalledWith("Asia/Dubai")
 })
