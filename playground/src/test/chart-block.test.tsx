@@ -35,6 +35,48 @@ function chartOption(label: string) {
 }
 
 describe("Chart blocks", () => {
+  it.each(["budget", "ride"] as const)("keeps every %s gauge series and axis attached to an existing polar coordinate system", (block) => {
+    render(<ChartBlock block={block} />)
+    for (const figure of screen.getAllByRole("figure")) {
+      const option = JSON.parse(figure.getAttribute("data-option")!)
+      const polars = Array.isArray(option.polar) ? option.polar : [option.polar]
+      for (const series of option.series) {
+        if (series.coordinateSystem === "polar") expect(polars[series.polarIndex ?? 0]).toBeDefined()
+      }
+      for (const axisKey of ["angleAxis", "radiusAxis"]) {
+        const axes = Array.isArray(option[axisKey]) ? option[axisKey] : [option[axisKey]]
+        for (const axis of axes) expect(polars[axis.polarIndex ?? 0]).toBeDefined()
+      }
+    }
+  })
+
+  it("keeps the selected period's graph and summary in agreement without a footer", () => {
+    const { container } = render(<ChartBlock block="grid" />)
+    expect(screen.getByText("2,219")).toBeInTheDocument()
+    expect(chartOption("Grid Bar Chart").xAxis.data).toHaveLength(24)
+    expect(container.querySelector("footer, details, table")).toBeNull()
+
+    fireEvent.click(screen.getByRole("button", { name: "6 hours" }))
+    expect(screen.getByRole("button", { name: "6 hours" })).toHaveAttribute("aria-pressed", "true")
+    expect(screen.getByText("475")).toBeInTheDocument()
+    expect(screen.queryByText("2,219")).not.toBeInTheDocument()
+    expect(chartOption("Grid Bar Chart").xAxis.data).toEqual(["18:00", "19:00", "20:00", "21:00", "22:00", "23:00"])
+
+    fireEvent.click(screen.getByRole("button", { name: /^All$/ }))
+    expect(screen.getByText("2,219")).toBeInTheDocument()
+  })
+
+  it.each([
+    ["market-share", "Skyline", "$27B", "27%"],
+    ["budget", "Payroll", "$920,000", "46%"],
+    ["cache-tiers", "L1 Memory", "610/1,000", "61%"],
+  ] as const)("shows each %s list share as a Badge next to its amount", (block, name, amount, share) => {
+    const { container } = render(<ChartBlock block={block} />)
+    const row = [...container.querySelectorAll(".bh-chart-block-list-row")].find((item) => item.textContent?.startsWith(name))!
+    expect(row.querySelector("strong")?.textContent).toBe(amount)
+    expect(row.querySelector('[data-slot="badge"]')?.textContent).toBe(share)
+  })
+
   it("synchronizes pointer and keyboard-accessible legend selection without changing share amounts", () => {
     render(<ChartBlock block="market-share" />)
     const skyline = screen.getByRole("button", { name: /Skyline/ })
