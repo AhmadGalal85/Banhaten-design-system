@@ -50,7 +50,7 @@ import { ChartBlock } from "@/components/ui/chart-block"
 <ChartBlock block="latency" />
 ```
 
-`ChartBlock` provides example compositions with illustrative datasets. Time-range controls update both chart data and summaries. The visible data table uses the same filtered rows. Use `DataChart` for your own production data or adapt the installed block source.
+`ChartBlock` provides example compositions with illustrative datasets. Time-range controls update both chart data and summaries. Use `DataChart` for your own production data or adapt the installed block source.
 
 | Family | Block IDs |
 | --- | --- |
@@ -89,7 +89,7 @@ Keep chart marks subtly rounded so their endpoints and stacked joins remain easy
 
 ## Accessibility
 
-Supply a meaningful `label` and a concise `description` of the finding. Charts are labelled figures; hover tooltips supplement that description. Blocks provide keyboard-operable time ranges and expandable data tables. For application data, provide a corresponding table or text summary when precise values matter. Do not rely on color alone: use labels, patterns, dashed strokes, or point markers. Reduced motion disables animations and moving dashes.
+Supply a meaningful `label` and a concise `description` of the finding. Charts are labelled figures; hover tooltips supplement that description. Blocks provide keyboard-operable time ranges and text summaries; they do not include data tables. For application data, provide a corresponding table or text summary when precise values matter. Do not rely on color alone: use labels, patterns, dashed strokes, or point markers. Reduced motion disables animations and moving dashes.
 
 ## Examples
 

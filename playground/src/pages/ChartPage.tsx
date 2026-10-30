@@ -38,7 +38,7 @@ function ChartDirectory() {
       <li>
         <a className="bh-chart-directory__link" href="#chart-blocks">
           <span className="bh-chart-directory__heading">Blocks <ArrowRightIcon aria-hidden="true" /></span>
-          <span className="bh-chart-directory__description">Ready-made chart cards with metrics, time ranges, and data tables.</span>
+          <span className="bh-chart-directory__description">Ready-made chart cards with metrics and time ranges.</span>
           <span className="bh-chart-directory__count">{chartBlocks.length} blocks</span>
         </a>
       </li>
@@ -71,7 +71,7 @@ export function ChartPage() {
         <ChartDirectory />
       </DocsSection>
       <DocsSection id="chart-preview" title="Overview" description="A complete latency block with four percentile series, a time range, and the data behind the chart.">
-        <DocsExampleCard id="chart-base-card" title="Latency percentiles" description="Hover for values, toggle a series, or inspect the data table." code={'import { ChartBlock } from "@/components/ui/chart-block"\n\nexport function Example() {\n  return <ChartBlock block="latency" />\n}'}>
+        <DocsExampleCard id="chart-base-card" title="Latency percentiles" description="Hover for values or toggle a series." code={'import { ChartBlock } from "@/components/ui/chart-block"\n\nexport function Example() {\n  return <ChartBlock block="latency" />\n}'}>
           <ChartBlock block="latency" />
         </DocsExampleCard>
       </DocsSection>
