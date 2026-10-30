@@ -213,25 +213,7 @@ function FlowBlock({ block, spec }: { block: "allocation" | "pipeline"; spec: Ch
   </>
 }
 
-function BlockDataTable({ block, spec, period }: { block: ChartBlockId; spec: ChartSpec; period: string }) {
-  const rows: ChartDatum[] = spec.family === "sankey" ? spec.links!.map((link) => ({
-    source: typeof link.source === "number" ? spec.nodes![link.source].name : link.source,
-    target: typeof link.target === "number" ? spec.nodes![link.target].name : link.target,
-    value: link.value,
-  })) : spec.data
-  const keys = Object.keys(rows[0] ?? {})
-  const labels: Record<string, string> = { name: "Category / time", value: "Value", goal: "Goal", unit: "Unit", from: "Band starts at", amount: "Amount (USD)", count: "Requests", source: "Source", target: "Target" }
-  spec.series?.forEach((item) => { labels[item.key] = item.label ?? item.key })
-  if (spec.family === "sankey") labels.value = block === "allocation" ? "Amount (USD thousands)" : "Amount (USD)"
-  return <details className="bh-chart-block-data"><summary>View data table</summary><div className="bh-chart-block-table-scroll" tabIndex={0} role="region" aria-label={`${chartBlockDefinitions[block].title} data`}>
-    <table><caption>{chartBlockDefinitions[block].title} · {period === "All" ? "All available samples" : period} · Illustrative data</caption>
-      <thead><tr>{keys.map((key) => <th key={key} scope="col">{labels[key] ?? key}</th>)}</tr></thead>
-      <tbody>{rows.map((row, index) => <tr key={index}>{keys.map((key, column) => column === 0 ? <th scope="row" key={key}>{row[key]}</th> : <td key={key}>{typeof row[key] === "number" ? number(row[key]) : row[key]}</td>)}</tr>)}</tbody>
-    </table>
-  </div></details>
-}
-
-/** Ready-made examples: shared chart behavior, Banhaten tokens, and inspectable data. */
+/** Ready-made examples: shared chart behavior and Banhaten tokens. */
 export function ChartBlock({ block, className, ...props }: ChartBlockProps) {
   const definition: ChartBlockDefinition = chartBlockDefinitions[block]
   const [period, setPeriod] = React.useState("All")
@@ -255,6 +237,5 @@ export function ChartBlock({ block, className, ...props }: ChartBlockProps) {
         <Button key={entry.label} type="button" size="xs" variant={effectivePeriod === entry.label ? "soft" : "ghost"} aria-pressed={effectivePeriod === entry.label} onClick={() => setPeriod(entry.label)}>{entry.label}</Button>)}</div>}
     </header>
     <div className="bh-chart-block-body">{content}</div>
-    <footer className="bh-chart-block-footer"><span>Illustrative data</span><BlockDataTable block={block} spec={spec} period={effectivePeriod} /></footer>
   </article>
 }
