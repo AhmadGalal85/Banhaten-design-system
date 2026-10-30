@@ -248,6 +248,7 @@
       "author": "Ahmad Galal",
       "registryDependencies": [
         "base",
+        "badge",
         "button",
         "progress"
       ],
