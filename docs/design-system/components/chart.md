@@ -50,7 +50,7 @@ import { ChartBlock } from "@/components/ui/chart-block"
 <ChartBlock block="latency" />
 ```
 
-`ChartBlock` provides example compositions with illustrative datasets. Time-range controls update both chart data and summaries. Use `DataChart` for your own production data or adapt the installed block source.
+`ChartBlock` provides example compositions with illustrative datasets. Time-range controls update both chart data and summaries. List rows show each share as a neutral `Badge`. Use `DataChart` for your own production data or adapt the installed block source.
 
 | Family | Block IDs |
 | --- | --- |
@@ -116,7 +116,7 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 | --- | --- |
 | `supportedExports` | `components/chart.tsx: ChartContainer, ChartLegend, ChartLegendContent, ChartTooltip, ChartTooltipContent`, `components/echart.tsx: EChart`, `components/chart-options.ts: createChartOption`, `components/data-chart.tsx: DataChart`, `components/chart-block.tsx: ChartBlock, chartBlocks` |
 | `parts` | `DataChart`, `ChartBlock`, `EChart`, `ChartContainer`, `ChartTooltip`, `ChartTooltipContent`, `ChartLegend`, `ChartLegendContent` |
-| `registryDependencies` | `button`, `progress` |
+| `registryDependencies` | `badge`, `button`, `progress` |
 | `props.spec` | `ChartSpec; default null; DataChart: family, data, series, variant, stacking, labels, brush, and interaction options. Series colors are Banhaten palette indices.` |
 | `props.label` | `string; default null; DataChart / EChart: required accessible chart name.` |
 | `props.description` | `string; default null; DataChart / EChart: optional accessible text summary.` |
