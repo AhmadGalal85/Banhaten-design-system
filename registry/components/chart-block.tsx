@@ -5,6 +5,7 @@ import type { EChartsOption, PieSeriesOption } from "echarts"
 import { Bike, Gauge, Mountain, Zap } from "lucide-react"
 
 import { cn } from "@/lib/utils"
+import { Badge } from "./badge"
 import { Button } from "./button"
 import { Progress } from "./progress"
 import { EChart, type EChartTheme } from "./echart"
@@ -109,11 +110,11 @@ function TimeSeriesBlock({ block, spec, selected, onSelect }: {
   return <>{block === "payouts" ? <>{chart}{statistics}</> : <>{statistics}{chart}</>}</>
 }
 
-function ValueList({ data, format, columns = false, selected, onSelect }: {
-  data: ChartDatum[]; format: (row: ChartDatum) => string; columns?: boolean; selected?: string | null; onSelect?: (key: string) => void
+function ValueList({ data, format, share, columns = false, selected, onSelect }: {
+  data: ChartDatum[]; format: (row: ChartDatum) => string; share?: (row: ChartDatum) => string; columns?: boolean; selected?: string | null; onSelect?: (key: string) => void
 }) {
   return <div className="bh-chart-block-list" data-columns={columns ? "2" : undefined}>{data.map((row, index) => {
-    const content = <><Swatch index={index} /><span>{String(row.name)}</span><strong>{format(row)}</strong></>
+    const content = <><Swatch index={index} /><span>{String(row.name)}</span><strong>{format(row)}</strong>{share && <Badge>{share(row)}</Badge>}</>
     return onSelect ? <button key={String(row.name)} className="bh-chart-block-list-row" type="button" aria-pressed={selected === row.name}
       data-muted={Boolean(selected && selected !== row.name)} onClick={() => onSelect(String(row.name))}>{content}</button>
       : <div key={String(row.name)} className="bh-chart-block-list-row">{content}</div>
@@ -151,7 +152,8 @@ function PieBlock({ block, spec, selected, onSelect }: { block: ChartBlockId; sp
       <div className="bh-chart-block-ring-center"><strong>{revenue ? money(amount / 1000) + "k" : money(amount) + "B"}</strong><span>{revenue ? "Total revenue" : "Ecosystem value"}</span></div>
     </div>
     <ValueList data={spec.data} columns={!revenue} selected={selected} onSelect={revenue ? undefined : onSelect}
-      format={(row) => revenue ? money(numeric(row, "value")) : `${money(numeric(row, "value"))}B · ${number(numeric(row, "value") / amount * 100)}%`} />
+      format={(row) => revenue ? money(numeric(row, "value")) : `${money(numeric(row, "value"))}B`}
+      share={revenue ? undefined : (row) => `${number(numeric(row, "value") / amount * 100)}%`} />
   </div>
 }
 
@@ -178,7 +180,7 @@ function BudgetBlock({ spec }: { spec: ChartSpec }) {
   return <><Stat label="Monthly allocation" value={money(total(spec.data, "amount"))} />
     <div className="bh-chart-block-budget-rings">{spec.data.map((row, index) => <div key={String(row.name)}>
       <Ring label={String(row.name)} value={numeric(row, "value")} index={index} /><span>{row.name}</span>
-    </div>)}</div><ValueList data={spec.data} format={(row) => `${row.value}% · ${money(numeric(row, "amount"))}`} /></>
+    </div>)}</div><ValueList data={spec.data} format={(row) => money(numeric(row, "amount"))} share={(row) => `${row.value}%`} /></>
 }
 
 function RideBlock({ spec }: { spec: ChartSpec }) {
@@ -198,7 +200,7 @@ function RideBlock({ spec }: { spec: ChartSpec }) {
 function CacheBlock({ spec }: { spec: ChartSpec }) {
   return <><div className="bh-chart-block-split"><BlockChart block="cache-tiers" spec={spec} />
     <div className="bh-chart-block-stats" data-columns="2"><Stat label="Served warm" value="9,150" /><Stat label="Revalidated" value="1,280" /><Stat label="Evictions" value="412" /><Stat label="Purges" value="96" /></div>
-  </div><ValueList data={spec.data} columns format={(row) => `${number(numeric(row, "count"))}/1,000 · ${row.value}%`} /></>
+  </div><ValueList data={spec.data} columns format={(row) => `${number(numeric(row, "count"))}/1,000`} share={(row) => `${row.value}%`} /></>
 }
 
 function FlowBlock({ block, spec }: { block: "allocation" | "pipeline"; spec: ChartSpec }) {
