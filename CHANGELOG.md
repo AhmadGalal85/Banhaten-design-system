@@ -12,6 +12,7 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 
 - Sidebar `size="comfortable"` rounds hover, focus and active rows to 8px, the radius of the row itself, as in its library frame; they were 6px. Other sizes keep 6px.
 - `ChartBlock` no longer renders the "Illustrative data" footer or its expandable data table, matching the Charts 3.0 Figma blocks.
+- Market Share, Monthly Budget, and Cache Tiers list rows show the amount as text and its share in a neutral `Badge` (“$27B” then “27%”), not one “$27B · 27%” string. Chart now lists `badge` as a registry dependency.
 
 ## 0.6.0 - 2026-10-28
 
