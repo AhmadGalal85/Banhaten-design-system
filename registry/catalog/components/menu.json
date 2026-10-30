@@ -135,6 +135,7 @@
     "--bh-content-muted",
     "--bh-content-subtle",
     "--bh-control-default",
+    "--bh-icon-stroke-200",
     "--bh-icon-stroke-300",
     "--bh-interactive-indicator-default",
     "--bh-interactive-outlined-default",
