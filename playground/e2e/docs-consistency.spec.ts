@@ -55,13 +55,17 @@ test.describe("documentation consistency", () => {
 
       await page.goto(`/#${definition.id}`)
 
+      // Chart uses its preview and family directory as the base and alternatives.
+      const baseId = definition.id === "chart" ? "chart-preview" : `${definition.id}-base`
+      const alternativesId = definition.id === "chart" ? "chart-directory" : `${definition.id}-alternatives`
+
       await expect(
-        page.locator(`#${definition.id}-base`),
+        page.locator(`#${baseId}`),
         `${definition.id} is missing its Base section`
       ).toBeVisible()
 
       await expect(
-        page.locator(`#${definition.id}-alternatives`),
+        page.locator(`#${alternativesId}`),
         `${definition.id} is missing its Alternatives section`
       ).toBeVisible()
 
