@@ -42,6 +42,8 @@ const packageEntryAliases = [
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   build: {
+    // Keep font subsets out of the initial CSS so browsers fetch only what they use.
+    assetsInlineLimit: (filePath) => /\.woff2?$/.test(filePath) ? false : undefined,
     chunkSizeWarningLimit: 550,
     manifest: true,
     rollupOptions: {
