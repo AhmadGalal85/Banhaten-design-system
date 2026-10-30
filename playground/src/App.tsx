@@ -137,7 +137,7 @@ export function App() {
         Skip to main content
       </a>
       <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/75">
-        <div className="flex h-14 w-full items-center gap-4 px-4 lg:px-6">
+        <div className="flex h-14 w-full items-center gap-2 px-2 sm:gap-4 sm:px-4 lg:px-6">
           <a
             className="flex min-w-0 shrink-0 items-center gap-2 text-foreground"
             href="#overview"
