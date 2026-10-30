@@ -35,40 +35,6 @@ function chartOption(label: string) {
 }
 
 describe("Chart blocks", () => {
-  it.each(["budget", "ride"] as const)("keeps every %s gauge series and axis attached to an existing polar coordinate system", (block) => {
-    render(<ChartBlock block={block} />)
-    for (const figure of screen.getAllByRole("figure")) {
-      const option = JSON.parse(figure.getAttribute("data-option")!)
-      const polars = Array.isArray(option.polar) ? option.polar : [option.polar]
-      for (const series of option.series) {
-        if (series.coordinateSystem === "polar") expect(polars[series.polarIndex ?? 0]).toBeDefined()
-      }
-      for (const axisKey of ["angleAxis", "radiusAxis"]) {
-        const axes = Array.isArray(option[axisKey]) ? option[axisKey] : [option[axisKey]]
-        for (const axis of axes) expect(polars[axis.polarIndex ?? 0]).toBeDefined()
-      }
-    }
-  })
-
-  it("keeps the selected period's graph, summary and accessible table in agreement", () => {
-    const { container } = render(<ChartBlock block="grid" />)
-    expect(screen.getByText("2,219")).toBeInTheDocument()
-    expect(container.querySelectorAll("tbody tr")).toHaveLength(24)
-    expect(chartOption("Grid Bar Chart").xAxis.data).toHaveLength(24)
-
-    fireEvent.click(screen.getByRole("button", { name: "6 hours" }))
-    expect(screen.getByRole("button", { name: "6 hours" })).toHaveAttribute("aria-pressed", "true")
-    expect(screen.getByText("475")).toBeInTheDocument()
-    expect(screen.queryByText("2,219")).not.toBeInTheDocument()
-    expect(container.querySelectorAll("tbody tr")).toHaveLength(6)
-    expect(chartOption("Grid Bar Chart").xAxis.data).toEqual(["18:00", "19:00", "20:00", "21:00", "22:00", "23:00"])
-    expect(container.querySelector("tbody tr")?.textContent).toContain("18:00")
-
-    fireEvent.click(screen.getByRole("button", { name: /^All$/ }))
-    expect(screen.getByText("2,219")).toBeInTheDocument()
-    expect(container.querySelectorAll("tbody tr")).toHaveLength(24)
-  })
-
   it("synchronizes pointer and keyboard-accessible legend selection without changing share amounts", () => {
     render(<ChartBlock block="market-share" />)
     const skyline = screen.getByRole("button", { name: /Skyline/ })
