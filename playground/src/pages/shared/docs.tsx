@@ -200,6 +200,116 @@ export function DocsExampleCard({
   )
 }
 
+export type DocsDemoDirection = "ltr" | "rtl"
+
+/**
+ * One realistic composition of a component, shown in light and dark side by
+ * side. `children` may be a render function so the card can offer an LTR/RTL
+ * switch with direction-specific copy.
+ */
+export function DocsDemoCard({
+  children,
+  code,
+  description,
+  id,
+  stacked = false,
+  title,
+}: {
+  children: React.ReactNode | ((direction: DocsDemoDirection) => React.ReactNode)
+  code: string
+  description: string
+  id: string
+  /** Stack the light and dark frames instead of placing them side by side. */
+  stacked?: boolean
+  title: string
+}) {
+  const [view, setView] = React.useState<"preview" | "code">("preview")
+  const [direction, setDirection] = React.useState<DocsDemoDirection>("ltr")
+  const directional = typeof children === "function"
+
+  const content = directional ? children(direction) : children
+
+  return (
+    <article
+      id={id}
+      className="min-w-0 overflow-hidden rounded-lg border border-border bg-background"
+    >
+      <TabsRoot
+        value={view}
+        onValueChange={(next) => {
+          if (next === "preview" || next === "code") setView(next)
+        }}
+      >
+        <div className="flex flex-wrap items-start justify-between gap-3 border-b border-border px-4 py-4">
+          <div className="min-w-0">
+            <h3 className="text-sm font-semibold">{title}</h3>
+            <p className="mt-1 text-sm leading-6 text-muted-foreground">
+              {description}
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            {directional && view === "preview" && (
+              <TabsRoot
+                value={direction}
+                onValueChange={(next) => {
+                  if (next === "ltr" || next === "rtl") setDirection(next)
+                }}
+              >
+                <TabsList
+                  aria-label={`${title} direction`}
+                  size="xs"
+                  variant="segment"
+                >
+                  <TabsTrigger value="ltr">LTR</TabsTrigger>
+                  <TabsTrigger value="rtl">RTL</TabsTrigger>
+                </TabsList>
+              </TabsRoot>
+            )}
+            <TabsList aria-label={`${title} view`} size="xs" variant="segment">
+              <TabsTrigger value="preview">
+                Preview<span className="sr-only"> {title}</span>
+              </TabsTrigger>
+              <TabsTrigger value="code">
+                Code<span className="sr-only"> {title}</span>
+              </TabsTrigger>
+            </TabsList>
+          </div>
+        </div>
+
+        <TabsContent className="!mt-0" value="preview">
+          <div
+            className={
+              stacked
+                ? "grid divide-y divide-border"
+                : "grid divide-border md:grid-cols-2 md:divide-x"
+            }
+          >
+            {(["light", "dark"] as const).map((mode) => (
+              <div
+                key={mode}
+                aria-label={`${mode === "light" ? "Light" : "Dark"} mode`}
+                className={mode === "dark" ? "dark" : undefined}
+                role="group"
+              >
+                <div
+                  className="flex min-h-80 items-center justify-center overflow-auto bg-background p-4 text-foreground md:p-8"
+                  dir={direction}
+                  data-demo-mode={mode}
+                >
+                  {content}
+                </div>
+              </div>
+            ))}
+          </div>
+        </TabsContent>
+        <TabsContent className="!mt-0 p-4" value="code">
+          <CodeBlock code={code} />
+        </TabsContent>
+      </TabsRoot>
+    </article>
+  )
+}
+
 export function DocsCodePanel({
   code,
   language = "tsx",
