@@ -4,6 +4,8 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 
 ## Unreleased
 
+## 0.7.0 - 2026-11-02
+
 ### Added
 
 - A Component demos catalog at `#demos` with 23 interactive compositions, paired light and dark previews, Arabic RTL switching, and each entry's source code. Colocated metadata and example files register demos automatically.
