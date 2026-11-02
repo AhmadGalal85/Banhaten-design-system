@@ -1,6 +1,7 @@
 import type * as React from "react"
 import {
   ActivityIcon,
+  AppWindowIcon,
   BadgeCheckIcon,
   BlocksIcon,
   BotIcon,
@@ -55,6 +56,7 @@ export type StaticPageGroup =
   | "Patterns"
   | "AI"
   | "Templates"
+  | "Demos"
   | "Lab"
 export type StaticPageKind =
   | "background-index"
@@ -98,6 +100,7 @@ export const staticPageGroupDefinitions = [
   { icon: BlocksIcon, id: "Patterns", title: "Patterns" },
   { icon: SparklesIcon, id: "AI", title: "AI" },
   { icon: LayoutTemplateIcon, id: "Templates", title: "Templates" },
+  { icon: AppWindowIcon, id: "Demos", title: "Demos" },
   { icon: FlaskConicalIcon, id: "Lab", title: "Lab" },
 ] as const satisfies readonly {
   icon: React.ElementType
@@ -144,6 +147,16 @@ export const staticPageDefinitions = [
     kind: "foundation",
     label: "Widgets",
     layout: { docsToc: false, wideContent: true },
+  },
+  {
+    aliases: ["demo", "component-demos", "examples-in-context"],
+    group: "Demos",
+    href: "#demos",
+    icon: AppWindowIcon,
+    id: "demos",
+    kind: "foundation",
+    label: "Component demos",
+    layout: { wideContent: true },
   },
   {
     aliases: ["ailab", "ai-test", "ai-playground"],

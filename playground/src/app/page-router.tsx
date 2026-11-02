@@ -274,6 +274,9 @@ const ThemeTestPage = React.lazy(async () => ({
 const TemplatesPage = React.lazy(async () => ({
   default: (await import("./templates")).TemplatesPage,
 }))
+const DemosPage = React.lazy(async () => ({
+  default: (await import("./demos")).DemosPage,
+}))
 
 type RouteContext = {
   brandTheme: BrandTheme
@@ -288,6 +291,7 @@ type DirectStaticPageId = Exclude<StaticPlaygroundPage, NewComponentPageId>
 
 const staticPageRoutes = {
   overview: () => <OverviewPage />,
+  demos: () => <DemosPage />,
   "templates-pages": () => <TemplatesPage kind="page" />,
   "templates-flows": () => <TemplatesPage kind="flow" />,
   "templates-widgets": () => <TemplatesPage kind="widget" />,

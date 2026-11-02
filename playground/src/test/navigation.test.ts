@@ -21,6 +21,12 @@ it("routes each template collection and preserves existing template links", () =
   expect(getPageFromHash("#templates-task-progress-widget")).toBe("templates-pages")
 })
 
+it("routes the component demos page and each demo deep link to it", () => {
+  expect(getPageFromHash("#demos")).toBe("demos")
+  expect(getPageFromHash("#demos-field")).toBe("demos")
+  expect(getPageFromHash("#demo")).toBe("demos")
+})
+
 it("keeps chart collections and their deep links in a dedicated Charts section", () => {
   const families = ["area", "line", "bar", "composed", "radar", "pie", "radial", "sankey"]
   const chartPages = ["chart", ...families.map(family => `${family}-chart`), "chart-blocks", "chart-components"]
