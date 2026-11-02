@@ -4,6 +4,10 @@ Templates are Banhaten's composition tier: reusable page, flow, and widget start
 
 The live catalog is available at `#templates` in the playground. It uses a text-first, single-column directory so full application screens are not compressed into competing thumbnails. Search, category, and type filters lead to a dedicated hash route for each template, where one design is shown at full content width with previous/next navigation, composition notes, and starter-code copying. Templates are examples rather than stable registry packages; product data, routing, validation, and domain behavior remain application-owned.
 
+## Component demos
+
+Demos sit between Components and Templates. The `#demos` page shows each composition in light and dark side by side, with an LTR/RTL switch and the entry file's own source on the Code tab. A demo is two files in `playground/src/app/demos/entries/`: `<id>.meta.ts` (title, description, components used, order, optional `wide` to stack the frames) and `<id>.tsx` exporting `Demo({ direction })` with its copy kept in an `ltr`/`rtl` object. The catalog picks entries up by file name, so adding a demo needs no registration.
+
 ## Tier boundaries
 
 | Tier | Purpose | Examples |
@@ -11,6 +15,7 @@ The live catalog is available at `#templates` in the playground. It uses a text-
 | Tokens | Visual decisions and modes | Color, type, spacing, radius, elevation |
 | Components | Reusable interaction primitives | Button, Input, Table, Modal, Chart |
 | Patterns | Repeated task-level combinations | Page Header, File Upload, Empty State, Steps |
+| Demos | Components composed the way a product screen uses them | Project settings form, team members table, delete confirmation |
 | Templates | Page, flow, and widget starting points | Checkout, analytics dashboard, exchange-rate widget |
 | Lab | Screenshot-driven visual and quality experiments | Background tests and comparison workspaces |
 
