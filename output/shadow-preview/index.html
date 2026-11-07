@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elevation Bottom Line</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --page: #FAFAFA;
+    --surface: #FFFFFF;
+    --text: #1A1A1A;
+    --muted: #6B6B6B;
+    --faint: #ADADAD;
+    --line: #F0F0F0;
+    --accent: #1A1A1A;
+    --radius: 12px;
+    --bottom-line: 0.08;
+    --line-w: 1px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--page);
+    color: var(--text);
+    font: 14px/1.45 Inter, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 32px 16px 80px; }
+  h1 { font-size: 22px; font-weight: 600; margin: 0 0 6px; letter-spacing: -0.01em; }
+  h2 { font-size: 15px; font-weight: 600; margin: 0 0 4px; }
+  p.lede { color: var(--muted); margin: 0 0 24px; max-width: 680px; }
+  .section { margin-top: 40px; }
+  .why { background: #fff; border-radius: 12px; padding: 16px 18px; margin: 0 0 20px; max-width: 760px; box-shadow: 0 0 0 1px var(--line); font-size: 13.5px; }
+  .why ul { margin: 8px 0 0; padding-left: 18px; color: var(--muted); }
+  .why li { margin: 4px 0; }
+  .why li b { color: var(--text); font-weight: 600; }
+  .zoombox .inner.btnz { width: 120px; height: 40px; border-radius: 8px; top: -30px; }
+  .section > p { color: var(--muted); margin: 0 0 16px; max-width: 680px; }
+
+  /* controls */
+  .controls {
+    position: sticky; top: 0; z-index: 20;
+    display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center;
+    padding: 12px 16px; margin: 0 -16px;
+    background: color-mix(in srgb, var(--page) 88%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .ctl { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+  .ctl output { color: var(--text); font-variant-numeric: tabular-nums; min-width: 34px; font-weight: 500; }
+  input[type=range] { width: 120px; accent-color: var(--accent); }
+  .seg { display: inline-flex; background: #F0F0F0; border-radius: 8px; padding: 2px; }
+  .seg button {
+    font: inherit; font-size: 12.5px; border: 0; background: transparent; color: var(--muted);
+    padding: 4px 10px; border-radius: 6px; cursor: pointer;
+  }
+  .seg button[aria-pressed=true] {
+    background: #fff; color: var(--text);
+    box-shadow: 0 1px 2px rgb(15 17 20 / 0.05), inset 0 -1px 0 rgb(0 0 0 / 0.08), 0 0 0 1px rgb(0 0 0 / 0.06);
+  }
+  .hint { font-size: 12px; color: var(--faint); }
+  kbd { font: 500 11px Inter, sans-serif; border: 1px solid #E0E0E0; border-bottom-width: 2px; border-radius: 4px; padding: 0 4px; color: var(--muted); background: #fff; }
+
+  /* reference button */
+  .ref { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+  .btn {
+    font: 500 14px Inter, sans-serif; color: var(--text);
+    height: 40px; padding: 0 16px; border-radius: 8px; border: 0; background: #fff; cursor: default;
+    box-shadow: inset 0 0 0 1px #E6E6E6, inset 0 1px 0 0 rgb(255 255 255 / 0), inset 0 -1px 0 0 rgb(0 0 0 / 0.08), 0 1px 2px 0 rgb(15 17 20 / 0.05);
+  }
+  .btn.primary { background: #1A1A1A; color: #fff; box-shadow: inset 0 1px 0 0 rgb(255 255 255 / 0.12), inset 0 -1px 0 0 rgb(0 0 0 / 0.08), 0 1px 2px 0 rgb(15 17 20 / 0.05); }
+  .btn-zoom { width: 260px; height: 96px; overflow: hidden; border-radius: 10px; background: var(--page); position: relative; box-shadow: 0 0 0 1px var(--line); }
+  .btn-zoom .btn { position: absolute; left: 20px; top: -84px; transform: scale(4); transform-origin: top left; width: 110px; }
+
+  /* grid */
+  .head, .row { display: grid; grid-template-columns: 180px 1fr 1fr; gap: 24px; align-items: center; }
+  .head { font-size: 12px; color: var(--faint); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 8px; }
+  .row { padding: 20px 0; border-top: 1px solid var(--line); }
+  .row .name { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .row .use { color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+  .tile {
+    height: 120px; border-radius: var(--radius); background: var(--surface);
+    padding: 16px; display: flex; flex-direction: column; justify-content: space-between;
+    transition: box-shadow 120ms ease;
+  }
+  .tile .t1 { font-weight: 500; }
+  .tile .t2 { color: var(--muted); font-size: 12.5px; }
+  .tile .bar { height: 6px; border-radius: 3px; background: #F0F0F0; width: 60%; }
+  body.view-new .col-current, body.view-new .head .h-current { display: none; }
+  body.view-new .head, body.view-new .row { grid-template-columns: 180px 1fr; }
+  .tag { display: inline-block; font-size: 11px; font-weight: 500; padding: 1px 6px; border-radius: 4px; background: #F0F0F0; color: var(--muted); margin-left: 6px; vertical-align: 1px; }
+  body.blink-old .tag-live::after { content: "current"; }
+  body:not(.blink-old) .tag-live::after { content: "with line"; }
+
+  /* zoom */
+  .zooms { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+  .zoombox { border-radius: 12px; background: var(--page); box-shadow: 0 0 0 1px var(--line); height: 220px; overflow: hidden; position: relative; }
+  .zoombox .inner { position: absolute; left: 24px; top: -430px; width: 140px; height: 120px; transform: scale(5); transform-origin: top left; border-radius: var(--radius); background: var(--surface); }
+  .zoomcap { font-size: 12.5px; color: var(--muted); margin-top: 8px; }
+
+  /* in context */
+  .ctx { position: relative; display: grid; grid-template-columns: 1.3fr 1fr; gap: 24px; align-items: start; }
+  .card { background: var(--surface); border-radius: var(--radius); padding: 20px; }
+  .card h3 { margin: 0 0 4px; font-size: 15px; font-weight: 600; }
+  .card .sub { color: var(--muted); font-size: 13px; margin-bottom: 16px; }
+  .kv { display: flex; justify-content: space-between; padding: 10px 0; border-top: 1px solid var(--line); font-size: 13px; }
+  .kv span:first-child { color: var(--muted); }
+  .inner-card { background: var(--surface); border-radius: calc(var(--radius) - 4px); padding: 12px 14px; margin-top: 12px; font-size: 13px; }
+  .menu { background: var(--surface); border-radius: 10px; padding: 4px; width: 220px; }
+  .menu div { padding: 8px 10px; border-radius: 6px; font-size: 13px; }
+  .menu div:nth-child(2) { background: #F5F5F5; }
+  .menu hr { border: 0; border-top: 1px solid var(--line); margin: 4px 0; }
+  .stack { display: flex; flex-direction: column; gap: 24px; align-items: flex-start; }
+  .modal { background: var(--surface); border-radius: calc(var(--radius) + 4px); padding: 20px; width: 100%; max-width: 340px; }
+  .modal .actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 20px; }
+  .modal .btn { height: 36px; font-size: 13px; padding: 0 14px; }
+
+  /* css out */
+  pre {
+    margin: 0; padding: 16px; border-radius: 10px; background: #fff; overflow-x: auto;
+    font: 12px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #2E2E2E;
+    box-shadow: 0 0 0 1px var(--line);
+  }
+  pre .add { background: #EAF6EC; color: #1E6B34; border-radius: 3px; }
+  .copy { font: 500 12.5px Inter, sans-serif; margin-bottom: 8px; }
+
+  @media (max-width: 720px) {
+    .head { display: none; }
+    .row { grid-template-columns: 1fr 1fr; gap: 12px 16px; }
+    .row .meta { grid-column: 1 / -1; }
+    body.view-new .row { grid-template-columns: 1fr; }
+    .ctx { grid-template-columns: 1fr; }
+    .tile { height: 104px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Elevation shadows with the button's bottom line</h1>
+  <p class="lede">Light mode. The left column shows <code>elevation/01–07</code> as they were before the change. The right column adds a darker bottom edge in the selected style.</p>
+  <div class="why">
+    <strong>Why the first try looked off.</strong> On the button, the border and the 8% bottom line are both inside the button, on the <em>same</em> 1px row, so you see one edge that's darker at the bottom. The elevations draw their 6% ring <em>outside</em> the surface. An inner line lands on the row just inside it, so the bottom gets two separate lines: a faint ring, then a gray band above it. That reads as a misplaced underline, not a bevel.
+    <ul>
+      <li><b>Merged edge:</b> keeps the ring outside and darkens its bottom with <code>0 1px 0 0</code>. Same single-edge look as the button, and nothing inside the surface changes.</li>
+      <li><b>Ring inside:</b> copies the button exactly: the ring moves inside, and the bottom line sits on it. Closest match, but content with its own background (table headers, images) can cover the edge.</li>
+      <li><b>Inner line:</b> the first try, kept here for comparison.</li>
+    </ul>
+  </div>
+
+  <div class="controls">
+    <span class="ctl">Style
+      <span class="seg" id="style"><button data-v="merged">Merged edge</button><button data-v="inside" aria-pressed="true">Ring inside (applied)</button><button data-v="inner">Inner line (first try)</button></span>
+    </span>
+    <span class="ctl">Apply to
+      <span class="seg" id="scope"><button data-v="all" aria-pressed="true">All seven</button><button data-v="low">01–03 only</button></span>
+    </span>
+    <label class="ctl">Bottom line <input id="op" type="range" min="0" max="20" step="1" value="8"><output id="opv">8%</output></label>
+    <span class="ctl">Thickness
+      <span class="seg" id="lw"><button data-v="1" aria-pressed="true">1px</button><button data-v="1.5">1.5px</button><button data-v="2">2px</button></span>
+    </span>
+    <span class="ctl">Page
+      <span class="seg" id="bg"><button data-v="#FAFAFA" aria-pressed="true">Gray 50</button><button data-v="#F5F5F5">Gray 100</button><button data-v="#FFFFFF">White</button></span>
+    </span>
+    <label class="ctl">Radius <input id="rad" type="range" min="0" max="24" step="1" value="12"><output id="radv">12px</output></label>
+    <span class="ctl">View
+      <span class="seg" id="view"><button data-v="side" aria-pressed="true">Side by side</button><button data-v="new">One column</button></span>
+    </span>
+    <span class="hint">Hold <kbd>Space</kbd> to flip the right column back to current</span>
+  </div>
+
+  <div class="section">
+    <h2>The reference: buttons</h2>
+    <p>This is the line you like. The buttons use <code>Shadow/component/color-button</code>: a soft 1px drop shadow plus the 8% inner bottom line. The zoom on the right shows the button's bottom edge at 4×.</p>
+    <div class="ref">
+      <button class="btn">Secondary</button>
+      <button class="btn primary">Primary</button>
+      <div class="btn-zoom" aria-hidden="true"><button class="btn" tabindex="-1">Secondary</button></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>The seven elevations</h2>
+    <p>Everything matches the tokens except the extra line. Use the slider to tune its strength. At 0% the right column is identical to the left.</p>
+    <div class="head"><div>Token</div><div class="h-current">Before</div><div>With bottom line <span class="tag tag-live"></span></div></div>
+    <div id="rows"></div>
+  </div>
+
+  <div class="section">
+    <h2>Up close</h2>
+    <p>Bottom-left corners at 5×: the secondary button for reference, then <code>elevation/03</code>, the level cards use. The goal is for the right one to read like the button: one edge, darker at the bottom.</p>
+    <div class="zooms">
+      <div><div class="zoombox"><div class="inner btnz" data-z="btn"></div></div><div class="zoomcap">Button (reference)</div></div>
+      <div><div class="zoombox"><div class="inner" data-z="old"></div></div><div class="zoomcap">Current</div></div>
+      <div><div class="zoombox"><div class="inner" data-z="new"></div></div><div class="zoomcap">With bottom line</div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>In context</h2>
+    <p>A card on 03 with an inner card on 02, a menu on 04, and a dialog on 06. This follows the right column, so hold <kbd>Space</kbd> to compare.</p>
+    <div class="ctx">
+      <div class="card" data-lvl="3">
+        <h3>End of service</h3>
+        <div class="sub">Estimated settlement for the current contract</div>
+        <div class="kv"><span>Years of service</span><span>6 years, 4 months</span></div>
+        <div class="kv"><span>Last basic salary</span><span>SAR 18,500</span></div>
+        <div class="kv"><span>Reason</span><span>Resignation</span></div>
+        <div class="inner-card" data-lvl="2"><strong>SAR 74,000</strong> &nbsp;<span style="color:var(--muted)">estimated payout</span></div>
+      </div>
+      <div class="stack">
+        <div class="menu" data-lvl="4">
+          <div>Edit details</div><div>Recalculate</div><div>Export PDF</div><hr><div style="color:#B42318">Cancel request</div>
+        </div>
+        <div class="modal" data-lvl="6">
+          <h3 style="margin:0 0 4px;font-size:15px">Submit for approval?</h3>
+          <div style="color:var(--muted);font-size:13px">The settlement goes to HR and Finance for review.</div>
+          <div class="actions"><button class="btn">Cancel</button><button class="btn primary">Submit</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Token values</h2>
+    <p>The light values for <code>--elevation-01</code> to <code>--elevation-07</code> at the current settings, with changed layers highlighted. <span id="figma-note"></span></p>
+    <button class="btn copy" id="copy">Copy CSS</button>
+    <pre id="css"></pre>
+  </div>
+</div>
+
+<script>
+  // Light values from tokens/source/foundations/effects/elevation.json
+  const RING = '0px 0px 0px 1px rgb(0 0 0 / 0.06)';
+  const DROPS = [
+    '0px 1px 1px -0.5px rgb(0 0 0 / 0.06)',
+    '0px 3px 3px -1.5px rgb(0 0 0 / 0.06)',
+    '0px 6px 6px -3px rgb(0 0 0 / 0.06)',
+    '0px 12px 12px -6px rgb(0 0 0 / 0.06)',
+    '0px 24px 24px -12px rgb(0 0 0 / 0.06)',
+    '0px 48px 48px -24px rgb(0 0 0 / 0.06)'
+  ];
+  const TOP = 'inset 0px 1px 0px 0px rgb(255 255 255 / 0)';
+  const EDGE = 'inset 0px 0px 0px 1px rgb(255 255 255 / 0)';
+  const USES = [
+    'Flat surfaces, ambient ring only',
+    'Inner cards, inset panels',
+    'Cards, surfaces, thumbs',
+    'Menus, popovers, tooltips',
+    'Sticky and floating surfaces',
+    'Modals and dialogs',
+    'Full-overlay surfaces'
+  ];
+
+  function current(n) {
+    const parts = [RING, ...DROPS.slice(0, n - 1)];
+    if (n > 1) parts.push(TOP);
+    parts.push(EDGE);
+    return parts;
+  }
+  const state = { a: 0.08, w: 1, flip: false, style: 'inside', scope: 'all' };
+  const alpha = () => +state.a.toFixed(2);
+  const INSIDE_RING = 'inset 0px 0px 0px 1px rgb(0 0 0 / 0.06)';
+  const BUTTON = 'inset 0px 0px 0px 1px #E6E6E6, inset 0px 1px 0px 0px rgb(255 255 255 / 0), inset 0px -1px 0px 0px rgb(0 0 0 / 0.08), 0px 1px 2px 0px rgb(15 17 20 / 0.05)';
+  function changed() {
+    if (state.style === 'merged') return [`0px ${state.w}px 0px 0px rgb(0 0 0 / ${alpha()})`];
+    if (state.style === 'inside') return [INSIDE_RING, `inset 0px -${state.w}px 0px 0px rgb(0 0 0 / ${alpha()})`];
+    return [`inset 0px -${state.w}px 0px 0px rgb(0 0 0 / ${alpha()})`];
+  }
+  function withLine(n) {
+    if (state.scope === 'low' && n > 3) return current(n);
+    const p = current(n);
+    const [a, b] = changed();
+    if (state.style === 'merged') p.splice(1, 0, a);           // right after the outer ring
+    else if (state.style === 'inside') { p[0] = a; p.splice(p.length - 1, 0, b); } // ring moves inside, line on top of it
+    else p.splice(p.length - 1, 0, a);                           // inner line
+    return p;
+  }
+  const css = (parts) => parts.join(', ');
+  const live = (n) => css(state.flip ? current(n) : withLine(n));
+
+  const rows = document.getElementById('rows');
+  rows.innerHTML = [1,2,3,4,5,6,7].map(n => `
+    <div class="row">
+      <div class="meta"><div class="name">elevation/0${n}</div><div class="use">${USES[n-1]}</div></div>
+      <div class="col-current"><div class="tile" data-old="${n}"><div><div class="t1">Before</div><div class="t2">No bottom line</div></div><div class="bar"></div></div></div>
+      <div><div class="tile" data-new="${n}"><div><div class="t1 live-label">With bottom line</div><div class="t2 live-sub"></div></div><div class="bar"></div></div></div>
+    </div>`).join('');
+
+  function render() {
+    document.querySelectorAll('[data-old]').forEach(el => el.style.boxShadow = css(current(+el.dataset.old)));
+    document.querySelectorAll('[data-new]').forEach(el => el.style.boxShadow = live(+el.dataset.new));
+    document.querySelectorAll('[data-lvl]').forEach(el => el.style.boxShadow = live(+el.dataset.lvl));
+    document.querySelector('[data-z=old]').style.boxShadow = css(current(3));
+    document.querySelector('[data-z=new]').style.boxShadow = css(withLine(3));
+    document.querySelector('[data-z=btn]').style.boxShadow = BUTTON;
+    const names = { merged: 'Merged edge', inside: 'Ring inside', inner: 'Inner line' };
+    document.querySelectorAll('[data-new]').forEach(el => {
+      const n = +el.dataset.new, skip = state.scope === 'low' && n > 3;
+      el.querySelector('.live-label').textContent = state.flip ? 'Current (Space held)' : skip ? 'Unchanged' : names[state.style];
+      el.querySelector('.live-sub').textContent = state.flip || skip ? 'No bottom line' : `${Math.round(state.a * 100)}% black, ${state.w}px`;
+    });
+    document.body.classList.toggle('blink-old', state.flip);
+    const notes = {
+      merged: 'In Figma: one more Drop shadow on each elevation/0x style, X 0, Y 1, blur 0, spread 0, placed right after the 1px ring.',
+      inside: 'In Figma: change the 1px ring from Drop shadow to Inner shadow, then add an Inner shadow at X 0, Y −1, blur 0, spread 0.',
+      inner: 'In Figma: one more Inner shadow on each elevation/0x style, X 0, Y −1, blur 0, spread 0.'
+    };
+    document.getElementById('figma-note').textContent = notes[state.style];
+
+    const adds = changed();
+    const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+    document.getElementById('css').innerHTML = ':root {\n' + [1,2,3,4,5,6,7].map(n =>
+      `  --elevation-0${n}: ` + withLine(n).map(p => adds.includes(p) ? `<span class="add">${esc(p)}</span>` : esc(p)).join(',\n    ') + ';'
+    ).join('\n') + '\n}';
+  }
+
+  const op = document.getElementById('op'), opv = document.getElementById('opv');
+  op.addEventListener('input', () => { state.a = op.value / 100; opv.textContent = op.value + '%'; render(); });
+  const rad = document.getElementById('rad'), radv = document.getElementById('radv');
+  rad.addEventListener('input', () => { document.documentElement.style.setProperty('--radius', rad.value + 'px'); radv.textContent = rad.value + 'px'; });
+
+  function seg(id, fn) {
+    const g = document.getElementById(id);
+    g.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      g.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+      fn(b.dataset.v);
+    });
+  }
+  seg('lw', v => { state.w = +v; render(); });
+  seg('style', v => { state.style = v; render(); });
+  seg('scope', v => { state.scope = v; render(); });
+  seg('bg', v => document.documentElement.style.setProperty('--page', v));
+  seg('view', v => document.body.classList.toggle('view-new', v === 'new'));
+
+  addEventListener('keydown', e => { if (e.code === 'Space' && !e.repeat && !/INPUT|BUTTON/.test(document.activeElement.tagName)) { e.preventDefault(); state.flip = true; render(); } });
+  addEventListener('keyup', e => { if (e.code === 'Space') { state.flip = false; render(); } });
+  addEventListener('blur', () => { if (state.flip) { state.flip = false; render(); } });
+
+  document.getElementById('copy').addEventListener('click', async () => {
+    const text = document.getElementById('css').textContent;
+    try { await navigator.clipboard.writeText(text); document.getElementById('copy').textContent = 'Copied'; }
+    catch { document.getElementById('copy').textContent = 'Copy failed'; }
+    setTimeout(() => document.getElementById('copy').textContent = 'Copy CSS', 1500);
+  });
+
+  render();
+</script>
+</body>
+</html>
