@@ -369,6 +369,8 @@
   --bh-activity-feed-compact-width: 600px;
   --bh-activity-feed-completed-brightness: 0.99;
   --bh-agent-input-field-max-height: var(--bh-space-13xl-160);
+  --bh-agent-input-notice-dismiss-size: 28px;
+  --bh-agent-input-notice-tuck: var(--bh-space-xl-12);
   --bh-agent-input-palette-width: var(--bh-space-15xl-224);
   --bh-agent-input-ring-duration: 1.1s;
   --bh-agent-input-ring-width: var(--bh-space-xxxs-1);

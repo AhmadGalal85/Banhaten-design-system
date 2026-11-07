@@ -6763,6 +6763,14 @@
         "type": "alias",
         "value": "var(--bh-space-13xl-160)"
       },
+      "--bh-agent-input-notice-dismiss-size": {
+        "type": "dimension",
+        "value": "28px"
+      },
+      "--bh-agent-input-notice-tuck": {
+        "type": "alias",
+        "value": "var(--bh-space-xl-12)"
+      },
       "--bh-agent-input-palette-width": {
         "type": "alias",
         "value": "var(--bh-space-15xl-224)"
