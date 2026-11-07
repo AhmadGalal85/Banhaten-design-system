@@ -298,15 +298,15 @@
   --elevation-component-focus-ring: 0px 0px 0px var(--bh-focus-ring-width) var(--bh-border-focus);
   --elevation-component-focus-stroke: 0px 0px 0px var(--bh-border-width-default) var(--bh-bg-default), 0px 0px 0px calc(var(--bh-border-width-default) + var(--bh-focus-ring-width)) var(--bh-border-focus);
   --elevation-date-month-year-list: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-border-subtle);
-  --elevation-date-surface: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-date-surface-border, var(--bh-border-subtle)), var(--elevation-04);
+  --elevation-date-surface: var(--elevation-04);
   --elevation-date-time-input: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-border-input);
   --elevation-input: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-input-border, var(--bh-border-input)), var(--elevation-component-default);
   --elevation-input-focus-ring: var(--elevation-component-focus-stroke);
-  --elevation-menu: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-menu-border), var(--elevation-04);
+  --elevation-menu: var(--elevation-04);
   --elevation-pagination-active: var(--elevation-button-raised);
   --elevation-pagination-control: var(--elevation-button-soft);
   --elevation-pagination-focus: var(--elevation-button-focus);
-  --elevation-popover: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-popover-border), var(--elevation-04);
+  --elevation-popover: var(--elevation-04);
   --elevation-progress-slider-thumb-focus: var(--elevation-component-focus-ring);
   --elevation-radio-card: inset 0px 0px 0px var(--bh-radio-card-border-width, var(--bh-border-width-default)) var(--bh-radio-card-border, var(--bh-border-default)), var(--elevation-radio-card-surface);
   --elevation-radio-card-disabled: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-border-disabled);
@@ -315,7 +315,7 @@
   --elevation-select-checkbox: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-checkbox-border, var(--bh-border-input)), var(--elevation-component-default);
   --elevation-select-danger-focus-ring: var(--elevation-component-danger-focus-stroke);
   --elevation-select-focus-ring: var(--elevation-component-focus-stroke);
-  --elevation-select-menu: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-menu-border), var(--elevation-04);
+  --elevation-select-menu: var(--elevation-04);
   --elevation-select-trigger: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-trigger-border-current, var(--bh-select-trigger-border)), var(--elevation-component-default);
   --elevation-sidebar: inset calc(var(--bh-border-width-default) * -1) 0px 0px 0px var(--bh-sidebar-border), var(--elevation-component-surface);
   --elevation-slider-thumb: var(--elevation-03);

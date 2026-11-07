@@ -11,8 +11,8 @@
       "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-border-subtle)"
     },
     "--elevation-date-surface": {
-      "type": "shadow",
-      "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-date-surface-border, var(--bh-border-subtle)), var(--elevation-04)"
+      "type": "alias",
+      "value": "var(--elevation-04)"
     },
     "--elevation-date-time-input": {
       "type": "shadow",

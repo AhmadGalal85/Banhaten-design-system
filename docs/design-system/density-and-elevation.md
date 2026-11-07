@@ -63,3 +63,25 @@ effect recipes, but they share the `--elevation-*` public namespace so there is
 no parallel shadow-token API. CSS `box-shadow` is only the browser rendering
 mechanism. The Elevation documentation distinguishes surface depth, control
 strokes, focus rings, overlay elevation, and intentional `none` values.
+
+### Elevation in Figma
+
+Each `elevation/0x` style draws the surface edge itself, as a 1px shadow with
+spread. Figma only renders shadow spread on layers that clip their content, so
+an elevated layer in the library follows three rules:
+
+- Turn **Clip content** on for the layer that carries the elevation style.
+  Without it, Figma drops the 1px ring and the negative spreads, so the surface
+  loses its edge and the shadow looks wider.
+- Don't add a border stroke to an elevated surface. The style's ring is the
+  border; a stroke on top draws a second outline. The same applies in code:
+  `--elevation-menu`, `--elevation-popover`, `--elevation-select-menu` and
+  `--elevation-date-surface` are plain aliases of `--elevation-04`.
+- Don't place an elevated layer flush inside a parent that clips. The ring
+  sits just outside the layer, so a clipping parent cuts it off. The stepped
+  slider's track doesn't clip for this reason.
+
+When part of a component has to hang outside the surface and clipping would cut
+it, as with the tooltip pointer, leave clip content off. Instead, add a 1px
+outside stroke bound to the step's ring variable (`shadow/drop-ring-base`,
+`-mid` or `-high`). It draws the same edge in light and dark mode.

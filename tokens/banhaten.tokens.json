@@ -6614,8 +6614,8 @@
         "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-border-subtle)"
       },
       "--elevation-date-surface": {
-        "type": "shadow",
-        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-date-surface-border, var(--bh-border-subtle)), var(--elevation-04)"
+        "type": "alias",
+        "value": "var(--elevation-04)"
       },
       "--elevation-date-time-input": {
         "type": "shadow",
@@ -6658,8 +6658,8 @@
         "value": "0px 0px 0px 1px rgb(0 0 0 / 0.06), 0px 1px 1px -0.5px rgb(0 0 0 / 0.06), 0px 3px 3px -1.5px rgb(0 0 0 / 0.06), 0px 6px 6px -3px rgb(0 0 0 / 0.06), 0px 12px 12px -6px rgb(0 0 0 / 0.06), 0px 24px 24px -12px rgb(0 0 0 / 0.06), 0px 48px 48px -24px rgb(0 0 0 / 0.06), inset 0px 1px 0px 0px rgb(255 255 255 / 0), inset 0px 0px 0px 1px rgb(255 255 255 / 0)"
       },
       "--elevation-menu": {
-        "type": "shadow",
-        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-menu-border), var(--elevation-04)"
+        "type": "alias",
+        "value": "var(--elevation-04)"
       },
       "--elevation-pagination-active": {
         "type": "alias",
@@ -6674,8 +6674,8 @@
         "value": "var(--elevation-button-focus)"
       },
       "--elevation-popover": {
-        "type": "shadow",
-        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-popover-border), var(--elevation-04)"
+        "type": "alias",
+        "value": "var(--elevation-04)"
       },
       "--elevation-progress-slider-thumb-focus": {
         "type": "alias",
@@ -6710,8 +6710,8 @@
         "value": "var(--elevation-component-focus-stroke)"
       },
       "--elevation-select-menu": {
-        "type": "shadow",
-        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-menu-border), var(--elevation-04)"
+        "type": "alias",
+        "value": "var(--elevation-04)"
       },
       "--elevation-select-trigger": {
         "type": "shadow",
@@ -9586,8 +9586,8 @@
         "value": "inset 0px -1px 0px 0px rgb(0 0 0 / 0.32), 0px 1px 2px 0px rgb(0 0 0 / 0.32)"
       },
       "--elevation-date-surface": {
-        "type": "shadow",
-        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-date-surface-border, var(--bh-border-subtle)), var(--elevation-04)"
+        "type": "alias",
+        "value": "var(--elevation-04)"
       },
       "--elevation-input": {
         "type": "shadow",
@@ -9626,8 +9626,8 @@
         "value": "0px 0px 0px 1px rgb(0 0 0 / 0.2), 0px 1px 1px -0.5px rgb(0 0 0 / 0.18), 0px 3px 3px -1.5px rgb(0 0 0 / 0.18), 0px 6px 6px -3px rgb(0 0 0 / 0.18), 0px 12px 12px -6px rgb(0 0 0 / 0.18), 0px 24px 24px -12px rgb(0 0 0 / 0.18), 0px 48px 48px -24px rgb(0 0 0 / 0.18), inset 0px 1px 0px 0px rgb(255 255 255 / 0.11), inset 0px 0px 0px 1px rgb(255 255 255 / 0.06)"
       },
       "--elevation-menu": {
-        "type": "shadow",
-        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-menu-border), var(--elevation-04)"
+        "type": "alias",
+        "value": "var(--elevation-04)"
       },
       "--elevation-progress-slider-thumb-focus": {
         "type": "alias",
@@ -9658,8 +9658,8 @@
         "value": "var(--elevation-component-focus-stroke)"
       },
       "--elevation-select-menu": {
-        "type": "shadow",
-        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-menu-border), var(--elevation-04)"
+        "type": "alias",
+        "value": "var(--elevation-04)"
       },
       "--elevation-select-trigger": {
         "type": "shadow",
@@ -10052,8 +10052,8 @@
         "value": "var(--elevation-component-focus-stroke)"
       },
       "--elevation-select-menu": {
-        "type": "shadow",
-        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-menu-border), var(--elevation-04)"
+        "type": "alias",
+        "value": "var(--elevation-04)"
       },
       "--elevation-select-trigger": {
         "type": "shadow",

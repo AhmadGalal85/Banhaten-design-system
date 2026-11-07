@@ -2,8 +2,8 @@
   "owner": "popover",
   "values": {
     "--elevation-popover": {
-      "type": "shadow",
-      "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-popover-border), var(--elevation-04)"
+      "type": "alias",
+      "value": "var(--elevation-04)"
     }
   }
 }

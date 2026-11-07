@@ -185,24 +185,20 @@ assert.deepEqual(
 
 const figmaElevationConsumers = {
   "--elevation-date-surface": {
-    type: "shadow",
-    value:
-      "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-date-surface-border, var(--bh-border-subtle)), var(--elevation-04)",
+    type: "alias",
+    value: "var(--elevation-04)",
   },
   "--elevation-menu": {
-    type: "shadow",
-    value:
-      "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-menu-border), var(--elevation-04)",
+    type: "alias",
+    value: "var(--elevation-04)",
   },
   "--elevation-popover": {
-    type: "shadow",
-    value:
-      "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-popover-border), var(--elevation-04)",
+    type: "alias",
+    value: "var(--elevation-04)",
   },
   "--elevation-select-menu": {
-    type: "shadow",
-    value:
-      "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-menu-border), var(--elevation-04)",
+    type: "alias",
+    value: "var(--elevation-04)",
   },
   "--elevation-slider-thumb": {
     type: "alias",
