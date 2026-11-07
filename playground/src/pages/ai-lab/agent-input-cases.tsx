@@ -3,6 +3,8 @@ import { FileSearchIcon, GlobeIcon, SparklesIcon } from "lucide-react"
 
 import {
   AgentInput,
+  AgentInputNotice,
+  AgentInputNoticeLink,
   type AgentInputAttachment,
   type AgentInputPayload,
 } from "@/components/ui/agent-input"
@@ -36,6 +38,7 @@ export function AgentInputCases() {
     { id: "a2", kind: "file", name: "spec.pdf" },
   ])
   const [disabled, setDisabled] = React.useState(false)
+  const [notices, setNotices] = React.useState({ model: true, notify: true })
 
   const enhance = async (prompt: string, signal: AbortSignal) => {
     log(`onEnhance(${JSON.stringify(prompt)}) mode=${enhanceMode}`)
@@ -121,6 +124,55 @@ export function AgentInputCases() {
             variant="soft"
           >
             Add attachment externally
+          </Button>
+        </div>
+      </Case>
+
+      <Case
+        id="agent-notices"
+        note="Judge the tuck: each strip hides 12px under the next layer, the frame sits on top, and a strip slides up from under the frame as it mounts. Dismiss one, then the other; the tray disappears with the last."
+        title="Notices"
+      >
+        <div className="max-w-[520px]">
+          <AgentInput
+            models={models}
+            notices={
+              <>
+                {notices.notify ? (
+                  <AgentInputNotice
+                    action={
+                      <Button onClick={() => log("notify clicked")} size="xs">
+                        Notify
+                      </Button>
+                    }
+                    onDismiss={() => {
+                      log("dismiss notify")
+                      setNotices((current) => ({ ...current, notify: false }))
+                    }}
+                  >
+                    Get notified when the agent replies.
+                  </AgentInputNotice>
+                ) : null}
+                {notices.model ? (
+                  <AgentInputNotice
+                    action={<AgentInputNoticeLink href="#agent-notices">Learn more</AgentInputNoticeLink>}
+                    onDismiss={() => {
+                      log("dismiss model notice")
+                      setNotices((current) => ({ ...current, model: false }))
+                    }}
+                    tone="subtle"
+                  >
+                    Reasoning XL is currently unavailable. Long messages wrap onto a second line without pushing the link or the dismiss button out.
+                  </AgentInputNotice>
+                ) : null}
+              </>
+            }
+            onSend={onSend}
+          />
+        </div>
+        <div className="mt-4 flex flex-wrap gap-2">
+          <Button onClick={() => setNotices({ model: true, notify: true })} size="sm" variant="soft">
+            Reset notices
           </Button>
         </div>
       </Case>

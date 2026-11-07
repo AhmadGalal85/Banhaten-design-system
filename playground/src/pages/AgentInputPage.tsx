@@ -8,8 +8,11 @@ import {
   SparklesIcon,
 } from "lucide-react"
 
+import { Button } from "@/components/ui/button"
 import {
   AgentInput,
+  AgentInputNotice,
+  AgentInputNoticeLink,
   type AgentInputAttachment,
   type AgentInputModel,
   type AgentInputPayload,
@@ -118,6 +121,89 @@ const rtlCode = `<div dir="rtl">
   />
 </div>`
 
+const noticesCode = `<AgentInput
+  notices={
+    <>
+      {askToNotify && (
+        <AgentInputNotice
+          action={<Button onClick={requestNotifications} size="xs">Notify</Button>}
+          onDismiss={() => setAskToNotify(false)}
+        >
+          Get notified when the agent replies.
+        </AgentInputNotice>
+      )}
+      {modelNotice && (
+        <AgentInputNotice
+          action={<AgentInputNoticeLink href="/models">Learn more</AgentInputNoticeLink>}
+          onDismiss={() => setModelNotice(false)}
+          tone="subtle"
+        >
+          Reasoning XL is currently unavailable.
+        </AgentInputNotice>
+      )}
+    </>
+  }
+  models={models}
+/>`
+
+function WithNotices({ rtl = false }: { rtl?: boolean }) {
+  const [askToNotify, setAskToNotify] = React.useState(true)
+  const [modelNotice, setModelNotice] = React.useState(true)
+
+  return (
+    <div className="grid w-full max-w-[var(--bh-space-19xl-384)] gap-[var(--bh-space-xl-12)]">
+      <AgentInput
+        labels={rtl ? { placeholder: "اسأل الوكيل الذكي" } : undefined}
+        models={models}
+        notices={
+          <>
+            {askToNotify ? (
+              <AgentInputNotice
+                action={
+                  <Button onClick={() => setAskToNotify(false)} size="xs">
+                    {rtl ? "إشعاري" : "Notify"}
+                  </Button>
+                }
+                dismissLabel={rtl ? "إغلاق" : undefined}
+                onDismiss={() => setAskToNotify(false)}
+              >
+                {rtl ? "احصل على إشعار عند رد الوكيل." : "Get notified when the agent replies."}
+              </AgentInputNotice>
+            ) : null}
+            {modelNotice ? (
+              <AgentInputNotice
+                action={
+                  <AgentInputNoticeLink href="#agent-input">
+                    {rtl ? "اعرف المزيد" : "Learn more"}
+                  </AgentInputNoticeLink>
+                }
+                dismissLabel={rtl ? "إغلاق" : undefined}
+                onDismiss={() => setModelNotice(false)}
+                tone="subtle"
+              >
+                {rtl ? "النموذج Reasoning XL غير متاح حاليًا." : "Reasoning XL is currently unavailable."}
+              </AgentInputNotice>
+            ) : null}
+          </>
+        }
+      />
+      {!askToNotify && !modelNotice ? (
+        <Button
+          className="justify-self-start"
+          onClick={() => {
+            setAskToNotify(true)
+            setModelNotice(true)
+          }}
+          size="xs"
+          variant="soft"
+        >
+          {rtl ? "إظهار الإشعارات" : "Show notices again"}
+        </Button>
+      ) : null}
+    </div>
+  )
+}
+
 function Sendable(props: React.ComponentProps<typeof AgentInput>) {
   const [sent, setSent] = React.useState<AgentInputPayload | null>(null)
 
@@ -217,6 +303,28 @@ const alternatives: DocAlternative[] = [
       "Attachments can be owned by the caller, for example when uploads are already in flight, and skills can be preselected from a saved prompt.",
     code: controlledCode,
     children: <ControlledAttachments />,
+  },
+  {
+    id: "notices",
+    title: "Notices",
+    description:
+      "AgentInputNotice strips tuck under the frame's top edge: a muted prompt with a Notify button and a subtle status notice with a Learn more link. Each dismisses on its own; the frame overlaps the last one.",
+    code: noticesCode,
+    children: <WithNotices />,
+  },
+  {
+    id: "notices-rtl",
+    title: "Notices in RTL",
+    description:
+      "Notices mirror with the field: the message starts at the logical start and the action and dismiss button sit at the logical end.",
+    code: `<div dir="rtl">
+  <AgentInput notices={…} />
+</div>`,
+    children: (
+      <div className="w-full max-w-[var(--bh-space-19xl-384)]" dir="rtl">
+        <WithNotices rtl />
+      </div>
+    ),
   },
   {
     id: "disabled",
