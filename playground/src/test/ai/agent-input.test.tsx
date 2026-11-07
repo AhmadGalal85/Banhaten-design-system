@@ -2,7 +2,12 @@ import { act, fireEvent, render, screen, within } from "@testing-library/react"
 import { useState } from "react"
 import { afterEach, describe, expect, it, vi } from "vitest"
 
-import { AgentInput, type AgentInputAttachment } from "@/components/ui/agent-input"
+import {
+  AgentInput,
+  AgentInputNotice,
+  AgentInputNoticeLink,
+  type AgentInputAttachment,
+} from "@/components/ui/agent-input"
 
 import { deferred, simulateMotion } from "./helpers"
 
@@ -452,5 +457,65 @@ describe("AgentInput chip removal", () => {
     } finally {
       motion.restore()
     }
+  })
+})
+
+describe("AgentInputNotice", () => {
+  it("stacks notices before the frame and dismisses them one at a time", () => {
+    function Host() {
+      const [notify, setNotify] = useState(true)
+      const [model, setModel] = useState(true)
+      return (
+        <AgentInput
+          notices={
+            <>
+              {notify && (
+                <AgentInputNotice
+                  action={<button type="button">Notify</button>}
+                  onDismiss={() => setNotify(false)}
+                >
+                  Get notified when the agent replies.
+                </AgentInputNotice>
+              )}
+              {model && (
+                <AgentInputNotice
+                  action={<AgentInputNoticeLink href="/models">Learn more</AgentInputNoticeLink>}
+                  dismissLabel="Dismiss model notice"
+                  onDismiss={() => setModel(false)}
+                  tone="subtle"
+                >
+                  Reasoning XL is currently unavailable.
+                </AgentInputNotice>
+              )}
+            </>
+          }
+        />
+      )
+    }
+
+    const { container } = render(<Host />)
+    const tray = container.querySelector('[data-slot="agent-input-notices"]')!
+    const frame = container.querySelector('[data-slot="agent-input-frame"]')!
+    expect(tray.compareDocumentPosition(frame) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+
+    const notices = tray.querySelectorAll('[data-slot="agent-input-notice"]')
+    expect([...notices].map((notice) => notice.getAttribute("data-tone"))).toEqual(["muted", "subtle"])
+    expect(screen.getByRole("link", { name: "Learn more" })).toHaveAttribute("href", "/models")
+    expect(screen.getByRole("button", { name: "Notify" })).toBeInTheDocument()
+
+    fireEvent.click(screen.getByRole("button", { name: "Dismiss" }))
+    expect(screen.queryByText("Get notified when the agent replies.")).toBeNull()
+
+    fireEvent.click(screen.getByRole("button", { name: "Dismiss model notice" }))
+    expect(container.querySelector('[data-slot="agent-input-notices"]')).toBeNull()
+  })
+
+  it("renders no tray for falsy notices and no dismiss button without onDismiss", () => {
+    const { container, rerender } = render(<AgentInput notices={false} />)
+    expect(container.querySelector('[data-slot="agent-input-notices"]')).toBeNull()
+
+    rerender(<AgentInput notices={<AgentInputNotice>Read only</AgentInputNotice>} />)
+    expect(screen.getByText("Read only")).toBeInTheDocument()
+    expect(screen.queryByRole("button", { name: "Dismiss" })).toBeNull()
   })
 })
