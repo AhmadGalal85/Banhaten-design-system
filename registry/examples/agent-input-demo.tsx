@@ -8,8 +8,11 @@ import {
   SparklesIcon,
 } from "lucide-react"
 
+import { Button } from "@/components/ui/button"
 import {
   AgentInput,
+  AgentInputNotice,
+  AgentInputNoticeLink,
   type AgentInputModel,
   type AgentInputPayload,
   type AgentInputSkill,
@@ -61,6 +64,8 @@ async function mockEnhance(_prompt: string, signal: AbortSignal) {
 
 export function AgentInputDemo() {
   const [sent, setSent] = React.useState<AgentInputPayload | null>(null)
+  const [showNotify, setShowNotify] = React.useState(true)
+  const [showModelNotice, setShowModelNotice] = React.useState(true)
   // Integration seam: picked attachments carry their File. Upload them here,
   // or as soon as they arrive through onAttachmentsChange.
   const files = sent?.attachments.flatMap((attachment) => attachment.file ?? []) ?? []
@@ -69,6 +74,32 @@ export function AgentInputDemo() {
     <div className="grid w-full max-w-[var(--bh-space-19xl-384)] gap-[var(--bh-space-xl-12)]">
       <AgentInput
         models={models}
+        notices={
+          <>
+            {showNotify ? (
+              <AgentInputNotice
+                // Integration seam: ask for notification permission here.
+                action={
+                  <Button onClick={() => setShowNotify(false)} size="xs">
+                    Notify
+                  </Button>
+                }
+                onDismiss={() => setShowNotify(false)}
+              >
+                Get notified when the agent replies.
+              </AgentInputNotice>
+            ) : null}
+            {showModelNotice ? (
+              <AgentInputNotice
+                action={<AgentInputNoticeLink href="#models">Learn more</AgentInputNoticeLink>}
+                onDismiss={() => setShowModelNotice(false)}
+                tone="subtle"
+              >
+                Long Context is currently unavailable.
+              </AgentInputNotice>
+            ) : null}
+          </>
+        }
         onEnhance={mockEnhance}
         onSend={setSent}
         skills={skills}
