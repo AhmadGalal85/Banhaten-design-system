@@ -1916,7 +1916,7 @@
       "name": "agent-input",
       "type": "registry:component",
       "title": "Agent Input",
-      "description": "Composable AI prompt field with an auto-growing editor, slash-command skill palette, skill and attachment chips, an add menu for files, skills, and models, prompt enhancement with a sweeping ring, and a send action.",
+      "description": "Composable AI prompt field with an auto-growing editor, slash-command skill palette, skill and attachment chips, an add menu for files, skills, and models, prompt enhancement with a sweeping ring, a send action, and notice strips that tuck under the frame.",
       "author": "Ahmad Galal",
       "registryDependencies": [
         "base",
