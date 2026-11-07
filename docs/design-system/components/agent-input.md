@@ -1,6 +1,6 @@
 # Agent Input
 
-`AgentInput` is the prompt composer for agent conversations. One frame holds an auto-growing editor, skill and attachment chips, an add menu for photos, files, skills, and models, a slash-command skill palette, an optional Enhance Prompt action with a sweeping accent ring, and the send button.
+`AgentInput` is the prompt composer for agent conversations. One frame holds an auto-growing editor, skill and attachment chips, an add menu for photos, files, skills, and models, a slash-command skill palette, an optional Enhance Prompt action with a sweeping accent ring, and the send button. Notice strips can tuck under its top edge for prompts such as turning on notifications or a model being unavailable.
 
 It composes Button, Menu, Tag, Spinner, and Shimmer Text rather than restyling them, so density, focus, and RTL behavior match the rest of the system.
 
@@ -31,10 +31,52 @@ import { AgentInput } from "@/components/ui/agent-input"
 | `attachments` / `onAttachmentsChange` | `readonly AgentInputAttachment[]` | internal | Attachment chips `{ id, kind, name, file? }`; omit to let the field own picked files. A picked file's kind follows its MIME type; the picker it came from decides only for files without one. |
 | `disabled` | `boolean` | `false` | Disables editing and actions. |
 | `labels` | `Partial<AgentInputLabels>` | English | Placeholder, menu, action, and remove copy. |
+| `notices` | `React.ReactNode` | – | `AgentInputNotice` strips stacked behind the frame's top edge. Falsy children are ignored, so `{show && <AgentInputNotice />}` works. |
 
 Keyboard: `/` opens the skill palette, arrow keys move, Enter or Tab inserts, Escape closes.
 
 Files picked through the add menu keep their `File` on `attachment.file`, so you can upload them as soon as they arrive in `onAttachmentsChange` or when `onSend` fires. Attachments you pass in yourself, such as ones restored from a saved draft, can leave `file` out.
+
+## Notices
+
+```tsx
+import {
+  AgentInput,
+  AgentInputNotice,
+  AgentInputNoticeLink,
+} from "@/components/ui/agent-input"
+
+<AgentInput
+  notices={
+    <>
+      {askToNotify && (
+        <AgentInputNotice
+          action={<Button onClick={requestNotifications} size="xs">Notify</Button>}
+          onDismiss={() => setAskToNotify(false)}
+        >
+          Get notified when the agent replies.
+        </AgentInputNotice>
+      )}
+      <AgentInputNotice
+        action={<AgentInputNoticeLink href="/models">Learn more</AgentInputNoticeLink>}
+        onDismiss={dismissModelNotice}
+        tone="subtle"
+      >
+        Reasoning XL is currently unavailable.
+      </AgentInputNotice>
+    </>
+  }
+/>
+```
+
+| `AgentInputNotice` prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `tone` | `"muted" | "subtle"` | `"muted"` | `muted` for prompts that ask for an action; `subtle` adds a hairline border and a semibold message for status notices. |
+| `action` | `React.ReactNode` | – | Trailing control, such as `Button size="xs"` or `AgentInputNoticeLink`. |
+| `onDismiss` | `() => void` | – | Shows a ghost dismiss button. Unmount the notice from this callback. |
+| `dismissLabel` | `string` | `"Dismiss"` | Accessible name of the dismiss button. |
+
+Notices render in order, and each later notice and the frame overlap the one before it by `--bh-agent-input-notice-tuck`. `AgentInputNoticeLink` is a plain anchor with the `body-xs-underline` style.
 
 ## Install
 
@@ -48,18 +90,18 @@ Primary registry example: `examples/agent-input-demo.tsx`.
 
 ## Token Contract
 
-The frame uses `--bh-bg-raised`, `--bh-radius-2xl-12`, and `--elevation-02`. The editor uses the `body-sm-regular` scale, `--bh-content-muted` placeholders, and caps at `--bh-agent-input-field-max-height`. The palette reuses Menu tokens (`--bh-menu-bg`, `--bh-menu-radius`, `--bh-menu-item-radius`, `--bh-menu-item-hover-bg`, `--elevation-menu`) at `--bh-agent-input-palette-width`. The enhancing ring is `--bh-agent-input-ring-width` wide and cycles the blue, purple, fuchsia, and aqua accent content tokens on `--bh-agent-input-ring-duration`. Chips, the enhance pill, and the palette move on the shared `--bh-duration-*` and `--bh-easing-emphasized` foundation tokens, and removed chips and the pill unmount when their exit animation ends.
+The frame uses `--bh-bg-raised`, `--bh-radius-2xl-12`, and `--elevation-02`. The editor uses the `body-sm-regular` scale, `--bh-content-muted` placeholders, and caps at `--bh-agent-input-field-max-height`. The palette reuses Menu tokens (`--bh-menu-bg`, `--bh-menu-radius`, `--bh-menu-item-radius`, `--bh-menu-item-hover-bg`, `--elevation-menu`) at `--bh-agent-input-palette-width`. The enhancing ring is `--bh-agent-input-ring-width` wide and cycles the blue, purple, fuchsia, and aqua accent content tokens on `--bh-agent-input-ring-duration`. Notices use `--bh-bg-muted` or `--bh-bg-subtle` with a `--bh-border-subtle` hairline, top corners at the frame radius, `body-xs` text, and a dismiss button at `--bh-agent-input-notice-dismiss-size`; each reserves `--bh-agent-input-notice-tuck` of extra bottom padding that hides under the next layer. Chips, the enhance pill, notices, and the palette move on the shared `--bh-duration-*` and `--bh-easing-emphasized` foundation tokens, and removed chips and the pill unmount when their exit animation ends.
 
 Covered source files: `components/agent-input.tsx`, the internal `components/agent-input-parts.tsx` and `components/agent-input-state.ts`, `components/agent-input.css`, and the `button`, `menu`, `shimmer-text`, `spinner`, and `tag` registry dependencies.
 
 ## RTL Rules
 
-- The editor, chips, palette, and action row inherit direction and use logical spacing.
+- The editor, chips, palette, notices, and action row inherit direction and use logical spacing.
 - The add menu and slash palette open toward the logical start; Menu resolves keyboard direction through its own boundary.
 
 ## Accessibility
 
-The editor is a native textarea labelled by the placeholder. Typing / opens a listbox of skills that the field drives through `aria-activedescendant`, `aria-controls`, `aria-autocomplete`, and `aria-haspopup`; arrow keys move the active option with wrapping and Enter or Tab inserts it. The palette shares its keyboard model with Autocomplete through the `use-listbox-navigation` hook. Chips expose remove buttons named after their item, the add menu is a Radix menu with roving focus, and a status region that stays mounted announces the `enhancing` label when a request starts. Animations collapse to instant changes under `prefers-reduced-motion`.
+The editor is a native textarea labelled by the placeholder. Typing / opens a listbox of skills that the field drives through `aria-activedescendant`, `aria-controls`, `aria-autocomplete`, and `aria-haspopup`; arrow keys move the active option with wrapping and Enter or Tab inserts it. The palette shares its keyboard model with Autocomplete through the `use-listbox-navigation` hook. Chips expose remove buttons named after their item, the add menu is a Radix menu with roving focus, and a status region that stays mounted announces the `enhancing` label when a request starts. Notice dismiss buttons are named by `dismissLabel`. Notices are not live regions, so wrap one in `role="status"` yourself if its arrival needs announcing. Animations collapse to instant changes under `prefers-reduced-motion`.
 
 <!-- registry-contract:start -->
 ## Registry Contract
@@ -69,8 +111,8 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 
 | Field | Values |
 | --- | --- |
-| `supportedExports` | `components/agent-input.tsx: AgentInput` |
-| `parts` | `AgentInput` |
+| `supportedExports` | `components/agent-input.tsx: AgentInput, AgentInputNotice, AgentInputNoticeLink` |
+| `parts` | `AgentInput`, `AgentInputNotice`, `AgentInputNoticeLink` |
 | `registryDependencies` | `button`, `menu`, `shimmer-text`, `spinner`, `tag` |
 | `props.value` | `string; default null; Controlled prompt text; use defaultValue for uncontrolled usage.` |
 | `props.onSend` | `(payload: AgentInputPayload) => void; default null; Receives text, attachments, skills, and the selected model; picked attachments carry their File for upload.` |
@@ -80,6 +122,7 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 | `props.attachments` | `readonly AgentInputAttachment[]; default null; Controlled attachment chips; omit to let the field own picked files.` |
 | `props.onAttachmentsChange` | `(attachments: AgentInputAttachment[]) => void; default null; Called when chips are added or removed; picked files arrive with their File, so uploads can start right away.` |
 | `props.labels` | `Partial<AgentInputLabels>; default "English"; Localized placeholder, menu, action, and remove copy.` |
+| `props.notices` | `React.ReactNode; default null; AgentInputNotice strips stacked behind the top edge of the frame; falsy children are ignored.` |
 | `states` | `idle`, `enhancing`, `enhanced` |
-| `tokens` | `--bh-agent-input-field-max-height`, `--bh-agent-input-palette-width`, `--bh-agent-input-ring-duration`, `--bh-agent-input-ring-width`, `--bh-bg-raised`, `--bh-button-xs-height`, `--bh-content-accent-aqua-default`, `--bh-content-accent-blue-default`, `--bh-content-accent-fuchsia-default`, `--bh-content-accent-purple-default`, `--bh-content-default`, `--bh-content-disabled`, `--bh-content-muted`, `--bh-content-subtle`, `--bh-duration-default`, `--bh-duration-moderate`, `--bh-easing-emphasized`, `--bh-font-family`, `--bh-menu-bg`, `--bh-menu-item-hover-bg`, `--bh-menu-item-radius`, `--bh-menu-radius`, `--bh-opacity-0`, `--bh-opacity-100`, `--bh-radius-2xl-12`, `--bh-space-2xl-14`, `--bh-space-6xl-32`, `--bh-space-lg-10`, `--bh-space-md-8`, `--bh-space-sm-6`, `--bh-space-xl-12`, `--bh-space-xs-4`, `--bh-space-xxs-2`, `--bh-text-body-2xs-regular-font-size`, `--bh-text-body-2xs-regular-font-weight`, `--bh-text-body-2xs-regular-line-height`, `--bh-text-body-sm-regular-font-size`, `--bh-text-body-sm-regular-font-weight`, `--bh-text-body-sm-regular-letter-spacing`, `--bh-text-body-sm-regular-line-height`, `--bh-text-body-xs-regular-font-size`, `--bh-text-body-xs-regular-font-weight`, `--bh-text-body-xs-regular-letter-spacing`, `--bh-text-body-xs-regular-line-height`, `--bh-z-popover`, `--elevation-02`, `--elevation-menu` |
+| `tokens` | `--bh-agent-input-field-max-height`, `--bh-agent-input-notice-dismiss-size`, `--bh-agent-input-notice-tuck`, `--bh-agent-input-palette-width`, `--bh-agent-input-ring-duration`, `--bh-agent-input-ring-width`, `--bh-bg-muted`, `--bh-bg-raised`, `--bh-bg-subtle`, `--bh-border-subtle`, `--bh-border-width-default`, `--bh-button-xs-height`, `--bh-content-accent-aqua-default`, `--bh-content-accent-blue-default`, `--bh-content-accent-fuchsia-default`, `--bh-content-accent-purple-default`, `--bh-content-default`, `--bh-content-disabled`, `--bh-content-muted`, `--bh-content-subtle`, `--bh-duration-default`, `--bh-duration-moderate`, `--bh-easing-emphasized`, `--bh-font-family`, `--bh-icon-stroke-225`, `--bh-menu-bg`, `--bh-menu-item-hover-bg`, `--bh-menu-item-radius`, `--bh-menu-radius`, `--bh-opacity-0`, `--bh-opacity-100`, `--bh-radius-2xl-12`, `--bh-radius-xs-2`, `--bh-space-2xl-14`, `--bh-space-3xl-16`, `--bh-space-6xl-32`, `--bh-space-lg-10`, `--bh-space-md-8`, `--bh-space-sm-6`, `--bh-space-xl-12`, `--bh-space-xs-4`, `--bh-space-xxs-2`, `--bh-text-body-2xs-regular-font-size`, `--bh-text-body-2xs-regular-font-weight`, `--bh-text-body-2xs-regular-line-height`, `--bh-text-body-sm-regular-font-size`, `--bh-text-body-sm-regular-font-weight`, `--bh-text-body-sm-regular-letter-spacing`, `--bh-text-body-sm-regular-line-height`, `--bh-text-body-xs-regular-font-size`, `--bh-text-body-xs-regular-font-weight`, `--bh-text-body-xs-regular-letter-spacing`, `--bh-text-body-xs-regular-line-height`, `--bh-text-body-xs-semibold-font-weight`, `--bh-text-body-xs-underline-font-size`, `--bh-text-body-xs-underline-font-weight`, `--bh-text-body-xs-underline-letter-spacing`, `--bh-text-body-xs-underline-line-height`, `--bh-z-popover`, `--elevation-02`, `--elevation-button-focus`, `--elevation-menu` |
 <!-- registry-contract:end -->
