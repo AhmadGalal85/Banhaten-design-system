@@ -7,6 +7,95 @@
   inline-size: 100%;
 }
 
+/* Notices: strips stacked behind the frame's top edge. Each one reserves
+   --bh-agent-input-notice-tuck of extra bottom padding and pulls the next
+   layer up by the same amount; later siblings paint on top. */
+[data-slot="agent-input-notices"] {
+  display: flex;
+  flex-direction: column;
+}
+
+[data-slot="agent-input-notice"] {
+  align-items: center;
+  animation: bh-agent-input-notice-in var(--bh-duration-moderate)
+    var(--bh-easing-emphasized) both;
+  background-color: var(--bh-bg-muted);
+  border-start-end-radius: var(--agent-input-radius);
+  border-start-start-radius: var(--agent-input-radius);
+  display: flex;
+  gap: var(--bh-space-md-8);
+  margin-block-end: calc(-1 * var(--bh-agent-input-notice-tuck));
+  padding-block: var(--bh-space-md-8)
+    calc(var(--bh-space-md-8) + var(--bh-agent-input-notice-tuck));
+  padding-inline: var(--bh-space-xl-12) var(--bh-space-md-8);
+  position: relative;
+}
+
+[data-slot="agent-input-notice"][data-tone="subtle"] {
+  background-color: var(--bh-bg-subtle);
+  border: var(--bh-border-width-default) solid var(--bh-border-subtle);
+  border-block-end: 0;
+  /* The hairline sits inside the strip, as in Figma, so both tones keep
+     the same height. */
+  padding-block-start: calc(var(--bh-space-md-8) - var(--bh-border-width-default));
+}
+
+[data-slot="agent-input-notice-message"] {
+  color: var(--bh-content-default);
+  flex: 1 1 auto;
+  font-size: var(--bh-text-body-xs-regular-font-size);
+  font-weight: var(--bh-text-body-xs-regular-font-weight);
+  letter-spacing: var(--bh-text-body-xs-regular-letter-spacing);
+  line-height: var(--bh-text-body-xs-regular-line-height);
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+[data-slot="agent-input-notice"][data-tone="subtle"] [data-slot="agent-input-notice-message"] {
+  font-weight: var(--bh-text-body-xs-semibold-font-weight);
+}
+
+[data-slot="agent-input-notice-action"] {
+  align-items: center;
+  display: inline-flex;
+  flex: none;
+  gap: var(--bh-space-md-8);
+}
+
+[data-slot="agent-input-notice-link"] {
+  border-radius: var(--bh-radius-xs-2);
+  color: var(--bh-content-default);
+  font-size: var(--bh-text-body-xs-underline-font-size);
+  font-weight: var(--bh-text-body-xs-underline-font-weight);
+  letter-spacing: var(--bh-text-body-xs-underline-letter-spacing);
+  line-height: var(--bh-text-body-xs-underline-line-height);
+  outline: none;
+  text-decoration-line: underline;
+  text-underline-position: from-font;
+  white-space: nowrap;
+}
+
+[data-slot="agent-input-notice-link"]:hover {
+  color: var(--bh-content-subtle);
+}
+
+[data-slot="agent-input-notice-link"]:focus-visible {
+  box-shadow: var(--elevation-button-focus);
+}
+
+[data-slot="agent-input-notice-dismiss"] {
+  block-size: var(--bh-agent-input-notice-dismiss-size);
+  color: var(--bh-content-subtle);
+  flex: none;
+  inline-size: var(--bh-agent-input-notice-dismiss-size);
+}
+
+[data-slot="agent-input-notice-dismiss"] > svg {
+  block-size: var(--bh-space-3xl-16);
+  inline-size: var(--bh-space-3xl-16);
+  margin: 0;
+}
+
 [data-slot="agent-input-frame"] {
   background-color: var(--bh-bg-raised);
   border-radius: var(--agent-input-radius);
@@ -286,6 +375,18 @@
   }
 }
 
+@keyframes bh-agent-input-notice-in {
+  from {
+    opacity: var(--bh-opacity-0);
+    transform: translateY(var(--bh-agent-input-notice-tuck));
+  }
+
+  to {
+    opacity: var(--bh-opacity-100);
+    transform: translateY(0);
+  }
+}
+
 @keyframes bh-agent-input-palette-in {
   from {
     filter: blur(var(--bh-space-xxs-2));
@@ -301,7 +402,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  [data-slot="agent-input-frame"][data-enhancing="true"]::after {
+  [data-slot="agent-input-frame"][data-enhancing="true"]::after,
+  [data-slot="agent-input-notice"] {
     animation: none;
   }
 }

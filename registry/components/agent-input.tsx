@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { ArrowUpIcon } from "lucide-react"
+import { ArrowUpIcon, XIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
@@ -45,6 +45,8 @@ type AgentInputProps = Omit<
   labels?: Partial<AgentInputLabels>
   model?: string
   models?: readonly AgentInputModel[]
+  /** `AgentInputNotice` strips stacked behind the top edge of the frame. */
+  notices?: React.ReactNode
   onAttachmentsChange?: (attachments: AgentInputAttachment[]) => void
   /** Enables the Enhance Prompt action. Resolve to the rewritten prompt. */
   onEnhance?: (prompt: string, signal: AbortSignal) => Promise<string>
@@ -89,6 +91,7 @@ const AgentInput = React.forwardRef<HTMLDivElement, AgentInputProps>(
       labels: labelOverrides,
       model: controlledModel,
       models = [],
+      notices,
       onAttachmentsChange,
       onEnhance,
       onModelChange,
@@ -177,6 +180,10 @@ const AgentInput = React.forwardRef<HTMLDivElement, AgentInputProps>(
     })
     const skillName = (id: string) =>
       skills.find((skill) => skill.id === id)?.name ?? id
+    // Conditional notices ({show && <AgentInputNotice />}) leave falsy
+    // children behind, often inside a fragment; the tray only renders when a
+    // real notice remains.
+    const hasNotices = hasContent(notices)
 
     // Auto-grow the editor with its content up to the token max height.
     React.useLayoutEffect(() => {
@@ -259,6 +266,8 @@ const AgentInput = React.forwardRef<HTMLDivElement, AgentInputProps>(
         <span className="sr-only" data-slot="agent-input-status" role="status">
           {enhancement.enhancing ? labels.enhancing : null}
         </span>
+
+        {hasNotices ? <div data-slot="agent-input-notices">{notices}</div> : null}
 
         <div
           data-enhancing={enhancement.enhancing ? "true" : "false"}
@@ -370,7 +379,79 @@ const AgentInput = React.forwardRef<HTMLDivElement, AgentInputProps>(
   }
 )
 
-export { AgentInput }
+function hasContent(node: React.ReactNode): boolean {
+  return React.Children.toArray(node).some((child) =>
+    React.isValidElement<{ children?: React.ReactNode }>(child) &&
+    child.type === React.Fragment
+      ? hasContent(child.props.children)
+      : true
+  )
+}
+
+type AgentInputNoticeProps = React.ComponentProps<"div"> & {
+  /** Trailing control, such as a `Button size="xs"` or an `AgentInputNoticeLink`. */
+  action?: React.ReactNode
+  /** Accessible name of the dismiss button. */
+  dismissLabel?: string
+  /** Shows a dismiss button; unmount the notice from this callback. */
+  onDismiss?: () => void
+  /** `muted` for prompts that ask for an action, `subtle` for status with a link. */
+  tone?: "muted" | "subtle"
+}
+
+/**
+ * A strip that tucks under the top edge of `AgentInput`. Pass one or more
+ * through its `notices` prop; each later notice and the frame overlap the
+ * one before it.
+ */
+const AgentInputNotice = React.forwardRef<HTMLDivElement, AgentInputNoticeProps>(
+  function AgentInputNotice(
+    { action, children, className, dismissLabel = "Dismiss", onDismiss, tone = "muted", ...props },
+    ref
+  ) {
+    return (
+      <div
+        className={className}
+        data-slot="agent-input-notice"
+        data-tone={tone}
+        ref={ref}
+        {...props}
+      >
+        <div data-slot="agent-input-notice-message">{children}</div>
+        {action ? <div data-slot="agent-input-notice-action">{action}</div> : null}
+        {onDismiss ? (
+          <Button
+            aria-label={dismissLabel}
+            data-slot="agent-input-notice-dismiss"
+            onClick={onDismiss}
+            size="icon-xs"
+            type="button"
+            variant="ghost"
+          >
+            <XIcon aria-hidden="true" strokeWidth="var(--bh-icon-stroke-225)" />
+          </Button>
+        ) : null}
+      </div>
+    )
+  }
+)
+
+/** Underlined inline link for the trailing slot of `AgentInputNotice`. */
+const AgentInputNoticeLink = React.forwardRef<HTMLAnchorElement, React.ComponentProps<"a">>(
+  function AgentInputNoticeLink({ className, ...props }, ref) {
+    return (
+      <a
+        className={className}
+        data-slot="agent-input-notice-link"
+        ref={ref}
+        {...props}
+      />
+    )
+  }
+)
+
+export { AgentInput, AgentInputNotice, AgentInputNoticeLink }
+export type { AgentInputNoticeProps }
 export type {
   AgentInputAttachment,
   AgentInputLabels,
