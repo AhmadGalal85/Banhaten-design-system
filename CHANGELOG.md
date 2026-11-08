@@ -13,6 +13,7 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 ### Fixed
 
 - Button Group hides the dividers on both sides of the selected item.
+- Sidebar compiles with React 18's supported type definitions and keeps collapsed controls inert in both React 18 and React 19.
 
 ### Known issues
 
