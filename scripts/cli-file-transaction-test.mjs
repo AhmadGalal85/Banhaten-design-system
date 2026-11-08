@@ -105,7 +105,7 @@ try {
   const hookPath = path.join(tempRoot, "edit-during-install.mjs")
   await fs.writeFile(hookPath, `
 import fs from "node:fs/promises"
-const race = JSON.parse(process.env.BANHATEN_TEST_RACE)
+const race = JSON.parse(await fs.readFile(process.env.BANHATEN_TEST_RACE_PATH, "utf8"))
 const originalReadFile = fs.readFile
 const originalWriteFile = fs.writeFile
 const isStagedFile = ${isStagedFile.toString()}
@@ -157,6 +157,11 @@ fs.writeFile = async (...args) => {
       : `${current}\n/* Concurrent local edit */\n`
     const expected = await snapshotDirectory(root)
     expected[scenario.target] = Buffer.from(edit).toString("base64")
+    // The generated stylesheet can exceed Linux's per-environment-value limit.
+    const racePath = path.join(tempRoot, "race.json")
+    await fs.writeFile(racePath, JSON.stringify({
+      targetPath, edit, phase: scenario.phase, readNumber: scenario.readNumber ?? 1,
+    }))
     await assert.rejects(
       execFileAsync(process.execPath, [
         "--import", pathToFileURL(hookPath).href,
@@ -165,9 +170,7 @@ fs.writeFile = async (...args) => {
         cwd: root,
         env: {
           ...process.env,
-          BANHATEN_TEST_RACE: JSON.stringify({
-            targetPath, edit, phase: scenario.phase, readNumber: scenario.readNumber ?? 1,
-          }),
+          BANHATEN_TEST_RACE_PATH: racePath,
         },
         maxBuffer: 1024 * 1024 * 8,
         windowsHide: true,
