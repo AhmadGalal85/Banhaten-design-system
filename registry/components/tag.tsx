@@ -44,10 +44,10 @@ const tagVariants = cva(
         ],
         lg: [
           "h-[calc(var(--bh-space-5xl-24)+var(--bh-space-xl-12))]",
-          "text-[length:var(--bh-text-body-md-medium-font-size)]",
-          "font-[var(--bh-text-body-md-medium-font-weight)]",
-          "leading-[var(--bh-text-body-md-medium-line-height)]",
-          "tracking-[var(--bh-text-body-md-medium-letter-spacing)]",
+          "text-[length:var(--bh-text-body-sm-medium-font-size)]",
+          "font-[var(--bh-text-body-sm-medium-font-weight)]",
+          "leading-[var(--bh-text-body-sm-medium-line-height)]",
+          "tracking-[var(--bh-text-body-sm-medium-letter-spacing)]",
         ],
       },
       state: {
