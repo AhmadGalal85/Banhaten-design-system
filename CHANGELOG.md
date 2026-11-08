@@ -4,13 +4,15 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 
 ## Unreleased
 
+## 0.9.0 - 2026-11-08
+
 ### Changed
 
 - Menus, select menus, popovers, date surfaces, tooltips, modals, alert dialogs and the slider tooltip no longer draw a 1px border on top of their elevation shadow. The elevation ring already draws the edge, so they showed two outlines. `--elevation-menu`, `--elevation-popover`, `--elevation-select-menu` and `--elevation-date-surface` are now plain aliases of `--elevation-04`. The `--bh-*-border` color tokens for these surfaces remain but no longer render. The Figma library components match.
 
 ### Migration
 
-- Run `npx banhaten@latest diff` before `npx banhaten@latest update`. The update refreshes the token block and every unmodified component file. If you edited a Banhaten file, the update stops without writing; review the diff, then move product changes into a wrapper or re-run with `--force`.
+- Run `npx banhaten@0.9.0 diff` before `npx banhaten@0.9.0 update`. The update refreshes the token block and every unmodified component file. If you edited a Banhaten file, the update stops without writing; review the diff, then move product changes into a wrapper or re-run with `--force`.
 - Updating the token block alone removes the second outline from menus, select menus, popovers, and the date picker. Modal, Alert Dialog, Tooltip, and Slider also need their component files updated; until then they keep the old border, and nothing breaks.
 - Overrides of `--bh-menu-border`, `--bh-popover-border`, `--bh-select-menu-border`, `--bh-date-surface-border`, `--bh-modal-border`, `--bh-alert-dialog-border`, and `--bh-tooltip-border` no longer have a visible effect. To color the edge of one of these surfaces, override its elevation alias instead, for example `--elevation-menu: 0 0 0 1px <color>, var(--elevation-04)`.
 - Figma: after the library is published, accept the library update. Frames that used the removed `Shadow/xs`–`Shadow/xl` styles directly, outside a component, keep a detached copy of the old shadow; switch them to `elevation/02`–`elevation/06`. Elevated layers need Clip content turned on (see Elevation in Figma in `docs/design-system/density-and-elevation.md`).
