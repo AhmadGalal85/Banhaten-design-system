@@ -418,7 +418,7 @@ function SidebarHeaderBrand({
             <span
               aria-hidden={collapsed || undefined}
               data-slot="sidebar-brand-search-action"
-              inert={collapsed ? true : undefined}
+              ref={inertRef(collapsed)}
               className={cn(
                 "inline-flex max-w-[var(--bh-sidebar-header-action-size)] overflow-hidden opacity-[var(--bh-opacity-100)] transition-[max-width,opacity] duration-[var(--bh-sidebar-motion-duration-content)] ease-[var(--bh-sidebar-motion-easing)] motion-reduce:transition-none",
                 collapsed &&
@@ -595,7 +595,7 @@ function SidebarHeaderWorkspaceSwitch({
         <span
           aria-hidden={(card && !collapsed) || undefined}
           data-slot="sidebar-workspace-actions"
-          inert={card && !collapsed ? true : undefined}
+          ref={inertRef(card && !collapsed)}
           className={cn(
             "absolute flex shrink-0 items-center gap-[var(--bh-space-sm-6)] transition-[top,inset-inline-end,gap,opacity] duration-[var(--bh-sidebar-motion-duration)] ease-[var(--bh-sidebar-motion-easing)] motion-reduce:transition-none",
             card
@@ -611,7 +611,7 @@ function SidebarHeaderWorkspaceSwitch({
             <span
               aria-hidden={collapsed || undefined}
               data-slot="sidebar-workspace-search-action"
-              inert={collapsed ? true : undefined}
+              ref={inertRef(collapsed)}
               className={cn(
                 "inline-flex max-w-[var(--bh-sidebar-header-action-size)] overflow-hidden opacity-[var(--bh-opacity-100)] transition-[max-width,opacity] duration-[var(--bh-sidebar-motion-duration-content)] ease-[var(--bh-sidebar-motion-easing)] motion-reduce:transition-none",
                 collapsed &&
@@ -865,7 +865,7 @@ function SidebarGroupLabel({
     <div
       aria-hidden={collapsed || undefined}
       data-slot="sidebar-group-label-motion"
-      inert={collapsed ? true : undefined}
+      ref={inertRef(collapsed)}
       className={cn(
         "grid w-full grid-rows-[1fr] opacity-[var(--bh-opacity-100)] transition-[grid-template-rows,opacity] duration-[var(--bh-sidebar-motion-duration-content)] delay-[var(--bh-sidebar-motion-delay-content)] ease-[var(--bh-sidebar-motion-easing)] motion-reduce:transition-none",
         collapsed &&
@@ -1144,16 +1144,15 @@ const SidebarMenuButton = React.forwardRef<
     "data-slot": "sidebar-menu-button",
     "data-state": state,
     "data-variant": variant,
-    inert: collapsed && isLevel2 ? true : undefined,
     className: buttonClassName,
   }
 
   const button = asChild ? (
-    <Slot {...commonProps} ref={ref} {...props}>
+    <Slot {...commonProps} ref={inertRef(collapsed && isLevel2, ref)} {...props}>
       {cloneSlottableChild(children, content)}
     </Slot>
   ) : (
-    <button {...commonProps} ref={ref} type={type} {...props}>
+    <button {...commonProps} ref={inertRef(collapsed && isLevel2, ref)} type={type} {...props}>
       {content}
     </button>
   )
@@ -1185,7 +1184,7 @@ function SidebarMenuSub({ className, ...props }: SidebarMenuSubProps) {
     <div
       aria-hidden={collapsed || undefined}
       data-slot="sidebar-menu-sub-motion"
-      inert={collapsed ? true : undefined}
+      ref={inertRef(collapsed)}
       className={cn(
         "grid w-full grid-rows-[1fr] opacity-[var(--bh-opacity-100)] transition-[grid-template-rows,opacity] duration-[var(--bh-sidebar-motion-duration)] ease-[var(--bh-sidebar-motion-easing)] motion-reduce:transition-none",
         collapsed &&
@@ -1293,7 +1292,6 @@ const SidebarMenuTreeItem = React.forwardRef<
     "data-level": String(level),
     "data-slot": "sidebar-menu-tree-item",
     "data-state": state,
-    inert: collapsed ? true : undefined,
     className: cn(
       "flex h-[var(--bh-sidebar-tree-item-height)] w-full min-w-0 items-center gap-[var(--bh-space-sm-6)] overflow-hidden rounded-[var(--bh-radius-lg-8)] border-[length:var(--bh-border-width-strong)] border-transparent pe-[var(--bh-space-sm-6)] text-start text-[length:var(--bh-text-body-xs-regular-font-size)] font-[var(--bh-text-body-xs-regular-font-weight)] leading-[var(--bh-text-body-xs-regular-line-height)] tracking-[var(--bh-text-body-xs-regular-letter-spacing)] text-[var(--bh-content-subtle)] opacity-[var(--bh-opacity-100)] outline-none transition-[height,gap,padding,opacity,background-color,border-color,color] duration-[var(--bh-sidebar-motion-duration-content)] delay-[var(--bh-sidebar-motion-delay-content)] ease-[var(--bh-sidebar-motion-easing)] motion-reduce:transition-none",
       "hover:rounded-[var(--bh-radius-md-6)] hover:bg-[var(--bh-interactive-ghost-hover)] focus-visible:rounded-[var(--bh-radius-md-6)] focus-visible:border-[var(--bh-border-focus)]",
@@ -1308,11 +1306,11 @@ const SidebarMenuTreeItem = React.forwardRef<
   }
 
   return asChild ? (
-    <Slot {...commonProps} ref={ref} {...props}>
+    <Slot {...commonProps} ref={inertRef(collapsed, ref)} {...props}>
       {cloneSlottableChild(children, content)}
     </Slot>
   ) : (
-    <button {...commonProps} ref={ref} type={type} {...props}>
+    <button {...commonProps} ref={inertRef(collapsed, ref)} type={type} {...props}>
       {content}
     </button>
   )
@@ -1334,7 +1332,7 @@ function SidebarTreeGroup({
     <div
       aria-hidden={collapsed || undefined}
       data-slot="sidebar-tree-group-motion"
-      inert={collapsed ? true : undefined}
+      ref={inertRef(collapsed)}
       className={cn(
         "grid w-full grid-rows-[1fr] opacity-[var(--bh-opacity-100)] transition-[grid-template-rows,opacity] duration-[var(--bh-sidebar-motion-duration)] ease-[var(--bh-sidebar-motion-easing)] motion-reduce:transition-none",
         collapsed &&
@@ -1468,6 +1466,19 @@ function cloneSlottableChild(children: React.ReactNode, content: React.ReactNode
     throw new Error("Sidebar asChild expects one valid React element")
   }
   return React.cloneElement(children, undefined, content)
+}
+
+// React 18 does not forward the boolean inert prop. Set the DOM attribute
+// directly so collapsed controls stay unfocusable across supported React versions.
+function inertRef<T extends HTMLElement>(
+  inert: boolean,
+  forwardedRef?: React.ForwardedRef<T>
+): React.RefCallback<T> {
+  return (node) => {
+    node?.toggleAttribute("inert", inert)
+    if (typeof forwardedRef === "function") return forwardedRef(node)
+    if (forwardedRef) forwardedRef.current = node
+  }
 }
 
 function useSidebarContext() {

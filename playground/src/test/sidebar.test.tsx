@@ -82,6 +82,10 @@ describe("Sidebar", () => {
         '[data-slot="sidebar-menu-button"][aria-label="Nested route"]'
       )
     ).toHaveAttribute("aria-hidden", "true")
+    expect(container.querySelector('[data-slot="sidebar-menu-sub-motion"]'))
+      .toHaveAttribute("inert")
+    expect(container.querySelector('[data-slot="sidebar-menu-button"][aria-label="Nested route"]'))
+      .toHaveAttribute("inert")
     expect(
       container.querySelector('[data-slot="sidebar-footer-user-preview"]')
     ).toHaveAttribute("aria-hidden", "true")
@@ -103,6 +107,10 @@ describe("Sidebar", () => {
     fireEvent.click(screen.getByRole("button", { name: "Toggle sidebar" }))
     expect(sidebar).toHaveAttribute("data-collapsed", "false")
     expect(screen.getByText("Nested route")).toBeInTheDocument()
+    expect(container.querySelector('[data-slot="sidebar-menu-sub-motion"]'))
+      .not.toHaveAttribute("inert")
+    expect(container.querySelector('[data-slot="sidebar-menu-button"][aria-label="Nested route"]'))
+      .not.toHaveAttribute("inert")
   })
 
   it("renders every menu variant and every optional row slot", () => {
@@ -333,19 +341,25 @@ describe("Sidebar", () => {
         '[data-slot="sidebar-menu-tree-item"][aria-label="standalone tree item"]'
       )
     ).toHaveAttribute("aria-hidden", "true")
+    expect(container.querySelector('[data-slot="sidebar-tree-group-motion"]'))
+      .toHaveAttribute("inert")
+    expect(container.querySelector('[data-slot="sidebar-menu-tree-item"][aria-label="standalone tree item"]'))
+      .toHaveAttribute("inert")
   })
 
   it("renders navigation rows through asChild without losing sidebar content", () => {
+    const menuRef = vi.fn()
+    const treeRef = vi.fn()
     render(
       <SidebarProvider>
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton asChild icon={<HomeIcon />}>
+            <SidebarMenuButton asChild icon={<HomeIcon />} ref={menuRef}>
               <a href="/overview">Overview link</a>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
-        <SidebarMenuTreeItem asChild icon={<FolderIcon />} level={2}>
+        <SidebarMenuTreeItem asChild icon={<FolderIcon />} level={2} ref={treeRef}>
           <a href="/components">Components link</a>
         </SidebarMenuTreeItem>
       </SidebarProvider>
@@ -359,6 +373,8 @@ describe("Sidebar", () => {
       "data-level",
       "2"
     )
+    expect(menuRef).toHaveBeenLastCalledWith(screen.getByRole("link", { name: "Overview link" }))
+    expect(treeRef).toHaveBeenLastCalledWith(screen.getByRole("link", { name: "Components link" }))
   })
 
   it("reports controlled changes without mutating the controlled value", () => {
