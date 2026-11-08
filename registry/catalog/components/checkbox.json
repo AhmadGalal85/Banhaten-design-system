@@ -34,7 +34,7 @@
   "rtl": {
     "inheritsDirection": true,
     "controlPlacement": "The card uses start/end control placement so the checkbox mirrors correctly in RTL.",
-    "textDirection": "Labels and descriptions use dir=\"auto\" and tokenized body-md/body-sm typography."
+    "textDirection": "Labels and descriptions use dir=\"auto\" and tokenized body-sm typography."
   },
   "files": [
     {
@@ -80,10 +80,10 @@
     "--bh-interactive-checkbox-default",
     "--bh-interactive-checkbox-hover",
     "--bh-opacity-60",
-    "--bh-text-body-md-medium-font-size",
-    "--bh-text-body-md-medium-font-weight",
-    "--bh-text-body-md-medium-letter-spacing",
-    "--bh-text-body-md-medium-line-height",
+    "--bh-text-body-sm-medium-font-size",
+    "--bh-text-body-sm-medium-font-weight",
+    "--bh-text-body-sm-medium-letter-spacing",
+    "--bh-text-body-sm-medium-line-height",
     "--bh-text-body-sm-regular-font-size",
     "--bh-text-body-sm-regular-font-weight",
     "--bh-text-body-sm-regular-letter-spacing",
