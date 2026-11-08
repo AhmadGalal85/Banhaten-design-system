@@ -1,0 +1,902 @@
+[
+  {
+    "job": "4e1932fc-1d52-4efc-9173-b54622792c31",
+    "style": 11,
+    "age": "58",
+    "nodeId": "6887:3066",
+    "circleId": "6887:3068",
+    "receipt": {
+      "success": true,
+      "imageHash": "ca42aabd9589615d8461d59178f5641da2c42602",
+      "sizeBytes": 588608,
+      "contentType": "image/png",
+      "placedOnNodeId": "6887:3066"
+    },
+    "success": true
+  },
+  {
+    "job": "f03983d6-eb1d-4523-afae-23b47fb3da17",
+    "style": 11,
+    "age": "26",
+    "nodeId": "6887:3062",
+    "circleId": "6887:3064",
+    "receipt": {
+      "success": true,
+      "imageHash": "366d109f1b0a5c6afbd48203eabc81bc49484b78",
+      "sizeBytes": 658239,
+      "contentType": "image/png",
+      "placedOnNodeId": "6887:3062"
+    },
+    "success": true
+  },
+  {
+    "job": "0613d97d-dad2-48e1-a30a-35e2d4e40523",
+    "style": 11,
+    "age": "35",
+    "nodeId": "6887:3054",
+    "circleId": "6887:3056",
+    "receipt": {
+      "success": true,
+      "imageHash": "e9c30dc427a225d3c5a2ceb05e600629f44a5a24",
+      "sizeBytes": 790090,
+      "contentType": "image/png",
+      "placedOnNodeId": "6887:3054"
+    },
+    "success": true
+  },
+  {
+    "job": "316675e7-ff1b-4b9f-8875-42daf14a8130",
+    "style": 15,
+    "age": "26",
+    "nodeId": "6887:3158",
+    "circleId": "6887:3160",
+    "receipt": {
+      "success": true,
+      "imageHash": "655cb6955b3d8efa6902de68aba466ae7f2e7d46",
+      "sizeBytes": 831279,
+      "contentType": "image/png",
+      "placedOnNodeId": "6887:3158"
+    },
+    "success": true
+  },
+  {
+    "job": "d8733eff-006b-4cae-ae13-633b83ec7f2d",
+    "style": 15,
+    "age": "28",
+    "nodeId": "6887:3146",
+    "circleId": "6887:3148",
+    "receipt": {
+      "success": true,
+      "imageHash": "08322afd6048d7f3f228e095491b221fe0c352ad",
+      "sizeBytes": 694602,
+      "contentType": "image/png",
+      "placedOnNodeId": "6887:3146"
+    },
+    "success": true
+  },
+  {
+    "job": "1de48ee7-8af9-4d63-8e48-3bbf63d7a3f6",
+    "style": 11,
+    "age": "42",
+    "nodeId": "6887:3058",
+    "circleId": "6887:3060",
+    "receipt": {
+      "success": true,
+      "imageHash": "1d64fe4de858423d24bf50e167f60182f90f1cfc",
+      "sizeBytes": 717847,
+      "contentType": "image/png",
+      "placedOnNodeId": "6887:3058"
+    },
+    "success": true
+  },
+  {
+    "job": "d187787f-e802-46f8-86a5-d126c19c94a0",
+    "style": 14,
+    "age": "42",
+    "nodeId": "6887:3130",
+    "circleId": "6887:3132",
+    "receipt": {
+      "success": true,
+      "imageHash": "081f63a24847243084693ebb31890eaad075fe08",
+      "sizeBytes": 760065,
+      "contentType": "image/png",
+      "placedOnNodeId": "6887:3130"
+    },
+    "success": true
+  },
+  {
+    "job": "9a387610-0ed0-4fbb-8ddd-2cb33b3d3bec",
+    "style": 15,
+    "age": "58",
+    "nodeId": "6887:3162",
+    "circleId": "6887:3164",
+    "receipt": {
+      "success": true,
+      "imageHash": "f5d7388785ede2f00fd2a0268326e9f9195c5b2a",
+      "sizeBytes": 798231,
+      "contentType": "image/png",
+      "placedOnNodeId": "6887:3162"
+    },
+    "success": true
+  },
+  {
+    "job": "e10d38a5-9ba6-4fe7-9f84-34e8050e597a",
+    "style": 14,
+    "age": "26",
+    "nodeId": "6887:3134",
+    "circleId": "6887:3136",
+    "receipt": {
+      "success": true,
+      "imageHash": "810a965f8c8094b373b07adf492fb759ca7e6e1e",
+      "sizeBytes": 868470,
+      "contentType": "image/png",
+      "placedOnNodeId": "6887:3134"
+    },
+    "success": true
+  },
+  {
+    "job": "507d4b76-701f-42c7-8307-834149afde11",
+    "style": 15,
+    "age": "35",
+    "nodeId": "6887:3150",
+    "circleId": "6887:3152",
+    "receipt": {
+      "success": true,
+      "imageHash": "a04491f05caf3cd6d7e5ca8c433337616842d7b3",
+      "sizeBytes": 701277,
+      "contentType": "image/png",
+      "placedOnNodeId": "6887:3150"
+    },
+    "success": true
+  },
+  {
+    "job": "fefa16a4-828c-4359-b3e9-c29fbd0d88ec",
+    "style": 14,
+    "age": "28",
+    "nodeId": "6887:3122",
+    "circleId": "6887:3124",
+    "receipt": {
+      "success": true,
+      "imageHash": "754f74203165e55ff27268cd44a93faec7d4d6e0",
+      "sizeBytes": 793461,
+      "contentType": "image/png",
+      "placedOnNodeId": "6887:3122"
+    },
+    "success": true
+  },
+  {
+    "job": "53e35d1c-3fa8-47af-b884-dcc2555fe284",
+    "style": 14,
+    "age": "58",
+    "nodeId": "6887:3138",
+    "circleId": "6887:3140",
+    "receipt": {
+      "success": true,
+      "imageHash": "095e1a8a2c875b5e644285be15e85021b145348b",
+      "sizeBytes": 956003,
+      "contentType": "image/png",
+      "placedOnNodeId": "6887:3138"
+    },
+    "success": true
+  },
+  {
+    "job": "0ac2ed91-4bc1-4fff-8eae-edc63fa62262",
+    "style": 10,
+    "age": "58",
+    "nodeId": "6887:3042",
+    "circleId": "6887:3044",
+    "receipt": {
+      "success": true,
+      "imageHash": "57fe5cf3d18c9b57dfdd0764f2d6a343638959bf",
+      "sizeBytes": 1157492,
+      "contentType": "image/png",
+      "placedOnNodeId": "6887:3042"
+    },
+    "success": true
+  },
+  {
+    "job": "43fa0ef5-edce-4649-880d-c1d8cf309f4c",
+    "style": 10,
+    "age": "42",
+    "nodeId": "6887:3034",
+    "circleId": "6887:3036",
+    "receipt": {
+      "success": true,
+      "imageHash": "9e72c0ef3bf0cea9900c5600ea8f7e9b7528b558",
+      "sizeBytes": 1314400,
+      "contentType": "image/png",
+      "placedOnNodeId": "6887:3034"
+    },
+    "success": true
+  },
+  {
+    "job": "7d529a31-7f10-43fb-adea-216c21f9a3c1",
+    "style": 10,
+    "age": "35",
+    "nodeId": "6887:3030",
+    "circleId": "6887:3032",
+    "receipt": {
+      "success": true,
+      "imageHash": "32f46631a773b175f2e539e791341e2fcc19e048",
+      "sizeBytes": 859751,
+      "contentType": "image/png",
+      "placedOnNodeId": "6887:3030"
+    },
+    "success": true
+  },
+  {
+    "job": "c702038c-147f-4f6f-ae56-2a90e038af07",
+    "style": 11,
+    "age": "28",
+    "nodeId": "6887:3050",
+    "circleId": "6887:3052",
+    "receipt": {
+      "success": true,
+      "imageHash": "c0fd8dcbfba93afe8a8ccfc34308e54777b7a404",
+      "sizeBytes": 557850,
+      "contentType": "image/png",
+      "placedOnNodeId": "6887:3050"
+    },
+    "success": true
+  },
+  {
+    "job": "a56cdc41-489f-4b87-a217-0a7f283cde00",
+    "style": 10,
+    "age": "26",
+    "nodeId": "6887:3038",
+    "circleId": "6887:3040",
+    "receipt": {
+      "success": true,
+      "imageHash": "dca934e8aa45b1f3f9e8d4076a81e033d738a97a",
+      "sizeBytes": 1193886,
+      "contentType": "image/png",
+      "placedOnNodeId": "6887:3038"
+    },
+    "success": true
+  },
+  {
+    "job": "a45be51c-780b-4711-9a39-ed70e56fc6f2",
+    "style": 14,
+    "age": "35",
+    "nodeId": "6887:3126",
+    "circleId": "6887:3128",
+    "receipt": {
+      "success": true,
+      "imageHash": "7b7abf6192b4409bf07f9e7f96490608e1f5ea3a",
+      "sizeBytes": 846365,
+      "contentType": "image/png",
+      "placedOnNodeId": "6887:3126"
+    },
+    "success": true
+  },
+  {
+    "job": "d8a3b472-8494-4fad-abe9-fbdef89e3177",
+    "style": 13,
+    "age": "28",
+    "nodeId": "6887:3098",
+    "circleId": "6887:3100",
+    "receipt": {
+      "success": true,
+      "imageHash": "ee2662fe5ba0609500c18a58afb181cf1b220abf",
+      "sizeBytes": 1038688,
+      "contentType": "image/png",
+      "placedOnNodeId": "6887:3098"
+    },
+    "success": true
+  },
+  {
+    "job": "09ea330f-e61b-4bdb-bb04-7d082fa824e7",
+    "style": 12,
+    "age": "58",
+    "nodeId": "6887:3090",
+    "circleId": "6887:3092",
+    "receipt": {
+      "success": true,
+      "imageHash": "4b2d88b0193132394c47ab1dc359a71037328cfb",
+      "sizeBytes": 550368,
+      "contentType": "image/png",
+      "placedOnNodeId": "6887:3090"
+    },
+    "success": true
+  },
+  {
+    "job": "ba9e1fd5-6f47-41b1-808f-324f33b12bba",
+    "style": 13,
+    "age": "42",
+    "nodeId": "6887:3106",
+    "circleId": "6887:3108",
+    "receipt": {
+      "success": true,
+      "imageHash": "79786682dadb4aaa0d0808fe3ca7ebabc6a1bac0",
+      "sizeBytes": 982920,
+      "contentType": "image/png",
+      "placedOnNodeId": "6887:3106"
+    },
+    "success": true
+  },
+  {
+    "job": "d452c209-38a8-42af-81ca-cd2d294e1f78",
+    "style": 13,
+    "age": "58",
+    "nodeId": "6887:3114",
+    "circleId": "6887:3116",
+    "receipt": {
+      "success": true,
+      "imageHash": "4fe0dd06ee5a9b338f524a7c7394190a44513b13",
+      "sizeBytes": 1113127,
+      "contentType": "image/png",
+      "placedOnNodeId": "6887:3114"
+    },
+    "success": true
+  },
+  {
+    "job": "a0b4913e-ad4d-4b50-9ee4-0d9763f8e981",
+    "style": 10,
+    "age": "28",
+    "nodeId": "6887:3026",
+    "circleId": "6887:3028",
+    "receipt": {
+      "success": true,
+      "imageHash": "c41df71dd27310502e6acf27b587b76be5474b96",
+      "sizeBytes": 1254650,
+      "contentType": "image/png",
+      "placedOnNodeId": "6887:3026"
+    },
+    "success": true
+  },
+  {
+    "job": "e22a2009-88cb-4921-ba29-1944daed1347",
+    "style": 13,
+    "age": "26",
+    "nodeId": "6887:3110",
+    "circleId": "6887:3112",
+    "receipt": {
+      "success": true,
+      "imageHash": "da72a209f9e8d8f16d213475fb22a47e4390fb47",
+      "sizeBytes": 1061511,
+      "contentType": "image/png",
+      "placedOnNodeId": "6887:3110"
+    },
+    "success": true
+  },
+  {
+    "job": "b148fb71-0432-466e-8bbd-a4c3801e345d",
+    "style": 13,
+    "age": "35",
+    "nodeId": "6887:3102",
+    "circleId": "6887:3104",
+    "receipt": {
+      "success": true,
+      "imageHash": "599863b6d4d8203a2cd843a7fbc52d100782a400",
+      "sizeBytes": 1212482,
+      "contentType": "image/png",
+      "placedOnNodeId": "6887:3102"
+    },
+    "success": true
+  },
+  {
+    "job": "798f1c57-93cd-4295-9cb8-bd3e8d5b0d13",
+    "style": 12,
+    "age": "35",
+    "nodeId": "6887:3078",
+    "circleId": "6887:3080",
+    "receipt": {
+      "success": true,
+      "imageHash": "f4475ceba3b9349e90aa44a4515366fd5693001e",
+      "sizeBytes": 800568,
+      "contentType": "image/png",
+      "placedOnNodeId": "6887:3078"
+    },
+    "success": true
+  },
+  {
+    "job": "c18ac3a2-1dff-4114-a61b-fe8f13012d44",
+    "style": 12,
+    "age": "26",
+    "nodeId": "6887:3086",
+    "circleId": "6887:3088",
+    "receipt": {
+      "success": true,
+      "imageHash": "93419542715fb9f9fcfa3b041625ed254ae7376d",
+      "sizeBytes": 864355,
+      "contentType": "image/png",
+      "placedOnNodeId": "6887:3086"
+    },
+    "success": true
+  },
+  {
+    "job": "8f54a719-8276-4983-b773-3dededee0276",
+    "style": 12,
+    "age": "28",
+    "nodeId": "6887:3074",
+    "circleId": "6887:3076",
+    "receipt": {
+      "success": true,
+      "imageHash": "edb3ab2e1303c135653a568d064e26c0d04b4d61",
+      "sizeBytes": 800338,
+      "contentType": "image/png",
+      "placedOnNodeId": "6887:3074"
+    },
+    "success": true
+  },
+  {
+    "job": "03ce4c3d-8393-4334-afad-c8785f1693a7",
+    "style": 12,
+    "age": "42",
+    "nodeId": "6887:3082",
+    "circleId": "6887:3084",
+    "receipt": {
+      "success": true,
+      "imageHash": "7b3fb24f839b595111b9b1b022836120888aadc4",
+      "sizeBytes": 986676,
+      "contentType": "image/png",
+      "placedOnNodeId": "6887:3082"
+    },
+    "success": true
+  },
+  {
+    "job": "84bd78db-2198-4703-b42e-142937c93465",
+    "style": 9,
+    "age": "58",
+    "nodeId": "6887:3018",
+    "circleId": "6887:3020",
+    "receipt": {
+      "success": true,
+      "imageHash": "1983138444d345c045a0dc21465d078cf3af636a",
+      "sizeBytes": 912762,
+      "contentType": "image/png",
+      "placedOnNodeId": "6887:3018"
+    },
+    "success": true
+  },
+  {
+    "job": "b7bd035f-b533-4b70-bbfc-5aa5b7c2a4d7",
+    "style": 9,
+    "age": "35",
+    "nodeId": "6887:3006",
+    "circleId": "6887:3008",
+    "receipt": {
+      "success": true,
+      "imageHash": "9f0f0c228b47605c86a66c87acbffce9173259a5",
+      "sizeBytes": 1062843,
+      "contentType": "image/png",
+      "placedOnNodeId": "6887:3006"
+    },
+    "success": true
+  },
+  {
+    "job": "3a710e33-50d1-4020-ad51-99dfcf09f90e",
+    "style": 8,
+    "age": "58",
+    "nodeId": "6887:2994",
+    "circleId": "6887:2996",
+    "receipt": {
+      "success": true,
+      "imageHash": "6febdfbf99e2190bd605f25caa67ba796178ae5f",
+      "sizeBytes": 556931,
+      "contentType": "image/png",
+      "placedOnNodeId": "6887:2994"
+    },
+    "success": true
+  },
+  {
+    "job": "77f312c6-e912-4c82-a409-b13df31e32fe",
+    "style": 9,
+    "age": "42",
+    "nodeId": "6887:3010",
+    "circleId": "6887:3012",
+    "receipt": {
+      "success": true,
+      "imageHash": "3e93ad83c9e538fde1a3273c03732d10d52550f3",
+      "sizeBytes": 1240245,
+      "contentType": "image/png",
+      "placedOnNodeId": "6887:3010"
+    },
+    "success": true
+  },
+  {
+    "job": "79c52bcb-fee6-476a-829c-239de0af5e44",
+    "style": 9,
+    "age": "28",
+    "nodeId": "6887:3002",
+    "circleId": "6887:3004",
+    "receipt": {
+      "success": true,
+      "imageHash": "dd8d7dc2f945c12a455eb1fb171e05465f424152",
+      "sizeBytes": 1082310,
+      "contentType": "image/png",
+      "placedOnNodeId": "6887:3002"
+    },
+    "success": true
+  },
+  {
+    "job": "332d77c9-001c-46b8-bac5-7bf436b269c5",
+    "style": 8,
+    "age": "35",
+    "nodeId": "6887:2982",
+    "circleId": "6887:2984",
+    "receipt": {
+      "success": true,
+      "imageHash": "5a54c5602ec2104c308f684c32bdd8baed957b61",
+      "sizeBytes": 635437,
+      "contentType": "image/png",
+      "placedOnNodeId": "6887:2982"
+    },
+    "success": true
+  },
+  {
+    "job": "4bce267d-fa84-46ac-9efd-cbe3a6f80788",
+    "style": 8,
+    "age": "26",
+    "nodeId": "6887:2990",
+    "circleId": "6887:2992",
+    "receipt": {
+      "success": true,
+      "imageHash": "67a25fd5d49213b1f202fe88d11fb16a892d2fd4",
+      "sizeBytes": 395249,
+      "contentType": "image/png",
+      "placedOnNodeId": "6887:2990"
+    },
+    "success": true
+  },
+  {
+    "job": "f3b45f11-84d9-4307-b91c-b4c6b531941f",
+    "style": 9,
+    "age": "26",
+    "nodeId": "6887:3014",
+    "circleId": "6887:3016",
+    "receipt": {
+      "success": true,
+      "imageHash": "444e1b1d92ff5f8be2ff8a07abaa5faf36fa58e7",
+      "sizeBytes": 1212150,
+      "contentType": "image/png",
+      "placedOnNodeId": "6887:3014"
+    },
+    "success": true
+  },
+  {
+    "job": "2df48ddc-6315-4816-8987-5a8f6b8089c9",
+    "style": 8,
+    "age": "28",
+    "nodeId": "6887:2978",
+    "circleId": "6887:2980",
+    "receipt": {
+      "success": true,
+      "imageHash": "40ebb881d5636123be56f1c6968db6bfe8cae28f",
+      "sizeBytes": 715371,
+      "contentType": "image/png",
+      "placedOnNodeId": "6887:2978"
+    },
+    "success": true
+  },
+  {
+    "job": "ad9393b7-be30-4e67-9b0a-67d7a34047ae",
+    "style": 4,
+    "age": "26",
+    "nodeId": "6887:2894",
+    "circleId": "6887:2896",
+    "receipt": {
+      "success": true,
+      "imageHash": "fd3d4a6a5dac55b2f36e72a74c6c48bc93ab6a0f",
+      "sizeBytes": 1242225,
+      "contentType": "image/png",
+      "placedOnNodeId": "6887:2894"
+    },
+    "success": true
+  },
+  {
+    "job": "4345aafc-ef74-49aa-acb0-b55c28b4b9d7",
+    "style": 4,
+    "age": "58",
+    "nodeId": "6887:2898",
+    "circleId": "6887:2900",
+    "receipt": {
+      "success": true,
+      "imageHash": "57d950538f5bb3eba7dd39933f2ba530d5980eac",
+      "sizeBytes": 926086,
+      "contentType": "image/png",
+      "placedOnNodeId": "6887:2898"
+    },
+    "success": true
+  },
+  {
+    "job": "762102d3-9795-4fa9-86a2-604951c57f54",
+    "style": 4,
+    "age": "35",
+    "nodeId": "6887:2886",
+    "circleId": "6887:2888",
+    "receipt": {
+      "success": true,
+      "imageHash": "2176e7dbe8653e0b4212acdfdf3426e644ef6c31",
+      "sizeBytes": 1425491,
+      "contentType": "image/png",
+      "placedOnNodeId": "6887:2886"
+    },
+    "success": true
+  },
+  {
+    "job": "85e41f25-c54f-4c9c-acdd-8abb1f9fb6c0",
+    "style": 4,
+    "age": "42",
+    "nodeId": "6887:2890",
+    "circleId": "6887:2892",
+    "receipt": {
+      "success": true,
+      "imageHash": "8d41f17d3aabfb8f70d8891af90f50f91cc04a26",
+      "sizeBytes": 1043455,
+      "contentType": "image/png",
+      "placedOnNodeId": "6887:2890"
+    },
+    "success": true
+  },
+  {
+    "job": "0c9162a9-f19a-4b3b-b84c-dd2e45b18586",
+    "style": 6,
+    "age": "58",
+    "nodeId": "6887:2946",
+    "circleId": "6887:2948",
+    "receipt": {
+      "success": true,
+      "imageHash": "2336e7e5624dec7d297d9d75e0d314f49b9ab26c",
+      "sizeBytes": 537684,
+      "contentType": "image/png",
+      "placedOnNodeId": "6887:2946"
+    },
+    "success": true
+  },
+  {
+    "job": "d092a85e-e260-462b-8f37-04d0218641d1",
+    "style": 8,
+    "age": "42",
+    "nodeId": "6887:2986",
+    "circleId": "6887:2988",
+    "receipt": {
+      "success": true,
+      "imageHash": "e435a8504cecb8a6a4880660476e8a6f0513bacf",
+      "sizeBytes": 713374,
+      "contentType": "image/png",
+      "placedOnNodeId": "6887:2986"
+    },
+    "success": true
+  },
+  {
+    "job": "04a3acf8-c068-4bb9-b59b-0f6d6b9abe82",
+    "style": 6,
+    "age": "26",
+    "nodeId": "6887:2942",
+    "circleId": "6887:2944",
+    "receipt": {
+      "success": true,
+      "imageHash": "6c98f1e1ec24a75afb401e925e23df6cf28406a2",
+      "sizeBytes": 834596,
+      "contentType": "image/png",
+      "placedOnNodeId": "6887:2942"
+    },
+    "success": true
+  },
+  {
+    "job": "eef2a691-78fb-455f-b788-7061fa63501a",
+    "style": 6,
+    "age": "42",
+    "nodeId": "6887:2938",
+    "circleId": "6887:2940",
+    "receipt": {
+      "success": true,
+      "imageHash": "4f059857cbb669a0db5ab39dc8348ef33d1e98d4",
+      "sizeBytes": 824498,
+      "contentType": "image/png",
+      "placedOnNodeId": "6887:2938"
+    },
+    "success": true
+  },
+  {
+    "job": "c3c331a3-0c2c-45c9-be74-726fc2a07e31",
+    "style": 6,
+    "age": "35",
+    "nodeId": "6887:2934",
+    "circleId": "6887:2936",
+    "receipt": {
+      "success": true,
+      "imageHash": "12d6aa91b11e31af4df8caebacf22a412d8c3fd8",
+      "sizeBytes": 873198,
+      "contentType": "image/png",
+      "placedOnNodeId": "6887:2934"
+    },
+    "success": true
+  },
+  {
+    "job": "6ac979a0-d721-43bd-880f-ab6ee7b8d16b",
+    "style": 4,
+    "age": "28",
+    "nodeId": "6887:2882",
+    "circleId": "6887:2884",
+    "receipt": {
+      "success": true,
+      "imageHash": "26a87203317d6c23f984b24d52f02a12885d5712",
+      "sizeBytes": 1205145,
+      "contentType": "image/png",
+      "placedOnNodeId": "6887:2882"
+    },
+    "success": true
+  },
+  {
+    "job": "062917e3-e0b7-4c15-a098-45c636266890",
+    "style": 7,
+    "age": "58",
+    "nodeId": "6887:2970",
+    "circleId": "6887:2972",
+    "receipt": {
+      "success": true,
+      "imageHash": "bfeff03a9dd6ddb2b56451528fda532eb4437b18",
+      "sizeBytes": 883647,
+      "contentType": "image/png",
+      "placedOnNodeId": "6887:2970"
+    },
+    "success": true
+  },
+  {
+    "job": "25b64a99-614d-4d0c-a21a-f41f9572580d",
+    "style": 7,
+    "age": "26",
+    "nodeId": "6887:2966",
+    "circleId": "6887:2968",
+    "receipt": {
+      "success": true,
+      "imageHash": "d2fbd10361dfa151c90cd71ae4471acfeb4c1de7",
+      "sizeBytes": 734999,
+      "contentType": "image/png",
+      "placedOnNodeId": "6887:2966"
+    },
+    "success": true
+  },
+  {
+    "job": "ebaec9b2-bde8-4078-8579-7a51c3833cd7",
+    "style": 6,
+    "age": "28",
+    "nodeId": "6887:2930",
+    "circleId": "6887:2932",
+    "receipt": {
+      "success": true,
+      "imageHash": "a81a8e3195cfa75b4b6e596bf81a78a462a86174",
+      "sizeBytes": 708802,
+      "contentType": "image/png",
+      "placedOnNodeId": "6887:2930"
+    },
+    "success": true
+  },
+  {
+    "job": "78e62a71-96a5-4573-a585-6a1660fee1af",
+    "style": 7,
+    "age": "35",
+    "nodeId": "6887:2958",
+    "circleId": "6887:2960",
+    "receipt": {
+      "success": true,
+      "imageHash": "2659b00bbd8c6938c79611deb54df51154e46fd1",
+      "sizeBytes": 669249,
+      "contentType": "image/png",
+      "placedOnNodeId": "6887:2958"
+    },
+    "success": true
+  },
+  {
+    "job": "5fa31ab4-ee95-428d-8605-6c6f577d8cef",
+    "style": 7,
+    "age": "42",
+    "nodeId": "6887:2962",
+    "circleId": "6887:2964",
+    "receipt": {
+      "success": true,
+      "imageHash": "c459acdff887dcfdd8397af10b2084e2d925c281",
+      "sizeBytes": 843332,
+      "contentType": "image/png",
+      "placedOnNodeId": "6887:2962"
+    },
+    "success": true
+  },
+  {
+    "job": "f2583948-ce8d-422d-817f-8dd96735354a",
+    "style": 5,
+    "age": "58",
+    "nodeId": "6887:2922",
+    "circleId": "6887:2924",
+    "receipt": {
+      "success": true,
+      "imageHash": "4ff4b46cb4933cf88aacf35a679c30014260c981",
+      "sizeBytes": 1647390,
+      "contentType": "image/png",
+      "placedOnNodeId": "6887:2922"
+    },
+    "success": true
+  },
+  {
+    "job": "3167047f-6eb8-4833-bbae-fb655c441a53",
+    "style": 7,
+    "age": "28",
+    "nodeId": "6887:2954",
+    "circleId": "6887:2956",
+    "receipt": {
+      "success": true,
+      "imageHash": "5b2bdadc39565e05cc4c6c056923e44e435e8016",
+      "sizeBytes": 1057699,
+      "contentType": "image/png",
+      "placedOnNodeId": "6887:2954"
+    },
+    "success": true
+  },
+  {
+    "job": "c37329de-68e8-4478-a2fc-ce1f64f9bf37",
+    "style": 3,
+    "age": "58",
+    "nodeId": "6887:2874",
+    "circleId": "6887:2876",
+    "receipt": {
+      "success": true,
+      "imageHash": "55f662508c7a1b8ff5a1d597450082b277acfd2d",
+      "sizeBytes": 286353,
+      "contentType": "image/png",
+      "placedOnNodeId": "6887:2874"
+    },
+    "success": true
+  },
+  {
+    "job": "f791e1be-0632-4b93-bf03-8615c3a78f11",
+    "style": 5,
+    "age": "35",
+    "nodeId": "6887:2910",
+    "circleId": "6887:2912",
+    "receipt": {
+      "success": true,
+      "imageHash": "c235c0b74b58ee893b565b3eb6bffe205921e64b",
+      "sizeBytes": 1616157,
+      "contentType": "image/png",
+      "placedOnNodeId": "6887:2910"
+    },
+    "success": true
+  },
+  {
+    "job": "b5499316-ff24-4d11-a980-b59cdbd1f72c",
+    "style": 5,
+    "age": "42",
+    "nodeId": "6887:2914",
+    "circleId": "6887:2916",
+    "receipt": {
+      "success": true,
+      "imageHash": "b7115f69280bf7e79ffc7380fea074eeb451e68a",
+      "sizeBytes": 1559449,
+      "contentType": "image/png",
+      "placedOnNodeId": "6887:2914"
+    },
+    "success": true
+  },
+  {
+    "job": "52028692-7983-4ffc-952c-be741bc2fe9f",
+    "style": 5,
+    "age": "28",
+    "nodeId": "6887:2906",
+    "circleId": "6887:2908",
+    "receipt": {
+      "success": true,
+      "imageHash": "1f09a53af9249534fe111f59cac0cb0b6ca18802",
+      "sizeBytes": 1552724,
+      "contentType": "image/png",
+      "placedOnNodeId": "6887:2906"
+    },
+    "success": true
+  },
+  {
+    "job": "2729e88e-6b87-42c9-8dd0-36b3d5f82cd6",
+    "style": 5,
+    "age": "26",
+    "nodeId": "6887:2918",
+    "circleId": "6887:2920",
+    "receipt": {
+      "success": true,
+      "imageHash": "7285a9d776991ce3b8bd30ffa89ac9e3bad9f79d",
+      "sizeBytes": 1542207,
+      "contentType": "image/png",
+      "placedOnNodeId": "6887:2918"
+    },
+    "success": true
+  }
+]

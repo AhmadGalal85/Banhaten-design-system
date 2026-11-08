@@ -1,0 +1,57 @@
+[
+  {
+    "source": "https://cdn.midjourney.com/e6377f69-1df8-4dd0-9bff-23dc98351b17/0_0_384_N.webp",
+    "local": "E:\\Work\\Banhaten design system\\output\\midjourney-avatar-exploration\\images\\e6377f69-1df8-4dd0-9bff-23dc98351b17.webp",
+    "receipt": {
+      "success": true,
+      "imageHash": "ff5acce4d4d90083e399f1252edd3f1e361ecc15",
+      "sizeBytes": 38852,
+      "contentType": "image/webp",
+      "placedOnNodeId": "6883:2030"
+    }
+  },
+  {
+    "source": "https://cdn.midjourney.com/a56cdc41-489f-4b87-a217-0a7f283cde00/0_0_640_N.webp?method=shortest",
+    "local": "E:\\Work\\Banhaten design system\\output\\midjourney-avatar-exploration\\images\\a56cdc41-489f-4b87-a217-0a7f283cde00.webp",
+    "receipt": {
+      "success": true,
+      "imageHash": "ca073022cc45d7b20fedd53d832da4c72e4f4bc2",
+      "sizeBytes": 236750,
+      "contentType": "image/webp",
+      "placedOnNodeId": "6883:2033"
+    }
+  },
+  {
+    "source": "https://cdn.midjourney.com/43fa0ef5-edce-4649-880d-c1d8cf309f4c/0_0_640_N.webp?method=shortest",
+    "local": "E:\\Work\\Banhaten design system\\output\\midjourney-avatar-exploration\\images\\43fa0ef5-edce-4649-880d-c1d8cf309f4c.webp",
+    "receipt": {
+      "success": true,
+      "imageHash": "004692e652e8422e15ba1103bd5cd4a5dc9bfe90",
+      "sizeBytes": 277686,
+      "contentType": "image/webp",
+      "placedOnNodeId": "6883:2034"
+    }
+  },
+  {
+    "source": "https://cdn.midjourney.com/7d529a31-7f10-43fb-adea-216c21f9a3c1/0_0_640_N.webp?method=shortest",
+    "local": "E:\\Work\\Banhaten design system\\output\\midjourney-avatar-exploration\\images\\7d529a31-7f10-43fb-adea-216c21f9a3c1.webp",
+    "receipt": {
+      "success": true,
+      "imageHash": "93aa17404e2346359499f3f35c305df1dcdda806",
+      "sizeBytes": 181772,
+      "contentType": "image/webp",
+      "placedOnNodeId": "6883:2031"
+    }
+  },
+  {
+    "source": "https://cdn.midjourney.com/0ac2ed91-4bc1-4fff-8eae-edc63fa62262/0_0_640_N.webp?method=shortest",
+    "local": "E:\\Work\\Banhaten design system\\output\\midjourney-avatar-exploration\\images\\0ac2ed91-4bc1-4fff-8eae-edc63fa62262.webp",
+    "receipt": {
+      "success": true,
+      "imageHash": "98a794f383992d9d07cadb3a495c3851ae7492a5",
+      "sizeBytes": 226986,
+      "contentType": "image/webp",
+      "placedOnNodeId": "6883:2032"
+    }
+  }
+]
