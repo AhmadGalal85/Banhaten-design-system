@@ -576,4 +576,12 @@
     letter-spacing: var(--bh-text-button-letter-spacing);
     line-height: var(--bh-text-button-line-height);
   }
+
+  .bh-text-button-sm {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-button-sm-font-size);
+    font-weight: var(--bh-text-button-sm-font-weight);
+    letter-spacing: var(--bh-text-button-sm-letter-spacing);
+    line-height: var(--bh-text-button-sm-line-height);
+  }
 }
