@@ -157,7 +157,7 @@ const TableCell = React.forwardRef<HTMLTableCellElement, TableCellProps>(
         ref={ref}
         className={cn(
           "group-data-[size=comfortable]/table:h-[var(--bh-table-comfortable-row-height)] group-data-[size=comfortable]/table:px-[var(--bh-table-comfortable-cell-padding-x)] group-data-[size=comfortable]/table:py-[var(--bh-space-none)] group-data-[size=comfortable]/table:text-start group-data-[size=comfortable]/table:align-middle",
-          "group-data-[size=comfortable]/table:text-[length:var(--bh-text-body-md-regular-font-size)] group-data-[size=comfortable]/table:font-[var(--bh-text-body-md-regular-font-weight)] group-data-[size=comfortable]/table:leading-[var(--bh-text-body-md-regular-line-height)] group-data-[size=comfortable]/table:tracking-[var(--bh-text-body-md-regular-letter-spacing)]",
+          "group-data-[size=comfortable]/table:text-[length:var(--bh-text-body-sm-regular-font-size)] group-data-[size=comfortable]/table:font-[var(--bh-text-body-sm-regular-font-weight)] group-data-[size=comfortable]/table:leading-[var(--bh-text-body-sm-regular-line-height)] group-data-[size=comfortable]/table:tracking-[var(--bh-text-body-sm-regular-letter-spacing)]",
           className
         )}
         {...props}

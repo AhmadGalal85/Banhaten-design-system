@@ -186,15 +186,15 @@
   line-height: var(--bh-text-body-sm-regular-line-height);
 }
 
-/* lg follows the Table item 1.2 lg cells: 56px rows with body-md labels, so a label and caption fill 40px. */
+/* lg follows the Table item 1.2 lg cells: 56px rows with body-sm labels; row height, not text size, sets lg apart from sm. */
 .ds-table-wrap--lg .ds-table td {
   height: calc(var(--bh-space-8xl-48) + var(--bh-space-md-8));
-  font-size: var(--bh-text-body-md-regular-font-size);
-  letter-spacing: var(--bh-text-body-md-regular-letter-spacing);
-  line-height: var(--bh-text-body-md-regular-line-height);
+  font-size: var(--bh-text-body-sm-regular-font-size);
+  letter-spacing: var(--bh-text-body-sm-regular-letter-spacing);
+  line-height: var(--bh-text-body-sm-regular-line-height);
 }
 
-/* Comfortable: the Table item 1.2 spec with 64px rows, 8px cells, body-md text, and no row rules. */
+/* Comfortable: the Table item 1.2 spec with 64px rows, 8px cells, body-sm text, and no row rules. */
 .ds-table-wrap--comfortable {
   border-radius: var(--bh-table-comfortable-radius);
 }
@@ -217,9 +217,9 @@
   height: var(--bh-table-comfortable-row-height);
   border-top: 0;
   color: var(--bh-table-comfortable-cell-content);
-  font-size: var(--bh-text-body-md-regular-font-size);
-  letter-spacing: var(--bh-text-body-md-regular-letter-spacing);
-  line-height: var(--bh-text-body-md-regular-line-height);
+  font-size: var(--bh-text-body-sm-regular-font-size);
+  letter-spacing: var(--bh-text-body-sm-regular-letter-spacing);
+  line-height: var(--bh-text-body-sm-regular-line-height);
 }
 
 .ds-table-wrap--comfortable .ds-table__cell {

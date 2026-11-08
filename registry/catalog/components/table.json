@@ -13,7 +13,7 @@
     "Table.size": {
       "type": "\"sm\" | \"lg\" | \"comfortable\"",
       "default": "sm",
-      "description": "sm and lg are 48px and 56px rows; sm uses body-sm text and lg uses body-md, as in the Table item 1.2 sm and lg cells. comfortable follows Table item 1.2: 44px headers in body-sm medium on the table-header fill, 64px rows with 8px cells and body-md text, no row rules, and a 12px radius."
+      "description": "sm and lg are 48px and 56px rows; sm and lg both use body-sm text, as in the Table item 1.2 sm and lg cells; lg rows are taller. comfortable follows Table item 1.2: 44px headers in body-sm medium on the table-header fill, 64px rows with 8px cells and body-sm text, no row rules, and a 12px radius."
     },
     "TableItem.caption": {
       "type": "string",
@@ -57,7 +57,7 @@
     "measured DataTable pagination captions",
     "explicit DataTable pagination message catalogs",
     "safe row-key cell fallback",
-    "comfortable size with 44px headers, 64px rows, 8px cells, body-md text, and no row rules",
+    "comfortable size with 44px headers, 64px rows, 8px cells, body-sm text, and no row rules",
     "TableContainer frame with a 12px radius and an inside border",
     "comfortable size on the owned table elements through TableRoot size",
     "line + subline cells: an optional caption under text, avatarText, brandLogoText, payment and image items, and TableCellText for the owned elements",
@@ -240,10 +240,6 @@
     "--bh-text-body-lg-semibold-font-size",
     "--bh-text-body-lg-semibold-font-weight",
     "--bh-text-body-lg-semibold-line-height",
-    "--bh-text-body-md-regular-font-size",
-    "--bh-text-body-md-regular-font-weight",
-    "--bh-text-body-md-regular-letter-spacing",
-    "--bh-text-body-md-regular-line-height",
     "--bh-text-body-md-semibold-font-size",
     "--bh-text-body-md-semibold-font-weight",
     "--bh-text-body-md-semibold-line-height",
@@ -253,6 +249,7 @@
     "--bh-text-body-sm-medium-line-height",
     "--bh-text-body-sm-regular-font-size",
     "--bh-text-body-sm-regular-font-weight",
+    "--bh-text-body-sm-regular-letter-spacing",
     "--bh-text-body-sm-regular-line-height",
     "--bh-text-body-xs-regular-font-size",
     "--elevation-component-focus-ring"
