@@ -122,7 +122,7 @@
   --bh-pagination-active-border: var(--bh-border-subtle);
   --bh-pagination-active-content: var(--bh-content-on-brand);
   --bh-pagination-caption-content: var(--bh-content-subtle);
-  --bh-pagination-caption-font-weight: var(--bh-text-body-md-regular-font-weight);
+  --bh-pagination-caption-font-weight: var(--bh-text-body-sm-regular-font-weight);
   --bh-pagination-caption-width: 254px;
   --bh-pagination-control-content: var(--bh-content-default);
   --bh-pagination-control-gap: var(--bh-space-lg-10);
@@ -138,13 +138,13 @@
   --bh-pagination-control-text-padding-x: var(--bh-space-md-8);
   --bh-pagination-control-text-rtl-gap: var(--bh-space-xxs-2);
   --bh-pagination-control-text-rtl-padding-x: var(--bh-space-sm-6);
-  --bh-pagination-font-size: var(--bh-text-body-md-medium-font-size);
+  --bh-pagination-font-size: var(--bh-text-body-sm-medium-font-size);
   --bh-pagination-icon-size: var(--bh-icon-size-default);
   --bh-pagination-icon-slot-size: var(--bh-icon-slot-size-default);
   --bh-pagination-item-size: var(--bh-space-6xl-32);
-  --bh-pagination-label-font-weight: var(--bh-text-body-md-medium-font-weight);
-  --bh-pagination-letter-spacing: var(--bh-text-body-md-medium-letter-spacing);
-  --bh-pagination-line-height: var(--bh-text-body-md-medium-line-height);
+  --bh-pagination-label-font-weight: var(--bh-text-body-sm-medium-font-weight);
+  --bh-pagination-letter-spacing: var(--bh-text-body-sm-medium-letter-spacing);
+  --bh-pagination-line-height: var(--bh-text-body-sm-medium-line-height);
   --bh-pagination-numeric-width: 560px;
   --bh-pagination-page-bg: var(--bh-interactive-ghost-default);
   --bh-pagination-page-content: var(--bh-content-subtle);

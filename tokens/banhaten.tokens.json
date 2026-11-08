@@ -8209,7 +8209,7 @@
       },
       "--bh-pagination-caption-font-weight": {
         "type": "alias",
-        "value": "var(--bh-text-body-md-regular-font-weight)"
+        "value": "var(--bh-text-body-sm-regular-font-weight)"
       },
       "--bh-pagination-caption-width": {
         "type": "dimension",
@@ -8273,7 +8273,7 @@
       },
       "--bh-pagination-font-size": {
         "type": "alias",
-        "value": "var(--bh-text-body-md-medium-font-size)"
+        "value": "var(--bh-text-body-sm-medium-font-size)"
       },
       "--bh-pagination-icon-size": {
         "type": "alias",
@@ -8289,15 +8289,15 @@
       },
       "--bh-pagination-label-font-weight": {
         "type": "alias",
-        "value": "var(--bh-text-body-md-medium-font-weight)"
+        "value": "var(--bh-text-body-sm-medium-font-weight)"
       },
       "--bh-pagination-letter-spacing": {
         "type": "alias",
-        "value": "var(--bh-text-body-md-medium-letter-spacing)"
+        "value": "var(--bh-text-body-sm-medium-letter-spacing)"
       },
       "--bh-pagination-line-height": {
         "type": "alias",
-        "value": "var(--bh-text-body-md-medium-line-height)"
+        "value": "var(--bh-text-body-sm-medium-line-height)"
       },
       "--bh-pagination-numeric-width": {
         "type": "dimension",
@@ -9745,7 +9745,7 @@
       },
       "--bh-pagination-caption-font-weight": {
         "type": "alias",
-        "value": "var(--bh-text-body-md-regular-font-weight)"
+        "value": "var(--bh-text-body-sm-regular-font-weight)"
       },
       "--bh-pagination-caption-width": {
         "type": "dimension",
@@ -9809,7 +9809,7 @@
       },
       "--bh-pagination-font-size": {
         "type": "alias",
-        "value": "var(--bh-text-body-md-medium-font-size)"
+        "value": "var(--bh-text-body-sm-medium-font-size)"
       },
       "--bh-pagination-icon-size": {
         "type": "alias",
@@ -9825,15 +9825,15 @@
       },
       "--bh-pagination-label-font-weight": {
         "type": "alias",
-        "value": "var(--bh-text-body-md-medium-font-weight)"
+        "value": "var(--bh-text-body-sm-medium-font-weight)"
       },
       "--bh-pagination-letter-spacing": {
         "type": "alias",
-        "value": "var(--bh-text-body-md-medium-letter-spacing)"
+        "value": "var(--bh-text-body-sm-medium-letter-spacing)"
       },
       "--bh-pagination-line-height": {
         "type": "alias",
-        "value": "var(--bh-text-body-md-medium-line-height)"
+        "value": "var(--bh-text-body-sm-medium-line-height)"
       },
       "--bh-pagination-numeric-width": {
         "type": "dimension",
