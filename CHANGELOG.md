@@ -4,9 +4,15 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 
 ## Unreleased
 
+## 0.8.0 - 2026-11-08
+
 ### Added
 
 - AgentInput `notices` slot with `AgentInputNotice` and `AgentInputNoticeLink`: strips that tuck under the composer's top edge, such as "Get notified when the agent replies" with a Notify button or "Reasoning XL is currently unavailable" with a Learn more link. `tone="muted"` or `"subtle"`, an optional trailing action, and a dismiss button. They match the Agent Input Notices section in the AI (from code) Figma page.
+
+### Fixed
+
+- Button Group hides the dividers on both sides of the selected item.
 
 ## 0.7.0 - 2026-11-02
 
