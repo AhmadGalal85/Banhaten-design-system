@@ -14,10 +14,10 @@
   overflow-y: hidden;
   color: var(--breadcrumbs-color);
   font-family: var(--bh-font-family);
-  font-size: var(--bh-text-body-md-font-size);
+  font-size: var(--bh-text-body-sm-regular-font-size);
   font-weight: var(--bh-font-weight-medium);
   letter-spacing: var(--bh-text-base-letter-spacing);
-  line-height: var(--bh-text-body-md-line-height);
+  line-height: var(--bh-text-body-sm-regular-line-height);
 }
 
 .ds-breadcrumbs--sm {

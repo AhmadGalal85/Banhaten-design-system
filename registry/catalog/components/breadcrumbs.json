@@ -82,11 +82,11 @@
     "--bh-space-xxxs-1",
     "--bh-text-base-letter-spacing",
     "--bh-text-body-2xs-regular-line-height",
-    "--bh-text-body-md-font-size",
-    "--bh-text-body-md-line-height",
     "--bh-text-body-sm-medium-font-size",
     "--bh-text-body-sm-medium-font-weight",
     "--bh-text-body-sm-medium-letter-spacing",
-    "--bh-text-body-sm-medium-line-height"
+    "--bh-text-body-sm-medium-line-height",
+    "--bh-text-body-sm-regular-font-size",
+    "--bh-text-body-sm-regular-line-height"
   ]
 }
