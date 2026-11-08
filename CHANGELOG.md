@@ -14,6 +14,10 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 
 - Button Group hides the dividers on both sides of the selected item.
 
+### Known issues
+
+- Warning Alert descriptions can fail the automated browser text-contrast check. This behavior predates 0.8.0; this release does not change Alert colors. Contrast remediation requires a reviewed design decision under the release policy.
+
 ## 0.7.0 - 2026-11-02
 
 ### Added
