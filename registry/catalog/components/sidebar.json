@@ -78,7 +78,7 @@
     "size": {
       "type": "\"default\" | \"comfortable\"",
       "default": "default",
-      "description": "Set on SidebarProvider. comfortable uses 40px rows 8px apart with body-md labels, 16px shell padding, a 24px section gap, a heading-md brand, and 20px group labels; the collapsed rail is unchanged."
+      "description": "Set on SidebarProvider. comfortable uses 40px rows 8px apart with body-sm labels, 16px shell padding, a 24px section gap, a heading-md brand, and 20px group labels; the collapsed rail is unchanged."
     },
     "subtitle": {
       "type": "React.ReactNode",
@@ -118,7 +118,7 @@
     "variant": {
       "type": "SidebarMenuButtonVariant | SidebarWorkspaceVariant | \"default\" | \"supporting-text\" | \"card\"",
       "default": "part-specific",
-      "description": "Selects default/avatar/nested menu rows, action/card workspace headers, or default/supporting-text/card footers on the part that owns it. The card footer is an inset bg-subtle block with a body-md name and body-sm role and no avatar or chevron unless passed."
+      "description": "Selects default/avatar/nested menu rows, action/card workspace headers, or default/supporting-text/card footers on the part that owns it. The card footer is an inset bg-subtle block with a body-sm medium name and body-sm role and no avatar or chevron unless passed."
     },
     "active": {
       "type": "boolean",
@@ -187,7 +187,7 @@
   ],
   "features": [
     "280px expanded and 48px collapsed shells",
-    "comfortable size with 40px rows, 8px row gap, and body-md labels",
+    "comfortable size with 40px rows, 8px row gap, and body-sm labels",
     "controlled collapse",
     "uncontrolled collapse",
     "brand header with search and collapse actions",
@@ -299,13 +299,6 @@
     "--bh-text-body-3xs-semibold-font-weight",
     "--bh-text-body-3xs-semibold-letter-spacing",
     "--bh-text-body-3xs-semibold-line-height",
-    "--bh-text-body-md-medium-font-size",
-    "--bh-text-body-md-medium-font-weight",
-    "--bh-text-body-md-medium-letter-spacing",
-    "--bh-text-body-md-medium-line-height",
-    "--bh-text-body-md-regular-font-size",
-    "--bh-text-body-md-regular-letter-spacing",
-    "--bh-text-body-md-regular-line-height",
     "--bh-text-body-sm-medium-font-size",
     "--bh-text-body-sm-medium-font-weight",
     "--bh-text-body-sm-medium-letter-spacing",
