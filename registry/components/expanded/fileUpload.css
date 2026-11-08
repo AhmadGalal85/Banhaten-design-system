@@ -107,9 +107,9 @@
 .ds-file-upload__title {
   margin: 0;
   color: var(--bh-content-default);
-  font-size: var(--bh-text-body-md-medium-font-size);
+  font-size: var(--bh-text-body-sm-medium-font-size);
   font-weight: var(--bh-font-weight-medium);
-  line-height: var(--bh-text-body-md-medium-line-height);
+  line-height: var(--bh-text-body-sm-medium-line-height);
 }
 
 .ds-file-upload--button .ds-file-upload__title {
@@ -140,9 +140,9 @@
 
 .ds-file-upload__helper {
   color: var(--bh-content-subtle);
-  font-size: var(--bh-text-body-md-regular-font-size);
+  font-size: var(--bh-text-body-sm-regular-font-size);
   font-weight: var(--bh-font-weight-regular);
-  line-height: var(--bh-text-body-md-regular-line-height);
+  line-height: var(--bh-text-body-sm-regular-line-height);
 }
 
 .ds-file-upload__button {
@@ -283,9 +283,9 @@
   min-width: 0;
   overflow: hidden;
   color: var(--bh-content-default);
-  font-size: var(--bh-text-body-md-medium-font-size);
+  font-size: var(--bh-text-body-sm-medium-font-size);
   font-weight: var(--bh-font-weight-medium);
-  line-height: var(--bh-text-body-md-medium-line-height);
+  line-height: var(--bh-text-body-sm-medium-line-height);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -387,9 +387,9 @@
   padding: 0;
   color: var(--bh-content-danger-default);
   font: inherit;
-  font-size: var(--bh-text-body-md-medium-font-size);
+  font-size: var(--bh-text-body-sm-medium-font-size);
   font-weight: var(--bh-font-weight-medium);
-  line-height: var(--bh-text-body-md-medium-line-height);
+  line-height: var(--bh-text-body-sm-medium-line-height);
   text-decoration-line: underline;
   text-underline-offset: var(--bh-underline-offset-default);
   cursor: pointer;
