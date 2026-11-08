@@ -85,7 +85,7 @@ const inputOtpSlot = cva("shrink-0", {
 const inputOtpControl = cva(
   [
     "h-full w-full flex-none min-w-[var(--bh-space-none)] p-[var(--bh-space-none)] text-center",
-    "font-[var(--bh-text-body-md-medium-font-weight)] caret-[var(--bh-content-default)]",
+    "font-[var(--bh-text-body-sm-medium-font-weight)] caret-[var(--bh-content-default)]",
     "selection:bg-[var(--bh-bg-brand-soft)]",
   ]
 )
