@@ -1,0 +1,13 @@
+{
+  "updatedUtc": "2026-11-08T09:25:08.097998+00:00",
+  "totalStyles": 500,
+  "totalImages": 3000,
+  "renderedImages": 1600,
+  "importedImages": 1596,
+  "completeRenderedStyles": 266,
+  "completeImportedStyles": 265,
+  "nextIndividualImage": 1608,
+  "executionMode": "single prompts with --relax",
+  "first200Complete": true,
+  "requiredBreakCompleted": true
+}
