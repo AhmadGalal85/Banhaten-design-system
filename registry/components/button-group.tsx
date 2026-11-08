@@ -53,8 +53,8 @@ const buttonGroupItemVariants = cva(
     variants: {
       size: {
         md: "h-[var(--bh-button-group-md-height)] gap-[var(--bh-button-group-md-gap)]",
-        sm: "h-[var(--bh-button-group-sm-height)] gap-[var(--bh-button-group-sm-gap)]",
-        xs: "h-[var(--bh-button-group-xs-height)] gap-[var(--bh-button-group-xs-gap)]",
+        sm: "h-[var(--bh-button-group-sm-height)] text-[length:var(--bh-text-button-sm-font-size)] leading-[var(--bh-text-button-sm-line-height)] tracking-[var(--bh-text-button-sm-letter-spacing)] gap-[var(--bh-button-group-sm-gap)]",
+        xs: "h-[var(--bh-button-group-xs-height)] text-[length:var(--bh-text-button-sm-font-size)] leading-[var(--bh-text-button-sm-line-height)] tracking-[var(--bh-text-button-sm-letter-spacing)] gap-[var(--bh-button-group-xs-gap)]",
       },
       mode: {
         default: "",
