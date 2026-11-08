@@ -435,6 +435,16 @@
     line-height: var(--bh-text-body-sm-semibold-line-height);
   }
 
+  .bh-text-body-sm-underline {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-body-sm-underline-font-size);
+    font-weight: var(--bh-text-body-sm-underline-font-weight);
+    letter-spacing: var(--bh-text-body-sm-underline-letter-spacing);
+    line-height: var(--bh-text-body-sm-underline-line-height);
+    text-decoration-line: underline;
+    text-underline-offset: var(--bh-underline-offset-default);
+  }
+
   .bh-text-body-sm-medium {
     font-family: var(--bh-font-family);
     font-size: var(--bh-text-body-sm-medium-font-size);

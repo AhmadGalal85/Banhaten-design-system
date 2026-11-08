@@ -1075,6 +1075,10 @@
   --bh-text-body-sm-semibold-font-weight: var(--bh-font-weight-semibold);
   --bh-text-body-sm-semibold-letter-spacing: 0px;
   --bh-text-body-sm-semibold-line-height: 20px;
+  --bh-text-body-sm-underline-font-size: 14px;
+  --bh-text-body-sm-underline-font-weight: var(--bh-font-weight-medium);
+  --bh-text-body-sm-underline-letter-spacing: 0px;
+  --bh-text-body-sm-underline-line-height: 20px;
   --bh-text-body-xl-medium-font-size: 20px;
   --bh-text-body-xl-medium-font-weight: var(--bh-font-weight-medium);
   --bh-text-body-xl-medium-letter-spacing: 0px;
@@ -2940,6 +2944,16 @@
     font-weight: var(--bh-text-body-sm-semibold-font-weight);
     letter-spacing: var(--bh-text-body-sm-semibold-letter-spacing);
     line-height: var(--bh-text-body-sm-semibold-line-height);
+  }
+
+  .bh-text-body-sm-underline {
+    font-family: var(--bh-font-family);
+    font-size: var(--bh-text-body-sm-underline-font-size);
+    font-weight: var(--bh-text-body-sm-underline-font-weight);
+    letter-spacing: var(--bh-text-body-sm-underline-letter-spacing);
+    line-height: var(--bh-text-body-sm-underline-line-height);
+    text-decoration-line: underline;
+    text-underline-offset: var(--bh-underline-offset-default);
   }
 
   .bh-text-body-sm-medium {

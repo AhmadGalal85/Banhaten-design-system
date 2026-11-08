@@ -337,6 +337,22 @@
       "type": "dimension",
       "value": "20px"
     },
+    "--bh-text-body-sm-underline-font-size": {
+      "type": "dimension",
+      "value": "14px"
+    },
+    "--bh-text-body-sm-underline-font-weight": {
+      "type": "alias",
+      "value": "var(--bh-font-weight-medium)"
+    },
+    "--bh-text-body-sm-underline-letter-spacing": {
+      "type": "dimension",
+      "value": "0px"
+    },
+    "--bh-text-body-sm-underline-line-height": {
+      "type": "dimension",
+      "value": "20px"
+    },
     "--bh-text-body-xl-medium-font-size": {
       "type": "dimension",
       "value": "20px"
