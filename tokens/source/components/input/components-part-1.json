@@ -43,7 +43,7 @@
     },
     "--bh-input-leading-symbol-font-size": {
       "type": "dimension",
-      "value": "15px"
+      "value": "14px"
     },
     "--bh-input-comfortable-height": {
       "type": "alias",

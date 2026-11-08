@@ -685,7 +685,7 @@
   --bh-input-inline-gap: var(--bh-space-xs-4);
   --bh-input-inline-tags-gap: var(--bh-space-sm-6);
   --bh-input-label-gap: var(--bh-space-sm-6);
-  --bh-input-leading-symbol-font-size: 15px;
+  --bh-input-leading-symbol-font-size: 14px;
   --bh-input-lg-height: var(--bh-button-sm-height);
   --bh-input-lg-padding-x: var(--bh-space-lg-10);
   --bh-input-md-height: var(--bh-space-6xl-32);
