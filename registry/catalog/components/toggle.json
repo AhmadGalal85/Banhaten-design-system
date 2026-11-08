@@ -41,7 +41,7 @@
     "inheritsDirection": true,
     "controlPlacement": "ToggleField uses start/end control placement so the switch and text order mirror in RTL.",
     "handleMotion": "The thumb translates with logical direction, so checked state moves to the visual end edge in LTR and RTL.",
-    "textDirection": "Labels and descriptions use dir=\"auto\" with tokenized body-md/body-xs typography."
+    "textDirection": "Labels and descriptions use dir=\"auto\" with tokenized body-sm/body-xs typography."
   },
   "files": [
     {
@@ -78,11 +78,11 @@
     "--bh-space-sm-6",
     "--bh-space-xl-12",
     "--bh-space-xxs-2",
-    "--bh-text-body-md-medium-font-weight",
-    "--bh-text-body-md-regular-font-size",
-    "--bh-text-body-md-regular-font-weight",
-    "--bh-text-body-md-regular-letter-spacing",
-    "--bh-text-body-md-regular-line-height",
+    "--bh-text-body-sm-medium-font-weight",
+    "--bh-text-body-sm-regular-font-size",
+    "--bh-text-body-sm-regular-font-weight",
+    "--bh-text-body-sm-regular-letter-spacing",
+    "--bh-text-body-sm-regular-line-height",
     "--bh-text-body-xs-regular-font-size",
     "--bh-text-body-xs-regular-font-weight",
     "--bh-text-body-xs-regular-letter-spacing",

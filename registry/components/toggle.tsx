@@ -177,10 +177,10 @@ const ToggleField = React.forwardRef<HTMLDivElement, ToggleFieldProps>(
           htmlFor={toggleId}
           id={labelId}
           className={cn(
-            "w-full min-w-0 cursor-pointer break-words text-[length:var(--bh-text-body-md-regular-font-size)] leading-[var(--bh-text-body-md-regular-line-height)] tracking-[var(--bh-text-body-md-regular-letter-spacing)] text-[var(--bh-content-default)] group-data-[disabled=true]/toggle-field:cursor-not-allowed group-data-[disabled=true]/toggle-field:text-[var(--bh-content-disabled)]",
+            "w-full min-w-0 cursor-pointer break-words text-[length:var(--bh-text-body-sm-regular-font-size)] leading-[var(--bh-text-body-sm-regular-line-height)] tracking-[var(--bh-text-body-sm-regular-letter-spacing)] text-[var(--bh-content-default)] group-data-[disabled=true]/toggle-field:cursor-not-allowed group-data-[disabled=true]/toggle-field:text-[var(--bh-content-disabled)]",
             description
-              ? "font-[var(--bh-text-body-md-medium-font-weight)]"
-              : "font-[var(--bh-text-body-md-regular-font-weight)]"
+              ? "font-[var(--bh-text-body-sm-medium-font-weight)]"
+              : "font-[var(--bh-text-body-sm-regular-font-weight)]"
           )}
         >
           {label}
