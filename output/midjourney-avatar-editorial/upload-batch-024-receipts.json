@@ -1,0 +1,92 @@
+[
+  {
+    "job": "39d577f0-e251-4c0d-ab94-35e2c317c65e",
+    "style": 51,
+    "kind": "avatar-38",
+    "nodeId": "6903:3483",
+    "circleId": "6903:3485",
+    "receipt": {
+      "success": true,
+      "imageHash": "7e6f2467c9af8f66bb8a61f3bafb5c29e6a47b5c",
+      "sizeBytes": 429552,
+      "contentType": "image/png",
+      "placedOnNodeId": "6903:3483"
+    },
+    "success": true
+  },
+  {
+    "job": "34e8146e-12ee-43dc-b289-0c9acd80e3b2",
+    "style": 51,
+    "kind": "avatar-22",
+    "nodeId": "6903:3491",
+    "circleId": "6903:3493",
+    "receipt": {
+      "success": true,
+      "imageHash": "b4db84b492135c95c6c374263d31cde7c066cc15",
+      "sizeBytes": 401186,
+      "contentType": "image/png",
+      "placedOnNodeId": "6903:3491"
+    },
+    "success": true
+  },
+  {
+    "job": "980b7fd9-5a95-489a-926a-52a58dd449b2",
+    "style": 51,
+    "kind": "avatar-30",
+    "nodeId": "6903:3487",
+    "circleId": "6903:3489",
+    "receipt": {
+      "success": true,
+      "imageHash": "638957336faae346bdcc3b6e4afc81bf2bdf33a9",
+      "sizeBytes": 326035,
+      "contentType": "image/png",
+      "placedOnNodeId": "6903:3487"
+    },
+    "success": true
+  },
+  {
+    "job": "fc5720cd-4b24-4e59-9c77-1a7b3923c3d4",
+    "style": 51,
+    "kind": "editorial-landscape",
+    "nodeId": "6903:3500",
+    "circleId": null,
+    "receipt": {
+      "success": true,
+      "imageHash": "74896ccc11f8772f84a39e0e10465de185a1028e",
+      "sizeBytes": 429128,
+      "contentType": "image/png",
+      "placedOnNodeId": "6903:3500"
+    },
+    "success": true
+  },
+  {
+    "job": "047dab19-4aad-421c-b9fb-e30ac00e7372",
+    "style": 51,
+    "kind": "editorial-architecture",
+    "nodeId": "6903:3503",
+    "circleId": null,
+    "receipt": {
+      "success": true,
+      "imageHash": "da6a0217cf58a83d649fb115c51737679742c935",
+      "sizeBytes": 945203,
+      "contentType": "image/png",
+      "placedOnNodeId": "6903:3503"
+    },
+    "success": true
+  },
+  {
+    "job": "f43f0295-2228-465f-b01a-dfcef1d78fc0",
+    "style": 51,
+    "kind": "editorial-workspace",
+    "nodeId": "6903:3497",
+    "circleId": null,
+    "receipt": {
+      "success": true,
+      "imageHash": "360dd090d5fbc709400643e3c515f52f2e23c8b7",
+      "sizeBytes": 386092,
+      "contentType": "image/png",
+      "placedOnNodeId": "6903:3497"
+    },
+    "success": true
+  }
+]

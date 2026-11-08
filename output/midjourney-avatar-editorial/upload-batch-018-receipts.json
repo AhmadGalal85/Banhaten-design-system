@@ -1,0 +1,902 @@
+[
+  {
+    "job": "33d3a642-5db9-413d-b76a-872af2a0b3a3",
+    "style": 196,
+    "kind": "avatar-38",
+    "nodeId": "6920:6591",
+    "circleId": "6920:6593",
+    "receipt": {
+      "success": true,
+      "imageHash": "0081bf84dd2b7ba001292671d911d99a3eb0cc45",
+      "sizeBytes": 134056,
+      "contentType": "image/png",
+      "placedOnNodeId": "6920:6591"
+    },
+    "success": true
+  },
+  {
+    "job": "8d7d144b-2a50-40e8-9542-50d6002a2779",
+    "style": 195,
+    "kind": "avatar-22",
+    "nodeId": "6920:6571",
+    "circleId": "6920:6573",
+    "receipt": {
+      "success": true,
+      "imageHash": "7474e8e7c83df10eb30bbbe34cd563fece5fadb3",
+      "sizeBytes": 365878,
+      "contentType": "image/png",
+      "placedOnNodeId": "6920:6571"
+    },
+    "success": true
+  },
+  {
+    "job": "b476d529-1c0e-4bdb-9b71-dcf8788ab8b4",
+    "style": 195,
+    "kind": "avatar-30",
+    "nodeId": "6920:6567",
+    "circleId": "6920:6569",
+    "receipt": {
+      "success": true,
+      "imageHash": "b7583c620511530088752b105769217a13f015f7",
+      "sizeBytes": 365009,
+      "contentType": "image/png",
+      "placedOnNodeId": "6920:6567"
+    },
+    "success": true
+  },
+  {
+    "job": "0d506942-35e3-46d5-8224-76013aea50b3",
+    "style": 194,
+    "kind": "editorial-architecture",
+    "nodeId": "6920:6555",
+    "circleId": null,
+    "receipt": {
+      "success": true,
+      "imageHash": "13cef88e9935a2233991ebf36eedd47f49fb6a38",
+      "sizeBytes": 966029,
+      "contentType": "image/png",
+      "placedOnNodeId": "6920:6555"
+    },
+    "success": true
+  },
+  {
+    "job": "8999d49e-fa41-45d1-b0e6-5638063c0021",
+    "style": 197,
+    "kind": "avatar-38",
+    "nodeId": "6920:6619",
+    "circleId": "6920:6621",
+    "receipt": {
+      "success": true,
+      "imageHash": "2b6b047efe8f48673670b383af03d35abede2544",
+      "sizeBytes": 744425,
+      "contentType": "image/png",
+      "placedOnNodeId": "6920:6619"
+    },
+    "success": true
+  },
+  {
+    "job": "8fb63cc1-b80e-40ee-980c-55503f9083cc",
+    "style": 200,
+    "kind": "editorial-landscape",
+    "nodeId": "6920:6720",
+    "circleId": null,
+    "receipt": {
+      "success": true,
+      "imageHash": "e1b73658728575455134c2a8fc991ae8b3192492",
+      "sizeBytes": 936644,
+      "contentType": "image/png",
+      "placedOnNodeId": "6920:6720"
+    },
+    "success": true
+  },
+  {
+    "job": "5cc20b06-6911-4c98-bb3e-fd6fe169d898",
+    "style": 194,
+    "kind": "editorial-landscape",
+    "nodeId": "6920:6552",
+    "circleId": null,
+    "receipt": {
+      "success": true,
+      "imageHash": "471930b7aef70563ed126e86cab6ec1548cf2942",
+      "sizeBytes": 894300,
+      "contentType": "image/png",
+      "placedOnNodeId": "6920:6552"
+    },
+    "success": true
+  },
+  {
+    "job": "1a379e8c-daba-4b05-b01d-fc8b6c81788b",
+    "style": 195,
+    "kind": "editorial-workspace",
+    "nodeId": "6920:6577",
+    "circleId": null,
+    "receipt": {
+      "success": true,
+      "imageHash": "4a5d49853959e920206f6888b7eb3e48c103da93",
+      "sizeBytes": 991289,
+      "contentType": "image/png",
+      "placedOnNodeId": "6920:6577"
+    },
+    "success": true
+  },
+  {
+    "job": "3eafde99-0eb2-4228-a64c-0336ffa97df7",
+    "style": 194,
+    "kind": "editorial-workspace",
+    "nodeId": "6920:6549",
+    "circleId": null,
+    "receipt": {
+      "success": true,
+      "imageHash": "d1a912f508d36b49843e018241e9caab61864259",
+      "sizeBytes": 370125,
+      "contentType": "image/png",
+      "placedOnNodeId": "6920:6549"
+    },
+    "success": true
+  },
+  {
+    "job": "fb6692d2-8e47-4e27-a03b-7f817f58a8e1",
+    "style": 194,
+    "kind": "avatar-30",
+    "nodeId": "6920:6539",
+    "circleId": "6920:6541",
+    "receipt": {
+      "success": true,
+      "imageHash": "f9e6aa2bf0964cd44c79f753e708ab726df4c390",
+      "sizeBytes": 268044,
+      "contentType": "image/png",
+      "placedOnNodeId": "6920:6539"
+    },
+    "success": true
+  },
+  {
+    "job": "d1773336-97f9-4f54-a980-b3086ba8f0e2",
+    "style": 194,
+    "kind": "avatar-22",
+    "nodeId": "6920:6543",
+    "circleId": "6920:6545",
+    "receipt": {
+      "success": true,
+      "imageHash": "0973d79ef6e5ece17cd92858eb0917beaa3d19eb",
+      "sizeBytes": 237987,
+      "contentType": "image/png",
+      "placedOnNodeId": "6920:6543"
+    },
+    "success": true
+  },
+  {
+    "job": "92ea68f2-327e-4923-b473-6ae87ad01a13",
+    "style": 196,
+    "kind": "editorial-landscape",
+    "nodeId": "6920:6608",
+    "circleId": null,
+    "receipt": {
+      "success": true,
+      "imageHash": "b27505ef46185be729dff28f22f7d0f2a10b3747",
+      "sizeBytes": 471050,
+      "contentType": "image/png",
+      "placedOnNodeId": "6920:6608"
+    },
+    "success": true
+  },
+  {
+    "job": "58b0cb83-8b17-44da-ae2f-4519bca43e1b",
+    "style": 193,
+    "kind": "editorial-workspace",
+    "nodeId": "6920:6521",
+    "circleId": null,
+    "receipt": {
+      "success": true,
+      "imageHash": "d351a60e6ce11b9666d83ceaa4d2721643977009",
+      "sizeBytes": 674348,
+      "contentType": "image/png",
+      "placedOnNodeId": "6920:6521"
+    },
+    "success": true
+  },
+  {
+    "job": "98583536-f5be-41f7-9cd9-3eeadc2fe5e3",
+    "style": 193,
+    "kind": "avatar-30",
+    "nodeId": "6920:6511",
+    "circleId": "6920:6513",
+    "receipt": {
+      "success": true,
+      "imageHash": "2ce1cc8c4948aff3b47959401e70c2449a77f407",
+      "sizeBytes": 261113,
+      "contentType": "image/png",
+      "placedOnNodeId": "6920:6511"
+    },
+    "success": true
+  },
+  {
+    "job": "5a0e3a92-a89d-4c65-b14d-8f370b872f8c",
+    "style": 193,
+    "kind": "editorial-architecture",
+    "nodeId": "6920:6527",
+    "circleId": null,
+    "receipt": {
+      "success": true,
+      "imageHash": "048d2e21daf80e91b0a8f11f2ec006f6b3be881d",
+      "sizeBytes": 889758,
+      "contentType": "image/png",
+      "placedOnNodeId": "6920:6527"
+    },
+    "success": true
+  },
+  {
+    "job": "05690989-4111-4030-9699-3e416644d7ef",
+    "style": 193,
+    "kind": "avatar-22",
+    "nodeId": "6920:6515",
+    "circleId": "6920:6517",
+    "receipt": {
+      "success": true,
+      "imageHash": "615c05f6c3c1a57e0095866d0164b0714e911beb",
+      "sizeBytes": 291178,
+      "contentType": "image/png",
+      "placedOnNodeId": "6920:6515"
+    },
+    "success": true
+  },
+  {
+    "job": "8f3c5ac1-4d93-4950-a864-d79dbd5040e3",
+    "style": 193,
+    "kind": "avatar-38",
+    "nodeId": "6920:6507",
+    "circleId": "6920:6509",
+    "receipt": {
+      "success": true,
+      "imageHash": "3b3ea9b23447cfeaabeb2c900afd706a739fefb2",
+      "sizeBytes": 314897,
+      "contentType": "image/png",
+      "placedOnNodeId": "6920:6507"
+    },
+    "success": true
+  },
+  {
+    "job": "4bf694ab-6f90-4fca-be27-18182964dd77",
+    "style": 192,
+    "kind": "editorial-landscape",
+    "nodeId": "6920:6496",
+    "circleId": null,
+    "receipt": {
+      "success": true,
+      "imageHash": "5a5f90970f50b22fbda89a39d9b10dd771a436a3",
+      "sizeBytes": 1207436,
+      "contentType": "image/png",
+      "placedOnNodeId": "6920:6496"
+    },
+    "success": true
+  },
+  {
+    "job": "4d58b836-f764-4d3b-8857-531946b57f6d",
+    "style": 192,
+    "kind": "editorial-architecture",
+    "nodeId": "6920:6499",
+    "circleId": null,
+    "receipt": {
+      "success": true,
+      "imageHash": "8226e70b817848a588b6467b36cb53570463c238",
+      "sizeBytes": 1452323,
+      "contentType": "image/png",
+      "placedOnNodeId": "6920:6499"
+    },
+    "success": true
+  },
+  {
+    "job": "59102823-e8b4-4379-872d-6dedd106cfbd",
+    "style": 192,
+    "kind": "avatar-22",
+    "nodeId": "6920:6487",
+    "circleId": "6920:6489",
+    "receipt": {
+      "success": true,
+      "imageHash": "65246d9f5bc2a47544265b1c459b28d25836be2d",
+      "sizeBytes": 370002,
+      "contentType": "image/png",
+      "placedOnNodeId": "6920:6487"
+    },
+    "success": true
+  },
+  {
+    "job": "87b1c7bf-90b3-4283-8fad-8fa2adb0d9ef",
+    "style": 192,
+    "kind": "editorial-workspace",
+    "nodeId": "6920:6493",
+    "circleId": null,
+    "receipt": {
+      "success": true,
+      "imageHash": "132df394de92ee17cc561d3c781d793414455cd8",
+      "sizeBytes": 717094,
+      "contentType": "image/png",
+      "placedOnNodeId": "6920:6493"
+    },
+    "success": true
+  },
+  {
+    "job": "1de9c896-1c24-4089-b2a3-1ee76f1d52c4",
+    "style": 192,
+    "kind": "avatar-30",
+    "nodeId": "6920:6483",
+    "circleId": "6920:6485",
+    "receipt": {
+      "success": true,
+      "imageHash": "9bdbdf642aede368bff2765669c0e7997360e17d",
+      "sizeBytes": 423327,
+      "contentType": "image/png",
+      "placedOnNodeId": "6920:6483"
+    },
+    "success": true
+  },
+  {
+    "job": "82d9c5e9-2c53-4697-9786-7ab86ec56d3a",
+    "style": 195,
+    "kind": "editorial-landscape",
+    "nodeId": "6920:6580",
+    "circleId": null,
+    "receipt": {
+      "success": true,
+      "imageHash": "b5cb40dc3f9daa2c3dfde0e1dde60d9d21804726",
+      "sizeBytes": 758004,
+      "contentType": "image/png",
+      "placedOnNodeId": "6920:6580"
+    },
+    "success": true
+  },
+  {
+    "job": "16f531bf-5617-4d2a-880d-855e96a30591",
+    "style": 193,
+    "kind": "editorial-landscape",
+    "nodeId": "6920:6524",
+    "circleId": null,
+    "receipt": {
+      "success": true,
+      "imageHash": "e30cab208ffbbb796a671bab4bda415331cf3294",
+      "sizeBytes": 723850,
+      "contentType": "image/png",
+      "placedOnNodeId": "6920:6524"
+    },
+    "success": true
+  },
+  {
+    "job": "7ca04868-068a-479c-9f8f-e6b91aa023ac",
+    "style": 192,
+    "kind": "avatar-38",
+    "nodeId": "6920:6479",
+    "circleId": "6920:6481",
+    "receipt": {
+      "success": true,
+      "imageHash": "3fa053de5d87825da3764831a5ae80068a69752d",
+      "sizeBytes": 335322,
+      "contentType": "image/png",
+      "placedOnNodeId": "6920:6479"
+    },
+    "success": true
+  },
+  {
+    "job": "761358c0-603c-4bc6-8fa9-6139bb355e85",
+    "style": 195,
+    "kind": "avatar-38",
+    "nodeId": "6920:6563",
+    "circleId": "6920:6565",
+    "receipt": {
+      "success": true,
+      "imageHash": "d2abd3cb1b732b7c4b9134564fa08d9925d77c7d",
+      "sizeBytes": 254597,
+      "contentType": "image/png",
+      "placedOnNodeId": "6920:6563"
+    },
+    "success": true
+  },
+  {
+    "job": "23a2b77b-bd68-402d-bf97-21146a3fa89e",
+    "style": 194,
+    "kind": "avatar-38",
+    "nodeId": "6920:6535",
+    "circleId": "6920:6537",
+    "receipt": {
+      "success": true,
+      "imageHash": "9cd7b1def523a826613f1bdd2bff43a23773f1e4",
+      "sizeBytes": 211414,
+      "contentType": "image/png",
+      "placedOnNodeId": "6920:6535"
+    },
+    "success": true
+  },
+  {
+    "job": "d6f382af-f868-47d9-a9de-e1f01f8bca7b",
+    "style": 191,
+    "kind": "editorial-architecture",
+    "nodeId": "6920:6471",
+    "circleId": null,
+    "receipt": {
+      "success": true,
+      "imageHash": "81ffe450c8732f0676ec8c116581c68edb0a5d78",
+      "sizeBytes": 784874,
+      "contentType": "image/png",
+      "placedOnNodeId": "6920:6471"
+    },
+    "success": true
+  },
+  {
+    "job": "90c473e3-0055-4c89-ad1d-a6996eb5eecd",
+    "style": 191,
+    "kind": "avatar-22",
+    "nodeId": "6920:6459",
+    "circleId": "6920:6461",
+    "receipt": {
+      "success": true,
+      "imageHash": "a0d6a2012c44a35b7e4322bd5173f09d582bff9f",
+      "sizeBytes": 330843,
+      "contentType": "image/png",
+      "placedOnNodeId": "6920:6459"
+    },
+    "success": true
+  },
+  {
+    "job": "f21cd97e-32b1-4191-9bf6-445090d1dd96",
+    "style": 191,
+    "kind": "editorial-landscape",
+    "nodeId": "6920:6468",
+    "circleId": null,
+    "receipt": {
+      "success": true,
+      "imageHash": "df480da8dfa3742652868561b308975029abb59e",
+      "sizeBytes": 681172,
+      "contentType": "image/png",
+      "placedOnNodeId": "6920:6468"
+    },
+    "success": true
+  },
+  {
+    "job": "d70e0afa-69bd-4104-b99f-a27068e610b5",
+    "style": 191,
+    "kind": "avatar-30",
+    "nodeId": "6920:6455",
+    "circleId": "6920:6457",
+    "receipt": {
+      "success": true,
+      "imageHash": "7fa5aea7ac6ac848720d62d4a4696c5d09cd14bb",
+      "sizeBytes": 256683,
+      "contentType": "image/png",
+      "placedOnNodeId": "6920:6455"
+    },
+    "success": true
+  },
+  {
+    "job": "3cba9dd7-3816-4802-b987-9a862225cf65",
+    "style": 191,
+    "kind": "avatar-38",
+    "nodeId": "6920:6451",
+    "circleId": "6920:6453",
+    "receipt": {
+      "success": true,
+      "imageHash": "2867517b98c92cf72a27bde2d8a046b352023ed8",
+      "sizeBytes": 340501,
+      "contentType": "image/png",
+      "placedOnNodeId": "6920:6451"
+    },
+    "success": true
+  },
+  {
+    "job": "97bf0854-3431-479e-aced-2bdf9171f4f5",
+    "style": 191,
+    "kind": "editorial-workspace",
+    "nodeId": "6920:6465",
+    "circleId": null,
+    "receipt": {
+      "success": true,
+      "imageHash": "95a19ae1845bd45d9f5f9aa071b859c04b3d049b",
+      "sizeBytes": 511068,
+      "contentType": "image/png",
+      "placedOnNodeId": "6920:6465"
+    },
+    "success": true
+  },
+  {
+    "job": "a946bead-f4f6-49a9-80cc-126ffcbc7593",
+    "style": 190,
+    "kind": "editorial-architecture",
+    "nodeId": "6920:6443",
+    "circleId": null,
+    "receipt": {
+      "success": true,
+      "imageHash": "cff0889939312f7f16656e3d43c12a49d971b101",
+      "sizeBytes": 822932,
+      "contentType": "image/png",
+      "placedOnNodeId": "6920:6443"
+    },
+    "success": true
+  },
+  {
+    "job": "067f4889-d623-47c3-88bc-8fc74ecbbe9d",
+    "style": 190,
+    "kind": "avatar-22",
+    "nodeId": "6920:6431",
+    "circleId": "6920:6433",
+    "receipt": {
+      "success": true,
+      "imageHash": "75b69608a213a2a9858c5b86b93bb7fa896a14e1",
+      "sizeBytes": 193283,
+      "contentType": "image/png",
+      "placedOnNodeId": "6920:6431"
+    },
+    "success": true
+  },
+  {
+    "job": "082dafcf-7145-4b52-9f04-328c340d2233",
+    "style": 189,
+    "kind": "editorial-landscape",
+    "nodeId": "6920:6412",
+    "circleId": null,
+    "receipt": {
+      "success": true,
+      "imageHash": "53811d90d683252373fbe8ca8cc513c73df32a95",
+      "sizeBytes": 775827,
+      "contentType": "image/png",
+      "placedOnNodeId": "6920:6412"
+    },
+    "success": true
+  },
+  {
+    "job": "67a8d288-5319-4905-9936-c2470a386e4a",
+    "style": 190,
+    "kind": "avatar-30",
+    "nodeId": "6920:6427",
+    "circleId": "6920:6429",
+    "receipt": {
+      "success": true,
+      "imageHash": "d2b65be6402f876754ce882bc5f32b96d5173e05",
+      "sizeBytes": 233195,
+      "contentType": "image/png",
+      "placedOnNodeId": "6920:6427"
+    },
+    "success": true
+  },
+  {
+    "job": "9e068afe-8346-4231-b705-db3a6e8afa73",
+    "style": 189,
+    "kind": "editorial-architecture",
+    "nodeId": "6920:6415",
+    "circleId": null,
+    "receipt": {
+      "success": true,
+      "imageHash": "2fe63a5444b5bc37b50cc5587e5a1a09fd06185b",
+      "sizeBytes": 988960,
+      "contentType": "image/png",
+      "placedOnNodeId": "6920:6415"
+    },
+    "success": true
+  },
+  {
+    "job": "a4a5511d-5f8b-4de2-9429-d944ea958a22",
+    "style": 186,
+    "kind": "avatar-30",
+    "nodeId": "6920:6315",
+    "circleId": "6920:6317",
+    "receipt": {
+      "success": true,
+      "imageHash": "b8e76d7cfb00f702fdbdfb3ea4b37b1aa839027e",
+      "sizeBytes": 447924,
+      "contentType": "image/png",
+      "placedOnNodeId": "6920:6315"
+    },
+    "success": true
+  },
+  {
+    "job": "c0cdb312-c046-4e07-9668-75298b672b14",
+    "style": 185,
+    "kind": "editorial-architecture",
+    "nodeId": "6920:6303",
+    "circleId": null,
+    "receipt": {
+      "success": true,
+      "imageHash": "edfa2ce8e47ddb6b6aee71a6dcf16970f68b36b5",
+      "sizeBytes": 1292904,
+      "contentType": "image/png",
+      "placedOnNodeId": "6920:6303"
+    },
+    "success": true
+  },
+  {
+    "job": "b2f896dd-6548-472d-90fa-93822271cf3e",
+    "style": 185,
+    "kind": "editorial-workspace",
+    "nodeId": "6920:6297",
+    "circleId": null,
+    "receipt": {
+      "success": true,
+      "imageHash": "124a841da9254ad60ebabe8a6d9d19c204b1de31",
+      "sizeBytes": 481806,
+      "contentType": "image/png",
+      "placedOnNodeId": "6920:6297"
+    },
+    "success": true
+  },
+  {
+    "job": "3cc652d2-019c-401c-8cee-15bb0dfdd545",
+    "style": 186,
+    "kind": "avatar-38",
+    "nodeId": "6920:6311",
+    "circleId": "6920:6313",
+    "receipt": {
+      "success": true,
+      "imageHash": "579370de29e45faadffd625f300edb19a6f60b99",
+      "sizeBytes": 288927,
+      "contentType": "image/png",
+      "placedOnNodeId": "6920:6311"
+    },
+    "success": true
+  },
+  {
+    "job": "bfea8aa7-843e-46bb-af8b-a7ddb5b04351",
+    "style": 185,
+    "kind": "editorial-landscape",
+    "nodeId": "6920:6300",
+    "circleId": null,
+    "receipt": {
+      "success": true,
+      "imageHash": "2f9952fc6313a171fb3d9455ccb457541000a044",
+      "sizeBytes": 1175282,
+      "contentType": "image/png",
+      "placedOnNodeId": "6920:6300"
+    },
+    "success": true
+  },
+  {
+    "job": "52a94caa-f9ad-44da-bc3f-56880d57d314",
+    "style": 190,
+    "kind": "editorial-landscape",
+    "nodeId": "6920:6440",
+    "circleId": null,
+    "receipt": {
+      "success": true,
+      "imageHash": "61739a0265fd01490aa2033a95e3b47fa127ae16",
+      "sizeBytes": 508067,
+      "contentType": "image/png",
+      "placedOnNodeId": "6920:6440"
+    },
+    "success": true
+  },
+  {
+    "job": "9d67ccc3-9b37-4ad3-9844-94bc307f72ee",
+    "style": 190,
+    "kind": "editorial-workspace",
+    "nodeId": "6920:6437",
+    "circleId": null,
+    "receipt": {
+      "success": true,
+      "imageHash": "6b06da4e3d1d9dc50bc1eea7be8d891fd9572961",
+      "sizeBytes": 592239,
+      "contentType": "image/png",
+      "placedOnNodeId": "6920:6437"
+    },
+    "success": true
+  },
+  {
+    "job": "f40ae37f-d53e-4854-b3ba-bcf4930d9f36",
+    "style": 186,
+    "kind": "avatar-22",
+    "nodeId": "6920:6319",
+    "circleId": "6920:6321",
+    "receipt": {
+      "success": true,
+      "imageHash": "00fb510d7760367bb6a1e5e86d64ecd66662938c",
+      "sizeBytes": 500724,
+      "contentType": "image/png",
+      "placedOnNodeId": "6920:6319"
+    },
+    "success": true
+  },
+  {
+    "job": "561cd6d6-5bfd-4e62-a16e-ee51cdd2eff5",
+    "style": 189,
+    "kind": "editorial-workspace",
+    "nodeId": "6920:6409",
+    "circleId": null,
+    "receipt": {
+      "success": true,
+      "imageHash": "8f5fa6c9a3d7f010be858279aa6e4698e279fa65",
+      "sizeBytes": 660370,
+      "contentType": "image/png",
+      "placedOnNodeId": "6920:6409"
+    },
+    "success": true
+  },
+  {
+    "job": "eb574330-de4f-4a1e-b289-b662766bb488",
+    "style": 185,
+    "kind": "avatar-22",
+    "nodeId": "6920:6291",
+    "circleId": "6920:6293",
+    "receipt": {
+      "success": true,
+      "imageHash": "ab370561c0ee48ee02949c3f9abf3ffb0cc9d544",
+      "sizeBytes": 340852,
+      "contentType": "image/png",
+      "placedOnNodeId": "6920:6291"
+    },
+    "success": true
+  },
+  {
+    "job": "87d5caf5-255a-4aa6-a10d-e234fd41740e",
+    "style": 184,
+    "kind": "editorial-architecture",
+    "nodeId": "6920:6275",
+    "circleId": null,
+    "receipt": {
+      "success": true,
+      "imageHash": "45bca9b35df23eb295c50d77053630261bd4df93",
+      "sizeBytes": 509861,
+      "contentType": "image/png",
+      "placedOnNodeId": "6920:6275"
+    },
+    "success": true
+  },
+  {
+    "job": "d598b798-6dba-4518-b183-ba6378e047cd",
+    "style": 189,
+    "kind": "avatar-22",
+    "nodeId": "6920:6403",
+    "circleId": "6920:6405",
+    "receipt": {
+      "success": true,
+      "imageHash": "084abd4e9f9609736304490a7255d91dc5427a98",
+      "sizeBytes": 232636,
+      "contentType": "image/png",
+      "placedOnNodeId": "6920:6403"
+    },
+    "success": true
+  },
+  {
+    "job": "b4f1c620-c5e2-455c-b542-f90232a989a7",
+    "style": 184,
+    "kind": "editorial-landscape",
+    "nodeId": "6920:6272",
+    "circleId": null,
+    "receipt": {
+      "success": true,
+      "imageHash": "6440439dba0e3315f621a9f67e48624a9847d582",
+      "sizeBytes": 285831,
+      "contentType": "image/png",
+      "placedOnNodeId": "6920:6272"
+    },
+    "success": true
+  },
+  {
+    "job": "9c00853b-158a-4a93-be62-9dc2339fd5f1",
+    "style": 184,
+    "kind": "editorial-workspace",
+    "nodeId": "6920:6269",
+    "circleId": null,
+    "receipt": {
+      "success": true,
+      "imageHash": "6f3b5f384149f79ce2fe3f5f3fb70d673e9492ee",
+      "sizeBytes": 359840,
+      "contentType": "image/png",
+      "placedOnNodeId": "6920:6269"
+    },
+    "success": true
+  },
+  {
+    "job": "fb31c646-467e-49b5-a5b5-582e9170db96",
+    "style": 190,
+    "kind": "avatar-38",
+    "nodeId": "6920:6423",
+    "circleId": "6920:6425",
+    "receipt": {
+      "success": true,
+      "imageHash": "ec7222ae445291a55fd8fb0ad879f378e3046579",
+      "sizeBytes": 219757,
+      "contentType": "image/png",
+      "placedOnNodeId": "6920:6423"
+    },
+    "success": true
+  },
+  {
+    "job": "0237f8ff-b624-4164-9f6c-1595ab617e4f",
+    "style": 188,
+    "kind": "editorial-architecture",
+    "nodeId": "6920:6387",
+    "circleId": null,
+    "receipt": {
+      "success": true,
+      "imageHash": "7c0041ef2b1bc0e485b1c32a5fa30edf53d08a8d",
+      "sizeBytes": 549458,
+      "contentType": "image/png",
+      "placedOnNodeId": "6920:6387"
+    },
+    "success": true
+  },
+  {
+    "job": "4d4aada8-1c68-4dda-9621-e6d5a6241708",
+    "style": 188,
+    "kind": "editorial-workspace",
+    "nodeId": "6920:6381",
+    "circleId": null,
+    "receipt": {
+      "success": true,
+      "imageHash": "60761924cf0b514af40004e369bfc5a86be11766",
+      "sizeBytes": 340746,
+      "contentType": "image/png",
+      "placedOnNodeId": "6920:6381"
+    },
+    "success": true
+  },
+  {
+    "job": "0ec5bffd-f8e5-4ea6-9984-a68e2db025f3",
+    "style": 189,
+    "kind": "avatar-30",
+    "nodeId": "6920:6399",
+    "circleId": "6920:6401",
+    "receipt": {
+      "success": true,
+      "imageHash": "b8168db4f7eaca4d1b6c2ded2915f83015b3700f",
+      "sizeBytes": 271971,
+      "contentType": "image/png",
+      "placedOnNodeId": "6920:6399"
+    },
+    "success": true
+  },
+  {
+    "job": "3e198864-4459-4e5b-8b9d-6e461ec70b8f",
+    "style": 189,
+    "kind": "avatar-38",
+    "nodeId": "6920:6395",
+    "circleId": "6920:6397",
+    "receipt": {
+      "success": true,
+      "imageHash": "36768ea879bdacfd29ca161652eef106f64abbc6",
+      "sizeBytes": 432038,
+      "contentType": "image/png",
+      "placedOnNodeId": "6920:6395"
+    },
+    "success": true
+  },
+  {
+    "job": "06e30a54-8c98-43d4-a40c-3c0988f33741",
+    "style": 188,
+    "kind": "editorial-landscape",
+    "nodeId": "6920:6384",
+    "circleId": null,
+    "receipt": {
+      "success": true,
+      "imageHash": "711449b9f806d637ccdaffd0a88f717ba3516c2e",
+      "sizeBytes": 543343,
+      "contentType": "image/png",
+      "placedOnNodeId": "6920:6384"
+    },
+    "success": true
+  },
+  {
+    "job": "67e9287b-d318-4f86-8388-fb0ac3d5c97c",
+    "style": 184,
+    "kind": "avatar-22",
+    "nodeId": "6920:6263",
+    "circleId": "6920:6265",
+    "receipt": {
+      "success": true,
+      "imageHash": "bfde1baffdfdea57298993ea64a48c3c834476c5",
+      "sizeBytes": 190562,
+      "contentType": "image/png",
+      "placedOnNodeId": "6920:6263"
+    },
+    "success": true
+  },
+  {
+    "job": "5c04d0d3-1bcb-495d-8f19-992e363f086e",
+    "style": 185,
+    "kind": "avatar-30",
+    "nodeId": "6920:6287",
+    "circleId": "6920:6289",
+    "receipt": {
+      "success": true,
+      "imageHash": "d0c37c64cdf42c939c793e29a4881fc466f03b22",
+      "sizeBytes": 576728,
+      "contentType": "image/png",
+      "placedOnNodeId": "6920:6287"
+    },
+    "success": true
+  }
+]
