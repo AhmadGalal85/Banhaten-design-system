@@ -38,7 +38,7 @@ The component consumes Banhaten semantic tokens and component aliases. Do not ha
 
 ## Pixel Rules
 
-- Text is Inter `15px / 24px`.
+- Text is Inter `14px / 20px` (body-sm).
 - Active labels use weight `500`; inactive labels use weight `400`.
 - Segment and rounded containers use `2px` padding and `2px` item gaps.
 - Underline containers use a `1px` default bottom border and `16px` item gaps.

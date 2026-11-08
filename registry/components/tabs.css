@@ -33,11 +33,11 @@
   overflow-y: visible;
   color: var(--tabs-content-subtle);
   font-family: var(--bh-font-family);
-  font-size: var(--bh-text-body-md-regular-font-size);
+  font-size: var(--bh-text-body-sm-regular-font-size);
   font-style: normal;
-  font-weight: var(--bh-text-body-md-regular-font-weight);
-  line-height: var(--bh-text-body-md-regular-line-height);
-  letter-spacing: var(--bh-text-body-md-regular-letter-spacing);
+  font-weight: var(--bh-text-body-sm-regular-font-weight);
+  line-height: var(--bh-text-body-sm-regular-line-height);
+  letter-spacing: var(--bh-text-body-sm-regular-letter-spacing);
 }
 
 .ds-tabs *,

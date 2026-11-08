@@ -86,10 +86,10 @@
     "--bh-space-xs-4",
     "--bh-space-xxs-2",
     "--bh-space-xxxs-1",
-    "--bh-text-body-md-regular-font-size",
-    "--bh-text-body-md-regular-font-weight",
-    "--bh-text-body-md-regular-letter-spacing",
-    "--bh-text-body-md-regular-line-height",
+    "--bh-text-body-sm-regular-font-size",
+    "--bh-text-body-sm-regular-font-weight",
+    "--bh-text-body-sm-regular-letter-spacing",
+    "--bh-text-body-sm-regular-line-height",
     "--elevation-button-soft"
   ]
 }
