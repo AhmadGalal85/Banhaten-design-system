@@ -40,6 +40,6 @@ it("keeps the default density's padding, label size and label width", () => {
   expect(list.style.getPropertyValue("--bh-attribute-label-width")).toBe("var(--bh-attribute-label-width)")
   expect(container.querySelector('[data-slot="attribute-item"]')?.className).toContain("py-[var(--bh-space-3xl-16)]")
   expect(container.querySelector('[data-slot="attribute-label"]')?.className).toContain(
-    "text-[length:var(--bh-text-body-md-regular-font-size)]"
+    "text-[length:var(--bh-text-body-sm-regular-font-size)]"
   )
 })

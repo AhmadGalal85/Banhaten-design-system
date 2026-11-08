@@ -136,13 +136,13 @@ const attributeLabelVariants = cva(
   ["min-w-0 break-words text-[var(--bh-content-subtle)]"],
   {
     variants: {
-      // Comfortable lists set the label in body-sm, one step below the value.
+      // Labels and values are both body-sm; the label is regular in content/subtle and the value is medium.
       size: {
         default: [
-          "text-[length:var(--bh-text-body-md-regular-font-size)]",
-          "font-[var(--bh-text-body-md-regular-font-weight)]",
-          "leading-[var(--bh-text-body-md-regular-line-height)]",
-          "tracking-[var(--bh-text-body-md-regular-letter-spacing)]",
+          "text-[length:var(--bh-text-body-sm-regular-font-size)]",
+          "font-[var(--bh-text-body-sm-regular-font-weight)]",
+          "leading-[var(--bh-text-body-sm-regular-line-height)]",
+          "tracking-[var(--bh-text-body-sm-regular-letter-spacing)]",
         ],
         sm: [
           "text-[length:var(--bh-text-body-sm-regular-font-size)]",
@@ -166,10 +166,10 @@ const attributeLabelVariants = cva(
 const attributeValueVariants = cva(
   [
     "flex min-w-0 flex-wrap items-center gap-[var(--bh-space-xs-4)]",
-    "break-words text-[length:var(--bh-text-body-md-medium-font-size)]",
-    "font-[var(--bh-text-body-md-medium-font-weight)]",
-    "leading-[var(--bh-text-body-md-medium-line-height)]",
-    "tracking-[var(--bh-text-body-md-medium-letter-spacing)]",
+    "break-words text-[length:var(--bh-text-body-sm-medium-font-size)]",
+    "font-[var(--bh-text-body-sm-medium-font-weight)]",
+    "leading-[var(--bh-text-body-sm-medium-line-height)]",
+    "tracking-[var(--bh-text-body-sm-medium-letter-spacing)]",
     "text-[var(--bh-content-default)]",
   ],
   {
