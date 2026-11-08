@@ -46,9 +46,9 @@
 
 .ds-page-header__breadcrumbs {
   color: var(--page-header-content-subtle);
-  font-size: var(--bh-text-body-md-medium-font-size);
-  font-weight: var(--bh-text-body-md-medium-font-weight);
-  line-height: var(--bh-text-body-md-medium-line-height);
+  font-size: var(--bh-text-body-sm-medium-font-size);
+  font-weight: var(--bh-text-body-sm-medium-font-weight);
+  line-height: var(--bh-text-body-sm-medium-line-height);
 }
 
 .ds-page-header__breadcrumbs ol {
