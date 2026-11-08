@@ -1,0 +1,46 @@
+{
+  "mode": "built-in image_gen",
+  "generated": "2026-11-08",
+  "assets": [
+    {
+      "file": "01-sculpture-a.png",
+      "prompt": "Use case: stylized-concept. Asset type: one square default profile avatar for the Banhaten professional Arabic/English design system. Create a single polished image, edge-to-edge opaque background. Keep the main subject centered with all identifying features inside the central 75% so a circular crop works. Readable silhouette at 24–40px. Clean restrained style, no text, letters, logos, watermark, frames, panels, UI, or collage. Subject: one chunky curved loop sculpture, like a softly twisted ribbon with an open center. Matte periwinkle blue ceramic, sculptural rounded edges, subtle surface texture. Pale powder-blue seamless background. Soft studio lighting from upper left, gentle shadows, tasteful product render. Close framing; loop occupies about 65% of square."
+    },
+    {
+      "file": "01-sculpture-b.png",
+      "prompt": "Use case: stylized-concept. Asset type: one square default profile avatar for the Banhaten professional Arabic/English design system. Create a single polished image, edge-to-edge opaque background. Keep the main subject centered with all identifying features inside the central 75% so a circular crop works. Readable silhouette at 24–40px. Clean restrained style, no text, letters, logos, watermark, frames, panels, UI, or collage. Subject: a small abstract sculpture of two smooth interlocking arches, one mint-aqua and one pale amber. Matte ceramic surfaces with rounded edges. Warm ivory seamless background, soft studio light from upper left, gentle shadows. Compact centered shape occupies about 65% of square."
+    },
+    {
+      "file": "02-illustration-a.png",
+      "prompt": "Use case: illustration-story. Asset type: one square default profile avatar for the Banhaten professional Arabic/English design system. Create a single polished image, edge-to-edge opaque background. Keep the main subject centered with all identifying features inside the central 75% so a circular crop works. Readable silhouette at 24–40px. Clean restrained style, no text, letters, logos, watermark, frames, panels, UI, or collage. Subject: friendly fictional woman in her thirties with warm medium-brown skin, a simple lavender hijab and dark navy top, front-facing head and shoulders, small natural smile. Contemporary flat editorial illustration with large rounded shapes, minimal facial features, clean edges, tiny subtle shading, no heavy outlines. Pale lilac solid background. Head and shoulders fill 75% of square, comfortable space above head."
+    },
+    {
+      "file": "02-illustration-b.png",
+      "prompt": "Use case: illustration-story. Asset type: one square default profile avatar for the Banhaten professional Arabic/English design system. Create a single polished image, edge-to-edge opaque background. Keep the main subject centered with all identifying features inside the central 75% so a circular crop works. Readable silhouette at 24–40px. Clean restrained style, no text, letters, logos, watermark, frames, panels, UI, or collage. Subject: friendly fictional man in his thirties with olive skin, short wavy dark hair, close-trimmed beard and simple muted teal crewneck, front-facing head and shoulders, small natural smile. Contemporary flat editorial illustration with large rounded shapes, minimal facial features, clean edges, tiny subtle shading, no heavy outlines. Pale mint solid background. Head and shoulders fill 75% of square, comfortable space above head."
+    },
+    {
+      "file": "03-studio-a.png",
+      "prompt": "Use case: photorealistic-natural. Asset type: one square default profile avatar for the Banhaten professional Arabic/English design system. Create a single polished image, edge-to-edge opaque background. Keep the main subject centered with all identifying features inside the central 75% so a circular crop works. Readable silhouette at 24–40px. Clean restrained style, no text, letters, logos, watermark, frames, panels, UI, or collage. Subject: fictional professional woman around 35 with dark brown skin, short natural curls, small natural smile, navy crewneck. Photorealistic modern studio headshot, real pores and natural skin texture, no beauty-filter look. Plain pale sky-blue seamless background, soft diffuse lighting, no dramatic contrast. Facing camera, head and upper shoulders fill 75% of square with comfortable headroom. 85mm portrait lens."
+    },
+    {
+      "file": "03-studio-b.png",
+      "prompt": "Use case: photorealistic-natural. Asset type: one square default profile avatar for the Banhaten professional Arabic/English design system. Create a single polished image, edge-to-edge opaque background. Keep the main subject centered with all identifying features inside the central 75% so a circular crop works. Readable silhouette at 24–40px. Clean restrained style, no text, letters, logos, watermark, frames, panels, UI, or collage. Subject: fictional Middle Eastern professional man around 40 with olive complexion, short dark hair with a touch of grey at the temples, neat short beard, small natural smile, simple dark slate collared shirt. Photorealistic modern studio headshot, real pores and natural skin texture, no beauty-filter look. Plain warm ivory seamless background, soft diffuse lighting, no dramatic contrast. Facing camera, head and upper shoulders fill 75% of square with comfortable headroom. 85mm portrait lens."
+    },
+    {
+      "file": "04-clay-a.png",
+      "prompt": "Use case: stylized-concept. Asset type: one square default profile avatar for the Banhaten professional Arabic/English design system. Create a single polished image, edge-to-edge opaque background. Keep the main subject centered with all identifying features inside the central 75% so a circular crop works. Readable silhouette at 24–40px. Clean restrained style, no text, letters, logos, watermark, frames, panels, UI, or collage. Subject: one friendly little blue clay character, rounded pebble-shaped head joining a simple rounded bust, two tiny dark eyes and a small understated smile, subtle asymmetry, no arms or props. Handmade matte polymer-clay texture, professional restrained character design, no shiny plastic. Pale sky-blue seamless background, soft diffuse studio lighting. Close centered bust fills 70% of square."
+    },
+    {
+      "file": "04-clay-b.png",
+      "prompt": "Use case: stylized-concept. Asset type: one square default profile avatar for the Banhaten professional Arabic/English design system. Create a single polished image, edge-to-edge opaque background. Keep the main subject centered with all identifying features inside the central 75% so a circular crop works. Readable silhouette at 24–40px. Clean restrained style, no text, letters, logos, watermark, frames, panels, UI, or collage. Subject: one friendly little warm apricot clay character, rounded bean-shaped head joining a simple rounded bust, two tiny dark eyes, a small understated smile, tiny round lavender glasses. Handmade matte polymer-clay texture, professional restrained character design, subtle asymmetry, no arms or props, no shiny plastic. Pale peach-ivory seamless background, soft diffuse studio lighting. Close centered bust fills 70% of square."
+    },
+    {
+      "file": "05-mosaic-a.png",
+      "prompt": "Use case: stylized-concept. Asset type: one square default profile avatar for the Banhaten professional Arabic/English design system. Create a single polished image, edge-to-edge opaque background. Keep the main subject centered with all identifying features inside the central 75% so a circular crop works. Readable silhouette at 24–40px. Clean restrained style, no text, letters, logos, watermark, frames, panels, UI, or collage. Subject: a bold flat geometric mosaic of four large interlocking quarter-circle tiles forming a simple pinwheel. Subtle contemporary regional geometric influence, very simple and balanced. Cobalt blue, pale sky blue, aqua, and ivory. Crisp flat color fields, no gradients, shadows, texture, ornate fine details, or outlines. Composition fills the square and remains distinct in a circular crop."
+    },
+    {
+      "file": "05-mosaic-b.png",
+      "prompt": "Use case: stylized-concept. Asset type: one square default profile avatar for the Banhaten professional Arabic/English design system. Create a single polished image, edge-to-edge opaque background. Keep the main subject centered with all identifying features inside the central 75% so a circular crop works. Readable silhouette at 24–40px. Clean restrained style, no text, letters, logos, watermark, frames, panels, UI, or collage. Subject: a bold flat geometric mosaic with a large central terracotta circle intersected by two simple lavender arches and warm amber semicircle. Subtle contemporary regional geometric influence, very simple and balanced. Pale warm ivory negative space. Crisp flat color fields, no gradients, shadows, texture, ornate fine details, or outlines. Composition fills the square and remains distinct in a circular crop."
+    }
+  ]
+}
