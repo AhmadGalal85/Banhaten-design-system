@@ -32,7 +32,7 @@
     "AppHeaderAction.size": {
       "type": "\"sm\" | \"md\"",
       "default": "md",
-      "description": "md uses body-md medium default content. sm uses body-sm medium subtle content and reserves 32px at the end edge, so a short label such as a language code can change without moving earlier controls."
+      "description": "md uses body-sm medium default content. sm uses body-sm medium subtle content and reserves 32px at the end edge, so a short label such as a language code can change without moving earlier controls."
     },
     "AppHeaderAction.asChild": {
       "type": "boolean",
@@ -107,10 +107,6 @@
     "--bh-content-disabled",
     "--bh-input-width",
     "--bh-space-xs-4",
-    "--bh-text-body-md-medium-font-size",
-    "--bh-text-body-md-medium-font-weight",
-    "--bh-text-body-md-medium-letter-spacing",
-    "--bh-text-body-md-medium-line-height",
     "--bh-text-body-sm-medium-font-size",
     "--bh-text-body-sm-medium-font-weight",
     "--bh-text-body-sm-medium-letter-spacing",
