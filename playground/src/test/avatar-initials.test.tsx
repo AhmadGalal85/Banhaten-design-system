@@ -135,9 +135,9 @@ describe("AvatarGroupCount", () => {
   it("stays inside a circle from md up", () => {
     render(<AvatarGroupCount size="md">+12</AvatarGroupCount>)
 
-    expect(screen.getByText("+12").parentElement).toHaveAttribute(
-      "data-placement",
-      "inside"
-    )
+    const count = screen.getByText("+12").parentElement
+    expect(count).toHaveAttribute("data-placement", "inside")
+    // Opaque, so the avatar it overlaps does not show through.
+    expect(count?.className).toContain("bg-[var(--bh-bg-dim)]")
   })
 })
