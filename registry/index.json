@@ -203,7 +203,8 @@
             "AvatarStatus",
             "avatarActionVariants",
             "avatarStatusVariants",
-            "avatarVariants"
+            "avatarVariants",
+            "getAvatarInitials"
           ]
         }
       ],
@@ -327,6 +328,7 @@
         "--bh-border-width-default",
         "--bh-content-default",
         "--bh-content-on-brand",
+        "--bh-content-subtle",
         "--bh-font-weight-semibold",
         "--bh-icon-slot-size-default",
         "--bh-icon-stroke-210",
@@ -339,8 +341,11 @@
         "--bh-radius-lg-8",
         "--bh-space-md-8",
         "--bh-space-none",
+        "--bh-space-sm-6",
         "--bh-space-xl-12",
         "--bh-space-xxs-2",
+        "--bh-text-body-2xs-semibold-font-size",
+        "--bh-text-body-2xs-semibold-line-height",
         "--bh-text-body-sm-medium-font-size",
         "--elevation-avatar-badge"
       ]
@@ -7475,7 +7480,6 @@
         "examples/expanded/table-demo.tsx"
       ],
       "tokens": [
-        "--bh-avatar-fallback-font-size-md",
         "--bh-avatar-fallback-font-size-xs",
         "--bh-avatar-size-md",
         "--bh-avatar-size-xs",
@@ -7568,6 +7572,7 @@
         "--bh-text-body-2xs-regular-font-weight",
         "--bh-text-body-2xs-regular-letter-spacing",
         "--bh-text-body-2xs-regular-line-height",
+        "--bh-text-body-2xs-semibold-font-size",
         "--bh-text-body-3xs-regular-font-size",
         "--bh-text-body-3xs-regular-line-height",
         "--bh-text-body-lg-semibold-font-size",

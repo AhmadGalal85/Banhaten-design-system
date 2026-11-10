@@ -32,6 +32,80 @@ const avatarSizeVariants = {
     "[--bh-avatar-size:var(--bh-avatar-size-4xl)] [--bh-avatar-fallback-size:var(--bh-avatar-fallback-font-size-4xl)] [--bh-avatar-icon-size:var(--bh-avatar-icon-size-4xl)] [--bh-avatar-icon-slot-size:var(--bh-avatar-icon-size)]",
 } as const
 
+type AvatarSize = keyof typeof avatarSizeVariants
+
+// Below md (32px) an avatar is too small for legible initials, so text
+// fallbacks render the user icon instead.
+const iconOnlyAvatarSizes: ReadonlySet<AvatarSize> = new Set([
+  "2xs",
+  "xs",
+  "sm",
+])
+
+const AvatarSizeContext = React.createContext<AvatarSize | undefined>(
+  undefined
+)
+
+const arabicScript = /\p{Script=Arabic}/u
+const letterOrNumber = /[\p{L}\p{N}]/u
+
+function firstLetter(word: string) {
+  return Array.from(word).find((character) => letterOrNumber.test(character)) ?? ""
+}
+
+/**
+ * Initials for a name: first and last name ("Ahmed Galal" → "AG"), one letter
+ * for a single name, and one letter for Arabic names, whose letters join into
+ * a word when two are shown.
+ */
+function getAvatarInitials(name: string) {
+  const words = name.trim().split(/\s+/).filter(Boolean)
+
+  if (words.length === 0) {
+    return ""
+  }
+
+  if (arabicScript.test(name) || words.length === 1) {
+    return firstLetter(words[0]).toLocaleUpperCase()
+  }
+
+  return (
+    firstLetter(words[0]) + firstLetter(words[words.length - 1])
+  ).toLocaleUpperCase()
+}
+
+function normalizeInitials(text: string) {
+  const value = text.trim()
+
+  if (/\s/.test(value)) {
+    return getAvatarInitials(value)
+  }
+
+  if (arabicScript.test(value)) {
+    return firstLetter(value)
+  }
+
+  return Array.from(value).slice(0, 2).join("")
+}
+
+function textContent(children: React.ReactNode): string | null {
+  if (typeof children === "string" || typeof children === "number") {
+    return String(children)
+  }
+
+  if (
+    Array.isArray(children) &&
+    children.length > 0 &&
+    children.every(
+      (child) => typeof child === "string" || typeof child === "number"
+    )
+  ) {
+    return children.join("")
+  }
+
+  return null
+}
+
 const avatarVariants = cva(
   "relative flex size-[var(--bh-avatar-size)] shrink-0 items-center justify-center overflow-visible rounded-[var(--bh-avatar-radius)] [--bh-avatar-radius:var(--bh-radius-full)]",
   {
@@ -156,15 +230,17 @@ function Avatar({
 }: React.ComponentProps<typeof AvatarPrimitive.Root> &
   VariantProps<typeof avatarVariants>) {
   return (
-    <AvatarPrimitive.Root
-      aria-label={ariaLabel}
-      data-slot="avatar"
-      data-size={size ?? "default"}
-      data-shape={shape ?? "circular"}
-      role={role ?? (ariaLabel ? "img" : undefined)}
-      className={cn(avatarVariants({ size, shape, className }))}
-      {...props}
-    />
+    <AvatarSizeContext.Provider value={size ?? "default"}>
+      <AvatarPrimitive.Root
+        aria-label={ariaLabel}
+        data-slot="avatar"
+        data-size={size ?? "default"}
+        data-shape={shape ?? "circular"}
+        role={role ?? (ariaLabel ? "img" : undefined)}
+        className={cn(avatarVariants({ size, shape, className }))}
+        {...props}
+      />
+    </AvatarSizeContext.Provider>
   )
 }
 
@@ -186,16 +262,42 @@ function AvatarImage({
 
 function AvatarFallback({
   className,
+  children,
   size,
   ...props
 }: React.ComponentProps<typeof AvatarPrimitive.Fallback> &
   VariantProps<typeof avatarFallbackVariants>) {
+  const avatarSize = React.useContext(AvatarSizeContext)
+  const resolvedSize = size ?? avatarSize ?? "default"
+  const text = textContent(children)
+  const initials = text === null ? null : normalizeInitials(text)
+  const showIcon =
+    initials !== null && iconOnlyAvatarSizes.has(resolvedSize)
+
   return (
     <AvatarPrimitive.Fallback
       data-slot="avatar-fallback"
-      className={cn(avatarFallbackVariants({ size, className }))}
+      data-content={
+        text === null ? "custom" : showIcon ? "icon" : "initials"
+      }
+      className={cn(avatarFallbackVariants({ size: resolvedSize, className }))}
       {...props}
-    />
+    >
+      {showIcon ? (
+        <>
+          <UserIcon
+            aria-hidden="true"
+            className="size-[var(--bh-avatar-icon-size)] shrink-0"
+            strokeWidth="var(--bh-icon-stroke-210)"
+          />
+          {initials ? <span className="sr-only">{initials}</span> : null}
+        </>
+      ) : initials !== null ? (
+        initials
+      ) : (
+        children
+      )}
+    </AvatarPrimitive.Fallback>
   )
 }
 
@@ -205,11 +307,15 @@ function AvatarIcon({
   size,
   ...props
 }: React.ComponentProps<"span"> & VariantProps<typeof avatarIconVariants>) {
+  const avatarSize = React.useContext(AvatarSizeContext)
+
   return (
     <span
       aria-hidden={props["aria-label"] ? undefined : true}
       data-slot="avatar-icon"
-      className={cn(avatarIconVariants({ size, className }))}
+      className={cn(
+        avatarIconVariants({ size: size ?? avatarSize, className })
+      )}
       {...props}
     >
       <span
@@ -310,9 +416,28 @@ function AvatarGroupCount({
   size,
   ...props
 }: React.ComponentProps<"span"> & VariantProps<typeof avatarVariants>) {
+  // Below md a "+12" does not fit in the circle, so it sits as text after the
+  // stack.
+  if (iconOnlyAvatarSizes.has(size ?? "default")) {
+    return (
+      <span
+        data-slot="avatar-group-count"
+        data-placement="outside"
+        className={cn(
+          "ms-[var(--bh-space-sm-6)] inline-flex shrink-0 items-center text-[length:var(--bh-text-body-2xs-semibold-font-size)] leading-[var(--bh-text-body-2xs-semibold-line-height)] font-[var(--bh-font-weight-semibold)] whitespace-nowrap text-[var(--bh-content-subtle)]",
+          className
+        )}
+        {...props}
+      >
+        <span dir={dir}>{children}</span>
+      </span>
+    )
+  }
+
   return (
     <span
       data-slot="avatar-group-count"
+      data-placement="inside"
       className={cn(
         avatarVariants({ size }),
         "-ms-[var(--bh-space-md-8)] bg-[var(--bh-bg-neutral-subtle)] text-[length:var(--bh-avatar-fallback-size,var(--bh-text-body-sm-medium-font-size))] font-[var(--bh-font-weight-semibold)] leading-none text-[var(--bh-content-default)] ring-[var(--bh-space-xxs-2)] ring-[var(--bh-bg-default)]",
@@ -382,4 +507,5 @@ export {
   avatarActionVariants,
   avatarVariants,
   avatarStatusVariants,
+  getAvatarInitials,
 }
