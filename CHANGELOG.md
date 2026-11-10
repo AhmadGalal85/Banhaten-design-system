@@ -4,6 +4,29 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 
 ## Unreleased
 
+## 0.10.0 - 2026-11-11
+
+### Added
+
+- `--bh-text-button-sm-*` tokens and the `.bh-text-button-sm` utility (body-xs medium, 13/20) for `xs` and `sm` buttons.
+- `--bh-text-body-sm-underline-*` tokens and the `.bh-text-body-sm-underline` utility (14/20 medium, underlined), matching the new `Body/body-sm/underline` Figma style.
+
+### Changed
+
+- Control text moves from body-md (15/24) to body-sm (14/20). Body-md stays the base for reading text: paragraphs, descriptions, alert and banner text, card and modal body, empty states, steps, timeline and activity feed.
+  - Default, `lg` and `xl` buttons, button groups and social buttons now use 14/20.
+  - `xs` and `sm` buttons and button groups use 13/20.
+  - Also on 14/20: input, input group, input OTP, textarea and select values; native select; select, menu and command items; tabs; `lg` tags; pagination; table cells (now `sm`, `lg` and `comfortable` alike); toolbar; app header actions; sidebar items (default and comfortable); checkbox, radio and toggle labels and cards; the modal's checkbox label; attribute labels and values; breadcrumbs; file upload text; date picker text.
+  - Control heights do not change. Buttons, inputs, selects and menu items keep their height tokens (for example, menu items stay 36px), so only the text gets smaller.
+- `--bh-input-leading-symbol-font-size` is now `14px`, matching the input value text.
+
+### Migration
+
+- Run `npx banhaten@0.10.0 diff` before `npx banhaten@0.10.0 update`. If you edited a Banhaten file, the update stops without writing; review the diff, then move product changes into a wrapper or re-run with `--force`.
+- Updating the token block changes every button size, since buttons read `--bh-text-button-*`. Other controls change when their component files are updated.
+- If you set a control's text with `--bh-text-body-md-*` in your own code, switch it to `--bh-text-body-sm-*` to match.
+- Figma: after the library is published, accept the library update. Instances where text was set to `Body/body-md` by hand keep that override; reset it to the component's style.
+
 ## 0.9.0 - 2026-11-08
 
 ### Changed
