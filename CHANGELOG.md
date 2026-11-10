@@ -18,6 +18,7 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 
 ### Fixed
 
+- The `AvatarGroupCount` circle uses the opaque `--bh-bg-dim` background instead of the translucent `--bh-bg-neutral-subtle`, so the avatar it overlaps no longer shows through behind the count. This matches the Figma group.
 - `AvatarFallback` and `AvatarIcon` without their own `size` now follow the size of the `Avatar` around them. Before, they used the `xl` text and icon size at every avatar size.
 
 ### Migration
