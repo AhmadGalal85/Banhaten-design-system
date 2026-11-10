@@ -149,6 +149,7 @@
     "--bh-bg-accent-red-default",
     "--bh-bg-accent-sky-base",
     "--bh-bg-default",
+    "--bh-bg-dim",
     "--bh-bg-neutral-default",
     "--bh-bg-neutral-medium",
     "--bh-bg-neutral-subtle",
