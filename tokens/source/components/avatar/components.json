@@ -75,7 +75,7 @@
     },
     "--bh-avatar-fallback-font-size-2xl": {
       "type": "alias",
-      "value": "var(--bh-text-body-sm-semibold-font-size)"
+      "value": "var(--bh-text-heading-xs-semibold-font-size)"
     },
     "--bh-avatar-fallback-font-size-2xs": {
       "type": "dimension",
@@ -83,11 +83,11 @@
     },
     "--bh-avatar-fallback-font-size-3xl": {
       "type": "alias",
-      "value": "var(--bh-text-body-md-semibold-font-size)"
+      "value": "var(--bh-text-heading-sm-semibold-font-size)"
     },
     "--bh-avatar-fallback-font-size-4xl": {
       "type": "alias",
-      "value": "var(--bh-text-body-md-semibold-font-size)"
+      "value": "var(--bh-text-heading-md-semibold-font-size)"
     },
     "--bh-avatar-fallback-font-size-lg": {
       "type": "alias",
@@ -95,7 +95,7 @@
     },
     "--bh-avatar-fallback-font-size-md": {
       "type": "alias",
-      "value": "var(--bh-text-body-2xs-semibold-font-size)"
+      "value": "var(--bh-text-body-xs-semibold-font-size)"
     },
     "--bh-avatar-fallback-font-size-sm": {
       "type": "alias",
@@ -103,7 +103,7 @@
     },
     "--bh-avatar-fallback-font-size-xl": {
       "type": "alias",
-      "value": "var(--bh-text-body-sm-semibold-font-size)"
+      "value": "var(--bh-text-body-md-semibold-font-size)"
     },
     "--bh-avatar-fallback-font-size-xs": {
       "type": "alias",
