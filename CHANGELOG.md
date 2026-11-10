@@ -4,6 +4,27 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 
 ## Unreleased
 
+### Added
+
+- `getAvatarInitials(name)` returns avatar initials: first and last name ("Ahmed Galal" → AG), one letter for a single name, and one letter for Arabic names.
+
+### Changed
+
+- Avatar initials appear only from `md` (32px) up. At `2xs`, `xs` and `sm`, an `AvatarFallback` with text shows the user icon; the text stays available to screen readers. Fallbacks with your own elements are unchanged.
+- `AvatarFallback` shows two letters at most and one letter for Arabic text, and turns a name with a space into initials.
+- Initials follow the type scale: 13px at `md`, 14px at `lg`, 15px at `xl`, 17px at `2xl`, 20px at `3xl` and 24px at `4xl`, all semibold. They were 12 / 14 / 14 / 14 / 15 / 15px. `--bh-avatar-fallback-font-size-md` through `-4xl` now alias the body-xs, body-sm, body-md, heading-xs, heading-sm and heading-md sizes.
+- Below `md`, `AvatarGroupCount` sits as body-2xs semibold text in `content/subtle`, 6px after the stack, instead of in a circle.
+- The expanded Table group count at `lg` keeps 12px text by reading `--bh-text-body-2xs-semibold-font-size` directly.
+
+### Fixed
+
+- `AvatarFallback` and `AvatarIcon` without their own `size` now follow the size of the `Avatar` around them. Before, they used the `xl` text and icon size at every avatar size.
+
+### Migration
+
+- If you relied on initials at `2xs`, `xs` or `sm`, use `md` or larger, or render your own element inside `AvatarFallback`.
+- Figma: after the library is published, accept the library update. The Avatar set shows the icon at 2xs–sm and the new initials sizes.
+
 ## 0.10.0 - 2026-11-11
 
 ### Added
