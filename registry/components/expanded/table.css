@@ -643,7 +643,7 @@
 .ds-table-avatar-stack--lg button {
   width: var(--bh-avatar-size-md);
   height: var(--bh-avatar-size-md);
-  font-size: var(--bh-avatar-fallback-font-size-md);
+  font-size: var(--bh-text-body-2xs-semibold-font-size);
 }
 
 .ds-table-wrap:dir(rtl) {
