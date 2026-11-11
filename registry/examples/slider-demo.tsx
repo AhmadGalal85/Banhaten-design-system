@@ -1,4 +1,4 @@
-import { Slider } from "@/components/ui/slider"
+import { Scrubber, Slider, SteppedSlider } from "@/components/ui/slider"
 
 export function SliderDemo() {
   return (
@@ -26,6 +26,17 @@ export function SliderDemo() {
           tone="warning"
         />
       </div>
+
+      <SteppedSlider
+        aria-label="Effort"
+        defaultValue={3}
+        endLabel="Smarter"
+        markerStep={2}
+        startLabel="Faster"
+        steps={5}
+      />
+
+      <Scrubber defaultValue={50} label="Brightness" />
     </div>
   )
 }

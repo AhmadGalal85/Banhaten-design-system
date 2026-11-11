@@ -1,7 +1,9 @@
 import * as React from "react"
 
 import {
+  Scrubber,
   Slider,
+  SteppedSlider,
   type SliderIndicator,
   type SliderSize,
   type SliderVariant,
@@ -218,6 +220,50 @@ const rtlCode = `<div className="grid gap-4 md:grid-cols-2">
     tone="danger"
   />
 </div>`
+
+const steppedCode = `const effortLabels = ["Low", "Medium", "High", "Extra high", "Max"]
+
+<div className="grid gap-10">
+  <SteppedSlider
+    aria-label="Effort"
+    ariaValueText={(step) => effortLabels[step - 1] + " effort"}
+    defaultValue={3}
+    endLabel="Smarter"
+    markerStep={2}
+    startLabel="Faster"
+    steps={5}
+  />
+  <SteppedSlider aria-label="Detail" defaultValue={2} showGrip steps={3} />
+  <SteppedSlider aria-label="Disabled effort" defaultValue={4} disabled steps={6} />
+  <div dir="rtl">
+    <SteppedSlider
+      aria-label="الجهد"
+      defaultValue={3}
+      endLabel="أذكى"
+      markerStep={2}
+      startLabel="أسرع"
+      steps={5}
+    />
+  </div>
+</div>`
+
+const scrubberCode = `<div className="grid gap-6">
+  <Scrubber defaultValue={50} label="Brightness" />
+  <Scrubber defaultValue={65} label="Volume" tone="brand" />
+  <Scrubber defaultValue={30} label="Contrast" size="sm" />
+  <Scrubber
+    defaultValue={4}
+    formatValue={(value) => value + "s"}
+    label="Delay"
+    max={10}
+  />
+  <Scrubber defaultValue={40} disabled label="Saturation" />
+  <div dir="rtl">
+    <Scrubber defaultValue={25} label="السطوع" formatValue={(value) => value + "٪"} />
+  </div>
+</div>`
+
+const effortLabels = ["Low", "Medium", "High", "Extra high", "Max"]
 
 const singleProgressValues = [0, 20, 40, 60, 80, 100]
 
@@ -460,6 +506,71 @@ const sliderAlternatives: DocAlternative[] = [
           indicator="upper-text"
           minStepsBetweenThumbs={4}
         />
+      </div>
+    ),
+  },
+  {
+    id: "stepped",
+    title: "Stepped slider",
+    description:
+      "A fixed set of steps on a 24px track with a notch thumb, a mark for each step, and optional end labels. markerStep draws one mark as a dash for a default or recommended step. Values run from 1 to steps.",
+    code: steppedCode,
+    children: (
+      <div className="grid w-full max-w-md justify-items-start gap-10">
+        <SteppedSlider
+          aria-label="Effort"
+          ariaValueText={(step) => `${effortLabels[step - 1]} effort`}
+          defaultValue={3}
+          endLabel="Smarter"
+          markerStep={2}
+          startLabel="Faster"
+          steps={5}
+        />
+        <SteppedSlider aria-label="Detail" defaultValue={2} showGrip steps={3} />
+        <SteppedSlider
+          aria-label="Disabled effort"
+          defaultValue={4}
+          disabled
+          steps={6}
+        />
+        <div dir="rtl">
+          <SteppedSlider
+            aria-label="الجهد"
+            defaultValue={3}
+            endLabel="أذكى"
+            markerStep={2}
+            startLabel="أسرع"
+            steps={5}
+          />
+        </div>
+      </div>
+    ),
+  },
+  {
+    id: "scrubber",
+    title: "Scrubber",
+    description:
+      "A compact bar for adjusting one value in place: the label and value sit inside, the fill grows from the start, and a thin handle marks the value. Hover darkens the fill; pressing widens the handle. Neutral and brand tones, md (32px) and sm (28px).",
+    code: scrubberCode,
+    children: (
+      <div className="grid w-full max-w-md justify-items-start gap-6">
+        <Scrubber defaultValue={50} label="Brightness" />
+        <Scrubber defaultValue={65} label="Volume" tone="brand" />
+        <Scrubber defaultValue={30} label="Contrast" size="sm" />
+        <Scrubber
+          defaultValue={4}
+          formatValue={(value) => `${value}s`}
+          label="Delay"
+          max={10}
+        />
+        <Scrubber defaultValue={40} disabled label="Saturation" />
+        <div dir="rtl">
+          <Scrubber
+            defaultValue={25}
+            formatValue={(value) => `${value}٪`}
+            label="السطوع"
+          />
+        </div>
       </div>
     ),
   },
