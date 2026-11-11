@@ -1580,12 +1580,30 @@ it("Alert takes a custom icon and a default-coloured description", () => {
 
   expect(screen.getByTestId("custom-icon")).toBeInTheDocument()
   expect(container.querySelector('[data-slot="alert"]')?.className).toContain(
-    "[--alert-description:var(--bh-content-brand-default)]"
+    "[--alert-description:var(--bh-content-brand-strong)]"
   )
   expect(container.querySelector('[data-slot="alert-description"]')).toHaveClass(
     "text-[var(--bh-content-default)]"
   )
 })
+
+it.each([
+  ["danger", "danger"],
+  ["success", "success"],
+  ["warning", "warning"],
+  ["info", "brand"],
+] as const)(
+  "sets %s Alert descriptions in the strong status color for AA contrast",
+  (status, role) => {
+    const { container } = render(
+      <Alert description="Details" isExpandable status={status} title="Title" />
+    )
+
+    expect(container.querySelector('[data-slot="alert"]')?.className).toContain(
+      `[--alert-description:var(--bh-content-${role}-strong)]`
+    )
+  }
+)
 
 it("ConfirmModal renders alert-dialog semantics and safe actions", async () => {
   const onConfirm = vi.fn()
