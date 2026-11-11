@@ -251,8 +251,8 @@
       "path": "assets/avatars/avatar-01.jpg",
       "width": 256,
       "height": 256,
-      "bytes": 13615,
-      "source": "Type=Avatar, Image=Avatar with style 01.jpg"
+      "bytes": 11571,
+      "source": "Figma Avatar/Male/01 (Banhaten 3.0, Avatar page)"
     },
     {
       "id": "avatar-02",
@@ -260,8 +260,8 @@
       "path": "assets/avatars/avatar-02.jpg",
       "width": 256,
       "height": 256,
-      "bytes": 17651,
-      "source": "Type=Avatar, Image=Avatar with style 02.jpg"
+      "bytes": 9932,
+      "source": "Figma Avatar/Female/01 (Banhaten 3.0, Avatar page)"
     },
     {
       "id": "avatar-03",
@@ -269,8 +269,8 @@
       "path": "assets/avatars/avatar-03.jpg",
       "width": 256,
       "height": 256,
-      "bytes": 15107,
-      "source": "Type=Avatar, Image=Avatar with style 03.jpg"
+      "bytes": 11354,
+      "source": "Figma Avatar/Male/02 (Banhaten 3.0, Avatar page)"
     },
     {
       "id": "avatar-04",
@@ -278,8 +278,8 @@
       "path": "assets/avatars/avatar-04.jpg",
       "width": 256,
       "height": 256,
-      "bytes": 13841,
-      "source": "Type=Avatar, Image=Avatar with style 04.jpg"
+      "bytes": 10246,
+      "source": "Figma Avatar/Female/02 (Banhaten 3.0, Avatar page)"
     },
     {
       "id": "avatar-05",
@@ -287,8 +287,8 @@
       "path": "assets/avatars/avatar-05.jpg",
       "width": 256,
       "height": 256,
-      "bytes": 16117,
-      "source": "Type=Avatar, Image=Avatar with style 05.jpg"
+      "bytes": 10367,
+      "source": "Figma Avatar/Male/03 (Banhaten 3.0, Avatar page)"
     },
     {
       "id": "avatar-06",
@@ -296,8 +296,8 @@
       "path": "assets/avatars/avatar-06.jpg",
       "width": 256,
       "height": 256,
-      "bytes": 16891,
-      "source": "Type=Avatar, Image=Avatar with style 06.jpg"
+      "bytes": 11387,
+      "source": "Figma Avatar/Female/03 (Banhaten 3.0, Avatar page)"
     },
     {
       "id": "avatar-07",
@@ -305,8 +305,8 @@
       "path": "assets/avatars/avatar-07.jpg",
       "width": 256,
       "height": 256,
-      "bytes": 16144,
-      "source": "Type=Avatar, Image=Avatar with style 07.jpg"
+      "bytes": 11791,
+      "source": "Figma Avatar/Male/04 (Banhaten 3.0, Avatar page)"
     },
     {
       "id": "avatar-08",
@@ -314,8 +314,8 @@
       "path": "assets/avatars/avatar-08.jpg",
       "width": 256,
       "height": 256,
-      "bytes": 10018,
-      "source": "Type=Avatar, Image=Avatar with style 08.jpg"
+      "bytes": 12163,
+      "source": "Figma Avatar/Female/04 (Banhaten 3.0, Avatar page)"
     },
     {
       "id": "avatar-09",
@@ -323,8 +323,8 @@
       "path": "assets/avatars/avatar-09.jpg",
       "width": 256,
       "height": 256,
-      "bytes": 16486,
-      "source": "Type=Avatar, Image=Avatar with style 09.jpg"
+      "bytes": 10129,
+      "source": "Figma Avatar/Male/05 (Banhaten 3.0, Avatar page)"
     },
     {
       "id": "avatar-10",
@@ -332,233 +332,8 @@
       "path": "assets/avatars/avatar-10.jpg",
       "width": 256,
       "height": 256,
-      "bytes": 11436,
-      "source": "Type=Avatar, Image=Avatar with style 10.jpg"
-    },
-    {
-      "id": "avatar-11",
-      "type": "avatar",
-      "path": "assets/avatars/avatar-11.jpg",
-      "width": 256,
-      "height": 256,
-      "bytes": 17721,
-      "source": "Type=Avatar, Image=Avatar with style 11.jpg"
-    },
-    {
-      "id": "avatar-12",
-      "type": "avatar",
-      "path": "assets/avatars/avatar-12.jpg",
-      "width": 256,
-      "height": 256,
-      "bytes": 16393,
-      "source": "Type=Avatar, Image=Avatar with style 12.jpg"
-    },
-    {
-      "id": "avatar-13",
-      "type": "avatar",
-      "path": "assets/avatars/avatar-13.jpg",
-      "width": 256,
-      "height": 256,
-      "bytes": 16853,
-      "source": "Type=Avatar, Image=Avatar with style 13.jpg"
-    },
-    {
-      "id": "avatar-14",
-      "type": "avatar",
-      "path": "assets/avatars/avatar-14.jpg",
-      "width": 256,
-      "height": 256,
-      "bytes": 16361,
-      "source": "Type=Avatar, Image=Avatar with style 14.jpg"
-    },
-    {
-      "id": "avatar-15",
-      "type": "avatar",
-      "path": "assets/avatars/avatar-15.jpg",
-      "width": 256,
-      "height": 256,
-      "bytes": 17881,
-      "source": "Type=Avatar, Image=Avatar with style 15.jpg"
-    },
-    {
-      "id": "avatar-16",
-      "type": "avatar",
-      "path": "assets/avatars/avatar-16.jpg",
-      "width": 256,
-      "height": 256,
-      "bytes": 15501,
-      "source": "Type=Avatar, Image=Avatar with style 16.jpg"
-    },
-    {
-      "id": "avatar-17",
-      "type": "avatar",
-      "path": "assets/avatars/avatar-17.jpg",
-      "width": 256,
-      "height": 256,
-      "bytes": 14806,
-      "source": "Type=Avatar, Image=Avatar with style 17.jpg"
-    },
-    {
-      "id": "avatar-18",
-      "type": "avatar",
-      "path": "assets/avatars/avatar-18.jpg",
-      "width": 256,
-      "height": 256,
-      "bytes": 12973,
-      "source": "Type=Avatar, Image=Avatar with style 18.jpg"
-    },
-    {
-      "id": "avatar-19",
-      "type": "avatar",
-      "path": "assets/avatars/avatar-19.jpg",
-      "width": 256,
-      "height": 256,
-      "bytes": 12703,
-      "source": "Type=Avatar, Image=Avatar with style 19.jpg"
-    },
-    {
-      "id": "avatar-20",
-      "type": "avatar",
-      "path": "assets/avatars/avatar-20.jpg",
-      "width": 256,
-      "height": 256,
-      "bytes": 13006,
-      "source": "Type=Avatar, Image=Avatar with style 20.jpg"
-    },
-    {
-      "id": "avatar-21",
-      "type": "avatar",
-      "path": "assets/avatars/avatar-21.jpg",
-      "width": 256,
-      "height": 256,
-      "bytes": 11013,
-      "source": "Type=Avatar, Image=Avatar with style 21.jpg"
-    },
-    {
-      "id": "avatar-22",
-      "type": "avatar",
-      "path": "assets/avatars/avatar-22.jpg",
-      "width": 256,
-      "height": 256,
-      "bytes": 10817,
-      "source": "Type=Avatar, Image=Avatar with style 22.jpg"
-    },
-    {
-      "id": "avatar-23",
-      "type": "avatar",
-      "path": "assets/avatars/avatar-23.jpg",
-      "width": 256,
-      "height": 256,
-      "bytes": 10322,
-      "source": "Type=Avatar, Image=Avatar with style 23.jpg"
-    },
-    {
-      "id": "avatar-24",
-      "type": "avatar",
-      "path": "assets/avatars/avatar-24.jpg",
-      "width": 256,
-      "height": 256,
-      "bytes": 11490,
-      "source": "Type=Avatar, Image=Avatar with style 24.jpg"
-    },
-    {
-      "id": "avatar-25",
-      "type": "avatar",
-      "path": "assets/avatars/avatar-25.jpg",
-      "width": 256,
-      "height": 256,
-      "bytes": 11862,
-      "source": "Type=Avatar, Image=Avatar with style 25.jpg"
-    },
-    {
-      "id": "avatar-26",
-      "type": "avatar",
-      "path": "assets/avatars/avatar-26.jpg",
-      "width": 256,
-      "height": 256,
-      "bytes": 12877,
-      "source": "Type=Avatar, Image=Avatar with style 26.jpg"
-    },
-    {
-      "id": "avatar-27",
-      "type": "avatar",
-      "path": "assets/avatars/avatar-27.jpg",
-      "width": 256,
-      "height": 256,
-      "bytes": 7979,
-      "source": "Type=Avatar, Image=Avatar with style 27.jpg"
-    },
-    {
-      "id": "avatar-28",
-      "type": "avatar",
-      "path": "assets/avatars/avatar-28.jpg",
-      "width": 256,
-      "height": 256,
-      "bytes": 12630,
-      "source": "Type=Avatar, Image=Avatar with style 28.jpg"
-    },
-    {
-      "id": "avatar-29",
-      "type": "avatar",
-      "path": "assets/avatars/avatar-29.jpg",
-      "width": 256,
-      "height": 256,
-      "bytes": 7167,
-      "source": "Type=Avatar, Image=Avatar with style 29.jpg"
-    },
-    {
-      "id": "avatar-30",
-      "type": "avatar",
-      "path": "assets/avatars/avatar-30.jpg",
-      "width": 256,
-      "height": 256,
-      "bytes": 9431,
-      "source": "Type=Avatar, Image=Avatar with style 30.jpg"
-    },
-    {
-      "id": "avatar-31",
-      "type": "avatar",
-      "path": "assets/avatars/avatar-31.jpg",
-      "width": 256,
-      "height": 256,
-      "bytes": 13650,
-      "source": "Type=Avatar, Image=Avatar with style 31.jpg"
-    },
-    {
-      "id": "avatar-32",
-      "type": "avatar",
-      "path": "assets/avatars/avatar-32.jpg",
-      "width": 256,
-      "height": 256,
-      "bytes": 12668,
-      "source": "Type=Avatar, Image=Avatar with style 32.jpg"
-    },
-    {
-      "id": "avatar-33",
-      "type": "avatar",
-      "path": "assets/avatars/avatar-33.jpg",
-      "width": 256,
-      "height": 256,
-      "bytes": 13322,
-      "source": "Type=Avatar, Image=Avatar with style 33.jpg"
-    },
-    {
-      "id": "avatar-34",
-      "type": "avatar",
-      "path": "assets/avatars/avatar-34.jpg",
-      "width": 256,
-      "height": 256,
-      "bytes": 11456,
-      "source": "Type=Avatar, Image=Avatar with style 34.jpg"
-    },
-    {
-      "id": "avatar-35",
-      "type": "avatar",
-      "path": "assets/avatars/avatar-35.jpg",
-      "width": 256,
-      "height": 256,
-      "bytes": 14456,
-      "source": "Type=Avatar, Image=Avatar with style 35.jpg"
+      "bytes": 10923,
+      "source": "Figma Avatar/Female/05 (Banhaten 3.0, Avatar page)"
     },
     {
       "id": "nature-01",
