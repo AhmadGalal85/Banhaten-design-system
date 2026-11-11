@@ -5880,20 +5880,25 @@
       ]
     },
     "slider": {
-      "description": "Figma-matched accessible range control built on Radix Slider with single and double-node values, text and tooltip indicators, RTL, vertical, disabled, ticked, tone, size, pill, and keyboard-ready states.",
+      "description": "Figma-matched accessible range control built on Radix Slider with single and double-node values, text and tooltip indicators, RTL, vertical, disabled, ticked, tone, size, pill, and keyboard-ready states, plus a stepped slider for a fixed set of steps and a compact scrubber bar.",
       "dependencies": {
         "@radix-ui/react-slider": "^1.4.0",
         "class-variance-authority": "^0.7.1"
       },
       "parts": [
-        "Slider"
+        "Slider",
+        "SteppedSlider",
+        "Scrubber"
       ],
       "supportedExports": [
         {
           "source": "components/slider.tsx",
           "values": [
+            "Scrubber",
+            "scrubberVariants",
             "Slider",
-            "sliderVariants"
+            "sliderVariants",
+            "SteppedSlider"
           ]
         }
       ],
@@ -5931,7 +5936,10 @@
         "tooltip indicators",
         "thumb grip",
         "pill variant",
-        "vertical orientation"
+        "vertical orientation",
+        "stepped slider",
+        "step marks",
+        "scrubber"
       ],
       "rtl": {
         "inheritsDirection": true,
@@ -5981,9 +5989,39 @@
         "--bh-content-disabled",
         "--bh-content-subtle",
         "--bh-interactive-indicator-default",
+        "--bh-opacity-0",
         "--bh-opacity-60",
         "--bh-radius-full",
         "--bh-radius-md-6",
+        "--bh-scrubber-bg",
+        "--bh-scrubber-brand-handle-bg",
+        "--bh-scrubber-brand-handle-bg-active",
+        "--bh-scrubber-brand-indicator-bg",
+        "--bh-scrubber-brand-indicator-bg-hover",
+        "--bh-scrubber-content",
+        "--bh-scrubber-content-hover",
+        "--bh-scrubber-disabled-opacity",
+        "--bh-scrubber-handle-active-current",
+        "--bh-scrubber-handle-bg",
+        "--bh-scrubber-handle-bg-active",
+        "--bh-scrubber-handle-bg-hover",
+        "--bh-scrubber-handle-current",
+        "--bh-scrubber-handle-height",
+        "--bh-scrubber-handle-height-active",
+        "--bh-scrubber-handle-height-hover",
+        "--bh-scrubber-handle-hover-current",
+        "--bh-scrubber-handle-width",
+        "--bh-scrubber-handle-width-active",
+        "--bh-scrubber-height-md",
+        "--bh-scrubber-height-sm",
+        "--bh-scrubber-indicator-bg",
+        "--bh-scrubber-indicator-bg-hover",
+        "--bh-scrubber-indicator-current",
+        "--bh-scrubber-indicator-hover-current",
+        "--bh-scrubber-padding-x",
+        "--bh-scrubber-radius-md",
+        "--bh-scrubber-radius-sm",
+        "--bh-scrubber-width",
         "--bh-slider-indicator-gap",
         "--bh-slider-pill-height",
         "--bh-slider-pill-radius",
@@ -6022,6 +6060,25 @@
         "--bh-space-md-8",
         "--bh-space-sm-6",
         "--bh-space-xl-12",
+        "--bh-stepped-slider-dash-bg",
+        "--bh-stepped-slider-dash-width",
+        "--bh-stepped-slider-disabled-opacity",
+        "--bh-stepped-slider-dot-bg",
+        "--bh-stepped-slider-dot-size",
+        "--bh-stepped-slider-gap",
+        "--bh-stepped-slider-grip-bg",
+        "--bh-stepped-slider-grip-size",
+        "--bh-stepped-slider-indicator-bg",
+        "--bh-stepped-slider-label-content",
+        "--bh-stepped-slider-mark-height",
+        "--bh-stepped-slider-mark-inset",
+        "--bh-stepped-slider-mark-width",
+        "--bh-stepped-slider-radius",
+        "--bh-stepped-slider-thumb-bg",
+        "--bh-stepped-slider-thumb-width",
+        "--bh-stepped-slider-track-bg",
+        "--bh-stepped-slider-track-height",
+        "--bh-stepped-slider-width",
         "--bh-text-body-2xs-medium-font-size",
         "--bh-text-body-2xs-medium-font-weight",
         "--bh-text-body-2xs-medium-letter-spacing",
@@ -6034,13 +6091,20 @@
         "--bh-text-body-sm-medium-font-weight",
         "--bh-text-body-sm-medium-letter-spacing",
         "--bh-text-body-sm-medium-line-height",
+        "--bh-text-body-sm-regular-font-size",
+        "--bh-text-body-sm-regular-font-weight",
+        "--bh-text-body-sm-regular-letter-spacing",
+        "--bh-text-body-sm-regular-line-height",
         "--bh-z-base",
         "--bh-z-overlay",
         "--bh-z-popover",
         "--bh-z-raised",
+        "--elevation-component-focus-ring",
         "--elevation-slider-thumb",
         "--elevation-slider-thumb-focus",
-        "--elevation-slider-tooltip"
+        "--elevation-slider-tooltip",
+        "--elevation-stepped-slider-thumb",
+        "--elevation-stepped-slider-thumb-focus"
       ]
     },
     "progress": {
