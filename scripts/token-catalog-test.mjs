@@ -63,7 +63,7 @@ for (const { owner, relativePath } of firstCompilation.sourceFiles) {
 assert.deepEqual(
   firstCompilation.projectionStats,
   [
-    { from: "effects", to: "darkEffects", count: 44 },
+    { from: "effects", to: "darkEffects", count: 45 },
     { from: "overrides", to: "darkEffects", count: 10 },
     { from: "components", to: "scopedAliases", count: 87 },
     { from: "effects", to: "scopedAliases", count: 5 },
@@ -93,8 +93,8 @@ assert.equal(
 )
 assert.deepEqual(
   partitionSharedEntries(effects, darkEffects),
-  { exact: 34, overridden: 10 },
-  "dark effects must project 34 exact effects and explicitly override 10",
+  { exact: 35, overridden: 10 },
+  "dark effects must project 35 exact effects and explicitly override 10",
 )
 
 const figmaLightElevationScale = {
