@@ -35,7 +35,7 @@ The implementation covers the Alert matrix from Figma:
 | `dir` | inherited |
 | `title` | none |
 | `description` | none |
-| `descriptionColor` | `status`: the description in the status colour; `default` sets it in `content/default`, as the ATS360 frames do |
+| `descriptionColor` | `status`: the description in the strong status colour; `default` sets it in `content/default`, as the ATS360 frames do |
 | `icon` | the status icon; pass a node to replace it |
 | `messages` | English close-button message; accepts partial localized overrides |
 | `closeLabel` | overrides `messages.close` |
@@ -58,7 +58,7 @@ The implementation covers the Alert matrix from Figma:
 - Expanded action rows retain `20px` of block-end padding.
 - Expanded height grows with title and description content; direction does not select a height.
 - Titles use `15px / 24px` medium text.
-- Descriptions use `14px / 20px` regular text in the status colour (`content/{status}/default`, as in the library), or `content/default` with `descriptionColor="default"`. Titles use the strong status colour.
+- Descriptions use `14px / 20px` regular text in the strong status colour (`content/{status}/strong`), the same colour as the semibold title, or `content/default` with `descriptionColor="default"`. The default status colours fell below the WCAG AA 4.5:1 text contrast on their tinted backgrounds (light warning 3.58, light success 3.64, dark danger 3.99, and info in the dark blue and purple themes); the strong colours measure 5.0:1 or more in every theme and mode.
 
 ## Token Contract
 
@@ -66,7 +66,7 @@ The component consumes Banhaten semantic tokens and component aliases. Do not ha
 
 - Backgrounds: `--bh-bg-danger-subtle`, `--bh-bg-success-subtle`, `--bh-bg-warning-subtle`, `--bh-bg-info-subtle`, `--bh-bg-neutral-subtle`
 - Borders: `--bh-border-danger-subtle`, `--bh-border-success-subtle`, `--bh-border-warning-subtle`, `--bh-border-info-subtle`, `--bh-border-subtle`, `--bh-border-default`
-- Content: `--bh-content-danger-strong`, `--bh-content-success-strong`, `--bh-content-warning-strong`, `--bh-content-brand-strong` for titles; `--bh-content-danger-default`, `--bh-content-success-default`, `--bh-content-warning-default`, `--bh-content-brand-default` for descriptions and icons; `--bh-content-default`
+- Content: `--bh-content-danger-strong`, `--bh-content-success-strong`, `--bh-content-warning-strong`, `--bh-content-brand-strong` for titles and descriptions; `--bh-content-danger-default`, `--bh-content-success-default`, `--bh-content-warning-default`, `--bh-content-brand-default` for icons; `--bh-content-default`
 - Shape: `--bh-radius-lg-8`, `--bh-radius-xl-10`, `--bh-radius-full`
 - Space: `--bh-space-md-8`, `--bh-space-xl-12`, `--bh-space-3xl-16`, `--bh-space-4xl-20`
 
