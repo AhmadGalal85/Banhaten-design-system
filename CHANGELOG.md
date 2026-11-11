@@ -6,6 +6,9 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 
 ### Added
 
+- `SteppedSlider` picks one of a fixed set of steps, such as an effort level, matching the Stepped slider set in Figma. It draws a 248px, 24px-tall track with a mark for each step and a white notch thumb, and accepts optional `startLabel` and `endLabel` text. `markerStep` draws one mark as a dash for a default or recommended step, and `showGrip` adds a dot to the thumb. Values run from 1 to `steps`.
+- `Scrubber` adjusts one value in place, such as brightness, matching the Scrubber set in Figma. The label and value sit inside a 32px (`md`) or 28px (`sm`) bar, the fill grows from the start, and a thin handle marks the value. It has `neutral` and `brand` tones, Figma's hover and pressed states, `formatValue` for the value text, and `showValue` and `showHandle` to hide either.
+- Both export from `components/slider.tsx`, follow the inherited direction, and come with `--bh-stepped-slider-*`, `--bh-scrubber-*` and `--elevation-stepped-slider-thumb*` tokens. Updating `slider` installs them; nothing changes for `Slider`.
 - `getAvatarInitials(name)` returns avatar initials: first and last name ("Ahmed Galal" → AG), one letter for a single name, and one letter for Arabic names.
 
 ### Changed
