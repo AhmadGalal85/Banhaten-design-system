@@ -28,6 +28,60 @@ Slider is an accessible value and range control built on Radix Slider. It matche
 
 Use `showTicks` and `tickCount` for dotted track markers. Use `indicator` for Figma text/tooltip markers, `thumbLabel` or `thumbLabels` to customize marker text, `showThumbGrip` for pill controls, and `ariaValueText` for assistive value formatting.
 
+## Stepped slider
+
+`SteppedSlider` picks one of a fixed set of steps, such as an effort level. It matches the Stepped slider set in the Slider page of the Figma library: a 248px track, 24px tall, with a mark for each step and a white notch thumb.
+
+```tsx
+const effortLabels = ["Low", "Medium", "High", "Extra high", "Max"]
+
+<SteppedSlider
+  aria-label="Effort"
+  ariaValueText={(step) => effortLabels[step - 1] + " effort"}
+  defaultValue={3}
+  endLabel="Smarter"
+  markerStep={2}
+  startLabel="Faster"
+  steps={5}
+/>
+```
+
+| Prop | Values |
+| --- | --- |
+| `steps` | Number of steps, at least 2. The Figma set covers 3 to 6. |
+| `value`, `defaultValue` | The current step, from 1 to `steps`. |
+| `onValueChange`, `onValueCommit` | Called with the step number. |
+| `markerStep` | Draws that step's mark as a dash, for a default or recommended step. |
+| `startLabel`, `endLabel` | Labels above the track at each end. They are visual only; name the control with `aria-label`. |
+| `showGrip` | Shows a dot on the thumb. |
+| `ariaValueText` | Text announced for the current step, as a string or `(step, steps) => string`. |
+| `disabled` | Dims the whole control to 50% and removes the thumb shadow. |
+
+The fill runs from the start of the track to the far edge of the thumb, so the first step fills the thumb's width and the last step fills the track. The thumb shows the system focus color as a 2px inner ring.
+
+## Scrubber
+
+`Scrubber` adjusts one value in place, such as brightness or volume. The label and the value sit inside the bar, the fill grows from the start, and a thin handle marks the value. It matches the Scrubber set in Figma.
+
+```tsx
+<Scrubber defaultValue={50} label="Brightness" />
+<Scrubber defaultValue={65} label="Volume" tone="brand" size="sm" />
+```
+
+| Prop | Values |
+| --- | --- |
+| `size` | `md` (32px, the default), `sm` (28px) |
+| `tone` | `neutral` (the default), `brand` |
+| `label` | Text at the start of the bar. A string label also names the control; pass `aria-label` for any other label. |
+| `value`, `defaultValue`, `min`, `max`, `step` | A single number. The range defaults to 0–100. |
+| `formatValue` | `(value, min, max) => ReactNode` for the text at the end. Defaults to a whole percentage of the range. |
+| `showValue`, `showHandle` | Hide the value text or the handle. Both default to `true`. |
+| `onValueChange`, `onValueCommit`, `ariaValueText`, `disabled` | As on `Slider`, with a single number. |
+
+States follow the Figma set. On hover the fill gets stronger, the text moves from `content/subtle` to `content/default`, and the handle grows from 16px to 18px. While pressed the handle grows to 20px tall and 3px wide. Disabled dims the bar to 50% and hides the handle. Keyboard focus draws the component focus ring around the bar. Clicking anywhere on the bar moves the value there.
+
+Both components resolve direction from `dir`, a `DirectionProvider`, or the nearest `dir` attribute, so in RTL the fill, the marks and the labels start on the right and the arrow keys follow the reading direction.
+
 ## Tokens
 
 Slider consumes component aliases for track size, thumb size, pill height, tick geometry, thumb elevation, and semantic color roles. Tones map to semantic brand/status/accent tokens so color theme changes are inherited automatically.
@@ -68,14 +122,14 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 
 | Field | Values |
 | --- | --- |
-| `supportedExports` | `components/slider.tsx: Slider, sliderVariants` |
-| `parts` | `Slider` |
+| `supportedExports` | `components/slider.tsx: Scrubber, scrubberVariants, Slider, sliderVariants, SteppedSlider` |
+| `parts` | `Slider`, `SteppedSlider`, `Scrubber` |
 | `registryDependencies` | None |
-| `features` | `ticks`, `text indicators`, `tooltip indicators`, `thumb grip`, `pill variant`, `vertical orientation` |
+| `features` | `ticks`, `text indicators`, `tooltip indicators`, `thumb grip`, `pill variant`, `vertical orientation`, `stepped slider`, `step marks`, `scrubber` |
 | `indicators` | `none`, `lower-text`, `upper-text`, `lower-tooltip`, `upper-tooltip` |
 | `sizes` | `sm`, `default`, `lg` |
 | `states` | `default`, `disabled` |
-| `tokens` | `--bh-bg-always-white`, `--bh-bg-brand-soft`, `--bh-bg-brand-subtle`, `--bh-bg-danger-default`, `--bh-bg-danger-soft`, `--bh-bg-danger-subtle`, `--bh-bg-default`, `--bh-bg-disabled`, `--bh-bg-neutral-bold`, `--bh-bg-neutral-soft`, `--bh-bg-neutral-subtle`, `--bh-bg-raised`, `--bh-bg-success-default`, `--bh-bg-success-soft`, `--bh-bg-success-subtle`, `--bh-bg-warning-default`, `--bh-bg-warning-soft`, `--bh-bg-warning-subtle`, `--bh-border-brand-strong`, `--bh-border-brand-subtle`, `--bh-border-danger-strong`, `--bh-border-danger-subtle`, `--bh-border-disabled`, `--bh-border-strong`, `--bh-border-subtle`, `--bh-border-success-strong`, `--bh-border-success-subtle`, `--bh-border-warning-strong`, `--bh-border-warning-subtle`, `--bh-content-default`, `--bh-content-disabled`, `--bh-content-subtle`, `--bh-interactive-indicator-default`, `--bh-opacity-60`, `--bh-radius-full`, `--bh-radius-md-6`, `--bh-slider-indicator-gap`, `--bh-slider-pill-height`, `--bh-slider-pill-radius`, `--bh-slider-pill-thumb-border-width`, `--bh-slider-pill-thumb-width`, `--bh-slider-pill-track-bg`, `--bh-slider-range-bg`, `--bh-slider-thumb-bg`, `--bh-slider-thumb-grip-bg`, `--bh-slider-thumb-grip-width`, `--bh-slider-thumb-pill-bg`, `--bh-slider-thumb-pill-border`, `--bh-slider-thumb-radius`, `--bh-slider-thumb-ring-bg`, `--bh-slider-thumb-ring-width-current`, `--bh-slider-thumb-ring-width-lg`, `--bh-slider-thumb-ring-width-md`, `--bh-slider-thumb-ring-width-sm`, `--bh-slider-thumb-size-current`, `--bh-slider-thumb-size-lg`, `--bh-slider-thumb-size-md`, `--bh-slider-thumb-size-sm`, `--bh-slider-tick-bg`, `--bh-slider-tick-gap`, `--bh-slider-tick-size`, `--bh-slider-track-bg`, `--bh-slider-track-radius`, `--bh-slider-track-size-current`, `--bh-slider-track-size-lg`, `--bh-slider-track-size-md`, `--bh-slider-track-size-sm`, `--bh-slider-vertical-height`, `--bh-slider-width`, `--bh-space-6xl-32`, `--bh-space-lg-10`, `--bh-space-md-8`, `--bh-space-sm-6`, `--bh-space-xl-12`, `--bh-text-body-2xs-medium-font-size`, `--bh-text-body-2xs-medium-font-weight`, `--bh-text-body-2xs-medium-letter-spacing`, `--bh-text-body-2xs-medium-line-height`, `--bh-text-body-2xs-regular-font-size`, `--bh-text-body-2xs-regular-font-weight`, `--bh-text-body-2xs-regular-letter-spacing`, `--bh-text-body-2xs-regular-line-height`, `--bh-text-body-sm-medium-font-size`, `--bh-text-body-sm-medium-font-weight`, `--bh-text-body-sm-medium-letter-spacing`, `--bh-text-body-sm-medium-line-height`, `--bh-z-base`, `--bh-z-overlay`, `--bh-z-popover`, `--bh-z-raised`, `--elevation-slider-thumb`, `--elevation-slider-thumb-focus`, `--elevation-slider-tooltip` |
+| `tokens` | `--bh-bg-always-white`, `--bh-bg-brand-soft`, `--bh-bg-brand-subtle`, `--bh-bg-danger-default`, `--bh-bg-danger-soft`, `--bh-bg-danger-subtle`, `--bh-bg-default`, `--bh-bg-disabled`, `--bh-bg-neutral-bold`, `--bh-bg-neutral-soft`, `--bh-bg-neutral-subtle`, `--bh-bg-raised`, `--bh-bg-success-default`, `--bh-bg-success-soft`, `--bh-bg-success-subtle`, `--bh-bg-warning-default`, `--bh-bg-warning-soft`, `--bh-bg-warning-subtle`, `--bh-border-brand-strong`, `--bh-border-brand-subtle`, `--bh-border-danger-strong`, `--bh-border-danger-subtle`, `--bh-border-disabled`, `--bh-border-strong`, `--bh-border-subtle`, `--bh-border-success-strong`, `--bh-border-success-subtle`, `--bh-border-warning-strong`, `--bh-border-warning-subtle`, `--bh-content-default`, `--bh-content-disabled`, `--bh-content-subtle`, `--bh-interactive-indicator-default`, `--bh-opacity-0`, `--bh-opacity-60`, `--bh-radius-full`, `--bh-radius-md-6`, `--bh-scrubber-bg`, `--bh-scrubber-brand-handle-bg`, `--bh-scrubber-brand-handle-bg-active`, `--bh-scrubber-brand-indicator-bg`, `--bh-scrubber-brand-indicator-bg-hover`, `--bh-scrubber-content`, `--bh-scrubber-content-hover`, `--bh-scrubber-disabled-opacity`, `--bh-scrubber-handle-active-current`, `--bh-scrubber-handle-bg`, `--bh-scrubber-handle-bg-active`, `--bh-scrubber-handle-bg-hover`, `--bh-scrubber-handle-current`, `--bh-scrubber-handle-height`, `--bh-scrubber-handle-height-active`, `--bh-scrubber-handle-height-hover`, `--bh-scrubber-handle-hover-current`, `--bh-scrubber-handle-width`, `--bh-scrubber-handle-width-active`, `--bh-scrubber-height-md`, `--bh-scrubber-height-sm`, `--bh-scrubber-indicator-bg`, `--bh-scrubber-indicator-bg-hover`, `--bh-scrubber-indicator-current`, `--bh-scrubber-indicator-hover-current`, `--bh-scrubber-padding-x`, `--bh-scrubber-radius-md`, `--bh-scrubber-radius-sm`, `--bh-scrubber-width`, `--bh-slider-indicator-gap`, `--bh-slider-pill-height`, `--bh-slider-pill-radius`, `--bh-slider-pill-thumb-border-width`, `--bh-slider-pill-thumb-width`, `--bh-slider-pill-track-bg`, `--bh-slider-range-bg`, `--bh-slider-thumb-bg`, `--bh-slider-thumb-grip-bg`, `--bh-slider-thumb-grip-width`, `--bh-slider-thumb-pill-bg`, `--bh-slider-thumb-pill-border`, `--bh-slider-thumb-radius`, `--bh-slider-thumb-ring-bg`, `--bh-slider-thumb-ring-width-current`, `--bh-slider-thumb-ring-width-lg`, `--bh-slider-thumb-ring-width-md`, `--bh-slider-thumb-ring-width-sm`, `--bh-slider-thumb-size-current`, `--bh-slider-thumb-size-lg`, `--bh-slider-thumb-size-md`, `--bh-slider-thumb-size-sm`, `--bh-slider-tick-bg`, `--bh-slider-tick-gap`, `--bh-slider-tick-size`, `--bh-slider-track-bg`, `--bh-slider-track-radius`, `--bh-slider-track-size-current`, `--bh-slider-track-size-lg`, `--bh-slider-track-size-md`, `--bh-slider-track-size-sm`, `--bh-slider-vertical-height`, `--bh-slider-width`, `--bh-space-6xl-32`, `--bh-space-lg-10`, `--bh-space-md-8`, `--bh-space-sm-6`, `--bh-space-xl-12`, `--bh-stepped-slider-dash-bg`, `--bh-stepped-slider-dash-width`, `--bh-stepped-slider-disabled-opacity`, `--bh-stepped-slider-dot-bg`, `--bh-stepped-slider-dot-size`, `--bh-stepped-slider-gap`, `--bh-stepped-slider-grip-bg`, `--bh-stepped-slider-grip-size`, `--bh-stepped-slider-indicator-bg`, `--bh-stepped-slider-label-content`, `--bh-stepped-slider-mark-height`, `--bh-stepped-slider-mark-inset`, `--bh-stepped-slider-mark-width`, `--bh-stepped-slider-radius`, `--bh-stepped-slider-thumb-bg`, `--bh-stepped-slider-thumb-width`, `--bh-stepped-slider-track-bg`, `--bh-stepped-slider-track-height`, `--bh-stepped-slider-width`, `--bh-text-body-2xs-medium-font-size`, `--bh-text-body-2xs-medium-font-weight`, `--bh-text-body-2xs-medium-letter-spacing`, `--bh-text-body-2xs-medium-line-height`, `--bh-text-body-2xs-regular-font-size`, `--bh-text-body-2xs-regular-font-weight`, `--bh-text-body-2xs-regular-letter-spacing`, `--bh-text-body-2xs-regular-line-height`, `--bh-text-body-sm-medium-font-size`, `--bh-text-body-sm-medium-font-weight`, `--bh-text-body-sm-medium-letter-spacing`, `--bh-text-body-sm-medium-line-height`, `--bh-text-body-sm-regular-font-size`, `--bh-text-body-sm-regular-font-weight`, `--bh-text-body-sm-regular-letter-spacing`, `--bh-text-body-sm-regular-line-height`, `--bh-z-base`, `--bh-z-overlay`, `--bh-z-popover`, `--bh-z-raised`, `--elevation-component-focus-ring`, `--elevation-slider-thumb`, `--elevation-slider-thumb-focus`, `--elevation-slider-tooltip`, `--elevation-stepped-slider-thumb`, `--elevation-stepped-slider-thumb-focus` |
 | `tones` | `brand`, `neutral`, `success`, `warning`, `danger` |
 | `valueModes` | `single`, `range`, `multi-thumb` |
 <!-- registry-contract:end -->
