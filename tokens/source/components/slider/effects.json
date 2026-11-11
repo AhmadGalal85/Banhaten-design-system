@@ -3,7 +3,8 @@
   "projections": {
     "darkEffects": [
       "--elevation-slider-thumb-focus",
-      "--elevation-slider-tooltip"
+      "--elevation-slider-tooltip",
+      "--elevation-stepped-slider-thumb-focus"
     ]
   },
   "values": {
@@ -18,6 +19,14 @@
     "--elevation-slider-tooltip": {
       "type": "alias",
       "value": "var(--elevation-04)"
+    },
+    "--elevation-stepped-slider-thumb": {
+      "type": "alias",
+      "value": "var(--elevation-03)"
+    },
+    "--elevation-stepped-slider-thumb-focus": {
+      "type": "string",
+      "value": "inset 0 0 0 var(--bh-border-width-strong) var(--bh-border-focus), var(--elevation-stepped-slider-thumb)"
     }
   }
 }
