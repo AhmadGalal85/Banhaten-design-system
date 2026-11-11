@@ -13,9 +13,9 @@ import {
 
 import avatar01 from "../../../assets/avatars/avatar-01.jpg"
 import avatar04 from "../../../assets/avatars/avatar-04.jpg"
-import avatar11 from "../../../assets/avatars/avatar-11.jpg"
-import avatar22 from "../../../assets/avatars/avatar-22.jpg"
-import avatar30 from "../../../assets/avatars/avatar-30.jpg"
+import avatar11 from "../../../assets/avatars/avatar-08.jpg"
+import avatar22 from "../../../assets/avatars/avatar-02.jpg"
+import avatar30 from "../../../assets/avatars/avatar-10.jpg"
 import {
   Badge,
   Button,

@@ -9,7 +9,7 @@ import artMoon from "../../../../../registry/assets/images/art-02.jpg"
 import artCity from "../../../../../registry/assets/images/art-04.jpg"
 import flower from "../../../../../registry/assets/images/nature-01.jpg"
 import bloom from "../../../../../registry/assets/images/nature-03.jpg"
-import avatar from "../../../../../registry/assets/avatars/avatar-23.jpg"
+import avatar from "../../../../../registry/assets/avatars/avatar-03.jpg"
 import "./everyday.css"
 
 function EverydayHeader({ title, children }: { title: string; children?: React.ReactNode }) {

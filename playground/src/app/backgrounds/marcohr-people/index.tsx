@@ -92,7 +92,7 @@ const avatar07 = new URL("../../../assets/avatars/avatar-07.jpg", import.meta.ur
 const avatar08 = new URL("../../../assets/avatars/avatar-08.jpg", import.meta.url).href
 const avatar09 = new URL("../../../assets/avatars/avatar-09.jpg", import.meta.url).href
 const avatar10 = new URL("../../../assets/avatars/avatar-10.jpg", import.meta.url).href
-const avatar11 = new URL("../../../assets/avatars/avatar-11.jpg", import.meta.url).href
+const avatar11 = new URL("../../../assets/avatars/avatar-01.jpg", import.meta.url).href
 
 const ltrCopy: MarcoHrCopy = {
   accountEmail: "hello@wavespace.agency",
