@@ -13,6 +13,7 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 
 ### Changed
 
+- New avatar images: ten illustrated portraits, five men and five women, replace the photo avatars. They are `assets/avatars/avatar-01.jpg` to `avatar-10.jpg` (256×256), alternating man and woman so consecutive avatars in a stack are different people, and they match the `Avatar/Male/01–05` and `Avatar/Female/01–05` image styles in Figma. The registry `avatar-01.jpg` and Activity Feed's default `activity-feed-avatar.png` now show the first portrait; updating `avatar` or `activity-feed` replaces those files. The 25 other photo avatars (`avatar-11` to `avatar-35`) are removed from the playground assets.
 - Avatar initials appear only from `md` (32px) up. At `2xs`, `xs` and `sm`, an `AvatarFallback` with text shows the user icon; the text stays available to screen readers. Fallbacks with your own elements are unchanged.
 - `AvatarFallback` shows two letters at most and one letter for Arabic text, and turns a name with a space into initials.
 - Initials follow the type scale: 13px at `md`, 14px at `lg`, 15px at `xl`, 17px at `2xl`, 20px at `3xl` and 24px at `4xl`, all semibold. They were 12 / 14 / 14 / 14 / 15 / 15px. `--bh-avatar-fallback-font-size-md` through `-4xl` now alias the body-xs, body-sm, body-md, heading-xs, heading-sm and heading-md sizes.
