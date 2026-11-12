@@ -352,7 +352,7 @@ const buttonAlternatives: DocAlternative[] = [
     id: "icons",
     title: "Icons",
     description:
-      "`data-icon` applies the leading or trailing optical offset, and icon-only buttons carry an `aria-label` instead of visible text.",
+      "`data-icon` marks a leading or trailing icon, which sits at the same edge padding as text. Icon-only buttons carry an `aria-label` instead of visible text.",
     code: iconsCode,
     children: (
       <div className="flex flex-wrap items-center gap-3">

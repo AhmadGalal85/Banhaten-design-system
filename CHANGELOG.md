@@ -23,6 +23,13 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 ### Fixed
 
 - Alert descriptions meet WCAG AA text contrast. Danger, success, warning and info descriptions now use the strong status color (`--bh-content-{status}-strong`, `--bh-content-brand-strong` for info), the same color as the title, which stays semibold. The default status colors measured below 4.5:1 on their tinted backgrounds: warning 3.58 and success 3.64 in light mode, danger 3.99 in dark mode, and info 4.35 and 4.29 in the dark blue and purple themes. The strong colors measure 5.0:1 or more in all seven themes, light and dark. This closes the warning Alert known issue from 0.8.0. In Figma, the RTL Alert variants used the default color and now match the LTR ones.
+- Button padding has two steps and no longer depends on icons. Content sits 16px from the edge on `default`, `lg` and `xl` and 12px on `sm` and `xs`, whether a side starts with text or an icon, matching the Button set in Figma.
+  - `--bh-button-lg-padding-x` and `--bh-button-md-padding-x` are now 16px; they were 12 and 10.
+  - `--bh-button-sm-padding-x` and `--bh-button-xs-padding-x` are now 12px; they were 8 and 6.
+  - `--bh-button-label-padding-x` and `--bh-button-icon-offset` are now 0; they were 4px and −2px.
+  - `--bh-button-gap` is now 8px and `--bh-button-gap-xs` 6px; they were 4 and 2. The space between an icon and its label stays the same.
+  - Text-only buttons look the same at `lg`, `xl` and `sm` and grow 4px at `default` and `xs`. A side that starts with an icon moves out by 6px at `lg`, `xl` and `sm` and 8px at `default` and `xs`. The old −2px offset pulled icons in.
+  - Toolbar buttons and the expanded Page Header actions read the same tokens and change with them.
 - Figma: the RTL variants of Avatar group stacked 1.2 put the add button and the "+N" count on the left of the stack, and each avatar overlaps the one before it, matching `AvatarGroup` in RTL.
 - The `AvatarGroupCount` circle uses the opaque `--bh-bg-dim` background instead of the translucent `--bh-bg-neutral-subtle`, so the avatar it overlaps no longer shows through behind the count. This matches the Figma group.
 - `AvatarFallback` and `AvatarIcon` without their own `size` now follow the size of the `Avatar` around them. Before, they used the `xl` text and icon size at every avatar size.

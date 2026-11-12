@@ -55,15 +55,15 @@ Button consumes semantic interaction, content, border, radius, typography, spaci
 
 - Typography: `--bh-text-button-*` (body-sm medium, 14/20) for default, `lg` and `xl`; `--bh-text-button-sm-*` (body-xs medium, 13/20) for `xs` and `sm`
 - Shape: `--bh-control-default`
-- Heights and padding: `--bh-button-*-height`, `--bh-button-*-padding-x`, `--bh-button-*-padding-y`
-- Icon rhythm: `--bh-button-icon-size` is an 18px glyph inside `--bh-button-icon-slot-size` at 20px; `--bh-button-icon-offset` and `--bh-button-label-padding-x` preserve optical alignment.
+- Heights and padding: `--bh-button-*-height`, `--bh-button-*-padding-x`, `--bh-button-*-padding-y`. Content sits 16px from the edge on `default`, `lg` and `xl` and 12px on `sm` and `xs`, whether it starts or ends with text or an icon.
+- Icon rhythm: `--bh-button-icon-size` is an 18px glyph inside `--bh-button-icon-slot-size` at 20px. `--bh-button-gap` (8px, 6px on `xs` through `--bh-button-gap-xs`) separates icon and label; `--bh-button-icon-offset` and `--bh-button-label-padding-x` are 0 so icons and text share the same edge padding.
 - Effects: `--elevation-button-raised`, `--elevation-button-secondary`, `--elevation-button-soft`, `--elevation-button-focus`, `--elevation-button-danger-focus`
 
 ## RTL Rules
 
 - Button inherits `dir` from the nearest parent.
 - Text labels render with `dir="auto"` so Arabic and English labels resolve naturally.
-- Use `data-icon="inline-start"` and `data-icon="inline-end"` for optical icon offsets.
+- Use `data-icon="inline-start"` and `data-icon="inline-end"` to mark leading and trailing icons.
 - Use `data-rtl-flip="true"` only for directional icons that should mirror, such as arrows and chevrons.
 
 ## Accessibility

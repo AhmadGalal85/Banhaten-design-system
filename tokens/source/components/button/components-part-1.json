@@ -3,11 +3,11 @@
   "values": {
     "--bh-button-gap": {
       "type": "alias",
-      "value": "var(--bh-space-xs-4)"
+      "value": "var(--bh-space-md-8)"
     },
     "--bh-button-gap-xs": {
       "type": "alias",
-      "value": "var(--bh-space-xxs-2)"
+      "value": "var(--bh-space-sm-6)"
     }
   }
 }
