@@ -4,6 +4,8 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 
 ## Unreleased
 
+## 0.11.0 - 2026-11-12
+
 ### Added
 
 - `SteppedSlider` picks one of a fixed set of steps, such as an effort level, matching the Stepped slider set in Figma. It draws a 248px, 24px-tall track with a mark for each step and a white notch thumb, and accepts optional `startLabel` and `endLabel` text. `markerStep` draws one mark as a dash for a default or recommended step, and `showGrip` adds a dot to the thumb. Values run from 1 to `steps`.
@@ -42,6 +44,9 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 
 - If you relied on initials at `2xs`, `xs` or `sm`, use `md` or larger, or render your own element inside `AvatarFallback`.
 - Figma: after the library is published, accept the library update. The Avatar set shows the icon at 2xs–sm and the new initials sizes.
+- Buttons at `default` and `xs` are 4px wider, and buttons with icons are wider at every size. Check rows of buttons that sit in a fixed width.
+- If a theme overrides `--bh-button-label-padding-x` or `--bh-button-icon-offset`, that value now adds to the new edge padding. Remove the override, or set it to 0, to get the 16px and 12px edges.
+- Figma: after the library is published, accept the library update. The Button set uses the same 16px and 12px edges, with and without icons.
 
 ## 0.10.0 - 2026-11-11
 
