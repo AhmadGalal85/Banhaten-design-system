@@ -263,7 +263,11 @@ const TaskListRoot = React.forwardRef<HTMLDivElement, TaskListRootProps>(
           data-slot="task-list"
           data-surface={surface}
           ref={ref}
-          className={cn("min-w-0 max-w-full", className)}
+          className={cn(
+            "min-w-0 max-w-full",
+            surface === "card" && "bh-elevation-overlay",
+            className
+          )}
           {...props}
         />
       </TaskListContext.Provider>

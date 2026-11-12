@@ -57,6 +57,34 @@ separate exact recipe for each mode.
 | `--elevation-06` | `elevation/06` | Modals and dialogs |
 | `--elevation-07` | `elevation/07` | Full-overlay surfaces that require maximum depth |
 
+### Overlay ring
+
+Each `elevation/0x` style in Figma also carries an Overlay-blended copy of its
+outline ring. The variable it uses is `shadow/drop-ring-overlay`: 6% black in Light and 0% in Dark.
+On a colored background, the ring takes on that color's hue instead of reading
+as a gray line. On light and dark backgrounds it changes nothing visible. Only
+the ring gets an Overlay copy, because Figma renders at most 10 effects per
+layer, and `elevation/07` already uses all 10.
+
+In code, the matching token is `--elevation-overlay-ring`. `box-shadow` has no
+blend modes, so the `bh-elevation-overlay` class draws the ring on a `::before`
+layer with `mix-blend-mode: overlay`. It also sets `position: relative` at the
+lowest priority, so Tailwind's `absolute`, `fixed` or `sticky` still win.
+
+A browser only blends that layer with the page behind the surface when the
+surface sits in normal page flow:
+
+- Use it on in-page surfaces. Today that's the task list card, the agent input
+  frame and the approval card.
+- Don't use it on surfaces that form their own stacking context: popovers,
+  menus, tooltips, modals, toggle handles, slider thumbs and fixed or animated
+  layers. There, it blends with nothing and doubles the ring.
+- Don't use it on surfaces that clip their own overflow, such as file upload
+  rows. The clip hides the ring.
+
+Those surfaces keep the plain `--elevation-0x` shadow. That shadow looks the
+same on light backgrounds; only the Overlay tint over color is missing.
+
 Components consume the semantic alias that describes purpose rather than
 selecting a visual step directly. Focus rings and inset borders remain distinct
 effect recipes, but they share the `--elevation-*` public namespace so there is

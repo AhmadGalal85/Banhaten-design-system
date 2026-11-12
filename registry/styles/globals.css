@@ -1556,6 +1556,7 @@
   --elevation-component-default: 0px 1px 2px 0px rgb(15 17 20 / 0.05), inset 0px -1px 0px 0px rgb(0 0 0 / 0.08);
   --elevation-component-raised: inset 0px 1px 0px 0px rgb(255 255 255 / 0), inset 0px -1px 0px 0px rgb(0 0 0 / 0.08), 0px 1px 2px 0px rgb(15 17 20 / 0.05);
   --elevation-component-surface: inset 0px -1px 0px 0px rgb(0 0 0 / 0.08), 0px 1px 2px 0px rgb(15 17 20 / 0.05);
+  --elevation-overlay-ring: 0px 0px 0px 1px rgb(0 0 0 / 0.06);
 }
 
 :root,
@@ -2482,6 +2483,7 @@
   --elevation-component-default: 0px 1px 2px 0px rgb(0 0 0 / 0.36), inset 0px 1px 0px 0px rgb(255 255 255 / 0.05), inset 0px -1px 0px 0px rgb(0 0 0 / 0.28);
   --elevation-component-raised: inset 0px 1px 0px 0px rgb(255 255 255 / 0.05), inset 0px -1px 0px 0px rgb(0 0 0 / 0.32), 0px 1px 2px 0px rgb(0 0 0 / 0.32);
   --elevation-component-surface: inset 0px -1px 0px 0px rgb(0 0 0 / 0.32), 0px 1px 2px 0px rgb(0 0 0 / 0.32);
+  --elevation-overlay-ring: 0px 0px 0px 1px rgb(0 0 0 / 0);
 }
 
 /* End Banhaten brand theme dark token modes. */
@@ -2747,6 +2749,36 @@
     letter-spacing: var(--bh-text-base-letter-spacing);
     line-height: var(--bh-text-base-line-height);
     -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/*
+ * Elevation Overlay ring: an Overlay-blended copy of the elevation outline ring,
+ * matching the shadow/drop-ring-overlay layer in Figma's elevation/01-07 styles.
+ * On colored backgrounds the ring picks up the background's hue instead of
+ * reading as gray; on light and dark backgrounds it changes nothing visible.
+ *
+ * box-shadow has no blend modes, so the ring is drawn on a ::before layer.
+ * Use it only on surfaces that sit in normal page flow. A surface that forms its
+ * own stacking context (transform, opacity below 1, z-index, fixed position,
+ * portals) blends with nothing, which doubles the ring. Clipping (overflow)
+ * on the surface hides it.
+ */
+@layer base {
+  :where(.bh-elevation-overlay) {
+    position: relative;
+  }
+}
+
+@layer utilities {
+  .bh-elevation-overlay::before {
+    border-radius: inherit;
+    box-shadow: var(--elevation-overlay-ring);
+    content: "";
+    inset: 0;
+    mix-blend-mode: overlay;
+    pointer-events: none;
+    position: absolute;
   }
 }
 

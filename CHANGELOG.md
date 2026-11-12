@@ -9,6 +9,10 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 - `SteppedSlider` picks one of a fixed set of steps, such as an effort level, matching the Stepped slider set in Figma. It draws a 248px, 24px-tall track with a mark for each step and a white notch thumb, and accepts optional `startLabel` and `endLabel` text. `markerStep` draws one mark as a dash for a default or recommended step, and `showGrip` adds a dot to the thumb. Values run from 1 to `steps`.
 - `Scrubber` adjusts one value in place, such as brightness, matching the Scrubber set in Figma. The label and value sit inside a 32px (`md`) or 28px (`sm`) bar, the fill grows from the start, and a thin handle marks the value. It has `neutral` and `brand` tones, Figma's hover and pressed states, `formatValue` for the value text, and `showValue` and `showHandle` to hide either.
 - Both export from `components/slider.tsx`, follow the inherited direction, and come with `--bh-stepped-slider-*`, `--bh-scrubber-*` and `--elevation-stepped-slider-thumb*` tokens. Updating `slider` installs them; nothing changes for `Slider`.
+- An Overlay ring for elevation:
+  - **Figma:** `elevation/01–07` gain an Overlay-blended copy of their outline ring, bound to the new `shadow/drop-ring-overlay` variable (6% black in Light, 0% in Dark). On colored backgrounds the ring now takes the background's hue instead of reading as gray. Light and dark backgrounds look the same as before.
+  - **Code:** the matching `--elevation-overlay-ring` token and the `bh-elevation-overlay` class draw that ring on a blended `::before` layer. The task list card, the agent input frame and the approval card use it. The approval card's entrance animation no longer holds its end transform once it finishes; a held transform would stop the ring from blending.
+  - **Not for floating surfaces:** popovers, menus, tooltips, modals and thumbs keep their plain elevation. A browser can't blend them with the page behind them, so the class would double their ring. See "Overlay ring" in `docs/design-system/density-and-elevation.md`.
 - `getAvatarInitials(name)` returns avatar initials: first and last name ("Ahmed Galal" → AG), one letter for a single name, and one letter for Arabic names.
 
 ### Changed
@@ -19,10 +23,6 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 - Initials follow the type scale: 13px at `md`, 14px at `lg`, 15px at `xl`, 17px at `2xl`, 20px at `3xl` and 24px at `4xl`, all semibold. They were 12 / 14 / 14 / 14 / 15 / 15px. `--bh-avatar-fallback-font-size-md` through `-4xl` now alias the body-xs, body-sm, body-md, heading-xs, heading-sm and heading-md sizes.
 - Below `md`, `AvatarGroupCount` sits as body-2xs semibold text in `content/subtle`, 6px after the stack, instead of in a circle.
 - The expanded Table group count at `lg` keeps 12px text by reading `--bh-text-body-2xs-semibold-font-size` directly.
-
-### Fixed
-
-- Alert descriptions meet WCAG AA text contrast. Danger, success, warning and info descriptions now use the strong status color (`--bh-content-{status}-strong`, `--bh-content-brand-strong` for info), the same color as the title, which stays semibold. The default status colors measured below 4.5:1 on their tinted backgrounds: warning 3.58 and success 3.64 in light mode, danger 3.99 in dark mode, and info 4.35 and 4.29 in the dark blue and purple themes. The strong colors measure 5.0:1 or more in all seven themes, light and dark. This closes the warning Alert known issue from 0.8.0. In Figma, the RTL Alert variants used the default color and now match the LTR ones.
 - Button padding has two steps and no longer depends on icons. Content sits 16px from the edge on `default`, `lg` and `xl` and 12px on `sm` and `xs`, whether a side starts with text or an icon, matching the Button set in Figma.
   - `--bh-button-lg-padding-x` and `--bh-button-md-padding-x` are now 16px; they were 12 and 10.
   - `--bh-button-sm-padding-x` and `--bh-button-xs-padding-x` are now 12px; they were 8 and 6.
@@ -30,6 +30,10 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
   - `--bh-button-gap` is now 8px and `--bh-button-gap-xs` 6px; they were 4 and 2. The space between an icon and its label stays the same.
   - Text-only buttons look the same at `lg`, `xl` and `sm` and grow 4px at `default` and `xs`. A side that starts with an icon moves out by 6px at `lg`, `xl` and `sm` and 8px at `default` and `xs`. The old −2px offset pulled icons in.
   - Toolbar buttons and the expanded Page Header actions read the same tokens and change with them.
+
+### Fixed
+
+- Alert descriptions meet WCAG AA text contrast. Danger, success, warning and info descriptions now use the strong status color (`--bh-content-{status}-strong`, `--bh-content-brand-strong` for info), the same color as the title, which stays semibold. The default status colors measured below 4.5:1 on their tinted backgrounds: warning 3.58 and success 3.64 in light mode, danger 3.99 in dark mode, and info 4.35 and 4.29 in the dark blue and purple themes. The strong colors measure 5.0:1 or more in all seven themes, light and dark. This closes the warning Alert known issue from 0.8.0. In Figma, the RTL Alert variants used the default color and now match the LTR ones.
 - Figma: the RTL variants of Avatar group stacked 1.2 put the add button and the "+N" count on the left of the stack, and each avatar overlaps the one before it, matching `AvatarGroup` in RTL.
 - The `AvatarGroupCount` circle uses the opaque `--bh-bg-dim` background instead of the translucent `--bh-bg-neutral-subtle`, so the avatar it overlaps no longer shows through behind the count. This matches the Figma group.
 - `AvatarFallback` and `AvatarIcon` without their own `size` now follow the size of the `Avatar` around them. Before, they used the `xl` text and icon size at every avatar size.

@@ -2,8 +2,11 @@
   --approval-card-icon-size: var(--bh-space-2xl-14);
   --approval-card-tile-size: var(--bh-space-5xl-24);
 
+  /* backwards, not both: a held end transform would make the card its own
+     stacking context, and the bh-elevation-overlay ring would then blend with
+     nothing and double. */
   animation: bh-approval-card-in var(--bh-duration-slow)
-    var(--bh-easing-emphasized) both;
+    var(--bh-easing-emphasized) backwards;
   background-color: var(--bh-bg-raised);
   border-radius: var(--bh-radius-2xl-12);
   box-shadow: var(--elevation-02);

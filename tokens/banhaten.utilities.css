@@ -190,6 +190,36 @@
   }
 }
 
+/*
+ * Elevation Overlay ring: an Overlay-blended copy of the elevation outline ring,
+ * matching the shadow/drop-ring-overlay layer in Figma's elevation/01-07 styles.
+ * On colored backgrounds the ring picks up the background's hue instead of
+ * reading as gray; on light and dark backgrounds it changes nothing visible.
+ *
+ * box-shadow has no blend modes, so the ring is drawn on a ::before layer.
+ * Use it only on surfaces that sit in normal page flow. A surface that forms its
+ * own stacking context (transform, opacity below 1, z-index, fixed position,
+ * portals) blends with nothing, which doubles the ring. Clipping (overflow)
+ * on the surface hides it.
+ */
+@layer base {
+  :where(.bh-elevation-overlay) {
+    position: relative;
+  }
+}
+
+@layer utilities {
+  .bh-elevation-overlay::before {
+    border-radius: inherit;
+    box-shadow: var(--elevation-overlay-ring);
+    content: "";
+    inset: 0;
+    mix-blend-mode: overlay;
+    pointer-events: none;
+    position: absolute;
+  }
+}
+
 @layer utilities {
   .bh-text-display-xl {
     font-family: var(--bh-font-family);

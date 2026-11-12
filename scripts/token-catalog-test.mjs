@@ -63,8 +63,8 @@ for (const { owner, relativePath } of firstCompilation.sourceFiles) {
 assert.deepEqual(
   firstCompilation.projectionStats,
   [
-    { from: "effects", to: "darkEffects", count: 45 },
-    { from: "overrides", to: "darkEffects", count: 10 },
+    { from: "effects", to: "darkEffects", count: 46 },
+    { from: "overrides", to: "darkEffects", count: 11 },
     { from: "components", to: "scopedAliases", count: 87 },
     { from: "effects", to: "scopedAliases", count: 5 },
   ],
@@ -93,8 +93,8 @@ assert.equal(
 )
 assert.deepEqual(
   partitionSharedEntries(effects, darkEffects),
-  { exact: 35, overridden: 10 },
-  "dark effects must project 35 exact effects and explicitly override 10",
+  { exact: 35, overridden: 11 },
+  "dark effects must project 35 exact effects and explicitly override 11",
 )
 
 const figmaLightElevationScale = {
@@ -181,6 +181,29 @@ assert.deepEqual(
   pickEntries(darkEffects, Object.keys(figmaDarkElevationScale)),
   figmaDarkElevationScale,
   "dark effects must retain Figma's bound elevation color variables exactly",
+)
+
+// Figma elevation/01-07 also carry an Overlay-blended copy of the ring, bound
+// to shadow/drop-ring-overlay (Light 6% black, Dark 0%).
+assert.deepEqual(
+  pickEntries(effects, ["--elevation-overlay-ring"]),
+  {
+    "--elevation-overlay-ring": {
+      type: "shadow",
+      value: "0px 0px 0px 1px rgb(0 0 0 / 0.06)",
+    },
+  },
+  "light effects must retain the Figma elevation Overlay ring",
+)
+assert.deepEqual(
+  pickEntries(darkEffects, ["--elevation-overlay-ring"]),
+  {
+    "--elevation-overlay-ring": {
+      type: "shadow",
+      value: "0px 0px 0px 1px rgb(0 0 0 / 0)",
+    },
+  },
+  "dark effects must keep the elevation Overlay ring off",
 )
 
 const figmaElevationConsumers = {
