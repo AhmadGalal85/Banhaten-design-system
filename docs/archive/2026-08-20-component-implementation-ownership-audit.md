@@ -188,7 +188,7 @@ The remaining 100 gaps are non-component concerns. The current promotion report 
 - Elevation treatment.
 - Avatar/image assets.
 
-See [gap-promotion-report.md](./gap-promotion-report.md) for the generated detail.
+See [gap-promotion-report.md](../design-system/gap-promotion-report.md) for the generated detail.
 
 ### Component-quality closure
 

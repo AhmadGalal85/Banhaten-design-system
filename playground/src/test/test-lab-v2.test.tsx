@@ -1,11 +1,12 @@
 import { fireEvent, render, screen, within } from "@testing-library/react"
 import { describe, expect, it, vi } from "vitest"
 
+import { getPageFromHash } from "../app/navigation"
 import { staticPageDefinitions } from "../app/page-definitions"
 import { TestLabV2Page } from "../app/test-lab-v2"
 
 describe("Test Lab V2", () => {
-  it("registers the new lab while preserving the original route", () => {
+  it("registers the lab and sends old Test Lab Old links to it", () => {
     expect(
       staticPageDefinitions.find((page) => page.id === "test-lab-v2")
     ).toMatchObject({
@@ -14,11 +15,11 @@ describe("Test Lab V2", () => {
       layout: { fullCanvas: true, mainPadding: "none" },
     })
     expect(
-      staticPageDefinitions.find((page) => page.id === "theme-test")
-    ).toMatchObject({
-      href: "#theme-test",
-      label: "Test Lab Old",
-    })
+      staticPageDefinitions.find((page) => (page.id as string) === "theme-test")
+    ).toBeUndefined()
+    for (const hash of ["#theme-test", "#themetest", "#test-lab-old"]) {
+      expect(getPageFromHash(hash)).toBe("test-lab-v2")
+    }
   })
 
   it("moves through navigator, inspector, comparison, and old views", () => {

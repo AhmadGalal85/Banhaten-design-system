@@ -40,10 +40,15 @@ import {
   NavGroupSection,
   radiusModes,
   isFullCanvasPage,
+  isInternalPage,
   isWideContentPage,
   shouldShowDocsToc,
 } from "./app/navigation"
 import { DocsOnThisPage } from "./app/docs-on-this-page"
+import {
+  readShowInternalPages,
+  writeShowInternalPages,
+} from "./app/internal-pages"
 import { PlaygroundRoute } from "./app/page-router"
 import type {
   ArabicFont,
@@ -84,12 +89,23 @@ export function App() {
   const [displayPreview, setDisplayPreview] =
     React.useState<DisplaySettingsPreview | null>(null)
   const [navQuery, setNavQuery] = React.useState("")
+  const [showInternalPages, setShowInternalPages] = React.useState(
+    readShowInternalPages
+  )
   const page = usePlaygroundPage()
   const isFullCanvas = isFullCanvasPage(page)
+  // A direct link to an internal page still shows its group, so the reader
+  // can see where they are.
+  const navShowsInternal = showInternalPages || isInternalPage(page)
   const filteredNavGroups = React.useMemo(
-    () => getFilteredNavGroups(navQuery),
-    [navQuery]
+    () => getFilteredNavGroups(navQuery, { showInternal: navShowsInternal }),
+    [navQuery, navShowsInternal]
   )
+  const toggleInternalPages = () => {
+    const next = !showInternalPages
+    writeShowInternalPages(next)
+    setShowInternalPages(next)
+  }
 
   const previewTheme = displayPreview?.theme ?? theme
   const previewBrandTheme = displayPreview?.brandTheme ?? brandTheme
@@ -247,9 +263,16 @@ export function App() {
               ))}
             </nav>
 
-            <p className="mt-6 border-t border-border pt-4 text-xs text-muted-foreground">
-              Banhaten v{packageManifest.version} · Launch candidate
-            </p>
+            <div className="mt-6 grid gap-2 border-t border-border pt-4 text-xs text-muted-foreground">
+              <p>Banhaten v{packageManifest.version} · Launch candidate</p>
+              <button
+                className="justify-self-start rounded-sm underline-offset-4 hover:text-foreground hover:underline focus-visible:shadow-[var(--elevation-input-focus-ring)] focus-visible:outline-none"
+                type="button"
+                onClick={toggleInternalPages}
+              >
+                {showInternalPages ? "Hide internal pages" : "Show internal pages"}
+              </button>
+            </div>
           </aside>
         )}
 

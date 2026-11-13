@@ -57,7 +57,7 @@ export type StaticPageGroup =
   | "AI"
   | "Templates"
   | "Demos"
-  | "Lab"
+  | "Internal"
 export type StaticPageKind =
   | "background-index"
   | "chart"
@@ -93,18 +93,26 @@ export type StaticPageDefinition = {
   newComponent?: NewComponentPageCopy
 }
 
+/**
+ * Sidebar groups, in order.
+ * - `sortByLabel` lists the group's pages A–Z instead of in definition order.
+ * - `internal` marks maintainer tools: hidden from the sidebar and Overview
+ *   unless the reader turns internal pages on (see internal-pages.ts).
+ */
 export const staticPageGroupDefinitions = [
   { icon: LayersIcon, id: "Foundation", title: "Foundation" },
-  { icon: ComponentIcon, id: "Components", title: "Components" },
+  { icon: ComponentIcon, id: "Components", sortByLabel: true, title: "Components" },
   { icon: ChartNoAxesCombinedIcon, id: "Charts", title: "Charts" },
   { icon: BlocksIcon, id: "Patterns", title: "Patterns" },
   { icon: SparklesIcon, id: "AI", title: "AI" },
   { icon: LayoutTemplateIcon, id: "Templates", title: "Templates" },
   { icon: AppWindowIcon, id: "Demos", title: "Demos" },
-  { icon: FlaskConicalIcon, id: "Lab", title: "Lab" },
+  { icon: FlaskConicalIcon, id: "Internal", internal: true, title: "Internal" },
 ] as const satisfies readonly {
   icon: React.ElementType
   id: StaticPageGroup
+  internal?: boolean
+  sortByLabel?: boolean
   title: string
 }[]
 
@@ -160,7 +168,7 @@ export const staticPageDefinitions = [
   },
   {
     aliases: ["ailab", "ai-test", "ai-playground"],
-    group: "Lab",
+    group: "Internal",
     href: "#ai-lab",
     icon: SparklesIcon,
     id: "ai-lab",
@@ -169,7 +177,7 @@ export const staticPageDefinitions = [
   },
   {
     aliases: ["componentmatrix", "comparison", "coverage", "roadmap", "matrix"],
-    group: "Lab",
+    group: "Internal",
     href: "#component-matrix",
     icon: DatabaseIcon,
     id: "component-matrix",
@@ -241,8 +249,18 @@ export const staticPageDefinitions = [
     label: "Themes",
   },
   {
-    aliases: ["testlab", "test-lab", "testlabv2", "lab-v2"],
-    group: "Lab",
+    // The old test lab lives on as Test Lab's "Old" view; its links land here.
+    aliases: [
+      "testlab",
+      "test-lab",
+      "testlabv2",
+      "lab-v2",
+      "theme-test",
+      "themetest",
+      "examples",
+      "test-lab-old",
+    ],
+    group: "Internal",
     href: "#test-lab-v2",
     icon: FlaskConicalIcon,
     id: "test-lab-v2",
@@ -251,18 +269,8 @@ export const staticPageDefinitions = [
     layout: { fullCanvas: true, mainPadding: "none" },
   },
   {
-    aliases: ["themetest", "examples", "test-lab-old"],
-    group: "Lab",
-    href: "#theme-test",
-    icon: PaletteIcon,
-    id: "theme-test",
-    kind: "foundation",
-    label: "Test Lab Old",
-    layout: { fullCanvas: true, mainPadding: "none" },
-  },
-  {
     aliases: ["themelab"],
-    group: "Lab",
+    group: "Internal",
     href: "#theme-lab",
     icon: PaletteIcon,
     id: "theme-lab",

@@ -268,9 +268,6 @@ const ThemeLabPage = React.lazy(async () => ({
 const TestLabV2Page = React.lazy(async () => ({
   default: (await import("./test-lab-v2")).TestLabV2Page,
 }))
-const ThemeTestPage = React.lazy(async () => ({
-  default: (await import("./theme-test")).ThemeTestPage,
-}))
 const TemplatesPage = React.lazy(async () => ({
   default: (await import("./templates")).TemplatesPage,
 }))
@@ -308,7 +305,6 @@ const staticPageRoutes = {
     <ThemesPage activeTheme={brandTheme} tokens={tokens} />
   ),
   "test-lab-v2": () => <TestLabV2Page />,
-  "theme-test": () => <ThemeTestPage />,
   "theme-lab": () => <ThemeLabPage />,
   "ai-lab": () => <AiLabPage />,
   typography: ({ tokens }) => <TypographyPage tokens={tokens} />,

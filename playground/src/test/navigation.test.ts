@@ -1,6 +1,37 @@
 import { expect, it } from "vitest"
 
-import { getPageFromHash, navGroups } from "@/app/navigation"
+import {
+  getFilteredNavGroups,
+  getNavItem,
+  getPageFromHash,
+  isInternalPage,
+  navGroups,
+} from "@/app/navigation"
+
+it("lists Components A–Z", () => {
+  const labels = (navGroups.find(group => group.title === "Components")?.pages ?? []).map(
+    page => getNavItem(page).label
+  )
+
+  expect(labels.length).toBeGreaterThan(40)
+  expect(labels).toEqual([...labels].sort((left, right) => left.localeCompare(right, "en")))
+})
+
+it("hides internal groups unless they are turned on", () => {
+  const internalTitles = navGroups.filter(group => group.internal).map(group => group.title)
+
+  expect(internalTitles).toEqual(["Internal", "Internal: Visual QA"])
+  expect(getFilteredNavGroups("").map(group => group.title)).not.toEqual(
+    expect.arrayContaining(internalTitles)
+  )
+  expect(getFilteredNavGroups("lab").map(group => group.title)).not.toContain("Internal")
+  expect(getFilteredNavGroups("", { showInternal: true }).map(group => group.title)).toEqual(
+    expect.arrayContaining(internalTitles)
+  )
+  expect(isInternalPage("component-matrix")).toBe(true)
+  expect(isInternalPage("missing")).toBe(true)
+  expect(isInternalPage("button")).toBe(false)
+})
 
 it("keeps component section anchors on their owning documentation page", () => {
   expect(getPageFromHash("#input-alternatives")).toBe("input")

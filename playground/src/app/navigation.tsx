@@ -82,29 +82,54 @@ export type PlaygroundNavGroup = {
   title: string
   pages: PlaygroundPage[]
   icon: React.ElementType
+  /** Maintainer tools, hidden unless internal pages are turned on. */
+  internal?: boolean
 }
 export type FilteredNavGroup = Omit<PlaygroundNavGroup, "pages"> & {
   pages: PlaygroundNavItem[]
 }
 
-const staticNavGroups = staticPageGroupDefinitions.map((group) => ({
-  title: group.title,
-  icon: group.icon,
-  pages: staticPageDefinitions
-    .filter(
-      (definition) => "group" in definition && definition.group === group.id
-    )
-    .map((definition) => definition.id),
-})) satisfies PlaygroundNavGroup[]
+const staticNavGroups = staticPageGroupDefinitions.map((group) => {
+  const definitions = staticPageDefinitions.filter(
+    (definition) => "group" in definition && definition.group === group.id
+  )
+  const ordered =
+    "sortByLabel" in group && group.sortByLabel
+      ? [...definitions].sort((left, right) =>
+          left.label.localeCompare(right.label, "en")
+        )
+      : definitions
+
+  return {
+    title: group.title,
+    icon: group.icon,
+    internal: "internal" in group && group.internal,
+    pages: ordered.map((definition) => definition.id),
+  }
+}) satisfies PlaygroundNavGroup[]
 
 export const navGroups = [
   ...staticNavGroups,
   {
-    title: "Visual QA lab",
+    title: "Internal: Visual QA",
     icon: FlaskConicalIcon,
+    internal: true,
     pages: [...backgroundTestingPageIds],
   },
 ] satisfies PlaygroundNavGroup[]
+
+const internalPageIds = new Set<PlaygroundPage>(
+  navGroups.filter((group) => group.internal).flatMap((group) => group.pages)
+)
+
+export function isInternalPage(page: PlaygroundPage) {
+  return internalPageIds.has(page)
+}
+
+/** The groups a reader sees: public groups, plus internal ones when enabled. */
+export function getVisibleNavGroups(showInternal: boolean) {
+  return navGroups.filter((group) => showInternal || !group.internal)
+}
 
 const staticPageIcons = Object.fromEntries(
   staticPageDefinitions.map((definition) => [definition.id, definition.icon])
@@ -168,17 +193,21 @@ export function getMainContentClassName(page: PlaygroundPage) {
   return "min-w-0 px-4 py-8 md:px-8 lg:px-10 lg:py-10"
 }
 
-export function getFilteredNavGroups(query: string): FilteredNavGroup[] {
+export function getFilteredNavGroups(
+  query: string,
+  { showInternal = false }: { showInternal?: boolean } = {}
+): FilteredNavGroup[] {
   const normalizedQuery = query.trim().toLowerCase()
+  const groups = getVisibleNavGroups(showInternal)
 
   if (!normalizedQuery) {
-    return navGroups.map((group) => ({
+    return groups.map((group) => ({
       ...group,
       pages: group.pages.map(getNavItem),
     }))
   }
 
-  return navGroups
+  return groups
     .map((group) => ({
       ...group,
       pages: group.pages

@@ -9,7 +9,7 @@ import {
 } from "../playground/shared"
 import {
   getNavItem,
-  navGroups,
+  getVisibleNavGroups,
   pageIcons,
   type PlaygroundPage,
 } from "./navigation"
@@ -426,7 +426,8 @@ export const catalogCssTokenNames = Array.from(
 )
 
 export function OverviewPage() {
-  const overviewGroups = navGroups
+  // Overview is the public front door: maintainer tools never appear here.
+  const overviewGroups = getVisibleNavGroups(false)
     .map((group) => ({
       title: group.title,
       items: group.pages
