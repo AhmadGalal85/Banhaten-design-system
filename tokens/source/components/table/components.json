@@ -61,9 +61,21 @@
       "type": "alias",
       "value": "var(--bh-radius-2xl-12)"
     },
+    "--bh-table-header-bg": {
+      "type": "alias",
+      "value": "var(--bh-interactive-table-header)"
+    },
+    "--bh-table-header-content": {
+      "type": "alias",
+      "value": "var(--bh-content-subtle)"
+    },
     "--bh-table-min-width": {
       "type": "dimension",
       "value": "960px"
+    },
+    "--bh-table-row-bg-selected": {
+      "type": "alias",
+      "value": "var(--bh-interactive-ghost-hover)"
     },
     "--bh-table-selection-column-min-width": {
       "type": "dimension",

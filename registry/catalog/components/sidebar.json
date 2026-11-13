@@ -321,8 +321,8 @@
     "--bh-text-heading-md-semibold-letter-spacing",
     "--bh-text-heading-md-semibold-line-height",
     "--bh-z-overlay",
-    "--elevation-button-focus",
-    "--elevation-component-default"
+    "--elevation-component-default",
+    "--elevation-sidebar-item-focus"
   ],
   "rtl": {
     "inheritsDirection": true,

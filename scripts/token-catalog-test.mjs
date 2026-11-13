@@ -63,9 +63,9 @@ for (const { owner, relativePath } of firstCompilation.sourceFiles) {
 assert.deepEqual(
   firstCompilation.projectionStats,
   [
-    { from: "effects", to: "darkEffects", count: 46 },
+    { from: "effects", to: "darkEffects", count: 51 },
     { from: "overrides", to: "darkEffects", count: 11 },
-    { from: "components", to: "scopedAliases", count: 87 },
+    { from: "components", to: "scopedAliases", count: 101 },
     { from: "effects", to: "scopedAliases", count: 5 },
   ],
   "derived CSS-variable maps must retain their reviewed projection boundaries",
@@ -88,13 +88,13 @@ for (const [mapName, tokenMap] of Object.entries({
 }
 assert.equal(
   sharedEntries(components, scopedAliases).length,
-  87,
-  "scoped aliases must project 87 component variables",
+  101,
+  "scoped aliases must project 101 component variables",
 )
 assert.deepEqual(
   partitionSharedEntries(effects, darkEffects),
-  { exact: 35, overridden: 11 },
-  "dark effects must project 35 exact effects and explicitly override 11",
+  { exact: 40, overridden: 11 },
+  "dark effects must project 40 exact effects and explicitly override 11",
 )
 
 const figmaLightElevationScale = {
@@ -266,8 +266,8 @@ const componentElevationContracts = [
   },
   {
     path: "registry/components/expanded/fileUpload.css",
-    expected: /var\(--elevation-02\)/,
-    message: "file-upload detail surface must use Figma elevation/02",
+    expected: /--ds-file-upload-row-elevation:[^;]*var\(--elevation-component-default\)/,
+    message: "file-upload rows, including errors, must use Figma component/default",
   },
   {
     path: "registry/components/navigation-menu.tsx",

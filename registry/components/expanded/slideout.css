@@ -3,17 +3,14 @@
   --slideout-bg-default: var(--bh-bg-default);
   --slideout-bg-dim: var(--bh-bg-dim);
   --slideout-bg-muted: var(--bh-bg-muted);
-  --slideout-bg-neutral: var(--bh-bg-neutral-subtle);
   --slideout-border-subtle: var(--bh-border-subtle);
   --slideout-border-default: var(--bh-border-default);
   --slideout-border-input: var(--bh-border-input);
   --slideout-brand: var(--bh-content-brand-default);
-  --slideout-brand-action: var(--bh-interactive-brand-default);
   --slideout-content-default: var(--bh-content-default);
   --slideout-content-subtle: var(--bh-content-subtle);
   --slideout-content-link: var(--bh-content-link);
   --slideout-content-success: var(--bh-content-success-default);
-  --slideout-on-brand: var(--bh-content-on-brand);
   --slideout-on-color: var(--bh-content-on-color);
   --slideout-radius-control: var(--bh-control-default);
   --slideout-radius-lg: var(--bh-radius-lg-8);
@@ -37,14 +34,12 @@
   --slideout-header-height: var(--bh-space-9xl-64);
   --slideout-control-height-sm: var(--bh-space-6xl-32);
   --slideout-control-height-md: calc(var(--bh-space-6xl-32) + var(--bh-space-xs-4));
-  --slideout-control-height-lg: var(--bh-space-7xl-40);
   --slideout-close-mobile-size: var(--bh-space-5xl-24);
   --slideout-scrollbar-size: var(--bh-space-xl-12);
   --slideout-scrollbar-border: var(--bh-space-xs-4);
   --slideout-choice-size: var(--bh-space-3xl-16);
   --slideout-dot-size: var(--bh-space-sm-6);
   --slideout-avatar-status-offset: calc(-1 * var(--bh-space-xxxs-1));
-  --slideout-elevation-control: var(--elevation-button-raised);
   --slideout-elevation-surface: var(--elevation-component-default);
 
   box-sizing: border-box;
@@ -154,8 +149,7 @@
 }
 
 .ds-slideout__text-button,
-.ds-slideout__close,
-.ds-slideout__button {
+.ds-slideout__close {
   border: 0;
   margin: 0;
   font: inherit;
@@ -230,34 +224,15 @@
   background: var(--slideout-bg-raised);
 }
 
+/* Figma footer actions are plain Button md instances (40 tall, 8/16 padding, 14/20 medium): primary on top,
+   soft below, each the full footer width. Button owns size, color, and type. */
 .ds-slideout__button {
   position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: var(--slideout-control-height-lg);
-  padding: var(--slideout-space-md) var(--slideout-space-lg);
-  border-radius: var(--slideout-radius-control);
-  font-weight: var(--bh-font-weight-medium);
-  line-height: var(--bh-text-body-md-medium-line-height);
   white-space: nowrap;
 }
 
-.ds-slideout__button--primary {
-  color: var(--slideout-on-brand);
-  background: var(--slideout-brand-action);
-  box-shadow: var(--slideout-elevation-control);
-}
-
-.ds-slideout__button--secondary {
-  color: var(--slideout-content-default);
-  background: var(--slideout-bg-neutral);
-  box-shadow: var(--elevation-button-soft);
-}
-
 .ds-slideout__text-button:hover,
-.ds-slideout__close:hover,
-.ds-slideout__button--secondary:hover {
+.ds-slideout__close:hover {
   background: var(--bh-interactive-ghost-hover);
 }
 

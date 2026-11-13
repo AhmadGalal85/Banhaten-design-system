@@ -31,6 +31,9 @@ export function cartesianTooltip(theme: EChartTheme, spec: ChartSpec): NonNullab
   }
 }
 
+/** Fixed gap ECharts adds between a legend icon and its text (LegendView textX). */
+const ECHARTS_LEGEND_TEXT_GAP = 5
+
 function styleLegend(theme: EChartTheme, spec: ChartSpec, legend: LegendComponentOption): LegendComponentOption {
   const variant = spec.legendIndicator ?? "rounded-square"
   const all = chartSeries(spec)
@@ -39,8 +42,11 @@ function styleLegend(theme: EChartTheme, spec: ChartSpec, legend: LegendComponen
     : all.map((series) => series.label ?? series.key))
   const outlined = variant.endsWith("outline")
   const icon = variant.startsWith("circle") ? "circle" : variant.startsWith("rounded") ? "roundRect" : "rect"
+  // ECharts puts the label a fixed 5px from the icon; pull it in to space/xs-4.
+  const pull = theme.space.xs - ECHARTS_LEGEND_TEXT_GAP
   return {
     ...legend, icon, align: theme.rtl ? "right" : "left",
+    textStyle: { ...legend.textStyle, padding: theme.rtl ? [0, pull, 0, 0] : [0, 0, 0, pull] },
     itemWidth: variant === "vertical-bar" ? theme.space.xs : variant === "horizontal-bar" ? theme.space.lg : theme.space.md,
     itemHeight: variant === "horizontal-bar" ? theme.space.xs : variant === "vertical-bar" ? theme.space.lg : theme.space.md,
     data: data.map((item, index) => {

@@ -6,7 +6,7 @@ import { chartColor, chartNumber, chartSeries, type ChartSpec } from "./chart-op
 import { dotItemStyle } from "./chart-options.parts"
 
 function labelStyle(theme: EChartTheme) {
-  return { color: theme.foreground, fontFamily: theme.fontFamily, fontSize: theme.labelFontSize, fontWeight: theme.mediumWeight, lineHeight: theme.lineHeight }
+  return { color: theme.foreground, fontFamily: theme.fontFamily, fontSize: theme.labelFontSize, fontWeight: theme.fontWeight, lineHeight: theme.lineHeight }
 }
 
 export function pieOption(theme: EChartTheme, spec: ChartSpec): EChartsOption {

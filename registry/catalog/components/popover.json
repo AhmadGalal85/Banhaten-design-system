@@ -125,6 +125,7 @@
     "--bh-text-body-xs-regular-line-height",
     "--bh-z-popover",
     "--elevation-button-focus",
+    "--elevation-component-focus-ring-sm",
     "--elevation-popover"
   ]
 }

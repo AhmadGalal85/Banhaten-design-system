@@ -1,5 +1,5 @@
 .ds-banner {
-  --banner-bg-brand: var(--bh-bg-brand-bold);
+  --banner-bg-brand: var(--bh-bg-brand-default);
   --banner-bg-brand-soft: var(--bh-bg-brand-soft);
   --banner-bg-muted: var(--bh-bg-muted);
   --banner-border-subtle: var(--bh-border-subtle);
@@ -13,6 +13,7 @@
   --banner-space-lg: var(--bh-space-lg-10);
   --banner-space-xl: var(--bh-space-xl-12);
   --banner-space-3xl: var(--bh-space-3xl-16);
+  --banner-space-10xl: var(--bh-space-10xl-80);
   --banner-height-slim: var(--bh-space-8xl-48);
   --banner-height-default: calc(var(--bh-space-8xl-48) + var(--bh-space-xl-12));
   --banner-height-title: calc(var(--bh-space-8xl-48) + var(--bh-space-xs-4));
@@ -30,7 +31,7 @@
   min-height: var(--banner-height-slim);
   height: auto;
   padding: var(--banner-space-xl) var(--banner-space-3xl);
-  border: var(--bh-space-xxxs-1) solid transparent;
+  border: 0;
   border-radius: 0;
   background: var(--banner-bg);
   color: var(--banner-fg);
@@ -58,6 +59,18 @@
   min-height: var(--banner-height-default);
 }
 
+.ds-banner--full-width.ds-banner--single-action,
+.ds-banner--full-width.ds-banner--input {
+  padding-inline: var(--banner-space-10xl);
+}
+
+@media (max-width: 640px) {
+  .ds-banner--full-width.ds-banner--single-action,
+  .ds-banner--full-width.ds-banner--input {
+    padding-inline: var(--banner-space-3xl);
+  }
+}
+
 .ds-banner--single-action-inline {
   min-height: var(--banner-height-default);
 }
@@ -78,7 +91,13 @@
   --banner-fg: var(--banner-content-default);
   --banner-link-fg: var(--banner-content-link);
   --banner-icon-fg: var(--bh-content-subtle);
-  border-color: var(--banner-border-subtle);
+  /* Figma INSIDE stroke: a full-width bar keeps only its bottom rule, a floating banner is outlined. Drawn inset
+     so the banner keeps its 48/52/60 height. */
+  box-shadow: inset 0 calc(var(--bh-space-xxxs-1) * -1) 0 0 var(--banner-border-subtle);
+}
+
+.ds-banner--grey.ds-banner--floating {
+  box-shadow: inset 0 0 0 var(--bh-space-xxxs-1) var(--banner-border-subtle);
 }
 
 .ds-banner--brand-light {
@@ -88,10 +107,8 @@
   --banner-icon-fg: var(--banner-content-link);
 }
 
-.ds-banner--floating.ds-banner--brand.ds-banner--single-action,
-.ds-banner--floating.ds-banner--brand.ds-banner--single-action-inline,
-.ds-banner--floating.ds-banner--brand.ds-banner--input,
-.ds-banner--floating.ds-banner--brand.ds-banner--title-description {
+/* Every floating Brand banner carries elevation/05 in Figma, Slim included. */
+.ds-banner--floating.ds-banner--brand {
   box-shadow: var(--banner-elevation-floating);
 }
 
@@ -131,8 +148,19 @@
   gap: var(--banner-space-3xl);
 }
 
+/* The input, its button and the close stay on one row so the Input banner keeps its 60px height; the row
+   only wraps on narrow screens. */
 .ds-banner__tail--input {
+  flex-shrink: 0;
+  flex-wrap: nowrap;
   gap: var(--banner-space-md);
+}
+
+@media (max-width: 640px) {
+  .ds-banner__tail--input {
+    flex-shrink: 1;
+    flex-wrap: wrap;
+  }
 }
 
 .ds-banner__tail--input .ds-banner__close {
@@ -209,7 +237,11 @@
   flex: 0 0 auto;
 }
 
+/* Figma Slim keeps the text link inside its 48px bar: no button box around the label. */
 .ds-banner--slim .ds-banner__link {
+  height: auto;
+  min-height: 0;
+  padding-block: 0;
   background: transparent;
   color: var(--banner-link-fg);
   box-shadow: none;
@@ -222,6 +254,13 @@
 .ds-banner__close-icon {
   width: var(--banner-space-3xl);
   height: var(--banner-space-3xl);
+}
+
+/* The close button is absolutely positioned at the end, so reserve its space:
+   inset + close button + gap. Without this the inline link runs under it. */
+.ds-banner--slim:has(> .ds-banner__close),
+.ds-banner--single-action-inline:has(> .ds-banner__close) {
+  padding-inline-end: calc(var(--banner-space-3xl) + var(--bh-space-6xl-32) + var(--banner-space-md));
 }
 
 .ds-banner--slim > .ds-banner__close,

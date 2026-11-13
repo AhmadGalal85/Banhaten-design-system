@@ -1,6 +1,10 @@
 {
   "owner": "input",
   "values": {
+    "--bh-input-addon-padding-x": {
+      "type": "alias",
+      "value": "var(--bh-space-xl-12)"
+    },
     "--bh-input-radius": {
       "type": "alias",
       "value": "var(--bh-control-default)"
@@ -8,6 +12,10 @@
     "--bh-input-segment-gap": {
       "type": "alias",
       "value": "var(--bh-space-xs-4)"
+    },
+    "--bh-input-segment-label-padding-x": {
+      "type": "alias",
+      "value": "var(--bh-space-xxs-2)"
     },
     "--bh-input-segment-padding-x": {
       "type": "alias",

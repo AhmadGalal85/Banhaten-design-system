@@ -1,6 +1,42 @@
 {
   "owner": "button",
   "values": {
+    "--bh-button-2xs-height": {
+      "type": "string",
+      "value": "calc(var(--bh-space-5xl-24) + var(--bh-space-xs-4))"
+    },
+    "--bh-button-close-lg-icon-size": {
+      "type": "alias",
+      "value": "var(--bh-space-5xl-24)"
+    },
+    "--bh-button-close-lg-size": {
+      "type": "alias",
+      "value": "var(--bh-space-6xl-32)"
+    },
+    "--bh-button-close-md-icon-size": {
+      "type": "alias",
+      "value": "var(--bh-space-4xl-20)"
+    },
+    "--bh-button-close-md-size": {
+      "type": "alias",
+      "value": "var(--bh-space-5xl-24)"
+    },
+    "--bh-button-close-sm-icon-size": {
+      "type": "alias",
+      "value": "var(--bh-space-3xl-16)"
+    },
+    "--bh-button-close-sm-size": {
+      "type": "alias",
+      "value": "var(--bh-space-4xl-20)"
+    },
+    "--bh-button-close-xs-icon-size": {
+      "type": "alias",
+      "value": "var(--bh-space-xl-12)"
+    },
+    "--bh-button-close-xs-size": {
+      "type": "alias",
+      "value": "var(--bh-space-3xl-16)"
+    },
     "--bh-button-gap": {
       "type": "alias",
       "value": "var(--bh-space-md-8)"

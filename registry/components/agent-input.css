@@ -91,8 +91,8 @@
 }
 
 [data-slot="agent-input-notice-dismiss"] > svg {
-  block-size: var(--bh-space-3xl-16);
-  inline-size: var(--bh-space-3xl-16);
+  block-size: var(--bh-agent-input-notice-dismiss-icon-size);
+  inline-size: var(--bh-agent-input-notice-dismiss-icon-size);
   margin: 0;
 }
 
@@ -111,14 +111,15 @@
   padding-block-start: var(--bh-space-lg-10);
 }
 
-/* While enhancing, a conic accent ring sweeps around the frame. */
+/* With enhanceRing, a conic accent ring sweeps around the frame while enhancing.
+   Figma's Enhancing state has no ring, so it is opt-in. */
 @property --agent-input-angle {
   syntax: "<angle>";
   inherits: false;
   initial-value: 0deg;
 }
 
-[data-slot="agent-input-frame"][data-enhancing="true"]::after {
+[data-slot="agent-input-frame"][data-ring="true"][data-enhancing="true"]::after {
   animation: bh-agent-input-ring-spin var(--bh-agent-input-ring-duration) linear
       infinite,
     bh-agent-input-fade-in var(--bh-duration-default)
@@ -402,7 +403,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  [data-slot="agent-input-frame"][data-enhancing="true"]::after,
+  [data-slot="agent-input-frame"][data-ring="true"][data-enhancing="true"]::after,
   [data-slot="agent-input-notice"] {
     animation: none;
   }

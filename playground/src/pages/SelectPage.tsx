@@ -259,7 +259,7 @@ export function SelectPage({
     <ComponentDocPage
       componentId="select"
       title="Select"
-      description="Select trigger styles, lg and md sizes, filled, error and disabled states, the menu surface, check and checkbox selection, every menu-item media type, open-menu composition, and RTL layout."
+      description="Select trigger styles, lg and md sizes, filled, error and disabled states, multi-select and tags triggers, the menu surface, check and checkbox selection, every menu-item media type, open-menu composition, and RTL layout."
       tokens={tokens}
       base={{
         children: (
@@ -554,6 +554,209 @@ function getSelectItemLabel(
 
 const ltrDirectionConfig = getSelectDirectionConfig("ltr")
 
+const multipleCode = `const users = [
+  { label: "Ahmad Galal", value: "ahmad" },
+  { label: "Sara Ali", value: "sara" },
+  { label: "Omar Hassan", value: "omar" },
+  { label: "Lina Saeed", value: "lina" },
+]
+
+export function SelectMultiple() {
+  const [assignees, setAssignees] = React.useState(["ahmad", "sara"])
+
+  return (
+    <>
+      {/* Multi-select: picked labels as one comma-separated line */}
+      <Select
+        defaultValues={["ahmad", "omar"]}
+        helperText="This is a hint text"
+        label="Reviewers"
+        multiple
+        placeholder="Select users"
+      >
+        {users.map((user) => (
+          <SelectMenuItem key={user.value} label={user.label} value={user.value} />
+        ))}
+      </Select>
+
+      {/* Tags: each value is an xs Tag with a remove button */}
+      <Select
+        label="Assignees"
+        onValuesChange={setAssignees}
+        placeholder="Select users"
+        triggerType="tags"
+        values={assignees}
+      >
+        {users.map((user) => (
+          <SelectMenuItem key={user.value} label={user.label} value={user.value} />
+        ))}
+      </Select>
+    </>
+  )
+}`
+
+const multipleUsers = [
+  { label: "Ahmad Galal", value: "ahmad" },
+  { label: "Sara Ali", value: "sara" },
+  { label: "Omar Hassan", value: "omar" },
+  { label: "Lina Saeed", value: "lina" },
+  { label: "Yousef Adel", value: "yousef" },
+]
+
+const multipleUsersRtl = [
+  { label: "أحمد", value: "ahmad" },
+  { label: "سارة", value: "sara" },
+  { label: "عمر", value: "omar" },
+  { label: "لينا", value: "lina" },
+]
+
+function MultipleSelectItems({
+  dir,
+  users = multipleUsers,
+}: {
+  dir?: "ltr" | "rtl"
+  users?: Array<{ label: string; value: string }>
+}) {
+  return (
+    <>
+      {users.map((user) => (
+        <SelectMenuItem
+          key={user.value}
+          dir={dir}
+          itemType="avatar"
+          label={user.label}
+          value={user.value}
+        />
+      ))}
+    </>
+  )
+}
+
+function ControlledTagsSelect() {
+  const [assignees, setAssignees] = React.useState(["ahmad", "sara"])
+
+  return (
+    <Select
+      data-select-multiple-demo="tags"
+      helperText={`${assignees.length} selected`}
+      label="Assignees"
+      onValuesChange={setAssignees}
+      placeholder="Select users"
+      triggerType="tags"
+      values={assignees}
+    >
+      <MultipleSelectItems />
+    </Select>
+  )
+}
+
+function SelectMultipleShowcase() {
+  return (
+    <div className="grid w-full gap-6">
+      <div className="grid w-full gap-4 md:grid-cols-2">
+        <Select
+          data-select-multiple-demo="multi-select"
+          defaultValues={["ahmad", "sara", "omar"]}
+          hasLeadingIcon
+          helperText="This is a hint text"
+          label="Reviewers"
+          multiple
+          placeholder="Select users"
+        >
+          <MultipleSelectItems />
+        </Select>
+        <ControlledTagsSelect />
+      </div>
+
+      {(["lg", "md"] as const).map((size) => (
+        <div key={size} className="grid w-full gap-4 md:grid-cols-2">
+          {(["multi-select", "tags"] as const).map((triggerType) => (
+            <div key={triggerType} className="grid gap-4">
+              <Select
+                data-select-multiple-state="filled"
+                defaultValues={["ahmad", "sara"]}
+                helperText={`${size} / ${triggerType} / filled`}
+                label="Label"
+                placeholder="Select users"
+                size={size}
+                triggerType={triggerType}
+              >
+                <MultipleSelectItems />
+              </Select>
+              <Select
+                defaultValues={["ahmad"]}
+                errorMessage="Error message"
+                label="Label"
+                placeholder="Select users"
+                size={size}
+                state="error"
+                triggerType={triggerType}
+              >
+                <MultipleSelectItems />
+              </Select>
+              <Select
+                defaultValues={["ahmad"]}
+                helperText={`${size} / ${triggerType} / disabled`}
+                label="Label"
+                placeholder="Select users"
+                size={size}
+                state="disabled"
+                triggerType={triggerType}
+              >
+                <MultipleSelectItems />
+              </Select>
+            </div>
+          ))}
+        </div>
+      ))}
+
+      <div className="grid w-full gap-4 md:grid-cols-2">
+        <Select
+          defaultValues={["ahmad", "sara", "omar", "lina", "yousef"]}
+          helperText="Tags wrap onto new lines inside the field"
+          label="Wrapping tags"
+          triggerType="tags"
+        >
+          <MultipleSelectItems />
+        </Select>
+        <Select
+          defaultValues={["ahmad", "sara", "omar", "lina", "yousef"]}
+          helperText="maxTags={2} folds the rest into +3"
+          label="Capped tags"
+          maxTags={2}
+          triggerType="tags"
+        >
+          <MultipleSelectItems />
+        </Select>
+      </div>
+
+      <div dir="rtl" className="grid w-full gap-4 md:grid-cols-2">
+        <Select
+          defaultValues={["ahmad", "sara"]}
+          dir="rtl"
+          helperText="نص توضيحي"
+          label="ملصق"
+          multiple
+          placeholder="اختر مستخدمين"
+        >
+          <MultipleSelectItems dir="rtl" users={multipleUsersRtl} />
+        </Select>
+        <Select
+          defaultValues={["ahmad", "sara"]}
+          dir="rtl"
+          helperText="نص توضيحي"
+          label="ملصق"
+          placeholder="اختر مستخدمين"
+          tagRemoveLabel={(itemLabel) => `إزالة ${itemLabel}`}
+          triggerType="tags"
+        >
+          <MultipleSelectItems dir="rtl" users={multipleUsersRtl} />
+        </Select>
+      </div>
+    </div>
+  )
+}
+
 const selectAlternatives: DocAlternative[] = [
   {
     id: "label-less-names",
@@ -672,6 +875,14 @@ const selectAlternatives: DocAlternative[] = [
         ))}
       </div>
     ),
+  },
+  {
+    id: "multiple",
+    title: "Multi-select and tags",
+    description:
+      "The Figma Multi-select and Tags trigger types. multiple (or triggerType=\"multi-select\") lists the picked labels on one truncated line; triggerType=\"tags\" shows each value as an xs Tag with a remove button and wraps when they don't fit. The menu stays open while you pick, items show checkboxes, and the listbox is aria-multiselectable. Backspace on a tags field removes the last tag.",
+    code: multipleCode,
+    children: <SelectMultipleShowcase />,
   },
   {
     id: "item-types",

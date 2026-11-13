@@ -238,10 +238,205 @@ function CheckboxCardIndicator({
   )
 }
 
-export { Checkbox, CheckboxCard, checkboxCardVariants, checkboxVariants }
+/**
+ * Figma "Checkbox Label": the checkbox with a label and optional support
+ * text. Gap 8 on both sides; the label is body-sm regular, and turns medium
+ * when support text (body-xs regular, content-subtle) sits under it.
+ */
+const checkboxFieldVariants = cva(
+  "group/checkbox-field inline-flex min-w-0 max-w-full gap-[var(--bh-checkbox-field-gap)] text-start",
+  {
+    variants: {
+      controlPosition: {
+        start: "",
+        end: "justify-between",
+      },
+      density: {
+        compact: "items-center",
+        stacked: "items-start",
+      },
+    },
+    defaultVariants: {
+      controlPosition: "start",
+      density: "compact",
+    },
+  }
+)
+
+type CheckboxFieldControlPosition = "start" | "end"
+
+type CheckboxFieldCheckboxProps = Omit<
+  CheckboxProps,
+  | "checked"
+  | "defaultChecked"
+  | "disabled"
+  | "name"
+  | "onCheckedChange"
+  | "required"
+  | "value"
+>
+
+type CheckboxFieldProps = Omit<
+  React.ComponentProps<"label">,
+  "children" | "defaultChecked" | "onChange"
+> &
+  Omit<VariantProps<typeof checkboxFieldVariants>, "density"> & {
+    checked?: CheckboxCheckedState
+    checkboxClassName?: string
+    checkboxProps?: CheckboxFieldCheckboxProps
+    controlPosition?: CheckboxFieldControlPosition
+    defaultChecked?: CheckboxCheckedState
+    description?: React.ReactNode
+    disabled?: boolean
+    label: React.ReactNode
+    name?: string
+    onCheckedChange?: (checked: CheckboxCheckedState) => void
+    required?: boolean
+    value?: string
+  }
+
+const CheckboxField = React.forwardRef<HTMLLabelElement, CheckboxFieldProps>(
+  function CheckboxField(
+    {
+      checked,
+      checkboxClassName,
+      checkboxProps,
+      className,
+      controlPosition = "start",
+      defaultChecked = false,
+      description,
+      disabled,
+      label,
+      name,
+      onCheckedChange,
+      required,
+      value,
+      ...props
+    },
+    ref
+  ) {
+    const generatedId = React.useId()
+    const labelId = `${generatedId}-label`
+    const descriptionId = `${generatedId}-description`
+    const hasDescription =
+      description !== undefined &&
+      description !== null &&
+      description !== false &&
+      description !== ""
+    const [uncontrolledChecked, setUncontrolledChecked] =
+      React.useState<CheckboxCheckedState>(defaultChecked)
+    const isControlled = checked !== undefined
+    const checkedState = isControlled ? checked : uncontrolledChecked
+    const state =
+      checkedState === "indeterminate"
+        ? "indeterminate"
+        : checkedState
+          ? "checked"
+          : "unchecked"
+    const describedBy =
+      [checkboxProps?.["aria-describedby"], hasDescription ? descriptionId : undefined]
+        .filter(Boolean)
+        .join(" ") || undefined
+
+    const control = (
+      <span data-slot="checkbox-field-control" className="inline-flex shrink-0">
+        <Checkbox
+          {...checkboxProps}
+          aria-describedby={describedBy}
+          aria-labelledby={checkboxProps?.["aria-labelledby"] ?? labelId}
+          checked={checkedState}
+          className={cn(
+            !disabled &&
+              "group-hover/checkbox-field:data-[state=checked]:[&>[data-slot=checkbox-control]]:bg-[var(--bh-interactive-checkbox-hover)] group-hover/checkbox-field:data-[state=indeterminate]:[&>[data-slot=checkbox-control]]:bg-[var(--bh-interactive-checkbox-hover)]",
+            checkboxClassName
+          )}
+          disabled={disabled}
+          name={name}
+          onCheckedChange={(next) => {
+            if (!isControlled) setUncontrolledChecked(next)
+            onCheckedChange?.(next)
+          }}
+          required={required}
+          value={value}
+        />
+      </span>
+    )
+    const content = (
+      <span
+        data-slot="checkbox-field-content"
+        className="flex min-w-0 flex-1 flex-col items-start gap-[var(--bh-checkbox-field-content-gap)]"
+      >
+        <span
+          data-slot="checkbox-field-label"
+          dir="auto"
+          id={labelId}
+          className={cn(
+            "min-w-0 break-words text-[length:var(--bh-text-body-sm-regular-font-size)] leading-[var(--bh-text-body-sm-regular-line-height)] tracking-[var(--bh-text-body-sm-regular-letter-spacing)] text-[var(--bh-content-default)] group-data-[disabled=true]/checkbox-field:text-[var(--bh-content-disabled)]",
+            hasDescription
+              ? "font-[var(--bh-text-body-sm-medium-font-weight)]"
+              : "font-[var(--bh-text-body-sm-regular-font-weight)]"
+          )}
+        >
+          {label}
+        </span>
+        {hasDescription ? (
+          <span
+            data-slot="checkbox-field-description"
+            dir="auto"
+            id={descriptionId}
+            className="min-w-0 break-words text-[length:var(--bh-text-body-xs-regular-font-size)] font-[var(--bh-text-body-xs-regular-font-weight)] leading-[var(--bh-text-body-xs-regular-line-height)] tracking-[var(--bh-text-body-xs-regular-letter-spacing)] text-[var(--bh-content-subtle)] group-data-[disabled=true]/checkbox-field:text-[var(--bh-content-disabled)]"
+          >
+            {description}
+          </span>
+        ) : null}
+      </span>
+    )
+
+    return (
+      <label
+        data-disabled={disabled ? "true" : undefined}
+        data-slot="checkbox-field"
+        data-state={state}
+        ref={ref}
+        className={cn(
+          checkboxFieldVariants({
+            controlPosition,
+            density: hasDescription ? "stacked" : "compact",
+          }),
+          disabled ? "cursor-not-allowed" : "cursor-pointer",
+          className
+        )}
+        {...props}
+      >
+        {controlPosition === "end" ? (
+          <>
+            {content}
+            {control}
+          </>
+        ) : (
+          <>
+            {control}
+            {content}
+          </>
+        )}
+      </label>
+    )
+  }
+)
+
+export {
+  Checkbox,
+  CheckboxCard,
+  CheckboxField,
+  checkboxCardVariants,
+  checkboxFieldVariants,
+  checkboxVariants,
+}
 export type {
   CheckboxCardControlPosition,
   CheckboxCardProps,
   CheckboxCheckedState,
+  CheckboxFieldControlPosition,
+  CheckboxFieldProps,
   CheckboxProps,
 }

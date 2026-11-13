@@ -49,20 +49,23 @@ type BreadcrumbsProps = {
 };
 ```
 
+Each item can set `avatar` to show a round 20px avatar before its label (Figma Avatar item). With `maxItems`, the collapsed middle renders as the Figma Overflow item: a 24x20 `...` chip with 4px inline padding and a 4px radius. `overflowLabel` is kept for screen readers only.
+
 `items` should be ordered from root to current page in logical reading order. RTL rendering should mirror the visual order through layout direction, not by reversing the source data.
 
 ## Layout
 
 - The root is a horizontal flex row with centered alignment.
 - The default style has no container background and uses a compact inline gap.
-- The raised style adds a surface fill, a 1px border, 12px padding, and an 8px radius in the Figma source.
+- The raised style adds a surface fill, a 1px border, 12px padding, and an 8px radius in the Figma source. The border sits inside the 12px, so a raised trail is 44px tall. Items and separators sit 4px apart, the same gap as the default style.
+- Links use `content/subtle` at rest and ease to `content/muted` on hover, as in the Figma BreadcrumbItem hover state. The current page stays `content/default`.
 - Text items use `Body/body-sm` with a 14px size and 20px line height.
 - `size="sm"` uses `Body/body-sm/medium` with a 14px size, a 20px line height, and a 12px separator, so labels sit 20px apart, as in a 14px trail written with two spaces on each side of the slash.
 - Item glyphs are 18px square inside 20px slots.
 - Slash and chevron separators are 16px square and should be decorative.
 - LTR chevrons point right; RTL chevrons point left.
 - Each label resolves its own content direction, so an opposing script truncates at its actual end while the trail keeps the inherited layout direction.
-- The icon-only type keeps the same item and separator rhythm but hides visible labels.
+- The icon-only type keeps the same item and separator rhythm but hides visible labels. Each icon item is a 20px slot with no background, on hover or otherwise.
 - Do not allow wrapping inside individual breadcrumb labels unless the component has a deliberate collapsed or overflow mode.
 
 ## Tokens
@@ -79,7 +82,7 @@ export const breadcrumbsTokens = {
   raisedBorder: "border.subtle",
   raisedRadius: "shape.control",
   inlineGap: "space.xs-4",
-  raisedGap: "space.md-8",
+  raisedGap: "space.xs-4",
   raisedPadding: "space.xl-12",
 };
 ```
@@ -188,9 +191,10 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 | `supportedExports` | `components/expanded/Breadcrumbs.tsx: BreadcrumbFolderIcon, BreadcrumbHomeIcon, Breadcrumbs` |
 | `parts` | `Breadcrumbs` |
 | `registryDependencies` | None |
-| `modes` | `text`, `icon-only`, `slash`, `chevron` |
+| `features` | `overflow item: a 24x20 "..." chip with the overflow label kept for screen readers`, `avatar item: BreadcrumbItem.avatar renders a round 20px avatar before the label` |
+| `modes` | `text`, `icon-only`, `slash`, `chevron`, `avatar` |
 | `sizes` | `md`, `sm` |
 | `states` | `link`, `current`, `overflow` |
-| `tokens` | `--bh-bg-raised`, `--bh-border-focus`, `--bh-border-subtle`, `--bh-breadcrumbs-current-content`, `--bh-content-default`, `--bh-content-subtle`, `--bh-focus-ring-width`, `--bh-font-family`, `--bh-font-weight-medium`, `--bh-icon-size-default`, `--bh-icon-slot-size-default`, `--bh-icon-stroke-190`, `--bh-icon-stroke-200`, `--bh-icon-stroke-225`, `--bh-interactive-ghost-hover`, `--bh-radius-lg-8`, `--bh-radius-sm-4`, `--bh-space-3xl-16`, `--bh-space-6xl-32`, `--bh-space-md-8`, `--bh-space-xl-12`, `--bh-space-xs-4`, `--bh-space-xxs-2`, `--bh-space-xxxs-1`, `--bh-text-base-letter-spacing`, `--bh-text-body-2xs-regular-line-height`, `--bh-text-body-sm-medium-font-size`, `--bh-text-body-sm-medium-font-weight`, `--bh-text-body-sm-medium-letter-spacing`, `--bh-text-body-sm-medium-line-height`, `--bh-text-body-sm-regular-font-size`, `--bh-text-body-sm-regular-line-height` |
+| `tokens` | `--bh-bg-raised`, `--bh-border-focus`, `--bh-border-subtle`, `--bh-breadcrumbs-current-content`, `--bh-content-muted`, `--bh-content-subtle`, `--bh-focus-ring-width`, `--bh-font-family`, `--bh-font-weight-medium`, `--bh-icon-size-default`, `--bh-icon-slot-size-default`, `--bh-icon-stroke-190`, `--bh-icon-stroke-200`, `--bh-radius-full`, `--bh-radius-lg-8`, `--bh-radius-sm-4`, `--bh-space-3xl-16`, `--bh-space-5xl-24`, `--bh-space-xl-12`, `--bh-space-xs-4`, `--bh-space-xxs-2`, `--bh-space-xxxs-1`, `--bh-text-base-letter-spacing`, `--bh-text-body-2xs-regular-line-height`, `--bh-text-body-sm-medium-font-size`, `--bh-text-body-sm-medium-font-weight`, `--bh-text-body-sm-medium-letter-spacing`, `--bh-text-body-sm-medium-line-height`, `--bh-text-body-sm-regular-font-size`, `--bh-text-body-sm-regular-line-height` |
 | `variants` | `default`, `raised` |
 <!-- registry-contract:end -->

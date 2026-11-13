@@ -1,9 +1,33 @@
 {
   "owner": "badge",
   "values": {
+    "--bh-badge-flag-size": {
+      "type": "alias",
+      "value": "var(--bh-space-3xl-16)"
+    },
+    "--bh-badge-flag-size-lg": {
+      "type": "alias",
+      "value": "var(--bh-space-4xl-20)"
+    },
     "--bh-badge-focus-ring-width": {
       "type": "alias",
       "value": "var(--bh-space-xs-4)"
+    },
+    "--bh-badge-icon-label-padding-x": {
+      "type": "alias",
+      "value": "var(--bh-space-xxs-2)"
+    },
+    "--bh-badge-icon-label-padding-x-lg": {
+      "type": "alias",
+      "value": "var(--bh-space-xs-4)"
+    },
+    "--bh-badge-icon-size": {
+      "type": "alias",
+      "value": "var(--bh-space-xl-12)"
+    },
+    "--bh-badge-icon-size-lg": {
+      "type": "alias",
+      "value": "var(--bh-space-3xl-16)"
     },
     "--bh-badge-outline-border-width": {
       "type": "string",

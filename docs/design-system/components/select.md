@@ -1,6 +1,6 @@
 # Select
 
-Select is a Radix Select-backed field and menu system. It supports default and soft trigger styles, md/lg sizing, error, filled and disabled states, menu surfaces, checkbox or check selection, and item media for text, icons, avatars, companies, payment methods, and status dots.
+Select is a Radix Select-backed field and menu system. It supports default and soft trigger styles, md/lg sizing, error, filled and disabled states, menu surfaces, checkbox or check selection, item media for text, icons, avatars, companies, payment methods, and status dots, and multi-select and tags triggers for picking several values.
 
 ## API
 
@@ -15,8 +15,8 @@ Select is a Radix Select-backed field and menu system. It supports default and s
 | --- | --- | --- | --- |
 | `aria-label` | `string` | — | Gives a label-less trigger a stable purpose-based name. It is forwarded to the trigger, not the root. |
 | `aria-labelledby` | `string` | — | Names the trigger from external text. It is forwarded to the trigger, not the root. |
-| `variant` | `default`, `soft` | `default` | Selects the trigger surface. |
-| `size` | `lg`, `md` | `lg` | Selects the trigger height. |
+| `variant` | `default`, `soft` | `default` | Selects the trigger surface. Soft is a fill with no stroke or shadow; the error state adds the 1px danger stroke. |
+| `size` | `lg`, `md` | `lg` | Selects the trigger height: `md` 32px, `lg` 36px, the same as Input. |
 | `state` | `default`, `filled`, `error`, `disabled` | `default` | Selects the visual state. |
 | `itemType` | `default`, `icon`, `avatar`, `company`, `payment`, `dot` | `default` | Selects menu-item media. |
 | `selectionType` | `default`, `checkbox` | `default` | Selects the menu-item selection indicator. |
@@ -27,6 +27,35 @@ Select is a Radix Select-backed field and menu system. It supports default and s
 | `trailingIcon` | `ReactNode \| false` | `null` | A node enables the trailing slot; false always removes it. |
 | `expandIcon` | `ReactNode \| false` | `chevron-down` | Replaces the expand icon, or removes it when false. |
 | `triggerProps` | `React.ComponentProps<"button">` | — | Advanced trigger attributes, spread last so matching values override top-level trigger defaults. |
+| `multiple` | `boolean` | `false` | Picks several values. The menu stays open while you pick and items default to the leading checkbox. |
+| `triggerType` | `default`, `multi-select`, `tags` | `default` | The Figma Select Type. `multi-select` lists the picked labels on one truncated, comma-separated line; `tags` shows each value as an xs Tag with a remove button inside the trigger. Either one makes the Select multiple. |
+| `values` / `defaultValues` | `string[]` | — | Controlled or initial values of a multiple Select. |
+| `onValuesChange` | `(values: string[]) => void` | — | Called with the full array whenever an item is toggled or a tag is removed. |
+| `maxTags` | `number` | — | Tags only: shows this many tags and folds the rest into a "+N" tag instead of wrapping. |
+| `tagRemoveLabel` | `(label: string) => string` | `Remove {label}` | Accessible name of each tag's remove button. Translate it for RTL fields. |
+| `name` | `string` | — | Form field name. A multiple Select submits one hidden input per value. |
+
+## Multi-select and tags
+
+```tsx
+const [assignees, setAssignees] = React.useState(["ahmad", "sara"])
+
+<Select label="Reviewers" multiple placeholder="Select users" defaultValues={["ahmad"]}>
+  <SelectMenuItem value="ahmad" label="Ahmad Galal" />
+  <SelectMenuItem value="sara" label="Sara Ali" />
+</Select>
+
+<Select label="Assignees" triggerType="tags" values={assignees} onValuesChange={setAssignees}>
+  <SelectMenuItem value="ahmad" label="Ahmad Galal" />
+  <SelectMenuItem value="sara" label="Sara Ali" />
+</Select>
+```
+
+Single-value props (`selectValue`, `defaultSelectValue`, `onValueChange`) are unchanged; a multiple Select uses the array props instead. `value` still sets the display node, so a multi-select can show "3 selected" in place of the label summary. The trigger reads each value's label from the `SelectMenuItem` children, including items rendered inside wrapper components.
+
+The tags trigger keeps the field height while the tags fit on one line (xs Tag 24px plus the 4px md or 6px lg padding), then wraps onto more lines. Tags are 4px apart (`--bh-select-tags-gap`) with 4px inline padding (`--bh-select-tags-padding-x`). Pass `maxTags` to cap the row with a "+N" tag instead. A long menu scrolls past `--bh-select-menu-max-height` (320px).
+
+`SelectMultiTrigger` is the trigger on its own, for custom compositions: it takes `triggerType`, `value` (the summary), or `tags` with `onTagRemove`.
 
 ## Migration
 
@@ -40,13 +69,15 @@ Select is `320px` wide by default (`--bh-select-width`), the width of the librar
 
 Select consumes Banhaten field, trigger, menu, item, checkbox, status, avatar, payment, typography, spacing, border, radius, shadow, and focus tokens.
 
+The trigger's leading icon uses `--bh-select-leading-icon-color` (`--bh-content-subtle`); the info icon and chevron use `--bh-select-trigger-icon-color`. A disabled trigger turns all three icons `--bh-content-disabled`. Menu items are 36px rows (`--bh-select-item-min-height`) with a 32px highlight centered inside, so with the 2px list gap items repeat every 38px. Icon item media is 20px (`--bh-select-item-icon-size`).
+
 ## RTL
 
 Values, labels, helper text, and menu item text use `text-start` and `dir="auto"`. Trigger icons and selected checks use logical placement so they mirror in RTL.
 
 ## Accessibility
 
-Radix provides listbox semantics, focus management, typeahead, selection state, and keyboard behavior. Every Select needs a stable name that describes its purpose rather than its current value. Prefer a visible `label`; for a visually label-less control, pass `aria-label`, `aria-labelledby`, a text `label` with `hasLabel={false}`, or associate an external `<label>` through `triggerId`. Top-level ARIA naming props are forwarded to the trigger. `triggerProps` remains the advanced override path. Do not rely on `value` or `placeholder` as the control name. Use visible helper or error text for validation states.
+Radix provides listbox semantics, focus management, typeahead, selection state, and keyboard behavior. A multiple Select is a `role="combobox"` field that controls an `aria-multiselectable` listbox: Enter, Space or the arrow keys open it with focus on the first picked option, the arrow keys, Home and End move between options, Enter or Space toggles one, and Escape or Tab closes the menu and returns focus to the field. Each tag's remove button is a real button named by `tagRemoveLabel`, and Backspace on the field removes the last tag. Every Select needs a stable name that describes its purpose rather than its current value. Prefer a visible `label`; for a visually label-less control, pass `aria-label`, `aria-labelledby`, a text `label` with `hasLabel={false}`, or associate an external `<label>` through `triggerId`. Top-level ARIA naming props are forwarded to the trigger. `triggerProps` remains the advanced override path. Do not rely on `value` or `placeholder` as the control name. Use visible helper or error text for validation states.
 
 ## Install
 
@@ -74,9 +105,9 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 
 | Field | Values |
 | --- | --- |
-| `supportedExports` | `components/select-content.tsx: SelectIcon, SelectItemAvatar, SelectItemCompanyLogo, SelectItemPaymentIcon, SelectItemStatusDot, getDefaultSelectItemMedia`, `components/select.tsx: Select, SelectCheckboxIndicator, SelectHelperText, SelectItemAvatar, SelectItemCompanyLogo, SelectItemPaymentIcon, SelectItemStatusDot, SelectLabel, SelectMenu, SelectMenuItem, SelectRoot, SelectTrigger, selectMenu, selectMenuItem, selectRoot, selectTrigger` |
-| `parts` | `Select`, `SelectRoot`, `SelectLabel`, `SelectTrigger`, `SelectHelperText`, `SelectMenu`, `SelectMenuItem`, `SelectCheckboxIndicator`, `SelectItemAvatar`, `SelectItemCompanyLogo`, `SelectItemPaymentIcon`, `SelectItemStatusDot` |
-| `registryDependencies` | None |
+| `supportedExports` | `components/select-content.tsx: SelectIcon, SelectItemAvatar, SelectItemCompanyLogo, SelectItemPaymentIcon, SelectItemStatusDot, getDefaultSelectItemMedia`, `components/select.tsx: Select, SelectCheckboxIndicator, SelectHelperText, SelectItemAvatar, SelectItemCompanyLogo, SelectItemPaymentIcon, SelectItemStatusDot, SelectLabel, SelectMenu, SelectMenuItem, SelectMultiTrigger, SelectRoot, SelectTrigger, selectMenu, selectMenuItem, selectRoot, selectTrigger` |
+| `parts` | `Select`, `SelectRoot`, `SelectLabel`, `SelectTrigger`, `SelectMultiTrigger`, `SelectHelperText`, `SelectMenu`, `SelectMenuItem`, `SelectCheckboxIndicator`, `SelectItemAvatar`, `SelectItemCompanyLogo`, `SelectItemPaymentIcon`, `SelectItemStatusDot` |
+| `registryDependencies` | `tag` |
 | `props.aria-label` | `string; default null; Provides a stable purpose-based accessible name for a label-less Select and is forwarded to its trigger.` |
 | `props.aria-labelledby` | `string; default null; Names a label-less Select trigger from external text without placing the relationship on the inert root.` |
 | `props.density` | `"compact" \| "default" \| "comfortable"; default "default"; Preferred cross-component sizing contract. Overrides the legacy size prop with 32px, 36px, or 40px control heights.` |
@@ -87,11 +118,22 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 | `props.trailingIcon` | `React.ReactNode \| false; default null; Supplies and enables a custom trailing icon; false always removes the trailing slot.` |
 | `props.expandIcon` | `React.ReactNode \| false; default "chevron-down"; Uses the default expand chevron when omitted, accepts a replacement node, and hides the slot when false.` |
 | `props.triggerProps` | `React.ComponentProps<"button">; default null; Forwards advanced trigger attributes and is spread last, so matching attributes override the top-level trigger defaults.` |
+| `props.multiple` | `boolean; default false; Picks several values. The trigger becomes a role="combobox" field, the menu is an aria-multiselectable listbox that stays open while you pick, and items default to the leading checkbox.` |
+| `props.triggerType` | `"default" \| "multi-select" \| "tags"; default "default"; Figma Select Type. multi-select lists the picked labels on one truncated, comma-separated line; tags shows each value as an xs Tag with a remove button inside the trigger and wraps when they don't fit. Either one makes the Select multiple.` |
+| `props.values` | `string[]; default null; Controlled values of a multiple Select.` |
+| `props.defaultValues` | `string[]; default null; Initial values of an uncontrolled multiple Select.` |
+| `props.onValuesChange` | `(values: string[]) => void; default null; Called with the full array of values whenever an item is toggled, a tag is removed, or Backspace removes the last tag.` |
+| `props.maxTags` | `number; default null; Tags trigger only: shows this many tags and folds the rest into a "+N" tag instead of wrapping.` |
+| `props.tagRemoveLabel` | `(label: string) => string; default "label => `Remove ${label}`"; Accessible name of each tag's remove button; pass a translated string for RTL or localized fields.` |
+| `props.name` | `string; default null; Form field name. A single Select forwards it to Radix; a multiple Select submits one hidden input per value.` |
+| `props.value` | `React.ReactNode; default null; Display node in the trigger. In a multiple Select it replaces the comma-separated label summary, for example "3 selected".` |
 | `densities` | `compact`, `default`, `comfortable` |
+| `features` | `single selection`, `multiple selection`, `multi-select summary trigger`, `tags trigger`, `removable tags`, `checkbox selection`, `controlled value`, `controlled open state`, `keyboard navigation`, `form submission` |
 | `itemTypes` | `default`, `icon`, `avatar`, `company`, `payment`, `dot` |
 | `selectionTypes` | `default`, `checkbox` |
 | `sizes` | `lg`, `md`, `comfortable` |
 | `states` | `default`, `filled`, `error`, `disabled` |
-| `tokens` | `--bh-bg-accent-blue-default`, `--bh-bg-accent-blue-soft`, `--bh-bg-accent-purple-soft`, `--bh-bg-accent-red-default`, `--bh-bg-always-white`, `--bh-bg-brand-default`, `--bh-bg-danger-default`, `--bh-bg-default`, `--bh-bg-disabled`, `--bh-bg-info-default`, `--bh-bg-neutral-default`, `--bh-bg-success-default`, `--bh-bg-warning-default`, `--bh-border-disabled`, `--bh-border-input`, `--bh-border-subtle`, `--bh-border-width-default`, `--bh-content-accent-blue-strong`, `--bh-content-accent-purple-default`, `--bh-content-danger-default`, `--bh-content-default`, `--bh-content-disabled`, `--bh-content-muted`, `--bh-content-subtle`, `--bh-font-weight-semibold`, `--bh-icon-size-default`, `--bh-icon-stroke-200`, `--bh-icon-stroke-220`, `--bh-interactive-checkbox-content`, `--bh-interactive-checkbox-default`, `--bh-opacity-60`, `--bh-radius-full`, `--bh-select-avatar-font-size`, `--bh-select-check-color`, `--bh-select-checkbox-border`, `--bh-select-checkbox-icon-size`, `--bh-select-checkbox-radius`, `--bh-select-checkbox-size`, `--bh-select-company-icon-size`, `--bh-select-content-gap`, `--bh-select-field-gap`, `--bh-select-icon-size`, `--bh-select-icon-slot-size`, `--bh-select-item-check-offset`, `--bh-select-item-content-padding`, `--bh-select-item-gap`, `--bh-select-item-hover-bg`, `--bh-select-item-min-height`, `--bh-select-item-padding-x`, `--bh-select-item-radius`, `--bh-select-item-selected-padding-end`, `--bh-select-item-value-padding-x`, `--bh-select-label-gap`, `--bh-select-media-inset`, `--bh-select-menu-bg`, `--bh-select-menu-list-gap`, `--bh-select-menu-offset`, `--bh-select-menu-padding-y`, `--bh-select-menu-radius`, `--bh-select-menu-width`, `--bh-select-payment-height`, `--bh-select-payment-mark-offset`, `--bh-select-payment-mark-size`, `--bh-select-payment-radius`, `--bh-select-payment-width`, `--bh-select-status-dot-size`, `--bh-select-trigger-bg`, `--bh-select-trigger-bg-disabled`, `--bh-select-trigger-bg-soft`, `--bh-select-trigger-border`, `--bh-select-trigger-border-current`, `--bh-select-trigger-border-disabled`, `--bh-select-trigger-border-error`, `--bh-select-trigger-border-focus`, `--bh-select-trigger-gap`, `--bh-select-trigger-icon-color`, `--bh-select-trigger-padding-x`, `--bh-select-trigger-padding-y-comfortable`, `--bh-select-trigger-padding-y-lg`, `--bh-select-trigger-padding-y-md`, `--bh-select-trigger-radius`, `--bh-select-value-padding-inline`, `--bh-select-width`, `--bh-space-md-8`, `--bh-space-xxxs-1`, `--bh-text-body-2xs-regular-font-size`, `--bh-text-body-2xs-regular-font-weight`, `--bh-text-body-2xs-regular-letter-spacing`, `--bh-text-body-2xs-regular-line-height`, `--bh-text-body-sm-medium-font-size`, `--bh-text-body-sm-medium-font-weight`, `--bh-text-body-sm-medium-letter-spacing`, `--bh-text-body-sm-medium-line-height`, `--bh-text-body-sm-regular-font-size`, `--bh-text-body-sm-regular-font-weight`, `--bh-text-body-sm-regular-letter-spacing`, `--bh-text-body-sm-regular-line-height`, `--bh-text-body-xs-medium-font-size`, `--bh-text-body-xs-medium-font-weight`, `--bh-text-body-xs-medium-letter-spacing`, `--bh-text-body-xs-medium-line-height`, `--bh-text-body-xs-regular-font-size`, `--bh-text-body-xs-regular-font-weight`, `--bh-text-body-xs-regular-letter-spacing`, `--bh-text-body-xs-regular-line-height`, `--bh-z-popover`, `--elevation-component-default`, `--elevation-select-checkbox`, `--elevation-select-danger-focus-ring`, `--elevation-select-focus-ring`, `--elevation-select-menu`, `--elevation-select-trigger` |
+| `tokens` | `--bh-bg-accent-blue-default`, `--bh-bg-accent-blue-soft`, `--bh-bg-accent-purple-soft`, `--bh-bg-accent-red-default`, `--bh-bg-always-white`, `--bh-bg-brand-default`, `--bh-bg-danger-default`, `--bh-bg-default`, `--bh-bg-disabled`, `--bh-bg-info-default`, `--bh-bg-neutral-default`, `--bh-bg-success-default`, `--bh-bg-warning-default`, `--bh-border-disabled`, `--bh-border-input`, `--bh-border-subtle`, `--bh-border-width-default`, `--bh-content-accent-blue-strong`, `--bh-content-accent-purple-default`, `--bh-content-danger-default`, `--bh-content-default`, `--bh-content-disabled`, `--bh-content-muted`, `--bh-content-subtle`, `--bh-font-weight-semibold`, `--bh-icon-stroke-200`, `--bh-icon-stroke-220`, `--bh-interactive-checkbox-content`, `--bh-interactive-checkbox-default`, `--bh-opacity-60`, `--bh-radius-full`, `--bh-select-avatar-font-size`, `--bh-select-check-color`, `--bh-select-checkbox-border`, `--bh-select-checkbox-icon-size`, `--bh-select-checkbox-radius`, `--bh-select-checkbox-size`, `--bh-select-company-icon-size`, `--bh-select-content-gap`, `--bh-select-field-gap`, `--bh-select-icon-size`, `--bh-select-icon-slot-size`, `--bh-select-item-check-offset`, `--bh-select-item-content-padding`, `--bh-select-item-gap`, `--bh-select-item-hover-bg`, `--bh-select-item-icon-size`, `--bh-select-item-min-height`, `--bh-select-item-padding-x`, `--bh-select-item-radius`, `--bh-select-item-selected-padding-end`, `--bh-select-item-value-padding-x`, `--bh-select-label-gap`, `--bh-select-leading-icon-color`, `--bh-select-media-inset`, `--bh-select-menu-bg`, `--bh-select-menu-list-gap`, `--bh-select-menu-max-height`, `--bh-select-menu-offset`, `--bh-select-menu-padding-y`, `--bh-select-menu-radius`, `--bh-select-menu-width`, `--bh-select-payment-height`, `--bh-select-payment-mark-offset`, `--bh-select-payment-mark-size`, `--bh-select-payment-radius`, `--bh-select-payment-width`, `--bh-select-status-dot-size`, `--bh-select-tags-gap`, `--bh-select-tags-padding-x`, `--bh-select-trigger-bg`, `--bh-select-trigger-bg-disabled`, `--bh-select-trigger-bg-soft`, `--bh-select-trigger-bg-soft-disabled`, `--bh-select-trigger-border`, `--bh-select-trigger-border-current`, `--bh-select-trigger-border-disabled`, `--bh-select-trigger-border-error`, `--bh-select-trigger-border-focus`, `--bh-select-trigger-gap`, `--bh-select-trigger-height-comfortable`, `--bh-select-trigger-height-lg`, `--bh-select-trigger-height-md`, `--bh-select-trigger-icon-color`, `--bh-select-trigger-padding-x`, `--bh-select-trigger-padding-y-comfortable`, `--bh-select-trigger-padding-y-lg`, `--bh-select-trigger-padding-y-md`, `--bh-select-trigger-radius`, `--bh-select-value-padding-inline`, `--bh-select-width`, `--bh-space-md-8`, `--bh-space-xxxs-1`, `--bh-text-body-2xs-regular-font-size`, `--bh-text-body-2xs-regular-font-weight`, `--bh-text-body-2xs-regular-letter-spacing`, `--bh-text-body-2xs-regular-line-height`, `--bh-text-body-sm-medium-font-size`, `--bh-text-body-sm-medium-font-weight`, `--bh-text-body-sm-medium-letter-spacing`, `--bh-text-body-sm-medium-line-height`, `--bh-text-body-sm-regular-font-size`, `--bh-text-body-sm-regular-font-weight`, `--bh-text-body-sm-regular-letter-spacing`, `--bh-text-body-sm-regular-line-height`, `--bh-text-body-xs-medium-font-size`, `--bh-text-body-xs-medium-font-weight`, `--bh-text-body-xs-medium-letter-spacing`, `--bh-text-body-xs-medium-line-height`, `--bh-text-body-xs-regular-font-size`, `--bh-text-body-xs-regular-font-weight`, `--bh-text-body-xs-regular-letter-spacing`, `--bh-text-body-xs-regular-line-height`, `--bh-z-popover`, `--elevation-component-default`, `--elevation-select-checkbox`, `--elevation-select-danger-focus-ring`, `--elevation-select-focus-ring`, `--elevation-select-menu`, `--elevation-select-trigger` |
+| `types` | `default`, `multi-select`, `tags` |
 | `variants` | `default`, `soft` |
 <!-- registry-contract:end -->

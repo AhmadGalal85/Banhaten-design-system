@@ -107,36 +107,30 @@ function ChartTooltipContent({
     <div
       data-slot="chart-tooltip"
       className={cn(
-        "grid min-w-[var(--bh-space-17xl-288)] gap-[var(--bh-space-sm-6)] rounded-[var(--bh-radius-lg-8)] bg-[var(--bh-bg-raised)] p-[var(--bh-space-xl-12)] text-[length:var(--bh-text-body-xs-regular-font-size)] font-[var(--bh-text-body-xs-regular-font-weight)] leading-[var(--bh-text-body-xs-regular-line-height)] tracking-[var(--bh-text-body-xs-regular-letter-spacing)] text-[var(--bh-content-default)] shadow-[var(--elevation-popover)]",
+        "flex w-max max-w-full flex-col rounded-[var(--bh-radius-lg-8)] border-[length:var(--bh-border-width-default)] border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)] px-[var(--bh-space-xl-12)] py-[var(--bh-space-md-8)] text-start text-[length:var(--bh-text-body-xs-regular-font-size)] font-[var(--bh-text-body-xs-regular-font-weight)] leading-[var(--bh-text-body-xs-regular-line-height)] tracking-[var(--bh-text-body-xs-regular-letter-spacing)] text-[var(--bh-content-default)]",
         className
       )}
       {...forwardableDomProps(props)}
     >
       {!hideLabel && label ? (
-        <div className="font-[var(--bh-text-body-xs-medium-font-weight)]">
+        <div data-slot="chart-tooltip-title" dir="auto">
           {label}
         </div>
       ) : null}
-      <div className="grid gap-[var(--bh-space-xs-4)]">
-        {payload.map((item, index) => (
-          <div
-            key={`${String(item.dataKey ?? item.name)}-${index}`}
-            className="flex items-center gap-[var(--bh-space-md-8)]"
-          >
-            <span
-              aria-hidden="true"
-              className="size-[var(--bh-space-md-8)] shrink-0 rounded-[var(--bh-radius-full)]"
-              style={{ backgroundColor: item.color }}
-            />
-            <span className="min-w-0 flex-1 text-[var(--bh-content-subtle)]">
-              {item.name}
-            </span>
-            <span className="font-[var(--bh-text-body-xs-medium-font-weight)]">
-              {item.value}
-            </span>
-          </div>
-        ))}
-      </div>
+      {payload.map((item, index) => (
+        <div
+          key={`${String(item.dataKey ?? item.name)}-${index}`}
+          data-slot="chart-tooltip-row"
+          className="flex items-center gap-[var(--bh-space-xs-4)] whitespace-nowrap"
+        >
+          {item.name != null && item.name !== "" ? (
+            <span dir="auto">{item.name}:</span>
+          ) : null}
+          <span className="font-[var(--bh-text-body-xs-medium-font-weight)]">
+            {item.value}
+          </span>
+        </div>
+      ))}
     </div>
   )
 }
@@ -157,11 +151,13 @@ function ChartLegendContent({
       {payload.map((item, index) => (
         <div
           key={`${String(item.dataKey ?? item.name)}-${index}`}
-          className="inline-flex items-center gap-[var(--bh-space-xs-4)] text-[length:var(--bh-text-body-xs-medium-font-size)] font-[var(--bh-text-body-xs-medium-font-weight)] text-[var(--bh-content-subtle)]"
+          data-slot="chart-legend-item"
+          className="inline-flex items-center gap-[var(--bh-space-xs-4)] text-[length:var(--bh-text-body-xs-regular-font-size)] font-[var(--bh-text-body-xs-regular-font-weight)] leading-[var(--bh-text-body-xs-regular-line-height)] tracking-[var(--bh-text-body-xs-regular-letter-spacing)] text-[var(--bh-content-default)]"
         >
           <span
             aria-hidden="true"
-            className="size-[var(--bh-space-md-8)] rounded-[var(--bh-radius-full)]"
+            data-slot="chart-legend-indicator"
+            className="size-[var(--bh-space-md-8)] shrink-0 rounded-[var(--bh-radius-xs-2)]"
             style={{ backgroundColor: item.color }}
           />
           {item.value ?? item.name}

@@ -17,6 +17,25 @@ import {
   type DocAlternative,
 } from "../shared/component-doc-page"
 
+const illustrationCode = `<EmptyState
+  actions={[{ label: "Clear filters", variant: "secondary" }, { label: "New search" }]}
+  description="Try adjusting your search or filters."
+  illustration={<img alt="" src="/illustrations/no-results.svg" />}
+  title="No results found"
+/>`
+
+function NoResultsIllustration() {
+  return (
+    <svg aria-hidden="true" fill="none" viewBox="0 0 128 128">
+      <circle cx="64" cy="64" fill="var(--bh-bg-neutral-subtle)" r="60" />
+      <rect fill="var(--bh-bg-raised)" height="64" rx="8" stroke="var(--bh-border-subtle)" width="56" x="30" y="30" />
+      <path d="M40 46h36M40 58h28M40 70h20" stroke="var(--bh-border-default)" strokeLinecap="round" strokeWidth="4" />
+      <circle cx="82" cy="80" fill="var(--bh-bg-raised)" r="16" stroke="var(--bh-content-muted)" strokeWidth="4" />
+      <path d="M94 92l10 10" stroke="var(--bh-content-muted)" strokeLinecap="round" strokeWidth="5" />
+    </svg>
+  )
+}
+
 const searchActions: EmptyStateAction[] = [
   { label: "Button", variant: "secondary" },
   { label: "Button" },
@@ -319,6 +338,33 @@ const emptyStateAlternatives: DocAlternative[] = [
           icon={<FileSearchIcon />}
           title="No reports yet"
         />
+      </div>
+    ),
+  },
+  {
+    id: "illustration",
+    title: "Illustration type",
+    description:
+      "`illustration` replaces the icon halo with an image: 128px, or 90px at the compact size, sitting 4 above the copy as in the Figma Illustration type. Compact descriptions use body-sm.",
+    code: illustrationCode,
+    children: (
+      <div className="grid w-full gap-5 xl:grid-cols-2">
+        <EmptyStateFrame minHeight="var(--bh-space-16xl-256)" title="Lg">
+          <EmptyState
+            actions={[{ label: "Clear filters", variant: "secondary" }, { label: "New search" }]}
+            description="Try adjusting your search or filters."
+            illustration={<NoResultsIllustration />}
+            title="No results found"
+          />
+        </EmptyStateFrame>
+        <EmptyStateFrame minHeight="var(--bh-space-16xl-256)" title="Sm">
+          <EmptyState
+            description="Try adjusting your search or filters."
+            illustration={<NoResultsIllustration />}
+            size="compact"
+            title="No results found"
+          />
+        </EmptyStateFrame>
       </div>
     ),
   },

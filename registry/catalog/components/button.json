@@ -8,14 +8,17 @@
     "spinner"
   ],
   "parts": [
-    "Button"
+    "Button",
+    "CloseButton"
   ],
   "supportedExports": [
     {
       "source": "components/button.tsx",
       "values": [
         "Button",
-        "buttonVariants"
+        "buttonVariants",
+        "CloseButton",
+        "closeButtonVariants"
       ]
     }
   ],
@@ -29,6 +32,26 @@
       "type": "\"compact\" | \"default\" | \"comfortable\"",
       "default": "comfortable",
       "description": "Preferred cross-component sizing contract. Maps to legacy xs, sm, or default sizes while preserving icon-only sizing."
+    },
+    "shape": {
+      "type": "\"default\" | \"pill\"",
+      "default": "default",
+      "description": "The Figma Icon Button form. pill rounds the button fully with radius-full; default keeps the control radius."
+    },
+    "inline": {
+      "type": "boolean",
+      "default": false,
+      "description": "With variant=\"link\", renders the Figma Link Button: no padding or fill, 20/24/28px tall for sm/default/lg, a 2px icon gap, and an underline on hover and press. Without it the link keeps the button box."
+    },
+    "linkStyle": {
+      "type": "\"primary\" | \"neutral\" | \"danger\" | \"white\"",
+      "default": "primary",
+      "description": "With variant=\"link\", the Figma Link Button style: content-link, content-default, content-danger-default, or content-on-color text."
+    },
+    "underline": {
+      "type": "boolean",
+      "default": false,
+      "description": "With variant=\"link\", keeps the label underlined at rest."
     }
   },
   "defaults": {
@@ -61,6 +84,7 @@
     "default",
     "lg",
     "xl",
+    "icon-2xs",
     "icon-xs",
     "icon-sm",
     "icon",
@@ -100,7 +124,19 @@
     "--bh-border-default",
     "--bh-border-disabled",
     "--bh-border-focus",
+    "--bh-border-subtle",
     "--bh-border-width-default",
+    "--bh-button-2xs-height",
+    "--bh-button-close-icon-size-current",
+    "--bh-button-close-lg-icon-size",
+    "--bh-button-close-lg-size",
+    "--bh-button-close-md-icon-size",
+    "--bh-button-close-md-size",
+    "--bh-button-close-size-current",
+    "--bh-button-close-sm-icon-size",
+    "--bh-button-close-sm-size",
+    "--bh-button-close-xs-icon-size",
+    "--bh-button-close-xs-size",
     "--bh-button-gap",
     "--bh-button-gap-xs",
     "--bh-button-icon-offset",
@@ -110,6 +146,11 @@
     "--bh-button-lg-height",
     "--bh-button-lg-padding-x",
     "--bh-button-lg-padding-y",
+    "--bh-button-link-gap",
+    "--bh-button-link-lg-height",
+    "--bh-button-link-md-height",
+    "--bh-button-link-padding",
+    "--bh-button-link-sm-height",
     "--bh-button-md-height",
     "--bh-button-md-padding-x",
     "--bh-button-secondary-border",
@@ -125,12 +166,16 @@
     "--bh-content-danger-default",
     "--bh-content-default",
     "--bh-content-disabled",
+    "--bh-content-link",
+    "--bh-content-link-hover",
     "--bh-content-on-brand",
     "--bh-content-on-color",
     "--bh-content-on-light",
     "--bh-content-on-success",
     "--bh-content-on-warning",
+    "--bh-content-subtle",
     "--bh-control-default",
+    "--bh-icon-stroke-200",
     "--bh-interactive-brand-default",
     "--bh-interactive-brand-disabled",
     "--bh-interactive-brand-hover",
@@ -166,7 +211,18 @@
     "--bh-interactive-warning-hover",
     "--bh-interactive-warning-pressed",
     "--bh-opacity-30",
+    "--bh-opacity-50",
+    "--bh-radius-full",
     "--bh-space-none",
+    "--bh-text-body-lg-medium-font-size",
+    "--bh-text-body-lg-medium-letter-spacing",
+    "--bh-text-body-lg-medium-line-height",
+    "--bh-text-body-sm-medium-font-size",
+    "--bh-text-body-sm-medium-letter-spacing",
+    "--bh-text-body-sm-medium-line-height",
+    "--bh-text-body-xs-medium-font-size",
+    "--bh-text-body-xs-medium-letter-spacing",
+    "--bh-text-body-xs-medium-line-height",
     "--bh-text-button-font-size",
     "--bh-text-button-font-weight",
     "--bh-text-button-letter-spacing",
@@ -179,6 +235,10 @@
     "--elevation-button-raised",
     "--elevation-button-secondary",
     "--elevation-button-secondary-focus",
-    "--elevation-button-soft"
+    "--elevation-button-soft",
+    "--elevation-component-focus-ring-sm"
+  ],
+  "features": [
+    "CloseButton: the Figma Close Button, a round icon-only dismiss control. variant ghost (default; content-subtle icon, ghost-hover fill), white (content-on-color icon for colored surfaces, 50% opacity when disabled) or outlined (interactive-secondary fill with a 1px border-subtle edge); size xs/sm/md/lg = 16/20/24/32px with 12/16/20/24px icons (default md); radius-full; 2px focus ring at 30% (--elevation-component-focus-ring-sm); label sets the accessible name (default \"Close\"); children replace the built-in X icon; asChild supported."
   ]
 }

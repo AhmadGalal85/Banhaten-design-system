@@ -131,6 +131,7 @@ export const modalTokenNames = [
   "--bh-space-sm-6",
   "--bh-space-md-8",
   "--bh-space-lg-10",
+  "--bh-space-xl-12",
   "--bh-space-3xl-16",
   "--bh-space-4xl-20",
   "--bh-space-5xl-24",

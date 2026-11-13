@@ -34,8 +34,8 @@
     },
     "itemWidth": {
       "type": "\"fixed\" | \"content\"",
-      "default": "fixed",
-      "description": "Uses the reviewed fixed matrix widths or lets each text item hug its content."
+      "default": "content",
+      "description": "Text items hug their content by default, like Figma's Button Group Item. fixed keeps the older 128/120/112px matrix widths (124/116/108px in RTL)."
     }
   },
   "defaults": {
@@ -43,7 +43,7 @@
     "modes": "default",
     "sizes": "md",
     "selectionTypes": "single",
-    "widths": "fixed"
+    "widths": "content"
   },
   "densities": [
     "compact",
@@ -64,12 +64,12 @@
     "multiple"
   ],
   "widths": [
-    "fixed",
-    "content"
+    "content",
+    "fixed"
   ],
   "recommendedFor": [
     "Connected actions with a shared visual surface",
-    "Toggle groups that use the reviewed fixed item matrix"
+    "Toggle groups whose items hug their labels"
   ],
   "avoidWhen": [
     "Compact numeric or text choices that require a label segment; use Segmented Control",
@@ -85,7 +85,7 @@
   ],
   "rtl": {
     "inheritsDirection": true,
-    "itemSizing": "LTR and RTL default items keep their fixed Figma matrix widths. Icon-only groups keep the same square dimensions.",
+    "itemSizing": "Default items hug their content in LTR and RTL; itemWidth=\"fixed\" keeps the matrix widths. Icon-only groups keep the same square dimensions.",
     "spacing": "Uses logical dividers and inherited flex direction so item order, icon order, padding, and separators follow LTR or RTL."
   },
   "files": [

@@ -1,0 +1,185 @@
+import { render, screen } from "@testing-library/react"
+import { ArrowUpDownIcon, CornerDownLeftIcon } from "lucide-react"
+import { describe, expect, it } from "vitest"
+
+import {
+  Command,
+  CommandEmpty,
+  CommandFooter,
+  CommandFooterHint,
+  CommandInput,
+  CommandList,
+} from "@/components/ui/command"
+import {
+  ConfirmModal,
+  Modal,
+  ModalActionButton,
+  ModalActions,
+  ModalFeaturedIcon,
+  ModalFooter,
+  ModalHeader,
+  ModalSurface,
+} from "@/components/ui/modal"
+
+describe("Modal featured icon header", () => {
+  it("keeps the inline header by default", () => {
+    render(<Modal description="Body" open showFooter={false} title="Title" />)
+
+    const header = document.querySelector('[data-slot="modal-header"]')
+    expect(header).toHaveAttribute("data-layout", "inline")
+    expect(header?.querySelector('[data-slot="modal-header-icon"]')).not.toBeNull()
+    expect(document.querySelector('[data-slot="modal-featured-icon"]')).toBeNull()
+  })
+
+  it("renders a 48px status-tinted featured icon above the title when stacked", () => {
+    render(
+      <Modal
+        description="Body"
+        headerLayout="stacked"
+        iconTone="success"
+        open
+        showFooter={false}
+        title="Workspace updated"
+      />
+    )
+
+    const header = document.querySelector('[data-slot="modal-header"]')
+    expect(header).toHaveAttribute("data-layout", "stacked")
+    expect(header?.className).toContain("flex-col")
+    const icon = header?.querySelector('[data-slot="modal-featured-icon"]')
+    expect(icon).toHaveAttribute("data-tone", "success")
+    expect(icon).toHaveAttribute("aria-hidden", "true")
+    expect(icon?.className).toContain("size-[var(--bh-space-8xl-48)]")
+    expect(icon?.className).toContain("bg-[var(--bh-bg-success-subtle)]")
+    expect(icon?.className).toContain("text-[var(--bh-content-success-default)]")
+    expect(icon?.querySelector("svg")).not.toBeNull()
+    // The featured icon comes before the title in DOM order.
+    expect(header?.firstElementChild).toBe(icon)
+    expect(screen.getByRole("dialog")).toHaveAccessibleName("Workspace updated")
+  })
+
+  it("centers the header and takes the tone from ConfirmModal intent", () => {
+    render(
+      <ConfirmModal
+        description="This cannot be undone."
+        headerLayout="centered"
+        intent="danger"
+        open
+        title="Delete project"
+      />
+    )
+
+    const header = document.querySelector('[data-slot="modal-header"]')
+    expect(header).toHaveAttribute("data-layout", "centered")
+    expect(header?.className).toContain("items-center")
+    expect(
+      header?.querySelector('[data-slot="modal-featured-icon"]')
+    ).toHaveAttribute("data-tone", "danger")
+    expect(header?.querySelector('[data-slot="modal-header-icon"]')).toBeNull()
+  })
+
+  it("composes ModalFeaturedIcon and footer layouts from parts", () => {
+    render(
+      <ModalSurface>
+        <ModalHeader layout="stacked">
+          <ModalFeaturedIcon tone="info" />
+          <h2>Title</h2>
+        </ModalHeader>
+        <ModalFooter layout="stretch">
+          <ModalActions>
+            <ModalActionButton variant="soft">Cancel</ModalActionButton>
+            <ModalActionButton>Save</ModalActionButton>
+          </ModalActions>
+        </ModalFooter>
+      </ModalSurface>
+    )
+
+    expect(
+      document.querySelector('[data-slot="modal-featured-icon"]')
+    ).toHaveAttribute("data-tone", "info")
+    const footer = document.querySelector('[data-slot="modal-footer"]')
+    expect(footer).toHaveAttribute("data-layout", "stretch")
+    expect(footer?.className).toContain("[&>[data-slot=modal-actions]]:auto-cols-fr")
+  })
+
+  it("defaults the footer to the basic end-aligned layout", () => {
+    render(
+      <ModalSurface>
+        <ModalFooter>
+          <ModalActions>
+            <ModalActionButton>Save</ModalActionButton>
+          </ModalActions>
+        </ModalFooter>
+      </ModalSurface>
+    )
+
+    const footer = document.querySelector('[data-slot="modal-footer"]')
+    expect(footer).toHaveAttribute("data-layout", "basic")
+    expect(footer?.className).toContain("justify-end")
+  })
+})
+
+describe("Command footer and empty state", () => {
+  it("renders the footer bar with icon hints", () => {
+    render(
+      <Command>
+        <CommandInput />
+        <CommandList />
+        <CommandFooter>
+          <CommandFooterHint icon={<ArrowUpDownIcon />}>Navigate</CommandFooterHint>
+          <CommandFooterHint icon={<CornerDownLeftIcon />}>Open</CommandFooterHint>
+        </CommandFooter>
+      </Command>
+    )
+
+    const footer = document.querySelector('[data-slot="command-footer"]')
+    expect(footer).not.toBeNull()
+    expect(footer?.className).toContain("p-[var(--bh-space-xl-12)]")
+    expect(footer?.className).toContain("var(--bh-border-subtle)")
+    const hints = footer?.querySelectorAll('[data-slot="command-footer-hint"]')
+    expect(hints).toHaveLength(2)
+    expect(hints?.[0]).toHaveTextContent("Navigate")
+    expect(
+      hints?.[0].querySelector('[data-slot="command-footer-hint-icon"]')
+    ).toHaveAttribute("aria-hidden", "true")
+  })
+
+  it("renders the structured empty state with icon, title and description", async () => {
+    render(
+      <Command>
+        <CommandInput value="zzz" />
+        <CommandList>
+          <CommandEmpty
+            description="Try using different keywords"
+            icon
+            title="No results found"
+          />
+        </CommandList>
+      </Command>
+    )
+
+    const empty = await screen.findByText("No results found")
+    const root = empty.closest('[data-slot="command-empty"]')
+    expect(root).not.toBeNull()
+    expect(root?.querySelector('[data-slot="command-empty-icon"] svg')).not.toBeNull()
+    expect(root?.querySelector('[data-slot="command-empty-description"]')).toHaveTextContent(
+      "Try using different keywords"
+    )
+    expect(root?.className).toContain("py-[calc(var(--bh-space-10xl-80)-var(--bh-space-md-8))]")
+  })
+
+  it("still renders plain CommandEmpty children", async () => {
+    render(
+      <Command>
+        <CommandInput value="zzz" />
+        <CommandList>
+          <CommandEmpty>No results</CommandEmpty>
+        </CommandList>
+      </Command>
+    )
+
+    const empty = await screen.findByText("No results")
+    expect(empty).toHaveAttribute("data-slot", "command-empty")
+    expect(empty.querySelector('[data-slot="command-empty-icon"]')).toBeNull()
+  })
+})

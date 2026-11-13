@@ -13,12 +13,52 @@ Button is the primary action primitive for forms, workflows, navigation actions,
 | Prop | Values | Default |
 | --- | --- | --- |
 | `variant` | `default`, `secondary`, `soft`, `outline`, `ghost`, `ghost-primary`, `danger`, `soft-danger`, `white`, `success`, `warning`, `link` | `default` |
-| `size` | `xs`, `sm`, `default`, `lg`, `xl`, `icon-xs`, `icon-sm`, `icon`, `icon-lg`, `icon-xl` | `default` |
+| `size` | `xs`, `sm`, `default`, `lg`, `xl`, `icon-2xs`, `icon-xs`, `icon-sm`, `icon`, `icon-lg`, `icon-xl` | `default` |
+| `shape` | `default`, `pill` | `default` |
+| `inline` | `boolean`, with `variant="link"` only | `false` |
+| `linkStyle` | `primary`, `neutral`, `danger`, `white`, with `variant="link"` only | `primary` |
+| `underline` | `boolean`, with `variant="link"` only | `false` |
 | `asChild` | `boolean` | `false` |
 | `disabled` | `boolean` | `false` |
 | `aria-busy` | `boolean` | none |
 
 `destructive` and `soft-destructive` remain accepted as deprecated compatibility aliases. Replace them with `danger` and `soft-danger`, respectively; the aliases are not separate visual treatments and will remain available for the repository's documented deprecation window.
+
+### Link button
+
+`variant="link"` alone keeps the button box (the size's height, side padding, and a ghost hover fill), so existing toolbars, banners, and file rows don't move. Add `inline` for the Figma Link Button: no padding or fill, 20, 24, or 28 pixels tall for `sm`, `default`, and `lg` (`xs` follows `sm`, `xl` follows `lg`), a 2px gap before an optional trailing chevron, and body-xs, body-sm, or body-lg medium text. Hover and press underline the label, and the Primary style also turns `--bh-content-link-hover` on hover.
+
+`linkStyle` picks the Figma style: `primary` (`--bh-content-link`), `neutral` (`--bh-content-default`), `danger` (`--bh-content-danger-default`), or `white` (`--bh-content-on-color`, for dark or colored surfaces). `underline` keeps the label underlined at rest. Both work with or without `inline`.
+
+```tsx
+<Button inline variant="link">
+  View all
+  <ChevronRightIcon data-icon="inline-end" data-rtl-flip="true" />
+</Button>
+<Button inline linkStyle="danger" size="sm" variant="link">Remove</Button>
+<Button inline underline linkStyle="neutral" variant="link">Terms</Button>
+```
+
+Use a Link Button for actions. For navigation, render an anchor through `asChild` so the element stays a real link.
+
+### Close button
+
+`CloseButton` is the Figma Close Button: a round, icon-only dismiss control exported from the same module. It renders its own X icon and the accessible name "Close"; pass `label` for a more specific name, or children to swap the icon.
+
+| Prop | Values | Default |
+| --- | --- | --- |
+| `variant` | `"ghost"` (neutral surfaces), `"white"` (colored or dark surfaces), `"outlined"` (secondary fill and a 1px subtle edge) | `"ghost"` |
+| `size` | `"xs"` 16px, `"sm"` 20px, `"md"` 24px, `"lg"` 32px, with 12, 16, 20 and 24px icons | `"md"` |
+| `label` | accessible name; an explicit `aria-label` wins | `"Close"` |
+| `asChild` | render the child element instead of a `button` | `false` |
+
+```tsx
+<CloseButton onClick={onDismiss} />
+<CloseButton label="Dismiss banner" size="sm" variant="white" />
+<CloseButton size="lg" variant="outlined" />
+```
+
+Ghost and Outlined use a `--bh-content-subtle` icon; White uses `--bh-content-on-color` and drops to 50% opacity when disabled. Hover fills Ghost and White with `--bh-interactive-ghost-hover` and Outlined with `--bh-interactive-secondary-hover`. Focus shows a 2px ring at 30% (`--elevation-component-focus-ring-sm`).
 
 ## Examples
 
@@ -54,10 +94,13 @@ Button is the primary action primitive for forms, workflows, navigation actions,
 Button consumes semantic interaction, content, border, radius, typography, spacing, opacity, and elevation tokens. Component source should not hard-code Figma color, spacing, radius, or elevation recipes.
 
 - Typography: `--bh-text-button-*` (body-sm medium, 14/20) for default, `lg` and `xl`; `--bh-text-button-sm-*` (body-xs medium, 13/20) for `xs` and `sm`
-- Shape: `--bh-control-default`
+- Shape: `--bh-control-default`; `shape="pill"` (the Figma Icon Button Pill form) uses `--bh-radius-full`
+- Icon-only sizes: `icon-2xs` is 28px square through `--bh-button-2xs-height`, matching the Figma Icon Button 2xs size; `icon-xs` through `icon-xl` reuse the text button heights
 - Heights and padding: `--bh-button-*-height`, `--bh-button-*-padding-x`, `--bh-button-*-padding-y`. Content sits 16px from the edge on `default`, `lg` and `xl` and 12px on `sm` and `xs`, whether it starts or ends with text or an icon.
 - Icon rhythm: `--bh-button-icon-size` is an 18px glyph inside `--bh-button-icon-slot-size` at 20px. `--bh-button-gap` (8px, 6px on `xs` through `--bh-button-gap-xs`) separates icon and label; `--bh-button-icon-offset` and `--bh-button-label-padding-x` are 0 so icons and text share the same edge padding.
-- Effects: `--elevation-button-raised`, `--elevation-button-secondary`, `--elevation-button-soft`, `--elevation-button-focus`, `--elevation-button-danger-focus`
+- Link button: `--bh-button-link-sm-height`, `--bh-button-link-md-height`, `--bh-button-link-lg-height` (20, 24, 28), `--bh-button-link-gap` (2px), and `--bh-button-link-padding` (0) apply with `inline`. Link text uses `--bh-content-link`, `--bh-content-link-hover`, `--bh-content-default`, `--bh-content-danger-default`, or `--bh-content-on-color`.
+- Close button: `--bh-button-close-{xs,sm,md,lg}-size` (16, 20, 24, 32) and `--bh-button-close-{xs,sm,md,lg}-icon-size` (12, 16, 20, 24).
+- Effects: `--elevation-button-raised`, `--elevation-button-secondary`, `--elevation-button-soft`, `--elevation-button-focus`, `--elevation-button-danger-focus`. `--elevation-button-soft` is the Figma dark-inset-top highlight: transparent in Light, a 1px `--bh-alpha-alpha-transparent-to-100` top line in Dark.
 
 ## RTL Rules
 
@@ -86,13 +129,18 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 
 | Field | Values |
 | --- | --- |
-| `supportedExports` | `components/button.tsx: Button, buttonVariants` |
-| `parts` | `Button` |
+| `supportedExports` | `components/button.tsx: Button, buttonVariants, CloseButton, closeButtonVariants` |
+| `parts` | `Button`, `CloseButton` |
 | `registryDependencies` | `spinner` |
 | `props.variant` | `"default" \| "secondary" \| "soft" \| "outline" \| "ghost" \| "ghost-primary" \| "danger" \| "soft-danger" \| "white" \| "success" \| "warning" \| "link" \| "destructive" \| "soft-destructive"; default "default"; Twelve canonical semantic treatments. The deprecated destructive and soft-destructive compatibility aliases remain accepted and map to danger and soft-danger, respectively.` |
 | `props.density` | `"compact" \| "default" \| "comfortable"; default "comfortable"; Preferred cross-component sizing contract. Maps to legacy xs, sm, or default sizes while preserving icon-only sizing.` |
+| `props.shape` | `"default" \| "pill"; default "default"; The Figma Icon Button form. pill rounds the button fully with radius-full; default keeps the control radius.` |
+| `props.inline` | `boolean; default false; With variant="link", renders the Figma Link Button: no padding or fill, 20/24/28px tall for sm/default/lg, a 2px icon gap, and an underline on hover and press. Without it the link keeps the button box.` |
+| `props.linkStyle` | `"primary" \| "neutral" \| "danger" \| "white"; default "primary"; With variant="link", the Figma Link Button style: content-link, content-default, content-danger-default, or content-on-color text.` |
+| `props.underline` | `boolean; default false; With variant="link", keeps the label underlined at rest.` |
 | `densities` | `compact`, `default`, `comfortable` |
-| `sizes` | `xs`, `sm`, `default`, `lg`, `xl`, `icon-xs`, `icon-sm`, `icon`, `icon-lg`, `icon-xl` |
-| `tokens` | `--bh-bg-always-white`, `--bh-border-brand-strong`, `--bh-border-danger-strong`, `--bh-border-default`, `--bh-border-disabled`, `--bh-border-focus`, `--bh-border-width-default`, `--bh-button-gap`, `--bh-button-gap-xs`, `--bh-button-icon-offset`, `--bh-button-icon-size`, `--bh-button-icon-slot-size`, `--bh-button-label-padding-x`, `--bh-button-lg-height`, `--bh-button-lg-padding-x`, `--bh-button-lg-padding-y`, `--bh-button-md-height`, `--bh-button-md-padding-x`, `--bh-button-secondary-border`, `--bh-button-secondary-focus-border`, `--bh-button-sm-height`, `--bh-button-sm-padding-x`, `--bh-button-sm-padding-y`, `--bh-button-xl-height`, `--bh-button-xl-padding-y`, `--bh-button-xs-height`, `--bh-button-xs-padding-x`, `--bh-content-brand-default`, `--bh-content-danger-default`, `--bh-content-default`, `--bh-content-disabled`, `--bh-content-on-brand`, `--bh-content-on-color`, `--bh-content-on-light`, `--bh-content-on-success`, `--bh-content-on-warning`, `--bh-control-default`, `--bh-interactive-brand-default`, `--bh-interactive-brand-disabled`, `--bh-interactive-brand-hover`, `--bh-interactive-brand-pressed`, `--bh-interactive-danger-default`, `--bh-interactive-danger-disabled`, `--bh-interactive-danger-hover`, `--bh-interactive-danger-pressed`, `--bh-interactive-danger-soft-default`, `--bh-interactive-danger-soft-disabled`, `--bh-interactive-danger-soft-hover`, `--bh-interactive-danger-soft-pressed`, `--bh-interactive-ghost-default`, `--bh-interactive-ghost-disabled`, `--bh-interactive-ghost-hover`, `--bh-interactive-ghost-pressed`, `--bh-interactive-outlined-default`, `--bh-interactive-outlined-disabled`, `--bh-interactive-outlined-hover`, `--bh-interactive-outlined-pressed`, `--bh-interactive-secondary-default`, `--bh-interactive-secondary-disabled`, `--bh-interactive-secondary-hover`, `--bh-interactive-secondary-pressed`, `--bh-interactive-soft-default`, `--bh-interactive-soft-disabled`, `--bh-interactive-soft-hover`, `--bh-interactive-soft-pressed`, `--bh-interactive-success-default`, `--bh-interactive-success-hover`, `--bh-interactive-success-pressed`, `--bh-interactive-warning-default`, `--bh-interactive-warning-hover`, `--bh-interactive-warning-pressed`, `--bh-opacity-30`, `--bh-space-none`, `--bh-text-button-font-size`, `--bh-text-button-font-weight`, `--bh-text-button-letter-spacing`, `--bh-text-button-line-height`, `--bh-text-button-sm-font-size`, `--bh-text-button-sm-letter-spacing`, `--bh-text-button-sm-line-height`, `--elevation-button-danger-focus`, `--elevation-button-focus`, `--elevation-button-raised`, `--elevation-button-secondary`, `--elevation-button-secondary-focus`, `--elevation-button-soft` |
+| `features` | `CloseButton: the Figma Close Button, a round icon-only dismiss control. variant ghost (default; content-subtle icon, ghost-hover fill), white (content-on-color icon for colored surfaces, 50% opacity when disabled) or outlined (interactive-secondary fill with a 1px border-subtle edge); size xs/sm/md/lg = 16/20/24/32px with 12/16/20/24px icons (default md); radius-full; 2px focus ring at 30% (--elevation-component-focus-ring-sm); label sets the accessible name (default "Close"); children replace the built-in X icon; asChild supported.` |
+| `sizes` | `xs`, `sm`, `default`, `lg`, `xl`, `icon-2xs`, `icon-xs`, `icon-sm`, `icon`, `icon-lg`, `icon-xl` |
+| `tokens` | `--bh-bg-always-white`, `--bh-border-brand-strong`, `--bh-border-danger-strong`, `--bh-border-default`, `--bh-border-disabled`, `--bh-border-focus`, `--bh-border-subtle`, `--bh-border-width-default`, `--bh-button-2xs-height`, `--bh-button-close-icon-size-current`, `--bh-button-close-lg-icon-size`, `--bh-button-close-lg-size`, `--bh-button-close-md-icon-size`, `--bh-button-close-md-size`, `--bh-button-close-size-current`, `--bh-button-close-sm-icon-size`, `--bh-button-close-sm-size`, `--bh-button-close-xs-icon-size`, `--bh-button-close-xs-size`, `--bh-button-gap`, `--bh-button-gap-xs`, `--bh-button-icon-offset`, `--bh-button-icon-size`, `--bh-button-icon-slot-size`, `--bh-button-label-padding-x`, `--bh-button-lg-height`, `--bh-button-lg-padding-x`, `--bh-button-lg-padding-y`, `--bh-button-link-gap`, `--bh-button-link-lg-height`, `--bh-button-link-md-height`, `--bh-button-link-padding`, `--bh-button-link-sm-height`, `--bh-button-md-height`, `--bh-button-md-padding-x`, `--bh-button-secondary-border`, `--bh-button-secondary-focus-border`, `--bh-button-sm-height`, `--bh-button-sm-padding-x`, `--bh-button-sm-padding-y`, `--bh-button-xl-height`, `--bh-button-xl-padding-y`, `--bh-button-xs-height`, `--bh-button-xs-padding-x`, `--bh-content-brand-default`, `--bh-content-danger-default`, `--bh-content-default`, `--bh-content-disabled`, `--bh-content-link`, `--bh-content-link-hover`, `--bh-content-on-brand`, `--bh-content-on-color`, `--bh-content-on-light`, `--bh-content-on-success`, `--bh-content-on-warning`, `--bh-content-subtle`, `--bh-control-default`, `--bh-icon-stroke-200`, `--bh-interactive-brand-default`, `--bh-interactive-brand-disabled`, `--bh-interactive-brand-hover`, `--bh-interactive-brand-pressed`, `--bh-interactive-danger-default`, `--bh-interactive-danger-disabled`, `--bh-interactive-danger-hover`, `--bh-interactive-danger-pressed`, `--bh-interactive-danger-soft-default`, `--bh-interactive-danger-soft-disabled`, `--bh-interactive-danger-soft-hover`, `--bh-interactive-danger-soft-pressed`, `--bh-interactive-ghost-default`, `--bh-interactive-ghost-disabled`, `--bh-interactive-ghost-hover`, `--bh-interactive-ghost-pressed`, `--bh-interactive-outlined-default`, `--bh-interactive-outlined-disabled`, `--bh-interactive-outlined-hover`, `--bh-interactive-outlined-pressed`, `--bh-interactive-secondary-default`, `--bh-interactive-secondary-disabled`, `--bh-interactive-secondary-hover`, `--bh-interactive-secondary-pressed`, `--bh-interactive-soft-default`, `--bh-interactive-soft-disabled`, `--bh-interactive-soft-hover`, `--bh-interactive-soft-pressed`, `--bh-interactive-success-default`, `--bh-interactive-success-hover`, `--bh-interactive-success-pressed`, `--bh-interactive-warning-default`, `--bh-interactive-warning-hover`, `--bh-interactive-warning-pressed`, `--bh-opacity-30`, `--bh-opacity-50`, `--bh-radius-full`, `--bh-space-none`, `--bh-text-body-lg-medium-font-size`, `--bh-text-body-lg-medium-letter-spacing`, `--bh-text-body-lg-medium-line-height`, `--bh-text-body-sm-medium-font-size`, `--bh-text-body-sm-medium-letter-spacing`, `--bh-text-body-sm-medium-line-height`, `--bh-text-body-xs-medium-font-size`, `--bh-text-body-xs-medium-letter-spacing`, `--bh-text-body-xs-medium-line-height`, `--bh-text-button-font-size`, `--bh-text-button-font-weight`, `--bh-text-button-letter-spacing`, `--bh-text-button-line-height`, `--bh-text-button-sm-font-size`, `--bh-text-button-sm-letter-spacing`, `--bh-text-button-sm-line-height`, `--elevation-button-danger-focus`, `--elevation-button-focus`, `--elevation-button-raised`, `--elevation-button-secondary`, `--elevation-button-secondary-focus`, `--elevation-button-soft`, `--elevation-component-focus-ring-sm` |
 | `variants` | `default`, `secondary`, `soft`, `outline`, `ghost`, `ghost-primary`, `danger`, `soft-danger`, `white`, `success`, `warning`, `link` |
 <!-- registry-contract:end -->

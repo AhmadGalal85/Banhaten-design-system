@@ -17,7 +17,7 @@ Input Group provides a tokenized shell for text inputs with protocol add-ons, pr
 | `InputGroup` | shared input shell |
 | `InputGroupAddon` | prefix or suffix content |
 | `InputGroupInput` | native input |
-| `InputGroupButton` | inline action |
+| `InputGroupButton` | inline action that fills the field height edge to edge, so the group stays 32px (`md`) or 36px (`lg`) |
 
 | Prop | Values |
 | --- | --- |
@@ -27,7 +27,7 @@ Input Group provides a tokenized shell for text inputs with protocol add-ons, pr
 
 ## Token Contract
 
-Input Group reuses Banhaten input width, height, radius, border, shadow, typography, and focus tokens.
+Input Group reuses Banhaten input width, height, radius, border, shadow, typography, and focus tokens. `InputGroupInput` starts its text 12px from the edge (`--bh-input-content-padding-x` plus `--bh-input-value-inset`) and ends it 8px before the next part, matching Input.
 
 ## RTL
 
@@ -68,6 +68,6 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 | `registryDependencies` | `button` |
 | `sizes` | `md`, `lg` |
 | `states` | `default`, `error` |
-| `tokens` | `--bh-border-danger-strong`, `--bh-border-disabled`, `--bh-border-input`, `--bh-border-width-default`, `--bh-content-default`, `--bh-content-disabled`, `--bh-content-muted`, `--bh-content-subtle`, `--bh-input-border`, `--bh-input-lg-height`, `--bh-input-lg-padding-x`, `--bh-input-md-height`, `--bh-input-radius`, `--bh-input-width`, `--bh-interactive-input-default`, `--bh-interactive-input-disabled`, `--bh-interactive-input-soft`, `--bh-space-sm-6`, `--bh-space-xl-12`, `--bh-space-xs-4`, `--bh-text-body-sm-medium-font-size`, `--bh-text-body-sm-medium-font-weight`, `--bh-text-body-sm-medium-letter-spacing`, `--bh-text-body-sm-medium-line-height`, `--bh-text-body-sm-regular-font-size`, `--bh-text-body-sm-regular-font-weight`, `--bh-text-body-sm-regular-letter-spacing`, `--bh-text-body-sm-regular-line-height`, `--elevation-component-default`, `--elevation-input`, `--elevation-input-focus-ring` |
+| `tokens` | `--bh-border-danger-strong`, `--bh-border-disabled`, `--bh-border-input`, `--bh-border-width-default`, `--bh-content-default`, `--bh-content-disabled`, `--bh-content-muted`, `--bh-content-subtle`, `--bh-input-border`, `--bh-input-content-padding-x`, `--bh-input-lg-height`, `--bh-input-md-height`, `--bh-input-radius`, `--bh-input-value-inset`, `--bh-input-width`, `--bh-interactive-input-default`, `--bh-interactive-input-disabled`, `--bh-interactive-input-soft`, `--bh-space-none`, `--bh-space-sm-6`, `--bh-space-xl-12`, `--bh-space-xs-4`, `--bh-text-body-sm-medium-font-size`, `--bh-text-body-sm-medium-font-weight`, `--bh-text-body-sm-medium-letter-spacing`, `--bh-text-body-sm-medium-line-height`, `--bh-text-body-sm-regular-font-size`, `--bh-text-body-sm-regular-font-weight`, `--bh-text-body-sm-regular-letter-spacing`, `--bh-text-body-sm-regular-line-height`, `--elevation-component-default`, `--elevation-input`, `--elevation-input-focus-ring` |
 | `variants` | `default`, `soft` |
 <!-- registry-contract:end -->

@@ -1,6 +1,7 @@
 import type {
   ProgressLabelPosition,
   ProgressSize,
+  ProgressTone,
 } from "@/components/ui/progress"
 
 export type ProgressState = "default" | "with-helper" | "inline" | "rtl"
@@ -41,6 +42,21 @@ export const progressLabelPositions: {
   },
 ]
 
+export const progressTones: {
+  id: ProgressTone
+  label: string
+  token: string
+}[] = [
+  { id: "default", label: "Default", token: "--bh-interactive-indicator-default" },
+  { id: "green", label: "Green", token: "--bh-bg-success-default" },
+  { id: "golden", label: "Golden", token: "--bh-bg-accent-golden-default" },
+  { id: "amber", label: "Amber", token: "--bh-bg-accent-amber-default" },
+  { id: "red", label: "Red", token: "--bh-bg-danger-default" },
+  { id: "purple", label: "Purple", token: "--bh-bg-accent-purple-default" },
+  { id: "sky", label: "Sky", token: "--bh-bg-accent-sky-base" },
+  { id: "neutral", label: "Neutral", token: "--bh-bg-neutral-default" },
+]
+
 export const progressStates: {
   id: ProgressState
   label: string
@@ -55,6 +71,13 @@ export const progressValues = [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100]
 
 export const progressTokenNames = [
   "--bh-interactive-indicator-default",
+  "--bh-bg-success-default",
+  "--bh-bg-accent-golden-default",
+  "--bh-bg-accent-amber-default",
+  "--bh-bg-danger-default",
+  "--bh-bg-accent-purple-default",
+  "--bh-bg-accent-sky-base",
+  "--bh-bg-neutral-default",
   "--bh-bg-neutral-soft",
   "--bh-radius-full",
   "--bh-content-default",

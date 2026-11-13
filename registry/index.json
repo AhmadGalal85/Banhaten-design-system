@@ -70,12 +70,18 @@
         "default",
         "bordered",
         "cards",
+        "boxed",
         "soft"
       ],
       "sizes": [
         "sm",
         "default",
         "lg"
+      ],
+      "features": [
+        "boxed variant (Figma style name; same as cards)",
+        "AccordionTrigger icon: leading glyph, with the panel indented under the title",
+        "AccordionTrigger badge: badge or count after the title"
       ],
       "rtl": {
         "inheritsDirection": true,
@@ -92,9 +98,11 @@
         "examples/accordion-demo.tsx"
       ],
       "tokens": [
+        "--bh-bg-default",
         "--bh-bg-neutral-subtle",
         "--bh-bg-raised",
         "--bh-border-subtle",
+        "--bh-border-width-default",
         "--bh-content-default",
         "--bh-content-muted",
         "--bh-content-subtle",
@@ -103,30 +111,30 @@
         "--bh-easing-out",
         "--bh-opacity-50",
         "--bh-radius-md-6",
+        "--bh-radius-xl-10",
         "--bh-radius-xs-2",
-        "--bh-space-3xl-16",
         "--bh-space-4xl-20",
+        "--bh-space-5xl-24",
         "--bh-space-md-8",
+        "--bh-space-sm-6",
         "--bh-space-xl-12",
         "--bh-space-xs-4",
         "--bh-space-xxs-2",
         "--bh-space-xxxs-1",
-        "--bh-text-body-md-medium-font-size",
-        "--bh-text-body-md-medium-line-height",
+        "--bh-text-body-lg-regular-font-size",
+        "--bh-text-body-lg-regular-line-height",
+        "--bh-text-body-lg-semibold-font-size",
+        "--bh-text-body-lg-semibold-font-weight",
+        "--bh-text-body-lg-semibold-letter-spacing",
+        "--bh-text-body-lg-semibold-line-height",
         "--bh-text-body-md-regular-font-size",
+        "--bh-text-body-md-regular-font-weight",
+        "--bh-text-body-md-regular-letter-spacing",
         "--bh-text-body-md-regular-line-height",
-        "--bh-text-body-sm-medium-font-size",
-        "--bh-text-body-sm-medium-font-weight",
-        "--bh-text-body-sm-medium-letter-spacing",
-        "--bh-text-body-sm-medium-line-height",
+        "--bh-text-body-md-semibold-font-size",
+        "--bh-text-body-md-semibold-line-height",
         "--bh-text-body-sm-regular-font-size",
-        "--bh-text-body-sm-regular-font-weight",
-        "--bh-text-body-sm-regular-letter-spacing",
         "--bh-text-body-sm-regular-line-height",
-        "--bh-text-body-xs-medium-font-size",
-        "--bh-text-body-xs-medium-line-height",
-        "--bh-text-body-xs-regular-font-size",
-        "--bh-text-body-xs-regular-line-height",
         "--elevation-accordion-item",
         "--elevation-button-focus"
       ]
@@ -236,6 +244,9 @@
         "verified",
         "remove"
       ],
+      "features": [
+        "AvatarStatus and AvatarAction follow the parent Avatar size when size is omitted (Figma Bottom 6/8/10/14/14/16/16/20/20 and Top 10/12/14/16/16/18/20/24/24 from 2xs to 4xl); outside an Avatar they default to medium"
+      ],
       "rtl": {
         "inheritsDirection": true,
         "groupOverlap": "Uses logical -ms spacing so overlap reverses naturally in RTL.",
@@ -285,6 +296,13 @@
         "--bh-avatar-fallback-font-size-xl",
         "--bh-avatar-fallback-font-size-xs",
         "--bh-avatar-fallback-size",
+        "--bh-avatar-group-overlap",
+        "--bh-avatar-group-overlap-lg",
+        "--bh-avatar-group-overlap-md",
+        "--bh-avatar-group-overlap-sm",
+        "--bh-avatar-group-ring",
+        "--bh-avatar-group-ring-default",
+        "--bh-avatar-group-ring-thin",
         "--bh-avatar-icon-size",
         "--bh-avatar-icon-size-2xl",
         "--bh-avatar-icon-size-2xs",
@@ -296,7 +314,13 @@
         "--bh-avatar-icon-size-xl",
         "--bh-avatar-icon-size-xs",
         "--bh-avatar-icon-slot-size",
+        "--bh-avatar-image-border",
+        "--bh-avatar-image-border-width",
         "--bh-avatar-radius",
+        "--bh-avatar-radius-rounded-lg",
+        "--bh-avatar-radius-rounded-md",
+        "--bh-avatar-radius-rounded-sm",
+        "--bh-avatar-rounded-radius",
         "--bh-avatar-size",
         "--bh-avatar-size-2xl",
         "--bh-avatar-size-2xs",
@@ -330,6 +354,7 @@
         "--bh-content-default",
         "--bh-content-on-brand",
         "--bh-content-subtle",
+        "--bh-font-weight-medium",
         "--bh-font-weight-semibold",
         "--bh-icon-slot-size-default",
         "--bh-icon-stroke-210",
@@ -340,11 +365,11 @@
         "--bh-interactive-danger-default",
         "--bh-radius-full",
         "--bh-radius-lg-8",
-        "--bh-space-md-8",
         "--bh-space-none",
         "--bh-space-sm-6",
         "--bh-space-xl-12",
         "--bh-space-xxs-2",
+        "--bh-text-body-2xs-medium-font-size",
         "--bh-text-body-2xs-semibold-font-size",
         "--bh-text-body-2xs-semibold-line-height",
         "--bh-text-body-sm-medium-font-size",
@@ -417,7 +442,13 @@
         "examples/badge-demo.tsx"
       ],
       "tokens": [
+        "--bh-badge-flag-size",
+        "--bh-badge-flag-size-lg",
         "--bh-badge-focus-ring-width",
+        "--bh-badge-icon-label-padding-x",
+        "--bh-badge-icon-label-padding-x-lg",
+        "--bh-badge-icon-size",
+        "--bh-badge-icon-size-lg",
         "--bh-badge-outline-border-width",
         "--bh-bg-accent-amber-default",
         "--bh-bg-accent-amber-subtle",
@@ -492,7 +523,6 @@
         "--bh-radius-full",
         "--bh-radius-xs-2",
         "--bh-space-2xl-14",
-        "--bh-space-3xl-16",
         "--bh-space-5xl-24",
         "--bh-space-md-8",
         "--bh-space-none",
@@ -561,7 +591,7 @@
         "inheritsDirection": true,
         "spacing": "Uses logical inline padding and inherited flex direction so the leading media, label, and close button mirror naturally.",
         "textDirection": "Text labels use dir=\"auto\" for short Arabic and English tag labels.",
-        "closeButton": "The close affordance is a 16px token-sized icon button using currentColor and the tag disabled state."
+        "closeButton": "The close affordance is a 16px token-sized icon button using currentColor; it dims to 50% opacity when the tag is disabled."
       },
       "files": [
         {
@@ -585,6 +615,7 @@
         "--bh-border-disabled",
         "--bh-border-focus",
         "--bh-border-subtle",
+        "--bh-border-width-default",
         "--bh-content-brand-default",
         "--bh-content-default",
         "--bh-content-disabled",
@@ -592,8 +623,6 @@
         "--bh-content-on-neutral",
         "--bh-control-default",
         "--bh-control-md",
-        "--bh-icon-size-default",
-        "--bh-icon-slot-size-default",
         "--bh-icon-stroke-200",
         "--bh-icon-stroke-225",
         "--bh-interactive-ghost-hover",
@@ -601,10 +630,10 @@
         "--bh-interactive-secondary-disabled",
         "--bh-interactive-secondary-hover",
         "--bh-opacity-30",
+        "--bh-opacity-50",
         "--bh-radius-full",
         "--bh-radius-xs-2",
         "--bh-space-3xl-16",
-        "--bh-space-4xl-20",
         "--bh-space-5xl-24",
         "--bh-space-lg-10",
         "--bh-space-md-8",
@@ -615,6 +644,13 @@
         "--bh-tag-active-border-width",
         "--bh-tag-focus-ring-inset",
         "--bh-tag-focus-ring-width",
+        "--bh-tag-icon-current",
+        "--bh-tag-icon-size",
+        "--bh-tag-icon-size-xs",
+        "--bh-tag-media-current",
+        "--bh-tag-media-size",
+        "--bh-tag-media-size-xs",
+        "--bh-tag-xs-media-padding-x",
         "--bh-text-body-3xs-semibold-font-size",
         "--bh-text-body-3xs-semibold-font-weight",
         "--bh-text-body-3xs-semibold-line-height",
@@ -627,7 +663,7 @@
         "--bh-text-body-xs-medium-letter-spacing",
         "--bh-text-body-xs-medium-line-height",
         "--bh-z-raised",
-        "--elevation-button-focus"
+        "--elevation-component-focus-ring-sm"
       ]
     },
     "attribute": {
@@ -639,7 +675,17 @@
         "AttributeList.density": {
           "type": "\"compact\" | \"default\" | \"comfortable\"",
           "default": "default",
-          "description": "compact and default set the row padding (8px, 16px). comfortable is the app-shell detail row: no row padding, rows 16px apart, a 14/20 label in a 176px column and 16px before the value."
+          "description": "compact and default set the row padding (8px; default 12px below sm, 16px from sm up). Values are body-sm regular. comfortable is the app-shell detail row: no row padding, rows 16px apart, a 14/20 label in a 176px column and 16px before the value."
+        },
+        "AttributeList.layout": {
+          "type": "\"inline\" | \"end\" | \"stacked\" | \"two-column\"",
+          "default": "inline",
+          "description": "inline keeps a label column beside the value; end is Figma's Right Align card, the same row with values at the inline end; stacked puts the value under the label; two-column pairs rows in a responsive grid."
+        },
+        "AttributeItem.valueAlign": {
+          "type": "\"start\" | \"end\" | \"stretch\"",
+          "default": "end in the end layout, start otherwise",
+          "description": "Where the value sits in its row. end uses logical alignment, so it is the left edge in RTL."
         }
       },
       "parts": [
@@ -723,10 +769,7 @@
         "--bh-text-body-md-regular-font-weight",
         "--bh-text-body-md-regular-letter-spacing",
         "--bh-text-body-md-regular-line-height",
-        "--bh-text-body-sm-medium-font-size",
         "--bh-text-body-sm-medium-font-weight",
-        "--bh-text-body-sm-medium-letter-spacing",
-        "--bh-text-body-sm-medium-line-height",
         "--bh-text-body-sm-regular-font-size",
         "--bh-text-body-sm-regular-font-weight",
         "--bh-text-body-sm-regular-letter-spacing",
@@ -747,14 +790,17 @@
         "spinner"
       ],
       "parts": [
-        "Button"
+        "Button",
+        "CloseButton"
       ],
       "supportedExports": [
         {
           "source": "components/button.tsx",
           "values": [
             "Button",
-            "buttonVariants"
+            "buttonVariants",
+            "CloseButton",
+            "closeButtonVariants"
           ]
         }
       ],
@@ -768,6 +814,26 @@
           "type": "\"compact\" | \"default\" | \"comfortable\"",
           "default": "comfortable",
           "description": "Preferred cross-component sizing contract. Maps to legacy xs, sm, or default sizes while preserving icon-only sizing."
+        },
+        "shape": {
+          "type": "\"default\" | \"pill\"",
+          "default": "default",
+          "description": "The Figma Icon Button form. pill rounds the button fully with radius-full; default keeps the control radius."
+        },
+        "inline": {
+          "type": "boolean",
+          "default": false,
+          "description": "With variant=\"link\", renders the Figma Link Button: no padding or fill, 20/24/28px tall for sm/default/lg, a 2px icon gap, and an underline on hover and press. Without it the link keeps the button box."
+        },
+        "linkStyle": {
+          "type": "\"primary\" | \"neutral\" | \"danger\" | \"white\"",
+          "default": "primary",
+          "description": "With variant=\"link\", the Figma Link Button style: content-link, content-default, content-danger-default, or content-on-color text."
+        },
+        "underline": {
+          "type": "boolean",
+          "default": false,
+          "description": "With variant=\"link\", keeps the label underlined at rest."
         }
       },
       "defaults": {
@@ -800,6 +866,7 @@
         "default",
         "lg",
         "xl",
+        "icon-2xs",
         "icon-xs",
         "icon-sm",
         "icon",
@@ -839,7 +906,19 @@
         "--bh-border-default",
         "--bh-border-disabled",
         "--bh-border-focus",
+        "--bh-border-subtle",
         "--bh-border-width-default",
+        "--bh-button-2xs-height",
+        "--bh-button-close-icon-size-current",
+        "--bh-button-close-lg-icon-size",
+        "--bh-button-close-lg-size",
+        "--bh-button-close-md-icon-size",
+        "--bh-button-close-md-size",
+        "--bh-button-close-size-current",
+        "--bh-button-close-sm-icon-size",
+        "--bh-button-close-sm-size",
+        "--bh-button-close-xs-icon-size",
+        "--bh-button-close-xs-size",
         "--bh-button-gap",
         "--bh-button-gap-xs",
         "--bh-button-icon-offset",
@@ -849,6 +928,11 @@
         "--bh-button-lg-height",
         "--bh-button-lg-padding-x",
         "--bh-button-lg-padding-y",
+        "--bh-button-link-gap",
+        "--bh-button-link-lg-height",
+        "--bh-button-link-md-height",
+        "--bh-button-link-padding",
+        "--bh-button-link-sm-height",
         "--bh-button-md-height",
         "--bh-button-md-padding-x",
         "--bh-button-secondary-border",
@@ -864,12 +948,16 @@
         "--bh-content-danger-default",
         "--bh-content-default",
         "--bh-content-disabled",
+        "--bh-content-link",
+        "--bh-content-link-hover",
         "--bh-content-on-brand",
         "--bh-content-on-color",
         "--bh-content-on-light",
         "--bh-content-on-success",
         "--bh-content-on-warning",
+        "--bh-content-subtle",
         "--bh-control-default",
+        "--bh-icon-stroke-200",
         "--bh-interactive-brand-default",
         "--bh-interactive-brand-disabled",
         "--bh-interactive-brand-hover",
@@ -905,7 +993,18 @@
         "--bh-interactive-warning-hover",
         "--bh-interactive-warning-pressed",
         "--bh-opacity-30",
+        "--bh-opacity-50",
+        "--bh-radius-full",
         "--bh-space-none",
+        "--bh-text-body-lg-medium-font-size",
+        "--bh-text-body-lg-medium-letter-spacing",
+        "--bh-text-body-lg-medium-line-height",
+        "--bh-text-body-sm-medium-font-size",
+        "--bh-text-body-sm-medium-letter-spacing",
+        "--bh-text-body-sm-medium-line-height",
+        "--bh-text-body-xs-medium-font-size",
+        "--bh-text-body-xs-medium-letter-spacing",
+        "--bh-text-body-xs-medium-line-height",
         "--bh-text-button-font-size",
         "--bh-text-button-font-weight",
         "--bh-text-button-letter-spacing",
@@ -918,7 +1017,11 @@
         "--elevation-button-raised",
         "--elevation-button-secondary",
         "--elevation-button-secondary-focus",
-        "--elevation-button-soft"
+        "--elevation-button-soft",
+        "--elevation-component-focus-ring-sm"
+      ],
+      "features": [
+        "CloseButton: the Figma Close Button, a round icon-only dismiss control. variant ghost (default; content-subtle icon, ghost-hover fill), white (content-on-color icon for colored surfaces, 50% opacity when disabled) or outlined (interactive-secondary fill with a 1px border-subtle edge); size xs/sm/md/lg = 16/20/24/32px with 12/16/20/24px icons (default md); radius-full; 2px focus ring at 30% (--elevation-component-focus-ring-sm); label sets the accessible name (default \"Close\"); children replace the built-in X icon; asChild supported."
       ]
     },
     "card": {
@@ -1176,7 +1279,6 @@
         "--bh-text-body-sm-regular-font-size",
         "--bh-text-body-sm-regular-font-weight",
         "--bh-text-body-sm-regular-line-height",
-        "--bh-text-body-xs-medium-font-size",
         "--bh-text-body-xs-medium-font-weight",
         "--bh-text-body-xs-regular-font-size",
         "--bh-text-body-xs-regular-font-weight",
@@ -1193,8 +1295,7 @@
         "--bh-text-heading-xs-semibold-font-size",
         "--bh-text-heading-xs-semibold-font-weight",
         "--bh-text-heading-xs-semibold-letter-spacing",
-        "--bh-text-heading-xs-semibold-line-height",
-        "--elevation-popover"
+        "--bh-text-heading-xs-semibold-line-height"
       ],
       "features": [
         "eight chart families",
@@ -1428,8 +1529,8 @@
         },
         "itemWidth": {
           "type": "\"fixed\" | \"content\"",
-          "default": "fixed",
-          "description": "Uses the reviewed fixed matrix widths or lets each text item hug its content."
+          "default": "content",
+          "description": "Text items hug their content by default, like Figma's Button Group Item. fixed keeps the older 128/120/112px matrix widths (124/116/108px in RTL)."
         }
       },
       "defaults": {
@@ -1437,7 +1538,7 @@
         "modes": "default",
         "sizes": "md",
         "selectionTypes": "single",
-        "widths": "fixed"
+        "widths": "content"
       },
       "densities": [
         "compact",
@@ -1458,12 +1559,12 @@
         "multiple"
       ],
       "widths": [
-        "fixed",
-        "content"
+        "content",
+        "fixed"
       ],
       "recommendedFor": [
         "Connected actions with a shared visual surface",
-        "Toggle groups that use the reviewed fixed item matrix"
+        "Toggle groups whose items hug their labels"
       ],
       "avoidWhen": [
         "Compact numeric or text choices that require a label segment; use Segmented Control",
@@ -1479,7 +1580,7 @@
       ],
       "rtl": {
         "inheritsDirection": true,
-        "itemSizing": "LTR and RTL default items keep their fixed Figma matrix widths. Icon-only groups keep the same square dimensions.",
+        "itemSizing": "Default items hug their content in LTR and RTL; itemWidth=\"fixed\" keeps the matrix widths. Icon-only groups keep the same square dimensions.",
         "spacing": "Uses logical dividers and inherited flex direction so item order, icon order, padding, and separators follow LTR or RTL."
       },
       "files": [
@@ -1711,7 +1812,7 @@
         "--bh-toggle-icon-size-sm",
         "--bh-toggle-offset",
         "--elevation-03",
-        "--elevation-social-button-focus-ring"
+        "--elevation-component-focus-ring-md"
       ]
     },
     "menu": {
@@ -2049,7 +2150,9 @@
         "CommandGroup",
         "CommandItem",
         "CommandSeparator",
-        "CommandShortcut"
+        "CommandShortcut",
+        "CommandFooter",
+        "CommandFooterHint"
       ],
       "supportedExports": [
         {
@@ -2057,6 +2160,8 @@
           "values": [
             "Command",
             "CommandEmpty",
+            "CommandFooter",
+            "CommandFooterHint",
             "CommandGroup",
             "CommandInput",
             "CommandItem",
@@ -2071,7 +2176,9 @@
         "keyboard navigation",
         "grouped results",
         "shortcut slot",
-        "empty state"
+        "icon tile and description slots",
+        "empty state with optional icon tile, title, and description (Figma empty section, 80/20 padding)",
+        "footer bar with key hints (CommandFooter, CommandFooterHint)"
       ],
       "rtl": {
         "inheritsDirection": true,
@@ -2089,24 +2196,48 @@
         "examples/command-palette-demo.tsx"
       ],
       "tokens": [
+        "--bh-bg-neutral-soft",
+        "--bh-bg-neutral-subtle",
         "--bh-bg-raised",
+        "--bh-border-default",
         "--bh-border-subtle",
         "--bh-border-width-default",
         "--bh-content-default",
         "--bh-content-disabled",
         "--bh-content-muted",
         "--bh-content-subtle",
+        "--bh-font-family",
+        "--bh-icon-size-default",
         "--bh-icon-stroke-200",
         "--bh-interactive-ghost-hover",
-        "--bh-radius-2xl-12",
+        "--bh-interactive-soft-default",
+        "--bh-radius-3xl-16",
+        "--bh-radius-full",
         "--bh-radius-lg-8",
+        "--bh-radius-md-6",
+        "--bh-space-10xl-80",
+        "--bh-space-16xl-256",
         "--bh-space-19xl-384",
         "--bh-space-3xl-16",
+        "--bh-space-4xl-20",
         "--bh-space-5xl-24",
+        "--bh-space-6xl-32",
+        "--bh-space-7xl-40",
         "--bh-space-8xl-48",
+        "--bh-space-9xl-64",
         "--bh-space-md-8",
         "--bh-space-sm-6",
+        "--bh-space-xl-12",
         "--bh-space-xs-4",
+        "--bh-space-xxs-2",
+        "--bh-text-body-2xs-regular-font-size",
+        "--bh-text-body-2xs-regular-font-weight",
+        "--bh-text-body-2xs-regular-letter-spacing",
+        "--bh-text-body-2xs-regular-line-height",
+        "--bh-text-body-lg-medium-font-size",
+        "--bh-text-body-lg-medium-font-weight",
+        "--bh-text-body-lg-medium-letter-spacing",
+        "--bh-text-body-lg-medium-line-height",
         "--bh-text-body-sm-medium-font-size",
         "--bh-text-body-sm-medium-font-weight",
         "--bh-text-body-sm-medium-letter-spacing",
@@ -2192,17 +2323,21 @@
         "--bh-content-default",
         "--bh-content-disabled",
         "--bh-content-muted",
+        "--bh-menu-divider-padding-y",
+        "--bh-menu-gap",
+        "--bh-menu-item-content-padding",
         "--bh-menu-item-default-height",
         "--bh-menu-item-hover-bg",
+        "--bh-menu-item-padding-x",
+        "--bh-menu-item-radius",
+        "--bh-menu-padding-y",
         "--bh-menu-width",
-        "--bh-radius-md-6",
         "--bh-radius-xl-10",
         "--bh-space-3xl-16",
         "--bh-space-5xl-24",
         "--bh-space-8xl-48",
         "--bh-space-md-8",
         "--bh-space-sm-6",
-        "--bh-space-xs-4",
         "--bh-text-body-sm-regular-font-size",
         "--bh-text-body-sm-regular-font-weight",
         "--bh-text-body-sm-regular-letter-spacing",
@@ -2481,6 +2616,7 @@
         "--bh-text-body-xs-regular-line-height",
         "--bh-z-popover",
         "--elevation-button-focus",
+        "--elevation-component-focus-ring-sm",
         "--elevation-popover"
       ]
     },
@@ -2559,6 +2695,7 @@
         "ModalOverlay",
         "ModalHeader",
         "ModalHeaderIcon",
+        "ModalFeaturedIcon",
         "ModalTitle",
         "ModalDescription",
         "ModalBody",
@@ -2585,6 +2722,7 @@
             "ModalContent",
             "ModalDescription",
             "ModalDivider",
+            "ModalFeaturedIcon",
             "ModalFooter",
             "ModalFooterCheckbox",
             "ModalHeader",
@@ -2612,6 +2750,24 @@
         "default",
         "lg"
       ],
+      "layouts": [
+        "inline",
+        "stacked",
+        "centered"
+      ],
+      "tones": [
+        "default",
+        "brand",
+        "success",
+        "info",
+        "warning",
+        "danger"
+      ],
+      "features": [
+        "featured icon header: 48px status-tinted circle above the title (headerLayout stacked or centered, iconTone)",
+        "footer layouts from Figma: basic, stretch, vertical, center (ModalFooter layout / footerLayout)",
+        "Footer layouts through ModalFooter layout or Modal footerLayout: basic, stretch, vertical, center."
+      ],
       "rtl": {
         "inheritsDirection": true,
         "closePlacement": "Close uses logical inline-end placement so it moves to the left side in RTL.",
@@ -2630,13 +2786,20 @@
       ],
       "tokens": [
         "--bh-bg-backdrop",
+        "--bh-bg-brand-subtle",
         "--bh-bg-danger-subtle",
+        "--bh-bg-info-subtle",
+        "--bh-bg-neutral-soft",
         "--bh-bg-raised",
+        "--bh-bg-success-subtle",
         "--bh-bg-warning-subtle",
         "--bh-border-subtle",
+        "--bh-content-brand-default",
         "--bh-content-danger-default",
         "--bh-content-default",
+        "--bh-content-information-default",
         "--bh-content-subtle",
+        "--bh-content-success-default",
         "--bh-content-warning-default",
         "--bh-icon-stroke-200",
         "--bh-interactive-ghost-hover",
@@ -2646,8 +2809,10 @@
         "--bh-radius-2xl-12",
         "--bh-radius-full",
         "--bh-space-12xl-128",
+        "--bh-space-14xl-192",
         "--bh-space-16xl-256",
         "--bh-space-19xl-384",
+        "--bh-space-2xl-14",
         "--bh-space-3xl-16",
         "--bh-space-4xl-20",
         "--bh-space-5xl-24",
@@ -2656,7 +2821,9 @@
         "--bh-space-9xl-64",
         "--bh-space-lg-10",
         "--bh-space-md-8",
+        "--bh-space-none",
         "--bh-space-sm-6",
+        "--bh-space-xl-12",
         "--bh-space-xs-4",
         "--bh-text-body-md-regular-font-size",
         "--bh-text-body-md-regular-font-weight",
@@ -2672,7 +2839,7 @@
         "--bh-text-heading-sm-semibold-line-height",
         "--bh-z-overlay",
         "--elevation-06",
-        "--elevation-button-focus",
+        "--elevation-component-focus-ring-sm",
         "--elevation-modal"
       ]
     },
@@ -2804,7 +2971,8 @@
       },
       "parts": [
         "Checkbox",
-        "CheckboxCard"
+        "CheckboxCard",
+        "CheckboxField"
       ],
       "supportedExports": [
         {
@@ -2813,6 +2981,8 @@
             "Checkbox",
             "CheckboxCard",
             "checkboxCardVariants",
+            "CheckboxField",
+            "checkboxFieldVariants",
             "checkboxVariants"
           ]
         }
@@ -2831,7 +3001,8 @@
       "rtl": {
         "inheritsDirection": true,
         "controlPlacement": "The card uses start/end control placement so the checkbox mirrors correctly in RTL.",
-        "textDirection": "Labels and descriptions use dir=\"auto\" and tokenized body-sm typography."
+        "textDirection": "Labels and descriptions use dir=\"auto\" and tokenized body-sm typography.",
+        "fieldPlacement": "CheckboxField uses start/end control placement and dir=\"auto\" text, so the checkbox mirrors in RTL."
       },
       "files": [
         {
@@ -2867,6 +3038,8 @@
         "--bh-checkbox-control-border",
         "--bh-checkbox-control-radius",
         "--bh-checkbox-control-size",
+        "--bh-checkbox-field-content-gap",
+        "--bh-checkbox-field-gap",
         "--bh-checkbox-icon-size",
         "--bh-checkbox-root-size",
         "--bh-content-default",
@@ -2885,11 +3058,22 @@
         "--bh-text-body-sm-regular-font-weight",
         "--bh-text-body-sm-regular-letter-spacing",
         "--bh-text-body-sm-regular-line-height",
+        "--bh-text-body-xs-regular-font-size",
+        "--bh-text-body-xs-regular-font-weight",
+        "--bh-text-body-xs-regular-letter-spacing",
+        "--bh-text-body-xs-regular-line-height",
         "--elevation-checkbox-card",
         "--elevation-checkbox-card-focus",
         "--elevation-checkbox-control",
         "--elevation-checkbox-focus",
         "--elevation-component-default"
+      ],
+      "controlPositions": [
+        "start",
+        "end"
+      ],
+      "features": [
+        "CheckboxField: the Figma Checkbox Label. A <label> that wraps the checkbox with a body-sm label and optional description (body-xs regular, content-subtle). Gap 8px (--bh-checkbox-field-gap) on either side, no gap between label and description (--bh-checkbox-field-content-gap). The label is regular weight, medium when a description is present. controlPosition start (default) or end; checked/defaultChecked/onCheckedChange accept the indeterminate state; checkboxProps and checkboxClassName reach the inner Checkbox."
       ]
     },
     "collapsible": {
@@ -3016,10 +3200,8 @@
         "examples/radio-group-demo.tsx"
       ],
       "tokens": [
-        "--bh-bg-always-white",
         "--bh-bg-default",
         "--bh-bg-disabled",
-        "--bh-border-brand-strong",
         "--bh-border-danger-strong",
         "--bh-border-disabled",
         "--bh-border-input",
@@ -3029,6 +3211,7 @@
         "--bh-content-disabled",
         "--bh-content-subtle",
         "--bh-interactive-radiobutton-default",
+        "--bh-interactive-radiobutton-hover",
         "--bh-opacity-0",
         "--bh-opacity-100",
         "--bh-radio-control-border",
@@ -3055,8 +3238,9 @@
         "--bh-text-body-xs-regular-letter-spacing",
         "--bh-text-body-xs-regular-line-height",
         "--bh-z-raised",
-        "--elevation-button-focus",
-        "--elevation-radio-control"
+        "--elevation-component-default",
+        "--elevation-radio-control",
+        "--elevation-radio-focus"
       ]
     },
     "radio-card": {
@@ -3109,6 +3293,7 @@
         "--bh-bg-accent-blue-soft",
         "--bh-bg-accent-purple-soft",
         "--bh-bg-always-white",
+        "--bh-bg-default",
         "--bh-bg-neutral-subtle",
         "--bh-bg-raised",
         "--bh-bg-raised-hover",
@@ -3163,21 +3348,24 @@
         "--elevation-radio-card",
         "--elevation-radio-card-current",
         "--elevation-radio-card-disabled",
+        "--elevation-radio-card-surface",
         "--elevation-radio-control"
       ]
     },
     "divider": {
-      "description": "Figma-matched divider primitive with horizontal and vertical directions plus solid and dotted types.",
+      "description": "Figma-matched divider primitive with horizontal and vertical directions plus solid and dotted types, and a ContentDivider for a label or action between two rules.",
       "dependencies": {
         "class-variance-authority": "^0.7.1"
       },
       "parts": [
-        "Divider"
+        "Divider",
+        "ContentDivider"
       ],
       "supportedExports": [
         {
           "source": "components/divider.tsx",
           "values": [
+            "ContentDivider",
             "Divider",
             "dividerVariants"
           ]
@@ -3190,6 +3378,10 @@
       "types": [
         "solid",
         "dotted"
+      ],
+      "features": [
+        "ContentDivider: label or Button between two rules (Figma Content divider)",
+        "one dotted treatment (2px on, 2px off) for Divider, ContentDivider, and the catalog content divider"
       ],
       "rtl": {
         "inheritsDirection": false,
@@ -3206,9 +3398,16 @@
       ],
       "tokens": [
         "--bh-border-subtle",
+        "--bh-content-default",
         "--bh-space-15xl-224",
+        "--bh-space-5xl-24",
+        "--bh-space-md-8",
         "--bh-space-xxs-2",
-        "--bh-space-xxxs-1"
+        "--bh-space-xxxs-1",
+        "--bh-text-body-md-regular-font-size",
+        "--bh-text-body-md-regular-font-weight",
+        "--bh-text-body-md-regular-letter-spacing",
+        "--bh-text-body-md-regular-line-height"
       ]
     },
     "pagination": {
@@ -3277,12 +3476,16 @@
         "--bh-pagination-caption-font-weight",
         "--bh-pagination-caption-width",
         "--bh-pagination-control-content",
+        "--bh-pagination-control-font-size",
+        "--bh-pagination-control-font-weight",
         "--bh-pagination-control-gap",
         "--bh-pagination-control-ghost-bg",
         "--bh-pagination-control-ghost-hover",
         "--bh-pagination-control-ghost-pressed",
         "--bh-pagination-control-label-padding-x",
         "--bh-pagination-control-label-rtl-padding-x",
+        "--bh-pagination-control-letter-spacing",
+        "--bh-pagination-control-line-height",
         "--bh-pagination-control-soft-bg",
         "--bh-pagination-control-soft-hover",
         "--bh-pagination-control-soft-pressed",
@@ -3297,6 +3500,7 @@
         "--bh-pagination-label-font-weight",
         "--bh-pagination-letter-spacing",
         "--bh-pagination-line-height",
+        "--bh-pagination-numeric-gap",
         "--bh-pagination-numeric-width",
         "--bh-pagination-page-bg",
         "--bh-pagination-page-content",
@@ -3580,8 +3784,8 @@
         "examples/social-button-demo.tsx"
       ],
       "tokens": [
-        "--bh-bg-raised",
-        "--bh-bg-raised-hover",
+        "--bh-bg-default",
+        "--bh-bg-default-hover",
         "--bh-border-default",
         "--bh-border-focus",
         "--bh-border-width-default",
@@ -3736,6 +3940,11 @@
           "description": "Deprecated compatibility alias for showInfo.",
           "deprecated": true
         },
+        "hasLabelInformationIcon": {
+          "type": "boolean",
+          "default": false,
+          "description": "Shows the library label's 16px information icon after the label and optional text, matching Select and Textarea labels."
+        },
         "isRequired": {
           "type": "boolean",
           "default": false,
@@ -3855,6 +4064,7 @@
         "--bh-content-subtle",
         "--bh-control-md",
         "--bh-icon-stroke-225",
+        "--bh-input-addon-padding-x",
         "--bh-input-border",
         "--bh-input-chevron-size",
         "--bh-input-comfortable-height",
@@ -3873,6 +4083,7 @@
         "--bh-input-md-padding-x",
         "--bh-input-radius",
         "--bh-input-segment-gap",
+        "--bh-input-segment-label-padding-x",
         "--bh-input-segment-padding-x",
         "--bh-input-stepper-icon-size",
         "--bh-input-stepper-width",
@@ -3977,14 +4188,16 @@
         "--bh-content-muted",
         "--bh-content-subtle",
         "--bh-input-border",
+        "--bh-input-content-padding-x",
         "--bh-input-lg-height",
-        "--bh-input-lg-padding-x",
         "--bh-input-md-height",
         "--bh-input-radius",
+        "--bh-input-value-inset",
         "--bh-input-width",
         "--bh-interactive-input-default",
         "--bh-interactive-input-disabled",
         "--bh-interactive-input-soft",
+        "--bh-space-none",
         "--bh-space-sm-6",
         "--bh-space-xl-12",
         "--bh-space-xs-4",
@@ -4337,6 +4550,7 @@
         "--bh-space-17xl-288",
         "--bh-space-3xl-16",
         "--bh-space-md-8",
+        "--bh-space-sm-6",
         "--bh-space-xs-4",
         "--bh-text-body-md-semibold-font-size",
         "--bh-text-body-md-semibold-font-weight",
@@ -4440,17 +4654,22 @@
       ]
     },
     "select": {
-      "description": "Radix Select-backed field and menu primitives with semantic control density, default and soft trigger styles, error/filled/disabled states, checkbox and check selection, and rich item media.",
+      "description": "Radix Select-backed field and menu primitives with semantic control density, default and soft trigger styles, error/filled/disabled states, checkbox and check selection, rich item media, and multi-select and tags triggers for picking several values.",
       "dependencies": {
+        "@radix-ui/react-popover": "^1.1.19",
         "@radix-ui/react-select": "^2.3.0",
         "class-variance-authority": "^0.7.1",
         "lucide-react": "^1.17.0"
       },
+      "registryDependencies": [
+        "tag"
+      ],
       "parts": [
         "Select",
         "SelectRoot",
         "SelectLabel",
         "SelectTrigger",
+        "SelectMultiTrigger",
         "SelectHelperText",
         "SelectMenu",
         "SelectMenuItem",
@@ -4485,6 +4704,7 @@
             "SelectLabel",
             "SelectMenu",
             "SelectMenuItem",
+            "SelectMultiTrigger",
             "SelectRoot",
             "SelectTrigger",
             "selectMenu",
@@ -4544,6 +4764,51 @@
           "type": "React.ComponentProps<\"button\">",
           "default": null,
           "description": "Forwards advanced trigger attributes and is spread last, so matching attributes override the top-level trigger defaults."
+        },
+        "multiple": {
+          "type": "boolean",
+          "default": false,
+          "description": "Picks several values. The trigger becomes a role=\"combobox\" field, the menu is an aria-multiselectable listbox that stays open while you pick, and items default to the leading checkbox."
+        },
+        "triggerType": {
+          "type": "\"default\" | \"multi-select\" | \"tags\"",
+          "default": "default",
+          "description": "Figma Select Type. multi-select lists the picked labels on one truncated, comma-separated line; tags shows each value as an xs Tag with a remove button inside the trigger and wraps when they don't fit. Either one makes the Select multiple."
+        },
+        "values": {
+          "type": "string[]",
+          "default": null,
+          "description": "Controlled values of a multiple Select."
+        },
+        "defaultValues": {
+          "type": "string[]",
+          "default": null,
+          "description": "Initial values of an uncontrolled multiple Select."
+        },
+        "onValuesChange": {
+          "type": "(values: string[]) => void",
+          "default": null,
+          "description": "Called with the full array of values whenever an item is toggled, a tag is removed, or Backspace removes the last tag."
+        },
+        "maxTags": {
+          "type": "number",
+          "default": null,
+          "description": "Tags trigger only: shows this many tags and folds the rest into a \"+N\" tag instead of wrapping."
+        },
+        "tagRemoveLabel": {
+          "type": "(label: string) => string",
+          "default": "label => `Remove ${label}`",
+          "description": "Accessible name of each tag's remove button; pass a translated string for RTL or localized fields."
+        },
+        "name": {
+          "type": "string",
+          "default": null,
+          "description": "Form field name. A single Select forwards it to Radix; a multiple Select submits one hidden input per value."
+        },
+        "value": {
+          "type": "React.ReactNode",
+          "default": null,
+          "description": "Display node in the trigger. In a multiple Select it replaces the comma-separated label summary, for example \"3 selected\"."
         }
       },
       "defaults": {
@@ -4552,7 +4817,8 @@
         "sizes": "lg",
         "states": "default",
         "itemTypes": "default",
-        "selectionTypes": "default"
+        "selectionTypes": "default",
+        "types": "default"
       },
       "densities": [
         "compact",
@@ -4585,6 +4851,23 @@
       "selectionTypes": [
         "default",
         "checkbox"
+      ],
+      "types": [
+        "default",
+        "multi-select",
+        "tags"
+      ],
+      "features": [
+        "single selection",
+        "multiple selection",
+        "multi-select summary trigger",
+        "tags trigger",
+        "removable tags",
+        "checkbox selection",
+        "controlled value",
+        "controlled open state",
+        "keyboard navigation",
+        "form submission"
       ],
       "recommendedFor": [
         "Bounded option sets where the complete list is available in a menu",
@@ -4643,7 +4926,6 @@
         "--bh-content-muted",
         "--bh-content-subtle",
         "--bh-font-weight-semibold",
-        "--bh-icon-size-default",
         "--bh-icon-stroke-200",
         "--bh-icon-stroke-220",
         "--bh-interactive-checkbox-content",
@@ -4665,15 +4947,18 @@
         "--bh-select-item-content-padding",
         "--bh-select-item-gap",
         "--bh-select-item-hover-bg",
+        "--bh-select-item-icon-size",
         "--bh-select-item-min-height",
         "--bh-select-item-padding-x",
         "--bh-select-item-radius",
         "--bh-select-item-selected-padding-end",
         "--bh-select-item-value-padding-x",
         "--bh-select-label-gap",
+        "--bh-select-leading-icon-color",
         "--bh-select-media-inset",
         "--bh-select-menu-bg",
         "--bh-select-menu-list-gap",
+        "--bh-select-menu-max-height",
         "--bh-select-menu-offset",
         "--bh-select-menu-padding-y",
         "--bh-select-menu-radius",
@@ -4684,15 +4969,21 @@
         "--bh-select-payment-radius",
         "--bh-select-payment-width",
         "--bh-select-status-dot-size",
+        "--bh-select-tags-gap",
+        "--bh-select-tags-padding-x",
         "--bh-select-trigger-bg",
         "--bh-select-trigger-bg-disabled",
         "--bh-select-trigger-bg-soft",
+        "--bh-select-trigger-bg-soft-disabled",
         "--bh-select-trigger-border",
         "--bh-select-trigger-border-current",
         "--bh-select-trigger-border-disabled",
         "--bh-select-trigger-border-error",
         "--bh-select-trigger-border-focus",
         "--bh-select-trigger-gap",
+        "--bh-select-trigger-height-comfortable",
+        "--bh-select-trigger-height-lg",
+        "--bh-select-trigger-height-md",
         "--bh-select-trigger-icon-color",
         "--bh-select-trigger-padding-x",
         "--bh-select-trigger-padding-y-comfortable",
@@ -4802,6 +5093,7 @@
         "--bh-select-trigger-bg",
         "--bh-select-trigger-bg-disabled",
         "--bh-select-trigger-bg-soft",
+        "--bh-select-trigger-bg-soft-disabled",
         "--bh-select-trigger-border",
         "--bh-select-trigger-border-current",
         "--bh-select-trigger-border-disabled",
@@ -4810,6 +5102,7 @@
         "--bh-select-trigger-icon-color",
         "--bh-select-trigger-padding-x",
         "--bh-select-trigger-radius",
+        "--bh-select-value-padding-inline",
         "--bh-select-width",
         "--bh-space-3xl-16",
         "--bh-space-8xl-48",
@@ -4915,9 +5208,11 @@
         "--bh-interactive-ghost-hover",
         "--bh-radius-2xl-12",
         "--bh-radius-full",
+        "--bh-space-11xl-96",
         "--bh-space-12xl-128",
         "--bh-space-16xl-256",
         "--bh-space-17xl-288",
+        "--bh-space-18xl-320",
         "--bh-space-19xl-384",
         "--bh-space-3xl-16",
         "--bh-space-4xl-20",
@@ -4932,13 +5227,13 @@
         "--bh-text-body-sm-regular-font-weight",
         "--bh-text-body-sm-regular-letter-spacing",
         "--bh-text-body-sm-regular-line-height",
-        "--bh-text-heading-sm-semibold-font-size",
-        "--bh-text-heading-sm-semibold-font-weight",
-        "--bh-text-heading-sm-semibold-letter-spacing",
-        "--bh-text-heading-sm-semibold-line-height",
+        "--bh-text-heading-sm-medium-font-size",
+        "--bh-text-heading-sm-medium-font-weight",
+        "--bh-text-heading-sm-medium-letter-spacing",
+        "--bh-text-heading-sm-medium-line-height",
         "--bh-z-overlay",
-        "--elevation-button-focus",
-        "--elevation-component-default"
+        "--elevation-component-default",
+        "--elevation-component-focus-ring-sm"
       ]
     },
     "sidebar": {
@@ -5264,8 +5559,8 @@
         "--bh-text-heading-md-semibold-letter-spacing",
         "--bh-text-heading-md-semibold-line-height",
         "--bh-z-overlay",
-        "--elevation-button-focus",
-        "--elevation-component-default"
+        "--elevation-component-default",
+        "--elevation-sidebar-item-focus"
       ],
       "rtl": {
         "inheritsDirection": true,
@@ -5732,6 +6027,21 @@
           "type": "React.ComponentProps<\"button\">",
           "default": null,
           "description": "Forwards accessible trigger attributes such as id and aria-label without replacing DatePicker geometry."
+        },
+        "isDateDisabled": {
+          "type": "(date: Date) => boolean",
+          "default": null,
+          "description": "Calendar and RangeCalendar (and calendarProps on the pickers): marks dates that cannot be picked. They read as disabled and ignore clicks but stay reachable with the arrow keys."
+        },
+        "showToday": {
+          "type": "boolean",
+          "default": true,
+          "description": "Calendar and RangeCalendar: marks today with brand text and a 4px dot, matching the library Calendar Cell Today type."
+        },
+        "today": {
+          "type": "Date",
+          "default": "current date",
+          "description": "Calendar and RangeCalendar: the date treated as today for the marker."
         }
       },
       "defaults": {
@@ -5787,7 +6097,6 @@
         "examples/date-picker-demo.tsx"
       ],
       "tokens": [
-        "--bh-bg-brand-bold",
         "--bh-bg-brand-subtle",
         "--bh-bg-default",
         "--bh-bg-default-hover",
@@ -5804,10 +6113,13 @@
         "--bh-content-default",
         "--bh-content-disabled",
         "--bh-content-muted",
-        "--bh-content-on-brand",
         "--bh-content-subtle",
         "--bh-control-default",
         "--bh-date-day-cell-height",
+        "--bh-date-day-hover-bg",
+        "--bh-date-day-hover-color",
+        "--bh-date-day-selected-bg",
+        "--bh-date-day-selected-color",
         "--bh-date-event-dot-offset-bottom",
         "--bh-date-event-dot-size",
         "--bh-date-list-item-height",
@@ -5828,8 +6140,11 @@
         "--bh-date-time-input-min-height",
         "--bh-date-title-chevron-size",
         "--bh-date-title-height",
+        "--bh-date-today-color",
+        "--bh-date-today-dot-bg",
         "--bh-date-trigger-border",
         "--bh-date-trigger-elevation",
+        "--bh-date-trigger-gap",
         "--bh-date-trigger-height",
         "--bh-date-trigger-icon-size",
         "--bh-date-trigger-icon-slot-size",
@@ -5985,6 +6300,7 @@
         "--bh-border-success-subtle",
         "--bh-border-warning-strong",
         "--bh-border-warning-subtle",
+        "--bh-border-width-default",
         "--bh-content-default",
         "--bh-content-disabled",
         "--bh-content-subtle",
@@ -6121,6 +6437,7 @@
           "source": "components/progress.tsx",
           "values": [
             "Progress",
+            "progressFillVariants",
             "progressTrackVariants",
             "progressVariants"
           ]
@@ -6136,13 +6453,26 @@
         "none",
         "inline"
       ],
+      "tones": [
+        "default",
+        "green",
+        "golden",
+        "amber",
+        "red",
+        "purple",
+        "sky",
+        "neutral"
+      ],
       "features": [
         "progressbar semantics",
         "helper text",
         "optional label text",
         "info icon",
         "spinner indicator",
-        "logical start fill"
+        "logical start fill",
+        "tone fills",
+        "status icons",
+        "danger helper text"
       ],
       "rtl": {
         "inheritsDirection": true,
@@ -6159,10 +6489,19 @@
         "examples/progress-demo.tsx"
       ],
       "tokens": [
+        "--bh-bg-accent-amber-default",
+        "--bh-bg-accent-golden-default",
+        "--bh-bg-accent-purple-default",
+        "--bh-bg-accent-sky-base",
+        "--bh-bg-danger-default",
+        "--bh-bg-neutral-default",
         "--bh-bg-neutral-soft",
+        "--bh-bg-success-default",
+        "--bh-content-danger-default",
         "--bh-content-default",
         "--bh-content-muted",
         "--bh-content-subtle",
+        "--bh-content-success-default",
         "--bh-interactive-indicator-default",
         "--bh-progress-gap",
         "--bh-progress-indicator-size",
@@ -6665,6 +7004,7 @@
         "--bh-text-body-xs-regular-line-height",
         "--bh-toast-accent",
         "--bh-toast-accent-bg",
+        "--elevation-button-focus",
         "--elevation-component-default"
       ]
     },
@@ -7009,7 +7349,7 @@
         "examples/expanded/banner-demo.tsx"
       ],
       "tokens": [
-        "--bh-bg-brand-bold",
+        "--bh-bg-brand-default",
         "--bh-bg-brand-soft",
         "--bh-bg-muted",
         "--bh-border-subtle",
@@ -7026,9 +7366,11 @@
         "--bh-icon-stroke-225",
         "--bh-input-width",
         "--bh-radius-xl-10",
+        "--bh-space-10xl-80",
         "--bh-space-17xl-288",
         "--bh-space-19xl-384",
         "--bh-space-3xl-16",
+        "--bh-space-6xl-32",
         "--bh-space-8xl-48",
         "--bh-space-lg-10",
         "--bh-space-md-8",
@@ -7131,22 +7473,15 @@
         "--bh-catalog-file-preview-max",
         "--bh-catalog-file-preview-min",
         "--bh-content-default",
-        "--bh-content-muted",
         "--bh-content-subtle",
-        "--bh-control-default",
         "--bh-focus-ring-width",
         "--bh-font-family",
-        "--bh-font-weight-medium",
         "--bh-font-weight-regular",
-        "--bh-interactive-ghost-hover",
-        "--bh-interactive-soft-default",
-        "--bh-opacity-65",
         "--bh-radius-lg-8",
         "--bh-space-2xl-14",
         "--bh-space-3xl-16",
         "--bh-space-4xl-20",
         "--bh-space-5xl-24",
-        "--bh-space-6xl-32",
         "--bh-space-lg-10",
         "--bh-space-md-8",
         "--bh-space-sm-6",
@@ -7166,7 +7501,7 @@
       ]
     },
     "breadcrumbs": {
-      "description": "Expanded breadcrumbs navigation with default, raised, icon, overflow, separator, small, and RTL variants.",
+      "description": "Expanded breadcrumbs navigation with default, raised, icon, avatar, overflow, separator, small, and RTL variants.",
       "status": "expanded",
       "variants": [
         "default",
@@ -7181,11 +7516,16 @@
         "text",
         "icon-only",
         "slash",
-        "chevron"
+        "chevron",
+        "avatar"
       ],
       "sizes": [
         "md",
         "sm"
+      ],
+      "features": [
+        "overflow item: a 24x20 \"...\" chip with the overflow label kept for screen readers",
+        "avatar item: BreadcrumbItem.avatar renders a round 20px avatar before the label"
       ],
       "rtl": {
         "inheritsDirection": true,
@@ -7227,7 +7567,7 @@
         "--bh-border-focus",
         "--bh-border-subtle",
         "--bh-breadcrumbs-current-content",
-        "--bh-content-default",
+        "--bh-content-muted",
         "--bh-content-subtle",
         "--bh-focus-ring-width",
         "--bh-font-family",
@@ -7236,13 +7576,11 @@
         "--bh-icon-slot-size-default",
         "--bh-icon-stroke-190",
         "--bh-icon-stroke-200",
-        "--bh-icon-stroke-225",
-        "--bh-interactive-ghost-hover",
+        "--bh-radius-full",
         "--bh-radius-lg-8",
         "--bh-radius-sm-4",
         "--bh-space-3xl-16",
-        "--bh-space-6xl-32",
-        "--bh-space-md-8",
+        "--bh-space-5xl-24",
         "--bh-space-xl-12",
         "--bh-space-xs-4",
         "--bh-space-xxs-2",
@@ -7290,7 +7628,8 @@
         "lucide-react": "^1.17.0"
       },
       "registryDependencies": [
-        "button"
+        "button",
+        "progress"
       ],
       "parts": [
         "FileUpload"
@@ -7329,15 +7668,11 @@
         "--bh-bg-accent-rose-default",
         "--bh-bg-accent-sky-base",
         "--bh-bg-default",
-        "--bh-bg-dim",
         "--bh-bg-neutral-default",
         "--bh-bg-neutral-subtle",
         "--bh-bg-raised",
-        "--bh-bg-subtle",
-        "--bh-bg-success-default",
         "--bh-border-danger-strong",
         "--bh-border-default",
-        "--bh-border-disabled",
         "--bh-border-focus",
         "--bh-border-strong",
         "--bh-border-subtle",
@@ -7366,14 +7701,14 @@
         "--bh-icon-size-default",
         "--bh-icon-stroke-200",
         "--bh-icon-stroke-220",
+        "--bh-interactive-secondary-default",
+        "--bh-interactive-secondary-hover",
         "--bh-radius-2xl-12",
-        "--bh-radius-full",
         "--bh-radius-lg-8",
         "--bh-radius-sm-4",
         "--bh-space-13xl-160",
         "--bh-space-16xl-256",
         "--bh-space-3xl-16",
-        "--bh-space-4xl-20",
         "--bh-space-5xl-24",
         "--bh-space-6xl-32",
         "--bh-space-7xl-40",
@@ -7382,7 +7717,6 @@
         "--bh-space-lg-10",
         "--bh-space-md-8",
         "--bh-space-none",
-        "--bh-space-sm-6",
         "--bh-space-xl-12",
         "--bh-space-xs-4",
         "--bh-space-xxs-2",
@@ -7397,7 +7731,6 @@
         "--bh-text-body-xs-regular-font-size",
         "--bh-text-body-xs-regular-line-height",
         "--bh-underline-offset-default",
-        "--elevation-02",
         "--elevation-component-default"
       ]
     },
@@ -7416,7 +7749,7 @@
         "Table.size": {
           "type": "\"sm\" | \"lg\" | \"comfortable\"",
           "default": "sm",
-          "description": "sm and lg are 48px and 56px rows; sm and lg both use body-sm text, as in the Table item 1.2 sm and lg cells; lg rows are taller. comfortable follows Table item 1.2: 44px headers in body-sm medium on the table-header fill, 64px rows with 8px cells and body-sm text, no row rules, and a 12px radius."
+          "description": "sm and lg are 48px and 56px rows; sm and lg both use body-sm text, as in the Table item 1.2 sm and lg cells; lg rows are taller. Every size has 44px headers in body-sm medium on the table-header fill. comfortable follows Table item 1.2: 64px rows with 8px cells and body-sm text, no row rules, and a 12px radius."
         },
         "TableItem.caption": {
           "type": "string",
@@ -7545,9 +7878,10 @@
         "examples/expanded/table-demo.tsx"
       ],
       "tokens": [
-        "--bh-avatar-fallback-font-size-xs",
-        "--bh-avatar-size-md",
-        "--bh-avatar-size-xs",
+        "--bh-avatar-fallback-font-size-sm",
+        "--bh-avatar-fallback-font-size-xl",
+        "--bh-avatar-size-sm",
+        "--bh-avatar-size-xl",
         "--bh-bg-accent-amber-subtle",
         "--bh-bg-accent-fuchsia-subtle",
         "--bh-bg-accent-golden-default",
@@ -7630,14 +7964,16 @@
         "--bh-table-container-bg",
         "--bh-table-container-border",
         "--bh-table-container-radius",
+        "--bh-table-header-bg",
+        "--bh-table-header-content",
         "--bh-table-min-width",
+        "--bh-table-row-bg-selected",
         "--bh-table-selection-column-min-width",
         "--bh-text-base-letter-spacing",
         "--bh-text-body-2xs-regular-font-size",
         "--bh-text-body-2xs-regular-font-weight",
         "--bh-text-body-2xs-regular-letter-spacing",
         "--bh-text-body-2xs-regular-line-height",
-        "--bh-text-body-2xs-semibold-font-size",
         "--bh-text-body-3xs-regular-font-size",
         "--bh-text-body-3xs-regular-line-height",
         "--bh-text-body-lg-semibold-font-size",
@@ -7654,12 +7990,11 @@
         "--bh-text-body-sm-regular-font-weight",
         "--bh-text-body-sm-regular-letter-spacing",
         "--bh-text-body-sm-regular-line-height",
-        "--bh-text-body-xs-regular-font-size",
         "--elevation-component-focus-ring"
       ]
     },
     "empty-state": {
-      "description": "Expanded empty and result state composition with neutral icon halo, title, supporting copy, optional Button actions, alignment, compact density, custom icons, and RTL-safe text.",
+      "description": "Expanded empty and result state composition with neutral icon halo, title, supporting copy, optional Button actions, alignment, compact density, custom icons, an illustration type, and RTL-safe text.",
       "status": "expanded",
       "dependencies": {
         "lucide-react": "^1.17.0"
@@ -7691,7 +8026,9 @@
         "title and description copy",
         "primary and secondary actions",
         "custom icon",
-        "RTL"
+        "RTL",
+        "illustration type (128px, 90px compact) via the illustration prop",
+        "compact description at body-sm (Figma size Sm)"
       ],
       "rtl": {
         "inheritsDirection": false,
@@ -7720,13 +8057,17 @@
         "--bh-font-family",
         "--bh-radius-full",
         "--bh-space-10xl-80",
+        "--bh-space-12xl-128",
         "--bh-space-13xl-160",
         "--bh-space-16xl-256",
         "--bh-space-19xl-384",
-        "--bh-space-3xl-16",
+        "--bh-space-4xl-20",
         "--bh-space-5xl-24",
         "--bh-space-6xl-32",
         "--bh-space-9xl-64",
+        "--bh-space-lg-10",
+        "--bh-space-md-8",
+        "--bh-space-none",
         "--bh-space-xl-12",
         "--bh-space-xs-4",
         "--bh-text-base-letter-spacing",
@@ -7734,6 +8075,10 @@
         "--bh-text-body-md-regular-font-weight",
         "--bh-text-body-md-regular-letter-spacing",
         "--bh-text-body-md-regular-line-height",
+        "--bh-text-body-sm-regular-font-size",
+        "--bh-text-body-sm-regular-font-weight",
+        "--bh-text-body-sm-regular-letter-spacing",
+        "--bh-text-body-sm-regular-line-height",
         "--bh-text-heading-xs-semibold-font-size",
         "--bh-text-heading-xs-semibold-font-weight",
         "--bh-text-heading-xs-semibold-letter-spacing",
@@ -8000,7 +8345,6 @@
         "--bh-bg-dim",
         "--bh-bg-muted",
         "--bh-bg-neutral-medium",
-        "--bh-bg-neutral-subtle",
         "--bh-bg-raised",
         "--bh-border-default",
         "--bh-border-input",
@@ -8008,7 +8352,6 @@
         "--bh-content-brand-default",
         "--bh-content-default",
         "--bh-content-link",
-        "--bh-content-on-brand",
         "--bh-content-on-color",
         "--bh-content-subtle",
         "--bh-content-success-default",
@@ -8016,7 +8359,6 @@
         "--bh-font-family",
         "--bh-font-weight-medium",
         "--bh-icon-stroke-220",
-        "--bh-interactive-brand-default",
         "--bh-interactive-ghost-hover",
         "--bh-radius-2xl-12",
         "--bh-radius-full",
@@ -8039,7 +8381,6 @@
         "--bh-space-xs-4",
         "--bh-space-xxs-2",
         "--bh-space-xxxs-1",
-        "--bh-text-body-md-medium-line-height",
         "--bh-text-body-md-regular-font-size",
         "--bh-text-body-md-regular-letter-spacing",
         "--bh-text-body-md-regular-line-height",
@@ -8048,17 +8389,43 @@
         "--bh-text-heading-sm-medium-line-height",
         "--bh-text-heading-xs-medium-font-size",
         "--bh-text-heading-xs-medium-line-height",
-        "--elevation-button-raised",
-        "--elevation-button-soft",
         "--elevation-component-default"
       ]
     },
     "steps": {
-      "description": "Expanded steps composition with horizontal and vertical progress indicators, icon markers, number markers, item alignment, and RTL layouts.",
+      "description": "Expanded steps composition with horizontal and vertical progress indicators, icon, number and dot markers, Figma marker colors, item alignment, and RTL layouts.",
+      "props": {
+        "Steps.indicator": {
+          "type": "\"icon\" | \"number\" | \"dot-sm\" | \"dot-lg\"",
+          "default": "icon",
+          "description": "Marker type: a check icon, the step number, or a 12px (dot-sm) or 20px (dot-lg) bg/neutral/medium dot in the 28px marker box (Figma StepIconItem / StepNumberItem)."
+        },
+        "Steps.color": {
+          "type": "\"inverted\" | \"default\" | \"green\" | \"aqua\" | \"sky\" | \"blue\" | \"purple\" | \"fuchsia\" | \"rose\" | \"red\" | \"amber\" | \"golden\"",
+          "default": "inverted",
+          "description": "Marker fill for icon and number markers (Figma StepNumberItem color). inverted is the dark bg/inverse marker; default is bg/muted with a border/default ring; accents fill with content/on-color (golden uses content/on-light). Items can override it with item.color; HorizontalStepItem and VerticalStepItem take the same color prop."
+        }
+      },
       "status": "expanded",
       "variants": [
         "icon",
-        "number"
+        "number",
+        "dot-sm",
+        "dot-lg"
+      ],
+      "colors": [
+        "inverted",
+        "default",
+        "green",
+        "aqua",
+        "sky",
+        "blue",
+        "purple",
+        "fuchsia",
+        "rose",
+        "red",
+        "amber",
+        "golden"
       ],
       "states": [
         "complete",
@@ -8117,13 +8484,28 @@
         "examples/expanded/steps-demo.tsx"
       ],
       "tokens": [
+        "--bh-bg-accent-amber-default",
+        "--bh-bg-accent-aqua-default",
+        "--bh-bg-accent-blue-default",
+        "--bh-bg-accent-fuchsia-default",
+        "--bh-bg-accent-golden-default",
+        "--bh-bg-accent-green-default",
+        "--bh-bg-accent-purple-default",
         "--bh-bg-accent-purple-subtle",
+        "--bh-bg-accent-red-default",
+        "--bh-bg-accent-rose-default",
+        "--bh-bg-accent-sky-base",
         "--bh-bg-inverse",
+        "--bh-bg-muted",
+        "--bh-bg-neutral-medium",
         "--bh-border-accent-purple-strong",
         "--bh-border-default",
+        "--bh-border-width-default",
         "--bh-content-default",
         "--bh-content-inverse",
         "--bh-content-on-brand",
+        "--bh-content-on-color",
+        "--bh-content-on-light",
         "--bh-content-subtle",
         "--bh-control-default",
         "--bh-font-family",
@@ -8136,6 +8518,7 @@
         "--bh-radius-full",
         "--bh-radius-sm-4",
         "--bh-space-3xl-16",
+        "--bh-space-4xl-20",
         "--bh-space-5xl-24",
         "--bh-space-9xl-64",
         "--bh-space-md-8",
@@ -8182,7 +8565,9 @@
       "variants": [
         "underline",
         "segment",
-        "rounded"
+        "rounded",
+        "pill",
+        "brand-pill"
       ],
       "sizes": [
         "md",
@@ -8198,7 +8583,8 @@
         "content-hug tabs",
         "content-safe full-width tabs",
         "horizontal overflow without label overlap",
-        "comfortable view-navigation size: 48px underline tabs 8px apart, inset indicator, no divider"
+        "comfortable view-navigation size: 48px underline tabs 8px apart, inset indicator, no divider",
+        "pill and brand-pill styles (Figma Tab Item Grey bill / Brand bill): trackless radius-8 chips with a 1px inside outline when active"
       ],
       "rtl": {
         "inheritsDirection": true,
@@ -8220,19 +8606,24 @@
         "examples/tabs-demo.tsx"
       ],
       "tokens": [
+        "--bh-bg-brand-subtle",
         "--bh-bg-default",
         "--bh-bg-neutral-subtle",
+        "--bh-border-brand-strong",
         "--bh-border-default",
+        "--bh-border-width-default",
         "--bh-content-brand-default",
         "--bh-content-default",
         "--bh-content-subtle",
         "--bh-font-family",
         "--bh-font-weight-medium",
+        "--bh-interactive-ghost-hover",
         "--bh-opacity-60",
         "--bh-radius-full",
         "--bh-radius-lg-8",
         "--bh-radius-md-6",
         "--bh-space-3xl-16",
+        "--bh-space-5xl-24",
         "--bh-space-6xl-32",
         "--bh-space-7xl-40",
         "--bh-space-8xl-48",
@@ -8333,6 +8724,7 @@
         "--bh-text-body-sm-regular-font-size",
         "--bh-text-body-sm-regular-line-height",
         "--bh-timeline-grid-width",
+        "--bh-timeline-leading-date-width",
         "--bh-timeline-narrow-width",
         "--bh-timeline-sidebar-width",
         "--elevation-component-focus-ring"
@@ -8745,6 +9137,7 @@
         "--bh-text-body-3xs-semibold-font-size",
         "--bh-text-body-3xs-semibold-font-weight",
         "--bh-text-body-3xs-semibold-letter-spacing",
+        "--bh-text-body-3xs-semibold-line-height",
         "--bh-text-body-sm-regular-font-size",
         "--bh-text-body-sm-regular-font-weight",
         "--bh-text-body-sm-regular-letter-spacing",
@@ -8931,7 +9324,7 @@
       ]
     },
     "agent-input": {
-      "description": "Composable AI prompt field with an auto-growing editor, slash-command skill palette, skill and attachment chips, an add menu for files, skills, and models, prompt enhancement with a sweeping ring, a send action, and notice strips that tuck under the frame.",
+      "description": "Composable AI prompt field with an auto-growing editor, slash-command skill palette, skill and attachment chips, an add menu for files, skills, and models, prompt enhancement with an optional sweeping ring, a send action, and notice strips that tuck under the frame.",
       "dependencies": {
         "lucide-react": "^1.17.0"
       },
@@ -8972,6 +9365,11 @@
           "type": "(prompt: string, signal: AbortSignal) => Promise<string>",
           "default": null,
           "description": "Enables the Enhance Prompt action; resolves to the rewritten prompt."
+        },
+        "enhanceRing": {
+          "type": "boolean",
+          "default": false,
+          "description": "Sweeps a conic accent ring around the frame while a prompt is enhancing; off by default to match Figma."
         },
         "models": {
           "type": "readonly AgentInputModel[]",
@@ -9038,6 +9436,7 @@
       ],
       "tokens": [
         "--bh-agent-input-field-max-height",
+        "--bh-agent-input-notice-dismiss-icon-size",
         "--bh-agent-input-notice-dismiss-size",
         "--bh-agent-input-notice-tuck",
         "--bh-agent-input-palette-width",
@@ -9071,7 +9470,6 @@
         "--bh-radius-2xl-12",
         "--bh-radius-xs-2",
         "--bh-space-2xl-14",
-        "--bh-space-3xl-16",
         "--bh-space-6xl-32",
         "--bh-space-lg-10",
         "--bh-space-md-8",
@@ -9139,7 +9537,7 @@
         "command": {
           "type": "string",
           "default": null,
-          "description": "ApprovalCommand: shell command shown in the mono block."
+          "description": "ApprovalCommand: shell command shown in the command block."
         },
         "cwd": {
           "type": "string",
@@ -9243,7 +9641,6 @@
         "--bh-easing-emphasized",
         "--bh-easing-standard",
         "--bh-font-family",
-        "--bh-font-family-mono",
         "--bh-icon-stroke-180",
         "--bh-icon-stroke-200",
         "--bh-icon-stroke-250",

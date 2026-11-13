@@ -20,6 +20,27 @@ Checkbox is the binary selection primitive for forms, preferences, batch actions
 | `disabled` | `boolean` |
 | `CheckboxCard.controlPosition` | `start`, `end` |
 | `CheckboxCard.state` | default, selected, disabled |
+| `CheckboxField.controlPosition` | `start` (default), `end` |
+| `CheckboxField.description` | optional support text under the label |
+
+### Checkbox label
+
+`CheckboxField` is the Figma Checkbox Label: a `label` element that wraps the checkbox and its text, so the whole row toggles it.
+
+```tsx
+<CheckboxField label="Email me a weekly summary" />
+<CheckboxField
+  defaultChecked
+  label="Share usage data"
+  description="Helps us improve the product."
+/>
+<CheckboxField controlPosition="end" label="Remember this device" />
+```
+
+- The checkbox sits 8px from the text on either side (`--bh-checkbox-field-gap`), and the description sits directly under the label (`--bh-checkbox-field-content-gap`, 0).
+- The label is body-sm regular in `--bh-content-default`. With a description it turns medium, and the description is body-xs regular in `--bh-content-subtle`. Disabled text uses `--bh-content-disabled`.
+- Without a description the checkbox centers on the label line; with one it aligns to the top.
+- `checked`, `defaultChecked` and `onCheckedChange` take the same values as `Checkbox`, including `"indeterminate"`. `name`, `value` and `required` reach the checkbox; `checkboxProps` and `checkboxClassName` pass anything else to it.
 
 ## Token Contract
 
@@ -27,11 +48,11 @@ Checkbox consumes Banhaten control size, radius, component shadow, border, backg
 
 ## RTL
 
-`CheckboxCard` uses logical start/end control placement. Labels and descriptions use tokenized body text and `dir="auto"` for mixed Arabic and English copy.
+`CheckboxCard` and `CheckboxField` use logical start/end control placement. Labels and descriptions use tokenized body text and `dir="auto"` for mixed Arabic and English copy.
 
 ## Accessibility
 
-Use native labels or `aria-label` for standalone checkboxes. Prefer `CheckboxCard` when the selection target needs title and description text.
+Use `CheckboxField`, a native label, or `aria-label` for standalone checkboxes. `CheckboxField` names the checkbox from its label and describes it with the description through `aria-describedby`. Prefer `CheckboxCard` when the selection target needs title and description text inside a bordered card.
 
 ## Install
 
@@ -59,10 +80,12 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 
 | Field | Values |
 | --- | --- |
-| `supportedExports` | `components/checkbox.tsx: Checkbox, CheckboxCard, checkboxCardVariants, checkboxVariants` |
-| `parts` | `Checkbox`, `CheckboxCard` |
+| `supportedExports` | `components/checkbox.tsx: Checkbox, CheckboxCard, checkboxCardVariants, CheckboxField, checkboxFieldVariants, checkboxVariants` |
+| `parts` | `Checkbox`, `CheckboxCard`, `CheckboxField` |
 | `registryDependencies` | None |
 | `cardPositions` | `start`, `end` |
+| `controlPositions` | `start`, `end` |
+| `features` | `CheckboxField: the Figma Checkbox Label. A <label> that wraps the checkbox with a body-sm label and optional description (body-xs regular, content-subtle). Gap 8px (--bh-checkbox-field-gap) on either side, no gap between label and description (--bh-checkbox-field-content-gap). The label is regular weight, medium when a description is present. controlPosition start (default) or end; checked/defaultChecked/onCheckedChange accept the indeterminate state; checkboxProps and checkboxClassName reach the inner Checkbox.` |
 | `states` | `unchecked`, `checked`, `indeterminate`, `selected`, `disabled` |
-| `tokens` | `--bh-bg-default`, `--bh-bg-disabled`, `--bh-bg-raised`, `--bh-bg-raised-hover`, `--bh-border-brand-strong`, `--bh-border-disabled`, `--bh-border-input`, `--bh-border-subtle`, `--bh-border-width-default`, `--bh-checkbox-card-border`, `--bh-checkbox-card-border-width`, `--bh-checkbox-card-border-width-active`, `--bh-checkbox-card-border-width-current`, `--bh-checkbox-card-content-gap`, `--bh-checkbox-card-gap`, `--bh-checkbox-card-label-gap`, `--bh-checkbox-card-media-icon-size`, `--bh-checkbox-card-padding`, `--bh-checkbox-card-radius`, `--bh-checkbox-card-text-gap`, `--bh-checkbox-card-width`, `--bh-checkbox-control-border`, `--bh-checkbox-control-radius`, `--bh-checkbox-control-size`, `--bh-checkbox-icon-size`, `--bh-checkbox-root-size`, `--bh-content-default`, `--bh-content-disabled`, `--bh-content-subtle`, `--bh-icon-stroke-300`, `--bh-interactive-checkbox-content`, `--bh-interactive-checkbox-default`, `--bh-interactive-checkbox-hover`, `--bh-opacity-60`, `--bh-text-body-sm-medium-font-size`, `--bh-text-body-sm-medium-font-weight`, `--bh-text-body-sm-medium-letter-spacing`, `--bh-text-body-sm-medium-line-height`, `--bh-text-body-sm-regular-font-size`, `--bh-text-body-sm-regular-font-weight`, `--bh-text-body-sm-regular-letter-spacing`, `--bh-text-body-sm-regular-line-height`, `--elevation-checkbox-card`, `--elevation-checkbox-card-focus`, `--elevation-checkbox-control`, `--elevation-checkbox-focus`, `--elevation-component-default` |
+| `tokens` | `--bh-bg-default`, `--bh-bg-disabled`, `--bh-bg-raised`, `--bh-bg-raised-hover`, `--bh-border-brand-strong`, `--bh-border-disabled`, `--bh-border-input`, `--bh-border-subtle`, `--bh-border-width-default`, `--bh-checkbox-card-border`, `--bh-checkbox-card-border-width`, `--bh-checkbox-card-border-width-active`, `--bh-checkbox-card-border-width-current`, `--bh-checkbox-card-content-gap`, `--bh-checkbox-card-gap`, `--bh-checkbox-card-label-gap`, `--bh-checkbox-card-media-icon-size`, `--bh-checkbox-card-padding`, `--bh-checkbox-card-radius`, `--bh-checkbox-card-text-gap`, `--bh-checkbox-card-width`, `--bh-checkbox-control-border`, `--bh-checkbox-control-radius`, `--bh-checkbox-control-size`, `--bh-checkbox-field-content-gap`, `--bh-checkbox-field-gap`, `--bh-checkbox-icon-size`, `--bh-checkbox-root-size`, `--bh-content-default`, `--bh-content-disabled`, `--bh-content-subtle`, `--bh-icon-stroke-300`, `--bh-interactive-checkbox-content`, `--bh-interactive-checkbox-default`, `--bh-interactive-checkbox-hover`, `--bh-opacity-60`, `--bh-text-body-sm-medium-font-size`, `--bh-text-body-sm-medium-font-weight`, `--bh-text-body-sm-medium-letter-spacing`, `--bh-text-body-sm-medium-line-height`, `--bh-text-body-sm-regular-font-size`, `--bh-text-body-sm-regular-font-weight`, `--bh-text-body-sm-regular-letter-spacing`, `--bh-text-body-sm-regular-line-height`, `--bh-text-body-xs-regular-font-size`, `--bh-text-body-xs-regular-font-weight`, `--bh-text-body-xs-regular-letter-spacing`, `--bh-text-body-xs-regular-line-height`, `--elevation-checkbox-card`, `--elevation-checkbox-card-focus`, `--elevation-checkbox-control`, `--elevation-checkbox-focus`, `--elevation-component-default` |
 <!-- registry-contract:end -->

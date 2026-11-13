@@ -29,6 +29,8 @@ export type EmptyStateProps = Omit<ComponentPropsWithoutRef<"section">, "title">
   dir?: "ltr" | "rtl" | "auto";
   icon?: ReactNode;
   iconLabel?: string;
+  /** Figma type Illustration: an image (128px, 90px when compact) shown instead of the icon circle. */
+  illustration?: ReactNode;
   size?: EmptyStateSize;
   title: ReactNode;
 };
@@ -41,6 +43,7 @@ export function EmptyState({
   dir,
   icon,
   iconLabel,
+  illustration,
   size = "default",
   title,
   ...props
@@ -53,31 +56,45 @@ export function EmptyState({
         "ds-empty-state",
         `ds-empty-state--${align}`,
         `ds-empty-state--${size}`,
+        illustration != null && "ds-empty-state--illustration",
         className,
       )}
       dir={dir}
       {...props}
     >
-      <span
-        aria-hidden={iconLabel ? undefined : true}
-        aria-label={iconLabel}
-        className="ds-empty-state__icon-wrap"
-        role={iconLabel ? "img" : undefined}
-      >
-        <span className="ds-empty-state__icon-media">
-          {icon ?? <SearchIcon />}
-        </span>
-      </span>
-
-      <div className="ds-empty-state__copy">
-        <h3 className="ds-empty-state__title" dir="auto">
-          {title}
-        </h3>
-        {description && (
-          <p className="ds-empty-state__description" dir="auto">
-            {description}
-          </p>
+      <div className="ds-empty-state__content">
+        {illustration != null ? (
+          <span
+            aria-hidden={iconLabel ? undefined : true}
+            aria-label={iconLabel}
+            className="ds-empty-state__illustration"
+            role={iconLabel ? "img" : undefined}
+          >
+            {illustration}
+          </span>
+        ) : (
+          <span
+            aria-hidden={iconLabel ? undefined : true}
+            aria-label={iconLabel}
+            className="ds-empty-state__icon-wrap"
+            role={iconLabel ? "img" : undefined}
+          >
+            <span className="ds-empty-state__icon-media">
+              {icon ?? <SearchIcon />}
+            </span>
+          </span>
         )}
+
+        <div className="ds-empty-state__copy">
+          <h3 className="ds-empty-state__title" dir="auto">
+            {title}
+          </h3>
+          {description && (
+            <p className="ds-empty-state__description" dir="auto">
+              {description}
+            </p>
+          )}
+        </div>
       </div>
 
       {hasActions && (
@@ -121,7 +138,7 @@ function EmptyStateActionButton({
       <Button
         aria-label={action.ariaLabel}
         asChild
-        size={action.size ?? "default"}
+        size={action.size ?? "sm"}
         variant={variant}
       >
         <a
@@ -141,7 +158,7 @@ function EmptyStateActionButton({
       aria-label={action.ariaLabel}
       disabled={action.disabled}
       onClick={action.onAction}
-      size={action.size ?? "default"}
+      size={action.size ?? "sm"}
       type={action.type ?? "button"}
       variant={variant}
     >

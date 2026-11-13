@@ -2,7 +2,8 @@ import * as React from "react"
 
 import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
 import { CatalogContentDivider } from "@/banban-components/CatalogDivider"
-import { Divider } from "@/components/ui/divider"
+import { ContentDivider, Divider } from "@/components/ui/divider"
+import { Button } from "@/components/ui/button"
 import { dividerVariants, type DividerVariantSpec } from "./shared/specs"
 
 const dividerDirections: {
@@ -136,6 +137,13 @@ export function DividerPage({ tokens }: { tokens: Record<string, string> }) {
   )
 }
 
+const contentDividerCode = `import { ContentDivider } from "@/components/ui/divider"
+
+<ContentDivider>Or continue with</ContentDivider>
+<ContentDivider type="dotted">
+  <Button size="sm" variant="soft">Show more</Button>
+</ContentDivider>`
+
 const dividerAlternatives: DocAlternative[] = [
   {
     id: "variants",
@@ -181,6 +189,23 @@ const dividerAlternatives: DocAlternative[] = [
             type={type.id}
           />
         ))}
+      </div>
+    ),
+  },
+  {
+    id: "content-divider",
+    title: "ContentDivider",
+    description:
+      "ContentDivider is the registry part for the Figma Content divider: two decorative rules, 8 apart from a label or a Button soft sm. `type=\"dotted\"` uses the same 2px dots as Divider.",
+    code: contentDividerCode,
+    children: (
+      <div className="grid w-full gap-6">
+        <ContentDivider>Or continue with</ContentDivider>
+        <ContentDivider type="dotted">
+          <Button size="sm" variant="soft">
+            Show more
+          </Button>
+        </ContentDivider>
       </div>
     ),
   },

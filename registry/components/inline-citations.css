@@ -9,7 +9,8 @@
   overflow-wrap: anywhere;
 }
 
-/* Numbered chip. Sits as a superscript in prose and flush in the list. */
+/* Numbered chip. Sits raised at the text top in prose without growing the line,
+   and flush in the list. */
 [data-slot="citation-mark"] {
   align-items: center;
   background-color: var(--bh-interactive-soft-default);
@@ -22,14 +23,14 @@
   font-weight: var(--bh-text-body-3xs-semibold-font-weight);
   justify-content: center;
   letter-spacing: var(--bh-text-body-3xs-semibold-letter-spacing);
-  line-height: 1;
+  line-height: var(--bh-text-body-3xs-semibold-line-height);
   margin-inline: var(--bh-space-xxxs-1);
   min-inline-size: var(--bh-citation-mark-size);
   outline: none;
   padding-inline: var(--bh-space-xxs-2);
   transition: background-color var(--bh-duration-fast) var(--bh-easing-standard),
     color var(--bh-duration-fast) var(--bh-easing-standard);
-  vertical-align: super;
+  vertical-align: text-top;
 }
 
 a[data-slot="citation-mark"]:hover {

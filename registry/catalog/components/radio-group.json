@@ -54,10 +54,8 @@
     "examples/radio-group-demo.tsx"
   ],
   "tokens": [
-    "--bh-bg-always-white",
     "--bh-bg-default",
     "--bh-bg-disabled",
-    "--bh-border-brand-strong",
     "--bh-border-danger-strong",
     "--bh-border-disabled",
     "--bh-border-input",
@@ -67,6 +65,7 @@
     "--bh-content-disabled",
     "--bh-content-subtle",
     "--bh-interactive-radiobutton-default",
+    "--bh-interactive-radiobutton-hover",
     "--bh-opacity-0",
     "--bh-opacity-100",
     "--bh-radio-control-border",
@@ -93,7 +92,8 @@
     "--bh-text-body-xs-regular-letter-spacing",
     "--bh-text-body-xs-regular-line-height",
     "--bh-z-raised",
-    "--elevation-button-focus",
-    "--elevation-radio-control"
+    "--elevation-component-default",
+    "--elevation-radio-control",
+    "--elevation-radio-focus"
   ]
 }

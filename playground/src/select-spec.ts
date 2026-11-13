@@ -107,7 +107,7 @@ export const selectShadowSpecs = [
   {
     token: "--elevation-select-focus-ring",
     layers: 1,
-    usage: "Focused trigger with a solid 4px outside brand ring.",
+    usage: "Focused trigger: 1px brand border and a 4px outside brand ring at 30% opacity.",
   },
   {
     token: "--elevation-select-menu",
@@ -128,6 +128,7 @@ export const selectTokenNames = [
   "--bh-select-trigger-radius",
   "--bh-select-trigger-bg",
   "--bh-select-trigger-bg-soft",
+  "--bh-select-trigger-bg-soft-disabled",
   "--bh-select-trigger-bg-disabled",
   "--bh-select-trigger-border",
   "--bh-select-trigger-border-focus",
@@ -138,6 +139,9 @@ export const selectTokenNames = [
   "--bh-select-trigger-padding-y-comfortable",
   "--bh-select-trigger-padding-y-lg",
   "--bh-select-trigger-padding-y-md",
+  "--bh-select-trigger-height-comfortable",
+  "--bh-select-trigger-height-lg",
+  "--bh-select-trigger-height-md",
   "--bh-select-trigger-icon-color",
   "--bh-select-content-gap",
   "--bh-select-value-padding-inline",

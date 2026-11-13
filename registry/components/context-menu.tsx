@@ -50,10 +50,10 @@ const ContextMenuSub = ContextMenuPrimitive.Sub
 const ContextMenuRadioGroup = ContextMenuPrimitive.RadioGroup
 
 const menuContentClassName =
-  "z-[var(--bh-z-popover)] min-w-[var(--bh-menu-width)] overflow-hidden rounded-[var(--bh-radius-xl-10)] bg-[var(--bh-bg-raised)] p-[var(--bh-space-xs-4)] text-[var(--bh-content-default)] shadow-[var(--elevation-menu)]"
+  "z-[var(--bh-z-popover)] min-w-[var(--bh-menu-width)] overflow-hidden flex flex-col gap-[var(--bh-menu-gap)] rounded-[var(--bh-radius-xl-10)] bg-[var(--bh-bg-raised)] px-[var(--bh-menu-item-padding-x)] py-[var(--bh-menu-padding-y)] text-[var(--bh-content-default)] shadow-[var(--elevation-menu)]"
 
 const menuItemClassName =
-  "relative flex min-h-[var(--bh-menu-item-default-height)] cursor-default select-none items-center gap-[var(--bh-space-md-8)] rounded-[var(--bh-radius-md-6)] px-[var(--bh-space-md-8)] py-[var(--bh-space-sm-6)] text-start text-[length:var(--bh-text-body-sm-regular-font-size)] font-[var(--bh-text-body-sm-regular-font-weight)] leading-[var(--bh-text-body-sm-regular-line-height)] tracking-[var(--bh-text-body-sm-regular-letter-spacing)] text-[var(--bh-content-default)] outline-none data-[disabled]:pointer-events-none data-[disabled]:text-[var(--bh-content-disabled)] data-[highlighted]:bg-[var(--bh-menu-item-hover-bg)]"
+  "relative flex min-h-[var(--bh-menu-item-default-height)] cursor-default select-none items-center gap-[var(--bh-space-md-8)] rounded-[var(--bh-menu-item-radius)] px-[var(--bh-menu-item-content-padding)] py-[var(--bh-space-sm-6)] text-start text-[length:var(--bh-text-body-sm-regular-font-size)] font-[var(--bh-text-body-sm-regular-font-weight)] leading-[var(--bh-text-body-sm-regular-line-height)] tracking-[var(--bh-text-body-sm-regular-letter-spacing)] text-[var(--bh-content-default)] outline-none data-[disabled]:pointer-events-none data-[disabled]:text-[var(--bh-content-disabled)] data-[highlighted]:bg-[var(--bh-menu-item-hover-bg)]"
 
 const ContextMenuContent = React.forwardRef<
   React.ElementRef<typeof ContextMenuPrimitive.Content>,
@@ -98,7 +98,7 @@ const ContextMenuCheckboxItem = React.forwardRef<
       className={cn(menuItemClassName, "ps-[var(--bh-space-8xl-48)]", className)}
       {...props}
     >
-      <span className="absolute start-[var(--bh-space-md-8)] inline-flex size-[var(--bh-space-5xl-24)] items-center justify-center">
+      <span className="absolute start-[var(--bh-menu-item-content-padding)] inline-flex size-[var(--bh-space-5xl-24)] items-center justify-center">
         <ContextMenuPrimitive.ItemIndicator>
           <CheckIcon className="size-[var(--bh-space-3xl-16)]" />
         </ContextMenuPrimitive.ItemIndicator>
@@ -119,7 +119,7 @@ const ContextMenuRadioItem = React.forwardRef<
       className={cn(menuItemClassName, "ps-[var(--bh-space-8xl-48)]", className)}
       {...props}
     >
-      <span className="absolute start-[var(--bh-space-md-8)] inline-flex size-[var(--bh-space-5xl-24)] items-center justify-center">
+      <span className="absolute start-[var(--bh-menu-item-content-padding)] inline-flex size-[var(--bh-space-5xl-24)] items-center justify-center">
         <ContextMenuPrimitive.ItemIndicator>
           <CircleIcon className="size-[var(--bh-space-md-8)] fill-current" />
         </ContextMenuPrimitive.ItemIndicator>
@@ -139,7 +139,7 @@ const ContextMenuLabel = React.forwardRef<
       data-slot="context-menu-label"
       ref={ref}
       className={cn(
-        "px-[var(--bh-space-md-8)] py-[var(--bh-space-sm-6)] text-[length:var(--bh-text-body-xs-medium-font-size)] font-[var(--bh-text-body-xs-medium-font-weight)] leading-[var(--bh-text-body-xs-medium-line-height)] tracking-[var(--bh-text-body-xs-medium-letter-spacing)] text-[var(--bh-content-muted)]",
+        "px-[var(--bh-menu-item-content-padding)] py-[var(--bh-space-sm-6)] text-[length:var(--bh-text-body-xs-medium-font-size)] font-[var(--bh-text-body-xs-medium-font-weight)] leading-[var(--bh-text-body-xs-medium-line-height)] tracking-[var(--bh-text-body-xs-medium-letter-spacing)] text-[var(--bh-content-muted)]",
         inset && "ps-[var(--bh-space-8xl-48)]",
         className
       )}
@@ -156,7 +156,7 @@ const ContextMenuSeparator = React.forwardRef<
     <ContextMenuPrimitive.Separator
       data-slot="context-menu-separator"
       ref={ref}
-      className={cn("my-[var(--bh-space-xs-4)] h-[var(--bh-border-width-default)] bg-[var(--bh-border-subtle)]", className)}
+      className={cn("my-[var(--bh-menu-divider-padding-y)] h-[var(--bh-border-width-default)] shrink-0 bg-[var(--bh-border-subtle)]", className)}
       {...props}
     />
   )

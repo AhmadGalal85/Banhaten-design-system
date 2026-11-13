@@ -2,7 +2,22 @@ import type { ReactNode } from "react";
 import { CheckIcon } from "lucide-react";
 import "./steps.css";
 
-export type StepIndicator = "icon" | "number";
+/** Figma StepIconItem / StepNumberItem: a check icon, a number, or a 12px (dot-sm) or 20px (dot-lg) dot. */
+export type StepIndicator = "icon" | "number" | "dot-sm" | "dot-lg";
+/** Figma StepNumberItem color: inverted (the default dark marker), default (muted with a border), or an accent fill. */
+export type StepColor =
+  | "inverted"
+  | "default"
+  | "green"
+  | "aqua"
+  | "sky"
+  | "blue"
+  | "purple"
+  | "fuchsia"
+  | "rose"
+  | "red"
+  | "amber"
+  | "golden";
 export type StepDirection = "horizontal" | "vertical";
 export type StepAlignment = "leading" | "middle" | "trailing";
 export type StepPosition = "top" | "bottom";
@@ -10,6 +25,8 @@ export type StepPosition = "top" | "bottom";
 export type StepItem = {
   actions?: ReactNode;
   caption?: ReactNode;
+  /** Overrides the Steps color for this item's marker. */
+  color?: StepColor;
   label?: ReactNode;
   number?: ReactNode;
   slotContent?: ReactNode;
@@ -19,6 +36,7 @@ export type StepItem = {
 export type StepsProps = {
   alignment?: Exclude<StepAlignment, "middle">;
   className?: string;
+  color?: StepColor;
   dir?: "ltr" | "rtl";
   direction?: StepDirection;
   indicator?: StepIndicator;
@@ -57,6 +75,7 @@ export type HorizontalStepItemProps = {
   alignment?: StepAlignment;
   caption?: ReactNode;
   className?: string;
+  color?: StepColor;
   hasCaption?: boolean;
   indicator?: StepIndicator;
   label?: ReactNode;
@@ -72,6 +91,7 @@ export type VerticalStepItemProps = {
   alignment?: Exclude<StepAlignment, "middle">;
   caption?: ReactNode;
   className?: string;
+  color?: StepColor;
   hasActionButtons?: boolean;
   hasCaption?: boolean;
   hasSlotContent?: boolean;
@@ -89,6 +109,7 @@ export type VerticalStepItemProps = {
 export function Steps({
   alignment = "leading",
   className = "",
+  color,
   dir,
   direction = "horizontal",
   indicator = "icon",
@@ -108,6 +129,7 @@ export function Steps({
           <VerticalStepItem
             alignment={alignment}
             caption={item.caption}
+            color={item.color ?? color}
             hasActionButtons={Boolean(item.actions)}
             hasSlotContent={Boolean(item.slotContent)}
             indicator={indicator}
@@ -137,6 +159,7 @@ export function Steps({
       {stepItems.map((item, index) => (
         <HorizontalStepItem
           caption={item.caption}
+          color={item.color ?? color}
           hasCaption={item.caption !== null && item.caption !== undefined}
           indicator={indicator}
           key={index}
@@ -269,6 +292,7 @@ export function HorizontalStepItem({
   alignment = "leading",
   caption,
   className = "",
+  color,
   hasCaption = true,
   indicator = "icon",
   label,
@@ -288,7 +312,7 @@ export function HorizontalStepItem({
   const track = (
     <div className="ds-horizontal-step-item__track" aria-hidden="true">
       {linePlacement.before && <span className="ds-step-line ds-step-line--horizontal" />}
-      <StepMarker indicator={indicator} number={number} />
+      <StepMarker color={color} indicator={indicator} number={number} />
       {linePlacement.after && <span className="ds-step-line ds-step-line--horizontal" />}
     </div>
   );
@@ -317,6 +341,7 @@ export function VerticalStepItem({
   caption,
   children,
   className = "",
+  color,
   hasActionButtons = true,
   hasCaption = true,
   hasSlotContent = true,
@@ -332,7 +357,7 @@ export function VerticalStepItem({
 }: VerticalStepItemProps & { children?: ReactNode }) {
   const marker = (
     <div className="ds-vertical-step-item__rail" aria-hidden="true">
-      <StepMarker indicator={indicator} number={number} />
+      <StepMarker color={color} indicator={indicator} number={number} />
       {showLine && <span className="ds-step-line ds-step-line--vertical" />}
     </div>
   );
@@ -369,17 +394,45 @@ export function VerticalStepItem({
   );
 }
 
-function StepMarker({ indicator, number }: { indicator: StepIndicator; number: ReactNode }) {
+function StepMarker({
+  color = "inverted",
+  indicator,
+  number,
+}: {
+  color?: StepColor;
+  indicator: StepIndicator;
+  number: ReactNode;
+}) {
+  if (indicator === "dot-sm" || indicator === "dot-lg") {
+    return (
+      <span
+        className={`ds-step-marker ds-step-marker--dot ds-step-marker--${indicator}`}
+        data-slot="step-marker"
+        data-indicator={indicator}
+      />
+    );
+  }
+
   if (indicator === "number") {
     return (
-      <span className="ds-step-marker ds-step-marker--number">
+      <span
+        className="ds-step-marker ds-step-marker--number"
+        data-slot="step-marker"
+        data-color={color}
+        data-indicator="number"
+      >
         <span>{number}</span>
       </span>
     );
   }
 
   return (
-    <span className="ds-step-marker ds-step-marker--icon">
+    <span
+      className="ds-step-marker ds-step-marker--icon"
+      data-slot="step-marker"
+      data-color={color}
+      data-indicator="icon"
+    >
       <CheckIcon aria-hidden="true" focusable="false" strokeWidth="var(--bh-icon-stroke-300)" />
     </span>
   );

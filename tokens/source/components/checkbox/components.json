@@ -49,6 +49,14 @@
       "type": "alias",
       "value": "var(--bh-space-3xl-16)"
     },
+    "--bh-checkbox-field-content-gap": {
+      "type": "alias",
+      "value": "var(--bh-space-none)"
+    },
+    "--bh-checkbox-field-gap": {
+      "type": "alias",
+      "value": "var(--bh-space-md-8)"
+    },
     "--bh-checkbox-icon-size": {
       "type": "alias",
       "value": "var(--bh-space-xl-12)"

@@ -11,6 +11,7 @@ import {
   ModalContent,
   ModalDescription,
   ModalDivider,
+  ModalFeaturedIcon,
   ModalFooter,
   ModalHeader,
   ModalHeaderIcon,
@@ -48,6 +49,31 @@ export function ModalDemo() {
             <ModalActions>
               <ModalActionButton variant="soft">Cancel</ModalActionButton>
               <ModalActionButton>Publish</ModalActionButton>
+            </ModalActions>
+          </ModalFooter>
+        </ModalContent>
+      </ModalRoot>
+
+      {/* A stacked header puts the large featured icon above the title. */}
+      <ModalRoot>
+        <ModalTrigger asChild>
+          <Button variant="outline">Save workspace</Button>
+        </ModalTrigger>
+        <ModalContent size="sm">
+          <ModalHeader layout="stacked">
+            <ModalFeaturedIcon tone="success" />
+            <ModalTitle>Workspace updated</ModalTitle>
+            <ModalCloseButton />
+          </ModalHeader>
+          <ModalBody>
+            <ModalDescription>
+              Your changes are live for every team member.
+            </ModalDescription>
+          </ModalBody>
+          <ModalFooter layout="stretch">
+            <ModalActions>
+              <ModalActionButton variant="soft">View changes</ModalActionButton>
+              <ModalActionButton>Done</ModalActionButton>
             </ModalActions>
           </ModalFooter>
         </ModalContent>

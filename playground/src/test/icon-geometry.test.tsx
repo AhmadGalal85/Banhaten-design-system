@@ -100,7 +100,7 @@ it("renders component-owned default glyph slots without changing compact excepti
   )
   expectClassToken(
     container.querySelector('[data-slot="tag-icon"]'),
-    "--bh-icon-slot-size-default"
+    "--bh-tag-media-size"
   )
   expect(container.querySelector(".ds-onboarding-step__check-slot")).not.toBeNull()
 

@@ -6,8 +6,16 @@
   border-top: var(--bh-space-xxxs-1) solid var(--bh-border-subtle);
 }
 
-.ds-divider--dotted {
-  border-top-style: dashed;
+/* Same 2px-on / 2px-off dots as the Divider primitive's dotted type. */
+.ds-divider--dotted,
+.ds-content-divider--dotted .ds-content-divider__rule {
+  height: var(--bh-space-xxxs-1);
+  border-top: 0;
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--bh-border-subtle) 0 var(--bh-space-xxs-2),
+    transparent var(--bh-space-xxs-2) calc(var(--bh-space-xxs-2) + var(--bh-space-xxs-2))
+  );
 }
 
 .ds-content-divider {
@@ -33,10 +41,6 @@
   border-top: var(--bh-space-xxxs-1) solid var(--bh-border-subtle);
 }
 
-.ds-content-divider--dotted .ds-content-divider__rule {
-  border-top-style: dashed;
-}
-
 .ds-content-divider__label {
   flex: 0 0 auto;
   color: var(--bh-content-default);
@@ -45,28 +49,10 @@
   line-height: var(--bh-text-body-md-line-height);
 }
 
+/* The action is a plain Button soft sm (Figma Content divider Type:Button): 13/20 medium, padding 8/12,
+   interactive/soft fill. Only the rules beside it are drawn here. */
 .ds-content-divider__button {
-  min-height: calc(var(--bh-space-6xl-32) + var(--bh-space-xs-4));
-  border: 0;
-  border-radius: var(--bh-control-default);
-  background: var(--bh-interactive-ghost-hover);
-  color: var(--bh-content-default);
-  padding: 0 var(--bh-space-3xl-16);
-  font: inherit;
-  font-size: var(--bh-text-body-md-font-size);
-  font-weight: var(--bh-font-weight-medium);
-  line-height: var(--bh-text-body-md-line-height);
-  cursor: pointer;
-}
-
-.ds-content-divider__button:hover:not(:disabled) {
-  background: var(--bh-interactive-soft-default);
-}
-
-.ds-content-divider__button:disabled {
-  color: var(--bh-content-muted);
-  cursor: not-allowed;
-  opacity: var(--bh-opacity-65);
+  flex: 0 0 auto;
 }
 
 .ds-content-divider__button:focus-visible {

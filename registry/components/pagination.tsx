@@ -76,7 +76,7 @@ const paginationVariants = cva(
     variants: {
       type: {
         numeric:
-          "max-w-[var(--bh-pagination-numeric-width)] justify-between gap-[var(--bh-pagination-root-gap)]",
+          "max-w-[var(--bh-pagination-numeric-width)] justify-between gap-[var(--bh-pagination-numeric-gap)]",
         simple:
           "max-w-[var(--bh-pagination-simple-width)] justify-between gap-[var(--bh-pagination-root-gap)]",
         summary:
@@ -106,8 +106,8 @@ const paginationControlVariants = cva(
     "relative inline-flex h-[var(--bh-pagination-item-size)] shrink-0 items-center justify-center",
     "whitespace-nowrap rounded-[var(--bh-pagination-radius)]",
     "text-[color:var(--bh-pagination-control-content)]",
-    "text-[length:var(--bh-pagination-font-size)] font-[var(--bh-pagination-label-font-weight)]",
-    "leading-[var(--bh-pagination-line-height)] tracking-[var(--bh-pagination-letter-spacing)]",
+    "text-[length:var(--bh-pagination-control-font-size)] font-[var(--bh-pagination-control-font-weight)]",
+    "leading-[var(--bh-pagination-control-line-height)] tracking-[var(--bh-pagination-control-letter-spacing)]",
     "outline-none transition-[background-color,border-color,color,box-shadow]",
     "focus-visible:shadow-[var(--elevation-pagination-focus)]",
     "disabled:pointer-events-none disabled:text-[var(--bh-content-disabled)]",

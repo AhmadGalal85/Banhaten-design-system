@@ -11,7 +11,7 @@
     },
     "--elevation-pagination-focus": {
       "type": "alias",
-      "value": "var(--elevation-button-focus)"
+      "value": "var(--elevation-component-focus-ring-sm)"
     }
   }
 }

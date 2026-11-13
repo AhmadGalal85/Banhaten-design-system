@@ -31,7 +31,8 @@
     "lucide-react": "^1.17.0"
   },
   "registryDependencies": [
-    "button"
+    "button",
+    "progress"
   ],
   "parts": [
     "FileUpload"
@@ -70,15 +71,11 @@
     "--bh-bg-accent-rose-default",
     "--bh-bg-accent-sky-base",
     "--bh-bg-default",
-    "--bh-bg-dim",
     "--bh-bg-neutral-default",
     "--bh-bg-neutral-subtle",
     "--bh-bg-raised",
-    "--bh-bg-subtle",
-    "--bh-bg-success-default",
     "--bh-border-danger-strong",
     "--bh-border-default",
-    "--bh-border-disabled",
     "--bh-border-focus",
     "--bh-border-strong",
     "--bh-border-subtle",
@@ -107,14 +104,14 @@
     "--bh-icon-size-default",
     "--bh-icon-stroke-200",
     "--bh-icon-stroke-220",
+    "--bh-interactive-secondary-default",
+    "--bh-interactive-secondary-hover",
     "--bh-radius-2xl-12",
-    "--bh-radius-full",
     "--bh-radius-lg-8",
     "--bh-radius-sm-4",
     "--bh-space-13xl-160",
     "--bh-space-16xl-256",
     "--bh-space-3xl-16",
-    "--bh-space-4xl-20",
     "--bh-space-5xl-24",
     "--bh-space-6xl-32",
     "--bh-space-7xl-40",
@@ -123,7 +120,6 @@
     "--bh-space-lg-10",
     "--bh-space-md-8",
     "--bh-space-none",
-    "--bh-space-sm-6",
     "--bh-space-xl-12",
     "--bh-space-xs-4",
     "--bh-space-xxs-2",
@@ -138,7 +134,6 @@
     "--bh-text-body-xs-regular-font-size",
     "--bh-text-body-xs-regular-line-height",
     "--bh-underline-offset-default",
-    "--elevation-02",
     "--elevation-component-default"
   ]
 }

@@ -7,15 +7,43 @@ import { SearchIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 type CommandProps = React.ComponentProps<typeof CommandPrimitive>
-type CommandInputProps = React.ComponentProps<typeof CommandPrimitive.Input>
+type CommandInputProps = React.ComponentProps<typeof CommandPrimitive.Input> & {
+  /** Optional shortcut hint (for example "⌘K") shown as a key chip at the end of the search row. */
+  shortcut?: React.ReactNode
+}
 type CommandListProps = React.ComponentProps<typeof CommandPrimitive.List>
-type CommandEmptyProps = React.ComponentProps<typeof CommandPrimitive.Empty>
+type CommandEmptyProps = Omit<
+  React.ComponentProps<typeof CommandPrimitive.Empty>,
+  "title"
+> & {
+  /** Leading glyph shown in a 40px round tile above the title. Pass `true` for the default search glyph. */
+  icon?: React.ReactNode
+  /** Headline of the empty state (body-lg medium). */
+  title?: React.ReactNode
+  /** Supporting line under the title (body-sm, subtle). */
+  description?: React.ReactNode
+}
 type CommandGroupProps = React.ComponentProps<typeof CommandPrimitive.Group>
-type CommandItemProps = React.ComponentProps<typeof CommandPrimitive.Item>
+type CommandItemProps = React.ComponentProps<typeof CommandPrimitive.Item> & {
+  /** Leading icon, shown inside a 32px soft tile. */
+  icon?: React.ReactNode
+  /** Secondary line under the item title. When set, `children` is the title. */
+  description?: React.ReactNode
+  /** Trailing shortcut hint, rendered as a CommandShortcut key chip. */
+  shortcut?: React.ReactNode
+}
 type CommandSeparatorProps = React.ComponentProps<
   typeof CommandPrimitive.Separator
 >
 type CommandShortcutProps = React.ComponentProps<"span">
+type CommandFooterProps = React.ComponentProps<"div">
+type CommandFooterHintProps = React.ComponentProps<"span"> & {
+  /** Leading 16px glyph, for example an arrow or return icon. */
+  icon?: React.ReactNode
+}
+
+const commandShortcutChipClassName =
+  "inline-flex h-[calc(var(--bh-space-5xl-24)+var(--bh-space-xs-4))] shrink-0 [font-family:var(--bh-font-family)] items-center justify-center whitespace-nowrap rounded-[var(--bh-radius-md-6)] bg-[var(--bh-interactive-soft-default)] px-[var(--bh-space-sm-6)] py-[var(--bh-space-xxs-2)] text-[length:var(--bh-text-body-sm-regular-font-size)] font-[var(--bh-text-body-sm-regular-font-weight)] leading-[var(--bh-text-body-sm-regular-line-height)] tracking-[var(--bh-text-body-sm-regular-letter-spacing)] text-[var(--bh-content-subtle)] shadow-[inset_0_0_0_var(--bh-border-width-default)_var(--bh-border-default)]"
 
 const Command = React.forwardRef<HTMLDivElement, CommandProps>(function Command(
   { className, ...props },
@@ -26,7 +54,7 @@ const Command = React.forwardRef<HTMLDivElement, CommandProps>(function Command(
       data-slot="command"
       ref={ref}
       className={cn(
-        "flex w-full max-w-[var(--bh-space-19xl-384)] flex-col overflow-hidden rounded-[var(--bh-radius-2xl-12)] bg-[var(--bh-bg-raised)] text-[var(--bh-content-default)] shadow-[var(--elevation-menu)]",
+        "flex w-full max-w-[calc(var(--bh-space-19xl-384)+var(--bh-space-16xl-256))] flex-col overflow-hidden rounded-[var(--bh-radius-3xl-16)] bg-[var(--bh-bg-raised)] text-[var(--bh-content-default)] shadow-[var(--elevation-menu)]",
         className
       )}
       {...props}
@@ -35,11 +63,14 @@ const Command = React.forwardRef<HTMLDivElement, CommandProps>(function Command(
 })
 
 const CommandInput = React.forwardRef<HTMLInputElement, CommandInputProps>(
-  function CommandInput({ className, placeholder = "Search or type a command", ...props }, ref) {
+  function CommandInput(
+    { className, placeholder = "Search or type a command", shortcut, ...props },
+    ref
+  ) {
     return (
       <div
         data-slot="command-input-wrapper"
-        className="flex h-[var(--bh-space-8xl-48)] items-center gap-[var(--bh-space-md-8)] border-b border-[var(--bh-border-subtle)] px-[var(--bh-space-3xl-16)]"
+        className="flex h-[calc(var(--bh-space-8xl-48)+var(--bh-space-xl-12))] shrink-0 items-center gap-[var(--bh-space-md-8)] border-b border-[var(--bh-border-subtle)] ps-[var(--bh-space-3xl-16)] pe-[var(--bh-space-4xl-20)]"
       >
         <SearchIcon
           aria-hidden="true"
@@ -56,6 +87,14 @@ const CommandInput = React.forwardRef<HTMLInputElement, CommandInputProps>(
           )}
           {...props}
         />
+        {shortcut != null ? (
+          <kbd
+            data-slot="command-input-shortcut"
+            className={commandShortcutChipClassName}
+          >
+            {shortcut}
+          </kbd>
+        ) : null}
       </div>
     )
   }
@@ -95,7 +134,10 @@ const CommandList = React.forwardRef<HTMLDivElement, CommandListProps>(
 )
 
 const CommandEmpty = React.forwardRef<HTMLDivElement, CommandEmptyProps>(
-  function CommandEmpty({ className, ...props }, ref) {
+  function CommandEmpty(
+    { children, className, description, icon, title, ...props },
+    ref
+  ) {
     const emptyRef = React.useRef<HTMLDivElement | null>(null)
     React.useLayoutEffect(() => {
       emptyRef.current?.setAttribute("role", "option")
@@ -116,11 +158,39 @@ const CommandEmpty = React.forwardRef<HTMLDivElement, CommandEmptyProps>(
         data-slot="command-empty"
         ref={setEmptyRef}
         className={cn(
-          "py-[var(--bh-space-8xl-48)] text-center text-[length:var(--bh-text-body-sm-regular-font-size)] font-[var(--bh-text-body-sm-regular-font-weight)] leading-[var(--bh-text-body-sm-regular-line-height)] tracking-[var(--bh-text-body-sm-regular-letter-spacing)] text-[var(--bh-content-subtle)]",
+          // Figma "Empty section": 80/20 padding around a centered column with a
+          // 4px gap, at least 260 tall. CommandList already pads 8, so subtract it here.
+          "flex min-h-[calc(var(--bh-space-16xl-256)+var(--bh-space-xs-4)-var(--bh-space-3xl-16))] flex-col items-center justify-center gap-[var(--bh-space-xs-4)] px-[calc(var(--bh-space-4xl-20)-var(--bh-space-md-8))] py-[calc(var(--bh-space-10xl-80)-var(--bh-space-md-8))] text-center text-[length:var(--bh-text-body-sm-regular-font-size)] font-[var(--bh-text-body-sm-regular-font-weight)] leading-[var(--bh-text-body-sm-regular-line-height)] tracking-[var(--bh-text-body-sm-regular-letter-spacing)] text-[var(--bh-content-subtle)]",
           className
         )}
         {...props}
-      />
+      >
+        {icon != null && icon !== false ? (
+          <span
+            aria-hidden="true"
+            data-slot="command-empty-icon"
+            className="inline-flex size-[var(--bh-space-7xl-40)] shrink-0 items-center justify-center rounded-[var(--bh-radius-full)] bg-[var(--bh-bg-neutral-subtle)] text-[var(--bh-content-default)] shadow-[inset_0_0_0_var(--bh-border-width-default)_var(--bh-border-subtle)] [&>svg]:size-[var(--bh-space-5xl-24)]"
+          >
+            {icon === true ? (
+              <SearchIcon strokeWidth="var(--bh-icon-stroke-200)" />
+            ) : (
+              icon
+            )}
+          </span>
+        ) : null}
+        {title != null && title !== false ? (
+          <span
+            data-slot="command-empty-title"
+            className="text-[length:var(--bh-text-body-lg-medium-font-size)] font-[var(--bh-text-body-lg-medium-font-weight)] leading-[var(--bh-text-body-lg-medium-line-height)] tracking-[var(--bh-text-body-lg-medium-letter-spacing)] text-[var(--bh-content-default)]"
+          >
+            {title}
+          </span>
+        ) : null}
+        {description != null && description !== false ? (
+          <span data-slot="command-empty-description">{description}</span>
+        ) : null}
+        {children}
+      </CommandPrimitive.Empty>
     )
   }
 )
@@ -142,17 +212,51 @@ const CommandGroup = React.forwardRef<HTMLDivElement, CommandGroupProps>(
 )
 
 const CommandItem = React.forwardRef<HTMLDivElement, CommandItemProps>(
-  function CommandItem({ className, ...props }, ref) {
+  function CommandItem(
+    { className, children, description, icon, shortcut, ...props },
+    ref
+  ) {
+    const hasDescription = description != null && description !== false
+
     return (
       <CommandPrimitive.Item
         data-slot="command-item"
         ref={ref}
         className={cn(
-          "relative flex min-h-[var(--bh-space-8xl-48)] cursor-default select-none items-center gap-[var(--bh-space-md-8)] rounded-[var(--bh-radius-lg-8)] px-[var(--bh-space-md-8)] py-[var(--bh-space-sm-6)] text-start text-[length:var(--bh-text-body-sm-medium-font-size)] font-[var(--bh-text-body-sm-medium-font-weight)] leading-[var(--bh-text-body-sm-medium-line-height)] tracking-[var(--bh-text-body-sm-medium-letter-spacing)] text-[var(--bh-content-default)] outline-none data-[disabled=true]:pointer-events-none data-[disabled=true]:text-[var(--bh-content-disabled)] data-[selected=true]:bg-[var(--bh-interactive-ghost-hover)]",
+          "relative flex min-h-[var(--bh-space-9xl-64)] cursor-default select-none items-center gap-[var(--bh-space-xl-12)] rounded-[var(--bh-radius-lg-8)] p-[var(--bh-space-xl-12)] text-start text-[length:var(--bh-text-body-sm-medium-font-size)] font-[var(--bh-text-body-sm-medium-font-weight)] leading-[var(--bh-text-body-sm-medium-line-height)] tracking-[var(--bh-text-body-sm-medium-letter-spacing)] text-[var(--bh-content-default)] outline-none data-[disabled=true]:pointer-events-none data-[disabled=true]:text-[var(--bh-content-disabled)] data-[selected=true]:bg-[var(--bh-interactive-ghost-hover)]",
           className
         )}
         {...props}
-      />
+      >
+        {icon != null ? (
+          <span
+            aria-hidden="true"
+            data-slot="command-item-icon"
+            className="inline-flex size-[var(--bh-space-6xl-32)] shrink-0 items-center justify-center rounded-[var(--bh-radius-md-6)] bg-[var(--bh-bg-neutral-soft)] text-[var(--bh-content-subtle)] [&>svg]:size-[var(--bh-icon-size-default)]"
+          >
+            {icon}
+          </span>
+        ) : null}
+        {hasDescription ? (
+          <span
+            data-slot="command-item-content"
+            className="flex min-w-0 flex-1 flex-col"
+          >
+            <span data-slot="command-item-title" className="min-w-0">
+              {children}
+            </span>
+            <span
+              data-slot="command-item-description"
+              className="min-w-0 text-[length:var(--bh-text-body-2xs-regular-font-size)] font-[var(--bh-text-body-2xs-regular-font-weight)] leading-[var(--bh-text-body-2xs-regular-line-height)] tracking-[var(--bh-text-body-2xs-regular-letter-spacing)] text-[var(--bh-content-muted)]"
+            >
+              {description}
+            </span>
+          </span>
+        ) : (
+          children
+        )}
+        {shortcut != null ? <CommandShortcut>{shortcut}</CommandShortcut> : null}
+      </CommandPrimitive.Item>
     )
   }
 )
@@ -177,18 +281,64 @@ function CommandShortcut({ className, ...props }: CommandShortcutProps) {
   return (
     <span
       data-slot="command-shortcut"
+      className={cn("ms-auto", commandShortcutChipClassName, className)}
+      {...props}
+    />
+  )
+}
+
+const CommandFooter = React.forwardRef<HTMLDivElement, CommandFooterProps>(
+  function CommandFooter({ className, ...props }, ref) {
+    return (
+      <div
+        data-slot="command-footer"
+        ref={ref}
+        className={cn(
+          // 48 tall: 12 padding around a 24 row. The top rule is an inset shadow,
+          // like Figma's INSIDE stroke, so it adds no height.
+          "flex shrink-0 flex-wrap items-center gap-x-[var(--bh-space-3xl-16)] gap-y-[var(--bh-space-xs-4)] bg-[var(--bh-bg-raised)] p-[var(--bh-space-xl-12)] text-start shadow-[inset_0_var(--bh-border-width-default)_0_var(--bh-border-subtle)]",
+          className
+        )}
+        {...props}
+      />
+    )
+  }
+)
+
+function CommandFooterHint({
+  children,
+  className,
+  icon,
+  ...props
+}: CommandFooterHintProps) {
+  return (
+    <span
+      data-slot="command-footer-hint"
       className={cn(
-        "ms-auto text-[length:var(--bh-text-body-xs-medium-font-size)] font-[var(--bh-text-body-xs-medium-font-weight)] leading-[var(--bh-text-body-xs-medium-line-height)] tracking-[var(--bh-text-body-xs-medium-letter-spacing)] text-[var(--bh-content-muted)]",
+        "inline-flex min-h-[var(--bh-space-5xl-24)] items-center gap-[var(--bh-space-xs-4)] text-[length:var(--bh-text-body-sm-regular-font-size)] font-[var(--bh-text-body-sm-regular-font-weight)] leading-[var(--bh-text-body-sm-regular-line-height)] tracking-[var(--bh-text-body-sm-regular-letter-spacing)] text-[var(--bh-content-subtle)]",
         className
       )}
       {...props}
-    />
+    >
+      {icon != null ? (
+        <span
+          aria-hidden="true"
+          data-slot="command-footer-hint-icon"
+          className="inline-flex shrink-0 items-center justify-center text-[var(--bh-content-muted)] [&>svg]:size-[var(--bh-space-3xl-16)]"
+        >
+          {icon}
+        </span>
+      ) : null}
+      {children}
+    </span>
   )
 }
 
 export {
   Command,
   CommandEmpty,
+  CommandFooter,
+  CommandFooterHint,
   CommandGroup,
   CommandInput,
   CommandItem,
@@ -198,6 +348,8 @@ export {
 }
 export type {
   CommandEmptyProps,
+  CommandFooterHintProps,
+  CommandFooterProps,
   CommandGroupProps,
   CommandInputProps,
   CommandItemProps,

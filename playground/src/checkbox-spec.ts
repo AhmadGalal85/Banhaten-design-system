@@ -22,6 +22,8 @@ export const checkboxTokenNames = [
   "--bh-checkbox-card-label-gap",
   "--bh-checkbox-card-content-gap",
   "--bh-checkbox-card-text-gap",
+  "--bh-checkbox-field-gap",
+  "--bh-checkbox-field-content-gap",
   "--bh-interactive-checkbox-default",
   "--bh-interactive-checkbox-hover",
   "--bh-border-input",

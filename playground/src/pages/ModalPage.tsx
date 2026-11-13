@@ -6,11 +6,15 @@ import {
   ModalActions,
   ModalBody,
   ModalDivider,
+  ModalFeaturedIcon,
   ModalFooter,
   ModalFooterCheckbox,
   ModalHeader,
   ModalHeaderIcon,
   ModalSurface,
+  type ModalFeaturedIconTone,
+  type ModalFooterLayout,
+  type ModalHeaderLayout,
 } from "@/components/ui/modal"
 import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
 import { type Direction } from "./shared/inspector"
@@ -64,6 +68,41 @@ const noIconCode = `<Modal
   showIcon={false}
   size="default"
   title="Rename workspace"
+/>`
+
+const featuredIconCode = `<div className="grid gap-6">
+  <Modal
+    description="Your changes are live for every team member."
+    headerLayout="stacked"
+    iconTone="success"
+    open
+    showCheckbox={false}
+    title="Workspace updated"
+  />
+  <ConfirmModal
+    confirmLabel="Delete project"
+    description="This cannot be undone. Linked automations will stop running."
+    headerLayout="centered"
+    intent="danger"
+    open
+    title="Delete project"
+  />
+</div>
+
+// Composed: <ModalHeader layout="stacked"><ModalFeaturedIcon tone="success" /><ModalTitle>…</ModalTitle></ModalHeader>`
+
+const footerLayoutsCode = `<Modal footerLayout="stretch" showCheckbox={false} title="Stretched actions" open />
+<Modal footerLayout="vertical" showCheckbox={false} title="Stacked actions" open />
+<Modal
+  footer={
+    <ModalFooter layout="center">
+      <ModalActions>
+        <ModalActionButton>Got it</ModalActionButton>
+      </ModalActions>
+    </ModalFooter>
+  }
+  title="One centered action"
+  open
 />`
 
 const confirmCode = `<ConfirmModal
@@ -178,6 +217,47 @@ const modalAlternatives: DocAlternative[] = [
         size="default"
         title="Rename workspace"
       />
+    ),
+  },
+  {
+    id: "featured-icon",
+    title: "Featured icon header",
+    description:
+      "`headerLayout=\"stacked\"` puts a 48px featured icon (status-tinted subtle fill, 24px glyph) above a full-width title, and `centered` centers both. `iconTone` picks default, brand, success, info, warning, or danger; ConfirmModal defaults it to its intent. The close button pins to the top corner. Headers stay inline unless you opt in.",
+    code: featuredIconCode,
+    children: (
+      <div className="grid w-full gap-6">
+        <ModalPreviewSurface
+          description="Your changes are live for every team member."
+          headerLayout="stacked"
+          iconTone="success"
+          showCheckbox={false}
+          size="sm"
+          title="Workspace updated"
+        />
+        <ModalPreviewSurface
+          description="This cannot be undone. Linked automations will stop running."
+          headerLayout="centered"
+          iconTone="danger"
+          showCheckbox={false}
+          size="sm"
+          title="Delete project"
+        />
+      </div>
+    ),
+  },
+  {
+    id: "footer-layouts",
+    title: "Footer layouts",
+    description:
+      "`ModalFooter layout` (or `footerLayout` on Modal and ConfirmModal) follows the Figma footer types: `basic` end-aligns the actions, `stretch` splits the row between them 12 apart, `vertical` stacks full-width buttons, and `center` centers a single 200px action.",
+    code: footerLayoutsCode,
+    children: (
+      <div className="grid w-full gap-6">
+        <ModalPreviewSurface footerLayout="stretch" showCheckbox={false} size="sm" title="Stretched actions" />
+        <ModalPreviewSurface footerLayout="vertical" showCheckbox={false} size="sm" title="Stacked actions" />
+        <ModalPreviewSurface footerLayout="center" showCheckbox={false} singleAction size="sm" title="One centered action" />
+      </div>
     ),
   },
   {
@@ -344,15 +424,23 @@ function getConfirmPreviewButtonVariant(intent: ModalIntent) {
 function ModalPreviewSurface({
   description,
   dir = "ltr",
+  footerLayout = "basic",
+  headerLayout = "inline",
+  iconTone = "default",
   showCheckbox = true,
   showDivider = true,
   showIcon = true,
+  singleAction = false,
   size = "sm",
   title,
 }: {
   description?: React.ReactNode
   dir?: ModalDirection
+  footerLayout?: ModalFooterLayout
+  headerLayout?: ModalHeaderLayout
+  iconTone?: ModalFeaturedIconTone
   showCheckbox?: boolean
+  singleAction?: boolean
   showDivider?: boolean
   showIcon?: boolean
   size?: ModalSize
@@ -372,9 +460,16 @@ function ModalPreviewSurface({
 
   return (
     <ModalSurface dir={dir} size={size}>
-      <ModalHeader>
-        {showIcon ? <ModalHeaderIcon /> : null}
+      <ModalHeader layout={headerLayout}>
+        {showIcon ? (
+          headerLayout === "inline" ? (
+            <ModalHeaderIcon />
+          ) : (
+            <ModalFeaturedIcon tone={iconTone} />
+          )
+        ) : null}
         <h3
+          data-slot="modal-title"
           dir="auto"
           className="min-w-0 flex-1 text-start text-[length:var(--bh-text-heading-sm-semibold-font-size)] font-[var(--bh-text-heading-sm-semibold-font-weight)] leading-[var(--bh-text-heading-sm-semibold-line-height)] tracking-[var(--bh-text-heading-sm-semibold-letter-spacing)] text-[var(--bh-content-default)]"
         >
@@ -382,6 +477,7 @@ function ModalPreviewSurface({
         </h3>
         <button
           aria-label="Close modal"
+          data-slot="modal-close"
           className="absolute end-[var(--bh-space-3xl-16)] top-1/2 inline-flex size-[var(--bh-space-6xl-32)] -translate-y-1/2 items-center justify-center rounded-[var(--bh-radius-full)] border-0 bg-transparent p-0 text-[var(--bh-content-subtle)]"
           type="button"
         >
@@ -401,7 +497,7 @@ function ModalPreviewSurface({
         </p>
       </ModalBody>
       {showDivider ? <ModalDivider /> : null}
-      <ModalFooter>
+      <ModalFooter layout={footerLayout}>
         {showCheckbox ? (
           <ModalFooterCheckbox
             label={
@@ -412,9 +508,11 @@ function ModalPreviewSurface({
           />
         ) : null}
         <ModalActions>
-          <ModalActionButton variant="soft">
-            {isRtl ? "انقر هنا" : "Action"}
-          </ModalActionButton>
+          {singleAction ? null : (
+            <ModalActionButton variant="soft">
+              {isRtl ? "انقر هنا" : "Action"}
+            </ModalActionButton>
+          )}
           <ModalActionButton>
             {isRtl ? "انقر هنا" : "Action"}
           </ModalActionButton>

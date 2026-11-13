@@ -1,15 +1,20 @@
 {
-  "description": "Radix Select-backed field and menu primitives with semantic control density, default and soft trigger styles, error/filled/disabled states, checkbox and check selection, and rich item media.",
+  "description": "Radix Select-backed field and menu primitives with semantic control density, default and soft trigger styles, error/filled/disabled states, checkbox and check selection, rich item media, and multi-select and tags triggers for picking several values.",
   "dependencies": {
+    "@radix-ui/react-popover": "^1.1.19",
     "@radix-ui/react-select": "^2.3.0",
     "class-variance-authority": "^0.7.1",
     "lucide-react": "^1.17.0"
   },
+  "registryDependencies": [
+    "tag"
+  ],
   "parts": [
     "Select",
     "SelectRoot",
     "SelectLabel",
     "SelectTrigger",
+    "SelectMultiTrigger",
     "SelectHelperText",
     "SelectMenu",
     "SelectMenuItem",
@@ -44,6 +49,7 @@
         "SelectLabel",
         "SelectMenu",
         "SelectMenuItem",
+        "SelectMultiTrigger",
         "SelectRoot",
         "SelectTrigger",
         "selectMenu",
@@ -103,6 +109,51 @@
       "type": "React.ComponentProps<\"button\">",
       "default": null,
       "description": "Forwards advanced trigger attributes and is spread last, so matching attributes override the top-level trigger defaults."
+    },
+    "multiple": {
+      "type": "boolean",
+      "default": false,
+      "description": "Picks several values. The trigger becomes a role=\"combobox\" field, the menu is an aria-multiselectable listbox that stays open while you pick, and items default to the leading checkbox."
+    },
+    "triggerType": {
+      "type": "\"default\" | \"multi-select\" | \"tags\"",
+      "default": "default",
+      "description": "Figma Select Type. multi-select lists the picked labels on one truncated, comma-separated line; tags shows each value as an xs Tag with a remove button inside the trigger and wraps when they don't fit. Either one makes the Select multiple."
+    },
+    "values": {
+      "type": "string[]",
+      "default": null,
+      "description": "Controlled values of a multiple Select."
+    },
+    "defaultValues": {
+      "type": "string[]",
+      "default": null,
+      "description": "Initial values of an uncontrolled multiple Select."
+    },
+    "onValuesChange": {
+      "type": "(values: string[]) => void",
+      "default": null,
+      "description": "Called with the full array of values whenever an item is toggled, a tag is removed, or Backspace removes the last tag."
+    },
+    "maxTags": {
+      "type": "number",
+      "default": null,
+      "description": "Tags trigger only: shows this many tags and folds the rest into a \"+N\" tag instead of wrapping."
+    },
+    "tagRemoveLabel": {
+      "type": "(label: string) => string",
+      "default": "label => `Remove ${label}`",
+      "description": "Accessible name of each tag's remove button; pass a translated string for RTL or localized fields."
+    },
+    "name": {
+      "type": "string",
+      "default": null,
+      "description": "Form field name. A single Select forwards it to Radix; a multiple Select submits one hidden input per value."
+    },
+    "value": {
+      "type": "React.ReactNode",
+      "default": null,
+      "description": "Display node in the trigger. In a multiple Select it replaces the comma-separated label summary, for example \"3 selected\"."
     }
   },
   "defaults": {
@@ -111,7 +162,8 @@
     "sizes": "lg",
     "states": "default",
     "itemTypes": "default",
-    "selectionTypes": "default"
+    "selectionTypes": "default",
+    "types": "default"
   },
   "densities": [
     "compact",
@@ -144,6 +196,23 @@
   "selectionTypes": [
     "default",
     "checkbox"
+  ],
+  "types": [
+    "default",
+    "multi-select",
+    "tags"
+  ],
+  "features": [
+    "single selection",
+    "multiple selection",
+    "multi-select summary trigger",
+    "tags trigger",
+    "removable tags",
+    "checkbox selection",
+    "controlled value",
+    "controlled open state",
+    "keyboard navigation",
+    "form submission"
   ],
   "recommendedFor": [
     "Bounded option sets where the complete list is available in a menu",
@@ -202,7 +271,6 @@
     "--bh-content-muted",
     "--bh-content-subtle",
     "--bh-font-weight-semibold",
-    "--bh-icon-size-default",
     "--bh-icon-stroke-200",
     "--bh-icon-stroke-220",
     "--bh-interactive-checkbox-content",
@@ -224,15 +292,18 @@
     "--bh-select-item-content-padding",
     "--bh-select-item-gap",
     "--bh-select-item-hover-bg",
+    "--bh-select-item-icon-size",
     "--bh-select-item-min-height",
     "--bh-select-item-padding-x",
     "--bh-select-item-radius",
     "--bh-select-item-selected-padding-end",
     "--bh-select-item-value-padding-x",
     "--bh-select-label-gap",
+    "--bh-select-leading-icon-color",
     "--bh-select-media-inset",
     "--bh-select-menu-bg",
     "--bh-select-menu-list-gap",
+    "--bh-select-menu-max-height",
     "--bh-select-menu-offset",
     "--bh-select-menu-padding-y",
     "--bh-select-menu-radius",
@@ -243,15 +314,21 @@
     "--bh-select-payment-radius",
     "--bh-select-payment-width",
     "--bh-select-status-dot-size",
+    "--bh-select-tags-gap",
+    "--bh-select-tags-padding-x",
     "--bh-select-trigger-bg",
     "--bh-select-trigger-bg-disabled",
     "--bh-select-trigger-bg-soft",
+    "--bh-select-trigger-bg-soft-disabled",
     "--bh-select-trigger-border",
     "--bh-select-trigger-border-current",
     "--bh-select-trigger-border-disabled",
     "--bh-select-trigger-border-error",
     "--bh-select-trigger-border-focus",
     "--bh-select-trigger-gap",
+    "--bh-select-trigger-height-comfortable",
+    "--bh-select-trigger-height-lg",
+    "--bh-select-trigger-height-md",
     "--bh-select-trigger-icon-color",
     "--bh-select-trigger-padding-x",
     "--bh-select-trigger-padding-y-comfortable",

@@ -7,9 +7,29 @@
     },
     "--bh-tag-focus-ring-inset": {
       "type": "string",
-      "value": "calc(var(--bh-space-xxxs-1) * -1)"
+      "value": "calc((var(--bh-tag-focus-ring-width) + var(--bh-border-width-default)) * -1)"
     },
     "--bh-tag-focus-ring-width": {
+      "type": "alias",
+      "value": "calc(var(--bh-border-width-strong) + var(--bh-border-width-default))"
+    },
+    "--bh-tag-icon-size": {
+      "type": "alias",
+      "value": "var(--bh-icon-size-default)"
+    },
+    "--bh-tag-icon-size-xs": {
+      "type": "alias",
+      "value": "var(--bh-space-2xl-14)"
+    },
+    "--bh-tag-media-size": {
+      "type": "alias",
+      "value": "var(--bh-icon-slot-size-default)"
+    },
+    "--bh-tag-media-size-xs": {
+      "type": "alias",
+      "value": "var(--bh-space-3xl-16)"
+    },
+    "--bh-tag-xs-media-padding-x": {
       "type": "alias",
       "value": "var(--bh-space-xs-4)"
     }

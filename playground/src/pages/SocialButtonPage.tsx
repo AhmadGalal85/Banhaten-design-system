@@ -280,7 +280,7 @@ const socialButtonAlternatives: DocAlternative[] = [
                 </p>
               </div>
               <p className="text-xs text-muted-foreground">
-                {platform.width.ltr}px
+                Hugs its label ({platform.width.ltr}px in Figma)
               </p>
             </div>
 
@@ -357,7 +357,7 @@ const socialButtonAlternatives: DocAlternative[] = [
                 <div className="flex min-h-12 flex-col justify-center rounded-md bg-background px-3 py-2">
                   <p className="font-medium">{platform.label}</p>
                   <p className="text-xs text-muted-foreground">
-                    {platform.width.ltr}px / {platform.width.rtl}px RTL
+                    Hugs its label ({platform.width.ltr}px in Figma)
                   </p>
                 </div>
                 <SocialButtonCell>

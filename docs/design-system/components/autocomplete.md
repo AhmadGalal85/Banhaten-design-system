@@ -34,7 +34,7 @@ The implementation is intentionally composed from existing Banhaten primitives: 
 
 - Use autocomplete for known option sets that benefit from search.
 - Use `Select` when the option set is short and browsing is faster than typing.
-- Use `selectionMode="multiple"` when selected options need removable chips; chips render with `Tag`.
+- Use `selectionMode="multiple"` when selected options need removable chips; chips render with the xs `Tag` (24px) at every field size, as in the library Input Tags. Pass `tagSize` to change it. For a bounded list without search, use Select with `triggerType="tags"`, which keeps the tags inside the field.
 - Keep async fetching, debouncing, and remote loading in product code by controlling `inputValue`, `open`, and `options`.
 - Keep option labels concise. Use `addonText` for secondary metadata.
 

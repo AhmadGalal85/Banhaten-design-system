@@ -75,6 +75,11 @@
       "description": "Deprecated compatibility alias for showInfo.",
       "deprecated": true
     },
+    "hasLabelInformationIcon": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows the library label's 16px information icon after the label and optional text, matching Select and Textarea labels."
+    },
     "isRequired": {
       "type": "boolean",
       "default": false,
@@ -194,6 +199,7 @@
     "--bh-content-subtle",
     "--bh-control-md",
     "--bh-icon-stroke-225",
+    "--bh-input-addon-padding-x",
     "--bh-input-border",
     "--bh-input-chevron-size",
     "--bh-input-comfortable-height",
@@ -212,6 +218,7 @@
     "--bh-input-md-padding-x",
     "--bh-input-radius",
     "--bh-input-segment-gap",
+    "--bh-input-segment-label-padding-x",
     "--bh-input-segment-padding-x",
     "--bh-input-stepper-icon-size",
     "--bh-input-stepper-width",

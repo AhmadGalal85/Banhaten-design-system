@@ -16,20 +16,20 @@ import { cn } from "@/lib/utils"
 
 const avatarSizeVariants = {
   "2xs":
-    "[--bh-avatar-size:var(--bh-avatar-size-2xs)] [--bh-avatar-fallback-size:var(--bh-avatar-fallback-font-size-2xs)] [--bh-avatar-icon-size:var(--bh-avatar-icon-size-2xs)] [--bh-avatar-icon-slot-size:var(--bh-avatar-icon-size)]",
-  xs: "[--bh-avatar-size:var(--bh-avatar-size-xs)] [--bh-avatar-fallback-size:var(--bh-avatar-fallback-font-size-xs)] [--bh-avatar-icon-size:var(--bh-avatar-icon-size-xs)] [--bh-avatar-icon-slot-size:var(--bh-avatar-icon-size)]",
-  sm: "[--bh-avatar-size:var(--bh-avatar-size-sm)] [--bh-avatar-fallback-size:var(--bh-avatar-fallback-font-size-sm)] [--bh-avatar-icon-size:var(--bh-avatar-icon-size-sm)] [--bh-avatar-icon-slot-size:var(--bh-avatar-icon-size)]",
-  md: "[--bh-avatar-size:var(--bh-avatar-size-md)] [--bh-avatar-fallback-size:var(--bh-avatar-fallback-font-size-md)] [--bh-avatar-icon-size:var(--bh-avatar-icon-size-md)] [--bh-avatar-icon-slot-size:var(--bh-icon-slot-size-default)]",
-  lg: "[--bh-avatar-size:var(--bh-avatar-size-lg)] [--bh-avatar-fallback-size:var(--bh-avatar-fallback-font-size-lg)] [--bh-avatar-icon-size:var(--bh-avatar-icon-size-lg)] [--bh-avatar-icon-slot-size:var(--bh-icon-slot-size-default)]",
+    "[--bh-avatar-size:var(--bh-avatar-size-2xs)] [--bh-avatar-fallback-size:var(--bh-avatar-fallback-font-size-2xs)] [--bh-avatar-icon-size:var(--bh-avatar-icon-size-2xs)] [--bh-avatar-icon-slot-size:var(--bh-avatar-icon-size)] [--bh-avatar-group-overlap:var(--bh-avatar-group-overlap-sm)] [--bh-avatar-group-ring:var(--bh-avatar-group-ring-thin)] [--bh-avatar-rounded-radius:var(--bh-avatar-radius-rounded-sm)]",
+  xs: "[--bh-avatar-size:var(--bh-avatar-size-xs)] [--bh-avatar-fallback-size:var(--bh-avatar-fallback-font-size-xs)] [--bh-avatar-icon-size:var(--bh-avatar-icon-size-xs)] [--bh-avatar-icon-slot-size:var(--bh-avatar-icon-size)] [--bh-avatar-group-overlap:var(--bh-avatar-group-overlap-sm)] [--bh-avatar-group-ring:var(--bh-avatar-group-ring-thin)] [--bh-avatar-rounded-radius:var(--bh-avatar-radius-rounded-sm)]",
+  sm: "[--bh-avatar-size:var(--bh-avatar-size-sm)] [--bh-avatar-fallback-size:var(--bh-avatar-fallback-font-size-sm)] [--bh-avatar-icon-size:var(--bh-avatar-icon-size-sm)] [--bh-avatar-icon-slot-size:var(--bh-avatar-icon-size)] [--bh-avatar-group-overlap:var(--bh-avatar-group-overlap-sm)] [--bh-avatar-group-ring:var(--bh-avatar-group-ring-thin)] [--bh-avatar-rounded-radius:var(--bh-avatar-radius-rounded-sm)]",
+  md: "[--bh-avatar-size:var(--bh-avatar-size-md)] [--bh-avatar-fallback-size:var(--bh-avatar-fallback-font-size-md)] [--bh-avatar-icon-size:var(--bh-avatar-icon-size-md)] [--bh-avatar-icon-slot-size:var(--bh-icon-slot-size-default)] [--bh-avatar-group-overlap:var(--bh-avatar-group-overlap-md)] [--bh-avatar-group-ring:var(--bh-avatar-group-ring-default)] [--bh-avatar-rounded-radius:var(--bh-avatar-radius-rounded-md)]",
+  lg: "[--bh-avatar-size:var(--bh-avatar-size-lg)] [--bh-avatar-fallback-size:var(--bh-avatar-fallback-font-size-lg)] [--bh-avatar-icon-size:var(--bh-avatar-icon-size-lg)] [--bh-avatar-icon-slot-size:var(--bh-icon-slot-size-default)] [--bh-avatar-group-overlap:var(--bh-avatar-group-overlap-md)] [--bh-avatar-group-ring:var(--bh-avatar-group-ring-default)] [--bh-avatar-rounded-radius:var(--bh-avatar-radius-rounded-md)]",
   default:
-    "[--bh-avatar-size:var(--bh-avatar-size-xl)] [--bh-avatar-fallback-size:var(--bh-avatar-fallback-font-size-xl)] [--bh-avatar-icon-size:var(--bh-avatar-icon-size-xl)] [--bh-avatar-icon-slot-size:var(--bh-avatar-icon-size)]",
-  xl: "[--bh-avatar-size:var(--bh-avatar-size-xl)] [--bh-avatar-fallback-size:var(--bh-avatar-fallback-font-size-xl)] [--bh-avatar-icon-size:var(--bh-avatar-icon-size-xl)] [--bh-avatar-icon-slot-size:var(--bh-avatar-icon-size)]",
+    "[--bh-avatar-size:var(--bh-avatar-size-xl)] [--bh-avatar-fallback-size:var(--bh-avatar-fallback-font-size-xl)] [--bh-avatar-icon-size:var(--bh-avatar-icon-size-xl)] [--bh-avatar-icon-slot-size:var(--bh-avatar-icon-size)] [--bh-avatar-group-overlap:var(--bh-avatar-group-overlap-lg)] [--bh-avatar-group-ring:var(--bh-avatar-group-ring-default)] [--bh-avatar-rounded-radius:var(--bh-avatar-radius-rounded-md)]",
+  xl: "[--bh-avatar-size:var(--bh-avatar-size-xl)] [--bh-avatar-fallback-size:var(--bh-avatar-fallback-font-size-xl)] [--bh-avatar-icon-size:var(--bh-avatar-icon-size-xl)] [--bh-avatar-icon-slot-size:var(--bh-avatar-icon-size)] [--bh-avatar-group-overlap:var(--bh-avatar-group-overlap-lg)] [--bh-avatar-group-ring:var(--bh-avatar-group-ring-default)] [--bh-avatar-rounded-radius:var(--bh-avatar-radius-rounded-md)]",
   "2xl":
-    "[--bh-avatar-size:var(--bh-avatar-size-2xl)] [--bh-avatar-fallback-size:var(--bh-avatar-fallback-font-size-2xl)] [--bh-avatar-icon-size:var(--bh-avatar-icon-size-2xl)] [--bh-avatar-icon-slot-size:var(--bh-avatar-icon-size)]",
+    "[--bh-avatar-size:var(--bh-avatar-size-2xl)] [--bh-avatar-fallback-size:var(--bh-avatar-fallback-font-size-2xl)] [--bh-avatar-icon-size:var(--bh-avatar-icon-size-2xl)] [--bh-avatar-icon-slot-size:var(--bh-avatar-icon-size)] [--bh-avatar-group-overlap:var(--bh-avatar-group-overlap-lg)] [--bh-avatar-group-ring:var(--bh-avatar-group-ring-default)] [--bh-avatar-rounded-radius:var(--bh-avatar-radius-rounded-md)]",
   "3xl":
-    "[--bh-avatar-size:var(--bh-avatar-size-3xl)] [--bh-avatar-fallback-size:var(--bh-avatar-fallback-font-size-3xl)] [--bh-avatar-icon-size:var(--bh-avatar-icon-size-3xl)] [--bh-avatar-icon-slot-size:var(--bh-avatar-icon-size)]",
+    "[--bh-avatar-size:var(--bh-avatar-size-3xl)] [--bh-avatar-fallback-size:var(--bh-avatar-fallback-font-size-3xl)] [--bh-avatar-icon-size:var(--bh-avatar-icon-size-3xl)] [--bh-avatar-icon-slot-size:var(--bh-avatar-icon-size)] [--bh-avatar-group-overlap:var(--bh-avatar-group-overlap-lg)] [--bh-avatar-group-ring:var(--bh-avatar-group-ring-default)] [--bh-avatar-rounded-radius:var(--bh-avatar-radius-rounded-md)]",
   "4xl":
-    "[--bh-avatar-size:var(--bh-avatar-size-4xl)] [--bh-avatar-fallback-size:var(--bh-avatar-fallback-font-size-4xl)] [--bh-avatar-icon-size:var(--bh-avatar-icon-size-4xl)] [--bh-avatar-icon-slot-size:var(--bh-avatar-icon-size)]",
+    "[--bh-avatar-size:var(--bh-avatar-size-4xl)] [--bh-avatar-fallback-size:var(--bh-avatar-fallback-font-size-4xl)] [--bh-avatar-icon-size:var(--bh-avatar-icon-size-4xl)] [--bh-avatar-icon-slot-size:var(--bh-avatar-icon-size)] [--bh-avatar-group-overlap:var(--bh-avatar-group-overlap-lg)] [--bh-avatar-group-ring:var(--bh-avatar-group-ring-default)] [--bh-avatar-rounded-radius:var(--bh-avatar-radius-rounded-lg)]",
 } as const
 
 type AvatarSize = keyof typeof avatarSizeVariants
@@ -113,7 +113,8 @@ const avatarVariants = cva(
       size: avatarSizeVariants,
       shape: {
         circular: "[--bh-avatar-radius:var(--bh-radius-full)]",
-        rounded: "[--bh-avatar-radius:var(--bh-radius-lg-8)]",
+        // Figma Avatar Rounded: 6 up to sm, 8 from md to 3xl, 10 at 4xl.
+        rounded: "[--bh-avatar-radius:var(--bh-avatar-rounded-radius,var(--bh-radius-lg-8))]",
       },
     },
     defaultVariants: {
@@ -252,7 +253,9 @@ function AvatarImage({
     <AvatarPrimitive.Image
       data-slot="avatar-image"
       className={cn(
-        "size-full rounded-[var(--bh-avatar-radius,var(--bh-radius-full))] object-cover",
+        // Figma Image Wrap: a 1px inside hairline so light photos keep an edge on white surfaces.
+        // An outline paints over the image; an inset shadow would sit under it.
+        "size-full rounded-[var(--bh-avatar-radius,var(--bh-radius-full))] object-cover outline-solid outline-[length:var(--bh-avatar-image-border-width)] -outline-offset-[var(--bh-avatar-image-border-width)] outline-[var(--bh-avatar-image-border)]",
         className
       )}
       {...props}
@@ -349,18 +352,57 @@ function AvatarBadge({
   )
 }
 
+type AvatarStatusSize = NonNullable<VariantProps<typeof avatarStatusVariants>["size"]>
+type AvatarActionSize = NonNullable<VariantProps<typeof avatarActionVariants>["size"]>
+
+// Figma Avatar: each avatar size has its own Bottom (status) and Top (action)
+// badge size. Bottom 6/8/10/14/14/16/16/20/20, Top 10/12/14/16/16/18/20/24/24
+// from 2xs to 4xl. An explicit size prop still wins.
+const avatarStatusSizeFor: Record<AvatarSize, AvatarStatusSize> = {
+  "2xs": "tiny",
+  xs: "xsmall",
+  sm: "small",
+  md: "medium",
+  lg: "medium",
+  default: "large",
+  xl: "large",
+  "2xl": "large",
+  "3xl": "xlarge",
+  "4xl": "xlarge",
+}
+
+const avatarActionSizeFor: Record<AvatarSize, AvatarActionSize> = {
+  "2xs": "tiny",
+  xs: "xsmall",
+  sm: "small",
+  md: "medium",
+  lg: "medium",
+  default: "large",
+  xl: "large",
+  "2xl": "xlarge",
+  "3xl": "2xl",
+  "4xl": "2xl",
+}
+
 function AvatarStatus({
   className,
   size,
   status,
   ...props
 }: React.ComponentProps<"span"> & VariantProps<typeof avatarStatusVariants>) {
+  const avatarSize = React.useContext(AvatarSizeContext)
+  const resolvedSize =
+    size ?? (avatarSize ? avatarStatusSizeFor[avatarSize] : "medium")
+
   return (
     <span
       aria-hidden={props["aria-label"] ? undefined : true}
       data-slot="avatar-status"
+      data-size={resolvedSize}
       data-status={status ?? "available"}
-      className={cn(avatarStatusVariants({ size, status, className }))}
+      className={cn(
+        avatarStatusVariants({ size: resolvedSize, status, className })
+      )}
       {...props}
     >
       {status === "blocked" ? (
@@ -381,14 +423,20 @@ function AvatarAction({
   type,
   ...props
 }: React.ComponentProps<"span"> & VariantProps<typeof avatarActionVariants>) {
+  const avatarSize = React.useContext(AvatarSizeContext)
   const resolvedType = type ?? "custom"
+  const resolvedSize =
+    size ?? (avatarSize ? avatarActionSizeFor[avatarSize] : "medium")
 
   return (
     <span
       aria-hidden={props["aria-label"] ? undefined : true}
       data-slot="avatar-action"
+      data-size={resolvedSize}
       data-type={resolvedType}
-      className={cn(avatarActionVariants({ size, type, className }))}
+      className={cn(
+        avatarActionVariants({ size: resolvedSize, type, className })
+      )}
       {...props}
     >
       {children ?? <AvatarActionIcon type={resolvedType} />}
@@ -401,12 +449,25 @@ function AvatarGroup({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="avatar-group"
       className={cn(
-        "flex items-center [&_[data-slot=avatar]]:-ms-[var(--bh-space-md-8)] [&_[data-slot=avatar]]:ring-[var(--bh-space-xxs-2)] [&_[data-slot=avatar]]:ring-[var(--bh-bg-default)] [&_[data-slot=avatar]:first-child]:ms-[var(--bh-space-none)]",
+        "flex items-center [&_[data-slot=avatar]]:-ms-[var(--bh-avatar-group-overlap)] [&_[data-slot=avatar]]:ring-[length:var(--bh-avatar-group-ring)] [&_[data-slot=avatar]]:ring-[var(--bh-bg-default)] [&_[data-slot=avatar]:first-child]:ms-[var(--bh-space-none)]",
         className
       )}
       {...props}
     />
   )
+}
+
+// Figma Avatar group stacked 1.2: the count is medium weight, body-2xs (12/16)
+// on 32-36px avatars and body-sm (14/20) on 40px; larger stacks keep the
+// initials size.
+const avatarGroupCountText: Partial<Record<AvatarSize, string>> = {
+  md: "text-[length:var(--bh-text-body-2xs-medium-font-size)]",
+  lg: "text-[length:var(--bh-text-body-2xs-medium-font-size)]",
+  default: "text-[length:var(--bh-text-body-sm-medium-font-size)]",
+  xl: "text-[length:var(--bh-text-body-sm-medium-font-size)]",
+  "2xl": "text-[length:var(--bh-avatar-fallback-size)]",
+  "3xl": "text-[length:var(--bh-avatar-fallback-size)]",
+  "4xl": "text-[length:var(--bh-avatar-fallback-size)]",
 }
 
 function AvatarGroupCount({
@@ -440,7 +501,8 @@ function AvatarGroupCount({
       data-placement="inside"
       className={cn(
         avatarVariants({ size }),
-        "-ms-[var(--bh-space-md-8)] bg-[var(--bh-bg-dim)] text-[length:var(--bh-avatar-fallback-size,var(--bh-text-body-sm-medium-font-size))] font-[var(--bh-font-weight-semibold)] leading-none text-[var(--bh-content-default)] ring-[var(--bh-space-xxs-2)] ring-[var(--bh-bg-default)]",
+        "-ms-[var(--bh-avatar-group-overlap)] bg-[var(--bh-bg-dim)] font-[var(--bh-font-weight-medium)] leading-none text-[var(--bh-content-default)] ring-[length:var(--bh-avatar-group-ring)] ring-[var(--bh-bg-default)]",
+        avatarGroupCountText[size ?? "default"],
         className
       )}
       {...props}

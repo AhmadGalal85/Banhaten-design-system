@@ -24,10 +24,14 @@ The implementation follows the Figma progress components at `Design system 3.0 C
 | --- | --- |
 | `size` | `lg`, `sm` |
 | `labelPosition` | `top`, `bottom`, `none`, `inline` |
+| `tone` | `default`, `green`, `golden`, `amber`, `red`, `purple`, `sky`, `neutral` (fill color; default is the brand indicator) |
 | `value` | number clamped between `min` and `max` |
 | `showIndicator` | `boolean` |
 | `showInfo` | `boolean` |
-| `showSpinner` | `boolean` |
+| `showSpinner` | `boolean` (same as `status="loading"`) |
+| `status` | `loading`, `completed`, `error`: the icon after the indicator text, matching the library _Progress Indicator types |
+| `statusIcon` | custom icon after the indicator text (library Custom icon type); overrides the status icon |
+| `helperTone` | `default`, `danger`; defaults to `danger` when `status="error"` |
 
 ## Tokens
 
@@ -35,12 +39,15 @@ Progress uses existing Banhaten tokens only:
 
 | Part | Token |
 | --- | --- |
-| Fill | `--bh-interactive-indicator-default` |
+| Fill | `--bh-interactive-indicator-default` (`tone="default"`) |
+| Tone fills | `--bh-bg-success-default` (green), `--bh-bg-accent-golden-default`, `--bh-bg-accent-amber-default`, `--bh-bg-danger-default` (red), `--bh-bg-accent-purple-default`, `--bh-bg-accent-sky-base`, `--bh-bg-neutral-default` |
 | Track | `--bh-bg-neutral-soft` |
 | Radius | `--bh-radius-full` |
 | Label | `--bh-text-body-xs-medium-*`, `--bh-content-default` |
 | Optional and indicator | `--bh-text-body-xs-regular-*`, `--bh-text-body-2xs-regular-*`, `--bh-content-subtle` |
 | Track height | `--bh-space-md-8`, `--bh-space-xs-4` |
+| Status icons | `--bh-content-muted` (loading, custom), `--bh-content-success-default` (completed), `--bh-content-danger-default` (error) |
+| Danger helper text | `--bh-content-danger-default` |
 
 ## RTL
 
@@ -82,11 +89,12 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 
 | Field | Values |
 | --- | --- |
-| `supportedExports` | `components/progress.tsx: Progress, progressTrackVariants, progressVariants` |
+| `supportedExports` | `components/progress.tsx: Progress, progressFillVariants, progressTrackVariants, progressVariants` |
 | `parts` | `Progress` |
 | `registryDependencies` | None |
-| `features` | `progressbar semantics`, `helper text`, `optional label text`, `info icon`, `spinner indicator`, `logical start fill` |
+| `features` | `progressbar semantics`, `helper text`, `optional label text`, `info icon`, `spinner indicator`, `logical start fill`, `tone fills`, `status icons`, `danger helper text` |
 | `labelPositions` | `top`, `bottom`, `none`, `inline` |
 | `sizes` | `sm`, `lg` |
-| `tokens` | `--bh-bg-neutral-soft`, `--bh-content-default`, `--bh-content-muted`, `--bh-content-subtle`, `--bh-interactive-indicator-default`, `--bh-progress-gap`, `--bh-progress-indicator-size`, `--bh-progress-track-height-current`, `--bh-radius-full`, `--bh-space-3xl-16`, `--bh-space-md-8`, `--bh-space-sm-6`, `--bh-space-xs-4`, `--bh-space-xxs-2`, `--bh-text-body-2xs-regular-font-size`, `--bh-text-body-2xs-regular-font-weight`, `--bh-text-body-2xs-regular-letter-spacing`, `--bh-text-body-2xs-regular-line-height`, `--bh-text-body-xs-medium-font-size`, `--bh-text-body-xs-medium-font-weight`, `--bh-text-body-xs-medium-letter-spacing`, `--bh-text-body-xs-medium-line-height`, `--bh-text-body-xs-regular-font-size`, `--bh-text-body-xs-regular-font-weight`, `--bh-text-body-xs-regular-letter-spacing`, `--bh-text-body-xs-regular-line-height` |
+| `tokens` | `--bh-bg-accent-amber-default`, `--bh-bg-accent-golden-default`, `--bh-bg-accent-purple-default`, `--bh-bg-accent-sky-base`, `--bh-bg-danger-default`, `--bh-bg-neutral-default`, `--bh-bg-neutral-soft`, `--bh-bg-success-default`, `--bh-content-danger-default`, `--bh-content-default`, `--bh-content-muted`, `--bh-content-subtle`, `--bh-content-success-default`, `--bh-interactive-indicator-default`, `--bh-progress-gap`, `--bh-progress-indicator-size`, `--bh-progress-track-height-current`, `--bh-radius-full`, `--bh-space-3xl-16`, `--bh-space-md-8`, `--bh-space-sm-6`, `--bh-space-xs-4`, `--bh-space-xxs-2`, `--bh-text-body-2xs-regular-font-size`, `--bh-text-body-2xs-regular-font-weight`, `--bh-text-body-2xs-regular-letter-spacing`, `--bh-text-body-2xs-regular-line-height`, `--bh-text-body-xs-medium-font-size`, `--bh-text-body-xs-medium-font-weight`, `--bh-text-body-xs-medium-letter-spacing`, `--bh-text-body-xs-medium-line-height`, `--bh-text-body-xs-regular-font-size`, `--bh-text-body-xs-regular-font-weight`, `--bh-text-body-xs-regular-letter-spacing`, `--bh-text-body-xs-regular-line-height` |
+| `tones` | `default`, `green`, `golden`, `amber`, `red`, `purple`, `sky`, `neutral` |
 <!-- registry-contract:end -->

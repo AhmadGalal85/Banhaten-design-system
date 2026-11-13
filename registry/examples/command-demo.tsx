@@ -1,8 +1,16 @@
-import { FileTextIcon, SettingsIcon, UserIcon } from "lucide-react"
+import {
+  ArrowUpDownIcon,
+  CornerDownLeftIcon,
+  FileTextIcon,
+  SettingsIcon,
+  UserIcon,
+} from "lucide-react"
 
 import {
   Command,
   CommandEmpty,
+  CommandFooter,
+  CommandFooterHint,
   CommandGroup,
   CommandInput,
   CommandItem,
@@ -14,29 +22,42 @@ import {
 export function CommandDemo() {
   return (
     <Command>
-      <CommandInput />
+      <CommandInput shortcut="⌘K" />
       <CommandList>
-        <CommandEmpty>No results found.</CommandEmpty>
+        <CommandEmpty
+          description="Try using different keywords"
+          icon
+          title="No results found"
+        />
         <CommandGroup heading="Pages">
-          <CommandItem value="profile">
-            <UserIcon className="size-[var(--bh-space-3xl-16)]" />
+          <CommandItem
+            description="Name, photo, and contact details"
+            icon={<UserIcon />}
+            shortcut="⌘P"
+            value="profile"
+          >
             Profile
-            <CommandShortcut>⌘P</CommandShortcut>
           </CommandItem>
-          <CommandItem value="docs">
-            <FileTextIcon className="size-[var(--bh-space-3xl-16)]" />
+          <CommandItem
+            description="Guides and API reference"
+            icon={<FileTextIcon />}
+            shortcut="⌘D"
+            value="docs"
+          >
             Docs
-            <CommandShortcut>⌘D</CommandShortcut>
           </CommandItem>
         </CommandGroup>
         <CommandSeparator />
         <CommandGroup heading="Actions">
-          <CommandItem value="settings">
-            <SettingsIcon className="size-[var(--bh-space-3xl-16)]" />
+          <CommandItem icon={<SettingsIcon />} value="settings">
             Settings
           </CommandItem>
         </CommandGroup>
       </CommandList>
+      <CommandFooter>
+        <CommandFooterHint icon={<ArrowUpDownIcon />}>Navigate</CommandFooterHint>
+        <CommandFooterHint icon={<CornerDownLeftIcon />}>Open</CommandFooterHint>
+      </CommandFooter>
     </Command>
   )
 }

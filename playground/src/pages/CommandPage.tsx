@@ -1,6 +1,8 @@
 import * as React from "react"
 import {
+  ArrowUpDownIcon,
   CalendarIcon,
+  CornerDownLeftIcon,
   FileTextIcon,
   SettingsIcon,
   UserIcon,
@@ -11,6 +13,8 @@ import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-pa
 import {
   Command,
   CommandEmpty,
+  CommandFooter,
+  CommandFooterHint,
   CommandGroup,
   CommandInput,
   CommandItem,
@@ -18,6 +22,23 @@ import {
   CommandSeparator,
   CommandShortcut,
 } from "@/components/ui/command"
+
+const footerCode = `import { ArrowUpDownIcon, CornerDownLeftIcon } from "lucide-react"
+
+<Command>
+  <CommandInput shortcut="⌘K" />
+  <CommandList>
+    <CommandEmpty>No results found.</CommandEmpty>
+    <CommandGroup heading="Pages">
+      <CommandItem value="profile">Profile</CommandItem>
+      <CommandItem value="docs">Docs</CommandItem>
+    </CommandGroup>
+  </CommandList>
+  <CommandFooter>
+    <CommandFooterHint icon={<ArrowUpDownIcon />}>Navigate</CommandFooterHint>
+    <CommandFooterHint icon={<CornerDownLeftIcon />}>Open</CommandFooterHint>
+  </CommandFooter>
+</Command>`
 
 const baseCode = `import {
   Command,
@@ -31,7 +52,7 @@ const baseCode = `import {
 export function CommandBase() {
   return (
     <Command>
-      <CommandInput />
+      <CommandInput shortcut="⌘K" />
       <CommandList>
         <CommandEmpty>No results found.</CommandEmpty>
         <CommandGroup heading="Pages">
@@ -76,25 +97,29 @@ const iconsCode = `import { CalendarIcon, FileTextIcon, SettingsIcon, UserIcon }
   <CommandList>
     <CommandEmpty>No results found.</CommandEmpty>
     <CommandGroup heading="Pages">
-      <CommandItem value="profile">
-        <UserIcon className="size-4" />
+      <CommandItem
+        description="Name, photo, and contact details"
+        icon={<UserIcon />}
+        shortcut="⌘P"
+        value="profile"
+      >
         Profile
-        <CommandShortcut>⌘P</CommandShortcut>
       </CommandItem>
-      <CommandItem value="docs">
-        <FileTextIcon className="size-4" />
+      <CommandItem
+        description="Guides and API reference"
+        icon={<FileTextIcon />}
+        shortcut="⌘D"
+        value="docs"
+      >
         Docs
-        <CommandShortcut>⌘D</CommandShortcut>
       </CommandItem>
     </CommandGroup>
     <CommandSeparator />
     <CommandGroup heading="Actions">
-      <CommandItem value="schedule">
-        <CalendarIcon className="size-4" />
+      <CommandItem icon={<CalendarIcon />} value="schedule">
         Schedule review
       </CommandItem>
-      <CommandItem value="settings">
-        <SettingsIcon className="size-4" />
+      <CommandItem icon={<SettingsIcon />} value="settings">
         Settings
       </CommandItem>
     </CommandGroup>
@@ -133,7 +158,11 @@ export function CommandEmptyExample() {
     <Command>
       <CommandInput onValueChange={setSearch} value={search} />
       <CommandList>
-        <CommandEmpty>No results found.</CommandEmpty>
+        <CommandEmpty
+          description="Try using different keywords"
+          icon
+          title="No results found"
+        />
         <CommandGroup heading="Pages">
           <CommandItem value="profile">Profile</CommandItem>
           <CommandItem value="docs">Docs</CommandItem>
@@ -181,25 +210,19 @@ const rtlCode = `<div dir="rtl">
     <CommandList>
       <CommandEmpty>لا توجد نتائج.</CommandEmpty>
       <CommandGroup heading="الصفحات">
-        <CommandItem value="profile-ar">
-          <UserIcon className="size-4" />
+        <CommandItem icon={<UserIcon />} shortcut="⌘P" value="profile-ar">
           الملف الشخصي
-          <CommandShortcut>⌘P</CommandShortcut>
         </CommandItem>
-        <CommandItem value="docs-ar">
-          <FileTextIcon className="size-4" />
+        <CommandItem icon={<FileTextIcon />} shortcut="⌘D" value="docs-ar">
           المستندات
-          <CommandShortcut>⌘D</CommandShortcut>
         </CommandItem>
       </CommandGroup>
       <CommandSeparator />
       <CommandGroup heading="الإجراءات">
-        <CommandItem value="members-ar">
-          <UsersIcon className="size-4" />
+        <CommandItem icon={<UsersIcon />} value="members-ar">
           الأعضاء
         </CommandItem>
-        <CommandItem value="settings-ar">
-          <SettingsIcon className="size-4" />
+        <CommandItem icon={<SettingsIcon />} value="settings-ar">
           الإعدادات
         </CommandItem>
       </CommandGroup>
@@ -216,7 +239,7 @@ export function CommandPage() {
       base={{
         children: (
           <Command>
-            <CommandInput />
+            <CommandInput shortcut="⌘K" />
             <CommandList>
               <CommandEmpty>No results found.</CommandEmpty>
               <CommandGroup heading="Pages">
@@ -244,6 +267,7 @@ export function CommandPage() {
               { id: "icon", label: "icon" },
               { id: "shortcut", label: "shortcut" },
               { id: "icon-shortcut", label: "icon + shortcut" },
+              { id: "icon-description", label: "icon + description" },
             ],
           },
           {
@@ -259,18 +283,28 @@ export function CommandPage() {
           <Command className="w-fit bg-transparent shadow-none">
             <CommandList className="max-h-none p-0">
               <CommandItem
+                description={
+                  selection.row === "icon-description"
+                    ? "Name, photo, and contact details"
+                    : undefined
+                }
                 disabled={selection.state === "disabled"}
+                icon={
+                  selection.row === "icon" ||
+                  selection.row === "icon-shortcut" ||
+                  selection.row === "icon-description" ? (
+                    <UserIcon data-anatomy-label="icon" />
+                  ) : undefined
+                }
+                shortcut={
+                  selection.row === "shortcut" ||
+                  selection.row === "icon-shortcut"
+                    ? "⌘P"
+                    : undefined
+                }
                 value="profile"
               >
-                {(selection.row === "icon" ||
-                  selection.row === "icon-shortcut") && (
-                  <UserIcon data-anatomy-label="icon" className="size-4" />
-                )}
                 Profile
-                {(selection.row === "shortcut" ||
-                  selection.row === "icon-shortcut") && (
-                  <CommandShortcut>⌘P</CommandShortcut>
-                )}
               </CommandItem>
             </CommandList>
           </Command>
@@ -317,9 +351,9 @@ const commandAlternatives: DocAlternative[] = [
   },
   {
     id: "icons",
-    title: "Leading icons",
+    title: "Icon tiles and descriptions",
     description:
-      "Icons are ordinary children: the row is a flex line with a token gap, so an icon, a label, and a shortcut all sit on the same baseline.",
+      "`icon` puts the glyph in a 32px soft tile, `description` adds a second line under the title, and `shortcut` pins a key chip to the inline-end edge.",
     code: iconsCode,
     children: (
       <Command>
@@ -327,25 +361,29 @@ const commandAlternatives: DocAlternative[] = [
         <CommandList>
           <CommandEmpty>No results found.</CommandEmpty>
           <CommandGroup heading="Pages">
-            <CommandItem value="profile">
-              <UserIcon className="size-4" />
+            <CommandItem
+              description="Name, photo, and contact details"
+              icon={<UserIcon />}
+              shortcut="⌘P"
+              value="profile"
+            >
               Profile
-              <CommandShortcut>⌘P</CommandShortcut>
             </CommandItem>
-            <CommandItem value="docs">
-              <FileTextIcon className="size-4" />
+            <CommandItem
+              description="Guides and API reference"
+              icon={<FileTextIcon />}
+              shortcut="⌘D"
+              value="docs"
+            >
               Docs
-              <CommandShortcut>⌘D</CommandShortcut>
             </CommandItem>
           </CommandGroup>
           <CommandSeparator />
           <CommandGroup heading="Actions">
-            <CommandItem value="schedule">
-              <CalendarIcon className="size-4" />
+            <CommandItem icon={<CalendarIcon />} value="schedule">
               Schedule review
             </CommandItem>
-            <CommandItem value="settings">
-              <SettingsIcon className="size-4" />
+            <CommandItem icon={<SettingsIcon />} value="settings">
               Settings
             </CommandItem>
           </CommandGroup>
@@ -379,9 +417,32 @@ const commandAlternatives: DocAlternative[] = [
     id: "empty",
     title: "Empty state",
     description:
-      "When the query matches nothing, CommandEmpty takes over the list area. The search here is held at a term no row matches.",
+      "When the query matches nothing, CommandEmpty takes over the list area with the Figma empty section: 80/20 padding around a centered column. `icon` (`true` for the search glyph) adds a 40px round tile, `title` a body-lg medium headline, and `description` a subtle line; plain children still render as before. The search here is held at a term no row matches.",
     code: emptyCode,
     children: <CommandEmptyExample />,
+  },
+  {
+    id: "footer",
+    title: "Footer hints",
+    description:
+      "CommandFooter is the Figma CommandBar footer: a 48px bar with 12 padding and a border-subtle top rule drawn inside, so it adds no height. Each CommandFooterHint pairs a 16px muted glyph with a body-sm subtle label, 16 apart; pass a Kbd as `icon` for key chips instead.",
+    code: footerCode,
+    children: (
+      <Command>
+        <CommandInput shortcut="⌘K" />
+        <CommandList>
+          <CommandEmpty>No results found.</CommandEmpty>
+          <CommandGroup heading="Pages">
+            <CommandItem value="profile">Profile</CommandItem>
+            <CommandItem value="docs">Docs</CommandItem>
+          </CommandGroup>
+        </CommandList>
+        <CommandFooter>
+          <CommandFooterHint icon={<ArrowUpDownIcon />}>Navigate</CommandFooterHint>
+          <CommandFooterHint icon={<CornerDownLeftIcon />}>Open</CommandFooterHint>
+        </CommandFooter>
+      </Command>
+    ),
   },
   {
     id: "keywords",
@@ -404,25 +465,19 @@ const commandAlternatives: DocAlternative[] = [
           <CommandList>
             <CommandEmpty>لا توجد نتائج.</CommandEmpty>
             <CommandGroup heading="الصفحات">
-              <CommandItem value="profile-ar">
-                <UserIcon className="size-4" />
+              <CommandItem icon={<UserIcon />} shortcut="⌘P" value="profile-ar">
                 الملف الشخصي
-                <CommandShortcut>⌘P</CommandShortcut>
               </CommandItem>
-              <CommandItem value="docs-ar">
-                <FileTextIcon className="size-4" />
+              <CommandItem icon={<FileTextIcon />} shortcut="⌘D" value="docs-ar">
                 المستندات
-                <CommandShortcut>⌘D</CommandShortcut>
               </CommandItem>
             </CommandGroup>
             <CommandSeparator />
             <CommandGroup heading="الإجراءات">
-              <CommandItem value="members-ar">
-                <UsersIcon className="size-4" />
+              <CommandItem icon={<UsersIcon />} value="members-ar">
                 الأعضاء
               </CommandItem>
-              <CommandItem value="settings-ar">
-                <SettingsIcon className="size-4" />
+              <CommandItem icon={<SettingsIcon />} value="settings-ar">
                 الإعدادات
               </CommandItem>
             </CommandGroup>
@@ -440,7 +495,11 @@ function CommandEmptyExample() {
     <Command>
       <CommandInput onValueChange={setSearch} value={search} />
       <CommandList>
-        <CommandEmpty>No results found.</CommandEmpty>
+        <CommandEmpty
+          description="Try using different keywords"
+          icon
+          title="No results found"
+        />
         <CommandGroup heading="Pages">
           <CommandItem value="profile">Profile</CommandItem>
           <CommandItem value="docs">Docs</CommandItem>

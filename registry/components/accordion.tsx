@@ -13,15 +13,18 @@ const accordionVariants = cva("w-full", {
       default:
         "[&>[data-slot=accordion-item]]:border-b-[var(--bh-space-xxxs-1)] [&>[data-slot=accordion-item]]:border-[var(--bh-border-subtle)] [&>[data-slot=accordion-item]:last-child]:border-b-0",
       bordered:
-        "rounded-[var(--bh-radius-md-6)] border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)] [&>[data-slot=accordion-item]]:border-b-[var(--bh-space-xxxs-1)] [&>[data-slot=accordion-item]]:border-[var(--bh-border-subtle)] [&>[data-slot=accordion-item]:last-child]:border-b-0 [&_[data-slot=accordion-content]>div]:px-[var(--bh-space-3xl-16)] [&_[data-slot=accordion-trigger]]:px-[var(--bh-space-3xl-16)]",
+        "rounded-[var(--bh-radius-md-6)] border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)] [&>[data-slot=accordion-item]]:border-b-[var(--bh-space-xxxs-1)] [&>[data-slot=accordion-item]]:border-[var(--bh-border-subtle)] [&>[data-slot=accordion-item]:last-child]:border-b-0",
       cards:
-        "flex flex-col gap-[var(--bh-space-md-8)] [&>[data-slot=accordion-item]]:rounded-[var(--bh-radius-md-6)] [&>[data-slot=accordion-item]]:border [&>[data-slot=accordion-item]]:border-[var(--bh-border-subtle)] [&>[data-slot=accordion-item]]:bg-[var(--bh-bg-raised)] [&>[data-slot=accordion-item]]:shadow-[var(--elevation-accordion-item)] [&_[data-slot=accordion-content]>div]:px-[var(--bh-space-3xl-16)] [&_[data-slot=accordion-trigger]]:px-[var(--bh-space-3xl-16)]",
-      soft: "rounded-[var(--bh-radius-md-6)] bg-[var(--bh-bg-neutral-subtle)] p-[var(--bh-space-xs-4)] [&>[data-slot=accordion-item]]:rounded-[var(--bh-radius-xs-2)] [&_[data-slot=accordion-content]>div]:px-[var(--bh-space-xl-12)] [&_[data-slot=accordion-trigger]]:px-[var(--bh-space-xl-12)]",
+        "flex flex-col gap-[var(--bh-space-md-8)] [&>[data-slot=accordion-item]]:rounded-[var(--bh-radius-xl-10)] [&>[data-slot=accordion-item]]:bg-[var(--bh-bg-default)] [&>[data-slot=accordion-item]]:shadow-[inset_0_0_0_var(--bh-border-width-default)_var(--bh-border-subtle),var(--elevation-accordion-item)]",
+      /** Figma style name for `cards`. */
+      boxed:
+        "flex flex-col gap-[var(--bh-space-md-8)] [&>[data-slot=accordion-item]]:rounded-[var(--bh-radius-xl-10)] [&>[data-slot=accordion-item]]:bg-[var(--bh-bg-default)] [&>[data-slot=accordion-item]]:shadow-[inset_0_0_0_var(--bh-border-width-default)_var(--bh-border-subtle),var(--elevation-accordion-item)]",
+      soft: "rounded-[var(--bh-radius-md-6)] bg-[var(--bh-bg-neutral-subtle)] p-[var(--bh-space-xs-4)] [&>[data-slot=accordion-item]]:rounded-[var(--bh-radius-xs-2)] [&>[data-slot=accordion-item]]:[--accordion-padding-x:var(--bh-space-xl-12)]",
     },
     size: {
-      sm: "[&_[data-slot=accordion-content]>div]:pb-[var(--bh-space-xl-12)] [&_[data-slot=accordion-content]]:text-[length:var(--bh-text-body-xs-regular-font-size)] [&_[data-slot=accordion-content]]:leading-[var(--bh-text-body-xs-regular-line-height)] [&_[data-slot=accordion-trigger]]:py-[var(--bh-space-xl-12)] [&_[data-slot=accordion-trigger]]:text-[length:var(--bh-text-body-xs-medium-font-size)] [&_[data-slot=accordion-trigger]]:leading-[var(--bh-text-body-xs-medium-line-height)]",
+      sm: "[--accordion-gap:var(--bh-space-md-8)] [--accordion-icon-size:var(--bh-space-4xl-20)] [--accordion-padding-x:var(--bh-space-xl-12)] [--accordion-padding-y:var(--bh-space-xl-12)] [--accordion-title-gap:var(--bh-space-xs-4)] [&_[data-slot=accordion-content]]:text-[length:var(--bh-text-body-sm-regular-font-size)] [&_[data-slot=accordion-content]]:leading-[var(--bh-text-body-sm-regular-line-height)] [&_[data-slot=accordion-trigger]]:text-[length:var(--bh-text-body-md-semibold-font-size)] [&_[data-slot=accordion-trigger]]:leading-[var(--bh-text-body-md-semibold-line-height)]",
       default: "",
-      lg: "[&_[data-slot=accordion-content]>div]:pb-[var(--bh-space-4xl-20)] [&_[data-slot=accordion-content]]:text-[length:var(--bh-text-body-md-regular-font-size)] [&_[data-slot=accordion-content]]:leading-[var(--bh-text-body-md-regular-line-height)] [&_[data-slot=accordion-trigger]]:py-[var(--bh-space-4xl-20)] [&_[data-slot=accordion-trigger]]:text-[length:var(--bh-text-body-md-medium-font-size)] [&_[data-slot=accordion-trigger]]:leading-[var(--bh-text-body-md-medium-line-height)]",
+      lg: "[--accordion-padding-x:var(--bh-space-5xl-24)] [--accordion-padding-y:var(--bh-space-5xl-24)] [--accordion-title-gap:var(--bh-space-md-8)] [&_[data-slot=accordion-content]]:text-[length:var(--bh-text-body-lg-regular-font-size)] [&_[data-slot=accordion-content]]:leading-[var(--bh-text-body-lg-regular-line-height)]",
     },
   },
   defaultVariants: {
@@ -56,7 +59,8 @@ function AccordionItem({
     <AccordionPrimitive.Item
       data-slot="accordion-item"
       className={cn(
-        "overflow-hidden transition-colors data-[disabled]:pointer-events-none data-[disabled]:opacity-[var(--bh-opacity-50)]",
+        // With a leading icon the panel lines up under the title, as in Figma.
+        "overflow-hidden transition-colors data-[disabled]:pointer-events-none data-[disabled]:opacity-[var(--bh-opacity-50)] [&:has([data-slot=accordion-trigger-icon])>[data-slot=accordion-content]>div]:ps-[calc(var(--accordion-padding-x,var(--bh-space-4xl-20))+var(--accordion-icon-size,var(--bh-space-5xl-24))+var(--accordion-gap,var(--bh-space-xl-12)))]",
         className
       )}
       {...props}
@@ -64,12 +68,21 @@ function AccordionItem({
   )
 }
 
+type AccordionTriggerProps = React.ComponentProps<typeof AccordionPrimitive.Trigger> & {
+  /** Leading glyph before the title (Figma Icon), sized like the chevron. */
+  icon?: React.ReactNode
+  /** Badge or count shown right after the title (Figma Badge). */
+  badge?: React.ReactNode
+}
+
 function AccordionTrigger({
   className,
   children,
   dir,
+  icon,
+  badge,
   ...props
-}: React.ComponentProps<typeof AccordionPrimitive.Trigger>) {
+}: AccordionTriggerProps) {
   const triggerDirection = dir ?? getTextDirection(children)
 
   return (
@@ -78,13 +91,31 @@ function AccordionTrigger({
         dir={triggerDirection}
         data-slot="accordion-trigger"
         className={cn(
-          "flex flex-1 items-start justify-between gap-[var(--bh-space-3xl-16)] rounded-[var(--bh-radius-md-6)] py-[var(--bh-space-3xl-16)] text-start text-[length:var(--bh-text-body-sm-medium-font-size)] font-[var(--bh-text-body-sm-medium-font-weight)] leading-[var(--bh-text-body-sm-medium-line-height)] tracking-[var(--bh-text-body-sm-medium-letter-spacing)] text-[var(--bh-content-default)] outline-none transition-[background-color,color,box-shadow] hover:text-[var(--bh-content-default)] focus-visible:shadow-[var(--elevation-button-focus)] disabled:pointer-events-none disabled:opacity-[var(--bh-opacity-50)] data-[disabled]:pointer-events-none data-[disabled]:opacity-[var(--bh-opacity-50)] [&[data-state=open]>svg]:rotate-180 [&_svg]:size-[var(--bh-space-3xl-16)]",
+          "flex flex-1 items-start justify-between gap-[var(--accordion-gap,var(--bh-space-xl-12))] rounded-[var(--bh-radius-md-6)] px-[var(--accordion-padding-x,var(--bh-space-4xl-20))] py-[var(--accordion-padding-y,var(--bh-space-4xl-20))] text-start text-[length:var(--bh-text-body-lg-semibold-font-size)] font-[var(--bh-text-body-lg-semibold-font-weight)] leading-[var(--bh-text-body-lg-semibold-line-height)] tracking-[var(--bh-text-body-lg-semibold-letter-spacing)] data-[state=open]:pb-[var(--accordion-title-gap,var(--bh-space-sm-6))] text-[var(--bh-content-default)] outline-none transition-[background-color,color,box-shadow] hover:text-[var(--bh-content-default)] focus-visible:shadow-[var(--elevation-button-focus)] disabled:pointer-events-none disabled:opacity-[var(--bh-opacity-50)] data-[disabled]:pointer-events-none data-[disabled]:opacity-[var(--bh-opacity-50)] [&[data-state=open]>svg]:rotate-180 [&_svg]:shrink-0 [&_svg]:size-[var(--accordion-icon-size,var(--bh-space-5xl-24))]",
           className
         )}
         {...props}
       >
+        {icon != null ? (
+          <span
+            aria-hidden="true"
+            data-slot="accordion-trigger-icon"
+            className="inline-flex shrink-0 text-[var(--bh-content-subtle)]"
+          >
+            {icon}
+          </span>
+        ) : null}
         <span dir="auto" className="min-w-0 flex-1 text-start">
-          {children}
+          {badge != null ? (
+            <span className="flex flex-wrap items-center gap-[var(--bh-space-sm-6)]">
+              <span className="min-w-0">{children}</span>
+              <span data-slot="accordion-badge" className="inline-flex shrink-0">
+                {badge}
+              </span>
+            </span>
+          ) : (
+            children
+          )}
         </span>
         <ChevronDownIcon
           aria-hidden="true"
@@ -104,10 +135,10 @@ function AccordionContent({
   return (
     <AccordionPrimitive.Content
       data-slot="accordion-content"
-      className="overflow-hidden text-[length:var(--bh-text-body-sm-regular-font-size)] font-[var(--bh-text-body-sm-regular-font-weight)] leading-[var(--bh-text-body-sm-regular-line-height)] tracking-[var(--bh-text-body-sm-regular-letter-spacing)] text-[var(--bh-content-subtle)] data-[state=closed]:animate-[accordion-up_var(--bh-duration-accordion)_var(--bh-easing-out)] data-[state=open]:animate-[accordion-down_var(--bh-duration-accordion)_var(--bh-easing-out)]"
+      className="overflow-hidden text-[length:var(--bh-text-body-md-regular-font-size)] font-[var(--bh-text-body-md-regular-font-weight)] leading-[var(--bh-text-body-md-regular-line-height)] tracking-[var(--bh-text-body-md-regular-letter-spacing)] text-[var(--bh-content-subtle)] data-[state=closed]:animate-[accordion-up_var(--bh-duration-accordion)_var(--bh-easing-out)] data-[state=open]:animate-[accordion-down_var(--bh-duration-accordion)_var(--bh-easing-out)]"
       {...props}
     >
-      <div dir="auto" className={cn("pt-0 pb-[var(--bh-space-3xl-16)]", className)}>
+      <div dir="auto" className={cn("px-[var(--accordion-padding-x,var(--bh-space-4xl-20))] pt-0 pb-[var(--accordion-padding-y,var(--bh-space-4xl-20))]", className)}>
         {children}
       </div>
     </AccordionPrimitive.Content>
@@ -146,6 +177,7 @@ function getNodeText(node: React.ReactNode): string {
   return ""
 }
 
+export type { AccordionTriggerProps }
 export {
   Accordion,
   AccordionItem,

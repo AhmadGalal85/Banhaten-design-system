@@ -116,7 +116,6 @@
     "--bh-text-body-sm-regular-font-size",
     "--bh-text-body-sm-regular-font-weight",
     "--bh-text-body-sm-regular-line-height",
-    "--bh-text-body-xs-medium-font-size",
     "--bh-text-body-xs-medium-font-weight",
     "--bh-text-body-xs-regular-font-size",
     "--bh-text-body-xs-regular-font-weight",
@@ -133,8 +132,7 @@
     "--bh-text-heading-xs-semibold-font-size",
     "--bh-text-heading-xs-semibold-font-weight",
     "--bh-text-heading-xs-semibold-letter-spacing",
-    "--bh-text-heading-xs-semibold-line-height",
-    "--elevation-popover"
+    "--bh-text-heading-xs-semibold-line-height"
   ],
   "features": [
     "eight chart families",

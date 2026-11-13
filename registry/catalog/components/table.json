@@ -13,7 +13,7 @@
     "Table.size": {
       "type": "\"sm\" | \"lg\" | \"comfortable\"",
       "default": "sm",
-      "description": "sm and lg are 48px and 56px rows; sm and lg both use body-sm text, as in the Table item 1.2 sm and lg cells; lg rows are taller. comfortable follows Table item 1.2: 44px headers in body-sm medium on the table-header fill, 64px rows with 8px cells and body-sm text, no row rules, and a 12px radius."
+      "description": "sm and lg are 48px and 56px rows; sm and lg both use body-sm text, as in the Table item 1.2 sm and lg cells; lg rows are taller. Every size has 44px headers in body-sm medium on the table-header fill. comfortable follows Table item 1.2: 64px rows with 8px cells and body-sm text, no row rules, and a 12px radius."
     },
     "TableItem.caption": {
       "type": "string",
@@ -142,9 +142,10 @@
     "examples/expanded/table-demo.tsx"
   ],
   "tokens": [
-    "--bh-avatar-fallback-font-size-xs",
-    "--bh-avatar-size-md",
-    "--bh-avatar-size-xs",
+    "--bh-avatar-fallback-font-size-sm",
+    "--bh-avatar-fallback-font-size-xl",
+    "--bh-avatar-size-sm",
+    "--bh-avatar-size-xl",
     "--bh-bg-accent-amber-subtle",
     "--bh-bg-accent-fuchsia-subtle",
     "--bh-bg-accent-golden-default",
@@ -227,14 +228,16 @@
     "--bh-table-container-bg",
     "--bh-table-container-border",
     "--bh-table-container-radius",
+    "--bh-table-header-bg",
+    "--bh-table-header-content",
     "--bh-table-min-width",
+    "--bh-table-row-bg-selected",
     "--bh-table-selection-column-min-width",
     "--bh-text-base-letter-spacing",
     "--bh-text-body-2xs-regular-font-size",
     "--bh-text-body-2xs-regular-font-weight",
     "--bh-text-body-2xs-regular-letter-spacing",
     "--bh-text-body-2xs-regular-line-height",
-    "--bh-text-body-2xs-semibold-font-size",
     "--bh-text-body-3xs-regular-font-size",
     "--bh-text-body-3xs-regular-line-height",
     "--bh-text-body-lg-semibold-font-size",
@@ -251,7 +254,6 @@
     "--bh-text-body-sm-regular-font-weight",
     "--bh-text-body-sm-regular-letter-spacing",
     "--bh-text-body-sm-regular-line-height",
-    "--bh-text-body-xs-regular-font-size",
     "--elevation-component-focus-ring"
   ]
 }

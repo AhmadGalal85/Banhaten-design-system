@@ -17,6 +17,11 @@ export const attributeLayouts: {
     description: "Desktop label column with start-aligned values.",
   },
   {
+    id: "end",
+    label: "Right align",
+    description: "Label column with values at the inline end (Figma Right Align).",
+  },
+  {
     id: "stacked",
     label: "Vertical",
     description: "Label and value stacked for narrow or long-form rows.",
@@ -34,7 +39,7 @@ export const attributeDensities: {
   rowPadding: string
 }[] = [
   { id: "compact", label: "Compact", rowPadding: "8px" },
-  { id: "default", label: "Default", rowPadding: "16px" },
+  { id: "default", label: "Default", rowPadding: "12px mobile / 16px" },
   { id: "comfortable", label: "Comfortable", rowPadding: "16px" },
 ]
 

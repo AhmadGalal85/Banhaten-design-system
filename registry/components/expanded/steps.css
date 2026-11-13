@@ -160,6 +160,58 @@
   stroke: currentColor;
 }
 
+/* Figma StepNumberItem color: Default is muted with a border; the accents fill with on-color text (Golden uses on-light). */
+.ds-step-marker[data-color="default"] {
+  color: var(--steps-content-default);
+  background: var(--bh-bg-muted);
+  box-shadow: inset 0 0 0 var(--bh-border-width-default) var(--steps-border-default);
+}
+
+.ds-step-marker[data-color="green"],
+.ds-step-marker[data-color="aqua"],
+.ds-step-marker[data-color="sky"],
+.ds-step-marker[data-color="blue"],
+.ds-step-marker[data-color="purple"],
+.ds-step-marker[data-color="fuchsia"],
+.ds-step-marker[data-color="rose"],
+.ds-step-marker[data-color="red"],
+.ds-step-marker[data-color="amber"] {
+  color: var(--bh-content-on-color);
+}
+
+.ds-step-marker[data-color="green"] { background: var(--bh-bg-accent-green-default); }
+.ds-step-marker[data-color="aqua"] { background: var(--bh-bg-accent-aqua-default); }
+.ds-step-marker[data-color="sky"] { background: var(--bh-bg-accent-sky-base); }
+.ds-step-marker[data-color="blue"] { background: var(--bh-bg-accent-blue-default); }
+.ds-step-marker[data-color="purple"] { background: var(--bh-bg-accent-purple-default); }
+.ds-step-marker[data-color="fuchsia"] { background: var(--bh-bg-accent-fuchsia-default); }
+.ds-step-marker[data-color="rose"] { background: var(--bh-bg-accent-rose-default); }
+.ds-step-marker[data-color="red"] { background: var(--bh-bg-accent-red-default); }
+.ds-step-marker[data-color="amber"] { background: var(--bh-bg-accent-amber-default); }
+
+.ds-step-marker[data-color="golden"] {
+  color: var(--bh-content-on-light);
+  background: var(--bh-bg-accent-golden-default);
+}
+
+/* Figma StepIconItem Dot sm / Dot lg: a 12px or 20px bg/neutral/medium dot centred in the 28px marker box. */
+.ds-step-marker--dot {
+  background: transparent;
+}
+
+.ds-step-marker--dot::before {
+  content: "";
+  width: var(--bh-space-xl-12);
+  height: var(--bh-space-xl-12);
+  border-radius: var(--steps-radius-full);
+  background: var(--bh-bg-neutral-medium);
+}
+
+.ds-step-marker--dot-lg::before {
+  width: var(--bh-space-4xl-20);
+  height: var(--bh-space-4xl-20);
+}
+
 .ds-vertical-step-item {
   display: flex;
   align-items: flex-start;

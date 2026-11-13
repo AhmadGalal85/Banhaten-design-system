@@ -168,13 +168,15 @@
   table-layout: fixed;
 }
 
+/* Figma Table header item: body-sm/medium 14/20 on the interactive/table/header fill at every size. */
 .ds-table th {
   height: calc(var(--bh-space-7xl-40) + var(--bh-space-xs-4));
-  background: var(--bh-bg-muted);
-  color: var(--bh-content-subtle);
-  font-size: var(--bh-text-body-xs-regular-font-size);
-  font-weight: var(--bh-font-weight-semibold);
-  line-height: var(--bh-text-body-sm-regular-line-height);
+  background: var(--bh-table-header-bg);
+  color: var(--bh-table-header-content);
+  font-size: var(--bh-text-body-sm-medium-font-size);
+  font-weight: var(--bh-text-body-sm-medium-font-weight);
+  letter-spacing: var(--bh-text-body-sm-medium-letter-spacing);
+  line-height: var(--bh-text-body-sm-medium-line-height);
   text-align: start;
 }
 
@@ -255,8 +257,9 @@
   background: var(--bh-interactive-ghost-hover);
 }
 
+/* Figma Table Example: Selected rows share the Hover fill (interactive/ghost/hover); the checked checkbox carries the state. */
 .ds-table__row--selected {
-  background: var(--bh-bg-brand-soft);
+  background: var(--bh-table-row-bg-selected);
 }
 
 .ds-table__row--disabled {
@@ -629,21 +632,21 @@
 
 .ds-table-avatar--count,
 .ds-table-avatar-stack button {
-  width: var(--bh-avatar-size-xs);
-  height: var(--bh-avatar-size-xs);
+  width: var(--bh-avatar-size-sm);
+  height: var(--bh-avatar-size-sm);
   border: var(--bh-space-xxs-2) solid var(--bh-bg-raised);
   border-radius: var(--bh-radius-full);
   background: var(--bh-bg-muted);
   color: var(--bh-content-subtle);
-  font-size: var(--bh-avatar-fallback-font-size-xs);
+  font-size: var(--bh-avatar-fallback-font-size-sm);
   font-weight: var(--bh-font-weight-semibold);
 }
 
 .ds-table-avatar-stack--lg .ds-table-avatar--count,
 .ds-table-avatar-stack--lg button {
-  width: var(--bh-avatar-size-md);
-  height: var(--bh-avatar-size-md);
-  font-size: var(--bh-text-body-2xs-semibold-font-size);
+  width: var(--bh-avatar-size-xl);
+  height: var(--bh-avatar-size-xl);
+  font-size: var(--bh-avatar-fallback-font-size-xl);
 }
 
 .ds-table-wrap:dir(rtl) {

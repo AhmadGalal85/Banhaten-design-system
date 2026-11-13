@@ -1,3 +1,5 @@
+import * as React from "react"
+
 import {
   Select,
   SelectItemCompanyLogo,
@@ -5,7 +7,15 @@ import {
   SelectMenuItem,
 } from "@/components/ui/select"
 
+const reviewers = [
+  { label: "Ahmad Galal", value: "ahmad" },
+  { label: "Sara Ali", value: "sara" },
+  { label: "Omar Hassan", value: "omar" },
+]
+
 export function SelectDemo() {
+  const [assignees, setAssignees] = React.useState(["ahmad", "sara"])
+
   return (
     <div className="grid gap-[var(--bh-space-6xl-32)]">
       <Select
@@ -34,6 +44,39 @@ export function SelectDemo() {
           addonText="Team"
           media={<SelectItemCompanyLogo />}
         />
+      </Select>
+
+      <Select
+        defaultValues={["ahmad", "omar"]}
+        label="Reviewers"
+        multiple
+        placeholder="Select users"
+      >
+        {reviewers.map((reviewer) => (
+          <SelectMenuItem
+            key={reviewer.value}
+            itemType="avatar"
+            label={reviewer.label}
+            value={reviewer.value}
+          />
+        ))}
+      </Select>
+
+      <Select
+        label="Assignees"
+        onValuesChange={setAssignees}
+        placeholder="Select users"
+        triggerType="tags"
+        values={assignees}
+      >
+        {reviewers.map((reviewer) => (
+          <SelectMenuItem
+            key={reviewer.value}
+            itemType="avatar"
+            label={reviewer.label}
+            value={reviewer.value}
+          />
+        ))}
       </Select>
 
       <Select

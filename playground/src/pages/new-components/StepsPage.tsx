@@ -6,6 +6,7 @@ import {
   Steps,
   VerticalStepItem,
   type StepAlignment,
+  type StepColor,
   type StepDirection,
   type StepIndicator,
   type StepItem,
@@ -21,6 +22,20 @@ const stepIndicators: StepIndicator[] = ["icon", "number"]
 const stepDirections: StepDirection[] = ["horizontal", "vertical"]
 const stepAlignments: Array<Exclude<StepAlignment, "middle">> = ["leading", "trailing"]
 const horizontalPositions: StepPosition[] = ["top", "bottom"]
+const stepColors: StepColor[] = [
+  "inverted",
+  "default",
+  "green",
+  "aqua",
+  "sky",
+  "blue",
+  "purple",
+  "fuchsia",
+  "rose",
+  "red",
+  "amber",
+  "golden",
+]
 
 function getStepItems(rtl: boolean): StepItem[] {
   return Array.from({ length: 6 }, (_, index) => ({
@@ -97,6 +112,19 @@ const horizontalItemsCode = `{["top", "bottom"].map((position) => (
     position={position}
   />
 ))}`
+
+const markerColorsCode = `<Steps
+  indicator="number"
+  items={["inverted", "default", "green", "aqua", "sky", "blue"].map((color) => ({
+    caption: color,
+    color,
+    label: "Label",
+  }))}
+/>
+
+<Steps color="green" indicator="number" items={items} />
+<Steps indicator="dot-sm" items={items} />
+<Steps indicator="dot-lg" items={items} />`
 
 const contentTogglesCode = `<VerticalStepItem
   {...getStepItems(false)[0]}
@@ -320,6 +348,37 @@ const stepsAlternatives: DocAlternative[] = [
               indicator="icon"
               position={position}
             />
+          ))}
+        </div>
+      </DemoCard>
+    ),
+  },
+  {
+    id: "marker-colors",
+    title: "Marker colors and dots",
+    description:
+      "`color` sets the marker fill from Figma StepNumberItem: inverted (the default), default (muted with a border), or an accent. `indicator=\"dot-sm\"` and `\"dot-lg\"` swap the marker for a 12px or 20px neutral dot in the same 28px box.",
+    code: markerColorsCode,
+    children: (
+      <DemoCard title="Marker colors and dots">
+        <div className="grid gap-6">
+          <div className="grid gap-4" data-testid="steps-marker-colors">
+            {[stepColors.slice(0, 6), stepColors.slice(6)].map((row) => (
+              <Steps
+                key={row[0]}
+                direction="horizontal"
+                indicator="number"
+                items={row.map((color) => ({ caption: color, color, label: "Label" }))}
+              />
+            ))}
+          </div>
+          {(["dot-sm", "dot-lg"] as const).map((indicator) => (
+            <div key={indicator} className="grid gap-2">
+              <p className="text-xs font-medium uppercase tracking-normal text-muted-foreground">
+                {indicator}
+              </p>
+              <Steps direction="horizontal" indicator={indicator} items={stepBaseItems} />
+            </div>
           ))}
         </div>
       </DemoCard>

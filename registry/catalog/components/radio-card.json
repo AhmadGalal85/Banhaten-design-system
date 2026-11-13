@@ -48,6 +48,7 @@
     "--bh-bg-accent-blue-soft",
     "--bh-bg-accent-purple-soft",
     "--bh-bg-always-white",
+    "--bh-bg-default",
     "--bh-bg-neutral-subtle",
     "--bh-bg-raised",
     "--bh-bg-raised-hover",
@@ -102,6 +103,7 @@
     "--elevation-radio-card",
     "--elevation-radio-card-current",
     "--elevation-radio-card-disabled",
+    "--elevation-radio-card-surface",
     "--elevation-radio-control"
   ]
 }

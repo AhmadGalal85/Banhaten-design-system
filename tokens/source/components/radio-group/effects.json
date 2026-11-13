@@ -7,6 +7,10 @@
     "--elevation-radio-control": {
       "type": "shadow",
       "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-radio-control-border, var(--bh-border-input)), var(--elevation-component-default)"
+    },
+    "--elevation-radio-focus": {
+      "type": "shadow",
+      "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-border-brand-strong), inset 0px 0px 0px var(--bh-border-width-strong) color-mix(in srgb, var(--bh-border-focus) 30%, transparent), var(--elevation-component-default)"
     }
   }
 }

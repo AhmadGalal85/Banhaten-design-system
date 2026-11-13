@@ -1,5 +1,5 @@
 {
-  "description": "Expanded breadcrumbs navigation with default, raised, icon, overflow, separator, small, and RTL variants.",
+  "description": "Expanded breadcrumbs navigation with default, raised, icon, avatar, overflow, separator, small, and RTL variants.",
   "status": "expanded",
   "variants": [
     "default",
@@ -14,11 +14,16 @@
     "text",
     "icon-only",
     "slash",
-    "chevron"
+    "chevron",
+    "avatar"
   ],
   "sizes": [
     "md",
     "sm"
+  ],
+  "features": [
+    "overflow item: a 24x20 \"...\" chip with the overflow label kept for screen readers",
+    "avatar item: BreadcrumbItem.avatar renders a round 20px avatar before the label"
   ],
   "rtl": {
     "inheritsDirection": true,
@@ -60,7 +65,7 @@
     "--bh-border-focus",
     "--bh-border-subtle",
     "--bh-breadcrumbs-current-content",
-    "--bh-content-default",
+    "--bh-content-muted",
     "--bh-content-subtle",
     "--bh-focus-ring-width",
     "--bh-font-family",
@@ -69,13 +74,11 @@
     "--bh-icon-slot-size-default",
     "--bh-icon-stroke-190",
     "--bh-icon-stroke-200",
-    "--bh-icon-stroke-225",
-    "--bh-interactive-ghost-hover",
+    "--bh-radius-full",
     "--bh-radius-lg-8",
     "--bh-radius-sm-4",
     "--bh-space-3xl-16",
-    "--bh-space-6xl-32",
-    "--bh-space-md-8",
+    "--bh-space-5xl-24",
     "--bh-space-xl-12",
     "--bh-space-xs-4",
     "--bh-space-xxs-2",

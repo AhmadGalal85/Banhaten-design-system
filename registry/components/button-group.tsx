@@ -18,7 +18,7 @@ type ButtonGroupContextValue = {
 }
 
 const buttonGroupContext = React.createContext<ButtonGroupContextValue>({
-  itemWidth: "fixed",
+  itemWidth: "content",
   size: "md",
   mode: "default",
 })
@@ -127,7 +127,7 @@ const buttonGroupItemVariants = cva(
     defaultVariants: {
       size: "md",
       mode: "default",
-      itemWidth: "fixed",
+      itemWidth: "content",
     },
   }
 )
@@ -195,7 +195,7 @@ type ButtonGroupProps = React.ComponentProps<"div"> &
 const ButtonGroup = React.forwardRef<HTMLDivElement, ButtonGroupProps>(function ButtonGroup({
   className,
   density,
-  itemWidth = "fixed",
+  itemWidth = "content",
   size,
   mode = "default",
   children,

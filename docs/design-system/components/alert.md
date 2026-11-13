@@ -56,6 +56,7 @@ The implementation covers the Alert matrix from Figma:
 - Expandable content uses `12px` between icon, copy, close, and action rows.
 - The description-to-actions gap remains exactly `12px` as copy wraps.
 - Expanded action rows retain `20px` of block-end padding.
+- Action links are text-height only (`24px`), with no button border, as the library Link Button.
 - Expanded height grows with title and description content; direction does not select a height.
 - Titles use `15px / 24px` medium text.
 - Descriptions use `14px / 20px` regular text in the strong status colour (`content/{status}/strong`), the same colour as the semibold title, or `content/default` with `descriptionColor="default"`. The default status colours fell below the WCAG AA 4.5:1 text contrast on their tinted backgrounds (light warning 3.58, light success 3.64, dark danger 3.99, and info in the dark blue and purple themes); the strong colours measure 5.0:1 or more in every theme and mode.

@@ -27,7 +27,7 @@
     },
     "--bh-sidebar-item-bg-active": {
       "type": "alias",
-      "value": "var(--bh-interactive-soft-default)"
+      "value": "var(--bh-interactive-ghost-active)"
     },
     "--bh-sidebar-item-bg-hover": {
       "type": "alias",

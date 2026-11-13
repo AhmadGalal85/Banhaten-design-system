@@ -83,6 +83,7 @@
     "--bh-text-body-xs-regular-line-height",
     "--bh-toast-accent",
     "--bh-toast-accent-bg",
+    "--elevation-button-focus",
     "--elevation-component-default"
   ]
 }

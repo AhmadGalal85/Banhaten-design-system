@@ -35,9 +35,15 @@ const intentClassNames: Record<ToastIntent, string> = {
     "[--bh-toast-accent:var(--bh-content-warning-default)] [--bh-toast-accent-bg:var(--bh-bg-warning-subtle)]",
 }
 
+// sonner injects unlayered CSS: `[data-sonner-toaster]` sets a font stack and `--border-radius`
+// on the list, and `[data-sonner-toast][data-styled=true]` hardcodes the toast shadow. Tailwind
+// utilities live in a cascade layer, so they lose to those rules whatever their specificity.
+// Font and radius are set on the toast itself (sonner only sets them on the list, so ours win);
+// the shadow needs `!` because sonner declares it on the same element.
 const toastClassName = [
-  "border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)] text-[var(--bh-content-default)] shadow-[var(--elevation-component-default)]",
-  "rounded-[var(--bh-radius-xl-10)] font-[var(--bh-font-family)]",
+  "border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)] text-[var(--bh-content-default)]",
+  "[font-family:var(--bh-font-family)] [--border-radius:var(--bh-radius-xl-10)] rounded-[var(--bh-radius-xl-10)]",
+  "shadow-[var(--elevation-component-default)]! focus-visible:shadow-[var(--elevation-component-default),var(--elevation-button-focus)]!",
   "[--normal-bg:var(--bh-bg-raised)] [--normal-border:var(--bh-border-subtle)] [--normal-text:var(--bh-content-default)]",
   "[--success-bg:var(--bh-bg-raised)] [--success-border:var(--bh-border-success-subtle)] [--success-text:var(--bh-content-default)]",
   "[--error-bg:var(--bh-bg-raised)] [--error-border:var(--bh-border-danger-subtle)] [--error-text:var(--bh-content-default)]",

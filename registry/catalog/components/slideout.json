@@ -57,7 +57,6 @@
     "--bh-bg-dim",
     "--bh-bg-muted",
     "--bh-bg-neutral-medium",
-    "--bh-bg-neutral-subtle",
     "--bh-bg-raised",
     "--bh-border-default",
     "--bh-border-input",
@@ -65,7 +64,6 @@
     "--bh-content-brand-default",
     "--bh-content-default",
     "--bh-content-link",
-    "--bh-content-on-brand",
     "--bh-content-on-color",
     "--bh-content-subtle",
     "--bh-content-success-default",
@@ -73,7 +71,6 @@
     "--bh-font-family",
     "--bh-font-weight-medium",
     "--bh-icon-stroke-220",
-    "--bh-interactive-brand-default",
     "--bh-interactive-ghost-hover",
     "--bh-radius-2xl-12",
     "--bh-radius-full",
@@ -96,7 +93,6 @@
     "--bh-space-xs-4",
     "--bh-space-xxs-2",
     "--bh-space-xxxs-1",
-    "--bh-text-body-md-medium-line-height",
     "--bh-text-body-md-regular-font-size",
     "--bh-text-body-md-regular-letter-spacing",
     "--bh-text-body-md-regular-line-height",
@@ -105,8 +101,6 @@
     "--bh-text-heading-sm-medium-line-height",
     "--bh-text-heading-xs-medium-font-size",
     "--bh-text-heading-xs-medium-line-height",
-    "--elevation-button-raised",
-    "--elevation-button-soft",
     "--elevation-component-default"
   ]
 }

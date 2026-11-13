@@ -6,9 +6,9 @@
   display: grid;
   align-content: center;
   justify-items: center;
-  gap: var(--bh-space-5xl-24);
+  gap: var(--bh-space-4xl-20);
   margin-inline: auto;
-  padding: var(--bh-space-6xl-32);
+  padding: var(--bh-space-4xl-20) var(--bh-space-none);
   color: var(--bh-content-default);
   font-family: var(--bh-font-family);
   letter-spacing: var(--bh-text-base-letter-spacing);
@@ -29,8 +29,41 @@
 
 .ds-empty-state--compact {
   min-height: var(--bh-space-13xl-160);
-  gap: var(--bh-space-3xl-16);
-  padding: var(--bh-space-5xl-24);
+}
+
+/* Figma Container: the icon and the copy sit 12 apart; the actions row sits 20 below them. */
+.ds-empty-state__content {
+  min-width: 0;
+  display: grid;
+  justify-items: inherit;
+  gap: var(--bh-space-xl-12);
+}
+
+/* Figma type Illustration: the image sits 4 above the copy. */
+.ds-empty-state--illustration .ds-empty-state__content {
+  gap: var(--bh-space-xs-4);
+}
+
+.ds-empty-state__illustration {
+  width: var(--bh-space-12xl-128);
+  height: var(--bh-space-12xl-128);
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  overflow: hidden;
+}
+
+.ds-empty-state--compact .ds-empty-state__illustration {
+  width: calc(var(--bh-space-10xl-80) + var(--bh-space-lg-10));
+  height: calc(var(--bh-space-10xl-80) + var(--bh-space-lg-10));
+}
+
+.ds-empty-state__illustration > img,
+.ds-empty-state__illustration > svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
 }
 
 .ds-empty-state__icon-wrap {
@@ -98,12 +131,20 @@
   line-height: var(--bh-text-body-md-regular-line-height);
 }
 
+/* Figma size Sm: the description drops to body-sm. */
+.ds-empty-state--compact .ds-empty-state__description {
+  font-size: var(--bh-text-body-sm-regular-font-size);
+  font-weight: var(--bh-text-body-sm-regular-font-weight);
+  letter-spacing: var(--bh-text-body-sm-regular-letter-spacing);
+  line-height: var(--bh-text-body-sm-regular-line-height);
+}
+
 .ds-empty-state__actions {
   min-width: 0;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: var(--bh-space-xl-12);
+  gap: var(--bh-space-md-8);
 }
 
 .ds-empty-state--start .ds-empty-state__actions {

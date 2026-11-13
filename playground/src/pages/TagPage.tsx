@@ -55,6 +55,9 @@ const sizesCode = `<div className="flex flex-wrap items-center gap-2">
   <Tag closeLabel="Remove tag" showCloseButton size="xs">
     Extra small
   </Tag>
+  <Tag closeLabel="Remove tag" icon={<PlusIcon />} showCloseButton size="xs" type="icon">
+    Extra small
+  </Tag>
   <Tag size="md">Medium</Tag>
   <Tag closeLabel="Remove tag" showCloseButton size="md">
     Medium
@@ -217,7 +220,7 @@ const tagAlternatives: DocAlternative[] = [
     id: "sizes",
     title: "Sizes and close button",
     description:
-      "Extra small, medium, and large, each shown with and without the close button so the asymmetric end padding is visible.",
+      "Extra small, medium, and large, each shown with and without the close button so the asymmetric end padding is visible. Leading media (dot, flag, avatar, icon) is 16px at extra small and 20px at medium and large.",
     code: sizesCode,
     children: (
       <div className="flex flex-wrap items-center gap-2">
@@ -241,6 +244,17 @@ const tagAlternatives: DocAlternative[] = [
               icon={<PlusIcon aria-hidden="true" />}
               showCloseButton
               size={size.id}
+            >
+              {size.label}
+            </Tag>
+            <Tag
+              data-audit-tag
+              closeLabel="Remove tag"
+              dir="ltr"
+              icon={<PlusIcon aria-hidden="true" />}
+              showCloseButton
+              size={size.id}
+              type="icon"
             >
               {size.label}
             </Tag>

@@ -1,5 +1,5 @@
 {
-  "description": "Composable AI prompt field with an auto-growing editor, slash-command skill palette, skill and attachment chips, an add menu for files, skills, and models, prompt enhancement with a sweeping ring, a send action, and notice strips that tuck under the frame.",
+  "description": "Composable AI prompt field with an auto-growing editor, slash-command skill palette, skill and attachment chips, an add menu for files, skills, and models, prompt enhancement with an optional sweeping ring, a send action, and notice strips that tuck under the frame.",
   "dependencies": {
     "lucide-react": "^1.17.0"
   },
@@ -40,6 +40,11 @@
       "type": "(prompt: string, signal: AbortSignal) => Promise<string>",
       "default": null,
       "description": "Enables the Enhance Prompt action; resolves to the rewritten prompt."
+    },
+    "enhanceRing": {
+      "type": "boolean",
+      "default": false,
+      "description": "Sweeps a conic accent ring around the frame while a prompt is enhancing; off by default to match Figma."
     },
     "models": {
       "type": "readonly AgentInputModel[]",
@@ -106,6 +111,7 @@
   ],
   "tokens": [
     "--bh-agent-input-field-max-height",
+    "--bh-agent-input-notice-dismiss-icon-size",
     "--bh-agent-input-notice-dismiss-size",
     "--bh-agent-input-notice-tuck",
     "--bh-agent-input-palette-width",
@@ -139,7 +145,6 @@
     "--bh-radius-2xl-12",
     "--bh-radius-xs-2",
     "--bh-space-2xl-14",
-    "--bh-space-3xl-16",
     "--bh-space-6xl-32",
     "--bh-space-lg-10",
     "--bh-space-md-8",

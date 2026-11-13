@@ -21,14 +21,17 @@
 }
 
 .ds-file-upload__dropzone {
-  min-height: calc(var(--bh-space-13xl-160) + var(--bh-space-4xl-20));
+  min-height: calc(var(--bh-space-13xl-160) + var(--bh-space-xl-12));
   display: grid;
   place-items: center;
   gap: var(--bh-space-3xl-16);
-  padding: var(--bh-space-6xl-32) var(--bh-space-5xl-24);
+  /* Library File Upload Base draws its 2px dashed stroke inside the 32/24 padding. */
+  padding:
+    calc(var(--bh-space-6xl-32) - var(--bh-border-width-strong))
+    calc(var(--bh-space-5xl-24) - var(--bh-border-width-strong));
   border: var(--bh-border-width-strong) dashed var(--bh-border-default);
   border-radius: var(--bh-radius-2xl-12);
-  background: var(--bh-bg-subtle);
+  background: var(--bh-interactive-secondary-default);
   color: var(--bh-content-default);
   text-align: center;
   transition:
@@ -41,16 +44,22 @@
 .ds-file-upload--button .ds-file-upload__dropzone {
   min-height: var(--bh-space-16xl-256);
   gap: var(--bh-space-5xl-24);
-  padding-inline: var(--bh-space-6xl-32);
+  padding-inline: calc(var(--bh-space-6xl-32) - var(--bh-border-width-strong));
 }
 
 .ds-file-upload__dropzone:hover,
 .ds-file-upload__dropzone.is-hover {
   border-color: var(--bh-border-strong);
+  background: var(--bh-interactive-secondary-hover);
+}
+
+.ds-file-upload__dropzone[aria-disabled="true"]:hover {
+  background: var(--bh-interactive-secondary-default);
 }
 
 .ds-file-upload__dropzone[aria-disabled="true"] {
-  border-color: var(--bh-border-disabled);
+  /* Library File Upload Base Disabled strokes border/subtle. */
+  border-color: var(--bh-border-subtle);
   color: var(--bh-content-disabled);
   cursor: not-allowed;
 }
@@ -164,7 +173,7 @@
     inset 0px 0px 0px var(--bh-border-width-default) var(--ds-file-upload-row-border),
     var(--elevation-component-default);
 
-  min-height: calc(var(--bh-space-9xl-64) + var(--bh-space-xl-12));
+  min-height: calc(var(--bh-space-9xl-64) + var(--bh-space-md-8));
   display: flex;
   align-items: center;
   gap: var(--bh-space-xl-12);
@@ -183,19 +192,12 @@
   border-radius: var(--bh-radius-lg-8);
 }
 
-.ds-file-upload-row--uploading-progress.ds-file-upload-row--lg {
-  min-height: calc(var(--bh-space-9xl-64) + var(--bh-space-lg-10));
-}
-
 .ds-file-upload-row--uploading-progress.ds-file-upload-row--sm {
-  min-height: var(--bh-space-9xl-64);
+  min-height: calc(var(--bh-space-8xl-48) + var(--bh-space-xl-12));
 }
 
 .ds-file-upload-row--error {
   --ds-file-upload-row-border: var(--bh-border-danger-strong);
-  --ds-file-upload-row-elevation:
-    inset 0px 0px 0px var(--bh-border-width-default) var(--ds-file-upload-row-border),
-    var(--elevation-02);
 }
 
 .ds-file-upload-row__content {
@@ -277,6 +279,10 @@
 
 .ds-file-upload-row--uploading-progress .ds-file-upload-row__copy {
   gap: var(--bh-space-xxs-2);
+}
+
+.ds-file-upload-row--uploading-progress.ds-file-upload-row--sm .ds-file-upload-row__copy {
+  gap: var(--bh-space-none);
 }
 
 .ds-file-upload-row__copy strong {
@@ -401,33 +407,6 @@
 
 .ds-file-upload-row__progress {
   width: 100%;
-  display: flex;
-  align-items: center;
-  gap: var(--bh-space-sm-6);
-}
-
-.ds-file-upload-row__progress-track {
-  position: relative;
-  height: var(--bh-space-sm-6);
-  flex: 1 1 auto;
-  overflow: hidden;
-  border-radius: var(--bh-radius-full);
-  background: var(--bh-bg-dim);
-}
-
-.ds-file-upload-row__progress-fill {
-  position: absolute;
-  inset-block: 0;
-  inset-inline-start: 0;
-  border-radius: inherit;
-  background: var(--bh-bg-success-default);
-}
-
-.ds-file-upload-row__progress-label {
-  flex: 0 0 auto;
-  color: var(--bh-content-subtle);
-  font-size: var(--bh-text-body-xs-regular-font-size);
-  line-height: var(--bh-text-body-xs-regular-line-height);
 }
 
 .ds-file-upload-row__actions {

@@ -181,7 +181,7 @@ function ButtonGroupMatrixRow({
   mode: ButtonGroupMode
   sizeSpec: ButtonGroupSizeSpec
 }) {
-  const itemWidth = getButtonGroupItemWidth(sizeSpec, mode, direction)
+  const itemWidth = getButtonGroupItemWidth(sizeSpec, mode)
   const widthSummary =
     typeof itemWidth === "number"
       ? `${itemWidth * 7}px group / ${itemWidth}px item`
@@ -270,14 +270,15 @@ function getButtonGroupStateAttributeLabel(state: ButtonGroupState) {
 
 function getButtonGroupItemWidth(
   sizeSpec: ButtonGroupSizeSpec,
-  mode: ButtonGroupMode,
-  direction: ButtonGroupDirection
+  mode: ButtonGroupMode
 ) {
   if (mode === "iconOnly") {
     return sizeSpec.iconItemWidth
   }
 
-  return direction === "rtl" ? sizeSpec.rtlItemWidth : sizeSpec.itemWidth
+  // Text items hug their content by default, like Figma's Button Group Item.
+  // The fixed matrix widths remain available through itemWidth="fixed".
+  return "auto" as const
 }
 
 const buttonGroupAlternatives: DocAlternative[] = [

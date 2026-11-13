@@ -23,6 +23,8 @@ Field composes labels, controls, descriptions, and validation errors into access
 | `FieldError` | validation message with alert role |
 | `FieldSet`, `FieldLegend`, `FieldGroup`, `FieldContent` | grouped form layout |
 
+A vertical Field stacks label, control, and description or error with a 6px gap (`--bh-space-sm-6`), the same label and helper spacing as a plain Input, so a labelled 36px Input with helper text is 88px tall either way.
+
 ## Validation Pattern
 
 Use native state for plain forms, or map your validation library state into `invalid`, `FieldError`, and the child control state.
@@ -82,5 +84,5 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 | `features` | `generated ids`, `control slot`, `description text`, `error text`, `field groups`, `validation mapping` |
 | `orientations` | `vertical`, `horizontal`, `responsive` |
 | `states` | `default`, `invalid`, `disabled` |
-| `tokens` | `--bh-content-danger-default`, `--bh-content-default`, `--bh-content-subtle`, `--bh-space-17xl-288`, `--bh-space-3xl-16`, `--bh-space-md-8`, `--bh-space-xs-4`, `--bh-text-body-md-semibold-font-size`, `--bh-text-body-md-semibold-font-weight`, `--bh-text-body-md-semibold-letter-spacing`, `--bh-text-body-md-semibold-line-height`, `--bh-text-body-xs-regular-font-size`, `--bh-text-body-xs-regular-font-weight`, `--bh-text-body-xs-regular-letter-spacing`, `--bh-text-body-xs-regular-line-height` |
+| `tokens` | `--bh-content-danger-default`, `--bh-content-default`, `--bh-content-subtle`, `--bh-space-17xl-288`, `--bh-space-3xl-16`, `--bh-space-md-8`, `--bh-space-sm-6`, `--bh-space-xs-4`, `--bh-text-body-md-semibold-font-size`, `--bh-text-body-md-semibold-font-weight`, `--bh-text-body-md-semibold-letter-spacing`, `--bh-text-body-md-semibold-line-height`, `--bh-text-body-xs-regular-font-size`, `--bh-text-body-xs-regular-font-weight`, `--bh-text-body-xs-regular-letter-spacing`, `--bh-text-body-xs-regular-line-height` |
 <!-- registry-contract:end -->

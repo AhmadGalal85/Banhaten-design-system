@@ -244,7 +244,7 @@ export function AgentInputPage() {
     <ComponentDocPage
       componentId="agent-input"
       title="Agent Input"
-      description="A composable AI prompt field: auto-growing editor, slash-command skill palette, skill and attachment chips, an add menu for files, skills, and models, prompt enhancement with a sweeping accent ring, and a send action."
+      description="A composable AI prompt field: auto-growing editor, slash-command skill palette, skill and attachment chips, an add menu for files, skills, and models, prompt enhancement with an opt-in sweeping accent ring, and a send action."
       base={{
         children: (
           <Sendable models={models} onEnhance={mockEnhance} skills={skills} />

@@ -60,9 +60,13 @@
       "type": "alias",
       "value": "var(--bh-interactive-ghost-hover)"
     },
+    "--bh-select-item-icon-size": {
+      "type": "alias",
+      "value": "var(--bh-space-4xl-20)"
+    },
     "--bh-select-item-min-height": {
       "type": "alias",
-      "value": "var(--bh-space-6xl-32)"
+      "value": "var(--bh-input-lg-height)"
     },
     "--bh-select-item-padding-x": {
       "type": "alias",
@@ -84,6 +88,10 @@
       "type": "alias",
       "value": "var(--bh-space-xs-4)"
     },
+    "--bh-select-leading-icon-color": {
+      "type": "alias",
+      "value": "var(--bh-content-subtle)"
+    },
     "--bh-select-media-inset": {
       "type": "alias",
       "value": "var(--bh-space-xxs-2)"
@@ -99,6 +107,10 @@
     "--bh-select-menu-list-gap": {
       "type": "alias",
       "value": "var(--bh-space-xxs-2)"
+    },
+    "--bh-select-menu-max-height": {
+      "type": "alias",
+      "value": "var(--bh-space-18xl-320)"
     },
     "--bh-select-menu-offset": {
       "type": "alias",
@@ -140,6 +152,14 @@
       "type": "alias",
       "value": "var(--bh-space-md-8)"
     },
+    "--bh-select-tags-gap": {
+      "type": "alias",
+      "value": "var(--bh-space-xs-4)"
+    },
+    "--bh-select-tags-padding-x": {
+      "type": "alias",
+      "value": "var(--bh-space-xs-4)"
+    },
     "--bh-select-trigger-bg": {
       "type": "alias",
       "value": "var(--bh-interactive-input-default)"
@@ -151,6 +171,10 @@
     "--bh-select-trigger-bg-soft": {
       "type": "alias",
       "value": "var(--bh-interactive-input-soft)"
+    },
+    "--bh-select-trigger-bg-soft-disabled": {
+      "type": "alias",
+      "value": "var(--bh-interactive-input-soft-disabled)"
     },
     "--bh-select-trigger-border": {
       "type": "alias",
@@ -171,6 +195,18 @@
     "--bh-select-trigger-gap": {
       "type": "alias",
       "value": "var(--bh-space-sm-6)"
+    },
+    "--bh-select-trigger-height-comfortable": {
+      "type": "alias",
+      "value": "var(--bh-input-comfortable-height)"
+    },
+    "--bh-select-trigger-height-lg": {
+      "type": "alias",
+      "value": "var(--bh-input-lg-height)"
+    },
+    "--bh-select-trigger-height-md": {
+      "type": "alias",
+      "value": "var(--bh-input-md-height)"
     },
     "--bh-select-trigger-icon-color": {
       "type": "alias",

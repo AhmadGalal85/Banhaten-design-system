@@ -190,8 +190,8 @@ const Autocomplete = React.forwardRef<HTMLDivElement, AutocompleteProps>(
     })
     const activeIndex = listbox.activeIndex
     const activeOption = filteredOptions[activeIndex]
-    const resolvedTagSize =
-      tagSize ?? (size === "md" ? ("xs" as const) : ("md" as const))
+    // Library Input Tags and Select Tags use the xs Tag at every field size.
+    const resolvedTagSize = tagSize ?? ("xs" as const)
     const clearOnSelect = clearInputOnSelect ?? isMultiple
 
     function setRootRef(node: HTMLDivElement | null) {
@@ -396,7 +396,9 @@ const Autocomplete = React.forwardRef<HTMLDivElement, AutocompleteProps>(
           open={menuOpen}
           onOpenChange={setMenuOpen}
         >
-          <PopoverAnchor asChild>
+          {/* Anchor the menu to the whole field frame, not the inner text box,
+              so it matches the field's width and starts at its edge. */}
+          <PopoverAnchor className="flex w-full">
             <Input
             aria-activedescendant={listbox.activeOptionId}
             aria-autocomplete="list"
@@ -439,7 +441,7 @@ const Autocomplete = React.forwardRef<HTMLDivElement, AutocompleteProps>(
             role="presentation"
             showArrow={false}
             size="auto"
-            className="w-[var(--bh-select-menu-width)] bg-transparent p-0 shadow-none"
+            className="w-[var(--radix-popper-anchor-width,var(--bh-select-menu-width))] bg-transparent p-0 shadow-none"
             onOpenAutoFocus={(event) => event.preventDefault()}
           >
             <SelectMenu

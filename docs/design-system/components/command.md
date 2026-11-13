@@ -6,13 +6,17 @@ Command is a cmdk-backed command menu with search input, grouped results, keyboa
 
 ```tsx
 <Command>
-  <CommandInput />
+  <CommandInput shortcut="⌘K" />
   <CommandList>
     <CommandEmpty>No results found.</CommandEmpty>
     <CommandGroup heading="Pages">
-      <CommandItem value="profile">
+      <CommandItem
+        description="Name, photo, and contact details"
+        icon={<UserIcon />}
+        shortcut="⌘P"
+        value="profile"
+      >
         Profile
-        <CommandShortcut>⌘P</CommandShortcut>
       </CommandItem>
     </CommandGroup>
   </CommandList>
@@ -21,17 +25,30 @@ Command is a cmdk-backed command menu with search input, grouped results, keyboa
 
 | Part | Purpose |
 | --- | --- |
-| `Command` | cmdk root |
-| `CommandInput` | search input |
+| `Command` | cmdk root, up to 640px wide |
+| `CommandInput` | 60px search row; optional `shortcut` renders a key chip at the end |
 | `CommandList` | result list |
-| `CommandEmpty` | empty state |
+| `CommandEmpty` | empty state, at least 260px tall with 80/20 padding (Figma empty section); optional `icon` (`true` for the search glyph in a 40px round tile), `title` (body-lg medium), and `description` (body-sm subtle) |
 | `CommandGroup` | grouped results |
-| `CommandItem` | selectable command |
-| `CommandSeparator`, `CommandShortcut` | supporting row UI |
+| `CommandItem` | selectable command, 64px tall; optional `icon` (32px soft tile), `description` (second line, `children` is the title), and `shortcut` |
+| `CommandSeparator`, `CommandShortcut` | supporting row UI; `CommandShortcut` is a 28px key chip |
+| `CommandFooter` | 48px footer bar after `CommandList`: 12px padding and a `--bh-border-subtle` top rule drawn inside, so it adds no height |
+| `CommandFooterHint` | one footer hint: a 16px muted `icon` and a body-sm subtle label, 16px apart from the next hint |
+
+```tsx
+<CommandFooter>
+  <CommandFooterHint icon={<ArrowUpDownIcon />}>Navigate</CommandFooterHint>
+  <CommandFooterHint icon={<CornerDownLeftIcon />}>Open</CommandFooterHint>
+</CommandFooter>
+```
+
+Pass a `Kbd` as the hint `icon` when you want key chips instead of glyphs.
+
+Plain children still work: a `CommandItem` without `icon` or `description` renders its children on one line, so a trailing `<CommandShortcut>` child keeps pinning to the inline-end edge. When you pass `description`, put the shortcut in the `shortcut` prop so it does not land in the title column.
 
 ## Token Contract
 
-Command uses Banhaten raised surface, menu shadow, border, ghost hover, body typography, muted content, and radius tokens.
+Command uses Banhaten raised surface, menu shadow, border, ghost hover, neutral soft icon tile, interactive soft key chip, body typography, muted content, and radius tokens.
 
 ## RTL
 
@@ -67,9 +84,9 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 
 | Field | Values |
 | --- | --- |
-| `supportedExports` | `components/command.tsx: Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandSeparator, CommandShortcut` |
-| `parts` | `Command`, `CommandInput`, `CommandList`, `CommandEmpty`, `CommandGroup`, `CommandItem`, `CommandSeparator`, `CommandShortcut` |
+| `supportedExports` | `components/command.tsx: Command, CommandEmpty, CommandFooter, CommandFooterHint, CommandGroup, CommandInput, CommandItem, CommandList, CommandSeparator, CommandShortcut` |
+| `parts` | `Command`, `CommandInput`, `CommandList`, `CommandEmpty`, `CommandGroup`, `CommandItem`, `CommandSeparator`, `CommandShortcut`, `CommandFooter`, `CommandFooterHint` |
 | `registryDependencies` | None |
-| `features` | `search filtering`, `keyboard navigation`, `grouped results`, `shortcut slot`, `empty state` |
-| `tokens` | `--bh-bg-raised`, `--bh-border-subtle`, `--bh-border-width-default`, `--bh-content-default`, `--bh-content-disabled`, `--bh-content-muted`, `--bh-content-subtle`, `--bh-icon-stroke-200`, `--bh-interactive-ghost-hover`, `--bh-radius-2xl-12`, `--bh-radius-lg-8`, `--bh-space-19xl-384`, `--bh-space-3xl-16`, `--bh-space-5xl-24`, `--bh-space-8xl-48`, `--bh-space-md-8`, `--bh-space-sm-6`, `--bh-space-xs-4`, `--bh-text-body-sm-medium-font-size`, `--bh-text-body-sm-medium-font-weight`, `--bh-text-body-sm-medium-letter-spacing`, `--bh-text-body-sm-medium-line-height`, `--bh-text-body-sm-regular-font-size`, `--bh-text-body-sm-regular-font-weight`, `--bh-text-body-sm-regular-letter-spacing`, `--bh-text-body-sm-regular-line-height`, `--bh-text-body-xs-medium-font-size`, `--bh-text-body-xs-medium-font-weight`, `--bh-text-body-xs-medium-letter-spacing`, `--bh-text-body-xs-medium-line-height`, `--elevation-menu` |
+| `features` | `search filtering`, `keyboard navigation`, `grouped results`, `shortcut slot`, `icon tile and description slots`, `empty state with optional icon tile, title, and description (Figma empty section, 80/20 padding)`, `footer bar with key hints (CommandFooter, CommandFooterHint)` |
+| `tokens` | `--bh-bg-neutral-soft`, `--bh-bg-neutral-subtle`, `--bh-bg-raised`, `--bh-border-default`, `--bh-border-subtle`, `--bh-border-width-default`, `--bh-content-default`, `--bh-content-disabled`, `--bh-content-muted`, `--bh-content-subtle`, `--bh-font-family`, `--bh-icon-size-default`, `--bh-icon-stroke-200`, `--bh-interactive-ghost-hover`, `--bh-interactive-soft-default`, `--bh-radius-3xl-16`, `--bh-radius-full`, `--bh-radius-lg-8`, `--bh-radius-md-6`, `--bh-space-10xl-80`, `--bh-space-16xl-256`, `--bh-space-19xl-384`, `--bh-space-3xl-16`, `--bh-space-4xl-20`, `--bh-space-5xl-24`, `--bh-space-6xl-32`, `--bh-space-7xl-40`, `--bh-space-8xl-48`, `--bh-space-9xl-64`, `--bh-space-md-8`, `--bh-space-sm-6`, `--bh-space-xl-12`, `--bh-space-xs-4`, `--bh-space-xxs-2`, `--bh-text-body-2xs-regular-font-size`, `--bh-text-body-2xs-regular-font-weight`, `--bh-text-body-2xs-regular-letter-spacing`, `--bh-text-body-2xs-regular-line-height`, `--bh-text-body-lg-medium-font-size`, `--bh-text-body-lg-medium-font-weight`, `--bh-text-body-lg-medium-letter-spacing`, `--bh-text-body-lg-medium-line-height`, `--bh-text-body-sm-medium-font-size`, `--bh-text-body-sm-medium-font-weight`, `--bh-text-body-sm-medium-letter-spacing`, `--bh-text-body-sm-medium-line-height`, `--bh-text-body-sm-regular-font-size`, `--bh-text-body-sm-regular-font-weight`, `--bh-text-body-sm-regular-letter-spacing`, `--bh-text-body-sm-regular-line-height`, `--bh-text-body-xs-medium-font-size`, `--bh-text-body-xs-medium-font-weight`, `--bh-text-body-xs-medium-letter-spacing`, `--bh-text-body-xs-medium-line-height`, `--elevation-menu` |
 <!-- registry-contract:end -->

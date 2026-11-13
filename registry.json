@@ -711,7 +711,7 @@
       "name": "divider",
       "type": "registry:component",
       "title": "Divider",
-      "description": "Figma-matched divider primitive with horizontal and vertical directions plus solid and dotted types.",
+      "description": "Figma-matched divider primitive with horizontal and vertical directions plus solid and dotted types, and a ContentDivider for a label or action between two rules.",
       "author": "Ahmad Galal",
       "registryDependencies": [
         "base"
@@ -955,12 +955,14 @@
       "name": "select",
       "type": "registry:component",
       "title": "Select",
-      "description": "Radix Select-backed field and menu primitives with semantic control density, default and soft trigger styles, error/filled/disabled states, checkbox and check selection, and rich item media.",
+      "description": "Radix Select-backed field and menu primitives with semantic control density, default and soft trigger styles, error/filled/disabled states, checkbox and check selection, rich item media, and multi-select and tags triggers for picking several values.",
       "author": "Ahmad Galal",
       "registryDependencies": [
-        "base"
+        "base",
+        "tag"
       ],
       "dependencies": [
+        "@radix-ui/react-popover@^1.1.19",
         "@radix-ui/react-select@^2.3.0",
         "class-variance-authority@^0.7.1",
         "lucide-react@^1.17.0"
@@ -1469,7 +1471,7 @@
       "name": "breadcrumbs",
       "type": "registry:block",
       "title": "Breadcrumbs",
-      "description": "Expanded breadcrumbs navigation with default, raised, icon, overflow, separator, small, and RTL variants.",
+      "description": "Expanded breadcrumbs navigation with default, raised, icon, avatar, overflow, separator, small, and RTL variants.",
       "author": "Ahmad Galal",
       "registryDependencies": [
         "base"
@@ -1498,7 +1500,8 @@
       "author": "Ahmad Galal",
       "registryDependencies": [
         "base",
-        "button"
+        "button",
+        "progress"
       ],
       "dependencies": [
         "lucide-react@^1.17.0"
@@ -1561,7 +1564,7 @@
       "name": "empty-state",
       "type": "registry:block",
       "title": "Empty State",
-      "description": "Expanded empty and result state composition with neutral icon halo, title, supporting copy, optional Button actions, alignment, compact density, custom icons, and RTL-safe text.",
+      "description": "Expanded empty and result state composition with neutral icon halo, title, supporting copy, optional Button actions, alignment, compact density, custom icons, an illustration type, and RTL-safe text.",
       "author": "Ahmad Galal",
       "registryDependencies": [
         "base",
@@ -1666,7 +1669,7 @@
       "name": "steps",
       "type": "registry:block",
       "title": "Steps",
-      "description": "Expanded steps composition with horizontal and vertical progress indicators, icon markers, number markers, item alignment, and RTL layouts.",
+      "description": "Expanded steps composition with horizontal and vertical progress indicators, icon, number and dot markers, Figma marker colors, item alignment, and RTL layouts.",
       "author": "Ahmad Galal",
       "registryDependencies": [
         "base",
@@ -1916,7 +1919,7 @@
       "name": "agent-input",
       "type": "registry:component",
       "title": "Agent Input",
-      "description": "Composable AI prompt field with an auto-growing editor, slash-command skill palette, skill and attachment chips, an add menu for files, skills, and models, prompt enhancement with a sweeping ring, a send action, and notice strips that tuck under the frame.",
+      "description": "Composable AI prompt field with an auto-growing editor, slash-command skill palette, skill and attachment chips, an add menu for files, skills, and models, prompt enhancement with an optional sweeping ring, a send action, and notice strips that tuck under the frame.",
       "author": "Ahmad Galal",
       "registryDependencies": [
         "base",

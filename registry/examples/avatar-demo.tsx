@@ -36,15 +36,15 @@ export function AvatarDemo() {
         {statusColumns.map((status, index) => (
           <Avatar key={`icon-${status}-${index}`} size="2xl">
             <AvatarIcon />
-            {index === 0 ? <AvatarAction type="edit" size="medium" /> : null}
-            <AvatarStatus status={status} size="small" />
+            {index === 0 ? <AvatarAction type="edit" /> : null}
+            <AvatarStatus status={status} />
           </Avatar>
         ))}
 
         {secondaryStatusColumns.map((status) => (
           <Avatar key={`initials-${status}`} size="2xl">
             <AvatarFallback>AG</AvatarFallback>
-            <AvatarStatus status={status} size="small" />
+            <AvatarStatus status={status} />
           </Avatar>
         ))}
 
@@ -52,7 +52,7 @@ export function AvatarDemo() {
           <Avatar key={`image-${status}`} size="2xl">
             <AvatarImage src={avatarUrl} alt="Profile portrait" />
             <AvatarFallback>AG</AvatarFallback>
-            <AvatarStatus status={status} size="small" />
+            <AvatarStatus status={status} />
           </Avatar>
         ))}
       </div>
@@ -61,17 +61,17 @@ export function AvatarDemo() {
         <Avatar size="2xl">
           <AvatarImage src={avatarUrl} alt="Profile portrait" />
           <AvatarFallback>AG</AvatarFallback>
-          <AvatarAction type="edit" size="medium" />
+          <AvatarAction type="edit" />
         </Avatar>
         <Avatar size="2xl">
           <AvatarImage src={avatarUrl} alt="Profile portrait" />
           <AvatarFallback>AG</AvatarFallback>
-          <AvatarAction type="remove" size="medium" />
+          <AvatarAction type="remove" />
         </Avatar>
         <Avatar size="2xl">
           <AvatarImage src={avatarUrl} alt="Profile portrait" />
           <AvatarFallback>AG</AvatarFallback>
-          <AvatarAction type="verified" size="medium" />
+          <AvatarAction type="verified" />
         </Avatar>
       </div>
 
@@ -100,7 +100,7 @@ export function AvatarDemo() {
         <Avatar size="xl">
           <AvatarImage src={avatarUrl} alt="John Doe" />
           <AvatarFallback>JD</AvatarFallback>
-          <AvatarStatus status="available" size="small" />
+          <AvatarStatus status="available" />
         </Avatar>
         <div className="min-w-0">
           <p className="text-sm font-semibold text-[var(--bh-content-default)]">
@@ -116,7 +116,7 @@ export function AvatarDemo() {
         <Avatar size="md">
           <AvatarImage src={avatarUrl} alt="John Doe" />
           <AvatarFallback>JD</AvatarFallback>
-          <AvatarStatus status="available" size="tiny" />
+          <AvatarStatus status="available" />
         </Avatar>
         <div className="min-w-0">
           <p className="text-sm font-semibold text-[var(--bh-content-default)]">

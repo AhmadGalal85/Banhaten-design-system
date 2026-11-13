@@ -1,6 +1,6 @@
-import { ArrowRightIcon, PlusIcon, Trash2Icon } from "lucide-react"
+import { ArrowRightIcon, ChevronRightIcon, PlusIcon, Trash2Icon } from "lucide-react"
 
-import { Button } from "@/components/ui/button"
+import { Button, CloseButton } from "@/components/ui/button"
 import { Spinner } from "@/components/ui/spinner"
 
 export function ButtonDemo() {
@@ -29,7 +29,29 @@ export function ButtonDemo() {
         <Button size="xl">XL</Button>
       </div>
 
+      <div className="flex flex-wrap items-center gap-[var(--bh-space-3xl-16)]">
+        <Button inline variant="link">
+          View all
+          <ChevronRightIcon data-icon="inline-end" data-rtl-flip="true" />
+        </Button>
+        <Button inline linkStyle="neutral" variant="link">Neutral link</Button>
+        <Button inline linkStyle="danger" variant="link">Danger link</Button>
+        <Button inline size="sm" underline variant="link">Underlined</Button>
+      </div>
+
       <div className="flex flex-wrap items-center gap-[var(--bh-space-xl-12)]">
+        <CloseButton size="xs" />
+        <CloseButton size="sm" />
+        <CloseButton />
+        <CloseButton size="lg" />
+        <CloseButton variant="outlined" />
+        <CloseButton disabled />
+      </div>
+
+      <div className="flex flex-wrap items-center gap-[var(--bh-space-xl-12)]">
+        <Button size="icon-2xs" aria-label="Add item">
+          <PlusIcon />
+        </Button>
         <Button size="icon-xs" aria-label="Add item">
           <PlusIcon />
         </Button>
@@ -43,6 +65,9 @@ export function ButtonDemo() {
           <PlusIcon />
         </Button>
         <Button size="icon-xl" aria-label="Add item">
+          <PlusIcon />
+        </Button>
+        <Button shape="pill" size="icon" aria-label="Add item">
           <PlusIcon />
         </Button>
       </div>

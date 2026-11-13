@@ -24,6 +24,7 @@ export type ButtonSize = {
     | "default"
     | "lg"
     | "xl"
+    | "icon-2xs"
     | "icon-xs"
     | "icon-sm"
     | "icon"
@@ -70,6 +71,7 @@ export const buttonSizes: ButtonSize[] = [
   { id: "default", label: "Medium", expectedHeight: "40px", expectedPadding: "10px" },
   { id: "lg", label: "Large", expectedHeight: "48px", expectedPadding: "12px" },
   { id: "xl", label: "XL", expectedHeight: "52px", expectedPadding: "12px" },
+  { id: "icon-2xs", label: "Icon 2XS", expectedHeight: "28px", expectedPadding: "0" },
   { id: "icon-xs", label: "Icon XS", expectedHeight: "32px", expectedPadding: "0" },
   { id: "icon-sm", label: "Icon SM", expectedHeight: "36px", expectedPadding: "0" },
   { id: "icon", label: "Icon MD", expectedHeight: "40px", expectedPadding: "0" },
@@ -111,7 +113,7 @@ export const shadowSpecs = [
   {
     token: "--elevation-button-focus",
     layers: 1,
-    usage: "Accessible focus rectangle: solid 4px outside brand ring.",
+    usage: "Figma focus rectangle: 4px outside brand ring at 20% opacity.",
   },
   {
     token: "--elevation-button-secondary-focus",
@@ -122,7 +124,7 @@ export const shadowSpecs = [
   {
     token: "--elevation-button-danger-focus",
     layers: 1,
-    usage: "Accessible danger focus rectangle: solid 4px outside red ring.",
+    usage: "Figma danger focus rectangle: 4px outside red ring at 20% opacity.",
   },
 ]
 
@@ -180,4 +182,13 @@ export const tokenNames = [
   "--elevation-button-danger-focus",
   "--elevation-button-hover",
   "--elevation-button-active",
+  "--bh-button-close-xs-size",
+  "--bh-button-close-sm-size",
+  "--bh-button-close-md-size",
+  "--bh-button-close-lg-size",
+  "--bh-button-close-xs-icon-size",
+  "--bh-button-close-sm-icon-size",
+  "--bh-button-close-md-icon-size",
+  "--bh-button-close-lg-icon-size",
+  "--elevation-component-focus-ring-sm",
 ]

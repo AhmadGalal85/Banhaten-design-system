@@ -12,6 +12,7 @@
       "source": "components/progress.tsx",
       "values": [
         "Progress",
+        "progressFillVariants",
         "progressTrackVariants",
         "progressVariants"
       ]
@@ -27,13 +28,26 @@
     "none",
     "inline"
   ],
+  "tones": [
+    "default",
+    "green",
+    "golden",
+    "amber",
+    "red",
+    "purple",
+    "sky",
+    "neutral"
+  ],
   "features": [
     "progressbar semantics",
     "helper text",
     "optional label text",
     "info icon",
     "spinner indicator",
-    "logical start fill"
+    "logical start fill",
+    "tone fills",
+    "status icons",
+    "danger helper text"
   ],
   "rtl": {
     "inheritsDirection": true,
@@ -50,10 +64,19 @@
     "examples/progress-demo.tsx"
   ],
   "tokens": [
+    "--bh-bg-accent-amber-default",
+    "--bh-bg-accent-golden-default",
+    "--bh-bg-accent-purple-default",
+    "--bh-bg-accent-sky-base",
+    "--bh-bg-danger-default",
+    "--bh-bg-neutral-default",
     "--bh-bg-neutral-soft",
+    "--bh-bg-success-default",
+    "--bh-content-danger-default",
     "--bh-content-default",
     "--bh-content-muted",
     "--bh-content-subtle",
+    "--bh-content-success-default",
     "--bh-interactive-indicator-default",
     "--bh-progress-gap",
     "--bh-progress-indicator-size",

@@ -317,10 +317,43 @@ const breadcrumbsAlternatives: DocAlternative[] = [
     ),
   },
   {
+    id: "avatar",
+    title: "Avatar item",
+    description:
+      "`avatar` on an item puts a round 20px avatar before the label, as in the Figma Avatar breadcrumb item.",
+    code: `<Breadcrumbs
+  aria-label="Breadcrumb"
+  items={[
+    { label: "People", href: "#" },
+    { label: "Sara Ahmed", href: "#", avatar: <img alt="" src={saraAvatar} /> },
+    { label: "Profile", current: true },
+  ]}
+/>`,
+    children: (
+      <Breadcrumbs
+        aria-label="Breadcrumb"
+        items={[
+          { label: "People", href: "#" },
+          {
+            label: "Sara Ahmed",
+            href: "#",
+            avatar: (
+              <svg aria-hidden="true" viewBox="0 0 20 20">
+                <rect fill="var(--bh-bg-brand-subtle)" height="20" width="20" />
+                <text dominantBaseline="central" fill="var(--bh-content-brand-default)" fontSize="9" fontWeight="600" textAnchor="middle" x="10" y="10">SA</text>
+              </svg>
+            ),
+          },
+          { label: "Profile", current: true },
+        ]}
+      />
+    ),
+  },
+  {
     id: "overflow",
     title: "Overflow",
     description:
-      "`maxItems` collapses the middle of a long trail into an ellipsis while the first and last crumbs stay visible.",
+      "`maxItems` collapses the middle of a long trail into a 24x20 \"...\" chip while the first and last crumbs stay visible. `overflowLabel` names the collapsed crumbs for screen readers.",
     code: overflowCode,
     children: (
       <div className="grid gap-4">

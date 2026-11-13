@@ -94,7 +94,8 @@ function Field({
         data-orientation={orientation}
         data-slot="field"
         className={cn(
-          "grid min-w-0 gap-[var(--bh-space-xs-4)] text-start",
+          // Library Input: label -> control and control -> helper are both 6px.
+          "grid min-w-0 gap-[var(--bh-space-sm-6)] text-start",
           orientation === "horizontal" &&
             "items-start gap-x-[var(--bh-space-3xl-16)] sm:grid-cols-[minmax(0,var(--bh-space-17xl-288))_minmax(0,1fr)]",
           orientation === "responsive" &&

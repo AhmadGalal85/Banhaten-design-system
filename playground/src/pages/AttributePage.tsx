@@ -64,9 +64,9 @@ const sampleRowsCode = `const rows = [
 const layoutsCode = `${sampleRowsCode}
 
 <div className="grid gap-4 lg:grid-cols-2">
-  {(["inline", "stacked", "two-column"] as const).map((layout) => (
+  {(["inline", "end", "stacked", "two-column"] as const).map((layout) => (
     <AttributeCard key={layout}>
-      <AttributeList layout={layout}>
+      <AttributeList labelWidth="112px" layout={layout}>
         {rows.map(([label, value]) => (
           <AttributeItem key={label} label={label}>
             {value}
@@ -367,6 +367,7 @@ function CompactAttributeCard({
         bordered={bordered}
         density={density}
         dividers={dividers}
+        labelWidth={density === "comfortable" ? undefined : "112px"}
         layout={layout}
       >
         {sampleRows.map(([label, value]) => (
@@ -653,11 +654,12 @@ const attributeAlternatives: DocAlternative[] = [
     id: "layouts",
     title: "Layouts",
     description:
-      "Inline keeps a label column beside the value, stacked puts the value under the label, and two-column pairs rows in a responsive grid.",
+      "Inline keeps a label column beside the value, end does the same with values at the inline end (Figma Right Align), stacked puts the value under the label, and two-column pairs rows in a responsive grid.",
     code: layoutsCode,
     children: (
       <div className="grid w-full gap-4 lg:grid-cols-2">
         <CompactAttributeCard title="Inline" layout="inline" />
+        <CompactAttributeCard title="Right align" layout="end" />
         <CompactAttributeCard title="Stacked" layout="stacked" />
         <CompactAttributeCard title="Two Column" layout="two-column" />
       </div>
@@ -667,7 +669,7 @@ const attributeAlternatives: DocAlternative[] = [
     id: "density",
     title: "Density",
     description:
-      "Row block padding comes from the density variant: 8px for compact and 16px for default. Comfortable is the app-shell detail row: no row padding, rows 16px apart, a 14/20 label in a 176px column, and 16px between label and value.",
+      "Row block padding comes from the density variant: 8px for compact, and 12px below sm and 16px from sm up for default. Comfortable is the app-shell detail row: no row padding, rows 16px apart, a 14/20 label in a 176px column, and 16px between label and value.",
     code: densityCode,
     children: (
       <div className="grid w-full gap-4 lg:grid-cols-2">

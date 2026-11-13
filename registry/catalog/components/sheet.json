@@ -84,9 +84,11 @@
     "--bh-interactive-ghost-hover",
     "--bh-radius-2xl-12",
     "--bh-radius-full",
+    "--bh-space-11xl-96",
     "--bh-space-12xl-128",
     "--bh-space-16xl-256",
     "--bh-space-17xl-288",
+    "--bh-space-18xl-320",
     "--bh-space-19xl-384",
     "--bh-space-3xl-16",
     "--bh-space-4xl-20",
@@ -101,12 +103,12 @@
     "--bh-text-body-sm-regular-font-weight",
     "--bh-text-body-sm-regular-letter-spacing",
     "--bh-text-body-sm-regular-line-height",
-    "--bh-text-heading-sm-semibold-font-size",
-    "--bh-text-heading-sm-semibold-font-weight",
-    "--bh-text-heading-sm-semibold-letter-spacing",
-    "--bh-text-heading-sm-semibold-line-height",
+    "--bh-text-heading-sm-medium-font-size",
+    "--bh-text-heading-sm-medium-font-weight",
+    "--bh-text-heading-sm-medium-letter-spacing",
+    "--bh-text-heading-sm-medium-line-height",
     "--bh-z-overlay",
-    "--elevation-button-focus",
-    "--elevation-component-default"
+    "--elevation-component-default",
+    "--elevation-component-focus-ring-sm"
   ]
 }

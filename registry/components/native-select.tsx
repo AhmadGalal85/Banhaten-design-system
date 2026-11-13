@@ -66,9 +66,25 @@ const nativeSelectControlVariants = cva(
       },
       variant: {
         default: "",
-        soft: "bg-[var(--bh-select-trigger-bg-soft)] shadow-none",
+        // Library Soft style: fill only. The stroke comes back for Error through the compound below.
+        soft:
+          "bg-[var(--bh-select-trigger-bg-soft)] [--elevation-select-trigger:none] shadow-[var(--elevation-select-trigger)]",
       },
     },
+    compoundVariants: [
+      {
+        variant: "soft",
+        state: "error",
+        class:
+          "[--elevation-select-trigger:inset_0px_0px_0px_var(--bh-border-width-default)_var(--bh-select-trigger-border-current,var(--bh-select-trigger-border))]",
+      },
+      {
+        variant: "soft",
+        state: "disabled",
+        class:
+          "bg-[var(--bh-select-trigger-bg-soft-disabled)] shadow-[var(--elevation-select-trigger)]",
+      },
+    ],
     defaultVariants: {
       size: "lg",
       state: "default",
@@ -144,7 +160,7 @@ const NativeSelect = React.forwardRef<HTMLSelectElement, NativeSelectProps>(
             id={selectId}
             ref={ref}
             className={cn(
-              "min-h-[inherit] w-full appearance-none border-0 bg-transparent py-[var(--bh-space-sm-6)] ps-[var(--bh-select-trigger-padding-x)] pe-[var(--bh-space-8xl-48)] text-start text-[length:var(--bh-text-body-sm-regular-font-size)] font-[var(--bh-text-body-sm-regular-font-weight)] leading-[var(--bh-text-body-sm-regular-line-height)] tracking-[var(--bh-text-body-sm-regular-letter-spacing)] text-[var(--bh-content-default)] outline-none disabled:cursor-not-allowed disabled:text-[var(--bh-content-disabled)]",
+              "min-h-[inherit] w-full appearance-none border-0 bg-transparent py-[var(--bh-space-sm-6)] ps-[calc(var(--bh-select-trigger-padding-x)+var(--bh-select-value-padding-inline))] pe-[var(--bh-space-8xl-48)] text-start text-[length:var(--bh-text-body-sm-regular-font-size)] font-[var(--bh-text-body-sm-regular-font-weight)] leading-[var(--bh-text-body-sm-regular-line-height)] tracking-[var(--bh-text-body-sm-regular-letter-spacing)] text-[var(--bh-content-default)] outline-none disabled:cursor-not-allowed disabled:text-[var(--bh-content-disabled)]",
               selectClassName
             )}
             {...props}

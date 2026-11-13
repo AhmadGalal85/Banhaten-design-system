@@ -35,6 +35,12 @@ The implementation covers the six-node Modal matrix from Figma:
 | `showFooter` | `true` |
 | `showCheckbox` | `true` |
 | `footer` | none |
+| `headerLayout` | `inline`; `stacked` and `centered` show a 48px featured icon above the title |
+| `iconTone` | `default`; also `brand`, `success`, `info`, `warning`, `danger` (ConfirmModal defaults to its `intent`) |
+| `icon` | built-in glyph; a custom header glyph, used inline or inside the featured icon |
+| `footerLayout` | `basic`; also `stretch`, `vertical`, `center` |
+
+Composed modals use the same options on the parts: `<ModalHeader layout="stacked">` with `<ModalFeaturedIcon tone="success" />` before the title, and `<ModalFooter layout="stretch">`.
 
 `ConfirmModal` also accepts:
 
@@ -53,9 +59,11 @@ The implementation covers the six-node Modal matrix from Figma:
 
 - Small, Default, and Large modal widths are `440px`, `560px`, and `700px`.
 - The shell uses `--bh-radius-2xl-12`.
-- Header padding is `20px 20px 8px`, with logical end padding reserved for the close button.
+- Header padding is `20px 20px 8px`, with `60px` of logical end padding reserved for the close button.
 - Body padding is `10px 20px 20px`.
-- Footer padding is `16px 20px`, with a `10px` gap.
+- Footer padding is `16px 20px`, with a `10px` gap. `ModalActions` also spaces its buttons `10px` apart, the same as the `AlertDialog` footer.
+- Stacked and centered headers (Figma `_Modal Header` With icon / Icon Center) use `24px 20px 0` padding and a `12px` gap. The featured icon is a `48px` full-radius circle with a status subtle fill (`--bh-bg-{status}-subtle`, `--bh-bg-neutral-soft` for default) and a `24px` glyph in `--bh-content-{status}-default`. The close button pins `14px` from the top and `16px` from the inline end.
+- Footer layouts follow `_Modal Footer`: `stretch` splits the row into equal columns `12px` apart, `vertical` stacks full-width buttons `12px` apart, and `center` centers the actions with a `200px` minimum width.
 - Actions reuse `Button` with `size="sm"`, `variant="soft"` for the secondary action, and the default variant for the primary action.
 - Confirm actions reuse `Button` with `variant="danger"`, `variant="warning"`, or `variant="default"` from the selected intent.
 - The opt-out control reuses `Checkbox`.
@@ -110,10 +118,13 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 
 | Field | Values |
 | --- | --- |
-| `supportedExports` | `components/modal.tsx: ConfirmModal, Modal, ModalActionButton, ModalActions, ModalBody, ModalClose, ModalCloseButton, ModalContent, ModalDescription, ModalDivider, ModalFooter, ModalFooterCheckbox, ModalHeader, ModalHeaderIcon, ModalOverlay, ModalPortal, ModalRoot, ModalSurface, ModalTitle, ModalTrigger, arabicConfirmModalMessages, arabicModalMessages, modalContentVariants, modalSurfaceVariants` |
-| `parts` | `Modal`, `ConfirmModal`, `ModalRoot`, `ModalTrigger`, `ModalContent`, `ModalPortal`, `ModalOverlay`, `ModalHeader`, `ModalHeaderIcon`, `ModalTitle`, `ModalDescription`, `ModalBody`, `ModalDivider`, `ModalFooter`, `ModalFooterCheckbox`, `ModalActions`, `ModalActionButton`, `ModalClose`, `ModalCloseButton`, `ModalSurface` |
+| `supportedExports` | `components/modal.tsx: ConfirmModal, Modal, ModalActionButton, ModalActions, ModalBody, ModalClose, ModalCloseButton, ModalContent, ModalDescription, ModalDivider, ModalFeaturedIcon, ModalFooter, ModalFooterCheckbox, ModalHeader, ModalHeaderIcon, ModalOverlay, ModalPortal, ModalRoot, ModalSurface, ModalTitle, ModalTrigger, arabicConfirmModalMessages, arabicModalMessages, modalContentVariants, modalSurfaceVariants` |
+| `parts` | `Modal`, `ConfirmModal`, `ModalRoot`, `ModalTrigger`, `ModalContent`, `ModalPortal`, `ModalOverlay`, `ModalHeader`, `ModalHeaderIcon`, `ModalFeaturedIcon`, `ModalTitle`, `ModalDescription`, `ModalBody`, `ModalDivider`, `ModalFooter`, `ModalFooterCheckbox`, `ModalActions`, `ModalActionButton`, `ModalClose`, `ModalCloseButton`, `ModalSurface` |
 | `registryDependencies` | `alert-dialog`, `button`, `checkbox`, `spinner` |
+| `features` | `featured icon header: 48px status-tinted circle above the title (headerLayout stacked or centered, iconTone)`, `footer layouts from Figma: basic, stretch, vertical, center (ModalFooter layout / footerLayout)`, `Footer layouts through ModalFooter layout or Modal footerLayout: basic, stretch, vertical, center.` |
 | `intents` | `default`, `warning`, `danger` |
+| `layouts` | `inline`, `stacked`, `centered` |
 | `sizes` | `sm`, `default`, `lg` |
-| `tokens` | `--bh-bg-backdrop`, `--bh-bg-danger-subtle`, `--bh-bg-raised`, `--bh-bg-warning-subtle`, `--bh-border-subtle`, `--bh-content-danger-default`, `--bh-content-default`, `--bh-content-subtle`, `--bh-content-warning-default`, `--bh-icon-stroke-200`, `--bh-interactive-ghost-hover`, `--bh-modal-action-label-padding-x`, `--bh-modal-border`, `--bh-modal-width`, `--bh-radius-2xl-12`, `--bh-radius-full`, `--bh-space-12xl-128`, `--bh-space-16xl-256`, `--bh-space-19xl-384`, `--bh-space-3xl-16`, `--bh-space-4xl-20`, `--bh-space-5xl-24`, `--bh-space-6xl-32`, `--bh-space-8xl-48`, `--bh-space-9xl-64`, `--bh-space-lg-10`, `--bh-space-md-8`, `--bh-space-sm-6`, `--bh-space-xs-4`, `--bh-text-body-md-regular-font-size`, `--bh-text-body-md-regular-font-weight`, `--bh-text-body-md-regular-letter-spacing`, `--bh-text-body-md-regular-line-height`, `--bh-text-body-sm-regular-font-size`, `--bh-text-body-sm-regular-font-weight`, `--bh-text-body-sm-regular-letter-spacing`, `--bh-text-body-sm-regular-line-height`, `--bh-text-heading-sm-semibold-font-size`, `--bh-text-heading-sm-semibold-font-weight`, `--bh-text-heading-sm-semibold-letter-spacing`, `--bh-text-heading-sm-semibold-line-height`, `--bh-z-overlay`, `--elevation-06`, `--elevation-button-focus`, `--elevation-modal` |
+| `tokens` | `--bh-bg-backdrop`, `--bh-bg-brand-subtle`, `--bh-bg-danger-subtle`, `--bh-bg-info-subtle`, `--bh-bg-neutral-soft`, `--bh-bg-raised`, `--bh-bg-success-subtle`, `--bh-bg-warning-subtle`, `--bh-border-subtle`, `--bh-content-brand-default`, `--bh-content-danger-default`, `--bh-content-default`, `--bh-content-information-default`, `--bh-content-subtle`, `--bh-content-success-default`, `--bh-content-warning-default`, `--bh-icon-stroke-200`, `--bh-interactive-ghost-hover`, `--bh-modal-action-label-padding-x`, `--bh-modal-border`, `--bh-modal-width`, `--bh-radius-2xl-12`, `--bh-radius-full`, `--bh-space-12xl-128`, `--bh-space-14xl-192`, `--bh-space-16xl-256`, `--bh-space-19xl-384`, `--bh-space-2xl-14`, `--bh-space-3xl-16`, `--bh-space-4xl-20`, `--bh-space-5xl-24`, `--bh-space-6xl-32`, `--bh-space-8xl-48`, `--bh-space-9xl-64`, `--bh-space-lg-10`, `--bh-space-md-8`, `--bh-space-none`, `--bh-space-sm-6`, `--bh-space-xl-12`, `--bh-space-xs-4`, `--bh-text-body-md-regular-font-size`, `--bh-text-body-md-regular-font-weight`, `--bh-text-body-md-regular-letter-spacing`, `--bh-text-body-md-regular-line-height`, `--bh-text-body-sm-regular-font-size`, `--bh-text-body-sm-regular-font-weight`, `--bh-text-body-sm-regular-letter-spacing`, `--bh-text-body-sm-regular-line-height`, `--bh-text-heading-sm-semibold-font-size`, `--bh-text-heading-sm-semibold-font-weight`, `--bh-text-heading-sm-semibold-letter-spacing`, `--bh-text-heading-sm-semibold-line-height`, `--bh-z-overlay`, `--elevation-06`, `--elevation-component-focus-ring-sm`, `--elevation-modal` |
+| `tones` | `default`, `brand`, `success`, `info`, `warning`, `danger` |
 <!-- registry-contract:end -->

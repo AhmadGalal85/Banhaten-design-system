@@ -1,4 +1,7 @@
+import { InfoIcon } from "lucide-react"
+
 import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
+import { Badge } from "@/components/ui/badge"
 import {
   Accordion,
   AccordionContent,
@@ -314,7 +317,39 @@ function AccordionSizePreview({
   )
 }
 
+const iconBadgeCode = `import { InfoIcon } from "lucide-react"
+
+<Accordion collapsible defaultValue="leave" type="single" variant="boxed">
+  <AccordionItem value="leave">
+    <AccordionTrigger badge={<Badge size="lg">New</Badge>} icon={<InfoIcon />}>
+      How is annual leave calculated?
+    </AccordionTrigger>
+    <AccordionContent>
+      Leave accrues monthly from your start date and rolls over up to ten days.
+    </AccordionContent>
+  </AccordionItem>
+</Accordion>`
+
 const accordionAlternatives: DocAlternative[] = [
+  {
+    id: "icon-badge",
+    title: "Leading icon and badge",
+    description:
+      "`icon` puts a 24px subtle glyph before the title and indents the panel under the title; `badge` sits 6 after the title. `boxed` is the Figma name for the cards surface.",
+    code: iconBadgeCode,
+    children: (
+      <Accordion className="max-w-[calc(var(--bh-space-19xl-384)+var(--bh-space-12xl-128))]" collapsible defaultValue="leave" type="single" variant="boxed">
+        <AccordionItem value="leave">
+          <AccordionTrigger badge={<Badge size="lg">New</Badge>} icon={<InfoIcon />}>
+            How is annual leave calculated?
+          </AccordionTrigger>
+          <AccordionContent>
+            Leave accrues monthly from your start date and rolls over up to ten days.
+          </AccordionContent>
+        </AccordionItem>
+      </Accordion>
+    ),
+  },
   {
     id: "variants",
     title: "Variants",

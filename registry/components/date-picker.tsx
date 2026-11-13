@@ -68,6 +68,8 @@ type CalendarProps = Omit<
   dir?: DatePickerDirection
   displayMonth?: Date
   events?: Date[]
+  /** Dates that cannot be picked. They stay focusable for keyboard navigation but read as disabled. */
+  isDateDisabled?: (date: Date) => boolean
   monthYearItems?: CalendarMonthYearItem[]
   nextLabel?: string
   onDisplayMonthChange?: (month: Date) => void
@@ -76,6 +78,10 @@ type CalendarProps = Omit<
   previousLabel?: string
   selectedDate?: Date
   showTime?: boolean
+  /** Marks today with brand text and a dot. Defaults to true. */
+  showToday?: boolean
+  /** The date treated as today. Defaults to the current date. */
+  today?: Date
   surfaceSize?: "calendar" | "picker"
   timeLabel?: React.ReactNode
   timeValue?: CalendarTimeValue
@@ -91,6 +97,8 @@ type RangeCalendarProps = Omit<
   defaultValue?: CalendarRange
   dir?: DatePickerDirection
   displayMonth?: Date
+  /** Dates that cannot be picked. They stay focusable for keyboard navigation but read as disabled. */
+  isDateDisabled?: (date: Date) => boolean
   nextLabel?: string
   onDisplayMonthChange?: (month: Date) => void
   onPresetSelect?: (preset: CalendarPreset) => void
@@ -99,6 +107,10 @@ type RangeCalendarProps = Omit<
   previousLabel?: string
   showPresets?: boolean
   showTime?: boolean
+  /** Marks today with brand text and a dot. Defaults to true. */
+  showToday?: boolean
+  /** The date treated as today. Defaults to the current date. */
+  today?: Date
   timeLabel?: React.ReactNode
   timeValue?: CalendarTimeValue
   type?: RangeCalendarType
@@ -197,7 +209,7 @@ const calendarSurface = cva(
 
 const pickerTrigger = cva(
   [
-    "group/date-trigger relative flex w-[var(--bh-date-trigger-width)] max-w-full items-center gap-[var(--bh-space-md-8)] rounded-[var(--bh-radius-lg-8)]",
+    "group/date-trigger relative flex w-[var(--bh-date-trigger-width)] max-w-full items-center rounded-[var(--bh-radius-lg-8)]",
     "bg-[var(--bh-interactive-input-default)] text-start outline-none",
     "[--bh-date-trigger-border:var(--bh-border-input)] [--bh-date-trigger-elevation:inset_0px_0px_0px_var(--bh-border-width-default)_var(--bh-date-trigger-border),var(--elevation-component-default)]",
     "text-[length:var(--bh-text-body-sm-regular-font-size)] font-[var(--bh-text-body-sm-regular-font-weight)] leading-[var(--bh-text-body-sm-regular-line-height)] tracking-[var(--bh-text-body-sm-regular-letter-spacing)]",
@@ -210,7 +222,8 @@ const pickerTrigger = cva(
       density: {
         compact: "h-[var(--bh-button-xs-height)] px-[var(--bh-space-md-8)]",
         default: "h-[var(--bh-button-sm-height)] px-[var(--bh-space-lg-10)]",
-        comfortable: "h-[var(--bh-date-trigger-height)] px-[var(--bh-space-xl-12)]",
+        // Library Date Picker field: 12px before the icon, 10px after the value.
+        comfortable: "h-[var(--bh-date-trigger-height)] ps-[var(--bh-space-xl-12)] pe-[var(--bh-space-lg-10)]",
       },
     },
     defaultVariants: {
@@ -264,13 +277,17 @@ const dayCellButton = cva(
     variants: {
       state: {
         default:
-          "rounded-[var(--bh-control-default)] text-[var(--bh-content-default)] hover:bg-[var(--bh-interactive-ghost-hover)]",
+          "rounded-[var(--bh-control-default)] text-[var(--bh-content-default)] hover:bg-[var(--bh-date-day-hover-bg)] hover:text-[var(--bh-date-day-hover-color)]",
         outside:
           "rounded-[var(--bh-control-default)] text-[var(--bh-content-disabled)]",
+        disabled:
+          "cursor-not-allowed rounded-[var(--bh-control-default)] text-[var(--bh-content-disabled)]",
+        today:
+          "rounded-[var(--bh-control-default)] text-[var(--bh-date-today-color)] hover:bg-[var(--bh-date-day-hover-bg)] after:absolute after:bottom-[var(--bh-date-event-dot-offset-bottom)] after:left-1/2 after:size-[var(--bh-date-event-dot-size)] after:-translate-x-1/2 after:rounded-[var(--bh-radius-full)] after:bg-[var(--bh-date-today-dot-bg)] rtl:after:translate-x-1/2",
         event:
           "rounded-[var(--bh-control-default)] text-[var(--bh-content-brand-default)] after:absolute after:bottom-[var(--bh-date-event-dot-offset-bottom)] after:left-1/2 after:size-[var(--bh-date-event-dot-size)] after:-translate-x-1/2 after:rounded-[var(--bh-radius-full)] after:bg-[var(--bh-content-brand-default)] rtl:after:translate-x-1/2",
         selected:
-          "rounded-[var(--bh-control-default)] bg-[var(--bh-bg-brand-bold)] text-[var(--bh-content-on-brand)] hover:bg-[var(--bh-bg-brand-bold)] hover:shadow-[inset_0_0_0_var(--bh-border-width-default)_var(--bh-border-focus)]",
+          "rounded-[var(--bh-control-default)] bg-[var(--bh-date-day-selected-bg)] text-[var(--bh-date-day-selected-color)] hover:bg-[var(--bh-date-day-selected-bg)] hover:shadow-[inset_0_0_0_var(--bh-border-width-default)_var(--bh-border-focus)]",
         range:
           "rounded-none bg-[var(--bh-bg-brand-subtle)] text-[var(--bh-content-brand-strong)] hover:bg-[var(--bh-bg-brand-subtle)]",
       },
@@ -295,6 +312,7 @@ function Calendar({
   dir,
   displayMonth,
   events,
+  isDateDisabled,
   monthYearItems,
   nextLabel = "Next month",
   onDisplayMonthChange,
@@ -303,7 +321,9 @@ function Calendar({
   previousLabel = "Previous month",
   selectedDate,
   showTime = false,
+  showToday = true,
   surfaceSize = "calendar",
+  today,
   timeLabel = "Time",
   timeValue = defaultTimeValue,
   title,
@@ -317,6 +337,7 @@ function Calendar({
     startOfMonth(displayMonth ?? controlledValue ?? defaultValue ?? new Date())
   )
   const [internalView, setInternalView] = React.useState<CalendarView>("days")
+  const [currentDay] = React.useState(() => startOfDay(new Date()))
   const selected = controlledValue ?? internalValue
   const activeDisplayMonth = startOfMonth(displayMonth ?? internalDisplayMonth)
   const activeView = view ?? internalView
@@ -357,7 +378,9 @@ function Calendar({
       <CalendarMonth
         displayMonth={activeDisplayMonth}
         eventDates={eventDates}
+        isDateDisabled={isDateDisabled}
         mode="single"
+        today={showToday ? (today ?? currentDay) : undefined}
         className="w-full"
         nextLabel={nextLabel}
         onDisplayMonthChange={updateDisplayMonth}
@@ -396,6 +419,7 @@ function RangeCalendar({
   defaultValue = {},
   dir,
   displayMonth,
+  isDateDisabled,
   nextLabel = "Next month",
   onDisplayMonthChange,
   onPresetSelect,
@@ -404,8 +428,10 @@ function RangeCalendar({
   previousLabel = "Previous month",
   showPresets,
   showTime = false,
+  showToday = true,
   timeLabel = "Time",
   timeValue = defaultTimeValue,
+  today,
   type = "double",
   value,
   ...props
@@ -457,7 +483,7 @@ function RangeCalendar({
       data-slot="range-calendar"
       data-type={type}
       dir={dir}
-      className={cn(calendarSurface({ layout: "range" }), className)}
+      className={cn(calendarSurface({ layout: "range", surfaceSize: null }), className)}
       {...props}
     >
       {shouldShowPresets ? (
@@ -496,8 +522,10 @@ function RangeCalendar({
         {monthNodes.map((month, index) => (
           <CalendarMonth
             displayMonth={month}
+            isDateDisabled={isDateDisabled}
             key={month.toISOString()}
             mode="range"
+            today={showToday ? (today ?? presetReferenceDate) : undefined}
             className="w-[var(--bh-date-range-month-width)]"
             nextLabel={nextLabel}
             onDisplayMonthChange={updateDisplayMonth}
@@ -762,22 +790,27 @@ function DatePickerTrigger({
       {...props}
     >
       <span
-        aria-hidden="true"
-        data-slot="date-picker-trigger-icon"
-        className="flex size-[var(--bh-date-trigger-icon-slot-size)] shrink-0 items-center justify-center text-[var(--bh-content-muted)] group-disabled/date-trigger:text-[var(--bh-content-disabled)] [&_svg:not([class*='size-'])]:size-[var(--bh-date-trigger-icon-size)]"
+        data-slot="date-picker-trigger-content"
+        className="flex min-w-0 flex-1 items-center gap-[var(--bh-date-trigger-gap)]"
       >
-        {icon ?? <CalendarDaysIcon strokeWidth="var(--bh-icon-stroke-180)" />}
-      </span>
-      <span
-        data-slot="date-picker-trigger-value"
-        dir="auto"
-        className={cn(
-          "min-w-0 flex-1 truncate text-start",
-          hasValue ? "text-[var(--bh-content-default)]" : "text-[var(--bh-content-muted)]",
-          disabled && "text-[var(--bh-content-disabled)]"
-        )}
-      >
-        {hasValue ? value : placeholder}
+        <span
+          aria-hidden="true"
+          data-slot="date-picker-trigger-icon"
+          className="flex size-[var(--bh-date-trigger-icon-slot-size)] shrink-0 items-center justify-center text-[var(--bh-content-muted)] group-disabled/date-trigger:text-[var(--bh-content-disabled)] [&_svg:not([class*='size-'])]:size-[var(--bh-date-trigger-icon-size)]"
+        >
+          {icon ?? <CalendarDaysIcon strokeWidth="var(--bh-icon-stroke-180)" />}
+        </span>
+        <span
+          data-slot="date-picker-trigger-value"
+          dir="auto"
+          className={cn(
+            "min-w-0 flex-1 truncate text-start",
+            hasValue ? "text-[var(--bh-content-default)]" : "text-[var(--bh-content-muted)]",
+            disabled && "text-[var(--bh-content-disabled)]"
+          )}
+        >
+          {hasValue ? value : placeholder}
+        </span>
       </span>
     </button>
   )
@@ -787,6 +820,7 @@ function CalendarMonth({
   className,
   displayMonth,
   eventDates,
+  isDateDisabled,
   mode,
   nextLabel,
   onDisplayMonthChange,
@@ -801,11 +835,13 @@ function CalendarMonth({
   timeLabel,
   timeValue,
   title,
+  today,
   view = "days",
 }: {
   className?: string
   displayMonth: Date
   eventDates?: Date[]
+  isDateDisabled?: (date: Date) => boolean
   mode: CalendarMode
   nextLabel: string
   onDisplayMonthChange: (month: Date) => void
@@ -820,6 +856,7 @@ function CalendarMonth({
   timeLabel: React.ReactNode
   timeValue: CalendarTimeValue
   title?: React.ReactNode
+  today?: Date
   view?: CalendarView
 }) {
   const cells = React.useMemo(() => getCalendarCells(displayMonth), [displayMonth])
@@ -968,12 +1005,14 @@ function CalendarMonth({
                       cell={cell}
                       displayMonth={displayMonth}
                       eventDates={eventDates}
+                      isDateDisabled={isDateDisabled}
                       key={cell.date.toISOString()}
                       mode={mode}
                       onKeyboardNavigateDate={handleKeyboardNavigateDate}
                       onSelectDate={onSelectDate}
                       range={range}
                       selectedDate={selectedDate}
+                      today={today}
                     />
                   ))}
                 </div>
@@ -1007,28 +1046,34 @@ function CalendarDayCell({
   cell,
   displayMonth,
   eventDates,
+  isDateDisabled,
   mode,
   onKeyboardNavigateDate,
   onSelectDate,
   range,
   selectedDate,
+  today,
 }: {
   cell: CalendarCell
   displayMonth: Date
   eventDates?: Date[]
+  isDateDisabled?: (date: Date) => boolean
   mode: CalendarMode
   onKeyboardNavigateDate: (date: Date) => void
   onSelectDate: (date: Date) => void
   range?: CalendarRange
   selectedDate?: Date
+  today?: Date
 }) {
-  const { inRange, outside, rangeEndpoint, selected, state } = getCalendarDayState({
+  const { disabled, inRange, isToday, outside, rangeEndpoint, selected, state } = getCalendarDayState({
     date: cell.date,
     displayMonth,
     eventDates,
+    isDateDisabled,
     mode,
     range,
     selectedDate,
+    today,
   })
 
   function handleKeyDown(event: React.KeyboardEvent<HTMLButtonElement>) {
@@ -1042,11 +1087,14 @@ function CalendarDayCell({
 
   return (
     <button
-      aria-disabled={outside || undefined}
+      aria-current={isToday && !outside ? "date" : undefined}
+      aria-disabled={outside || disabled || undefined}
       aria-label={formatCalendarDate(cell.date, { month: "long" })}
       aria-selected={selected || undefined}
       data-calendar-date={toCalendarDateId(cell.date)}
+      data-disabled={disabled ? "true" : undefined}
       data-outside={outside ? "true" : undefined}
+      data-today={isToday && !outside ? "true" : undefined}
       data-range-endpoint={rangeEndpoint ? "true" : undefined}
       data-slot="calendar-cell"
       disabled={outside}
@@ -1057,7 +1105,9 @@ function CalendarDayCell({
         inRange && cell.weekday === 0 && "rounded-s-[var(--bh-control-default)]",
         inRange && cell.weekday === 6 && "rounded-e-[var(--bh-control-default)]"
       )}
-      onClick={() => onSelectDate(cell.date)}
+      onClick={() => {
+        if (!disabled) onSelectDate(cell.date)
+      }}
       onKeyDown={handleKeyDown}
     >
       {cell.date.getDate()}

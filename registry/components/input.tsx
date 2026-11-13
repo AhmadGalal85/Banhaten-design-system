@@ -80,6 +80,8 @@ type InputCommonProps = InputNativeProps & {
   hasHelperText?: boolean
   /** @deprecated Use showInfo or an explicit trailingIcon. */
   hasInformationIcon?: boolean
+  /** Shows the library label's 16px information icon after the label text, as Select and Textarea do. */
+  hasLabelInformationIcon?: boolean
   /** @deprecated Use showAtSign or an explicit leadingIcon. */
   hasLeadingIcon?: boolean
   hasLabel?: boolean
@@ -140,6 +142,19 @@ const inputSurface = cva(
       },
     },
     compoundVariants: [
+      // Library Soft style: fill only, no stroke and no shadow. Error adds the 1px danger stroke back;
+      // focus keeps the shared focus ring.
+      {
+        variant: "soft",
+        class:
+          "[--elevation-input-surface:none] [--elevation-input-overlay:none] [--elevation-input-disabled-overlay:none]",
+      },
+      {
+        variant: "soft",
+        state: "error",
+        class:
+          "[--elevation-input-overlay:inset_0px_0px_0px_var(--bh-border-width-default)_var(--bh-input-border,var(--bh-border-input))]",
+      },
       {
         variant: "soft",
         state: "disabled",
@@ -161,8 +176,8 @@ const inputContent = cva(
       size: {
         // Library Input frame: 8px content padding, and the value starts 4px further in when nothing precedes it,
         // so text sits 12px from the edge and trailing icons 8px.
-        md: "px-[var(--bh-input-content-padding-x)] [&>[data-slot=input-control]:first-child]:ps-[var(--bh-input-value-inset)]",
-        lg: "px-[var(--bh-input-content-padding-x)] [&>[data-slot=input-control]:first-child]:ps-[var(--bh-input-value-inset)]",
+        md: "px-[var(--bh-input-content-padding-x)] [&>[data-slot=input-control]:first-child]:ps-[var(--bh-input-value-inset)] [&>[data-slot=input-inline-addon]+[data-slot=input-control]]:ps-[var(--bh-input-value-inset)]",
+        lg: "px-[var(--bh-input-content-padding-x)] [&>[data-slot=input-control]:first-child]:ps-[var(--bh-input-value-inset)] [&>[data-slot=input-inline-addon]+[data-slot=input-control]]:ps-[var(--bh-input-value-inset)]",
         comfortable: "px-[var(--bh-input-comfortable-padding-x)]",
       },
     },
@@ -212,16 +227,23 @@ const inputTag = cva(
 const inputSegment = cva(
   [
     "inline-flex h-full shrink-0 items-center justify-center gap-[var(--bh-input-segment-gap)]",
-    "bg-transparent px-[var(--bh-input-segment-padding-x)]",
-    "text-[length:var(--bh-text-body-sm-regular-font-size)]",
-    "font-[var(--bh-text-body-sm-regular-font-weight)]",
-    "leading-[var(--bh-text-body-sm-regular-line-height)]",
-    "tracking-[var(--bh-text-body-sm-regular-letter-spacing)]",
+    "bg-transparent",
+    "text-[length:var(--bh-text-body-sm-medium-font-size)]",
+    "font-[var(--bh-text-body-sm-medium-font-weight)]",
+    "leading-[var(--bh-text-body-sm-medium-line-height)]",
+    "tracking-[var(--bh-text-body-sm-medium-letter-spacing)]",
     "text-[var(--bh-content-subtle)]",
     "disabled:text-[var(--bh-content-disabled)]",
   ],
   {
     variants: {
+      // Library Input: add-on text sits 12px from each edge; Input Button frames use 10px plus a 2px label inset.
+      // Buttons read content/default, dropdowns (Inline style) and add-ons content/subtle.
+      segmentKind: {
+        addon: "px-[var(--bh-input-addon-padding-x)]",
+        button: "px-[var(--bh-input-segment-padding-x)] text-[var(--bh-content-default)]",
+        dropdown: "px-[var(--bh-input-segment-padding-x)]",
+      },
       side: {
         leading: "border-e border-[var(--bh-border-input)]",
         trailing: "border-s border-[var(--bh-border-input)]",
@@ -239,6 +261,7 @@ const inputSegment = cva(
     },
     defaultVariants: {
       interactive: false,
+      segmentKind: "addon",
       side: "leading",
       disabled: false,
     },
@@ -285,6 +308,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
       errorMessage,
       hasHelperText,
       hasInformationIcon,
+      hasLabelInformationIcon = false,
       hasLeadingIcon,
       hasLabel,
       id,
@@ -430,6 +454,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
         {shouldRenderLabel ? (
           <InputLabel
             className={labelClassName}
+            hasInformationIcon={hasLabelInformationIcon}
             htmlFor={inputId}
             isOptional={isOptional}
             isRequired={isSemanticallyRequired}
@@ -479,7 +504,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
 
               {kind === "inline-add-on" &&
               hasRenderableContent(inlineLeadingAddon) ? (
-                <InputInlineAddon disabled={isDisabled}>
+                <InputInlineAddon disabled={isDisabled} side="leading">
                   {inlineLeadingAddon}
                 </InputInlineAddon>
               ) : null}
@@ -513,7 +538,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
 
               {kind === "inline-add-on" &&
               hasRenderableContent(inlineTrailingAddon) ? (
-                <InputInlineAddon disabled={isDisabled}>
+                <InputInlineAddon disabled={isDisabled} side="trailing">
                   {inlineTrailingAddon}
                 </InputInlineAddon>
               ) : null}
@@ -565,6 +590,7 @@ Input.displayName = "Input"
 
 function InputLabel({
   className,
+  hasInformationIcon = false,
   htmlFor,
   isOptional,
   isRequired,
@@ -572,6 +598,7 @@ function InputLabel({
   optionalText,
 }: {
   className?: string
+  hasInformationIcon?: boolean
   htmlFor: string
   isOptional: boolean
   isRequired: boolean
@@ -610,6 +637,20 @@ function InputLabel({
           className="min-w-0 shrink-0 whitespace-nowrap text-[length:var(--bh-text-body-xs-regular-font-size)] font-[var(--bh-text-body-xs-regular-font-weight)] leading-[var(--bh-text-body-xs-regular-line-height)] tracking-[var(--bh-text-body-xs-regular-letter-spacing)] text-[var(--bh-content-subtle)]"
         >
           {optionalText}
+        </span>
+      ) : null}
+      {hasInformationIcon ? (
+        <span
+          aria-hidden="true"
+          data-slot="input-label-info-icon"
+          className="flex size-[var(--bh-input-icon-size)] shrink-0 items-center justify-center text-[var(--bh-content-muted)]"
+        >
+          <InfoIcon
+            aria-hidden="true"
+            className="size-[var(--bh-input-info-icon-size)]"
+            focusable="false"
+            strokeWidth="var(--bh-icon-stroke-225)"
+          />
         </span>
       ) : null}
     </label>
@@ -668,7 +709,7 @@ function InputLeadingIcon({
       aria-hidden="true"
       data-slot="input-leading-icon"
       className={cn(
-        "flex size-[var(--bh-input-icon-slot-size)] shrink-0 items-center justify-center text-[var(--bh-content-muted)]",
+        "flex size-[var(--bh-input-icon-slot-size)] shrink-0 items-center justify-center text-[var(--bh-content-subtle)]",
         "[&>img]:size-[var(--bh-input-icon-size)] [&>img]:shrink-0 [&>img]:object-contain",
         "[&>svg]:size-[var(--bh-input-icon-size)] [&>svg]:shrink-0",
         disabled && "text-[var(--bh-content-disabled)]"
@@ -720,16 +761,23 @@ function InputInfoIcon({
 function InputInlineAddon({
   children,
   disabled,
+  side,
 }: {
   children: React.ReactNode
   disabled: boolean
+  side: "leading" | "trailing"
 }) {
   return (
     <span
+      data-side={side}
       data-slot="input-inline-addon"
       dir="auto"
       className={cn(
         "shrink-0 whitespace-nowrap text-[var(--bh-content-subtle)]",
+        "text-[length:var(--bh-text-body-sm-medium-font-size)] font-[var(--bh-text-body-sm-medium-font-weight)]",
+        "leading-[var(--bh-text-body-sm-medium-line-height)] tracking-[var(--bh-text-body-sm-medium-letter-spacing)]",
+        // Library Inline Add-on: the prefix starts 12px from the edge like the value; the suffix ends 12px from it.
+        side === "leading" ? "ps-[var(--bh-input-value-inset)]" : "pe-[var(--bh-input-value-inset)]",
         disabled && "text-[var(--bh-content-disabled)]"
       )}
     >
@@ -779,17 +827,19 @@ function InputSegment({
   children,
   disabled,
   interactive = false,
+  segmentKind = "addon",
   side,
 }: {
   buttonProps?: InputActionButtonProps
   children: React.ReactNode
   disabled: boolean
   interactive?: boolean
+  segmentKind?: "addon" | "button" | "dropdown"
   side: "leading" | "trailing"
 }) {
   const isDisabled = disabled || Boolean(interactive && buttonProps?.disabled)
   const className = cn(
-    inputSegment({ disabled: isDisabled, interactive, side }),
+    inputSegment({ disabled: isDisabled, interactive, segmentKind, side }),
     interactive && buttonProps?.className
   )
 
@@ -897,8 +947,21 @@ function renderInputSegment({
   const isDropdown = kind === `${side}-dropdown`
   if (isDropdown || (kind === `${side}-button` && hasRenderableContent(buttonLabel))) {
     return (
-      <InputSegment buttonProps={buttonProps} disabled={disabled} interactive side={side}>
-        {buttonLabel}
+      <InputSegment
+        buttonProps={buttonProps}
+        disabled={disabled}
+        interactive
+        segmentKind={isDropdown ? "dropdown" : "button"}
+        side={side}
+      >
+        {hasRenderableContent(buttonLabel) ? (
+          <span
+            data-slot="input-segment-label"
+            className="px-[var(--bh-input-segment-label-padding-x)]"
+          >
+            {buttonLabel}
+          </span>
+        ) : null}
         {isDropdown ? <ChevronIcon /> : null}
       </InputSegment>
     )

@@ -66,6 +66,21 @@
       "type": "React.ComponentProps<\"button\">",
       "default": null,
       "description": "Forwards accessible trigger attributes such as id and aria-label without replacing DatePicker geometry."
+    },
+    "isDateDisabled": {
+      "type": "(date: Date) => boolean",
+      "default": null,
+      "description": "Calendar and RangeCalendar (and calendarProps on the pickers): marks dates that cannot be picked. They read as disabled and ignore clicks but stay reachable with the arrow keys."
+    },
+    "showToday": {
+      "type": "boolean",
+      "default": true,
+      "description": "Calendar and RangeCalendar: marks today with brand text and a 4px dot, matching the library Calendar Cell Today type."
+    },
+    "today": {
+      "type": "Date",
+      "default": "current date",
+      "description": "Calendar and RangeCalendar: the date treated as today for the marker."
     }
   },
   "defaults": {
@@ -121,7 +136,6 @@
     "examples/date-picker-demo.tsx"
   ],
   "tokens": [
-    "--bh-bg-brand-bold",
     "--bh-bg-brand-subtle",
     "--bh-bg-default",
     "--bh-bg-default-hover",
@@ -138,10 +152,13 @@
     "--bh-content-default",
     "--bh-content-disabled",
     "--bh-content-muted",
-    "--bh-content-on-brand",
     "--bh-content-subtle",
     "--bh-control-default",
     "--bh-date-day-cell-height",
+    "--bh-date-day-hover-bg",
+    "--bh-date-day-hover-color",
+    "--bh-date-day-selected-bg",
+    "--bh-date-day-selected-color",
     "--bh-date-event-dot-offset-bottom",
     "--bh-date-event-dot-size",
     "--bh-date-list-item-height",
@@ -162,8 +179,11 @@
     "--bh-date-time-input-min-height",
     "--bh-date-title-chevron-size",
     "--bh-date-title-height",
+    "--bh-date-today-color",
+    "--bh-date-today-dot-bg",
     "--bh-date-trigger-border",
     "--bh-date-trigger-elevation",
+    "--bh-date-trigger-gap",
     "--bh-date-trigger-height",
     "--bh-date-trigger-icon-size",
     "--bh-date-trigger-icon-slot-size",

@@ -13,8 +13,8 @@
       "value": "var(--elevation-03)"
     },
     "--elevation-slider-thumb-focus": {
-      "type": "alias",
-      "value": "var(--elevation-slider-thumb), var(--elevation-component-focus-ring)"
+      "type": "shadow",
+      "value": "inset 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 30%, transparent), var(--elevation-slider-thumb)"
     },
     "--elevation-slider-tooltip": {
       "type": "alias",

@@ -1,9 +1,18 @@
 {
   "owner": "sidebar",
+  "projections": {
+    "darkEffects": [
+      "--elevation-sidebar-item-focus"
+    ]
+  },
   "values": {
     "--elevation-sidebar": {
       "type": "shadow",
       "value": "inset calc(var(--bh-border-width-default) * -1) 0px 0px 0px var(--bh-sidebar-border), var(--elevation-component-surface)"
+    },
+    "--elevation-sidebar-item-focus": {
+      "type": "shadow",
+      "value": "0px 0px 0px var(--bh-border-width-default) var(--bh-border-focus)"
     }
   }
 }

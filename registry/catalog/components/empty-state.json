@@ -1,5 +1,5 @@
 {
-  "description": "Expanded empty and result state composition with neutral icon halo, title, supporting copy, optional Button actions, alignment, compact density, custom icons, and RTL-safe text.",
+  "description": "Expanded empty and result state composition with neutral icon halo, title, supporting copy, optional Button actions, alignment, compact density, custom icons, an illustration type, and RTL-safe text.",
   "status": "expanded",
   "dependencies": {
     "lucide-react": "^1.17.0"
@@ -31,7 +31,9 @@
     "title and description copy",
     "primary and secondary actions",
     "custom icon",
-    "RTL"
+    "RTL",
+    "illustration type (128px, 90px compact) via the illustration prop",
+    "compact description at body-sm (Figma size Sm)"
   ],
   "rtl": {
     "inheritsDirection": false,
@@ -60,13 +62,17 @@
     "--bh-font-family",
     "--bh-radius-full",
     "--bh-space-10xl-80",
+    "--bh-space-12xl-128",
     "--bh-space-13xl-160",
     "--bh-space-16xl-256",
     "--bh-space-19xl-384",
-    "--bh-space-3xl-16",
+    "--bh-space-4xl-20",
     "--bh-space-5xl-24",
     "--bh-space-6xl-32",
     "--bh-space-9xl-64",
+    "--bh-space-lg-10",
+    "--bh-space-md-8",
+    "--bh-space-none",
     "--bh-space-xl-12",
     "--bh-space-xs-4",
     "--bh-text-base-letter-spacing",
@@ -74,6 +80,10 @@
     "--bh-text-body-md-regular-font-weight",
     "--bh-text-body-md-regular-letter-spacing",
     "--bh-text-body-md-regular-line-height",
+    "--bh-text-body-sm-regular-font-size",
+    "--bh-text-body-sm-regular-font-weight",
+    "--bh-text-body-sm-regular-letter-spacing",
+    "--bh-text-body-sm-regular-line-height",
     "--bh-text-heading-xs-semibold-font-size",
     "--bh-text-heading-xs-semibold-font-weight",
     "--bh-text-heading-xs-semibold-letter-spacing",

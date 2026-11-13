@@ -74,8 +74,8 @@ Do not hard-code the Figma fallback values in component code. The current Figma 
 ## Implementation Notes
 
 - Prefer `border-top` or a 1px block rule instead of a filled rectangle.
-- Use `border-style: dashed` for the Figma dotted variant unless the platform has a distinct dotted token or renderer.
-- Compose labeled section breaks outside `Divider`; the core primitive should stay a small separator.
+- The dotted type is a 1px rule of 2px dots and 2px gaps drawn from `--bh-border-subtle`. `Divider`, `ContentDivider`, and the catalog content divider all use this same treatment.
+- Use `ContentDivider` for a labeled section break (Figma Content divider): two decorative rules 8px from a label or a `Button` soft `sm`, with `type="solid" | "dotted"`. The core `Divider` stays a small separator.
 
 ## Install
 
@@ -108,10 +108,11 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 
 | Field | Values |
 | --- | --- |
-| `supportedExports` | `components/divider.tsx: Divider, dividerVariants` |
-| `parts` | `Divider` |
+| `supportedExports` | `components/divider.tsx: ContentDivider, Divider, dividerVariants` |
+| `parts` | `Divider`, `ContentDivider` |
 | `registryDependencies` | None |
 | `directions` | `horizontal`, `vertical` |
-| `tokens` | `--bh-border-subtle`, `--bh-space-15xl-224`, `--bh-space-xxs-2`, `--bh-space-xxxs-1` |
+| `features` | `ContentDivider: label or Button between two rules (Figma Content divider)`, `one dotted treatment (2px on, 2px off) for Divider, ContentDivider, and the catalog content divider` |
+| `tokens` | `--bh-border-subtle`, `--bh-content-default`, `--bh-space-15xl-224`, `--bh-space-5xl-24`, `--bh-space-md-8`, `--bh-space-xxs-2`, `--bh-space-xxxs-1`, `--bh-text-body-md-regular-font-size`, `--bh-text-body-md-regular-font-weight`, `--bh-text-body-md-regular-letter-spacing`, `--bh-text-body-md-regular-line-height` |
 | `types` | `solid`, `dotted` |
 <!-- registry-contract:end -->

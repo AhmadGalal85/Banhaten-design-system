@@ -93,23 +93,23 @@ const coreFormsCode = `<div className="flex flex-wrap items-center gap-4">
 const statusCode = `<div className="flex flex-wrap items-center gap-5">
   <Avatar size="2xl">
     <AvatarIcon />
-    <AvatarStatus status="offline" size="small" />
+    <AvatarStatus status="offline" />
   </Avatar>
   <Avatar size="2xl">
     <AvatarImage src={avatarUrl} alt="Profile portrait" />
-    <AvatarStatus status="available" size="small" />
+    <AvatarStatus status="available" />
   </Avatar>
   <Avatar size="2xl">
     <AvatarFallback>AG</AvatarFallback>
-    <AvatarStatus status="busy" size="small" />
+    <AvatarStatus status="busy" />
   </Avatar>
   <Avatar size="2xl">
     <AvatarFallback>AG</AvatarFallback>
-    <AvatarStatus status="away" size="small" />
+    <AvatarStatus status="away" />
   </Avatar>
   <Avatar size="2xl">
     <AvatarFallback>AG</AvatarFallback>
-    <AvatarStatus status="blocked" size="small" />
+    <AvatarStatus status="blocked" />
   </Avatar>
 </div>`
 
@@ -118,7 +118,7 @@ const actionsCode = `<div className="flex flex-wrap items-center gap-5">
     <Avatar key={action} size="2xl">
       <AvatarImage src={avatarUrl} alt="Profile portrait" />
       <AvatarFallback>AG</AvatarFallback>
-      <AvatarAction type={action} size="xlarge" />
+      <AvatarAction type={action} />
     </Avatar>
   ))}
 </div>`
@@ -186,7 +186,7 @@ const identityCode = `<div className="flex min-w-0 items-center gap-3">
   <Avatar size="xl">
     <AvatarImage src={avatarUrl} alt="John Doe" />
     <AvatarFallback>JD</AvatarFallback>
-    <AvatarStatus status="available" size="small" />
+    <AvatarStatus status="available" />
   </Avatar>
   <div className="min-w-0">
     <p className="truncate text-base font-semibold text-[var(--bh-content-default)]">
@@ -210,7 +210,7 @@ const triggerCode = `<div className="flex flex-wrap items-center gap-3">
     Message
     <Avatar size="sm">
       <AvatarFallback>ER</AvatarFallback>
-      <AvatarStatus status="available" size="tiny" />
+      <AvatarStatus status="available" />
     </Avatar>
   </Button>
 </div>`
@@ -220,7 +220,7 @@ const rtlCode = `<div dir="rtl" className="grid gap-5">
     <Avatar size="xl">
       <AvatarImage src={avatarUrl} alt="أحمد جلال" />
       <AvatarFallback>أج</AvatarFallback>
-      <AvatarStatus status="available" size="small" />
+      <AvatarStatus status="available" />
     </Avatar>
     <div className="min-w-0">
       <p className="truncate text-base font-semibold text-[var(--bh-content-default)]">
@@ -338,7 +338,7 @@ function AvatarActionPreview({ action }: { action: AvatarActionId }) {
     <Avatar data-audit-avatar size="2xl">
       <AvatarImage src={avatarUrl} alt="Profile portrait" />
       <AvatarFallback>AG</AvatarFallback>
-      <AvatarAction type={action} size="xlarge" />
+      <AvatarAction type={action} />
     </Avatar>
   )
 }
@@ -355,7 +355,7 @@ function IdentityRow({
       <Avatar size={size}>
         <AvatarImage src={avatarUrl} alt="John Doe" />
         <AvatarFallback>JD</AvatarFallback>
-        <AvatarStatus status="available" size={compact ? "tiny" : "small"} />
+        <AvatarStatus status="available" />
       </Avatar>
       <div className="min-w-0">
         <p
@@ -430,7 +430,7 @@ const avatarAlternatives: DocAlternative[] = [
             ) : (
               <AvatarFallback>{sample.fallback}</AvatarFallback>
             )}
-            <AvatarStatus status={sample.status} size="small" />
+            <AvatarStatus status={sample.status} />
           </Avatar>
         ))}
       </div>
@@ -539,7 +539,7 @@ const avatarAlternatives: DocAlternative[] = [
     id: "identity",
     title: "Identity rows",
     description:
-      "The standard and compact profile rows: xl with a small status dot, md with a tiny one and a tighter type scale.",
+      "The standard and compact profile rows: xl and md, each with the status dot size Figma pairs with that avatar size, and the md row on a tighter type scale.",
     code: identityCode,
     children: (
       <div className="grid w-full gap-5 sm:grid-cols-2">
@@ -567,7 +567,7 @@ const avatarAlternatives: DocAlternative[] = [
           Message
           <Avatar size="sm">
             <AvatarFallback>ER</AvatarFallback>
-            <AvatarStatus status="available" size="tiny" />
+            <AvatarStatus status="available" />
           </Avatar>
         </Button>
       </div>
@@ -585,7 +585,7 @@ const avatarAlternatives: DocAlternative[] = [
           <Avatar data-audit-avatar size="xl">
             <AvatarImage src={avatarUrl} alt="أحمد جلال" />
             <AvatarFallback>أج</AvatarFallback>
-            <AvatarStatus status="available" size="small" />
+            <AvatarStatus status="available" />
           </Avatar>
           <div className="min-w-0">
             <p className="truncate text-base font-semibold text-[var(--bh-content-default)]">
@@ -599,11 +599,11 @@ const avatarAlternatives: DocAlternative[] = [
         <div className="flex flex-wrap items-center gap-5">
           <Avatar data-audit-avatar size="2xl">
             <AvatarFallback>أج</AvatarFallback>
-            <AvatarAction size="xlarge" type="edit" />
+            <AvatarAction type="edit" />
           </Avatar>
           <Avatar data-audit-avatar size="2xl">
             <AvatarFallback>نع</AvatarFallback>
-            <AvatarStatus size="small" status="busy" />
+            <AvatarStatus status="busy" />
           </Avatar>
           <AvatarGroup>
             {Array.from({ length: 4 }).map((_, index) => (

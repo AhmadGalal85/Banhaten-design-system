@@ -20,6 +20,13 @@ export function ProgressDemo() {
         value={68}
       />
 
+      <Progress
+        aria-label="Profile completion"
+        labelPosition="inline"
+        tone="green"
+        value={86}
+      />
+
       <div dir="rtl">
         <Progress
           aria-label="Arabic upload progress"

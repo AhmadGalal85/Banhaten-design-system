@@ -5,6 +5,10 @@
       "type": "dimension",
       "value": "1000px"
     },
+    "--bh-timeline-leading-date-width": {
+      "type": "dimension",
+      "value": "75px"
+    },
     "--bh-timeline-narrow-width": {
       "type": "dimension",
       "value": "600px"

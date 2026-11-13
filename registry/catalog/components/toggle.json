@@ -92,6 +92,6 @@
     "--bh-toggle-icon-size-sm",
     "--bh-toggle-offset",
     "--elevation-03",
-    "--elevation-social-button-focus-ring"
+    "--elevation-component-focus-ring-md"
   ]
 }

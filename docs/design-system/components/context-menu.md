@@ -17,6 +17,8 @@ Context Menu wraps Radix ContextMenu for right-click actions with labels, separa
 
 Context Menu reuses Banhaten menu width, item height, raised surface, hover, shadow, spacing, and typography tokens.
 
+It follows the Figma Menu spacing, the same as `Menu`: `6px` padding around the list (`--bh-menu-padding-y`, `--bh-menu-item-padding-x`), so the hover highlight is inset `6px`; items sit `4px` apart (`--bh-menu-gap`) and are `36px` tall with `6px` inner padding.
+
 ## RTL
 
 Items and shortcuts use logical spacing. Directional submenu icons flip in RTL.
@@ -55,5 +57,5 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 | `parts` | `ContextMenu`, `ContextMenuTrigger`, `ContextMenuContent`, `ContextMenuItem`, `ContextMenuCheckboxItem`, `ContextMenuRadioItem`, `ContextMenuLabel`, `ContextMenuSeparator`, `ContextMenuShortcut`, `ContextMenuSub`, `ContextMenuSubTrigger`, `ContextMenuSubContent` |
 | `registryDependencies` | None |
 | `features` | `right click trigger`, `submenus`, `checkbox items`, `radio items`, `shortcuts` |
-| `tokens` | `--bh-bg-raised`, `--bh-border-subtle`, `--bh-border-width-default`, `--bh-content-default`, `--bh-content-disabled`, `--bh-content-muted`, `--bh-menu-item-default-height`, `--bh-menu-item-hover-bg`, `--bh-menu-width`, `--bh-radius-md-6`, `--bh-radius-xl-10`, `--bh-space-3xl-16`, `--bh-space-5xl-24`, `--bh-space-8xl-48`, `--bh-space-md-8`, `--bh-space-sm-6`, `--bh-space-xs-4`, `--bh-text-body-sm-regular-font-size`, `--bh-text-body-sm-regular-font-weight`, `--bh-text-body-sm-regular-letter-spacing`, `--bh-text-body-sm-regular-line-height`, `--bh-text-body-xs-medium-font-size`, `--bh-text-body-xs-medium-font-weight`, `--bh-text-body-xs-medium-letter-spacing`, `--bh-text-body-xs-medium-line-height`, `--bh-z-popover`, `--elevation-menu` |
+| `tokens` | `--bh-bg-raised`, `--bh-border-subtle`, `--bh-border-width-default`, `--bh-content-default`, `--bh-content-disabled`, `--bh-content-muted`, `--bh-menu-divider-padding-y`, `--bh-menu-gap`, `--bh-menu-item-content-padding`, `--bh-menu-item-default-height`, `--bh-menu-item-hover-bg`, `--bh-menu-item-padding-x`, `--bh-menu-item-radius`, `--bh-menu-padding-y`, `--bh-menu-width`, `--bh-radius-xl-10`, `--bh-space-3xl-16`, `--bh-space-5xl-24`, `--bh-space-8xl-48`, `--bh-space-md-8`, `--bh-space-sm-6`, `--bh-text-body-sm-regular-font-size`, `--bh-text-body-sm-regular-font-weight`, `--bh-text-body-sm-regular-letter-spacing`, `--bh-text-body-sm-regular-line-height`, `--bh-text-body-xs-medium-font-size`, `--bh-text-body-xs-medium-font-weight`, `--bh-text-body-xs-medium-letter-spacing`, `--bh-text-body-xs-medium-line-height`, `--bh-z-popover`, `--elevation-menu` |
 <!-- registry-contract:end -->

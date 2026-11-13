@@ -3,7 +3,8 @@
   "projections": {
     "darkEffects": [
       "--elevation-checkbox-card",
-      "--elevation-checkbox-control"
+      "--elevation-checkbox-control",
+      "--elevation-checkbox-focus"
     ]
   },
   "values": {
@@ -24,8 +25,8 @@
       "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-checkbox-control-border, var(--bh-border-input)), var(--elevation-component-default)"
     },
     "--elevation-checkbox-focus": {
-      "type": "alias",
-      "value": "var(--elevation-checkbox), var(--elevation-button-focus)"
+      "type": "shadow",
+      "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-border-focus), var(--elevation-component-default), var(--elevation-component-focus-ring-sm)"
     }
   }
 }

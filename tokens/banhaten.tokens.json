@@ -6530,8 +6530,8 @@
     },
     "effects": {
       "--elevation-accordion-item": {
-        "type": "shadow",
-        "value": "none"
+        "type": "alias",
+        "value": "var(--elevation-component-default)"
       },
       "--elevation-avatar-badge": {
         "type": "shadow",
@@ -6550,12 +6550,12 @@
         "value": "var(--elevation-button-raised)"
       },
       "--elevation-button-danger-focus": {
-        "type": "alias",
-        "value": "var(--elevation-component-danger-focus-ring)"
+        "type": "shadow",
+        "value": "0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus-danger) 20%, transparent)"
       },
       "--elevation-button-focus": {
-        "type": "alias",
-        "value": "var(--elevation-component-focus-ring)"
+        "type": "shadow",
+        "value": "0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 20%, transparent)"
       },
       "--elevation-button-group": {
         "type": "shadow",
@@ -6587,7 +6587,7 @@
       },
       "--elevation-button-soft": {
         "type": "shadow",
-        "value": "inset 0px 1px 0px 0px rgb(255 255 255 / 0)"
+        "value": "inset 0px 1px 0px 0px var(--bh-alpha-alpha-transparent-to-100)"
       },
       "--elevation-button-surface": {
         "type": "alias",
@@ -6610,16 +6610,16 @@
         "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-checkbox-control-border, var(--bh-border-input)), var(--elevation-component-default)"
       },
       "--elevation-checkbox-focus": {
-        "type": "alias",
-        "value": "var(--elevation-checkbox), var(--elevation-button-focus)"
+        "type": "shadow",
+        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-border-focus), var(--elevation-component-default), var(--elevation-component-focus-ring-sm)"
       },
       "--elevation-component-danger-focus-ring": {
         "type": "shadow",
-        "value": "0px 0px 0px var(--bh-focus-ring-width) var(--bh-border-focus-danger)"
+        "value": "0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus-danger) 30%, transparent)"
       },
       "--elevation-component-danger-focus-stroke": {
         "type": "shadow",
-        "value": "0px 0px 0px var(--bh-border-width-default) var(--bh-bg-default), 0px 0px 0px calc(var(--bh-border-width-default) + var(--bh-focus-ring-width)) var(--bh-border-focus-danger)"
+        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-border-focus-danger), 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus-danger) 30%, transparent)"
       },
       "--elevation-component-default": {
         "type": "shadow",
@@ -6627,11 +6627,19 @@
       },
       "--elevation-component-focus-ring": {
         "type": "shadow",
-        "value": "0px 0px 0px var(--bh-focus-ring-width) var(--bh-border-focus)"
+        "value": "0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 30%, transparent)"
+      },
+      "--elevation-component-focus-ring-md": {
+        "type": "shadow",
+        "value": "0px 0px 0px calc(var(--bh-border-width-strong) + var(--bh-border-width-default)) color-mix(in srgb, var(--bh-border-focus) 30%, transparent)"
+      },
+      "--elevation-component-focus-ring-sm": {
+        "type": "shadow",
+        "value": "0px 0px 0px var(--bh-border-width-strong) color-mix(in srgb, var(--bh-border-focus) 30%, transparent)"
       },
       "--elevation-component-focus-stroke": {
         "type": "shadow",
-        "value": "0px 0px 0px var(--bh-border-width-default) var(--bh-bg-default), 0px 0px 0px calc(var(--bh-border-width-default) + var(--bh-focus-ring-width)) var(--bh-border-focus)"
+        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-border-focus), 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 30%, transparent)"
       },
       "--elevation-component-raised": {
         "type": "shadow",
@@ -6707,7 +6715,7 @@
       },
       "--elevation-pagination-focus": {
         "type": "alias",
-        "value": "var(--elevation-button-focus)"
+        "value": "var(--elevation-component-focus-ring-sm)"
       },
       "--elevation-popover": {
         "type": "alias",
@@ -6733,6 +6741,10 @@
         "type": "shadow",
         "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-radio-control-border, var(--bh-border-input)), var(--elevation-component-default)"
       },
+      "--elevation-radio-focus": {
+        "type": "shadow",
+        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-border-brand-strong), inset 0px 0px 0px var(--bh-border-width-strong) color-mix(in srgb, var(--bh-border-focus) 30%, transparent), var(--elevation-component-default)"
+      },
       "--elevation-select-checkbox": {
         "type": "shadow",
         "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-checkbox-border, var(--bh-border-input)), var(--elevation-component-default)"
@@ -6757,13 +6769,17 @@
         "type": "shadow",
         "value": "inset calc(var(--bh-border-width-default) * -1) 0px 0px 0px var(--bh-sidebar-border), var(--elevation-component-surface)"
       },
+      "--elevation-sidebar-item-focus": {
+        "type": "shadow",
+        "value": "0px 0px 0px var(--bh-border-width-default) var(--bh-border-focus)"
+      },
       "--elevation-slider-thumb": {
         "type": "alias",
         "value": "var(--elevation-03)"
       },
       "--elevation-slider-thumb-focus": {
-        "type": "alias",
-        "value": "var(--elevation-slider-thumb), var(--elevation-component-focus-ring)"
+        "type": "shadow",
+        "value": "inset 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 30%, transparent), var(--elevation-slider-thumb)"
       },
       "--elevation-slider-tooltip": {
         "type": "alias",
@@ -6810,6 +6826,10 @@
       "--bh-agent-input-notice-dismiss-size": {
         "type": "dimension",
         "value": "28px"
+      },
+      "--bh-agent-input-notice-dismiss-icon-size": {
+        "type": "alias",
+        "value": "var(--bh-space-4xl-20)"
       },
       "--bh-agent-input-notice-tuck": {
         "type": "alias",
@@ -7063,6 +7083,26 @@
         "type": "alias",
         "value": "var(--bh-space-lg-10)"
       },
+      "--bh-avatar-group-overlap-lg": {
+        "type": "alias",
+        "value": "var(--bh-space-lg-10)"
+      },
+      "--bh-avatar-group-overlap-md": {
+        "type": "alias",
+        "value": "var(--bh-space-md-8)"
+      },
+      "--bh-avatar-group-overlap-sm": {
+        "type": "alias",
+        "value": "var(--bh-space-sm-6)"
+      },
+      "--bh-avatar-group-ring-default": {
+        "type": "alias",
+        "value": "var(--bh-space-xxs-2)"
+      },
+      "--bh-avatar-group-ring-thin": {
+        "type": "dimension",
+        "value": "1.5px"
+      },
       "--bh-avatar-icon-size-2xl": {
         "type": "alias",
         "value": "var(--bh-radius-6xl-28)"
@@ -7098,6 +7138,26 @@
       "--bh-avatar-icon-size-xs": {
         "type": "alias",
         "value": "var(--bh-space-xl-12)"
+      },
+      "--bh-avatar-image-border": {
+        "type": "alias",
+        "value": "var(--bh-border-subtle)"
+      },
+      "--bh-avatar-image-border-width": {
+        "type": "alias",
+        "value": "var(--bh-border-width-default)"
+      },
+      "--bh-avatar-radius-rounded-lg": {
+        "type": "alias",
+        "value": "var(--bh-radius-xl-10)"
+      },
+      "--bh-avatar-radius-rounded-md": {
+        "type": "alias",
+        "value": "var(--bh-radius-lg-8)"
+      },
+      "--bh-avatar-radius-rounded-sm": {
+        "type": "alias",
+        "value": "var(--bh-radius-md-6)"
       },
       "--bh-avatar-size-2xl": {
         "type": "alias",
@@ -7167,9 +7227,33 @@
         "type": "alias",
         "value": "var(--bh-space-md-8)"
       },
+      "--bh-badge-flag-size": {
+        "type": "alias",
+        "value": "var(--bh-space-3xl-16)"
+      },
+      "--bh-badge-flag-size-lg": {
+        "type": "alias",
+        "value": "var(--bh-space-4xl-20)"
+      },
       "--bh-badge-focus-ring-width": {
         "type": "alias",
         "value": "var(--bh-space-xs-4)"
+      },
+      "--bh-badge-icon-label-padding-x": {
+        "type": "alias",
+        "value": "var(--bh-space-xxs-2)"
+      },
+      "--bh-badge-icon-label-padding-x-lg": {
+        "type": "alias",
+        "value": "var(--bh-space-xs-4)"
+      },
+      "--bh-badge-icon-size": {
+        "type": "alias",
+        "value": "var(--bh-space-xl-12)"
+      },
+      "--bh-badge-icon-size-lg": {
+        "type": "alias",
+        "value": "var(--bh-space-3xl-16)"
       },
       "--bh-badge-outline-border-width": {
         "type": "string",
@@ -7178,6 +7262,42 @@
       "--bh-breadcrumbs-current-content": {
         "type": "alias",
         "value": "var(--bh-content-default)"
+      },
+      "--bh-button-2xs-height": {
+        "type": "string",
+        "value": "calc(var(--bh-space-5xl-24) + var(--bh-space-xs-4))"
+      },
+      "--bh-button-close-lg-icon-size": {
+        "type": "alias",
+        "value": "var(--bh-space-5xl-24)"
+      },
+      "--bh-button-close-lg-size": {
+        "type": "alias",
+        "value": "var(--bh-space-6xl-32)"
+      },
+      "--bh-button-close-md-icon-size": {
+        "type": "alias",
+        "value": "var(--bh-space-4xl-20)"
+      },
+      "--bh-button-close-md-size": {
+        "type": "alias",
+        "value": "var(--bh-space-5xl-24)"
+      },
+      "--bh-button-close-sm-icon-size": {
+        "type": "alias",
+        "value": "var(--bh-space-3xl-16)"
+      },
+      "--bh-button-close-sm-size": {
+        "type": "alias",
+        "value": "var(--bh-space-4xl-20)"
+      },
+      "--bh-button-close-xs-icon-size": {
+        "type": "alias",
+        "value": "var(--bh-space-xl-12)"
+      },
+      "--bh-button-close-xs-size": {
+        "type": "alias",
+        "value": "var(--bh-space-3xl-16)"
       },
       "--bh-button-gap": {
         "type": "alias",
@@ -7189,7 +7309,7 @@
       },
       "--bh-button-group-bg": {
         "type": "alias",
-        "value": "var(--bh-bg-subtle)"
+        "value": "var(--bh-interactive-secondary-default)"
       },
       "--bh-button-group-border": {
         "type": "alias",
@@ -7354,6 +7474,26 @@
       "--bh-button-lg-padding-y": {
         "type": "alias",
         "value": "var(--bh-space-xl-12)"
+      },
+      "--bh-button-link-gap": {
+        "type": "alias",
+        "value": "var(--bh-space-xxs-2)"
+      },
+      "--bh-button-link-lg-height": {
+        "type": "string",
+        "value": "calc(var(--bh-space-5xl-24) + var(--bh-space-xs-4))"
+      },
+      "--bh-button-link-md-height": {
+        "type": "alias",
+        "value": "var(--bh-space-5xl-24)"
+      },
+      "--bh-button-link-padding": {
+        "type": "alias",
+        "value": "var(--bh-space-none)"
+      },
+      "--bh-button-link-sm-height": {
+        "type": "alias",
+        "value": "var(--bh-space-4xl-20)"
       },
       "--bh-button-md-height": {
         "type": "alias",
@@ -7583,6 +7723,14 @@
         "type": "alias",
         "value": "var(--bh-space-3xl-16)"
       },
+      "--bh-checkbox-field-content-gap": {
+        "type": "alias",
+        "value": "var(--bh-space-none)"
+      },
+      "--bh-checkbox-field-gap": {
+        "type": "alias",
+        "value": "var(--bh-space-md-8)"
+      },
       "--bh-checkbox-icon-size": {
         "type": "alias",
         "value": "var(--bh-space-xl-12)"
@@ -7603,6 +7751,22 @@
         "type": "alias",
         "value": "var(--bh-space-6xl-32)"
       },
+      "--bh-date-day-hover-bg": {
+        "type": "alias",
+        "value": "var(--bh-bg-brand-subtle)"
+      },
+      "--bh-date-day-hover-color": {
+        "type": "alias",
+        "value": "var(--bh-content-brand-strong)"
+      },
+      "--bh-date-day-selected-bg": {
+        "type": "alias",
+        "value": "var(--bh-bg-brand-default)"
+      },
+      "--bh-date-day-selected-color": {
+        "type": "alias",
+        "value": "var(--bh-content-inverse)"
+      },
       "--bh-date-event-dot-offset-bottom": {
         "type": "alias",
         "value": "var(--bh-space-xxs-2)"
@@ -7621,7 +7785,7 @@
       },
       "--bh-date-month-year-list-top": {
         "type": "string",
-        "value": "calc(var(--bh-space-8xl-48) + var(--bh-space-xs-4))"
+        "value": "calc(var(--bh-space-8xl-48) + var(--bh-space-md-8))"
       },
       "--bh-date-month-year-list-width": {
         "type": "alias",
@@ -7677,7 +7841,19 @@
       },
       "--bh-date-title-height": {
         "type": "alias",
-        "value": "var(--bh-button-xs-height)"
+        "value": "var(--bh-button-sm-height)"
+      },
+      "--bh-date-today-color": {
+        "type": "alias",
+        "value": "var(--bh-content-brand-default)"
+      },
+      "--bh-date-today-dot-bg": {
+        "type": "alias",
+        "value": "var(--bh-bg-brand-default)"
+      },
+      "--bh-date-trigger-gap": {
+        "type": "alias",
+        "value": "var(--bh-space-md-8)"
       },
       "--bh-date-trigger-height": {
         "type": "alias",
@@ -7975,6 +8151,10 @@
         "type": "string",
         "value": "max-content"
       },
+      "--bh-input-addon-padding-x": {
+        "type": "alias",
+        "value": "var(--bh-space-xl-12)"
+      },
       "--bh-input-radius": {
         "type": "alias",
         "value": "var(--bh-control-default)"
@@ -7982,6 +8162,10 @@
       "--bh-input-segment-gap": {
         "type": "alias",
         "value": "var(--bh-space-xs-4)"
+      },
+      "--bh-input-segment-label-padding-x": {
+        "type": "alias",
+        "value": "var(--bh-space-xxs-2)"
       },
       "--bh-input-segment-padding-x": {
         "type": "alias",
@@ -8231,6 +8415,14 @@
         "type": "alias",
         "value": "var(--bh-content-default)"
       },
+      "--bh-pagination-control-font-size": {
+        "type": "alias",
+        "value": "var(--bh-text-body-xs-medium-font-size)"
+      },
+      "--bh-pagination-control-font-weight": {
+        "type": "alias",
+        "value": "var(--bh-text-body-xs-medium-font-weight)"
+      },
       "--bh-pagination-control-gap": {
         "type": "alias",
         "value": "var(--bh-space-lg-10)"
@@ -8249,11 +8441,19 @@
       },
       "--bh-pagination-control-label-padding-x": {
         "type": "alias",
-        "value": "var(--bh-space-xxs-2)"
+        "value": "var(--bh-space-none)"
       },
       "--bh-pagination-control-label-rtl-padding-x": {
         "type": "alias",
-        "value": "var(--bh-space-xs-4)"
+        "value": "var(--bh-space-none)"
+      },
+      "--bh-pagination-control-letter-spacing": {
+        "type": "alias",
+        "value": "var(--bh-text-body-xs-medium-letter-spacing)"
+      },
+      "--bh-pagination-control-line-height": {
+        "type": "alias",
+        "value": "var(--bh-text-body-xs-medium-line-height)"
       },
       "--bh-pagination-control-soft-bg": {
         "type": "alias",
@@ -8269,19 +8469,19 @@
       },
       "--bh-pagination-control-text-gap": {
         "type": "alias",
-        "value": "var(--bh-space-xs-4)"
+        "value": "var(--bh-space-sm-6)"
       },
       "--bh-pagination-control-text-padding-x": {
         "type": "alias",
-        "value": "var(--bh-space-md-8)"
+        "value": "var(--bh-space-xl-12)"
       },
       "--bh-pagination-control-text-rtl-gap": {
         "type": "alias",
-        "value": "var(--bh-space-xxs-2)"
+        "value": "var(--bh-space-sm-6)"
       },
       "--bh-pagination-control-text-rtl-padding-x": {
         "type": "alias",
-        "value": "var(--bh-space-sm-6)"
+        "value": "var(--bh-space-xl-12)"
       },
       "--bh-pagination-font-size": {
         "type": "alias",
@@ -8310,6 +8510,10 @@
       "--bh-pagination-line-height": {
         "type": "alias",
         "value": "var(--bh-text-body-sm-medium-line-height)"
+      },
+      "--bh-pagination-numeric-gap": {
+        "type": "alias",
+        "value": "var(--bh-space-lg-10)"
       },
       "--bh-pagination-numeric-width": {
         "type": "dimension",
@@ -8603,9 +8807,13 @@
         "type": "alias",
         "value": "var(--bh-interactive-ghost-hover)"
       },
+      "--bh-select-item-icon-size": {
+        "type": "alias",
+        "value": "var(--bh-space-4xl-20)"
+      },
       "--bh-select-item-min-height": {
         "type": "alias",
-        "value": "var(--bh-space-6xl-32)"
+        "value": "var(--bh-input-lg-height)"
       },
       "--bh-select-item-padding-x": {
         "type": "alias",
@@ -8627,6 +8835,10 @@
         "type": "alias",
         "value": "var(--bh-space-xs-4)"
       },
+      "--bh-select-leading-icon-color": {
+        "type": "alias",
+        "value": "var(--bh-content-subtle)"
+      },
       "--bh-select-media-inset": {
         "type": "alias",
         "value": "var(--bh-space-xxs-2)"
@@ -8642,6 +8854,10 @@
       "--bh-select-menu-list-gap": {
         "type": "alias",
         "value": "var(--bh-space-xxs-2)"
+      },
+      "--bh-select-menu-max-height": {
+        "type": "alias",
+        "value": "var(--bh-space-18xl-320)"
       },
       "--bh-select-menu-offset": {
         "type": "alias",
@@ -8683,6 +8899,14 @@
         "type": "alias",
         "value": "var(--bh-space-md-8)"
       },
+      "--bh-select-tags-gap": {
+        "type": "alias",
+        "value": "var(--bh-space-xs-4)"
+      },
+      "--bh-select-tags-padding-x": {
+        "type": "alias",
+        "value": "var(--bh-space-xs-4)"
+      },
       "--bh-select-trigger-bg": {
         "type": "alias",
         "value": "var(--bh-interactive-input-default)"
@@ -8694,6 +8918,10 @@
       "--bh-select-trigger-bg-soft": {
         "type": "alias",
         "value": "var(--bh-interactive-input-soft)"
+      },
+      "--bh-select-trigger-bg-soft-disabled": {
+        "type": "alias",
+        "value": "var(--bh-interactive-input-soft-disabled)"
       },
       "--bh-select-trigger-border": {
         "type": "alias",
@@ -8714,6 +8942,18 @@
       "--bh-select-trigger-gap": {
         "type": "alias",
         "value": "var(--bh-space-sm-6)"
+      },
+      "--bh-select-trigger-height-comfortable": {
+        "type": "alias",
+        "value": "var(--bh-input-comfortable-height)"
+      },
+      "--bh-select-trigger-height-lg": {
+        "type": "alias",
+        "value": "var(--bh-input-lg-height)"
+      },
+      "--bh-select-trigger-height-md": {
+        "type": "alias",
+        "value": "var(--bh-input-md-height)"
       },
       "--bh-select-trigger-icon-color": {
         "type": "alias",
@@ -8777,7 +9017,7 @@
       },
       "--bh-sidebar-item-bg-active": {
         "type": "alias",
-        "value": "var(--bh-interactive-soft-default)"
+        "value": "var(--bh-interactive-ghost-active)"
       },
       "--bh-sidebar-item-bg-hover": {
         "type": "alias",
@@ -9241,7 +9481,7 @@
       },
       "--bh-social-apple-outline-icon": {
         "type": "alias",
-        "value": "var(--bh-bg-always-dark)"
+        "value": "var(--bh-content-default)"
       },
       "--bh-social-apple-width": {
         "type": "dimension",
@@ -9321,7 +9561,7 @@
       },
       "--bh-social-google-border": {
         "type": "alias",
-        "value": "var(--bh-border-subtle)"
+        "value": "var(--bh-border-default)"
       },
       "--bh-social-google-fg": {
         "type": "alias",
@@ -9409,7 +9649,7 @@
       },
       "--bh-social-twitter-outline-icon": {
         "type": "alias",
-        "value": "var(--bh-bg-always-dark)"
+        "value": "var(--bh-content-default)"
       },
       "--bh-social-twitter-width": {
         "type": "dimension",
@@ -9531,9 +9771,21 @@
         "type": "alias",
         "value": "var(--bh-radius-2xl-12)"
       },
+      "--bh-table-header-bg": {
+        "type": "alias",
+        "value": "var(--bh-interactive-table-header)"
+      },
+      "--bh-table-header-content": {
+        "type": "alias",
+        "value": "var(--bh-content-subtle)"
+      },
       "--bh-table-min-width": {
         "type": "dimension",
         "value": "960px"
+      },
+      "--bh-table-row-bg-selected": {
+        "type": "alias",
+        "value": "var(--bh-interactive-ghost-hover)"
       },
       "--bh-table-selection-column-min-width": {
         "type": "dimension",
@@ -9545,9 +9797,29 @@
       },
       "--bh-tag-focus-ring-inset": {
         "type": "string",
-        "value": "calc(var(--bh-space-xxxs-1) * -1)"
+        "value": "calc((var(--bh-tag-focus-ring-width) + var(--bh-border-width-default)) * -1)"
       },
       "--bh-tag-focus-ring-width": {
+        "type": "alias",
+        "value": "calc(var(--bh-border-width-strong) + var(--bh-border-width-default))"
+      },
+      "--bh-tag-icon-size": {
+        "type": "alias",
+        "value": "var(--bh-icon-size-default)"
+      },
+      "--bh-tag-icon-size-xs": {
+        "type": "alias",
+        "value": "var(--bh-space-2xl-14)"
+      },
+      "--bh-tag-media-size": {
+        "type": "alias",
+        "value": "var(--bh-icon-slot-size-default)"
+      },
+      "--bh-tag-media-size-xs": {
+        "type": "alias",
+        "value": "var(--bh-space-3xl-16)"
+      },
+      "--bh-tag-xs-media-padding-x": {
         "type": "alias",
         "value": "var(--bh-space-xs-4)"
       },
@@ -9569,7 +9841,7 @@
       },
       "--bh-textarea-focus-ring-inset": {
         "type": "string",
-        "value": "calc(var(--bh-space-xxxs-1) * -1)"
+        "value": "calc(var(--bh-textarea-focus-ring-width) * -1)"
       },
       "--bh-textarea-focus-ring-width": {
         "type": "alias",
@@ -9634,6 +9906,10 @@
       "--bh-timeline-grid-width": {
         "type": "dimension",
         "value": "1000px"
+      },
+      "--bh-timeline-leading-date-width": {
+        "type": "dimension",
+        "value": "75px"
       },
       "--bh-timeline-narrow-width": {
         "type": "dimension",
@@ -9730,12 +10006,12 @@
     },
     "darkEffects": {
       "--elevation-button-danger-focus": {
-        "type": "alias",
-        "value": "var(--elevation-component-danger-focus-ring)"
+        "type": "shadow",
+        "value": "0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus-danger) 20%, transparent)"
       },
       "--elevation-button-focus": {
-        "type": "alias",
-        "value": "var(--elevation-component-focus-ring)"
+        "type": "shadow",
+        "value": "0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 20%, transparent)"
       },
       "--elevation-button-group": {
         "type": "shadow",
@@ -9773,13 +10049,17 @@
         "type": "shadow",
         "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-checkbox-control-border, var(--bh-border-input)), var(--elevation-component-default)"
       },
+      "--elevation-checkbox-focus": {
+        "type": "shadow",
+        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-border-focus), var(--elevation-component-default), var(--elevation-component-focus-ring-sm)"
+      },
       "--elevation-component-danger-focus-ring": {
         "type": "shadow",
-        "value": "0px 0px 0px var(--bh-focus-ring-width) var(--bh-border-focus-danger)"
+        "value": "0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus-danger) 30%, transparent)"
       },
       "--elevation-component-danger-focus-stroke": {
         "type": "shadow",
-        "value": "0px 0px 0px var(--bh-border-width-default) var(--bh-bg-default), 0px 0px 0px calc(var(--bh-border-width-default) + var(--bh-focus-ring-width)) var(--bh-border-focus-danger)"
+        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-border-focus-danger), 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus-danger) 30%, transparent)"
       },
       "--elevation-component-default": {
         "type": "shadow",
@@ -9787,11 +10067,19 @@
       },
       "--elevation-component-focus-ring": {
         "type": "shadow",
-        "value": "0px 0px 0px var(--bh-focus-ring-width) var(--bh-border-focus)"
+        "value": "0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 30%, transparent)"
+      },
+      "--elevation-component-focus-ring-md": {
+        "type": "shadow",
+        "value": "0px 0px 0px calc(var(--bh-border-width-strong) + var(--bh-border-width-default)) color-mix(in srgb, var(--bh-border-focus) 30%, transparent)"
+      },
+      "--elevation-component-focus-ring-sm": {
+        "type": "shadow",
+        "value": "0px 0px 0px var(--bh-border-width-strong) color-mix(in srgb, var(--bh-border-focus) 30%, transparent)"
       },
       "--elevation-component-focus-stroke": {
         "type": "shadow",
-        "value": "0px 0px 0px var(--bh-border-width-default) var(--bh-bg-default), 0px 0px 0px calc(var(--bh-border-width-default) + var(--bh-focus-ring-width)) var(--bh-border-focus)"
+        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-border-focus), 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 30%, transparent)"
       },
       "--elevation-component-raised": {
         "type": "shadow",
@@ -9865,6 +10153,10 @@
         "type": "shadow",
         "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-radio-control-border, var(--bh-border-input)), var(--elevation-component-default)"
       },
+      "--elevation-radio-focus": {
+        "type": "shadow",
+        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-border-brand-strong), inset 0px 0px 0px var(--bh-border-width-strong) color-mix(in srgb, var(--bh-border-focus) 30%, transparent), var(--elevation-component-default)"
+      },
       "--elevation-select-checkbox": {
         "type": "shadow",
         "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-checkbox-border, var(--bh-border-input)), var(--elevation-component-default)"
@@ -9885,9 +10177,13 @@
         "type": "shadow",
         "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-trigger-border-current, var(--bh-select-trigger-border)), var(--elevation-component-default)"
       },
+      "--elevation-sidebar-item-focus": {
+        "type": "shadow",
+        "value": "0px 0px 0px var(--bh-border-width-default) var(--bh-border-focus)"
+      },
       "--elevation-slider-thumb-focus": {
-        "type": "alias",
-        "value": "var(--elevation-slider-thumb), var(--elevation-component-focus-ring)"
+        "type": "shadow",
+        "value": "inset 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 30%, transparent), var(--elevation-slider-thumb)"
       },
       "--elevation-slider-tooltip": {
         "type": "alias",
@@ -9947,6 +10243,14 @@
         "type": "alias",
         "value": "var(--bh-content-default)"
       },
+      "--bh-pagination-control-font-size": {
+        "type": "alias",
+        "value": "var(--bh-text-body-xs-medium-font-size)"
+      },
+      "--bh-pagination-control-font-weight": {
+        "type": "alias",
+        "value": "var(--bh-text-body-xs-medium-font-weight)"
+      },
       "--bh-pagination-control-gap": {
         "type": "alias",
         "value": "var(--bh-space-lg-10)"
@@ -9965,11 +10269,19 @@
       },
       "--bh-pagination-control-label-padding-x": {
         "type": "alias",
-        "value": "var(--bh-space-xxs-2)"
+        "value": "var(--bh-space-none)"
       },
       "--bh-pagination-control-label-rtl-padding-x": {
         "type": "alias",
-        "value": "var(--bh-space-xs-4)"
+        "value": "var(--bh-space-none)"
+      },
+      "--bh-pagination-control-letter-spacing": {
+        "type": "alias",
+        "value": "var(--bh-text-body-xs-medium-letter-spacing)"
+      },
+      "--bh-pagination-control-line-height": {
+        "type": "alias",
+        "value": "var(--bh-text-body-xs-medium-line-height)"
       },
       "--bh-pagination-control-soft-bg": {
         "type": "alias",
@@ -9985,19 +10297,19 @@
       },
       "--bh-pagination-control-text-gap": {
         "type": "alias",
-        "value": "var(--bh-space-xs-4)"
+        "value": "var(--bh-space-sm-6)"
       },
       "--bh-pagination-control-text-padding-x": {
         "type": "alias",
-        "value": "var(--bh-space-md-8)"
+        "value": "var(--bh-space-xl-12)"
       },
       "--bh-pagination-control-text-rtl-gap": {
         "type": "alias",
-        "value": "var(--bh-space-xxs-2)"
+        "value": "var(--bh-space-sm-6)"
       },
       "--bh-pagination-control-text-rtl-padding-x": {
         "type": "alias",
-        "value": "var(--bh-space-sm-6)"
+        "value": "var(--bh-space-xl-12)"
       },
       "--bh-pagination-font-size": {
         "type": "alias",
@@ -10026,6 +10338,10 @@
       "--bh-pagination-line-height": {
         "type": "alias",
         "value": "var(--bh-text-body-sm-medium-line-height)"
+      },
+      "--bh-pagination-numeric-gap": {
+        "type": "alias",
+        "value": "var(--bh-space-lg-10)"
       },
       "--bh-pagination-numeric-width": {
         "type": "dimension",
@@ -10119,9 +10435,13 @@
         "type": "alias",
         "value": "var(--bh-interactive-ghost-hover)"
       },
+      "--bh-select-item-icon-size": {
+        "type": "alias",
+        "value": "var(--bh-space-4xl-20)"
+      },
       "--bh-select-item-min-height": {
         "type": "alias",
-        "value": "var(--bh-space-6xl-32)"
+        "value": "var(--bh-input-lg-height)"
       },
       "--bh-select-item-padding-x": {
         "type": "alias",
@@ -10143,6 +10463,10 @@
         "type": "alias",
         "value": "var(--bh-space-xs-4)"
       },
+      "--bh-select-leading-icon-color": {
+        "type": "alias",
+        "value": "var(--bh-content-subtle)"
+      },
       "--bh-select-media-inset": {
         "type": "alias",
         "value": "var(--bh-space-xxs-2)"
@@ -10158,6 +10482,10 @@
       "--bh-select-menu-list-gap": {
         "type": "alias",
         "value": "var(--bh-space-xxs-2)"
+      },
+      "--bh-select-menu-max-height": {
+        "type": "alias",
+        "value": "var(--bh-space-18xl-320)"
       },
       "--bh-select-menu-offset": {
         "type": "alias",
@@ -10199,6 +10527,14 @@
         "type": "alias",
         "value": "var(--bh-space-md-8)"
       },
+      "--bh-select-tags-gap": {
+        "type": "alias",
+        "value": "var(--bh-space-xs-4)"
+      },
+      "--bh-select-tags-padding-x": {
+        "type": "alias",
+        "value": "var(--bh-space-xs-4)"
+      },
       "--bh-select-trigger-bg": {
         "type": "alias",
         "value": "var(--bh-interactive-input-default)"
@@ -10210,6 +10546,10 @@
       "--bh-select-trigger-bg-soft": {
         "type": "alias",
         "value": "var(--bh-interactive-input-soft)"
+      },
+      "--bh-select-trigger-bg-soft-disabled": {
+        "type": "alias",
+        "value": "var(--bh-interactive-input-soft-disabled)"
       },
       "--bh-select-trigger-border": {
         "type": "alias",
@@ -10230,6 +10570,18 @@
       "--bh-select-trigger-gap": {
         "type": "alias",
         "value": "var(--bh-space-sm-6)"
+      },
+      "--bh-select-trigger-height-comfortable": {
+        "type": "alias",
+        "value": "var(--bh-input-comfortable-height)"
+      },
+      "--bh-select-trigger-height-lg": {
+        "type": "alias",
+        "value": "var(--bh-input-lg-height)"
+      },
+      "--bh-select-trigger-height-md": {
+        "type": "alias",
+        "value": "var(--bh-input-md-height)"
       },
       "--bh-select-trigger-icon-color": {
         "type": "alias",

@@ -57,7 +57,7 @@
     "examples/expanded/banner-demo.tsx"
   ],
   "tokens": [
-    "--bh-bg-brand-bold",
+    "--bh-bg-brand-default",
     "--bh-bg-brand-soft",
     "--bh-bg-muted",
     "--bh-border-subtle",
@@ -74,9 +74,11 @@
     "--bh-icon-stroke-225",
     "--bh-input-width",
     "--bh-radius-xl-10",
+    "--bh-space-10xl-80",
     "--bh-space-17xl-288",
     "--bh-space-19xl-384",
     "--bh-space-3xl-16",
+    "--bh-space-6xl-32",
     "--bh-space-8xl-48",
     "--bh-space-lg-10",
     "--bh-space-md-8",

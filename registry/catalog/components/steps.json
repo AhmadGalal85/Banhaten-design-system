@@ -1,9 +1,37 @@
 {
-  "description": "Expanded steps composition with horizontal and vertical progress indicators, icon markers, number markers, item alignment, and RTL layouts.",
+  "description": "Expanded steps composition with horizontal and vertical progress indicators, icon, number and dot markers, Figma marker colors, item alignment, and RTL layouts.",
+  "props": {
+    "Steps.indicator": {
+      "type": "\"icon\" | \"number\" | \"dot-sm\" | \"dot-lg\"",
+      "default": "icon",
+      "description": "Marker type: a check icon, the step number, or a 12px (dot-sm) or 20px (dot-lg) bg/neutral/medium dot in the 28px marker box (Figma StepIconItem / StepNumberItem)."
+    },
+    "Steps.color": {
+      "type": "\"inverted\" | \"default\" | \"green\" | \"aqua\" | \"sky\" | \"blue\" | \"purple\" | \"fuchsia\" | \"rose\" | \"red\" | \"amber\" | \"golden\"",
+      "default": "inverted",
+      "description": "Marker fill for icon and number markers (Figma StepNumberItem color). inverted is the dark bg/inverse marker; default is bg/muted with a border/default ring; accents fill with content/on-color (golden uses content/on-light). Items can override it with item.color; HorizontalStepItem and VerticalStepItem take the same color prop."
+    }
+  },
   "status": "expanded",
   "variants": [
     "icon",
-    "number"
+    "number",
+    "dot-sm",
+    "dot-lg"
+  ],
+  "colors": [
+    "inverted",
+    "default",
+    "green",
+    "aqua",
+    "sky",
+    "blue",
+    "purple",
+    "fuchsia",
+    "rose",
+    "red",
+    "amber",
+    "golden"
   ],
   "states": [
     "complete",
@@ -62,13 +90,28 @@
     "examples/expanded/steps-demo.tsx"
   ],
   "tokens": [
+    "--bh-bg-accent-amber-default",
+    "--bh-bg-accent-aqua-default",
+    "--bh-bg-accent-blue-default",
+    "--bh-bg-accent-fuchsia-default",
+    "--bh-bg-accent-golden-default",
+    "--bh-bg-accent-green-default",
+    "--bh-bg-accent-purple-default",
     "--bh-bg-accent-purple-subtle",
+    "--bh-bg-accent-red-default",
+    "--bh-bg-accent-rose-default",
+    "--bh-bg-accent-sky-base",
     "--bh-bg-inverse",
+    "--bh-bg-muted",
+    "--bh-bg-neutral-medium",
     "--bh-border-accent-purple-strong",
     "--bh-border-default",
+    "--bh-border-width-default",
     "--bh-content-default",
     "--bh-content-inverse",
     "--bh-content-on-brand",
+    "--bh-content-on-color",
+    "--bh-content-on-light",
     "--bh-content-subtle",
     "--bh-control-default",
     "--bh-font-family",
@@ -81,6 +124,7 @@
     "--bh-radius-full",
     "--bh-radius-sm-4",
     "--bh-space-3xl-16",
+    "--bh-space-4xl-20",
     "--bh-space-5xl-24",
     "--bh-space-9xl-64",
     "--bh-space-md-8",

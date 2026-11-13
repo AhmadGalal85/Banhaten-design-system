@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import {
   ChevronRightIcon,
-  EllipsisIcon,
   FolderIcon,
   HomeIcon,
 } from "lucide-react";
@@ -15,6 +14,8 @@ export type BreadcrumbItem = {
   label: string;
   href?: string;
   icon?: ReactNode;
+  /** A 20px avatar (image or initials) shown before the label, as in Figma's Avatar breadcrumb item. */
+  avatar?: ReactNode;
   current?: boolean;
 };
 
@@ -81,10 +82,27 @@ export function Breadcrumbs({
         {renderedItems.map((item, index) => {
           const isLast = index === renderedItems.length - 1;
           const isCurrent = item.current || isLast;
+          if (item.overflow) {
+            return (
+              <li key={`overflow-${index}`}>
+                <Separator separator={separator} />
+                <span className="ds-breadcrumbs__overflow" data-slot="breadcrumbs-overflow">
+                  <span aria-hidden="true">...</span>
+                  {item.label ? (
+                    <span className="ds-breadcrumbs__label ds-breadcrumbs__label--hidden">{item.label}</span>
+                  ) : null}
+                </span>
+              </li>
+            );
+          }
+          const leading = item.avatar ?? item.icon;
           const content = (
             <>
-              <span className="ds-breadcrumbs__icon" aria-hidden={item.icon ? "true" : undefined}>
-                {item.overflow ? <OverflowIcon /> : item.icon}
+              <span
+                className={cx("ds-breadcrumbs__icon", item.avatar != null && "ds-breadcrumbs__icon--avatar")}
+                aria-hidden={leading ? "true" : undefined}
+              >
+                {leading}
               </span>
               <span className={cx("ds-breadcrumbs__label", iconOnly && "ds-breadcrumbs__label--hidden")} dir="auto">
                 {item.label}
@@ -95,7 +113,7 @@ export function Breadcrumbs({
           return (
             <li key={`${item.label}-${index}`}>
               {index > 0 && <Separator separator={separator} />}
-              {item.href && !isCurrent && !item.overflow ? (
+              {item.href && !isCurrent ? (
                 <a href={item.href}>{content}</a>
               ) : (
                 <span aria-current={isCurrent ? "page" : undefined} className={isCurrent ? "is-current" : undefined}>
@@ -130,6 +148,3 @@ function ChevronIcon() {
   return <ChevronRightIcon aria-hidden="true" strokeWidth="var(--bh-icon-stroke-200)" />;
 }
 
-function OverflowIcon() {
-  return <EllipsisIcon aria-hidden="true" strokeWidth="var(--bh-icon-stroke-225)" />;
-}

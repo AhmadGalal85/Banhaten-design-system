@@ -70,9 +70,10 @@ const badgeVariants = cva(
     // The border sits inside the padding, like Figma's inside stroke: each side padding below subtracts its width.
     "rounded-[var(--bh-radius-full)] border-[length:var(--badge-border-width,var(--bh-border-width-default))] border-transparent outline-none",
     "transition-[background-color,border-color,color,box-shadow]",
-    "focus-visible:border-[var(--bh-border-focus)] focus-visible:ring-[length:var(--bh-badge-focus-ring-width)] focus-visible:ring-[var(--ring)]",
+    "focus-visible:border-[var(--bh-border-focus)] focus-visible:ring-[length:var(--bh-badge-focus-ring-width)] focus-visible:ring-[color-mix(in_srgb,var(--ring)_30%,transparent)]",
     "aria-invalid:border-[var(--bh-border-focus-danger)] aria-invalid:ring-[var(--danger-ring)]",
     "[&_svg]:pointer-events-none [&_svg]:shrink-0",
+    "[--badge-icon-size:var(--bh-badge-icon-size)] [--badge-icon-label-padding-x:var(--bh-badge-icon-label-padding-x)] [--badge-flag-size:var(--bh-badge-flag-size)]",
     "rtl:[&_svg[data-rtl-flip='true']]:-scale-x-100",
   ],
   {
@@ -125,6 +126,7 @@ const badgeVariants = cva(
         ],
         lg: [
           "h-[calc(var(--bh-space-5xl-24)+var(--bh-space-xs-4))]",
+          "[--badge-icon-size:var(--bh-badge-icon-size-lg)] [--badge-icon-label-padding-x:var(--bh-badge-icon-label-padding-x-lg)] [--badge-flag-size:var(--bh-badge-flag-size-lg)]",
           "text-[length:var(--bh-text-body-2xs-medium-font-size)]",
           "font-[var(--bh-text-body-2xs-medium-font-weight)]",
           "leading-[var(--bh-text-body-2xs-medium-line-height)]",
@@ -138,7 +140,7 @@ const badgeVariants = cva(
       splitAction: {
         true:
           "overflow-hidden border-[var(--badge-split-border-color,currentColor)] pe-[var(--bh-space-none)]",
-        false: "[&_svg]:size-[var(--bh-space-3xl-16)]",
+        false: "[&_svg]:size-[var(--badge-icon-size)] [&_[data-slot=badge-flag]_svg]:size-full",
       },
     },
     compoundVariants: [
@@ -512,9 +514,9 @@ function renderBadgeChildren(
   const labelClassName = cn(
     "min-w-0",
     (type === "leading-icon" || type === "trailing-icon") &&
-      "px-[var(--bh-space-xs-4)]",
+      "px-[var(--badge-icon-label-padding-x)]",
     hasSplitTrailingAction &&
-      "ps-[var(--bh-space-xs-4)] pe-[var(--bh-space-md-8)]"
+      "ps-[var(--badge-icon-label-padding-x)] pe-[var(--bh-space-md-8)]"
   )
   const renderedChildren: React.ReactNode[] = []
 
@@ -609,7 +611,7 @@ function BadgeFlag({ children }: { children?: React.ReactNode }) {
     <span
       data-slot="badge-flag"
       aria-hidden={children ? undefined : "true"}
-      className="flex size-[var(--bh-space-3xl-16)] shrink-0 items-center justify-center overflow-hidden rounded-[var(--bh-radius-xs-2)]"
+      className="flex size-[var(--badge-flag-size)] shrink-0 items-center justify-center overflow-hidden rounded-[var(--bh-radius-xs-2)]"
     >
       {children ?? (
         <span className="size-full rounded-[var(--bh-radius-xs-2)] bg-[var(--badge-dot-color,currentColor)] opacity-[var(--bh-opacity-35)]" />

@@ -3,7 +3,7 @@
   "values": {
     "--bh-button-group-bg": {
       "type": "alias",
-      "value": "var(--bh-bg-subtle)"
+      "value": "var(--bh-interactive-secondary-default)"
     },
     "--bh-button-group-border": {
       "type": "alias",

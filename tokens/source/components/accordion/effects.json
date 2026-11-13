@@ -2,8 +2,8 @@
   "owner": "accordion",
   "values": {
     "--elevation-accordion-item": {
-      "type": "shadow",
-      "value": "none"
+      "type": "alias",
+      "value": "var(--elevation-component-default)"
     }
   }
 }

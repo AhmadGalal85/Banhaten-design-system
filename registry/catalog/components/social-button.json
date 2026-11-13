@@ -50,8 +50,8 @@
     "examples/social-button-demo.tsx"
   ],
   "tokens": [
-    "--bh-bg-raised",
-    "--bh-bg-raised-hover",
+    "--bh-bg-default",
+    "--bh-bg-default-hover",
     "--bh-border-default",
     "--bh-border-focus",
     "--bh-border-width-default",

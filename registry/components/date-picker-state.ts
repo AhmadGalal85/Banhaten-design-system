@@ -15,14 +15,18 @@ export type CalendarCell = {
 
 export type CalendarDayStateName =
   | "default"
+  | "disabled"
   | "event"
   | "outside"
   | "range"
   | "selected"
+  | "today"
 
 export type CalendarDayState = {
+  disabled: boolean
   hasEvent: boolean
   inRange: boolean
+  isToday: boolean
   outside: boolean
   rangeEndpoint: boolean
   selected: boolean
@@ -49,19 +53,26 @@ export function getCalendarDayState({
   date,
   displayMonth,
   eventDates,
+  isDateDisabled,
   mode,
   range,
   selectedDate,
+  today,
 }: {
   date: Date
   displayMonth: Date
   eventDates?: Date[]
+  isDateDisabled?: (date: Date) => boolean
   mode: CalendarMode
   range?: CalendarRange
   selectedDate?: Date
+  /** The day to mark as today; leave undefined for no marker. */
+  today?: Date
 }): CalendarDayState {
   const outside = !isSameMonth(date, displayMonth)
+  const disabled = !outside && Boolean(isDateDisabled?.(date))
   const hasEvent = eventDates?.some((eventDate) => isSameDay(eventDate, date)) ?? false
+  const isToday = Boolean(today && isSameDay(today, date))
   const selected =
     mode === "single"
       ? Boolean(selectedDate && isSameDay(selectedDate, date))
@@ -85,19 +96,25 @@ export function getCalendarDayState({
         (isSameDay(range.from, date) ||
           (range.to && isSameDay(range.to, date)))
     )
-  const state = selected
+  const state: CalendarDayStateName = selected
     ? "selected"
     : inRange
       ? "range"
       : outside
         ? "outside"
-        : hasEvent
-          ? "event"
-          : "default"
+        : disabled
+          ? "disabled"
+          : hasEvent
+            ? "event"
+            : isToday
+              ? "today"
+              : "default"
 
   return {
+    disabled,
     hasEvent,
     inRange,
+    isToday,
     outside,
     rangeEndpoint,
     selected,

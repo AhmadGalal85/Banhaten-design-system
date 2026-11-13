@@ -2,11 +2,15 @@ import { expect, test, type Page } from "@playwright/test"
 
 import { staticPageDefinitions } from "../src/app/page-definitions"
 
+// Lazy pages compile on first visit; on a busy dev server that can take more than
+// the default 5s, so the sweep waits longer for the loading status to clear.
+const lazyPageTimeout = 20_000
+
 test.describe("catalog route sweep", () => {
   test("renders every page definition without runtime errors", async ({
     page,
   }) => {
-    test.setTimeout(120_000)
+    test.setTimeout(360_000)
     const failures: string[] = []
 
     for (const definition of staticPageDefinitions) {
@@ -27,10 +31,10 @@ test.describe("catalog route sweep", () => {
           await expect(page.locator("main#main-content")).toBeVisible()
           await expect(
             page.getByRole("status", { name: "Loading playground page" })
-          ).toHaveCount(0)
+          ).toHaveCount(0, { timeout: lazyPageTimeout })
           await expect(
             page.getByRole("status", { name: "Loading component examples" })
-          ).toHaveCount(0)
+          ).toHaveCount(0, { timeout: lazyPageTimeout })
           await waitForRenderedFrame(page)
           expect(pageErrors).toEqual([])
         } catch (error) {

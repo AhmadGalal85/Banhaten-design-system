@@ -2,7 +2,7 @@ import * as React from "react"
 import { UserIcon } from "lucide-react"
 
 import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
-import { Checkbox, CheckboxCard } from "@/components/ui/checkbox"
+import { Checkbox, CheckboxCard, CheckboxField } from "@/components/ui/checkbox"
 import { checkboxCardStates, type CheckboxCardState } from "./shared/specs"
 
 const baseCode = `import { Checkbox } from "@/components/ui/checkbox"
@@ -29,6 +29,17 @@ return (
 const indeterminateCode = `<div className="flex flex-wrap items-center gap-5">
   <Checkbox checked="indeterminate" aria-label="Some rows selected" />
   <Checkbox checked="indeterminate" disabled aria-label="Disabled mixed selection" />
+</div>`
+
+const fieldCode = `<div className="grid gap-4">
+  <CheckboxField label="Label" />
+  <CheckboxField defaultChecked label="Label" description="Support text" />
+  <CheckboxField controlPosition="end" label="Label" />
+  <CheckboxField controlPosition="end" label="Label" description="Support text" />
+  <CheckboxField disabled label="Label" description="Support text" />
+  <div dir="rtl">
+    <CheckboxField label="التسمية" description="نص مساعد" />
+  </div>
 </div>`
 
 const cardStatesCode = `<div className="grid gap-4 lg:grid-cols-2">
@@ -82,6 +93,7 @@ const rtlCode = `<div dir="rtl" className="grid gap-4 lg:grid-cols-2">
 
 const arabicLabel = "التسمية"
 const arabicDescription = "وصف بطاقة مربع الاختيار"
+const arabicSupportText = "نص مساعد"
 
 export function CheckboxPage({ tokens }: { tokens: Record<string, string> }) {
   return (
@@ -207,6 +219,52 @@ const checkboxAlternatives: DocAlternative[] = [
           disabled
           aria-label="Disabled mixed selection"
         />
+      </div>
+    ),
+  },
+  {
+    id: "field",
+    title: "Checkbox label",
+    description:
+      "`CheckboxField` is the Figma Checkbox Label: a label element wrapping the checkbox, 8px from the text on either side. The label is body-sm regular, and turns medium when a description (body-xs, content-subtle) sits under it. `controlPosition=\"end\"` puts the checkbox after the text; the whole row toggles it.",
+    code: fieldCode,
+    children: (
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid content-start gap-4">
+          <CheckboxField data-audit-checkbox-field label="Label" />
+          <CheckboxField
+            data-audit-checkbox-field
+            defaultChecked
+            description="Support text"
+            label="Label"
+          />
+          <CheckboxField
+            data-audit-checkbox-field
+            disabled
+            description="Support text"
+            label="Label"
+          />
+        </div>
+        <div className="grid content-start gap-4">
+          <CheckboxField
+            controlPosition="end"
+            data-audit-checkbox-field
+            label="Label"
+          />
+          <CheckboxField
+            controlPosition="end"
+            data-audit-checkbox-field
+            description="Support text"
+            label="Label"
+          />
+          <div dir="rtl">
+            <CheckboxField
+              data-audit-checkbox-field
+              description={arabicSupportText}
+              label={arabicLabel}
+            />
+          </div>
+        </div>
       </div>
     ),
   },

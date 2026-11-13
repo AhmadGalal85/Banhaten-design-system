@@ -87,8 +87,59 @@ describe("Button variant contract", () => {
       "--bh-interactive-warning-default"
     )
     expect(runtimeButtonVariants({ variant: "link" })).toContain(
+      "--bh-content-link"
+    )
+    expect(runtimeButtonVariants({ variant: "link" })).not.toContain(
       "--bh-content-brand-default"
     )
+  })
+
+  it("offers the Figma Icon Button 2xs size and pill form", () => {
+    expect(runtimeButtonVariants({ size: "icon-2xs" })).toContain(
+      "size-[var(--bh-button-2xs-height)]"
+    )
+    expect(runtimeButtonVariants({ size: "icon", shape: "pill" })).toContain(
+      "rounded-[var(--bh-radius-full)]"
+    )
+    expect(runtimeButtonVariants({ size: "icon" })).not.toContain(
+      "rounded-[var(--bh-radius-full)]"
+    )
+  })
+
+  it("keeps the box-sized link by default and opts into the Figma Link Button with inline", () => {
+    const boxLink = runtimeButtonVariants({ variant: "link" })
+    expect(boxLink).toContain("h-[var(--bh-button-md-height)]")
+    expect(boxLink).not.toContain("--bh-button-link-md-height")
+
+    const inlineLink = runtimeButtonVariants({ variant: "link", inline: true })
+    expect(inlineLink).toContain("h-[var(--bh-button-link-md-height)]")
+    expect(inlineLink).toContain("gap-[var(--bh-button-link-gap)]")
+    expect(inlineLink).toContain("hover:underline")
+    expect(inlineLink).toContain("hover:text-[var(--bh-content-link-hover)]")
+    expect(
+      runtimeButtonVariants({ variant: "link", inline: true, size: "sm" })
+    ).toContain("h-[var(--bh-button-link-sm-height)]")
+    expect(
+      runtimeButtonVariants({ variant: "link", inline: true, size: "lg" })
+    ).toContain("--bh-text-body-lg-medium-font-size")
+
+    expect(
+      runtimeButtonVariants({ variant: "link", linkStyle: "neutral" })
+    ).toContain("text-[var(--bh-content-default)]")
+    expect(
+      runtimeButtonVariants({ variant: "link", linkStyle: "danger" })
+    ).toContain("text-[var(--bh-content-danger-default)]")
+    expect(
+      runtimeButtonVariants({ variant: "link", linkStyle: "white" })
+    ).toContain("text-[var(--bh-content-on-color)]")
+    expect(
+      runtimeButtonVariants({ variant: "link", underline: true })
+    ).toContain("underline")
+
+    // Link-only options never leak into other variants.
+    expect(
+      runtimeButtonVariants({ variant: "ghost", inline: true, linkStyle: "danger", underline: true })
+    ).toBe(runtimeButtonVariants({ variant: "ghost" }))
   })
 
   it("keeps the hand-authored API and examples on the canonical list", () => {

@@ -1,6 +1,7 @@
 import { useRef, useState, type CSSProperties, type ChangeEvent, type DragEvent, type MouseEvent, type ReactNode } from "react";
 
 import { Button } from "@/components/ui/button";
+import { Progress } from "@/components/ui/progress";
 
 import "./fileUpload.css";
 
@@ -154,7 +155,7 @@ export function FileUpload({
               <p className="ds-file-upload__title">
                 {resolvedPrompt}{" "}
                 {resolvedBrowseLabel && (
-                  <Button className="ds-file-upload__browse" disabled={disabled} onClick={browse} size="xs" type="button" variant="link">
+                  <Button className="ds-file-upload__browse" disabled={disabled} inline onClick={browse} size="xs" type="button" variant="link">
                     {resolvedBrowseLabel}
                   </Button>
                 )}
@@ -251,23 +252,19 @@ function FileUploadRow({
           )}
 
           {isProgress && (
-            <div
+            <Progress
               aria-label={`Upload progress ${progressLabel}`}
-              aria-valuemax={100}
-              aria-valuemin={0}
-              aria-valuenow={progressValue}
               className="ds-file-upload-row__progress"
-              role="progressbar"
-            >
-              <span className="ds-file-upload-row__progress-track">
-                <span className="ds-file-upload-row__progress-fill" style={{ width: `${progressValue}%` }} />
-              </span>
-              <span className="ds-file-upload-row__progress-label">{progressLabel}</span>
-            </div>
+              indicator={progressLabel}
+              labelPosition="inline"
+              size={size}
+              tone="green"
+              value={progressValue}
+            />
           )}
 
           {!isSmall && file.status === "error" && (
-            <Button className="ds-file-upload-row__retry" onClick={() => onRetry?.(file.id)} size="xs" type="button" variant="link">
+            <Button className="ds-file-upload-row__retry" inline linkStyle="danger" onClick={() => onRetry?.(file.id)} type="button" underline variant="link">
               {retryLabel}
             </Button>
           )}
@@ -507,7 +504,7 @@ function IconAction({
   onClick: () => void;
 }) {
   return (
-    <Button aria-label={ariaLabel} className="ds-file-upload-row__action" onClick={onClick} size="icon-sm" type="button" variant="ghost">
+    <Button aria-label={ariaLabel} className="ds-file-upload-row__action" onClick={onClick} size="icon-xs" type="button" variant="ghost">
       {icon}
     </Button>
   );

@@ -36,6 +36,14 @@
       "type": "alias",
       "value": "var(--bh-content-default)"
     },
+    "--bh-pagination-control-font-size": {
+      "type": "alias",
+      "value": "var(--bh-text-body-xs-medium-font-size)"
+    },
+    "--bh-pagination-control-font-weight": {
+      "type": "alias",
+      "value": "var(--bh-text-body-xs-medium-font-weight)"
+    },
     "--bh-pagination-control-gap": {
       "type": "alias",
       "value": "var(--bh-space-lg-10)"
@@ -54,11 +62,19 @@
     },
     "--bh-pagination-control-label-padding-x": {
       "type": "alias",
-      "value": "var(--bh-space-xxs-2)"
+      "value": "var(--bh-space-none)"
     },
     "--bh-pagination-control-label-rtl-padding-x": {
       "type": "alias",
-      "value": "var(--bh-space-xs-4)"
+      "value": "var(--bh-space-none)"
+    },
+    "--bh-pagination-control-letter-spacing": {
+      "type": "alias",
+      "value": "var(--bh-text-body-xs-medium-letter-spacing)"
+    },
+    "--bh-pagination-control-line-height": {
+      "type": "alias",
+      "value": "var(--bh-text-body-xs-medium-line-height)"
     },
     "--bh-pagination-control-soft-bg": {
       "type": "alias",
@@ -74,19 +90,19 @@
     },
     "--bh-pagination-control-text-gap": {
       "type": "alias",
-      "value": "var(--bh-space-xs-4)"
+      "value": "var(--bh-space-sm-6)"
     },
     "--bh-pagination-control-text-padding-x": {
       "type": "alias",
-      "value": "var(--bh-space-md-8)"
+      "value": "var(--bh-space-xl-12)"
     },
     "--bh-pagination-control-text-rtl-gap": {
       "type": "alias",
-      "value": "var(--bh-space-xxs-2)"
+      "value": "var(--bh-space-sm-6)"
     },
     "--bh-pagination-control-text-rtl-padding-x": {
       "type": "alias",
-      "value": "var(--bh-space-sm-6)"
+      "value": "var(--bh-space-xl-12)"
     },
     "--bh-pagination-font-size": {
       "type": "alias",
@@ -115,6 +131,10 @@
     "--bh-pagination-line-height": {
       "type": "alias",
       "value": "var(--bh-text-body-sm-medium-line-height)"
+    },
+    "--bh-pagination-numeric-gap": {
+      "type": "alias",
+      "value": "var(--bh-space-lg-10)"
     },
     "--bh-pagination-numeric-width": {
       "type": "dimension",

@@ -16,12 +16,12 @@
       "value": "var(--elevation-button-raised)"
     },
     "--elevation-button-danger-focus": {
-      "type": "alias",
-      "value": "var(--elevation-component-danger-focus-ring)"
+      "type": "shadow",
+      "value": "0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus-danger) 20%, transparent)"
     },
     "--elevation-button-focus": {
-      "type": "alias",
-      "value": "var(--elevation-component-focus-ring)"
+      "type": "shadow",
+      "value": "0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 20%, transparent)"
     }
   }
 }

@@ -97,7 +97,6 @@ span.bh-widget__muted { display: inline-flex; align-items: center; gap: var(--bh
 .bh-widget__legend i { display: inline-block; width: var(--bh-space-md-8); height: var(--bh-space-md-8); border-radius: var(--bh-radius-xs-2); background: var(--widget-accent); }
 .bh-widget__legend .bh-widget__legend-previous { background: var(--bh-content-muted); }
 .bh-widget__chart { height: var(--bh-space-14xl-192); min-width: 0; }
-.bh-widget__chart [data-slot="chart-tooltip"] { min-width: var(--bh-space-14xl-192); }
 .bh-widget__chart--rate { height: var(--bh-space-12xl-128); margin-block: calc(-1 * var(--bh-space-md-8)); }
 .bh-widget__stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding-block-start: var(--bh-space-4xl-20); border-block-start: var(--bh-border-width-default) solid var(--bh-border-subtle); }
 .bh-widget__stats > div { padding-inline: var(--bh-space-3xl-16); border-inline-start: var(--bh-border-width-default) solid var(--bh-border-subtle); }

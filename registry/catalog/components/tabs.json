@@ -25,7 +25,9 @@
   "variants": [
     "underline",
     "segment",
-    "rounded"
+    "rounded",
+    "pill",
+    "brand-pill"
   ],
   "sizes": [
     "md",
@@ -41,7 +43,8 @@
     "content-hug tabs",
     "content-safe full-width tabs",
     "horizontal overflow without label overlap",
-    "comfortable view-navigation size: 48px underline tabs 8px apart, inset indicator, no divider"
+    "comfortable view-navigation size: 48px underline tabs 8px apart, inset indicator, no divider",
+    "pill and brand-pill styles (Figma Tab Item Grey bill / Brand bill): trackless radius-8 chips with a 1px inside outline when active"
   ],
   "rtl": {
     "inheritsDirection": true,
@@ -63,19 +66,24 @@
     "examples/tabs-demo.tsx"
   ],
   "tokens": [
+    "--bh-bg-brand-subtle",
     "--bh-bg-default",
     "--bh-bg-neutral-subtle",
+    "--bh-border-brand-strong",
     "--bh-border-default",
+    "--bh-border-width-default",
     "--bh-content-brand-default",
     "--bh-content-default",
     "--bh-content-subtle",
     "--bh-font-family",
     "--bh-font-weight-medium",
+    "--bh-interactive-ghost-hover",
     "--bh-opacity-60",
     "--bh-radius-full",
     "--bh-radius-lg-8",
     "--bh-radius-md-6",
     "--bh-space-3xl-16",
+    "--bh-space-5xl-24",
     "--bh-space-6xl-32",
     "--bh-space-7xl-40",
     "--bh-space-8xl-48",

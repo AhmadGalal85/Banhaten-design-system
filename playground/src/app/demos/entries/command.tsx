@@ -18,7 +18,6 @@ import {
   CommandItem,
   CommandList,
   CommandSeparator,
-  CommandShortcut,
 } from "@/components/ui/command"
 import { KbdShortcut } from "@/components/ui/kbd"
 
@@ -117,21 +116,16 @@ export function Demo({ direction }: { direction: DemoDirection }) {
               <CommandGroup heading={text.groups[group.id]}>
                 {group.items.map(({ icon: Icon, id, keys }) => (
                   <CommandItem
+                    icon={<Icon aria-hidden="true" />}
                     key={id}
                     onSelect={() => setChosen(id)}
                     value={text.items[id]}
                   >
-                    <Icon
-                      aria-hidden="true"
-                      className="size-[var(--bh-space-3xl-16)] shrink-0 text-muted-foreground"
-                    />
                     <span className="min-w-0 flex-1 truncate">
                       {text.items[id]}
                     </span>
                     {keys && (
-                      <CommandShortcut>
-                        <KbdShortcut keys={keys} />
-                      </CommandShortcut>
+                      <KbdShortcut className="ms-auto" keys={keys} />
                     )}
                   </CommandItem>
                 ))}

@@ -11,7 +11,7 @@
     },
     "--bh-textarea-focus-ring-inset": {
       "type": "string",
-      "value": "calc(var(--bh-space-xxxs-1) * -1)"
+      "value": "calc(var(--bh-textarea-focus-ring-width) * -1)"
     },
     "--bh-textarea-focus-ring-width": {
       "type": "alias",

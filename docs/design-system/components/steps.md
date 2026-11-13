@@ -19,7 +19,8 @@ Steps show progress through a sequential task. The implementation follows the Fi
 | Prop | Values | Default |
 | --- | --- | --- |
 | `direction` | `horizontal`, `vertical` | `horizontal` |
-| `indicator` | `icon`, `number` | `icon` |
+| `indicator` | `icon`, `number`, `dot-sm`, `dot-lg` | `icon` |
+| `color` | `inverted`, `default`, `green`, `aqua`, `sky`, `blue`, `purple`, `fuchsia`, `rose`, `red`, `amber`, `golden` | `inverted` |
 | `alignment` | `leading`, `trailing` | `leading` |
 | `dir` | `ltr`, `rtl` | `ltr` |
 | `items` | `StepItem[]` | six default steps |
@@ -27,6 +28,8 @@ Steps show progress through a sequential task. The implementation follows the Fi
 ## Pixel Rules
 
 - Step markers are `28px` circles using `--bg-inverse` with white icon or semibold number text.
+- `color` follows Figma `StepNumberItem`: `default` is `--bh-bg-muted` with a `1px` `--bh-border-default` ring and `--bh-content-default` text; the accents fill with `--bh-bg-accent-{color}-default` (`sky` uses `-base`) and `--bh-content-on-color` text, except `golden`, which uses `--bh-content-on-light`. A `StepItem` can set its own `color`.
+- `dot-sm` and `dot-lg` follow Figma `StepIconItem`: a `12px` or `20px` `--bh-bg-neutral-medium` dot centred in the `28px` marker box.
 - Connector lines are `1px` using `--border-default`.
 - Horizontal items are `240px` wide in standalone mode and flex equally inside `HorizontalSteps`.
 - Horizontal item content uses `15px / 24px` medium labels and `14px / 20px` captions.
@@ -73,10 +76,13 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 | `supportedExports` | `components/expanded/Steps.tsx: HorizontalStepItem, ProgressSteps, Steps, VerticalStepItem` |
 | `parts` | `HorizontalStepItem`, `ProgressSteps`, `Steps`, `VerticalStepItem` |
 | `registryDependencies` | `button` |
+| `props.Steps.indicator` | `"icon" \| "number" \| "dot-sm" \| "dot-lg"; default "icon"; Marker type: a check icon, the step number, or a 12px (dot-sm) or 20px (dot-lg) bg/neutral/medium dot in the 28px marker box (Figma StepIconItem / StepNumberItem).` |
+| `props.Steps.color` | `"inverted" \| "default" \| "green" \| "aqua" \| "sky" \| "blue" \| "purple" \| "fuchsia" \| "rose" \| "red" \| "amber" \| "golden"; default "inverted"; Marker fill for icon and number markers (Figma StepNumberItem color). inverted is the dark bg/inverse marker; default is bg/muted with a border/default ring; accents fill with content/on-color (golden uses content/on-light). Items can override it with item.color; HorizontalStepItem and VerticalStepItem take the same color prop.` |
+| `colors` | `inverted`, `default`, `green`, `aqua`, `sky`, `blue`, `purple`, `fuchsia`, `rose`, `red`, `amber`, `golden` |
 | `modes` | `steps`, `progress-steps`, `horizontal-item`, `vertical-item` |
 | `orientations` | `horizontal`, `vertical` |
 | `states` | `complete`, `active`, `todo` |
-| `tokens` | `--bh-bg-accent-purple-subtle`, `--bh-bg-inverse`, `--bh-border-accent-purple-strong`, `--bh-border-default`, `--bh-content-default`, `--bh-content-inverse`, `--bh-content-on-brand`, `--bh-content-subtle`, `--bh-control-default`, `--bh-font-family`, `--bh-font-weight-medium`, `--bh-font-weight-regular`, `--bh-font-weight-semibold`, `--bh-icon-stroke-300`, `--bh-interactive-brand-default`, `--bh-interactive-secondary-default`, `--bh-radius-full`, `--bh-radius-sm-4`, `--bh-space-3xl-16`, `--bh-space-5xl-24`, `--bh-space-9xl-64`, `--bh-space-md-8`, `--bh-space-xl-12`, `--bh-space-xs-4`, `--bh-space-xxxs-1`, `--bh-steps-horizontal-width`, `--bh-steps-indicator-panel-width`, `--bh-steps-vertical-width`, `--bh-text-base-letter-spacing`, `--bh-text-body-lg-medium-font-size`, `--bh-text-body-lg-medium-line-height`, `--bh-text-body-md-font-size`, `--bh-text-body-md-line-height`, `--bh-text-body-sm-regular-font-size`, `--bh-text-body-sm-regular-line-height`, `--bh-text-body-xs-regular-font-size` |
-| `variants` | `icon`, `number` |
+| `tokens` | `--bh-bg-accent-amber-default`, `--bh-bg-accent-aqua-default`, `--bh-bg-accent-blue-default`, `--bh-bg-accent-fuchsia-default`, `--bh-bg-accent-golden-default`, `--bh-bg-accent-green-default`, `--bh-bg-accent-purple-default`, `--bh-bg-accent-purple-subtle`, `--bh-bg-accent-red-default`, `--bh-bg-accent-rose-default`, `--bh-bg-accent-sky-base`, `--bh-bg-inverse`, `--bh-bg-muted`, `--bh-bg-neutral-medium`, `--bh-border-accent-purple-strong`, `--bh-border-default`, `--bh-border-width-default`, `--bh-content-default`, `--bh-content-inverse`, `--bh-content-on-brand`, `--bh-content-on-color`, `--bh-content-on-light`, `--bh-content-subtle`, `--bh-control-default`, `--bh-font-family`, `--bh-font-weight-medium`, `--bh-font-weight-regular`, `--bh-font-weight-semibold`, `--bh-icon-stroke-300`, `--bh-interactive-brand-default`, `--bh-interactive-secondary-default`, `--bh-radius-full`, `--bh-radius-sm-4`, `--bh-space-3xl-16`, `--bh-space-4xl-20`, `--bh-space-5xl-24`, `--bh-space-9xl-64`, `--bh-space-md-8`, `--bh-space-xl-12`, `--bh-space-xs-4`, `--bh-space-xxxs-1`, `--bh-steps-horizontal-width`, `--bh-steps-indicator-panel-width`, `--bh-steps-vertical-width`, `--bh-text-base-letter-spacing`, `--bh-text-body-lg-medium-font-size`, `--bh-text-body-lg-medium-line-height`, `--bh-text-body-md-font-size`, `--bh-text-body-md-line-height`, `--bh-text-body-sm-regular-font-size`, `--bh-text-body-sm-regular-line-height`, `--bh-text-body-xs-regular-font-size` |
+| `variants` | `icon`, `number`, `dot-sm`, `dot-lg` |
 <!-- registry-contract:end -->
 `ProgressSteps` covers compact bar progress and status-aware marker sequences used in setup and enrollment flows.

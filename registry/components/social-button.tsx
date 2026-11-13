@@ -125,7 +125,7 @@ const socialButtonVariants = cva(
       },
       size: {
         default:
-          "h-[var(--bh-social-button-height)] w-[var(--bh-social-button-width)] gap-[var(--bh-social-button-gap)] px-[var(--bh-social-button-padding-x)] py-[var(--bh-social-button-padding-y)] text-[length:var(--bh-text-button-font-size)] font-[var(--bh-text-button-font-weight)] leading-[var(--bh-text-button-line-height)] tracking-[var(--bh-text-button-letter-spacing)]",
+          "h-[var(--bh-social-button-height)] w-fit gap-[var(--bh-social-button-gap)] px-[var(--bh-social-button-padding-x)] py-[var(--bh-social-button-padding-y)] text-[length:var(--bh-text-button-font-size)] font-[var(--bh-text-button-font-weight)] leading-[var(--bh-text-button-line-height)] tracking-[var(--bh-text-button-letter-spacing)]",
         icon: "size-[var(--bh-social-button-height)] p-0",
       },
     },
@@ -255,10 +255,10 @@ function getSocialButtonVars(
     : "var(--bh-border-default)"
 
   return {
-    "--bh-social-button-bg": isSolid ? config.solidBg : "var(--bh-bg-raised)",
+    "--bh-social-button-bg": isSolid ? config.solidBg : "var(--bh-bg-default)",
     "--bh-social-button-bg-hover": isSolid
       ? config.solidHover
-      : "var(--bh-bg-raised-hover)",
+      : "var(--bh-bg-default-hover)",
     "--bh-social-button-border": border,
     "--bh-social-button-focus-border": isSolid
       ? border

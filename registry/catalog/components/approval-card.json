@@ -36,7 +36,7 @@
     "command": {
       "type": "string",
       "default": null,
-      "description": "ApprovalCommand: shell command shown in the mono block."
+      "description": "ApprovalCommand: shell command shown in the command block."
     },
     "cwd": {
       "type": "string",
@@ -140,7 +140,6 @@
     "--bh-easing-emphasized",
     "--bh-easing-standard",
     "--bh-font-family",
-    "--bh-font-family-mono",
     "--bh-icon-stroke-180",
     "--bh-icon-stroke-200",
     "--bh-icon-stroke-250",

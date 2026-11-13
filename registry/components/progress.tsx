@@ -7,7 +7,18 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 type ProgressSize = "sm" | "lg"
+type ProgressStatus = "loading" | "completed" | "error"
+type ProgressHelperTone = "default" | "danger"
 type ProgressLabelPosition = "top" | "bottom" | "none" | "inline"
+type ProgressTone =
+  | "default"
+  | "green"
+  | "golden"
+  | "amber"
+  | "red"
+  | "purple"
+  | "sky"
+  | "neutral"
 
 const progressVariants = cva(
   [
@@ -51,10 +62,34 @@ const progressTrackVariants = cva(
   }
 )
 
+// Library _Progress line Color variants.
+const progressFillVariants = cva(
+  "absolute inset-y-0 start-0 block min-w-[var(--bh-progress-track-height-current)] rounded-[var(--bh-radius-full)]",
+  {
+    variants: {
+      tone: {
+        default: "bg-[var(--bh-interactive-indicator-default)]",
+        green: "bg-[var(--bh-bg-success-default)]",
+        golden: "bg-[var(--bh-bg-accent-golden-default)]",
+        amber: "bg-[var(--bh-bg-accent-amber-default)]",
+        red: "bg-[var(--bh-bg-danger-default)]",
+        purple: "bg-[var(--bh-bg-accent-purple-default)]",
+        sky: "bg-[var(--bh-bg-accent-sky-base)]",
+        neutral: "bg-[var(--bh-bg-neutral-default)]",
+      },
+    },
+    defaultVariants: {
+      tone: "default",
+    },
+  }
+)
+
 type ProgressProps = Omit<React.ComponentPropsWithoutRef<"div">, "children"> &
   VariantProps<typeof progressVariants> & {
     getValueLabel?: (value: number, percent: number) => string
     helperText?: React.ReactNode
+    /** Helper text color, matching the library _Progress helper text Danger variant. Defaults to danger when status is error. */
+    helperTone?: ProgressHelperTone
     indicator?: React.ReactNode
     infoLabel?: string
     label?: React.ReactNode
@@ -64,6 +99,12 @@ type ProgressProps = Omit<React.ComponentPropsWithoutRef<"div">, "children"> &
     showIndicator?: boolean
     showInfo?: boolean
     showSpinner?: boolean
+    /** Icon after the indicator text, matching the library _Progress Indicator types: Loading, Completed, Error. */
+    status?: ProgressStatus
+    /** Custom icon after the indicator text (library Custom icon type). Overrides the status icon. */
+    statusIcon?: React.ReactNode
+    /** Fill color, matching the library _Progress line Color variants. Defaults to the brand indicator. */
+    tone?: ProgressTone
     value?: number
   }
 
@@ -74,6 +115,7 @@ const Progress = React.forwardRef<HTMLDivElement, ProgressProps>(function Progre
   className,
   getValueLabel,
   helperText,
+  helperTone,
   indicator,
   infoLabel = "More information",
   label,
@@ -85,6 +127,9 @@ const Progress = React.forwardRef<HTMLDivElement, ProgressProps>(function Progre
   showInfo = false,
   showSpinner = false,
   size,
+  status,
+  statusIcon,
+  tone = "default",
   value = 0,
   ...props
 }, ref) {
@@ -102,6 +147,15 @@ const Progress = React.forwardRef<HTMLDivElement, ProgressProps>(function Progre
   const shouldShowIndicator =
     showIndicator ?? selectedLabelPosition !== "none"
   const visibleIndicator = indicator ?? `${roundedPercent}%`
+  const resolvedStatus: ProgressStatus | undefined =
+    status ?? (showSpinner ? "loading" : undefined)
+  const resolvedHelperTone =
+    helperTone ?? (resolvedStatus === "error" ? "danger" : "default")
+  const indicatorProps = {
+    indicator: visibleIndicator,
+    status: resolvedStatus,
+    statusIcon,
+  }
   const hasLabel = hasRenderableContent(label)
   const hasOptional = hasRenderableContent(optional)
   const hasHelperText = hasRenderableContent(helperText)
@@ -121,6 +175,8 @@ const Progress = React.forwardRef<HTMLDivElement, ProgressProps>(function Progre
       data-label-position={selectedLabelPosition}
       data-size={selectedSize}
       data-slot="progress"
+      data-status={resolvedStatus}
+      data-tone={tone}
       ref={ref}
       className={cn(
         progressVariants({
@@ -133,14 +189,13 @@ const Progress = React.forwardRef<HTMLDivElement, ProgressProps>(function Progre
     >
       {selectedLabelPosition === "top" && hasHeader ? (
         <ProgressHeader
-          indicator={visibleIndicator}
+          {...indicatorProps}
           infoLabel={infoLabel}
           label={label}
           labelId={labelId}
           optional={optional}
           showIndicator={shouldShowIndicator}
           showInfo={showInfo}
-          showSpinner={showSpinner}
         />
       ) : null}
 
@@ -152,36 +207,39 @@ const Progress = React.forwardRef<HTMLDivElement, ProgressProps>(function Progre
         min={minValue}
         percent={percent}
         size={selectedSize}
+        tone={tone}
         value={clampedValue}
         valueLabel={valueLabel}
       />
 
       {selectedLabelPosition === "bottom" && hasHeader ? (
         <ProgressHeader
-          indicator={visibleIndicator}
+          {...indicatorProps}
           infoLabel={infoLabel}
           label={label}
           labelId={labelId}
           optional={optional}
           showIndicator={shouldShowIndicator}
           showInfo={showInfo}
-          showSpinner={showSpinner}
         />
       ) : null}
 
       {selectedLabelPosition === "inline" && shouldShowIndicator ? (
-        <ProgressIndicator
-          indicator={visibleIndicator}
-          showSpinner={showSpinner}
-        />
+        <ProgressIndicator {...indicatorProps} />
       ) : null}
 
       {hasHelperText ? (
         <p
           data-slot="progress-helper-text"
+          data-tone={resolvedHelperTone}
           dir="auto"
           id={helperId}
-          className="m-0 w-full text-start text-[length:var(--bh-text-body-2xs-regular-font-size)] font-[var(--bh-text-body-2xs-regular-font-weight)] leading-[var(--bh-text-body-2xs-regular-line-height)] tracking-[var(--bh-text-body-2xs-regular-letter-spacing)] text-[var(--bh-content-subtle)]"
+          className={cn(
+            "m-0 w-full text-start text-[length:var(--bh-text-body-2xs-regular-font-size)] font-[var(--bh-text-body-2xs-regular-font-weight)] leading-[var(--bh-text-body-2xs-regular-line-height)] tracking-[var(--bh-text-body-2xs-regular-letter-spacing)]",
+            resolvedHelperTone === "danger"
+              ? "text-[var(--bh-content-danger-default)]"
+              : "text-[var(--bh-content-subtle)]"
+          )}
         >
           {helperText}
         </p>
@@ -200,7 +258,8 @@ function ProgressHeader({
   optional,
   showIndicator,
   showInfo,
-  showSpinner,
+  status,
+  statusIcon,
 }: {
   indicator: React.ReactNode
   infoLabel: string
@@ -209,7 +268,8 @@ function ProgressHeader({
   optional: React.ReactNode
   showIndicator: boolean
   showInfo: boolean
-  showSpinner: boolean
+  status?: ProgressStatus
+  statusIcon?: React.ReactNode
 }) {
   return (
     <div
@@ -253,7 +313,11 @@ function ProgressHeader({
       </span>
 
       {showIndicator ? (
-        <ProgressIndicator indicator={indicator} showSpinner={showSpinner} />
+        <ProgressIndicator
+          indicator={indicator}
+          status={status}
+          statusIcon={statusIcon}
+        />
       ) : null}
     </div>
   )
@@ -267,6 +331,7 @@ function ProgressTrack({
   min,
   percent,
   size,
+  tone,
   value,
   valueLabel,
 }: {
@@ -277,6 +342,7 @@ function ProgressTrack({
   min: number
   percent: number
   size: ProgressSize
+  tone: ProgressTone
   value: number
   valueLabel?: string
 }) {
@@ -295,7 +361,7 @@ function ProgressTrack({
     >
       <span
         data-slot="progress-fill"
-        className="absolute inset-y-0 start-0 block min-w-[var(--bh-progress-track-height-current)] rounded-[var(--bh-radius-full)] bg-[var(--bh-interactive-indicator-default)]"
+        className={progressFillVariants({ tone })}
         style={{ inlineSize: `${percent}%` }}
       />
     </div>
@@ -304,11 +370,15 @@ function ProgressTrack({
 
 function ProgressIndicator({
   indicator,
-  showSpinner,
+  status,
+  statusIcon,
 }: {
   indicator: React.ReactNode
-  showSpinner: boolean
+  status?: ProgressStatus
+  statusIcon?: React.ReactNode
 }) {
+  const hasCustomIcon = hasRenderableContent(statusIcon)
+
   return (
     <span
       aria-hidden="true"
@@ -320,13 +390,57 @@ function ProgressIndicator({
           {indicator}
         </span>
       ) : null}
-      {showSpinner ? (
+      {hasCustomIcon ? (
+        <span
+          data-slot="progress-indicator-icon"
+          className="inline-flex size-[var(--bh-progress-indicator-size)] shrink-0 items-center justify-center text-[var(--bh-content-muted)] [&_svg:not([class*='size-'])]:size-[var(--bh-progress-indicator-size)]"
+        >
+          {statusIcon}
+        </span>
+      ) : status === "loading" ? (
         <LoaderCircleIcon
           data-slot="progress-indicator-spinner"
-          className="size-[var(--bh-progress-indicator-size)] animate-spin"
+          className="size-[var(--bh-progress-indicator-size)] animate-spin text-[var(--bh-content-muted)]"
+        />
+      ) : status === "completed" ? (
+        <ProgressStatusFillIcon
+          data-slot="progress-indicator-icon"
+          path={checkboxCircleFillPath}
+          className="text-[var(--bh-content-success-default)]"
+        />
+      ) : status === "error" ? (
+        <ProgressStatusFillIcon
+          data-slot="progress-indicator-icon"
+          path={closeCircleFillPath}
+          className="text-[var(--bh-content-danger-default)]"
         />
       ) : null}
     </span>
+  )
+}
+
+// Remix checkbox-circle-fill and close-circle-fill, the library _Progress Indicator icons.
+const checkboxCircleFillPath =
+  "M12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22ZM11.0026 16L18.0737 8.92893L16.6595 7.51472L11.0026 13.1716L8.17421 10.3431L6.75999 11.7574L11.0026 16Z"
+const closeCircleFillPath =
+  "M12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22ZM12 10.5858L9.17157 7.75736L7.75736 9.17157L10.5858 12L7.75736 14.8284L9.17157 16.2426L12 13.4142L14.8284 16.2426L16.2426 14.8284L13.4142 12L16.2426 9.17157L14.8284 7.75736L12 10.5858Z"
+
+function ProgressStatusFillIcon({
+  className,
+  path,
+  ...props
+}: React.ComponentProps<"svg"> & { path: string }) {
+  return (
+    <svg
+      aria-hidden="true"
+      fill="none"
+      focusable="false"
+      viewBox="0 0 24 24"
+      className={cn("size-[var(--bh-progress-indicator-size)] shrink-0", className)}
+      {...props}
+    >
+      <path d={path} fill="currentColor" />
+    </svg>
   )
 }
 
@@ -363,5 +477,17 @@ function hasRenderableContent(content: React.ReactNode) {
   )
 }
 
-export { Progress, progressTrackVariants, progressVariants }
-export type { ProgressLabelPosition, ProgressProps, ProgressSize }
+export {
+  Progress,
+  progressFillVariants,
+  progressTrackVariants,
+  progressVariants,
+}
+export type {
+  ProgressHelperTone,
+  ProgressLabelPosition,
+  ProgressProps,
+  ProgressSize,
+  ProgressStatus,
+  ProgressTone,
+}

@@ -676,7 +676,9 @@ async function readContainedFile(filePath, realCatalogRoot, label) {
     throw new Error(`${label} resolves outside tokens/source: ${realPath}`)
   }
 
-  const resolvedMetadata = await fs.stat(realPath)
+  // bigint: NTFS file IDs are 64-bit, and a plain number rounds them, so two
+  // different files could share an identity and be reported as aliases.
+  const resolvedMetadata = await fs.stat(realPath, { bigint: true })
   if (!resolvedMetadata.isFile()) {
     throw new Error(`${label} must resolve to a regular file.`)
   }

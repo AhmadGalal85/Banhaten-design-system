@@ -3,7 +3,7 @@
 import * as React from "react"
 import * as DialogPrimitive from "@radix-ui/react-dialog"
 import { cva, type VariantProps } from "class-variance-authority"
-import { InfoIcon, TriangleAlertIcon, XIcon } from "lucide-react"
+import { CircleCheckIcon, InfoIcon, TriangleAlertIcon, XIcon } from "lucide-react"
 
 import {
   AlertDialog,
@@ -22,6 +22,18 @@ import { useResolvedDirection } from "@/hooks/use-direction"
 
 type ModalSize = "sm" | "default" | "lg"
 type ModalIntent = "default" | "warning" | "danger"
+/** Figma _Modal Header Type: Simple (inline), With icon (stacked), Icon Center (centered). */
+type ModalHeaderLayout = "inline" | "stacked" | "centered"
+/** Figma Featured Icon Color. */
+type ModalFeaturedIconTone =
+  | "default"
+  | "brand"
+  | "success"
+  | "info"
+  | "warning"
+  | "danger"
+/** Figma _Modal Footer Type: Basic, Strech, Buttons Full Vertical, Button (Center). */
+type ModalFooterLayout = "basic" | "stretch" | "vertical" | "center"
 
 type ModalMessages = {
   checkboxLabel: React.ReactNode
@@ -81,6 +93,36 @@ const modalHeaderIconIntentClassNames: Record<ModalIntent, string> = {
     "rounded-[var(--bh-radius-full)] bg-[var(--bh-bg-warning-subtle)] text-[var(--bh-content-warning-default)]",
 }
 
+const modalHeaderLayoutClassNames: Record<ModalHeaderLayout, string> = {
+  inline:
+    "items-center gap-[var(--bh-space-sm-6)] pb-[var(--bh-space-md-8)] pe-[calc(var(--bh-space-8xl-48)+var(--bh-space-xl-12))] pt-[var(--bh-space-4xl-20)]",
+  // Featured icon above a full-width title; the close button pins to the top corner.
+  stacked:
+    "flex-col items-start gap-[var(--bh-space-xl-12)] pb-[var(--bh-space-none)] pt-[var(--bh-space-5xl-24)] [&>[data-slot=modal-close]]:top-[var(--bh-space-2xl-14)] [&>[data-slot=modal-close]]:translate-y-0 [&>[data-slot=modal-title]]:w-full [&>[data-slot=modal-title]]:flex-none",
+  centered:
+    "flex-col items-center gap-[var(--bh-space-xl-12)] pb-[var(--bh-space-none)] pt-[var(--bh-space-5xl-24)] [&>[data-slot=modal-close]]:top-[var(--bh-space-2xl-14)] [&>[data-slot=modal-close]]:translate-y-0 [&>[data-slot=modal-title]]:w-full [&>[data-slot=modal-title]]:flex-none [&>[data-slot=modal-title]]:text-center",
+}
+
+const modalFeaturedIconToneClassNames: Record<ModalFeaturedIconTone, string> = {
+  default: "bg-[var(--bh-bg-neutral-soft)] text-[var(--bh-content-subtle)]",
+  brand: "bg-[var(--bh-bg-brand-subtle)] text-[var(--bh-content-brand-default)]",
+  success: "bg-[var(--bh-bg-success-subtle)] text-[var(--bh-content-success-default)]",
+  info: "bg-[var(--bh-bg-info-subtle)] text-[var(--bh-content-information-default)]",
+  warning: "bg-[var(--bh-bg-warning-subtle)] text-[var(--bh-content-warning-default)]",
+  danger: "bg-[var(--bh-bg-danger-subtle)] text-[var(--bh-content-danger-default)]",
+}
+
+const modalFooterLayoutClassNames: Record<ModalFooterLayout, string> = {
+  basic: "justify-end gap-[var(--bh-space-lg-10)]",
+  stretch:
+    // Equal columns whatever each button's border, so a soft and a filled action split the row evenly.
+    "gap-[var(--bh-space-xl-12)] [&>[data-slot=modal-actions]]:grid [&>[data-slot=modal-actions]]:flex-1 [&>[data-slot=modal-actions]]:auto-cols-fr [&>[data-slot=modal-actions]]:grid-flow-col [&>[data-slot=modal-actions]]:gap-[var(--bh-space-xl-12)] [&_[data-slot=modal-action]]:min-w-0",
+  vertical:
+    "flex-col items-stretch gap-[var(--bh-space-xl-12)] [&>[data-slot=modal-actions]]:flex-col [&>[data-slot=modal-actions]]:items-stretch [&>[data-slot=modal-actions]]:gap-[var(--bh-space-xl-12)]",
+  center:
+    "justify-center gap-[var(--bh-space-xl-12)] [&>[data-slot=modal-actions]]:justify-center [&>[data-slot=modal-actions]]:gap-[var(--bh-space-xl-12)] [&_[data-slot=modal-action]]:min-w-[calc(var(--bh-space-14xl-192)+var(--bh-space-md-8))]",
+}
+
 const modalTitleClassName =
   "min-w-0 flex-1 text-start text-[length:var(--bh-text-heading-sm-semibold-font-size)] font-[var(--bh-text-heading-sm-semibold-font-weight)] leading-[var(--bh-text-heading-sm-semibold-line-height)] tracking-[var(--bh-text-heading-sm-semibold-letter-spacing)] text-[var(--bh-content-default)]"
 
@@ -99,12 +141,21 @@ type ModalOverlayProps = React.ComponentPropsWithoutRef<
 >
 type ModalSurfaceProps = React.ComponentProps<"section"> &
   VariantProps<typeof modalSurfaceVariants>
-type ModalHeaderProps = React.ComponentProps<"header">
+type ModalHeaderProps = React.ComponentProps<"header"> & {
+  /** `inline` (default) puts a 24px icon beside the title; `stacked` and `centered` put a ModalFeaturedIcon above it. */
+  layout?: ModalHeaderLayout
+}
 type ModalBodyProps = React.ComponentProps<"div">
-type ModalFooterProps = React.ComponentProps<"footer">
+type ModalFooterProps = React.ComponentProps<"footer"> & {
+  /** `basic` (default) end-aligns the actions; `stretch`, `vertical` and `center` follow the other Figma footer types. */
+  layout?: ModalFooterLayout
+}
 type ModalActionsProps = React.ComponentProps<"div">
 type ModalHeaderIconProps = React.ComponentProps<"span"> & {
   intent?: ModalIntent
+}
+type ModalFeaturedIconProps = React.ComponentProps<"span"> & {
+  tone?: ModalFeaturedIconTone
 }
 type ModalCloseButtonProps = React.ComponentProps<"button"> & {
   label?: string
@@ -128,6 +179,14 @@ type ModalProps = Omit<ModalRootProps, "children"> &
     description?: React.ReactNode
     dir?: "ltr" | "rtl"
     footer?: React.ReactNode
+    /** Footer arrangement for the built-in footer. Defaults to `basic`. */
+    footerLayout?: ModalFooterLayout
+    /** Header arrangement. `stacked` and `centered` show a 48px featured icon above the title. */
+    headerLayout?: ModalHeaderLayout
+    /** Custom header glyph, used inline or inside the featured icon. */
+    icon?: React.ReactNode
+    /** Featured icon color for the stacked and centered headers. Defaults to `default` (ConfirmModal: its intent). */
+    iconTone?: ModalFeaturedIconTone
     messages?: Partial<ModalMessages>
     overlayClassName?: string
     primaryActionLabel?: React.ReactNode
@@ -272,14 +331,17 @@ const ModalSurface = React.forwardRef<HTMLElement, ModalSurfaceProps>(
 
 const ModalHeader = React.forwardRef<HTMLElement, ModalHeaderProps>(function ModalHeader({
   className,
+  layout = "inline",
   ...props
 }, ref) {
   return (
     <header
+      data-layout={layout}
       data-slot="modal-header"
       ref={ref}
       className={cn(
-        "relative flex w-full shrink-0 items-center gap-[var(--bh-space-sm-6)] px-[var(--bh-space-4xl-20)] pb-[var(--bh-space-md-8)] pe-[var(--bh-space-9xl-64)] pt-[var(--bh-space-4xl-20)] text-start",
+        "relative flex w-full shrink-0 px-[var(--bh-space-4xl-20)] text-start",
+        modalHeaderLayoutClassNames[layout],
         className
       )}
       {...props}
@@ -334,7 +396,7 @@ const ModalCloseButtonSurface = React.forwardRef<
       ref={ref}
       type={type}
       className={cn(
-        "absolute end-[var(--bh-space-3xl-16)] top-1/2 inline-flex size-[var(--bh-space-6xl-32)] -translate-y-1/2 items-center justify-center rounded-[var(--bh-radius-full)] border-0 bg-transparent p-0 text-[var(--bh-content-subtle)] outline-none transition-[background-color,box-shadow,color] hover:bg-[var(--bh-interactive-ghost-hover)] hover:text-[var(--bh-content-default)] focus-visible:shadow-[var(--elevation-button-focus)]",
+        "absolute end-[var(--bh-space-3xl-16)] top-1/2 inline-flex size-[var(--bh-space-6xl-32)] -translate-y-1/2 items-center justify-center rounded-[var(--bh-radius-full)] border-0 bg-transparent p-0 text-[var(--bh-content-subtle)] outline-none transition-[background-color,box-shadow,color] hover:bg-[var(--bh-interactive-ghost-hover)] hover:text-[var(--bh-content-default)] focus-visible:shadow-[var(--elevation-component-focus-ring-sm)]",
         className
       )}
       {...props}
@@ -394,14 +456,17 @@ const ModalDivider = React.forwardRef<HTMLDivElement, React.ComponentProps<"div"
 
 const ModalFooter = React.forwardRef<HTMLElement, ModalFooterProps>(function ModalFooter({
   className,
+  layout = "basic",
   ...props
 }, ref) {
   return (
     <footer
+      data-layout={layout}
       data-slot="modal-footer"
       ref={ref}
       className={cn(
-        "flex w-full shrink-0 items-center justify-end gap-[var(--bh-space-lg-10)] px-[var(--bh-space-4xl-20)] py-[var(--bh-space-3xl-16)]",
+        "flex w-full shrink-0 items-center px-[var(--bh-space-4xl-20)] py-[var(--bh-space-3xl-16)]",
+        modalFooterLayoutClassNames[layout],
         className
       )}
       {...props}
@@ -432,6 +497,37 @@ function ModalHeaderIcon({
       )}
     </span>
   )
+}
+
+function ModalFeaturedIcon({
+  children,
+  className,
+  tone = "default",
+  ...props
+}: ModalFeaturedIconProps) {
+  return (
+    <span
+      aria-hidden="true"
+      data-slot="modal-featured-icon"
+      data-tone={tone}
+      className={cn(
+        "inline-flex size-[var(--bh-space-8xl-48)] shrink-0 items-center justify-center rounded-[var(--bh-radius-full)] [&>svg]:size-[var(--bh-space-5xl-24)]",
+        modalFeaturedIconToneClassNames[tone],
+        className
+      )}
+      {...props}
+    >
+      {children ?? getFeaturedIconGlyph(tone)}
+    </span>
+  )
+}
+
+function getFeaturedIconGlyph(tone: ModalFeaturedIconTone) {
+  if (tone === "success") return <CircleCheckIcon strokeWidth="var(--bh-icon-stroke-200)" />
+  if (tone === "warning" || tone === "danger") {
+    return <TriangleAlertIcon strokeWidth="var(--bh-icon-stroke-200)" />
+  }
+  return <InfoIcon strokeWidth="var(--bh-icon-stroke-200)" />
 }
 
 const ModalCloseButton = React.forwardRef<HTMLButtonElement, ModalCloseButtonProps>(
@@ -489,7 +585,7 @@ function ModalActions({ className, ...props }: ModalActionsProps) {
     <div
       data-slot="modal-actions"
       className={cn(
-        "flex shrink-0 items-center justify-end gap-[var(--bh-space-xs-4)]",
+        "flex shrink-0 items-center justify-end gap-[var(--bh-space-lg-10)]",
         className
       )}
       {...props}
@@ -526,6 +622,10 @@ function Modal({
   description,
   dir,
   footer,
+  footerLayout = "basic",
+  headerLayout = "inline",
+  icon,
+  iconTone = "default",
   messages: messageOverrides,
   modal = true,
   onOpenChange,
@@ -567,8 +667,14 @@ function Modal({
         className={className}
         {...props}
       >
-        <ModalHeader>
-          {showIcon ? <ModalHeaderIcon /> : null}
+        <ModalHeader layout={headerLayout}>
+          {showIcon ? (
+            headerLayout === "inline" ? (
+              <ModalHeaderIcon>{icon}</ModalHeaderIcon>
+            ) : (
+              <ModalFeaturedIcon tone={iconTone}>{icon}</ModalFeaturedIcon>
+            )
+          ) : null}
           <ModalTitle>{resolvedTitle}</ModalTitle>
           {showCloseButton ? <ModalCloseButton label={resolvedCloseLabel} /> : null}
         </ModalHeader>
@@ -578,7 +684,7 @@ function Modal({
         {showDivider ? <ModalDivider /> : null}
         {showFooter ? (
           footer ?? (
-            <ModalFooter>
+            <ModalFooter layout={footerLayout}>
               {showCheckbox ? (
                 <ModalFooterCheckbox label={resolvedCheckboxLabel} />
               ) : null}
@@ -613,6 +719,10 @@ function ConfirmModal({
   defaultOpen = false,
   description,
   dir,
+  footerLayout = "basic",
+  headerLayout = "inline",
+  icon,
+  iconTone,
   intent = "danger",
   messages: messageOverrides,
   modal = true,
@@ -758,10 +868,15 @@ function ConfirmModal({
         onOpenAutoFocus={handleOpenAutoFocus}
         {...props}
       >
-        <ModalHeader>
-          {showIcon ? (
+        <ModalHeader layout={headerLayout}>
+          {showIcon && headerLayout !== "inline" ? (
+            <ModalFeaturedIcon tone={iconTone ?? intent}>
+              {icon}
+            </ModalFeaturedIcon>
+          ) : null}
+          {showIcon && headerLayout === "inline" ? (
             <ModalHeaderIcon intent={intent}>
-              {intent === "default" ? (
+              {icon ?? (intent === "default" ? (
                 <InfoIcon
                   className="size-[var(--bh-space-3xl-16)]"
                   strokeWidth="var(--bh-icon-stroke-200)"
@@ -771,7 +886,7 @@ function ConfirmModal({
                   className="size-[var(--bh-space-3xl-16)]"
                   strokeWidth="var(--bh-icon-stroke-200)"
                 />
-              )}
+              ))}
             </ModalHeaderIcon>
           ) : null}
           <AlertDialogTitle
@@ -796,7 +911,7 @@ function ConfirmModal({
         </ModalBody>
         {showDivider ? <ModalDivider /> : null}
         {showFooter ? (
-          <ModalFooter>
+          <ModalFooter layout={footerLayout}>
             <ModalActions>
               {cancelAction && closeOnCancel ? (
                 <AlertDialogCancel asChild>{cancelAction}</AlertDialogCancel>
@@ -837,6 +952,7 @@ export {
   ModalContent,
   ModalDescription,
   ModalDivider,
+  ModalFeaturedIcon,
   ModalFooter,
   ModalFooterCheckbox,
   ModalHeader,
@@ -858,9 +974,13 @@ export type {
   ModalBodyProps,
   ModalCloseButtonProps,
   ModalContentProps,
+  ModalFeaturedIconProps,
+  ModalFeaturedIconTone,
   ModalFooterCheckboxProps,
+  ModalFooterLayout,
   ModalFooterProps,
   ModalHeaderIconProps,
+  ModalHeaderLayout,
   ModalHeaderProps,
   ModalIntent,
   ModalMessages,

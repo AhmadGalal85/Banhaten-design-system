@@ -13,7 +13,7 @@ type ToggleFieldControlPosition = "start" | "end"
 const toggleVariants = cva(
   [
     "peer group/toggle inline-flex shrink-0 items-center rounded-[var(--bh-radius-full)] bg-[var(--bh-interactive-switch-default)] p-[var(--bh-menu-switch-padding)] outline-none transition-[background-color,box-shadow]",
-    "focus-visible:shadow-[var(--elevation-social-button-focus-ring)]",
+    "focus-visible:shadow-[var(--elevation-component-focus-ring-md)]",
     "disabled:pointer-events-none data-[disabled]:cursor-not-allowed",
     "data-[state=unchecked]:hover:bg-[var(--bh-interactive-switch-hover)]",
     "data-[state=checked]:bg-[var(--bh-interactive-switch-active)] data-[state=checked]:hover:bg-[var(--bh-interactive-switch-active-hover)]",
@@ -41,7 +41,7 @@ const toggleVariants = cva(
 )
 
 const toggleFieldVariants = cva(
-  "group/toggle-field inline-flex min-w-0 max-w-full gap-[var(--bh-space-lg-10)] text-start",
+  "group/toggle-field inline-flex min-w-0 max-w-full text-start",
   {
     variants: {
       density: {
@@ -49,8 +49,8 @@ const toggleFieldVariants = cva(
         stacked: "items-start",
       },
       controlPosition: {
-        start: "",
-        end: "justify-between",
+        start: "gap-[var(--bh-space-lg-10)]",
+        end: "justify-between gap-[var(--bh-space-xl-12)]",
       },
     },
     defaultVariants: {

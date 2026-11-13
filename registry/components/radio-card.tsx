@@ -25,6 +25,9 @@ const radioCardVariants = cva(
     "transition-[background-color,box-shadow]",
     "[--bh-radio-card-bg:var(--bh-bg-raised)]",
     "[--bh-radio-card-border:var(--bh-border-default)]",
+    // Re-declared here: the :root copy resolves the border hooks at :root, so the
+    // selected, focus and disabled borders set on the card would never apply.
+    "[--elevation-radio-card:inset_0px_0px_0px_var(--bh-radio-card-border-width,var(--bh-border-width-default))_var(--bh-radio-card-border,var(--bh-border-default)),var(--elevation-radio-card-surface)]",
     "[--elevation-radio-card-current:var(--elevation-radio-card)]",
     "has-[:focus-visible]:[--bh-radio-card-border:var(--bh-border-brand-strong)]",
     "has-[:disabled]:pointer-events-none",
@@ -537,7 +540,7 @@ function RadioCardIndicator({
         )}
       >
         {checked ? (
-          <span className="size-[var(--bh-space-sm-6)] rounded-[var(--bh-radius-full)] bg-[var(--bh-bg-always-white)]" />
+          <span className="size-[var(--bh-space-sm-6)] rounded-[var(--bh-radius-full)] bg-[var(--bh-bg-default)]" />
         ) : null}
       </span>
     </span>

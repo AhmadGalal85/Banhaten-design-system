@@ -48,7 +48,7 @@
     "inheritsDirection": true,
     "spacing": "Uses logical inline padding and inherited flex direction so the leading media, label, and close button mirror naturally.",
     "textDirection": "Text labels use dir=\"auto\" for short Arabic and English tag labels.",
-    "closeButton": "The close affordance is a 16px token-sized icon button using currentColor and the tag disabled state."
+    "closeButton": "The close affordance is a 16px token-sized icon button using currentColor; it dims to 50% opacity when the tag is disabled."
   },
   "files": [
     {
@@ -72,6 +72,7 @@
     "--bh-border-disabled",
     "--bh-border-focus",
     "--bh-border-subtle",
+    "--bh-border-width-default",
     "--bh-content-brand-default",
     "--bh-content-default",
     "--bh-content-disabled",
@@ -79,8 +80,6 @@
     "--bh-content-on-neutral",
     "--bh-control-default",
     "--bh-control-md",
-    "--bh-icon-size-default",
-    "--bh-icon-slot-size-default",
     "--bh-icon-stroke-200",
     "--bh-icon-stroke-225",
     "--bh-interactive-ghost-hover",
@@ -88,10 +87,10 @@
     "--bh-interactive-secondary-disabled",
     "--bh-interactive-secondary-hover",
     "--bh-opacity-30",
+    "--bh-opacity-50",
     "--bh-radius-full",
     "--bh-radius-xs-2",
     "--bh-space-3xl-16",
-    "--bh-space-4xl-20",
     "--bh-space-5xl-24",
     "--bh-space-lg-10",
     "--bh-space-md-8",
@@ -102,6 +101,13 @@
     "--bh-tag-active-border-width",
     "--bh-tag-focus-ring-inset",
     "--bh-tag-focus-ring-width",
+    "--bh-tag-icon-current",
+    "--bh-tag-icon-size",
+    "--bh-tag-icon-size-xs",
+    "--bh-tag-media-current",
+    "--bh-tag-media-size",
+    "--bh-tag-media-size-xs",
+    "--bh-tag-xs-media-padding-x",
     "--bh-text-body-3xs-semibold-font-size",
     "--bh-text-body-3xs-semibold-font-weight",
     "--bh-text-body-3xs-semibold-line-height",
@@ -114,6 +120,6 @@
     "--bh-text-body-xs-medium-letter-spacing",
     "--bh-text-body-xs-medium-line-height",
     "--bh-z-raised",
-    "--elevation-button-focus"
+    "--elevation-component-focus-ring-sm"
   ]
 }

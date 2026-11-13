@@ -1,10 +1,12 @@
 "use client"
 
 import * as React from "react"
+import * as PopoverPrimitive from "@radix-ui/react-popover"
 import * as SelectPrimitive from "@radix-ui/react-select"
 import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@/lib/utils"
+import { Tag } from "./tag"
 import {
   getDefaultSelectItemMedia,
   SelectIcon,
@@ -21,6 +23,7 @@ type SelectSize = "lg" | "md" | "comfortable"
 type SelectVisualState = "default" | "filled" | "error" | "disabled"
 type SelectVariant = "default" | "soft"
 type SelectSelectionType = "default" | "checkbox"
+type SelectTriggerType = "default" | "multi-select" | "tags"
 
 const selectRoot = cva(
   "relative grid w-[var(--bh-select-width)] max-w-full gap-[var(--bh-select-field-gap)]"
@@ -40,15 +43,18 @@ const selectTrigger = cva(
   {
     variants: {
       size: {
-        comfortable: "py-[var(--bh-select-trigger-padding-y-comfortable)]",
-        lg: "py-[var(--bh-select-trigger-padding-y-lg)]",
-        md: "py-[var(--bh-select-trigger-padding-y-md)]",
+        // Same frame height as Input at each size (32 / 36 / 40); the padding centres the 20px value line.
+        comfortable:
+          "min-h-[var(--bh-select-trigger-height-comfortable)] py-[var(--bh-select-trigger-padding-y-comfortable)]",
+        lg: "min-h-[var(--bh-select-trigger-height-lg)] py-[var(--bh-select-trigger-padding-y-lg)]",
+        md: "min-h-[var(--bh-select-trigger-height-md)] py-[var(--bh-select-trigger-padding-y-md)]",
       },
       variant: {
         default:
           "bg-[var(--bh-select-trigger-bg)] shadow-[var(--elevation-select-trigger)]",
+        // Library Soft style: fill only. The stroke comes back for Error through the compound below.
         soft:
-          "bg-[var(--bh-select-trigger-bg-soft)] shadow-none",
+          "bg-[var(--bh-select-trigger-bg-soft)] [--elevation-select-trigger:none] shadow-[var(--elevation-select-trigger)]",
       },
       state: {
         default: "",
@@ -59,6 +65,20 @@ const selectTrigger = cva(
           "pointer-events-none bg-[var(--bh-select-trigger-bg-disabled)] shadow-[inset_0px_0px_0px_var(--bh-border-width-default)_var(--bh-select-trigger-border-disabled)]",
       },
     },
+    compoundVariants: [
+      {
+        variant: "soft",
+        state: "error",
+        class:
+          "[--elevation-select-trigger:inset_0px_0px_0px_var(--bh-border-width-default)_var(--bh-select-trigger-border-current,var(--bh-select-trigger-border))]",
+      },
+      {
+        variant: "soft",
+        state: "disabled",
+        class:
+          "bg-[var(--bh-select-trigger-bg-soft-disabled)] shadow-[var(--elevation-select-trigger)] disabled:bg-[var(--bh-select-trigger-bg-soft-disabled)] disabled:shadow-[var(--elevation-select-trigger)]",
+      },
+    ],
     defaultVariants: {
       size: "lg",
       variant: "default",
@@ -119,9 +139,35 @@ const selectMenuItemContent = cva(
 
 const SelectRadixItemContext = React.createContext(false)
 
+type SelectMultipleContextValue = {
+  isSelected: (value: string) => boolean
+  toggle: (value: string) => void
+}
+
+// Present only inside a multiple Select's menu: items read their checked state
+// from it and toggle the value instead of closing the menu.
+const SelectMultipleContext =
+  React.createContext<SelectMultipleContextValue | null>(null)
+
+type SelectItemLabelRegistry = (
+  value: string,
+  label: React.ReactNode
+) => void
+
+// A multiple Select renders its children once more, hidden, under this context
+// so every SelectMenuItem (even inside wrapper components) reports its label
+// while the menu is closed. Items render nothing in that pass.
+const SelectItemLabelRegistryContext =
+  React.createContext<SelectItemLabelRegistry | null>(null)
+
+const useIsomorphicLayoutEffect =
+  typeof window === "undefined" ? React.useEffect : React.useLayoutEffect
+
 type SelectProps = Omit<React.ComponentProps<"div">, "children" | "dir"> & {
   children?: React.ReactNode
   defaultSelectValue?: string
+  /** Initial values of an uncontrolled multiple Select. */
+  defaultValues?: string[]
   density?: ControlDensity
   dir?: "ltr" | "rtl" | "auto"
   errorMessage?: React.ReactNode
@@ -137,17 +183,33 @@ type SelectProps = Omit<React.ComponentProps<"div">, "children" | "dir"> & {
   isRequired?: boolean
   label?: React.ReactNode
   leadingIcon?: React.ReactNode | false
+  /** Tags trigger only: shows this many tags and folds the rest into a "+N" tag. */
+  maxTags?: number
+  /** Picks several values. The menu stays open while you pick and items render checkboxes. */
+  multiple?: boolean
+  /** Form field name. A multiple Select submits one hidden input per value. */
+  name?: string
   onOpenChange?: (open: boolean) => void
   onTriggerClick?: React.MouseEventHandler<HTMLButtonElement>
   onValueChange?: (value: string) => void
+  /** Called with the full array of values when a multiple Select changes. */
+  onValuesChange?: (values: string[]) => void
   open?: boolean
   optionalText?: React.ReactNode
   placeholder?: React.ReactNode
   selectValue?: string
   size?: SelectSize
   state?: SelectVisualState
+  /** Accessible name of each tag's remove button. Defaults to "Remove {label}". */
+  tagRemoveLabel?: (label: string) => string
   triggerClassName?: string
   triggerId?: string
+  /**
+   * Figma Select "Type". "multi-select" shows the picked labels as one
+   * comma-separated line; "tags" shows each value as an xs Tag inside the
+   * trigger. Either one makes the Select multiple.
+   */
+  triggerType?: SelectTriggerType
   triggerProps?: Omit<
     SelectTriggerProps,
     | "children"
@@ -162,16 +224,39 @@ type SelectProps = Omit<React.ComponentProps<"div">, "children" | "dir"> & {
     | "variant"
   >
   trailingIcon?: React.ReactNode | false
+  /** Display node in the trigger. In a multiple Select it replaces the label summary (e.g. "3 selected"). */
   value?: React.ReactNode
+  /** Controlled values of a multiple Select. */
+  values?: string[]
   variant?: SelectVariant
 }
 
-const Select = React.forwardRef<HTMLDivElement, SelectProps>(function Select({
+const Select = React.forwardRef<HTMLDivElement, SelectProps>(function Select(
+  props,
+  ref
+) {
+  return isMultipleSelect(props) ? (
+    <SelectMultipleField ref={ref} {...props} />
+  ) : (
+    <SelectSingleField ref={ref} {...props} />
+  )
+})
+
+function isMultipleSelect(props: SelectProps) {
+  return (
+    props.multiple === true ||
+    props.triggerType === "multi-select" ||
+    props.triggerType === "tags"
+  )
+}
+
+const SelectSingleField = React.forwardRef<HTMLDivElement, SelectProps>(function SelectSingleField({
   "aria-label": ariaLabel,
   "aria-labelledby": ariaLabelledBy,
   children,
   className,
   defaultSelectValue,
+  defaultValues: _defaultValues,
   density,
   dir,
   errorMessage,
@@ -187,20 +272,27 @@ const Select = React.forwardRef<HTMLDivElement, SelectProps>(function Select({
   isRequired = false,
   label,
   leadingIcon,
+  maxTags: _maxTags,
+  multiple: _multiple,
+  name,
   onOpenChange,
   onTriggerClick,
   onValueChange,
+  onValuesChange: _onValuesChange,
   open,
   optionalText,
   placeholder,
   selectValue,
   size,
   state = "default",
+  tagRemoveLabel: _tagRemoveLabel,
   triggerClassName,
   triggerId,
   triggerProps,
   trailingIcon,
+  triggerType: _triggerType,
   value,
+  values: _values,
   variant = "default",
   ...props
 }, ref) {
@@ -239,6 +331,7 @@ const Select = React.forwardRef<HTMLDivElement, SelectProps>(function Select({
       defaultValue={defaultSelectValue}
       dir={resolvedDir === "auto" ? undefined : resolvedDir}
       disabled={triggerVisualState === "disabled"}
+      name={name}
       onValueChange={onValueChange}
       value={selectValue}
       {...rootOpenProps}
@@ -316,6 +409,599 @@ const Select = React.forwardRef<HTMLDivElement, SelectProps>(function Select({
     </SelectPrimitive.Root>
   )
 })
+
+const SelectMultipleField = React.forwardRef<HTMLDivElement, SelectProps>(function SelectMultipleField({
+  "aria-label": ariaLabel,
+  "aria-labelledby": ariaLabelledBy,
+  children,
+  className,
+  defaultSelectValue: _defaultSelectValue,
+  defaultValues,
+  density,
+  dir,
+  errorMessage,
+  expandIcon,
+  hasHelperIcon = false,
+  hasHelperText,
+  hasInformationIcon = false,
+  hasLabel,
+  hasLeadingIcon,
+  hasTrailingIcon,
+  helperText,
+  isOptional = false,
+  isRequired = false,
+  label,
+  leadingIcon,
+  maxTags,
+  multiple: _multiple,
+  name,
+  onOpenChange,
+  onTriggerClick,
+  onValueChange: _onValueChange,
+  onValuesChange,
+  open,
+  optionalText,
+  placeholder,
+  selectValue: _selectValue,
+  size,
+  state = "default",
+  tagRemoveLabel,
+  triggerClassName,
+  triggerId,
+  triggerProps,
+  trailingIcon,
+  triggerType,
+  value,
+  values,
+  variant = "default",
+  ...props
+}, ref) {
+  const generatedId = React.useId()
+  const selectId = triggerId || generatedId
+  const labelId = `${selectId}-label`
+  const helperId = `${selectId}-helper`
+  const listboxId = `${selectId}-listbox`
+  const resolvedSize = resolveSelectSize(density, size)
+  const resolvedTriggerType = triggerType === "tags" ? "tags" : "multi-select"
+  const isDisabled = state === "disabled" || Boolean(triggerProps?.disabled)
+  const visualState: SelectVisualState = isDisabled ? "disabled" : state
+  const isError = visualState === "error"
+  const [uncontrolledValues, setUncontrolledValues] = React.useState<string[]>(
+    () => defaultValues ?? []
+  )
+  const selectedValues = values ?? uncontrolledValues
+  const [uncontrolledOpen, setUncontrolledOpen] = React.useState(false)
+  const isOpen = !isDisabled && (open ?? uncontrolledOpen)
+  const triggerRef = React.useRef<HTMLDivElement | null>(null)
+  const menuRef = React.useRef<HTMLDivElement | null>(null)
+  const itemLabels = React.useMemo(
+    () => collectSelectItemLabels(children),
+    [children]
+  )
+  const registeredLabelsRef = React.useRef(new Map<string, React.ReactNode>())
+  const [, setLabelsVersion] = React.useState(0)
+  const registerItemLabel = React.useCallback<SelectItemLabelRegistry>(
+    (itemValue, itemLabel) => {
+      const labels = registeredLabelsRef.current
+      const isNew = !labels.has(itemValue)
+      const previous = labels.get(itemValue)
+      labels.set(itemValue, itemLabel)
+      // Re-render only when the readable text changes, so element labels that
+      // are recreated on every render cannot loop. Entries are kept after an
+      // item unmounts: a picked value keeps its last known label.
+      if (isNew || getLabelKey(previous) !== getLabelKey(itemLabel)) {
+        setLabelsVersion((version) => version + 1)
+      }
+    },
+    []
+  )
+  const selectedHelper = isError ? errorMessage : helperText
+  const shouldRenderLabel = hasLabel ?? hasRenderableContent(label)
+  const shouldRenderHelperText =
+    hasHelperText ?? hasRenderableContent(selectedHelper)
+  const shouldShowLeadingIcon =
+    leadingIcon !== false &&
+    (hasLeadingIcon ?? hasRenderableContent(leadingIcon))
+  const shouldShowTrailingIcon =
+    trailingIcon !== false &&
+    (hasTrailingIcon ?? hasRenderableContent(trailingIcon))
+  const triggerAccessibleLabel =
+    ariaLabel ??
+    (!shouldRenderLabel && !ariaLabelledBy ? getAccessibleText(label) : undefined)
+  const triggerLabelledBy =
+    ariaLabelledBy ?? (shouldRenderLabel && !ariaLabel ? labelId : undefined)
+  const selectedItems = selectedValues.map((itemValue) => ({
+    label:
+      registeredLabelsRef.current.get(itemValue) ??
+      itemLabels.get(itemValue) ??
+      itemValue,
+    value: itemValue,
+  }))
+  const summary = hasRenderableContent(value)
+    ? value
+    : selectedItems.length > 0
+      ? joinSelectLabels(selectedItems)
+      : undefined
+  const {
+    disabled: _triggerDisabled,
+    type: _triggerType,
+    ...triggerRest
+  } = triggerProps ?? {}
+
+  function setOpenState(nextOpen: boolean) {
+    if (open === undefined) setUncontrolledOpen(nextOpen)
+    onOpenChange?.(nextOpen)
+  }
+
+  function commitValues(nextValues: string[]) {
+    if (values === undefined) setUncontrolledValues(nextValues)
+    onValuesChange?.(nextValues)
+  }
+
+  const multipleContext: SelectMultipleContextValue = {
+    isSelected: (itemValue) => selectedValues.includes(itemValue),
+    toggle: (itemValue) =>
+      commitValues(
+        selectedValues.includes(itemValue)
+          ? selectedValues.filter((current) => current !== itemValue)
+          : [...selectedValues, itemValue]
+      ),
+  }
+
+  function focusInitialOption() {
+    const menu = menuRef.current
+    if (!menu) return
+    const items = getFocusableSelectItems(menu)
+    const target =
+      items.find((item) => item.getAttribute("aria-selected") === "true") ??
+      items[0]
+    target?.focus({ preventScroll: true })
+  }
+
+  function handleTriggerClick(event: React.MouseEvent<HTMLDivElement>) {
+    onTriggerClick?.(event as unknown as React.MouseEvent<HTMLButtonElement>)
+    if (event.defaultPrevented || isDisabled) return
+    setOpenState(!isOpen)
+  }
+
+  function handleTriggerKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
+    // Keys pressed on a tag's remove button bubble here; leave them alone.
+    if (event.target !== event.currentTarget || isDisabled) return
+
+    if (
+      event.key === "ArrowDown" ||
+      event.key === "ArrowUp" ||
+      event.key === "Enter" ||
+      event.key === " "
+    ) {
+      event.preventDefault()
+      setOpenState(true)
+      return
+    }
+
+    if (
+      event.key === "Backspace" &&
+      resolvedTriggerType === "tags" &&
+      selectedValues.length > 0
+    ) {
+      event.preventDefault()
+      commitValues(selectedValues.slice(0, -1))
+    }
+  }
+
+  function handleMenuKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
+    if (event.key !== "Tab") return
+    // Tab leaves the menu the way Escape does: closed, focus back on the field.
+    event.preventDefault()
+    triggerRef.current?.focus()
+    setOpenState(false)
+  }
+
+  function removeValue(itemValue: string) {
+    commitValues(selectedValues.filter((current) => current !== itemValue))
+    triggerRef.current?.focus()
+  }
+
+  return (
+    <PopoverPrimitive.Root modal={false} open={isOpen} onOpenChange={setOpenState}>
+      <SelectRoot
+        data-density={density}
+        data-multiple="true"
+        data-size={resolvedSize}
+        data-state={visualState}
+        data-trigger-type={resolvedTriggerType}
+        data-variant={variant}
+        dir={dir}
+        ref={ref}
+        className={className}
+        {...props}
+      >
+        {shouldRenderLabel ? (
+          <SelectLabel
+            hasInformationIcon={hasInformationIcon}
+            id={labelId}
+            isOptional={isOptional}
+            isRequired={isRequired}
+            optionalText={optionalText}
+            onClick={() => triggerRef.current?.focus()}
+          >
+            {label}
+          </SelectLabel>
+        ) : null}
+
+        <div data-slot="select-control" className="relative w-full">
+          <PopoverPrimitive.Anchor asChild>
+            <SelectMultiTrigger
+              aria-controls={isOpen ? listboxId : undefined}
+              aria-describedby={shouldRenderHelperText ? helperId : undefined}
+              aria-expanded={isOpen}
+              aria-invalid={isError || undefined}
+              aria-label={triggerAccessibleLabel}
+              aria-labelledby={triggerLabelledBy}
+              aria-required={isRequired || undefined}
+              disabled={isDisabled}
+              expandIcon={expandIcon}
+              id={selectId}
+              leadingIcon={
+                shouldShowLeadingIcon
+                  ? (leadingIcon ?? <SelectIcon name="user" />)
+                  : false
+              }
+              maxTags={maxTags}
+              placeholder={placeholder}
+              ref={triggerRef}
+              size={resolvedSize}
+              state={visualState}
+              tagRemoveLabel={tagRemoveLabel}
+              tags={resolvedTriggerType === "tags" ? selectedItems : undefined}
+              trailingIcon={
+                shouldShowTrailingIcon
+                  ? (trailingIcon ?? <SelectIcon name="info" />)
+                  : false
+              }
+              triggerType={resolvedTriggerType}
+              value={summary}
+              variant={variant}
+              className={triggerClassName}
+              onTagRemove={removeValue}
+              {...(triggerRest as React.HTMLAttributes<HTMLDivElement>)}
+              onClick={handleTriggerClick}
+              onKeyDown={handleTriggerKeyDown}
+            />
+          </PopoverPrimitive.Anchor>
+
+          {React.Children.count(children) > 0 ? (
+            <PopoverPrimitive.Content
+              asChild
+              align="start"
+              collisionPadding={SELECT_MENU_COLLISION_PADDING_PX}
+              side="bottom"
+              sideOffset={SELECT_MENU_SIDE_OFFSET_PX}
+              // Escape and Tab move focus back to the trigger themselves; an
+              // outside click leaves focus where the user put it.
+              onCloseAutoFocus={(event) => event.preventDefault()}
+              onEscapeKeyDown={() => triggerRef.current?.focus()}
+              onInteractOutside={(event) => {
+                // The trigger toggles the menu itself and hosts the tag remove buttons.
+                if (
+                  event.target instanceof Node &&
+                  triggerRef.current?.contains(event.target)
+                ) {
+                  event.preventDefault()
+                }
+              }}
+              onOpenAutoFocus={(event) => {
+                event.preventDefault()
+                focusInitialOption()
+              }}
+            >
+              <SelectMenu
+                aria-labelledby={triggerLabelledBy}
+                aria-label={triggerLabelledBy ? undefined : triggerAccessibleLabel}
+                aria-multiselectable="true"
+                dir={dir === "auto" ? undefined : dir}
+                id={listboxId}
+                ref={menuRef}
+                role="listbox"
+                className="z-[var(--bh-z-popover)] max-h-[var(--bh-select-menu-max-height)] overflow-y-auto"
+                onKeyDown={handleMenuKeyDown}
+              >
+                <SelectMultipleContext.Provider value={multipleContext}>
+                  {children}
+                </SelectMultipleContext.Provider>
+              </SelectMenu>
+            </PopoverPrimitive.Content>
+          ) : null}
+        </div>
+
+        {shouldRenderHelperText ? (
+          <SelectHelperText
+            hasIcon={hasHelperIcon}
+            id={helperId}
+            type={isError ? "error" : "default"}
+          >
+            {selectedHelper}
+          </SelectHelperText>
+        ) : null}
+
+        <span hidden data-slot="select-item-labels">
+          <SelectItemLabelRegistryContext.Provider value={registerItemLabel}>
+            {children}
+          </SelectItemLabelRegistryContext.Provider>
+        </span>
+
+        {name
+          ? selectedValues.map((itemValue) => (
+              <input
+                key={itemValue}
+                disabled={isDisabled}
+                name={name}
+                type="hidden"
+                value={itemValue}
+              />
+            ))
+          : null}
+      </SelectRoot>
+    </PopoverPrimitive.Root>
+  )
+})
+
+type SelectMultiTriggerTag = {
+  label: React.ReactNode
+  value: string
+}
+
+type SelectMultiTriggerProps = Omit<React.ComponentProps<"div">, "children"> &
+  VariantProps<typeof selectTrigger> & {
+    density?: ControlDensity
+    disabled?: boolean
+    expandIcon?: React.ReactNode | false
+    leadingIcon?: React.ReactNode | false
+    /** Tags only: shows this many tags and folds the rest into a "+N" tag. */
+    maxTags?: number
+    /** Tags only: called with a tag's value when its remove button is pressed. */
+    onTagRemove?: (value: string) => void
+    placeholder?: React.ReactNode
+    tagRemoveLabel?: (label: string) => string
+    /** Tags only: the picked values with their display labels. */
+    tags?: SelectMultiTriggerTag[]
+    trailingIcon?: React.ReactNode | false
+    triggerType?: Exclude<SelectTriggerType, "default">
+    /** Multi-select only: the summary line, usually the picked labels joined by commas. */
+    value?: React.ReactNode
+  }
+
+/**
+ * Trigger for a multiple Select. It is a focusable `role="combobox"` element
+ * rather than a button so the tags variant can hold real remove buttons.
+ */
+const SelectMultiTrigger = React.forwardRef<HTMLDivElement, SelectMultiTriggerProps>(
+  function SelectMultiTrigger(
+    {
+      className,
+      density,
+      disabled,
+      expandIcon,
+      leadingIcon,
+      maxTags,
+      onTagRemove,
+      placeholder,
+      size,
+      state,
+      tabIndex,
+      tagRemoveLabel = formatTagRemoveLabel,
+      tags = [],
+      trailingIcon,
+      triggerType = "multi-select",
+      value,
+      variant = "default",
+      ...props
+    },
+    ref
+  ) {
+    const resolvedSize = resolveSelectSize(density, size)
+    const isTags = triggerType === "tags"
+    const hasValue = isTags ? tags.length > 0 : hasRenderableContent(value)
+    const visualState =
+      disabled || state === "disabled"
+        ? "disabled"
+        : state ?? (hasValue ? "filled" : "default")
+    const isDisabled = visualState === "disabled"
+    const visibleTags =
+      maxTags !== undefined && maxTags >= 0 ? tags.slice(0, maxTags) : tags
+    const hiddenTagCount = tags.length - visibleTags.length
+
+    return (
+      <div
+        aria-disabled={isDisabled || undefined}
+        aria-haspopup="listbox"
+        data-density={density}
+        data-disabled={isDisabled ? "true" : undefined}
+        data-size={resolvedSize}
+        data-slot="select-trigger"
+        data-state={visualState}
+        data-trigger-type={triggerType}
+        data-variant={variant}
+        ref={ref}
+        role="combobox"
+        tabIndex={isDisabled ? -1 : (tabIndex ?? 0)}
+        className={cn(
+          selectTrigger({ size: resolvedSize, state: visualState, variant }),
+          "cursor-default",
+          className
+        )}
+        {...props}
+      >
+        <span
+          data-slot="select-trigger-main"
+          className="flex min-w-0 flex-1 items-center gap-[var(--bh-select-content-gap)]"
+        >
+          {hasRenderableContent(leadingIcon) ? (
+            <span
+              data-slot="select-leading-icon"
+              className={cn(
+                selectTriggerIconSlot,
+                "text-[var(--bh-select-leading-icon-color)]"
+              )}
+            >
+              {leadingIcon}
+            </span>
+          ) : null}
+
+          {isTags && hasValue ? (
+            <span
+              data-slot="select-tags"
+              className="flex min-w-0 flex-1 flex-wrap items-center gap-[var(--bh-select-tags-gap)] px-[var(--bh-select-tags-padding-x)]"
+            >
+              {visibleTags.map((tag) => (
+                <Tag
+                  closeLabel={tagRemoveLabel(
+                    getAccessibleText(tag.label) ?? tag.value
+                  )}
+                  data-value={tag.value}
+                  disabled={isDisabled}
+                  key={tag.value}
+                  showCloseButton={!isDisabled}
+                  size="xs"
+                  className="max-w-full"
+                  onClose={(event) => {
+                    // Keep the click from reaching the trigger, which toggles the menu.
+                    event.stopPropagation()
+                    onTagRemove?.(tag.value)
+                  }}
+                >
+                  {tag.label}
+                </Tag>
+              ))}
+              {hiddenTagCount > 0 ? (
+                <Tag
+                  data-slot="select-tags-overflow"
+                  disabled={isDisabled}
+                  size="xs"
+                >
+                  {`+${hiddenTagCount}`}
+                </Tag>
+              ) : null}
+            </span>
+          ) : (
+            <span
+              data-slot="select-value-wrap"
+              className="flex min-w-0 flex-1 items-center ps-[var(--bh-select-value-padding-inline)]"
+            >
+              <span
+                data-slot="select-value"
+                dir="auto"
+                className={cn(
+                  "min-w-0 flex-1 truncate text-start text-[length:var(--bh-text-body-sm-regular-font-size)] font-[var(--bh-text-body-sm-regular-font-weight)] leading-[var(--bh-text-body-sm-regular-line-height)] tracking-[var(--bh-text-body-sm-regular-letter-spacing)]",
+                  hasValue
+                    ? "text-[var(--bh-content-default)]"
+                    : "text-[var(--bh-content-subtle)]",
+                  isDisabled && "text-[var(--bh-content-disabled)]"
+                )}
+              >
+                {hasValue && !isTags ? value : placeholder}
+              </span>
+            </span>
+          )}
+        </span>
+
+        {hasRenderableContent(trailingIcon) ? (
+          <span
+            data-slot="select-trailing-icon"
+            className={cn(
+              selectTriggerIconSlot,
+              "text-[var(--bh-select-trigger-icon-color)]"
+            )}
+          >
+            {trailingIcon}
+          </span>
+        ) : null}
+
+        {expandIcon !== false ? (
+          <span
+            data-slot="select-expand-icon"
+            className={cn(
+              selectTriggerIconSlot,
+              "text-[var(--bh-select-trigger-icon-color)]"
+            )}
+          >
+            {expandIcon ?? <SelectIcon name="chevron-down" />}
+          </span>
+        ) : null}
+      </div>
+    )
+  }
+)
+
+const selectTriggerIconSlot =
+  "flex size-[var(--bh-select-icon-slot-size)] shrink-0 items-center justify-center group-data-[disabled=true]/select-trigger:text-[var(--bh-content-disabled)] [&_svg:not([class*='size-'])]:size-[var(--bh-select-icon-size)]"
+
+function getLabelKey(label: React.ReactNode) {
+  return typeof label === "string" || typeof label === "number"
+    ? `text:${label}`
+    : label === undefined || label === null
+      ? "empty"
+      : "node"
+}
+
+function formatTagRemoveLabel(label: string) {
+  return `Remove ${label}`
+}
+
+function joinSelectLabels(items: SelectMultiTriggerTag[]): React.ReactNode {
+  if (
+    items.every(
+      (item) => typeof item.label === "string" || typeof item.label === "number"
+    )
+  ) {
+    return items.map((item) => String(item.label)).join(", ")
+  }
+
+  return items.map((item, index) => (
+    <React.Fragment key={item.value}>
+      {index > 0 ? ", " : null}
+      {item.label}
+    </React.Fragment>
+  ))
+}
+
+/**
+ * Reads value -> label pairs from the SelectMenuItem elements in a Select's
+ * children, so the closed trigger can name the picked values without the menu
+ * being mounted. Items take the same value fallback as SelectMenuItem itself.
+ */
+function collectSelectItemLabels(
+  children: React.ReactNode,
+  labels = new Map<string, React.ReactNode>()
+) {
+  React.Children.forEach(children, (child) => {
+    if (!React.isValidElement(child)) return
+
+    const childProps = child.props as {
+      children?: React.ReactNode
+      label?: React.ReactNode
+      value?: unknown
+    }
+
+    if (child.type === SelectMenuItem) {
+      const content = childProps.label ?? childProps.children
+      const itemValue =
+        typeof childProps.value === "string"
+          ? childProps.value
+          : typeof content === "string" || typeof content === "number"
+            ? String(content)
+            : undefined
+      if (itemValue !== undefined) labels.set(itemValue, content)
+      return
+    }
+
+    if (childProps.children !== undefined) {
+      collectSelectItemLabels(childProps.children, labels)
+    }
+  })
+
+  return labels
+}
 
 type RadixSelectMenuContentProps = React.ComponentProps<typeof SelectPrimitive.Content>
 // Radix sideOffset requires a number; this mirrors --bh-select-menu-offset.
@@ -554,7 +1240,7 @@ const SelectTrigger = React.forwardRef<HTMLButtonElement, SelectTriggerProps>(
           {hasRenderableContent(leadingIcon) ? (
             <span
               data-slot="select-leading-icon"
-              className="flex size-[var(--bh-select-icon-slot-size)] shrink-0 items-center justify-center text-[var(--bh-select-trigger-icon-color)] group-data-[state=disabled]/select-trigger:text-[var(--bh-content-disabled)] [&_svg:not([class*='size-'])]:size-[var(--bh-select-icon-size)]"
+              className="flex size-[var(--bh-select-icon-slot-size)] shrink-0 items-center justify-center text-[var(--bh-select-leading-icon-color)] group-disabled/select-trigger:text-[var(--bh-content-disabled)] [&_svg:not([class*='size-'])]:size-[var(--bh-select-icon-size)]"
             >
               {leadingIcon}
             </span>
@@ -583,7 +1269,7 @@ const SelectTrigger = React.forwardRef<HTMLButtonElement, SelectTriggerProps>(
         {hasRenderableContent(trailingIcon) ? (
           <span
             data-slot="select-trailing-icon"
-            className="flex size-[var(--bh-select-icon-slot-size)] shrink-0 items-center justify-center text-[var(--bh-select-trigger-icon-color)] group-data-[state=disabled]/select-trigger:text-[var(--bh-content-disabled)] [&_svg:not([class*='size-'])]:size-[var(--bh-select-icon-size)]"
+            className="flex size-[var(--bh-select-icon-slot-size)] shrink-0 items-center justify-center text-[var(--bh-select-trigger-icon-color)] group-disabled/select-trigger:text-[var(--bh-content-disabled)] [&_svg:not([class*='size-'])]:size-[var(--bh-select-icon-size)]"
           >
             {trailingIcon}
           </span>
@@ -592,7 +1278,7 @@ const SelectTrigger = React.forwardRef<HTMLButtonElement, SelectTriggerProps>(
         {expandIcon !== false ? (
           <span
             data-slot="select-expand-icon"
-            className="flex size-[var(--bh-select-icon-slot-size)] shrink-0 items-center justify-center text-[var(--bh-select-trigger-icon-color)] group-data-[state=disabled]/select-trigger:text-[var(--bh-content-disabled)] [&_svg:not([class*='size-'])]:size-[var(--bh-select-icon-size)]"
+            className="flex size-[var(--bh-select-icon-slot-size)] shrink-0 items-center justify-center text-[var(--bh-select-trigger-icon-color)] group-disabled/select-trigger:text-[var(--bh-content-disabled)] [&_svg:not([class*='size-'])]:size-[var(--bh-select-icon-size)]"
           >
             {expandIcon ?? <SelectIcon name="chevron-down" />}
           </span>
@@ -723,17 +1409,23 @@ const SelectMenuItem = React.forwardRef<HTMLButtonElement, SelectMenuItemProps>(
   itemType = "default",
   label,
   media,
+  onClick,
   role,
-  selected = false,
-  selectionType = "default",
+  selected: selectedProp = false,
+  selectionType: selectionTypeProp,
   type = "button",
   value,
   ...props
 }, ref) {
   const inRadixSelect = React.useContext(SelectRadixItemContext)
+  const multipleSelect = React.useContext(SelectMultipleContext)
+  const registerLabel = React.useContext(SelectItemLabelRegistryContext)
   const generatedValue = React.useId()
   const isDisabled = disabled
-  const selectedWithEndCheck = selected && selectionType === "default"
+  // Inside a multiple Select the menu owns the checked state and items default
+  // to the leading checkbox; an explicit selectionType still wins.
+  const selectionType =
+    selectionTypeProp ?? (multipleSelect ? "checkbox" : "default")
   const resolvedRole = role || "option"
   const usesCheckedState =
     resolvedRole === "checkbox" ||
@@ -752,6 +1444,24 @@ const SelectMenuItem = React.forwardRef<HTMLButtonElement, SelectMenuItemProps>(
     typeof content === "string" || typeof content === "number"
       ? String(content)
       : undefined
+  useIsomorphicLayoutEffect(() => {
+    if (!registerLabel) return
+    registerLabel(itemValue, content)
+  }, [registerLabel, itemValue, content])
+
+  const selected = multipleSelect
+    ? multipleSelect.isSelected(itemValue)
+    : selectedProp
+  const selectedWithEndCheck = selected && selectionType === "default"
+
+  function handleClick(event: React.MouseEvent<HTMLButtonElement>) {
+    onClick?.(event)
+    if (event.defaultPrevented || isDisabled || !multipleSelect) return
+    multipleSelect.toggle(itemValue)
+  }
+
+  // Label-collection pass of a multiple Select: report the label, render nothing.
+  if (registerLabel) return null
 
   const item = (
     <button
@@ -768,6 +1478,7 @@ const SelectMenuItem = React.forwardRef<HTMLButtonElement, SelectMenuItemProps>(
       role={resolvedRole}
       type={type}
       className={cn(selectMenuItem(), className)}
+      onClick={multipleSelect ? handleClick : onClick}
       {...props}
     >
       <span
@@ -788,7 +1499,7 @@ const SelectMenuItem = React.forwardRef<HTMLButtonElement, SelectMenuItemProps>(
         {selectedMedia ? (
           <span
             data-slot="select-menu-item-media"
-            className="flex shrink-0 items-center ps-[var(--bh-select-media-inset)] text-[var(--bh-content-subtle)] group-data-[disabled=true]/select-menu-item:text-[var(--bh-content-disabled)] group-data-[disabled=true]/select-menu-item:opacity-[var(--bh-opacity-60)] [&_svg:not([class*='size-'])]:size-[var(--bh-icon-size-default)]"
+            className="flex shrink-0 items-center ps-[var(--bh-select-media-inset)] text-[var(--bh-content-subtle)] group-data-[disabled=true]/select-menu-item:text-[var(--bh-content-disabled)] group-data-[disabled=true]/select-menu-item:opacity-[var(--bh-opacity-60)] [&_svg:not([class*='size-'])]:size-[var(--bh-select-item-icon-size)]"
           >
             {selectedMedia}
           </span>
@@ -915,6 +1626,7 @@ export {
   SelectLabel,
   SelectMenu,
   SelectMenuItem,
+  SelectMultiTrigger,
   SelectRoot,
   SelectTrigger,
   selectMenu,
@@ -926,12 +1638,15 @@ export type {
   ControlDensity,
   SelectItemType,
   SelectMenuItemProps,
+  SelectMultiTriggerProps,
+  SelectMultiTriggerTag,
   SelectProps,
   SelectRootProps,
   SelectSelectionType,
   SelectSize,
   SelectStatusTone,
   SelectTriggerProps,
+  SelectTriggerType,
   SelectVariant,
   SelectVisualState,
 }

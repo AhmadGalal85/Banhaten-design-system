@@ -157,7 +157,7 @@ const defaultSelectItemMedia: Partial<Record<SelectItemType, () => React.ReactNo
   avatar: () => <SelectItemAvatar />,
   company: () => <SelectItemCompanyLogo />,
   dot: () => <SelectItemStatusDot />,
-  icon: () => <SelectIcon name="plus" />,
+  icon: () => <SelectIcon className="size-[var(--bh-select-item-icon-size)]" name="plus" />,
   payment: () => <SelectItemPaymentIcon />,
 }
 

@@ -1,7 +1,8 @@
 .ds-breadcrumbs {
   --breadcrumbs-color: var(--bh-content-subtle);
   --breadcrumbs-current: var(--bh-breadcrumbs-current-content);
-  --breadcrumbs-hover: var(--bh-content-default);
+  /* Figma BreadcrumbItem hover is content/muted: links ease back on hover, the current page stays content/default. */
+  --breadcrumbs-hover: var(--bh-content-muted);
   --breadcrumbs-border: var(--bh-border-subtle);
   --breadcrumbs-surface: var(--bh-bg-raised);
   --breadcrumbs-radius: var(--bh-radius-lg-8);
@@ -45,8 +46,8 @@
 }
 
 .ds-breadcrumbs--raised ol {
-  gap: var(--bh-space-md-8);
-  padding: var(--bh-space-xl-12);
+  gap: var(--bh-space-xs-4);
+  padding: calc(var(--bh-space-xl-12) - var(--bh-space-xxxs-1));
   border: var(--bh-space-xxxs-1) solid var(--breadcrumbs-border);
   border-radius: var(--breadcrumbs-radius);
   background: var(--breadcrumbs-surface);
@@ -91,6 +92,34 @@
 
 .ds-breadcrumbs__icon:empty {
   display: none;
+}
+
+/* Figma Avatar item: a round 20px avatar in the leading slot. */
+.ds-breadcrumbs__icon--avatar {
+  overflow: hidden;
+  border-radius: var(--bh-radius-full);
+}
+
+.ds-breadcrumbs .ds-breadcrumbs__icon--avatar > img,
+.ds-breadcrumbs .ds-breadcrumbs__icon--avatar > svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+/* Figma Overflow item: a 24x20 "..." chip with 4px inline padding and radius 4. The overflow label is
+   kept for screen readers only. */
+.ds-breadcrumbs .ds-breadcrumbs__overflow {
+  position: relative;
+  min-width: var(--bh-space-5xl-24);
+  height: var(--bh-icon-slot-size-default);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-inline: var(--bh-space-xs-4);
+  border-radius: var(--bh-radius-sm-4);
+  color: var(--breadcrumbs-color);
 }
 
 .ds-breadcrumbs__icon svg {
@@ -146,12 +175,7 @@
 
 .ds-breadcrumbs--icon-only a,
 .ds-breadcrumbs--icon-only li > span:not(.ds-breadcrumbs__separator) {
-  width: var(--bh-space-6xl-32);
-  height: var(--bh-space-6xl-32);
+  width: var(--bh-icon-slot-size-default);
+  height: var(--bh-icon-slot-size-default);
   justify-content: center;
-  border-radius: var(--breadcrumbs-radius);
-}
-
-.ds-breadcrumbs--icon-only a:hover {
-  background: var(--bh-interactive-ghost-hover);
 }

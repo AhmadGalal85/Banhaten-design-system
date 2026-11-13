@@ -77,7 +77,7 @@ export const buttonGroupShadowSpecs = [
   {
     token: "--elevation-button-group-focus-ring",
     layers: 1,
-    usage: "Focused group item: solid 4px outside blue ring.",
+    usage: "Focused group item: 4px outside blue ring at 20% opacity.",
   },
   {
     token: "--elevation-button-group-focus",

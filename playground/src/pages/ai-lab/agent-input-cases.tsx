@@ -60,12 +60,13 @@ export function AgentInputCases() {
     <>
       <Case
         id="agent-full"
-        note="Judge the enhancing ring, the frame easing between heights on enhance and revert, chips leaving, and the palette's placement."
+        note="Judge the opt-in enhancing ring (enhanceRing), the frame easing between heights on enhance and revert, chips leaving, and the palette's placement."
         title="Full featured"
       >
         <div className="max-w-[520px]">
           <AgentInput
             disabled={disabled}
+            enhanceRing
             models={models}
             onEnhance={enhance}
             onModelChange={(model) => log(`onModelChange ${model}`)}

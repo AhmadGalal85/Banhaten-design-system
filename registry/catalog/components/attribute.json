@@ -7,7 +7,17 @@
     "AttributeList.density": {
       "type": "\"compact\" | \"default\" | \"comfortable\"",
       "default": "default",
-      "description": "compact and default set the row padding (8px, 16px). comfortable is the app-shell detail row: no row padding, rows 16px apart, a 14/20 label in a 176px column and 16px before the value."
+      "description": "compact and default set the row padding (8px; default 12px below sm, 16px from sm up). Values are body-sm regular. comfortable is the app-shell detail row: no row padding, rows 16px apart, a 14/20 label in a 176px column and 16px before the value."
+    },
+    "AttributeList.layout": {
+      "type": "\"inline\" | \"end\" | \"stacked\" | \"two-column\"",
+      "default": "inline",
+      "description": "inline keeps a label column beside the value; end is Figma's Right Align card, the same row with values at the inline end; stacked puts the value under the label; two-column pairs rows in a responsive grid."
+    },
+    "AttributeItem.valueAlign": {
+      "type": "\"start\" | \"end\" | \"stretch\"",
+      "default": "end in the end layout, start otherwise",
+      "description": "Where the value sits in its row. end uses logical alignment, so it is the left edge in RTL."
     }
   },
   "parts": [
@@ -91,10 +101,7 @@
     "--bh-text-body-md-regular-font-weight",
     "--bh-text-body-md-regular-letter-spacing",
     "--bh-text-body-md-regular-line-height",
-    "--bh-text-body-sm-medium-font-size",
     "--bh-text-body-sm-medium-font-weight",
-    "--bh-text-body-sm-medium-letter-spacing",
-    "--bh-text-body-sm-medium-line-height",
     "--bh-text-body-sm-regular-font-size",
     "--bh-text-body-sm-regular-font-weight",
     "--bh-text-body-sm-regular-letter-spacing",

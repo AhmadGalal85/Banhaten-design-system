@@ -104,6 +104,7 @@
     "--bh-border-success-subtle",
     "--bh-border-warning-strong",
     "--bh-border-warning-subtle",
+    "--bh-border-width-default",
     "--bh-content-default",
     "--bh-content-disabled",
     "--bh-content-subtle",

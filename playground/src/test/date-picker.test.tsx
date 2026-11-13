@@ -217,3 +217,41 @@ it("default range presets select real ranges relative to today", () => {
     to: expectedTo,
   })
 })
+
+it("marks today and keeps disabled dates focusable but unselectable", () => {
+  const onSelect = vi.fn()
+  render(
+    <Calendar
+      displayMonth={new Date(2050, 6, 1)}
+      isDateDisabled={(date) => date.getDate() === 20}
+      onSelect={onSelect}
+      today={new Date(2050, 6, 12)}
+    />
+  )
+
+  expect(cell("July 12")).toHaveAttribute("data-today", "true")
+  expect(cell("July 12")).toHaveAttribute("aria-current", "date")
+  expect(cell("July 13")).not.toHaveAttribute("data-today")
+
+  const disabledDay = cell("July 20")
+  expect(disabledDay).toHaveAttribute("aria-disabled", "true")
+  expect(disabledDay).toHaveAttribute("data-disabled", "true")
+  expect(disabledDay).not.toBeDisabled()
+  fireEvent.click(disabledDay)
+  expect(onSelect).not.toHaveBeenCalled()
+
+  fireEvent.click(cell("July 21"))
+  expect(onSelect).toHaveBeenCalledTimes(1)
+})
+
+it("hides the today marker when showToday is false", () => {
+  render(
+    <Calendar
+      displayMonth={new Date(2050, 6, 1)}
+      showToday={false}
+      today={new Date(2050, 6, 12)}
+    />
+  )
+
+  expect(cell("July 12")).not.toHaveAttribute("data-today")
+})

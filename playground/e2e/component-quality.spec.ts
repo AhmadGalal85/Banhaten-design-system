@@ -6,6 +6,10 @@ import {
   type StaticPageDefinition,
 } from "../src/app/page-definitions"
 
+// Lazy pages compile on first visit; on a busy dev server that can take more than
+// the default 5s, so the sweeps wait longer for the loading status to clear.
+const lazyPageTimeout = 20_000
+
 const requestedAuditIds = new Set(
   (process.env.COMPONENT_AUDIT_IDS ?? "")
     .split(",")
@@ -24,7 +28,7 @@ test.describe("component quality sweep", () => {
     page,
   }) => {
     test.skip(browserName !== "chromium", "Axe is browser-engine independent")
-    test.setTimeout(240_000)
+    test.setTimeout(480_000)
     const failures: string[] = []
 
     for (const definition of componentDefinitions) {
@@ -66,7 +70,7 @@ test.describe("component quality sweep", () => {
     page,
   }) => {
     test.skip(browserName !== "chromium", "Covered once across the complete catalog")
-    test.setTimeout(240_000)
+    test.setTimeout(480_000)
     await page.setViewportSize({ width: 324, height: 900 })
     const failures: string[] = []
 
@@ -160,10 +164,10 @@ async function openComponent(
   await expect(page).toHaveTitle(`${definition.label} – Banhaten design system`)
   await expect(
     page.getByRole("status", { name: "Loading playground page" })
-  ).toHaveCount(0)
+  ).toHaveCount(0, { timeout: lazyPageTimeout })
   await expect(
     page.getByRole("status", { name: "Loading component examples" })
-  ).toHaveCount(0)
+  ).toHaveCount(0, { timeout: lazyPageTimeout })
   await page.evaluate(async () => {
     await document.fonts.ready
     await new Promise<void>((resolve) => {

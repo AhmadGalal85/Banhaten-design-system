@@ -65,7 +65,7 @@ describe("registry supported export contract", () => {
   })
 
   it("keeps callable helpers out of composition anatomy", () => {
-    expect(registryIndex.components.button.parts).toEqual(["Button"])
+    expect(registryIndex.components.button.parts).toEqual(["Button", "CloseButton"])
     expect(registryIndex.components.toast.parts).toEqual(["Toaster"])
     expect(
       getSupportedRuntimeExportNames(registryIndex.components.button)

@@ -27,9 +27,18 @@ const inputGroupVariants = cva(
       },
       variant: {
         default: "",
-        soft: "bg-[var(--bh-interactive-input-soft)] shadow-none",
+        // Library Soft style: fill only; Error adds the 1px danger stroke through the compound below.
+        soft: "bg-[var(--bh-interactive-input-soft)] [--elevation-input:none]",
       },
     },
+    compoundVariants: [
+      {
+        variant: "soft",
+        state: "error",
+        class:
+          "[--elevation-input:inset_0px_0px_0px_var(--bh-border-width-default)_var(--bh-input-border,var(--bh-border-input))]",
+      },
+    ],
     defaultVariants: {
       size: "lg",
       state: "default",
@@ -73,7 +82,7 @@ const InputGroupInput = React.forwardRef<HTMLInputElement, InputGroupInputProps>
         data-slot="input-group-input"
         ref={ref}
         className={cn(
-          "min-w-0 flex-1 border-0 bg-transparent px-[var(--bh-input-lg-padding-x)] py-[var(--bh-space-sm-6)] text-start text-[length:var(--bh-text-body-sm-regular-font-size)] font-[var(--bh-text-body-sm-regular-font-weight)] leading-[var(--bh-text-body-sm-regular-line-height)] tracking-[var(--bh-text-body-sm-regular-letter-spacing)] text-[var(--bh-content-default)] outline-none placeholder:text-[var(--bh-content-muted)] disabled:cursor-not-allowed disabled:text-[var(--bh-content-disabled)]",
+          "min-w-0 flex-1 border-0 bg-transparent ps-[calc(var(--bh-input-content-padding-x)+var(--bh-input-value-inset))] pe-[var(--bh-input-content-padding-x)] py-[var(--bh-space-sm-6)] text-start text-[length:var(--bh-text-body-sm-regular-font-size)] font-[var(--bh-text-body-sm-regular-font-weight)] leading-[var(--bh-text-body-sm-regular-line-height)] tracking-[var(--bh-text-body-sm-regular-letter-spacing)] text-[var(--bh-content-default)] outline-none placeholder:text-[var(--bh-content-muted)] disabled:cursor-not-allowed disabled:text-[var(--bh-content-disabled)]",
           className
         )}
         {...props}
@@ -108,7 +117,12 @@ const InputGroupButton = React.forwardRef<HTMLButtonElement, InputGroupButtonPro
         ref={ref}
         size={size}
         variant={variant}
-        className={cn("m-[var(--bh-space-xs-4)] shrink-0", className)}
+        // Library Input Button: the button fills the field frame edge to edge (no inset), so the
+        // group keeps the Input height (32 / 36) with a button inside.
+        className={cn(
+          "m-[var(--bh-space-none)] h-auto shrink-0 self-stretch rounded-none py-[var(--bh-space-none)]",
+          className
+        )}
         {...props}
       />
     )

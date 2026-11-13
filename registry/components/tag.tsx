@@ -30,6 +30,7 @@ const tagVariants = cva(
       size: {
         xs: [
           "h-[var(--bh-space-5xl-24)] rounded-[var(--bh-control-md)]",
+          "[--bh-tag-media-current:var(--bh-tag-media-size-xs)] [--bh-tag-icon-current:var(--bh-tag-icon-size-xs)]",
           "text-[length:var(--bh-text-body-xs-medium-font-size)]",
           "font-[var(--bh-text-body-xs-medium-font-weight)]",
           "leading-[var(--bh-text-body-xs-medium-line-height)]",
@@ -64,6 +65,11 @@ const tagVariants = cva(
       },
     },
     compoundVariants: [
+      {
+        state: "active",
+        size: "xs",
+        class: "border-[length:var(--bh-border-width-default)]",
+      },
       {
         type: "simple",
         showCloseButton: false,
@@ -118,7 +124,13 @@ const tagVariants = cva(
       {
         type: ["dot", "flag", "avatar", "icon"],
         showCloseButton: true,
-        size: ["xs", "md"],
+        size: "xs",
+        class: "px-[var(--bh-tag-xs-media-padding-x)]",
+      },
+      {
+        type: ["dot", "flag", "avatar", "icon"],
+        showCloseButton: true,
+        size: "md",
         class: "px-[var(--bh-space-sm-6)]",
       },
       {
@@ -303,7 +315,7 @@ function TagDot({ className, ...props }: React.ComponentProps<"span">) {
       aria-hidden="true"
       data-slot="tag-dot"
       className={cn(
-        "flex size-[var(--bh-space-4xl-20)] shrink-0 items-center justify-center",
+        "flex size-[var(--bh-tag-media-current,var(--bh-tag-media-size))] shrink-0 items-center justify-center",
         className
       )}
       {...props}
@@ -323,7 +335,7 @@ function TagFlag({
       data-slot="tag-flag"
       aria-hidden={children ? undefined : "true"}
       className={cn(
-        "flex size-[var(--bh-space-4xl-20)] shrink-0 items-center justify-center overflow-hidden rounded-[var(--bh-radius-xs-2)] bg-[var(--bh-bg-neutral-subtle)] text-[var(--bh-content-muted)]",
+        "flex size-[var(--bh-tag-media-current,var(--bh-tag-media-size))] shrink-0 items-center justify-center overflow-hidden rounded-[var(--bh-radius-xs-2)] bg-[var(--bh-bg-neutral-subtle)] text-[var(--bh-content-muted)]",
         className
       )}
       {...props}
@@ -348,7 +360,7 @@ function TagAvatar({
     <span
       data-slot="tag-avatar"
       className={cn(
-        "flex size-[var(--bh-space-4xl-20)] shrink-0 items-center justify-center overflow-hidden rounded-[var(--bh-radius-full)] border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-neutral-bold)] text-[length:var(--bh-text-body-3xs-semibold-font-size)] font-[var(--bh-text-body-3xs-semibold-font-weight)] leading-[var(--bh-text-body-3xs-semibold-line-height)] text-[var(--bh-content-on-neutral)]",
+        "flex size-[var(--bh-tag-media-current,var(--bh-tag-media-size))] shrink-0 items-center justify-center overflow-hidden rounded-[var(--bh-radius-full)] border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-neutral-bold)] text-[length:var(--bh-text-body-3xs-semibold-font-size)] font-[var(--bh-text-body-3xs-semibold-font-weight)] leading-[var(--bh-text-body-3xs-semibold-line-height)] text-[var(--bh-content-on-neutral)]",
         className
       )}
       {...props}
@@ -367,7 +379,7 @@ function TagIcon({
     <span
       data-slot="tag-icon"
       className={cn(
-        "flex size-[var(--bh-icon-slot-size-default)] shrink-0 items-center justify-center text-current [&_svg]:size-[var(--bh-icon-size-default)] [&_svg]:shrink-0",
+        "flex size-[var(--bh-tag-media-current,var(--bh-tag-media-size))] shrink-0 items-center justify-center text-current [&_svg]:size-[var(--bh-tag-icon-current,var(--bh-tag-icon-size))] [&_svg]:shrink-0",
         className
       )}
       {...props}
@@ -396,7 +408,7 @@ function TagCloseButton({
       type={type || "button"}
       className={cn(
         "relative z-[var(--bh-z-raised)] inline-flex size-[var(--bh-space-3xl-16)] shrink-0 items-center justify-center rounded-[var(--bh-radius-full)] text-current outline-none transition-[background-color,box-shadow]",
-        "hover:bg-[var(--bh-interactive-ghost-hover)] focus-visible:shadow-[var(--elevation-button-focus)] disabled:pointer-events-none",
+        "hover:bg-[var(--bh-interactive-ghost-hover)] focus-visible:shadow-[var(--elevation-component-focus-ring-sm)] disabled:pointer-events-none disabled:opacity-[var(--bh-opacity-50)]",
         offset && "ms-[var(--bh-space-xs-4)]",
         className
       )}

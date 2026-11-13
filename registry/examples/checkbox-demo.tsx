@@ -2,7 +2,7 @@ import * as React from "react"
 
 import { UserIcon } from "lucide-react"
 
-import { Checkbox, CheckboxCard } from "@/components/ui/checkbox"
+import { Checkbox, CheckboxCard, CheckboxField } from "@/components/ui/checkbox"
 
 export function CheckboxDemo() {
   const [checked, setChecked] = React.useState(true)
@@ -18,6 +18,16 @@ export function CheckboxDemo() {
         <Checkbox checked aria-label="Selected option" />
         <Checkbox aria-label="Unselected option" />
         <Checkbox disabled aria-label="Disabled option" />
+      </div>
+
+      <div className="grid gap-[var(--bh-space-xl-12)]">
+        <CheckboxField label="Email me a weekly summary" />
+        <CheckboxField
+          defaultChecked
+          label="Share usage data"
+          description="Helps us improve the product."
+        />
+        <CheckboxField controlPosition="end" label="Remember this device" />
       </div>
 
       <div className="grid gap-[var(--bh-space-xl-12)]">

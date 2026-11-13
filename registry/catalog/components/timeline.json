@@ -81,6 +81,7 @@
     "--bh-text-body-sm-regular-font-size",
     "--bh-text-body-sm-regular-line-height",
     "--bh-timeline-grid-width",
+    "--bh-timeline-leading-date-width",
     "--bh-timeline-narrow-width",
     "--bh-timeline-sidebar-width",
     "--elevation-component-focus-ring"

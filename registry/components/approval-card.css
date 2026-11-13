@@ -179,13 +179,13 @@
 }
 
 /* The key cap fills with the inverse surface once its option is selected. */
-[data-slot="approval-card-option"] [data-slot="kbd"] {
+[data-slot="approval-card-option"] [data-slot="shortcut"] {
   transition: background-color var(--bh-duration-default) var(--bh-easing-standard),
     border-color var(--bh-duration-default) var(--bh-easing-standard),
     color var(--bh-duration-default) var(--bh-easing-standard);
 }
 
-[data-slot="approval-card-option"][data-selected="true"] [data-slot="kbd"] {
+[data-slot="approval-card-option"][data-selected="true"] [data-slot="shortcut"] {
   background-color: var(--bh-bg-inverse);
   border-color: transparent;
   box-shadow: none;
@@ -220,7 +220,7 @@
 
 [data-slot="approval-card-cwd"] {
   color: var(--bh-content-subtle);
-  font-family: var(--bh-font-family-mono);
+  font-family: var(--bh-font-family);
   font-size: var(--bh-text-body-3xs-regular-font-size);
   line-height: var(--bh-text-body-3xs-regular-line-height);
   text-align: start;
@@ -228,7 +228,7 @@
 
 [data-slot="approval-card-code"] {
   color: var(--bh-content-default);
-  font-family: var(--bh-font-family-mono);
+  font-family: var(--bh-font-family);
   font-size: var(--bh-text-body-2xs-regular-font-size);
   line-height: var(--bh-text-body-2xs-regular-line-height);
   margin: 0;
@@ -391,7 +391,7 @@
 [data-slot="approval-card-auto-approve-label"] {
   font-size: var(--bh-text-body-2xs-regular-font-size);
   font-variant-numeric: tabular-nums;
-  line-height: 1;
+  line-height: var(--bh-text-body-2xs-regular-line-height);
   white-space: nowrap;
 }
 

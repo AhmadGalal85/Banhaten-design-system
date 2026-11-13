@@ -1,15 +1,17 @@
 {
-  "description": "Figma-matched divider primitive with horizontal and vertical directions plus solid and dotted types.",
+  "description": "Figma-matched divider primitive with horizontal and vertical directions plus solid and dotted types, and a ContentDivider for a label or action between two rules.",
   "dependencies": {
     "class-variance-authority": "^0.7.1"
   },
   "parts": [
-    "Divider"
+    "Divider",
+    "ContentDivider"
   ],
   "supportedExports": [
     {
       "source": "components/divider.tsx",
       "values": [
+        "ContentDivider",
         "Divider",
         "dividerVariants"
       ]
@@ -22,6 +24,10 @@
   "types": [
     "solid",
     "dotted"
+  ],
+  "features": [
+    "ContentDivider: label or Button between two rules (Figma Content divider)",
+    "one dotted treatment (2px on, 2px off) for Divider, ContentDivider, and the catalog content divider"
   ],
   "rtl": {
     "inheritsDirection": false,
@@ -38,8 +44,15 @@
   ],
   "tokens": [
     "--bh-border-subtle",
+    "--bh-content-default",
     "--bh-space-15xl-224",
+    "--bh-space-5xl-24",
+    "--bh-space-md-8",
     "--bh-space-xxs-2",
-    "--bh-space-xxxs-1"
+    "--bh-space-xxxs-1",
+    "--bh-text-body-md-regular-font-size",
+    "--bh-text-body-md-regular-font-weight",
+    "--bh-text-body-md-regular-letter-spacing",
+    "--bh-text-body-md-regular-line-height"
   ]
 }

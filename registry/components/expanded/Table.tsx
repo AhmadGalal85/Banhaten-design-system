@@ -820,7 +820,7 @@ function renderTableItem(item: TableItem, tableSize: TableSize) {
     case "avatarText":
       return (
         <span className="ds-table-avatar-text">
-          <Avatar name={item.name} size={tableSize === "lg" ? "md" : "sm"} src={item.src} />
+          <Avatar name={item.name} size={tableAvatarSize(tableSize)} src={item.src} />
           <span>
             <strong dir="auto">{item.name}</strong>
             {item.caption && <em className="ds-table-caption" dir="auto">{item.caption}</em>}
@@ -844,7 +844,7 @@ function renderTableItem(item: TableItem, tableSize: TableSize) {
     case "badges":
       return <BadgeList items={item.items} maxVisible={item.maxVisible} />;
     case "onlyAvatar":
-      return <Avatar name={item.alt} size={tableSize === "lg" ? "md" : "xs"} src={item.src} />;
+      return <Avatar name={item.alt} size={tableAvatarSize(tableSize)} src={item.src} />;
     case "avatarStack":
       return (
         <AvatarStack
@@ -904,7 +904,12 @@ function SelectionCheckbox({
   );
 }
 
-type TableAvatarSize = "xs" | "sm" | "md";
+type TableAvatarSize = "sm" | "xl";
+
+/** Table item 1.2: 24px avatars in sm rows, 40px in lg rows, for avatar + text, only-avatar and stacks alike. */
+function tableAvatarSize(tableSize: TableSize): TableAvatarSize {
+  return tableSize === "lg" ? "xl" : "sm";
+}
 
 function Avatar({ name, size, src }: { name: string; size: TableAvatarSize; src?: string }) {
   const initials = name
@@ -940,7 +945,7 @@ function AvatarStack({
   return (
     <span className={`ds-table-avatar-stack ds-table-avatar-stack--${size}`}>
       {avatars.slice(0, 3).map((avatar) => (
-        <Avatar key={avatar.alt} name={avatar.alt} size={size === "lg" ? "md" : "xs"} src={avatar.src} />
+        <Avatar key={avatar.alt} name={avatar.alt} size={tableAvatarSize(size)} src={avatar.src} />
       ))}
       {count ? <span className="ds-table-avatar ds-table-avatar--count">+{count}</span> : null}
       {canAdd ? (

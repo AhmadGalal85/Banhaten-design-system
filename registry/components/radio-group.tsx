@@ -17,10 +17,13 @@ const radioControl = cva([
   "pointer-events-none flex size-[var(--bh-space-3xl-16)] items-center justify-center rounded-[var(--bh-radius-full)]",
   "bg-[var(--bh-bg-default)] shadow-[var(--elevation-radio-control)] transition-[background-color,box-shadow]",
   "[--bh-radio-control-border:var(--bh-border-input)]",
+  // Re-declared here: the :root copy resolves the border hook at :root, so the
+  // checked (no ring) and invalid borders set on the control would never apply.
+  "[--elevation-radio-control:inset_0px_0px_0px_var(--bh-border-width-default)_var(--bh-radio-control-border,var(--bh-border-input)),var(--elevation-component-default)]",
   "group-data-[invalid=true]/radio:[--bh-radio-control-border:var(--bh-border-danger-strong)]",
-  "group-hover/radio-field:[--bh-radio-control-border:var(--bh-border-brand-strong)]",
   "peer-checked:bg-[var(--bh-interactive-radiobutton-default)] peer-checked:[--bh-radio-control-border:transparent]",
-  "peer-focus-visible:shadow-[var(--elevation-radio-control),var(--elevation-button-focus)]",
+  "peer-checked:peer-enabled:peer-hover:bg-[var(--bh-interactive-radiobutton-hover)] group-hover/radio-field:peer-checked:peer-enabled:bg-[var(--bh-interactive-radiobutton-hover)]",
+  "peer-focus-visible:shadow-[var(--elevation-radio-focus)]",
   "peer-disabled:bg-[var(--bh-bg-disabled)] peer-disabled:shadow-[inset_0px_0px_0px_var(--bh-border-width-default)_var(--bh-border-disabled)]",
 ])
 
@@ -54,12 +57,12 @@ const radioGroupItems = cva("flex min-w-0", {
 })
 
 const radioField = cva(
-  "group/radio-field inline-flex min-w-0 max-w-full gap-[var(--bh-space-lg-10)] text-start",
+  "group/radio-field inline-flex min-w-0 max-w-full text-start",
   {
     variants: {
       controlPosition: {
-        start: "",
-        end: "justify-between",
+        start: "gap-[var(--bh-space-lg-10)]",
+        end: "justify-between gap-[var(--bh-space-xl-12)]",
       },
       density: {
         compact: "items-center",
@@ -113,7 +116,7 @@ const Radio = React.forwardRef<HTMLInputElement, RadioProps>(function Radio({
         <span
           data-slot="radio-indicator"
           className={cn(
-            "size-[var(--bh-space-sm-6)] rounded-[var(--bh-radius-full)] bg-[var(--bh-bg-always-white)] opacity-[var(--bh-opacity-0)] transition-opacity peer-checked:opacity-[var(--bh-opacity-100)] peer-disabled:bg-[var(--bh-content-disabled)]",
+            "size-[var(--bh-space-sm-6)] rounded-[var(--bh-radius-full)] bg-[var(--bh-bg-default)] opacity-[var(--bh-opacity-0)] transition-opacity [.peer:checked~*_&]:opacity-[var(--bh-opacity-100)] [.peer:disabled~*_&]:bg-[var(--bh-content-disabled)]",
             indicatorClassName
           )}
         />
@@ -476,7 +479,7 @@ const RadioFieldBase = React.forwardRef<HTMLLabelElement, RadioFieldBaseProps>(
     const content = (
       <span
         data-slot="radio-field-content"
-        className="flex min-w-0 flex-1 flex-col items-start gap-[var(--bh-space-xxs-2)]"
+        className="flex min-w-0 flex-1 flex-col items-start gap-[var(--bh-space-xs-4)]"
       >
         <span
           data-slot="radio-field-label"

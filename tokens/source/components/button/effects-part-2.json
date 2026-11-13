@@ -27,7 +27,7 @@
     },
     "--elevation-button-soft": {
       "type": "shadow",
-      "value": "inset 0px 1px 0px 0px rgb(255 255 255 / 0)"
+      "value": "inset 0px 1px 0px 0px var(--bh-alpha-alpha-transparent-to-100)"
     },
     "--elevation-button-surface": {
       "type": "alias",

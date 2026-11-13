@@ -4,6 +4,174 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 
 ## Unreleased
 
+### Added
+
+- `Progress` takes a `tone`: `default`, `green`, `golden`, `amber`, `red`, `purple`, `sky` or `neutral`, the eight fills of the Figma progress line. It also exports `progressFillVariants` and the `ProgressTone` type.
+- Button's `variant="link"` takes three new props for the Figma Link Button. `inline` drops the button box: 20, 24 or 28px tall (sm, default, lg), no padding, a 2px gap before an optional chevron, and an underline on hover (`--bh-button-link-*` tokens). `linkStyle` is `primary`, `neutral`, `danger` or `white`. `underline` keeps the line at rest. The `ButtonLinkStyle` type is exported.
+- `CommandItem` takes `icon` (a 32px tile), `description` (a second line) and `shortcut`. `CommandInput` takes `shortcut`, shown as a key chip at the end of the search row.
+- Button takes `size="icon-2xs"` (28px, `--bh-button-2xs-height`) and `shape="pill"`.
+- `Calendar` and `RangeCalendar` mark today automatically (`showToday`, on by default; `today` to override it) and take `isDateDisabled`. Both work through `calendarProps` on the pickers too.
+- `Progress` takes `status` (loading, completed or error, with Figma's indicator icons), `statusIcon` and `helperTone`.
+- `AgentInput` takes `enhanceRing`. The sweeping accent ring around an enhancing prompt is now off by default, as in Figma.
+- `Select` supports several values:
+  - `multiple`, or `triggerType` set to `"multi-select"` (a one-line summary) or `"tags"` (xs Tag chips with remove buttons).
+  - `values`, `defaultValues`, `onValuesChange`, `maxTags` (adds "+N" past the limit), `tagRemoveLabel` and `name`.
+  - The new `SelectMultiTrigger`.
+  - The menu stays open while you pick, the listbox is `aria-multiselectable`, and Backspace removes the last tag.
+  - Single-value Selects are unchanged.
+- `CloseButton` (exported from `button`) is the Figma Close Button:
+  - `variant` is `ghost`, `white` or `outlined`.
+  - `size` is `xs`, `sm`, `md` or `lg`: 16 to 32px, with 12 to 24px icons.
+  - `label` sets the accessible name.
+- `CheckboxField` (exported from `checkbox`) is the Figma Checkbox Label: a label, an optional description and `controlPosition`, and the whole row toggles.
+- Modal:
+  - `ModalFeaturedIcon`, a 48px tinted icon in six tones.
+  - Headers take `layout`, set from `headerLayout`: `inline`, `stacked` or `centered`. The `icon` and `iconTone` props set the featured icon.
+  - Footers take `layout`, set from `footerLayout`: `basic`, `stretch`, `vertical` or `center`.
+- Command:
+  - `CommandFooter` and `CommandFooterHint` give a 48px hint bar.
+  - `CommandEmpty` takes `icon`, `title` and `description`.
+- Smaller additions:
+  - Tabs `variant="pill"` and `"brand-pill"`.
+  - Accordion triggers take `icon` and `badge`, and `variant="boxed"` is an alias for `cards`.
+  - Breadcrumb items take `avatar`, and the overflow shows as a "…" chip.
+  - EmptyState takes `illustration`.
+  - `ContentDivider`.
+  - Steps take `color` and `indicator="dot-sm" | "dot-lg"`.
+  - `AttributeList layout="end"` and `AttributeItem valueAlign="end"`.
+  - Input takes `hasLabelInformationIcon`.
+
+### Changed
+
+- Components now match their Figma library sets:
+  - **Select** triggers are as tall as Input: 32, 36 and 40px (`--bh-select-trigger-height-*`). They were 4px shorter.
+  - **Soft fields** (Input, InputOTP, Autocomplete, InputGroup) draw only their fill, with no outline or shadow. In the error state they keep a 1px danger border.
+  - **InputGroup** buttons fill the group's height, so a group with a button stays 32 or 36px instead of growing to 44px.
+  - **Calendar** selected days and range ends use the brand color with inverse text (`--bh-date-day-selected-bg`, `-color`), and hovered days use the brand subtle fill. In the Gray theme the selected day was a lighter gray.
+  - **RangeCalendar** fits its months: 496px for two months, 656px with presets, instead of scrolling inside a 240px box.
+  - **FileUpload** rows are 72 and 56px tall with 32px action buttons, and their progress bar is the shared `Progress` with `tone="green"`.
+  - **Banner**: the brand fill uses `--bh-bg-brand-default` instead of the lighter `--bh-bg-brand-bold`. Full-width single-action and input banners have 80px side padding (16px below 640px).
+  - **Command** is up to 640px wide with a 16px radius. The search row is 60px tall, items are 64px, and `CommandShortcut` renders as a key chip.
+  - **Pagination**: the numeric layout's caption and controls are 10px apart (`--bh-pagination-numeric-gap`), so it fits one 560px row instead of wrapping.
+  - **Breadcrumbs**: icon-only items are 20px with no hover fill, and raised trails are 44px tall.
+  - **Accordion**'s default size has 68px rows, 20px padding on every side, 24px icons and a 17/28 semibold title. `sm` is 48px and `lg` 76px.
+  - **Table** avatars are 24px in small rows and 40px in large rows, in avatar-and-text, avatar-only and stack cells, and the stack's count and add circles match.
+  - **Approval card** key caps use the small shortcut (20px), so options are 30px tall, and the command block uses Inter instead of a monospace font.
+  - **Recharts tooltip** (`ChartTooltipContent`): 8/12 padding, a 1px subtle border, no shadow, sized to its content, and "Series: value" rows without color swatches.
+- A second pass aligned the smaller differences with Figma:
+  - **Input**:
+    - Add-ons use 12px padding (`--bh-input-addon-padding-x`) and 14/20 medium text.
+    - Button segment labels use the default text color, and leading icons are `content/subtle`.
+    - InputGroup inputs pad 12px at the start.
+    - Field rows have a 6px label gap.
+    - Native Select values start 12px in.
+  - **Select**:
+    - Menu items are 36px rows with a 32px highlight (`--bh-select-item-min-height`) and 20px icon media.
+    - All trigger icons dim when the trigger is disabled.
+  - **Calendar**: the header is 36px. Date picker triggers inset their value 40px.
+  - **Slider**: the tooltip is 28px tall.
+  - **File Upload**:
+    - The dropzone is 172px tall and uses the secondary hover fill.
+    - Error rows are flat (`component/default` elevation) with a 24px danger "Try again" link.
+  - **Radio**:
+    - Checked radios have no ring and take the hover fill.
+    - Invalid radios show the danger ring.
+    - The dot uses `--bh-bg-default`.
+    - The label-to-description gap is 4px, and trailing labels sit 12px from the control.
+  - **Toggle**: trailing labels sit 12px from the switch.
+  - **Tag**:
+    - xs tags use 16px media and 4px padding with a close button.
+    - The xs active border is 1px, and a disabled tag's close button dims.
+  - **Badge**: sm, xs and default icons are 12px with 2px label padding, and lg flags are 20px.
+  - **Button Group**: items fit their content (`itemWidth` now defaults to `"content"`), and the fill is `--bh-interactive-secondary-default`.
+  - **Social Button**: buttons fit their label instead of using fixed widths.
+  - **Modal**: the header has 60px end padding, and `ModalActions` buttons are 10px apart.
+  - **Tabs**:
+    - Segment and rounded tabs are 4px shorter at sm (36/32) and xs (32/28).
+    - The underline divider sits inside the 56/48px row.
+  - **Pagination**: Previous and Next use 13/20 text, 12px padding and a 6px gap (`--bh-pagination-control-*`).
+  - **Breadcrumbs**: raised trails use a 4px gap, and links hover to `content/muted`.
+  - **Empty State**:
+    - 20px block padding with a 20px gap.
+    - Actions default to `size="sm"` with an 8px gap.
+  - **Sheet**: `start` and `end` sheets float 8px from the edge with a 12px radius at 340, 400 and 500px wide.
+  - **Accordion**: the `cards` style uses a 10px radius, the default background and `component/default` elevation.
+  - **Context Menu**: 6px padding, 36px items 4px apart, and 6px around separators.
+  - **Alert** action links are 24px tall, Banners lose their 2px of extra border height, and the content divider button renders as Button soft sm.
+  - **Table**:
+    - Headers use body-sm medium (14/20) on `--bh-table-header-bg` at every size.
+    - Selected rows use `--bh-table-row-bg-selected` (the hover gray) instead of the brand tint.
+  - **Avatar**:
+    - `shape="rounded"` follows the size: 6, 8 or 10px.
+    - Image avatars get a 1px `--bh-avatar-image-border` hairline.
+    - Groups overlap 6, 8 or 10px by size, and group counts are medium weight.
+  - **Sidebar**: the body has 10px inline padding (`--bh-sidebar-padding`).
+  - **Attribute**: values are regular weight, and default rows are 12px on mobile.
+  - **Timeline**:
+    - Default markers are a 16px ring in a 20px slot.
+    - Leading dates use a fixed 75px column (`--bh-timeline-leading-date-width`), so markers line up across items.
+  - **AI and charts**:
+    - The Agent input notice's dismiss icon is 20px.
+    - Citation marks no longer make cited lines taller.
+    - Chart legends sit 4px from their swatch.
+    - `ChartLegendContent` uses regular body-xs labels in the default color with rounded-square swatches.
+    - Pie and radial slice labels are regular weight.
+
+
+- Focus rings match the Figma library again. Since 0.4.0 every focused control drew a solid 4px ring in the brand's focus color, which in the Gray theme is near-black. Each ring is now the focus color at reduced opacity, sized as in Figma:
+  - **Fields** (Input, Autocomplete, Select, Native Select, Input Group, date fields, Textarea): a 1px focus-color border and a 4px outside ring at 30%. The white gap between the field and the ring is gone. Textarea's ring now sits outside the field instead of 3px inside it.
+  - **Buttons and Social Button**: a 4px ring at 20% (Button) or 30% (Social Button); danger buttons use the danger focus color.
+  - **Link buttons, close buttons, Checkbox and Pagination**: a 2px ring at 30%. Checkbox also gets a 1px focus-color border.
+  - **Radio**: a 2px inside ring at 30% under its 1px brand border. **Toggle and Tag**: a 3px ring at 30%. **Slider thumb**: a 4px inside ring at 30%.
+  - **Sidebar items** keep their solid focus border, plus a 1px solid outer line instead of the 4px halo.
+  - New tokens: `--elevation-component-focus-ring-sm` (2px), `--elevation-component-focus-ring-md` (3px), `--elevation-radio-focus` and `--elevation-sidebar-item-focus`. `--elevation-component-focus-ring`, `--elevation-component-focus-stroke` and their danger versions, `--elevation-button-focus`, `--elevation-button-danger-focus`, `--elevation-checkbox-focus`, `--elevation-pagination-focus` and `--elevation-slider-thumb-focus` change value.
+- **Accessibility note:** fields still meet WCAG AA through the 1px focus-color border (at least 3:1 on white in every brand theme). Buttons rely on the 20% ring alone, which is below 3:1. This follows Figma.
+
+### Fixed
+
+- A checked Radio shows its center dot again. The dot's `peer-checked:` rule could never match, because the dot sits inside the control rather than next to the input, so checked and unchecked radios looked the same apart from the fill. Disabled checked radios now show the disabled dot too.
+- A selected Radio Card shows its 2px brand border. `--elevation-radio-card` was resolved once at `:root`, so the selected, focused and disabled borders set on the card never reached it. The card now re-declares the token on itself, as Checkbox and Input already do.
+- Default Attribute lists show the label column beside the value on desktop again. Since June a token pointed at itself, so labels always stacked above values.
+- Slim Banners with a link are 48px tall again (the link had rendered as a 36px button), input Banners no longer wrap at wide widths, and Slideout footers use standard Buttons.
+- Outline Apple and X social buttons draw their logos in `--bh-content-default`, so they stay visible in dark mode.
+- Soft buttons get Figma's 1px top highlight in dark mode (`--elevation-button-soft`). Outlined Social Buttons use `--bh-bg-default`, and the Google border uses `--bh-border-default`.
+- AvatarStatus and AvatarAction follow their Avatar's size when `size` is omitted.
+- Selected Autocomplete tags are xs at every size. Sidebar's active fill uses `--bh-interactive-ghost-active` with a 6px radius on the collapsed rail. Approval card's auto-approve label uses the body-2xs line height.
+- Soft Select and Native Select show their red border in the error state. The soft style's `shadow-none` used to remove it. Soft disabled triggers use `--bh-select-trigger-bg-soft-disabled`.
+- Toasts use the Banhaten font, 10px radius and elevation. Sonner's own styles used to win, so toasts rendered in the system font with sonner's radius and shadow.
+- A slim or inline-action Banner with a close button reserves room for it, so the link no longer runs under the close icon.
+- The Autocomplete menu lines up with its field. It was anchored to the inner text box, so it started after the search icon (34px in on a default field), ended short of the field's other edge, and cut off option labels. It's now anchored to the whole field, in both LTR and RTL, so it has the field's width and edges. Updating `autocomplete` picks this up.
+
+### Migration
+
+- Several components change size to match Figma. Check fixed-height or fixed-width containers around them:
+  - Select fields grow 4px.
+  - InputGroups with a button shrink by 8px. Review any margin or height set on the button through `className`.
+  - Accordion rows grow from 52 to 68px, and the default variant gains 20px side padding.
+  - Command palettes widen from 384 to 640px.
+  - Large table rows show 40px avatars instead of 32.
+  - Recharts tooltips get narrower and lose their swatches.
+- Soft fields lose their outline. If you relied on it, use the default variant.
+- The second Figma pass changes these sizes:
+  - Select and Autocomplete menu items grow 4px, and so do Field rows and the calendar.
+  - Sm and xs segment and rounded tabs shrink 4px.
+  - Default `start` and `end` sheets shrink from 448 to 400px.
+  - Button Group items and Social Buttons get narrower. Pass `itemWidth="fixed"` or a width class to keep the old widths.
+  - xs tags with media and sm icon badges shrink by 8px.
+- Selected table rows lose the brand tint. Small rounded avatars look squarer.
+- Empty State actions are 36px. Pass `size: "default"` to keep 40px buttons.
+- Calendars show a today marker. Pass `showToday={false}` to hide it.
+- Pass `enhanceRing` to `AgentInput` to keep the animated ring.
+- A status dot inside an Avatar with no `size` now follows the Avatar instead of always being medium. Pass `size="medium"` to keep 14px.
+- Inline Attribute lists switch to two columns from 640px. Pass a smaller `labelWidth` in narrow cards.
+- Large Autocompletes show xs tags. Pass `tagSize="md"` to keep 28px tags.
+- `CommandEmpty` is taller, at least 260px including the list padding.
+- Breadcrumbs `overflowLabel` is now for screen readers only.
+- Slideout's secondary footer button is `soft`.
+- `RangeCalendar` no longer has a fixed width, so a `className` width now sets it.
+- Plain `variant="link"` keeps its button box. Add `inline` to get the Figma link.
+- With `CommandItem description`, pass shortcuts through the `shortcut` prop. A `CommandShortcut` child would land in the title column.
+
 ## 0.11.0 - 2026-11-12
 
 ### Added

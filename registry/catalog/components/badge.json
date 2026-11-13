@@ -64,7 +64,13 @@
     "examples/badge-demo.tsx"
   ],
   "tokens": [
+    "--bh-badge-flag-size",
+    "--bh-badge-flag-size-lg",
     "--bh-badge-focus-ring-width",
+    "--bh-badge-icon-label-padding-x",
+    "--bh-badge-icon-label-padding-x-lg",
+    "--bh-badge-icon-size",
+    "--bh-badge-icon-size-lg",
     "--bh-badge-outline-border-width",
     "--bh-bg-accent-amber-default",
     "--bh-bg-accent-amber-subtle",
@@ -139,7 +145,6 @@
     "--bh-radius-full",
     "--bh-radius-xs-2",
     "--bh-space-2xl-14",
-    "--bh-space-3xl-16",
     "--bh-space-5xl-24",
     "--bh-space-md-8",
     "--bh-space-none",

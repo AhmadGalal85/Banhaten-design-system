@@ -3,9 +3,9 @@ import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@/lib/utils"
 
-type AttributeLayout = "inline" | "stacked" | "two-column"
+type AttributeLayout = "inline" | "end" | "stacked" | "two-column"
 type AttributeDensity = "compact" | "default" | "comfortable"
-type AttributeAlign = "start" | "stretch"
+type AttributeAlign = "start" | "end" | "stretch"
 type AttributeValueDir = "auto" | "ltr" | "rtl"
 
 type AttributeContextValue = {
@@ -70,6 +70,8 @@ const attributeListVariants = cva("grid min-w-0", {
   variants: {
     layout: {
       inline: "grid-cols-1",
+      // Figma Attribute Card Right Align: inline rows with values at the inline end.
+      end: "grid-cols-1",
       stacked: "grid-cols-1",
       "two-column":
         "grid-cols-1 gap-x-[var(--bh-space-6xl-32)] sm:grid-cols-2",
@@ -97,7 +99,9 @@ const attributeItemVariants = cva("min-w-0", {
   variants: {
     layout: {
       inline:
-        "grid grid-cols-1 items-center gap-x-[var(--bh-space-xs-4)] sm:grid-cols-[var(--bh-attribute-label-width)_minmax(0,1fr)]",
+        "grid grid-cols-1 items-center gap-x-[var(--bh-space-xs-4)] gap-y-[var(--bh-space-xs-4)] sm:grid-cols-[var(--bh-attribute-label-width)_minmax(0,1fr)]",
+      end:
+        "grid grid-cols-1 items-center gap-x-[var(--bh-space-xs-4)] gap-y-[var(--bh-space-xs-4)] sm:grid-cols-[var(--bh-attribute-label-width)_minmax(0,1fr)]",
       stacked:
         "flex flex-col items-start justify-center gap-[var(--bh-space-xs-4)]",
       "two-column":
@@ -105,7 +109,9 @@ const attributeItemVariants = cva("min-w-0", {
     },
     density: {
       compact: "py-[var(--bh-space-md-8)]",
-      default: "py-[var(--bh-space-3xl-16)]",
+      // Figma Attributes Item base 1.2: 12px rows on mobile, 16px from sm up. Below sm inline rows stack with
+      // the 4px label-to-value gap of the Vertical item, so a mobile row is 68px like Figma.
+      default: "py-[var(--bh-space-xl-12)] sm:py-[var(--bh-space-3xl-16)]",
       comfortable: "py-[var(--bh-space-none)]",
     },
     divided: {
@@ -119,7 +125,7 @@ const attributeItemVariants = cva("min-w-0", {
   },
   compoundVariants: [
     {
-      layout: "inline",
+      layout: ["inline", "end"],
       density: "comfortable",
       class: "items-start gap-x-[var(--bh-space-3xl-16)]",
     },
@@ -136,7 +142,7 @@ const attributeLabelVariants = cva(
   ["min-w-0 break-words text-[var(--bh-content-subtle)]"],
   {
     variants: {
-      // Labels and values are both body-sm; the label is regular in content/subtle and the value is medium.
+      // Labels and values are both body-sm regular (Figma _Attributes Content type); the label is content/subtle and the value content/default.
       size: {
         default: [
           "text-[length:var(--bh-text-body-sm-regular-font-size)]",
@@ -166,10 +172,10 @@ const attributeLabelVariants = cva(
 const attributeValueVariants = cva(
   [
     "flex min-w-0 flex-wrap items-center gap-[var(--bh-space-xs-4)]",
-    "break-words text-[length:var(--bh-text-body-sm-medium-font-size)]",
-    "font-[var(--bh-text-body-sm-medium-font-weight)]",
-    "leading-[var(--bh-text-body-sm-medium-line-height)]",
-    "tracking-[var(--bh-text-body-sm-medium-letter-spacing)]",
+    "break-words text-[length:var(--bh-text-body-sm-regular-font-size)]",
+    "font-[var(--bh-text-body-sm-regular-font-weight)]",
+    "leading-[var(--bh-text-body-sm-regular-line-height)]",
+    "tracking-[var(--bh-text-body-sm-regular-letter-spacing)]",
     "text-[var(--bh-content-default)]",
   ],
   {
@@ -177,6 +183,8 @@ const attributeValueVariants = cva(
       align: {
         start: "justify-self-start text-start",
         stretch: "w-full justify-self-stretch text-start",
+        // Figma Attributes Item base 1.2 Content Align: Right (inline rows): the value hugs the inline end.
+        end: "justify-end justify-self-end text-end",
       },
       truncate: {
         true: "[&_[data-slot='attribute-value-text']]:truncate",
@@ -301,10 +309,16 @@ const AttributeList = React.forwardRef<HTMLDListElement, AttributeListProps>(
       }),
       [density, dividers, labelWidth, layout]
     )
-    const attributeStyle = {
-      "--bh-attribute-label-width": labelWidth,
-      ...style,
-    } as AttributeStyle
+    // Only override the label column when it differs from the token. Setting
+    // --bh-attribute-label-width to var(--bh-attribute-label-width) on the same
+    // element is a cycle, which empties the variable and collapses inline rows
+    // to one column at every width.
+    const overridesLabelWidth = labelWidth !== defaultAttributeContext.labelWidth
+    const attributeStyle = (
+      overridesLabelWidth
+        ? { "--bh-attribute-label-width": labelWidth, ...style }
+        : style
+    ) as AttributeStyle
 
     return (
       <AttributeContext.Provider value={value}>
@@ -355,7 +369,8 @@ const AttributeItem = React.forwardRef<HTMLDivElement, AttributeItemProps>(
     const selectedLayout = layout || context.layout
     const selectedDensity = density || context.density
     const selectedDivided = divided ?? context.dividers
-    const selectedAlign = valueAlign || "start"
+    const selectedAlign =
+      valueAlign || (selectedLayout === "end" ? "end" : "start")
 
     return (
       <div
@@ -426,11 +441,18 @@ const AttributeValue = React.forwardRef<HTMLElement, AttributeValueProps>(
     truncate,
     ...props
   }, ref) {
+    const context = React.useContext(AttributeContext)
     return (
       <dd
         data-slot="attribute-value"
         ref={ref}
-        className={cn(attributeValueVariants({ align, truncate, className }))}
+        className={cn(
+          attributeValueVariants({ align, truncate }),
+          // The app-shell comfortable density keeps its medium value.
+          context.density === "comfortable" &&
+            "font-[var(--bh-text-body-sm-medium-font-weight)]",
+          className
+        )}
         {...props}
       >
         {renderAttributeText(children, "attribute-value-text", dir)}

@@ -1,6 +1,7 @@
 import * as React from "react"
 import {
   ArrowRightIcon,
+  ChevronRightIcon,
   ExternalLinkIcon,
   PlusIcon,
   Trash2Icon,
@@ -8,7 +9,7 @@ import {
 
 import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
 import { type Direction } from "./shared/inspector"
-import { Button } from "@/components/ui/button"
+import { Button, CloseButton } from "@/components/ui/button"
 import { Spinner } from "@/components/ui/spinner"
 import {
   buttonSizes,
@@ -62,6 +63,43 @@ const variantsCode = `<div className="flex flex-wrap items-center gap-3">
   <Button variant="link">Link</Button>
 </div>`
 
+const linkStyles = ["primary", "neutral", "danger", "white"] as const
+
+const linkStyleLabels: Record<(typeof linkStyles)[number], string> = {
+  primary: "Primary",
+  neutral: "Neutral",
+  danger: "Danger",
+  white: "White",
+}
+
+const linkButtonCode = `<div className="flex flex-wrap items-center gap-4">
+  <Button inline variant="link">
+    View all
+    <ChevronRightIcon data-icon="inline-end" data-rtl-flip="true" />
+  </Button>
+  <Button inline linkStyle="neutral" variant="link">Neutral</Button>
+  <Button inline linkStyle="danger" variant="link">Danger</Button>
+  <Button inline linkStyle="white" variant="link">White</Button>
+  <Button inline size="sm" variant="link">Small</Button>
+  <Button inline size="lg" variant="link">Large</Button>
+  <Button inline underline variant="link">Underlined</Button>
+</div>`
+
+const closeButtonVariantsList = ["ghost", "white", "outlined"] as const
+const closeButtonSizesList = ["xs", "sm", "md", "lg"] as const
+
+const closeButtonCode = `<div className="flex flex-wrap items-center gap-4">
+  <CloseButton size="xs" />
+  <CloseButton size="sm" />
+  <CloseButton />
+  <CloseButton size="lg" />
+  <CloseButton variant="outlined" />
+  <CloseButton disabled />
+  <span className="rounded-lg bg-[var(--bh-bg-inverse)] p-2">
+    <CloseButton label="Dismiss banner" variant="white" />
+  </span>
+</div>`
+
 const sizesCode = `<div className="flex flex-wrap items-center gap-3">
   <Button size="xs">XS</Button>
   <Button size="sm">Small</Button>
@@ -71,6 +109,9 @@ const sizesCode = `<div className="flex flex-wrap items-center gap-3">
 </div>`
 
 const iconSizesCode = `<div className="flex flex-wrap items-center gap-3">
+  <Button size="icon-2xs" aria-label="Icon 2XS">
+    <PlusIcon />
+  </Button>
   <Button size="icon-xs" aria-label="Icon XS">
     <PlusIcon />
   </Button>
@@ -84,6 +125,9 @@ const iconSizesCode = `<div className="flex flex-wrap items-center gap-3">
     <PlusIcon />
   </Button>
   <Button size="icon-xl" aria-label="Icon XL">
+    <PlusIcon />
+  </Button>
+  <Button shape="pill" size="icon" aria-label="Pill">
     <PlusIcon />
   </Button>
 </div>`
@@ -304,6 +348,94 @@ const buttonAlternatives: DocAlternative[] = [
     ),
   },
   {
+    id: "link-button",
+    title: "Link button",
+    description:
+      "The Figma Link Button: add inline to the link variant for a box-less link that is 20, 24, or 28 pixels tall (sm, default, lg), has no padding, a 2px gap before an optional chevron, and underlines on hover. linkStyle picks Primary, Neutral, Danger, or White; underline keeps the line at rest.",
+    code: linkButtonCode,
+    children: (
+      <div className="grid gap-4">
+        <div className="flex flex-wrap items-center gap-4">
+          {linkStyles.map((linkStyle) => (
+            <span
+              key={linkStyle}
+              className={
+                linkStyle === "white"
+                  ? "rounded-[var(--bh-radius-lg-8)] bg-[var(--bh-bg-inverse)] px-[var(--bh-space-md-8)] py-[var(--bh-space-xs-4)]"
+                  : undefined
+              }
+            >
+              <Button data-audit-link-button inline linkStyle={linkStyle} variant="link">
+                {linkStyleLabels[linkStyle]}
+                <ChevronRightIcon data-icon="inline-end" data-rtl-flip="true" />
+              </Button>
+            </span>
+          ))}
+        </div>
+        <div className="flex flex-wrap items-center gap-4">
+          {(["sm", "default", "lg"] as const).map((size) => (
+            <Button data-audit-link-button inline key={size} size={size} variant="link">
+              {`Link ${size}`}
+              <ChevronRightIcon data-icon="inline-end" data-rtl-flip="true" />
+            </Button>
+          ))}
+          <Button data-audit-link-button inline underline variant="link">
+            Underlined
+          </Button>
+          <Button data-audit-link-button disabled inline variant="link">
+            Disabled
+          </Button>
+        </div>
+        <div className="flex flex-wrap items-center gap-4" dir="rtl">
+          <Button inline variant="link">
+            عرض الكل
+            <ChevronRightIcon data-icon="inline-end" data-rtl-flip="true" />
+          </Button>
+          <Button inline linkStyle="danger" variant="link">
+            حذف
+          </Button>
+        </div>
+      </div>
+    ),
+  },
+  {
+    id: "close-button",
+    title: "Close button",
+    description:
+      "The Figma Close Button: a round, icon-only dismiss control. `size` xs, sm, md (default) and lg are 16, 20, 24 and 32 pixels with 12, 16, 20 and 24 pixel icons. `variant` ghost (default) sits on neutral surfaces, white on colored or dark ones, and outlined adds a secondary fill and a subtle edge. `label` sets the accessible name, which defaults to Close.",
+    code: closeButtonCode,
+    children: (
+      <div className="grid gap-4">
+        {closeButtonVariantsList.map((variant) => (
+          <div
+            key={variant}
+            className={
+              variant === "white"
+                ? "flex flex-wrap items-center gap-4 rounded-[var(--bh-radius-lg-8)] bg-[var(--bh-bg-inverse)] px-[var(--bh-space-md-8)] py-[var(--bh-space-xs-4)]"
+                : "flex flex-wrap items-center gap-4"
+            }
+          >
+            {closeButtonSizesList.map((size) => (
+              <CloseButton
+                data-audit-close-button
+                key={size}
+                label={`Close ${variant} ${size}`}
+                size={size}
+                variant={variant}
+              />
+            ))}
+            <CloseButton
+              data-audit-close-button
+              disabled
+              label={`Close ${variant} disabled`}
+              variant={variant}
+            />
+          </div>
+        ))}
+      </div>
+    ),
+  },
+  {
     id: "sizes",
     title: "Sizes",
     description:
@@ -329,7 +461,7 @@ const buttonAlternatives: DocAlternative[] = [
     id: "icon-sizes",
     title: "Icon-only sizes",
     description:
-      "Icon-only buttons are square and share the text button heights, so the two scales line up on the same row.",
+      "Icon-only buttons are square and share the text button heights, so the two scales line up on the same row. `icon-2xs` (28px) is for dense rows, and `shape=\"pill\"` rounds any button fully.",
     code: iconSizesCode,
     children: (
       <div className="flex flex-wrap items-center gap-3">
@@ -345,6 +477,16 @@ const buttonAlternatives: DocAlternative[] = [
             <PlusIcon />
           </Button>
         ))}
+        <Button
+          aria-label="Pill"
+          data-audit-button
+          data-variant="default"
+          data-size="icon"
+          shape="pill"
+          size="icon"
+        >
+          <PlusIcon />
+        </Button>
       </div>
     ),
   },

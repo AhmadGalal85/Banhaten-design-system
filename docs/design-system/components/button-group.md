@@ -59,13 +59,15 @@ Interaction styling is applied through native CSS pseudo states: `:hover`, `:act
 
 ## Dimensions
 
-| Size | Height | LTR text item | RTL text item | Icon-only item |
+Text items hug their content by default (`itemWidth="content"`), like Figma's Button Group Item: 14/10/8px side padding plus the label and any icons. Set `itemWidth="fixed"` to keep the older fixed matrix widths below.
+
+| Size | Height | Fixed LTR text item | Fixed RTL text item | Icon-only item |
 | --- | ---: | ---: | ---: | ---: |
 | `md` | 40px | 128px | 124px | 40px |
 | `sm` | 36px | 120px | 116px | 36px |
 | `xs` | 32px | 112px | 108px | 32px |
 
-Text buttons use the design-system button typography tokens. Default glyphs are 18px inside preserved 20px slots. Icon-only buttons require an accessible label.
+The group surface uses `--bh-button-group-bg`, which resolves to `--bh-interactive-secondary-default` like the Figma container fill. Text buttons use the design-system button typography tokens. Default glyphs are 18px inside preserved 20px slots. Icon-only buttons require an accessible label.
 
 ## Install
 
@@ -88,7 +90,7 @@ Covered source files: `components/button-group.tsx`.
 ## RTL Rules
 
 - `inheritsDirection`: true
-- `itemSizing`: LTR and RTL default items keep their fixed Figma matrix widths. Icon-only groups keep the same square dimensions.
+- `itemSizing`: Default items hug their content in LTR and RTL; itemWidth="fixed" keeps the matrix widths. Icon-only groups keep the same square dimensions.
 - `spacing`: Uses logical dividers and inherited flex direction so item order, icon order, padding, and separators follow LTR or RTL.
 
 ## Accessibility
@@ -107,12 +109,12 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 | `parts` | `ButtonGroup`, `ButtonGroupItem`, `ButtonGroupLabel`, `ToggleGroup`, `ToggleGroupItem` |
 | `registryDependencies` | None |
 | `props.density` | `"compact" \| "default" \| "comfortable"; default "comfortable"; Preferred cross-component sizing contract. Maps to legacy xs, sm, or md group sizes.` |
-| `props.itemWidth` | `"fixed" \| "content"; default "fixed"; Uses the reviewed fixed matrix widths or lets each text item hug its content.` |
+| `props.itemWidth` | `"fixed" \| "content"; default "content"; Text items hug their content by default, like Figma's Button Group Item. fixed keeps the older 128/120/112px matrix widths (124/116/108px in RTL).` |
 | `densities` | `compact`, `default`, `comfortable` |
 | `features` | `contained horizontal scrolling for narrow containers`, `connected dividers remain intact while scrolling` |
 | `modes` | `default`, `iconOnly` |
 | `selectionTypes` | `single`, `multiple` |
 | `sizes` | `md`, `sm`, `xs` |
 | `tokens` | `--bh-border-width-default`, `--bh-button-group-bg`, `--bh-button-group-border`, `--bh-button-group-content`, `--bh-button-group-content-active`, `--bh-button-group-content-disabled`, `--bh-button-group-divider`, `--bh-button-group-icon-size`, `--bh-button-group-icon-slot-size`, `--bh-button-group-item-active-bg`, `--bh-button-group-item-bg`, `--bh-button-group-item-disabled-bg`, `--bh-button-group-item-hover-bg`, `--bh-button-group-item-pressed-bg`, `--bh-button-group-label-padding-x`, `--bh-button-group-md-gap`, `--bh-button-group-md-height`, `--bh-button-group-md-icon-padding-x`, `--bh-button-group-md-item-rtl-width`, `--bh-button-group-md-item-width`, `--bh-button-group-md-padding-x`, `--bh-button-group-radius`, `--bh-button-group-sm-gap`, `--bh-button-group-sm-height`, `--bh-button-group-sm-icon-padding-x`, `--bh-button-group-sm-item-rtl-width`, `--bh-button-group-sm-item-width`, `--bh-button-group-sm-padding-x`, `--bh-button-group-xs-gap`, `--bh-button-group-xs-height`, `--bh-button-group-xs-icon-padding-x`, `--bh-button-group-xs-item-rtl-width`, `--bh-button-group-xs-item-width`, `--bh-button-group-xs-padding-x`, `--bh-text-button-font-size`, `--bh-text-button-font-weight`, `--bh-text-button-letter-spacing`, `--bh-text-button-line-height`, `--bh-text-button-sm-font-size`, `--bh-text-button-sm-letter-spacing`, `--bh-text-button-sm-line-height`, `--bh-z-raised`, `--elevation-button-group`, `--elevation-button-group-focus`, `--elevation-component-default` |
-| `widths` | `fixed`, `content` |
+| `widths` | `content`, `fixed` |
 <!-- registry-contract:end -->

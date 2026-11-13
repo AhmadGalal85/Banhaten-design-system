@@ -10,7 +10,10 @@
   --timeline-content-on-brand: var(--bh-content-on-brand);
   --timeline-content-subtle: var(--bh-content-subtle);
   --timeline-radius-full: var(--bh-radius-full);
-  --timeline-marker-slot: calc(var(--bh-space-5xl-24) + var(--bh-space-xs-4));
+  /* Figma TimeLineStepIndicatorItem: the dot (Default) type sits in a 20px column or row; Icon widens it to 28. */
+  --timeline-marker-slot: var(--bh-space-4xl-20);
+  --timeline-dot-size: var(--bh-space-3xl-16);
+  --timeline-stroke-width: calc(var(--bh-space-xxs-2) + var(--bh-space-xxxs-1) / 2);
   --timeline-space-xxs: var(--bh-space-xxs-2);
   --timeline-space-xs: var(--bh-space-xs-4);
   --timeline-space-sm: var(--bh-space-sm-6);
@@ -113,6 +116,10 @@
   flex-direction: row;
 }
 
+.ds-timeline-item--icon {
+  --timeline-marker-slot: calc(var(--bh-space-5xl-24) + var(--bh-space-xs-4));
+}
+
 .ds-timeline-item--icon .ds-timeline__indicator {
   gap: var(--timeline-space-xxs);
 }
@@ -124,7 +131,7 @@
   flex: 0 0 auto;
   align-items: center;
   justify-content: center;
-  color: var(--timeline-bg-brand);
+  color: var(--timeline-border-brand);
 }
 
 .ds-timeline__marker--default {
@@ -132,17 +139,18 @@
   height: var(--bh-space-4xl-20);
 }
 
+/* Figma Ellipse 1: a 16px ring with a 2.5px inside stroke, border/brand/strong or border/default when inactive. */
 .ds-timeline__marker--default::before {
   content: "";
-  width: var(--bh-space-lg-10);
-  height: var(--bh-space-lg-10);
-  border: var(--bh-space-xxs-2) solid currentColor;
+  width: var(--timeline-dot-size);
+  height: var(--timeline-dot-size);
+  border: var(--timeline-stroke-width) solid currentColor;
   border-radius: var(--timeline-radius-full);
   background: var(--timeline-bg-default);
 }
 
 .ds-timeline__marker--default.ds-timeline__marker--inactive {
-  color: var(--timeline-border-muted);
+  color: var(--timeline-border-default);
 }
 
 .ds-timeline__marker--icon {
@@ -178,8 +186,9 @@
   background: var(--timeline-border-brand);
 }
 
+/* Figma line: 2.5px wide in vertical items, 3px tall in horizontal ones. */
 .ds-timeline__indicator--vertical .ds-timeline__line {
-  width: calc(var(--bh-space-xxs-2) + var(--bh-space-xxxs-1) / 2);
+  width: var(--timeline-stroke-width);
 }
 
 .ds-timeline__indicator--horizontal .ds-timeline__line {
@@ -248,7 +257,8 @@
 }
 
 .ds-timeline__date--leading {
-  flex: 0 0 auto;
+  /* Fixed like Figma's 75px Left Date frame, so markers line up across items. */
+  flex: 0 0 var(--bh-timeline-leading-date-width);
   padding-top: var(--timeline-space-xs);
 }
 
@@ -256,7 +266,9 @@
   text-align: right;
 }
 
+/* Horizontal items stack in a column, so the 75px basis would become a 75px height; size to the text instead. */
 .ds-timeline-item--horizontal .ds-timeline__date--leading {
+  flex: 0 0 auto;
   width: 100%;
   padding-top: 0;
   text-align: start;

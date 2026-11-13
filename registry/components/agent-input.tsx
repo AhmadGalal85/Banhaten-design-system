@@ -42,6 +42,11 @@ type AgentInputProps = Omit<
   defaultSelectedSkills?: readonly string[]
   defaultValue?: string
   disabled?: boolean
+  /**
+   * Sweeps a conic accent ring around the frame while a prompt is enhancing.
+   * Off by default to match the Figma Enhancing state.
+   */
+  enhanceRing?: boolean
   labels?: Partial<AgentInputLabels>
   model?: string
   models?: readonly AgentInputModel[]
@@ -88,6 +93,7 @@ const AgentInput = React.forwardRef<HTMLDivElement, AgentInputProps>(
       defaultSelectedSkills = [],
       defaultValue = "",
       disabled = false,
+      enhanceRing = false,
       labels: labelOverrides,
       model: controlledModel,
       models = [],
@@ -272,6 +278,7 @@ const AgentInput = React.forwardRef<HTMLDivElement, AgentInputProps>(
         <div
           className="bh-elevation-overlay"
           data-enhancing={enhancement.enhancing ? "true" : "false"}
+          data-ring={enhanceRing ? "true" : undefined}
           data-slot="agent-input-frame"
           ref={frameRef}
         >

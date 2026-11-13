@@ -7,7 +7,8 @@
   },
   "parts": [
     "Checkbox",
-    "CheckboxCard"
+    "CheckboxCard",
+    "CheckboxField"
   ],
   "supportedExports": [
     {
@@ -16,6 +17,8 @@
         "Checkbox",
         "CheckboxCard",
         "checkboxCardVariants",
+        "CheckboxField",
+        "checkboxFieldVariants",
         "checkboxVariants"
       ]
     }
@@ -34,7 +37,8 @@
   "rtl": {
     "inheritsDirection": true,
     "controlPlacement": "The card uses start/end control placement so the checkbox mirrors correctly in RTL.",
-    "textDirection": "Labels and descriptions use dir=\"auto\" and tokenized body-sm typography."
+    "textDirection": "Labels and descriptions use dir=\"auto\" and tokenized body-sm typography.",
+    "fieldPlacement": "CheckboxField uses start/end control placement and dir=\"auto\" text, so the checkbox mirrors in RTL."
   },
   "files": [
     {
@@ -70,6 +74,8 @@
     "--bh-checkbox-control-border",
     "--bh-checkbox-control-radius",
     "--bh-checkbox-control-size",
+    "--bh-checkbox-field-content-gap",
+    "--bh-checkbox-field-gap",
     "--bh-checkbox-icon-size",
     "--bh-checkbox-root-size",
     "--bh-content-default",
@@ -88,10 +94,21 @@
     "--bh-text-body-sm-regular-font-weight",
     "--bh-text-body-sm-regular-letter-spacing",
     "--bh-text-body-sm-regular-line-height",
+    "--bh-text-body-xs-regular-font-size",
+    "--bh-text-body-xs-regular-font-weight",
+    "--bh-text-body-xs-regular-letter-spacing",
+    "--bh-text-body-xs-regular-line-height",
     "--elevation-checkbox-card",
     "--elevation-checkbox-card-focus",
     "--elevation-checkbox-control",
     "--elevation-checkbox-focus",
     "--elevation-component-default"
+  ],
+  "controlPositions": [
+    "start",
+    "end"
+  ],
+  "features": [
+    "CheckboxField: the Figma Checkbox Label. A <label> that wraps the checkbox with a body-sm label and optional description (body-xs regular, content-subtle). Gap 8px (--bh-checkbox-field-gap) on either side, no gap between label and description (--bh-checkbox-field-content-gap). The label is regular weight, medium when a description is present. controlPosition start (default) or end; checked/defaultChecked/onCheckedChange accept the indeterminate state; checkboxProps and checkboxClassName reach the inner Checkbox."
   ]
 }

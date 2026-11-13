@@ -13,20 +13,20 @@ type SheetSize = "sm" | "default" | "lg"
 const sheetContentVariants = cva(
   [
     "fixed z-[var(--bh-z-overlay)] flex flex-col overflow-hidden bg-[var(--bh-bg-raised)] text-[var(--bh-content-default)]",
-    "shadow-[var(--elevation-component-default)] outline-none",
+    "outline-none",
     "data-[state=open]:animate-in data-[state=closed]:animate-out",
   ],
   {
     variants: {
       side: {
         bottom:
-          "inset-x-0 bottom-0 max-h-[calc(100vh-var(--bh-space-8xl-48))] rounded-t-[var(--bh-radius-2xl-12)] border-t border-[var(--bh-border-subtle)] data-[state=open]:slide-in-from-bottom data-[state=closed]:slide-out-to-bottom",
+          "inset-x-0 bottom-0 max-h-[calc(100vh-var(--bh-space-8xl-48))] rounded-t-[var(--bh-radius-2xl-12)] shadow-[var(--elevation-component-default)] border-t border-[var(--bh-border-subtle)] data-[state=open]:slide-in-from-bottom data-[state=closed]:slide-out-to-bottom",
         end:
-          "inset-y-0 end-0 h-full max-w-[calc(100vw-var(--bh-space-4xl-20))] border-s border-[var(--bh-border-subtle)] data-[state=open]:slide-in-from-right data-[state=closed]:slide-out-to-right rtl:data-[state=open]:slide-in-from-left rtl:data-[state=closed]:slide-out-to-left",
+          "inset-y-[var(--bh-space-md-8)] end-[var(--bh-space-md-8)] max-w-[calc(100vw-var(--bh-space-3xl-16))] rounded-[var(--bh-radius-2xl-12)] border border-[var(--bh-border-subtle)] data-[state=open]:slide-in-from-right data-[state=closed]:slide-out-to-right rtl:data-[state=open]:slide-in-from-left rtl:data-[state=closed]:slide-out-to-left",
         start:
-          "inset-y-0 start-0 h-full max-w-[calc(100vw-var(--bh-space-4xl-20))] border-e border-[var(--bh-border-subtle)] data-[state=open]:slide-in-from-left data-[state=closed]:slide-out-to-left rtl:data-[state=open]:slide-in-from-right rtl:data-[state=closed]:slide-out-to-right",
+          "inset-y-[var(--bh-space-md-8)] start-[var(--bh-space-md-8)] max-w-[calc(100vw-var(--bh-space-3xl-16))] rounded-[var(--bh-radius-2xl-12)] border border-[var(--bh-border-subtle)] data-[state=open]:slide-in-from-left data-[state=closed]:slide-out-to-left rtl:data-[state=open]:slide-in-from-right rtl:data-[state=closed]:slide-out-to-right",
         top:
-          "inset-x-0 top-0 max-h-[calc(100vh-var(--bh-space-8xl-48))] rounded-b-[var(--bh-radius-2xl-12)] border-b border-[var(--bh-border-subtle)] data-[state=open]:slide-in-from-top data-[state=closed]:slide-out-to-top",
+          "inset-x-0 top-0 max-h-[calc(100vh-var(--bh-space-8xl-48))] rounded-b-[var(--bh-radius-2xl-12)] shadow-[var(--elevation-component-default)] border-b border-[var(--bh-border-subtle)] data-[state=open]:slide-in-from-top data-[state=closed]:slide-out-to-top",
       },
       size: {
         default: "",
@@ -39,19 +39,19 @@ const sheetContentVariants = cva(
         side: ["start", "end"],
         size: "sm",
         className:
-          "w-[min(var(--bh-space-19xl-384),calc(100vw-var(--bh-space-4xl-20)))]",
+          "w-[min(calc(var(--bh-space-18xl-320)+var(--bh-space-4xl-20)),calc(100vw-var(--bh-space-3xl-16)))]",
       },
       {
         side: ["start", "end"],
         size: "default",
         className:
-          "w-[min(calc(var(--bh-space-19xl-384)+var(--bh-space-9xl-64)),calc(100vw-var(--bh-space-4xl-20)))]",
+          "w-[min(calc(var(--bh-space-19xl-384)+var(--bh-space-3xl-16)),calc(100vw-var(--bh-space-3xl-16)))]",
       },
       {
         side: ["start", "end"],
         size: "lg",
         className:
-          "w-[min(calc(var(--bh-space-19xl-384)+var(--bh-space-12xl-128)),calc(100vw-var(--bh-space-4xl-20)))]",
+          "w-[min(calc(var(--bh-space-19xl-384)+var(--bh-space-11xl-96)+var(--bh-space-4xl-20)),calc(100vw-var(--bh-space-3xl-16)))]",
       },
       {
         side: ["top", "bottom"],
@@ -214,7 +214,7 @@ const SheetTitle = React.forwardRef<
       dir={dir}
       ref={ref}
       className={cn(
-        "m-0 text-[length:var(--bh-text-heading-sm-semibold-font-size)] font-[var(--bh-text-heading-sm-semibold-font-weight)] leading-[var(--bh-text-heading-sm-semibold-line-height)] tracking-[var(--bh-text-heading-sm-semibold-letter-spacing)] text-[var(--bh-content-default)]",
+        "m-0 text-[length:var(--bh-text-heading-sm-medium-font-size)] font-[var(--bh-text-heading-sm-medium-font-weight)] leading-[var(--bh-text-heading-sm-medium-line-height)] tracking-[var(--bh-text-heading-sm-medium-letter-spacing)] text-[var(--bh-content-default)]",
         className
       )}
       {...props}
@@ -255,7 +255,7 @@ const SheetCloseButton = React.forwardRef<
         ref={ref}
         type={type}
         className={cn(
-          "absolute end-[var(--bh-space-3xl-16)] top-[var(--bh-space-3xl-16)] inline-flex size-[var(--bh-space-6xl-32)] items-center justify-center rounded-[var(--bh-radius-full)] border-0 bg-transparent p-0 text-[var(--bh-content-subtle)] outline-none transition-[background-color,box-shadow,color] hover:bg-[var(--bh-interactive-ghost-hover)] hover:text-[var(--bh-content-default)] focus-visible:shadow-[var(--elevation-button-focus)]",
+          "absolute end-[var(--bh-space-3xl-16)] top-[var(--bh-space-3xl-16)] inline-flex size-[var(--bh-space-6xl-32)] items-center justify-center rounded-[var(--bh-radius-full)] border-0 bg-transparent p-0 text-[var(--bh-content-subtle)] outline-none transition-[background-color,box-shadow,color] hover:bg-[var(--bh-interactive-ghost-hover)] hover:text-[var(--bh-content-default)] focus-visible:shadow-[var(--elevation-component-focus-ring-sm)]",
           className
         )}
         {...props}

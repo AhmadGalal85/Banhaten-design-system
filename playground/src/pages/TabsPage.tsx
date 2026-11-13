@@ -24,6 +24,8 @@ const tabsVariants: Array<{ id: TabsVariant; label: string }> = [
   { id: "underline", label: "Underline" },
   { id: "segment", label: "Segment" },
   { id: "rounded", label: "Rounded" },
+  { id: "pill", label: "Pill" },
+  { id: "brand-pill", label: "Brand pill" },
 ]
 
 const tabsSizes: Array<{ id: TabsSize; label: string }> = [
@@ -44,6 +46,8 @@ const variantsCode = `<div className="grid gap-6">
   <Tabs ariaLabel="Sections" items={tabItems} variant="underline" />
   <Tabs ariaLabel="Sections" items={tabItems} variant="segment" />
   <Tabs ariaLabel="Sections" items={tabItems} variant="rounded" />
+  <Tabs ariaLabel="Sections" items={tabItems} variant="pill" />
+  <Tabs ariaLabel="Sections" items={tabItems} variant="brand-pill" />
 </div>`
 
 const sizesCode = `<div className="grid gap-6">
@@ -273,7 +277,7 @@ const tabsAlternatives: DocAlternative[] = [
     id: "variants",
     title: "Variants",
     description:
-      "Underline, segment, and rounded. Underline sits on a bottom rule, while segment and rounded share a neutral track and differ only in radius.",
+      "Underline, segment, rounded, pill, and brand pill. Underline sits on a bottom rule, segment and rounded share a neutral track and differ only in radius, and the two pill styles drop the track: the active tab is a radius-8 chip with a 1px inside outline (grey, or brand-tinted for brand-pill).",
     code: variantsCode,
     children: (
       <div className="grid w-full gap-6">

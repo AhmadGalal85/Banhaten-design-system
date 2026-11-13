@@ -6,6 +6,7 @@ import { type Direction } from "./shared/inspector"
 import {
   progressLabelPositions,
   progressSizes,
+  progressTones,
   progressValues,
 } from "./shared/specs"
 
@@ -54,6 +55,29 @@ const labelsCode = `<div className="grid w-full max-w-md gap-6">
 const sizesCode = `<div className="grid w-full max-w-md gap-5">
   <Progress aria-label="Large progress" size="lg" value={50} />
   <Progress aria-label="Small progress" size="sm" value={50} />
+</div>`
+
+const tonesCode = `<div className="grid w-full max-w-md gap-4">
+  <Progress aria-label="Default progress" value={60} />
+  <Progress aria-label="Green progress" tone="green" value={60} />
+  <Progress aria-label="Golden progress" tone="golden" value={60} />
+  <Progress aria-label="Amber progress" tone="amber" value={60} />
+  <Progress aria-label="Red progress" tone="red" value={60} />
+  <Progress aria-label="Purple progress" tone="purple" value={60} />
+  <Progress aria-label="Sky progress" tone="sky" value={60} />
+  <Progress aria-label="Neutral progress" tone="neutral" value={60} />
+</div>`
+
+const statusCode = `<div className="grid w-full max-w-md gap-6">
+  <Progress label="Uploading" status="loading" value={40} />
+  <Progress label="Uploaded" status="completed" tone="green" value={100} />
+  <Progress
+    helperText="Upload failed. Try again."
+    label="Upload"
+    status="error"
+    tone="red"
+    value={40}
+  />
 </div>`
 
 const indicatorCode = `<div className="grid w-full max-w-md gap-6">
@@ -339,6 +363,45 @@ const progressAlternatives: DocAlternative[] = [
             value={50}
           />
         ))}
+      </div>
+    ),
+  },
+  {
+    id: "tones",
+    title: "Tones",
+    description: `All ${progressTones.length} fill colors from the Figma _Progress line: the brand indicator by default, then success, accent, danger, and neutral fills through the tone prop.`,
+    code: tonesCode,
+    children: (
+      <div className="grid w-full max-w-md gap-4">
+        {progressTones.map((tone) => (
+          <Progress
+            key={tone.id}
+            aria-label={`${tone.label} progress`}
+            label={tone.label}
+            tone={tone.id}
+            value={60}
+          />
+        ))}
+      </div>
+    ),
+  },
+  {
+    id: "status",
+    title: "Status",
+    description:
+      "The status prop adds the library _Progress Indicator icon after the value: a spinner while loading, a success check when completed, and a danger cross on error. Errors also turn the helper text danger; statusIcon takes a custom icon.",
+    code: statusCode,
+    children: (
+      <div className="grid w-full max-w-md gap-6">
+        <Progress label="Uploading" status="loading" value={40} />
+        <Progress label="Uploaded" status="completed" tone="green" value={100} />
+        <Progress
+          helperText="Upload failed. Try again."
+          label="Upload"
+          status="error"
+          tone="red"
+          value={40}
+        />
       </div>
     ),
   },

@@ -8,7 +8,7 @@ import {
 } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
-import { Kbd } from "@/components/ui/kbd"
+import { Shortcut } from "@/components/ui/kbd"
 import { RollingCount } from "@/components/ui/rolling-count"
 import { useReducedMotion } from "@/hooks/use-reduced-motion"
 
@@ -298,9 +298,9 @@ function QuestionOptions({
               type="radio"
               value={option}
             />
-            <Kbd aria-hidden="true" size="sm">
+            <Shortcut aria-hidden="true">
               {String.fromCharCode(65 + optionIndex)}
-            </Kbd>
+            </Shortcut>
             <span dir="auto">{option}</span>
           </label>
         )
@@ -328,9 +328,9 @@ function QuestionOptions({
             type="radio"
             value=""
           />
-          <Kbd aria-hidden="true" size="sm">
+          <Shortcut aria-hidden="true">
             {String.fromCharCode(65 + question.options.length)}
-          </Kbd>
+          </Shortcut>
         </label>
         <input
           aria-label={labels.customAnswerFor(question.prompt)}
