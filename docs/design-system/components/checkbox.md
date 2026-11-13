@@ -38,7 +38,7 @@ Checkbox is the binary selection primitive for forms, preferences, batch actions
 ```
 
 - The checkbox sits 8px from the text on either side (`--bh-checkbox-field-gap`), and the description sits directly under the label (`--bh-checkbox-field-content-gap`, 0).
-- The label is body-sm regular in `--bh-content-default`. With a description it turns medium, and the description is body-xs regular in `--bh-content-subtle`. Disabled text uses `--bh-content-disabled`.
+- The label is body-sm regular in `--bh-content-default`. With a description it turns medium, and the description is body-xs regular in `--bh-content-subtle`. A disabled field keeps these text colors, as in Figma and Radio, and only the checkbox shows the disabled state, so the text stays readable.
 - Without a description the checkbox centers on the label line; with one it aligns to the top.
 - `checked`, `defaultChecked` and `onCheckedChange` take the same values as `Checkbox`, including `"indeterminate"`. `name`, `value` and `required` reach the checkbox; `checkboxProps` and `checkboxClassName` pass anything else to it.
 

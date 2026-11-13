@@ -371,7 +371,7 @@ const CheckboxField = React.forwardRef<HTMLLabelElement, CheckboxFieldProps>(
           dir="auto"
           id={labelId}
           className={cn(
-            "min-w-0 break-words text-[length:var(--bh-text-body-sm-regular-font-size)] leading-[var(--bh-text-body-sm-regular-line-height)] tracking-[var(--bh-text-body-sm-regular-letter-spacing)] text-[var(--bh-content-default)] group-data-[disabled=true]/checkbox-field:text-[var(--bh-content-disabled)]",
+            "min-w-0 break-words text-[length:var(--bh-text-body-sm-regular-font-size)] leading-[var(--bh-text-body-sm-regular-line-height)] tracking-[var(--bh-text-body-sm-regular-letter-spacing)] text-[var(--bh-content-default)]",
             hasDescription
               ? "font-[var(--bh-text-body-sm-medium-font-weight)]"
               : "font-[var(--bh-text-body-sm-regular-font-weight)]"
@@ -384,7 +384,7 @@ const CheckboxField = React.forwardRef<HTMLLabelElement, CheckboxFieldProps>(
             data-slot="checkbox-field-description"
             dir="auto"
             id={descriptionId}
-            className="min-w-0 break-words text-[length:var(--bh-text-body-xs-regular-font-size)] font-[var(--bh-text-body-xs-regular-font-weight)] leading-[var(--bh-text-body-xs-regular-line-height)] tracking-[var(--bh-text-body-xs-regular-letter-spacing)] text-[var(--bh-content-subtle)] group-data-[disabled=true]/checkbox-field:text-[var(--bh-content-disabled)]"
+            className="min-w-0 break-words text-[length:var(--bh-text-body-xs-regular-font-size)] font-[var(--bh-text-body-xs-regular-font-weight)] leading-[var(--bh-text-body-xs-regular-line-height)] tracking-[var(--bh-text-body-xs-regular-letter-spacing)] text-[var(--bh-content-subtle)]"
           >
             {description}
           </span>
