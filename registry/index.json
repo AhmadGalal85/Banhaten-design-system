@@ -7749,7 +7749,7 @@
         "Table.size": {
           "type": "\"sm\" | \"lg\" | \"comfortable\"",
           "default": "sm",
-          "description": "sm and lg are 48px and 56px rows; sm and lg both use body-sm text, as in the Table item 1.2 sm and lg cells; lg rows are taller. Every size has 44px headers in body-sm medium on the table-header fill. comfortable follows Table item 1.2: 64px rows with 8px cells and body-sm text, no row rules, and a 12px radius."
+          "description": "sm and lg are 48px and 56px rows; sm and lg both use body-sm text, as in the Table item 1.2 sm and lg cells; lg rows are taller. Every size has 44px headers in body-sm medium on the table-header fill. comfortable follows Table item 1.2: 64px rows with 12px cells and body-sm text, no row rules, and a 12px radius."
         },
         "TableItem.caption": {
           "type": "string",
@@ -7793,7 +7793,7 @@
         "measured DataTable pagination captions",
         "explicit DataTable pagination message catalogs",
         "safe row-key cell fallback",
-        "comfortable size with 44px headers, 64px rows, 8px cells, body-sm text, and no row rules",
+        "comfortable size with 44px headers, 64px rows, 12px cells, body-sm text, and no row rules",
         "TableContainer frame with a 12px radius and an inside border",
         "comfortable size on the owned table elements through TableRoot size",
         "line + subline cells: an optional caption under text, avatarText, brandLogoText, payment and image items, and TableCellText for the owned elements",
@@ -7903,6 +7903,8 @@
         "--bh-border-focus",
         "--bh-border-subtle",
         "--bh-border-width-default",
+        "--bh-checkbox-control-size",
+        "--bh-checkbox-root-size",
         "--bh-content-accent-amber-strong",
         "--bh-content-accent-fuchsia-strong",
         "--bh-content-brand-default",

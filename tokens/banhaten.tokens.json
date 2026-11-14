@@ -9733,7 +9733,7 @@
       },
       "--bh-table-comfortable-cell-padding-x": {
         "type": "alias",
-        "value": "var(--bh-space-md-8)"
+        "value": "var(--bh-space-xl-12)"
       },
       "--bh-table-comfortable-header-bg": {
         "type": "alias",

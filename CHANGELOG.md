@@ -117,6 +117,9 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
     - `ChartLegendContent` uses regular body-xs labels in the default color with rounded-square swatches.
     - Pie and radial slice labels are regular weight.
 
+- Comfortable Table cells have 12px inline padding instead of 8px (`--bh-table-comfortable-cell-padding-x`), matching the `sm` and `lg` cells and Table item 1.2 in Figma. The first and last columns no longer sit 8px from the table edge when there is no checkbox column, and columns are 24px apart instead of 16px.
+- Table checkbox cells have 12px padding at the start and none at the end (`.ds-table__cell--selection`), matching the Table item 1.2 checkbox cell in Figma. The checkbox sits 12px from the table edge, and the documented selection column is 36px wide instead of 42px.
+- The expanded Table's action cells use 12px inline padding instead of 8px. The documented action column is now 52px wide instead of 44px, so its 28px button keeps 12px on each side.
 
 - Focus rings match the Figma library again. Since 0.4.0 every focused control drew a solid 4px ring in the brand's focus color, which in the Gray theme is near-black. Each ring is now the focus color at reduced opacity, sized as in Figma:
   - **Fields** (Input, Autocomplete, Select, Native Select, Input Group, date fields, Textarea): a 1px focus-color border and a 4px outside ring at 30%. The white gap between the field and the ring is gone. Textarea's ring now sits outside the field instead of 3px inside it.
@@ -171,6 +174,10 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 - `RangeCalendar` no longer has a fixed width, so a `className` width now sets it.
 - Plain `variant="link"` keeps its button box. Add `inline` to get the Figma link.
 - With `CommandItem description`, pass shortcuts through the `shortcut` prop. A `CommandShortcut` child would land in the title column.
+- If you pass `width: 44` for an `actions` column, change it to `52`. The table uses fixed layout and clips cell overflow, so a 44px column now cuts off the action button.
+- If you pass `width: 42` for a `selection` column, change it to `36`. At 42 the column is 6px wider than in Figma, so the checkbox sits 3px further in and the next column starts 6px later.
+- Comfortable tables show slightly less text in narrow columns. Check columns with fixed widths.
+- Figma: after the library is published, accept the library update. Table item 1.2 and Table header item cells use 12px, the checkbox cells are 36px with 12px toward the table edge and none toward the next column (mirrored in RTL), and the Table Example actions column is 52px.
 
 ## 0.11.0 - 2026-11-12
 

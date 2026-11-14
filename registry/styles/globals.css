@@ -1090,7 +1090,7 @@
   --bh-table-cell-text-gap: var(--bh-space-sm-6);
   --bh-table-checkbox-opacity: var(--bh-opacity-100);
   --bh-table-checkbox-opacity-hidden: var(--bh-opacity-0);
-  --bh-table-comfortable-cell-padding-x: var(--bh-space-md-8);
+  --bh-table-comfortable-cell-padding-x: var(--bh-space-xl-12);
   --bh-table-comfortable-header-height: calc(var(--bh-space-7xl-40) + var(--bh-space-xs-4));
   --bh-table-comfortable-min-width: calc(var(--bh-space-19xl-384) + var(--bh-space-16xl-256));
   --bh-table-comfortable-radius: var(--bh-radius-2xl-12);

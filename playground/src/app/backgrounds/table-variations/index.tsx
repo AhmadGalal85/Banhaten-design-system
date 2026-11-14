@@ -181,7 +181,7 @@ function getContentRows(locale: Locale): ExampleRow[] {
       label: ar ? "نص خافت" : "Subtle text",
       primary: {
         type: "text",
-        value: ar ? "حُدث قبل دقيقتين" : "Updated 2 min ago",
+        value: ar ? "حُدث قبل دقيقتين" : "Updated 2m ago",
         tone: "subtle",
       },
       secondary: {
@@ -402,11 +402,11 @@ function TableVariationsCanvas({
   const direction = rtl ? "rtl" : "ltr"
 
   const identityColumns: TableColumn<SingleExampleRow>[] = [
-    { id: "selection", kind: "selection", width: 42 },
+    { id: "selection", kind: "selection", width: 36 },
     {
       id: "label",
       header: copy.useCase,
-      width: 120,
+      width: 128,
       item: (row) => ({ type: "text", value: row.label, weight: "medium" }),
     },
     {
@@ -421,7 +421,7 @@ function TableVariationsCanvas({
     {
       id: "label",
       header: copy.useCase,
-      width: 120,
+      width: 128,
       item: (row) => ({ type: "text", value: row.label, weight: "medium" }),
     },
     {
@@ -436,7 +436,7 @@ function TableVariationsCanvas({
     {
       id: "label",
       header: copy.useCase,
-      width: 108,
+      width: 116,
       item: (row) => ({ type: "text", value: row.label, weight: "medium" }),
     },
     {
@@ -449,12 +449,12 @@ function TableVariationsCanvas({
     {
       id: "secondary",
       header: copy.alternate,
-      width: 102,
+      width: 110,
       item: (row) => row.secondary,
     },
   ]
   const densityColumns: TableColumn<DensityRow>[] = [
-    { id: "selection", kind: "selection", width: 42 },
+    { id: "selection", kind: "selection", width: 36 },
     {
       id: "label",
       header: copy.example,

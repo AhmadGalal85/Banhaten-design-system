@@ -145,15 +145,6 @@
   overflow: hidden;
 }
 
-.table-variations-card .ds-table__cell {
-  padding-inline: var(--bh-space-md-8);
-}
-
-.table-variations-card .ds-table__cell--selection,
-.table-variations-card .ds-table__cell--actions {
-  padding-inline: var(--bh-space-xs-4);
-}
-
 .table-variations-card .ds-table-text,
 .table-variations-card .ds-table-avatar-text__copy,
 .table-variations-card .ds-table-brand,

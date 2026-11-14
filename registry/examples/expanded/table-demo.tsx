@@ -51,7 +51,7 @@ const rows: ProjectRow[] = [
 ]
 
 const columns: TableColumn<ProjectRow>[] = [
-  { id: "selection", kind: "selection", width: 42 },
+  { id: "selection", kind: "selection", width: 36 },
   {
     id: "project",
     header: "Project",

@@ -49,7 +49,7 @@ const projectRows: ProjectRow[] = [
 ];
 
 const columns: TableColumn<ProjectRow>[] = [
-  { id: "select", width: 42, kind: "selection" },
+  { id: "select", width: 36, kind: "selection" },
   {
     id: "project",
     header: "Project Name",
@@ -95,7 +95,7 @@ const columns: TableColumn<ProjectRow>[] = [
     sortable: true,
     item: (row) => ({ type: "text", value: row.deadline, tone: "subtle" }),
   },
-  { id: "actions", width: 44, kind: "actions", item: () => ({ type: "action", icon: "more", label: "Open row actions" }) },
+  { id: "actions", width: 52, kind: "actions", item: () => ({ type: "action", icon: "more", label: "Open row actions" }) },
 ];
 
 const tagTypes: TagType[] = ["simple", "dot", "flag", "avatar", "icon"];

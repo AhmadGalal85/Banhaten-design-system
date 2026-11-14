@@ -786,18 +786,20 @@ test.describe("table variations background", () => {
     const assertSelectionControlsShareColumnCenter = async () => {
       const offsets = await frame
         .locator(
-          '[data-table-variation-group="identity"] .ds-table__cell--selection [data-slot="checkbox"]'
+          '[data-table-variation-group="identity"] .ds-table__cell--selection [data-slot="checkbox-control"]'
         )
         .evaluateAll((elements) =>
           elements.map((element) => {
             const cell = element.closest<HTMLElement>(".ds-table__cell--selection")
             if (!cell) throw new Error("Selection checkbox is missing its table cell")
 
+            // Table item 1.2: the visible checkbox sits 12px from the table edge and
+            // nothing pads it toward the next column, mirrored in RTL.
             const cellRect = cell.getBoundingClientRect()
-            const checkboxRect = element.getBoundingClientRect()
-            const cellCenter = (cellRect.left + cellRect.right) / 2
-            const checkboxCenter = (checkboxRect.left + checkboxRect.right) / 2
-            return Math.abs(checkboxCenter - cellCenter)
+            const boxRect = element.getBoundingClientRect()
+            const rtl = getComputedStyle(cell).direction === "rtl"
+            const fromEdge = rtl ? cellRect.right - boxRect.right : boxRect.left - cellRect.left
+            return Math.abs(fromEdge - 12)
           })
         )
 

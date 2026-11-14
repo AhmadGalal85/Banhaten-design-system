@@ -196,7 +196,7 @@
   line-height: var(--bh-text-body-sm-regular-line-height);
 }
 
-/* Comfortable: the Table item 1.2 spec with 64px rows, 8px cells, body-sm text, and no row rules. */
+/* Comfortable: the Table item 1.2 spec with 64px rows, 12px cells, body-sm text, and no row rules. */
 .ds-table-wrap--comfortable {
   border-radius: var(--bh-table-comfortable-radius);
 }
@@ -236,7 +236,14 @@
 }
 
 .ds-table__cell--actions {
-  padding-inline: var(--bh-space-md-8);
+  padding-inline: var(--bh-space-xl-12);
+}
+
+/* Figma Table item 1.2 checkbox cell: the visible checkbox sits 12px from the table edge,
+   none toward the next column. The checkbox hit area is wider than the box it draws, so the
+   start padding subtracts that inset. */
+.ds-table .ds-table__cell--selection {
+  padding-inline: calc(var(--bh-space-xl-12) - (var(--bh-checkbox-root-size) - var(--bh-checkbox-control-size)) / 2) var(--bh-space-none);
 }
 
 .ds-table__cell--fill {
@@ -247,6 +254,11 @@
 .ds-table .ds-table__cell--actions,
 .ds-table .ds-table__cell--center {
   text-align: center;
+}
+
+/* The checkbox starts at the cell's start padding instead of centring in the column. */
+.ds-table .ds-table__cell--selection {
+  text-align: start;
 }
 
 .ds-table .ds-table__cell--end {

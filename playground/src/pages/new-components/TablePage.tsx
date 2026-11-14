@@ -99,7 +99,7 @@ const baseVariantColumns: TableColumn<VariantRow>[] = [
 ]
 
 const selectableVariantColumns: TableColumn<VariantRow>[] = [
-  { id: "selection", width: 42, kind: "selection" },
+  { id: "selection", width: 36, kind: "selection" },
   ...baseVariantColumns,
 ]
 
@@ -358,7 +358,7 @@ const identityCode = `const rows: VariantRow[] = [
 ]
 
 <Table
-  columns={[{ id: "selection", width: 42, kind: "selection" }, ...baseVariantColumns]}
+  columns={[{ id: "selection", width: 36, kind: "selection" }, ...baseVariantColumns]}
   onSelectedRowIdsChange={setSelectedRows}
   rows={rows}
   selectedRowIds={selectedRows}
@@ -600,7 +600,7 @@ const dataTableRows: ProjectDataRow[] = [
 ]
 
 const dataTableColumns: TableColumn<ProjectDataRow>[] = [
-  { id: "selection", width: 42, kind: "selection" },
+  { id: "selection", width: 36, kind: "selection" },
   {
     id: "project",
     header: "Project",
@@ -660,7 +660,7 @@ const dataTableColumns: TableColumn<ProjectDataRow>[] = [
     sortValue: (row) => row.updated,
     item: (row) => ({ type: "text", value: row.updated, tone: "subtle" }),
   },
-  { id: "actions", width: 44, kind: "actions", item: () => ({ type: "action", icon: "more", label: "Open row actions" }) },
+  { id: "actions", width: 52, kind: "actions", item: () => ({ type: "action", icon: "more", label: "Open row actions" }) },
 ]
 
 const densityColumns: TableColumn<ProjectDataRow>[] = [
@@ -695,7 +695,7 @@ type RowStateRow = TableRowBase & {
 }
 
 const rowStateColumns: TableColumn<RowStateRow>[] = [
-  { id: "selection", width: 42, kind: "selection" },
+  { id: "selection", width: 36, kind: "selection" },
   {
     id: "project",
     header: "Project",
@@ -1120,7 +1120,7 @@ export default function TablePage() {
       id: "sizes",
       title: "Sizes",
       description:
-        "`lg` adds one space step to every body row of `sm` and uses body-md text, as the Figma lg cells do. `comfortable` follows Table item 1.2: a 44px header in body-sm medium on the table-header fill, 64px rows with 8px cells and body-md text, no row rules, and a 12px radius. The measured numbers are in Anatomy above.",
+        "`lg` adds one space step to every body row of `sm` and uses body-md text, as the Figma lg cells do. `comfortable` follows Table item 1.2: a 44px header in body-sm medium on the table-header fill, 64px rows with 12px cells and body-md text, no row rules, and a 12px radius. The measured numbers are in Anatomy above.",
       code: sizesCode,
       children: (
         <div className="grid w-full min-w-0 gap-4">
