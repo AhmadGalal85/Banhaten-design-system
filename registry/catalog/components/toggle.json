@@ -31,6 +31,15 @@
     "focused",
     "disabled"
   ],
+  "recommendedFor": [
+    "A setting that takes effect immediately when switched, such as notifications on or off",
+    "Settings lists where each row turns one feature on or off"
+  ],
+  "avoidWhen": [
+    "Choices that apply only after Save or Submit; use Checkbox",
+    "More than two options; use Radio Group or Segmented Control",
+    "Triggering an action; use Button"
+  ],
   "features": [
     "optional handle icons",
     "leading label",

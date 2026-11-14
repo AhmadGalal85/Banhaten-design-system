@@ -4,6 +4,23 @@
 
 Use it to mark a moving part inside ordinary copy. It is presentational; announce progress through your own semantics or through Thinking State.
 
+<!-- usage-guidance:start -->
+## When to use
+
+Generated from `recommendedFor` and `avoidWhen` in the component's registry contract.
+
+### Use it for
+
+- Labels of work in progress, such as Syncing, Reading file, or Thinking
+- Building custom AI or background status surfaces that should move like the rest of the system
+
+### Avoid
+
+- Static labels or long paragraphs
+- Agent status before the first token; use Thinking State
+- Loading placeholders for layout; use Skeleton
+<!-- usage-guidance:end -->
+
 ## API
 
 ```tsx

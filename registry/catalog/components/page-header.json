@@ -48,6 +48,14 @@
     "actions",
     "tabs"
   ],
+  "recommendedFor": [
+    "The top of a page with its title, breadcrumbs, description, metadata, and primary actions",
+    "Pages that switch views through local tabs under the title"
+  ],
+  "avoidWhen": [
+    "The workspace bar above every page; use App Header",
+    "Section headings inside a page; use plain headings"
+  ],
   "features": [
     "Breadcrumb-owned icon-slot visibility",
     "Button-owned default-density secondary action styling",

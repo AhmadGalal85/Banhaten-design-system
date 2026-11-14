@@ -11,6 +11,23 @@ Figma references:
 - `Table Example`, node `449:2354`
 - `Table item 1.2`, node `438:41157`
 
+<!-- usage-guidance:start -->
+## When to use
+
+Generated from `recommendedFor` and `avoidWhen` in the component's registry contract.
+
+### Use it for
+
+- Records compared across several columns, such as employees, invoices, or requests
+- Data tables with sorting, search, filters, bulk actions, selection, and pagination through DataTable
+
+### Avoid
+
+- One record's details; use Attribute
+- Simple lists with one or two lines per row; use Item
+- Layout of non-tabular content
+<!-- usage-guidance:end -->
+
 ## Structure
 
 ```tsx

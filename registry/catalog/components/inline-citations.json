@@ -47,6 +47,14 @@
       "description": "Localized accessible names for markers and the source list."
     }
   },
+  "recommendedFor": [
+    "AI or research answers that cite numbered sources inline",
+    "Prose where readers should be able to check each claim against its source"
+  ],
+  "avoidWhen": [
+    "A plain list of links with no prose; use Item or a list",
+    "Footnotes in long documents that need print layout"
+  ],
   "rtl": {
     "inheritsDirection": true,
     "layout": "Chips and list rows use logical margins and gaps; hosts stay LTR and the external arrow mirrors."

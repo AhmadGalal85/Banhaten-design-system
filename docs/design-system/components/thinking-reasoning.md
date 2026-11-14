@@ -4,6 +4,22 @@
 
 The component is data-driven: append sentences to `steps` as they arrive and flip `status` to `done` when the model stops. Scripted timers belong in examples, not in the component.
 
+<!-- usage-guidance:start -->
+## When to use
+
+Generated from `recommendedFor` and `avoidWhen` in the component's registry contract.
+
+### Use it for
+
+- Showing an agent's reasoning as it arrives, then folding it into a Thought for Ns summary
+- Assistant replies where users may want to inspect how an answer was reached
+
+### Avoid
+
+- The final answer itself; use Streaming Text
+- A simple working indicator; use Thinking State
+<!-- usage-guidance:end -->
+
 ## API
 
 ```tsx

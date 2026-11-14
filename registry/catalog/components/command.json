@@ -33,6 +33,15 @@
       ]
     }
   ],
+  "recommendedFor": [
+    "A searchable command palette opened with Mod+K to run actions or jump anywhere",
+    "Large sets of actions or destinations users find by typing"
+  ],
+  "avoidWhen": [
+    "Picking a form value from a list; use Select or Autocomplete",
+    "A handful of actions; use Menu",
+    "The only way to reach a feature; keep visible navigation too"
+  ],
   "features": [
     "search filtering",
     "keyboard navigation",

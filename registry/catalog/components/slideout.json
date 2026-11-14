@@ -16,6 +16,13 @@
     "desktop",
     "mobile"
   ],
+  "recommendedFor": [
+    "Designing and previewing side panel layouts with header, body, and footer actions at desktop and mobile sizes",
+    "Static or embedded panels that are already part of the page layout"
+  ],
+  "avoidWhen": [
+    "Panels that open over the page and trap focus; use Sheet or Modal"
+  ],
   "rtl": {
     "inheritsDirection": true,
     "layout": "Header, body, and footer use logical spacing and :dir(rtl), including when direction is inherited from an ancestor.",

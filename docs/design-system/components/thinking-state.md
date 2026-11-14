@@ -4,6 +4,23 @@
 
 Use Thinking State for the pre-response beat in a conversation. Use Thinking Reasoning when the agent exposes intermediate reasoning, and Spinner for ordinary non-AI loading.
 
+<!-- usage-guidance:start -->
+## When to use
+
+Generated from `recommendedFor` and `avoidWhen` in the component's registry contract.
+
+### Use it for
+
+- Telling the user an agent is working before its first token arrives
+- Short waiting moments in a chat or assistant panel
+
+### Avoid
+
+- Showing the agent's reasoning text; use Thinking Reasoning
+- Multi-step agent progress; use Task List
+- Non-AI loading; use Spinner or Skeleton
+<!-- usage-guidance:end -->
+
 ## API
 
 ```tsx

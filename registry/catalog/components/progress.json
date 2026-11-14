@@ -38,6 +38,15 @@
     "sky",
     "neutral"
   ],
+  "recommendedFor": [
+    "Showing how far a task has run, such as an upload, import, or profile completion",
+    "Read-only meters with a label, value, and helper text"
+  ],
+  "avoidWhen": [
+    "Work with no known end; use Spinner or Skeleton",
+    "Values the user can change; use Slider",
+    "Steps of a flow; use Steps"
+  ],
   "features": [
     "progressbar semantics",
     "helper text",

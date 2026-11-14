@@ -40,6 +40,15 @@
     "thinking",
     "done"
   ],
+  "recommendedFor": [
+    "Telling the user an agent is working before its first token arrives",
+    "Short waiting moments in a chat or assistant panel"
+  ],
+  "avoidWhen": [
+    "Showing the agent's reasoning text; use Thinking Reasoning",
+    "Multi-step agent progress; use Task List",
+    "Non-AI loading; use Spinner or Skeleton"
+  ],
   "rtl": {
     "inheritsDirection": true,
     "motion": "The shine sweeps from the reading start to the reading end, so RTL text uses mirrored keyframes."

@@ -2,6 +2,22 @@
 
 Button is the primary action primitive for forms, workflows, navigation actions, and destructive confirmations. It supports semantic variants, text and icon sizes, loading composition, link composition through `asChild`, and RTL-safe icon behavior.
 
+<!-- usage-guidance:start -->
+## When to use
+
+Generated from `recommendedFor` and `avoidWhen` in the component's registry contract.
+
+### Use it for
+
+- Primary, secondary, quiet, and destructive actions
+- Actions aligned with fields through the semantic density prop
+
+### Avoid
+
+- Mutually exclusive value selection; use Segmented Control or Toggle Group
+- Navigation that should remain a semantic link
+<!-- usage-guidance:end -->
+
 ## API
 
 ```tsx

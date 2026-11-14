@@ -4,6 +4,23 @@
 
 Figma reference: `Design system 3.0 Copy / Modal`, node `227:5480`.
 
+<!-- usage-guidance:start -->
+## When to use
+
+Generated from `recommendedFor` and `avoidWhen` in the component's registry contract.
+
+### Use it for
+
+- Focused tasks that must finish or be cancelled before returning, such as creating a record or editing settings
+- Confirmations with extra input or an opt-out checkbox through ConfirmModal
+
+### Avoid
+
+- A yes-or-no confirmation of a destructive action; use Alert Dialog
+- Reading or editing beside the page content; use Sheet
+- Non-blocking feedback; use Toast or Alert
+<!-- usage-guidance:end -->
+
 ## Variants
 
 The implementation covers the six-node Modal matrix from Figma:

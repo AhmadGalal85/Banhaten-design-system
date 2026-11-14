@@ -4,6 +4,23 @@ Toggle is a Radix Switch-backed boolean control. It supports sm and md switch ge
 
 The implementation follows the Figma components at `Design system 3.0 Copy / Toogle` (`175:23379`) and `Toggle label` (`175:23443`).
 
+<!-- usage-guidance:start -->
+## When to use
+
+Generated from `recommendedFor` and `avoidWhen` in the component's registry contract.
+
+### Use it for
+
+- A setting that takes effect immediately when switched, such as notifications on or off
+- Settings lists where each row turns one feature on or off
+
+### Avoid
+
+- Choices that apply only after Save or Submit; use Checkbox
+- More than two options; use Radio Group or Segmented Control
+- Triggering an action; use Button
+<!-- usage-guidance:end -->
+
 ## API
 
 Use `Toggle` for standalone controls with an accessible label.

@@ -25,6 +25,14 @@
     "solid",
     "dotted"
   ],
+  "recommendedFor": [
+    "Separating groups of related content within a card, menu, or panel",
+    "A labeled break or inline action between two groups through ContentDivider"
+  ],
+  "avoidWhen": [
+    "Spacing that layout gap alone can express",
+    "Separating every row of a list or table; use the row borders of Table or Item"
+  ],
   "features": [
     "ContentDivider: label or Button between two rules (Figma Content divider)",
     "one dotted treatment (2px on, 2px off) for Divider, ContentDivider, and the catalog content divider"

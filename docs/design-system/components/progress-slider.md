@@ -2,6 +2,22 @@
 
 Progress Slider is an adjustable, start-anchored progress control. It is built on Radix Slider and keeps the filled surface growing from the logical start edge while the grip handle remains at the active value edge.
 
+<!-- usage-guidance:start -->
+## When to use
+
+Generated from `recommendedFor` and `avoidWhen` in the component's registry contract.
+
+### Use it for
+
+- Media or playback positions that users can also drag, with the fill growing from the start edge
+- Progress values that need a draggable handle
+
+### Avoid
+
+- Read-only progress; use Progress
+- Choosing a setting value; use Slider
+<!-- usage-guidance:end -->
+
 ## API
 
 ```tsx

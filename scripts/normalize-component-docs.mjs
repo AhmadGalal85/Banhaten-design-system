@@ -7,6 +7,9 @@ import {
   registryContractBlock,
   registryContractEnd,
   registryContractStart,
+  usageGuidanceBlock,
+  usageGuidanceEnd,
+  usageGuidanceStart,
 } from "./component-doc-contract.mjs";
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -43,6 +46,7 @@ for (const [componentId, component] of Object.entries(registry.components)) {
     }
   }
 
+  next = upsertUsageGuidance(next, usageGuidanceBlock(component));
   next = upsertRegistryContract(next, registryContractBlock(component));
   next = normalizeSupportedExportSummary(next, component);
 
@@ -92,6 +96,28 @@ function upsertRegistryContract(source, block) {
   }
 
   return `${source.slice(0, start)}${block}${source.slice(end + registryContractEnd.length)}`;
+}
+
+// The When to use block sits right after the page's opening description,
+// before the first section, so it is the first thing readers meet.
+function upsertUsageGuidance(source, block) {
+  const start = source.indexOf(usageGuidanceStart);
+  const end = source.indexOf(usageGuidanceEnd, start);
+
+  if (start !== -1 && end !== -1) {
+    return `${source.slice(0, start)}${block}${source.slice(end + usageGuidanceEnd.length)}`;
+  }
+  if (start !== -1 || end !== -1) {
+    throw new Error("Malformed generated usage guidance block");
+  }
+
+  const firstSection = source.search(/^## /m);
+  if (firstSection === -1) return `${source}
+
+${block}`;
+  return `${source.slice(0, firstSection)}${block}
+
+${source.slice(firstSection)}`;
 }
 
 function installSection(componentId) {
@@ -191,6 +217,8 @@ function capabilityKeys(component) {
         "files",
         "examples",
         "registryDependencies",
+        "recommendedFor",
+        "avoidWhen",
       ].includes(key) &&
       Array.isArray(component[key]) &&
       component[key].length > 0

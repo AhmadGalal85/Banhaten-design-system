@@ -2,6 +2,23 @@
 
 Pagination navigates paged result sets, tables, and long lists. It supports numeric, simple, and summary layouts, soft and ghost styles, exact control geometry, captions, RTL layout, and explicit localized messages.
 
+<!-- usage-guidance:start -->
+## When to use
+
+Generated from `recommendedFor` and `avoidWhen` in the component's registry contract.
+
+### Use it for
+
+- Moving through long tables, lists, and search results one page at a time
+- Showing the current range and total, such as 21 to 40 of 312
+
+### Avoid
+
+- Short lists that fit on one screen
+- Feeds read continuously; load more on scroll instead
+- Steps of a flow; use Steps
+<!-- usage-guidance:end -->
+
 ## API
 
 ```tsx

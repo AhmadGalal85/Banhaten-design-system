@@ -2,6 +2,23 @@
 
 Spinner is a compact loading indicator for buttons, inline feedback, status rows, and pending regions. `Spinner` is the simple steady loader, while `DynamicSpinner` uses the smoother variable-arc motion for moments that benefit from a more organic loading state.
 
+<!-- usage-guidance:start -->
+## When to use
+
+Generated from `recommendedFor` and `avoidWhen` in the component's registry contract.
+
+### Use it for
+
+- Short waits inside a button, row, or small region
+- Loading where the result's shape is not known yet
+
+### Avoid
+
+- Whole pages or lists with a known layout; use Skeleton
+- Long tasks with known progress; use Progress
+- AI work before the first token; use Thinking State
+<!-- usage-guidance:end -->
+
 ## Usage
 
 ```tsx

@@ -7,7 +7,7 @@ import {
   DocsSection,
   type DocsAnchorNavItem,
 } from "./docs"
-import { RegistryComponentDocs } from "./registry-docs"
+import { RegistryComponentDocs, RegistryUsageGuidance } from "./registry-docs"
 import {
   ComponentAnatomy,
   type AnatomyMode,
@@ -70,6 +70,7 @@ export function ComponentDocPage({
   tokens,
 }: ComponentDocPageProps) {
   const navItems: DocsAnchorNavItem[] = [
+    { label: "When to use", href: `#${componentId}-when-to-use` },
     { label: "Base", href: `#${componentId}-base` },
     ...(anatomy ? [{ label: "Anatomy", href: `#${componentId}-anatomy` }] : []),
     { label: "Alternatives", href: `#${componentId}-alternatives` },
@@ -85,6 +86,8 @@ export function ComponentDocPage({
       <ComponentPageHeader title={title} description={description} />
 
       <DocsAnchorNav items={navItems} />
+
+      <RegistryUsageGuidance componentId={componentId} />
 
       <DocsSection
         id={`${componentId}-base`}
@@ -147,7 +150,7 @@ export function ComponentDocPage({
 
       <RegistryComponentDocs
         componentId={componentId}
-        omitSections={["preview", "examples", "visualReference"]}
+        omitSections={["guidance", "preview", "examples", "visualReference"]}
         showNav={false}
       />
     </section>

@@ -24,6 +24,15 @@
     "filled",
     "disabled"
   ],
+  "recommendedFor": [
+    "Multi-line text such as comments, notes, descriptions, and messages",
+    "Free text combined with tags in one field"
+  ],
+  "avoidWhen": [
+    "Single-line values; use Input",
+    "Prompting an AI agent with attachments and skills; use Agent Input",
+    "Formatted rich text that needs a full editor"
+  ],
   "rtl": {
     "inheritsDirection": true,
     "textAlignment": "Uses text-start and dir=\"auto\" so Arabic and English content align naturally.",

@@ -20,6 +20,15 @@
     "single-action",
     "input"
   ],
+  "recommendedFor": [
+    "Announcements across the top of a page or app, such as maintenance, trials, or new features",
+    "Persistent notices with a single action or an input, such as joining a waitlist"
+  ],
+  "avoidWhen": [
+    "Messages about one section or form; use Alert",
+    "Feedback about the action just taken; use Toast",
+    "Stacking several banners at once"
+  ],
   "rtl": {
     "inheritsDirection": true,
     "layout": "Message, action, input, and close clusters use logical layout and :dir(rtl), including when direction comes from an ancestor.",

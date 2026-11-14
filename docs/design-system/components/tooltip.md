@@ -2,6 +2,23 @@
 
 Tooltip is a Radix Tooltip-backed help surface matched to the Figma tooltip matrix. It supports dark and default surfaces, small and large sizes, shortcut and close slots, logical pointer positions, tokenized elevation, and RTL-safe layout.
 
+<!-- usage-guidance:start -->
+## When to use
+
+Generated from `recommendedFor` and `avoidWhen` in the component's registry contract.
+
+### Use it for
+
+- Naming icon-only buttons and showing their keyboard shortcut
+- A short hint about a truncated label or an unfamiliar control
+
+### Avoid
+
+- Content with links, buttons, or more than a sentence; use Popover or Hover Card
+- Information users need before they act, such as errors or requirements; show it inline
+- Touch-first surfaces where hover does not exist
+<!-- usage-guidance:end -->
+
 ## Install
 
 ```bash

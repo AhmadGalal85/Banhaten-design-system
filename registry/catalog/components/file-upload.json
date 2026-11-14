@@ -22,6 +22,14 @@
     "single",
     "multiple"
   ],
+  "recommendedFor": [
+    "Attaching documents or images by drag and drop or browsing, with per-file progress and errors",
+    "Forms that need several files queued before submit"
+  ],
+  "avoidWhen": [
+    "Changing a profile photo with a single click; use Avatar with an action",
+    "Attaching files to an AI prompt; use Agent Input"
+  ],
   "rtl": {
     "inheritsDirection": true,
     "layout": "Dropzone copy, file metadata, progress, and owned Button actions mirror from inherited direction using logical spacing.",

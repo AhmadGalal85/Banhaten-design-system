@@ -4,6 +4,22 @@ Approval cards pause the agent for a human decision. `ApprovalQuestions` walks t
 
 Questions slide vertically inside a viewport sized to the active one, step badges and countdown seconds roll their digits, and the plan composes Task List parts: a well root, a static header with the step count, and a preview fold.
 
+<!-- usage-guidance:start -->
+## When to use
+
+Generated from `recommendedFor` and `avoidWhen` in the component's registry contract.
+
+### Use it for
+
+- Pausing an agent for a human decision: answering questions, approving a command, or approving a plan
+- Custom human-in-the-loop decisions built on ApprovalFrame
+
+### Avoid
+
+- Confirming a user's own destructive action; use Alert Dialog
+- Informational agent messages with no decision; use Alert or plain text
+<!-- usage-guidance:end -->
+
 ## API
 
 ```tsx

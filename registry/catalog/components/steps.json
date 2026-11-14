@@ -48,6 +48,15 @@
     "horizontal",
     "vertical"
   ],
+  "recommendedFor": [
+    "Multi-step flows such as onboarding, checkout, or a request wizard, showing the current step",
+    "Progress through a fixed sequence of stages"
+  ],
+  "avoidWhen": [
+    "Dated events or history; use Timeline or Activity Feed",
+    "A checklist users complete in any order; use Onboarding Step List Item",
+    "Continuous progress; use Progress"
+  ],
   "rtl": {
     "inheritsDirection": true,
     "layout": "Markers, connectors, labels, support copy, and actions follow inherited direction through :dir(rtl) and logical spacing.",

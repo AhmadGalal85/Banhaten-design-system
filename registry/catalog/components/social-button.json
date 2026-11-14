@@ -35,6 +35,14 @@
     "default",
     "icon"
   ],
+  "recommendedFor": [
+    "Sign-in and sign-up with third-party identity providers such as Google, Apple, or Microsoft",
+    "Linking an external account from settings"
+  ],
+  "avoidWhen": [
+    "Sharing to social networks or generic brand actions; use Button with an icon",
+    "The primary product action on a page; use Button"
+  ],
   "rtl": {
     "inheritsDirection": true,
     "messages": "Direction controls layout only. Pass label, children, aria-label, or messages to localize provider names.",

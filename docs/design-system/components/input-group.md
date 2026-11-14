@@ -2,6 +2,22 @@
 
 Input Group provides a tokenized shell for text inputs with protocol add-ons, prefixes, suffixes, and inline actions.
 
+<!-- usage-guidance:start -->
+## When to use
+
+Generated from `recommendedFor` and `avoidWhen` in the component's registry contract.
+
+### Use it for
+
+- Inputs with a fixed prefix or suffix such as https://, a currency, or a unit
+- An input with an attached inline action, such as copy, reveal, or send
+
+### Avoid
+
+- A plain text field with an icon; use Input with leadingIcon or trailingIcon
+- Combining two editable fields in one shell; use two Fields
+<!-- usage-guidance:end -->
+
 ## API
 
 ```tsx

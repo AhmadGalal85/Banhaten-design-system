@@ -2,6 +2,23 @@
 
 Select is a Radix Select-backed field and menu system. It supports default and soft trigger styles, md/lg sizing, error, filled and disabled states, menu surfaces, checkbox or check selection, item media for text, icons, avatars, companies, payment methods, and status dots, and multi-select and tags triggers for picking several values.
 
+<!-- usage-guidance:start -->
+## When to use
+
+Generated from `recommendedFor` and `avoidWhen` in the component's registry contract.
+
+### Use it for
+
+- Bounded option sets where the complete list is available in a menu
+- Filter bars that need a fully functional selection control
+
+### Avoid
+
+- Free-form text entry; use Input
+- Searchable or very large option sets; use Autocomplete
+- Using ToolbarSelect as a functional replacement without wiring a menu
+<!-- usage-guidance:end -->
+
 ## API
 
 ```tsx

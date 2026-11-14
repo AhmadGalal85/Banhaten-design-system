@@ -4,6 +4,22 @@ Button Group is a connected set of related button actions. It supports text butt
 
 The implementation follows the Figma component at `Design system 3.0 Copy / Button Group Item 1.2` (`390:12399`).
 
+<!-- usage-guidance:start -->
+## When to use
+
+Generated from `recommendedFor` and `avoidWhen` in the component's registry contract.
+
+### Use it for
+
+- Connected actions with a shared visual surface
+- Toggle groups whose items hug their labels
+
+### Avoid
+
+- Compact numeric or text choices that require a label segment; use Segmented Control
+- Unrelated actions that do not form one interaction set
+<!-- usage-guidance:end -->
+
 ## API
 
 Use `ButtonGroup` as the connected container and `ButtonGroupItem` for each action.

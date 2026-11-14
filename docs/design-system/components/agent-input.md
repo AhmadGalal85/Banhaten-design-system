@@ -4,6 +4,22 @@
 
 It composes Button, Menu, Tag, Spinner, and Shimmer Text rather than restyling them, so density, focus, and RTL behavior match the rest of the system.
 
+<!-- usage-guidance:start -->
+## When to use
+
+Generated from `recommendedFor` and `avoidWhen` in the component's registry contract.
+
+### Use it for
+
+- The prompt composer of an AI chat or agent, with attachments, skills, models, and send
+- Notices under the composer, such as turning on notifications or a model being unavailable
+
+### Avoid
+
+- Plain multi-line text in a form; use Textarea
+- Comment boxes with no AI behavior; use Textarea with a Button
+<!-- usage-guidance:end -->
+
 ## API
 
 ```tsx

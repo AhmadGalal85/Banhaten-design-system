@@ -2,6 +2,22 @@
 
 Resizable wraps `react-resizable-panels` for split panes and workbench layouts.
 
+<!-- usage-guidance:start -->
+## When to use
+
+Generated from `recommendedFor` and `avoidWhen` in the component's registry contract.
+
+### Use it for
+
+- Split views users adjust, such as list and detail, editor and preview, or a chat beside a document
+- Tool layouts where panel sizes matter to the task
+
+### Avoid
+
+- Simple responsive layouts; use CSS grid or flex
+- Temporary side content; use Sheet
+<!-- usage-guidance:end -->
+
 ## API
 
 ```tsx

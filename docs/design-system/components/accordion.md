@@ -2,6 +2,23 @@
 
 Accordion is the disclosure primitive for grouped details, settings, FAQs, and compact content sections. It is backed by Radix Accordion and supports single or multiple expansion, size variants, visual treatments, animation, and RTL-safe copy.
 
+<!-- usage-guidance:start -->
+## When to use
+
+Generated from `recommendedFor` and `avoidWhen` in the component's registry contract.
+
+### Use it for
+
+- FAQ and help content where readers scan headings and open one or a few answers
+- Long settings or detail pages split into named sections that can collapse
+
+### Avoid
+
+- Content readers need to compare side by side; use Tabs or a Table
+- A single show-more toggle; use Collapsible
+- Hiding required form fields or errors the user must see
+<!-- usage-guidance:end -->
+
 ## API
 
 ```tsx

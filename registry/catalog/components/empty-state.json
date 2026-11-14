@@ -26,6 +26,14 @@
     "center",
     "start"
   ],
+  "recommendedFor": [
+    "Lists, tables, and pages with no data yet, explaining why and offering the first action",
+    "Searches and filters that return no results"
+  ],
+  "avoidWhen": [
+    "Loading content; use Skeleton or Spinner",
+    "Errors that need attention; use Alert"
+  ],
   "features": [
     "neutral icon halo",
     "title and description copy",

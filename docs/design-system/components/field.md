@@ -2,6 +2,22 @@
 
 Field composes labels, controls, descriptions, and validation errors into accessible form rows. It gives Banhaten a shared form anatomy without forcing a validation library.
 
+<!-- usage-guidance:start -->
+## When to use
+
+Generated from `recommendedFor` and `avoidWhen` in the component's registry contract.
+
+### Use it for
+
+- Every form row that needs a label, a control, help text, and an error message wired for accessibility
+- Grouped controls under a legend, such as a set of checkboxes or a date range
+
+### Avoid
+
+- Search or filter inputs in a toolbar that have no visible label; use the control alone with an accessible name
+- Read-only key-value details; use Attribute
+<!-- usage-guidance:end -->
+
 ## API
 
 ```tsx

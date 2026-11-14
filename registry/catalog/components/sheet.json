@@ -51,6 +51,15 @@
     "default",
     "lg"
   ],
+  "recommendedFor": [
+    "Editing or inspecting a record beside the page without leaving it",
+    "Filters, settings, and navigation panels that slide in from an edge, including mobile menus"
+  ],
+  "avoidWhen": [
+    "Short confirmations; use Alert Dialog",
+    "Centered tasks that need full attention; use Modal",
+    "Panels that should stay open as part of the layout; use Resizable or a page region"
+  ],
   "features": [
     "focus trap",
     "outside dismissal",

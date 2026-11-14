@@ -78,6 +78,15 @@
         "default",
         "lg"
       ],
+      "recommendedFor": [
+        "FAQ and help content where readers scan headings and open one or a few answers",
+        "Long settings or detail pages split into named sections that can collapse"
+      ],
+      "avoidWhen": [
+        "Content readers need to compare side by side; use Tabs or a Table",
+        "A single show-more toggle; use Collapsible",
+        "Hiding required form fields or errors the user must see"
+      ],
       "features": [
         "boxed variant (Figma style name; same as cards)",
         "AccordionTrigger icon: leading glyph, with the panel indented under the title",
@@ -154,6 +163,14 @@
             "AspectRatio"
           ]
         }
+      ],
+      "recommendedFor": [
+        "Images, video, maps, and screenshots that must keep a fixed shape while the layout resizes",
+        "Media slots inside Card, Carousel, and preview grids"
+      ],
+      "avoidWhen": [
+        "Text content whose height should follow its length",
+        "Charts that size themselves; use Chart with its responsive container"
       ],
       "features": [
         "fixed media ratios",
@@ -243,6 +260,14 @@
         "edit",
         "verified",
         "remove"
+      ],
+      "recommendedFor": [
+        "A person, team, or workspace next to their name in lists, tables, menus, and feeds",
+        "Stacked groups of assignees or participants with an overflow count"
+      ],
+      "avoidWhen": [
+        "Decorative icons or product logos; use an icon or image directly",
+        "The only way to identify someone; pair it with a visible or accessible name"
       ],
       "features": [
         "AvatarStatus and AvatarAction follow the parent Avatar size when size is omitted (Figma Bottom 6/8/10/14/14/16/16/20/20 and Top 10/12/14/16/16/18/20/24/24 from 2xs to 4xl); outside an Avatar they default to medium"
@@ -425,6 +450,15 @@
         "sm",
         "lg"
       ],
+      "recommendedFor": [
+        "Short read-only status or metadata such as Active, Draft, or New",
+        "Counts next to navigation items, tabs, and menu rows"
+      ],
+      "avoidWhen": [
+        "Removable or selectable values; use Tag",
+        "Actions; use Button",
+        "Messages longer than two or three words; use Alert or Banner"
+      ],
       "rtl": {
         "inheritsDirection": true,
         "iconPlacement": "Set type=\"leading-icon\" or type=\"trailing-icon\" and use data-icon=\"inline-start\" or data-icon=\"inline-end\". Add splitAction to give a trailing icon its own token-sized compartment.",
@@ -587,6 +621,15 @@
         "md",
         "lg"
       ],
+      "recommendedFor": [
+        "Values a user picked, such as filters, recipients, or skills, often with a close button",
+        "Selectable chips in a filter row with default, active, and disabled states"
+      ],
+      "avoidWhen": [
+        "Read-only status labels; use Badge",
+        "Primary actions; use Button",
+        "Single-choice view switches; use Segmented Control"
+      ],
       "rtl": {
         "inheritsDirection": true,
         "spacing": "Uses logical inline padding and inherited flex direction so the leading media, label, and close button mirror naturally.",
@@ -725,6 +768,14 @@
         "compact",
         "default",
         "comfortable"
+      ],
+      "recommendedFor": [
+        "Key-value details of one record, such as an employee, contract, or invoice",
+        "Summary cards and side panels that pair labels with rich values, status, or copy actions"
+      ],
+      "avoidWhen": [
+        "Many records compared on the same fields; use Table",
+        "Editable values; use Field with the matching input"
       ],
       "rtl": {
         "inheritsDirection": true,
@@ -1085,6 +1136,15 @@
         "desktop",
         "mobile"
       ],
+      "recommendedFor": [
+        "One self-contained item, such as an article, product, or plan, with media, copy, and actions",
+        "Grids and carousels of comparable items"
+      ],
+      "avoidWhen": [
+        "Dense rows of records; use Table or Item",
+        "Wrapping a whole page section just for a border; use layout and Divider",
+        "Nesting cards inside cards"
+      ],
       "rtl": {
         "inheritsDirection": true,
         "spacing": "Uses logical direction, text-start behavior, and dir=\"auto\" copy so title, subtitle, description, footer actions, and menu affordance mirror naturally.",
@@ -1214,6 +1274,15 @@
             "chartBlocks"
           ]
         }
+      ],
+      "recommendedFor": [
+        "Trends, comparisons, and parts of a whole across five or more values",
+        "Dashboard blocks that need token colors, tooltips, and legends that follow the theme"
+      ],
+      "avoidWhen": [
+        "One or two numbers; show them as text or with Rolling Count",
+        "Exact values readers must look up; use Table",
+        "Daily activity over weeks; use Activity Heatmap"
       ],
       "tokens": [
         "--bh-bg-neutral-subtle",
@@ -1466,6 +1535,15 @@
       "orientations": [
         "horizontal",
         "vertical"
+      ],
+      "recommendedFor": [
+        "A row of comparable cards or images browsed one view at a time, such as onboarding tips or featured items",
+        "Media galleries where space is limited"
+      ],
+      "avoidWhen": [
+        "Content every user must see; carousel slides after the first are often missed",
+        "Long lists or search results; use a grid, Table, or Pagination",
+        "Step-by-step flows; use Steps"
       ],
       "features": [
         "Embla API",
@@ -1751,6 +1829,15 @@
         "focused",
         "disabled"
       ],
+      "recommendedFor": [
+        "A setting that takes effect immediately when switched, such as notifications on or off",
+        "Settings lists where each row turns one feature on or off"
+      ],
+      "avoidWhen": [
+        "Choices that apply only after Save or Submit; use Checkbox",
+        "More than two options; use Radio Group or Segmented Control",
+        "Triggering an action; use Button"
+      ],
       "features": [
         "optional handle icons",
         "leading label",
@@ -1926,6 +2013,15 @@
         "disabled",
         "checked"
       ],
+      "recommendedFor": [
+        "A list of actions behind a trigger, such as a row's more menu or a profile menu",
+        "Grouped actions with labels, shortcuts, badges, switches, and submenus"
+      ],
+      "avoidWhen": [
+        "Choosing a form value; use Select or Autocomplete",
+        "Site or app navigation; use Sidebar or Navigation Menu",
+        "Right-click actions; use Context Menu"
+      ],
       "rtl": {
         "inheritsDirection": true,
         "spacing": "Uses logical padding and flex direction so leading, trailing, badge, switch, right text, and action slots mirror naturally.",
@@ -2076,6 +2172,15 @@
           ]
         }
       ],
+      "recommendedFor": [
+        "Desktop-style application menus such as File, Edit, and View in editors and tools",
+        "Many commands grouped under a persistent row of top-level menus"
+      ],
+      "avoidWhen": [
+        "Website or workspace navigation; use Navigation Menu or Sidebar",
+        "A single overflow of actions; use Menu",
+        "Mobile layouts where a horizontal menu row does not fit"
+      ],
       "features": [
         "top menu",
         "keyboard navigation",
@@ -2170,6 +2275,15 @@
             "CommandShortcut"
           ]
         }
+      ],
+      "recommendedFor": [
+        "A searchable command palette opened with Mod+K to run actions or jump anywhere",
+        "Large sets of actions or destinations users find by typing"
+      ],
+      "avoidWhen": [
+        "Picking a form value from a list; use Select or Autocomplete",
+        "A handful of actions; use Menu",
+        "The only way to reach a feature; keep visible navigation too"
       ],
       "features": [
         "search filtering",
@@ -2295,6 +2409,14 @@
           ]
         }
       ],
+      "recommendedFor": [
+        "Right-click or long-press actions on rows, files, canvas items, and editor content",
+        "Power-user shortcuts that repeat actions already available elsewhere"
+      ],
+      "avoidWhen": [
+        "Actions that exist nowhere else; touch and keyboard users may never find them",
+        "A visible more-actions button; use Menu"
+      ],
       "features": [
         "right click trigger",
         "submenus",
@@ -2408,6 +2530,15 @@
         "center-right",
         "center-left",
         "none"
+      ],
+      "recommendedFor": [
+        "Naming icon-only buttons and showing their keyboard shortcut",
+        "A short hint about a truncated label or an unfamiliar control"
+      ],
+      "avoidWhen": [
+        "Content with links, buttons, or more than a sentence; use Popover or Hover Card",
+        "Information users need before they act, such as errors or requirements; show it inline",
+        "Touch-first surfaces where hover does not exist"
       ],
       "rtl": {
         "inheritsDirection": true,
@@ -2550,6 +2681,15 @@
         "default",
         "loose"
       ],
+      "recommendedFor": [
+        "Small interactive panels anchored to a trigger, such as a filter form, color picker, or quick edit",
+        "Rich help content with a title, description, and actions"
+      ],
+      "avoidWhen": [
+        "A list of actions; use Menu",
+        "A one-line hint; use Tooltip",
+        "Long or multi-step tasks; use Modal or Sheet"
+      ],
       "features": [
         "filter popover",
         "settings popover",
@@ -2641,6 +2781,15 @@
             "HoverCardTrigger"
           ]
         }
+      ],
+      "recommendedFor": [
+        "Previewing a person, link, or record when the pointer rests on it, such as a profile card on a name",
+        "Extra context that is helpful but never required"
+      ],
+      "avoidWhen": [
+        "Content the user must act on; use Popover",
+        "Touch-first surfaces where hover does not exist",
+        "A short label; use Tooltip"
       ],
       "features": [
         "hover preview",
@@ -2762,6 +2911,15 @@
         "info",
         "warning",
         "danger"
+      ],
+      "recommendedFor": [
+        "Focused tasks that must finish or be cancelled before returning, such as creating a record or editing settings",
+        "Confirmations with extra input or an opt-out checkbox through ConfirmModal"
+      ],
+      "avoidWhen": [
+        "A yes-or-no confirmation of a destructive action; use Alert Dialog",
+        "Reading or editing beside the page content; use Sheet",
+        "Non-blocking feedback; use Toast or Alert"
       ],
       "features": [
         "featured icon header: 48px status-tinted circle above the title (headerLayout stacked or centered, iconTone)",
@@ -2899,6 +3057,15 @@
         "default",
         "lg"
       ],
+      "recommendedFor": [
+        "Confirming destructive or irreversible actions such as delete, revoke, or discard changes",
+        "Interruptions that need an explicit choice before work can continue"
+      ],
+      "avoidWhen": [
+        "Forms or multi-field tasks; use Modal",
+        "Routine actions that can be undone; act immediately and offer undo through Toast",
+        "Information with no decision to make; use Alert or Toast"
+      ],
       "features": [
         "alert-dialog semantics",
         "cancel focus pattern",
@@ -2997,6 +3164,15 @@
       "cardPositions": [
         "start",
         "end"
+      ],
+      "recommendedFor": [
+        "Selecting any number of options from a list, including none",
+        "A single opt-in or agreement that applies when the form is submitted",
+        "Row selection in tables and lists"
+      ],
+      "avoidWhen": [
+        "Choosing exactly one option; use Radio Group",
+        "A setting that applies immediately; use Toggle"
       ],
       "rtl": {
         "inheritsDirection": true,
@@ -3099,6 +3275,14 @@
           ]
         }
       ],
+      "recommendedFor": [
+        "A single show-more region, such as advanced options or extra details",
+        "Custom disclosure layouts that need an unstyled animated panel"
+      ],
+      "avoidWhen": [
+        "A stacked set of related sections; use Accordion",
+        "Switching between peer views; use Tabs"
+      ],
       "features": [
         "controlled state",
         "uncontrolled state",
@@ -3183,6 +3367,15 @@
       "controlPositions": [
         "start",
         "end"
+      ],
+      "recommendedFor": [
+        "Choosing exactly one option from two to about seven visible choices",
+        "Form choices where every option should be read before deciding"
+      ],
+      "avoidWhen": [
+        "Long option lists; use Select or Autocomplete",
+        "Multiple selections; use Checkbox",
+        "Choices that apply immediately in a toolbar; use Segmented Control"
       ],
       "rtl": {
         "inheritsDirection": true,
@@ -3274,6 +3467,14 @@
         "default",
         "active",
         "disabled"
+      ],
+      "recommendedFor": [
+        "A single choice between options that need a title, description, icon, or price, such as plans or delivery methods",
+        "Onboarding and setup steps with a few rich options"
+      ],
+      "avoidWhen": [
+        "Short one-word options; use Radio Group or Segmented Control",
+        "Multiple selections; use the checkbox card from Checkbox"
       ],
       "rtl": {
         "inheritsDirection": false,
@@ -3379,6 +3580,14 @@
         "solid",
         "dotted"
       ],
+      "recommendedFor": [
+        "Separating groups of related content within a card, menu, or panel",
+        "A labeled break or inline action between two groups through ContentDivider"
+      ],
+      "avoidWhen": [
+        "Spacing that layout gap alone can express",
+        "Separating every row of a list or table; use the row borders of Table or Item"
+      ],
       "features": [
         "ContentDivider: label or Button between two rules (Figma Content divider)",
         "one dotted treatment (2px on, 2px off) for Divider, ContentDivider, and the catalog content divider"
@@ -3439,6 +3648,15 @@
       "variants": [
         "soft",
         "ghost"
+      ],
+      "recommendedFor": [
+        "Moving through long tables, lists, and search results one page at a time",
+        "Showing the current range and total, such as 21 to 40 of 312"
+      ],
+      "avoidWhen": [
+        "Short lists that fit on one screen",
+        "Feeds read continuously; load more on scroll instead",
+        "Steps of a flow; use Steps"
       ],
       "rtl": {
         "inheritsDirection": true,
@@ -3768,6 +3986,14 @@
       "sizes": [
         "default",
         "icon"
+      ],
+      "recommendedFor": [
+        "Sign-in and sign-up with third-party identity providers such as Google, Apple, or Microsoft",
+        "Linking an external account from settings"
+      ],
+      "avoidWhen": [
+        "Sharing to social networks or generic brand actions; use Button with an icon",
+        "The primary product action on a page; use Button"
       ],
       "rtl": {
         "inheritsDirection": true,
@@ -4164,6 +4390,14 @@
         "default",
         "error"
       ],
+      "recommendedFor": [
+        "Inputs with a fixed prefix or suffix such as https://, a currency, or a unit",
+        "An input with an attached inline action, such as copy, reveal, or send"
+      ],
+      "avoidWhen": [
+        "A plain text field with an icon; use Input with leadingIcon or trailingIcon",
+        "Combining two editable fields in one shell; use two Fields"
+      ],
       "rtl": {
         "inheritsDirection": true,
         "spacing": "Add-ons and input segments use logical borders and inherited direction.",
@@ -4236,6 +4470,14 @@
         "default",
         "subtle",
         "danger"
+      ],
+      "recommendedFor": [
+        "Naming a form control, with required or optional markers",
+        "Custom controls that need a programmatic label"
+      ],
+      "avoidWhen": [
+        "Full form rows with descriptions and errors; use Field",
+        "Headings or body copy that do not name a control"
       ],
       "features": [
         "required marker",
@@ -4414,6 +4656,15 @@
         "md",
         "lg"
       ],
+      "recommendedFor": [
+        "Rows in lists, settings pages, and pickers with media, title, description, and actions",
+        "Grouped lists with separators inside cards or panels"
+      ],
+      "avoidWhen": [
+        "Records compared across many columns; use Table",
+        "Action lists behind a trigger; use Menu",
+        "Navigation in the app shell; use Sidebar"
+      ],
       "features": [
         "media slot",
         "content slots",
@@ -4520,6 +4771,14 @@
         "invalid",
         "disabled"
       ],
+      "recommendedFor": [
+        "Every form row that needs a label, a control, help text, and an error message wired for accessibility",
+        "Grouped controls under a legend, such as a set of checkboxes or a date range"
+      ],
+      "avoidWhen": [
+        "Search or filter inputs in a toolbar that have no visible label; use the control alone with an accessible name",
+        "Read-only key-value details; use Attribute"
+      ],
       "features": [
         "generated ids",
         "control slot",
@@ -4596,6 +4855,14 @@
         "filled",
         "error",
         "disabled"
+      ],
+      "recommendedFor": [
+        "One-time codes from SMS, email, or an authenticator app",
+        "Short fixed-length codes that benefit from paste and per-slot entry"
+      ],
+      "avoidWhen": [
+        "Passwords or variable-length secrets; use Input with type password",
+        "Long codes such as license keys; use Input"
       ],
       "features": [
         "controlled value",
@@ -5059,6 +5326,14 @@
         "error",
         "disabled"
       ],
+      "recommendedFor": [
+        "Long or simple option lists on mobile, where the platform picker is easier to use",
+        "Lightweight forms that need native form submission and no rich option content"
+      ],
+      "avoidWhen": [
+        "Options with icons, descriptions, or multiple selection; use Select",
+        "Searching a large list; use Autocomplete"
+      ],
       "features": [
         "options array",
         "native children",
@@ -5174,6 +5449,15 @@
         "sm",
         "default",
         "lg"
+      ],
+      "recommendedFor": [
+        "Editing or inspecting a record beside the page without leaving it",
+        "Filters, settings, and navigation panels that slide in from an edge, including mobile menus"
+      ],
+      "avoidWhen": [
+        "Short confirmations; use Alert Dialog",
+        "Centered tasks that need full attention; use Modal",
+        "Panels that should stay open as part of the layout; use Resizable or a page region"
       ],
       "features": [
         "focus trap",
@@ -5422,6 +5706,15 @@
         "supporting-text footer",
         "card footer",
         "comfortable size"
+      ],
+      "recommendedFor": [
+        "The primary navigation of a workspace app, with brand, search, menu groups, and the user footer",
+        "Deep or nested navigation trees that need collapsing to an icon rail"
+      ],
+      "avoidWhen": [
+        "Public or marketing site navigation; use Navigation Menu",
+        "In-page section switching; use Tabs",
+        "Contextual record panels; use Sheet"
       ],
       "features": [
         "280px expanded and 48px collapsed shells",
@@ -5725,6 +6018,15 @@
           ]
         }
       ],
+      "recommendedFor": [
+        "Top navigation of marketing, docs, and public sites with dropdown link panels",
+        "A small set of top-level destinations with rich submenus"
+      ],
+      "avoidWhen": [
+        "Workspace app navigation; use Sidebar",
+        "Action menus; use Menu",
+        "Desktop-style application commands; use Menubar"
+      ],
       "features": [
         "top navigation",
         "viewport",
@@ -5792,6 +6094,15 @@
           ]
         }
       ],
+      "recommendedFor": [
+        "Bounded panels, lists, and menus that scroll inside a fixed height with themed scrollbars",
+        "Side panels and code blocks that should not grow the page"
+      ],
+      "avoidWhen": [
+        "The main page scroll; let the document scroll",
+        "Very long lists of thousands of rows; virtualize them inside the area",
+        "Hiding content that should simply wrap or paginate"
+      ],
       "features": [
         "vertical scrollbar",
         "horizontal scrollbar",
@@ -5841,6 +6152,14 @@
             "ResizablePanelGroup"
           ]
         }
+      ],
+      "recommendedFor": [
+        "Split views users adjust, such as list and detail, editor and preview, or a chat beside a document",
+        "Tool layouts where panel sizes matter to the task"
+      ],
+      "avoidWhen": [
+        "Simple responsive layouts; use CSS grid or flex",
+        "Temporary side content; use Sheet"
       ],
       "features": [
         "horizontal panels",
@@ -5915,6 +6234,15 @@
       "sizes": [
         "md",
         "lg"
+      ],
+      "recommendedFor": [
+        "Picking one or several values from a large or searchable list, such as people, cities, or skills",
+        "Multiple selection shown as removable tags"
+      ],
+      "avoidWhen": [
+        "Short option lists; use Select",
+        "Free-form text with no fixed options; use Input",
+        "Running commands or jumping to pages; use Command"
       ],
       "features": [
         "filtering",
@@ -6245,6 +6573,15 @@
         "lower-tooltip",
         "upper-tooltip"
       ],
+      "recommendedFor": [
+        "Choosing an approximate value or range on a continuous scale, such as a price range or volume",
+        "Fixed steps users drag between through SteppedSlider, and compact media scrubbing through Scrubber"
+      ],
+      "avoidWhen": [
+        "Exact values users need to type; use Input with type number",
+        "Showing progress that users do not control; use Progress",
+        "Small sets of named options; use Segmented Control"
+      ],
       "features": [
         "ticks",
         "text indicators",
@@ -6463,6 +6800,15 @@
         "sky",
         "neutral"
       ],
+      "recommendedFor": [
+        "Showing how far a task has run, such as an upload, import, or profile completion",
+        "Read-only meters with a label, value, and helper text"
+      ],
+      "avoidWhen": [
+        "Work with no known end; use Spinner or Skeleton",
+        "Values the user can change; use Slider",
+        "Steps of a flow; use Steps"
+      ],
       "features": [
         "progressbar semantics",
         "helper text",
@@ -6558,6 +6904,14 @@
       "states": [
         "default",
         "disabled"
+      ],
+      "recommendedFor": [
+        "Media or playback positions that users can also drag, with the fill growing from the start edge",
+        "Progress values that need a draggable handle"
+      ],
+      "avoidWhen": [
+        "Read-only progress; use Progress",
+        "Choosing a setting value; use Slider"
       ],
       "features": [
         "start-anchored fill",
@@ -6658,6 +7012,15 @@
         "placeholder",
         "filled",
         "disabled"
+      ],
+      "recommendedFor": [
+        "Multi-line text such as comments, notes, descriptions, and messages",
+        "Free text combined with tags in one field"
+      ],
+      "avoidWhen": [
+        "Single-line values; use Input",
+        "Prompting an AI agent with attachments and skills; use Agent Input",
+        "Formatted rich text that needs a full editor"
       ],
       "rtl": {
         "inheritsDirection": true,
@@ -6789,6 +7152,15 @@
         "surface",
         "brand"
       ],
+      "recommendedFor": [
+        "Placeholders that match the shape of content while it loads, such as cards, lists, tables, and forms",
+        "First loads where the layout is known in advance"
+      ],
+      "avoidWhen": [
+        "Short actions such as saving a button; use Spinner",
+        "Work with known progress; use Progress",
+        "Content that has failed to load; use Empty State or Alert"
+      ],
       "features": [
         "shimmer animation",
         "reduced motion",
@@ -6889,6 +7261,15 @@
         "steady",
         "dynamic"
       ],
+      "recommendedFor": [
+        "Short waits inside a button, row, or small region",
+        "Loading where the result's shape is not known yet"
+      ],
+      "avoidWhen": [
+        "Whole pages or lists with a known layout; use Skeleton",
+        "Long tasks with known progress; use Progress",
+        "AI work before the first token; use Thinking State"
+      ],
       "rtl": {
         "inheritsDirection": true,
         "motion": "Circular loading motion is direction-neutral; no icon or track mirroring is required.",
@@ -6946,6 +7327,15 @@
       "sides": [
         "start",
         "end"
+      ],
+      "recommendedFor": [
+        "Brief confirmations after an action, such as Saved or Invite sent, with an optional Undo",
+        "Background events that finish while the user keeps working"
+      ],
+      "avoidWhen": [
+        "Errors the user must fix in a form; show them inline with Field",
+        "Messages that must stay visible; use Alert or Banner",
+        "Decisions; use Alert Dialog"
       ],
       "features": [
         "semantic shortcuts",
@@ -7020,6 +7410,14 @@
         "with-status",
         "with-link",
         "with-actions"
+      ],
+      "recommendedFor": [
+        "A record's history of who did what and when, such as comments, approvals, and status changes",
+        "Notification and audit lists with avatars, captions, and actions"
+      ],
+      "avoidWhen": [
+        "Planned milestones or dated events without people; use Timeline",
+        "Progress through a flow; use Steps"
       ],
       "rtl": {
         "inheritsDirection": true,
@@ -7117,6 +7515,14 @@
             "ActivityHeatmap"
           ]
         }
+      ],
+      "recommendedFor": [
+        "Daily activity across weeks or months, such as attendance, commits, or check-ins",
+        "Spotting streaks and gaps at a glance"
+      ],
+      "avoidWhen": [
+        "Exact daily values readers must compare; use Chart or Table",
+        "Fewer than a few weeks of data; use a bar chart"
       ],
       "files": [
         {
@@ -7219,6 +7625,15 @@
         "info",
         "neutral"
       ],
+      "recommendedFor": [
+        "Contextual messages inside a page or form section, such as a warning about unsaved data or a failed sync",
+        "Status feedback that stays until it is resolved or dismissed"
+      ],
+      "avoidWhen": [
+        "Site-wide or product-wide announcements; use Banner",
+        "Brief confirmations after an action; use Toast",
+        "Field-level validation; use Field errors"
+      ],
       "rtl": {
         "inheritsDirection": true,
         "messages": "Direction does not select the close-button language. Pass closeLabel or messages explicitly.",
@@ -7311,6 +7726,15 @@
         "single-action-inline",
         "single-action",
         "input"
+      ],
+      "recommendedFor": [
+        "Announcements across the top of a page or app, such as maintenance, trials, or new features",
+        "Persistent notices with a single action or an input, such as joining a waitlist"
+      ],
+      "avoidWhen": [
+        "Messages about one section or form; use Alert",
+        "Feedback about the action just taken; use Toast",
+        "Stacking several banners at once"
       ],
       "rtl": {
         "inheritsDirection": true,
@@ -7407,6 +7831,13 @@
         "showcase",
         "divider",
         "content-divider"
+      ],
+      "recommendedFor": [
+        "Reviewing catalog previews of breadcrumbs, dividers, tags, file upload states, and tables together",
+        "Visual QA of the expanded catalog in one place"
+      ],
+      "avoidWhen": [
+        "Building product screens; install the individual components instead, such as Breadcrumbs, Divider, Tag, File Upload, and Table"
       ],
       "rtl": {
         "inheritsDirection": true,
@@ -7523,6 +7954,15 @@
         "md",
         "sm"
       ],
+      "recommendedFor": [
+        "Showing where a page sits in a hierarchy of two or more levels and linking back up",
+        "Record detail pages reached from a list"
+      ],
+      "avoidWhen": [
+        "Flat apps with one level of pages",
+        "Progress through a flow; use Steps",
+        "The only navigation on a page"
+      ],
       "features": [
         "overflow item: a 24x20 \"...\" chip with the overflow label kept for screen readers",
         "avatar item: BreadcrumbItem.avatar renders a round 20px avatar before the label"
@@ -7618,6 +8058,14 @@
       "modes": [
         "single",
         "multiple"
+      ],
+      "recommendedFor": [
+        "Attaching documents or images by drag and drop or browsing, with per-file progress and errors",
+        "Forms that need several files queued before submit"
+      ],
+      "avoidWhen": [
+        "Changing a profile photo with a single click; use Avatar with an action",
+        "Attaching files to an AI prompt; use Agent Input"
       ],
       "rtl": {
         "inheritsDirection": true,
@@ -7788,6 +8236,15 @@
       "modes": [
         "table",
         "data-table"
+      ],
+      "recommendedFor": [
+        "Records compared across several columns, such as employees, invoices, or requests",
+        "Data tables with sorting, search, filters, bulk actions, selection, and pagination through DataTable"
+      ],
+      "avoidWhen": [
+        "One record's details; use Attribute",
+        "Simple lists with one or two lines per row; use Item",
+        "Layout of non-tabular content"
       ],
       "features": [
         "measured DataTable pagination captions",
@@ -8023,6 +8480,14 @@
         "center",
         "start"
       ],
+      "recommendedFor": [
+        "Lists, tables, and pages with no data yet, explaining why and offering the first action",
+        "Searches and filters that return no results"
+      ],
+      "avoidWhen": [
+        "Loading content; use Skeleton or Spinner",
+        "Errors that need attention; use Alert"
+      ],
       "features": [
         "neutral icon halo",
         "title and description copy",
@@ -8094,6 +8559,14 @@
         "finished",
         "active",
         "inactive"
+      ],
+      "recommendedFor": [
+        "Setup checklists where users see finished, current, and upcoming tasks",
+        "Getting-started panels in a sidebar or dashboard"
+      ],
+      "avoidWhen": [
+        "A linear wizard inside one form; use Steps",
+        "Agent work progress; use Task List"
       ],
       "rtl": {
         "inheritsDirection": true,
@@ -8206,6 +8679,14 @@
         "actions",
         "tabs"
       ],
+      "recommendedFor": [
+        "The top of a page with its title, breadcrumbs, description, metadata, and primary actions",
+        "Pages that switch views through local tabs under the title"
+      ],
+      "avoidWhen": [
+        "The workspace bar above every page; use App Header",
+        "Section headings inside a page; use plain headings"
+      ],
       "features": [
         "Breadcrumb-owned icon-slot visibility",
         "Button-owned default-density secondary action styling",
@@ -8305,6 +8786,13 @@
       "modes": [
         "desktop",
         "mobile"
+      ],
+      "recommendedFor": [
+        "Designing and previewing side panel layouts with header, body, and footer actions at desktop and mobile sizes",
+        "Static or embedded panels that are already part of the page layout"
+      ],
+      "avoidWhen": [
+        "Panels that open over the page and trap focus; use Sheet or Modal"
       ],
       "rtl": {
         "inheritsDirection": true,
@@ -8444,6 +8932,15 @@
         "horizontal",
         "vertical"
       ],
+      "recommendedFor": [
+        "Multi-step flows such as onboarding, checkout, or a request wizard, showing the current step",
+        "Progress through a fixed sequence of stages"
+      ],
+      "avoidWhen": [
+        "Dated events or history; use Timeline or Activity Feed",
+        "A checklist users complete in any order; use Onboarding Step List Item",
+        "Continuous progress; use Progress"
+      ],
       "rtl": {
         "inheritsDirection": true,
         "layout": "Markers, connectors, labels, support copy, and actions follow inherited direction through :dir(rtl) and logical spacing.",
@@ -8577,6 +9074,15 @@
         "xs",
         "comfortable"
       ],
+      "recommendedFor": [
+        "Switching between peer views of the same object, such as Overview, Activity, and Settings",
+        "Local navigation under a Page Header"
+      ],
+      "avoidWhen": [
+        "Sequential steps; use Steps",
+        "Filtering one list by a small set of options; use Segmented Control",
+        "Content readers need to compare side by side"
+      ],
       "features": [
         "Radix keyboard behavior",
         "controlled active index",
@@ -8658,6 +9164,14 @@
       "orientations": [
         "vertical",
         "horizontal"
+      ],
+      "recommendedFor": [
+        "Dated milestones or events in order, such as a contract's history or a project's phases",
+        "Horizontal or vertical sequences with captions and active or finished states"
+      ],
+      "avoidWhen": [
+        "Who-did-what feeds with avatars and actions; use Activity Feed",
+        "Steps of a flow the user is in; use Steps"
       ],
       "rtl": {
         "inheritsDirection": true,
@@ -8762,6 +9276,15 @@
         "subtle",
         "default"
       ],
+      "recommendedFor": [
+        "Labels of work in progress, such as Syncing, Reading file, or Thinking",
+        "Building custom AI or background status surfaces that should move like the rest of the system"
+      ],
+      "avoidWhen": [
+        "Static labels or long paragraphs",
+        "Agent status before the first token; use Thinking State",
+        "Loading placeholders for layout; use Skeleton"
+      ],
       "rtl": {
         "inheritsDirection": true,
         "motion": "The shine sweeps from the reading start to the reading end, so RTL text uses mirrored keyframes."
@@ -8828,6 +9351,15 @@
       "states": [
         "thinking",
         "done"
+      ],
+      "recommendedFor": [
+        "Telling the user an agent is working before its first token arrives",
+        "Short waiting moments in a chat or assistant panel"
+      ],
+      "avoidWhen": [
+        "Showing the agent's reasoning text; use Thinking Reasoning",
+        "Multi-step agent progress; use Task List",
+        "Non-AI loading; use Spinner or Skeleton"
       ],
       "rtl": {
         "inheritsDirection": true,
@@ -8912,6 +9444,14 @@
         "done",
         "open",
         "closed"
+      ],
+      "recommendedFor": [
+        "Showing an agent's reasoning as it arrives, then folding it into a Thought for Ns summary",
+        "Assistant replies where users may want to inspect how an answer was reached"
+      ],
+      "avoidWhen": [
+        "The final answer itself; use Streaming Text",
+        "A simple working indicator; use Thinking State"
       ],
       "rtl": {
         "inheritsDirection": true,
@@ -9007,6 +9547,14 @@
         "streaming",
         "complete"
       ],
+      "recommendedFor": [
+        "An assistant's reply arriving token by token with a caret",
+        "Revealing finished text locally with the useTypewriter hook"
+      ],
+      "avoidWhen": [
+        "Static content that is already complete when the page loads",
+        "Reasoning traces; use Thinking Reasoning"
+      ],
       "features": [
         "caller-driven streaming",
         "local typewriter reveal",
@@ -9094,6 +9642,14 @@
           "description": "Localized accessible names for markers and the source list."
         }
       },
+      "recommendedFor": [
+        "AI or research answers that cite numbered sources inline",
+        "Prose where readers should be able to check each claim against its source"
+      ],
+      "avoidWhen": [
+        "A plain list of links with no prose; use Item or a list",
+        "Footnotes in long documents that need print layout"
+      ],
       "rtl": {
         "inheritsDirection": true,
         "layout": "Chips and list rows use logical margins and gaps; hosts stay LTR and the external arrow mirrors."
@@ -9178,6 +9734,14 @@
           "description": "Glyph order. Stays left-to-right by default so values like 2/5 keep their order inside RTL copy."
         }
       },
+      "recommendedFor": [
+        "Numbers that change while the user watches, such as counters, timers, and progress counts",
+        "KPI values that update live on a dashboard"
+      ],
+      "avoidWhen": [
+        "Numbers that load once and never change",
+        "Long text or non-numeric labels"
+      ],
       "rtl": {
         "inheritsDirection": false,
         "layout": "Digits keep left-to-right order inside RTL copy so separators such as 2/5 stay in reading order."
@@ -9260,6 +9824,14 @@
         "card",
         "well",
         "plain"
+      ],
+      "recommendedFor": [
+        "Showing an agent's plan and progress as pending, active, and done tasks",
+        "Long-running jobs broken into named steps the user can fold away"
+      ],
+      "avoidWhen": [
+        "User-owned to-dos with checkboxes; use Checkbox in a list",
+        "A fixed wizard the user steps through; use Steps"
       ],
       "features": [
         "controlled state",
@@ -9408,6 +9980,14 @@
         "idle",
         "enhancing",
         "enhanced"
+      ],
+      "recommendedFor": [
+        "The prompt composer of an AI chat or agent, with attachments, skills, models, and send",
+        "Notices under the composer, such as turning on notifications or a model being unavailable"
+      ],
+      "avoidWhen": [
+        "Plain multi-line text in a form; use Textarea",
+        "Comment boxes with no AI behavior; use Textarea with a Button"
       ],
       "rtl": {
         "inheritsDirection": true,
@@ -9592,6 +10172,14 @@
           "description": "Localized navigation, countdown, and helper copy for the card that uses them."
         }
       },
+      "recommendedFor": [
+        "Pausing an agent for a human decision: answering questions, approving a command, or approving a plan",
+        "Custom human-in-the-loop decisions built on ApprovalFrame"
+      ],
+      "avoidWhen": [
+        "Confirming a user's own destructive action; use Alert Dialog",
+        "Informational agent messages with no decision; use Alert or plain text"
+      ],
       "rtl": {
         "inheritsDirection": true,
         "layout": "Header, options, and actions use logical alignment; the command block and paths stay LTR while the submit arrow mirrors."

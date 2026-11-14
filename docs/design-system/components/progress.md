@@ -4,6 +4,23 @@ Progress is a read-only progress meter for upload, setup, usage, and completion 
 
 The implementation follows the Figma progress components at `Design system 3.0 Copy / Progress` (`177:7992`) and `Progress Label` (`177:8141`).
 
+<!-- usage-guidance:start -->
+## When to use
+
+Generated from `recommendedFor` and `avoidWhen` in the component's registry contract.
+
+### Use it for
+
+- Showing how far a task has run, such as an upload, import, or profile completion
+- Read-only meters with a label, value, and helper text
+
+### Avoid
+
+- Work with no known end; use Spinner or Skeleton
+- Values the user can change; use Slider
+- Steps of a flow; use Steps
+<!-- usage-guidance:end -->
+
 ## API
 
 ```tsx

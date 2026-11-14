@@ -2,6 +2,22 @@
 
 Empty State is a reusable result-state composition for no-results, first-run, or cleared workflow moments. It uses a neutral tokenized icon halo, 17px semibold title text, 15px regular supporting copy, and optional Banhaten Button actions.
 
+<!-- usage-guidance:start -->
+## When to use
+
+Generated from `recommendedFor` and `avoidWhen` in the component's registry contract.
+
+### Use it for
+
+- Lists, tables, and pages with no data yet, explaining why and offering the first action
+- Searches and filters that return no results
+
+### Avoid
+
+- Loading content; use Skeleton or Spinner
+- Errors that need attention; use Alert
+<!-- usage-guidance:end -->
+
 ## API
 
 ```tsx

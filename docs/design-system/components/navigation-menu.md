@@ -2,6 +2,23 @@
 
 Navigation Menu wraps Radix NavigationMenu for top navigation with trigger, content, link, viewport, and indicator parts.
 
+<!-- usage-guidance:start -->
+## When to use
+
+Generated from `recommendedFor` and `avoidWhen` in the component's registry contract.
+
+### Use it for
+
+- Top navigation of marketing, docs, and public sites with dropdown link panels
+- A small set of top-level destinations with rich submenus
+
+### Avoid
+
+- Workspace app navigation; use Sidebar
+- Action menus; use Menu
+- Desktop-style application commands; use Menubar
+<!-- usage-guidance:end -->
+
 ## API
 
 ```tsx

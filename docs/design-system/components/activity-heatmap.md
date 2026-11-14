@@ -2,6 +2,22 @@
 
 `ActivityHeatmap` visualizes activity as seven-day week columns with five intensity levels. It is domain-neutral: contribution totals, period controls, headings, and product-specific copy belong to the surrounding composition.
 
+<!-- usage-guidance:start -->
+## When to use
+
+Generated from `recommendedFor` and `avoidWhen` in the component's registry contract.
+
+### Use it for
+
+- Daily activity across weeks or months, such as attendance, commits, or check-ins
+- Spotting streaks and gaps at a glance
+
+### Avoid
+
+- Exact daily values readers must compare; use Chart or Table
+- Fewer than a few weeks of data; use a bar chart
+<!-- usage-guidance:end -->
+
 ## API
 
 ```tsx

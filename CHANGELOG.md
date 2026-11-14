@@ -6,6 +6,8 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 
 ### Added
 
+- Every component now says when to use it and when not to. All 78 registry contracts fill `recommendedFor` and `avoidWhen` (69 were empty). Avoid entries name the better component, such as "Removable or selectable values; use Tag". The two lists lead each playground page as a When to use section, and each markdown page as a generated `## When to use` block that `banhaten docs` prints too. `docs:check` and the docs-consistency e2e now require both lists.
+
 - `Progress` takes a `tone`: `default`, `green`, `golden`, `amber`, `red`, `purple`, `sky` or `neutral`, the eight fills of the Figma progress line. It also exports `progressFillVariants` and the `ProgressTone` type.
 - Button's `variant="link"` takes three new props for the Figma Link Button. `inline` drops the button box: 20, 24 or 28px tall (sm, default, lg), no padding, a 2px gap before an optional chevron, and an underline on hover (`--bh-button-link-*` tokens). `linkStyle` is `primary`, `neutral`, `danger` or `white`. `underline` keeps the line at rest. The `ButtonLinkStyle` type is exported.
 - `CommandItem` takes `icon` (a 32px tile), `description` (a second line) and `shortcut`. `CommandInput` takes `shortcut`, shown as a key chip at the end of the search row.

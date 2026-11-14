@@ -2,6 +2,21 @@
 
 Catalog Components is an expanded-tier showcase bundle for catalog-style product pages. It brings together breadcrumbs, catalog-only dividers, catalog tag previews, file upload states, and table previews.
 
+<!-- usage-guidance:start -->
+## When to use
+
+Generated from `recommendedFor` and `avoidWhen` in the component's registry contract.
+
+### Use it for
+
+- Reviewing catalog previews of breadcrumbs, dividers, tags, file upload states, and tables together
+- Visual QA of the expanded catalog in one place
+
+### Avoid
+
+- Building product screens; install the individual components instead, such as Breadcrumbs, Divider, Tag, File Upload, and Table
+<!-- usage-guidance:end -->
+
 ## API
 
 ```tsx

@@ -2,6 +2,23 @@
 
 Toolbar is the token-built implementation of the Figma `Filter Toolbar` component set. It supports eight filter/action layouts, desktop and mobile wrapping, inherited LTR/RTL direction, and layout-group semantics that preserve each control's native Tab and arrow-key behavior.
 
+<!-- usage-guidance:start -->
+## When to use
+
+Generated from `recommendedFor` and `avoidWhen` in the component's registry contract.
+
+### Use it for
+
+- Search, filter, selection, and results actions that share one horizontal or wrapping surface
+- Application recipes that need a single semantic control density
+
+### Avoid
+
+- Using ToolbarSelect as a complete select menu without application behavior
+- Applying unrelated custom heights or padding to individual toolbar children
+- Using role="toolbar" without application-owned roving focus and arrow-key behavior
+<!-- usage-guidance:end -->
+
 ## Install
 
 ```bash

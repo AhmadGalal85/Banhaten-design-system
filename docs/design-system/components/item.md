@@ -2,6 +2,23 @@
 
 Item is Banhaten’s composable row primitive for lists, settings, search results, files, and compact summaries. It keeps media, copy, and actions on one logical layout contract without embedding product behavior or placeholder content.
 
+<!-- usage-guidance:start -->
+## When to use
+
+Generated from `recommendedFor` and `avoidWhen` in the component's registry contract.
+
+### Use it for
+
+- Rows in lists, settings pages, and pickers with media, title, description, and actions
+- Grouped lists with separators inside cards or panels
+
+### Avoid
+
+- Records compared across many columns; use Table
+- Action lists behind a trigger; use Menu
+- Navigation in the app shell; use Sidebar
+<!-- usage-guidance:end -->
+
 ## API
 
 ```tsx

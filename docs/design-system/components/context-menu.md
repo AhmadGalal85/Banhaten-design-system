@@ -2,6 +2,22 @@
 
 Context Menu wraps Radix ContextMenu for right-click actions with labels, separators, submenus, checkboxes, radios, and shortcuts.
 
+<!-- usage-guidance:start -->
+## When to use
+
+Generated from `recommendedFor` and `avoidWhen` in the component's registry contract.
+
+### Use it for
+
+- Right-click or long-press actions on rows, files, canvas items, and editor content
+- Power-user shortcuts that repeat actions already available elsewhere
+
+### Avoid
+
+- Actions that exist nowhere else; touch and keyboard users may never find them
+- A visible more-actions button; use Menu
+<!-- usage-guidance:end -->
+
 ## API
 
 ```tsx

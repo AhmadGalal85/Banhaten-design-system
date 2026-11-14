@@ -4,6 +4,22 @@
 
 Figma reference: `OnboardingStepListItem`, node `587:27227`.
 
+<!-- usage-guidance:start -->
+## When to use
+
+Generated from `recommendedFor` and `avoidWhen` in the component's registry contract.
+
+### Use it for
+
+- Setup checklists where users see finished, current, and upcoming tasks
+- Getting-started panels in a sidebar or dashboard
+
+### Avoid
+
+- A linear wizard inside one form; use Steps
+- Agent work progress; use Task List
+<!-- usage-guidance:end -->
+
 ## Variants
 
 The Figma component defines these variants:

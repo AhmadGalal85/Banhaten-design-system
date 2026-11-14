@@ -2,6 +2,23 @@
 
 Carousel is an Embla-backed carousel with content, item, previous, and next controls.
 
+<!-- usage-guidance:start -->
+## When to use
+
+Generated from `recommendedFor` and `avoidWhen` in the component's registry contract.
+
+### Use it for
+
+- A row of comparable cards or images browsed one view at a time, such as onboarding tips or featured items
+- Media galleries where space is limited
+
+### Avoid
+
+- Content every user must see; carousel slides after the first are often missed
+- Long lists or search results; use a grid, Table, or Pagination
+- Step-by-step flows; use Steps
+<!-- usage-guidance:end -->
+
 ## API
 
 ```tsx

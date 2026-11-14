@@ -2,6 +2,22 @@
 
 Social Button is the sign-in action primitive for supported identity providers. It includes Figma-matched platform styling, solid and outlined variants, icon-only mode, native focus-visible styling, RTL layout, and explicit localized messages.
 
+<!-- usage-guidance:start -->
+## When to use
+
+Generated from `recommendedFor` and `avoidWhen` in the component's registry contract.
+
+### Use it for
+
+- Sign-in and sign-up with third-party identity providers such as Google, Apple, or Microsoft
+- Linking an external account from settings
+
+### Avoid
+
+- Sharing to social networks or generic brand actions; use Button with an icon
+- The primary product action on a page; use Button
+<!-- usage-guidance:end -->
+
 ## API
 
 ```tsx

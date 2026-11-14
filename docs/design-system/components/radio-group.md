@@ -2,6 +2,23 @@
 
 Radio Group is the native-input single-choice primitive. It includes `Radio`, `RadioField`, `RadioGroup`, and `RadioGroupItem` for grouped labels, descriptions, errors, disabled state, controlled or uncontrolled values, and horizontal or vertical layout.
 
+<!-- usage-guidance:start -->
+## When to use
+
+Generated from `recommendedFor` and `avoidWhen` in the component's registry contract.
+
+### Use it for
+
+- Choosing exactly one option from two to about seven visible choices
+- Form choices where every option should be read before deciding
+
+### Avoid
+
+- Long option lists; use Select or Autocomplete
+- Multiple selections; use Checkbox
+- Choices that apply immediately in a toolbar; use Segmented Control
+<!-- usage-guidance:end -->
+
 ## API
 
 ```tsx

@@ -30,6 +30,14 @@
     "active",
     "disabled"
   ],
+  "recommendedFor": [
+    "A single choice between options that need a title, description, icon, or price, such as plans or delivery methods",
+    "Onboarding and setup steps with a few rich options"
+  ],
+  "avoidWhen": [
+    "Short one-word options; use Radio Group or Segmented Control",
+    "Multiple selections; use the checkbox card from Checkbox"
+  ],
   "rtl": {
     "inheritsDirection": false,
     "layout": "Uses the explicit Figma RTL physical order while text nodes use RTL direction and right alignment.",

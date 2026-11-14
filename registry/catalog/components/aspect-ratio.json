@@ -14,6 +14,14 @@
       ]
     }
   ],
+  "recommendedFor": [
+    "Images, video, maps, and screenshots that must keep a fixed shape while the layout resizes",
+    "Media slots inside Card, Carousel, and preview grids"
+  ],
+  "avoidWhen": [
+    "Text content whose height should follow its length",
+    "Charts that size themselves; use Chart with its responsive container"
+  ],
   "features": [
     "fixed media ratios",
     "preview surfaces",

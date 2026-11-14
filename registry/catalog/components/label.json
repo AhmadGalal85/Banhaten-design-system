@@ -21,6 +21,14 @@
     "subtle",
     "danger"
   ],
+  "recommendedFor": [
+    "Naming a form control, with required or optional markers",
+    "Custom controls that need a programmatic label"
+  ],
+  "avoidWhen": [
+    "Full form rows with descriptions and errors; use Field",
+    "Headings or body copy that do not name a control"
+  ],
   "features": [
     "required marker",
     "optional text",

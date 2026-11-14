@@ -29,6 +29,14 @@
       "description": "Glyph order. Stays left-to-right by default so values like 2/5 keep their order inside RTL copy."
     }
   },
+  "recommendedFor": [
+    "Numbers that change while the user watches, such as counters, timers, and progress counts",
+    "KPI values that update live on a dashboard"
+  ],
+  "avoidWhen": [
+    "Numbers that load once and never change",
+    "Long text or non-numeric labels"
+  ],
   "rtl": {
     "inheritsDirection": false,
     "layout": "Digits keep left-to-right order inside RTL copy so separators such as 2/5 stay in reading order."

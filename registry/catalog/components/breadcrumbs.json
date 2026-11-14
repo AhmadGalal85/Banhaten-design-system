@@ -21,6 +21,15 @@
     "md",
     "sm"
   ],
+  "recommendedFor": [
+    "Showing where a page sits in a hierarchy of two or more levels and linking back up",
+    "Record detail pages reached from a list"
+  ],
+  "avoidWhen": [
+    "Flat apps with one level of pages",
+    "Progress through a flow; use Steps",
+    "The only navigation on a page"
+  ],
   "features": [
     "overflow item: a 24x20 \"...\" chip with the overflow label kept for screen readers",
     "avatar item: BreadcrumbItem.avatar renders a round 20px avatar before the label"

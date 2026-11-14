@@ -33,6 +33,14 @@
     "error",
     "disabled"
   ],
+  "recommendedFor": [
+    "One-time codes from SMS, email, or an authenticator app",
+    "Short fixed-length codes that benefit from paste and per-slot entry"
+  ],
+  "avoidWhen": [
+    "Passwords or variable-length secrets; use Input with type password",
+    "Long codes such as license keys; use Input"
+  ],
   "features": [
     "controlled value",
     "uncontrolled value",

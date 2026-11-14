@@ -2,6 +2,23 @@
 
 Menubar wraps Radix Menubar for application-style top menus.
 
+<!-- usage-guidance:start -->
+## When to use
+
+Generated from `recommendedFor` and `avoidWhen` in the component's registry contract.
+
+### Use it for
+
+- Desktop-style application menus such as File, Edit, and View in editors and tools
+- Many commands grouped under a persistent row of top-level menus
+
+### Avoid
+
+- Website or workspace navigation; use Navigation Menu or Sidebar
+- A single overflow of actions; use Menu
+- Mobile layouts where a horizontal menu row does not fit
+<!-- usage-guidance:end -->
+
 ## API
 
 ```tsx

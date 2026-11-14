@@ -1,6 +1,7 @@
 /// <reference types="vite/client" />
 
 import * as React from "react"
+import { CheckIcon, XIcon } from "lucide-react"
 
 import registryIndex from "../../../../registry/index.json"
 import componentContract from "../../../../registry/component-contract.json"
@@ -35,6 +36,8 @@ type RegistryComponent = RegistryExportComponent & {
   props?: Record<string, RegistryComponentProp>
   registryDependencies?: string[]
   rtl?: Record<string, string | boolean>
+  recommendedFor?: string[]
+  avoidWhen?: string[]
   status?: string
   supportedExports: RegistrySupportedExportModule[]
   [key: string]: unknown
@@ -51,6 +54,7 @@ type RegistryIndex = {
 }
 
 type RegistryDocsSectionKey =
+  | "guidance"
   | "preview"
   | "installation"
   | "usage"
@@ -125,6 +129,10 @@ export function RegistryComponentDocs({
   return (
     <div data-registry-component-docs={componentId}>
       {showNav && <DocsAnchorNav items={navItems} />}
+
+      {!omittedSections.has("guidance") && (
+        <RegistryUsageGuidance componentId={componentId} />
+      )}
 
       {!omittedSections.has("preview") && (
         <DocsSection
@@ -391,8 +399,71 @@ function RegistryPillList({
   )
 }
 
+/**
+ * The contract's recommendedFor and avoidWhen, shown first on every component
+ * page. The markdown docs and `banhaten docs` read the same two fields.
+ */
+export function RegistryUsageGuidance({ componentId }: { componentId: string }) {
+  const component = getRegistryComponent(componentId)
+  const recommended = component?.recommendedFor ?? []
+  const avoid = component?.avoidWhen ?? []
+
+  if (!component || (recommended.length === 0 && avoid.length === 0)) {
+    return null
+  }
+
+  const title = getComponentTitle(componentId)
+
+  return (
+    <DocsSection
+      id={`${componentId}-when-to-use`}
+      title="When to use"
+      description={`Where ${title} fits, and where another component does the job better. Coding agents read the same rules through banhaten docs ${componentId}.`}
+    >
+      <div className="grid gap-4 md:grid-cols-2" data-usage-guidance={componentId}>
+        <UsageGuidanceList items={recommended} kind="use" title="Use it for" />
+        <UsageGuidanceList items={avoid} kind="avoid" title="Avoid" />
+      </div>
+    </DocsSection>
+  )
+}
+
+function UsageGuidanceList({
+  items,
+  kind,
+  title,
+}: {
+  items: string[]
+  kind: "use" | "avoid"
+  title: string
+}) {
+  const Icon = kind === "use" ? CheckIcon : XIcon
+  const iconClassName =
+    kind === "use"
+      ? "text-[var(--bh-content-success-default)]"
+      : "text-[var(--bh-content-danger-default)]"
+
+  return (
+    <div
+      className="rounded-lg border border-border bg-background p-5"
+      data-usage-guidance-list={kind}
+    >
+      <h3 className="text-sm font-semibold text-foreground">{title}</h3>
+      <ul className="mt-3 grid gap-2.5">
+        {items.map((item) => (
+          <li key={item} className="flex gap-2.5 text-sm text-muted-foreground">
+            <Icon aria-hidden="true" className={`mt-0.5 size-4 shrink-0 ${iconClassName}`} />
+            <span>{item}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
 function getDocsNavItems(componentId: string): DocsAnchorNavItem[] {
   return [
+    { label: "When to use", href: `#${componentId}-when-to-use` },
     { label: "Preview", href: `#${componentId}-preview` },
     { label: "Installation", href: `#${componentId}-installation` },
     { label: "Usage", href: `#${componentId}-usage` },

@@ -4,6 +4,22 @@ Page headers introduce a page or section with optional hierarchy, title metadata
 
 Figma reference: `Page Header`, node `1154:2816` in `Design system 3.0 Copy`.
 
+<!-- usage-guidance:start -->
+## When to use
+
+Generated from `recommendedFor` and `avoidWhen` in the component's registry contract.
+
+### Use it for
+
+- The top of a page with its title, breadcrumbs, description, metadata, and primary actions
+- Pages that switch views through local tabs under the title
+
+### Avoid
+
+- The workspace bar above every page; use App Header
+- Section headings inside a page; use plain headings
+<!-- usage-guidance:end -->
+
 ## API
 
 ```tsx

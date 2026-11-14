@@ -10,6 +10,23 @@ Use `CardSurface` when a product-specific composition needs the owned Banhaten c
 </CardSurface>
 ```
 
+<!-- usage-guidance:start -->
+## When to use
+
+Generated from `recommendedFor` and `avoidWhen` in the component's registry contract.
+
+### Use it for
+
+- One self-contained item, such as an article, product, or plan, with media, copy, and actions
+- Grids and carousels of comparable items
+
+### Avoid
+
+- Dense rows of records; use Table or Item
+- Wrapping a whole page section just for a border; use layout and Divider
+- Nesting cards inside cards
+<!-- usage-guidance:end -->
+
 ## Install
 
 ```bash

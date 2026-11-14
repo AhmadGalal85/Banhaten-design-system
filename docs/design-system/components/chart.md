@@ -2,6 +2,23 @@
 
 Eight ECharts families and 18 ready-made blocks adapted from [EvilCharts](https://evilcharts.com/docs/echarts/area-chart/blocks), using Banhaten tokens throughout. Existing Recharts wrappers remain compatible.
 
+<!-- usage-guidance:start -->
+## When to use
+
+Generated from `recommendedFor` and `avoidWhen` in the component's registry contract.
+
+### Use it for
+
+- Trends, comparisons, and parts of a whole across five or more values
+- Dashboard blocks that need token colors, tooltips, and legends that follow the theme
+
+### Avoid
+
+- One or two numbers; show them as text or with Rolling Count
+- Exact values readers must look up; use Table
+- Daily activity over weeks; use Activity Heatmap
+<!-- usage-guidance:end -->
+
 ## Install
 
 ```bash

@@ -37,6 +37,14 @@
     "default",
     "error"
   ],
+  "recommendedFor": [
+    "Inputs with a fixed prefix or suffix such as https://, a currency, or a unit",
+    "An input with an attached inline action, such as copy, reveal, or send"
+  ],
+  "avoidWhen": [
+    "A plain text field with an icon; use Input with leadingIcon or trailingIcon",
+    "Combining two editable fields in one shell; use two Fields"
+  ],
   "rtl": {
     "inheritsDirection": true,
     "spacing": "Add-ons and input segments use logical borders and inherited direction.",

@@ -2,6 +2,23 @@
 
 Skeleton is the token-built loading placeholder system for pending content. It includes a small primitive plus composed text, avatar, button, input, card, list, table, and form placeholders.
 
+<!-- usage-guidance:start -->
+## When to use
+
+Generated from `recommendedFor` and `avoidWhen` in the component's registry contract.
+
+### Use it for
+
+- Placeholders that match the shape of content while it loads, such as cards, lists, tables, and forms
+- First loads where the layout is known in advance
+
+### Avoid
+
+- Short actions such as saving a button; use Spinner
+- Work with known progress; use Progress
+- Content that has failed to load; use Empty State or Alert
+<!-- usage-guidance:end -->
+
 ## API
 
 ```tsx

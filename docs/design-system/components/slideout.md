@@ -4,6 +4,21 @@
 
 Figma reference: `Slideout`, node `256:19065`.
 
+<!-- usage-guidance:start -->
+## When to use
+
+Generated from `recommendedFor` and `avoidWhen` in the component's registry contract.
+
+### Use it for
+
+- Designing and previewing side panel layouts with header, body, and footer actions at desktop and mobile sizes
+- Static or embedded panels that are already part of the page layout
+
+### Avoid
+
+- Panels that open over the page and trap focus; use Sheet or Modal
+<!-- usage-guidance:end -->
+
 ## Examples
 
 The local implementation includes these Figma slot-content examples:

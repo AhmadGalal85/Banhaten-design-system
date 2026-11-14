@@ -57,6 +57,15 @@
     "center-left",
     "none"
   ],
+  "recommendedFor": [
+    "Naming icon-only buttons and showing their keyboard shortcut",
+    "A short hint about a truncated label or an unfamiliar control"
+  ],
+  "avoidWhen": [
+    "Content with links, buttons, or more than a sentence; use Popover or Hover Card",
+    "Information users need before they act, such as errors or requirements; show it inline",
+    "Touch-first surfaces where hover does not exist"
+  ],
   "rtl": {
     "inheritsDirection": true,
     "spacing": "Uses inherited direction with flex layout so label/shortcut and text/close order mirror naturally.",

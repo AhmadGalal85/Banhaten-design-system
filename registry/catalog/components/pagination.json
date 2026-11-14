@@ -28,6 +28,15 @@
     "soft",
     "ghost"
   ],
+  "recommendedFor": [
+    "Moving through long tables, lists, and search results one page at a time",
+    "Showing the current range and total, such as 21 to 40 of 312"
+  ],
+  "avoidWhen": [
+    "Short lists that fit on one screen",
+    "Feeds read continuously; load more on scroll instead",
+    "Steps of a flow; use Steps"
+  ],
   "rtl": {
     "inheritsDirection": true,
     "messages": "Direction does not select language. English defaults are stable; pass messages for Arabic, Hebrew, Persian, Urdu, or another locale.",

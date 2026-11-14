@@ -4,6 +4,22 @@ Segmented Control presents a small set of related choices on one connected, cont
 
 Use Select or Radio Group when labels are long or the option set is large. Use Button Group when the items are actions rather than values.
 
+<!-- usage-guidance:start -->
+## When to use
+
+Generated from `recommendedFor` and `avoidWhen` in the component's registry contract.
+
+### Use it for
+
+- Small mutually exclusive view, density, period, or display choices
+- Compact numeric choices with an optional visible label segment
+
+### Avoid
+
+- Long option labels or large option sets; use Select or Radio Group
+- Unrelated actions that do not represent one value
+<!-- usage-guidance:end -->
+
 ## API
 
 Give the group an accessible name, give every item a stable value, and use `SegmentedControlLabel` only for non-interactive context.

@@ -34,6 +34,15 @@
     "start",
     "end"
   ],
+  "recommendedFor": [
+    "Selecting any number of options from a list, including none",
+    "A single opt-in or agreement that applies when the form is submitted",
+    "Row selection in tables and lists"
+  ],
+  "avoidWhen": [
+    "Choosing exactly one option; use Radio Group",
+    "A setting that applies immediately; use Toggle"
+  ],
   "rtl": {
     "inheritsDirection": true,
     "controlPlacement": "The card uses start/end control placement so the checkbox mirrors correctly in RTL.",

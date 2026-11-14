@@ -4,6 +4,22 @@
 
 Figma reference: `File upload`, node `254:3195`.
 
+<!-- usage-guidance:start -->
+## When to use
+
+Generated from `recommendedFor` and `avoidWhen` in the component's registry contract.
+
+### Use it for
+
+- Attaching documents or images by drag and drop or browsing, with per-file progress and errors
+- Forms that need several files queued before submit
+
+### Avoid
+
+- Changing a profile photo with a single click; use Avatar with an action
+- Attaching files to an AI prompt; use Agent Input
+<!-- usage-guidance:end -->
+
 ## Variants
 
 The Figma component defines these top-level variants:

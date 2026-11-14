@@ -2,6 +2,23 @@
 
 Sheet is a Radix Dialog-based side or edge panel for contextual workflows that need more room than a popover but less interruption than a full modal. It supports logical `start` and `end` sides for RTL, plus top and bottom placements.
 
+<!-- usage-guidance:start -->
+## When to use
+
+Generated from `recommendedFor` and `avoidWhen` in the component's registry contract.
+
+### Use it for
+
+- Editing or inspecting a record beside the page without leaving it
+- Filters, settings, and navigation panels that slide in from an edge, including mobile menus
+
+### Avoid
+
+- Short confirmations; use Alert Dialog
+- Centered tasks that need full attention; use Modal
+- Panels that should stay open as part of the layout; use Resizable or a page region
+<!-- usage-guidance:end -->
+
 ## API
 
 ```tsx

@@ -4,6 +4,23 @@ Autocomplete is a searchable combobox field for choosing one or many known optio
 
 The implementation is intentionally composed from existing Banhaten primitives: `Input` owns the field surface, `SelectMenu` and `SelectMenuItem` own the result list, and `Tag` owns selected multi-value chips. The component adds filtering, selected-value state, keyboard navigation, ARIA combobox wiring, and controlled or uncontrolled APIs.
 
+<!-- usage-guidance:start -->
+## When to use
+
+Generated from `recommendedFor` and `avoidWhen` in the component's registry contract.
+
+### Use it for
+
+- Picking one or several values from a large or searchable list, such as people, cities, or skills
+- Multiple selection shown as removable tags
+
+### Avoid
+
+- Short option lists; use Select
+- Free-form text with no fixed options; use Input
+- Running commands or jumping to pages; use Command
+<!-- usage-guidance:end -->
+
 ## API
 
 ```tsx

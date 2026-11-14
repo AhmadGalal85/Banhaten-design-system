@@ -4,6 +4,22 @@ Dividers, also called separators, separate related content without creating a ne
 
 Figma reference: `Divider`, node `165:3111`.
 
+<!-- usage-guidance:start -->
+## When to use
+
+Generated from `recommendedFor` and `avoidWhen` in the component's registry contract.
+
+### Use it for
+
+- Separating groups of related content within a card, menu, or panel
+- A labeled break or inline action between two groups through ContentDivider
+
+### Avoid
+
+- Spacing that layout gap alone can express
+- Separating every row of a list or table; use the row borders of Table or Item
+<!-- usage-guidance:end -->
+
 ## Variants
 
 The component defines these variants:

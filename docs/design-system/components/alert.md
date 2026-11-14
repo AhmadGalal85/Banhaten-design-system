@@ -4,6 +4,23 @@
 
 Figma reference: `Design system 3.0 Copy / Alert`, node `158:4645`.
 
+<!-- usage-guidance:start -->
+## When to use
+
+Generated from `recommendedFor` and `avoidWhen` in the component's registry contract.
+
+### Use it for
+
+- Contextual messages inside a page or form section, such as a warning about unsaved data or a failed sync
+- Status feedback that stays until it is resolved or dismissed
+
+### Avoid
+
+- Site-wide or product-wide announcements; use Banner
+- Brief confirmations after an action; use Toast
+- Field-level validation; use Field errors
+<!-- usage-guidance:end -->
+
 ## Variants
 
 The implementation covers the Alert matrix from Figma:

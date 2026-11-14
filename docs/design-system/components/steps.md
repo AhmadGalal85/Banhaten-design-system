@@ -2,6 +2,23 @@
 
 Steps show progress through a sequential task. The implementation follows the Figma nodes `HorizontalSteps` (`570:2780`), `VerticalSteps` (`567:76719`), `VerticalStepItem` (`567:5342`), and `HorizontalStepItem` (`569:78346`).
 
+<!-- usage-guidance:start -->
+## When to use
+
+Generated from `recommendedFor` and `avoidWhen` in the component's registry contract.
+
+### Use it for
+
+- Multi-step flows such as onboarding, checkout, or a request wizard, showing the current step
+- Progress through a fixed sequence of stages
+
+### Avoid
+
+- Dated events or history; use Timeline or Activity Feed
+- A checklist users complete in any order; use Onboarding Step List Item
+- Continuous progress; use Progress
+<!-- usage-guidance:end -->
+
 ## API
 
 ```tsx

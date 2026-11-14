@@ -2,6 +2,23 @@
 
 Popover presents contextual controls, filters, actions, settings, and short help content near a trigger. It supports controlled and uncontrolled state, click, focus, and hover-capable triggers, positioned content, optional arrow, alignment, offsets, sizes, close affordance, and RTL-safe composition.
 
+<!-- usage-guidance:start -->
+## When to use
+
+Generated from `recommendedFor` and `avoidWhen` in the component's registry contract.
+
+### Use it for
+
+- Small interactive panels anchored to a trigger, such as a filter form, color picker, or quick edit
+- Rich help content with a title, description, and actions
+
+### Avoid
+
+- A list of actions; use Menu
+- A one-line hint; use Tooltip
+- Long or multi-step tasks; use Modal or Sheet
+<!-- usage-guidance:end -->
+
 ## API
 
 ```tsx

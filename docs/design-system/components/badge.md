@@ -2,6 +2,23 @@
 
 Badge is a compact status, count, classification, or metadata primitive. It supports light, outline, and solid styles; semantic color families; dot, flag, leading icon, trailing icon, numeric, and split-action compositions; and RTL-safe layout.
 
+<!-- usage-guidance:start -->
+## When to use
+
+Generated from `recommendedFor` and `avoidWhen` in the component's registry contract.
+
+### Use it for
+
+- Short read-only status or metadata such as Active, Draft, or New
+- Counts next to navigation items, tabs, and menu rows
+
+### Avoid
+
+- Removable or selectable values; use Tag
+- Actions; use Button
+- Messages longer than two or three words; use Alert or Banner
+<!-- usage-guidance:end -->
+
 ## API
 
 ```tsx

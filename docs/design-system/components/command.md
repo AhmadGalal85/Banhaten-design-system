@@ -2,6 +2,23 @@
 
 Command is a cmdk-backed command menu with search input, grouped results, keyboard navigation, shortcuts, separators, and empty state.
 
+<!-- usage-guidance:start -->
+## When to use
+
+Generated from `recommendedFor` and `avoidWhen` in the component's registry contract.
+
+### Use it for
+
+- A searchable command palette opened with Mod+K to run actions or jump anywhere
+- Large sets of actions or destinations users find by typing
+
+### Avoid
+
+- Picking a form value from a list; use Select or Autocomplete
+- A handful of actions; use Menu
+- The only way to reach a feature; keep visible navigation too
+<!-- usage-guidance:end -->
+
 ## API
 
 ```tsx

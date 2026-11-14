@@ -2,6 +2,22 @@
 
 Input OTP captures one-time passcodes and short verification codes. It reuses the Banhaten Input surface and typography while adding grouped slots, paste distribution, hidden form value, masking, custom length, and RTL-aware keyboard navigation.
 
+<!-- usage-guidance:start -->
+## When to use
+
+Generated from `recommendedFor` and `avoidWhen` in the component's registry contract.
+
+### Use it for
+
+- One-time codes from SMS, email, or an authenticator app
+- Short fixed-length codes that benefit from paste and per-slot entry
+
+### Avoid
+
+- Passwords or variable-length secrets; use Input with type password
+- Long codes such as license keys; use Input
+<!-- usage-guidance:end -->
+
 ## API
 
 ```tsx

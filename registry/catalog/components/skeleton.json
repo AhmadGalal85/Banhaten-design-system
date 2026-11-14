@@ -49,6 +49,15 @@
     "surface",
     "brand"
   ],
+  "recommendedFor": [
+    "Placeholders that match the shape of content while it loads, such as cards, lists, tables, and forms",
+    "First loads where the layout is known in advance"
+  ],
+  "avoidWhen": [
+    "Short actions such as saving a button; use Spinner",
+    "Work with known progress; use Progress",
+    "Content that has failed to load; use Empty State or Alert"
+  ],
   "features": [
     "shimmer animation",
     "reduced motion",

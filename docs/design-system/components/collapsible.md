@@ -2,6 +2,22 @@
 
 Collapsible wraps Radix Collapsible for disclosure sections with Banhaten trigger and content styling.
 
+<!-- usage-guidance:start -->
+## When to use
+
+Generated from `recommendedFor` and `avoidWhen` in the component's registry contract.
+
+### Use it for
+
+- A single show-more region, such as advanced options or extra details
+- Custom disclosure layouts that need an unstyled animated panel
+
+### Avoid
+
+- A stacked set of related sections; use Accordion
+- Switching between peer views; use Tabs
+<!-- usage-guidance:end -->
+
 ## API
 
 ```tsx

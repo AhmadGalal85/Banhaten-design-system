@@ -2,6 +2,22 @@
 
 Aspect Ratio wraps Radix AspectRatio for fixed-format media, screenshots, and preview surfaces.
 
+<!-- usage-guidance:start -->
+## When to use
+
+Generated from `recommendedFor` and `avoidWhen` in the component's registry contract.
+
+### Use it for
+
+- Images, video, maps, and screenshots that must keep a fixed shape while the layout resizes
+- Media slots inside Card, Carousel, and preview grids
+
+### Avoid
+
+- Text content whose height should follow its length
+- Charts that size themselves; use Chart with its responsive container
+<!-- usage-guidance:end -->
+
 ## API
 
 ```tsx

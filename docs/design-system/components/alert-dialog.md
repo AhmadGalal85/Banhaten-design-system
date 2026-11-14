@@ -2,6 +2,23 @@
 
 Alert Dialog is the destructive or consequential confirmation primitive. It is backed by Radix AlertDialog so focus, Escape behavior, outside interaction, and alert-dialog semantics are handled by the correct primitive.
 
+<!-- usage-guidance:start -->
+## When to use
+
+Generated from `recommendedFor` and `avoidWhen` in the component's registry contract.
+
+### Use it for
+
+- Confirming destructive or irreversible actions such as delete, revoke, or discard changes
+- Interruptions that need an explicit choice before work can continue
+
+### Avoid
+
+- Forms or multi-field tasks; use Modal
+- Routine actions that can be undone; act immediately and offer undo through Toast
+- Information with no decision to make; use Alert or Toast
+<!-- usage-guidance:end -->
+
 ## API
 
 ```tsx

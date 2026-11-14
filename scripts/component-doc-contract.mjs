@@ -10,6 +10,35 @@ const contract = JSON.parse(
 export const capabilityKeys = Object.keys(contract.capabilities)
 export const registryContractStart = "<!-- registry-contract:start -->"
 export const registryContractEnd = "<!-- registry-contract:end -->"
+export const usageGuidanceStart = "<!-- usage-guidance:start -->"
+export const usageGuidanceEnd = "<!-- usage-guidance:end -->"
+
+/** The required usage-guidance fields, in the order the docs show them. */
+export const usageGuidanceKeys = ["recommendedFor", "avoidWhen"]
+
+/**
+ * The "When to use" section rendered from the contract's `recommendedFor`
+ * and `avoidWhen`. It is the first section of every component page so readers
+ * and agents meet the fit rules before the API.
+ */
+export function usageGuidanceBlock(component) {
+  const list = (items = []) => items.map((item) => `- ${item}`)
+  return [
+    usageGuidanceStart,
+    "## When to use",
+    "",
+    "Generated from `recommendedFor` and `avoidWhen` in the component's registry contract.",
+    "",
+    "### Use it for",
+    "",
+    ...list(component.recommendedFor),
+    "",
+    "### Avoid",
+    "",
+    ...list(component.avoidWhen),
+    usageGuidanceEnd,
+  ].join("\n")
+}
 
 export function registryContractBlock(component) {
   const rows = [

@@ -2,6 +2,22 @@
 
 `RollingCount` shows tabular figures where each changed character rolls into place like an odometer: the old glyph slides out as the new one slides in, up when a digit grows and down when it shrinks, with 9 to 0 continuing upward. Task List uses it for its progress counter and Approval Card for its step badge and countdown seconds.
 
+<!-- usage-guidance:start -->
+## When to use
+
+Generated from `recommendedFor` and `avoidWhen` in the component's registry contract.
+
+### Use it for
+
+- Numbers that change while the user watches, such as counters, timers, and progress counts
+- KPI values that update live on a dashboard
+
+### Avoid
+
+- Numbers that load once and never change
+- Long text or non-numeric labels
+<!-- usage-guidance:end -->
+
 ## API
 
 ```tsx

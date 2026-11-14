@@ -4,6 +4,22 @@
 
 For any other list, compose the parts instead of configuring the tracker: `TaskListRoot` draws the surface, `TaskListHeader` is a static header, `TaskListItems` renders rows, and `TaskListPreview` shows the first rows and folds the rest. [Approval Card](./approval-card.md) builds its plan this way.
 
+<!-- usage-guidance:start -->
+## When to use
+
+Generated from `recommendedFor` and `avoidWhen` in the component's registry contract.
+
+### Use it for
+
+- Showing an agent's plan and progress as pending, active, and done tasks
+- Long-running jobs broken into named steps the user can fold away
+
+### Avoid
+
+- User-owned to-dos with checkboxes; use Checkbox in a list
+- A fixed wizard the user steps through; use Steps
+<!-- usage-guidance:end -->
+
 ## API
 
 ```tsx

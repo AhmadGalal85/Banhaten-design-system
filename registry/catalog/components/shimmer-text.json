@@ -28,6 +28,15 @@
     "subtle",
     "default"
   ],
+  "recommendedFor": [
+    "Labels of work in progress, such as Syncing, Reading file, or Thinking",
+    "Building custom AI or background status surfaces that should move like the rest of the system"
+  ],
+  "avoidWhen": [
+    "Static labels or long paragraphs",
+    "Agent status before the first token; use Thinking State",
+    "Loading placeholders for layout; use Skeleton"
+  ],
   "rtl": {
     "inheritsDirection": true,
     "motion": "The shine sweeps from the reading start to the reading end, so RTL text uses mirrored keyframes."

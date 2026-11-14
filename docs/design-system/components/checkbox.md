@@ -2,6 +2,23 @@
 
 Checkbox is the binary selection primitive for forms, preferences, batch actions, and card-style options. It includes the base Radix checkbox control plus `CheckboxCard` for labeled option rows.
 
+<!-- usage-guidance:start -->
+## When to use
+
+Generated from `recommendedFor` and `avoidWhen` in the component's registry contract.
+
+### Use it for
+
+- Selecting any number of options from a list, including none
+- A single opt-in or agreement that applies when the form is submitted
+- Row selection in tables and lists
+
+### Avoid
+
+- Choosing exactly one option; use Radio Group
+- A setting that applies immediately; use Toggle
+<!-- usage-guidance:end -->
+
 ## API
 
 ```tsx

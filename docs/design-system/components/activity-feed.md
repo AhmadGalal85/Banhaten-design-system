@@ -4,6 +4,22 @@
 
 Figma reference: `Design system 3.0 Copy / ActivityFeed`, component set node `587:19445`.
 
+<!-- usage-guidance:start -->
+## When to use
+
+Generated from `recommendedFor` and `avoidWhen` in the component's registry contract.
+
+### Use it for
+
+- A record's history of who did what and when, such as comments, approvals, and status changes
+- Notification and audit lists with avatars, captions, and actions
+
+### Avoid
+
+- Planned milestones or dated events without people; use Timeline
+- Progress through a flow; use Steps
+<!-- usage-guidance:end -->
+
 ## Variants
 
 The Figma component defines these top-level variants:

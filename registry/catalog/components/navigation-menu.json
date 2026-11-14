@@ -29,6 +29,15 @@
       ]
     }
   ],
+  "recommendedFor": [
+    "Top navigation of marketing, docs, and public sites with dropdown link panels",
+    "A small set of top-level destinations with rich submenus"
+  ],
+  "avoidWhen": [
+    "Workspace app navigation; use Sidebar",
+    "Action menus; use Menu",
+    "Desktop-style application commands; use Menubar"
+  ],
   "features": [
     "top navigation",
     "viewport",

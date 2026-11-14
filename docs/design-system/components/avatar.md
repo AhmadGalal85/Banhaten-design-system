@@ -2,6 +2,22 @@
 
 Avatar represents people, accounts, teams, and system actors. It supports images, initials, icon fallback, circular or rounded forms, status dots, action overlays, stacked groups, group counts, size scale, and RTL-safe overlap.
 
+<!-- usage-guidance:start -->
+## When to use
+
+Generated from `recommendedFor` and `avoidWhen` in the component's registry contract.
+
+### Use it for
+
+- A person, team, or workspace next to their name in lists, tables, menus, and feeds
+- Stacked groups of assignees or participants with an overflow count
+
+### Avoid
+
+- Decorative icons or product logos; use an icon or image directly
+- The only way to identify someone; pair it with a visible or accessible name
+<!-- usage-guidance:end -->
+
 ## API
 
 ```tsx

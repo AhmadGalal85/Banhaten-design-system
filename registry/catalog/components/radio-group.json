@@ -38,6 +38,15 @@
     "start",
     "end"
   ],
+  "recommendedFor": [
+    "Choosing exactly one option from two to about seven visible choices",
+    "Form choices where every option should be read before deciding"
+  ],
+  "avoidWhen": [
+    "Long option lists; use Select or Autocomplete",
+    "Multiple selections; use Checkbox",
+    "Choices that apply immediately in a toolbar; use Segmented Control"
+  ],
   "rtl": {
     "inheritsDirection": true,
     "controlPlacement": "RadioField and RadioGroupItem use start/end control placement so the radio mirrors correctly in RTL.",

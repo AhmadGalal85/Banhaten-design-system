@@ -2,6 +2,23 @@
 
 Tabs is a Radix-backed local navigation primitive with underline, segmented, and rounded treatments across size, full-width behavior, controlled state, LTR, and RTL.
 
+<!-- usage-guidance:start -->
+## When to use
+
+Generated from `recommendedFor` and `avoidWhen` in the component's registry contract.
+
+### Use it for
+
+- Switching between peer views of the same object, such as Overview, Activity, and Settings
+- Local navigation under a Page Header
+
+### Avoid
+
+- Sequential steps; use Steps
+- Filtering one list by a small set of options; use Segmented Control
+- Content readers need to compare side by side
+<!-- usage-guidance:end -->
+
 ## API
 
 ```tsx

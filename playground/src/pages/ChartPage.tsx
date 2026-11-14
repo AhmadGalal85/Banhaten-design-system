@@ -4,7 +4,7 @@ import { DataChart } from "@/components/ui/data-chart"
 import type { ChartFamily } from "@/components/ui/chart-options"
 import { ComponentPageHeader } from "./shared/inspector"
 import { DocsAnchorNav, DocsExampleCard, DocsSection } from "./shared/docs"
-import { RegistryComponentDocs } from "./shared/registry-docs"
+import { RegistryComponentDocs, RegistryUsageGuidance } from "./shared/registry-docs"
 import { ChartGallery, ChartBlockGallery } from "./charts/chart-gallery"
 import { ChartControlsGallery } from "./charts/chart-controls-gallery"
 import { chartExamples, chartFamilyLabels } from "./charts/chart-examples"
@@ -61,12 +61,14 @@ export function ChartPage() {
         Adapted from <a href="https://evilcharts.com/docs/echarts/area-chart/blocks" target="_blank" rel="noreferrer">EvilCharts</a>, powered by Apache ECharts. Change the site theme or typography to see every chart follow your tokens. Colored glows are removed. All preview data is illustrative.
       </p>
       <DocsAnchorNav items={[
+        { href: "#chart-when-to-use", label: "When to use" },
         { href: "#chart-directory", label: "Browse charts" },
         { href: "#chart-preview", label: "Preview" },
         { href: "#chart-rtl", label: "RTL" },
         { href: "#chart-installation", label: "Installation" },
         { href: "#chart-api", label: "API reference" },
       ]} />
+      <RegistryUsageGuidance componentId="chart" />
       <DocsSection id="chart-directory" title="Browse charts" description="Choose a chart family for its full collection of examples, or explore ready-made blocks and shared chart components.">
         <ChartDirectory />
       </DocsSection>
@@ -80,7 +82,7 @@ export function ChartPage() {
           <DataChart dir="rtl" label="الإيرادات الشهرية" spec={{ family: "bar", data: [{ name: "يناير", value: 120 }, { name: "فبراير", value: 180 }, { name: "مارس", value: 150 }, { name: "أبريل", value: 220 }], series: [{ key: "value", label: "الإيرادات" }] }} />
         </DocsExampleCard>
       </DocsSection>
-      <RegistryComponentDocs componentId="chart" showNav={false} omitSections={["preview", "examples", "visualReference"]} />
+      <RegistryComponentDocs componentId="chart" showNav={false} omitSections={["guidance", "preview", "examples", "visualReference"]} />
     </section>
   )
 }

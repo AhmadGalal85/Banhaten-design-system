@@ -6,6 +6,22 @@ Compose the prose from `CitationProse` paragraphs and place a `CitationMark` whe
 
 Citation URLs usually come from model output or search results, so only web addresses become links: `http:` and `https:` URLs, relative links included. A source with any other URL, such as `javascript:` or `data:`, gets no chip in the prose and a plain, unlinked row in the source list. This holds on React 18, which still renders `javascript:` links, as well as on React 19.
 
+<!-- usage-guidance:start -->
+## When to use
+
+Generated from `recommendedFor` and `avoidWhen` in the component's registry contract.
+
+### Use it for
+
+- AI or research answers that cite numbered sources inline
+- Prose where readers should be able to check each claim against its source
+
+### Avoid
+
+- A plain list of links with no prose; use Item or a list
+- Footnotes in long documents that need print layout
+<!-- usage-guidance:end -->
+
 ## API
 
 ```tsx

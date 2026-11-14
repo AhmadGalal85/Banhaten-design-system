@@ -6,6 +6,14 @@
     "active",
     "inactive"
   ],
+  "recommendedFor": [
+    "Setup checklists where users see finished, current, and upcoming tasks",
+    "Getting-started panels in a sidebar or dashboard"
+  ],
+  "avoidWhen": [
+    "A linear wizard inside one form; use Steps",
+    "Agent work progress; use Task List"
+  ],
   "rtl": {
     "inheritsDirection": true,
     "layout": "Marker lines and label alignment follow inherited direction through logical CSS and :dir(rtl).",

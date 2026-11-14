@@ -35,6 +35,15 @@
     "default",
     "lg"
   ],
+  "recommendedFor": [
+    "FAQ and help content where readers scan headings and open one or a few answers",
+    "Long settings or detail pages split into named sections that can collapse"
+  ],
+  "avoidWhen": [
+    "Content readers need to compare side by side; use Tabs or a Table",
+    "A single show-more toggle; use Collapsible",
+    "Hiding required form fields or errors the user must see"
+  ],
   "features": [
     "boxed variant (Figma style name; same as cards)",
     "AccordionTrigger icon: leading glyph, with the panel indented under the title",

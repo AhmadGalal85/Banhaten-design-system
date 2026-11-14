@@ -4,6 +4,22 @@
 
 The component renders only what it is given. When your transport streams tokens, pass the text so far and keep `streaming` on until the response ends. To reveal a finished response locally, run it through `useTypewriter`, which returns the revealed part and whether it is still typing.
 
+<!-- usage-guidance:start -->
+## When to use
+
+Generated from `recommendedFor` and `avoidWhen` in the component's registry contract.
+
+### Use it for
+
+- An assistant's reply arriving token by token with a caret
+- Revealing finished text locally with the useTypewriter hook
+
+### Avoid
+
+- Static content that is already complete when the page loads
+- Reasoning traces; use Thinking Reasoning
+<!-- usage-guidance:end -->
+
 ## API
 
 ```tsx

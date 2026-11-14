@@ -20,6 +20,15 @@
       ]
     }
   ],
+  "recommendedFor": [
+    "Previewing a person, link, or record when the pointer rests on it, such as a profile card on a name",
+    "Extra context that is helpful but never required"
+  ],
+  "avoidWhen": [
+    "Content the user must act on; use Popover",
+    "Touch-first surfaces where hover does not exist",
+    "A short label; use Tooltip"
+  ],
   "features": [
     "hover preview",
     "focus preview",

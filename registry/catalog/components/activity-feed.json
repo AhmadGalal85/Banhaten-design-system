@@ -11,6 +11,14 @@
     "with-link",
     "with-actions"
   ],
+  "recommendedFor": [
+    "A record's history of who did what and when, such as comments, approvals, and status changes",
+    "Notification and audit lists with avatars, captions, and actions"
+  ],
+  "avoidWhen": [
+    "Planned milestones or dated events without people; use Timeline",
+    "Progress through a flow; use Steps"
+  ],
   "rtl": {
     "inheritsDirection": true,
     "layout": "The feed and each item inherit direction; marker, copy, timestamps, links, and owned Button actions mirror through logical CSS.",

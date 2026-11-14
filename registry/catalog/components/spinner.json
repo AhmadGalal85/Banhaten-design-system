@@ -18,6 +18,15 @@
     "steady",
     "dynamic"
   ],
+  "recommendedFor": [
+    "Short waits inside a button, row, or small region",
+    "Loading where the result's shape is not known yet"
+  ],
+  "avoidWhen": [
+    "Whole pages or lists with a known layout; use Skeleton",
+    "Long tasks with known progress; use Progress",
+    "AI work before the first token; use Thinking State"
+  ],
   "rtl": {
     "inheritsDirection": true,
     "motion": "Circular loading motion is direction-neutral; no icon or track mirroring is required.",

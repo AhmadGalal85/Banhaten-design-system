@@ -39,6 +39,15 @@
     "md",
     "lg"
   ],
+  "recommendedFor": [
+    "Picking one or several values from a large or searchable list, such as people, cities, or skills",
+    "Multiple selection shown as removable tags"
+  ],
+  "avoidWhen": [
+    "Short option lists; use Select",
+    "Free-form text with no fixed options; use Input",
+    "Running commands or jumping to pages; use Command"
+  ],
   "features": [
     "filtering",
     "keyboard navigation",

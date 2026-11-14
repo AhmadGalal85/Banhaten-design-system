@@ -9,6 +9,22 @@ Figma references:
 - `TimelineVerticalItem`, node `572:6444`
 - `TimelineHorizontalItem`, node `582:4214`
 
+<!-- usage-guidance:start -->
+## When to use
+
+Generated from `recommendedFor` and `avoidWhen` in the component's registry contract.
+
+### Use it for
+
+- Dated milestones or events in order, such as a contract's history or a project's phases
+- Horizontal or vertical sequences with captions and active or finished states
+
+### Avoid
+
+- Who-did-what feeds with avatars and actions; use Activity Feed
+- Steps of a flow the user is in; use Steps
+<!-- usage-guidance:end -->
+
 ## Variants
 
 | Prop | Values |

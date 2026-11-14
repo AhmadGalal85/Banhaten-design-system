@@ -13,6 +13,14 @@
       ]
     }
   ],
+  "recommendedFor": [
+    "Daily activity across weeks or months, such as attendance, commits, or check-ins",
+    "Spotting streaks and gaps at a glance"
+  ],
+  "avoidWhen": [
+    "Exact daily values readers must compare; use Chart or Table",
+    "Fewer than a few weeks of data; use a bar chart"
+  ],
   "files": [
     {
       "source": "components/expanded/activityHeatmap.css",

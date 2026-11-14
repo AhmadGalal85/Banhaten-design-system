@@ -4,6 +4,22 @@ Attribute is a semantic description-list component for key-value information. It
 
 The implementation follows the Figma component at `Design system 3.0 Copy / Attribute Card` (`255:123238`) and uses only existing Banhaten tokens.
 
+<!-- usage-guidance:start -->
+## When to use
+
+Generated from `recommendedFor` and `avoidWhen` in the component's registry contract.
+
+### Use it for
+
+- Key-value details of one record, such as an employee, contract, or invoice
+- Summary cards and side panels that pair labels with rich values, status, or copy actions
+
+### Avoid
+
+- Many records compared on the same fields; use Table
+- Editable values; use Field with the matching input
+<!-- usage-guidance:end -->
+
 ## API
 
 Use `AttributeCard` for the surface, `AttributeHeader` for optional title and description content, `AttributeList` for the `dl`, and `AttributeItem` for each `dt`/`dd` pair.

@@ -40,6 +40,14 @@
       ]
     }
   ],
+  "recommendedFor": [
+    "Right-click or long-press actions on rows, files, canvas items, and editor content",
+    "Power-user shortcuts that repeat actions already available elsewhere"
+  ],
+  "avoidWhen": [
+    "Actions that exist nowhere else; touch and keyboard users may never find them",
+    "A visible more-actions button; use Menu"
+  ],
   "features": [
     "right click trigger",
     "submenus",

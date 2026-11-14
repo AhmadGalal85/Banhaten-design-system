@@ -44,6 +44,15 @@
     "info",
     "neutral"
   ],
+  "recommendedFor": [
+    "Contextual messages inside a page or form section, such as a warning about unsaved data or a failed sync",
+    "Status feedback that stays until it is resolved or dismissed"
+  ],
+  "avoidWhen": [
+    "Site-wide or product-wide announcements; use Banner",
+    "Brief confirmations after an action; use Toast",
+    "Field-level validation; use Field errors"
+  ],
   "rtl": {
     "inheritsDirection": true,
     "messages": "Direction does not select the close-button language. Pass closeLabel or messages explicitly.",

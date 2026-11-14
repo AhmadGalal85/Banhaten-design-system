@@ -59,6 +59,15 @@
     "desktop",
     "mobile"
   ],
+  "recommendedFor": [
+    "One self-contained item, such as an article, product, or plan, with media, copy, and actions",
+    "Grids and carousels of comparable items"
+  ],
+  "avoidWhen": [
+    "Dense rows of records; use Table or Item",
+    "Wrapping a whole page section just for a border; use layout and Divider",
+    "Nesting cards inside cards"
+  ],
   "rtl": {
     "inheritsDirection": true,
     "spacing": "Uses logical direction, text-start behavior, and dir=\"auto\" copy so title, subtitle, description, footer actions, and menu affordance mirror naturally.",

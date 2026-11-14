@@ -4,6 +4,23 @@ Sidebar is the complete Figma-aligned application navigation system. It provides
 
 All sidebar parts render inside `SidebarProvider`. The provider owns controlled or uncontrolled collapse state and supplies the tooltip context used by icon-only menu rows.
 
+<!-- usage-guidance:start -->
+## When to use
+
+Generated from `recommendedFor` and `avoidWhen` in the component's registry contract.
+
+### Use it for
+
+- The primary navigation of a workspace app, with brand, search, menu groups, and the user footer
+- Deep or nested navigation trees that need collapsing to an icon rail
+
+### Avoid
+
+- Public or marketing site navigation; use Navigation Menu
+- In-page section switching; use Tabs
+- Contextual record panels; use Sheet
+<!-- usage-guidance:end -->
+
 ## API
 
 ```tsx

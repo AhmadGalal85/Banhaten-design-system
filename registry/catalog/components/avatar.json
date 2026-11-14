@@ -64,6 +64,14 @@
     "verified",
     "remove"
   ],
+  "recommendedFor": [
+    "A person, team, or workspace next to their name in lists, tables, menus, and feeds",
+    "Stacked groups of assignees or participants with an overflow count"
+  ],
+  "avoidWhen": [
+    "Decorative icons or product logos; use an icon or image directly",
+    "The only way to identify someone; pair it with a visible or accessible name"
+  ],
   "features": [
     "AvatarStatus and AvatarAction follow the parent Avatar size when size is omitted (Figma Bottom 6/8/10/14/14/16/16/20/20 and Top 10/12/14/16/16/18/20/24/24 from 2xs to 4xl); outside an Avatar they default to medium"
   ],

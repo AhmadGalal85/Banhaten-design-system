@@ -58,6 +58,14 @@
     "default",
     "comfortable"
   ],
+  "recommendedFor": [
+    "Key-value details of one record, such as an employee, contract, or invoice",
+    "Summary cards and side panels that pair labels with rich values, status, or copy actions"
+  ],
+  "avoidWhen": [
+    "Many records compared on the same fields; use Table",
+    "Editable values; use Field with the matching input"
+  ],
   "rtl": {
     "inheritsDirection": true,
     "layout": "Uses logical text alignment and inherited direction so label and value columns mirror naturally.",

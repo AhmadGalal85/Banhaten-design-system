@@ -2,6 +2,22 @@
 
 Kbd renders physical keyboard keys. Shortcut renders a compact combined hint for Inputs and constrained action rows, while KbdShortcut renders each physical key on its own surface.
 
+<!-- usage-guidance:start -->
+## When to use
+
+Generated from `recommendedFor` and `avoidWhen` in the component's registry contract.
+
+### Use it for
+
+- Single keyboard keys
+- Multi-key shortcuts rendered as separate, consistently spaced keycaps
+- Compact combined shortcut hints inside inputs and constrained action rows
+
+### Avoid
+
+- Rebuilding shortcut badges locally instead of using Shortcut or KbdShortcut
+<!-- usage-guidance:end -->
+
 ## API
 
 ```tsx

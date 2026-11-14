@@ -2,6 +2,23 @@
 
 Toast provides transient feedback for saves, errors, warnings, background work, and undoable actions. It uses a Sonner-style API with Banhaten token styling, semantic intents, action support, and logical LTR/RTL placement.
 
+<!-- usage-guidance:start -->
+## When to use
+
+Generated from `recommendedFor` and `avoidWhen` in the component's registry contract.
+
+### Use it for
+
+- Brief confirmations after an action, such as Saved or Invite sent, with an optional Undo
+- Background events that finish while the user keeps working
+
+### Avoid
+
+- Errors the user must fix in a form; show them inline with Field
+- Messages that must stay visible; use Alert or Banner
+- Decisions; use Alert Dialog
+<!-- usage-guidance:end -->
+
 ## API
 
 ```tsx

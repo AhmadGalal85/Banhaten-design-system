@@ -15,6 +15,13 @@
     "divider",
     "content-divider"
   ],
+  "recommendedFor": [
+    "Reviewing catalog previews of breadcrumbs, dividers, tags, file upload states, and tables together",
+    "Visual QA of the expanded catalog in one place"
+  ],
+  "avoidWhen": [
+    "Building product screens; install the individual components instead, such as Breadcrumbs, Divider, Tag, File Upload, and Table"
+  ],
   "rtl": {
     "inheritsDirection": true,
     "composition": "The showcase composes the owned Breadcrumbs, Button, Tag, File Upload, and Table components and includes explicit RTL surfaces.",

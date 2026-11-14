@@ -47,6 +47,15 @@
     "sm",
     "lg"
   ],
+  "recommendedFor": [
+    "Short read-only status or metadata such as Active, Draft, or New",
+    "Counts next to navigation items, tabs, and menu rows"
+  ],
+  "avoidWhen": [
+    "Removable or selectable values; use Tag",
+    "Actions; use Button",
+    "Messages longer than two or three words; use Alert or Banner"
+  ],
   "rtl": {
     "inheritsDirection": true,
     "iconPlacement": "Set type=\"leading-icon\" or type=\"trailing-icon\" and use data-icon=\"inline-start\" or data-icon=\"inline-end\". Add splitAction to give a trailing icon its own token-sized compartment.",

@@ -59,6 +59,14 @@
     "well",
     "plain"
   ],
+  "recommendedFor": [
+    "Showing an agent's plan and progress as pending, active, and done tasks",
+    "Long-running jobs broken into named steps the user can fold away"
+  ],
+  "avoidWhen": [
+    "User-owned to-dos with checkboxes; use Checkbox in a list",
+    "A fixed wizard the user steps through; use Steps"
+  ],
   "features": [
     "controlled state",
     "uncontrolled state",

@@ -40,6 +40,15 @@
     "md",
     "lg"
   ],
+  "recommendedFor": [
+    "Rows in lists, settings pages, and pickers with media, title, description, and actions",
+    "Grouped lists with separators inside cards or panels"
+  ],
+  "avoidWhen": [
+    "Records compared across many columns; use Table",
+    "Action lists behind a trigger; use Menu",
+    "Navigation in the app shell; use Sidebar"
+  ],
   "features": [
     "media slot",
     "content slots",

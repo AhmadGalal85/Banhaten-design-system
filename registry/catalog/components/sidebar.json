@@ -185,6 +185,15 @@
     "card footer",
     "comfortable size"
   ],
+  "recommendedFor": [
+    "The primary navigation of a workspace app, with brand, search, menu groups, and the user footer",
+    "Deep or nested navigation trees that need collapsing to an icon rail"
+  ],
+  "avoidWhen": [
+    "Public or marketing site navigation; use Navigation Menu",
+    "In-page section switching; use Tabs",
+    "Contextual record panels; use Sheet"
+  ],
   "features": [
     "280px expanded and 48px collapsed shells",
     "comfortable size with 40px rows, 8px row gap, and body-sm labels",

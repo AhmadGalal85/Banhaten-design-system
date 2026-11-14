@@ -2,6 +2,23 @@
 
 Hover Card wraps Radix HoverCard for rich preview content on hover and focus.
 
+<!-- usage-guidance:start -->
+## When to use
+
+Generated from `recommendedFor` and `avoidWhen` in the component's registry contract.
+
+### Use it for
+
+- Previewing a person, link, or record when the pointer rests on it, such as a profile card on a name
+- Extra context that is helpful but never required
+
+### Avoid
+
+- Content the user must act on; use Popover
+- Touch-first surfaces where hover does not exist
+- A short label; use Tooltip
+<!-- usage-guidance:end -->
+
 ## API
 
 ```tsx

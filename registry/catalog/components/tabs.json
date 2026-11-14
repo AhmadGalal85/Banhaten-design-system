@@ -35,6 +35,15 @@
     "xs",
     "comfortable"
   ],
+  "recommendedFor": [
+    "Switching between peer views of the same object, such as Overview, Activity, and Settings",
+    "Local navigation under a Page Header"
+  ],
+  "avoidWhen": [
+    "Sequential steps; use Steps",
+    "Filtering one list by a small set of options; use Segmented Control",
+    "Content readers need to compare side by side"
+  ],
   "features": [
     "Radix keyboard behavior",
     "controlled active index",

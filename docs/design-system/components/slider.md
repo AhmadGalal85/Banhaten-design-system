@@ -2,6 +2,23 @@
 
 Slider is an accessible value and range control built on Radix Slider. It matches the Figma single-node and double-node slider sets, including text and tooltip indicators above or below the thumb, RTL, tick marks, disabled state, vertical orientation, and the large pill treatment used by the investment savings background.
 
+<!-- usage-guidance:start -->
+## When to use
+
+Generated from `recommendedFor` and `avoidWhen` in the component's registry contract.
+
+### Use it for
+
+- Choosing an approximate value or range on a continuous scale, such as a price range or volume
+- Fixed steps users drag between through SteppedSlider, and compact media scrubbing through Scrubber
+
+### Avoid
+
+- Exact values users need to type; use Input with type number
+- Showing progress that users do not control; use Progress
+- Small sets of named options; use Segmented Control
+<!-- usage-guidance:end -->
+
 ## API
 
 ```tsx

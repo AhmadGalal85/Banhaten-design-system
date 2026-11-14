@@ -21,6 +21,14 @@
       ]
     }
   ],
+  "recommendedFor": [
+    "A single show-more region, such as advanced options or extra details",
+    "Custom disclosure layouts that need an unstyled animated panel"
+  ],
+  "avoidWhen": [
+    "A stacked set of related sections; use Accordion",
+    "Switching between peer views; use Tabs"
+  ],
   "features": [
     "controlled state",
     "uncontrolled state",

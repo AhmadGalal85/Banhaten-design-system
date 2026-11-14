@@ -2,6 +2,23 @@
 
 Scroll Area wraps Radix ScrollArea with tokenized viewport, scrollbar, thumb, and corner styling.
 
+<!-- usage-guidance:start -->
+## When to use
+
+Generated from `recommendedFor` and `avoidWhen` in the component's registry contract.
+
+### Use it for
+
+- Bounded panels, lists, and menus that scroll inside a fixed height with themed scrollbars
+- Side panels and code blocks that should not grow the page
+
+### Avoid
+
+- The main page scroll; let the document scroll
+- Very long lists of thousands of rows; virtualize them inside the area
+- Hiding content that should simply wrap or paginate
+<!-- usage-guidance:end -->
+
 ## API
 
 ```tsx

@@ -14,6 +14,14 @@
     "vertical",
     "horizontal"
   ],
+  "recommendedFor": [
+    "Dated milestones or events in order, such as a contract's history or a project's phases",
+    "Horizontal or vertical sequences with captions and active or finished states"
+  ],
+  "avoidWhen": [
+    "Who-did-what feeds with avatars and actions; use Activity Feed",
+    "Steps of a flow the user is in; use Steps"
+  ],
   "rtl": {
     "inheritsDirection": true,
     "layout": "Marker, connector, date, title, and caption ordering follows inherited direction through :dir(rtl) and logical padding.",

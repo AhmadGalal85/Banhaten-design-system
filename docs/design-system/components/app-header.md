@@ -4,6 +4,23 @@ App Header is the workspace bar above page content in a sidebar shell. It holds 
 
 Use Page Header inside the page for the page title, description, and page actions. Use Toolbar for controls that act on a selection or a document.
 
+<!-- usage-guidance:start -->
+## When to use
+
+Generated from `recommendedFor` and `avoidWhen` in the component's registry contract.
+
+### Use it for
+
+- The bar above page content in a sidebar workspace, holding the location trail, workspace search, notifications, help, or language
+- Product shells that need workspace tools aligned to the page content edge
+
+### Avoid
+
+- Page titles, descriptions, and page actions; use Page Header inside the page
+- Marketing or public site navigation with menus; use Navigation Menu
+- Toolbars that act on a selection or a document; use Toolbar
+<!-- usage-guidance:end -->
+
 ## API
 
 Put Breadcrumbs or a short location label in `AppHeaderStart`, and search and actions in `AppHeaderEnd`. Give the nested Input and every icon-only action an accessible name.

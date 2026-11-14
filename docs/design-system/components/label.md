@@ -2,6 +2,22 @@
 
 Label renders accessible control labels with Banhaten typography, required markers, optional text, tone variants, and RTL-safe copy. It is backed by Radix Label.
 
+<!-- usage-guidance:start -->
+## When to use
+
+Generated from `recommendedFor` and `avoidWhen` in the component's registry contract.
+
+### Use it for
+
+- Naming a form control, with required or optional markers
+- Custom controls that need a programmatic label
+
+### Avoid
+
+- Full form rows with descriptions and errors; use Field
+- Headings or body copy that do not name a control
+<!-- usage-guidance:end -->
+
 ## API
 
 ```tsx

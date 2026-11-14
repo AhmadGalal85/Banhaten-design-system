@@ -3,7 +3,11 @@
 import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
-import { registryContractBlock } from "./component-doc-contract.mjs"
+import {
+  registryContractBlock,
+  usageGuidanceBlock,
+  usageGuidanceKeys,
+} from "./component-doc-contract.mjs"
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const registryPath = path.join(repoRoot, "registry", "index.json")
@@ -59,7 +63,19 @@ for (const componentId of componentIds) {
     }
   }
 
-  const expectedContract = registryContractBlock(registry.components[componentId])
+  const component = registry.components[componentId]
+  for (const key of usageGuidanceKeys) {
+    const values = component[key]
+    if (!Array.isArray(values) || values.filter((value) => String(value).trim()).length === 0) {
+      failures.push(`${componentId}: registry contract needs at least one ${key} entry`)
+    }
+  }
+
+  if (!docSource.includes(usageGuidanceBlock(component))) {
+    failures.push(`${componentId}: ${relativeDocPath} When to use section is missing or stale`)
+  }
+
+  const expectedContract = registryContractBlock(component)
   if (!docSource.includes(expectedContract)) {
     failures.push(`${componentId}: ${relativeDocPath} registry contract is stale`)
   }

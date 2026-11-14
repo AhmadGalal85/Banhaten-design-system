@@ -2,6 +2,23 @@
 
 Input is the text-entry field primitive for forms, filters, search, numeric entry, tags, shortcuts, add-ons, and action-adorned fields. It supports default and soft variants, md/lg sizing, helper and error text, and RTL-safe slot placement.
 
+<!-- usage-guidance:start -->
+## When to use
+
+Generated from `recommendedFor` and `avoidWhen` in the component's registry contract.
+
+### Use it for
+
+- Text, email, URL, number, and other native text-entry controls
+- Search fields composed with a 16px search glyph in the shared 20px icon slot and a compact Shortcut chip
+
+### Avoid
+
+- Calendar date or date-range selection; use DatePicker or DateRangePicker
+- Bounded option selection; use Select or Autocomplete
+- Showing a generic icon by enabling a semantic icon boolean without choosing the icon
+<!-- usage-guidance:end -->
+
 ## API
 
 ```tsx

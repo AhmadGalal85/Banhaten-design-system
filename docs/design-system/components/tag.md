@@ -4,6 +4,23 @@ Tags identify compact metadata, filters, or removable selections.
 
 The implementation follows the Figma component at `Design system 3.0 Copy / Tag` (`188:64712`). It supports every variant in the matrix: `simple`, `dot`, `flag`, `avatar`, and `icon`; `default`, `active`, and `disabled` states with native hover and focus-visible styling; `xs`, `md`, and `lg` sizes; optional close button; LTR and RTL.
 
+<!-- usage-guidance:start -->
+## When to use
+
+Generated from `recommendedFor` and `avoidWhen` in the component's registry contract.
+
+### Use it for
+
+- Values a user picked, such as filters, recipients, or skills, often with a close button
+- Selectable chips in a filter row with default, active, and disabled states
+
+### Avoid
+
+- Read-only status labels; use Badge
+- Primary actions; use Button
+- Single-choice view switches; use Segmented Control
+<!-- usage-guidance:end -->
+
 ## API
 
 ```tsx

@@ -56,6 +56,14 @@
     "open",
     "closed"
   ],
+  "recommendedFor": [
+    "Showing an agent's reasoning as it arrives, then folding it into a Thought for Ns summary",
+    "Assistant replies where users may want to inspect how an answer was reached"
+  ],
+  "avoidWhen": [
+    "The final answer itself; use Streaming Text",
+    "A simple working indicator; use Thinking State"
+  ],
   "rtl": {
     "inheritsDirection": true,
     "layout": "Header, chevron, and sentences use logical alignment; the vertical auto-scroll and fades are direction-neutral."

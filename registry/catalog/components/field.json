@@ -43,6 +43,14 @@
     "invalid",
     "disabled"
   ],
+  "recommendedFor": [
+    "Every form row that needs a label, a control, help text, and an error message wired for accessibility",
+    "Grouped controls under a legend, such as a set of checkboxes or a date range"
+  ],
+  "avoidWhen": [
+    "Search or filter inputs in a toolbar that have no visible label; use the control alone with an accessible name",
+    "Read-only key-value details; use Attribute"
+  ],
   "features": [
     "generated ids",
     "control slot",

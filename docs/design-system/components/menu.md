@@ -2,6 +2,23 @@
 
 Menu is a Radix DropdownMenu-backed action surface for contextual commands, navigation, progress rows, labels, captions, call-to-action rows, submenus, and rich item media.
 
+<!-- usage-guidance:start -->
+## When to use
+
+Generated from `recommendedFor` and `avoidWhen` in the component's registry contract.
+
+### Use it for
+
+- A list of actions behind a trigger, such as a row's more menu or a profile menu
+- Grouped actions with labels, shortcuts, badges, switches, and submenus
+
+### Avoid
+
+- Choosing a form value; use Select or Autocomplete
+- Site or app navigation; use Sidebar or Navigation Menu
+- Right-click actions; use Context Menu
+<!-- usage-guidance:end -->
+
 ## API
 
 ```tsx

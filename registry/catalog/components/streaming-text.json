@@ -44,6 +44,14 @@
     "streaming",
     "complete"
   ],
+  "recommendedFor": [
+    "An assistant's reply arriving token by token with a caret",
+    "Revealing finished text locally with the useTypewriter hook"
+  ],
+  "avoidWhen": [
+    "Static content that is already complete when the page loads",
+    "Reasoning traces; use Thinking Reasoning"
+  ],
   "features": [
     "caller-driven streaming",
     "local typewriter reveal",

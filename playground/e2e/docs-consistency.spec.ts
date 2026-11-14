@@ -3,8 +3,9 @@ import { expect, test } from "@playwright/test"
 import { staticPageDefinitions } from "../src/app/page-definitions"
 
 /**
- * Every documentation page must expose the same shape: a Base section, an
- * Alternatives section, and a live-measured Anatomy inspector. This is the gate
+ * Every documentation page must expose the same shape: a When to use section,
+ * a Base section, an Alternatives section, and a live-measured Anatomy
+ * inspector. This is the gate
  * that keeps the docs consistent as components are added.
  */
 const documentedPages = staticPageDefinitions.filter(
@@ -68,6 +69,20 @@ test.describe("documentation consistency", () => {
         page.locator(`#${alternativesId}`),
         `${definition.id} is missing its Alternatives section`
       ).toBeVisible()
+
+      // When to use comes from the contract's recommendedFor and avoidWhen,
+      // and it leads the page so fit rules come before the API.
+      const guidance = page.locator("[data-usage-guidance]").first()
+      await expect(
+        guidance,
+        `${definition.id} is missing its When to use section`
+      ).toBeVisible()
+      for (const kind of ["use", "avoid"]) {
+        await expect(
+          guidance.locator(`[data-usage-guidance-list="${kind}"] li`).first(),
+          `${definition.id} When to use has no "${kind}" entries`
+        ).toBeVisible()
+      }
 
       if (!pagesWithoutAnatomy.has(definition.id)) {
         const inspector = page.locator("[data-anatomy-inspector]").first()

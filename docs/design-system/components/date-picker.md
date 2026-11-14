@@ -2,6 +2,21 @@
 
 Date Picker is the calendar and range-selection suite for Banhaten forms. It covers single calendars, month/year views, double calendars, preset lists, date-picker triggers, date-range pickers, open/closed states, time rows, and RTL use cases.
 
+<!-- usage-guidance:start -->
+## When to use
+
+Generated from `recommendedFor` and `avoidWhen` in the component's registry contract.
+
+### Use it for
+
+- Single date selection
+- Date-range filters with a calendar UI
+
+### Avoid
+
+- Building calendar fields from a generic Input and browser date affordances
+<!-- usage-guidance:end -->
+
 ## Install
 
 ```bash

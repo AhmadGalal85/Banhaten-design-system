@@ -9,14 +9,32 @@ it follows this shape.
 ```
 Header
 Anchor nav
+0. When to use    recommendedFor and avoidWhen from the registry contract
 1. Base           the component with no options applied
 2. Anatomy        live-measured specs, mapped back to tokens
 3. Alternatives   every supported variation, one card each
 4. Installation / Usage / Composition / API / RTL / Live Variants
 ```
 
-Sections 4 and below are generated from `registry/index.json` by
-`RegistryComponentDocs`. Sections 1 to 3 are authored per component.
+Section 0 and sections 4 and below are generated from `registry/index.json` by
+`RegistryUsageGuidance` and `RegistryComponentDocs`. Sections 1 to 3 are
+authored per component.
+
+## When to use
+
+Every contract in `registry/catalog/components/` must fill `recommendedFor`
+and `avoidWhen` with at least one entry each. Write each entry as a short
+phrase. When another component does the job better, end the avoid entry with
+`; use <Component>`. The same two lists appear in three places:
+
+- the When to use section at the top of the playground page
+- a generated `## When to use` block between `<!-- usage-guidance:start -->`
+  and `<!-- usage-guidance:end -->` in the component's markdown page, rewritten
+  by `npm run docs:normalize`
+- `banhaten docs <component>`, for people and coding agents
+
+`npm run docs:check` fails if either list is empty or the markdown block is
+stale. The docs-consistency e2e fails if a page doesn't render both lists.
 
 ## Writing a page
 

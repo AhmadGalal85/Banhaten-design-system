@@ -54,6 +54,15 @@
     "default",
     "lg"
   ],
+  "recommendedFor": [
+    "Confirming destructive or irreversible actions such as delete, revoke, or discard changes",
+    "Interruptions that need an explicit choice before work can continue"
+  ],
+  "avoidWhen": [
+    "Forms or multi-field tasks; use Modal",
+    "Routine actions that can be undone; act immediately and offer undo through Toast",
+    "Information with no decision to make; use Alert or Toast"
+  ],
   "features": [
     "alert-dialog semantics",
     "cancel focus pattern",

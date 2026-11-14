@@ -89,6 +89,14 @@
       "description": "Localized navigation, countdown, and helper copy for the card that uses them."
     }
   },
+  "recommendedFor": [
+    "Pausing an agent for a human decision: answering questions, approving a command, or approving a plan",
+    "Custom human-in-the-loop decisions built on ApprovalFrame"
+  ],
+  "avoidWhen": [
+    "Confirming a user's own destructive action; use Alert Dialog",
+    "Informational agent messages with no decision; use Alert or plain text"
+  ],
   "rtl": {
     "inheritsDirection": true,
     "layout": "Header, options, and actions use logical alignment; the command block and paths stay LTR while the submit arrow mirrors."

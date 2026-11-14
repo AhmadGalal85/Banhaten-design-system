@@ -31,6 +31,14 @@
     "default",
     "disabled"
   ],
+  "recommendedFor": [
+    "Media or playback positions that users can also drag, with the fill growing from the start edge",
+    "Progress values that need a draggable handle"
+  ],
+  "avoidWhen": [
+    "Read-only progress; use Progress",
+    "Choosing a setting value; use Slider"
+  ],
   "features": [
     "start-anchored fill",
     "grip handle",

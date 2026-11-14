@@ -26,6 +26,15 @@
     "start",
     "end"
   ],
+  "recommendedFor": [
+    "Brief confirmations after an action, such as Saved or Invite sent, with an optional Undo",
+    "Background events that finish while the user keeps working"
+  ],
+  "avoidWhen": [
+    "Errors the user must fix in a form; show them inline with Field",
+    "Messages that must stay visible; use Alert or Banner",
+    "Decisions; use Alert Dialog"
+  ],
   "features": [
     "semantic shortcuts",
     "action slot",

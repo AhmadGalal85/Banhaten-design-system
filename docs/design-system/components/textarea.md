@@ -2,6 +2,23 @@
 
 Textarea is the multiline field primitive for comments, notes, descriptions, and tag-style text entry. It supports label, helper and error text, default and tags modes, placeholder, filled, disabled, and RTL states.
 
+<!-- usage-guidance:start -->
+## When to use
+
+Generated from `recommendedFor` and `avoidWhen` in the component's registry contract.
+
+### Use it for
+
+- Multi-line text such as comments, notes, descriptions, and messages
+- Free text combined with tags in one field
+
+### Avoid
+
+- Single-line values; use Input
+- Prompting an AI agent with attachments and skills; use Agent Input
+- Formatted rich text that needs a full editor
+<!-- usage-guidance:end -->
+
 ## API
 
 ```tsx

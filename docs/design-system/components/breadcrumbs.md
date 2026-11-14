@@ -4,6 +4,23 @@ Breadcrumbs show a user's location in a hierarchy and provide a quick path back 
 
 Figma reference: `Breadcrumbs`, node `238:7987`.
 
+<!-- usage-guidance:start -->
+## When to use
+
+Generated from `recommendedFor` and `avoidWhen` in the component's registry contract.
+
+### Use it for
+
+- Showing where a page sits in a hierarchy of two or more levels and linking back up
+- Record detail pages reached from a list
+
+### Avoid
+
+- Flat apps with one level of pages
+- Progress through a flow; use Steps
+- The only navigation on a page
+<!-- usage-guidance:end -->
+
 ## Variants
 
 The Figma component defines these variants:

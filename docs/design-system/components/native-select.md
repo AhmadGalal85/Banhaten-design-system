@@ -2,6 +2,22 @@
 
 Native Select is a tokenized native `<select>` field for platform forms, mobile fallback, and lightweight option sets.
 
+<!-- usage-guidance:start -->
+## When to use
+
+Generated from `recommendedFor` and `avoidWhen` in the component's registry contract.
+
+### Use it for
+
+- Long or simple option lists on mobile, where the platform picker is easier to use
+- Lightweight forms that need native form submission and no rich option content
+
+### Avoid
+
+- Options with icons, descriptions, or multiple selection; use Select
+- Searching a large list; use Autocomplete
+<!-- usage-guidance:end -->
+
 ## API
 
 ```tsx

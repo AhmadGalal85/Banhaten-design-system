@@ -2,6 +2,22 @@
 
 Radio Card is a Figma-matched option card for richer single-choice selections. It supports icon, payment, avatar, company, support-label, icon-radio-left, icon-radio-right, and label-only layouts across default, active, disabled, LTR, and RTL states.
 
+<!-- usage-guidance:start -->
+## When to use
+
+Generated from `recommendedFor` and `avoidWhen` in the component's registry contract.
+
+### Use it for
+
+- A single choice between options that need a title, description, icon, or price, such as plans or delivery methods
+- Onboarding and setup steps with a few rich options
+
+### Avoid
+
+- Short one-word options; use Radio Group or Segmented Control
+- Multiple selections; use the checkbox card from Checkbox
+<!-- usage-guidance:end -->
+
 ## API
 
 ```tsx

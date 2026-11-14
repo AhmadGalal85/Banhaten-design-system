@@ -82,6 +82,14 @@
     "enhancing",
     "enhanced"
   ],
+  "recommendedFor": [
+    "The prompt composer of an AI chat or agent, with attachments, skills, models, and send",
+    "Notices under the composer, such as turning on notifications or a model being unavailable"
+  ],
+  "avoidWhen": [
+    "Plain multi-line text in a form; use Textarea",
+    "Comment boxes with no AI behavior; use Textarea with a Button"
+  ],
   "rtl": {
     "inheritsDirection": true,
     "layout": "The editor, chips, palette, notices, and action row use logical spacing; the add menu and slash palette open toward the logical start."

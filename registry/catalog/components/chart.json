@@ -52,6 +52,15 @@
       ]
     }
   ],
+  "recommendedFor": [
+    "Trends, comparisons, and parts of a whole across five or more values",
+    "Dashboard blocks that need token colors, tooltips, and legends that follow the theme"
+  ],
+  "avoidWhen": [
+    "One or two numbers; show them as text or with Rolling Count",
+    "Exact values readers must look up; use Table",
+    "Daily activity over weeks; use Activity Heatmap"
+  ],
   "tokens": [
     "--bh-bg-neutral-subtle",
     "--bh-bg-raised",

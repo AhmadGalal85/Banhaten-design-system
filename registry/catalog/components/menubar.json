@@ -37,6 +37,15 @@
       ]
     }
   ],
+  "recommendedFor": [
+    "Desktop-style application menus such as File, Edit, and View in editors and tools",
+    "Many commands grouped under a persistent row of top-level menus"
+  ],
+  "avoidWhen": [
+    "Website or workspace navigation; use Navigation Menu or Sidebar",
+    "A single overflow of actions; use Menu",
+    "Mobile layouts where a horizontal menu row does not fit"
+  ],
   "features": [
     "top menu",
     "keyboard navigation",

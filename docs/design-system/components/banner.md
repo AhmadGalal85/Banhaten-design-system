@@ -4,6 +4,23 @@
 
 Figma reference: `Design system 3.0 Copy / Banner`, node `237:39513`.
 
+<!-- usage-guidance:start -->
+## When to use
+
+Generated from `recommendedFor` and `avoidWhen` in the component's registry contract.
+
+### Use it for
+
+- Announcements across the top of a page or app, such as maintenance, trials, or new features
+- Persistent notices with a single action or an input, such as joining a waitlist
+
+### Avoid
+
+- Messages about one section or form; use Alert
+- Feedback about the action just taken; use Toast
+- Stacking several banners at once
+<!-- usage-guidance:end -->
+
 ## Variants
 
 The implementation covers the Banner matrix from Figma:

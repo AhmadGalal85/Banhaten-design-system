@@ -49,6 +49,15 @@
     "lower-tooltip",
     "upper-tooltip"
   ],
+  "recommendedFor": [
+    "Choosing an approximate value or range on a continuous scale, such as a price range or volume",
+    "Fixed steps users drag between through SteppedSlider, and compact media scrubbing through Scrubber"
+  ],
+  "avoidWhen": [
+    "Exact values users need to type; use Input with type number",
+    "Showing progress that users do not control; use Progress",
+    "Small sets of named options; use Segmented Control"
+  ],
   "features": [
     "ticks",
     "text indicators",

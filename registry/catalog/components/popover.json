@@ -59,6 +59,15 @@
     "default",
     "loose"
   ],
+  "recommendedFor": [
+    "Small interactive panels anchored to a trigger, such as a filter form, color picker, or quick edit",
+    "Rich help content with a title, description, and actions"
+  ],
+  "avoidWhen": [
+    "A list of actions; use Menu",
+    "A one-line hint; use Tooltip",
+    "Long or multi-step tasks; use Modal or Sheet"
+  ],
   "features": [
     "filter popover",
     "settings popover",

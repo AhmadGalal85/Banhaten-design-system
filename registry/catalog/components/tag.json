@@ -44,6 +44,15 @@
     "md",
     "lg"
   ],
+  "recommendedFor": [
+    "Values a user picked, such as filters, recipients, or skills, often with a close button",
+    "Selectable chips in a filter row with default, active, and disabled states"
+  ],
+  "avoidWhen": [
+    "Read-only status labels; use Badge",
+    "Primary actions; use Button",
+    "Single-choice view switches; use Segmented Control"
+  ],
   "rtl": {
     "inheritsDirection": true,
     "spacing": "Uses logical inline padding and inherited flex direction so the leading media, label, and close button mirror naturally.",
