@@ -1,5 +1,7 @@
 {
   "description": "Radix HoverCard-backed preview surface for rich hover and focus context with tokenized raised content.",
+  "lifecycle": "stable",
+  "since": "0.1.3",
   "dependencies": {
     "@radix-ui/react-hover-card": "^1.1.18"
   },

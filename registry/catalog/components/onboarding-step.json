@@ -1,6 +1,8 @@
 {
   "description": "Expanded onboarding step list item with finished, active, and inactive progress states for compact setup flows in LTR and RTL.",
   "status": "expanded",
+  "lifecycle": "stable",
+  "since": "0.1.1",
   "states": [
     "finished",
     "active",

@@ -1,5 +1,7 @@
 {
   "description": "Connected Button Group and Toggle Group primitives with semantic control density, fixed or content-width items, reusable surface styling, RTL-safe spacing, and accessible pressed states.",
+  "lifecycle": "stable",
+  "since": "0.1.1",
   "dependencies": {
     "@radix-ui/react-slot": "^1.2.3",
     "class-variance-authority": "^0.7.1"

@@ -1,5 +1,9 @@
 # Card
 
+<!-- component-status:start -->
+> **Stable** component, available since 0.1.1. See the [release policy](../release-policy.md) for what each lifecycle promises.
+<!-- component-status:end -->
+
 Card is a token-built surface primitive for product summaries, media tiles, and action panels. It supports vertical and horizontal layouts, leading and trailing image treatments, full-image cards, desktop/mobile spacing, footer actions, and RTL-safe text.
 
 Use `CardSurface` when a product-specific composition needs the owned Banhaten card surface while supplying its own internal layout.
@@ -121,6 +125,8 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 
 | Field | Values |
 | --- | --- |
+| `lifecycle` | `stable` |
+| `since` | `0.1.1` |
 | `supportedExports` | `components/card.tsx: Card, CardActions, CardFooter, CardMedia, CardSurface, cardVariants` |
 | `parts` | `Card`, `CardSurface`, `CardMedia`, `CardFooter`, `CardActions` |
 | `registryDependencies` | `button` |

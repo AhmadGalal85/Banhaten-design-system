@@ -1,5 +1,9 @@
 # Toggle
 
+<!-- component-status:start -->
+> **Stable** component, available since 0.1.1. See the [release policy](../release-policy.md) for what each lifecycle promises.
+<!-- component-status:end -->
+
 Toggle is a Radix Switch-backed boolean control. It supports sm and md switch geometry, active and disabled states, optional handle icons, labeled leading or trailing compositions, supporting text, and inherited RTL direction.
 
 The implementation follows the Figma components at `Design system 3.0 Copy / Toogle` (`175:23379`) and `Toggle label` (`175:23443`).
@@ -105,6 +109,8 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 
 | Field | Values |
 | --- | --- |
+| `lifecycle` | `stable` |
+| `since` | `0.1.1` |
 | `supportedExports` | `components/toggle.tsx: Toggle, ToggleField, toggleFieldVariants, toggleVariants` |
 | `parts` | `Toggle`, `ToggleField` |
 | `registryDependencies` | None |

@@ -1,5 +1,9 @@
 # Timeline
 
+<!-- component-status:start -->
+> **Stable** pattern, available since 0.1.1. See the [release policy](../release-policy.md) for what each lifecycle promises.
+<!-- component-status:end -->
+
 Timelines show ordered progress or dated events. Use `Timeline` for a complete sequence and `TimelineItem` when a consumer needs to compose a custom layout.
 
 Figma references:
@@ -105,6 +109,8 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 
 | Field | Values |
 | --- | --- |
+| `lifecycle` | `stable` |
+| `since` | `0.1.1` |
 | `supportedExports` | `components/expanded/Timeline.tsx: Timeline, TimelineItem` |
 | `parts` | `Timeline`, `TimelineItem` |
 | `registryDependencies` | None |

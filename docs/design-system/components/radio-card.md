@@ -1,5 +1,9 @@
 # Radio Card
 
+<!-- component-status:start -->
+> **Stable** component, available since 0.1.1. See the [release policy](../release-policy.md) for what each lifecycle promises.
+<!-- component-status:end -->
+
 Radio Card is a Figma-matched option card for richer single-choice selections. It supports icon, payment, avatar, company, support-label, icon-radio-left, icon-radio-right, and label-only layouts across default, active, disabled, LTR, and RTL states.
 
 <!-- usage-guidance:start -->
@@ -72,6 +76,8 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 
 | Field | Values |
 | --- | --- |
+| `lifecycle` | `stable` |
+| `since` | `0.1.1` |
 | `supportedExports` | `components/radio-card.tsx: RadioCard, radioCardVariants` |
 | `parts` | `RadioCard` |
 | `registryDependencies` | None |

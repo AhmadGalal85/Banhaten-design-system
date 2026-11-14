@@ -1,5 +1,7 @@
 {
   "description": "Figma-matched pagination primitive with numeric, simple, and summary layouts, soft and ghost styles, exact 32px controls, caption variants, and explicit localized messages.",
+  "lifecycle": "stable",
+  "since": "0.1.1",
   "dependencies": {
     "class-variance-authority": "^0.7.1",
     "lucide-react": "^1.17.0"

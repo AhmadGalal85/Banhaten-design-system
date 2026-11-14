@@ -1,5 +1,9 @@
 # Onboarding Step List Item
 
+<!-- component-status:start -->
+> **Stable** pattern, available since 0.1.1. See the [release policy](../release-policy.md) for what each lifecycle promises.
+<!-- component-status:end -->
+
 `OnboardingStepListItem` renders one vertical progress-list row for onboarding, setup, or guided task flows. It should be composed into a list by the parent flow, which controls line visibility for first and last items.
 
 Figma reference: `OnboardingStepListItem`, node `587:27227`.
@@ -103,6 +107,8 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 
 | Field | Values |
 | --- | --- |
+| `lifecycle` | `stable` |
+| `since` | `0.1.1` |
 | `supportedExports` | `components/expanded/OnboardingStepListItem.tsx: OnboardingStepListItem` |
 | `parts` | `OnboardingStepListItem` |
 | `registryDependencies` | None |

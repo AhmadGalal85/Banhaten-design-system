@@ -1,5 +1,9 @@
 # Banner
 
+<!-- component-status:start -->
+> **Stable** pattern, available since 0.1.1. See the [release policy](../release-policy.md) for what each lifecycle promises.
+<!-- component-status:end -->
+
 `Banner` presents short product announcements, notices, or lightweight calls to action.
 
 Figma reference: `Design system 3.0 Copy / Banner`, node `237:39513`.
@@ -111,6 +115,8 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 
 | Field | Values |
 | --- | --- |
+| `lifecycle` | `stable` |
+| `since` | `0.1.1` |
 | `supportedExports` | `components/expanded/Banner.tsx: Banner` |
 | `parts` | `Banner` |
 | `registryDependencies` | `button`, `input` |

@@ -1,5 +1,7 @@
 {
   "description": "Token-built popover primitive with click, focus, and hover-capable triggers, positioned content, optional arrow, alignment and offset controls, close affordance, small to large surfaces, and RTL-safe composition.",
+  "lifecycle": "stable",
+  "since": "0.1.3",
   "dependencies": {
     "@radix-ui/react-popover": "^1.1.19",
     "class-variance-authority": "^0.7.1",

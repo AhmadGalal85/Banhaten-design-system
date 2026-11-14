@@ -1,5 +1,9 @@
 # Steps
 
+<!-- component-status:start -->
+> **Stable** pattern, available since 0.1.1. See the [release policy](../release-policy.md) for what each lifecycle promises.
+<!-- component-status:end -->
+
 Steps show progress through a sequential task. The implementation follows the Figma nodes `HorizontalSteps` (`570:2780`), `VerticalSteps` (`567:76719`), `VerticalStepItem` (`567:5342`), and `HorizontalStepItem` (`569:78346`).
 
 <!-- usage-guidance:start -->
@@ -90,11 +94,13 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 
 | Field | Values |
 | --- | --- |
+| `lifecycle` | `stable` |
+| `since` | `0.1.1` |
 | `supportedExports` | `components/expanded/Steps.tsx: HorizontalStepItem, ProgressSteps, Steps, VerticalStepItem` |
 | `parts` | `HorizontalStepItem`, `ProgressSteps`, `Steps`, `VerticalStepItem` |
 | `registryDependencies` | `button` |
-| `props.Steps.indicator` | `"icon" \| "number" \| "dot-sm" \| "dot-lg"; default "icon"; Marker type: a check icon, the step number, or a 12px (dot-sm) or 20px (dot-lg) bg/neutral/medium dot in the 28px marker box (Figma StepIconItem / StepNumberItem).` |
-| `props.Steps.color` | `"inverted" \| "default" \| "green" \| "aqua" \| "sky" \| "blue" \| "purple" \| "fuchsia" \| "rose" \| "red" \| "amber" \| "golden"; default "inverted"; Marker fill for icon and number markers (Figma StepNumberItem color). inverted is the dark bg/inverse marker; default is bg/muted with a border/default ring; accents fill with content/on-color (golden uses content/on-light). Items can override it with item.color; HorizontalStepItem and VerticalStepItem take the same color prop.` |
+| `props.Steps.indicator` | `"icon" \| "number" \| "dot-sm" \| "dot-lg"; default "icon"; Marker type: a check icon, the step number, or a 12px (dot-sm) or 20px (dot-lg) bg/neutral/medium dot in the 28px marker box (Figma StepIconItem / StepNumberItem).; since unreleased` |
+| `props.Steps.color` | `"inverted" \| "default" \| "green" \| "aqua" \| "sky" \| "blue" \| "purple" \| "fuchsia" \| "rose" \| "red" \| "amber" \| "golden"; default "inverted"; Marker fill for icon and number markers (Figma StepNumberItem color). inverted is the dark bg/inverse marker; default is bg/muted with a border/default ring; accents fill with content/on-color (golden uses content/on-light). Items can override it with item.color; HorizontalStepItem and VerticalStepItem take the same color prop.; since unreleased` |
 | `colors` | `inverted`, `default`, `green`, `aqua`, `sky`, `blue`, `purple`, `fuchsia`, `rose`, `red`, `amber`, `golden` |
 | `modes` | `steps`, `progress-steps`, `horizontal-item`, `vertical-item` |
 | `orientations` | `horizontal`, `vertical` |

@@ -1,5 +1,7 @@
 {
   "description": "Token-built loading placeholder primitive with text, avatar, button, input, card, list, table, and form compositions, shimmer motion, reduced-motion fallback, and RTL-safe direction.",
+  "lifecycle": "stable",
+  "since": "0.1.3",
   "dependencies": {
     "class-variance-authority": "^0.7.1"
   },

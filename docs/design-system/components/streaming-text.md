@@ -1,5 +1,9 @@
 # Streaming Text
 
+<!-- component-status:start -->
+> **Stable** component, available since 0.5.0. See the [release policy](../release-policy.md) for what each lifecycle promises.
+<!-- component-status:end -->
+
 `StreamingText` shows a response arriving token by token. A slim caret trails the text: solid while `streaming`, then a slow blink once the response is complete.
 
 The component renders only what it is given. When your transport streams tokens, pass the text so far and keep `streaming` on until the response ends. To reveal a finished response locally, run it through `useTypewriter`, which returns the revealed part and whether it is still typing.
@@ -84,6 +88,8 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 
 | Field | Values |
 | --- | --- |
+| `lifecycle` | `stable` |
+| `since` | `0.5.0` |
 | `supportedExports` | `components/streaming-text.tsx: StreamingText, useTypewriter` |
 | `parts` | `StreamingText` |
 | `registryDependencies` | None |

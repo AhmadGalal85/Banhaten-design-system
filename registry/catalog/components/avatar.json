@@ -1,5 +1,7 @@
 {
   "description": "Figma-matched user avatar primitive with image, initials, icon fallback, circular and rounded forms, status dots, call-to-action overlays, stacked group count, size scale, and RTL-safe overlap.",
+  "lifecycle": "stable",
+  "since": "0.1.1",
   "dependencies": {
     "@radix-ui/react-avatar": "^1.1.10",
     "class-variance-authority": "^0.7.1",

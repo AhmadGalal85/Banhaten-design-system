@@ -1,5 +1,7 @@
 {
   "description": "Figma Attribute Card primitive for semantic description lists, key-value rows, detail cards, status values, copyable values, loading rows, two-column summaries, and RTL-safe layouts.",
+  "lifecycle": "stable",
+  "since": "0.1.1",
   "dependencies": {
     "class-variance-authority": "^0.7.1"
   },
@@ -12,12 +14,14 @@
     "AttributeList.layout": {
       "type": "\"inline\" | \"end\" | \"stacked\" | \"two-column\"",
       "default": "inline",
-      "description": "inline keeps a label column beside the value; end is Figma's Right Align card, the same row with values at the inline end; stacked puts the value under the label; two-column pairs rows in a responsive grid."
+      "description": "inline keeps a label column beside the value; end is Figma's Right Align card, the same row with values at the inline end; stacked puts the value under the label; two-column pairs rows in a responsive grid.",
+      "since": "unreleased"
     },
     "AttributeItem.valueAlign": {
       "type": "\"start\" | \"end\" | \"stretch\"",
       "default": "end in the end layout, start otherwise",
-      "description": "Where the value sits in its row. end uses logical alignment, so it is the left edge in RTL."
+      "description": "Where the value sits in its row. end uses logical alignment, so it is the left edge in RTL.",
+      "since": "unreleased"
     }
   },
   "parts": [

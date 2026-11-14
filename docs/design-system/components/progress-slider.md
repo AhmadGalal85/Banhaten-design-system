@@ -1,5 +1,9 @@
 # Progress Slider
 
+<!-- component-status:start -->
+> **Stable** component, available since 0.1.1. See the [release policy](../release-policy.md) for what each lifecycle promises.
+<!-- component-status:end -->
+
 Progress Slider is an adjustable, start-anchored progress control. It is built on Radix Slider and keeps the filled surface growing from the logical start edge while the grip handle remains at the active value edge.
 
 <!-- usage-guidance:start -->
@@ -71,6 +75,8 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 
 | Field | Values |
 | --- | --- |
+| `lifecycle` | `stable` |
+| `since` | `0.1.1` |
 | `supportedExports` | `components/progress-slider.tsx: ProgressSlider, progressSliderVariants` |
 | `parts` | `ProgressSlider` |
 | `registryDependencies` | None |

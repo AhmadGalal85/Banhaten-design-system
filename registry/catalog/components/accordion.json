@@ -1,5 +1,7 @@
 {
   "description": "Accessible disclosure primitive with single or multiple expansion, Banhaten variants, size scale, animation, and RTL-safe text alignment.",
+  "lifecycle": "stable",
+  "since": "0.1.1",
   "dependencies": {
     "@radix-ui/react-accordion": "^1.2.12",
     "class-variance-authority": "^0.7.1",

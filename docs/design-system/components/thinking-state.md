@@ -1,5 +1,9 @@
 # Thinking State
 
+<!-- component-status:start -->
+> **Stable** component, available since 0.5.0. See the [release policy](../release-policy.md) for what each lifecycle promises.
+<!-- component-status:end -->
+
 `ThinkingState` is the smallest AI status surface: a shimmering label that tells the user the agent is working before its first token arrives. The shimmer comes from [Shimmer Text](./shimmer-text.md), so labels, active task rows, and enhancing prompts all move the same way.
 
 Use Thinking State for the pre-response beat in a conversation. Use Thinking Reasoning when the agent exposes intermediate reasoning, and Spinner for ordinary non-AI loading.
@@ -72,6 +76,8 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 
 | Field | Values |
 | --- | --- |
+| `lifecycle` | `stable` |
+| `since` | `0.5.0` |
 | `supportedExports` | `components/thinking-state.tsx: ThinkingState` |
 | `parts` | `ThinkingState` |
 | `registryDependencies` | `shimmer-text` |

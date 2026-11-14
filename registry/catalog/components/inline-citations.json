@@ -1,5 +1,7 @@
 {
   "description": "Prose composed with superscript citation marks that link to numbered sources and reveal the reference name on hover, plus a compact source list with host and external-link affordance.",
+  "lifecycle": "stable",
+  "since": "0.5.0",
   "dependencies": {
     "lucide-react": "^1.17.0"
   },

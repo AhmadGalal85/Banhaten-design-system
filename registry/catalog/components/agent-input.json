@@ -1,5 +1,7 @@
 {
   "description": "Composable AI prompt field with an auto-growing editor, slash-command skill palette, skill and attachment chips, an add menu for files, skills, and models, prompt enhancement with an optional sweeping ring, a send action, and notice strips that tuck under the frame.",
+  "lifecycle": "stable",
+  "since": "0.5.0",
   "dependencies": {
     "lucide-react": "^1.17.0"
   },
@@ -44,7 +46,8 @@
     "enhanceRing": {
       "type": "boolean",
       "default": false,
-      "description": "Sweeps a conic accent ring around the frame while a prompt is enhancing; off by default to match Figma."
+      "description": "Sweeps a conic accent ring around the frame while a prompt is enhancing; off by default to match Figma.",
+      "since": "unreleased"
     },
     "models": {
       "type": "readonly AgentInputModel[]",
@@ -74,7 +77,8 @@
     "notices": {
       "type": "React.ReactNode",
       "default": null,
-      "description": "AgentInputNotice strips stacked behind the top edge of the frame; falsy children are ignored."
+      "description": "AgentInputNotice strips stacked behind the top edge of the frame; falsy children are ignored.",
+      "since": "0.8.0"
     }
   },
   "states": [

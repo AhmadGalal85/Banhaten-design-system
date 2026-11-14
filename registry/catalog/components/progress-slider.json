@@ -1,5 +1,7 @@
 {
   "description": "Start-anchored progress slider built on Radix Slider where the filled surface grows from the start edge and the grip handle stays on the trailing edge.",
+  "lifecycle": "stable",
+  "since": "0.1.1",
   "dependencies": {
     "@radix-ui/react-slider": "^1.4.0",
     "class-variance-authority": "^0.7.1"

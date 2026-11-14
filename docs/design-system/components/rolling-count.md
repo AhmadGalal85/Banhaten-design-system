@@ -1,5 +1,9 @@
 # Rolling Count
 
+<!-- component-status:start -->
+> **Stable** component, available since 0.5.0. See the [release policy](../release-policy.md) for what each lifecycle promises.
+<!-- component-status:end -->
+
 `RollingCount` shows tabular figures where each changed character rolls into place like an odometer: the old glyph slides out as the new one slides in, up when a digit grows and down when it shrinks, with 9 to 0 continuing upward. Task List uses it for its progress counter and Approval Card for its step badge and countdown seconds.
 
 <!-- usage-guidance:start -->
@@ -67,6 +71,8 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 
 | Field | Values |
 | --- | --- |
+| `lifecycle` | `stable` |
+| `since` | `0.5.0` |
 | `supportedExports` | `components/rolling-count.tsx: RollingCount` |
 | `parts` | `RollingCount` |
 | `registryDependencies` | None |

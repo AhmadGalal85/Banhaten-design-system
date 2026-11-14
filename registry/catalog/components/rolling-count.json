@@ -1,5 +1,7 @@
 {
   "description": "Tabular figures that roll each changed character into place like an odometer while assistive technology reads the plain value.",
+  "lifecycle": "stable",
+  "since": "0.5.0",
   "dependencies": {},
   "parts": [
     "RollingCount"

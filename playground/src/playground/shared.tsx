@@ -8,13 +8,17 @@ export type Direction = "ltr" | "rtl"
 export function ComponentPageHeader({
   title,
   description,
+  meta,
 }: {
   title: string
   description: string
+  /** Optional row above the title, such as lifecycle badges. */
+  meta?: React.ReactNode
 }) {
   return (
     <div className="mb-10 border-b border-border pb-8">
       <div className="min-w-0">
+        {meta && <div className="mb-4">{meta}</div>}
         <h1 className="text-3xl font-semibold tracking-normal md:text-4xl">
           {title}
         </h1>

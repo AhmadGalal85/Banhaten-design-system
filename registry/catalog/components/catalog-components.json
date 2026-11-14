@@ -1,6 +1,8 @@
 {
   "description": "Expanded catalog showcase with breadcrumbs, catalog-only content dividers, tag previews, file upload states, and table previews.",
   "status": "expanded",
+  "lifecycle": "stable",
+  "since": "0.1.1",
   "variants": [
     "solid-divider",
     "dotted-divider"

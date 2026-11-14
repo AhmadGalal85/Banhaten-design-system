@@ -1,5 +1,7 @@
 {
   "description": "Radix AspectRatio wrapper for fixed-format media, screenshots, previews, and product surfaces with Banhaten radius and neutral background tokens.",
+  "lifecycle": "stable",
+  "since": "0.1.3",
   "dependencies": {
     "@radix-ui/react-aspect-ratio": "^1.1.11"
   },

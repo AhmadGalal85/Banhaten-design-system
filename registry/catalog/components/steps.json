@@ -4,15 +4,19 @@
     "Steps.indicator": {
       "type": "\"icon\" | \"number\" | \"dot-sm\" | \"dot-lg\"",
       "default": "icon",
-      "description": "Marker type: a check icon, the step number, or a 12px (dot-sm) or 20px (dot-lg) bg/neutral/medium dot in the 28px marker box (Figma StepIconItem / StepNumberItem)."
+      "description": "Marker type: a check icon, the step number, or a 12px (dot-sm) or 20px (dot-lg) bg/neutral/medium dot in the 28px marker box (Figma StepIconItem / StepNumberItem).",
+      "since": "unreleased"
     },
     "Steps.color": {
       "type": "\"inverted\" | \"default\" | \"green\" | \"aqua\" | \"sky\" | \"blue\" | \"purple\" | \"fuchsia\" | \"rose\" | \"red\" | \"amber\" | \"golden\"",
       "default": "inverted",
-      "description": "Marker fill for icon and number markers (Figma StepNumberItem color). inverted is the dark bg/inverse marker; default is bg/muted with a border/default ring; accents fill with content/on-color (golden uses content/on-light). Items can override it with item.color; HorizontalStepItem and VerticalStepItem take the same color prop."
+      "description": "Marker fill for icon and number markers (Figma StepNumberItem color). inverted is the dark bg/inverse marker; default is bg/muted with a border/default ring; accents fill with content/on-color (golden uses content/on-light). Items can override it with item.color; HorizontalStepItem and VerticalStepItem take the same color prop.",
+      "since": "unreleased"
     }
   },
   "status": "expanded",
+  "lifecycle": "stable",
+  "since": "0.1.1",
   "variants": [
     "icon",
     "number",

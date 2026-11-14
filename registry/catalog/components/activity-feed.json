@@ -1,6 +1,8 @@
 {
   "description": "Expanded activity feed composition with avatar indicators, status dots, captions, action buttons, slot rows, timestamps, links, and RTL copy.",
   "status": "expanded",
+  "lifecycle": "stable",
+  "since": "0.1.1",
   "variants": [
     "caption",
     "slot"

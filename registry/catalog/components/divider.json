@@ -1,5 +1,7 @@
 {
   "description": "Figma-matched divider primitive with horizontal and vertical directions plus solid and dotted types, and a ContentDivider for a label or action between two rules.",
+  "lifecycle": "stable",
+  "since": "0.1.1",
   "dependencies": {
     "class-variance-authority": "^0.7.1"
   },

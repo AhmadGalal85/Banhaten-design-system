@@ -1,5 +1,7 @@
 {
   "description": "Token-built card primitive with vertical and horizontal image layouts, full-image treatment, desktop/mobile spacing, Button-composed footer actions, and RTL-safe copy.",
+  "lifecycle": "stable",
+  "since": "0.1.1",
   "dependencies": {
     "class-variance-authority": "^0.7.1",
     "lucide-react": "^1.17.0"

@@ -1,5 +1,7 @@
 {
   "description": "Radix Collapsible wrapper for disclosure sections with tokenized trigger, icon rotation, content slots, and an unstyled animated panel.",
+  "lifecycle": "stable",
+  "since": "0.1.3",
   "dependencies": {
     "@radix-ui/react-collapsible": "^1.1.15",
     "lucide-react": "^1.17.0"

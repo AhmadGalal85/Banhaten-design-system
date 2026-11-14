@@ -1,6 +1,8 @@
 {
   "description": "Expanded file upload composition with drag-and-drop zones, file rows, upload states, disabled behavior, and RTL direction.",
   "status": "expanded",
+  "lifecycle": "stable",
+  "since": "0.1.1",
   "variants": [
     "default",
     "button"

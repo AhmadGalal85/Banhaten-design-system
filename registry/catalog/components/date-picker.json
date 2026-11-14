@@ -1,5 +1,7 @@
 {
   "description": "Calendar, Range Calendar, Date Picker, and Date Range Picker suite with semantic trigger density, explicit calendar affordances, presets, time, range selection, and RTL support.",
+  "lifecycle": "stable",
+  "since": "0.1.1",
   "dependencies": {
     "class-variance-authority": "^0.7.1",
     "lucide-react": "^1.17.0"
@@ -70,17 +72,20 @@
     "isDateDisabled": {
       "type": "(date: Date) => boolean",
       "default": null,
-      "description": "Calendar and RangeCalendar (and calendarProps on the pickers): marks dates that cannot be picked. They read as disabled and ignore clicks but stay reachable with the arrow keys."
+      "description": "Calendar and RangeCalendar (and calendarProps on the pickers): marks dates that cannot be picked. They read as disabled and ignore clicks but stay reachable with the arrow keys.",
+      "since": "unreleased"
     },
     "showToday": {
       "type": "boolean",
       "default": true,
-      "description": "Calendar and RangeCalendar: marks today with brand text and a 4px dot, matching the library Calendar Cell Today type."
+      "description": "Calendar and RangeCalendar: marks today with brand text and a 4px dot, matching the library Calendar Cell Today type.",
+      "since": "unreleased"
     },
     "today": {
       "type": "Date",
       "default": "current date",
-      "description": "Calendar and RangeCalendar: the date treated as today for the marker."
+      "description": "Calendar and RangeCalendar: the date treated as today for the marker.",
+      "since": "unreleased"
     }
   },
   "defaults": {

@@ -1,5 +1,9 @@
 # Agent Input
 
+<!-- component-status:start -->
+> **Stable** component, available since 0.5.0. See the [release policy](../release-policy.md) for what each lifecycle promises.
+<!-- component-status:end -->
+
 `AgentInput` is the prompt composer for agent conversations. One frame holds an auto-growing editor, skill and attachment chips, an add menu for photos, files, skills, and models, a slash-command skill palette, an optional Enhance Prompt action with an opt-in sweeping accent ring, and the send button. Notice strips can tuck under its top edge for prompts such as turning on notifications or a model being unavailable.
 
 It composes Button, Menu, Tag, Spinner, and Shimmer Text rather than restyling them, so density, focus, and RTL behavior match the rest of the system.
@@ -128,19 +132,21 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 
 | Field | Values |
 | --- | --- |
+| `lifecycle` | `stable` |
+| `since` | `0.5.0` |
 | `supportedExports` | `components/agent-input.tsx: AgentInput, AgentInputNotice, AgentInputNoticeLink` |
 | `parts` | `AgentInput`, `AgentInputNotice`, `AgentInputNoticeLink` |
 | `registryDependencies` | `button`, `menu`, `shimmer-text`, `spinner`, `tag` |
 | `props.value` | `string; default null; Controlled prompt text; use defaultValue for uncontrolled usage.` |
 | `props.onSend` | `(payload: AgentInputPayload) => void; default null; Receives text, attachments, skills, and the selected model; picked attachments carry their File for upload.` |
 | `props.onEnhance` | `(prompt: string, signal: AbortSignal) => Promise<string>; default null; Enables the Enhance Prompt action; resolves to the rewritten prompt.` |
-| `props.enhanceRing` | `boolean; default false; Sweeps a conic accent ring around the frame while a prompt is enhancing; off by default to match Figma.` |
+| `props.enhanceRing` | `boolean; default false; Sweeps a conic accent ring around the frame while a prompt is enhancing; off by default to match Figma.; since unreleased` |
 | `props.models` | `readonly AgentInputModel[]; default "[]"; Selectable models with name, description, meta, and icon.` |
 | `props.skills` | `readonly AgentInputSkill[]; default "[]"; Skills available from the add menu and the slash palette.` |
 | `props.attachments` | `readonly AgentInputAttachment[]; default null; Controlled attachment chips; omit to let the field own picked files.` |
 | `props.onAttachmentsChange` | `(attachments: AgentInputAttachment[]) => void; default null; Called when chips are added or removed; picked files arrive with their File, so uploads can start right away.` |
 | `props.labels` | `Partial<AgentInputLabels>; default "English"; Localized placeholder, menu, action, and remove copy.` |
-| `props.notices` | `React.ReactNode; default null; AgentInputNotice strips stacked behind the top edge of the frame; falsy children are ignored.` |
+| `props.notices` | `React.ReactNode; default null; AgentInputNotice strips stacked behind the top edge of the frame; falsy children are ignored.; since 0.8.0` |
 | `states` | `idle`, `enhancing`, `enhanced` |
 | `tokens` | `--bh-agent-input-field-max-height`, `--bh-agent-input-notice-dismiss-icon-size`, `--bh-agent-input-notice-dismiss-size`, `--bh-agent-input-notice-tuck`, `--bh-agent-input-palette-width`, `--bh-agent-input-ring-duration`, `--bh-agent-input-ring-width`, `--bh-bg-muted`, `--bh-bg-raised`, `--bh-bg-subtle`, `--bh-border-subtle`, `--bh-border-width-default`, `--bh-button-xs-height`, `--bh-content-accent-aqua-default`, `--bh-content-accent-blue-default`, `--bh-content-accent-fuchsia-default`, `--bh-content-accent-purple-default`, `--bh-content-default`, `--bh-content-disabled`, `--bh-content-muted`, `--bh-content-subtle`, `--bh-duration-default`, `--bh-duration-moderate`, `--bh-easing-emphasized`, `--bh-font-family`, `--bh-icon-stroke-225`, `--bh-menu-bg`, `--bh-menu-item-hover-bg`, `--bh-menu-item-radius`, `--bh-menu-radius`, `--bh-opacity-0`, `--bh-opacity-100`, `--bh-radius-2xl-12`, `--bh-radius-xs-2`, `--bh-space-2xl-14`, `--bh-space-6xl-32`, `--bh-space-lg-10`, `--bh-space-md-8`, `--bh-space-sm-6`, `--bh-space-xl-12`, `--bh-space-xs-4`, `--bh-space-xxs-2`, `--bh-text-body-2xs-regular-font-size`, `--bh-text-body-2xs-regular-font-weight`, `--bh-text-body-2xs-regular-line-height`, `--bh-text-body-sm-regular-font-size`, `--bh-text-body-sm-regular-font-weight`, `--bh-text-body-sm-regular-letter-spacing`, `--bh-text-body-sm-regular-line-height`, `--bh-text-body-xs-regular-font-size`, `--bh-text-body-xs-regular-font-weight`, `--bh-text-body-xs-regular-letter-spacing`, `--bh-text-body-xs-regular-line-height`, `--bh-text-body-xs-semibold-font-weight`, `--bh-text-body-xs-underline-font-size`, `--bh-text-body-xs-underline-font-weight`, `--bh-text-body-xs-underline-letter-spacing`, `--bh-text-body-xs-underline-line-height`, `--bh-z-popover`, `--elevation-02`, `--elevation-button-focus`, `--elevation-menu` |
 <!-- registry-contract:end -->

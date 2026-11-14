@@ -1,5 +1,7 @@
 {
   "description": "Radix DropdownMenu-backed, Figma-matched menu surface and composable menu item slots for default, multiline, call-to-action, progress, divider, button, label, caption, badge, switch, avatar, meta text, submenus, and RTL layouts.",
+  "lifecycle": "stable",
+  "since": "0.1.1",
   "dependencies": {
     "@radix-ui/react-dropdown-menu": "^2.1.17",
     "@radix-ui/react-slot": "^1.2.3",
@@ -82,12 +84,14 @@
     "onValueChange": {
       "type": "(value: string) => void",
       "default": null,
-      "description": "MenuRadioGroup only. Receives the value of the MenuRadioItem that was chosen."
+      "description": "MenuRadioGroup only. Receives the value of the MenuRadioItem that was chosen.",
+      "since": "0.6.0"
     },
     "value": {
       "type": "string",
       "default": null,
-      "description": "MenuRadioGroup: the chosen value. MenuRadioItem: the value the item stands for; the item matching its group's value is checked, with role menuitemradio, aria-checked and a trailing check."
+      "description": "MenuRadioGroup: the chosen value. MenuRadioItem: the value the item stands for; the item matching its group's value is checked, with role menuitemradio, aria-checked and a trailing check.",
+      "since": "0.6.0"
     }
   },
   "widths": [

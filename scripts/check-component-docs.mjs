@@ -4,6 +4,7 @@ import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import {
+  componentStatusBlock,
   registryContractBlock,
   usageGuidanceBlock,
   usageGuidanceKeys,
@@ -71,6 +72,12 @@ for (const componentId of componentIds) {
     }
   }
 
+  failures.push(...lifecycleFailures(componentId, component))
+
+  if (!docSource.includes(componentStatusBlock(component))) {
+    failures.push(`${componentId}: ${relativeDocPath} status line is missing or stale`)
+  }
+
   if (!docSource.includes(usageGuidanceBlock(component))) {
     failures.push(`${componentId}: ${relativeDocPath} When to use section is missing or stale`)
   }
@@ -90,6 +97,53 @@ if (failures.length > 0) {
 }
 
 console.log(`Component markdown docs check passed for ${componentIds.length} registry component(s).`)
+
+// A since version is the first release that shipped the component or prop, so
+// it can never be newer than the package, and a prop can't predate its
+// component. "unreleased" waits for the next release to stamp it.
+function lifecycleFailures(componentId, component) {
+  const result = []
+  const packageVersion = JSON.parse(
+    fs.readFileSync(path.join(repoRoot, "package.json"), "utf8")
+  ).version
+
+  if (!["stable", "beta", "deprecated"].includes(component.lifecycle)) {
+    result.push(`${componentId}: registry contract needs lifecycle stable, beta, or deprecated`)
+  }
+
+  const checkSince = (label, since, floor) => {
+    if (since === "unreleased") return
+    if (!isVersion(since)) {
+      result.push(`${componentId}: ${label} since must be a version or "unreleased"`)
+      return
+    }
+    if (compareVersions(since, packageVersion) > 0) {
+      result.push(`${componentId}: ${label} since ${since} is newer than package ${packageVersion}`)
+    }
+    if (floor === "unreleased" || (isVersion(floor) && compareVersions(since, floor) < 0)) {
+      result.push(`${componentId}: ${label} since ${since} predates the component (${floor})`)
+    }
+  }
+
+  checkSince("component", component.since)
+  for (const [name, prop] of Object.entries(component.props ?? {})) {
+    if (prop.since !== undefined) checkSince(`prop ${name}`, prop.since, component.since)
+  }
+
+  return result
+}
+
+function isVersion(value) {
+  return typeof value === "string" && /^\d+\.\d+\.\d+$/.test(value)
+}
+
+function compareVersions(a, b) {
+  const [left, right] = [a, b].map((value) => value.split(".").map(Number))
+  for (let index = 0; index < 3; index += 1) {
+    if (left[index] !== right[index]) return left[index] - right[index]
+  }
+  return 0
+}
 
 function hasHeading(source, heading) {
   return new RegExp(`^## ${escapeRegExp(heading)}\\s*$`, "m").test(source)

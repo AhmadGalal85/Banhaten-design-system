@@ -4,6 +4,9 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
+  componentStatusBlock,
+  componentStatusEnd,
+  componentStatusStart,
   registryContractBlock,
   registryContractEnd,
   registryContractStart,
@@ -46,6 +49,7 @@ for (const [componentId, component] of Object.entries(registry.components)) {
     }
   }
 
+  next = upsertComponentStatus(next, componentStatusBlock(component));
   next = upsertUsageGuidance(next, usageGuidanceBlock(component));
   next = upsertRegistryContract(next, registryContractBlock(component));
   next = normalizeSupportedExportSummary(next, component);
@@ -96,6 +100,24 @@ function upsertRegistryContract(source, block) {
   }
 
   return `${source.slice(0, start)}${block}${source.slice(end + registryContractEnd.length)}`;
+}
+
+// The status line sits directly under the H1 title.
+function upsertComponentStatus(source, block) {
+  const start = source.indexOf(componentStatusStart);
+  const end = source.indexOf(componentStatusEnd, start);
+
+  if (start !== -1 && end !== -1) {
+    return `${source.slice(0, start)}${block}${source.slice(end + componentStatusEnd.length)}`;
+  }
+  if (start !== -1 || end !== -1) {
+    throw new Error("Malformed generated component status block");
+  }
+
+  const titleEnd = source.indexOf("\n");
+  if (titleEnd === -1) return `${source}\n\n${block}`;
+  const rest = source.slice(titleEnd).replace(/^(\r?\n)+/, "");
+  return `${source.slice(0, titleEnd)}\n\n${block}\n\n${rest}`;
 }
 
 // The When to use block sits right after the page's opening description,

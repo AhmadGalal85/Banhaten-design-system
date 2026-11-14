@@ -1,5 +1,9 @@
 # Shimmer Text
 
+<!-- component-status:start -->
+> **Stable** component, available since 0.5.0. See the [release policy](../release-policy.md) for what each lifecycle promises.
+<!-- component-status:end -->
+
 `ShimmerText` is text with a soft brightness valley sweeping through it, for labels of work in progress such as a sync that is running or a file being read. The AI conversation components share it: the Thinking State label, the Thinking Reasoning header, the active Task List row, and the Agent Input while it enhances a prompt all use it, so they move the same way.
 
 Use it to mark a moving part inside ordinary copy. It is presentational; announce progress through your own semantics or through Thinking State.
@@ -74,6 +78,8 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 
 | Field | Values |
 | --- | --- |
+| `lifecycle` | `stable` |
+| `since` | `0.5.0` |
 | `supportedExports` | `components/shimmer-text.tsx: ShimmerText` |
 | `parts` | `ShimmerText` |
 | `registryDependencies` | None |

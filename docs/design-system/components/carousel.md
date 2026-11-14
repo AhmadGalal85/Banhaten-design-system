@@ -1,5 +1,9 @@
 # Carousel
 
+<!-- component-status:start -->
+> **Stable** component, available since 0.1.3. See the [release policy](../release-policy.md) for what each lifecycle promises.
+<!-- component-status:end -->
+
 Carousel is an Embla-backed carousel with content, item, previous, and next controls.
 
 <!-- usage-guidance:start -->
@@ -69,6 +73,8 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 
 | Field | Values |
 | --- | --- |
+| `lifecycle` | `stable` |
+| `since` | `0.1.3` |
 | `supportedExports` | `components/carousel.tsx: Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious, arabicCarouselMessages` |
 | `parts` | `Carousel`, `CarouselContent`, `CarouselItem`, `CarouselPrevious`, `CarouselNext` |
 | `registryDependencies` | `button` |

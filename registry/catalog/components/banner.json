@@ -1,6 +1,8 @@
 {
   "description": "Expanded banner system with slim, inline action, single action, input, floating, full-width, brand, grey, brand-light, and RTL variants.",
   "status": "expanded",
+  "lifecycle": "stable",
+  "since": "0.1.1",
   "variants": [
     "brand",
     "grey",

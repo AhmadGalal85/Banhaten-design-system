@@ -1,6 +1,8 @@
 {
   "description": "Expanded presentational slideout panel with desktop and mobile breakpoints, header and footer actions, slotted content, and RTL coverage. Use Sheet or Modal when overlay behavior is required.",
   "status": "expanded",
+  "lifecycle": "stable",
+  "since": "0.1.1",
   "sizes": [
     "small",
     "medium",

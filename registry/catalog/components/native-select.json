@@ -1,5 +1,7 @@
 {
   "description": "Tokenized native select field for platform forms, mobile fallback, lightweight option sets, validation state, helper text, and RTL layout.",
+  "lifecycle": "stable",
+  "since": "0.1.3",
   "dependencies": {
     "class-variance-authority": "^0.7.1",
     "lucide-react": "^1.17.0"

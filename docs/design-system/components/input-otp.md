@@ -1,5 +1,9 @@
 # Input OTP
 
+<!-- component-status:start -->
+> **Stable** component, available since 0.1.3. See the [release policy](../release-policy.md) for what each lifecycle promises.
+<!-- component-status:end -->
+
 Input OTP captures one-time passcodes and short verification codes. It reuses the Banhaten Input surface and typography while adding grouped slots, paste distribution, hidden form value, masking, custom length, and RTL-aware keyboard navigation.
 
 <!-- usage-guidance:start -->
@@ -78,6 +82,8 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 
 | Field | Values |
 | --- | --- |
+| `lifecycle` | `stable` |
+| `since` | `0.1.3` |
 | `supportedExports` | `components/input-otp.tsx: InputOTP, InputOTPSeparator` |
 | `parts` | `InputOTP`, `InputOTPSeparator` |
 | `registryDependencies` | `input` |

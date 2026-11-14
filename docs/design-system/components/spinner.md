@@ -1,5 +1,9 @@
 # Spinner
 
+<!-- component-status:start -->
+> **Stable** component, available since 0.1.1. See the [release policy](../release-policy.md) for what each lifecycle promises.
+<!-- component-status:end -->
+
 Spinner is a compact loading indicator for buttons, inline feedback, status rows, and pending regions. `Spinner` is the simple steady loader, while `DynamicSpinner` uses the smoother variable-arc motion for moments that benefit from a more organic loading state.
 
 <!-- usage-guidance:start -->
@@ -85,6 +89,8 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 
 | Field | Values |
 | --- | --- |
+| `lifecycle` | `stable` |
+| `since` | `0.1.1` |
 | `supportedExports` | `components/spinner.tsx: DynamicSpinner, Spinner` |
 | `parts` | `Spinner`, `DynamicSpinner` |
 | `registryDependencies` | None |

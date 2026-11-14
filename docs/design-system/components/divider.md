@@ -1,5 +1,9 @@
 # Divider
 
+<!-- component-status:start -->
+> **Stable** component, available since 0.1.1. See the [release policy](../release-policy.md) for what each lifecycle promises.
+<!-- component-status:end -->
+
 Dividers, also called separators, separate related content without creating a new surface. `Divider` is the canonical separator primitive for plain horizontal and vertical rules.
 
 Figma reference: `Divider`, node `165:3111`.
@@ -124,6 +128,8 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 
 | Field | Values |
 | --- | --- |
+| `lifecycle` | `stable` |
+| `since` | `0.1.1` |
 | `supportedExports` | `components/divider.tsx: ContentDivider, Divider, dividerVariants` |
 | `parts` | `Divider`, `ContentDivider` |
 | `registryDependencies` | None |

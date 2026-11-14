@@ -1,5 +1,9 @@
 # Activity Heatmap
 
+<!-- component-status:start -->
+> **Stable** pattern, available since 0.3.0. See the [release policy](../release-policy.md) for what each lifecycle promises.
+<!-- component-status:end -->
+
 `ActivityHeatmap` visualizes activity as seven-day week columns with five intensity levels. It is domain-neutral: contribution totals, period controls, headings, and product-specific copy belong to the surrounding composition.
 
 <!-- usage-guidance:start -->
@@ -78,6 +82,8 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 
 | Field | Values |
 | --- | --- |
+| `lifecycle` | `stable` |
+| `since` | `0.3.0` |
 | `supportedExports` | `components/expanded/ActivityHeatmap.tsx: ActivityHeatmap` |
 | `parts` | `ActivityHeatmap` |
 | `registryDependencies` | None |

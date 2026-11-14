@@ -1,5 +1,9 @@
 # Empty State
 
+<!-- component-status:start -->
+> **Stable** pattern, available since 0.1.3. See the [release policy](../release-policy.md) for what each lifecycle promises.
+<!-- component-status:end -->
+
 Empty State is a reusable result-state composition for no-results, first-run, or cleared workflow moments. It uses a neutral tokenized icon halo, 17px semibold title text, 15px regular supporting copy, and optional Banhaten Button actions.
 
 <!-- usage-guidance:start -->
@@ -79,6 +83,8 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 
 | Field | Values |
 | --- | --- |
+| `lifecycle` | `stable` |
+| `since` | `0.1.3` |
 | `supportedExports` | `components/expanded/EmptyState.tsx: EmptyState` |
 | `parts` | `EmptyState` |
 | `registryDependencies` | `button` |

@@ -10,11 +10,36 @@ const contract = JSON.parse(
 export const capabilityKeys = Object.keys(contract.capabilities)
 export const registryContractStart = "<!-- registry-contract:start -->"
 export const registryContractEnd = "<!-- registry-contract:end -->"
+export const componentStatusStart = "<!-- component-status:start -->"
+export const componentStatusEnd = "<!-- component-status:end -->"
+export const lifecycleLabels = {
+  stable: "Stable",
+  beta: "Beta",
+  deprecated: "Deprecated",
+}
 export const usageGuidanceStart = "<!-- usage-guidance:start -->"
 export const usageGuidanceEnd = "<!-- usage-guidance:end -->"
 
 /** The required usage-guidance fields, in the order the docs show them. */
 export const usageGuidanceKeys = ["recommendedFor", "avoidWhen"]
+
+/**
+ * One line under the page title with the contract's lifecycle, tier and first
+ * release, so the support promise is the first thing a reader sees.
+ */
+export function componentStatusBlock(component) {
+  const lifecycle = lifecycleLabels[component.lifecycle] ?? component.lifecycle
+  const tier = component.status === "expanded" ? "pattern" : "component"
+  const released =
+    component.since === "unreleased"
+      ? "not released yet"
+      : `available since ${component.since}`
+  return [
+    componentStatusStart,
+    `> **${lifecycle}** ${tier}, ${released}. See the [release policy](../release-policy.md) for what each lifecycle promises.`,
+    componentStatusEnd,
+  ].join("\n")
+}
 
 /**
  * The "When to use" section rendered from the contract's `recommendedFor`
@@ -42,6 +67,8 @@ export function usageGuidanceBlock(component) {
 
 export function registryContractBlock(component) {
   const rows = [
+    ["lifecycle", [component.lifecycle]],
+    ["since", [component.since]],
     ["supportedExports", formatSupportedExportModules(component.supportedExports)],
     ["parts", component.parts],
     ["registryDependencies", component.registryDependencies ?? []],
@@ -78,7 +105,8 @@ function formatSupportedExportModules(modules = []) {
 }
 
 function formatComponentProp(prop) {
-  return `${escapeTableCell(prop.type)}; default ${formatDefaultValue(prop.default)}; ${escapeTableCell(prop.description)}`
+  const since = prop.since ? `; since ${prop.since}` : ""
+  return `${escapeTableCell(prop.type)}; default ${formatDefaultValue(prop.default)}; ${escapeTableCell(prop.description)}${since}`
 }
 
 function formatDefaultValue(value) {

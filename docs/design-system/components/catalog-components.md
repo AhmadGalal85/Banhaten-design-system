@@ -1,5 +1,9 @@
 # Catalog Components
 
+<!-- component-status:start -->
+> **Stable** pattern, available since 0.1.1. See the [release policy](../release-policy.md) for what each lifecycle promises.
+<!-- component-status:end -->
+
 Catalog Components is an expanded-tier showcase bundle for catalog-style product pages. It brings together breadcrumbs, catalog-only dividers, catalog tag previews, file upload states, and table previews.
 
 <!-- usage-guidance:start -->
@@ -67,6 +71,8 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 
 | Field | Values |
 | --- | --- |
+| `lifecycle` | `stable` |
+| `since` | `0.1.1` |
 | `supportedExports` | `components/expanded/CatalogComponentsShowcase.tsx: CatalogComponentsShowcase`, `components/expanded/CatalogDivider.tsx: CatalogContentDivider, CatalogDivider` |
 | `parts` | `CatalogContentDivider`, `CatalogDivider`, `CatalogComponentsShowcase` |
 | `registryDependencies` | `breadcrumbs`, `button`, `file-upload`, `table`, `tag` |

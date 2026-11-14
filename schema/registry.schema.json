@@ -37,12 +37,19 @@
         "parts",
         "supportedExports",
         "files",
-        "examples"
+        "examples",
+        "lifecycle",
+        "since"
       ],
       "additionalProperties": false,
       "properties": {
         "description": { "type": "string", "minLength": 1 },
         "status": { "enum": ["expanded"] },
+        "lifecycle": {
+          "description": "Support promise for the component. stable: supported public API; beta: usable, but the API may still change in a minor release; deprecated: kept for the documented deprecation window, with a replacement in the docs.",
+          "enum": ["stable", "beta", "deprecated"]
+        },
+        "since": { "$ref": "#/$defs/sinceVersion" },
         "dependencies": { "$ref": "#/$defs/dependencies" },
         "registryDependencies": { "$ref": "#/$defs/stringArray" },
         "parts": {
@@ -156,8 +163,14 @@
           "type": ["string", "number", "boolean", "null"]
         },
         "description": { "type": "string", "minLength": 1 },
+        "since": { "$ref": "#/$defs/sinceVersion" },
         "deprecated": { "type": "boolean" }
       }
+    },
+    "sinceVersion": {
+      "description": "The first package version that shipped this component or prop, or unreleased until the next release stamps it. A prop without since shipped with its component.",
+      "type": "string",
+      "pattern": "^(unreleased|(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*))$"
     },
     "supportedExportModule": {
       "type": "object",

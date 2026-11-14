@@ -1,5 +1,7 @@
 {
   "description": "Figma-matched accessible range control built on Radix Slider with single and double-node values, text and tooltip indicators, RTL, vertical, disabled, ticked, tone, size, pill, and keyboard-ready states, plus a stepped slider for a fixed set of steps and a compact scrubber bar.",
+  "lifecycle": "stable",
+  "since": "0.1.1",
   "dependencies": {
     "@radix-ui/react-slider": "^1.4.0",
     "class-variance-authority": "^0.7.1"

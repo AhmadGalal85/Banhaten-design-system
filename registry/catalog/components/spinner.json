@@ -1,5 +1,7 @@
 {
   "description": "Small composable loading indicators with a steady Spinner and a smoother variable-arc DynamicSpinner, both inheriting text color and CSS variable sizing.",
+  "lifecycle": "stable",
+  "since": "0.1.1",
   "dependencies": {},
   "parts": [
     "Spinner",

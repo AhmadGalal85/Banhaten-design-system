@@ -1,5 +1,9 @@
 # Button
 
+<!-- component-status:start -->
+> **Stable** component, available since 0.1.1. See the [release policy](../release-policy.md) for what each lifecycle promises.
+<!-- component-status:end -->
+
 Button is the primary action primitive for forms, workflows, navigation actions, and destructive confirmations. It supports semantic variants, text and icon sizes, loading composition, link composition through `asChild`, and RTL-safe icon behavior.
 
 <!-- usage-guidance:start -->
@@ -145,15 +149,17 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 
 | Field | Values |
 | --- | --- |
+| `lifecycle` | `stable` |
+| `since` | `0.1.1` |
 | `supportedExports` | `components/button.tsx: Button, buttonVariants, CloseButton, closeButtonVariants` |
 | `parts` | `Button`, `CloseButton` |
 | `registryDependencies` | `spinner` |
 | `props.variant` | `"default" \| "secondary" \| "soft" \| "outline" \| "ghost" \| "ghost-primary" \| "danger" \| "soft-danger" \| "white" \| "success" \| "warning" \| "link" \| "destructive" \| "soft-destructive"; default "default"; Twelve canonical semantic treatments. The deprecated destructive and soft-destructive compatibility aliases remain accepted and map to danger and soft-danger, respectively.` |
 | `props.density` | `"compact" \| "default" \| "comfortable"; default "comfortable"; Preferred cross-component sizing contract. Maps to legacy xs, sm, or default sizes while preserving icon-only sizing.` |
-| `props.shape` | `"default" \| "pill"; default "default"; The Figma Icon Button form. pill rounds the button fully with radius-full; default keeps the control radius.` |
-| `props.inline` | `boolean; default false; With variant="link", renders the Figma Link Button: no padding or fill, 20/24/28px tall for sm/default/lg, a 2px icon gap, and an underline on hover and press. Without it the link keeps the button box.` |
-| `props.linkStyle` | `"primary" \| "neutral" \| "danger" \| "white"; default "primary"; With variant="link", the Figma Link Button style: content-link, content-default, content-danger-default, or content-on-color text.` |
-| `props.underline` | `boolean; default false; With variant="link", keeps the label underlined at rest.` |
+| `props.shape` | `"default" \| "pill"; default "default"; The Figma Icon Button form. pill rounds the button fully with radius-full; default keeps the control radius.; since unreleased` |
+| `props.inline` | `boolean; default false; With variant="link", renders the Figma Link Button: no padding or fill, 20/24/28px tall for sm/default/lg, a 2px icon gap, and an underline on hover and press. Without it the link keeps the button box.; since unreleased` |
+| `props.linkStyle` | `"primary" \| "neutral" \| "danger" \| "white"; default "primary"; With variant="link", the Figma Link Button style: content-link, content-default, content-danger-default, or content-on-color text.; since unreleased` |
+| `props.underline` | `boolean; default false; With variant="link", keeps the label underlined at rest.; since unreleased` |
 | `densities` | `compact`, `default`, `comfortable` |
 | `features` | `CloseButton: the Figma Close Button, a round icon-only dismiss control. variant ghost (default; content-subtle icon, ghost-hover fill), white (content-on-color icon for colored surfaces, 50% opacity when disabled) or outlined (interactive-secondary fill with a 1px border-subtle edge); size xs/sm/md/lg = 16/20/24/32px with 12/16/20/24px icons (default md); radius-full; 2px focus ring at 30% (--elevation-component-focus-ring-sm); label sets the accessible name (default "Close"); children replace the built-in X icon; asChild supported.` |
 | `sizes` | `xs`, `sm`, `default`, `lg`, `xl`, `icon-2xs`, `icon-xs`, `icon-sm`, `icon`, `icon-lg`, `icon-xl` |

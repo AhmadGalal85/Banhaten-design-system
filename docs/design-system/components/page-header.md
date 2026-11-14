@@ -1,5 +1,9 @@
 # Page Header
 
+<!-- component-status:start -->
+> **Stable** pattern, available since 0.1.1. See the [release policy](../release-policy.md) for what each lifecycle promises.
+<!-- component-status:end -->
+
 Page headers introduce a page or section with optional hierarchy, title metadata, actions, description, and local tabs.
 
 Figma reference: `Page Header`, node `1154:2816` in `Design system 3.0 Copy`.
@@ -141,6 +145,8 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 
 | Field | Values |
 | --- | --- |
+| `lifecycle` | `stable` |
+| `since` | `0.1.1` |
 | `supportedExports` | `components/expanded/PageHeader.tsx: PageHeader` |
 | `parts` | `PageHeader` |
 | `registryDependencies` | `breadcrumbs`, `button`, `tabs` |

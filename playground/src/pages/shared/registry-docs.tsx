@@ -3,6 +3,8 @@
 import * as React from "react"
 import { CheckIcon, XIcon } from "lucide-react"
 
+import { Badge } from "@/components/ui/badge"
+
 import registryIndex from "../../../../registry/index.json"
 import componentContract from "../../../../registry/component-contract.json"
 import {
@@ -38,6 +40,8 @@ type RegistryComponent = RegistryExportComponent & {
   rtl?: Record<string, string | boolean>
   recommendedFor?: string[]
   avoidWhen?: string[]
+  lifecycle?: RegistryLifecycle
+  since?: string
   status?: string
   supportedExports: RegistrySupportedExportModule[]
   [key: string]: unknown
@@ -45,8 +49,21 @@ type RegistryComponent = RegistryExportComponent & {
 
 type RegistryComponentProp = {
   default: boolean | null | number | string
+  deprecated?: boolean
   description: string
+  since?: string
   type: string
+}
+
+type RegistryLifecycle = "stable" | "beta" | "deprecated"
+
+const lifecycleBadges: Record<
+  RegistryLifecycle,
+  { color: "green" | "amber" | "danger"; label: string }
+> = {
+  stable: { color: "green", label: "Stable" },
+  beta: { color: "amber", label: "Beta" },
+  deprecated: { color: "danger", label: "Deprecated" },
 }
 
 type RegistryIndex = {
@@ -400,6 +417,39 @@ function RegistryPillList({
 }
 
 /**
+ * Lifecycle, tier, and first release from the contract, shown beside the page
+ * title so readers know the support promise before they read the API.
+ */
+export function RegistryLifecycleBadges({ componentId }: { componentId: string }) {
+  const component = getRegistryComponent(componentId)
+
+  if (!component?.lifecycle || !component.since) {
+    return null
+  }
+
+  const lifecycle = lifecycleBadges[component.lifecycle]
+  const unreleased = component.since === "unreleased"
+
+  return (
+    <div
+      className="flex flex-wrap items-center gap-2"
+      data-component-lifecycle={component.lifecycle}
+      data-component-since={component.since}
+    >
+      <Badge color={lifecycle.color} type="dot">
+        {lifecycle.label}
+      </Badge>
+      <Badge color="neutral">
+        {component.status === "expanded" ? "Pattern" : "Component"}
+      </Badge>
+      <Badge color={unreleased ? "purple" : "neutral"}>
+        {unreleased ? "Not released yet" : `Since ${component.since}`}
+      </Badge>
+    </div>
+  )
+}
+
+/**
  * The contract's recommendedFor and avoidWhen, shown first on every component
  * page. The markdown docs and `banhaten docs` read the same two fields.
  */
@@ -459,6 +509,11 @@ function UsageGuidanceList({
       </ul>
     </div>
   )
+}
+
+function formatPropSince(since?: string) {
+  if (!since) return ""
+  return since === "unreleased" ? "New in the next release." : `Added in ${since}.`
 }
 
 function getDocsNavItems(componentId: string): DocsAnchorNavItem[] {
@@ -690,7 +745,9 @@ function getApiRows(_componentId: string, component: RegistryComponent) {
       name,
       type: prop.type,
       defaultValue: formatRegistryPropDefault(prop.default),
-      description: prop.description,
+      description: [prop.description, formatPropSince(prop.since)]
+        .filter(Boolean)
+        .join(" "),
     })),
   ]
 

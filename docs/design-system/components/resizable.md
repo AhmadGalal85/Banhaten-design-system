@@ -1,5 +1,9 @@
 # Resizable
 
+<!-- component-status:start -->
+> **Stable** component, available since 0.1.3. See the [release policy](../release-policy.md) for what each lifecycle promises.
+<!-- component-status:end -->
+
 Resizable wraps `react-resizable-panels` for split panes and workbench layouts.
 
 <!-- usage-guidance:start -->
@@ -65,6 +69,8 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 
 | Field | Values |
 | --- | --- |
+| `lifecycle` | `stable` |
+| `since` | `0.1.3` |
 | `supportedExports` | `components/resizable.tsx: ResizableHandle, ResizablePanel, ResizablePanelGroup` |
 | `parts` | `ResizablePanelGroup`, `ResizablePanel`, `ResizableHandle` |
 | `registryDependencies` | None |

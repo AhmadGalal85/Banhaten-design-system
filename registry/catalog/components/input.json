@@ -1,5 +1,7 @@
 {
   "description": "Tokenized input field with native quantity stepping, action-button contracts, semantic control density, labels, helper and error text, icons, shortcuts, add-ons, tags, default and soft styles, and RTL states.",
+  "lifecycle": "stable",
+  "since": "0.1.1",
   "dependencies": {
     "class-variance-authority": "^0.7.1",
     "lucide-react": "^1.17.0"
@@ -78,7 +80,8 @@
     "hasLabelInformationIcon": {
       "type": "boolean",
       "default": false,
-      "description": "Shows the library label's 16px information icon after the label and optional text, matching Select and Textarea labels."
+      "description": "Shows the library label's 16px information icon after the label and optional text, matching Select and Textarea labels.",
+      "since": "unreleased"
     },
     "isRequired": {
       "type": "boolean",

@@ -70,6 +70,12 @@ test.describe("documentation consistency", () => {
         `${definition.id} is missing its Alternatives section`
       ).toBeVisible()
 
+      // Lifecycle, tier and since badges sit above the page title.
+      await expect(
+        page.locator("[data-component-lifecycle]").first(),
+        `${definition.id} is missing its lifecycle badges`
+      ).toBeVisible()
+
       // When to use comes from the contract's recommendedFor and avoidWhen,
       // and it leads the page so fit rules come before the API.
       const guidance = page.locator("[data-usage-guidance]").first()

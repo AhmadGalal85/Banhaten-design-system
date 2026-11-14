@@ -1,5 +1,7 @@
 {
   "description": "Workspace bar above page content with a flexible location region, a search landmark, and flush icon or text actions that keep their design footprint while exposing 40px pointer targets.",
+  "lifecycle": "stable",
+  "since": "0.5.0",
   "dependencies": {
     "@radix-ui/react-slot": "^1.2.3"
   },

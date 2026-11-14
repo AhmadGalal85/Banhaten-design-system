@@ -1,5 +1,9 @@
 # Slider
 
+<!-- component-status:start -->
+> **Stable** component, available since 0.1.1. See the [release policy](../release-policy.md) for what each lifecycle promises.
+<!-- component-status:end -->
+
 Slider is an accessible value and range control built on Radix Slider. It matches the Figma single-node and double-node slider sets, including text and tooltip indicators above or below the thumb, RTL, tick marks, disabled state, vertical orientation, and the large pill treatment used by the investment savings background.
 
 <!-- usage-guidance:start -->
@@ -139,6 +143,8 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 
 | Field | Values |
 | --- | --- |
+| `lifecycle` | `stable` |
+| `since` | `0.1.1` |
 | `supportedExports` | `components/slider.tsx: Scrubber, scrubberVariants, Slider, sliderVariants, SteppedSlider` |
 | `parts` | `Slider`, `SteppedSlider`, `Scrubber` |
 | `registryDependencies` | None |

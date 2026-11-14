@@ -1,5 +1,7 @@
 {
   "description": "One-time passcode input composed from the Banhaten Input surface, control typography, labels, helper text, tokenized slot gaps, paste handling, grouped slots, masked values, and RTL-aware keyboard navigation.",
+  "lifecycle": "stable",
+  "since": "0.1.3",
   "dependencies": {
     "class-variance-authority": "^0.7.1"
   },

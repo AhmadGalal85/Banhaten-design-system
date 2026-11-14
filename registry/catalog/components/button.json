@@ -1,5 +1,7 @@
 {
   "description": "Accessible button primitive with semantic variants, size scale, loading composition, and RTL-safe icon behavior.",
+  "lifecycle": "stable",
+  "since": "0.1.1",
   "dependencies": {
     "@radix-ui/react-slot": "^1.2.3",
     "class-variance-authority": "^0.7.1"
@@ -36,22 +38,26 @@
     "shape": {
       "type": "\"default\" | \"pill\"",
       "default": "default",
-      "description": "The Figma Icon Button form. pill rounds the button fully with radius-full; default keeps the control radius."
+      "description": "The Figma Icon Button form. pill rounds the button fully with radius-full; default keeps the control radius.",
+      "since": "unreleased"
     },
     "inline": {
       "type": "boolean",
       "default": false,
-      "description": "With variant=\"link\", renders the Figma Link Button: no padding or fill, 20/24/28px tall for sm/default/lg, a 2px icon gap, and an underline on hover and press. Without it the link keeps the button box."
+      "description": "With variant=\"link\", renders the Figma Link Button: no padding or fill, 20/24/28px tall for sm/default/lg, a 2px icon gap, and an underline on hover and press. Without it the link keeps the button box.",
+      "since": "unreleased"
     },
     "linkStyle": {
       "type": "\"primary\" | \"neutral\" | \"danger\" | \"white\"",
       "default": "primary",
-      "description": "With variant=\"link\", the Figma Link Button style: content-link, content-default, content-danger-default, or content-on-color text."
+      "description": "With variant=\"link\", the Figma Link Button style: content-link, content-default, content-danger-default, or content-on-color text.",
+      "since": "unreleased"
     },
     "underline": {
       "type": "boolean",
       "default": false,
-      "description": "With variant=\"link\", keeps the label underlined at rest."
+      "description": "With variant=\"link\", keeps the label underlined at rest.",
+      "since": "unreleased"
     }
   },
   "defaults": {

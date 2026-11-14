@@ -7,7 +7,7 @@ it follows this shape.
 ## The shape
 
 ```
-Header
+Header           lifecycle, tier and since badges above the title
 Anchor nav
 0. When to use    recommendedFor and avoidWhen from the registry contract
 1. Base           the component with no options applied
@@ -35,6 +35,16 @@ phrase. When another component does the job better, end the avoid entry with
 
 `npm run docs:check` fails if either list is empty or the markdown block is
 stale. The docs-consistency e2e fails if a page doesn't render both lists.
+
+## Lifecycle and since
+
+Each contract also sets `lifecycle` (`stable`, `beta` or `deprecated`) and
+`since`, the first release that shipped it. Props added later carry their own
+`since`. The playground shows them as badges above the title and in the API
+Reference descriptions. The markdown page gets a generated status line under
+its title, between `<!-- component-status:start -->` and
+`<!-- component-status:end -->`. See the [release policy](./release-policy.md)
+for what each lifecycle promises and how `unreleased` gets stamped.
 
 ## Writing a page
 

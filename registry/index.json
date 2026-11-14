@@ -43,6 +43,8 @@
   "components": {
     "accordion": {
       "description": "Accessible disclosure primitive with single or multiple expansion, Banhaten variants, size scale, animation, and RTL-safe text alignment.",
+      "lifecycle": "stable",
+      "since": "0.1.1",
       "dependencies": {
         "@radix-ui/react-accordion": "^1.2.12",
         "class-variance-authority": "^0.7.1",
@@ -150,6 +152,8 @@
     },
     "aspect-ratio": {
       "description": "Radix AspectRatio wrapper for fixed-format media, screenshots, previews, and product surfaces with Banhaten radius and neutral background tokens.",
+      "lifecycle": "stable",
+      "since": "0.1.3",
       "dependencies": {
         "@radix-ui/react-aspect-ratio": "^1.1.11"
       },
@@ -197,6 +201,8 @@
     },
     "avatar": {
       "description": "Figma-matched user avatar primitive with image, initials, icon fallback, circular and rounded forms, status dots, call-to-action overlays, stacked group count, size scale, and RTL-safe overlap.",
+      "lifecycle": "stable",
+      "since": "0.1.1",
       "dependencies": {
         "@radix-ui/react-avatar": "^1.1.10",
         "class-variance-authority": "^0.7.1",
@@ -403,6 +409,8 @@
     },
     "badge": {
       "description": "Figma Badge primitive with light, outline, and solid styles, semantic accent colors, dot, flag, icon, numeric, optional split trailing actions, and RTL-safe composition.",
+      "lifecycle": "stable",
+      "since": "0.1.1",
       "dependencies": {
         "@radix-ui/react-slot": "^1.2.3",
         "class-variance-authority": "^0.7.1"
@@ -577,6 +585,8 @@
     },
     "tag": {
       "description": "Figma Tag primitive with simple, dot, flag, avatar, and icon types, default/active/disabled states plus native hover and focus-visible styling, xs/md/lg sizes, optional close button, and RTL-safe composition.",
+      "lifecycle": "stable",
+      "since": "0.1.1",
       "dependencies": {
         "@radix-ui/react-slot": "^1.2.3",
         "class-variance-authority": "^0.7.1",
@@ -711,6 +721,8 @@
     },
     "attribute": {
       "description": "Figma Attribute Card primitive for semantic description lists, key-value rows, detail cards, status values, copyable values, loading rows, two-column summaries, and RTL-safe layouts.",
+      "lifecycle": "stable",
+      "since": "0.1.1",
       "dependencies": {
         "class-variance-authority": "^0.7.1"
       },
@@ -723,12 +735,14 @@
         "AttributeList.layout": {
           "type": "\"inline\" | \"end\" | \"stacked\" | \"two-column\"",
           "default": "inline",
-          "description": "inline keeps a label column beside the value; end is Figma's Right Align card, the same row with values at the inline end; stacked puts the value under the label; two-column pairs rows in a responsive grid."
+          "description": "inline keeps a label column beside the value; end is Figma's Right Align card, the same row with values at the inline end; stacked puts the value under the label; two-column pairs rows in a responsive grid.",
+          "since": "unreleased"
         },
         "AttributeItem.valueAlign": {
           "type": "\"start\" | \"end\" | \"stretch\"",
           "default": "end in the end layout, start otherwise",
-          "description": "Where the value sits in its row. end uses logical alignment, so it is the left edge in RTL."
+          "description": "Where the value sits in its row. end uses logical alignment, so it is the left edge in RTL.",
+          "since": "unreleased"
         }
       },
       "parts": [
@@ -833,6 +847,8 @@
     },
     "button": {
       "description": "Accessible button primitive with semantic variants, size scale, loading composition, and RTL-safe icon behavior.",
+      "lifecycle": "stable",
+      "since": "0.1.1",
       "dependencies": {
         "@radix-ui/react-slot": "^1.2.3",
         "class-variance-authority": "^0.7.1"
@@ -869,22 +885,26 @@
         "shape": {
           "type": "\"default\" | \"pill\"",
           "default": "default",
-          "description": "The Figma Icon Button form. pill rounds the button fully with radius-full; default keeps the control radius."
+          "description": "The Figma Icon Button form. pill rounds the button fully with radius-full; default keeps the control radius.",
+          "since": "unreleased"
         },
         "inline": {
           "type": "boolean",
           "default": false,
-          "description": "With variant=\"link\", renders the Figma Link Button: no padding or fill, 20/24/28px tall for sm/default/lg, a 2px icon gap, and an underline on hover and press. Without it the link keeps the button box."
+          "description": "With variant=\"link\", renders the Figma Link Button: no padding or fill, 20/24/28px tall for sm/default/lg, a 2px icon gap, and an underline on hover and press. Without it the link keeps the button box.",
+          "since": "unreleased"
         },
         "linkStyle": {
           "type": "\"primary\" | \"neutral\" | \"danger\" | \"white\"",
           "default": "primary",
-          "description": "With variant=\"link\", the Figma Link Button style: content-link, content-default, content-danger-default, or content-on-color text."
+          "description": "With variant=\"link\", the Figma Link Button style: content-link, content-default, content-danger-default, or content-on-color text.",
+          "since": "unreleased"
         },
         "underline": {
           "type": "boolean",
           "default": false,
-          "description": "With variant=\"link\", keeps the label underlined at rest."
+          "description": "With variant=\"link\", keeps the label underlined at rest.",
+          "since": "unreleased"
         }
       },
       "defaults": {
@@ -1077,6 +1097,8 @@
     },
     "card": {
       "description": "Token-built card primitive with vertical and horizontal image layouts, full-image treatment, desktop/mobile spacing, Button-composed footer actions, and RTL-safe copy.",
+      "lifecycle": "stable",
+      "since": "0.1.1",
       "dependencies": {
         "class-variance-authority": "^0.7.1",
         "lucide-react": "^1.17.0"
@@ -1223,6 +1245,8 @@
     },
     "chart": {
       "description": "Eight token-driven ECharts families and 18 ready-made chart blocks, with responsive SVG rendering, theme-aware typography, tooltips, legends, brushes, and compatible Recharts wrappers.",
+      "lifecycle": "stable",
+      "since": "0.1.3",
       "dependencies": {
         "recharts": "^3.9.2",
         "echarts": "^6.1.0",
@@ -1505,6 +1529,8 @@
     },
     "carousel": {
       "description": "Embla-backed carousel with content, item, previous, and next controls, horizontal or vertical orientation, and RTL-safe directional icons.",
+      "lifecycle": "stable",
+      "since": "0.1.3",
       "dependencies": {
         "embla-carousel-react": "^8.6.0",
         "lucide-react": "^1.17.0"
@@ -1573,6 +1599,8 @@
     },
     "button-group": {
       "description": "Connected Button Group and Toggle Group primitives with semantic control density, fixed or content-width items, reusable surface styling, RTL-safe spacing, and accessible pressed states.",
+      "lifecycle": "stable",
+      "since": "0.1.1",
       "dependencies": {
         "@radix-ui/react-slot": "^1.2.3",
         "class-variance-authority": "^0.7.1"
@@ -1720,6 +1748,8 @@
     },
     "segmented-control": {
       "description": "Content-width single or multiple selection control with semantic density, an optional non-interactive label segment, keyboard navigation, pressed states, and RTL support.",
+      "lifecycle": "stable",
+      "since": "0.2.0",
       "dependencies": {},
       "registryDependencies": [
         "button-group"
@@ -1798,6 +1828,8 @@
     },
     "toggle": {
       "description": "Radix Switch-backed toggle primitive and labeled field composition with sm/md geometry, active and disabled states, optional handle icons, tokenized focus ring, and RTL-safe label placement.",
+      "lifecycle": "stable",
+      "since": "0.1.1",
       "dependencies": {
         "@radix-ui/react-switch": "^1.3.0",
         "class-variance-authority": "^0.7.1",
@@ -1904,6 +1936,8 @@
     },
     "menu": {
       "description": "Radix DropdownMenu-backed, Figma-matched menu surface and composable menu item slots for default, multiline, call-to-action, progress, divider, button, label, caption, badge, switch, avatar, meta text, submenus, and RTL layouts.",
+      "lifecycle": "stable",
+      "since": "0.1.1",
       "dependencies": {
         "@radix-ui/react-dropdown-menu": "^2.1.17",
         "@radix-ui/react-slot": "^1.2.3",
@@ -1986,12 +2020,14 @@
         "onValueChange": {
           "type": "(value: string) => void",
           "default": null,
-          "description": "MenuRadioGroup only. Receives the value of the MenuRadioItem that was chosen."
+          "description": "MenuRadioGroup only. Receives the value of the MenuRadioItem that was chosen.",
+          "since": "0.6.0"
         },
         "value": {
           "type": "string",
           "default": null,
-          "description": "MenuRadioGroup: the chosen value. MenuRadioItem: the value the item stands for; the item matching its group's value is checked, with role menuitemradio, aria-checked and a trailing check."
+          "description": "MenuRadioGroup: the chosen value. MenuRadioItem: the value the item stands for; the item matching its group's value is checked, with role menuitemradio, aria-checked and a trailing check.",
+          "since": "0.6.0"
         }
       },
       "widths": [
@@ -2135,6 +2171,8 @@
     },
     "menubar": {
       "description": "Radix Menubar-backed application menu with trigger, content, item, checkbox, radio, label, separator, shortcut, and keyboard navigation parts.",
+      "lifecycle": "stable",
+      "since": "0.1.3",
       "dependencies": {
         "@radix-ui/react-menubar": "^1.1.19",
         "lucide-react": "^1.17.0"
@@ -2243,6 +2281,8 @@
     },
     "command": {
       "description": "cmdk-backed command menu with search input, grouped results, keyboard navigation, shortcuts, separators, and empty state.",
+      "lifecycle": "stable",
+      "since": "0.1.3",
       "dependencies": {
         "cmdk": "^1.1.1",
         "lucide-react": "^1.17.0"
@@ -2369,6 +2409,8 @@
     },
     "context-menu": {
       "description": "Radix ContextMenu-backed right-click menu with item, checkbox, radio, label, separator, shortcut, and submenu parts.",
+      "lifecycle": "stable",
+      "since": "0.1.3",
       "dependencies": {
         "@radix-ui/react-context-menu": "^2.3.2",
         "lucide-react": "^1.17.0"
@@ -2474,6 +2516,8 @@
     },
     "tooltip": {
       "description": "Radix Tooltip-backed primitive with Figma-matched dark and default surfaces, small and large sizes, shortcut and close slots, logical pointer positions, tokenized shadows, and RTL-safe layout.",
+      "lifecycle": "stable",
+      "since": "0.1.1",
       "dependencies": {
         "@radix-ui/react-tooltip": "^1.2.9",
         "class-variance-authority": "^0.7.1",
@@ -2622,6 +2666,8 @@
     },
     "popover": {
       "description": "Token-built popover primitive with click, focus, and hover-capable triggers, positioned content, optional arrow, alignment and offset controls, close affordance, small to large surfaces, and RTL-safe composition.",
+      "lifecycle": "stable",
+      "since": "0.1.3",
       "dependencies": {
         "@radix-ui/react-popover": "^1.1.19",
         "class-variance-authority": "^0.7.1",
@@ -2762,6 +2808,8 @@
     },
     "hover-card": {
       "description": "Radix HoverCard-backed preview surface for rich hover and focus context with tokenized raised content.",
+      "lifecycle": "stable",
+      "since": "0.1.3",
       "dependencies": {
         "@radix-ui/react-hover-card": "^1.1.18"
       },
@@ -2823,6 +2871,8 @@
     },
     "modal": {
       "description": "Radix Dialog-backed modal primitive with Figma Small, Default, and Large sizes, tokenized raised surface, header/body/footer slots, ConfirmModal guardrails, Button actions, Checkbox opt-out, and RTL-safe layout.",
+      "lifecycle": "stable",
+      "since": "0.1.1",
       "dependencies": {
         "@radix-ui/react-dialog": "^1.1.16",
         "class-variance-authority": "^0.7.1",
@@ -3003,6 +3053,8 @@
     },
     "alert-dialog": {
       "description": "Radix AlertDialog-backed confirmation primitive for destructive or consequential actions with tokenized alert surface, semantic intent icon, safe cancel/action buttons, focus management, and RTL-safe layout.",
+      "lifecycle": "stable",
+      "since": "0.1.3",
       "dependencies": {
         "@radix-ui/react-alert-dialog": "^1.1.18",
         "class-variance-authority": "^0.7.1",
@@ -3131,6 +3183,8 @@
     },
     "checkbox": {
       "description": "Figma-matched checkbox primitive and checkbox card composition with 20px root, 16px control, selected and disabled states, native hover styling, component shadow, body text styles, and RTL-safe layout.",
+      "lifecycle": "stable",
+      "since": "0.1.1",
       "dependencies": {
         "@radix-ui/react-checkbox": "^1.3.3",
         "class-variance-authority": "^0.7.1",
@@ -3254,6 +3308,8 @@
     },
     "collapsible": {
       "description": "Radix Collapsible wrapper for disclosure sections with tokenized trigger, icon rotation, content slots, and an unstyled animated panel.",
+      "lifecycle": "stable",
+      "since": "0.1.3",
       "dependencies": {
         "@radix-ui/react-collapsible": "^1.1.15",
         "lucide-react": "^1.17.0"
@@ -3330,6 +3386,8 @@
     },
     "radio-group": {
       "description": "Native-input radio primitive and group composition with field rows, group label, description, error and disabled states, horizontal and vertical layouts, controlled or uncontrolled value, and RTL-safe tokenized copy.",
+      "lifecycle": "stable",
+      "since": "0.1.1",
       "dependencies": {
         "class-variance-authority": "^0.7.1"
       },
@@ -3438,6 +3496,8 @@
     },
     "radio-card": {
       "description": "Figma Radio Card component with seven content types, default/active/disabled states, native hover styling, RTL variants, system radio indicator, and token-bound spacing, typography, border, and shadow.",
+      "lifecycle": "stable",
+      "since": "0.1.1",
       "dependencies": {
         "class-variance-authority": "^0.7.1",
         "lucide-react": "^1.17.0"
@@ -3555,6 +3615,8 @@
     },
     "divider": {
       "description": "Figma-matched divider primitive with horizontal and vertical directions plus solid and dotted types, and a ContentDivider for a label or action between two rules.",
+      "lifecycle": "stable",
+      "since": "0.1.1",
       "dependencies": {
         "class-variance-authority": "^0.7.1"
       },
@@ -3621,6 +3683,8 @@
     },
     "pagination": {
       "description": "Figma-matched pagination primitive with numeric, simple, and summary layouts, soft and ghost styles, exact 32px controls, caption variants, and explicit localized messages.",
+      "lifecycle": "stable",
+      "since": "0.1.1",
       "dependencies": {
         "class-variance-authority": "^0.7.1",
         "lucide-react": "^1.17.0"
@@ -3736,6 +3800,8 @@
     },
     "toolbar": {
       "description": "Figma Filter Toolbar layout primitive with native Tab-order group semantics, eight filter/action styles, search fields, select triggers, icon actions, chips, selected-count badges, desktop/mobile wrapping, and RTL-safe composition.",
+      "lifecycle": "stable",
+      "since": "0.1.1",
       "dependencies": {
         "@radix-ui/react-slot": "^1.2.3",
         "class-variance-authority": "^0.7.1",
@@ -3952,6 +4018,8 @@
     },
     "social-button": {
       "description": "Social sign-in button primitive with Figma-matched platform styles, solid and outlined variants, icon-only mode, native focus-visible styling, and explicit localized messages.",
+      "lifecycle": "stable",
+      "since": "0.1.1",
       "dependencies": {
         "@radix-ui/react-slot": "^1.2.3",
         "class-variance-authority": "^0.7.1",
@@ -4091,6 +4159,8 @@
     },
     "input": {
       "description": "Tokenized input field with native quantity stepping, action-button contracts, semantic control density, labels, helper and error text, icons, shortcuts, add-ons, tags, default and soft styles, and RTL states.",
+      "lifecycle": "stable",
+      "since": "0.1.1",
       "dependencies": {
         "class-variance-authority": "^0.7.1",
         "lucide-react": "^1.17.0"
@@ -4169,7 +4239,8 @@
         "hasLabelInformationIcon": {
           "type": "boolean",
           "default": false,
-          "description": "Shows the library label's 16px information icon after the label and optional text, matching Select and Textarea labels."
+          "description": "Shows the library label's 16px information icon after the label and optional text, matching Select and Textarea labels.",
+          "since": "unreleased"
         },
         "isRequired": {
           "type": "boolean",
@@ -4353,6 +4424,8 @@
     },
     "input-group": {
       "description": "Grouped input shell for protocol add-ons, inline actions, prefixes, suffixes, compact field rows, and RTL-safe native input composition.",
+      "lifecycle": "stable",
+      "since": "0.1.3",
       "dependencies": {
         "@radix-ui/react-slot": "^1.2.3",
         "class-variance-authority": "^0.7.1"
@@ -4450,6 +4523,8 @@
     },
     "label": {
       "description": "Radix Label-backed accessible label primitive with required markers, optional text, tone variants, disabled state styling, and RTL-safe copy.",
+      "lifecycle": "stable",
+      "since": "0.1.3",
       "dependencies": {
         "@radix-ui/react-label": "^2.1.11",
         "class-variance-authority": "^0.7.1"
@@ -4516,6 +4591,8 @@
     },
     "kbd": {
       "description": "Keyboard key and platform-aware shortcut primitives: physical keycaps, separated chords, and compact combined hints for inputs and command rows.",
+      "lifecycle": "stable",
+      "since": "0.1.3",
       "dependencies": {
         "class-variance-authority": "^0.7.1"
       },
@@ -4616,6 +4693,8 @@
     },
     "item": {
       "description": "Composable Banhaten list item with media, content, title, description, actions, grouping, separators, three surface variants, three sizes, and RTL-safe logical layout.",
+      "lifecycle": "stable",
+      "since": "0.2.0",
       "dependencies": {
         "@radix-ui/react-slot": "^1.2.3",
         "class-variance-authority": "^0.7.1"
@@ -4728,6 +4807,8 @@
     },
     "field": {
       "description": "Accessible form field composition with label, control slot, description, error message, grouped fields, fieldsets, validation state, and responsive or horizontal layout.",
+      "lifecycle": "stable",
+      "since": "0.1.3",
       "dependencies": {
         "@radix-ui/react-slot": "^1.2.3"
       },
@@ -4823,6 +4904,8 @@
     },
     "input-otp": {
       "description": "One-time passcode input composed from the Banhaten Input surface, control typography, labels, helper text, tokenized slot gaps, paste handling, grouped slots, masked values, and RTL-aware keyboard navigation.",
+      "lifecycle": "stable",
+      "since": "0.1.3",
       "dependencies": {
         "class-variance-authority": "^0.7.1"
       },
@@ -4922,6 +5005,8 @@
     },
     "select": {
       "description": "Radix Select-backed field and menu primitives with semantic control density, default and soft trigger styles, error/filled/disabled states, checkbox and check selection, rich item media, and multi-select and tags triggers for picking several values.",
+      "lifecycle": "stable",
+      "since": "0.1.1",
       "dependencies": {
         "@radix-ui/react-popover": "^1.1.19",
         "@radix-ui/react-select": "^2.3.0",
@@ -5035,42 +5120,50 @@
         "multiple": {
           "type": "boolean",
           "default": false,
-          "description": "Picks several values. The trigger becomes a role=\"combobox\" field, the menu is an aria-multiselectable listbox that stays open while you pick, and items default to the leading checkbox."
+          "description": "Picks several values. The trigger becomes a role=\"combobox\" field, the menu is an aria-multiselectable listbox that stays open while you pick, and items default to the leading checkbox.",
+          "since": "unreleased"
         },
         "triggerType": {
           "type": "\"default\" | \"multi-select\" | \"tags\"",
           "default": "default",
-          "description": "Figma Select Type. multi-select lists the picked labels on one truncated, comma-separated line; tags shows each value as an xs Tag with a remove button inside the trigger and wraps when they don't fit. Either one makes the Select multiple."
+          "description": "Figma Select Type. multi-select lists the picked labels on one truncated, comma-separated line; tags shows each value as an xs Tag with a remove button inside the trigger and wraps when they don't fit. Either one makes the Select multiple.",
+          "since": "unreleased"
         },
         "values": {
           "type": "string[]",
           "default": null,
-          "description": "Controlled values of a multiple Select."
+          "description": "Controlled values of a multiple Select.",
+          "since": "unreleased"
         },
         "defaultValues": {
           "type": "string[]",
           "default": null,
-          "description": "Initial values of an uncontrolled multiple Select."
+          "description": "Initial values of an uncontrolled multiple Select.",
+          "since": "unreleased"
         },
         "onValuesChange": {
           "type": "(values: string[]) => void",
           "default": null,
-          "description": "Called with the full array of values whenever an item is toggled, a tag is removed, or Backspace removes the last tag."
+          "description": "Called with the full array of values whenever an item is toggled, a tag is removed, or Backspace removes the last tag.",
+          "since": "unreleased"
         },
         "maxTags": {
           "type": "number",
           "default": null,
-          "description": "Tags trigger only: shows this many tags and folds the rest into a \"+N\" tag instead of wrapping."
+          "description": "Tags trigger only: shows this many tags and folds the rest into a \"+N\" tag instead of wrapping.",
+          "since": "unreleased"
         },
         "tagRemoveLabel": {
           "type": "(label: string) => string",
           "default": "label => `Remove ${label}`",
-          "description": "Accessible name of each tag's remove button; pass a translated string for RTL or localized fields."
+          "description": "Accessible name of each tag's remove button; pass a translated string for RTL or localized fields.",
+          "since": "unreleased"
         },
         "name": {
           "type": "string",
           "default": null,
-          "description": "Form field name. A single Select forwards it to Radix; a multiple Select submits one hidden input per value."
+          "description": "Form field name. A single Select forwards it to Radix; a multiple Select submits one hidden input per value.",
+          "since": "unreleased"
         },
         "value": {
           "type": "React.ReactNode",
@@ -5292,6 +5385,8 @@
     },
     "native-select": {
       "description": "Tokenized native select field for platform forms, mobile fallback, lightweight option sets, validation state, helper text, and RTL layout.",
+      "lifecycle": "stable",
+      "since": "0.1.3",
       "dependencies": {
         "class-variance-authority": "^0.7.1",
         "lucide-react": "^1.17.0"
@@ -5399,6 +5494,8 @@
     },
     "sheet": {
       "description": "Radix Dialog-based edge panel with logical start/end placement, top and bottom placement, size variants, overlay, close control, header, body, footer, and RTL-safe layout.",
+      "lifecycle": "stable",
+      "since": "0.1.3",
       "dependencies": {
         "@radix-ui/react-dialog": "^1.1.16",
         "class-variance-authority": "^0.7.1",
@@ -5522,6 +5619,8 @@
     },
     "sidebar": {
       "description": "Figma-aligned application sidebar with a tokenized 900px minimum height, staged motion between 280px expanded and 48px collapsed shells, brand and workspace headers, search and actions, default/avatar/nested/tree menu variants, badges, group actions, user footers with hover identity previews, controlled state, tooltips, logical placement, and RTL mirroring.",
+      "lifecycle": "stable",
+      "since": "0.1.3",
       "dependencies": {
         "@radix-ui/react-slot": "^1.2.3",
         "lucide-react": "^1.17.0"
@@ -5873,6 +5972,8 @@
     },
     "app-header": {
       "description": "Workspace bar above page content with a flexible location region, a search landmark, and flush icon or text actions that keep their design footprint while exposing 40px pointer targets.",
+      "lifecycle": "stable",
+      "since": "0.5.0",
       "dependencies": {
         "@radix-ui/react-slot": "^1.2.3"
       },
@@ -5989,6 +6090,8 @@
     },
     "navigation-menu": {
       "description": "Radix NavigationMenu-backed top navigation with trigger, content, link, viewport, and indicator parts.",
+      "lifecycle": "stable",
+      "since": "0.1.3",
       "dependencies": {
         "@radix-ui/react-navigation-menu": "^1.2.17",
         "lucide-react": "^1.17.0"
@@ -6078,6 +6181,8 @@
     },
     "scroll-area": {
       "description": "Radix ScrollArea wrapper with tokenized viewport, scrollbar, thumb, and corner styling for bounded panels and menus.",
+      "lifecycle": "stable",
+      "since": "0.1.3",
       "dependencies": {
         "@radix-ui/react-scroll-area": "^1.2.13"
       },
@@ -6134,6 +6239,8 @@
     },
     "resizable": {
       "description": "react-resizable-panels-backed split pane primitive with horizontal and vertical panel groups plus tokenized resize handle.",
+      "lifecycle": "stable",
+      "since": "0.1.3",
       "dependencies": {
         "lucide-react": "^1.17.0",
         "react-resizable-panels": "^4.12.1"
@@ -6196,6 +6303,8 @@
     },
     "autocomplete": {
       "description": "Composable autocomplete and combobox field built from Banhaten Input, Select menu items, and Tag selections with filtering, single or multiple selection, keyboard navigation, error/disabled states, and RTL-safe layout.",
+      "lifecycle": "stable",
+      "since": "0.1.3",
       "dependencies": {
         "lucide-react": "^1.17.0"
       },
@@ -6289,6 +6398,8 @@
     },
     "date-picker": {
       "description": "Calendar, Range Calendar, Date Picker, and Date Range Picker suite with semantic trigger density, explicit calendar affordances, presets, time, range selection, and RTL support.",
+      "lifecycle": "stable",
+      "since": "0.1.1",
       "dependencies": {
         "class-variance-authority": "^0.7.1",
         "lucide-react": "^1.17.0"
@@ -6359,17 +6470,20 @@
         "isDateDisabled": {
           "type": "(date: Date) => boolean",
           "default": null,
-          "description": "Calendar and RangeCalendar (and calendarProps on the pickers): marks dates that cannot be picked. They read as disabled and ignore clicks but stay reachable with the arrow keys."
+          "description": "Calendar and RangeCalendar (and calendarProps on the pickers): marks dates that cannot be picked. They read as disabled and ignore clicks but stay reachable with the arrow keys.",
+          "since": "unreleased"
         },
         "showToday": {
           "type": "boolean",
           "default": true,
-          "description": "Calendar and RangeCalendar: marks today with brand text and a 4px dot, matching the library Calendar Cell Today type."
+          "description": "Calendar and RangeCalendar: marks today with brand text and a 4px dot, matching the library Calendar Cell Today type.",
+          "since": "unreleased"
         },
         "today": {
           "type": "Date",
           "default": "current date",
-          "description": "Calendar and RangeCalendar: the date treated as today for the marker."
+          "description": "Calendar and RangeCalendar: the date treated as today for the marker.",
+          "since": "unreleased"
         }
       },
       "defaults": {
@@ -6524,6 +6638,8 @@
     },
     "slider": {
       "description": "Figma-matched accessible range control built on Radix Slider with single and double-node values, text and tooltip indicators, RTL, vertical, disabled, ticked, tone, size, pill, and keyboard-ready states, plus a stepped slider for a fixed set of steps and a compact scrubber bar.",
+      "lifecycle": "stable",
+      "since": "0.1.1",
       "dependencies": {
         "@radix-ui/react-slider": "^1.4.0",
         "class-variance-authority": "^0.7.1"
@@ -6762,6 +6878,8 @@
     },
     "progress": {
       "description": "Read-only progress meter with Figma-matched value fill, sm/lg track sizes, top/bottom/helper/inline label compositions, tokenized indicator colors, helper text, info icon, spinner, and RTL-safe start anchoring.",
+      "lifecycle": "stable",
+      "since": "0.1.1",
       "dependencies": {
         "class-variance-authority": "^0.7.1",
         "lucide-react": "^1.17.0"
@@ -6874,6 +6992,8 @@
     },
     "progress-slider": {
       "description": "Start-anchored progress slider built on Radix Slider where the filled surface grows from the start edge and the grip handle stays on the trailing edge.",
+      "lifecycle": "stable",
+      "since": "0.1.1",
       "dependencies": {
         "@radix-ui/react-slider": "^1.4.0",
         "class-variance-authority": "^0.7.1"
@@ -6989,6 +7109,8 @@
     },
     "textarea": {
       "description": "Figma-matched textarea field with label, helper and error text, default and tags modes, placeholder, filled, disabled, and RTL states.",
+      "lifecycle": "stable",
+      "since": "0.1.1",
       "dependencies": {
         "class-variance-authority": "^0.7.1",
         "lucide-react": "^1.17.0"
@@ -7103,6 +7225,8 @@
     },
     "skeleton": {
       "description": "Token-built loading placeholder primitive with text, avatar, button, input, card, list, table, and form compositions, shimmer motion, reduced-motion fallback, and RTL-safe direction.",
+      "lifecycle": "stable",
+      "since": "0.1.3",
       "dependencies": {
         "class-variance-authority": "^0.7.1"
       },
@@ -7243,6 +7367,8 @@
     },
     "spinner": {
       "description": "Small composable loading indicators with a steady Spinner and a smoother variable-arc DynamicSpinner, both inheriting text color and CSS variable sizing.",
+      "lifecycle": "stable",
+      "since": "0.1.1",
       "dependencies": {},
       "parts": [
         "Spinner",
@@ -7302,6 +7428,8 @@
     },
     "toast": {
       "description": "Sonner-style transient feedback primitive with Banhaten token styling, success, danger, warning, info, and default intents, action slot support, and logical RTL placement.",
+      "lifecycle": "stable",
+      "since": "0.1.3",
       "dependencies": {
         "sonner": "^2.0.7"
       },
@@ -7401,6 +7529,8 @@
     "activity-feed": {
       "description": "Expanded activity feed composition with avatar indicators, status dots, captions, action buttons, slot rows, timestamps, links, and RTL copy.",
       "status": "expanded",
+      "lifecycle": "stable",
+      "since": "0.1.1",
       "variants": [
         "caption",
         "slot"
@@ -7504,6 +7634,8 @@
     "activity-heatmap": {
       "description": "Token-only calendar activity heatmap with seven-day columns, five semantic intensity levels, responsive horizontal overflow, cell labels, and RTL support.",
       "status": "expanded",
+      "lifecycle": "stable",
+      "since": "0.3.0",
       "dependencies": {},
       "parts": [
         "ActivityHeatmap"
@@ -7581,6 +7713,8 @@
     },
     "alert": {
       "description": "Contextual feedback primitive with danger, success, warning, info, neutral, compact, expandable, action, close, and RTL variants.",
+      "lifecycle": "stable",
+      "since": "0.1.1",
       "dependencies": {
         "class-variance-authority": "^0.7.1",
         "lucide-react": "^1.17.0"
@@ -7708,6 +7842,8 @@
     "banner": {
       "description": "Expanded banner system with slim, inline action, single action, input, floating, full-width, brand, grey, brand-light, and RTL variants.",
       "status": "expanded",
+      "lifecycle": "stable",
+      "since": "0.1.1",
       "variants": [
         "brand",
         "grey",
@@ -7818,6 +7954,8 @@
     "catalog-components": {
       "description": "Expanded catalog showcase with breadcrumbs, catalog-only content dividers, tag previews, file upload states, and table previews.",
       "status": "expanded",
+      "lifecycle": "stable",
+      "since": "0.1.1",
       "variants": [
         "solid-divider",
         "dotted-divider"
@@ -7934,6 +8072,8 @@
     "breadcrumbs": {
       "description": "Expanded breadcrumbs navigation with default, raised, icon, avatar, overflow, separator, small, and RTL variants.",
       "status": "expanded",
+      "lifecycle": "stable",
+      "since": "0.1.1",
       "variants": [
         "default",
         "raised"
@@ -8038,6 +8178,8 @@
     "file-upload": {
       "description": "Expanded file upload composition with drag-and-drop zones, file rows, upload states, disabled behavior, and RTL direction.",
       "status": "expanded",
+      "lifecycle": "stable",
+      "since": "0.1.1",
       "variants": [
         "default",
         "button"
@@ -8185,6 +8327,8 @@
     "table": {
       "description": "Expanded table and data table composition with selection, stateful sortable headers, search, filters, bulk actions, pagination, empty/loading/error states, status badges, progress cells, actions, row states, and RTL mirroring.",
       "status": "expanded",
+      "lifecycle": "stable",
+      "since": "0.1.1",
       "sizes": [
         "sm",
         "lg",
@@ -8202,7 +8346,8 @@
         "TableItem.caption": {
           "type": "string",
           "default": null,
-          "description": "Second line under the label on text, avatarText, brandLogoText, payment and image items (Table item 1.2 hasCaption): body-2xs in content/subtle with no gap. Use it in lg or comfortable rows; the two lines fill 40px of a 56px row. Search matches captions; sorting uses the label."
+          "description": "Second line under the label on text, avatarText, brandLogoText, payment and image items (Table item 1.2 hasCaption): body-2xs in content/subtle with no gap. Use it in lg or comfortable rows; the two lines fill 40px of a 56px row. Search matches captions; sorting uses the label.",
+          "since": "0.6.0"
         },
         "TableRoot.size": {
           "type": "\"comfortable\"",
@@ -8217,12 +8362,14 @@
         "TableCellText": {
           "type": "span",
           "default": null,
-          "description": "Text content for an owned TableCell: children are the label, caption adds the second line, leading adds an icon or avatar 6px before the text, and tone (default | subtle) and weight (regular | medium) set the label. The label keeps the cell text size; use TableCellLink when it opens a record."
+          "description": "Text content for an owned TableCell: children are the label, caption adds the second line, leading adds an icon or avatar 6px before the text, and tone (default | subtle) and weight (regular | medium) set the label. The label keeps the cell text size; use TableCellLink when it opens a record.",
+          "since": "0.6.0"
         },
         "TableCellLink": {
           "type": "button",
           "default": null,
-          "description": "A cell label that opens a record: it keeps the cell text style and colour, sits flush with the cell padding, underlines on hover and focus, and shows the focus ring 2px outside the text. Renders a button, or its child (such as an anchor) with asChild. Use it as the TableCellText label instead of a padded Button."
+          "description": "A cell label that opens a record: it keeps the cell text style and colour, sits flush with the cell padding, underlines on hover and focus, and shows the focus ring 2px outside the text. Renders a button, or its child (such as an anchor) with asChild. Use it as the TableCellText label instead of a padded Button.",
+          "since": "0.6.0"
         }
       },
       "states": [
@@ -8455,6 +8602,8 @@
     "empty-state": {
       "description": "Expanded empty and result state composition with neutral icon halo, title, supporting copy, optional Button actions, alignment, compact density, custom icons, an illustration type, and RTL-safe text.",
       "status": "expanded",
+      "lifecycle": "stable",
+      "since": "0.1.3",
       "dependencies": {
         "lucide-react": "^1.17.0"
       },
@@ -8555,6 +8704,8 @@
     "onboarding-step": {
       "description": "Expanded onboarding step list item with finished, active, and inactive progress states for compact setup flows in LTR and RTL.",
       "status": "expanded",
+      "lifecycle": "stable",
+      "since": "0.1.1",
       "states": [
         "finished",
         "active",
@@ -8632,6 +8783,8 @@
     "page-header": {
       "description": "Expanded page header composition with breadcrumbs, metadata, description copy, action groups, responsive layout, and content-safe scrollable local tabs.",
       "status": "expanded",
+      "lifecycle": "stable",
+      "since": "0.1.1",
       "sizes": [
         "default",
         "comfortable"
@@ -8772,6 +8925,8 @@
     "slideout": {
       "description": "Expanded presentational slideout panel with desktop and mobile breakpoints, header and footer actions, slotted content, and RTL coverage. Use Sheet or Modal when overlay behavior is required.",
       "status": "expanded",
+      "lifecycle": "stable",
+      "since": "0.1.1",
       "sizes": [
         "small",
         "medium",
@@ -8888,15 +9043,19 @@
         "Steps.indicator": {
           "type": "\"icon\" | \"number\" | \"dot-sm\" | \"dot-lg\"",
           "default": "icon",
-          "description": "Marker type: a check icon, the step number, or a 12px (dot-sm) or 20px (dot-lg) bg/neutral/medium dot in the 28px marker box (Figma StepIconItem / StepNumberItem)."
+          "description": "Marker type: a check icon, the step number, or a 12px (dot-sm) or 20px (dot-lg) bg/neutral/medium dot in the 28px marker box (Figma StepIconItem / StepNumberItem).",
+          "since": "unreleased"
         },
         "Steps.color": {
           "type": "\"inverted\" | \"default\" | \"green\" | \"aqua\" | \"sky\" | \"blue\" | \"purple\" | \"fuchsia\" | \"rose\" | \"red\" | \"amber\" | \"golden\"",
           "default": "inverted",
-          "description": "Marker fill for icon and number markers (Figma StepNumberItem color). inverted is the dark bg/inverse marker; default is bg/muted with a border/default ring; accents fill with content/on-color (golden uses content/on-light). Items can override it with item.color; HorizontalStepItem and VerticalStepItem take the same color prop."
+          "description": "Marker fill for icon and number markers (Figma StepNumberItem color). inverted is the dark bg/inverse marker; default is bg/muted with a border/default ring; accents fill with content/on-color (golden uses content/on-light). Items can override it with item.color; HorizontalStepItem and VerticalStepItem take the same color prop.",
+          "since": "unreleased"
         }
       },
       "status": "expanded",
+      "lifecycle": "stable",
+      "since": "0.1.1",
       "variants": [
         "icon",
         "number",
@@ -9039,6 +9198,8 @@
     },
     "tabs": {
       "description": "Radix Tabs-backed local navigation primitive with underline, segmented, and rounded treatments across size, width behavior, controlled state, LTR, and RTL.",
+      "lifecycle": "stable",
+      "since": "0.1.1",
       "dependencies": {
         "@radix-ui/react-tabs": "^1.1.16"
       },
@@ -9152,6 +9313,8 @@
     "timeline": {
       "description": "Expanded timeline composition with vertical and horizontal orientations, dates, captions, active states, finished states, item variants, and RTL layouts.",
       "status": "expanded",
+      "lifecycle": "stable",
+      "since": "0.1.1",
       "variants": [
         "default",
         "icon"
@@ -9248,6 +9411,8 @@
     },
     "shimmer-text": {
       "description": "Text with a soft brightness valley sweeping through it in reading direction, for labels of work in progress such as syncing, reading, or thinking.",
+      "lifecycle": "stable",
+      "since": "0.5.0",
       "dependencies": {},
       "parts": [
         "ShimmerText"
@@ -9312,6 +9477,8 @@
     },
     "thinking-state": {
       "description": "Minimal shimmering status label that signals an agent is working before its first token arrives.",
+      "lifecycle": "stable",
+      "since": "0.5.0",
       "dependencies": {},
       "registryDependencies": [
         "shimmer-text"
@@ -9389,6 +9556,8 @@
     },
     "thinking-reasoning": {
       "description": "Animated, collapsible reasoning block: a shimmering label reveals sentences as they arrive, auto-scrolls behind soft fades, then folds into a Thought for Ns summary that unfolds on demand.",
+      "lifecycle": "stable",
+      "since": "0.5.0",
       "dependencies": {
         "lucide-react": "^1.17.0"
       },
@@ -9503,6 +9672,8 @@
     },
     "streaming-text": {
       "description": "Token-by-token text with a slim caret that stays solid while streaming and blinks once the response is complete, plus a useTypewriter hook that reveals a finished text locally.",
+      "lifecycle": "stable",
+      "since": "0.5.0",
       "dependencies": {},
       "parts": [
         "StreamingText"
@@ -9595,6 +9766,8 @@
     },
     "inline-citations": {
       "description": "Prose composed with superscript citation marks that link to numbered sources and reveal the reference name on hover, plus a compact source list with host and external-link affordance.",
+      "lifecycle": "stable",
+      "since": "0.5.0",
       "dependencies": {
         "lucide-react": "^1.17.0"
       },
@@ -9705,6 +9878,8 @@
     },
     "rolling-count": {
       "description": "Tabular figures that roll each changed character into place like an odometer while assistive technology reads the plain value.",
+      "lifecycle": "stable",
+      "since": "0.5.0",
       "dependencies": {},
       "parts": [
         "RollingCount"
@@ -9766,6 +9941,8 @@
     },
     "task-list": {
       "description": "Collapsible agent progress tracker with pending, active, and done rows, a header icon that moves from list to pie to check, and rolling counters, plus parts that compose static and folded lists.",
+      "lifecycle": "stable",
+      "since": "0.5.0",
       "dependencies": {
         "lucide-react": "^1.17.0"
       },
@@ -9899,6 +10076,8 @@
     },
     "agent-input": {
       "description": "Composable AI prompt field with an auto-growing editor, slash-command skill palette, skill and attachment chips, an add menu for files, skills, and models, prompt enhancement with an optional sweeping ring, a send action, and notice strips that tuck under the frame.",
+      "lifecycle": "stable",
+      "since": "0.5.0",
       "dependencies": {
         "lucide-react": "^1.17.0"
       },
@@ -9943,7 +10122,8 @@
         "enhanceRing": {
           "type": "boolean",
           "default": false,
-          "description": "Sweeps a conic accent ring around the frame while a prompt is enhancing; off by default to match Figma."
+          "description": "Sweeps a conic accent ring around the frame while a prompt is enhancing; off by default to match Figma.",
+          "since": "unreleased"
         },
         "models": {
           "type": "readonly AgentInputModel[]",
@@ -9973,7 +10153,8 @@
         "notices": {
           "type": "React.ReactNode",
           "default": null,
-          "description": "AgentInputNotice strips stacked behind the top edge of the frame; falsy children are ignored."
+          "description": "AgentInputNotice strips stacked behind the top edge of the frame; falsy children are ignored.",
+          "since": "0.8.0"
         }
       },
       "states": [
@@ -10083,6 +10264,8 @@
     },
     "approval-card": {
       "description": "Human-in-the-loop decision cards that pause the agent: ApprovalQuestions for up to a few questions, ApprovalCommand to approve a shell command, and ApprovalPlan to green-light a short plan with an optional auto-approve countdown, all built on the ApprovalFrame shell for custom decisions.",
+      "lifecycle": "stable",
+      "since": "0.5.0",
       "dependencies": {
         "lucide-react": "^1.17.0"
       },

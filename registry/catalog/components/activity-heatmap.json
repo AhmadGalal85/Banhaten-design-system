@@ -1,6 +1,8 @@
 {
   "description": "Token-only calendar activity heatmap with seven-day columns, five semantic intensity levels, responsive horizontal overflow, cell labels, and RTL support.",
   "status": "expanded",
+  "lifecycle": "stable",
+  "since": "0.3.0",
   "dependencies": {},
   "parts": [
     "ActivityHeatmap"

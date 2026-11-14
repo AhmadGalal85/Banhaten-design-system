@@ -1,5 +1,9 @@
 # File Upload
 
+<!-- component-status:start -->
+> **Stable** pattern, available since 0.1.1. See the [release policy](../release-policy.md) for what each lifecycle promises.
+<!-- component-status:end -->
+
 `FileUpload` lets people drag files into a drop zone, browse for files, and review queued upload items. Use it when the workflow supports one or more files and the user needs clear per-file status feedback.
 
 Figma reference: `File upload`, node `254:3195`.
@@ -211,6 +215,8 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 
 | Field | Values |
 | --- | --- |
+| `lifecycle` | `stable` |
+| `since` | `0.1.1` |
 | `supportedExports` | `components/expanded/FileUpload.tsx: FileUpload` |
 | `parts` | `FileUpload` |
 | `registryDependencies` | `button`, `progress` |

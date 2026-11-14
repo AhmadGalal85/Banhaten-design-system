@@ -7,7 +7,11 @@ import {
   DocsSection,
   type DocsAnchorNavItem,
 } from "./docs"
-import { RegistryComponentDocs, RegistryUsageGuidance } from "./registry-docs"
+import {
+  RegistryComponentDocs,
+  RegistryLifecycleBadges,
+  RegistryUsageGuidance,
+} from "./registry-docs"
 import {
   ComponentAnatomy,
   type AnatomyMode,
@@ -83,7 +87,11 @@ export function ComponentDocPage({
 
   return (
     <section className="border-b border-border py-8" id={componentId}>
-      <ComponentPageHeader title={title} description={description} />
+      <ComponentPageHeader
+        title={title}
+        description={description}
+        meta={<RegistryLifecycleBadges componentId={componentId} />}
+      />
 
       <DocsAnchorNav items={navItems} />
 

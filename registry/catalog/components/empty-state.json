@@ -1,6 +1,8 @@
 {
   "description": "Expanded empty and result state composition with neutral icon halo, title, supporting copy, optional Button actions, alignment, compact density, custom icons, an illustration type, and RTL-safe text.",
   "status": "expanded",
+  "lifecycle": "stable",
+  "since": "0.1.3",
   "dependencies": {
     "lucide-react": "^1.17.0"
   },

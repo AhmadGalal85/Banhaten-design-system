@@ -1,5 +1,7 @@
 {
   "description": "Human-in-the-loop decision cards that pause the agent: ApprovalQuestions for up to a few questions, ApprovalCommand to approve a shell command, and ApprovalPlan to green-light a short plan with an optional auto-approve countdown, all built on the ApprovalFrame shell for custom decisions.",
+  "lifecycle": "stable",
+  "since": "0.5.0",
   "dependencies": {
     "lucide-react": "^1.17.0"
   },

@@ -1,5 +1,7 @@
 {
   "description": "Content-width single or multiple selection control with semantic density, an optional non-interactive label segment, keyboard navigation, pressed states, and RTL support.",
+  "lifecycle": "stable",
+  "since": "0.2.0",
   "dependencies": {},
   "registryDependencies": [
     "button-group"

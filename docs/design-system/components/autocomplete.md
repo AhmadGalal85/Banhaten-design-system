@@ -1,5 +1,9 @@
 # Autocomplete
 
+<!-- component-status:start -->
+> **Stable** component, available since 0.1.3. See the [release policy](../release-policy.md) for what each lifecycle promises.
+<!-- component-status:end -->
+
 Autocomplete is a searchable combobox field for choosing one or many known options.
 
 The implementation is intentionally composed from existing Banhaten primitives: `Input` owns the field surface, `SelectMenu` and `SelectMenuItem` own the result list, and `Tag` owns selected multi-value chips. The component adds filtering, selected-value state, keyboard navigation, ARIA combobox wiring, and controlled or uncontrolled APIs.
@@ -98,6 +102,8 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 
 | Field | Values |
 | --- | --- |
+| `lifecycle` | `stable` |
+| `since` | `0.1.3` |
 | `supportedExports` | `components/autocomplete.tsx: Autocomplete, defaultFilterOptions` |
 | `parts` | `Autocomplete` |
 | `registryDependencies` | `input`, `popover`, `select`, `tag` |

@@ -1,5 +1,7 @@
 {
   "description": "Figma-aligned application sidebar with a tokenized 900px minimum height, staged motion between 280px expanded and 48px collapsed shells, brand and workspace headers, search and actions, default/avatar/nested/tree menu variants, badges, group actions, user footers with hover identity previews, controlled state, tooltips, logical placement, and RTL mirroring.",
+  "lifecycle": "stable",
+  "since": "0.1.3",
   "dependencies": {
     "@radix-ui/react-slot": "^1.2.3",
     "lucide-react": "^1.17.0"

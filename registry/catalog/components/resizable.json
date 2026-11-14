@@ -1,5 +1,7 @@
 {
   "description": "react-resizable-panels-backed split pane primitive with horizontal and vertical panel groups plus tokenized resize handle.",
+  "lifecycle": "stable",
+  "since": "0.1.3",
   "dependencies": {
     "lucide-react": "^1.17.0",
     "react-resizable-panels": "^4.12.1"

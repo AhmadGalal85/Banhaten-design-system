@@ -1,5 +1,9 @@
 # Command
 
+<!-- component-status:start -->
+> **Stable** component, available since 0.1.3. See the [release policy](../release-policy.md) for what each lifecycle promises.
+<!-- component-status:end -->
+
 Command is a cmdk-backed command menu with search input, grouped results, keyboard navigation, shortcuts, separators, and empty state.
 
 <!-- usage-guidance:start -->
@@ -101,6 +105,8 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 
 | Field | Values |
 | --- | --- |
+| `lifecycle` | `stable` |
+| `since` | `0.1.3` |
 | `supportedExports` | `components/command.tsx: Command, CommandEmpty, CommandFooter, CommandFooterHint, CommandGroup, CommandInput, CommandItem, CommandList, CommandSeparator, CommandShortcut` |
 | `parts` | `Command`, `CommandInput`, `CommandList`, `CommandEmpty`, `CommandGroup`, `CommandItem`, `CommandSeparator`, `CommandShortcut`, `CommandFooter`, `CommandFooterHint` |
 | `registryDependencies` | None |

@@ -4,7 +4,11 @@ import { DataChart } from "@/components/ui/data-chart"
 import type { ChartFamily } from "@/components/ui/chart-options"
 import { ComponentPageHeader } from "./shared/inspector"
 import { DocsAnchorNav, DocsExampleCard, DocsSection } from "./shared/docs"
-import { RegistryComponentDocs, RegistryUsageGuidance } from "./shared/registry-docs"
+import {
+  RegistryComponentDocs,
+  RegistryLifecycleBadges,
+  RegistryUsageGuidance,
+} from "./shared/registry-docs"
 import { ChartGallery, ChartBlockGallery } from "./charts/chart-gallery"
 import { ChartControlsGallery } from "./charts/chart-controls-gallery"
 import { chartExamples, chartFamilyLabels } from "./charts/chart-examples"
@@ -56,7 +60,7 @@ function ChartDirectory() {
 export function ChartPage() {
   return (
     <section id="chart" className="bh-chart-page">
-      <ComponentPageHeader title="Charts" description="Eight chart families and 18 ready-made blocks, built with Banhaten colors, typography, spacing, and interactive legends and tooltips." />
+      <ComponentPageHeader meta={<RegistryLifecycleBadges componentId="chart" />} title="Charts" description="Eight chart families and 18 ready-made blocks, built with Banhaten colors, typography, spacing, and interactive legends and tooltips." />
       <p className="bh-chart-page__intro">
         Adapted from <a href="https://evilcharts.com/docs/echarts/area-chart/blocks" target="_blank" rel="noreferrer">EvilCharts</a>, powered by Apache ECharts. Change the site theme or typography to see every chart follow your tokens. Colored glows are removed. All preview data is illustrative.
       </p>

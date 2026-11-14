@@ -1,5 +1,7 @@
 {
   "description": "Radix Select-backed field and menu primitives with semantic control density, default and soft trigger styles, error/filled/disabled states, checkbox and check selection, rich item media, and multi-select and tags triggers for picking several values.",
+  "lifecycle": "stable",
+  "since": "0.1.1",
   "dependencies": {
     "@radix-ui/react-popover": "^1.1.19",
     "@radix-ui/react-select": "^2.3.0",
@@ -113,42 +115,50 @@
     "multiple": {
       "type": "boolean",
       "default": false,
-      "description": "Picks several values. The trigger becomes a role=\"combobox\" field, the menu is an aria-multiselectable listbox that stays open while you pick, and items default to the leading checkbox."
+      "description": "Picks several values. The trigger becomes a role=\"combobox\" field, the menu is an aria-multiselectable listbox that stays open while you pick, and items default to the leading checkbox.",
+      "since": "unreleased"
     },
     "triggerType": {
       "type": "\"default\" | \"multi-select\" | \"tags\"",
       "default": "default",
-      "description": "Figma Select Type. multi-select lists the picked labels on one truncated, comma-separated line; tags shows each value as an xs Tag with a remove button inside the trigger and wraps when they don't fit. Either one makes the Select multiple."
+      "description": "Figma Select Type. multi-select lists the picked labels on one truncated, comma-separated line; tags shows each value as an xs Tag with a remove button inside the trigger and wraps when they don't fit. Either one makes the Select multiple.",
+      "since": "unreleased"
     },
     "values": {
       "type": "string[]",
       "default": null,
-      "description": "Controlled values of a multiple Select."
+      "description": "Controlled values of a multiple Select.",
+      "since": "unreleased"
     },
     "defaultValues": {
       "type": "string[]",
       "default": null,
-      "description": "Initial values of an uncontrolled multiple Select."
+      "description": "Initial values of an uncontrolled multiple Select.",
+      "since": "unreleased"
     },
     "onValuesChange": {
       "type": "(values: string[]) => void",
       "default": null,
-      "description": "Called with the full array of values whenever an item is toggled, a tag is removed, or Backspace removes the last tag."
+      "description": "Called with the full array of values whenever an item is toggled, a tag is removed, or Backspace removes the last tag.",
+      "since": "unreleased"
     },
     "maxTags": {
       "type": "number",
       "default": null,
-      "description": "Tags trigger only: shows this many tags and folds the rest into a \"+N\" tag instead of wrapping."
+      "description": "Tags trigger only: shows this many tags and folds the rest into a \"+N\" tag instead of wrapping.",
+      "since": "unreleased"
     },
     "tagRemoveLabel": {
       "type": "(label: string) => string",
       "default": "label => `Remove ${label}`",
-      "description": "Accessible name of each tag's remove button; pass a translated string for RTL or localized fields."
+      "description": "Accessible name of each tag's remove button; pass a translated string for RTL or localized fields.",
+      "since": "unreleased"
     },
     "name": {
       "type": "string",
       "default": null,
-      "description": "Form field name. A single Select forwards it to Radix; a multiple Select submits one hidden input per value."
+      "description": "Form field name. A single Select forwards it to Radix; a multiple Select submits one hidden input per value.",
+      "since": "unreleased"
     },
     "value": {
       "type": "React.ReactNode",

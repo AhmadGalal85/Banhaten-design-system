@@ -1,5 +1,7 @@
 {
   "description": "Token-by-token text with a slim caret that stays solid while streaming and blinks once the response is complete, plus a useTypewriter hook that reveals a finished text locally.",
+  "lifecycle": "stable",
+  "since": "0.5.0",
   "dependencies": {},
   "parts": [
     "StreamingText"

@@ -1,5 +1,7 @@
 {
   "description": "Embla-backed carousel with content, item, previous, and next controls, horizontal or vertical orientation, and RTL-safe directional icons.",
+  "lifecycle": "stable",
+  "since": "0.1.3",
   "dependencies": {
     "embla-carousel-react": "^8.6.0",
     "lucide-react": "^1.17.0"

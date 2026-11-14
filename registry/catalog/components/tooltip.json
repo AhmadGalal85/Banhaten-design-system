@@ -1,5 +1,7 @@
 {
   "description": "Radix Tooltip-backed primitive with Figma-matched dark and default surfaces, small and large sizes, shortcut and close slots, logical pointer positions, tokenized shadows, and RTL-safe layout.",
+  "lifecycle": "stable",
+  "since": "0.1.1",
   "dependencies": {
     "@radix-ui/react-tooltip": "^1.2.9",
     "class-variance-authority": "^0.7.1",

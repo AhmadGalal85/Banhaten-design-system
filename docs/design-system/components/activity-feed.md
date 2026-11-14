@@ -1,5 +1,9 @@
 # Activity Feed
 
+<!-- component-status:start -->
+> **Stable** pattern, available since 0.1.1. See the [release policy](../release-policy.md) for what each lifecycle promises.
+<!-- component-status:end -->
+
 `ActivityFeed` renders a vertical timeline of activity items with avatars, status dots, captions or slot content, timestamps, and action buttons.
 
 Figma reference: `Design system 3.0 Copy / ActivityFeed`, component set node `587:19445`.
@@ -115,6 +119,8 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 
 | Field | Values |
 | --- | --- |
+| `lifecycle` | `stable` |
+| `since` | `0.1.1` |
 | `supportedExports` | `components/expanded/ActivityFeed.tsx: ActivityFeed, ActivityFeedItem` |
 | `parts` | `ActivityFeed`, `ActivityFeedItem` |
 | `registryDependencies` | `button` |

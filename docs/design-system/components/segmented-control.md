@@ -1,5 +1,9 @@
 # Segmented Control
 
+<!-- component-status:start -->
+> **Stable** component, available since 0.2.0. See the [release policy](../release-policy.md) for what each lifecycle promises.
+<!-- component-status:end -->
+
 Segmented Control presents a small set of related choices on one connected, content-width surface. It is the preferred primitive for view, density, period, and numeric display choices such as “Cards per row”.
 
 Use Select or Radio Group when labels are long or the option set is large. Use Button Group when the items are actions rather than values.
@@ -76,6 +80,8 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 
 | Field | Values |
 | --- | --- |
+| `lifecycle` | `stable` |
+| `since` | `0.2.0` |
 | `supportedExports` | `components/segmented-control.tsx: SegmentedControl, SegmentedControlItem, SegmentedControlLabel` |
 | `parts` | `SegmentedControl`, `SegmentedControlItem`, `SegmentedControlLabel` |
 | `registryDependencies` | `button-group` |

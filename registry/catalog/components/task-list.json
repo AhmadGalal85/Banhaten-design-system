@@ -1,5 +1,7 @@
 {
   "description": "Collapsible agent progress tracker with pending, active, and done rows, a header icon that moves from list to pie to check, and rolling counters, plus parts that compose static and folded lists.",
+  "lifecycle": "stable",
+  "since": "0.5.0",
   "dependencies": {
     "lucide-react": "^1.17.0"
   },

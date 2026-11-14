@@ -1,5 +1,7 @@
 {
   "description": "Keyboard key and platform-aware shortcut primitives: physical keycaps, separated chords, and compact combined hints for inputs and command rows.",
+  "lifecycle": "stable",
+  "since": "0.1.3",
   "dependencies": {
     "class-variance-authority": "^0.7.1"
   },

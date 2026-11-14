@@ -1,5 +1,7 @@
 {
   "description": "Composable autocomplete and combobox field built from Banhaten Input, Select menu items, and Tag selections with filtering, single or multiple selection, keyboard navigation, error/disabled states, and RTL-safe layout.",
+  "lifecycle": "stable",
+  "since": "0.1.3",
   "dependencies": {
     "lucide-react": "^1.17.0"
   },

@@ -6,6 +6,7 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 
 ### Added
 
+- Every component contract now sets `lifecycle` (`stable`, `beta` or `deprecated`) and `since`, the first release that shipped it. The versions come from the registry at each past release. 27 props added after their component carry their own `since`; 21 of them say `unreleased` until the next release. The playground shows lifecycle, tier and since as badges above each page title and adds "Added in" notes to the API Reference. Markdown pages get a generated status line, and `banhaten docs` and `banhaten list --json` print both fields. `docs:check` rejects a `since` newer than the package or older than its component, and `npm run lifecycle:stamp` replaces `unreleased` at release time. All 78 components start as `stable`.
 - Every component now says when to use it and when not to. All 78 registry contracts fill `recommendedFor` and `avoidWhen` (69 were empty). Avoid entries name the better component, such as "Removable or selectable values; use Tag". The two lists lead each playground page as a When to use section, and each markdown page as a generated `## When to use` block that `banhaten docs` prints too. `docs:check` and the docs-consistency e2e now require both lists.
 
 - `Progress` takes a `tone`: `default`, `green`, `golden`, `amber`, `red`, `purple`, `sky` or `neutral`, the eight fills of the Figma progress line. It also exports `progressFillVariants` and the `ProgressTone` type.

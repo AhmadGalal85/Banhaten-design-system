@@ -1,5 +1,7 @@
 {
   "description": "Text with a soft brightness valley sweeping through it in reading direction, for labels of work in progress such as syncing, reading, or thinking.",
+  "lifecycle": "stable",
+  "since": "0.5.0",
   "dependencies": {},
   "parts": [
     "ShimmerText"

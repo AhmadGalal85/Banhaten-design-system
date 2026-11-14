@@ -1,5 +1,9 @@
 # Checkbox
 
+<!-- component-status:start -->
+> **Stable** component, available since 0.1.1. See the [release policy](../release-policy.md) for what each lifecycle promises.
+<!-- component-status:end -->
+
 Checkbox is the binary selection primitive for forms, preferences, batch actions, and card-style options. It includes the base Radix checkbox control plus `CheckboxCard` for labeled option rows.
 
 <!-- usage-guidance:start -->
@@ -97,6 +101,8 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 
 | Field | Values |
 | --- | --- |
+| `lifecycle` | `stable` |
+| `since` | `0.1.1` |
 | `supportedExports` | `components/checkbox.tsx: Checkbox, CheckboxCard, checkboxCardVariants, CheckboxField, checkboxFieldVariants, checkboxVariants` |
 | `parts` | `Checkbox`, `CheckboxCard`, `CheckboxField` |
 | `registryDependencies` | None |

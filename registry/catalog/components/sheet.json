@@ -1,5 +1,7 @@
 {
   "description": "Radix Dialog-based edge panel with logical start/end placement, top and bottom placement, size variants, overlay, close control, header, body, footer, and RTL-safe layout.",
+  "lifecycle": "stable",
+  "since": "0.1.3",
   "dependencies": {
     "@radix-ui/react-dialog": "^1.1.16",
     "class-variance-authority": "^0.7.1",

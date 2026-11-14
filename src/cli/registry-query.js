@@ -5,6 +5,8 @@ export function listComponents(registry, runtimeOptions) {
   const components = Object.entries(registry.components).map(([name, component]) => ({
     name,
     stability: component.status === "expanded" ? "pattern" : "stable",
+    lifecycle: component.lifecycle || "stable",
+    since: component.since || null,
     description: component.description || "",
     dependencies: Object.keys(component.dependencies || {}),
     registryDependencies: component.registryDependencies || [],
@@ -83,6 +85,8 @@ export async function showComponentDocs(registry, packageRoot, positionals, runt
   const result = {
     name,
     stability: component.status === "expanded" ? "pattern" : "stable",
+    lifecycle: component.lifecycle || "stable",
+    since: component.since || null,
     description: component.description || "",
     install: `npx banhaten add ${name}`,
     docsPath,
@@ -114,6 +118,7 @@ export async function showComponentDocs(registry, packageRoot, positionals, runt
   if (runtimeOptions.silent) return
 
   console.log(`${name} [${result.stability}]: ${result.description}`)
+  console.log(`Lifecycle: ${result.lifecycle}${result.since ? `, since ${result.since}` : ""}`)
   console.log(`Install: ${result.install}`)
   console.log(`Docs: ${docsPath}`)
 

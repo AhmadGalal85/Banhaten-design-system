@@ -1,5 +1,9 @@
 # Aspect Ratio
 
+<!-- component-status:start -->
+> **Stable** component, available since 0.1.3. See the [release policy](../release-policy.md) for what each lifecycle promises.
+<!-- component-status:end -->
+
 Aspect Ratio wraps Radix AspectRatio for fixed-format media, screenshots, and preview surfaces.
 
 <!-- usage-guidance:start -->
@@ -67,6 +71,8 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 
 | Field | Values |
 | --- | --- |
+| `lifecycle` | `stable` |
+| `since` | `0.1.3` |
 | `supportedExports` | `components/aspect-ratio.tsx: AspectRatio` |
 | `parts` | `AspectRatio` |
 | `registryDependencies` | None |
