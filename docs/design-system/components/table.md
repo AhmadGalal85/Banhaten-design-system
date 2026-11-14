@@ -2,6 +2,8 @@
 
 <!-- component-status:start -->
 > **Stable** pattern, available since 0.1.1. See the [release policy](../release-policy.md) for what each lifecycle promises.
+>
+> **Figma:** [library page](https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=436-22788), main components [Table item 1.2](https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=438-41157), [Table header item](https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=447-2083).
 <!-- component-status:end -->
 
 The table component family includes `Table` and `DataTable`.

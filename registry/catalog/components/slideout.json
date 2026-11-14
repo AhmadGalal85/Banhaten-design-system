@@ -3,6 +3,15 @@
   "status": "expanded",
   "lifecycle": "stable",
   "since": "0.1.1",
+  "figma": {
+    "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=256-10410",
+    "components": [
+      {
+        "name": "Slideout",
+        "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=256-19065"
+      }
+    ]
+  },
   "sizes": [
     "small",
     "medium",

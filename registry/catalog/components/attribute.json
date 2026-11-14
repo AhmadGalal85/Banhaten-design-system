@@ -2,6 +2,19 @@
   "description": "Figma Attribute Card primitive for semantic description lists, key-value rows, detail cards, status values, copyable values, loading rows, two-column summaries, and RTL-safe layouts.",
   "lifecycle": "stable",
   "since": "0.1.1",
+  "figma": {
+    "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=255-121750",
+    "components": [
+      {
+        "name": "Attribute Card",
+        "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=255-123238"
+      },
+      {
+        "name": "Attributes Item base 1.2",
+        "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=256-4926"
+      }
+    ]
+  },
   "dependencies": {
     "class-variance-authority": "^0.7.1"
   },

@@ -2,6 +2,15 @@
   "description": "Figma Radio Card component with seven content types, default/active/disabled states, native hover styling, RTL variants, system radio indicator, and token-bound spacing, typography, border, and shadow.",
   "lifecycle": "stable",
   "since": "0.1.1",
+  "figma": {
+    "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=197-46365",
+    "components": [
+      {
+        "name": "Radio Card",
+        "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=197-46462"
+      }
+    ]
+  },
   "dependencies": {
     "class-variance-authority": "^0.7.1",
     "lucide-react": "^1.17.0"

@@ -7,7 +7,7 @@ it follows this shape.
 ## The shape
 
 ```
-Header           lifecycle, tier and since badges above the title
+Header           lifecycle, tier and since badges, then Figma links, above the title
 Anchor nav
 0. When to use    recommendedFor and avoidWhen from the registry contract
 1. Base           the component with no options applied
@@ -62,6 +62,26 @@ Reference descriptions. The markdown page gets a generated status line under
 its title, between `<!-- component-status:start -->` and
 `<!-- component-status:end -->`. See the [release policy](./release-policy.md)
 for what each lifecycle promises and how `unreleased` gets stamped.
+
+## Figma links
+
+A contract can set `figma`: the `page` URL in the Banhaten 3.0 library and,
+under `components`, each matching main component or component set with its
+`name` exactly as the layers panel shows it. Leave it out when the library has
+no counterpart. The links show up in three places:
+
+- a Figma row under the lifecycle badges on the playground page
+- a generated **Figma** line in the markdown status block
+- `banhaten docs <component>`, in both text and JSON output
+
+In the other direction, each linked main component in Figma carries a
+documentation link to its markdown page, which Figma shows in the component
+panel and in Dev Mode. When a link changes, update the contract and the
+component's documentation link together.
+
+`npm run docs:check` fails if a link leaves the library file, if a contract
+repeats a node, or if the status block is stale. The docs-consistency e2e checks
+that every link renders.
 
 ## Writing a page
 

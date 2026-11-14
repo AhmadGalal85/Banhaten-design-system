@@ -2,6 +2,8 @@
 
 <!-- component-status:start -->
 > **Stable** component, available since 0.1.1. See the [release policy](../release-policy.md) for what each lifecycle promises.
+>
+> **Figma:** [library page](https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=197-46365), main components [Radio](https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=197-46439), [Radio Label](https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=197-46405).
 <!-- component-status:end -->
 
 Radio Group is the native-input single-choice primitive. It includes `Radio`, `RadioField`, `RadioGroup`, and `RadioGroupItem` for grouped labels, descriptions, errors, disabled state, controlled or uncontrolled values, and horizontal or vertical layout.

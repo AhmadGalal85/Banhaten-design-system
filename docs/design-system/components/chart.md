@@ -2,6 +2,8 @@
 
 <!-- component-status:start -->
 > **Stable** component, available since 0.1.3. See the [release policy](../release-policy.md) for what each lifecycle promises.
+>
+> **Figma:** [library page](https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=6647-2174), main components [Chart block](https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=6647-103202).
 <!-- component-status:end -->
 
 Eight ECharts families and 18 ready-made blocks adapted from [EvilCharts](https://evilcharts.com/docs/echarts/area-chart/blocks), using Banhaten tokens throughout. Existing Recharts wrappers remain compatible.

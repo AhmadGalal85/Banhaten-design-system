@@ -2,6 +2,15 @@
   "description": "Human-in-the-loop decision cards that pause the agent: ApprovalQuestions for up to a few questions, ApprovalCommand to approve a shell command, and ApprovalPlan to green-light a short plan with an optional auto-approve countdown, all built on the ApprovalFrame shell for custom decisions.",
   "lifecycle": "stable",
   "since": "0.5.0",
+  "figma": {
+    "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=6780-106383",
+    "components": [
+      {
+        "name": "Approval card",
+        "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=6782-108226"
+      }
+    ]
+  },
   "dependencies": {
     "lucide-react": "^1.17.0"
   },

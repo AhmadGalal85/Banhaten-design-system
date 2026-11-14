@@ -2,6 +2,27 @@
   "description": "Calendar, Range Calendar, Date Picker, and Date Range Picker suite with semantic trigger density, explicit calendar affordances, presets, time, range selection, and RTL support.",
   "lifecycle": "stable",
   "since": "0.1.1",
+  "figma": {
+    "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=259-5370",
+    "components": [
+      {
+        "name": "Date Picker",
+        "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=259-10081"
+      },
+      {
+        "name": "Date Range Picker",
+        "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=259-11360"
+      },
+      {
+        "name": "Calendar",
+        "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=259-10140"
+      },
+      {
+        "name": "Range Calendar",
+        "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=259-10563"
+      }
+    ]
+  },
   "dependencies": {
     "class-variance-authority": "^0.7.1",
     "lucide-react": "^1.17.0"

@@ -4,6 +4,7 @@ import * as React from "react"
 import { CheckIcon, XIcon } from "lucide-react"
 
 import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
 import { KbdShortcut } from "@/components/ui/kbd"
 
 import registryIndex from "../../../../registry/index.json"
@@ -41,6 +42,7 @@ type RegistryComponent = RegistryExportComponent & {
   rtl?: Record<string, string | boolean>
   recommendedFor?: string[]
   avoidWhen?: string[]
+  figma?: RegistryFigmaLinks
   keyboard?: RegistryKeyboardInteraction[]
   lifecycle?: RegistryLifecycle
   since?: string
@@ -58,6 +60,11 @@ type RegistryComponentProp = {
 }
 
 type RegistryLifecycle = "stable" | "beta" | "deprecated"
+
+type RegistryFigmaLinks = {
+  components?: { name: string; url: string }[]
+  page: string
+}
 
 type RegistryKeyboardInteraction = {
   action: string
@@ -437,6 +444,57 @@ function RegistryPillList({
           </span>
         ))}
       </div>
+    </div>
+  )
+}
+
+/**
+ * Everything above the page title: the lifecycle badges, then the Figma
+ * library links when the contract has them.
+ */
+export function RegistryPageMeta({ componentId }: { componentId: string }) {
+  return (
+    <div className="flex flex-col gap-3">
+      <RegistryLifecycleBadges componentId={componentId} />
+      <RegistryFigmaLinks componentId={componentId} />
+    </div>
+  )
+}
+
+/**
+ * The contract's Figma links: each main component, then the library page.
+ * The same links sit in the markdown status block and `banhaten docs`.
+ */
+export function RegistryFigmaLinks({ componentId }: { componentId: string }) {
+  const figma = getRegistryComponent(componentId)?.figma
+
+  if (!figma) {
+    return null
+  }
+
+  const links = [
+    ...(figma.components ?? []),
+    { name: "Library page", url: figma.page },
+  ]
+
+  return (
+    <div
+      className="flex flex-wrap items-center gap-x-4 gap-y-1"
+      data-component-figma={componentId}
+    >
+      <span className="text-sm text-muted-foreground">Figma</span>
+      {links.map((link) => (
+        <Button asChild inline key={link.url} size="sm" variant="link">
+          <a
+            aria-label={`${link.name} in Figma (opens in a new tab)`}
+            href={link.url}
+            rel="noreferrer"
+            target="_blank"
+          >
+            {link.name}
+          </a>
+        </Button>
+      ))}
     </div>
   )
 }

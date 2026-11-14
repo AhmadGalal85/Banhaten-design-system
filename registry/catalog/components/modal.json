@@ -2,6 +2,15 @@
   "description": "Radix Dialog-backed modal primitive with Figma Small, Default, and Large sizes, tokenized raised surface, header/body/footer slots, ConfirmModal guardrails, Button actions, Checkbox opt-out, and RTL-safe layout.",
   "lifecycle": "stable",
   "since": "0.1.1",
+  "figma": {
+    "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=227-3823",
+    "components": [
+      {
+        "name": "Modal",
+        "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=227-5480"
+      }
+    ]
+  },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.1.16",
     "class-variance-authority": "^0.7.1",

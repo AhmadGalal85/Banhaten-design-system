@@ -2,6 +2,8 @@
 
 <!-- component-status:start -->
 > **Stable** component, available since 0.1.1. See the [release policy](../release-policy.md) for what each lifecycle promises.
+>
+> **Figma:** [library page](https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=473-77596), main components [Select](https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=473-77743), [Select Menu 1,2](https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=400-108759).
 <!-- component-status:end -->
 
 Select is a Radix Select-backed field and menu system. It supports default and soft trigger styles, md/lg sizing, error, filled and disabled states, menu surfaces, checkbox or check selection, item media for text, icons, avatars, companies, payment methods, and status dots, and multi-select and tags triggers for picking several values.

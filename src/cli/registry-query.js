@@ -87,6 +87,7 @@ export async function showComponentDocs(registry, packageRoot, positionals, runt
     stability: component.status === "expanded" ? "pattern" : "stable",
     lifecycle: component.lifecycle || "stable",
     since: component.since || null,
+    figma: component.figma || null,
     description: component.description || "",
     install: `npx banhaten add ${name}`,
     docsPath,
@@ -121,6 +122,7 @@ export async function showComponentDocs(registry, packageRoot, positionals, runt
   console.log(`Lifecycle: ${result.lifecycle}${result.since ? `, since ${result.since}` : ""}`)
   console.log(`Install: ${result.install}`)
   console.log(`Docs: ${docsPath}`)
+  if (result.figma) console.log(`Figma: ${result.figma.page}`)
 
   if (result.files.length > 0) {
     console.log("Files:")

@@ -2,6 +2,19 @@
   "description": "Figma-matched divider primitive with horizontal and vertical directions plus solid and dotted types, and a ContentDivider for a label or action between two rules.",
   "lifecycle": "stable",
   "since": "0.1.1",
+  "figma": {
+    "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=165-3109",
+    "components": [
+      {
+        "name": "Divider",
+        "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=165-3111"
+      },
+      {
+        "name": "Content divider",
+        "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=227-11798"
+      }
+    ]
+  },
   "dependencies": {
     "class-variance-authority": "^0.7.1"
   },

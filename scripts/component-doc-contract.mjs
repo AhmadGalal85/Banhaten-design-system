@@ -17,6 +17,8 @@ export const lifecycleLabels = {
   beta: "Beta",
   deprecated: "Deprecated",
 }
+/** The Banhaten Design system 3.0 library file every `figma` link points into. */
+export const figmaLibraryFileKey = "LVAWtr5A5oEcAvsBmk6vdt"
 export const keyboardStart = "<!-- keyboard:start -->"
 export const keyboardEnd = "<!-- keyboard:end -->"
 export const usageGuidanceStart = "<!-- usage-guidance:start -->"
@@ -26,8 +28,9 @@ export const usageGuidanceEnd = "<!-- usage-guidance:end -->"
 export const usageGuidanceKeys = ["recommendedFor", "avoidWhen"]
 
 /**
- * One line under the page title with the contract's lifecycle, tier and first
- * release, so the support promise is the first thing a reader sees.
+ * The block under the page title: the contract's lifecycle, tier and first
+ * release, so the support promise is the first thing a reader sees, then the
+ * Figma page and main components when the library has them.
  */
 export function componentStatusBlock(component) {
   const lifecycle = lifecycleLabels[component.lifecycle] ?? component.lifecycle
@@ -36,11 +39,24 @@ export function componentStatusBlock(component) {
     component.since === "unreleased"
       ? "not released yet"
       : `available since ${component.since}`
-  return [
+  const lines = [
     componentStatusStart,
     `> **${lifecycle}** ${tier}, ${released}. See the [release policy](../release-policy.md) for what each lifecycle promises.`,
-    componentStatusEnd,
-  ].join("\n")
+  ]
+  const figma = figmaLine(component.figma)
+  if (figma) lines.push(">", figma)
+  lines.push(componentStatusEnd)
+  return lines.join("\n")
+}
+
+function figmaLine(figma) {
+  if (!figma) return null
+  const links = (figma.components ?? []).map(
+    (component) => `[${component.name}](${component.url})`
+  )
+  return links.length > 0
+    ? `> **Figma:** [library page](${figma.page}), main components ${links.join(", ")}.`
+    : `> **Figma:** [library page](${figma.page}).`
 }
 
 /**

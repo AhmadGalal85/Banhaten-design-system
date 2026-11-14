@@ -2,6 +2,15 @@
   "description": "Eight token-driven ECharts families and 18 ready-made chart blocks, with responsive SVG rendering, theme-aware typography, tooltips, legends, brushes, and compatible Recharts wrappers.",
   "lifecycle": "stable",
   "since": "0.1.3",
+  "figma": {
+    "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=6647-2174",
+    "components": [
+      {
+        "name": "Chart block",
+        "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=6647-103202"
+      }
+    ]
+  },
   "dependencies": {
     "recharts": "^3.9.2",
     "echarts": "^6.1.0",

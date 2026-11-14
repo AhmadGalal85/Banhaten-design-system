@@ -5,6 +5,7 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 import {
   componentStatusBlock,
+  figmaLibraryFileKey,
   keyboardBlock,
   keyboardStart,
   registryContractBlock,
@@ -75,6 +76,7 @@ for (const componentId of componentIds) {
   }
 
   failures.push(...lifecycleFailures(componentId, component))
+  failures.push(...figmaFailures(componentId, component))
 
   if (!docSource.includes(componentStatusBlock(component))) {
     failures.push(`${componentId}: ${relativeDocPath} status line is missing or stale`)
@@ -137,6 +139,27 @@ function lifecycleFailures(componentId, component) {
     if (prop.since !== undefined) checkSince(`prop ${name}`, prop.since, component.since)
   }
 
+  return result
+}
+
+// Every Figma link points into the one Banhaten library file, and a contract
+// names each main component once.
+function figmaFailures(componentId, component) {
+  if (!component.figma) return []
+  const result = []
+  const links = [
+    ["page", component.figma.page],
+    ...(component.figma.components ?? []).map((entry) => [entry.name, entry.url]),
+  ]
+  for (const [label, url] of links) {
+    if (!url.startsWith(`https://www.figma.com/design/${figmaLibraryFileKey}/`)) {
+      result.push(`${componentId}: Figma ${label} link is not in the library file ${figmaLibraryFileKey}`)
+    }
+  }
+  const urls = links.map(([, url]) => url)
+  if (new Set(urls).size !== urls.length) {
+    result.push(`${componentId}: Figma links repeat a node`)
+  }
   return result
 }
 

@@ -6,7 +6,15 @@ import { staticPageDefinitions } from "../src/app/page-definitions"
 
 const registryIndex = JSON.parse(
   readFileSync(new URL("../../registry/index.json", import.meta.url), "utf8")
-) as { components: Record<string, { keyboard?: unknown[] }> }
+) as {
+  components: Record<
+    string,
+    {
+      figma?: { components?: { url: string }[]; page: string }
+      keyboard?: unknown[]
+    }
+  >
+}
 
 /**
  * Every documentation page must expose the same shape: a When to use section,
@@ -247,6 +255,24 @@ test.describe("documentation consistency", () => {
       const table = page.locator(`[data-keyboard-table="${componentId}"]`)
       await expect(table, `${componentId} is missing its Keyboard section`).toBeVisible()
       await expect(table.locator("tbody tr")).toHaveCount(rows)
+    })
+  }
+
+  // Every contract with Figma links shows each main component and the page.
+  for (const [componentId, component] of Object.entries(registryIndex.components)) {
+    if (!component.figma) continue
+    const urls = [
+      ...(component.figma.components ?? []).map((entry) => entry.url),
+      component.figma.page,
+    ]
+
+    test(`${componentId} links to Figma`, async ({ page }) => {
+      await page.goto(`/#${componentId}`)
+      const links = page.locator(`[data-component-figma="${componentId}"] a`)
+      await expect(links).toHaveCount(urls.length)
+      for (const [index, url] of urls.entries()) {
+        await expect(links.nth(index)).toHaveAttribute("href", url)
+      }
     })
   }
 })

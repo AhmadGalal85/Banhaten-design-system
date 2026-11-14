@@ -2,6 +2,15 @@
   "description": "Radix Tooltip-backed primitive with Figma-matched dark and default surfaces, small and large sizes, shortcut and close slots, logical pointer positions, tokenized shadows, and RTL-safe layout.",
   "lifecycle": "stable",
   "since": "0.1.1",
+  "figma": {
+    "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=180-9939",
+    "components": [
+      {
+        "name": "Tooltip",
+        "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=180-9941"
+      }
+    ]
+  },
   "dependencies": {
     "@radix-ui/react-tooltip": "^1.2.9",
     "class-variance-authority": "^0.7.1",

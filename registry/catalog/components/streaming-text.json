@@ -2,6 +2,15 @@
   "description": "Token-by-token text with a slim caret that stays solid while streaming and blinks once the response is complete, plus a useTypewriter hook that reveals a finished text locally.",
   "lifecycle": "stable",
   "since": "0.5.0",
+  "figma": {
+    "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=6780-106383",
+    "components": [
+      {
+        "name": "Streaming text",
+        "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=6781-106422"
+      }
+    ]
+  },
   "dependencies": {},
   "parts": [
     "StreamingText"

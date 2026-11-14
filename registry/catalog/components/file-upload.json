@@ -3,6 +3,15 @@
   "status": "expanded",
   "lifecycle": "stable",
   "since": "0.1.1",
+  "figma": {
+    "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=244-28118",
+    "components": [
+      {
+        "name": "File upload",
+        "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=254-3195"
+      }
+    ]
+  },
   "variants": [
     "default",
     "button"

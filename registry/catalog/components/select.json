@@ -2,6 +2,19 @@
   "description": "Radix Select-backed field and menu primitives with semantic control density, default and soft trigger styles, error/filled/disabled states, checkbox and check selection, rich item media, and multi-select and tags triggers for picking several values.",
   "lifecycle": "stable",
   "since": "0.1.1",
+  "figma": {
+    "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=473-77596",
+    "components": [
+      {
+        "name": "Select",
+        "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=473-77743"
+      },
+      {
+        "name": "Select Menu 1,2",
+        "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=400-108759"
+      }
+    ]
+  },
   "dependencies": {
     "@radix-ui/react-popover": "^1.1.19",
     "@radix-ui/react-select": "^2.3.0",

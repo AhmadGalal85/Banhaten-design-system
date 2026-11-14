@@ -10,7 +10,7 @@ import {
 import {
   hasRegistryKeyboard,
   RegistryComponentDocs,
-  RegistryLifecycleBadges,
+  RegistryPageMeta,
   RegistryUsageGuidance,
 } from "./registry-docs"
 import {
@@ -94,7 +94,7 @@ export function ComponentDocPage({
       <ComponentPageHeader
         title={title}
         description={description}
-        meta={<RegistryLifecycleBadges componentId={componentId} />}
+        meta={<RegistryPageMeta componentId={componentId} />}
       />
 
       <DocsAnchorNav items={navItems} />

@@ -2,6 +2,27 @@
   "description": "Accessible button primitive with semantic variants, size scale, loading composition, and RTL-safe icon behavior.",
   "lifecycle": "stable",
   "since": "0.1.1",
+  "figma": {
+    "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=138-1465",
+    "components": [
+      {
+        "name": "Button",
+        "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=138-2724"
+      },
+      {
+        "name": "Link Button",
+        "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=159-1664"
+      },
+      {
+        "name": "Icon Button",
+        "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=158-2400"
+      },
+      {
+        "name": "Close Button",
+        "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=159-2866"
+      }
+    ]
+  },
   "dependencies": {
     "@radix-ui/react-slot": "^1.2.3",
     "class-variance-authority": "^0.7.1"

@@ -3,6 +3,19 @@
   "status": "expanded",
   "lifecycle": "stable",
   "since": "0.1.1",
+  "figma": {
+    "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=242-1407",
+    "components": [
+      {
+        "name": "Page Header",
+        "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=1154-2816"
+      },
+      {
+        "name": "Page Header / RTL",
+        "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=6713-105101"
+      }
+    ]
+  },
   "sizes": [
     "default",
     "comfortable"

@@ -3,6 +3,19 @@
   "status": "expanded",
   "lifecycle": "stable",
   "since": "0.1.1",
+  "figma": {
+    "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=238-7891",
+    "components": [
+      {
+        "name": "Breadcrumbs",
+        "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=238-7987"
+      },
+      {
+        "name": "BreadcrumbItem",
+        "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=238-7930"
+      }
+    ]
+  },
   "variants": [
     "default",
     "raised"

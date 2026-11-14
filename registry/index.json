@@ -45,6 +45,15 @@
       "description": "Accessible disclosure primitive with single or multiple expansion, Banhaten variants, size scale, animation, and RTL-safe text alignment.",
       "lifecycle": "stable",
       "since": "0.1.1",
+      "figma": {
+        "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=165-2786",
+        "components": [
+          {
+            "name": "Accordion",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=165-2863"
+          }
+        ]
+      },
       "dependencies": {
         "@radix-ui/react-accordion": "^1.2.12",
         "class-variance-authority": "^0.7.1",
@@ -203,6 +212,23 @@
       "description": "Figma-matched user avatar primitive with image, initials, icon fallback, circular and rounded forms, status dots, call-to-action overlays, stacked group count, size scale, and RTL-safe overlap.",
       "lifecycle": "stable",
       "since": "0.1.1",
+      "figma": {
+        "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=172-2047",
+        "components": [
+          {
+            "name": "Avatar",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=172-2124"
+          },
+          {
+            "name": "Avatar group stacked 1.2",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=382-43513"
+          },
+          {
+            "name": "Avatar profile",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=242-20045"
+          }
+        ]
+      },
       "dependencies": {
         "@radix-ui/react-avatar": "^1.1.10",
         "class-variance-authority": "^0.7.1",
@@ -411,6 +437,15 @@
       "description": "Figma Badge primitive with light, outline, and solid styles, semantic accent colors, dot, flag, icon, numeric, optional split trailing actions, and RTL-safe composition.",
       "lifecycle": "stable",
       "since": "0.1.1",
+      "figma": {
+        "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=165-4819",
+        "components": [
+          {
+            "name": "Badge",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=165-5043"
+          }
+        ]
+      },
       "dependencies": {
         "@radix-ui/react-slot": "^1.2.3",
         "class-variance-authority": "^0.7.1"
@@ -587,6 +622,15 @@
       "description": "Figma Tag primitive with simple, dot, flag, avatar, and icon types, default/active/disabled states plus native hover and focus-visible styling, xs/md/lg sizes, optional close button, and RTL-safe composition.",
       "lifecycle": "stable",
       "since": "0.1.1",
+      "figma": {
+        "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=188-64710",
+        "components": [
+          {
+            "name": "Tag",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=188-64712"
+          }
+        ]
+      },
       "dependencies": {
         "@radix-ui/react-slot": "^1.2.3",
         "class-variance-authority": "^0.7.1",
@@ -723,6 +767,19 @@
       "description": "Figma Attribute Card primitive for semantic description lists, key-value rows, detail cards, status values, copyable values, loading rows, two-column summaries, and RTL-safe layouts.",
       "lifecycle": "stable",
       "since": "0.1.1",
+      "figma": {
+        "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=255-121750",
+        "components": [
+          {
+            "name": "Attribute Card",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=255-123238"
+          },
+          {
+            "name": "Attributes Item base 1.2",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=256-4926"
+          }
+        ]
+      },
       "dependencies": {
         "class-variance-authority": "^0.7.1"
       },
@@ -849,6 +906,27 @@
       "description": "Accessible button primitive with semantic variants, size scale, loading composition, and RTL-safe icon behavior.",
       "lifecycle": "stable",
       "since": "0.1.1",
+      "figma": {
+        "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=138-1465",
+        "components": [
+          {
+            "name": "Button",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=138-2724"
+          },
+          {
+            "name": "Link Button",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=159-1664"
+          },
+          {
+            "name": "Icon Button",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=158-2400"
+          },
+          {
+            "name": "Close Button",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=159-2866"
+          }
+        ]
+      },
       "dependencies": {
         "@radix-ui/react-slot": "^1.2.3",
         "class-variance-authority": "^0.7.1"
@@ -1099,6 +1177,23 @@
       "description": "Token-built card primitive with vertical and horizontal image layouts, full-image treatment, desktop/mobile spacing, Button-composed footer actions, and RTL-safe copy.",
       "lifecycle": "stable",
       "since": "0.1.1",
+      "figma": {
+        "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=242-4991",
+        "components": [
+          {
+            "name": "Card Vertical",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=242-5507"
+          },
+          {
+            "name": "Card Horizontal",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=242-5608"
+          },
+          {
+            "name": "Card profile",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=242-5384"
+          }
+        ]
+      },
       "dependencies": {
         "class-variance-authority": "^0.7.1",
         "lucide-react": "^1.17.0"
@@ -1247,6 +1342,15 @@
       "description": "Eight token-driven ECharts families and 18 ready-made chart blocks, with responsive SVG rendering, theme-aware typography, tooltips, legends, brushes, and compatible Recharts wrappers.",
       "lifecycle": "stable",
       "since": "0.1.3",
+      "figma": {
+        "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=6647-2174",
+        "components": [
+          {
+            "name": "Chart block",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=6647-103202"
+          }
+        ]
+      },
       "dependencies": {
         "recharts": "^3.9.2",
         "echarts": "^6.1.0",
@@ -1601,6 +1705,15 @@
       "description": "Connected Button Group and Toggle Group primitives with semantic control density, fixed or content-width items, reusable surface styling, RTL-safe spacing, and accessible pressed states.",
       "lifecycle": "stable",
       "since": "0.1.1",
+      "figma": {
+        "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=165-14113",
+        "components": [
+          {
+            "name": "Button Group 1.2",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=390-12616"
+          }
+        ]
+      },
       "dependencies": {
         "@radix-ui/react-slot": "^1.2.3",
         "class-variance-authority": "^0.7.1"
@@ -1830,6 +1943,19 @@
       "description": "Radix Switch-backed toggle primitive and labeled field composition with sm/md geometry, active and disabled states, optional handle icons, tokenized focus ring, and RTL-safe label placement.",
       "lifecycle": "stable",
       "since": "0.1.1",
+      "figma": {
+        "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=175-23377",
+        "components": [
+          {
+            "name": "Toogle",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=175-23379"
+          },
+          {
+            "name": "Toggle label",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=175-23443"
+          }
+        ]
+      },
       "dependencies": {
         "@radix-ui/react-switch": "^1.3.0",
         "class-variance-authority": "^0.7.1",
@@ -1938,6 +2064,19 @@
       "description": "Radix DropdownMenu-backed, Figma-matched menu surface and composable menu item slots for default, multiline, call-to-action, progress, divider, button, label, caption, badge, switch, avatar, meta text, submenus, and RTL layouts.",
       "lifecycle": "stable",
       "since": "0.1.1",
+      "figma": {
+        "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=172-7615",
+        "components": [
+          {
+            "name": "Menu",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=393-90076"
+          },
+          {
+            "name": "Menu item",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=174-15047"
+          }
+        ]
+      },
       "dependencies": {
         "@radix-ui/react-dropdown-menu": "^2.1.17",
         "@radix-ui/react-slot": "^1.2.3",
@@ -2346,6 +2485,15 @@
       "description": "cmdk-backed command menu with search input, grouped results, keyboard navigation, shortcuts, separators, and empty state.",
       "lifecycle": "stable",
       "since": "0.1.3",
+      "figma": {
+        "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=259-4015",
+        "components": [
+          {
+            "name": "CommandBar",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=259-4097"
+          }
+        ]
+      },
       "dependencies": {
         "cmdk": "^1.1.1",
         "lucide-react": "^1.17.0"
@@ -2630,6 +2778,15 @@
       "description": "Radix Tooltip-backed primitive with Figma-matched dark and default surfaces, small and large sizes, shortcut and close slots, logical pointer positions, tokenized shadows, and RTL-safe layout.",
       "lifecycle": "stable",
       "since": "0.1.1",
+      "figma": {
+        "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=180-9939",
+        "components": [
+          {
+            "name": "Tooltip",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=180-9941"
+          }
+        ]
+      },
       "dependencies": {
         "@radix-ui/react-tooltip": "^1.2.9",
         "class-variance-authority": "^0.7.1",
@@ -2985,6 +3142,15 @@
       "description": "Radix Dialog-backed modal primitive with Figma Small, Default, and Large sizes, tokenized raised surface, header/body/footer slots, ConfirmModal guardrails, Button actions, Checkbox opt-out, and RTL-safe layout.",
       "lifecycle": "stable",
       "since": "0.1.1",
+      "figma": {
+        "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=227-3823",
+        "components": [
+          {
+            "name": "Modal",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=227-5480"
+          }
+        ]
+      },
       "dependencies": {
         "@radix-ui/react-dialog": "^1.1.16",
         "class-variance-authority": "^0.7.1",
@@ -3322,6 +3488,23 @@
       "description": "Figma-matched checkbox primitive and checkbox card composition with 20px root, 16px control, selected and disabled states, native hover styling, component shadow, body text styles, and RTL-safe layout.",
       "lifecycle": "stable",
       "since": "0.1.1",
+      "figma": {
+        "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=167-2272",
+        "components": [
+          {
+            "name": "Checkbox",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=167-5467"
+          },
+          {
+            "name": "Checkbox Label",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=167-5503"
+          },
+          {
+            "name": "Checkbox Card",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=167-5545"
+          }
+        ]
+      },
       "dependencies": {
         "@radix-ui/react-checkbox": "^1.3.3",
         "class-variance-authority": "^0.7.1",
@@ -3525,6 +3708,19 @@
       "description": "Native-input radio primitive and group composition with field rows, group label, description, error and disabled states, horizontal and vertical layouts, controlled or uncontrolled value, and RTL-safe tokenized copy.",
       "lifecycle": "stable",
       "since": "0.1.1",
+      "figma": {
+        "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=197-46365",
+        "components": [
+          {
+            "name": "Radio",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=197-46439"
+          },
+          {
+            "name": "Radio Label",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=197-46405"
+          }
+        ]
+      },
       "dependencies": {
         "class-variance-authority": "^0.7.1"
       },
@@ -3635,6 +3831,15 @@
       "description": "Figma Radio Card component with seven content types, default/active/disabled states, native hover styling, RTL variants, system radio indicator, and token-bound spacing, typography, border, and shadow.",
       "lifecycle": "stable",
       "since": "0.1.1",
+      "figma": {
+        "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=197-46365",
+        "components": [
+          {
+            "name": "Radio Card",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=197-46462"
+          }
+        ]
+      },
       "dependencies": {
         "class-variance-authority": "^0.7.1",
         "lucide-react": "^1.17.0"
@@ -3754,6 +3959,19 @@
       "description": "Figma-matched divider primitive with horizontal and vertical directions plus solid and dotted types, and a ContentDivider for a label or action between two rules.",
       "lifecycle": "stable",
       "since": "0.1.1",
+      "figma": {
+        "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=165-3109",
+        "components": [
+          {
+            "name": "Divider",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=165-3111"
+          },
+          {
+            "name": "Content divider",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=227-11798"
+          }
+        ]
+      },
       "dependencies": {
         "class-variance-authority": "^0.7.1"
       },
@@ -3822,6 +4040,15 @@
       "description": "Figma-matched pagination primitive with numeric, simple, and summary layouts, soft and ghost styles, exact 32px controls, caption variants, and explicit localized messages.",
       "lifecycle": "stable",
       "since": "0.1.1",
+      "figma": {
+        "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=196-43238",
+        "components": [
+          {
+            "name": "Pagination 1.2",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=407-69033"
+          }
+        ]
+      },
       "dependencies": {
         "class-variance-authority": "^0.7.1",
         "lucide-react": "^1.17.0"
@@ -3939,6 +4166,15 @@
       "description": "Figma Filter Toolbar layout primitive with native Tab-order group semantics, eight filter/action styles, search fields, select triggers, icon actions, chips, selected-count badges, desktop/mobile wrapping, and RTL-safe composition.",
       "lifecycle": "stable",
       "since": "0.1.1",
+      "figma": {
+        "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=246-35557",
+        "components": [
+          {
+            "name": "Filter Toolbar",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=254-83998"
+          }
+        ]
+      },
       "dependencies": {
         "@radix-ui/react-slot": "^1.2.3",
         "class-variance-authority": "^0.7.1",
@@ -4157,6 +4393,15 @@
       "description": "Social sign-in button primitive with Figma-matched platform styles, solid and outlined variants, icon-only mode, native focus-visible styling, and explicit localized messages.",
       "lifecycle": "stable",
       "since": "0.1.1",
+      "figma": {
+        "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=165-12203",
+        "components": [
+          {
+            "name": "Social button",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=165-12884"
+          }
+        ]
+      },
       "dependencies": {
         "@radix-ui/react-slot": "^1.2.3",
         "class-variance-authority": "^0.7.1",
@@ -4298,6 +4543,15 @@
       "description": "Tokenized input field with native quantity stepping, action-button contracts, semantic control density, labels, helper and error text, icons, shortcuts, add-ons, tags, default and soft styles, and RTL states.",
       "lifecycle": "stable",
       "since": "0.1.1",
+      "figma": {
+        "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=463-6955",
+        "components": [
+          {
+            "name": "Input",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=465-7062"
+          }
+        ]
+      },
       "dependencies": {
         "class-variance-authority": "^0.7.1",
         "lucide-react": "^1.17.0"
@@ -5144,6 +5398,19 @@
       "description": "Radix Select-backed field and menu primitives with semantic control density, default and soft trigger styles, error/filled/disabled states, checkbox and check selection, rich item media, and multi-select and tags triggers for picking several values.",
       "lifecycle": "stable",
       "since": "0.1.1",
+      "figma": {
+        "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=473-77596",
+        "components": [
+          {
+            "name": "Select",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=473-77743"
+          },
+          {
+            "name": "Select Menu 1,2",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=400-108759"
+          }
+        ]
+      },
       "dependencies": {
         "@radix-ui/react-popover": "^1.1.19",
         "@radix-ui/react-select": "^2.3.0",
@@ -5830,6 +6097,15 @@
       "description": "Figma-aligned application sidebar with a tokenized 900px minimum height, staged motion between 280px expanded and 48px collapsed shells, brand and workspace headers, search and actions, default/avatar/nested/tree menu variants, badges, group actions, user footers with hover identity previews, controlled state, tooltips, logical placement, and RTL mirroring.",
       "lifecycle": "stable",
       "since": "0.1.3",
+      "figma": {
+        "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=6532-5083",
+        "components": [
+          {
+            "name": "Sidebar",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=6496-4013"
+          }
+        ]
+      },
       "dependencies": {
         "@radix-ui/react-slot": "^1.2.3",
         "lucide-react": "^1.17.0"
@@ -6183,6 +6459,9 @@
       "description": "Workspace bar above page content with a flexible location region, a search landmark, and flush icon or text actions that keep their design footprint while exposing 40px pointer targets.",
       "lifecycle": "stable",
       "since": "0.5.0",
+      "figma": {
+        "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=242-3755"
+      },
       "dependencies": {
         "@radix-ui/react-slot": "^1.2.3"
       },
@@ -6609,6 +6888,27 @@
       "description": "Calendar, Range Calendar, Date Picker, and Date Range Picker suite with semantic trigger density, explicit calendar affordances, presets, time, range selection, and RTL support.",
       "lifecycle": "stable",
       "since": "0.1.1",
+      "figma": {
+        "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=259-5370",
+        "components": [
+          {
+            "name": "Date Picker",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=259-10081"
+          },
+          {
+            "name": "Date Range Picker",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=259-11360"
+          },
+          {
+            "name": "Calendar",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=259-10140"
+          },
+          {
+            "name": "Range Calendar",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=259-10563"
+          }
+        ]
+      },
       "dependencies": {
         "class-variance-authority": "^0.7.1",
         "lucide-react": "^1.17.0"
@@ -6906,6 +7206,27 @@
       "description": "Figma-matched accessible range control built on Radix Slider with single and double-node values, text and tooltip indicators, RTL, vertical, disabled, ticked, tone, size, pill, and keyboard-ready states, plus a stepped slider for a fixed set of steps and a compact scrubber bar.",
       "lifecycle": "stable",
       "since": "0.1.1",
+      "figma": {
+        "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=204-35067",
+        "components": [
+          {
+            "name": "Single node slider",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=204-35435"
+          },
+          {
+            "name": "Double node slider",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=204-35796"
+          },
+          {
+            "name": "Stepped slider",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=6683-3632"
+          },
+          {
+            "name": "Scrubber",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=6683-4113"
+          }
+        ]
+      },
       "dependencies": {
         "@radix-ui/react-slider": "^1.4.0",
         "class-variance-authority": "^0.7.1"
@@ -7189,6 +7510,19 @@
       "description": "Read-only progress meter with Figma-matched value fill, sm/lg track sizes, top/bottom/helper/inline label compositions, tokenized indicator colors, helper text, info icon, spinner, and RTL-safe start anchoring.",
       "lifecycle": "stable",
       "since": "0.1.1",
+      "figma": {
+        "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=177-7990",
+        "components": [
+          {
+            "name": "Progress bar",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=177-7992"
+          },
+          {
+            "name": "Progress + Label",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=177-8141"
+          }
+        ]
+      },
       "dependencies": {
         "class-variance-authority": "^0.7.1",
         "lucide-react": "^1.17.0"
@@ -7420,6 +7754,15 @@
       "description": "Figma-matched textarea field with label, helper and error text, default and tags modes, placeholder, filled, disabled, and RTL states.",
       "lifecycle": "stable",
       "since": "0.1.1",
+      "figma": {
+        "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=204-37202",
+        "components": [
+          {
+            "name": "Textarea",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=204-38558"
+          }
+        ]
+      },
       "dependencies": {
         "class-variance-authority": "^0.7.1",
         "lucide-react": "^1.17.0"
@@ -7840,6 +8183,19 @@
       "status": "expanded",
       "lifecycle": "stable",
       "since": "0.1.1",
+      "figma": {
+        "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=587-27778",
+        "components": [
+          {
+            "name": "ActivityFeed",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=587-19445"
+          },
+          {
+            "name": "ActivityFeedItem",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=584-11163"
+          }
+        ]
+      },
       "variants": [
         "caption",
         "slot"
@@ -8024,6 +8380,15 @@
       "description": "Contextual feedback primitive with danger, success, warning, info, neutral, compact, expandable, action, close, and RTL variants.",
       "lifecycle": "stable",
       "since": "0.1.1",
+      "figma": {
+        "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=158-3054",
+        "components": [
+          {
+            "name": "Alert",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=158-4645"
+          }
+        ]
+      },
       "dependencies": {
         "class-variance-authority": "^0.7.1",
         "lucide-react": "^1.17.0"
@@ -8153,6 +8518,15 @@
       "status": "expanded",
       "lifecycle": "stable",
       "since": "0.1.1",
+      "figma": {
+        "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=237-34822",
+        "components": [
+          {
+            "name": "Banner",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=237-39513"
+          }
+        ]
+      },
       "variants": [
         "brand",
         "grey",
@@ -8383,6 +8757,19 @@
       "status": "expanded",
       "lifecycle": "stable",
       "since": "0.1.1",
+      "figma": {
+        "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=238-7891",
+        "components": [
+          {
+            "name": "Breadcrumbs",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=238-7987"
+          },
+          {
+            "name": "BreadcrumbItem",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=238-7930"
+          }
+        ]
+      },
       "variants": [
         "default",
         "raised"
@@ -8489,6 +8876,15 @@
       "status": "expanded",
       "lifecycle": "stable",
       "since": "0.1.1",
+      "figma": {
+        "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=244-28118",
+        "components": [
+          {
+            "name": "File upload",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=254-3195"
+          }
+        ]
+      },
       "variants": [
         "default",
         "button"
@@ -8638,6 +9034,19 @@
       "status": "expanded",
       "lifecycle": "stable",
       "since": "0.1.1",
+      "figma": {
+        "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=436-22788",
+        "components": [
+          {
+            "name": "Table item 1.2",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=438-41157"
+          },
+          {
+            "name": "Table header item",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=447-2083"
+          }
+        ]
+      },
       "sizes": [
         "sm",
         "lg",
@@ -8913,6 +9322,15 @@
       "status": "expanded",
       "lifecycle": "stable",
       "since": "0.1.3",
+      "figma": {
+        "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=6210-7811",
+        "components": [
+          {
+            "name": "EmptyState",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=1170-3949"
+          }
+        ]
+      },
       "dependencies": {
         "lucide-react": "^1.17.0"
       },
@@ -9015,6 +9433,19 @@
       "status": "expanded",
       "lifecycle": "stable",
       "since": "0.1.1",
+      "figma": {
+        "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=586-19686",
+        "components": [
+          {
+            "name": "OnboardingStepList",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=587-27345"
+          },
+          {
+            "name": "OnboardingStepListItem",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=587-27227"
+          }
+        ]
+      },
       "states": [
         "finished",
         "active",
@@ -9094,6 +9525,19 @@
       "status": "expanded",
       "lifecycle": "stable",
       "since": "0.1.1",
+      "figma": {
+        "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=242-1407",
+        "components": [
+          {
+            "name": "Page Header",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=1154-2816"
+          },
+          {
+            "name": "Page Header / RTL",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=6713-105101"
+          }
+        ]
+      },
       "sizes": [
         "default",
         "comfortable"
@@ -9236,6 +9680,15 @@
       "status": "expanded",
       "lifecycle": "stable",
       "since": "0.1.1",
+      "figma": {
+        "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=256-10410",
+        "components": [
+          {
+            "name": "Slideout",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=256-19065"
+          }
+        ]
+      },
       "sizes": [
         "small",
         "medium",
@@ -9365,6 +9818,19 @@
       "status": "expanded",
       "lifecycle": "stable",
       "since": "0.1.1",
+      "figma": {
+        "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=255-125877",
+        "components": [
+          {
+            "name": "HorizontalSteps",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=570-2780"
+          },
+          {
+            "name": "VerticalSteps",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=567-76719"
+          }
+        ]
+      },
       "variants": [
         "icon",
         "number",
@@ -9509,6 +9975,19 @@
       "description": "Radix Tabs-backed local navigation primitive with underline, segmented, and rounded treatments across size, width behavior, controlled state, LTR, and RTL.",
       "lifecycle": "stable",
       "since": "0.1.1",
+      "figma": {
+        "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=225-6958",
+        "components": [
+          {
+            "name": "Tabs",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=225-9832"
+          },
+          {
+            "name": "Tab Item",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=225-9711"
+          }
+        ]
+      },
       "dependencies": {
         "@radix-ui/react-tabs": "^1.1.16"
       },
@@ -9646,6 +10125,19 @@
       "status": "expanded",
       "lifecycle": "stable",
       "since": "0.1.1",
+      "figma": {
+        "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=584-17827",
+        "components": [
+          {
+            "name": "TimelineVetical",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=572-6768"
+          },
+          {
+            "name": "TimeLineHorizontal",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=584-4501"
+          }
+        ]
+      },
       "variants": [
         "default",
         "icon"
@@ -9810,6 +10302,15 @@
       "description": "Minimal shimmering status label that signals an agent is working before its first token arrives.",
       "lifecycle": "stable",
       "since": "0.5.0",
+      "figma": {
+        "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=6780-106383",
+        "components": [
+          {
+            "name": "Thinking state",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=6781-106410"
+          }
+        ]
+      },
       "dependencies": {},
       "registryDependencies": [
         "shimmer-text"
@@ -9889,6 +10390,15 @@
       "description": "Animated, collapsible reasoning block: a shimmering label reveals sentences as they arrive, auto-scrolls behind soft fades, then folds into a Thought for Ns summary that unfolds on demand.",
       "lifecycle": "stable",
       "since": "0.5.0",
+      "figma": {
+        "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=6780-106383",
+        "components": [
+          {
+            "name": "Thinking reasoning",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=6781-106492"
+          }
+        ]
+      },
       "dependencies": {
         "lucide-react": "^1.17.0"
       },
@@ -10005,6 +10515,15 @@
       "description": "Token-by-token text with a slim caret that stays solid while streaming and blinks once the response is complete, plus a useTypewriter hook that reveals a finished text locally.",
       "lifecycle": "stable",
       "since": "0.5.0",
+      "figma": {
+        "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=6780-106383",
+        "components": [
+          {
+            "name": "Streaming text",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=6781-106422"
+          }
+        ]
+      },
       "dependencies": {},
       "parts": [
         "StreamingText"
@@ -10099,6 +10618,23 @@
       "description": "Prose composed with superscript citation marks that link to numbered sources and reveal the reference name on hover, plus a compact source list with host and external-link affordance.",
       "lifecycle": "stable",
       "since": "0.5.0",
+      "figma": {
+        "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=6780-106383",
+        "components": [
+          {
+            "name": "Inline citations",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=6781-106625"
+          },
+          {
+            "name": "Citation mark",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=6781-106501"
+          },
+          {
+            "name": "Citation source",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=6781-106538"
+          }
+        ]
+      },
       "dependencies": {
         "lucide-react": "^1.17.0"
       },
@@ -10274,6 +10810,15 @@
       "description": "Collapsible agent progress tracker with pending, active, and done rows, a header icon that moves from list to pie to check, and rolling counters, plus parts that compose static and folded lists.",
       "lifecycle": "stable",
       "since": "0.5.0",
+      "figma": {
+        "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=6780-106383",
+        "components": [
+          {
+            "name": "Task list",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=6782-107370"
+          }
+        ]
+      },
       "dependencies": {
         "lucide-react": "^1.17.0"
       },
@@ -10409,6 +10954,23 @@
       "description": "Composable AI prompt field with an auto-growing editor, slash-command skill palette, skill and attachment chips, an add menu for files, skills, and models, prompt enhancement with an optional sweeping ring, a send action, and notice strips that tuck under the frame.",
       "lifecycle": "stable",
       "since": "0.5.0",
+      "figma": {
+        "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=6780-106383",
+        "components": [
+          {
+            "name": "Agent input",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=6782-107600"
+          },
+          {
+            "name": "Agent input notice",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=6821-1160"
+          },
+          {
+            "name": "Agent input with notices",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=6821-1237"
+          }
+        ]
+      },
       "dependencies": {
         "lucide-react": "^1.17.0"
       },
@@ -10597,6 +11159,15 @@
       "description": "Human-in-the-loop decision cards that pause the agent: ApprovalQuestions for up to a few questions, ApprovalCommand to approve a shell command, and ApprovalPlan to green-light a short plan with an optional auto-approve countdown, all built on the ApprovalFrame shell for custom decisions.",
       "lifecycle": "stable",
       "since": "0.5.0",
+      "figma": {
+        "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=6780-106383",
+        "components": [
+          {
+            "name": "Approval card",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=6782-108226"
+          }
+        ]
+      },
       "dependencies": {
         "lucide-react": "^1.17.0"
       },

@@ -2,6 +2,15 @@
   "description": "Collapsible agent progress tracker with pending, active, and done rows, a header icon that moves from list to pie to check, and rolling counters, plus parts that compose static and folded lists.",
   "lifecycle": "stable",
   "since": "0.5.0",
+  "figma": {
+    "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=6780-106383",
+    "components": [
+      {
+        "name": "Task list",
+        "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=6782-107370"
+      }
+    ]
+  },
   "dependencies": {
     "lucide-react": "^1.17.0"
   },

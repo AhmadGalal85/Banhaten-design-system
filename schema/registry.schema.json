@@ -50,6 +50,7 @@
           "enum": ["stable", "beta", "deprecated"]
         },
         "since": { "$ref": "#/$defs/sinceVersion" },
+        "figma": { "$ref": "#/$defs/figmaLinks" },
         "dependencies": { "$ref": "#/$defs/dependencies" },
         "registryDependencies": { "$ref": "#/$defs/stringArray" },
         "parts": {
@@ -172,6 +173,36 @@
         "since": { "$ref": "#/$defs/sinceVersion" },
         "deprecated": { "type": "boolean" }
       }
+    },
+    "figmaLinks": {
+      "description": "Where the component lives in the Banhaten Figma library: the page, and the main components or component sets that match it. Leave it out when the library has no counterpart.",
+      "type": "object",
+      "required": ["page"],
+      "additionalProperties": false,
+      "properties": {
+        "page": { "$ref": "#/$defs/figmaUrl" },
+        "components": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["name", "url"],
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "description": "The main component's name exactly as it appears in the Figma layers panel.",
+                "type": "string",
+                "minLength": 1
+              },
+              "url": { "$ref": "#/$defs/figmaUrl" }
+            }
+          }
+        }
+      }
+    },
+    "figmaUrl": {
+      "type": "string",
+      "pattern": "^https://www\\.figma\\.com/design/[A-Za-z0-9]+/[A-Za-z0-9.-]+\\?node-id=[0-9]+-[0-9]+$"
     },
     "keyboardInteraction": {
       "type": "object",

@@ -3,6 +3,19 @@
   "status": "expanded",
   "lifecycle": "stable",
   "since": "0.1.1",
+  "figma": {
+    "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=587-27778",
+    "components": [
+      {
+        "name": "ActivityFeed",
+        "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=587-19445"
+      },
+      {
+        "name": "ActivityFeedItem",
+        "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=584-11163"
+      }
+    ]
+  },
   "variants": [
     "caption",
     "slot"

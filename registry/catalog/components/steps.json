@@ -17,6 +17,19 @@
   "status": "expanded",
   "lifecycle": "stable",
   "since": "0.1.1",
+  "figma": {
+    "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=255-125877",
+    "components": [
+      {
+        "name": "HorizontalSteps",
+        "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=570-2780"
+      },
+      {
+        "name": "VerticalSteps",
+        "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=567-76719"
+      }
+    ]
+  },
   "variants": [
     "icon",
     "number",

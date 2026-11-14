@@ -2,6 +2,9 @@
   "description": "Workspace bar above page content with a flexible location region, a search landmark, and flush icon or text actions that keep their design footprint while exposing 40px pointer targets.",
   "lifecycle": "stable",
   "since": "0.5.0",
+  "figma": {
+    "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=242-3755"
+  },
   "dependencies": {
     "@radix-ui/react-slot": "^1.2.3"
   },

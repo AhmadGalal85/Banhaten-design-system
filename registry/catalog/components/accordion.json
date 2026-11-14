@@ -2,6 +2,15 @@
   "description": "Accessible disclosure primitive with single or multiple expansion, Banhaten variants, size scale, animation, and RTL-safe text alignment.",
   "lifecycle": "stable",
   "since": "0.1.1",
+  "figma": {
+    "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=165-2786",
+    "components": [
+      {
+        "name": "Accordion",
+        "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=165-2863"
+      }
+    ]
+  },
   "dependencies": {
     "@radix-ui/react-accordion": "^1.2.12",
     "class-variance-authority": "^0.7.1",
