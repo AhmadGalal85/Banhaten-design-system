@@ -67,6 +67,23 @@
     "Actions; use Button",
     "Messages longer than two or three words; use Alert or Banner"
   ],
+  "doDont": [
+    {
+      "id": "short-labels",
+      "do": "Keep a badge to one or two words, such as Active, Draft or New.",
+      "dont": "Put a sentence in a badge. Use Alert or Banner for messages."
+    },
+    {
+      "id": "say-it-in-words",
+      "do": "Say the status in words, such as Failed or Approved, and let the color back it up.",
+      "dont": "Rely on color alone, such as a red badge that just says Status."
+    },
+    {
+      "id": "tags-for-values",
+      "do": "Use Tag for values people can remove or select, such as applied filters.",
+      "dont": "Make a Badge removable or selectable. Use Tag, which has remove and selection built in."
+    }
+  ],
   "rtl": {
     "inheritsDirection": true,
     "iconPlacement": "Set type=\"leading-icon\" or type=\"trailing-icon\" and use data-icon=\"inline-start\" or data-icon=\"inline-end\". Add splitAction to give a trailing icon its own token-sized compartment.",

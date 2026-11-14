@@ -24,6 +24,18 @@ Generated from `recommendedFor` and `avoidWhen` in the component's registry cont
 - Navigation that should remain a semantic link
 <!-- usage-guidance:end -->
 
+<!-- do-dont:start -->
+## Do and don't
+
+Generated from `doDont` in the component's registry contract.
+
+| Do | Don't |
+| --- | --- |
+| Give each area one primary (default) button for the main action, and make the others secondary or ghost. | Make every button in a row primary. Nothing stands out, so people can't tell which action matters. |
+| Use variant="danger" for destructive actions, with a label that names what happens, such as Delete project. | Show a destructive action in the primary style, where it looks like the safe default. |
+| Use Segmented Control when people pick one of a few values, such as Day, Week or Month. | Build a value picker from a row of buttons and restyle the chosen one. |
+<!-- do-dont:end -->
+
 ## API
 
 ```tsx

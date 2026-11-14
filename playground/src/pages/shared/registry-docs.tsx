@@ -22,6 +22,7 @@ import {
   type ApiTableRow,
   type DocsAnchorNavItem,
 } from "./docs"
+import { doDontPreviews } from "./do-dont-previews"
 import { SectionHeader } from "./inspector"
 import {
   buildRegistryImportSnippet,
@@ -44,6 +45,7 @@ type RegistryComponent = RegistryExportComponent & {
   rtl?: Record<string, string | boolean>
   recommendedFor?: string[]
   avoidWhen?: string[]
+  doDont?: { do: string; dont: string; id: string }[]
   figma?: RegistryFigmaLinks
   keyboard?: RegistryKeyboardInteraction[]
   lifecycle?: RegistryLifecycle
@@ -613,6 +615,104 @@ export function RegistryUsageGuidance({ componentId }: { componentId: string }) 
         <UsageGuidanceList items={avoid} kind="avoid" title="Avoid" />
       </div>
     </DocsSection>
+  )
+}
+
+/** True when the contract has do/don't pairs. */
+export function hasRegistryDoDont(componentId: string) {
+  return (getRegistryComponent(componentId)?.doDont?.length ?? 0) > 0
+}
+
+/**
+ * The contract's do/don't pairs, side by side. Pairs with an entry in
+ * doDontPreviews show it live above the text.
+ */
+export function RegistryDoDont({ componentId }: { componentId: string }) {
+  const pairs = getRegistryComponent(componentId)?.doDont ?? []
+
+  if (pairs.length === 0) {
+    return null
+  }
+
+  const title = getComponentTitle(componentId)
+
+  return (
+    <DocsSection
+      id={`${componentId}-do-dont`}
+      title="Do and don't"
+      description={`The common ways ${title} gets misused, each next to what to do instead. The markdown page, banhaten docs and the MCP server carry the same pairs.`}
+    >
+      <div className="grid gap-6" data-do-dont={componentId}>
+        {pairs.map((pair) => {
+          const preview = doDontPreviews[`${componentId}/${pair.id}`]
+          return (
+            <div
+              className="grid gap-4 md:grid-cols-2"
+              data-do-dont-pair={pair.id}
+              key={pair.id}
+            >
+              <DoDontCard kind="do" preview={preview?.do} text={pair.do} />
+              <DoDontCard kind="dont" preview={preview?.dont} text={pair.dont} />
+            </div>
+          )
+        })}
+      </div>
+    </DocsSection>
+  )
+}
+
+function DoDontCard({
+  kind,
+  preview,
+  text,
+}: {
+  kind: "do" | "dont"
+  preview?: React.ReactNode
+  text: string
+}) {
+  const isDo = kind === "do"
+  const Icon = isDo ? CheckIcon : XIcon
+
+  return (
+    <figure
+      className={`m-0 overflow-hidden rounded-lg border bg-background ${
+        isDo
+          ? "border-[var(--bh-border-success-strong)]"
+          : "border-[var(--bh-border-danger-strong)]"
+      }`}
+      data-do-dont-card={kind}
+    >
+      {preview !== undefined && (
+        <div
+          className="flex min-h-32 items-center justify-center border-b border-border bg-[var(--bh-bg-subtle)] p-6"
+          data-do-dont-preview={kind}
+        >
+          <div className="min-w-0 max-w-full">{preview}</div>
+        </div>
+      )}
+      <figcaption className="flex gap-2.5 p-4 text-sm leading-6 text-muted-foreground">
+        <Icon
+          aria-hidden="true"
+          className={`mt-1 size-4 shrink-0 ${
+            isDo
+              ? "text-[var(--bh-content-success-default)]"
+              : "text-[var(--bh-content-danger-default)]"
+          }`}
+        />
+        <span>
+          <strong
+            className={`font-semibold ${
+              isDo
+                ? "text-[var(--bh-content-success-strong)]"
+                : "text-[var(--bh-content-danger-strong)]"
+            }`}
+          >
+            {isDo ? "Do" : "Don't"}
+          </strong>{" "}
+          {text}
+        </span>
+      </figcaption>
+    </figure>
   )
 }
 

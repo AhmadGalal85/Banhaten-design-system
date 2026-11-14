@@ -126,6 +126,23 @@
     "Mutually exclusive value selection; use Segmented Control or Toggle Group",
     "Navigation that should remain a semantic link"
   ],
+  "doDont": [
+    {
+      "id": "one-primary",
+      "do": "Give each area one primary (default) button for the main action, and make the others secondary or ghost.",
+      "dont": "Make every button in a row primary. Nothing stands out, so people can't tell which action matters."
+    },
+    {
+      "id": "danger-for-destructive",
+      "do": "Use variant=\"danger\" for destructive actions, with a label that names what happens, such as Delete project.",
+      "dont": "Show a destructive action in the primary style, where it looks like the safe default."
+    },
+    {
+      "id": "choices-are-not-buttons",
+      "do": "Use Segmented Control when people pick one of a few values, such as Day, Week or Month.",
+      "dont": "Build a value picker from a row of buttons and restyle the chosen one."
+    }
+  ],
   "recipes": [
     "Results toolbar action",
     "Collection filter reset"

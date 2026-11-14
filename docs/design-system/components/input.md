@@ -25,6 +25,18 @@ Generated from `recommendedFor` and `avoidWhen` in the component's registry cont
 - Showing a generic icon by enabling a semantic icon boolean without choosing the icon
 <!-- usage-guidance:end -->
 
+<!-- do-dont:start -->
+## Do and don't
+
+Generated from `doDont` in the component's registry contract.
+
+| Do | Don't |
+| --- | --- |
+| Give every input a visible label, and use the placeholder only for an example value. | Use the placeholder as the only label. It disappears as soon as someone starts typing. |
+| Pass the icon you mean through leadingIcon or trailingIcon. | Turn on the deprecated hasLeadingIcon or hasInformationIcon flags to get an icon. They show the at-sign and information icons, not the icon you mean. |
+| Use DatePicker or DateRangePicker for dates, and Select or Autocomplete for a known set of options. | Ask people to type dates or option names into an Input, or fall back to the native date input. |
+<!-- do-dont:end -->
+
 ## API
 
 ```tsx

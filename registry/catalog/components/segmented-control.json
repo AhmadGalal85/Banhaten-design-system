@@ -59,6 +59,23 @@
     "Long option labels or large option sets; use Select or Radio Group",
     "Unrelated actions that do not represent one value"
   ],
+  "doDont": [
+    {
+      "id": "few-short-options",
+      "do": "Offer a few short options, such as Day, Week and Month.",
+      "dont": "Squeeze in long labels or many options. Use Select or Radio Group."
+    },
+    {
+      "id": "one-value",
+      "do": "Use it for one value, such as the view or the density.",
+      "dont": "Mix unrelated actions, such as Export and Share, into it. Use Button Group."
+    },
+    {
+      "id": "name-the-group",
+      "do": "Give the group an aria-label that names the choice, such as View, and keep the density of the controls around it.",
+      "dont": "Leave the group unnamed, so screen readers announce a set of buttons without saying what they choose."
+    }
+  ],
   "recipes": [
     "Cards per row",
     "Results toolbar"

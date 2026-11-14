@@ -24,6 +24,18 @@ Generated from `recommendedFor` and `avoidWhen` in the component's registry cont
 - Unrelated actions that do not represent one value
 <!-- usage-guidance:end -->
 
+<!-- do-dont:start -->
+## Do and don't
+
+Generated from `doDont` in the component's registry contract.
+
+| Do | Don't |
+| --- | --- |
+| Offer a few short options, such as Day, Week and Month. | Squeeze in long labels or many options. Use Select or Radio Group. |
+| Use it for one value, such as the view or the density. | Mix unrelated actions, such as Export and Share, into it. Use Button Group. |
+| Give the group an aria-label that names the choice, such as View, and keep the density of the controls around it. | Leave the group unnamed, so screen readers announce a set of buttons without saying what they choose. |
+<!-- do-dont:end -->
+
 ## API
 
 Give the group an accessible name, give every item a stable value, and use `SegmentedControlLabel` only for non-interactive context.

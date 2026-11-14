@@ -24,6 +24,18 @@ Generated from `recommendedFor` and `avoidWhen` in the component's registry cont
 - The only way to identify someone; pair it with a visible or accessible name
 <!-- usage-guidance:end -->
 
+<!-- do-dont:start -->
+## Do and don't
+
+Generated from `doDont` in the component's registry contract.
+
+| Do | Don't |
+| --- | --- |
+| Show the person's name next to their avatar, or give the avatar an accessible name. | Make the avatar the only way to tell who someone is. |
+| Stack several people in an AvatarGroup and fold the rest into AvatarGroupCount. | Line up a long row of separate avatars that wraps or overflows. |
+| Use Avatar for people, teams and workspaces. | Put product logos or decorative icons in an Avatar. Use the icon or image directly. |
+<!-- do-dont:end -->
+
 ## API
 
 ```tsx

@@ -33,6 +33,18 @@ Generated from `recommendedFor` and `avoidWhen` in the component's registry cont
 - Nesting cards inside cards
 <!-- usage-guidance:end -->
 
+<!-- do-dont:start -->
+## Do and don't
+
+Generated from `doDont` in the component's registry contract.
+
+| Do | Don't |
+| --- | --- |
+| Use a Card for one self-contained item, such as an article, product or plan, with its media, copy and actions. | Lay out dense lists of records as cards. Use Table or Item so rows can be scanned and compared. |
+| Separate page sections with spacing and Divider. | Wrap a whole page section in a Card just to get a border. |
+| Keep cards one level deep, and use layout inside a card to group its content. | Nest cards inside cards. |
+<!-- do-dont:end -->
+
 ## Install
 
 ```bash

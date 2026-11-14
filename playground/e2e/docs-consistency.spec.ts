@@ -10,6 +10,7 @@ const registryIndex = JSON.parse(
   components: Record<
     string,
     {
+      doDont?: unknown[]
       figma?: { components?: { url: string }[]; page: string }
       keyboard?: unknown[]
     }
@@ -279,6 +280,21 @@ test.describe("documentation consistency", () => {
       const table = page.locator(`[data-keyboard-table="${componentId}"]`)
       await expect(table, `${componentId} is missing its Keyboard section`).toBeVisible()
       await expect(table.locator("tbody tr")).toHaveCount(rows)
+    })
+  }
+
+  // Every contract with do/don't pairs shows each pair on its page.
+  for (const [componentId, component] of Object.entries(registryIndex.components)) {
+    const pairs = component.doDont?.length ?? 0
+    if (pairs === 0) continue
+
+    test(`${componentId} shows its do and don't pairs`, async ({ page }) => {
+      await page.goto(`/#${componentId}`)
+      const section = page.locator(`[data-do-dont="${componentId}"]`)
+      await expect(section, `${componentId} is missing its Do and don't section`).toBeVisible()
+      await expect(section.locator("[data-do-dont-pair]")).toHaveCount(pairs)
+      await expect(section.locator('[data-do-dont-card="do"]')).toHaveCount(pairs)
+      await expect(section.locator('[data-do-dont-card="dont"]')).toHaveCount(pairs)
     })
   }
 

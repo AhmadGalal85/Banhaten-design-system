@@ -25,6 +25,18 @@ Generated from `recommendedFor` and `avoidWhen` in the component's registry cont
 - A setting that applies immediately; use Toggle
 <!-- usage-guidance:end -->
 
+<!-- do-dont:start -->
+## Do and don't
+
+Generated from `doDont` in the component's registry contract.
+
+| Do | Don't |
+| --- | --- |
+| Use Checkbox for options that apply when the form is submitted, including a single opt-in or agreement. | Use Checkbox for a setting that applies immediately. Use Toggle. |
+| Use CheckboxField, so the label is clickable and names the box. | Put a bare Checkbox next to separate text that does nothing when clicked. |
+| Use checkboxes when people can pick any number of options, including none. | Use checkboxes when exactly one option must be picked. Use Radio Group. |
+<!-- do-dont:end -->
+
 ## API
 
 ```tsx

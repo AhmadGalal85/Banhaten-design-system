@@ -91,6 +91,23 @@
     "Decorative icons or product logos; use an icon or image directly",
     "The only way to identify someone; pair it with a visible or accessible name"
   ],
+  "doDont": [
+    {
+      "id": "name-beside",
+      "do": "Show the person's name next to their avatar, or give the avatar an accessible name.",
+      "dont": "Make the avatar the only way to tell who someone is."
+    },
+    {
+      "id": "group-overflow",
+      "do": "Stack several people in an AvatarGroup and fold the rest into AvatarGroupCount.",
+      "dont": "Line up a long row of separate avatars that wraps or overflows."
+    },
+    {
+      "id": "people-not-logos",
+      "do": "Use Avatar for people, teams and workspaces.",
+      "dont": "Put product logos or decorative icons in an Avatar. Use the icon or image directly."
+    }
+  ],
   "features": [
     "AvatarStatus and AvatarAction follow the parent Avatar size when size is omitted (Figma Bottom 6/8/10/14/14/16/16/20/20 and Top 10/12/14/16/16/18/20/24/24 from 2xs to 4xl); outside an Avatar they default to medium"
   ],

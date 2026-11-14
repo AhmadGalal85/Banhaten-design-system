@@ -25,6 +25,18 @@ Generated from `recommendedFor` and `avoidWhen` in the component's registry cont
 - Using ToolbarSelect as a functional replacement without wiring a menu
 <!-- usage-guidance:end -->
 
+<!-- do-dont:start -->
+## Do and don't
+
+Generated from `doDont` in the component's registry contract.
+
+| Do | Don't |
+| --- | --- |
+| Use Select when the whole list fits in a menu and people can scan it. | Use Select for hundreds of options. Use Autocomplete so people can type to find one. |
+| Give a Select without a visible label an aria-label that says what it picks, such as Sort by. | Leave a label-less Select with no accessible name, so screen readers announce only its value. |
+| Pick several values with multiple, and use triggerType="tags" with maxTags when people need to see them. | Stack several Selects, or use ToolbarSelect without a menu, to fake picking more than one value. |
+<!-- do-dont:end -->
+
 ## API
 
 ```tsx

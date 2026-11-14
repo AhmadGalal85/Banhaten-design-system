@@ -62,6 +62,23 @@
     "Values the user can change; use Slider",
     "Steps of a flow; use Steps"
   ],
+  "doDont": [
+    {
+      "id": "known-end",
+      "do": "Use Progress when you know how far along the work is, such as an upload or an import.",
+      "dont": "Show a progress bar for work with no known end. Use Spinner or Skeleton."
+    },
+    {
+      "id": "label-it",
+      "do": "Label the bar and show its value, so people know what is progressing and how far.",
+      "dont": "Show a bare bar with no label or value."
+    },
+    {
+      "id": "read-only",
+      "do": "Use Slider when people set the value themselves.",
+      "dont": "Make a progress bar draggable or clickable."
+    }
+  ],
   "features": [
     "progressbar semantics",
     "helper text",

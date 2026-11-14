@@ -27,6 +27,18 @@ Generated from `recommendedFor` and `avoidWhen` in the component's registry cont
 - Triggering an action; use Button
 <!-- usage-guidance:end -->
 
+<!-- do-dont:start -->
+## Do and don't
+
+Generated from `doDont` in the component's registry contract.
+
+| Do | Don't |
+| --- | --- |
+| Use Toggle for a setting that takes effect the moment it is switched, such as notifications on or off. | Use Toggle in a form that applies on Save. Use Checkbox there. |
+| Use ToggleField, so the label names the switch and clicking it switches too. | Place a bare Toggle next to separate text that does nothing when clicked. |
+| Use Radio Group or Segmented Control when there are more than two options. | Use several toggles for what is really one choice. |
+<!-- do-dont:end -->
+
 ## API
 
 Use `Toggle` for standalone controls with an accessible label.

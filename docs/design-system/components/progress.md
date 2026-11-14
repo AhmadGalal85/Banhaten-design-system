@@ -27,6 +27,18 @@ Generated from `recommendedFor` and `avoidWhen` in the component's registry cont
 - Steps of a flow; use Steps
 <!-- usage-guidance:end -->
 
+<!-- do-dont:start -->
+## Do and don't
+
+Generated from `doDont` in the component's registry contract.
+
+| Do | Don't |
+| --- | --- |
+| Use Progress when you know how far along the work is, such as an upload or an import. | Show a progress bar for work with no known end. Use Spinner or Skeleton. |
+| Label the bar and show its value, so people know what is progressing and how far. | Show a bare bar with no label or value. |
+| Use Slider when people set the value themselves. | Make a progress bar draggable or clickable. |
+<!-- do-dont:end -->
+
 ## API
 
 ```tsx

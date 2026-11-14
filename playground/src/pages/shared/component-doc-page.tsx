@@ -9,9 +9,11 @@ import {
 } from "./docs"
 import {
   hasRegistryAccessibilityStatus,
+  hasRegistryDoDont,
   hasRegistryKeyboard,
   RegistryComponentDocs,
   RegistryPageMeta,
+  RegistryDoDont,
   RegistryUsageGuidance,
 } from "./registry-docs"
 import {
@@ -77,6 +79,9 @@ export function ComponentDocPage({
 }: ComponentDocPageProps) {
   const navItems: DocsAnchorNavItem[] = [
     { label: "When to use", href: `#${componentId}-when-to-use` },
+    ...(hasRegistryDoDont(componentId)
+      ? [{ label: "Do and don't", href: `#${componentId}-do-dont` }]
+      : []),
     { label: "Base", href: `#${componentId}-base` },
     ...(anatomy ? [{ label: "Anatomy", href: `#${componentId}-anatomy` }] : []),
     { label: "Alternatives", href: `#${componentId}-alternatives` },
@@ -105,6 +110,7 @@ export function ComponentDocPage({
       <DocsAnchorNav items={navItems} />
 
       <RegistryUsageGuidance componentId={componentId} />
+      <RegistryDoDont componentId={componentId} />
 
       <DocsSection
         id={`${componentId}-base`}

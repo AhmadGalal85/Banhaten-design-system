@@ -7,6 +7,8 @@ import {
   accessibilityStatusBlock,
   recentChangesBlock,
   componentStatusBlock,
+  doDontBlock,
+  doDontStart,
   figmaLibraryFileKey,
   keyboardBlock,
   keyboardStart,
@@ -99,6 +101,15 @@ for (const componentId of componentIds) {
 
   if (!docSource.includes(recentChangesBlock(componentChanges.components[componentId]))) {
     failures.push(`${componentId}: ${relativeDocPath} Recent changes section is missing or stale`)
+  }
+
+  const expectedDoDont = doDontBlock(component)
+  if (expectedDoDont ? !docSource.includes(expectedDoDont) : docSource.includes(doDontStart)) {
+    failures.push(`${componentId}: ${relativeDocPath} Do and don't section is missing or stale`)
+  }
+  const pairIds = (component.doDont ?? []).map((pair) => pair.id)
+  if (new Set(pairIds).size !== pairIds.length) {
+    failures.push(`${componentId}: doDont pair ids must be unique`)
   }
 
   const expectedKeyboard = keyboardBlock(component)

@@ -9,6 +9,9 @@ import {
   accessibilityStatusStart,
   componentStatusBlock,
   componentStatusEnd,
+  doDontBlock,
+  doDontEnd,
+  doDontStart,
   recentChangesBlock,
   recentChangesEnd,
   recentChangesStart,
@@ -66,6 +69,7 @@ for (const [componentId, component] of Object.entries(registry.components)) {
 
   next = upsertComponentStatus(next, componentStatusBlock(component));
   next = upsertUsageGuidance(next, usageGuidanceBlock(component));
+  next = upsertDoDont(next, doDontBlock(component));
   next = upsertKeyboard(next, keyboardBlock(component));
   next = upsertAccessibilityStatus(
     next,
@@ -220,6 +224,28 @@ ${block}`;
 ${source.slice(firstSection)}`;
 }
 
+// Do and don't follows the When to use block, and goes away when the
+// contract drops its pairs.
+function upsertDoDont(source, block) {
+  const start = source.indexOf(doDontStart);
+  const end = source.indexOf(doDontEnd, start);
+
+  if (start !== -1 && end !== -1) {
+    const after = source.slice(end + doDontEnd.length);
+    if (block) return `${source.slice(0, start)}${block}${after}`;
+    return `${source.slice(0, start).replace(/\s+$/, "")}\n\n${after.replace(/^\s+/, "")}`;
+  }
+  if (start !== -1 || end !== -1) {
+    throw new Error("Malformed generated do and don't block");
+  }
+  if (!block) return source;
+
+  const guidanceEnd = source.indexOf(usageGuidanceEnd);
+  if (guidanceEnd === -1) return `${source}\n\n${block}`;
+  const insertAt = guidanceEnd + usageGuidanceEnd.length;
+  return `${source.slice(0, insertAt)}\n\n${block}${source.slice(insertAt)}`;
+}
+
 function installSection(componentId) {
   return `\`\`\`bash
 npx banhaten add ${componentId}
@@ -319,6 +345,7 @@ function capabilityKeys(component) {
         "registryDependencies",
         "recommendedFor",
         "avoidWhen",
+        "doDont",
         "keyboard",
       ].includes(key) &&
       Array.isArray(component[key]) &&

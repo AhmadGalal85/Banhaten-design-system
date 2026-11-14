@@ -6,6 +6,7 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 
 ### Added
 
+- Do and don't pairs for the ten most used components: Button, Badge, Card, Input, Avatar, Select, Progress, Toggle, Segmented Control and Checkbox, three each. A new optional `doDont` field in the registry contract holds them, each grounded in the contract's avoid rules or the installed usage rules. The playground shows them side by side after When to use, with live previews on 13 pairs. The markdown pages get a generated `## Do and don't` table, and `banhaten docs --json` and the MCP server return them. `docs:check` and the docs-consistency e2e keep the three in sync.
 - Docs for coding agents:
   - `banhaten mcp` starts a Model Context Protocol server on stdio with four read-only tools: `list_components`, `search_components`, `get_component_docs` and `get_component_source`. They return what `list`, `search`, `docs` and `view` print. Register it with `claude mcp add banhaten -- npx banhaten mcp`, or the JSON config in the Registry and CLI guide.
   - The playground serves `/llms.txt`, an index of every guide and component page, and `/llms-full.txt` with all of them in one file. The markdown docs are served at their repo paths under `/docs/`, so their links keep working, and each component page links its markdown under "For agents".

@@ -25,6 +25,18 @@ Generated from `recommendedFor` and `avoidWhen` in the component's registry cont
 - Messages longer than two or three words; use Alert or Banner
 <!-- usage-guidance:end -->
 
+<!-- do-dont:start -->
+## Do and don't
+
+Generated from `doDont` in the component's registry contract.
+
+| Do | Don't |
+| --- | --- |
+| Keep a badge to one or two words, such as Active, Draft or New. | Put a sentence in a badge. Use Alert or Banner for messages. |
+| Say the status in words, such as Failed or Approved, and let the color back it up. | Rely on color alone, such as a red badge that just says Status. |
+| Use Tag for values people can remove or select, such as applied filters. | Make a Badge removable or selectable. Use Tag, which has remove and selection built in. |
+<!-- do-dont:end -->
+
 ## API
 
 ```tsx

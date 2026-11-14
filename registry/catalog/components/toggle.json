@@ -55,6 +55,23 @@
     "More than two options; use Radio Group or Segmented Control",
     "Triggering an action; use Button"
   ],
+  "doDont": [
+    {
+      "id": "applies-now",
+      "do": "Use Toggle for a setting that takes effect the moment it is switched, such as notifications on or off.",
+      "dont": "Use Toggle in a form that applies on Save. Use Checkbox there."
+    },
+    {
+      "id": "label-is-control",
+      "do": "Use ToggleField, so the label names the switch and clicking it switches too.",
+      "dont": "Place a bare Toggle next to separate text that does nothing when clicked."
+    },
+    {
+      "id": "two-states",
+      "do": "Use Radio Group or Segmented Control when there are more than two options.",
+      "dont": "Use several toggles for what is really one choice."
+    }
+  ],
   "features": [
     "optional handle icons",
     "leading label",

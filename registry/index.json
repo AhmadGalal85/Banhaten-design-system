@@ -301,6 +301,23 @@
         "Decorative icons or product logos; use an icon or image directly",
         "The only way to identify someone; pair it with a visible or accessible name"
       ],
+      "doDont": [
+        {
+          "id": "name-beside",
+          "do": "Show the person's name next to their avatar, or give the avatar an accessible name.",
+          "dont": "Make the avatar the only way to tell who someone is."
+        },
+        {
+          "id": "group-overflow",
+          "do": "Stack several people in an AvatarGroup and fold the rest into AvatarGroupCount.",
+          "dont": "Line up a long row of separate avatars that wraps or overflows."
+        },
+        {
+          "id": "people-not-logos",
+          "do": "Use Avatar for people, teams and workspaces.",
+          "dont": "Put product logos or decorative icons in an Avatar. Use the icon or image directly."
+        }
+      ],
       "features": [
         "AvatarStatus and AvatarAction follow the parent Avatar size when size is omitted (Figma Bottom 6/8/10/14/14/16/16/20/20 and Top 10/12/14/16/16/18/20/24/24 from 2xs to 4xl); outside an Avatar they default to medium"
       ],
@@ -501,6 +518,23 @@
         "Removable or selectable values; use Tag",
         "Actions; use Button",
         "Messages longer than two or three words; use Alert or Banner"
+      ],
+      "doDont": [
+        {
+          "id": "short-labels",
+          "do": "Keep a badge to one or two words, such as Active, Draft or New.",
+          "dont": "Put a sentence in a badge. Use Alert or Banner for messages."
+        },
+        {
+          "id": "say-it-in-words",
+          "do": "Say the status in words, such as Failed or Approved, and let the color back it up.",
+          "dont": "Rely on color alone, such as a red badge that just says Status."
+        },
+        {
+          "id": "tags-for-values",
+          "do": "Use Tag for values people can remove or select, such as applied filters.",
+          "dont": "Make a Badge removable or selectable. Use Tag, which has remove and selection built in."
+        }
       ],
       "rtl": {
         "inheritsDirection": true,
@@ -1030,6 +1064,23 @@
         "Mutually exclusive value selection; use Segmented Control or Toggle Group",
         "Navigation that should remain a semantic link"
       ],
+      "doDont": [
+        {
+          "id": "one-primary",
+          "do": "Give each area one primary (default) button for the main action, and make the others secondary or ghost.",
+          "dont": "Make every button in a row primary. Nothing stands out, so people can't tell which action matters."
+        },
+        {
+          "id": "danger-for-destructive",
+          "do": "Use variant=\"danger\" for destructive actions, with a label that names what happens, such as Delete project.",
+          "dont": "Show a destructive action in the primary style, where it looks like the safe default."
+        },
+        {
+          "id": "choices-are-not-buttons",
+          "do": "Use Segmented Control when people pick one of a few values, such as Day, Week or Month.",
+          "dont": "Build a value picker from a row of buttons and restyle the chosen one."
+        }
+      ],
       "recipes": [
         "Results toolbar action",
         "Collection filter reset"
@@ -1261,6 +1312,23 @@
         "Dense rows of records; use Table or Item",
         "Wrapping a whole page section just for a border; use layout and Divider",
         "Nesting cards inside cards"
+      ],
+      "doDont": [
+        {
+          "id": "one-item",
+          "do": "Use a Card for one self-contained item, such as an article, product or plan, with its media, copy and actions.",
+          "dont": "Lay out dense lists of records as cards. Use Table or Item so rows can be scanned and compared."
+        },
+        {
+          "id": "not-for-sections",
+          "do": "Separate page sections with spacing and Divider.",
+          "dont": "Wrap a whole page section in a Card just to get a border."
+        },
+        {
+          "id": "no-nesting",
+          "do": "Keep cards one level deep, and use layout inside a card to group its content.",
+          "dont": "Nest cards inside cards."
+        }
       ],
       "rtl": {
         "inheritsDirection": true,
@@ -1920,6 +1988,23 @@
         "Long option labels or large option sets; use Select or Radio Group",
         "Unrelated actions that do not represent one value"
       ],
+      "doDont": [
+        {
+          "id": "few-short-options",
+          "do": "Offer a few short options, such as Day, Week and Month.",
+          "dont": "Squeeze in long labels or many options. Use Select or Radio Group."
+        },
+        {
+          "id": "one-value",
+          "do": "Use it for one value, such as the view or the density.",
+          "dont": "Mix unrelated actions, such as Export and Share, into it. Use Button Group."
+        },
+        {
+          "id": "name-the-group",
+          "do": "Give the group an aria-label that names the choice, such as View, and keep the density of the controls around it.",
+          "dont": "Leave the group unnamed, so screen readers announce a set of buttons without saying what they choose."
+        }
+      ],
       "recipes": [
         "Cards per row",
         "Results toolbar"
@@ -1995,6 +2080,23 @@
         "Choices that apply only after Save or Submit; use Checkbox",
         "More than two options; use Radio Group or Segmented Control",
         "Triggering an action; use Button"
+      ],
+      "doDont": [
+        {
+          "id": "applies-now",
+          "do": "Use Toggle for a setting that takes effect the moment it is switched, such as notifications on or off.",
+          "dont": "Use Toggle in a form that applies on Save. Use Checkbox there."
+        },
+        {
+          "id": "label-is-control",
+          "do": "Use ToggleField, so the label names the switch and clicking it switches too.",
+          "dont": "Place a bare Toggle next to separate text that does nothing when clicked."
+        },
+        {
+          "id": "two-states",
+          "do": "Use Radio Group or Segmented Control when there are more than two options.",
+          "dont": "Use several toggles for what is really one choice."
+        }
       ],
       "features": [
         "optional handle icons",
@@ -3548,6 +3650,23 @@
         "Choosing exactly one option; use Radio Group",
         "A setting that applies immediately; use Toggle"
       ],
+      "doDont": [
+        {
+          "id": "applies-on-submit",
+          "do": "Use Checkbox for options that apply when the form is submitted, including a single opt-in or agreement.",
+          "dont": "Use Checkbox for a setting that applies immediately. Use Toggle."
+        },
+        {
+          "id": "clickable-label",
+          "do": "Use CheckboxField, so the label is clickable and names the box.",
+          "dont": "Put a bare Checkbox next to separate text that does nothing when clicked."
+        },
+        {
+          "id": "any-number",
+          "do": "Use checkboxes when people can pick any number of options, including none.",
+          "dont": "Use checkboxes when exactly one option must be picked. Use Radio Group."
+        }
+      ],
       "rtl": {
         "inheritsDirection": true,
         "controlPlacement": "The card uses start/end control placement so the checkbox mirrors correctly in RTL.",
@@ -4715,6 +4834,23 @@
         "Bounded option selection; use Select or Autocomplete",
         "Showing a generic icon by enabling a semantic icon boolean without choosing the icon"
       ],
+      "doDont": [
+        {
+          "id": "visible-label",
+          "do": "Give every input a visible label, and use the placeholder only for an example value.",
+          "dont": "Use the placeholder as the only label. It disappears as soon as someone starts typing."
+        },
+        {
+          "id": "choose-the-icon",
+          "do": "Pass the icon you mean through leadingIcon or trailingIcon.",
+          "dont": "Turn on the deprecated hasLeadingIcon or hasInformationIcon flags to get an icon. They show the at-sign and information icons, not the icon you mean."
+        },
+        {
+          "id": "dates-and-options",
+          "do": "Use DatePicker or DateRangePicker for dates, and Select or Autocomplete for a known set of options.",
+          "dont": "Ask people to type dates or option names into an Input, or fall back to the native date input."
+        }
+      ],
       "recipes": [
         "Labeled field with validation",
         "Search field with keyboard shortcut",
@@ -5641,6 +5777,23 @@
         "Free-form text entry; use Input",
         "Searchable or very large option sets; use Autocomplete",
         "Using ToolbarSelect as a functional replacement without wiring a menu"
+      ],
+      "doDont": [
+        {
+          "id": "bounded-lists",
+          "do": "Use Select when the whole list fits in a menu and people can scan it.",
+          "dont": "Use Select for hundreds of options. Use Autocomplete so people can type to find one."
+        },
+        {
+          "id": "name-it",
+          "do": "Give a Select without a visible label an aria-label that says what it picks, such as Sort by.",
+          "dont": "Leave a label-less Select with no accessible name, so screen readers announce only its value."
+        },
+        {
+          "id": "several-values",
+          "do": "Pick several values with multiple, and use triggerType=\"tags\" with maxTags when people need to see them.",
+          "dont": "Stack several Selects, or use ToolbarSelect without a menu, to fake picking more than one value."
+        }
       ],
       "keyboard": [
         {
@@ -7569,6 +7722,23 @@
         "Work with no known end; use Spinner or Skeleton",
         "Values the user can change; use Slider",
         "Steps of a flow; use Steps"
+      ],
+      "doDont": [
+        {
+          "id": "known-end",
+          "do": "Use Progress when you know how far along the work is, such as an upload or an import.",
+          "dont": "Show a progress bar for work with no known end. Use Spinner or Skeleton."
+        },
+        {
+          "id": "label-it",
+          "do": "Label the bar and show its value, so people know what is progressing and how far.",
+          "dont": "Show a bare bar with no label or value."
+        },
+        {
+          "id": "read-only",
+          "do": "Use Slider when people set the value themselves.",
+          "dont": "Make a progress bar draggable or clickable."
+        }
       ],
       "features": [
         "progressbar semantics",

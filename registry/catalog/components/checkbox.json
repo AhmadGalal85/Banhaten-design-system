@@ -62,6 +62,23 @@
     "Choosing exactly one option; use Radio Group",
     "A setting that applies immediately; use Toggle"
   ],
+  "doDont": [
+    {
+      "id": "applies-on-submit",
+      "do": "Use Checkbox for options that apply when the form is submitted, including a single opt-in or agreement.",
+      "dont": "Use Checkbox for a setting that applies immediately. Use Toggle."
+    },
+    {
+      "id": "clickable-label",
+      "do": "Use CheckboxField, so the label is clickable and names the box.",
+      "dont": "Put a bare Checkbox next to separate text that does nothing when clicked."
+    },
+    {
+      "id": "any-number",
+      "do": "Use checkboxes when people can pick any number of options, including none.",
+      "dont": "Use checkboxes when exactly one option must be picked. Use Radio Group."
+    }
+  ],
   "rtl": {
     "inheritsDirection": true,
     "controlPlacement": "The card uses start/end control placement so the checkbox mirrors correctly in RTL.",

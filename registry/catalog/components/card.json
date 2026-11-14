@@ -87,6 +87,23 @@
     "Wrapping a whole page section just for a border; use layout and Divider",
     "Nesting cards inside cards"
   ],
+  "doDont": [
+    {
+      "id": "one-item",
+      "do": "Use a Card for one self-contained item, such as an article, product or plan, with its media, copy and actions.",
+      "dont": "Lay out dense lists of records as cards. Use Table or Item so rows can be scanned and compared."
+    },
+    {
+      "id": "not-for-sections",
+      "do": "Separate page sections with spacing and Divider.",
+      "dont": "Wrap a whole page section in a Card just to get a border."
+    },
+    {
+      "id": "no-nesting",
+      "do": "Keep cards one level deep, and use layout inside a card to group its content.",
+      "dont": "Nest cards inside cards."
+    }
+  ],
   "rtl": {
     "inheritsDirection": true,
     "spacing": "Uses logical direction, text-start behavior, and dir=\"auto\" copy so title, subtitle, description, footer actions, and menu affordance mirror naturally.",

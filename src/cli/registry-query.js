@@ -112,6 +112,7 @@ export async function readComponentDocs(registry, packageRoot, name) {
     layouts: component.layouts || [],
     recommendedFor: component.recommendedFor || [],
     avoidWhen: component.avoidWhen || [],
+    doDont: component.doDont || [],
     recipes: component.recipes || [],
     supportedExports: component.supportedExports || [],
     tokens: component.tokens || [],

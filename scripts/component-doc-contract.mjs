@@ -27,6 +27,8 @@ export const recentChangesStart = "<!-- recent-changes:start -->"
 export const recentChangesEnd = "<!-- recent-changes:end -->"
 /** How many changelog entries a component page shows before pointing at CHANGELOG.md. */
 export const recentChangesLimit = 6
+export const doDontStart = "<!-- do-dont:start -->"
+export const doDontEnd = "<!-- do-dont:end -->"
 export const keyboardStart = "<!-- keyboard:start -->"
 export const keyboardEnd = "<!-- keyboard:end -->"
 export const usageGuidanceStart = "<!-- usage-guidance:start -->"
@@ -243,6 +245,27 @@ export function recentChangesBlock(entries = []) {
 export function releaseLabel(entry) {
   if (entry.version === "unreleased") return "Next release"
   return entry.date ? `${entry.version} (${entry.date})` : entry.version
+}
+
+/**
+ * The "Do and don't" section from the contract's `doDont` pairs, or null when
+ * the component has none.
+ */
+export function doDontBlock(component) {
+  const pairs = component.doDont ?? []
+  if (pairs.length === 0) return null
+
+  return [
+    doDontStart,
+    "## Do and don't",
+    "",
+    "Generated from `doDont` in the component's registry contract.",
+    "",
+    "| Do | Don't |",
+    "| --- | --- |",
+    ...pairs.map((pair) => `| ${escapeTableCell(pair.do)} | ${escapeTableCell(pair.dont)} |`),
+    doDontEnd,
+  ].join("\n")
 }
 
 export function registryContractBlock(component) {

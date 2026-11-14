@@ -174,6 +174,23 @@
     "Bounded option selection; use Select or Autocomplete",
     "Showing a generic icon by enabling a semantic icon boolean without choosing the icon"
   ],
+  "doDont": [
+    {
+      "id": "visible-label",
+      "do": "Give every input a visible label, and use the placeholder only for an example value.",
+      "dont": "Use the placeholder as the only label. It disappears as soon as someone starts typing."
+    },
+    {
+      "id": "choose-the-icon",
+      "do": "Pass the icon you mean through leadingIcon or trailingIcon.",
+      "dont": "Turn on the deprecated hasLeadingIcon or hasInformationIcon flags to get an icon. They show the at-sign and information icons, not the icon you mean."
+    },
+    {
+      "id": "dates-and-options",
+      "do": "Use DatePicker or DateRangePicker for dates, and Select or Autocomplete for a known set of options.",
+      "dont": "Ask people to type dates or option names into an Input, or fall back to the native date input."
+    }
+  ],
   "recipes": [
     "Labeled field with validation",
     "Search field with keyboard shortcut",

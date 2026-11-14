@@ -10,6 +10,7 @@ it follows this shape.
 Header           lifecycle, tier and since badges, then Figma links, above the title
 Anchor nav
 0. When to use    recommendedFor and avoidWhen from the registry contract
+   Do and don't   doDont pairs from the contract, with live previews
 1. Base           the component with no options applied
 2. Anatomy        live-measured specs, mapped back to tokens
 3. Alternatives   every supported variation, one card each
@@ -35,6 +36,26 @@ phrase. When another component does the job better, end the avoid entry with
 
 `npm run docs:check` fails if either list is empty or the markdown block is
 stale. The docs-consistency e2e fails if a page doesn't render both lists.
+
+## Do and don't
+
+A contract can carry `doDont` pairs: what to do, and the mistake it replaces.
+Each pair has a kebab-case `id`, a `do` and a `dont`. Ground every pair in the
+contract or the installed usage rules, such as an `avoidWhen` entry or a
+deprecated prop, not in taste.
+
+The playground shows the pairs side by side right after When to use. A pair
+whose `"<component id>/<pair id>"` key is in
+`playground/src/pages/shared/do-dont-previews.tsx` also shows both sides live.
+A don't preview shows a design mistake, never an accessibility failure, because
+the axe sweep scans every page. The markdown page gets a generated
+`## Do and don't` table between `<!-- do-dont:start -->` and
+`<!-- do-dont:end -->`, and `banhaten docs --json` and the MCP server return
+`doDont`.
+
+Button, Badge, Card, Input, Avatar, Select, Progress, Toggle, Segmented Control
+and Checkbox have pairs so far: the ten components the playground's templates
+and backgrounds import most.
 
 ## Keyboard
 
