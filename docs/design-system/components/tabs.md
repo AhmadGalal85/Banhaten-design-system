@@ -73,6 +73,18 @@ Tabs accepts `dir="rtl"` and mirrors layout through inherited direction. Trigger
 
 Tab labels stay on one line and are never painted outside their trigger. When all triggers cannot fit, the tab list owns horizontal scrolling. `fullWidth` changes how spare inline space is distributed; it does not enable truncation or unsafe shrinking.
 
+<!-- keyboard:start -->
+## Keyboard
+
+Generated from `keyboard` in the component's registry contract. Key names follow `KeyboardEvent.key`; `A-Z` means typing letters.
+
+| Keys | Action |
+| --- | --- |
+| `Tab` | Moves focus onto the active tab, then on into its panel. |
+| `ArrowRight` or `ArrowLeft` | Moves to the next or previous tab and shows it. In RTL, ArrowLeft moves to the next tab. Focus wraps at either end. |
+| `Home` or `End` | Moves to the first or last tab and shows it. |
+<!-- keyboard:end -->
+
 ## Accessibility
 
 Tabs uses Radix Tabs so keyboard behavior, roving focus, activation mode, trigger state, and panel relationships come from the primitive.

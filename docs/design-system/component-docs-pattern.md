@@ -36,6 +36,23 @@ phrase. When another component does the job better, end the avoid entry with
 `npm run docs:check` fails if either list is empty or the markdown block is
 stale. The docs-consistency e2e fails if a page doesn't render both lists.
 
+## Keyboard
+
+A contract can carry a `keyboard` table. Each row lists equivalent keys, what
+they do, and optionally a `context` naming where focus is (Trigger, Open list).
+Key names follow `KeyboardEvent.key`, such as `ArrowDown`, `Escape` and
+`PageUp`. `Space` is the space bar, combinations join with `+` as in
+`Shift+Tab`, and `A-Z` means typing letters. When left and right swap in RTL,
+the action says so. Write a row only after checking it against the
+component's source, or by pressing the key in the playground.
+
+The playground renders the table as a Keyboard section before API Reference.
+The markdown page gets a generated `## Keyboard` block before
+`## Accessibility`, between `<!-- keyboard:start -->` and
+`<!-- keyboard:end -->`. `npm run docs:check` fails when that block is stale,
+and the docs-consistency e2e fails if a page drops a row. Menu, Select, Tabs,
+Modal, Command, Date Picker and Slider have tables so far.
+
 ## Lifecycle and since
 
 Each contract also sets `lifecycle` (`stable`, `beta` or `deprecated`) and

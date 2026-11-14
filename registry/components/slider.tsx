@@ -134,6 +134,7 @@ function Slider({
   ariaValueText,
   className,
   defaultValue,
+  dir,
   indicator,
   max = 100,
   min = 0,
@@ -150,6 +151,10 @@ function Slider({
   variant,
   ...props
 }: SliderProps) {
+  // Radix reads direction only from its own prop or provider, so resolve the
+  // inherited dir here; otherwise arrow keys and the fill ignore an RTL parent.
+  const rootRef = React.useRef<HTMLSpanElement>(null)
+  const direction = useResolvedDirection(dir as Direction | undefined, rootRef)
   const isControlled = value !== undefined
   const initialValueRef = React.useRef(
     normalizeSliderValue(value ?? defaultValue ?? [min])
@@ -167,8 +172,10 @@ function Slider({
 
   return (
     <SliderPrimitive.Root
+      ref={rootRef}
       data-indicator={resolvedIndicator}
       data-slot="slider"
+      dir={direction}
       data-variant={resolvedVariant}
       defaultValue={isControlled ? undefined : initialValueRef.current}
       max={max}

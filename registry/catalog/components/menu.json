@@ -122,6 +122,69 @@
     "Site or app navigation; use Sidebar or Navigation Menu",
     "Right-click actions; use Context Menu"
   ],
+  "keyboard": [
+    {
+      "context": "Trigger",
+      "keys": [
+        "Enter",
+        "Space",
+        "ArrowDown"
+      ],
+      "action": "Opens the menu and focuses the first item."
+    },
+    {
+      "context": "Open menu",
+      "keys": [
+        "ArrowDown",
+        "ArrowUp"
+      ],
+      "action": "Moves focus to the next or previous item."
+    },
+    {
+      "context": "Open menu",
+      "keys": [
+        "Home",
+        "End"
+      ],
+      "action": "Moves focus to the first or last available item."
+    },
+    {
+      "context": "Open menu",
+      "keys": [
+        "Enter",
+        "Space"
+      ],
+      "action": "Activates the focused item."
+    },
+    {
+      "context": "Open menu",
+      "keys": [
+        "ArrowRight"
+      ],
+      "action": "On a submenu trigger, opens the submenu and focuses its first item. In RTL, use ArrowLeft."
+    },
+    {
+      "context": "Open menu",
+      "keys": [
+        "ArrowLeft"
+      ],
+      "action": "Closes the submenu and returns focus to its trigger. In RTL, use ArrowRight."
+    },
+    {
+      "context": "Open menu",
+      "keys": [
+        "A-Z"
+      ],
+      "action": "Moves focus to the next item whose label starts with the typed letter."
+    },
+    {
+      "context": "Open menu",
+      "keys": [
+        "Escape"
+      ],
+      "action": "Closes the menu and returns focus to the trigger."
+    }
+  ],
   "rtl": {
     "inheritsDirection": true,
     "spacing": "Uses logical padding and flex direction so leading, trailing, badge, switch, right text, and action slots mirror naturally.",

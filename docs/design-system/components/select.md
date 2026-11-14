@@ -96,6 +96,24 @@ The trigger's leading icon uses `--bh-select-leading-icon-color` (`--bh-content-
 
 Values, labels, helper text, and menu item text use `text-start` and `dir="auto"`. Trigger icons and selected checks use logical placement so they mirror in RTL.
 
+<!-- keyboard:start -->
+## Keyboard
+
+Generated from `keyboard` in the component's registry contract. Key names follow `KeyboardEvent.key`; `A-Z` means typing letters.
+
+| Where | Keys | Action |
+| --- | --- | --- |
+| Trigger | `Enter` or `Space` or `ArrowDown` or `ArrowUp` | Opens the list. |
+| Open list | `ArrowDown` or `ArrowUp` | Moves focus to the next or previous option. |
+| Open list | `Home` or `End` | Moves focus to the first or last option. |
+| Open list | `Escape` | Closes the list and returns focus to the trigger. |
+| Single select | `Enter` or `Space` | Selects the focused option and closes the list. |
+| Single select | `A-Z` | Moves to the next option whose label starts with the typed text. |
+| Multiple select | `Enter` or `Space` | Adds or removes the focused option. The list stays open. |
+| Multiple select | `Tab` | Closes the list and returns focus to the field. |
+| Multiple select | `Backspace` | On a tags trigger, removes the last tag. |
+<!-- keyboard:end -->
+
 ## Accessibility
 
 Radix provides listbox semantics, focus management, typeahead, selection state, and keyboard behavior. A multiple Select is a `role="combobox"` field that controls an `aria-multiselectable` listbox: Enter, Space or the arrow keys open it with focus on the first picked option, the arrow keys, Home and End move between options, Enter or Space toggles one, and Escape or Tab closes the menu and returns focus to the field. Each tag's remove button is a real button named by `tagRemoveLabel`, and Backspace on the field removes the last tag. Every Select needs a stable name that describes its purpose rather than its current value. Prefer a visible `label`; for a visually label-less control, pass `aria-label`, `aria-labelledby`, a text `label` with `hasLabel={false}`, or associate an external `<label>` through `triggerId`. Top-level ARIA naming props are forwarded to the trigger. `triggerProps` remains the advanced override path. Do not rely on `value` or `placeholder` as the control name. Use visible helper or error text for validation states.

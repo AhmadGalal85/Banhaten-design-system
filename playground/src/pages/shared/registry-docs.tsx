@@ -4,6 +4,7 @@ import * as React from "react"
 import { CheckIcon, XIcon } from "lucide-react"
 
 import { Badge } from "@/components/ui/badge"
+import { KbdShortcut } from "@/components/ui/kbd"
 
 import registryIndex from "../../../../registry/index.json"
 import componentContract from "../../../../registry/component-contract.json"
@@ -40,6 +41,7 @@ type RegistryComponent = RegistryExportComponent & {
   rtl?: Record<string, string | boolean>
   recommendedFor?: string[]
   avoidWhen?: string[]
+  keyboard?: RegistryKeyboardInteraction[]
   lifecycle?: RegistryLifecycle
   since?: string
   status?: string
@@ -57,6 +59,24 @@ type RegistryComponentProp = {
 
 type RegistryLifecycle = "stable" | "beta" | "deprecated"
 
+type RegistryKeyboardInteraction = {
+  action: string
+  context?: string
+  keys: string[]
+}
+
+/** Glyph and spoken name for key names that read better as symbols. */
+const keyLabels: Record<string, [glyph: string, spoken: string]> = {
+  "A-Z": ["A–Z", "Letter keys"],
+  ArrowDown: ["↓", "Down Arrow"],
+  ArrowLeft: ["←", "Left Arrow"],
+  ArrowRight: ["→", "Right Arrow"],
+  ArrowUp: ["↑", "Up Arrow"],
+  Escape: ["Esc", "Escape"],
+  PageDown: ["Page Down", "Page Down"],
+  PageUp: ["Page Up", "Page Up"],
+}
+
 const lifecycleBadges: Record<
   RegistryLifecycle,
   { color: "green" | "amber" | "danger"; label: string }
@@ -72,6 +92,7 @@ type RegistryIndex = {
 
 type RegistryDocsSectionKey =
   | "guidance"
+  | "keyboard"
   | "preview"
   | "installation"
   | "usage"
@@ -251,6 +272,10 @@ export function RegistryComponentDocs({
             <DocsCodePanel title="Install And Import" code={compositionCode} />
           </div>
         </DocsSection>
+      )}
+
+      {!omittedSections.has("keyboard") && (
+        <RegistryKeyboardSection componentId={componentId} />
       )}
 
       {!omittedSections.has("api") && (
@@ -511,6 +536,85 @@ function UsageGuidanceList({
   )
 }
 
+/** True when the contract documents keyboard interactions. */
+export function hasRegistryKeyboard(componentId: string) {
+  return (getRegistryComponent(componentId)?.keyboard?.length ?? 0) > 0
+}
+
+/**
+ * The contract's keyboard table: every key the component responds to, with
+ * the arrow keys described in reading order for RTL.
+ */
+function RegistryKeyboardSection({ componentId }: { componentId: string }) {
+  const rows = getRegistryComponent(componentId)?.keyboard ?? []
+
+  if (rows.length === 0) {
+    return null
+  }
+
+  const title = getComponentTitle(componentId)
+  const hasContext = rows.some((row) => row.context)
+
+  return (
+    <DocsSection
+      id={`${componentId}-keyboard`}
+      title="Keyboard"
+      description={`Every key ${title} responds to. Where left and right matter, the action says what changes in RTL.`}
+    >
+      <div data-keyboard-table={componentId}>
+        <DocsDataTable
+          ariaLabel={`${title} keyboard interactions`}
+          columns={[
+            ...(hasContext
+              ? [
+                  {
+                    id: "context",
+                    header: "Where",
+                    cellClassName: "whitespace-nowrap text-muted-foreground",
+                    render: (row: RegistryKeyboardInteraction) => row.context ?? "",
+                  },
+                ]
+              : []),
+            {
+              id: "keys",
+              header: "Keys",
+              render: (row: RegistryKeyboardInteraction) => (
+                <span className="flex flex-wrap items-center gap-1.5">
+                  {row.keys.map((key, index) => (
+                    <React.Fragment key={key}>
+                      {index > 0 && (
+                        <span className="text-xs text-muted-foreground">or</span>
+                      )}
+                      <KeyboardKey value={key} />
+                    </React.Fragment>
+                  ))}
+                </span>
+              ),
+            },
+            {
+              id: "action",
+              header: "Action",
+              cellClassName: "leading-6 text-muted-foreground",
+              render: (row: RegistryKeyboardInteraction) => row.action,
+            },
+          ]}
+          getRowKey={(row) => `${row.context ?? ""}|${row.keys.join(",")}`}
+          minWidth="640px"
+          rows={rows}
+        />
+      </div>
+    </DocsSection>
+  )
+}
+
+function KeyboardKey({ value }: { value: string }) {
+  const parts = value === "A-Z" ? [value] : value.split("+")
+  const glyphs = parts.map((part) => keyLabels[part]?.[0] ?? part)
+  const spoken = parts.map((part) => keyLabels[part]?.[1] ?? part).join(" plus ")
+
+  return <KbdShortcut aria-label={spoken} keys={glyphs} platform="windows" />
+}
+
 function formatPropSince(since?: string) {
   if (!since) return ""
   return since === "unreleased" ? "New in the next release." : `Added in ${since}.`
@@ -524,6 +628,9 @@ function getDocsNavItems(componentId: string): DocsAnchorNavItem[] {
     { label: "Usage", href: `#${componentId}-usage` },
     { label: "Examples", href: `#${componentId}-examples` },
     { label: "Composition", href: `#${componentId}-composition` },
+    ...(hasRegistryKeyboard(componentId)
+      ? [{ label: "Keyboard", href: `#${componentId}-keyboard` }]
+      : []),
     { label: "API Reference", href: `#${componentId}-api` },
     { label: "RTL", href: `#${componentId}-rtl-api` },
     { label: "Live Variants", href: `#${componentId}-matrix` },

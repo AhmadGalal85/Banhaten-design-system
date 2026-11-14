@@ -92,6 +92,12 @@
         },
         "recommendedFor": { "$ref": "#/$defs/stringArray" },
         "avoidWhen": { "$ref": "#/$defs/stringArray" },
+        "keyboard": {
+          "description": "Keyboard interaction table: each row lists equivalent keys, what they do, and optionally where focus is when they apply. Key names follow KeyboardEvent.key (ArrowDown, Escape, PageUp); Space is the space bar, combinations join with + (Shift+Tab), and A-Z means typing letters.",
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/keyboardInteraction" }
+        },
         "recipes": { "$ref": "#/$defs/stringArray" },
         "rtl": {
           "type": "object",
@@ -165,6 +171,21 @@
         "description": { "type": "string", "minLength": 1 },
         "since": { "$ref": "#/$defs/sinceVersion" },
         "deprecated": { "type": "boolean" }
+      }
+    },
+    "keyboardInteraction": {
+      "type": "object",
+      "required": ["keys", "action"],
+      "additionalProperties": false,
+      "properties": {
+        "context": { "type": "string", "minLength": 1 },
+        "keys": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^\\S+$" }
+        },
+        "action": { "type": "string", "minLength": 1 }
       }
     },
     "sinceVersion": {

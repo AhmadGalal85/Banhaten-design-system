@@ -60,6 +60,49 @@
     "Showing progress that users do not control; use Progress",
     "Small sets of named options; use Segmented Control"
   ],
+  "keyboard": [
+    {
+      "keys": [
+        "ArrowRight",
+        "ArrowUp"
+      ],
+      "action": "Raises the value by one step. In RTL, use ArrowLeft, which follows the fill."
+    },
+    {
+      "keys": [
+        "ArrowLeft",
+        "ArrowDown"
+      ],
+      "action": "Lowers the value by one step. In RTL, use ArrowRight."
+    },
+    {
+      "keys": [
+        "PageUp",
+        "PageDown"
+      ],
+      "action": "Raises or lowers the value by ten steps."
+    },
+    {
+      "keys": [
+        "Shift+ArrowUp",
+        "Shift+ArrowDown"
+      ],
+      "action": "Raises or lowers the value by ten steps; Shift with Left or Right works the same way."
+    },
+    {
+      "keys": [
+        "Home",
+        "End"
+      ],
+      "action": "Sets the minimum or maximum value."
+    },
+    {
+      "keys": [
+        "Tab"
+      ],
+      "action": "With two thumbs, moves focus from one thumb to the other."
+    }
+  ],
   "features": [
     "ticks",
     "text indicators",

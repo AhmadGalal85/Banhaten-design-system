@@ -1077,7 +1077,9 @@ function CalendarDayCell({
   })
 
   function handleKeyDown(event: React.KeyboardEvent<HTMLButtonElement>) {
-    const nextDate = getCalendarKeyboardTarget(cell.date, event.key)
+    const direction =
+      getComputedStyle(event.currentTarget).direction === "rtl" ? "rtl" : "ltr"
+    const nextDate = getCalendarKeyboardTarget(cell.date, event.key, direction)
 
     if (!nextDate) return
 

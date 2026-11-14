@@ -5,6 +5,8 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 import {
   componentStatusBlock,
+  keyboardBlock,
+  keyboardStart,
   registryContractBlock,
   usageGuidanceBlock,
   usageGuidanceKeys,
@@ -76,6 +78,11 @@ for (const componentId of componentIds) {
 
   if (!docSource.includes(componentStatusBlock(component))) {
     failures.push(`${componentId}: ${relativeDocPath} status line is missing or stale`)
+  }
+
+  const expectedKeyboard = keyboardBlock(component)
+  if (expectedKeyboard ? !docSource.includes(expectedKeyboard) : docSource.includes(keyboardStart)) {
+    failures.push(`${componentId}: ${relativeDocPath} Keyboard section is missing or stale`)
   }
 
   if (!docSource.includes(usageGuidanceBlock(component))) {

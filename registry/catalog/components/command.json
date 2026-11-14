@@ -44,6 +44,55 @@
     "A handful of actions; use Menu",
     "The only way to reach a feature; keep visible navigation too"
   ],
+  "keyboard": [
+    {
+      "keys": [
+        "A-Z"
+      ],
+      "action": "Typing in the search input filters the list."
+    },
+    {
+      "keys": [
+        "ArrowDown",
+        "ArrowUp"
+      ],
+      "action": "Moves the highlight to the next or previous item. Focus stays in the search input."
+    },
+    {
+      "keys": [
+        "Ctrl+N",
+        "Ctrl+J"
+      ],
+      "action": "Moves the highlight to the next item."
+    },
+    {
+      "keys": [
+        "Ctrl+P",
+        "Ctrl+K"
+      ],
+      "action": "Moves the highlight to the previous item."
+    },
+    {
+      "keys": [
+        "Alt+ArrowDown",
+        "Alt+ArrowUp"
+      ],
+      "action": "Moves the highlight to the first item of the next or previous group."
+    },
+    {
+      "keys": [
+        "Home",
+        "End"
+      ],
+      "action": "Moves the highlight to the first or last item."
+    },
+    {
+      "keys": [
+        "Enter"
+      ],
+      "action": "Runs the highlighted item."
+    }
+  ],
   "features": [
     "search filtering",
     "keyboard navigation",

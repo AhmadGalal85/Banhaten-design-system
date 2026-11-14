@@ -7,6 +7,9 @@ import {
   componentStatusBlock,
   componentStatusEnd,
   componentStatusStart,
+  keyboardBlock,
+  keyboardEnd,
+  keyboardStart,
   registryContractBlock,
   registryContractEnd,
   registryContractStart,
@@ -51,6 +54,7 @@ for (const [componentId, component] of Object.entries(registry.components)) {
 
   next = upsertComponentStatus(next, componentStatusBlock(component));
   next = upsertUsageGuidance(next, usageGuidanceBlock(component));
+  next = upsertKeyboard(next, keyboardBlock(component));
   next = upsertRegistryContract(next, registryContractBlock(component));
   next = normalizeSupportedExportSummary(next, component);
 
@@ -118,6 +122,27 @@ function upsertComponentStatus(source, block) {
   if (titleEnd === -1) return `${source}\n\n${block}`;
   const rest = source.slice(titleEnd).replace(/^(\r?\n)+/, "");
   return `${source.slice(0, titleEnd)}\n\n${block}\n\n${rest}`;
+}
+
+// The Keyboard block sits right before the Accessibility section, and is
+// removed when the contract no longer documents keyboard interactions.
+function upsertKeyboard(source, block) {
+  const start = source.indexOf(keyboardStart);
+  const end = source.indexOf(keyboardEnd, start);
+
+  if (start !== -1 && end !== -1) {
+    const after = source.slice(end + keyboardEnd.length);
+    if (block) return `${source.slice(0, start)}${block}${after}`;
+    return `${source.slice(0, start).replace(/\s+$/, "")}\n\n${after.replace(/^\s+/, "")}`;
+  }
+  if (start !== -1 || end !== -1) {
+    throw new Error("Malformed generated keyboard block");
+  }
+  if (!block) return source;
+
+  const accessibility = source.search(/^## Accessibility\s*$/m);
+  if (accessibility === -1) return `${source}\n\n${block}`;
+  return `${source.slice(0, accessibility)}${block}\n\n${source.slice(accessibility)}`;
 }
 
 // The When to use block sits right after the page's opening description,
@@ -241,6 +266,7 @@ function capabilityKeys(component) {
         "registryDependencies",
         "recommendedFor",
         "avoidWhen",
+        "keyboard",
       ].includes(key) &&
       Array.isArray(component[key]) &&
       component[key].length > 0

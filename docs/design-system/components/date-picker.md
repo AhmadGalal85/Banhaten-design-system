@@ -99,6 +99,22 @@ Covered source files: `components/date-picker.tsx`, `components/date-picker-stat
 - `calendarLayout`: Calendar headers, range presets, date cells, and time rows use logical borders, spacing, and text alignment for LTR and RTL surfaces.
 - `rangeSelection`: Range fill uses logical start/end rounding for week edges and keeps selected endpoints tokenized with brand colors.
 
+<!-- keyboard:start -->
+## Keyboard
+
+Generated from `keyboard` in the component's registry contract. Key names follow `KeyboardEvent.key`; `A-Z` means typing letters.
+
+| Where | Keys | Action |
+| --- | --- | --- |
+| Trigger | `Enter` or `Space` | Opens the calendar. |
+| Calendar | `ArrowRight` or `ArrowLeft` | Moves to the next or previous day, following reading direction. In RTL, ArrowLeft moves to the next day. |
+| Calendar | `ArrowDown` or `ArrowUp` | Moves one week forward or back. |
+| Calendar | `Home` or `End` | Moves to the first or last day of the week row, Sunday to Saturday. |
+| Calendar | `PageDown` or `PageUp` | Moves to the same day in the next or previous month. |
+| Calendar | `Enter` or `Space` | Selects the focused day. In a range calendar, the first press sets the start and the second sets the end. |
+| Calendar | `Escape` | Closes the calendar and returns focus to the trigger. |
+<!-- keyboard:end -->
+
 ## Accessibility
 
 Keep native semantics, accessible names, keyboard reachability, focus-visible treatment, and status/error announcements intact when composing this component.

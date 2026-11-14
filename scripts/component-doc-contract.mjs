@@ -17,6 +17,8 @@ export const lifecycleLabels = {
   beta: "Beta",
   deprecated: "Deprecated",
 }
+export const keyboardStart = "<!-- keyboard:start -->"
+export const keyboardEnd = "<!-- keyboard:end -->"
 export const usageGuidanceStart = "<!-- usage-guidance:start -->"
 export const usageGuidanceEnd = "<!-- usage-guidance:end -->"
 
@@ -62,6 +64,38 @@ export function usageGuidanceBlock(component) {
     "",
     ...list(component.avoidWhen),
     usageGuidanceEnd,
+  ].join("\n")
+}
+
+/**
+ * The "Keyboard" section rendered from the contract's `keyboard` rows, or
+ * null when the contract documents none. A Where column appears only when a
+ * row names the focus context it applies to.
+ */
+export function keyboardBlock(component) {
+  const rows = component.keyboard ?? []
+  if (rows.length === 0) return null
+
+  const hasContext = rows.some((row) => row.context)
+  const header = hasContext ? "| Where | Keys | Action |" : "| Keys | Action |"
+  const divider = hasContext ? "| --- | --- | --- |" : "| --- | --- |"
+  const line = (row) => {
+    const keys = row.keys.map((key) => `\`${key}\``).join(" or ")
+    const cells = [keys, escapeTableCell(row.action)]
+    if (hasContext) cells.unshift(escapeTableCell(row.context ?? ""))
+    return `| ${cells.join(" | ")} |`
+  }
+
+  return [
+    keyboardStart,
+    "## Keyboard",
+    "",
+    "Generated from `keyboard` in the component's registry contract. Key names follow `KeyboardEvent.key`; `A-Z` means typing letters.",
+    "",
+    header,
+    divider,
+    ...rows.map(line),
+    keyboardEnd,
   ].join("\n")
 }
 

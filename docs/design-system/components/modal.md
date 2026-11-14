@@ -102,6 +102,18 @@ The component consumes existing Banhaten variables:
 - Type: `--bh-text-heading-sm-semibold-*`, `--bh-text-body-md-regular-*` (description), `--bh-text-body-sm-regular-*` (checkbox label)
 - Elevation: `--elevation-component-default`, `--elevation-button-focus`, `--elevation-button-danger-focus`
 
+<!-- keyboard:start -->
+## Keyboard
+
+Generated from `keyboard` in the component's registry contract. Key names follow `KeyboardEvent.key`; `A-Z` means typing letters.
+
+| Where | Keys | Action |
+| --- | --- | --- |
+| Trigger | `Enter` or `Space` | Opens the modal and moves focus inside it. ConfirmModal focuses its Cancel button, or Confirm when there is no Cancel. |
+| Open modal | `Tab` or `Shift+Tab` | Moves focus through the modal's controls. Focus stays inside the modal while it is open. |
+| Open modal | `Escape` | Closes the modal and returns focus to the element that opened it. ConfirmModal ignores it when preventEscapeDismiss is set. |
+<!-- keyboard:end -->
+
 ## Accessibility
 
 - `ModalContent` is backed by Radix Dialog for focus trap, Escape, outside-click dismissal, and ARIA dialog semantics.

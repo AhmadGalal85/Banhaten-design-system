@@ -2058,6 +2058,69 @@
         "Site or app navigation; use Sidebar or Navigation Menu",
         "Right-click actions; use Context Menu"
       ],
+      "keyboard": [
+        {
+          "context": "Trigger",
+          "keys": [
+            "Enter",
+            "Space",
+            "ArrowDown"
+          ],
+          "action": "Opens the menu and focuses the first item."
+        },
+        {
+          "context": "Open menu",
+          "keys": [
+            "ArrowDown",
+            "ArrowUp"
+          ],
+          "action": "Moves focus to the next or previous item."
+        },
+        {
+          "context": "Open menu",
+          "keys": [
+            "Home",
+            "End"
+          ],
+          "action": "Moves focus to the first or last available item."
+        },
+        {
+          "context": "Open menu",
+          "keys": [
+            "Enter",
+            "Space"
+          ],
+          "action": "Activates the focused item."
+        },
+        {
+          "context": "Open menu",
+          "keys": [
+            "ArrowRight"
+          ],
+          "action": "On a submenu trigger, opens the submenu and focuses its first item. In RTL, use ArrowLeft."
+        },
+        {
+          "context": "Open menu",
+          "keys": [
+            "ArrowLeft"
+          ],
+          "action": "Closes the submenu and returns focus to its trigger. In RTL, use ArrowRight."
+        },
+        {
+          "context": "Open menu",
+          "keys": [
+            "A-Z"
+          ],
+          "action": "Moves focus to the next item whose label starts with the typed letter."
+        },
+        {
+          "context": "Open menu",
+          "keys": [
+            "Escape"
+          ],
+          "action": "Closes the menu and returns focus to the trigger."
+        }
+      ],
       "rtl": {
         "inheritsDirection": true,
         "spacing": "Uses logical padding and flex direction so leading, trailing, badge, switch, right text, and action slots mirror naturally.",
@@ -2324,6 +2387,55 @@
         "Picking a form value from a list; use Select or Autocomplete",
         "A handful of actions; use Menu",
         "The only way to reach a feature; keep visible navigation too"
+      ],
+      "keyboard": [
+        {
+          "keys": [
+            "A-Z"
+          ],
+          "action": "Typing in the search input filters the list."
+        },
+        {
+          "keys": [
+            "ArrowDown",
+            "ArrowUp"
+          ],
+          "action": "Moves the highlight to the next or previous item. Focus stays in the search input."
+        },
+        {
+          "keys": [
+            "Ctrl+N",
+            "Ctrl+J"
+          ],
+          "action": "Moves the highlight to the next item."
+        },
+        {
+          "keys": [
+            "Ctrl+P",
+            "Ctrl+K"
+          ],
+          "action": "Moves the highlight to the previous item."
+        },
+        {
+          "keys": [
+            "Alt+ArrowDown",
+            "Alt+ArrowUp"
+          ],
+          "action": "Moves the highlight to the first item of the next or previous group."
+        },
+        {
+          "keys": [
+            "Home",
+            "End"
+          ],
+          "action": "Moves the highlight to the first or last item."
+        },
+        {
+          "keys": [
+            "Enter"
+          ],
+          "action": "Runs the highlighted item."
+        }
       ],
       "features": [
         "search filtering",
@@ -2970,6 +3082,31 @@
         "A yes-or-no confirmation of a destructive action; use Alert Dialog",
         "Reading or editing beside the page content; use Sheet",
         "Non-blocking feedback; use Toast or Alert"
+      ],
+      "keyboard": [
+        {
+          "context": "Trigger",
+          "keys": [
+            "Enter",
+            "Space"
+          ],
+          "action": "Opens the modal and moves focus inside it. ConfirmModal focuses its Cancel button, or Confirm when there is no Cancel."
+        },
+        {
+          "context": "Open modal",
+          "keys": [
+            "Tab",
+            "Shift+Tab"
+          ],
+          "action": "Moves focus through the modal's controls. Focus stays inside the modal while it is open."
+        },
+        {
+          "context": "Open modal",
+          "keys": [
+            "Escape"
+          ],
+          "action": "Closes the modal and returns focus to the element that opened it. ConfirmModal ignores it when preventEscapeDismiss is set."
+        }
       ],
       "features": [
         "featured icon header: 48px status-tinted circle above the title (headerLayout stacked or centered, iconTone)",
@@ -5238,6 +5375,78 @@
         "Searchable or very large option sets; use Autocomplete",
         "Using ToolbarSelect as a functional replacement without wiring a menu"
       ],
+      "keyboard": [
+        {
+          "context": "Trigger",
+          "keys": [
+            "Enter",
+            "Space",
+            "ArrowDown",
+            "ArrowUp"
+          ],
+          "action": "Opens the list."
+        },
+        {
+          "context": "Open list",
+          "keys": [
+            "ArrowDown",
+            "ArrowUp"
+          ],
+          "action": "Moves focus to the next or previous option."
+        },
+        {
+          "context": "Open list",
+          "keys": [
+            "Home",
+            "End"
+          ],
+          "action": "Moves focus to the first or last option."
+        },
+        {
+          "context": "Open list",
+          "keys": [
+            "Escape"
+          ],
+          "action": "Closes the list and returns focus to the trigger."
+        },
+        {
+          "context": "Single select",
+          "keys": [
+            "Enter",
+            "Space"
+          ],
+          "action": "Selects the focused option and closes the list."
+        },
+        {
+          "context": "Single select",
+          "keys": [
+            "A-Z"
+          ],
+          "action": "Moves to the next option whose label starts with the typed text."
+        },
+        {
+          "context": "Multiple select",
+          "keys": [
+            "Enter",
+            "Space"
+          ],
+          "action": "Adds or removes the focused option. The list stays open."
+        },
+        {
+          "context": "Multiple select",
+          "keys": [
+            "Tab"
+          ],
+          "action": "Closes the list and returns focus to the field."
+        },
+        {
+          "context": "Multiple select",
+          "keys": [
+            "Backspace"
+          ],
+          "action": "On a tags trigger, removes the last tag."
+        }
+      ],
       "recipes": [
         "Labeled bounded selection",
         "Collection filter bar"
@@ -6515,6 +6724,63 @@
       "avoidWhen": [
         "Building calendar fields from a generic Input and browser date affordances"
       ],
+      "keyboard": [
+        {
+          "context": "Trigger",
+          "keys": [
+            "Enter",
+            "Space"
+          ],
+          "action": "Opens the calendar."
+        },
+        {
+          "context": "Calendar",
+          "keys": [
+            "ArrowRight",
+            "ArrowLeft"
+          ],
+          "action": "Moves to the next or previous day, following reading direction. In RTL, ArrowLeft moves to the next day."
+        },
+        {
+          "context": "Calendar",
+          "keys": [
+            "ArrowDown",
+            "ArrowUp"
+          ],
+          "action": "Moves one week forward or back."
+        },
+        {
+          "context": "Calendar",
+          "keys": [
+            "Home",
+            "End"
+          ],
+          "action": "Moves to the first or last day of the week row, Sunday to Saturday."
+        },
+        {
+          "context": "Calendar",
+          "keys": [
+            "PageDown",
+            "PageUp"
+          ],
+          "action": "Moves to the same day in the next or previous month."
+        },
+        {
+          "context": "Calendar",
+          "keys": [
+            "Enter",
+            "Space"
+          ],
+          "action": "Selects the focused day. In a range calendar, the first press sets the start and the second sets the end."
+        },
+        {
+          "context": "Calendar",
+          "keys": [
+            "Escape"
+          ],
+          "action": "Closes the calendar and returns focus to the trigger."
+        }
+      ],
       "recipes": [
         "Collection filter bar",
         "Controlled date range"
@@ -6697,6 +6963,49 @@
         "Exact values users need to type; use Input with type number",
         "Showing progress that users do not control; use Progress",
         "Small sets of named options; use Segmented Control"
+      ],
+      "keyboard": [
+        {
+          "keys": [
+            "ArrowRight",
+            "ArrowUp"
+          ],
+          "action": "Raises the value by one step. In RTL, use ArrowLeft, which follows the fill."
+        },
+        {
+          "keys": [
+            "ArrowLeft",
+            "ArrowDown"
+          ],
+          "action": "Lowers the value by one step. In RTL, use ArrowRight."
+        },
+        {
+          "keys": [
+            "PageUp",
+            "PageDown"
+          ],
+          "action": "Raises or lowers the value by ten steps."
+        },
+        {
+          "keys": [
+            "Shift+ArrowUp",
+            "Shift+ArrowDown"
+          ],
+          "action": "Raises or lowers the value by ten steps; Shift with Left or Right works the same way."
+        },
+        {
+          "keys": [
+            "Home",
+            "End"
+          ],
+          "action": "Sets the minimum or maximum value."
+        },
+        {
+          "keys": [
+            "Tab"
+          ],
+          "action": "With two thumbs, moves focus from one thumb to the other."
+        }
       ],
       "features": [
         "ticks",
@@ -9243,6 +9552,28 @@
         "Sequential steps; use Steps",
         "Filtering one list by a small set of options; use Segmented Control",
         "Content readers need to compare side by side"
+      ],
+      "keyboard": [
+        {
+          "keys": [
+            "Tab"
+          ],
+          "action": "Moves focus onto the active tab, then on into its panel."
+        },
+        {
+          "keys": [
+            "ArrowRight",
+            "ArrowLeft"
+          ],
+          "action": "Moves to the next or previous tab and shows it. In RTL, ArrowLeft moves to the next tab. Focus wraps at either end."
+        },
+        {
+          "keys": [
+            "Home",
+            "End"
+          ],
+          "action": "Moves to the first or last tab and shows it."
+        }
       ],
       "features": [
         "Radix keyboard behavior",

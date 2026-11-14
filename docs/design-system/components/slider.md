@@ -131,6 +131,21 @@ Covered source files: `components/slider.tsx`.
 - `valueDirection`: Radix Slider handles direction and keyboard behavior through the inherited dir attribute.
 - `spacing`: Uses logical thumb content spacing and tokenized track/thumb geometry.
 
+<!-- keyboard:start -->
+## Keyboard
+
+Generated from `keyboard` in the component's registry contract. Key names follow `KeyboardEvent.key`; `A-Z` means typing letters.
+
+| Keys | Action |
+| --- | --- |
+| `ArrowRight` or `ArrowUp` | Raises the value by one step. In RTL, use ArrowLeft, which follows the fill. |
+| `ArrowLeft` or `ArrowDown` | Lowers the value by one step. In RTL, use ArrowRight. |
+| `PageUp` or `PageDown` | Raises or lowers the value by ten steps. |
+| `Shift+ArrowUp` or `Shift+ArrowDown` | Raises or lowers the value by ten steps; Shift with Left or Right works the same way. |
+| `Home` or `End` | Sets the minimum or maximum value. |
+| `Tab` | With two thumbs, moves focus from one thumb to the other. |
+<!-- keyboard:end -->
+
 ## Accessibility
 
 This component relies on `@radix-ui/react-slider` for its base accessibility behavior. Keep required labels, titles, descriptions, and focusable trigger/content relationships intact when composing it.

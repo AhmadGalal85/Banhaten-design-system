@@ -75,6 +75,22 @@ Command uses Banhaten raised surface, menu shadow, border, ghost hover, neutral 
 
 Command inherits direction. Labels and shortcuts use logical spacing.
 
+<!-- keyboard:start -->
+## Keyboard
+
+Generated from `keyboard` in the component's registry contract. Key names follow `KeyboardEvent.key`; `A-Z` means typing letters.
+
+| Keys | Action |
+| --- | --- |
+| `A-Z` | Typing in the search input filters the list. |
+| `ArrowDown` or `ArrowUp` | Moves the highlight to the next or previous item. Focus stays in the search input. |
+| `Ctrl+N` or `Ctrl+J` | Moves the highlight to the next item. |
+| `Ctrl+P` or `Ctrl+K` | Moves the highlight to the previous item. |
+| `Alt+ArrowDown` or `Alt+ArrowUp` | Moves the highlight to the first item of the next or previous group. |
+| `Home` or `End` | Moves the highlight to the first or last item. |
+| `Enter` | Runs the highlighted item. |
+<!-- keyboard:end -->
+
 ## Accessibility
 
 cmdk handles keyboard navigation and selection. Provide stable `value` props for dynamic items.

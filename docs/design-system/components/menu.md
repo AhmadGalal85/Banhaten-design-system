@@ -84,6 +84,23 @@ Menu uses Banhaten raised surface, menu shadow, item typography, border, radius,
 
 Menu uses logical padding and flex direction so leading icons, trailing actions, badges, switches, meta text, and submenus mirror naturally. Directional icons should use `data-rtl-flip="true"`.
 
+<!-- keyboard:start -->
+## Keyboard
+
+Generated from `keyboard` in the component's registry contract. Key names follow `KeyboardEvent.key`; `A-Z` means typing letters.
+
+| Where | Keys | Action |
+| --- | --- | --- |
+| Trigger | `Enter` or `Space` or `ArrowDown` | Opens the menu and focuses the first item. |
+| Open menu | `ArrowDown` or `ArrowUp` | Moves focus to the next or previous item. |
+| Open menu | `Home` or `End` | Moves focus to the first or last available item. |
+| Open menu | `Enter` or `Space` | Activates the focused item. |
+| Open menu | `ArrowRight` | On a submenu trigger, opens the submenu and focuses its first item. In RTL, use ArrowLeft. |
+| Open menu | `ArrowLeft` | Closes the submenu and returns focus to its trigger. In RTL, use ArrowRight. |
+| Open menu | `A-Z` | Moves focus to the next item whose label starts with the typed letter. |
+| Open menu | `Escape` | Closes the menu and returns focus to the trigger. |
+<!-- keyboard:end -->
+
 ## Accessibility
 
 Radix provides menu roles, focus management, typeahead, keyboard navigation, Escape handling, and outside dismissal. Keep non-command copy in labels or captions, not disabled menu items.

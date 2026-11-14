@@ -6,6 +6,7 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 
 ### Added
 
+- Keyboard tables for Menu, Select, Tabs, Modal, Command, Date Picker and Slider. A new optional `keyboard` field in the registry contract lists each key, what it does, and where focus is when it applies. Each row was checked against the source or by pressing the key in the playground. The playground shows the table as a Keyboard section, and the markdown pages get a generated `## Keyboard` block. `docs:check` and the docs-consistency e2e keep both in sync with the contract.
 - Every component contract now sets `lifecycle` (`stable`, `beta` or `deprecated`) and `since`, the first release that shipped it. The versions come from the registry at each past release. 27 props added after their component carry their own `since`; 21 of them say `unreleased` until the next release. The playground shows lifecycle, tier and since as badges above each page title and adds "Added in" notes to the API Reference. Markdown pages get a generated status line, and `banhaten docs` and `banhaten list --json` print both fields. `docs:check` rejects a `since` newer than the package or older than its component, and `npm run lifecycle:stamp` replaces `unreleased` at release time. All 78 components start as `stable`.
 - Every component now says when to use it and when not to. All 78 registry contracts fill `recommendedFor` and `avoidWhen` (69 were empty). Avoid entries name the better component, such as "Removable or selectable values; use Tag". The two lists lead each playground page as a When to use section, and each markdown page as a generated `## When to use` block that `banhaten docs` prints too. `docs:check` and the docs-consistency e2e now require both lists.
 
@@ -135,6 +136,8 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 
 ### Fixed
 
+- Slider follows an inherited `dir="rtl"`. It passed direction to Radix only from its own `dir` prop, so inside an RTL page the fill grew from the left and ArrowLeft lowered the value. It now resolves the inherited direction, as SteppedSlider and Scrubber already did.
+- Calendar arrow keys follow reading direction. In an RTL calendar, ArrowLeft moved to the previous day, which sits to the right. It now moves to the next day, and ArrowRight to the previous one. `getCalendarKeyboardTarget` takes an optional `direction`.
 - A checked Radio shows its center dot again. The dot's `peer-checked:` rule could never match, because the dot sits inside the control rather than next to the input, so checked and unchecked radios looked the same apart from the fill. Disabled checked radios now show the disabled dot too.
 - A selected Radio Card shows its 2px brand border. `--elevation-radio-card` was resolved once at `:root`, so the selected, focused and disabled borders set on the card never reached it. The card now re-declares the token on itself, as Checkbox and Input already do.
 - Default Attribute lists show the label column beside the value on desktop again. Since June a token pointed at itself, so labels always stacked above values.

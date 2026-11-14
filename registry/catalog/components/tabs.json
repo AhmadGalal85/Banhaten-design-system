@@ -46,6 +46,28 @@
     "Filtering one list by a small set of options; use Segmented Control",
     "Content readers need to compare side by side"
   ],
+  "keyboard": [
+    {
+      "keys": [
+        "Tab"
+      ],
+      "action": "Moves focus onto the active tab, then on into its panel."
+    },
+    {
+      "keys": [
+        "ArrowRight",
+        "ArrowLeft"
+      ],
+      "action": "Moves to the next or previous tab and shows it. In RTL, ArrowLeft moves to the next tab. Focus wraps at either end."
+    },
+    {
+      "keys": [
+        "Home",
+        "End"
+      ],
+      "action": "Moves to the first or last tab and shows it."
+    }
+  ],
   "features": [
     "Radix keyboard behavior",
     "controlled active index",

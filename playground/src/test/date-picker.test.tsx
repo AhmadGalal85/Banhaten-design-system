@@ -99,6 +99,22 @@ it("moves focus through the calendar grid with keyboard navigation", async () =>
   })
 })
 
+it("follows reading direction for left and right arrows in a right-to-left calendar", () => {
+  render(<Calendar dir="rtl" value={new Date(2050, 6, 18)} />)
+
+  // In RTL the next day sits to the left, so ArrowLeft moves forward.
+  cell("July 18").focus()
+  fireEvent.keyDown(cell("July 18"), { key: "ArrowLeft" })
+  expect(cell("July 19")).toHaveFocus()
+
+  fireEvent.keyDown(cell("July 19"), { key: "ArrowRight" })
+  expect(cell("July 18")).toHaveFocus()
+
+  // Up and down still move by a week.
+  fireEvent.keyDown(cell("July 18"), { key: "ArrowDown" })
+  expect(cell("July 25")).toHaveFocus()
+})
+
 it("supports uncontrolled and controlled popover open state", () => {
   const uncontrolledOpenChanges: boolean[] = []
   const controlledOpenChanges: boolean[] = []

@@ -233,6 +233,78 @@
     "Searchable or very large option sets; use Autocomplete",
     "Using ToolbarSelect as a functional replacement without wiring a menu"
   ],
+  "keyboard": [
+    {
+      "context": "Trigger",
+      "keys": [
+        "Enter",
+        "Space",
+        "ArrowDown",
+        "ArrowUp"
+      ],
+      "action": "Opens the list."
+    },
+    {
+      "context": "Open list",
+      "keys": [
+        "ArrowDown",
+        "ArrowUp"
+      ],
+      "action": "Moves focus to the next or previous option."
+    },
+    {
+      "context": "Open list",
+      "keys": [
+        "Home",
+        "End"
+      ],
+      "action": "Moves focus to the first or last option."
+    },
+    {
+      "context": "Open list",
+      "keys": [
+        "Escape"
+      ],
+      "action": "Closes the list and returns focus to the trigger."
+    },
+    {
+      "context": "Single select",
+      "keys": [
+        "Enter",
+        "Space"
+      ],
+      "action": "Selects the focused option and closes the list."
+    },
+    {
+      "context": "Single select",
+      "keys": [
+        "A-Z"
+      ],
+      "action": "Moves to the next option whose label starts with the typed text."
+    },
+    {
+      "context": "Multiple select",
+      "keys": [
+        "Enter",
+        "Space"
+      ],
+      "action": "Adds or removes the focused option. The list stays open."
+    },
+    {
+      "context": "Multiple select",
+      "keys": [
+        "Tab"
+      ],
+      "action": "Closes the list and returns focus to the field."
+    },
+    {
+      "context": "Multiple select",
+      "keys": [
+        "Backspace"
+      ],
+      "action": "On a tags trigger, removes the last tag."
+    }
+  ],
   "recipes": [
     "Labeled bounded selection",
     "Collection filter bar"

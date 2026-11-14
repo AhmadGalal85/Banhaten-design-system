@@ -100,6 +100,31 @@
     "Reading or editing beside the page content; use Sheet",
     "Non-blocking feedback; use Toast or Alert"
   ],
+  "keyboard": [
+    {
+      "context": "Trigger",
+      "keys": [
+        "Enter",
+        "Space"
+      ],
+      "action": "Opens the modal and moves focus inside it. ConfirmModal focuses its Cancel button, or Confirm when there is no Cancel."
+    },
+    {
+      "context": "Open modal",
+      "keys": [
+        "Tab",
+        "Shift+Tab"
+      ],
+      "action": "Moves focus through the modal's controls. Focus stays inside the modal while it is open."
+    },
+    {
+      "context": "Open modal",
+      "keys": [
+        "Escape"
+      ],
+      "action": "Closes the modal and returns focus to the element that opened it. ConfirmModal ignores it when preventEscapeDismiss is set."
+    }
+  ],
   "features": [
     "featured icon header: 48px status-tinted circle above the title (headerLayout stacked or centered, iconTone)",
     "footer layouts from Figma: basic, stretch, vertical, center (ModalFooter layout / footerLayout)",

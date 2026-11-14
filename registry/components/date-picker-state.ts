@@ -122,12 +122,23 @@ export function getCalendarDayState({
   }
 }
 
-export function getCalendarKeyboardTarget(date: Date, key: string) {
+/**
+ * The date a calendar key moves focus to. Left and right follow what the
+ * reader sees: in a right-to-left grid the next day sits to the left, so
+ * ArrowLeft moves forward.
+ */
+export function getCalendarKeyboardTarget(
+  date: Date,
+  key: string,
+  direction: "ltr" | "rtl" = "ltr"
+) {
+  const forward = direction === "rtl" ? -1 : 1
+
   switch (key) {
     case "ArrowLeft":
-      return addDays(date, -1)
+      return addDays(date, -forward)
     case "ArrowRight":
-      return addDays(date, 1)
+      return addDays(date, forward)
     case "ArrowUp":
       return addDays(date, -7)
     case "ArrowDown":

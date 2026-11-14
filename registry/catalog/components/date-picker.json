@@ -117,6 +117,63 @@
   "avoidWhen": [
     "Building calendar fields from a generic Input and browser date affordances"
   ],
+  "keyboard": [
+    {
+      "context": "Trigger",
+      "keys": [
+        "Enter",
+        "Space"
+      ],
+      "action": "Opens the calendar."
+    },
+    {
+      "context": "Calendar",
+      "keys": [
+        "ArrowRight",
+        "ArrowLeft"
+      ],
+      "action": "Moves to the next or previous day, following reading direction. In RTL, ArrowLeft moves to the next day."
+    },
+    {
+      "context": "Calendar",
+      "keys": [
+        "ArrowDown",
+        "ArrowUp"
+      ],
+      "action": "Moves one week forward or back."
+    },
+    {
+      "context": "Calendar",
+      "keys": [
+        "Home",
+        "End"
+      ],
+      "action": "Moves to the first or last day of the week row, Sunday to Saturday."
+    },
+    {
+      "context": "Calendar",
+      "keys": [
+        "PageDown",
+        "PageUp"
+      ],
+      "action": "Moves to the same day in the next or previous month."
+    },
+    {
+      "context": "Calendar",
+      "keys": [
+        "Enter",
+        "Space"
+      ],
+      "action": "Selects the focused day. In a range calendar, the first press sets the start and the second sets the end."
+    },
+    {
+      "context": "Calendar",
+      "keys": [
+        "Escape"
+      ],
+      "action": "Closes the calendar and returns focus to the trigger."
+    }
+  ],
   "recipes": [
     "Collection filter bar",
     "Controlled date range"
