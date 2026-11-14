@@ -9,6 +9,8 @@ This project uses the Banhaten design system. Treat the installed component API 
 3. Run `npx banhaten view <component>` before wrapping or extending its internals.
 4. Prefer the documented golden recipe when the screen resembles a collection filter bar or results toolbar.
 
+If your agent supports MCP, `npx banhaten mcp` serves the same search, docs and source lookups as tools.
+
 ## Composition rules
 
 - Use one semantic `density` across controls in the same row: `compact` is 32px, `default` is 36px, and `comfortable` is 40px.

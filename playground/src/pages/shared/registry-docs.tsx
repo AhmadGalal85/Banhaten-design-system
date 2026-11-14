@@ -469,6 +469,49 @@ export function RegistryPageMeta({ componentId }: { componentId: string }) {
     <div className="flex flex-col gap-3">
       <RegistryLifecycleBadges componentId={componentId} />
       <RegistryFigmaLinks componentId={componentId} />
+      <RegistryAgentDocLinks componentId={componentId} />
+    </div>
+  )
+}
+
+/** Matches componentDocPath in playground/scripts/agent-docs.mjs. */
+function agentDocUrl(componentId: string) {
+  const docId = componentId === "onboarding-step" ? "onboarding-step-list-item" : componentId
+  return `/docs/design-system/components/${docId}.md`
+}
+
+/**
+ * The same page as markdown, plus the llms.txt index, for coding agents and
+ * anyone who wants the text. The dev server and the build both serve them.
+ */
+export function RegistryAgentDocLinks({ componentId }: { componentId: string }) {
+  if (!getRegistryComponent(componentId)) {
+    return null
+  }
+
+  const links = [
+    { label: "Markdown", url: agentDocUrl(componentId), description: "this page as markdown" },
+    { label: "llms.txt", url: "/llms.txt", description: "the index for coding agents" },
+  ]
+
+  return (
+    <div
+      className="flex flex-wrap items-center gap-x-4 gap-y-1"
+      data-component-agent-docs={componentId}
+    >
+      <span className="text-sm text-muted-foreground">For agents</span>
+      {links.map((link) => (
+        <Button asChild inline key={link.url} size="sm" variant="link">
+          <a
+            aria-label={`${link.label}: ${link.description} (opens in a new tab)`}
+            href={link.url}
+            rel="noreferrer"
+            target="_blank"
+          >
+            {link.label}
+          </a>
+        </Button>
+      ))}
     </div>
   )
 }

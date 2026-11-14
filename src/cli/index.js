@@ -43,6 +43,7 @@ import {
   printResult,
   resolveInstallAction,
 } from "./reporting.js"
+import { runMcpServer } from "./mcp-server.js"
 import { assertSchema } from "./schema-validation.js"
 import {
   listComponents,
@@ -146,6 +147,16 @@ async function main() {
     return
   }
 
+  if (command === "mcp") {
+    await runMcpServer({
+      registry,
+      packageRoot,
+      registryRoot,
+      version: packageManifest.version,
+    })
+    return
+  }
+
   if (command === "view") {
     await viewComponent(
       registry,
@@ -202,6 +213,7 @@ Usage:
   banhaten search <query> [--json]
   banhaten docs <component> [--json]
   banhaten view <component> [--file <registry-source>] [--json]
+  banhaten mcp
   banhaten doctor [--cwd <path>] [--json]
   banhaten version
 
@@ -213,6 +225,7 @@ Examples:
   npx banhaten search input
   npx banhaten docs button
   npx banhaten view button
+  npx banhaten mcp          Serve these lookups to a coding agent over MCP (stdio)
   npx banhaten doctor
 
 Command flags:

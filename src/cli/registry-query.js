@@ -1,8 +1,8 @@
 import fs from "node:fs/promises"
 import path from "node:path"
 
-export function listComponents(registry, runtimeOptions) {
-  const components = Object.entries(registry.components).map(([name, component]) => ({
+export function getComponentList(registry) {
+  return Object.entries(registry.components).map(([name, component]) => ({
     name,
     stability: component.status === "expanded" ? "pattern" : "stable",
     lifecycle: component.lifecycle || "stable",
@@ -11,6 +11,10 @@ export function listComponents(registry, runtimeOptions) {
     dependencies: Object.keys(component.dependencies || {}),
     registryDependencies: component.registryDependencies || [],
   }))
+}
+
+export function listComponents(registry, runtimeOptions) {
+  const components = getComponentList(registry)
 
   if (runtimeOptions.json) {
     writeJson({ components })
@@ -25,13 +29,13 @@ export function listComponents(registry, runtimeOptions) {
   }
 }
 
-export function searchComponents(registry, positionals, runtimeOptions) {
-  const query = positionals.join(" ").trim().toLowerCase()
+export function findComponents(registry, rawQuery) {
+  const query = String(rawQuery ?? "").trim().toLowerCase()
   if (!query) {
     throw new Error("missing search query. Try `banhaten search input`.")
   }
 
-  const matches = Object.entries(registry.components)
+  return Object.entries(registry.components)
     .filter(([name, component]) => {
       const haystack = [
         name,
@@ -58,6 +62,11 @@ export function searchComponents(registry, positionals, runtimeOptions) {
       parts: component.parts || [],
       supportedExports: component.supportedExports || [],
     }))
+}
+
+export function searchComponents(registry, positionals, runtimeOptions) {
+  const query = positionals.join(" ").trim().toLowerCase()
+  const matches = findComponents(registry, query)
 
   if (runtimeOptions.json) {
     writeJson({ query, matches })
@@ -77,12 +86,11 @@ export function searchComponents(registry, positionals, runtimeOptions) {
   }
 }
 
-export async function showComponentDocs(registry, packageRoot, positionals, runtimeOptions) {
-  const [name] = positionals
+export async function readComponentDocs(registry, packageRoot, name) {
   const component = getComponentOrThrow(registry, name)
   const docsPath = getComponentDocPath(name)
   const content = await fs.readFile(path.join(packageRoot, docsPath), "utf8")
-  const result = {
+  return {
     name,
     stability: component.status === "expanded" ? "pattern" : "stable",
     lifecycle: component.lifecycle || "stable",
@@ -110,6 +118,12 @@ export async function showComponentDocs(registry, packageRoot, positionals, runt
     rtl: component.rtl || null,
     content,
   }
+}
+
+export async function showComponentDocs(registry, packageRoot, positionals, runtimeOptions) {
+  const [name] = positionals
+  const result = await readComponentDocs(registry, packageRoot, name)
+  const { docsPath, content } = result
 
   if (runtimeOptions.json) {
     writeJson(result)
@@ -141,11 +155,9 @@ export async function showComponentDocs(registry, packageRoot, positionals, runt
   console.log(`\n${content.trim()}`)
 }
 
-export async function viewComponent(registry, registryRoot, positionals, flags, runtimeOptions) {
-  const [name] = positionals
+export async function readComponentSource(registry, registryRoot, name, requestedFile = null) {
   const component = getComponentOrThrow(registry, name)
   const files = component.files || []
-  const requestedFile = typeof flags.file === "string" ? flags.file : null
   const file =
     (requestedFile
       ? files.find((entry) => entry.source === requestedFile)
@@ -162,19 +174,27 @@ export async function viewComponent(registry, registryRoot, positionals, flags, 
     isTextRegistryFile(file.source) ? "utf8" : undefined
   )
 
+  return {
+    name,
+    file,
+    content: Buffer.isBuffer(content) ? content.toString("base64") : content,
+    encoding: Buffer.isBuffer(content) ? "base64" : "utf8",
+  }
+}
+
+export async function viewComponent(registry, registryRoot, positionals, flags, runtimeOptions) {
+  const [name] = positionals
+  const requestedFile = typeof flags.file === "string" ? flags.file : null
+  const result = await readComponentSource(registry, registryRoot, name, requestedFile)
+
   if (runtimeOptions.json) {
-    writeJson({
-      name,
-      file,
-      content: Buffer.isBuffer(content) ? content.toString("base64") : content,
-      encoding: Buffer.isBuffer(content) ? "base64" : "utf8",
-    })
+    writeJson(result)
     return
   }
 
   if (runtimeOptions.silent) return
 
-  console.log(Buffer.isBuffer(content) ? content.toString("base64") : content)
+  console.log(result.content)
 }
 
 function getComponentOrThrow(registry, name) {

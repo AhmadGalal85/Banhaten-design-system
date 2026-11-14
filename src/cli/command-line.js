@@ -39,6 +39,7 @@ const COMMAND_SCHEMAS = {
     options: ["cwd", "dry-run", "force", "json"],
   }),
   list: commandSchema({ maxPositionals: 0, options: ["json"] }),
+  mcp: commandSchema({ maxPositionals: 0 }),
   search: commandSchema({
     minPositionals: 1,
     maxPositionals: Number.POSITIVE_INFINITY,

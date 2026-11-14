@@ -44,6 +44,7 @@ npx banhaten list --json
 npx banhaten search input
 npx banhaten docs button
 npx banhaten view button
+npx banhaten mcp
 npx banhaten doctor
 ```
 
@@ -52,6 +53,39 @@ managed files, missing agent guidance, deprecated ambiguous props, local raw
 control geometry, and native date/select controls that bypass the registry.
 
 The CLI resolves one unambiguous package-manager root before printing dependency install hints. Dependency requirements use `semver` containment rather than range overlap: already-narrow consumer ranges are preserved, broader ranges are narrowed only when the complete Banhaten range fits inside them, and partial/disjoint or non-semver declarations stop atomically. A narrowed manifest always produces an install hint; an unchanged manifest suppresses that action only when bounded installed packages and a supported npm lock agree. Other lock formats remain conservative and are reconciled by their selected package manager.
+
+## MCP Server
+
+`banhaten mcp` starts a Model Context Protocol server on stdio, so a coding
+agent can look components up as tools instead of running the CLI. It reads the
+same installed registry and markdown docs as the commands above and has four
+read-only tools:
+
+| Tool | Same as | Returns |
+| --- | --- | --- |
+| `list_components` | `banhaten list --json` | Every component with its lifecycle, since and description |
+| `search_components` | `banhaten search <query> --json` | Components whose name, description, parts, exports or props match |
+| `get_component_docs` | `banhaten docs <component> --json` | The markdown page, install command, props, Figma links and files |
+| `get_component_source` | `banhaten view <component> --json` | A registry source file |
+
+Register it with an MCP client. For Claude Code:
+
+```bash
+claude mcp add banhaten -- npx banhaten mcp
+```
+
+For clients configured with JSON, such as Cursor or VS Code:
+
+```json
+{
+  "mcpServers": {
+    "banhaten": { "command": "npx", "args": ["banhaten", "mcp"] }
+  }
+}
+```
+
+The server writes only JSON-RPC messages to stdout and never changes files.
+`scripts/cli-mcp-test.mjs` runs it in `npm run cli:test`.
 
 ## Schema Files
 

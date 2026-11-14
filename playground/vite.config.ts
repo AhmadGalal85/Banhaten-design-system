@@ -4,6 +4,8 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { defineConfig } from "vitest/config"
 
+import { agentDocsPlugin } from "./scripts/agent-docs.mjs"
+
 const root = path.dirname(fileURLToPath(import.meta.url))
 const registryRoot = path.resolve(root, "../registry")
 const registryRuntimeUiRoot = path.resolve(
@@ -40,7 +42,7 @@ const packageEntryAliases = [
 ] as const
 
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [react(), tailwindcss(), agentDocsPlugin()],
   build: {
     // Keep font subsets out of the initial CSS so browsers fetch only what they use.
     assetsInlineLimit: (filePath) => /\.woff2?$/.test(filePath) ? false : undefined,
