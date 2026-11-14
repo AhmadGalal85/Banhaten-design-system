@@ -58,6 +58,20 @@ The component introduces no new design tokens and contains no raw visual values.
 
 Set `dir="rtl"` or inherit an RTL direction boundary to place the first supplied week at the logical start edge. Item order is never mutated in JavaScript.
 
+<!-- accessibility-status:start -->
+## Accessibility status
+
+Generated from the test suite by `npm run a11y:status`. A check reads Tested only when a test case backs it.
+
+| Check | Status | Evidence |
+| --- | --- | --- |
+| Automated scan | Passes in CI | axe-core scans the component's playground page on every run in `playground/e2e/component-quality.spec.ts`. |
+| Keyboard | Not tested | No component test presses keys yet. |
+| Roles, names and states | Not tested | No component test checks roles, accessible names or ARIA states yet. |
+| Right to left | Passes in CI | `playground/e2e/component-quality.spec.ts` renders the page right to left at 324px and checks the direction and overflow. |
+| Screen reader | Not tested | No manual pass with NVDA, JAWS or VoiceOver is recorded yet. |
+<!-- accessibility-status:end -->
+
 ## Accessibility
 
 The heatmap exposes one image-style accessible summary through `ariaLabel`, avoiding hundreds of repetitive focus stops. Give each item a concise `label` to provide a native pointer tooltip. If users must inspect or act on individual days, pair the heatmap with an accessible table or list rather than turning every cell into a button.

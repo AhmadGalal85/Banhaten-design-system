@@ -117,6 +117,20 @@ Generated from `keyboard` in the component's registry contract. Key names follow
 | Calendar | `Escape` | Closes the calendar and returns focus to the trigger. |
 <!-- keyboard:end -->
 
+<!-- accessibility-status:start -->
+## Accessibility status
+
+Generated from the test suite by `npm run a11y:status`. A check reads Tested only when a test case backs it.
+
+| Check | Status | Evidence |
+| --- | --- | --- |
+| Automated scan | Passes in CI | axe-core scans the component's playground page on every run in `playground/e2e/component-quality.spec.ts`. |
+| Keyboard | Tested, 2 tests | `playground/src/test/date-picker.test.tsx` (2) |
+| Roles, names and states | Tested, 10 tests | `playground/src/test/date-picker.test.tsx` (10) |
+| Right to left | Passes in CI | `playground/e2e/component-quality.spec.ts` renders the page right to left at 324px and checks the direction and overflow. Plus `playground/src/test/date-picker.test.tsx` (3). |
+| Screen reader | Not tested | No manual pass with NVDA, JAWS or VoiceOver is recorded yet. |
+<!-- accessibility-status:end -->
+
 ## Accessibility
 
 Keep native semantics, accessible names, keyboard reachability, focus-visible treatment, and status/error announcements intact when composing this component.

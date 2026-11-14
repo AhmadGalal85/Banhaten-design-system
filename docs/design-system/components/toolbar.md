@@ -104,6 +104,20 @@ Open the live component page or run `npx banhaten docs toolbar` to inspect sourc
 - `textAlignment`: Uses logical section layout and dir="auto" labels so mixed English and Arabic filter text aligns naturally.
 - `spacing`: Uses tokenized flex gaps and logical icon attributes so search, fields, chips, summaries, and actions mirror without alternate APIs.
 
+<!-- accessibility-status:start -->
+## Accessibility status
+
+Generated from the test suite by `npm run a11y:status`. A check reads Tested only when a test case backs it.
+
+| Check | Status | Evidence |
+| --- | --- | --- |
+| Automated scan | Passes in CI | axe-core scans the component's playground page on every run in `playground/e2e/component-quality.spec.ts`. |
+| Keyboard | Tested, 1 test | `playground/e2e/toolbar-semantics.spec.ts` (1) |
+| Roles, names and states | Tested, 2 tests | `playground/e2e/toolbar-semantics.spec.ts` (1), `playground/src/test/toolbar-semantics.test.tsx` (1) |
+| Right to left | Passes in CI | `playground/e2e/component-quality.spec.ts` renders the page right to left at 324px and checks the direction and overflow. |
+| Screen reader | Not tested | No manual pass with NVDA, JAWS or VoiceOver is recorded yet. |
+<!-- accessibility-status:end -->
+
 ## Accessibility
 
 `Toolbar` defaults to `role="group"` because it is a flexible layout surface, not a composite widget. The root is not a tab stop, every enabled control remains in the native Tab sequence, and the component does not intercept arrow keys used by search fields, selects, or nested widgets. Give the group an accessible name when its purpose is not already clear from surrounding content.

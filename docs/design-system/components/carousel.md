@@ -43,6 +43,20 @@ Carousel controls use Banhaten Button tokens, spacing, radius, and directional i
 
 Directional icons flip in RTL. Direction does not select a language; pass `messages` on `Carousel` or `aria-label` on an individual control. Set Embla options through `opts` when you need a custom direction strategy.
 
+<!-- accessibility-status:start -->
+## Accessibility status
+
+Generated from the test suite by `npm run a11y:status`. A check reads Tested only when a test case backs it.
+
+| Check | Status | Evidence |
+| --- | --- | --- |
+| Automated scan | Passes in CI | axe-core scans the component's playground page on every run in `playground/e2e/component-quality.spec.ts`. |
+| Keyboard | Not tested | No component test presses keys yet. |
+| Roles, names and states | Tested, 1 test | `playground/src/test/component-smoke.test.tsx` (1) |
+| Right to left | Passes in CI | `playground/e2e/component-quality.spec.ts` renders the page right to left at 324px and checks the direction and overflow. |
+| Screen reader | Not tested | No manual pass with NVDA, JAWS or VoiceOver is recorded yet. |
+<!-- accessibility-status:end -->
+
 ## Accessibility
 
 Carousel exposes a region and English button-label defaults for previous and next controls. `messages` accepts partial localized overrides, while a control's direct `aria-label` has highest precedence.

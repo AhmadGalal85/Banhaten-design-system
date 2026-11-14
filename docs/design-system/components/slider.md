@@ -148,6 +148,20 @@ Generated from `keyboard` in the component's registry contract. Key names follow
 | `Tab` | With two thumbs, moves focus from one thumb to the other. |
 <!-- keyboard:end -->
 
+<!-- accessibility-status:start -->
+## Accessibility status
+
+Generated from the test suite by `npm run a11y:status`. A check reads Tested only when a test case backs it.
+
+| Check | Status | Evidence |
+| --- | --- | --- |
+| Automated scan | Passes in CI | axe-core scans the component's playground page on every run in `playground/e2e/component-quality.spec.ts`. |
+| Keyboard | Tested, 3 tests | `playground/src/test/slider-direction.test.tsx` (1), `playground/src/test/stepped-slider-scrubber.test.tsx` (2) |
+| Roles, names and states | Tested, 9 tests | `playground/src/test/slider-direction.test.tsx` (1), `playground/src/test/stepped-slider-scrubber.test.tsx` (8) |
+| Right to left | Passes in CI | `playground/e2e/component-quality.spec.ts` renders the page right to left at 324px and checks the direction and overflow. Plus `playground/src/test/slider-direction.test.tsx` (1), `playground/src/test/stepped-slider-scrubber.test.tsx` (1). |
+| Screen reader | Not tested | No manual pass with NVDA, JAWS or VoiceOver is recorded yet. |
+<!-- accessibility-status:end -->
+
 ## Accessibility
 
 This component relies on `@radix-ui/react-slider` for its base accessibility behavior. Keep required labels, titles, descriptions, and focusable trigger/content relationships intact when composing it.

@@ -1,0 +1,225 @@
+#!/usr/bin/env node
+
+// Builds registry/accessibility-status.json: for every component, the test
+// cases that press keys, check roles, names and states, or render right to
+// left. It reads the test files, so the status can't claim a test that
+// doesn't exist. `--check` fails when the file is out of date.
+
+import fs from "node:fs"
+import path from "node:path"
+import { fileURLToPath } from "node:url"
+
+import { accessibilitySweepSpec } from "./component-doc-contract.mjs"
+
+const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
+export const accessibilityStatusPath = path.join(repoRoot, "registry", "accessibility-status.json")
+
+const unitTestRoot = "playground/src/test"
+const e2eRoot = "playground/e2e"
+
+export const accessibilityCheckKinds = ["keyboard", "semantics", "rtl"]
+
+const patterns = {
+  keyboard:
+    /fireEvent\.key(?:Down|Up|Press)\(|\.keyboard\(|\.tab\(|keyboard\.press\(|\.press\(\s*["'`]|new KeyboardEvent\(/,
+  semantics:
+    /\b(?:get|getAll|query|queryAll|find|findAll)ByRole\(|toHaveAccessible(?:Name|Description)\(|toHaveRole\(|["'`]role["'`]|aria-(?:activedescendant|busy|checked|controls|current|describedby|disabled|expanded|haspopup|hidden|invalid|label|labelledby|live|modal|multiselectable|orientation|pressed|readonly|required|selected|valuemax|valuemin|valuenow|valuetext)\b/,
+  rtl: /["'`=]rtl\b/,
+}
+
+// `@/banban-components/<Name>` wrappers whose kebab name differs from the id.
+const wrapperAliases = {
+  "catalog-components-showcase": "catalog-components",
+  "catalog-divider": "divider",
+  "onboarding-step-list-item": "onboarding-step",
+}
+
+export function collectAccessibilityStatus(registry) {
+  const components = Object.fromEntries(
+    Object.keys(registry.components)
+      .sort()
+      .map((id) => [id, Object.fromEntries(accessibilityCheckKinds.map((kind) => [kind, []]))])
+  )
+  const add = (id, kind, file, test) => {
+    const list = components[id][kind]
+    if (!list.some((entry) => entry.file === file && entry.test === test)) {
+      list.push({ file, test })
+    }
+  }
+
+  const moduleOwners = new Map()
+  for (const [id, component] of Object.entries(registry.components)) {
+    for (const file of component.files ?? []) {
+      const base = path.basename(file.source).replace(/\.(?:tsx?|css)$/, "")
+      if (!moduleOwners.has(base)) moduleOwners.set(base, id)
+    }
+  }
+  const exportNames = (id) => {
+    const component = registry.components[id]
+    return [
+      ...new Set([
+        ...(component.parts ?? []),
+        ...(component.supportedExports ?? []).flatMap((module) => module.values),
+      ]),
+    ].filter((name) => /^[A-Z]/.test(name))
+  }
+
+  // Unit tests: a case counts for a component when its file imports the
+  // component, the case renders or calls one of its exports, and the component
+  // is the subject: the file is named after it, or the case or its describe
+  // block names it. A test that only uses a Button inside something else does
+  // not count for Button.
+  for (const file of listFiles(unitTestRoot, /\.test\.tsx?$/)) {
+    const source = readSource(file)
+    const imported = [
+      ...[...source.matchAll(/from ["']@\/components\/ui\/([a-z0-9-]+)["']/g)].map((match) =>
+        moduleOwners.get(match[1])
+      ),
+      ...[...source.matchAll(/from ["']@\/banban-components\/([A-Za-z]+)["']/g)].map((match) => {
+        const name = kebab(match[1])
+        return wrapperAliases[name] ?? name
+      }),
+    ]
+    const ids = [...new Set(imported)].filter((id) => id && components[id])
+
+    for (const testCase of splitTestCases(source)) {
+      for (const id of ids) {
+        const uses = exportNames(id).some((name) =>
+          new RegExp(`<${name}[\\s>/.]|\\b${name}\\(`).test(testCase.body)
+        )
+        if (!uses || !isSubject(id, file, testCase)) continue
+        for (const kind of accessibilityCheckKinds) {
+          if (patterns[kind].test(testCase.body)) add(id, kind, file, testCase.title)
+        }
+      }
+    }
+  }
+
+  // Browser tests: a case counts for the component page it opens, directly or
+  // through its describe block's beforeEach.
+  for (const file of listFiles(e2eRoot, /\.spec\.ts$/)) {
+    if (file === accessibilitySweepSpec) continue
+    const source = readSource(file)
+    for (const testCase of splitTestCases(source)) {
+      const ids = new Set([...pageIds(testCase.body), ...testCase.inheritedPages])
+      for (const id of ids) {
+        if (!components[id] || !isSubject(id, file, testCase)) continue
+        for (const kind of accessibilityCheckKinds) {
+          if (patterns[kind].test(testCase.body)) add(id, kind, file, testCase.title)
+        }
+      }
+    }
+  }
+
+  for (const checks of Object.values(components)) {
+    for (const list of Object.values(checks)) {
+      list.sort((a, b) => a.file.localeCompare(b.file) || a.test.localeCompare(b.test))
+    }
+  }
+
+  return {
+    description:
+      "Generated by scripts/accessibility-status.mjs from the test suite. Do not edit by hand; run `npm run a11y:status`.",
+    sweep: accessibilitySweepSpec,
+    components,
+  }
+}
+
+function isSubject(id, file, testCase) {
+  const base = path.basename(file).replace(/\.(?:test|spec)\.tsx?$/, "")
+  const fileNames = [
+    id,
+    ...Object.entries(wrapperAliases)
+      .filter(([, target]) => target === id)
+      .map(([name]) => name),
+  ]
+  if (fileNames.some((name) => base === name || base.startsWith(`${name}-`))) {
+    return true
+  }
+  const phrase = id.replaceAll("-", " ")
+  const text = `${testCase.describe} ${testCase.title}`
+    .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
+    .toLowerCase()
+    .replace(/[-_]/g, " ")
+  return new RegExp(`\\b${phrase}s?\\b`).test(text)
+}
+
+function splitTestCases(source) {
+  const marker =
+    /\n[ \t]*(?:(?:it|test)(?:\.only)?\(\s*(["'`])((?:(?!\1)[^\\]|\\.)*)\1|(?:test\.)?describe\(\s*(["'`])((?:(?!\3)[^\\]|\\.)*)\3|(?:test\.)?beforeEach\()/g
+  const hits = [...source.matchAll(marker)]
+  const cases = []
+  let describe = ""
+  let inheritedPages = []
+
+  hits.forEach((hit, index) => {
+    const end = index + 1 < hits.length ? hits[index + 1].index : source.length
+    const body = source.slice(hit.index, end)
+    if (hit[4] !== undefined) {
+      describe = hit[4]
+      inheritedPages = []
+      return
+    }
+    if (hit[2] === undefined) {
+      inheritedPages = pageIds(body)
+      return
+    }
+    cases.push({ body, describe, inheritedPages, title: hit[2] })
+  })
+
+  return cases
+}
+
+function pageIds(source) {
+  return [...source.matchAll(/goto\(\s*[`"'](?:\/)?(?:\?[^#`"']*)?#([a-z0-9-]+)/g)].map(
+    (match) => match[1]
+  )
+}
+
+function listFiles(root, pattern) {
+  return fs
+    .readdirSync(path.join(repoRoot, root), { recursive: true })
+    .map((entry) => String(entry).replaceAll("\\", "/"))
+    .filter((entry) => pattern.test(entry))
+    .sort()
+    .map((entry) => `${root}/${entry}`)
+}
+
+function readSource(file) {
+  return fs.readFileSync(path.join(repoRoot, file), "utf8").replace(/\r\n/g, "\n")
+}
+
+function kebab(name) {
+  return name.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase()
+}
+
+export function serializeAccessibilityStatus(status) {
+  return `${JSON.stringify(status, null, 2)}\n`
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const args = process.argv.slice(2)
+  if (args.some((arg) => arg !== "--check" && arg !== "--write")) {
+    throw new Error("Usage: accessibility-status.mjs [--check | --write]")
+  }
+  const registry = JSON.parse(
+    fs.readFileSync(path.join(repoRoot, "registry", "index.json"), "utf8")
+  )
+  const next = serializeAccessibilityStatus(collectAccessibilityStatus(registry))
+
+  if (args.includes("--write")) {
+    fs.writeFileSync(accessibilityStatusPath, next, "utf8")
+    console.log("Wrote registry/accessibility-status.json.")
+  } else {
+    const current = fs.existsSync(accessibilityStatusPath)
+      ? fs.readFileSync(accessibilityStatusPath, "utf8").replace(/\r\n/g, "\n")
+      : ""
+    if (current !== next) {
+      console.error(
+        "registry/accessibility-status.json is out of date with the tests. Run `npm run a11y:status`."
+      )
+      process.exit(1)
+    }
+    console.log("registry/accessibility-status.json matches the test suite.")
+  }
+}

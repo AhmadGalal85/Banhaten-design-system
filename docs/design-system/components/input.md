@@ -109,6 +109,20 @@ Input consumes Banhaten field, control, typography, spacing, border, radius, con
 
 Input uses logical start/end slots and `text-start`. Labels, values, add-ons, tags, and helper text use `dir="auto"` where string copy is rendered.
 
+<!-- accessibility-status:start -->
+## Accessibility status
+
+Generated from the test suite by `npm run a11y:status`. A check reads Tested only when a test case backs it.
+
+| Check | Status | Evidence |
+| --- | --- | --- |
+| Automated scan | Passes in CI | axe-core scans the component's playground page on every run in `playground/e2e/component-quality.spec.ts`. |
+| Keyboard | Tested, 1 test | `playground/src/test/input-actions.test.tsx` (1) |
+| Roles, names and states | Tested, 11 tests | `playground/e2e/input-required.spec.ts` (1), `playground/src/test/component-smoke.test.tsx` (2), `playground/src/test/input-actions.test.tsx` (5), `playground/src/test/input-inset.test.tsx` (1), `playground/src/test/input-label-info.test.tsx` (1), `playground/src/test/input-required.test.tsx` (1) |
+| Right to left | Passes in CI | `playground/e2e/component-quality.spec.ts` renders the page right to left at 324px and checks the direction and overflow. Plus `playground/src/test/input-actions.test.tsx` (1). |
+| Screen reader | Not tested | No manual pass with NVDA, JAWS or VoiceOver is recorded yet. |
+<!-- accessibility-status:end -->
+
 ## Accessibility
 
 Connect labels and helper/error text through the component props when possible. `isRequired` communicates the required state to assistive technology without changing form-submission behavior; use native `required` when the browser should enforce the constraint. Use `state="error"` with visible error copy instead of relying only on red borders.

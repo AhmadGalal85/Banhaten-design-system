@@ -4,6 +4,9 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
+  accessibilityStatusBlock,
+  accessibilityStatusEnd,
+  accessibilityStatusStart,
   componentStatusBlock,
   componentStatusEnd,
   componentStatusStart,
@@ -34,6 +37,9 @@ const docAliases = {
 };
 
 const registry = JSON.parse(fs.readFileSync(registryPath, "utf8"));
+const accessibilityStatus = JSON.parse(
+  fs.readFileSync(path.join(repoRoot, "registry", "accessibility-status.json"), "utf8")
+);
 const changes = [];
 
 for (const [componentId, component] of Object.entries(registry.components)) {
@@ -55,6 +61,10 @@ for (const [componentId, component] of Object.entries(registry.components)) {
   next = upsertComponentStatus(next, componentStatusBlock(component));
   next = upsertUsageGuidance(next, usageGuidanceBlock(component));
   next = upsertKeyboard(next, keyboardBlock(component));
+  next = upsertAccessibilityStatus(
+    next,
+    accessibilityStatusBlock(accessibilityStatus.components[componentId])
+  );
   next = upsertRegistryContract(next, registryContractBlock(component));
   next = normalizeSupportedExportSummary(next, component);
 
@@ -139,6 +149,24 @@ function upsertKeyboard(source, block) {
     throw new Error("Malformed generated keyboard block");
   }
   if (!block) return source;
+
+  const accessibility = source.search(/^## Accessibility\s*$/m);
+  if (accessibility === -1) return `${source}\n\n${block}`;
+  return `${source.slice(0, accessibility)}${block}\n\n${source.slice(accessibility)}`;
+}
+
+// The Accessibility status block sits right before the hand-written
+// Accessibility section, after the Keyboard table when there is one.
+function upsertAccessibilityStatus(source, block) {
+  const start = source.indexOf(accessibilityStatusStart);
+  const end = source.indexOf(accessibilityStatusEnd, start);
+
+  if (start !== -1 && end !== -1) {
+    return `${source.slice(0, start)}${block}${source.slice(end + accessibilityStatusEnd.length)}`;
+  }
+  if (start !== -1 || end !== -1) {
+    throw new Error("Malformed generated accessibility status block");
+  }
 
   const accessibility = source.search(/^## Accessibility\s*$/m);
   if (accessibility === -1) return `${source}\n\n${block}`;

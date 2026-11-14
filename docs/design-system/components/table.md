@@ -437,6 +437,20 @@ const filters = [
 
 Direction does not choose language. Pass `pagination.messages` to localize Pagination controls and accessible names, and pass `labels.resultsSummary` to format the measured DataTable range and total. An explicit `pagination.ariaLabel` overrides the message catalog's navigation label.
 
+<!-- accessibility-status:start -->
+## Accessibility status
+
+Generated from the test suite by `npm run a11y:status`. A check reads Tested only when a test case backs it.
+
+| Check | Status | Evidence |
+| --- | --- | --- |
+| Automated scan | Passes in CI | axe-core scans the component's playground page on every run in `playground/e2e/component-quality.spec.ts`. |
+| Keyboard | Not tested | No component test presses keys yet. |
+| Roles, names and states | Tested, 11 tests | `playground/e2e/components.spec.ts` (1), `playground/e2e/data-table-pagination.spec.ts` (2), `playground/e2e/table-avatar-direction.spec.ts` (1), `playground/e2e/table-cell-fallback.spec.ts` (1), `playground/src/test/data-table-pagination.test.tsx` (1), `playground/src/test/table-caption.test.tsx` (3), `playground/src/test/table-cell-fallback.test.tsx` (2) |
+| Right to left | Passes in CI | `playground/e2e/component-quality.spec.ts` renders the page right to left at 324px and checks the direction and overflow. Plus `playground/e2e/components.spec.ts` (2), `playground/e2e/data-table-pagination.spec.ts` (1), `playground/e2e/table-avatar-direction.spec.ts` (1), `playground/src/test/table-direction.test.tsx` (1). |
+| Screen reader | Not tested | No manual pass with NVDA, JAWS or VoiceOver is recorded yet. |
+<!-- accessibility-status:end -->
+
 ## Accessibility
 
 - Preserve native controls for checkbox, toggle, buttons, and menu triggers.

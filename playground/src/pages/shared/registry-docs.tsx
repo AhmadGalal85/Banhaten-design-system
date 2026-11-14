@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { KbdShortcut } from "@/components/ui/kbd"
 
+import accessibilityStatusIndex from "../../../../registry/accessibility-status.json"
 import registryIndex from "../../../../registry/index.json"
 import componentContract from "../../../../registry/component-contract.json"
 import {
@@ -100,6 +101,7 @@ type RegistryIndex = {
 type RegistryDocsSectionKey =
   | "guidance"
   | "keyboard"
+  | "accessibility"
   | "preview"
   | "installation"
   | "usage"
@@ -283,6 +285,10 @@ export function RegistryComponentDocs({
 
       {!omittedSections.has("keyboard") && (
         <RegistryKeyboardSection componentId={componentId} />
+      )}
+
+      {!omittedSections.has("accessibility") && (
+        <RegistryAccessibilityStatusSection componentId={componentId} />
       )}
 
       {!omittedSections.has("api") && (
@@ -603,6 +609,171 @@ export function hasRegistryKeyboard(componentId: string) {
  * The contract's keyboard table: every key the component responds to, with
  * the arrow keys described in reading order for RTL.
  */
+type AccessibilityTestCase = { file: string; test: string }
+
+type AccessibilityStatus = Record<
+  "keyboard" | "rtl" | "semantics",
+  AccessibilityTestCase[]
+>
+
+type AccessibilityStatusRow = {
+  check: string
+  evidence: React.ReactNode
+  key: string
+  passes: boolean
+  status: string
+}
+
+const accessibilityStatus = accessibilityStatusIndex as {
+  components: Record<string, AccessibilityStatus>
+  sweep: string
+}
+
+export function hasRegistryAccessibilityStatus(componentId: string) {
+  return Boolean(accessibilityStatus.components[componentId])
+}
+
+/**
+ * Mirrors accessibilityStatusRows in scripts/component-doc-contract.mjs, which
+ * writes the same table into the markdown page.
+ */
+function getAccessibilityStatusRows(status: AccessibilityStatus): AccessibilityStatusRow[] {
+  const sweep = accessibilityStatus.sweep
+  const files = (entries: AccessibilityTestCase[]) => {
+    const counts = new Map<string, AccessibilityTestCase[]>()
+    for (const entry of entries) {
+      counts.set(entry.file, [...(counts.get(entry.file) ?? []), entry])
+    }
+    return (
+      <div className="grid gap-1">
+        {[...counts].map(([file, cases]) => (
+          <details key={file}>
+            <summary className="cursor-pointer">
+              <code className="text-xs">{file.split("/").pop()}</code> ({cases.length})
+            </summary>
+            <ul className="mt-1 mb-2 grid list-disc gap-1 ps-5 text-xs leading-5">
+              {cases.map((entry) => (
+                <li key={entry.test}>{entry.test}</li>
+              ))}
+            </ul>
+          </details>
+        ))}
+      </div>
+    )
+  }
+  const tested = (entries: AccessibilityTestCase[], untested: string) =>
+    entries.length > 0
+      ? {
+          evidence: files(entries),
+          passes: true,
+          status: `Tested, ${entries.length} ${entries.length === 1 ? "test" : "tests"}`,
+        }
+      : { evidence: untested, passes: false, status: "Not tested" }
+
+  return [
+    {
+      check: "Automated scan",
+      evidence: (
+        <>
+          axe-core scans the component's playground page on every run in{" "}
+          <code className="text-xs">{sweep}</code>.
+        </>
+      ),
+      key: "automated",
+      passes: true,
+      status: "Passes in CI",
+    },
+    {
+      check: "Keyboard",
+      key: "keyboard",
+      ...tested(status.keyboard, "No component test presses keys yet."),
+    },
+    {
+      check: "Roles, names and states",
+      key: "semantics",
+      ...tested(
+        status.semantics,
+        "No component test checks roles, accessible names or ARIA states yet."
+      ),
+    },
+    {
+      check: "Right to left",
+      evidence: (
+        <div className="grid gap-2">
+          <span>
+            <code className="text-xs">{sweep}</code> renders the page right to left
+            at 324px and checks the direction and overflow.
+          </span>
+          {status.rtl.length > 0 && files(status.rtl)}
+        </div>
+      ),
+      key: "rtl",
+      passes: true,
+      status: "Passes in CI",
+    },
+    {
+      check: "Screen reader",
+      evidence: "No manual pass with NVDA, JAWS or VoiceOver is recorded yet.",
+      key: "screen-reader",
+      passes: false,
+      status: "Not tested",
+    },
+  ]
+}
+
+function RegistryAccessibilityStatusSection({ componentId }: { componentId: string }) {
+  const status = accessibilityStatus.components[componentId]
+
+  if (!status) {
+    return null
+  }
+
+  const title = getComponentTitle(componentId)
+
+  return (
+    <DocsSection
+      id={`${componentId}-accessibility-status`}
+      title="Accessibility status"
+      description={`What the test suite proves for ${title}. Generated from the tests, so a check reads Tested only when a test case backs it. Open a file to see its test names.`}
+    >
+      <div data-accessibility-status={componentId}>
+        <DocsDataTable
+          ariaLabel={`${title} accessibility status`}
+          columns={[
+            {
+              id: "check",
+              header: "Check",
+              cellClassName: "whitespace-nowrap font-medium",
+              render: (row: AccessibilityStatusRow) => row.check,
+            },
+            {
+              id: "status",
+              header: "Status",
+              cellClassName: "whitespace-nowrap",
+              render: (row: AccessibilityStatusRow) => (
+                <span data-accessibility-check={row.key} data-accessibility-passes={row.passes}>
+                  <Badge color={row.passes ? "green" : "neutral"} type={row.passes ? "dot" : undefined}>
+                    {row.status}
+                  </Badge>
+                </span>
+              ),
+            },
+            {
+              id: "evidence",
+              header: "Evidence",
+              cellClassName: "leading-6 text-muted-foreground",
+              render: (row: AccessibilityStatusRow) => row.evidence,
+            },
+          ]}
+          getRowKey={(row) => row.key}
+          minWidth="720px"
+          rows={getAccessibilityStatusRows(status)}
+        />
+      </div>
+    </DocsSection>
+  )
+}
+
 function RegistryKeyboardSection({ componentId }: { componentId: string }) {
   const rows = getRegistryComponent(componentId)?.keyboard ?? []
 
@@ -688,6 +859,9 @@ function getDocsNavItems(componentId: string): DocsAnchorNavItem[] {
     { label: "Composition", href: `#${componentId}-composition` },
     ...(hasRegistryKeyboard(componentId)
       ? [{ label: "Keyboard", href: `#${componentId}-keyboard` }]
+      : []),
+    ...(hasRegistryAccessibilityStatus(componentId)
+      ? [{ label: "Accessibility", href: `#${componentId}-accessibility-status` }]
       : []),
     { label: "API Reference", href: `#${componentId}-api` },
     { label: "RTL", href: `#${componentId}-rtl-api` },

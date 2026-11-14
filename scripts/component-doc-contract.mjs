@@ -19,6 +19,10 @@ export const lifecycleLabels = {
 }
 /** The Banhaten Design system 3.0 library file every `figma` link points into. */
 export const figmaLibraryFileKey = "LVAWtr5A5oEcAvsBmk6vdt"
+export const accessibilityStatusStart = "<!-- accessibility-status:start -->"
+export const accessibilityStatusEnd = "<!-- accessibility-status:end -->"
+/** Runs axe-core on every component page, and the RTL/324px sweep, in CI. */
+export const accessibilitySweepSpec = "playground/e2e/component-quality.spec.ts"
 export const keyboardStart = "<!-- keyboard:start -->"
 export const keyboardEnd = "<!-- keyboard:end -->"
 export const usageGuidanceStart = "<!-- usage-guidance:start -->"
@@ -113,6 +117,83 @@ export function keyboardBlock(component) {
     ...rows.map(line),
     keyboardEnd,
   ].join("\n")
+}
+
+/**
+ * The "Accessibility status" table: what the test suite proves for this
+ * component, generated from registry/accessibility-status.json. A row says
+ * Tested only when a test case backs it.
+ */
+export function accessibilityStatusBlock(status) {
+  const rows = accessibilityStatusRows(status).map(
+    (row) => `| ${row.check} | ${row.status} | ${escapeTableCell(row.evidence)} |`
+  )
+  return [
+    accessibilityStatusStart,
+    "## Accessibility status",
+    "",
+    "Generated from the test suite by `npm run a11y:status`. A check reads Tested only when a test case backs it.",
+    "",
+    "| Check | Status | Evidence |",
+    "| --- | --- | --- |",
+    ...rows,
+    accessibilityStatusEnd,
+  ].join("\n")
+}
+
+/**
+ * The rows of the Accessibility status table. `status` is one component's
+ * entry in registry/accessibility-status.json. The playground's
+ * RegistryAccessibilityStatus mirrors this wording; keep them in step.
+ */
+export function accessibilityStatusRows(status, sweep = accessibilitySweepSpec) {
+  const files = (entries) => {
+    const counts = new Map()
+    for (const entry of entries) counts.set(entry.file, (counts.get(entry.file) ?? 0) + 1)
+    return [...counts].map(([file, count]) => `\`${file}\` (${count})`).join(", ")
+  }
+  const tested = (entries, untested) =>
+    entries.length > 0
+      ? {
+          status: `Tested, ${entries.length} ${entries.length === 1 ? "test" : "tests"}`,
+          evidence: files(entries),
+        }
+      : { status: "Not tested", evidence: untested }
+  const rtlTests = status.rtl.length > 0 ? ` Plus ${files(status.rtl)}.` : ""
+
+  return [
+    {
+      check: "Automated scan",
+      key: "automated",
+      status: "Passes in CI",
+      evidence: `axe-core scans the component's playground page on every run in \`${sweep}\`.`,
+    },
+    {
+      check: "Keyboard",
+      key: "keyboard",
+      ...tested(status.keyboard, "No component test presses keys yet."),
+    },
+    {
+      check: "Roles, names and states",
+      key: "semantics",
+      ...tested(
+        status.semantics,
+        "No component test checks roles, accessible names or ARIA states yet."
+      ),
+    },
+    {
+      check: "Right to left",
+      key: "rtl",
+      status: "Passes in CI",
+      evidence: `\`${sweep}\` renders the page right to left at 324px and checks the direction and overflow.${rtlTests}`,
+    },
+    {
+      check: "Screen reader",
+      key: "screen-reader",
+      status: "Not tested",
+      evidence: "No manual pass with NVDA, JAWS or VoiceOver is recorded yet.",
+    },
+  ]
 }
 
 export function registryContractBlock(component) {

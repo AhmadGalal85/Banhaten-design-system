@@ -114,6 +114,20 @@ Do not hard-code Figma fallback values in component code. The current Figma fall
 
 If the design system later adds a dedicated `background.raised` token, the raised style can map to it. Until then, use the closest raised surface token such as `background.card`.
 
+<!-- accessibility-status:start -->
+## Accessibility status
+
+Generated from the test suite by `npm run a11y:status`. A check reads Tested only when a test case backs it.
+
+| Check | Status | Evidence |
+| --- | --- | --- |
+| Automated scan | Passes in CI | axe-core scans the component's playground page on every run in `playground/e2e/component-quality.spec.ts`. |
+| Keyboard | Not tested | No component test presses keys yet. |
+| Roles, names and states | Tested, 4 tests | `playground/e2e/breadcrumbs-direction.spec.ts` (1), `playground/e2e/page-header-breadcrumb-icons.spec.ts` (1), `playground/src/test/breadcrumbs-direction.test.tsx` (1), `playground/src/test/page-header-breadcrumb-icons.test.tsx` (1) |
+| Right to left | Passes in CI | `playground/e2e/component-quality.spec.ts` renders the page right to left at 324px and checks the direction and overflow. Plus `playground/e2e/breadcrumbs-direction.spec.ts` (1), `playground/e2e/page-header-breadcrumb-icons.spec.ts` (1), `playground/src/test/breadcrumbs-direction.test.tsx` (1). |
+| Screen reader | Not tested | No manual pass with NVDA, JAWS or VoiceOver is recorded yet. |
+<!-- accessibility-status:end -->
+
 ## Accessibility
 
 - Render the component as navigation, usually `<nav aria-label="Breadcrumb">`.

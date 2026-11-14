@@ -116,6 +116,20 @@ Generated from `keyboard` in the component's registry contract. Key names follow
 | Multiple select | `Backspace` | On a tags trigger, removes the last tag. |
 <!-- keyboard:end -->
 
+<!-- accessibility-status:start -->
+## Accessibility status
+
+Generated from the test suite by `npm run a11y:status`. A check reads Tested only when a test case backs it.
+
+| Check | Status | Evidence |
+| --- | --- | --- |
+| Automated scan | Passes in CI | axe-core scans the component's playground page on every run in `playground/e2e/component-quality.spec.ts`. |
+| Keyboard | Tested, 3 tests | `playground/src/test/select-multiple.test.tsx` (3) |
+| Roles, names and states | Tested, 16 tests | `playground/src/test/component-smoke.test.tsx` (2), `playground/src/test/select-accessible-name.test.tsx` (5), `playground/src/test/select-multiple.test.tsx` (9) |
+| Right to left | Passes in CI | `playground/e2e/component-quality.spec.ts` renders the page right to left at 324px and checks the direction and overflow. |
+| Screen reader | Not tested | No manual pass with NVDA, JAWS or VoiceOver is recorded yet. |
+<!-- accessibility-status:end -->
+
 ## Accessibility
 
 Radix provides listbox semantics, focus management, typeahead, selection state, and keyboard behavior. A multiple Select is a `role="combobox"` field that controls an `aria-multiselectable` listbox: Enter, Space or the arrow keys open it with focus on the first picked option, the arrow keys, Home and End move between options, Enter or Space toggles one, and Escape or Tab closes the menu and returns focus to the field. Each tag's remove button is a real button named by `tagRemoveLabel`, and Backspace on the field removes the last tag. Every Select needs a stable name that describes its purpose rather than its current value. Prefer a visible `label`; for a visually label-less control, pass `aria-label`, `aria-labelledby`, a text `label` with `hasLabel={false}`, or associate an external `<label>` through `triggerId`. Top-level ARIA naming props are forwarded to the trigger. `triggerProps` remains the advanced override path. Do not rely on `value` or `placeholder` as the control name. Use visible helper or error text for validation states.

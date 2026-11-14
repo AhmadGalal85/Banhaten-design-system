@@ -13,7 +13,7 @@ Anchor nav
 1. Base           the component with no options applied
 2. Anatomy        live-measured specs, mapped back to tokens
 3. Alternatives   every supported variation, one card each
-4. Installation / Usage / Composition / API / RTL / Live Variants
+4. Installation / Usage / Composition / Keyboard / Accessibility status / API / RTL / Live Variants
 ```
 
 Section 0 and sections 4 and below are generated from `registry/index.json` by
@@ -52,6 +52,35 @@ The markdown page gets a generated `## Keyboard` block before
 `<!-- keyboard:end -->`. `npm run docs:check` fails when that block is stale,
 and the docs-consistency e2e fails if a page drops a row. Menu, Select, Tabs,
 Modal, Command, Date Picker and Slider have tables so far.
+
+## Accessibility status
+
+Every component page gets an Accessibility status table, modeled on Carbon's
+testing-status table. It is generated from the test suite, not written by hand,
+so a check reads Tested only when a test case backs it.
+
+| Check | Where the status comes from |
+| --- | --- |
+| Automated scan | The axe-core sweep in `playground/e2e/component-quality.spec.ts` scans every component page in CI |
+| Keyboard | Component tests that press keys |
+| Roles, names and states | Component tests that query by role or assert accessible names or ARIA states |
+| Right to left | The same sweep renders every page right to left at 324px, plus component tests that render RTL |
+| Screen reader | Manual testing; none is recorded yet |
+
+`npm run a11y:status` (`scripts/accessibility-status.mjs`) reads the unit tests
+in `playground/src/test` and the browser tests in `playground/e2e`, and writes
+`registry/accessibility-status.json`. A test case counts for a component only
+when the component is its subject: the file is named after the component, or
+the test or its describe block names it, and the case renders the component
+(unit tests) or opens its page (browser tests). A test that only uses a Button
+inside something else does not count for Button.
+
+`npm run docs:check` fails when the JSON no longer matches the tests or a
+markdown block is stale, so run `npm run a11y:status` and
+`npm run docs:normalize` after adding tests. The playground shows the table
+before API Reference; the markdown page gets it between
+`<!-- accessibility-status:start -->` and `<!-- accessibility-status:end -->`,
+just before the hand-written `## Accessibility` section.
 
 ## Lifecycle and since
 

@@ -73,6 +73,20 @@ Checkbox consumes Banhaten control size, radius, component shadow, border, backg
 
 `CheckboxCard` and `CheckboxField` use logical start/end control placement. Labels and descriptions use tokenized body text and `dir="auto"` for mixed Arabic and English copy.
 
+<!-- accessibility-status:start -->
+## Accessibility status
+
+Generated from the test suite by `npm run a11y:status`. A check reads Tested only when a test case backs it.
+
+| Check | Status | Evidence |
+| --- | --- | --- |
+| Automated scan | Passes in CI | axe-core scans the component's playground page on every run in `playground/e2e/component-quality.spec.ts`. |
+| Keyboard | Not tested | No component test presses keys yet. |
+| Roles, names and states | Tested, 4 tests | `playground/e2e/checkbox-contrast.spec.ts` (1), `playground/src/test/close-button-checkbox-field.test.tsx` (3) |
+| Right to left | Passes in CI | `playground/e2e/component-quality.spec.ts` renders the page right to left at 324px and checks the direction and overflow. |
+| Screen reader | Not tested | No manual pass with NVDA, JAWS or VoiceOver is recorded yet. |
+<!-- accessibility-status:end -->
+
 ## Accessibility
 
 Use `CheckboxField`, a native label, or `aria-label` for standalone checkboxes. `CheckboxField` names the checkbox from its label and describes it with the description through `aria-describedby`. Prefer `CheckboxCard` when the selection target needs title and description text inside a bordered card.

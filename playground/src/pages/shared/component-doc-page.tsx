@@ -8,6 +8,7 @@ import {
   type DocsAnchorNavItem,
 } from "./docs"
 import {
+  hasRegistryAccessibilityStatus,
   hasRegistryKeyboard,
   RegistryComponentDocs,
   RegistryPageMeta,
@@ -84,6 +85,9 @@ export function ComponentDocPage({
     { label: "Composition", href: `#${componentId}-composition` },
     ...(hasRegistryKeyboard(componentId)
       ? [{ label: "Keyboard", href: `#${componentId}-keyboard` }]
+      : []),
+    ...(hasRegistryAccessibilityStatus(componentId)
+      ? [{ label: "Accessibility", href: `#${componentId}-accessibility-status` }]
       : []),
     { label: "API Reference", href: `#${componentId}-api` },
     { label: "RTL", href: `#${componentId}-rtl-api` },

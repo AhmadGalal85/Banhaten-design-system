@@ -122,6 +122,20 @@ Covered source files: `components/agent-input.tsx`, the internal `components/age
 - The editor, chips, palette, notices, and action row inherit direction and use logical spacing.
 - The add menu and slash palette open toward the logical start; Menu resolves keyboard direction through its own boundary.
 
+<!-- accessibility-status:start -->
+## Accessibility status
+
+Generated from the test suite by `npm run a11y:status`. A check reads Tested only when a test case backs it.
+
+| Check | Status | Evidence |
+| --- | --- | --- |
+| Automated scan | Passes in CI | axe-core scans the component's playground page on every run in `playground/e2e/component-quality.spec.ts`. |
+| Keyboard | Tested, 5 tests | `playground/src/test/ai/agent-input.test.tsx` (2), `playground/src/test/listbox-navigation.test.tsx` (3) |
+| Roles, names and states | Tested, 23 tests | `playground/src/test/ai/agent-input.test.tsx` (19), `playground/src/test/listbox-navigation.test.tsx` (4) |
+| Right to left | Passes in CI | `playground/e2e/component-quality.spec.ts` renders the page right to left at 324px and checks the direction and overflow. |
+| Screen reader | Not tested | No manual pass with NVDA, JAWS or VoiceOver is recorded yet. |
+<!-- accessibility-status:end -->
+
 ## Accessibility
 
 The editor is a native textarea labelled by the placeholder. Typing / opens a listbox of skills that the field drives through `aria-activedescendant`, `aria-controls`, `aria-autocomplete`, and `aria-haspopup`; arrow keys move the active option with wrapping and Enter or Tab inserts it. The palette shares its keyboard model with Autocomplete through the `use-listbox-navigation` hook. Chips expose remove buttons named after their item, the add menu is a Radix menu with roving focus, and a status region that stays mounted announces the `enhancing` label when a request starts. Notice dismiss buttons are named by `dismissLabel`. Notices are not live regions, so wrap one in `role="status"` yourself if its arrival needs announcing. Animations collapse to instant changes under `prefers-reduced-motion`.

@@ -104,6 +104,15 @@ test.describe("documentation consistency", () => {
         ).toBeVisible()
       }
 
+      // Accessibility status comes from registry/accessibility-status.json:
+      // automated scan, keyboard, roles and names, RTL, and screen reader.
+      await expect(
+        page.locator(
+          `[data-accessibility-status="${definition.id}"] [data-accessibility-check]`
+        ),
+        `${definition.id} is missing its Accessibility status rows`
+      ).toHaveCount(5)
+
       if (!pagesWithoutAnatomy.has(definition.id)) {
         const inspector = page.locator("[data-anatomy-inspector]").first()
         await expect(

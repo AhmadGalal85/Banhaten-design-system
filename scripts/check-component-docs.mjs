@@ -4,6 +4,7 @@ import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import {
+  accessibilityStatusBlock,
   componentStatusBlock,
   figmaLibraryFileKey,
   keyboardBlock,
@@ -30,6 +31,9 @@ const requiredSections = [
 ]
 
 const registry = JSON.parse(fs.readFileSync(registryPath, "utf8"))
+const accessibilityStatus = JSON.parse(
+  fs.readFileSync(path.join(repoRoot, "registry", "accessibility-status.json"), "utf8")
+)
 const componentIds = Object.keys(registry.components).sort()
 const docsIndex = fs.readFileSync(docsIndexPath, "utf8")
 const failures = []
@@ -80,6 +84,13 @@ for (const componentId of componentIds) {
 
   if (!docSource.includes(componentStatusBlock(component))) {
     failures.push(`${componentId}: ${relativeDocPath} status line is missing or stale`)
+  }
+
+  const status = accessibilityStatus.components[componentId]
+  if (!status) {
+    failures.push(`${componentId}: registry/accessibility-status.json has no entry; run npm run a11y:status`)
+  } else if (!docSource.includes(accessibilityStatusBlock(status))) {
+    failures.push(`${componentId}: ${relativeDocPath} Accessibility status section is missing or stale`)
   }
 
   const expectedKeyboard = keyboardBlock(component)

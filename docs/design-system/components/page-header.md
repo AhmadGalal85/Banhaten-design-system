@@ -114,6 +114,20 @@ The component consumes Banhaten semantic tokens and component aliases. Do not ha
 - Actions use Button's `secondary`, `density="default"` contract (`36px` high, resolving to `sm`); PageHeader owns only action-group placement and gap.
 - Tabs use the existing `underline`, `md`, `fullWidth` treatment by default. Full-width triggers keep equal shares while labels fit; both full and content-width modes preserve intrinsic label width and scroll horizontally when the row is narrower than its labels.
 
+<!-- accessibility-status:start -->
+## Accessibility status
+
+Generated from the test suite by `npm run a11y:status`. A check reads Tested only when a test case backs it.
+
+| Check | Status | Evidence |
+| --- | --- | --- |
+| Automated scan | Passes in CI | axe-core scans the component's playground page on every run in `playground/e2e/component-quality.spec.ts`. |
+| Keyboard | Tested, 1 test | `playground/e2e/page-header-actions.spec.ts` (1) |
+| Roles, names and states | Tested, 14 tests | `playground/e2e/page-header-actions.spec.ts` (1), `playground/e2e/page-header-breadcrumb-icons.spec.ts` (1), `playground/e2e/page-header-direction.spec.ts` (1), `playground/e2e/page-header-tabs-overflow.spec.ts` (1), `playground/src/test/component-smoke.test.tsx` (1), `playground/src/test/page-header-actions.test.tsx` (1), `playground/src/test/page-header-breadcrumb-icons.test.tsx` (1), `playground/src/test/page-header-comfortable.test.tsx` (5), `playground/src/test/page-header-direction.test.tsx` (1), `playground/src/test/page-header-tabs-overflow.test.tsx` (1) |
+| Right to left | Passes in CI | `playground/e2e/component-quality.spec.ts` renders the page right to left at 324px and checks the direction and overflow. Plus `playground/e2e/page-header-breadcrumb-icons.spec.ts` (1), `playground/e2e/page-header-direction.spec.ts` (1), `playground/src/test/page-header-direction.test.tsx` (1). |
+| Screen reader | Not tested | No manual pass with NVDA, JAWS or VoiceOver is recorded yet. |
+<!-- accessibility-status:end -->
+
 ## Accessibility
 
 - Breadcrumbs render as `<nav aria-label="Breadcrumb">` with an ordered list.

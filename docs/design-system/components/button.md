@@ -131,6 +131,20 @@ Button consumes semantic interaction, content, border, radius, typography, spaci
 - Use `data-icon="inline-start"` and `data-icon="inline-end"` to mark leading and trailing icons.
 - Use `data-rtl-flip="true"` only for directional icons that should mirror, such as arrows and chevrons.
 
+<!-- accessibility-status:start -->
+## Accessibility status
+
+Generated from the test suite by `npm run a11y:status`. A check reads Tested only when a test case backs it.
+
+| Check | Status | Evidence |
+| --- | --- | --- |
+| Automated scan | Passes in CI | axe-core scans the component's playground page on every run in `playground/e2e/component-quality.spec.ts`. |
+| Keyboard | Not tested | No component test presses keys yet. |
+| Roles, names and states | Tested, 5 tests | `playground/src/test/close-button-checkbox-field.test.tsx` (2), `playground/src/test/icon-geometry.test.tsx` (1), `playground/src/test/page-header-actions.test.tsx` (1), `playground/src/test/page-header-comfortable.test.tsx` (1) |
+| Right to left | Passes in CI | `playground/e2e/component-quality.spec.ts` renders the page right to left at 324px and checks the direction and overflow. |
+| Screen reader | Not tested | No manual pass with NVDA, JAWS or VoiceOver is recorded yet. |
+<!-- accessibility-status:end -->
+
 ## Accessibility
 
 - Use native `type`, `disabled`, and `aria-busy` attributes for behavior.
