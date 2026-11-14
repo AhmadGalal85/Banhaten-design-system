@@ -102,6 +102,26 @@ Open the live component page or run `npx banhaten docs avatar` to inspect source
 - `groupOverlap`: Uses logical -ms spacing so overlap reverses naturally in RTL.
 - `badgePlacement`: Status dots use logical end/bottom positioning; avatar actions use logical end/top positioning.
 
+<!-- recent-changes:start -->
+## Recent changes
+
+Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
+
+### Next release
+
+- **Changed:** **Avatar**:
+  - `shape="rounded"` follows the size: 6, 8 or 10px.
+  - Image avatars get a 1px `--bh-avatar-image-border` hairline.
+  - Groups overlap 6, 8 or 10px by size, and group counts are medium weight.
+- **Fixed:** AvatarStatus and AvatarAction follow their Avatar's size when `size` is omitted.
+
+### 0.11.0 (2026-11-12)
+
+- **Changed:** Avatar initials appear only from `md` (32px) up. At `2xs`, `xs` and `sm`, an `AvatarFallback` with text shows the user icon; the text stays available to screen readers. Fallbacks with your own elements are unchanged.
+- **Changed:** `AvatarFallback` shows two letters at most and one letter for Arabic text, and turns a name with a space into initials.
+- **Fixed:** `AvatarFallback` and `AvatarIcon` without their own `size` now follow the size of the `Avatar` around them. Before, they used the `xl` text and icon size at every avatar size.
+<!-- recent-changes:end -->
+
 <!-- registry-contract:start -->
 ## Registry Contract
 

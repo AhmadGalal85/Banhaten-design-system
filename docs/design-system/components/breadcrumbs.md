@@ -217,6 +217,26 @@ Covered source files: `components/expanded/breadcrumbs.css`, `components/expande
 
 The ordered trail inherits document direction and uses logical spacing. Each independently truncated label uses `dir="auto"`, preserving the identifying start of Latin content in an RTL trail (and Arabic content in an LTR trail) without changing item order, icon placement, or separator mirroring.
 
+<!-- recent-changes:start -->
+## Recent changes
+
+Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
+
+### Next release
+
+- **Changed:** **Breadcrumbs**: icon-only items are 20px with no hover fill, and raised trails are 44px tall.
+- **Changed:** **Breadcrumbs**: raised trails use a 4px gap, and links hover to `content/muted`.
+- **Migration:** Breadcrumbs `overflowLabel` is now for screen readers only.
+
+### 0.6.0 (2026-10-28)
+
+- **Added:** Breadcrumbs `size="sm"` for a 14/20 trail with a 12px separator, and the `--bh-breadcrumbs-current-content` token for the current item color. App Header sets it to its subtle location color.
+
+### 0.5.0 (2026-10-16)
+
+- **Fixed:** Breadcrumbs, keyboard shortcuts, Page Header, Tabs, and Table improve content direction, overflow handling, and pagination sizing.
+<!-- recent-changes:end -->
+
 <!-- registry-contract:start -->
 ## Registry Contract
 

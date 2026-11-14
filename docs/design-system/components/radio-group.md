@@ -93,6 +93,21 @@ Open the live component page or run `npx banhaten docs radio-group` to inspect s
 - `textDirection`: Group labels, item labels, descriptions, and error text use dir="auto" with tokenized body typography.
 - `semantics`: Uses native radio inputs with a shared group name, fieldset grouping, and label wrapping for platform keyboard and form behavior.
 
+<!-- recent-changes:start -->
+## Recent changes
+
+Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
+
+### Next release
+
+- **Changed:** **Radio**:
+  - Checked radios have no ring and take the hover fill.
+  - Invalid radios show the danger ring.
+  - The dot uses `--bh-bg-default`.
+  - The label-to-description gap is 4px, and trailing labels sit 12px from the control.
+- **Changed:** **Radio**: a 2px inside ring at 30% under its 1px brand border. **Toggle and Tag**: a 3px ring at 30%. **Slider thumb**: a 4px inside ring at 30%.
+<!-- recent-changes:end -->
+
 <!-- registry-contract:start -->
 ## Registry Contract
 

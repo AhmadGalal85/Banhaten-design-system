@@ -140,6 +140,20 @@ Generated from the test suite by `npm run a11y:status`. A check reads Tested onl
 
 The editor is a native textarea labelled by the placeholder. Typing / opens a listbox of skills that the field drives through `aria-activedescendant`, `aria-controls`, `aria-autocomplete`, and `aria-haspopup`; arrow keys move the active option with wrapping and Enter or Tab inserts it. The palette shares its keyboard model with Autocomplete through the `use-listbox-navigation` hook. Chips expose remove buttons named after their item, the add menu is a Radix menu with roving focus, and a status region that stays mounted announces the `enhancing` label when a request starts. Notice dismiss buttons are named by `dismissLabel`. Notices are not live regions, so wrap one in `role="status"` yourself if its arrival needs announcing. Animations collapse to instant changes under `prefers-reduced-motion`.
 
+<!-- recent-changes:start -->
+## Recent changes
+
+Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
+
+### Next release
+
+- **Added:** `AgentInput` takes `enhanceRing`. The sweeping accent ring around an enhancing prompt is now off by default, as in Figma.
+
+### 0.8.0 (2026-11-08)
+
+- **Added:** AgentInput `notices` slot with `AgentInputNotice` and `AgentInputNoticeLink`: strips that tuck under the composer's top edge, such as "Get notified when the agent replies" with a Notify button or "Reasoning XL is currently unavailable" with a Learn more link. `tone="muted"` or `"subtle"`, an optional trailing action, and a dismiss button. They match the Agent Input Notices section in the AI (from code) Figma page.
+<!-- recent-changes:end -->
+
 <!-- registry-contract:start -->
 ## Registry Contract
 

@@ -90,6 +90,12 @@ Open the live component page or run `npx banhaten docs toast` to inspect source 
 - `placement`: side="end" resolves to top-right in LTR and top-left in RTL; side="start" resolves to the opposite edge.
 - `textDirection`: Toast content inherits the Toaster direction and uses tokenized typography classes.
 
+<!-- recent-changes:start -->
+## Recent changes
+
+Generated from CHANGELOG.md by `npm run changes:build`. No changelog entry is about this component yet; see the [changelog](../../../CHANGELOG.md) for changes across the system.
+<!-- recent-changes:end -->
+
 <!-- registry-contract:start -->
 ## Registry Contract
 

@@ -136,6 +136,16 @@ Covered source files: `components/divider.tsx`.
 - `inheritsDirection`: false
 - `geometry`: Direction maps to component orientation, not document text direction.
 
+<!-- recent-changes:start -->
+## Recent changes
+
+Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
+
+### Next release
+
+- **Added:** `ContentDivider`.
+<!-- recent-changes:end -->
+
 <!-- registry-contract:start -->
 ## Registry Contract
 

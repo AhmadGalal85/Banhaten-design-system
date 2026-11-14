@@ -124,6 +124,16 @@ Generated from the test suite by `npm run a11y:status`. A check reads Tested onl
 
 Only override the root with `role="toolbar"` when the application also implements the complete [W3C Toolbar Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/): one Tab stop into the widget, managed arrow-key focus between controls, an accessible name, and orientation behavior. The role override alone does not add that keyboard model.
 
+<!-- recent-changes:start -->
+## Recent changes
+
+Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
+
+### 0.2.0 (2026-08-08)
+
+- **Changed:** Toolbar controls default to the shared 36px density; use `density="comfortable"` for the previous 40px toolbar height.
+<!-- recent-changes:end -->
+
 <!-- registry-contract:start -->
 ## Registry Contract
 

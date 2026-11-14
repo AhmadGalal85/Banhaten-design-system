@@ -81,6 +81,12 @@ Open the live component page or run `npx banhaten docs label` to inspect source 
 - `textDirection`: Label and optional text use dir="auto" so Arabic and English labels resolve naturally.
 - `spacing`: Uses logical inline spacing between label text, required marker, and optional text.
 
+<!-- recent-changes:start -->
+## Recent changes
+
+Generated from CHANGELOG.md by `npm run changes:build`. No changelog entry is about this component yet; see the [changelog](../../../CHANGELOG.md) for changes across the system.
+<!-- recent-changes:end -->
+
 <!-- registry-contract:start -->
 ## Registry Contract
 

@@ -92,6 +92,12 @@ Open the live component page or run `npx banhaten docs popover` to inspect sourc
 - `spacing`: Uses logical layout and Banhaten spacing tokens for headers, bodies, footers, arrows, and trigger gaps.
 - `textDirection`: Title and description slots use dir="auto" while product content can inherit the nearest direction.
 
+<!-- recent-changes:start -->
+## Recent changes
+
+Generated from CHANGELOG.md by `npm run changes:build`. No changelog entry is about this component yet; see the [changelog](../../../CHANGELOG.md) for changes across the system.
+<!-- recent-changes:end -->
+
 <!-- registry-contract:start -->
 ## Registry Contract
 

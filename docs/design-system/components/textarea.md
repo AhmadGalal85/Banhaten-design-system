@@ -84,6 +84,12 @@ Open the live component page or run `npx banhaten docs textarea` to inspect sour
 - `textAlignment`: Uses text-start and dir="auto" so Arabic and English content align naturally.
 - `spacing`: Uses inherited direction and flex order so labels, helper icons, and tag chips mirror without physical left/right rules.
 
+<!-- recent-changes:start -->
+## Recent changes
+
+Generated from CHANGELOG.md by `npm run changes:build`. No changelog entry is about this component yet; see the [changelog](../../../CHANGELOG.md) for changes across the system.
+<!-- recent-changes:end -->
+
 <!-- registry-contract:start -->
 ## Registry Contract
 

@@ -159,6 +159,20 @@ Open the live component page or run `npx banhaten docs modal` to inspect source 
 - `messages`: Direction does not select language. Modal and ConfirmModal accept explicit message catalogs plus direct label overrides.
 - `textDirection`: Title, description, checkbox label, confirm labels, and actions use dir="auto" for Arabic and English copy.
 
+<!-- recent-changes:start -->
+## Recent changes
+
+Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
+
+### Next release
+
+- **Added:** Modal:
+  - `ModalFeaturedIcon`, a 48px tinted icon in six tones.
+  - Headers take `layout`, set from `headerLayout`: `inline`, `stacked` or `centered`. The `icon` and `iconTone` props set the featured icon.
+  - Footers take `layout`, set from `footerLayout`: `basic`, `stretch`, `vertical` or `center`.
+- **Changed:** **Modal**: the header has 60px end padding, and `ModalActions` buttons are 10px apart.
+<!-- recent-changes:end -->
+
 <!-- registry-contract:start -->
 ## Registry Contract
 

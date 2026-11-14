@@ -1,0 +1,191 @@
+#!/usr/bin/env node
+
+// Builds registry/component-changes.json: every CHANGELOG.md entry about a
+// component, grouped by component. An entry belongs to a component when it
+// opens with that component's name (**Select**, `CommandItem`, "Avatar
+// initials ..."), or sits under a parent entry that does. Entries that open
+// with something else, such as "Every component ...", stay out, so a
+// component's history only lists changes that are about it. `--check` fails
+// when the file is out of date.
+
+import fs from "node:fs"
+import path from "node:path"
+import { fileURLToPath } from "node:url"
+
+const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
+export const componentChangesPath = path.join(repoRoot, "registry", "component-changes.json")
+
+// Names that open changelog entries but aren't exports or ids.
+const extraNames = {
+  "approval card": "approval-card",
+  calendar: "date-picker",
+  "date picker": "date-picker",
+  "date range picker": "date-picker",
+  "file upload": "file-upload",
+  "native select": "native-select",
+  "page header": "page-header",
+  "radio card": "radio-card",
+}
+
+export function parseChangelog(source) {
+  const releases = []
+  let release = null
+  let section = null
+  const stack = []
+
+  for (const line of source.replace(/\r\n/g, "\n").split("\n")) {
+    const heading = line.match(/^## (.+)$/)
+    if (heading) {
+      const [, name] = heading
+      const match = name.match(/^(\d+\.\d+\.\d+)(?:\s+-\s+(\d{4}-\d{2}-\d{2}))?$/)
+      release = {
+        version: name === "Unreleased" ? "unreleased" : match ? match[1] : name,
+        date: match?.[2] ?? null,
+        entries: [],
+      }
+      releases.push(release)
+      section = null
+      stack.length = 0
+      continue
+    }
+    const sub = line.match(/^### (.+)$/)
+    if (sub) {
+      section = sub[1].trim()
+      stack.length = 0
+      continue
+    }
+    const bullet = line.match(/^( *)- (.*)$/)
+    if (bullet && release && section) {
+      const depth = Math.floor(bullet[1].length / 2)
+      const node = { text: bullet[2].trim(), children: [] }
+      stack.length = depth
+      if (depth === 0) {
+        release.entries.push({ section, node })
+      } else if (stack[depth - 1]) {
+        stack[depth - 1].children.push(node)
+      }
+      stack[depth] = node
+      continue
+    }
+    // A wrapped continuation line belongs to the bullet above it.
+    if (line.trim() && stack.length > 0 && /^ +\S/.test(line) && !/^ *- /.test(line)) {
+      const last = stack[stack.length - 1]
+      if (last) last.text = `${last.text} ${line.trim()}`
+    }
+  }
+
+  return releases
+}
+
+export function buildNameIndex(registry) {
+  const names = new Map()
+  const add = (name, id) => {
+    const key = name.toLowerCase()
+    if (!names.has(key)) names.set(key, id)
+  }
+  for (const [id, component] of Object.entries(registry.components)) {
+    add(id.replaceAll("-", " "), id)
+    for (const part of component.parts ?? []) add(part, id)
+    for (const module of component.supportedExports ?? []) {
+      for (const value of module.values) if (/^[A-Z]/.test(value)) add(value, id)
+    }
+  }
+  for (const [name, id] of Object.entries(extraNames)) {
+    if (registry.components[id]) add(name, id)
+  }
+  return names
+}
+
+/** The component an entry opens with, or null. */
+export function entrySubject(text, names) {
+  const body = text.replace(/^(?:Figma|Code):\s*/i, "")
+  const marked = body.match(/^(?:\*\*([^*]+)\*\*|`([^`]+)`)/)
+  if (marked) {
+    const name = (marked[1] ?? marked[2]).replace(/[`*]/g, "").trim()
+    return names.get(name.toLowerCase()) ?? null
+  }
+  // Plain leading words: try the longest run of up to three words first,
+  // and only when it is capitalized like a component name.
+  const words = body.match(/^([A-Z][A-Za-z]*(?:[ -][A-Za-z]+){0,2})/)
+  if (!words) return null
+  const parts = words[1].split(/[ -]/)
+  for (let count = parts.length; count > 0; count -= 1) {
+    const candidate = parts.slice(0, count).join(" ").replace(/'s$/, "")
+    const id = names.get(candidate.toLowerCase())
+    if (id) return id
+  }
+  return null
+}
+
+export function collectComponentChanges(registry, changelog) {
+  const names = buildNameIndex(registry)
+  const components = Object.fromEntries(
+    Object.keys(registry.components)
+      .sort()
+      .map((id) => [id, []])
+  )
+
+  const visit = (node, release, section, inherited) => {
+    const subject = entrySubject(node.text, names)
+    if (subject && subject !== inherited) {
+      components[subject].push({
+        version: release.version,
+        date: release.date,
+        type: section,
+        text: node.text,
+        details: flatten(node.children),
+      })
+      return
+    }
+    if (subject) return
+    for (const child of node.children) visit(child, release, section, inherited)
+  }
+
+  for (const release of parseChangelog(changelog)) {
+    for (const { section, node } of release.entries) {
+      visit(node, release, section, null)
+    }
+  }
+
+  return {
+    description:
+      "Generated by scripts/component-changes.mjs from CHANGELOG.md. Do not edit by hand; run `npm run changes:build`.",
+    components,
+  }
+}
+
+function flatten(children) {
+  return children.flatMap((child) => [child.text, ...flatten(child.children)])
+}
+
+export function serializeComponentChanges(changes) {
+  return `${JSON.stringify(changes, null, 2)}\n`
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const args = process.argv.slice(2)
+  if (args.some((arg) => arg !== "--check" && arg !== "--write")) {
+    throw new Error("Usage: component-changes.mjs [--check | --write]")
+  }
+  const registry = JSON.parse(
+    fs.readFileSync(path.join(repoRoot, "registry", "index.json"), "utf8")
+  )
+  const changelog = fs.readFileSync(path.join(repoRoot, "CHANGELOG.md"), "utf8")
+  const next = serializeComponentChanges(collectComponentChanges(registry, changelog))
+
+  if (args.includes("--write")) {
+    fs.writeFileSync(componentChangesPath, next, "utf8")
+    console.log("Wrote registry/component-changes.json.")
+  } else {
+    const current = fs.existsSync(componentChangesPath)
+      ? fs.readFileSync(componentChangesPath, "utf8").replace(/\r\n/g, "\n")
+      : ""
+    if (current !== next) {
+      console.error(
+        "registry/component-changes.json is out of date with CHANGELOG.md. Run `npm run changes:build`."
+      )
+      process.exit(1)
+    }
+    console.log("registry/component-changes.json matches CHANGELOG.md.")
+  }
+}

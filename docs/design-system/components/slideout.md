@@ -97,6 +97,20 @@ Covered source files: `components/expanded/slideout.css`, `components/expanded/S
 
 This component has no special RTL contract beyond inherited document direction and logical spacing.
 
+<!-- recent-changes:start -->
+## Recent changes
+
+Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
+
+### Next release
+
+- **Migration:** Slideout's secondary footer button is `soft`.
+
+### 0.3.0 (2026-08-21)
+
+- **Migration:** `Slideout` is an explicitly named presentational region. Use `Sheet` or `Modal` when the experience requires a portal, overlay, focus trap, Escape dismissal, and focus return.
+<!-- recent-changes:end -->
+
 <!-- registry-contract:start -->
 ## Registry Contract
 

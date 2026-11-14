@@ -91,6 +91,16 @@ Primary registry example: `examples/item-demo.tsx`.
 
 Open the live component page or run `npx banhaten docs item` to inspect source files, install command, and examples.
 
+<!-- recent-changes:start -->
+## Recent changes
+
+Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
+
+### 0.2.0 (2026-08-08)
+
+- **Added:** Item and Toggle Group primitives, inherited direction context, Arabic font installation, and named categorical chart tokens.
+<!-- recent-changes:end -->
+
 <!-- registry-contract:start -->
 ## Registry Contract
 

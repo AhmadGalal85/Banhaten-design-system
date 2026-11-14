@@ -140,6 +140,16 @@ Open the live component page or run `npx banhaten docs menu` to inspect source f
 - `directionalIconFlip`: Use data-rtl-flip="true" on chevrons and arrows that should mirror.
 - `textDirection`: Text slots use dir="auto" by default for Arabic and English labels.
 
+<!-- recent-changes:start -->
+## Recent changes
+
+Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
+
+### 0.6.0 (2026-10-28)
+
+- **Added:** Menu `MenuRadioGroup` and `MenuRadioItem` for menus that set one value, such as a display time zone: items are `menuitemradio` with `aria-checked`, the chosen one shows a trailing check, and choosing one calls the group's `onValueChange`. They also render in `MenuPreview`.
+<!-- recent-changes:end -->
+
 <!-- registry-contract:start -->
 ## Registry Contract
 

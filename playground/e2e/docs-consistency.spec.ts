@@ -16,6 +16,10 @@ const registryIndex = JSON.parse(
   >
 }
 
+const componentChanges = JSON.parse(
+  readFileSync(new URL("../../registry/component-changes.json", import.meta.url), "utf8")
+) as { components: Record<string, unknown[]> }
+
 /**
  * Every documentation page must expose the same shape: a When to use section,
  * a Base section, an Alternatives section, and a live-measured Anatomy
@@ -112,6 +116,17 @@ test.describe("documentation consistency", () => {
         ),
         `${definition.id} is missing its Accessibility status rows`
       ).toHaveCount(5)
+
+      // Recent changes come from registry/component-changes.json, newest first,
+      // capped at six entries.
+      const changes = page.locator(`[data-recent-changes="${definition.id}"]`)
+      await expect(
+        changes,
+        `${definition.id} is missing its Recent changes section`
+      ).toBeAttached()
+      await expect(changes.locator("[data-recent-change]")).toHaveCount(
+        Math.min(componentChanges.components[definition.id]?.length ?? 0, 6)
+      )
 
       if (!pagesWithoutAnatomy.has(definition.id)) {
         const inspector = page.locator("[data-anatomy-inspector]").first()

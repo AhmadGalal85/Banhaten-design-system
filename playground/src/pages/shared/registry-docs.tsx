@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button"
 import { KbdShortcut } from "@/components/ui/kbd"
 
 import accessibilityStatusIndex from "../../../../registry/accessibility-status.json"
+import componentChangesIndex from "../../../../registry/component-changes.json"
 import registryIndex from "../../../../registry/index.json"
 import componentContract from "../../../../registry/component-contract.json"
 import {
@@ -102,6 +103,7 @@ type RegistryDocsSectionKey =
   | "guidance"
   | "keyboard"
   | "accessibility"
+  | "changes"
   | "preview"
   | "installation"
   | "usage"
@@ -289,6 +291,10 @@ export function RegistryComponentDocs({
 
       {!omittedSections.has("accessibility") && (
         <RegistryAccessibilityStatusSection componentId={componentId} />
+      )}
+
+      {!omittedSections.has("changes") && (
+        <RegistryRecentChangesSection componentId={componentId} />
       )}
 
       {!omittedSections.has("api") && (
@@ -609,6 +615,138 @@ export function hasRegistryKeyboard(componentId: string) {
  * The contract's keyboard table: every key the component responds to, with
  * the arrow keys described in reading order for RTL.
  */
+type ComponentChange = {
+  date: string | null
+  details: string[]
+  text: string
+  type: string
+  version: string
+}
+
+const componentChanges = componentChangesIndex as {
+  components: Record<string, ComponentChange[]>
+}
+
+/** Matches recentChangesLimit in scripts/component-doc-contract.mjs. */
+const recentChangesLimit = 6
+
+const changeTypeColors: Record<string, "green" | "blue" | "amber" | "danger" | "neutral"> = {
+  Added: "green",
+  Changed: "blue",
+  Fixed: "amber",
+  Migration: "danger",
+}
+
+/** Renders the inline markdown changelog entries use: `code`, **bold** and [links](url). */
+function InlineMarkdown({ text }: { text: string }) {
+  const tokens = text.split(/(`[^`]+`|\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/g)
+  return (
+    <>
+      {tokens.map((token, index) => {
+        if (token.startsWith("`") && token.endsWith("`")) {
+          return (
+            <code className="text-xs" key={index}>
+              {token.slice(1, -1)}
+            </code>
+          )
+        }
+        if (token.startsWith("**") && token.endsWith("**")) {
+          return (
+            <strong className="font-medium text-foreground" key={index}>
+              {token.slice(2, -2)}
+            </strong>
+          )
+        }
+        const link = token.match(/^\[([^\]]+)\]\(([^)]+)\)$/)
+        if (link) {
+          return /^https?:/.test(link[2]) ? (
+            <a className="underline" href={link[2]} key={index} rel="noreferrer" target="_blank">
+              {link[1]}
+            </a>
+          ) : (
+            <React.Fragment key={index}>{link[1]}</React.Fragment>
+          )
+        }
+        return <React.Fragment key={index}>{token}</React.Fragment>
+      })}
+    </>
+  )
+}
+
+function changeReleaseLabel(change: ComponentChange) {
+  if (change.version === "unreleased") return "Next release"
+  return change.date ? `${change.version} · ${change.date}` : change.version
+}
+
+/**
+ * The component's latest CHANGELOG.md entries, newest first. The markdown
+ * page shows the same entries through recentChangesBlock.
+ */
+function RegistryRecentChangesSection({ componentId }: { componentId: string }) {
+  const changes = componentChanges.components[componentId] ?? []
+  const shown = changes.slice(0, recentChangesLimit)
+  const title = getComponentTitle(componentId)
+  const groups: { label: string; changes: ComponentChange[] }[] = []
+  for (const change of shown) {
+    const label = changeReleaseLabel(change)
+    const last = groups[groups.length - 1]
+    if (last?.label === label) last.changes.push(change)
+    else groups.push({ label, changes: [change] })
+  }
+
+  return (
+    <DocsSection
+      id={`${componentId}-changes`}
+      title="Recent changes"
+      description={
+        changes.length > shown.length
+          ? `The latest ${shown.length} of ${changes.length} CHANGELOG.md entries about ${title}, newest first.`
+          : `CHANGELOG.md entries about ${title}, newest first. Changes across the whole system live in CHANGELOG.md.`
+      }
+    >
+      <div className="grid gap-6" data-recent-changes={componentId}>
+        {groups.length === 0 && (
+          <p className="text-sm leading-6 text-muted-foreground">
+            No changelog entry is about {title} yet.
+          </p>
+        )}
+        {groups.map((group) => (
+          <div className="grid gap-3" key={group.label}>
+            <h3 className="text-sm font-semibold">{group.label}</h3>
+            <ul className="grid gap-3">
+              {group.changes.map((change) => (
+                <li
+                  className="grid gap-2 rounded-md border border-border bg-background p-4 text-sm leading-6 text-muted-foreground"
+                  data-recent-change={change.type}
+                  key={`${change.version}|${change.text}`}
+                >
+                  <span>
+                    <Badge color={changeTypeColors[change.type] ?? "neutral"}>
+                      {change.type}
+                    </Badge>
+                  </span>
+                  <span dir="auto">
+                    <InlineMarkdown text={change.text} />
+                  </span>
+                  {change.details.length > 0 && (
+                    <ul className="grid list-disc gap-1 ps-5">
+                      {change.details.map((detail) => (
+                        <li dir="auto" key={detail}>
+                          <InlineMarkdown text={detail} />
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </DocsSection>
+  )
+}
+
 type AccessibilityTestCase = { file: string; test: string }
 
 type AccessibilityStatus = Record<
@@ -863,6 +1001,7 @@ function getDocsNavItems(componentId: string): DocsAnchorNavItem[] {
     ...(hasRegistryAccessibilityStatus(componentId)
       ? [{ label: "Accessibility", href: `#${componentId}-accessibility-status` }]
       : []),
+    { label: "Changes", href: `#${componentId}-changes` },
     { label: "API Reference", href: `#${componentId}-api` },
     { label: "RTL", href: `#${componentId}-rtl-api` },
     { label: "Live Variants", href: `#${componentId}-matrix` },

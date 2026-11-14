@@ -117,6 +117,18 @@ Generated from the test suite by `npm run a11y:status`. A check reads Tested onl
 
 Keep native semantics, accessible names, keyboard reachability, focus-visible treatment, and status/error announcements intact when composing this component.
 
+<!-- recent-changes:start -->
+## Recent changes
+
+Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
+
+### Next release
+
+- **Changed:** **Timeline**:
+  - Default markers are a 16px ring in a 20px slot.
+  - Leading dates use a fixed 75px column (`--bh-timeline-leading-date-width`), so markers line up across items.
+<!-- recent-changes:end -->
+
 <!-- registry-contract:start -->
 ## Registry Contract
 

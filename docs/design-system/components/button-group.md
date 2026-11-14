@@ -133,6 +133,21 @@ Generated from the test suite by `npm run a11y:status`. A check reads Tested onl
 
 This component relies on `@radix-ui/react-slot` for its base accessibility behavior. Keep required labels, titles, descriptions, and focusable trigger/content relationships intact when composing it.
 
+<!-- recent-changes:start -->
+## Recent changes
+
+Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
+
+### Next release
+
+- **Changed:** **Button Group**: items fit their content (`itemWidth` now defaults to `"content"`), and the fill is `--bh-interactive-secondary-default`.
+- **Migration:** Button Group items and Social Buttons get narrower. Pass `itemWidth="fixed"` or a width class to keep the old widths.
+
+### 0.8.0 (2026-11-08)
+
+- **Fixed:** Button Group hides the dividers on both sides of the selected item.
+<!-- recent-changes:end -->
+
 <!-- registry-contract:start -->
 ## Registry Contract
 

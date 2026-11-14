@@ -91,6 +91,20 @@ Generated from the test suite by `npm run a11y:status`. A check reads Tested onl
 
 Keep native semantics, accessible names, keyboard reachability, focus-visible treatment, and status/error announcements intact when composing this component.
 
+<!-- recent-changes:start -->
+## Recent changes
+
+Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
+
+### Next release
+
+- **Added:** EmptyState takes `illustration`.
+- **Changed:** **Empty State**:
+  - 20px block padding with a 20px gap.
+  - Actions default to `size="sm"` with an 8px gap.
+- **Migration:** Empty State actions are 36px. Pass `size: "default"` to keep 40px buttons.
+<!-- recent-changes:end -->
+
 <!-- registry-contract:start -->
 ## Registry Contract
 

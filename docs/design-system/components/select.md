@@ -152,6 +152,27 @@ Open the live component page or run `npx banhaten docs select` to inspect source
 - `textAlignment`: Uses text-start and dir="auto" for values, labels, helper text, and menu item text.
 - `spacing`: Uses logical padding, start/end positioning, and inherited flex direction so trigger icons and selected checks mirror in RTL.
 
+<!-- recent-changes:start -->
+## Recent changes
+
+Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
+
+### Next release
+
+- **Added:** `Select` supports several values:
+  - `multiple`, or `triggerType` set to `"multi-select"` (a one-line summary) or `"tags"` (xs Tag chips with remove buttons).
+  - `values`, `defaultValues`, `onValuesChange`, `maxTags` (adds "+N" past the limit), `tagRemoveLabel` and `name`.
+  - The new `SelectMultiTrigger`.
+  - The menu stays open while you pick, the listbox is `aria-multiselectable`, and Backspace removes the last tag.
+  - Single-value Selects are unchanged.
+- **Changed:** **Select** triggers are as tall as Input: 32, 36 and 40px (`--bh-select-trigger-height-*`). They were 4px shorter.
+- **Changed:** **Select**:
+  - Menu items are 36px rows with a 32px highlight (`--bh-select-item-min-height`) and 20px icon media.
+  - All trigger icons dim when the trigger is disabled.
+- **Migration:** Select fields grow 4px.
+- **Migration:** Select and Autocomplete menu items grow 4px, and so do Field rows and the calendar.
+<!-- recent-changes:end -->
+
 <!-- registry-contract:start -->
 ## Registry Contract
 

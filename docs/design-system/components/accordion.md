@@ -99,6 +99,19 @@ Open the live component page or run `npx banhaten docs accordion` to inspect sou
 - `textAlignment`: Uses text-start and dir="auto" so Arabic and English copy align and punctuate naturally.
 - `spacing`: Uses gap and logical inherited direction rather than physical left/right spacing.
 
+<!-- recent-changes:start -->
+## Recent changes
+
+Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
+
+### Next release
+
+- **Added:** Accordion triggers take `icon` and `badge`, and `variant="boxed"` is an alias for `cards`.
+- **Changed:** **Accordion**'s default size has 68px rows, 20px padding on every side, 24px icons and a 17/28 semibold title. `sm` is 48px and `lg` 76px.
+- **Changed:** **Accordion**: the `cards` style uses a 10px radius, the default background and `component/default` elevation.
+- **Migration:** Accordion rows grow from 52 to 68px, and the default variant gains 20px side padding.
+<!-- recent-changes:end -->
+
 <!-- registry-contract:start -->
 ## Registry Contract
 

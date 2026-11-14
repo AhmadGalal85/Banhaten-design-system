@@ -153,6 +153,24 @@ Open the live component page or run `npx banhaten docs page-header` to inspect s
 
 The header layout inherits document direction and uses logical spacing. The title and description independently use `dir="auto"`, so Latin copy in an RTL header (and Arabic copy in an LTR header) keeps neutral punctuation at its content end while breadcrumbs, actions, metadata, and tabs retain the header direction. Horizontal tab overflow follows that inherited direction without changing or truncating label copy.
 
+<!-- recent-changes:start -->
+## Recent changes
+
+Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
+
+### 0.6.0 (2026-10-28)
+
+- **Added:** PageHeader `size="comfortable"` for the page heading inside an app shell whose header carries the breadcrumbs.
+  - No block padding; 8px between title and description, 24px between copy and actions, 12px between actions.
+  - 40px action Buttons with a 160px minimum width (176px for primary Buttons), and no icon or tabs unless passed.
+  - New tokens `--bh-page-header-comfortable-action-min-width` and `--bh-page-header-comfortable-primary-action-min-width`.
+  - `actions` also accepts your own nodes, `description` accepts inline content, and `children` add supporting content, such as a status badge, under the description.
+
+### 0.3.0 (2026-08-21)
+
+- **Changed:** Page Header accepts `headingLevel`; Timeline labels and captions accept React nodes; horizontal timelines are keyboard-scrollable and standalone `TimelineItem` semantics are now caller-controlled.
+<!-- recent-changes:end -->
+
 <!-- registry-contract:start -->
 ## Registry Contract
 

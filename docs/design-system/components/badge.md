@@ -91,6 +91,20 @@ Open the live component page or run `npx banhaten docs badge` to inspect source 
 - `textDirection`: Uses dir="auto" by default for short Arabic and English labels.
 - `legacyVariants`: The previous variant prop is still accepted as a compatibility shim.
 
+<!-- recent-changes:start -->
+## Recent changes
+
+Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
+
+### Next release
+
+- **Changed:** **Badge**: sm, xs and default icons are 12px with 2px label padding, and lg flags are 20px.
+
+### 0.6.0 (2026-10-28)
+
+- **Changed:** Badge draws its border inside the side padding, as the library's inside stroke does, so a badge is its label plus 8px (12px at `lg`) on each side. Each side padding subtracts the border width (1px, or `--bh-badge-outline-border-width` for `outline`); badges were 2px wider than the library, and outline badges 3px. Heights are unchanged.
+<!-- recent-changes:end -->
+
 <!-- registry-contract:start -->
 ## Registry Contract
 

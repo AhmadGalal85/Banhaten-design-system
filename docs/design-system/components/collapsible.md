@@ -95,6 +95,16 @@ Open the live component page or run `npx banhaten docs collapsible` to inspect s
 - `textAlignment`: Trigger and content use logical text alignment and inherit direction.
 - `spacing`: Icon and label spacing uses flex gap so it mirrors with document direction.
 
+<!-- recent-changes:start -->
+## Recent changes
+
+Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
+
+### 0.5.0 (2026-10-16)
+
+- **Added:** `CollapsiblePanel`, an unstyled Collapsible part that animates its height open and closed, and `asChild` support on `CollapsibleTrigger` for components with their own disclosure design.
+<!-- recent-changes:end -->
+
 <!-- registry-contract:start -->
 ## Registry Contract
 

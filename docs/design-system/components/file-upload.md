@@ -223,6 +223,19 @@ Covered source files: `components/expanded/fileUpload.css`, `components/expanded
 
 This component has no special RTL contract beyond inherited document direction and logical spacing.
 
+<!-- recent-changes:start -->
+## Recent changes
+
+Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
+
+### Next release
+
+- **Changed:** **FileUpload** rows are 72 and 56px tall with 32px action buttons, and their progress bar is the shared `Progress` with `tone="green"`.
+- **Changed:** **File Upload**:
+  - The dropzone is 172px tall and uses the secondary hover fill.
+  - Error rows are flat (`component/default` elevation) with a 24px danger "Try again" link.
+<!-- recent-changes:end -->
+
 <!-- registry-contract:start -->
 ## Registry Contract
 

@@ -135,6 +135,21 @@ Generated from the test suite by `npm run a11y:status`. A check reads Tested onl
 
 Keep native semantics, accessible names, keyboard reachability, focus-visible treatment, and status/error announcements intact when composing this component.
 
+<!-- recent-changes:start -->
+## Recent changes
+
+Generated from CHANGELOG.md by `npm run changes:build`. Showing the latest 6 of 7; the [changelog](../../../CHANGELOG.md) has the rest.
+
+### Next release
+
+- **Added:** `Calendar` and `RangeCalendar` mark today automatically (`showToday`, on by default; `today` to override it) and take `isDateDisabled`. Both work through `calendarProps` on the pickers too.
+- **Changed:** **Calendar** selected days and range ends use the brand color with inverse text (`--bh-date-day-selected-bg`, `-color`), and hovered days use the brand subtle fill. In the Gray theme the selected day was a lighter gray.
+- **Changed:** **RangeCalendar** fits its months: 496px for two months, 656px with presets, instead of scrolling inside a 240px box.
+- **Changed:** **Calendar**: the header is 36px. Date picker triggers inset their value 40px.
+- **Fixed:** Calendar arrow keys follow reading direction. In an RTL calendar, ArrowLeft moved to the previous day, which sits to the right. It now moves to the next day, and ArrowRight to the previous one. `getCalendarKeyboardTarget` takes an optional `direction`.
+- **Migration:** `RangeCalendar` no longer has a fixed width, so a `className` width now sets it.
+<!-- recent-changes:end -->
+
 <!-- registry-contract:start -->
 ## Registry Contract
 

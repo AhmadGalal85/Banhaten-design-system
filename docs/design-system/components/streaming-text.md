@@ -96,6 +96,12 @@ Generated from the test suite by `npm run a11y:status`. A check reads Tested onl
 
 The root exposes `aria-busy` while streaming and `data-state` for styling. The caret is decorative and hidden from assistive technology. Under `prefers-reduced-motion`, `useTypewriter` reveals the whole text at once and the caret does not blink.
 
+<!-- recent-changes:start -->
+## Recent changes
+
+Generated from CHANGELOG.md by `npm run changes:build`. No changelog entry is about this component yet; see the [changelog](../../../CHANGELOG.md) for changes across the system.
+<!-- recent-changes:end -->
+
 <!-- registry-contract:start -->
 ## Registry Contract
 

@@ -108,6 +108,16 @@ Open the live component page or run `npx banhaten docs autocomplete` to inspect 
 - `spacing`: Uses logical positioning, logical gaps, and inherited direction so the input, menu rows, checks, helper text, and selected tags mirror naturally.
 - `textDirection`: Labels, option text, helper text, and tag labels use dir="auto" through the composed primitives.
 
+<!-- recent-changes:start -->
+## Recent changes
+
+Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
+
+### 0.5.0 (2026-10-16)
+
+- **Changed:** Autocomplete moves the active option to the first enabled match when filtering removes the one that was active, instead of leaving no option active.
+<!-- recent-changes:end -->
+
 <!-- registry-contract:start -->
 ## Registry Contract
 

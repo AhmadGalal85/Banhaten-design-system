@@ -89,6 +89,7 @@ export function ComponentDocPage({
     ...(hasRegistryAccessibilityStatus(componentId)
       ? [{ label: "Accessibility", href: `#${componentId}-accessibility-status` }]
       : []),
+    { label: "Changes", href: `#${componentId}-changes` },
     { label: "API Reference", href: `#${componentId}-api` },
     { label: "RTL", href: `#${componentId}-rtl-api` },
   ]

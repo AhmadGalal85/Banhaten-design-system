@@ -82,6 +82,12 @@ Open the live component page or run `npx banhaten docs navigation-menu` to inspe
 - `inheritsDirection`: true
 - `spacing`: Triggers, links, and content use logical layout and inherited direction.
 
+<!-- recent-changes:start -->
+## Recent changes
+
+Generated from CHANGELOG.md by `npm run changes:build`. No changelog entry is about this component yet; see the [changelog](../../../CHANGELOG.md) for changes across the system.
+<!-- recent-changes:end -->
+
 <!-- registry-contract:start -->
 ## Registry Contract
 

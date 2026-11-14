@@ -13,7 +13,7 @@ Anchor nav
 1. Base           the component with no options applied
 2. Anatomy        live-measured specs, mapped back to tokens
 3. Alternatives   every supported variation, one card each
-4. Installation / Usage / Composition / Keyboard / Accessibility status / API / RTL / Live Variants
+4. Installation / Usage / Composition / Keyboard / Accessibility status / Recent changes / API / RTL / Live Variants
 ```
 
 Section 0 and sections 4 and below are generated from `registry/index.json` by
@@ -81,6 +81,24 @@ markdown block is stale, so run `npm run a11y:status` and
 before API Reference; the markdown page gets it between
 `<!-- accessibility-status:start -->` and `<!-- accessibility-status:end -->`,
 just before the hand-written `## Accessibility` section.
+
+## Recent changes
+
+Every component page lists its latest changelog entries, newest first, so
+readers see what moved without reading the whole CHANGELOG.md. They come from
+the changelog itself: `npm run changes:build` (`scripts/component-changes.mjs`)
+writes `registry/component-changes.json`, giving each component the entries
+that open with its name or one of its exports, such as **Select**,
+`CommandItem` or "Avatar initials ...", and the entries nested under them. An
+entry that opens with something else, such as "Every component ...", is left
+out, so the list only holds changes about the component.
+
+To get an entry onto a component's page, start it with the component's name.
+The playground and the markdown page show the latest six; the markdown block
+sits between `<!-- recent-changes:start -->` and `<!-- recent-changes:end -->`,
+right before the registry contract. `npm run docs:normalize` rebuilds the JSON
+and the blocks, and `npm run docs:check` fails when either is out of date with
+the changelog.
 
 ## Lifecycle and since
 

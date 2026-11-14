@@ -101,6 +101,16 @@ Open the live component page or run `npx banhaten docs sheet` to inspect source 
 - `textDirection`: Title and description use dir="auto" for Arabic and English copy.
 - `semantics`: Radix Dialog handles modal semantics, focus trapping, and dismissal.
 
+<!-- recent-changes:start -->
+## Recent changes
+
+Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
+
+### Next release
+
+- **Changed:** **Sheet**: `start` and `end` sheets float 8px from the edge with a 12px radius at 340, 400 and 500px wide.
+<!-- recent-changes:end -->
+
 <!-- registry-contract:start -->
 ## Registry Contract
 

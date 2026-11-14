@@ -85,6 +85,12 @@ Open the live component page or run `npx banhaten docs native-select` to inspect
 - `spacing`: Uses logical padding and inline-end chevron placement.
 - `textDirection`: Label and helper copy use dir="auto" through Label and helper text.
 
+<!-- recent-changes:start -->
+## Recent changes
+
+Generated from CHANGELOG.md by `npm run changes:build`. No changelog entry is about this component yet; see the [changelog](../../../CHANGELOG.md) for changes across the system.
+<!-- recent-changes:end -->
+
 <!-- registry-contract:start -->
 ## Registry Contract
 

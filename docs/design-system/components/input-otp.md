@@ -88,6 +88,12 @@ Open the live component page or run `npx banhaten docs input-otp` to inspect sou
 - `spacing`: Slot groups, separators, labels, and helper text use inherited direction plus Input spacing tokens.
 - `composition`: Each slot reuses the Banhaten Input surface and control typography instead of a separate field style.
 
+<!-- recent-changes:start -->
+## Recent changes
+
+Generated from CHANGELOG.md by `npm run changes:build`. No changelog entry is about this component yet; see the [changelog](../../../CHANGELOG.md) for changes across the system.
+<!-- recent-changes:end -->
+
 <!-- registry-contract:start -->
 ## Registry Contract
 

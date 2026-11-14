@@ -104,6 +104,12 @@ Open the live component page or run `npx banhaten docs alert-dialog` to inspect 
 - `spacing`: Header, body, and footer use logical layout and Banhaten spacing tokens so action order and copy mirror naturally.
 - `semantics`: Radix AlertDialog provides the modal alert role, focus trap, and safe cancellation behavior.
 
+<!-- recent-changes:start -->
+## Recent changes
+
+Generated from CHANGELOG.md by `npm run changes:build`. No changelog entry is about this component yet; see the [changelog](../../../CHANGELOG.md) for changes across the system.
+<!-- recent-changes:end -->
+
 <!-- registry-contract:start -->
 ## Registry Contract
 

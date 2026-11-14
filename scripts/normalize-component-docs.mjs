@@ -9,6 +9,9 @@ import {
   accessibilityStatusStart,
   componentStatusBlock,
   componentStatusEnd,
+  recentChangesBlock,
+  recentChangesEnd,
+  recentChangesStart,
   componentStatusStart,
   keyboardBlock,
   keyboardEnd,
@@ -40,6 +43,9 @@ const registry = JSON.parse(fs.readFileSync(registryPath, "utf8"));
 const accessibilityStatus = JSON.parse(
   fs.readFileSync(path.join(repoRoot, "registry", "accessibility-status.json"), "utf8")
 );
+const componentChanges = JSON.parse(
+  fs.readFileSync(path.join(repoRoot, "registry", "component-changes.json"), "utf8")
+);
 const changes = [];
 
 for (const [componentId, component] of Object.entries(registry.components)) {
@@ -65,6 +71,7 @@ for (const [componentId, component] of Object.entries(registry.components)) {
     next,
     accessibilityStatusBlock(accessibilityStatus.components[componentId])
   );
+  next = upsertRecentChanges(next, recentChangesBlock(componentChanges.components[componentId]));
   next = upsertRegistryContract(next, registryContractBlock(component));
   next = normalizeSupportedExportSummary(next, component);
 
@@ -100,6 +107,24 @@ function hasAnyHeading(source, headings) {
 
 function appendSection(source, heading, body) {
   return `${source}\n\n## ${heading}\n\n${body.trim()}`;
+}
+
+// Recent changes close the hand-written page, right before the generated
+// registry contract.
+function upsertRecentChanges(source, block) {
+  const start = source.indexOf(recentChangesStart);
+  const end = source.indexOf(recentChangesEnd, start);
+
+  if (start !== -1 && end !== -1) {
+    return `${source.slice(0, start)}${block}${source.slice(end + recentChangesEnd.length)}`;
+  }
+  if (start !== -1 || end !== -1) {
+    throw new Error("Malformed generated recent changes block");
+  }
+
+  const contract = source.indexOf(registryContractStart);
+  if (contract === -1) return `${source}\n\n${block}`;
+  return `${source.slice(0, contract)}${block}\n\n${source.slice(contract)}`;
 }
 
 function upsertRegistryContract(source, block) {

@@ -143,6 +143,21 @@ The live Chart page contains all eight families, all 18 blocks, and an Arabic RT
 
 Chart designs and illustrative block data are adapted from the MIT-licensed [EvilCharts repository](https://github.com/legions-developer/evilcharts). Its notice is included in the installed chart files. The shared renderer uses Apache ECharts under Apache-2.0. Banhaten's token layer, family builders, and lifecycle replace duplicated source chart implementations.
 
+<!-- recent-changes:start -->
+## Recent changes
+
+Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
+
+### Next release
+
+- **Changed:** Chart legends sit 4px from their swatch.
+- **Changed:** `ChartLegendContent` uses regular body-xs labels in the default color with rounded-square swatches.
+
+### 0.7.0 (2026-11-02)
+
+- **Changed:** `ChartBlock` no longer renders the "Illustrative data" footer or its expandable data table, matching the Charts 3.0 Figma blocks.
+<!-- recent-changes:end -->
+
 <!-- registry-contract:start -->
 ## Registry Contract
 

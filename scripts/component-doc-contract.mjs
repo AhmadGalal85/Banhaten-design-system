@@ -23,6 +23,10 @@ export const accessibilityStatusStart = "<!-- accessibility-status:start -->"
 export const accessibilityStatusEnd = "<!-- accessibility-status:end -->"
 /** Runs axe-core on every component page, and the RTL/324px sweep, in CI. */
 export const accessibilitySweepSpec = "playground/e2e/component-quality.spec.ts"
+export const recentChangesStart = "<!-- recent-changes:start -->"
+export const recentChangesEnd = "<!-- recent-changes:end -->"
+/** How many changelog entries a component page shows before pointing at CHANGELOG.md. */
+export const recentChangesLimit = 6
 export const keyboardStart = "<!-- keyboard:start -->"
 export const keyboardEnd = "<!-- keyboard:end -->"
 export const usageGuidanceStart = "<!-- usage-guidance:start -->"
@@ -194,6 +198,51 @@ export function accessibilityStatusRows(status, sweep = accessibilitySweepSpec) 
       evidence: "No manual pass with NVDA, JAWS or VoiceOver is recorded yet.",
     },
   ]
+}
+
+/**
+ * The "Recent changes" section: the component's latest CHANGELOG.md entries,
+ * newest first, from registry/component-changes.json.
+ */
+export function recentChangesBlock(entries = []) {
+  const lines = [
+    recentChangesStart,
+    "## Recent changes",
+    "",
+  ]
+
+  if (entries.length === 0) {
+    lines.push(
+      "Generated from CHANGELOG.md by `npm run changes:build`. No changelog entry is about this component yet; see the [changelog](../../../CHANGELOG.md) for changes across the system."
+    )
+    lines.push(recentChangesEnd)
+    return lines.join("\n")
+  }
+
+  const shown = entries.slice(0, recentChangesLimit)
+  const more =
+    entries.length > shown.length
+      ? ` Showing the latest ${shown.length} of ${entries.length}; the [changelog](../../../CHANGELOG.md) has the rest.`
+      : " The [changelog](../../../CHANGELOG.md) has changes across the system."
+  lines.push(`Generated from CHANGELOG.md by \`npm run changes:build\`.${more}`)
+
+  let version = null
+  for (const entry of shown) {
+    if (entry.version !== version) {
+      version = entry.version
+      lines.push("", `### ${releaseLabel(entry)}`, "")
+    }
+    lines.push(`- **${entry.type}:** ${entry.text}`)
+    for (const detail of entry.details) lines.push(`  - ${detail}`)
+  }
+
+  lines.push(recentChangesEnd)
+  return lines.join("\n")
+}
+
+export function releaseLabel(entry) {
+  if (entry.version === "unreleased") return "Next release"
+  return entry.date ? `${entry.version} (${entry.date})` : entry.version
 }
 
 export function registryContractBlock(component) {

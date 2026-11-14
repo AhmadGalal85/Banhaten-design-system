@@ -88,6 +88,16 @@ Primary registry example: `examples/expanded/activity-heatmap-demo.tsx`.
 
 Open the live component page or run `npx banhaten docs activity-heatmap` to inspect source files, installation, and examples.
 
+<!-- recent-changes:start -->
+## Recent changes
+
+Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
+
+### 0.3.0 (2026-08-21)
+
+- **Added:** `ActivityHeatmap`, a token-only expanded component with five intensity levels, accessible summary semantics, responsive overflow, inherited RTL behavior, registry metadata, documentation, and an installable example.
+<!-- recent-changes:end -->
+
 <!-- registry-contract:start -->
 ## Registry Contract
 

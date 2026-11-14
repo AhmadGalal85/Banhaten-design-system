@@ -129,6 +129,22 @@ Open the live component page or run `npx banhaten docs command` to inspect sourc
 - `spacing`: Command rows and shortcuts use logical spacing so shortcut placement mirrors naturally.
 - `textDirection`: Command copy inherits document direction; individual row labels can use dir="auto" when needed.
 
+<!-- recent-changes:start -->
+## Recent changes
+
+Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
+
+### Next release
+
+- **Added:** `CommandItem` takes `icon` (a 32px tile), `description` (a second line) and `shortcut`. `CommandInput` takes `shortcut`, shown as a key chip at the end of the search row.
+- **Added:** Command:
+  - `CommandFooter` and `CommandFooterHint` give a 48px hint bar.
+  - `CommandEmpty` takes `icon`, `title` and `description`.
+- **Changed:** **Command** is up to 640px wide with a 16px radius. The search row is 60px tall, items are 64px, and `CommandShortcut` renders as a key chip.
+- **Migration:** Command palettes widen from 384 to 640px.
+- **Migration:** `CommandEmpty` is taller, at least 260px including the list padding.
+<!-- recent-changes:end -->
+
 <!-- registry-contract:start -->
 ## Registry Contract
 

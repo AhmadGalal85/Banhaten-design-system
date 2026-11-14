@@ -523,6 +523,26 @@ Covered source files: `components/expanded/table.css`, `components/expanded/Tabl
 
 The table layout inherits document direction and uses logical spacing. Within `avatarText`, the independently truncated name and caption use `dir="auto"`; this preserves the identifying start of Latin content in an RTL table (and Arabic content in an LTR table) while the avatar and columns continue to mirror with the table.
 
+<!-- recent-changes:start -->
+## Recent changes
+
+Generated from CHANGELOG.md by `npm run changes:build`. Showing the latest 6 of 8; the [changelog](../../../CHANGELOG.md) has the rest.
+
+### Next release
+
+- **Changed:** **Table** avatars are 24px in small rows and 40px in large rows, in avatar-and-text, avatar-only and stack cells, and the stack's count and add circles match.
+- **Changed:** **Table**:
+  - Headers use body-sm medium (14/20) on `--bh-table-header-bg` at every size.
+  - Selected rows use `--bh-table-row-bg-selected` (the hover gray) instead of the brand tint.
+- **Changed:** Table checkbox cells have 12px padding at the start and none at the end (`.ds-table__cell--selection`), matching the Table item 1.2 checkbox cell in Figma. The checkbox sits 12px from the table edge, and the documented selection column is 36px wide instead of 42px.
+
+### 0.6.0 (2026-10-28)
+
+- **Added:** Table `size="comfortable"` follows Table item 1.2: 44px headers in body-sm medium on the table-header fill, 64px rows with 8px cells and body-md text, no row dividers, and a 12px radius. `sm` and `lg` are unchanged.
+- **Added:** `TableCellText` gives owned `TableCell`s the same line + subline content, with `caption`, a `leading` icon or avatar 6px before the text, and `tone` and `weight` for the label. Long labels and captions end in an ellipsis inside the cell. Table tokens `--bh-table-caption-content` and `--bh-table-cell-text-gap`.
+- **Added:** `TableCellLink`, a flush text action for a cell label that opens a record. It keeps the cell text style, underlines on hover and focus, and draws its focus ring outside the clipped text. It renders a button, or its child with `asChild`. Table now lists `@radix-ui/react-slot` as a direct dependency.
+<!-- recent-changes:end -->
+
 <!-- registry-contract:start -->
 ## Registry Contract
 

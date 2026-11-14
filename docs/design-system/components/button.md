@@ -157,6 +157,39 @@ Generated from the test suite by `npm run a11y:status`. A check reads Tested onl
 npx banhaten add button
 ```
 
+<!-- recent-changes:start -->
+## Recent changes
+
+Generated from CHANGELOG.md by `npm run changes:build`. Showing the latest 6 of 7; the [changelog](../../../CHANGELOG.md) has the rest.
+
+### Next release
+
+- **Added:** Button's `variant="link"` takes three new props for the Figma Link Button. `inline` drops the button box: 20, 24 or 28px tall (sm, default, lg), no padding, a 2px gap before an optional chevron, and an underline on hover (`--bh-button-link-*` tokens). `linkStyle` is `primary`, `neutral`, `danger` or `white`. `underline` keeps the line at rest. The `ButtonLinkStyle` type is exported.
+- **Added:** Button takes `size="icon-2xs"` (28px, `--bh-button-2xs-height`) and `shape="pill"`.
+- **Added:** `CloseButton` (exported from `button`) is the Figma Close Button:
+  - `variant` is `ghost`, `white` or `outlined`.
+  - `size` is `xs`, `sm`, `md` or `lg`: 16 to 32px, with 12 to 24px icons.
+  - `label` sets the accessible name.
+
+### 0.11.0 (2026-11-12)
+
+- **Changed:** Button padding has two steps and no longer depends on icons. Content sits 16px from the edge on `default`, `lg` and `xl` and 12px on `sm` and `xs`, whether a side starts with text or an icon, matching the Button set in Figma.
+  - `--bh-button-lg-padding-x` and `--bh-button-md-padding-x` are now 16px; they were 12 and 10.
+  - `--bh-button-sm-padding-x` and `--bh-button-xs-padding-x` are now 12px; they were 8 and 6.
+  - `--bh-button-label-padding-x` and `--bh-button-icon-offset` are now 0; they were 4px and −2px.
+  - `--bh-button-gap` is now 8px and `--bh-button-gap-xs` 6px; they were 4 and 2. The space between an icon and its label stays the same.
+  - Text-only buttons look the same at `lg`, `xl` and `sm` and grow 4px at `default` and `xs`. A side that starts with an icon moves out by 6px at `lg`, `xl` and `sm` and 8px at `default` and `xs`. The old −2px offset pulled icons in.
+  - Toolbar buttons and the expanded Page Header actions read the same tokens and change with them.
+
+### 0.6.0 (2026-10-28)
+
+- **Added:** Button renders `data-variant` with its variant (`default` for primary), so containers can style actions by variant.
+
+### 0.4.0 (2026-08-22)
+
+- **Changed:** Button now publishes `success`, `warning`, and `link` as canonical variants across its catalog, documentation, examples, and playground.
+<!-- recent-changes:end -->
+
 <!-- registry-contract:start -->
 ## Registry Contract
 

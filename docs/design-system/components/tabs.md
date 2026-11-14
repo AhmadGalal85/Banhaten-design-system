@@ -124,6 +124,23 @@ Open the live component page or run `npx banhaten docs tabs` to inspect source f
 - `textDirection`: Trigger labels use dir="auto" by default for Arabic and English tab labels.
 - `spacing`: Uses inherited direction and logical inline spacing so underline, segmented, and rounded treatments mirror naturally.
 
+<!-- recent-changes:start -->
+## Recent changes
+
+Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
+
+### Next release
+
+- **Added:** Tabs `variant="pill"` and `"brand-pill"`.
+- **Changed:** **Tabs**:
+  - Segment and rounded tabs are 4px shorter at sm (36/32) and xs (32/28).
+  - The underline divider sits inside the 56/48px row.
+
+### 0.6.0 (2026-10-28)
+
+- **Added:** Tabs `size="comfortable"` for view navigation in an app page: underline tabs 48px tall and 8px apart, the active indicator drawn inside the tab, and no divider under the row. Segment and rounded tabs render it like `md`.
+<!-- recent-changes:end -->
+
 <!-- registry-contract:start -->
 ## Registry Contract
 

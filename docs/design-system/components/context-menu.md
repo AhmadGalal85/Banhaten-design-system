@@ -79,6 +79,16 @@ Open the live component page or run `npx banhaten docs context-menu` to inspect 
 - `directionalIconFlip`: Submenu chevrons flip in RTL.
 - `spacing`: Items and shortcuts use logical spacing.
 
+<!-- recent-changes:start -->
+## Recent changes
+
+Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
+
+### Next release
+
+- **Changed:** **Context Menu**: 6px padding, 36px items 4px apart, and 6px around separators.
+<!-- recent-changes:end -->
+
 <!-- registry-contract:start -->
 ## Registry Contract
 

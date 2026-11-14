@@ -75,6 +75,12 @@ Open the live component page or run `npx banhaten docs resizable` to inspect sou
 - `inheritsDirection`: true
 - `layout`: Panel order follows DOM order; use logical shell layout for RTL workspaces.
 
+<!-- recent-changes:start -->
+## Recent changes
+
+Generated from CHANGELOG.md by `npm run changes:build`. No changelog entry is about this component yet; see the [changelog](../../../CHANGELOG.md) for changes across the system.
+<!-- recent-changes:end -->
+
 <!-- registry-contract:start -->
 ## Registry Contract
 

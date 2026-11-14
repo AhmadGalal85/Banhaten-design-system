@@ -89,6 +89,16 @@ Open the live component page or run `npx banhaten docs input-group` to inspect s
 - `spacing`: Add-ons and input segments use logical borders and inherited direction.
 - `textDirection`: Input text uses text-start so mixed Arabic and English values align naturally.
 
+<!-- recent-changes:start -->
+## Recent changes
+
+Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
+
+### Next release
+
+- **Changed:** **InputGroup** buttons fill the group's height, so a group with a button stays 32 or 36px instead of growing to 44px.
+<!-- recent-changes:end -->
+
 <!-- registry-contract:start -->
 ## Registry Contract
 

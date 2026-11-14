@@ -91,6 +91,21 @@ Open the live component page or run `npx banhaten docs pagination` to inspect so
 - `directionalIconFlip`: Inline Figma arrow vectors use data-rtl-flip="true" so previous and next controls mirror in RTL.
 - `spacing`: Uses logical flex direction, gap, and text direction so English and Arabic captions align naturally.
 
+<!-- recent-changes:start -->
+## Recent changes
+
+Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
+
+### Next release
+
+- **Changed:** **Pagination**: the numeric layout's caption and controls are 10px apart (`--bh-pagination-numeric-gap`), so it fits one 560px row instead of wrapping.
+- **Changed:** **Pagination**: Previous and Next use 13/20 text, 12px padding and a 6px gap (`--bh-pagination-control-*`).
+
+### 0.2.0 (2026-08-08)
+
+- **Changed:** Pagination, OTP, Carousel, Alert, and Toast direction behavior now resolves from explicit props, provider context, or the nearest document boundary.
+<!-- recent-changes:end -->
+
 <!-- registry-contract:start -->
 ## Registry Contract
 

@@ -77,6 +77,12 @@ Open the live component page or run `npx banhaten docs aspect-ratio` to inspect 
 - `inheritsDirection`: false
 - `geometry`: Aspect Ratio controls media geometry and does not alter text direction.
 
+<!-- recent-changes:start -->
+## Recent changes
+
+Generated from CHANGELOG.md by `npm run changes:build`. No changelog entry is about this component yet; see the [changelog](../../../CHANGELOG.md) for changes across the system.
+<!-- recent-changes:end -->
+
 <!-- registry-contract:start -->
 ## Registry Contract
 

@@ -146,6 +146,35 @@ Open the live component page or run `npx banhaten docs input` to inspect source 
 - `textAlignment`: Uses text-start and dir="auto" so Arabic and English labels, values, add-ons, tags, and helper text align naturally.
 - `spacing`: Uses logical start/end borders and inherited direction so leading and trailing segments mirror in RTL.
 
+<!-- recent-changes:start -->
+## Recent changes
+
+Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
+
+### Next release
+
+- **Added:** Input takes `hasLabelInformationIcon`.
+- **Changed:** **Input**:
+  - Add-ons use 12px padding (`--bh-input-addon-padding-x`) and 14/20 medium text.
+  - Button segment labels use the default text color, and leading icons are `content/subtle`.
+  - InputGroup inputs pad 12px at the start.
+  - Field rows have a 6px label gap.
+  - Native Select values start 12px in.
+
+### 0.6.0 (2026-10-28)
+
+- **Changed:** Input `md` and `lg` text starts 12px from the field edge, as in the library Input frame: 8px content padding plus a 4px value inset, with trailing icons 8px from the edge. It was 10px in `lg` and 8px in `md`. New tokens `--bh-input-content-padding-x` and `--bh-input-value-inset`; `comfortable` is unchanged.
+- **Changed:** Input and Select docs explain the 320px default width, the library frame width, and how to make a field fill its form column.
+
+### 0.5.0 (2026-10-16)
+
+- **Changed:** Input quantity steppers now update values using native number-input constraints and change events; button and dropdown compositions expose native action props.
+
+### 0.2.0 (2026-08-08)
+
+- **Changed:** Input and Select no longer invent optional leading, information, or trailing icons when those props are omitted; explicit flags retain the previous built-in adornments.
+<!-- recent-changes:end -->
+
 <!-- registry-contract:start -->
 ## Registry Contract
 

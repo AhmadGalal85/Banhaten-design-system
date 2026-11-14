@@ -79,6 +79,12 @@ Open the live component page or run `npx banhaten docs carousel` to inspect sour
 - `directionalIconFlip`: Previous and next arrow icons flip in RTL.
 - `messages`: Direction does not select language. Pass messages or direct aria-label overrides for localized control names.
 
+<!-- recent-changes:start -->
+## Recent changes
+
+Generated from CHANGELOG.md by `npm run changes:build`. No changelog entry is about this component yet; see the [changelog](../../../CHANGELOG.md) for changes across the system.
+<!-- recent-changes:end -->
+
 <!-- registry-contract:start -->
 ## Registry Contract
 

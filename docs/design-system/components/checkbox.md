@@ -109,6 +109,16 @@ Open the live component page or run `npx banhaten docs checkbox` to inspect sour
 - `controlPlacement`: The card uses start/end control placement so the checkbox mirrors correctly in RTL.
 - `textDirection`: Labels and descriptions use dir="auto" and tokenized body-md/body-sm typography.
 
+<!-- recent-changes:start -->
+## Recent changes
+
+Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
+
+### Next release
+
+- **Added:** `CheckboxField` (exported from `checkbox`) is the Figma Checkbox Label: a label, an optional description and `controlPosition`, and the whole row toggles.
+<!-- recent-changes:end -->
+
 <!-- registry-contract:start -->
 ## Registry Contract
 

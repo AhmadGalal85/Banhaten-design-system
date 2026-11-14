@@ -85,6 +85,16 @@ Open the live component page or run `npx banhaten docs social-button` to inspect
 - `messages`: Direction controls layout only. Pass label, children, aria-label, or messages to localize provider names.
 - `spacing`: Uses logical label padding and flex gap so the icon/label order follows inherited direction.
 
+<!-- recent-changes:start -->
+## Recent changes
+
+Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
+
+### Next release
+
+- **Changed:** **Social Button**: buttons fit their label instead of using fixed widths.
+<!-- recent-changes:end -->
+
 <!-- registry-contract:start -->
 ## Registry Contract
 
