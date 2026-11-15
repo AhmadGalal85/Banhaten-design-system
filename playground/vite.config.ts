@@ -67,6 +67,10 @@ export default defineConfig({
             }
             if (
               /^component\/(?:dataZoom|legend|graphic|aria|axisPointer|grid|polar|radar)\//.test(echartsModule) ||
+              // Polar and radar coordinates ship with their components, which
+              // keeps the shared engine chunk clear of its gzip budget.
+              /^coord\/(?:polar|radar)\//.test(echartsModule) ||
+              /^(?:component\/(?:polar|radar)|layout\/barPolar)\.js$/.test(echartsModule) ||
               /^component\/tooltip\/(?:Tooltip|install)/.test(echartsModule) ||
               /^component\/axis\/\w*AxisView\.js$/.test(echartsModule)
             ) {

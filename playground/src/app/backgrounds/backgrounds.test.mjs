@@ -378,8 +378,14 @@ function validateRouteAndNavigationContracts(
 ) {
   expectSource(
     manifestSourceText,
-    /backgroundTestManifest\s*=\s*backgroundScenarios\.map/,
-    "manifest.ts must derive backgroundTestManifest from the scenario catalog"
+    /backgroundTestManifest\s*=\s*backgroundNavTuple\b/,
+    "manifest.ts must derive backgroundTestManifest from the generated nav catalog"
+  )
+  expectSource(
+    manifestSourceText,
+    /from\s+["']\.\/(?:catalog|registry|scenario-definition)["']/,
+    "manifest.ts must not import full scenario metadata into the app shell",
+    { negate: true }
   )
   expectSource(
     manifestSourceText,

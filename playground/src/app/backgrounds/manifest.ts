@@ -1,11 +1,11 @@
-import { backgroundScenarios } from "./catalog"
-import { getBackgroundMetadata } from "./scenario-definition"
+// The app shell imports this module, so it reads the generated nav catalog
+// (id, title, href, aliases). Full scenario metadata stays with the lazy
+// background pages through catalog.ts and registry.ts.
+import { backgroundNavTuple } from "./nav-catalog.generated"
 
-export const backgroundTestManifest = backgroundScenarios.map(
-  getBackgroundMetadata
-)
+export const backgroundTestManifest = backgroundNavTuple
 
-export type BackgroundTestId = (typeof backgroundScenarios)[number]["id"]
+export type BackgroundTestId = (typeof backgroundNavTuple)[number]["id"]
 type Assert<Condition extends true> = Condition
 type _BackgroundTestIdsRemainLiteral = Assert<
   string extends BackgroundTestId ? false : true
