@@ -209,7 +209,7 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 | --- | --- |
 | `lifecycle` | `stable` |
 | `since` | `0.1.1` |
-| `supportedExports` | `components/button.tsx: Button, buttonVariants, CloseButton, closeButtonVariants` |
+| `supportedExports` | `components/button.tsx: Button, CloseButton, buttonVariants, closeButtonVariants` |
 | `parts` | `Button`, `CloseButton` |
 | `registryDependencies` | `spinner` |
 | `props.variant` | `"default" \| "secondary" \| "soft" \| "outline" \| "ghost" \| "ghost-primary" \| "danger" \| "soft-danger" \| "white" \| "link" \| "destructive" \| "soft-destructive"; default "default"; Ten canonical semantic treatments. The deprecated destructive and soft-destructive compatibility aliases remain accepted and map to danger and soft-danger, respectively.` |

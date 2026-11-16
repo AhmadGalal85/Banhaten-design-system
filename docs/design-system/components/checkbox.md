@@ -141,7 +141,7 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 | --- | --- |
 | `lifecycle` | `stable` |
 | `since` | `0.1.1` |
-| `supportedExports` | `components/checkbox.tsx: Checkbox, CheckboxCard, checkboxCardVariants, CheckboxField, checkboxFieldVariants, checkboxVariants` |
+| `supportedExports` | `components/checkbox.tsx: Checkbox, CheckboxCard, CheckboxField, checkboxCardVariants, checkboxFieldVariants, checkboxVariants` |
 | `parts` | `Checkbox`, `CheckboxCard`, `CheckboxField` |
 | `registryDependencies` | None |
 | `cardPositions` | `start`, `end` |

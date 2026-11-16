@@ -192,7 +192,7 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 | --- | --- |
 | `lifecycle` | `stable` |
 | `since` | `0.1.1` |
-| `supportedExports` | `components/slider.tsx: Scrubber, scrubberVariants, Slider, sliderVariants, SteppedSlider` |
+| `supportedExports` | `components/slider.tsx: Scrubber, Slider, SteppedSlider, scrubberVariants, sliderVariants` |
 | `parts` | `Slider`, `SteppedSlider`, `Scrubber` |
 | `registryDependencies` | None |
 | `features` | `ticks`, `text indicators`, `tooltip indicators`, `thumb grip`, `pill variant`, `vertical orientation`, `stepped slider`, `step marks`, `scrubber` |
