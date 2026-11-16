@@ -39,8 +39,8 @@
       "source": "components/button.tsx",
       "values": [
         "Button",
-        "buttonVariants",
         "CloseButton",
+        "buttonVariants",
         "closeButtonVariants"
       ]
     }

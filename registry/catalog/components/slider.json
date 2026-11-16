@@ -37,10 +37,10 @@
       "source": "components/slider.tsx",
       "values": [
         "Scrubber",
-        "scrubberVariants",
         "Slider",
-        "sliderVariants",
-        "SteppedSlider"
+        "SteppedSlider",
+        "scrubberVariants",
+        "sliderVariants"
       ]
     }
   ],

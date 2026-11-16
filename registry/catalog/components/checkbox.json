@@ -35,8 +35,8 @@
       "values": [
         "Checkbox",
         "CheckboxCard",
-        "checkboxCardVariants",
         "CheckboxField",
+        "checkboxCardVariants",
         "checkboxFieldVariants",
         "checkboxVariants"
       ]

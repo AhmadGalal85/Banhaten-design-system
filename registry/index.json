@@ -1005,8 +1005,8 @@
           "source": "components/button.tsx",
           "values": [
             "Button",
-            "buttonVariants",
             "CloseButton",
+            "buttonVariants",
             "closeButtonVariants"
           ]
         }
@@ -3640,8 +3640,8 @@
           "values": [
             "Checkbox",
             "CheckboxCard",
-            "checkboxCardVariants",
             "CheckboxField",
+            "checkboxCardVariants",
             "checkboxFieldVariants",
             "checkboxVariants"
           ]
@@ -7417,10 +7417,10 @@
           "source": "components/slider.tsx",
           "values": [
             "Scrubber",
-            "scrubberVariants",
             "Slider",
-            "sliderVariants",
-            "SteppedSlider"
+            "SteppedSlider",
+            "scrubberVariants",
+            "sliderVariants"
           ]
         }
       ],
