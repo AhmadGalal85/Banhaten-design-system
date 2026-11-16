@@ -36,8 +36,8 @@ export function ItemDemo() {
             <FileTextIcon aria-hidden="true" />
           </ItemMedia>
           <ItemContent>
-            <ItemTitle>{"\u062e\u0637\u0629 \u0627\u0644\u0625\u0637\u0644\u0627\u0642"}</ItemTitle>
-            <ItemDescription>{"\u062a\u0645 \u0627\u0644\u062a\u062d\u062f\u064a\u062b \u0645\u0646\u0630 \u062e\u0645\u0633 \u062f\u0642\u0627\u0626\u0642"}</ItemDescription>
+            <ItemTitle>{"خطة الإطلاق"}</ItemTitle>
+            <ItemDescription>{"تم التحديث منذ خمس دقائق"}</ItemDescription>
           </ItemContent>
         </Item>
       </div>

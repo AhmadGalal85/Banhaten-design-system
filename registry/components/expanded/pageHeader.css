@@ -39,6 +39,8 @@
 }
 
 .ds-page-header__breadcrumbs a {
+  margin-inline: calc(var(--bh-space-xxs-2) * -1);
+  padding-inline: var(--bh-space-xxs-2);
   font: inherit;
   color: inherit;
   text-decoration: none;
@@ -217,8 +219,9 @@
 }
 
 .ds-page-header__breadcrumbs a:focus-visible {
-  outline: var(--bh-focus-ring-width) solid var(--page-header-content-brand);
-  outline-offset: var(--bh-space-xxs-2);
+  border-radius: var(--bh-radius-sm-4);
+  outline: none;
+  box-shadow: var(--elevation-component-focus-outline);
 }
 
 .ds-page-header__tabs-root {

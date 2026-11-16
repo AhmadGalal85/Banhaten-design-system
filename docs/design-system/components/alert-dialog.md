@@ -33,7 +33,7 @@ Generated from `recommendedFor` and `avoidWhen` in the component's registry cont
   <AlertDialogContent>
     <AlertDialogHeader>
       <AlertDialogIcon intent="danger" />
-      <AlertDialogTitle>Delete project?</AlertDialogTitle>
+      <AlertDialogTitle>Delete Atrib Clinics app?</AlertDialogTitle>
     </AlertDialogHeader>
     <AlertDialogBody>
       <AlertDialogDescription>This cannot be undone.</AlertDialogDescription>

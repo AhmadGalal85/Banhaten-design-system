@@ -64,6 +64,7 @@
   "tokens": [
     "--bh-border-danger-strong",
     "--bh-border-disabled",
+    "--bh-border-focus",
     "--bh-border-input",
     "--bh-border-width-default",
     "--bh-content-default",
@@ -72,6 +73,7 @@
     "--bh-content-subtle",
     "--bh-input-border",
     "--bh-input-content-padding-x",
+    "--bh-input-focus-line",
     "--bh-input-lg-height",
     "--bh-input-md-height",
     "--bh-input-radius",
@@ -92,6 +94,7 @@
     "--bh-text-body-sm-regular-font-weight",
     "--bh-text-body-sm-regular-letter-spacing",
     "--bh-text-body-sm-regular-line-height",
+    "--bh-z-raised",
     "--elevation-component-default",
     "--elevation-input",
     "--elevation-input-focus-ring"

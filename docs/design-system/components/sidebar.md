@@ -33,7 +33,7 @@ Generated from `recommendedFor` and `avoidWhen` in the component's registry cont
 <SidebarProvider>
   <Sidebar>
     <SidebarHeader>
-      <SidebarHeaderWorkspaceSwitch label="Acme Inc" />
+      <SidebarHeaderWorkspaceSwitch label="Atrib Labs" />
     </SidebarHeader>
     <SidebarBody>
       <SidebarGroup>
@@ -46,11 +46,11 @@ Generated from `recommendedFor` and `avoidWhen` in the component's registry cont
           </SidebarMenuItem>
           <SidebarMenuItem>
             <SidebarMenuButton icon={<CreditCardIcon />}>
-              Transactions
+              Payroll
             </SidebarMenuButton>
             <SidebarMenuSub>
               <SidebarMenuSubButton active showLine>
-                Payments
+                Payslips
               </SidebarMenuSubButton>
             </SidebarMenuSub>
           </SidebarMenuItem>
@@ -58,7 +58,7 @@ Generated from `recommendedFor` and `avoidWhen` in the component's registry cont
       </SidebarGroup>
     </SidebarBody>
     <SidebarFooter>
-      <SidebarFooterUser name="Olivia Rhye" supportText="olivia@acme.com" />
+      <SidebarFooterUser name="Menna Hassan" supportText="menna@banhaten.com" />
     </SidebarFooter>
   </Sidebar>
 </SidebarProvider>
@@ -112,7 +112,7 @@ Comfortable rules apply only while the sidebar is expanded; the 48px collapsed r
   <Sidebar>
     <SidebarHeader>
       <SidebarHeaderBrand
-        brand="ATS360"
+        brand="Banhaten"
         collapseAction={false}
         logo={false}
         searchAction={false}
@@ -127,7 +127,7 @@ Comfortable rules apply only while the sidebar is expanded; the 48px collapsed r
       </SidebarGroup>
     </SidebarBody>
     <SidebarFooter divider={false}>
-      <SidebarFooterUser name="Omar Ali" supportText="Talent acquisition" variant="card" />
+      <SidebarFooterUser name="Wesam Tarek" supportText="Sales lead" variant="card" />
     </SidebarFooter>
   </Sidebar>
 </SidebarProvider>
@@ -195,10 +195,11 @@ Open the live component page or run `npx banhaten docs sidebar` to inspect sourc
 <!-- recent-changes:start -->
 ## Recent changes
 
-Generated from CHANGELOG.md by `npm run changes:build`. Showing the latest 6 of 11; the [changelog](../../../CHANGELOG.md) has the rest.
+Generated from CHANGELOG.md by `npm run changes:build`. Showing the latest 6 of 12; the [changelog](../../../CHANGELOG.md) has the rest.
 
 ### Next release
 
+- **Changed:** `SidebarHeaderWorkspaceSwitch` defaults `label` to `Atrib Labs`, the sample company in the Figma library; it was `Acme Inc`.
 - **Changed:** **Sidebar**: the body has 10px inline padding (`--bh-sidebar-padding`).
 
 ### 0.8.0 (2026-11-08)
@@ -213,7 +214,6 @@ Generated from CHANGELOG.md by `npm run changes:build`. Showing the latest 6 of 
 
 - **Added:** Sidebar `size="comfortable"` on `SidebarProvider` for application shells with 40px navigation rows. While expanded it uses 40px rows 8px apart, body-md labels, 16px shell padding, a 24px section gap, a heading-md brand, and 20px group labels. The collapsed rail and the default size are unchanged.
 - **Added:** `SidebarHeaderBrand` accepts `subtitle` for a stacked module line and `logo={false}` for a text-only brand.
-- **Added:** Sidebar tokens `--bh-sidebar-group-label-content`, `--bh-sidebar-user-card-bg`, `--bh-sidebar-user-card-bg-hover`, and seven `--bh-sidebar-comfortable-*` dimensions.
 <!-- recent-changes:end -->
 
 <!-- registry-contract:start -->

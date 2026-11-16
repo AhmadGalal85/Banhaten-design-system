@@ -51,16 +51,6 @@
       "value": "#FFFFFF",
       "alias": "colors/brand/color-on-brand-dark"
     },
-    "content/on-success": {
-      "type": "color",
-      "value": "#0E0E0F",
-      "alias": "colors/neutral dark/50"
-    },
-    "content/on-warning": {
-      "type": "color",
-      "value": "#0E0E0F",
-      "alias": "colors/neutral dark/50"
-    },
     "content/on-neutral": {
       "type": "color",
       "value": "#0E0E0F",

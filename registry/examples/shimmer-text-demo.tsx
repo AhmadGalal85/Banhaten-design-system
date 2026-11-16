@@ -5,15 +5,15 @@ export function ShimmerTextDemo() {
     <div className="grid gap-[var(--bh-space-3xl-16)] text-[length:var(--bh-text-body-sm-regular-font-size)] leading-[var(--bh-text-body-sm-regular-line-height)] text-[var(--bh-content-default)]">
       <p className="m-0">
         Searching the workspace for{" "}
-        <ShimmerText tone="default">billing/invoices.ts</ShimmerText>
+        <ShimmerText tone="default">nile-shipping-oct.pdf</ShimmerText>
       </p>
 
       <p className="m-0">
-        <ShimmerText>Reading 12 files</ShimmerText>
+        <ShimmerText>Reading 12 invoices</ShimmerText>
       </p>
 
       <p className="m-0" dir="rtl">
-        جارٍ البحث في <ShimmerText tone="default">billing/invoices.ts</ShimmerText>
+        جارٍ البحث في <ShimmerText tone="default">nile-shipping-oct.pdf</ShimmerText>
       </p>
     </div>
   )

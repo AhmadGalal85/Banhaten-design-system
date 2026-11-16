@@ -9,24 +9,24 @@ export function AccordionDemo() {
   return (
     <Accordion type="single" collapsible defaultValue="support" variant="bordered">
       <AccordionItem value="support">
-        <AccordionTrigger>What support channels are included?</AccordionTrigger>
+        <AccordionTrigger>How do I get to Banha from Cairo?</AccordionTrigger>
         <AccordionContent>
-          Email, chat, and priority escalation are available. Critical production
-          issues receive the fastest response window.
+          Take the train from Ramses station. Express trains reach Banha in about
+          45 minutes and run all day.
         </AccordionContent>
       </AccordionItem>
       <AccordionItem value="billing">
-        <AccordionTrigger>Can billing details be changed?</AccordionTrigger>
+        <AccordionTrigger>Where can I park near Farid Nada Street?</AccordionTrigger>
         <AccordionContent>
-          Yes. Admins can update billing profiles, tax details, and renewal
-          preferences from the account settings area.
+          Use the public lot on Saad Zaghloul Street. It opens at 7 AM and costs
+          EGP 10 an hour.
         </AccordionContent>
       </AccordionItem>
       <AccordionItem value="arabic">
-        <AccordionTrigger>هل يدعم المكون العربية؟</AccordionTrigger>
+        <AccordionTrigger>متى يفتح تل أتريب للزوار؟</AccordionTrigger>
         <AccordionContent>
-          نعم. يرث المكون اتجاه الصفحة، وتستخدم المسافات محاور منطقية لتعمل
-          بشكل صحيح في الواجهات العربية والإنجليزية.
+          يفتح الموقع يومياً من التاسعة صباحاً حتى الرابعة عصراً. احمل معك الماء
+          وحذاءً مريحاً للمشي.
         </AccordionContent>
       </AccordionItem>
     </Accordion>

@@ -9,8 +9,6 @@ export type ButtonVariant = {
     | "danger"
     | "soft-danger"
     | "white"
-    | "success"
-    | "warning"
     | "link"
   label: string
   arabic: string
@@ -60,8 +58,6 @@ export const buttonVariants: ButtonVariant[] = [
     shadow: "none",
   },
   { id: "white", label: "White", arabic: "انقر هنا", shadow: "none" },
-  { id: "success", label: "Success", arabic: "انقر هنا", shadow: "raised" },
-  { id: "warning", label: "Warning", arabic: "انقر هنا", shadow: "raised" },
   { id: "link", label: "Link", arabic: "انقر هنا", shadow: "none" },
 ]
 
@@ -113,18 +109,18 @@ export const shadowSpecs = [
   {
     token: "--elevation-button-focus",
     layers: 1,
-    usage: "Figma focus rectangle: 4px outside brand ring at 20% opacity.",
+    usage: "Figma focus ring: 2px outside brand ring at 30% opacity, on every button style including danger.",
   },
   {
     token: "--elevation-button-secondary-focus",
     layers: 4,
     usage:
-      "Focused secondary buttons: secondary surface stack plus the 4px Figma focus ring.",
+      "Focused secondary buttons: secondary surface stack plus the 2px Figma focus ring.",
   },
   {
     token: "--elevation-button-danger-focus",
     layers: 1,
-    usage: "Figma danger focus rectangle: 4px outside red ring at 20% opacity.",
+    usage: "Red 2px ring at 30% for an aria-invalid button. Danger buttons use the regular focus ring, as in Figma.",
   },
 ]
 

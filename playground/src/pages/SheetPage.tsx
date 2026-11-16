@@ -59,7 +59,7 @@ export function SheetBase() {
           </SheetDescription>
         </SheetHeader>
         <SheetBody>
-          <p>Sheets suit contextual workflows that need more space than a popover.</p>
+          <p>Atrib Labs has 24 members on the Team plan, billed EGP 2,400 a month.</p>
         </SheetBody>
         <SheetFooter>
           <SheetClose asChild>
@@ -92,7 +92,7 @@ const sidesCode = `<div className="flex flex-wrap gap-[var(--bh-space-md-8)]">
           </SheetDescription>
         </SheetHeader>
         <SheetBody>
-          <p>Use logical start and end sides so the panel mirrors in RTL surfaces.</p>
+          <p>Atrib Labs has 24 members on the Team plan, billed EGP 2,400 a month.</p>
         </SheetBody>
         <SheetFooter>
           <SheetClose asChild>
@@ -134,11 +134,11 @@ const closeCode = `<Sheet>
     <SheetHeader>
       <SheetTitle>Confirm handover</SheetTitle>
       <SheetDescription>
-        Dismissal is driven by the footer actions instead of the corner control.
+        Farida Mostafa takes over the 12 open support tickets.
       </SheetDescription>
     </SheetHeader>
     <SheetBody>
-      <p>Escape and outside click still dismiss the panel; only the corner affordance is removed.</p>
+      <p>She gets the notes on each one, including the Nile Shipping refund of EGP 850.</p>
     </SheetBody>
     <SheetFooter>
       <SheetClose asChild>
@@ -161,14 +161,14 @@ const scrollableCode = `<Sheet>
   </SheetTrigger>
   <SheetContent side="end" size="lg">
     <SheetHeader>
-      <SheetTitle>Audit log</SheetTitle>
-      <SheetDescription>The header and footer stay pinned while the body scrolls.</SheetDescription>
+      <SheetTitle>Scan log</SheetTitle>
+      <SheetDescription>Today’s parcel scans at the Nile Shipping hub in Banha.</SheetDescription>
     </SheetHeader>
     <SheetBody>
       <div className="grid gap-2">
         {Array.from({ length: 24 }, (_, index) => (
           <div key={index} className="rounded-lg bg-[var(--bh-bg-neutral-subtle)] px-3 py-2 text-sm">
-            Event {index + 1}
+            Parcel NS-{2071 + index} scanned
           </div>
         ))}
       </div>
@@ -210,13 +210,13 @@ export function ControlledSheet() {
       <Sheet onOpenChange={setOpen} open={open}>
         <SheetContent side="end">
           <SheetHeader>
-            <SheetTitle>Controlled sheet</SheetTitle>
+            <SheetTitle>Leave approved</SheetTitle>
             <SheetDescription>
-              State lives outside the component; the trigger is optional.
+              Laila Mansour approved your leave for 24–25 November.
             </SheetDescription>
           </SheetHeader>
           <SheetBody>
-            <p>Escape, the overlay, and the close control all report through onOpenChange.</p>
+            <p>Your calendar now shows you as away, and the team has been told.</p>
           </SheetBody>
           <SheetFooter>
             <Button onClick={() => setOpen(false)} size="sm" variant="soft">
@@ -243,7 +243,7 @@ const rtlCode = `<div dir="rtl" className="flex flex-wrap gap-[var(--bh-space-md
           <SheetDescription>راجع الفوترة والصلاحيات وإعدادات الإشعارات.</SheetDescription>
         </SheetHeader>
         <SheetBody>
-          <p>استخدم الجهتين المنطقيتين start و end حتى تنعكس اللوحة تلقائيًا في الواجهات العربية.</p>
+          <p>لدى أتريب لابز 24 عضوًا في باقة الفريق، بتكلفة 2,400 ج.م شهريًا.</p>
         </SheetBody>
         <SheetFooter>
           <SheetClose asChild>
@@ -282,8 +282,8 @@ export function SheetPage() {
               <SheetBody>
                 <div className={bodyTextClassName}>
                   <p>
-                    Sheets suit contextual workflows that need more space than a
-                    popover.
+                    Atrib Labs has 24 members on the Team plan, billed EGP 2,400
+                    a month.
                   </p>
                 </div>
               </SheetBody>
@@ -325,7 +325,7 @@ const sheetAlternatives: DocAlternative[] = [
             side={side.id}
             title="Workspace settings"
             description="Review billing, access, and notification settings."
-            body="Use logical start and end sides so the panel mirrors in RTL surfaces."
+            body="Atrib Labs has 24 members on the Team plan, billed EGP 2,400 a month."
           />
         ))}
       </div>
@@ -348,7 +348,7 @@ const sheetAlternatives: DocAlternative[] = [
               size={size.id}
               title="Workspace settings"
               description={`Inline size ${size.label}.`}
-              body="Inline sides map size to panel width, capped against the viewport."
+              body="Atrib Labs has 24 members on the Team plan, billed EGP 2,400 a month."
             />
           ))}
         </div>
@@ -361,7 +361,7 @@ const sheetAlternatives: DocAlternative[] = [
               size={size.id}
               title="Workspace settings"
               description={`Block size ${size.label}.`}
-              body="Top and bottom sides map size to a minimum panel height."
+              body="Atrib Labs has 24 members on the Team plan, billed EGP 2,400 a month."
             />
           ))}
         </div>
@@ -380,8 +380,8 @@ const sheetAlternatives: DocAlternative[] = [
         showCloseButton={false}
         side="end"
         title="Confirm handover"
-        description="Dismissal is driven by the footer actions instead of the corner control."
-        body="Escape and outside click still dismiss the panel; only the corner affordance is removed."
+        description="Farida Mostafa takes over the 12 open support tickets."
+        body="She gets the notes on each one, including the Nile Shipping refund of EGP 850."
         cancelLabel="Not now"
         confirmLabel="Hand over"
       />
@@ -402,9 +402,9 @@ const sheetAlternatives: DocAlternative[] = [
         </SheetTrigger>
         <SheetContent side="end" size="lg">
           <SheetHeader>
-            <SheetTitle>Audit log</SheetTitle>
+            <SheetTitle>Scan log</SheetTitle>
             <SheetDescription>
-              The header and footer stay pinned while the body scrolls.
+              Today’s parcel scans at the Nile Shipping hub in Banha.
             </SheetDescription>
           </SheetHeader>
           <SheetBody>
@@ -414,7 +414,7 @@ const sheetAlternatives: DocAlternative[] = [
                   key={index}
                   className="rounded-lg bg-[var(--bh-bg-neutral-subtle)] px-3 py-2 text-sm"
                 >
-                  Event {index + 1}
+                  Parcel NS-{2071 + index} scanned
                 </div>
               ))}
             </div>
@@ -452,7 +452,7 @@ const sheetAlternatives: DocAlternative[] = [
           side="start"
           title="إعدادات مساحة العمل"
           description="راجع الفوترة والصلاحيات وإعدادات الإشعارات."
-          body="استخدم الجهتين المنطقيتين start و end حتى تنعكس اللوحة تلقائيًا في الواجهات العربية."
+          body="لدى أتريب لابز 24 عضوًا في باقة الفريق، بتكلفة 2,400 ج.م شهريًا."
           cancelLabel="إلغاء"
           confirmLabel="حفظ التغييرات"
         />
@@ -462,7 +462,7 @@ const sheetAlternatives: DocAlternative[] = [
           side="end"
           title="إعدادات مساحة العمل"
           description="راجع الفوترة والصلاحيات وإعدادات الإشعارات."
-          body="تنعكس حافة اللوحة وزر الإغلاق تلقائيًا مع اتجاه القراءة."
+          body="لدى أتريب لابز 24 عضوًا في باقة الفريق، بتكلفة 2,400 ج.م شهريًا."
           cancelLabel="إلغاء"
           confirmLabel="حفظ التغييرات"
         />
@@ -546,16 +546,15 @@ function ControlledSheetExample() {
       <Sheet onOpenChange={setOpen} open={open}>
         <SheetContent side="end">
           <SheetHeader>
-            <SheetTitle>Controlled sheet</SheetTitle>
+            <SheetTitle>Leave approved</SheetTitle>
             <SheetDescription>
-              State lives outside the component; the trigger is optional.
+              Laila Mansour approved your leave for 24–25 November.
             </SheetDescription>
           </SheetHeader>
           <SheetBody>
             <div className={bodyTextClassName}>
               <p>
-                Escape, the overlay, and the close control all report through
-                onOpenChange.
+                Your calendar now shows you as away, and the team has been told.
               </p>
             </div>
           </SheetBody>

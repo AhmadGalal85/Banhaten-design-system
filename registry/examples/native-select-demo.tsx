@@ -3,9 +3,9 @@ import { NativeSelect } from "@/components/ui/native-select"
 export function NativeSelectDemo() {
   return (
     <NativeSelect
-      label="Workspace"
+      label="Department"
       defaultValue="design"
-      helperText="Native select for platform forms."
+      helperText="Your team at Atrib Labs."
       options={[
         { label: "Design", value: "design" },
         { label: "Engineering", value: "engineering" },

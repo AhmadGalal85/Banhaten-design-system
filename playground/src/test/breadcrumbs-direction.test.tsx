@@ -4,7 +4,7 @@ import { expect, test } from "vitest"
 import { Breadcrumbs } from "@/banban-components/Breadcrumbs"
 
 const longLatinLabel =
-  "Maximiliano Alessandro Fernández de la Vega y Santibáñez"
+  "Wesam Tarek Abdelrahman Abdelaziz El-Sayed Abdelghany"
 
 test("resolves every crumb label from its own content in RTL", () => {
   const { container } = render(

@@ -24,7 +24,7 @@ export function ChartGallery({ family: providedFamily, idPrefix = "chart-example
       <p className="bh-chart-gallery__caption" aria-live="polite">{examples.length} {chartFamilyLabels[family].toLowerCase()} examples · illustrative data</p>
       <div className="bh-chart-gallery__grid">
         {examples.map(item => (
-          <DocsExampleCard key={item.id} id={`${idPrefix}-${item.id}`} title={item.title} description={item.description} code={chartExampleCode(item)}>
+          <DocsExampleCard key={item.id} id={`${idPrefix}-${item.id}`} title={item.title} code={chartExampleCode(item)}>
             <DataChart label={item.title} description={item.description} spec={item.spec} />
           </DocsExampleCard>
         ))}
@@ -45,7 +45,7 @@ export function ChartBlockGallery({ family: providedFamily, idPrefix = "chart-bl
       ]} />}
       <div className="bh-chart-gallery__grid">
         {blocks.map(block => (
-          <DocsExampleCard key={block.id} id={`${idPrefix}-${block.id}`} title={block.title} description={block.description} code={`import { ChartBlock } from "@/components/ui/chart-block"\n\nexport function Example() {\n  return <ChartBlock block="${block.id}" />\n}`}>
+          <DocsExampleCard key={block.id} id={`${idPrefix}-${block.id}`} title={block.title} code={`import { ChartBlock } from "@/components/ui/chart-block"\n\nexport function Example() {\n  return <ChartBlock block="${block.id}" />\n}`}>
             <ChartBlock block={block.id} />
           </DocsExampleCard>
         ))}

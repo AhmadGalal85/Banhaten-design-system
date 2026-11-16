@@ -3,17 +3,17 @@ import { PageHeader } from "@/components/ui/expanded/PageHeader"
 export function PageHeaderDemo() {
   return (
     <PageHeader
-      actions={[{ label: "Export" }, { label: "Share" }]}
+      actions={[{ label: "Export" }, { label: "Invite people" }]}
       breadcrumbLabel="Breadcrumb"
       breadcrumbs={[
-        { label: "Home" },
-        { label: "Design system" },
-        { label: "Components", current: true },
+        { label: "Atrib Labs" },
+        { label: "People" },
+        { label: "Team members", current: true },
       ]}
-      description="Section description"
-      metaInfo="Meta info"
-      tabs={{ ariaLabel: "Page sections", items: ["Overview", "Details", "Settings"] }}
-      title="Section Title"
+      description="24 people at our studio on Farid Nada Street, Banha. Invite people or change their roles here."
+      metaInfo="Updated today at 09:30"
+      tabs={{ ariaLabel: "Page sections", items: ["All", "Design", "Engineering"] }}
+      title="Team members"
     />
   )
 }

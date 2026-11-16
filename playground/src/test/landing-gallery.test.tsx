@@ -9,7 +9,9 @@ vi.mock("@/components/ui/data-chart", () => ({
 
 afterEach(() => { vi.restoreAllMocks() })
 
-it("switches every example's language without moving the toolbar or resetting example state", () => {
+const WIDGET_COUNT = 15
+
+it("switches every widget's language without moving the toolbar or resetting widget state", () => {
   window.history.replaceState({}, "", "/#landing")
   vi.spyOn(window, "scrollTo").mockImplementation(() => {})
   render(<LandingPage />)
@@ -17,34 +19,33 @@ it("switches every example's language without moving the toolbar or resetting ex
   const toolbar = screen.getByRole("banner")
   const gallery = screen.getByRole("main")
   const cards = within(gallery).getAllByRole("article")
-  expect(cards).toHaveLength(16)
+  expect(cards).toHaveLength(WIDGET_COUNT)
+  // Every widget is named by its title.
+  cards.forEach((card) => expect(card).toHaveAccessibleName())
 
-  const task = within(gallery).getByRole("checkbox", { name: "Design the components" })
+  const task = within(gallery).getByRole("checkbox", { name: "Meet your buddy" })
   expect(task).not.toBeChecked()
   fireEvent.click(task)
   expect(task).toBeChecked()
 
-  fireEvent.click(within(toolbar).getByRole("button", { name: "العربية" }))
+  fireEvent.click(within(toolbar).getByText("العربية"))
   expect(toolbar).toHaveAttribute("dir", "ltr")
   expect(document.documentElement).toHaveAttribute("dir", "ltr")
   expect(gallery).toHaveAttribute("lang", "ar")
-  expect(within(gallery).getByRole("heading", { name: "مساحة عمل الاستوديو" })).toBeInTheDocument()
-  expect(within(gallery).getByRole("checkbox", { name: "تصميم المكونات" })).toBeChecked()
+  expect(within(gallery).getByRole("article", { name: "الأسبوع الأول" })).toBeInTheDocument()
+  expect(within(gallery).getByRole("checkbox", { name: "لقاء زميلك المرشد" })).toBeChecked()
   const arabicCards = within(gallery).getAllByRole("article")
-  expect(arabicCards).toHaveLength(16)
+  expect(arabicCards).toHaveLength(WIDGET_COUNT)
   arabicCards.forEach((card, index) => {
     expect(card).toBe(cards[index])
     expect(card).toHaveAttribute("dir", "rtl")
   })
 
-  fireEvent.click(within(toolbar).getByRole("button", { name: "English" }))
+  fireEvent.click(within(toolbar).getByText("English"))
   expect(toolbar).toHaveAttribute("dir", "ltr")
-  expect(document.documentElement).toHaveAttribute("dir", "ltr")
   expect(gallery).toHaveAttribute("lang", "en")
-  expect(within(gallery).getByRole("checkbox", { name: "Design the components" })).toBeChecked()
-  const englishCards = within(gallery).getAllByRole("article")
-  expect(englishCards).toHaveLength(16)
-  englishCards.forEach((card, index) => {
+  expect(within(gallery).getByRole("checkbox", { name: "Meet your buddy" })).toBeChecked()
+  within(gallery).getAllByRole("article").forEach((card, index) => {
     expect(card).toBe(cards[index])
     expect(card).toHaveAttribute("dir", "ltr")
   })

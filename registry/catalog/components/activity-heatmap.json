@@ -75,6 +75,6 @@
     "--bh-radius-sm-4",
     "--bh-space-3xl-16",
     "--bh-space-xs-4",
-    "--elevation-component-focus-ring"
+    "--elevation-component-focus-stroke"
   ]
 }

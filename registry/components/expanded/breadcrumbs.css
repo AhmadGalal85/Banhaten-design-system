@@ -7,10 +7,16 @@
   --breadcrumbs-surface: var(--bh-bg-raised);
   --breadcrumbs-radius: var(--bh-radius-lg-8);
 
+  /* Room for the focus ring (2px clear of the link, then 1px line and 2px halo) inside the scroll box, given back
+     with a negative margin so layout is unchanged. */
+  --breadcrumbs-focus-room: calc(var(--bh-space-xxs-2) + var(--bh-border-width-default) + var(--bh-focus-ring-width));
+
   box-sizing: border-box;
   display: block;
-  max-width: 100%;
+  max-width: calc(100% + var(--breadcrumbs-focus-room) * 2);
   min-width: 0;
+  margin: calc(var(--breadcrumbs-focus-room) * -1);
+  padding: var(--breadcrumbs-focus-room);
   overflow-x: auto;
   overflow-y: hidden;
   color: var(--breadcrumbs-color);
@@ -63,6 +69,8 @@
 }
 
 .ds-breadcrumbs a {
+  margin-inline: calc(var(--bh-space-xxs-2) * -1);
+  padding-inline: var(--bh-space-xxs-2);
   color: inherit;
   text-decoration: none;
 }
@@ -73,8 +81,8 @@
 
 .ds-breadcrumbs a:focus-visible {
   border-radius: var(--bh-radius-sm-4);
-  outline: var(--bh-focus-ring-width) solid var(--bh-border-focus);
-  outline-offset: var(--bh-space-xxs-2);
+  outline: none;
+  box-shadow: var(--elevation-component-focus-outline);
 }
 
 .ds-breadcrumbs .is-current {

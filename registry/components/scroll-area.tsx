@@ -48,7 +48,7 @@ const ScrollArea = React.forwardRef<
         data-slot="scroll-area-viewport"
         {...viewportProps}
         tabIndex={viewportProps?.tabIndex ?? 0}
-        className={cn("size-full rounded-[inherit] outline-none focus-visible:shadow-[var(--elevation-component-focus-ring)]", viewportProps?.className)}
+        className={cn("size-full rounded-[inherit] outline-none focus-visible:shadow-[var(--elevation-component-focus-stroke)]", viewportProps?.className)}
       >
         {children}
       </ScrollAreaPrimitive.Viewport>

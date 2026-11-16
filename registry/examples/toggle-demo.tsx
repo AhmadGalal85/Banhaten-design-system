@@ -11,7 +11,7 @@ export function ToggleDemo() {
         <Toggle
           checked={checked}
           onCheckedChange={setChecked}
-          aria-label="Toggle notifications"
+          aria-label="Train delay alerts"
         />
         <Toggle aria-label="Small toggle" size="sm" />
         <Toggle aria-label="Icon toggle" showIcon defaultChecked />
@@ -21,37 +21,37 @@ export function ToggleDemo() {
       <div className="grid gap-[var(--bh-space-3xl-16)] sm:grid-cols-2">
         <ToggleField
           defaultChecked
-          label="Label"
-          description="Supporting text"
+          label="Train delay alerts"
+          description="Get a text when your train to Ramses is late."
         />
         <ToggleField
           className="w-[var(--bh-space-15xl-224)]"
           controlPosition="end"
-          label="Label"
+          label="Platform changes"
         />
         <ToggleField
           disabled
-          label="Label"
-          description="Supporting text"
+          label="Weekly summary"
+          description="Every Sunday at 9:00."
         />
         <ToggleField
           defaultChecked
           showIcon
           size="sm"
-          label="Label"
+          label="Dark mode"
         />
       </div>
 
       <div dir="rtl" className="grid gap-[var(--bh-space-3xl-16)] sm:grid-cols-2">
         <ToggleField
           defaultChecked
-          label={"\u0627\u0644\u062a\u0633\u0645\u064a\u0629"}
-          description={"\u0646\u0635 \u0645\u0633\u0627\u0639\u062f"}
+          label={"تنبيهات تأخير القطار"}
+          description={"استلم رسالة عند تأخر قطارك إلى رمسيس."}
         />
         <ToggleField
           className="w-[var(--bh-space-15xl-224)]"
           controlPosition="end"
-          label={"\u0627\u0644\u062a\u0633\u0645\u064a\u0629"}
+          label={"تغيير الرصيف"}
         />
       </div>
     </div>

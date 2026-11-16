@@ -1,51 +1,78 @@
-import { ArrowUpRight, Check, Languages, Moon, Sun } from "lucide-react"
+import { ArrowUpRightIcon, MoonIcon, SunIcon } from "lucide-react"
+
+import { AppHeader, AppHeaderEnd, AppHeaderStart } from "@/components/ui/app-header"
 import { Button } from "@/components/ui/button"
+import { Divider } from "@/components/ui/divider"
+import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
 import { DirectionProvider } from "@/hooks/use-direction"
 import type { BrandTheme, Direction, RadiusMode, Theme } from "../app/types"
 
 const logo = new URL("../../../Logo/Banhaten logo.png", import.meta.url).href
-const themes: { id: BrandTheme; label: string; color: string }[] = [
-  { id: "gray", label: "Mono", color: "#52525b" },
-  { id: "purple", label: "Bloom", color: "#8756d9" },
-  { id: "blue", label: "Ocean", color: "#3276ff" },
-  { id: "green", label: "Forest", color: "#047857" },
+
+// Swatches preview the other palettes, so they can't come from the active theme's tokens.
+const palettes: { id: BrandTheme; label: string; swatch: string }[] = [
+  { id: "purple", label: "Bloom", swatch: "#8756d9" },
+  { id: "blue", label: "Ocean", swatch: "#3276ff" },
+  { id: "green", label: "Forest", swatch: "#047857" },
+  { id: "gray", label: "Mono", swatch: "#52525b" },
 ]
 const corners: { id: RadiusMode; label: string }[] = [
-  { id: "sharp", label: "Sharp" }, { id: "default", label: "Soft" }, { id: "rounded", label: "Round" },
+  { id: "default", label: "Default" },
+  { id: "rounded", label: "Rounded" },
+  { id: "sharp", label: "Sharp" },
 ]
+
 type GalleryToolbarProps = {
-  direction: Direction; theme: Theme; brand: BrandTheme; radius: RadiusMode
-  onDirectionChange: (direction: Direction) => void; onThemeChange: (theme: Theme) => void
-  onBrandChange: (brand: BrandTheme) => void; onRadiusChange: (radius: RadiusMode) => void
+  direction: Direction
+  theme: Theme
+  brand: BrandTheme
+  radius: RadiusMode
+  onDirectionChange: (direction: Direction) => void
+  onThemeChange: (theme: Theme) => void
+  onBrandChange: (brand: BrandTheme) => void
+  onRadiusChange: (radius: RadiusMode) => void
 }
 
 export function GalleryToolbar({ direction, theme, brand, radius, onDirectionChange, onThemeChange, onBrandChange, onRadiusChange }: GalleryToolbarProps) {
   return (
     <DirectionProvider dir="ltr">
-      <header className="landing-topbar" dir="ltr" lang="en">
-        <a className="landing-wordmark" href="#landing" aria-label="Banhaten playground"><img src={logo} alt="" width="30" height="30" /><span>banhaten<small>COMPONENT PLAYGROUND</small></span></a>
-        <div className="landing-controls" aria-label="Gallery appearance">
-          <div className="landing-control-group" role="group" aria-label="Language">
-            <Languages aria-hidden="true" className="landing-control-icon" />
-            <div className="landing-segment">
-              <Button size="sm" variant={direction === "ltr" ? "secondary" : "ghost"} aria-pressed={direction === "ltr"} lang="en" onClick={() => onDirectionChange("ltr")}>English</Button>
-              <Button size="sm" variant={direction === "rtl" ? "secondary" : "ghost"} aria-pressed={direction === "rtl"} lang="ar" onClick={() => onDirectionChange("rtl")}>العربية</Button>
-            </div>
-          </div>
-          <div className="landing-control-group landing-theme-control" role="group" aria-label="Color style">
-            <span className="landing-control-label">Palette</span>
-            {themes.map((item) => <Button key={item.id} size="sm" variant="ghost" className="landing-theme-choice" aria-label={item.label} aria-pressed={brand === item.id} title={item.label} onClick={() => onBrandChange(item.id)}><span style={{ backgroundColor: item.color }}>{brand === item.id && <Check aria-hidden="true" />}</span></Button>)}
-          </div>
-          <div className="landing-control-group" role="group" aria-label="Corner style">
-            <span className="landing-control-label">Corners</span>
-            <div className="landing-segment">{corners.map((item) => <Button key={item.id} size="sm" variant={radius === item.id ? "secondary" : "ghost"} aria-pressed={radius === item.id} onClick={() => onRadiusChange(item.id)}>{item.label}</Button>)}</div>
-          </div>
+      <AppHeader dir="ltr" lang="en" className="sticky top-0 z-40 flex-wrap gap-y-[var(--bh-space-md-8)] py-[var(--bh-space-md-8)]">
+        <AppHeaderStart className="min-w-0">
+          <a href="#landing" className="flex items-center gap-[var(--bh-space-md-8)] rounded-[var(--bh-radius-lg-8)] text-[var(--bh-content-default)] focus-visible:shadow-[var(--elevation-component-focus-ring)] focus-visible:outline-none">
+            <img src={logo} alt="" width={32} height={32} className="size-[var(--bh-space-6xl-32)] rounded-[var(--bh-radius-lg-8)]" />
+            <span className="bh-text-body-md-semibold">Banhaten</span>
+            <span className="bh-text-body-sm-regular text-[var(--bh-content-muted)] max-sm:hidden">Gallery</span>
+          </a>
+        </AppHeaderStart>
+
+        <div role="group" aria-label="Gallery appearance" className="order-last flex w-full items-center gap-[var(--bh-space-xl-12)] overflow-x-auto lg:order-none lg:w-auto lg:overflow-visible">
+          <SegmentedControl aria-label="Language" density="compact" className="shrink-0" value={direction} onValueChange={(value) => { if (value === "ltr" || value === "rtl") onDirectionChange(value) }}>
+            <SegmentedControlItem value="ltr" lang="en">English</SegmentedControlItem>
+            <SegmentedControlItem value="rtl" lang="ar">العربية</SegmentedControlItem>
+          </SegmentedControl>
+          <Divider direction="vertical" decorative className="h-[var(--bh-space-4xl-20)] shrink-0" />
+          <SegmentedControl aria-label="Palette" density="compact" className="shrink-0" value={brand} onValueChange={(value) => { const next = palettes.find((item) => item.id === value); if (next) onBrandChange(next.id) }}>
+            {palettes.map((item) => (
+              <SegmentedControlItem key={item.id} value={item.id} aria-label={item.label} title={item.label}>
+                <span aria-hidden="true" className="size-[var(--bh-space-xl-12)] shrink-0 rounded-[var(--bh-radius-full)]" style={{ background: item.swatch }} />
+              </SegmentedControlItem>
+            ))}
+          </SegmentedControl>
+          <Divider direction="vertical" decorative className="h-[var(--bh-space-4xl-20)] shrink-0" />
+          <SegmentedControl aria-label="Corners" density="compact" className="shrink-0" value={radius} onValueChange={(value) => { const next = corners.find((item) => item.id === value); if (next) onRadiusChange(next.id) }}>
+            {corners.map((item) => <SegmentedControlItem key={item.id} value={item.id}>{item.label}</SegmentedControlItem>)}
+          </SegmentedControl>
         </div>
-        <div className="landing-header-actions">
-          <Button variant="ghost" size="icon" aria-label={theme === "light" ? "Switch to dark mode" : "Switch to light mode"} onClick={() => onThemeChange(theme === "light" ? "dark" : "light")}>{theme === "light" ? <Moon aria-hidden="true" /> : <Sun aria-hidden="true" />}</Button>
-          <Button asChild variant="outline" size="sm"><a href="#overview">Docs<ArrowUpRight data-icon="inline-end" aria-hidden="true" /></a></Button>
-        </div>
-      </header>
+
+        <AppHeaderEnd className="ms-auto lg:ms-0">
+          <Button variant="ghost" size="icon-sm" aria-label={theme === "light" ? "Switch to dark mode" : "Switch to light mode"} onClick={() => onThemeChange(theme === "light" ? "dark" : "light")}>
+            {theme === "light" ? <MoonIcon aria-hidden="true" /> : <SunIcon aria-hidden="true" />}
+          </Button>
+          <Button asChild variant="outline" size="sm">
+            <a href="#overview">Docs<ArrowUpRightIcon aria-hidden="true" /></a>
+          </Button>
+        </AppHeaderEnd>
+      </AppHeader>
     </DirectionProvider>
   )
 }

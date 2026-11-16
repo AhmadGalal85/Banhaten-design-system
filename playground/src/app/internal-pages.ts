@@ -1,5 +1,5 @@
 /**
- * Whether the sidebar shows maintainer-only groups (Internal, Visual QA).
+ * Whether the sidebar shows the maintainer-only Internal group.
  *
  * Off by default so readers see the docs only. Maintainers turn it on with the
  * sidebar toggle or by opening the site with `?internal` (`?internal=0` turns

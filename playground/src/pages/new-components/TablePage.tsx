@@ -29,6 +29,22 @@ import {
   ComponentDocPage,
   type DocAlternative,
 } from "../shared/component-doc-page"
+import { portraits } from "../../lib/portraits"
+
+// Everyone on this page keeps one library portrait, matched to them.
+const peoplePortraits: Record<string, string> = {
+  "Ahmed Galal": portraits[0],
+  "Salma Nabil": portraits[5],
+  "Wesam Tarek Abdelrahman Abdelaziz El-Sayed Abdelghany": portraits[4],
+  "Menna Hassan": portraits[1],
+  "Laila Mansour": portraits[3],
+  "Malek Adel": portraits[2],
+  "Naguib Fawzy": portraits[6],
+}
+
+function portraitFor(name: string) {
+  return peoplePortraits[name]
+}
 
 type VariantRow = TableRowBase & {
   example: TableItem
@@ -113,21 +129,29 @@ const identityRows: VariantRow[] = [
   {
     id: "identity-avatar-text",
     variant: "Avatar + text",
-    example: { type: "avatarText", name: "Maya Chen", caption: "Product designer" },
+    example: {
+      type: "avatarText",
+      name: "Menna Hassan",
+      caption: "Engineering manager",
+      src: portraitFor("Menna Hassan"),
+    },
     note: "Name + caption",
   },
   {
     id: "identity-only-avatar",
     variant: "Only avatar",
-    example: { type: "onlyAvatar", alt: "Ahmed Galal" },
-    note: "Initials fallback",
+    example: { type: "onlyAvatar", alt: "Ahmed Galal", src: portraitFor("Ahmed Galal") },
+    note: "Portrait",
   },
   {
     id: "identity-avatar-stack",
     variant: "Avatar stack",
     example: {
       type: "avatarStack",
-      avatars: [{ alt: "Maya Chen" }, { alt: "Nora Ali" }, { alt: "Sam Rivera" }],
+      avatars: ["Menna Hassan", "Laila Mansour", "Malek Adel"].map((alt) => ({
+        alt,
+        src: portraitFor(alt),
+      })),
       canAdd: true,
       count: 4,
     },
@@ -139,13 +163,13 @@ const contentRows: VariantRow[] = [
   {
     id: "content-leading",
     variant: "Base leading",
-    example: { type: "text", value: "Component audit", weight: "medium" },
+    example: { type: "text", value: "Atrib Clinics", weight: "medium" },
     note: "Strong text",
   },
   {
     id: "content-regular",
     variant: "Base regular",
-    example: { type: "text", value: "Design review" },
+    example: { type: "text", value: "Booking flow" },
     note: "Default text",
   },
   {
@@ -157,7 +181,7 @@ const contentRows: VariantRow[] = [
   {
     id: "content-file",
     variant: "File",
-    example: { type: "file", label: "Report.pdf" },
+    example: { type: "file", label: "Clinic brief.pdf" },
     note: "File row",
   },
   {
@@ -181,10 +205,10 @@ const labelRows: VariantRow[] = [
     example: {
       type: "badges",
       items: [
-        { dot: true, label: "Label", tone: "blue" },
-        { label: "Label", tone: "fuchsia" },
-        { label: "Label", tone: "amber" },
-        { label: "Label", tone: "neutral" },
+        { dot: true, label: "Web", tone: "blue" },
+        { label: "Arabic", tone: "fuchsia" },
+        { label: "Mobile", tone: "amber" },
+        { label: "Maps", tone: "neutral" },
       ],
       maxVisible: 3,
     },
@@ -196,9 +220,9 @@ const labelRows: VariantRow[] = [
     example: {
       type: "badges",
       items: [
-        { dot: true, label: "Label", tone: "success" },
-        { dot: true, label: "Label", tone: "warning" },
-        { dot: true, label: "Label", tone: "danger" },
+        { dot: true, label: "On track", tone: "success" },
+        { dot: true, label: "At risk", tone: "warning" },
+        { dot: true, label: "Overdue", tone: "danger" },
       ],
     },
     note: "Token tones",
@@ -206,13 +230,13 @@ const labelRows: VariantRow[] = [
   {
     id: "labels-tags",
     variant: "Tags",
-    example: { type: "tags", items: ["Label", "Label", "Label"] },
+    example: { type: "tags", items: ["Banha", "Qalyub", "Toukh"] },
     note: "Inline chips",
   },
   {
     id: "labels-tags-overflow",
     variant: "Tags overflow",
-    example: { type: "tags", items: ["Label", "Label", "Label", "Label", "Label"], maxVisible: 3 },
+    example: { type: "tags", items: ["Banha", "Qalyub", "Toukh", "Kafr Shukr", "Shibin El Qanater"], maxVisible: 3 },
     note: "Overflow +2",
   },
 ]
@@ -303,15 +327,16 @@ const rtlRows: VariantRow[] = [
     variant: "Avatar + text",
     example: {
       type: "avatarText",
-      name: "Maximiliano Alessandro Fernández de la Vega y Santibáñez",
-      caption: "maximiliano.alessandro.fernandez@enterprise-procurement.example.com",
+      name: "Wesam Tarek Abdelrahman Abdelaziz El-Sayed Abdelghany",
+      caption: "wesam.tarek.abdelrahman@qalyubia-industrial-procurement.example.com",
+      src: portraitFor("Wesam Tarek Abdelrahman Abdelaziz El-Sayed Abdelghany"),
     },
     note: "Mixed direction",
   },
   {
     id: "rtl-tags",
     variant: "Tags",
-    example: { type: "tags", items: ["Label", "Label", "Label"] },
+    example: { type: "tags", items: ["بنها", "قليوب", "طوخ"] },
     note: "Mirrored",
   },
   {
@@ -345,13 +370,17 @@ const identityCode = `const rows: VariantRow[] = [
   { id: "identity-checkbox", variant: "Checkbox item", note: "Mixed state",
     example: { type: "checkbox", checked: true, indeterminate: true } },
   { id: "identity-avatar-text", variant: "Avatar + text", note: "Name + caption",
-    example: { type: "avatarText", name: "Maya Chen", caption: "Product designer" } },
-  { id: "identity-only-avatar", variant: "Only avatar", note: "Initials fallback",
-    example: { type: "onlyAvatar", alt: "Ahmed Galal" } },
+    example: { type: "avatarText", name: "Menna Hassan", caption: "Engineering manager", src: portraits[1] } },
+  { id: "identity-only-avatar", variant: "Only avatar", note: "Portrait",
+    example: { type: "onlyAvatar", alt: "Ahmed Galal", src: portraits[0] } },
   { id: "identity-avatar-stack", variant: "Avatar stack", note: "Group + add",
     example: {
       type: "avatarStack",
-      avatars: [{ alt: "Maya Chen" }, { alt: "Nora Ali" }, { alt: "Sam Rivera" }],
+      avatars: [
+        { alt: "Menna Hassan", src: portraits[1] },
+        { alt: "Laila Mansour", src: portraits[3] },
+        { alt: "Malek Adel", src: portraits[2] },
+      ],
       canAdd: true,
       count: 4,
     } },
@@ -366,13 +395,13 @@ const identityCode = `const rows: VariantRow[] = [
 
 const contentCode = `const rows: VariantRow[] = [
   { id: "content-leading", variant: "Base leading", note: "Strong text",
-    example: { type: "text", value: "Component audit", weight: "medium" } },
+    example: { type: "text", value: "Atrib Clinics", weight: "medium" } },
   { id: "content-regular", variant: "Base regular", note: "Default text",
-    example: { type: "text", value: "Design review" } },
+    example: { type: "text", value: "Booking flow" } },
   { id: "content-subtle", variant: "Subtle", note: "Muted text",
     example: { type: "text", value: "Updated 2 min ago", tone: "subtle" } },
   { id: "content-file", variant: "File", note: "File row",
-    example: { type: "file", label: "Report.pdf" } },
+    example: { type: "file", label: "Clinic brief.pdf" } },
   { id: "content-brand", variant: "Brand logo + text", note: "Logo cell",
     example: { type: "brandLogoText", label: "Banhaten" } },
   { id: "content-image", variant: "Image", note: "Media cell",
@@ -386,10 +415,10 @@ const labelsCode = `const rows: VariantRow[] = [
     example: {
       type: "badges",
       items: [
-        { dot: true, label: "Label", tone: "blue" },
-        { label: "Label", tone: "fuchsia" },
-        { label: "Label", tone: "amber" },
-        { label: "Label", tone: "neutral" },
+        { dot: true, label: "Web", tone: "blue" },
+        { label: "Arabic", tone: "fuchsia" },
+        { label: "Mobile", tone: "amber" },
+        { label: "Maps", tone: "neutral" },
       ],
       maxVisible: 3,
     } },
@@ -397,15 +426,15 @@ const labelsCode = `const rows: VariantRow[] = [
     example: {
       type: "badges",
       items: [
-        { dot: true, label: "Label", tone: "success" },
-        { dot: true, label: "Label", tone: "warning" },
-        { dot: true, label: "Label", tone: "danger" },
+        { dot: true, label: "On track", tone: "success" },
+        { dot: true, label: "At risk", tone: "warning" },
+        { dot: true, label: "Overdue", tone: "danger" },
       ],
     } },
   { id: "labels-tags", variant: "Tags", note: "Inline chips",
-    example: { type: "tags", items: ["Label", "Label", "Label"] } },
+    example: { type: "tags", items: ["Banha", "Qalyub", "Toukh"] } },
   { id: "labels-tags-overflow", variant: "Tags overflow", note: "Overflow +2",
-    example: { type: "tags", items: ["Label", "Label", "Label", "Label", "Label"], maxVisible: 3 } },
+    example: { type: "tags", items: ["Banha", "Qalyub", "Toukh", "Kafr Shukr", "Shibin El Qanater"], maxVisible: 3 } },
 ]
 
 <Table columns={baseVariantColumns} rows={rows} />`
@@ -453,11 +482,11 @@ const rtlGroupCode = `const rows: VariantRow[] = [
   { id: "rtl-avatar-text", variant: "Avatar + text", note: "Mixed direction",
     example: {
       type: "avatarText",
-      name: "Maximiliano Alessandro Fernández de la Vega y Santibáñez",
-      caption: "maximiliano.alessandro.fernandez@enterprise-procurement.example.com",
+      name: "Wesam Tarek Abdelrahman Abdelaziz El-Sayed Abdelghany",
+      caption: "wesam.tarek.abdelrahman@qalyubia-industrial-procurement.example.com",
     } },
   { id: "rtl-tags", variant: "Tags", note: "Mirrored",
-    example: { type: "tags", items: ["Label", "Label", "Label"] } },
+    example: { type: "tags", items: ["بنها", "قليوب", "طوخ"] } },
   { id: "rtl-progress", variant: "Progress", note: "RTL fill",
     example: { type: "progress", value: 64, label: "64%", tone: "brand" } },
   { id: "rtl-image", variant: "Image", note: "Media",
@@ -545,19 +574,19 @@ type ProjectDataFilter = "All" | ProjectDataRow["status"]
 const dataTableRows: ProjectDataRow[] = [
   {
     id: "token-contract",
-    owner: "Maya Chen",
+    owner: "Menna Hassan",
     priority: "High",
     progress: 92,
-    project: "Token contract",
+    project: "Nile Shipping tracker",
     status: "Ready",
     updated: "Today",
   },
   {
     id: "rtl-matrix",
-    owner: "Nora Ali",
+    owner: "Laila Mansour",
     priority: "High",
     progress: 74,
-    project: "RTL matrix",
+    project: "Moshtohor Farms launch",
     status: "Review",
     updated: "Yesterday",
   },
@@ -566,36 +595,36 @@ const dataTableRows: ProjectDataRow[] = [
     owner: "Ahmed Galal",
     priority: "Medium",
     progress: 58,
-    project: "Data table",
+    project: "Atrib Clinics booking",
     status: "Review",
-    updated: "Jun 12",
+    updated: "Nov 12",
   },
   {
     id: "registry-cli",
-    owner: "Sam Rivera",
+    owner: "Malek Adel",
     priority: "Medium",
     progress: 86,
-    project: "Registry CLI",
+    project: "Al-Fellal Bookshop site",
     status: "Ready",
-    updated: "Jun 11",
+    updated: "Nov 11",
   },
   {
     id: "audit-backgrounds",
-    owner: "Leila Haddad",
+    owner: "Salma Nabil",
     priority: "Low",
     progress: 41,
-    project: "Audit backgrounds",
+    project: "Qalyubia Fresh dashboard",
     status: "Blocked",
-    updated: "Jun 10",
+    updated: "Nov 10",
   },
   {
     id: "component-docs",
-    owner: "Maya Chen",
+    owner: "Menna Hassan",
     priority: "Low",
     progress: 68,
-    project: "Component docs",
+    project: "Farid Nada Pharmacy chat",
     status: "Ready",
-    updated: "Jun 09",
+    updated: "Nov 09",
   },
 ]
 
@@ -618,7 +647,12 @@ const dataTableColumns: TableColumn<ProjectDataRow>[] = [
     sortable: true,
     searchValue: (row) => row.owner,
     sortValue: (row) => row.owner,
-    item: (row) => ({ type: "avatarText", name: row.owner, caption: row.priority }),
+    item: (row) => ({
+      type: "avatarText",
+      name: row.owner,
+      caption: row.priority,
+      src: portraitFor(row.owner),
+    }),
   },
   {
     id: "status",
@@ -675,7 +709,12 @@ const densityColumns: TableColumn<ProjectDataRow>[] = [
     id: "owner",
     header: "Owner",
     width: 180,
-    item: (row) => ({ type: "avatarText", name: row.owner, caption: row.priority }),
+    item: (row) => ({
+      type: "avatarText",
+      name: row.owner,
+      caption: row.priority,
+      src: portraitFor(row.owner),
+    }),
   },
   {
     id: "updated",
@@ -712,11 +751,11 @@ const rowStateColumns: TableColumn<RowStateRow>[] = [
 ]
 
 const rowStateRows: RowStateRow[] = [
-  { id: "row-state-default", project: "Token contract", note: "default" },
-  { id: "row-state-selected", project: "RTL matrix", note: "selected" },
+  { id: "row-state-default", project: "Nile Shipping tracker", note: "default" },
+  { id: "row-state-selected", project: "Moshtohor Farms launch", note: "selected" },
   {
     id: "row-state-disabled",
-    project: "Audit backgrounds",
+    project: "Qalyubia Fresh dashboard",
     note: "disabled",
     state: "disabled",
   },
@@ -743,8 +782,8 @@ type AnatomyRow = TableRowBase & {
 }
 
 const anatomyRows: AnatomyRow[] = [
-  { id: "anatomy-ready", name: "Token contract", status: "Ready" },
-  { id: "anatomy-review", name: "RTL matrix", status: "Review" },
+  { id: "anatomy-ready", name: "Nile Shipping tracker", status: "Ready" },
+  { id: "anatomy-review", name: "Atrib Clinics booking", status: "Review" },
 ]
 
 const anatomyColumns: TableColumn<AnatomyRow>[] = [
@@ -794,8 +833,8 @@ const columns: TableColumn<ProjectRow>[] = [
 ]
 
 const rows: ProjectRow[] = [
-  { id: "anatomy-ready", name: "Token contract", status: "Ready" },
-  { id: "anatomy-review", name: "RTL matrix", status: "Review" },
+  { id: "anatomy-ready", name: "Nile Shipping tracker", status: "Ready" },
+  { id: "anatomy-review", name: "Atrib Clinics booking", status: "Review" },
 ]
 
 export function TableBase() {
@@ -822,7 +861,7 @@ const dataTableCode = `const filters: DataTableFilter<ProjectDataRow>[] = [
   bulkActions={[{ label: "Archive", variant: "outline" }]}
   columns={dataTableColumns}
   defaultSort={dataSort}
-  description="A complete table workflow built from Banhaten Table, Toolbar, Pagination, Spinner, and tokens."
+  description="Atrib Labs client work across Banha and Qalyubia, tracked from the first brief to launch day."
   emptyState={{
     description: "Try another search or return to all statuses.",
     title: "No matching projects",
@@ -835,7 +874,7 @@ const dataTableCode = `const filters: DataTableFilter<ProjectDataRow>[] = [
   search={{ label: "Search projects", placeholder: "Search projects..." }}
   selectedRowIds={selectedDataRows}
   sort={dataSort}
-  title="Component Operations"
+  title="Client projects"
 />`
 
 const arabicResultsSummary: DataTableLabels["resultsSummary"] = ({
@@ -862,7 +901,7 @@ const arabicResultsSummary: DataTableLabels["resultsSummary"] = ({ from, to, tot
   }}
   rows={rows}
   search={false}
-  title="المشاريع"
+  title="مشاريع العملاء"
 />`
 
 const keyedValuesCode = `import { Table, type TableColumn, type TableRowBase } from "@/components/ui/expanded/Table"
@@ -903,9 +942,9 @@ type SublineRow = TableRowBase & {
 }
 
 const sublineRows: SublineRow[] = [
-  { department: "Digital", id: "req-1042", location: "Riyadh", manager: "Maya Chen", managerRole: "Design lead", reference: "REQ-1042 · Product", request: "Senior Product Designer" },
-  { department: "Digital", id: "req-1038", location: "Jeddah", manager: "Nora Ali", managerRole: "Engineering manager", reference: "REQ-1038 · Platform", request: "Frontend Engineer" },
-  { department: "IT", id: "req-1031", location: "Riyadh", manager: "Sam Rivera", managerRole: "IT manager", reference: "REQ-1031 · Operations", request: "IT Specialist" },
+  { department: "Digital", id: "req-1042", location: "Banha", manager: "Ahmed Galal", managerRole: "Product designer", reference: "REQ-1042 · Product", request: "Senior Product Designer" },
+  { department: "Digital", id: "req-1038", location: "Cairo", manager: "Menna Hassan", managerRole: "Engineering manager", reference: "REQ-1038 · Platform", request: "Frontend Engineer" },
+  { department: "IT", id: "req-1031", location: "Banha", manager: "Naguib Fawzy", managerRole: "Head of operations", reference: "REQ-1031 · Operations", request: "IT Specialist" },
 ]
 
 const sublineColumns: TableColumn<SublineRow>[] = [
@@ -920,7 +959,12 @@ const sublineColumns: TableColumn<SublineRow>[] = [
     id: "manager",
     header: "Hiring manager",
     width: 220,
-    item: (row) => ({ type: "avatarText", caption: row.managerRole, name: row.manager }),
+    item: (row) => ({
+      type: "avatarText",
+      caption: row.managerRole,
+      name: row.manager,
+      src: portraitFor(row.manager),
+    }),
   },
   {
     id: "department",
@@ -933,7 +977,7 @@ const sublineColumns: TableColumn<SublineRow>[] = [
 const sublineCode = `// Table: set caption on text, avatarText, brandLogoText, payment, or image items.
 const columns: TableColumn<RequestRow>[] = [
   { id: "request", header: "Request", width: "fill", item: (row) => ({ type: "text", weight: "medium", value: row.request, caption: row.reference }) },
-  { id: "manager", header: "Hiring manager", width: 220, item: (row) => ({ type: "avatarText", name: row.manager, caption: row.managerRole }) },
+  { id: "manager", header: "Hiring manager", width: 220, item: (row) => ({ type: "avatarText", name: row.manager, caption: row.managerRole, src: portraitFor(row.manager) }) },
   { id: "department", header: "Department", width: 150, item: (row) => ({ type: "text", tone: "subtle", value: row.department, caption: row.location }) },
 ]
 
@@ -973,9 +1017,9 @@ const statesCode = `{/* Row states: default, selected, and disabled. */}
 <Table
   columns={rowStateColumns}
   rows={[
-    { id: "row-state-default", project: "Token contract", note: "default" },
-    { id: "row-state-selected", project: "RTL matrix", note: "selected" },
-    { id: "row-state-disabled", project: "Audit backgrounds", note: "disabled", state: "disabled" },
+    { id: "row-state-default", project: "Nile Shipping tracker", note: "default" },
+    { id: "row-state-selected", project: "Moshtohor Farms launch", note: "selected" },
+    { id: "row-state-disabled", project: "Qalyubia Fresh dashboard", note: "disabled", state: "disabled" },
   ]}
   selectedRowIds={["row-state-selected"]}
 />
@@ -1041,7 +1085,7 @@ export default function TablePage() {
             bulkActions={[{ label: "Archive", variant: "outline" }]}
             columns={dataTableColumns}
             defaultSort={dataSort}
-            description="A complete table workflow built from Banhaten Table, Toolbar, Pagination, Spinner, and tokens."
+            description="Atrib Labs client work across Banha and Qalyubia, tracked from the first brief to launch day."
             emptyState={{
               description: "Try another search or return to all statuses.",
               title: "No matching projects",
@@ -1054,7 +1098,7 @@ export default function TablePage() {
             search={{ label: "Search projects", placeholder: "Search projects..." }}
             selectedRowIds={selectedDataRows}
             sort={dataSort}
-            title="Component Operations"
+            title="Client projects"
           />
         </div>
       ),
@@ -1079,7 +1123,7 @@ export default function TablePage() {
             }}
             rows={dataTableRows}
             search={false}
-            title="المشاريع"
+            title="مشاريع العملاء"
           />
         </div>
       ),

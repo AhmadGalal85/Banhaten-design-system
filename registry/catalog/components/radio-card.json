@@ -119,6 +119,7 @@
     "--bh-text-body-sm-regular-letter-spacing",
     "--bh-text-body-sm-regular-line-height",
     "--elevation-component-default",
+    "--elevation-component-focus-ring",
     "--elevation-radio-card",
     "--elevation-radio-card-current",
     "--elevation-radio-card-disabled",

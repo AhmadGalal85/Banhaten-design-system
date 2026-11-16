@@ -107,6 +107,6 @@
     "--bh-timeline-leading-date-width",
     "--bh-timeline-narrow-width",
     "--bh-timeline-sidebar-width",
-    "--elevation-component-focus-ring"
+    "--elevation-component-focus-stroke"
   ]
 }

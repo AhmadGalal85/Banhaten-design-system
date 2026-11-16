@@ -43,7 +43,7 @@ Code uses lowercase semantic state values: `finished`, `active`, and `inactive`.
 ```tsx
 <OnboardingStepListItem
   state="finished"
-  label="Label"
+  label="Sign your contract"
   dir="ltr"
   showLeadingLine
   showTrailingLine

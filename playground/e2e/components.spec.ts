@@ -1,22 +1,5 @@
-import fs from "node:fs"
-import path from "node:path"
-import { fileURLToPath } from "node:url"
-
 import { expect, test } from "@playwright/test"
 import AxeBuilder from "@axe-core/playwright"
-
-const backgroundsDirectory = path.resolve(
-  path.dirname(fileURLToPath(import.meta.url)),
-  "../src/app/backgrounds"
-)
-const backgroundIds = fs
-  .readdirSync(backgroundsDirectory, { withFileTypes: true })
-  .filter((entry) => entry.isDirectory())
-  .map((entry) => entry.name)
-  .filter((id) =>
-    fs.existsSync(path.join(backgroundsDirectory, id, "scenario.ts"))
-  )
-  .sort((left, right) => left.localeCompare(right))
 
 test.describe("control density and golden recipes", () => {
   test.beforeEach(async ({ page }) => {
@@ -371,7 +354,7 @@ test.describe("popover", () => {
   test("owns dismissal, focus return, and portalled RTL", async ({ page }) => {
     const trigger = page
       .locator("#popover-base-card")
-      .getByRole("button", { name: "Open popover" })
+      .getByRole("button", { name: "Pickup hours" })
 
     await trigger.click()
     await expect(page.getByRole("dialog")).toBeVisible()
@@ -381,7 +364,7 @@ test.describe("popover", () => {
 
     const rtlTrigger = page
       .locator("#popover-alternative-rtl")
-      .getByRole("button", { name: "افتح المنبثق" })
+      .getByRole("button", { name: "مواعيد الاستلام" })
     await rtlTrigger.click()
     await expect(page.getByRole("dialog")).toHaveAttribute("dir", "rtl")
   })
@@ -401,7 +384,7 @@ test.describe("popover", () => {
 
   test("has no serious or critical accessibility violations", async ({ page }) => {
     const results = await new AxeBuilder({ page })
-      .include('[data-registry-component-docs="popover"]')
+      .include("section#popover")
       .analyze()
     const blockingViolations = results.violations.filter(
       (violation) =>
@@ -449,7 +432,7 @@ test.describe("documentation shell", () => {
   })
 
   test("previews display settings on hover and commits them only on click", async ({ page }) => {
-    await page.goto("/#background-delivery-tracking")
+    await page.goto("/#button")
     await page.getByRole("button", { name: "Customize settings" }).click()
 
     const dialog = page.getByRole("dialog", { name: "Customize" })
@@ -613,12 +596,12 @@ test.describe("token and contrast documentation", () => {
 
   test("reports the full clean contrast audit and supports pass/fail filtering", async ({ page }) => {
     await page.goto("/#color-contrast")
-    await expect(page.getByText("938", { exact: true })).toHaveCount(2)
+    await expect(page.getByText("854", { exact: true })).toHaveCount(2)
     await expect(page.getByText("0", { exact: true })).toBeVisible()
     await page.getByLabel("Status").selectOption("pass")
-    await expect(page.getByText(/Showing 938 of 938/)).toBeVisible()
+    await expect(page.getByText(/Showing 854 of 854/)).toBeVisible()
     await page.getByRole("searchbox", { name: "Search", exact: true }).fill("focus")
-    await expect(page.getByText(/Showing .* of 938/)).toBeVisible()
+    await expect(page.getByText(/Showing .* of 854/)).toBeVisible()
   })
 
   test("keeps semantic tokens live across theme overrides", async ({ page }) => {
@@ -655,226 +638,5 @@ test.describe("adaptive system modes", () => {
       await page.emulateMedia({ forcedColors: "active" })
       expect(await page.evaluate(() => matchMedia("(forced-colors: active)").matches)).toBe(true)
     }
-  })
-})
-
-test.describe("table variations background", () => {
-  test("catalogs every table item across focused LTR and RTL examples", async ({
-    page,
-  }) => {
-    await page.goto("/#background-table-variations")
-    await expect(page.getByRole("link", { name: "37. Tables" })).toBeVisible()
-
-    const frame = page.locator(
-      '#background-table-variations [data-background-implementation-ready="true"]'
-    )
-    await expect(frame).toBeVisible()
-
-    const groups = frame.locator("[data-table-variation-group]")
-    await expect(groups).toHaveCount(6)
-    await expect(frame.getByRole("table")).toHaveCount(7)
-
-    const surfaceShadows = await groups.first().evaluate((card) => {
-      const body = card.querySelector<HTMLElement>(".table-variations-card__body")
-      const table = card.querySelector<HTMLElement>(".ds-table-wrap")
-      if (!body || !table) throw new Error("Incomplete table variation card")
-
-      const resolveShadow = (token: string) => {
-        const probe = document.createElement("div")
-        probe.style.boxShadow = `var(${token})`
-        card.append(probe)
-        const value = getComputedStyle(probe).boxShadow
-        probe.remove()
-        return value
-      }
-
-      return {
-        body: getComputedStyle(body).boxShadow,
-        card: getComputedStyle(card).boxShadow,
-        componentDefault: resolveShadow("--elevation-component-default"),
-        small: resolveShadow("--elevation-02"),
-        table: getComputedStyle(table).boxShadow,
-      }
-    })
-
-    expect(surfaceShadows.card).toBe(surfaceShadows.small)
-    expect(surfaceShadows.card).not.toBe(surfaceShadows.componentDefault)
-    expect(surfaceShadows.body).toBe("none")
-    expect(surfaceShadows.table).toBe("none")
-
-    const renderedItemTypes = await groups.evaluateAll((elements) =>
-      Array.from(
-        new Set(
-          elements.flatMap((element) =>
-            (element.getAttribute("data-cell-types") || "")
-              .split(/\s+/)
-              .filter(Boolean)
-          )
-        )
-      ).sort()
-    )
-    expect(renderedItemTypes).toEqual(
-      [
-        "action",
-        "actionGroup",
-        "avatarStack",
-        "avatarText",
-        "badges",
-        "brandLogoText",
-        "checkbox",
-        "file",
-        "image",
-        "onlyAvatar",
-        "payment",
-        "progress",
-        "rating",
-        "tags",
-        "text",
-        "toggle",
-      ].sort()
-    )
-
-    await expect(frame.getByRole("progressbar")).toHaveCount(2)
-    await expect(frame.getByRole("switch")).toHaveCount(3)
-    await expect(frame.getByText("40%", { exact: true })).toBeVisible()
-    await expect(frame.getByText("82%", { exact: true })).toBeVisible()
-
-    const assertNoClipping = async () => {
-      const clipped = await frame
-        .locator(".table-variations-card, .table-variations-card td")
-        .evaluateAll((elements) =>
-          elements
-            .filter(
-              (element) =>
-                element.scrollWidth > element.clientWidth + 1 ||
-                element.scrollHeight > element.clientHeight + 1
-            )
-            .map((element) => (element.textContent || "").trim().replace(/\s+/g, " "))
-        )
-      expect(clipped).toEqual([])
-    }
-
-    const assertTablesMeetTheirInlineEnd = async () => {
-      const measurements = await frame.locator(".ds-table-wrap").evaluateAll((elements) =>
-        elements.map((element) => {
-          const table = element.querySelector<HTMLElement>(".ds-table")
-          if (!table) throw new Error("Missing table inside its scroll wrapper")
-
-          const wrapRect = element.getBoundingClientRect()
-          const tableRect = table.getBoundingClientRect()
-          const style = getComputedStyle(element)
-          const borderLeft = Number.parseFloat(style.borderLeftWidth)
-          const borderRight = Number.parseFloat(style.borderRightWidth)
-          const edgeGap = style.direction === "rtl"
-            ? Math.abs(tableRect.left - wrapRect.left - borderLeft)
-            : Math.abs(wrapRect.right - borderRight - tableRect.right)
-
-          return {
-            edgeGap,
-            scrollbarGutter: style.scrollbarGutter,
-          }
-        })
-      )
-
-      expect(measurements).toHaveLength(7)
-      for (const measurement of measurements) {
-        expect(measurement.scrollbarGutter).toBe("auto")
-        expect(measurement.edgeGap).toBeLessThanOrEqual(1)
-      }
-    }
-
-    const assertSelectionControlsShareColumnCenter = async () => {
-      const offsets = await frame
-        .locator(
-          '[data-table-variation-group="identity"] .ds-table__cell--selection [data-slot="checkbox-control"]'
-        )
-        .evaluateAll((elements) =>
-          elements.map((element) => {
-            const cell = element.closest<HTMLElement>(".ds-table__cell--selection")
-            if (!cell) throw new Error("Selection checkbox is missing its table cell")
-
-            // Table item 1.2: the visible checkbox sits 12px from the table edge and
-            // nothing pads it toward the next column, mirrored in RTL.
-            const cellRect = cell.getBoundingClientRect()
-            const boxRect = element.getBoundingClientRect()
-            const rtl = getComputedStyle(cell).direction === "rtl"
-            const fromEdge = rtl ? cellRect.right - boxRect.right : boxRect.left - cellRect.left
-            return Math.abs(fromEdge - 12)
-          })
-        )
-
-      expect(offsets).toHaveLength(5)
-      for (const offset of offsets) expect(offset).toBeLessThanOrEqual(0.5)
-    }
-
-    await assertNoClipping()
-    await assertTablesMeetTheirInlineEnd()
-    await assertSelectionControlsShareColumnCenter()
-
-    await page.getByRole("button", { name: "RTL", exact: true }).click()
-    const rtlFrame = page.locator(
-      '#background-table-variations [data-background-direction="rtl"][data-background-implementation-ready="true"]'
-    )
-    await expect(rtlFrame.getByRole("heading", { level: 1, name: "تنويعات الجداول" })).toBeVisible()
-    await expect(rtlFrame.locator(".ds-table-wrap[dir=rtl]")).toHaveCount(7)
-    await assertNoClipping()
-    await assertTablesMeetTheirInlineEnd()
-    await assertSelectionControlsShareColumnCenter()
-
-    await page.getByRole("button", { name: "Original", exact: true }).click()
-    await expect(page.getByAltText("Tables original reference")).toBeVisible()
-
-    await page.getByRole("button", { name: "Missing", exact: true }).click()
-    await expect(
-      page.locator(
-        '#background-table-variations [data-background-inspection="true"]'
-      )
-    ).toBeVisible()
-
-    await page.getByRole("button", { name: "Split", exact: true }).click()
-    await expect(page.locator('[data-split-position="50"]')).toBeVisible()
-  })
-})
-
-test.describe("background visual audit", () => {
-  for (const backgroundId of backgroundIds) {
-    test(`renders ${backgroundId} without runtime errors`, async ({ page }) => {
-      const consoleErrors: string[] = []
-      const pageErrors: string[] = []
-      page.on("console", (message) => {
-        if (message.type() === "error") consoleErrors.push(message.text())
-      })
-      page.on("pageerror", (error) => pageErrors.push(error.message))
-
-      await page.goto(`/#background-${backgroundId}`)
-      await expect(
-        page.locator(
-          `#background-${backgroundId} [data-background-direction="ltr"][data-background-implementation-ready="true"]`
-        )
-      ).toBeVisible()
-
-      await page.evaluate(
-        () =>
-          new Promise<void>((resolve) =>
-            requestAnimationFrame(() => requestAnimationFrame(() => resolve()))
-          )
-      )
-
-      expect(pageErrors).toEqual([])
-      expect(consoleErrors).toEqual([])
-    })
-  }
-
-  test("split comparison matches the reviewed visual baseline", async ({ page }) => {
-    await page.goto("/#background-login-card")
-    await page.getByRole("button", { name: "Split" }).click()
-
-    const comparison = page.locator('[data-split-position="50"]')
-    await expect(comparison).toBeVisible()
-    await expect(comparison).toHaveScreenshot("login-card-split.png", {
-      animations: "disabled",
-      caret: "hide",
-      maxDiffPixelRatio: 0.01,
-    })
   })
 })

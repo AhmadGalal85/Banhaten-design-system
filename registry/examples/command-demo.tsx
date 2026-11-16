@@ -31,20 +31,20 @@ export function CommandDemo() {
         />
         <CommandGroup heading="Pages">
           <CommandItem
-            description="Name, photo, and contact details"
+            description="People & HR lead"
             icon={<UserIcon />}
             shortcut="⌘P"
-            value="profile"
+            value="laila-mansour"
           >
-            Profile
+            Laila Mansour
           </CommandItem>
           <CommandItem
-            description="Guides and API reference"
+            description="Leave, payroll, and office hours"
             icon={<FileTextIcon />}
             shortcut="⌘D"
-            value="docs"
+            value="atrib-labs-handbook"
           >
-            Docs
+            Atrib Labs handbook
           </CommandItem>
         </CommandGroup>
         <CommandSeparator />

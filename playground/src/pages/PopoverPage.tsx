@@ -51,9 +51,9 @@ import {
 } from "./shared/specs"
 import { SectionHeader, TokenReadout, type Direction } from "./shared/inspector"
 
-const filterOptions = ["All", "Active", "Paused", "Archived"]
-const rtlTitle = "عنوان المنبثق"
-const rtlDescription = "يظهر هذا المحتوى في الاتجاه من اليمين إلى اليسار."
+const filterOptions = ["All", "Pending", "Shipped", "Delivered"]
+const rtlTitle = "مركز شحن بنها"
+const rtlDescription = "استلم طردك من 9:00 إلى 17:00، من الأحد إلى الخميس."
 
 const baseCode = `import {
   Popover,
@@ -70,14 +70,14 @@ export function PopoverBase() {
     <Popover defaultOpen>
       <PopoverTrigger asChild>
         <Button size="sm" variant="outline">
-          Open popover
+          Pickup hours
           <InfoIcon aria-hidden="true" />
         </Button>
       </PopoverTrigger>
       <PopoverContent>
-        <PopoverTitle>Popover title</PopoverTitle>
+        <PopoverTitle>Banha hub</PopoverTitle>
         <PopoverDescription>
-          This is a popover with some helpful content.
+          Collect parcels 9:00 to 17:00, Sunday to Thursday.
         </PopoverDescription>
       </PopoverContent>
     </Popover>
@@ -88,14 +88,14 @@ const placementCode = `{["bottom", "top", "left", "right"].map((side) => (
   <Popover defaultOpen key={side}>
     <PopoverTrigger asChild>
       <Button size="sm" variant="outline">
-        Open popover
+        Pickup hours
         <InfoIcon aria-hidden="true" />
       </Button>
     </PopoverTrigger>
     <PopoverContent align="center" side={side} size="sm">
-      <PopoverTitle>Popover title</PopoverTitle>
+      <PopoverTitle>Banha hub</PopoverTitle>
       <PopoverDescription>
-        This is a popover with some helpful content.
+        Collect parcels 9:00 to 17:00, Sunday to Thursday.
       </PopoverDescription>
     </PopoverContent>
   </Popover>
@@ -196,9 +196,9 @@ const statesCode = `{/* Disabled trigger: the popover never opens. */}
     </Button>
   </PopoverTrigger>
   <PopoverContent size="sm">
-    <PopoverTitle>Popover title</PopoverTitle>
+    <PopoverTitle>Banha hub</PopoverTitle>
     <PopoverDescription>
-      This is a popover with some helpful content.
+      Collect parcels 9:00 to 17:00, Sunday to Thursday.
     </PopoverDescription>
   </PopoverContent>
 </Popover>
@@ -207,14 +207,14 @@ const statesCode = `{/* Disabled trigger: the popover never opens. */}
 <Popover defaultOpen>
   <PopoverTrigger asChild>
     <Button size="sm" variant="outline">
-      Open popover
+      Pickup hours
       <InfoIcon aria-hidden="true" />
     </Button>
   </PopoverTrigger>
   <PopoverContent align="center" showArrow={false} size="sm">
-    <PopoverTitle>No arrow</PopoverTitle>
+    <PopoverTitle>Banha hub</PopoverTitle>
     <PopoverDescription>
-      Use a clean edge when the trigger relationship is obvious.
+      Collect parcels 9:00 to 17:00, Sunday to Thursday.
     </PopoverDescription>
   </PopoverContent>
 </Popover>`
@@ -232,7 +232,7 @@ const contentCode = `{/* Filter popover */}
     <PopoverHeader>
       <div className="grid min-w-0 gap-1">
         <PopoverTitle>Status</PopoverTitle>
-        <PopoverDescription>Narrow the table results.</PopoverDescription>
+        <PopoverDescription>Narrow the shipment list.</PopoverDescription>
       </div>
       <PopoverClose />
     </PopoverHeader>
@@ -240,10 +240,10 @@ const contentCode = `{/* Filter popover */}
       <Input
         hasInformationIcon={false}
         leadingIcon={<SearchIcon aria-hidden="true" />}
-        placeholder="Search filters"
+        placeholder="Search shipments"
         size="md"
       />
-      {["All", "Active", "Paused", "Archived"].map((option, index) => (
+      {["All", "Pending", "Shipped", "Delivered"].map((option, index) => (
         <label className="flex items-center gap-2" key={option}>
           <Checkbox defaultChecked={index === 0} />
           <span>{option}</span>
@@ -263,16 +263,16 @@ const rtlCode = `<div dir="ltr">
   <Popover defaultOpen>
     <PopoverTrigger asChild>
       <Button dir="rtl" size="sm" variant="outline">
-        افتح المنبثق
+        مواعيد الاستلام
         <InfoIcon aria-hidden="true" />
       </Button>
     </PopoverTrigger>
     <PopoverContent align="start" dir="rtl" side="right" size="md">
       <PopoverHeader>
         <div className="grid min-w-0 gap-1">
-          <PopoverTitle>عنوان المنبثق</PopoverTitle>
+          <PopoverTitle>مركز شحن بنها</PopoverTitle>
           <PopoverDescription>
-            يظهر هذا المحتوى في الاتجاه من اليمين إلى اليسار.
+            استلم طردك من 9:00 إلى 17:00، من الأحد إلى الخميس.
           </PopoverDescription>
         </div>
         <PopoverClose />
@@ -300,7 +300,7 @@ export function PopoverPage({
             <Popover defaultOpen>
               <PopoverTrigger asChild>
                 <Button size="sm" variant="outline">
-                  Open popover
+                  Pickup hours
                   <InfoIcon aria-hidden="true" />
                 </Button>
               </PopoverTrigger>
@@ -377,7 +377,7 @@ const popoverAlternatives: DocAlternative[] = [
             <Popover defaultOpen>
               <PopoverTrigger asChild>
                 <Button size="sm" variant="outline">
-                  Open popover
+                  Pickup hours
                   <InfoIcon aria-hidden="true" />
                 </Button>
               </PopoverTrigger>
@@ -535,9 +535,9 @@ const popoverAlternatives: DocAlternative[] = [
               </Button>
             </PopoverTrigger>
             <PopoverContent align="center" size="sm">
-              <PopoverTitle>Info</PopoverTitle>
+              <PopoverTitle>Delivery fee</PopoverTitle>
               <PopoverDescription>
-                Small popover with brief information.
+                EGP 35 inside Banha, EGP 60 to Toukh.
               </PopoverDescription>
             </PopoverContent>
           </Popover>
@@ -571,14 +571,14 @@ const popoverAlternatives: DocAlternative[] = [
           <Popover defaultOpen>
             <PopoverTrigger asChild>
               <Button size="sm" variant="outline">
-                Open popover
+                Pickup hours
                 <InfoIcon aria-hidden="true" />
               </Button>
             </PopoverTrigger>
             <PopoverContent align="center" showArrow={false} size="sm">
-              <PopoverTitle>No arrow</PopoverTitle>
+              <PopoverTitle>Banha hub</PopoverTitle>
               <PopoverDescription>
-                Use a clean edge when the trigger relationship is obvious.
+                Collect parcels 9:00 to 17:00, Sunday to Thursday.
               </PopoverDescription>
             </PopoverContent>
           </Popover>
@@ -663,7 +663,7 @@ const popoverAlternatives: DocAlternative[] = [
           <Popover defaultOpen>
             <PopoverTrigger asChild>
               <Button dir="rtl" size="sm" variant="outline">
-                افتح المنبثق
+                مواعيد الاستلام
                 <InfoIcon aria-hidden="true" />
               </Button>
             </PopoverTrigger>
@@ -743,9 +743,9 @@ const popoverStagePlacementClasses: Record<PopoverStagePlacement, string> = {
 function BasicPopoverContent() {
   return (
     <>
-      <PopoverTitle>Popover title</PopoverTitle>
+      <PopoverTitle>Banha hub</PopoverTitle>
       <PopoverDescription>
-        This is a popover with some helpful content.
+        Collect parcels 9:00 to 17:00, Sunday to Thursday.
       </PopoverDescription>
     </>
   )
@@ -758,7 +758,7 @@ function LargeContent() {
         <div className="grid min-w-0 gap-1">
           <PopoverTitle>Details</PopoverTitle>
           <PopoverDescription>
-            Larger content can hold explanations, lists, images, and actions.
+            Parcel NS-2071 with documents from Atrib Labs to Malek in Toukh.
           </PopoverDescription>
         </div>
         <PopoverClose />
@@ -770,7 +770,7 @@ function LargeContent() {
             <Badge color="green" type="dot">
               Ready
             </Badge>
-            <Badge color="blue">Analytics</Badge>
+            <Badge color="blue">Documents</Badge>
           </div>
         </div>
       </PopoverBody>
@@ -778,7 +778,7 @@ function LargeContent() {
         <Button size="xs" variant="ghost">
           Dismiss
         </Button>
-        <Button size="xs">Review</Button>
+        <Button size="xs">Track</Button>
       </PopoverFooter>
     </>
   )
@@ -790,7 +790,7 @@ function FilterContent() {
       <PopoverHeader>
         <div className="grid min-w-0 gap-1">
           <PopoverTitle>Status</PopoverTitle>
-          <PopoverDescription>Narrow the table results.</PopoverDescription>
+          <PopoverDescription>Narrow the shipment list.</PopoverDescription>
         </div>
         <PopoverClose />
       </PopoverHeader>
@@ -799,7 +799,7 @@ function FilterContent() {
           className="[--bh-input-width:100%]"
           hasInformationIcon={false}
           leadingIcon={<SearchIcon aria-hidden="true" />}
-          placeholder="Search filters"
+          placeholder="Search shipments"
           size="md"
         />
         <div className="grid gap-2">
@@ -840,7 +840,7 @@ function SettingsContent() {
         <div className="grid min-w-0 gap-1">
           <PopoverTitle>Settings</PopoverTitle>
           <PopoverDescription>
-            Update notification preferences.
+            Choose alerts for your Banha trains.
           </PopoverDescription>
         </div>
         <PopoverClose />
@@ -849,12 +849,12 @@ function SettingsContent() {
         <ToggleField
           controlPosition="end"
           defaultChecked
-          label="Email notifications"
+          label="Train delay alerts"
         />
         <ToggleField
           controlPosition="end"
           defaultChecked
-          label="Push notifications"
+          label="Platform changes"
         />
         <ToggleField controlPosition="end" label="Dark mode" />
         <Select

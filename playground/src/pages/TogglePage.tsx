@@ -16,7 +16,7 @@ import {
 const baseCode = `import { Toggle } from "@/components/ui/toggle"
 
 export function ToggleBase() {
-  return <Toggle aria-label="Enable notifications" />
+  return <Toggle aria-label="Train delay alerts" />
 }`
 
 const statesCode = `<div className="flex flex-wrap items-center gap-4">
@@ -35,14 +35,22 @@ const sizesCode = `<div className="flex flex-wrap items-center gap-4">
 </div>`
 
 const fieldsCode = `<div className="grid gap-4 sm:grid-cols-2">
-  <ToggleField label="Label" description="Supporting text" />
-  <ToggleField controlPosition="end" className="w-56" label="Label" />
+  <ToggleField
+    label="Train delay alerts"
+    description="Get a text when your train to Ramses is late."
+  />
+  <ToggleField controlPosition="end" className="w-56" label="Platform changes" />
 </div>`
 
 const fieldStatesCode = `<div className="grid gap-4 sm:grid-cols-2">
-  <ToggleField disabled label="Label" description="Supporting text" />
-  <ToggleField defaultChecked disabled label="Label" description="Supporting text" />
-  <ToggleField defaultChecked showIcon size="sm" label="Label" />
+  <ToggleField disabled label="Weekly summary" description="Every Sunday at 9:00." />
+  <ToggleField
+    defaultChecked
+    disabled
+    label="Train delay alerts"
+    description="Get a text when your train to Ramses is late."
+  />
+  <ToggleField defaultChecked showIcon size="sm" label="Dark mode" />
 </div>`
 
 const controlledCode = `import * as React from "react"
@@ -55,13 +63,13 @@ export function ControlledToggle() {
   return (
     <div className="flex flex-wrap items-center gap-3">
       <Toggle
-        aria-label="Enable notifications"
+        aria-label="Train delay alerts"
         checked={enabled}
         onCheckedChange={setEnabled}
         showIcon
       />
       <span className="text-sm text-muted-foreground">
-        {enabled ? "Notifications on" : "Notifications off"}
+        {enabled ? "Delay alerts on" : "Delay alerts off"}
       </span>
     </div>
   )
@@ -71,19 +79,19 @@ const settingsCode = `<div className="grid w-full max-w-md gap-4 rounded-lg bord
   <ToggleField
     controlPosition="end"
     defaultChecked
-    description="Send product updates and billing activity."
-    label="Email notifications"
+    description="Get a text when your train to Ramses is late."
+    label="Train delay alerts"
   />
   <ToggleField
     controlPosition="end"
-    description="Alert me when a deployment fails."
-    label="Deployment alerts"
+    description="Alert me when my platform changes."
+    label="Platform changes"
   />
   <ToggleField
     controlPosition="end"
     disabled
-    description="Managed by your workspace owner."
-    label="Security digest"
+    description="Starts after your first trip."
+    label="Weekly summary"
   />
 </div>`
 
@@ -135,8 +143,12 @@ const rtlCode = `<div dir="rtl" className="grid gap-4">
     <Toggle aria-label="غير مفعل" />
   </div>
   <div className="grid gap-4 sm:grid-cols-2">
-    <ToggleField defaultChecked label="التسمية" description="نص مساعد" />
-    <ToggleField className="w-56" controlPosition="end" label="التسمية" />
+    <ToggleField
+      defaultChecked
+      label="تنبيهات تأخير القطار"
+      description="استلم رسالة عند تأخر قطارك إلى رمسيس."
+    />
+    <ToggleField className="w-56" controlPosition="end" label="تغيير الرصيف" />
   </div>
 </div>`
 
@@ -154,7 +166,7 @@ export function TogglePage({
       description="Radix-backed switch toggle with Figma-matched sm/md geometry, active and disabled states, optional handle icons, labeled leading/trailing compositions, RTL behavior, and token-only styling."
       tokens={tokens}
       base={{
-        children: <Toggle aria-label="Enable notifications" />,
+        children: <Toggle aria-label="Train delay alerts" />,
         code: baseCode,
         description:
           "An unchecked md switch with no options applied. Everything below adds one axis of variation to this component.",
@@ -208,13 +220,13 @@ function ToggleControlledExample() {
   return (
     <div className="flex flex-wrap items-center gap-3">
       <Toggle
-        aria-label="Enable notifications"
+        aria-label="Train delay alerts"
         checked={enabled}
         onCheckedChange={setEnabled}
         showIcon
       />
       <span className="text-sm text-muted-foreground">
-        {enabled ? "Notifications on" : "Notifications off"}
+        {enabled ? "Delay alerts on" : "Delay alerts off"}
       </span>
     </div>
   )
@@ -300,8 +312,15 @@ const toggleAlternatives: DocAlternative[] = [
     code: fieldsCode,
     children: (
       <div className="grid gap-4 sm:grid-cols-2">
-        <ToggleField label="Label" description="Supporting text" />
-        <ToggleField controlPosition="end" className="w-56" label="Label" />
+        <ToggleField
+          label="Train delay alerts"
+          description="Get a text when your train to Ramses is late."
+        />
+        <ToggleField
+          controlPosition="end"
+          className="w-56"
+          label="Platform changes"
+        />
       </div>
     ),
   },
@@ -313,14 +332,18 @@ const toggleAlternatives: DocAlternative[] = [
     code: fieldStatesCode,
     children: (
       <div className="grid gap-4 sm:grid-cols-2">
-        <ToggleField disabled label="Label" description="Supporting text" />
+        <ToggleField
+          disabled
+          label="Weekly summary"
+          description="Every Sunday at 9:00."
+        />
         <ToggleField
           defaultChecked
           disabled
-          label="Label"
-          description="Supporting text"
+          label="Train delay alerts"
+          description="Get a text when your train to Ramses is late."
         />
-        <ToggleField defaultChecked showIcon size="sm" label="Label" />
+        <ToggleField defaultChecked showIcon size="sm" label="Dark mode" />
       </div>
     ),
   },
@@ -343,19 +366,19 @@ const toggleAlternatives: DocAlternative[] = [
         <ToggleField
           controlPosition="end"
           defaultChecked
-          description="Send product updates and billing activity."
-          label="Email notifications"
+          description="Get a text when your train to Ramses is late."
+          label="Train delay alerts"
         />
         <ToggleField
           controlPosition="end"
-          description="Alert me when a deployment fails."
-          label="Deployment alerts"
+          description="Alert me when my platform changes."
+          label="Platform changes"
         />
         <ToggleField
           controlPosition="end"
           disabled
-          description="Managed by your workspace owner."
-          label="Security digest"
+          description="Starts after your first trip."
+          label="Weekly summary"
         />
       </div>
     ),
@@ -423,13 +446,13 @@ const toggleAlternatives: DocAlternative[] = [
         <div className="grid gap-4 sm:grid-cols-2">
           <ToggleField
             defaultChecked
-            label={"التسمية"}
-            description={"نص مساعد"}
+            label={"تنبيهات تأخير القطار"}
+            description={"استلم رسالة عند تأخر قطارك إلى رمسيس."}
           />
           <ToggleField
             className="w-56"
             controlPosition="end"
-            label={"التسمية"}
+            label={"تغيير الرصيف"}
           />
         </div>
       </div>

@@ -11,20 +11,20 @@ export function ShimmerTextBase() {
   return (
     <p>
       Searching the workspace for{" "}
-      <ShimmerText tone="default">billing/invoices.ts</ShimmerText>
+      <ShimmerText tone="default">nile-shipping-oct.pdf</ShimmerText>
     </p>
   )
 }`
 
 const tonesCode = `<div className="grid gap-4">
-  <ShimmerText>Reading 12 files</ShimmerText>
-  <ShimmerText tone="default">Reading 12 files</ShimmerText>
+  <ShimmerText>Reading 12 invoices</ShimmerText>
+  <ShimmerText tone="default">Reading 12 invoices</ShimmerText>
 </div>`
 
-const staticCode = `<ShimmerText animated={false}>Read 12 files</ShimmerText>`
+const staticCode = `<ShimmerText animated={false}>Read 12 invoices</ShimmerText>`
 
 const rtlCode = `<p dir="rtl">
-  جارٍ البحث في <ShimmerText tone="default">billing/invoices.ts</ShimmerText>
+  جارٍ البحث في <ShimmerText tone="default">nile-shipping-oct.pdf</ShimmerText>
 </p>`
 
 export function ShimmerTextPage() {
@@ -37,7 +37,7 @@ export function ShimmerTextPage() {
         children: (
           <p className={proseClassName}>
             Searching the workspace for{" "}
-            <ShimmerText tone="default">billing/invoices.ts</ShimmerText>
+            <ShimmerText tone="default">nile-shipping-oct.pdf</ShimmerText>
           </p>
         ),
         code: baseCode,
@@ -61,7 +61,7 @@ export function ShimmerTextPage() {
         render: (selection) => (
           <p className={proseClassName}>
             <ShimmerText tone={selection.tone as "subtle" | "default"}>
-              Reading 12 files
+              Reading 12 invoices
             </ShimmerText>
           </p>
         ),
@@ -80,8 +80,8 @@ const alternatives: DocAlternative[] = [
     code: tonesCode,
     children: (
       <div className={`grid gap-[var(--bh-space-3xl-16)] ${proseClassName}`}>
-        <ShimmerText>Reading 12 files</ShimmerText>
-        <ShimmerText tone="default">Reading 12 files</ShimmerText>
+        <ShimmerText>Reading 12 invoices</ShimmerText>
+        <ShimmerText tone="default">Reading 12 invoices</ShimmerText>
       </div>
     ),
   },
@@ -93,7 +93,7 @@ const alternatives: DocAlternative[] = [
     code: staticCode,
     children: (
       <p className={proseClassName}>
-        <ShimmerText animated={false}>Read 12 files</ShimmerText>
+        <ShimmerText animated={false}>Read 12 invoices</ShimmerText>
       </p>
     ),
   },
@@ -105,7 +105,7 @@ const alternatives: DocAlternative[] = [
     code: rtlCode,
     children: (
       <p className={proseClassName} dir="rtl">
-        جارٍ البحث في <ShimmerText tone="default">billing/invoices.ts</ShimmerText>
+        جارٍ البحث في <ShimmerText tone="default">nile-shipping-oct.pdf</ShimmerText>
       </p>
     ),
   },

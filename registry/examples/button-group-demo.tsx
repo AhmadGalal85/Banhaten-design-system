@@ -11,20 +11,20 @@ export function ButtonGroupDemo() {
   return (
     <div className="grid gap-[var(--bh-space-5xl-24)]">
       <ButtonGroup aria-label="Button group">
-        {Array.from({ length: 7 }).map((_, index) => (
+        {["Day", "Week", "Month"].map((label, index) => (
           <ButtonGroupItem
-            key={index}
-            aria-pressed={index === 3 || undefined}
+            key={label}
+            aria-pressed={index === 1 || undefined}
           >
             <PlusIcon data-icon="inline-start" />
-            Button
+            {label}
             <PlusIcon data-icon="inline-end" />
           </ButtonGroupItem>
         ))}
       </ButtonGroup>
 
       <ButtonGroup aria-label="Small icon button group" size="sm" mode="iconOnly">
-        {Array.from({ length: 7 }).map((_, index) => (
+        {Array.from({ length: 3 }).map((_, index) => (
           <ButtonGroupItem key={index} aria-label={`Action ${index + 1}`}>
             <PlusIcon />
           </ButtonGroupItem>
@@ -33,10 +33,10 @@ export function ButtonGroupDemo() {
 
       <div dir="rtl">
         <ButtonGroup aria-label="Arabic button group" size="xs">
-          {Array.from({ length: 7 }).map((_, index) => (
-            <ButtonGroupItem key={index} disabled={index === 4}>
+          {["يوم", "أسبوع", "شهر"].map((label, index) => (
+            <ButtonGroupItem key={label} disabled={index === 2}>
               <PlusIcon data-icon="inline-start" />
-              {"\u0627\u0646\u0642\u0631 \u0647\u0646\u0627"}
+              {label}
               <PlusIcon data-icon="inline-end" />
             </ButtonGroupItem>
           ))}

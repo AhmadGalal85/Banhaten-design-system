@@ -2,10 +2,6 @@ import * as React from "react"
 import type { ReactNode } from "react"
 
 import {
-  getBackgroundIdFromPageId,
-  isBackgroundPageId,
-} from "./backgrounds/manifest"
-import {
   isNewComponentPageId,
   staticPageDefinitions,
   type NewComponentPageId,
@@ -223,12 +219,6 @@ const RollingCountComponentPage = React.lazy(async () => ({
   default: (await import("../pages/RollingCountPage")).RollingCountPage,
 }))
 
-const BackgroundsPage = React.lazy(async () => ({
-  default: (await import("./backgrounds")).BackgroundsPage,
-}))
-const MissingItemsPage = React.lazy(async () => ({
-  default: (await import("./backgrounds")).MissingItemsPage,
-}))
 const ComponentMatrixPage = React.lazy(async () => ({
   default: (await import("./component-matrix")).ComponentMatrixPage,
 }))
@@ -240,6 +230,9 @@ const ColorsPage = React.lazy(async () => ({
 }))
 const OpacityPage = React.lazy(async () => ({
   default: (await import("./token-pages")).OpacityPage,
+}))
+const ChangelogPage = React.lazy(async () => ({
+  default: (await import("./changelog-page")).ChangelogPage,
 }))
 const OverviewPage = React.lazy(async () => ({
   default: (await import("./token-pages")).OverviewPage,
@@ -288,6 +281,7 @@ type DirectStaticPageId = Exclude<StaticPlaygroundPage, NewComponentPageId>
 
 const staticPageRoutes = {
   overview: () => <OverviewPage />,
+  changelog: () => <ChangelogPage />,
   demos: () => <DemosPage />,
   "templates-pages": () => <TemplatesPage kind="page" />,
   "templates-flows": () => <TemplatesPage kind="flow" />,
@@ -434,7 +428,6 @@ const staticPageRoutes = {
   autocomplete: ({ direction, tokens }) => (
     <AutocompleteComponentPage direction={direction} tokens={tokens} />
   ),
-  backgrounds: () => <BackgroundsPage />,
 } satisfies Record<DirectStaticPageId, StaticPageRenderer>
 
 const staticPageRouteMap = new Map(
@@ -461,24 +454,6 @@ export function PlaygroundRoute({
   theme: Theme
   tokens: Record<string, string>
 }) {
-  if (page === "missing") {
-    return (
-      <React.Suspense fallback={<RouteLoadingState />}>
-        <MissingItemsPage />
-      </React.Suspense>
-    )
-  }
-
-  if (isBackgroundPageId(page)) {
-    return (
-      <React.Suspense fallback={<RouteLoadingState />}>
-        <BackgroundsPage
-          activeBackgroundId={getBackgroundIdFromPageId(page)}
-        />
-      </React.Suspense>
-    )
-  }
-
   if (isNewComponentPageId(page)) {
     return (
       <React.Suspense fallback={<RouteLoadingState />}>

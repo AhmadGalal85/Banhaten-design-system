@@ -40,9 +40,9 @@ import {
 import { Select } from "@/components/ui/select"
 import { ToggleField } from "@/components/ui/toggle"
 
-const filterOptions = ["All", "Active", "Paused", "Archived"]
-const rtlTitle = "عنوان المنبثق"
-const rtlDescription = "يظهر هذا المحتوى في الاتجاه من اليمين إلى اليسار."
+const filterOptions = ["All", "Pending", "Shipped", "Delivered"]
+const rtlTitle = "مركز شحن بنها"
+const rtlDescription = "استلم طردك من 9:00 إلى 17:00، من الأحد إلى الخميس."
 
 export function PopoverDemo() {
   return (
@@ -52,7 +52,7 @@ export function PopoverDemo() {
           <Popover defaultOpen>
             <PopoverTrigger asChild>
               <Button size="sm" variant="outline">
-                Open popover
+                Pickup hours
                 <InfoIcon aria-hidden="true" />
               </Button>
             </PopoverTrigger>
@@ -66,7 +66,7 @@ export function PopoverDemo() {
           <Popover defaultOpen>
             <PopoverTrigger asChild>
               <Button size="sm" variant="outline">
-                Open popover
+                Pickup hours
                 <InfoIcon aria-hidden="true" />
               </Button>
             </PopoverTrigger>
@@ -80,7 +80,7 @@ export function PopoverDemo() {
           <Popover defaultOpen>
             <PopoverTrigger asChild>
               <Button size="sm" variant="outline">
-                Open popover
+                Pickup hours
                 <InfoIcon aria-hidden="true" />
               </Button>
             </PopoverTrigger>
@@ -94,7 +94,7 @@ export function PopoverDemo() {
           <Popover defaultOpen>
             <PopoverTrigger asChild>
               <Button size="sm" variant="outline">
-                Open popover
+                Pickup hours
                 <InfoIcon aria-hidden="true" />
               </Button>
             </PopoverTrigger>
@@ -173,9 +173,9 @@ export function PopoverDemo() {
               </Button>
             </PopoverTrigger>
             <PopoverContent align="center" size="sm">
-              <PopoverTitle>Info</PopoverTitle>
+              <PopoverTitle>Delivery fee</PopoverTitle>
               <PopoverDescription>
-                Small popover with brief information.
+                EGP 35 inside Banha, EGP 60 to Toukh.
               </PopoverDescription>
             </PopoverContent>
           </Popover>
@@ -185,14 +185,14 @@ export function PopoverDemo() {
           <Popover defaultOpen>
             <PopoverTrigger asChild>
               <Button size="sm" variant="outline">
-                Open popover
+                Pickup hours
                 <InfoIcon aria-hidden="true" />
               </Button>
             </PopoverTrigger>
             <PopoverContent align="center" showArrow={false} size="sm">
-              <PopoverTitle>No arrow</PopoverTitle>
+              <PopoverTitle>Banha hub</PopoverTitle>
               <PopoverDescription>
-                Use a clean edge when the trigger relationship is obvious.
+                Collect parcels 9:00 to 17:00, Sunday to Thursday.
               </PopoverDescription>
             </PopoverContent>
           </Popover>
@@ -298,7 +298,7 @@ export function PopoverDemo() {
             <Popover defaultOpen>
               <PopoverTrigger asChild>
                 <Button dir="rtl" size="sm" variant="outline">
-                  افتح المنبثق
+                  مواعيد الاستلام
                   <InfoIcon aria-hidden="true" />
                 </Button>
               </PopoverTrigger>
@@ -379,9 +379,9 @@ const popoverExamplePlacementClasses: Record<PopoverExamplePlacement, string> = 
 function BasicPopoverContent() {
   return (
     <>
-      <PopoverTitle>Popover title</PopoverTitle>
+      <PopoverTitle>Banha hub</PopoverTitle>
       <PopoverDescription>
-        This is a popover with some helpful content.
+        Collect parcels 9:00 to 17:00, Sunday to Thursday.
       </PopoverDescription>
     </>
   )
@@ -394,7 +394,7 @@ function LargeContent() {
         <div className="grid min-w-0 gap-[var(--bh-space-xs-4)]">
           <PopoverTitle>Details</PopoverTitle>
           <PopoverDescription>
-            Larger content can hold explanations, lists, images, and actions.
+            Parcel NS-2071 with documents from Atrib Labs to Malek in Toukh.
           </PopoverDescription>
         </div>
         <PopoverClose />
@@ -406,7 +406,7 @@ function LargeContent() {
             <Badge color="green" type="dot">
               Ready
             </Badge>
-            <Badge color="blue">Analytics</Badge>
+            <Badge color="blue">Documents</Badge>
           </div>
         </div>
       </PopoverBody>
@@ -414,7 +414,7 @@ function LargeContent() {
         <Button size="xs" variant="ghost">
           Dismiss
         </Button>
-        <Button size="xs">Review</Button>
+        <Button size="xs">Track</Button>
       </PopoverFooter>
     </>
   )
@@ -426,7 +426,7 @@ function FilterContent() {
       <PopoverHeader>
         <div className="grid min-w-0 gap-[var(--bh-space-xs-4)]">
           <PopoverTitle>Status</PopoverTitle>
-          <PopoverDescription>Narrow the table results.</PopoverDescription>
+          <PopoverDescription>Narrow the shipment list.</PopoverDescription>
         </div>
         <PopoverClose />
       </PopoverHeader>
@@ -435,7 +435,7 @@ function FilterContent() {
           className="[--bh-input-width:100%]"
           hasInformationIcon={false}
           leadingIcon={<SearchIcon aria-hidden="true" />}
-          placeholder="Search filters"
+          placeholder="Search shipments"
           size="md"
         />
         <div className="grid gap-[var(--bh-space-md-8)]">
@@ -475,13 +475,13 @@ function SettingsContent() {
       <PopoverHeader>
         <div className="grid min-w-0 gap-[var(--bh-space-xs-4)]">
           <PopoverTitle>Settings</PopoverTitle>
-          <PopoverDescription>Update notification preferences.</PopoverDescription>
+          <PopoverDescription>Choose alerts for your Banha trains.</PopoverDescription>
         </div>
         <PopoverClose />
       </PopoverHeader>
       <PopoverBody>
-        <ToggleField controlPosition="end" defaultChecked label="Email notifications" />
-        <ToggleField controlPosition="end" defaultChecked label="Push notifications" />
+        <ToggleField controlPosition="end" defaultChecked label="Train delay alerts" />
+        <ToggleField controlPosition="end" defaultChecked label="Platform changes" />
         <ToggleField controlPosition="end" label="Dark mode" />
         <Select
           className="[--bh-select-width:100%]"

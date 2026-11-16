@@ -20,49 +20,74 @@ import {
 // Rendered through the shared shell, which appends RegistryComponentDocs
 // (installation, usage, composition, API reference, RTL, live variants).
 
-const inputDemoTags = [{ label: "Label" }, { label: "Label" }, { label: "Label" }]
+// One Banha event sign-up: the work email is the shared field, and each
+// kind swaps in the field it suits (website, interests, phone, guests, promo code).
+type InputDemoCopy = {
+  buttonLabel?: string
+  label?: string
+  message?: string
+  placeholder?: string
+  valueText?: string
+}
+
+const inputDemoTags = [{ label: "Design" }, { label: "Code" }, { label: "Data" }]
 const inputDemoRtlTags = [
-  { label: "ملصق" },
-  { label: "ملصق" },
-  { label: "ملصق" },
+  { label: "تصميم" },
+  { label: "برمجة" },
+  { label: "بيانات" },
 ]
+
+const inputKindCopy: Record<InputKind, InputDemoCopy> = {
+  default: {},
+  shortcut: { label: "Sessions", message: "Talks, workshops and tours.", placeholder: "Search sessions" },
+  "add-on": { label: "Website", message: "Printed on your badge.", placeholder: "banhaten" },
+  "inline-add-on": { label: "Website", message: "Printed on your badge.", placeholder: "banhaten" },
+  tags: { label: "Interests", message: "Pick up to five.", placeholder: "Add interest" },
+  "inline-tags": { label: "Interests", message: "Pick up to five.", placeholder: "Add interest" },
+  "trailing-dropdown": { buttonLabel: "EGP", label: "Donation", message: "Goes to the Banha youth center.", placeholder: "250" },
+  "leading-dropdown": { buttonLabel: "EG", label: "Phone", message: "We'll text your ticket.", placeholder: "10 1234 5678" },
+  quantity: { label: "Guests", message: "Up to 3 guests each.", valueText: "2" },
+  "quantity-2": { label: "Guests", message: "Up to 3 guests each.", valueText: "2" },
+  "trailing-button": { buttonLabel: "Apply", label: "Promo code", message: "Students get 50% off.", placeholder: "BANHA26" },
+  "leading-button": { buttonLabel: "Paste", label: "Promo code", message: "Students get 50% off.", placeholder: "BANHA26" },
+}
+
+const inputKindRtlCopy: Record<InputKind, InputDemoCopy> = {
+  default: {},
+  shortcut: { label: "الجلسات", message: "محاضرات وورش وجولات.", placeholder: "ابحث في الجلسات" },
+  "add-on": { label: "الموقع الإلكتروني", message: "يُطبع على بطاقتك.", placeholder: "banhaten" },
+  "inline-add-on": { label: "الموقع الإلكتروني", message: "يُطبع على بطاقتك.", placeholder: "banhaten" },
+  tags: { label: "الاهتمامات", message: "اختر حتى خمسة.", placeholder: "أضف اهتماماً" },
+  "inline-tags": { label: "الاهتمامات", message: "اختر حتى خمسة.", placeholder: "أضف اهتماماً" },
+  "trailing-dropdown": { buttonLabel: "ج.م", label: "التبرع", message: "يذهب إلى مركز شباب بنها.", placeholder: "250" },
+  "leading-dropdown": { buttonLabel: "مصر", label: "الهاتف", message: "سنرسل تذكرتك برسالة نصية.", placeholder: "10 1234 5678" },
+  quantity: { label: "الضيوف", message: "حتى 3 ضيوف لكل شخص.", valueText: "2" },
+  "quantity-2": { label: "الضيوف", message: "حتى 3 ضيوف لكل شخص.", valueText: "2" },
+  "trailing-button": { buttonLabel: "تطبيق", label: "رمز الخصم", message: "خصم 50% للطلاب.", placeholder: "BANHA26" },
+  "leading-button": { buttonLabel: "لصق", label: "رمز الخصم", message: "خصم 50% للطلاب.", placeholder: "BANHA26" },
+}
 
 function getInputDemoProps(
   direction: InputDirection,
   kind: InputKind
 ): React.ComponentProps<typeof Input> {
+  const isRtl = direction === "rtl"
   const isTagKind = kind === "tags" || kind === "inline-tags"
 
   return {
-    buttonLabel: "Button",
-    errorMessage: direction === "rtl" ? "رسالة خطأ" : "Error message",
+    errorMessage: isRtl ? "أدخل بريداً إلكترونياً صالحاً." : "Enter a valid email address.",
     inlineLeadingAddon: "https://",
     inlineTrailingAddon: ".com",
-    label: direction === "rtl" ? "ملصق" : "Label",
+    label: isRtl ? "البريد الإلكتروني للعمل" : "Work email",
     leadingAddon: "https://",
-    message: direction === "rtl" ? "نص توضيحي" : "This is a hint text",
-    optionalText: direction === "rtl" ? "(خياري)" : "(Optional)",
-    placeholder:
-      direction === "rtl"
-        ? isTagKind
-          ? "أضف وسم"
-          : "النص"
-        : isTagKind
-          ? "Add tag"
-          : "Placeholder",
-    quantityLabel: "Quantity",
-    tags: isTagKind
-      ? direction === "rtl"
-        ? inputDemoRtlTags
-        : inputDemoTags
-      : undefined,
+    message: isRtl ? "سنرسل رابط تأكيد." : "We'll send a confirmation link.",
+    optionalText: isRtl ? "(اختياري)" : "(Optional)",
+    placeholder: "name@banhaten.com",
+    quantityLabel: isRtl ? "الضيوف" : "Guests",
+    tags: isTagKind ? (isRtl ? inputDemoRtlTags : inputDemoTags) : undefined,
     trailingAddon: ".com",
-    valueText:
-      kind === "quantity" || kind === "quantity-2"
-        ? "1"
-        : direction === "rtl"
-          ? "نص هنا"
-          : "Text here",
+    valueText: "menna@banhaten.com",
+    ...(isRtl ? inputKindRtlCopy : inputKindCopy)[kind],
   }
 }
 
@@ -82,30 +107,45 @@ const baseCode = `import { Input } from "@/components/ui/input"
 export function InputBase() {
   return (
     <Input
-      label="Label"
-      message="This is a hint text"
-      placeholder="Placeholder"
+      label="Work email"
+      message="We'll send a confirmation link."
+      placeholder="name@banhaten.com"
     />
   )
 }`
 
 const demoPropsCode = `const demoProps = {
-  buttonLabel: "Button",
-  errorMessage: "Error message",
+  errorMessage: "Enter a valid email address.",
   inlineLeadingAddon: "https://",
   inlineTrailingAddon: ".com",
-  label: "Label",
+  label: "Work email",
   leadingAddon: "https://",
-  message: "This is a hint text",
+  message: "We'll send a confirmation link.",
   optionalText: "(Optional)",
-  placeholder: "Placeholder",
-  quantityLabel: "Quantity",
+  placeholder: "name@banhaten.com",
+  quantityLabel: "Guests",
   trailingAddon: ".com",
-  valueText: "Text here",
+  valueText: "menna@banhaten.com",
 }
-const demoTags = [{ label: "Label" }, { label: "Label" }, { label: "Label" }]`
+const demoTags = [{ label: "Design" }, { label: "Code" }, { label: "Data" }]`
 
 const kindsCode = `${demoPropsCode}
+
+// One event sign-up: each kind swaps in the field it suits.
+const kindCopy = {
+  default: {},
+  shortcut: { label: "Sessions", message: "Talks, workshops and tours.", placeholder: "Search sessions" },
+  "add-on": { label: "Website", message: "Printed on your badge.", placeholder: "banhaten" },
+  "inline-add-on": { label: "Website", message: "Printed on your badge.", placeholder: "banhaten" },
+  tags: { label: "Interests", message: "Pick up to five.", placeholder: "Add interest" },
+  "inline-tags": { label: "Interests", message: "Pick up to five.", placeholder: "Add interest" },
+  "trailing-dropdown": { buttonLabel: "EGP", label: "Donation", message: "Goes to the Banha youth center.", placeholder: "250" },
+  "leading-dropdown": { buttonLabel: "EG", label: "Phone", message: "We'll text your ticket.", placeholder: "10 1234 5678" },
+  quantity: { label: "Guests", message: "Up to 3 guests each.", valueText: "2" },
+  "quantity-2": { label: "Guests", message: "Up to 3 guests each.", valueText: "2" },
+  "trailing-button": { buttonLabel: "Apply", label: "Promo code", message: "Students get 50% off.", placeholder: "BANHA26" },
+  "leading-button": { buttonLabel: "Paste", label: "Promo code", message: "Students get 50% off.", placeholder: "BANHA26" },
+}
 
 <div className="grid gap-5 [grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--bh-input-width)),1fr))]">
   {inputKinds.map(({ id, label }) => {
@@ -117,11 +157,10 @@ const kindsCode = `${demoPropsCode}
         <p className="text-xs font-medium text-muted-foreground">{label}</p>
         <Input
           {...demoProps}
+          {...kindCopy[id]}
           kind={id}
-          placeholder={isTagKind ? "Add tag" : "Placeholder"}
           state={isTagKind || isQuantity ? "filled" : "default"}
           tags={isTagKind ? demoTags : undefined}
-          valueText={isQuantity ? "1" : "Text here"}
         />
       </div>
     )
@@ -163,14 +202,30 @@ const stylesCode = `<div className="grid gap-5 xl:grid-cols-2">
 const iconsCode = `import { CreditCardIcon, SearchIcon } from "lucide-react"
 
 <div className="grid gap-5 sm:grid-cols-2">
-  <Input {...demoProps} leadingIcon={<SearchIcon aria-hidden="true" />} />
   <Input
     {...demoProps}
+    label="Search"
+    leadingIcon={<SearchIcon aria-hidden="true" />}
+    message="Try a station or a time."
+    placeholder="Trains to Ramses"
+  />
+  <Input
+    {...demoProps}
+    label="Card number"
+    message="Tickets are EGP 150 each."
     state="filled"
     trailingIcon={<CreditCardIcon aria-hidden="true" />}
+    valueText="4242 4242 4242 4242"
   />
   <Input {...demoProps} showAtSign showInfo state="filled" />
-  <Input {...demoProps} kind="shortcut" shortcutKeys={["Mod", "K"]} />
+  <Input
+    {...demoProps}
+    kind="shortcut"
+    label="Sessions"
+    message="Talks, workshops and tours."
+    placeholder="Search sessions"
+    shortcutKeys={["Mod", "K"]}
+  />
 </div>`
 
 const labelCode = `<div className="grid gap-5 sm:grid-cols-2">
@@ -182,14 +237,27 @@ const labelCode = `<div className="grid gap-5 sm:grid-cols-2">
 
 const rtlCode = `const rtlProps = {
   ...demoProps,
-  errorMessage: "رسالة خطأ",
-  label: "ملصق",
-  message: "نص توضيحي",
-  optionalText: "(خياري)",
-  placeholder: "النص",
-  valueText: "نص هنا",
+  errorMessage: "أدخل بريداً إلكترونياً صالحاً.",
+  label: "البريد الإلكتروني للعمل",
+  message: "سنرسل رابط تأكيد.",
+  optionalText: "(اختياري)",
+  quantityLabel: "الضيوف",
 }
-const rtlTags = [{ label: "ملصق" }, { label: "ملصق" }, { label: "ملصق" }]
+const rtlTags = [{ label: "تصميم" }, { label: "برمجة" }, { label: "بيانات" }]
+const rtlKindCopy = {
+  default: {},
+  shortcut: { label: "الجلسات", message: "محاضرات وورش وجولات.", placeholder: "ابحث في الجلسات" },
+  "add-on": { label: "الموقع الإلكتروني", message: "يُطبع على بطاقتك.", placeholder: "banhaten" },
+  "inline-add-on": { label: "الموقع الإلكتروني", message: "يُطبع على بطاقتك.", placeholder: "banhaten" },
+  tags: { label: "الاهتمامات", message: "اختر حتى خمسة.", placeholder: "أضف اهتماماً" },
+  "inline-tags": { label: "الاهتمامات", message: "اختر حتى خمسة.", placeholder: "أضف اهتماماً" },
+  "trailing-dropdown": { buttonLabel: "ج.م", label: "التبرع", message: "يذهب إلى مركز شباب بنها.", placeholder: "250" },
+  "leading-dropdown": { buttonLabel: "مصر", label: "الهاتف", message: "سنرسل تذكرتك برسالة نصية.", placeholder: "10 1234 5678" },
+  quantity: { label: "الضيوف", message: "حتى 3 ضيوف لكل شخص.", valueText: "2" },
+  "quantity-2": { label: "الضيوف", message: "حتى 3 ضيوف لكل شخص.", valueText: "2" },
+  "trailing-button": { buttonLabel: "تطبيق", label: "رمز الخصم", message: "خصم 50% للطلاب.", placeholder: "BANHA26" },
+  "leading-button": { buttonLabel: "لصق", label: "رمز الخصم", message: "خصم 50% للطلاب.", placeholder: "BANHA26" },
+}
 
 <div dir="rtl" className="grid gap-5 [grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--bh-input-width)),1fr))]">
   {inputKinds.map(({ id, label }) => {
@@ -201,12 +269,11 @@ const rtlTags = [{ label: "ملصق" }, { label: "ملصق" }, { label: "ملص�
         <p className="text-xs font-medium text-muted-foreground">{label}</p>
         <Input
           {...rtlProps}
+          {...rtlKindCopy[id]}
           dir="rtl"
           kind={id}
-          placeholder={isTagKind ? "أضف وسم" : "النص"}
           state={isTagKind || isQuantity ? "filled" : "default"}
           tags={isTagKind ? rtlTags : undefined}
-          valueText={isQuantity ? "1" : "نص هنا"}
         />
       </div>
     )
@@ -229,9 +296,9 @@ export function InputPage({
       base={{
         children: (
           <Input
-            label="Label"
-            message="This is a hint text"
-            placeholder="Placeholder"
+            label="Work email"
+            message="We'll send a confirmation link."
+            placeholder="name@banhaten.com"
           />
         ),
         code: baseCode,
@@ -268,12 +335,12 @@ export function InputPage({
         ],
         render: (selection) => (
           <Input
-            placeholder="Placeholder"
+            placeholder="name@banhaten.com"
             size={selection.size as "lg" | "md" | "comfortable"}
             state={
               selection.state as "default" | "filled" | "error" | "disabled"
             }
-            valueText="Text here"
+            valueText="menna@banhaten.com"
             variant={selection.variant as "default" | "soft"}
           />
         ),
@@ -399,12 +466,18 @@ const inputAlternatives: DocAlternative[] = [
       <div className="grid w-full gap-5 sm:grid-cols-2">
         <Input
           {...getInputDemoProps("ltr", "default")}
+          label="Search"
           leadingIcon={<SearchIcon aria-hidden="true" />}
+          message="Try a station or a time."
+          placeholder="Trains to Ramses"
         />
         <Input
           {...getInputDemoProps("ltr", "default")}
+          label="Card number"
+          message="Tickets are EGP 150 each."
           state="filled"
           trailingIcon={<CreditCardIcon aria-hidden="true" />}
+          valueText="4242 4242 4242 4242"
         />
         <Input
           {...getInputDemoProps("ltr", "default")}

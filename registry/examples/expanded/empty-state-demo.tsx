@@ -6,14 +6,14 @@ import {
 } from "@/components/ui/expanded/EmptyState"
 
 const searchActions: EmptyStateAction[] = [
-  { label: "Reset filters", variant: "secondary" },
-  { label: "Create item" },
+  { label: "Clear search", variant: "secondary" },
+  { label: "Contact support" },
 ]
 
 const inboxActions: EmptyStateAction[] = [
   {
     icon: <PlusIcon data-icon="inline-start" />,
-    label: "Add record",
+    label: "New request",
   },
 ]
 
@@ -22,17 +22,17 @@ export function EmptyStateDemo() {
     <div className="grid gap-[var(--bh-space-5xl-24)]">
       <EmptyState
         actions={searchActions}
-        description="Try adjusting your search or filters"
+        description="Check the tracking number or try another one."
         icon={<SearchIcon />}
-        title="No results found"
+        title="No results for “NS-4821”"
       />
       <EmptyState
         actions={inboxActions}
         align="start"
-        description="Create a record to start tracking this workflow."
+        description="Leave requests you send to Laila Mansour show up here."
         icon={<InboxIcon />}
         size="compact"
-        title="Nothing here yet"
+        title="No requests yet"
       />
     </div>
   )

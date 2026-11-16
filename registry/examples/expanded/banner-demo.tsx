@@ -1,21 +1,21 @@
 import { Banner } from "@/components/ui/expanded/Banner"
 
 const bannerDemoCopy = {
-  actionLabel: "Button",
+  actionLabel: "Get alerts",
   ariaLabel: "Announcement banner",
   closeLabel: "Dismiss banner",
-  description: "Discover the Latest Updates in Our New Release",
-  linkLabel: "Link button",
-  title: "Big news!",
+  description: "Trains from Banha run 20 minutes late.",
+  linkLabel: "Live times",
+  title: "Delays on the Cairo line",
 }
 
 const rtlBannerDemoCopy = {
-  actionLabel: "تطبيق",
+  actionLabel: "فعّل التنبيهات",
   ariaLabel: "شريط إعلان",
   closeLabel: "إغلاق",
-  description: "اكتشف آخر التحديثات في إصدارنا الجديد",
-  linkLabel: "الرابط",
-  title: "أخبار مهمة!",
+  description: "القطارات من بنها متأخرة نحو 20 دقيقة.",
+  linkLabel: "عرض المواعيد",
+  title: "تأخير على خط القاهرة",
 }
 
 export function BannerDemo() {

@@ -18,12 +18,12 @@ export default defineConfig({
     },
     {
       name: "webkit",
-      grepInvert: /visual baseline|background visual audit|catalog route sweep/,
+      grepInvert: /visual baseline|catalog route sweep/,
       use: { ...devices["Desktop Safari"] },
     },
     {
       name: "firefox",
-      grepInvert: /visual baseline|background visual audit|catalog route sweep/,
+      grepInvert: /visual baseline|catalog route sweep/,
       use: { ...devices["Desktop Firefox"] },
     },
   ],

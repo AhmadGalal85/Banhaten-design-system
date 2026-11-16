@@ -10,18 +10,19 @@ import {
 import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
 import type { Direction } from "./shared/inspector"
 
-const selectedDate = new Date(2050, 6, 18)
+// The 8:10 train to Ramses, and the Banha University hall booking.
+const selectedDate = new Date(2027, 2, 18)
 const selectedRange: CalendarRange = {
-  from: new Date(2050, 6, 15),
-  to: new Date(2050, 7, 23),
+  from: new Date(2027, 1, 15),
+  to: new Date(2027, 2, 23),
 }
-const rtlDatePlaceholder = "اختر تاريخ"
-const rtlRangePlaceholder = "اختر نطاق التاريخ"
+const rtlDatePlaceholder = "اختر يومًا"
+const rtlRangePlaceholder = "اختر فترة التقرير"
 
 const baseCode = `import { DatePicker } from "@/components/ui/date-picker"
 
 export function DatePickerBase() {
-  return <DatePicker defaultValue={new Date(2050, 6, 18)} />
+  return <DatePicker defaultValue={new Date(2027, 2, 18)} />
 }`
 
 const calendarCode = `{/* Day grid */}
@@ -37,13 +38,13 @@ const datePickerCode = `{/* Closed */}
 <DatePicker defaultOpen defaultValue={selectedDate} />`
 
 const rangeCalendarCode = `{/* Two months side by side */}
-<RangeCalendar value={selectedRange} />
+<RangeCalendar defaultValue={selectedRange} />
 
 {/* Two months plus the presets list */}
-<RangeCalendar type="double-with-presets" value={selectedRange} />
+<RangeCalendar type="double-with-presets" defaultValue={selectedRange} />
 
 {/* One month */}
-<RangeCalendar type="single" value={selectedRange} />`
+<RangeCalendar type="single" defaultValue={selectedRange} />`
 
 const dateRangePickerCode = `{/* Closed */}
 <DateRangePicker value={selectedRange} />
@@ -52,11 +53,11 @@ const dateRangePickerCode = `{/* Closed */}
 <DateRangePicker defaultOpen type="double" value={selectedRange} />`
 
 const disabledCode = `<DatePicker disabled defaultValue={selectedDate} />
-<DatePicker disabled placeholder="Select date" />
+<DatePicker disabled placeholder="Pick a day" />
 <DateRangePicker disabled value={selectedRange} />`
 
 const rtlCode = `<div dir="rtl">
-  <DatePicker dir="rtl" placeholder="اختر تاريخ" />
+  <DatePicker dir="rtl" placeholder="اختر يومًا" />
 </div>
 
 <div dir="rtl">
@@ -64,7 +65,7 @@ const rtlCode = `<div dir="rtl">
     defaultOpen
     defaultValue={selectedDate}
     dir="rtl"
-    placeholder="اختر تاريخ"
+    placeholder="اختر يومًا"
   />
 </div>
 
@@ -72,7 +73,7 @@ const rtlCode = `<div dir="rtl">
   <DateRangePicker
     defaultOpen
     dir="rtl"
-    placeholder="اختر نطاق التاريخ"
+    placeholder="اختر فترة التقرير"
     type="double-with-presets"
     value={selectedRange}
   />
@@ -211,13 +212,13 @@ const datePickerAlternatives: DocAlternative[] = [
     children: (
       <div className="grid w-full gap-5">
         <UseCaseCard title="Range Calendar Double" scroll>
-          <RangeCalendar value={selectedRange} />
+          <RangeCalendar defaultValue={selectedRange} />
         </UseCaseCard>
         <UseCaseCard title="Range Calendar Double + Dates List" scroll>
-          <RangeCalendar type="double-with-presets" value={selectedRange} />
+          <RangeCalendar type="double-with-presets" defaultValue={selectedRange} />
         </UseCaseCard>
         <UseCaseCard title="Range Calendar Single" scroll>
-          <RangeCalendar type="single" value={selectedRange} />
+          <RangeCalendar type="single" defaultValue={selectedRange} />
         </UseCaseCard>
       </div>
     ),
@@ -251,7 +252,7 @@ const datePickerAlternatives: DocAlternative[] = [
           <DatePicker disabled defaultValue={selectedDate} />
         </UseCaseCard>
         <UseCaseCard title="Date Picker Disabled Placeholder">
-          <DatePicker disabled placeholder="Select date" />
+          <DatePicker disabled placeholder="Pick a day" />
         </UseCaseCard>
         <UseCaseCard title="Date Range Picker Disabled">
           <DateRangePicker disabled value={selectedRange} />

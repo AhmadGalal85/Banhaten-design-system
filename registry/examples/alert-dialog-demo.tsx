@@ -24,12 +24,12 @@ export function AlertDialogDemo() {
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogIcon intent="danger" />
-          <AlertDialogTitle>Delete project?</AlertDialogTitle>
+          <AlertDialogTitle>Delete Atrib Clinics app?</AlertDialogTitle>
         </AlertDialogHeader>
         <AlertDialogBody>
           <AlertDialogDescription>
-            This action cannot be undone. All environments, deployments, and
-            saved settings will be permanently removed.
+            This action cannot be undone. All screens, prototypes, and comments
+            in the project will be permanently removed.
           </AlertDialogDescription>
         </AlertDialogBody>
         <AlertDialogFooter>

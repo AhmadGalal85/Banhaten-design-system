@@ -1,33 +1,58 @@
 import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
 import { ScrollArea } from "@/components/ui/scroll-area"
 
-const activityItems = Array.from({ length: 12 }, (_, index) => index + 1)
-
-const arabicActivityItems = [
-  "تم تحديث الملف الشخصي",
-  "تمت إضافة عضو جديد",
-  "تم رفع مستند العقد",
-  "تمت الموافقة على الطلب",
-  "تم تغيير صلاحيات الوصول",
-  "تم إنشاء تقرير الأداء",
-  "تم إغلاق المهمة",
-  "تم إرسال الفاتورة",
-  "تمت مزامنة البيانات",
-  "تم أرشفة المشروع",
+// A month at Atrib Labs, newest first.
+const activityItems = [
+  "Menna approved your leave",
+  "Malek booked the 8:10 train",
+  "Zeina joined Atrib Labs",
+  "October payroll processed",
+  "Farida closed SUP-2186",
+  "Salma shared a report",
+  "Wesam won Moshtohor Farms",
+  "Naguib booked the bus",
+  "Laila posted 2027 holidays",
+  "Seif deployed Nile Shipping",
+  "Ahmed shared new designs",
+  "Hall 4 booked for Sunday",
 ]
 
+const arabicActivityItems = [
+  "وافقت منة على إجازتك",
+  "حجز مالك قطار 8:10",
+  "انضمت زينة إلى أتريب لابز",
+  "صُرفت رواتب أكتوبر",
+  "أغلقت فريدة التذكرة SUP-2186",
+  "شاركت سلمى تقريرًا",
+  "أتم وسام صفقة مزارع مشتهر",
+  "حجز نجيب الأتوبيس",
+  "نشرت ليلى إجازات 2027",
+  "أطلق سيف تحديث النيل للشحن",
+]
+
+// Trains from Banha station to Ramses, through the day.
+const departures = ["06:40", "07:15", "08:10", "09:05", "10:30", "12:00", "13:45", "15:20", "17:10", "19:30"]
+
 const baseCode = `import { ScrollArea } from "@/components/ui/scroll-area"
+
+// A month at Atrib Labs, newest first.
+const activityItems = [
+  "Menna approved your leave",
+  "Malek booked the 8:10 train",
+  "Zeina joined Atrib Labs",
+  // ...nine more
+]
 
 export function ScrollAreaBase() {
   return (
     <ScrollArea className="h-48 w-72 rounded-xl border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]">
       <div className="grid gap-2 p-4">
-        {Array.from({ length: 12 }, (_, index) => (
+        {activityItems.map((item) => (
           <div
-            key={index}
+            key={item}
             className="rounded-lg bg-[var(--bh-bg-neutral-subtle)] px-3 py-2 text-sm"
           >
-            Activity item {index + 1}
+            {item}
           </div>
         ))}
       </div>
@@ -46,12 +71,12 @@ const heightsCode = `<div className="flex flex-wrap items-start gap-4">
       className={\`w-56 rounded-xl border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)] \${panel.height}\`}
     >
       <div className="grid gap-2 p-4">
-        {Array.from({ length: 12 }, (_, index) => (
+        {activityItems.map((item) => (
           <div
-            key={index}
+            key={item}
             className="rounded-lg bg-[var(--bh-bg-neutral-subtle)] px-3 py-2 text-sm"
           >
-            Activity item {index + 1}
+            {item}
           </div>
         ))}
       </div>
@@ -61,7 +86,7 @@ const heightsCode = `<div className="flex flex-wrap items-start gap-4">
 
 const clippingCode = `<ScrollArea className="h-48 w-72 rounded-xl border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]">
   <div className="grid gap-2 p-4">
-    {["Draft saved", "Invite sent", "Report ready"].map((item) => (
+    {["Payslip ready", "Leave approved", "Train booked"].map((item) => (
       <div
         key={item}
         className="rounded-lg bg-[var(--bh-bg-neutral-subtle)] px-3 py-2 text-sm"
@@ -93,12 +118,12 @@ const horizontalCode = `<ScrollArea
   orientation="horizontal"
 >
     <div className="flex w-max gap-3 p-4">
-      {Array.from({ length: 10 }, (_, index) => (
+      {departures.map((time) => (
         <div
-          key={index}
+          key={time}
           className="grid h-24 w-32 shrink-0 place-items-center rounded-lg bg-[var(--bh-bg-neutral-subtle)] text-sm"
         >
-          Card {index + 1}
+          {time} to Ramses
         </div>
       ))}
     </div>
@@ -130,9 +155,9 @@ const panelCode = `<div className="w-80 overflow-hidden rounded-xl border border
   </header>
   <ScrollArea className="h-56">
     <div className="grid gap-2 p-3">
-      {Array.from({ length: 12 }, (_, index) => (
-        <div key={index} className="grid gap-1 rounded-lg px-3 py-2 text-sm">
-          <span className="font-medium">Activity item {index + 1}</span>
+      {activityItems.map((item) => (
+        <div key={item} className="grid gap-1 rounded-lg px-3 py-2 text-sm">
+          <span className="font-medium">{item}</span>
           <span className="text-xs text-muted-foreground">2 hours ago</span>
         </div>
       ))}
@@ -176,7 +201,7 @@ export function ScrollAreaPage() {
                   key={item}
                   className="rounded-lg bg-[var(--bh-bg-neutral-subtle)] px-3 py-2 text-sm"
                 >
-                  Activity item {item}
+                  {item}
                 </div>
               ))}
             </div>
@@ -216,7 +241,7 @@ const scrollAreaAlternatives: DocAlternative[] = [
                   key={item}
                   className="rounded-lg bg-[var(--bh-bg-neutral-subtle)] px-3 py-2 text-sm"
                 >
-                  Activity item {item}
+                  {item}
                 </div>
               ))}
             </div>
@@ -234,7 +259,7 @@ const scrollAreaAlternatives: DocAlternative[] = [
     children: (
       <ScrollArea className="h-48 w-72 rounded-xl border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]">
         <div className="grid gap-2 p-4">
-          {["Draft saved", "Invite sent", "Report ready"].map((item) => (
+          {["Payslip ready", "Leave approved", "Train booked"].map((item) => (
             <div
               key={item}
               className="rounded-lg bg-[var(--bh-bg-neutral-subtle)] px-3 py-2 text-sm"
@@ -259,12 +284,12 @@ const scrollAreaAlternatives: DocAlternative[] = [
           type="always"
         >
           <div className="grid gap-2 p-4">
-            {activityItems.map((item) => (
+            {activityItems.map((item, index) => (
               <div
                 key={item}
                 className="rounded-lg bg-[var(--bh-bg-neutral-subtle)] px-3 py-2 text-sm"
               >
-                Always {item}
+                Always {index + 1}
               </div>
             ))}
           </div>
@@ -275,12 +300,12 @@ const scrollAreaAlternatives: DocAlternative[] = [
           type="scroll"
         >
           <div className="grid gap-2 p-4">
-            {activityItems.map((item) => (
+            {activityItems.map((item, index) => (
               <div
                 key={item}
                 className="rounded-lg bg-[var(--bh-bg-neutral-subtle)] px-3 py-2 text-sm"
               >
-                On scroll {item}
+                On scroll {index + 1}
               </div>
             ))}
           </div>
@@ -300,12 +325,12 @@ const scrollAreaAlternatives: DocAlternative[] = [
         orientation="horizontal"
       >
         <div className="flex w-max gap-3 p-4">
-          {Array.from({ length: 10 }, (_, index) => (
+          {departures.map((time) => (
             <div
-              key={index}
+              key={time}
               className="grid h-24 w-32 shrink-0 place-items-center rounded-lg bg-[var(--bh-bg-neutral-subtle)] text-sm"
             >
-              Card {index + 1}
+              {time} to Ramses
             </div>
           ))}
         </div>
@@ -355,7 +380,7 @@ const scrollAreaAlternatives: DocAlternative[] = [
           <div className="grid gap-2 p-3">
             {activityItems.map((item) => (
               <div key={item} className="grid gap-1 rounded-lg px-3 py-2 text-sm">
-                <span className="font-medium">Activity item {item}</span>
+                <span className="font-medium">{item}</span>
                 <span className="text-xs text-muted-foreground">2 hours ago</span>
               </div>
             ))}

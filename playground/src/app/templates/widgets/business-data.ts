@@ -2,8 +2,8 @@ export const businessPeriods = ["Last 30 days", "Last 7 days"] as const
 export type BusinessPeriod = (typeof businessPeriods)[number]
 
 const snapshots = {
-  "Last 30 days": { revenue: 28000, previous: 25000, jobs: 50, previousJobs: 56, share: 42 },
-  "Last 7 days": { revenue: 7000, previous: 6250, jobs: 13, previousJobs: 14, share: 38 },
+  "Last 30 days": { revenue: 280000, previous: 250000, jobs: 50, previousJobs: 56, share: 42 },
+  "Last 7 days": { revenue: 70000, previous: 62500, jobs: 13, previousJobs: 14, share: 38 },
 }
 
 export function getBusinessSnapshot(period: BusinessPeriod) {

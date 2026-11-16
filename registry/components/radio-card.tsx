@@ -30,6 +30,7 @@ const radioCardVariants = cva(
     "[--elevation-radio-card:inset_0px_0px_0px_var(--bh-radio-card-border-width,var(--bh-border-width-default))_var(--bh-radio-card-border,var(--bh-border-default)),var(--elevation-radio-card-surface)]",
     "[--elevation-radio-card-current:var(--elevation-radio-card)]",
     "has-[:focus-visible]:[--bh-radio-card-border:var(--bh-border-brand-strong)]",
+    "has-[:focus-visible]:[--elevation-radio-card-current:var(--elevation-radio-card),var(--elevation-component-focus-ring)]",
     "has-[:disabled]:pointer-events-none",
     "has-[:disabled]:[--bh-radio-card-border:var(--bh-border-disabled)]",
     "has-[:disabled]:[--elevation-radio-card-current:var(--elevation-radio-card-disabled)]",

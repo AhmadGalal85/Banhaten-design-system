@@ -18,24 +18,24 @@ const timelineStates: TimelineItemState[] = ["finished", "active", "inactive"]
 
 const baseSteps: TimelineStep[] = [
   {
-    caption: "Caption",
-    date: "Mar 15. 2050",
+    caption: "Coach 3, seat 42",
+    date: "15 Nov 2026",
     id: "timeline-base-1",
-    label: "Label",
+    label: "Ticket booked",
     state: "finished",
   },
   {
-    caption: "Caption",
-    date: "Mar 16. 2050",
+    caption: "Left at 07:40",
+    date: "16 Nov 2026",
     id: "timeline-base-2",
-    label: "Label",
+    label: "Banha",
     state: "finished",
   },
   {
-    caption: "Caption",
-    date: "Mar 17. 2050",
+    caption: "Arrived at 08:37",
+    date: "16 Nov 2026",
     id: "timeline-base-3",
-    label: "Label",
+    label: "Ramses",
     showLine: false,
     state: "finished",
   },
@@ -43,24 +43,24 @@ const baseSteps: TimelineStep[] = [
 
 const progressSteps: TimelineStep[] = [
   {
-    caption: "Signed off by the release captain",
-    date: "Mar 15. 2050",
+    caption: "From Farid Nada Pharmacy at 10:20",
+    date: "16 Nov 2026",
     id: "timeline-progress-1",
-    label: "Build published",
+    label: "Picked up",
     state: "finished",
   },
   {
-    caption: "Running the smoke suite",
-    date: "Mar 16. 2050",
+    caption: "Rider is near Al-Fellal",
+    date: "16 Nov 2026",
     id: "timeline-progress-2",
-    label: "Staging verification",
+    label: "Out for delivery",
     state: "active",
   },
   {
-    caption: "Waiting on verification",
-    date: "Mar 17. 2050",
+    caption: "Expected by 13:00",
+    date: "16 Nov 2026",
     id: "timeline-progress-3",
-    label: "Production rollout",
+    label: "Delivered",
     showLine: false,
     state: "inactive",
   },
@@ -68,24 +68,24 @@ const progressSteps: TimelineStep[] = [
 
 const rtlSteps: TimelineStep[] = [
   {
-    caption: "تسمية",
-    date: "١٥ مارس ٢٠٥٠",
+    caption: "عربة 3، مقعد 42",
+    date: "15 نوفمبر 2026",
     id: "timeline-rtl-1",
-    label: "تم النشر",
+    label: "حجز التذكرة",
     state: "finished",
   },
   {
-    caption: "تسمية",
-    date: "١٦ مارس ٢٠٥٠",
+    caption: "المغادرة 07:40",
+    date: "16 نوفمبر 2026",
     id: "timeline-rtl-2",
-    label: "قيد التحقق",
+    label: "بنها",
     state: "active",
   },
   {
-    caption: "تسمية",
-    date: "١٧ مارس ٢٠٥٠",
+    caption: "الوصول 08:37",
+    date: "16 نوفمبر 2026",
     id: "timeline-rtl-3",
-    label: "بانتظار الإطلاق",
+    label: "رمسيس",
     showLine: false,
     state: "inactive",
   },
@@ -94,13 +94,13 @@ const rtlSteps: TimelineStep[] = [
 const baseCode = `import { Timeline, type TimelineStep } from "@/components/ui/expanded/Timeline"
 
 const steps: TimelineStep[] = [
-  { caption: "Caption", date: "Mar 15. 2050", id: "1", label: "Label", state: "finished" },
-  { caption: "Caption", date: "Mar 16. 2050", id: "2", label: "Label", state: "finished" },
-  { caption: "Caption", date: "Mar 17. 2050", id: "3", label: "Label", showLine: false, state: "finished" },
+  { caption: "Coach 3, seat 42", date: "15 Nov 2026", id: "1", label: "Ticket booked", state: "finished" },
+  { caption: "Left at 07:40", date: "16 Nov 2026", id: "2", label: "Banha", state: "finished" },
+  { caption: "Arrived at 08:37", date: "16 Nov 2026", id: "3", label: "Ramses", showLine: false, state: "finished" },
 ]
 
 export function TimelineBase() {
-  return <Timeline ariaLabel="Release timeline" steps={steps} />
+  return <Timeline ariaLabel="Trip timeline" steps={steps} />
 }`
 
 const orientationsCode = `<div className="grid w-full gap-8">
@@ -118,9 +118,9 @@ const variantsCode = `<div className="grid w-full gap-8">
 </div>`
 
 const statesCode = `<div className="grid w-full gap-8">
-  <Timeline ariaLabel="Release progress" steps={progressSteps} />
+  <Timeline ariaLabel="Delivery progress" steps={progressSteps} />
   <Timeline
-    ariaLabel="Release progress with icon markers"
+    ariaLabel="Delivery progress with icon markers"
     steps={progressSteps}
     variant="icon"
   />
@@ -130,9 +130,9 @@ const itemsCode = `<div className="grid w-full gap-6">
   {["finished", "active", "inactive"].map((state) => (
     <TimelineItem
       key={state}
-      caption="Caption"
-      date="Mar 15. 2050"
-      label="Label"
+      caption="Left at 07:40"
+      date="16 Nov 2026"
+      label="Banha"
       orientation="vertical"
       showLine={false}
       state={state}
@@ -189,9 +189,9 @@ const timelineStates: TimelineItemState[] = ["finished", "active", "inactive"]
 
 function TimelineMatrix({ dir = "ltr" }: { dir?: "ltr" | "rtl" }) {
   const steps = dir === "rtl" ? rtlSteps : baseSteps
-  const itemLabel = dir === "rtl" ? "ملصق" : "Label"
-  const itemCaption = dir === "rtl" ? "تسمية" : "Caption"
-  const itemDate = dir === "rtl" ? "١٥ مارس ٢٠٥٠" : "Mar 15. 2050"
+  const itemLabel = dir === "rtl" ? "بنها" : "Banha"
+  const itemCaption = dir === "rtl" ? "المغادرة 07:40" : "Left at 07:40"
+  const itemDate = dir === "rtl" ? "16 نوفمبر 2026" : "16 Nov 2026"
 
   return (
     <div className="grid gap-[var(--bh-space-8xl-48)]">
@@ -244,7 +244,7 @@ export default function TimelinePage() {
       title="Timeline"
       description="Sequenced progress rail in vertical and horizontal orientations, with default and icon markers, finished, active, and inactive item states, leading, top, and bottom dates, captions, and bilingual RTL layout."
       base={{
-        children: <Timeline ariaLabel="Release timeline" steps={baseSteps} />,
+        children: <Timeline ariaLabel="Trip timeline" steps={baseSteps} />,
         code: baseCode,
         description:
           "A vertical timeline of finished steps with leading dates and captions. Every alternative below varies one axis of this component.",
@@ -272,9 +272,9 @@ export default function TimelinePage() {
         ],
         render: (selection) => (
           <TimelineItem
-            caption="Caption"
-            date="Mar 15. 2050"
-            label="Label"
+            caption="Left at 07:40"
+            date="16 Nov 2026"
+            label="Banha"
             orientation="vertical"
             state={selection.state as TimelineItemState}
             variant={selection.variant as TimelineVariant}
@@ -333,9 +333,9 @@ const timelineAlternatives: DocAlternative[] = [
     code: statesCode,
     children: (
       <div className="grid w-full gap-8">
-        <Timeline ariaLabel="Release progress" steps={progressSteps} />
+        <Timeline ariaLabel="Delivery progress" steps={progressSteps} />
         <Timeline
-          ariaLabel="Release progress with icon markers"
+          ariaLabel="Delivery progress with icon markers"
           steps={progressSteps}
           variant="icon"
         />
@@ -353,9 +353,9 @@ const timelineAlternatives: DocAlternative[] = [
         {timelineStates.map((state) => (
           <TimelineItem
             key={state}
-            caption="Caption"
-            date="Mar 15. 2050"
-            label="Label"
+            caption="Left at 07:40"
+            date="16 Nov 2026"
+            label="Banha"
             orientation="vertical"
             showLine={false}
             state={state}

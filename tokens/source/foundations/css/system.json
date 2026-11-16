@@ -55,7 +55,7 @@
     },
     "--bh-focus-ring-width": {
       "type": "alias",
-      "value": "var(--bh-space-xs-4)"
+      "value": "var(--bh-space-xxs-2)"
     },
     "--bh-font-family-mono": {
       "type": "string",

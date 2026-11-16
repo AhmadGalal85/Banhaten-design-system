@@ -37,13 +37,13 @@ export function FocusWidget() {
 }
 
 export function SavingsWidget() {
-  const [saved, setSaved] = React.useState(3600)
-  const goal = 5000
+  const [saved, setSaved] = React.useState(36000)
+  const goal = 50000
   return <WidgetCard label="Studio savings goal" tone="green">
     <WidgetHeader icon={<TargetIcon aria-hidden="true" />} title="Your next big thing" subtitle="Studio upgrade fund" />
     <div className="bh-widget-savings">
       <span className="bh-widget-savings__symbol" aria-hidden="true"><SparklesIcon /></span>
-      <span className="bh-widget__label">A brighter workspace starts here</span>
+      <span className="bh-widget__label">A brighter studio on Farid Nada</span>
       <strong className="bh-widget__number" aria-live="polite">{formatMoney(saved)}</strong>
       <p className="bh-widget__muted">saved toward your {formatMoney(goal)} goal</p>
       <div className="bh-widget__row"><strong>{Math.round(saved / goal * 100)}% of the way</strong><span className="bh-widget__muted">{formatMoney(goal - saved)} to go</span></div>
@@ -51,7 +51,7 @@ export function SavingsWidget() {
     </div>
     <div className="bh-widget__body">
       <div className="bh-widget__row"><div><strong>{saved === goal ? "You made it!" : "Build a little, every week"}</strong><p className="bh-widget__muted">Demo goal · Contributions stay in this preview</p></div><ArrowUpRightIcon aria-hidden="true" className="bh-widget-colored-icon" /></div>
-      <Button variant="outline" disabled={saved === goal} onClick={() => setSaved((value) => Math.min(goal, value + 100))}>{saved === goal ? <CheckIcon aria-hidden="true" /> : <TargetIcon aria-hidden="true" />}{saved === goal ? "Goal reached" : "Add $100 to demo goal"}</Button>
+      <Button variant="outline" disabled={saved === goal} onClick={() => setSaved((value) => Math.min(goal, value + 1000))}>{saved === goal ? <CheckIcon aria-hidden="true" /> : <TargetIcon aria-hidden="true" />}{saved === goal ? "Goal reached" : "Add EGP 1,000 to demo goal"}</Button>
     </div>
   </WidgetCard>
 }

@@ -35,18 +35,18 @@ export function AttributeBase() {
   return (
     <AttributeCard>
       <AttributeHeader
-        title="Company profile"
-        description="Key-value information in a scannable card."
+        title="Shipment NS-2048"
+        description="Nile Shipping · Toukh to Banha"
         icon={<BriefcaseBusinessIcon aria-hidden="true" />}
       />
       <AttributeList>
-        <AttributeItem label="Name">Banhaten</AttributeItem>
-        <AttributeItem label="Location">Remote</AttributeItem>
-        <AttributeItem label="Website">
-          <a href="https://banhaten.com">banhaten.com</a>
+        <AttributeItem label="Item">Mango crate</AttributeItem>
+        <AttributeItem label="From">Toukh</AttributeItem>
+        <AttributeItem label="Tracking">
+          <a href="https://banhaten.com">Track parcel</a>
         </AttributeItem>
-        <AttributeItem label="Industry">
-          <Badge>Design</Badge>
+        <AttributeItem label="Service">
+          <Badge>Express</Badge>
         </AttributeItem>
       </AttributeList>
     </AttributeCard>
@@ -54,11 +54,11 @@ export function AttributeBase() {
 }`
 
 const sampleRowsCode = `const rows = [
-  ["Name", "Acme Corporation"],
-  ["Type", "Business"],
-  ["Industry", "Software"],
-  ["Employees", "1,240"],
-  ["Founded", "May 14, 2012"],
+  ["Item", "Mango crate"],
+  ["From", "Toukh"],
+  ["To", "Naguib Fawzy"],
+  ["Weight", "20 kg"],
+  ["Shipped", "Aug 18, 2026"],
 ]`
 
 const layoutsCode = `${sampleRowsCode}
@@ -72,8 +72,8 @@ const layoutsCode = `${sampleRowsCode}
             {value}
           </AttributeItem>
         ))}
-        <AttributeItem label="Website" fullSpan={layout === "two-column"}>
-          <a href="#attribute">acme.com</a>
+        <AttributeItem label="Tracking" fullSpan={layout === "two-column"}>
+          <a href="#attribute">Track parcel</a>
         </AttributeItem>
       </AttributeList>
     </AttributeCard>
@@ -99,17 +99,17 @@ const densityCode = `${sampleRowsCode}
 const framingCode = `<div className="grid gap-4 lg:grid-cols-2">
   <AttributeCard>
     <AttributeList dividers>
-      <AttributeItem label="Name">Acme Corporation</AttributeItem>
-      <AttributeItem label="Type">Business</AttributeItem>
-      <AttributeItem label="Industry">Software</AttributeItem>
+      <AttributeItem label="Item">Mango crate</AttributeItem>
+      <AttributeItem label="From">Toukh</AttributeItem>
+      <AttributeItem label="To">Naguib Fawzy</AttributeItem>
     </AttributeList>
   </AttributeCard>
 
   <AttributeCard>
     <AttributeList bordered>
-      <AttributeItem label="Name">Acme Corporation</AttributeItem>
-      <AttributeItem label="Type">Business</AttributeItem>
-      <AttributeItem label="Industry">Software</AttributeItem>
+      <AttributeItem label="Item">Mango crate</AttributeItem>
+      <AttributeItem label="From">Toukh</AttributeItem>
+      <AttributeItem label="To">Naguib Fawzy</AttributeItem>
     </AttributeList>
   </AttributeCard>
 </div>`
@@ -134,7 +134,7 @@ const copyableCode = `<AttributeList labelWidth="116px">
     ["API Key", "sk_live_************1234"],
     ["User ID", "usr_8f3a9c2b1d"],
     ["Order ID", "ord_3H9kLm2nPq"],
-    ["Invoice #", "INV-2024-00123"],
+    ["Invoice #", "INV-2026-00123"],
   ].map(([label, value]) => (
     <AttributeItem key={label} label={label} truncate>
       {value}
@@ -160,7 +160,7 @@ const emptyAndLoadingCode = `{/* Empty values keep the row rhythm and mute the p
 
 {/* Loading values swap the value slot for a token-colored bar. */}
 <AttributeList>
-  {["Name", "Type", "Industry"].map((label) => (
+  {["Item", "From", "To"].map((label) => (
     <AttributeItem key={label} label={label}>
       <span className="h-[var(--bh-space-md-8)] w-32 rounded-[var(--bh-radius-full)] bg-[var(--bh-bg-muted)]" />
     </AttributeItem>
@@ -169,13 +169,13 @@ const emptyAndLoadingCode = `{/* Empty values keep the row rhythm and mute the p
 
 const truncationCode = `<AttributeList labelWidth="112px">
   <AttributeItem label="Description" truncate>
-    This is a very long description that does not fit inside the row.
+    Live parcel tracking for Nile Shipping, from Toukh farms to Banha homes.
   </AttributeItem>
   <AttributeItem label="File path" truncate>
-    /Users/janedoe/Documents/Projects/Acme/website-redesign
+    /Users/menna/Documents/Projects/Atrib/nile-shipping-tracker
   </AttributeItem>
   <AttributeItem label="URL" truncate>
-    https://app.acme.com/projects/website-redesign/details
+    https://app.atriblabs.com/projects/nile-shipping-tracker/details
   </AttributeItem>
 </AttributeList>`
 
@@ -188,7 +188,7 @@ const iconsCode = `<AttributeList labelWidth="132px">
       </span>
     }
   >
-    San Francisco, CA
+    Farid Nada Street, Banha
   </AttributeItem>
   <AttributeItem
     label={
@@ -198,19 +198,19 @@ const iconsCode = `<AttributeList labelWidth="132px">
       </span>
     }
   >
-    <a href="#attribute">acme.com</a>
+    <a href="#attribute">atriblabs.com</a>
   </AttributeItem>
 </AttributeList>`
 
 const attachmentsCode = `<AttributeCard>
-  <AttributeHeader title="Attachments" description="Files as rich values." />
+  <AttributeHeader title="Attachments" description="Papers for shipment NS-2048." />
   <AttributeList layout="stacked">
     <AttributeItem label="Files" valueAlign="stretch">
       <div className="w-full overflow-hidden rounded-[var(--bh-radius-lg-8)] border border-[var(--bh-border-subtle)]">
         <div className="flex items-center justify-between gap-[var(--bh-space-xl-12)] px-[var(--bh-space-lg-10)] py-[var(--bh-space-md-8)]">
           <span className="flex min-w-0 items-center gap-[var(--bh-space-md-8)]">
             <PaperclipIcon aria-hidden="true" className="m-[var(--bh-icon-slot-inset-default)] size-[var(--bh-icon-size-default)] shrink-0" />
-            <span className="min-w-0 truncate">file-name.pdf</span>
+            <span className="min-w-0 truncate">Waybill.pdf</span>
           </span>
           <a href="#attribute">Download</a>
         </div>
@@ -223,12 +223,12 @@ const detailCardCode = `function ProjectDetails() {
   return (
     <AttributeCard>
       <AttributeList bordered labelWidth="112px">
-        <AttributeItem label="Project">Website Redesign</AttributeItem>
-        <AttributeItem label="Owner">Jane Doe</AttributeItem>
+        <AttributeItem label="Project">Nile Shipping tracker</AttributeItem>
+        <AttributeItem label="Owner">Menna Hassan</AttributeItem>
         <AttributeItem label="Status">
           <Badge color="green" type="dot">In progress</Badge>
         </AttributeItem>
-        <AttributeItem label="Due date">Jun 30, 2024</AttributeItem>
+        <AttributeItem label="Due date">Dec 17, 2026</AttributeItem>
         <AttributeItem label="Priority">
           <Badge color="amber">Medium</Badge>
         </AttributeItem>
@@ -247,20 +247,20 @@ const detailCardCode = `function ProjectDetails() {
 
 const rtlCode = `<AttributeCard dir="rtl">
   <AttributeList>
-    <AttributeItem label="الاسم">شركة أكمي</AttributeItem>
-    <AttributeItem label="النوع">عمل تجاري</AttributeItem>
-    <AttributeItem label="الصناعة">برمجيات</AttributeItem>
-    <AttributeItem label="الموظفون">1,240</AttributeItem>
-    <AttributeItem label="تاريخ التأسيس">May 14, 2012</AttributeItem>
+    <AttributeItem label="الصنف">صندوق مانجو</AttributeItem>
+    <AttributeItem label="من">طوخ</AttributeItem>
+    <AttributeItem label="إلى">نجيب فوزي</AttributeItem>
+    <AttributeItem label="الوزن">20 كجم</AttributeItem>
+    <AttributeItem label="تاريخ الشحن">18 أغسطس 2026</AttributeItem>
   </AttributeList>
 </AttributeCard>`
 
 const sampleRows = [
-  ["Name", "Acme Corporation"],
-  ["Type", "Business"],
-  ["Industry", "Software"],
-  ["Employees", "1,240"],
-  ["Founded", "May 14, 2012"],
+  ["Item", "Mango crate"],
+  ["From", "Toukh"],
+  ["To", "Naguib Fawzy"],
+  ["Weight", "20 kg"],
+  ["Shipped", "Aug 18, 2026"],
 ] as const
 
 export function AttributePage({
@@ -311,8 +311,8 @@ export function AttributePage({
               labelWidth="112px"
               layout={selection.layout as AttributeLayout}
             >
-              <AttributeItem label="Name" valueAlign="stretch">
-                Banhaten
+              <AttributeItem label="Item" valueAlign="stretch">
+                Mango crate
               </AttributeItem>
             </AttributeList>
           </div>
@@ -327,18 +327,18 @@ function BasicAttributeCard({ className }: { className?: string }) {
   return (
     <AttributeCard className={className}>
       <AttributeHeader
-        title="Company profile"
-        description="Key-value information in a scannable card."
+        title="Shipment NS-2048"
+        description="Nile Shipping · Toukh to Banha"
         icon={<BriefcaseBusinessIcon aria-hidden="true" />}
       />
       <AttributeList>
-        <AttributeItem label="Name">Banhaten</AttributeItem>
-        <AttributeItem label="Location">Remote</AttributeItem>
-        <AttributeItem label="Website">
-          <AttributeLink href="https://banhaten.com">banhaten.com</AttributeLink>
+        <AttributeItem label="Item">Mango crate</AttributeItem>
+        <AttributeItem label="From">Toukh</AttributeItem>
+        <AttributeItem label="Tracking">
+          <AttributeLink href="https://banhaten.com">Track parcel</AttributeLink>
         </AttributeItem>
-        <AttributeItem label="Industry">
-          <Badge>Design</Badge>
+        <AttributeItem label="Service">
+          <Badge>Express</Badge>
         </AttributeItem>
       </AttributeList>
     </AttributeCard>
@@ -375,8 +375,8 @@ function CompactAttributeCard({
             {value}
           </AttributeItem>
         ))}
-        <AttributeItem label="Website" fullSpan={layout === "two-column"}>
-          <AttributeLink href="#attribute">acme.com</AttributeLink>
+        <AttributeItem label="Tracking" fullSpan={layout === "two-column"}>
+          <AttributeLink href="#attribute">Track parcel</AttributeLink>
         </AttributeItem>
       </AttributeList>
     </AttributeCard>
@@ -426,7 +426,7 @@ function CopyableAttributeCard() {
           ["API Key", "sk_live_************1234"],
           ["User ID", "usr_8f3a9c2b1d"],
           ["Order ID", "ord_3H9kLm2nPq"],
-          ["Invoice #", "INV-2024-00123"],
+          ["Invoice #", "INV-2026-00123"],
         ].map(([label, value]) => (
           <AttributeItem key={label} label={label} truncate>
             {value}
@@ -470,7 +470,7 @@ function LoadingAttributeCard() {
         Loading Values
       </h3>
       <AttributeList>
-        {["Name", "Type", "Industry", "Employees", "Founded"].map((label) => (
+        {["Item", "From", "To", "Weight", "Shipped"].map((label) => (
           <AttributeItem key={label} label={label}>
             <span className="h-[var(--bh-space-md-8)] w-32 rounded-[var(--bh-radius-full)] bg-[var(--bh-bg-muted)]" />
           </AttributeItem>
@@ -487,14 +487,14 @@ function DetailAttributeCard() {
         Detail Card
       </h3>
       <AttributeList bordered labelWidth="112px">
-        <AttributeItem label="Project">Website Redesign</AttributeItem>
-        <AttributeItem label="Owner">Jane Doe</AttributeItem>
+        <AttributeItem label="Project">Nile Shipping tracker</AttributeItem>
+        <AttributeItem label="Owner">Menna Hassan</AttributeItem>
         <AttributeItem label="Status">
           <Badge color="green" type="dot">
             In progress
           </Badge>
         </AttributeItem>
-        <AttributeItem label="Due date">Jun 30, 2024</AttributeItem>
+        <AttributeItem label="Due date">Dec 17, 2026</AttributeItem>
         <AttributeItem label="Priority">
           <Badge color="amber">Medium</Badge>
         </AttributeItem>
@@ -519,16 +519,16 @@ function TruncatedAttributeCard() {
       </h3>
       <AttributeList labelWidth="112px">
         <AttributeItem label="Description" truncate>
-          This is a very long description that does not fit inside the row.
+          Live parcel tracking for Nile Shipping, from Toukh farms to Banha homes.
         </AttributeItem>
         <AttributeItem label="File path" truncate>
-          /Users/janedoe/Documents/Projects/Acme/website-redesign
+          /Users/menna/Documents/Projects/Atrib/nile-shipping-tracker
         </AttributeItem>
         <AttributeItem label="Token" truncate>
           eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9
         </AttributeItem>
         <AttributeItem label="URL" truncate>
-          https://app.acme.com/projects/website-redesign/details
+          https://app.atriblabs.com/projects/nile-shipping-tracker/details
         </AttributeItem>
       </AttributeList>
     </AttributeCard>
@@ -542,11 +542,11 @@ function RtlAttributeCard({ className }: { className?: string }) {
         RTL
       </h3>
       <AttributeList>
-        <AttributeItem label="الاسم">شركة أكمي</AttributeItem>
-        <AttributeItem label="النوع">عمل تجاري</AttributeItem>
-        <AttributeItem label="الصناعة">برمجيات</AttributeItem>
-        <AttributeItem label="الموظفون">1,240</AttributeItem>
-        <AttributeItem label="تاريخ التأسيس">May 14, 2012</AttributeItem>
+        <AttributeItem label="الصنف">صندوق مانجو</AttributeItem>
+        <AttributeItem label="من">طوخ</AttributeItem>
+        <AttributeItem label="إلى">نجيب فوزي</AttributeItem>
+        <AttributeItem label="الوزن">20 كجم</AttributeItem>
+        <AttributeItem label="تاريخ الشحن">18 أغسطس 2026</AttributeItem>
       </AttributeList>
     </AttributeCard>
   )
@@ -567,7 +567,7 @@ function IconAttributeCard() {
             </span>
           }
         >
-          San Francisco, CA
+          Farid Nada Street, Banha
         </AttributeItem>
         <AttributeItem
           label={
@@ -577,7 +577,7 @@ function IconAttributeCard() {
             </span>
           }
         >
-          <AttributeLink href="#attribute">acme.com</AttributeLink>
+          <AttributeLink href="#attribute">atriblabs.com</AttributeLink>
         </AttributeItem>
         <AttributeItem
           label={
@@ -587,7 +587,7 @@ function IconAttributeCard() {
             </span>
           }
         >
-          support@acme.com
+          support@atriblabs.com
         </AttributeItem>
       </AttributeList>
     </AttributeCard>
@@ -630,16 +630,16 @@ function FileRow({ name }: { name: string }) {
 function AttachmentAttributeCard() {
   return (
     <AttributeCard>
-      <AttributeHeader title="Attachments" description="Files as rich values." />
+      <AttributeHeader title="Attachments" description="Papers for shipment NS-2048." />
       <AttributeList layout="stacked">
         <AttributeItem label="Files" valueAlign="stretch">
           <div className="w-full overflow-hidden rounded-[var(--bh-radius-lg-8)] border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-default)] shadow-[var(--elevation-component-default)]">
             <div className="flex items-center justify-between gap-[var(--bh-space-xl-12)] px-[var(--bh-space-lg-10)] py-[var(--bh-space-md-8)]">
-              <FileRow name="file-name.pdf" />
+              <FileRow name="Waybill.pdf" />
               <AttributeLink href="#attribute">Download</AttributeLink>
             </div>
             <div className="flex items-center justify-between gap-[var(--bh-space-xl-12)] px-[var(--bh-space-lg-10)] py-[var(--bh-space-md-8)]">
-              <FileRow name="second-file-name.pdf" />
+              <FileRow name="Delivery note.pdf" />
               <AttributeLink href="#attribute">Download</AttributeLink>
             </div>
           </div>

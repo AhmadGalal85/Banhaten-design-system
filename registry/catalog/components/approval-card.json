@@ -142,6 +142,7 @@
     "--bh-bg-subtle",
     "--bh-bg-success-subtle",
     "--bh-bg-warning-subtle",
+    "--bh-border-focus",
     "--bh-border-subtle",
     "--bh-border-success-subtle",
     "--bh-border-width-default",
@@ -195,6 +196,7 @@
     "--bh-text-body-xs-regular-letter-spacing",
     "--bh-text-body-xs-regular-line-height",
     "--elevation-02",
+    "--elevation-component-focus-outline",
     "--elevation-component-focus-ring"
   ]
 }

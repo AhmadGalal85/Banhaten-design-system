@@ -15,45 +15,45 @@ import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-pa
 const questions: ApprovalQuestion[] = [
   {
     id: "auth",
-    options: ["Session cookies", "JWT bearer", "OAuth only"],
-    prompt: "Which auth approach should we use?",
+    options: ["Their team lead", "Laila only", "Both of them"],
+    prompt: "Who should approve leave requests?",
   },
   {
     id: "secrets",
-    options: [".env.local", "Vault / secrets manager", "CI only"],
-    prompt: "Where should secrets live?",
+    options: ["Right after approval", "Every Thursday at 5 PM", "At month end"],
+    prompt: "When should payroll get the days?",
   },
   {
     id: "flag",
-    options: ["Yes, gradual rollout", "No, full release"],
-    prompt: "Ship behind a feature flag?",
+    options: ["Yes, Atrib Labs first", "No, every team"],
+    prompt: "Try it with one team first?",
   },
 ]
 
 const arabicQuestions: ApprovalQuestion[] = [
   {
     id: "auth",
-    options: ["ملفات تعريف الجلسة", "رموز JWT", "OAuth فقط"],
-    prompt: "أي أسلوب مصادقة نستخدم؟",
+    options: ["قائد فريق الموظف", "ليلى فقط", "كلاهما معاً"],
+    prompt: "من يوافق على طلبات الإجازة؟",
   },
   {
     id: "flag",
-    options: ["نعم، طرح تدريجي", "لا، إصدار كامل"],
-    prompt: "هل نطلق خلف علم ميزة؟",
+    options: ["نعم، أتريب لابز", "لا، كل الفرق"],
+    prompt: "هل نجربها مع فريق أولاً؟",
   },
 ]
 
 const plan: ApprovalPlanStep[] = [
-  { id: "p1", title: "Add migration for sessions table" },
-  { id: "p2", title: "Wire auth middleware" },
-  { id: "p3", title: "Update login flow and tests" },
-  { id: "p4", title: "Add account settings page" },
-  { id: "p5", title: "Tighten CSRF and rate limits" },
-  { id: "p6", title: "Write rollout notes" },
+  { id: "p1", title: "Add migration for leave requests" },
+  { id: "p2", title: "Wire approval emails" },
+  { id: "p3", title: "Update leave form and tests" },
+  { id: "p4", title: "Sync leave days to payroll" },
+  { id: "p5", title: "Polish the leave calendar" },
+  { id: "p6", title: "Write notes for Laila" },
 ]
 
 const planSummary =
-  "Ship cookie-based sessions with middleware and tests.\nIncludes a safe rollout path for production."
+  "Let the Atrib Labs team request Eid leave in Banhaten.\nIncludes a manager approval step before payroll."
 
 const baseCode = `import { ApprovalQuestions } from "@/components/ui/approval-card"
 
@@ -69,7 +69,7 @@ export function ApprovalCardBase() {
 
 const commandCode = `<ApprovalCommand
   command="pnpm db:migrate && pnpm build"
-  cwd="~/acme"
+  cwd="~/atrib-labs"
   onApprove={run}
   onReject={skip}
 />`
@@ -81,11 +81,11 @@ const planCode = `<ApprovalPlan
   onExpand={expand}
   onViewPlan={viewPlan}
   plan={plan}
-  planSummary="Ship cookie-based sessions with middleware and tests."
-  planTitle="Session auth migration"
+  planSummary="Let the Atrib Labs team request Eid leave in Banhaten."
+  planTitle="Eid leave requests"
 />`
 
-const planStaticCode = `<ApprovalPlan plan={plan} planTitle="Session auth migration" />`
+const planStaticCode = `<ApprovalPlan plan={plan} planTitle="Eid leave requests" />`
 
 const customCode = `import { ApprovalFrame } from "@/components/ui/approval-card"
 
@@ -181,11 +181,11 @@ export function ApprovalCardPage() {
         render: (selection) => (
           <div className="w-full max-w-[var(--bh-space-18xl-320)]">
             {selection.card === "command" ? (
-              <ApprovalCommand command="pnpm build" cwd="~/acme" />
+              <ApprovalCommand command="pnpm build" cwd="~/atrib-labs" />
             ) : selection.card === "plan" ? (
               <ApprovalPlan
                 plan={plan.slice(0, 2)}
-                planTitle="Session auth migration"
+                planTitle="Eid leave requests"
               />
             ) : (
               <ApprovalQuestions questions={questions.slice(0, 1)} />
@@ -210,7 +210,7 @@ const alternatives: DocAlternative[] = [
         {(report) => (
           <ApprovalCommand
             command="pnpm db:migrate && pnpm build"
-            cwd="~/acme"
+            cwd="~/atrib-labs"
             onApprove={() => report("Command approved")}
             onReject={() => report("Command skipped")}
           />
@@ -237,7 +237,7 @@ const alternatives: DocAlternative[] = [
             onViewPlan={() => report("Plan opened")}
             plan={plan}
             planSummary={planSummary}
-            planTitle="Session auth migration"
+            planTitle="Eid leave requests"
           />
         )}
       </Reporting>
@@ -256,7 +256,7 @@ const alternatives: DocAlternative[] = [
             onApprove={() => report("Plan approved")}
             onViewPlan={() => report("Plan opened")}
             plan={plan}
-            planTitle="Session auth migration"
+            planTitle="Eid leave requests"
           />
         )}
       </Reporting>

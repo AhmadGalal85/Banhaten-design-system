@@ -13,33 +13,33 @@ import {
 } from "../shared/component-doc-page"
 
 const ltrBreadcrumbs: PageHeaderProps["breadcrumbs"] = [
-  { label: "Home" },
-  { label: "Design system" },
-  { label: "Components", current: true },
+  { label: "Atrib Labs" },
+  { label: "People" },
+  { label: "Team members", current: true },
 ]
 
 const rtlBreadcrumbs: PageHeaderProps["breadcrumbs"] = [
-  { label: "الرئيسية" },
-  { label: "النظام" },
-  { label: "المكونات", current: true },
+  { label: "أتريب لابز" },
+  { label: "الموظفون" },
+  { label: "أعضاء الفريق", current: true },
 ]
 
-const billTabItems = [
+const shipmentTabItems = [
   "All",
-  "Draft 13",
-  "Awaiting approval 1",
-  "Awaiting payment 6",
-  "Paid",
-  "Repeating",
+  "Booked 13",
+  "Awaiting pickup 1",
+  "Out for delivery 6",
+  "Delivered",
+  "Returned",
 ]
 
-const rtlBillTabItems = [
+const rtlShipmentTabItems = [
   "الكل",
-  "مسودة 13",
-  "في انتظار الموافقة 1",
-  "في انتظار الدفع 6",
-  "مدفوع",
-  "متكرر",
+  "محجوزة 13",
+  "في انتظار الاستلام 1",
+  "خرجت للتوصيل 6",
+  "تم التسليم",
+  "مرتجعة",
 ]
 
 const tabOverflowStyle = {
@@ -59,18 +59,18 @@ function anatomyHeaderProps(layout: string, direction: string): PageHeaderProps 
     actions: rtl ? [{ label: "تصدير" }] : [{ label: "Export" }],
     breadcrumbLabel: rtl ? "مسار تنقل معاينة البنية" : "Page Header anatomy breadcrumb",
     breadcrumbs: rtl
-      ? [{ label: "الرئيسية", href: "#" }, { label: "المكونات", current: true }]
-      : [{ label: "Home", href: "#" }, { label: "Components", current: true }],
-    description: rtl ? "وصف القسم" : "Section description",
+      ? [{ label: "الموظفون", href: "#" }, { label: "أعضاء الفريق", current: true }]
+      : [{ label: "People", href: "#" }, { label: "Team members", current: true }],
+    description: rtl ? "24 شخصًا في الاستوديو." : "24 people in the studio.",
     dir: rtl ? "rtl" : "ltr",
     headingLevel: 4,
     icon: false,
-    metaInfo: rtl ? "معلومات" : "Meta info",
+    metaInfo: rtl ? "حُدّث 09:30" : "Updated 09:30",
     tabs: {
       ariaLabel: rtl ? "أقسام الصفحة" : "Page sections",
-      items: rtl ? ["نظرة", "تفاصيل"] : ["Overview", "Details"],
+      items: rtl ? ["الكل", "التصميم"] : ["All", "Design"],
     },
-    title: rtl ? "عنوان القسم" : "Section title",
+    title: rtl ? "أعضاء الفريق" : "Team members",
   }
 
   if (layout === "compact") {
@@ -96,41 +96,41 @@ const baseCode = `import { PageHeader } from "@/components/ui/expanded/PageHeade
 export function PageHeaderBase() {
   return (
     <PageHeader
-      actions={[{ label: "Export" }, { label: "Share" }]}
+      actions={[{ label: "Export" }, { label: "Invite people" }]}
       breadcrumbLabel="Page Header base breadcrumb"
       breadcrumbs={[
-        { label: "Home" },
-        { label: "Design system" },
-        { label: "Components", current: true },
+        { label: "Atrib Labs" },
+        { label: "People" },
+        { label: "Team members", current: true },
       ]}
-      description="Section description"
+      description="24 people at our studio on Farid Nada Street, Banha. Invite people or change their roles here."
       dir="ltr"
-      metaInfo="Meta info"
+      metaInfo="Updated today at 09:30"
       tabs={{
         ariaLabel: "Page sections",
-        items: ["Overview", "Details", "Settings"],
+        items: ["All", "Design", "Engineering"],
       }}
-      title="Section Title"
+      title="Team members"
     />
   )
 }`
 
-const tabOverflowCode = `const billTabItems = [
+const tabOverflowCode = `const shipmentTabItems = [
   "All",
-  "Draft 13",
-  "Awaiting approval 1",
-  "Awaiting payment 6",
-  "Paid",
-  "Repeating",
+  "Booked 13",
+  "Awaiting pickup 1",
+  "Out for delivery 6",
+  "Delivered",
+  "Returned",
 ]
 
-const rtlBillTabItems = [
+const rtlShipmentTabItems = [
   "الكل",
-  "مسودة 13",
-  "في انتظار الموافقة 1",
-  "في انتظار الدفع 6",
-  "مدفوع",
-  "متكرر",
+  "محجوزة 13",
+  "في انتظار الاستلام 1",
+  "خرجت للتوصيل 6",
+  "تم التسليم",
+  "مرتجعة",
 ]
 
 const tabOverflowStyle = {
@@ -143,7 +143,7 @@ const tabOverflowStyle = {
       actions={false}
       breadcrumbs={false}
       icon={false}
-      tabs={{ ariaLabel: "Bills status", items: billTabItems }}
+      tabs={{ ariaLabel: "Shipment status", items: shipmentTabItems }}
       title="Full width"
     />
   </div>
@@ -153,9 +153,9 @@ const tabOverflowStyle = {
       breadcrumbs={false}
       icon={false}
       tabs={{
-        ariaLabel: "Bills status content width",
+        ariaLabel: "Shipment status content width",
         fullWidth: false,
-        items: billTabItems,
+        items: shipmentTabItems,
       }}
       title="Content width"
     />
@@ -166,42 +166,42 @@ const tabOverflowStyle = {
       breadcrumbs={false}
       dir="rtl"
       icon={false}
-      tabs={{ ariaLabel: "حالات الفواتير", items: rtlBillTabItems }}
+      tabs={{ ariaLabel: "حالات الشحنات", items: rtlShipmentTabItems }}
       title="عرض كامل"
     />
   </div>
 </div>`
 
 const compactCode = `<PageHeader
-  actions={[{ label: "Export" }, { label: "Share" }]}
+  actions={[{ label: "Export" }, { label: "Invite people" }]}
   breadcrumbLabel="Compact header breadcrumb"
   breadcrumbs={[
-    { label: "Home" },
-    { label: "Design system" },
-    { label: "Components", current: true },
+    { label: "Atrib Labs" },
+    { label: "People" },
+    { label: "Team members", current: true },
   ]}
-  description="Section description"
+  description="Invite people or change their roles here."
   dir="ltr"
-  metaInfo="12 members"
+  metaInfo="24 members"
   tabs={false}
-  title="Workspace"
+  title="Team members"
 />`
 
 const comfortableCode = `<PageHeader
   size="comfortable"
-  title="Requisitions"
-  description="Track headcount requests, budget checks, and approval ownership."
+  title="Leave requests"
+  description="Track leave requests, balances, and who approves each one."
   actions={<>
-    <Button variant="outline">Budgets</Button>
-    <Button>Create request</Button>
+    <Button variant="outline">Balances</Button>
+    <Button>New request</Button>
   </>}
 />
 
 <PageHeader
   size="comfortable"
   headingLevel={2}
-  title="Review requisition"
-  description="REQ-12525 · Pending approval · FY 2026"
+  title="Review leave request"
+  description="LV-2611 · Malek Adel · Pending approval"
   actions={<Button variant="outline">All requests</Button>}
 >
   <Badge color="amber" size="lg">Your approval</Badge>
@@ -228,7 +228,7 @@ const iconCode = `<div className="grid w-full gap-4">
     icon={<LayersIcon aria-hidden="true" strokeWidth="var(--bh-icon-stroke-190)" />}
     metaInfo="Custom icon"
     tabs={false}
-    title="Design tokens"
+    title="Shipments"
   />
   <PageHeader
     actions={false}
@@ -237,36 +237,36 @@ const iconCode = `<div className="grid w-full gap-4">
     icon={false}
     metaInfo="No icon"
     tabs={false}
-    title="Design tokens"
+    title="Shipments"
   />
 </div>`
 
 const minimalCode = `<PageHeader
   actions={false}
   breadcrumbs={false}
-  description="Only the title and description survive; every other region is opt-out."
+  description="Every parcel through the Nile Shipping hub in Banha."
   dir="ltr"
   icon={false}
   tabs={false}
-  title="Section Title"
+  title="Shipments"
 />`
 
 const rtlCode = `<PageHeader
-  actions={[{ label: "تصدير" }, { label: "مشاركة" }]}
+  actions={[{ label: "تصدير" }, { label: "دعوة أشخاص" }]}
   breadcrumbLabel="مسار التنقل"
   breadcrumbs={[
-    { label: "الرئيسية" },
-    { label: "النظام" },
-    { label: "المكونات", current: true },
+    { label: "أتريب لابز" },
+    { label: "الموظفون" },
+    { label: "أعضاء الفريق", current: true },
   ]}
-  description="Every completed transaction across Retail, Online and Wholesale."
+  description="24 people at our studio on Farid Nada Street, Banha. Invite people or change their roles here."
   dir="rtl"
-  metaInfo="معلومات"
+  metaInfo="حُدّث اليوم 09:30"
   tabs={{
     ariaLabel: "أقسام الصفحة",
-    items: ["نظرة", "تفاصيل", "إعدادات"],
+    items: ["الكل", "التصميم", "الهندسة"],
   }}
-  title="Purchases overview"
+  title="Team members"
 />`
 
 export default function PageHeaderPage() {
@@ -278,18 +278,18 @@ export default function PageHeaderPage() {
       base={{
         children: (
           <PageHeader
-            actions={[{ label: "Export" }, { label: "Share" }]}
+            actions={[{ label: "Export" }, { label: "Invite people" }]}
             breadcrumbLabel="Page Header base breadcrumb"
             breadcrumbs={ltrBreadcrumbs}
-            description="Section description"
+            description="24 people at our studio on Farid Nada Street, Banha. Invite people or change their roles here."
             dir="ltr"
             headingLevel={4}
-            metaInfo="Meta info"
+            metaInfo="Updated today at 09:30"
             tabs={{
               ariaLabel: "Page sections",
-              items: ["Overview", "Details", "Settings"],
+              items: ["All", "Design", "Engineering"],
             }}
-            title="Section Title"
+            title="Team members"
           />
         ),
         code: baseCode,
@@ -352,7 +352,7 @@ const pageHeaderAlternatives: DocAlternative[] = [
             dir="ltr"
             headingLevel={4}
             icon={false}
-            tabs={{ ariaLabel: "Bills status", items: billTabItems }}
+            tabs={{ ariaLabel: "Shipment status", items: shipmentTabItems }}
             title="Full width"
           />
         </div>
@@ -368,9 +368,9 @@ const pageHeaderAlternatives: DocAlternative[] = [
             headingLevel={4}
             icon={false}
             tabs={{
-              ariaLabel: "Bills status content width",
+              ariaLabel: "Shipment status content width",
               fullWidth: false,
-              items: billTabItems,
+              items: shipmentTabItems,
             }}
             title="Content width"
           />
@@ -386,7 +386,7 @@ const pageHeaderAlternatives: DocAlternative[] = [
             dir="rtl"
             headingLevel={4}
             icon={false}
-            tabs={{ ariaLabel: "حالات الفواتير", items: rtlBillTabItems }}
+            tabs={{ ariaLabel: "حالات الشحنات", items: rtlShipmentTabItems }}
             title="عرض كامل"
           />
         </div>
@@ -401,15 +401,15 @@ const pageHeaderAlternatives: DocAlternative[] = [
     code: compactCode,
     children: (
       <PageHeader
-        actions={[{ label: "Export" }, { label: "Share" }]}
+        actions={[{ label: "Export" }, { label: "Invite people" }]}
         breadcrumbLabel="Compact header breadcrumb"
         breadcrumbs={ltrBreadcrumbs}
-        description="Section description"
+        description="Invite people or change their roles here."
         dir="ltr"
         headingLevel={4}
-        metaInfo="12 members"
+        metaInfo="24 members"
         tabs={false}
-        title="Workspace"
+        title="Team members"
       />
     ),
   },
@@ -424,23 +424,23 @@ const pageHeaderAlternatives: DocAlternative[] = [
         <PageHeader
           actions={
             <>
-              <Button variant="outline">Budgets</Button>
-              <Button>Create request</Button>
+              <Button variant="outline">Balances</Button>
+              <Button>New request</Button>
             </>
           }
-          description="Track headcount requests, budget checks, and approval ownership."
+          description="Track leave requests, balances, and who approves each one."
           dir="ltr"
           headingLevel={4}
           size="comfortable"
-          title="Requisitions"
+          title="Leave requests"
         />
         <PageHeader
           actions={<Button variant="outline">All requests</Button>}
-          description="REQ-12525 · Pending approval · FY 2026"
+          description="LV-2611 · Malek Adel · Pending approval"
           dir="ltr"
           headingLevel={4}
           size="comfortable"
-          title="Review requisition"
+          title="Review leave request"
         >
           <Badge color="amber" size="lg">Your approval</Badge>
         </PageHeader>
@@ -490,7 +490,7 @@ const pageHeaderAlternatives: DocAlternative[] = [
           }
           metaInfo="Custom icon"
           tabs={false}
-          title="Design tokens"
+          title="Shipments"
         />
         <PageHeader
           actions={false}
@@ -500,7 +500,7 @@ const pageHeaderAlternatives: DocAlternative[] = [
           icon={false}
           metaInfo="No icon"
           tabs={false}
-          title="Design tokens"
+          title="Shipments"
         />
       </div>
     ),
@@ -515,12 +515,12 @@ const pageHeaderAlternatives: DocAlternative[] = [
       <PageHeader
         actions={false}
         breadcrumbs={false}
-        description="Only the title and description survive; every other region is opt-out."
+        description="Every parcel through the Nile Shipping hub in Banha."
         dir="ltr"
         headingLevel={4}
         icon={false}
         tabs={false}
-        title="Section Title"
+        title="Shipments"
       />
     ),
   },
@@ -532,18 +532,18 @@ const pageHeaderAlternatives: DocAlternative[] = [
     code: rtlCode,
     children: (
       <PageHeader
-        actions={[{ label: "تصدير" }, { label: "مشاركة" }]}
+        actions={[{ label: "تصدير" }, { label: "دعوة أشخاص" }]}
         breadcrumbLabel="مسار التنقل"
         breadcrumbs={rtlBreadcrumbs}
-        description="Every completed transaction across Retail, Online and Wholesale."
+        description="24 people at our studio on Farid Nada Street, Banha. Invite people or change their roles here."
         dir="rtl"
         headingLevel={4}
-        metaInfo="معلومات"
+        metaInfo="حُدّث اليوم 09:30"
         tabs={{
           ariaLabel: "أقسام الصفحة",
-          items: ["نظرة", "تفاصيل", "إعدادات"],
+          items: ["الكل", "التصميم", "الهندسة"],
         }}
-        title="Purchases overview"
+        title="Team members"
       />
     ),
   },

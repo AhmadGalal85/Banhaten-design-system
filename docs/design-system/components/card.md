@@ -66,9 +66,9 @@ import { Card } from "@/components/ui/card"
 export function Example() {
   return (
     <Card
-      title="Project activity"
-      subtitle="Updated 2 minutes ago"
-      description="A compact summary of the latest workspace changes."
+      title="Tell Atrib walking tour"
+      subtitle="Saturday · 2 hours"
+      description="Journey through time as we explore Tell Atrib in Banha, the ruins of ancient Athribis."
       orientation="horizontal"
       type="leading-image"
     />

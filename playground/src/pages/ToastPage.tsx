@@ -23,7 +23,7 @@ import { Toaster, toast } from "@/components/ui/toast"
 export function ToastBase() {
   return (
     <>
-      <Button size="sm" onClick={() => toast("Changes saved")}>
+      <Button size="sm" onClick={() => toast("Leave request sent")}>
         Show toast
       </Button>
       <Toaster />
@@ -32,19 +32,19 @@ export function ToastBase() {
 }`
 
 const intentsCode = `<div className="flex flex-wrap items-center gap-[var(--bh-space-md-8)]">
-  <Button size="sm" variant="soft" onClick={() => toast("Workspace updated")}>
+  <Button size="sm" variant="soft" onClick={() => toast("Team calendar updated")}>
     Default
   </Button>
-  <Button size="sm" onClick={() => toast.success("Project saved")}>
+  <Button size="sm" onClick={() => toast.success("Payroll saved")}>
     Success
   </Button>
-  <Button size="sm" variant="warning" onClick={() => toast.warning("Review required")}>
+  <Button size="sm" variant="secondary" onClick={() => toast.warning("Timesheets due Thursday")}>
     Warning
   </Button>
-  <Button size="sm" variant="danger" onClick={() => toast.danger("Unable to publish")}>
+  <Button size="sm" variant="danger" onClick={() => toast.danger("Payment failed")}>
     Danger
   </Button>
-  <Button size="sm" variant="outline" onClick={() => toast.info("Invite sent")}>
+  <Button size="sm" variant="outline" onClick={() => toast.info("Invite sent to Malek")}>
     Info
   </Button>
 </div>`
@@ -54,8 +54,8 @@ const descriptionCode = `<div className="flex flex-wrap items-center gap-[var(--
     size="sm"
     variant="secondary"
     onClick={() =>
-      toast.success("Project saved", {
-        description: "Every environment now points at the new build.",
+      toast.success("Payroll saved", {
+        description: "Payslips go out to the team on Thursday.",
       })
     }
   >
@@ -65,8 +65,8 @@ const descriptionCode = `<div className="flex flex-wrap items-center gap-[var(--
     size="sm"
     variant="secondary"
     onClick={() =>
-      toast.danger("Unable to publish", {
-        description: "The build step failed on the staging environment.",
+      toast.danger("Payment failed", {
+        description: "The EGP 2,400 Atrib Labs plan renewal was declined.",
       })
     }
   >
@@ -79,7 +79,7 @@ const actionsCode = `<div className="flex flex-wrap items-center gap-[var(--bh-s
     size="sm"
     variant="outline"
     onClick={() =>
-      toast.info("Invite sent", {
+      toast.info("Invite sent to Malek", {
         action: {
           label: "Undo",
           onClick: () => toast("Invite cancelled"),
@@ -93,10 +93,10 @@ const actionsCode = `<div className="flex flex-wrap items-center gap-[var(--bh-s
     size="sm"
     variant="outline"
     onClick={() =>
-      toast.warning("Deploy queued", {
+      toast.warning("3 timesheets missing", {
         action: {
           label: "View",
-          onClick: () => toast("Opening the deploy log"),
+          onClick: () => toast("Opening November timesheets"),
         },
         cancel: {
           label: "Dismiss",
@@ -114,8 +114,8 @@ const asyncCode = `<div className="flex flex-wrap items-center gap-[var(--bh-spa
     size="sm"
     variant="secondary"
     onClick={() => {
-      const id = toast.loading("Generating report")
-      window.setTimeout(() => toast.success("Report ready", { id }), 1600)
+      const id = toast.loading("Generating payroll report")
+      window.setTimeout(() => toast.success("Payroll report ready", { id }), 1600)
     }}
   >
     Loading then resolve
@@ -125,9 +125,9 @@ const asyncCode = `<div className="flex flex-wrap items-center gap-[var(--bh-spa
     variant="secondary"
     onClick={() =>
       toast.promise(buildReport(), {
-        loading: "Generating report",
-        success: "Report ready",
-        error: "Report failed",
+        loading: "Generating payroll report",
+        success: "Payroll report ready",
+        error: "Payroll report failed",
       })
     }
   >
@@ -191,18 +191,18 @@ const rtlCode = `<Toaster dir="rtl" />
   <Button
     size="sm"
     onClick={() =>
-      toast.success("تم حفظ المشروع", {
-        description: "جميع البيئات تشير الآن إلى الإصدار الجديد.",
+      toast.success("تم حفظ الرواتب", {
+        description: "تُرسل قسائم الرواتب إلى الفريق يوم الخميس.",
       })
     }
   >
-    حفظ المشروع
+    حفظ الرواتب
   </Button>
   <Button
     size="sm"
     variant="danger"
     onClick={() =>
-      toast.danger("تعذر النشر", {
+      toast.danger("تعذر الدفع", {
         action: {
           label: "إعادة المحاولة",
           onClick: () => toast("جارٍ إعادة المحاولة"),
@@ -210,13 +210,13 @@ const rtlCode = `<Toaster dir="rtl" />
       })
     }
   >
-    نشر
+    تجديد الخطة
   </Button>
   <Button
     size="sm"
     variant="soft"
     onClick={() =>
-      toast.info("تمت دعوة العضو", {
+      toast.info("تمت دعوة مالك", {
         action: {
           label: "تراجع",
           onClick: () => toast("تم إلغاء الدعوة"),
@@ -224,7 +224,7 @@ const rtlCode = `<Toaster dir="rtl" />
       })
     }
   >
-    دعوة عضو
+    دعوة مالك
   </Button>
 </div>`
 
@@ -307,7 +307,7 @@ export function ToastPage() {
 
 function ToastBaseDemo() {
   return (
-    <Button size="sm" onClick={() => toast("Changes saved", docsToast)}>
+    <Button size="sm" onClick={() => toast("Leave request sent", docsToast)}>
       Show toast
     </Button>
   )
@@ -319,31 +319,31 @@ function ToastIntentsDemo() {
       <Button
         size="sm"
         variant="soft"
-        onClick={() => toast("Workspace updated", docsToast)}
+        onClick={() => toast("Team calendar updated", docsToast)}
       >
         Default
       </Button>
-      <Button size="sm" onClick={() => toast.success("Project saved", docsToast)}>
+      <Button size="sm" onClick={() => toast.success("Payroll saved", docsToast)}>
         Success
       </Button>
       <Button
         size="sm"
-        variant="warning"
-        onClick={() => toast.warning("Review required", docsToast)}
+        variant="secondary"
+        onClick={() => toast.warning("Timesheets due Thursday", docsToast)}
       >
         Warning
       </Button>
       <Button
         size="sm"
         variant="danger"
-        onClick={() => toast.danger("Unable to publish", docsToast)}
+        onClick={() => toast.danger("Payment failed", docsToast)}
       >
         Danger
       </Button>
       <Button
         size="sm"
         variant="outline"
-        onClick={() => toast.info("Invite sent", docsToast)}
+        onClick={() => toast.info("Invite sent to Malek", docsToast)}
       >
         Info
       </Button>
@@ -358,9 +358,9 @@ function ToastDescriptionDemo() {
         size="sm"
         variant="secondary"
         onClick={() =>
-          toast.success("Project saved", {
+          toast.success("Payroll saved", {
             ...docsToast,
-            description: "Every environment now points at the new build.",
+            description: "Payslips go out to the team on Thursday.",
           })
         }
       >
@@ -370,9 +370,9 @@ function ToastDescriptionDemo() {
         size="sm"
         variant="secondary"
         onClick={() =>
-          toast.danger("Unable to publish", {
+          toast.danger("Payment failed", {
             ...docsToast,
-            description: "The build step failed on the staging environment.",
+            description: "The EGP 2,400 Atrib Labs plan renewal was declined.",
           })
         }
       >
@@ -389,7 +389,7 @@ function ToastActionsDemo() {
         size="sm"
         variant="outline"
         onClick={() =>
-          toast.info("Invite sent", {
+          toast.info("Invite sent to Malek", {
             ...docsToast,
             action: {
               label: "Undo",
@@ -404,11 +404,11 @@ function ToastActionsDemo() {
         size="sm"
         variant="outline"
         onClick={() =>
-          toast.warning("Deploy queued", {
+          toast.warning("3 timesheets missing", {
             ...docsToast,
             action: {
               label: "View",
-              onClick: () => toast("Opening the deploy log", docsToast),
+              onClick: () => toast("Opening November timesheets", docsToast),
             },
             cancel: {
               label: "Dismiss",
@@ -436,9 +436,9 @@ function ToastAsyncDemo() {
         size="sm"
         variant="secondary"
         onClick={() => {
-          const id = toast.loading("Generating report", docsToast)
+          const id = toast.loading("Generating payroll report", docsToast)
           window.setTimeout(
-            () => toast.success("Report ready", { ...docsToast, id }),
+            () => toast.success("Payroll report ready", { ...docsToast, id }),
             1600
           )
         }}
@@ -451,9 +451,9 @@ function ToastAsyncDemo() {
         onClick={() =>
           toast.promise(buildReport(), {
             ...docsToast,
-            loading: "Generating report",
-            success: "Report ready",
-            error: "Report failed",
+            loading: "Generating payroll report",
+            success: "Payroll report ready",
+            error: "Payroll report failed",
           })
         }
       >
@@ -544,13 +544,13 @@ function ToastRtlDemo() {
           size="sm"
           onClick={() => {
             setConfig({ dir: "rtl" })
-            toast.success("تم حفظ المشروع", {
+            toast.success("تم حفظ الرواتب", {
               ...docsToast,
-              description: "جميع البيئات تشير الآن إلى الإصدار الجديد.",
+              description: "تُرسل قسائم الرواتب إلى الفريق يوم الخميس.",
             })
           }}
         >
-          حفظ المشروع
+          حفظ الرواتب
         </Button>
         <Button
           dir="rtl"
@@ -558,7 +558,7 @@ function ToastRtlDemo() {
           variant="danger"
           onClick={() => {
             setConfig({ dir: "rtl" })
-            toast.danger("تعذر النشر", {
+            toast.danger("تعذر الدفع", {
               ...docsToast,
               action: {
                 label: "إعادة المحاولة",
@@ -567,7 +567,7 @@ function ToastRtlDemo() {
             })
           }}
         >
-          نشر
+          تجديد الخطة
         </Button>
         <Button
           dir="rtl"
@@ -575,7 +575,7 @@ function ToastRtlDemo() {
           variant="soft"
           onClick={() => {
             setConfig({ dir: "rtl" })
-            toast.info("تمت دعوة العضو", {
+            toast.info("تمت دعوة مالك", {
               ...docsToast,
               action: {
                 label: "تراجع",
@@ -584,7 +584,7 @@ function ToastRtlDemo() {
             })
           }}
         >
-          دعوة عضو
+          دعوة مالك
         </Button>
       </div>
       <div className="flex flex-wrap items-center gap-[var(--bh-space-md-8)]">

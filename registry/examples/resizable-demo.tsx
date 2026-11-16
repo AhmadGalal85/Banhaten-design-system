@@ -11,11 +11,11 @@ export function ResizableDemo() {
       className="h-[var(--bh-space-14xl-192)] rounded-xl border border-[var(--bh-border-subtle)]"
     >
       <ResizablePanel defaultSize={35}>
-        <div className="flex size-full items-center justify-center text-sm">Sidebar</div>
+        <div className="flex size-full items-center justify-center text-sm">Projects</div>
       </ResizablePanel>
       <ResizableHandle withHandle />
       <ResizablePanel defaultSize={65}>
-        <div className="flex size-full items-center justify-center text-sm">Content</div>
+        <div className="flex size-full items-center justify-center text-sm">Atrib Clinics app</div>
       </ResizablePanel>
     </ResizablePanelGroup>
   )

@@ -12,7 +12,7 @@ import {
 const baseCode = `import { Alert } from "@/components/ui/alert"
 
 export function AlertBase() {
-  return <Alert title="Scheduled maintenance is complete" />
+  return <Alert title="Approval pending" />
 }`
 
 const overviewCode = `<div className="grid gap-4">
@@ -20,71 +20,71 @@ const overviewCode = `<div className="grid gap-4">
   <Alert status="success" title="Changes saved" />
   <Alert
     actions={[
-      { label: "Review details", onClick: openAlertDetails },
+      { label: "View details", onClick: openAlertDetails },
       { label: "Dismiss", onClick: dismissAlert },
     ]}
-    description="Update it before the next billing attempt."
+    description="The 07:40 from Ramses to Banha is running 20 minutes late."
     isExpandable
     status="warning"
-    title="Payment method expires soon"
+    title="Train delayed"
   />
   <Alert
     actions={[
       { label: "عرض التفاصيل", onClick: openAlertDetails },
-      { label: "متابعة", onClick: continueFlow },
+      { label: "إغلاق", onClick: dismissAlert },
     ]}
-    description="يمكنك مراجعة التفاصيل أو المتابعة من لوحة التحكم."
+    description="المكتب مغلق يوم الاثنين، ويعود الدعم يوم الثلاثاء."
     dir="rtl"
     isExpandable
     status="info"
-    title="تم حفظ التغييرات"
+    title="عطلة شم النسيم"
   />
 </div>`
 
 const statusesCode = `<div className="grid gap-4">
   <Alert status="danger" title="Payment failed" />
   <Alert status="success" title="Changes saved" />
-  <Alert status="warning" title="Payment method expires soon" />
-  <Alert status="info" title="A new report is available" />
-  <Alert status="neutral" title="Scheduled maintenance is complete" />
+  <Alert status="warning" title="Train delayed" />
+  <Alert status="info" title="Sham El-Nessim holiday" />
+  <Alert status="neutral" title="Approval pending" />
 </div>`
 
 const descriptionOnlyCode = `<Alert
   status="info"
   isExpandable
-  title="Existing jobs keep their workflow"
-  description="Updating a pipeline creates a new version."
+  title="Approved leave keeps its dates"
+  description="Laila Mansour updated the leave policy."
 />
 
 <Alert
   status="info"
   isExpandable
   descriptionColor="default"
-  title="Existing jobs keep their workflow"
-  description="Updating a pipeline creates a new version."
+  title="Approved leave keeps its dates"
+  description="Laila Mansour updated the leave policy."
 />`
 
 const layoutsCode = `<div className="grid gap-4">
-  <Alert status="info" title="A new report is available" />
+  <Alert status="info" title="Sham El-Nessim holiday" />
   <Alert
     actions={[
-      { label: "View report", onClick: openReport },
+      { label: "View details", onClick: openAlertDetails },
       { label: "Dismiss", onClick: dismissAlert },
     ]}
-    description="View the report from your dashboard."
+    description="The office is closed on Monday. Support is back on Tuesday."
     isExpandable
     status="info"
-    title="A new report is available"
+    title="Sham El-Nessim holiday"
   />
   <Alert
     actions={[
-      { label: "View details", onClick: openReport },
+      { label: "View details", onClick: openAlertDetails },
       { label: "Dismiss", onClick: dismissAlert },
     ]}
-    description="Review the maintenance details."
+    description="Naguib Fawzy shared the details."
     isExpandable
     status="neutral"
-    title="A scheduled platform maintenance update requires your immediate attention before continuing"
+    title="The Farid Nada Street studio is closed for maintenance on Sunday, so please plan to work from home"
   />
 </div>`
 
@@ -100,7 +100,7 @@ const actionsCode = `<div className="grid gap-4">
       { label: "Update payment", onClick: openBilling },
       { label: "Contact support", onClick: openSupport },
     ]}
-    description="Your renewal needs a valid payment method before the next billing date."
+    description="The Atrib Labs plan renews on 1 December and needs a valid payment method."
     isExpandable
     onClose={dismissAlert}
     status="warning"
@@ -112,18 +112,18 @@ const rtlCode = `<div dir="rtl" className="grid gap-4">
   <Alert
     actions={[
       { label: "عرض التفاصيل", onClick: openAlertDetails },
-      { label: "متابعة", onClick: continueFlow },
+      { label: "إغلاق", onClick: dismissAlert },
     ]}
-    description="يمكنك مراجعة التفاصيل أو المتابعة من لوحة التحكم."
+    description="تم حفظ عنوانك الجديد في أتريب."
     dir="rtl"
     isExpandable
     status="success"
     title="تم حفظ التغييرات"
   />
-  <Alert dir="rtl" status="danger" title="فشلت عملية الدفع" />
+  <Alert dir="rtl" status="danger" title="فشل الدفع" />
   <Alert
     actions={[{ label: "تحديث الدفع", onClick: openBilling }]}
-    description="يلزم تحديث طريقة الدفع قبل موعد التجديد القادم."
+    description="تتجدد باقة أتريب لابز في 1 ديسمبر وتحتاج إلى طريقة دفع صالحة."
     dir="rtl"
     isExpandable
     messages={arabicAlertMessages}
@@ -139,7 +139,7 @@ const matrixCode = `const ltrActions = [
 ]
 const rtlActions = [
   { label: "عرض التفاصيل", onClick: openAlertDetails },
-  { label: "متابعة", onClick: continueFlow },
+  { label: "إغلاق", onClick: dismissAlert },
 ]
 
 <div className="relative" data-alert-matrix style={{ height: 2332, width: 1472 }}>
@@ -176,8 +176,7 @@ const rtlActions = [
 </div>`
 
 const rtlTitle = "تم حفظ التغييرات"
-const rtlDescription =
-  "يمكنك مراجعة التفاصيل أو المتابعة من لوحة التحكم."
+const rtlDescription = "تم حفظ عنوانك الجديد في أتريب."
 
 function noop() {}
 
@@ -188,7 +187,7 @@ const alertPreviewActions = [
 
 const rtlAlertPreviewActions = [
   { label: "عرض التفاصيل", onClick: noop },
-  { label: "متابعة", onClick: noop },
+  { label: "إغلاق", onClick: noop },
 ]
 
 export function AlertPage({
@@ -206,7 +205,7 @@ export function AlertPage({
       tokens={tokens}
       base={{
         children: (
-          <Alert data-audit-alert title="Scheduled maintenance is complete" />
+          <Alert data-audit-alert title="Approval pending" />
         ),
         code: baseCode,
         description:
@@ -224,7 +223,7 @@ export function AlertPage({
         ],
         partSelector:
           '[data-slot="alert-icon"], [data-slot="alert-title"]',
-        render: () => <Alert status="danger" title="Alert title" />,
+        render: () => <Alert status="danger" title="Payment failed" />,
       }}
       alternatives={alertAlternatives}
     />
@@ -279,10 +278,10 @@ const alertAlternatives: DocAlternative[] = [
         <Alert
           actions={alertPreviewActions}
           data-alert-spacing-case="multiline-title"
-          description="Review the maintenance details."
+          description="Naguib Fawzy shared the details."
           isExpandable
           status="neutral"
-          title="A scheduled platform maintenance update requires your immediate attention before continuing"
+          title="The Farid Nada Street studio is closed for maintenance on Sunday, so please plan to work from home"
         />
       </div>
     ),
@@ -296,19 +295,19 @@ const alertAlternatives: DocAlternative[] = [
     children: (
       <div className="grid gap-4">
         <Alert
-          description="Updating a pipeline creates a new version. Existing jobs retain their saved stages and history."
+          description="Laila Mansour updated the leave policy. Leave you already booked keeps its dates and balance."
           isExpandable
           showCloseButton={false}
           status="info"
-          title="Existing jobs keep their workflow"
+          title="Approved leave keeps its dates"
         />
         <Alert
-          description="Updating a pipeline creates a new version. Existing jobs retain their saved stages and history."
+          description="Laila Mansour updated the leave policy. Leave you already booked keeps its dates and balance."
           descriptionColor="default"
           isExpandable
           showCloseButton={false}
           status="info"
-          title="Existing jobs keep their workflow"
+          title="Approved leave keeps its dates"
         />
       </div>
     ),
@@ -335,7 +334,7 @@ const alertAlternatives: DocAlternative[] = [
             { label: "Update payment", onClick: noop },
             { label: "Contact support", onClick: noop },
           ]}
-          description="Your renewal needs a valid payment method before the next billing date."
+          description="The Atrib Labs plan renews on 1 December and needs a valid payment method."
           isExpandable
           onClose={noop}
           status="warning"
@@ -362,11 +361,11 @@ const alertAlternatives: DocAlternative[] = [
           status="success"
           title={rtlTitle}
         />
-        <Alert data-audit-alert dir="rtl" status="danger" title="فشلت عملية الدفع" />
+        <Alert data-audit-alert dir="rtl" status="danger" title="فشل الدفع" />
         <Alert
           data-audit-alert
           actions={[{ label: "تحديث الدفع", onClick: noop }]}
-          description="يلزم تحديث طريقة الدفع قبل موعد التجديد القادم."
+          description="تتجدد باقة أتريب لابز في 1 ديسمبر وتحتاج إلى طريقة دفع صالحة."
           dir="rtl"
           isExpandable
           messages={arabicAlertMessages}
@@ -436,24 +435,47 @@ const alertAlternatives: DocAlternative[] = [
 
 const alertPreviewCopy: Record<AlertStatus, { description: string; title: string }> = {
   danger: {
-    description: "Review the payment details and try again.",
+    description: "Your card was declined for the Atrib Labs plan.",
     title: "Payment failed",
   },
   success: {
-    description: "Your latest account changes are now active.",
+    description: "Your new address in Atrib was saved.",
     title: "Changes saved",
   },
   warning: {
-    description: "Update it before the next billing attempt.",
-    title: "Payment method expires soon",
+    description: "The 07:40 from Ramses to Banha is running 20 minutes late.",
+    title: "Train delayed",
   },
   info: {
-    description: "View the report from your dashboard.",
-    title: "A new report is available",
+    description: "The office is closed on Monday. Support is back on Tuesday.",
+    title: "Sham El-Nessim holiday",
   },
   neutral: {
-    description: "No action is required.",
-    title: "Scheduled maintenance is complete",
+    description: "Leave requests from Malek and Salma need your review.",
+    title: "Approval pending",
+  },
+}
+
+const rtlAlertPreviewCopy: Record<AlertStatus, { description: string; title: string }> = {
+  danger: {
+    description: "تم رفض بطاقتك لباقة أتريب لابز.",
+    title: "فشل الدفع",
+  },
+  success: {
+    description: rtlDescription,
+    title: rtlTitle,
+  },
+  warning: {
+    description: "قطار 07:40 من رمسيس إلى بنها متأخر 20 دقيقة.",
+    title: "تأخر القطار",
+  },
+  info: {
+    description: "المكتب مغلق يوم الاثنين، ويعود الدعم يوم الثلاثاء.",
+    title: "عطلة شم النسيم",
+  },
+  neutral: {
+    description: "طلبات إجازة مالك وسلمى بانتظار مراجعتك.",
+    title: "موافقة معلّقة",
   },
 }
 
@@ -465,17 +487,18 @@ function AlertPreview({
   ...props
 }: React.ComponentProps<typeof Alert>) {
   if (dir === "rtl") {
+    const rtlCopy = rtlAlertPreviewCopy[status]
     return (
       <Alert
         {...props}
         actions={
           actions ?? (isExpandable ? rtlAlertPreviewActions : undefined)
         }
-        description={isExpandable ? rtlDescription : undefined}
+        description={isExpandable ? rtlCopy.description : undefined}
         dir={dir}
         isExpandable={isExpandable}
         status={status}
-        title={rtlTitle}
+        title={rtlCopy.title}
       />
     )
   }

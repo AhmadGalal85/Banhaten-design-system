@@ -37,13 +37,15 @@ export function ModalBase() {
 
   return (
     <>
-      <Button onClick={() => setOpen(true)}>Publish release</Button>
+      <Button onClick={() => setOpen(true)}>Discard request</Button>
       <Modal
-        description="Everyone on the team will see the new version immediately."
+        description="Your request for 24–25 November isn’t sent yet. If you close now, it will be lost."
         onOpenChange={setOpen}
         open={open}
+        primaryActionLabel="Discard"
+        secondaryActionLabel="Keep editing"
         size="default"
-        title="Publish this release?"
+        title="Discard leave request?"
       />
     </>
   )
@@ -56,32 +58,38 @@ const sizesCode = `<div className="grid gap-6">
 </div>`
 
 const optionsCode = `<Modal
-  description="This action will update the saved configuration for every team member."
+  description="This will update the leave policy for everyone at Atrib Labs."
+  primaryActionLabel="Update"
+  secondaryActionLabel="Cancel"
   showCheckbox={false}
   showDivider={false}
   size="default"
-  title="Update workspace settings"
+  title="Update leave policy"
 />`
 
 const noIconCode = `<Modal
-  description="The header collapses to title and close when the leading icon is turned off."
+  description="Give the Atrib Clinics app a new name. Everyone on the project will see it."
+  primaryActionLabel="Rename"
+  secondaryActionLabel="Cancel"
   showIcon={false}
   size="default"
-  title="Rename workspace"
+  title="Rename project"
 />`
 
 const featuredIconCode = `<div className="grid gap-6">
   <Modal
-    description="Your changes are live for every team member."
+    description="Laila Mansour will review your leave for 24–25 November."
     headerLayout="stacked"
     iconTone="success"
     open
+    primaryActionLabel="Done"
+    secondaryActionLabel="View request"
     showCheckbox={false}
-    title="Workspace updated"
+    title="Leave request sent"
   />
   <ConfirmModal
     confirmLabel="Delete project"
-    description="This cannot be undone. Linked automations will stop running."
+    description="This cannot be undone. All Atrib Clinics app files will be deleted."
     headerLayout="centered"
     intent="danger"
     open
@@ -108,7 +116,7 @@ const footerLayoutsCode = `<Modal footerLayout="stretch" showCheckbox={false} ti
 const confirmCode = `<ConfirmModal
   closeOnConfirm={false}
   confirmLabel="Delete project"
-  description="This cannot be undone. Linked automations and saved reports will stop running."
+  description="This cannot be undone. The Atrib Clinics app and its saved reports will be deleted."
   intent="danger"
   onConfirm={onDeleteProject}
   size="default"
@@ -117,7 +125,7 @@ const confirmCode = `<ConfirmModal
 
 const intentsCode = `<div className="grid gap-6">
   <ConfirmModal intent="default" open size="sm" title="Archive project?" />
-  <ConfirmModal intent="warning" open size="sm" title="Reset billing period?" />
+  <ConfirmModal intent="warning" open size="sm" title="Reset leave balances?" />
   <ConfirmModal intent="danger" open size="sm" title="Delete project?" />
 </div>`
 
@@ -131,7 +139,7 @@ const matrixCode = `<div className="relative" data-modal-matrix>
       data-size={item.size}
       style={{ height: item.height, left: item.x, top: item.y, width: item.width }}
     >
-      <Modal dir={item.dir} open size={item.size} title="Publish this release?" />
+      <Modal dir={item.dir} open size={item.size} title="Discard leave request?" />
     </div>
   ))}
 </div>`
@@ -140,13 +148,24 @@ const rtlCode = `import { arabicModalMessages, ConfirmModal, Modal } from "@/com
 
 <div className="grid gap-6">
   <Modal
+    checkboxLabel="لا تُظهر هذا مجددًا"
+    description="لم يُرسل طلبك ليومي 24 و25 نوفمبر بعد. إذا أغلقت الآن فستفقده."
     dir="rtl"
     messages={arabicModalMessages}
     open
+    primaryActionLabel="تجاهل"
+    secondaryActionLabel="متابعة التعديل"
     size="default"
-    title="هل تريد نشر هذا الإصدار؟"
+    title="تجاهل طلب الإجازة؟"
   />
-  <ConfirmModal dir="rtl" intent="danger" open size="default" title="حذف المشروع؟" />
+  <ConfirmModal
+    description="يعود رصيد الإجازات لكل فريق أتريب لابز إلى 21 يومًا. راجع التفاصيل قبل التأكيد."
+    dir="rtl"
+    intent="danger"
+    open
+    size="default"
+    title="إعادة ضبط أرصدة الإجازات؟"
+  />
 </div>`
 
 export function ModalPage({
@@ -196,11 +215,13 @@ const modalAlternatives: DocAlternative[] = [
     code: optionsCode,
     children: (
       <ModalPreviewSurface
-        description="This action will update the saved configuration for every team member."
+        description="This will update the leave policy for everyone at Atrib Labs."
+        primaryActionLabel="Update"
+        secondaryActionLabel="Cancel"
         showCheckbox={false}
         showDivider={false}
         size="default"
-        title="Update workspace settings"
+        title="Update leave policy"
       />
     ),
   },
@@ -212,10 +233,12 @@ const modalAlternatives: DocAlternative[] = [
     code: noIconCode,
     children: (
       <ModalPreviewSurface
-        description="The header collapses to title and close when the leading icon is turned off."
+        description="Give the Atrib Clinics app a new name. Everyone on the project will see it."
+        primaryActionLabel="Rename"
+        secondaryActionLabel="Cancel"
         showIcon={false}
         size="default"
-        title="Rename workspace"
+        title="Rename project"
       />
     ),
   },
@@ -228,17 +251,21 @@ const modalAlternatives: DocAlternative[] = [
     children: (
       <div className="grid w-full gap-6">
         <ModalPreviewSurface
-          description="Your changes are live for every team member."
+          description="Laila Mansour will review your leave for 24–25 November."
           headerLayout="stacked"
           iconTone="success"
+          primaryActionLabel="Done"
+          secondaryActionLabel="View request"
           showCheckbox={false}
           size="sm"
-          title="Workspace updated"
+          title="Leave request sent"
         />
         <ModalPreviewSurface
-          description="This cannot be undone. Linked automations will stop running."
+          description="This cannot be undone. All Atrib Clinics app files will be deleted."
           headerLayout="centered"
           iconTone="danger"
+          primaryActionLabel="Delete project"
+          secondaryActionLabel="Cancel"
           showCheckbox={false}
           size="sm"
           title="Delete project"
@@ -256,7 +283,15 @@ const modalAlternatives: DocAlternative[] = [
       <div className="grid w-full gap-6">
         <ModalPreviewSurface footerLayout="stretch" showCheckbox={false} size="sm" title="Stretched actions" />
         <ModalPreviewSurface footerLayout="vertical" showCheckbox={false} size="sm" title="Stacked actions" />
-        <ModalPreviewSurface footerLayout="center" showCheckbox={false} singleAction size="sm" title="One centered action" />
+        <ModalPreviewSurface
+          description="Laila Mansour approved your leave for 24–25 November. Good luck with your exams!"
+          footerLayout="center"
+          primaryActionLabel="Got it"
+          showCheckbox={false}
+          singleAction
+          size="sm"
+          title="One centered action"
+        />
       </div>
     ),
   },
@@ -269,7 +304,7 @@ const modalAlternatives: DocAlternative[] = [
     children: (
       <ConfirmModalPreviewSurface
         confirmLabel="Delete project"
-        description="This cannot be undone. Linked automations and saved reports will stop running."
+        description="This cannot be undone. The Atrib Clinics app and its saved reports will be deleted."
         intent="danger"
         size="default"
         title="Delete project"
@@ -365,12 +400,12 @@ function ConfirmModalPreviewSurface({
   const isRtl = dir === "rtl"
   const resolvedTitle =
     title ??
-    (isRtl ? "تأكيد الإجراء" : "Confirm action")
+    (isRtl ? "إعادة ضبط أرصدة الإجازات؟" : "Reset leave balances?")
   const resolvedDescription =
     description ??
     (isRtl
-      ? "قد يؤثر هذا الإجراء على البيانات المحفوظة. راجع التفاصيل قبل التأكيد."
-      : "This action may affect saved data. Review the details before confirming.")
+      ? "يعود رصيد الإجازات لكل فريق أتريب لابز إلى 21 يومًا. راجع التفاصيل قبل التأكيد."
+      : "Everyone at Atrib Labs goes back to 21 days of leave. Review before you confirm.")
   const resolvedCancelLabel = isRtl ? "إلغاء" : "Cancel"
   const resolvedConfirmLabel =
     confirmLabel ?? (isRtl ? "تأكيد" : "Confirm")
@@ -416,9 +451,7 @@ function ConfirmModalPreviewSurface({
 }
 
 function getConfirmPreviewButtonVariant(intent: ModalIntent) {
-  if (intent === "danger") return "danger"
-  if (intent === "warning") return "warning"
-  return "default"
+  return intent === "danger" ? "danger" : "default"
 }
 
 function ModalPreviewSurface({
@@ -427,6 +460,8 @@ function ModalPreviewSurface({
   footerLayout = "basic",
   headerLayout = "inline",
   iconTone = "default",
+  primaryActionLabel,
+  secondaryActionLabel,
   showCheckbox = true,
   showDivider = true,
   showIcon = true,
@@ -439,6 +474,8 @@ function ModalPreviewSurface({
   footerLayout?: ModalFooterLayout
   headerLayout?: ModalHeaderLayout
   iconTone?: ModalFeaturedIconTone
+  primaryActionLabel?: React.ReactNode
+  secondaryActionLabel?: React.ReactNode
   showCheckbox?: boolean
   singleAction?: boolean
   showDivider?: boolean
@@ -450,13 +487,17 @@ function ModalPreviewSurface({
   const resolvedTitle =
     title ??
     (isRtl
-      ? "عنوان النموذج"
-      : "Modal Title")
+      ? "تجاهل طلب الإجازة؟"
+      : "Discard leave request?")
   const resolvedDescription =
     description ??
     (isRtl
-      ? "هل أنت متأكد أنك تريد المتابعة مع هذا الإجراء؟ يرجى مراجعة خياراتك قبل التأكيد."
-      : "Are you sure you want to proceed with this action? Please review your choices before confirming.")
+      ? "لم يُرسل طلبك ليومي 24 و25 نوفمبر بعد. إذا أغلقت الآن فستفقده."
+      : "Your request for 24–25 November isn’t sent yet. If you close now, it will be lost.")
+  const resolvedPrimaryActionLabel =
+    primaryActionLabel ?? (isRtl ? "تجاهل" : "Discard")
+  const resolvedSecondaryActionLabel =
+    secondaryActionLabel ?? (isRtl ? "متابعة التعديل" : "Keep editing")
 
   return (
     <ModalSurface dir={dir} size={size}>
@@ -502,7 +543,7 @@ function ModalPreviewSurface({
           <ModalFooterCheckbox
             label={
               isRtl
-                ? "التسمية"
+                ? "لا تُظهر هذا مجددًا"
                 : "Don't show me again"
             }
           />
@@ -510,11 +551,11 @@ function ModalPreviewSurface({
         <ModalActions>
           {singleAction ? null : (
             <ModalActionButton variant="soft">
-              {isRtl ? "انقر هنا" : "Action"}
+              {resolvedSecondaryActionLabel}
             </ModalActionButton>
           )}
           <ModalActionButton>
-            {isRtl ? "انقر هنا" : "Action"}
+            {resolvedPrimaryActionLabel}
           </ModalActionButton>
         </ModalActions>
       </ModalFooter>

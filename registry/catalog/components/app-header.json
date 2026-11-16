@@ -116,6 +116,6 @@
     "--bh-text-body-sm-medium-font-weight",
     "--bh-text-body-sm-medium-letter-spacing",
     "--bh-text-body-sm-medium-line-height",
-    "--elevation-button-focus"
+    "--elevation-component-focus-stroke"
   ]
 }

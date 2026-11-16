@@ -1,13 +1,5 @@
 import * as React from "react"
-import { FileCheckIcon, FlaskConicalIcon, ImageIcon } from "lucide-react"
 
-import {
-  backgroundPageAliases,
-  backgroundTestingNavItems,
-  backgroundTestingPageIds,
-  isBackgroundPageId,
-  type BackgroundTestingPageId,
-} from "./backgrounds/manifest"
 import {
   newComponentPageDefinitions,
   staticPageDefinitions,
@@ -19,7 +11,7 @@ import {
 import type { BrandTheme, RadiusMode } from "./types"
 
 export type { StaticPlaygroundPage } from "./page-definitions"
-export type PlaygroundPage = StaticPlaygroundPage | BackgroundTestingPageId
+export type PlaygroundPage = StaticPlaygroundPage
 
 export const brandThemes: { id: BrandTheme; label: string; swatch: string }[] = [
   { id: "blue", label: "Blue", swatch: "#3276FF" },
@@ -48,11 +40,6 @@ const staticPageAliases = Object.fromEntries(
 
 export const pageAliases: Record<string, PlaygroundPage> = {
   ...staticPageAliases,
-  missing: "missing",
-  "missing-items": "missing",
-  missingitems: "missing",
-  "design-system-missing": "missing",
-  ...backgroundPageAliases,
 } satisfies Record<string, PlaygroundPage>
 
 export type PlaygroundNavItem = { id: PlaygroundPage; label: string; href: string }
@@ -63,10 +50,7 @@ const staticNavItems = staticPageDefinitions.map((definition) => ({
   label: definition.label,
 })) satisfies PlaygroundNavItem[]
 
-export const navItems = [
-  ...staticNavItems,
-  ...backgroundTestingNavItems,
-] satisfies PlaygroundNavItem[]
+export const navItems = [...staticNavItems] satisfies PlaygroundNavItem[]
 
 const navItemsById = new Map(navItems.map((item) => [item.id, item]))
 
@@ -108,15 +92,7 @@ const staticNavGroups = staticPageGroupDefinitions.map((group) => {
   }
 }) satisfies PlaygroundNavGroup[]
 
-export const navGroups = [
-  ...staticNavGroups,
-  {
-    title: "Internal: Visual QA",
-    icon: FlaskConicalIcon,
-    internal: true,
-    pages: [...backgroundTestingPageIds],
-  },
-] satisfies PlaygroundNavGroup[]
+export const navGroups = [...staticNavGroups] satisfies PlaygroundNavGroup[]
 
 const internalPageIds = new Set<PlaygroundPage>(
   navGroups.filter((group) => group.internal).flatMap((group) => group.pages)
@@ -135,17 +111,8 @@ const staticPageIcons = Object.fromEntries(
   staticPageDefinitions.map((definition) => [definition.id, definition.icon])
 ) as unknown as Record<StaticPlaygroundPage, React.ElementType>
 
-const backgroundPageIcons = backgroundTestingNavItems.reduce(
-  (icons, item) => ({
-    ...icons,
-    [item.id]: item.id === "missing" ? FileCheckIcon : ImageIcon,
-  }),
-  {} as Record<BackgroundTestingPageId, React.ElementType>
-)
-
 export const pageIcons = {
   ...staticPageIcons,
-  ...backgroundPageIcons,
 } satisfies Record<PlaygroundPage, React.ElementType>
 
 export function getPageFromHash(hash: string): PlaygroundPage {
@@ -169,16 +136,11 @@ export function isFullCanvasPage(page: PlaygroundPage) {
 export function isWideContentPage(page: PlaygroundPage) {
   const layout = getStaticPageLayout(page)
 
-  return (
-    isBackgroundPageId(page) ||
-    isFullCanvasPage(page) ||
-    Boolean(layout?.wideContent)
-  )
+  return isFullCanvasPage(page) || Boolean(layout?.wideContent)
 }
 
 export function shouldShowDocsToc(page: PlaygroundPage) {
   return (
-    !isBackgroundPageId(page) &&
     !isFullCanvasPage(page) &&
     getStaticPageLayout(page)?.docsToc !== false
   )
@@ -247,7 +209,7 @@ export function NavGroupSection({
           {group.title}
         </p>
       </div>
-      <div className="grid gap-0.5">
+      <div className="grid">
         {group.pages.map((item) => {
           const isActive = activePage === item.id
 
@@ -257,8 +219,8 @@ export function NavGroupSection({
               aria-current={isActive ? "page" : undefined}
               className={
                 isActive
-                  ? "block min-w-0 rounded-md bg-accent px-2 py-1.5 font-medium text-foreground"
-                  : "block min-w-0 rounded-md px-2 py-1.5 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+                  ? "block min-w-0 rounded-md bg-accent px-2 py-1.5 font-medium text-foreground outline-none focus-visible:shadow-[var(--elevation-component-focus-stroke)]"
+                  : "block min-w-0 rounded-md px-2 py-1.5 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground outline-none focus-visible:shadow-[var(--elevation-component-focus-stroke)]"
               }
               href={item.href}
             >

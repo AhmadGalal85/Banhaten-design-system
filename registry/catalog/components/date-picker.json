@@ -310,6 +310,7 @@
     "--bh-z-raised",
     "--elevation-button-focus",
     "--elevation-component-default",
+    "--elevation-component-focus-stroke",
     "--elevation-date-month-year-list",
     "--elevation-date-surface",
     "--elevation-date-time-input",

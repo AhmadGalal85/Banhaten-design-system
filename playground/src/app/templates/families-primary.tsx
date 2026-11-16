@@ -234,7 +234,7 @@ export function FinanceFamily({ template }: FamilyProps) {
         <ActionPanel action={action} description={secondaryValue} title={primaryValue} />
         <div className="bh-template-metric-grid">
           {items.map((item, index) => (
-            <MetricCard key={item} label={item} value={index === 0 ? "$1,000" : index === 1 ? "$6.21" : "28 sec"} />
+            <MetricCard key={item} label={item} value={index === 0 ? "USD 1,000" : index === 1 ? "USD 6.21" : "28 sec"} />
           ))}
         </div>
       </div>
@@ -408,7 +408,7 @@ export function DataFamily({ template }: FamilyProps) {
       <div className="grid gap-[var(--bh-space-xl-12)]">
         <ActionPanel action={action} description={secondaryValue} title={primaryValue} />
         <Tabs fullWidth items={[...items]} size="sm" variant="underline" />
-        <TemplateList activeIndex={0} items={["Owner · Ahmad", "Region · MENA", "Plan · Enterprise"]} />
+        <TemplateList activeIndex={0} items={["Owner · Ahmed", "Region · Qalyubia", "Plan · Enterprise"]} />
       </div>
     )
   }
@@ -478,7 +478,7 @@ export function DataFamily({ template }: FamilyProps) {
         <MetricCard label={items[1]} value={secondaryValue} />
         <MetricCard label={items[2]} value="36 archived" />
       </div>
-      <TemplateList activeIndex={0} items={["Acme Holdings", "Nile Studio", "Atlas Labs"]} withAvatars />
+      <TemplateList activeIndex={0} items={["Qalyubia Fresh", "Nile Shipping", "Atrib Clinics"]} withAvatars />
     </div>
   )
 }

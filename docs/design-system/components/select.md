@@ -76,13 +76,13 @@ Generated from `doDont` in the component's registry contract.
 const [assignees, setAssignees] = React.useState(["ahmad", "sara"])
 
 <Select label="Reviewers" multiple placeholder="Select users" defaultValues={["ahmad"]}>
-  <SelectMenuItem value="ahmad" label="Ahmad Galal" />
-  <SelectMenuItem value="sara" label="Sara Ali" />
+  <SelectMenuItem value="ahmad" label="Ahmed Galal" />
+  <SelectMenuItem value="sara" label="Menna Hassan" />
 </Select>
 
 <Select label="Assignees" triggerType="tags" values={assignees} onValuesChange={setAssignees}>
-  <SelectMenuItem value="ahmad" label="Ahmad Galal" />
-  <SelectMenuItem value="sara" label="Sara Ali" />
+  <SelectMenuItem value="ahmad" label="Ahmed Galal" />
+  <SelectMenuItem value="sara" label="Menna Hassan" />
 </Select>
 ```
 

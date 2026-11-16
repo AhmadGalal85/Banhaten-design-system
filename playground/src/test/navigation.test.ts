@@ -20,7 +20,7 @@ it("lists Components A–Z", () => {
 it("hides internal groups unless they are turned on", () => {
   const internalTitles = navGroups.filter(group => group.internal).map(group => group.title)
 
-  expect(internalTitles).toEqual(["Internal", "Internal: Visual QA"])
+  expect(internalTitles).toEqual(["Internal"])
   expect(getFilteredNavGroups("").map(group => group.title)).not.toEqual(
     expect.arrayContaining(internalTitles)
   )
@@ -29,7 +29,6 @@ it("hides internal groups unless they are turned on", () => {
     expect.arrayContaining(internalTitles)
   )
   expect(isInternalPage("component-matrix")).toBe(true)
-  expect(isInternalPage("missing")).toBe(true)
   expect(isInternalPage("button")).toBe(false)
 })
 

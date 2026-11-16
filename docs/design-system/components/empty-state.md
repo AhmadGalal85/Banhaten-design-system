@@ -28,11 +28,11 @@ Generated from `recommendedFor` and `avoidWhen` in the component's registry cont
 
 ```tsx
 <EmptyState
-  title="No results found"
-  description="Try adjusting your search or filters"
+  title="No results for “NS-4821”"
+  description="Check the tracking number or try another one."
   actions={[
-    { label: "Reset filters", variant: "secondary" },
-    { label: "Create item" },
+    { label: "Clear search", variant: "secondary" },
+    { label: "Contact support" },
   ]}
 />
 ```

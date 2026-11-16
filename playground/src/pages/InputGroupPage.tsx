@@ -76,8 +76,8 @@ const addonsCode = `<div className="grid gap-4">
     <InputGroupAddon className="border-e-0 border-s">.design</InputGroupAddon>
   </InputGroup>
   <InputGroup>
-    <InputGroupAddon>USD</InputGroupAddon>
-    <InputGroupInput aria-label="Seat price" defaultValue="24.00" inputMode="decimal" />
+    <InputGroupAddon>EGP</InputGroupAddon>
+    <InputGroupInput aria-label="Seat price" defaultValue="240.00" inputMode="decimal" />
     <InputGroupAddon className="border-e-0 border-s">per seat</InputGroupAddon>
   </InputGroup>
 </div>`
@@ -92,7 +92,7 @@ const iconsCode = `import { SearchIcon, SendIcon } from "lucide-react"
     <InputGroupInput aria-label="Search members" placeholder="Search members" type="search" />
   </InputGroup>
   <InputGroup>
-    <InputGroupInput aria-label="Invite by email" placeholder="name@example.com" type="email" />
+    <InputGroupInput aria-label="Invite by email" placeholder="name@banhaten.com" type="email" />
     <InputGroupButton aria-label="Send invite" size="icon-sm" variant="ghost">
       <SendIcon aria-hidden="true" />
     </InputGroupButton>
@@ -109,7 +109,7 @@ const actionsCode = `import { CopyIcon } from "lucide-react"
     </InputGroupButton>
   </InputGroup>
   <InputGroup variant="soft">
-    <InputGroupInput aria-label="Coupon code" placeholder="Coupon code" />
+    <InputGroupInput aria-label="Promo code" placeholder="BANHA26" />
     <InputGroupButton variant="secondary">Apply</InputGroupButton>
   </InputGroup>
 </div>`
@@ -287,10 +287,10 @@ const inputGroupAlternatives: DocAlternative[] = [
           <InputGroupAddon className="border-e-0 border-s">.design</InputGroupAddon>
         </InputGroup>
         <InputGroup>
-          <InputGroupAddon>USD</InputGroupAddon>
+          <InputGroupAddon>EGP</InputGroupAddon>
           <InputGroupInput
             aria-label="Seat price"
-            defaultValue="24.00"
+            defaultValue="240.00"
             inputMode="decimal"
           />
           <InputGroupAddon className="border-e-0 border-s">per seat</InputGroupAddon>
@@ -319,7 +319,7 @@ const inputGroupAlternatives: DocAlternative[] = [
         <InputGroup>
           <InputGroupInput
             aria-label="Invite by email"
-            placeholder="name@example.com"
+            placeholder="name@banhaten.com"
             type="email"
           />
           <InputGroupButton aria-label="Send invite" size="icon-sm" variant="ghost">
@@ -348,7 +348,7 @@ const inputGroupAlternatives: DocAlternative[] = [
           </InputGroupButton>
         </InputGroup>
         <InputGroup variant="soft">
-          <InputGroupInput aria-label="Coupon code" placeholder="Coupon code" />
+          <InputGroupInput aria-label="Promo code" placeholder="BANHA26" />
           <InputGroupButton variant="secondary">Apply</InputGroupButton>
         </InputGroup>
       </div>

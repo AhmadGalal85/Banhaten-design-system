@@ -19,10 +19,10 @@ type UploadFile = {
 }
 
 const initialFiles: UploadFile[] = [
-  { id: "spec", name: "design-spec-v3.pdf", progress: 100, size: "4.2 MB", state: "done" },
-  { id: "video", name: "product-tour.mp4", progress: 62, size: "48.6 MB", state: "uploading" },
-  { id: "assets", name: "brand-assets.zip", progress: 0, size: "12.1 MB", state: "queued" },
-  { id: "export", name: "invoice-export.csv", progress: 0, size: "860 KB", state: "failed" },
+  { id: "spec", name: "clinics-spec-v3.pdf", progress: 100, size: "4.2 MB", state: "done" },
+  { id: "video", name: "booking-tour.mp4", progress: 62, size: "48.6 MB", state: "uploading" },
+  { id: "assets", name: "clinics-icons.zip", progress: 0, size: "12.1 MB", state: "queued" },
+  { id: "export", name: "visits-export.csv", progress: 0, size: "860 KB", state: "failed" },
 ]
 
 const stateColor = {

@@ -7,7 +7,7 @@ import {
   UsersIcon,
 } from "lucide-react"
 
-import { Avatar, AvatarFallback } from "@/components/ui/avatar"
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import {
   Sidebar,
   SidebarBody,
@@ -25,36 +25,39 @@ import {
   SidebarProvider,
 } from "@/components/ui/sidebar"
 
+import { portraits } from "../../../lib/portraits"
 import type { DemoDirection } from "../types"
 
 const copy = {
   ltr: {
     account: "Account",
-    initials: "SW",
+    initials: "MH",
     items: {
-      inbox: ["Inbox", "Replies and mentions from your team."],
-      overview: ["Overview", "Activity across all of your projects."],
-      projects: ["Projects", "Eleven projects, three updated this week."],
-      settings: ["Settings", "Workspace preferences and integrations."],
-      team: ["Team", "Twenty-four members across four groups."],
+      inbox: ["Inbox", "Replies from Nile Shipping and the team."],
+      overview: ["Overview", "Activity across all Atrib Labs projects."],
+      projects: ["Projects", "Six client projects, two due this week."],
+      settings: ["Settings", "Work week, holidays and integrations."],
+      team: ["Team", "Twenty-four members on Farid Nada Street."],
     },
-    userName: "Sara Whitfield",
+    userName: "Menna Hassan",
     workspace: "Workspace",
-    workspaceName: "Banhaten",
+    workspaceInitial: "A",
+    workspaceName: "Atrib Labs",
   },
   rtl: {
     account: "الحساب",
-    initials: "سش",
+    initials: "م ح",
     items: {
-      inbox: ["البريد الوارد", "الردود والإشارات من فريقك."],
-      overview: ["نظرة عامة", "النشاط عبر جميع مشاريعك."],
-      projects: ["المشاريع", "أحد عشر مشروعاً، ثلاثة منها تحدثت هذا الأسبوع."],
-      settings: ["الإعدادات", "تفضيلات مساحة العمل والتكاملات."],
-      team: ["الفريق", "أربعة وعشرون عضواً في أربع مجموعات."],
+      inbox: ["البريد الوارد", "الردود من النيل للشحن ومن الفريق."],
+      overview: ["نظرة عامة", "نشاط جميع مشاريع أتريب لابز."],
+      projects: ["المشاريع", "ستة مشاريع للعملاء، اثنان منها مستحقان هذا الأسبوع."],
+      settings: ["الإعدادات", "أسبوع العمل والعطلات والتكاملات."],
+      team: ["الفريق", "أربعة وعشرون عضواً في شارع فريد ندا."],
     },
-    userName: "سارة الشمري",
+    userName: "منة حسن",
     workspace: "مساحة العمل",
-    workspaceName: "بنهاتن",
+    workspaceInitial: "أ",
+    workspaceName: "أتريب لابز",
   },
 } as const
 
@@ -90,7 +93,7 @@ export function Demo({ direction }: { direction: DemoDirection }) {
           <SidebarHeaderWorkspaceSwitch
             image={
               <span className="grid size-full place-items-center bg-[var(--bh-bg-brand-default)] text-xs font-semibold text-[var(--bh-content-on-brand)]">
-                B
+                {text.workspaceInitial}
               </span>
             }
             label={text.workspaceName}
@@ -117,11 +120,12 @@ export function Demo({ direction }: { direction: DemoDirection }) {
           <SidebarFooterUser
             avatar={
               <Avatar aria-label={text.userName} className="size-full" size="sm">
+                <AvatarImage alt="" src={portraits[1]} />
                 <AvatarFallback size="sm">{text.initials}</AvatarFallback>
               </Avatar>
             }
             name={text.userName}
-            supportText={<span dir="ltr">sara@banhaten.com</span>}
+            supportText={<span dir="ltr">menna@banhaten.com</span>}
           />
         </SidebarFooter>
       </Sidebar>

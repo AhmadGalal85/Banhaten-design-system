@@ -13,6 +13,17 @@ import { PlusIcon } from "lucide-react"
 
 const avatarUrl = new URL("../assets/avatars/avatar-01.jpg", import.meta.url).href
 
+// Seven different people, alternating men and women like Figma's stacked group.
+const groupPortraits = [
+  avatarUrl,
+  new URL("../assets/avatars/avatar-02.jpg", import.meta.url).href,
+  new URL("../assets/avatars/avatar-03.jpg", import.meta.url).href,
+  new URL("../assets/avatars/avatar-04.jpg", import.meta.url).href,
+  new URL("../assets/avatars/avatar-05.jpg", import.meta.url).href,
+  new URL("../assets/avatars/avatar-06.jpg", import.meta.url).href,
+  new URL("../assets/avatars/avatar-07.jpg", import.meta.url).href,
+]
+
 const statusColumns = [
   "available",
   "available",
@@ -50,7 +61,7 @@ export function AvatarDemo() {
 
         {secondaryStatusColumns.map((status) => (
           <Avatar key={`image-${status}`} size="2xl">
-            <AvatarImage src={avatarUrl} alt="Profile portrait" />
+            <AvatarImage src={avatarUrl} alt="Ahmed Galal" />
             <AvatarFallback>AG</AvatarFallback>
             <AvatarStatus status={status} />
           </Avatar>
@@ -59,17 +70,17 @@ export function AvatarDemo() {
 
       <div className="flex flex-wrap items-center gap-[var(--bh-space-4xl-20)] ps-[calc(var(--bh-space-5xl-24)_+_var(--bh-space-xs-4))]">
         <Avatar size="2xl">
-          <AvatarImage src={avatarUrl} alt="Profile portrait" />
+          <AvatarImage src={avatarUrl} alt="Ahmed Galal" />
           <AvatarFallback>AG</AvatarFallback>
           <AvatarAction type="edit" />
         </Avatar>
         <Avatar size="2xl">
-          <AvatarImage src={avatarUrl} alt="Profile portrait" />
+          <AvatarImage src={avatarUrl} alt="Ahmed Galal" />
           <AvatarFallback>AG</AvatarFallback>
           <AvatarAction type="remove" />
         </Avatar>
         <Avatar size="2xl">
-          <AvatarImage src={avatarUrl} alt="Profile portrait" />
+          <AvatarImage src={avatarUrl} alt="Ahmed Galal" />
           <AvatarFallback>AG</AvatarFallback>
           <AvatarAction type="verified" />
         </Avatar>
@@ -77,9 +88,9 @@ export function AvatarDemo() {
 
       <div className="flex items-center gap-[var(--bh-space-xl-12)]">
         <AvatarGroup>
-          {Array.from({ length: 7 }).map((_, index) => (
-            <Avatar key={index} size="md">
-              <AvatarImage src={avatarUrl} alt="" />
+          {groupPortraits.map((src) => (
+            <Avatar key={src} size="md">
+              <AvatarImage src={src} alt="" />
               <AvatarFallback>AG</AvatarFallback>
             </Avatar>
           ))}
@@ -98,32 +109,32 @@ export function AvatarDemo() {
 
       <div className="flex items-center gap-[var(--bh-space-xl-12)]">
         <Avatar size="xl">
-          <AvatarImage src={avatarUrl} alt="John Doe" />
-          <AvatarFallback>JD</AvatarFallback>
+          <AvatarImage src={avatarUrl} alt="Ahmed Galal" />
+          <AvatarFallback>AG</AvatarFallback>
           <AvatarStatus status="available" />
         </Avatar>
         <div className="min-w-0">
           <p className="text-sm font-semibold text-[var(--bh-content-default)]">
-            John Doe
+            Ahmed Galal
           </p>
           <p className="text-sm text-[var(--bh-content-subtle)]">
-            johndoe@example.com
+            ahmed@ahmedgalal.com
           </p>
         </div>
       </div>
 
       <div className="flex items-center gap-[var(--bh-space-xl-12)]">
         <Avatar size="md">
-          <AvatarImage src={avatarUrl} alt="John Doe" />
-          <AvatarFallback>JD</AvatarFallback>
+          <AvatarImage src={avatarUrl} alt="Ahmed Galal" />
+          <AvatarFallback>AG</AvatarFallback>
           <AvatarStatus status="available" />
         </Avatar>
         <div className="min-w-0">
           <p className="text-sm font-semibold text-[var(--bh-content-default)]">
-            John Doe
+            Ahmed Galal
           </p>
           <p className="text-xs text-[var(--bh-content-subtle)]">
-            johndoe@example.com
+            ahmed@ahmedgalal.com
           </p>
         </div>
       </div>

@@ -2,27 +2,34 @@ import { PlusIcon } from "lucide-react"
 
 import { Tag } from "@/components/ui/tag"
 
+const avatarUrl = new URL("../assets/avatars/avatar-01.jpg", import.meta.url).href
+
 export function TagDemo() {
   return (
     <div className="flex flex-wrap items-center gap-[var(--bh-space-md-8)]">
-      <Tag>Label</Tag>
+      <Tag>Banha</Tag>
       <Tag state="active">Active</Tag>
       <Tag state="disabled">Disabled</Tag>
-      <Tag closeLabel="Remove tag" showCloseButton>Label</Tag>
+      <Tag closeLabel="Remove tag" showCloseButton>Hybrid</Tag>
       <Tag closeLabel="Remove tag" type="dot" showCloseButton>
-        Live
+        Online
       </Tag>
       <Tag closeLabel="Remove tag" type="flag" showCloseButton>
         Egypt
       </Tag>
-      <Tag closeLabel="Remove tag" type="avatar" avatar="AG" showCloseButton>
+      <Tag
+        closeLabel="Remove tag"
+        type="avatar"
+        avatar={<img alt="" className="size-full object-cover" src={avatarUrl} />}
+        showCloseButton
+      >
         Ahmed
       </Tag>
       <Tag closeLabel="Remove tag" type="icon" icon={<PlusIcon aria-hidden="true" />} showCloseButton>
         Add
       </Tag>
-      <Tag closeLabel={"\u0625\u0632\u0627\u0644\u0629 \u0648\u0633\u0645"} dir="rtl" showCloseButton>
-        ملصق
+      <Tag closeLabel={"إزالة وسم"} dir="rtl" showCloseButton>
+        بنها
       </Tag>
     </div>
   )

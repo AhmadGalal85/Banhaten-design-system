@@ -145,10 +145,6 @@
       "keyboard": [],
       "semantics": [
         {
-          "file": "playground/e2e/docs-consistency.spec.ts",
-          "test": "Alert anatomy highlights spacing without swapping layouts"
-        },
-        {
           "file": "playground/src/test/component-smoke.test.tsx",
           "test": "Alert expands when it has a description or a visible action"
         },

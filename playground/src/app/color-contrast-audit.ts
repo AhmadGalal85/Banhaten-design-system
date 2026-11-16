@@ -82,26 +82,6 @@ const buttonScenarios: ContrastScenario[] = [
     ]
   ),
   ...buttonStates(
-    "success",
-    "Success button",
-    "content/on-success",
-    [
-      ["default", "interactive/success/default"],
-      ["hover", "interactive/success/hover"],
-      ["pressed", "interactive/success/pressed"],
-    ]
-  ),
-  ...buttonStates(
-    "warning",
-    "Warning button",
-    "content/on-warning",
-    [
-      ["default", "interactive/warning/default"],
-      ["hover", "interactive/warning/hover"],
-      ["pressed", "interactive/warning/pressed"],
-    ]
-  ),
-  ...buttonStates(
     "danger",
     "Danger button",
     "content/on-color",

@@ -221,27 +221,27 @@ const rtlCode = `<div className="grid gap-4 md:grid-cols-2">
   />
 </div>`
 
-const steppedCode = `const effortLabels = ["Low", "Medium", "High", "Extra high", "Max"]
+const steppedCode = `const sugarLabels = ["No sugar", "A little sugar", "Medium sugar", "Sweet", "Extra sweet"]
 
 <div className="grid gap-10">
   <SteppedSlider
-    aria-label="Effort"
-    ariaValueText={(step) => effortLabels[step - 1] + " effort"}
+    aria-label="Sugar level"
+    ariaValueText={(step) => sugarLabels[step - 1]}
     defaultValue={3}
-    endLabel="Smarter"
+    endLabel="Sweet"
     markerStep={2}
-    startLabel="Faster"
+    startLabel="Plain"
     steps={5}
   />
-  <SteppedSlider aria-label="Detail" defaultValue={2} showGrip steps={3} />
-  <SteppedSlider aria-label="Disabled effort" defaultValue={4} disabled steps={6} />
+  <SteppedSlider aria-label="Cup size" defaultValue={2} showGrip steps={3} />
+  <SteppedSlider aria-label="Disabled sugar level" defaultValue={4} disabled steps={6} />
   <div dir="rtl">
     <SteppedSlider
-      aria-label="الجهد"
+      aria-label="مستوى السكر"
       defaultValue={3}
-      endLabel="أذكى"
+      endLabel="زيادة"
       markerStep={2}
-      startLabel="أسرع"
+      startLabel="سادة"
       steps={5}
     />
   </div>
@@ -263,7 +263,13 @@ const scrubberCode = `<div className="grid gap-6">
   </div>
 </div>`
 
-const effortLabels = ["Low", "Medium", "High", "Extra high", "Max"]
+const sugarLabels = [
+  "No sugar",
+  "A little sugar",
+  "Medium sugar",
+  "Sweet",
+  "Extra sweet",
+]
 
 const singleProgressValues = [0, 20, 40, 60, 80, 100]
 
@@ -518,28 +524,28 @@ const sliderAlternatives: DocAlternative[] = [
     children: (
       <div className="grid w-full max-w-md justify-items-start gap-10">
         <SteppedSlider
-          aria-label="Effort"
-          ariaValueText={(step) => `${effortLabels[step - 1]} effort`}
+          aria-label="Sugar level"
+          ariaValueText={(step) => sugarLabels[step - 1]}
           defaultValue={3}
-          endLabel="Smarter"
+          endLabel="Sweet"
           markerStep={2}
-          startLabel="Faster"
+          startLabel="Plain"
           steps={5}
         />
-        <SteppedSlider aria-label="Detail" defaultValue={2} showGrip steps={3} />
+        <SteppedSlider aria-label="Cup size" defaultValue={2} showGrip steps={3} />
         <SteppedSlider
-          aria-label="Disabled effort"
+          aria-label="Disabled sugar level"
           defaultValue={4}
           disabled
           steps={6}
         />
         <div dir="rtl">
           <SteppedSlider
-            aria-label="الجهد"
+            aria-label="مستوى السكر"
             defaultValue={3}
-            endLabel="أذكى"
+            endLabel="زيادة"
             markerStep={2}
-            startLabel="أسرع"
+            startLabel="سادة"
             steps={5}
           />
         </div>

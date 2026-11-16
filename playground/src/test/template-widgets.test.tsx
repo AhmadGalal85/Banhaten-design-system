@@ -27,9 +27,9 @@ it("runs the focus timer from elapsed time, pauses, and resets when changing mod
 
 it("caps savings contributions at the goal", () => {
   render(<SavingsWidget />)
-  const add = screen.getByRole("button", { name: "Add $100 to demo goal" })
+  const add = screen.getByRole("button", { name: "Add EGP 1,000 to demo goal" })
   for (let i = 0; i < 14; i++) fireEvent.click(add)
-  expect(screen.getByRole("progressbar", { name: "Studio savings" })).toHaveAttribute("aria-valuenow", "5000")
+  expect(screen.getByRole("progressbar", { name: "Studio savings" })).toHaveAttribute("aria-valuenow", "50000")
   expect(screen.getByRole("button", { name: "Goal reached" })).toBeDisabled()
 })
 

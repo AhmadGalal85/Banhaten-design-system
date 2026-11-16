@@ -1,18 +1,19 @@
 import { RadioCard } from "@/components/ui/radio-card"
 
+// Seat classes on the 8:10 train from Banha to Ramses.
 const radioCardDemoProps = {
-  description: "checkbox card description",
-  label: "Label",
-  supportDescription: "Support Description",
-  supportLabel: "Support",
+  description: "AC, reserved seat, EGP 75",
+  label: "First class",
+  supportDescription: "Half price with student ID",
+  supportLabel: "Student",
 }
 
 const radioCardRtlDemoProps = {
   description:
-    "\u0648\u0635\u0641 \u0628\u0637\u0627\u0642\u0629 \u0645\u0631\u0628\u0639 \u0627\u0644\u0627\u062e\u062a\u064a\u0627\u0631",
-  label: "\u0627\u0644\u062a\u0633\u0645\u064a\u0629",
-  supportDescription: "\u0648\u0635\u0641 \u062f\u0627\u0639\u0645",
-  supportLabel: "\u062f\u0639\u0645",
+    "مكيفة بمقعد محجوز، 75 ج.م",
+  label: "الدرجة الأولى",
+  supportDescription: "نصف السعر ببطاقة الطالب",
+  supportLabel: "طالب",
 }
 
 export function RadioCardDemo() {

@@ -31,11 +31,11 @@ Generated from `recommendedFor` and `avoidWhen` in the component's registry cont
 import { ShimmerText } from "@/components/ui/shimmer-text"
 
 <p>
-  Searching the workspace for <ShimmerText tone="default">billing/invoices.ts</ShimmerText>
+  Searching the workspace for <ShimmerText tone="default">nile-shipping-oct.pdf</ShimmerText>
 </p>
 
-<ShimmerText>Reading 12 files</ShimmerText>
-<ShimmerText animated={false}>Read 12 files</ShimmerText>
+<ShimmerText>Reading 12 invoices</ShimmerText>
+<ShimmerText animated={false}>Read 12 invoices</ShimmerText>
 ```
 
 | Prop | Type | Default | Description |

@@ -20,8 +20,8 @@ const copy = {
   ltr: {
     arrival: "Arrival",
     book: "Reserve now",
-    cities: { alexandria: "Alexandria", cairo: "Cairo", luxor: "Luxor" },
-    currency: "USD",
+    cities: { alexandria: "Alexandria", banha: "Banha", luxor: "Luxor" },
+    currency: "EGP",
     decrease: "Remove a guest",
     departure: "Departure",
     destination: "Destination",
@@ -41,8 +41,8 @@ const copy = {
   rtl: {
     arrival: "تاريخ الوصول",
     book: "احجز الآن",
-    cities: { alexandria: "الإسكندرية", cairo: "القاهرة", luxor: "الأقصر" },
-    currency: "دولار",
+    cities: { alexandria: "الإسكندرية", banha: "بنها", luxor: "الأقصر" },
+    currency: "ج.م",
     decrease: "إزالة ضيف",
     departure: "تاريخ المغادرة",
     destination: "الوجهة",
@@ -61,13 +61,19 @@ const copy = {
   },
 } as const
 
-const rates = { deluxe: 120, standard: 85, suite: 210 } as const
+const rates = { deluxe: 6000, standard: 4250, suite: 10500 } as const
+
+// English reads "EGP 6,000", Arabic "6,000 ج.م".
+function formatPrice(value: number, direction: DemoDirection, currency: string) {
+  const amount = value.toLocaleString("en-US")
+  return direction === "rtl" ? `${amount} ${currency}` : `${currency} ${amount}`
+}
 type RoomType = keyof typeof rates
 
 export function Demo({ direction }: { direction: DemoDirection }) {
   const text = copy[direction]
   const id = React.useId()
-  const [city, setCity] = React.useState<keyof typeof text.cities>("cairo")
+  const [city, setCity] = React.useState<keyof typeof text.cities>("banha")
   const [arrival, setArrival] = React.useState(new Date(2026, 11, 12))
   const [departure, setDeparture] = React.useState(new Date(2026, 11, 15))
   const [room, setRoom] = React.useState<RoomType>("deluxe")
@@ -136,7 +142,7 @@ export function Demo({ direction }: { direction: DemoDirection }) {
                 controlPosition="start"
                 description={text.rooms[key][1]}
                 key={key}
-                label={`${text.rooms[key][0]} · ${rates[key]} ${text.currency}`}
+                label={`${text.rooms[key][0]} · ${formatPrice(rates[key], direction, text.currency)}`}
                 value={key}
               />
             ))}
@@ -182,7 +188,7 @@ export function Demo({ direction }: { direction: DemoDirection }) {
               {nights > 0 ? `${nights} ${text.nights}` : "—"}
             </span>
             <span className="text-foreground">
-              {text.total}: {total} {text.currency}
+              {text.total}: {formatPrice(total, direction, text.currency)}
             </span>
           </div>
 

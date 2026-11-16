@@ -28,6 +28,7 @@ import {
   ZapIcon,
 } from "lucide-react"
 
+import { portraits } from "../lib/portraits"
 import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
@@ -117,7 +118,7 @@ export function WorkspaceSidebar() {
         <SidebarHeader>
           <SidebarHeaderWorkspaceSwitch
             image={<img alt="" src="/workspace.png" />}
-            label="Acme Inc"
+            label="Atrib Labs"
           />
         </SidebarHeader>
         <SidebarBody>
@@ -133,11 +134,11 @@ export function WorkspaceSidebar() {
               </SidebarMenuItem>
               <SidebarMenuItem>
                 <SidebarMenuButton icon={<CreditCardIcon />} supportText="⌘2">
-                  Transactions
+                  Payroll
                 </SidebarMenuButton>
                 <SidebarMenuSub>
-                  <SidebarMenuSubButton showLine>Payments</SidebarMenuSubButton>
-                  <SidebarMenuSubButton active showLine>Refunds</SidebarMenuSubButton>
+                  <SidebarMenuSubButton showLine>Payslips</SidebarMenuSubButton>
+                  <SidebarMenuSubButton active showLine>Bonuses</SidebarMenuSubButton>
                 </SidebarMenuSub>
               </SidebarMenuItem>
             </SidebarMenu>
@@ -148,8 +149,8 @@ export function WorkspaceSidebar() {
             <MenuTrigger asChild>
               <SidebarFooterUser
                 avatar={<Avatar />}
-                name="Olivia Rhye"
-                supportText="olivia@acme.com"
+                name="Menna Hassan"
+                supportText="menna@banhaten.com"
                 trailingIcon={<MoreHorizontalIcon />}
               />
             </MenuTrigger>
@@ -184,7 +185,7 @@ const comfortableCode = `<SidebarProvider size="comfortable">
   <Sidebar>
     <SidebarHeader>
       <SidebarHeaderBrand
-        brand="ATS360"
+        brand="Banhaten"
         collapseAction={false}
         logo={false}
         searchAction={false}
@@ -209,8 +210,8 @@ const comfortableCode = `<SidebarProvider size="comfortable">
     </SidebarBody>
     <SidebarFooter divider={false}>
       <SidebarFooterUser
-        name="Omar Ali"
-        supportText="Talent acquisition"
+        name="Wesam Tarek"
+        supportText="Sales lead"
         variant="card"
       />
     </SidebarFooter>
@@ -218,18 +219,18 @@ const comfortableCode = `<SidebarProvider size="comfortable">
 </SidebarProvider>`
 
 const nestedCode = `<SidebarMenuItem>
-  <SidebarMenuButton icon={<CreditCardIcon />}>Transactions</SidebarMenuButton>
+  <SidebarMenuButton icon={<CreditCardIcon />}>Payroll</SidebarMenuButton>
   <SidebarMenuSub>
-    <SidebarMenuSubButton>Overview</SidebarMenuSubButton>
-    <SidebarMenuSubButton active>Payments</SidebarMenuSubButton>
+    <SidebarMenuSubButton>Summary</SidebarMenuSubButton>
+    <SidebarMenuSubButton active>Payslips</SidebarMenuSubButton>
   </SidebarMenuSub>
 </SidebarMenuItem>
 
 <SidebarMenuItem>
-  <SidebarMenuButton icon={<CreditCardIcon />}>Transactions</SidebarMenuButton>
+  <SidebarMenuButton icon={<CreditCardIcon />}>Payroll</SidebarMenuButton>
   <SidebarMenuSub>
-    <SidebarMenuSubButton showLine>Overview</SidebarMenuSubButton>
-    <SidebarMenuSubButton active showLine>Payments</SidebarMenuSubButton>
+    <SidebarMenuSubButton showLine>Summary</SidebarMenuSubButton>
+    <SidebarMenuSubButton active showLine>Payslips</SidebarMenuSubButton>
   </SidebarMenuSub>
 </SidebarMenuItem>`
 
@@ -253,13 +254,13 @@ const brandSearchCode = `<SidebarHeader>
 
 const workspaceCode = `<SidebarHeaderWorkspaceSwitch
   image={<WorkspaceImage />}
-  label="Acme Inc"
+  label="Atrib Labs"
   variant="actions"
 />
 
 <SidebarHeaderWorkspaceSwitch
   image={<WorkspaceImage />}
-  label="Acme Inc"
+  label="Atrib Labs"
   supportText="Pro plan"
   variant="card"
 />`
@@ -305,15 +306,15 @@ const statesCode = `<SidebarMenuButton state="default">Default</SidebarMenuButto
 // level2-line, and tree rows. state is documentation-only; real products
 // receive hover and focus from pointer and keyboard interaction.`
 
-const treeCode = `<SidebarTreeGroup expandable label="App">
+const treeCode = `<SidebarTreeGroup expandable label="nile-app">
   <SidebarMenuTreeItem expanded icon={<FolderIcon />} level={1}>
     components
   </SidebarMenuTreeItem>
   <SidebarMenuTreeItem expanded icon={<FolderIcon />} level={2}>
-    sidebar
+    tracking
   </SidebarMenuTreeItem>
   <SidebarMenuTreeItem active icon={<FileIcon />} level={3} showChevron={false}>
-    sidebar.tsx
+    parcel.tsx
   </SidebarMenuTreeItem>
 </SidebarTreeGroup>`
 
@@ -343,7 +344,7 @@ const rtlCode = `<SidebarProvider className="flex h-[var(--bh-sidebar-min-height
     </SidebarHeader>
     {/* Logical padding, borders, placement, and chevrons mirror. */}
   </Sidebar>
-  <SidebarInset>محتوى التطبيق</SidebarInset>
+  <SidebarInset>مكافآت شهر نوفمبر</SidebarInset>
 </SidebarProvider>`
 
 export function SidebarPage() {
@@ -575,7 +576,7 @@ function WorkspaceNavigationSidebar({
           <SidebarHeader>
             <SidebarHeaderWorkspaceSwitch
               image={<WorkspaceImage />}
-              label="Acme Inc"
+              label="Atrib Labs"
             />
           </SidebarHeader>
           <SidebarBody>
@@ -588,27 +589,27 @@ function WorkspaceNavigationSidebar({
                     icon={<CreditCardIcon />}
                     supportText="⌘2"
                   >
-                    Transactions
+                    Payroll
                   </SidebarMenuButton>
                   <SidebarMenuSub>
                     <SidebarMenuItem>
                       <SidebarMenuSubButton showLine>
-                        Payments
+                        Payslips
                       </SidebarMenuSubButton>
                     </SidebarMenuItem>
                     <SidebarMenuItem>
                       <SidebarMenuSubButton active showLine>
-                        Refunds
+                        Bonuses
                       </SidebarMenuSubButton>
                     </SidebarMenuItem>
                     <SidebarMenuItem>
                       <SidebarMenuSubButton showLine>
-                        Payouts
+                        Deductions
                       </SidebarMenuSubButton>
                     </SidebarMenuItem>
                   </SidebarMenuSub>
                 </SidebarMenuItem>
-                <MenuItem icon={<UsersIcon />} label="Customers" />
+                <MenuItem icon={<UsersIcon />} label="Clients" />
                 <MenuItem
                   badge={<SidebarMenuBadge>8</SidebarMenuBadge>}
                   icon={<InboxIcon />}
@@ -620,9 +621,9 @@ function WorkspaceNavigationSidebar({
           </SidebarBody>
           <SidebarFooter>
             <SidebarAccountMenu
-              avatar={<UserAvatar name="Olivia Rhye" />}
-              name="Olivia Rhye"
-              supportText="olivia@acme.com"
+              avatar={<UserAvatar name="Menna Hassan" src={portraits[1]} />}
+              name="Menna Hassan"
+              supportText="menna@banhaten.com"
             />
           </SidebarFooter>
         </Sidebar>
@@ -642,7 +643,7 @@ function ComfortableSidebar({ collapsed = false }: { collapsed?: boolean }) {
         <Sidebar data-figma-example="comfortable-navigation">
           <SidebarHeader>
             <SidebarHeaderBrand
-              brand="ATS360"
+              brand="Banhaten"
               collapseAction={false}
               logo={false}
               searchAction={false}
@@ -665,15 +666,15 @@ function ComfortableSidebar({ collapsed = false }: { collapsed?: boolean }) {
                   <SidebarMenuButton>People & Culture</SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
-                  <SidebarMenuButton>E-HUB scheduling</SidebarMenuButton>
+                  <SidebarMenuButton>Campus hiring</SidebarMenuButton>
                 </SidebarMenuItem>
               </SidebarMenu>
             </SidebarGroup>
           </SidebarBody>
           <SidebarFooter divider={false}>
             <SidebarFooterUser
-              name="Omar Ali"
-              supportText="Talent acquisition"
+              name="Wesam Tarek"
+              supportText="Sales lead"
               variant="card"
             />
           </SidebarFooter>
@@ -765,7 +766,7 @@ function NestedNavigationSidebar({ showLine }: { showLine: boolean }) {
         <SidebarHeader>
           <SidebarHeaderWorkspaceSwitch
             image={<WorkspaceImage />}
-            label="Acme Inc"
+            label="Atrib Labs"
           />
         </SidebarHeader>
         <SidebarBody>
@@ -774,14 +775,14 @@ function NestedNavigationSidebar({ showLine }: { showLine: boolean }) {
               <MenuItem icon={<LayoutGridIcon />} label="Overview" />
               <SidebarMenuItem>
                 <SidebarMenuButton active icon={<CreditCardIcon />}>
-                  Transactions
+                  Payroll
                 </SidebarMenuButton>
                 <SidebarMenuSub>
                   {[
-                    ["All transactions", false],
-                    ["Payments", true],
-                    ["Refunds", false],
-                    ["Payouts", false],
+                    ["Summary", false],
+                    ["Payslips", true],
+                    ["Bonuses", false],
+                    ["Deductions", false],
                   ].map(([label, active]) => (
                     <SidebarMenuItem key={String(label)}>
                       <SidebarMenuSubButton
@@ -800,8 +801,8 @@ function NestedNavigationSidebar({ showLine }: { showLine: boolean }) {
         </SidebarBody>
         <SidebarFooter>
           <SidebarFooterUser
-            avatar={<UserAvatar name="Olivia Rhye" />}
-            name="Olivia Rhye"
+            avatar={<UserAvatar name="Menna Hassan" src={portraits[1]} />}
+            name="Menna Hassan"
             variant="default"
           />
         </SidebarFooter>
@@ -876,8 +877,8 @@ function BrandSearchSidebar({ collapsed = false }: { collapsed?: boolean }) {
         <SidebarFooter>
           <SidebarFooterUser
             avatar={<UserAvatar />}
-            name="Ahmad Galal"
-            supportText="ahmad@banhaten.com"
+            name="Ahmed Galal"
+            supportText="ahmed@ahmedgalal.com"
           />
         </SidebarFooter>
         </Sidebar>
@@ -901,7 +902,7 @@ function WorkspaceWithoutHeaderSearchSidebar({
         <SidebarHeader>
           <SidebarHeaderWorkspaceSwitch
             image={<WorkspaceImage />}
-            label="Acme Inc"
+            label="Atrib Labs"
             searchAction={false}
           />
         </SidebarHeader>
@@ -947,7 +948,7 @@ function WorkspaceWithoutHeaderSearchSidebar({
         <SidebarFooter>
           <SidebarFooterUser
             avatar={<UserAvatar />}
-            name="Ahmad Galal"
+            name="Ahmed Galal"
             variant="default"
           />
         </SidebarFooter>
@@ -1075,7 +1076,7 @@ function HeaderFooterPreview({
           <SidebarHeader>
             <SidebarHeaderWorkspaceSwitch
               image={<WorkspaceImage />}
-              label="Acme Inc"
+              label="Atrib Labs"
               supportText="Pro plan"
               variant={headerVariant}
             />
@@ -1090,9 +1091,9 @@ function HeaderFooterPreview({
           </SidebarBody>
           <SidebarFooter>
             <SidebarFooterUser
-              avatar={<UserAvatar name="Olivia Rhye" />}
-              name="Olivia Rhye"
-              supportText="olivia@acme.com"
+              avatar={<UserAvatar name="Menna Hassan" src={portraits[1]} />}
+              name="Menna Hassan"
+              supportText="menna@banhaten.com"
               variant={footerVariant}
             />
           </SidebarFooter>
@@ -1179,12 +1180,12 @@ function TreeNavigationSidebar() {
           </Button>
         </SidebarHeader>
         <SidebarBody>
-          <SidebarTreeGroup expandable label="my-app">
+          <SidebarTreeGroup expandable label="nile-app">
             <SidebarMenuTreeItem expanded icon={<FolderIcon />} level={1}>
               components
             </SidebarMenuTreeItem>
             <SidebarMenuTreeItem expanded icon={<FolderIcon />} level={2}>
-              navigation
+              tracking
             </SidebarMenuTreeItem>
             <SidebarMenuTreeItem
               active
@@ -1192,29 +1193,29 @@ function TreeNavigationSidebar() {
               level={3}
               showChevron={false}
             >
-              sidebar.tsx
+              parcel.tsx
             </SidebarMenuTreeItem>
             <SidebarMenuTreeItem
               icon={<FileIcon />}
               level={3}
               showChevron={false}
             >
-              tabs.tsx
+              useTracking.ts
             </SidebarMenuTreeItem>
             <SidebarMenuTreeItem
               icon={<FileIcon />}
               level={4}
               showChevron={false}
             >
-              tabs.test.tsx
+              useTracking.test.ts
             </SidebarMenuTreeItem>
           </SidebarTreeGroup>
-          <SidebarTreeGroup label="landing-page">
+          <SidebarTreeGroup label="nile-site">
             <SidebarMenuTreeItem expanded icon={<FolderIcon />} level={1}>
               app
             </SidebarMenuTreeItem>
             <SidebarMenuTreeItem icon={<FolderIcon />} level={2}>
-              dashboard
+              orders
             </SidebarMenuTreeItem>
             <SidebarMenuTreeItem
               icon={<FileIcon />}
@@ -1286,8 +1287,8 @@ function ControlledSidebarExample() {
             </SidebarBody>
             <SidebarFooter>
               <SidebarFooterUser
-                avatar={<UserAvatar name="Olivia Rhye" />}
-                name="Olivia Rhye"
+                avatar={<UserAvatar name="Menna Hassan" src={portraits[1]} />}
+                name="Menna Hassan"
               />
             </SidebarFooter>
             </Sidebar>
@@ -1320,17 +1321,17 @@ function RtlStartSidebar() {
               <MenuItem icon={<LayoutGridIcon />} label="نظرة عامة" />
               <SidebarMenuItem>
                 <SidebarMenuButton icon={<CreditCardIcon />}>
-                  المعاملات
+                  الرواتب
                 </SidebarMenuButton>
                 <SidebarMenuSub>
                   <SidebarMenuItem>
                     <SidebarMenuSubButton showLine>
-                      المدفوعات
+                      قسائم الرواتب
                     </SidebarMenuSubButton>
                   </SidebarMenuItem>
                   <SidebarMenuItem>
                     <SidebarMenuSubButton active showLine>
-                      المرتجعات
+                      المكافآت
                     </SidebarMenuSubButton>
                   </SidebarMenuItem>
                 </SidebarMenuSub>
@@ -1343,12 +1344,12 @@ function RtlStartSidebar() {
           <SidebarFooterUser
             avatar={<UserAvatar name="أحمد جلال" />}
             name="أحمد جلال"
-            supportText="ahmad@banhaten.com"
+            supportText="ahmed@ahmedgalal.com"
           />
         </SidebarFooter>
         </Sidebar>
         <SidebarInset className="grid min-h-0 place-items-center bg-[var(--bh-bg-subtle)] p-[var(--bh-space-4xl-20)] text-sm text-[var(--bh-content-subtle)]">
-          محتوى التطبيق
+          مكافآت شهر نوفمبر
         </SidebarInset>
       </SidebarProvider>
     </SidebarPreviewShell>
@@ -1455,7 +1456,13 @@ function WorkspaceImage() {
   return <img alt="" src="/sidebar/workspace.png" />
 }
 
-function UserAvatar({ name = "Ahmad Galal" }: { name?: string }) {
+function UserAvatar({
+  name = "Ahmed Galal",
+  src = portraits[0],
+}: {
+  name?: string
+  src?: string
+}) {
   const initials = name
     .trim()
     .split(/\s+/)
@@ -1466,7 +1473,7 @@ function UserAvatar({ name = "Ahmad Galal" }: { name?: string }) {
 
   return (
     <Avatar aria-hidden="true" className="size-full" size="sm">
-      <AvatarImage alt="" src="/sidebar/avatar.png" />
+      <AvatarImage alt="" src={src} />
       <AvatarFallback size="sm">{initials}</AvatarFallback>
     </Avatar>
   )

@@ -271,7 +271,7 @@ type TableSmokeRow = TableRowBase & {
 
 const tableRows: TableSmokeRow[] = [
   { id: "tokens", owner: "Ahmed Galal", progress: 86, status: "Ready" },
-  { id: "docs", owner: "Nora Ali", progress: 52, status: "Review" },
+  { id: "docs", owner: "Laila Mansour", progress: 52, status: "Review" },
 ]
 
 const tableColumns: TableColumn<TableSmokeRow>[] = [
@@ -312,8 +312,8 @@ const tableColumns: TableColumn<TableSmokeRow>[] = [
 
 const autocompleteOptions = [
   { value: "ahmed", label: "Ahmed Galal", addonText: "Design system", itemType: "avatar" as const },
-  { value: "nora", label: "Nora Ali", addonText: "Product", itemType: "avatar" as const },
-  { value: "layla", label: "Layla Hassan", addonText: "Engineering", itemType: "avatar" as const },
+  { value: "nora", label: "Laila Mansour", addonText: "Product", itemType: "avatar" as const },
+  { value: "layla", label: "Farida Mostafa", addonText: "Engineering", itemType: "avatar" as const },
 ]
 
 const chartData = [
@@ -415,7 +415,7 @@ const coreCases: SmokeCase[] = [
     renderCase: (direction) => (
       <AttributeCard dir={direction}>
         <AttributeList layout={direction === "rtl" ? "stacked" : "inline"}>
-          <AttributeItem label="Name">Acme Corporation</AttributeItem>
+          <AttributeItem label="Name">Atrib Labs</AttributeItem>
           <AttributeItem label="Status">
             <Badge color="green" type="dot">
               Active
@@ -815,7 +815,7 @@ const coreCases: SmokeCase[] = [
     renderCase: (direction) => (
       <Select dir={direction} label="Owner" open value="Ahmed Galal">
         <SelectMenuItem label="Ahmed Galal" selected />
-        <SelectMenuItem label="Nora Ali" />
+        <SelectMenuItem label="Laila Mansour" />
       </Select>
     ),
   },
@@ -1110,14 +1110,14 @@ it("DataTable paginates and searches rows", () => {
   expect(screen.getByText("Ahmed Galal")).toBeInTheDocument()
 
   fireEvent.click(screen.getByLabelText("Next page"))
-  expect(screen.getByText("Nora Ali")).toBeInTheDocument()
+  expect(screen.getByText("Laila Mansour")).toBeInTheDocument()
 
   fireEvent.change(screen.getByRole("searchbox", { name: "Search owners" }), {
     target: { value: "ahmed" },
   })
 
   expect(screen.getByText("Ahmed Galal")).toBeInTheDocument()
-  expect(screen.queryByText("Nora Ali")).not.toBeInTheDocument()
+  expect(screen.queryByText("Laila Mansour")).not.toBeInTheDocument()
 })
 
 it("RadioGroup updates the selected native radio", () => {
@@ -1183,9 +1183,9 @@ it("Autocomplete filters and selects an option", () => {
   const input = screen.getByRole("combobox", { name: "Owner" })
 
   fireEvent.change(input, { target: { value: "nor" } })
-  fireEvent.click(screen.getByRole("option", { name: /Nora Ali/ }))
+  fireEvent.click(screen.getByRole("option", { name: /Laila Mansour/ }))
 
-  expect(input).toHaveValue("Nora Ali")
+  expect(input).toHaveValue("Laila Mansour")
 })
 
 it("Toast renders semantic intents and action callbacks", async () => {
@@ -1790,7 +1790,7 @@ it("preserves required Select combobox state while closed and open", async () =>
   render(
     <Select label="Owner" value="Ahmed Galal">
       <SelectMenuItem label="Ahmed Galal" value="ahmed" />
-      <SelectMenuItem label="Nora Ali" value="nora" />
+      <SelectMenuItem label="Laila Mansour" value="nora" />
     </Select>
   )
 

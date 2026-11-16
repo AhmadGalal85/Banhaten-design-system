@@ -46,44 +46,46 @@ type ToolItem = {
   tone?: ToolTone
 }
 
+// Tools for the Atrib Labs workspace on Banhaten.
 const popularTools: ToolItem[] = [
   {
     added: true,
     icon: EyeIcon,
-    title: "View repositories & issues",
+    title: "View leave & payroll",
     tone: "green",
   },
   {
-    description: "Create, comment, update issues",
+    description: "Send requests to Laila Mansour",
     icon: PencilIcon,
-    title: "Create & update issues",
+    title: "Request & approve leave",
   },
   {
-    description: "Use commit and repo activity",
+    description: "Use October payroll data",
     icon: RefreshCcwIcon,
-    title: "Sync commits and activity",
+    title: "Sync payroll and payslips",
   },
   {
-    description: "Review and update pull requests",
+    description: "Reply to Farida Mostafa's queue",
     icon: GitPullRequestIcon,
-    title: "Manage pull requests",
+    title: "Manage support tickets",
   },
   {
-    description: "Run GitHub workflows",
+    description: "Send train fares to Naguib",
     icon: WorkflowIcon,
-    title: "Trigger workflows & automations",
+    title: "Run expense approvals",
   },
 ]
 
+// Servers from the Banha businesses Atrib Labs builds for.
 const serverTools: ToolItem[] = [
-  { icon: BoxIcon, title: "Box", tone: "blue" },
-  { icon: CloudIcon, title: "Google Drive", tone: "green" },
-  { icon: Settings2Icon, title: "Hubspot", tone: "amber" },
-  { icon: MessageSquareIcon, title: "Intercom", tone: "sky" },
-  { icon: WorkflowIcon, title: "Jira", tone: "blue" },
-  { icon: FileTextIcon, title: "Notion" },
-  { icon: ShieldCheckIcon, title: "Okta" },
-  { icon: CloudIcon, title: "Salesforce", tone: "sky" },
+  { icon: BoxIcon, title: "Nile Shipping", tone: "blue" },
+  { icon: CloudIcon, title: "Qalyubia Fresh", tone: "green" },
+  { icon: Settings2Icon, title: "Moshtohor Farms", tone: "amber" },
+  { icon: MessageSquareIcon, title: "Atrib Clinics", tone: "sky" },
+  { icon: WorkflowIcon, title: "Banha University", tone: "blue" },
+  { icon: FileTextIcon, title: "Al-Fellal Bookshop" },
+  { icon: ShieldCheckIcon, title: "Farid Nada Pharmacy" },
+  { icon: CloudIcon, title: "Toukh Orchards", tone: "sky" },
 ]
 
 const toolToneClassNames: Record<ToolTone, string> = {
@@ -118,7 +120,7 @@ export function CommandPaletteDemo() {
         <ToolbarSearch
           aria-label="Search tools"
           icon={<SearchIcon aria-hidden="true" />}
-          placeholder="Search..."
+          placeholder="Search tools..."
           width="full"
         />
 

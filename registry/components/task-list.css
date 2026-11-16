@@ -52,7 +52,7 @@ button[data-slot="task-list-header"] {
 }
 
 button[data-slot="task-list-header"]:focus-visible {
-  box-shadow: var(--elevation-component-focus-ring);
+  box-shadow: var(--elevation-component-focus-outline);
 }
 
 /* Header glyphs stack in one slot and crossfade between list, pie, and check. */
@@ -289,7 +289,7 @@ button[data-slot="task-list-header"]:hover
 }
 
 [data-slot="task-list-more"]:focus-visible {
-  box-shadow: var(--elevation-component-focus-ring);
+  box-shadow: var(--elevation-component-focus-outline);
 }
 
 [data-slot="task-list-more-icon"] {

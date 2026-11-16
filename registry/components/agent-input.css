@@ -80,7 +80,7 @@
 }
 
 [data-slot="agent-input-notice-link"]:focus-visible {
-  box-shadow: var(--elevation-button-focus);
+  box-shadow: var(--elevation-component-focus-outline);
 }
 
 [data-slot="agent-input-notice-dismiss"] {

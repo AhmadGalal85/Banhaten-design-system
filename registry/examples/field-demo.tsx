@@ -21,7 +21,7 @@ export function FieldDemo() {
         <Field>
           <FieldLabel>Email</FieldLabel>
           <FieldControl>
-            <Input placeholder="name@example.com" />
+            <Input placeholder="name@banhaten.com" />
           </FieldControl>
           <FieldDescription>Use your work email for team access.</FieldDescription>
         </Field>
@@ -40,7 +40,7 @@ export function FieldDemo() {
             <FieldDescription>Visible to workspace administrators.</FieldDescription>
           </FieldContent>
           <FieldControl>
-            <Textarea placeholder="Add setup notes..." />
+            <Textarea placeholder="Add notes for the Banha office..." />
           </FieldControl>
         </Field>
 

@@ -50,8 +50,8 @@ it("toggles the local reminder and reveals the venue", () => {
   fireEvent.click(screen.getByRole("button", { name: "Remind me" }))
   expect(screen.getByRole("button", { name: "Reminder on" })).toHaveAttribute("aria-pressed", "true")
   expect(screen.getByRole("status")).toHaveTextContent("7:15 PM")
-  fireEvent.click(screen.getByRole("button", { name: "Studio dining room" }))
-  expect(screen.getByText("Level 2 · East entrance")).toBeVisible()
+  fireEvent.click(screen.getByRole("button", { name: "Nile corniche" }))
+  expect(screen.getByText("Riverside terrace · Table 12")).toBeVisible()
 })
 
 it("loads local audio, clamps seeking, and releases its object URL", async () => {

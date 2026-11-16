@@ -139,6 +139,6 @@
     "--bh-text-body-xs-regular-letter-spacing",
     "--bh-text-body-xs-regular-line-height",
     "--elevation-02",
-    "--elevation-component-focus-ring"
+    "--elevation-component-focus-outline"
   ]
 }

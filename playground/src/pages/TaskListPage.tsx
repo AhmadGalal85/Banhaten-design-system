@@ -13,19 +13,19 @@ import {
 import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
 
 const labels = [
-  "Scaffold the project structure",
-  "Build the component registry",
-  "Implement entitlement gating",
-  "Wire up Stripe checkout",
-  "Polish the landing page",
+  "Book the bus to Al-Qanater",
+  "Confirm the team headcount",
+  "Order fesikh and colored eggs",
+  "Collect EGP 350 per person",
+  "Share the pickup point",
 ]
 
 const arabicLabels = [
-  "تهيئة بنية المشروع",
-  "بناء سجل المكونات",
-  "تنفيذ التحكم في الصلاحيات",
-  "ربط الدفع عبر Stripe",
-  "صقل صفحة الهبوط",
+  "حجز الحافلة إلى القناطر",
+  "تأكيد عدد المشاركين",
+  "طلب الفسيخ والبيض الملوّن",
+  "جمع 350 ج.م من كل فرد",
+  "مشاركة نقطة التجمع",
 ]
 
 const startDelay = 700
@@ -84,11 +84,11 @@ export function TaskListBase({ items }: { items: TaskListItem[] }) {
 
 const statesCode = `<TaskList
   items={[
-    { id: "1", label: "Scaffold the project structure", status: "done" },
-    { id: "2", label: "Build the component registry", status: "done" },
-    { id: "3", label: "Implement entitlement gating", status: "active" },
-    { id: "4", label: "Wire up Stripe checkout", status: "pending" },
-    { id: "5", label: "Polish the landing page", status: "pending" },
+    { id: "1", label: "Book the bus to Al-Qanater", status: "done" },
+    { id: "2", label: "Confirm the team headcount", status: "done" },
+    { id: "3", label: "Order fesikh and colored eggs", status: "active" },
+    { id: "4", label: "Collect EGP 350 per person", status: "pending" },
+    { id: "5", label: "Share the pickup point", status: "pending" },
   ]}
 />`
 

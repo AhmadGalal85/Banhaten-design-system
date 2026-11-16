@@ -39,7 +39,7 @@ a[data-slot="citation-mark"]:hover {
 }
 
 a[data-slot="citation-mark"]:focus-visible {
-  box-shadow: var(--elevation-component-focus-ring);
+  box-shadow: var(--elevation-component-focus-outline);
 }
 
 [data-slot="citation-list"] {
@@ -66,7 +66,7 @@ a[data-slot="citation-mark"]:focus-visible {
 }
 
 [data-slot="citation-item"]:focus-visible {
-  box-shadow: var(--elevation-component-focus-ring);
+  box-shadow: var(--elevation-component-focus-outline);
 }
 
 [data-slot="citation-item"] [data-slot="citation-mark"] {

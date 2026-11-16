@@ -3,21 +3,22 @@ import { Card } from "@/components/ui/card"
 const cardImage = new URL("../assets/images/art-01.jpg", import.meta.url).href
 
 const rtlCardCopy = {
-  action: "\u0627\u0646\u0642\u0631 \u0647\u0646\u0627",
+  action: "سجّل الآن",
   description:
-    "\u0627\u0646\u0637\u0644\u0642 \u0641\u064a \u0631\u062d\u0644\u0629 \u0639\u0628\u0631 \u0627\u0644\u0632\u0645\u0646 \u0644\u0627\u0633\u062a\u0643\u0634\u0627\u0641 \u0623\u0633\u0631\u0627\u0631 \u0627\u0644\u0623\u0647\u0631\u0627\u0645\u0627\u062a \u0627\u0644\u0643\u0628\u0631\u0649.",
+    "انطلق في رحلة عبر الزمن لاستكشاف تل أتريب في بنها، بقايا مدينة أتريب القديمة.",
+  secondaryAction: "مشاركة",
   subtitle:
-    "\u0639\u0646\u0648\u0627\u0646 \u0641\u0631\u0639\u064a \u0644\u0644\u0628\u0637\u0627\u0642\u0629",
+    "السبت · ساعتان",
   title:
-    "\u0639\u0646\u0648\u0627\u0646 \u0627\u0644\u0628\u0637\u0627\u0642\u0629",
+    "جولة مشي في تل أتريب",
 }
 
 const ltrCardCopy = {
-  action: "Explore",
+  action: "Sign up",
   description:
-    "Journey through time as we explore the mysteries of the Great Pyramids and the Sphinx.",
-  subtitle: "Ancient Egypt",
-  title: "The Great Pyramids",
+    "Journey through time as we explore Tell Atrib in Banha, the ruins of ancient Athribis.",
+  subtitle: "Saturday · 2 hours",
+  title: "Tell Atrib walking tour",
 }
 
 export function CardDemo() {
@@ -64,7 +65,7 @@ export function CardDemo() {
           dir="rtl"
           description={rtlCardCopy.description}
           primaryActionLabel={rtlCardCopy.action}
-          secondaryActionLabel={rtlCardCopy.action}
+          secondaryActionLabel={rtlCardCopy.secondaryAction}
           imageSrc={cardImage}
           subtitle={rtlCardCopy.subtitle}
           title={rtlCardCopy.title}
@@ -75,7 +76,7 @@ export function CardDemo() {
           description={rtlCardCopy.description}
           orientation="horizontal"
           primaryActionLabel={rtlCardCopy.action}
-          secondaryActionLabel={rtlCardCopy.action}
+          secondaryActionLabel={rtlCardCopy.secondaryAction}
           imageSrc={cardImage}
           subtitle={rtlCardCopy.subtitle}
           title={rtlCardCopy.title}

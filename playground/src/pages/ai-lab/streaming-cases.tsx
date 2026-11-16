@@ -28,7 +28,7 @@ function Typed({
 }
 
 const streamText =
-  "The migration touches three files. I will add the sessions table first, wire the auth middleware next, and finish with the login flow so every step stays independently testable."
+  "The survey covers three Banha University courses: design, statistics and English. I will start with design, summarize statistics next, and finish with English so each summary is easy to share."
 
 /** Words delivered one at a time, the way a transport streams tokens. */
 function useWordStream(text: string) {
@@ -142,7 +142,7 @@ export function StreamingCases() {
       >
         <Typed
           key={run}
-          text="يتضمن الترحيل ثلاثة ملفات. سأضيف جدول الجلسات أولاً، ثم أربط وسيط المصادقة، وأنهي بتدفق تسجيل الدخول."
+          text="يشمل الاستبيان ثلاث مواد في جامعة بنها. سأبدأ بالتصميم، ثم ألخص الإحصاء، وأنهي بالإنجليزية."
         />
       </Case>
 
@@ -157,7 +157,7 @@ export function StreamingCases() {
       >
         <p className="m-0 text-sm">
           Summary:{" "}
-          <Typed as="span" key={run} speed={300} text="three files, one migration, zero downtime." />
+          <Typed as="span" key={run} speed={300} text="three courses, 120 answers, all shared." />
         </p>
       </Case>
     </>

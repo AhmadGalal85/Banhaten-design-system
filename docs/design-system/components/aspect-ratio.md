@@ -26,7 +26,7 @@ Generated from `recommendedFor` and `avoidWhen` in the component's registry cont
 
 ```tsx
 <AspectRatio ratio={16 / 9}>
-  <img src="/preview.png" alt="Preview" />
+  <img src="/preview.png" alt="Banha University art show painting" />
 </AspectRatio>
 ```
 

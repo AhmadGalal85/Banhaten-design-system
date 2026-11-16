@@ -147,7 +147,7 @@ export function App() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <a
-        className="fixed start-4 top-4 z-[var(--bh-z-overlay)] -translate-y-[calc(100%+var(--bh-space-4xl-20))] rounded-[var(--bh-control-default)] bg-[var(--bh-bg-raised)] px-[var(--bh-space-3xl-16)] py-[var(--bh-space-lg-10)] text-sm font-medium text-[var(--bh-content-default)] shadow-[var(--elevation-button-focus)] transition-transform focus:translate-y-0"
+        className="fixed start-4 top-4 z-[var(--bh-z-overlay)] -translate-y-[calc(100%+var(--bh-space-4xl-20))] rounded-[var(--bh-control-default)] bg-[var(--bh-bg-raised)] px-[var(--bh-space-3xl-16)] py-[var(--bh-space-lg-10)] text-sm font-medium text-[var(--bh-content-default)] shadow-[var(--elevation-component-focus-stroke)] outline-none transition-transform focus:translate-y-0"
         href="#main-content"
       >
         Skip to main content
@@ -155,7 +155,7 @@ export function App() {
       <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/75">
         <div className="flex h-14 w-full items-center gap-2 px-2 sm:gap-4 sm:px-4 lg:px-6">
           <a
-            className="flex min-w-0 shrink-0 items-center gap-2 text-foreground"
+            className="-mx-0.5 flex min-w-0 shrink-0 items-center gap-2 rounded-md px-0.5 text-foreground outline-none focus-visible:shadow-[var(--elevation-component-focus-outline)]"
             href="#overview"
           >
             <img
@@ -171,7 +171,7 @@ export function App() {
             </span>
           </a>
 
-          <a className="text-sm text-muted-foreground hover:text-foreground" href="#landing">
+          <a className="-mx-0.5 rounded-sm px-0.5 text-sm text-muted-foreground hover:text-foreground outline-none focus-visible:shadow-[var(--elevation-component-focus-outline)]" href="#landing">
             Landing preview
           </a>
 
@@ -213,7 +213,7 @@ export function App() {
               />
               <input
                 aria-label="Search documentation"
-                className="h-9 w-full rounded-[var(--bh-control-default)] border border-border bg-background ps-9 pe-3 text-sm text-foreground outline-none placeholder:text-muted-foreground focus-visible:shadow-[var(--elevation-input-focus-ring)]"
+                className="h-9 w-full rounded-[var(--bh-control-default)] border border-border bg-background ps-9 pe-3 text-sm text-foreground outline-none placeholder:text-muted-foreground focus-visible:border-[var(--bh-border-focus)] focus-visible:shadow-[var(--elevation-component-focus-ring)]"
                 placeholder="Search pages and components"
                 type="search"
                 value={navQuery}
@@ -228,7 +228,7 @@ export function App() {
             ) : null}
 
             <details className="group lg:hidden">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-md border border-border bg-muted/25 px-3 py-2 text-sm [&::-webkit-details-marker]:hidden">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-md border border-border bg-muted/25 px-3 py-2 text-sm outline-none focus-visible:border-[var(--bh-border-focus)] focus-visible:shadow-[var(--elevation-component-focus-ring)] [&::-webkit-details-marker]:hidden">
                 <span className="flex min-w-0 items-center gap-2">
                   <BookOpenIcon
                     className="size-4 shrink-0 text-muted-foreground"

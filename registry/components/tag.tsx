@@ -15,7 +15,7 @@ const tagVariants = cva(
     "rounded-[var(--bh-control-default)] text-[var(--bh-content-default)]",
     "transition-[background-color,border-color,color,box-shadow]",
     "after:pointer-events-none after:absolute after:inset-[var(--bh-tag-focus-ring-inset)] after:rounded-[inherit] after:border-[length:var(--bh-tag-focus-ring-width)] after:border-transparent after:content-['']",
-    "focus-visible:border-[var(--bh-border-brand-strong)] focus-visible:after:border-[var(--bh-border-focus)] focus-visible:after:opacity-[var(--bh-opacity-30)]",
+    "focus-visible:border-[var(--bh-border-brand-strong)] focus-visible:after:border-[var(--bh-border-focus)] focus-visible:after:opacity-[var(--bh-opacity-40)]",
     "rtl:[&_svg[data-rtl-flip='true']]:-scale-x-100",
   ],
   {

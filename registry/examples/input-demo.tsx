@@ -1,35 +1,45 @@
 import { Input } from "@/components/ui/input"
 
-const demoTags = [{ label: "Label" }, { label: "Label" }, { label: "Label" }]
+// One Banha event sign-up: the work email is the shared field, and each kind
+// swaps in the field it suits.
+const demoTags = [{ label: "Design" }, { label: "Code" }, { label: "Data" }]
 const demoRtlTags = [
-  { label: "\u0645\u0644\u0635\u0642" },
-  { label: "\u0645\u0644\u0635\u0642" },
-  { label: "\u0645\u0644\u0635\u0642" },
+  { label: "تصميم" },
+  { label: "برمجة" },
+  { label: "بيانات" },
 ]
 
 const demoInputProps = {
-  buttonLabel: "Button",
-  errorMessage: "Error message",
+  errorMessage: "Enter a valid email address.",
   inlineLeadingAddon: "https://",
   inlineTrailingAddon: ".com",
-  label: "Label",
+  label: "Work email",
   leadingAddon: "https://",
-  message: "This is a hint text",
+  message: "We'll send a confirmation link.",
   optionalText: "(Optional)",
-  placeholder: "Placeholder",
-  quantityLabel: "Quantity",
+  placeholder: "name@banhaten.com",
+  quantityLabel: "Guests",
   trailingAddon: ".com",
-  valueText: "Text here",
+  valueText: "menna@banhaten.com",
+}
+
+const kindCopy = {
+  donation: { buttonLabel: "EGP", label: "Donation", message: "Goes to the Banha youth center.", placeholder: "250" },
+  guests: { label: "Guests", message: "Up to 3 guests each.", valueText: "2" },
+  interests: { label: "Interests", message: "Pick up to five.", placeholder: "Add interest" },
+  phone: { buttonLabel: "EG", label: "Phone", message: "We'll text your ticket.", placeholder: "10 1234 5678" },
+  promo: { buttonLabel: "Apply", label: "Promo code", message: "Students get 50% off.", placeholder: "BANHA26" },
+  sessions: { label: "Sessions", message: "Talks, workshops and tours.", placeholder: "Search sessions" },
+  website: { label: "Website", message: "Printed on your badge.", placeholder: "banhaten" },
 }
 
 const demoRtlInputProps = {
   ...demoInputProps,
-  errorMessage: "\u0631\u0633\u0627\u0644\u0629 \u062e\u0637\u0623",
-  label: "\u0645\u0644\u0635\u0642",
-  message: "\u0646\u0635 \u062a\u0648\u0636\u064a\u062d\u064a",
-  optionalText: "(\u062e\u064a\u0627\u0631\u064a)",
-  placeholder: "\u0627\u0644\u0646\u0635",
-  valueText: "\u0646\u0635 \u0647\u0646\u0627",
+  errorMessage: "أدخل بريداً إلكترونياً صالحاً.",
+  label: "البريد الإلكتروني للعمل",
+  message: "سنرسل رابط تأكيد.",
+  optionalText: "(اختياري)",
+  quantityLabel: "الضيوف",
 }
 
 export function InputDemo() {
@@ -43,12 +53,19 @@ export function InputDemo() {
       </div>
 
       <div className="flex flex-wrap items-start gap-[var(--bh-space-5xl-24)]">
-        <Input {...demoInputProps} kind="shortcut" />
-        <Input {...demoInputProps} kind="add-on" />
-        <Input {...demoInputProps} kind="inline-add-on" />
-        <Input {...demoInputProps} kind="tags" state="filled" tags={demoTags} />
+        <Input {...demoInputProps} {...kindCopy.sessions} kind="shortcut" />
+        <Input {...demoInputProps} {...kindCopy.website} kind="add-on" />
+        <Input {...demoInputProps} {...kindCopy.website} kind="inline-add-on" />
         <Input
           {...demoInputProps}
+          {...kindCopy.interests}
+          kind="tags"
+          state="filled"
+          tags={demoTags}
+        />
+        <Input
+          {...demoInputProps}
+          {...kindCopy.interests}
           kind="inline-tags"
           state="filled"
           tags={demoTags}
@@ -56,12 +73,17 @@ export function InputDemo() {
       </div>
 
       <div className="flex flex-wrap items-start gap-[var(--bh-space-5xl-24)]">
-        <Input {...demoInputProps} kind="leading-dropdown" />
-        <Input {...demoInputProps} kind="trailing-dropdown" />
-        <Input {...demoInputProps} kind="leading-button" />
-        <Input {...demoInputProps} kind="trailing-button" />
-        <Input {...demoInputProps} kind="quantity" state="filled" valueText="1" />
-        <Input {...demoInputProps} kind="quantity-2" state="filled" valueText="1" />
+        <Input {...demoInputProps} {...kindCopy.phone} kind="leading-dropdown" />
+        <Input {...demoInputProps} {...kindCopy.donation} kind="trailing-dropdown" />
+        <Input
+          {...demoInputProps}
+          {...kindCopy.promo}
+          buttonLabel="Paste"
+          kind="leading-button"
+        />
+        <Input {...demoInputProps} {...kindCopy.promo} kind="trailing-button" />
+        <Input {...demoInputProps} {...kindCopy.guests} kind="quantity" state="filled" />
+        <Input {...demoInputProps} {...kindCopy.guests} kind="quantity-2" state="filled" />
       </div>
 
       <div className="flex flex-wrap items-start gap-[var(--bh-space-5xl-24)]">
@@ -78,6 +100,9 @@ export function InputDemo() {
           {...demoRtlInputProps}
           dir="rtl"
           kind="inline-tags"
+          label="الاهتمامات"
+          message="اختر حتى خمسة."
+          placeholder="أضف اهتماماً"
           state="filled"
           tags={demoRtlTags}
         />

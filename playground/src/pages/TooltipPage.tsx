@@ -15,10 +15,11 @@ import { tooltipPointerPositions } from "./shared/specs"
 // (installation, usage, composition, API reference, RTL, live variants).
 
 const supportText =
-  "You may notice that we've made some updates to our look and feel."
+  "Anyone with the link can track this parcel on its way to Toukh."
 const rtlLabel = "معلومات اكثر"
+const rtlLinkLabel = "نسخ رابط التتبّع"
 const rtlSupportText =
-  "قد تلاحظ أننا أجرينا بعض التحديثات على شكلنا ومظهرنا."
+  "يمكن لأي شخص لديه الرابط تتبّع هذه الشحنة في طريقها إلى طوخ."
 
 const baseCode = `import { InfoIcon } from "lucide-react"
 
@@ -87,9 +88,9 @@ const sizesCode = `<TooltipProvider delayDuration={0}>
         forceMount
         pointerPosition="top-center"
         size="lg"
-        supportText="You may notice that we've made some updates to our look and feel."
+        supportText="Anyone with the link can track this parcel on its way to Toukh."
       >
-        More information
+        Copy tracking link
       </TooltipContent>
     </Tooltip>
 
@@ -101,10 +102,10 @@ const sizesCode = `<TooltipProvider delayDuration={0}>
         forceMount
         pointerPosition="top-center"
         size="lg"
-        supportText="You may notice that we've made some updates to our look and feel."
+        supportText="Anyone with the link can track this parcel on its way to Toukh."
         variant="default"
       >
-        More information
+        Copy tracking link
       </TooltipContent>
     </Tooltip>
   </div>
@@ -257,17 +258,17 @@ const rtlCode = `<TooltipProvider delayDuration={0}>
     <div className="grid place-items-center pb-12 pt-12">
       <Tooltip open>
         <TooltipTrigger asChild>
-          <Button variant="outline">معلومات اكثر</Button>
+          <Button variant="outline">نسخ رابط التتبّع</Button>
         </TooltipTrigger>
         <TooltipContent
           dir="rtl"
           forceMount
           pointerPosition="top-left"
           size="lg"
-          supportText="قد تلاحظ أننا أجرينا بعض التحديثات على شكلنا ومظهرنا."
+          supportText="يمكن لأي شخص لديه الرابط تتبّع هذه الشحنة في طريقها إلى طوخ."
           variant="default"
         >
-          معلومات اكثر
+          نسخ رابط التتبّع
         </TooltipContent>
       </Tooltip>
     </div>
@@ -387,7 +388,7 @@ const tooltipAlternatives: DocAlternative[] = [
               size="lg"
               supportText={supportText}
             >
-              More information
+              Copy tracking link
             </TooltipContent>
           </Tooltip>
 
@@ -402,7 +403,7 @@ const tooltipAlternatives: DocAlternative[] = [
               supportText={supportText}
               variant="default"
             >
-              More information
+              Copy tracking link
             </TooltipContent>
           </Tooltip>
         </div>
@@ -618,7 +619,7 @@ const tooltipAlternatives: DocAlternative[] = [
           <div className="grid place-items-center py-12">
             <Tooltip open>
               <TooltipTrigger asChild>
-                <Button variant="outline">{rtlLabel}</Button>
+                <Button variant="outline">{rtlLinkLabel}</Button>
               </TooltipTrigger>
               <TooltipContent
                 dir="rtl"
@@ -628,7 +629,7 @@ const tooltipAlternatives: DocAlternative[] = [
                 supportText={rtlSupportText}
                 variant="default"
               >
-                {rtlLabel}
+                {rtlLinkLabel}
               </TooltipContent>
             </Tooltip>
           </div>

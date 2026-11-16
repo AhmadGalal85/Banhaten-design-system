@@ -70,5 +70,5 @@ export function WidgetStats({ items }: { items: { label: string; value: string }
 export function StatusDot() { return <span className="bh-widget__status-dot" aria-hidden="true" /> }
 
 export const formatMoney = (value: number) => new Intl.NumberFormat("en-US", {
-  style: "currency", currency: "USD", maximumFractionDigits: 0,
+  style: "currency", currency: "EGP", maximumFractionDigits: 0,
 }).format(value)

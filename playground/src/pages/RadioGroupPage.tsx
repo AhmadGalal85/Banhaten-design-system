@@ -14,21 +14,22 @@ import type {
   RadioGroupVisualState,
 } from "./shared/specs"
 
+// Seat classes on the 8:10 train from Banha to Ramses.
 const radioOptions = [
   {
     value: "starter",
-    label: "Starter",
-    description: "Basic controls for small teams.",
+    label: "First class",
+    description: "AC, reserved seat, EGP 75.",
   },
   {
     value: "team",
-    label: "Team",
-    description: "Shared settings, approvals, and workspace controls.",
+    label: "Second class",
+    description: "AC, open seating, EGP 45.",
   },
   {
     value: "enterprise",
-    label: "Enterprise",
-    description: "Advanced governance and contract support.",
+    label: "Student",
+    description: "Half price with a Banha University ID.",
     disabled: true,
   },
 ]
@@ -36,22 +37,23 @@ const radioOptions = [
 const rtlRadioOptions = [
   {
     value: "starter",
-    label: "البداية",
-    description: "عناصر تحكم أساسية للفرق الصغيرة.",
+    label: "الدرجة الأولى",
+    description: "مكيفة بمقعد محجوز، 75 ج.م.",
   },
   {
     value: "team",
-    label: "الفريق",
-    description: "إعدادات مشتركة وموافقات وضوابط مساحة العمل.",
+    label: "الدرجة الثانية",
+    description: "مكيفة بمقاعد مفتوحة، 45 ج.م.",
   },
   {
     value: "enterprise",
-    label: "المؤسسة",
-    description: "حوكمة متقدمة ودعم تعاقدي.",
+    label: "طالب",
+    description: "نصف السعر ببطاقة جامعة بنها.",
     disabled: true,
   },
 ]
 
+// A youth center football membership, paid by the month, quarter or year.
 const rtlBillingOptions = [
   {
     value: "monthly",
@@ -73,12 +75,12 @@ export function RadioGroupBase() {
   return (
     <RadioGroup
       defaultValue="team"
-      label="Workspace plan"
+      label="Ticket class"
       name="radio-group-base"
     >
-      <RadioGroupItem label="Starter" value="starter" />
-      <RadioGroupItem label="Team" value="team" />
-      <RadioGroupItem label="Enterprise" value="enterprise" />
+      <RadioGroupItem label="First class" value="starter" />
+      <RadioGroupItem label="Second class" value="team" />
+      <RadioGroupItem label="Student" value="enterprise" />
     </RadioGroup>
   )
 }`
@@ -114,28 +116,28 @@ return (
 const fieldsCode = `<div className="grid gap-4 lg:grid-cols-2">
   <RadioField
     defaultChecked
-    label="Default plan"
+    label="Cash on delivery"
     name="radio-field-default"
     value="default"
   />
   <RadioField
     controlPosition="end"
-    description="Route invoices through approval before sending."
-    label="Require approval"
+    description="Anywhere in Banha for EGP 25, same day."
+    label="Home delivery"
     name="radio-field-approval"
     value="approval"
   />
   <RadioField
-    description="This option is not available for the selected workspace."
+    description="Al-Fellal Bookshop is closed for stocktaking today."
     disabled
-    label="Archived workspace"
+    label="Pick up in store"
     name="radio-field-disabled"
     value="archived"
   />
   <RadioField
-    description="Resolve the billing address before selecting this method."
+    description="Confirm your wallet number before choosing this method."
     invalid
-    label="Invoice account"
+    label="Mobile wallet"
     name="radio-field-invalid"
     value="invoice"
   />
@@ -143,33 +145,33 @@ const fieldsCode = `<div className="grid gap-4 lg:grid-cols-2">
 
 const layoutsCode = `<RadioGroup
   defaultValue="team"
-  description="Choose the right level for workspace settings."
-  label="Workspace plan"
+  description="Choose a class for the 8:10 train to Ramses."
+  label="Ticket class"
   name="workspace-plan-vertical"
   orientation="vertical"
 >
   <RadioGroupItem
-    description="Basic controls for small teams."
-    label="Starter"
+    description="AC, reserved seat, EGP 75."
+    label="First class"
     value="starter"
   />
   <RadioGroupItem
-    description="Shared settings, approvals, and workspace controls."
-    label="Team"
+    description="AC, open seating, EGP 45."
+    label="Second class"
     value="team"
   />
   <RadioGroupItem
-    description="Advanced governance and contract support."
+    description="Half price with a Banha University ID."
     disabled
-    label="Enterprise"
+    label="Student"
     value="enterprise"
   />
 </RadioGroup>
 
 <RadioGroup
   defaultValue="team"
-  description="Choose the right level for workspace settings."
-  label="Workspace plan"
+  description="Choose a class for the 8:10 train to Ramses."
+  label="Ticket class"
   name="workspace-plan-horizontal"
   orientation="horizontal"
 >
@@ -177,13 +179,13 @@ const layoutsCode = `<RadioGroup
 </RadioGroup>`
 
 const statesCode = `<RadioGroup
-  errorMessage="Choose one plan before continuing."
-  label="Plan required"
+  errorMessage="Choose a class before you book."
+  label="Class required"
   name="workspace-plan-error"
   state="error"
 >
-  <RadioGroupItem label="Starter" value="starter" />
-  <RadioGroupItem label="Team" value="team" />
+  <RadioGroupItem label="First class" value="starter" />
+  <RadioGroupItem label="Second class" value="team" />
 </RadioGroup>
 
 <RadioGroup
@@ -192,42 +194,42 @@ const statesCode = `<RadioGroup
   name="workspace-plan-disabled"
   state="disabled"
 >
-  <RadioGroupItem label="Starter" value="starter" />
-  <RadioGroupItem label="Team" value="team" />
+  <RadioGroupItem label="First class" value="starter" />
+  <RadioGroupItem label="Second class" value="team" />
 </RadioGroup>`
 
 const rtlCode = `<div dir="rtl" className="grid gap-6 lg:grid-cols-2">
   <RadioGroup
     defaultValue="team"
-    description="حدد المستوى المناسب لإعدادات مساحة العمل."
+    description="اختر درجة لقطار 8:10 إلى رمسيس."
     dir="rtl"
-    label="خطة مساحة العمل"
+    label="درجة التذكرة"
     name="workspace-plan-rtl"
     orientation="vertical"
   >
     <RadioGroupItem
-      description="عناصر تحكم أساسية للفرق الصغيرة."
-      label="البداية"
+      description="مكيفة بمقعد محجوز، 75 ج.م."
+      label="الدرجة الأولى"
       value="starter"
     />
     <RadioGroupItem
-      description="إعدادات مشتركة وموافقات وضوابط مساحة العمل."
-      label="الفريق"
+      description="مكيفة بمقاعد مفتوحة، 45 ج.م."
+      label="الدرجة الثانية"
       value="team"
     />
     <RadioGroupItem
-      description="حوكمة متقدمة ودعم تعاقدي."
+      description="نصف السعر ببطاقة جامعة بنها."
       disabled
-      label="المؤسسة"
+      label="طالب"
       value="enterprise"
     />
   </RadioGroup>
 
   <RadioGroup
     defaultValue="monthly"
-    description="اختر دورة الدفع المناسبة."
+    description="اختر مدة اشتراكك في ملعب الكرة."
     dir="rtl"
-    label="مدة الفوترة"
+    label="اشتراك مركز الشباب"
     name="billing-cycle-rtl"
     orientation="horizontal"
   >
@@ -254,12 +256,12 @@ export function RadioGroupPage({
         children: (
           <RadioGroup
             defaultValue="team"
-            label="Workspace plan"
+            label="Ticket class"
             name="radio-group-base"
           >
-            <RadioGroupItem label="Starter" value="starter" />
-            <RadioGroupItem label="Team" value="team" />
-            <RadioGroupItem label="Enterprise" value="enterprise" />
+            <RadioGroupItem label="First class" value="starter" />
+            <RadioGroupItem label="Second class" value="team" />
+            <RadioGroupItem label="Student" value="enterprise" />
           </RadioGroup>
         ),
         code: baseCode,
@@ -303,12 +305,12 @@ export function RadioGroupPage({
             controlPosition={selection.control as RadioFieldControlPosition}
             description={
               selection.density === "stacked"
-                ? "Shared settings and approvals."
+                ? "Anywhere in Banha, EGP 25."
                 : undefined
             }
             disabled={selection.state === "disabled"}
             invalid={selection.state === "invalid"}
-            label="Label"
+            label="Home delivery"
             value="anatomy"
           />
         ),
@@ -395,8 +397,8 @@ function RadioGroupPreview({
         description={
           description ??
           (direction === "rtl"
-            ? "حدد المستوى المناسب لإعدادات مساحة العمل."
-            : "Choose the right level for workspace settings.")
+            ? "اختر درجة لقطار 8:10 إلى رمسيس."
+            : "Choose a class for the 8:10 train to Ramses.")
         }
         dir={direction}
         disabled={disabled}
@@ -443,28 +445,28 @@ function createRadioGroupAlternatives(direction: Direction): DocAlternative[] {
         <div className="grid w-full gap-4 lg:grid-cols-2">
           <RadioField
             defaultChecked
-            label="Default plan"
+            label="Cash on delivery"
             name="radio-field-default"
             value="default"
           />
           <RadioField
             controlPosition="end"
-            description="Route invoices through approval before sending."
-            label="Require approval"
+            description="Anywhere in Banha for EGP 25, same day."
+            label="Home delivery"
             name="radio-field-approval"
             value="approval"
           />
           <RadioField
-            description="This option is not available for the selected workspace."
+            description="Al-Fellal Bookshop is closed for stocktaking today."
             disabled
-            label="Archived workspace"
+            label="Pick up in store"
             name="radio-field-disabled"
             value="archived"
           />
           <RadioField
-            description="Resolve the billing address before selecting this method."
+            description="Confirm your wallet number before choosing this method."
             invalid
-            label="Invoice account"
+            label="Mobile wallet"
             name="radio-field-invalid"
             value="invoice"
           />
@@ -481,12 +483,12 @@ function createRadioGroupAlternatives(direction: Direction): DocAlternative[] {
         <div className="grid w-full gap-6 lg:grid-cols-2">
           <RadioGroupPreview
             direction={direction}
-            label="Workspace plan"
+            label="Ticket class"
             orientation="vertical"
           />
           <RadioGroupPreview
             direction={direction}
-            label="Workspace plan"
+            label="Ticket class"
             orientation="horizontal"
           />
         </div>
@@ -502,8 +504,8 @@ function createRadioGroupAlternatives(direction: Direction): DocAlternative[] {
         <div className="grid w-full gap-6 lg:grid-cols-2">
           <RadioGroupPreview
             direction={direction}
-            errorMessage="Choose one plan before continuing."
-            label="Plan required"
+            errorMessage="Choose a class before you book."
+            label="Class required"
             state="error"
           />
           <RadioGroupPreview
@@ -525,14 +527,14 @@ function createRadioGroupAlternatives(direction: Direction): DocAlternative[] {
         <div dir="rtl" className="grid w-full gap-6 lg:grid-cols-2">
           <RadioGroupPreview
             direction="rtl"
-            label={"خطة مساحة العمل"}
+            label={"درجة التذكرة"}
             orientation="vertical"
           />
           <RadioGroupPreview
             defaultValue="monthly"
-            description={"اختر دورة الدفع المناسبة."}
+            description={"اختر مدة اشتراكك في ملعب الكرة."}
             direction="rtl"
-            label={"مدة الفوترة"}
+            label={"اشتراك مركز الشباب"}
             options={rtlBillingOptions}
             orientation="horizontal"
           />

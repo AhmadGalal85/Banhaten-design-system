@@ -251,7 +251,7 @@ const TableCellLink = React.forwardRef<HTMLButtonElement, TableCellLinkProps>(
         type={asChild ? undefined : (type ?? "button")}
         className={cn(
           "inline-block max-w-full cursor-pointer truncate rounded-[var(--bh-radius-sm-4)] border-0 bg-transparent p-[var(--bh-space-none)] text-start align-top [color:inherit] [font:inherit] tracking-[inherit] no-underline outline-none hover:underline",
-          "focus-visible:underline focus-visible:outline-solid focus-visible:outline-[length:var(--bh-focus-ring-width)] focus-visible:outline-offset-[var(--bh-space-xxs-2)] focus-visible:outline-[var(--bh-border-focus)]",
+          "focus-visible:underline focus-visible:shadow-[var(--elevation-component-focus-outline)]",
           className
         )}
         {...props}

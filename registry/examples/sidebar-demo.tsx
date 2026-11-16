@@ -6,7 +6,7 @@ import {
   UsersIcon,
 } from "lucide-react"
 
-import { Avatar, AvatarFallback } from "@/components/ui/avatar"
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import {
   Sidebar,
   SidebarBody,
@@ -33,10 +33,10 @@ export function SidebarDemo() {
           <SidebarHeaderWorkspaceSwitch
             image={
               <span className="grid size-full place-items-center bg-[var(--bh-bg-brand-default)] text-xs font-semibold text-[var(--bh-content-on-brand)]">
-                AC
+                AL
               </span>
             }
-            label="Acme Inc"
+            label="Atrib Labs"
           />
         </SidebarHeader>
         <SidebarBody>
@@ -49,17 +49,17 @@ export function SidebarDemo() {
               </SidebarMenuItem>
               <SidebarMenuItem>
                 <SidebarMenuButton icon={<CreditCardIcon />}>
-                  Transactions
+                  Payroll
                 </SidebarMenuButton>
                 <SidebarMenuSub>
                   <SidebarMenuItem>
                     <SidebarMenuSubButton showLine>
-                      Payments
+                      Payslips
                     </SidebarMenuSubButton>
                   </SidebarMenuItem>
                   <SidebarMenuItem>
                     <SidebarMenuSubButton active showLine>
-                      Refunds
+                      Bonuses
                     </SidebarMenuSubButton>
                   </SidebarMenuItem>
                 </SidebarMenuSub>
@@ -73,7 +73,7 @@ export function SidebarDemo() {
                 </SidebarMenuButton>
               </SidebarMenuItem>
               <SidebarMenuItem>
-                <SidebarMenuButton icon={<UsersIcon />}>Customers</SidebarMenuButton>
+                <SidebarMenuButton icon={<UsersIcon />}>Clients</SidebarMenuButton>
               </SidebarMenuItem>
               <SidebarMenuItem>
                 <SidebarMenuButton icon={<SettingsIcon />}>Settings</SidebarMenuButton>
@@ -84,17 +84,21 @@ export function SidebarDemo() {
         <SidebarFooter>
           <SidebarFooterUser
             avatar={
-              <Avatar aria-label="Olivia Rhye" className="size-full" size="sm">
-                <AvatarFallback size="sm">OR</AvatarFallback>
+              <Avatar aria-label="Menna Hassan" className="size-full" size="sm">
+                <AvatarImage
+                  alt=""
+                  src={new URL("../assets/avatars/avatar-02.jpg", import.meta.url).href}
+                />
+                <AvatarFallback size="sm">MH</AvatarFallback>
               </Avatar>
             }
-            name="Olivia Rhye"
-            supportText="olivia@acme.com"
+            name="Menna Hassan"
+            supportText="menna@banhaten.com"
           />
         </SidebarFooter>
       </Sidebar>
       <SidebarInset className="grid min-w-0 place-items-center bg-[var(--bh-bg-subtle)] p-[var(--bh-space-4xl-20)] text-sm text-[var(--bh-content-subtle)]">
-        App content
+        November bonuses
       </SidebarInset>
     </SidebarProvider>
   )

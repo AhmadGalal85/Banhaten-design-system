@@ -70,7 +70,7 @@ const badgeVariants = cva(
     // The border sits inside the padding, like Figma's inside stroke: each side padding below subtracts its width.
     "rounded-[var(--bh-radius-full)] border-[length:var(--badge-border-width,var(--bh-border-width-default))] border-transparent outline-none",
     "transition-[background-color,border-color,color,box-shadow]",
-    "focus-visible:border-[var(--bh-border-focus)] focus-visible:ring-[length:var(--bh-badge-focus-ring-width)] focus-visible:ring-[color-mix(in_srgb,var(--ring)_30%,transparent)]",
+    "focus-visible:border-[var(--bh-border-focus)] focus-visible:ring-[length:var(--bh-badge-focus-ring-width)] focus-visible:ring-[color-mix(in_srgb,var(--ring)_40%,transparent)]",
     "aria-invalid:border-[var(--bh-border-focus-danger)] aria-invalid:ring-[var(--danger-ring)]",
     "[&_svg]:pointer-events-none [&_svg]:shrink-0",
     "[--badge-icon-size:var(--bh-badge-icon-size)] [--badge-icon-label-padding-x:var(--bh-badge-icon-label-padding-x)] [--badge-flag-size:var(--bh-badge-flag-size)]",

@@ -37,6 +37,42 @@
       "type": "dimension",
       "value": "7px"
     },
+    "--bh-avatar-action-ring-2xl": {
+      "type": "dimension",
+      "value": "2.1px"
+    },
+    "--bh-avatar-action-ring-3xl": {
+      "type": "dimension",
+      "value": "2.7px"
+    },
+    "--bh-avatar-action-ring-4xl": {
+      "type": "dimension",
+      "value": "3.4px"
+    },
+    "--bh-avatar-action-ring-large": {
+      "type": "dimension",
+      "value": "1.6px"
+    },
+    "--bh-avatar-action-ring-medium": {
+      "type": "dimension",
+      "value": "1.4px"
+    },
+    "--bh-avatar-action-ring-small": {
+      "type": "dimension",
+      "value": "1.2px"
+    },
+    "--bh-avatar-action-ring-tiny": {
+      "type": "dimension",
+      "value": "0.9px"
+    },
+    "--bh-avatar-action-ring-xlarge": {
+      "type": "dimension",
+      "value": "1.7px"
+    },
+    "--bh-avatar-action-ring-xsmall": {
+      "type": "alias",
+      "value": "var(--bh-space-xxxs-1)"
+    },
     "--bh-avatar-action-size-2xl": {
       "type": "alias",
       "value": "var(--bh-space-5xl-24)"
@@ -72,6 +108,22 @@
     "--bh-avatar-action-size-xsmall": {
       "type": "alias",
       "value": "var(--bh-space-xl-12)"
+    },
+    "--bh-avatar-action-x-circular": {
+      "type": "string",
+      "value": "84%"
+    },
+    "--bh-avatar-action-x-rounded": {
+      "type": "string",
+      "value": "91%"
+    },
+    "--bh-avatar-action-y-circular": {
+      "type": "string",
+      "value": "11%"
+    },
+    "--bh-avatar-action-y-rounded": {
+      "type": "string",
+      "value": "6%"
     },
     "--bh-avatar-fallback-font-size-2xl": {
       "type": "alias",
@@ -225,9 +277,33 @@
       "type": "alias",
       "value": "var(--bh-space-xxs-2)"
     },
+    "--bh-avatar-status-ring-large": {
+      "type": "dimension",
+      "value": "3px"
+    },
+    "--bh-avatar-status-ring-medium": {
+      "type": "dimension",
+      "value": "2.5px"
+    },
+    "--bh-avatar-status-ring-small": {
+      "type": "dimension",
+      "value": "1.8px"
+    },
     "--bh-avatar-status-ring-thin": {
       "type": "alias",
       "value": "var(--bh-space-xxxs-1)"
+    },
+    "--bh-avatar-status-ring-tiny": {
+      "type": "alias",
+      "value": "var(--bh-space-xxxs-1)"
+    },
+    "--bh-avatar-status-ring-xlarge": {
+      "type": "alias",
+      "value": "var(--bh-space-xs-4)"
+    },
+    "--bh-avatar-status-ring-xsmall": {
+      "type": "dimension",
+      "value": "1.3px"
     },
     "--bh-avatar-status-size-large": {
       "type": "alias",
@@ -252,6 +328,22 @@
     "--bh-avatar-status-size-xsmall": {
       "type": "alias",
       "value": "var(--bh-space-md-8)"
+    },
+    "--bh-avatar-status-x-circular": {
+      "type": "string",
+      "value": "89.4%"
+    },
+    "--bh-avatar-status-x-rounded": {
+      "type": "string",
+      "value": "91.5%"
+    },
+    "--bh-avatar-status-y-circular": {
+      "type": "string",
+      "value": "80.8%"
+    },
+    "--bh-avatar-status-y-rounded": {
+      "type": "string",
+      "value": "86%"
     }
   }
 }

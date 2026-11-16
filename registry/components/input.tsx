@@ -114,7 +114,8 @@ const inputSurface = cva(
     "[--elevation-input-surface:var(--elevation-component-default)]",
     "[--elevation-input-overlay:inset_0px_0px_0px_var(--bh-border-width-default)_var(--bh-input-border,var(--bh-border-input))]",
     "[--elevation-input-focus-surface:var(--elevation-input-focus-ring)]",
-    "[--elevation-input-focus-overlay:none]",
+    // The focus line is drawn again on the overlay, above the content, so a filled addon cannot hide it.
+    "[--elevation-input-focus-overlay:inset_0px_0px_0px_var(--bh-border-width-default)_var(--bh-border-focus)]",
     "[--elevation-input-disabled-overlay:inset_0px_0px_0px_var(--bh-border-width-default)_var(--bh-border-disabled)]",
     "after:pointer-events-none after:absolute after:inset-0 after:z-[var(--bh-z-raised)] after:rounded-[inherit] after:[box-shadow:var(--elevation-input-overlay)] after:content-['']",
     "focus-within:shadow-[var(--elevation-input-focus-surface)] focus-within:after:[box-shadow:var(--elevation-input-focus-overlay)]",

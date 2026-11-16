@@ -6,10 +6,11 @@ import {
   type CalendarRange,
 } from "@/components/ui/date-picker"
 
-const selectedDate = new Date(2050, 6, 18)
+// The 8:10 train to Ramses, and the Banha University hall booking.
+const selectedDate = new Date(2027, 2, 18)
 const selectedRange: CalendarRange = {
-  from: new Date(2050, 6, 15),
-  to: new Date(2050, 7, 23),
+  from: new Date(2027, 1, 15),
+  to: new Date(2027, 2, 23),
 }
 
 const staticPopoverClassName =
@@ -43,7 +44,7 @@ export function DatePickerDemo() {
             calendarProps={{ className: staticPopoverClassName }}
             className={datePickerClassName}
             dir="rtl"
-            placeholder={"\u0627\u062e\u062a\u0631 \u062a\u0627\u0631\u064a\u062e"}
+            placeholder={"اختر يومًا"}
           />
         </div>
       </div>
@@ -64,20 +65,20 @@ export function DatePickerDemo() {
             defaultOpen
             defaultValue={selectedDate}
             dir="rtl"
-            placeholder={"\u0627\u062e\u062a\u0631 \u062a\u0627\u0631\u064a\u062e"}
+            placeholder={"اختر يومًا"}
           />
         </div>
       </div>
 
       <div className="grid gap-[var(--bh-space-5xl-24)] overflow-x-auto">
         <div data-date-demo-item>
-          <RangeCalendar value={selectedRange} />
+          <RangeCalendar defaultValue={selectedRange} />
         </div>
         <div data-date-demo-item>
-          <RangeCalendar type="double-with-presets" value={selectedRange} />
+          <RangeCalendar type="double-with-presets" defaultValue={selectedRange} />
         </div>
         <div data-date-demo-item>
-          <RangeCalendar type="single" value={selectedRange} />
+          <RangeCalendar type="single" defaultValue={selectedRange} />
         </div>
       </div>
 
@@ -94,7 +95,7 @@ export function DatePickerDemo() {
             calendarProps={{ className: staticPopoverClassName }}
             className={dateRangePickerClassName}
             dir="rtl"
-            placeholder={"\u0627\u062e\u062a\u0631 \u0646\u0637\u0627\u0642 \u0627\u0644\u062a\u0627\u0631\u064a\u062e"}
+            placeholder={"اختر فترة التقرير"}
             value={selectedRange}
           />
         </div>
@@ -116,7 +117,7 @@ export function DatePickerDemo() {
             className={dateRangePickerClassName}
             defaultOpen
             dir="rtl"
-            placeholder={"\u064a\u0648\u0645 / \u0634\u0647\u0631 / \u0633\u0646\u0629"}
+            placeholder={"يوم / شهر / سنة"}
             type="double-with-presets"
             value={selectedRange}
           />

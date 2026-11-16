@@ -7,6 +7,14 @@ import {
   type TableSortState,
 } from "@/components/ui/expanded/Table"
 
+// Each owner keeps one library portrait.
+const ownerPortraits: Record<string, string> = {
+  "Ahmed Galal": new URL("../../assets/avatars/avatar-01.jpg", import.meta.url).href,
+  "Salma Nabil": new URL("../../assets/avatars/avatar-06.jpg", import.meta.url).href,
+  "Menna Hassan": new URL("../../assets/avatars/avatar-02.jpg", import.meta.url).href,
+  "Laila Mansour": new URL("../../assets/avatars/avatar-04.jpg", import.meta.url).href,
+}
+
 type ProjectRow = TableRowBase & {
   owner: string
   progress: number
@@ -18,17 +26,17 @@ type ProjectRow = TableRowBase & {
 const rows: ProjectRow[] = [
   {
     id: "token-contract",
-    owner: "Maya Chen",
+    owner: "Menna Hassan",
     progress: 92,
-    project: "Token contract",
+    project: "Nile Shipping tracker",
     status: "Ready",
     updated: "Today",
   },
   {
     id: "rtl-matrix",
-    owner: "Nora Ali",
+    owner: "Laila Mansour",
     progress: 74,
-    project: "RTL matrix",
+    project: "Moshtohor Farms launch",
     status: "Review",
     updated: "Yesterday",
   },
@@ -36,17 +44,17 @@ const rows: ProjectRow[] = [
     id: "data-table",
     owner: "Ahmed Galal",
     progress: 58,
-    project: "Data table",
+    project: "Atrib Clinics booking",
     status: "Review",
-    updated: "Jun 12",
+    updated: "Nov 12",
   },
   {
     id: "audit-backgrounds",
-    owner: "Leila Haddad",
+    owner: "Salma Nabil",
     progress: 41,
-    project: "Audit backgrounds",
+    project: "Qalyubia Fresh dashboard",
     status: "Blocked",
-    updated: "Jun 10",
+    updated: "Nov 10",
   },
 ]
 
@@ -65,7 +73,12 @@ const columns: TableColumn<ProjectRow>[] = [
   {
     id: "owner",
     header: "Owner",
-    item: (row) => ({ type: "avatarText", name: row.owner, caption: row.status }),
+    item: (row) => ({
+      type: "avatarText",
+      name: row.owner,
+      caption: row.status,
+      src: ownerPortraits[row.owner],
+    }),
     searchValue: (row) => row.owner,
     sortable: true,
     sortValue: (row) => row.owner,
@@ -128,7 +141,7 @@ export function TableDemo() {
       ]}
       bulkActions={[{ label: "Archive", variant: "outline" }]}
       columns={columns}
-      description="Search, sort, select, paginate, and act on a compact operational dataset."
+      description="Atrib Labs client work across Banha and Qalyubia, from first brief to launch day."
       onSelectedRowIdsChange={setSelectedRows}
       onSortChange={setSort}
       pagination={{ pageSize: 3 }}
@@ -136,7 +149,7 @@ export function TableDemo() {
       search={{ label: "Search projects", placeholder: "Search projects..." }}
       selectedRowIds={selectedRows}
       sort={sort}
-      title="Component Operations"
+      title="Client projects"
     />
   )
 }

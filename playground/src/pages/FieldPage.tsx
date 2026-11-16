@@ -28,7 +28,7 @@ export function FieldBase() {
     <Field className="w-full max-w-sm">
       <FieldLabel>Email</FieldLabel>
       <FieldControl>
-        <Input placeholder="name@example.com" />
+        <Input placeholder="name@banhaten.com" />
       </FieldControl>
       <FieldDescription>Use your work email for team access.</FieldDescription>
     </Field>
@@ -39,7 +39,7 @@ const orientationsCode = `<div className="grid w-full max-w-xl gap-6">
   <Field orientation="vertical">
     <FieldLabel>Workspace name</FieldLabel>
     <FieldControl>
-      <Input placeholder="Banhaten" />
+      <Input placeholder="Atrib Labs" />
     </FieldControl>
     <FieldDescription>Stacked label, control, then description.</FieldDescription>
   </Field>
@@ -47,7 +47,7 @@ const orientationsCode = `<div className="grid w-full max-w-xl gap-6">
   <Field orientation="horizontal">
     <FieldLabel>Workspace name</FieldLabel>
     <FieldControl>
-      <Input placeholder="Banhaten" />
+      <Input placeholder="Atrib Labs" />
     </FieldControl>
     <FieldDescription>Label column stays fixed at 288px.</FieldDescription>
   </Field>
@@ -55,7 +55,7 @@ const orientationsCode = `<div className="grid w-full max-w-xl gap-6">
   <Field orientation="responsive">
     <FieldLabel>Workspace name</FieldLabel>
     <FieldControl>
-      <Input placeholder="Banhaten" />
+      <Input placeholder="Atrib Labs" />
     </FieldControl>
     <FieldDescription>Stacks on small screens, splits from sm up.</FieldDescription>
   </Field>
@@ -65,7 +65,7 @@ const statesCode = `<div className="grid w-full max-w-sm gap-6">
   <Field>
     <FieldLabel>Email</FieldLabel>
     <FieldControl>
-      <Input placeholder="name@example.com" />
+      <Input placeholder="name@banhaten.com" />
     </FieldControl>
     <FieldDescription>Use your work email for team access.</FieldDescription>
   </Field>
@@ -81,7 +81,7 @@ const statesCode = `<div className="grid w-full max-w-sm gap-6">
   <Field disabled>
     <FieldLabel>Billing owner</FieldLabel>
     <FieldControl>
-      <Input disabled valueText="finance@banhaten.design" />
+      <Input disabled valueText="naguib@banhaten.com" />
     </FieldControl>
     <FieldDescription>Only the account owner can change this.</FieldDescription>
   </Field>
@@ -91,14 +91,14 @@ const labelsCode = `<div className="grid w-full max-w-sm gap-6">
   <Field>
     <FieldLabel required>Full name</FieldLabel>
     <FieldControl>
-      <Input placeholder="Layla Hassan" />
+      <Input placeholder="Farida Mostafa" />
     </FieldControl>
   </Field>
 
   <Field>
     <FieldLabel optionalText="(optional)">Job title</FieldLabel>
     <FieldControl>
-      <Input placeholder="Design lead" />
+      <Input placeholder="Customer support" />
     </FieldControl>
     <FieldDescription>Shown on your workspace profile.</FieldDescription>
   </Field>
@@ -110,7 +110,7 @@ const contentCode = `<Field className="w-full max-w-xl" orientation="responsive"
     <FieldDescription>Visible to workspace administrators.</FieldDescription>
   </FieldContent>
   <FieldControl>
-    <Textarea placeholder="Add setup notes..." />
+    <Textarea placeholder="Add notes for the Banha office..." />
   </FieldControl>
 </Field>`
 
@@ -120,7 +120,7 @@ const groupCode = `<FieldSet className="w-full max-w-md">
     <Field>
       <FieldLabel>Email</FieldLabel>
       <FieldControl>
-        <Input placeholder="name@example.com" />
+        <Input placeholder="name@banhaten.com" />
       </FieldControl>
       <FieldDescription>Use your work email for team access.</FieldDescription>
     </Field>
@@ -146,7 +146,7 @@ const rtlCode = `<div dir="rtl" className="w-full max-w-md">
       <Field>
         <FieldLabel required>البريد الإلكتروني</FieldLabel>
         <FieldControl>
-          <Input dir="rtl" placeholder="name@example.com" />
+          <Input dir="rtl" placeholder="name@banhaten.com" />
         </FieldControl>
         <FieldDescription>استخدم بريد العمل للوصول إلى الفريق.</FieldDescription>
       </Field>
@@ -177,7 +177,7 @@ export function FieldPage() {
           <Field className="w-full max-w-sm">
             <FieldLabel>Email</FieldLabel>
             <FieldControl>
-              <Input placeholder="name@example.com" />
+              <Input placeholder="name@banhaten.com" />
             </FieldControl>
             <FieldDescription>
               Use your work email for team access.
@@ -223,7 +223,7 @@ export function FieldPage() {
                 <Input
                   className="w-[240px]"
                   disabled={selection.state === "disabled"}
-                  placeholder="name@example.com"
+                  placeholder="name@banhaten.com"
                   state={selection.state === "invalid" ? "error" : "default"}
                 />
               </FieldControl>
@@ -253,7 +253,7 @@ const fieldAlternatives: DocAlternative[] = [
         <Field orientation="vertical">
           <FieldLabel>Workspace name</FieldLabel>
           <FieldControl>
-            <Input placeholder="Banhaten" />
+            <Input placeholder="Atrib Labs" />
           </FieldControl>
           <FieldDescription>
             Stacked label, control, then description.
@@ -263,7 +263,7 @@ const fieldAlternatives: DocAlternative[] = [
         <Field orientation="horizontal">
           <FieldLabel>Workspace name</FieldLabel>
           <FieldControl>
-            <Input placeholder="Banhaten" />
+            <Input placeholder="Atrib Labs" />
           </FieldControl>
           <FieldDescription>Label column stays fixed at 288px.</FieldDescription>
         </Field>
@@ -271,7 +271,7 @@ const fieldAlternatives: DocAlternative[] = [
         <Field orientation="responsive">
           <FieldLabel>Workspace name</FieldLabel>
           <FieldControl>
-            <Input placeholder="Banhaten" />
+            <Input placeholder="Atrib Labs" />
           </FieldControl>
           <FieldDescription>
             Stacks on small screens, splits from sm up.
@@ -291,7 +291,7 @@ const fieldAlternatives: DocAlternative[] = [
         <Field>
           <FieldLabel>Email</FieldLabel>
           <FieldControl>
-            <Input placeholder="name@example.com" />
+            <Input placeholder="name@banhaten.com" />
           </FieldControl>
           <FieldDescription>
             Use your work email for team access.
@@ -309,7 +309,7 @@ const fieldAlternatives: DocAlternative[] = [
         <Field disabled>
           <FieldLabel>Billing owner</FieldLabel>
           <FieldControl>
-            <Input disabled valueText="finance@banhaten.design" />
+            <Input disabled valueText="naguib@banhaten.com" />
           </FieldControl>
           <FieldDescription>
             Only the account owner can change this.
@@ -329,14 +329,14 @@ const fieldAlternatives: DocAlternative[] = [
         <Field>
           <FieldLabel required>Full name</FieldLabel>
           <FieldControl>
-            <Input placeholder="Layla Hassan" />
+            <Input placeholder="Farida Mostafa" />
           </FieldControl>
         </Field>
 
         <Field>
           <FieldLabel optionalText="(optional)">Job title</FieldLabel>
           <FieldControl>
-            <Input placeholder="Design lead" />
+            <Input placeholder="Customer support" />
           </FieldControl>
           <FieldDescription>Shown on your workspace profile.</FieldDescription>
         </Field>
@@ -358,7 +358,7 @@ const fieldAlternatives: DocAlternative[] = [
           </FieldDescription>
         </FieldContent>
         <FieldControl>
-          <Textarea placeholder="Add setup notes..." />
+          <Textarea placeholder="Add notes for the Banha office..." />
         </FieldControl>
       </Field>
     ),
@@ -376,7 +376,7 @@ const fieldAlternatives: DocAlternative[] = [
           <Field>
             <FieldLabel>Email</FieldLabel>
             <FieldControl>
-              <Input placeholder="name@example.com" />
+              <Input placeholder="name@banhaten.com" />
             </FieldControl>
             <FieldDescription>
               Use your work email for team access.
@@ -412,7 +412,7 @@ const fieldAlternatives: DocAlternative[] = [
             <Field>
               <FieldLabel required>البريد الإلكتروني</FieldLabel>
               <FieldControl>
-                <Input dir="rtl" placeholder="name@example.com" />
+                <Input dir="rtl" placeholder="name@banhaten.com" />
               </FieldControl>
               <FieldDescription>
                 استخدم بريد العمل للوصول إلى الفريق.

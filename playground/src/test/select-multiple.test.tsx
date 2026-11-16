@@ -9,9 +9,9 @@ import {
 } from "@/components/ui/select"
 
 const users = [
-  { label: "Ahmad Galal", value: "ahmad" },
-  { label: "Sara Ali", value: "sara" },
-  { label: "Omar Hassan", value: "omar" },
+  { label: "Ahmed Galal", value: "ahmad" },
+  { label: "Menna Hassan", value: "sara" },
+  { label: "Naguib Fawzy", value: "omar" },
 ]
 
 function UserItems() {
@@ -66,7 +66,7 @@ describe("Select multiple", () => {
     expect(trigger).toHaveAttribute("data-trigger-type", "multi-select")
     expect(trigger).toHaveAttribute("aria-expanded", "false")
     expect(trigger).toHaveAttribute("aria-haspopup", "listbox")
-    expect(trigger).toHaveTextContent("Ahmad Galal, Omar Hassan")
+    expect(trigger).toHaveTextContent("Ahmed Galal, Naguib Fawzy")
   })
 
   test("resolves labels from items nested in wrapper components", () => {
@@ -77,7 +77,7 @@ describe("Select multiple", () => {
     )
 
     expect(screen.getByRole("combobox", { name: "Reviewers" })).toHaveTextContent(
-      "Sara Ali"
+      "Menna Hassan"
     )
   })
 
@@ -115,22 +115,22 @@ describe("Select multiple", () => {
     expect(trigger).toHaveAttribute("aria-expanded", "true")
     expect(trigger).toHaveAttribute("aria-controls", listbox.id)
 
-    const sara = within(listbox).getByRole("option", { name: "Sara Ali" })
+    const sara = within(listbox).getByRole("option", { name: "Menna Hassan" })
     expect(sara).toHaveAttribute("aria-selected", "true")
     expect(sara).toHaveAttribute("data-selection-type", "checkbox")
     // Focus lands on the first picked option.
     expect(sara).toHaveFocus()
 
-    fireEvent.click(within(listbox).getByRole("option", { name: "Omar Hassan" }))
+    fireEvent.click(within(listbox).getByRole("option", { name: "Naguib Fawzy" }))
     expect(onValuesChange).toHaveBeenLastCalledWith(["sara", "omar"])
     expect(screen.getByRole("listbox", { name: "Reviewers" })).toBeInTheDocument()
     expect(
-      within(listbox).getByRole("option", { name: "Omar Hassan" })
+      within(listbox).getByRole("option", { name: "Naguib Fawzy" })
     ).toHaveAttribute("aria-selected", "true")
 
     fireEvent.click(sara)
     expect(onValuesChange).toHaveBeenLastCalledWith(["omar"])
-    expect(trigger).toHaveTextContent("Omar Hassan")
+    expect(trigger).toHaveTextContent("Naguib Fawzy")
   })
 
   test("Escape closes the menu and returns focus to the trigger", () => {
@@ -143,7 +143,7 @@ describe("Select multiple", () => {
     const trigger = screen.getByRole("combobox", { name: "Reviewers" })
     act(() => trigger.focus())
     fireEvent.keyDown(trigger, { key: "Enter" })
-    const firstOption = screen.getByRole("option", { name: "Ahmad Galal" })
+    const firstOption = screen.getByRole("option", { name: "Ahmed Galal" })
     expect(firstOption).toHaveFocus()
 
     fireEvent.keyDown(firstOption, { key: "Escape" })
@@ -161,9 +161,9 @@ describe("Select multiple", () => {
     const tags = trigger.querySelectorAll('[data-slot="tag"]')
     expect(tags).toHaveLength(2)
     expect(tags[0]).toHaveAttribute("data-size", "xs")
-    expect(tags[0]).toHaveTextContent("Ahmad Galal")
+    expect(tags[0]).toHaveTextContent("Ahmed Galal")
 
-    fireEvent.click(screen.getByRole("button", { name: "Remove Ahmad Galal" }))
+    fireEvent.click(screen.getByRole("button", { name: "Remove Ahmed Galal" }))
     expect(onValuesChange).toHaveBeenLastCalledWith(["sara"])
     // Removing a tag does not open the menu.
     expect(trigger).toHaveAttribute("aria-expanded", "false")
@@ -251,7 +251,7 @@ describe("Select multiple", () => {
 
   test("single Select keeps its Radix trigger button", () => {
     render(
-      <Select label="Owner" value="Ahmad Galal">
+      <Select label="Owner" value="Ahmed Galal">
         <UserItems />
       </Select>
     )

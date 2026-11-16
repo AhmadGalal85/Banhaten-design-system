@@ -21,36 +21,6 @@
       "value": "rgb(0 0 0 / 0.06)",
       "alias": "colors/neutral alpha/100"
     },
-    "interactive/success/default": {
-      "type": "color",
-      "value": "#07712C",
-      "alias": "green/700"
-    },
-    "interactive/success/hover": {
-      "type": "color",
-      "value": "#075622",
-      "alias": "green/800"
-    },
-    "interactive/success/pressed": {
-      "type": "color",
-      "value": "#043F18",
-      "alias": "green/900"
-    },
-    "interactive/warning/default": {
-      "type": "color",
-      "value": "#AC4C03",
-      "alias": "amber/700"
-    },
-    "interactive/warning/hover": {
-      "type": "color",
-      "value": "#863E07",
-      "alias": "amber/800"
-    },
-    "interactive/warning/pressed": {
-      "type": "color",
-      "value": "#652C07",
-      "alias": "amber/900"
-    },
     "interactive/secondary/default": {
       "type": "color",
       "value": "#FAFAFA",

@@ -111,7 +111,7 @@ const AppHeaderAction = React.forwardRef<
       type={asChild ? undefined : type}
       className={cn(
         "m-[calc(var(--bh-app-header-action-hit-inset)*-1)] inline-flex shrink-0 cursor-pointer items-center gap-[var(--bh-space-xs-4)] whitespace-nowrap rounded-[var(--bh-app-header-action-radius)] border-0 bg-transparent p-[var(--bh-app-header-action-hit-inset)] no-underline outline-none transition-[background-color,box-shadow]",
-        "hover:bg-[var(--bh-app-header-action-bg-hover)] focus-visible:shadow-[var(--elevation-button-focus)]",
+        "hover:bg-[var(--bh-app-header-action-bg-hover)] focus-visible:shadow-[var(--elevation-component-focus-stroke)]",
         "disabled:cursor-not-allowed disabled:bg-transparent disabled:text-[var(--bh-content-disabled)]",
         "[&_svg]:size-[var(--bh-app-header-icon-size)] [&_svg]:shrink-0 [&>img]:size-[var(--bh-app-header-icon-size)] [&>img]:shrink-0",
         iconOnly

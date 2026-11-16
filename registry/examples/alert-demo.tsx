@@ -7,24 +7,24 @@ export function AlertDemo() {
       <Alert status="success" title="Changes saved" />
       <Alert
         actions={[
-          { label: "Review details", onClick: noop },
+          { label: "Live times", onClick: noop },
           { label: "Dismiss", onClick: noop },
         ]}
-        description="Update the payment method before the next billing attempt."
+        description="The 07:40 from Ramses to Banha is running 20 minutes late."
         isExpandable
         status="warning"
-        title="Payment method expires soon"
+        title="Train delayed"
       />
       <div dir="rtl">
         <Alert
           actions={[
-            { label: "عرض التفاصيل", onClick: noop },
-            { label: "متابعة", onClick: noop },
+            { label: "مواعيد العمل", onClick: noop },
+            { label: "إغلاق", onClick: noop },
           ]}
-          description="يمكنك مراجعة التفاصيل أو المتابعة من لوحة التحكم."
+          description="المكتب مغلق يوم الاثنين، ويعود الدعم يوم الثلاثاء."
           isExpandable
           status="info"
-          title="تم تحديث حسابك"
+          title="شم النسيم"
         />
       </div>
     </div>

@@ -236,11 +236,14 @@
   background: var(--bh-interactive-ghost-hover);
 }
 
-.ds-slideout__text-button:focus-visible,
-.ds-slideout__close:focus-visible,
-.ds-slideout__button:focus-visible {
-  outline: var(--slideout-space-xxs) solid var(--slideout-brand);
-  outline-offset: var(--slideout-space-xxs);
+.ds-slideout__text-button:focus-visible {
+  outline: none;
+  box-shadow: var(--elevation-component-focus-stroke);
+}
+
+.ds-slideout__close:focus-visible {
+  outline: none;
+  box-shadow: var(--elevation-component-focus-ring);
 }
 
 .ds-slideout-slot {

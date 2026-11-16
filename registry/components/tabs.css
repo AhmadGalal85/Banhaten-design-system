@@ -26,6 +26,8 @@
   --tabs-height-underline-sm: var(--bh-space-8xl-48);
   --tabs-height-underline-content: calc(var(--bh-space-6xl-32) + var(--bh-space-xs-4));
   --tabs-elevation-selected: var(--elevation-button-soft);
+  --tabs-focus-ring: calc(var(--bh-border-width-default) + var(--bh-focus-ring-width));
+  --tabs-focus-room: calc(var(--tabs-space-xxs) + var(--tabs-focus-ring));
 
   box-sizing: border-box;
   display: flex;
@@ -77,12 +79,16 @@
   gap: var(--tabs-space-md);
 }
 
-/* The divider is an inset line inside the row (Figma INSIDE stroke), so the row stays 56/48 tall and the
-   active indicator paints over it. */
+/* The divider is a line along the bottom of the row (Figma INSIDE stroke), so the row stays 56/48 tall and the
+   active indicator paints over it. The row keeps room for the focus ring at both ends, given back with a
+   negative margin, and the divider is a background sized to skip that room so it still spans only the tabs. */
 .ds-tabs--underline {
   align-items: center;
   gap: var(--tabs-space-3xl);
-  box-shadow: inset 0 calc(var(--bh-space-xxxs-1) * -1) 0 0 var(--tabs-border-default);
+  max-width: calc(100% + var(--tabs-focus-room) * 2);
+  margin-inline: calc(var(--tabs-focus-room) * -1);
+  padding-inline: var(--tabs-focus-room);
+  background: linear-gradient(var(--tabs-border-default), var(--tabs-border-default)) center bottom / calc(100% - var(--tabs-focus-room) * 2) var(--bh-space-xxxs-1) no-repeat;
 }
 
 .ds-tabs__tab {
@@ -113,9 +119,39 @@
   opacity: var(--bh-opacity-60);
 }
 
+/* Focus ring: the 1px line and 2px halo every control uses. Segment and pill tabs draw it just inside the tab,
+   because the row scrolls and would clip a ring outside it; a pseudo-element keeps the selected-tab shadows. */
 .ds-tabs__tab:focus-visible {
-  outline: var(--tabs-space-xxs) solid var(--tabs-content-brand);
-  outline-offset: var(--tabs-space-xxs);
+  outline: none;
+}
+
+.ds-tabs__tab:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: var(--tabs-focus-ring);
+  border-radius: inherit;
+  box-shadow: var(--elevation-component-focus-outline);
+  pointer-events: none;
+}
+
+/* Underline tabs have almost no side padding, so the ring goes around the label box instead, 2px clear of it at
+   the sides, using the room the row keeps at each end. */
+.ds-tabs--underline .ds-tabs__tab:focus-visible::after {
+  content: none;
+}
+
+.ds-tabs--underline .ds-tabs__content {
+  position: relative;
+}
+
+.ds-tabs--underline .ds-tabs__tab:focus-visible .ds-tabs__content::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline: calc(var(--tabs-space-xxs) * -1);
+  border-radius: var(--tabs-radius-md);
+  box-shadow: var(--elevation-component-focus-outline);
+  pointer-events: none;
 }
 
 .ds-tabs__content {
@@ -256,7 +292,7 @@
    indicator is an inset shadow so the label stays centred in the full tab height. */
 .ds-tabs--underline.ds-tabs--comfortable {
   gap: var(--tabs-space-md);
-  box-shadow: none;
+  background: none;
 }
 
 .ds-tabs--underline.ds-tabs--comfortable .ds-tabs__tab {
@@ -289,7 +325,9 @@
   outline: none;
 }
 
+/* Same ring, inside the panel edge, so a card that clips its content still shows all of it. */
 .ds-tabs__panel:focus-visible {
-  outline: var(--tabs-space-xxs) solid var(--tabs-content-brand);
-  outline-offset: var(--tabs-space-xxs);
+  outline: var(--bh-border-width-default) solid var(--bh-border-focus);
+  outline-offset: calc((var(--bh-border-width-default) + var(--bh-focus-ring-width)) * -1);
+  box-shadow: var(--elevation-component-focus-ring-inset);
 }

@@ -6,7 +6,7 @@ import { AttributeItem, AttributeList } from "@/components/ui/attribute"
 it("lays out comfortable rows with a gap, a small label and the app-shell label column", () => {
   const { container } = render(
     <AttributeList density="comfortable">
-      <AttributeItem label="Requester">Mohamed Ali</AttributeItem>
+      <AttributeItem label="Requester">Naguib Fawzy</AttributeItem>
       <AttributeItem label="Start date">1 December 2026</AttributeItem>
     </AttributeList>
   )
@@ -32,7 +32,7 @@ it("lays out comfortable rows with a gap, a small label and the app-shell label 
 it("keeps the default density's padding, label size and label width", () => {
   const { container } = render(
     <AttributeList>
-      <AttributeItem label="Requester">Mohamed Ali</AttributeItem>
+      <AttributeItem label="Requester">Naguib Fawzy</AttributeItem>
     </AttributeList>
   )
 

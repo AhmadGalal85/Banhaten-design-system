@@ -3,6 +3,7 @@ import {
   type ActivityFeedItemProps,
   type ActivityFeedItemType,
 } from "@/banban-components/ActivityFeed"
+import { castPortrait } from "../../lib/portraits"
 import {
   ComponentDocPage,
   type DocAlternative,
@@ -10,29 +11,76 @@ import {
 
 const activityFeedTypes: ActivityFeedItemType[] = ["caption", "slot"]
 
+// Ahmed Galal's row, used by every single-row example. The feed's default
+// avatar is his portrait, so these rows need no avatarSrc.
 function getActivityFeedDemoItem(
   rtl: boolean,
   type: ActivityFeedItemType = "caption"
 ): ActivityFeedItemProps {
   return {
     actions: [
-      { label: rtl ? "تطبيق" : "Button", variant: "primary" },
-      { label: rtl ? "إلغاء" : "Button", variant: "secondary" },
+      { label: rtl ? "تعليق" : "Comment", variant: "primary" },
+      { label: rtl ? "إخفاء" : "Dismiss", variant: "secondary" },
     ],
-    caption: rtl ? "تسمية" : "Caption text",
+    caption: rtl ? "تصميم المنتج" : "Product design",
     dir: rtl ? "rtl" : "ltr",
-    label: rtl ? "ملصق" : "Label",
-    link: rtl ? "رابط" : "#Link",
-    slotContent: rtl ? "محتوى" : "Slot content",
-    supportText: rtl ? "نص الدعم" : "Support Text",
-    timestamp: "Mar 15. 2050",
+    label: rtl ? "أحمد جلال" : "Ahmed Galal",
+    link: rtl ? "#عيادات_أتريب" : "#atrib-clinics",
+    slotContent: rtl ? "معاينة التصميم" : "Design preview",
+    supportText: rtl ? "شارك تصميمات" : "shared designs",
+    timestamp: rtl ? "5 أكتوبر 2026" : "Oct 5, 2026",
     type,
   }
 }
 
+type FeedRow = {
+  actions: readonly [string, string]
+  caption?: string
+  label: string
+  link: string
+  slotContent?: string
+  supportText: string
+  timestamp: string
+}
+
+// October at Atrib Labs, newest first, one teammate per row. Every third row is
+// a slot row, so it carries slotContent instead of a caption.
+const feedRows: Record<"en" | "ar", FeedRow[]> = {
+  en: [
+    { actions: ["View", "Dismiss"], caption: "Engineering", label: "Menna Hassan", link: "#eid-al-fitr", supportText: "approved your leave", timestamp: "Oct 30, 2026" },
+    { actions: ["View ticket", "Dismiss"], caption: "Support", label: "Farida Mostafa", link: "#SUP-2186", supportText: "resolved ticket", timestamp: "Oct 27, 2026" },
+    { actions: ["Share", "Dismiss"], label: "Salma Nabil", link: "#friday-market", slotContent: "Sales chart", supportText: "shared a report", timestamp: "Oct 25, 2026" },
+    { actions: ["View", "Dismiss"], caption: "Travel", label: "Malek Adel", link: "#ramses", supportText: "booked a train to", timestamp: "Oct 22, 2026" },
+    { actions: ["Comment", "Dismiss"], caption: "Sales", label: "Wesam Tarek", link: "#moshtohor-farms", supportText: "won a deal", timestamp: "Oct 21, 2026" },
+    { actions: ["Join", "Decline"], label: "Naguib Fawzy", link: "#qanater-outing", slotContent: "Route map", supportText: "booked a bus", timestamp: "Oct 19, 2026" },
+    { actions: ["Say hello", "Dismiss"], caption: "Marketing", label: "Zeina Farouk", link: "#atrib-labs", supportText: "joined", timestamp: "Oct 18, 2026" },
+    { actions: ["Add dates", "Dismiss"], caption: "People & HR", label: "Laila Mansour", link: "#holidays-2027", supportText: "posted", timestamp: "Oct 14, 2026" },
+    { actions: ["Comment", "Dismiss"], label: "Seif Mahmoud", link: "#nile-shipping", slotContent: "Release notes", supportText: "deployed", timestamp: "Oct 8, 2026" },
+    { actions: ["Comment", "Dismiss"], caption: "Product design", label: "Ahmed Galal", link: "#atrib-clinics", supportText: "shared designs", timestamp: "Oct 5, 2026" },
+  ],
+  ar: [
+    { actions: ["عرض", "إخفاء"], caption: "الهندسة", label: "منة حسن", link: "#عيد_الفطر", supportText: "وافقت على إجازتك", timestamp: "30 أكتوبر 2026" },
+    { actions: ["عرض التذكرة", "إخفاء"], caption: "الدعم", label: "فريدة مصطفى", link: "#SUP-2186", supportText: "أغلقت التذكرة", timestamp: "27 أكتوبر 2026" },
+    { actions: ["مشاركة", "إخفاء"], label: "سلمى نبيل", link: "#سوق_الجمعة", slotContent: "مخطط المبيعات", supportText: "شاركت تقريرًا", timestamp: "25 أكتوبر 2026" },
+    { actions: ["عرض", "إخفاء"], caption: "السفر", label: "مالك عادل", link: "#رمسيس", supportText: "حجز قطارًا إلى", timestamp: "22 أكتوبر 2026" },
+    { actions: ["تعليق", "إخفاء"], caption: "المبيعات", label: "وسام طارق", link: "#مزارع_مشتهر", supportText: "أتم صفقة", timestamp: "21 أكتوبر 2026" },
+    { actions: ["انضمام", "اعتذار"], label: "نجيب فوزي", link: "#رحلة_القناطر", slotContent: "خريطة الطريق", supportText: "حجز أتوبيس", timestamp: "19 أكتوبر 2026" },
+    { actions: ["رحّب بها", "إخفاء"], caption: "التسويق", label: "زينة فاروق", link: "#أتريب_لابز", supportText: "انضمت إلى", timestamp: "18 أكتوبر 2026" },
+    { actions: ["أضف للتقويم", "إخفاء"], caption: "الموارد البشرية", label: "ليلى منصور", link: "#إجازات_2027", supportText: "نشرت", timestamp: "14 أكتوبر 2026" },
+    { actions: ["تعليق", "إخفاء"], label: "سيف محمود", link: "#النيل_للشحن", slotContent: "ملاحظات الإصدار", supportText: "أطلق تحديثًا", timestamp: "8 أكتوبر 2026" },
+    { actions: ["تعليق", "إخفاء"], caption: "تصميم المنتج", label: "أحمد جلال", link: "#عيادات_أتريب", supportText: "شارك تصميمات", timestamp: "5 أكتوبر 2026" },
+  ],
+}
+
 function getActivityFeedDemoItems(rtl: boolean): ActivityFeedItemProps[] {
-  return Array.from({ length: 10 }, (_, index) => ({
+  return feedRows[rtl ? "ar" : "en"].map((row, index) => ({
     ...getActivityFeedDemoItem(rtl, index % 3 === 2 ? "slot" : "caption"),
+    ...row,
+    actions: [
+      { label: row.actions[0], variant: "primary" },
+      { label: row.actions[1], variant: "secondary" },
+    ],
+    avatarSrc: castPortrait(row.label),
     hasTwoActionButtons: index % 2 === 0,
   }))
 }
@@ -46,14 +94,14 @@ export function ActivityFeedBase() {
       items={[
         {
           actions: [
-            { label: "Button", variant: "primary" },
-            { label: "Button", variant: "secondary" },
+            { label: "Comment", variant: "primary" },
+            { label: "Dismiss", variant: "secondary" },
           ],
-          caption: "Caption text",
-          label: "Label",
-          link: "#Link",
-          supportText: "Support Text",
-          timestamp: "Mar 15. 2050",
+          caption: "Product design",
+          label: "Ahmed Galal",
+          link: "#atrib-clinics",
+          supportText: "shared designs",
+          timestamp: "Oct 5, 2026",
           type: "caption",
         },
       ]}
@@ -61,21 +109,41 @@ export function ActivityFeedBase() {
   )
 }`
 
-const feedCode = `<div className="max-h-[720px] overflow-auto">
+const feedCode = `// October at Atrib Labs, newest first, one teammate per row.
+const teamActivity = [
+  {
+    actions: [
+      { label: "View", variant: "primary" },
+      { label: "Dismiss", variant: "secondary" },
+    ],
+    avatarSrc: castPortrait("Menna Hassan"),
+    caption: "Engineering",
+    label: "Menna Hassan",
+    link: "#eid-al-fitr",
+    supportText: "approved your leave",
+    timestamp: "Oct 30, 2026",
+  },
+  {
+    actions: [
+      { label: "View ticket", variant: "primary" },
+      { label: "Dismiss", variant: "secondary" },
+    ],
+    avatarSrc: castPortrait("Farida Mostafa"),
+    caption: "Support",
+    label: "Farida Mostafa",
+    link: "#SUP-2186",
+    supportText: "resolved ticket",
+    timestamp: "Oct 27, 2026",
+  },
+  // ...eight more rows, down to Ahmed Galal on Oct 5
+]
+
+<div className="max-h-[720px] overflow-auto">
   <ActivityFeed
     ariaLabel="Activity feed"
-    items={Array.from({ length: 10 }, (_, index) => ({
-      actions: [
-        { label: "Button", variant: "primary" },
-        { label: "Button", variant: "secondary" },
-      ],
-      caption: "Caption text",
+    items={teamActivity.map((item, index) => ({
+      ...item,
       hasTwoActionButtons: index % 2 === 0,
-      label: "Label",
-      link: "#Link",
-      slotContent: "Slot content",
-      supportText: "Support Text",
-      timestamp: "Mar 15. 2050",
       type: index % 3 === 2 ? "slot" : "caption",
     }))}
   />
@@ -84,16 +152,16 @@ const feedCode = `<div className="max-h-[720px] overflow-auto">
 const typesCode = `<ActivityFeed
   ariaLabel="Row types"
   items={[
-    { type: "caption", caption: "Caption text", label: "Label", link: "#Link", supportText: "Support Text", timestamp: "Mar 15. 2050" },
-    { type: "slot", slotContent: "Slot content", label: "Label", link: "#Link", supportText: "Support Text", timestamp: "Mar 15. 2050" },
+    { type: "caption", caption: "Product design", label: "Ahmed Galal", link: "#atrib-clinics", supportText: "shared designs", timestamp: "Oct 5, 2026" },
+    { type: "slot", slotContent: "Design preview", label: "Ahmed Galal", link: "#atrib-clinics", supportText: "shared designs", timestamp: "Oct 5, 2026" },
   ]}
 />`
 
 const actionsCode = `<ActivityFeed
   ariaLabel="Action counts"
   items={[
-    { /* two buttons */ hasTwoActionButtons: true, actions: [{ label: "Button", variant: "primary" }, { label: "Button", variant: "secondary" }] },
-    { /* one button  */ hasTwoActionButtons: false, actions: [{ label: "Button", variant: "primary" }] },
+    { /* two buttons */ hasTwoActionButtons: true, actions: [{ label: "Comment", variant: "primary" }, { label: "Dismiss", variant: "secondary" }] },
+    { /* one button  */ hasTwoActionButtons: false, actions: [{ label: "Comment", variant: "primary" }] },
     { /* none        */ hasActionButtons: false },
   ]}
 />`
@@ -113,35 +181,43 @@ const linkActionCode = `<ActivityFeed
   items={[
     {
       actions: [
-        { href: "#activity-feed", label: "Open record", variant: "primary" },
+        { href: "#activity-feed", label: "Open designs", variant: "primary" },
         { disabled: true, label: "Archive", variant: "secondary" },
       ],
-      caption: "Caption text",
-      label: "Label",
-      link: "#Link",
-      supportText: "Support Text",
-      timestamp: "Mar 15. 2050",
+      caption: "Product design",
+      label: "Ahmed Galal",
+      link: "#atrib-clinics",
+      supportText: "shared designs",
+      timestamp: "Oct 5, 2026",
     },
   ]}
 />`
 
-const rtlCode = `<div className="max-h-[720px] overflow-auto" dir="rtl">
+const rtlCode = `// The same October at Atrib Labs, in Arabic.
+const teamActivityAr = [
+  {
+    actions: [
+      { label: "عرض", variant: "primary" },
+      { label: "إخفاء", variant: "secondary" },
+    ],
+    avatarSrc: castPortrait("منة حسن"),
+    caption: "الهندسة",
+    label: "منة حسن",
+    link: "#عيد_الفطر",
+    supportText: "وافقت على إجازتك",
+    timestamp: "30 أكتوبر 2026",
+  },
+  // ...nine more rows, down to أحمد جلال on 5 October
+]
+
+<div className="max-h-[720px] overflow-auto" dir="rtl">
   <ActivityFeed
     ariaLabel="نشاط"
     dir="rtl"
-    items={Array.from({ length: 10 }, (_, index) => ({
-      actions: [
-        { label: "تطبيق", variant: "primary" },
-        { label: "إلغاء", variant: "secondary" },
-      ],
-      caption: "تسمية",
+    items={teamActivityAr.map((item, index) => ({
+      ...item,
       dir: "rtl",
       hasTwoActionButtons: index % 2 === 0,
-      label: "ملصق",
-      link: "رابط",
-      slotContent: "محتوى",
-      supportText: "نص الدعم",
-      timestamp: "Mar 15. 2050",
       type: index % 3 === 2 ? "slot" : "caption",
     }))}
   />
@@ -317,7 +393,7 @@ const activityFeedAlternatives: DocAlternative[] = [
               actions: [
                 {
                   href: "#activity-feed",
-                  label: "Open record",
+                  label: "Open designs",
                   variant: "primary",
                 },
                 { disabled: true, label: "Archive", variant: "secondary" },

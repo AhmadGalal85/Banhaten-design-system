@@ -27,8 +27,8 @@ function getInputOtpDemoProps(
     errorMessage: isRtl ? "الرمز غير مكتمل." : "The code is incomplete.",
     label: isRtl ? "رمز التحقق" : "Verification code",
     message: isRtl
-      ? "أدخل الرمز المرسل إليك."
-      : "Enter the code from your authenticator.",
+      ? "أدخل الرمز المرسل إلى هاتفك."
+      : "Enter the code we texted to your phone.",
     state,
   }
 }
@@ -39,7 +39,7 @@ export function InputOTPBase() {
   return (
     <InputOTP
       label="Verification code"
-      message="Enter the code from your authenticator."
+      message="Enter the code we texted to your phone."
       name="verification-code"
     />
   )
@@ -48,13 +48,13 @@ export function InputOTPBase() {
 const statesCode = `<div className="grid gap-5 sm:grid-cols-2">
   <InputOTP
     label="Verification code"
-    message="Enter the code from your authenticator."
+    message="Enter the code we texted to your phone."
     state="default"
   />
   <InputOTP
     defaultValue="482159"
     label="Verification code"
-    message="Enter the code from your authenticator."
+    message="Enter the code we texted to your phone."
     state="filled"
   />
   <InputOTP
@@ -66,7 +66,7 @@ const statesCode = `<div className="grid gap-5 sm:grid-cols-2">
   <InputOTP
     defaultValue="482159"
     label="Verification code"
-    message="Enter the code from your authenticator."
+    message="Enter the code we texted to your phone."
     state="disabled"
   />
 </div>`
@@ -88,7 +88,7 @@ const stylesCode = `<div className="grid gap-5 xl:grid-cols-2">
               }
               errorMessage="The code is incomplete."
               label="Verification code"
-              message="Enter the code from your authenticator."
+              message="Enter the code we texted to your phone."
               size={size.id}
               state={state.id}
               variant={variant.id}
@@ -106,7 +106,7 @@ const groupingCode = `<div className="grid gap-5">
     groupSize={3}
     label="Verification code"
     length={6}
-    message="Enter the code from your authenticator."
+    message="Enter the code we texted to your phone."
     state="filled"
     variant="default"
   />
@@ -115,7 +115,7 @@ const groupingCode = `<div className="grid gap-5">
     groupSize={2}
     label="Verification code"
     length={4}
-    message="Enter the code from your authenticator."
+    message="Enter the code we texted to your phone."
     size="md"
     state="filled"
     variant="soft"
@@ -126,7 +126,7 @@ const groupingCode = `<div className="grid gap-5">
     label="Verification code"
     length={8}
     mask
-    message="Enter the code from your authenticator."
+    message="Enter the code we texted to your phone."
     state="filled"
   />
 </div>`
@@ -149,7 +149,7 @@ const labelCode = `<div className="grid gap-5 sm:grid-cols-2">
   />
   <InputOTP
     label="Verification code"
-    message="Enter the code from your authenticator."
+    message="Enter the code we texted to your phone."
     placeholder="0"
   />
 </div>`
@@ -161,7 +161,7 @@ const rtlCode = `<div dir="rtl" className="grid gap-5">
     groupSize={3}
     label="رمز التحقق"
     length={6}
-    message="أدخل الرمز المرسل إليك."
+    message="أدخل الرمز المرسل إلى هاتفك."
     state="filled"
     variant="default"
   />
@@ -171,7 +171,7 @@ const rtlCode = `<div dir="rtl" className="grid gap-5">
     groupSize={2}
     label="رمز التحقق"
     length={4}
-    message="أدخل الرمز المرسل إليك."
+    message="أدخل الرمز المرسل إلى هاتفك."
     size="md"
     state="filled"
     variant="soft"
@@ -183,7 +183,7 @@ const rtlCode = `<div dir="rtl" className="grid gap-5">
     label="رمز التحقق"
     length={8}
     mask
-    message="أدخل الرمز المرسل إليك."
+    message="أدخل الرمز المرسل إلى هاتفك."
     state="filled"
   />
   <InputOTP
@@ -212,7 +212,7 @@ export function InputOtpPage({
         children: (
           <InputOTP
             label="Verification code"
-            message="Enter the code from your authenticator."
+            message="Enter the code we texted to your phone."
             name="verification-code"
           />
         ),

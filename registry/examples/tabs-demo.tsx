@@ -1,6 +1,6 @@
 import { Tabs } from "@/components/ui/tabs"
 
-const tabItems = ["Overview", "Details", "Settings", "Activity", "Files"]
+const tabItems = ["Departures", "Arrivals", "Tickets", "Delays", "Saved"]
 
 export function TabsDemo() {
   return (

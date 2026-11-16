@@ -15,21 +15,23 @@ import {
 const cardImage = new URL("../assets/images/art-01.jpg", import.meta.url).href
 
 const rtlCardCopy = {
-  action: "انقر هنا",
+  action: "سجّل الآن",
   description:
-    "انطلق في رحلة عبر الزمن لاستكشاف أسرار الأهرامات الكبرى.",
+    "انطلق في رحلة عبر الزمن لاستكشاف تل أتريب في بنها، بقايا مدينة أتريب القديمة.",
+  secondaryAction: "مشاركة",
   subtitle:
-    "عنوان فرعي للبطاقة",
+    "السبت · ساعتان",
   title:
-    "عنوان البطاقة",
+    "جولة مشي في تل أتريب",
 }
 
 const ltrCardCopy = {
-  action: "Explore",
+  action: "Sign up",
   description:
-    "Journey through time as we explore the mysteries of the Great Pyramids and the Sphinx.",
-  subtitle: "Ancient Egypt",
-  title: "The Great Pyramids",
+    "Journey through time as we explore Tell Atrib in Banha, the ruins of ancient Athribis.",
+  secondaryAction: "Share",
+  subtitle: "Saturday · 2 hours",
+  title: "Tell Atrib walking tour",
 }
 
 /** Width overrides so wide horizontal cards stay readable inside a docs card. */
@@ -38,13 +40,13 @@ const horizontalScale =
 
 const sharedPropsSnippet = `const cardProps = {
   description:
-    "Journey through time as we explore the mysteries of the Great Pyramids and the Sphinx.",
+    "Journey through time as we explore Tell Atrib in Banha, the ruins of ancient Athribis.",
   imageSrc: "/assets/images/art-01.jpg",
-  primaryActionLabel: "Explore",
-  secondaryActionLabel: "Explore",
+  primaryActionLabel: "Sign up",
+  secondaryActionLabel: "Share",
   showMoreButton: true,
-  subtitle: "Ancient Egypt",
-  title: "The Great Pyramids",
+  subtitle: "Saturday · 2 hours",
+  title: "Tell Atrib walking tour",
 }`
 
 const baseCode = `import { Card } from "@/components/ui/card"
@@ -52,14 +54,14 @@ const baseCode = `import { Card } from "@/components/ui/card"
 export function CardBase() {
   return (
     <Card
-      description="Journey through time as we explore the mysteries of the Great Pyramids and the Sphinx."
+      description="Journey through time as we explore Tell Atrib in Banha, the ruins of ancient Athribis."
       imageAlt=""
       imageSrc="/assets/images/art-01.jpg"
-      primaryActionLabel="Explore"
-      secondaryActionLabel="Explore"
+      primaryActionLabel="Sign up"
+      secondaryActionLabel="Share"
       showMoreButton
-      subtitle="Ancient Egypt"
-      title="The Great Pyramids"
+      subtitle="Saturday · 2 hours"
+      title="Tell Atrib walking tour"
     />
   )
 }`
@@ -98,15 +100,15 @@ const breakpointsCode = `${sharedPropsSnippet}
 const contentSlotsCode = `<div className="flex flex-wrap items-start justify-center gap-4">
   {/* Copy only: no media, no footer. */}
   <Card
-    description="Journey through time as we explore the mysteries of the Great Pyramids and the Sphinx."
-    subtitle="Ancient Egypt"
-    title="The Great Pyramids"
+    description="Journey through time as we explore Tell Atrib in Banha, the ruins of ancient Athribis."
+    subtitle="Saturday · 2 hours"
+    title="Tell Atrib walking tour"
   />
   {/* Media with no image source falls back to the tokenized placeholder. */}
   <Card
     showImage
-    subtitle="Ancient Egypt"
-    title="The Great Pyramids"
+    subtitle="Saturday · 2 hours"
+    title="Tell Atrib walking tour"
   />
   {/* Header affordance without a footer. */}
   <Card
@@ -114,7 +116,7 @@ const contentSlotsCode = `<div className="flex flex-wrap items-start justify-cen
     imageSrc="/assets/images/art-01.jpg"
     onMoreClick={() => {}}
     showFooter={false}
-    title="The Great Pyramids"
+    title="Tell Atrib walking tour"
   />
 </div>`
 
@@ -129,20 +131,20 @@ const compositionCode = `<Card
   }
   imageAlt=""
   imageSrc="/assets/images/art-01.jpg"
-  subtitle="Ancient Egypt"
-  title="Plan review"
+  subtitle="Saturday · 2 hours"
+  title="Tour route plan"
 />`
 
 const rtlPropsSnippet = `const rtlCardProps = {
-  description: "انطلق في رحلة عبر الزمن لاستكشاف أسرار الأهرامات الكبرى.",
+  description: "انطلق في رحلة عبر الزمن لاستكشاف تل أتريب في بنها، بقايا مدينة أتريب القديمة.",
   dir: "rtl",
   imageAlt: "",
   imageSrc: "/assets/images/art-01.jpg",
-  primaryActionLabel: "انقر هنا",
-  secondaryActionLabel: "انقر هنا",
+  primaryActionLabel: "سجّل الآن",
+  secondaryActionLabel: "مشاركة",
   showMoreButton: true,
-  subtitle: "عنوان فرعي للبطاقة",
-  title: "عنوان البطاقة",
+  subtitle: "السبت · ساعتان",
+  title: "جولة مشي في تل أتريب",
 }`
 
 const matrixCode = `${sharedPropsSnippet}
@@ -267,7 +269,7 @@ function CardPreview({
       imageSrc={cardImage}
       orientation={orientation}
       primaryActionLabel={copy.action}
-      secondaryActionLabel={copy.action}
+      secondaryActionLabel={copy.secondaryAction}
       showFooter={showFooter}
       showMoreButton={showMoreButton}
       subtitle={copy.subtitle}
@@ -427,7 +429,7 @@ const cardAlternatives: DocAlternative[] = [
         imageAlt=""
         imageSrc={cardImage}
         subtitle={ltrCardCopy.subtitle}
-        title="Plan review"
+        title="Tour route plan"
       />
     ),
   },

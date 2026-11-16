@@ -8,6 +8,7 @@ import {
 } from "lucide-react"
 
 import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
+import { type ForcedState, useForcedStates } from "./shared/forced-states"
 import { type Direction } from "./shared/inspector"
 import { Button, CloseButton } from "@/components/ui/button"
 import { Spinner } from "@/components/ui/spinner"
@@ -32,7 +33,7 @@ export function ButtonBase() {
 const defaultSetCode = `<div className="flex flex-wrap items-center gap-3">
   <Button>
     <PlusIcon data-icon="inline-start" />
-    New item
+    New request
   </Button>
   <Button variant="outline">
     Continue
@@ -58,8 +59,6 @@ const variantsCode = `<div className="flex flex-wrap items-center gap-3">
   <Button variant="danger">Danger</Button>
   <Button variant="soft-danger">Soft Danger</Button>
   <Button variant="white">White</Button>
-  <Button variant="success">Success</Button>
-  <Button variant="warning">Warning</Button>
   <Button variant="link">Link</Button>
 </div>`
 
@@ -85,19 +84,12 @@ const linkButtonCode = `<div className="flex flex-wrap items-center gap-4">
   <Button inline underline variant="link">Underlined</Button>
 </div>`
 
-const closeButtonVariantsList = ["ghost", "white", "outlined"] as const
-const closeButtonSizesList = ["xs", "sm", "md", "lg"] as const
-
 const closeButtonCode = `<div className="flex flex-wrap items-center gap-4">
-  <CloseButton size="xs" />
-  <CloseButton size="sm" />
   <CloseButton />
-  <CloseButton size="lg" />
-  <CloseButton variant="outlined" />
-  <CloseButton disabled />
-  <span className="rounded-lg bg-[var(--bh-bg-inverse)] p-2">
+  <span className="inline-flex rounded-lg bg-[var(--bh-bg-inverse)] p-2">
     <CloseButton label="Dismiss banner" variant="white" />
   </span>
+  <CloseButton variant="outlined" />
 </div>`
 
 const sizesCode = `<div className="flex flex-wrap items-center gap-3">
@@ -157,13 +149,13 @@ const loadingCode = `<div className="flex flex-wrap items-center gap-3">
   </Button>
 </div>`
 
-const statesCode = `// Hover and pressed are rendered through data-state for documentation only.
-// In product code they come from real pointer interaction.
+const statesCode = `// Hover, pressed and focused are forced through data-force-state, which only
+// this documentation styles. In product code they come from the pointer and keyboard.
 <div className="flex flex-wrap items-center gap-3">
   <Button variant="secondary">Default</Button>
-  <Button data-state="hover" variant="secondary">Hover</Button>
-  <Button data-state="pressed" variant="secondary">Pressed</Button>
-  <Button data-state="focused" variant="secondary">Focused</Button>
+  <Button data-force-state="hover" variant="secondary">Hover</Button>
+  <Button data-force-state="pressed" variant="secondary">Pressed</Button>
+  <Button data-force-state="focused" variant="secondary">Focused</Button>
   <Button disabled variant="secondary">Disabled</Button>
 </div>`
 
@@ -213,11 +205,13 @@ export function ButtonPage({
   direction: Direction
   tokens: Record<string, string>
 }) {
+  useForcedStates()
+
   return (
     <ComponentDocPage
       componentId="button"
       title="Button"
-      description="The action primitive: twelve canonical semantic variants, a five-step size scale plus icon-only sizes, icon composition, loading and disabled states, link rendering through asChild, and bilingual RTL layout."
+      description="The action primitive: ten canonical semantic variants, a five-step size scale plus icon-only sizes, icon composition, loading and disabled states, link rendering through asChild, and bilingual RTL layout."
       tokens={tokens}
       base={{
         children: (
@@ -292,7 +286,7 @@ const buttonAlternatives: DocAlternative[] = [
       <div className="flex flex-wrap items-center gap-3">
         <Button data-audit-button data-variant="default" data-size="default">
           <PlusIcon data-icon="inline-start" />
-          New item
+          New request
         </Button>
         <Button
           data-audit-button
@@ -329,7 +323,7 @@ const buttonAlternatives: DocAlternative[] = [
     id: "variants",
     title: "Variants",
     description:
-      "Twelve canonical variants. Success, warning, and link are first-class treatments; the deprecated destructive aliases are accepted for compatibility but are not duplicated here.",
+      "Ten canonical variants, matching the Figma Button styles plus Link. The deprecated destructive aliases are accepted for compatibility but are not duplicated here.",
     code: variantsCode,
     children: (
       <div className="flex flex-wrap items-center gap-3">
@@ -405,33 +399,12 @@ const buttonAlternatives: DocAlternative[] = [
       "The Figma Close Button: a round, icon-only dismiss control. `size` xs, sm, md (default) and lg are 16, 20, 24 and 32 pixels with 12, 16, 20 and 24 pixel icons. `variant` ghost (default) sits on neutral surfaces, white on colored or dark ones, and outlined adds a secondary fill and a subtle edge. `label` sets the accessible name, which defaults to Close.",
     code: closeButtonCode,
     children: (
-      <div className="grid gap-4">
-        {closeButtonVariantsList.map((variant) => (
-          <div
-            key={variant}
-            className={
-              variant === "white"
-                ? "flex flex-wrap items-center gap-4 rounded-[var(--bh-radius-lg-8)] bg-[var(--bh-bg-inverse)] px-[var(--bh-space-md-8)] py-[var(--bh-space-xs-4)]"
-                : "flex flex-wrap items-center gap-4"
-            }
-          >
-            {closeButtonSizesList.map((size) => (
-              <CloseButton
-                data-audit-close-button
-                key={size}
-                label={`Close ${variant} ${size}`}
-                size={size}
-                variant={variant}
-              />
-            ))}
-            <CloseButton
-              data-audit-close-button
-              disabled
-              label={`Close ${variant} disabled`}
-              variant={variant}
-            />
-          </div>
-        ))}
+      <div className="flex flex-wrap items-center gap-4">
+        <CloseButton />
+        <span className="inline-flex rounded-[var(--bh-radius-lg-8)] bg-[var(--bh-bg-inverse)] p-[var(--bh-space-md-8)]">
+          <CloseButton label="Dismiss banner" variant="white" />
+        </span>
+        <CloseButton variant="outlined" />
       </div>
     ),
   },
@@ -723,11 +696,12 @@ function ButtonStatePreview({
   state: ButtonState
 }) {
   const isDisabled = state.id === "disabled"
-  const stateAttr = state.id === "default" ? undefined : state.id
+  const forcedState: ForcedState | undefined =
+    state.id === "hover" || state.id === "pressed" || state.id === "focused" ? state.id : undefined
 
   return (
     <Button
-      data-state={stateAttr}
+      data-force-state={forcedState}
       disabled={isDisabled}
       variant={variant.id}
       size="default"

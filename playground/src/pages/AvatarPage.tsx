@@ -1,5 +1,6 @@
 import { MailIcon, PlusIcon } from "lucide-react"
 
+import { portraits } from "../lib/portraits"
 import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
 import {
   Avatar,
@@ -21,7 +22,8 @@ import {
   type AvatarStatusId,
 } from "./shared/specs"
 
-const avatarUrl = new URL("../assets/avatars/avatar-01.jpg", import.meta.url).href
+const avatarUrl = portraits[0]
+const groupPortraits = portraits.slice(0, 7)
 
 const statusSamples: {
   status: AvatarStatusId
@@ -61,7 +63,7 @@ const baseCode = `import { Avatar, AvatarFallback, AvatarImage } from "@/compone
 export function AvatarBase() {
   return (
     <Avatar>
-      <AvatarImage src={avatarUrl} alt="Profile portrait" />
+      <AvatarImage src={avatarUrl} alt="Ahmed Galal" />
       <AvatarFallback>AG</AvatarFallback>
     </Avatar>
   )
@@ -69,7 +71,7 @@ export function AvatarBase() {
 
 const coreFormsCode = `<div className="flex flex-wrap items-center gap-4">
   <Avatar size="4xl">
-    <AvatarImage src={avatarUrl} alt="Profile portrait" />
+    <AvatarImage src={avatarUrl} alt="Ahmed Galal" />
     <AvatarFallback>AG</AvatarFallback>
   </Avatar>
   <Avatar size="4xl">
@@ -79,7 +81,7 @@ const coreFormsCode = `<div className="flex flex-wrap items-center gap-4">
     <AvatarIcon />
   </Avatar>
   <Avatar shape="rounded" size="4xl">
-    <AvatarImage src={avatarUrl} alt="Profile portrait" />
+    <AvatarImage src={avatarUrl} alt="Ahmed Galal" />
     <AvatarFallback>AG</AvatarFallback>
   </Avatar>
   <Avatar shape="rounded" size="4xl">
@@ -96,7 +98,7 @@ const statusCode = `<div className="flex flex-wrap items-center gap-5">
     <AvatarStatus status="offline" />
   </Avatar>
   <Avatar size="2xl">
-    <AvatarImage src={avatarUrl} alt="Profile portrait" />
+    <AvatarImage src={avatarUrl} alt="Ahmed Galal" />
     <AvatarStatus status="available" />
   </Avatar>
   <Avatar size="2xl">
@@ -116,7 +118,7 @@ const statusCode = `<div className="flex flex-wrap items-center gap-5">
 const actionsCode = `<div className="flex flex-wrap items-center gap-5">
   {["custom", "edit", "verified", "remove"].map((action) => (
     <Avatar key={action} size="2xl">
-      <AvatarImage src={avatarUrl} alt="Profile portrait" />
+      <AvatarImage src={avatarUrl} alt="Ahmed Galal" />
       <AvatarFallback>AG</AvatarFallback>
       <AvatarAction type={action} />
     </Avatar>
@@ -165,9 +167,9 @@ const actionMatrixCode = `<div className="grid grid-cols-[repeat(4,minmax(32px,1
 
 const groupCode = `<div className="flex items-center gap-3">
   <AvatarGroup>
-    {Array.from({ length: 7 }).map((_, index) => (
-      <Avatar key={index} size="md">
-        <AvatarImage src={avatarUrl} alt="" />
+    {portraits.slice(0, 7).map((src) => (
+      <Avatar key={src} size="md">
+        <AvatarImage src={src} alt="" />
         <AvatarFallback>AG</AvatarFallback>
       </Avatar>
     ))}
@@ -184,16 +186,16 @@ const groupCode = `<div className="flex items-center gap-3">
 
 const identityCode = `<div className="flex min-w-0 items-center gap-3">
   <Avatar size="xl">
-    <AvatarImage src={avatarUrl} alt="John Doe" />
-    <AvatarFallback>JD</AvatarFallback>
+    <AvatarImage src={avatarUrl} alt="Ahmed Galal" />
+    <AvatarFallback>AG</AvatarFallback>
     <AvatarStatus status="available" />
   </Avatar>
   <div className="min-w-0">
     <p className="truncate text-base font-semibold text-[var(--bh-content-default)]">
-      John Doe
+      Ahmed Galal
     </p>
     <p className="truncate text-sm text-[var(--bh-content-subtle)]">
-      johndoe@example.com
+      ahmed@ahmedgalal.com
     </p>
   </div>
 </div>`
@@ -201,15 +203,17 @@ const identityCode = `<div className="flex min-w-0 items-center gap-3">
 const triggerCode = `<div className="flex flex-wrap items-center gap-3">
   <Button variant="outline">
     <Avatar size="sm">
+      <AvatarImage src={portraits[0]} alt="" />
       <AvatarFallback>AG</AvatarFallback>
     </Avatar>
     Account
   </Button>
-  <Button variant="secondary">
+  <Button variant="outline">
     <MailIcon data-icon="inline-start" />
     Message
     <Avatar size="sm">
-      <AvatarFallback>ER</AvatarFallback>
+      <AvatarImage src={portraits[1]} alt="" />
+      <AvatarFallback>MH</AvatarFallback>
       <AvatarStatus status="available" />
     </Avatar>
   </Button>
@@ -227,13 +231,14 @@ const rtlCode = `<div dir="rtl" className="grid gap-5">
         أحمد جلال
       </p>
       <p className="truncate text-sm text-[var(--bh-content-subtle)]">
-        نظام التصميم
+        مصمم منتجات
       </p>
     </div>
   </div>
   <AvatarGroup>
-    {Array.from({ length: 4 }).map((_, index) => (
-      <Avatar key={index} size="md">
+    {portraits.slice(0, 4).map((src) => (
+      <Avatar key={src} size="md">
+        <AvatarImage src={src} alt="" />
         <AvatarFallback>أج</AvatarFallback>
       </Avatar>
     ))}
@@ -253,7 +258,7 @@ export function AvatarPage({ tokens }: { tokens: Record<string, string> }) {
       base={{
         children: (
           <Avatar data-audit-avatar>
-            <AvatarImage src={avatarUrl} alt="Profile portrait" />
+            <AvatarImage src={avatarUrl} alt="Ahmed Galal" />
             <AvatarFallback>AG</AvatarFallback>
           </Avatar>
         ),
@@ -336,7 +341,7 @@ function SizePreview({
 function AvatarActionPreview({ action }: { action: AvatarActionId }) {
   return (
     <Avatar data-audit-avatar size="2xl">
-      <AvatarImage src={avatarUrl} alt="Profile portrait" />
+      <AvatarImage src={avatarUrl} alt="Ahmed Galal" />
       <AvatarFallback>AG</AvatarFallback>
       <AvatarAction type={action} />
     </Avatar>
@@ -353,8 +358,8 @@ function IdentityRow({
   return (
     <div className="flex min-w-0 items-center gap-3">
       <Avatar size={size}>
-        <AvatarImage src={avatarUrl} alt="John Doe" />
-        <AvatarFallback>JD</AvatarFallback>
+        <AvatarImage src={avatarUrl} alt="Ahmed Galal" />
+        <AvatarFallback>AG</AvatarFallback>
         <AvatarStatus status="available" />
       </Avatar>
       <div className="min-w-0">
@@ -365,7 +370,7 @@ function IdentityRow({
               : "truncate text-base font-semibold text-[var(--bh-content-default)]"
           }
         >
-          John Doe
+          Ahmed Galal
         </p>
         <p
           className={
@@ -374,7 +379,7 @@ function IdentityRow({
               : "truncate text-sm text-[var(--bh-content-subtle)]"
           }
         >
-          johndoe@example.com
+          ahmed@ahmedgalal.com
         </p>
       </div>
     </div>
@@ -391,7 +396,7 @@ const avatarAlternatives: DocAlternative[] = [
     children: (
       <div className="flex flex-wrap items-center gap-4">
         <Avatar data-audit-avatar size="4xl">
-          <AvatarImage src={avatarUrl} alt="Profile portrait" />
+          <AvatarImage src={avatarUrl} alt="Ahmed Galal" />
           <AvatarFallback>AG</AvatarFallback>
         </Avatar>
         <Avatar data-audit-avatar size="4xl">
@@ -401,7 +406,7 @@ const avatarAlternatives: DocAlternative[] = [
           <AvatarIcon />
         </Avatar>
         <Avatar data-audit-avatar shape="rounded" size="4xl">
-          <AvatarImage src={avatarUrl} alt="Profile portrait" />
+          <AvatarImage src={avatarUrl} alt="Ahmed Galal" />
           <AvatarFallback>AG</AvatarFallback>
         </Avatar>
         <Avatar data-audit-avatar shape="rounded" size="4xl">
@@ -426,7 +431,7 @@ const avatarAlternatives: DocAlternative[] = [
             {sample.showIcon ? (
               <AvatarIcon />
             ) : sample.status === "available" ? (
-              <AvatarImage src={avatarUrl} alt="Profile portrait" />
+              <AvatarImage src={avatarUrl} alt="Ahmed Galal" />
             ) : (
               <AvatarFallback>{sample.fallback}</AvatarFallback>
             )}
@@ -517,9 +522,9 @@ const avatarAlternatives: DocAlternative[] = [
     children: (
       <div className="flex items-center gap-3">
         <AvatarGroup>
-          {Array.from({ length: 7 }).map((_, index) => (
-            <Avatar key={index} size="md">
-              <AvatarImage src={avatarUrl} alt="" />
+          {groupPortraits.map((src) => (
+            <Avatar key={src} size="md">
+              <AvatarImage src={src} alt="" />
               <AvatarFallback>AG</AvatarFallback>
             </Avatar>
           ))}
@@ -558,15 +563,17 @@ const avatarAlternatives: DocAlternative[] = [
       <div className="flex flex-wrap items-center gap-3">
         <Button variant="outline">
           <Avatar size="sm">
+            <AvatarImage src={portraits[0]} alt="" />
             <AvatarFallback>AG</AvatarFallback>
           </Avatar>
           Account
         </Button>
-        <Button variant="secondary">
+        <Button variant="outline">
           <MailIcon data-icon="inline-start" />
           Message
           <Avatar size="sm">
-            <AvatarFallback>ER</AvatarFallback>
+            <AvatarImage src={portraits[1]} alt="" />
+            <AvatarFallback>MH</AvatarFallback>
             <AvatarStatus status="available" />
           </Avatar>
         </Button>
@@ -592,7 +599,7 @@ const avatarAlternatives: DocAlternative[] = [
               أحمد جلال
             </p>
             <p className="truncate text-sm text-[var(--bh-content-subtle)]">
-              نظام التصميم
+              مصمم منتجات
             </p>
           </div>
         </div>
@@ -602,12 +609,13 @@ const avatarAlternatives: DocAlternative[] = [
             <AvatarAction type="edit" />
           </Avatar>
           <Avatar data-audit-avatar size="2xl">
-            <AvatarFallback>نع</AvatarFallback>
+            <AvatarFallback>نف</AvatarFallback>
             <AvatarStatus status="busy" />
           </Avatar>
           <AvatarGroup>
-            {Array.from({ length: 4 }).map((_, index) => (
-              <Avatar key={index} size="md">
+            {portraits.slice(0, 4).map((src) => (
+              <Avatar key={src} size="md">
+                <AvatarImage src={src} alt="" />
                 <AvatarFallback>أج</AvatarFallback>
               </Avatar>
             ))}

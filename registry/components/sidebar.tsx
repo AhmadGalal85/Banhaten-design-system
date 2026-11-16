@@ -444,7 +444,7 @@ function SidebarHeaderWorkspaceSwitch({
   className,
   collapseAction,
   image,
-  label = "Acme Inc",
+  label = "Atrib Labs",
   onSearchClick,
   onWorkspaceClick,
   searchAction,

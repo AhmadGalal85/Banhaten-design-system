@@ -56,14 +56,14 @@ const ratiosCode = `const ratios = [
 const mediaCode = `<div className="grid w-full gap-4 sm:grid-cols-2">
   <AspectRatio ratio={16 / 9}>
     <img
-      alt="Framed artwork cropped to a 16:9 media slot"
+      alt="Banha University art show painting, cropped to 16:9"
       className="size-full object-cover"
       src={artImageUrl}
     />
   </AspectRatio>
   <AspectRatio ratio={1}>
     <img
-      alt="The same artwork cropped to a square media slot"
+      alt="The same painting, cropped to a square"
       className="size-full object-cover"
       src={artImageUrl}
     />
@@ -83,19 +83,19 @@ const placeholderCode = `<div className="grid w-full gap-4 sm:grid-cols-2">
 const overlayCode = `<div className="w-full max-w-xl">
   <AspectRatio ratio={16 / 9}>
     <img
-      alt="Product screenshot"
+      alt="Painting of an old stone city at dusk"
       className="size-full object-cover"
       src={artImageUrl}
     />
     <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-[var(--bh-space-3xl-16)] bg-[var(--bh-bg-backdrop)] p-[var(--bh-space-3xl-16)] text-[var(--bh-content-inverse)]">
-      <span className="text-sm font-semibold">Release 2050.3</span>
-      <span className="text-xs">Mar 15. 2050</span>
+      <span className="text-sm font-semibold">Banha University art show</span>
+      <span className="text-xs">Nov 26, 2026</span>
     </div>
   </AspectRatio>
 </div>`
 
 const gridCode = `<div className="grid w-full gap-4 sm:grid-cols-3">
-  {["Overview", "Metrics", "Logs"].map((title) => (
+  {["Postcard", "A3 print", "Framed print"].map((title) => (
     <article
       key={title}
       className="min-w-0 overflow-hidden rounded-md border border-border bg-background"
@@ -115,14 +115,14 @@ const gridCode = `<div className="grid w-full gap-4 sm:grid-cols-3">
 const rtlCode = `<div dir="rtl" className="grid w-full gap-4 sm:grid-cols-2">
   <AspectRatio ratio={16 / 9}>
     <img
-      alt="عمل فني بنسبة ١٦:٩"
+      alt="لوحة من معرض جامعة بنها بنسبة ١٦:٩"
       className="size-full object-cover"
       src={artImageUrl}
     />
   </AspectRatio>
   <AspectRatio ratio={16 / 9}>
     <div className="flex size-full items-center justify-center text-[var(--bh-content-subtle)]">
-      معاينة الوسائط
+      معاينة اللوحة
     </div>
   </AspectRatio>
 </div>`
@@ -181,14 +181,14 @@ const aspectRatioAlternatives: DocAlternative[] = [
       <div className="grid w-full gap-4 sm:grid-cols-2">
         <AspectRatio ratio={16 / 9}>
           <img
-            alt="Framed artwork cropped to a 16:9 media slot"
+            alt="Banha University art show painting, cropped to 16:9"
             className="size-full object-cover"
             src={artImageUrl}
           />
         </AspectRatio>
         <AspectRatio ratio={1}>
           <img
-            alt="The same artwork cropped to a square media slot"
+            alt="The same painting, cropped to a square"
             className="size-full object-cover"
             src={artImageUrl}
           />
@@ -224,13 +224,13 @@ const aspectRatioAlternatives: DocAlternative[] = [
       <div className="w-full max-w-xl">
         <AspectRatio ratio={16 / 9}>
           <img
-            alt="Product screenshot"
+            alt="Painting of an old stone city at dusk"
             className="size-full object-cover"
             src={artImageUrl}
           />
           <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-[var(--bh-space-3xl-16)] bg-[var(--bh-bg-backdrop)] p-[var(--bh-space-3xl-16)] text-[var(--bh-content-inverse)]">
-            <span className="text-sm font-semibold">Release 2050.3</span>
-            <span className="text-xs">Mar 15. 2050</span>
+            <span className="text-sm font-semibold">Banha University art show</span>
+            <span className="text-xs">Nov 26, 2026</span>
           </div>
         </AspectRatio>
       </div>
@@ -244,7 +244,7 @@ const aspectRatioAlternatives: DocAlternative[] = [
     code: gridCode,
     children: (
       <div className="grid w-full gap-4 sm:grid-cols-3">
-        {["Overview", "Metrics", "Logs"].map((title) => (
+        {["Postcard", "A3 print", "Framed print"].map((title) => (
           <article
             key={title}
             className="min-w-0 overflow-hidden rounded-md border border-border bg-background"
@@ -272,14 +272,14 @@ const aspectRatioAlternatives: DocAlternative[] = [
       <div dir="rtl" className="grid w-full gap-4 sm:grid-cols-2">
         <AspectRatio ratio={16 / 9}>
           <img
-            alt="عمل فني بنسبة ١٦:٩"
+            alt="لوحة من معرض جامعة بنها بنسبة ١٦:٩"
             className="size-full object-cover"
             src={artImageUrl}
           />
         </AspectRatio>
         <AspectRatio ratio={16 / 9}>
           <div className="flex size-full items-center justify-center text-[var(--bh-content-subtle)]">
-            معاينة الوسائط
+            معاينة اللوحة
           </div>
         </AspectRatio>
       </div>

@@ -233,7 +233,7 @@ describe("ApprovalCommand", () => {
     render(
       <ApprovalCommand
         command="pnpm build"
-        cwd="~/acme"
+        cwd="~/atrib-labs"
         onApprove={onApprove}
         onReject={onReject}
       />
@@ -241,7 +241,7 @@ describe("ApprovalCommand", () => {
 
     expect(screen.getByText("Run this command?")).toBeInTheDocument()
     expect(screen.getByText("pnpm build")).toBeInTheDocument()
-    expect(screen.getByText("~/acme")).toBeInTheDocument()
+    expect(screen.getByText("~/atrib-labs")).toBeInTheDocument()
     fireEvent.click(screen.getByRole("button", { name: /Run/ }))
     fireEvent.click(screen.getByRole("button", { name: "Skip" }))
     expect(onApprove).toHaveBeenCalledWith()

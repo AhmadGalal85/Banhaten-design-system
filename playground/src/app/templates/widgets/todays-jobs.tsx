@@ -4,20 +4,18 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
-import avatar1 from "../../../../../registry/assets/avatars/avatar-03.jpg"
-import avatar2 from "../../../../../registry/assets/avatars/avatar-04.jpg"
-import avatar3 from "../../../../../registry/assets/avatars/avatar-05.jpg"
+import { castPortrait } from "../../../lib/portraits"
 import { WidgetCard } from "./shared"
 import "./todays-jobs.css"
 
 type JobStatus = "In progress" | "Scheduled" | "Completed"
 const statuses: JobStatus[] = ["In progress", "Scheduled", "Completed"]
 const initialJobs = [
-  { id: "JOB-2451", vehicle: "2020 Mazda CX-5", time: "13:00–14:00", service: "Full-front PPF", technician: "Sara Miller", avatar: avatar1, bay: "Bay 1", status: "In progress" as JobStatus },
-  { id: "JOB-2452", vehicle: "2024 Chevrolet Corvette", time: "13:15–14:00", service: "Ceramic window tint", technician: "Alex Rivera", avatar: avatar2, bay: "Bay 2", status: "In progress" as JobStatus },
-  { id: "JOB-2453", vehicle: "2022 Subaru WRX", time: "13:00–15:00", service: "Full-color change wrap", technician: "Jordan Lee", avatar: avatar3, bay: "Bay 3", status: "In progress" as JobStatus },
-  { id: "JOB-2454", vehicle: "2023 Porsche Macan", time: "15:00–16:00", service: "Ceramic coating", technician: "Sara Miller", avatar: avatar1, bay: "Bay 1", status: "Scheduled" as JobStatus },
-]
+  { id: "JOB-2451", vehicle: "Nile Shipping tracker", time: "13:00–14:00", service: "Usability test", technician: "Salma Nabil", bay: "Atrib room", status: "In progress" as JobStatus },
+  { id: "JOB-2452", vehicle: "Qalyubia Fresh app", time: "13:15–14:00", service: "Client demo", technician: "Wesam Tarek", bay: "Nile room", status: "In progress" as JobStatus },
+  { id: "JOB-2453", vehicle: "Atrib Clinics booking", time: "13:00–15:00", service: "Front-end build", technician: "Malek Adel", bay: "Qanater room", status: "In progress" as JobStatus },
+  { id: "JOB-2454", vehicle: "Farid Nada Pharmacy chat", time: "15:00–16:00", service: "Analytics review", technician: "Salma Nabil", bay: "Atrib room", status: "Scheduled" as JobStatus },
+].map((job) => ({ ...job, avatar: castPortrait(job.technician) }))
 
 export function TodaysJobsWidget() {
   const [jobs, setJobs] = React.useState(initialJobs)
@@ -51,7 +49,7 @@ export function TodaysJobsWidget() {
           </Button>
           <div id={`${detailPrefix}-${job.id}`} hidden={selected !== job.id} className="bh-business__panel">
             <div className="bh-widget__row"><strong>{job.id}</strong><Badge color="neutral" badgeStyle="outline">{job.status}</Badge></div>
-            <dl className="bh-business__facts"><div><dt>Technician</dt><dd>{job.technician}</dd></div><div><dt>Workspace</dt><dd>{job.bay}</dd></div><div><dt>Service</dt><dd>{job.service}</dd></div></dl>
+            <dl className="bh-business__facts"><div><dt>Teammate</dt><dd>{job.technician}</dd></div><div><dt>Room</dt><dd>{job.bay}</dd></div><div><dt>Service</dt><dd>{job.service}</dd></div></dl>
             {job.status !== "Completed" && <Button size="sm" onClick={() => updateStatus(job.id, job.status === "Scheduled" ? "In progress" : "Completed")}>{job.status === "Scheduled" ? "Start job" : "Mark complete"}</Button>}
           </div>
         </li>)}
@@ -59,6 +57,6 @@ export function TodaysJobsWidget() {
       {visibleJobs.length === 0 && <div className="bh-business__empty"><CheckCircle2Icon aria-hidden="true" /><strong>{filter === "Completed" ? "No completed jobs yet" : `No ${filter.toLowerCase()} jobs`}</strong><p className="bh-widget__muted">{filter === "Completed" ? "Finished work will appear here." : "View all to see the rest of today’s work."}</p></div>}
       {notice && <p className="bh-business__notice" role="status">{notice}</p>}
     </div>
-    <footer className="bh-business__footnote">Sep 8 · {jobs.length} jobs today · Sample schedule</footer>
+    <footer className="bh-business__footnote">Nov 16 · {jobs.length} jobs today · Sample schedule</footer>
   </WidgetCard>
 }

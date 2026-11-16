@@ -12,30 +12,30 @@ import {
 const uploadFiles: FileUploadFile[] = [
   {
     id: "uploaded-a",
-    name: "file-name.pdf",
-    sizeLabel: "32mb",
-    versionLabel: "v1.2.2",
+    name: "Clinic brief.pdf",
+    sizeLabel: "2.4 MB",
+    versionLabel: "v3",
     status: "uploaded",
   },
   {
     id: "uploaded-b",
-    name: "file-name.pdf",
-    sizeLabel: "32mb",
-    versionLabel: "v1.2.2",
+    name: "Booking flow.pdf",
+    sizeLabel: "1.1 MB",
+    versionLabel: "v2",
     status: "uploaded",
   },
   {
     id: "uploading",
-    name: "file-name.pdf",
-    sizeLabel: "32mb",
-    versionLabel: "v1.2.2",
+    name: "Floor plan.pdf",
+    sizeLabel: "5.6 MB",
+    versionLabel: "v1",
     status: "uploading",
   },
   {
     id: "error",
-    name: "file-name.pdf",
-    sizeLabel: "32mb",
-    versionLabel: "v1.2.2",
+    name: "Price list.pdf",
+    sizeLabel: "860 KB",
+    versionLabel: "v4",
     status: "error",
     errorLabel: "Upload failed",
   },
@@ -44,18 +44,25 @@ const uploadFiles: FileUploadFile[] = [
 const progressFiles: FileUploadFile[] = [
   {
     id: "progress",
-    name: "file-name.pdf",
+    name: "Clinic photo.jpg",
     progress: 40,
-    sizeLabel: "32 KB",
+    sizeLabel: "3.2 MB",
     status: "uploading-progress",
   },
 ]
 
 const smallUploadFiles: FileUploadFile[] = uploadFiles.map((file) => ({
   ...file,
-  sizeLabel: "32 KB",
   versionLabel: undefined,
 }))
+
+// The same four clinic files with Arabic names and Arabic size units.
+const rtlFileCopy: Record<string, Pick<FileUploadFile, "name" | "sizeLabel">> = {
+  "uploaded-a": { name: "ملخص العيادة.pdf", sizeLabel: "2.4 ميجابايت" },
+  "uploaded-b": { name: "مسار الحجز.pdf", sizeLabel: "1.1 ميجابايت" },
+  uploading: { name: "مخطط الطابق.pdf", sizeLabel: "5.6 ميجابايت" },
+  error: { name: "قائمة الأسعار.pdf", sizeLabel: "860 كيلوبايت" },
+}
 
 function getFileUploadDemoCopy(rtl: boolean) {
   return rtl
@@ -69,7 +76,7 @@ function getFileUploadDemoCopy(rtl: boolean) {
           "قم بإسقاط ملفاتك هنا، أو",
         removeLabel: "إزالة الملف",
         retryLabel:
-          "زر الرابط",
+          "حاول مرة أخرى",
         title:
           "قم بسحب وإسقاط ملفاتك",
       }
@@ -79,11 +86,11 @@ function getFileUploadDemoCopy(rtl: boolean) {
 function getRtlFiles(files: FileUploadFile[]) {
   return files.map((file) => ({
     ...file,
+    ...rtlFileCopy[file.id],
     errorLabel:
       file.status === "error"
         ? "فشل التحميل"
         : file.errorLabel,
-    name: "اسم الملف.pdf",
     uploadedLabel:
       file.status === "uploaded"
         ? "تم التحميل"
@@ -102,24 +109,23 @@ export function FileUploadBase() {
 }`
 
 const queueCode = `const uploadFiles: FileUploadFile[] = [
-  { id: "uploaded-a", name: "file-name.pdf", sizeLabel: "32mb", versionLabel: "v1.2.2", status: "uploaded" },
-  { id: "uploaded-b", name: "file-name.pdf", sizeLabel: "32mb", versionLabel: "v1.2.2", status: "uploaded" },
-  { id: "uploading", name: "file-name.pdf", sizeLabel: "32mb", versionLabel: "v1.2.2", status: "uploading" },
-  { id: "error", name: "file-name.pdf", sizeLabel: "32mb", versionLabel: "v1.2.2", status: "error", errorLabel: "Upload failed" },
+  { id: "uploaded-a", name: "Clinic brief.pdf", sizeLabel: "2.4 MB", versionLabel: "v3", status: "uploaded" },
+  { id: "uploaded-b", name: "Booking flow.pdf", sizeLabel: "1.1 MB", versionLabel: "v2", status: "uploaded" },
+  { id: "uploading", name: "Floor plan.pdf", sizeLabel: "5.6 MB", versionLabel: "v1", status: "uploading" },
+  { id: "error", name: "Price list.pdf", sizeLabel: "860 KB", versionLabel: "v4", status: "error", errorLabel: "Upload failed" },
 ]
 
 <FileUpload files={uploadFiles} multiple />`
 
 const compactCode = `const smallUploadFiles = uploadFiles.map((file) => ({
   ...file,
-  sizeLabel: "32 KB",
   versionLabel: undefined,
 }))
 
 <FileUpload files={smallUploadFiles} size="sm" />`
 
 const progressCode = `const progressFiles: FileUploadFile[] = [
-  { id: "progress", name: "file-name.pdf", progress: 40, sizeLabel: "32 KB", status: "uploading-progress" },
+  { id: "progress", name: "Clinic photo.jpg", progress: 40, sizeLabel: "3.2 MB", status: "uploading-progress" },
 ]
 
 <FileUpload files={progressFiles} />`
@@ -137,7 +143,7 @@ const rtlCode = `const rtlCopy = {
   moreLabel: "إجراءات أكثر",
   prompt: "قم بإسقاط ملفاتك هنا، أو",
   removeLabel: "إزالة الملف",
-  retryLabel: "زر الرابط",
+  retryLabel: "حاول مرة أخرى",
   title: "قم بسحب وإسقاط ملفاتك",
 }
 

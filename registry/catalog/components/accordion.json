@@ -113,6 +113,6 @@
     "--bh-text-body-sm-regular-font-size",
     "--bh-text-body-sm-regular-line-height",
     "--elevation-accordion-item",
-    "--elevation-button-focus"
+    "--elevation-component-focus-stroke"
   ]
 }

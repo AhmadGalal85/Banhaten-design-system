@@ -16,7 +16,7 @@ vi.mock("@/components/ui/echart", () => ({
       return onReady?.(chart as never, theme)
     }, [onReady])
     return <div role="figure" aria-label={label} data-option={JSON.stringify(option(theme))}>
-      <button type="button" onClick={() => handlers.current.click?.({ name: "Datawell" })}>Select Datawell in chart</button>
+      <button type="button" onClick={() => handlers.current.click?.({ name: "Delta Express" })}>Select Delta Express in chart</button>
     </div>
   },
 }))
@@ -67,8 +67,8 @@ describe("Chart blocks", () => {
   })
 
   it.each([
-    ["market-share", "Skyline", "$27B", "27%"],
-    ["budget", "Payroll", "$920,000", "46%"],
+    ["market-share", "Nile Shipping", "EGP 27B", "27%"],
+    ["budget", "Payroll", "EGP 920,000", "46%"],
     ["cache-tiers", "L1 Memory", "610/1,000", "61%"],
   ] as const)("shows each %s list share as a Badge next to its amount", (block, name, amount, share) => {
     const { container } = render(<ChartBlock block={block} />)
@@ -79,22 +79,22 @@ describe("Chart blocks", () => {
 
   it("synchronizes pointer and keyboard-accessible legend selection without changing share amounts", () => {
     render(<ChartBlock block="market-share" />)
-    const skyline = screen.getByRole("button", { name: /Skyline/ })
-    const datawell = screen.getByRole("button", { name: /^Datawell/ })
-    fireEvent.click(skyline)
-    expect(skyline).toHaveAttribute("aria-pressed", "true")
+    const nileShipping = screen.getByRole("button", { name: /Nile Shipping/ })
+    const deltaExpress = screen.getByRole("button", { name: /^Delta Express/ })
+    fireEvent.click(nileShipping)
+    expect(nileShipping).toHaveAttribute("aria-pressed", "true")
     let slices = chartOption("Market Share").series[0].data
-    expect(slices.find((slice: { name: string }) => slice.name === "Skyline")).toMatchObject({ value: 27, selected: true })
+    expect(slices.find((slice: { name: string }) => slice.name === "Nile Shipping")).toMatchObject({ value: 27, selected: true })
     expect(slices.reduce((sum: number, slice: { value: number }) => sum + slice.value, 0)).toBe(100)
 
-    fireEvent.click(within(screen.getByRole("figure", { name: "Market Share" })).getByRole("button", { name: "Select Datawell in chart" }))
-    expect(skyline).toHaveAttribute("aria-pressed", "false")
-    expect(datawell).toHaveAttribute("aria-pressed", "true")
+    fireEvent.click(within(screen.getByRole("figure", { name: "Market Share" })).getByRole("button", { name: "Select Delta Express in chart" }))
+    expect(nileShipping).toHaveAttribute("aria-pressed", "false")
+    expect(deltaExpress).toHaveAttribute("aria-pressed", "true")
     slices = chartOption("Market Share").series[0].data
-    expect(slices.find((slice: { name: string }) => slice.name === "Datawell")).toMatchObject({ value: 21, selected: true })
+    expect(slices.find((slice: { name: string }) => slice.name === "Delta Express")).toMatchObject({ value: 21, selected: true })
 
-    fireEvent.click(datawell)
-    expect(datawell).toHaveAttribute("aria-pressed", "false")
+    fireEvent.click(deltaExpress)
+    expect(deltaExpress).toHaveAttribute("aria-pressed", "false")
     expect(chartOption("Market Share").series[0].data.every((slice: { selected: boolean; itemStyle: { opacity: number } }) => !slice.selected && slice.itemStyle.opacity === 1)).toBe(true)
   })
 })

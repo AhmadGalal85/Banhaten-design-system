@@ -17,7 +17,7 @@
     "registry/styles",
     "registry/utils",
     "registry/assets/activity-feed-avatar.png",
-    "registry/assets/avatars/avatar-01.jpg",
+    "registry/assets/avatars",
     "registry/assets/images/art-01.jpg",
     "registry.json",
     "tokens/banhaten.tokens.json",

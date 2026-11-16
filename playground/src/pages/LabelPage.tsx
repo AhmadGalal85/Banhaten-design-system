@@ -124,7 +124,7 @@ export function LabelPage() {
             required={selection.marker === "required"}
             tone={selection.tone as "default" | "subtle" | "danger"}
           >
-            Label
+            Full name
           </Label>
         ),
       }}

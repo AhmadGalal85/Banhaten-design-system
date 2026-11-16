@@ -8,6 +8,7 @@ import {
   type ActivityFeedItemProps,
 } from "@/components/ui/expanded/ActivityFeed"
 
+import { castPortrait } from "../../../lib/portraits"
 import type { DemoDirection } from "../types"
 
 const copy = {
@@ -22,34 +23,34 @@ const copy = {
     title: "Activity",
     events: {
       comment: {
-        actor: "Sara Nabil",
+        actor: "Salma Nabil",
         action: "commented on",
-        caption: "Can we move the pricing review to Thursday? Finance is out until then.",
-        target: "Q4 launch plan",
+        caption: "Koshary from Farid Nada Street again? I'm in, but let's leave by 1:30.",
+        target: "Team lunch poll",
         time: "12 minutes ago",
       },
       invite: {
-        actor: "Omar Hassan",
+        actor: "Naguib Fawzy",
         action: "invited you to",
-        target: "Design System workspace",
+        target: "Al-Qanater team outing",
         time: "2 hours ago",
       },
       merge: {
-        actor: "Lina Farouk",
-        action: "merged",
-        target: "Fix table header contrast",
+        actor: "Zeina Farouk",
+        action: "published",
+        target: "Qalyubia Fresh launch post",
         time: "5 hours ago",
       },
       upload: {
-        actor: "Karim Adel",
+        actor: "Malek Adel",
         action: "uploaded 3 files to",
-        target: "Brand assets",
+        target: "Atrib Clinics app",
         time: "Yesterday, 6:40 PM",
       },
       assign: {
-        actor: "Mona Sayed",
+        actor: "Laila Mansour",
         action: "assigned you to",
-        target: "Onboarding checklist",
+        target: "Coptic Christmas rota",
         time: "Yesterday, 11:15 AM",
       },
     },
@@ -65,34 +66,34 @@ const copy = {
     title: "النشاط",
     events: {
       comment: {
-        actor: "سارة نبيل",
+        actor: "سلمى نبيل",
         action: "علقت على",
-        caption: "هل يمكننا نقل مراجعة الأسعار إلى الخميس؟ الفريق المالي غائب حتى ذلك الحين.",
-        target: "خطة إطلاق الربع الرابع",
+        caption: "كشري من شارع فريد ندا مرة أخرى؟ موافقة، لكن لنخرج قبل 1:30.",
+        target: "تصويت غداء الفريق",
         time: "قبل 12 دقيقة",
       },
       invite: {
-        actor: "عمر حسن",
+        actor: "نجيب فوزي",
         action: "دعاك إلى",
-        target: "مساحة نظام التصميم",
+        target: "رحلة الفريق إلى القناطر",
         time: "قبل ساعتين",
       },
       merge: {
-        actor: "لينا فاروق",
-        action: "دمجت",
-        target: "إصلاح تباين رأس الجدول",
+        actor: "زينة فاروق",
+        action: "نشرت",
+        target: "منشور إطلاق قليوبية فريش",
         time: "قبل 5 ساعات",
       },
       upload: {
-        actor: "كريم عادل",
+        actor: "مالك عادل",
         action: "رفع 3 ملفات إلى",
-        target: "أصول العلامة التجارية",
+        target: "تطبيق عيادات أتريب",
         time: "أمس، 6:40 م",
       },
       assign: {
-        actor: "منى سيد",
-        action: "كلفتك بمهمة",
-        target: "قائمة التهيئة",
+        actor: "ليلى منصور",
+        action: "أضافتك إلى",
+        target: "مناوبة عيد الميلاد المجيد",
         time: "أمس، 11:15 ص",
       },
     },
@@ -100,6 +101,15 @@ const copy = {
 } as const
 
 type EventKey = keyof (typeof copy)["ltr"]["events"]
+
+// Each actor keeps one portrait that matches them in both directions.
+const actorPortraits: Record<EventKey, string> = {
+  comment: castPortrait("Salma Nabil"),
+  invite: castPortrait("Naguib Fawzy"),
+  merge: castPortrait("Zeina Farouk"),
+  upload: castPortrait("Malek Adel"),
+  assign: castPortrait("Laila Mansour"),
+}
 
 const groups: { id: "today" | "yesterday"; events: EventKey[] }[] = [
   { id: "today", events: ["comment", "invite", "merge"] },
@@ -116,6 +126,7 @@ export function Demo({ direction }: { direction: DemoDirection }) {
     return events.map((key, index) => {
       const event = text.events[key]
       return {
+        avatarSrc: actorPortraits[key],
         caption: "caption" in event ? event.caption : undefined,
         hasCaption: "caption" in event,
         hasStatus: unread.has(key),

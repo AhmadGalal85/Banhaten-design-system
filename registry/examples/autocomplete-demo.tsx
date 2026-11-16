@@ -1,6 +1,22 @@
 import { Autocomplete } from "@/components/ui/autocomplete"
+import { SelectItemAvatar } from "@/components/ui/select"
 
-const peopleOptions = [
+// Each person shows their own library portrait.
+const portraitByValue: Record<string, string> = {
+  ahmed: new URL("../assets/avatars/avatar-01.jpg", import.meta.url).href,
+  nora: new URL("../assets/avatars/avatar-04.jpg", import.meta.url).href,
+  layla: new URL("../assets/avatars/avatar-10.jpg", import.meta.url).href,
+  omar: new URL("../assets/avatars/avatar-07.jpg", import.meta.url).href,
+}
+
+function withPortraits<T extends { value: string }>(options: T[]) {
+  return options.map((option) => ({
+    ...option,
+    media: <SelectItemAvatar src={portraitByValue[option.value]} />,
+  }))
+}
+
+const peopleOptions = withPortraits([
   {
     value: "ahmed",
     label: "Ahmed Galal",
@@ -10,54 +26,55 @@ const peopleOptions = [
   },
   {
     value: "nora",
-    label: "Nora Ali",
-    addonText: "Product",
+    label: "Laila Mansour",
+    addonText: "People & HR",
     itemType: "avatar" as const,
-    keywords: ["roadmap", "research"],
+    keywords: ["leave", "payroll"],
   },
   {
     value: "layla",
-    label: "Layla Hassan",
-    addonText: "Engineering",
+    label: "Farida Mostafa",
+    addonText: "Support",
     itemType: "avatar" as const,
-    keywords: ["frontend", "platform"],
+    keywords: ["tickets", "customers"],
   },
   {
     value: "omar",
-    label: "Omar Saleh",
-    addonText: "Unavailable",
+    label: "Naguib Fawzy",
+    addonText: "On leave",
     itemType: "avatar" as const,
     disabled: true,
   },
-]
+])
 
+// Atrib Labs clients, each with the status of its project.
 const projectOptions = [
-  { value: "tokens", label: "Token audit", addonText: "In review", itemType: "dot" as const },
-  { value: "inputs", label: "Input system", addonText: "Ready", itemType: "dot" as const },
-  { value: "tables", label: "Table promotion", addonText: "Planned", itemType: "dot" as const },
-  { value: "forms", label: "Form patterns", addonText: "Discovery", itemType: "dot" as const },
+  { value: "tokens", label: "Nile Shipping", addonText: "In review", itemType: "dot" as const },
+  { value: "inputs", label: "Atrib Clinics", addonText: "Ready", itemType: "dot" as const },
+  { value: "tables", label: "Qalyubia Fresh", addonText: "Planned", itemType: "dot" as const },
+  { value: "forms", label: "Moshtohor Farms", addonText: "Discovery", itemType: "dot" as const },
 ]
 
-const rtlOptions = [
+const rtlOptions = withPortraits([
   {
     value: "ahmed",
     label: "أحمد جلال",
-    addonText: "النظام",
+    addonText: "نظام التصميم",
     itemType: "avatar" as const,
   },
   {
     value: "nora",
-    label: "نورا علي",
-    addonText: "المنتج",
+    label: "ليلى منصور",
+    addonText: "الموارد البشرية",
     itemType: "avatar" as const,
   },
   {
     value: "layla",
-    label: "ليلى حسن",
-    addonText: "الهندسة",
+    label: "فريدة مصطفى",
+    addonText: "الدعم",
     itemType: "avatar" as const,
   },
-]
+])
 
 export function AutocompleteDemo() {
   return (
@@ -76,18 +93,18 @@ export function AutocompleteDemo() {
         <Autocomplete
           defaultValue={["tokens", "inputs"]}
           helperText="Selected values render with the Tag component."
-          label="Related work"
+          label="Clients"
           options={projectOptions}
-          placeholder="Add projects"
+          placeholder="Add clients"
           selectionMode="multiple"
         />
       </div>
 
       <div className="grid min-w-0 content-start gap-[var(--bh-space-4xl-20)]">
         <Autocomplete
-          label="Project"
+          label="Client"
           options={projectOptions}
-          placeholder="Search projects"
+          placeholder="Search clients"
           variant="soft"
         />
 

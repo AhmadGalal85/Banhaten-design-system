@@ -9,25 +9,25 @@ export function RadioGroupDemo() {
     <div className="grid gap-[var(--bh-space-5xl-24)]">
       <RadioGroup
         defaultValue="monthly"
-        description="Choose the cadence for generated invoices."
-        label="Billing cadence"
+        description="How often you pay for the youth center pitch."
+        label="Football membership"
         name="billing-cadence"
       >
         <RadioGroupItem
           value="monthly"
           label="Monthly"
-          description="Send one invoice every calendar month."
+          description="Pay EGP 150 at the start of each month."
         />
         <RadioGroupItem
           value="quarterly"
           label="Quarterly"
-          description="Collect three months into a single invoice."
+          description="Pay EGP 400 for three months at once."
         />
         <RadioGroupItem
           disabled
           value="annual"
           label="Annual"
-          description="Requires an active enterprise agreement."
+          description="Opens for sign-up again in January."
         />
       </RadioGroup>
 
@@ -39,7 +39,7 @@ export function RadioGroupDemo() {
       >
         <RadioGroupItem value="card" label="Card" />
         <RadioGroupItem value="bank" label="Bank transfer" />
-        <RadioGroupItem value="wallet" label="Wallet" />
+        <RadioGroupItem value="wallet" label="Mobile wallet" />
       </RadioGroup>
 
       <div className="grid gap-[var(--bh-space-xl-12)]">

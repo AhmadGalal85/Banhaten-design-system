@@ -148,6 +148,31 @@
         "version": "unreleased",
         "date": null,
         "type": "Fixed",
+        "text": "`AvatarStatus` matches the Figma Avatar status dot:",
+        "details": [
+          "It sits on the avatar's edge. The dot's center is about 38° below the inline-end side of a circle, and near the corner of a rounded square. Before, it was pushed into the corner of the avatar's box, so on circles it sat inside the face.",
+          "Its ring shows again, cut from the surface color. `cn()` merged the ring width away as a second border color, so the dot had no ring at all.",
+          "Ring widths follow Figma per size: 1, 1.3, 1.8, 2.5, 3 and 4px from tiny to xlarge.",
+          "New tokens hold the values: `--bh-avatar-status-ring-{tiny,xsmall,small,medium,large,xlarge}` for the rings, and `--bh-avatar-status-{x,y}-{circular,rounded}` for the center point. `--bh-avatar-status-ring-default` and `--bh-avatar-status-ring-thin` stay for compatibility."
+        ]
+      },
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Fixed",
+        "text": "`AvatarAction` matches the Figma call to action, in the same style as the status dot:",
+        "details": [
+          "The badge's center sits on the avatar's edge, about 48° above the inline-end side of a circle, and near the corner of a rounded square. It used to be pushed a quarter of its size past the box corner.",
+          "Each badge has a ring cut from the surface color, 0.9 to 2.1px across the Figma sizes. The verified badge keeps its own outline instead.",
+          "The edit badge is Figma's blue (`--bh-bg-accent-blue-default`). It was the brand color, which is black in the default theme.",
+          "The edit icon is a filled pencil sized like Figma's, remove uses `--bh-bg-danger-default`, and icons use `--bh-content-on-color`.",
+          "New tokens: `--bh-avatar-action-ring-{tiny..4xl}` and `--bh-avatar-action-{x,y}-{circular,rounded}`."
+        ]
+      },
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Fixed",
         "text": "AvatarStatus and AvatarAction follow their Avatar's size when `size` is omitted.",
         "details": []
       },
@@ -262,6 +287,13 @@
         ]
       },
       {
+        "version": "unreleased",
+        "date": null,
+        "type": "Migration",
+        "text": "Button no longer has the `success` and `warning` variants, which the Figma Button set never had. A Button with either variant now renders without a fill. Use `default`, `secondary` or another Figma style, and show status with Alert, Badge or a toast intent. `banhaten doctor` reports each one as `removed-button-variant`. ConfirmModal with `intent=\"warning\"` now confirms with the primary button, matching the Figma Modal footer's primary and danger treatments; its warning icon still carries the tone. The tokens that only those variants used are gone too: `--bh-interactive-success-default`, `-hover` and `-pressed`, `--bh-interactive-warning-default`, `-hover` and `-pressed`, `--bh-content-on-success` and `--bh-content-on-warning`.",
+        "details": []
+      },
+      {
         "version": "0.11.0",
         "date": "2026-11-12",
         "type": "Changed",
@@ -308,6 +340,13 @@
       {
         "version": "unreleased",
         "date": null,
+        "type": "Fixed",
+        "text": "Button Group keeps the dividers on both sides of the selected item, as the Figma Button Group Item 1.2 does. The 0.8.0 change that hid them is reverted for ButtonGroup, ToggleGroup and SegmentedControl.",
+        "details": []
+      },
+      {
+        "version": "unreleased",
+        "date": null,
         "type": "Migration",
         "text": "Button Group items and Social Buttons get narrower. Pass `itemWidth=\"fixed\"` or a width class to keep the old widths.",
         "details": []
@@ -332,6 +371,13 @@
     "carousel": [],
     "catalog-components": [],
     "chart": [
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Changed",
+        "text": "`ChartBlock` formats amounts in Egyptian pounds (`EGP 27B`, `EGP 920,000`), and its sample series and descriptions read in EGP instead of USD. Its sample blocks tell Banha stories too: `latency` is Ticket Queue Wait at Banha station, `portfolio` is Pharmacy Branch Sales, `benchmark` is Course Enrollment and `payouts` is Overtime Pay, as on the Figma Charts page, and the other blocks get local series and descriptions. Block ids and data are unchanged.",
+        "details": []
+      },
       {
         "version": "unreleased",
         "date": null,
@@ -427,6 +473,13 @@
         "date": null,
         "type": "Added",
         "text": "`Calendar` and `RangeCalendar` mark today automatically (`showToday`, on by default; `today` to override it) and take `isDateDisabled`. Both work through `calendarProps` on the pickers too.",
+        "details": []
+      },
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Changed",
+        "text": "**Date Picker**'s field showed the button halo, because Popover's trigger class won over its own. It shows the field ring.",
         "details": []
       },
       {
@@ -802,6 +855,13 @@
       }
     ],
     "sidebar": [
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Changed",
+        "text": "`SidebarHeaderWorkspaceSwitch` defaults `label` to `Atrib Labs`, the sample company in the Figma library; it was `Acme Inc`.",
+        "details": []
+      },
       {
         "version": "unreleased",
         "date": null,

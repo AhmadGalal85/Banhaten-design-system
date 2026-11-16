@@ -17,11 +17,11 @@
     },
     "--elevation-button-danger-focus": {
       "type": "shadow",
-      "value": "0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus-danger) 20%, transparent)"
+      "value": "0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus-danger) 30%, transparent)"
     },
     "--elevation-button-focus": {
       "type": "shadow",
-      "value": "0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 20%, transparent)"
+      "value": "0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 30%, transparent)"
     }
   }
 }

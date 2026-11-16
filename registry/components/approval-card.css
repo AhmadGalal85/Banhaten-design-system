@@ -159,6 +159,7 @@
 
 /* The radio itself is visually hidden, so its row carries the focus ring. */
 [data-slot="approval-card-option"]:has([data-slot="approval-card-option-radio"]:focus-visible) {
+  border-color: var(--bh-border-focus);
   box-shadow: var(--elevation-component-focus-ring);
 }
 
@@ -337,7 +338,7 @@
 }
 
 [data-slot="approval-card-countdown"]:focus-visible {
-  box-shadow: var(--elevation-component-focus-ring);
+  box-shadow: var(--elevation-component-focus-outline);
 }
 
 [data-slot="approval-card-countdown-pie"] {

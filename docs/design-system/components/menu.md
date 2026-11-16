@@ -33,7 +33,7 @@ Generated from `recommendedFor` and `avoidWhen` in the component's registry cont
   <MenuContent width="menu">
     <MenuItem>Profile</MenuItem>
     <MenuSeparator />
-    <MenuItem kind="button">Upgrade plan</MenuItem>
+    <MenuItem kind="button">Pay EGP 2,400</MenuItem>
   </MenuContent>
 </MenuRoot>
 ```
@@ -58,7 +58,7 @@ Generated from `recommendedFor` and `avoidWhen` in the component's registry cont
 
 ```tsx
 <MenuItem onSelect={(event: Event) => event.preventDefault()}>
-  Keep this menu open
+  Train alerts
 </MenuItem>
 ```
 
@@ -67,11 +67,11 @@ Use `MenuRadioGroup` and `MenuRadioItem` when the menu sets one value. Items are
 ```tsx
 <MenuRoot>
   <MenuTrigger asChild>
-    <Button variant="outline">Riyadh · UTC+3</Button>
+    <Button variant="outline">Cairo · UTC+2</Button>
   </MenuTrigger>
   <MenuContent align="end">
     <MenuRadioGroup value={zone} onValueChange={setZone}>
-      <MenuRadioItem value="Asia/Riyadh">Riyadh · UTC+3</MenuRadioItem>
+      <MenuRadioItem value="Africa/Cairo">Cairo · UTC+2</MenuRadioItem>
       <MenuRadioItem value="Asia/Dubai">Dubai · UTC+4</MenuRadioItem>
     </MenuRadioGroup>
   </MenuContent>

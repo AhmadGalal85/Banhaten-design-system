@@ -15,7 +15,7 @@ export function ContextMenuDemo() {
         Right click
       </ContextMenuTrigger>
       <ContextMenuContent>
-        <ContextMenuLabel>Project</ContextMenuLabel>
+        <ContextMenuLabel>Nile Shipping tracker</ContextMenuLabel>
         <ContextMenuItem>
           Open
           <ContextMenuShortcut>⌘O</ContextMenuShortcut>

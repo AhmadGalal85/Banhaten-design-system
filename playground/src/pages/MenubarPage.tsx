@@ -128,12 +128,12 @@ const radioItemsCode = `function MenubarAppearance() {
 
 const groupsCode = `<Menubar>
   <MenubarMenu>
-    <MenubarTrigger>Workspace</MenubarTrigger>
+    <MenubarTrigger>Atrib Labs</MenubarTrigger>
     <MenubarContent>
       <MenubarLabel>Recent</MenubarLabel>
       <MenubarGroup>
-        <MenubarItem inset>Design system</MenubarItem>
-        <MenubarItem inset>Marketing site</MenubarItem>
+        <MenubarItem inset>Nile Shipping tracker</MenubarItem>
+        <MenubarItem inset>Atrib Clinics booking</MenubarItem>
       </MenubarGroup>
       <MenubarSeparator />
       <MenubarLabel>Actions</MenubarLabel>
@@ -338,12 +338,12 @@ const menubarAlternatives: DocAlternative[] = [
     children: (
       <Menubar>
         <MenubarMenu>
-          <MenubarTrigger>Workspace</MenubarTrigger>
+          <MenubarTrigger>Atrib Labs</MenubarTrigger>
           <MenubarContent>
             <MenubarLabel>Recent</MenubarLabel>
             <MenubarGroup>
-              <MenubarItem inset>Design system</MenubarItem>
-              <MenubarItem inset>Marketing site</MenubarItem>
+              <MenubarItem inset>Nile Shipping tracker</MenubarItem>
+              <MenubarItem inset>Atrib Clinics booking</MenubarItem>
             </MenubarGroup>
             <MenubarSeparator />
             <MenubarLabel>Actions</MenubarLabel>

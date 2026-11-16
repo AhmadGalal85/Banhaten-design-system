@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test"
 
 const longLatinLabel =
-  "Maximiliano Alessandro Fernández de la Vega y Santibáñez"
+  "Wesam Tarek Abdelrahman Abdelaziz El-Sayed Abdelghany"
 
 test("truncates an opposing-script crumb at its content end in RTL", async ({
   page,

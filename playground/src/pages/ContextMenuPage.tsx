@@ -38,7 +38,7 @@ export function ContextMenuBase() {
         Right click
       </ContextMenuTrigger>
       <ContextMenuContent>
-        <ContextMenuLabel>Project</ContextMenuLabel>
+        <ContextMenuLabel>Nile Shipping tracker</ContextMenuLabel>
         <ContextMenuItem>
           Open
           <ContextMenuShortcut>⌘O</ContextMenuShortcut>
@@ -63,16 +63,16 @@ const submenuCode = `<ContextMenu>
     <ContextMenuSub>
       <ContextMenuSubTrigger>Move to</ContextMenuSubTrigger>
       <ContextMenuSubContent>
-        <ContextMenuItem>Inbox</ContextMenuItem>
         <ContextMenuItem>Backlog</ContextMenuItem>
-        <ContextMenuItem>Archive</ContextMenuItem>
+        <ContextMenuItem>In progress</ContextMenuItem>
+        <ContextMenuItem>Done</ContextMenuItem>
       </ContextMenuSubContent>
     </ContextMenuSub>
     <ContextMenuSub>
       <ContextMenuSubTrigger>Share with</ContextMenuSubTrigger>
       <ContextMenuSubContent>
-        <ContextMenuItem>Design team</ContextMenuItem>
-        <ContextMenuItem>Engineering</ContextMenuItem>
+        <ContextMenuItem>Menna Hassan</ContextMenuItem>
+        <ContextMenuItem>Malek Adel</ContextMenuItem>
       </ContextMenuSubContent>
     </ContextMenuSub>
   </ContextMenuContent>
@@ -177,7 +177,7 @@ const rtlCode = `<div dir="rtl">
       انقر بزر الفأرة الأيمن
     </ContextMenuTrigger>
     <ContextMenuContent>
-      <ContextMenuLabel>المشروع</ContextMenuLabel>
+      <ContextMenuLabel>متتبع النيل للشحن</ContextMenuLabel>
       <ContextMenuItem>
         فتح
         <ContextMenuShortcut>⌘O</ContextMenuShortcut>
@@ -186,8 +186,8 @@ const rtlCode = `<div dir="rtl">
       <ContextMenuSub>
         <ContextMenuSubTrigger>نقل إلى</ContextMenuSubTrigger>
         <ContextMenuSubContent>
-          <ContextMenuItem>الوارد</ContextMenuItem>
-          <ContextMenuItem>الأرشيف</ContextMenuItem>
+          <ContextMenuItem>قيد التنفيذ</ContextMenuItem>
+          <ContextMenuItem>مكتملة</ContextMenuItem>
         </ContextMenuSubContent>
       </ContextMenuSub>
       <ContextMenuSeparator />
@@ -211,7 +211,7 @@ export function ContextMenuPage() {
               Right click
             </ContextMenuTrigger>
             <ContextMenuContent>
-              <ContextMenuLabel>Project</ContextMenuLabel>
+              <ContextMenuLabel>Nile Shipping tracker</ContextMenuLabel>
               <ContextMenuItem>
                 Open
                 <ContextMenuShortcut>⌘O</ContextMenuShortcut>
@@ -251,16 +251,16 @@ const contextMenuAlternatives: DocAlternative[] = [
           <ContextMenuSub>
             <ContextMenuSubTrigger>Move to</ContextMenuSubTrigger>
             <ContextMenuSubContent>
-              <ContextMenuItem>Inbox</ContextMenuItem>
               <ContextMenuItem>Backlog</ContextMenuItem>
-              <ContextMenuItem>Archive</ContextMenuItem>
+              <ContextMenuItem>In progress</ContextMenuItem>
+              <ContextMenuItem>Done</ContextMenuItem>
             </ContextMenuSubContent>
           </ContextMenuSub>
           <ContextMenuSub>
             <ContextMenuSubTrigger>Share with</ContextMenuSubTrigger>
             <ContextMenuSubContent>
-              <ContextMenuItem>Design team</ContextMenuItem>
-              <ContextMenuItem>Engineering</ContextMenuItem>
+              <ContextMenuItem>Menna Hassan</ContextMenuItem>
+              <ContextMenuItem>Malek Adel</ContextMenuItem>
             </ContextMenuSubContent>
           </ContextMenuSub>
         </ContextMenuContent>
@@ -350,7 +350,7 @@ const contextMenuAlternatives: DocAlternative[] = [
             انقر بزر الفأرة الأيمن
           </ContextMenuTrigger>
           <ContextMenuContent>
-            <ContextMenuLabel>المشروع</ContextMenuLabel>
+            <ContextMenuLabel>متتبع النيل للشحن</ContextMenuLabel>
             <ContextMenuItem>
               فتح
               <ContextMenuShortcut>⌘O</ContextMenuShortcut>
@@ -359,8 +359,8 @@ const contextMenuAlternatives: DocAlternative[] = [
             <ContextMenuSub>
               <ContextMenuSubTrigger>نقل إلى</ContextMenuSubTrigger>
               <ContextMenuSubContent>
-                <ContextMenuItem>الوارد</ContextMenuItem>
-                <ContextMenuItem>الأرشيف</ContextMenuItem>
+                <ContextMenuItem>قيد التنفيذ</ContextMenuItem>
+                <ContextMenuItem>مكتملة</ContextMenuItem>
               </ContextMenuSubContent>
             </ContextMenuSub>
             <ContextMenuSeparator />

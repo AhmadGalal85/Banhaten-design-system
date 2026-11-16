@@ -26,17 +26,17 @@ export function AccordionBase() {
   return (
     <Accordion type="single" collapsible defaultValue="support">
       <AccordionItem value="support">
-        <AccordionTrigger>What support channels are included?</AccordionTrigger>
+        <AccordionTrigger>How do I get to Banha from Cairo?</AccordionTrigger>
         <AccordionContent>
-          Email, chat, and priority escalation are available. Critical
-          production issues receive the fastest response window.
+          Take the train from Ramses station. Express trains reach Banha in
+          about 45 minutes and run all day.
         </AccordionContent>
       </AccordionItem>
       <AccordionItem value="billing">
-        <AccordionTrigger>Can billing details be changed?</AccordionTrigger>
+        <AccordionTrigger>Where can I park near Farid Nada Street?</AccordionTrigger>
         <AccordionContent>
-          Admins can update billing profiles, tax details, and renewal
-          preferences from account settings.
+          Use the public lot on Saad Zaghloul Street. It opens at 7 AM and
+          costs EGP 10 an hour.
         </AccordionContent>
       </AccordionItem>
     </Accordion>
@@ -46,17 +46,17 @@ export function AccordionBase() {
 const variantsCode = `{/* default | bordered | cards | soft */}
 <Accordion type="single" collapsible defaultValue="bordered-item" variant="bordered">
   <AccordionItem value="bordered-item">
-    <AccordionTrigger>Bordered item</AccordionTrigger>
+    <AccordionTrigger>Trains to Cairo</AccordionTrigger>
     <AccordionContent>
-      Rendered with the installed Accordion component and the bordered variant
-      contract.
+      Trains leave Banha station every 20 to 30 minutes, from early morning
+      until late at night.
     </AccordionContent>
   </AccordionItem>
   <AccordionItem value="bordered-second">
-    <AccordionTrigger>Secondary item</AccordionTrigger>
+    <AccordionTrigger>Food and cafés</AccordionTrigger>
     <AccordionContent>
-      The spacing, border, shadow, and content rhythm are measured in the audit
-      table.
+      Koshary on Farid Nada Street, fiteer in Atrib and Turkish coffee on the
+      corniche.
     </AccordionContent>
   </AccordionItem>
 </Accordion>`
@@ -79,24 +79,24 @@ const sizesCode = `{/* sm | default | lg */}
 
 const singleCode = `<Accordion type="single" collapsible defaultValue="support" variant="bordered">
   <AccordionItem value="support">
-    <AccordionTrigger>Which support options are available?</AccordionTrigger>
+    <AccordionTrigger>How do I get to Banha from Cairo?</AccordionTrigger>
     <AccordionContent>
-      Email, chat, and priority escalation are available. Critical production
-      issues receive the fastest response window.
+      Take the train from Ramses station. Express trains reach Banha in about
+      45 minutes and run all day.
     </AccordionContent>
   </AccordionItem>
   <AccordionItem value="billing">
-    <AccordionTrigger>Can billing details be changed?</AccordionTrigger>
+    <AccordionTrigger>Where can I park near Farid Nada Street?</AccordionTrigger>
     <AccordionContent>
-      Admins can update billing profiles, tax details, and renewal preferences
-      from account settings.
+      Use the public lot on Saad Zaghloul Street. It opens at 7 AM and costs
+      EGP 10 an hour.
     </AccordionContent>
   </AccordionItem>
   <AccordionItem value="security">
-    <AccordionTrigger>How is access controlled?</AccordionTrigger>
+    <AccordionTrigger>When is Tell Atrib open to visitors?</AccordionTrigger>
     <AccordionContent>
-      Role-based permissions, audit logs, and two-step account protection are
-      supported by default.
+      The site is open daily from 9 AM to 4 PM. Bring water and good shoes for
+      the walk.
     </AccordionContent>
   </AccordionItem>
 </Accordion>`
@@ -107,37 +107,37 @@ const multipleCode = `<Accordion
   variant="cards"
 >
   <AccordionItem value="email">
-    <AccordionTrigger>Email notifications</AccordionTrigger>
+    <AccordionTrigger>Train delay alerts</AccordionTrigger>
     <AccordionContent>
-      Product updates and workspace summaries can stay open with other sections.
+      Get a message when your train to Cairo or Alexandria runs late.
     </AccordionContent>
   </AccordionItem>
   <AccordionItem value="security">
-    <AccordionTrigger>Security alerts</AccordionTrigger>
+    <AccordionTrigger>Saved stations</AccordionTrigger>
     <AccordionContent>
-      Critical account events remain visible while another panel is expanded.
+      Banha, Ramses and Qalyub stay pinned to the top of your search.
     </AccordionContent>
   </AccordionItem>
   <AccordionItem value="premium" disabled>
-    <AccordionTrigger>Premium workflows</AccordionTrigger>
+    <AccordionTrigger>Seat booking</AccordionTrigger>
     <AccordionContent>
-      Disabled items keep layout and spacing while preventing interaction.
+      Booking seats on express trains is not open yet.
     </AccordionContent>
   </AccordionItem>
 </Accordion>`
 
 const autoDirectionCode = `<Accordion type="single" collapsible defaultValue="support" variant="bordered">
   <AccordionItem value="support">
-    <AccordionTrigger>What multilingual support is available?</AccordionTrigger>
+    <AccordionTrigger>Is the timetable in English too?</AccordionTrigger>
     <AccordionContent>
-      Email, chat, and priority escalation are available.
+      Yes. Every train, platform and stop is listed in both languages.
     </AccordionContent>
   </AccordionItem>
   <AccordionItem value="arabic">
-    <AccordionTrigger>هل يدعم المكون العربية؟</AccordionTrigger>
+    <AccordionTrigger>هل الجدول متاح بالعربية؟</AccordionTrigger>
     <AccordionContent>
-      نعم. يرث المكون اتجاه الصفحة، وتستخدم المسافات محاور منطقية لتعمل بشكل
-      صحيح في الواجهات العربية والإنجليزية.
+      نعم. تظهر مواعيد القطارات والأرصفة والمحطات بالعربية والإنجليزية،
+      ويمكنك التبديل بينهما من الإعدادات.
     </AccordionContent>
   </AccordionItem>
 </Accordion>`
@@ -145,16 +145,16 @@ const autoDirectionCode = `<Accordion type="single" collapsible defaultValue="su
 const rtlCode = `<div dir="rtl">
   <Accordion type="single" collapsible defaultValue="reset" variant="soft">
     <AccordionItem value="reset">
-      <AccordionTrigger>كيف يمكنني إعادة تعيين كلمة المرور؟</AccordionTrigger>
+      <AccordionTrigger>كيف أصل إلى بنها من القاهرة؟</AccordionTrigger>
       <AccordionContent>
-        افتح صفحة تسجيل الدخول، اختر نسيت كلمة المرور، ثم اتبع الرابط الذي يصل
-        إلى بريدك الإلكتروني.
+        اركب القطار من محطة رمسيس. يصل القطار السريع إلى بنها في نحو 45 دقيقة،
+        والقطارات تعمل طوال اليوم.
       </AccordionContent>
     </AccordionItem>
     <AccordionItem value="plan">
-      <AccordionTrigger>هل يمكنني تغيير خطة الاشتراك؟</AccordionTrigger>
+      <AccordionTrigger>أين أركن قرب شارع فريد ندا؟</AccordionTrigger>
       <AccordionContent>
-        نعم، يمكن للمسؤول تعديل الخطة والفوترة من إعدادات الحساب.
+        الموقف العام في شارع سعد زغلول يفتح في السابعة صباحاً، ورسوم الساعة 10 ج.م.
       </AccordionContent>
     </AccordionItem>
   </Accordion>
@@ -180,20 +180,20 @@ export function AccordionPage({ tokens }: { tokens: Record<string, string> }) {
           >
             <AccordionItem value="support">
               <AccordionTrigger>
-                What support channels are included?
+                How do I get to Banha from Cairo?
               </AccordionTrigger>
               <AccordionContent>
-                Email, chat, and priority escalation are available. Critical
-                production issues receive the fastest response window.
+                Take the train from Ramses station. Express trains reach Banha
+                in about 45 minutes and run all day.
               </AccordionContent>
             </AccordionItem>
             <AccordionItem value="billing">
               <AccordionTrigger>
-                Can billing details be changed?
+                Where can I park near Farid Nada Street?
               </AccordionTrigger>
               <AccordionContent>
-                Admins can update billing profiles, tax details, and renewal
-                preferences from account settings.
+                Use the public lot on Saad Zaghloul Street. It opens at 7 AM
+                and costs EGP 10 an hour.
               </AccordionContent>
             </AccordionItem>
           </Accordion>
@@ -233,8 +233,8 @@ export function AccordionPage({ tokens }: { tokens: Record<string, string> }) {
             variant={selection.variant as AccordionVariant}
           >
             <AccordionItem value="anatomy">
-              <AccordionTrigger>Label</AccordionTrigger>
-              <AccordionContent>Content</AccordionContent>
+              <AccordionTrigger>Trains to Cairo</AccordionTrigger>
+              <AccordionContent>Trains leave every 20 to 30 minutes.</AccordionContent>
             </AccordionItem>
           </Accordion>
         ),
@@ -271,17 +271,17 @@ function AccordionVariantPreview({
         variant={variant}
       >
         <AccordionItem value={`${variant}-item`}>
-          <AccordionTrigger>{label} item</AccordionTrigger>
+          <AccordionTrigger>Trains to Cairo</AccordionTrigger>
           <AccordionContent>
-            Rendered with the installed Accordion component and the{" "}
-            {variant} variant contract.
+            Trains leave Banha station every 20 to 30 minutes, from early
+            morning until late at night.
           </AccordionContent>
         </AccordionItem>
         <AccordionItem value={`${variant}-second`}>
-          <AccordionTrigger>Secondary item</AccordionTrigger>
+          <AccordionTrigger>Food and cafés</AccordionTrigger>
           <AccordionContent>
-            The spacing, border, shadow, and content rhythm are measured in the
-            audit table.
+            Koshary on Farid Nada Street, fiteer in Atrib and Turkish coffee on
+            the corniche.
           </AccordionContent>
         </AccordionItem>
       </Accordion>
@@ -322,10 +322,10 @@ const iconBadgeCode = `import { InfoIcon } from "lucide-react"
 <Accordion collapsible defaultValue="leave" type="single" variant="boxed">
   <AccordionItem value="leave">
     <AccordionTrigger badge={<Badge size="lg">New</Badge>} icon={<InfoIcon />}>
-      How is annual leave calculated?
+      Sham El-Nessim picnic
     </AccordionTrigger>
     <AccordionContent>
-      Leave accrues monthly from your start date and rolls over up to ten days.
+      The team picnic is at Al-Qanater gardens. The bus leaves Farid Nada Street at 9 AM.
     </AccordionContent>
   </AccordionItem>
 </Accordion>`
@@ -341,10 +341,10 @@ const accordionAlternatives: DocAlternative[] = [
       <Accordion className="max-w-[calc(var(--bh-space-19xl-384)+var(--bh-space-12xl-128))]" collapsible defaultValue="leave" type="single" variant="boxed">
         <AccordionItem value="leave">
           <AccordionTrigger badge={<Badge size="lg">New</Badge>} icon={<InfoIcon />}>
-            How is annual leave calculated?
+            Sham El-Nessim picnic
           </AccordionTrigger>
           <AccordionContent>
-            Leave accrues monthly from your start date and rolls over up to ten days.
+            The team picnic is at Al-Qanater gardens. The bus leaves Farid Nada Street at 9 AM.
           </AccordionContent>
         </AccordionItem>
       </Accordion>
@@ -406,25 +406,25 @@ const accordionAlternatives: DocAlternative[] = [
         >
           <AccordionItem value="support">
             <AccordionTrigger>
-              Which support options are available?
+              How do I get to Banha from Cairo?
             </AccordionTrigger>
             <AccordionContent>
-              Email, chat, and priority escalation are available. Critical
-              production issues receive the fastest response window.
+              Take the train from Ramses station. Express trains reach Banha in
+              about 45 minutes and run all day.
             </AccordionContent>
           </AccordionItem>
           <AccordionItem value="billing">
-            <AccordionTrigger>Can billing details be changed?</AccordionTrigger>
+            <AccordionTrigger>Where can I park near Farid Nada Street?</AccordionTrigger>
             <AccordionContent>
-              Admins can update billing profiles, tax details, and renewal
-              preferences from account settings.
+              Use the public lot on Saad Zaghloul Street. It opens at 7 AM and
+              costs EGP 10 an hour.
             </AccordionContent>
           </AccordionItem>
           <AccordionItem value="security">
-            <AccordionTrigger>How is access controlled?</AccordionTrigger>
+            <AccordionTrigger>When is Tell Atrib open to visitors?</AccordionTrigger>
             <AccordionContent>
-              Role-based permissions, audit logs, and two-step account
-              protection are supported by default.
+              The site is open daily from 9 AM to 4 PM. Bring water and good
+              shoes for the walk.
             </AccordionContent>
           </AccordionItem>
         </Accordion>
@@ -448,24 +448,21 @@ const accordionAlternatives: DocAlternative[] = [
           variant="cards"
         >
           <AccordionItem value="email">
-            <AccordionTrigger>Email notifications</AccordionTrigger>
+            <AccordionTrigger>Train delay alerts</AccordionTrigger>
             <AccordionContent>
-              Product updates and workspace summaries can stay open with other
-              sections.
+              Get a message when your train to Cairo or Alexandria runs late.
             </AccordionContent>
           </AccordionItem>
           <AccordionItem value="security">
-            <AccordionTrigger>Security alerts</AccordionTrigger>
+            <AccordionTrigger>Saved stations</AccordionTrigger>
             <AccordionContent>
-              Critical account events remain visible while another panel is
-              expanded.
+              Banha, Ramses and Qalyub stay pinned to the top of your search.
             </AccordionContent>
           </AccordionItem>
           <AccordionItem value="premium" disabled>
-            <AccordionTrigger>Premium workflows</AccordionTrigger>
+            <AccordionTrigger>Seat booking</AccordionTrigger>
             <AccordionContent>
-              Disabled items keep layout and spacing while preventing
-              interaction.
+              Booking seats on express trains is not open yet.
             </AccordionContent>
           </AccordionItem>
         </Accordion>
@@ -491,17 +488,17 @@ const accordionAlternatives: DocAlternative[] = [
         >
           <AccordionItem value="support">
             <AccordionTrigger>
-              What multilingual support is available?
+              Is the timetable in English too?
             </AccordionTrigger>
             <AccordionContent>
-              Email, chat, and priority escalation are available.
+              Yes. Every train, platform and stop is listed in both languages.
             </AccordionContent>
           </AccordionItem>
           <AccordionItem value="arabic">
-            <AccordionTrigger>هل يدعم المكون العربية؟</AccordionTrigger>
+            <AccordionTrigger>هل الجدول متاح بالعربية؟</AccordionTrigger>
             <AccordionContent>
-              نعم. يرث المكون اتجاه الصفحة، وتستخدم المسافات محاور منطقية لتعمل
-              بشكل صحيح في الواجهات العربية والإنجليزية.
+              نعم. تظهر مواعيد القطارات والأرصفة والمحطات بالعربية والإنجليزية،
+              ويمكنك التبديل بينهما من الإعدادات.
             </AccordionContent>
           </AccordionItem>
         </Accordion>
@@ -527,17 +524,17 @@ const accordionAlternatives: DocAlternative[] = [
         >
           <AccordionItem value="reset">
             <AccordionTrigger>
-              كيف يمكنني إعادة تعيين كلمة المرور؟
+              كيف أصل إلى بنها من القاهرة؟
             </AccordionTrigger>
             <AccordionContent>
-              افتح صفحة تسجيل الدخول، اختر نسيت كلمة المرور، ثم اتبع الرابط
-              الذي يصل إلى بريدك الإلكتروني.
+              اركب القطار من محطة رمسيس. يصل القطار السريع إلى بنها في نحو 45
+              دقيقة، والقطارات تعمل طوال اليوم.
             </AccordionContent>
           </AccordionItem>
           <AccordionItem value="plan">
-            <AccordionTrigger>هل يمكنني تغيير خطة الاشتراك؟</AccordionTrigger>
+            <AccordionTrigger>أين أركن قرب شارع فريد ندا؟</AccordionTrigger>
             <AccordionContent>
-              نعم، يمكن للمسؤول تعديل الخطة والفوترة من إعدادات الحساب.
+              الموقف العام في شارع سعد زغلول يفتح في السابعة صباحاً، ورسوم الساعة 10 ج.م.
             </AccordionContent>
           </AccordionItem>
         </Accordion>

@@ -30,25 +30,25 @@ export function ModalDemo() {
       {/* Compose the primitives when a control in the page opens the modal. */}
       <ModalRoot>
         <ModalTrigger asChild>
-          <Button variant="outline">Publish release</Button>
+          <Button variant="outline">Discard request</Button>
         </ModalTrigger>
         <ModalContent size="default">
           <ModalHeader>
             <ModalHeaderIcon />
-            <ModalTitle>Publish this release?</ModalTitle>
+            <ModalTitle>Discard leave request?</ModalTitle>
             <ModalCloseButton />
           </ModalHeader>
           <ModalBody>
             <ModalDescription>
-              Everyone on the team will see the new version immediately. You can
-              roll it back from the releases page.
+              Your request for 24–25 November isn’t sent yet. If you close now,
+              it will be lost.
             </ModalDescription>
           </ModalBody>
           <ModalDivider />
           <ModalFooter>
             <ModalActions>
-              <ModalActionButton variant="soft">Cancel</ModalActionButton>
-              <ModalActionButton>Publish</ModalActionButton>
+              <ModalActionButton variant="soft">Keep editing</ModalActionButton>
+              <ModalActionButton>Discard</ModalActionButton>
             </ModalActions>
           </ModalFooter>
         </ModalContent>
@@ -57,22 +57,22 @@ export function ModalDemo() {
       {/* A stacked header puts the large featured icon above the title. */}
       <ModalRoot>
         <ModalTrigger asChild>
-          <Button variant="outline">Save workspace</Button>
+          <Button variant="outline">Send request</Button>
         </ModalTrigger>
         <ModalContent size="sm">
           <ModalHeader layout="stacked">
             <ModalFeaturedIcon tone="success" />
-            <ModalTitle>Workspace updated</ModalTitle>
+            <ModalTitle>Leave request sent</ModalTitle>
             <ModalCloseButton />
           </ModalHeader>
           <ModalBody>
             <ModalDescription>
-              Your changes are live for every team member.
+              Laila Mansour will review your leave for 24–25 November.
             </ModalDescription>
           </ModalBody>
           <ModalFooter layout="stretch">
             <ModalActions>
-              <ModalActionButton variant="soft">View changes</ModalActionButton>
+              <ModalActionButton variant="soft">View request</ModalActionButton>
               <ModalActionButton>Done</ModalActionButton>
             </ModalActions>
           </ModalFooter>
@@ -83,16 +83,19 @@ export function ModalDemo() {
           content, so the caller always supplies them. */}
       <div dir="rtl">
         <Button onClick={() => setConfirmOpen(true)} variant="outline">
-          نشر الإصدار
+          تجاهل الطلب
         </Button>
         <Modal
-          description="راجع التفاصيل قبل المتابعة. يمكنك التراجع لاحقًا من صفحة الإصدارات."
+          checkboxLabel="لا تُظهر هذا مجددًا"
+          description="لم يُرسل طلبك ليومي 24 و25 نوفمبر بعد. إذا أغلقت الآن فستفقده."
           dir="rtl"
           messages={arabicModalMessages}
           onOpenChange={setConfirmOpen}
           open={confirmOpen}
+          primaryActionLabel="تجاهل"
+          secondaryActionLabel="متابعة التعديل"
           size="default"
-          title="هل تريد نشر هذا الإصدار؟"
+          title="تجاهل طلب الإجازة؟"
         />
       </div>
     </div>

@@ -14,9 +14,9 @@ import type { DemoDirection } from "../types"
 type Period = "monthly" | "yearly"
 
 const prices = {
-  business: { monthly: 79, yearly: 63 },
+  business: { monthly: 3950, yearly: 3150 },
   starter: { monthly: 0, yearly: 0 },
-  team: { monthly: 24, yearly: 19 },
+  team: { monthly: 1200, yearly: 950 },
 } as const
 
 const copy = {
@@ -133,7 +133,9 @@ export function Demo({ direction }: { direction: DemoDirection }) {
                 <div className="grid gap-[var(--bh-space-xxs-2)]">
                   <p className="m-0 flex items-baseline gap-[var(--bh-space-xs-4)]">
                     <span className="text-3xl font-semibold text-foreground" dir="ltr">
-                      ${price}
+                      {direction === "rtl"
+                        ? `${price.toLocaleString("en-US")} ج.م`
+                        : `EGP ${price.toLocaleString("en-US")}`}
                     </span>
                     <span className="text-sm text-muted-foreground">{text.perMonth}</span>
                   </p>

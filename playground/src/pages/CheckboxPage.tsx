@@ -32,68 +32,70 @@ const indeterminateCode = `<div className="flex flex-wrap items-center gap-5">
 </div>`
 
 const fieldCode = `<div className="grid gap-4">
-  <CheckboxField label="Label" />
-  <CheckboxField defaultChecked label="Label" description="Support text" />
-  <CheckboxField controlPosition="end" label="Label" />
-  <CheckboxField controlPosition="end" label="Label" description="Support text" />
-  <CheckboxField disabled label="Label" description="Support text" />
+  <CheckboxField label="Order updates" />
+  <CheckboxField defaultChecked label="Friday market deals" description="New prices every Thursday night." />
+  <CheckboxField controlPosition="end" label="Pay cash on delivery" />
+  <CheckboxField controlPosition="end" label="Send me a reminder" description="We text you a day before delivery." />
+  <CheckboxField disabled label="Mango season alerts" description="Turns on again next summer." />
   <div dir="rtl">
-    <CheckboxField label="التسمية" description="نص مساعد" />
+    <CheckboxField label="عروض سوق الجمعة" description="أسعار جديدة كل خميس مساءً." />
   </div>
 </div>`
 
 const cardStatesCode = `<div className="grid gap-4 lg:grid-cols-2">
   <CheckboxCard
-    label="Label"
-    description="checkbox card description"
+    label="Mango box"
+    description="5 kg from Moshtohor, EGP 180"
     media={<UserIcon aria-hidden="true" focusable="false" strokeWidth={2.1} />}
   />
   <CheckboxCard
     checked
-    label="Label"
-    description="checkbox card description"
+    label="Mango box"
+    description="5 kg from Moshtohor, EGP 180"
     media={<UserIcon aria-hidden="true" focusable="false" strokeWidth={2.1} />}
   />
   <CheckboxCard
     disabled
-    label="Label"
-    description="checkbox card description"
+    label="Mango box"
+    description="5 kg from Moshtohor, EGP 180"
     media={<UserIcon aria-hidden="true" focusable="false" strokeWidth={2.1} />}
   />
 </div>`
 
 const cardLayoutsCode = `<div className="grid gap-4 lg:grid-cols-2">
   <CheckboxCard
-    label="Label"
-    description="checkbox card description"
+    label="Mango box"
+    description="5 kg from Moshtohor, EGP 180"
     media={<UserIcon aria-hidden="true" focusable="false" strokeWidth={2.1} />}
   />
   <CheckboxCard
     controlPosition="start"
-    label="Label"
-    description="checkbox card description"
+    label="Herb bundle"
+    description="Free on orders over EGP 300"
   />
-  <CheckboxCard checked label="Label" />
-  <CheckboxCard checked controlPosition="start" label="Label" />
+  <CheckboxCard checked label="Cash on delivery" />
+  <CheckboxCard checked controlPosition="start" label="Leave at the door" />
 </div>`
 
 const rtlCode = `<div dir="rtl" className="grid gap-4 lg:grid-cols-2">
   <CheckboxCard
     checked
-    label="التسمية"
-    description="وصف بطاقة مربع الاختيار"
+    label="صندوق مانجو"
+    description="5 كجم من مشتهر، 180 ج.م"
     media={<UserIcon aria-hidden="true" focusable="false" strokeWidth={2.1} />}
   />
   <CheckboxCard
     controlPosition="start"
-    label="التسمية"
-    description="وصف بطاقة مربع الاختيار"
+    label="صندوق مانجو"
+    description="5 كجم من مشتهر، 180 ج.م"
   />
 </div>`
 
-const arabicLabel = "التسمية"
-const arabicDescription = "وصف بطاقة مربع الاختيار"
-const arabicSupportText = "نص مساعد"
+// A Qalyubia Fresh order in Arabic: the mango box card and the Friday deals alert.
+const arabicLabel = "صندوق مانجو"
+const arabicDescription = "5 كجم من مشتهر، 180 ج.م"
+const arabicFieldLabel = "عروض سوق الجمعة"
+const arabicSupportText = "أسعار جديدة كل خميس مساءً."
 
 export function CheckboxPage({ tokens }: { tokens: Record<string, string> }) {
   return (
@@ -140,7 +142,7 @@ export function CheckboxPage({ tokens }: { tokens: Record<string, string> }) {
             <CheckboxCard
               checked={checked}
               controlPosition={selection["control-position"] as "start" | "end"}
-              label="Label"
+              label="Cash on delivery"
             />
           )
         },
@@ -179,8 +181,8 @@ function CheckboxCardStatePreview({ state }: { state: CheckboxCardState }) {
         data-audit-checkbox
         checked={state.checked}
         disabled={state.id === "disabled"}
-        label="Label"
-        description="checkbox card description"
+        label="Mango box"
+        description="5 kg from Moshtohor, EGP 180"
         media={<UserLineIcon />}
       />
     </div>
@@ -231,37 +233,37 @@ const checkboxAlternatives: DocAlternative[] = [
     children: (
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="grid content-start gap-4">
-          <CheckboxField data-audit-checkbox-field label="Label" />
+          <CheckboxField data-audit-checkbox-field label="Order updates" />
           <CheckboxField
             data-audit-checkbox-field
             defaultChecked
-            description="Support text"
-            label="Label"
+            description="New prices every Thursday night."
+            label="Friday market deals"
           />
           <CheckboxField
             data-audit-checkbox-field
             disabled
-            description="Support text"
-            label="Label"
+            description="Turns on again next summer."
+            label="Mango season alerts"
           />
         </div>
         <div className="grid content-start gap-4">
           <CheckboxField
             controlPosition="end"
             data-audit-checkbox-field
-            label="Label"
+            label="Pay cash on delivery"
           />
           <CheckboxField
             controlPosition="end"
             data-audit-checkbox-field
-            description="Support text"
-            label="Label"
+            description="We text you a day before delivery."
+            label="Send me a reminder"
           />
           <div dir="rtl">
             <CheckboxField
               data-audit-checkbox-field
               description={arabicSupportText}
-              label={arabicLabel}
+              label={arabicFieldLabel}
             />
           </div>
         </div>
@@ -292,22 +294,22 @@ const checkboxAlternatives: DocAlternative[] = [
       <div className="grid w-full gap-4 lg:grid-cols-2">
         <CheckboxCard
           data-audit-checkbox
-          label="Label"
-          description="checkbox card description"
+          label="Mango box"
+          description="5 kg from Moshtohor, EGP 180"
           media={<UserLineIcon />}
         />
         <CheckboxCard
           data-audit-checkbox
           controlPosition="start"
-          label="Label"
-          description="checkbox card description"
+          label="Herb bundle"
+          description="Free on orders over EGP 300"
         />
-        <CheckboxCard data-audit-checkbox checked label="Label" />
+        <CheckboxCard data-audit-checkbox checked label="Cash on delivery" />
         <CheckboxCard
           data-audit-checkbox
           checked
           controlPosition="start"
-          label="Label"
+          label="Leave at the door"
         />
       </div>
     ),

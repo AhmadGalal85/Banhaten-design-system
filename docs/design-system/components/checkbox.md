@@ -43,8 +43,8 @@ Generated from `doDont` in the component's registry contract.
 <Checkbox aria-label="Accept terms" />
 
 <CheckboxCard
-  title="Email updates"
-  description="Receive product and billing notifications."
+  title="Order updates"
+  description="A text when your order leaves the shop."
   controlPosition="start"
 />
 ```
@@ -63,13 +63,13 @@ Generated from `doDont` in the component's registry contract.
 `CheckboxField` is the Figma Checkbox Label: a `label` element that wraps the checkbox and its text, so the whole row toggles it.
 
 ```tsx
-<CheckboxField label="Email me a weekly summary" />
+<CheckboxField label="Friday market deals" />
 <CheckboxField
   defaultChecked
-  label="Share usage data"
-  description="Helps us improve the product."
+  label="Order updates"
+  description="A text when your order leaves the shop."
 />
-<CheckboxField controlPosition="end" label="Remember this device" />
+<CheckboxField controlPosition="end" label="Send me a reminder" />
 ```
 
 - The checkbox sits 8px from the text on either side (`--bh-checkbox-field-gap`), and the description sits directly under the label (`--bh-checkbox-field-content-gap`, 0).

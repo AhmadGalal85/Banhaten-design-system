@@ -15,13 +15,13 @@ import {
 
 const typeLabels = {
   everything: "Everything",
-  articles: "Articles",
-  videos: "Videos",
+  articles: "Textbooks",
+  videos: "Novels",
 }
 
 const orderLabels = {
-  recent: "Recently bookmarked",
-  oldest: "Oldest bookmarked",
+  recent: "Recently added",
+  oldest: "Oldest first",
   title: "Title",
 }
 
@@ -44,9 +44,9 @@ export function CollectionFilterBarDemo() {
       }}
     >
       <ToolbarSearch
-        aria-label="Search bookmarks"
+        aria-label="Search books"
         density="default"
-        placeholder="Search words, people, or folders"
+        placeholder="Search titles, authors, or shelves"
         shortcutKeys={["Mod", "F"]}
         width="full"
       />
@@ -98,8 +98,8 @@ export function CollectionFilterBarDemo() {
             value={typeLabels[typeFilter]}
           >
             <SelectMenuItem label="Everything" value="everything" />
-            <SelectMenuItem label="Articles" value="articles" />
-            <SelectMenuItem label="Videos" value="videos" />
+            <SelectMenuItem label="Textbooks" value="articles" />
+            <SelectMenuItem label="Novels" value="videos" />
           </Select>
         </Field>
 
@@ -118,8 +118,8 @@ export function CollectionFilterBarDemo() {
             triggerId="collection-filter-order"
             value={orderLabels[order]}
           >
-            <SelectMenuItem label="Recently bookmarked" value="recent" />
-            <SelectMenuItem label="Oldest bookmarked" value="oldest" />
+            <SelectMenuItem label="Recently added" value="recent" />
+            <SelectMenuItem label="Oldest first" value="oldest" />
             <SelectMenuItem label="Title" value="title" />
           </Select>
         </Field>

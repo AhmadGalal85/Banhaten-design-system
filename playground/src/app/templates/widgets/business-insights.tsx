@@ -21,7 +21,7 @@ export function BusinessRevenueWidget() {
     <header className="bh-business__header"><h2>Revenue</h2><BusinessPeriodPicker label="Business revenue period" value={period} onChange={setPeriod} /></header>
     <div className="bh-widget__body">
       <div className="bh-widget__row"><div><span className="bh-widget__label">Total collected</span><strong className="bh-widget__number" aria-live="polite">{formatMoney(snapshot.revenue)}</strong></div><Badge color="neutral" badgeStyle="light" type="leading-icon"><ArrowUpRightIcon aria-hidden="true" />{snapshot.growth.toFixed(0)}%</Badge></div>
-      <div className="bh-widget__legend"><span><i />Current period</span><span><i className="bh-widget__legend-previous" />Previous period</span><span>USD</span></div>
+      <div className="bh-widget__legend"><span><i />Current period</span><span><i className="bh-widget__legend-previous" />Previous period</span><span>EGP</span></div>
       <ChartContainer className="bh-business__chart" aria-label={`Revenue ${formatMoney(snapshot.revenue)}, compared with ${formatMoney(snapshot.previous)} in the previous period`} config={{ current: { color: "var(--bh-chart-categorical-information)", label: "Current period" }, previous: { color: "var(--bh-content-muted)", label: "Previous period" } }}>
         <LineChart data={getBusinessSeries(period)} margin={{ top: chartSpace.inset, right: chartSpace.inset, bottom: chartSpace.none, left: chartSpace.none }} accessibilityLayer>
           <CartesianGrid vertical={false} />
@@ -47,19 +47,19 @@ export function BusinessSummaryWidget() {
     event.preventDefault()
     const query = question.trim().toLowerCase()
     if (!query) return
-    if (/ppf|film|service|package/.test(query)) setAnswer(`Paint protection film generated ${snapshot.share}% of revenue (${formatMoney(snapshot.revenue * snapshot.share / 100)}). Higher-value packages are the biggest contributor in this snapshot.`)
+    if (/sprint|design|service|package/.test(query)) setAnswer(`Design sprints generated ${snapshot.share}% of revenue (${formatMoney(snapshot.revenue * snapshot.share / 100)}). Higher-value packages are the biggest contributor in this snapshot.`)
     else if (/job|ticket|average/.test(query)) setAnswer(`${snapshot.jobs} jobs were completed, ${snapshot.fewerJobs} fewer than the previous period. Average ticket rose ${snapshot.ticketGrowth.toFixed(1)}% to ${formatMoney(snapshot.average)}.`)
     else if (/revenue|growth|money|sales/.test(query)) setAnswer(`Revenue grew from ${formatMoney(snapshot.previous)} to ${formatMoney(snapshot.revenue)} — an increase of ${formatMoney(snapshot.revenue - snapshot.previous)} (${snapshot.growth.toFixed(0)}%).`)
-    else setAnswer("This sample summary can explain revenue, completed jobs, average ticket, and paint protection film. Try “What drove revenue growth?”")
+    else setAnswer("This sample summary can explain revenue, completed jobs, average ticket, and design sprints. Try “What drove revenue growth?”")
   }
   return <WidgetCard label="Business AI summary" tone="blue">
     <header className="bh-business__header"><h2>AI summary</h2><BusinessPeriodPicker label="Business summary period" value={period} onChange={(next) => { setPeriod(next); setAnswer("") }} /></header>
     <div className="bh-widget__body">
-      <div className="bh-business-summary__intro"><SparklesIcon aria-hidden="true" /><p>Your revenue is up <strong>{snapshot.growth.toFixed(0)}%</strong> despite completing fewer jobs. Higher-value paint protection film packages helped lift your average ticket.</p></div>
+      <div className="bh-business-summary__intro"><SparklesIcon aria-hidden="true" /><p>Your revenue is up <strong>{snapshot.growth.toFixed(0)}%</strong> despite completing fewer jobs. Higher-value design sprint packages helped lift your average ticket.</p></div>
       <ul className="bh-business-summary__signals">
         <li><ArrowUpRightIcon aria-hidden="true" className="bh-business__success" /><span>Average ticket increased <strong>{snapshot.ticketGrowth.toFixed(1)}%</strong></span></li>
         <li><ArrowDownRightIcon aria-hidden="true" className="bh-business__danger" /><span><strong>{snapshot.fewerJobs} fewer jobs</strong> completed</span></li>
-        <li><ChartPieIcon aria-hidden="true" /><span>PPF generated <strong>{snapshot.share}%</strong> of revenue</span></li>
+        <li><ChartPieIcon aria-hidden="true" /><span>Sprints generated <strong>{snapshot.share}%</strong> of revenue</span></li>
       </ul>
       <form className="bh-business-summary__ask" onSubmit={ask}><Input aria-label="Ask about this business summary" hasLabel={false} placeholder="Ask about your business" value={question} onChange={(event) => setQuestion(event.target.value)} /><Button variant="secondary" size="icon-lg" type="submit" aria-label="Ask summary" disabled={!question.trim()}><ArrowUpIcon aria-hidden="true" /></Button></form>
       {answer && <p className="bh-business__notice" role="status">{answer}</p>}

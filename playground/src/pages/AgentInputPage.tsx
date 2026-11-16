@@ -59,7 +59,7 @@ const arabicSkills: AgentInputSkill[] = [
 ]
 
 const enhanced =
-  "Rewrite this prompt to be clear and specific: state the goal, add the relevant context and constraints, define the expected output format and tone, and note any assumptions. Ask a clarifying question first if key details are missing."
+  "Write a short notice for riders at Banha station: the 8:10 express to Ramses is running 25 minutes late and now arrives at 9:20. Keep it friendly, add an Arabic version, and say where riders can follow live updates."
 
 async function mockEnhance(_prompt: string, signal: AbortSignal) {
   await new Promise((resolve) => setTimeout(resolve, 2500))
@@ -85,8 +85,8 @@ export function AgentInputBase() {
 const minimalCode = `<AgentInput onSend={({ text }) => submit(text)} placeholder="Message" />`
 
 const controlledCode = `const [attachments, setAttachments] = useState<AgentInputAttachment[]>([
-  { id: "brief", kind: "file", name: "launch-brief.pdf" },
-  { id: "hero", kind: "image", name: "hero.png" },
+  { id: "brief", kind: "file", name: "winter-timetable.pdf" },
+  { id: "hero", kind: "image", name: "platform-2.png" },
 ])
 
 <AgentInput
@@ -129,7 +129,7 @@ const noticesCode = `<AgentInput
           action={<Button onClick={requestNotifications} size="xs">Notify</Button>}
           onDismiss={() => setAskToNotify(false)}
         >
-          Get notified when the agent replies.
+          Get notified when the delay notice is ready.
         </AgentInputNotice>
       )}
       {modelNotice && (
@@ -167,7 +167,7 @@ function WithNotices({ rtl = false }: { rtl?: boolean }) {
                 dismissLabel={rtl ? "إغلاق" : undefined}
                 onDismiss={() => setAskToNotify(false)}
               >
-                {rtl ? "احصل على إشعار عند رد الوكيل." : "Get notified when the agent replies."}
+                {rtl ? "نبّهني عندما يجهز إشعار التأخير." : "Get notified when the delay notice is ready."}
               </AgentInputNotice>
             ) : null}
             {modelNotice ? (
@@ -225,8 +225,8 @@ function Sendable(props: React.ComponentProps<typeof AgentInput>) {
 
 function ControlledAttachments() {
   const [attachments, setAttachments] = React.useState<AgentInputAttachment[]>([
-    { id: "brief", kind: "file", name: "launch-brief.pdf" },
-    { id: "hero", kind: "image", name: "hero.png" },
+    { id: "brief", kind: "file", name: "winter-timetable.pdf" },
+    { id: "hero", kind: "image", name: "platform-2.png" },
   ])
 
   return (
@@ -275,7 +275,7 @@ export function AgentInputPage() {
                 selection.content === "chips" ? ["code-review"] : []
               }
               defaultValue={
-                selection.content === "empty" ? "" : "Summarize the release notes"
+                selection.content === "empty" ? "" : "Draft the train delay notice"
               }
               skills={skills}
             />

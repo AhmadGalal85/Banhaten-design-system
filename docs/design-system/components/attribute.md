@@ -33,13 +33,13 @@ Use `AttributeCard` for the surface, `AttributeHeader` for optional title and de
 ```tsx
 <AttributeCard>
   <AttributeHeader
-    title="Company profile"
-    description="Key-value information in a scannable card."
+    title="Shipment NS-2048"
+    description="Nile Shipping · Toukh to Banha"
   />
   <AttributeList>
-    <AttributeItem label="Name">Acme Corporation</AttributeItem>
-    <AttributeItem label="Type">Business</AttributeItem>
-    <AttributeItem label="Industry">Software</AttributeItem>
+    <AttributeItem label="Item">Mango crate</AttributeItem>
+    <AttributeItem label="From">Toukh</AttributeItem>
+    <AttributeItem label="Service">Express</AttributeItem>
   </AttributeList>
 </AttributeCard>
 ```
@@ -68,7 +68,7 @@ Labels and values are both body-sm regular (`14px / 20px`, weight 400): the labe
 
 ```tsx
 <AttributeList density="comfortable">
-  <AttributeItem label="Requester">Mohamed Ali</AttributeItem>
+  <AttributeItem label="Requester">Naguib Fawzy</AttributeItem>
   <AttributeItem label="Start date">1 December 2026</AttributeItem>
 </AttributeList>
 ```

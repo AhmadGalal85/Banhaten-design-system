@@ -19,6 +19,7 @@ import {
   Avatar,
   AvatarBadge,
   AvatarFallback,
+  AvatarImage,
 } from "@/components/ui/avatar"
 import { Badge, type BadgeColor, type BadgeStyle } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -28,6 +29,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Select, SelectMenuItem } from "@/components/ui/select"
 import { Textarea } from "@/components/ui/textarea"
 import registry from "../../../registry/index.json"
+import { castPortrait } from "../lib/portraits"
 import { ComponentPageHeader, SectionHeader } from "../playground/shared"
 
 type Category =
@@ -1621,10 +1623,17 @@ const simpleListRows: ListPreviewRow[] = [
   },
 ]
 
+// Each person in the avatar list keeps one library portrait.
+const avatarListPortraits: Record<string, string> = {
+  layla: castPortrait("Laila Mansour"),
+  mariam: castPortrait("Menna Hassan"),
+  omar: castPortrait("Naguib Fawzy"),
+}
+
 const avatarListRows: ListPreviewRow[] = [
   {
     id: "mariam",
-    title: "Mariam Hassan",
+    title: "Menna Hassan",
     description: "Product designer",
     initials: "MH",
     badge: "Online",
@@ -1632,17 +1641,17 @@ const avatarListRows: ListPreviewRow[] = [
   },
   {
     id: "omar",
-    title: "Omar Saleh",
+    title: "Naguib Fawzy",
     description: "Frontend engineer",
-    initials: "OS",
+    initials: "NF",
     badge: "Busy",
     badgeColor: "amber",
   },
   {
     id: "layla",
-    title: "Layla Nasser",
+    title: "Laila Mansour",
     description: "Customer success",
-    initials: "LN",
+    initials: "LM",
     badge: "Away",
     badgeColor: "neutral",
   },
@@ -1836,6 +1845,7 @@ function ListPatternPreview() {
             {avatarListRows.map((row) => (
               <li className={listPreviewFramedRowClassName} key={row.id}>
                 <Avatar size="sm">
+                  <AvatarImage alt="" src={avatarListPortraits[row.id]} />
                   <AvatarFallback size="sm">{row.initials}</AvatarFallback>
                   <AvatarBadge
                     className={

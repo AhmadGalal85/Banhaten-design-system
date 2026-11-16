@@ -143,15 +143,19 @@ test.describe("component visual baseline", () => {
 })
 
 async function canonicalPreview(page: Page, definition: StaticPageDefinition) {
-  for (const selector of [
-    `#${definition.id}-base-card`,
-    `[data-registry-component-docs="${definition.id}"]`,
-  ]) {
-    const candidate = page.locator(selector).first()
-    if (await candidate.count()) return candidate
+  // Every component page renders a Preview card; wait for it instead of
+  // checking once, or a slow page falls through to the whole main column.
+  const baseCard = page.locator(`#${definition.id}-base-card`).first()
+  try {
+    await baseCard.waitFor({ state: "visible", timeout: lazyPageTimeout })
+    return baseCard
+  } catch {
+    const registryDocs = page
+      .locator(`[data-registry-component-docs="${definition.id}"]`)
+      .first()
+    if (await registryDocs.count()) return registryDocs
+    return page.locator("main#main-content")
   }
-
-  return page.locator("main#main-content")
 }
 
 async function openComponent(

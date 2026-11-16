@@ -10,23 +10,29 @@ const registryIndex = JSON.parse(
   components: Record<
     string,
     {
-      doDont?: unknown[]
       figma?: { components?: { url: string }[]; page: string }
       keyboard?: unknown[]
     }
   >
 }
 
-const componentChanges = JSON.parse(
-  readFileSync(new URL("../../registry/component-changes.json", import.meta.url), "utf8")
-) as { components: Record<string, unknown[]> }
+const changelogReleases = (
+  readFileSync(new URL("../../CHANGELOG.md", import.meta.url), "utf8").match(/^## /gm) ?? []
+).length
 
 /**
- * Every documentation page must expose the same shape: a When to use section,
- * a Base section, an Alternatives section, and a live-measured Anatomy
- * inspector. This is the gate
+ * Every documentation page must expose the same shape, in the same order:
+ * Preview (#<id>-base), Installation, Examples (#<id>-alternatives), API
+ * Reference and Accessibility. This is the gate
  * that keeps the docs consistent as components are added.
  */
+const sectionOrder = [
+  "base",
+  "installation",
+  "alternatives",
+  "api",
+  "accessibility",
+]
 const documentedPages = staticPageDefinitions.filter(
   (definition) =>
     (definition.kind === "component" || definition.kind === "new-component") &&
@@ -34,37 +40,9 @@ const documentedPages = staticPageDefinitions.filter(
     definition.installable !== false
 )
 
-/**
- * Components with no single inline measurable root. Three shapes qualify:
- * portal-only overlays whose surface exists only while open, canvases whose
- * every dimension is supplied by the caller, and installable composition
- * bundles that intentionally aggregate several independent component roots.
- * Anything else must ship anatomy.
- */
-const pagesWithoutAnatomy = new Set<string>([
-  "alert-dialog",
-  "aspect-ratio",
-  "carousel",
-  "catalog-components",
-  "chart",
-  "context-menu",
-  "file-upload",
-  "hover-card",
-  "menubar",
-  "modal",
-  "navigation-menu",
-  "popover",
-  "resizable",
-  "scroll-area",
-  "sheet",
-  "skeleton",
-  "toast",
-  "tooltip",
-])
-
 test.describe("documentation consistency", () => {
   for (const definition of documentedPages) {
-    test(`${definition.id} documents base, anatomy, and alternatives`, async ({
+    test(`${definition.id} documents preview, examples and reference`, async ({
       page,
     }) => {
       const consoleErrors: string[] = []
@@ -89,25 +67,33 @@ test.describe("documentation consistency", () => {
         `${definition.id} is missing its Alternatives section`
       ).toBeVisible()
 
-      // Lifecycle, tier and since badges sit above the page title.
+      // The Copy page menu sits beside the page title.
       await expect(
-        page.locator("[data-component-lifecycle]").first(),
-        `${definition.id} is missing its lifecycle badges`
+        page.locator("[data-copy-page]").first(),
+        `${definition.id} is missing its Copy page menu`
       ).toBeVisible()
 
-      // When to use comes from the contract's recommendedFor and avoidWhen,
-      // and it leads the page so fit rules come before the API.
-      const guidance = page.locator("[data-usage-guidance]").first()
-      await expect(
-        guidance,
-        `${definition.id} is missing its When to use section`
-      ).toBeVisible()
-      for (const kind of ["use", "avoid"]) {
-        await expect(
-          guidance.locator(`[data-usage-guidance-list="${kind}"] li`).first(),
-          `${definition.id} When to use has no "${kind}" entries`
-        ).toBeVisible()
+      // Sections the page has must appear in the documented order. Chart
+      // builds its own page and only shares the registry sections.
+      if (definition.id !== "chart") {
+        const presentOrder = await page.evaluate(
+          ({ id, order }) =>
+            order.filter((key) => document.getElementById(`${id}-${key}`)),
+          { id: definition.id, order: sectionOrder }
+        )
+        const domOrder = await page.evaluate(
+          ({ id, keys }) =>
+            keys
+              .map((key) => ({ key, node: document.getElementById(`${id}-${key}`)! }))
+              .sort((a, b) =>
+                a.node.compareDocumentPosition(b.node) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1
+              )
+              .map((entry) => entry.key),
+          { id: definition.id, keys: presentOrder }
+        )
+        expect(domOrder, `${definition.id} sections are out of order`).toEqual(presentOrder)
       }
+
 
       // Accessibility status comes from registry/accessibility-status.json:
       // automated scan, keyboard, roles and names, RTL, and screen reader.
@@ -118,34 +104,11 @@ test.describe("documentation consistency", () => {
         `${definition.id} is missing its Accessibility status rows`
       ).toHaveCount(5)
 
-      // Recent changes come from registry/component-changes.json, newest first,
-      // capped at six entries.
-      const changes = page.locator(`[data-recent-changes="${definition.id}"]`)
-      await expect(
-        changes,
-        `${definition.id} is missing its Recent changes section`
-      ).toBeAttached()
-      await expect(changes.locator("[data-recent-change]")).toHaveCount(
-        Math.min(componentChanges.components[definition.id]?.length ?? 0, 6)
-      )
-
-      if (!pagesWithoutAnatomy.has(definition.id)) {
-        const inspector = page.locator("[data-anatomy-inspector]").first()
-        await expect(
-          inspector,
-          `${definition.id} is missing its Anatomy inspector`
-        ).toBeVisible()
-
-        // Every component uses one stable measured shape. Variant controls are
-        // documented below as alternatives instead of changing anatomy on hover.
-        await expect(
-          inspector.locator("[data-anatomy-hover-surface]"),
-          `${definition.id} anatomy produced no measured output`
-        ).toBeVisible({ timeout: 10_000 })
-        await expect(
-          inspector.locator("[data-anatomy-spec-matrix]")
-        ).toHaveCount(0)
-      }
+      // The pages stay terse: no Anatomy, When to use, Do and don't or Recent changes section.
+      await expect(page.locator(`#${definition.id}-anatomy`)).toHaveCount(0)
+      await expect(page.locator(`#${definition.id}-when-to-use`)).toHaveCount(0)
+      await expect(page.locator(`#${definition.id}-changes`)).toHaveCount(0)
+      await expect(page.locator(`#${definition.id}-do-dont`)).toHaveCount(0)
 
       expect(
         consoleErrors,
@@ -153,122 +116,6 @@ test.describe("documentation consistency", () => {
       ).toEqual([])
     })
   }
-
-  test("Alert anatomy highlights spacing without swapping layouts", async ({
-    page,
-  }) => {
-    await page.goto("/#alert")
-
-    const inspector = page.locator("#alert-anatomy [data-anatomy-inspector]")
-    const diagram = inspector.locator("[data-anatomy-hover-diagram]")
-    const hoverSurface = diagram.locator("[data-anatomy-hover-surface]")
-    const alert = diagram.locator('[data-slot="alert"]')
-
-    await expect(hoverSurface).toBeVisible()
-    await expect(inspector.locator("[data-anatomy-spec-matrix]")).toHaveCount(0)
-    await expect(alert).toHaveAttribute("data-expandable", "false")
-
-    await inspector.getByRole("button", { name: "3×" }).click()
-
-    const initialBox = await alert.boundingBox()
-    expect(initialBox).not.toBeNull()
-
-    await hoverSurface.hover({ position: { x: 54, y: 84 } })
-    await expect(
-      inspector.locator('[data-anatomy-highlight="part-0"]')
-    ).toBeVisible()
-
-    await hoverSurface.hover({ position: { x: 300, y: 12 } })
-    await expect(
-      inspector.locator('[data-anatomy-highlight="padding-block-start"]')
-    ).toBeVisible()
-
-    const finalBox = await alert.boundingBox()
-    expect(finalBox).not.toBeNull()
-    expect({ height: finalBox?.height, width: finalBox?.width }).toEqual({
-      height: initialBox?.height,
-      width: initialBox?.width,
-    })
-  })
-
-  test("Anatomy zoom uses the design-system segmented control", async ({ page }) => {
-    await page.goto("/#toggle")
-
-    const inspector = page.locator("#toggle-anatomy [data-anatomy-inspector]")
-    const zoom = inspector.getByRole("group", { name: "Diagram zoom" })
-    await expect(zoom).toHaveAttribute("data-slot", "segmented-control")
-    await expect(zoom).toHaveAttribute("data-density", "compact")
-
-    const oneTime = zoom.getByRole("button", { name: "1×" })
-    const threeTimes = zoom.getByRole("button", { name: "3×" })
-    await expect(zoom.locator('button[aria-pressed="true"]')).toHaveCount(1)
-    await oneTime.click()
-    await expect(oneTime).toHaveAttribute("aria-pressed", "true")
-    await threeTimes.click()
-    await expect(threeTimes).toHaveAttribute("aria-pressed", "true")
-    await expect(oneTime).toHaveAttribute("aria-pressed", "false")
-  })
-
-  test("Anatomy rulers keep one uniform 2px dotted stroke at 3×", async ({ page }) => {
-    await page.goto("/#checkbox")
-
-    const inspector = page.locator("#checkbox-anatomy [data-anatomy-inspector]")
-    await expect(inspector.locator("[data-anatomy-hover-surface]")).toBeVisible()
-    await inspector.getByRole("button", { name: "3×" }).click()
-
-    const inlineBoundaries = await inspector
-      .locator('[data-anatomy-ruler-boundary="inline"]')
-      .evaluateAll((nodes) =>
-        nodes.map((node) => {
-          const style = getComputedStyle(node)
-          return {
-            offset: node.getAttribute("data-anatomy-ruler-offset"),
-            strokeStyle: style.borderInlineStartStyle,
-            strokeWidth: style.borderInlineStartWidth,
-          }
-        })
-      )
-    const blockBoundaries = await inspector
-      .locator('[data-anatomy-ruler-boundary="block"]')
-      .evaluateAll((nodes) =>
-        nodes.map((node) => {
-          const style = getComputedStyle(node)
-          return {
-            offset: node.getAttribute("data-anatomy-ruler-offset"),
-            strokeStyle: style.borderTopStyle,
-            strokeWidth: style.borderTopWidth,
-          }
-        })
-      )
-    const inlineBaseline = await inspector
-      .locator('[data-anatomy-ruler-baseline="inline"]')
-      .evaluate((node) => {
-        const style = getComputedStyle(node)
-        return {
-          strokeStyle: style.borderBottomStyle,
-          strokeWidth: style.borderBottomWidth,
-        }
-      })
-
-    expect(inlineBoundaries.length).toBeGreaterThan(2)
-    expect(blockBoundaries.length).toBeGreaterThan(2)
-    expect(
-      new Set(inlineBoundaries.map((boundary) => boundary.offset)).size
-    ).toBe(inlineBoundaries.length)
-    expect(
-      new Set(blockBoundaries.map((boundary) => boundary.offset)).size
-    ).toBe(blockBoundaries.length)
-    expect(
-      [...inlineBoundaries, ...blockBoundaries].every(
-        (boundary) =>
-          boundary.strokeStyle === "dotted" && boundary.strokeWidth === "2px"
-      )
-    ).toBe(true)
-    expect(inlineBaseline).toEqual({
-      strokeStyle: "dotted",
-      strokeWidth: "2px",
-    })
-  })
 
   // Every contract with a keyboard table shows all of its rows on the page.
   for (const [componentId, component] of Object.entries(registryIndex.components)) {
@@ -283,36 +130,21 @@ test.describe("documentation consistency", () => {
     })
   }
 
-  // Every contract with do/don't pairs shows each pair on its page.
-  for (const [componentId, component] of Object.entries(registryIndex.components)) {
-    const pairs = component.doDont?.length ?? 0
-    if (pairs === 0) continue
+  test("Copy page copies the page's markdown", async ({ page, context }) => {
+    await context.grantPermissions(["clipboard-read", "clipboard-write"])
+    await page.goto("/#button")
+    const copyPage = page.locator("[data-copy-page]").first()
 
-    test(`${componentId} shows its do and don't pairs`, async ({ page }) => {
-      await page.goto(`/#${componentId}`)
-      const section = page.locator(`[data-do-dont="${componentId}"]`)
-      await expect(section, `${componentId} is missing its Do and don't section`).toBeVisible()
-      await expect(section.locator("[data-do-dont-pair]")).toHaveCount(pairs)
-      await expect(section.locator('[data-do-dont-card="do"]')).toHaveCount(pairs)
-      await expect(section.locator('[data-do-dont-card="dont"]')).toHaveCount(pairs)
-    })
-  }
+    await expect(copyPage).toHaveAccessibleName("Copy page")
+    await copyPage.click()
+    await expect(copyPage).toHaveAccessibleName("Copied")
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toMatch(/^# Button/)
+  })
 
-  // Every contract with Figma links shows each main component and the page.
-  for (const [componentId, component] of Object.entries(registryIndex.components)) {
-    if (!component.figma) continue
-    const urls = [
-      ...(component.figma.components ?? []).map((entry) => entry.url),
-      component.figma.page,
-    ]
-
-    test(`${componentId} links to Figma`, async ({ page }) => {
-      await page.goto(`/#${componentId}`)
-      const links = page.locator(`[data-component-figma="${componentId}"] a`)
-      await expect(links).toHaveCount(urls.length)
-      for (const [index, url] of urls.entries()) {
-        await expect(links.nth(index)).toHaveAttribute("href", url)
-      }
-    })
-  }
+  test("the Changelog page lists every release in CHANGELOG.md", async ({ page }) => {
+    await page.goto("/#changelog")
+    await expect(page.getByRole("heading", { level: 1, name: "Changelog" })).toBeVisible()
+    await expect(page.locator("[data-changelog-release]")).toHaveCount(changelogReleases)
+    await expect(page.locator("#changelog-unreleased")).toBeVisible()
+  })
 })

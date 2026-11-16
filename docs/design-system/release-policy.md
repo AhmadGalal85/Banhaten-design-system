@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | Stable component | Supported public API, token contract, accessibility behavior, and migration notes | Components |
 | Pattern | Supported composition with a broader layout and product-integration contract | Patterns |
-| Lab | Evaluation or visual-QA surface; not a supported consumer API | Internal / Internal: Visual QA (hidden until "Show internal pages" is on) |
+| Lab | Evaluation or visual-QA surface; not a supported consumer API | Internal (hidden until "Show internal pages" is on) |
 
 ## Lifecycle
 

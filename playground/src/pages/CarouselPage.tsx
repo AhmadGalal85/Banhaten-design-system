@@ -168,7 +168,7 @@ const messagesCode = `<div className="px-12">
     messages={{ nextSlide: "Next photo", previousSlide: "Previous photo" }}
   >
     <CarouselContent>
-      {["Lobby", "Atrium", "Roof"].map((slide) => (
+      {["Banha station", "Tell Atrib", "Nile corniche"].map((slide) => (
         <CarouselItem key={slide}>
           <div className="flex aspect-video items-center justify-center rounded-xl bg-[var(--bh-bg-neutral-subtle)] text-lg font-semibold">
             {slide}
@@ -190,7 +190,7 @@ const rtlCode = `import { arabicCarouselMessages } from "@/components/ui/carouse
     messages={arabicCarouselMessages}
   >
     <CarouselContent>
-      {["الشريحة الأولى", "الشريحة الثانية", "الشريحة الثالثة"].map((slide) => (
+      {["محطة بنها", "تل أتريب", "كورنيش النيل"].map((slide) => (
         <CarouselItem key={slide}>
           <div className="flex aspect-video items-center justify-center rounded-xl bg-[var(--bh-bg-neutral-subtle)] text-lg font-semibold">
             {slide}
@@ -333,7 +333,7 @@ const carouselAlternatives: DocAlternative[] = [
           messages={{ nextSlide: "Next photo", previousSlide: "Previous photo" }}
         >
           <CarouselContent>
-            {["Lobby", "Atrium", "Roof"].map((slide) => (
+            {["Banha station", "Tell Atrib", "Nile corniche"].map((slide) => (
               <CarouselItem key={slide}>
                 <div className="flex aspect-video items-center justify-center rounded-xl bg-[var(--bh-bg-neutral-subtle)] text-lg font-semibold">
                   {slide}
@@ -361,7 +361,7 @@ const carouselAlternatives: DocAlternative[] = [
           messages={arabicCarouselMessages}
         >
           <CarouselContent>
-            {["الشريحة الأولى", "الشريحة الثانية", "الشريحة الثالثة"].map(
+            {["محطة بنها", "تل أتريب", "كورنيش النيل"].map(
               (slide) => (
                 <CarouselItem key={slide}>
                   <div className="flex aspect-video items-center justify-center rounded-xl bg-[var(--bh-bg-neutral-subtle)] text-lg font-semibold">

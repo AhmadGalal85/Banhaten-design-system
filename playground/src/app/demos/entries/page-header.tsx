@@ -7,13 +7,13 @@ import type { DemoDirection } from "../types"
 
 const copy = {
   ltr: {
-    breadcrumbs: ["Settings", "Workspace", "Billing"],
+    breadcrumbs: ["Settings", "Atrib Labs", "Billing"],
     breadcrumbLabel: "Breadcrumb",
-    description: "Manage your plan, payment method and invoices.",
+    description: "Manage the Atrib Labs plan, payment method and invoices.",
     downloadInvoices: "Download invoices",
     rows: [
-      { label: "Current plan", note: "Active", value: "Business, $480.00 / month" },
-      { label: "Next invoice", note: "In 15 days", value: "Nov 15, 2026" },
+      { label: "Current plan", note: "Active", value: "Business, EGP 24,000 / month" },
+      { label: "Next invoice", note: "In 15 days", value: "Dec 1, 2026" },
       { label: "Payment method", note: "Default", value: "Visa ending in 4242" },
       { label: "Seats used", note: "6 left", value: "24 of 30" },
     ],
@@ -23,13 +23,13 @@ const copy = {
     upgrade: "Upgrade plan",
   },
   rtl: {
-    breadcrumbs: ["الإعدادات", "مساحة العمل", "الفوترة"],
+    breadcrumbs: ["الإعدادات", "أتريب لابز", "الفوترة"],
     breadcrumbLabel: "مسار التنقل",
-    description: "أدر خطتك وطريقة الدفع والفواتير.",
+    description: "أدر خطة أتريب لابز وطريقة الدفع والفواتير.",
     downloadInvoices: "تنزيل الفواتير",
     rows: [
-      { label: "الخطة الحالية", note: "نشطة", value: "الأعمال، 480.00 دولار شهرياً" },
-      { label: "الفاتورة القادمة", note: "بعد 15 يوماً", value: "15 نوفمبر 2026" },
+      { label: "الخطة الحالية", note: "نشطة", value: "الأعمال، 24,000 ج.م شهرياً" },
+      { label: "الفاتورة القادمة", note: "بعد 15 يوماً", value: "1 ديسمبر 2026" },
       { label: "طريقة الدفع", note: "الافتراضية", value: "فيزا تنتهي بـ 4242" },
       { label: "المقاعد المستخدمة", note: "متبقي 6", value: "24 من 30" },
     ],

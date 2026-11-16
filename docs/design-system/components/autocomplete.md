@@ -33,7 +33,7 @@ Generated from `recommendedFor` and `avoidWhen` in the component's registry cont
   placeholder="Search people"
   options={[
     { value: "ahmed", label: "Ahmed Galal", addonText: "Design system" },
-    { value: "nora", label: "Nora Ali", addonText: "Product" },
+    { value: "nora", label: "Laila Mansour", addonText: "People & HR" },
   ]}
 />
 ```

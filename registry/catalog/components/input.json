@@ -219,6 +219,7 @@
     "--bh-border-danger-strong",
     "--bh-border-default",
     "--bh-border-disabled",
+    "--bh-border-focus",
     "--bh-border-input",
     "--bh-border-width-default",
     "--bh-content-danger-default",

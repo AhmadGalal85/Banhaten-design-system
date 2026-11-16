@@ -2,16 +2,21 @@ import * as React from "react"
 
 import {
   Select,
+  SelectItemAvatar,
   SelectItemCompanyLogo,
   SelectItemPaymentIcon,
   SelectMenuItem,
 } from "@/components/ui/select"
 
+// Each reviewer shows their own library portrait.
 const reviewers = [
-  { label: "Ahmad Galal", value: "ahmad" },
-  { label: "Sara Ali", value: "sara" },
-  { label: "Omar Hassan", value: "omar" },
+  { label: "Ahmed Galal", portrait: new URL("../assets/avatars/avatar-01.jpg", import.meta.url).href, value: "ahmad" },
+  { label: "Menna Hassan", portrait: new URL("../assets/avatars/avatar-02.jpg", import.meta.url).href, value: "sara" },
+  { label: "Naguib Fawzy", portrait: new URL("../assets/avatars/avatar-07.jpg", import.meta.url).href, value: "omar" },
 ]
+
+// Ahmed pays personally in the billing menus below.
+const ahmedPortrait = new URL("../assets/avatars/avatar-01.jpg", import.meta.url).href
 
 export function SelectDemo() {
   const [assignees, setAssignees] = React.useState(["ahmad", "sara"])
@@ -19,29 +24,34 @@ export function SelectDemo() {
   return (
     <div className="grid gap-[var(--bh-space-6xl-32)]">
       <Select
-        helperText="This is a hint text"
-        label="Label"
-        placeholder="Select User"
+        helperText="EGP 2,400 due on Nov 30."
+        label="Charge to"
+        placeholder="Select a payer"
         state="filled"
-        value="Username"
+        value="Petty cash"
       >
-        <SelectMenuItem itemType="default" label="Text option" addonText="Meta" />
-        <SelectMenuItem itemType="icon" label="Add item" addonText="Action" />
-        <SelectMenuItem itemType="avatar" label="User" addonText="Active" />
-        <SelectMenuItem itemType="company" label="Company" addonText="Workspace" />
-        <SelectMenuItem itemType="payment" label="Visa ending 2048" addonText="Default" />
-        <SelectMenuItem itemType="dot" label="Active status" addonText="Online" selected />
+        <SelectMenuItem itemType="default" label="Project budget" addonText="EGP 18,000 left" />
+        <SelectMenuItem itemType="icon" label="Add a card" addonText="Debit or credit" />
+        <SelectMenuItem
+          itemType="avatar"
+          label="Ahmed Galal"
+          addonText="Personal"
+          media={<SelectItemAvatar src={ahmedPortrait} />}
+        />
+        <SelectMenuItem itemType="company" label="Atrib Labs" addonText="Company account" />
+        <SelectMenuItem itemType="payment" label="Card •••• 4242" addonText="Exp 03/28" />
+        <SelectMenuItem itemType="dot" label="Petty cash" addonText="EGP 1,150 left" selected />
       </Select>
 
-      <Select label="Payment method" value="Mastercard" variant="soft">
+      <Select label="Payment method" value="Mastercard •••• 1881" variant="soft">
         <SelectMenuItem
-          label="Custom payment"
+          label="Mastercard •••• 1881"
           addonText="Primary"
           media={<SelectItemPaymentIcon />}
         />
         <SelectMenuItem
-          label="Custom company"
-          addonText="Team"
+          label="Atrib Labs"
+          addonText="Invoice"
           media={<SelectItemCompanyLogo />}
         />
       </Select>
@@ -57,6 +67,7 @@ export function SelectDemo() {
             key={reviewer.value}
             itemType="avatar"
             label={reviewer.label}
+            media={<SelectItemAvatar src={reviewer.portrait} />}
             value={reviewer.value}
           />
         ))}
@@ -74,6 +85,7 @@ export function SelectDemo() {
             key={reviewer.value}
             itemType="avatar"
             label={reviewer.label}
+            media={<SelectItemAvatar src={reviewer.portrait} />}
             value={reviewer.value}
           />
         ))}
@@ -81,47 +93,48 @@ export function SelectDemo() {
 
       <Select
         dir="rtl"
-        helperText="نص توضيحي"
-        label="ملصق"
-        placeholder="اختر مستخدمًا"
+        helperText="2,400 ج.م مستحقة في 30 نوفمبر."
+        label="الخصم من"
+        placeholder="اختر جهة الدفع"
         state="filled"
-        value="اسم المستخدم"
+        value="العهدة النقدية"
       >
         <SelectMenuItem
           dir="rtl"
           itemType="default"
-          label="خيار نصي"
-          addonText="بيانات"
+          label="ميزانية المشروع"
+          addonText="متبقٍ 18,000 ج.م"
         />
         <SelectMenuItem
           dir="rtl"
           itemType="icon"
-          label="إضافة"
-          addonText="إجراء"
+          label="إضافة بطاقة"
+          addonText="خصم أو ائتمان"
         />
         <SelectMenuItem
           dir="rtl"
           itemType="avatar"
-          label="مستخدم"
-          addonText="نشط"
+          label="أحمد جلال"
+          addonText="شخصي"
+          media={<SelectItemAvatar src={ahmedPortrait} />}
         />
         <SelectMenuItem
           dir="rtl"
           itemType="company"
-          label="شركة"
-          addonText="مساحة عمل"
+          label="أتريب لابس"
+          addonText="حساب الشركة"
         />
         <SelectMenuItem
           dir="rtl"
           itemType="payment"
-          label="بطاقة تنتهي بـ 2048"
-          addonText="افتراضي"
+          label="بطاقة •••• 4242"
+          addonText="تنتهي 03/28"
         />
         <SelectMenuItem
           dir="rtl"
           itemType="dot"
-          label="حالة نشطة"
-          addonText="متصل"
+          label="العهدة النقدية"
+          addonText="متبقٍ 1,150 ج.م"
           selected
         />
       </Select>

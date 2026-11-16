@@ -30,14 +30,14 @@ export function ChartControlsGallery() {
         <NativeSelect label="Line curve" size="md" value={curve} onChange={event => setCurve(event.target.value as ChartCurve)} options={options(["linear", "smooth", "bump", "monotone", "monotoneX", "monotoneY", "natural", "step"])} />
         <NativeSelect label="Axis cursor" size="md" value={cursor ? "visible" : "hidden"} onChange={event => setCursor(event.target.value === "visible")} options={options(["visible", "hidden"])} />
       </div>
-      <DocsExampleCard id="chart-components-preview" title="Tooltip, legend, dots, and brush" description="Choose a style, hover for values, toggle legend entries, and drag the range handles. The code updates with your selection." code={chartExampleCode({ id: "companions", title: "Chart components", description: "Shared interactive chart components", spec })}>
+      <DocsExampleCard id="chart-components-preview" title="Tooltip, legend, dots, and brush" code={chartExampleCode({ id: "companions", title: "Chart components", description: "Shared interactive chart components", spec })}>
         <DataChart label="Chart components" spec={spec} />
       </DocsExampleCard>
       <div className="bh-chart-gallery__grid">
-        <DocsExampleCard id="chart-components-loading" title="Loading" description="A labelled loading state while data is arriving." code={'<DataChart label="Revenue" loading spec={{ family: "line", data: [] }} />'}>
+        <DocsExampleCard id="chart-components-loading" title="Loading" code={'<DataChart label="Revenue" loading spec={{ family: "line", data: [] }} />'}>
           <DataChart label="Revenue" loading spec={{ family: "line", data: [] }} />
         </DocsExampleCard>
-        <DocsExampleCard id="chart-components-empty" title="Empty" description="A clear message when no data is available." code={'<DataChart label="Revenue" spec={{ family: "line", data: [] }} />'}>
+        <DocsExampleCard id="chart-components-empty" title="Empty" code={'<DataChart label="Revenue" spec={{ family: "line", data: [] }} />'}>
           <DataChart label="Revenue" spec={{ family: "line", data: [] }} />
         </DocsExampleCard>
       </div>

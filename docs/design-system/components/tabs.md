@@ -29,8 +29,8 @@ Generated from `recommendedFor` and `avoidWhen` in the component's registry cont
 
 ```tsx
 <Tabs
-  ariaLabel="Project sections"
-  items={["Overview", "Activity", "Settings"]}
+  ariaLabel="Station sections"
+  items={["Departures", "Arrivals", "Tickets"]}
   variant="underline"
 />
 ```
@@ -60,7 +60,7 @@ The library `Tabs` frame keeps `16px` gaps and a `1px` divider; the other sizes 
 - Segment and rounded `md` tabs are `40px` inside a `44px` list, `sm` tabs `32px` inside `36px`, and `xs` tabs `28px` inside `32px`.
 
 ```tsx
-<Tabs ariaLabel="Requisition views" items={["All requests", "Needs my approval", "Drafts"]} size="comfortable" />
+<Tabs ariaLabel="Leave request views" items={["All requests", "Needs my approval", "Drafts"]} size="comfortable" />
 ```
 
 ## Token Contract
@@ -156,6 +156,6 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 | `registryDependencies` | None |
 | `features` | `Radix keyboard behavior`, `controlled active index`, `controlled value`, `optional panels`, `content-hug tabs`, `content-safe full-width tabs`, `horizontal overflow without label overlap`, `comfortable view-navigation size: 48px underline tabs 8px apart, inset indicator, no divider`, `pill and brand-pill styles (Figma Tab Item Grey bill / Brand bill): trackless radius-8 chips with a 1px inside outline when active` |
 | `sizes` | `md`, `sm`, `xs`, `comfortable` |
-| `tokens` | `--bh-bg-brand-subtle`, `--bh-bg-default`, `--bh-bg-neutral-subtle`, `--bh-border-brand-strong`, `--bh-border-default`, `--bh-border-width-default`, `--bh-content-brand-default`, `--bh-content-default`, `--bh-content-subtle`, `--bh-font-family`, `--bh-font-weight-medium`, `--bh-interactive-ghost-hover`, `--bh-opacity-60`, `--bh-radius-full`, `--bh-radius-lg-8`, `--bh-radius-md-6`, `--bh-space-3xl-16`, `--bh-space-5xl-24`, `--bh-space-6xl-32`, `--bh-space-7xl-40`, `--bh-space-8xl-48`, `--bh-space-lg-10`, `--bh-space-md-8`, `--bh-space-sm-6`, `--bh-space-xl-12`, `--bh-space-xs-4`, `--bh-space-xxs-2`, `--bh-space-xxxs-1`, `--bh-text-body-sm-regular-font-size`, `--bh-text-body-sm-regular-font-weight`, `--bh-text-body-sm-regular-letter-spacing`, `--bh-text-body-sm-regular-line-height`, `--elevation-button-soft` |
+| `tokens` | `--bh-bg-brand-subtle`, `--bh-bg-default`, `--bh-bg-neutral-subtle`, `--bh-border-brand-strong`, `--bh-border-default`, `--bh-border-focus`, `--bh-border-width-default`, `--bh-content-brand-default`, `--bh-content-default`, `--bh-content-subtle`, `--bh-focus-ring-width`, `--bh-font-family`, `--bh-font-weight-medium`, `--bh-interactive-ghost-hover`, `--bh-opacity-60`, `--bh-radius-full`, `--bh-radius-lg-8`, `--bh-radius-md-6`, `--bh-space-3xl-16`, `--bh-space-5xl-24`, `--bh-space-6xl-32`, `--bh-space-7xl-40`, `--bh-space-8xl-48`, `--bh-space-lg-10`, `--bh-space-md-8`, `--bh-space-sm-6`, `--bh-space-xl-12`, `--bh-space-xs-4`, `--bh-space-xxs-2`, `--bh-space-xxxs-1`, `--bh-text-body-sm-regular-font-size`, `--bh-text-body-sm-regular-font-weight`, `--bh-text-body-sm-regular-letter-spacing`, `--bh-text-body-sm-regular-line-height`, `--elevation-button-soft`, `--elevation-component-focus-outline`, `--elevation-component-focus-ring-inset` |
 | `variants` | `underline`, `segment`, `rounded`, `pill`, `brand-pill` |
 <!-- registry-contract:end -->

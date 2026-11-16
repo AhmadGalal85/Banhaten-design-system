@@ -20,21 +20,33 @@ import { DemoCard } from "./shared"
 const slideoutSizes: SlideoutSize[] = ["small", "medium", "large"]
 const slideoutBreakpoints: SlideoutBreakpoint[] = ["desktop", "mobile"]
 
-function getSlideoutChromeProps(rtl: boolean) {
+type SlideoutPanel = "filters" | "payment" | "profile"
+
+// Each slotted panel gets a heading, header action and primary action that fit it.
+const slideoutChrome = {
+  ltr: {
+    filters: { actionLabel: "Clear all", primaryActionLabel: "Apply", title: "Filters" },
+    payment: { actionLabel: "Share", primaryActionLabel: "Done", title: "Payment" },
+    profile: { actionLabel: "Edit", primaryActionLabel: "Done", title: "Profile" },
+  },
+  rtl: {
+    filters: { actionLabel: "مسح الكل", primaryActionLabel: "تطبيق", title: "عوامل التصفية" },
+    payment: { actionLabel: "مشاركة", primaryActionLabel: "تم", title: "الدفعة" },
+    profile: { actionLabel: "تعديل", primaryActionLabel: "تم", title: "الملف الشخصي" },
+  },
+} as const
+
+function getSlideoutChromeProps(rtl: boolean, panel: SlideoutPanel = "filters") {
   return rtl
     ? {
-        actionLabel: "إجراء",
+        ...slideoutChrome.rtl[panel],
         closeLabel: "إغلاق",
-        primaryActionLabel: "تطبيق",
         secondaryActionLabel: "إلغاء",
-        title: "العنوان",
       }
     : {
-        actionLabel: "Action",
+        ...slideoutChrome.ltr[panel],
         closeLabel: "Close",
-        primaryActionLabel: "Apply",
         secondaryActionLabel: "Cancel",
-        title: "Heading",
       }
 }
 
@@ -43,13 +55,13 @@ const baseCode = `import { Slideout } from "@/banban-components/Slideout"
 export function SlideoutBase() {
   return (
     <Slideout
-      actionLabel="Action"
+      actionLabel="Clear all"
       closeLabel="Close"
       primaryActionLabel="Apply"
       secondaryActionLabel="Cancel"
-      title="Heading"
+      title="Filters"
     >
-      <p>Slideout content</p>
+      <p>Showing all client tasks</p>
     </Slideout>
   )
 }`
@@ -65,7 +77,7 @@ const desktopCode = `<div className="grid gap-5 xl:grid-cols-2">
   </Slideout>
 
   <Slideout
-    {...getSlideoutChromeProps(false)}
+    {...getSlideoutChromeProps(false, "profile")}
     breakpoint="desktop"
     dir="ltr"
     size="medium"
@@ -75,7 +87,7 @@ const desktopCode = `<div className="grid gap-5 xl:grid-cols-2">
 </div>`
 
 const mobileCode = `<Slideout
-  {...getSlideoutChromeProps(false)}
+  {...getSlideoutChromeProps(false, "payment")}
   breakpoint="mobile"
   dir="ltr"
   size="large"
@@ -91,7 +103,7 @@ const sizesCode = `{["small", "medium", "large"].map((size) => (
     dir="ltr"
     size={size}
   >
-    <p>Slideout content</p>
+    <p>Showing all client tasks</p>
   </Slideout>
 ))}`
 
@@ -103,13 +115,13 @@ const chromeCode = `<Slideout
   primaryActionLabel="Apply"
   secondaryActionLabel="Cancel"
   size="small"
-  title="Heading"
+  title="Filters"
 >
   <p>No header action</p>
 </Slideout>
 
 <Slideout
-  actionLabel="Action"
+  actionLabel="Clear all"
   breakpoint="desktop"
   closeLabel="Close"
   dir="ltr"
@@ -117,13 +129,13 @@ const chromeCode = `<Slideout
   primaryActionLabel="Apply"
   secondaryActionLabel="Cancel"
   size="small"
-  title="Heading"
+  title="Filters"
 >
   <p>No footer</p>
 </Slideout>
 
 <Slideout
-  actionLabel="Action"
+  actionLabel="Clear all"
   breakpoint="desktop"
   closeLabel="Close"
   dir="ltr"
@@ -131,7 +143,7 @@ const chromeCode = `<Slideout
   secondaryAction={false}
   secondaryActionLabel="Cancel"
   size="small"
-  title="Heading"
+  title="Filters"
 >
   <p>Primary action only</p>
 </Slideout>`
@@ -146,7 +158,7 @@ const rtlCode = `<Slideout
 </Slideout>
 
 <Slideout
-  {...getSlideoutChromeProps(true)}
+  {...getSlideoutChromeProps(true, "payment")}
   breakpoint="desktop"
   dir="rtl"
   size="large"
@@ -155,7 +167,7 @@ const rtlCode = `<Slideout
 </Slideout>
 
 <Slideout
-  {...getSlideoutChromeProps(true)}
+  {...getSlideoutChromeProps(true, "profile")}
   breakpoint="mobile"
   dir="rtl"
   size="medium"
@@ -178,7 +190,7 @@ export default function SlideoutPage() {
               dir="ltr"
               size="small"
             >
-              <p>Slideout content</p>
+              <p>Showing all client tasks</p>
             </Slideout>
           </SlideoutFrame>
         ),
@@ -211,7 +223,7 @@ export default function SlideoutPage() {
             dir="ltr"
             size={selection.size as SlideoutSize}
           >
-            <p>Slideout content</p>
+            <p>Showing all client tasks</p>
           </Slideout>
         ),
       }}
@@ -257,7 +269,7 @@ const slideoutAlternatives: DocAlternative[] = [
         <DemoCard title="Desktop profile">
           <SlideoutFrame>
             <Slideout
-              {...getSlideoutChromeProps(false)}
+              {...getSlideoutChromeProps(false, "profile")}
               breakpoint="desktop"
               dir="ltr"
               size="medium"
@@ -279,7 +291,7 @@ const slideoutAlternatives: DocAlternative[] = [
       <DemoCard title="Mobile payment form">
         <SlideoutFrame>
           <Slideout
-            {...getSlideoutChromeProps(false)}
+            {...getSlideoutChromeProps(false, "payment")}
             breakpoint="mobile"
             dir="ltr"
             size="large"
@@ -307,7 +319,7 @@ const slideoutAlternatives: DocAlternative[] = [
                 dir="ltr"
                 size={size}
               >
-                <p>Slideout content</p>
+                <p>Showing all client tasks</p>
               </Slideout>
             </SlideoutFrame>
           </DemoCard>
@@ -333,7 +345,7 @@ const slideoutAlternatives: DocAlternative[] = [
               primaryActionLabel="Apply"
               secondaryActionLabel="Cancel"
               size="small"
-              title="Heading"
+              title="Filters"
             >
               <p>No header action</p>
             </Slideout>
@@ -343,7 +355,7 @@ const slideoutAlternatives: DocAlternative[] = [
         <DemoCard title="No footer">
           <SlideoutFrame>
             <Slideout
-              actionLabel="Action"
+              actionLabel="Clear all"
               breakpoint="desktop"
               closeLabel="Close"
               dir="ltr"
@@ -351,7 +363,7 @@ const slideoutAlternatives: DocAlternative[] = [
               primaryActionLabel="Apply"
               secondaryActionLabel="Cancel"
               size="small"
-              title="Heading"
+              title="Filters"
             >
               <p>No footer</p>
             </Slideout>
@@ -361,7 +373,7 @@ const slideoutAlternatives: DocAlternative[] = [
         <DemoCard title="Primary action only">
           <SlideoutFrame>
             <Slideout
-              actionLabel="Action"
+              actionLabel="Clear all"
               breakpoint="desktop"
               closeLabel="Close"
               dir="ltr"
@@ -369,7 +381,7 @@ const slideoutAlternatives: DocAlternative[] = [
               secondaryAction={false}
               secondaryActionLabel="Cancel"
               size="small"
-              title="Heading"
+              title="Filters"
             >
               <p>Primary action only</p>
             </Slideout>
@@ -402,7 +414,7 @@ const slideoutAlternatives: DocAlternative[] = [
         <DemoCard title="Desktop payment RTL">
           <SlideoutFrame>
             <Slideout
-              {...getSlideoutChromeProps(true)}
+              {...getSlideoutChromeProps(true, "payment")}
               breakpoint="desktop"
               dir="rtl"
               size="large"
@@ -415,7 +427,7 @@ const slideoutAlternatives: DocAlternative[] = [
         <DemoCard title="Mobile profile RTL">
           <SlideoutFrame>
             <Slideout
-              {...getSlideoutChromeProps(true)}
+              {...getSlideoutChromeProps(true, "profile")}
               breakpoint="mobile"
               dir="rtl"
               size="medium"

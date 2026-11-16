@@ -88,7 +88,7 @@ Composed modals use the same options on the parts: `<ModalHeader layout="stacked
 - Stacked and centered headers (Figma `_Modal Header` With icon / Icon Center) use `24px 20px 0` padding and a `12px` gap. The featured icon is a `48px` full-radius circle with a status subtle fill (`--bh-bg-{status}-subtle`, `--bh-bg-neutral-soft` for default) and a `24px` glyph in `--bh-content-{status}-default`. The close button pins `14px` from the top and `16px` from the inline end.
 - Footer layouts follow `_Modal Footer`: `stretch` splits the row into equal columns `12px` apart, `vertical` stacks full-width buttons `12px` apart, and `center` centers the actions with a `200px` minimum width.
 - Actions reuse `Button` with `size="sm"`, `variant="soft"` for the secondary action, and the default variant for the primary action.
-- Confirm actions reuse `Button` with `variant="danger"`, `variant="warning"`, or `variant="default"` from the selected intent.
+- Confirm actions reuse `Button`: `variant="danger"` for the danger intent and `variant="default"` otherwise, as the Figma Modal footer does. A warning confirm shows its tone through the warning icon.
 - The opt-out control reuses `Checkbox`.
 - Loading confirm actions reuse the Banhaten `Spinner` component.
 

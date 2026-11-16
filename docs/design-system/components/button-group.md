@@ -34,12 +34,12 @@ Use `ButtonGroup` as the connected container and `ButtonGroupItem` for each acti
 <ButtonGroup aria-label="View options" size="md">
   <ButtonGroupItem>
     <PlusIcon data-icon="inline-start" />
-    Button
+    Day
     <PlusIcon data-icon="inline-end" />
   </ButtonGroupItem>
   <ButtonGroupItem aria-pressed>
     <PlusIcon data-icon="inline-start" />
-    Active
+    Week
     <PlusIcon data-icon="inline-end" />
   </ButtonGroupItem>
 </ButtonGroup>
@@ -141,6 +141,7 @@ Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../..
 ### Next release
 
 - **Changed:** **Button Group**: items fit their content (`itemWidth` now defaults to `"content"`), and the fill is `--bh-interactive-secondary-default`.
+- **Fixed:** Button Group keeps the dividers on both sides of the selected item, as the Figma Button Group Item 1.2 does. The 0.8.0 change that hid them is reverted for ButtonGroup, ToggleGroup and SegmentedControl.
 - **Migration:** Button Group items and Social Buttons get narrower. Pass `itemWidth="fixed"` or a width class to keep the old widths.
 
 ### 0.8.0 (2026-11-08)

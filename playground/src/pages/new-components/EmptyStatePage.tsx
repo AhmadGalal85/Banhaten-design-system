@@ -19,9 +19,9 @@ import {
 
 const illustrationCode = `<EmptyState
   actions={[{ label: "Clear filters", variant: "secondary" }, { label: "New search" }]}
-  description="Try adjusting your search or filters."
+  description="No trains from Banha match these filters."
   illustration={<img alt="" src="/illustrations/no-results.svg" />}
-  title="No results found"
+  title="No trains found"
 />`
 
 function NoResultsIllustration() {
@@ -37,14 +37,14 @@ function NoResultsIllustration() {
 }
 
 const searchActions: EmptyStateAction[] = [
-  { label: "Button", variant: "secondary" },
-  { label: "Button" },
+  { label: "Clear search", variant: "secondary" },
+  { label: "Contact support" },
 ]
 
 const createActions: EmptyStateAction[] = [
   {
     icon: <PlusIcon data-icon="inline-start" />,
-    label: "Create item",
+    label: "New request",
   },
 ]
 
@@ -54,11 +54,11 @@ const linkActions: EmptyStateAction[] = [
 ]
 
 const rtlActions: EmptyStateAction[] = [
-  { label: "إعادة الضبط", variant: "secondary" },
-  { label: "إضافة" },
+  { label: "مسح البحث", variant: "secondary" },
+  { label: "تواصل مع الدعم" },
 ]
-const rtlDescription = "جرب تغيير البحث أو الفلاتر"
-const rtlTitle = "لا توجد نتائج"
+const rtlDescription = "تحقق من رقم التتبع أو جرّب رقمًا آخر."
+const rtlTitle = "لا توجد نتائج للرقم NS-4821"
 
 const baseCode = `import { EmptyState } from "@/components/ui/expanded/EmptyState"
 import { SearchIcon } from "lucide-react"
@@ -66,62 +66,62 @@ import { SearchIcon } from "lucide-react"
 export function EmptyStateBase() {
   return (
     <EmptyState
-      description="Try adjusting your search or filters"
+      description="Check the tracking number or try another one."
       icon={<SearchIcon />}
-      title="No results found"
+      title="No results for “NS-4821”"
     />
   )
 }`
 
 const sizesCode = `<div className="grid gap-5">
   <EmptyState
-    actions={[{ label: "Button", variant: "secondary" }, { label: "Button" }]}
-    description="Try adjusting your search or filters"
+    actions={[{ label: "Clear search", variant: "secondary" }, { label: "Contact support" }]}
+    description="Check the tracking number or try another one."
     icon={<SearchIcon />}
     size="default"
-    title="No results found"
+    title="No results for “NS-4821”"
   />
   <EmptyState
-    actions={[{ icon: <PlusIcon data-icon="inline-start" />, label: "Create item" }]}
-    description="Create a record to start tracking this workflow."
+    actions={[{ icon: <PlusIcon data-icon="inline-start" />, label: "New request" }]}
+    description="Leave requests you send to Laila Mansour show up here."
     icon={<InboxIcon />}
     size="compact"
-    title="Nothing here yet"
+    title="No requests yet"
   />
 </div>`
 
 const alignmentCode = `<div className="grid gap-5">
   <EmptyState
-    actions={[{ icon: <PlusIcon data-icon="inline-start" />, label: "Create item" }]}
+    actions={[{ icon: <PlusIcon data-icon="inline-start" />, label: "New request" }]}
     align="center"
-    description="Create a record to start tracking this workflow."
+    description="Leave requests you send to Laila Mansour show up here."
     icon={<InboxIcon />}
-    title="Nothing here yet"
+    title="No requests yet"
   />
   <EmptyState
-    actions={[{ icon: <PlusIcon data-icon="inline-start" />, label: "Create item" }]}
+    actions={[{ icon: <PlusIcon data-icon="inline-start" />, label: "New request" }]}
     align="start"
-    description="Create a record to start tracking this workflow."
+    description="Leave requests you send to Laila Mansour show up here."
     icon={<InboxIcon />}
     size="compact"
-    title="Nothing here yet"
+    title="No requests yet"
   />
 </div>`
 
 const actionsCode = `{/* Two actions: the first falls back to the secondary variant. */}
 <EmptyState
-  actions={[{ label: "Button", variant: "secondary" }, { label: "Button" }]}
-  description="Try adjusting your search or filters"
+  actions={[{ label: "Clear search", variant: "secondary" }, { label: "Contact support" }]}
+  description="Check the tracking number or try another one."
   icon={<SearchIcon />}
-  title="No results found"
+  title="No results for “NS-4821”"
 />
 
 {/* One action with a leading icon. */}
 <EmptyState
-  actions={[{ icon: <PlusIcon data-icon="inline-start" />, label: "Create item" }]}
-  description="Create a record to start tracking this workflow."
+  actions={[{ icon: <PlusIcon data-icon="inline-start" />, label: "New request" }]}
+  description="Leave requests you send to Laila Mansour show up here."
   icon={<FolderPlusIcon />}
-  title="Nothing here yet"
+  title="No requests yet"
 />
 
 {/* Link action plus a disabled action. */}
@@ -130,13 +130,13 @@ const actionsCode = `{/* Two actions: the first falls back to the secondary vari
     { href: "#empty-state", label: "Read the guide", variant: "secondary" },
     { disabled: true, label: "Import (unavailable)" },
   ]}
-  description="Connect a source to import your first records."
+  description="Connect Qalyubia Fresh to import your first orders."
   icon={<WifiOffIcon />}
   title="Nothing to import"
 />`
 
 const noActionsCode = `<EmptyState
-  description="Saved reports will appear here once they are ready."
+  description="Salma’s payroll reports appear here once they are ready."
   icon={<FileSearchIcon />}
   title="No reports yet"
 />`
@@ -145,27 +145,27 @@ const iconsCode = `<div className="grid gap-5">
   <EmptyState
     icon={<InboxIcon />}
     iconLabel="Empty inbox"
-    title="Inbox zero"
-    description="Every message has been handled."
+    title="No messages"
+    description="Messages from the Atrib Labs team appear here."
   />
   <EmptyState
     icon={<WifiOffIcon />}
     iconLabel="Offline"
     title="You are offline"
-    description="Reconnect to load the latest activity."
+    description="Reconnect to load the latest train times."
     size="compact"
   />
 </div>`
 
 const rtlCode = `<EmptyState
   actions={[
-    { label: "إعادة الضبط", variant: "secondary" },
-    { label: "إضافة" },
+    { label: "مسح البحث", variant: "secondary" },
+    { label: "تواصل مع الدعم" },
   ]}
-  description="جرب تغيير البحث أو الفلاتر"
+  description="تحقق من رقم التتبع أو جرّب رقمًا آخر."
   dir="rtl"
   icon={<SearchIcon />}
-  title="لا توجد نتائج"
+  title="لا توجد نتائج للرقم NS-4821"
 />`
 
 export default function EmptyStatePage() {
@@ -178,9 +178,9 @@ export default function EmptyStatePage() {
         children: (
           <div className="grid w-full min-h-[var(--bh-space-18xl-320)] place-items-center">
             <EmptyState
-              description="Try adjusting your search or filters"
+              description="Check the tracking number or try another one."
               icon={<SearchIcon />}
-              title="No results found"
+              title="No results for “NS-4821”"
             />
           </div>
         ),
@@ -237,18 +237,18 @@ const emptyStateAlternatives: DocAlternative[] = [
         <EmptyStateFrame minHeight="var(--bh-space-18xl-320)" title="Default">
           <EmptyState
             actions={searchActions}
-            description="Try adjusting your search or filters"
+            description="Check the tracking number or try another one."
             icon={<SearchIcon />}
-            title="No results found"
+            title="No results for “NS-4821”"
           />
         </EmptyStateFrame>
         <EmptyStateFrame minHeight="var(--bh-space-16xl-256)" title="Compact">
           <EmptyState
             actions={createActions}
-            description="Create a record to start tracking this workflow."
+            description="Leave requests you send to Laila Mansour show up here."
             icon={<InboxIcon />}
             size="compact"
-            title="Nothing here yet"
+            title="No requests yet"
           />
         </EmptyStateFrame>
       </div>
@@ -266,9 +266,9 @@ const emptyStateAlternatives: DocAlternative[] = [
           <EmptyState
             actions={createActions}
             align="center"
-            description="Create a record to start tracking this workflow."
+            description="Leave requests you send to Laila Mansour show up here."
             icon={<InboxIcon />}
-            title="Nothing here yet"
+            title="No requests yet"
           />
         </EmptyStateFrame>
         <EmptyStateFrame
@@ -278,10 +278,10 @@ const emptyStateAlternatives: DocAlternative[] = [
           <EmptyState
             actions={createActions}
             align="start"
-            description="Create a record to start tracking this workflow."
+            description="Leave requests you send to Laila Mansour show up here."
             icon={<InboxIcon />}
             size="compact"
-            title="Nothing here yet"
+            title="No requests yet"
           />
         </EmptyStateFrame>
       </div>
@@ -298,17 +298,17 @@ const emptyStateAlternatives: DocAlternative[] = [
         <EmptyStateFrame minHeight="var(--bh-space-18xl-320)" title="Two actions">
           <EmptyState
             actions={searchActions}
-            description="Try adjusting your search or filters"
+            description="Check the tracking number or try another one."
             icon={<SearchIcon />}
-            title="No results found"
+            title="No results for “NS-4821”"
           />
         </EmptyStateFrame>
         <EmptyStateFrame minHeight="var(--bh-space-18xl-320)" title="Icon action">
           <EmptyState
             actions={createActions}
-            description="Create a record to start tracking this workflow."
+            description="Leave requests you send to Laila Mansour show up here."
             icon={<FolderPlusIcon />}
-            title="Nothing here yet"
+            title="No requests yet"
           />
         </EmptyStateFrame>
         <EmptyStateFrame
@@ -317,7 +317,7 @@ const emptyStateAlternatives: DocAlternative[] = [
         >
           <EmptyState
             actions={linkActions}
-            description="Connect a source to import your first records."
+            description="Connect Qalyubia Fresh to import your first orders."
             icon={<WifiOffIcon />}
             title="Nothing to import"
           />
@@ -334,7 +334,7 @@ const emptyStateAlternatives: DocAlternative[] = [
     children: (
       <div className="grid w-full min-h-[var(--bh-space-18xl-320)] place-items-center">
         <EmptyState
-          description="Saved reports will appear here once they are ready."
+          description="Salma’s payroll reports appear here once they are ready."
           icon={<FileSearchIcon />}
           title="No reports yet"
         />
@@ -352,17 +352,17 @@ const emptyStateAlternatives: DocAlternative[] = [
         <EmptyStateFrame minHeight="var(--bh-space-16xl-256)" title="Lg">
           <EmptyState
             actions={[{ label: "Clear filters", variant: "secondary" }, { label: "New search" }]}
-            description="Try adjusting your search or filters."
+            description="No trains from Banha match these filters."
             illustration={<NoResultsIllustration />}
-            title="No results found"
+            title="No trains found"
           />
         </EmptyStateFrame>
         <EmptyStateFrame minHeight="var(--bh-space-16xl-256)" title="Sm">
           <EmptyState
-            description="Try adjusting your search or filters."
+            description="No trains from Banha match these filters."
             illustration={<NoResultsIllustration />}
             size="compact"
-            title="No results found"
+            title="No trains found"
           />
         </EmptyStateFrame>
       </div>
@@ -378,15 +378,15 @@ const emptyStateAlternatives: DocAlternative[] = [
       <div className="grid w-full gap-5 xl:grid-cols-2">
         <EmptyStateFrame minHeight="var(--bh-space-16xl-256)" title="Inbox">
           <EmptyState
-            description="Every message has been handled."
+            description="Messages from the Atrib Labs team appear here."
             icon={<InboxIcon />}
             iconLabel="Empty inbox"
-            title="Inbox zero"
+            title="No messages"
           />
         </EmptyStateFrame>
         <EmptyStateFrame minHeight="var(--bh-space-16xl-256)" title="Offline">
           <EmptyState
-            description="Reconnect to load the latest activity."
+            description="Reconnect to load the latest train times."
             icon={<WifiOffIcon />}
             iconLabel="Offline"
             size="compact"

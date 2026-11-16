@@ -9,10 +9,11 @@ import {
 } from "@/components/ui/tooltip"
 
 const supportText =
-  "You may notice that we've made some updates to our look and feel."
-const rtlLabel = "\u0645\u0639\u0644\u0648\u0645\u0627\u062a \u0627\u0643\u062b\u0631"
+  "Anyone with the link can track this parcel on its way to Toukh."
+const rtlLabel = "معلومات اكثر"
+const rtlLinkLabel = "نسخ رابط التتبّع"
 const rtlSupportText =
-  "\u0642\u062f \u062a\u0644\u0627\u062d\u0638 \u0623\u0646\u0646\u0627 \u0623\u062c\u0631\u064a\u0646\u0627 \u0628\u0639\u0636 \u0627\u0644\u062a\u062d\u062f\u064a\u062b\u0627\u062a \u0639\u0644\u0649 \u0634\u0643\u0644\u0646\u0627 \u0648\u0645\u0638\u0647\u0631\u0646\u0627."
+  "يمكن لأي شخص لديه الرابط تتبّع هذه الشحنة في طريقها إلى طوخ."
 
 export function TooltipDemo() {
   return (
@@ -63,7 +64,7 @@ export function TooltipDemo() {
               size="lg"
               supportText={supportText}
             >
-              More information
+              Copy tracking link
             </TooltipContent>
           </Tooltip>
 
@@ -77,7 +78,7 @@ export function TooltipDemo() {
               supportText={supportText}
               variant="default"
             >
-              More information
+              Copy tracking link
             </TooltipContent>
           </Tooltip>
         </div>
@@ -96,7 +97,7 @@ export function TooltipDemo() {
 
           <Tooltip defaultOpen>
             <TooltipTrigger asChild>
-              <Button variant="outline">{rtlLabel}</Button>
+              <Button variant="outline">{rtlLinkLabel}</Button>
             </TooltipTrigger>
             <TooltipContent
               dir="rtl"
@@ -105,7 +106,7 @@ export function TooltipDemo() {
               supportText={rtlSupportText}
               variant="default"
             >
-              {rtlLabel}
+              {rtlLinkLabel}
             </TooltipContent>
           </Tooltip>
         </div>

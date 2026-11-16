@@ -14,7 +14,7 @@
     },
     "--elevation-slider-thumb-focus": {
       "type": "shadow",
-      "value": "inset 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 30%, transparent), var(--elevation-slider-thumb)"
+      "value": "0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 40%, transparent), var(--elevation-slider-thumb)"
     },
     "--elevation-slider-tooltip": {
       "type": "alias",

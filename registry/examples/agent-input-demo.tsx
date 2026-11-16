@@ -50,7 +50,7 @@ const skills: AgentInputSkill[] = [
 ]
 
 const enhanced =
-  "Rewrite this prompt to be clear and specific: state the goal, add the relevant context and constraints, define the expected output format and tone, and note any assumptions. Ask a clarifying question first if key details are missing."
+  "Write a short notice for riders at Banha station: the 8:10 express to Ramses is running 25 minutes late and now arrives at 9:20. Keep it friendly, add an Arabic version, and say where riders can follow live updates."
 
 /**
  * Integration seam: replace the timeout with a request to your model API and
@@ -86,7 +86,7 @@ export function AgentInputDemo() {
                 }
                 onDismiss={() => setShowNotify(false)}
               >
-                Get notified when the agent replies.
+                Get notified when the delay notice is ready.
               </AgentInputNotice>
             ) : null}
             {showModelNotice ? (

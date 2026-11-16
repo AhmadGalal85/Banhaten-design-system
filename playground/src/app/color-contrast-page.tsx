@@ -430,7 +430,7 @@ function SummaryCard({
 }
 
 const filterControlClassName =
-  "h-[var(--bh-input-lg-height)] w-full rounded-[var(--bh-input-radius)] border-[length:var(--bh-border-width-default)] border-[var(--bh-border-input)] bg-[var(--bh-interactive-input-default)] px-[var(--bh-input-lg-padding-x)] text-[length:var(--bh-text-body-sm-regular-font-size)] text-[var(--bh-content-default)] outline-none focus-visible:shadow-[var(--elevation-input-focus-ring)]"
+  "h-[var(--bh-input-lg-height)] w-full rounded-[var(--bh-input-radius)] border-[length:var(--bh-border-width-default)] border-[var(--bh-border-input)] bg-[var(--bh-interactive-input-default)] px-[var(--bh-input-lg-padding-x)] text-[length:var(--bh-text-body-sm-regular-font-size)] text-[var(--bh-content-default)] outline-none focus-visible:border-[var(--bh-border-focus)] focus-visible:shadow-[var(--elevation-component-focus-ring)]"
 
 function unique(values: string[]) {
   return [...new Set(values)].sort((a, b) => a.localeCompare(b))

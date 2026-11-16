@@ -15,17 +15,17 @@ import {
 import type { DemoDirection } from "../types"
 
 type Status = "overdue" | "paid" | "pending"
-type Region = "cairo" | "dubai" | "riyadh"
+type Region = "banha" | "cairo" | "alexandria"
 
 const invoices: { amount: number; id: string; region: Region; status: Status }[] = [
-  { amount: 4820, id: "INV-2041", region: "cairo", status: "pending" },
-  { amount: 12400, id: "INV-2042", region: "riyadh", status: "paid" },
-  { amount: 7150, id: "INV-2043", region: "cairo", status: "overdue" },
-  { amount: 3980, id: "INV-2044", region: "dubai", status: "pending" },
-  { amount: 21300, id: "INV-2045", region: "cairo", status: "paid" },
-  { amount: 5260, id: "INV-2046", region: "cairo", status: "pending" },
-  { amount: 9870, id: "INV-2047", region: "riyadh", status: "overdue" },
-  { amount: 2640, id: "INV-2048", region: "dubai", status: "paid" },
+  { amount: 241000, id: "INV-2041", region: "banha", status: "pending" },
+  { amount: 620000, id: "INV-2042", region: "cairo", status: "paid" },
+  { amount: 357500, id: "INV-2043", region: "banha", status: "overdue" },
+  { amount: 199000, id: "INV-2044", region: "alexandria", status: "pending" },
+  { amount: 1065000, id: "INV-2045", region: "banha", status: "paid" },
+  { amount: 263000, id: "INV-2046", region: "banha", status: "pending" },
+  { amount: 493500, id: "INV-2047", region: "cairo", status: "overdue" },
+  { amount: 132000, id: "INV-2048", region: "alexandria", status: "paid" },
 ]
 
 const statusColor = { overdue: "danger", paid: "green", pending: "amber" } as const
@@ -36,10 +36,10 @@ const copy = {
     allStatuses: "All statuses",
     clear: "Clear all",
     count: (n: number) => `${n} ${n === 1 ? "invoice" : "invoices"}`,
-    customers: ["Nile Logistics", "Atlas Foods", "Delta Pharma", "Gulf Textiles", "Orbit Telecom", "Palm Hospitality", "Sahara Energy", "Nova Retail"],
+    customers: ["Farid Nada Pharmacy", "Qalyubia Fresh", "Atrib Clinics", "Qalyubia Textiles", "Moshtohor Farms", "Al-Fellal Bookshop", "Ramses Print House", "Nile Shipping"],
     empty: "No invoices match these filters.",
     regionLabel: "Region",
-    regions: { cairo: "Cairo", dubai: "Dubai", riyadh: "Riyadh" },
+    regions: { banha: "Banha", cairo: "Cairo", alexandria: "Alexandria" },
     remove: (label: string) => `Remove filter: ${label}`,
     search: "Search by customer or invoice number",
     statusLabel: "Status",
@@ -50,10 +50,10 @@ const copy = {
     allStatuses: "كل الحالات",
     clear: "مسح الكل",
     count: (n: number) => `${n} ${n === 1 ? "فاتورة" : "فواتير"}`,
-    customers: ["النيل للشحن", "أطلس للأغذية", "دلتا للأدوية", "الخليج للنسيج", "أوربت للاتصالات", "بالم للضيافة", "الصحراء للطاقة", "نوفا للتجزئة"],
+    customers: ["صيدلية فريد ندا", "قليوبية فريش", "عيادات أتريب", "القليوبية للنسيج", "مزارع مشتهر", "مكتبة الفلل", "مطبعة رمسيس", "النيل للشحن"],
     empty: "لا توجد فواتير تطابق هذه التصفية.",
     regionLabel: "المنطقة",
-    regions: { cairo: "القاهرة", dubai: "دبي", riyadh: "الرياض" },
+    regions: { banha: "بنها", cairo: "القاهرة", alexandria: "الإسكندرية" },
     remove: (label: string) => `إزالة التصفية: ${label}`,
     search: "ابحث باسم العميل أو رقم الفاتورة",
     statusLabel: "الحالة",
@@ -65,7 +65,7 @@ export function Demo({ direction }: { direction: DemoDirection }) {
   const text = copy[direction]
   const [query, setQuery] = React.useState("")
   const [status, setStatus] = React.useState<Status | "all">("pending")
-  const [region, setRegion] = React.useState<Region | "all">("cairo")
+  const [region, setRegion] = React.useState<Region | "all">("banha")
 
   const rows = invoices
     .map((invoice, index) => ({ ...invoice, customer: text.customers[index] }))
@@ -164,8 +164,10 @@ export function Demo({ direction }: { direction: DemoDirection }) {
                 </div>
                 <span className="hidden w-24 text-sm text-muted-foreground sm:block">{text.regions[row.region]}</span>
                 <Badge color={statusColor[row.status]}>{text.statuses[row.status]}</Badge>
-                <span className="w-20 text-end text-sm font-medium text-foreground" dir="ltr">
-                  ${row.amount.toLocaleString("en-US")}
+                <span className="w-28 text-end text-sm font-medium text-foreground" dir={direction}>
+                  {direction === "rtl"
+                    ? `${row.amount.toLocaleString("en-US")} ج.م`
+                    : `EGP ${row.amount.toLocaleString("en-US")}`}
                 </span>
               </li>
             ))}

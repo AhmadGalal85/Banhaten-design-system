@@ -6,7 +6,7 @@ export function InputOTPDemo() {
       <div className="flex flex-wrap items-start gap-[var(--bh-space-5xl-24)]">
         <InputOTP
           label="Verification code"
-          message="Enter the code from your authenticator."
+          message="Enter the code we texted to your phone."
           name="verification-code"
         />
         <InputOTP
@@ -57,7 +57,7 @@ export function InputOTPDemo() {
           defaultValue="482159"
           dir="rtl"
           label="رمز التحقق"
-          message="أدخل الرمز المرسل إليك."
+          message="أدخل الرمز المرسل إلى هاتفك."
           state="filled"
         />
         <InputOTP

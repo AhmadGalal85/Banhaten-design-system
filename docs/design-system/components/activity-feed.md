@@ -44,11 +44,11 @@ The Figma component defines these top-level variants:
   dir="ltr"
   items={[
     {
-      label: "Label",
-      supportText: "Support Text",
-      link: "#Link",
-      caption: "Caption text",
-      timestamp: "Mar 15. 2050",
+      label: "Farida Mostafa",
+      supportText: "resolved ticket",
+      link: "#SUP-2186",
+      caption: "Support",
+      timestamp: "Oct 27, 2026",
       type: "caption",
     },
   ]}

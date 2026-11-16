@@ -15,7 +15,7 @@ import {
 const baseCode = `import { RadioCard } from "@/components/ui/radio-card"
 
 export function RadioCardBase() {
-  return <RadioCard description="checkbox card description" label="Label" />
+  return <RadioCard description="AC, reserved seat, EGP 75" label="First class" />
 }`
 
 const typesCode = `<div className="flex flex-wrap items-start gap-4">
@@ -23,22 +23,22 @@ const typesCode = `<div className="flex flex-wrap items-start gap-4">
     <RadioCard
       key={cardType.id}
       data-audit-radio-card
-      description="checkbox card description"
+      description="AC, reserved seat, EGP 75"
       direction="ltr"
       inputProps={{ readOnly: true }}
-      label="Label"
-      supportDescription="Support Description"
-      supportLabel="Support"
+      label="First class"
+      supportDescription="Half price with student ID"
+      supportLabel="Student"
       type={cardType.id}
     />
   ))}
 </div>`
 
 const statesCode = `const demoProps = {
-  description: "checkbox card description",
-  label: "Label",
-  supportDescription: "Support Description",
-  supportLabel: "Support",
+  description: "AC, reserved seat, EGP 75",
+  label: "First class",
+  supportDescription: "Half price with student ID",
+  supportLabel: "Student",
 }
 
 <div className="grid gap-3 xl:grid-cols-2">
@@ -60,38 +60,38 @@ const statesCode = `const demoProps = {
 const supportCode = `<div className="flex flex-wrap items-start gap-4">
   <RadioCard
     data-audit-radio-card
-    description="checkbox card description"
+    description="AC, reserved seat, EGP 75"
     inputProps={{ readOnly: true }}
-    label="Label"
-    supportDescription="Support Description"
-    supportLabel="Support"
+    label="First class"
+    supportDescription="Half price with student ID"
+    supportLabel="Student"
     type="icon-radio-left"
   />
   <RadioCard
     data-audit-radio-card
-    description="checkbox card description"
+    description="AC, reserved seat, EGP 75"
     inputProps={{ readOnly: true }}
-    label="Label"
+    label="First class"
     showSupportDescription={false}
-    supportDescription="Support Description"
-    supportLabel="Support"
+    supportDescription="Half price with student ID"
+    supportLabel="Student"
     type="icon-radio-left"
   />
   <RadioCard
     data-audit-radio-card
-    description="checkbox card description"
+    description="AC, reserved seat, EGP 75"
     inputProps={{ readOnly: true }}
-    label="Label"
+    label="First class"
     showSupportItems={false}
-    supportDescription="Support Description"
-    supportLabel="Support"
+    supportDescription="Half price with student ID"
+    supportLabel="Student"
     type="icon-radio-left"
   />
   <RadioCard
     data-audit-radio-card
-    description="checkbox card description"
+    description="AC, reserved seat, EGP 75"
     inputProps={{ readOnly: true }}
-    label="Label"
+    label="First class"
     showDescription={false}
     type="with-icon"
   />
@@ -102,16 +102,16 @@ const mediaCode = `import { LandmarkIcon, WalletIcon } from "lucide-react"
 <div className="flex flex-wrap items-start gap-4">
   <RadioCard
     data-audit-radio-card
-    description="Pay from your linked account"
+    description="Pay from your phone number"
     icon={<WalletIcon aria-hidden="true" />}
     inputProps={{ readOnly: true }}
-    label="Wallet"
+    label="Mobile wallet"
     type="with-icon"
   />
   <RadioCard
     data-audit-radio-card
     checked
-    description="Transfer settles in one business day"
+    description="Settles in one working day, Sun to Thu"
     icon={<LandmarkIcon aria-hidden="true" />}
     inputProps={{ readOnly: true }}
     label="Bank transfer"
@@ -119,9 +119,9 @@ const mediaCode = `import { LandmarkIcon, WalletIcon } from "lucide-react"
   />
   <RadioCard
     data-audit-radio-card
-    description="checkbox card description"
+    description="Charge the Atrib Labs account"
     inputProps={{ readOnly: true }}
-    label="Label"
+    label="Ahmed Galal"
     media={
       <span
         aria-hidden="true"
@@ -135,10 +135,10 @@ const mediaCode = `import { LandmarkIcon, WalletIcon } from "lucide-react"
 </div>`
 
 const rtlCode = `const rtlDemoProps = {
-  description: "وصف بطاقة مربع الاختيار",
-  label: "التسمية",
-  supportDescription: "وصف داعم",
-  supportLabel: "دعم",
+  description: "مكيفة بمقعد محجوز، 75 ج.م",
+  label: "الدرجة الأولى",
+  supportDescription: "نصف السعر ببطاقة الطالب",
+  supportLabel: "طالب",
 }
 
 <div className="grid gap-3 xl:grid-cols-2">
@@ -174,8 +174,8 @@ export function RadioCardPage({
         children: (
           <RadioCard
             data-audit-radio-card
-            description="checkbox card description"
-            label="Label"
+            description="AC, reserved seat, EGP 75"
+            label="First class"
           />
         ),
         code: baseCode,
@@ -217,14 +217,14 @@ export function RadioCardPage({
           return (
             <RadioCard
               checked={selection.state === "active"}
-              description={rtl ? "وصف البطاقة" : "Description"}
+              description={rtl ? "مكيفة بمقعد محجوز، 75 ج.م" : "AC, reserved seat, EGP 75"}
               direction={selection.direction as RadioCardDirection}
               disabled={selection.state === "disabled"}
               inputProps={{ readOnly: true }}
-              label={rtl ? "التسمية" : "Label"}
+              label={rtl ? "الدرجة الأولى" : "First class"}
               state={selection.state as RadioCardState}
-              supportDescription={rtl ? "وصف داعم" : "Support Description"}
-              supportLabel={rtl ? "دعم" : "Support"}
+              supportDescription={rtl ? "نصف السعر ببطاقة الطالب" : "Half price with student ID"}
+              supportLabel={rtl ? "طالب" : "Student"}
               type={selection.type as RadioCardType}
             />
           )
@@ -250,16 +250,16 @@ function RadioCardPreview({
     direction === "rtl"
       ? {
           description:
-            "وصف بطاقة مربع الاختيار",
-          label: "التسمية",
-          supportDescription: "وصف داعم",
-          supportLabel: "دعم",
+            "مكيفة بمقعد محجوز، 75 ج.م",
+          label: "الدرجة الأولى",
+          supportDescription: "نصف السعر ببطاقة الطالب",
+          supportLabel: "طالب",
         }
       : {
-          description: "checkbox card description",
-          label: "Label",
-          supportDescription: "Support Description",
-          supportLabel: "Support",
+          description: "AC, reserved seat, EGP 75",
+          label: "First class",
+          supportDescription: "Half price with student ID",
+          supportLabel: "Student",
         }
 
   return (
@@ -351,38 +351,38 @@ const radioCardAlternatives: DocAlternative[] = [
       <div className="flex flex-wrap items-start gap-4">
         <RadioCard
           data-audit-radio-card
-          description="checkbox card description"
+          description="AC, reserved seat, EGP 75"
           inputProps={{ readOnly: true }}
-          label="Label"
-          supportDescription="Support Description"
-          supportLabel="Support"
+          label="First class"
+          supportDescription="Half price with student ID"
+          supportLabel="Student"
           type="icon-radio-left"
         />
         <RadioCard
           data-audit-radio-card
-          description="checkbox card description"
+          description="AC, reserved seat, EGP 75"
           inputProps={{ readOnly: true }}
-          label="Label"
+          label="First class"
           showSupportDescription={false}
-          supportDescription="Support Description"
-          supportLabel="Support"
+          supportDescription="Half price with student ID"
+          supportLabel="Student"
           type="icon-radio-left"
         />
         <RadioCard
           data-audit-radio-card
-          description="checkbox card description"
+          description="AC, reserved seat, EGP 75"
           inputProps={{ readOnly: true }}
-          label="Label"
+          label="First class"
           showSupportItems={false}
-          supportDescription="Support Description"
-          supportLabel="Support"
+          supportDescription="Half price with student ID"
+          supportLabel="Student"
           type="icon-radio-left"
         />
         <RadioCard
           data-audit-radio-card
-          description="checkbox card description"
+          description="AC, reserved seat, EGP 75"
           inputProps={{ readOnly: true }}
-          label="Label"
+          label="First class"
           showDescription={false}
           type="with-icon"
         />
@@ -399,20 +399,20 @@ const radioCardAlternatives: DocAlternative[] = [
       <div className="flex flex-wrap items-start gap-4">
         <RadioCard
           data-audit-radio-card
-          description="Pay from your linked account"
+          description="Pay from your phone number"
           icon={
             <WalletIcon
               aria-hidden="true"
             />
           }
           inputProps={{ readOnly: true }}
-          label="Wallet"
+          label="Mobile wallet"
           type="with-icon"
         />
         <RadioCard
           data-audit-radio-card
           checked
-          description="Transfer settles in one business day"
+          description="Settles in one working day, Sun to Thu"
           icon={
             <LandmarkIcon
               aria-hidden="true"
@@ -424,9 +424,9 @@ const radioCardAlternatives: DocAlternative[] = [
         />
         <RadioCard
           data-audit-radio-card
-          description="checkbox card description"
+          description="Charge the Atrib Labs account"
           inputProps={{ readOnly: true }}
-          label="Label"
+          label="Ahmed Galal"
           media={
             <span
               aria-hidden="true"

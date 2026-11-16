@@ -112,9 +112,11 @@ const avatarVariants = cva(
     variants: {
       size: avatarSizeVariants,
       shape: {
-        circular: "[--bh-avatar-radius:var(--bh-radius-full)]",
+        circular:
+          "[--bh-avatar-radius:var(--bh-radius-full)] [--bh-avatar-status-x:var(--bh-avatar-status-x-circular)] [--bh-avatar-status-y:var(--bh-avatar-status-y-circular)] [--bh-avatar-action-x:var(--bh-avatar-action-x-circular)] [--bh-avatar-action-y:var(--bh-avatar-action-y-circular)]",
         // Figma Avatar Rounded: 6 up to sm, 8 from md to 3xl, 10 at 4xl.
-        rounded: "[--bh-avatar-radius:var(--bh-avatar-rounded-radius,var(--bh-radius-lg-8))]",
+        rounded:
+          "[--bh-avatar-radius:var(--bh-avatar-rounded-radius,var(--bh-radius-lg-8))] [--bh-avatar-status-x:var(--bh-avatar-status-x-rounded)] [--bh-avatar-status-y:var(--bh-avatar-status-y-rounded)] [--bh-avatar-action-x:var(--bh-avatar-action-x-rounded)] [--bh-avatar-action-y:var(--bh-avatar-action-y-rounded)]",
       },
     },
     defaultVariants: {
@@ -148,23 +150,26 @@ const avatarIconVariants = cva(
   }
 )
 
+// Figma Avatar: the status dot's center sits on the avatar's edge, about 38°
+// below the inline-end side of a circle (and near the corner of a rounded
+// square), with an inside ring cut from the surface color.
 const avatarStatusVariants = cva(
-  "absolute end-0 bottom-0 flex size-[var(--bh-avatar-status-size)] items-center justify-center rounded-[var(--bh-radius-full)] border-[var(--bh-avatar-status-ring)] border-[var(--bh-bg-default)] shadow-[var(--elevation-avatar-badge)]",
+  "absolute start-[calc(var(--bh-avatar-status-x,var(--bh-avatar-status-x-circular))_-_var(--bh-avatar-status-size)_/_2)] top-[calc(var(--bh-avatar-status-y,var(--bh-avatar-status-y-circular))_-_var(--bh-avatar-status-size)_/_2)] flex size-[var(--bh-avatar-status-size)] items-center justify-center rounded-[var(--bh-radius-full)] border-[length:var(--bh-avatar-status-ring)] border-[var(--bh-bg-default)] shadow-[var(--elevation-avatar-badge)]",
   {
     variants: {
       size: {
         tiny:
-          "[--bh-avatar-status-size:var(--bh-avatar-status-size-tiny)] [--bh-avatar-status-ring:var(--bh-avatar-status-ring-thin)]",
+          "[--bh-avatar-status-size:var(--bh-avatar-status-size-tiny)] [--bh-avatar-status-ring:var(--bh-avatar-status-ring-tiny)]",
         xsmall:
-          "[--bh-avatar-status-size:var(--bh-avatar-status-size-xsmall)] [--bh-avatar-status-ring:var(--bh-avatar-status-ring-thin)]",
+          "[--bh-avatar-status-size:var(--bh-avatar-status-size-xsmall)] [--bh-avatar-status-ring:var(--bh-avatar-status-ring-xsmall)]",
         small:
-          "[--bh-avatar-status-size:var(--bh-avatar-status-size-small)] [--bh-avatar-status-ring:var(--bh-avatar-status-ring-default)]",
+          "[--bh-avatar-status-size:var(--bh-avatar-status-size-small)] [--bh-avatar-status-ring:var(--bh-avatar-status-ring-small)]",
         medium:
-          "[--bh-avatar-status-size:var(--bh-avatar-status-size-medium)] [--bh-avatar-status-ring:var(--bh-avatar-status-ring-default)]",
+          "[--bh-avatar-status-size:var(--bh-avatar-status-size-medium)] [--bh-avatar-status-ring:var(--bh-avatar-status-ring-medium)]",
         large:
-          "[--bh-avatar-status-size:var(--bh-avatar-status-size-large)] [--bh-avatar-status-ring:var(--bh-avatar-status-ring-default)]",
+          "[--bh-avatar-status-size:var(--bh-avatar-status-size-large)] [--bh-avatar-status-ring:var(--bh-avatar-status-ring-large)]",
         xlarge:
-          "[--bh-avatar-status-size:var(--bh-avatar-status-size-xlarge)] [--bh-avatar-status-ring:var(--bh-avatar-status-ring-default)]",
+          "[--bh-avatar-status-size:var(--bh-avatar-status-size-xlarge)] [--bh-avatar-status-ring:var(--bh-avatar-status-ring-xlarge)]",
       },
       status: {
         offline: "bg-[var(--bh-bg-neutral-medium)]",
@@ -182,34 +187,38 @@ const avatarStatusVariants = cva(
   }
 )
 
+// Figma Avatar call to action: the badge's center sits on the avatar's edge,
+// about 48° above the inline-end side of a circle (near the corner of a
+// rounded square). A colored circle sits inside a ring cut from the surface,
+// like the status dot.
 const avatarActionVariants = cva(
-  "absolute end-0 top-0 flex size-[var(--bh-avatar-action-size)] translate-x-1/4 -translate-y-1/4 items-center justify-center rounded-[var(--bh-radius-full)] text-[var(--bh-content-on-brand)] rtl:-translate-x-1/4",
+  "absolute start-[calc(var(--bh-avatar-action-x,var(--bh-avatar-action-x-circular))_-_var(--bh-avatar-action-size)_/_2)] top-[calc(var(--bh-avatar-action-y,var(--bh-avatar-action-y-circular))_-_var(--bh-avatar-action-size)_/_2)] flex size-[var(--bh-avatar-action-size)] items-center justify-center rounded-[var(--bh-radius-full)] border-[length:var(--bh-avatar-action-ring)] border-[var(--bh-bg-default)] text-[var(--bh-content-on-color)]",
   {
     variants: {
       size: {
         tiny:
-          "[--bh-avatar-action-size:var(--bh-avatar-action-size-tiny)] [--bh-avatar-action-icon-size:var(--bh-avatar-action-icon-size-tiny)]",
+          "[--bh-avatar-action-size:var(--bh-avatar-action-size-tiny)] [--bh-avatar-action-icon-size:var(--bh-avatar-action-icon-size-tiny)] [--bh-avatar-action-ring:var(--bh-avatar-action-ring-tiny)]",
         xsmall:
-          "[--bh-avatar-action-size:var(--bh-avatar-action-size-xsmall)] [--bh-avatar-action-icon-size:var(--bh-avatar-action-icon-size-xsmall)]",
+          "[--bh-avatar-action-size:var(--bh-avatar-action-size-xsmall)] [--bh-avatar-action-icon-size:var(--bh-avatar-action-icon-size-xsmall)] [--bh-avatar-action-ring:var(--bh-avatar-action-ring-xsmall)]",
         small:
-          "[--bh-avatar-action-size:var(--bh-avatar-action-size-small)] [--bh-avatar-action-icon-size:var(--bh-avatar-action-icon-size-small)]",
+          "[--bh-avatar-action-size:var(--bh-avatar-action-size-small)] [--bh-avatar-action-icon-size:var(--bh-avatar-action-icon-size-small)] [--bh-avatar-action-ring:var(--bh-avatar-action-ring-small)]",
         medium:
-          "[--bh-avatar-action-size:var(--bh-avatar-action-size-medium)] [--bh-avatar-action-icon-size:var(--bh-avatar-action-icon-size-medium)]",
+          "[--bh-avatar-action-size:var(--bh-avatar-action-size-medium)] [--bh-avatar-action-icon-size:var(--bh-avatar-action-icon-size-medium)] [--bh-avatar-action-ring:var(--bh-avatar-action-ring-medium)]",
         large:
-          "[--bh-avatar-action-size:var(--bh-avatar-action-size-large)] [--bh-avatar-action-icon-size:var(--bh-avatar-action-icon-size-large)]",
+          "[--bh-avatar-action-size:var(--bh-avatar-action-size-large)] [--bh-avatar-action-icon-size:var(--bh-avatar-action-icon-size-large)] [--bh-avatar-action-ring:var(--bh-avatar-action-ring-large)]",
         xlarge:
-          "[--bh-avatar-action-size:var(--bh-avatar-action-size-xlarge)] [--bh-avatar-action-icon-size:var(--bh-avatar-action-icon-size-xlarge)]",
+          "[--bh-avatar-action-size:var(--bh-avatar-action-size-xlarge)] [--bh-avatar-action-icon-size:var(--bh-avatar-action-icon-size-xlarge)] [--bh-avatar-action-ring:var(--bh-avatar-action-ring-xlarge)]",
         "2xl":
-          "[--bh-avatar-action-size:var(--bh-avatar-action-size-2xl)] [--bh-avatar-action-icon-size:var(--bh-avatar-action-icon-size-2xl)]",
+          "[--bh-avatar-action-size:var(--bh-avatar-action-size-2xl)] [--bh-avatar-action-icon-size:var(--bh-avatar-action-icon-size-2xl)] [--bh-avatar-action-ring:var(--bh-avatar-action-ring-2xl)]",
         "3xl":
-          "[--bh-avatar-action-size:var(--bh-avatar-action-size-3xl)] [--bh-avatar-action-icon-size:var(--bh-avatar-action-icon-size-3xl)]",
+          "[--bh-avatar-action-size:var(--bh-avatar-action-size-3xl)] [--bh-avatar-action-icon-size:var(--bh-avatar-action-icon-size-3xl)] [--bh-avatar-action-ring:var(--bh-avatar-action-ring-3xl)]",
         "4xl":
-          "[--bh-avatar-action-size:var(--bh-avatar-action-size-4xl)] [--bh-avatar-action-icon-size:var(--bh-avatar-action-icon-size-4xl)]",
+          "[--bh-avatar-action-size:var(--bh-avatar-action-size-4xl)] [--bh-avatar-action-icon-size:var(--bh-avatar-action-icon-size-4xl)] [--bh-avatar-action-ring:var(--bh-avatar-action-ring-4xl)]",
       },
       type: {
         custom: "bg-[var(--bh-bg-neutral-default)]",
-        edit: "bg-[var(--bh-interactive-brand-default)]",
-        remove: "bg-[var(--bh-interactive-danger-default)]",
+        edit: "bg-[var(--bh-bg-accent-blue-default)]",
+        remove: "bg-[var(--bh-bg-danger-default)]",
         verified:
           "border-0 bg-transparent p-0 text-[var(--bh-bg-accent-sky-base)] shadow-none",
       },
@@ -518,10 +527,12 @@ function AvatarActionIcon({
   type: NonNullable<VariantProps<typeof avatarActionVariants>["type"]>
 }) {
   if (type === "edit") {
+    // Figma uses a filled pencil. Lucide's pencil fills more of its box than
+    // the plus and close glyphs, so it renders at 70% to match Figma's size.
     return (
       <PencilIcon
         aria-hidden="true"
-        className="size-[var(--bh-avatar-action-icon-size)]"
+        className="size-[var(--bh-avatar-action-icon-size)] scale-70 fill-current"
         strokeWidth="var(--bh-icon-stroke-260)"
       />
     )
@@ -541,7 +552,7 @@ function AvatarActionIcon({
     return (
       <BadgeCheckIcon
         aria-hidden="true"
-        className="size-[var(--bh-avatar-action-size)] fill-current text-[var(--bh-bg-accent-sky-base)] [stroke:var(--bh-content-on-brand)]"
+        className="size-[var(--bh-avatar-action-size)] fill-current text-[var(--bh-bg-accent-sky-base)] [stroke:var(--bh-content-on-color)]"
         strokeWidth="var(--bh-icon-stroke-240)"
       />
     )

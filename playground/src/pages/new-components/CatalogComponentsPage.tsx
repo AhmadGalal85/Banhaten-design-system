@@ -25,12 +25,12 @@ const dividerCode = `import { CatalogDivider } from "@/components/ui/expanded/Ca
 </div>`
 
 const contentDividerCode = `<div className="grid gap-4">
-  <CatalogContentDivider label="Section" />
-  <CatalogContentDivider actionLabel="Add section" onAction={() => undefined} />
+  <CatalogContentDivider label="Yesterday" />
+  <CatalogContentDivider actionLabel="Load more" onAction={() => undefined} />
 </div>`
 
 const rtlCode = `<CatalogContentDivider
-  actionLabel="إضافة قسم"
+  actionLabel="تحميل المزيد"
   dir="rtl"
   onAction={() => undefined}
 />`
@@ -74,9 +74,9 @@ const catalogComponentsAlternatives: DocAlternative[] = [
     code: contentDividerCode,
     children: (
       <div className="grid gap-4">
-        <CatalogContentDivider label="Section" />
+        <CatalogContentDivider label="Yesterday" />
         <CatalogContentDivider
-          actionLabel="Add section"
+          actionLabel="Load more"
           onAction={() => undefined}
         />
       </div>
@@ -90,7 +90,7 @@ const catalogComponentsAlternatives: DocAlternative[] = [
     code: rtlCode,
     children: (
       <CatalogContentDivider
-        actionLabel="إضافة قسم"
+        actionLabel="تحميل المزيد"
         dir="rtl"
         onAction={() => undefined}
       />

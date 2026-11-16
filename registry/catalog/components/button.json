@@ -47,9 +47,9 @@
   ],
   "props": {
     "variant": {
-      "type": "\"default\" | \"secondary\" | \"soft\" | \"outline\" | \"ghost\" | \"ghost-primary\" | \"danger\" | \"soft-danger\" | \"white\" | \"success\" | \"warning\" | \"link\" | \"destructive\" | \"soft-destructive\"",
+      "type": "\"default\" | \"secondary\" | \"soft\" | \"outline\" | \"ghost\" | \"ghost-primary\" | \"danger\" | \"soft-danger\" | \"white\" | \"link\" | \"destructive\" | \"soft-destructive\"",
       "default": "default",
-      "description": "Twelve canonical semantic treatments. The deprecated destructive and soft-destructive compatibility aliases remain accepted and map to danger and soft-danger, respectively."
+      "description": "Ten canonical semantic treatments. The deprecated destructive and soft-destructive compatibility aliases remain accepted and map to danger and soft-danger, respectively."
     },
     "density": {
       "type": "\"compact\" | \"default\" | \"comfortable\"",
@@ -101,8 +101,6 @@
     "danger",
     "soft-danger",
     "white",
-    "success",
-    "warning",
     "link"
   ],
   "sizes": [
@@ -215,8 +213,6 @@
     "--bh-content-on-brand",
     "--bh-content-on-color",
     "--bh-content-on-light",
-    "--bh-content-on-success",
-    "--bh-content-on-warning",
     "--bh-content-subtle",
     "--bh-control-default",
     "--bh-icon-stroke-200",
@@ -248,12 +244,6 @@
     "--bh-interactive-soft-disabled",
     "--bh-interactive-soft-hover",
     "--bh-interactive-soft-pressed",
-    "--bh-interactive-success-default",
-    "--bh-interactive-success-hover",
-    "--bh-interactive-success-pressed",
-    "--bh-interactive-warning-default",
-    "--bh-interactive-warning-hover",
-    "--bh-interactive-warning-pressed",
     "--bh-opacity-30",
     "--bh-opacity-50",
     "--bh-radius-full",

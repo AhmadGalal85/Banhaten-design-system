@@ -37,43 +37,62 @@ const stepColors: StepColor[] = [
   "golden",
 ]
 
+// Enrolling at Banha University, the flow the Figma number steps show.
+const enrollmentSteps = {
+  ltr: [
+    { actions: ["Confirm", "Change"], caption: "Based on your score", label: "Choose faculty", slot: "Faculty of Arts", support: "1 min" },
+    { actions: ["Upload", "Later"], caption: "ID and photos", label: "Upload documents", slot: "4 of 5 uploaded", support: "5 min" },
+    { actions: ["Pay now", "Later"], caption: "Online or at your faculty", label: "Pay fees", slot: "EGP 1,450 due", support: "2 min" },
+    { actions: ["Book time", "Directions"], caption: "At the university clinic", label: "Medical check", slot: "22 Nov at 10:00", support: "30 min" },
+    { actions: ["Track card", "Get help"], caption: "From student affairs", label: "Student ID", slot: "Ready on 25 Nov", support: "3 days" },
+    { actions: ["Add to calendar", "Skip"], caption: "Meet your tutors", label: "Orientation day", slot: "29 Nov at 09:00", support: "2 hours" },
+  ],
+  rtl: [
+    { actions: ["تأكيد", "تغيير"], caption: "حسب مجموعك", label: "اختيار الكلية", slot: "كلية الآداب", support: "دقيقة" },
+    { actions: ["رفع", "لاحقًا"], caption: "البطاقة والصور", label: "رفع المستندات", slot: "تم رفع 4 من 5", support: "5 دقائق" },
+    { actions: ["ادفع الآن", "لاحقًا"], caption: "إلكترونيًا أو في الكلية", label: "دفع الرسوم", slot: "1,450 ج.م مستحقة", support: "دقيقتان" },
+    { actions: ["احجز موعدًا", "الاتجاهات"], caption: "في عيادة الجامعة", label: "الكشف الطبي", slot: "22 نوفمبر، 10:00", support: "30 دقيقة" },
+    { actions: ["تتبّع البطاقة", "مساعدة"], caption: "من شؤون الطلاب", label: "بطاقة الطالب", slot: "جاهزة 25 نوفمبر", support: "3 أيام" },
+    { actions: ["أضف للتقويم", "تخطي"], caption: "تعرّف على أساتذتك", label: "يوم التعريف", slot: "29 نوفمبر، 09:00", support: "ساعتان" },
+  ],
+}
+
 function getStepItems(rtl: boolean): StepItem[] {
-  return Array.from({ length: 6 }, (_, index) => ({
+  return enrollmentSteps[rtl ? "rtl" : "ltr"].map((step, index) => ({
     actions: (
       <>
         <Button size="sm" type="button" variant="default">
-          {rtl ? "انقر هنا" : "Button"}
+          {step.actions[0]}
         </Button>
         <Button size="sm" type="button" variant="secondary">
-          {rtl ? "انقر هنا" : "Button"}
+          {step.actions[1]}
         </Button>
       </>
     ),
-    caption: rtl ? "تسمية" : "Caption",
-    label: rtl ? "ملصق" : "Label",
+    caption: step.caption,
+    label: step.label,
     number: index + 1,
-    slotContent: (
-      <div className="ds-step-slot">
-        {rtl ? "محتوى" : "Slot content"}
-      </div>
-    ),
-    supportText: rtl ? "دعم" : "Support",
+    slotContent: <div className="ds-step-slot">{step.slot}</div>,
+    supportText: step.support,
   }))
 }
 
-const stepBaseItems: StepItem[] = Array.from({ length: 4 }, (_, index) => ({
-  caption: "Caption",
-  label: "Label",
-  number: index + 1,
-}))
+// Sending a Nile Shipping parcel to Toukh, the flow the Figma icon steps show.
+const stepBaseItems: StepItem[] = [
+  { caption: "Atrib Labs, Banha", label: "Sender", number: 1 },
+  { caption: "Toukh, Qalyubia", label: "Receiver", number: 2 },
+  { caption: "Documents, 2 kg", label: "Parcel", number: 3 },
+  { caption: "Check and send", label: "Confirm", number: 4 },
+]
 
 const baseCode = `import { Steps, type StepItem } from "@/banban-components/Steps"
 
-const items: StepItem[] = Array.from({ length: 4 }, (_, index) => ({
-  caption: "Caption",
-  label: "Label",
-  number: index + 1,
-}))
+const items: StepItem[] = [
+  { caption: "Atrib Labs, Banha", label: "Sender", number: 1 },
+  { caption: "Toukh, Qalyubia", label: "Receiver", number: 2 },
+  { caption: "Documents, 2 kg", label: "Parcel", number: 3 },
+  { caption: "Check and send", label: "Confirm", number: 4 },
+]
 
 export function StepsBase() {
   return <Steps items={items} />
@@ -113,12 +132,14 @@ const horizontalItemsCode = `{["top", "bottom"].map((position) => (
   />
 ))}`
 
-const markerColorsCode = `<Steps
+const markerColorsCode = `const labels = ["Choose faculty", "Upload documents", "Pay fees", "Medical check", "Student ID", "Orientation day"]
+
+<Steps
   indicator="number"
-  items={["inverted", "default", "green", "aqua", "sky", "blue"].map((color) => ({
+  items={["inverted", "default", "green", "aqua", "sky", "blue"].map((color, index) => ({
     caption: color,
     color,
-    label: "Label",
+    label: labels[index],
   }))}
 />
 
@@ -368,7 +389,11 @@ const stepsAlternatives: DocAlternative[] = [
                 key={row[0]}
                 direction="horizontal"
                 indicator="number"
-                items={row.map((color) => ({ caption: color, color, label: "Label" }))}
+                items={row.map((color, index) => ({
+                  caption: color,
+                  color,
+                  label: enrollmentSteps.ltr[index].label,
+                }))}
               />
             ))}
           </div>

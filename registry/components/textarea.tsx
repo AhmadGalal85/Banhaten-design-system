@@ -55,7 +55,7 @@ const textareaSurface = cva(
     "transition-[background-color,box-shadow]",
     "[--bh-textarea-border:var(--bh-border-input)] [--elevation-textarea:inset_0px_0px_0px_var(--bh-border-width-default)_var(--bh-textarea-border,var(--bh-border-input)),var(--elevation-component-default)]",
     "after:pointer-events-none after:absolute after:inset-[var(--bh-textarea-focus-ring-inset)] after:rounded-[var(--bh-textarea-radius)] after:border-[length:var(--bh-textarea-focus-ring-width)] after:border-[var(--bh-border-focus)] after:opacity-[var(--bh-opacity-0)] after:content-['']",
-    "focus-within:[--bh-textarea-border:var(--bh-border-focus)] focus-within:after:opacity-[var(--bh-opacity-30)]",
+    "focus-within:[--bh-textarea-border:var(--bh-border-focus)] focus-within:after:opacity-[var(--bh-opacity-40)]",
   ],
   {
     variants: {

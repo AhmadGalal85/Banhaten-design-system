@@ -78,13 +78,47 @@ describe("AvatarStatus and AvatarAction follow the avatar size", () => {
     expect(inside.className).toContain("[--bh-avatar-status-size:var(--bh-avatar-status-size-tiny)]")
     expect(outside).toHaveAttribute("data-size", "medium")
   })
+
+  // The ring width and ring color are both border utilities; without the
+  // length hint tailwind-merge kept only the color and the ring disappeared.
+  it("keeps the status ring width next to its color", () => {
+    const { container } = render(
+      <Avatar size="xl" shape="rounded">
+        <AvatarStatus status="available" />
+      </Avatar>
+    )
+    const status = container.querySelector('[data-slot="avatar-status"]')!
+    expect(status.className).toContain("border-[length:var(--bh-avatar-status-ring)]")
+    expect(status.className).toContain("border-[var(--bh-bg-default)]")
+    expect(status.className).toContain("[--bh-avatar-status-ring:var(--bh-avatar-status-ring-large)]")
+    expect(container.querySelector('[data-slot="avatar"]')!.className).toContain(
+      "[--bh-avatar-status-x:var(--bh-avatar-status-x-rounded)]"
+    )
+  })
+
+  it("gives the call to action the same ring and Figma's edit color", () => {
+    const { container } = render(
+      <Avatar size="2xl">
+        <AvatarAction type="edit" />
+        <AvatarAction type="verified" />
+      </Avatar>
+    )
+    const [edit, verified] = container.querySelectorAll('[data-slot="avatar-action"]')
+    expect(edit.className).toContain("border-[length:var(--bh-avatar-action-ring)]")
+    expect(edit.className).toContain("[--bh-avatar-action-ring:var(--bh-avatar-action-ring-xlarge)]")
+    expect(edit.className).toContain("bg-[var(--bh-bg-accent-blue-default)]")
+    expect(edit.className).not.toContain("translate-x-1/4")
+    // The verified badge draws its own outline, so it keeps no ring.
+    expect(verified.className).toContain("border-0")
+    expect(verified.className).not.toContain("border-[length:var(--bh-avatar-action-ring)]")
+  })
 })
 
 describe("Attribute label column", () => {
   it("leaves the 220px token alone by default instead of setting it to itself", () => {
     const { container } = render(
       <AttributeList>
-        <AttributeItem label="Name">Acme</AttributeItem>
+        <AttributeItem label="Name">Atrib Labs</AttributeItem>
       </AttributeList>
     )
     const list = container.querySelector('[data-slot="attribute-list"]') as HTMLElement
@@ -94,7 +128,7 @@ describe("Attribute label column", () => {
   it("still sets a custom label width", () => {
     const { container } = render(
       <AttributeList labelWidth="112px">
-        <AttributeItem label="Name">Acme</AttributeItem>
+        <AttributeItem label="Name">Atrib Labs</AttributeItem>
       </AttributeList>
     )
     const list = container.querySelector('[data-slot="attribute-list"]') as HTMLElement
@@ -106,7 +140,7 @@ describe("Attribute end layout", () => {
   it("puts values at the inline end by default and lets an item opt out", () => {
     const { container } = render(
       <AttributeList layout="end">
-        <AttributeItem label="Name">Acme</AttributeItem>
+        <AttributeItem label="Name">Atrib Labs</AttributeItem>
         <AttributeItem label="Plan" valueAlign="start">Pro</AttributeItem>
       </AttributeList>
     )

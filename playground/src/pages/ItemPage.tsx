@@ -206,10 +206,10 @@ const contentCode = `<div className="grid gap-[var(--bh-item-group-gap)]">
       <FileTextIcon aria-hidden="true" />
     </ItemMedia>
     <ItemContent>
-      <ItemTitle>Quarterly infrastructure migration runbook</ItemTitle>
+      <ItemTitle>Moshtohor Farms launch runbook for the Friday market</ItemTitle>
       <ItemDescription>
-        Every environment, including the archived staging cluster, is rebuilt
-        from the same tokenized configuration.
+        Every stall, from the mango crates to the price boards, opens from the
+        same printed checklist.
       </ItemDescription>
     </ItemContent>
   </Item>
@@ -603,10 +603,10 @@ const itemAlternatives: DocAlternative[] = [
             <FileTextIcon aria-hidden="true" />
           </ItemMedia>
           <ItemContent>
-            <ItemTitle>Quarterly infrastructure migration runbook</ItemTitle>
+            <ItemTitle>Moshtohor Farms launch runbook for the Friday market</ItemTitle>
             <ItemDescription>
-              Every environment, including the archived staging cluster, is
-              rebuilt from the same tokenized configuration.
+              Every stall, from the mango crates to the price boards, opens from
+              the same printed checklist.
             </ItemDescription>
           </ItemContent>
         </Item>

@@ -117,10 +117,12 @@
     "--bh-bg-neutral-subtle",
     "--bh-border-brand-strong",
     "--bh-border-default",
+    "--bh-border-focus",
     "--bh-border-width-default",
     "--bh-content-brand-default",
     "--bh-content-default",
     "--bh-content-subtle",
+    "--bh-focus-ring-width",
     "--bh-font-family",
     "--bh-font-weight-medium",
     "--bh-interactive-ghost-hover",
@@ -144,6 +146,8 @@
     "--bh-text-body-sm-regular-font-weight",
     "--bh-text-body-sm-regular-letter-spacing",
     "--bh-text-body-sm-regular-line-height",
-    "--elevation-button-soft"
+    "--elevation-button-soft",
+    "--elevation-component-focus-outline",
+    "--elevation-component-focus-ring-inset"
   ]
 }

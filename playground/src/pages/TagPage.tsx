@@ -1,9 +1,19 @@
 import * as React from "react"
 import { PlusIcon } from "lucide-react"
 
+import { castPortrait } from "../lib/portraits"
 import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
 import type { Direction } from "./shared/inspector"
 import { Tag } from "@/components/ui/tag"
+
+// Avatar tags show a library portrait, the way Figma's Tag avatar type does.
+const tagPortrait = (
+  <img
+    alt=""
+    className="size-full object-cover"
+    src={castPortrait("Menna Hassan")}
+  />
+)
 import {
   tagSizes,
   tagStates,
@@ -13,24 +23,38 @@ import {
   type TagType,
 } from "./shared/specs"
 
+// One Banha filter per leading part, as on the Figma Tag page.
+const tagTypeLabels: Record<TagType, string> = {
+  simple: "Banha",
+  dot: "Online",
+  flag: "Egypt",
+  avatar: "Menna Hassan",
+  icon: "Add",
+}
+
 const baseCode = `import { Tag } from "@/components/ui/tag"
 
 export function TagBase() {
-  return <Tag>Label</Tag>
+  return <Tag>Banha</Tag>
 }`
 
 const typesCode = `<div className="flex flex-wrap items-center gap-2">
   <Tag closeLabel="Remove tag" showCloseButton type="simple">
-    Label
+    Banha
   </Tag>
   <Tag closeLabel="Remove tag" showCloseButton type="dot">
-    Label
+    Online
   </Tag>
   <Tag closeLabel="Remove tag" showCloseButton type="flag">
-    Label
+    Egypt
   </Tag>
-  <Tag avatar="AG" closeLabel="Remove tag" showCloseButton type="avatar">
-    Label
+  <Tag
+    avatar={<img alt="" className="size-full object-cover" src={mennaAvatar} />}
+    closeLabel="Remove tag"
+    showCloseButton
+    type="avatar"
+  >
+    Menna Hassan
   </Tag>
   <Tag
     closeLabel="Remove tag"
@@ -38,7 +62,7 @@ const typesCode = `<div className="flex flex-wrap items-center gap-2">
     showCloseButton
     type="icon"
   >
-    Label
+    Add
   </Tag>
 </div>`
 
@@ -70,10 +94,10 @@ const sizesCode = `<div className="flex flex-wrap items-center gap-2">
 
 const rtlCode = `<div dir="rtl" className="flex flex-wrap items-center gap-2">
   <Tag closeLabel="إزالة وسم" dir="rtl" showCloseButton>
-    ملصق
+    بنها
   </Tag>
   <Tag closeLabel="إزالة وسم" dir="rtl" showCloseButton type="dot">
-    مباشر
+    متصل
   </Tag>
   <Tag closeLabel="إزالة وسم" dir="rtl" showCloseButton type="flag">
     مصر
@@ -106,7 +130,7 @@ export function TagPage({
       description="Removable content chips: five leading-part types, default, active, and disabled states, three sizes, the optional close button, and mirrored RTL layout."
       tokens={tokens}
       base={{
-        children: <Tag data-audit-tag>Label</Tag>,
+        children: <Tag data-audit-tag>Banha</Tag>,
         code: baseCode,
         description:
           "A medium, simple tag in its default state with no close button. Everything below adds one axis of variation to this component.",
@@ -148,7 +172,7 @@ export function TagPage({
         ],
         render: (selection) => (
           <Tag
-            avatar="AG"
+            avatar={tagPortrait}
             closeLabel="Remove tag"
             icon={<PlusIcon aria-hidden="true" />}
             showCloseButton={selection.close === "on"}
@@ -156,7 +180,7 @@ export function TagPage({
             state={selection.state as TagState}
             type={selection.type as TagType}
           >
-            Label
+            Menna Hassan
           </Tag>
         ),
       }}
@@ -178,14 +202,14 @@ const tagAlternatives: DocAlternative[] = [
           <Tag
             key={type.id}
             data-audit-tag
-            avatar="AG"
+            avatar={tagPortrait}
             closeLabel="Remove tag"
             dir="ltr"
             icon={<PlusIcon aria-hidden="true" />}
             showCloseButton
             type={type.id}
           >
-            Label
+            {tagTypeLabels[type.id]}
           </Tag>
         ))}
       </div>
@@ -203,7 +227,7 @@ const tagAlternatives: DocAlternative[] = [
           <Tag
             key={state.id}
             data-audit-tag
-            avatar="AG"
+            avatar={tagPortrait}
             closeLabel="Remove tag"
             dir="ltr"
             icon={<PlusIcon aria-hidden="true" />}
@@ -228,7 +252,7 @@ const tagAlternatives: DocAlternative[] = [
           <React.Fragment key={size.id}>
             <Tag
               data-audit-tag
-              avatar="AG"
+              avatar={tagPortrait}
               closeLabel="Remove tag"
               dir="ltr"
               icon={<PlusIcon aria-hidden="true" />}
@@ -238,7 +262,7 @@ const tagAlternatives: DocAlternative[] = [
             </Tag>
             <Tag
               data-audit-tag
-              avatar="AG"
+              avatar={tagPortrait}
               closeLabel="Remove tag"
               dir="ltr"
               icon={<PlusIcon aria-hidden="true" />}
@@ -273,28 +297,28 @@ const tagAlternatives: DocAlternative[] = [
       <div dir="rtl" className="flex flex-wrap items-center gap-2">
         <Tag
           data-audit-tag
-          avatar="AG"
+          avatar={tagPortrait}
           closeLabel={rtlCloseLabel}
           dir="rtl"
           icon={<PlusIcon aria-hidden="true" />}
           showCloseButton
         >
-          {"ملصق"}
+          {"بنها"}
         </Tag>
         <Tag
           data-audit-tag
-          avatar="AG"
+          avatar={tagPortrait}
           closeLabel={rtlCloseLabel}
           dir="rtl"
           icon={<PlusIcon aria-hidden="true" />}
           showCloseButton
           type="dot"
         >
-          {"مباشر"}
+          {"متصل"}
         </Tag>
         <Tag
           data-audit-tag
-          avatar="AG"
+          avatar={tagPortrait}
           closeLabel={rtlCloseLabel}
           dir="rtl"
           icon={<PlusIcon aria-hidden="true" />}
@@ -305,7 +329,7 @@ const tagAlternatives: DocAlternative[] = [
         </Tag>
         <Tag
           data-audit-tag
-          avatar="AG"
+          avatar={tagPortrait}
           closeLabel={rtlCloseLabel}
           dir="rtl"
           icon={<PlusIcon aria-hidden="true" />}

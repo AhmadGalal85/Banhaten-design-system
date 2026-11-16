@@ -23,7 +23,7 @@ export function NativeSelectBase() {
   return (
     <NativeSelect
       defaultValue="design"
-      label="Workspace"
+      label="Department"
       options={[
         { label: "Design", value: "design" },
         { label: "Engineering", value: "engineering" },
@@ -76,7 +76,7 @@ const statesCode = `<div className="grid gap-5">
     state="filled"
   />
   <NativeSelect
-    errorMessage="Pick a workspace to continue."
+    errorMessage="Pick a department."
     label="Error"
     options={workspaceOptions}
     state="error"
@@ -92,14 +92,14 @@ const statesCode = `<div className="grid gap-5">
 const helperCode = `<div className="grid gap-5">
   <NativeSelect
     defaultValue="design"
-    helperText="Only workspaces you belong to are listed."
-    label="Workspace"
+    helperText="Your team at Atrib Labs."
+    label="Department"
     options={workspaceOptions}
   />
   <NativeSelect
-    errorMessage="This workspace has been archived."
+    errorMessage="Operations has no open seats."
     defaultValue="operations"
-    label="Workspace"
+    label="Department"
     options={workspaceOptions}
     state="error"
   />
@@ -109,26 +109,26 @@ const labelOptionsCode = `<div className="grid gap-5">
   <NativeSelect
     defaultValue="design"
     isRequired
-    label="Workspace"
+    label="Department"
     options={workspaceOptions}
   />
   <NativeSelect
     defaultValue="design"
     isOptional
-    label="Secondary workspace"
+    label="Second department"
     optionalText="(Optional)"
     options={workspaceOptions}
   />
 </div>`
 
-const childrenCode = `<NativeSelect defaultValue="riyadh" label="Region">
-  <optgroup label="Saudi Arabia">
-    <option value="riyadh">Riyadh</option>
-    <option value="jeddah">Jeddah</option>
+const childrenCode = `<NativeSelect defaultValue="banha" label="Region">
+  <optgroup label="Qalyubia">
+    <option value="banha">Banha</option>
+    <option value="qalyub">Qalyub</option>
   </optgroup>
-  <optgroup label="United Arab Emirates">
-    <option value="dubai">Dubai</option>
-    <option value="abu-dhabi">Abu Dhabi</option>
+  <optgroup label="Cairo">
+    <option value="nasr-city">Nasr City</option>
+    <option value="maadi">Maadi</option>
   </optgroup>
   <option disabled value="other">
     Other (coming soon)
@@ -139,16 +139,16 @@ const rtlCode = `<div dir="rtl" className="grid gap-5">
   <NativeSelect
     defaultValue="design"
     dir="rtl"
-    helperText="تظهر المساحات التي تنتمي إليها فقط."
+    helperText="فريقك بأتريب لابس."
     isRequired
-    label="المساحة"
+    label="القسم"
     options={arabicWorkspaceOptions}
   />
   <NativeSelect
     defaultValue="operations"
     dir="rtl"
-    errorMessage="تم أرشفة هذه المساحة."
-    label="المساحة"
+    errorMessage="لا توجد مقاعد شاغرة في العمليات."
+    label="القسم"
     options={arabicWorkspaceOptions}
     state="error"
   />
@@ -164,7 +164,7 @@ export function NativeSelectPage() {
         children: (
           <NativeSelect
             defaultValue="design"
-            label="Workspace"
+            label="Department"
             options={workspaceOptions}
           />
         ),
@@ -204,7 +204,7 @@ export function NativeSelectPage() {
         ],
         render: (selection) => (
           <NativeSelect
-            aria-label="Workspace"
+            aria-label="Department"
             defaultValue="design"
             options={workspaceOptions}
             size={selection.size as "md" | "lg"}
@@ -281,7 +281,7 @@ const nativeSelectAlternatives: DocAlternative[] = [
           state="filled"
         />
         <NativeSelect
-          errorMessage="Pick a workspace to continue."
+          errorMessage="Pick a department."
           label="Error"
           options={workspaceOptions}
           state="error"
@@ -305,14 +305,14 @@ const nativeSelectAlternatives: DocAlternative[] = [
       <div className="grid gap-5">
         <NativeSelect
           defaultValue="design"
-          helperText="Only workspaces you belong to are listed."
-          label="Workspace"
+          helperText="Your team at Atrib Labs."
+          label="Department"
           options={workspaceOptions}
         />
         <NativeSelect
           defaultValue="operations"
-          errorMessage="This workspace has been archived."
-          label="Workspace"
+          errorMessage="Operations has no open seats."
+          label="Department"
           options={workspaceOptions}
           state="error"
         />
@@ -330,13 +330,13 @@ const nativeSelectAlternatives: DocAlternative[] = [
         <NativeSelect
           defaultValue="design"
           isRequired
-          label="Workspace"
+          label="Department"
           options={workspaceOptions}
         />
         <NativeSelect
           defaultValue="design"
           isOptional
-          label="Secondary workspace"
+          label="Second department"
           optionalText="(Optional)"
           options={workspaceOptions}
         />
@@ -350,14 +350,14 @@ const nativeSelectAlternatives: DocAlternative[] = [
       "Passing `<optgroup>` and `<option>` children instead of the `options` array keeps grouping and per-option disabling native.",
     code: childrenCode,
     children: (
-      <NativeSelect defaultValue="riyadh" label="Region">
-        <optgroup label="Saudi Arabia">
-          <option value="riyadh">Riyadh</option>
-          <option value="jeddah">Jeddah</option>
+      <NativeSelect defaultValue="banha" label="Region">
+        <optgroup label="Qalyubia">
+          <option value="banha">Banha</option>
+          <option value="qalyub">Qalyub</option>
         </optgroup>
-        <optgroup label="United Arab Emirates">
-          <option value="dubai">Dubai</option>
-          <option value="abu-dhabi">Abu Dhabi</option>
+        <optgroup label="Cairo">
+          <option value="nasr-city">Nasr City</option>
+          <option value="maadi">Maadi</option>
         </optgroup>
         <option disabled value="other">
           Other (coming soon)
@@ -376,16 +376,16 @@ const nativeSelectAlternatives: DocAlternative[] = [
         <NativeSelect
           defaultValue="design"
           dir="rtl"
-          helperText="تظهر المساحات التي تنتمي إليها فقط."
+          helperText="فريقك بأتريب لابس."
           isRequired
-          label="المساحة"
+          label="القسم"
           options={arabicWorkspaceOptions}
         />
         <NativeSelect
           defaultValue="operations"
           dir="rtl"
-          errorMessage="تم أرشفة هذه المساحة."
-          label="المساحة"
+          errorMessage="لا توجد مقاعد شاغرة في العمليات."
+          label="القسم"
           options={arabicWorkspaceOptions}
           state="error"
         />

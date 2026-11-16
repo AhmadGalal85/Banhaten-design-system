@@ -54,7 +54,7 @@ describe("Sidebar", () => {
             </SidebarGroup>
           </SidebarBody>
           <SidebarFooter>
-            <SidebarFooterUser name="Olivia Rhye" supportText="olivia@acme.com" />
+            <SidebarFooterUser name="Menna Hassan" supportText="menna@atrib.co" />
           </SidebarFooter>
           <SidebarRail />
         </Sidebar>
@@ -67,7 +67,7 @@ describe("Sidebar", () => {
     expect(screen.getByText("Banhaten")).toBeInTheDocument()
     expect(screen.getByText("Workspace")).toBeInTheDocument()
     expect(screen.getByText("Nested route")).toBeInTheDocument()
-    expect(screen.getByText("olivia@acme.com")).toBeInTheDocument()
+    expect(screen.getByText("menna@atrib.co")).toBeInTheDocument()
 
     fireEvent.click(screen.getByRole("button", { name: "Collapse sidebar" }))
 
@@ -91,14 +91,14 @@ describe("Sidebar", () => {
     ).toHaveAttribute("aria-hidden", "true")
     expect(
       container.querySelector('[data-slot="sidebar-footer-user-preview"]')
-    ).toHaveTextContent("Olivia Rhyeolivia@acme.com")
+    ).toHaveTextContent("Menna Hassanmenna@atrib.co")
     expect(screen.getByRole("button", { name: "Overview" })).toHaveAttribute(
       "data-collapsed",
       "true"
     )
-    expect(screen.getByRole("button", { name: "Olivia Rhye" }))
+    expect(screen.getByRole("button", { name: "Menna Hassan" }))
       .toHaveAttribute("data-collapsed", "true")
-    expect(screen.getByRole("button", { name: "Olivia Rhye" }))
+    expect(screen.getByRole("button", { name: "Menna Hassan" }))
       .toHaveClass("mx-auto")
 
     fireEvent.transitionEnd(sidebar as Element, { propertyName: "width" })
@@ -186,10 +186,10 @@ describe("Sidebar", () => {
                 searchAction={<SidebarHeaderAction label="Find">S</SidebarHeaderAction>}
               />
               <SidebarHeaderWorkspaceSwitch
-                label="Acme Inc"
+                label="Atrib Labs"
                 supportText="Pro plan"
                 variant="card"
-                workspaceLabel="Switch Acme workspace"
+                workspaceLabel="Switch Atrib Labs workspace"
               />
             </SidebarHeader>
             <SidebarBody>
@@ -204,8 +204,8 @@ describe("Sidebar", () => {
             </SidebarBody>
             <SidebarFooter>
               <SidebarFooterUser
-                name="Olivia Rhye"
-                supportText="olivia@acme.com"
+                name="Menna Hassan"
+                supportText="menna@atrib.co"
                 variant="supporting-text"
               />
             </SidebarFooter>
@@ -234,8 +234,8 @@ describe("Sidebar", () => {
 
     expect(screen.getByRole("button", { name: "Find" })).toBeInTheDocument()
     expect(
-      screen.getByRole("button", { name: "Switch Acme workspace" })
-    ).toHaveTextContent("Acme Inc")
+      screen.getByRole("button", { name: "Switch Atrib Labs workspace" })
+    ).toHaveTextContent("Atrib Labs")
     expect(screen.getByText("Pro plan")).toBeInTheDocument()
     expect(screen.getByRole("button", { name: "Add project" })).toBeInTheDocument()
     expect(container.querySelector('[data-slot="sidebar-group-label-expand"]')).toBeInTheDocument()
@@ -263,7 +263,7 @@ describe("Sidebar", () => {
   it("right-aligns mixed-direction footer identity text in RTL", () => {
     const { container } = render(
       <SidebarProvider dir="rtl">
-        <SidebarFooterUser name="أحمد جلال" supportText="ahmad@banhaten.com" />
+        <SidebarFooterUser name="أحمد جلال" supportText="ahmed@ahmedgalal.com" />
       </SidebarProvider>
     )
 

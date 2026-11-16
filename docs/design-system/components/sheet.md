@@ -33,7 +33,7 @@ Generated from `recommendedFor` and `avoidWhen` in the component's registry cont
   <SheetContent side="end">
     <SheetHeader>
       <SheetTitle>Workspace settings</SheetTitle>
-      <SheetDescription>Update billing and access controls.</SheetDescription>
+      <SheetDescription>Update billing and access for Atrib Labs.</SheetDescription>
     </SheetHeader>
     <SheetBody>...</SheetBody>
     <SheetFooter>...</SheetFooter>

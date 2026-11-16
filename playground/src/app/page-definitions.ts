@@ -20,6 +20,7 @@ import {
   FileCheckIcon,
   FlaskConicalIcon,
   GaugeIcon,
+  HistoryIcon,
   Grid2X2Icon,
   HashIcon,
   ImageIcon,
@@ -59,7 +60,6 @@ export type StaticPageGroup =
   | "Demos"
   | "Internal"
 export type StaticPageKind =
-  | "background-index"
   | "chart"
   | "component"
   | "foundation"
@@ -125,6 +125,15 @@ export const staticPageDefinitions = [
     id: "overview",
     kind: "foundation",
     label: "Overview",
+  },
+  {
+    aliases: ["changes", "release-notes", "releases"],
+    group: "Foundation",
+    href: "#changelog",
+    icon: HistoryIcon,
+    id: "changelog",
+    kind: "foundation",
+    label: "Changelog",
   },
   {
     aliases: ["templates", "blocks", "compositions", "page-templates"],
@@ -1185,14 +1194,6 @@ export const staticPageDefinitions = [
     id: "tooltip",
     kind: "component",
     label: "Tooltip",
-  },
-  {
-    aliases: ["background", "background-tests", "backgroundtests"],
-    href: "#backgrounds",
-    icon: ImageIcon,
-    id: "backgrounds",
-    kind: "background-index",
-    label: "Background Tests",
   },
 ] as const satisfies readonly StaticPageDefinition[]
 

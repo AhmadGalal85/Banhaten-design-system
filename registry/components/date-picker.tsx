@@ -271,7 +271,7 @@ const dayCellButton = cva(
   [
     "relative flex h-[var(--bh-date-day-cell-height)] min-w-0 flex-1 items-center justify-center text-center outline-none",
     "text-[length:var(--bh-text-body-sm-regular-font-size)] font-[var(--bh-text-body-sm-regular-font-weight)] leading-[var(--bh-text-body-sm-regular-line-height)] tracking-[var(--bh-text-body-sm-regular-letter-spacing)]",
-    "transition-[background-color,color,box-shadow] focus-visible:z-[var(--bh-z-raised)] focus-visible:shadow-[var(--elevation-button-focus)]",
+    "transition-[background-color,color,box-shadow] focus-visible:z-[var(--bh-z-raised)] focus-visible:shadow-[var(--elevation-component-focus-stroke)]",
   ],
   {
     variants: {
@@ -609,7 +609,7 @@ function DatePicker({
       className={cn("relative w-[var(--bh-date-picker-width)] max-w-full", className)}
       {...props}
     >
-      <PopoverTrigger asChild>
+      <PopoverTrigger asChild className="focus-visible:shadow-[var(--elevation-input-focus-ring)]">
         <DatePickerTrigger
           {...triggerProps}
           disabled={disabled ?? triggerProps?.disabled}
@@ -714,7 +714,7 @@ function DateRangePicker({
       className={cn("relative w-[var(--bh-date-picker-width)] max-w-full", className)}
       {...props}
     >
-      <PopoverTrigger asChild>
+      <PopoverTrigger asChild className="focus-visible:shadow-[var(--elevation-input-focus-ring)]">
         <DatePickerTrigger
           {...triggerProps}
           disabled={disabled ?? triggerProps?.disabled}

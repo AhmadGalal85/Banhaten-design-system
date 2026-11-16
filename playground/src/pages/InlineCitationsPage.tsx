@@ -13,27 +13,27 @@ import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-pa
 
 const sources: CitationSource[] = [
   {
-    host: "arxiv.org",
-    label: "Attention Is All You Need",
-    url: "https://arxiv.org/abs/1706.03762",
+    host: "banhaten.com",
+    label: "Banha–Ramses winter timetable",
+    url: "https://banhaten.com/banha/winter-timetable",
   },
   {
-    host: "arxiv.org",
-    label: "Efficient Transformers: A Survey",
-    url: "https://arxiv.org/abs/2009.06732",
+    host: "banhaten.com",
+    label: "Banha station rider survey, 2026",
+    url: "https://banhaten.com/banha/rider-survey-2026",
   },
 ]
 
 const arabicSources: CitationSource[] = [
   {
-    host: "arxiv.org",
-    label: "الانتباه هو كل ما تحتاجه",
-    url: "https://arxiv.org/abs/1706.03762",
+    host: "banhaten.com",
+    label: "جدول قطارات بنها–رمسيس الشتوي",
+    url: "https://banhaten.com/banha/winter-timetable",
   },
   {
-    host: "arxiv.org",
-    label: "المحولات الفعالة: مسح",
-    url: "https://arxiv.org/abs/2009.06732",
+    host: "banhaten.com",
+    label: "استبيان ركاب محطة بنها 2026",
+    url: "https://banhaten.com/banha/rider-survey-2026",
   },
 ]
 
@@ -45,16 +45,16 @@ const baseCode = `import {
 } from "@/components/ui/inline-citations"
 
 const sources: CitationSource[] = [
-  { host: "arxiv.org", label: "Attention Is All You Need", url: "https://arxiv.org/abs/1706.03762" },
-  { host: "arxiv.org", label: "Efficient Transformers: A Survey", url: "https://arxiv.org/abs/2009.06732" },
+  { host: "banhaten.com", label: "Banha–Ramses winter timetable", url: "https://banhaten.com/banha/winter-timetable" },
+  { host: "banhaten.com", label: "Banha station rider survey, 2026", url: "https://banhaten.com/banha/rider-survey-2026" },
 ]
 
 export function InlineCitationsBase() {
   return (
     <InlineCitations sources={sources}>
       <CitationProse>
-        Transformers scale well with data and compute
-        <CitationMark n={1} />, though attention is quadratic in sequence length
+        Express trains to Cairo take 40 minutes
+        <CitationMark n={1} />, though crowding is heavy on Thursday evenings
         <CitationMark n={2} />.
       </CitationProse>
     </InlineCitations>
@@ -63,7 +63,7 @@ export function InlineCitationsBase() {
 
 const proseOnlyCode = `<InlineCitations showSources={false} sources={sources}>
   <CitationProse>
-    Transformers scale well with data and compute<CitationMark n={1} />.
+    Express trains to Cairo take 40 minutes<CitationMark n={1} />.
   </CitationProse>
 </InlineCitations>`
 
@@ -89,15 +89,15 @@ const rtlCode = `<div dir="rtl">
     sources={arabicSources}
   >
     <CitationProse>
-      تتوسع المحولات جيداً مع البيانات والحوسبة<CitationMark n={1} />، لكن
-      الانتباه تربيعي بالنسبة لطول التسلسل<CitationMark n={2} />.
+      يبلغ القطار القاهرة في أربعين دقيقة<CitationMark n={1} />، لكن
+      الازدحام شديد مساء كل خميس<CitationMark n={2} />.
     </CitationProse>
   </InlineCitations>
 </div>`
 
 const segments: { cite?: number; text: string }[] = [
-  { cite: 1, text: "Attention lets every token attend to every other token" },
-  { cite: 2, text: ", which is why long contexts get expensive" },
+  { cite: 1, text: "Express trains leave Banha for Ramses every 30 minutes" },
+  { cite: 2, text: ", which is why most riders skip the timetable" },
   { text: ". Wrapping a figure like [1] in plain text keeps it literal." },
 ]
 
@@ -111,8 +111,8 @@ export function InlineCitationsPage() {
         children: (
           <InlineCitations className="max-w-[var(--bh-space-19xl-384)]" sources={sources}>
             <CitationProse>
-              Transformers scale well with data and compute
-              <CitationMark n={1} />, though attention is quadratic in sequence length
+              Express trains to Cairo take 40 minutes
+              <CitationMark n={1} />, though crowding is heavy on Thursday evenings
               <CitationMark n={2} />.
             </CitationProse>
           </InlineCitations>
@@ -146,7 +146,7 @@ export function InlineCitationsPage() {
           ) : (
             <InlineCitations showSources={false} sources={sources}>
               <CitationProse>
-                Cited claim
+                40 minutes to Cairo
                 <CitationMark n={1} />.
               </CitationProse>
             </InlineCitations>
@@ -171,7 +171,7 @@ const alternatives: DocAlternative[] = [
         sources={sources}
       >
         <CitationProse>
-          Transformers scale well with data and compute
+          Express trains to Cairo take 40 minutes
           <CitationMark n={1} />.
         </CitationProse>
       </InlineCitations>
@@ -225,8 +225,8 @@ const alternatives: DocAlternative[] = [
           sources={arabicSources}
         >
           <CitationProse>
-            تتوسع المحولات جيداً مع البيانات والحوسبة
-            <CitationMark n={1} />، لكن الانتباه تربيعي بالنسبة لطول التسلسل
+            يبلغ القطار القاهرة في أربعين دقيقة
+            <CitationMark n={1} />، لكن الازدحام شديد مساء كل خميس
             <CitationMark n={2} />.
           </CitationProse>
         </InlineCitations>

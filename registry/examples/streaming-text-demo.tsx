@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button"
 import { StreamingText, useTypewriter } from "@/components/ui/streaming-text"
 
 const response =
-  "The migration touches three files. I will add the sessions table first, wire the auth middleware next, and finish with the login flow so every step stays independently testable."
+  "The survey covers three Banha University courses: design, statistics and English. I will start with design, summarize statistics next, and finish with English so each summary is easy to share."
 
 function TypedResponse({ text }: { text: string }) {
   const typed = useTypewriter(text)

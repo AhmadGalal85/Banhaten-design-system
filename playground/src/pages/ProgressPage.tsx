@@ -13,7 +13,7 @@ import {
 const baseCode = `import { Progress } from "@/components/ui/progress"
 
 export function ProgressBase() {
-  return <Progress aria-label="Upload progress" label="Upload" value={40} />
+  return <Progress aria-label="Portfolio upload progress" label="Portfolio" value={40} />
 }`
 
 const valuesCode = `<div className="grid w-full max-w-md gap-4">
@@ -25,8 +25,8 @@ const valuesCode = `<div className="grid w-full max-w-md gap-4">
 const labelsCode = `<div className="grid w-full max-w-md gap-6">
   <Progress
     aria-label="Top label progress"
-    helperText="Helper text"
-    label="Label"
+    helperText="2 of 5 files uploaded"
+    label="Portfolio"
     optional="(Optional)"
     showInfo
     showSpinner
@@ -34,13 +34,13 @@ const labelsCode = `<div className="grid w-full max-w-md gap-6">
   />
   <Progress
     aria-label="Bottom label progress"
-    label="Label"
+    label="Portfolio"
     labelPosition="bottom"
     value={40}
   />
   <Progress
     aria-label="Helper only progress"
-    helperText="Helper text"
+    helperText="2 of 5 files uploaded"
     labelPosition="none"
     value={40}
   />
@@ -166,8 +166,8 @@ const matrixCode = `const values = [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100]
 const rtlCode = `<div dir="rtl" className="grid w-full max-w-md gap-5">
   <Progress
     aria-label="Arabic upload progress"
-    helperText="النص المساعد"
-    label="عنوان"
+    helperText="2 من 5 ملفات"
+    label="معرض الأعمال"
     optional="(اختياري)"
     showInfo
     showSpinner
@@ -201,7 +201,7 @@ export function ProgressPage({
       base={{
         children: (
           <div className="w-full max-w-md">
-            <Progress aria-label="Upload progress" label="Upload" value={40} />
+            <Progress aria-label="Portfolio upload progress" label="Portfolio" value={40} />
           </div>
         ),
         code: baseCode,
@@ -318,8 +318,8 @@ const progressAlternatives: DocAlternative[] = [
       <div className="grid w-full max-w-md gap-6">
         <Progress
           aria-label="Top label progress"
-          helperText="Helper text"
-          label="Label"
+          helperText="2 of 5 files uploaded"
+          label="Portfolio"
           optional="(Optional)"
           showInfo
           showSpinner
@@ -327,13 +327,13 @@ const progressAlternatives: DocAlternative[] = [
         />
         <Progress
           aria-label="Bottom label progress"
-          label="Label"
+          label="Portfolio"
           labelPosition="bottom"
           value={40}
         />
         <Progress
           aria-label="Helper only progress"
-          helperText="Helper text"
+          helperText="2 of 5 files uploaded"
           labelPosition="none"
           value={40}
         />
@@ -481,13 +481,13 @@ const progressAlternatives: DocAlternative[] = [
           </span>
           <div className="min-w-0">
             <h3 className="text-sm font-semibold">Upload Progress</h3>
-            <p className="text-xs text-muted-foreground">invoice-export.csv</p>
+            <p className="text-xs text-muted-foreground">ahmed-portfolio.pdf</p>
           </div>
         </div>
         <Progress
-          aria-label="invoice-export.csv upload progress"
+          aria-label="ahmed-portfolio.pdf upload progress"
           getValueLabel={(current) => `${current}% uploaded`}
-          helperText="invoice-export.csv"
+          helperText="ahmed-portfolio.pdf"
           label="Upload"
           showSpinner
           value={72}
@@ -513,8 +513,8 @@ const progressAlternatives: DocAlternative[] = [
       <div dir="rtl" className="grid w-full max-w-md gap-5">
         <Progress
           aria-label="Arabic upload progress"
-          helperText="النص المساعد"
-          label="عنوان"
+          helperText="2 من 5 ملفات"
+          label="معرض الأعمال"
           optional="(اختياري)"
           showInfo
           showSpinner

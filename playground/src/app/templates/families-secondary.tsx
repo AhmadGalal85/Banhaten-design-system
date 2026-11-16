@@ -22,7 +22,7 @@ import {
 } from "lucide-react"
 
 import { Alert } from "@/components/ui/alert"
-import { Avatar, AvatarFallback } from "@/components/ui/avatar"
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { CardSurface } from "@/components/ui/card"
@@ -33,6 +33,7 @@ import { Tabs } from "@/components/ui/tabs"
 import { Tag } from "@/components/ui/tag"
 import { Textarea } from "@/components/ui/textarea"
 
+import { castPortrait, portrait } from "../../lib/portraits"
 import type { TemplateDefinition } from "./catalog"
 import {
   ActionPanel,
@@ -64,7 +65,8 @@ export function CollaborationFamily({ template }: FamilyProps) {
           {items.map((item, index) => (
             <CardSurface className="bh-template-surface flex items-center gap-[var(--bh-space-xl-12)]" key={item}>
               <Avatar size="md">
-                <AvatarFallback size="md">{["AN", "LM", "SR"][index]}</AvatarFallback>
+                <AvatarImage alt="" src={portrait(index)} />
+                <AvatarFallback size="md">{["AG", "MH", "MA"][index]}</AvatarFallback>
               </Avatar>
               <div className="min-w-0">
                 <strong className="block truncate text-[length:var(--bh-text-body-xs-medium-font-size)]">{item}</strong>
@@ -111,7 +113,7 @@ export function CollaborationFamily({ template }: FamilyProps) {
         <TemplateList activeIndex={2} items={items} withAvatars />
         <CardSurface className="bh-template-surface grid content-start gap-[var(--bh-space-xl-12)]">
           <div className="flex items-center gap-[var(--bh-space-md-8)]">
-            <Avatar size="sm"><AvatarFallback size="sm">MF</AvatarFallback></Avatar>
+            <Avatar size="sm"><AvatarImage alt="" src={castPortrait(primaryValue)} /><AvatarFallback size="sm">{primaryValue.split(" ").map((part) => part[0]).join("")}</AvatarFallback></Avatar>
             <div>
               <strong className="block text-[length:var(--bh-text-body-xs-medium-font-size)]">{primaryValue}</strong>
               <Badge badgeStyle="light" color="purple">{secondaryValue}</Badge>
@@ -172,7 +174,7 @@ export function OperationsFamily({ template }: FamilyProps) {
           <MetricCard change="−3 since noon" label={items[1]} value={secondaryValue} />
           <MetricCard label={items[2]} value="1,204" />
         </div>
-        <TemplateList activeIndex={1} items={["BH-2048 · Alexandria", "BH-1984 · Giza", "BH-1872 · Cairo"]} />
+        <TemplateList activeIndex={1} items={["BH-2048 · Alexandria", "BH-1984 · Qalyub", "BH-1872 · Cairo"]} />
         <Button className="justify-self-start" size="sm"><TruckIcon aria-hidden="true" />{action}</Button>
       </div>
     )
@@ -269,7 +271,7 @@ export function SettingsFamily({ template }: FamilyProps) {
     return (
       <div className="bh-template-split bh-template-split--narrow">
         <CardSurface className="bh-template-surface grid content-start justify-items-start gap-[var(--bh-space-xl-12)]">
-          <Avatar size="lg"><AvatarFallback size="lg">AG</AvatarFallback></Avatar>
+          <Avatar size="lg"><AvatarImage alt="" src={castPortrait(primaryValue)} /><AvatarFallback size="lg">{primaryValue.split(" ").map((part) => part[0]).join("")}</AvatarFallback></Avatar>
           <strong className="bh-template-display">{primaryValue}</strong>
           <Badge badgeStyle="light" color="neutral">{secondaryValue}</Badge>
         </CardSurface>

@@ -16,17 +16,17 @@ export function AppHeaderDemo() {
       <AppHeaderStart>
         <Breadcrumbs
           aria-label="Breadcrumb"
-          items={[{ label: "Recruiting", href: "#overview" }, { label: "Overview" }]}
+          items={[{ label: "Payroll", href: "#overview" }, { label: "Overview" }]}
           size="sm"
         />
       </AppHeaderStart>
       <AppHeaderEnd>
         <AppHeaderSearch onSubmit={(event) => event.preventDefault()}>
           <Input
-            aria-label="Search workspace"
+            aria-label="Search Atrib Labs"
             hasHelperText={false}
             hasLabel={false}
-            placeholder="Search workspace"
+            placeholder="Search Atrib Labs"
             type="search"
           />
         </AppHeaderSearch>

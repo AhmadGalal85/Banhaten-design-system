@@ -1911,7 +1911,7 @@ function AppointmentCard() {
   return (
     <ThemeCard>
       <CardBody>
-        <CardTitle title="Book Appointment" description="Dr. Sarah Chen - Cardiology" />
+        <CardTitle title="Book Appointment" description="Dr. Salma Nabil - Cardiology" />
         <p className="mt-5 text-xs font-semibold">Available on March 18, 2026</p>
         <div className="mt-3 grid grid-cols-4 gap-2">
           {["9:00 AM", "10:30 AM", "11:00 AM", "1:30 PM"].map((item) => (

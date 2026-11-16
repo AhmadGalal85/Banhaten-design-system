@@ -72,7 +72,7 @@ const items: ActivityHeatmapItem[] = activity.map((level, index) => ({
 export function ActivityHeatmapBase() {
   return (
     <ActivityHeatmap
-      ariaLabel="Weekly activity over the last 39 weeks"
+      ariaLabel="Weekly visits to Atrib Clinics over the last 39 weeks"
       items={items}
     />
   )
@@ -104,14 +104,14 @@ const periodsCode = `const [period, setPeriod] = useState("weekly")
     ))}
   </SegmentedControl>
   <ActivityHeatmap
-    ariaLabel={\`\${period} activity\`}
+    ariaLabel={\`\${period} visits to Atrib Clinics\`}
     items={itemsByPeriod[period]}
   />
 </>`
 
 const rtlCode = `<div dir="rtl">
   <ActivityHeatmap
-    ariaLabel="النشاط الأسبوعي خلال آخر ٣٩ أسبوعاً"
+    ariaLabel="زيارات عيادات أتريب خلال آخر ٣٩ أسبوعاً، عرض أسبوعي"
     dir="rtl"
     items={items}
   />
@@ -133,7 +133,7 @@ function PeriodDemo({ locale = "en" }: { locale?: "en" | "ar" }) {
     >
       <header className="flex min-w-0 items-baseline justify-between gap-[var(--bh-space-3xl-16)]">
         <span className="text-[length:var(--bh-text-body-sm-medium-font-size)] font-[var(--bh-text-body-sm-medium-font-weight)] text-[var(--bh-content-subtle)]">
-          {rtl ? "النشاط" : "Activity"}
+          {rtl ? "زيارات العيادة" : "Clinic visits"}
         </span>
         <SegmentedControl
           aria-label={rtl ? "فترة النشاط" : "Activity period"}
@@ -155,8 +155,8 @@ function PeriodDemo({ locale = "en" }: { locale?: "en" | "ar" }) {
       <ActivityHeatmap
         ariaLabel={
           rtl
-            ? `نشاط ${periodCopy.ar[period]} خلال آخر ٣٩ أسبوعاً`
-            : `${periodCopy.en[period]} activity over the last 39 weeks`
+            ? `زيارات عيادات أتريب خلال آخر ٣٩ أسبوعاً، عرض ${periodCopy.ar[period]}`
+            : `${periodCopy.en[period]} visits to Atrib Clinics over the last 39 weeks`
         }
         dir={rtl ? "rtl" : "ltr"}
         items={createActivityItems(offsets[period], 39, locale)}
@@ -174,7 +174,7 @@ export default function ActivityHeatmapPage() {
       base={{
         children: (
           <ActivityHeatmap
-            ariaLabel="Weekly activity over the last 39 weeks"
+            ariaLabel="Weekly visits to Atrib Clinics over the last 39 weeks"
             items={baseItems}
           />
         ),

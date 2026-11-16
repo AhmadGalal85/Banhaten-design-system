@@ -1,10 +1,12 @@
 import * as React from "react"
 
+import { castPortrait } from "../lib/portraits"
 import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
 import type { Direction } from "./shared/inspector"
 import {
   Select,
   SelectHelperText,
+  SelectItemAvatar,
   SelectLabel,
   SelectMenu,
   SelectMenuItem,
@@ -27,35 +29,122 @@ import {
   type SelectVariant,
 } from "./shared/specs"
 
-const baseCode = `import { Select, SelectMenuItem } from "@/components/ui/select"
+// Every menu here tells one billing story: who pays Atrib Labs' EGP 2,400
+// Banhaten bill. Each row fits its media, as in the Figma Select menus:
+// people beside their portraits, the studio beside its logo, a saved card
+// beside the Mastercard mark, and cash that's ready beside a green dot.
+type SelectRowCopy = { label: string; addon: string }
+
+const selectCopy: Record<
+  SelectDirection,
+  {
+    field: {
+      error: string
+      helper: string
+      label: string
+      placeholder: string
+      value: string
+    }
+    rows: Record<SelectItemType, SelectRowCopy>
+    teammate: SelectRowCopy
+  }
+> = {
+  ltr: {
+    field: {
+      error: "Pick who pays.",
+      helper: "EGP 2,400 due on Nov 30.",
+      label: "Charge to",
+      placeholder: "Select a payer",
+      value: "Atrib Labs",
+    },
+    rows: {
+      default: { label: "Project budget", addon: "EGP 18,000 left" },
+      icon: { label: "Add a card", addon: "Debit or credit" },
+      avatar: { label: "Ahmed Galal", addon: "Personal" },
+      company: { label: "Atrib Labs", addon: "Company account" },
+      payment: { label: "Card •••• 4242", addon: "Exp 03/28" },
+      dot: { label: "Petty cash", addon: "EGP 1,150 left" },
+    },
+    teammate: { label: "Menna Hassan", addon: "Engineering" },
+  },
+  rtl: {
+    field: {
+      error: "اختر من يدفع.",
+      helper: "2,400 ج.م مستحقة في 30 نوفمبر.",
+      label: "الخصم من",
+      placeholder: "اختر جهة الدفع",
+      value: "أتريب لابس",
+    },
+    rows: {
+      default: { label: "ميزانية المشروع", addon: "متبقٍ 18,000 ج.م" },
+      icon: { label: "إضافة بطاقة", addon: "خصم أو ائتمان" },
+      avatar: { label: "أحمد جلال", addon: "شخصي" },
+      company: { label: "أتريب لابس", addon: "حساب الشركة" },
+      payment: { label: "بطاقة •••• 4242", addon: "تنتهي 03/28" },
+      dot: { label: "العهدة النقدية", addon: "متبقٍ 1,150 ج.م" },
+    },
+    teammate: { label: "منة حسن", addon: "الهندسة" },
+  },
+}
+
+// An avatar row at the top of a menu is Ahmed and a lower one is Menna, so a
+// menu never lists the same person twice.
+function getSelectRow(
+  itemType: SelectItemType,
+  direction: SelectDirection,
+  index = 0
+) {
+  const copy = selectCopy[direction]
+  return itemType === "avatar" && index > 0 ? copy.teammate : copy.rows[itemType]
+}
+
+// Avatar rows show the person's own library portrait, the way Figma's Select items do.
+function avatarMedia(
+  itemType: SelectItemType,
+  direction: SelectDirection = "ltr",
+  index = 0
+) {
+  return itemType === "avatar" ? (
+    <SelectItemAvatar
+      src={castPortrait(getSelectRow(itemType, direction, index).label)}
+    />
+  ) : undefined
+}
+
+const baseCode = `import { Select, SelectItemAvatar, SelectMenuItem } from "@/components/ui/select"
 
 export function SelectBase() {
   return (
     <Select
-      helperText="This is a hint text"
-      label="Label"
-      placeholder="Select User"
+      helperText="EGP 2,400 due on Nov 30."
+      label="Charge to"
+      placeholder="Select a payer"
     >
-      <SelectMenuItem itemType="avatar" label="Select user" addonText="Add on Text" />
-      <SelectMenuItem itemType="company" label="Company" addonText="Add on Text" />
-      <SelectMenuItem itemType="payment" label="Payment method" addonText="Add on Text" />
+      <SelectMenuItem
+        itemType="avatar"
+        label="Ahmed Galal"
+        addonText="Personal"
+        media={<SelectItemAvatar src={castPortrait("Ahmed Galal")} />}
+      />
+      <SelectMenuItem itemType="company" label="Atrib Labs" addonText="Company account" />
+      <SelectMenuItem itemType="payment" label="Card •••• 4242" addonText="Exp 03/28" />
     </Select>
   )
 }`
 
 const variantsCode = `<div className="grid gap-4 md:grid-cols-2">
   <Select
-    helperText="This is a hint text"
-    label="Label"
-    placeholder="Select User"
+    helperText="EGP 2,400 due on Nov 30."
+    label="Charge to"
+    placeholder="Select a payer"
     variant="default"
   >
     {items}
   </Select>
   <Select
-    helperText="This is a hint text"
-    label="Label"
-    placeholder="Select User"
+    helperText="EGP 2,400 due on Nov 30."
+    label="Charge to"
+    placeholder="Select a payer"
     variant="soft"
   >
     {items}
@@ -63,30 +152,30 @@ const variantsCode = `<div className="grid gap-4 md:grid-cols-2">
 </div>`
 
 const sizesCode = `<div className="grid gap-4 md:grid-cols-2">
-  <Select label="Label" placeholder="Select User" size="lg" value="Username">
+  <Select label="Charge to" placeholder="Select a payer" size="lg" value="Atrib Labs">
     {items}
   </Select>
-  <Select label="Label" placeholder="Select User" size="md" value="Username">
+  <Select label="Charge to" placeholder="Select a payer" size="md" value="Atrib Labs">
     {items}
   </Select>
 </div>`
 
 const statesCode = `<div className="grid gap-4 md:grid-cols-2">
-  <Select label="Label" placeholder="Select User" state="default">{items}</Select>
-  <Select label="Label" placeholder="Select User" state="filled" value="Username">
+  <Select label="Charge to" placeholder="Select a payer" state="default">{items}</Select>
+  <Select label="Charge to" placeholder="Select a payer" state="filled" value="Atrib Labs">
     {items}
   </Select>
   <Select
-    errorMessage="Error message"
-    label="Label"
-    placeholder="Select User"
+    errorMessage="Pick who pays."
+    label="Charge to"
+    placeholder="Select a payer"
     state="error"
   >
     {items}
   </Select>
   <Select
-    label="Label"
-    placeholder="Select User"
+    label="Charge to"
+    placeholder="Select a payer"
     state="disabled"
     triggerProps={{ disabled: true }}
   >
@@ -102,14 +191,14 @@ const triggerMatrixCode = `{["default", "soft"].map((variant) => (
           <Select
             key={state}
             dir="ltr"
-            errorMessage="Error message"
-            helperText="This is a hint text"
-            label="Label"
-            placeholder="Select User"
+            errorMessage="Pick who pays."
+            helperText="EGP 2,400 due on Nov 30."
+            label="Charge to"
+            placeholder="Select a payer"
             size={size}
             state={state}
             triggerProps={{ disabled: state === "disabled" }}
-            value={state === "filled" ? "Username" : undefined}
+            value={state === "filled" ? "Atrib Labs" : undefined}
             variant={variant}
           >
             {items}
@@ -121,32 +210,43 @@ const triggerMatrixCode = `{["default", "soft"].map((variant) => (
 ))}`
 
 const itemTypesCode = `<SelectMenu className="w-full">
-  <SelectMenuItem itemType="default" label="Select item" addonText="Add on Text" />
-  <SelectMenuItem itemType="icon" label="Add item" addonText="Add on Text" />
-  <SelectMenuItem itemType="avatar" label="Select user" addonText="Add on Text" />
-  <SelectMenuItem itemType="company" label="Company" addonText="Add on Text" selected />
-  <SelectMenuItem itemType="payment" label="Payment method" addonText="Add on Text" />
-  <SelectMenuItem itemType="dot" label="Status" addonText="Add on Text" disabled />
+  <SelectMenuItem itemType="default" label="Project budget" addonText="EGP 18,000 left" />
+  <SelectMenuItem itemType="icon" label="Add a card" addonText="Debit or credit" />
+  <SelectMenuItem
+    itemType="avatar"
+    label="Menna Hassan"
+    addonText="Engineering"
+    media={<SelectItemAvatar src={castPortrait("Menna Hassan")} />}
+  />
+  <SelectMenuItem itemType="company" label="Atrib Labs" addonText="Company account" selected />
+  <SelectMenuItem itemType="payment" label="Card •••• 4242" addonText="Exp 03/28" />
+  <SelectMenuItem itemType="dot" label="Petty cash" addonText="EGP 1,150 left" disabled />
 </SelectMenu>`
 
 const selectionTypesCode = `<SelectMenu className="w-full">
   <SelectMenuItem
     itemType="avatar"
-    label="Select user"
+    label="Ahmed Galal"
+    addonText="Personal"
+    media={<SelectItemAvatar src={castPortrait("Ahmed Galal")} />}
     selected
     selectionType="default"
   />
-  <SelectMenuItem itemType="avatar" label="Select user" selectionType="default" />
+  <SelectMenuItem itemType="company" label="Atrib Labs" addonText="Company account" selectionType="default" />
+  <SelectMenuItem disabled itemType="dot" label="Petty cash" addonText="EGP 1,150 left" selectionType="default" />
 </SelectMenu>
 
 <SelectMenu className="w-full">
   <SelectMenuItem
     itemType="avatar"
-    label="Select user"
+    label="Ahmed Galal"
+    addonText="Personal"
+    media={<SelectItemAvatar src={castPortrait("Ahmed Galal")} />}
     selected
     selectionType="checkbox"
   />
-  <SelectMenuItem itemType="avatar" label="Select user" selectionType="checkbox" />
+  <SelectMenuItem itemType="company" label="Atrib Labs" addonText="Company account" selectionType="checkbox" />
+  <SelectMenuItem disabled itemType="dot" label="Petty cash" addonText="EGP 1,150 left" selectionType="checkbox" />
 </SelectMenu>`
 
 const menuItemMatrixCode = `{["ltr", "rtl"].map((dir) => (
@@ -157,11 +257,12 @@ const menuItemMatrixCode = `{["ltr", "rtl"].map((dir) => (
           (itemType, index) => (
             <SelectMenuItem
               key={itemType}
-              addonText="Add on Text"
+              addonText={addonFor(itemType, dir, index)}
               dir={dir}
               disabled={index === 6}
               itemType={itemType}
-              label={labelFor(itemType, dir)}
+              label={labelFor(itemType, dir, index)}
+              media={avatarFor(itemType, dir, index)}
               selected={index === 3}
               selectionType={selectionType}
             />
@@ -173,7 +274,7 @@ const menuItemMatrixCode = `{["ltr", "rtl"].map((dir) => (
 ))}`
 
 const openMenuCode = `<SelectRoot data-state="filled" data-variant="default" dir="ltr">
-  <SelectLabel htmlFor={selectId}>Label</SelectLabel>
+  <SelectLabel htmlFor={selectId}>Charge to</SelectLabel>
 
   <div data-slot="select-control" className="relative w-full">
     <SelectTrigger
@@ -181,10 +282,10 @@ const openMenuCode = `<SelectRoot data-state="filled" data-variant="default" dir
       aria-expanded
       aria-haspopup="listbox"
       id={selectId}
-      placeholder="Select User"
+      placeholder="Select a payer"
       size="lg"
       state="filled"
-      value="Username"
+      value="Atrib Labs"
       variant="default"
     />
     <SelectMenu className="absolute start-0 top-[calc(100%+var(--bh-select-menu-offset))] z-[var(--bh-z-popover)]">
@@ -193,34 +294,34 @@ const openMenuCode = `<SelectRoot data-state="filled" data-variant="default" dir
   </div>
 
   <SelectHelperText id={helperId} type="default">
-    This is a hint text
+    EGP 2,400 due on Nov 30.
   </SelectHelperText>
 </SelectRoot>`
 
 const rtlCode = `<div dir="rtl" className="grid gap-4">
   <Select
     dir="rtl"
-    helperText="نص توضيحي"
-    label="ملصق"
-    placeholder="اختر مستخدم"
+    helperText="2,400 ج.م مستحقة في 30 نوفمبر."
+    label="الخصم من"
+    placeholder="اختر جهة الدفع"
     state="filled"
-    value="اسم المستخدم"
+    value="أتريب لابس"
   >
-    <SelectMenuItem dir="rtl" itemType="avatar" label="مستخدم" addonText="إضافة نص" />
-    <SelectMenuItem dir="rtl" itemType="company" label="شركة" addonText="إضافة نص" />
+    <SelectMenuItem dir="rtl" itemType="avatar" label="أحمد جلال" addonText="شخصي" />
+    <SelectMenuItem dir="rtl" itemType="company" label="أتريب لابس" addonText="حساب الشركة" />
   </Select>
 
   <SelectMenu className="w-full">
-    <SelectMenuItem dir="rtl" itemType="default" label="حدد" addonText="إضافة نص" />
-    <SelectMenuItem dir="rtl" itemType="icon" label="إضافة" addonText="إضافة نص" />
+    <SelectMenuItem dir="rtl" itemType="default" label="ميزانية المشروع" addonText="متبقٍ 18,000 ج.م" />
+    <SelectMenuItem dir="rtl" itemType="icon" label="إضافة بطاقة" addonText="خصم أو ائتمان" />
     <SelectMenuItem
       dir="rtl"
       itemType="avatar"
-      label="مستخدم"
-      addonText="إضافة نص"
+      label="منة حسن"
+      addonText="الهندسة"
       selected
     />
-    <SelectMenuItem dir="rtl" itemType="payment" label="دفع" addonText="إضافة نص" />
+    <SelectMenuItem dir="rtl" itemType="company" label="أتريب لابس" addonText="حساب الشركة" />
   </SelectMenu>
 </div>`
 
@@ -264,24 +365,25 @@ export function SelectPage({
       base={{
         children: (
           <Select
-            helperText="This is a hint text"
-            label="Label"
-            placeholder="Select User"
+            helperText="EGP 2,400 due on Nov 30."
+            label="Charge to"
+            placeholder="Select a payer"
           >
             <SelectMenuItem
-              addonText="Add on Text"
+              addonText="Personal"
               itemType="avatar"
-              label="Select user"
+              label="Ahmed Galal"
+              media={avatarMedia("avatar")}
             />
             <SelectMenuItem
-              addonText="Add on Text"
+              addonText="Company account"
               itemType="company"
-              label="Company"
+              label="Atrib Labs"
             />
             <SelectMenuItem
-              addonText="Add on Text"
+              addonText="Exp 03/28"
               itemType="payment"
-              label="Payment method"
+              label="Card •••• 4242"
             />
           </Select>
         ),
@@ -324,11 +426,11 @@ export function SelectPage({
             aria-label="Select preview"
             hasLeadingIcon={false}
             hasTrailingIcon={false}
-            placeholder="Select User"
+            placeholder="Select a payer"
             size={selection.size as SelectSize}
             state={selection.state as SelectState}
             triggerProps={{ disabled: selection.state === "disabled" }}
-            value={selection.state === "filled" ? "Username" : undefined}
+            value={selection.state === "filled" ? "Atrib Labs" : undefined}
             variant={selection.variant as SelectVariant}
           />
         ),
@@ -433,24 +535,30 @@ function SelectPreview({
   variant: SelectVariant
 }) {
   const directionConfig = getSelectDirectionConfig(direction)
+  const field = selectCopy[direction].field
   const isFilled = state === "filled"
   const selectId = React.useId()
   const helperId = `${selectId}-helper`
-  const label = direction === "rtl" ? "ملصق" : "Label"
-  const helperText =
-    direction === "rtl"
-      ? "نص توضيحي"
-      : "This is a hint text"
-  const errorMessage =
-    direction === "rtl" ? "رسالة خطأ" : "Error message"
+  const label = field.label
+  const helperText = field.helper
+  const errorMessage = field.error
   const helperContent = state === "error" ? errorMessage : helperText
   const menuItems = selectItemTypes.slice(0, 6).map((type, index) => (
     <SelectMenuItem
       key={`${direction}-${type.id}-${index}`}
-      addonText={directionConfig.itemAddon}
+      addonText={getSelectItemAddon(
+        index === 0 ? itemType : type.id,
+        directionConfig,
+        index
+      )}
       dir={direction}
       itemType={index === 0 ? itemType : type.id}
-      label={getSelectItemLabel(index === 0 ? itemType : type.id, directionConfig)}
+      label={getSelectItemLabel(
+        index === 0 ? itemType : type.id,
+        directionConfig,
+        index
+      )}
+      media={avatarMedia(index === 0 ? itemType : type.id, direction, index)}
       selected={index === 3}
       selectionType={selectionType}
       disabled={index === 0 && itemState === "disabled"}
@@ -474,10 +582,10 @@ function SelectPreview({
             aria-invalid={state === "error" || undefined}
             disabled={state === "disabled"}
             id={selectId}
-            placeholder={directionConfig.placeholder}
+            placeholder={field.placeholder}
             size={size}
             state={state}
-            value={isFilled ? directionConfig.value : undefined}
+            value={isFilled ? field.value : undefined}
             variant={variant}
           />
           <SelectMenu className="absolute start-0 top-[calc(100%+var(--bh-select-menu-offset))] z-[var(--bh-z-popover)]">
@@ -502,13 +610,13 @@ function SelectPreview({
       errorMessage={errorMessage}
       helperText={helperText}
       label={label}
-      placeholder={directionConfig.placeholder}
+      placeholder={field.placeholder}
       size={size}
       state={state}
       triggerProps={{
         disabled: state === "disabled",
       }}
-      value={isFilled ? directionConfig.value : undefined}
+      value={isFilled ? field.value : undefined}
       variant={variant}
     >
       {menuItems}
@@ -525,40 +633,27 @@ function getSelectDirectionConfig(direction: SelectDirection) {
 
 function getSelectItemLabel(
   itemType: SelectItemType,
-  directionConfig: (typeof selectDirections)[number]
+  directionConfig: (typeof selectDirections)[number],
+  index = 0
 ) {
-  if (directionConfig.id === "rtl") {
-    const labels: Record<SelectItemType, string> = {
-      default: "حدد",
-      icon: "إضافة",
-      avatar: "مستخدم",
-      company: "شركة",
-      payment: "دفع",
-      dot: "حالة",
-    }
+  return getSelectRow(itemType, directionConfig.id, index).label
+}
 
-    return labels[itemType]
-  }
-
-  const labels: Record<SelectItemType, string> = {
-    default: directionConfig.itemLabel,
-    icon: "Add item",
-    avatar: "Select user",
-    company: "Company",
-    payment: "Payment method",
-    dot: "Status",
-  }
-
-  return labels[itemType]
+function getSelectItemAddon(
+  itemType: SelectItemType,
+  directionConfig: (typeof selectDirections)[number],
+  index = 0
+) {
+  return getSelectRow(itemType, directionConfig.id, index).addon
 }
 
 const ltrDirectionConfig = getSelectDirectionConfig("ltr")
 
 const multipleCode = `const users = [
-  { label: "Ahmad Galal", value: "ahmad" },
-  { label: "Sara Ali", value: "sara" },
-  { label: "Omar Hassan", value: "omar" },
-  { label: "Lina Saeed", value: "lina" },
+  { label: "Ahmed Galal", value: "ahmad" },
+  { label: "Menna Hassan", value: "sara" },
+  { label: "Naguib Fawzy", value: "omar" },
+  { label: "Laila Mansour", value: "lina" },
 ]
 
 export function SelectMultiple() {
@@ -569,7 +664,7 @@ export function SelectMultiple() {
       {/* Multi-select: picked labels as one comma-separated line */}
       <Select
         defaultValues={["ahmad", "omar"]}
-        helperText="This is a hint text"
+        helperText="Who reviews this design."
         label="Reviewers"
         multiple
         placeholder="Select users"
@@ -596,18 +691,18 @@ export function SelectMultiple() {
 }`
 
 const multipleUsers = [
-  { label: "Ahmad Galal", value: "ahmad" },
-  { label: "Sara Ali", value: "sara" },
-  { label: "Omar Hassan", value: "omar" },
-  { label: "Lina Saeed", value: "lina" },
-  { label: "Yousef Adel", value: "yousef" },
+  { label: "Ahmed Galal", value: "ahmad" },
+  { label: "Menna Hassan", value: "sara" },
+  { label: "Naguib Fawzy", value: "omar" },
+  { label: "Laila Mansour", value: "lina" },
+  { label: "Seif Mahmoud", value: "yousef" },
 ]
 
 const multipleUsersRtl = [
   { label: "أحمد", value: "ahmad" },
-  { label: "سارة", value: "sara" },
-  { label: "عمر", value: "omar" },
-  { label: "لينا", value: "lina" },
+  { label: "منة", value: "sara" },
+  { label: "نجيب", value: "omar" },
+  { label: "ليلى", value: "lina" },
 ]
 
 function MultipleSelectItems({
@@ -619,12 +714,13 @@ function MultipleSelectItems({
 }) {
   return (
     <>
-      {users.map((user) => (
+      {users.map((user, index) => (
         <SelectMenuItem
           key={user.value}
           dir={dir}
           itemType="avatar"
           label={user.label}
+          media={<SelectItemAvatar src={castPortrait(user.label, index)} />}
           value={user.value}
         />
       ))}
@@ -658,7 +754,7 @@ function SelectMultipleShowcase() {
           data-select-multiple-demo="multi-select"
           defaultValues={["ahmad", "sara", "omar"]}
           hasLeadingIcon
-          helperText="This is a hint text"
+          helperText="Who reviews this design."
           label="Reviewers"
           multiple
           placeholder="Select users"
@@ -676,7 +772,7 @@ function SelectMultipleShowcase() {
                 data-select-multiple-state="filled"
                 defaultValues={["ahmad", "sara"]}
                 helperText={`${size} / ${triggerType} / filled`}
-                label="Label"
+                label="Reviewers"
                 placeholder="Select users"
                 size={size}
                 triggerType={triggerType}
@@ -685,8 +781,8 @@ function SelectMultipleShowcase() {
               </Select>
               <Select
                 defaultValues={["ahmad"]}
-                errorMessage="Error message"
-                label="Label"
+                errorMessage="Pick a reviewer."
+                label="Reviewers"
                 placeholder="Select users"
                 size={size}
                 state="error"
@@ -697,7 +793,7 @@ function SelectMultipleShowcase() {
               <Select
                 defaultValues={["ahmad"]}
                 helperText={`${size} / ${triggerType} / disabled`}
-                label="Label"
+                label="Reviewers"
                 placeholder="Select users"
                 size={size}
                 state="disabled"
@@ -734,8 +830,8 @@ function SelectMultipleShowcase() {
         <Select
           defaultValues={["ahmad", "sara"]}
           dir="rtl"
-          helperText="نص توضيحي"
-          label="ملصق"
+          helperText="من يراجع هذا التصميم."
+          label="المراجعون"
           multiple
           placeholder="اختر مستخدمين"
         >
@@ -744,8 +840,8 @@ function SelectMultipleShowcase() {
         <Select
           defaultValues={["ahmad", "sara"]}
           dir="rtl"
-          helperText="نص توضيحي"
-          label="ملصق"
+          helperText="من يراجع هذا التصميم."
+          label="المراجعون"
           placeholder="اختر مستخدمين"
           tagRemoveLabel={(itemLabel) => `إزالة ${itemLabel}`}
           triggerType="tags"
@@ -895,11 +991,12 @@ const selectAlternatives: DocAlternative[] = [
         {selectItemTypes.map((itemType, index) => (
           <SelectMenuItem
             key={itemType.id}
-            addonText={ltrDirectionConfig.itemAddon}
+            addonText={getSelectItemAddon(itemType.id, ltrDirectionConfig, index)}
             dir="ltr"
             disabled={index === 5}
             itemType={itemType.id}
-            label={getSelectItemLabel(itemType.id, ltrDirectionConfig)}
+            label={getSelectItemLabel(itemType.id, ltrDirectionConfig, index)}
+            media={avatarMedia(itemType.id, "ltr", index)}
             selected={index === 3}
             selectionType="default"
           />
@@ -920,26 +1017,27 @@ const selectAlternatives: DocAlternative[] = [
             <p className="text-xs font-medium">{selectionType.label}</p>
             <SelectMenu className="w-full">
               <SelectMenuItem
-                addonText={ltrDirectionConfig.itemAddon}
+                addonText="Personal"
                 dir="ltr"
                 itemType="avatar"
-                label="Select user"
+                label="Ahmed Galal"
+                media={avatarMedia("avatar")}
                 selected
                 selectionType={selectionType.id}
               />
               <SelectMenuItem
-                addonText={ltrDirectionConfig.itemAddon}
+                addonText="Company account"
                 dir="ltr"
                 itemType="company"
-                label="Company"
+                label="Atrib Labs"
                 selectionType={selectionType.id}
               />
               <SelectMenuItem
-                addonText={ltrDirectionConfig.itemAddon}
+                addonText="EGP 1,150 left"
                 dir="ltr"
                 disabled
                 itemType="dot"
-                label="Status"
+                label="Petty cash"
                 selectionType={selectionType.id}
               />
             </SelectMenu>
@@ -982,10 +1080,11 @@ const selectAlternatives: DocAlternative[] = [
                     {selectItemTypes.map((itemType, index) => (
                       <SelectMenuItem
                         key={`${itemDirection.id}-${selectionType.id}-${itemType.id}`}
-                        addonText={itemDirection.itemAddon}
+                        addonText={getSelectItemAddon(itemType.id, itemDirection, index)}
                         dir={itemDirection.id}
                         itemType={itemType.id}
-                        label={getSelectItemLabel(itemType.id, itemDirection)}
+                        label={getSelectItemLabel(itemType.id, itemDirection, index)}
+                        media={avatarMedia(itemType.id, itemDirection.id, index)}
                         selected={index === 3}
                         selectionType={selectionType.id}
                         disabled={index === 6}
@@ -1040,10 +1139,11 @@ const selectAlternatives: DocAlternative[] = [
           {selectItemTypes.slice(0, 4).map((itemType, index) => (
             <SelectMenuItem
               key={itemType.id}
-              addonText={selectDirections[1].itemAddon}
+              addonText={getSelectItemAddon(itemType.id, selectDirections[1], index)}
               dir="rtl"
               itemType={itemType.id}
-              label={getSelectItemLabel(itemType.id, selectDirections[1])}
+              label={getSelectItemLabel(itemType.id, selectDirections[1], index)}
+              media={avatarMedia(itemType.id, "rtl", index)}
               selected={index === 2}
               selectionType="default"
             />

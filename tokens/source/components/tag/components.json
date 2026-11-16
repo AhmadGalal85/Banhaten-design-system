@@ -11,7 +11,7 @@
     },
     "--bh-tag-focus-ring-width": {
       "type": "alias",
-      "value": "calc(var(--bh-border-width-strong) + var(--bh-border-width-default))"
+      "value": "var(--bh-focus-ring-width)"
     },
     "--bh-tag-icon-size": {
       "type": "alias",

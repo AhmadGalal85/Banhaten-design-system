@@ -31,7 +31,7 @@ Generated from `recommendedFor` and `avoidWhen` in the component's registry cont
 <Pagination page={3} pages={[1, 2, 3, "ellipsis", 12]} type="numeric" />
 <Pagination
   dir="rtl"
-  messages={{ previous: "הקודם", next: "הבא" }}
+  messages={{ previous: "السابق", next: "التالي" }}
   page={2}
   type="summary"
 />

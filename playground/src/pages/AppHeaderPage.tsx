@@ -44,17 +44,17 @@ export function WorkspaceBar() {
       <AppHeaderStart>
         <Breadcrumbs
           aria-label="Breadcrumb"
-          items={[{ label: "Recruiting", href: "#overview" }, { label: "Overview" }]}
+          items={[{ label: "Payroll", href: "#overview" }, { label: "Overview" }]}
           size="sm"
         />
       </AppHeaderStart>
       <AppHeaderEnd>
         <AppHeaderSearch onSubmit={(event) => event.preventDefault()}>
           <Input
-            aria-label="Search workspace"
+            aria-label="Search Atrib Labs"
             hasHelperText={false}
             hasLabel={false}
-            placeholder="Search workspace"
+            placeholder="Search Atrib Labs"
             type="search"
           />
         </AppHeaderSearch>
@@ -71,7 +71,7 @@ const textActionCode = `<AppHeader>
   <AppHeaderStart>
     <Breadcrumbs
       aria-label="Breadcrumb"
-      items={[{ label: "People & Culture", href: "#people" }, { label: "Overview" }]}
+      items={[{ label: "People & HR", href: "#people" }, { label: "Holidays 2027" }]}
       size="sm"
     />
   </AppHeaderStart>
@@ -95,11 +95,11 @@ const shellCode = `<SidebarProvider className="flex" size="comfortable">
   <Sidebar>
     <SidebarHeader>
       <SidebarHeaderBrand
-        brand="ATS360"
+        brand="Atrib Labs"
         collapseAction={false}
         logo={false}
         searchAction={false}
-        subtitle="Recruiting"
+        subtitle="Payroll"
       />
     </SidebarHeader>
     <SidebarBody>…</SidebarBody>
@@ -115,17 +115,17 @@ const rtlCode = `<div dir="rtl">
     <AppHeaderStart>
       <Breadcrumbs
         aria-label="المسار"
-        items={[{ label: "التوظيف", href: "#overview" }, { label: "نظرة عامة" }]}
+        items={[{ label: "الرواتب", href: "#overview" }, { label: "نظرة عامة" }]}
         size="sm"
       />
     </AppHeaderStart>
     <AppHeaderEnd>
       <AppHeaderSearch onSubmit={(event) => event.preventDefault()}>
         <Input
-          aria-label="البحث في مساحة العمل"
+          aria-label="ابحث في أتريب لابز"
           hasHelperText={false}
           hasLabel={false}
-          placeholder="البحث في مساحة العمل"
+          placeholder="ابحث في أتريب لابز"
           type="search"
         />
       </AppHeaderSearch>
@@ -148,7 +148,7 @@ function WorkspaceBar({ layout = "tools" }: { layout?: "tools" | "text" }) {
         <AppHeaderStart>
           <Breadcrumbs
             aria-label="Breadcrumb"
-            items={[{ label: "People & Culture", href: "#" }, { label: "Overview" }]}
+            items={[{ label: "People & HR", href: "#" }, { label: "Holidays 2027" }]}
             size="sm"
           />
         </AppHeaderStart>
@@ -164,17 +164,17 @@ function WorkspaceBar({ layout = "tools" }: { layout?: "tools" | "text" }) {
       <AppHeaderStart>
         <Breadcrumbs
           aria-label="Breadcrumb"
-          items={[{ label: "Recruiting", href: "#" }, { label: "Overview" }]}
+          items={[{ label: "Payroll", href: "#" }, { label: "Overview" }]}
           size="sm"
         />
       </AppHeaderStart>
       <AppHeaderEnd>
         <AppHeaderSearch onSubmit={preventSubmit}>
           <Input
-            aria-label="Search workspace"
+            aria-label="Search Atrib Labs"
             hasHelperText={false}
             hasLabel={false}
-            placeholder="Search workspace"
+            placeholder="Search Atrib Labs"
             type="search"
           />
         </AppHeaderSearch>
@@ -262,11 +262,11 @@ const alternatives: DocAlternative[] = [
           <Sidebar>
             <SidebarHeader>
               <SidebarHeaderBrand
-                brand="ATS360"
+                brand="Atrib Labs"
                 collapseAction={false}
                 logo={false}
                 searchAction={false}
-                subtitle="Recruiting"
+                subtitle="Payroll"
               />
             </SidebarHeader>
             <SidebarBody>
@@ -275,7 +275,7 @@ const alternatives: DocAlternative[] = [
                   <SidebarMenuButton active>Overview</SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
-                  <SidebarMenuButton>Requisitions</SidebarMenuButton>
+                  <SidebarMenuButton>Payslips</SidebarMenuButton>
                 </SidebarMenuItem>
               </SidebarMenu>
             </SidebarBody>
@@ -299,17 +299,17 @@ const alternatives: DocAlternative[] = [
           <AppHeaderStart>
             <Breadcrumbs
               aria-label="المسار"
-              items={[{ label: "التوظيف", href: "#" }, { label: "نظرة عامة" }]}
+              items={[{ label: "الرواتب", href: "#" }, { label: "نظرة عامة" }]}
               size="sm"
             />
           </AppHeaderStart>
           <AppHeaderEnd>
             <AppHeaderSearch onSubmit={preventSubmit}>
               <Input
-                aria-label="البحث في مساحة العمل"
+                aria-label="ابحث في أتريب لابز"
                 hasHelperText={false}
                 hasLabel={false}
-                placeholder="البحث في مساحة العمل"
+                placeholder="ابحث في أتريب لابز"
                 type="search"
               />
             </AppHeaderSearch>

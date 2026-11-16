@@ -35,14 +35,14 @@ const matrixCode = `<div className="grid gap-4">
 const captionCode = `<div className="grid gap-4">
   <Pagination showCaption={false} type="numeric" />
   <Pagination showCaption={false} type="simple" />
-  <Pagination caption="Showing 21 to 30 of 200 results" type="numeric" />
-  <Pagination summary="Page 3 of 20" type="summary" />
+  <Pagination caption="Showing 21 to 30 of 97 orders" type="numeric" />
+  <Pagination summary="Page 3 of 10" type="summary" />
 </div>`
 
 const pagesCode = `const focusedPages: PaginationPage[] = [1, "ellipsis", 6, 7, 8, "ellipsis", 20]
 
 <Pagination
-  caption="Showing 61 to 70 of 200 results"
+  caption="Showing 61 to 70 of 196 orders"
   page={7}
   pages={focusedPages}
 />`
@@ -223,14 +223,14 @@ const paginationAlternatives: DocAlternative[] = [
         <div className="min-w-0 overflow-x-auto rounded-md bg-background p-3">
           <Pagination
             data-audit-pagination
-            caption="Showing 21 to 30 of 200 results"
+            caption="Showing 21 to 30 of 97 orders"
             type="numeric"
           />
         </div>
         <div className="min-w-0 overflow-x-auto rounded-md bg-background p-3">
           <Pagination
             data-audit-pagination
-            summary="Page 3 of 20"
+            summary="Page 3 of 10"
             type="summary"
           />
         </div>
@@ -247,7 +247,7 @@ const paginationAlternatives: DocAlternative[] = [
       <div className="min-w-0 overflow-x-auto rounded-md bg-background p-3">
         <Pagination
           data-audit-pagination
-          caption="Showing 61 to 70 of 200 results"
+          caption="Showing 61 to 70 of 196 orders"
           page={7}
           pages={focusedPages}
         />

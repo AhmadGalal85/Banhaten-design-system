@@ -1,4 +1,4 @@
-import type { ChartSpec, ChartFamily, ChartVariant } from "@/components/ui/chart-options"
+import type { ChartSeries, ChartSpec, ChartFamily, ChartVariant } from "@/components/ui/chart-options"
 
 export type ChartExample = { id: string; title: string; description: string; spec: ChartSpec }
 export const chartFamilyLabels: Record<ChartFamily, string> = {
@@ -11,31 +11,44 @@ const monthly = [
   { name: "Mar", desktop: 237, mobile: 120 }, { name: "Apr", desktop: 173, mobile: 190 },
   { name: "May", desktop: 209, mobile: 130 }, { name: "Jun", desktop: 284, mobile: 140 },
 ]
-const series = [{ key: "desktop", label: "Desktop" }, { key: "mobile", label: "Mobile" }]
+// Each family tells its own Banha story over the same monthly figures.
+const pair = (desktop: string, mobile: string): ChartSeries[] => [{ key: "desktop", label: desktop }, { key: "mobile", label: mobile }]
+const marketSales = pair("Produce", "Poultry")
+const clinicVisits = pair("Booked", "Walk-in")
+const trainTrips = pair("Express", "Regular")
+const kosharyOrders = pair("Delivery", "Dine-in")
+const outingRatings = pair("Corniche", "Qanater")
+const familySeries: Partial<Record<ChartFamily, ChartSeries[]>> = {
+  area: marketSales, line: clinicVisits, bar: trainTrips, composed: kosharyOrders, radar: outingRatings,
+}
+// Crates of each mango variety sold by Moshtohor Farms.
 const shares = [
-  { name: "Direct", value: 340 }, { name: "Search", value: 280 },
-  { name: "Referral", value: 220 }, { name: "Social", value: 160 },
+  { name: "Ewais", value: 340 }, { name: "Zebda", value: 280 },
+  { name: "Sukkari", value: 220 }, { name: "Keitt", value: 160 },
 ]
-const goals = [{ name: "Storage", value: 78 }, { name: "Compute", value: 62 }, { name: "Transfer", value: 45 }]
+// Share of each leave allowance used this year.
+const goals = [{ name: "Annual", value: 78 }, { name: "Medical", value: 62 }, { name: "Casual", value: 45 }]
 const radar = [
-  { name: "Design", desktop: 85, mobile: 70 }, { name: "Speed", desktop: 92, mobile: 80 },
-  { name: "Quality", desktop: 78, mobile: 90 }, { name: "Support", desktop: 88, mobile: 65 },
-  { name: "Value", desktop: 75, mobile: 95 },
+  { name: "Shade", desktop: 85, mobile: 70 }, { name: "Food", desktop: 92, mobile: 80 },
+  { name: "Seating", desktop: 78, mobile: 90 }, { name: "Parking", desktop: 88, mobile: 65 },
+  { name: "Price", desktop: 75, mobile: 95 },
 ]
+// Nile Shipping revenue streams.
 const flow: Pick<ChartSpec, "nodes" | "links"> = {
-  nodes: ["Revenue", "Subscriptions", "Services", "Product", "Operations", "Profit"].map(name => ({ name })),
+  nodes: ["Revenue", "River freight", "Storage", "Customs", "Operations", "Profit"].map(name => ({ name })),
   links: [
-    { source: "Revenue", target: "Subscriptions", value: 70 },
-    { source: "Revenue", target: "Services", value: 30 },
-    { source: "Subscriptions", target: "Product", value: 35 },
-    { source: "Subscriptions", target: "Profit", value: 35 },
-    { source: "Services", target: "Operations", value: 20 },
-    { source: "Services", target: "Profit", value: 10 },
+    { source: "Revenue", target: "River freight", value: 70 },
+    { source: "Revenue", target: "Storage", value: 30 },
+    { source: "River freight", target: "Customs", value: 35 },
+    { source: "River freight", target: "Profit", value: 35 },
+    { source: "Storage", target: "Operations", value: 20 },
+    { source: "Storage", target: "Profit", value: 10 },
   ],
 }
 
 function example(family: ChartFamily, id: string, title: string, description: string, options: Partial<ChartSpec> = {}): ChartExample {
-  return { id: `${family}-${id}`, title, description, spec: { family, data: monthly, series, legend: true, ...options } }
+  const series = familySeries[family]
+  return { id: `${family}-${id}`, title, description, spec: { family, data: monthly, ...(series ? { series } : {}), legend: true, ...options } }
 }
 
 function fillExamples(family: "area" | "bar", variants: [ChartVariant, string, string][]): ChartExample[] {
@@ -61,10 +74,10 @@ export const chartExamples: Record<ChartFamily, ChartExample[]> = {
     example("line", "default", "Line chart", "Clean series strokes with interactive legend and tooltip."),
     example("line", "smooth", "Smooth line", "Continuous curves for trends.", { curve: "smooth" }),
     example("line", "step", "Stepped line", "A step curve for discrete changes.", { curve: "step" }),
-    example("line", "dots", "Line with dots", "Visible data points at every observation.", { series: series.map(s => ({ ...s, dots: true })) }),
-    example("line", "dashed", "Dashed line", "A dashed comparison series.", { series: [series[0], { ...series[1], stroke: "dashed" }] }),
-    example("line", "animated", "Animated dashed line", "Moving dashes respect the reduced motion preference.", { series: [{ ...series[0], stroke: "animated-dashed" }] }),
-    example("line", "buffer", "Buffer tail", "The final segment is styled as provisional data.", { series: [{ ...series[0], buffer: true }] }),
+    example("line", "dots", "Line with dots", "Visible data points at every observation.", { series: clinicVisits.map(s => ({ ...s, dots: true })) }),
+    example("line", "dashed", "Dashed line", "A dashed comparison series.", { series: [clinicVisits[0], { ...clinicVisits[1], stroke: "dashed" }] }),
+    example("line", "animated", "Animated dashed line", "Moving dashes respect the reduced motion preference.", { series: [{ ...clinicVisits[0], stroke: "animated-dashed" }] }),
+    example("line", "buffer", "Buffer tail", "The final segment is styled as provisional data.", { series: [{ ...clinicVisits[0], buffer: true }] }),
     example("line", "highlight", "Hover highlight", "Hover a series to focus its path.", { hoverHighlight: true }),
     example("line", "reveal", "Hover reveal", "Explore the series progressively with the pointer.", { hoverReveal: true }),
     example("line", "brush", "Line with brush", "Inspect a range while keeping the underlying data available.", { brush: true }),
@@ -83,14 +96,14 @@ export const chartExamples: Record<ChartFamily, ChartExample[]> = {
     example("bar", "horizontal", "Horizontal bars", "Categories on the vertical axis.", { horizontal: true }),
     example("bar", "stacked", "Stacked bars", "Show contribution and total in the same bar.", { stack: "stacked" }),
     example("bar", "percent", "Percentage bars", "Normalize each category to a percentage.", { stack: "percent" }),
-    example("bar", "buffer", "Buffer bar", "The last bar identifies provisional data.", { series: [{ ...series[0], buffer: true }] }),
-    example("bar", "maximum", "Highlight maximum", "Emphasize the highest value in the series.", { series: [series[0]], highlightMax: true }),
+    example("bar", "buffer", "Buffer bar", "The last bar identifies provisional data.", { series: [{ ...trainTrips[0], buffer: true }] }),
+    example("bar", "maximum", "Highlight maximum", "Emphasize the highest value in the series.", { series: [trainTrips[0]], highlightMax: true }),
     example("bar", "brush", "Bar with brush", "Select the reporting range with a brush.", { brush: true }),
   ],
   composed: [
     ...(["default", "hatched", "duotone", "gradient", "stripped"] as const).map(variant =>
       example("composed", variant, `${variant === "default" ? "Bar and line" : variant.charAt(0).toUpperCase() + variant.slice(1) + " composition"}`, "Combine bar volume with a line trend on one shared axis.", {
-        series: [{ ...series[0], type: "bar", variant }, { ...series[1], type: "line", dots: true }],
+        series: [{ ...kosharyOrders[0], type: "bar", variant }, { ...kosharyOrders[1], type: "line", dots: true }],
       })),
   ],
   radar: [
@@ -99,7 +112,7 @@ export const chartExamples: Record<ChartFamily, ChartExample[]> = {
   ],
   pie: [
     ...(["solid", "donut", "padded", "petal"] as const).map(variant =>
-      example("pie", variant, `${variant === "solid" ? "Pie" : variant.charAt(0).toUpperCase() + variant.slice(1)} chart`, "Inspect each category's share of the whole.", { data: shares, series: [{ key: "value", label: "Visits" }], variant, labels: "inside" })),
+      example("pie", variant, `${variant === "solid" ? "Pie" : variant.charAt(0).toUpperCase() + variant.slice(1)} chart`, "Inspect each category's share of the whole.", { data: shares, series: [{ key: "value", label: "Crates" }], variant, labels: "inside" })),
     example("pie", "outside", "Outside labels", "Labels sit beside the slices with leader lines.", { data: shares, series: [{ key: "value" }], variant: "donut", labels: "outside" }),
   ],
   radial: [

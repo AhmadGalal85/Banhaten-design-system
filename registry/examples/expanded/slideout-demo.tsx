@@ -3,13 +3,13 @@ import { Slideout } from "@/components/ui/expanded/Slideout"
 export function SlideoutDemo() {
   return (
     <Slideout
-      actionLabel="Action"
+      actionLabel="Clear all"
       closeLabel="Close"
       primaryActionLabel="Apply"
       secondaryActionLabel="Cancel"
-      title="Heading"
+      title="Filters"
     >
-      <p>Slideout content</p>
+      <p>Showing all client tasks</p>
     </Slideout>
   )
 }

@@ -18,7 +18,7 @@ import {
 } from "@/components/ui/tabs"
 import { Button } from "@/components/ui/button"
 
-const tabItems = ["Overview", "Details", "Settings", "Activity", "Files"]
+const tabItems = ["Departures", "Arrivals", "Tickets", "Delays", "Saved"]
 
 const tabsVariants: Array<{ id: TabsVariant; label: string }> = [
   { id: "underline", label: "Underline" },
@@ -36,7 +36,7 @@ const tabsSizes: Array<{ id: TabsSize; label: string }> = [
 
 const baseCode = `import { Tabs } from "@/components/ui/tabs"
 
-const tabItems = ["Overview", "Details", "Settings", "Activity", "Files"]
+const tabItems = ["Departures", "Arrivals", "Tickets", "Delays", "Saved"]
 
 export function TabsBase() {
   return <Tabs ariaLabel="Sections" items={tabItems} />
@@ -61,7 +61,7 @@ const sizesCode = `<div className="grid gap-6">
           key={size}
           ariaLabel={\`\${variant} \${size}\`}
           data-size={size}
-          items={["Overview", "Details", "Settings"]}
+          items={["Departures", "Arrivals", "Tickets"]}
           size={size}
           variant={variant}
         />
@@ -71,42 +71,42 @@ const sizesCode = `<div className="grid gap-6">
 </div>`
 
 const comfortableCode = `<Tabs
-  ariaLabel="Requisition views"
-  items={["All requests · 32", "Needs my approval · 8", "Drafts · 5"]}
+  ariaLabel="Leave request views"
+  items={["All requests · 32", "Needs my approval · 2", "Drafts · 5"]}
   size="comfortable"
 />`
 
 const fullWidthCode = `<div className="grid gap-6">
-  <Tabs ariaLabel="Sections" fullWidth items={["Overview", "Details", "Settings"]} />
+  <Tabs ariaLabel="Sections" fullWidth items={["Departures", "Arrivals", "Tickets"]} />
   <Tabs
     ariaLabel="Sections"
     fullWidth
-    items={["Overview", "Details", "Settings"]}
+    items={["Departures", "Arrivals", "Tickets"]}
     variant="segment"
   />
   <Tabs
     ariaLabel="Sections"
     fullWidth
-    items={["Overview", "Details", "Settings"]}
+    items={["Departures", "Arrivals", "Tickets"]}
     variant="rounded"
   />
 </div>`
 
 const panelsCode = `<Tabs
-  ariaLabel="Project"
+  ariaLabel="Banha station"
   items={[
-    { label: "Overview", content: <p>Everything the team needs at a glance.</p> },
-    { label: "Activity", content: <p>Recent comments, uploads, and status changes.</p> },
-    { label: "Settings", content: <p>Access, notifications, and integrations.</p> },
+    { label: "Departures", content: <p>Next train to Ramses leaves at 07:40.</p> },
+    { label: "Arrivals", content: <p>The 09:10 from Alexandria is on time.</p> },
+    { label: "Tickets", content: <p>Coach 3, seat 42 on the 07:40 to Ramses.</p> },
   ]}
 />`
 
 const disabledCode = `<Tabs
-  ariaLabel="Billing sections"
+  ariaLabel="Payroll sections"
   items={[
     "Overview",
-    "Invoices",
-    { label: "Billing", disabled: true },
+    "Payslips",
+    { label: "Bonuses", disabled: true },
     { label: "Exports", disabled: true },
   ]}
   variant="segment"
@@ -117,10 +117,10 @@ const controlledCode = `import * as React from "react"
 import { Button } from "@/components/ui/button"
 import { Tabs } from "@/components/ui/tabs"
 
-const controlledItems = ["Overview", "Details", "Settings"]
+const controlledItems = ["Departures", "Arrivals", "Tickets"]
 
 export function ControlledTabs() {
-  const [value, setValue] = React.useState("details")
+  const [value, setValue] = React.useState("arrivals")
   const [activeIndex, setActiveIndex] = React.useState(1)
 
   return (
@@ -194,21 +194,21 @@ import {
       </span>
     </TabsTrigger>
   </TabsList>
-  <TabsContent value="overview">Overview panel</TabsContent>
-  <TabsContent value="activity">Activity panel</TabsContent>
-  <TabsContent value="files">Files panel</TabsContent>
+  <TabsContent value="overview">Atrib Clinics app, due 30 Nov.</TabsContent>
+  <TabsContent value="activity">Malek left 3 comments today.</TabsContent>
+  <TabsContent value="files">12 screens and 2 logo files.</TabsContent>
 </TabsRoot>`
 
 const rtlCode = `<div dir="rtl" className="grid gap-6">
   <Tabs
     ariaLabel="الأقسام"
     dir="rtl"
-    items={["نظرة عامة", "التفاصيل", "الإعدادات", "النشاط", "الملفات"]}
+    items={["المغادرة", "الوصول", "التذاكر", "التأخيرات", "المحفوظة"]}
   />
   <Tabs
     ariaLabel="الأقسام"
     dir="rtl"
-    items={["نظرة عامة", "التفاصيل", "الإعدادات"]}
+    items={["المغادرة", "الوصول", "التذاكر"]}
     variant="segment"
   />
   <Tabs
@@ -216,9 +216,9 @@ const rtlCode = `<div dir="rtl" className="grid gap-6">
     dir="rtl"
     fullWidth
     items={[
-      { label: "نظرة عامة", content: <p>ملخص المشروع والفريق.</p> },
-      { label: "النشاط", content: <p>آخر التعليقات والتحديثات.</p> },
-      { label: "الإعدادات", disabled: true },
+      { label: "المغادرة", content: <p>قطار رمسيس التالي يغادر 07:40.</p> },
+      { label: "الوصول", content: <p>قطار 09:10 من الإسكندرية في موعده.</p> },
+      { label: "التذاكر", disabled: true },
     ]}
     variant="rounded"
   />
@@ -261,7 +261,7 @@ export function TabsPage() {
         render: (selection) => (
           <Tabs
             ariaLabel="Tabs anatomy"
-            items={["Overview", "Details"]}
+            items={["Departures", "Arrivals"]}
             size={selection.size as TabsSize}
             variant={selection.variant as TabsVariant}
           />
@@ -310,7 +310,7 @@ const tabsAlternatives: DocAlternative[] = [
                 key={`${variant.id}-${size.id}`}
                 ariaLabel={`${variant.label} ${size.label}`}
                 data-size={size.id}
-                items={["Overview", "Details", "Settings"]}
+                items={["Departures", "Arrivals", "Tickets"]}
                 size={size.id}
                 variant={variant.id}
               />
@@ -328,8 +328,8 @@ const tabsAlternatives: DocAlternative[] = [
     code: comfortableCode,
     children: (
       <Tabs
-        ariaLabel="Requisition views"
-        items={["All requests · 32", "Needs my approval · 8", "Drafts · 5"]}
+        ariaLabel="Leave request views"
+        items={["All requests · 32", "Needs my approval · 2", "Drafts · 5"]}
         size="comfortable"
       />
     ),
@@ -347,7 +347,7 @@ const tabsAlternatives: DocAlternative[] = [
             key={variant.id}
             ariaLabel={`${variant.label} full width`}
             fullWidth
-            items={["Overview", "Details", "Settings"]}
+            items={["Departures", "Arrivals", "Tickets"]}
             variant={variant.id}
           />
         ))}
@@ -362,29 +362,29 @@ const tabsAlternatives: DocAlternative[] = [
     code: panelsCode,
     children: (
       <Tabs
-        ariaLabel="Project"
+        ariaLabel="Banha station"
         items={[
           {
-            label: "Overview",
+            label: "Departures",
             content: (
               <p className="text-sm text-muted-foreground">
-                Everything the team needs at a glance.
+                Next train to Ramses leaves at 07:40.
               </p>
             ),
           },
           {
-            label: "Activity",
+            label: "Arrivals",
             content: (
               <p className="text-sm text-muted-foreground">
-                Recent comments, uploads, and status changes.
+                The 09:10 from Alexandria is on time.
               </p>
             ),
           },
           {
-            label: "Settings",
+            label: "Tickets",
             content: (
               <p className="text-sm text-muted-foreground">
-                Access, notifications, and integrations.
+                Coach 3, seat 42 on the 07:40 to Ramses.
               </p>
             ),
           },
@@ -400,11 +400,11 @@ const tabsAlternatives: DocAlternative[] = [
     code: disabledCode,
     children: (
       <Tabs
-        ariaLabel="Billing sections"
+        ariaLabel="Payroll sections"
         items={[
           "Overview",
-          "Invoices",
-          { label: "Billing", disabled: true },
+          "Payslips",
+          { label: "Bonuses", disabled: true },
           { label: "Exports", disabled: true },
         ]}
         variant="segment"
@@ -454,13 +454,13 @@ const tabsAlternatives: DocAlternative[] = [
           </TabsTrigger>
         </TabsList>
         <TabsContent value="overview">
-          <p className="text-sm text-muted-foreground">Overview panel</p>
+          <p className="text-sm text-muted-foreground">Atrib Clinics app, due 30 Nov.</p>
         </TabsContent>
         <TabsContent value="activity">
-          <p className="text-sm text-muted-foreground">Activity panel</p>
+          <p className="text-sm text-muted-foreground">Malek left 3 comments today.</p>
         </TabsContent>
         <TabsContent value="files">
-          <p className="text-sm text-muted-foreground">Files panel</p>
+          <p className="text-sm text-muted-foreground">12 screens and 2 logo files.</p>
         </TabsContent>
       </TabsRoot>
     ),
@@ -476,12 +476,12 @@ const tabsAlternatives: DocAlternative[] = [
         <Tabs
           ariaLabel="الأقسام"
           dir="rtl"
-          items={["نظرة عامة", "التفاصيل", "الإعدادات", "النشاط", "الملفات"]}
+          items={["المغادرة", "الوصول", "التذاكر", "التأخيرات", "المحفوظة"]}
         />
         <Tabs
           ariaLabel="الأقسام"
           dir="rtl"
-          items={["نظرة عامة", "التفاصيل", "الإعدادات"]}
+          items={["المغادرة", "الوصول", "التذاكر"]}
           variant="segment"
         />
         <Tabs
@@ -490,22 +490,22 @@ const tabsAlternatives: DocAlternative[] = [
           fullWidth
           items={[
             {
-              label: "نظرة عامة",
+              label: "المغادرة",
               content: (
                 <p className="text-sm text-muted-foreground">
-                  ملخص المشروع والفريق.
+                  قطار رمسيس التالي يغادر 07:40.
                 </p>
               ),
             },
             {
-              label: "النشاط",
+              label: "الوصول",
               content: (
                 <p className="text-sm text-muted-foreground">
-                  آخر التعليقات والتحديثات.
+                  قطار 09:10 من الإسكندرية في موعده.
                 </p>
               ),
             },
-            { label: "الإعدادات", disabled: true },
+            { label: "التذاكر", disabled: true },
           ]}
           variant="rounded"
         />
@@ -514,10 +514,10 @@ const tabsAlternatives: DocAlternative[] = [
   },
 ]
 
-const controlledItems = ["Overview", "Details", "Settings"]
+const controlledItems = ["Departures", "Arrivals", "Tickets"]
 
 function ControlledTabsExample() {
-  const [value, setValue] = React.useState("details")
+  const [value, setValue] = React.useState("arrivals")
   const [activeIndex, setActiveIndex] = React.useState(1)
 
   return (

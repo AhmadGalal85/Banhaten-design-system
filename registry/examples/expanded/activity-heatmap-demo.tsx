@@ -22,7 +22,7 @@ const activityItems: ActivityHeatmapItem[] = Array.from(
 export function ActivityHeatmapDemo() {
   return (
     <ActivityHeatmap
-      ariaLabel="Weekly activity over the last 39 weeks"
+      ariaLabel="Weekly visits to Atrib Clinics over the last 39 weeks"
       items={activityItems}
     />
   )

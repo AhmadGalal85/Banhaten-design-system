@@ -10,15 +10,19 @@ import { Button } from "@/components/ui/button"
 import { Case, Log, useLog } from "./lab-kit"
 
 const questions = [
-  { id: "auth", options: ["Session cookies", "JWT bearer", "OAuth only"], prompt: "Which auth approach should we use?" },
-  { id: "secrets", options: [".env.local", "Vault / secrets manager", "CI only"], prompt: "Where should secrets live?" },
-  { id: "flag", options: ["Yes, gradual rollout", "No, full release"], prompt: "Ship behind a feature flag?" },
+  { id: "auth", options: ["Their team lead", "Laila only", "Both of them"], prompt: "Who should approve leave requests?" },
+  { id: "secrets", options: ["Right after approval", "Every Thursday at 5 PM", "At month end"], prompt: "When should payroll get the days?" },
+  { id: "flag", options: ["Yes, Atrib Labs first", "No, every team"], prompt: "Try it with one team first?" },
 ]
 
-const plan = Array.from({ length: 6 }, (_, index) => ({
-  id: `p${index + 1}`,
-  title: `Plan step ${index + 1}`,
-}))
+const plan = [
+  "Add migration for leave requests",
+  "Wire approval emails",
+  "Update leave form and tests",
+  "Sync leave days to payroll",
+  "Polish the leave calendar",
+  "Write notes for Laila",
+].map((title, index) => ({ id: `p${index + 1}`, title }))
 
 export function ApprovalCases() {
   const { entries, log } = useLog()
@@ -64,8 +68,8 @@ export function ApprovalCases() {
       >
         <div className="max-w-[420px]">
           <ApprovalCommand
-            command="pnpm db:migrate && pnpm build && pnpm test --filter=@acme/auth --reporter=verbose --coverage --maxWorkers=4"
-            cwd="~/acme/apps/web"
+            command="pnpm db:migrate && pnpm build && pnpm test --filter=@atrib/leave --reporter=verbose --coverage --maxWorkers=4"
+            cwd="~/atrib-labs/apps/web"
             onApprove={() => log("command onApprove")}
             onReject={() => log("command onReject")}
           />
@@ -86,8 +90,8 @@ export function ApprovalCases() {
             onExpand={() => log("onExpand")}
             onViewPlan={() => log("plan onViewPlan")}
             plan={plan}
-            planSummary={"Ship cookie-based sessions with middleware and tests.\nIncludes a safe rollout path."}
-            planTitle="Session auth migration"
+            planSummary={"Let the Atrib Labs team request Eid leave in Banhaten.\nIncludes a manager approval step."}
+            planTitle="Eid leave requests"
           />
         </div>
         <div className="mt-4 flex gap-2">
@@ -116,8 +120,8 @@ export function ApprovalCases() {
             }}
             onApprove={({ answers }) => log(`rtl onApprove ${JSON.stringify(answers)}`)}
             questions={[
-              { id: "auth", options: ["ملفات تعريف الارتباط", "رمز JWT"], prompt: "أي أسلوب مصادقة نستخدم؟" },
-              { id: "flag", options: ["نعم", "لا"], prompt: "هل نطلق خلف علم ميزة؟" },
+              { id: "auth", options: ["قائد فريق الموظف", "ليلى فقط"], prompt: "من يوافق على طلبات الإجازة؟" },
+              { id: "flag", options: ["نعم", "لا"], prompt: "هل نجربها مع فريق أولاً؟" },
             ]}
             rejectLabel="تخطي"
             title="أسئلة"
@@ -130,7 +134,7 @@ export function ApprovalCases() {
           <ApprovalPlan
             labels={{ less: "عرض أقل", more: (count) => `${count} أخرى`, todos: "المهام" }}
             plan={plan}
-            planTitle="ترحيل مصادقة الجلسات"
+            planTitle="طلبات إجازة العيد"
           />
         </div>
       </Case>

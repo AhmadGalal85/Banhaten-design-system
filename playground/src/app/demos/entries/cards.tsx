@@ -19,7 +19,7 @@ const copy = {
     articles: [
       {
         description:
-          "How a small team in Cairo rebuilt its design tokens and cut the time to ship a new screen by half.",
+          "How a small team in Banha rebuilt its design tokens and cut the time to ship a new screen by half.",
         id: "tokens",
         subtitle: "Design systems · 6 min read",
         title: "Tokens that scale with the team",
@@ -33,7 +33,7 @@ const copy = {
       },
       {
         description:
-          "A walk through the studio's review process: how feedback is gathered, weighed and turned into the next iteration, with examples from three recent launches.",
+          "A walk through the Atrib Labs review process: how feedback is gathered, weighed and turned into the next iteration, with examples from three recent launches.",
         id: "reviews",
         subtitle: "Process · 12 min read",
         title: "Design reviews that people look forward to",
@@ -48,7 +48,7 @@ const copy = {
     articles: [
       {
         description:
-          "كيف أعاد فريق صغير في القاهرة بناء رموز التصميم وقلّص وقت إطلاق الشاشة الجديدة إلى النصف.",
+          "كيف أعاد فريق صغير في بنها بناء رموز التصميم وقلّص وقت إطلاق الشاشة الجديدة إلى النصف.",
         id: "tokens",
         subtitle: "أنظمة التصميم · قراءة 6 دقائق",
         title: "رموز تنمو مع الفريق",
@@ -62,7 +62,7 @@ const copy = {
       },
       {
         description:
-          "جولة في عملية المراجعة داخل الاستوديو: كيف تُجمع الملاحظات وتُوزن وتتحول إلى النسخة التالية، مع أمثلة من ثلاثة إطلاقات حديثة.",
+          "جولة في عملية المراجعة داخل أتريب لابز: كيف تُجمع الملاحظات وتُوزن وتتحول إلى النسخة التالية، مع أمثلة من ثلاثة إطلاقات حديثة.",
         id: "reviews",
         subtitle: "العملية · قراءة 12 دقيقة",
         title: "مراجعات تصميم يتطلع إليها الجميع",

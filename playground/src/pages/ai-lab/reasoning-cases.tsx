@@ -6,14 +6,14 @@ import { ThinkingReasoning } from "@/components/ui/thinking-reasoning"
 import { Case, Log, useLog } from "./lab-kit"
 
 const reasoning = [
-  "Reading the request and the current selection, then locating the jwt.verify call inside the auth middleware.",
-  "The verify call sets no algorithms allowlist, so a token signed with none or a weak cipher could be accepted.",
-  "Tracing where the signing secret is loaded from and confirming it is never logged or sent back to the client.",
-  "Planning to pin the algorithm to HS256 and to validate the issuer and audience claims on every incoming request.",
-  "Scanning the existing tests around the middleware so the fix stays covered and nothing downstream regresses.",
-  "Drafting the patch with a focused regression test that rejects tampered, expired, and unsigned tokens.",
-  "Double-checking the refresh-token path shares the same verification helper.",
-  "Confirming the error responses do not leak which check failed.",
+  "Reading the October invoice from Nile Shipping, then matching each line to the purchase order Naguib signed.",
+  "The invoice bills 14 pallets from Banha to Alexandria, but the delivery notes show that only 12 arrived.",
+  "Checking the fuel surcharge against the contract rate and confirming the EGP 1,850 handling fee was agreed.",
+  "Planning to flag the two missing pallets and to ask Nile Shipping for a corrected invoice before Thursday.",
+  "Scanning the September and August invoices to see whether the same pallet count error happened before.",
+  "Drafting a short reply to Naguib with the totals and the EGP 4,200 difference.",
+  "Double-checking the pallet rate on the reply matches the signed purchase order.",
+  "Confirming the reply copies the Nile Shipping billing desk in Banha.",
 ]
 
 export function ReasoningCases() {
@@ -118,9 +118,9 @@ export function ReasoningCases() {
           }}
           status={status}
           steps={[
-            "قراءة الطلب وتحديد موضع استدعاء التحقق داخل وسيط المصادقة.",
-            "لا يحدد الاستدعاء قائمة خوارزميات مسموحة، لذا قد يُقبل رمز ضعيف التوقيع.",
-            "التخطيط لتثبيت الخوارزمية والتحقق من المُصدر والجمهور في كل طلب.",
+            "قراءة فاتورة النيل للشحن لشهر أكتوبر ومطابقتها مع أمر الشراء.",
+            "تحتسب الفاتورة 14 منصة، لكن إيصالات التسليم تُظهر وصول 12 منصة فقط.",
+            "التخطيط لطلب فاتورة مصححة من النيل للشحن قبل يوم الخميس.",
           ].slice(0, Math.min(3, count))}
         />
       </Case>

@@ -28,11 +28,11 @@ export function SliderDemo() {
       </div>
 
       <SteppedSlider
-        aria-label="Effort"
+        aria-label="Sugar level"
         defaultValue={3}
-        endLabel="Smarter"
+        endLabel="Sweet"
         markerStep={2}
-        startLabel="Faster"
+        startLabel="Plain"
         steps={5}
       />
 

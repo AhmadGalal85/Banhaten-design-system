@@ -18,7 +18,7 @@ export { chartBlocks, type ChartBlockId } from "./chart-block-data"
 export type ChartBlockProps = React.ComponentProps<"article"> & { block: ChartBlockId }
 
 const number = (value: number) => value.toLocaleString("en-US", { maximumFractionDigits: 1 })
-const money = (value: number) => `$${number(value)}`
+const money = (value: number) => `EGP ${number(value)}`
 const numeric = (row: ChartDatum, key: string) => Number(row[key] ?? 0)
 const total = (rows: ChartDatum[], key: string) => rows.reduce((sum, row) => sum + numeric(row, key), 0)
 const delta = (current: number, previous: number) => previous ? (current - previous) / previous * 100 : 0
@@ -81,7 +81,7 @@ function TimeSeriesBlock({ block, spec, selected, onSelect }: {
     statistics = <div className="bh-chart-block-stats">{spec.series?.map((item) => {
       const first = numeric(data[0], item.key)
       const last = numeric(latest, item.key)
-      return <Stat key={item.key} label={item.label?.replace(" (USD)", "")} colorIndex={item.colorIndex}
+      return <Stat key={item.key} label={item.label?.replace(" (EGP)", "")} colorIndex={item.colorIndex}
         value={signed(delta(last, first))} detail={`${last >= first ? "+" : "−"}${money(Math.abs(last - first))} over selected period`} />
     })}</div>
   } else if (block === "benchmark") {

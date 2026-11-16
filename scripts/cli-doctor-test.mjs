@@ -43,6 +43,7 @@ try {
   return (
     <>
       <Input hasLeadingIcon hasInformationIcon shortcut="K" className="h-8 px-2" />
+      <Button variant="warning">Review</Button>
       <select><option>Everything</option></select>
       <input type="date" />
     </>
@@ -65,6 +66,7 @@ try {
     "native-date-control",
     "native-select-control",
     "raw-control-geometry",
+    "removed-button-variant",
   ]) {
     assert.ok(adoptionCodes.has(code), `doctor must report ${code}`)
   }
@@ -73,7 +75,7 @@ try {
   const textReport = (await runCliFrom(tempRoot, "doctor")).stdout
   assert.match(textReport, /Banhaten doctor/)
   assert.match(textReport, /WARNING raw-control-geometry/)
-  assert.match(textReport, /0 errors, 6 warnings, 0 info\./)
+  assert.match(textReport, /0 errors, 7 warnings, 0 info\./)
 
   await runCliFrom(tempRoot, "add", "button")
   const buttonPath = path.join(

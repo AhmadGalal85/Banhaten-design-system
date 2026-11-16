@@ -28,8 +28,8 @@ Generated from `recommendedFor` and `avoidWhen` in the component's registry cont
 ```tsx
 <Toaster />
 
-toast.success("Project saved")
-toast.danger("Unable to publish", {
+toast.success("Payroll saved")
+toast.danger("Payment failed", {
   action: { label: "Retry", onClick: retry },
 })
 ```

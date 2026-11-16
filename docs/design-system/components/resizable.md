@@ -26,9 +26,9 @@ Generated from `recommendedFor` and `avoidWhen` in the component's registry cont
 
 ```tsx
 <ResizablePanelGroup direction="horizontal">
-  <ResizablePanel defaultSize={30}>Sidebar</ResizablePanel>
+  <ResizablePanel defaultSize={30}>Projects</ResizablePanel>
   <ResizableHandle withHandle />
-  <ResizablePanel defaultSize={70}>Content</ResizablePanel>
+  <ResizablePanel defaultSize={70}>Atrib Clinics app</ResizablePanel>
 </ResizablePanelGroup>
 ```
 
@@ -95,5 +95,5 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 | `parts` | `ResizablePanelGroup`, `ResizablePanel`, `ResizableHandle` |
 | `registryDependencies` | None |
 | `features` | `horizontal panels`, `vertical panels`, `keyboard resize handle` |
-| `tokens` | `--bh-bg-raised`, `--bh-border-subtle`, `--bh-border-width-default`, `--bh-content-muted`, `--bh-radius-full`, `--bh-space-3xl-16`, `--bh-space-4xl-20`, `--bh-space-5xl-24`, `--bh-space-6xl-32`, `--bh-z-raised`, `--elevation-button-focus`, `--elevation-component-focus-ring` |
+| `tokens` | `--bh-bg-raised`, `--bh-border-subtle`, `--bh-border-width-default`, `--bh-content-muted`, `--bh-radius-full`, `--bh-space-3xl-16`, `--bh-space-4xl-20`, `--bh-space-5xl-24`, `--bh-space-6xl-32`, `--bh-z-raised`, `--elevation-button-focus`, `--elevation-component-focus-stroke` |
 <!-- registry-contract:end -->

@@ -34,7 +34,7 @@ Use the complete [`CollectionFilterBarDemo`](../../registry/examples/collection-
 ```tsx
 <form aria-label="Collection filters" data-recipe="collection-filter-bar">
   <ToolbarSearch
-    aria-label="Search bookmarks"
+    aria-label="Search books"
     density="default"
     shortcutKeys={["Mod", "F"]}
     width="full"
@@ -43,7 +43,7 @@ Use the complete [`CollectionFilterBarDemo`](../../registry/examples/collection-
     <DatePicker density="default" triggerProps={{ "aria-label": "From" }} />
     <DatePicker density="default" triggerProps={{ "aria-label": "To" }} />
     <Select density="default" value="Everything">{/* items */}</Select>
-    <Select density="default" value="Recently bookmarked">{/* items */}</Select>
+    <Select density="default" value="Recently added">{/* items */}</Select>
     <ToolbarButton density="default" type="reset" variant="link">Reset</ToolbarButton>
   </div>
 </form>
@@ -54,8 +54,8 @@ Use the complete [`CollectionFilterBarDemo`](../../registry/examples/collection-
 Use the complete [`ResultsToolbarDemo`](../../registry/examples/results-toolbar-demo.tsx) recipe for result counts, layout selection, and batch actions. `SegmentedControl` is the approved content-width primitive for small mutually exclusive values such as cards per row.
 
 ```tsx
-<Toolbar aria-label="Bookmark results" layout="split" wrap>
-  <ToolbarText density="default"><strong>5,371</strong>&nbsp;bookmarks</ToolbarText>
+<Toolbar aria-label="Al-Fellal Bookshop results" layout="split" wrap>
+  <ToolbarText density="default"><strong>2,140</strong>&nbsp;books</ToolbarText>
   <ToolbarSection align="end" wrap>
     <SegmentedControl aria-label="Cards per row" defaultValue="4" density="default">
       <SegmentedControlLabel>Cards / row</SegmentedControlLabel>

@@ -1,8 +1,8 @@
 import { expect, test } from "@playwright/test"
 
-const name = "Maximiliano Alessandro Fernández de la Vega y Santibáñez"
+const name = "Wesam Tarek Abdelrahman Abdelaziz El-Sayed Abdelghany"
 const caption =
-  "maximiliano.alessandro.fernandez@enterprise-procurement.example.com"
+  "wesam.tarek.abdelrahman@qalyubia-industrial-procurement.example.com"
 
 test("truncates opposing-script avatar text at its content end in RTL", async ({
   page,

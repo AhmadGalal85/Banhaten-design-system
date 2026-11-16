@@ -26,7 +26,7 @@ export function ExchangeWidget() {
   const to = reversed ? "USD" : "EGP"
   const selectedSeries = rateSeries[period as keyof typeof rateSeries]
   const points = selectedSeries.map((value, index) => ({
-    label: period === "1D" ? `${String(index * 2).padStart(2, "0")}:00` : period === "1W" ? `Day ${(index / 2 + 1).toFixed(0)}` : `Aug ${1 + index * 2}`,
+    label: period === "1D" ? `${String(index * 2).padStart(2, "0")}:00` : period === "1W" ? `Day ${(index / 2 + 1).toFixed(0)}` : index < 6 ? `Oct ${20 + index * 2}` : `Nov ${1 + (index - 6) * 3}`,
     rate: reversed ? 1 / value : value,
   }))
   const change = (points[points.length - 1].rate / points[0].rate - 1) * 100
@@ -55,19 +55,19 @@ export function ExchangeWidget() {
           <div className="bh-widget__conversion-result"><span>{to}</span><output aria-label={`Converted amount in ${to}`} dir="ltr">{converted}</output></div>
         </div>
       </div>
-      <footer className="bh-widget__footer"><span className="bh-widget__muted" role="status">{alertSet ? "Demo alert · USD/EGP at 49.00" : "Sep 5 · 10:42 UTC"}</span><Button aria-pressed={alertSet} size="sm" variant="ghost" onClick={() => setAlertSet(!alertSet)}>{alertSet ? <CheckIcon aria-hidden="true" /> : <BellIcon aria-hidden="true" />}{alertSet ? "Alert set" : "Set rate alert"}</Button></footer>
+      <footer className="bh-widget__footer"><span className="bh-widget__muted" role="status">{alertSet ? "Demo alert · USD/EGP at 49.00" : "Nov 16 · 10:42 UTC"}</span><Button aria-pressed={alertSet} size="sm" variant="ghost" onClick={() => setAlertSet(!alertSet)}>{alertSet ? <CheckIcon aria-hidden="true" /> : <BellIcon aria-hidden="true" />}{alertSet ? "Alert set" : "Set rate alert"}</Button></footer>
     </WidgetCard>
   )
 }
 
 const transactions = [
-  { name: "Atlas Hotel", category: "Travel & accommodation", amount: -420, date: "Today", icon: HotelIcon, tone: "purple", status: "Completed" },
-  { name: "Cloud Hosting", category: "Software & services", amount: -184, date: "Today", icon: CloudIcon, tone: "blue", status: "Pending" },
-  { name: "Office Supply Co.", category: "Refund received", amount: 86, date: "Yesterday", icon: ArrowDownLeftIcon, tone: "green", status: "Completed" },
-  { name: "Design Studio", category: "Software & services", amount: -149, date: "Yesterday", icon: PaletteIcon, tone: "purple", status: "Completed" },
-  { name: "Common Grounds", category: "Team meals", amount: -67, date: "Sep 3", icon: CoffeeIcon, tone: "neutral", status: "Completed" },
-  { name: "Workspace rent", category: "Office & operations", amount: -1200, date: "Sep 2", icon: LandmarkIcon, tone: "blue", status: "Completed" },
-  { name: "Emirates", category: "Travel & accommodation", amount: -820, date: "Sep 1", icon: PlaneIcon, tone: "neutral", status: "Completed" },
+  { name: "Qanater Gardens Lodge", category: "Travel & accommodation", amount: -6400, date: "Today", icon: HotelIcon, tone: "purple", status: "Completed" },
+  { name: "Cloud Hosting", category: "Software & services", amount: -3150, date: "Today", icon: CloudIcon, tone: "blue", status: "Pending" },
+  { name: "Al-Fellal Bookshop", category: "Refund received", amount: 640, date: "Yesterday", icon: ArrowDownLeftIcon, tone: "green", status: "Completed" },
+  { name: "Design Studio", category: "Software & services", amount: -1450, date: "Yesterday", icon: PaletteIcon, tone: "purple", status: "Completed" },
+  { name: "Corniche Café", category: "Team meals", amount: -740, date: "Nov 14", icon: CoffeeIcon, tone: "neutral", status: "Completed" },
+  { name: "Workspace rent", category: "Office & operations", amount: -15000, date: "Nov 13", icon: LandmarkIcon, tone: "blue", status: "Completed" },
+  { name: "Flights to Aswan", category: "Travel & accommodation", amount: -9600, date: "Nov 12", icon: PlaneIcon, tone: "neutral", status: "Completed" },
 ]
 
 export function TransactionsWidget() {
@@ -81,7 +81,7 @@ export function TransactionsWidget() {
     <WidgetCard label="Recent transactions" tone="neutral">
       <WidgetHeader icon={<WalletIcon aria-hidden="true" />} title="Recent transactions" subtitle="Operations account · 4829" action={<Badge color="neutral" badgeStyle="outline">This week</Badge>} />
       <div className="bh-widget__body">
-        <div className="bh-widget__row bh-widget__hero"><div><span className="bh-widget__label">Money out</span><strong className="bh-widget__number" dir="ltr">{formatMoney(spent)}<span className="bh-widget__number-unit">.00</span></strong></div><div className="bh-widget__end"><Badge color="neutral" badgeStyle="light" type="leading-icon"><ArrowDownLeftIcon aria-hidden="true" />$86.00</Badge><p className="bh-widget__muted">Money in</p></div></div>
+        <div className="bh-widget__row bh-widget__hero"><div><span className="bh-widget__label">Money out</span><strong className="bh-widget__number" dir="ltr">{formatMoney(spent)}<span className="bh-widget__number-unit">.00</span></strong></div><div className="bh-widget__end"><Badge color="neutral" badgeStyle="light" type="leading-icon"><ArrowDownLeftIcon aria-hidden="true" />EGP 640.00</Badge><p className="bh-widget__muted">Money in</p></div></div>
         <WidgetSwitch label="Transaction filter" options={["All activity", "Money out", "Money in"]} value={filter} onChange={(value) => { setFilter(value); setExpanded(false) }} />
         <ul className="bh-widget__transactions" id={listId} aria-label="Transactions">
           {matching.map((transaction, index) => <li key={transaction.name} hidden={!expanded && index > 3}>

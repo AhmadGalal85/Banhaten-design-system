@@ -4,9 +4,9 @@ export function ProgressDemo() {
   return (
     <div className="grid w-full max-w-md gap-[var(--bh-space-5xl-24)]">
       <Progress
-        aria-label="Upload progress"
-        helperText="Preparing the final file"
-        label="Upload"
+        aria-label="Portfolio upload progress"
+        helperText="2 of 5 files uploaded"
+        label="Portfolio"
         optional="(Optional)"
         showInfo
         showSpinner
@@ -31,8 +31,8 @@ export function ProgressDemo() {
         <Progress
           aria-label="Arabic upload progress"
           indicator="40%"
-          label={"\u0639\u0646\u0648\u0627\u0646"}
-          optional={"\u0028\u0627\u062e\u062a\u064a\u0627\u0631\u064a\u0029"}
+          label={"معرض الأعمال"}
+          optional={"(اختياري)"}
           showInfo
           showSpinner
           size="sm"

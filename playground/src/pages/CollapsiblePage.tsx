@@ -20,9 +20,9 @@ const baseCode = `import {
 export function CollapsibleBase() {
   return (
     <Collapsible className="w-full max-w-md rounded-xl border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]">
-      <CollapsibleTrigger>Workspace details</CollapsibleTrigger>
+      <CollapsibleTrigger>Trip details</CollapsibleTrigger>
       <CollapsibleContent>
-        Billing, members, and audit controls are grouped in this section.
+        Banha to Ramses on the 8:10 express, coach 3, seat 14. Arrives 8:55.
       </CollapsibleContent>
     </Collapsible>
   )
@@ -32,9 +32,9 @@ const defaultOpenCode = `<Collapsible
   defaultOpen
   className="w-full max-w-md rounded-xl border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]"
 >
-  <CollapsibleTrigger>Workspace details</CollapsibleTrigger>
+  <CollapsibleTrigger>Trip details</CollapsibleTrigger>
   <CollapsibleContent>
-    Billing, members, and audit controls are grouped in this section.
+    Banha to Ramses on the 8:10 express, coach 3, seat 14. Arrives 8:55.
   </CollapsibleContent>
 </Collapsible>`
 
@@ -65,9 +65,9 @@ export function CollapsibleControlledExample() {
         open={open}
         className="rounded-xl border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]"
       >
-        <CollapsibleTrigger>Advanced settings</CollapsibleTrigger>
+        <CollapsibleTrigger>Seat preferences</CollapsibleTrigger>
         <CollapsibleContent>
-          Retention window, export schedule, and webhook delivery.
+          Window or aisle, quiet coach, and a reminder before departure.
         </CollapsibleContent>
       </Collapsible>
     </div>
@@ -78,9 +78,9 @@ const disabledCode = `<Collapsible
   disabled
   className="w-full max-w-md rounded-xl border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]"
 >
-  <CollapsibleTrigger>Audit log (enterprise plan)</CollapsibleTrigger>
+  <CollapsibleTrigger>Return trip (sold out)</CollapsibleTrigger>
   <CollapsibleContent>
-    Upgrade to read the full audit trail.
+    No seats are left on the 6:30 PM return.
   </CollapsibleContent>
 </Collapsible>`
 
@@ -91,9 +91,9 @@ const richContentCode = `<Collapsible
   <CollapsibleTrigger>What is included</CollapsibleTrigger>
   <CollapsibleContent>
     <ul className="m-0 grid list-disc gap-1 ps-5">
-      <li>Unlimited members and guest seats</li>
-      <li>Single sign-on with SCIM provisioning</li>
-      <li>Ninety day audit retention</li>
+      <li>A reserved seat in coach 3</li>
+      <li>Free Wi-Fi between Banha and Cairo</li>
+      <li>Free changes until 7:10 AM</li>
     </ul>
   </CollapsibleContent>
 </Collapsible>`
@@ -101,16 +101,16 @@ const richContentCode = `<Collapsible
 const stackedCode = `<div className="grid w-full max-w-md divide-y divide-[var(--bh-border-subtle)] rounded-xl border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]">
   {[
     {
-      body: "Cards, bank transfer, and invoice billing are all supported.",
-      title: "How does billing work?",
+      body: "Pay by card, mobile wallet or cash at the Banha station window.",
+      title: "How do I pay for tickets?",
     },
     {
-      body: "Seats are prorated the moment a member joins or leaves.",
-      title: "Can I change seats mid cycle?",
+      body: "Yes, up to an hour before the train leaves, at no extra cost.",
+      title: "Can I change my seat later?",
     },
     {
-      body: "Exports run nightly and land in your connected storage bucket.",
-      title: "Where do exports go?",
+      body: "Tickets land in your email and in the app's Trips tab.",
+      title: "Where do tickets go?",
     },
   ].map((entry) => (
     <Collapsible key={entry.title}>
@@ -125,9 +125,9 @@ const rtlCode = `<div dir="rtl" className="w-full max-w-md">
     defaultOpen
     className="rounded-xl border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]"
   >
-    <CollapsibleTrigger>تفاصيل مساحة العمل</CollapsibleTrigger>
+    <CollapsibleTrigger>تفاصيل الرحلة</CollapsibleTrigger>
     <CollapsibleContent>
-      الفوترة والأعضاء وعناصر التدقيق مجمعة في هذا القسم.
+      من بنها إلى رمسيس بقطار 8:10 السريع، العربة 3، المقعد 14.
     </CollapsibleContent>
   </Collapsible>
 </div>`
@@ -141,9 +141,9 @@ export function CollapsiblePage() {
       base={{
         children: (
           <Collapsible className={panelClassName}>
-            <CollapsibleTrigger>Workspace details</CollapsibleTrigger>
+            <CollapsibleTrigger>Trip details</CollapsibleTrigger>
             <CollapsibleContent>
-              Billing, members, and audit controls are grouped in this section.
+              Banha to Ramses on the 8:10 express, coach 3, seat 14. Arrives 8:55.
             </CollapsibleContent>
           </Collapsible>
         ),
@@ -185,9 +185,9 @@ const collapsibleAlternatives: DocAlternative[] = [
     code: defaultOpenCode,
     children: (
       <Collapsible defaultOpen className={panelClassName}>
-        <CollapsibleTrigger>Workspace details</CollapsibleTrigger>
+        <CollapsibleTrigger>Trip details</CollapsibleTrigger>
         <CollapsibleContent>
-          Billing, members, and audit controls are grouped in this section.
+          Banha to Ramses on the 8:10 express, coach 3, seat 14. Arrives 8:55.
         </CollapsibleContent>
       </Collapsible>
     ),
@@ -208,9 +208,9 @@ const collapsibleAlternatives: DocAlternative[] = [
     code: disabledCode,
     children: (
       <Collapsible disabled className={panelClassName}>
-        <CollapsibleTrigger>Audit log (enterprise plan)</CollapsibleTrigger>
+        <CollapsibleTrigger>Return trip (sold out)</CollapsibleTrigger>
         <CollapsibleContent>
-          Upgrade to read the full audit trail.
+          No seats are left on the 6:30 PM return.
         </CollapsibleContent>
       </Collapsible>
     ),
@@ -226,9 +226,9 @@ const collapsibleAlternatives: DocAlternative[] = [
         <CollapsibleTrigger>What is included</CollapsibleTrigger>
         <CollapsibleContent>
           <ul className="m-0 grid list-disc gap-1 ps-5">
-            <li>Unlimited members and guest seats</li>
-            <li>Single sign-on with SCIM provisioning</li>
-            <li>Ninety day audit retention</li>
+            <li>A reserved seat in coach 3</li>
+            <li>Free Wi-Fi between Banha and Cairo</li>
+            <li>Free changes until 7:10 AM</li>
           </ul>
         </CollapsibleContent>
       </Collapsible>
@@ -244,16 +244,16 @@ const collapsibleAlternatives: DocAlternative[] = [
       <div className="grid w-full max-w-md divide-y divide-[var(--bh-border-subtle)] rounded-xl border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]">
         {[
           {
-            body: "Cards, bank transfer, and invoice billing are all supported.",
-            title: "How does billing work?",
+            body: "Pay by card, mobile wallet or cash at the Banha station window.",
+            title: "How do I pay for tickets?",
           },
           {
-            body: "Seats are prorated the moment a member joins or leaves.",
-            title: "Can I change seats mid cycle?",
+            body: "Yes, up to an hour before the train leaves, at no extra cost.",
+            title: "Can I change my seat later?",
           },
           {
-            body: "Exports run nightly and land in your connected storage bucket.",
-            title: "Where do exports go?",
+            body: "Tickets land in your email and in the app's Trips tab.",
+            title: "Where do tickets go?",
           },
         ].map((entry) => (
           <Collapsible key={entry.title}>
@@ -276,9 +276,9 @@ const collapsibleAlternatives: DocAlternative[] = [
           defaultOpen
           className="rounded-xl border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]"
         >
-          <CollapsibleTrigger>تفاصيل مساحة العمل</CollapsibleTrigger>
+          <CollapsibleTrigger>تفاصيل الرحلة</CollapsibleTrigger>
           <CollapsibleContent>
-            الفوترة والأعضاء وعناصر التدقيق مجمعة في هذا القسم.
+            من بنها إلى رمسيس بقطار 8:10 السريع، العربة 3، المقعد 14.
           </CollapsibleContent>
         </Collapsible>
       </div>
@@ -308,9 +308,9 @@ function CollapsibleControlledExample() {
         open={open}
         className="rounded-xl border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]"
       >
-        <CollapsibleTrigger>Advanced settings</CollapsibleTrigger>
+        <CollapsibleTrigger>Seat preferences</CollapsibleTrigger>
         <CollapsibleContent>
-          Retention window, export schedule, and webhook delivery.
+          Window or aisle, quiet coach, and a reminder before departure.
         </CollapsibleContent>
       </Collapsible>
     </div>

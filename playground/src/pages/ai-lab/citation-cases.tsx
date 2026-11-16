@@ -7,11 +7,11 @@ import {
 import { Case } from "./lab-kit"
 
 const sources = [
-  { host: "arxiv.org", label: "Attention Is All You Need", url: "https://arxiv.org/abs/1706.03762" },
+  { host: "banhaten.com", label: "Banha–Ramses winter timetable", url: "https://banhaten.com/banha/winter-timetable" },
   {
-    host: "arxiv.org",
-    label: "Efficient Transformers: A Survey with a very long title that should truncate gracefully in the list",
-    url: "https://arxiv.org/abs/2009.06732",
+    host: "banhaten.com",
+    label: "Banha station rider survey, 2026, with a very long title that should truncate gracefully in the list",
+    url: "https://banhaten.com/banha/rider-survey-2026",
   },
 ]
 
@@ -25,8 +25,8 @@ export function CitationCases() {
       >
         <InlineCitations sources={sources}>
           <CitationProse>
-            Transformers scale well with data and compute
-            <CitationMark n={1} />, though attention is quadratic in sequence length
+            Express trains to Cairo take 40 minutes
+            <CitationMark n={1} />, though crowding is heavy on Thursday evenings
             <CitationMark n={2} />.
           </CitationProse>
         </InlineCitations>
@@ -74,8 +74,8 @@ export function CitationCases() {
           sources={sources}
         >
           <CitationProse>
-            تتوسع المحولات جيدًا مع البيانات والحوسبة
-            <CitationMark n={1} />، رغم أن الانتباه تربيعي في طول التسلسل
+            يبلغ القطار القاهرة في أربعين دقيقة
+            <CitationMark n={1} />، رغم أن الازدحام شديد مساء كل خميس
             <CitationMark n={2} />.
           </CitationProse>
         </InlineCitations>

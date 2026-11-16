@@ -13,6 +13,9 @@ const inputGroupVariants = cva(
     "[--bh-input-border:var(--bh-border-input)] [--elevation-input:inset_0px_0px_0px_var(--bh-border-width-default)_var(--bh-input-border,var(--bh-border-input)),var(--elevation-component-default)]",
     "bg-[var(--bh-interactive-input-default)] shadow-[var(--elevation-input)] transition-[background-color,box-shadow]",
     "focus-within:shadow-[var(--elevation-input-focus-ring)] data-[disabled=true]:bg-[var(--bh-interactive-input-disabled)] data-[disabled=true]:shadow-[inset_0px_0px_0px_var(--bh-border-width-default)_var(--bh-border-disabled)]",
+    // The focus line is drawn again on a layer above the addons, so a filled addon or button cannot hide it.
+    "after:pointer-events-none after:absolute after:inset-0 after:z-[var(--bh-z-raised)] after:rounded-[inherit] after:content-['']",
+    "[--bh-input-focus-line:var(--bh-border-focus)] focus-within:after:[box-shadow:inset_0px_0px_0px_var(--bh-border-width-default)_var(--bh-input-focus-line)]",
   ],
   {
     variants: {
@@ -23,7 +26,7 @@ const inputGroupVariants = cva(
       state: {
         default: "",
         error:
-          "[--bh-input-border:var(--bh-border-danger-strong)] focus-within:shadow-[var(--elevation-input)]",
+          "[--bh-input-border:var(--bh-border-danger-strong)] [--bh-input-focus-line:var(--bh-input-border)] focus-within:shadow-[var(--elevation-input)]",
       },
       variant: {
         default: "",

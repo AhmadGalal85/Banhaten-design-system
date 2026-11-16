@@ -82,8 +82,8 @@ export function DocsOnThisPage({ page }: { page: PlaygroundPage }) {
             <a
               key={item.id}
               className={item.depth === 3
-                ? "ms-3 block truncate text-xs text-muted-foreground transition-colors hover:text-foreground"
-                : "block truncate text-xs text-muted-foreground transition-colors hover:text-foreground"}
+                ? "ms-2.5 -me-0.5 block truncate rounded-sm px-0.5 text-xs text-muted-foreground transition-colors hover:text-foreground outline-none focus-visible:shadow-[var(--elevation-component-focus-outline)]"
+                : "-mx-0.5 block truncate rounded-sm px-0.5 text-xs text-muted-foreground transition-colors hover:text-foreground outline-none focus-visible:shadow-[var(--elevation-component-focus-outline)]"}
               href={`#${item.id}`}
               title={item.label}
             >

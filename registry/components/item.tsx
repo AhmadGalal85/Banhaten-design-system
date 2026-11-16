@@ -8,7 +8,7 @@ const itemVariants = cva(
   [
     "group/item flex min-w-0 items-center gap-[var(--bh-item-gap)] rounded-[var(--bh-item-radius)]",
     "px-[var(--bh-item-padding-x)] py-[var(--bh-item-padding-y)] text-start text-[var(--bh-content-default)]",
-    "outline-none transition-[background-color,box-shadow] focus-visible:shadow-[var(--elevation-button-focus)]",
+    "outline-none transition-[background-color,box-shadow] focus-visible:shadow-[var(--elevation-component-focus-stroke)]",
     "aria-disabled:pointer-events-none aria-disabled:text-[var(--bh-content-disabled)]",
   ],
   {

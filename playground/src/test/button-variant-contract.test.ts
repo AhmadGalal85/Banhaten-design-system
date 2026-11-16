@@ -8,6 +8,7 @@ import {
   buttonVariants as runtimeButtonVariants,
   type ButtonProps,
 } from "../../../registry/components/button"
+import buttonSource from "../../../registry/components/button.tsx?raw"
 import buttonDemoSource from "../../../registry/examples/button-demo.tsx?raw"
 import registryIndex from "../../../registry/index.json"
 import { buttonVariants as documentedButtonVariants } from "../button-spec"
@@ -23,8 +24,6 @@ const canonicalButtonVariants = [
   "danger",
   "soft-danger",
   "white",
-  "success",
-  "warning",
   "link",
 ] as const
 
@@ -80,18 +79,19 @@ describe("Button variant contract", () => {
     expect(runtimeButtonVariants({ variant: "soft-destructive" })).toBe(
       runtimeButtonVariants({ variant: "soft-danger" })
     )
-    expect(runtimeButtonVariants({ variant: "success" })).toContain(
-      "--bh-interactive-success-default"
-    )
-    expect(runtimeButtonVariants({ variant: "warning" })).toContain(
-      "--bh-interactive-warning-default"
-    )
     expect(runtimeButtonVariants({ variant: "link" })).toContain(
       "--bh-content-link"
     )
     expect(runtimeButtonVariants({ variant: "link" })).not.toContain(
       "--bh-content-brand-default"
     )
+  })
+
+  it("has no success or warning treatment, as the Figma Button set has none", () => {
+    expect(buttonCatalog.variants).not.toContain("success")
+    expect(buttonCatalog.variants).not.toContain("warning")
+    expect(buttonSource).not.toMatch(/interactive-(success|warning)|content-on-(success|warning)/)
+    expect(buttonDemoSource).not.toMatch(/variant="(success|warning)"/)
   })
 
   it("offers the Figma Icon Button 2xs size and pill form", () => {

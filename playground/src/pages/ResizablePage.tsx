@@ -24,11 +24,11 @@ export function ResizableBase() {
       direction="horizontal"
     >
       <ResizablePanel defaultSize={35}>
-        <div className="flex size-full items-center justify-center text-sm">Sidebar</div>
+        <div className="flex size-full items-center justify-center text-sm">Projects</div>
       </ResizablePanel>
       <ResizableHandle withHandle />
       <ResizablePanel defaultSize={65}>
-        <div className="flex size-full items-center justify-center text-sm">Content</div>
+        <div className="flex size-full items-center justify-center text-sm">Atrib Clinics app</div>
       </ResizablePanel>
     </ResizablePanelGroup>
   )
@@ -141,11 +141,11 @@ const lockedCode = `<ResizablePanelGroup
 const rtlCode = `<div dir="rtl">
   <ResizablePanelGroup className="h-48 rounded-xl border ..." direction="horizontal">
     <ResizablePanel defaultSize={32} minSize={20}>
-      <div className="flex size-full items-center justify-center text-sm">القائمة الجانبية</div>
+      <div className="flex size-full items-center justify-center text-sm">المشاريع</div>
     </ResizablePanel>
     <ResizableHandle withHandle />
     <ResizablePanel defaultSize={68}>
-      <div className="flex size-full items-center justify-center text-sm">المحتوى</div>
+      <div className="flex size-full items-center justify-center text-sm">تطبيق عيادات أتريب</div>
     </ResizablePanel>
   </ResizablePanelGroup>
 </div>`
@@ -160,11 +160,11 @@ export function ResizablePage() {
         children: (
           <ResizablePanelGroup className={groupClassName} direction="horizontal">
             <ResizablePanel defaultSize={35}>
-              <div className={panelClassName}>Sidebar</div>
+              <div className={panelClassName}>Projects</div>
             </ResizablePanel>
             <ResizableHandle withHandle />
             <ResizablePanel defaultSize={65}>
-              <div className={panelClassName}>Content</div>
+              <div className={panelClassName}>Atrib Clinics app</div>
             </ResizablePanel>
           </ResizablePanelGroup>
         ),
@@ -354,11 +354,11 @@ const resizableAlternatives: DocAlternative[] = [
       <div dir="rtl" className="w-full">
         <ResizablePanelGroup className={groupClassName} direction="horizontal">
           <ResizablePanel defaultSize={32} minSize={20}>
-            <div className={panelClassName}>القائمة الجانبية</div>
+            <div className={panelClassName}>المشاريع</div>
           </ResizablePanel>
           <ResizableHandle withHandle />
           <ResizablePanel defaultSize={68}>
-            <div className={panelClassName}>المحتوى</div>
+            <div className={panelClassName}>تطبيق عيادات أتريب</div>
           </ResizablePanel>
         </ResizablePanelGroup>
       </div>

@@ -24,25 +24,40 @@ const bannerColors: BannerColor[] = ["brand", "grey", "brand-light"]
 const bannerContents: BannerContent[] = ["title", "title-description"]
 
 const bannerCopy = {
-  actionLabel: "Button",
+  actionLabel: "Get alerts",
   ariaLabel: "Announcement banner",
   closeLabel: "Dismiss banner",
-  description: "Discover the Latest Updates in Our New Release",
-  inputAriaLabel: "Banner input",
-  inputPlaceholder: "Placeholder",
-  linkLabel: "Link button",
-  title: "Big news!",
+  description: "Trains from Banha run 20 minutes late.",
+  inputAriaLabel: "Email address",
+  inputPlaceholder: "ahmed@ahmedgalal.com",
+  linkLabel: "Live times",
+  title: "Delays on the Cairo line",
+}
+
+// Colors and Content tell their own stories, as on the Figma Banner page.
+const marketBannerCopy = {
+  ...bannerCopy,
+  actionLabel: "Directions",
+  description: "Fresh from Moshtohor Farms until noon.",
+  title: "The Friday market is open",
+}
+
+const payrollBannerCopy = {
+  ...bannerCopy,
+  actionLabel: "View payroll",
+  description: "Late entries move to December.",
+  title: "Payroll closes on Thursday",
 }
 
 const rtlBannerCopy = {
-  actionLabel: "تطبيق",
+  actionLabel: "فعّل التنبيهات",
   ariaLabel: "شريط إعلان",
   closeLabel: "إغلاق",
-  description: "اكتشف آخر التحديثات في إصدارنا الجديد",
-  inputAriaLabel: "حقل البانر",
-  inputPlaceholder: "النص",
-  linkLabel: "الرابط",
-  title: "أخبار مهمة!",
+  description: "القطارات من بنها متأخرة نحو 20 دقيقة.",
+  inputAriaLabel: "البريد الإلكتروني",
+  inputPlaceholder: "ahmed@ahmedgalal.com",
+  linkLabel: "عرض المواعيد",
+  title: "تأخير على خط القاهرة",
 }
 
 const baseCode = `import { Banner } from "@/components/ui/expanded/Banner"
@@ -52,8 +67,8 @@ export function BannerBase() {
     <Banner
       ariaLabel="Announcement banner"
       closeLabel="Dismiss banner"
-      linkLabel="Link button"
-      title="Big news!"
+      linkLabel="Live times"
+      title="Delays on the Cairo line"
     />
   )
 }`
@@ -71,14 +86,14 @@ const sizesCode = `<div className="grid w-full gap-4">
 </div>`
 
 const colorsCode = `<div className="grid w-full gap-4">
-  <Banner {...bannerCopy} color="brand" type="single-action-inline" />
-  <Banner {...bannerCopy} color="grey" type="single-action-inline" />
-  <Banner {...bannerCopy} color="brand-light" type="single-action-inline" />
+  <Banner {...marketBannerCopy} color="brand" type="single-action-inline" />
+  <Banner {...marketBannerCopy} color="grey" type="single-action-inline" />
+  <Banner {...marketBannerCopy} color="brand-light" type="single-action-inline" />
 </div>`
 
 const contentCode = `<div className="grid w-full gap-4">
-  <Banner {...bannerCopy} content="title" type="single-action" />
-  <Banner {...bannerCopy} content="title-description" type="single-action" />
+  <Banner {...payrollBannerCopy} content="title" type="single-action" />
+  <Banner {...payrollBannerCopy} content="title-description" type="single-action" />
 </div>`
 
 const iconsCode = `<div className="grid w-full gap-4">
@@ -184,8 +199,8 @@ export default function BannerPage() {
           <Banner
             ariaLabel="Announcement banner"
             closeLabel="Dismiss banner"
-            linkLabel="Link button"
-            title="Big news!"
+            linkLabel="Live times"
+            title="Delays on the Cairo line"
           />
         ),
         code: baseCode,
@@ -220,17 +235,17 @@ export default function BannerPage() {
         ],
         render: (selection) => (
           <Banner
-            actionLabel="Button"
+            actionLabel="Get alerts"
             ariaLabel="Banner anatomy"
             closeLabel="Dismiss banner"
             color={selection.color as BannerColor}
             content={selection.content as BannerContent}
-            description="Update"
-            inputAriaLabel="Banner input"
-            inputPlaceholder="Placeholder"
-            linkLabel="Link"
+            description="20 minutes late"
+            inputAriaLabel="Email address"
+            inputPlaceholder="Email"
+            linkLabel="Live times"
             size={selection.size as BannerSize}
-            title="Big news!"
+            title="Train delayed"
             type={selection.type as BannerType}
           />
         ),
@@ -285,7 +300,7 @@ const bannerAlternatives: DocAlternative[] = [
         {bannerColors.map((color) => (
           <Banner
             key={color}
-            {...bannerCopy}
+            {...marketBannerCopy}
             color={color}
             type="single-action-inline"
           />
@@ -304,7 +319,7 @@ const bannerAlternatives: DocAlternative[] = [
         {bannerContents.map((content) => (
           <Banner
             key={content}
-            {...bannerCopy}
+            {...payrollBannerCopy}
             content={content}
             type="single-action"
           />

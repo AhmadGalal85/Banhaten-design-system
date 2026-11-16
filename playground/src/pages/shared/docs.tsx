@@ -1,5 +1,5 @@
 import * as React from "react"
-import { CheckIcon, CopyIcon } from "lucide-react"
+import { CheckIcon, ChevronDownIcon, CopyIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -8,7 +8,8 @@ import {
   TabsRoot,
   TabsTrigger,
 } from "@/components/ui/tabs"
-import { SectionHeader } from "./inspector"
+
+import { splitTokenLines, tokenizeCode, type CodeTokenKind } from "./highlight-code"
 
 export type ApiTableRow = {
   defaultValue: string
@@ -29,15 +30,13 @@ export type DocsDataTableColumn<Row> = {
   render: (row: Row) => React.ReactNode
 }
 
+/** The section order every component page follows; see component-docs-pattern.md. */
 export const componentDocsChecklist = [
   "Preview",
   "Installation",
-  "Usage",
   "Examples",
-  "Composition",
   "API Reference",
-  "RTL",
-  "Visual Reference",
+  "Accessibility",
 ] as const
 
 export function DocsAnchorNav({ items }: { items: DocsAnchorNavItem[] }) {
@@ -46,7 +45,7 @@ export function DocsAnchorNav({ items }: { items: DocsAnchorNavItem[] }) {
       {items.map((item) => (
         <a
           key={item.href}
-          className="inline-flex items-center border-b-2 border-transparent px-1 py-2 text-sm font-medium text-muted-foreground transition-colors hover:border-foreground hover:text-foreground"
+          className="inline-flex items-center rounded-sm border-b-2 border-transparent px-1 py-2 text-sm font-medium text-muted-foreground transition-colors hover:border-foreground hover:text-foreground outline-none focus-visible:shadow-[var(--elevation-component-focus-outline)]"
           href={item.href}
         >
           {item.label}
@@ -56,22 +55,76 @@ export function DocsAnchorNav({ items }: { items: DocsAnchorNavItem[] }) {
   )
 }
 
+/** A docs section: a title and its content. No description, by design. */
 export function DocsSection({
   children,
-  description,
   id,
   title,
 }: {
   children: React.ReactNode
-  description: string
   id: string
   title: string
 }) {
   return (
     <section id={id} className="border-b border-border py-8 first:pt-0">
-      <SectionHeader title={title} description={description} />
-      <div className="mt-5 min-w-0">{children}</div>
+      <h2 className="text-lg font-semibold tracking-normal">{title}</h2>
+      <div className="mt-4 min-w-0">{children}</div>
     </section>
+  )
+}
+
+/**
+ * Reference material most readers skip: closed by default, one line tall,
+ * open with a click. Opening a link to its id expands it.
+ */
+export function DocsDisclosure({
+  children,
+  flush = false,
+  id,
+  summary,
+}: {
+  children: React.ReactNode
+  /** No padding around the content, for an embedded code block. */
+  flush?: boolean
+  id?: string
+  summary: string
+}) {
+  const detailsRef = React.useRef<HTMLDetailsElement | null>(null)
+
+  React.useEffect(() => {
+    if (!id) return
+    const openIfTargeted = () => {
+      if (window.location.hash === `#${id}` && detailsRef.current) {
+        detailsRef.current.open = true
+        detailsRef.current.scrollIntoView({ block: "start" })
+      }
+    }
+    openIfTargeted()
+    window.addEventListener("hashchange", openIfTargeted)
+    return () => window.removeEventListener("hashchange", openIfTargeted)
+  }, [id])
+
+  return (
+    <details
+      className="group min-w-0 rounded-lg border border-border bg-background"
+      id={id}
+      ref={detailsRef}
+    >
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-lg px-4 py-3 text-sm font-medium outline-none focus-visible:shadow-[var(--elevation-component-focus-stroke)] [&::-webkit-details-marker]:hidden">
+        {summary}
+        <ChevronDownIcon
+          aria-hidden="true"
+          className="size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180"
+        />
+      </summary>
+      <div
+        className={`min-w-0 border-t border-border ${
+          flush ? "overflow-hidden rounded-b-[inherit]" : "p-4"
+        }`}
+      >
+        {children}
+      </div>
+    </details>
   )
 }
 
@@ -79,14 +132,12 @@ export function DocsExampleCard({
   children,
   code,
   defaultView = "preview",
-  description,
   id,
   title,
 }: {
   children: React.ReactNode
   code: string
   defaultView?: "preview" | "code"
-  description: string
   id: string
   title: string
 }) {
@@ -162,13 +213,8 @@ export function DocsExampleCard({
       className="min-w-0 overflow-hidden rounded-lg border border-border bg-background"
     >
       <TabsRoot value={view} onValueChange={handleViewChange}>
-        <div className="flex flex-wrap items-start justify-between gap-3 border-b border-border px-4 py-4">
-          <div className="min-w-0">
-            <h3 className="text-sm font-semibold">{title}</h3>
-            <p className="mt-1 text-sm leading-6 text-muted-foreground">
-              {description}
-            </p>
-          </div>
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3">
+          <h3 className="min-w-0 text-sm font-semibold">{title}</h3>
           <TabsList
             aria-label={`${title} view`}
             size="xs"
@@ -189,11 +235,8 @@ export function DocsExampleCard({
         >
           {children}
         </TabsContent>
-        <TabsContent
-          className="!mt-0 p-4"
-          value="code"
-        >
-          <CodeBlock code={code} />
+        <TabsContent className="!mt-0" value="code">
+          <CodeBlock embedded code={code} />
         </TabsContent>
       </TabsRoot>
     </article>
@@ -302,8 +345,8 @@ export function DocsDemoCard({
             ))}
           </div>
         </TabsContent>
-        <TabsContent className="!mt-0 p-4" value="code">
-          <CodeBlock code={code} />
+        <TabsContent className="!mt-0" value="code">
+          <CodeBlock embedded code={code} />
         </TabsContent>
       </TabsRoot>
     </article>
@@ -327,15 +370,54 @@ export function DocsCodePanel({
           {language}
         </span>
       </div>
-      <div className="p-4">
-        <CodeBlock code={code} />
-      </div>
+      <CodeBlock embedded code={code} language={language} />
     </div>
   )
 }
 
-export function CodeBlock({ code }: { code: string }) {
+/**
+ * Syntax colors. The `--docs-code-*` variables in index.css map them to the
+ * accent content tokens, with lighter shades in dark mode.
+ */
+const codeTokenColors: Record<CodeTokenKind, string | undefined> = {
+  attr: "text-[var(--docs-code-attr)]",
+  comment: "text-[var(--docs-code-comment)]",
+  constant: "text-[var(--docs-code-constant)]",
+  function: "text-[var(--docs-code-function)]",
+  keyword: "text-[var(--docs-code-keyword)]",
+  plain: undefined,
+  string: "text-[var(--docs-code-string)]",
+  tag: "text-[var(--docs-code-tag)]",
+  type: "text-[var(--docs-code-function)]",
+}
+
+/**
+ * A highlighted code snippet in Geist Mono at 14px, with line numbers when it
+ * spans several lines.
+ * - Standalone blocks, such as Installation, are their own rounded surface.
+ * - `embedded` blocks fill the card or panel they sit in, with no second box.
+ * - `compact` is for short snippets such as install commands: 12px around the
+ *   code and the copy button, with the button centered on a one-line snippet.
+ */
+export function CodeBlock({
+  code,
+  compact = false,
+  embedded = false,
+  language = "tsx",
+}: {
+  code: string
+  compact?: boolean
+  embedded?: boolean
+  language?: string
+}) {
   const [copied, setCopied] = React.useState(false)
+  const lines = React.useMemo(
+    () => splitTokenLines(tokenizeCode(code, language)),
+    [code, language]
+  )
+  const singleLine = lines.length === 1
+  const numbered = !compact && lines.length > 1
+  const gutterWidth = `${String(lines.length).length}ch`
 
   const copyCode = async () => {
     try {
@@ -349,27 +431,55 @@ export function CodeBlock({ code }: { code: string }) {
   }
 
   return (
-    <div className="relative">
+    <div className="relative min-w-0">
       <Button
         aria-label={copied ? "Code copied" : "Copy code"}
-        className="absolute end-2 top-2 h-7 w-7 border-border/70 bg-background/70 text-muted-foreground/70 shadow-none hover:bg-background hover:text-muted-foreground focus-visible:text-muted-foreground [&_svg]:size-3.5"
+        className={`absolute z-[var(--bh-z-raised)] size-7 text-muted-foreground hover:text-foreground [&_svg]:size-4 ${
+          compact && singleLine ? "end-3 top-1/2 -translate-y-1/2" : "end-3 top-3"
+        }`}
         size="icon-xs"
         type="button"
-        variant="outline"
+        variant="ghost"
         onClick={copyCode}
       >
-        {copied ? (
-          <CheckIcon className="!size-3.5" />
-        ) : (
-          <CopyIcon className="!size-3.5" />
-        )}
+        {copied ? <CheckIcon className="!size-4" /> : <CopyIcon className="!size-4" />}
       </Button>
       <pre
         aria-label="Scrollable code example"
-        className="max-h-[28rem] w-full max-w-full overflow-auto rounded-md bg-muted p-4 pe-12 text-xs leading-6 text-foreground"
+        className={`docs-code-scroll docs-code-font max-h-[28rem] w-full max-w-full overflow-auto bg-muted text-[14px] text-foreground outline-none focus-visible:outline-1 focus-visible:-outline-offset-3 focus-visible:outline-solid focus-visible:outline-[var(--bh-border-focus)] focus-visible:shadow-[var(--elevation-component-focus-ring-inset)] ${
+          embedded
+            ? "px-5 py-4 pe-12 leading-[26px]"
+            : compact
+              ? `rounded-[var(--bh-radius-3xl-16)] p-3 pe-12 ${singleLine ? "leading-7" : "leading-[26px]"}`
+              : "rounded-[var(--bh-radius-3xl-16)] px-5 py-4 pe-12 leading-[26px]"
+        }`}
+        dir="ltr"
         tabIndex={0}
       >
-        <code className="block min-w-max">{code}</code>
+        <code className="block min-w-max">
+          {lines.map((line, lineIndex) => (
+            <span className="flex" key={lineIndex}>
+              {numbered && (
+                <span
+                  aria-hidden="true"
+                  className="me-6 shrink-0 select-none text-end text-[var(--bh-content-muted)]"
+                  style={{ width: gutterWidth }}
+                >
+                  {lineIndex + 1}
+                </span>
+              )}
+              <span>
+                {line.length === 0
+                  ? " "
+                  : line.map((token, tokenIndex) => (
+                      <span className={codeTokenColors[token.kind]} key={tokenIndex}>
+                        {token.text}
+                      </span>
+                    ))}
+              </span>
+            </span>
+          ))}
+        </code>
       </pre>
     </div>
   )
@@ -437,7 +547,7 @@ export function DocsDataTable<Row>({
   return (
     <div
       aria-label={ariaLabel}
-      className="mt-3 w-full min-w-0 overflow-x-auto rounded-lg border border-border"
+      className="docs-code-scroll mt-3 w-full min-w-0 overflow-x-auto rounded-lg border border-border"
       role="region"
       tabIndex={0}
     >
@@ -489,5 +599,41 @@ export function InlineCode({ children }: { children: React.ReactNode }) {
     <code className="rounded bg-muted px-1.5 py-0.5 text-[12px] font-medium text-foreground">
       {children}
     </code>
+  )
+}
+
+/** Renders the inline markdown changelog entries use: `code`, **bold** and [links](url). */
+export function InlineMarkdown({ text }: { text: string }) {
+  const tokens = text.split(/(`[^`]+`|\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/g)
+  return (
+    <>
+      {tokens.map((token, index) => {
+        if (token.startsWith("`") && token.endsWith("`") && token.length > 1) {
+          return (
+            <code className="rounded-sm bg-muted px-1 py-px text-xs" key={index}>
+              {token.slice(1, -1)}
+            </code>
+          )
+        }
+        if (token.startsWith("**") && token.endsWith("**") && token.length > 3) {
+          return (
+            <strong className="font-medium text-foreground" key={index}>
+              {token.slice(2, -2)}
+            </strong>
+          )
+        }
+        const link = token.match(/^\[([^\]]+)\]\(([^)]+)\)$/)
+        if (link) {
+          return /^https?:/.test(link[2]) ? (
+            <a className="-mx-0.5 rounded-sm px-0.5 underline outline-none focus-visible:shadow-[var(--elevation-component-focus-outline)]" href={link[2]} key={index} rel="noreferrer" target="_blank">
+              {link[1]}
+            </a>
+          ) : (
+            <React.Fragment key={index}>{link[1]}</React.Fragment>
+          )
+        }
+        return <React.Fragment key={index}>{token}</React.Fragment>
+      })}
+    </>
   )
 }

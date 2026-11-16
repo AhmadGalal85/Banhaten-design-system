@@ -1,32 +1,53 @@
 import { Textarea } from "@/components/ui/textarea"
 
-const demoTags = [{ label: "Label", removeLabel: "Remove tag" }]
+const avatarUrl = new URL("../assets/avatars/avatar-04.jpg", import.meta.url).href
+
+const demoTags = [{ avatarSrc: avatarUrl, label: "Laila", removeLabel: "Remove Laila" }]
 const demoRtlTags = [
   {
-    label: "\u0645\u0644\u0635\u0642",
-    removeLabel: "\u0625\u0632\u0627\u0644\u0629 \u0648\u0633\u0645",
+    avatarSrc: avatarUrl,
+    label: "ليلى",
+    removeLabel: "إزالة ليلى",
   },
 ]
 
 const demoTextareaProps = {
-  bodyText: "Our advanced inference infrastructure provides extremely short response.",
-  errorMessage: "Error message",
-  label: "Label",
-  message: "This is a hint text",
+  bodyText: "I’m off on 24 and 25 November for my exams at Banha University.",
+  errorMessage: "Max 60 characters.",
+  label: "Reason for leave",
+  message: "Shared with Laila Mansour.",
   optionalText: "(Optional)",
-  placeholder: "Type text here",
-  tagInputText: "Brando...",
+  placeholder: "Write a short note",
+  tagInputText: "Menna Ha...",
+}
+
+// Tags mode tells its own story: the people the note is shared with.
+const demoTagTextareaProps = {
+  ...demoTextareaProps,
+  errorMessage: "Pick someone from the list.",
+  label: "Share with",
+  message: "Add up to five people.",
+  placeholder: "Add a person",
 }
 
 const demoRtlTextareaProps = {
   ...demoTextareaProps,
   bodyText:
-    "\u062a\u0648\u0641\u0631 \u0628\u0646\u064a\u062a\u0646\u0627 \u0627\u0644\u062a\u062d\u062a\u064a\u0629 \u0627\u0644\u0645\u062a\u0642\u062f\u0645\u0629 \u0644\u0644\u0625\u0633\u062a\u062f\u0644\u0627\u0644 \u0623\u0648\u0642\u0627\u062a \u0627\u0633\u062a\u062c\u0627\u0628\u0629 \u0642\u0635\u064a\u0631\u0629 \u0644\u0644\u063a\u0627\u064a\u0629.",
-  errorMessage: "\u0631\u0633\u0627\u0644\u0629 \u062e\u0637\u0623",
-  label: "\u0645\u0644\u0635\u0642",
-  message: "\u0646\u0635 \u062a\u0648\u0636\u064a\u062d\u064a",
-  optionalText: "(\u062e\u064a\u0627\u0631\u064a)",
-  tagInputText: "\u0628\u0631\u0627\u0646\u062f\u0648...",
+    "سأكون في إجازة يومي 24 و25 نوفمبر لامتحاناتي في جامعة بنها.",
+  errorMessage: "الحد الأقصى 60 حرفًا.",
+  label: "سبب الإجازة",
+  message: "تراها ليلى منصور.",
+  optionalText: "(اختياري)",
+  placeholder: "اكتب ملاحظة قصيرة",
+  tagInputText: "منة حس...",
+}
+
+const demoRtlTagTextareaProps = {
+  ...demoRtlTextareaProps,
+  errorMessage: "اختر شخصًا من القائمة.",
+  label: "مشاركة مع",
+  message: "أضف حتى خمسة أشخاص.",
+  placeholder: "أضف شخصًا",
 }
 
 export function TextareaDemo() {
@@ -40,22 +61,22 @@ export function TextareaDemo() {
       </div>
 
       <div className="flex flex-wrap items-start gap-[var(--bh-space-5xl-24)]">
-        <Textarea {...demoTextareaProps} type="tags" state="placeholder" />
+        <Textarea {...demoTagTextareaProps} type="tags" state="placeholder" />
         <Textarea
-          {...demoTextareaProps}
+          {...demoTagTextareaProps}
           type="tags"
           state="filled"
           tags={demoTags}
         />
         <Textarea
-          {...demoTextareaProps}
+          {...demoTagTextareaProps}
           type="tags"
           hasError
           state="filled"
           tags={demoTags}
         />
         <Textarea
-          {...demoTextareaProps}
+          {...demoTagTextareaProps}
           type="tags"
           state="disabled"
           tags={demoTags}
@@ -67,7 +88,7 @@ export function TextareaDemo() {
         <Textarea {...demoRtlTextareaProps} dir="rtl" state="filled" />
         <Textarea {...demoRtlTextareaProps} dir="rtl" hasError state="placeholder" />
         <Textarea
-          {...demoRtlTextareaProps}
+          {...demoRtlTagTextareaProps}
           dir="rtl"
           type="tags"
           state="filled"

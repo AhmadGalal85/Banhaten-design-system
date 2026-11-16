@@ -25,17 +25,17 @@ export function NavigationMenuBase() {
     <NavigationMenu>
       <NavigationMenuList>
         <NavigationMenuItem>
-          <NavigationMenuTrigger>Product</NavigationMenuTrigger>
+          <NavigationMenuTrigger>Places</NavigationMenuTrigger>
           <NavigationMenuContent>
             <div className="grid gap-2">
               <NavigationMenuLink href="#navigation-menu">
-                Components
+                Banha University
               </NavigationMenuLink>
               <NavigationMenuLink href="#navigation-menu">
-                Tokens
+                Tell Atrib ruins
               </NavigationMenuLink>
               <NavigationMenuLink href="#navigation-menu">
-                Patterns
+                Nile corniche
               </NavigationMenuLink>
             </div>
           </NavigationMenuContent>
@@ -49,15 +49,15 @@ export function NavigationMenuBase() {
 const linksOnlyCode = `<NavigationMenu>
   <NavigationMenuList>
     <NavigationMenuItem>
-      <NavigationMenuLink href="#navigation-menu">Overview</NavigationMenuLink>
+      <NavigationMenuLink href="#navigation-menu">Places</NavigationMenuLink>
     </NavigationMenuItem>
     <NavigationMenuItem>
       <NavigationMenuLink active href="#navigation-menu">
-        Components
+        Food
       </NavigationMenuLink>
     </NavigationMenuItem>
     <NavigationMenuItem>
-      <NavigationMenuLink href="#navigation-menu">Changelog</NavigationMenuLink>
+      <NavigationMenuLink href="#navigation-menu">Trains</NavigationMenuLink>
     </NavigationMenuItem>
   </NavigationMenuList>
 </NavigationMenu>`
@@ -65,25 +65,25 @@ const linksOnlyCode = `<NavigationMenu>
 const multiMenuCode = `<NavigationMenu>
   <NavigationMenuList>
     <NavigationMenuItem>
-      <NavigationMenuTrigger>Product</NavigationMenuTrigger>
+      <NavigationMenuTrigger>Places</NavigationMenuTrigger>
       <NavigationMenuContent>
         <div className="grid gap-2">
-          <NavigationMenuLink href="#navigation-menu">Components</NavigationMenuLink>
-          <NavigationMenuLink href="#navigation-menu">Tokens</NavigationMenuLink>
+          <NavigationMenuLink href="#navigation-menu">Banha University</NavigationMenuLink>
+          <NavigationMenuLink href="#navigation-menu">Tell Atrib ruins</NavigationMenuLink>
         </div>
       </NavigationMenuContent>
     </NavigationMenuItem>
     <NavigationMenuItem>
-      <NavigationMenuTrigger>Resources</NavigationMenuTrigger>
+      <NavigationMenuTrigger>Food</NavigationMenuTrigger>
       <NavigationMenuContent>
         <div className="grid gap-2">
-          <NavigationMenuLink href="#navigation-menu">Guides</NavigationMenuLink>
-          <NavigationMenuLink href="#navigation-menu">Changelog</NavigationMenuLink>
+          <NavigationMenuLink href="#navigation-menu">Koshary spots</NavigationMenuLink>
+          <NavigationMenuLink href="#navigation-menu">Friday market</NavigationMenuLink>
         </div>
       </NavigationMenuContent>
     </NavigationMenuItem>
     <NavigationMenuItem>
-      <NavigationMenuLink href="#navigation-menu">Pricing</NavigationMenuLink>
+      <NavigationMenuLink href="#navigation-menu">Trains</NavigationMenuLink>
     </NavigationMenuItem>
   </NavigationMenuList>
   <NavigationMenuViewport />
@@ -92,19 +92,19 @@ const multiMenuCode = `<NavigationMenu>
 const richContentCode = `<NavigationMenu>
   <NavigationMenuList>
     <NavigationMenuItem>
-      <NavigationMenuTrigger>Platform</NavigationMenuTrigger>
+      <NavigationMenuTrigger>Outings</NavigationMenuTrigger>
       <NavigationMenuContent>
         <div className="grid gap-1">
           <NavigationMenuLink href="#navigation-menu">
-            <span className="block font-medium">Design tokens</span>
+            <span className="block font-medium">Tell Atrib ruins</span>
             <span className="block text-[var(--bh-content-subtle)]">
-              One source of truth for color, space, and type.
+              Ancient Athribis, on the city's northeast edge.
             </span>
           </NavigationMenuLink>
           <NavigationMenuLink href="#navigation-menu">
-            <span className="block font-medium">Components</span>
+            <span className="block font-medium">Al-Qanater gardens</span>
             <span className="block text-[var(--bh-content-subtle)]">
-              Accessible primitives wired to those tokens.
+              Gardens by the Nile barrages, for a day out.
             </span>
           </NavigationMenuLink>
         </div>
@@ -117,20 +117,20 @@ const richContentCode = `<NavigationMenu>
 const indicatorCode = `<NavigationMenu>
   <NavigationMenuList>
     <NavigationMenuItem>
-      <NavigationMenuTrigger>Docs</NavigationMenuTrigger>
+      <NavigationMenuTrigger>Trains</NavigationMenuTrigger>
       <NavigationMenuContent>
         <div className="grid gap-2">
-          <NavigationMenuLink href="#navigation-menu">Installation</NavigationMenuLink>
-          <NavigationMenuLink href="#navigation-menu">Theming</NavigationMenuLink>
+          <NavigationMenuLink href="#navigation-menu">To Cairo</NavigationMenuLink>
+          <NavigationMenuLink href="#navigation-menu">To Alexandria</NavigationMenuLink>
         </div>
       </NavigationMenuContent>
     </NavigationMenuItem>
     <NavigationMenuItem>
-      <NavigationMenuTrigger>Support</NavigationMenuTrigger>
+      <NavigationMenuTrigger>Food</NavigationMenuTrigger>
       <NavigationMenuContent>
         <div className="grid gap-2">
-          <NavigationMenuLink href="#navigation-menu">Contact</NavigationMenuLink>
-          <NavigationMenuLink href="#navigation-menu">Status</NavigationMenuLink>
+          <NavigationMenuLink href="#navigation-menu">Koshary</NavigationMenuLink>
+          <NavigationMenuLink href="#navigation-menu">Fiteer</NavigationMenuLink>
         </div>
       </NavigationMenuContent>
     </NavigationMenuItem>
@@ -150,7 +150,7 @@ const statesCode = `<NavigationMenu>
       <NavigationMenuTrigger>Enabled</NavigationMenuTrigger>
       <NavigationMenuContent>
         <div className="grid gap-2">
-          <NavigationMenuLink href="#navigation-menu">Anything</NavigationMenuLink>
+          <NavigationMenuLink href="#navigation-menu">Friday market</NavigationMenuLink>
         </div>
       </NavigationMenuContent>
     </NavigationMenuItem>
@@ -165,17 +165,17 @@ const rtlCode = `<div dir="rtl" className="flex justify-end">
   <NavigationMenu dir="rtl">
     <NavigationMenuList>
       <NavigationMenuItem>
-        <NavigationMenuTrigger>المنتج</NavigationMenuTrigger>
+        <NavigationMenuTrigger>الأماكن</NavigationMenuTrigger>
         <NavigationMenuContent dir="rtl">
           <div className="grid gap-2">
-            <NavigationMenuLink href="#navigation-menu">المكونات</NavigationMenuLink>
-            <NavigationMenuLink href="#navigation-menu">الرموز التصميمية</NavigationMenuLink>
-            <NavigationMenuLink href="#navigation-menu">الأنماط</NavigationMenuLink>
+            <NavigationMenuLink href="#navigation-menu">جامعة بنها</NavigationMenuLink>
+            <NavigationMenuLink href="#navigation-menu">آثار تل أتريب</NavigationMenuLink>
+            <NavigationMenuLink href="#navigation-menu">كورنيش النيل</NavigationMenuLink>
           </div>
         </NavigationMenuContent>
       </NavigationMenuItem>
       <NavigationMenuItem>
-        <NavigationMenuLink href="#navigation-menu">الأسعار</NavigationMenuLink>
+        <NavigationMenuLink href="#navigation-menu">القطارات</NavigationMenuLink>
       </NavigationMenuItem>
     </NavigationMenuList>
     <NavigationMenuViewport />
@@ -193,17 +193,17 @@ export function NavigationMenuPage() {
           <NavigationMenu>
             <NavigationMenuList>
               <NavigationMenuItem>
-                <NavigationMenuTrigger>Product</NavigationMenuTrigger>
+                <NavigationMenuTrigger>Places</NavigationMenuTrigger>
                 <NavigationMenuContent>
                   <div className="grid gap-2">
                     <NavigationMenuLink href="#navigation-menu">
-                      Components
+                      Banha University
                     </NavigationMenuLink>
                     <NavigationMenuLink href="#navigation-menu">
-                      Tokens
+                      Tell Atrib ruins
                     </NavigationMenuLink>
                     <NavigationMenuLink href="#navigation-menu">
-                      Patterns
+                      Nile corniche
                     </NavigationMenuLink>
                   </div>
                 </NavigationMenuContent>
@@ -233,17 +233,17 @@ const navigationMenuAlternatives: DocAlternative[] = [
         <NavigationMenuList>
           <NavigationMenuItem>
             <NavigationMenuLink href="#navigation-menu">
-              Overview
+              Places
             </NavigationMenuLink>
           </NavigationMenuItem>
           <NavigationMenuItem>
             <NavigationMenuLink active href="#navigation-menu">
-              Components
+              Food
             </NavigationMenuLink>
           </NavigationMenuItem>
           <NavigationMenuItem>
             <NavigationMenuLink href="#navigation-menu">
-              Changelog
+              Trains
             </NavigationMenuLink>
           </NavigationMenuItem>
         </NavigationMenuList>
@@ -260,34 +260,34 @@ const navigationMenuAlternatives: DocAlternative[] = [
       <NavigationMenu>
         <NavigationMenuList>
           <NavigationMenuItem>
-            <NavigationMenuTrigger>Product</NavigationMenuTrigger>
+            <NavigationMenuTrigger>Places</NavigationMenuTrigger>
             <NavigationMenuContent>
               <div className="grid gap-2">
                 <NavigationMenuLink href="#navigation-menu">
-                  Components
+                  Banha University
                 </NavigationMenuLink>
                 <NavigationMenuLink href="#navigation-menu">
-                  Tokens
+                  Tell Atrib ruins
                 </NavigationMenuLink>
               </div>
             </NavigationMenuContent>
           </NavigationMenuItem>
           <NavigationMenuItem>
-            <NavigationMenuTrigger>Resources</NavigationMenuTrigger>
+            <NavigationMenuTrigger>Food</NavigationMenuTrigger>
             <NavigationMenuContent>
               <div className="grid gap-2">
                 <NavigationMenuLink href="#navigation-menu">
-                  Guides
+                  Koshary spots
                 </NavigationMenuLink>
                 <NavigationMenuLink href="#navigation-menu">
-                  Changelog
+                  Friday market
                 </NavigationMenuLink>
               </div>
             </NavigationMenuContent>
           </NavigationMenuItem>
           <NavigationMenuItem>
             <NavigationMenuLink href="#navigation-menu">
-              Pricing
+              Trains
             </NavigationMenuLink>
           </NavigationMenuItem>
         </NavigationMenuList>
@@ -305,19 +305,19 @@ const navigationMenuAlternatives: DocAlternative[] = [
       <NavigationMenu>
         <NavigationMenuList>
           <NavigationMenuItem>
-            <NavigationMenuTrigger>Platform</NavigationMenuTrigger>
+            <NavigationMenuTrigger>Outings</NavigationMenuTrigger>
             <NavigationMenuContent>
               <div className="grid gap-1">
                 <NavigationMenuLink href="#navigation-menu">
-                  <span className="block font-medium">Design tokens</span>
+                  <span className="block font-medium">Tell Atrib ruins</span>
                   <span className="block text-[var(--bh-content-subtle)]">
-                    One source of truth for color, space, and type.
+                    Ancient Athribis, on the city's northeast edge.
                   </span>
                 </NavigationMenuLink>
                 <NavigationMenuLink href="#navigation-menu">
-                  <span className="block font-medium">Components</span>
+                  <span className="block font-medium">Al-Qanater gardens</span>
                   <span className="block text-[var(--bh-content-subtle)]">
-                    Accessible primitives wired to those tokens.
+                    Gardens by the Nile barrages, for a day out.
                   </span>
                 </NavigationMenuLink>
               </div>
@@ -338,27 +338,27 @@ const navigationMenuAlternatives: DocAlternative[] = [
       <NavigationMenu>
         <NavigationMenuList>
           <NavigationMenuItem>
-            <NavigationMenuTrigger>Docs</NavigationMenuTrigger>
+            <NavigationMenuTrigger>Trains</NavigationMenuTrigger>
             <NavigationMenuContent>
               <div className="grid gap-2">
                 <NavigationMenuLink href="#navigation-menu">
-                  Installation
+                  To Cairo
                 </NavigationMenuLink>
                 <NavigationMenuLink href="#navigation-menu">
-                  Theming
+                  To Alexandria
                 </NavigationMenuLink>
               </div>
             </NavigationMenuContent>
           </NavigationMenuItem>
           <NavigationMenuItem>
-            <NavigationMenuTrigger>Support</NavigationMenuTrigger>
+            <NavigationMenuTrigger>Food</NavigationMenuTrigger>
             <NavigationMenuContent>
               <div className="grid gap-2">
                 <NavigationMenuLink href="#navigation-menu">
-                  Contact
+                  Koshary
                 </NavigationMenuLink>
                 <NavigationMenuLink href="#navigation-menu">
-                  Status
+                  Fiteer
                 </NavigationMenuLink>
               </div>
             </NavigationMenuContent>
@@ -388,7 +388,7 @@ const navigationMenuAlternatives: DocAlternative[] = [
             <NavigationMenuContent>
               <div className="grid gap-2">
                 <NavigationMenuLink href="#navigation-menu">
-                  Anything
+                  Friday market
                 </NavigationMenuLink>
               </div>
             </NavigationMenuContent>
@@ -412,24 +412,24 @@ const navigationMenuAlternatives: DocAlternative[] = [
         <NavigationMenu dir="rtl">
           <NavigationMenuList>
             <NavigationMenuItem>
-              <NavigationMenuTrigger>المنتج</NavigationMenuTrigger>
+              <NavigationMenuTrigger>الأماكن</NavigationMenuTrigger>
               <NavigationMenuContent dir="rtl">
                 <div className="grid gap-2">
                   <NavigationMenuLink href="#navigation-menu">
-                    المكونات
+                    جامعة بنها
                   </NavigationMenuLink>
                   <NavigationMenuLink href="#navigation-menu">
-                    الرموز التصميمية
+                    آثار تل أتريب
                   </NavigationMenuLink>
                   <NavigationMenuLink href="#navigation-menu">
-                    الأنماط
+                    كورنيش النيل
                   </NavigationMenuLink>
                 </div>
               </NavigationMenuContent>
             </NavigationMenuItem>
             <NavigationMenuItem>
               <NavigationMenuLink href="#navigation-menu">
-                الأسعار
+                القطارات
               </NavigationMenuLink>
             </NavigationMenuItem>
           </NavigationMenuList>

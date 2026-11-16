@@ -13,16 +13,16 @@ import {
 import { Case, Log, useLog } from "./lab-kit"
 
 const taskLabels = [
-  "Scaffold the project structure",
-  "Build the component registry",
-  "Implement entitlement gating",
-  "Wire up Stripe checkout",
-  "Polish the landing page",
-  "Write the release notes",
-  "Tag the release",
-  "Notify the team",
-  "Archive the old branch",
-  "Celebrate",
+  "Book the bus to Al-Qanater",
+  "Confirm the team headcount",
+  "Order fesikh and colored eggs",
+  "Collect EGP 350 per person",
+  "Share the pickup point",
+  "Pack mats and umbrellas",
+  "Leave Banha at 8:00",
+  "Lunch by the Nile",
+  "Share the group photo",
+  "Head home",
   "Rest",
 ]
 

@@ -82,7 +82,6 @@
   ],
   "tokens": [
     "--bh-bg-raised",
-    "--bh-border-focus",
     "--bh-border-subtle",
     "--bh-catalog-file-grid-max",
     "--bh-catalog-file-grid-min",
@@ -90,7 +89,6 @@
     "--bh-catalog-file-preview-min",
     "--bh-content-default",
     "--bh-content-subtle",
-    "--bh-focus-ring-width",
     "--bh-font-family",
     "--bh-font-weight-regular",
     "--bh-radius-lg-8",

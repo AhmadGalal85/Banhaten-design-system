@@ -28,14 +28,14 @@ export function RevenueWidget() {
 
   return (
     <WidgetCard label="Revenue overview">
-      <WidgetHeader icon={<ChartNoAxesCombinedIcon aria-hidden="true" />} title="Revenue overview" subtitle="Your business, at a glance" />
+      <WidgetHeader icon={<ChartNoAxesCombinedIcon aria-hidden="true" />} title="Revenue overview" subtitle="Farid Nada Pharmacy · Atrib" />
       <div className="bh-widget__body">
         <div className="bh-widget__row"><span className="bh-widget__label">Total revenue</span><WidgetSwitch label="Revenue period" options={periods} value={period} onChange={setPeriod} /></div>
         <div className="bh-widget__hero" aria-live="polite">
           <strong className="bh-widget__number" dir="ltr">{formatMoney(total)}</strong>
           <div className="bh-widget__trend"><Badge badgeStyle="light" color="neutral" type="leading-icon"><ArrowUpRightIcon aria-hidden="true" />{change}%</Badge><span className="bh-widget__muted">vs. previous month</span></div>
         </div>
-        <div className="bh-widget__legend"><span><i />{isCurrent ? "August" : "July"}</span><span><i className="bh-widget__legend-previous" />{isCurrent ? "July" : "June"}</span><span className="bh-widget__muted">USD</span></div>
+        <div className="bh-widget__legend"><span><i />{isCurrent ? "August" : "July"}</span><span><i className="bh-widget__legend-previous" />{isCurrent ? "July" : "June"}</span><span className="bh-widget__muted">EGP</span></div>
         <ChartContainer className="bh-widget__chart" aria-label={`${period}: ${formatMoney(total)}, compared with ${formatMoney(baseline)}`} config={{ revenue: { color: "var(--bh-content-accent-blue-default)" }, previous: { color: "var(--bh-content-muted)" } }}>
           <BarChart data={points} barGap={chartSpace.gap} margin={{ top: chartSpace.inset, right: chartSpace.none, bottom: chartSpace.none, left: chartSpace.none }} accessibilityLayer>
             <CartesianGrid vertical={false} strokeDasharray="var(--bh-space-xs-4) var(--bh-space-xs-4)" />
@@ -46,7 +46,7 @@ export function RevenueWidget() {
             <Bar dataKey="revenue" name="Revenue" fill="var(--color-revenue)" radius={chartSpace.none} maxBarSize={chartSpace.bar} isAnimationActive={false} />
           </BarChart>
         </ChartContainer>
-        <WidgetStats items={[{ label: "Previous month", value: formatMoney(baseline) }, { label: "Monthly target", value: "$200,000" }, { label: "Target reached", value: `${Math.round(total / 200000 * 100)}%` }]} />
+        <WidgetStats items={[{ label: "Previous month", value: formatMoney(baseline) }, { label: "Monthly target", value: "EGP 200,000" }, { label: "Target reached", value: `${Math.round(total / 200000 * 100)}%` }]} />
         <div id={detailsId} hidden={!expanded} className="bh-widget__insight"><ChartNoAxesCombinedIcon aria-hidden="true" /><p><strong>{formatMoney(total - baseline)} more revenue.</strong> You’re {formatMoney(200000 - total)} away from your monthly target.</p></div>
       </div>
       <WidgetFooter action={expanded ? "Close insights" : "Revenue insights"} controls={detailsId} expanded={expanded} onAction={() => setExpanded(!expanded)}>Monthly performance</WidgetFooter>

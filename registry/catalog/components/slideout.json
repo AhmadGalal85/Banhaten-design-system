@@ -119,6 +119,8 @@
     "--bh-text-heading-sm-medium-line-height",
     "--bh-text-heading-xs-medium-font-size",
     "--bh-text-heading-xs-medium-line-height",
-    "--elevation-component-default"
+    "--elevation-component-default",
+    "--elevation-component-focus-ring",
+    "--elevation-component-focus-stroke"
   ]
 }

@@ -4,7 +4,7 @@ export function ProgressSliderDemo() {
   return (
     <div className="grid gap-[var(--bh-space-5xl-24)]">
       <ProgressSlider
-        aria-label="Investment amount"
+        aria-label="Eid savings"
         defaultValue={28}
         showTicks
         size="lg"

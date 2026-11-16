@@ -6,6 +6,7 @@ import {
   type BreadcrumbStyle,
 } from "@/banban-components/Breadcrumbs"
 
+import { castPortrait } from "../../lib/portraits"
 import {
   ComponentDocPage,
   type DocAlternative,
@@ -13,25 +14,25 @@ import {
 
 const breadcrumbItems: BreadcrumbItem[] = [
   { label: "Home", href: "#", icon: <BreadcrumbHomeIcon /> },
-  { label: "Design system", href: "#", icon: <BreadcrumbFolderIcon /> },
-  { label: "Components", href: "#" },
-  { label: "Playground", current: true },
+  { label: "Projects", href: "#", icon: <BreadcrumbFolderIcon /> },
+  { label: "Atrib Clinics app", href: "#" },
+  { label: "Booking flow", current: true },
 ]
 
 const longBreadcrumbItems: BreadcrumbItem[] = [
   { label: "Home", href: "#", icon: <BreadcrumbHomeIcon /> },
-  { label: "Workspace", href: "#", icon: <BreadcrumbFolderIcon /> },
-  { label: "Design System", href: "#" },
-  { label: "Components", href: "#" },
-  { label: "Navigation", href: "#" },
-  { label: "Breadcrumbs", current: true },
+  { label: "Atrib Labs", href: "#", icon: <BreadcrumbFolderIcon /> },
+  { label: "Finance", href: "#" },
+  { label: "Payroll", href: "#" },
+  { label: "Banha office", href: "#" },
+  { label: "November payroll", current: true },
 ]
 
 const rtlBreadcrumbItems: BreadcrumbItem[] = [
   { label: "الرئيسية", href: "#", icon: <BreadcrumbHomeIcon /> },
-  { label: "النظام", href: "#", icon: <BreadcrumbFolderIcon /> },
+  { label: "الموظفون", href: "#", icon: <BreadcrumbFolderIcon /> },
   {
-    label: "Maximiliano Alessandro Fernández de la Vega y Santibáñez",
+    label: "Wesam Tarek Abdelrahman Abdelaziz El-Sayed Abdelghany",
     current: true,
   },
 ]
@@ -39,14 +40,14 @@ const rtlBreadcrumbItems: BreadcrumbItem[] = [
 /** Label-only trails keep the measured `ol` box free of nested icon boxes. */
 const anatomyItems: BreadcrumbItem[] = [
   { label: "Home", href: "#" },
-  { label: "Components", href: "#" },
-  { label: "Badge", current: true },
+  { label: "Projects", href: "#" },
+  { label: "Atrib Clinics app", current: true },
 ]
 
 const anatomyRtlItems: BreadcrumbItem[] = [
   { label: "الرئيسية", href: "#" },
-  { label: "المكونات", href: "#" },
-  { label: "الشارة", current: true },
+  { label: "المشاريع", href: "#" },
+  { label: "عيادات أتريب", current: true },
 ]
 
 const baseCode = `import {
@@ -58,9 +59,9 @@ const baseCode = `import {
 
 const items: BreadcrumbItem[] = [
   { label: "Home", href: "#", icon: <BreadcrumbHomeIcon /> },
-  { label: "Design system", href: "#", icon: <BreadcrumbFolderIcon /> },
-  { label: "Components", href: "#" },
-  { label: "Playground", current: true },
+  { label: "Projects", href: "#", icon: <BreadcrumbFolderIcon /> },
+  { label: "Atrib Clinics app", href: "#" },
+  { label: "Booking flow", current: true },
 ]
 
 export function BreadcrumbsBase() {
@@ -94,15 +95,15 @@ const stylesCode = `<div className="grid gap-4">
 </div>`
 
 const sizeItems: BreadcrumbItem[] = [
-  { label: "Recruiting", href: "#" },
-  { label: "Requisitions", href: "#" },
-  { label: "REQ-12525", current: true },
+  { label: "Banha hub", href: "#" },
+  { label: "Shipments", href: "#" },
+  { label: "NS-2071", current: true },
 ]
 
 const sizesCode = `const items: BreadcrumbItem[] = [
-  { label: "Recruiting", href: "#" },
-  { label: "Requisitions", href: "#" },
-  { label: "REQ-12525", current: true },
+  { label: "Banha hub", href: "#" },
+  { label: "Shipments", href: "#" },
+  { label: "NS-2071", current: true },
 ]
 
 <div className="grid gap-4">
@@ -142,9 +143,9 @@ const overflowCode = `<div className="grid gap-4">
 
 const rtlCode = `const rtlItems: BreadcrumbItem[] = [
   { label: "الرئيسية", href: "#", icon: <BreadcrumbHomeIcon /> },
-  { label: "النظام", href: "#", icon: <BreadcrumbFolderIcon /> },
+  { label: "الموظفون", href: "#", icon: <BreadcrumbFolderIcon /> },
   {
-    label: "Maximiliano Alessandro Fernández de la Vega y Santibáñez",
+    label: "Wesam Tarek Abdelrahman Abdelaziz El-Sayed Abdelghany",
     current: true,
   },
 ]
@@ -325,7 +326,7 @@ const breadcrumbsAlternatives: DocAlternative[] = [
   aria-label="Breadcrumb"
   items={[
     { label: "People", href: "#" },
-    { label: "Sara Ahmed", href: "#", avatar: <img alt="" src={saraAvatar} /> },
+    { label: "Menna Hassan", href: "#", avatar: <img alt="" src={mennaAvatar} /> },
     { label: "Profile", current: true },
   ]}
 />`,
@@ -335,14 +336,9 @@ const breadcrumbsAlternatives: DocAlternative[] = [
         items={[
           { label: "People", href: "#" },
           {
-            label: "Sara Ahmed",
+            label: "Menna Hassan",
             href: "#",
-            avatar: (
-              <svg aria-hidden="true" viewBox="0 0 20 20">
-                <rect fill="var(--bh-bg-brand-subtle)" height="20" width="20" />
-                <text dominantBaseline="central" fill="var(--bh-content-brand-default)" fontSize="9" fontWeight="600" textAnchor="middle" x="10" y="10">SA</text>
-              </svg>
-            ),
+            avatar: <img alt="" src={castPortrait("Menna Hassan")} />,
           },
           { label: "Profile", current: true },
         ]}

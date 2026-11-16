@@ -58,7 +58,7 @@
 }
 
 .ds-timeline--horizontal:focus-visible {
-  box-shadow: var(--elevation-component-focus-ring);
+  box-shadow: var(--elevation-component-focus-stroke);
 }
 
 .ds-timeline:dir(rtl),

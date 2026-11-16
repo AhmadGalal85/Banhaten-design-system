@@ -51,16 +51,6 @@
       "value": "#FFFFFF",
       "alias": "colors/brand/color-on-brand-light"
     },
-    "content/on-success": {
-      "type": "color",
-      "value": "#FFFFFF",
-      "alias": "base/white"
-    },
-    "content/on-warning": {
-      "type": "color",
-      "value": "#FFFFFF",
-      "alias": "base/white"
-    },
     "content/on-neutral": {
       "type": "color",
       "value": "#FFFFFF",

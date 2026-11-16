@@ -20,7 +20,18 @@ import {
 } from "@/components/ui/menu"
 import { arabicPaginationMessages, Pagination } from "@/components/ui/pagination"
 
+import { portraits } from "../../../lib/portraits"
 import type { DemoDirection } from "../types"
+
+// One portrait per member id, so a person looks the same in both directions.
+const memberPortraits: Record<string, string> = {
+  "1": portraits[1],
+  "2": portraits[0],
+  "3": portraits[3],
+  "4": portraits[2],
+  "5": portraits[5],
+  "6": portraits[4],
+}
 
 type Role = "owner" | "admin" | "editor" | "viewer"
 type Status = "active" | "invited" | "suspended"
@@ -39,12 +50,12 @@ const copy = {
     columns: { actions: "Actions", member: "Member", role: "Role", status: "Status" },
     edit: "Edit role",
     members: [
-      { email: "sara.whitfield@banhaten.com", id: "1", name: "Sara Whitfield", role: "owner", status: "active" },
-      { email: "omar.haddad@banhaten.com", id: "2", name: "Omar Haddad", role: "admin", status: "active" },
-      { email: "lina.petrov@banhaten.com", id: "3", name: "Lina Petrov", role: "editor", status: "active" },
-      { email: "daniel.okafor@banhaten.com", id: "4", name: "Daniel Okafor", role: "editor", status: "invited" },
-      { email: "mei.tanaka@banhaten.com", id: "5", name: "Mei Tanaka", role: "viewer", status: "active" },
-      { email: "ravi.menon@banhaten.com", id: "6", name: "Ravi Menon", role: "viewer", status: "suspended" },
+      { email: "menna@banhaten.com", id: "1", name: "Menna Hassan", role: "owner", status: "active" },
+      { email: "ahmed@ahmedgalal.com", id: "2", name: "Ahmed Galal", role: "admin", status: "active" },
+      { email: "laila@banhaten.com", id: "3", name: "Laila Mansour", role: "editor", status: "active" },
+      { email: "malek@banhaten.com", id: "4", name: "Malek Adel", role: "editor", status: "invited" },
+      { email: "salma@banhaten.com", id: "5", name: "Salma Nabil", role: "viewer", status: "active" },
+      { email: "wesam@banhaten.com", id: "6", name: "Wesam Tarek", role: "viewer", status: "suspended" },
     ],
     pagination: "Team members pagination",
     range: (page: number) => `Showing ${(page - 1) * 6 + 1} to ${page * 6} of 24 members`,
@@ -58,12 +69,12 @@ const copy = {
     columns: { actions: "الإجراءات", member: "العضو", role: "الدور", status: "الحالة" },
     edit: "تعديل الدور",
     members: [
-      { email: "sara.whitfield@banhaten.com", id: "1", name: "سارة الشمري", role: "owner", status: "active" },
-      { email: "omar.haddad@banhaten.com", id: "2", name: "عمر حداد", role: "admin", status: "active" },
-      { email: "lina.petrov@banhaten.com", id: "3", name: "لينا الخطيب", role: "editor", status: "active" },
-      { email: "daniel.okafor@banhaten.com", id: "4", name: "داود العلي", role: "editor", status: "invited" },
-      { email: "mei.tanaka@banhaten.com", id: "5", name: "مي الحربي", role: "viewer", status: "active" },
-      { email: "ravi.menon@banhaten.com", id: "6", name: "رامي منصور", role: "viewer", status: "suspended" },
+      { email: "menna@banhaten.com", id: "1", name: "منة حسن", role: "owner", status: "active" },
+      { email: "ahmed@ahmedgalal.com", id: "2", name: "أحمد جلال", role: "admin", status: "active" },
+      { email: "laila@banhaten.com", id: "3", name: "ليلى منصور", role: "editor", status: "active" },
+      { email: "malek@banhaten.com", id: "4", name: "مالك عادل", role: "editor", status: "invited" },
+      { email: "salma@banhaten.com", id: "5", name: "سلمى نبيل", role: "viewer", status: "active" },
+      { email: "wesam@banhaten.com", id: "6", name: "وسام طارق", role: "viewer", status: "suspended" },
     ],
     pagination: "ترقيم صفحات أعضاء الفريق",
     range: (page: number) => `عرض ${(page - 1) * 6 + 1} إلى ${page * 6} من 24 عضواً`,
@@ -83,7 +94,12 @@ export function Demo({ direction }: { direction: DemoDirection }) {
     {
       id: "member",
       header: text.columns.member,
-      item: (row) => ({ type: "avatarText", caption: row.email, name: row.name }),
+      item: (row) => ({
+        type: "avatarText",
+        caption: row.email,
+        name: row.name,
+        src: memberPortraits[row.id],
+      }),
       minWidth: 240,
       width: 300,
     },

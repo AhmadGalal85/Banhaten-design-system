@@ -30,12 +30,12 @@ Generated from `recommendedFor` and `avoidWhen` in the component's registry cont
 
 ```tsx
 <PageHeader
-  title="Section Tile"
-  metaInfo="Meta info"
-  description="Section description"
-  breadcrumbs={[{ label: "Home" }, { label: "Home" }]}
-  actions={[{ label: "Button" }, { label: "Button" }]}
-  tabs={{ items: ["Tab item", "Tab item", "Tab item"] }}
+  title="Team members"
+  metaInfo="Updated today at 09:30"
+  description="24 people at our studio on Farid Nada Street, Banha."
+  breadcrumbs={[{ label: "Atrib Labs" }, { label: "People" }]}
+  actions={[{ label: "Export" }, { label: "Invite people" }]}
+  tabs={{ items: ["All", "Design", "Engineering"] }}
 />
 ```
 
@@ -67,11 +67,11 @@ When a page needs a primary action, pass your own nodes instead of action data. 
 ```tsx
 <PageHeader
   size="comfortable"
-  title="Requisitions"
-  description="Track headcount requests, budget checks, and approval ownership."
+  title="Leave requests"
+  description="Track leave requests, balances, and who approves each one."
   actions={<>
-    <Button variant="outline">Budgets</Button>
-    <Button>Create request</Button>
+    <Button variant="outline">Balances</Button>
+    <Button>New request</Button>
   </>}
 />
 ```
@@ -193,5 +193,5 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 | `modes` | `breadcrumbs`, `metadata`, `description`, `actions`, `tabs` |
 | `sizes` | `default`, `comfortable` |
 | `states` | `default`, `without-icon`, `without-actions`, `without-tabs` |
-| `tokens` | `--bh-button-label-padding-x`, `--bh-content-brand-default`, `--bh-content-default`, `--bh-content-muted`, `--bh-content-subtle`, `--bh-focus-ring-width`, `--bh-font-family`, `--bh-icon-stroke-190`, `--bh-page-header-comfortable-action-min-width`, `--bh-page-header-comfortable-primary-action-min-width`, `--bh-space-2xl-14`, `--bh-space-3xl-16`, `--bh-space-4xl-20`, `--bh-space-5xl-24`, `--bh-space-7xl-40`, `--bh-space-lg-10`, `--bh-space-md-8`, `--bh-space-xl-12`, `--bh-space-xs-4`, `--bh-space-xxs-2`, `--bh-text-body-2xs-regular-font-size`, `--bh-text-body-2xs-regular-font-weight`, `--bh-text-body-2xs-regular-line-height`, `--bh-text-body-md-regular-font-size`, `--bh-text-body-md-regular-font-weight`, `--bh-text-body-md-regular-letter-spacing`, `--bh-text-body-md-regular-line-height`, `--bh-text-body-sm-medium-font-size`, `--bh-text-body-sm-medium-font-weight`, `--bh-text-body-sm-medium-line-height`, `--bh-text-heading-md-semibold-font-size`, `--bh-text-heading-md-semibold-font-weight`, `--bh-text-heading-md-semibold-line-height` |
+| `tokens` | `--bh-button-label-padding-x`, `--bh-content-brand-default`, `--bh-content-default`, `--bh-content-muted`, `--bh-content-subtle`, `--bh-font-family`, `--bh-icon-stroke-190`, `--bh-page-header-comfortable-action-min-width`, `--bh-page-header-comfortable-primary-action-min-width`, `--bh-radius-sm-4`, `--bh-space-2xl-14`, `--bh-space-3xl-16`, `--bh-space-4xl-20`, `--bh-space-5xl-24`, `--bh-space-7xl-40`, `--bh-space-lg-10`, `--bh-space-md-8`, `--bh-space-xl-12`, `--bh-space-xs-4`, `--bh-space-xxs-2`, `--bh-text-body-2xs-regular-font-size`, `--bh-text-body-2xs-regular-font-weight`, `--bh-text-body-2xs-regular-line-height`, `--bh-text-body-md-regular-font-size`, `--bh-text-body-md-regular-font-weight`, `--bh-text-body-md-regular-letter-spacing`, `--bh-text-body-md-regular-line-height`, `--bh-text-body-sm-medium-font-size`, `--bh-text-body-sm-medium-font-weight`, `--bh-text-body-sm-medium-line-height`, `--bh-text-heading-md-semibold-font-size`, `--bh-text-heading-md-semibold-font-weight`, `--bh-text-heading-md-semibold-line-height`, `--elevation-component-focus-outline` |
 <!-- registry-contract:end -->

@@ -48,8 +48,8 @@ const directionsCode = `<div className="flex h-[var(--bh-space-15xl-224)] items-
 const contentCode = `import { CatalogContentDivider } from "@/components/ui/expanded/CatalogDivider"
 
 <div className="grid gap-6">
-  <CatalogContentDivider label="Text" />
-  <CatalogContentDivider actionLabel="Button" onAction={() => undefined} />
+  <CatalogContentDivider label="Older messages" />
+  <CatalogContentDivider actionLabel="Load more" onAction={() => undefined} />
 </div>`
 
 const decorativeCode = `<div className="grid gap-4">
@@ -62,14 +62,14 @@ const decorativeCode = `<div className="grid gap-4">
 
 const compositionCode = `<div className="grid gap-5">
   <div className="grid gap-2">
-    <p className="text-sm font-medium">Account</p>
-    <p className="text-sm text-muted-foreground">Profile, email, and password.</p>
+    <p className="text-sm font-medium">Atrib Labs</p>
+    <p className="text-sm text-muted-foreground">Team workspace in Banha.</p>
   </div>
   <Divider />
   <div className="flex items-stretch gap-6">
     <div className="grid gap-1">
       <p className="text-sm font-medium">Members</p>
-      <p className="text-sm text-muted-foreground">12 active</p>
+      <p className="text-sm text-muted-foreground">24 active</p>
     </div>
     <Divider direction="vertical" type="dotted" />
     <div className="grid gap-1">
@@ -81,7 +81,7 @@ const compositionCode = `<div className="grid gap-5">
 
 const rtlCode = `<div dir="rtl" className="grid gap-6">
   <Divider dir="rtl" type="dotted" />
-  <CatalogContentDivider borderStyle="dotted" dir="rtl" label="نص" />
+  <CatalogContentDivider borderStyle="dotted" dir="rtl" label="رسائل أقدم" />
   <CatalogContentDivider
     actionLabel="عرض المزيد"
     dir="rtl"
@@ -218,10 +218,10 @@ const dividerAlternatives: DocAlternative[] = [
     children: (
       <div className="grid w-full gap-4 xl:grid-cols-2">
         <ContentDividerCard title="Text">
-          <CatalogContentDivider label="Text" />
+          <CatalogContentDivider label="Older messages" />
         </ContentDividerCard>
         <ContentDividerCard title="Button">
-          <CatalogContentDivider actionLabel="Button" onAction={() => undefined} />
+          <CatalogContentDivider actionLabel="Load more" onAction={() => undefined} />
         </ContentDividerCard>
       </div>
     ),
@@ -260,16 +260,16 @@ const dividerAlternatives: DocAlternative[] = [
     children: (
       <div className="grid w-full max-w-[var(--bh-space-15xl-224)] gap-5">
         <div className="grid gap-2">
-          <p className="text-sm font-medium">Account</p>
+          <p className="text-sm font-medium">Atrib Labs</p>
           <p className="text-sm text-muted-foreground">
-            Profile, email, and password.
+            Team workspace in Banha.
           </p>
         </div>
         <Divider data-audit-divider />
         <div className="flex items-stretch gap-6">
           <div className="grid gap-1">
             <p className="text-sm font-medium">Members</p>
-            <p className="text-sm text-muted-foreground">12 active</p>
+            <p className="text-sm text-muted-foreground">24 active</p>
           </div>
           <Divider data-audit-divider direction="vertical" type="dotted" />
           <div className="grid gap-1">
@@ -290,7 +290,7 @@ const dividerAlternatives: DocAlternative[] = [
       <div dir="rtl" className="grid w-full gap-6">
         <Divider data-audit-divider dir="rtl" type="dotted" />
         <ContentDividerCard title="نص منقّط">
-          <CatalogContentDivider borderStyle="dotted" dir="rtl" label="نص" />
+          <CatalogContentDivider borderStyle="dotted" dir="rtl" label="رسائل أقدم" />
         </ContentDividerCard>
         <ContentDividerCard title="زر">
           <CatalogContentDivider

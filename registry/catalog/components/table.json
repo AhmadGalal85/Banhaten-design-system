@@ -209,7 +209,6 @@
     "--bh-control-default",
     "--bh-duration-fast",
     "--bh-easing-standard",
-    "--bh-focus-ring-width",
     "--bh-font-family",
     "--bh-font-weight-medium",
     "--bh-font-weight-regular",
@@ -283,6 +282,7 @@
     "--bh-text-body-sm-regular-font-weight",
     "--bh-text-body-sm-regular-letter-spacing",
     "--bh-text-body-sm-regular-line-height",
+    "--elevation-component-focus-outline",
     "--elevation-component-focus-ring"
   ]
 }

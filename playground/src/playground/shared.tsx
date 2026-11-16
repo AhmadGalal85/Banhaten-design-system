@@ -6,25 +6,30 @@ import { shadowSpecs } from "../button-spec"
 export type Direction = "ltr" | "rtl"
 
 export function ComponentPageHeader({
+  actions,
   title,
   description,
-  meta,
 }: {
+  /** Optional controls beside the title, such as the Copy page button. */
+  actions?: React.ReactNode
   title: string
-  description: string
-  /** Optional row above the title, such as lifecycle badges. */
-  meta?: React.ReactNode
+  /** Component pages leave it out; the title says enough. */
+  description?: string
 }) {
   return (
-    <div className="mb-10 border-b border-border pb-8">
+    <div className="mb-8">
       <div className="min-w-0">
-        {meta && <div className="mb-4">{meta}</div>}
-        <h1 className="text-3xl font-semibold tracking-normal md:text-4xl">
-          {title}
-        </h1>
-        <p dir="auto" className="mt-3 max-w-3xl text-base leading-7 text-muted-foreground">
-          {description}
-        </p>
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
+          <h1 className="min-w-0 text-3xl font-semibold tracking-normal md:text-4xl">
+            {title}
+          </h1>
+          {actions && <div className="shrink-0">{actions}</div>}
+        </div>
+        {description && (
+          <p dir="auto" className="mt-3 max-w-3xl text-base leading-7 text-muted-foreground">
+            {description}
+          </p>
+        )}
       </div>
     </div>
   )
@@ -36,15 +41,17 @@ export function SectionHeader({
   id,
 }: {
   title: string
-  description: string
+  description?: string
   id?: string
 }) {
   return (
     <div className="max-w-3xl">
       <h2 className="text-2xl font-semibold tracking-normal" id={id}>{title}</h2>
-      <p dir="auto" className="mt-1 text-sm leading-6 text-muted-foreground">
-        {description}
-      </p>
+      {description && (
+        <p dir="auto" className="mt-1 text-sm leading-6 text-muted-foreground">
+          {description}
+        </p>
+      )}
     </div>
   )
 }

@@ -23,7 +23,7 @@ const copy = {
     remember: "Remember me for 30 days",
     show: "Show",
     signIn: "Sign in",
-    subtitle: "Welcome back. Enter your details to open your workspace.",
+    subtitle: "Welcome back. Enter your details to open Atrib Labs.",
     title: "Sign in to Banhaten",
   },
   rtl: {
@@ -35,7 +35,7 @@ const copy = {
     remember: "تذكرني لمدة 30 يوماً",
     show: "إظهار",
     signIn: "تسجيل الدخول",
-    subtitle: "مرحباً بعودتك. أدخل بياناتك لفتح مساحة العمل.",
+    subtitle: "مرحباً بعودتك. أدخل بياناتك لفتح مساحة أتريب لابز.",
     title: "تسجيل الدخول إلى بنهاتن",
   },
 } as const
@@ -66,7 +66,7 @@ export function Demo({ direction }: { direction: DemoDirection }) {
         <Input
           autoComplete="email"
           className="w-full"
-          defaultValue="sara.whitfield@banhaten.com"
+          defaultValue="menna@banhaten.com"
           dir="ltr"
           isRequired
           label={text.emailLabel}

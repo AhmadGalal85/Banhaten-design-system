@@ -26,7 +26,7 @@ Generated from `recommendedFor` and `avoidWhen` in the component's registry cont
 
 ```tsx
 <NativeSelect
-  label="Workspace"
+  label="Department"
   options={[
     { label: "Design", value: "design" },
     { label: "Engineering", value: "engineering" },

@@ -19,7 +19,7 @@ import {
   XAxis,
 } from "recharts"
 
-import { Avatar, AvatarFallback, AvatarGroup } from "@/components/ui/avatar"
+import { Avatar, AvatarFallback, AvatarGroup, AvatarImage } from "@/components/ui/avatar"
 import { Badge, type BadgeColor } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { CardSurface } from "@/components/ui/card"
@@ -33,6 +33,7 @@ import { Progress } from "@/components/ui/progress"
 import { Toggle } from "@/components/ui/toggle"
 import { cn } from "@/lib/utils"
 
+import { cast } from "../../lib/portraits"
 import type { TemplateDefinition } from "./catalog"
 
 const chartData = [
@@ -45,7 +46,11 @@ const chartData = [
   { name: "7", primary: 72, secondary: 68 },
 ]
 
-const initials = ["AN", "LM", "SR", "MK"]
+// Unnamed avatars show the first four cast members, each with their own initials.
+const people = cast.slice(0, 4).map((person) => ({
+  initials: person.name.split(" ").map((part) => part[0]).join(""),
+  portrait: person.portrait,
+}))
 
 export function TemplateCanvasFrame({
   children,
@@ -231,7 +236,8 @@ export function TemplateList({
           >
             {withAvatars ? (
               <Avatar size="sm">
-                <AvatarFallback size="sm">{initials[index % initials.length]}</AvatarFallback>
+                <AvatarImage alt="" src={people[index % people.length].portrait} />
+                <AvatarFallback size="sm">{people[index % people.length].initials}</AvatarFallback>
               </Avatar>
             ) : numbered ? (
               <Badge number={index + 1} showNumber />
@@ -339,9 +345,10 @@ export function ToggleList({ items }: { items: readonly string[] }) {
 export function PeopleRow({ count = 4 }: { count?: number }) {
   return (
     <AvatarGroup aria-label={`${count} collaborators`}>
-      {initials.slice(0, count).map((initial) => (
-        <Avatar key={initial} size="sm">
-          <AvatarFallback size="sm">{initial}</AvatarFallback>
+      {people.slice(0, count).map((person) => (
+        <Avatar key={person.initials} size="sm">
+          <AvatarImage alt="" src={person.portrait} />
+          <AvatarFallback size="sm">{person.initials}</AvatarFallback>
         </Avatar>
       ))}
     </AvatarGroup>

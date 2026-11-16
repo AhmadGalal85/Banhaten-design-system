@@ -28,7 +28,7 @@ Generated from `recommendedFor` and `avoidWhen` in the component's registry cont
 ```tsx
 <HoverCard>
   <HoverCardTrigger>Workspace profile</HoverCardTrigger>
-  <HoverCardContent>Preview content</HoverCardContent>
+  <HoverCardContent>Atrib Labs, Banha</HoverCardContent>
 </HoverCard>
 ```
 

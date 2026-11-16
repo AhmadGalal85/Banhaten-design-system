@@ -6,32 +6,32 @@ import {
 const uploadFiles: FileUploadFile[] = [
   {
     id: "uploaded",
-    name: "file-name.pdf",
-    sizeLabel: "32mb",
+    name: "Clinic brief.pdf",
+    sizeLabel: "2.4 MB",
     status: "uploaded",
-    versionLabel: "v1.2.2",
+    versionLabel: "v3",
   },
   {
     id: "uploading",
-    name: "file-name.pdf",
-    sizeLabel: "32mb",
+    name: "Floor plan.pdf",
+    sizeLabel: "5.6 MB",
     status: "uploading",
-    versionLabel: "v1.2.2",
+    versionLabel: "v1",
   },
   {
     id: "progress",
-    name: "file-name.pdf",
+    name: "Clinic photo.jpg",
     progress: 40,
-    sizeLabel: "32 KB",
+    sizeLabel: "3.2 MB",
     status: "uploading-progress",
   },
   {
     errorLabel: "Upload failed",
     id: "error",
-    name: "file-name.pdf",
-    sizeLabel: "32mb",
+    name: "Price list.pdf",
+    sizeLabel: "860 KB",
     status: "error",
-    versionLabel: "v1.2.2",
+    versionLabel: "v4",
   },
 ]
 

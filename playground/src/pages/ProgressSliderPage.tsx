@@ -77,8 +77,8 @@ const ticksCode = `<div className="grid gap-4 md:grid-cols-2">
 
 const rangeCode = `<div className="grid gap-4 md:grid-cols-2">
   <ProgressSlider
-    aria-label="Investment amount"
-    ariaValueText={(value) => \`\${value} thousand\`}
+    aria-label="Eid savings"
+    ariaValueText={(value) => \`\${value} thousand pounds\`}
     defaultValue={4}
     max={10}
     min={0}
@@ -104,7 +104,7 @@ const directionCode = `<div className="grid gap-4 md:grid-cols-2">
     <ProgressSlider aria-label="RTL progress slider" defaultValue={42} showTicks />
   </div>
   <div dir="rtl">
-    <ProgressSlider aria-label="نسبة الادخار" defaultValue={68} showTicks tone="success" />
+    <ProgressSlider aria-label="ادخار العيد" defaultValue={68} showTicks tone="success" />
   </div>
   <div dir="rtl">
     <ProgressSlider
@@ -321,8 +321,8 @@ const progressSliderAlternatives: DocAlternative[] = [
       <div className="grid gap-4 md:grid-cols-2">
         <PreviewCard label="Stepped range" meta="min 0 / max 10 / step 1">
           <ProgressSlider
-            aria-label="Investment amount"
-            ariaValueText={(value) => `${value} thousand`}
+            aria-label="Eid savings"
+            ariaValueText={(value) => `${value} thousand pounds`}
             defaultValue={4}
             max={10}
             min={0}
@@ -370,10 +370,10 @@ const progressSliderAlternatives: DocAlternative[] = [
             />
           </div>
         </PreviewCard>
-        <PreviewCard label="نسبة الادخار" meta="dir=rtl / success">
+        <PreviewCard label="ادخار العيد" meta="dir=rtl / success">
           <div dir="rtl">
             <ProgressSlider
-              aria-label="نسبة الادخار"
+              aria-label="ادخار العيد"
               defaultValue={68}
               showTicks
               tone="success"

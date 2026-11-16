@@ -1,10 +1,18 @@
 import { Timeline, type TimelineStep } from "@/components/ui/expanded/Timeline"
 
-const timelineSteps: TimelineStep[] = Array.from({ length: 6 }, (_, index) => ({
-  caption: "Caption",
-  date: "Mar 15. 2050",
+// A morning train from Banha to Ramses station in Cairo.
+const tripStops = [
+  { caption: "Coach 3, seat 42", date: "15 Nov 2026", label: "Ticket booked" },
+  { caption: "Left at 07:40", date: "16 Nov 2026", label: "Banha" },
+  { caption: "07:55, on time", date: "16 Nov 2026", label: "Toukh" },
+  { caption: "08:14, 2 min late", date: "16 Nov 2026", label: "Qalyub" },
+  { caption: "08:26, 2 min late", date: "16 Nov 2026", label: "Shubra El-Kheima" },
+  { caption: "Arrived at 08:37", date: "16 Nov 2026", label: "Ramses" },
+]
+
+const timelineSteps: TimelineStep[] = tripStops.map((stop, index) => ({
+  ...stop,
   id: `timeline-demo-${index}`,
-  label: "Label",
   state: "finished",
 }))
 

@@ -11,19 +11,19 @@ const fixtures: OverflowFixture[] = [
   {
     direction: "ltr",
     id: "full-ltr",
-    name: "Bills status",
+    name: "Shipment status",
     widthClass: "ds-tabs--full",
   },
   {
     direction: "ltr",
     id: "hug-ltr",
-    name: "Bills status content width",
+    name: "Shipment status content width",
     widthClass: "ds-tabs--hug",
   },
   {
     direction: "rtl",
     id: "full-rtl",
-    name: "حالات الفواتير",
+    name: "حالات الشحنات",
     widthClass: "ds-tabs--full",
   },
 ]

@@ -34,12 +34,12 @@ Generated from `recommendedFor` and `avoidWhen` in the component's registry cont
     <CommandEmpty>No results found.</CommandEmpty>
     <CommandGroup heading="Pages">
       <CommandItem
-        description="Name, photo, and contact details"
+        description="People & HR lead"
         icon={<UserIcon />}
         shortcut="⌘P"
-        value="profile"
+        value="laila-mansour"
       >
-        Profile
+        Laila Mansour
       </CommandItem>
     </CommandGroup>
   </CommandList>

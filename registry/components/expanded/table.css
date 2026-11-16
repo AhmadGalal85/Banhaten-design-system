@@ -151,7 +151,10 @@
   outline: none;
 }
 
+/* The wrap draws a real 1px border, so focus recolors it and adds the halo; an inset line would leave the
+   border showing as a gap between the two. */
 .ds-table-wrap:focus-visible {
+  border-color: var(--bh-border-focus);
   box-shadow: var(--elevation-component-focus-ring);
 }
 
@@ -370,8 +373,8 @@
 }
 
 .ds-table-checkbox input:focus-visible + span {
-  outline: var(--bh-focus-ring-width) solid var(--bh-border-focus);
-  outline-offset: var(--bh-space-xxs-2);
+  border-color: var(--bh-border-focus);
+  box-shadow: var(--elevation-component-focus-ring);
 }
 
 .ds-table-item-text,

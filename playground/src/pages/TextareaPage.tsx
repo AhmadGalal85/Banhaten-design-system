@@ -1,3 +1,4 @@
+import { castPortrait } from "../lib/portraits"
 import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
 import type { Direction } from "./shared/inspector"
 import { Textarea } from "@/components/ui/textarea"
@@ -6,55 +7,75 @@ import { textareaModes, textareaStates } from "./shared/specs"
 // Rendered through the shared shell, which appends RegistryComponentDocs
 // (installation, usage, composition, API reference, RTL, live variants).
 
-const textareaDemoTags = [{ label: "Label", removeLabel: "Remove tag" }]
-const textareaDemoRtlTags = [{ label: "ملصق", removeLabel: "إزالة وسم" }]
+// Tag chips carry a library portrait, the way Figma's Textarea tags do.
+const textareaDemoTags = [
+  { avatarSrc: castPortrait("Laila Mansour"), label: "Laila", removeLabel: "Remove Laila" },
+]
+const textareaDemoRtlTags = [
+  { avatarSrc: castPortrait("Laila Mansour"), label: "ليلى", removeLabel: "إزالة ليلى" },
+]
 
 const textareaDemoProps = {
   bodyText:
-    "Our advanced inference infrastructure provides extremely short response.",
-  errorMessage: "Error message",
-  label: "Label",
-  message: "This is a hint text",
+    "I’m off on 24 and 25 November for my exams at Banha University.",
+  errorMessage: "Max 60 characters.",
+  label: "Reason for leave",
+  message: "Shared with Laila Mansour.",
   optionalText: "(Optional)",
-  placeholder: "Type text here",
-  tagInputText: "Brando...",
+  placeholder: "Write a short note",
+  tagInputText: "Menna Ha...",
+}
+
+// Tags mode tells its own story, as in Figma: the people the note is shared with.
+const textareaTagDemoProps = {
+  ...textareaDemoProps,
+  errorMessage: "Pick someone from the list.",
+  label: "Share with",
+  message: "Add up to five people.",
 }
 
 const textareaRtlDemoProps = {
   bodyText:
-    "توفر بنيتنا التحتية المتقدمة للإستدلال أوقات استجابة قصيرة للغاية.",
-  errorMessage: "رسالة خطأ",
-  label: "ملصق",
-  message: "نص توضيحي",
-  optionalText: "(خياري)",
-  placeholder: "اكتب النص هنا",
-  tagInputText: "براندو...",
+    "سأكون في إجازة يومي 24 و25 نوفمبر لامتحاناتي في جامعة بنها.",
+  errorMessage: "الحد الأقصى 60 حرفًا.",
+  label: "سبب الإجازة",
+  message: "تراها ليلى منصور.",
+  optionalText: "(اختياري)",
+  placeholder: "اكتب ملاحظة قصيرة",
+  tagInputText: "منة حس...",
 }
 
-const tagsPlaceholder = "Add tags"
-const rtlTagsPlaceholder = "إضافة العلامات"
+const textareaRtlTagDemoProps = {
+  ...textareaRtlDemoProps,
+  errorMessage: "اختر شخصًا من القائمة.",
+  label: "مشاركة مع",
+  message: "أضف حتى خمسة أشخاص.",
+}
+
+const tagsPlaceholder = "Add a person"
+const rtlTagsPlaceholder = "أضف شخصًا"
 
 const baseCode = `import { Textarea } from "@/components/ui/textarea"
 
 export function TextareaBase() {
   return (
     <Textarea
-      label="Label"
-      message="This is a hint text"
-      placeholder="Type text here"
+      label="Reason for leave"
+      message="Shared with Laila Mansour."
+      placeholder="Write a short note"
     />
   )
 }`
 
 const demoPropsCode = `const demoProps = {
   bodyText:
-    "Our advanced inference infrastructure provides extremely short response.",
-  errorMessage: "Error message",
-  label: "Label",
-  message: "This is a hint text",
+    "I’m off on 24 and 25 November for my exams at Banha University.",
+  errorMessage: "Max 60 characters.",
+  label: "Reason for leave",
+  message: "Shared with Laila Mansour.",
   optionalText: "(Optional)",
-  placeholder: "Type text here",
-  tagInputText: "Brando...",
+  placeholder: "Write a short note",
+  tagInputText: "Menna Ha...",
 }`
 
 const statesCode = `${demoPropsCode}
@@ -65,26 +86,32 @@ const statesCode = `${demoPropsCode}
   <Textarea {...demoProps} state="disabled" />
 </div>`
 
-const tagsCode = `const demoTags = [{ label: "Label", removeLabel: "Remove tag" }]
+const tagsCode = `const demoTags = [{ avatarSrc: castPortrait("Laila Mansour"), label: "Laila", removeLabel: "Remove Laila" }]
+const tagProps = {
+  ...demoProps,
+  errorMessage: "Pick someone from the list.",
+  label: "Share with",
+  message: "Add up to five people.",
+}
 
 <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
   <Textarea
-    {...demoProps}
-    placeholder="Add tags"
+    {...tagProps}
+    placeholder="Add a person"
     state="placeholder"
     tags={demoTags}
     type="tags"
   />
   <Textarea
-    {...demoProps}
-    placeholder="Add tags"
+    {...tagProps}
+    placeholder="Add a person"
     state="filled"
     tags={demoTags}
     type="tags"
   />
   <Textarea
-    {...demoProps}
-    placeholder="Add tags"
+    {...tagProps}
+    placeholder="Add a person"
     state="disabled"
     tags={demoTags}
     type="tags"
@@ -95,17 +122,17 @@ const errorCode = `<div className="grid gap-5 sm:grid-cols-2">
   <Textarea {...demoProps} hasError state="placeholder" />
   <Textarea {...demoProps} hasError state="filled" />
   <Textarea
-    {...demoProps}
+    {...tagProps}
     hasError
-    placeholder="Add tags"
+    placeholder="Add a person"
     state="placeholder"
     tags={demoTags}
     type="tags"
   />
   <Textarea
-    {...demoProps}
+    {...tagProps}
     hasError
-    placeholder="Add tags"
+    placeholder="Add a person"
     state="filled"
     tags={demoTags}
     type="tags"
@@ -121,15 +148,21 @@ const labelCode = `<div className="grid gap-5 sm:grid-cols-2">
 
 const rtlCode = `const rtlProps = {
   bodyText:
-    "توفر بنيتنا التحتية المتقدمة للإستدلال أوقات استجابة قصيرة للغاية.",
-  errorMessage: "رسالة خطأ",
-  label: "ملصق",
-  message: "نص توضيحي",
-  optionalText: "(خياري)",
-  placeholder: "اكتب النص هنا",
-  tagInputText: "براندو...",
+    "سأكون في إجازة يومي 24 و25 نوفمبر لامتحاناتي في جامعة بنها.",
+  errorMessage: "الحد الأقصى 60 حرفًا.",
+  label: "سبب الإجازة",
+  message: "تراها ليلى منصور.",
+  optionalText: "(اختياري)",
+  placeholder: "اكتب ملاحظة قصيرة",
+  tagInputText: "منة حس...",
 }
-const rtlTags = [{ label: "ملصق", removeLabel: "إزالة وسم" }]
+const rtlTagProps = {
+  ...rtlProps,
+  errorMessage: "اختر شخصًا من القائمة.",
+  label: "مشاركة مع",
+  message: "أضف حتى خمسة أشخاص.",
+}
+const rtlTags = [{ avatarSrc: castPortrait("Laila Mansour"), label: "ليلى", removeLabel: "إزالة ليلى" }]
 
 <div dir="rtl" className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
   <Textarea {...rtlProps} dir="rtl" state="placeholder" />
@@ -138,43 +171,43 @@ const rtlTags = [{ label: "ملصق", removeLabel: "إزالة وسم" }]
   <Textarea {...rtlProps} dir="rtl" hasError state="placeholder" />
   <Textarea {...rtlProps} dir="rtl" hasError state="filled" />
   <Textarea
-    {...rtlProps}
+    {...rtlTagProps}
     dir="rtl"
-    placeholder="إضافة العلامات"
+    placeholder="أضف شخصًا"
     state="placeholder"
     tags={rtlTags}
     type="tags"
   />
   <Textarea
-    {...rtlProps}
+    {...rtlTagProps}
     dir="rtl"
-    placeholder="إضافة العلامات"
+    placeholder="أضف شخصًا"
     state="filled"
     tags={rtlTags}
     type="tags"
   />
   <Textarea
-    {...rtlProps}
+    {...rtlTagProps}
     dir="rtl"
-    placeholder="إضافة العلامات"
+    placeholder="أضف شخصًا"
     state="disabled"
     tags={rtlTags}
     type="tags"
   />
   <Textarea
-    {...rtlProps}
+    {...rtlTagProps}
     dir="rtl"
     hasError
-    placeholder="إضافة العلامات"
+    placeholder="أضف شخصًا"
     state="placeholder"
     tags={rtlTags}
     type="tags"
   />
   <Textarea
-    {...rtlProps}
+    {...rtlTagProps}
     dir="rtl"
     hasError
-    placeholder="إضافة العلامات"
+    placeholder="أضف شخصًا"
     state="filled"
     tags={rtlTags}
     type="tags"
@@ -197,9 +230,9 @@ export function TextareaPage({
       base={{
         children: (
           <Textarea
-            label="Label"
-            message="This is a hint text"
-            placeholder="Type text here"
+            label="Reason for leave"
+            message="Shared with Laila Mansour."
+            placeholder="Write a short note"
           />
         ),
         code: baseCode,
@@ -268,21 +301,21 @@ const textareaAlternatives: DocAlternative[] = [
     children: (
       <div className="grid w-full gap-5 sm:grid-cols-2 xl:grid-cols-3">
         <Textarea
-          {...textareaDemoProps}
+          {...textareaTagDemoProps}
           placeholder={tagsPlaceholder}
           state="placeholder"
           tags={textareaDemoTags}
           type="tags"
         />
         <Textarea
-          {...textareaDemoProps}
+          {...textareaTagDemoProps}
           placeholder={tagsPlaceholder}
           state="filled"
           tags={textareaDemoTags}
           type="tags"
         />
         <Textarea
-          {...textareaDemoProps}
+          {...textareaTagDemoProps}
           placeholder={tagsPlaceholder}
           state="disabled"
           tags={textareaDemoTags}
@@ -302,7 +335,7 @@ const textareaAlternatives: DocAlternative[] = [
         <Textarea {...textareaDemoProps} hasError state="placeholder" />
         <Textarea {...textareaDemoProps} hasError state="filled" />
         <Textarea
-          {...textareaDemoProps}
+          {...textareaTagDemoProps}
           hasError
           placeholder={tagsPlaceholder}
           state="placeholder"
@@ -310,7 +343,7 @@ const textareaAlternatives: DocAlternative[] = [
           type="tags"
         />
         <Textarea
-          {...textareaDemoProps}
+          {...textareaTagDemoProps}
           hasError
           placeholder={tagsPlaceholder}
           state="filled"
@@ -358,7 +391,7 @@ const textareaAlternatives: DocAlternative[] = [
         />
         <Textarea {...textareaRtlDemoProps} dir="rtl" hasError state="filled" />
         <Textarea
-          {...textareaRtlDemoProps}
+          {...textareaRtlTagDemoProps}
           dir="rtl"
           placeholder={rtlTagsPlaceholder}
           state="placeholder"
@@ -366,7 +399,7 @@ const textareaAlternatives: DocAlternative[] = [
           type="tags"
         />
         <Textarea
-          {...textareaRtlDemoProps}
+          {...textareaRtlTagDemoProps}
           dir="rtl"
           placeholder={rtlTagsPlaceholder}
           state="filled"
@@ -374,7 +407,7 @@ const textareaAlternatives: DocAlternative[] = [
           type="tags"
         />
         <Textarea
-          {...textareaRtlDemoProps}
+          {...textareaRtlTagDemoProps}
           dir="rtl"
           placeholder={rtlTagsPlaceholder}
           state="disabled"
@@ -382,7 +415,7 @@ const textareaAlternatives: DocAlternative[] = [
           type="tags"
         />
         <Textarea
-          {...textareaRtlDemoProps}
+          {...textareaRtlTagDemoProps}
           dir="rtl"
           hasError
           placeholder={rtlTagsPlaceholder}
@@ -391,7 +424,7 @@ const textareaAlternatives: DocAlternative[] = [
           type="tags"
         />
         <Textarea
-          {...textareaRtlDemoProps}
+          {...textareaRtlTagDemoProps}
           dir="rtl"
           hasError
           placeholder={rtlTagsPlaceholder}

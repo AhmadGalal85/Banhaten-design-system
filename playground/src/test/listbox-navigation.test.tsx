@@ -12,8 +12,8 @@ function activeOptionText(field: HTMLElement) {
 describe("Autocomplete keyboard navigation", () => {
   const people = [
     { label: "Ahmed Galal", value: "ahmed" },
-    { disabled: true, label: "Nora Ali", value: "nora" },
-    { label: "Layla Hassan", value: "layla" },
+    { disabled: true, label: "Laila Mansour", value: "nora" },
+    { label: "Farida Mostafa", value: "layla" },
   ]
 
   it("opens with the arrows, skips disabled options, and wraps", () => {
@@ -25,13 +25,13 @@ describe("Autocomplete keyboard navigation", () => {
     expect(activeOptionText(input)).toContain("Ahmed Galal")
 
     fireEvent.keyDown(input, { key: "ArrowDown" })
-    expect(activeOptionText(input)).toContain("Layla Hassan")
+    expect(activeOptionText(input)).toContain("Farida Mostafa")
 
     fireEvent.keyDown(input, { key: "ArrowDown" })
     expect(activeOptionText(input)).toContain("Ahmed Galal")
 
     fireEvent.keyDown(input, { key: "ArrowUp" })
-    expect(activeOptionText(input)).toContain("Layla Hassan")
+    expect(activeOptionText(input)).toContain("Farida Mostafa")
   })
 
   it("jumps with Home and End, selects with Enter, and closes with Escape", () => {
@@ -40,7 +40,7 @@ describe("Autocomplete keyboard navigation", () => {
 
     fireEvent.keyDown(input, { key: "ArrowDown" })
     fireEvent.keyDown(input, { key: "End" })
-    expect(activeOptionText(input)).toContain("Layla Hassan")
+    expect(activeOptionText(input)).toContain("Farida Mostafa")
     fireEvent.keyDown(input, { key: "Home" })
     expect(activeOptionText(input)).toContain("Ahmed Galal")
 

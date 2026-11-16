@@ -31,7 +31,6 @@ export function DemosPage() {
           key={demo.id}
           id={`demos-${demo.id}`}
           title={demo.title}
-          description={demo.description}
         >
           <DocsDemoCard
             id={`demos-${demo.id}-card`}

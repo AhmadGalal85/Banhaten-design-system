@@ -6,11 +6,11 @@
   "values": {
     "--elevation-component-danger-focus-ring": {
       "type": "shadow",
-      "value": "0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus-danger) 30%, transparent)"
+      "value": "0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus-danger) 40%, transparent)"
     },
     "--elevation-component-danger-focus-stroke": {
       "type": "shadow",
-      "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-border-focus-danger), 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus-danger) 30%, transparent)"
+      "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-border-focus-danger), 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus-danger) 40%, transparent)"
     },
     "--elevation-component-default": {
       "type": "shadow",
@@ -18,19 +18,27 @@
     },
     "--elevation-component-focus-ring": {
       "type": "shadow",
-      "value": "0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 30%, transparent)"
+      "value": "0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 40%, transparent)"
+    },
+    "--elevation-component-focus-ring-inset": {
+      "type": "shadow",
+      "value": "inset 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 40%, transparent)"
     },
     "--elevation-component-focus-ring-md": {
       "type": "shadow",
-      "value": "0px 0px 0px calc(var(--bh-border-width-strong) + var(--bh-border-width-default)) color-mix(in srgb, var(--bh-border-focus) 30%, transparent)"
+      "value": "0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 40%, transparent)"
     },
     "--elevation-component-focus-ring-sm": {
       "type": "shadow",
-      "value": "0px 0px 0px var(--bh-border-width-strong) color-mix(in srgb, var(--bh-border-focus) 30%, transparent)"
+      "value": "0px 0px 0px var(--bh-border-width-strong) color-mix(in srgb, var(--bh-border-focus) 40%, transparent)"
+    },
+    "--elevation-component-focus-outline": {
+      "type": "shadow",
+      "value": "0px 0px 0px var(--bh-border-width-default) var(--bh-border-focus), 0px 0px 0px calc(var(--bh-border-width-default) + var(--bh-focus-ring-width)) color-mix(in srgb, var(--bh-border-focus) 40%, transparent)"
     },
     "--elevation-component-focus-stroke": {
       "type": "shadow",
-      "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-border-focus), 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 30%, transparent)"
+      "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-border-focus), 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 40%, transparent)"
     },
     "--elevation-component-raised": {
       "type": "shadow",

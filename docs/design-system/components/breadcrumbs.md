@@ -145,8 +145,8 @@ Generated from the test suite by `npm run a11y:status`. A check reads Tested onl
 <Breadcrumbs
   items={[
     { label: "Home", href: "/", icon: <HomeIcon /> },
-    { label: "Products", href: "/products" },
-    { label: "Analytics", current: true },
+    { label: "Projects", href: "/projects" },
+    { label: "Atrib Clinics app", current: true },
   ]}
 />
 
@@ -155,8 +155,8 @@ Generated from the test suite by `npm run a11y:status`. A check reads Tested onl
   style="raised"
   items={[
     { label: "Home", href: "/", icon: <HomeIcon /> },
-    { label: "Reports", href: "/reports" },
-    { label: "Monthly", current: true },
+    { label: "Payroll", href: "/payroll" },
+    { label: "November payroll", current: true },
   ]}
 />
 
@@ -174,9 +174,9 @@ Generated from the test suite by `npm run a11y:status`. A check reads Tested onl
   dir="rtl"
   separator="chevron"
   items={[
-    { label: "Home", href: "/", icon: <HomeIcon /> },
-    { label: "Account", href: "/account" },
-    { label: "Security", current: true },
+    { label: "الرئيسية", href: "/", icon: <HomeIcon /> },
+    { label: "المشاريع", href: "/projects" },
+    { label: "عيادات أتريب", current: true },
   ]}
 />
 ```
@@ -254,6 +254,6 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 | `modes` | `text`, `icon-only`, `slash`, `chevron`, `avatar` |
 | `sizes` | `md`, `sm` |
 | `states` | `link`, `current`, `overflow` |
-| `tokens` | `--bh-bg-raised`, `--bh-border-focus`, `--bh-border-subtle`, `--bh-breadcrumbs-current-content`, `--bh-content-muted`, `--bh-content-subtle`, `--bh-focus-ring-width`, `--bh-font-family`, `--bh-font-weight-medium`, `--bh-icon-size-default`, `--bh-icon-slot-size-default`, `--bh-icon-stroke-190`, `--bh-icon-stroke-200`, `--bh-radius-full`, `--bh-radius-lg-8`, `--bh-radius-sm-4`, `--bh-space-3xl-16`, `--bh-space-5xl-24`, `--bh-space-xl-12`, `--bh-space-xs-4`, `--bh-space-xxs-2`, `--bh-space-xxxs-1`, `--bh-text-base-letter-spacing`, `--bh-text-body-2xs-regular-line-height`, `--bh-text-body-sm-medium-font-size`, `--bh-text-body-sm-medium-font-weight`, `--bh-text-body-sm-medium-letter-spacing`, `--bh-text-body-sm-medium-line-height`, `--bh-text-body-sm-regular-font-size`, `--bh-text-body-sm-regular-line-height` |
+| `tokens` | `--bh-bg-raised`, `--bh-border-subtle`, `--bh-border-width-default`, `--bh-breadcrumbs-current-content`, `--bh-content-muted`, `--bh-content-subtle`, `--bh-focus-ring-width`, `--bh-font-family`, `--bh-font-weight-medium`, `--bh-icon-size-default`, `--bh-icon-slot-size-default`, `--bh-icon-stroke-190`, `--bh-icon-stroke-200`, `--bh-radius-full`, `--bh-radius-lg-8`, `--bh-radius-sm-4`, `--bh-space-3xl-16`, `--bh-space-5xl-24`, `--bh-space-xl-12`, `--bh-space-xs-4`, `--bh-space-xxs-2`, `--bh-space-xxxs-1`, `--bh-text-base-letter-spacing`, `--bh-text-body-2xs-regular-line-height`, `--bh-text-body-sm-medium-font-size`, `--bh-text-body-sm-medium-font-weight`, `--bh-text-body-sm-medium-letter-spacing`, `--bh-text-body-sm-medium-line-height`, `--bh-text-body-sm-regular-font-size`, `--bh-text-body-sm-regular-line-height`, `--elevation-component-focus-outline` |
 | `variants` | `default`, `raised` |
 <!-- registry-contract:end -->

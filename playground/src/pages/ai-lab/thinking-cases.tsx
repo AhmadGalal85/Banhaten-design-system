@@ -20,12 +20,12 @@ export function ThinkingCases() {
         <div className="grid gap-3">
           <ThinkingState status={status} />
           <ThinkingState status={status} tone="default">
-            Reading files
+            Reading invoices
           </ThinkingState>
           <p className="m-0 text-sm">
             Searching the workspace for{" "}
             <ShimmerText animated={!done} tone="default">
-              billing/invoices.ts
+              nile-shipping-oct.pdf
             </ShimmerText>
           </p>
           <div>

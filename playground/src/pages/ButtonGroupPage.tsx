@@ -10,7 +10,6 @@ import {
   ToggleGroupItem,
 } from "@/components/ui/button-group"
 import {
-  buttonGroupDirections,
   buttonGroupSizes,
   type ButtonGroupDirection,
   type ButtonGroupMode,
@@ -26,16 +25,22 @@ const buttonGroupStates = [
 
 type ButtonGroupState = (typeof buttonGroupStates)[number]["id"]
 
+// A calendar view switch, as on the Figma Button Group page.
+const buttonGroupLabels: Record<ButtonGroupDirection, string[]> = {
+  ltr: ["Day", "Week", "Month"],
+  rtl: ["يوم", "أسبوع", "شهر"],
+}
+
 const baseCode = `import { ButtonGroup, ButtonGroupItem } from "@/components/ui/button-group"
 import { PlusIcon } from "lucide-react"
 
 export function ButtonGroupBase() {
   return (
     <ButtonGroup aria-label="Button group">
-      {Array.from({ length: 3 }).map((_, index) => (
-        <ButtonGroupItem key={index}>
+      {["Day", "Week", "Month"].map((label) => (
+        <ButtonGroupItem key={label}>
           <PlusIcon data-icon="inline-start" />
-          Button
+          {label}
           <PlusIcon data-icon="inline-end" />
         </ButtonGroupItem>
       ))}
@@ -43,12 +48,12 @@ export function ButtonGroupBase() {
   )
 }`
 
-const sizesCode = `{/* md | sm | xs, seven connected items each */}
+const sizesCode = `{/* md | sm | xs, three connected items each */}
 <ButtonGroup aria-label="ltr default button group" dir="ltr" mode="default" size="md">
-  {Array.from({ length: 7 }).map((_, index) => (
-    <ButtonGroupItem key={index}>
+  {["Day", "Week", "Month"].map((label) => (
+    <ButtonGroupItem key={label}>
       <PlusIcon data-icon="inline-start" />
-      Button
+      {label}
       <PlusIcon data-icon="inline-end" />
     </ButtonGroupItem>
   ))}
@@ -56,7 +61,7 @@ const sizesCode = `{/* md | sm | xs, seven connected items each */}
 
 const iconOnlyCode = `{/* md | sm | xs, square items keyed off the group height */}
 <ButtonGroup aria-label="ltr iconOnly button group" dir="ltr" mode="iconOnly" size="sm">
-  {Array.from({ length: 7 }).map((_, index) => (
+  {Array.from({ length: 3 }).map((_, index) => (
     <ButtonGroupItem key={index} aria-label={\`Action \${index + 1}\`}>
       <PlusIcon data-icon="inline-start" />
     </ButtonGroupItem>
@@ -91,10 +96,10 @@ const rtlCode = `<ButtonGroup
   mode="default"
   size="md"
 >
-  {Array.from({ length: 7 }).map((_, index) => (
-    <ButtonGroupItem key={index}>
+  {["يوم", "أسبوع", "شهر"].map((label) => (
+    <ButtonGroupItem key={label}>
       <PlusIcon data-icon="inline-start" />
-      انقر هنا
+      {label}
       <PlusIcon data-icon="inline-end" />
     </ButtonGroupItem>
   ))}
@@ -116,10 +121,10 @@ export function ButtonGroupPage({
       base={{
         children: (
           <ButtonGroup aria-label="Button group">
-            {Array.from({ length: 3 }).map((_, index) => (
-              <ButtonGroupItem key={`base-${index}`}>
+            {buttonGroupLabels.ltr.map((label) => (
+              <ButtonGroupItem key={`base-${label}`}>
                 <PlusIcon data-icon="inline-start" />
-                Button
+                {label}
                 <PlusIcon data-icon="inline-end" />
               </ButtonGroupItem>
             ))}
@@ -159,7 +164,7 @@ export function ButtonGroupPage({
           >
             <ButtonGroupItem aria-label="Add">
               <PlusIcon data-anatomy-label="icon" data-icon="inline-start" />
-              {selection.mode === "iconOnly" ? null : "Button"}
+              {selection.mode === "iconOnly" ? null : "Day"}
               {selection.mode === "iconOnly" ? null : (
                 <PlusIcon data-anatomy-label="icon" data-icon="inline-end" />
               )}
@@ -184,7 +189,7 @@ function ButtonGroupMatrixRow({
   const itemWidth = getButtonGroupItemWidth(sizeSpec, mode)
   const widthSummary =
     typeof itemWidth === "number"
-      ? `${itemWidth * 7}px group / ${itemWidth}px item`
+      ? `${itemWidth * 3}px group / ${itemWidth}px item`
       : "content-sized group / auto item"
 
   return (
@@ -220,7 +225,6 @@ function ButtonGroupPreview({
   state?: ButtonGroupState
   dataAudit?: boolean
 }) {
-  const label = getButtonGroupLabel(direction)
   const disabled = state === "disabled"
   const pressed = state === "active"
 
@@ -233,7 +237,7 @@ function ButtonGroupPreview({
       mode={mode}
       size={size}
     >
-      {Array.from({ length: 7 }).map((_, index) => (
+      {buttonGroupLabels[direction].map((label, index) => (
         <ButtonGroupItem
           key={`${direction}-${mode}-${size}-${index}`}
           aria-label={mode === "iconOnly" ? `Action ${index + 1}` : undefined}
@@ -246,13 +250,6 @@ function ButtonGroupPreview({
         </ButtonGroupItem>
       ))}
     </ButtonGroup>
-  )
-}
-
-function getButtonGroupLabel(direction: ButtonGroupDirection) {
-  return (
-    buttonGroupDirections.find((item) => item.id === direction)?.text ||
-    "Button"
   )
 }
 
@@ -286,7 +283,7 @@ const buttonGroupAlternatives: DocAlternative[] = [
     id: "sizes",
     title: "Sizes",
     description:
-      "md, sm, and xs in default mode. Each item is width-locked so a seven-item group lands on a predictable total width.",
+      "md, sm, and xs in default mode. Items fit their content.",
     code: sizesCode,
     children: (
       <div className="grid w-full gap-4">

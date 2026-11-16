@@ -4,11 +4,11 @@ import { Button } from "@/components/ui/button"
 import { TaskList, type TaskListItem } from "@/components/ui/task-list"
 
 const labels = [
-  "Scaffold the project structure",
-  "Build the component registry",
-  "Implement entitlement gating",
-  "Wire up Stripe checkout",
-  "Polish the landing page",
+  "Book the bus to Al-Qanater",
+  "Confirm the team headcount",
+  "Order fesikh and colored eggs",
+  "Collect EGP 350 per person",
+  "Share the pickup point",
 ]
 
 const startDelay = 700

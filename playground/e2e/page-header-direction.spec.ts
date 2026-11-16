@@ -1,8 +1,8 @@
 import { expect, test } from "@playwright/test"
 
-const title = "Purchases overview"
+const title = "Team members"
 const description =
-  "Every completed transaction across Retail, Online and Wholesale."
+  "24 people at our studio on Farid Nada Street, Banha. Invite people or change their roles here."
 
 test("keeps terminal punctuation at the content end in an RTL Page Header", async ({
   page,

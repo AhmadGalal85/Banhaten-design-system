@@ -120,6 +120,7 @@
     "--bh-thinking-reasoning-fade",
     "--bh-thinking-reasoning-max-height",
     "--bh-thinking-reasoning-width",
-    "--elevation-component-focus-ring"
+    "--elevation-component-focus-outline",
+    "--elevation-component-focus-stroke"
   ]
 }

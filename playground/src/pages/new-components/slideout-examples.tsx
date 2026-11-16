@@ -6,7 +6,8 @@ import {
   UploadCloudIcon,
 } from "lucide-react"
 
-import { Avatar, AvatarFallback, AvatarStatus } from "@/components/ui/avatar"
+import { castPortrait, portraits } from "../../lib/portraits"
+import { Avatar, AvatarFallback, AvatarImage, AvatarStatus } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
@@ -47,6 +48,14 @@ const bodyTextClassName = [
   "text-[var(--bh-content-default)]",
 ].join(" ")
 
+// Each assignee shows their own cast portrait.
+const assigneePortraits = [
+  castPortrait("Ahmed Galal"),
+  castPortrait("Malek Adel"),
+  castPortrait("Wesam Tarek"),
+  castPortrait("Seif Mahmoud"),
+]
+
 function initialsOf(name: string) {
   return name
     .split(" ")
@@ -60,13 +69,16 @@ function PersonAvatar({
   name,
   online = false,
   size = "sm",
+  src,
 }: {
   name: string
   online?: boolean
   size?: "sm" | "md" | "lg"
+  src: string
 }) {
   return (
     <Avatar aria-label={name} role="img" size={size}>
+      <AvatarImage alt="" src={src} />
       <AvatarFallback>{initialsOf(name)}</AvatarFallback>
       {online ? <AvatarStatus size="small" status="available" /> : null}
     </Avatar>
@@ -79,40 +91,44 @@ export function SlideoutFiltersExample({ dir = "ltr" }: SlideoutSlotExampleProps
   const text = rtl
     ? {
         assigned: "مخصصة لـ",
+        client: "العميل",
+        clients: ["النيل للشحن", "عيادات أتريب", "قليوبية فريش"],
         date: "التاريخ",
-        label: "التسمية",
-        names: ["أحمد جلال", "عمر مهدي", "هاني هشام", "عمر ماهر"],
-        priority: "الأولوية",
+        dates: ["اليوم", "هذا الأسبوع", "هذا الشهر", "أي وقت"],
+        names: ["أحمد جلال", "مالك عادل", "وسام طارق", "سيف محمود"],
         status: "الحالة",
+        statuses: ["لم تبدأ", "قيد التنفيذ", "مكتملة"],
       }
     : {
         assigned: "Assigned to",
+        client: "Client",
+        clients: ["Nile Shipping", "Atrib Clinics", "Qalyubia Fresh"],
         date: "Date",
-        label: "Label",
-        names: ["Ahmed Galal", "Amr Mahdy", "Hany Hisham", "Omar Maher"],
-        priority: "Priority",
+        dates: ["Today", "This week", "This month", "Any time"],
+        names: ["Ahmed Galal", "Malek Adel", "Wesam Tarek", "Seif Mahmoud"],
         status: "Status",
+        statuses: ["Not started", "In progress", "Done"],
       }
 
   return (
     <div className={slotClassName}>
       <FilterSection title={text.status}>
-        <CheckboxRow id={`${instanceId}-status-1`} label={text.label} />
-        <CheckboxRow defaultChecked id={`${instanceId}-status-2`} label={text.label} />
-        <CheckboxRow id={`${instanceId}-status-3`} label={text.label} />
+        <CheckboxRow id={`${instanceId}-status-1`} label={text.statuses[0]} />
+        <CheckboxRow defaultChecked id={`${instanceId}-status-2`} label={text.statuses[1]} />
+        <CheckboxRow id={`${instanceId}-status-3`} label={text.statuses[2]} />
       </FilterSection>
       <Divider />
       <FilterSection title={text.date}>
-        <RadioField label={text.label} name={`${instanceId}-date`} />
-        <RadioField label={text.label} name={`${instanceId}-date`} />
-        <RadioField defaultChecked label={text.label} name={`${instanceId}-date`} />
-        <RadioField label={text.label} name={`${instanceId}-date`} />
+        <RadioField label={text.dates[0]} name={`${instanceId}-date`} />
+        <RadioField label={text.dates[1]} name={`${instanceId}-date`} />
+        <RadioField defaultChecked label={text.dates[2]} name={`${instanceId}-date`} />
+        <RadioField label={text.dates[3]} name={`${instanceId}-date`} />
       </FilterSection>
       <Divider />
-      <FilterSection title={text.priority}>
-        <CheckboxRow id={`${instanceId}-priority-1`} label={text.label} />
-        <CheckboxRow defaultChecked id={`${instanceId}-priority-2`} label={text.label} />
-        <CheckboxRow id={`${instanceId}-priority-3`} label={text.label} />
+      <FilterSection title={text.client}>
+        <CheckboxRow id={`${instanceId}-priority-1`} label={text.clients[0]} />
+        <CheckboxRow defaultChecked id={`${instanceId}-priority-2`} label={text.clients[1]} />
+        <CheckboxRow id={`${instanceId}-priority-3`} label={text.clients[2]} />
       </FilterSection>
       <Divider />
       <FilterSection title={text.assigned}>
@@ -123,7 +139,7 @@ export function SlideoutFiltersExample({ dir = "ltr" }: SlideoutSlotExampleProps
             key={name}
             label={
               <span className="flex items-center gap-[var(--bh-space-md-8)]">
-                <PersonAvatar name={name} size="sm" />
+                <PersonAvatar name={name} size="sm" src={assigneePortraits[index]} />
                 <span>{name}</span>
               </span>
             }
@@ -139,41 +155,41 @@ export function SlideoutUserProfileExample({ dir = "ltr" }: SlideoutSlotExampleP
   const text = rtl
     ? {
         badgeCounts: [undefined, undefined, "2", "4"],
-        badgeTabs: ["عنصر القائمة", "عنصر القائمة", "عنصر القائمة", "عنصر القائمة"],
+        badgeTabs: ["النشاط", "التقويم", "مهامي", "المسندة"],
         comments: [
-          "Lorem ipsum dolor sit amet consectetur @username. Cras in morbi volutpat porttitor se...",
+          "@مالك شاشة الشحنة تعرض الآن محطة بنها كنقطة استلام. هل يمكنك مراجعتها؟",
           "",
-          "Lorem ipsum dolor sit amet consectetur. Cras in morbi volutpat porttitor semper. Mattis bibendum...",
-          "اسم الملف.pdf",
+          "نقلت خريطة الاستلام فوق مسار التوصيل وأضفت التسميات العربية. كل شيء جاهز ليوم الخميس.",
+          "مسار التتبع.pdf",
         ],
         name: "أحمد جلال",
         role: "مصمم المنتجات",
-        secondFile: "اسم الملف الثاني.pdf",
+        secondFile: "نقاط الاستلام.pdf",
         tabsLabel: "علامات تبويب الملف الشخصي",
         time: "اليوم الساعة 5:20 مساءً",
-        titleParts: ["أحمد", "تمت إضافة تعليق جديد في", "#اسم المشروع"],
+        titleParts: ["أحمد", "أضاف تعليقًا جديدًا في", "#متتبع-النيل"],
       }
     : {
         badgeCounts: [undefined, undefined, "2", "4"],
-        badgeTabs: ["Activity", "Calendar", "My Work", "Asigned"],
+        badgeTabs: ["Activity", "Calendar", "My Work", "Assigned"],
         comments: [
-          "Lorem ipsum dolor sit amet consectetur @username. Cras in morbi volutpat porttitor se...",
+          "@Malek the parcel screen now shows Banha station as the pickup point. Can you check it?",
           "",
-          "Lorem ipsum dolor sit amet consectetur. Cras in morbi volutpat porttitor semper. Mattis bibendum...",
-          "file-name.pdf",
+          "Moved the pickup map above the delivery timeline and added the Arabic labels. Ready for Thursday.",
+          "Tracker flow.pdf",
         ],
         name: "Ahmed Galal",
         role: "Product designer",
-        secondFile: "Second file-name.pdf",
+        secondFile: "Pickup points.pdf",
         tabsLabel: "Profile tabs",
         time: "Today, 5:20 pm",
-        titleParts: ["Ahmed", "added a new comment in", "#project name"],
+        titleParts: ["Ahmed", "added a new comment in", "#nile-tracker"],
       }
 
   return (
     <div className={slotClassName}>
       <div className="flex items-center gap-[var(--bh-space-xl-12)]">
-        <PersonAvatar name={text.name} online size="lg" />
+        <PersonAvatar name={text.name} online size="lg" src={portraits[0]} />
         <div className="grid gap-[var(--bh-space-xxs-2)]">
           <p
             className={[
@@ -228,42 +244,42 @@ export function SlideoutPaymentDetailExample({ dir = "ltr" }: SlideoutSlotExampl
   const rtl = dir === "rtl"
   const text = rtl
     ? {
-        amount: "9,453,50 دولار",
-        copy: "نسخة",
-        date: "24 مايو، 2050، 10:23 صباحًا",
+        amount: "9,453.50 ج.م",
+        copy: "نسخ",
+        date: "12 نوفمبر، 2026، 10:23 صباحًا",
         details: "التفاصيل",
         id: "معرف المعاملة",
-        name: "جاكوب جونز",
+        name: "نجيب فوزي",
         rows: [
-          ["المبلغ", "9,553,50 دولار"],
-          ["الرسوم", "$100 دولار"],
-          ["الإجمالي", "9,453,50 دولار"],
+          ["المبلغ", "9,553.50 ج.م"],
+          ["الرسوم", "100 ج.م"],
+          ["الإجمالي", "9,453.50 ج.م"],
         ],
-        showStory: "عرض القصة",
+        showStory: "عرض السجل",
       }
     : {
-        amount: "$9,453,50",
+        amount: "EGP 9,453.50",
         copy: "Copy",
-        date: "24 May, 2050, 10:23 AM",
+        date: "12 Nov, 2026, 10:23 AM",
         details: "Details",
         id: "Transaction ID",
-        name: "Jacob Jones",
+        name: "Naguib Fawzy",
         rows: [
-          ["Amount", "$9,553,50"],
-          ["Fee", "$100"],
-          ["Total", "$9,453,50"],
+          ["Amount", "EGP 9,553.50"],
+          ["Fee", "EGP 100"],
+          ["Total", "EGP 9,453.50"],
         ],
-        showStory: "Show story",
+        showStory: "Show history",
       }
 
   return (
     <div className={slotClassName}>
       <section className="flex flex-wrap items-start justify-between gap-[var(--bh-space-xl-12)]">
         <div className="flex items-center gap-[var(--bh-space-xl-12)]">
-          <PersonAvatar name={text.name} size="md" />
+          <PersonAvatar name={text.name} size="md" src={castPortrait("Naguib Fawzy")} />
           <div className="grid gap-[var(--bh-space-xxs-2)]">
             <p className={bodyTextClassName}>{text.name}</p>
-            <p className={mutedTextClassName}>useraccount@gmail.com</p>
+            <p className={mutedTextClassName}>naguib@banhaten.com</p>
           </div>
         </div>
         <div className="grid gap-[var(--bh-space-xxs-2)] text-end">
@@ -313,42 +329,42 @@ export function SlideoutPaymentFormExample({ dir = "ltr" }: SlideoutSlotExampleP
   const rtl = dir === "rtl"
   const text = rtl
     ? {
-        amount: "8,425.32 دولار",
+        amount: "8,425.32 ج.م",
         category: "الفئة",
-        date: "31 مايو 2023 الساعة 09:42 صباحًا",
+        date: "15 نوفمبر 2026 الساعة 09:42 صباحًا",
         export: "تصدير",
         fields: [
-          ["BIC", "سيتيكسكس2X"],
           ["رقم الحساب المصرفي الدولي", "**** **** 4356 29"],
-          ["باعث", "الشريط"],
-          ["المرجع", "الشريط"],
-          ["التاريخ", "31/05/2050"],
-          ["العلامة", "الشريط"],
-          ["التاريخ", "8,425.32 دولار"],
-          ["الحالة", "البدء"],
+          ["BIC", "BNHAEGCX"],
+          ["المرجع", "INV-1042"],
+          ["المرسل", "النيل للشحن"],
+          ["الوسم", "أعمال العملاء"],
+          ["التاريخ", "15/11/2026"],
+          ["الحالة", "تم البدء"],
+          ["المبلغ", "8,425.32 ج.م"],
         ],
         receipts: "الإيصالات",
-        select: "السحب الآلي",
+        select: "دفعات العملاء",
         uploadHelp: "نقبل ملفات PDF وJPG وPNG بحجم يصل إلى 10 ميجابايت",
         uploadTitle: "انقر لتحديد الملفات أو إسقاطها",
       }
     : {
-        amount: "$8,425.32",
+        amount: "EGP 8,425.32",
         category: "Category",
-        date: "31 May, 2023, 09:42 AM",
+        date: "15 Nov, 2026, 09:42 AM",
         export: "Export",
         fields: [
           ["IBAN", "**** **** 4356 29"],
-          ["BIC", "CITIXX2X"],
-          ["Reference", "STRIPE"],
-          ["Emitter", "Stripe"],
-          ["Tag", "Stripe"],
-          ["Date", "05/31/2050"],
+          ["BIC", "BNHAEGCX"],
+          ["Reference", "INV-1042"],
+          ["Emitter", "Nile Shipping"],
+          ["Tag", "Client work"],
+          ["Date", "15/11/2026"],
           ["Status", "Initiated"],
-          ["Date", "$8,425.32"],
+          ["Amount", "EGP 8,425.32"],
         ],
         receipts: "Receipts",
-        select: "Automated Cashout",
+        select: "Client payments",
         uploadHelp: "We accept PDF, JPG and PNG files up to 10MB",
         uploadTitle: "Click to select or drop files",
       }

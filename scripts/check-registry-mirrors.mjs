@@ -346,7 +346,6 @@ async function checkPlaygroundRegistryAliases() {
   )
   expectScriptIncludes(scripts, "predev", "prepare:registry-runtime", diffs)
   expectScriptIncludes(scripts, "pretest", "prepare:registry-runtime", diffs)
-  expectScriptIncludes(scripts, "pretest:backgrounds", "prepare:registry-runtime", diffs)
   expectScriptIncludes(scripts, "pretest:components", "prepare:registry-runtime", diffs)
   expectScriptIncludes(scripts, "pretest:docs", "prepare:registry-runtime", diffs)
   expectScriptIncludes(scripts, "prebuild", "prepare:registry-runtime", diffs)

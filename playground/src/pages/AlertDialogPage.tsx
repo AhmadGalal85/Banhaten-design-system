@@ -42,12 +42,12 @@ export function AlertDialogBase() {
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogIcon intent="danger" />
-          <AlertDialogTitle>Delete project?</AlertDialogTitle>
+          <AlertDialogTitle>Delete Atrib Clinics app?</AlertDialogTitle>
         </AlertDialogHeader>
         <AlertDialogBody>
           <AlertDialogDescription>
-            This action cannot be undone. All environments, deployments, and
-            saved settings will be permanently removed.
+            This action cannot be undone. All screens, prototypes, and comments
+            in the project will be permanently removed.
           </AlertDialogDescription>
         </AlertDialogBody>
         <AlertDialogFooter>
@@ -71,17 +71,17 @@ const intentsCode = `<div className="flex flex-wrap items-center gap-3">
         <AlertDialogIcon intent="default">
           <InfoIcon className="size-[var(--bh-space-3xl-16)]" />
         </AlertDialogIcon>
-        <AlertDialogTitle>Leave without saving?</AlertDialogTitle>
+        <AlertDialogTitle>Discard leave request?</AlertDialogTitle>
       </AlertDialogHeader>
       <AlertDialogBody>
         <AlertDialogDescription>
-          Your draft stays in this browser, but it will not be shared with the
-          rest of the team until you publish it.
+          Your request for 24–25 November isn’t sent yet. If you close now, it
+          will be lost.
         </AlertDialogDescription>
       </AlertDialogBody>
       <AlertDialogFooter>
         <AlertDialogCancel>Keep editing</AlertDialogCancel>
-        <AlertDialogAction variant="default">Leave</AlertDialogAction>
+        <AlertDialogAction variant="default">Discard</AlertDialogAction>
       </AlertDialogFooter>
     </AlertDialogContent>
   </AlertDialog>
@@ -95,16 +95,16 @@ const intentsCode = `<div className="flex flex-wrap items-center gap-3">
     <AlertDialogContent>
       <AlertDialogHeader>
         <AlertDialogIcon intent="warning" />
-        <AlertDialogTitle>Revoke API key?</AlertDialogTitle>
+        <AlertDialogTitle>Revoke Nile Shipping key?</AlertDialogTitle>
       </AlertDialogHeader>
       <AlertDialogBody>
         <AlertDialogDescription>
-          Any service still using this key will start failing immediately.
+          The Nile Shipping tracking app will stop syncing parcels immediately.
         </AlertDialogDescription>
       </AlertDialogBody>
       <AlertDialogFooter>
         <AlertDialogCancel>Cancel</AlertDialogCancel>
-        <AlertDialogAction variant="warning">Revoke key</AlertDialogAction>
+        <AlertDialogAction>Revoke key</AlertDialogAction>
       </AlertDialogFooter>
     </AlertDialogContent>
   </AlertDialog>
@@ -118,11 +118,11 @@ const intentsCode = `<div className="flex flex-wrap items-center gap-3">
     <AlertDialogContent>
       <AlertDialogHeader>
         <AlertDialogIcon intent="danger" />
-        <AlertDialogTitle>Delete workspace?</AlertDialogTitle>
+        <AlertDialogTitle>Delete Atrib Labs workspace?</AlertDialogTitle>
       </AlertDialogHeader>
       <AlertDialogBody>
         <AlertDialogDescription>
-          Every project, member, and integration in this workspace is removed
+          Every project, member, and integration in Atrib Labs is removed
           permanently.
         </AlertDialogDescription>
       </AlertDialogBody>
@@ -145,7 +145,7 @@ const sizesCode = `<div className="flex flex-wrap items-center gap-3">
       <AlertDialogContent size={size}>
         <AlertDialogHeader>
           <AlertDialogIcon intent="danger" />
-          <AlertDialogTitle>Delete project?</AlertDialogTitle>
+          <AlertDialogTitle>Delete Atrib Clinics app?</AlertDialogTitle>
         </AlertDialogHeader>
         <AlertDialogBody>
           <AlertDialogDescription>
@@ -173,11 +173,11 @@ const actionsCode = `<div className="flex flex-wrap items-center gap-3">
         <AlertDialogIcon intent="default">
           <InfoIcon className="size-[var(--bh-space-3xl-16)]" />
         </AlertDialogIcon>
-        <AlertDialogTitle>Publish this release?</AlertDialogTitle>
+        <AlertDialogTitle>Publish the new timetable?</AlertDialogTitle>
       </AlertDialogHeader>
       <AlertDialogBody>
         <AlertDialogDescription>
-          The release goes out to every customer on the stable channel.
+          The winter timetable goes out to every rider of the Banha station app.
         </AlertDialogDescription>
       </AlertDialogBody>
       <AlertDialogFooter>
@@ -200,7 +200,7 @@ const actionsCode = `<div className="flex flex-wrap items-center gap-3">
       </AlertDialogHeader>
       <AlertDialogBody>
         <AlertDialogDescription>
-          Pick a new owner before the transfer can be confirmed.
+          Pick who takes over Atrib Labs before the transfer can be confirmed.
         </AlertDialogDescription>
       </AlertDialogBody>
       <AlertDialogFooter>
@@ -214,27 +214,27 @@ const actionsCode = `<div className="flex flex-wrap items-center gap-3">
 const compositionCode = `<AlertDialog>
   <AlertDialogTrigger asChild>
     <Button size="sm" variant="danger">
-      Delete environment
+      Delete payroll run
     </Button>
   </AlertDialogTrigger>
   <AlertDialogContent size="default">
     <AlertDialogHeader>
       <AlertDialogIcon intent="danger" />
-      <AlertDialogTitle>Delete the production environment?</AlertDialogTitle>
+      <AlertDialogTitle>Delete the November payroll run?</AlertDialogTitle>
     </AlertDialogHeader>
     <AlertDialogBody className="flex-col gap-[var(--bh-space-lg-10)]">
       <AlertDialogDescription>
-        This removes the environment and everything attached to it:
+        This removes the payroll run and everything attached to it:
       </AlertDialogDescription>
       <ul className="grid list-disc gap-[var(--bh-space-xs-4)] ps-[var(--bh-space-4xl-20)] text-sm text-[var(--bh-content-subtle)]">
-        <li>18 deployments and their build logs</li>
-        <li>All environment variables and secrets</li>
-        <li>The attached custom domain</li>
+        <li>24 payslips and their PDF copies</li>
+        <li>All bonuses and deductions for November</li>
+        <li>The bank transfer file for 30 November</li>
       </ul>
     </AlertDialogBody>
     <AlertDialogFooter>
       <AlertDialogCancel>Cancel</AlertDialogCancel>
-      <AlertDialogAction>Delete environment</AlertDialogAction>
+      <AlertDialogAction>Delete payroll run</AlertDialogAction>
     </AlertDialogFooter>
   </AlertDialogContent>
 </AlertDialog>`
@@ -249,12 +249,12 @@ const rtlCode = `<div dir="rtl">
     <AlertDialogContent dir="rtl">
       <AlertDialogHeader>
         <AlertDialogIcon intent="danger" />
-        <AlertDialogTitle>هل تريد حذف المشروع؟</AlertDialogTitle>
+        <AlertDialogTitle>هل تريد حذف تطبيق عيادات أتريب؟</AlertDialogTitle>
       </AlertDialogHeader>
       <AlertDialogBody>
         <AlertDialogDescription>
-          لا يمكن التراجع عن هذا الإجراء. سيتم حذف جميع البيئات وعمليات النشر
-          والإعدادات المحفوظة نهائياً.
+          لا يمكن التراجع عن هذا الإجراء. سيتم حذف جميع الشاشات والنماذج الأولية
+          والتعليقات في المشروع نهائيًا.
         </AlertDialogDescription>
       </AlertDialogBody>
       <AlertDialogFooter>
@@ -282,12 +282,12 @@ export function AlertDialogPage() {
             <AlertDialogContent>
               <AlertDialogHeader>
                 <AlertDialogIcon intent="danger" />
-                <AlertDialogTitle>Delete project?</AlertDialogTitle>
+                <AlertDialogTitle>Delete Atrib Clinics app?</AlertDialogTitle>
               </AlertDialogHeader>
               <AlertDialogBody>
                 <AlertDialogDescription>
-                  This action cannot be undone. All environments, deployments,
-                  and saved settings will be permanently removed.
+                  This action cannot be undone. All screens, prototypes, and
+                  comments in the project will be permanently removed.
                 </AlertDialogDescription>
               </AlertDialogBody>
               <AlertDialogFooter>
@@ -326,17 +326,17 @@ const alertDialogAlternatives: DocAlternative[] = [
               <AlertDialogIcon intent="default">
                 <InfoIcon className="size-[var(--bh-space-3xl-16)]" />
               </AlertDialogIcon>
-              <AlertDialogTitle>Leave without saving?</AlertDialogTitle>
+              <AlertDialogTitle>Discard leave request?</AlertDialogTitle>
             </AlertDialogHeader>
             <AlertDialogBody>
               <AlertDialogDescription>
-                Your draft stays in this browser, but it will not be shared with
-                the rest of the team until you publish it.
+                Your request for 24–25 November isn’t sent yet. If you close
+                now, it will be lost.
               </AlertDialogDescription>
             </AlertDialogBody>
             <AlertDialogFooter>
               <AlertDialogCancel>Keep editing</AlertDialogCancel>
-              <AlertDialogAction variant="default">Leave</AlertDialogAction>
+              <AlertDialogAction variant="default">Discard</AlertDialogAction>
             </AlertDialogFooter>
           </AlertDialogContent>
         </AlertDialog>
@@ -350,18 +350,17 @@ const alertDialogAlternatives: DocAlternative[] = [
           <AlertDialogContent>
             <AlertDialogHeader>
               <AlertDialogIcon intent="warning" />
-              <AlertDialogTitle>Revoke API key?</AlertDialogTitle>
+              <AlertDialogTitle>Revoke Nile Shipping key?</AlertDialogTitle>
             </AlertDialogHeader>
             <AlertDialogBody>
               <AlertDialogDescription>
-                Any service still using this key will start failing immediately.
+                The Nile Shipping tracking app will stop syncing parcels
+                immediately.
               </AlertDialogDescription>
             </AlertDialogBody>
             <AlertDialogFooter>
               <AlertDialogCancel>Cancel</AlertDialogCancel>
-              <AlertDialogAction variant="warning">
-                Revoke key
-              </AlertDialogAction>
+              <AlertDialogAction>Revoke key</AlertDialogAction>
             </AlertDialogFooter>
           </AlertDialogContent>
         </AlertDialog>
@@ -375,12 +374,12 @@ const alertDialogAlternatives: DocAlternative[] = [
           <AlertDialogContent>
             <AlertDialogHeader>
               <AlertDialogIcon intent="danger" />
-              <AlertDialogTitle>Delete workspace?</AlertDialogTitle>
+              <AlertDialogTitle>Delete Atrib Labs workspace?</AlertDialogTitle>
             </AlertDialogHeader>
             <AlertDialogBody>
               <AlertDialogDescription>
-                Every project, member, and integration in this workspace is
-                removed permanently.
+                Every project, member, and integration in Atrib Labs is removed
+                permanently.
               </AlertDialogDescription>
             </AlertDialogBody>
             <AlertDialogFooter>
@@ -410,7 +409,7 @@ const alertDialogAlternatives: DocAlternative[] = [
             <AlertDialogContent size={size}>
               <AlertDialogHeader>
                 <AlertDialogIcon intent="danger" />
-                <AlertDialogTitle>Delete project?</AlertDialogTitle>
+                <AlertDialogTitle>Delete Atrib Clinics app?</AlertDialogTitle>
               </AlertDialogHeader>
               <AlertDialogBody>
                 <AlertDialogDescription>
@@ -447,11 +446,12 @@ const alertDialogAlternatives: DocAlternative[] = [
               <AlertDialogIcon intent="default">
                 <InfoIcon className="size-[var(--bh-space-3xl-16)]" />
               </AlertDialogIcon>
-              <AlertDialogTitle>Publish this release?</AlertDialogTitle>
+              <AlertDialogTitle>Publish the new timetable?</AlertDialogTitle>
             </AlertDialogHeader>
             <AlertDialogBody>
               <AlertDialogDescription>
-                The release goes out to every customer on the stable channel.
+                The winter timetable goes out to every rider of the Banha
+                station app.
               </AlertDialogDescription>
             </AlertDialogBody>
             <AlertDialogFooter>
@@ -474,7 +474,8 @@ const alertDialogAlternatives: DocAlternative[] = [
             </AlertDialogHeader>
             <AlertDialogBody>
               <AlertDialogDescription>
-                Pick a new owner before the transfer can be confirmed.
+                Pick who takes over Atrib Labs before the transfer can be
+                confirmed.
               </AlertDialogDescription>
             </AlertDialogBody>
             <AlertDialogFooter>
@@ -496,29 +497,29 @@ const alertDialogAlternatives: DocAlternative[] = [
       <AlertDialog>
         <AlertDialogTrigger asChild>
           <Button size="sm" variant="danger">
-            Delete environment
+            Delete payroll run
           </Button>
         </AlertDialogTrigger>
         <AlertDialogContent size="default">
           <AlertDialogHeader>
             <AlertDialogIcon intent="danger" />
             <AlertDialogTitle>
-              Delete the production environment?
+              Delete the November payroll run?
             </AlertDialogTitle>
           </AlertDialogHeader>
           <AlertDialogBody className="flex-col gap-[var(--bh-space-lg-10)]">
             <AlertDialogDescription>
-              This removes the environment and everything attached to it:
+              This removes the payroll run and everything attached to it:
             </AlertDialogDescription>
             <ul className="grid list-disc gap-[var(--bh-space-xs-4)] ps-[var(--bh-space-4xl-20)] text-sm text-[var(--bh-content-subtle)]">
-              <li>18 deployments and their build logs</li>
-              <li>All environment variables and secrets</li>
-              <li>The attached custom domain</li>
+              <li>24 payslips and their PDF copies</li>
+              <li>All bonuses and deductions for November</li>
+              <li>The bank transfer file for 30 November</li>
             </ul>
           </AlertDialogBody>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancel</AlertDialogCancel>
-            <AlertDialogAction>Delete environment</AlertDialogAction>
+            <AlertDialogAction>Delete payroll run</AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
@@ -541,12 +542,12 @@ const alertDialogAlternatives: DocAlternative[] = [
           <AlertDialogContent dir="rtl">
             <AlertDialogHeader>
               <AlertDialogIcon intent="danger" />
-              <AlertDialogTitle>هل تريد حذف المشروع؟</AlertDialogTitle>
+              <AlertDialogTitle>هل تريد حذف تطبيق عيادات أتريب؟</AlertDialogTitle>
             </AlertDialogHeader>
             <AlertDialogBody>
               <AlertDialogDescription>
-                لا يمكن التراجع عن هذا الإجراء. سيتم حذف جميع البيئات وعمليات
-                النشر والإعدادات المحفوظة نهائياً.
+                لا يمكن التراجع عن هذا الإجراء. سيتم حذف جميع الشاشات والنماذج
+                الأولية والتعليقات في المشروع نهائيًا.
               </AlertDialogDescription>
             </AlertDialogBody>
             <AlertDialogFooter>

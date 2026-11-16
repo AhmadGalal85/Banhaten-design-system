@@ -16,36 +16,37 @@ type ProjectRow = TableRowBase & {
   leader: string;
   name: string;
   progress: number;
+  role: string;
   status: "On track" | "Review" | "Blocked";
 };
 
 const breadcrumbItems: BreadcrumbItem[] = [
   { label: "Home", href: "#", icon: <BreadcrumbHomeIcon /> },
-  { label: "Design system", href: "#", icon: <BreadcrumbFolderIcon /> },
-  { label: "Components", href: "#" },
-  { label: "Playground", current: true },
+  { label: "Atrib Labs", href: "#", icon: <BreadcrumbFolderIcon /> },
+  { label: "Projects", href: "#" },
+  { label: "Atrib Clinics app", current: true },
 ];
 
 const rtlBreadcrumbItems: BreadcrumbItem[] = [
   { label: "\u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629", href: "#", icon: <BreadcrumbHomeIcon /> },
-  { label: "\u0627\u0644\u0646\u0638\u0627\u0645", href: "#", icon: <BreadcrumbFolderIcon /> },
-  { label: "\u0627\u0644\u0645\u0643\u0648\u0646\u0627\u062a", current: true },
+  { label: "\u0623\u062a\u0631\u064a\u0628 \u0644\u0627\u0628\u0632", href: "#", icon: <BreadcrumbFolderIcon /> },
+  { label: "\u062a\u0637\u0628\u064a\u0642 \u0639\u064a\u0627\u062f\u0627\u062a \u0623\u062a\u0631\u064a\u0628", current: true },
 ];
 
 const rtlBreadcrumbAriaLabel = "\u0627\u0644\u0645\u0633\u0627\u0631";
 
 const uploadFiles: FileUploadFile[] = [
-  { id: "uploaded", name: "file-name.pdf", sizeLabel: "32mb", versionLabel: "v1.2.2", status: "uploaded" },
-  { id: "uploading", name: "file-name.pdf", sizeLabel: "32mb", versionLabel: "v1.2.2", status: "uploading" },
-  { id: "progress", name: "file-name.pdf", sizeLabel: "32 KB", progress: 40, status: "uploading-progress" },
-  { id: "error", name: "file-name.pdf", sizeLabel: "32mb", versionLabel: "v1.2.2", status: "error", errorLabel: "Upload failed" },
+  { id: "uploaded", name: "clinic-brief.pdf", sizeLabel: "2.4 MB", versionLabel: "v1.2.2", status: "uploaded" },
+  { id: "uploading", name: "booking-flow.pdf", sizeLabel: "3.1 MB", versionLabel: "v1.2.2", status: "uploading" },
+  { id: "progress", name: "floor-plan.png", sizeLabel: "840 KB", progress: 40, status: "uploading-progress" },
+  { id: "error", name: "price-list.xlsx", sizeLabel: "1.2 MB", versionLabel: "v1.2.2", status: "error", errorLabel: "Upload failed" },
 ];
 
 const projectRows: ProjectRow[] = [
-  { id: "1", name: "Component audit", leader: "Maya Chen", progress: 84, status: "On track", deadline: "Jun 12" },
-  { id: "2", name: "Icon decision", leader: "Ahmed Galal", progress: 64, status: "Review", deadline: "Jun 18" },
-  { id: "3", name: "RTL matrix", leader: "Nora Ali", progress: 38, status: "Blocked", deadline: "Jun 20" },
-  { id: "4", name: "Preset QA", leader: "Sam Rivera", progress: 92, status: "On track", deadline: "Jun 24", state: "disabled" },
+  { id: "1", name: "Atrib Clinics booking", leader: "Menna Hassan", role: "Engineering manager", progress: 84, status: "On track", deadline: "Nov 26" },
+  { id: "2", name: "Farid Nada Pharmacy chat", leader: "Ahmed Galal", role: "Product designer", progress: 64, status: "Review", deadline: "Dec 3" },
+  { id: "3", name: "Moshtohor Farms launch", leader: "Laila Mansour", role: "People & HR lead", progress: 38, status: "Blocked", deadline: "Dec 10" },
+  { id: "4", name: "Al-Fellal Bookshop site", leader: "Malek Adel", role: "Frontend engineer", progress: 92, status: "On track", deadline: "Dec 17", state: "disabled" },
 ];
 
 const columns: TableColumn<ProjectRow>[] = [
@@ -63,7 +64,7 @@ const columns: TableColumn<ProjectRow>[] = [
     header: "Project Leader",
     width: 190,
     sortable: true,
-    item: (row) => ({ type: "avatarText", name: row.leader, caption: "Design ops" }),
+    item: (row) => ({ type: "avatarText", name: row.leader, caption: row.role }),
   },
   {
     id: "status",
@@ -126,9 +127,9 @@ export function CatalogComponentsShowcase() {
         <div className="catalog-showcase__stack">
           <CatalogDivider />
           <CatalogDivider borderStyle="dotted" />
-          <CatalogContentDivider label="Text" />
-          <CatalogContentDivider actionLabel="Button" onAction={() => undefined} />
-          <CatalogContentDivider dir="rtl" label={"\u0646\u0635"} borderStyle="dotted" />
+          <CatalogContentDivider label="Yesterday" />
+          <CatalogContentDivider actionLabel="Load more" onAction={() => undefined} />
+          <CatalogContentDivider dir="rtl" label={"\u0623\u0645\u0633"} borderStyle="dotted" />
         </div>
       </ShowcaseCard>
 
@@ -162,7 +163,7 @@ export function CatalogComponentsShowcase() {
             type="avatar"
             showCloseButton
           >
-            {"\u0645\u0644\u0635\u0642"}
+            {"\u0645\u0646\u0629 \u062d\u0633\u0646"}
           </Tag>
         </div>
       </ShowcaseCard>

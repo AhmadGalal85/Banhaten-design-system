@@ -228,6 +228,25 @@ async function inspectSourceFile(projectRoot, filePath, diagnostics) {
       )
     }
 
+    if (tagName === "Button" || tagName === "ToolbarButton") {
+      const removedVariant = tagSource.match(
+        /\bvariant\s*=\s*(?:["'](success|warning)["']|\{\s*["'](success|warning)["']\s*\})/
+      )
+      if (removedVariant) {
+        const variant = removedVariant[1] ?? removedVariant[2]
+        diagnostics.push(
+          diagnostic({
+            code: "removed-button-variant",
+            file,
+            line,
+            message: `${tagName} uses variant="${variant}", which Button no longer has, so it renders without a fill.`,
+            recommendation: "Use default, secondary or another Figma Button style, and show status with Alert, Badge or a toast intent.",
+            severity: "warning",
+          })
+        )
+      }
+    }
+
     if (tagName === "Input") {
       if (hasTruthyBooleanProp(tagSource, "hasLeadingIcon") &&
           !hasProp(tagSource, "leadingIcon") &&

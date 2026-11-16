@@ -28,15 +28,14 @@ const registryLivePreviewsSource = fs.readFileSync(registryLivePreviewsPath, "ut
 const registry = JSON.parse(fs.readFileSync(registryPath, "utf8"))
 
 const registryComponentCoverageAliases = {}
+// Pages that render through ComponentDocPage or RegistryComponentDocs get these
+// from the shared shell; a hand-built page must carry each id itself.
 const requiredDocsSections = {
-  preview: (pageId) => `${pageId}-preview`,
+  preview: (pageId) => `${pageId}-base`,
   installation: (pageId) => `${pageId}-installation`,
-  usage: (pageId) => `${pageId}-usage`,
-  examples: (pageId) => `${pageId}-examples`,
-  composition: (pageId) => `${pageId}-composition`,
+  examples: (pageId) => `${pageId}-alternatives`,
   api: (pageId) => `${pageId}-api`,
   rtl: (pageId) => `${pageId}-rtl-api`,
-  visualReference: (pageId) => `${pageId}-matrix`,
 }
 
 const componentPageIds = getComponentPageIds(pageDefinitionsSource)
@@ -93,7 +92,7 @@ assert.ok(
 )
 assert.ok(
   registryDocsSource.includes("DocsExampleCard") &&
-    registryDocsSource.includes("DocsCodePanel") &&
+    registryDocsSource.includes("CodeBlock") &&
     registryDocsSource.includes("ApiTable"),
   "shared registry docs renderer must use the ShadCN-style docs building blocks"
 )
@@ -146,7 +145,7 @@ for (const pageId of documentedRegistryPages) {
     assert.ok(
       usesSharedDocs ||
         pageSource.includes(sectionId) ||
-        (sectionName === "rtl" && pageSource.includes("RegistryComponentRtlApi")),
+        (sectionName === "rtl" && pageSource.includes("RegistryApiSection")),
       `${pageId} docs must include ${sectionName} section id "${sectionId}"`
     )
   }
@@ -226,8 +225,8 @@ function getPagePath(pageId) {
 }
 
 function pageUsesSharedDocs(pageId, pagePath, pageSource) {
-  // ComponentDocPage is the page shell: it renders the Base, Anatomy, and
-  // Alternatives sections and then delegates the rest to RegistryComponentDocs.
+  // ComponentDocPage is the page shell: it renders every section, from Preview
+  // to Recent changes, using the shared registry sections.
   if (
     pageSource.includes("ComponentDocPage") &&
     pageSource.includes(`componentId="${pageId}"`)

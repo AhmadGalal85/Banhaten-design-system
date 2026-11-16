@@ -9,7 +9,7 @@ import artMoon from "../../../../../registry/assets/images/art-02.jpg"
 import artCity from "../../../../../registry/assets/images/art-04.jpg"
 import flower from "../../../../../registry/assets/images/nature-01.jpg"
 import bloom from "../../../../../registry/assets/images/nature-03.jpg"
-import avatar from "../../../../../registry/assets/avatars/avatar-03.jpg"
+import { castPortrait } from "../../../lib/portraits"
 import "./everyday.css"
 
 function EverydayHeader({ title, children }: { title: string; children?: React.ReactNode }) {
@@ -22,11 +22,11 @@ export function FlightWidget() {
   return <WidgetCard label="Flight itinerary" tone="aqua">
     <EverydayHeader title="Your next flight"><Badge color="neutral" badgeStyle="outline">On time</Badge></EverydayHeader>
     <div className="bh-widget__body">
-      <div className="bh-everyday__route"><div><strong>SFO</strong><span>San Francisco</span></div><PlaneIcon aria-hidden="true" /><div><strong>JFK</strong><span>New York</span></div></div>
-      <div className="bh-everyday__flight-rule"><span>NONSTOP</span><span>5h 25m</span></div>
-      <div className="bh-everyday__times"><div><strong>09:40</strong><span>Departure · PDT</span></div><div><strong>18:05</strong><span>Arrival · EDT</span></div></div>
-      <div className="bh-everyday__bottom"><span className="bh-widget__muted">Sep 12 · BH 204 · Sample flight</span><Button size="sm" variant="ghost" aria-expanded={details} aria-controls={id} onClick={() => setDetails(!details)}>{details ? "Hide details" : "Flight details"}<ArrowRightIcon aria-hidden="true" /></Button></div>
-      {details && <dl id={id} className="bh-everyday__details"><div><dt>Terminal</dt><dd>2</dd></div><div><dt>Gate</dt><dd>D12</dd></div><div><dt>Seat</dt><dd>14A</dd></div><div><dt>Boarding</dt><dd>09:00 PDT</dd></div></dl>}
+      <div className="bh-everyday__route"><div><strong>CAI</strong><span>Cairo</span></div><PlaneIcon aria-hidden="true" /><div><strong>ASW</strong><span>Aswan</span></div></div>
+      <div className="bh-everyday__flight-rule"><span>NONSTOP</span><span>1h 25m</span></div>
+      <div className="bh-everyday__times"><div><strong>09:40</strong><span>Departure · EET</span></div><div><strong>11:05</strong><span>Arrival · EET</span></div></div>
+      <div className="bh-everyday__bottom"><span className="bh-widget__muted">Nov 26 · BH 204 · Sample flight</span><Button size="sm" variant="ghost" aria-expanded={details} aria-controls={id} onClick={() => setDetails(!details)}>{details ? "Hide details" : "Flight details"}<ArrowRightIcon aria-hidden="true" /></Button></div>
+      {details && <dl id={id} className="bh-everyday__details"><div><dt>Terminal</dt><dd>2</dd></div><div><dt>Gate</dt><dd>D12</dd></div><div><dt>Seat</dt><dd>14A</dd></div><div><dt>Boarding</dt><dd>09:00 EET</dd></div></dl>}
     </div>
   </WidgetCard>
 }
@@ -39,21 +39,21 @@ const forecast = [
 export function WeatherWidget() {
   const [unit, setUnit] = React.useState("°C")
   const temperature = (value: number) => `${unit === "°C" ? value : Math.round(value * 9 / 5 + 32)}°`
-  return <WidgetCard label="Coastal weather" tone="aqua">
-    <EverydayHeader title="Bodega Bay"><WidgetSwitch label="Temperature unit" options={["°C", "°F"]} value={unit} onChange={setUnit} /></EverydayHeader>
+  return <WidgetCard label="Local weather" tone="aqua">
+    <EverydayHeader title="Banha"><WidgetSwitch label="Temperature unit" options={["°C", "°F"]} value={unit} onChange={setUnit} /></EverydayHeader>
     <div className="bh-widget__body">
-      <div className="bh-everyday__weather"><div><strong className="bh-widget__number" aria-label={`Current temperature ${temperature(19)}${unit.slice(1)}`}>{temperature(19)}</strong><p className="bh-widget__muted">A little sun, a little sea breeze.</p></div><CloudSunIcon aria-label="Partly cloudy" /></div>
+      <div className="bh-everyday__weather"><div><strong className="bh-widget__number" aria-label={`Current temperature ${temperature(19)}${unit.slice(1)}`}>{temperature(19)}</strong><p className="bh-widget__muted">A little sun, a light breeze off the Nile.</p></div><CloudSunIcon aria-label="Partly cloudy" /></div>
       <div className="bh-everyday__bottom"><span>Partly cloudy</span><span className="bh-widget__muted"><WindIcon aria-hidden="true" />12 km/h</span></div>
       <ul className="bh-everyday__forecast" aria-label={`Five-day forecast in ${unit === "°C" ? "Celsius" : "Fahrenheit"}`}>
         {forecast.map(({ day, high, low, clear }) => <li key={day}><span>{day}</span>{clear ? <SunIcon aria-label="Sunny" /> : <CloudSunIcon aria-label="Partly cloudy" />}<strong>{temperature(high)}</strong><span>{temperature(low)}</span></li>)}
       </ul>
-      <p className="bh-widget__muted">Sample forecast · Pacific coast</p>
+      <p className="bh-widget__muted">Sample forecast · Qalyubia</p>
     </div>
   </WidgetCard>
 }
 
 export function QuickNoteWidget() {
-  const [note, setNote] = React.useState("Leave a little room for the unexpected.")
+  const [note, setNote] = React.useState("Book Thursday’s 07:15 train to Ramses.")
   const [saved, setSaved] = React.useState(note)
   const [notice, setNotice] = React.useState("")
   return <WidgetCard label="Quick note" tone="neutral">
@@ -94,10 +94,10 @@ export function UpNextWidget() {
     <EverydayHeader title="Up next"><Clock3Icon className="bh-everyday__small-icon" aria-hidden="true" /></EverydayHeader>
     <div className="bh-widget__body">
       <div className="bh-everyday__event-time"><strong className="bh-widget__number">7:30</strong><span>PM</span></div>
-      <div className="bh-everyday__event-copy"><h3>Omakase dinner</h3><p className="bh-widget__muted">Sep 12 · 2 hours · With Hanna</p></div>
-      <div className="bh-everyday__bottom"><div className="bh-everyday__guest"><Avatar size="lg"><AvatarImage src={avatar} alt="Hanna" /><AvatarFallback>HA</AvatarFallback></Avatar><span className="bh-widget__muted">You + Hanna</span></div><Button size="sm" variant="outline" aria-pressed={reminder} onClick={() => setReminder(!reminder)}>{reminder ? <CheckIcon aria-hidden="true" /> : <BellIcon aria-hidden="true" />}{reminder ? "Reminder on" : "Remind me"}</Button></div>
-      <Button size="sm" variant="ghost" className="bh-everyday__location" aria-expanded={details} aria-controls={id} onClick={() => setDetails(!details)}><MapPinIcon aria-hidden="true" /><span>Studio dining room</span><ArrowRightIcon aria-hidden="true" /></Button>
-      {details && <div id={id} className="bh-everyday__event-details"><strong>Level 2 · East entrance</strong><p className="bh-widget__muted">Check in at the reception desk. Your table is reserved for two.</p></div>}
+      <div className="bh-everyday__event-copy"><h3>Dinner by the Nile</h3><p className="bh-widget__muted">Nov 19 · 2 hours · With Salma</p></div>
+      <div className="bh-everyday__bottom"><div className="bh-everyday__guest"><Avatar size="lg"><AvatarImage src={castPortrait("Salma Nabil")} alt="Salma" /><AvatarFallback>SN</AvatarFallback></Avatar><span className="bh-widget__muted">You + Salma</span></div><Button size="sm" variant="outline" aria-pressed={reminder} onClick={() => setReminder(!reminder)}>{reminder ? <CheckIcon aria-hidden="true" /> : <BellIcon aria-hidden="true" />}{reminder ? "Reminder on" : "Remind me"}</Button></div>
+      <Button size="sm" variant="ghost" className="bh-everyday__location" aria-expanded={details} aria-controls={id} onClick={() => setDetails(!details)}><MapPinIcon aria-hidden="true" /><span>Nile corniche</span><ArrowRightIcon aria-hidden="true" /></Button>
+      {details && <div id={id} className="bh-everyday__event-details"><strong>Riverside terrace · Table 12</strong><p className="bh-widget__muted">Check in at the reception desk. Your table by the river is reserved for two.</p></div>}
       <p className="bh-widget__muted" role="status">{reminder ? "Demo reminder set for 7:15 PM · This preview only" : "Sample event · Local preview"}</p>
     </div>
   </WidgetCard>

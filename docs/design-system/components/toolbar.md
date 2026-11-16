@@ -57,17 +57,17 @@ import {
 
 export function Example() {
   return (
-    <Toolbar aria-label="Object filters and actions" layout="split" wrap>
+    <Toolbar aria-label="Book filters and actions" layout="split" wrap>
       <ToolbarSection grow wrap>
-        <ToolbarSearch aria-label="Search objects" />
-        <ToolbarSelect value="Status" />
-        <ToolbarSelect value="Owner" />
+        <ToolbarSearch aria-label="Search books" placeholder="Title or author..." />
+        <ToolbarSelect value="Textbooks" />
+        <ToolbarSelect value="Low stock" />
         <ToolbarFilterButton />
       </ToolbarSection>
       <ToolbarSection align="end" wrap>
         <ToolbarMoreButton />
         <ToolbarButton variant="soft">Export</ToolbarButton>
-        <ToolbarButton>Create Object</ToolbarButton>
+        <ToolbarButton>Add book</ToolbarButton>
       </ToolbarSection>
     </Toolbar>
   )

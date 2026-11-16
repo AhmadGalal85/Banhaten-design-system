@@ -86,8 +86,8 @@
   ],
   "tokens": [
     "--bh-bg-raised",
-    "--bh-border-focus",
     "--bh-border-subtle",
+    "--bh-border-width-default",
     "--bh-breadcrumbs-current-content",
     "--bh-content-muted",
     "--bh-content-subtle",
@@ -114,6 +114,7 @@
     "--bh-text-body-sm-medium-letter-spacing",
     "--bh-text-body-sm-medium-line-height",
     "--bh-text-body-sm-regular-font-size",
-    "--bh-text-body-sm-regular-line-height"
+    "--bh-text-body-sm-regular-line-height",
+    "--elevation-component-focus-outline"
   ]
 }

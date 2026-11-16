@@ -12,6 +12,7 @@ import {
   PlusIcon,
 } from "lucide-react"
 
+import { portraits } from "../lib/portraits"
 import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
 import type { Direction } from "./shared/inspector"
 import { Button } from "@/components/ui/button"
@@ -180,13 +181,13 @@ const kindsCode = `{/* default: single line, fixed 36px row */}
     <MenuItemIcon>
       <PlusIcon />
     </MenuItemIcon>
-    <MenuItemAvatar>AG</MenuItemAvatar>
+    <MenuItemAvatar src={portraits[0]}>AG</MenuItemAvatar>
     <MenuItemText>
-      <MenuItemTitle>Text item</MenuItemTitle>
+      <MenuItemTitle>Profile</MenuItemTitle>
     </MenuItemText>
     <MenuItemSwitch active={false} />
-    <MenuItemBadge>Badge</MenuItemBadge>
-    <MenuItemMeta>Text Right</MenuItemMeta>
+    <MenuItemBadge>Admin</MenuItemBadge>
+    <MenuItemMeta>⌘P</MenuItemMeta>
     <MenuItemIcon position="trailing">
       <ChevronRightIcon data-rtl-flip="true" />
     </MenuItemIcon>
@@ -199,14 +200,14 @@ const kindsCode = `{/* default: single line, fixed 36px row */}
     <MenuItemIcon>
       <PlusIcon />
     </MenuItemIcon>
-    <MenuItemAvatar size="lg">AG</MenuItemAvatar>
+    <MenuItemAvatar size="lg" src={portraits[0]}>AG</MenuItemAvatar>
     <MenuItemText>
-      <MenuItemTitle>Text item</MenuItemTitle>
-      <MenuItemDescription>Supporting text</MenuItemDescription>
+      <MenuItemTitle>Ahmed Galal</MenuItemTitle>
+      <MenuItemDescription>Product designer</MenuItemDescription>
     </MenuItemText>
     <MenuItemSwitch active={false} />
-    <MenuItemBadge>Badge</MenuItemBadge>
-    <MenuItemMeta>Text Right</MenuItemMeta>
+    <MenuItemBadge>Admin</MenuItemBadge>
+    <MenuItemMeta>⌘P</MenuItemMeta>
     <MenuItemIcon position="trailing">
       <ChevronRightIcon data-rtl-flip="true" />
     </MenuItemIcon>
@@ -219,33 +220,33 @@ const kindsCode = `{/* default: single line, fixed 36px row */}
     <MenuItemIcon>
       <PlusIcon />
     </MenuItemIcon>
-    <MenuItemAvatar>AG</MenuItemAvatar>
+    <MenuItemAvatar src={portraits[0]}>AG</MenuItemAvatar>
     <MenuItemText>
-      <MenuItemTitle>Text item</MenuItemTitle>
-      <MenuItemDescription>Supporting text</MenuItemDescription>
+      <MenuItemTitle>Billing</MenuItemTitle>
+      <MenuItemDescription>EGP 2,400 due</MenuItemDescription>
     </MenuItemText>
-    <MenuItemAction>Button</MenuItemAction>
+    <MenuItemAction>Pay</MenuItemAction>
   </MenuItem>
 </MenuPreview>
 
 {/* progress: determinate track with label, optional hint, and spinner */}
 <MenuPreview>
   <MenuItem kind="progress">
-    <MenuProgress indicator="40%" label="Label" optional="(Optional)" />
+    <MenuProgress indicator="40%" label="Profile setup" optional="(Optional)" />
   </MenuItem>
 </MenuPreview>
 
 {/* button: full-width action row */}
 <MenuPreview>
-  <MenuItem kind="button">Button</MenuItem>
+  <MenuItem kind="button">Sign out</MenuItem>
 </MenuPreview>`
 
 const structuralCode = `<MenuPreview role="presentation" width="action">
-  <MenuLabel caption="Caption" label="Label" />
+  <MenuLabel caption="10 people" label="Atrib Labs" />
 </MenuPreview>
 
 <MenuPreview role="presentation" width="action">
-  <MenuCaption>Lorem ipsum dolor sit amet</MenuCaption>
+  <MenuCaption>12 leave days left this year</MenuCaption>
 </MenuPreview>
 
 <MenuPreview role="presentation">
@@ -258,9 +259,9 @@ const statesCode = `<MenuPreview width="default">
       <PlusIcon />
     </MenuItemIcon>
     <MenuItemText>
-      <MenuItemTitle>Text item</MenuItemTitle>
+      <MenuItemTitle>Profile</MenuItemTitle>
     </MenuItemText>
-    <MenuItemMeta>Text Right</MenuItemMeta>
+    <MenuItemMeta>⌘P</MenuItemMeta>
   </MenuItem>
 </MenuPreview>
 
@@ -271,28 +272,28 @@ const statesCode = `<MenuPreview width="default">
       <PlusIcon />
     </MenuItemIcon>
     <MenuItemText>
-      <MenuItemTitle>Text item</MenuItemTitle>
+      <MenuItemTitle>Profile</MenuItemTitle>
     </MenuItemText>
-    <MenuItemMeta>Text Right</MenuItemMeta>
+    <MenuItemMeta>⌘P</MenuItemMeta>
   </MenuItem>
 </MenuPreview>`
 
 const slotsCode = `<MenuPreview aria-label="Slot composition" width="multiline">
-  <MenuLabel caption="6 slots" label="Composition" />
+  <MenuLabel caption="10 people" label="Atrib Labs" />
   <MenuItem>
     <MenuItemIcon>
       <FilePlusIcon />
     </MenuItemIcon>
     <MenuItemText>
-      <MenuItemTitle>Leading icon and meta</MenuItemTitle>
+      <MenuItemTitle>New request</MenuItemTitle>
     </MenuItemText>
     <MenuItemMeta>N</MenuItemMeta>
   </MenuItem>
   <MenuItem kind="multiline">
-    <MenuItemAvatar size="lg">AG</MenuItemAvatar>
+    <MenuItemAvatar size="lg" src={portraits[0]}>AG</MenuItemAvatar>
     <MenuItemText>
-      <MenuItemTitle>Ahmad Galal</MenuItemTitle>
-      <MenuItemDescription>ahmad@banhaten.com</MenuItemDescription>
+      <MenuItemTitle>Ahmed Galal</MenuItemTitle>
+      <MenuItemDescription>ahmed@ahmedgalal.com</MenuItemDescription>
     </MenuItemText>
     <MenuItemBadge>Owner</MenuItemBadge>
   </MenuItem>
@@ -301,7 +302,7 @@ const slotsCode = `<MenuPreview aria-label="Slot composition" width="multiline">
       <PanelRightIcon />
     </MenuItemIcon>
     <MenuItemText>
-      <MenuItemTitle>Switch off</MenuItemTitle>
+      <MenuItemTitle>Compact view</MenuItemTitle>
     </MenuItemText>
     <MenuItemSwitch active={false} />
   </MenuItem>
@@ -310,7 +311,7 @@ const slotsCode = `<MenuPreview aria-label="Slot composition" width="multiline">
       <PanelRightIcon />
     </MenuItemIcon>
     <MenuItemText>
-      <MenuItemTitle>Switch on</MenuItemTitle>
+      <MenuItemTitle>Show sidebar</MenuItemTitle>
     </MenuItemText>
     <MenuItemSwitch active />
   </MenuItem>
@@ -319,7 +320,7 @@ const slotsCode = `<MenuPreview aria-label="Slot composition" width="multiline">
       <FolderIcon />
     </MenuItemIcon>
     <MenuItemText>
-      <MenuItemTitle>Trailing chevron</MenuItemTitle>
+      <MenuItemTitle>Move to</MenuItemTitle>
     </MenuItemText>
     <MenuItemIcon position="trailing">
       <ChevronRightIcon data-rtl-flip="true" />
@@ -383,8 +384,8 @@ const dropdownCode = `<MenuRoot>
           </MenuItemIcon>
         </MenuSubTrigger>
         <MenuSubContent aria-label="Move destination menu">
-          <MenuItem>Design system</MenuItem>
-          <MenuItem>Templates</MenuItem>
+          <MenuItem>Nile Shipping</MenuItem>
+          <MenuItem>Atrib Clinics</MenuItem>
           <MenuItem>Archive</MenuItem>
         </MenuSubContent>
       </MenuSub>
@@ -486,12 +487,12 @@ const rtlCode = `<div dir="rtl">
 <div dir="rtl">
   <MenuPreview width="multiline">
     <MenuItem kind="multiline">
-      <MenuItemAvatar size="lg">أ.ج</MenuItemAvatar>
+      <MenuItemAvatar size="lg" src={portraits[0]}>أ.ج</MenuItemAvatar>
       <MenuItemText>
         <MenuItemTitle>أحمد جلال</MenuItemTitle>
-        <MenuItemDescription>النص الداعم</MenuItemDescription>
+        <MenuItemDescription>مصمم منتجات</MenuItemDescription>
       </MenuItemText>
-      <MenuItemBadge>مالك</MenuItemBadge>
+      <MenuItemBadge>مسؤول</MenuItemBadge>
       <MenuItemIcon position="trailing">
         <ChevronRightIcon data-rtl-flip="true" />
       </MenuItemIcon>
@@ -627,26 +628,26 @@ function MenuAnatomyItem({
           <MenuProgress
             data-anatomy-label="progress"
             indicator="40%"
-            label="Label"
+            label="Profile setup"
             optional="(Optional)"
           />
         ) : kind === "button" ? (
-          "Button"
+          "Sign out"
         ) : (
           <>
             <MenuItemIcon data-anatomy-label="icon">
               <PlusIcon />
             </MenuItemIcon>
             <MenuItemText>
-              <MenuItemTitle>Label</MenuItemTitle>
+              <MenuItemTitle>Billing</MenuItemTitle>
               {kind === "default" ? null : (
-                <MenuItemDescription>Supporting text</MenuItemDescription>
+                <MenuItemDescription>EGP 2,400 due</MenuItemDescription>
               )}
             </MenuItemText>
             {kind === "action" ? (
-              <MenuItemAction>Button</MenuItemAction>
+              <MenuItemAction>Pay</MenuItemAction>
             ) : (
-              <MenuItemMeta>N</MenuItemMeta>
+              <MenuItemMeta>B</MenuItemMeta>
             )}
           </>
         )}
@@ -718,21 +719,21 @@ const menuAlternatives: DocAlternative[] = [
     code: slotsCode,
     children: (
       <MenuPreview aria-label="Slot composition" width="multiline">
-        <MenuLabel caption="6 slots" label="Composition" />
+        <MenuLabel caption="10 people" label="Atrib Labs" />
         <MenuItem>
           <MenuItemIcon>
             <FilePlusIcon />
           </MenuItemIcon>
           <MenuItemText>
-            <MenuItemTitle>Leading icon and meta</MenuItemTitle>
+            <MenuItemTitle>New request</MenuItemTitle>
           </MenuItemText>
           <MenuItemMeta>N</MenuItemMeta>
         </MenuItem>
         <MenuItem kind="multiline">
-          <MenuItemAvatar size="lg">AG</MenuItemAvatar>
+          <MenuItemAvatar size="lg" src={portraits[0]}>AG</MenuItemAvatar>
           <MenuItemText>
-            <MenuItemTitle>Ahmad Galal</MenuItemTitle>
-            <MenuItemDescription>ahmad@banhaten.com</MenuItemDescription>
+            <MenuItemTitle>Ahmed Galal</MenuItemTitle>
+            <MenuItemDescription>ahmed@ahmedgalal.com</MenuItemDescription>
           </MenuItemText>
           <MenuItemBadge>Owner</MenuItemBadge>
         </MenuItem>
@@ -741,7 +742,7 @@ const menuAlternatives: DocAlternative[] = [
             <PanelRightIcon />
           </MenuItemIcon>
           <MenuItemText>
-            <MenuItemTitle>Switch off</MenuItemTitle>
+            <MenuItemTitle>Compact view</MenuItemTitle>
           </MenuItemText>
           <MenuItemSwitch active={false} />
         </MenuItem>
@@ -750,7 +751,7 @@ const menuAlternatives: DocAlternative[] = [
             <PanelRightIcon />
           </MenuItemIcon>
           <MenuItemText>
-            <MenuItemTitle>Switch on</MenuItemTitle>
+            <MenuItemTitle>Show sidebar</MenuItemTitle>
           </MenuItemText>
           <MenuItemSwitch active />
         </MenuItem>
@@ -759,7 +760,7 @@ const menuAlternatives: DocAlternative[] = [
             <FolderIcon />
           </MenuItemIcon>
           <MenuItemText>
-            <MenuItemTitle>Trailing chevron</MenuItemTitle>
+            <MenuItemTitle>Move to</MenuItemTitle>
           </MenuItemText>
           <MenuItemIcon position="trailing">
             <ChevronRightIcon data-rtl-flip="true" />
@@ -863,8 +864,8 @@ const menuAlternatives: DocAlternative[] = [
                   </MenuItemIcon>
                 </MenuSubTrigger>
                 <MenuSubContent aria-label="Move destination menu">
-                  <MenuItem>Design system</MenuItem>
-                  <MenuItem>Templates</MenuItem>
+                  <MenuItem>Nile Shipping</MenuItem>
+                  <MenuItem>Atrib Clinics</MenuItem>
                   <MenuItem>Archive</MenuItem>
                 </MenuSubContent>
               </MenuSub>
@@ -1140,6 +1141,43 @@ function MenuMatrixRow({
   )
 }
 
+// Sample rows from Ahmed's account menu in the Atrib Labs workspace, as in the
+// Figma Menu demos: his profile, the EGP 2,400 bill, the team and his leave.
+const menuSampleCopy = {
+  ltr: {
+    title: "Profile",
+    badge: "Admin",
+    meta: "⌘P",
+    person: "Ahmed Galal",
+    role: "Product designer",
+    billing: "Billing",
+    billingDue: "EGP 2,400 due",
+    pay: "Pay",
+    progress: "Profile setup",
+    optional: "(Optional)",
+    signOut: "Sign out",
+    team: "Atrib Labs",
+    teamSize: "10 people",
+    leave: "12 leave days left this year",
+  },
+  rtl: {
+    title: "الملف الشخصي",
+    badge: "مسؤول",
+    meta: "⌘P",
+    person: "أحمد جلال",
+    role: "مصمم منتجات",
+    billing: "الفوترة",
+    billingDue: "مستحق: 2,400 ج.م",
+    pay: "ادفع",
+    progress: "إكمال الملف",
+    optional: "(اختياري)",
+    signOut: "تسجيل الخروج",
+    team: "أتريب لابس",
+    teamSize: "10 أشخاص",
+    leave: "تبقّى لك 12 يومًا من الإجازة",
+  },
+} as const
+
 function MenuItemPreview({
   dataAudit = false,
   direction,
@@ -1151,9 +1189,14 @@ function MenuItemPreview({
   kind: MenuItemKind
   state?: MenuItemState
 }) {
-  const text = getMenuText(direction)
-  const support = getMenuSupportText(direction)
-  const action = getMenuActionText(direction)
+  const copy = menuSampleCopy[direction]
+  const text =
+    kind === "multiline"
+      ? copy.person
+      : kind === "action"
+        ? copy.billing
+        : copy.title
+  const support = kind === "action" ? copy.billingDue : copy.role
   const isDisabled = state === "disabled"
   const auditProps = dataAudit
     ? {
@@ -1169,8 +1212,8 @@ function MenuItemPreview({
             {...auditProps}
             data-kind="label"
             data-state="default"
-            caption="Caption"
-            label="Label"
+            caption={copy.teamSize}
+            label={copy.team}
           />
         </MenuPreview>
       </div>
@@ -1186,7 +1229,7 @@ function MenuItemPreview({
             data-kind="caption"
             data-state="default"
           >
-            Lorem ipsum dolor sit amet
+            {copy.leave}
           </MenuCaption>
         </MenuPreview>
       </div>
@@ -1218,24 +1261,20 @@ function MenuItemPreview({
           {kind === "progress" ? (
             <MenuProgress
               indicator="40%"
-              label={direction === "rtl" ? "عنوان" : "Label"}
-              optional={
-                direction === "rtl"
-                  ? "(اختياري)"
-                  : "(Optional)"
-              }
+              label={copy.progress}
+              optional={copy.optional}
             />
           ) : kind === "button" ? (
-            action
+            copy.signOut
           ) : (
             <>
               <MenuItemIcon>
                 <PlusIcon />
               </MenuItemIcon>
               {kind === "multiline" ? (
-                <MenuItemAvatar size="lg">AG</MenuItemAvatar>
+                <MenuItemAvatar size="lg" src={portraits[0]}>AG</MenuItemAvatar>
               ) : (
-                <MenuItemAvatar>AG</MenuItemAvatar>
+                <MenuItemAvatar src={portraits[0]}>AG</MenuItemAvatar>
               )}
               <MenuItemText>
                 <MenuItemTitle>{text}</MenuItemTitle>
@@ -1244,16 +1283,12 @@ function MenuItemPreview({
                 ) : null}
               </MenuItemText>
               {kind === "action" ? (
-                <MenuItemAction>{action}</MenuItemAction>
+                <MenuItemAction>{copy.pay}</MenuItemAction>
               ) : (
                 <>
                   <MenuItemSwitch active={false} />
-                  <MenuItemBadge>Badge</MenuItemBadge>
-                  <MenuItemMeta>
-                    {direction === "rtl"
-                      ? "النص الأيمن"
-                      : "Text Right"}
-                  </MenuItemMeta>
+                  <MenuItemBadge>{copy.badge}</MenuItemBadge>
+                  <MenuItemMeta>{copy.meta}</MenuItemMeta>
                   <MenuItemIcon position="trailing">
                     <ChevronRightIcon data-rtl-flip="true" />
                   </MenuItemIcon>
@@ -1290,23 +1325,4 @@ function getMenuComponentKind(
   if (kind === "progress") return "progress"
   if (kind === "button") return "button"
   return "default"
-}
-
-function getMenuText(direction: MenuDirection) {
-  return (
-    menuDirections.find((item) => item.id === direction)?.text || "Text item"
-  )
-}
-
-function getMenuSupportText(direction: MenuDirection) {
-  return (
-    menuDirections.find((item) => item.id === direction)?.support ||
-    "Supporting text"
-  )
-}
-
-function getMenuActionText(direction: MenuDirection) {
-  return (
-    menuDirections.find((item) => item.id === direction)?.action || "Button"
-  )
 }

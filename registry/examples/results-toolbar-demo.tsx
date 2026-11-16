@@ -13,13 +13,13 @@ import {
 export function ResultsToolbarDemo() {
   return (
     <Toolbar
-      aria-label="Bookmark results"
+      aria-label="Al-Fellal Bookshop results"
       data-recipe="results-toolbar"
       layout="split"
       wrap
     >
       <ToolbarText density="default">
-        <strong>5,371</strong>&nbsp;bookmarks · keep scrolling to browse all
+        <strong>2,140</strong>&nbsp;books · keep scrolling to browse all
       </ToolbarText>
 
       <ToolbarSection align="end" wrap>

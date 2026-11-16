@@ -28,7 +28,7 @@ Generated from `recommendedFor` and `avoidWhen` in the component's registry cont
 ```tsx
 <Carousel messages={{ previousSlide: "Previous item", nextSlide: "Next item" }}>
   <CarouselContent>
-    <CarouselItem>Slide</CarouselItem>
+    <CarouselItem>Tell Atrib</CarouselItem>
   </CarouselContent>
   <CarouselPrevious />
   <CarouselNext />

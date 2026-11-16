@@ -11,28 +11,28 @@ import {
 const questions: ApprovalQuestion[] = [
   {
     id: "auth",
-    options: ["Session cookies", "JWT bearer", "OAuth only"],
-    prompt: "Which auth approach should we use?",
+    options: ["Their team lead", "Laila only", "Both of them"],
+    prompt: "Who should approve leave requests?",
   },
   {
     id: "secrets",
-    options: [".env.local", "Vault / secrets manager", "CI only"],
-    prompt: "Where should secrets live?",
+    options: ["Right after approval", "Every Thursday at 5 PM", "At month end"],
+    prompt: "When should payroll get the days?",
   },
   {
     id: "flag",
-    options: ["Yes, gradual rollout", "No, full release"],
-    prompt: "Ship behind a feature flag?",
+    options: ["Yes, Atrib Labs first", "No, every team"],
+    prompt: "Try it with one team first?",
   },
 ]
 
 const plan: ApprovalPlanStep[] = [
-  { id: "p1", title: "Add migration for sessions table" },
-  { id: "p2", title: "Wire auth middleware" },
-  { id: "p3", title: "Update login flow and tests" },
-  { id: "p4", title: "Add account settings page" },
-  { id: "p5", title: "Tighten CSRF and rate limits" },
-  { id: "p6", title: "Write rollout notes" },
+  { id: "p1", title: "Add migration for leave requests" },
+  { id: "p2", title: "Wire approval emails" },
+  { id: "p3", title: "Update leave form and tests" },
+  { id: "p4", title: "Sync leave days to payroll" },
+  { id: "p5", title: "Polish the leave calendar" },
+  { id: "p6", title: "Write notes for Laila" },
 ]
 
 export function ApprovalCardDemo() {
@@ -50,7 +50,7 @@ export function ApprovalCardDemo() {
 
       <ApprovalCommand
         command="pnpm db:migrate && pnpm build"
-        cwd="~/acme"
+        cwd="~/atrib-labs"
         onApprove={() => setStatus("Command approved")}
         onReject={() => setStatus("Command skipped")}
       />
@@ -65,9 +65,9 @@ export function ApprovalCardDemo() {
         onViewPlan={() => setStatus("Plan opened")}
         plan={plan}
         planSummary={
-          "Ship cookie-based sessions with middleware and tests.\nIncludes a safe rollout path for production."
+          "Let the Atrib Labs team request Eid leave in Banhaten.\nIncludes a manager approval step before payroll."
         }
-        planTitle="Session auth migration"
+        planTitle="Eid leave requests"
       />
 
       {status ? (

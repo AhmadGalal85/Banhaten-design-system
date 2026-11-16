@@ -12,9 +12,9 @@ export function HoverCardDemo() {
       </HoverCardTrigger>
       <HoverCardContent>
         <div className="grid gap-[var(--bh-space-xs-4)]">
-          <strong>Design System</strong>
+          <strong>Atrib Labs</strong>
           <span className="text-sm text-[var(--bh-content-subtle)]">
-            Tokens, components, and RTL-ready examples.
+            A product studio on Farid Nada Street, Banha.
           </span>
         </div>
       </HoverCardContent>

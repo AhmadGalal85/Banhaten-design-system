@@ -140,13 +140,6 @@
   color: var(--bh-content-link-hover);
 }
 
-.ds-file-upload__browse:focus-visible,
-.ds-file-upload-row__retry:focus-visible {
-  border-radius: var(--bh-radius-sm-4);
-  outline: var(--bh-focus-ring-width) solid var(--bh-border-focus);
-  outline-offset: var(--bh-space-xxs-2);
-}
-
 .ds-file-upload__helper {
   color: var(--bh-content-subtle);
   font-size: var(--bh-text-body-sm-regular-font-size);

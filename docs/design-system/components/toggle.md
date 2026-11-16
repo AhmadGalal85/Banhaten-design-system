@@ -44,7 +44,7 @@ Generated from `doDont` in the component's registry contract.
 Use `Toggle` for standalone controls with an accessible label.
 
 ```tsx
-<Toggle aria-label="Enable notifications" defaultChecked />
+<Toggle aria-label="Train delay alerts" defaultChecked />
 ```
 
 Use `ToggleField` when the visible label and supporting text should name the switch.
@@ -53,8 +53,8 @@ Use `ToggleField` when the visible label and supporting text should name the swi
 <ToggleField
   defaultChecked
   controlPosition="end"
-  label="Email notifications"
-  description="Send product updates and billing activity."
+  label="Train delay alerts"
+  description="Get a text when your train to Ramses is late."
 />
 ```
 

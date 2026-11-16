@@ -57,10 +57,10 @@ export function ToolbarBase() {
   return (
     <Toolbar aria-label="Style 02 toolbar" layout="split" wrap className="w-full">
       <ToolbarSection grow wrap>
-        <ToolbarSearch aria-label="Search objects" width="default" />
+        <ToolbarSearch aria-label="Search books" placeholder="Title or author..." width="default" />
         <ToolbarSection wrap>
-          <ToolbarSelect value="Status" width="compact" />
-          <ToolbarSelect value="Owner" width="compact" />
+          <ToolbarSelect value="Textbooks" width="compact" />
+          <ToolbarSelect value="Low stock" width="compact" />
           <ToolbarFilterButton />
         </ToolbarSection>
       </ToolbarSection>
@@ -72,7 +72,7 @@ export function ToolbarBase() {
         </ToolbarButton>
         <ToolbarButton>
           <PlusIcon data-icon="inline-start" />
-          Create Object
+          Add book
         </ToolbarButton>
       </ToolbarSection>
     </Toolbar>
@@ -81,48 +81,48 @@ export function ToolbarBase() {
 
 const filterFieldsCode = `<Toolbar aria-label="Style 01 toolbar" layout="split" wrap className="w-full">
   <ToolbarSection grow wrap>
-    <ToolbarSearch aria-label="Search objects" width="default" />
+    <ToolbarSearch aria-label="Find an order" placeholder="Search orders..." width="default" />
     <ToolbarSection wrap>
-      <ToolbarSelect value="Status" width="compact" />
-      <ToolbarSelect value="Owner" width="compact" />
+      <ToolbarSelect value="Atrib" width="compact" />
+      <ToolbarSelect value="On the way" width="compact" />
       <ToolbarFilterButton />
     </ToolbarSection>
   </ToolbarSection>
   <ToolbarSection align="end">
-    <ToolbarSelect value="Value" width="compact" />
+    <ToolbarSelect value="Cash" width="compact" />
   </ToolbarSection>
 </Toolbar>`
 
 const selectionActionsCode = `<Toolbar aria-label="Style 03 toolbar" layout="split" wrap className="w-full">
   <ToolbarSection grow wrap>
-    <ToolbarSearch aria-label="Search selected rows" width="default" />
+    <ToolbarSearch aria-label="Find a patient" placeholder="Name or phone..." width="default" />
     <ToolbarSection wrap>
       <ToolbarButton variant="link">Clear filters</ToolbarButton>
-      <ToolbarBadge>24 selected</ToolbarBadge>
+      <ToolbarBadge>8 selected</ToolbarBadge>
     </ToolbarSection>
   </ToolbarSection>
   <ToolbarSection align="end" wrap>
     <ToolbarMoreButton />
     <ToolbarButton variant="soft">Export selected</ToolbarButton>
-    <ToolbarButton>Bulk Edit</ToolbarButton>
+    <ToolbarButton>Send SMS</ToolbarButton>
   </ToolbarSection>
 </Toolbar>`
 
 const groupedFieldsCode = `<Toolbar aria-label="Style 04 toolbar" layout="split" wrap className="w-full">
   <ToolbarSection grow wrap>
-    <ToolbarSelect value="Status" width="compact" />
-    <ToolbarSelect value="Owner" width="compact" />
+    <ToolbarSelect value="Banha to Cairo" width="compact" />
+    <ToolbarSelect value="In transit" width="compact" />
     <ToolbarFilterButton />
   </ToolbarSection>
   <ToolbarSection align="end" wrap>
-    <ToolbarSearch aria-label="Search groups" width="default" />
-    <ToolbarSelect value="Group by Value" width="default" />
+    <ToolbarSearch aria-label="Track a shipment" placeholder="Tracking number..." width="default" />
+    <ToolbarSelect value="Group by truck" width="default" />
   </ToolbarSection>
 </Toolbar>`
 
 const fieldGridCode = `<Toolbar aria-label="Style 05 toolbar" layout="stack" className="w-full">
   <ToolbarSection wrap>
-    {["Status", "Owner", "Type", "Date", "Priority"].map((value) => (
+    {["Engineering", "Third year", "Sunday", "Hall 4", "Lecture"].map((value) => (
       <ToolbarSelect key={value} className="flex-1" value={value} width="compact" />
     ))}
   </ToolbarSection>
@@ -133,13 +133,14 @@ const fieldGridCode = `<Toolbar aria-label="Style 05 toolbar" layout="stack" cla
 
 const inlineSearchCode = `<Toolbar aria-label="Style 06 toolbar" layout="wrap" wrap className="w-full">
   <ToolbarSection grow wrap>
-    <ToolbarSelect value="Status" width="compact" />
-    <ToolbarSelect value="Owner" width="compact" />
-    <ToolbarSelect value="Type" width="compact" />
+    <ToolbarSelect value="Vitamins" width="compact" />
+    <ToolbarSelect value="Farid Nada St." width="compact" />
+    <ToolbarSelect value="Within 3 months" width="compact" />
     <ToolbarFilterButton />
     <ToolbarSearch
-      aria-label="Search filtered records"
+      aria-label="Find a medicine"
       className="ms-auto"
+      placeholder="Name or barcode..."
       width="default"
     />
   </ToolbarSection>
@@ -147,10 +148,10 @@ const inlineSearchCode = `<Toolbar aria-label="Style 06 toolbar" layout="wrap" w
 
 const filterChipsCode = `<Toolbar aria-label="Style 07 toolbar" layout="wrap" wrap className="w-full">
   <ToolbarSection wrap>
-    <ToolbarButton>Filter 1</ToolbarButton>
-    <ToolbarButton variant="soft">Filter</ToolbarButton>
-    <ToolbarButton variant="soft">Filter</ToolbarButton>
-    <ToolbarButton variant="soft">Filter</ToolbarButton>
+    <ToolbarButton>Koshary</ToolbarButton>
+    <ToolbarButton variant="soft">Fiteer</ToolbarButton>
+    <ToolbarButton variant="soft">Open now</ToolbarButton>
+    <ToolbarButton variant="soft">Free delivery</ToolbarButton>
     <ToolbarButton variant="soft">
       <FilterIcon data-icon="inline-start" />
       Filters - 1
@@ -162,12 +163,12 @@ const filterChipsCode = `<Toolbar aria-label="Style 07 toolbar" layout="wrap" wr
 const savedSegmentCode = `<Toolbar aria-label="Style 08 toolbar" layout="split" wrap className="w-full">
   <ToolbarSection grow wrap>
     <ToolbarText>Filter by</ToolbarText>
-    <ToolbarSelect value="Label" width="compact" />
+    <ToolbarSelect value="Kafr El-Gazzar" width="compact" />
     <ToolbarButton variant="soft">More filters</ToolbarButton>
     <ToolbarButton variant="ghost">Save segment</ToolbarButton>
   </ToolbarSection>
   <ToolbarSection align="end">
-    <ToolbarSearch aria-label="Search segment" width="default" />
+    <ToolbarSearch aria-label="Search clients" placeholder="Business name..." width="default" />
   </ToolbarSection>
 </Toolbar>`
 
@@ -179,11 +180,11 @@ const layoutsCode = `{["inline", "split", "stack", "wrap"].map((layout) => (
     wrap={layout === "wrap"}
   >
     <ToolbarSection grow>
-      <ToolbarSearch aria-label="Search objects" width="default" />
+      <ToolbarSearch aria-label="Search books" width="default" />
     </ToolbarSection>
     <ToolbarSection align="end">
       <ToolbarSelect value="Status" width="compact" />
-      <ToolbarButton>Create</ToolbarButton>
+      <ToolbarButton>Add book</ToolbarButton>
     </ToolbarSection>
   </Toolbar>
 ))}`
@@ -223,7 +224,7 @@ const controlWidthsCode = `{["compact", "default", "full", "auto"].map((width) =
 const partsCode = `<Toolbar aria-label="Toolbar parts" wrap>
   <ToolbarSection wrap>
     <ToolbarText>Filter by</ToolbarText>
-    <ToolbarSelect value="Label" width="compact" />
+    <ToolbarSelect value="Textbooks" width="compact" />
     <ToolbarBadge>24 selected</ToolbarBadge>
     <ToolbarBadge variant="brand">3 filters</ToolbarBadge>
   </ToolbarSection>
@@ -236,13 +237,13 @@ const partsCode = `<Toolbar aria-label="Toolbar parts" wrap>
 
 const statesCode = `<Toolbar aria-label="Toolbar disabled and invalid states" layout="split" wrap>
   <ToolbarSection grow wrap>
-    <ToolbarSearch aria-label="Search objects" disabled width="default" />
+    <ToolbarSearch aria-label="Search books" disabled width="default" />
     <ToolbarSelect disabled value="Status" width="compact" />
     <ToolbarFilterButton disabled />
   </ToolbarSection>
   <ToolbarSection align="end" wrap>
     <ToolbarButton disabled variant="soft">Export</ToolbarButton>
-    <ToolbarButton disabled>Create Object</ToolbarButton>
+    <ToolbarButton disabled>Add book</ToolbarButton>
     <ToolbarButton aria-invalid variant="outline">Invalid filter</ToolbarButton>
   </ToolbarSection>
 </Toolbar>`
@@ -253,10 +254,10 @@ const mobileCode = `<Toolbar
   className="w-[390px] max-w-full"
 >
   <ToolbarSection grow stack className="w-full">
-    <ToolbarSearch aria-label="Search objects" width="full" />
+    <ToolbarSearch aria-label="Search books" placeholder="Title or author..." width="full" />
     <ToolbarSection wrap className="w-full">
-      <ToolbarSelect className="flex-1" value="Status" width="full" />
-      <ToolbarSelect className="flex-1" value="Owner" width="full" />
+      <ToolbarSelect className="flex-1" value="Textbooks" width="full" />
+      <ToolbarSelect className="flex-1" value="Low stock" width="full" />
       <ToolbarFilterButton />
     </ToolbarSection>
   </ToolbarSection>
@@ -268,7 +269,7 @@ const mobileCode = `<Toolbar
     </ToolbarButton>
     <ToolbarButton>
       <PlusIcon data-icon="inline-start" />
-      Create Object
+      Add book
     </ToolbarButton>
   </ToolbarSection>
 </Toolbar>`
@@ -276,9 +277,9 @@ const mobileCode = `<Toolbar
 const rtlCode = `<div dir="rtl" className="grid w-full gap-4">
   <Toolbar aria-label="شريط أدوات التصفية" dir="rtl" layout="split" wrap>
     <ToolbarSection grow wrap>
-      <ToolbarSearch aria-label="بحث" placeholder="بحث..." width="default" />
-      <ToolbarSelect value="الحالة" width="compact" />
-      <ToolbarSelect value="المالك" width="compact" />
+      <ToolbarSearch aria-label="ابحث عن طلب" placeholder="ابحث في الطلبات..." width="default" />
+      <ToolbarSelect value="أتريب" width="compact" />
+      <ToolbarSelect value="في الطريق" width="compact" />
       <ToolbarFilterButton label="الفلاتر" />
     </ToolbarSection>
     <ToolbarSection align="end" wrap>
@@ -289,7 +290,7 @@ const rtlCode = `<div dir="rtl" className="grid w-full gap-4">
       </ToolbarButton>
       <ToolbarButton>
         <PlusIcon data-icon="inline-start" />
-        إنشاء عنصر
+        طلب جديد
       </ToolbarButton>
     </ToolbarSection>
   </Toolbar>
@@ -297,7 +298,7 @@ const rtlCode = `<div dir="rtl" className="grid w-full gap-4">
   <Toolbar aria-label="شريط التحديد" dir="rtl" layout="split" wrap>
     <ToolbarSection grow wrap>
       <ToolbarText>تصفية حسب</ToolbarText>
-      <ToolbarSelect value="التصنيف" width="compact" />
+      <ToolbarSelect value="نقدًا" width="compact" />
       <ToolbarBadge>24 محدد</ToolbarBadge>
       <ToolbarButton variant="link">مسح الفلاتر</ToolbarButton>
     </ToolbarSection>
@@ -374,7 +375,7 @@ export function ToolbarPage({
           const width = selection.width as "compact" | "default" | "auto"
 
           if (selection.part === "search") {
-            return <ToolbarSearch aria-label="Search objects" width={width} />
+            return <ToolbarSearch aria-label="Search books" width={width} />
           }
 
           if (selection.part === "select") {
@@ -397,7 +398,7 @@ export function ToolbarPage({
               }
             >
               <PlusIcon data-anatomy-label="icon" data-icon="inline-start" />
-              Create
+              Add book
             </ToolbarButton>
           )
         },
@@ -461,7 +462,7 @@ function getToolbarAlternatives(direction: Direction): DocAlternative[] {
       id: "selection-actions",
       title: "Selection actions",
       description:
-        "Style 03: clear link, selected-count badge, overflow, export selected, and bulk edit once rows are selected.",
+        "Style 03: clear link, selected-count badge, overflow, export selected, and a text message to the selected patients.",
       code: selectionActionsCode,
       children: (
         <div className="w-full">
@@ -573,11 +574,11 @@ function getToolbarAlternatives(direction: Direction): DocAlternative[] {
                 wrap={layout === "wrap"}
               >
                 <ToolbarSection grow>
-                  <ToolbarSearch aria-label="Search objects" width="default" />
+                  <ToolbarSearch aria-label="Search books" width="default" />
                 </ToolbarSection>
                 <ToolbarSection align="end">
                   <ToolbarSelect value="Status" width="compact" />
-                  <ToolbarButton>Create</ToolbarButton>
+                  <ToolbarButton>Add book</ToolbarButton>
                 </ToolbarSection>
               </Toolbar>
             </div>
@@ -637,7 +638,7 @@ function getToolbarAlternatives(direction: Direction): DocAlternative[] {
               >
                 <ToolbarSection grow wrap>
                   <ToolbarSearch
-                    aria-label={`Search objects (${width.label})`}
+                    aria-label={`Search books (${width.label})`}
                     width={width.id}
                   />
                   <ToolbarSelect value="Status" width={width.id} />
@@ -659,7 +660,7 @@ function getToolbarAlternatives(direction: Direction): DocAlternative[] {
           <Toolbar aria-label="Toolbar parts" dir={direction} wrap>
             <ToolbarSection wrap>
               <ToolbarText>Filter by</ToolbarText>
-              <ToolbarSelect value="Label" width="compact" />
+              <ToolbarSelect value="Textbooks" width="compact" />
               <ToolbarBadge>24 selected</ToolbarBadge>
               <ToolbarBadge variant="brand">3 filters</ToolbarBadge>
             </ToolbarSection>
@@ -688,7 +689,7 @@ function getToolbarAlternatives(direction: Direction): DocAlternative[] {
           >
             <ToolbarSection grow wrap>
               <ToolbarSearch
-                aria-label="Search objects"
+                aria-label="Search books"
                 disabled
                 width="default"
               />
@@ -699,7 +700,7 @@ function getToolbarAlternatives(direction: Direction): DocAlternative[] {
               <ToolbarButton disabled variant="soft">
                 Export
               </ToolbarButton>
-              <ToolbarButton disabled>Create Object</ToolbarButton>
+              <ToolbarButton disabled>Add book</ToolbarButton>
               <ToolbarButton aria-invalid variant="outline">
                 Invalid filter
               </ToolbarButton>
@@ -755,12 +756,12 @@ function getToolbarAlternatives(direction: Direction): DocAlternative[] {
           >
             <ToolbarSection grow wrap>
               <ToolbarSearch
-                aria-label="بحث"
-                placeholder="بحث..."
+                aria-label="ابحث عن طلب"
+                placeholder="ابحث في الطلبات..."
                 width="default"
               />
-              <ToolbarSelect value="الحالة" width="compact" />
-              <ToolbarSelect value="المالك" width="compact" />
+              <ToolbarSelect value="أتريب" width="compact" />
+              <ToolbarSelect value="في الطريق" width="compact" />
               <ToolbarFilterButton label="الفلاتر" />
             </ToolbarSection>
             <ToolbarSection align="end" wrap>
@@ -771,7 +772,7 @@ function getToolbarAlternatives(direction: Direction): DocAlternative[] {
               </ToolbarButton>
               <ToolbarButton>
                 <PlusIcon data-icon="inline-start" />
-                إنشاء عنصر
+                طلب جديد
               </ToolbarButton>
             </ToolbarSection>
           </Toolbar>
@@ -779,7 +780,7 @@ function getToolbarAlternatives(direction: Direction): DocAlternative[] {
           <Toolbar aria-label="شريط التحديد" dir="rtl" layout="split" wrap>
             <ToolbarSection grow wrap>
               <ToolbarText>تصفية حسب</ToolbarText>
-              <ToolbarSelect value="التصنيف" width="compact" />
+              <ToolbarSelect value="نقدًا" width="compact" />
               <ToolbarBadge>24 محدد</ToolbarBadge>
               <ToolbarButton variant="link">مسح الفلاتر</ToolbarButton>
             </ToolbarSection>
@@ -821,15 +822,15 @@ function ToolbarPattern({
         className={rootClassName}
       >
         <ToolbarSection grow stack={isMobile} wrap={!isMobile} className={stackClassName}>
-          <ToolbarSearch aria-label="Search objects" width={searchWidth} />
+          <ToolbarSearch aria-label="Find an order" placeholder="Search orders..." width={searchWidth} />
           <ToolbarSection wrap className={nestedRowClassName}>
-            <ToolbarSelect className={flexFieldClassName} value="Status" width={fieldWidth} />
-            <ToolbarSelect className={flexFieldClassName} value="Owner" width={fieldWidth} />
+            <ToolbarSelect className={flexFieldClassName} value="Atrib" width={fieldWidth} />
+            <ToolbarSelect className={flexFieldClassName} value="On the way" width={fieldWidth} />
             <ToolbarFilterButton />
           </ToolbarSection>
         </ToolbarSection>
         <ToolbarSection align="end" className={stackClassName}>
-          <ToolbarSelect value="Value" width={isMobile ? "full" : "compact"} />
+          <ToolbarSelect value="Cash" width={isMobile ? "full" : "compact"} />
         </ToolbarSection>
       </Toolbar>
     )
@@ -845,10 +846,10 @@ function ToolbarPattern({
         className={rootClassName}
       >
         <ToolbarSection grow stack={isMobile} wrap={!isMobile} className={stackClassName}>
-          <ToolbarSearch aria-label="Search objects" width={searchWidth} />
+          <ToolbarSearch aria-label="Search books" placeholder="Title or author..." width={searchWidth} />
           <ToolbarSection wrap className={nestedRowClassName}>
-            <ToolbarSelect className={flexFieldClassName} value="Status" width={fieldWidth} />
-            <ToolbarSelect className={flexFieldClassName} value="Owner" width={fieldWidth} />
+            <ToolbarSelect className={flexFieldClassName} value="Textbooks" width={fieldWidth} />
+            <ToolbarSelect className={flexFieldClassName} value="Low stock" width={fieldWidth} />
             <ToolbarFilterButton />
           </ToolbarSection>
         </ToolbarSection>
@@ -860,7 +861,7 @@ function ToolbarPattern({
           </ToolbarButton>
           <ToolbarButton>
             <PlusIcon data-icon="inline-start" />
-            Create Object
+            Add book
           </ToolbarButton>
         </ToolbarSection>
       </Toolbar>
@@ -877,16 +878,16 @@ function ToolbarPattern({
         className={rootClassName}
       >
         <ToolbarSection grow stack={isMobile} wrap={!isMobile} className={stackClassName}>
-          <ToolbarSearch aria-label="Search selected rows" width={searchWidth} />
+          <ToolbarSearch aria-label="Find a patient" placeholder="Name or phone..." width={searchWidth} />
           <ToolbarSection wrap className={nestedRowClassName}>
             <ToolbarButton variant="link">Clear filters</ToolbarButton>
-            <ToolbarBadge>24 selected</ToolbarBadge>
+            <ToolbarBadge>8 selected</ToolbarBadge>
           </ToolbarSection>
         </ToolbarSection>
         <ToolbarSection align="end" wrap className={cn(stackClassName, isMobile && "justify-start")}>
           <ToolbarMoreButton />
           <ToolbarButton variant="soft">Export selected</ToolbarButton>
-          <ToolbarButton>Bulk Edit</ToolbarButton>
+          <ToolbarButton>Send SMS</ToolbarButton>
         </ToolbarSection>
       </Toolbar>
     )
@@ -902,13 +903,13 @@ function ToolbarPattern({
         className={rootClassName}
       >
         <ToolbarSection grow wrap className={nestedRowClassName}>
-          <ToolbarSelect className={flexFieldClassName} value="Status" width={fieldWidth} />
-          <ToolbarSelect className={flexFieldClassName} value="Owner" width={fieldWidth} />
+          <ToolbarSelect className={flexFieldClassName} value="Banha to Cairo" width={fieldWidth} />
+          <ToolbarSelect className={flexFieldClassName} value="In transit" width={fieldWidth} />
           <ToolbarFilterButton />
         </ToolbarSection>
         <ToolbarSection align="end" stack={isMobile} wrap={!isMobile} className={stackClassName}>
-          <ToolbarSearch aria-label="Search groups" width={searchWidth} />
-          <ToolbarSelect value="Group by Value" width={isMobile ? "full" : "default"} />
+          <ToolbarSearch aria-label="Track a shipment" placeholder="Tracking number..." width={searchWidth} />
+          <ToolbarSelect value="Group by truck" width={isMobile ? "full" : "default"} />
         </ToolbarSection>
       </Toolbar>
     )
@@ -923,7 +924,7 @@ function ToolbarPattern({
         className={rootClassName}
       >
         <ToolbarSection wrap className={nestedRowClassName}>
-          {["Status", "Owner", "Type", "Date", "Priority"].map((value) => (
+          {["Engineering", "Third year", "Sunday", "Hall 4", "Lecture"].map((value) => (
             <ToolbarSelect
               key={value}
               className={cn(isMobile ? "flex-[1_1_10rem]" : "flex-1")}
@@ -949,13 +950,14 @@ function ToolbarPattern({
         className={rootClassName}
       >
         <ToolbarSection grow wrap className={nestedRowClassName}>
-          <ToolbarSelect className={flexFieldClassName} value="Status" width={fieldWidth} />
-          <ToolbarSelect className={flexFieldClassName} value="Owner" width={fieldWidth} />
-          <ToolbarSelect className={flexFieldClassName} value="Type" width={fieldWidth} />
+          <ToolbarSelect className={flexFieldClassName} value="Vitamins" width={fieldWidth} />
+          <ToolbarSelect className={flexFieldClassName} value="Farid Nada St." width={fieldWidth} />
+          <ToolbarSelect className={flexFieldClassName} value="Within 3 months" width={fieldWidth} />
           <ToolbarFilterButton />
           <ToolbarSearch
-            aria-label="Search filtered records"
+            aria-label="Find a medicine"
             className={isMobile ? undefined : "ms-auto"}
+            placeholder="Name or barcode..."
             width={searchWidth}
           />
         </ToolbarSection>
@@ -973,10 +975,10 @@ function ToolbarPattern({
         className={rootClassName}
       >
         <ToolbarSection wrap>
-          <ToolbarButton>Filter 1</ToolbarButton>
-          <ToolbarButton variant="soft">Filter</ToolbarButton>
-          <ToolbarButton variant="soft">Filter</ToolbarButton>
-          <ToolbarButton variant="soft">Filter</ToolbarButton>
+          <ToolbarButton>Koshary</ToolbarButton>
+          <ToolbarButton variant="soft">Fiteer</ToolbarButton>
+          <ToolbarButton variant="soft">Open now</ToolbarButton>
+          <ToolbarButton variant="soft">Free delivery</ToolbarButton>
           <ToolbarButton variant="soft">
             <FilterIcon data-icon="inline-start" />
             Filters - 1
@@ -997,12 +999,12 @@ function ToolbarPattern({
     >
       <ToolbarSection grow wrap className={nestedRowClassName}>
         <ToolbarText>Filter by</ToolbarText>
-        <ToolbarSelect className={flexFieldClassName} value="Label" width={fieldWidth} />
+        <ToolbarSelect className={flexFieldClassName} value="Kafr El-Gazzar" width={fieldWidth} />
         <ToolbarButton variant="soft">More filters</ToolbarButton>
         <ToolbarButton variant="ghost">Save segment</ToolbarButton>
       </ToolbarSection>
       <ToolbarSection align="end" className={stackClassName}>
-        <ToolbarSearch aria-label="Search segment" width={searchWidth} />
+        <ToolbarSearch aria-label="Search clients" placeholder="Business name..." width={searchWidth} />
       </ToolbarSection>
     </Toolbar>
   )

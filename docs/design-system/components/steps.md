@@ -33,8 +33,8 @@ Generated from `recommendedFor` and `avoidWhen` in the component's registry cont
   indicator="icon"
   dir="ltr"
   items={[
-    { label: "Label", caption: "Caption", supportText: "Support" },
-    { label: "Label", caption: "Caption", supportText: "Support" },
+    { label: "Sender", caption: "Atrib Labs, Banha", supportText: "Step 1 of 6" },
+    { label: "Receiver", caption: "Toukh, Qalyubia", supportText: "Step 2 of 6" },
   ]}
 />
 ```

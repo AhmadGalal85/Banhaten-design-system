@@ -14,23 +14,23 @@ export function AttributeDemo() {
     <div className="grid max-w-5xl gap-[var(--bh-space-3xl-16)] lg:grid-cols-2">
       <AttributeCard>
         <AttributeHeader
-          title="Company profile"
-          description="Key-value information in a scannable card."
+          title="Shipment NS-2048"
+          description="Nile Shipping · Toukh to Banha"
         />
         <AttributeList>
-          <AttributeItem label="Name">Banhaten</AttributeItem>
-          <AttributeItem label="Location">Remote</AttributeItem>
-          <AttributeItem label="Website">
+          <AttributeItem label="Item">Mango crate</AttributeItem>
+          <AttributeItem label="From">Toukh</AttributeItem>
+          <AttributeItem label="Tracking">
             <a
               className="inline-flex items-center gap-[var(--bh-space-xxs-2)] text-[var(--bh-content-link)] hover:text-[var(--bh-content-link-hover)]"
               href="https://banhaten.com"
             >
-              banhaten.com
+              Track parcel
               <ExternalLinkIcon className="size-[var(--bh-space-3xl-16)]" />
             </a>
           </AttributeItem>
-          <AttributeItem label="Industry">
-            <Badge>Design</Badge>
+          <AttributeItem label="Service">
+            <Badge>Express</Badge>
           </AttributeItem>
         </AttributeList>
       </AttributeCard>
@@ -38,7 +38,7 @@ export function AttributeDemo() {
       <AttributeCard>
         <AttributeHeader
           title="Order details"
-          description="Rich values with copy actions, files, and status chips."
+          description="Atrib Labs workspace on the Pro plan, billed in EGP."
         />
         <AttributeList dividers>
           <AttributeItem label="Subscription">
@@ -55,7 +55,7 @@ export function AttributeDemo() {
           <AttributeItem label="Invoice">
             <span className="inline-flex min-w-0 items-center gap-[var(--bh-space-md-8)]">
               <PaperclipIcon className="m-[var(--bh-icon-slot-inset-default)] size-[var(--bh-icon-size-default)] shrink-0 text-[var(--bh-content-muted)]" />
-              INV-2024-00123.pdf
+              INV-2026-00123.pdf
             </span>
           </AttributeItem>
         </AttributeList>

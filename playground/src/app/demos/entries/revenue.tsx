@@ -15,14 +15,14 @@ type Period = "7d" | "30d" | "90d"
 
 const periods = ["7d", "30d", "90d"] as const
 
-// Revenue per bucket in thousands of dollars, plus order counts and deltas.
+// Revenue per bucket in thousands of Egyptian pounds, plus order counts and deltas.
 const series: Record<
   Period,
   { deltas: number[]; orders: number; revenue: number[] }
 > = {
-  "7d": { deltas: [12.4, 9.2, -1.8], orders: 3120, revenue: [18.2, 21.4, 19.8, 24.6, 27.1, 22.3, 20.5] },
-  "30d": { deltas: [8.1, 5.4, 2.5], orders: 13480, revenue: [96, 104, 99, 118, 126, 131] },
-  "90d": { deltas: [21.6, 17.3, 3.7], orders: 28900, revenue: [212, 231, 226, 248, 262, 291] },
+  "7d": { deltas: [12.4, 9.2, -1.8], orders: 3120, revenue: [910, 1070, 990, 1230, 1355, 1115, 1025] },
+  "30d": { deltas: [8.1, 5.4, 2.5], orders: 13480, revenue: [4800, 5200, 4950, 5900, 6300, 6550] },
+  "90d": { deltas: [21.6, 17.3, 3.7], orders: 28900, revenue: [10600, 11550, 11300, 12400, 13100, 14550] },
 }
 
 const copy = {
@@ -30,7 +30,7 @@ const copy = {
     chart: "Revenue over time",
     labels: {
       "30d": ["Oct 1", "Oct 6", "Oct 11", "Oct 16", "Oct 21", "Oct 26"],
-      "7d": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+      "7d": ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
       "90d": ["Aug 1", "Aug 16", "Sep 1", "Sep 16", "Oct 1", "Oct 16"],
     },
     metrics: ["Total revenue", "Orders", "Average order value"],
@@ -42,9 +42,9 @@ const copy = {
   rtl: {
     chart: "الإيرادات عبر الزمن",
     labels: {
-      "30d": ["1 أكت", "6 أكت", "11 أكت", "16 أكت", "21 أكت", "26 أكت"],
-      "7d": ["الإثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت", "الأحد"],
-      "90d": ["1 أغس", "16 أغس", "1 سبت", "16 سبت", "1 أكت", "16 أكت"],
+      "30d": ["1 أكتوبر", "6 أكتوبر", "11 أكتوبر", "16 أكتوبر", "21 أكتوبر", "26 أكتوبر"],
+      "7d": ["الأحد", "الإثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"],
+      "90d": ["1 أغسطس", "16 أغسطس", "1 سبتمبر", "16 سبتمبر", "1 أكتوبر", "16 أكتوبر"],
     },
     metrics: ["إجمالي الإيرادات", "الطلبات", "متوسط قيمة الطلب"],
     period: "فترة التقرير",
@@ -54,10 +54,13 @@ const copy = {
   },
 } as const
 
-const dollars = (thousands: number) =>
-  thousands >= 1000
-    ? `$${(thousands / 1000).toFixed(2)}M`
-    : `$${thousands.toFixed(thousands < 100 ? 1 : 0)}K`
+// English reads "EGP 7.7M", Arabic puts the currency after the amount.
+function pounds(amount: string, direction: DemoDirection) {
+  return direction === "rtl" ? `${amount} ج.م` : `EGP ${amount}`
+}
+
+const compact = (thousands: number) =>
+  thousands >= 1000 ? `${(thousands / 1000).toFixed(1)}M` : `${thousands.toFixed(0)}K`
 
 export function Demo({ direction }: { direction: DemoDirection }) {
   const text = copy[direction]
@@ -65,9 +68,9 @@ export function Demo({ direction }: { direction: DemoDirection }) {
   const { deltas, orders, revenue } = series[period]
   const total = revenue.reduce((sum, value) => sum + value, 0)
   const values = [
-    dollars(total),
+    pounds(compact(total), direction),
     orders.toLocaleString("en-US"),
-    `$${((total * 1000) / orders).toFixed(2)}`,
+    pounds(Math.round((total * 1000) / orders).toLocaleString("en-US"), direction),
   ]
 
   const spec = React.useMemo(

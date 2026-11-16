@@ -10,7 +10,6 @@ import {
 import {
   getNavItem,
   getVisibleNavGroups,
-  pageIcons,
   type PlaygroundPage,
 } from "./navigation"
 import type { BrandTheme, RadiusMode, Theme } from "./types"
@@ -315,10 +314,10 @@ const elevationFamilies: readonly ElevationFamily[] = [
     group: "Focus Strokes",
     title: "Component focus ring",
     token: "--elevation-component-focus-ring",
-    usage: "Shared ring-only focus treatment for controls that already own their border or surface.",
+    usage: "The 2px focus halo at 40%, for controls that already own their border or surface. Buttons use the same 2px halo at 30%.",
     preview: "ring",
     aliases: [
-      { token: "--elevation-button-focus", description: "Button focus ring." },
+      { token: "--elevation-button-focus", description: "Button focus ring: 2px at 30%, on every style including Danger." },
       { token: "--elevation-button-group-focus-ring", description: "Button group focus ring." },
       { token: "--elevation-pagination-focus", description: "Pagination focus alias." },
       { token: "--elevation-social-button-focus-ring", description: "Social button focus ring." },
@@ -332,7 +331,7 @@ const elevationFamilies: readonly ElevationFamily[] = [
     group: "Focus Strokes",
     title: "Component focus stroke",
     token: "--elevation-component-focus-stroke",
-    usage: "Shared 1px focus outline plus adjacent outer focus ring for field-like components.",
+    usage: "A 1px focus line on the edge plus the 2px halo at 40%, for inputs, selects, textareas and borderless rows such as accordion triggers.",
     preview: "ring",
     aliases: [
       { token: "--elevation-input-focus-ring", description: "Input focus stroke." },
@@ -341,19 +340,33 @@ const elevationFamilies: readonly ElevationFamily[] = [
   },
   {
     group: "Focus Strokes",
-    title: "Danger focus ring",
+    title: "Component focus outline",
+    token: "--elevation-component-focus-outline",
+    usage: "The 1px focus line just outside the box, then the 2px halo at 40%, for text links and tabs.",
+    preview: "ring",
+  },
+  {
+    group: "Focus Strokes",
+    title: "Inset focus ring",
+    token: "--elevation-component-focus-ring-inset",
+    usage: "The 2px halo at 40% drawn inside the edge, for a tab panel that sits in a clipping card. Pair it with a 1px focus outline 3px inside.",
+    preview: "ring",
+  },
+  {
+    group: "Focus Strokes",
+    title: "Invalid ring",
     token: "--elevation-component-danger-focus-ring",
-    usage: "Danger action focus ring.",
+    usage: "A red 2px halo that marks an invalid control. Focus itself is never red: Danger buttons use the regular focus ring.",
     preview: "ring",
     aliases: [
-      { token: "--elevation-button-danger-focus", description: "Danger button focus ring." },
+      { token: "--elevation-button-danger-focus", description: "Ring on an invalid (aria-invalid) button." },
     ],
   },
   {
     group: "Focus Strokes",
     title: "Danger focus stroke",
     token: "--elevation-component-danger-focus-stroke",
-    usage: "Danger 1px focus outline plus adjacent outer focus ring for field-like components.",
+    usage: "A red 1px border plus a red 2px halo, for a select trigger in error while it has focus.",
     preview: "ring",
     aliases: [
       {
@@ -482,20 +495,10 @@ function OverviewLinkGrid({
         {items.map((item) => (
           <a
             key={item.id}
-            className="group rounded-md border border-border bg-card p-4 transition-colors hover:bg-accent"
+            className="rounded-md border border-border bg-card p-4 text-sm font-semibold transition-colors hover:bg-accent"
             href={item.href}
           >
-            <span className="flex items-center gap-2 text-sm font-semibold">
-              {React.createElement(pageIcons[item.id], {
-                "aria-hidden": true,
-                className:
-                  "size-4 text-muted-foreground transition-colors group-hover:text-foreground",
-              })}
-              {item.label}
-            </span>
-            <span className="mt-2 block text-sm leading-6 text-muted-foreground">
-              Open the focused {item.label.toLowerCase()} review surface.
-            </span>
+            {item.label}
           </a>
         ))}
       </div>
@@ -955,7 +958,7 @@ function TokenSearchField({
         <span className="sr-only">Search tokens</span>
         <input
           aria-label="Search tokens"
-          className="h-9 w-full rounded-[var(--bh-control-default)] border border-border bg-background px-3 text-sm outline-none placeholder:text-muted-foreground focus-visible:shadow-[var(--elevation-input-focus-ring)]"
+          className="h-9 w-full rounded-[var(--bh-control-default)] border border-border bg-background px-3 text-sm outline-none placeholder:text-muted-foreground focus-visible:border-[var(--bh-border-focus)] focus-visible:shadow-[var(--elevation-component-focus-ring)]"
           placeholder="Search by token, value, alias, or CSS variable"
           type="search"
           value={query}

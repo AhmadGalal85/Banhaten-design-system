@@ -32,10 +32,10 @@ const stringify = (value: unknown) =>
 export function AgentInputCases() {
   const { entries, log } = useLog()
   const [enhanceMode, setEnhanceMode] = React.useState<"ok" | "fail" | "slow">("ok")
-  const [controlled, setControlled] = React.useState("Controlled draft")
+  const [controlled, setControlled] = React.useState("Delay notice draft")
   const [attachments, setAttachments] = React.useState<AgentInputAttachment[]>([
-    { id: "a1", kind: "image", name: "screenshot.png" },
-    { id: "a2", kind: "file", name: "spec.pdf" },
+    { id: "a1", kind: "image", name: "platform-2.png" },
+    { id: "a2", kind: "file", name: "timetable.pdf" },
   ])
   const [disabled, setDisabled] = React.useState(false)
   const [notices, setNotices] = React.useState({ model: true, notify: true })
@@ -118,7 +118,7 @@ export function AgentInputCases() {
             onClick={() =>
               setAttachments((current) => [
                 ...current,
-                { id: `a${current.length + 1}`, kind: "file", name: `file-${current.length + 1}.txt` },
+                { id: `a${current.length + 1}`, kind: "file", name: `notice-${current.length + 1}.txt` },
               ])
             }
             size="sm"
@@ -151,7 +151,7 @@ export function AgentInputCases() {
                       setNotices((current) => ({ ...current, notify: false }))
                     }}
                   >
-                    Get notified when the agent replies.
+                    Get notified when the delay notice is ready.
                   </AgentInputNotice>
                 ) : null}
                 {notices.model ? (
@@ -192,7 +192,7 @@ export function AgentInputCases() {
       >
         <div className="max-w-[520px]">
           <AgentInput
-            defaultValue="راجع وسيط المصادقة"
+            defaultValue="اكتب إشعار تأخر القطار"
             labels={{
               addFiles: "إرفاق ملفات",
               addMenu: "إضافة مرفق أو تغيير النموذج",

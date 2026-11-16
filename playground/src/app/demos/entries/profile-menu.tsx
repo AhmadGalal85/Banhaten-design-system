@@ -9,7 +9,7 @@ import {
   UserIcon,
 } from "lucide-react"
 
-import { Avatar, AvatarFallback } from "@/components/ui/avatar"
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import { KbdShortcut } from "@/components/ui/kbd"
 import {
@@ -31,6 +31,7 @@ import {
   MenuTrigger,
 } from "@/components/ui/menu"
 
+import { portraits } from "../../../lib/portraits"
 import type { DemoDirection } from "../types"
 
 const copy = {
@@ -38,9 +39,9 @@ const copy = {
     billing: "Billing",
     dnd: "Pause notifications",
     hint: "Select the avatar to open the account menu",
-    initials: "LM",
+    initials: "AG",
     language: "Language",
-    name: "Layla Mansour",
+    name: "Ahmed Galal",
     profile: "Your profile",
     settings: "Settings",
     signIn: "Sign back in",
@@ -52,9 +53,9 @@ const copy = {
     billing: "الفوترة",
     dnd: "إيقاف الإشعارات مؤقتاً",
     hint: "اضغط على الصورة الرمزية لفتح قائمة الحساب",
-    initials: "ل م",
+    initials: "أ ج",
     language: "اللغة",
-    name: "ليلى منصور",
+    name: "أحمد جلال",
     profile: "ملفك الشخصي",
     settings: "الإعدادات",
     signIn: "تسجيل الدخول مجدداً",
@@ -106,6 +107,7 @@ export function Demo({ direction }: { direction: DemoDirection }) {
                 type="button"
               >
                 <Avatar size="lg">
+                  <AvatarImage alt="" src={portraits[0]} />
                   <AvatarFallback dir={direction}>{text.initials}</AvatarFallback>
                 </Avatar>
               </button>
@@ -120,6 +122,7 @@ export function Demo({ direction }: { direction: DemoDirection }) {
               >
                 <MenuLabel className="h-auto w-[var(--bh-space-17xl-288)] gap-[var(--bh-space-xl-12)] py-[var(--bh-space-md-8)]">
                   <Avatar size="lg">
+                    <AvatarImage alt="" src={portraits[0]} />
                     <AvatarFallback dir={direction}>{text.initials}</AvatarFallback>
                   </Avatar>
                   <span className="flex min-w-0 flex-1 flex-col text-start">
@@ -127,7 +130,7 @@ export function Demo({ direction }: { direction: DemoDirection }) {
                       {text.name}
                     </span>
                     <span className="truncate text-xs text-muted-foreground" dir="ltr">
-                      layla.mansour@banhaten.com
+                      ahmed@ahmedgalal.com
                     </span>
                   </span>
                 </MenuLabel>

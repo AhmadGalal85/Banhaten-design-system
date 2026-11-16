@@ -6,10 +6,10 @@ import { StreamingText, useTypewriter } from "@/components/ui/streaming-text"
 import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
 
 const response =
-  "The migration touches three files. I will add the sessions table first, wire the auth middleware next, and finish with the login flow so every step stays independently testable."
+  "The survey covers three Banha University courses: design, statistics and English. I will start with design, summarize statistics next, and finish with English so each summary is easy to share."
 
 const arabicResponse =
-  "يمس هذا التغيير ثلاثة ملفات. سأضيف جدول الجلسات أولاً، ثم أربط وسيط المصادقة، وأنهي بتدفق تسجيل الدخول حتى تبقى كل خطوة قابلة للاختبار على حدة."
+  "يشمل الاستبيان ثلاث مواد في جامعة بنها: التصميم والإحصاء والإنجليزية. سأبدأ بالتصميم، ثم ألخص الإحصاء، وأنهي بالإنجليزية حتى تسهل مشاركة كل ملخص على حدة."
 
 const baseCode = `import { StreamingText, useTypewriter } from "@/components/ui/streaming-text"
 
@@ -131,7 +131,7 @@ export function StreamingTextPage() {
         render: (selection) => (
           <StreamingText
             streaming={selection.state === "streaming"}
-            text="Streaming a short answer"
+            text="Summarizing the course survey"
           />
         ),
       }}

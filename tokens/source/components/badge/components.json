@@ -11,7 +11,7 @@
     },
     "--bh-badge-focus-ring-width": {
       "type": "alias",
-      "value": "var(--bh-space-xs-4)"
+      "value": "var(--bh-focus-ring-width)"
     },
     "--bh-badge-icon-label-padding-x": {
       "type": "alias",

@@ -14,8 +14,8 @@ type PersonRow = TableRowBase & {
 
 const row: PersonRow = {
   id: "mixed-script-person",
-  name: "Maximiliano Alessandro Fernández de la Vega y Santibáñez",
-  caption: "maximiliano.alessandro.fernandez@enterprise-procurement.example.com",
+  name: "Wesam Tarek Abdelrahman Abdelaziz El-Sayed Abdelghany",
+  caption: "wesam.tarek.abdelrahman@qalyubia-industrial-procurement.example.com",
 }
 
 const columns: TableColumn<PersonRow>[] = [

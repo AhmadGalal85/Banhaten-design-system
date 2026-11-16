@@ -6,19 +6,19 @@ import { ThinkingReasoning } from "@/components/ui/thinking-reasoning"
 import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
 
 const reasoning = [
-  "Reading the request and the current selection, then locating the jwt.verify call inside the auth middleware.",
-  "The verify call sets no algorithms allowlist, so a token signed with none or a weak cipher could be accepted.",
-  "Tracing where the signing secret is loaded from and confirming it is never logged or sent back to the client.",
-  "Planning to pin the algorithm to HS256 and to validate the issuer and audience claims on every incoming request.",
-  "Scanning the existing tests around the middleware so the fix stays covered and nothing downstream regresses.",
-  "Drafting the patch with a focused regression test that rejects tampered, expired, and unsigned tokens.",
+  "Reading the October invoice from Nile Shipping, then matching each line to the purchase order Naguib signed.",
+  "The invoice bills 14 pallets from Banha to Alexandria, but the delivery notes show that only 12 arrived.",
+  "Checking the fuel surcharge against the contract rate and confirming the EGP 1,850 handling fee was agreed.",
+  "Planning to flag the two missing pallets and to ask Nile Shipping for a corrected invoice before Thursday.",
+  "Scanning the September and August invoices to see whether the same pallet count error happened before.",
+  "Drafting a short reply to Naguib with the totals and the EGP 4,200 difference.",
 ]
 
 const arabicReasoning = [
-  "أقرأ الطلب والتحديد الحالي، ثم أحدد استدعاء التحقق داخل وسيط المصادقة.",
-  "لا يحدد الاستدعاء قائمة خوارزميات مسموحة، لذا قد يُقبل رمز موقّع بخوارزمية ضعيفة.",
-  "أتتبع مصدر سر التوقيع وأتأكد من أنه لا يُسجَّل ولا يُرسل إلى العميل.",
-  "أخطط لتثبيت الخوارزمية والتحقق من المُصدر والجمهور في كل طلب وارد.",
+  "أقرأ فاتورة النيل للشحن لشهر أكتوبر، ثم أطابق كل بند مع أمر الشراء الذي وقّعه نجيب.",
+  "تحتسب الفاتورة 14 منصة من بنها إلى الإسكندرية، لكن إيصالات التسليم تُظهر وصول 12 فقط.",
+  "أراجع رسوم الوقود مقابل سعر العقد، وأتأكد أن رسوم المناولة البالغة 1,850 ج.م متفق عليها.",
+  "أخطط للإشارة إلى المنصتين الناقصتين وطلب فاتورة مصححة من النيل للشحن قبل الخميس.",
 ]
 
 const delays = [700, 900, 800, 850, 800, 900]

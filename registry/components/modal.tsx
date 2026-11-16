@@ -931,12 +931,14 @@ function ConfirmModal({
   )
 }
 
+/**
+ * The Figma Modal footer has two confirm treatments, primary and danger, so a
+ * warning confirm uses the primary button; its warning icon carries the tone.
+ */
 function getConfirmActionVariant(
   intent: ModalIntent
 ): ModalActionButtonProps["variant"] {
-  if (intent === "danger") return "danger"
-  if (intent === "warning") return "warning"
-  return "default"
+  return intent === "danger" ? "danger" : "default"
 }
 
 export {

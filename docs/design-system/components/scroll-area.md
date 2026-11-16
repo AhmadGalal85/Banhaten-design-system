@@ -27,11 +27,11 @@ Generated from `recommendedFor` and `avoidWhen` in the component's registry cont
 
 ```tsx
 <ScrollArea className="h-48">
-  <div>Scrollable content</div>
+  <div>A month of Atrib Labs activity</div>
 </ScrollArea>
 
 <ScrollArea className="h-48" orientation="both">
-  <div className="h-max w-max">Two-axis content</div>
+  <div className="h-max w-max">Banha station timetable</div>
 </ScrollArea>
 ```
 
@@ -103,5 +103,5 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 | `parts` | `ScrollArea`, `ScrollBar` |
 | `registryDependencies` | None |
 | `features` | `vertical scrollbar`, `horizontal scrollbar`, `two-axis scrollbar composition`, `viewport clipping`, `keyboard-focusable viewport`, `viewportProps escape hatch` |
-| `tokens` | `--bh-border-default`, `--bh-radius-full`, `--bh-space-lg-10`, `--bh-space-xxs-2`, `--elevation-component-focus-ring` |
+| `tokens` | `--bh-border-default`, `--bh-radius-full`, `--bh-space-lg-10`, `--bh-space-xxs-2`, `--elevation-component-focus-stroke` |
 <!-- registry-contract:end -->

@@ -43,9 +43,9 @@ Generated from `doDont` in the component's registry contract.
 
 ```tsx
 <Progress
-  aria-label="Upload progress"
-  helperText="Preparing the final file"
-  label="Upload"
+  aria-label="Portfolio upload progress"
+  helperText="2 of 5 files uploaded"
+  label="Portfolio"
   optional="(Optional)"
   showInfo
   showSpinner

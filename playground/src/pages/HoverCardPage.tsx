@@ -23,9 +23,9 @@ export function HoverCardBase() {
       </HoverCardTrigger>
       <HoverCardContent>
         <div className="grid gap-1">
-          <strong>Design System</strong>
+          <strong>Atrib Labs</strong>
           <span className="text-sm text-[var(--bh-content-subtle)]">
-            Tokens, components, and RTL-ready examples.
+            A product studio on Farid Nada Street, Banha.
           </span>
         </div>
       </HoverCardContent>
@@ -35,28 +35,28 @@ export function HoverCardBase() {
 
 const profileCode = `<HoverCard>
   <HoverCardTrigger className="underline underline-offset-4">
-    @banhaten
+    @menna
   </HoverCardTrigger>
   <HoverCardContent>
     <div className="grid gap-[var(--bh-space-md-8)]">
       <div className="grid gap-1">
-        <strong>Banhaten Design System</strong>
+        <strong>Menna Hassan</strong>
         <span className="text-sm text-[var(--bh-content-subtle)]">
-          Token-first components for bilingual product surfaces.
+          Engineering manager at Atrib Labs, leading the web team.
         </span>
       </div>
       <div className="grid gap-1 text-sm text-[var(--bh-content-subtle)]">
         <span className="inline-flex items-center gap-[var(--bh-space-xs-4)]">
           <UsersIcon aria-hidden="true" className="size-[var(--bh-space-3xl-16)]" />
-          48 contributors
+          Leads 10 engineers
         </span>
         <span className="inline-flex items-center gap-[var(--bh-space-xs-4)]">
           <MapPinIcon aria-hidden="true" className="size-[var(--bh-space-3xl-16)]" />
-          Riyadh, Saudi Arabia
+          Banha, Egypt
         </span>
         <span className="inline-flex items-center gap-[var(--bh-space-xs-4)]">
           <CalendarIcon aria-hidden="true" className="size-[var(--bh-space-3xl-16)]" />
-          Shipping since 2024
+          Joined in March 2024
         </span>
       </div>
     </div>
@@ -72,7 +72,7 @@ const triggerCode = `<div className="flex flex-wrap items-center gap-6">
       <div className="grid gap-1">
         <strong>Team plan</strong>
         <span className="text-sm text-[var(--bh-content-subtle)]">
-          Unlimited projects and shared component libraries.
+          Unlimited projects for 25 people, EGP 2,400 a month.
         </span>
       </div>
     </HoverCardContent>
@@ -86,9 +86,9 @@ const triggerCode = `<div className="flex flex-wrap items-center gap-6">
     </HoverCardTrigger>
     <HoverCardContent>
       <div className="grid gap-1">
-        <strong>Beta feature</strong>
+        <strong>Arabic payslips</strong>
         <span className="text-sm text-[var(--bh-content-subtle)]">
-          Behavior can still change before the stable release.
+          Laila’s team is testing them before November payroll.
         </span>
       </div>
     </HoverCardContent>
@@ -153,8 +153,8 @@ const widthCode = `<HoverCard>
         <Badge color="green">Stable</Badge>
       </div>
       <p className="text-sm text-[var(--bh-content-subtle)]">
-        Adds the anatomy inspector to every component page and moves all
-        documentation onto one shared shell.
+        Adds Arabic booking to the Atrib Clinics app and lets patients in
+        Banha pay their visit fees online.
       </p>
     </div>
   </HoverCardContent>
@@ -167,9 +167,9 @@ const rtlCode = `<div dir="rtl" className="flex flex-wrap items-center gap-6">
     </HoverCardTrigger>
     <HoverCardContent dir="rtl">
       <div className="grid gap-1">
-        <strong>نظام بنهاتن التصميمي</strong>
+        <strong>أتريب لابز</strong>
         <span className="text-sm text-[var(--bh-content-subtle)]">
-          مكونات مبنية على الرموز التصميمية وجاهزة للاتجاهين.
+          استوديو منتجات في شارع فريد ندا ببنها.
         </span>
       </div>
     </HoverCardContent>
@@ -183,7 +183,7 @@ const rtlCode = `<div dir="rtl" className="flex flex-wrap items-center gap-6">
       <div className="grid gap-1">
         <strong>خطة الفريق</strong>
         <span className="text-sm text-[var(--bh-content-subtle)]">
-          مشاريع غير محدودة ومكتبات مكونات مشتركة.
+          مشاريع غير محدودة لـ25 شخصًا، 2,400 ج.م شهريًا.
         </span>
       </div>
     </HoverCardContent>
@@ -204,9 +204,9 @@ export function HoverCardPage() {
             </HoverCardTrigger>
             <HoverCardContent>
               <div className="grid gap-1">
-                <strong>Design System</strong>
+                <strong>Atrib Labs</strong>
                 <span className="text-sm text-[var(--bh-content-subtle)]">
-                  Tokens, components, and RTL-ready examples.
+                  A product studio on Farid Nada Street, Banha.
                 </span>
               </div>
             </HoverCardContent>
@@ -231,14 +231,14 @@ const hoverCardAlternatives: DocAlternative[] = [
     children: (
       <HoverCard>
         <HoverCardTrigger className="underline underline-offset-4">
-          @banhaten
+          @menna
         </HoverCardTrigger>
         <HoverCardContent>
           <div className="grid gap-[var(--bh-space-md-8)]">
             <div className="grid gap-1">
-              <strong>Banhaten Design System</strong>
+              <strong>Menna Hassan</strong>
               <span className="text-sm text-[var(--bh-content-subtle)]">
-                Token-first components for bilingual product surfaces.
+                Engineering manager at Atrib Labs, leading the web team.
               </span>
             </div>
             <div className="grid gap-1 text-sm text-[var(--bh-content-subtle)]">
@@ -247,21 +247,21 @@ const hoverCardAlternatives: DocAlternative[] = [
                   aria-hidden="true"
                   className="size-[var(--bh-space-3xl-16)]"
                 />
-                48 contributors
+                Leads 10 engineers
               </span>
               <span className="inline-flex items-center gap-[var(--bh-space-xs-4)]">
                 <MapPinIcon
                   aria-hidden="true"
                   className="size-[var(--bh-space-3xl-16)]"
                 />
-                Riyadh, Saudi Arabia
+                Banha, Egypt
               </span>
               <span className="inline-flex items-center gap-[var(--bh-space-xs-4)]">
                 <CalendarIcon
                   aria-hidden="true"
                   className="size-[var(--bh-space-3xl-16)]"
                 />
-                Shipping since 2024
+                Joined in March 2024
               </span>
             </div>
           </div>
@@ -285,7 +285,7 @@ const hoverCardAlternatives: DocAlternative[] = [
             <div className="grid gap-1">
               <strong>Team plan</strong>
               <span className="text-sm text-[var(--bh-content-subtle)]">
-                Unlimited projects and shared component libraries.
+                Unlimited projects for 25 people, EGP 2,400 a month.
               </span>
             </div>
           </HoverCardContent>
@@ -299,9 +299,9 @@ const hoverCardAlternatives: DocAlternative[] = [
           </HoverCardTrigger>
           <HoverCardContent>
             <div className="grid gap-1">
-              <strong>Beta feature</strong>
+              <strong>Arabic payslips</strong>
               <span className="text-sm text-[var(--bh-content-subtle)]">
-                Behavior can still change before the stable release.
+                Laila’s team is testing them before November payroll.
               </span>
             </div>
           </HoverCardContent>
@@ -388,8 +388,8 @@ const hoverCardAlternatives: DocAlternative[] = [
               <Badge color="green">Stable</Badge>
             </div>
             <p className="text-sm text-[var(--bh-content-subtle)]">
-              Adds the anatomy inspector to every component page and moves all
-              documentation onto one shared shell.
+              Adds Arabic booking to the Atrib Clinics app and lets patients in
+              Banha pay their visit fees online.
             </p>
           </div>
         </HoverCardContent>
@@ -410,9 +410,9 @@ const hoverCardAlternatives: DocAlternative[] = [
           </HoverCardTrigger>
           <HoverCardContent dir="rtl">
             <div className="grid gap-1">
-              <strong>نظام بنهاتن التصميمي</strong>
+              <strong>أتريب لابز</strong>
               <span className="text-sm text-[var(--bh-content-subtle)]">
-                مكونات مبنية على الرموز التصميمية وجاهزة للاتجاهين.
+                استوديو منتجات في شارع فريد ندا ببنها.
               </span>
             </div>
           </HoverCardContent>
@@ -426,7 +426,7 @@ const hoverCardAlternatives: DocAlternative[] = [
             <div className="grid gap-1">
               <strong>خطة الفريق</strong>
               <span className="text-sm text-[var(--bh-content-subtle)]">
-                مشاريع غير محدودة ومكتبات مكونات مشتركة.
+                مشاريع غير محدودة لـ25 شخصًا، 2,400 ج.م شهريًا.
               </span>
             </div>
           </HoverCardContent>

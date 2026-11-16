@@ -68,7 +68,7 @@ function ResizablePanel({
   return (
     <Panel
       className={cn(
-        "outline-none focus-visible:shadow-[var(--elevation-component-focus-ring)]",
+        "outline-none focus-visible:shadow-[var(--elevation-component-focus-stroke)]",
         className
       )}
       elementRef={setElementRef}

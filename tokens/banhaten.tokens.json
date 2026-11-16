@@ -793,16 +793,6 @@
           "value": "#FFFFFF",
           "alias": "colors/brand/color-on-brand-light"
         },
-        "content/on-success": {
-          "type": "color",
-          "value": "#FFFFFF",
-          "alias": "base/white"
-        },
-        "content/on-warning": {
-          "type": "color",
-          "value": "#FFFFFF",
-          "alias": "base/white"
-        },
         "content/on-neutral": {
           "type": "color",
           "value": "#FFFFFF",
@@ -987,36 +977,6 @@
           "type": "color",
           "value": "rgb(0 0 0 / 0.06)",
           "alias": "colors/neutral alpha/100"
-        },
-        "interactive/success/default": {
-          "type": "color",
-          "value": "#07712C",
-          "alias": "green/700"
-        },
-        "interactive/success/hover": {
-          "type": "color",
-          "value": "#075622",
-          "alias": "green/800"
-        },
-        "interactive/success/pressed": {
-          "type": "color",
-          "value": "#043F18",
-          "alias": "green/900"
-        },
-        "interactive/warning/default": {
-          "type": "color",
-          "value": "#AC4C03",
-          "alias": "amber/700"
-        },
-        "interactive/warning/hover": {
-          "type": "color",
-          "value": "#863E07",
-          "alias": "amber/800"
-        },
-        "interactive/warning/pressed": {
-          "type": "color",
-          "value": "#652C07",
-          "alias": "amber/900"
         },
         "interactive/secondary/default": {
           "type": "color",
@@ -1980,16 +1940,6 @@
           "value": "#FFFFFF",
           "alias": "colors/brand/color-on-brand-dark"
         },
-        "content/on-success": {
-          "type": "color",
-          "value": "#0E0E0F",
-          "alias": "colors/neutral dark/50"
-        },
-        "content/on-warning": {
-          "type": "color",
-          "value": "#0E0E0F",
-          "alias": "colors/neutral dark/50"
-        },
         "content/on-neutral": {
           "type": "color",
           "value": "#0E0E0F",
@@ -2174,36 +2124,6 @@
           "type": "color",
           "value": "rgb(255 255 255 / 0.08)",
           "alias": "colors/neutral alpha dark/100"
-        },
-        "interactive/success/default": {
-          "type": "color",
-          "value": "#2CC863",
-          "alias": "green/400"
-        },
-        "interactive/success/hover": {
-          "type": "color",
-          "value": "#51E585",
-          "alias": "green/300"
-        },
-        "interactive/success/pressed": {
-          "type": "color",
-          "value": "#0BAE45",
-          "alias": "green/500"
-        },
-        "interactive/warning/default": {
-          "type": "color",
-          "value": "#FFA136",
-          "alias": "amber/400"
-        },
-        "interactive/warning/hover": {
-          "type": "color",
-          "value": "#FFC369",
-          "alias": "amber/300"
-        },
-        "interactive/warning/pressed": {
-          "type": "color",
-          "value": "#EE7300",
-          "alias": "amber/500"
         },
         "interactive/secondary/default": {
           "type": "color",
@@ -5615,7 +5535,7 @@
       },
       "--bh-focus-ring-width": {
         "type": "alias",
-        "value": "var(--bh-space-xs-4)"
+        "value": "var(--bh-space-xxs-2)"
       },
       "--bh-font-family-mono": {
         "type": "string",
@@ -6551,11 +6471,11 @@
       },
       "--elevation-button-danger-focus": {
         "type": "shadow",
-        "value": "0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus-danger) 20%, transparent)"
+        "value": "0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus-danger) 30%, transparent)"
       },
       "--elevation-button-focus": {
         "type": "shadow",
-        "value": "0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 20%, transparent)"
+        "value": "0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 30%, transparent)"
       },
       "--elevation-button-group": {
         "type": "shadow",
@@ -6615,11 +6535,11 @@
       },
       "--elevation-component-danger-focus-ring": {
         "type": "shadow",
-        "value": "0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus-danger) 30%, transparent)"
+        "value": "0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus-danger) 40%, transparent)"
       },
       "--elevation-component-danger-focus-stroke": {
         "type": "shadow",
-        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-border-focus-danger), 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus-danger) 30%, transparent)"
+        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-border-focus-danger), 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus-danger) 40%, transparent)"
       },
       "--elevation-component-default": {
         "type": "shadow",
@@ -6627,19 +6547,27 @@
       },
       "--elevation-component-focus-ring": {
         "type": "shadow",
-        "value": "0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 30%, transparent)"
+        "value": "0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 40%, transparent)"
+      },
+      "--elevation-component-focus-ring-inset": {
+        "type": "shadow",
+        "value": "inset 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 40%, transparent)"
       },
       "--elevation-component-focus-ring-md": {
         "type": "shadow",
-        "value": "0px 0px 0px calc(var(--bh-border-width-strong) + var(--bh-border-width-default)) color-mix(in srgb, var(--bh-border-focus) 30%, transparent)"
+        "value": "0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 40%, transparent)"
       },
       "--elevation-component-focus-ring-sm": {
         "type": "shadow",
-        "value": "0px 0px 0px var(--bh-border-width-strong) color-mix(in srgb, var(--bh-border-focus) 30%, transparent)"
+        "value": "0px 0px 0px var(--bh-border-width-strong) color-mix(in srgb, var(--bh-border-focus) 40%, transparent)"
+      },
+      "--elevation-component-focus-outline": {
+        "type": "shadow",
+        "value": "0px 0px 0px var(--bh-border-width-default) var(--bh-border-focus), 0px 0px 0px calc(var(--bh-border-width-default) + var(--bh-focus-ring-width)) color-mix(in srgb, var(--bh-border-focus) 40%, transparent)"
       },
       "--elevation-component-focus-stroke": {
         "type": "shadow",
-        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-border-focus), 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 30%, transparent)"
+        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-border-focus), 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 40%, transparent)"
       },
       "--elevation-component-raised": {
         "type": "shadow",
@@ -6743,7 +6671,7 @@
       },
       "--elevation-radio-focus": {
         "type": "shadow",
-        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-border-brand-strong), inset 0px 0px 0px var(--bh-border-width-strong) color-mix(in srgb, var(--bh-border-focus) 30%, transparent), var(--elevation-component-default)"
+        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-border-brand-strong), 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 40%, transparent), var(--elevation-component-default)"
       },
       "--elevation-select-checkbox": {
         "type": "shadow",
@@ -6779,7 +6707,7 @@
       },
       "--elevation-slider-thumb-focus": {
         "type": "shadow",
-        "value": "inset 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 30%, transparent), var(--elevation-slider-thumb)"
+        "value": "0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 40%, transparent), var(--elevation-slider-thumb)"
       },
       "--elevation-slider-tooltip": {
         "type": "alias",
@@ -7011,6 +6939,42 @@
         "type": "dimension",
         "value": "7px"
       },
+      "--bh-avatar-action-ring-2xl": {
+        "type": "dimension",
+        "value": "2.1px"
+      },
+      "--bh-avatar-action-ring-3xl": {
+        "type": "dimension",
+        "value": "2.7px"
+      },
+      "--bh-avatar-action-ring-4xl": {
+        "type": "dimension",
+        "value": "3.4px"
+      },
+      "--bh-avatar-action-ring-large": {
+        "type": "dimension",
+        "value": "1.6px"
+      },
+      "--bh-avatar-action-ring-medium": {
+        "type": "dimension",
+        "value": "1.4px"
+      },
+      "--bh-avatar-action-ring-small": {
+        "type": "dimension",
+        "value": "1.2px"
+      },
+      "--bh-avatar-action-ring-tiny": {
+        "type": "dimension",
+        "value": "0.9px"
+      },
+      "--bh-avatar-action-ring-xlarge": {
+        "type": "dimension",
+        "value": "1.7px"
+      },
+      "--bh-avatar-action-ring-xsmall": {
+        "type": "alias",
+        "value": "var(--bh-space-xxxs-1)"
+      },
       "--bh-avatar-action-size-2xl": {
         "type": "alias",
         "value": "var(--bh-space-5xl-24)"
@@ -7046,6 +7010,22 @@
       "--bh-avatar-action-size-xsmall": {
         "type": "alias",
         "value": "var(--bh-space-xl-12)"
+      },
+      "--bh-avatar-action-x-circular": {
+        "type": "string",
+        "value": "84%"
+      },
+      "--bh-avatar-action-x-rounded": {
+        "type": "string",
+        "value": "91%"
+      },
+      "--bh-avatar-action-y-circular": {
+        "type": "string",
+        "value": "11%"
+      },
+      "--bh-avatar-action-y-rounded": {
+        "type": "string",
+        "value": "6%"
       },
       "--bh-avatar-fallback-font-size-2xl": {
         "type": "alias",
@@ -7199,9 +7179,33 @@
         "type": "alias",
         "value": "var(--bh-space-xxs-2)"
       },
+      "--bh-avatar-status-ring-large": {
+        "type": "dimension",
+        "value": "3px"
+      },
+      "--bh-avatar-status-ring-medium": {
+        "type": "dimension",
+        "value": "2.5px"
+      },
+      "--bh-avatar-status-ring-small": {
+        "type": "dimension",
+        "value": "1.8px"
+      },
       "--bh-avatar-status-ring-thin": {
         "type": "alias",
         "value": "var(--bh-space-xxxs-1)"
+      },
+      "--bh-avatar-status-ring-tiny": {
+        "type": "alias",
+        "value": "var(--bh-space-xxxs-1)"
+      },
+      "--bh-avatar-status-ring-xlarge": {
+        "type": "alias",
+        "value": "var(--bh-space-xs-4)"
+      },
+      "--bh-avatar-status-ring-xsmall": {
+        "type": "dimension",
+        "value": "1.3px"
       },
       "--bh-avatar-status-size-large": {
         "type": "alias",
@@ -7227,6 +7231,22 @@
         "type": "alias",
         "value": "var(--bh-space-md-8)"
       },
+      "--bh-avatar-status-x-circular": {
+        "type": "string",
+        "value": "89.4%"
+      },
+      "--bh-avatar-status-x-rounded": {
+        "type": "string",
+        "value": "91.5%"
+      },
+      "--bh-avatar-status-y-circular": {
+        "type": "string",
+        "value": "80.8%"
+      },
+      "--bh-avatar-status-y-rounded": {
+        "type": "string",
+        "value": "86%"
+      },
       "--bh-badge-flag-size": {
         "type": "alias",
         "value": "var(--bh-space-3xl-16)"
@@ -7237,7 +7257,7 @@
       },
       "--bh-badge-focus-ring-width": {
         "type": "alias",
-        "value": "var(--bh-space-xs-4)"
+        "value": "var(--bh-focus-ring-width)"
       },
       "--bh-badge-icon-label-padding-x": {
         "type": "alias",
@@ -9801,7 +9821,7 @@
       },
       "--bh-tag-focus-ring-width": {
         "type": "alias",
-        "value": "calc(var(--bh-border-width-strong) + var(--bh-border-width-default))"
+        "value": "var(--bh-focus-ring-width)"
       },
       "--bh-tag-icon-size": {
         "type": "alias",
@@ -9845,7 +9865,7 @@
       },
       "--bh-textarea-focus-ring-width": {
         "type": "alias",
-        "value": "var(--bh-space-xs-4)"
+        "value": "var(--bh-focus-ring-width)"
       },
       "--bh-textarea-gap": {
         "type": "alias",
@@ -10007,11 +10027,11 @@
     "darkEffects": {
       "--elevation-button-danger-focus": {
         "type": "shadow",
-        "value": "0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus-danger) 20%, transparent)"
+        "value": "0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus-danger) 30%, transparent)"
       },
       "--elevation-button-focus": {
         "type": "shadow",
-        "value": "0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 20%, transparent)"
+        "value": "0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 30%, transparent)"
       },
       "--elevation-button-group": {
         "type": "shadow",
@@ -10055,11 +10075,11 @@
       },
       "--elevation-component-danger-focus-ring": {
         "type": "shadow",
-        "value": "0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus-danger) 30%, transparent)"
+        "value": "0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus-danger) 40%, transparent)"
       },
       "--elevation-component-danger-focus-stroke": {
         "type": "shadow",
-        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-border-focus-danger), 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus-danger) 30%, transparent)"
+        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-border-focus-danger), 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus-danger) 40%, transparent)"
       },
       "--elevation-component-default": {
         "type": "shadow",
@@ -10067,19 +10087,27 @@
       },
       "--elevation-component-focus-ring": {
         "type": "shadow",
-        "value": "0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 30%, transparent)"
+        "value": "0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 40%, transparent)"
+      },
+      "--elevation-component-focus-ring-inset": {
+        "type": "shadow",
+        "value": "inset 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 40%, transparent)"
       },
       "--elevation-component-focus-ring-md": {
         "type": "shadow",
-        "value": "0px 0px 0px calc(var(--bh-border-width-strong) + var(--bh-border-width-default)) color-mix(in srgb, var(--bh-border-focus) 30%, transparent)"
+        "value": "0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 40%, transparent)"
       },
       "--elevation-component-focus-ring-sm": {
         "type": "shadow",
-        "value": "0px 0px 0px var(--bh-border-width-strong) color-mix(in srgb, var(--bh-border-focus) 30%, transparent)"
+        "value": "0px 0px 0px var(--bh-border-width-strong) color-mix(in srgb, var(--bh-border-focus) 40%, transparent)"
+      },
+      "--elevation-component-focus-outline": {
+        "type": "shadow",
+        "value": "0px 0px 0px var(--bh-border-width-default) var(--bh-border-focus), 0px 0px 0px calc(var(--bh-border-width-default) + var(--bh-focus-ring-width)) color-mix(in srgb, var(--bh-border-focus) 40%, transparent)"
       },
       "--elevation-component-focus-stroke": {
         "type": "shadow",
-        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-border-focus), 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 30%, transparent)"
+        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-border-focus), 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 40%, transparent)"
       },
       "--elevation-component-raised": {
         "type": "shadow",
@@ -10155,7 +10183,7 @@
       },
       "--elevation-radio-focus": {
         "type": "shadow",
-        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-border-brand-strong), inset 0px 0px 0px var(--bh-border-width-strong) color-mix(in srgb, var(--bh-border-focus) 30%, transparent), var(--elevation-component-default)"
+        "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-border-brand-strong), 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 40%, transparent), var(--elevation-component-default)"
       },
       "--elevation-select-checkbox": {
         "type": "shadow",
@@ -10183,7 +10211,7 @@
       },
       "--elevation-slider-thumb-focus": {
         "type": "shadow",
-        "value": "inset 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 30%, transparent), var(--elevation-slider-thumb)"
+        "value": "0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 40%, transparent), var(--elevation-slider-thumb)"
       },
       "--elevation-slider-tooltip": {
         "type": "alias",
