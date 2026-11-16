@@ -79,7 +79,8 @@
     "appearance": {
       "type": "\"calendar\" | \"select\" | \"field\"",
       "default": "calendar",
-      "description": "DatePicker only. calendar leads with the calendar icon and shows the day and long month; select reads like a Select field, with the date as day, short month and year (15 Nov 2026) and a trailing chevron; field reads like a text Input, with the date as day, long month and year (1 December 2026) and no icon."
+      "description": "DatePicker only. calendar leads with the calendar icon and shows the day and long month; select reads like a Select field, with the date as day, short month and year (15 Nov 2026) and a trailing chevron; field reads like a text Input, with the date as day, long month and year (1 December 2026) and no icon.",
+      "since": "unreleased"
     },
     "density": {
       "type": "\"compact\" | \"default\" | \"comfortable\"",
@@ -89,7 +90,8 @@
     "formatValue": {
       "type": "(date: Date) => React.ReactNode",
       "default": null,
-      "description": "DatePicker only. Replaces the trigger text with your own format of the selected date."
+      "description": "DatePicker only. Replaces the trigger text with your own format of the selected date.",
+      "since": "unreleased"
     },
     "icon": {
       "type": "React.ReactNode",
