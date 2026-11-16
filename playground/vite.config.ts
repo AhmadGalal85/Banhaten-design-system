@@ -158,6 +158,11 @@ export default defineConfig({
     fs: {
       allow: [root, path.resolve(root, "..")],
     },
+    watch: {
+      // Playwright writes traces to output/ during e2e runs. Skip them so the
+      // dev server isn't handling trace files while the pages under test load.
+      ignored: ["**/output/**"],
+    },
   },
   test: {
     css: true,
