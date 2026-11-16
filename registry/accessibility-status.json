@@ -532,6 +532,14 @@
         },
         {
           "file": "playground/src/test/date-picker.test.tsx",
+          "test": "shows a field-style trigger with the long date and no icon"
+        },
+        {
+          "file": "playground/src/test/date-picker.test.tsx",
+          "test": "shows a select-style trigger with the full date, or a format of your own"
+        },
+        {
+          "file": "playground/src/test/date-picker.test.tsx",
           "test": "supports uncontrolled and controlled popover open state"
         }
       ],

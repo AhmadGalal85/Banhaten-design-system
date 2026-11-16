@@ -195,12 +195,13 @@ Open the live component page or run `npx banhaten docs sidebar` to inspect sourc
 <!-- recent-changes:start -->
 ## Recent changes
 
-Generated from CHANGELOG.md by `npm run changes:build`. Showing the latest 6 of 12; the [changelog](../../../CHANGELOG.md) has the rest.
+Generated from CHANGELOG.md by `npm run changes:build`. Showing the latest 6 of 13; the [changelog](../../../CHANGELOG.md) has the rest.
 
 ### Next release
 
 - **Changed:** `SidebarHeaderWorkspaceSwitch` defaults `label` to `Atrib Labs`, the sample company in the Figma library; it was `Acme Inc`.
 - **Changed:** **Sidebar**: the body has 10px inline padding (`--bh-sidebar-padding`).
+- **Changed:** Sidebar `size="comfortable"` rounds hover, focus and active rows to 8px, the radius of the row itself, as in its library frame; they were 6px. Other sizes keep 6px.
 
 ### 0.8.0 (2026-11-08)
 
@@ -213,7 +214,6 @@ Generated from CHANGELOG.md by `npm run changes:build`. Showing the latest 6 of 
 ### 0.6.0 (2026-10-28)
 
 - **Added:** Sidebar `size="comfortable"` on `SidebarProvider` for application shells with 40px navigation rows. While expanded it uses 40px rows 8px apart, body-md labels, 16px shell padding, a 24px section gap, a heading-md brand, and 20px group labels. The collapsed rail and the default size are unchanged.
-- **Added:** `SidebarHeaderBrand` accepts `subtitle` for a stacked module line and `logo={false}` for a text-only brand.
 <!-- recent-changes:end -->
 
 <!-- registry-contract:start -->
