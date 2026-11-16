@@ -141,8 +141,10 @@ export function App() {
   const showDocsToc = shouldShowDocsToc(page)
 
   React.useEffect(() => {
+    // Templates pages set their own title, which names the open template.
+    if (page.startsWith("templates-")) return
     document.title = `${activeNavItem.label} – Banhaten design system`
-  }, [activeNavItem.label])
+  }, [activeNavItem.label, page])
 
   return (
     <div className="min-h-screen bg-background text-foreground">

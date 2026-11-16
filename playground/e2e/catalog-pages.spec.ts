@@ -26,7 +26,9 @@ test.describe("catalog route sweep", () => {
             waitUntil: "domcontentloaded",
           })
           await expect(page).toHaveTitle(
-            `${definition.label} – Banhaten design system`
+            definition.id.startsWith("templates-")
+              ? `${definition.label} – Templates – Banhaten design system`
+              : `${definition.label} – Banhaten design system`
           )
           await expect(page.locator("main#main-content")).toBeVisible()
           await expect(
