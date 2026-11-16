@@ -7,266 +7,96 @@ import {
   type NewComponentPageId,
   type StaticPlaygroundPage,
 } from "./page-definitions"
-import type { PlaygroundPage } from "./navigation"
+import { getPageFromHash, type PlaygroundPage } from "./navigation"
 import type { BrandTheme, Direction, RadiusMode, Theme } from "./types"
 
-const NewComponentsPage = React.lazy(() => import("../new-components-page"))
-const AssetsPage = React.lazy(async () => ({
-  default: (await import("../pages/AssetsPage")).AssetsPage,
-}))
-const AccordionComponentPage = React.lazy(async () => ({
-  default: (await import("../pages/AccordionPage")).AccordionPage,
-}))
-const AlertDialogComponentPage = React.lazy(async () => ({
-  default: (await import("../pages/AlertDialogPage")).AlertDialogPage,
-}))
-const AlertComponentPage = React.lazy(async () => ({
-  default: (await import("../pages/AlertPage")).AlertPage,
-}))
-const AspectRatioComponentPage = React.lazy(async () => ({
-  default: (await import("../pages/AspectRatioPage")).AspectRatioPage,
-}))
-const AutocompleteComponentPage = React.lazy(async () => ({
-  default: (await import("../pages/AutocompletePage")).AutocompletePage,
-}))
-const AttributeComponentPage = React.lazy(async () => ({
-  default: (await import("../pages/AttributePage")).AttributePage,
-}))
-const AvatarComponentPage = React.lazy(async () => ({
-  default: (await import("../pages/AvatarPage")).AvatarPage,
-}))
-const BadgeComponentPage = React.lazy(async () => ({
-  default: (await import("../pages/BadgePage")).BadgePage,
-}))
-const ButtonComponentPage = React.lazy(async () => ({
-  default: (await import("../pages/ButtonPage")).ButtonPage,
-}))
-const ButtonGroupComponentPage = React.lazy(async () => ({
-  default: (await import("../pages/ButtonGroupPage")).ButtonGroupPage,
-}))
-const AppHeaderComponentPage = React.lazy(async () => ({
-  default: (await import("../pages/AppHeaderPage")).AppHeaderPage,
-}))
-const SegmentedControlComponentPage = React.lazy(async () => ({
-  default: (await import("../pages/SegmentedControlPage")).SegmentedControlPage,
-}))
-const CardComponentPage = React.lazy(async () => ({
-  default: (await import("../pages/CardPage")).CardPage,
-}))
-const CarouselComponentPage = React.lazy(async () => ({
-  default: (await import("../pages/CarouselPage")).CarouselPage,
-}))
-const ChartComponentPage = React.lazy(async () => ({
-  default: (await import("../pages/ChartPage")).ChartPage,
-}))
-const ChartFamilyPage = React.lazy(async () => ({
-  default: (await import("../pages/ChartPage")).ChartFamilyPage,
-}))
-const ChartBlocksPage = React.lazy(async () => ({
-  default: (await import("../pages/ChartPage")).ChartBlocksPage,
-}))
-const ChartComponentsPage = React.lazy(async () => ({
-  default: (await import("../pages/ChartPage")).ChartComponentsPage,
-}))
-const CheckboxComponentPage = React.lazy(async () => ({
-  default: (await import("../pages/CheckboxPage")).CheckboxPage,
-}))
-const CollapsibleComponentPage = React.lazy(async () => ({
-  default: (await import("../pages/CollapsiblePage")).CollapsiblePage,
-}))
-const CommandComponentPage = React.lazy(async () => ({
-  default: (await import("../pages/CommandPage")).CommandPage,
-}))
-const ContextMenuComponentPage = React.lazy(async () => ({
-  default: (await import("../pages/ContextMenuPage")).ContextMenuPage,
-}))
-const DatePickerComponentPage = React.lazy(async () => ({
-  default: (await import("../pages/DatePickerPage")).DatePickerPage,
-}))
-const DividerComponentPage = React.lazy(async () => ({
-  default: (await import("../pages/DividerPage")).DividerPage,
-}))
-const FieldComponentPage = React.lazy(async () => ({
-  default: (await import("../pages/FieldPage")).FieldPage,
-}))
-const InputOtpComponentPage = React.lazy(async () => ({
-  default: (await import("../pages/InputOtpPage")).InputOtpPage,
-}))
-const InputGroupComponentPage = React.lazy(async () => ({
-  default: (await import("../pages/InputGroupPage")).InputGroupPage,
-}))
-const InputComponentPage = React.lazy(async () => ({
-  default: (await import("../pages/InputPage")).InputPage,
-}))
-const ItemComponentPage = React.lazy(async () => ({
-  default: (await import("../pages/ItemPage")).ItemPage,
-}))
-const KbdComponentPage = React.lazy(async () => ({
-  default: (await import("../pages/KbdPage")).KbdPage,
-}))
-const LabelComponentPage = React.lazy(async () => ({
-  default: (await import("../pages/LabelPage")).LabelPage,
-}))
-const MenuComponentPage = React.lazy(async () => ({
-  default: (await import("../pages/MenuPage")).MenuPage,
-}))
-const MenubarComponentPage = React.lazy(async () => ({
-  default: (await import("../pages/MenubarPage")).MenubarPage,
-}))
-const ModalComponentPage = React.lazy(async () => ({
-  default: (await import("../pages/ModalPage")).ModalPage,
-}))
-const NativeSelectComponentPage = React.lazy(async () => ({
-  default: (await import("../pages/NativeSelectPage")).NativeSelectPage,
-}))
-const NavigationMenuComponentPage = React.lazy(async () => ({
-  default: (await import("../pages/NavigationMenuPage")).NavigationMenuPage,
-}))
-const PaginationComponentPage = React.lazy(async () => ({
-  default: (await import("../pages/PaginationPage")).PaginationPage,
-}))
-const PopoverComponentPage = React.lazy(async () => ({
-  default: (await import("../pages/PopoverPage")).PopoverPage,
-}))
-const ProgressComponentPage = React.lazy(async () => ({
-  default: (await import("../pages/ProgressPage")).ProgressPage,
-}))
-const ProgressSliderComponentPage = React.lazy(async () => ({
-  default: (await import("../pages/ProgressSliderPage")).ProgressSliderPage,
-}))
-const RadioCardComponentPage = React.lazy(async () => ({
-  default: (await import("../pages/RadioCardPage")).RadioCardPage,
-}))
-const RadioGroupComponentPage = React.lazy(async () => ({
-  default: (await import("../pages/RadioGroupPage")).RadioGroupPage,
-}))
-const ResizableComponentPage = React.lazy(async () => ({
-  default: (await import("../pages/ResizablePage")).ResizablePage,
-}))
-const SelectComponentPage = React.lazy(async () => ({
-  default: (await import("../pages/SelectPage")).SelectPage,
-}))
-const SheetComponentPage = React.lazy(async () => ({
-  default: (await import("../pages/SheetPage")).SheetPage,
-}))
-const SidebarComponentPage = React.lazy(async () => ({
-  default: (await import("../pages/SidebarPage")).SidebarPage,
-}))
-const SkeletonComponentPage = React.lazy(async () => ({
-  default: (await import("../pages/SkeletonPage")).SkeletonPage,
-}))
-const SliderComponentPage = React.lazy(async () => ({
-  default: (await import("../pages/SliderPage")).SliderPage,
-}))
-const SocialButtonComponentPage = React.lazy(async () => ({
-  default: (await import("../pages/SocialButtonPage")).SocialButtonPage,
-}))
-const SpinnerComponentPage = React.lazy(async () => ({
-  default: (await import("../pages/SpinnerPage")).SpinnerPage,
-}))
-const ScrollAreaComponentPage = React.lazy(async () => ({
-  default: (await import("../pages/ScrollAreaPage")).ScrollAreaPage,
-}))
-const TagComponentPage = React.lazy(async () => ({
-  default: (await import("../pages/TagPage")).TagPage,
-}))
-const TabsComponentPage = React.lazy(async () => ({
-  default: (await import("../pages/TabsPage")).TabsPage,
-}))
-const TextareaComponentPage = React.lazy(async () => ({
-  default: (await import("../pages/TextareaPage")).TextareaPage,
-}))
-const ToastComponentPage = React.lazy(async () => ({
-  default: (await import("../pages/ToastPage")).ToastPage,
-}))
-const ToggleComponentPage = React.lazy(async () => ({
-  default: (await import("../pages/TogglePage")).TogglePage,
-}))
-const ToolbarComponentPage = React.lazy(async () => ({
-  default: (await import("../pages/ToolbarPage")).ToolbarPage,
-}))
-const TooltipComponentPage = React.lazy(async () => ({
-  default: (await import("../pages/TooltipPage")).TooltipPage,
-}))
-const HoverCardComponentPage = React.lazy(async () => ({
-  default: (await import("../pages/HoverCardPage")).HoverCardPage,
-}))
-const AgentInputComponentPage = React.lazy(async () => ({
-  default: (await import("../pages/AgentInputPage")).AgentInputPage,
-}))
-const ApprovalCardComponentPage = React.lazy(async () => ({
-  default: (await import("../pages/ApprovalCardPage")).ApprovalCardPage,
-}))
-const InlineCitationsComponentPage = React.lazy(async () => ({
-  default: (await import("../pages/InlineCitationsPage")).InlineCitationsPage,
-}))
-const StreamingTextComponentPage = React.lazy(async () => ({
-  default: (await import("../pages/StreamingTextPage")).StreamingTextPage,
-}))
-const TaskListComponentPage = React.lazy(async () => ({
-  default: (await import("../pages/TaskListPage")).TaskListPage,
-}))
-const ThinkingReasoningComponentPage = React.lazy(async () => ({
-  default: (await import("../pages/ThinkingReasoningPage")).ThinkingReasoningPage,
-}))
-const ThinkingStateComponentPage = React.lazy(async () => ({
-  default: (await import("../pages/ThinkingStatePage")).ThinkingStatePage,
-}))
-const ShimmerTextComponentPage = React.lazy(async () => ({
-  default: (await import("../pages/ShimmerTextPage")).ShimmerTextPage,
-}))
-const RollingCountComponentPage = React.lazy(async () => ({
-  default: (await import("../pages/RollingCountPage")).RollingCountPage,
-}))
+const NewComponentsPage = lazyPage(() => import("../new-components-page"), (module) => module.default)
+const AssetsPage = lazyPage(() => import("../pages/AssetsPage"), (module) => module.AssetsPage)
+const AccordionComponentPage = lazyPage(() => import("../pages/AccordionPage"), (module) => module.AccordionPage)
+const AlertDialogComponentPage = lazyPage(() => import("../pages/AlertDialogPage"), (module) => module.AlertDialogPage)
+const AlertComponentPage = lazyPage(() => import("../pages/AlertPage"), (module) => module.AlertPage)
+const AspectRatioComponentPage = lazyPage(() => import("../pages/AspectRatioPage"), (module) => module.AspectRatioPage)
+const AutocompleteComponentPage = lazyPage(() => import("../pages/AutocompletePage"), (module) => module.AutocompletePage)
+const AttributeComponentPage = lazyPage(() => import("../pages/AttributePage"), (module) => module.AttributePage)
+const AvatarComponentPage = lazyPage(() => import("../pages/AvatarPage"), (module) => module.AvatarPage)
+const BadgeComponentPage = lazyPage(() => import("../pages/BadgePage"), (module) => module.BadgePage)
+const ButtonComponentPage = lazyPage(() => import("../pages/ButtonPage"), (module) => module.ButtonPage)
+const ButtonGroupComponentPage = lazyPage(() => import("../pages/ButtonGroupPage"), (module) => module.ButtonGroupPage)
+const AppHeaderComponentPage = lazyPage(() => import("../pages/AppHeaderPage"), (module) => module.AppHeaderPage)
+const SegmentedControlComponentPage = lazyPage(() => import("../pages/SegmentedControlPage"), (module) => module.SegmentedControlPage)
+const CardComponentPage = lazyPage(() => import("../pages/CardPage"), (module) => module.CardPage)
+const CarouselComponentPage = lazyPage(() => import("../pages/CarouselPage"), (module) => module.CarouselPage)
+const ChartComponentPage = lazyPage(() => import("../pages/ChartPage"), (module) => module.ChartPage)
+const ChartFamilyPage = lazyPage(() => import("../pages/ChartPage"), (module) => module.ChartFamilyPage)
+const ChartBlocksPage = lazyPage(() => import("../pages/ChartPage"), (module) => module.ChartBlocksPage)
+const ChartComponentsPage = lazyPage(() => import("../pages/ChartPage"), (module) => module.ChartComponentsPage)
+const CheckboxComponentPage = lazyPage(() => import("../pages/CheckboxPage"), (module) => module.CheckboxPage)
+const CollapsibleComponentPage = lazyPage(() => import("../pages/CollapsiblePage"), (module) => module.CollapsiblePage)
+const CommandComponentPage = lazyPage(() => import("../pages/CommandPage"), (module) => module.CommandPage)
+const ContextMenuComponentPage = lazyPage(() => import("../pages/ContextMenuPage"), (module) => module.ContextMenuPage)
+const DatePickerComponentPage = lazyPage(() => import("../pages/DatePickerPage"), (module) => module.DatePickerPage)
+const DividerComponentPage = lazyPage(() => import("../pages/DividerPage"), (module) => module.DividerPage)
+const FieldComponentPage = lazyPage(() => import("../pages/FieldPage"), (module) => module.FieldPage)
+const InputOtpComponentPage = lazyPage(() => import("../pages/InputOtpPage"), (module) => module.InputOtpPage)
+const InputGroupComponentPage = lazyPage(() => import("../pages/InputGroupPage"), (module) => module.InputGroupPage)
+const InputComponentPage = lazyPage(() => import("../pages/InputPage"), (module) => module.InputPage)
+const ItemComponentPage = lazyPage(() => import("../pages/ItemPage"), (module) => module.ItemPage)
+const KbdComponentPage = lazyPage(() => import("../pages/KbdPage"), (module) => module.KbdPage)
+const LabelComponentPage = lazyPage(() => import("../pages/LabelPage"), (module) => module.LabelPage)
+const MenuComponentPage = lazyPage(() => import("../pages/MenuPage"), (module) => module.MenuPage)
+const MenubarComponentPage = lazyPage(() => import("../pages/MenubarPage"), (module) => module.MenubarPage)
+const ModalComponentPage = lazyPage(() => import("../pages/ModalPage"), (module) => module.ModalPage)
+const NativeSelectComponentPage = lazyPage(() => import("../pages/NativeSelectPage"), (module) => module.NativeSelectPage)
+const NavigationMenuComponentPage = lazyPage(() => import("../pages/NavigationMenuPage"), (module) => module.NavigationMenuPage)
+const PaginationComponentPage = lazyPage(() => import("../pages/PaginationPage"), (module) => module.PaginationPage)
+const PopoverComponentPage = lazyPage(() => import("../pages/PopoverPage"), (module) => module.PopoverPage)
+const ProgressComponentPage = lazyPage(() => import("../pages/ProgressPage"), (module) => module.ProgressPage)
+const ProgressSliderComponentPage = lazyPage(() => import("../pages/ProgressSliderPage"), (module) => module.ProgressSliderPage)
+const RadioCardComponentPage = lazyPage(() => import("../pages/RadioCardPage"), (module) => module.RadioCardPage)
+const RadioGroupComponentPage = lazyPage(() => import("../pages/RadioGroupPage"), (module) => module.RadioGroupPage)
+const ResizableComponentPage = lazyPage(() => import("../pages/ResizablePage"), (module) => module.ResizablePage)
+const SelectComponentPage = lazyPage(() => import("../pages/SelectPage"), (module) => module.SelectPage)
+const SheetComponentPage = lazyPage(() => import("../pages/SheetPage"), (module) => module.SheetPage)
+const SidebarComponentPage = lazyPage(() => import("../pages/SidebarPage"), (module) => module.SidebarPage)
+const SkeletonComponentPage = lazyPage(() => import("../pages/SkeletonPage"), (module) => module.SkeletonPage)
+const SliderComponentPage = lazyPage(() => import("../pages/SliderPage"), (module) => module.SliderPage)
+const SocialButtonComponentPage = lazyPage(() => import("../pages/SocialButtonPage"), (module) => module.SocialButtonPage)
+const SpinnerComponentPage = lazyPage(() => import("../pages/SpinnerPage"), (module) => module.SpinnerPage)
+const ScrollAreaComponentPage = lazyPage(() => import("../pages/ScrollAreaPage"), (module) => module.ScrollAreaPage)
+const TagComponentPage = lazyPage(() => import("../pages/TagPage"), (module) => module.TagPage)
+const TabsComponentPage = lazyPage(() => import("../pages/TabsPage"), (module) => module.TabsPage)
+const TextareaComponentPage = lazyPage(() => import("../pages/TextareaPage"), (module) => module.TextareaPage)
+const ToastComponentPage = lazyPage(() => import("../pages/ToastPage"), (module) => module.ToastPage)
+const ToggleComponentPage = lazyPage(() => import("../pages/TogglePage"), (module) => module.TogglePage)
+const ToolbarComponentPage = lazyPage(() => import("../pages/ToolbarPage"), (module) => module.ToolbarPage)
+const TooltipComponentPage = lazyPage(() => import("../pages/TooltipPage"), (module) => module.TooltipPage)
+const HoverCardComponentPage = lazyPage(() => import("../pages/HoverCardPage"), (module) => module.HoverCardPage)
+const AgentInputComponentPage = lazyPage(() => import("../pages/AgentInputPage"), (module) => module.AgentInputPage)
+const ApprovalCardComponentPage = lazyPage(() => import("../pages/ApprovalCardPage"), (module) => module.ApprovalCardPage)
+const InlineCitationsComponentPage = lazyPage(() => import("../pages/InlineCitationsPage"), (module) => module.InlineCitationsPage)
+const StreamingTextComponentPage = lazyPage(() => import("../pages/StreamingTextPage"), (module) => module.StreamingTextPage)
+const TaskListComponentPage = lazyPage(() => import("../pages/TaskListPage"), (module) => module.TaskListPage)
+const ThinkingReasoningComponentPage = lazyPage(() => import("../pages/ThinkingReasoningPage"), (module) => module.ThinkingReasoningPage)
+const ThinkingStateComponentPage = lazyPage(() => import("../pages/ThinkingStatePage"), (module) => module.ThinkingStatePage)
+const ShimmerTextComponentPage = lazyPage(() => import("../pages/ShimmerTextPage"), (module) => module.ShimmerTextPage)
+const RollingCountComponentPage = lazyPage(() => import("../pages/RollingCountPage"), (module) => module.RollingCountPage)
 
-const ComponentMatrixPage = React.lazy(async () => ({
-  default: (await import("./component-matrix")).ComponentMatrixPage,
-}))
-const ColorContrastPage = React.lazy(async () => ({
-  default: (await import("./color-contrast-page")).ColorContrastPage,
-}))
-const ColorsPage = React.lazy(async () => ({
-  default: (await import("./token-pages")).ColorsPage,
-}))
-const OpacityPage = React.lazy(async () => ({
-  default: (await import("./token-pages")).OpacityPage,
-}))
-const ChangelogPage = React.lazy(async () => ({
-  default: (await import("./changelog-page")).ChangelogPage,
-}))
-const OverviewPage = React.lazy(async () => ({
-  default: (await import("./token-pages")).OverviewPage,
-}))
-const RadiusTokensPage = React.lazy(async () => ({
-  default: (await import("./token-pages")).RadiusTokensPage,
-}))
-const ElevationPage = React.lazy(async () => ({
-  default: (await import("./token-pages")).ElevationPage,
-}))
-const SpacingPage = React.lazy(async () => ({
-  default: (await import("./token-pages")).SpacingPage,
-}))
-const ThemesPage = React.lazy(async () => ({
-  default: (await import("./token-pages")).ThemesPage,
-}))
-const TypographyPage = React.lazy(async () => ({
-  default: (await import("./token-pages")).TypographyPage,
-}))
-const AiLabPage = React.lazy(async () => ({
-  default: (await import("../pages/ai-lab")).AiLabPage,
-}))
-const ThemeLabPage = React.lazy(async () => ({
-  default: (await import("./theme-lab")).ThemeLabPage,
-}))
-const TestLabV2Page = React.lazy(async () => ({
-  default: (await import("./test-lab-v2")).TestLabV2Page,
-}))
-const TemplatesPage = React.lazy(async () => ({
-  default: (await import("./templates")).TemplatesPage,
-}))
-const DemosPage = React.lazy(async () => ({
-  default: (await import("./demos")).DemosPage,
-}))
+const ComponentMatrixPage = lazyPage(() => import("./component-matrix"), (module) => module.ComponentMatrixPage)
+const ColorContrastPage = lazyPage(() => import("./color-contrast-page"), (module) => module.ColorContrastPage)
+const ColorsPage = lazyPage(() => import("./token-pages"), (module) => module.ColorsPage)
+const OpacityPage = lazyPage(() => import("./token-pages"), (module) => module.OpacityPage)
+const ChangelogPage = lazyPage(() => import("./changelog-page"), (module) => module.ChangelogPage)
+const OverviewPage = lazyPage(() => import("./token-pages"), (module) => module.OverviewPage)
+const RadiusTokensPage = lazyPage(() => import("./token-pages"), (module) => module.RadiusTokensPage)
+const ElevationPage = lazyPage(() => import("./token-pages"), (module) => module.ElevationPage)
+const SpacingPage = lazyPage(() => import("./token-pages"), (module) => module.SpacingPage)
+const ThemesPage = lazyPage(() => import("./token-pages"), (module) => module.ThemesPage)
+const TypographyPage = lazyPage(() => import("./token-pages"), (module) => module.TypographyPage)
+const AiLabPage = lazyPage(() => import("../pages/ai-lab"), (module) => module.AiLabPage)
+const ThemeLabPage = lazyPage(() => import("./theme-lab"), (module) => module.ThemeLabPage)
+const TestLabV2Page = lazyPage(() => import("./test-lab-v2"), (module) => module.TestLabV2Page)
+const TemplatesPage = lazyPage(() => import("./templates"), (module) => module.TemplatesPage)
+const DemosPage = lazyPage(() => import("./demos"), (module) => module.DemosPage)
 
 type RouteContext = {
   brandTheme: BrandTheme
@@ -482,6 +312,73 @@ export function PlaygroundRoute({
         tokens,
       })}
     </React.Suspense>
+  )
+}
+
+/**
+ * Loads a page's code as soon as the reader points at or focuses a link to it,
+ * so the page is usually ready by the time the click lands.
+ */
+export function usePreloadLinkedPages() {
+  React.useEffect(() => {
+    const onIntent = (event: Event) => {
+      if (!(event.target instanceof Element)) return
+      const href = event.target.closest("a[href^='#']")?.getAttribute("href")
+      if (href && href.length > 1) preloadPlaygroundPage(getPageFromHash(href))
+    }
+
+    document.addEventListener("pointerover", onIntent, { passive: true })
+    document.addEventListener("focusin", onIntent)
+    return () => {
+      document.removeEventListener("pointerover", onIntent)
+      document.removeEventListener("focusin", onIntent)
+    }
+  }, [])
+}
+
+export function preloadPlaygroundPage(page: PlaygroundPage) {
+  const component = isNewComponentPageId(page)
+    ? NewComponentsPage
+    : getRouteComponent(staticPageRouteMap.get(page))
+  component?.preload().catch(() => {
+    // A failed preload is retried when the page renders, which shows the error.
+  })
+}
+
+const preloadProps: RouteContext = {
+  brandTheme: "blue",
+  direction: "ltr",
+  radiusMode: "default",
+  theme: "light",
+  tokens: {},
+}
+
+function getRouteComponent(renderPage: StaticPageRenderer | undefined) {
+  // Each route renders its lazy page component at the top, so its element type
+  // tells which code to load without keeping a second page-to-module table.
+  const element = renderPage?.(preloadProps)
+  if (!React.isValidElement(element)) return undefined
+  const type = element.type as Partial<PreloadablePage>
+  return typeof type.preload === "function" ? (type as PreloadablePage) : undefined
+}
+
+type PreloadablePage = { preload: () => Promise<unknown> }
+
+function lazyPage<Module, Component extends React.ComponentType<any>>(
+  load: () => Promise<Module>,
+  pick: (module: Module) => Component
+) {
+  let pending: Promise<Module> | undefined
+  const preload = () => {
+    pending ??= load().catch((error: unknown) => {
+      pending = undefined
+      throw error
+    })
+    return pending
+  }
+  return Object.assign(
+    React.lazy(async () => ({ default: pick(await preload()) })),
+    { preload }
   )
 }
 

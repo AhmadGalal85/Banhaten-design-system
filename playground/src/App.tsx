@@ -49,7 +49,7 @@ import {
   readShowInternalPages,
   writeShowInternalPages,
 } from "./app/internal-pages"
-import { PlaygroundRoute } from "./app/page-router"
+import { PlaygroundRoute, usePreloadLinkedPages } from "./app/page-router"
 import type {
   ArabicFont,
   BrandTheme,
@@ -93,6 +93,7 @@ export function App() {
     readShowInternalPages
   )
   const { page, isPending: isPagePending } = usePlaygroundPage()
+  usePreloadLinkedPages()
   const isFullCanvas = isFullCanvasPage(page)
   // A direct link to an internal page still shows its group, so the reader
   // can see where they are.
