@@ -418,8 +418,10 @@ test.describe("documentation shell", () => {
     await page.goto("/#overview")
     const search = page.getByRole("searchbox", { name: "Search documentation" })
     await search.fill("color contrast")
-    await expect(page.getByRole("link", { name: "Color Contrast", exact: true })).toBeVisible()
-    await expect(page.getByRole("link", { name: "Button", exact: true })).toBeHidden()
+    // The Overview page links to the same pages, so look inside the navigation.
+    const navigation = page.getByRole("navigation")
+    await expect(navigation.getByRole("link", { name: "Color Contrast", exact: true })).toBeVisible()
+    await expect(navigation.getByRole("link", { name: "Button", exact: true })).toBeHidden()
 
     const trigger = page.getByRole("button", { name: "Customize settings" })
     await trigger.click()
@@ -570,7 +572,11 @@ test.describe("mobile documentation shell", () => {
     await expect(menu).toBeVisible()
     await page.getByRole("searchbox", { name: "Search documentation" }).fill("pagination")
     await menu.click()
-    await expect(page.getByRole("link", { name: "Pagination", exact: true })).toBeVisible()
+    await expect(
+      page
+        .getByRole("navigation")
+        .getByRole("link", { name: "Pagination", exact: true })
+    ).toBeVisible()
   })
 })
 
