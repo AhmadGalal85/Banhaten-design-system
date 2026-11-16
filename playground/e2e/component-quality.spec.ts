@@ -29,6 +29,10 @@ test.describe("component quality sweep", () => {
   }) => {
     test.skip(browserName !== "chromium", "Axe is browser-engine independent")
     test.setTimeout(480_000)
+    // Axe should measure settled colors, not text caught mid fade-in (live
+    // demos such as Thinking Reasoning keep fading new steps in). The config's
+    // `reducedMotion` key has no effect, so emulate it here.
+    await page.emulateMedia({ reducedMotion: "reduce" })
     const failures: string[] = []
 
     for (const definition of componentDefinitions) {
