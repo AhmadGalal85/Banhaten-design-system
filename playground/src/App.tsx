@@ -92,7 +92,7 @@ export function App() {
   const [showInternalPages, setShowInternalPages] = React.useState(
     readShowInternalPages
   )
-  const page = usePlaygroundPage()
+  const { page, isPending: isPagePending } = usePlaygroundPage()
   const isFullCanvas = isFullCanvasPage(page)
   // A direct link to an internal page still shows its group, so the reader
   // can see where they are.
@@ -279,6 +279,7 @@ export function App() {
         )}
 
         <main
+          aria-busy={isPagePending || undefined}
           className={getMainContentClassName(page)}
           data-docs-content="true"
           id="main-content"

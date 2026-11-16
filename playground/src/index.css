@@ -180,4 +180,11 @@
       grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
     }
   }
+
+  /* The current page stays up while the next one loads. Fade it only when the
+     load is slow enough to notice, so quick switches don't flicker. */
+  #main-content[aria-busy="true"] > * {
+    opacity: 0.55;
+    transition: opacity 150ms ease 200ms;
+  }
 }

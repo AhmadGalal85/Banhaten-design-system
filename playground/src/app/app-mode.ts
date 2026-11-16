@@ -119,15 +119,20 @@ export function usePlaygroundPage() {
   const [page, setPage] = React.useState<PlaygroundPage>(() =>
     getPageFromHash(window.location.hash)
   )
+  const [isPending, startTransition] = React.useTransition()
 
   React.useEffect(() => {
-    const syncPage = () => setPage(getPageFromHash(window.location.hash))
+    // A transition keeps the current page on screen while the next one loads,
+    // instead of swapping in the loading state, which React 19 then holds for
+    // at least 300 ms on every first visit to a page.
+    const syncPage = () =>
+      startTransition(() => setPage(getPageFromHash(window.location.hash)))
 
     window.addEventListener("hashchange", syncPage)
     return () => window.removeEventListener("hashchange", syncPage)
   }, [])
 
-  return page
+  return { page, isPending }
 }
 
 export function getInitialTheme(): Theme {
