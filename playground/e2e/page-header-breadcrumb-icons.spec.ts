@@ -83,13 +83,20 @@ async function measureIconSlots(locator: import("@playwright/test").Locator) {
       }
 
       const contentRect = content.getBoundingClientRect()
+      const contentStyle = getComputedStyle(content)
+      // Links carry inline padding (cancelled by a negative margin) so their
+      // focus ring has room; it isn't space reserved for the icon.
+      const contentPadding =
+        parseFloat(contentStyle.paddingInlineStart) +
+        parseFloat(contentStyle.paddingInlineEnd)
       const labelRect = label.getBoundingClientRect()
       return {
         childCount: slot.childNodes.length,
         display: getComputedStyle(slot).display,
         empty: slot.matches(":empty"),
         height: rect.height,
-        reservedInlineSpace: contentRect.width - labelRect.width,
+        reservedInlineSpace:
+          contentRect.width - contentPadding - labelRect.width,
         width: rect.width,
       }
     })
