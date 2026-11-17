@@ -309,9 +309,6 @@ test.describe("alert", () => {
           const titleRect = title.getBoundingClientRect()
           const descriptionRect = description.getBoundingClientRect()
           const actionsRect = actions.getBoundingClientRect()
-          const titleLineHeight = Number.parseFloat(
-            getComputedStyle(title).lineHeight
-          )
 
           return {
             actionsToBottom: rootRect.bottom - actionsRect.bottom,
@@ -319,29 +316,27 @@ test.describe("alert", () => {
             messageToActions: actionsRect.top - descriptionRect.bottom,
             scrollOverflow: element.scrollHeight - element.clientHeight,
             titleIconTop: titleRect.top - iconRect.top,
-            titleLines: titleRect.height / titleLineHeight,
             width: rootRect.width,
           }
         })
 
-    const [singleLine, twoLine, multilineTitle, rtl] = await Promise.all([
+    const [singleLine, twoLine, wrappedMessage, rtl] = await Promise.all([
       measure("single-line-message"),
       measure("two-line-message"),
-      measure("multiline-title"),
+      measure("wrapped-message"),
       measure("rtl-message"),
     ])
 
-    for (const result of [singleLine, twoLine, multilineTitle, rtl]) {
+    for (const result of [singleLine, twoLine, wrappedMessage, rtl]) {
       expect(result.titleIconTop).toBeCloseTo(0, 1)
       expect(result.messageToActions).toBeCloseTo(12, 1)
-      expect(result.actionsToBottom).toBeCloseTo(20, 1)
+      expect(result.actionsToBottom).toBeCloseTo(14, 1)
       expect(result.scrollOverflow).toBe(0)
     }
 
     expect(twoLine.height).toBeGreaterThan(singleLine.height)
-    expect(multilineTitle.height).toBeGreaterThan(singleLine.height)
-    expect(multilineTitle.titleLines).toBeGreaterThan(1)
-    expect(multilineTitle.width).toBeCloseTo(singleLine.width, 1)
+    expect(wrappedMessage.height).toBeGreaterThan(singleLine.height)
+    expect(wrappedMessage.width).toBeCloseTo(singleLine.width, 1)
   })
 })
 

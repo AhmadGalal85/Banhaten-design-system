@@ -8706,6 +8706,7 @@
         "--bh-icon-stroke-225",
         "--bh-radius-full",
         "--bh-space-3xl-16",
+        "--bh-space-5xl-24",
         "--bh-space-md-8",
         "--bh-space-xl-12",
         "--bh-space-xs-4",

@@ -3,11 +3,11 @@
   "values": {
     "--bh-alert-compact-height": {
       "type": "string",
-      "value": "calc(var(--bh-space-8xl-48) + var(--bh-space-md-8))"
+      "value": "calc(var(--bh-space-8xl-48) + var(--bh-space-xs-4))"
     },
     "--bh-alert-compact-padding": {
       "type": "alias",
-      "value": "var(--bh-space-3xl-16)"
+      "value": "var(--bh-space-2xl-14)"
     },
     "--bh-alert-compact-radius": {
       "type": "alias",
@@ -23,11 +23,11 @@
     },
     "--bh-alert-expanded-padding-x": {
       "type": "alias",
-      "value": "var(--bh-space-3xl-16)"
+      "value": "var(--bh-space-2xl-14)"
     },
     "--bh-alert-expanded-padding-y": {
       "type": "alias",
-      "value": "var(--bh-space-4xl-20)"
+      "value": "var(--bh-space-2xl-14)"
     },
     "--bh-alert-expanded-radius": {
       "type": "alias",

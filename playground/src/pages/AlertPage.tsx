@@ -81,10 +81,10 @@ const layoutsCode = `<div className="grid gap-4">
       { label: "View details", onClick: openAlertDetails },
       { label: "Dismiss", onClick: dismissAlert },
     ]}
-    description="Naguib Fawzy shared the details."
+    description="The Farid Nada Street studio is closed for maintenance, so work from home that day. Naguib Fawzy shared the details."
     isExpandable
     status="neutral"
-    title="The Farid Nada Street studio is closed for maintenance on Sunday, so please plan to work from home"
+    title="Studio closed on Sunday"
   />
 </div>`
 
@@ -277,11 +277,11 @@ const alertAlternatives: DocAlternative[] = [
         />
         <Alert
           actions={alertPreviewActions}
-          data-alert-spacing-case="multiline-title"
-          description="Naguib Fawzy shared the details."
+          data-alert-spacing-case="wrapped-message"
+          description="The Farid Nada Street studio is closed for maintenance, so work from home that day. Naguib Fawzy shared the details."
           isExpandable
           status="neutral"
-          title="The Farid Nada Street studio is closed for maintenance on Sunday, so please plan to work from home"
+          title="Studio closed on Sunday"
         />
       </div>
     ),

@@ -194,8 +194,8 @@ const Alert = React.forwardRef<HTMLElement, AlertProps>(function Alert(
                 data-slot="alert-title"
                 dir="auto"
                 className={cn(
-                  "m-0 min-w-0 w-full break-words text-[length:var(--bh-text-body-md-medium-font-size)] font-[var(--bh-font-weight-medium)] leading-[var(--bh-text-body-md-medium-line-height)] tracking-[var(--bh-text-body-md-medium-letter-spacing)] text-[var(--alert-title)]",
-                  resolvedDirection === "rtl" && "[direction:rtl] text-right leading-[var(--bh-text-body-sm-regular-line-height)]"
+                  "m-0 min-w-0 w-full break-words text-[length:var(--bh-text-body-sm-medium-font-size)] font-[var(--bh-text-body-sm-medium-font-weight)] leading-[var(--bh-text-body-sm-medium-line-height)] tracking-[var(--bh-text-body-sm-medium-letter-spacing)] text-[var(--alert-title)]",
+                  resolvedDirection === "rtl" && "[direction:rtl] text-right"
                 )}
               >
                 {renderedTitle}
@@ -257,7 +257,7 @@ function AlertActions({
       {actions.map((action, index) => (
         <Button
           data-slot="alert-action"
-          className="h-auto shrink-0 gap-[var(--bh-space-xxs-2)] border-0 p-0 text-start text-[length:var(--bh-text-body-md-underline-font-size)] font-[var(--bh-text-body-md-underline-font-weight)] leading-[var(--bh-text-body-md-underline-line-height)] tracking-[var(--bh-text-body-md-underline-letter-spacing)] text-[var(--bh-content-default)] underline [text-underline-position:from-font]"
+          className="h-auto min-h-[var(--bh-space-5xl-24)] shrink-0 gap-[var(--bh-space-xxs-2)] border-0 p-0 text-start text-[length:var(--bh-text-body-sm-underline-font-size)] font-[var(--bh-text-body-sm-underline-font-weight)] leading-[var(--bh-text-body-sm-underline-line-height)] tracking-[var(--bh-text-body-sm-underline-letter-spacing)] text-[var(--bh-content-default)] underline [text-underline-position:from-font]"
           key={index}
           onClick={action.onClick}
           type="button"

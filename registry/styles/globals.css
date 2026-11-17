@@ -423,13 +423,13 @@
   --bh-agent-input-palette-width: var(--bh-space-15xl-224);
   --bh-agent-input-ring-duration: 1.1s;
   --bh-agent-input-ring-width: var(--bh-space-xxxs-1);
-  --bh-alert-compact-height: calc(var(--bh-space-8xl-48) + var(--bh-space-md-8));
-  --bh-alert-compact-padding: var(--bh-space-3xl-16);
+  --bh-alert-compact-height: calc(var(--bh-space-8xl-48) + var(--bh-space-xs-4));
+  --bh-alert-compact-padding: var(--bh-space-2xl-14);
   --bh-alert-compact-radius: var(--bh-radius-lg-8);
   --bh-alert-compact-width: 470px;
   --bh-alert-expanded-height: calc(var(--bh-space-12xl-128) + var(--bh-space-3xl-16));
-  --bh-alert-expanded-padding-x: var(--bh-space-3xl-16);
-  --bh-alert-expanded-padding-y: var(--bh-space-4xl-20);
+  --bh-alert-expanded-padding-x: var(--bh-space-2xl-14);
+  --bh-alert-expanded-padding-y: var(--bh-space-2xl-14);
   --bh-alert-expanded-radius: var(--bh-radius-xl-10);
   --bh-alert-expanded-rtl-height: calc(var(--bh-space-11xl-96) + var(--bh-space-5xl-24));
   --bh-alert-expanded-width: 500px;
