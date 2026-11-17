@@ -64,7 +64,7 @@
       "type": "boolean",
       "default": false,
       "description": "Sweeps a conic accent ring around the frame while a prompt is enhancing; off by default to match Figma.",
-      "since": "unreleased"
+      "since": "0.12.0"
     },
     "models": {
       "type": "readonly AgentInputModel[]",

@@ -166,14 +166,14 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 | `supportedExports` | `components/date-picker.tsx: Calendar, DatePicker, DatePickerTrigger, DateRangePicker, RangeCalendar, calendarSurface, pickerTrigger`, `components/date-picker-state.ts: addDays, addMonths, formatCalendarDate, formatCalendarFullDate, formatCalendarRange, formatMonthTitle, getCalendarCells, getCalendarDayState, getCalendarKeyboardTarget, getNextRange, isAfterOrSameDay, isBeforeDay, isBeforeOrSameDay, isSameDay, isSameMonth, normalizeRange, startOfDay, startOfMonth, toCalendarDateId` |
 | `parts` | `Calendar`, `RangeCalendar`, `DatePicker`, `DateRangePicker`, `DatePickerTrigger` |
 | `registryDependencies` | `popover` |
-| `props.appearance` | `"calendar" \| "select" \| "field"; default "calendar"; DatePicker only. calendar leads with the calendar icon and shows the day and long month; select reads like a Select field, with the date as day, short month and year (15 Nov 2026) and a trailing chevron; field reads like a text Input, with the date as day, long month and year (1 December 2026) and no icon.; since unreleased` |
+| `props.appearance` | `"calendar" \| "select" \| "field"; default "calendar"; DatePicker only. calendar leads with the calendar icon and shows the day and long month; select reads like a Select field, with the date as day, short month and year (15 Nov 2026) and a trailing chevron; field reads like a text Input, with the date as day, long month and year (1 December 2026) and no icon.; since 0.12.0` |
 | `props.density` | `"compact" \| "default" \| "comfortable"; default "comfortable"; Aligns DatePicker and DateRangePicker triggers to the shared 32px, 36px, or 40px control contract.` |
-| `props.formatValue` | `(date: Date) => React.ReactNode; default null; DatePicker only. Replaces the trigger text with your own format of the selected date.; since unreleased` |
+| `props.formatValue` | `(date: Date) => React.ReactNode; default null; DatePicker only. Replaces the trigger text with your own format of the selected date.; since 0.12.0` |
 | `props.icon` | `React.ReactNode; default "calendar"; Uses the calendar icon by default or accepts an explicit replacement node.` |
 | `props.triggerProps` | `React.ComponentProps<"button">; default null; Forwards accessible trigger attributes such as id and aria-label without replacing DatePicker geometry.` |
-| `props.isDateDisabled` | `(date: Date) => boolean; default null; Calendar and RangeCalendar (and calendarProps on the pickers): marks dates that cannot be picked. They read as disabled and ignore clicks but stay reachable with the arrow keys.; since unreleased` |
-| `props.showToday` | `boolean; default true; Calendar and RangeCalendar: marks today with brand text and a 4px dot, matching the library Calendar Cell Today type.; since unreleased` |
-| `props.today` | `Date; default "current date"; Calendar and RangeCalendar: the date treated as today for the marker.; since unreleased` |
+| `props.isDateDisabled` | `(date: Date) => boolean; default null; Calendar and RangeCalendar (and calendarProps on the pickers): marks dates that cannot be picked. They read as disabled and ignore clicks but stay reachable with the arrow keys.; since 0.12.0` |
+| `props.showToday` | `boolean; default true; Calendar and RangeCalendar: marks today with brand text and a 4px dot, matching the library Calendar Cell Today type.; since 0.12.0` |
+| `props.today` | `Date; default "current date"; Calendar and RangeCalendar: the date treated as today for the marker.; since 0.12.0` |
 | `densities` | `compact`, `default`, `comfortable` |
 | `modes` | `single-calendar`, `single-month-year`, `double-calendar`, `double-calendar-with-presets`, `single-range-calendar`, `date-picker`, `date-range-picker` |
 | `states` | `open`, `closed` |

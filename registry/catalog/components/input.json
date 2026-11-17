@@ -90,7 +90,7 @@
       "type": "boolean",
       "default": false,
       "description": "Shows the library label's 16px information icon after the label and optional text, matching Select and Textarea labels.",
-      "since": "unreleased"
+      "since": "0.12.0"
     },
     "isRequired": {
       "type": "boolean",

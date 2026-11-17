@@ -80,7 +80,7 @@
       "type": "\"calendar\" | \"select\" | \"field\"",
       "default": "calendar",
       "description": "DatePicker only. calendar leads with the calendar icon and shows the day and long month; select reads like a Select field, with the date as day, short month and year (15 Nov 2026) and a trailing chevron; field reads like a text Input, with the date as day, long month and year (1 December 2026) and no icon.",
-      "since": "unreleased"
+      "since": "0.12.0"
     },
     "density": {
       "type": "\"compact\" | \"default\" | \"comfortable\"",
@@ -91,7 +91,7 @@
       "type": "(date: Date) => React.ReactNode",
       "default": null,
       "description": "DatePicker only. Replaces the trigger text with your own format of the selected date.",
-      "since": "unreleased"
+      "since": "0.12.0"
     },
     "icon": {
       "type": "React.ReactNode",
@@ -107,19 +107,19 @@
       "type": "(date: Date) => boolean",
       "default": null,
       "description": "Calendar and RangeCalendar (and calendarProps on the pickers): marks dates that cannot be picked. They read as disabled and ignore clicks but stay reachable with the arrow keys.",
-      "since": "unreleased"
+      "since": "0.12.0"
     },
     "showToday": {
       "type": "boolean",
       "default": true,
       "description": "Calendar and RangeCalendar: marks today with brand text and a 4px dot, matching the library Calendar Cell Today type.",
-      "since": "unreleased"
+      "since": "0.12.0"
     },
     "today": {
       "type": "Date",
       "default": "current date",
       "description": "Calendar and RangeCalendar: the date treated as today for the marker.",
-      "since": "unreleased"
+      "since": "0.12.0"
     }
   },
   "defaults": {

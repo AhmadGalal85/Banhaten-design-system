@@ -170,7 +170,7 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 | `props.value` | `string; default null; Controlled prompt text; use defaultValue for uncontrolled usage.` |
 | `props.onSend` | `(payload: AgentInputPayload) => void; default null; Receives text, attachments, skills, and the selected model; picked attachments carry their File for upload.` |
 | `props.onEnhance` | `(prompt: string, signal: AbortSignal) => Promise<string>; default null; Enables the Enhance Prompt action; resolves to the rewritten prompt.` |
-| `props.enhanceRing` | `boolean; default false; Sweeps a conic accent ring around the frame while a prompt is enhancing; off by default to match Figma.; since unreleased` |
+| `props.enhanceRing` | `boolean; default false; Sweeps a conic accent ring around the frame while a prompt is enhancing; off by default to match Figma.; since 0.12.0` |
 | `props.models` | `readonly AgentInputModel[]; default "[]"; Selectable models with name, description, meta, and icon.` |
 | `props.skills` | `readonly AgentInputSkill[]; default "[]"; Skills available from the add menu and the slash palette.` |
 | `props.attachments` | `readonly AgentInputAttachment[]; default null; Controlled attachment chips; omit to let the field own picked files.` |

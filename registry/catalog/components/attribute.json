@@ -28,13 +28,13 @@
       "type": "\"inline\" | \"end\" | \"stacked\" | \"two-column\"",
       "default": "inline",
       "description": "inline keeps a label column beside the value; end is Figma's Right Align card, the same row with values at the inline end; stacked puts the value under the label; two-column pairs rows in a responsive grid.",
-      "since": "unreleased"
+      "since": "0.12.0"
     },
     "AttributeItem.valueAlign": {
       "type": "\"start\" | \"end\" | \"stretch\"",
       "default": "end in the end layout, start otherwise",
       "description": "Where the value sits in its row. end uses logical alignment, so it is the left edge in RTL.",
-      "since": "unreleased"
+      "since": "0.12.0"
     }
   },
   "parts": [

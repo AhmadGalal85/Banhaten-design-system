@@ -208,14 +208,14 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 | `props.trailingIcon` | `React.ReactNode \| false; default null; Supplies and enables a custom trailing icon; false always removes the trailing slot.` |
 | `props.expandIcon` | `React.ReactNode \| false; default "chevron-down"; Uses the default expand chevron when omitted, accepts a replacement node, and hides the slot when false.` |
 | `props.triggerProps` | `React.ComponentProps<"button">; default null; Forwards advanced trigger attributes and is spread last, so matching attributes override the top-level trigger defaults.` |
-| `props.multiple` | `boolean; default false; Picks several values. The trigger becomes a role="combobox" field, the menu is an aria-multiselectable listbox that stays open while you pick, and items default to the leading checkbox.; since unreleased` |
-| `props.triggerType` | `"default" \| "multi-select" \| "tags"; default "default"; Figma Select Type. multi-select lists the picked labels on one truncated, comma-separated line; tags shows each value as an xs Tag with a remove button inside the trigger and wraps when they don't fit. Either one makes the Select multiple.; since unreleased` |
-| `props.values` | `string[]; default null; Controlled values of a multiple Select.; since unreleased` |
-| `props.defaultValues` | `string[]; default null; Initial values of an uncontrolled multiple Select.; since unreleased` |
-| `props.onValuesChange` | `(values: string[]) => void; default null; Called with the full array of values whenever an item is toggled, a tag is removed, or Backspace removes the last tag.; since unreleased` |
-| `props.maxTags` | `number; default null; Tags trigger only: shows this many tags and folds the rest into a "+N" tag instead of wrapping.; since unreleased` |
-| `props.tagRemoveLabel` | `(label: string) => string; default "label => `Remove ${label}`"; Accessible name of each tag's remove button; pass a translated string for RTL or localized fields.; since unreleased` |
-| `props.name` | `string; default null; Form field name. A single Select forwards it to Radix; a multiple Select submits one hidden input per value.; since unreleased` |
+| `props.multiple` | `boolean; default false; Picks several values. The trigger becomes a role="combobox" field, the menu is an aria-multiselectable listbox that stays open while you pick, and items default to the leading checkbox.; since 0.12.0` |
+| `props.triggerType` | `"default" \| "multi-select" \| "tags"; default "default"; Figma Select Type. multi-select lists the picked labels on one truncated, comma-separated line; tags shows each value as an xs Tag with a remove button inside the trigger and wraps when they don't fit. Either one makes the Select multiple.; since 0.12.0` |
+| `props.values` | `string[]; default null; Controlled values of a multiple Select.; since 0.12.0` |
+| `props.defaultValues` | `string[]; default null; Initial values of an uncontrolled multiple Select.; since 0.12.0` |
+| `props.onValuesChange` | `(values: string[]) => void; default null; Called with the full array of values whenever an item is toggled, a tag is removed, or Backspace removes the last tag.; since 0.12.0` |
+| `props.maxTags` | `number; default null; Tags trigger only: shows this many tags and folds the rest into a "+N" tag instead of wrapping.; since 0.12.0` |
+| `props.tagRemoveLabel` | `(label: string) => string; default "label => `Remove ${label}`"; Accessible name of each tag's remove button; pass a translated string for RTL or localized fields.; since 0.12.0` |
+| `props.name` | `string; default null; Form field name. A single Select forwards it to Radix; a multiple Select submits one hidden input per value.; since 0.12.0` |
 | `props.value` | `React.ReactNode; default null; Display node in the trigger. In a multiple Select it replaces the comma-separated label summary, for example "3 selected".` |
 | `densities` | `compact`, `default`, `comfortable` |
 | `features` | `single selection`, `multiple selection`, `multi-select summary trigger`, `tags trigger`, `removable tags`, `checkbox selection`, `controlled value`, `controlled open state`, `keyboard navigation`, `form submission` |
