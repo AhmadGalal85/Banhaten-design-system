@@ -5,17 +5,23 @@
 Banhaten exposes one semantic density contract for controls that must align in a
 product surface:
 
-| Density | Height | Typical use |
-| --- | ---: | --- |
-| `compact` | 32px | Dense desktop tables and constrained toolbars |
-| `default` | 36px | Standard forms, search, filters, and actions |
-| `comfortable` | 40px | Prominent forms and less dense product areas |
+| Density | Size | Height | Typical use |
+| --- | --- | ---: | --- |
+| `compact` | `sm` | 32px | Dense desktop tables and constrained toolbars |
+| `default` | `md` | 36px | Standard forms, search, filters, and actions |
+| `comfortable` | `lg` | 40px | Prominent forms and less dense product areas |
+
+Controls share one size scale, so a size name means the same height on every
+control: `xs` 28px (icon buttons only), `sm` 32px, `md` 36px, `lg` 40px, `xl`
+48px and `2xl` 52px (buttons only). Input, Select, Native Select, Input Group,
+Input OTP, Autocomplete, Button, Button Group, Toolbar buttons and Skeleton
+buttons all follow it, and `<Input size="lg" />` lines up with
+`<Button size="lg" />`. Button's `default` and `icon` sizes are its 40px `lg`
+size.
 
 Use `density` when Input, Select, Date Picker, Button, Button Group, Segmented
 Control, or Toolbar controls sit in the same row. The semantic prop overrides
-the component's legacy `size` prop. Existing `size` values remain supported for
-compatibility and for component-specific variants outside the shared 32/36/40
-control family.
+`size`, and each density maps to the size in the table above.
 
 ```tsx
 <Input density="default" />

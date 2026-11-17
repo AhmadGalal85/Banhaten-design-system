@@ -39,18 +39,21 @@ const buttonVariants = cva(
         "soft-destructive": softDangerButtonVariant,
         link: "bg-[var(--bh-interactive-ghost-default)] text-[var(--bh-content-link)] hover:bg-[var(--bh-interactive-ghost-hover)] active:bg-[var(--bh-interactive-ghost-pressed)] focus-visible:border-[var(--bh-border-brand-strong)] focus-visible:shadow-[var(--elevation-component-focus-ring-sm)] disabled:text-[var(--bh-content-disabled)]",
       },
+      /** One height scale across controls: xs 28, sm 32, md 36, lg 40, xl 48, 2xl 52. `default` and `icon` are the 40px lg size. */
       size: {
-        xs: "h-[var(--bh-button-xs-height)] text-[length:var(--bh-text-button-sm-font-size)] leading-[var(--bh-text-button-sm-line-height)] tracking-[var(--bh-text-button-sm-letter-spacing)] gap-[var(--bh-button-gap-xs)] px-[var(--bh-button-xs-padding-x)] py-[var(--bh-button-sm-padding-y)] has-[>svg]:px-[var(--bh-button-xs-padding-x)]",
-        sm: "h-[var(--bh-button-sm-height)] text-[length:var(--bh-text-button-sm-font-size)] leading-[var(--bh-text-button-sm-line-height)] tracking-[var(--bh-text-button-sm-letter-spacing)] gap-[var(--bh-button-gap)] px-[var(--bh-button-sm-padding-x)] py-[var(--bh-button-sm-padding-y)] has-[>svg]:px-[var(--bh-button-sm-padding-x)]",
-        default: "h-[var(--bh-button-md-height)] gap-[var(--bh-button-gap)] px-[var(--bh-button-md-padding-x)] py-[var(--bh-button-sm-padding-y)] has-[>svg]:px-[var(--bh-button-md-padding-x)]",
-        lg: "h-[var(--bh-button-lg-height)] gap-[var(--bh-button-gap)] px-[var(--bh-button-lg-padding-x)] py-[var(--bh-button-lg-padding-y)] has-[>svg]:px-[var(--bh-button-lg-padding-x)]",
-        xl: "h-[var(--bh-button-xl-height)] gap-[var(--bh-button-gap)] px-[var(--bh-button-lg-padding-x)] py-[var(--bh-button-xl-padding-y)] has-[>svg]:px-[var(--bh-button-lg-padding-x)]",
-        "icon-2xs": "size-[var(--bh-button-2xs-height)] gap-[var(--bh-space-none)] p-[var(--bh-space-none)]",
+        sm: "h-[var(--bh-button-sm-height)] text-[length:var(--bh-text-button-sm-font-size)] leading-[var(--bh-text-button-sm-line-height)] tracking-[var(--bh-text-button-sm-letter-spacing)] gap-[var(--bh-button-gap-sm)] px-[var(--bh-button-sm-padding-x)] py-[var(--bh-button-md-padding-y)] has-[>svg]:px-[var(--bh-button-sm-padding-x)]",
+        md: "h-[var(--bh-button-md-height)] text-[length:var(--bh-text-button-sm-font-size)] leading-[var(--bh-text-button-sm-line-height)] tracking-[var(--bh-text-button-sm-letter-spacing)] gap-[var(--bh-button-gap)] px-[var(--bh-button-md-padding-x)] py-[var(--bh-button-md-padding-y)] has-[>svg]:px-[var(--bh-button-md-padding-x)]",
+        default: "h-[var(--bh-button-lg-height)] gap-[var(--bh-button-gap)] px-[var(--bh-button-lg-padding-x)] py-[var(--bh-button-md-padding-y)] has-[>svg]:px-[var(--bh-button-lg-padding-x)]",
+        lg: "h-[var(--bh-button-lg-height)] gap-[var(--bh-button-gap)] px-[var(--bh-button-lg-padding-x)] py-[var(--bh-button-md-padding-y)] has-[>svg]:px-[var(--bh-button-lg-padding-x)]",
+        xl: "h-[var(--bh-button-xl-height)] gap-[var(--bh-button-gap)] px-[var(--bh-button-xl-padding-x)] py-[var(--bh-button-xl-padding-y)] has-[>svg]:px-[var(--bh-button-xl-padding-x)]",
+        "2xl": "h-[var(--bh-button-2xl-height)] gap-[var(--bh-button-gap)] px-[var(--bh-button-xl-padding-x)] py-[var(--bh-button-2xl-padding-y)] has-[>svg]:px-[var(--bh-button-xl-padding-x)]",
         "icon-xs": "size-[var(--bh-button-xs-height)] gap-[var(--bh-space-none)] p-[var(--bh-space-none)]",
         "icon-sm": "size-[var(--bh-button-sm-height)] gap-[var(--bh-space-none)] p-[var(--bh-space-none)]",
-        icon: "size-[var(--bh-button-md-height)] gap-[var(--bh-space-none)] p-[var(--bh-space-none)]",
+        "icon-md": "size-[var(--bh-button-md-height)] gap-[var(--bh-space-none)] p-[var(--bh-space-none)]",
+        icon: "size-[var(--bh-button-lg-height)] gap-[var(--bh-space-none)] p-[var(--bh-space-none)]",
         "icon-lg": "size-[var(--bh-button-lg-height)] gap-[var(--bh-space-none)] p-[var(--bh-space-none)]",
         "icon-xl": "size-[var(--bh-button-xl-height)] gap-[var(--bh-space-none)] p-[var(--bh-space-none)]",
+        "icon-2xl": "size-[var(--bh-button-2xl-height)] gap-[var(--bh-space-none)] p-[var(--bh-space-none)]",
       },
       /** Figma Icon Button `form`: `pill` rounds the button fully. */
       shape: {
@@ -85,40 +88,40 @@ const buttonVariants = cva(
       {
         variant: "link",
         inline: true,
-        size: ["xs", "sm"],
+        size: ["sm", "md"],
         className:
           "h-[var(--bh-button-link-sm-height)] text-[length:var(--bh-text-body-xs-medium-font-size)] leading-[var(--bh-text-body-xs-medium-line-height)] tracking-[var(--bh-text-body-xs-medium-letter-spacing)]",
       },
       {
         variant: "link",
         inline: true,
-        size: "default",
+        size: ["default", "lg"],
         className:
           "h-[var(--bh-button-link-md-height)] text-[length:var(--bh-text-body-sm-medium-font-size)] leading-[var(--bh-text-body-sm-medium-line-height)] tracking-[var(--bh-text-body-sm-medium-letter-spacing)]",
       },
       {
         variant: "link",
         inline: true,
-        size: ["lg", "xl"],
+        size: ["xl", "2xl"],
         className:
           "h-[var(--bh-button-link-lg-height)] text-[length:var(--bh-text-body-lg-medium-font-size)] leading-[var(--bh-text-body-lg-medium-line-height)] tracking-[var(--bh-text-body-lg-medium-letter-spacing)]",
       },
       {
         variant: "link",
         inline: true,
-        size: ["icon-2xs", "icon-xs", "icon-sm"],
+        size: ["icon-xs", "icon-sm", "icon-md"],
         className: "size-[var(--bh-button-link-sm-height)]",
       },
       {
         variant: "link",
         inline: true,
-        size: "icon",
+        size: ["icon", "icon-lg"],
         className: "size-[var(--bh-button-link-md-height)]",
       },
       {
         variant: "link",
         inline: true,
-        size: ["icon-lg", "icon-xl"],
+        size: ["icon-xl", "icon-2xl"],
         className: "size-[var(--bh-button-link-lg-height)]",
       },
       {
@@ -236,8 +239,8 @@ function resolveButtonSize(
   if (!density) return size
 
   const iconOnly = size?.startsWith("icon") ?? false
-  if (density === "compact") return iconOnly ? "icon-xs" : "xs"
-  if (density === "default") return iconOnly ? "icon-sm" : "sm"
+  if (density === "compact") return iconOnly ? "icon-sm" : "sm"
+  if (density === "default") return iconOnly ? "icon-md" : "md"
   return iconOnly ? "icon" : "default"
 }
 

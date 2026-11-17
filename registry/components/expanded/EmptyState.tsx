@@ -138,7 +138,7 @@ function EmptyStateActionButton({
       <Button
         aria-label={action.ariaLabel}
         asChild
-        size={action.size ?? "sm"}
+        size={action.size ?? "md"}
         variant={variant}
       >
         <a
@@ -158,7 +158,7 @@ function EmptyStateActionButton({
       aria-label={action.ariaLabel}
       disabled={action.disabled}
       onClick={action.onAction}
-      size={action.size ?? "sm"}
+      size={action.size ?? "md"}
       type={action.type ?? "button"}
       variant={variant}
     >

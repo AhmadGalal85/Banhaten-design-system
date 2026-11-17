@@ -328,7 +328,7 @@ function PayoutDemo({ disabled, error, micro, size }: DemoProps) {
             onValueChange={setThreshold}
             value={threshold}
           />
-          <Button disabled={disabled} size="xs" type="button">
+          <Button disabled={disabled} size="sm" type="button">
             Save threshold
           </Button>
         </div>
@@ -377,12 +377,12 @@ function PayoutDemo({ disabled, error, micro, size }: DemoProps) {
             />
           ) : null}
           {size === "canvas" ? (
-            <Button className="w-full" disabled={disabled} size="sm" type="button">
+            <Button className="w-full" disabled={disabled} size="md" type="button">
               Save threshold
             </Button>
           ) : (
             <div className="flex justify-end">
-              <Button disabled={disabled} size="sm" type="button">
+              <Button disabled={disabled} size="md" type="button">
                 Save threshold
               </Button>
             </div>
@@ -425,7 +425,7 @@ function ContributionDemo({ disabled, micro, size }: DemoProps) {
             {!micro ? <p className="text-[10px] text-[var(--bh-content-subtle)]">of $8,000 annual goal</p> : null}
           </div>
           {!micro && size === "canvas" ? (
-            <Button disabled={disabled} size="sm" type="button" variant="outline">
+            <Button disabled={disabled} size="md" type="button" variant="outline">
               View statement
             </Button>
           ) : null}
@@ -469,7 +469,7 @@ function TransactionsDemo({ micro, size }: DemoProps) {
 
   return (
     <DemoShell
-      action={!micro ? <Button aria-label="More transactions" size="icon-xs" type="button" variant="ghost"><MoreHorizontalIcon /></Button> : null}
+      action={!micro ? <Button aria-label="More transactions" size="icon-sm" type="button" variant="ghost"><MoreHorizontalIcon /></Button> : null}
       description="Today · Primary account"
       icon={WalletCardsIcon}
       micro={micro}
@@ -561,7 +561,7 @@ function PreferencesDemo({ disabled, error, micro, size }: DemoProps) {
         />
         {!micro ? (
           <div className="flex justify-end">
-            <Button disabled={disabled} size="sm" type="button">Save preferences</Button>
+            <Button disabled={disabled} size="md" type="button">Save preferences</Button>
           </div>
         ) : null}
       </div>
@@ -596,7 +596,7 @@ function InvestmentDemo({ disabled, error, micro, size }: DemoProps) {
           <span className="text-[var(--bh-content-subtle)]">Next order</span>
           <strong>Sep 01</strong>
         </div>
-        <Button disabled={disabled} size={micro ? "xs" : "sm"} type="button">Review order</Button>
+        <Button disabled={disabled} size={micro ? "sm" : "md"} type="button">Review order</Button>
       </div>
     </DemoShell>
   )
@@ -625,7 +625,7 @@ function TransferDemo({ disabled, error, micro, size }: DemoProps) {
         />
         <div className="flex items-center justify-start gap-2">
           <Badge size="sm" variant="soft">Arrives today</Badge>
-          <Button disabled={disabled} size={micro ? "xs" : "sm"} type="button">Continue</Button>
+          <Button disabled={disabled} size={micro ? "sm" : "md"} type="button">Continue</Button>
         </div>
       </div>
     </DemoShell>
@@ -688,7 +688,7 @@ function SyncDemo({ disabled, error, micro, size }: DemoProps) {
         />
         <div className="flex items-center justify-start gap-2 text-[10px] text-[var(--bh-content-subtle)]">
           <span>{error ? "Last successful sync 2h ago" : "About 20 seconds left"}</span>
-          <Button disabled={disabled} size="xs" type="button" variant={error ? "default" : "ghost"}>{error ? "Reconnect" : "Run in background"}</Button>
+          <Button disabled={disabled} size="sm" type="button" variant={error ? "default" : "ghost"}>{error ? "Reconnect" : "Run in background"}</Button>
         </div>
       </div>
     </DemoShell>
@@ -734,7 +734,7 @@ function EmptyDemo({ disabled, micro, size }: DemoProps) {
         </span>
         <p className={cn("font-semibold", micro ? "mt-1.5 text-[9px]" : "mt-3 text-sm")}>No projects yet</p>
         {!micro ? <p className="mt-1 max-w-xs text-[10px] leading-4 text-[var(--bh-content-subtle)]">Create a project to collect scenarios, baselines, and reviews.</p> : null}
-        <Button className={micro ? "mt-1.5" : "mt-3"} disabled={disabled} size={micro ? "xs" : "sm"} type="button"><PlusIcon data-icon="inline-start" />Create project</Button>
+        <Button className={micro ? "mt-1.5" : "mt-3"} disabled={disabled} size={micro ? "sm" : "md"} type="button"><PlusIcon data-icon="inline-start" />Create project</Button>
       </div>
     </DemoShell>
   )
@@ -749,7 +749,7 @@ function ConfirmationDemo({ disabled, error, micro, size }: DemoProps) {
         </span>
         <p className={cn("font-semibold", micro ? "mt-1.5 text-[9px]" : "mt-3 text-sm")}>{error ? "We could not finish the transfer" : "$1,000 is on its way"}</p>
         {!micro ? <p className="mt-1 text-[10px] text-[var(--bh-content-subtle)]">Reference BH-20482 · receipt sent by email</p> : null}
-        <Button className={micro ? "mt-1.5" : "mt-3"} disabled={disabled} size={micro ? "xs" : "sm"} type="button" variant={error ? "default" : "outline"}>{error ? "Try again" : "View receipt"}</Button>
+        <Button className={micro ? "mt-1.5" : "mt-3"} disabled={disabled} size={micro ? "sm" : "md"} type="button" variant={error ? "default" : "outline"}>{error ? "Try again" : "View receipt"}</Button>
       </div>
     </DemoShell>
   )
@@ -837,7 +837,7 @@ function TabsDemo({ disabled, micro, size }: DemoProps) {
             { label: "Payments", value: "payments", disabled },
             { label: "Statements", value: "statements" },
           ].slice(0, micro ? 2 : 3)}
-          size={micro ? "xs" : "sm"}
+          size={micro ? "sm" : "md"}
           variant="underline"
         />
         <div className={cn("grid gap-2", micro ? "mt-2 grid-cols-2" : "mt-4 grid-cols-3")}>
@@ -858,7 +858,7 @@ function BillingDemo({ disabled, micro, size }: DemoProps) {
   return (
     <DemoShell action={!micro ? <Badge size="sm" variant="soft-success">Paid</Badge> : null} description="Next invoice" icon={CreditCardIcon} micro={micro} size={size} title="Billing summary">
       <div className={cn("grid", micro ? "gap-1.5" : "gap-3", size === "canvas" && "mx-auto max-w-xl")}>
-        <div className="flex items-end justify-start gap-3"><div><p className={cn("font-semibold", micro ? "text-base" : "text-2xl")}>$48.00</p>{!micro ? <p className="text-[10px] text-[var(--bh-content-subtle)]">plus applicable taxes</p> : null}</div>{!micro ? <Button disabled={disabled} size="xs" type="button" variant="outline">Manage plan</Button> : null}</div>
+        <div className="flex items-end justify-start gap-3"><div><p className={cn("font-semibold", micro ? "text-base" : "text-2xl")}>$48.00</p>{!micro ? <p className="text-[10px] text-[var(--bh-content-subtle)]">plus applicable taxes</p> : null}</div>{!micro ? <Button disabled={disabled} size="sm" type="button" variant="outline">Manage plan</Button> : null}</div>
         <dl className="divide-y divide-[var(--bh-border-subtle)] rounded-md border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-default)] px-2">
           {details.slice(0, micro ? 2 : 3).map(([label, value]) => <div key={label} className="flex items-center justify-between gap-3 py-1.5 text-[9px]"><dt className="text-[var(--bh-content-subtle)]">{label}</dt><dd className="font-medium">{value}</dd></div>)}
         </dl>
@@ -870,7 +870,7 @@ function BillingDemo({ disabled, micro, size }: DemoProps) {
 function HoldingsDemo({ micro, size }: DemoProps) {
   const holdings = [["NOVA", "42%", "+2.4%"], ["ORBT", "31%", "+0.8%"], ["CASH", "27%", "0.0%"]]
   return (
-    <DemoShell action={!micro ? <Button aria-label="More holdings actions" size="icon-xs" type="button" variant="ghost"><MoreHorizontalIcon /></Button> : null} description="Allocation and daily movement" icon={PieChartIcon} micro={micro} size={size} title="Holdings">
+    <DemoShell action={!micro ? <Button aria-label="More holdings actions" size="icon-sm" type="button" variant="ghost"><MoreHorizontalIcon /></Button> : null} description="Allocation and daily movement" icon={PieChartIcon} micro={micro} size={size} title="Holdings">
       <div className="overflow-hidden rounded-md border border-[var(--bh-border-subtle)]">
         {!micro ? <div className="grid grid-cols-[1fr_4rem_4rem] bg-[var(--bh-bg-neutral-subtle)] px-2 py-1.5 text-[8px] font-medium uppercase text-[var(--bh-content-muted)]"><span>Asset</span><span>Weight</span><span>Today</span></div> : null}
         {holdings.slice(0, micro ? 2 : 3).map(([asset, weight, move]) => <div key={asset} className="grid grid-cols-[1fr_3rem_3rem] items-center border-t border-[var(--bh-border-subtle)] px-2 py-2 text-[9px] first:border-t-0"><span className="font-semibold">{asset}</span><span>{weight}</span><span className="text-[var(--bh-content-success-default)]">{move}</span></div>)}
@@ -884,7 +884,7 @@ function UsageDemo({ disabled, error, micro, size }: DemoProps) {
     <DemoShell action={!micro ? <Badge size="sm" variant={error ? "soft-destructive" : "soft"}>{error ? "Limit reached" : "Business"}</Badge> : null} description="August billing cycle" icon={ActivityIcon} micro={micro} size={size} title="Usage overview">
       <div className={cn("grid", micro ? "gap-2" : "gap-4", size === "canvas" && "mx-auto max-w-xl pt-6")}>
         <div><div className="mb-2 flex items-end justify-between gap-3"><div><p className={cn("font-semibold", micro ? "text-base" : "text-2xl")}>{error ? "10,000" : "7,240"}</p>{!micro ? <p className="text-[10px] text-[var(--bh-content-subtle)]">of 10,000 API requests</p> : null}</div><span className="text-[10px] font-medium">{error ? "100%" : "72%"}</span></div><Progress aria-label="API request usage" labelPosition="none" size={micro ? "sm" : "lg"} value={error ? 100 : 72} /></div>
-        {!micro ? <div className="flex items-center justify-start gap-[var(--bh-space-md-8)] rounded-md bg-[var(--bh-bg-neutral-subtle)] px-3 py-2"><p className="text-[10px] text-[var(--bh-content-subtle)]">Resets in 9 days</p><Button disabled={disabled} size="xs" type="button" variant={error ? "default" : "ghost"}>{error ? "Upgrade" : "View usage"}</Button></div> : null}
+        {!micro ? <div className="flex items-center justify-start gap-[var(--bh-space-md-8)] rounded-md bg-[var(--bh-bg-neutral-subtle)] px-3 py-2"><p className="text-[10px] text-[var(--bh-content-subtle)]">Resets in 9 days</p><Button disabled={disabled} size="sm" type="button" variant={error ? "default" : "ghost"}>{error ? "Upgrade" : "View usage"}</Button></div> : null}
       </div>
     </DemoShell>
   )

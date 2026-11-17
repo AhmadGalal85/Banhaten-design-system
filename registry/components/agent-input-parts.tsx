@@ -449,7 +449,7 @@ function AddMenu({
           data-open={open ? "true" : "false"}
           data-slot="agent-input-add"
           disabled={disabled}
-          size="icon-xs"
+          size="icon-sm"
           variant="soft"
         >
           <PlusIcon data-slot="agent-input-add-icon" />

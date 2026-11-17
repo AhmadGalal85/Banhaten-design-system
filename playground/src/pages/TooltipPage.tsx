@@ -36,7 +36,7 @@ export function TooltipBase() {
     <TooltipProvider delayDuration={0}>
       <Tooltip open>
         <TooltipTrigger asChild>
-          <Button aria-label="More information" size="icon-sm" variant="secondary">
+          <Button aria-label="More information" size="icon-md" variant="secondary">
             <InfoIcon aria-hidden="true" />
           </Button>
         </TooltipTrigger>
@@ -52,7 +52,7 @@ const variantsCode = `<TooltipProvider delayDuration={0}>
   <div className="grid grid-cols-2 place-items-center gap-x-10 gap-y-16 pt-12">
     <Tooltip open>
       <TooltipTrigger asChild>
-        <Button aria-label="Dark surface" size="icon-sm" variant="secondary">
+        <Button aria-label="Dark surface" size="icon-md" variant="secondary">
           <InfoIcon aria-hidden="true" />
         </Button>
       </TooltipTrigger>
@@ -63,7 +63,7 @@ const variantsCode = `<TooltipProvider delayDuration={0}>
 
     <Tooltip open>
       <TooltipTrigger asChild>
-        <Button aria-label="Default surface" size="icon-sm" variant="outline">
+        <Button aria-label="Default surface" size="icon-md" variant="outline">
           <InfoIcon aria-hidden="true" />
         </Button>
       </TooltipTrigger>
@@ -116,7 +116,7 @@ const shortcutCode = `<TooltipProvider delayDuration={0}>
     {/* Small tooltips render the "/" shortcut chip by default. */}
     <Tooltip open>
       <TooltipTrigger asChild>
-        <Button aria-label="Default shortcut" size="icon-sm" variant="secondary">
+        <Button aria-label="Default shortcut" size="icon-md" variant="secondary">
           <InfoIcon aria-hidden="true" />
         </Button>
       </TooltipTrigger>
@@ -127,7 +127,7 @@ const shortcutCode = `<TooltipProvider delayDuration={0}>
 
     <Tooltip open>
       <TooltipTrigger asChild>
-        <Button aria-label="Custom shortcut" size="icon-sm" variant="outline">
+        <Button aria-label="Custom shortcut" size="icon-md" variant="outline">
           <SettingsIcon aria-hidden="true" />
         </Button>
       </TooltipTrigger>
@@ -143,7 +143,7 @@ const shortcutCode = `<TooltipProvider delayDuration={0}>
 
     <Tooltip open>
       <TooltipTrigger asChild>
-        <Button aria-label="No shortcut" size="icon-sm" variant="secondary">
+        <Button aria-label="No shortcut" size="icon-md" variant="secondary">
           <InfoIcon aria-hidden="true" />
         </Button>
       </TooltipTrigger>
@@ -162,7 +162,7 @@ const pointerCode = `<TooltipProvider delayDuration={0}>
   <div className="grid grid-cols-2 place-items-center gap-x-10 gap-y-16 pt-12">
     <Tooltip open>
       <TooltipTrigger asChild>
-        <Button aria-label="With pointer" size="icon-sm" variant="secondary">
+        <Button aria-label="With pointer" size="icon-md" variant="secondary">
           <InfoIcon aria-hidden="true" />
         </Button>
       </TooltipTrigger>
@@ -173,7 +173,7 @@ const pointerCode = `<TooltipProvider delayDuration={0}>
 
     <Tooltip open>
       <TooltipTrigger asChild>
-        <Button aria-label="No pointer" size="icon-sm" variant="secondary">
+        <Button aria-label="No pointer" size="icon-md" variant="secondary">
           <SettingsIcon aria-hidden="true" />
         </Button>
       </TooltipTrigger>
@@ -196,7 +196,7 @@ const pointerPositionsCode = `import { tooltipPointerPositions } from "./shared/
         <TooltipTrigger asChild>
           <Button
             aria-label={pointerPosition}
-            size="icon-sm"
+            size="icon-md"
             variant={pointerPosition.includes("bottom") ? "outline" : "secondary"}
           >
             <InfoIcon aria-hidden="true" />
@@ -221,7 +221,7 @@ const rtlCode = `<TooltipProvider delayDuration={0}>
       {tooltipPointerPositions.map((pointerPosition) => (
         <Tooltip key={pointerPosition} open>
           <TooltipTrigger asChild>
-            <Button aria-label="معلومات اكثر" size="icon-sm" variant="secondary">
+            <Button aria-label="معلومات اكثر" size="icon-md" variant="secondary">
               <InfoIcon aria-hidden="true" />
             </Button>
           </TooltipTrigger>
@@ -296,7 +296,7 @@ export function TooltipPage({
                 <TooltipTrigger asChild>
                   <Button
                     aria-label="More information"
-                    size="icon-sm"
+                    size="icon-md"
                     variant="secondary"
                   >
                     <InfoIcon aria-hidden="true" />
@@ -332,7 +332,7 @@ const tooltipAlternatives: DocAlternative[] = [
             <TooltipTrigger asChild>
               <Button
                 aria-label="Dark surface"
-                size="icon-sm"
+                size="icon-md"
                 variant="secondary"
               >
                 <InfoIcon aria-hidden="true" />
@@ -351,7 +351,7 @@ const tooltipAlternatives: DocAlternative[] = [
             <TooltipTrigger asChild>
               <Button
                 aria-label="Default surface"
-                size="icon-sm"
+                size="icon-md"
                 variant="outline"
               >
                 <InfoIcon aria-hidden="true" />
@@ -423,7 +423,7 @@ const tooltipAlternatives: DocAlternative[] = [
             <TooltipTrigger asChild>
               <Button
                 aria-label="Default shortcut"
-                size="icon-sm"
+                size="icon-md"
                 variant="secondary"
               >
                 <InfoIcon aria-hidden="true" />
@@ -438,7 +438,7 @@ const tooltipAlternatives: DocAlternative[] = [
             <TooltipTrigger asChild>
               <Button
                 aria-label="Custom shortcut"
-                size="icon-sm"
+                size="icon-md"
                 variant="outline"
               >
                 <SettingsIcon aria-hidden="true" />
@@ -458,7 +458,7 @@ const tooltipAlternatives: DocAlternative[] = [
             <TooltipTrigger asChild>
               <Button
                 aria-label="No shortcut"
-                size="icon-sm"
+                size="icon-md"
                 variant="secondary"
               >
                 <InfoIcon aria-hidden="true" />
@@ -489,7 +489,7 @@ const tooltipAlternatives: DocAlternative[] = [
             <TooltipTrigger asChild>
               <Button
                 aria-label="With pointer"
-                size="icon-sm"
+                size="icon-md"
                 variant="secondary"
               >
                 <InfoIcon aria-hidden="true" />
@@ -504,7 +504,7 @@ const tooltipAlternatives: DocAlternative[] = [
             <TooltipTrigger asChild>
               <Button
                 aria-label="No pointer"
-                size="icon-sm"
+                size="icon-md"
                 variant="secondary"
               >
                 <SettingsIcon aria-hidden="true" />
@@ -539,7 +539,7 @@ const tooltipAlternatives: DocAlternative[] = [
               <TooltipTrigger asChild>
                 <Button
                   aria-label={pointerPosition}
-                  size="icon-sm"
+                  size="icon-md"
                   variant={
                     pointerPosition.includes("bottom") ? "outline" : "secondary"
                   }
@@ -578,7 +578,7 @@ const tooltipAlternatives: DocAlternative[] = [
                 <TooltipTrigger asChild>
                   <Button
                     aria-label={rtlLabel}
-                    size="icon-sm"
+                    size="icon-md"
                     variant="secondary"
                   >
                     <InfoIcon aria-hidden="true" />

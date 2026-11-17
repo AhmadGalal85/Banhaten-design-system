@@ -233,7 +233,7 @@ const Alert = React.forwardRef<HTMLElement, AlertProps>(function Alert(
           aria-label={resolvedCloseLabel}
           className="size-[var(--bh-alert-icon-slot-size)] shrink-0 rounded-[var(--bh-radius-full)] p-0 text-[var(--bh-content-subtle)]"
           onClick={onClose}
-          size="icon-xs"
+          size="icon-sm"
           type="button"
           variant="ghost"
         >

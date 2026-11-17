@@ -152,10 +152,10 @@ const variantsCode = `<div className="grid gap-4 md:grid-cols-2">
 </div>`
 
 const sizesCode = `<div className="grid gap-4 md:grid-cols-2">
-  <Select label="Charge to" placeholder="Select a payer" size="lg" value="Atrib Labs">
+  <Select label="Charge to" placeholder="Select a payer" size="md" value="Atrib Labs">
     {items}
   </Select>
-  <Select label="Charge to" placeholder="Select a payer" size="md" value="Atrib Labs">
+  <Select label="Charge to" placeholder="Select a payer" size="sm" value="Atrib Labs">
     {items}
   </Select>
 </div>`
@@ -185,7 +185,7 @@ const statesCode = `<div className="grid gap-4 md:grid-cols-2">
 
 const triggerMatrixCode = `{["default", "soft"].map((variant) => (
   <div key={variant}>
-    {["lg", "md"].map((size) => (
+    {["md", "sm"].map((size) => (
       <div key={size} className="grid gap-3 md:grid-cols-2">
         {["default", "filled", "error", "disabled"].map((state) => (
           <Select
@@ -283,7 +283,7 @@ const openMenuCode = `<SelectRoot data-state="filled" data-variant="default" dir
       aria-haspopup="listbox"
       id={selectId}
       placeholder="Select a payer"
-      size="lg"
+      size="md"
       state="filled"
       value="Atrib Labs"
       variant="default"
@@ -764,7 +764,7 @@ function SelectMultipleShowcase() {
         <ControlledTagsSelect />
       </div>
 
-      {(["lg", "md"] as const).map((size) => (
+      {(["md", "sm"] as const).map((size) => (
         <div key={size} className="grid w-full gap-4 md:grid-cols-2">
           {(["multi-select", "tags"] as const).map((triggerType) => (
             <div key={triggerType} className="grid gap-4">
@@ -876,7 +876,7 @@ const selectAlternatives: DocAlternative[] = [
             direction="ltr"
             itemType="avatar"
             selectionType="default"
-            size="lg"
+            size="md"
             state="default"
             variant={variant.id}
           />
@@ -920,7 +920,7 @@ const selectAlternatives: DocAlternative[] = [
             direction="ltr"
             itemType="avatar"
             selectionType="default"
-            size="lg"
+            size="md"
             state={state.id}
             variant="default"
           />
@@ -1112,7 +1112,7 @@ const selectAlternatives: DocAlternative[] = [
           itemType="avatar"
           openMenu
           selectionType="default"
-          size="lg"
+          size="md"
           state="filled"
           variant="default"
         />
@@ -1131,7 +1131,7 @@ const selectAlternatives: DocAlternative[] = [
           direction="rtl"
           itemType="avatar"
           selectionType="default"
-          size="lg"
+          size="md"
           state="filled"
           variant="default"
         />

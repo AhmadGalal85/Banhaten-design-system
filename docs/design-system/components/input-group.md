@@ -37,11 +37,11 @@ Generated from `recommendedFor` and `avoidWhen` in the component's registry cont
 | `InputGroup` | shared input shell |
 | `InputGroupAddon` | prefix or suffix content |
 | `InputGroupInput` | native input |
-| `InputGroupButton` | inline action that fills the field height edge to edge, so the group stays 32px (`md`) or 36px (`lg`) |
+| `InputGroupButton` | inline action that fills the field height edge to edge, so the group stays 32px (`sm`) or 36px (`md`) |
 
 | Prop | Values |
 | --- | --- |
-| `size` | `md`, `lg` |
+| `size` | `sm`, `md` |
 | `variant` | `default`, `soft` |
 | `state` | `default`, `error` |
 
@@ -112,8 +112,8 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 | `supportedExports` | `components/input-group.tsx: InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput, inputGroupVariants` |
 | `parts` | `InputGroup`, `InputGroupInput`, `InputGroupAddon`, `InputGroupButton` |
 | `registryDependencies` | `button` |
-| `sizes` | `md`, `lg` |
+| `sizes` | `sm`, `md` |
 | `states` | `default`, `error` |
-| `tokens` | `--bh-border-danger-strong`, `--bh-border-disabled`, `--bh-border-focus`, `--bh-border-input`, `--bh-border-width-default`, `--bh-content-default`, `--bh-content-disabled`, `--bh-content-muted`, `--bh-content-subtle`, `--bh-input-border`, `--bh-input-content-padding-x`, `--bh-input-focus-line`, `--bh-input-lg-height`, `--bh-input-md-height`, `--bh-input-radius`, `--bh-input-value-inset`, `--bh-input-width`, `--bh-interactive-input-default`, `--bh-interactive-input-disabled`, `--bh-interactive-input-soft`, `--bh-space-none`, `--bh-space-sm-6`, `--bh-space-xl-12`, `--bh-space-xs-4`, `--bh-text-body-sm-medium-font-size`, `--bh-text-body-sm-medium-font-weight`, `--bh-text-body-sm-medium-letter-spacing`, `--bh-text-body-sm-medium-line-height`, `--bh-text-body-sm-regular-font-size`, `--bh-text-body-sm-regular-font-weight`, `--bh-text-body-sm-regular-letter-spacing`, `--bh-text-body-sm-regular-line-height`, `--bh-z-raised`, `--elevation-component-default`, `--elevation-input`, `--elevation-input-focus-ring` |
+| `tokens` | `--bh-border-danger-strong`, `--bh-border-disabled`, `--bh-border-focus`, `--bh-border-input`, `--bh-border-width-default`, `--bh-content-default`, `--bh-content-disabled`, `--bh-content-muted`, `--bh-content-subtle`, `--bh-input-border`, `--bh-input-content-padding-x`, `--bh-input-focus-line`, `--bh-input-md-height`, `--bh-input-radius`, `--bh-input-sm-height`, `--bh-input-value-inset`, `--bh-input-width`, `--bh-interactive-input-default`, `--bh-interactive-input-disabled`, `--bh-interactive-input-soft`, `--bh-space-none`, `--bh-space-sm-6`, `--bh-space-xl-12`, `--bh-space-xs-4`, `--bh-text-body-sm-medium-font-size`, `--bh-text-body-sm-medium-font-weight`, `--bh-text-body-sm-medium-letter-spacing`, `--bh-text-body-sm-medium-line-height`, `--bh-text-body-sm-regular-font-size`, `--bh-text-body-sm-regular-font-weight`, `--bh-text-body-sm-regular-letter-spacing`, `--bh-text-body-sm-regular-line-height`, `--bh-z-raised`, `--elevation-component-default`, `--elevation-input`, `--elevation-input-focus-ring` |
 | `variants` | `default`, `soft` |
 <!-- registry-contract:end -->

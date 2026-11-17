@@ -44,7 +44,7 @@ export function FieldDemo() {
           </FieldControl>
         </Field>
 
-        <Button size="sm">Save details</Button>
+        <Button size="md">Save details</Button>
       </FieldGroup>
     </FieldSet>
   )

@@ -14,6 +14,8 @@ If your agent supports MCP, `npx banhaten mcp` serves the same search, docs and 
 ## Composition rules
 
 - Use one semantic `density` across controls in the same row: `compact` is 32px, `default` is 36px, and `comfortable` is 40px.
+- Controls share one size scale: `sm` 32px, `md` 36px, `lg` 40px, plus `xl` 48px and `2xl` 52px for buttons and `xs` 28px for icon buttons. The same size name is the same height on Input, Select, Button, Button Group and Toolbar, so give every field and button in a row the same `size`, or set the same `density` on all of them (`compact` = `sm`, `default` = `md`, `comfortable` = `lg`). Standalone forms such as sign in or checkout use `lg` (40px) for every field and the submit button.
+- Wrap each Sidebar section in `SidebarGroup`, with a `SidebarGroupLabel` for named sections such as "Support". A group label placed directly between menu items loses the section's top spacing.
 - Do not align Banhaten controls with raw height, padding, radius, or font-size utilities. Width and responsive layout utilities are allowed.
 - Use `DatePicker` or `DateRangePicker` for dates. Do not simulate calendar fields with `Input` or native date inputs.
 - Pass explicit `leadingIcon` and `trailingIcon` nodes. Use `showAtSign` or `showInfo` only for those exact semantic affordances. The legacy `hasLeadingIcon` and `hasInformationIcon` flags are deprecated.

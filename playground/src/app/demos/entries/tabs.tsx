@@ -135,7 +135,7 @@ export function Demo({ direction }: { direction: DemoDirection }) {
         ]}
       />
       <div className="mt-[var(--bh-space-5xl-24)] flex justify-end">
-        <Button size="sm">{text.save}</Button>
+        <Button size="md">{text.save}</Button>
       </div>
     </CardSurface>
   )

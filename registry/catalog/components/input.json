@@ -128,7 +128,7 @@
     "densities": "default",
     "kinds": "default",
     "variants": "default",
-    "sizes": "lg",
+    "sizes": "md",
     "states": "default"
   },
   "densities": [
@@ -155,9 +155,9 @@
     "soft"
   ],
   "sizes": [
+    "sm",
     "md",
-    "lg",
-    "comfortable"
+    "lg"
   ],
   "states": [
     "default",
@@ -232,8 +232,6 @@
     "--bh-input-addon-padding-x",
     "--bh-input-border",
     "--bh-input-chevron-size",
-    "--bh-input-comfortable-height",
-    "--bh-input-comfortable-padding-x",
     "--bh-input-content-gap",
     "--bh-input-content-padding-x",
     "--bh-input-helper-gap",
@@ -244,12 +242,14 @@
     "--bh-input-inline-tags-gap",
     "--bh-input-label-gap",
     "--bh-input-lg-height",
+    "--bh-input-lg-padding-x",
     "--bh-input-md-height",
-    "--bh-input-md-padding-x",
     "--bh-input-radius",
     "--bh-input-segment-gap",
     "--bh-input-segment-label-padding-x",
     "--bh-input-segment-padding-x",
+    "--bh-input-sm-height",
+    "--bh-input-sm-padding-x",
     "--bh-input-stepper-icon-size",
     "--bh-input-stepper-width",
     "--bh-input-tag-height",

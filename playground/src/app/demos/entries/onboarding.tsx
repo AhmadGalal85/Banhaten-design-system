@@ -111,7 +111,7 @@ export function Demo({ direction }: { direction: DemoDirection }) {
                 <ItemActions>
                   <Button
                     onClick={() => setDone((value) => [...value, step])}
-                    size="sm"
+                    size="md"
                   >
                     {item.action}
                   </Button>

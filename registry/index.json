@@ -1020,7 +1020,7 @@
         "density": {
           "type": "\"compact\" | \"default\" | \"comfortable\"",
           "default": "comfortable",
-          "description": "Preferred cross-component sizing contract. Maps to legacy xs, sm, or default sizes while preserving icon-only sizing."
+          "description": "Preferred cross-component sizing contract. Maps to sm (32px), md (36px) or lg (40px), keeping icon-only buttons square."
         },
         "shape": {
           "type": "\"default\" | \"pill\"",
@@ -1070,17 +1070,19 @@
         "link"
       ],
       "sizes": [
-        "xs",
         "sm",
+        "md",
         "default",
         "lg",
         "xl",
-        "icon-2xs",
+        "2xl",
         "icon-xs",
         "icon-sm",
+        "icon-md",
         "icon",
         "icon-lg",
-        "icon-xl"
+        "icon-xl",
+        "icon-2xl"
       ],
       "recommendedFor": [
         "Primary, secondary, quiet, and destructive actions",
@@ -1134,7 +1136,8 @@
         "--bh-border-focus",
         "--bh-border-subtle",
         "--bh-border-width-default",
-        "--bh-button-2xs-height",
+        "--bh-button-2xl-height",
+        "--bh-button-2xl-padding-y",
         "--bh-button-close-icon-size-current",
         "--bh-button-close-lg-icon-size",
         "--bh-button-close-lg-size",
@@ -1146,14 +1149,13 @@
         "--bh-button-close-xs-icon-size",
         "--bh-button-close-xs-size",
         "--bh-button-gap",
-        "--bh-button-gap-xs",
+        "--bh-button-gap-sm",
         "--bh-button-icon-offset",
         "--bh-button-icon-size",
         "--bh-button-icon-slot-size",
         "--bh-button-label-padding-x",
         "--bh-button-lg-height",
         "--bh-button-lg-padding-x",
-        "--bh-button-lg-padding-y",
         "--bh-button-link-gap",
         "--bh-button-link-lg-height",
         "--bh-button-link-md-height",
@@ -1161,15 +1163,15 @@
         "--bh-button-link-sm-height",
         "--bh-button-md-height",
         "--bh-button-md-padding-x",
+        "--bh-button-md-padding-y",
         "--bh-button-secondary-border",
         "--bh-button-secondary-focus-border",
         "--bh-button-sm-height",
         "--bh-button-sm-padding-x",
-        "--bh-button-sm-padding-y",
         "--bh-button-xl-height",
+        "--bh-button-xl-padding-x",
         "--bh-button-xl-padding-y",
         "--bh-button-xs-height",
-        "--bh-button-xs-padding-x",
         "--bh-content-brand-default",
         "--bh-content-danger-default",
         "--bh-content-default",
@@ -1840,7 +1842,7 @@
       "defaults": {
         "densities": "comfortable",
         "modes": "default",
-        "sizes": "md",
+        "sizes": "lg",
         "selectionTypes": "single",
         "widths": "content"
       },
@@ -1854,9 +1856,9 @@
         "iconOnly"
       ],
       "sizes": [
+        "lg",
         "md",
-        "sm",
-        "xs"
+        "sm"
       ],
       "selectionTypes": [
         "single",
@@ -1912,6 +1914,12 @@
         "--bh-button-group-item-hover-bg",
         "--bh-button-group-item-pressed-bg",
         "--bh-button-group-label-padding-x",
+        "--bh-button-group-lg-gap",
+        "--bh-button-group-lg-height",
+        "--bh-button-group-lg-icon-padding-x",
+        "--bh-button-group-lg-item-rtl-width",
+        "--bh-button-group-lg-item-width",
+        "--bh-button-group-lg-padding-x",
         "--bh-button-group-md-gap",
         "--bh-button-group-md-height",
         "--bh-button-group-md-icon-padding-x",
@@ -1925,12 +1933,6 @@
         "--bh-button-group-sm-item-rtl-width",
         "--bh-button-group-sm-item-width",
         "--bh-button-group-sm-padding-x",
-        "--bh-button-group-xs-gap",
-        "--bh-button-group-xs-height",
-        "--bh-button-group-xs-icon-padding-x",
-        "--bh-button-group-xs-item-rtl-width",
-        "--bh-button-group-xs-item-width",
-        "--bh-button-group-xs-padding-x",
         "--bh-text-button-font-size",
         "--bh-text-button-font-weight",
         "--bh-text-button-letter-spacing",
@@ -4447,18 +4449,18 @@
         "--bh-border-disabled",
         "--bh-border-width-default",
         "--bh-button-gap",
-        "--bh-button-gap-xs",
+        "--bh-button-gap-sm",
         "--bh-button-icon-offset",
         "--bh-button-icon-size",
         "--bh-button-icon-slot-size",
         "--bh-button-label-padding-x",
+        "--bh-button-lg-height",
+        "--bh-button-lg-padding-x",
         "--bh-button-md-height",
         "--bh-button-md-padding-x",
+        "--bh-button-md-padding-y",
         "--bh-button-sm-height",
         "--bh-button-sm-padding-x",
-        "--bh-button-sm-padding-y",
-        "--bh-button-xs-height",
-        "--bh-button-xs-padding-x",
         "--bh-content-brand-default",
         "--bh-content-default",
         "--bh-content-disabled",
@@ -4466,14 +4468,14 @@
         "--bh-content-on-brand",
         "--bh-content-subtle",
         "--bh-control-default",
-        "--bh-input-comfortable-height",
-        "--bh-input-comfortable-padding-x",
         "--bh-input-content-gap",
         "--bh-input-lg-height",
         "--bh-input-lg-padding-x",
         "--bh-input-md-height",
         "--bh-input-md-padding-x",
         "--bh-input-radius",
+        "--bh-input-sm-height",
+        "--bh-input-sm-padding-x",
         "--bh-input-width",
         "--bh-interactive-brand-default",
         "--bh-interactive-brand-disabled",
@@ -4806,7 +4808,7 @@
         "densities": "default",
         "kinds": "default",
         "variants": "default",
-        "sizes": "lg",
+        "sizes": "md",
         "states": "default"
       },
       "densities": [
@@ -4833,9 +4835,9 @@
         "soft"
       ],
       "sizes": [
+        "sm",
         "md",
-        "lg",
-        "comfortable"
+        "lg"
       ],
       "states": [
         "default",
@@ -4910,8 +4912,6 @@
         "--bh-input-addon-padding-x",
         "--bh-input-border",
         "--bh-input-chevron-size",
-        "--bh-input-comfortable-height",
-        "--bh-input-comfortable-padding-x",
         "--bh-input-content-gap",
         "--bh-input-content-padding-x",
         "--bh-input-helper-gap",
@@ -4922,12 +4922,14 @@
         "--bh-input-inline-tags-gap",
         "--bh-input-label-gap",
         "--bh-input-lg-height",
+        "--bh-input-lg-padding-x",
         "--bh-input-md-height",
-        "--bh-input-md-padding-x",
         "--bh-input-radius",
         "--bh-input-segment-gap",
         "--bh-input-segment-label-padding-x",
         "--bh-input-segment-padding-x",
+        "--bh-input-sm-height",
+        "--bh-input-sm-padding-x",
         "--bh-input-stepper-icon-size",
         "--bh-input-stepper-width",
         "--bh-input-tag-height",
@@ -4998,8 +5000,8 @@
         }
       ],
       "sizes": [
-        "md",
-        "lg"
+        "sm",
+        "md"
       ],
       "variants": [
         "default",
@@ -5044,9 +5046,9 @@
         "--bh-input-border",
         "--bh-input-content-padding-x",
         "--bh-input-focus-line",
-        "--bh-input-lg-height",
         "--bh-input-md-height",
         "--bh-input-radius",
+        "--bh-input-sm-height",
         "--bh-input-value-inset",
         "--bh-input-width",
         "--bh-interactive-input-default",
@@ -5479,6 +5481,7 @@
         "soft"
       ],
       "sizes": [
+        "sm",
         "md",
         "lg"
       ],
@@ -5530,14 +5533,14 @@
         "--bh-input-helper-gap",
         "--bh-input-inline-gap",
         "--bh-input-label-gap",
-        "--bh-input-lg-height",
+        "--bh-input-md-height",
         "--bh-input-otp-group-gap",
         "--bh-input-otp-separator-height",
         "--bh-input-otp-separator-width",
-        "--bh-input-otp-slot-comfortable-width",
         "--bh-input-otp-slot-gap",
         "--bh-input-otp-slot-lg-width",
         "--bh-input-otp-slot-md-width",
+        "--bh-input-otp-slot-sm-width",
         "--bh-input-otp-width",
         "--bh-input-width",
         "--bh-radius-full",
@@ -5736,7 +5739,7 @@
       "defaults": {
         "densities": "default",
         "variants": "default",
-        "sizes": "lg",
+        "sizes": "md",
         "states": "default",
         "itemTypes": "default",
         "selectionTypes": "default",
@@ -5752,9 +5755,9 @@
         "soft"
       ],
       "sizes": [
-        "lg",
+        "sm",
         "md",
-        "comfortable"
+        "lg"
       ],
       "states": [
         "default",
@@ -5992,14 +5995,14 @@
         "--bh-select-trigger-border-error",
         "--bh-select-trigger-border-focus",
         "--bh-select-trigger-gap",
-        "--bh-select-trigger-height-comfortable",
         "--bh-select-trigger-height-lg",
         "--bh-select-trigger-height-md",
+        "--bh-select-trigger-height-sm",
         "--bh-select-trigger-icon-color",
         "--bh-select-trigger-padding-x",
-        "--bh-select-trigger-padding-y-comfortable",
         "--bh-select-trigger-padding-y-lg",
         "--bh-select-trigger-padding-y-md",
+        "--bh-select-trigger-padding-y-sm",
         "--bh-select-trigger-radius",
         "--bh-select-value-padding-inline",
         "--bh-select-width",
@@ -6059,8 +6062,8 @@
         }
       ],
       "sizes": [
-        "md",
-        "lg"
+        "sm",
+        "md"
       ],
       "variants": [
         "default",
@@ -6108,8 +6111,8 @@
         "--bh-content-disabled",
         "--bh-content-subtle",
         "--bh-icon-stroke-200",
-        "--bh-input-lg-height",
         "--bh-input-md-height",
+        "--bh-input-sm-height",
         "--bh-select-field-gap",
         "--bh-select-trigger-bg",
         "--bh-select-trigger-bg-disabled",
@@ -7004,8 +7007,8 @@
         "soft"
       ],
       "sizes": [
-        "md",
-        "lg"
+        "sm",
+        "md"
       ],
       "recommendedFor": [
         "Picking one or several values from a large or searchable list, such as people, cities, or skills",
@@ -7302,8 +7305,8 @@
         "--bh-border-input",
         "--bh-border-subtle",
         "--bh-border-width-default",
+        "--bh-button-md-height",
         "--bh-button-sm-height",
-        "--bh-button-xs-height",
         "--bh-content-brand-default",
         "--bh-content-brand-strong",
         "--bh-content-default",
@@ -8188,9 +8191,9 @@
         "--bh-bg-subtle",
         "--bh-border-default",
         "--bh-border-subtle",
+        "--bh-button-2xl-height",
         "--bh-button-lg-height",
         "--bh-button-md-height",
-        "--bh-button-sm-height",
         "--bh-button-xl-height",
         "--bh-card-desktop-content-padding",
         "--bh-control-default",
@@ -8699,7 +8702,6 @@
         "--bh-content-warning-default",
         "--bh-content-warning-strong",
         "--bh-font-family",
-        "--bh-font-weight-medium",
         "--bh-font-weight-regular",
         "--bh-icon-stroke-225",
         "--bh-radius-full",
@@ -8709,16 +8711,17 @@
         "--bh-space-xs-4",
         "--bh-space-xxs-2",
         "--bh-text-base-letter-spacing",
-        "--bh-text-body-md-medium-font-size",
-        "--bh-text-body-md-medium-letter-spacing",
-        "--bh-text-body-md-medium-line-height",
-        "--bh-text-body-md-underline-font-size",
-        "--bh-text-body-md-underline-font-weight",
-        "--bh-text-body-md-underline-letter-spacing",
-        "--bh-text-body-md-underline-line-height",
+        "--bh-text-body-sm-medium-font-size",
+        "--bh-text-body-sm-medium-font-weight",
+        "--bh-text-body-sm-medium-letter-spacing",
+        "--bh-text-body-sm-medium-line-height",
         "--bh-text-body-sm-regular-font-size",
         "--bh-text-body-sm-regular-letter-spacing",
-        "--bh-text-body-sm-regular-line-height"
+        "--bh-text-body-sm-regular-line-height",
+        "--bh-text-body-sm-underline-font-size",
+        "--bh-text-body-sm-underline-font-weight",
+        "--bh-text-body-sm-underline-letter-spacing",
+        "--bh-text-body-sm-underline-line-height"
       ]
     },
     "banner": {
@@ -10225,9 +10228,9 @@
         "brand-pill"
       ],
       "sizes": [
+        "lg",
         "md",
         "sm",
-        "xs",
         "comfortable"
       ],
       "recommendedFor": [
@@ -11315,7 +11318,7 @@
         "--bh-bg-subtle",
         "--bh-border-subtle",
         "--bh-border-width-default",
-        "--bh-button-xs-height",
+        "--bh-button-sm-height",
         "--bh-content-accent-aqua-default",
         "--bh-content-accent-blue-default",
         "--bh-content-accent-fuchsia-default",

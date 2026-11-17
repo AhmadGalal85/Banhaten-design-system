@@ -595,7 +595,7 @@ function ModalActions({ className, ...props }: ModalActionsProps) {
 
 const ModalActionButton = React.forwardRef<HTMLButtonElement, ModalActionButtonProps>(
   function ModalActionButton(
-    { children = "Action", size = "sm", type = "button", variant = "default", ...props },
+    { children = "Action", size = "md", type = "button", variant = "default", ...props },
     ref
   ) {
     return (

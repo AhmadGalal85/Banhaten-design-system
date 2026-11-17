@@ -98,7 +98,7 @@ export function CanvasHeader({ template }: { template: TemplateDefinition }) {
         <Badge badgeStyle="light" color={getCategoryBadgeColor(template.layout)}>
           {template.kind}
         </Badge>
-        <Button aria-label="More template actions" size="icon-xs" variant="ghost">
+        <Button aria-label="More template actions" size="icon-sm" variant="ghost">
           <MoreHorizontalIcon aria-hidden="true" />
         </Button>
       </div>
@@ -289,9 +289,9 @@ export function TemplateForm({
         />
       ))}
       <div className="flex flex-wrap items-center gap-[var(--bh-space-md-8)] pt-[var(--bh-space-xs-4)]">
-        <Button size="sm">{action}</Button>
+        <Button size="md">{action}</Button>
         {secondaryAction ? (
-          <Button size="sm" variant="ghost">
+          <Button size="md" variant="ghost">
             {secondaryAction}
           </Button>
         ) : null}
@@ -388,7 +388,7 @@ export function SectionHeading({
         </h3>
       </div>
       {action ? (
-        <Button size="xs" variant="ghost-primary">
+        <Button size="sm" variant="ghost-primary">
           {action}
         </Button>
       ) : null}
@@ -415,7 +415,7 @@ export function ActionPanel({
           {description}
         </span>
       </div>
-      <Button size="xs">{action}</Button>
+      <Button size="sm">{action}</Button>
     </CardSurface>
   )
 }

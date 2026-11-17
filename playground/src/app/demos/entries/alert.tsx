@@ -89,7 +89,7 @@ export function Demo({ direction }: { direction: DemoDirection }) {
           {text.heading}
         </h3>
         {dismissed.length > 0 ? (
-          <Button size="xs" variant="ghost-primary" onClick={() => setDismissed([])}>
+          <Button size="sm" variant="ghost-primary" onClick={() => setDismissed([])}>
             {text.reset}
           </Button>
         ) : null}

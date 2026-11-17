@@ -65,10 +65,10 @@ export function GalleryToolbar({ direction, theme, brand, radius, onDirectionCha
         </div>
 
         <AppHeaderEnd className="ms-auto lg:ms-0">
-          <Button variant="ghost" size="icon-sm" aria-label={theme === "light" ? "Switch to dark mode" : "Switch to light mode"} onClick={() => onThemeChange(theme === "light" ? "dark" : "light")}>
+          <Button variant="ghost" size="icon-md" aria-label={theme === "light" ? "Switch to dark mode" : "Switch to light mode"} onClick={() => onThemeChange(theme === "light" ? "dark" : "light")}>
             {theme === "light" ? <MoonIcon aria-hidden="true" /> : <SunIcon aria-hidden="true" />}
           </Button>
-          <Button asChild variant="outline" size="sm">
+          <Button asChild variant="outline" size="md">
             <a href="#overview">Docs<ArrowUpRightIcon aria-hidden="true" /></a>
           </Button>
         </AppHeaderEnd>

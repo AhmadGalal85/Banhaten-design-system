@@ -20,7 +20,7 @@ test("Input shows the label information icon only when asked", () => {
 })
 
 test("Autocomplete tags use the xs Tag at every field size", () => {
-  for (const size of ["lg", "md"] as const) {
+  for (const size of ["md", "sm"] as const) {
     const { container, unmount } = render(
       <Autocomplete
         defaultValue={["a"]}

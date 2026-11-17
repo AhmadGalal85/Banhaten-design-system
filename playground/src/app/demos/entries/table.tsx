@@ -126,7 +126,7 @@ export function Demo({ direction }: { direction: DemoDirection }) {
       renderCell: (row) => (
         <Menu dir={direction}>
           <MenuTrigger asChild>
-            <Button aria-label={text.rowActions(row.name)} size="icon-xs" type="button" variant="ghost">
+            <Button aria-label={text.rowActions(row.name)} size="icon-sm" type="button" variant="ghost">
               <EllipsisIcon aria-hidden="true" />
             </Button>
           </MenuTrigger>

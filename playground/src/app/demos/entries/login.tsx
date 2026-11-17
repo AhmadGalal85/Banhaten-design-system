@@ -91,7 +91,7 @@ export function Demo({ direction }: { direction: DemoDirection }) {
             <Checkbox defaultChecked id={rememberId} />
             <Label htmlFor={rememberId}>{text.remember}</Label>
           </div>
-          <Button size="xs" type="button" variant="link">
+          <Button size="sm" type="button" variant="link">
             {text.forgot}
           </Button>
         </div>

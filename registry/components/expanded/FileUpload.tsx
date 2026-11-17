@@ -155,7 +155,7 @@ export function FileUpload({
               <p className="ds-file-upload__title">
                 {resolvedPrompt}{" "}
                 {resolvedBrowseLabel && (
-                  <Button className="ds-file-upload__browse" disabled={disabled} inline onClick={browse} size="xs" type="button" variant="link">
+                  <Button className="ds-file-upload__browse" disabled={disabled} inline onClick={browse} size="sm" type="button" variant="link">
                     {resolvedBrowseLabel}
                   </Button>
                 )}
@@ -504,7 +504,7 @@ function IconAction({
   onClick: () => void;
 }) {
   return (
-    <Button aria-label={ariaLabel} className="ds-file-upload-row__action" onClick={onClick} size="icon-xs" type="button" variant="ghost">
+    <Button aria-label={ariaLabel} className="ds-file-upload-row__action" onClick={onClick} size="icon-sm" type="button" variant="ghost">
       {icon}
     </Button>
   );

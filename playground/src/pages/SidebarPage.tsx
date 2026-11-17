@@ -1172,7 +1172,7 @@ function TreeNavigationSidebar() {
           />
           <Button
             className="w-full group-data-[collapsed=true]/sidebar:hidden"
-            size="sm"
+            size="md"
             variant="secondary"
           >
             <PlusIcon data-icon="inline-start" />
@@ -1249,7 +1249,7 @@ function ControlledSidebarExample() {
         </p>
         <Button
           onClick={() => setCollapsed((value) => !value)}
-          size="xs"
+          size="sm"
           type="button"
           variant="secondary"
         >

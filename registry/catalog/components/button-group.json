@@ -52,7 +52,7 @@
   "defaults": {
     "densities": "comfortable",
     "modes": "default",
-    "sizes": "md",
+    "sizes": "lg",
     "selectionTypes": "single",
     "widths": "content"
   },
@@ -66,9 +66,9 @@
     "iconOnly"
   ],
   "sizes": [
+    "lg",
     "md",
-    "sm",
-    "xs"
+    "sm"
   ],
   "selectionTypes": [
     "single",
@@ -124,6 +124,12 @@
     "--bh-button-group-item-hover-bg",
     "--bh-button-group-item-pressed-bg",
     "--bh-button-group-label-padding-x",
+    "--bh-button-group-lg-gap",
+    "--bh-button-group-lg-height",
+    "--bh-button-group-lg-icon-padding-x",
+    "--bh-button-group-lg-item-rtl-width",
+    "--bh-button-group-lg-item-width",
+    "--bh-button-group-lg-padding-x",
     "--bh-button-group-md-gap",
     "--bh-button-group-md-height",
     "--bh-button-group-md-icon-padding-x",
@@ -137,12 +143,6 @@
     "--bh-button-group-sm-item-rtl-width",
     "--bh-button-group-sm-item-width",
     "--bh-button-group-sm-padding-x",
-    "--bh-button-group-xs-gap",
-    "--bh-button-group-xs-height",
-    "--bh-button-group-xs-icon-padding-x",
-    "--bh-button-group-xs-item-rtl-width",
-    "--bh-button-group-xs-item-width",
-    "--bh-button-group-xs-padding-x",
     "--bh-text-button-font-size",
     "--bh-text-button-font-weight",
     "--bh-text-button-letter-spacing",

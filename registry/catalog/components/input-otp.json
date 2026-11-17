@@ -26,6 +26,7 @@
     "soft"
   ],
   "sizes": [
+    "sm",
     "md",
     "lg"
   ],
@@ -77,14 +78,14 @@
     "--bh-input-helper-gap",
     "--bh-input-inline-gap",
     "--bh-input-label-gap",
-    "--bh-input-lg-height",
+    "--bh-input-md-height",
     "--bh-input-otp-group-gap",
     "--bh-input-otp-separator-height",
     "--bh-input-otp-separator-width",
-    "--bh-input-otp-slot-comfortable-width",
     "--bh-input-otp-slot-gap",
     "--bh-input-otp-slot-lg-width",
     "--bh-input-otp-slot-md-width",
+    "--bh-input-otp-slot-sm-width",
     "--bh-input-otp-width",
     "--bh-input-width",
     "--bh-radius-full",

@@ -77,16 +77,16 @@ export function AgentInputCases() {
           />
         </div>
         <div className="mt-4 flex flex-wrap gap-2">
-          <Button onClick={() => setEnhanceMode("ok")} size="sm" variant={enhanceMode === "ok" ? "default" : "soft"}>
+          <Button onClick={() => setEnhanceMode("ok")} size="md" variant={enhanceMode === "ok" ? "default" : "soft"}>
             Enhance ok
           </Button>
-          <Button onClick={() => setEnhanceMode("fail")} size="sm" variant={enhanceMode === "fail" ? "default" : "soft"}>
+          <Button onClick={() => setEnhanceMode("fail")} size="md" variant={enhanceMode === "fail" ? "default" : "soft"}>
             Enhance fails
           </Button>
-          <Button onClick={() => setEnhanceMode("slow")} size="sm" variant={enhanceMode === "slow" ? "default" : "soft"}>
+          <Button onClick={() => setEnhanceMode("slow")} size="md" variant={enhanceMode === "slow" ? "default" : "soft"}>
             Enhance slow (6s)
           </Button>
-          <Button onClick={() => setDisabled((value) => !value)} size="sm" variant="soft">
+          <Button onClick={() => setDisabled((value) => !value)} size="md" variant="soft">
             Disabled: {disabled ? "on" : "off"}
           </Button>
         </div>
@@ -111,7 +111,7 @@ export function AgentInputCases() {
           />
         </div>
         <div className="mt-4 flex flex-wrap gap-2">
-          <Button onClick={() => setControlled("Replaced from outside")} size="sm" variant="soft">
+          <Button onClick={() => setControlled("Replaced from outside")} size="md" variant="soft">
             Set value externally
           </Button>
           <Button
@@ -121,7 +121,7 @@ export function AgentInputCases() {
                 { id: `a${current.length + 1}`, kind: "file", name: `notice-${current.length + 1}.txt` },
               ])
             }
-            size="sm"
+            size="md"
             variant="soft"
           >
             Add attachment externally
@@ -142,7 +142,7 @@ export function AgentInputCases() {
                 {notices.notify ? (
                   <AgentInputNotice
                     action={
-                      <Button onClick={() => log("notify clicked")} size="xs">
+                      <Button onClick={() => log("notify clicked")} size="sm">
                         Notify
                       </Button>
                     }
@@ -172,7 +172,7 @@ export function AgentInputCases() {
           />
         </div>
         <div className="mt-4 flex flex-wrap gap-2">
-          <Button onClick={() => setNotices({ model: true, notify: true })} size="sm" variant="soft">
+          <Button onClick={() => setNotices({ model: true, notify: true })} size="md" variant="soft">
             Reset notices
           </Button>
         </div>

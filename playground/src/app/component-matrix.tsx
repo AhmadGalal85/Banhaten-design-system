@@ -1245,7 +1245,7 @@ export function ComponentMatrixPage() {
                 leadingIcon={<SearchIcon className="size-4" aria-hidden="true" />}
                 onChange={(event) => setQuery(event.currentTarget.value)}
                 placeholder="Search component, category, or decision..."
-                size="md"
+                size="sm"
                 state={query ? "filled" : "default"}
                 type="search"
                 value={query}
@@ -1867,7 +1867,7 @@ function ListPatternPreview() {
                 </Badge>
                 <Button
                   aria-label={`Open ${row.title} row actions`}
-                  size="icon-sm"
+                  size="icon-md"
                   type="button"
                   variant="ghost"
                 >
@@ -1932,7 +1932,7 @@ function ListPatternPreview() {
                 <ListPreviewIconFrame icon={row.icon} />
                 <ListPreviewCopy row={row} />
                 {row.id === "preferences" ? (
-                  <Button size="sm" type="button" variant="outline">
+                  <Button size="md" type="button" variant="outline">
                     {row.badge}
                   </Button>
                 ) : (
@@ -1966,7 +1966,7 @@ function ListPatternPreview() {
               Add a row or clear filters to bring the list back.
             </p>
           </div>
-          <Button size="sm" type="button">
+          <Button size="md" type="button">
             Add row
           </Button>
         </section>
@@ -2236,7 +2236,7 @@ function FilterSelect({
       label={label}
       onTriggerClick={() => onOpenChange(!open)}
       open={open}
-      size="md"
+      size="sm"
       state="filled"
       triggerId={`matrix-filter-${id}`}
       value={selectedOption?.label || value}

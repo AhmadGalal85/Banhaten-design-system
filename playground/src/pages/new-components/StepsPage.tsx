@@ -61,10 +61,10 @@ function getStepItems(rtl: boolean): StepItem[] {
   return enrollmentSteps[rtl ? "rtl" : "ltr"].map((step, index) => ({
     actions: (
       <>
-        <Button size="sm" type="button" variant="default">
+        <Button size="md" type="button" variant="default">
           {step.actions[0]}
         </Button>
-        <Button size="sm" type="button" variant="secondary">
+        <Button size="md" type="button" variant="secondary">
           {step.actions[1]}
         </Button>
       </>

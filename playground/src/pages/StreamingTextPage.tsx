@@ -61,7 +61,7 @@ function Replayable({
     <div className="grid w-full max-w-[var(--bh-space-19xl-384)] gap-[var(--bh-space-3xl-16)]">
       {children(run)}
       <div>
-        <Button onClick={() => setRun((value) => value + 1)} size="sm" variant="soft">
+        <Button onClick={() => setRun((value) => value + 1)} size="md" variant="soft">
           Replay
         </Button>
       </div>
@@ -92,7 +92,7 @@ function TransportStream() {
     <div className="grid w-full max-w-[var(--bh-space-19xl-384)] gap-[var(--bh-space-3xl-16)]">
       <StreamingText streaming={streaming} text={partial} />
       <div>
-        <Button disabled={streaming} onClick={start} size="sm" variant="soft">
+        <Button disabled={streaming} onClick={start} size="md" variant="soft">
           Stream words
         </Button>
       </div>

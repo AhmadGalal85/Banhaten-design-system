@@ -6777,11 +6777,11 @@
       },
       "--bh-alert-compact-height": {
         "type": "string",
-        "value": "calc(var(--bh-space-8xl-48) + var(--bh-space-md-8))"
+        "value": "calc(var(--bh-space-8xl-48) + var(--bh-space-xs-4))"
       },
       "--bh-alert-compact-padding": {
         "type": "alias",
-        "value": "var(--bh-space-3xl-16)"
+        "value": "var(--bh-space-2xl-14)"
       },
       "--bh-alert-compact-radius": {
         "type": "alias",
@@ -6797,11 +6797,11 @@
       },
       "--bh-alert-expanded-padding-x": {
         "type": "alias",
-        "value": "var(--bh-space-3xl-16)"
+        "value": "var(--bh-space-2xl-14)"
       },
       "--bh-alert-expanded-padding-y": {
         "type": "alias",
-        "value": "var(--bh-space-4xl-20)"
+        "value": "var(--bh-space-2xl-14)"
       },
       "--bh-alert-expanded-radius": {
         "type": "alias",
@@ -7283,7 +7283,7 @@
         "type": "alias",
         "value": "var(--bh-content-default)"
       },
-      "--bh-button-2xs-height": {
+      "--bh-button-xs-height": {
         "type": "string",
         "value": "calc(var(--bh-space-5xl-24) + var(--bh-space-xs-4))"
       },
@@ -7323,7 +7323,7 @@
         "type": "alias",
         "value": "var(--bh-space-md-8)"
       },
-      "--bh-button-gap-xs": {
+      "--bh-button-gap-sm": {
         "type": "alias",
         "value": "var(--bh-space-sm-6)"
       },
@@ -7391,27 +7391,27 @@
         "type": "alias",
         "value": "var(--bh-space-xxs-2)"
       },
-      "--bh-button-group-md-gap": {
+      "--bh-button-group-lg-gap": {
         "type": "alias",
         "value": "var(--bh-space-xs-4)"
       },
-      "--bh-button-group-md-height": {
+      "--bh-button-group-lg-height": {
         "type": "alias",
         "value": "var(--bh-space-7xl-40)"
       },
-      "--bh-button-group-md-icon-padding-x": {
+      "--bh-button-group-lg-icon-padding-x": {
         "type": "alias",
         "value": "var(--bh-space-lg-10)"
       },
-      "--bh-button-group-md-item-rtl-width": {
+      "--bh-button-group-lg-item-rtl-width": {
         "type": "dimension",
         "value": "124px"
       },
-      "--bh-button-group-md-item-width": {
+      "--bh-button-group-lg-item-width": {
         "type": "alias",
         "value": "var(--bh-space-12xl-128)"
       },
-      "--bh-button-group-md-padding-x": {
+      "--bh-button-group-lg-padding-x": {
         "type": "alias",
         "value": "var(--bh-space-2xl-14)"
       },
@@ -7419,9 +7419,33 @@
         "type": "alias",
         "value": "var(--bh-control-default)"
       },
-      "--bh-button-group-sm-gap": {
+      "--bh-button-group-md-gap": {
         "type": "alias",
         "value": "var(--bh-space-xs-4)"
+      },
+      "--bh-button-group-md-height": {
+        "type": "alias",
+        "value": "var(--bh-button-md-height)"
+      },
+      "--bh-button-group-md-icon-padding-x": {
+        "type": "alias",
+        "value": "var(--bh-space-md-8)"
+      },
+      "--bh-button-group-md-item-rtl-width": {
+        "type": "dimension",
+        "value": "116px"
+      },
+      "--bh-button-group-md-item-width": {
+        "type": "dimension",
+        "value": "120px"
+      },
+      "--bh-button-group-md-padding-x": {
+        "type": "alias",
+        "value": "var(--bh-space-lg-10)"
+      },
+      "--bh-button-group-sm-gap": {
+        "type": "alias",
+        "value": "var(--bh-space-xxs-2)"
       },
       "--bh-button-group-sm-height": {
         "type": "alias",
@@ -7429,41 +7453,17 @@
       },
       "--bh-button-group-sm-icon-padding-x": {
         "type": "alias",
-        "value": "var(--bh-space-md-8)"
+        "value": "var(--bh-space-sm-6)"
       },
       "--bh-button-group-sm-item-rtl-width": {
         "type": "dimension",
-        "value": "116px"
+        "value": "108px"
       },
       "--bh-button-group-sm-item-width": {
         "type": "dimension",
-        "value": "120px"
-      },
-      "--bh-button-group-sm-padding-x": {
-        "type": "alias",
-        "value": "var(--bh-space-lg-10)"
-      },
-      "--bh-button-group-xs-gap": {
-        "type": "alias",
-        "value": "var(--bh-space-xxs-2)"
-      },
-      "--bh-button-group-xs-height": {
-        "type": "alias",
-        "value": "var(--bh-button-xs-height)"
-      },
-      "--bh-button-group-xs-icon-padding-x": {
-        "type": "alias",
-        "value": "var(--bh-space-sm-6)"
-      },
-      "--bh-button-group-xs-item-rtl-width": {
-        "type": "dimension",
-        "value": "108px"
-      },
-      "--bh-button-group-xs-item-width": {
-        "type": "dimension",
         "value": "112px"
       },
-      "--bh-button-group-xs-padding-x": {
+      "--bh-button-group-sm-padding-x": {
         "type": "alias",
         "value": "var(--bh-space-md-8)"
       },
@@ -7483,15 +7483,15 @@
         "type": "alias",
         "value": "var(--bh-space-none)"
       },
-      "--bh-button-lg-height": {
+      "--bh-button-xl-height": {
         "type": "alias",
         "value": "var(--bh-space-8xl-48)"
       },
-      "--bh-button-lg-padding-x": {
+      "--bh-button-xl-padding-x": {
         "type": "alias",
         "value": "var(--bh-space-3xl-16)"
       },
-      "--bh-button-lg-padding-y": {
+      "--bh-button-xl-padding-y": {
         "type": "alias",
         "value": "var(--bh-space-xl-12)"
       },
@@ -7515,39 +7515,39 @@
         "type": "alias",
         "value": "var(--bh-space-4xl-20)"
       },
-      "--bh-button-md-height": {
+      "--bh-button-lg-height": {
         "type": "alias",
         "value": "var(--bh-space-7xl-40)"
       },
-      "--bh-button-md-padding-x": {
+      "--bh-button-lg-padding-x": {
         "type": "alias",
         "value": "var(--bh-space-3xl-16)"
       },
-      "--bh-button-sm-height": {
+      "--bh-button-md-height": {
         "type": "string",
         "value": "calc(var(--bh-space-6xl-32) + var(--bh-space-xs-4))"
       },
-      "--bh-button-sm-padding-x": {
+      "--bh-button-md-padding-x": {
         "type": "alias",
         "value": "var(--bh-space-xl-12)"
       },
-      "--bh-button-sm-padding-y": {
+      "--bh-button-md-padding-y": {
         "type": "alias",
         "value": "var(--bh-space-md-8)"
       },
-      "--bh-button-xl-height": {
+      "--bh-button-2xl-height": {
         "type": "string",
         "value": "calc(var(--bh-space-8xl-48) + var(--bh-space-xs-4))"
       },
-      "--bh-button-xl-padding-y": {
+      "--bh-button-2xl-padding-y": {
         "type": "alias",
         "value": "var(--bh-space-2xl-14)"
       },
-      "--bh-button-xs-height": {
+      "--bh-button-sm-height": {
         "type": "alias",
         "value": "var(--bh-space-6xl-32)"
       },
-      "--bh-button-xs-padding-x": {
+      "--bh-button-sm-padding-x": {
         "type": "alias",
         "value": "var(--bh-space-xl-12)"
       },
@@ -7797,7 +7797,7 @@
       },
       "--bh-date-list-item-height": {
         "type": "alias",
-        "value": "var(--bh-button-sm-height)"
+        "value": "var(--bh-button-md-height)"
       },
       "--bh-date-month-year-item-height": {
         "type": "alias",
@@ -7817,7 +7817,7 @@
       },
       "--bh-date-nav-button-size": {
         "type": "alias",
-        "value": "var(--bh-button-xs-height)"
+        "value": "var(--bh-button-sm-height)"
       },
       "--bh-date-nav-icon-size": {
         "type": "alias",
@@ -7861,7 +7861,7 @@
       },
       "--bh-date-title-height": {
         "type": "alias",
-        "value": "var(--bh-button-sm-height)"
+        "value": "var(--bh-button-md-height)"
       },
       "--bh-date-today-color": {
         "type": "alias",
@@ -7877,7 +7877,7 @@
       },
       "--bh-date-trigger-height": {
         "type": "alias",
-        "value": "var(--bh-button-md-height)"
+        "value": "var(--bh-button-lg-height)"
       },
       "--bh-date-trigger-icon-size": {
         "type": "alias",
@@ -8111,27 +8111,27 @@
         "type": "dimension",
         "value": "14px"
       },
-      "--bh-input-comfortable-height": {
-        "type": "alias",
-        "value": "var(--bh-button-md-height)"
-      },
-      "--bh-input-comfortable-padding-x": {
-        "type": "alias",
-        "value": "var(--bh-space-xl-12)"
-      },
       "--bh-input-lg-height": {
         "type": "alias",
-        "value": "var(--bh-button-sm-height)"
+        "value": "var(--bh-button-lg-height)"
       },
       "--bh-input-lg-padding-x": {
         "type": "alias",
-        "value": "var(--bh-space-lg-10)"
+        "value": "var(--bh-space-xl-12)"
       },
       "--bh-input-md-height": {
         "type": "alias",
-        "value": "var(--bh-space-6xl-32)"
+        "value": "var(--bh-button-md-height)"
       },
       "--bh-input-md-padding-x": {
+        "type": "alias",
+        "value": "var(--bh-space-lg-10)"
+      },
+      "--bh-input-sm-height": {
+        "type": "alias",
+        "value": "var(--bh-space-6xl-32)"
+      },
+      "--bh-input-sm-padding-x": {
         "type": "alias",
         "value": "var(--bh-space-md-8)"
       },
@@ -8155,17 +8155,17 @@
         "type": "alias",
         "value": "var(--bh-space-xs-4)"
       },
+      "--bh-input-otp-slot-md-width": {
+        "type": "alias",
+        "value": "var(--bh-input-md-height)"
+      },
       "--bh-input-otp-slot-lg-width": {
         "type": "alias",
         "value": "var(--bh-input-lg-height)"
       },
-      "--bh-input-otp-slot-comfortable-width": {
+      "--bh-input-otp-slot-sm-width": {
         "type": "alias",
-        "value": "var(--bh-input-comfortable-height)"
-      },
-      "--bh-input-otp-slot-md-width": {
-        "type": "alias",
-        "value": "var(--bh-input-md-height)"
+        "value": "var(--bh-input-sm-height)"
       },
       "--bh-input-otp-width": {
         "type": "string",
@@ -8277,7 +8277,7 @@
       },
       "--bh-menu-item-default-height": {
         "type": "alias",
-        "value": "var(--bh-button-sm-height)"
+        "value": "var(--bh-button-md-height)"
       },
       "--bh-menu-item-default-width": {
         "type": "dimension",
@@ -8693,7 +8693,7 @@
       },
       "--bh-progress-slider-handle-width-md": {
         "type": "alias",
-        "value": "var(--bh-button-sm-height)"
+        "value": "var(--bh-button-md-height)"
       },
       "--bh-progress-slider-height-lg": {
         "type": "dimension",
@@ -8833,7 +8833,7 @@
       },
       "--bh-select-item-min-height": {
         "type": "alias",
-        "value": "var(--bh-input-lg-height)"
+        "value": "var(--bh-input-md-height)"
       },
       "--bh-select-item-padding-x": {
         "type": "alias",
@@ -8963,10 +8963,6 @@
         "type": "alias",
         "value": "var(--bh-space-sm-6)"
       },
-      "--bh-select-trigger-height-comfortable": {
-        "type": "alias",
-        "value": "var(--bh-input-comfortable-height)"
-      },
       "--bh-select-trigger-height-lg": {
         "type": "alias",
         "value": "var(--bh-input-lg-height)"
@@ -8974,6 +8970,10 @@
       "--bh-select-trigger-height-md": {
         "type": "alias",
         "value": "var(--bh-input-md-height)"
+      },
+      "--bh-select-trigger-height-sm": {
+        "type": "alias",
+        "value": "var(--bh-input-sm-height)"
       },
       "--bh-select-trigger-icon-color": {
         "type": "alias",
@@ -8983,15 +8983,15 @@
         "type": "alias",
         "value": "var(--bh-space-md-8)"
       },
-      "--bh-select-trigger-padding-y-comfortable": {
+      "--bh-select-trigger-padding-y-lg": {
         "type": "alias",
         "value": "var(--bh-space-md-8)"
       },
-      "--bh-select-trigger-padding-y-lg": {
+      "--bh-select-trigger-padding-y-md": {
         "type": "alias",
         "value": "var(--bh-space-sm-6)"
       },
-      "--bh-select-trigger-padding-y-md": {
+      "--bh-select-trigger-padding-y-sm": {
         "type": "alias",
         "value": "var(--bh-space-xs-4)"
       },
@@ -10469,7 +10469,7 @@
       },
       "--bh-select-item-min-height": {
         "type": "alias",
-        "value": "var(--bh-input-lg-height)"
+        "value": "var(--bh-input-md-height)"
       },
       "--bh-select-item-padding-x": {
         "type": "alias",
@@ -10599,10 +10599,6 @@
         "type": "alias",
         "value": "var(--bh-space-sm-6)"
       },
-      "--bh-select-trigger-height-comfortable": {
-        "type": "alias",
-        "value": "var(--bh-input-comfortable-height)"
-      },
       "--bh-select-trigger-height-lg": {
         "type": "alias",
         "value": "var(--bh-input-lg-height)"
@@ -10610,6 +10606,10 @@
       "--bh-select-trigger-height-md": {
         "type": "alias",
         "value": "var(--bh-input-md-height)"
+      },
+      "--bh-select-trigger-height-sm": {
+        "type": "alias",
+        "value": "var(--bh-input-sm-height)"
       },
       "--bh-select-trigger-icon-color": {
         "type": "alias",
@@ -10619,15 +10619,15 @@
         "type": "alias",
         "value": "var(--bh-space-md-8)"
       },
-      "--bh-select-trigger-padding-y-comfortable": {
+      "--bh-select-trigger-padding-y-lg": {
         "type": "alias",
         "value": "var(--bh-space-md-8)"
       },
-      "--bh-select-trigger-padding-y-lg": {
+      "--bh-select-trigger-padding-y-md": {
         "type": "alias",
         "value": "var(--bh-space-sm-6)"
       },
-      "--bh-select-trigger-padding-y-md": {
+      "--bh-select-trigger-padding-y-sm": {
         "type": "alias",
         "value": "var(--bh-space-xs-4)"
       },

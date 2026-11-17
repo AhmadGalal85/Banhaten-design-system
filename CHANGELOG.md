@@ -4,6 +4,12 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 
 ## Unreleased
 
+### Changed
+
+- Controls share one size scale, matching the Figma library: `sm` 32px, `md` 36px, `lg` 40px, with `xl` 48px and `2xl` 52px for buttons and `xs` 28px for icon buttons. A size name now means the same height on Input, Select, NativeSelect, InputGroup, InputOTP, Autocomplete, Button, Button Group, Toolbar buttons, SkeletonButton and Tabs, so `<Input size="lg" />` lines up with `<Button size="lg" />`. Before, Input `lg` was 36px while Button `lg` was 48px. Defaults keep their height: Input, Select and InputOTP default to `md` (36px), Button stays `default` (40px, now also called `lg`), Button Group defaults to `lg` (40px), and Tabs defaults to `lg` (40px tabs in a 44px list), so `md` and `sm` tab lists are 36 and 32px like the other controls. `density` maps `compact`, `default` and `comfortable` to `sm`, `md` and `lg`. See Migration.
+- The size-named control tokens follow the same scale, for example `--bh-button-xs-height` is now `--bh-button-sm-height` and `--bh-input-comfortable-height` is now `--bh-input-lg-height`. See Migration.
+- `.banhaten/USAGE.md` has two new composition rules. Give every field and button in a row the same `size` or `density`, and use `lg` (40px) for every field and the submit button in standalone forms such as sign in or checkout. Wrap each Sidebar section in `SidebarGroup`, so a labeled section such as "Support" keeps its top spacing.
+
 ### Fixed
 
 - `Menu` no longer declares an unused `MenuCollisionPadding` type. Projects that build with `noUnusedLocals`, the create-vite default, failed to compile as soon as Menu or anything that uses it was installed.
@@ -15,6 +21,19 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 
 ### Migration
 
+- Size names change on the controls below. The names overlap, so an old `sm` still type-checks but renders at the new `sm` height. Rename every `size` value on these components in one pass, not one name at a time:
+
+  | Component | Old → new |
+  | --- | --- |
+  | Button, InputGroupButton, ToolbarButton, ToolbarIconButton | `xs` → `sm`, `sm` → `md`, `lg` → `xl`, `xl` → `2xl`, `icon-2xs` → `icon-xs`, `icon-xs` → `icon-sm`, `icon-sm` → `icon-md`, `icon-lg` → `icon-xl`, `icon-xl` → `icon-2xl`; `default` and `icon` are unchanged |
+  | ButtonGroup, ToggleGroup | `xs` → `sm`, `sm` → `md`, `md` → `lg` |
+  | Input, Select, InputOTP, Autocomplete | `md` → `sm`, `lg` → `md`, `comfortable` → `lg` |
+  | NativeSelect, InputGroup | `md` → `sm`, `lg` → `md` |
+  | SkeletonButton | `sm` → `md`, `lg` → `xl`, `xl` → `2xl` |
+  | Tabs, TabsList | `md` → `lg`, `sm` → `md`, `xs` → `sm`; `comfortable` is unchanged |
+
+  Code that passes `density` instead of `size` needs no change. Also update `data-size` selectors in tests and CSS.
+- Rename overridden control tokens the same way: `--bh-button-{2xs,xs,sm,md,lg,xl}-*` become `{xs,sm,md,lg,xl,2xl}`, `--bh-button-gap-xs` becomes `--bh-button-gap-sm`, `--bh-button-group-{xs,sm,md}-*` become `{sm,md,lg}`, and `--bh-input-{md,lg,comfortable}-*`, `--bh-select-trigger-*-{md,lg,comfortable}` and `--bh-input-otp-slot-{md,lg,comfortable}-width` become `{sm,md,lg}`.
 - `banhaten migrate sizes` renames old control `size` values and overridden size tokens to the shared scale for you. Run `banhaten update` first so the installed components accept the new names, then `banhaten migrate sizes` to preview and `banhaten migrate sizes --write` to apply. It renames each value once, straight from old to new, and only on components imported from your `aliases.ui` path. It leaves the installed component files and the generated token block alone. `size={variable}`, spread props, `buttonVariants(options)`, token names in class strings and `data-size` selectors are listed as manual follow-ups with their file and line. The run is recorded in `.banhaten/installed.json`, so running it again changes nothing, and a project already migrated by hand is detected and left as it is.
 
 ## 0.12.0 - 2026-11-17

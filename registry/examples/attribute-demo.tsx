@@ -48,7 +48,7 @@ export function AttributeDemo() {
           </AttributeItem>
           <AttributeItem label="API key" truncate>
             sk_live_************1234
-            <Button aria-label="Copy API key" size="icon-xs" variant="outline">
+            <Button aria-label="Copy API key" size="icon-sm" variant="outline">
               <CopyIcon />
             </Button>
           </AttributeItem>

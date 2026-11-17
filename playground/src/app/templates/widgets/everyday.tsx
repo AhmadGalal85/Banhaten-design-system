@@ -25,7 +25,7 @@ export function FlightWidget() {
       <div className="bh-everyday__route"><div><strong>CAI</strong><span>Cairo</span></div><PlaneIcon aria-hidden="true" /><div><strong>ASW</strong><span>Aswan</span></div></div>
       <div className="bh-everyday__flight-rule"><span>NONSTOP</span><span>1h 25m</span></div>
       <div className="bh-everyday__times"><div><strong>09:40</strong><span>Departure · EET</span></div><div><strong>11:05</strong><span>Arrival · EET</span></div></div>
-      <div className="bh-everyday__bottom"><span className="bh-widget__muted">Nov 26 · BH 204 · Sample flight</span><Button size="sm" variant="ghost" aria-expanded={details} aria-controls={id} onClick={() => setDetails(!details)}>{details ? "Hide details" : "Flight details"}<ArrowRightIcon aria-hidden="true" /></Button></div>
+      <div className="bh-everyday__bottom"><span className="bh-widget__muted">Nov 26 · BH 204 · Sample flight</span><Button size="md" variant="ghost" aria-expanded={details} aria-controls={id} onClick={() => setDetails(!details)}>{details ? "Hide details" : "Flight details"}<ArrowRightIcon aria-hidden="true" /></Button></div>
       {details && <dl id={id} className="bh-everyday__details"><div><dt>Terminal</dt><dd>2</dd></div><div><dt>Gate</dt><dd>D12</dd></div><div><dt>Seat</dt><dd>14A</dd></div><div><dt>Boarding</dt><dd>09:00 EET</dd></div></dl>}
     </div>
   </WidgetCard>
@@ -60,7 +60,7 @@ export function QuickNoteWidget() {
     <EverydayHeader title="Quick note"><Badge color="neutral" badgeStyle="outline">Personal</Badge></EverydayHeader>
     <div className="bh-widget__body">
       <Textarea hasLabel={false} aria-label="Your quick note" className="bh-everyday__note" textareaClassName="bh-everyday__note-text" rows={4} maxLength={500} value={note} onChange={(event) => { setNote(event.target.value); setNotice("") }} />
-      <div className="bh-everyday__bottom"><span className="bh-widget__muted">{note.length}/500 · {note !== saved ? "Unsaved changes" : "This preview"}</span><Button size="sm" variant="outline" disabled={note === saved || !note.trim()} onClick={() => { setSaved(note); setNotice("Note saved for this preview.") }}><CheckIcon aria-hidden="true" />Save note</Button></div>
+      <div className="bh-everyday__bottom"><span className="bh-widget__muted">{note.length}/500 · {note !== saved ? "Unsaved changes" : "This preview"}</span><Button size="md" variant="outline" disabled={note === saved || !note.trim()} onClick={() => { setSaved(note); setNotice("Note saved for this preview.") }}><CheckIcon aria-hidden="true" />Save note</Button></div>
       {notice && <p className="bh-widget__muted" role="status">{notice}</p>}
     </div>
   </WidgetCard>
@@ -80,7 +80,7 @@ export function MoodBoardWidget() {
     <EverydayHeader title="Collected inspiration"><span className="bh-widget__muted">4 references</span></EverydayHeader>
     <div className="bh-widget__body">
       <div className="bh-everyday__collage">{inspirations.map((item, index) => <Button key={item.title} className="bh-everyday__image-button" variant="ghost" aria-label={`Preview ${item.title}`} aria-expanded={selected === index} aria-controls={id} onClick={() => setSelected(selected === index ? null : index)}><img src={item.image} alt={item.title} loading="lazy" /></Button>)}</div>
-      {selected !== null && <figure id={id} className="bh-everyday__selected"><img src={inspirations[selected].image} alt={inspirations[selected].title} /><figcaption><strong>{inspirations[selected].title}</strong><span className="bh-widget__muted">{inspirations[selected].type}</span><Button size="sm" variant="ghost" onClick={() => setSelected(null)}>Close preview</Button></figcaption></figure>}
+      {selected !== null && <figure id={id} className="bh-everyday__selected"><img src={inspirations[selected].image} alt={inspirations[selected].title} /><figcaption><strong>{inspirations[selected].title}</strong><span className="bh-widget__muted">{inspirations[selected].type}</span><Button size="md" variant="ghost" onClick={() => setSelected(null)}>Close preview</Button></figcaption></figure>}
       <div><strong>Texture, light & a sense of place.</strong><p className="bh-widget__muted">From the Banhaten image library</p></div>
     </div>
   </WidgetCard>
@@ -95,8 +95,8 @@ export function UpNextWidget() {
     <div className="bh-widget__body">
       <div className="bh-everyday__event-time"><strong className="bh-widget__number">7:30</strong><span>PM</span></div>
       <div className="bh-everyday__event-copy"><h3>Dinner by the Nile</h3><p className="bh-widget__muted">Nov 19 · 2 hours · With Salma</p></div>
-      <div className="bh-everyday__bottom"><div className="bh-everyday__guest"><Avatar size="lg"><AvatarImage src={castPortrait("Salma Nabil")} alt="Salma" /><AvatarFallback>SN</AvatarFallback></Avatar><span className="bh-widget__muted">You + Salma</span></div><Button size="sm" variant="outline" aria-pressed={reminder} onClick={() => setReminder(!reminder)}>{reminder ? <CheckIcon aria-hidden="true" /> : <BellIcon aria-hidden="true" />}{reminder ? "Reminder on" : "Remind me"}</Button></div>
-      <Button size="sm" variant="ghost" className="bh-everyday__location" aria-expanded={details} aria-controls={id} onClick={() => setDetails(!details)}><MapPinIcon aria-hidden="true" /><span>Nile corniche</span><ArrowRightIcon aria-hidden="true" /></Button>
+      <div className="bh-everyday__bottom"><div className="bh-everyday__guest"><Avatar size="lg"><AvatarImage src={castPortrait("Salma Nabil")} alt="Salma" /><AvatarFallback>SN</AvatarFallback></Avatar><span className="bh-widget__muted">You + Salma</span></div><Button size="md" variant="outline" aria-pressed={reminder} onClick={() => setReminder(!reminder)}>{reminder ? <CheckIcon aria-hidden="true" /> : <BellIcon aria-hidden="true" />}{reminder ? "Reminder on" : "Remind me"}</Button></div>
+      <Button size="md" variant="ghost" className="bh-everyday__location" aria-expanded={details} aria-controls={id} onClick={() => setDetails(!details)}><MapPinIcon aria-hidden="true" /><span>Nile corniche</span><ArrowRightIcon aria-hidden="true" /></Button>
       {details && <div id={id} className="bh-everyday__event-details"><strong>Riverside terrace · Table 12</strong><p className="bh-widget__muted">Check in at the reception desk. Your table by the river is reserved for two.</p></div>}
       <p className="bh-widget__muted" role="status">{reminder ? "Demo reminder set for 7:15 PM · This preview only" : "Sample event · Local preview"}</p>
     </div>

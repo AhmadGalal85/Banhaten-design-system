@@ -1,4 +1,4 @@
-export type ButtonGroupSize = "md" | "sm" | "xs"
+export type ButtonGroupSize = "lg" | "md" | "sm"
 export type ButtonGroupMode = "default" | "iconOnly"
 export type ButtonGroupDirection = "ltr" | "rtl"
 
@@ -16,8 +16,8 @@ export type ButtonGroupSizeSpec = {
 
 export const buttonGroupSizes: ButtonGroupSizeSpec[] = [
   {
-    id: "md",
-    label: "MD",
+    id: "lg",
+    label: "LG",
     height: 40,
     itemWidth: 128,
     rtlItemWidth: 124,
@@ -27,8 +27,8 @@ export const buttonGroupSizes: ButtonGroupSizeSpec[] = [
     gap: 4,
   },
   {
-    id: "sm",
-    label: "SM",
+    id: "md",
+    label: "MD",
     height: 36,
     itemWidth: 120,
     rtlItemWidth: 116,
@@ -38,8 +38,8 @@ export const buttonGroupSizes: ButtonGroupSizeSpec[] = [
     gap: 4,
   },
   {
-    id: "xs",
-    label: "XS",
+    id: "sm",
+    label: "SM",
     height: 32,
     itemWidth: 112,
     rtlItemWidth: 108,
@@ -103,6 +103,12 @@ export const buttonGroupTokenNames = [
   "--bh-button-group-content-active",
   "--bh-button-group-content-disabled",
   "--bh-button-group-icon-size",
+  "--bh-button-group-lg-height",
+  "--bh-button-group-lg-item-width",
+  "--bh-button-group-lg-item-rtl-width",
+  "--bh-button-group-lg-gap",
+  "--bh-button-group-lg-padding-x",
+  "--bh-button-group-lg-icon-padding-x",
   "--bh-button-group-md-height",
   "--bh-button-group-md-item-width",
   "--bh-button-group-md-item-rtl-width",
@@ -115,12 +121,6 @@ export const buttonGroupTokenNames = [
   "--bh-button-group-sm-gap",
   "--bh-button-group-sm-padding-x",
   "--bh-button-group-sm-icon-padding-x",
-  "--bh-button-group-xs-height",
-  "--bh-button-group-xs-item-width",
-  "--bh-button-group-xs-item-rtl-width",
-  "--bh-button-group-xs-gap",
-  "--bh-button-group-xs-padding-x",
-  "--bh-button-group-xs-icon-padding-x",
   "--bh-text-button-font-size",
   "--bh-text-button-line-height",
   "--bh-text-button-letter-spacing",

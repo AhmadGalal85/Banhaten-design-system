@@ -17,7 +17,7 @@ test("renders Page Header actions with one canonical secondary Button edge", asy
   const disabled = alternative.getByRole("button", { name: "Publish" })
 
   for (const action of [link, button, disabled]) {
-    await expect(action).toHaveAttribute("data-size", "sm")
+    await expect(action).toHaveAttribute("data-size", "md")
     await expect(action).toHaveAttribute("data-density", "default")
     await expect(action).toHaveAttribute("data-slot", "button")
     await expect(action).not.toHaveClass(/\bds-page-header__action\b/)

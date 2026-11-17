@@ -148,7 +148,7 @@ export function Demo({ direction }: { direction: DemoDirection }) {
         <Button
           disabled={unread.size === 0}
           onClick={() => setUnread(new Set())}
-          size="sm"
+          size="md"
           variant="ghost"
         >
           <CheckCheckIcon aria-hidden="true" data-icon="inline-start" />

@@ -20,8 +20,8 @@ const inputGroupVariants = cva(
   {
     variants: {
       size: {
+        sm: "min-h-[var(--bh-input-sm-height)]",
         md: "min-h-[var(--bh-input-md-height)]",
-        lg: "min-h-[var(--bh-input-lg-height)]",
       },
       state: {
         default: "",
@@ -43,7 +43,7 @@ const inputGroupVariants = cva(
       },
     ],
     defaultVariants: {
-      size: "lg",
+      size: "md",
       state: "default",
       variant: "default",
     },
@@ -113,7 +113,7 @@ const InputGroupAddon = React.forwardRef<HTMLSpanElement, InputGroupAddonProps>(
 )
 
 const InputGroupButton = React.forwardRef<HTMLButtonElement, InputGroupButtonProps>(
-  function InputGroupButton({ className, size = "sm", variant = "ghost", ...props }, ref) {
+  function InputGroupButton({ className, size = "md", variant = "ghost", ...props }, ref) {
     return (
       <Button
         data-slot="input-group-button"

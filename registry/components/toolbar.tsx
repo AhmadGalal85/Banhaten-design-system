@@ -85,17 +85,19 @@ const toolbarButtonVariants = cva(
         link: "border-[length:var(--bh-border-width-default)] border-transparent bg-[var(--bh-interactive-ghost-default)] text-[var(--bh-content-brand-default)] hover:bg-[var(--bh-interactive-ghost-hover)] active:bg-[var(--bh-interactive-ghost-pressed)] focus-visible:border-[var(--bh-border-brand-strong)] disabled:bg-[var(--bh-interactive-ghost-disabled)] disabled:text-[var(--bh-content-disabled)]",
       },
       size: {
-        xs: "h-[var(--bh-button-xs-height)] gap-[var(--bh-button-gap-xs)] px-[var(--bh-button-xs-padding-x)] py-[var(--bh-button-sm-padding-y)] has-[>svg]:px-[var(--bh-button-xs-padding-x)]",
-        sm: "h-[var(--bh-button-sm-height)] gap-[var(--bh-button-gap)] px-[var(--bh-button-sm-padding-x)] py-[var(--bh-button-sm-padding-y)] has-[>svg]:px-[var(--bh-button-sm-padding-x)]",
-        default: "h-[var(--bh-button-md-height)] gap-[var(--bh-button-gap)] px-[var(--bh-button-md-padding-x)] py-[var(--bh-button-sm-padding-y)] has-[>svg]:px-[var(--bh-button-md-padding-x)]",
-        "icon-xs": "size-[var(--bh-button-xs-height)] gap-[var(--bh-space-none)] p-[var(--bh-space-none)]",
+        sm: "h-[var(--bh-button-sm-height)] gap-[var(--bh-button-gap-sm)] px-[var(--bh-button-sm-padding-x)] py-[var(--bh-button-md-padding-y)] has-[>svg]:px-[var(--bh-button-sm-padding-x)]",
+        md: "h-[var(--bh-button-md-height)] gap-[var(--bh-button-gap)] px-[var(--bh-button-md-padding-x)] py-[var(--bh-button-md-padding-y)] has-[>svg]:px-[var(--bh-button-md-padding-x)]",
+        default: "h-[var(--bh-button-lg-height)] gap-[var(--bh-button-gap)] px-[var(--bh-button-lg-padding-x)] py-[var(--bh-button-md-padding-y)] has-[>svg]:px-[var(--bh-button-lg-padding-x)]",
+        lg: "h-[var(--bh-button-lg-height)] gap-[var(--bh-button-gap)] px-[var(--bh-button-lg-padding-x)] py-[var(--bh-button-md-padding-y)] has-[>svg]:px-[var(--bh-button-lg-padding-x)]",
         "icon-sm": "size-[var(--bh-button-sm-height)] gap-[var(--bh-space-none)] p-[var(--bh-space-none)]",
-        icon: "size-[var(--bh-button-md-height)] gap-[var(--bh-space-none)] p-[var(--bh-space-none)]",
+        "icon-md": "size-[var(--bh-button-md-height)] gap-[var(--bh-space-none)] p-[var(--bh-space-none)]",
+        icon: "size-[var(--bh-button-lg-height)] gap-[var(--bh-space-none)] p-[var(--bh-space-none)]",
+        "icon-lg": "size-[var(--bh-button-lg-height)] gap-[var(--bh-space-none)] p-[var(--bh-space-none)]",
       },
     },
     defaultVariants: {
       variant: "soft",
-      size: "sm",
+      size: "md",
     },
   }
 )
@@ -105,9 +107,9 @@ const toolbarSearchVariants = cva(
   {
     variants: {
       density: {
-        compact: "h-[var(--bh-input-md-height)] px-[var(--bh-input-md-padding-x)]",
-        default: "h-[var(--bh-input-lg-height)] px-[var(--bh-input-lg-padding-x)]",
-        comfortable: "h-[var(--bh-input-comfortable-height)] px-[var(--bh-input-comfortable-padding-x)]",
+        compact: "h-[var(--bh-input-sm-height)] px-[var(--bh-input-sm-padding-x)]",
+        default: "h-[var(--bh-input-md-height)] px-[var(--bh-input-md-padding-x)]",
+        comfortable: "h-[var(--bh-input-lg-height)] px-[var(--bh-input-lg-padding-x)]",
       },
       width: {
         compact: "w-[calc(var(--bh-input-width)/2)]",
@@ -128,9 +130,9 @@ const toolbarSelectVariants = cva(
   {
     variants: {
       density: {
-        compact: "h-[var(--bh-input-md-height)]",
-        default: "h-[var(--bh-input-lg-height)]",
-        comfortable: "h-[var(--bh-input-comfortable-height)]",
+        compact: "h-[var(--bh-input-sm-height)]",
+        default: "h-[var(--bh-input-md-height)]",
+        comfortable: "h-[var(--bh-input-lg-height)]",
       },
       width: {
         compact: "w-[calc(var(--bh-select-width)/2)]",
@@ -282,7 +284,7 @@ type ToolbarIconButtonProps = Omit<ToolbarButtonProps, "children"> & {
 }
 
 const ToolbarIconButton = React.forwardRef<HTMLButtonElement, ToolbarIconButtonProps>(
-  function ToolbarIconButton({ size = "icon-sm", variant = "soft", ...props }, ref) {
+  function ToolbarIconButton({ size = "icon-md", variant = "soft", ...props }, ref) {
     return <ToolbarButton ref={ref} size={size} variant={variant} {...props} />
   }
 )
@@ -310,7 +312,7 @@ const ToolbarMoreButton = React.forwardRef<
   HTMLButtonElement,
   ToolbarMoreButtonProps
 >(function ToolbarMoreButton(
-  { label = "More actions", size = "icon-sm", ...props },
+  { label = "More actions", size = "icon-md", ...props },
   ref
 ) {
   return (
@@ -482,9 +484,9 @@ const ToolbarText = React.forwardRef<HTMLSpanElement, ToolbarTextProps>(
         ref={ref}
         className={cn(
           "inline-flex min-w-0 items-center text-[length:var(--bh-text-body-sm-regular-font-size)] font-[var(--bh-text-body-sm-regular-font-weight)] leading-[var(--bh-text-body-sm-regular-line-height)] tracking-[var(--bh-text-body-sm-regular-letter-spacing)] text-[var(--bh-content-subtle)]",
-          density === "compact" && "h-[var(--bh-input-md-height)]",
-          density === "default" && "h-[var(--bh-input-lg-height)]",
-          density === "comfortable" && "h-[var(--bh-input-comfortable-height)]",
+          density === "compact" && "h-[var(--bh-input-sm-height)]",
+          density === "default" && "h-[var(--bh-input-md-height)]",
+          density === "comfortable" && "h-[var(--bh-input-lg-height)]",
           className
         )}
         {...props}
@@ -499,8 +501,8 @@ function resolveToolbarButtonSize(
 ): ToolbarButtonSize | null | undefined {
   if (!density) return size
   const iconOnly = size?.startsWith("icon") ?? false
-  if (density === "compact") return iconOnly ? "icon-xs" : "xs"
-  if (density === "default") return iconOnly ? "icon-sm" : "sm"
+  if (density === "compact") return iconOnly ? "icon-sm" : "sm"
+  if (density === "default") return iconOnly ? "icon-md" : "md"
   return iconOnly ? "icon" : "default"
 }
 

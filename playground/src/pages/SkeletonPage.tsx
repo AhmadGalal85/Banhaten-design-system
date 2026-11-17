@@ -14,7 +14,7 @@ import {
 const skeletonSizes = ["xs", "sm", "md", "lg", "xl"] as const
 const skeletonTones = ["default", "subtle", "surface", "brand"] as const
 const skeletonAvatarSizes = ["xs", "sm", "md", "lg", "xl"] as const
-const skeletonButtonSizes = ["sm", "default", "lg", "xl", "icon"] as const
+const skeletonButtonSizes = ["md", "default", "xl", "2xl", "icon"] as const
 
 const specRowClassName =
   "grid grid-cols-[4.5rem_minmax(0,1fr)] items-center gap-4 text-xs text-muted-foreground"
@@ -84,7 +84,7 @@ const avatarCode = `<div className="flex flex-wrap items-end gap-4">
 </div>`
 
 const buttonCode = `<div className="flex flex-wrap items-center gap-3">
-  {(["sm", "default", "lg", "xl", "icon"] as const).map((size) => (
+  {(["md", "default", "xl", "2xl", "icon"] as const).map((size) => (
     <SkeletonButton key={size} size={size} />
   ))}
 </div>`
@@ -125,7 +125,7 @@ const loadingRegionCode = `<section
     <SkeletonText className="flex-1" lineCount={3} widths={["76%", "92%", "52%"]} />
   </div>
   <div className="flex flex-wrap gap-[var(--bh-space-md-8)]">
-    <SkeletonButton size="sm" />
+    <SkeletonButton size="md" />
     <SkeletonButton size="icon" />
   </div>
 </section>`
@@ -137,7 +137,7 @@ const rtlCode = `<div
   <SkeletonInput />
   <div className="flex flex-wrap gap-[var(--bh-space-md-8)]">
     <SkeletonButton />
-    <SkeletonButton size="sm" tone="brand" />
+    <SkeletonButton size="md" tone="brand" />
   </div>
   <SkeletonText lineCount={2} widths={["88%", "54%"]} />
   <Skeleton className="w-full rounded-[var(--bh-radius-full)]" tone="brand" />
@@ -366,7 +366,7 @@ const skeletonAlternatives: DocAlternative[] = [
           />
         </div>
         <div className="flex flex-wrap gap-[var(--bh-space-md-8)]">
-          <SkeletonButton size="sm" />
+          <SkeletonButton size="md" />
           <SkeletonButton size="icon" />
         </div>
       </section>
@@ -386,7 +386,7 @@ const skeletonAlternatives: DocAlternative[] = [
         <SkeletonInput />
         <div className="flex flex-wrap gap-[var(--bh-space-md-8)]">
           <SkeletonButton />
-          <SkeletonButton size="sm" tone="brand" />
+          <SkeletonButton size="md" tone="brand" />
         </div>
         <SkeletonText lineCount={2} widths={["88%", "54%"]} />
         <Skeleton className="w-full rounded-[var(--bh-radius-full)]" tone="brand" />

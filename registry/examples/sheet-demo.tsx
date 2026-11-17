@@ -16,7 +16,7 @@ export function SheetDemo() {
       {(["start", "end", "top", "bottom"] as const).map((side) => (
         <Sheet key={side}>
           <SheetTrigger asChild>
-            <Button size="sm" variant="outline">
+            <Button size="md" variant="outline">
               {side}
             </Button>
           </SheetTrigger>
@@ -34,10 +34,10 @@ export function SheetDemo() {
               </div>
             </SheetBody>
             <SheetFooter>
-              <Button size="sm" variant="soft">
+              <Button size="md" variant="soft">
                 Cancel
               </Button>
-              <Button size="sm">Save changes</Button>
+              <Button size="md">Save changes</Button>
             </SheetFooter>
           </SheetContent>
         </Sheet>

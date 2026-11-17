@@ -61,7 +61,7 @@ export function BusinessSummaryWidget() {
         <li><ArrowDownRightIcon aria-hidden="true" className="bh-business__danger" /><span><strong>{snapshot.fewerJobs} fewer jobs</strong> completed</span></li>
         <li><ChartPieIcon aria-hidden="true" /><span>Sprints generated <strong>{snapshot.share}%</strong> of revenue</span></li>
       </ul>
-      <form className="bh-business-summary__ask" onSubmit={ask}><Input aria-label="Ask about this business summary" hasLabel={false} placeholder="Ask about your business" value={question} onChange={(event) => setQuestion(event.target.value)} /><Button variant="secondary" size="icon-lg" type="submit" aria-label="Ask summary" disabled={!question.trim()}><ArrowUpIcon aria-hidden="true" /></Button></form>
+      <form className="bh-business-summary__ask" onSubmit={ask}><Input aria-label="Ask about this business summary" hasLabel={false} placeholder="Ask about your business" value={question} onChange={(event) => setQuestion(event.target.value)} /><Button variant="secondary" size="icon-xl" type="submit" aria-label="Ask summary" disabled={!question.trim()}><ArrowUpIcon aria-hidden="true" /></Button></form>
       {answer && <p className="bh-business__notice" role="status">{answer}</p>}
     </div>
     <footer className="bh-business__footnote">Sample insights · Based on the revenue snapshot</footer>

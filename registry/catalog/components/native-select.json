@@ -23,8 +23,8 @@
     }
   ],
   "sizes": [
-    "md",
-    "lg"
+    "sm",
+    "md"
   ],
   "variants": [
     "default",
@@ -72,8 +72,8 @@
     "--bh-content-disabled",
     "--bh-content-subtle",
     "--bh-icon-stroke-200",
-    "--bh-input-lg-height",
     "--bh-input-md-height",
+    "--bh-input-sm-height",
     "--bh-select-field-gap",
     "--bh-select-trigger-bg",
     "--bh-select-trigger-bg-disabled",

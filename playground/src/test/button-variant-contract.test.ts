@@ -94,9 +94,9 @@ describe("Button variant contract", () => {
     expect(buttonDemoSource).not.toMatch(/variant="(success|warning)"/)
   })
 
-  it("offers the Figma Icon Button 2xs size and pill form", () => {
-    expect(runtimeButtonVariants({ size: "icon-2xs" })).toContain(
-      "size-[var(--bh-button-2xs-height)]"
+  it("offers the Figma Icon Button xs (28px) size and pill form", () => {
+    expect(runtimeButtonVariants({ size: "icon-xs" })).toContain(
+      "size-[var(--bh-button-xs-height)]"
     )
     expect(runtimeButtonVariants({ size: "icon", shape: "pill" })).toContain(
       "rounded-[var(--bh-radius-full)]"
@@ -108,7 +108,7 @@ describe("Button variant contract", () => {
 
   it("keeps the box-sized link by default and opts into the Figma Link Button with inline", () => {
     const boxLink = runtimeButtonVariants({ variant: "link" })
-    expect(boxLink).toContain("h-[var(--bh-button-md-height)]")
+    expect(boxLink).toContain("h-[var(--bh-button-lg-height)]")
     expect(boxLink).not.toContain("--bh-button-link-md-height")
 
     const inlineLink = runtimeButtonVariants({ variant: "link", inline: true })
@@ -117,10 +117,10 @@ describe("Button variant contract", () => {
     expect(inlineLink).toContain("hover:underline")
     expect(inlineLink).toContain("hover:text-[var(--bh-content-link-hover)]")
     expect(
-      runtimeButtonVariants({ variant: "link", inline: true, size: "sm" })
+      runtimeButtonVariants({ variant: "link", inline: true, size: "md" })
     ).toContain("h-[var(--bh-button-link-sm-height)]")
     expect(
-      runtimeButtonVariants({ variant: "link", inline: true, size: "lg" })
+      runtimeButtonVariants({ variant: "link", inline: true, size: "xl" })
     ).toContain("--bh-text-body-lg-medium-font-size")
 
     expect(

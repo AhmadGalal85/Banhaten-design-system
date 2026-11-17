@@ -151,7 +151,7 @@
     "--bh-bg-subtle",
     "--bh-border-subtle",
     "--bh-border-width-default",
-    "--bh-button-xs-height",
+    "--bh-button-sm-height",
     "--bh-content-accent-aqua-default",
     "--bh-content-accent-blue-default",
     "--bh-content-accent-fuchsia-default",

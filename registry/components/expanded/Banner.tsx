@@ -84,7 +84,7 @@ export function Banner({
       aria-label={closeLabel ?? "Dismiss banner"}
       className="ds-banner__close"
       onClick={onClose}
-      size="icon-xs"
+      size="icon-sm"
       type="button"
       variant="ghost"
     >
@@ -123,7 +123,7 @@ export function Banner({
           <Button
             className="ds-banner__link"
             onClick={onAction}
-            size="sm"
+            size="md"
             type="button"
             variant={type === "single-action-inline" ? actionVariant : "link"}
           >
@@ -138,7 +138,7 @@ export function Banner({
             <Button
               className="ds-banner__action"
               onClick={onAction}
-              size="sm"
+              size="md"
               type="button"
               variant={actionVariant}
             >
@@ -156,13 +156,13 @@ export function Banner({
             className="ds-banner__input"
             hasInformationIcon={false}
             placeholder={inputPlaceholder}
-            size="md"
+            size="sm"
           />
           {actionLabel && (
             <Button
               className="ds-banner__action"
               onClick={onAction}
-              size="sm"
+              size="md"
               type="button"
               variant={actionVariant}
             >

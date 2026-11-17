@@ -90,10 +90,10 @@ export function Demo({ direction }: { direction: DemoDirection }) {
           <ToggleField label={text.publicLabel} description={text.publicHelp} />
 
           <div className="flex justify-end gap-2">
-            <Button size="sm" variant="outline">
+            <Button size="md" variant="outline">
               {text.cancel}
             </Button>
-            <Button size="sm">{text.save}</Button>
+            <Button size="md">{text.save}</Button>
           </div>
         </FieldGroup>
       </FieldSet>

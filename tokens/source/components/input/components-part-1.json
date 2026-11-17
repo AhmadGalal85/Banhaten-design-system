@@ -45,27 +45,27 @@
       "type": "dimension",
       "value": "14px"
     },
-    "--bh-input-comfortable-height": {
-      "type": "alias",
-      "value": "var(--bh-button-md-height)"
-    },
-    "--bh-input-comfortable-padding-x": {
-      "type": "alias",
-      "value": "var(--bh-space-xl-12)"
-    },
     "--bh-input-lg-height": {
       "type": "alias",
-      "value": "var(--bh-button-sm-height)"
+      "value": "var(--bh-button-lg-height)"
     },
     "--bh-input-lg-padding-x": {
       "type": "alias",
-      "value": "var(--bh-space-lg-10)"
+      "value": "var(--bh-space-xl-12)"
     },
     "--bh-input-md-height": {
       "type": "alias",
-      "value": "var(--bh-space-6xl-32)"
+      "value": "var(--bh-button-md-height)"
     },
     "--bh-input-md-padding-x": {
+      "type": "alias",
+      "value": "var(--bh-space-lg-10)"
+    },
+    "--bh-input-sm-height": {
+      "type": "alias",
+      "value": "var(--bh-space-6xl-32)"
+    },
+    "--bh-input-sm-padding-x": {
       "type": "alias",
       "value": "var(--bh-space-md-8)"
     },

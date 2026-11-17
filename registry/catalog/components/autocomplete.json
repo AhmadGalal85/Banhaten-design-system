@@ -38,8 +38,8 @@
     "soft"
   ],
   "sizes": [
-    "md",
-    "lg"
+    "sm",
+    "md"
   ],
   "recommendedFor": [
     "Picking one or several values from a large or searchable list, such as people, cities, or skills",

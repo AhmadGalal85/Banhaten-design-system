@@ -165,7 +165,7 @@ export function AssetsPage() {
                   key={filter.id}
                   aria-pressed={isActive}
                   onClick={() => setActiveFilter(filter.id)}
-                  size="sm"
+                  size="md"
                   type="button"
                   variant={isActive ? "default" : "outline"}
                 >
@@ -277,7 +277,7 @@ function AssetCard({
         <Button
           className="justify-start"
           onClick={onCopy}
-          size="sm"
+          size="md"
           type="button"
           variant={copied ? "secondary" : "outline"}
         >

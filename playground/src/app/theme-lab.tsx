@@ -126,7 +126,7 @@ export function ThemeLabPage() {
             <div className="flex flex-wrap items-center gap-2">
               <Button
                 type="button"
-                size="sm"
+                size="md"
                 variant={allSelected ? "default" : "outline"}
                 onClick={toggleAllThemes}
               >
@@ -179,7 +179,7 @@ export function ThemeLabPage() {
                 aria-pressed={rtl}
                 className="w-full justify-start"
                 type="button"
-                size="sm"
+                size="md"
                 variant={rtl ? "default" : "outline"}
                 onClick={() => setRtl((value) => !value)}
               >
@@ -350,7 +350,7 @@ function ButtonKit() {
           <Button
             className="w-full justify-start"
             key={variant.id}
-            size="sm"
+            size="md"
             type="button"
             variant={variant.id}
           >
@@ -364,7 +364,7 @@ function ButtonKit() {
             {variant.label}
           </Button>
         ))}
-        <Button className="w-full justify-start" disabled size="sm" type="button">
+        <Button className="w-full justify-start" disabled size="md" type="button">
           Disabled
         </Button>
       </div>
@@ -382,13 +382,13 @@ function FormKit() {
           hasLabel
           label="Input"
           leadingIcon={<SearchIcon />}
-          size="md"
+          size="sm"
         />
         <Select
           className="[--bh-select-width:100%]"
           hasLeadingIcon={false}
           label="Select"
-          size="md"
+          size="sm"
           state="filled"
           value="Inline trigger"
         />
@@ -471,7 +471,7 @@ function NavigationKit({ rtl }: { rtl: boolean }) {
         defaultActiveIndex={1}
         dir={rtl ? "rtl" : "ltr"}
         items={["Overview", "Orders", "Billing"]}
-        size="xs"
+        size="sm"
         variant="segment"
       />
       <div className="grid gap-3">

@@ -150,7 +150,7 @@ export function CarouselApiExample() {
             aria-current={index === current}
             aria-label={"Go to slide " + (index + 1)}
             onClick={() => api?.scrollTo(index)}
-            size="icon-xs"
+            size="icon-sm"
             type="button"
             variant={index === current ? "default" : "outline"}
           >
@@ -426,7 +426,7 @@ function CarouselApiExample() {
             aria-current={index === current}
             aria-label={"Go to slide " + (index + 1)}
             onClick={() => api?.scrollTo(index)}
-            size="icon-xs"
+            size="icon-sm"
             type="button"
             variant={index === current ? "default" : "outline"}
           >

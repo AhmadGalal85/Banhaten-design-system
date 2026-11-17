@@ -1,4 +1,4 @@
-export type InputSize = "lg" | "md" | "comfortable"
+export type InputSize = "lg" | "md" | "sm"
 export type InputVariant = "default" | "soft"
 export type InputState = "default" | "filled" | "error" | "disabled"
 export type InputKind =
@@ -22,9 +22,9 @@ export const inputSizes: {
   fieldHeight: number
   rootHeight: number
 }[] = [
-  { id: "comfortable", label: "Comfortable", fieldHeight: 40, rootHeight: 92 },
-  { id: "lg", label: "LG", fieldHeight: 36, rootHeight: 88 },
-  { id: "md", label: "MD", fieldHeight: 32, rootHeight: 84 },
+  { id: "lg", label: "LG", fieldHeight: 40, rootHeight: 92 },
+  { id: "md", label: "MD", fieldHeight: 36, rootHeight: 88 },
+  { id: "sm", label: "SM", fieldHeight: 32, rootHeight: 84 },
 ]
 
 export const inputVariants: {
@@ -92,13 +92,13 @@ export const inputShadowSpecs = [
 
 export const inputTokenNames = [
   "--bh-input-width",
-  "--bh-input-comfortable-height",
-  "--bh-input-comfortable-padding-x",
-  "--bh-input-md-height",
   "--bh-input-lg-height",
-  "--bh-input-radius",
-  "--bh-input-md-padding-x",
   "--bh-input-lg-padding-x",
+  "--bh-input-sm-height",
+  "--bh-input-md-height",
+  "--bh-input-radius",
+  "--bh-input-sm-padding-x",
+  "--bh-input-md-padding-x",
   "--bh-input-label-gap",
   "--bh-input-helper-gap",
   "--bh-input-inline-tags-gap",

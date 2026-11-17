@@ -71,7 +71,7 @@
     },
     "--bh-menu-item-default-height": {
       "type": "alias",
-      "value": "var(--bh-button-sm-height)"
+      "value": "var(--bh-button-md-height)"
     },
     "--bh-menu-item-default-width": {
       "type": "dimension",

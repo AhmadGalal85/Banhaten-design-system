@@ -311,10 +311,10 @@
 
 [data-slot="agent-input-spinner"] {
   align-items: center;
-  block-size: var(--bh-button-xs-height);
+  block-size: var(--bh-button-sm-height);
   color: var(--bh-content-subtle);
   display: inline-flex;
-  inline-size: var(--bh-button-xs-height);
+  inline-size: var(--bh-button-sm-height);
   justify-content: center;
 }
 

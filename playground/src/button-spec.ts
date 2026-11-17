@@ -17,17 +17,19 @@ export type ButtonVariant = {
 
 export type ButtonSize = {
   id:
-    | "xs"
     | "sm"
+    | "md"
     | "default"
     | "lg"
     | "xl"
-    | "icon-2xs"
+    | "2xl"
     | "icon-xs"
     | "icon-sm"
+    | "icon-md"
     | "icon"
     | "icon-lg"
     | "icon-xl"
+    | "icon-2xl"
   label: string
   expectedHeight: string
   expectedPadding: string
@@ -62,17 +64,17 @@ export const buttonVariants: ButtonVariant[] = [
 ]
 
 export const buttonSizes: ButtonSize[] = [
-  { id: "xs", label: "XS", expectedHeight: "32px", expectedPadding: "6px" },
-  { id: "sm", label: "Small", expectedHeight: "36px", expectedPadding: "8px" },
-  { id: "default", label: "Medium", expectedHeight: "40px", expectedPadding: "10px" },
-  { id: "lg", label: "Large", expectedHeight: "48px", expectedPadding: "12px" },
-  { id: "xl", label: "XL", expectedHeight: "52px", expectedPadding: "12px" },
-  { id: "icon-2xs", label: "Icon 2XS", expectedHeight: "28px", expectedPadding: "0" },
-  { id: "icon-xs", label: "Icon XS", expectedHeight: "32px", expectedPadding: "0" },
-  { id: "icon-sm", label: "Icon SM", expectedHeight: "36px", expectedPadding: "0" },
-  { id: "icon", label: "Icon MD", expectedHeight: "40px", expectedPadding: "0" },
-  { id: "icon-lg", label: "Icon LG", expectedHeight: "48px", expectedPadding: "0" },
-  { id: "icon-xl", label: "Icon XL", expectedHeight: "52px", expectedPadding: "0" },
+  { id: "sm", label: "SM", expectedHeight: "32px", expectedPadding: "6px" },
+  { id: "md", label: "MD", expectedHeight: "36px", expectedPadding: "8px" },
+  { id: "default", label: "LG (default)", expectedHeight: "40px", expectedPadding: "10px" },
+  { id: "xl", label: "XL", expectedHeight: "48px", expectedPadding: "12px" },
+  { id: "2xl", label: "2XL", expectedHeight: "52px", expectedPadding: "12px" },
+  { id: "icon-xs", label: "Icon XS", expectedHeight: "28px", expectedPadding: "0" },
+  { id: "icon-sm", label: "Icon SM", expectedHeight: "32px", expectedPadding: "0" },
+  { id: "icon-md", label: "Icon MD", expectedHeight: "36px", expectedPadding: "0" },
+  { id: "icon", label: "Icon LG (default)", expectedHeight: "40px", expectedPadding: "0" },
+  { id: "icon-xl", label: "Icon XL", expectedHeight: "48px", expectedPadding: "0" },
+  { id: "icon-2xl", label: "Icon 2XL", expectedHeight: "52px", expectedPadding: "0" },
 ]
 
 export const buttonStates: ButtonState[] = [

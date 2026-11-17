@@ -45,7 +45,7 @@ export function ApprovalCases() {
           />
         </div>
         <div className="mt-4">
-          <Button onClick={() => setRun((value) => value + 1)} size="sm" variant="soft">
+          <Button onClick={() => setRun((value) => value + 1)} size="md" variant="soft">
             Reset
           </Button>
         </div>
@@ -95,13 +95,13 @@ export function ApprovalCases() {
           />
         </div>
         <div className="mt-4 flex gap-2">
-          <Button onClick={() => setSeconds(8)} size="sm" variant="soft">
+          <Button onClick={() => setSeconds(8)} size="md" variant="soft">
             8s
           </Button>
-          <Button onClick={() => setSeconds(3)} size="sm" variant="soft">
+          <Button onClick={() => setSeconds(3)} size="md" variant="soft">
             3s
           </Button>
-          <Button onClick={() => setSeconds(0)} size="sm" variant="soft">
+          <Button onClick={() => setSeconds(0)} size="md" variant="soft">
             No countdown
           </Button>
         </div>

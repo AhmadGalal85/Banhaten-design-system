@@ -127,7 +127,7 @@ const Autocomplete = React.forwardRef<HTMLDivElement, AutocompleteProps>(
       options,
       placeholder,
       selectionMode = "single",
-      size = "lg",
+      size = "md",
       state,
       tagListClassName,
       tagSize,

@@ -24,7 +24,7 @@ export function SkeletonDemo() {
             />
           </div>
           <div className="flex flex-wrap gap-[var(--bh-space-md-8)]">
-            <SkeletonButton size="sm" />
+            <SkeletonButton size="md" />
             <SkeletonButton size="icon" />
           </div>
         </div>
@@ -46,7 +46,7 @@ export function SkeletonDemo() {
           <SkeletonInput />
           <div className="flex flex-wrap gap-[var(--bh-space-md-8)]">
             <SkeletonButton />
-            <SkeletonButton size="sm" tone="brand" />
+            <SkeletonButton size="md" tone="brand" />
           </div>
           <Skeleton className="rounded-[var(--bh-radius-full)]" tone="brand" />
         </div>

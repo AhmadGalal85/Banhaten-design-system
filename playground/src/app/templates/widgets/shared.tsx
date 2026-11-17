@@ -54,7 +54,7 @@ export function WidgetFooter({ children, action, expanded, onAction, controls }:
   return (
     <footer className="bh-widget__footer">
       <span className="bh-widget__muted"><span dir="auto">{children}</span></span>
-      <Button size="sm" variant="ghost" aria-expanded={expanded} aria-controls={controls} onClick={onAction}>
+      <Button size="md" variant="ghost" aria-expanded={expanded} aria-controls={controls} onClick={onAction}>
         {action}<ArrowRightIcon aria-hidden="true" data-rtl-flip="true" />
       </Button>
     </footer>

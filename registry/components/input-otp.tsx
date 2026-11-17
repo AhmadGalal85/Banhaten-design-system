@@ -72,13 +72,13 @@ const inputOtpSlotGroup = cva(
 const inputOtpSlot = cva("shrink-0", {
   variants: {
     size: {
-      comfortable: "w-[var(--bh-input-otp-slot-comfortable-width)]",
+      sm: "w-[var(--bh-input-otp-slot-sm-width)]",
       md: "w-[var(--bh-input-otp-slot-md-width)]",
       lg: "w-[var(--bh-input-otp-slot-lg-width)]",
     },
   },
   defaultVariants: {
-    size: "lg",
+    size: "md",
   },
 })
 
@@ -91,7 +91,7 @@ const inputOtpControl = cva(
 )
 
 const inputOtpSeparator = cva(
-  "flex h-[var(--bh-input-lg-height)] w-[var(--bh-input-otp-separator-width)] shrink-0 items-center justify-center text-[var(--bh-content-muted)]"
+  "flex h-[var(--bh-input-md-height)] w-[var(--bh-input-otp-separator-width)] shrink-0 items-center justify-center text-[var(--bh-content-muted)]"
 )
 
 const inputOtpSeparatorMark = cva(
@@ -136,7 +136,7 @@ const InputOTP = React.forwardRef<HTMLInputElement, InputOTPProps>(
       readOnly,
       required,
       separator = <InputOTPSeparator />,
-      size = "lg",
+      size = "md",
       slotClassName,
       state = "default",
       value,

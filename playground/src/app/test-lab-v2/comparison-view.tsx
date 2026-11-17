@@ -251,7 +251,7 @@ export function ComparisonView({
             <Toggle aria-label="Show issues only" checked={issuesOnly} onCheckedChange={setIssuesOnly} size="sm" />
             Issues only
           </label>
-          <Button disabled={running} size="sm" type="button" onClick={runSuite}>
+          <Button disabled={running} size="md" type="button" onClick={runSuite}>
             <PlayIcon className={running ? "animate-pulse" : undefined} data-icon="inline-start" />
             {running ? "Running…" : "Run suite"}
           </Button>
@@ -433,10 +433,10 @@ function ReviewDrawer({
           </div>
         </div>
         <div className="flex shrink-0 flex-wrap items-center gap-2">
-          <Button size="sm" type="button" variant="outline"><MessageSquareIcon data-icon="inline-start" />Comment</Button>
-          <Button size="sm" type="button" variant="outline" onClick={onInspect}>Open inspector<ArrowRightIcon data-icon="inline-end" /></Button>
-          {issue && !resolved ? <Button size="sm" type="button" onClick={() => setResolved(true)}><CheckCircle2Icon data-icon="inline-start" />Resolve diff</Button> : null}
-          <Button aria-label="Close review drawer" size="icon-sm" type="button" variant="ghost" onClick={onClose}><XIcon /></Button>
+          <Button size="md" type="button" variant="outline"><MessageSquareIcon data-icon="inline-start" />Comment</Button>
+          <Button size="md" type="button" variant="outline" onClick={onInspect}>Open inspector<ArrowRightIcon data-icon="inline-end" /></Button>
+          {issue && !resolved ? <Button size="md" type="button" onClick={() => setResolved(true)}><CheckCircle2Icon data-icon="inline-start" />Resolve diff</Button> : null}
+          <Button aria-label="Close review drawer" size="icon-md" type="button" variant="ghost" onClick={onClose}><XIcon /></Button>
         </div>
       </div>
     </div>

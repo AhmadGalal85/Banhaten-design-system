@@ -56,7 +56,7 @@ export function CollapsibleControlledExample() {
         <p className="text-sm text-muted-foreground">
           {open ? "Section is open" : "Section is closed"}
         </p>
-        <Button onClick={() => setOpen((current) => !current)} size="sm" variant="outline">
+        <Button onClick={() => setOpen((current) => !current)} size="md" variant="outline">
           Toggle from outside
         </Button>
       </div>
@@ -297,7 +297,7 @@ function CollapsibleControlledExample() {
         </p>
         <Button
           onClick={() => setOpen((current) => !current)}
-          size="sm"
+          size="md"
           variant="outline"
         >
           Toggle from outside

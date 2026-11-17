@@ -51,7 +51,7 @@ export function PopoverDemo() {
         <PopoverExample title="Basic Bottom">
           <Popover defaultOpen>
             <PopoverTrigger asChild>
-              <Button size="sm" variant="outline">
+              <Button size="md" variant="outline">
                 Pickup hours
                 <InfoIcon aria-hidden="true" />
               </Button>
@@ -65,7 +65,7 @@ export function PopoverDemo() {
         <PopoverExample placement="top" title="Top">
           <Popover defaultOpen>
             <PopoverTrigger asChild>
-              <Button size="sm" variant="outline">
+              <Button size="md" variant="outline">
                 Pickup hours
                 <InfoIcon aria-hidden="true" />
               </Button>
@@ -79,7 +79,7 @@ export function PopoverDemo() {
         <PopoverExample placement="left" title="Left">
           <Popover defaultOpen>
             <PopoverTrigger asChild>
-              <Button size="sm" variant="outline">
+              <Button size="md" variant="outline">
                 Pickup hours
                 <InfoIcon aria-hidden="true" />
               </Button>
@@ -93,7 +93,7 @@ export function PopoverDemo() {
         <PopoverExample placement="right" title="Right">
           <Popover defaultOpen>
             <PopoverTrigger asChild>
-              <Button size="sm" variant="outline">
+              <Button size="md" variant="outline">
                 Pickup hours
                 <InfoIcon aria-hidden="true" />
               </Button>
@@ -107,7 +107,7 @@ export function PopoverDemo() {
         <PopoverExample title="Focus Trigger">
           <Popover defaultOpen>
             <PopoverTrigger asChild openOnFocus>
-              <Button size="sm" variant="secondary">
+              <Button size="md" variant="secondary">
                 Focus me
                 <InfoIcon aria-hidden="true" />
               </Button>
@@ -126,7 +126,7 @@ export function PopoverDemo() {
         <PopoverExample title="Icon Button Trigger">
           <Popover defaultOpen>
             <PopoverTrigger asChild>
-              <Button aria-label="Open actions" size="icon-sm" variant="outline">
+              <Button aria-label="Open actions" size="icon-md" variant="outline">
                 <MoreVerticalIcon aria-hidden="true" />
               </Button>
             </PopoverTrigger>
@@ -154,7 +154,7 @@ export function PopoverDemo() {
         <PopoverExample title="Disabled Trigger">
           <Popover>
             <PopoverTrigger asChild disabled>
-              <Button disabled size="sm" variant="secondary">
+              <Button disabled size="md" variant="secondary">
                 Disabled
                 <InfoIcon aria-hidden="true" />
               </Button>
@@ -168,7 +168,7 @@ export function PopoverDemo() {
         <PopoverExample title="Small Content">
           <Popover defaultOpen>
             <PopoverTrigger asChild>
-              <Button aria-label="Info" size="icon-sm" variant="secondary">
+              <Button aria-label="Info" size="icon-md" variant="secondary">
                 <InfoIcon aria-hidden="true" />
               </Button>
             </PopoverTrigger>
@@ -184,7 +184,7 @@ export function PopoverDemo() {
         <PopoverExample title="No Arrow">
           <Popover defaultOpen>
             <PopoverTrigger asChild>
-              <Button size="sm" variant="outline">
+              <Button size="md" variant="outline">
                 Pickup hours
                 <InfoIcon aria-hidden="true" />
               </Button>
@@ -203,7 +203,7 @@ export function PopoverDemo() {
         <PopoverExample density="large" title="Large Content">
           <Popover defaultOpen>
             <PopoverTrigger asChild>
-              <Button aria-label="Open details" size="icon-sm" variant="outline">
+              <Button aria-label="Open details" size="icon-md" variant="outline">
                 <InfoIcon aria-hidden="true" />
               </Button>
             </PopoverTrigger>
@@ -216,7 +216,7 @@ export function PopoverDemo() {
         <PopoverExample density="large" title="Filter Popover">
           <Popover defaultOpen>
             <PopoverTrigger asChild>
-              <Button size="sm" variant="outline">
+              <Button size="md" variant="outline">
                 <SlidersHorizontalIcon aria-hidden="true" />
                 Filters
                 <ChevronDownIcon aria-hidden="true" />
@@ -231,7 +231,7 @@ export function PopoverDemo() {
         <PopoverExample density="large" title="Settings Popover">
           <Popover defaultOpen>
             <PopoverTrigger asChild>
-              <Button aria-label="Open settings" size="icon-sm" variant="outline">
+              <Button aria-label="Open settings" size="icon-md" variant="outline">
                 <SettingsIcon aria-hidden="true" />
               </Button>
             </PopoverTrigger>
@@ -244,7 +244,7 @@ export function PopoverDemo() {
         <PopoverExample density="large" title="Actions Popover">
           <Popover defaultOpen>
             <PopoverTrigger asChild>
-              <Button size="sm" variant="secondary">
+              <Button size="md" variant="secondary">
                 More actions
                 <ChevronDownIcon aria-hidden="true" />
               </Button>
@@ -262,7 +262,7 @@ export function PopoverDemo() {
             {(["start", "center", "end"] as const).map((align) => (
               <Popover defaultOpen key={align}>
                 <PopoverTrigger asChild>
-                  <Button size="xs" variant="outline">
+                  <Button size="sm" variant="outline">
                     {align}
                   </Button>
                 </PopoverTrigger>
@@ -280,7 +280,7 @@ export function PopoverDemo() {
             {(["tight", "default", "loose"] as const).map((offset) => (
               <Popover defaultOpen key={offset}>
                 <PopoverTrigger asChild>
-                  <Button size="xs" variant="outline">
+                  <Button size="sm" variant="outline">
                     {offset}
                   </Button>
                 </PopoverTrigger>
@@ -297,7 +297,7 @@ export function PopoverDemo() {
           <div dir="ltr">
             <Popover defaultOpen>
               <PopoverTrigger asChild>
-                <Button dir="rtl" size="sm" variant="outline">
+                <Button dir="rtl" size="md" variant="outline">
                   مواعيد الاستلام
                   <InfoIcon aria-hidden="true" />
                 </Button>
@@ -411,10 +411,10 @@ function LargeContent() {
         </div>
       </PopoverBody>
       <PopoverFooter>
-        <Button size="xs" variant="ghost">
+        <Button size="sm" variant="ghost">
           Dismiss
         </Button>
-        <Button size="xs">Track</Button>
+        <Button size="sm">Track</Button>
       </PopoverFooter>
     </>
   )
@@ -436,7 +436,7 @@ function FilterContent() {
           hasInformationIcon={false}
           leadingIcon={<SearchIcon aria-hidden="true" />}
           placeholder="Search shipments"
-          size="md"
+          size="sm"
         />
         <div className="grid gap-[var(--bh-space-md-8)]">
           {filterOptions.map((option, index) => (
@@ -455,15 +455,15 @@ function FilterContent() {
           expandIcon={<ChevronDownIcon aria-hidden="true" />}
           hasLabel={false}
           leadingIcon={<BellIcon aria-hidden="true" />}
-          size="md"
+          size="sm"
           value="Last 30 days"
         />
       </PopoverBody>
       <PopoverFooter>
-        <Button size="xs" variant="ghost">
+        <Button size="sm" variant="ghost">
           Reset
         </Button>
-        <Button size="xs">Apply</Button>
+        <Button size="sm">Apply</Button>
       </PopoverFooter>
     </>
   )
@@ -488,10 +488,10 @@ function SettingsContent() {
           expandIcon={<ChevronDownIcon aria-hidden="true" />}
           hasLabel
           label="Language"
-          size="md"
+          size="sm"
           value="English"
         />
-        <Button className="justify-between" size="sm" variant="ghost">
+        <Button className="justify-between" size="md" variant="ghost">
           Preferences
           <ChevronRightIcon aria-hidden="true" data-rtl-flip="true" />
         </Button>

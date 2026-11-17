@@ -72,13 +72,13 @@ export function Slideout({
           <div className="ds-slideout__heading-wrap">
             {title ? <h2 className="ds-slideout__title" id={titleId}>{title}</h2> : null}
             {headerAction && actionLabel && (
-              <Button className="ds-slideout__text-button" size="sm" type="button" variant="link" onClick={onAction}>
+              <Button className="ds-slideout__text-button" size="md" type="button" variant="link" onClick={onAction}>
                 {actionLabel}
               </Button>
             )}
           </div>
           {closeLabel && (
-            <Button aria-label={closeLabel} className="ds-slideout__close" size="icon-sm" type="button" variant="ghost" onClick={onClose}>
+            <Button aria-label={closeLabel} className="ds-slideout__close" size="icon-md" type="button" variant="ghost" onClick={onClose}>
               <CloseIcon />
             </Button>
           )}

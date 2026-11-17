@@ -29,9 +29,9 @@ const tabsVariants: Array<{ id: TabsVariant; label: string }> = [
 ]
 
 const tabsSizes: Array<{ id: TabsSize; label: string }> = [
+  { id: "lg", label: "lg" },
   { id: "md", label: "md" },
   { id: "sm", label: "sm" },
-  { id: "xs", label: "xs" },
 ]
 
 const baseCode = `import { Tabs } from "@/components/ui/tabs"
@@ -56,7 +56,7 @@ const sizesCode = `<div className="grid gap-6">
       <p className="text-xs uppercase tracking-wide text-muted-foreground">
         {variant}
       </p>
-      {(["md", "sm", "xs"] as const).map((size) => (
+      {(["lg", "md", "sm"] as const).map((size) => (
         <Tabs
           key={size}
           ariaLabel={\`\${variant} \${size}\`}
@@ -138,7 +138,7 @@ export function ControlledTabs() {
           <Button
             key={item}
             onClick={() => setValue(item.toLowerCase())}
-            size="xs"
+            size="sm"
             type="button"
             variant={index === activeIndex ? "default" : "outline"}
           >
@@ -535,7 +535,7 @@ function ControlledTabsExample() {
           <Button
             key={item}
             onClick={() => setValue(item.toLowerCase())}
-            size="xs"
+            size="sm"
             type="button"
             variant={index === activeIndex ? "default" : "outline"}
           >

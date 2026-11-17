@@ -30,7 +30,7 @@ function expectClassToken(element: Element | null, token: string) {
 
 it("keeps default button glyphs at 18px with a 20px margin box", () => {
   const { container } = render(
-    <Button aria-label="Add" size="icon-sm">
+    <Button aria-label="Add" size="icon-md">
       <PlusIcon />
     </Button>
   )

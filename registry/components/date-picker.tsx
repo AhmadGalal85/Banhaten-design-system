@@ -225,8 +225,8 @@ const pickerTrigger = cva(
   {
     variants: {
       density: {
-        compact: "h-[var(--bh-button-xs-height)] px-[var(--bh-space-md-8)]",
-        default: "h-[var(--bh-button-sm-height)] px-[var(--bh-space-lg-10)]",
+        compact: "h-[var(--bh-button-sm-height)] px-[var(--bh-space-md-8)]",
+        default: "h-[var(--bh-button-md-height)] px-[var(--bh-space-lg-10)]",
         // Library Date Picker field: 12px before the icon, 10px after the value.
         comfortable: "h-[var(--bh-date-trigger-height)] ps-[var(--bh-space-xl-12)] pe-[var(--bh-space-lg-10)]",
       },

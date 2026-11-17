@@ -344,7 +344,7 @@ const widthsCode = `<MenuPreview width="menu">…</MenuPreview>        {/* --bh-
 
 const dropdownCode = `<MenuRoot>
   <MenuTrigger asChild>
-    <Button size="sm" variant="outline">
+    <Button size="md" variant="outline">
       <PlusIcon aria-hidden="true" data-icon="inline-start" />
       Actions
       <ChevronDownIcon aria-hidden="true" data-icon="inline-end" />
@@ -816,7 +816,7 @@ const menuAlternatives: DocAlternative[] = [
       <div className="flex min-h-[var(--bh-space-16xl-256)] items-start justify-center p-6">
         <MenuRoot>
           <MenuTrigger asChild>
-            <Button size="sm" variant="outline">
+            <Button size="md" variant="outline">
               <PlusIcon aria-hidden="true" data-icon="inline-start" />
               Actions
               <ChevronDownIcon aria-hidden="true" data-icon="inline-end" />

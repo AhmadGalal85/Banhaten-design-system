@@ -161,7 +161,7 @@ function ActivityWidget() {
       </ol>
       <WidgetFooter>
         <span>{t("Sample activity", "نشاط توضيحي")}</span>
-        <Button variant="link" size="sm" className="h-auto p-[var(--bh-space-none)]">{t("View all", "عرض الكل")}</Button>
+        <Button variant="link" size="md" className="h-auto p-[var(--bh-space-none)]">{t("View all", "عرض الكل")}</Button>
       </WidgetFooter>
     </Widget>
   )

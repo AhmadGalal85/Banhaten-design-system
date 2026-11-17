@@ -22,13 +22,13 @@ export function ChartControlsGallery() {
   return (
     <div className="bh-chart-gallery">
       <div className="bh-chart-gallery__filters">
-        <NativeSelect label="Legend marker" size="md" value={indicator} onChange={event => setIndicator(event.target.value as typeof indicator)} options={options(["square", "circle", "circle-outline", "rounded-square", "rounded-square-outline", "vertical-bar", "horizontal-bar"])} />
-        <NativeSelect label="Point marker" size="md" value={dot} onChange={event => setDot(event.target.value as typeof dot)} options={options(["default", "border", "colored-border"])} />
-        <NativeSelect label="Tooltip surface" size="md" value={surface} onChange={event => setSurface(event.target.value as typeof surface)} options={options(["default", "translucent"])} />
-        <NativeSelect label="Tooltip radius" size="md" value={radius} onChange={event => setRadius(event.target.value as typeof radius)} options={options(["sm", "md", "lg", "xl"])} />
-        <NativeSelect label="Tooltip position" size="md" value={position} onChange={event => setPosition(event.target.value as typeof position)} options={options(["variable", "fixed"])} />
-        <NativeSelect label="Line curve" size="md" value={curve} onChange={event => setCurve(event.target.value as ChartCurve)} options={options(["linear", "smooth", "bump", "monotone", "monotoneX", "monotoneY", "natural", "step"])} />
-        <NativeSelect label="Axis cursor" size="md" value={cursor ? "visible" : "hidden"} onChange={event => setCursor(event.target.value === "visible")} options={options(["visible", "hidden"])} />
+        <NativeSelect label="Legend marker" size="sm" value={indicator} onChange={event => setIndicator(event.target.value as typeof indicator)} options={options(["square", "circle", "circle-outline", "rounded-square", "rounded-square-outline", "vertical-bar", "horizontal-bar"])} />
+        <NativeSelect label="Point marker" size="sm" value={dot} onChange={event => setDot(event.target.value as typeof dot)} options={options(["default", "border", "colored-border"])} />
+        <NativeSelect label="Tooltip surface" size="sm" value={surface} onChange={event => setSurface(event.target.value as typeof surface)} options={options(["default", "translucent"])} />
+        <NativeSelect label="Tooltip radius" size="sm" value={radius} onChange={event => setRadius(event.target.value as typeof radius)} options={options(["sm", "md", "lg", "xl"])} />
+        <NativeSelect label="Tooltip position" size="sm" value={position} onChange={event => setPosition(event.target.value as typeof position)} options={options(["variable", "fixed"])} />
+        <NativeSelect label="Line curve" size="sm" value={curve} onChange={event => setCurve(event.target.value as ChartCurve)} options={options(["linear", "smooth", "bump", "monotone", "monotoneX", "monotoneY", "natural", "step"])} />
+        <NativeSelect label="Axis cursor" size="sm" value={cursor ? "visible" : "hidden"} onChange={event => setCursor(event.target.value === "visible")} options={options(["visible", "hidden"])} />
       </div>
       <DocsExampleCard id="chart-components-preview" title="Tooltip, legend, dots, and brush" code={chartExampleCode({ id: "companions", title: "Chart components", description: "Shared interactive chart components", spec })}>
         <DataChart label="Chart components" spec={spec} />

@@ -253,7 +253,7 @@ export function Table<Row extends TableRowBase>({
                           sort?.columnId === column.id && `ds-table__sort--${sort.direction}`,
                         )}
                         onClick={() => onSortChange(getNextSort(sort, column.id))}
-                        size="xs"
+                        size="sm"
                         type="button"
                         variant="ghost"
                       >
@@ -487,7 +487,7 @@ export function DataTable<Row extends TableRowBase>({
                   filter.onAction?.();
                   resetPagination();
                 }}
-                size="sm"
+                size="md"
                 variant={filter.active ? "default" : "soft"}
               >
                 {filter.value ? `${filter.label}: ${filter.value}` : filter.label}
@@ -574,7 +574,7 @@ function DataTableActionButton({ action }: { action: DataTableAction }) {
       aria-label={action.ariaLabel}
       disabled={action.disabled}
       onClick={action.onAction}
-      size="sm"
+      size="md"
       variant={action.variant ?? "soft"}
     >
       {action.label}
@@ -949,7 +949,7 @@ function AvatarStack({
       ))}
       {count ? <span className="ds-table-avatar ds-table-avatar--count">+{count}</span> : null}
       {canAdd ? (
-        <Button aria-label={addLabel} disabled={!onAdd} onClick={onAdd} size="icon-xs" type="button" variant="ghost">
+        <Button aria-label={addLabel} disabled={!onAdd} onClick={onAdd} size="icon-sm" type="button" variant="ghost">
           +
         </Button>
       ) : null}
@@ -1053,7 +1053,7 @@ function IconButton({
   onClick?: () => void;
 }) {
   return (
-    <Button aria-label={label} className="ds-table-icon-button" disabled={disabled ?? !onClick} onClick={onClick} size="icon-xs" type="button" variant="ghost">
+    <Button aria-label={label} className="ds-table-icon-button" disabled={disabled ?? !onClick} onClick={onClick} size="icon-sm" type="button" variant="ghost">
       {renderActionIcon(icon)}
     </Button>
   );

@@ -65,7 +65,7 @@ export function TaskListDemo() {
       <TaskList items={items} />
 
       <div>
-        <Button onClick={() => setRun((value) => value + 1)} size="sm" variant="soft">
+        <Button onClick={() => setRun((value) => value + 1)} size="md" variant="soft">
           Replay
         </Button>
       </div>

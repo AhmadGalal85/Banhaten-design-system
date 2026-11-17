@@ -103,7 +103,7 @@ export function Demo({ direction }: { direction: DemoDirection }) {
                 <Button
                   aria-label={`${text.retryFile} ${file.name}`}
                   onClick={() => retry(file.id)}
-                  size="xs"
+                  size="sm"
                   variant="outline"
                 >
                   <RotateCwIcon aria-hidden="true" data-icon="inline-start" />

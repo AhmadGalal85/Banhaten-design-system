@@ -84,7 +84,7 @@ Values are open React slots. Compose existing primitives for status badges, copy
   </AttributeItem>
   <AttributeItem label="API key" truncate>
     sk_live_************1234
-    <Button aria-label="Copy API key" size="icon-xs" variant="outline">
+    <Button aria-label="Copy API key" size="icon-sm" variant="outline">
       <CopyIcon />
     </Button>
   </AttributeItem>

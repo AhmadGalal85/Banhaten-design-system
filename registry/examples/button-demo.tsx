@@ -20,11 +20,11 @@ export function ButtonDemo() {
       </div>
 
       <div className="flex flex-wrap items-center gap-[var(--bh-space-xl-12)]">
-        <Button size="xs">XS</Button>
-        <Button size="sm">Small</Button>
+        <Button size="sm">XS</Button>
+        <Button size="md">Small</Button>
         <Button>Medium</Button>
-        <Button size="lg">Large</Button>
-        <Button size="xl">XL</Button>
+        <Button size="xl">Large</Button>
+        <Button size="2xl">XL</Button>
       </div>
 
       <div className="flex flex-wrap items-center gap-[var(--bh-space-3xl-16)]">
@@ -34,7 +34,7 @@ export function ButtonDemo() {
         </Button>
         <Button inline linkStyle="neutral" variant="link">Neutral link</Button>
         <Button inline linkStyle="danger" variant="link">Danger link</Button>
-        <Button inline size="sm" underline variant="link">Underlined</Button>
+        <Button inline size="md" underline variant="link">Underlined</Button>
       </div>
 
       <div className="flex flex-wrap items-center gap-[var(--bh-space-xl-12)]">
@@ -47,22 +47,22 @@ export function ButtonDemo() {
       </div>
 
       <div className="flex flex-wrap items-center gap-[var(--bh-space-xl-12)]">
-        <Button size="icon-2xs" aria-label="Add item">
-          <PlusIcon />
-        </Button>
         <Button size="icon-xs" aria-label="Add item">
           <PlusIcon />
         </Button>
         <Button size="icon-sm" aria-label="Add item">
           <PlusIcon />
         </Button>
+        <Button size="icon-md" aria-label="Add item">
+          <PlusIcon />
+        </Button>
         <Button size="icon" aria-label="Add item">
           <PlusIcon />
         </Button>
-        <Button size="icon-lg" aria-label="Add item">
+        <Button size="icon-xl" aria-label="Add item">
           <PlusIcon />
         </Button>
-        <Button size="icon-xl" aria-label="Add item">
+        <Button size="icon-2xl" aria-label="Add item">
           <PlusIcon />
         </Button>
         <Button shape="pill" size="icon" aria-label="Add item">

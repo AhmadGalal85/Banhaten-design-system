@@ -35,7 +35,7 @@ export function TodaysJobsWidget() {
   return <WidgetCard label="Today’s jobs" tone="neutral">
     <header className="bh-business__header">
       <h2>Today’s jobs</h2>
-      <Button size="sm" variant="ghost" aria-pressed={filter === "All"} onClick={() => { setFilter(filter === "All" ? "In progress" : "All"); setSelected(null) }}>{filter === "All" ? "Show in progress" : "View all"}<ChevronRightIcon aria-hidden="true" data-rtl-flip="true" /></Button>
+      <Button size="md" variant="ghost" aria-pressed={filter === "All"} onClick={() => { setFilter(filter === "All" ? "In progress" : "All"); setSelected(null) }}>{filter === "All" ? "Show in progress" : "View all"}<ChevronRightIcon aria-hidden="true" data-rtl-flip="true" /></Button>
     </header>
     <div className="bh-widget__body">
       <SegmentedControl className="bh-jobs__filters" aria-label="Job status" density="compact" type="single" value={filter === "All" ? "" : filter} onValueChange={(value) => { if (statuses.includes(value as JobStatus)) { setFilter(value as JobStatus); setSelected(null) } }}>
@@ -50,7 +50,7 @@ export function TodaysJobsWidget() {
           <div id={`${detailPrefix}-${job.id}`} hidden={selected !== job.id} className="bh-business__panel">
             <div className="bh-widget__row"><strong>{job.id}</strong><Badge color="neutral" badgeStyle="outline">{job.status}</Badge></div>
             <dl className="bh-business__facts"><div><dt>Teammate</dt><dd>{job.technician}</dd></div><div><dt>Room</dt><dd>{job.bay}</dd></div><div><dt>Service</dt><dd>{job.service}</dd></div></dl>
-            {job.status !== "Completed" && <Button size="sm" onClick={() => updateStatus(job.id, job.status === "Scheduled" ? "In progress" : "Completed")}>{job.status === "Scheduled" ? "Start job" : "Mark complete"}</Button>}
+            {job.status !== "Completed" && <Button size="md" onClick={() => updateStatus(job.id, job.status === "Scheduled" ? "In progress" : "Completed")}>{job.status === "Scheduled" ? "Start job" : "Mark complete"}</Button>}
           </div>
         </li>)}
       </ul>

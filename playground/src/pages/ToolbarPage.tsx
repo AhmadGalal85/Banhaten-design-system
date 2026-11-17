@@ -201,9 +201,9 @@ const buttonVariantsCode = `<Toolbar aria-label="Toolbar button variants" wrap>
 
 <Toolbar aria-label="Toolbar button sizes" wrap>
   <ToolbarSection wrap>
-    <ToolbarButton size="sm">Small</ToolbarButton>
+    <ToolbarButton size="md">Small</ToolbarButton>
     <ToolbarButton size="default">Default</ToolbarButton>
-    <ToolbarIconButton aria-label="Filters" size="icon-sm">
+    <ToolbarIconButton aria-label="Filters" size="icon-md">
       <FilterIcon />
     </ToolbarIconButton>
     <ToolbarIconButton aria-label="More actions" size="icon">
@@ -605,9 +605,9 @@ function getToolbarAlternatives(direction: Direction): DocAlternative[] {
           </Toolbar>
           <Toolbar aria-label="Toolbar button sizes" dir={direction} wrap>
             <ToolbarSection wrap>
-              <ToolbarButton size="sm">Small</ToolbarButton>
+              <ToolbarButton size="md">Small</ToolbarButton>
               <ToolbarButton size="default">Default</ToolbarButton>
-              <ToolbarIconButton aria-label="Filters" size="icon-sm">
+              <ToolbarIconButton aria-label="Filters" size="icon-md">
                 <FilterIcon />
               </ToolbarIconButton>
               <ToolbarIconButton aria-label="More actions" size="icon">

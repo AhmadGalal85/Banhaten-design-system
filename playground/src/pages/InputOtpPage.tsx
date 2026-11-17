@@ -116,7 +116,7 @@ const groupingCode = `<div className="grid gap-5">
     label="Verification code"
     length={4}
     message="Enter the code we texted to your phone."
-    size="md"
+    size="sm"
     state="filled"
     variant="soft"
   />
@@ -172,7 +172,7 @@ const rtlCode = `<div dir="rtl" className="grid gap-5">
     label="رمز التحقق"
     length={4}
     message="أدخل الرمز المرسل إلى هاتفك."
-    size="md"
+    size="sm"
     state="filled"
     variant="soft"
   />
@@ -341,7 +341,7 @@ const inputOtpAlternatives: DocAlternative[] = [
           defaultValue="4821"
           groupSize={2}
           length={4}
-          size="md"
+          size="sm"
           variant="soft"
         />
         <InputOTP
@@ -400,7 +400,7 @@ const inputOtpAlternatives: DocAlternative[] = [
           defaultValue="4821"
           groupSize={2}
           length={4}
-          size="md"
+          size="sm"
           variant="soft"
         />
         <InputOTP

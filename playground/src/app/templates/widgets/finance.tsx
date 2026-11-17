@@ -51,11 +51,11 @@ export function ExchangeWidget() {
         <div className="bh-widget__row bh-widget__muted bh-widget__rate-range"><span>Low <strong>{Math.min(...points.map((point) => point.rate)).toFixed(reversed ? 4 : 2)}</strong></span><span>High <strong>{Math.max(...points.map((point) => point.rate)).toFixed(reversed ? 4 : 2)}</strong></span></div>
         <div className="bh-widget__converter">
           <Input aria-label={`Amount in ${from}`} hasLabel={false} kind="inline-add-on" inlineLeadingAddon={from} inputMode="decimal" type="number" min="0" step="any" value={amount} onChange={(event) => setAmount(event.currentTarget.value)} />
-          <Button aria-label="Swap currencies" className="bh-widget__swap" size="icon-sm" variant="secondary" onClick={() => setReversed(!reversed)}><ArrowLeftRightIcon aria-hidden="true" /></Button>
+          <Button aria-label="Swap currencies" className="bh-widget__swap" size="icon-md" variant="secondary" onClick={() => setReversed(!reversed)}><ArrowLeftRightIcon aria-hidden="true" /></Button>
           <div className="bh-widget__conversion-result"><span>{to}</span><output aria-label={`Converted amount in ${to}`} dir="ltr">{converted}</output></div>
         </div>
       </div>
-      <footer className="bh-widget__footer"><span className="bh-widget__muted" role="status">{alertSet ? "Demo alert · USD/EGP at 49.00" : "Nov 16 · 10:42 UTC"}</span><Button aria-pressed={alertSet} size="sm" variant="ghost" onClick={() => setAlertSet(!alertSet)}>{alertSet ? <CheckIcon aria-hidden="true" /> : <BellIcon aria-hidden="true" />}{alertSet ? "Alert set" : "Set rate alert"}</Button></footer>
+      <footer className="bh-widget__footer"><span className="bh-widget__muted" role="status">{alertSet ? "Demo alert · USD/EGP at 49.00" : "Nov 16 · 10:42 UTC"}</span><Button aria-pressed={alertSet} size="md" variant="ghost" onClick={() => setAlertSet(!alertSet)}>{alertSet ? <CheckIcon aria-hidden="true" /> : <BellIcon aria-hidden="true" />}{alertSet ? "Alert set" : "Set rate alert"}</Button></footer>
     </WidgetCard>
   )
 }

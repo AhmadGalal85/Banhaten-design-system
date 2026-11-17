@@ -126,7 +126,7 @@ const noticesCode = `<AgentInput
     <>
       {askToNotify && (
         <AgentInputNotice
-          action={<Button onClick={requestNotifications} size="xs">Notify</Button>}
+          action={<Button onClick={requestNotifications} size="sm">Notify</Button>}
           onDismiss={() => setAskToNotify(false)}
         >
           Get notified when the delay notice is ready.
@@ -160,7 +160,7 @@ function WithNotices({ rtl = false }: { rtl?: boolean }) {
             {askToNotify ? (
               <AgentInputNotice
                 action={
-                  <Button onClick={() => setAskToNotify(false)} size="xs">
+                  <Button onClick={() => setAskToNotify(false)} size="sm">
                     {rtl ? "إشعاري" : "Notify"}
                   </Button>
                 }
@@ -194,7 +194,7 @@ function WithNotices({ rtl = false }: { rtl?: boolean }) {
             setAskToNotify(true)
             setModelNotice(true)
           }}
-          size="xs"
+          size="sm"
           variant="soft"
         >
           {rtl ? "إظهار الإشعارات" : "Show notices again"}

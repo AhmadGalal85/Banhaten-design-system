@@ -217,7 +217,7 @@ export function DocsExampleCard({
           <h3 className="min-w-0 text-sm font-semibold">{title}</h3>
           <TabsList
             aria-label={`${title} view`}
-            size="xs"
+            size="sm"
             variant="segment"
           >
             <TabsTrigger value="preview">
@@ -300,7 +300,7 @@ export function DocsDemoCard({
               >
                 <TabsList
                   aria-label={`${title} direction`}
-                  size="xs"
+                  size="sm"
                   variant="segment"
                 >
                   <TabsTrigger value="ltr">LTR</TabsTrigger>
@@ -308,7 +308,7 @@ export function DocsDemoCard({
                 </TabsList>
               </TabsRoot>
             )}
-            <TabsList aria-label={`${title} view`} size="xs" variant="segment">
+            <TabsList aria-label={`${title} view`} size="sm" variant="segment">
               <TabsTrigger value="preview">
                 Preview<span className="sr-only"> {title}</span>
               </TabsTrigger>
@@ -437,7 +437,7 @@ export function CodeBlock({
         className={`absolute z-[var(--bh-z-raised)] size-7 text-muted-foreground hover:text-foreground [&_svg]:size-4 ${
           compact && singleLine ? "end-3 top-1/2 -translate-y-1/2" : "end-3 top-3"
         }`}
-        size="icon-xs"
+        size="icon-sm"
         type="button"
         variant="ghost"
         onClick={copyCode}

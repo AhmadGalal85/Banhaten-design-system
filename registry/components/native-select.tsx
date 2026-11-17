@@ -7,7 +7,7 @@ import { ChevronDownIcon, InfoIcon } from "lucide-react"
 import { Label } from "@/components/ui/label"
 import { cn } from "@/lib/utils"
 
-type NativeSelectSize = "md" | "lg"
+type NativeSelectSize = "sm" | "md"
 type NativeSelectState = "default" | "filled" | "error" | "disabled"
 type NativeSelectVariant = "default" | "soft"
 
@@ -53,8 +53,8 @@ const nativeSelectControlVariants = cva(
   {
     variants: {
       size: {
-        lg: "min-h-[var(--bh-input-lg-height)]",
         md: "min-h-[var(--bh-input-md-height)]",
+        sm: "min-h-[var(--bh-input-sm-height)]",
       },
       state: {
         default: "",
@@ -86,7 +86,7 @@ const nativeSelectControlVariants = cva(
       },
     ],
     defaultVariants: {
-      size: "lg",
+      size: "md",
       state: "default",
       variant: "default",
     },
@@ -109,7 +109,7 @@ const NativeSelect = React.forwardRef<HTMLSelectElement, NativeSelectProps>(
       optionalText,
       rootClassName,
       selectClassName,
-      size = "lg",
+      size = "md",
       state = "default",
       triggerId,
       variant = "default",

@@ -93,7 +93,7 @@ export function Demo({ direction }: { direction: DemoDirection }) {
           <p className="m-0 text-sm text-muted-foreground" dir={direction}>
             {text.signedOut}
           </p>
-          <Button onClick={() => setSignedOut(false)} size="sm" variant="outline">
+          <Button onClick={() => setSignedOut(false)} size="md" variant="outline">
             {text.signIn}
           </Button>
         </>

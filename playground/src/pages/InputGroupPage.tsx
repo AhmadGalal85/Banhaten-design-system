@@ -26,11 +26,11 @@ export function InputGroupBase() {
 }`
 
 const sizesCode = `<div className="grid gap-4">
-  <InputGroup size="md">
+  <InputGroup size="sm">
     <InputGroupAddon>https://</InputGroupAddon>
     <InputGroupInput aria-label="Workspace URL, medium" defaultValue="banhaten.design" />
   </InputGroup>
-  <InputGroup size="lg">
+  <InputGroup size="md">
     <InputGroupAddon>https://</InputGroupAddon>
     <InputGroupInput aria-label="Workspace URL, large" defaultValue="banhaten.design" />
   </InputGroup>
@@ -93,7 +93,7 @@ const iconsCode = `import { SearchIcon, SendIcon } from "lucide-react"
   </InputGroup>
   <InputGroup>
     <InputGroupInput aria-label="Invite by email" placeholder="name@banhaten.com" type="email" />
-    <InputGroupButton aria-label="Send invite" size="icon-sm" variant="ghost">
+    <InputGroupButton aria-label="Send invite" size="icon-md" variant="ghost">
       <SendIcon aria-hidden="true" />
     </InputGroupButton>
   </InputGroup>
@@ -104,7 +104,7 @@ const actionsCode = `import { CopyIcon } from "lucide-react"
 <div className="grid gap-4">
   <InputGroup>
     <InputGroupInput aria-label="Invite link" defaultValue="banhaten.design/join/9f2a" readOnly />
-    <InputGroupButton aria-label="Copy invite link" size="icon-sm">
+    <InputGroupButton aria-label="Copy invite link" size="icon-md">
       <CopyIcon aria-hidden="true" />
     </InputGroupButton>
   </InputGroup>
@@ -155,8 +155,8 @@ export function InputGroupPage() {
             id: "size",
             label: "Size",
             values: [
+              { id: "sm", label: "sm" },
               { id: "md", label: "md" },
-              { id: "lg", label: "lg" },
             ],
           },
           {
@@ -178,7 +178,7 @@ export function InputGroupPage() {
         ],
         render: (selection) => (
           <InputGroup
-            size={selection.size as "md" | "lg"}
+            size={selection.size as "sm" | "md"}
             state={selection.state as "default" | "error"}
             variant={selection.variant as "default" | "soft"}
           >
@@ -201,14 +201,14 @@ const inputGroupAlternatives: DocAlternative[] = [
     code: sizesCode,
     children: (
       <div className="grid gap-4">
-        <InputGroup size="md">
+        <InputGroup size="sm">
           <InputGroupAddon>https://</InputGroupAddon>
           <InputGroupInput
             aria-label="Workspace URL, medium"
             defaultValue="banhaten.design"
           />
         </InputGroup>
-        <InputGroup size="lg">
+        <InputGroup size="md">
           <InputGroupAddon>https://</InputGroupAddon>
           <InputGroupInput
             aria-label="Workspace URL, large"
@@ -322,7 +322,7 @@ const inputGroupAlternatives: DocAlternative[] = [
             placeholder="name@banhaten.com"
             type="email"
           />
-          <InputGroupButton aria-label="Send invite" size="icon-sm" variant="ghost">
+          <InputGroupButton aria-label="Send invite" size="icon-md" variant="ghost">
             <SendIcon aria-hidden="true" />
           </InputGroupButton>
         </InputGroup>
@@ -343,7 +343,7 @@ const inputGroupAlternatives: DocAlternative[] = [
             defaultValue="banhaten.design/join/9f2a"
             readOnly
           />
-          <InputGroupButton aria-label="Copy invite link" size="icon-sm">
+          <InputGroupButton aria-label="Copy invite link" size="icon-md">
             <CopyIcon aria-hidden="true" />
           </InputGroupButton>
         </InputGroup>

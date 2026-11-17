@@ -49,7 +49,7 @@ export function ButtonGroupBase() {
 }`
 
 const sizesCode = `{/* md | sm | xs, three connected items each */}
-<ButtonGroup aria-label="ltr default button group" dir="ltr" mode="default" size="md">
+<ButtonGroup aria-label="ltr default button group" dir="ltr" mode="default" size="lg">
   {["Day", "Week", "Month"].map((label) => (
     <ButtonGroupItem key={label}>
       <PlusIcon data-icon="inline-start" />
@@ -60,7 +60,7 @@ const sizesCode = `{/* md | sm | xs, three connected items each */}
 </ButtonGroup>`
 
 const iconOnlyCode = `{/* md | sm | xs, square items keyed off the group height */}
-<ButtonGroup aria-label="ltr iconOnly button group" dir="ltr" mode="iconOnly" size="sm">
+<ButtonGroup aria-label="ltr iconOnly button group" dir="ltr" mode="iconOnly" size="md">
   {Array.from({ length: 3 }).map((_, index) => (
     <ButtonGroupItem key={index} aria-label={\`Action \${index + 1}\`}>
       <PlusIcon data-icon="inline-start" />
@@ -94,7 +94,7 @@ const rtlCode = `<ButtonGroup
   data-direction="rtl"
   dir="rtl"
   mode="default"
-  size="md"
+  size="lg"
 >
   {["يوم", "أسبوع", "شهر"].map((label) => (
     <ButtonGroupItem key={label}>
@@ -347,7 +347,7 @@ const buttonGroupAlternatives: DocAlternative[] = [
                 <ButtonGroupPreview
                   direction="ltr"
                   mode="default"
-                  size="md"
+                  size="lg"
                   state={state.id}
                 />
               </div>
@@ -355,7 +355,7 @@ const buttonGroupAlternatives: DocAlternative[] = [
                 <ButtonGroupPreview
                   direction="rtl"
                   mode="iconOnly"
-                  size="sm"
+                  size="md"
                   state={state.id}
                 />
               </div>

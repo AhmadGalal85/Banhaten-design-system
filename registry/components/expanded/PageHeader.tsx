@@ -198,7 +198,7 @@ export function PageHeader({
             defaultActiveIndex={tabsConfig.defaultActiveIndex}
             onActiveIndexChange={tabsConfig.onActiveIndexChange}
             rootClassName="ds-page-header__tabs-root"
-            size="md"
+            size="lg"
             variant="underline"
             dir={dir}
           />

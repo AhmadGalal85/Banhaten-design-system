@@ -113,7 +113,6 @@
     "--bh-content-warning-default",
     "--bh-content-warning-strong",
     "--bh-font-family",
-    "--bh-font-weight-medium",
     "--bh-font-weight-regular",
     "--bh-icon-stroke-225",
     "--bh-radius-full",
@@ -123,15 +122,16 @@
     "--bh-space-xs-4",
     "--bh-space-xxs-2",
     "--bh-text-base-letter-spacing",
-    "--bh-text-body-md-medium-font-size",
-    "--bh-text-body-md-medium-letter-spacing",
-    "--bh-text-body-md-medium-line-height",
-    "--bh-text-body-md-underline-font-size",
-    "--bh-text-body-md-underline-font-weight",
-    "--bh-text-body-md-underline-letter-spacing",
-    "--bh-text-body-md-underline-line-height",
+    "--bh-text-body-sm-medium-font-size",
+    "--bh-text-body-sm-medium-font-weight",
+    "--bh-text-body-sm-medium-letter-spacing",
+    "--bh-text-body-sm-medium-line-height",
     "--bh-text-body-sm-regular-font-size",
     "--bh-text-body-sm-regular-letter-spacing",
-    "--bh-text-body-sm-regular-line-height"
+    "--bh-text-body-sm-regular-line-height",
+    "--bh-text-body-sm-underline-font-size",
+    "--bh-text-body-sm-underline-font-weight",
+    "--bh-text-body-sm-underline-letter-spacing",
+    "--bh-text-body-sm-underline-line-height"
   ]
 }

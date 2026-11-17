@@ -39,7 +39,7 @@ export function InputOTPDemo() {
           groupSize={2}
           label="Four digit code"
           length={4}
-          size="md"
+          size="sm"
           state="filled"
           variant="soft"
         />

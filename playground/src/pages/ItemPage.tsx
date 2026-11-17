@@ -145,7 +145,7 @@ const actionsCode = `<ItemGroup aria-label="Rows with actions">
       <Badge badgeStyle="light" color="green">
         Synced
       </Badge>
-      <Button aria-label="Open Design tokens" size="icon-sm" variant="ghost">
+      <Button aria-label="Open Design tokens" size="icon-md" variant="ghost">
         <ChevronRightIcon aria-hidden="true" data-rtl-flip="true" />
       </Button>
     </ItemActions>
@@ -159,10 +159,10 @@ const actionsCode = `<ItemGroup aria-label="Rows with actions">
       <ItemDescription>Two reviewers required</ItemDescription>
     </ItemContent>
     <ItemActions>
-      <Button size="sm" variant="ghost">
+      <Button size="md" variant="ghost">
         Rename
       </Button>
-      <Button size="sm" variant="outline">
+      <Button size="md" variant="outline">
         Share
       </Button>
     </ItemActions>
@@ -297,7 +297,7 @@ const rtlCode = `<div dir="rtl">
         <Badge badgeStyle="light" color="green" dir="rtl">
           متزامن
         </Badge>
-        <Button aria-label="فتح خطة الإطلاق" size="icon-sm" variant="ghost">
+        <Button aria-label="فتح خطة الإطلاق" size="icon-md" variant="ghost">
           <ChevronRightIcon aria-hidden="true" data-rtl-flip="true" />
         </Button>
       </ItemActions>
@@ -515,7 +515,7 @@ const itemAlternatives: DocAlternative[] = [
             </Badge>
             <Button
               aria-label="Open Design tokens"
-              size="icon-sm"
+              size="icon-md"
               variant="ghost"
             >
               <ChevronRightIcon aria-hidden="true" data-rtl-flip="true" />
@@ -531,10 +531,10 @@ const itemAlternatives: DocAlternative[] = [
             <ItemDescription>Two reviewers required</ItemDescription>
           </ItemContent>
           <ItemActions>
-            <Button size="sm" variant="ghost">
+            <Button size="md" variant="ghost">
               Rename
             </Button>
-            <Button size="sm" variant="outline">
+            <Button size="md" variant="outline">
               Share
             </Button>
           </ItemActions>
@@ -721,7 +721,7 @@ const itemAlternatives: DocAlternative[] = [
               </Badge>
               <Button
                 aria-label="فتح خطة الإطلاق"
-                size="icon-sm"
+                size="icon-md"
                 variant="ghost"
               >
                 <ChevronRightIcon aria-hidden="true" data-rtl-flip="true" />

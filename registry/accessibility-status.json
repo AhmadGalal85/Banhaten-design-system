@@ -649,7 +649,7 @@
         },
         {
           "file": "playground/src/test/component-smoke.test.tsx",
-          "test": "Input defaults to the large control and uses the compact shortcut contract"
+          "test": "Input defaults to the md (36px) control and uses the compact shortcut contract"
         },
         {
           "file": "playground/src/test/component-smoke.test.tsx",

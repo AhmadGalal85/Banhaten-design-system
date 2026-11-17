@@ -40,7 +40,7 @@ export function ReasoningCases() {
           <Button
             disabled={count >= reasoning.length || status === "done"}
             onClick={() => setCount((value) => value + 1)}
-            size="sm"
+            size="md"
             variant="soft"
           >
             Add step ({count}/{reasoning.length})
@@ -48,7 +48,7 @@ export function ReasoningCases() {
           <Button
             disabled={status === "done"}
             onClick={() => setStatus("done")}
-            size="sm"
+            size="md"
             variant="soft"
           >
             Finish
@@ -59,7 +59,7 @@ export function ReasoningCases() {
               setStatus("thinking")
               setRun((value) => value + 1)
             }}
-            size="sm"
+            size="md"
             variant="soft"
           >
             Reset
@@ -81,7 +81,7 @@ export function ReasoningCases() {
           steps={reasoning}
         />
         <div className="mt-4">
-          <Button onClick={() => setOpen((value) => !value)} size="sm" variant="soft">
+          <Button onClick={() => setOpen((value) => !value)} size="md" variant="soft">
             Toggle externally ({open ? "open" : "closed"})
           </Button>
         </div>

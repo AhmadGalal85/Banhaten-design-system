@@ -422,7 +422,7 @@ function DisplaySettingsMenu({
         aria-label="Customize settings"
         className="shrink-0 justify-between px-3"
         ref={triggerRef}
-        size="sm"
+        size="md"
         title="Customize settings"
         variant="outline"
         onClick={() => {
@@ -484,7 +484,7 @@ function DisplaySettingsMenu({
                 <Button
                   className="justify-start"
                   data-display-option="mode-light"
-                  size="sm"
+                  size="md"
                   type="button"
                   variant={theme === "light" ? "default" : "outline"}
                   onClick={() => commitChange(() => onThemeChange("light"))}
@@ -499,7 +499,7 @@ function DisplaySettingsMenu({
                 <Button
                   className="justify-start"
                   data-display-option="mode-dark"
-                  size="sm"
+                  size="md"
                   type="button"
                   variant={theme === "dark" ? "default" : "outline"}
                   onClick={() => commitChange(() => onThemeChange("dark"))}
@@ -547,7 +547,7 @@ function DisplaySettingsMenu({
                     className="justify-start"
                     data-display-option={`direction-${item}`}
                     key={item}
-                    size="sm"
+                    size="md"
                     type="button"
                     variant={direction === item ? "default" : "outline"}
                     onClick={() => onDirectionChange(item)}
@@ -601,7 +601,7 @@ function DisplaySettingsMenu({
                     className="justify-start"
                     data-display-option={`radius-${item.id}`}
                     key={item.id}
-                    size="sm"
+                    size="md"
                     type="button"
                     variant={radiusMode === item.id ? "default" : "outline"}
                     onClick={() =>
@@ -716,7 +716,7 @@ function FontSelect<T extends string>({
       hasTrailingIcon={false}
       label={label}
       selectValue={value}
-      size="md"
+      size="sm"
       triggerClassName="min-w-0"
       value={getFontOptionLabel(activeOption)}
       onValueChange={(nextValue) => onChange(nextValue as T)}

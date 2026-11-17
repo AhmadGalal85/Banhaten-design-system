@@ -1,4 +1,4 @@
-export type AutocompleteSize = "lg" | "md"
+export type AutocompleteSize = "md" | "sm"
 export type AutocompleteVariant = "default" | "soft"
 export type AutocompleteState = "default" | "filled" | "error" | "disabled"
 export type AutocompleteMode = "single" | "multiple"
@@ -9,8 +9,8 @@ export const autocompleteSizes: {
   label: string
   fieldHeight: number
 }[] = [
-  { id: "lg", label: "LG", fieldHeight: 36 },
-  { id: "md", label: "MD", fieldHeight: 32 },
+  { id: "md", label: "MD", fieldHeight: 36 },
+  { id: "sm", label: "SM", fieldHeight: 32 },
 ]
 
 export const autocompleteVariants: {
@@ -61,11 +61,11 @@ export const autocompleteDirections: {
 
 export const autocompleteTokenNames = [
   "--bh-input-width",
+  "--bh-input-sm-height",
   "--bh-input-md-height",
-  "--bh-input-lg-height",
   "--bh-input-radius",
+  "--bh-input-sm-padding-x",
   "--bh-input-md-padding-x",
-  "--bh-input-lg-padding-x",
   "--bh-input-content-gap",
   "--bh-input-icon-size",
   "--bh-select-width",

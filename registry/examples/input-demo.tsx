@@ -87,9 +87,9 @@ export function InputDemo() {
       </div>
 
       <div className="flex flex-wrap items-start gap-[var(--bh-space-5xl-24)]">
-        <Input {...demoInputProps} size="md" />
-        <Input {...demoInputProps} size="md" variant="soft" />
-        <Input {...demoInputProps} size="md" variant="soft" state="error" />
+        <Input {...demoInputProps} size="sm" />
+        <Input {...demoInputProps} size="sm" variant="soft" />
+        <Input {...demoInputProps} size="sm" variant="soft" state="error" />
       </div>
 
       <div dir="rtl" className="flex flex-wrap items-start gap-[var(--bh-space-5xl-24)]">

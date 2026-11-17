@@ -174,7 +174,7 @@ function QuestionStepNav({ labels, onStep, step, total }: QuestionStepNavProps) 
         aria-label={labels.previousQuestion}
         disabled={step <= 0}
         onClick={() => onStep(step - 1)}
-        size="icon-xs"
+        size="icon-sm"
         variant="ghost"
       >
         <ChevronUpIcon />
@@ -186,7 +186,7 @@ function QuestionStepNav({ labels, onStep, step, total }: QuestionStepNavProps) 
         aria-label={labels.nextQuestion}
         disabled={step >= total - 1}
         onClick={() => onStep(step + 1)}
-        size="icon-xs"
+        size="icon-sm"
         variant="ghost"
       >
         <ChevronDownIcon />

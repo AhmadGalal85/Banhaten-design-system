@@ -35,7 +35,7 @@ export function AlertDialogBase() {
   return (
     <AlertDialog>
       <AlertDialogTrigger asChild>
-        <Button size="sm" variant="danger">
+        <Button size="md" variant="danger">
           Delete project
         </Button>
       </AlertDialogTrigger>
@@ -62,7 +62,7 @@ export function AlertDialogBase() {
 const intentsCode = `<div className="flex flex-wrap items-center gap-3">
   <AlertDialog>
     <AlertDialogTrigger asChild>
-      <Button size="sm" variant="soft">
+      <Button size="md" variant="soft">
         Default intent
       </Button>
     </AlertDialogTrigger>
@@ -88,7 +88,7 @@ const intentsCode = `<div className="flex flex-wrap items-center gap-3">
 
   <AlertDialog>
     <AlertDialogTrigger asChild>
-      <Button size="sm" variant="secondary">
+      <Button size="md" variant="secondary">
         Warning intent
       </Button>
     </AlertDialogTrigger>
@@ -111,7 +111,7 @@ const intentsCode = `<div className="flex flex-wrap items-center gap-3">
 
   <AlertDialog>
     <AlertDialogTrigger asChild>
-      <Button size="sm" variant="danger">
+      <Button size="md" variant="danger">
         Danger intent
       </Button>
     </AlertDialogTrigger>
@@ -138,7 +138,7 @@ const sizesCode = `<div className="flex flex-wrap items-center gap-3">
   {["sm", "default", "lg"].map((size) => (
     <AlertDialog key={size}>
       <AlertDialogTrigger asChild>
-        <Button size="sm" variant="soft">
+        <Button size="md" variant="soft">
           {size}
         </Button>
       </AlertDialogTrigger>
@@ -164,7 +164,7 @@ const sizesCode = `<div className="flex flex-wrap items-center gap-3">
 const actionsCode = `<div className="flex flex-wrap items-center gap-3">
   <AlertDialog>
     <AlertDialogTrigger asChild>
-      <Button size="sm" variant="soft">
+      <Button size="md" variant="soft">
         Confirmed action
       </Button>
     </AlertDialogTrigger>
@@ -189,7 +189,7 @@ const actionsCode = `<div className="flex flex-wrap items-center gap-3">
 
   <AlertDialog>
     <AlertDialogTrigger asChild>
-      <Button size="sm" variant="soft">
+      <Button size="md" variant="soft">
         Blocked action
       </Button>
     </AlertDialogTrigger>
@@ -213,7 +213,7 @@ const actionsCode = `<div className="flex flex-wrap items-center gap-3">
 
 const compositionCode = `<AlertDialog>
   <AlertDialogTrigger asChild>
-    <Button size="sm" variant="danger">
+    <Button size="md" variant="danger">
       Delete payroll run
     </Button>
   </AlertDialogTrigger>
@@ -242,7 +242,7 @@ const compositionCode = `<AlertDialog>
 const rtlCode = `<div dir="rtl">
   <AlertDialog>
     <AlertDialogTrigger asChild>
-      <Button size="sm" variant="danger">
+      <Button size="md" variant="danger">
         حذف المشروع
       </Button>
     </AlertDialogTrigger>
@@ -275,7 +275,7 @@ export function AlertDialogPage() {
         children: (
           <AlertDialog>
             <AlertDialogTrigger asChild>
-              <Button size="sm" variant="danger">
+              <Button size="md" variant="danger">
                 Delete project
               </Button>
             </AlertDialogTrigger>
@@ -317,7 +317,7 @@ const alertDialogAlternatives: DocAlternative[] = [
       <div className="flex flex-wrap items-center gap-3">
         <AlertDialog>
           <AlertDialogTrigger asChild>
-            <Button size="sm" variant="soft">
+            <Button size="md" variant="soft">
               Default intent
             </Button>
           </AlertDialogTrigger>
@@ -343,7 +343,7 @@ const alertDialogAlternatives: DocAlternative[] = [
 
         <AlertDialog>
           <AlertDialogTrigger asChild>
-            <Button size="sm" variant="secondary">
+            <Button size="md" variant="secondary">
               Warning intent
             </Button>
           </AlertDialogTrigger>
@@ -367,7 +367,7 @@ const alertDialogAlternatives: DocAlternative[] = [
 
         <AlertDialog>
           <AlertDialogTrigger asChild>
-            <Button size="sm" variant="danger">
+            <Button size="md" variant="danger">
               Danger intent
             </Button>
           </AlertDialogTrigger>
@@ -402,7 +402,7 @@ const alertDialogAlternatives: DocAlternative[] = [
         {(["sm", "default", "lg"] as const).map((size) => (
           <AlertDialog key={size}>
             <AlertDialogTrigger asChild>
-              <Button size="sm" variant="soft">
+              <Button size="md" variant="soft">
                 {size}
               </Button>
             </AlertDialogTrigger>
@@ -437,7 +437,7 @@ const alertDialogAlternatives: DocAlternative[] = [
       <div className="flex flex-wrap items-center gap-3">
         <AlertDialog>
           <AlertDialogTrigger asChild>
-            <Button size="sm" variant="soft">
+            <Button size="md" variant="soft">
               Confirmed action
             </Button>
           </AlertDialogTrigger>
@@ -463,7 +463,7 @@ const alertDialogAlternatives: DocAlternative[] = [
 
         <AlertDialog>
           <AlertDialogTrigger asChild>
-            <Button size="sm" variant="soft">
+            <Button size="md" variant="soft">
               Blocked action
             </Button>
           </AlertDialogTrigger>
@@ -496,7 +496,7 @@ const alertDialogAlternatives: DocAlternative[] = [
     children: (
       <AlertDialog>
         <AlertDialogTrigger asChild>
-          <Button size="sm" variant="danger">
+          <Button size="md" variant="danger">
             Delete payroll run
           </Button>
         </AlertDialogTrigger>
@@ -535,7 +535,7 @@ const alertDialogAlternatives: DocAlternative[] = [
       <div dir="rtl">
         <AlertDialog>
           <AlertDialogTrigger asChild>
-            <Button size="sm" variant="danger">
+            <Button size="md" variant="danger">
               حذف المشروع
             </Button>
           </AlertDialogTrigger>

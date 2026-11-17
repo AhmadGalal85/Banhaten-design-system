@@ -175,8 +175,8 @@ const statesCode = `<div className="grid gap-5 [grid-template-columns:repeat(aut
 </div>`
 
 const sizesCode = `<div className="grid gap-5 sm:grid-cols-2">
-  <Input {...demoProps} size="lg" state="filled" />
   <Input {...demoProps} size="md" state="filled" />
+  <Input {...demoProps} size="sm" state="filled" />
 </div>`
 
 const stylesCode = `<div className="grid gap-5 xl:grid-cols-2">
@@ -336,7 +336,7 @@ export function InputPage({
         render: (selection) => (
           <Input
             placeholder="name@banhaten.com"
-            size={selection.size as "lg" | "md" | "comfortable"}
+            size={selection.size as "sm" | "md" | "lg"}
             state={
               selection.state as "default" | "filled" | "error" | "disabled"
             }

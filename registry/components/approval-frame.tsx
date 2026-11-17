@@ -93,10 +93,10 @@ const ApprovalFrame = React.forwardRef<HTMLDivElement, ApprovalFrameProps>(
             <span aria-hidden="true" data-slot="approval-card-spacer" />
           )}
           <div data-slot="approval-card-buttons">
-            <Button onClick={onSecondary} size="sm" variant="soft">
+            <Button onClick={onSecondary} size="md" variant="soft">
               {secondaryLabel}
             </Button>
-            <Button disabled={approveDisabled} onClick={onApprove} size="sm">
+            <Button disabled={approveDisabled} onClick={onApprove} size="md">
               {approveLabel}
               <CornerDownLeftIcon data-icon="inline-end" data-rtl-flip="true" />
             </Button>

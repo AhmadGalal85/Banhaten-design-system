@@ -159,7 +159,7 @@ function ToolCategory({
           ? "border-b-[var(--bh-border-accent-purple-strong)] text-[var(--bh-content-accent-purple-default)]"
           : "border-b-transparent text-[var(--bh-content-subtle)]",
       ].join(" ")}
-      size="sm"
+      size="md"
       type="button"
       variant="ghost"
     >

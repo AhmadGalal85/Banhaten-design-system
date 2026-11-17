@@ -27,7 +27,7 @@
     },
     "--bh-progress-slider-handle-width-md": {
       "type": "alias",
-      "value": "var(--bh-button-sm-height)"
+      "value": "var(--bh-button-md-height)"
     },
     "--bh-progress-slider-height-lg": {
       "type": "dimension",

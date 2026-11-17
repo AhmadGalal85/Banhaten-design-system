@@ -129,7 +129,7 @@ function ScriptedList({
     >
       <TaskList items={items} key={run} {...props} />
       <div>
-        <Button onClick={() => setRun((value) => value + 1)} size="sm" variant="soft">
+        <Button onClick={() => setRun((value) => value + 1)} size="md" variant="soft">
           {dir === "rtl" ? "إعادة التشغيل" : "Replay"}
         </Button>
       </div>

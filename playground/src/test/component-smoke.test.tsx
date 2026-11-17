@@ -363,7 +363,7 @@ const coreCases: SmokeCase[] = [
     renderCase: (direction) => (
       <AlertDialog defaultOpen>
         <AlertDialogTrigger asChild>
-          <Button size="sm" variant="danger">
+          <Button size="md" variant="danger">
             Delete project
           </Button>
         </AlertDialogTrigger>
@@ -731,7 +731,7 @@ const coreCases: SmokeCase[] = [
     renderCase: (direction) => (
       <Popover defaultOpen>
         <PopoverTrigger asChild>
-          <Button size="sm" variant="outline">
+          <Button size="md" variant="outline">
             Open popover
           </Button>
         </PopoverTrigger>
@@ -846,7 +846,7 @@ const coreCases: SmokeCase[] = [
     renderCase: (direction) => (
       <Sheet defaultOpen>
         <SheetTrigger asChild>
-          <Button size="sm" variant="outline">
+          <Button size="md" variant="outline">
             Open sheet
           </Button>
         </SheetTrigger>
@@ -1334,7 +1334,7 @@ it("Item composes list semantics and keeps media decorative by default", () => {
           <ItemTitle>Ahmed Galal</ItemTitle>
           <ItemDescription>Design systems</ItemDescription>
         </ItemContent>
-        <ItemActions><Button size="sm">Open</Button></ItemActions>
+        <ItemActions><Button size="md">Open</Button></ItemActions>
       </Item>
       <ItemSeparator />
     </ItemGroup>
@@ -1450,7 +1450,7 @@ it("Input optional icon slots default off, infer custom nodes, and preserve fals
   expect(container.querySelector('[data-slot="input-info-icon"]')).toBeInTheDocument()
 })
 
-it("Input defaults to the large control and uses the compact shortcut contract", () => {
+it("Input defaults to the md (36px) control and uses the compact shortcut contract", () => {
   const { container } = render(
     <Input
       aria-label="Search"
@@ -1462,10 +1462,10 @@ it("Input defaults to the large control and uses the compact shortcut contract",
 
   expect(container.querySelector('[data-slot="input-root"]')).toHaveAttribute(
     "data-size",
-    "lg"
+    "md"
   )
   expect(container.querySelector('[data-slot="input-content"]')).toHaveClass(
-    "px-[var(--bh-input-md-padding-x)]"
+    "px-[var(--bh-input-sm-padding-x)]"
   )
   expect(container.querySelector('[data-slot="input-leading-icon"]')).toHaveClass(
     "size-[var(--bh-input-icon-slot-size)]"

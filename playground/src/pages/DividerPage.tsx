@@ -141,7 +141,7 @@ const contentDividerCode = `import { ContentDivider } from "@/components/ui/divi
 
 <ContentDivider>Or continue with</ContentDivider>
 <ContentDivider type="dotted">
-  <Button size="sm" variant="soft">Show more</Button>
+  <Button size="md" variant="soft">Show more</Button>
 </ContentDivider>`
 
 const dividerAlternatives: DocAlternative[] = [
@@ -202,7 +202,7 @@ const dividerAlternatives: DocAlternative[] = [
       <div className="grid w-full gap-6">
         <ContentDivider>Or continue with</ContentDivider>
         <ContentDivider type="dotted">
-          <Button size="sm" variant="soft">
+          <Button size="md" variant="soft">
             Show more
           </Button>
         </ContentDivider>

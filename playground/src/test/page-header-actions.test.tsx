@@ -53,7 +53,7 @@ test("delegates Page Header actions to the default-density secondary Button cont
   expect(disabledLink).not.toBeNull()
 
   for (const action of [link, share, disabledLink!, disabled]) {
-    expect(action).toHaveAttribute("data-size", "sm")
+    expect(action).toHaveAttribute("data-size", "md")
     expect(action).toHaveAttribute("data-density", "default")
     expect(action).toHaveAttribute("data-slot", "button")
     expect(action).toHaveAttribute("class", control.getAttribute("class"))

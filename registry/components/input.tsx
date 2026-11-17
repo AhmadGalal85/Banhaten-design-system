@@ -22,7 +22,7 @@ import {
 } from "./input-content"
 
 type ControlDensity = "compact" | "default" | "comfortable"
-type InputSize = "md" | "lg" | "comfortable"
+type InputSize = "sm" | "md" | "lg"
 type InputVariant = "default" | "soft"
 
 type InputNativeProps = Omit<
@@ -123,9 +123,9 @@ const inputSurface = cva(
   {
     variants: {
       size: {
+        sm: "h-[var(--bh-input-sm-height)]",
         md: "h-[var(--bh-input-md-height)]",
         lg: "h-[var(--bh-input-lg-height)]",
-        comfortable: "h-[var(--bh-input-comfortable-height)]",
       },
       variant: {
         default: "bg-[var(--bh-interactive-input-default)]",
@@ -163,7 +163,7 @@ const inputSurface = cva(
       },
     ],
     defaultVariants: {
-      size: "lg",
+      size: "md",
       state: "default",
       variant: "default",
     },
@@ -177,13 +177,13 @@ const inputContent = cva(
       size: {
         // Library Input frame: 8px content padding, and the value starts 4px further in when nothing precedes it,
         // so text sits 12px from the edge and trailing icons 8px.
+        sm: "px-[var(--bh-input-content-padding-x)] [&>[data-slot=input-control]:first-child]:ps-[var(--bh-input-value-inset)] [&>[data-slot=input-inline-addon]+[data-slot=input-control]]:ps-[var(--bh-input-value-inset)]",
         md: "px-[var(--bh-input-content-padding-x)] [&>[data-slot=input-control]:first-child]:ps-[var(--bh-input-value-inset)] [&>[data-slot=input-inline-addon]+[data-slot=input-control]]:ps-[var(--bh-input-value-inset)]",
-        lg: "px-[var(--bh-input-content-padding-x)] [&>[data-slot=input-control]:first-child]:ps-[var(--bh-input-value-inset)] [&>[data-slot=input-inline-addon]+[data-slot=input-control]]:ps-[var(--bh-input-value-inset)]",
-        comfortable: "px-[var(--bh-input-comfortable-padding-x)]",
+        lg: "px-[var(--bh-input-lg-padding-x)]",
       },
     },
     defaultVariants: {
-      size: "lg",
+      size: "md",
     },
   }
 )
@@ -271,7 +271,7 @@ const inputSegment = cva(
 
 const inputStepperButton = cva(
   [
-    "inline-flex h-full w-[var(--bh-input-stepper-width,var(--bh-input-lg-height))] shrink-0 items-center justify-center",
+    "inline-flex h-full w-[var(--bh-input-stepper-width,var(--bh-input-md-height))] shrink-0 items-center justify-center",
     "bg-transparent text-[var(--bh-content-subtle)]",
     "outline-none transition-[background-color,color]",
     "hover:bg-[var(--bh-interactive-secondary-hover)] focus-visible:bg-[var(--bh-interactive-secondary-hover)]",
@@ -495,8 +495,8 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
               className={cn(
                 inputContent({ size: resolvedSize }),
                 kind === "shortcut" &&
-                  resolvedSize === "lg" &&
-                  "px-[var(--bh-input-md-padding-x)]"
+                  resolvedSize === "md" &&
+                  "px-[var(--bh-input-sm-padding-x)]"
               )}
             >
               {shouldShowLeadingIcon ? (
@@ -888,8 +888,8 @@ function InputStepperButton({
       type="button"
       className={cn(
         inputStepperButton({ side }),
-        size === "md" && "w-[var(--bh-input-md-height)]",
-        size === "comfortable" && "w-[var(--bh-input-comfortable-height)]",
+        size === "sm" && "w-[var(--bh-input-sm-height)]",
+        size === "lg" && "w-[var(--bh-input-lg-height)]",
         buttonProps?.className
       )}
       onClick={(event) => {
@@ -1036,10 +1036,10 @@ function resolveInputSize(
   density: ControlDensity | undefined,
   size: InputSize | undefined
 ): InputSize {
-  if (density === "compact") return "md"
-  if (density === "default") return "lg"
-  if (density === "comfortable") return "comfortable"
-  return size ?? "lg"
+  if (density === "compact") return "sm"
+  if (density === "default") return "md"
+  if (density === "comfortable") return "lg"
+  return size ?? "md"
 }
 
 export { Input, inputContent, inputControl, inputRoot, inputSurface }

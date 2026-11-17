@@ -79,8 +79,8 @@ const linkButtonCode = `<div className="flex flex-wrap items-center gap-4">
   <Button inline linkStyle="neutral" variant="link">Neutral</Button>
   <Button inline linkStyle="danger" variant="link">Danger</Button>
   <Button inline linkStyle="white" variant="link">White</Button>
-  <Button inline size="sm" variant="link">Small</Button>
-  <Button inline size="lg" variant="link">Large</Button>
+  <Button inline size="md" variant="link">Small</Button>
+  <Button inline size="xl" variant="link">Large</Button>
   <Button inline underline variant="link">Underlined</Button>
 </div>`
 
@@ -93,30 +93,30 @@ const closeButtonCode = `<div className="flex flex-wrap items-center gap-4">
 </div>`
 
 const sizesCode = `<div className="flex flex-wrap items-center gap-3">
-  <Button size="xs">XS</Button>
-  <Button size="sm">Small</Button>
+  <Button size="sm">XS</Button>
+  <Button size="md">Small</Button>
   <Button>Medium</Button>
-  <Button size="lg">Large</Button>
-  <Button size="xl">XL</Button>
+  <Button size="xl">Large</Button>
+  <Button size="2xl">XL</Button>
 </div>`
 
 const iconSizesCode = `<div className="flex flex-wrap items-center gap-3">
-  <Button size="icon-2xs" aria-label="Icon 2XS">
+  <Button size="icon-xs" aria-label="Icon 2XS">
     <PlusIcon />
   </Button>
-  <Button size="icon-xs" aria-label="Icon XS">
+  <Button size="icon-sm" aria-label="Icon XS">
     <PlusIcon />
   </Button>
-  <Button size="icon-sm" aria-label="Icon SM">
+  <Button size="icon-md" aria-label="Icon SM">
     <PlusIcon />
   </Button>
   <Button size="icon" aria-label="Icon MD">
     <PlusIcon />
   </Button>
-  <Button size="icon-lg" aria-label="Icon LG">
+  <Button size="icon-xl" aria-label="Icon LG">
     <PlusIcon />
   </Button>
-  <Button size="icon-xl" aria-label="Icon XL">
+  <Button size="icon-2xl" aria-label="Icon XL">
     <PlusIcon />
   </Button>
   <Button shape="pill" size="icon" aria-label="Pill">
@@ -367,7 +367,7 @@ const buttonAlternatives: DocAlternative[] = [
           ))}
         </div>
         <div className="flex flex-wrap items-center gap-4">
-          {(["sm", "default", "lg"] as const).map((size) => (
+          {(["md", "default", "xl"] as const).map((size) => (
             <Button data-audit-link-button inline key={size} size={size} variant="link">
               {`Link ${size}`}
               <ChevronRightIcon data-icon="inline-end" data-rtl-flip="true" />
@@ -434,7 +434,7 @@ const buttonAlternatives: DocAlternative[] = [
     id: "icon-sizes",
     title: "Icon-only sizes",
     description:
-      "Icon-only buttons are square and share the text button heights, so the two scales line up on the same row. `icon-2xs` (28px) is for dense rows, and `shape=\"pill\"` rounds any button fully.",
+      "Icon-only buttons are square and share the text button heights, so the two scales line up on the same row. `icon-xs` (28px) is for dense rows, and `shape=\"pill\"` rounds any button fully.",
     code: iconSizesCode,
     children: (
       <div className="flex flex-wrap items-center gap-3">

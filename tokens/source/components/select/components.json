@@ -66,7 +66,7 @@
     },
     "--bh-select-item-min-height": {
       "type": "alias",
-      "value": "var(--bh-input-lg-height)"
+      "value": "var(--bh-input-md-height)"
     },
     "--bh-select-item-padding-x": {
       "type": "alias",
@@ -196,10 +196,6 @@
       "type": "alias",
       "value": "var(--bh-space-sm-6)"
     },
-    "--bh-select-trigger-height-comfortable": {
-      "type": "alias",
-      "value": "var(--bh-input-comfortable-height)"
-    },
     "--bh-select-trigger-height-lg": {
       "type": "alias",
       "value": "var(--bh-input-lg-height)"
@@ -207,6 +203,10 @@
     "--bh-select-trigger-height-md": {
       "type": "alias",
       "value": "var(--bh-input-md-height)"
+    },
+    "--bh-select-trigger-height-sm": {
+      "type": "alias",
+      "value": "var(--bh-input-sm-height)"
     },
     "--bh-select-trigger-icon-color": {
       "type": "alias",
@@ -216,15 +216,15 @@
       "type": "alias",
       "value": "var(--bh-space-md-8)"
     },
-    "--bh-select-trigger-padding-y-comfortable": {
+    "--bh-select-trigger-padding-y-lg": {
       "type": "alias",
       "value": "var(--bh-space-md-8)"
     },
-    "--bh-select-trigger-padding-y-lg": {
+    "--bh-select-trigger-padding-y-md": {
       "type": "alias",
       "value": "var(--bh-space-sm-6)"
     },
-    "--bh-select-trigger-padding-y-md": {
+    "--bh-select-trigger-padding-y-sm": {
       "type": "alias",
       "value": "var(--bh-space-xs-4)"
     },

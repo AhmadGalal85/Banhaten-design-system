@@ -39,7 +39,7 @@ export function ${componentName}() {
       <div className="grid gap-[var(--bh-space-md-8)]">
         {items.map((item) => <span key={item}>{item}</span>)}
       </div>
-      <Button className="justify-self-start" size="sm">${template.action}</Button>
+      <Button className="justify-self-start" size="md">${template.action}</Button>
     </CardSurface>
   )
 }`
@@ -93,7 +93,7 @@ export function ${componentName}() {
         ))}
       </div>
 
-      <Button className="justify-self-start" size="sm">{template.action}</Button>
+      <Button className="justify-self-start" size="md">{template.action}</Button>
     </section>
   )
 }`

@@ -149,11 +149,12 @@ function SkeletonAvatar({
 }
 
 const skeletonButtonSizes = {
-  sm: "h-[var(--bh-button-sm-height)] w-[var(--bh-space-11xl-96)]",
-  default: "h-[var(--bh-button-md-height)] w-[var(--bh-space-12xl-128)]",
-  lg: "h-[var(--bh-button-lg-height)] w-[var(--bh-space-13xl-160)]",
-  xl: "h-[var(--bh-button-xl-height)] w-[var(--bh-space-14xl-192)]",
-  icon: "size-[var(--bh-button-md-height)]",
+  md: "h-[var(--bh-button-md-height)] w-[var(--bh-space-11xl-96)]",
+  default: "h-[var(--bh-button-lg-height)] w-[var(--bh-space-12xl-128)]",
+  lg: "h-[var(--bh-button-lg-height)] w-[var(--bh-space-12xl-128)]",
+  xl: "h-[var(--bh-button-xl-height)] w-[var(--bh-space-13xl-160)]",
+  "2xl": "h-[var(--bh-button-2xl-height)] w-[var(--bh-space-14xl-192)]",
+  icon: "size-[var(--bh-button-lg-height)]",
 } as const
 
 type SkeletonButtonProps = Omit<SkeletonProps, "shape" | "size"> & {
@@ -271,8 +272,8 @@ function SkeletonCard({
       </div>
       {actions && (
         <div className="flex flex-wrap gap-[var(--bh-space-md-8)]">
-          <SkeletonButton animated={animated} size="sm" tone={tone} />
-          <SkeletonButton animated={animated} size="sm" tone={tone} />
+          <SkeletonButton animated={animated} size="md" tone={tone} />
+          <SkeletonButton animated={animated} size="md" tone={tone} />
         </div>
       )}
     </div>
@@ -449,7 +450,7 @@ function SkeletonForm({
       ))}
       {actions && (
         <div className="flex flex-wrap justify-end gap-[var(--bh-space-md-8)]">
-          <SkeletonButton animated={animated} size="sm" tone={tone} />
+          <SkeletonButton animated={animated} size="md" tone={tone} />
           <SkeletonButton animated={animated} tone={tone} />
         </div>
       )}

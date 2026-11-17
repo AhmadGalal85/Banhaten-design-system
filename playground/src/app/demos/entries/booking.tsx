@@ -158,7 +158,7 @@ export function Demo({ direction }: { direction: DemoDirection }) {
                 aria-label={text.decrease}
                 disabled={guests <= 1}
                 onClick={() => setGuests(guests - 1)}
-                size="icon-sm"
+                size="icon-md"
                 variant="outline"
               >
                 <MinusIcon />
@@ -175,7 +175,7 @@ export function Demo({ direction }: { direction: DemoDirection }) {
                 aria-label={text.increase}
                 disabled={guests >= 6}
                 onClick={() => setGuests(guests + 1)}
-                size="icon-sm"
+                size="icon-md"
                 variant="outline"
               >
                 <PlusIcon />
@@ -192,7 +192,7 @@ export function Demo({ direction }: { direction: DemoDirection }) {
             </span>
           </div>
 
-          <Button disabled={nights < 1} size="lg">
+          <Button disabled={nights < 1} size="xl">
             {text.book}
           </Button>
         </FieldGroup>

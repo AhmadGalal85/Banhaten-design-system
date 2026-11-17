@@ -138,7 +138,7 @@ const copyableCode = `<AttributeList labelWidth="116px">
   ].map(([label, value]) => (
     <AttributeItem key={label} label={label} truncate>
       {value}
-      <Button aria-label={\`Copy \${label}\`} size="icon-xs" variant="outline">
+      <Button aria-label={\`Copy \${label}\`} size="icon-sm" variant="outline">
         <CopyIcon />
       </Button>
     </AttributeItem>
@@ -430,7 +430,7 @@ function CopyableAttributeCard() {
         ].map(([label, value]) => (
           <AttributeItem key={label} label={label} truncate>
             {value}
-            <Button aria-label={`Copy ${label}`} size="icon-xs" variant="outline">
+            <Button aria-label={`Copy ${label}`} size="icon-sm" variant="outline">
               <CopyIcon />
             </Button>
           </AttributeItem>

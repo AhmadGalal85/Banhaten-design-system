@@ -99,7 +99,7 @@ export function AvatarDemo() {
         <Button
           aria-label="Add member"
           className="size-[var(--bh-avatar-size-md)] rounded-[var(--bh-radius-full)] border-dashed"
-          size="icon-sm"
+          size="icon-md"
           type="button"
           variant="outline"
         >

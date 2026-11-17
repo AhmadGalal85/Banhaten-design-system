@@ -321,7 +321,7 @@ const ApprovalPlan = React.forwardRef<HTMLDivElement, ApprovalPlanProps>(
                 <Button
                   aria-label={labels.downloadPlan}
                   onClick={onDownload}
-                  size="icon-xs"
+                  size="icon-sm"
                   variant="ghost"
                 >
                   <DownloadIcon />
@@ -331,7 +331,7 @@ const ApprovalPlan = React.forwardRef<HTMLDivElement, ApprovalPlanProps>(
                 <Button
                   aria-label={labels.expandPlan}
                   onClick={onExpand}
-                  size="icon-xs"
+                  size="icon-sm"
                   variant="ghost"
                 >
                   <Maximize2Icon />

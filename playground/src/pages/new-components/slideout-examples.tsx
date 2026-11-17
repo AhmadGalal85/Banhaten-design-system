@@ -312,7 +312,7 @@ export function SlideoutPaymentDetailExample({ dir = "ltr" }: SlideoutSlotExampl
         <h3 className={cardTitleClassName}>{text.id}</h3>
         <div className="flex flex-wrap items-center justify-between gap-[var(--bh-space-md-8)]">
           <span className={bodyTextClassName}>45FWGERT54GSGY54WRE</span>
-          <Button size="sm" type="button" variant="outline">
+          <Button size="md" type="button" variant="outline">
             {text.copy}
           </Button>
         </div>
@@ -389,7 +389,7 @@ export function SlideoutPaymentFormExample({ dir = "ltr" }: SlideoutSlotExampleP
           </p>
           <p className={mutedTextClassName}>{text.date}</p>
         </div>
-        <Button size="sm" type="button" variant="outline">
+        <Button size="md" type="button" variant="outline">
           {text.export}
         </Button>
       </section>
@@ -518,7 +518,7 @@ function FileRow({ label, rtl }: { label: string; rtl: boolean }) {
     >
       <PaperclipIcon aria-hidden="true" className="shrink-0 text-[var(--bh-content-subtle)]" />
       <span className={`min-w-0 flex-1 truncate ${bodyTextClassName}`}>{label}</span>
-      <Button size="sm" type="button" variant="ghost">
+      <Button size="md" type="button" variant="ghost">
         {rtl ? "تنزيل" : "Download"}
       </Button>
     </div>

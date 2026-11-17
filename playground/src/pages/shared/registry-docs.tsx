@@ -412,7 +412,7 @@ function CopyPageButton({ markdownUrl }: { markdownUrl: string }) {
     <Button
       data-copy-page
       onClick={() => void copyPage()}
-      size="sm"
+      size="md"
       type="button"
       variant="outline"
     >

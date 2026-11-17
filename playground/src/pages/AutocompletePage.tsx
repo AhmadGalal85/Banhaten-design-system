@@ -170,13 +170,13 @@ const sizesCode = `<div className="grid gap-4 md:grid-cols-2">
     label="Owner"
     options={peopleOptions}
     placeholder="Search people"
-    size="lg"
+    size="md"
   />
   <Autocomplete
     label="Owner"
     options={peopleOptions}
     placeholder="Search people"
-    size="md"
+    size="sm"
   />
 </div>`
 
@@ -199,7 +199,7 @@ const statesCode = `<div className="grid gap-4 md:grid-cols-2">
 
 const stateMatrixCode = `{["default", "soft"].map((variant) => (
   <div key={variant}>
-    {["lg", "md"].map((size) => (
+    {["md", "sm"].map((size) => (
       <div key={size} className="grid gap-3 md:grid-cols-2">
         {["default", "filled", "error", "disabled"].map((state) => (
           <Autocomplete
@@ -337,7 +337,7 @@ function AutocompletePreview({
   direction,
   mode,
   open = false,
-  size = "lg",
+  size = "md",
   state = "default",
   variant = "default",
 }: {

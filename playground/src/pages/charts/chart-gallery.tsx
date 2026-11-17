@@ -16,7 +16,7 @@ export function ChartGallery({ family: providedFamily, idPrefix = "chart-example
     <div className="bh-chart-gallery">
       {!providedFamily && <div className="bh-chart-gallery__filters" role="group" aria-label="Chart family">
         {Object.entries(chartFamilyLabels).map(([id, label]) => (
-          <Button key={id} size="sm" variant={family === id ? "default" : "secondary"} aria-pressed={family === id} onClick={() => setFamily(id as ChartFamily)}>
+          <Button key={id} size="md" variant={family === id ? "default" : "secondary"} aria-pressed={family === id} onClick={() => setFamily(id as ChartFamily)}>
             {label}
           </Button>
         ))}
@@ -39,7 +39,7 @@ export function ChartBlockGallery({ family: providedFamily, idPrefix = "chart-bl
   const blocks = chartBlocks.filter(block => family === "all" || block.family === family)
   return (
     <div className="bh-chart-gallery">
-      {!providedFamily && <NativeSelect label="Block family" size="md" value={family} onChange={event => setFamily(event.target.value)} options={[
+      {!providedFamily && <NativeSelect label="Block family" size="sm" value={family} onChange={event => setFamily(event.target.value)} options={[
         { value: "all", label: "All 18 blocks" },
         ...Object.entries(chartFamilyLabels).filter(([id]) => !["composed", "radar"].includes(id)).map(([value, label]) => ({ value, label })),
       ]} />}

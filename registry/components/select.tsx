@@ -19,7 +19,7 @@ import {
 } from "./select-content"
 
 type ControlDensity = "compact" | "default" | "comfortable"
-type SelectSize = "lg" | "md" | "comfortable"
+type SelectSize = "sm" | "md" | "lg"
 type SelectVisualState = "default" | "filled" | "error" | "disabled"
 type SelectVariant = "default" | "soft"
 type SelectSelectionType = "default" | "checkbox"
@@ -44,10 +44,10 @@ const selectTrigger = cva(
     variants: {
       size: {
         // Same frame height as Input at each size (32 / 36 / 40); the padding centres the 20px value line.
-        comfortable:
-          "min-h-[var(--bh-select-trigger-height-comfortable)] py-[var(--bh-select-trigger-padding-y-comfortable)]",
-        lg: "min-h-[var(--bh-select-trigger-height-lg)] py-[var(--bh-select-trigger-padding-y-lg)]",
+        lg:
+          "min-h-[var(--bh-select-trigger-height-lg)] py-[var(--bh-select-trigger-padding-y-lg)]",
         md: "min-h-[var(--bh-select-trigger-height-md)] py-[var(--bh-select-trigger-padding-y-md)]",
+        sm: "min-h-[var(--bh-select-trigger-height-sm)] py-[var(--bh-select-trigger-padding-y-sm)]",
       },
       variant: {
         default:
@@ -80,7 +80,7 @@ const selectTrigger = cva(
       },
     ],
     defaultVariants: {
-      size: "lg",
+      size: "md",
       variant: "default",
       state: "default",
     },
@@ -1567,10 +1567,10 @@ function resolveSelectSize(
   density: ControlDensity | undefined,
   size: SelectSize | null | undefined
 ): SelectSize {
-  if (density === "compact") return "md"
-  if (density === "default") return "lg"
-  if (density === "comfortable") return "comfortable"
-  return size ?? "lg"
+  if (density === "compact") return "sm"
+  if (density === "default") return "md"
+  if (density === "comfortable") return "lg"
+  return size ?? "md"
 }
 
 type SelectCheckboxIndicatorProps = {

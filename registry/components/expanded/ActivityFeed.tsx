@@ -88,7 +88,7 @@ function ActionButton({ action }: { action: ActivityFeedAction }) {
         aria-label={action.ariaLabel}
         asChild
         className="ds-activity-feed-item__button"
-        size="sm"
+        size="md"
         variant={variant}
       >
         <a
@@ -116,7 +116,7 @@ function ActionButton({ action }: { action: ActivityFeedAction }) {
       className="ds-activity-feed-item__button"
       disabled={action.disabled}
       onClick={action.onClick}
-      size="sm"
+      size="md"
       type="button"
       variant={variant}
     >

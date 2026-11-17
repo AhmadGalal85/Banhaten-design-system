@@ -38,13 +38,13 @@ const sizesCode = `<div className="grid gap-5">
     defaultValue="design"
     label="Medium"
     options={workspaceOptions}
-    size="md"
+    size="sm"
   />
   <NativeSelect
     defaultValue="design"
     label="Large"
     options={workspaceOptions}
-    size="lg"
+    size="md"
   />
 </div>`
 
@@ -179,8 +179,8 @@ export function NativeSelectPage() {
             id: "size",
             label: "Size",
             values: [
+              { id: "sm", label: "sm" },
               { id: "md", label: "md" },
-              { id: "lg", label: "lg" },
             ],
           },
           {
@@ -207,7 +207,7 @@ export function NativeSelectPage() {
             aria-label="Department"
             defaultValue="design"
             options={workspaceOptions}
-            size={selection.size as "md" | "lg"}
+            size={selection.size as "sm" | "md"}
             state={selection.state as NativeSelectState}
             variant={selection.variant as "default" | "soft"}
           />
@@ -231,13 +231,13 @@ const nativeSelectAlternatives: DocAlternative[] = [
           defaultValue="design"
           label="Medium"
           options={workspaceOptions}
-          size="md"
+          size="sm"
         />
         <NativeSelect
           defaultValue="design"
           label="Large"
           options={workspaceOptions}
-          size="lg"
+          size="md"
         />
       </div>
     ),

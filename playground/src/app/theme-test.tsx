@@ -266,7 +266,7 @@ function CardButton({
   variant?: "default" | "outline" | "secondary" | "ghost"
 }) {
   return (
-    <Button className={cn("w-full", className)} size="sm" type="button" variant={variant}>
+    <Button className={cn("w-full", className)} size="md" type="button" variant={variant}>
       {children}
     </Button>
   )
@@ -287,7 +287,7 @@ function TinyButton({
         "h-7 rounded-[var(--bh-radius-full)] px-3 text-[length:var(--bh-text-body-xs-medium-font-size)]",
         className
       )}
-      size="xs"
+      size="sm"
       type="button"
       variant="outline"
       onClick={onClick}
@@ -712,7 +712,7 @@ function DistributeTrackCard() {
             Apple Music, and more.
           </p>
         </div>
-        <Button size="sm" type="button">Create Release</Button>
+        <Button size="md" type="button">Create Release</Button>
       </CardBody>
     </ThemeCard>
   )
@@ -853,7 +853,7 @@ function ExploreCatalogCard() {
             Check your ISRC codes, metadata, and visual assets before going live.
           </p>
         </div>
-        <Button size="sm" type="button">View Catalog</Button>
+        <Button size="md" type="button">View Catalog</Button>
       </CardBody>
     </ThemeCard>
   )
@@ -870,7 +870,7 @@ function MobileQrCard() {
         <p className="mt-2 text-xs leading-5 text-muted-foreground">
           Open the Ledger mobile app and scan this code to link your device.
         </p>
-        <Button className="mt-4 w-full" size="sm" type="button" variant="secondary">Got it</Button>
+        <Button className="mt-4 w-full" size="md" type="button" variant="secondary">Got it</Button>
       </CardBody>
     </ThemeCard>
   )
@@ -919,7 +919,7 @@ function PreferencesCard() {
           <SwitchRow label="Email Notifications" description="Monthly royalty reports and distribution updates" active />
           <div className="flex justify-between gap-2">
             <TinyButton>Reset</TinyButton>
-            <Button size="sm" type="button">Save Preferences</Button>
+            <Button size="md" type="button">Save Preferences</Button>
           </div>
         </div>
       </CardBody>
@@ -1078,7 +1078,7 @@ function CoverArtCard() {
         <div className="grid h-56 place-items-center rounded-[var(--bh-radius-xl-10)] border border-border bg-background">
           <ImageIcon className="size-8 text-muted-foreground/70" />
         </div>
-        <Button className="mt-4 w-full" size="sm" type="button" variant="secondary">Upload Artwork</Button>
+        <Button className="mt-4 w-full" size="md" type="button" variant="secondary">Upload Artwork</Button>
         <p className="mt-2 text-center text-[10px] leading-4 text-muted-foreground">
           Minimum 3000 x 3000px<br />JPEG or PNG only
         </p>
@@ -1098,7 +1098,7 @@ function ConnectBankCard() {
             Link your payout method to receive monthly royalty distributions automatically.
           </p>
         </div>
-        <Button size="sm" type="button">Set Up Payouts</Button>
+        <Button size="md" type="button">Set Up Payouts</Button>
       </CardBody>
     </ThemeCard>
   )
@@ -1173,7 +1173,7 @@ function SocialLinksCard() {
           ))}
           <div className="flex justify-end gap-2">
             <TinyButton>Discard</TinyButton>
-            <Button size="sm" type="button">Save Changes</Button>
+            <Button size="md" type="button">Save Changes</Button>
           </div>
         </div>
       </CardBody>
@@ -1305,7 +1305,7 @@ function SupportFaqCard() {
             </div>
           ))}
         </div>
-        <Button className="mt-4 w-full" size="sm" type="button" variant="outline">Contact Support</Button>
+        <Button className="mt-4 w-full" size="md" type="button" variant="outline">Contact Support</Button>
       </CardBody>
     </ThemeCard>
   )
@@ -1382,7 +1382,7 @@ function SyncingCard() {
             We are pulling in your latest transactions. This usually takes a few seconds.
           </p>
         </div>
-        <Button size="sm" type="button" variant="outline">Cancel</Button>
+        <Button size="md" type="button" variant="outline">Cancel</Button>
       </CardBody>
     </ThemeCard>
   )
@@ -1402,7 +1402,7 @@ function KitchenIslandCard() {
             <Button
               className="h-7 px-3 text-[length:var(--bh-text-body-xs-medium-font-size)]"
               key={item}
-              size="xs"
+              size="sm"
               type="button"
               variant="outline"
             >
@@ -1575,7 +1575,7 @@ function CodespacesCard() {
           <p className="mt-2 text-xs leading-5 text-muted-foreground">
             You do not have any codespaces with this repository checked out.
           </p>
-          <Button className="mt-4" size="sm" type="button">Create Codespace</Button>
+          <Button className="mt-4" size="md" type="button">Create Codespace</Button>
         </div>
         <p className="border-t border-border pt-4 text-[10px] leading-4 text-muted-foreground">
           Codespace usage for this repository is paid for by shadcn.
@@ -1614,8 +1614,8 @@ function InvoiceCard() {
           <div className="flex justify-between font-bold"><span>Total Due</span><span>$2,632</span></div>
         </div>
         <div className="mt-4 flex justify-between">
-          <Button size="sm" type="button" variant="outline">Download PDF</Button>
-          <Button size="sm" type="button">Pay Now</Button>
+          <Button size="md" type="button" variant="outline">Download PDF</Button>
+          <Button size="md" type="button">Pay Now</Button>
         </div>
       </CardBody>
     </ThemeCard>
@@ -1632,7 +1632,7 @@ function ObservatoryCard() {
           Switch to the improved way to explore your data, with natural language.
         </p>
         <div className="mt-4 flex items-center justify-between">
-          <Button size="sm" type="button">Create Query <PlusIcon className="size-4" /></Button>
+          <Button size="md" type="button">Create Query <PlusIcon className="size-4" /></Button>
           <Badge badgeStyle="light" color="amber">Warning</Badge>
         </div>
       </CardBody>
@@ -1661,8 +1661,8 @@ function ShippingAddressCard() {
             Save as default address
           </label>
           <div className="flex justify-between">
-            <Button size="sm" type="button" variant="outline">Cancel</Button>
-            <Button size="sm" type="button">Save Address</Button>
+            <Button size="md" type="button" variant="outline">Cancel</Button>
+            <Button size="md" type="button">Save Address</Button>
           </div>
         </div>
       </CardBody>
@@ -1684,8 +1684,8 @@ function EnvironmentVariablesCard() {
           ))}
         </div>
         <div className="mt-4 flex justify-between">
-          <Button size="sm" type="button" variant="outline">Edit</Button>
-          <Button size="sm" type="button">Deploy</Button>
+          <Button size="md" type="button" variant="outline">Edit</Button>
+          <Button size="md" type="button">Deploy</Button>
         </div>
       </CardBody>
     </ThemeCard>
@@ -1736,7 +1736,7 @@ function InviteTeamCard() {
               <SoftField>{role}<ChevronDownIcon className="size-4 text-muted-foreground" /></SoftField>
             </div>
           ))}
-          <Button size="sm" type="button" variant="outline">+ Add another</Button>
+          <Button size="md" type="button" variant="outline">+ Add another</Button>
         </div>
         <div className="my-4 border-t border-border" />
         <label className="grid gap-1.5 text-xs font-semibold">
@@ -1769,8 +1769,8 @@ function VercelAgentCard() {
           Pro teams get $100 in Vercel Agent trial credit for 2 weeks after activation.
         </div>
         <div className="mt-4 flex justify-end gap-2">
-          <Button size="sm" type="button" variant="outline">Cancel</Button>
-          <Button size="sm" type="button">Enable with $100 credits</Button>
+          <Button size="md" type="button" variant="outline">Cancel</Button>
+          <Button size="md" type="button">Enable with $100 credits</Button>
         </div>
       </CardBody>
     </ThemeCard>
@@ -1838,7 +1838,7 @@ function NoTeamCard() {
           <h2 className="text-sm font-semibold">No Team Members</h2>
           <p className="mt-2 text-xs leading-5 text-muted-foreground">Invite your team to collaborate on this project.</p>
         </div>
-        <Button size="sm" type="button">Invite Members</Button>
+        <Button size="md" type="button">Invite Members</Button>
       </CardBody>
     </ThemeCard>
   )
@@ -1860,8 +1860,8 @@ function ReportBugCard() {
             <div className="min-h-24 rounded-[var(--bh-control-default)] bg-muted/70 p-3 text-[11px] text-muted-foreground">1. Go to 2. Click on 3. Observe...</div>
           </label>
           <div className="flex justify-end gap-2">
-            <Button size="sm" type="button" variant="outline">Attach File</Button>
-            <Button size="sm" type="button">Submit Bug</Button>
+            <Button size="md" type="button" variant="outline">Attach File</Button>
+            <Button size="md" type="button">Submit Bug</Button>
           </div>
         </div>
       </CardBody>
@@ -1901,7 +1901,7 @@ function TopicFeedbackCard() {
             Your feedback helps us improve...
           </div>
         </label>
-        <Button className="mt-4" size="sm" type="button">Submit</Button>
+        <Button className="mt-4" size="md" type="button">Submit</Button>
       </CardBody>
     </ThemeCard>
   )
@@ -1973,7 +1973,7 @@ function ProfileCard() {
           <p className="text-[11px] leading-5 text-muted-foreground">
             You can @mention other users and organizations to link to them.
           </p>
-          <Button className="w-fit" size="sm" type="button">Save Profile</Button>
+          <Button className="w-fit" size="md" type="button">Save Profile</Button>
         </div>
       </CardBody>
     </ThemeCard>
@@ -2015,7 +2015,7 @@ function FileUploadCard() {
             <h2 className="mt-4 text-base font-semibold leading-6">Upload files</h2>
             <p className="mt-2 text-xs text-muted-foreground">PNG, JPG, PDF up to 10MB</p>
           </div>
-          <Button size="sm" type="button">Browse Files</Button>
+          <Button size="md" type="button">Browse Files</Button>
         </div>
       </CardBody>
     </ThemeCard>
@@ -2097,7 +2097,7 @@ function AlertedCard() {
         <p className="text-xs leading-5 text-muted-foreground">
           Automatically monitor your projects for anomalies and get notified.
         </p>
-        <Button size="sm" type="button">Upgrade to Observability Plus</Button>
+        <Button size="md" type="button">Upgrade to Observability Plus</Button>
       </CardBody>
     </ThemeCard>
   )
@@ -2149,7 +2149,7 @@ function ContributionsActivityCard() {
             </span>
           </span>
         </label>
-        <Button className="mt-5" size="sm" type="button">Save Changes</Button>
+        <Button className="mt-5" size="md" type="button">Save Changes</Button>
       </CardBody>
     </ThemeCard>
   )
@@ -2167,7 +2167,7 @@ function NotFoundCard() {
           <SearchIcon className="size-4" />
           Try searching for /
         </SoftField>
-        <Button size="sm" type="button" variant="ghost">Go to homepage</Button>
+        <Button size="md" type="button" variant="ghost">Go to homepage</Button>
       </CardBody>
     </ThemeCard>
   )

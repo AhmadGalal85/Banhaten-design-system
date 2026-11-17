@@ -135,7 +135,7 @@ export function NavigatorView({
             value={context.mode}
           />
 
-          <Button disabled={running || visibleScenarios.length === 0} size="sm" type="button" onClick={runSweep}>
+          <Button disabled={running || visibleScenarios.length === 0} size="md" type="button" onClick={runSweep}>
             <PlayIcon className={running ? "animate-pulse" : undefined} data-icon="inline-start" />
             {running ? "Running…" : "Run visual sweep"}
           </Button>
@@ -196,7 +196,7 @@ export function NavigatorView({
                 </p>
               </div>
               {search || category !== "All" ? (
-                <Button size="xs" type="button" variant="ghost" onClick={() => { setSearch(""); setCategory("All") }}>
+                <Button size="sm" type="button" variant="ghost" onClick={() => { setSearch(""); setCategory("All") }}>
                   Clear filters
                 </Button>
               ) : null}
@@ -225,7 +225,7 @@ export function NavigatorView({
                   <SearchIcon className="mx-auto size-8 text-muted-foreground" />
                   <h3 className="mt-3 text-sm font-semibold">No matching scenarios</h3>
                   <p className="mt-1 text-xs text-muted-foreground">Try another component name or reset the category.</p>
-                  <Button className="mt-4" size="sm" type="button" variant="outline" onClick={() => { setSearch(""); setCategory("All") }}>Reset filters</Button>
+                  <Button className="mt-4" size="md" type="button" variant="outline" onClick={() => { setSearch(""); setCategory("All") }}>Reset filters</Button>
                 </div>
               </div>
             )}
@@ -291,7 +291,7 @@ function ScenarioCard({
             {scenario.componentCount} components · {scenario.tags.slice(0, 2).join(" + ")}
           </p>
         </div>
-        <Button aria-label={`Inspect ${scenario.name}`} size="icon-xs" type="button" variant="ghost" onClick={() => onInspect(scenario.id)}>
+        <Button aria-label={`Inspect ${scenario.name}`} size="icon-sm" type="button" variant="ghost" onClick={() => onInspect(scenario.id)}>
           <ChevronRightIcon className="transition-transform group-hover:translate-x-0.5 rtl:rotate-180" />
         </Button>
       </div>

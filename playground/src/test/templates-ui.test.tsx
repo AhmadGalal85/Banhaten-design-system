@@ -34,7 +34,7 @@ describe("template browsing experience", () => {
     )
   })
 
-  it("uses the large design-system default for template fields", () => {
+  it("uses the md (36px) design-system default for template fields", () => {
     for (const template of templates) {
       const { container, unmount } = render(
         <TemplateDetailPage template={template} />
@@ -44,7 +44,7 @@ describe("template browsing experience", () => {
       )
 
       for (const field of fields) {
-        expect(field).toHaveAttribute("data-size", "lg")
+        expect(field).toHaveAttribute("data-size", "md")
       }
       unmount()
     }

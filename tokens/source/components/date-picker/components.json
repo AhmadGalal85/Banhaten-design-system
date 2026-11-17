@@ -31,7 +31,7 @@
     },
     "--bh-date-list-item-height": {
       "type": "alias",
-      "value": "var(--bh-button-sm-height)"
+      "value": "var(--bh-button-md-height)"
     },
     "--bh-date-month-year-item-height": {
       "type": "alias",
@@ -51,7 +51,7 @@
     },
     "--bh-date-nav-button-size": {
       "type": "alias",
-      "value": "var(--bh-button-xs-height)"
+      "value": "var(--bh-button-sm-height)"
     },
     "--bh-date-nav-icon-size": {
       "type": "alias",
@@ -95,7 +95,7 @@
     },
     "--bh-date-title-height": {
       "type": "alias",
-      "value": "var(--bh-button-sm-height)"
+      "value": "var(--bh-button-md-height)"
     },
     "--bh-date-today-color": {
       "type": "alias",
@@ -111,7 +111,7 @@
     },
     "--bh-date-trigger-height": {
       "type": "alias",
-      "value": "var(--bh-button-md-height)"
+      "value": "var(--bh-button-lg-height)"
     },
     "--bh-date-trigger-icon-size": {
       "type": "alias",

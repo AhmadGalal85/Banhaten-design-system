@@ -363,7 +363,7 @@ const AgentInput = React.forwardRef<HTMLDivElement, AgentInputProps>(
                     void enhancement.run()
                   }}
                   ref={pill.ref}
-                  size="xs"
+                  size="sm"
                   variant="soft"
                 >
                   {enhancement.phase === "enhanced" ? labels.revert : labels.enhance}
@@ -374,7 +374,7 @@ const AgentInput = React.forwardRef<HTMLDivElement, AgentInputProps>(
                 data-slot="agent-input-send"
                 disabled={!sendActive}
                 onClick={send}
-                size="icon-xs"
+                size="icon-sm"
                 variant={sendActive ? "default" : "soft"}
               >
                 <ArrowUpIcon />
@@ -397,7 +397,7 @@ function hasContent(node: React.ReactNode): boolean {
 }
 
 type AgentInputNoticeProps = React.ComponentProps<"div"> & {
-  /** Trailing control, such as a `Button size="xs"` or an `AgentInputNoticeLink`. */
+  /** Trailing control, such as a `Button size="sm"` or an `AgentInputNoticeLink`. */
   action?: React.ReactNode
   /** Accessible name of the dismiss button. */
   dismissLabel?: string
@@ -432,7 +432,7 @@ const AgentInputNotice = React.forwardRef<HTMLDivElement, AgentInputNoticeProps>
             aria-label={dismissLabel}
             data-slot="agent-input-notice-dismiss"
             onClick={onDismiss}
-            size="icon-xs"
+            size="icon-sm"
             type="button"
             variant="ghost"
           >

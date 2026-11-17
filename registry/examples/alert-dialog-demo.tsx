@@ -17,7 +17,7 @@ export function AlertDialogDemo() {
   return (
     <AlertDialog>
       <AlertDialogTrigger asChild>
-        <Button size="sm" variant="danger">
+        <Button size="md" variant="danger">
           Delete project
         </Button>
       </AlertDialogTrigger>

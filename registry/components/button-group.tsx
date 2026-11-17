@@ -4,7 +4,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@/lib/utils"
 
-type ButtonGroupSize = "md" | "sm" | "xs"
+type ButtonGroupSize = "lg" | "md" | "sm"
 type ButtonGroupMode = "default" | "iconOnly"
 type ButtonGroupItemWidth = "fixed" | "content"
 type ControlDensity = "compact" | "default" | "comfortable"
@@ -19,7 +19,7 @@ type ButtonGroupContextValue = {
 
 const buttonGroupContext = React.createContext<ButtonGroupContextValue>({
   itemWidth: "content",
-  size: "md",
+  size: "lg",
   mode: "default",
 })
 
@@ -36,13 +36,13 @@ const buttonGroupVariants = cva(
   {
     variants: {
       size: {
+        lg: "h-[var(--bh-button-group-lg-height)]",
         md: "h-[var(--bh-button-group-md-height)]",
         sm: "h-[var(--bh-button-group-sm-height)]",
-        xs: "h-[var(--bh-button-group-xs-height)]",
       },
     },
     defaultVariants: {
-      size: "md",
+      size: "lg",
     },
   }
 )
@@ -52,9 +52,9 @@ const buttonGroupItemVariants = cva(
   {
     variants: {
       size: {
-        md: "h-[var(--bh-button-group-md-height)] gap-[var(--bh-button-group-md-gap)]",
+        lg: "h-[var(--bh-button-group-lg-height)] gap-[var(--bh-button-group-lg-gap)]",
+        md: "h-[var(--bh-button-group-md-height)] text-[length:var(--bh-text-button-sm-font-size)] leading-[var(--bh-text-button-sm-line-height)] tracking-[var(--bh-text-button-sm-letter-spacing)] gap-[var(--bh-button-group-md-gap)]",
         sm: "h-[var(--bh-button-group-sm-height)] text-[length:var(--bh-text-button-sm-font-size)] leading-[var(--bh-text-button-sm-line-height)] tracking-[var(--bh-text-button-sm-letter-spacing)] gap-[var(--bh-button-group-sm-gap)]",
-        xs: "h-[var(--bh-button-group-xs-height)] text-[length:var(--bh-text-button-sm-font-size)] leading-[var(--bh-text-button-sm-line-height)] tracking-[var(--bh-text-button-sm-letter-spacing)] gap-[var(--bh-button-group-xs-gap)]",
       },
       mode: {
         default: "",
@@ -66,6 +66,13 @@ const buttonGroupItemVariants = cva(
       },
     },
     compoundVariants: [
+      {
+        size: "lg",
+        mode: "default",
+        itemWidth: "fixed",
+        class:
+          "w-[var(--bh-button-group-lg-item-width)] px-[var(--bh-button-group-lg-padding-x)] rtl:w-[var(--bh-button-group-lg-item-rtl-width)]",
+      },
       {
         size: "md",
         mode: "default",
@@ -81,11 +88,10 @@ const buttonGroupItemVariants = cva(
           "w-[var(--bh-button-group-sm-item-width)] px-[var(--bh-button-group-sm-padding-x)] rtl:w-[var(--bh-button-group-sm-item-rtl-width)]",
       },
       {
-        size: "xs",
+        size: "lg",
         mode: "default",
-        itemWidth: "fixed",
-        class:
-          "w-[var(--bh-button-group-xs-item-width)] px-[var(--bh-button-group-xs-padding-x)] rtl:w-[var(--bh-button-group-xs-item-rtl-width)]",
+        itemWidth: "content",
+        class: "w-auto px-[var(--bh-button-group-lg-padding-x)]",
       },
       {
         size: "md",
@@ -100,10 +106,10 @@ const buttonGroupItemVariants = cva(
         class: "w-auto px-[var(--bh-button-group-sm-padding-x)]",
       },
       {
-        size: "xs",
-        mode: "default",
-        itemWidth: "content",
-        class: "w-auto px-[var(--bh-button-group-xs-padding-x)]",
+        size: "lg",
+        mode: "iconOnly",
+        class:
+          "w-[var(--bh-button-group-lg-height)] px-[var(--bh-button-group-lg-icon-padding-x)]",
       },
       {
         size: "md",
@@ -117,15 +123,9 @@ const buttonGroupItemVariants = cva(
         class:
           "w-[var(--bh-button-group-sm-height)] px-[var(--bh-button-group-sm-icon-padding-x)]",
       },
-      {
-        size: "xs",
-        mode: "iconOnly",
-        class:
-          "w-[var(--bh-button-group-xs-height)] px-[var(--bh-button-group-xs-icon-padding-x)]",
-      },
     ],
     defaultVariants: {
-      size: "md",
+      size: "lg",
       mode: "default",
       itemWidth: "content",
     },
@@ -137,9 +137,9 @@ const buttonGroupLabelVariants = cva(
   {
     variants: {
       size: {
+        lg: "h-[var(--bh-button-group-lg-height)]",
         md: "h-[var(--bh-button-group-md-height)]",
         sm: "h-[var(--bh-button-group-sm-height)]",
-        xs: "h-[var(--bh-button-group-xs-height)]",
       },
       itemWidth: {
         fixed: "",
@@ -147,6 +147,11 @@ const buttonGroupLabelVariants = cva(
       },
     },
     compoundVariants: [
+      {
+        size: "lg",
+        itemWidth: "fixed",
+        class: "w-[var(--bh-button-group-lg-item-width)] px-[var(--bh-button-group-lg-padding-x)] rtl:w-[var(--bh-button-group-lg-item-rtl-width)]",
+      },
       {
         size: "md",
         itemWidth: "fixed",
@@ -158,9 +163,9 @@ const buttonGroupLabelVariants = cva(
         class: "w-[var(--bh-button-group-sm-item-width)] px-[var(--bh-button-group-sm-padding-x)] rtl:w-[var(--bh-button-group-sm-item-rtl-width)]",
       },
       {
-        size: "xs",
-        itemWidth: "fixed",
-        class: "w-[var(--bh-button-group-xs-item-width)] px-[var(--bh-button-group-xs-padding-x)] rtl:w-[var(--bh-button-group-xs-item-rtl-width)]",
+        size: "lg",
+        itemWidth: "content",
+        class: "w-auto px-[var(--bh-button-group-lg-padding-x)]",
       },
       {
         size: "md",
@@ -172,15 +177,10 @@ const buttonGroupLabelVariants = cva(
         itemWidth: "content",
         class: "w-auto px-[var(--bh-button-group-sm-padding-x)]",
       },
-      {
-        size: "xs",
-        itemWidth: "content",
-        class: "w-auto px-[var(--bh-button-group-xs-padding-x)]",
-      },
     ],
     defaultVariants: {
       itemWidth: "content",
-      size: "sm",
+      size: "md",
     },
   }
 )
@@ -381,10 +381,10 @@ function resolveButtonGroupSize(
   density: ControlDensity | undefined,
   size: ButtonGroupSize | null | undefined
 ): ButtonGroupSize {
-  if (density === "compact") return "xs"
-  if (density === "default") return "sm"
-  if (density === "comfortable") return "md"
-  return size ?? "md"
+  if (density === "compact") return "sm"
+  if (density === "default") return "md"
+  if (density === "comfortable") return "lg"
+  return size ?? "lg"
 }
 
 type ToggleGroupProps = Omit<ButtonGroupProps, "onChange"> & {

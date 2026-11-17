@@ -21,7 +21,7 @@ export function RollingCountDemo() {
         <Button
           disabled={done === 0}
           onClick={() => setDone((value) => Math.max(0, value - 1))}
-          size="sm"
+          size="md"
           variant="soft"
         >
           Undo
@@ -29,7 +29,7 @@ export function RollingCountDemo() {
         <Button
           disabled={done === total}
           onClick={() => setDone((value) => Math.min(total, value + 1))}
-          size="sm"
+          size="md"
         >
           Complete a task
         </Button>

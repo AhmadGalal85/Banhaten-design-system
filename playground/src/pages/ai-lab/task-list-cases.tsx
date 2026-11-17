@@ -65,7 +65,7 @@ export function TaskListCases() {
           <Button
             disabled={current >= total}
             onClick={() => setCurrent((value) => value + 1)}
-            size="sm"
+            size="md"
             variant="soft"
           >
             Advance
@@ -73,22 +73,22 @@ export function TaskListCases() {
           <Button
             disabled={current < 0}
             onClick={() => setCurrent((value) => value - 1)}
-            size="sm"
+            size="md"
             variant="soft"
           >
             Back
           </Button>
-          <Button onClick={() => setCurrent(-1)} size="sm" variant="soft">
+          <Button onClick={() => setCurrent(-1)} size="md" variant="soft">
             Reset
           </Button>
           <Button
             onClick={() => setTotal((value) => (value === 5 ? 11 : 5))}
-            size="sm"
+            size="md"
             variant="soft"
           >
             Items: {total}
           </Button>
-          <Button onClick={() => setOpen((value) => !value)} size="sm" variant="soft">
+          <Button onClick={() => setOpen((value) => !value)} size="md" variant="soft">
             {open ? "Collapse" : "Expand"} externally
           </Button>
         </div>
@@ -104,10 +104,10 @@ export function TaskListCases() {
           <RollingCount value={String(rollValue)} />
         </p>
         <div className="mt-4 flex gap-2">
-          <Button onClick={() => setRollValue((value) => value - 1)} size="sm" variant="soft">
+          <Button onClick={() => setRollValue((value) => value - 1)} size="md" variant="soft">
             −1
           </Button>
-          <Button onClick={() => setRollValue((value) => value + 1)} size="sm" variant="soft">
+          <Button onClick={() => setRollValue((value) => value + 1)} size="md" variant="soft">
             +1
           </Button>
         </div>

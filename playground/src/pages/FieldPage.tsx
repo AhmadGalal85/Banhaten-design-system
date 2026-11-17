@@ -133,7 +133,7 @@ const groupCode = `<FieldSet className="w-full max-w-md">
       <FieldError>Workspace name is already taken.</FieldError>
     </Field>
 
-    <Button className="justify-self-start" size="sm">
+    <Button className="justify-self-start" size="md">
       Save details
     </Button>
   </FieldGroup>
@@ -159,7 +159,7 @@ const rtlCode = `<div dir="rtl" className="w-full max-w-md">
         <FieldError>هذا الاسم مستخدم بالفعل.</FieldError>
       </Field>
 
-      <Button className="justify-self-start" size="sm">
+      <Button className="justify-self-start" size="md">
         حفظ التفاصيل
       </Button>
     </FieldGroup>
@@ -391,7 +391,7 @@ const fieldAlternatives: DocAlternative[] = [
             <FieldError>Workspace name is already taken.</FieldError>
           </Field>
 
-          <Button className="justify-self-start" size="sm">
+          <Button className="justify-self-start" size="md">
             Save details
           </Button>
         </FieldGroup>
@@ -427,7 +427,7 @@ const fieldAlternatives: DocAlternative[] = [
               <FieldError>هذا الاسم مستخدم بالفعل.</FieldError>
             </Field>
 
-            <Button className="justify-self-start" size="sm">
+            <Button className="justify-self-start" size="md">
               حفظ التفاصيل
             </Button>
           </FieldGroup>

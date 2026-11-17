@@ -78,7 +78,7 @@ The implementation covers the Alert matrix from Figma:
 - Expanded titles align to the block-start edge of the status icon.
 - Expandable content uses `12px` between icon, copy, close, and action rows.
 - The description-to-actions gap remains exactly `12px` as copy wraps.
-- Expanded action rows retain `20px` of block-end padding.
+- Expanded action rows retain `14px` of block-end padding.
 - Action links are text-height only (`24px`), with no button border, as the library Link Button.
 - Expanded height grows with title and description content; direction does not select a height.
 - Titles use `15px / 24px` medium text.
@@ -92,7 +92,7 @@ The component consumes Banhaten semantic tokens and component aliases. Do not ha
 - Borders: `--bh-border-danger-subtle`, `--bh-border-success-subtle`, `--bh-border-warning-subtle`, `--bh-border-info-subtle`, `--bh-border-subtle`, `--bh-border-default`
 - Content: `--bh-content-danger-strong`, `--bh-content-success-strong`, `--bh-content-warning-strong`, `--bh-content-brand-strong` for titles and descriptions; `--bh-content-danger-default`, `--bh-content-success-default`, `--bh-content-warning-default`, `--bh-content-brand-default` for icons; `--bh-content-default`
 - Shape: `--bh-radius-lg-8`, `--bh-radius-xl-10`, `--bh-radius-full`
-- Space: `--bh-space-md-8`, `--bh-space-xl-12`, `--bh-space-3xl-16`, `--bh-space-4xl-20`
+- Space: `--bh-space-xs-4`, `--bh-space-md-8`, `--bh-space-xl-12`, `--bh-space-2xl-14`, `--bh-space-3xl-16`, `--bh-space-4xl-20`
 
 <!-- accessibility-status:start -->
 ## Accessibility status

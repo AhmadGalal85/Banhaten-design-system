@@ -220,13 +220,13 @@ export function InspectorView({
               <span className="w-10 text-center text-[9px] font-medium tabular-nums">{zoom}%</span>
               <button aria-label="Zoom in" className="grid size-7 place-items-center text-muted-foreground hover:text-foreground" type="button" onClick={() => setZoom((current) => Math.min(120, current + 8))}><PlusIcon className="size-3" /></button>
             </div>
-            <Button aria-label="Toggle split comparison" aria-pressed={split} size="icon-xs" type="button" variant={split ? "soft" : "ghost"} onClick={() => setSplit((current) => !current)}>
+            <Button aria-label="Toggle split comparison" aria-pressed={split} size="icon-sm" type="button" variant={split ? "soft" : "ghost"} onClick={() => setSplit((current) => !current)}>
               <SplitSquareVerticalIcon />
             </Button>
-            <Button aria-label="Reset preview" size="icon-xs" type="button" variant="ghost" onClick={() => { setContext(defaultLabContext); setVisualState("default"); setZoom(100); setSplit(false) }}>
+            <Button aria-label="Reset preview" size="icon-sm" type="button" variant="ghost" onClick={() => { setContext(defaultLabContext); setVisualState("default"); setZoom(100); setSplit(false) }}>
               <RotateCcwIcon />
             </Button>
-            <Button aria-label={inspectorOpen ? "Hide inspector" : "Show inspector"} size="icon-xs" type="button" variant={inspectorOpen ? "soft" : "ghost"} onClick={() => setInspectorOpen((current) => !current)}>
+            <Button aria-label={inspectorOpen ? "Hide inspector" : "Show inspector"} size="icon-sm" type="button" variant={inspectorOpen ? "soft" : "ghost"} onClick={() => setInspectorOpen((current) => !current)}>
               <PanelRightCloseIcon />
             </Button>
           </div>
@@ -391,12 +391,12 @@ export function InspectorView({
             <section aria-labelledby="inspector-baseline">
               <h3 id="inspector-baseline" className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">Baseline</h3>
               <p className="mt-2 text-[10px] leading-4 text-muted-foreground">{captureStatus}</p>
-              <Button className="mt-3 w-full" size="sm" type="button" onClick={captureBaseline}>
+              <Button className="mt-3 w-full" size="md" type="button" onClick={captureBaseline}>
                 <FrameIcon data-icon="inline-start" />Capture baseline
               </Button>
               <div className="mt-2 grid grid-cols-2 gap-2">
-                <Button size="xs" type="button" variant="outline"><CopyIcon data-icon="inline-start" />Copy link</Button>
-                <Button size="xs" type="button" variant="outline"><MessageSquareIcon data-icon="inline-start" />Comment</Button>
+                <Button size="sm" type="button" variant="outline"><CopyIcon data-icon="inline-start" />Copy link</Button>
+                <Button size="sm" type="button" variant="outline"><MessageSquareIcon data-icon="inline-start" />Comment</Button>
               </div>
             </section>
           </div>
@@ -444,7 +444,7 @@ function PreviewCanvas({
             <ScenarioPreview density={context.density} scenario={scenario} size="canvas" state={state} />
           </ScopeFrame>
         </div>
-        <Button aria-label="Open preview fullscreen" className="absolute end-2 top-2" size="icon-xs" type="button" variant="white"><FullscreenIcon /></Button>
+        <Button aria-label="Open preview fullscreen" className="absolute end-2 top-2" size="icon-sm" type="button" variant="white"><FullscreenIcon /></Button>
       </div>
     </div>
   )

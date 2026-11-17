@@ -29,7 +29,7 @@ export function ThinkingCases() {
             </ShimmerText>
           </p>
           <div>
-            <Button onClick={() => setDone((value) => !value)} size="sm" variant="soft">
+            <Button onClick={() => setDone((value) => !value)} size="md" variant="soft">
               {`Status: ${status}`}
             </Button>
           </div>

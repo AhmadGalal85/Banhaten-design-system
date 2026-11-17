@@ -182,7 +182,7 @@
   "defaults": {
     "densities": "default",
     "variants": "default",
-    "sizes": "lg",
+    "sizes": "md",
     "states": "default",
     "itemTypes": "default",
     "selectionTypes": "default",
@@ -198,9 +198,9 @@
     "soft"
   ],
   "sizes": [
-    "lg",
+    "sm",
     "md",
-    "comfortable"
+    "lg"
   ],
   "states": [
     "default",
@@ -438,14 +438,14 @@
     "--bh-select-trigger-border-error",
     "--bh-select-trigger-border-focus",
     "--bh-select-trigger-gap",
-    "--bh-select-trigger-height-comfortable",
     "--bh-select-trigger-height-lg",
     "--bh-select-trigger-height-md",
+    "--bh-select-trigger-height-sm",
     "--bh-select-trigger-icon-color",
     "--bh-select-trigger-padding-x",
-    "--bh-select-trigger-padding-y-comfortable",
     "--bh-select-trigger-padding-y-lg",
     "--bh-select-trigger-padding-y-md",
+    "--bh-select-trigger-padding-y-sm",
     "--bh-select-trigger-radius",
     "--bh-select-value-padding-inline",
     "--bh-select-width",

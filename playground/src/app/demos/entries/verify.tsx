@@ -68,14 +68,14 @@ export function Demo({ direction }: { direction: DemoDirection }) {
         <Button
           disabled={code.length < 6}
           onClick={() => setVerified(true)}
-          size="lg"
+          size="xl"
         >
           {verified ? <CheckIcon data-icon="inline-start" /> : null}
           {verified ? text.verified : text.verify}
         </Button>
         <div className="flex flex-wrap items-center justify-center gap-x-[var(--bh-space-md-8)] text-muted-foreground">
           <span>{text.resendIn}</span>
-          <Button disabled size="sm" variant="link">
+          <Button disabled size="md" variant="link">
             {text.resend}
           </Button>
         </div>

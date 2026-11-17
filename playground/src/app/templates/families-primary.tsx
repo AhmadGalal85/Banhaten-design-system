@@ -92,7 +92,7 @@ export function AuthenticationFamily({ template }: FamilyProps) {
               <Badge badgeStyle="light" color="neutral" key={item}>{item}</Badge>
             ))}
           </div>
-          <Button size="sm">{action}</Button>
+          <Button size="md">{action}</Button>
         </CardSurface>
       </div>
     )
@@ -118,8 +118,8 @@ export function AuthenticationFamily({ template }: FamilyProps) {
           </span>
         </div>
         <InputOTP defaultValue="482159" label={items[0]} state="filled" />
-        <Tabs fullWidth items={[...items]} size="sm" variant="segment" />
-        <Button size="sm">{action}</Button>
+        <Tabs fullWidth items={[...items]} size="md" variant="segment" />
+        <Button size="md">{action}</Button>
       </CardSurface>
     )
   }
@@ -265,7 +265,7 @@ export function FinanceFamily({ template }: FamilyProps) {
         </CardSurface>
         <div className="grid gap-[var(--bh-space-xl-12)]">
           <ToggleList items={items} />
-          <Button size="sm">{action}</Button>
+          <Button size="md">{action}</Button>
         </div>
       </div>
     )
@@ -279,7 +279,7 @@ export function FinanceFamily({ template }: FamilyProps) {
           <strong className="bh-template-display">{primaryValue}</strong>
           <Badge badgeStyle="light" color="green">{secondaryValue}</Badge>
           <Progress label={items[0]} size="lg" value={72} />
-          <Button size="sm">{action}</Button>
+          <Button size="md">{action}</Button>
         </CardSurface>
         <TemplateProgressList items={items.slice(1)} values={[64, 88]} />
       </div>
@@ -297,8 +297,8 @@ export function FinanceFamily({ template }: FamilyProps) {
           <Badge badgeStyle="light" color="green">{secondaryValue}</Badge>
         </div>
         <div className="flex gap-[var(--bh-space-md-8)]">
-          <Button size="sm">{action}</Button>
-          <Button aria-label="Exchange currencies" size="icon-sm" variant="soft">
+          <Button size="md">{action}</Button>
+          <Button aria-label="Exchange currencies" size="icon-md" variant="soft">
             <ArrowDownUpIcon aria-hidden="true" />
           </Button>
         </div>
@@ -329,7 +329,7 @@ export function CommerceFamily({ template }: FamilyProps) {
               <Badge badgeStyle={index === 0 ? "solid" : "outline"} color="neutral" key={item}>{item}</Badge>
             ))}
           </div>
-          <Button size="sm"><ShoppingBagIcon aria-hidden="true" />{action}</Button>
+          <Button size="md"><ShoppingBagIcon aria-hidden="true" />{action}</Button>
         </CardSurface>
       </div>
     )
@@ -340,7 +340,7 @@ export function CommerceFamily({ template }: FamilyProps) {
       <div className="grid gap-[var(--bh-space-xl-12)]">
         <div className="flex flex-wrap items-center justify-start gap-[var(--bh-space-md-8)]">
           <SearchField label="Search products" />
-          <Button size="sm">{action}</Button>
+          <Button size="md">{action}</Button>
         </div>
         <TemplateList activeIndex={1} items={items} />
       </div>
@@ -356,7 +356,7 @@ export function CommerceFamily({ template }: FamilyProps) {
           <strong className="bh-template-display">{primaryValue}</strong>
           <Badge badgeStyle="light" color="green">{secondaryValue}</Badge>
           <Divider />
-          <Button size="sm">{action}</Button>
+          <Button size="md">{action}</Button>
         </CardSurface>
       </div>
     )
@@ -407,7 +407,7 @@ export function DataFamily({ template }: FamilyProps) {
     return (
       <div className="grid gap-[var(--bh-space-xl-12)]">
         <ActionPanel action={action} description={secondaryValue} title={primaryValue} />
-        <Tabs fullWidth items={[...items]} size="sm" variant="underline" />
+        <Tabs fullWidth items={[...items]} size="md" variant="underline" />
         <TemplateList activeIndex={0} items={["Owner · Ahmed", "Region · Qalyubia", "Plan · Enterprise"]} />
       </div>
     )
@@ -424,7 +424,7 @@ export function DataFamily({ template }: FamilyProps) {
           <FileSpreadsheetIcon aria-hidden="true" className="size-[var(--bh-space-7xl-40)] text-[var(--bh-content-brand-default)]" />
           <strong className="bh-template-display">{primaryValue}</strong>
           <Badge badgeStyle="light" color="amber">{secondaryValue}</Badge>
-          <Button size="sm">{action}</Button>
+          <Button size="md">{action}</Button>
         </CardSurface>
       </div>
     )
@@ -435,7 +435,7 @@ export function DataFamily({ template }: FamilyProps) {
       <div className="grid gap-[var(--bh-space-xl-12)]">
         <Alert description={secondaryValue} status="warning" title={primaryValue} />
         <TemplateProgressList items={items} values={[100, 100, 82]} />
-        <Button className="justify-self-start" size="sm">{action}</Button>
+        <Button className="justify-self-start" size="md">{action}</Button>
       </div>
     )
   }
@@ -448,7 +448,7 @@ export function DataFamily({ template }: FamilyProps) {
           <Badge badgeStyle="light" color="blue">{secondaryValue}</Badge>
         </div>
         <TemplateList activeIndex={1} items={items} withAvatars />
-        <Button className="justify-self-start" size="sm" variant="soft">{action}</Button>
+        <Button className="justify-self-start" size="md" variant="soft">{action}</Button>
       </div>
     )
   }
@@ -460,7 +460,7 @@ export function DataFamily({ template }: FamilyProps) {
           <SparklesIcon aria-hidden="true" className="size-[var(--bh-space-7xl-40)] text-[var(--bh-content-brand-default)]" />
           <strong className="bh-template-display">{primaryValue}</strong>
           <Badge badgeStyle="light" color="amber">{secondaryValue}</Badge>
-          <Button size="sm">{action}</Button>
+          <Button size="md">{action}</Button>
         </CardSurface>
         <TemplateList activeIndex={0} items={items} numbered />
       </div>
@@ -471,7 +471,7 @@ export function DataFamily({ template }: FamilyProps) {
     <div className="grid gap-[var(--bh-space-xl-12)]">
       <div className="flex flex-wrap items-center justify-start gap-[var(--bh-space-md-8)]">
         <SearchField label="Search records" />
-        <Button size="sm">{action}</Button>
+        <Button size="md">{action}</Button>
       </div>
       <div className="bh-template-metric-grid">
         <MetricCard label={items[0]} value={primaryValue} />

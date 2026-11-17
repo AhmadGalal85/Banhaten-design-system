@@ -23,7 +23,7 @@ export function ButtonGroupDemo() {
         ))}
       </ButtonGroup>
 
-      <ButtonGroup aria-label="Small icon button group" size="sm" mode="iconOnly">
+      <ButtonGroup aria-label="Small icon button group" size="md" mode="iconOnly">
         {Array.from({ length: 3 }).map((_, index) => (
           <ButtonGroupItem key={index} aria-label={`Action ${index + 1}`}>
             <PlusIcon />
@@ -32,7 +32,7 @@ export function ButtonGroupDemo() {
       </ButtonGroup>
 
       <div dir="rtl">
-        <ButtonGroup aria-label="Arabic button group" size="xs">
+        <ButtonGroup aria-label="Arabic button group" size="sm">
           {["يوم", "أسبوع", "شهر"].map((label, index) => (
             <ButtonGroupItem key={label} disabled={index === 2}>
               <PlusIcon data-icon="inline-start" />

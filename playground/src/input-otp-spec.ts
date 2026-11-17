@@ -1,6 +1,6 @@
 import { inputTokenNames } from "./input-spec"
 
-export type InputOtpSize = "lg" | "md"
+export type InputOtpSize = "md" | "sm"
 export type InputOtpVariant = "default" | "soft"
 export type InputOtpState = "default" | "filled" | "error" | "disabled"
 export type InputOtpDirection = "ltr" | "rtl"
@@ -9,8 +9,8 @@ export const inputOtpSizes: {
   id: InputOtpSize
   label: string
 }[] = [
-  { id: "lg", label: "LG" },
   { id: "md", label: "MD" },
+  { id: "sm", label: "SM" },
 ]
 
 export const inputOtpVariants: {
@@ -44,8 +44,8 @@ export const inputOtpTokenNames = [
   "--bh-input-otp-width",
   "--bh-input-otp-group-gap",
   "--bh-input-otp-slot-gap",
+  "--bh-input-otp-slot-sm-width",
   "--bh-input-otp-slot-md-width",
-  "--bh-input-otp-slot-lg-width",
   "--bh-input-otp-separator-width",
   "--bh-input-otp-separator-height",
 ]

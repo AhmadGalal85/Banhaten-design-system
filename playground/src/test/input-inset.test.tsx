@@ -13,6 +13,6 @@ it("pads md and lg Input content like the library frame and insets a leading val
 
   rerender(<Input aria-label="Search" density="comfortable" hasHelperText={false} hasLabel={false} placeholder="Search" />)
   const comfortable = container.querySelector('[data-slot="input-content"]')
-  expect(comfortable?.className).toContain("px-[var(--bh-input-comfortable-padding-x)]")
+  expect(comfortable?.className).toContain("px-[var(--bh-input-lg-padding-x)]")
   expect(comfortable?.className).not.toContain("--bh-input-value-inset")
 })

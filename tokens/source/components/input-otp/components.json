@@ -17,17 +17,17 @@
       "type": "alias",
       "value": "var(--bh-space-xs-4)"
     },
+    "--bh-input-otp-slot-md-width": {
+      "type": "alias",
+      "value": "var(--bh-input-md-height)"
+    },
     "--bh-input-otp-slot-lg-width": {
       "type": "alias",
       "value": "var(--bh-input-lg-height)"
     },
-    "--bh-input-otp-slot-comfortable-width": {
+    "--bh-input-otp-slot-sm-width": {
       "type": "alias",
-      "value": "var(--bh-input-comfortable-height)"
-    },
-    "--bh-input-otp-slot-md-width": {
-      "type": "alias",
-      "value": "var(--bh-input-md-height)"
+      "value": "var(--bh-input-sm-height)"
     },
     "--bh-input-otp-width": {
       "type": "string",

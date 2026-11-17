@@ -63,12 +63,12 @@ export function SheetBase() {
         </SheetBody>
         <SheetFooter>
           <SheetClose asChild>
-            <Button size="sm" variant="soft">
+            <Button size="md" variant="soft">
               Cancel
             </Button>
           </SheetClose>
           <SheetClose asChild>
-            <Button size="sm">Save changes</Button>
+            <Button size="md">Save changes</Button>
           </SheetClose>
         </SheetFooter>
       </SheetContent>
@@ -80,7 +80,7 @@ const sidesCode = `<div className="flex flex-wrap gap-[var(--bh-space-md-8)]">
   {(["start", "end", "top", "bottom"] as const).map((side) => (
     <Sheet key={side}>
       <SheetTrigger asChild>
-        <Button size="sm" variant="outline">
+        <Button size="md" variant="outline">
           {side}
         </Button>
       </SheetTrigger>
@@ -96,12 +96,12 @@ const sidesCode = `<div className="flex flex-wrap gap-[var(--bh-space-md-8)]">
         </SheetBody>
         <SheetFooter>
           <SheetClose asChild>
-            <Button size="sm" variant="soft">
+            <Button size="md" variant="soft">
               Cancel
             </Button>
           </SheetClose>
           <SheetClose asChild>
-            <Button size="sm">Save changes</Button>
+            <Button size="md">Save changes</Button>
           </SheetClose>
         </SheetFooter>
       </SheetContent>
@@ -113,7 +113,7 @@ const sizesCode = `<div className="flex flex-wrap gap-[var(--bh-space-md-8)]">
   {(["sm", "default", "lg"] as const).map((size) => (
     <Sheet key={size}>
       <SheetTrigger asChild>
-        <Button size="sm" variant="outline">
+        <Button size="md" variant="outline">
           {size}
         </Button>
       </SheetTrigger>
@@ -126,7 +126,7 @@ const sizesCode = `<div className="flex flex-wrap gap-[var(--bh-space-md-8)]">
 
 const closeCode = `<Sheet>
   <SheetTrigger asChild>
-    <Button size="sm" variant="outline">
+    <Button size="md" variant="outline">
       No close button
     </Button>
   </SheetTrigger>
@@ -142,12 +142,12 @@ const closeCode = `<Sheet>
     </SheetBody>
     <SheetFooter>
       <SheetClose asChild>
-        <Button size="sm" variant="soft">
+        <Button size="md" variant="soft">
           Not now
         </Button>
       </SheetClose>
       <SheetClose asChild>
-        <Button size="sm">Hand over</Button>
+        <Button size="md">Hand over</Button>
       </SheetClose>
     </SheetFooter>
   </SheetContent>
@@ -155,7 +155,7 @@ const closeCode = `<Sheet>
 
 const scrollableCode = `<Sheet>
   <SheetTrigger asChild>
-    <Button size="sm" variant="outline">
+    <Button size="md" variant="outline">
       Long content
     </Button>
   </SheetTrigger>
@@ -175,7 +175,7 @@ const scrollableCode = `<Sheet>
     </SheetBody>
     <SheetFooter>
       <SheetClose asChild>
-        <Button size="sm" variant="soft">
+        <Button size="md" variant="soft">
           Close
         </Button>
       </SheetClose>
@@ -201,7 +201,7 @@ export function ControlledSheet() {
 
   return (
     <div className="flex flex-wrap items-center gap-[var(--bh-space-md-8)]">
-      <Button onClick={() => setOpen(true)} size="sm">
+      <Button onClick={() => setOpen(true)} size="md">
         Open from outside
       </Button>
       <p className="text-sm text-muted-foreground">
@@ -219,7 +219,7 @@ export function ControlledSheet() {
             <p>Your calendar now shows you as away, and the team has been told.</p>
           </SheetBody>
           <SheetFooter>
-            <Button onClick={() => setOpen(false)} size="sm" variant="soft">
+            <Button onClick={() => setOpen(false)} size="md" variant="soft">
               Done
             </Button>
           </SheetFooter>
@@ -233,7 +233,7 @@ const rtlCode = `<div dir="rtl" className="flex flex-wrap gap-[var(--bh-space-md
   {(["start", "end"] as const).map((side) => (
     <Sheet key={side}>
       <SheetTrigger asChild>
-        <Button size="sm" variant="outline">
+        <Button size="md" variant="outline">
           {side === "start" ? "لوحة البداية" : "لوحة النهاية"}
         </Button>
       </SheetTrigger>
@@ -247,12 +247,12 @@ const rtlCode = `<div dir="rtl" className="flex flex-wrap gap-[var(--bh-space-md
         </SheetBody>
         <SheetFooter>
           <SheetClose asChild>
-            <Button size="sm" variant="soft">
+            <Button size="md" variant="soft">
               إلغاء
             </Button>
           </SheetClose>
           <SheetClose asChild>
-            <Button size="sm">حفظ التغييرات</Button>
+            <Button size="md">حفظ التغييرات</Button>
           </SheetClose>
         </SheetFooter>
       </SheetContent>
@@ -289,12 +289,12 @@ export function SheetPage() {
               </SheetBody>
               <SheetFooter>
                 <SheetClose asChild>
-                  <Button size="sm" variant="soft">
+                  <Button size="md" variant="soft">
                     Cancel
                   </Button>
                 </SheetClose>
                 <SheetClose asChild>
-                  <Button size="sm">Save changes</Button>
+                  <Button size="md">Save changes</Button>
                 </SheetClose>
               </SheetFooter>
             </SheetContent>
@@ -396,7 +396,7 @@ const sheetAlternatives: DocAlternative[] = [
     children: (
       <Sheet>
         <SheetTrigger asChild>
-          <Button size="sm" variant="outline">
+          <Button size="md" variant="outline">
             Long content
           </Button>
         </SheetTrigger>
@@ -421,7 +421,7 @@ const sheetAlternatives: DocAlternative[] = [
           </SheetBody>
           <SheetFooter>
             <SheetClose asChild>
-              <Button size="sm" variant="soft">
+              <Button size="md" variant="soft">
                 Close
               </Button>
             </SheetClose>
@@ -497,7 +497,7 @@ function SheetExample({
   return (
     <Sheet>
       <SheetTrigger asChild>
-        <Button size="sm" variant="outline">
+        <Button size="md" variant="outline">
           {label}
         </Button>
       </SheetTrigger>
@@ -519,12 +519,12 @@ function SheetExample({
         </SheetBody>
         <SheetFooter>
           <SheetClose asChild>
-            <Button size="sm" variant="soft">
+            <Button size="md" variant="soft">
               {cancelLabel}
             </Button>
           </SheetClose>
           <SheetClose asChild>
-            <Button size="sm">{confirmLabel}</Button>
+            <Button size="md">{confirmLabel}</Button>
           </SheetClose>
         </SheetFooter>
       </SheetContent>
@@ -537,7 +537,7 @@ function ControlledSheetExample() {
 
   return (
     <div className="flex flex-wrap items-center gap-[var(--bh-space-md-8)]">
-      <Button onClick={() => setOpen(true)} size="sm">
+      <Button onClick={() => setOpen(true)} size="md">
         Open from outside
       </Button>
       <p className="text-sm text-muted-foreground">
@@ -559,7 +559,7 @@ function ControlledSheetExample() {
             </div>
           </SheetBody>
           <SheetFooter>
-            <Button onClick={() => setOpen(false)} size="sm" variant="soft">
+            <Button onClick={() => setOpen(false)} size="md" variant="soft">
               Done
             </Button>
           </SheetFooter>

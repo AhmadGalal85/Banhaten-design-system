@@ -80,7 +80,7 @@ export function AgentInputDemo() {
               <AgentInputNotice
                 // Integration seam: ask for notification permission here.
                 action={
-                  <Button onClick={() => setShowNotify(false)} size="xs">
+                  <Button onClick={() => setShowNotify(false)} size="sm">
                     Notify
                   </Button>
                 }

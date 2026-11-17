@@ -2,14 +2,14 @@
 
 Tabs switch between peer views while keeping the user in the same context.
 
-The implementation follows the Figma component at `Design system 3.0 Copy / Tabs` (`225:9832`). It supports every variant in the matrix: `underline`, `segment`, and `rounded`; `md`, `sm`, and `xs`; full-width and hug-content layouts; LTR and RTL.
+The implementation follows the Figma component at `Design system 3.0 Copy / Tabs` (`225:9832`). It supports every variant in the matrix: `underline`, `segment`, and `rounded`; `lg`, `md`, and `sm`; full-width and hug-content layouts; LTR and RTL.
 
 ## API
 
 ```tsx
 <Tabs
   variant="underline"
-  size="md"
+  size="lg"
   fullWidth={false}
   dir="ltr"
   items={["Tab item", "Tab item", "Tab item", "Tab item", "Tab item"]}
@@ -19,7 +19,7 @@ The implementation follows the Figma component at `Design system 3.0 Copy / Tabs
 | Prop | Values | Default |
 | --- | --- | --- |
 | `variant` | `underline`, `segment`, `rounded` | `underline` |
-| `size` | `md`, `sm`, `xs` | `md` |
+| `size` | `lg`, `md`, `sm` | `lg` |
 | `fullWidth` | `boolean` | `false` |
 | `dir` | `ltr`, `rtl` | `ltr` |
 | `items` | `string[]` | five `Tab item` labels |
@@ -45,10 +45,10 @@ The component consumes Banhaten semantic tokens and component aliases. Do not ha
 - Active underline tabs use a `2px` `#245ded` bottom border.
 - Segment selected tabs use a pill radius; rounded selected tabs use `6px`.
 - Selected segment and rounded tabs use white fill plus `0 1px 1px rgba(15, 17, 20, 0.06)`.
-- `md` segment and rounded tabs are `40px` tall inside a `44px` container.
-- `sm` segment and rounded tabs are `36px` tall inside a `40px` container.
-- `xs` segment and rounded tabs are `32px` tall inside a `36px` container.
-- `md` underline rows are `56px`; `sm` and `xs` underline rows are `48px`.
+- `lg` segment and rounded tabs are `40px` tall inside a `44px` container.
+- `md` segment and rounded tabs are `32px` tall inside a `36px` container.
+- `sm` segment and rounded tabs are `28px` tall inside a `32px` container.
+- `lg` underline rows are `56px`; `md` and `sm` underline rows are `48px`.
 - Full-width tabs stretch equally while every label fits. Intrinsic label width is the minimum; narrower rows scroll horizontally instead of shrinking triggers beneath their copy.
 - Hug-content tabs keep their intrinsic widths and use the same local horizontal overflow behavior under pressure.
 - RTL uses `dir="rtl"` on the tablist so the active first item appears on the right edge.

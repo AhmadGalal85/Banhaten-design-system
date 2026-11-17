@@ -59,7 +59,7 @@ export function CollaborationFamily({ template }: FamilyProps) {
       <div className="grid gap-[var(--bh-space-xl-12)]">
         <div className="flex flex-wrap items-center justify-start gap-[var(--bh-space-md-8)]">
           <SearchField label="Search teammates" />
-          <Button size="sm"><UserPlusIcon aria-hidden="true" />{action}</Button>
+          <Button size="md"><UserPlusIcon aria-hidden="true" />{action}</Button>
         </div>
         <div className="bh-template-card-grid">
           {items.map((item, index) => (
@@ -101,7 +101,7 @@ export function CollaborationFamily({ template }: FamilyProps) {
           <MailIcon aria-hidden="true" className="size-[var(--bh-space-7xl-40)] text-[var(--bh-content-brand-default)]" />
           <strong className="bh-template-display">{primaryValue}</strong>
           <Progress label={secondaryValue} size="sm" value={92} />
-          <Button size="sm">{action}</Button>
+          <Button size="md">{action}</Button>
         </CardSurface>
       </div>
     )
@@ -120,7 +120,7 @@ export function CollaborationFamily({ template }: FamilyProps) {
             </div>
           </div>
           <Textarea aria-label="Reply" className="w-full" placeholder="Write a reply…" />
-          <Button size="sm"><SendIcon aria-hidden="true" />{action}</Button>
+          <Button size="md"><SendIcon aria-hidden="true" />{action}</Button>
         </CardSurface>
       </div>
     )
@@ -134,7 +134,7 @@ export function CollaborationFamily({ template }: FamilyProps) {
             <strong className="bh-template-display block">{primaryValue}</strong>
             <Badge badgeStyle="light" color="green">{secondaryValue}</Badge>
           </div>
-          <Button size="sm">{action}</Button>
+          <Button size="md">{action}</Button>
         </div>
         <div className="bh-template-board">
           {items.map((item, index) => (
@@ -156,7 +156,7 @@ export function CollaborationFamily({ template }: FamilyProps) {
         <strong className="bh-template-display">{primaryValue}</strong>
         <span className="text-[length:var(--bh-text-body-xs-regular-font-size)] text-[var(--bh-content-subtle)]">{secondaryValue}</span>
         <PeopleRow />
-        <Button size="sm">{action}</Button>
+        <Button size="md">{action}</Button>
       </CardSurface>
       <TemplateList activeIndex={1} items={items} numbered />
     </div>
@@ -175,7 +175,7 @@ export function OperationsFamily({ template }: FamilyProps) {
           <MetricCard label={items[2]} value="1,204" />
         </div>
         <TemplateList activeIndex={1} items={["BH-2048 · Alexandria", "BH-1984 · Qalyub", "BH-1872 · Cairo"]} />
-        <Button className="justify-self-start" size="sm"><TruckIcon aria-hidden="true" />{action}</Button>
+        <Button className="justify-self-start" size="md"><TruckIcon aria-hidden="true" />{action}</Button>
       </div>
     )
   }
@@ -206,7 +206,7 @@ export function OperationsFamily({ template }: FamilyProps) {
           <CardSurface className="bh-template-surface grid content-start gap-[var(--bh-space-xl-12)]">
             <ShieldAlertIcon aria-hidden="true" className="size-[var(--bh-space-7xl-40)] text-[var(--bh-content-danger-default)]" />
             <PeopleRow />
-            <Button size="sm">{action}</Button>
+            <Button size="md">{action}</Button>
           </CardSurface>
         </div>
       </div>
@@ -221,7 +221,7 @@ export function OperationsFamily({ template }: FamilyProps) {
             <strong className="bh-template-display block">{primaryValue}</strong>
             <Badge badgeStyle="light" color="purple">{secondaryValue}</Badge>
           </div>
-          <Button size="sm">{action}</Button>
+          <Button size="md">{action}</Button>
         </div>
         <TemplateList activeIndex={1} items={items} withAvatars />
       </div>
@@ -235,7 +235,7 @@ export function OperationsFamily({ template }: FamilyProps) {
           <HeartHandshakeIcon aria-hidden="true" className="size-[var(--bh-space-7xl-40)] text-[var(--bh-content-brand-default)]" />
           <strong className="bh-template-display">{primaryValue}</strong>
           <Badge badgeStyle="light" color="amber">{secondaryValue}</Badge>
-          <Button size="sm">{action}</Button>
+          <Button size="md">{action}</Button>
         </CardSurface>
         <TemplateProgressList items={items} values={[100, 64, 22]} />
       </div>
@@ -249,7 +249,7 @@ export function OperationsFamily({ template }: FamilyProps) {
           <strong className="bh-template-display block">{primaryValue}</strong>
           <span className="text-[length:var(--bh-text-body-xs-regular-font-size)] text-[var(--bh-content-subtle)]">{secondaryValue}</span>
         </div>
-        <Button size="sm"><MapPinIcon aria-hidden="true" />{action}</Button>
+        <Button size="md"><MapPinIcon aria-hidden="true" />{action}</Button>
       </div>
       <div className="bh-template-card-grid">
         {items.map((item, index) => (
@@ -285,7 +285,7 @@ export function SettingsFamily({ template }: FamilyProps) {
       <div className="grid gap-[var(--bh-space-xl-12)]">
         <Alert description={secondaryValue} status="success" title={primaryValue} />
         <ToggleList items={items} />
-        <Button className="justify-self-start" size="sm">{action}</Button>
+        <Button className="justify-self-start" size="md">{action}</Button>
       </div>
     )
   }
@@ -297,7 +297,7 @@ export function SettingsFamily({ template }: FamilyProps) {
           <ReceiptTextIcon aria-hidden="true" className="size-[var(--bh-space-7xl-40)] text-[var(--bh-content-brand-default)]" />
           <strong className="bh-template-display">{primaryValue}</strong>
           <Badge badgeStyle="light" color="blue">{secondaryValue}</Badge>
-          <Button size="sm">{action}</Button>
+          <Button size="md">{action}</Button>
         </CardSurface>
         <TemplateList activeIndex={0} items={items} />
       </div>
@@ -315,7 +315,7 @@ export function SettingsFamily({ template }: FamilyProps) {
           </div>
         </div>
         <ToggleList items={items} />
-        <Button className="justify-self-start" size="sm">{action}</Button>
+        <Button className="justify-self-start" size="md">{action}</Button>
       </div>
     )
   }
@@ -336,7 +336,7 @@ export function SettingsFamily({ template }: FamilyProps) {
           <strong className="bh-template-display block">{primaryValue}</strong>
           <Badge badgeStyle="light" color="amber">{secondaryValue}</Badge>
         </div>
-        <Button size="sm">{action}</Button>
+        <Button size="md">{action}</Button>
       </div>
       <div className="bh-template-card-grid">
         {items.map((item, index) => (
@@ -394,7 +394,7 @@ export function MarketingFamily({ template }: FamilyProps) {
       <div className="grid gap-[var(--bh-space-xl-12)]">
         <div className="flex flex-wrap items-center justify-start gap-[var(--bh-space-md-8)]">
           <SearchField label="Search assets" />
-          <Button size="sm">{action}</Button>
+          <Button size="md">{action}</Button>
         </div>
         <div className="bh-template-card-grid">
           {items.map((item, index) => (
@@ -416,7 +416,7 @@ export function MarketingFamily({ template }: FamilyProps) {
           <CheckCircle2Icon aria-hidden="true" className="size-[var(--bh-space-7xl-40)] text-[var(--bh-content-success-default)]" />
           <strong className="bh-template-display">{primaryValue}</strong>
           <Badge badgeStyle="light" color="danger">{secondaryValue}</Badge>
-          <Button size="sm">{action}</Button>
+          <Button size="md">{action}</Button>
         </CardSurface>
         <TemplateProgressList items={items} values={[100, 78, 62]} />
       </div>
@@ -432,7 +432,7 @@ export function MarketingFamily({ template }: FamilyProps) {
         <div className="flex flex-wrap gap-[var(--bh-space-xs-4)]">
           {items.map((item) => <Tag key={item} size="xs">{item}</Tag>)}
         </div>
-        <Button size="sm" variant="white">{action}</Button>
+        <Button size="md" variant="white">{action}</Button>
       </CardSurface>
     )
   }

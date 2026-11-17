@@ -23,7 +23,7 @@ import { Toaster, toast } from "@/components/ui/toast"
 export function ToastBase() {
   return (
     <>
-      <Button size="sm" onClick={() => toast("Leave request sent")}>
+      <Button size="md" onClick={() => toast("Leave request sent")}>
         Show toast
       </Button>
       <Toaster />
@@ -32,26 +32,26 @@ export function ToastBase() {
 }`
 
 const intentsCode = `<div className="flex flex-wrap items-center gap-[var(--bh-space-md-8)]">
-  <Button size="sm" variant="soft" onClick={() => toast("Team calendar updated")}>
+  <Button size="md" variant="soft" onClick={() => toast("Team calendar updated")}>
     Default
   </Button>
-  <Button size="sm" onClick={() => toast.success("Payroll saved")}>
+  <Button size="md" onClick={() => toast.success("Payroll saved")}>
     Success
   </Button>
-  <Button size="sm" variant="secondary" onClick={() => toast.warning("Timesheets due Thursday")}>
+  <Button size="md" variant="secondary" onClick={() => toast.warning("Timesheets due Thursday")}>
     Warning
   </Button>
-  <Button size="sm" variant="danger" onClick={() => toast.danger("Payment failed")}>
+  <Button size="md" variant="danger" onClick={() => toast.danger("Payment failed")}>
     Danger
   </Button>
-  <Button size="sm" variant="outline" onClick={() => toast.info("Invite sent to Malek")}>
+  <Button size="md" variant="outline" onClick={() => toast.info("Invite sent to Malek")}>
     Info
   </Button>
 </div>`
 
 const descriptionCode = `<div className="flex flex-wrap items-center gap-[var(--bh-space-md-8)]">
   <Button
-    size="sm"
+    size="md"
     variant="secondary"
     onClick={() =>
       toast.success("Payroll saved", {
@@ -62,7 +62,7 @@ const descriptionCode = `<div className="flex flex-wrap items-center gap-[var(--
     Title and description
   </Button>
   <Button
-    size="sm"
+    size="md"
     variant="secondary"
     onClick={() =>
       toast.danger("Payment failed", {
@@ -76,7 +76,7 @@ const descriptionCode = `<div className="flex flex-wrap items-center gap-[var(--
 
 const actionsCode = `<div className="flex flex-wrap items-center gap-[var(--bh-space-md-8)]">
   <Button
-    size="sm"
+    size="md"
     variant="outline"
     onClick={() =>
       toast.info("Invite sent to Malek", {
@@ -90,7 +90,7 @@ const actionsCode = `<div className="flex flex-wrap items-center gap-[var(--bh-s
     Action slot
   </Button>
   <Button
-    size="sm"
+    size="md"
     variant="outline"
     onClick={() =>
       toast.warning("3 timesheets missing", {
@@ -111,7 +111,7 @@ const actionsCode = `<div className="flex flex-wrap items-center gap-[var(--bh-s
 
 const asyncCode = `<div className="flex flex-wrap items-center gap-[var(--bh-space-md-8)]">
   <Button
-    size="sm"
+    size="md"
     variant="secondary"
     onClick={() => {
       const id = toast.loading("Generating payroll report")
@@ -121,7 +121,7 @@ const asyncCode = `<div className="flex flex-wrap items-center gap-[var(--bh-spa
     Loading then resolve
   </Button>
   <Button
-    size="sm"
+    size="md"
     variant="secondary"
     onClick={() =>
       toast.promise(buildReport(), {
@@ -137,7 +137,7 @@ const asyncCode = `<div className="flex flex-wrap items-center gap-[var(--bh-spa
 
 const durationCode = `<div className="flex flex-wrap items-center gap-[var(--bh-space-md-8)]">
   <Button
-    size="sm"
+    size="md"
     variant="soft"
     onClick={() =>
       toast.warning("Storage almost full", {
@@ -148,13 +148,13 @@ const durationCode = `<div className="flex flex-wrap items-center gap-[var(--bh-
     Persistent
   </Button>
   <Button
-    size="sm"
+    size="md"
     variant="soft"
     onClick={() => toast("Dismissing in two seconds", { duration: 2000 })}
   >
     Two seconds
   </Button>
-  <Button size="sm" variant="ghost" onClick={() => toast.dismiss()}>
+  <Button size="md" variant="ghost" onClick={() => toast.dismiss()}>
     Dismiss all
   </Button>
 </div>`
@@ -164,7 +164,7 @@ const placementCode = `// side is logical: "end" is top-right in LTR and top-lef
 
 <div className="flex flex-wrap items-center gap-[var(--bh-space-md-8)]">
   <Button
-    size="sm"
+    size="md"
     variant={side === "start" ? "default" : "outline"}
     onClick={() => {
       setSide("start")
@@ -174,7 +174,7 @@ const placementCode = `// side is logical: "end" is top-right in LTR and top-lef
     side="start"
   </Button>
   <Button
-    size="sm"
+    size="md"
     variant={side === "end" ? "default" : "outline"}
     onClick={() => {
       setSide("end")
@@ -189,7 +189,7 @@ const rtlCode = `<Toaster dir="rtl" />
 
 <div dir="rtl" className="flex flex-wrap items-center gap-[var(--bh-space-md-8)]">
   <Button
-    size="sm"
+    size="md"
     onClick={() =>
       toast.success("تم حفظ الرواتب", {
         description: "تُرسل قسائم الرواتب إلى الفريق يوم الخميس.",
@@ -199,7 +199,7 @@ const rtlCode = `<Toaster dir="rtl" />
     حفظ الرواتب
   </Button>
   <Button
-    size="sm"
+    size="md"
     variant="danger"
     onClick={() =>
       toast.danger("تعذر الدفع", {
@@ -213,7 +213,7 @@ const rtlCode = `<Toaster dir="rtl" />
     تجديد الخطة
   </Button>
   <Button
-    size="sm"
+    size="md"
     variant="soft"
     onClick={() =>
       toast.info("تمت دعوة مالك", {
@@ -307,7 +307,7 @@ export function ToastPage() {
 
 function ToastBaseDemo() {
   return (
-    <Button size="sm" onClick={() => toast("Leave request sent", docsToast)}>
+    <Button size="md" onClick={() => toast("Leave request sent", docsToast)}>
       Show toast
     </Button>
   )
@@ -317,31 +317,31 @@ function ToastIntentsDemo() {
   return (
     <div className="flex flex-wrap items-center gap-[var(--bh-space-md-8)]">
       <Button
-        size="sm"
+        size="md"
         variant="soft"
         onClick={() => toast("Team calendar updated", docsToast)}
       >
         Default
       </Button>
-      <Button size="sm" onClick={() => toast.success("Payroll saved", docsToast)}>
+      <Button size="md" onClick={() => toast.success("Payroll saved", docsToast)}>
         Success
       </Button>
       <Button
-        size="sm"
+        size="md"
         variant="secondary"
         onClick={() => toast.warning("Timesheets due Thursday", docsToast)}
       >
         Warning
       </Button>
       <Button
-        size="sm"
+        size="md"
         variant="danger"
         onClick={() => toast.danger("Payment failed", docsToast)}
       >
         Danger
       </Button>
       <Button
-        size="sm"
+        size="md"
         variant="outline"
         onClick={() => toast.info("Invite sent to Malek", docsToast)}
       >
@@ -355,7 +355,7 @@ function ToastDescriptionDemo() {
   return (
     <div className="flex flex-wrap items-center gap-[var(--bh-space-md-8)]">
       <Button
-        size="sm"
+        size="md"
         variant="secondary"
         onClick={() =>
           toast.success("Payroll saved", {
@@ -367,7 +367,7 @@ function ToastDescriptionDemo() {
         Title and description
       </Button>
       <Button
-        size="sm"
+        size="md"
         variant="secondary"
         onClick={() =>
           toast.danger("Payment failed", {
@@ -386,7 +386,7 @@ function ToastActionsDemo() {
   return (
     <div className="flex flex-wrap items-center gap-[var(--bh-space-md-8)]">
       <Button
-        size="sm"
+        size="md"
         variant="outline"
         onClick={() =>
           toast.info("Invite sent to Malek", {
@@ -401,7 +401,7 @@ function ToastActionsDemo() {
         Action slot
       </Button>
       <Button
-        size="sm"
+        size="md"
         variant="outline"
         onClick={() =>
           toast.warning("3 timesheets missing", {
@@ -433,7 +433,7 @@ function ToastAsyncDemo() {
   return (
     <div className="flex flex-wrap items-center gap-[var(--bh-space-md-8)]">
       <Button
-        size="sm"
+        size="md"
         variant="secondary"
         onClick={() => {
           const id = toast.loading("Generating payroll report", docsToast)
@@ -446,7 +446,7 @@ function ToastAsyncDemo() {
         Loading then resolve
       </Button>
       <Button
-        size="sm"
+        size="md"
         variant="secondary"
         onClick={() =>
           toast.promise(buildReport(), {
@@ -467,7 +467,7 @@ function ToastDurationDemo() {
   return (
     <div className="flex flex-wrap items-center gap-[var(--bh-space-md-8)]">
       <Button
-        size="sm"
+        size="md"
         variant="soft"
         onClick={() =>
           toast.warning("Storage almost full", {
@@ -479,7 +479,7 @@ function ToastDurationDemo() {
         Persistent
       </Button>
       <Button
-        size="sm"
+        size="md"
         variant="soft"
         onClick={() =>
           toast("Dismissing in two seconds", { ...docsToast, duration: 2000 })
@@ -487,7 +487,7 @@ function ToastDurationDemo() {
       >
         Two seconds
       </Button>
-      <Button size="sm" variant="ghost" onClick={() => toast.dismiss()}>
+      <Button size="md" variant="ghost" onClick={() => toast.dismiss()}>
         Dismiss all
       </Button>
     </div>
@@ -501,7 +501,7 @@ function ToastPlacementDemo() {
     <div className="grid gap-[var(--bh-space-lg-10)]">
       <div className="flex flex-wrap items-center gap-[var(--bh-space-md-8)]">
         <Button
-          size="sm"
+          size="md"
           variant={config.side === "start" ? "default" : "outline"}
           onClick={() => {
             setConfig({ side: "start" })
@@ -511,7 +511,7 @@ function ToastPlacementDemo() {
           side=&quot;start&quot;
         </Button>
         <Button
-          size="sm"
+          size="md"
           variant={config.side === "end" ? "default" : "outline"}
           onClick={() => {
             setConfig({ side: "end" })
@@ -541,7 +541,7 @@ function ToastRtlDemo() {
       >
         <Button
           dir="rtl"
-          size="sm"
+          size="md"
           onClick={() => {
             setConfig({ dir: "rtl" })
             toast.success("تم حفظ الرواتب", {
@@ -554,7 +554,7 @@ function ToastRtlDemo() {
         </Button>
         <Button
           dir="rtl"
-          size="sm"
+          size="md"
           variant="danger"
           onClick={() => {
             setConfig({ dir: "rtl" })
@@ -571,7 +571,7 @@ function ToastRtlDemo() {
         </Button>
         <Button
           dir="rtl"
-          size="sm"
+          size="md"
           variant="soft"
           onClick={() => {
             setConfig({ dir: "rtl" })
@@ -589,7 +589,7 @@ function ToastRtlDemo() {
       </div>
       <div className="flex flex-wrap items-center gap-[var(--bh-space-md-8)]">
         <Button
-          size="sm"
+          size="md"
           variant="ghost"
           onClick={() => setConfig({ dir: "auto" })}
         >

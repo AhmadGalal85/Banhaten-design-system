@@ -37,7 +37,7 @@ export function LabSelect<T extends string>({
       label={label}
       onValueChange={(nextValue) => onChange(nextValue as T)}
       selectValue={value}
-      size="md"
+      size="sm"
       triggerProps={{ "aria-label": ariaLabel ?? label }}
       value={selected.label}
     >

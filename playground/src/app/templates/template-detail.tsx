@@ -90,7 +90,7 @@ export function TemplateDetailPage({ template }: { template: TemplateDefinition 
 
       <nav aria-label="Move between templates" className="bh-template-detail__pager">
         {previousTemplate ? (
-          <Button asChild size="sm" variant="ghost">
+          <Button asChild size="md" variant="ghost">
             <a href={getTemplateHref(previousTemplate.id)}>
               <ArrowLeftIcon aria-hidden="true" data-rtl-flip="true" />
               <span className="bh-template-detail__pager-copy">
@@ -103,7 +103,7 @@ export function TemplateDetailPage({ template }: { template: TemplateDefinition 
           <span />
         )}
         {nextTemplate ? (
-          <Button asChild size="sm" variant="ghost">
+          <Button asChild size="md" variant="ghost">
             <a href={getTemplateHref(nextTemplate.id)}>
               <span className="bh-template-detail__pager-copy bh-template-detail__pager-copy--end">
                 <small>Next</small>
@@ -158,7 +158,7 @@ export function TemplateDetailPage({ template }: { template: TemplateDefinition 
           </div>
         ) : (
           <div className="bh-template-detail__code-wrap">
-            <Button onClick={copyCode} size="xs" variant="secondary">
+            <Button onClick={copyCode} size="sm" variant="secondary">
               {copied ? <CheckIcon aria-hidden="true" /> : <CopyIcon aria-hidden="true" />}
               {copied ? "Copied" : "Copy code"}
             </Button>

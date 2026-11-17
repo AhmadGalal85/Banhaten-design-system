@@ -81,19 +81,19 @@ export function StreamingCases() {
           text={streamText}
         />
         <div className="mt-4 flex flex-wrap gap-2">
-          <Button onClick={() => setRun((value) => value + 1)} size="sm" variant="soft">
+          <Button onClick={() => setRun((value) => value + 1)} size="md" variant="soft">
             Replay
           </Button>
-          <Button onClick={() => setSpeed(60)} size="sm" variant="soft">
+          <Button onClick={() => setSpeed(60)} size="md" variant="soft">
             Speed 60
           </Button>
-          <Button onClick={() => setSpeed(220)} size="sm" variant="soft">
+          <Button onClick={() => setSpeed(220)} size="md" variant="soft">
             Speed 220
           </Button>
-          <Button onClick={() => setSpeed(1200)} size="sm" variant="soft">
+          <Button onClick={() => setSpeed(1200)} size="md" variant="soft">
             Speed 1200
           </Button>
-          <Button onClick={() => setCaret((value) => !value)} size="sm" variant="soft">
+          <Button onClick={() => setCaret((value) => !value)} size="md" variant="soft">
             Caret: {caret ? "on" : "off"}
           </Button>
         </div>
@@ -110,12 +110,12 @@ export function StreamingCases() {
           <Button
             disabled={appended.length >= streamText.length}
             onClick={() => setChunks((count) => count + 1)}
-            size="sm"
+            size="md"
             variant="soft"
           >
             Append chunk
           </Button>
-          <Button onClick={() => setChunks(1)} size="sm" variant="soft">
+          <Button onClick={() => setChunks(1)} size="md" variant="soft">
             Reset
           </Button>
         </div>
@@ -128,7 +128,7 @@ export function StreamingCases() {
       >
         <StreamingText streaming={stream.streaming} text={stream.partial} />
         <div className="mt-4">
-          <Button onClick={stream.start} size="sm" variant="soft">
+          <Button onClick={stream.start} size="md" variant="soft">
             Stream words
           </Button>
         </div>

@@ -45,7 +45,7 @@ function Progress() {
         <Button
           disabled={done === 0}
           onClick={() => setDone((value) => Math.max(0, value - 1))}
-          size="sm"
+          size="md"
           variant="soft"
         >
           Undo
@@ -53,7 +53,7 @@ function Progress() {
         <Button
           disabled={done === total}
           onClick={() => setDone((value) => Math.min(total, value + 1))}
-          size="sm"
+          size="md"
         >
           Complete a task
         </Button>
@@ -71,10 +71,10 @@ function Growth() {
         <RollingCount value={String(value)} />
       </p>
       <div className="flex gap-[var(--bh-space-md-8)]">
-        <Button onClick={() => setValue((current) => current - 1)} size="sm" variant="soft">
+        <Button onClick={() => setValue((current) => current - 1)} size="md" variant="soft">
           Remove one
         </Button>
-        <Button onClick={() => setValue((current) => current + 1)} size="sm">
+        <Button onClick={() => setValue((current) => current + 1)} size="md">
           Add one
         </Button>
       </div>
