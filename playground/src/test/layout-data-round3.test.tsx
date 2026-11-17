@@ -38,7 +38,11 @@ describe("Sidebar rail item radius", () => {
     )
     const [active, rest] = container.querySelectorAll('[data-slot="sidebar-menu-button"]')
     expect(active).toHaveAttribute("data-collapsed", "true")
-    expect(active.className).toContain("rounded-[var(--bh-radius-md-6)]")
+    // The 8px state radius is set only on the expanded comfortable sidebar, so the rail falls back to 6px.
+    expect(active.className).toContain("rounded-[var(--sidebar-item-state-radius,var(--bh-radius-md-6))]")
+    expect(active.className).toContain(
+      "group-data-[size=comfortable]/sidebar:group-data-[collapsed=false]/sidebar:[--sidebar-item-state-radius:var(--bh-radius-lg-8)]"
+    )
     expect(active.className).not.toContain(" rounded-[var(--bh-radius-lg-8)]")
     expect(rest.className).toContain("rounded-[var(--bh-radius-lg-8)]")
   })
