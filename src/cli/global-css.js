@@ -55,6 +55,27 @@ export function removeExistingTokenBlock(content, fileLabel = "CSS file") {
   return { block: removed.join(""), content: kept.join(""), found }
 }
 
+// Return the character range of the generated token block, or null when the
+// file has none. Codemods use it to leave the managed block to init/update.
+export function findTokenBlockRange(content, fileLabel = "CSS file") {
+  const { found } = removeExistingTokenBlock(content, fileLabel)
+  if (!found) return null
+
+  const lines = splitLinesPreservingEndings(content)
+  let offset = 0
+  let start = -1
+  for (const line of lines) {
+    const trimmed = line.trimStart()
+    if (start === -1 && trimmed.startsWith(CSS_START)) start = offset
+    if (start !== -1 && trimmed.startsWith(CSS_END)) {
+      return { start, end: offset + line.length }
+    }
+    offset += line.length
+  }
+
+  return null
+}
+
 export function ensureGlobalCssImports(content) {
   const cleaned = splitLinesPreservingEndings(content)
     .filter((line) => {

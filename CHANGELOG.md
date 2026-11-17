@@ -4,6 +4,10 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 
 ## Unreleased
 
+### Migration
+
+- `banhaten migrate sizes` renames old control `size` values and overridden size tokens to the shared scale for you. Run `banhaten update` first so the installed components accept the new names, then `banhaten migrate sizes` to preview and `banhaten migrate sizes --write` to apply. It renames each value once, straight from old to new, and only on components imported from your `aliases.ui` path. It leaves the installed component files and the generated token block alone. `size={variable}`, spread props, `buttonVariants(options)`, token names in class strings and `data-size` selectors are listed as manual follow-ups with their file and line. The run is recorded in `.banhaten/installed.json`, so running it again changes nothing, and a project already migrated by hand is detected and left as it is.
+
 ## 0.12.0 - 2026-11-17
 
 ### Added

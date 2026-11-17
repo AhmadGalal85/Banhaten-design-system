@@ -40,6 +40,7 @@ npx banhaten init
 npx banhaten add button input select
 npx banhaten diff
 npx banhaten update button --force
+npx banhaten migrate sizes
 npx banhaten list --json
 npx banhaten search input
 npx banhaten docs button
@@ -51,6 +52,67 @@ npx banhaten doctor
 `doctor` is read-only. It reports installed-version drift, missing or modified
 managed files, missing agent guidance, deprecated ambiguous props, local raw
 control geometry, and native date/select controls that bypass the registry.
+
+### Migrating control sizes
+
+`banhaten migrate sizes` renames old control `size` values in your source to the
+shared size scale (`xs` 28, `sm` 32, `md` 36, `lg` 40, `xl` 48, `2xl` 52). The
+old and new names overlap, so an old `size="sm"` still type-checks after
+`banhaten update` but renders one step smaller. The command previews by
+default; `--write` applies the changes. It takes `--cwd` and `--json` like the
+other project commands.
+
+```bash
+npx banhaten update
+npx banhaten migrate sizes
+npx banhaten migrate sizes --write
+```
+
+Each value is renamed once, straight from the old name to the new one:
+
+| Component | Old → new |
+| --- | --- |
+| Button, InputGroupButton, ToolbarButton, ToolbarIconButton, `buttonVariants()`, `toolbarButtonVariants()` | `xs` → `sm`, `sm` → `md`, `lg` → `xl`, `xl` → `2xl`, `icon-2xs` → `icon-xs`, `icon-xs` → `icon-sm`, `icon-sm` → `icon-md`, `icon-lg` → `icon-xl`, `icon-xl` → `icon-2xl`; `default` and `icon` are unchanged |
+| ButtonGroup, ButtonGroupItem, ToggleGroup, ToggleGroupItem | `xs` → `sm`, `sm` → `md`, `md` → `lg` |
+| Input, Select, SelectTrigger, InputOTP, Autocomplete | `md` → `sm`, `lg` → `md`, `comfortable` → `lg` |
+| NativeSelect, InputGroup | `md` → `sm`, `lg` → `md` |
+| SkeletonButton | `sm` → `md`, `lg` → `xl`, `xl` → `2xl` |
+| Tabs, TabsList | `md` → `lg`, `sm` → `md`, `xs` → `sm`; `comfortable` is unchanged |
+
+What it changes:
+
+- `size="sm"`, `size={"sm"}` and `` size={`sm`} `` on these components, and
+  `size: "sm"` inside `buttonVariants({ ... })` and
+  `toolbarButtonVariants({ ... })` calls. Only identifiers imported from your
+  `aliases.ui` path in `banhaten.config.json` (or a relative import into that
+  folder) count, so another library's `Button` is left alone. Renamed and
+  namespace imports (`Button as Action`, `UI.Button`) are followed.
+- Overridden size tokens in your CSS files: `--bh-button-{2xs,xs,sm,md,lg,xl}-(height|padding-x|padding-y)`
+  move one step up, `--bh-button-gap-xs` becomes `--bh-button-gap-sm`,
+  `--bh-button-group-{xs,sm,md}-*` become `{sm,md,lg}`, and
+  `--bh-input-{md,lg,comfortable}-(height|padding-x)`,
+  `--bh-select-trigger-(height|padding-y)-{md,lg,comfortable}` and
+  `--bh-input-otp-slot-{md,lg,comfortable}-width` become `{sm,md,lg}`.
+
+What it leaves alone:
+
+- The installed component files in your ui folder (`banhaten update` owns
+  them) and the generated token block that `init` and `update` write. If an
+  installed component still has the old names, the command says to run
+  `banhaten update`.
+- Values it cannot read safely. `size={variable}`, conditional sizes, spread
+  props that set `size`, `buttonVariants(options)`, the same tokens used in
+  class strings in source files, and `data-size="..."` selectors in tests and
+  CSS are listed as manual follow-ups with their file and line.
+
+It runs once. After `--write` it records `migrations.sizes` in
+`.banhaten/installed.json`, which later `add` and `update` runs keep, and a
+second run changes nothing. It also changes nothing when it finds names that
+only exist on the new scale (such as Button `md` or `2xl`, Input `sm`, or
+`--bh-button-2xl-height`) and none that only exist on the old one, because the
+project was migrated by hand. When a project has both, it stops without
+writing and lists both, since it cannot tell which overlapping names are
+already new.
 
 The CLI resolves one unambiguous package-manager root before printing dependency install hints. Dependency requirements use `semver` containment rather than range overlap: already-narrow consumer ranges are preserved, broader ranges are narrowed only when the complete Banhaten range fits inside them, and partial/disjoint or non-semver declarations stop atomically. A narrowed manifest always produces an install hint; an unchanged manifest suppresses that action only when bounded installed packages and a supported npm lock agree. Other lock formats remain conservative and are reconciled by their selected package manager.
 

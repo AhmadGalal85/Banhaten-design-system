@@ -44,6 +44,11 @@ import {
   resolveInstallAction,
 } from "./reporting.js"
 import { runMcpServer } from "./mcp-server.js"
+import {
+  SIZE_MIGRATION_ID,
+  planSizeMigration,
+  printSizeMigration,
+} from "./migrate-sizes.js"
 import { assertSchema } from "./schema-validation.js"
 import {
   listComponents,
@@ -198,6 +203,11 @@ async function main() {
     return
   }
 
+  if (command === "migrate") {
+    await runFileTransaction(() => migrateProject(positionals, flags))
+    return
+  }
+
   throw new Error(`unknown command "${command}"`)
 }
 
@@ -209,6 +219,7 @@ Usage:
   banhaten add <component...> [--cwd <path>] [--force] [--dry-run] [--json]
   banhaten diff [component...] [--cwd <path>] [--json]
   banhaten update [component...] [--cwd <path>] [--force] [--dry-run] [--json]
+  banhaten migrate sizes [--cwd <path>] [--write] [--json]
   banhaten list [--json]
   banhaten search <query> [--json]
   banhaten docs <component> [--json]
@@ -222,6 +233,7 @@ Examples:
   npx banhaten add button
   npx banhaten diff
   npx banhaten update button
+  npx banhaten migrate sizes  Preview old control sizes renamed to the shared scale
   npx banhaten search input
   npx banhaten docs button
   npx banhaten view button
@@ -232,7 +244,8 @@ Command flags:
   --cwd <path>     Run project-aware commands against a project directory.
   --dry-run        Preview init, add, or update writes.
   --force          Replace locally modified generated files after review.
-  --json           Print machine-readable output where shown above.
+  --write          Apply migrate changes (migrate previews by default).
+  --json          Print machine-readable output where shown above.
 
 Global flags:
   --help, -h       Print help.
@@ -316,6 +329,92 @@ async function updateComponents(names, flags) {
       ? `Updated ${names.join(", ")}`
       : "Updated installed components",
   })
+}
+
+async function migrateProject([name], flags) {
+  if (name !== SIZE_MIGRATION_ID) {
+    throw new Error(
+      `unknown migration "${name}". Available migrations: ${SIZE_MIGRATION_ID}.`
+    )
+  }
+  if (flags.write && flags["dry-run"]) {
+    throw new Error('options "--write" and "--dry-run" cannot be used together')
+  }
+
+  const cwd = path.resolve(flags.cwd || process.cwd())
+  const dryRun = !flags.write
+  const config = await loadConfig(cwd)
+  const installPlan = await createInstallPlan(cwd, config)
+  const receiptPath = path.join(cwd, INSTALL_RECEIPT_FILE)
+  const receipt = await readInstallReceipt(cwd)
+  const plan = await planSizeMigration({
+    cwd,
+    uiAlias: config.aliases.ui,
+    uiDirectory: path.join(cwd, installPlan.destinations.ui),
+    receipt,
+  })
+
+  const writes = []
+  for (const file of plan.files) {
+    const status = await writeFile(file.filePath, file.next, {
+      dryRun,
+      expectedCurrent: file.current,
+      force: true,
+    })
+    writes.push({ status, file: file.file, changes: file.changes })
+  }
+
+  const notes = []
+  if (plan.status === "already-applied") {
+    notes.push(
+      `${INSTALL_RECEIPT_FILE} records this migration (CLI ${plan.recorded.registryVersion ?? "unknown"}); nothing to change.`
+    )
+  } else if (plan.status === "already-on-new-scale") {
+    const example = plan.evidence.new[0]
+    notes.push(
+      `found ${plan.evidence.new.length === 1 ? "a size name" : `${plan.evidence.new.length} size names`} that only exist on the shared scale ` +
+        `(first: ${example.file}:${example.line} ${example.label}) and none from the old scale, so nothing was renamed.`
+    )
+  }
+
+  // Only a real run is recorded. A project that is already on the new scale
+  // is detected again on every run, so it needs no write at all.
+  if (plan.status === "migrate") {
+    if (receipt) {
+      const current = await readTextForUpdate(receiptPath)
+      const next = JSON.parse(current)
+      next.migrations = {
+        ...(next.migrations || {}),
+        [SIZE_MIGRATION_ID]: { registryVersion: packageManifest.version },
+      }
+      const status = await writeFile(
+        receiptPath,
+        `${JSON.stringify(next, null, 2)}\n`,
+        { dryRun, expectedCurrent: current, force: true }
+      )
+      writes.push({ status, file: INSTALL_RECEIPT_FILE, changes: 0 })
+    } else {
+      notes.push(
+        `no ${INSTALL_RECEIPT_FILE} found, so the migration cannot be recorded. ` +
+          "Running it again would rename sizes a second time, so run it only once."
+      )
+    }
+  }
+
+  const report = {
+    dryRun,
+    migration: SIZE_MIGRATION_ID,
+    status: plan.status,
+    title:
+      plan.status === "migrate"
+        ? "Migrated control sizes to the shared scale"
+        : "Control sizes already use the shared scale",
+    notes,
+    writes,
+    changes: plan.changes,
+    followUps: plan.followUps,
+  }
+  deferUntilApplied(() => printSizeMigration(report, runtimeOptions))
 }
 
 async function writeComponents(requestedNames, flags, options) {
@@ -513,6 +612,9 @@ async function writeInstallReceipt(installPlan, names, options) {
     components: sortObject(components),
     managedFiles: sortObject(managedFiles),
     tokenCss: await createTokenCssReceipt(installPlan),
+    // Codemods such as `banhaten migrate sizes` record themselves here so a
+    // second run does not shift names again; keep the record across installs.
+    ...(current.migrations ? { migrations: current.migrations } : {}),
   }
   const status = await writeFile(
     receiptPath,

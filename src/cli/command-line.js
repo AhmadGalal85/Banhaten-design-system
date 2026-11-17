@@ -9,6 +9,7 @@ const OPTION_DEFINITIONS = {
   json: { type: "boolean" },
   silent: { type: "boolean", short: "s" },
   version: { type: "boolean", short: "v" },
+  write: { type: "boolean" },
   yes: { type: "boolean", short: "y" },
 }
 
@@ -40,6 +41,11 @@ const COMMAND_SCHEMAS = {
   }),
   list: commandSchema({ maxPositionals: 0, options: ["json"] }),
   mcp: commandSchema({ maxPositionals: 0 }),
+  migrate: commandSchema({
+    minPositionals: 1,
+    maxPositionals: 1,
+    options: ["cwd", "dry-run", "json", "write"],
+  }),
   search: commandSchema({
     minPositionals: 1,
     maxPositionals: Number.POSITIVE_INFINITY,
@@ -133,6 +139,9 @@ function assertPositionalCount(command, positionals, schema) {
     }
     if (command === "search") {
       throw new Error("missing search query. Try `banhaten search input`.")
+    }
+    if (command === "migrate") {
+      throw new Error("missing migration name. Try `banhaten migrate sizes`.")
     }
     throw new Error(
       `missing argument for command "${command}"`
