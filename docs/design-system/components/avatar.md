@@ -119,7 +119,7 @@ Open the live component page or run `npx banhaten docs avatar` to inspect source
 
 Generated from CHANGELOG.md by `npm run changes:build`. Showing the latest 6 of 7; the [changelog](../../../CHANGELOG.md) has the rest.
 
-### Next release
+### 0.12.0 (2026-11-17)
 
 - **Changed:** **Avatar**:
   - `shape="rounded"` follows the size: 6, 8 or 10px.

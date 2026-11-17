@@ -4,6 +4,8 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 
 ## Unreleased
 
+## 0.12.0 - 2026-11-17
+
 ### Added
 
 - Do and don't pairs for the ten most used components: Button, Badge, Card, Input, Avatar, Select, Progress, Toggle, Segmented Control and Checkbox, three each. A new optional `doDont` field in the registry contract holds them, each grounded in the contract's avoid rules or the installed usage rules. The markdown pages get a generated `## Do and don't` table, and `banhaten docs --json` and the MCP server return them. `docs:check` keeps them in sync.

@@ -98,7 +98,7 @@ Open the live component page or run `npx banhaten docs radio-group` to inspect s
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
-### Next release
+### 0.12.0 (2026-11-17)
 
 - **Changed:** **Radio**:
   - Checked radios have no ring and take the hover fill.

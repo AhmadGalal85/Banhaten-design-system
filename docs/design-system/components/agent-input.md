@@ -145,7 +145,7 @@ The editor is a native textarea labelled by the placeholder. Typing / opens a li
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
-### Next release
+### 0.12.0 (2026-11-17)
 
 - **Added:** `AgentInput` takes `enhanceRing`. The sweeping accent ring around an enhancing prompt is now off by default, as in Figma.
 

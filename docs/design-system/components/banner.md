@@ -128,7 +128,7 @@ This component has no special RTL contract beyond inherited document direction a
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
-### Next release
+### 0.12.0 (2026-11-17)
 
 - **Changed:** **Banner**: the brand fill uses `--bh-bg-brand-default` instead of the lighter `--bh-bg-brand-bold`. Full-width single-action and input banners have 80px side padding (16px below 640px).
 <!-- recent-changes:end -->

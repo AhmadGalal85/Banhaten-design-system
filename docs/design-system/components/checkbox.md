@@ -126,7 +126,7 @@ Open the live component page or run `npx banhaten docs checkbox` to inspect sour
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
-### Next release
+### 0.12.0 (2026-11-17)
 
 - **Added:** `CheckboxField` (exported from `checkbox`) is the Figma Checkbox Label: a label, an optional description and `controlPosition`, and the whole row toggles.
 <!-- recent-changes:end -->

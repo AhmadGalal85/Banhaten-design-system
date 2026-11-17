@@ -129,7 +129,7 @@ Open the live component page or run `npx banhaten docs tabs` to inspect source f
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
-### Next release
+### 0.12.0 (2026-11-17)
 
 - **Added:** Tabs `variant="pill"` and `"brand-pill"`.
 - **Changed:** **Tabs**:

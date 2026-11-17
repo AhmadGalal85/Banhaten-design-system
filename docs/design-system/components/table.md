@@ -528,7 +528,7 @@ The table layout inherits document direction and uses logical spacing. Within `a
 
 Generated from CHANGELOG.md by `npm run changes:build`. Showing the latest 6 of 8; the [changelog](../../../CHANGELOG.md) has the rest.
 
-### Next release
+### 0.12.0 (2026-11-17)
 
 - **Changed:** **Table** avatars are 24px in small rows and 40px in large rows, in avatar-and-text, avatar-only and stack cells, and the stack's count and add circles match.
 - **Changed:** **Table**:

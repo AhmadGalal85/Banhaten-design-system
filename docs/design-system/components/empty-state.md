@@ -96,7 +96,7 @@ Keep native semantics, accessible names, keyboard reachability, focus-visible tr
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
-### Next release
+### 0.12.0 (2026-11-17)
 
 - **Added:** EmptyState takes `illustration`.
 - **Changed:** **Empty State**:

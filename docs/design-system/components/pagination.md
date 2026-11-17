@@ -96,7 +96,7 @@ Open the live component page or run `npx banhaten docs pagination` to inspect so
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
-### Next release
+### 0.12.0 (2026-11-17)
 
 - **Changed:** **Pagination**: the numeric layout's caption and controls are 10px apart (`--bh-pagination-numeric-gap`), so it fits one 560px row instead of wrapping.
 - **Changed:** **Pagination**: Previous and Next use 13/20 text, 12px padding and a 6px gap (`--bh-pagination-control-*`).

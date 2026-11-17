@@ -228,7 +228,7 @@ This component has no special RTL contract beyond inherited document direction a
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
-### Next release
+### 0.12.0 (2026-11-17)
 
 - **Changed:** **FileUpload** rows are 72 and 56px tall with 32px action buttons, and their progress bar is the shared `Progress` with `tone="green"`.
 - **Changed:** **File Upload**:

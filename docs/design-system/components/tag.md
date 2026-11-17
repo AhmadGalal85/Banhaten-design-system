@@ -121,7 +121,7 @@ This component relies on `@radix-ui/react-slot` for its base accessibility behav
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
-### Next release
+### 0.12.0 (2026-11-17)
 
 - **Changed:** **Tag**:
   - xs tags use 16px media and 4px padding with a close button.

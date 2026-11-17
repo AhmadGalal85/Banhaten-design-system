@@ -141,7 +141,7 @@ Open the live component page or run `npx banhaten docs alert` to inspect source 
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
-### Next release
+### 0.12.0 (2026-11-17)
 
 - **Changed:** **Alert** action links are 24px tall, Banners lose their 2px of extra border height, and the content divider button renders as Button soft sm.
 

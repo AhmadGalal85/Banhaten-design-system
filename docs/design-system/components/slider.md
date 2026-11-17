@@ -171,7 +171,7 @@ This component relies on `@radix-ui/react-slider` for its base accessibility beh
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
-### Next release
+### 0.12.0 (2026-11-17)
 
 - **Changed:** **Slider**: the tooltip is 28px tall.
 - **Fixed:** Slider follows an inherited `dir="rtl"`. It passed direction to Radix only from its own `dir` prop, so inside an RTL page the fill grew from the left and ArrowLeft lowered the value. It now resolves the inherited direction, as SteppedSlider and Scrubber already did.

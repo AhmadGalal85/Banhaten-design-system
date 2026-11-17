@@ -108,7 +108,7 @@ Open the live component page or run `npx banhaten docs badge` to inspect source 
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
-### Next release
+### 0.12.0 (2026-11-17)
 
 - **Changed:** **Badge**: sm, xs and default icons are 12px with 2px label padding, and lg flags are 20px.
 

@@ -143,7 +143,7 @@ Keep native semantics, accessible names, keyboard reachability, focus-visible tr
 
 Generated from CHANGELOG.md by `npm run changes:build`. Showing the latest 6 of 9; the [changelog](../../../CHANGELOG.md) has the rest.
 
-### Next release
+### 0.12.0 (2026-11-17)
 
 - **Added:** `Calendar` and `RangeCalendar` mark today automatically (`showToday`, on by default; `today` to override it) and take `isDateDisabled`. Both work through `calendarProps` on the pickers too.
 - **Added:** DatePicker `appearance="select"` reads like a Select field: the date as day, short month and year (“15 Nov 2026”) with a trailing chevron and no calendar icon, as in the ATS360 form frames. `appearance="field"` reads like a text Input: day, long month and year (“1 December 2026”) and no icon, as in the ATS360 requisition and job frames. `formatValue` replaces the trigger text with your own format, and `formatCalendarFullDate` formats a date either way, with a short or long month.

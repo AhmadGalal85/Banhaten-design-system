@@ -135,7 +135,7 @@ Keep native semantics, accessible names, keyboard reachability, focus-visible tr
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
-### Next release
+### 0.12.0 (2026-11-17)
 
 - **Added:** `Progress` takes a `tone`: `default`, `green`, `golden`, `amber`, `red`, `purple`, `sky` or `neutral`, the eight fills of the Figma progress line. It also exports `progressFillVariants` and the `ProgressTone` type.
 - **Added:** `Progress` takes `status` (loading, completed or error, with Figma's indicator icons), `statusIcon` and `helperTone`.

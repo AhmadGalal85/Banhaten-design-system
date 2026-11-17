@@ -90,7 +90,7 @@ Open the live component page or run `npx banhaten docs social-button` to inspect
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
-### Next release
+### 0.12.0 (2026-11-17)
 
 - **Changed:** **Social Button**: buttons fit their label instead of using fixed widths.
 <!-- recent-changes:end -->

@@ -222,7 +222,7 @@ The ordered trail inherits document direction and uses logical spacing. Each ind
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
-### Next release
+### 0.12.0 (2026-11-17)
 
 - **Changed:** **Breadcrumbs**: icon-only items are 20px with no hover fill, and raised trails are 44px tall.
 - **Changed:** **Breadcrumbs**: raised trails use a 4px gap, and links hover to `content/muted`.

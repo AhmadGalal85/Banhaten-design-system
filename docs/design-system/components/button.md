@@ -174,7 +174,7 @@ npx banhaten add button
 
 Generated from CHANGELOG.md by `npm run changes:build`. Showing the latest 6 of 8; the [changelog](../../../CHANGELOG.md) has the rest.
 
-### Next release
+### 0.12.0 (2026-11-17)
 
 - **Added:** Button's `variant="link"` takes three new props for the Figma Link Button. `inline` drops the button box: 20, 24 or 28px tall (sm, default, lg), no padding, a 2px gap before an optional chevron, and an underline on hover (`--bh-button-link-*` tokens). `linkStyle` is `primary`, `neutral`, `danger` or `white`. `underline` keeps the line at rest. The `ButtonLinkStyle` type is exported.
 - **Added:** Button takes `size="icon-2xs"` (28px, `--bh-button-2xs-height`) and `shape="pill"`.

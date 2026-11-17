@@ -197,7 +197,7 @@ Open the live component page or run `npx banhaten docs sidebar` to inspect sourc
 
 Generated from CHANGELOG.md by `npm run changes:build`. Showing the latest 6 of 13; the [changelog](../../../CHANGELOG.md) has the rest.
 
-### Next release
+### 0.12.0 (2026-11-17)
 
 - **Changed:** `SidebarHeaderWorkspaceSwitch` defaults `label` to `Atrib Labs`, the sample company in the Figma library; it was `Acme Inc`.
 - **Changed:** **Sidebar**: the body has 10px inline padding (`--bh-sidebar-padding`).

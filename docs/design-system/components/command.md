@@ -134,7 +134,7 @@ Open the live component page or run `npx banhaten docs command` to inspect sourc
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
-### Next release
+### 0.12.0 (2026-11-17)
 
 - **Added:** `CommandItem` takes `icon` (a 32px tile), `description` (a second line) and `shortcut`. `CommandInput` takes `shortcut`, shown as a key chip at the end of the search row.
 - **Added:** Command:

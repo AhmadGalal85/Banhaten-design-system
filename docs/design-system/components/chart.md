@@ -148,7 +148,7 @@ Chart designs and illustrative block data are adapted from the MIT-licensed [Evi
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
-### Next release
+### 0.12.0 (2026-11-17)
 
 - **Changed:** `ChartBlock` formats amounts in Egyptian pounds (`EGP 27B`, `EGP 920,000`), and its sample series and descriptions read in EGP instead of USD. Its sample blocks tell Banha stories too: `latency` is Ticket Queue Wait at Banha station, `portfolio` is Pharmacy Branch Sales, `benchmark` is Course Enrollment and `payouts` is Overtime Pay, as on the Figma Charts page, and the other blocks get local series and descriptions. Block ids and data are unchanged.
 - **Changed:** Chart legends sit 4px from their swatch.

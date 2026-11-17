@@ -148,7 +148,7 @@ In `ApprovalQuestions`, each question is a group of native radio inputs labelled
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
-### Next release
+### 0.12.0 (2026-11-17)
 
 - **Changed:** **Approval card** key caps use the small shortcut (20px), so options are 30px tall, and the command block uses Inter instead of a monospace font.
 <!-- recent-changes:end -->

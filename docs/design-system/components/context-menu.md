@@ -84,7 +84,7 @@ Open the live component page or run `npx banhaten docs context-menu` to inspect 
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
-### Next release
+### 0.12.0 (2026-11-17)
 
 - **Changed:** **Context Menu**: 6px padding, 36px items 4px apart, and 6px around separators.
 <!-- recent-changes:end -->

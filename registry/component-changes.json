@@ -3,29 +3,29 @@
   "components": {
     "accordion": [
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.12.0",
+        "date": "2026-11-17",
         "type": "Added",
         "text": "Accordion triggers take `icon` and `badge`, and `variant=\"boxed\"` is an alias for `cards`.",
         "details": []
       },
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.12.0",
+        "date": "2026-11-17",
         "type": "Changed",
         "text": "**Accordion**'s default size has 68px rows, 20px padding on every side, 24px icons and a 17/28 semibold title. `sm` is 48px and `lg` 76px.",
         "details": []
       },
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.12.0",
+        "date": "2026-11-17",
         "type": "Changed",
         "text": "**Accordion**: the `cards` style uses a 10px radius, the default background and `component/default` elevation.",
         "details": []
       },
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.12.0",
+        "date": "2026-11-17",
         "type": "Migration",
         "text": "Accordion rows grow from 52 to 68px, and the default variant gains 20px side padding.",
         "details": []
@@ -43,8 +43,8 @@
     ],
     "agent-input": [
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.12.0",
+        "date": "2026-11-17",
         "type": "Added",
         "text": "`AgentInput` takes `enhanceRing`. The sweeping accent ring around an enhancing prompt is now off by default, as in Figma.",
         "details": []
@@ -59,8 +59,8 @@
     ],
     "alert": [
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.12.0",
+        "date": "2026-11-17",
         "type": "Changed",
         "text": "**Alert** action links are 24px tall, Banners lose their 2px of extra border height, and the content divider button renders as Button soft sm.",
         "details": []
@@ -99,8 +99,8 @@
     ],
     "approval-card": [
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.12.0",
+        "date": "2026-11-17",
         "type": "Changed",
         "text": "**Approval card** key caps use the small shortcut (20px), so options are 30px tall, and the command block uses Inter instead of a monospace font.",
         "details": []
@@ -109,8 +109,8 @@
     "aspect-ratio": [],
     "attribute": [
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.12.0",
+        "date": "2026-11-17",
         "type": "Changed",
         "text": "**Attribute**: values are regular weight, and default rows are 12px on mobile.",
         "details": []
@@ -134,8 +134,8 @@
     ],
     "avatar": [
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.12.0",
+        "date": "2026-11-17",
         "type": "Changed",
         "text": "**Avatar**:",
         "details": [
@@ -145,8 +145,8 @@
         ]
       },
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.12.0",
+        "date": "2026-11-17",
         "type": "Fixed",
         "text": "`AvatarStatus` matches the Figma Avatar status dot:",
         "details": [
@@ -157,8 +157,8 @@
         ]
       },
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.12.0",
+        "date": "2026-11-17",
         "type": "Fixed",
         "text": "`AvatarAction` matches the Figma call to action, in the same style as the status dot:",
         "details": [
@@ -170,8 +170,8 @@
         ]
       },
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.12.0",
+        "date": "2026-11-17",
         "type": "Fixed",
         "text": "AvatarStatus and AvatarAction follow their Avatar's size when `size` is omitted.",
         "details": []
@@ -200,8 +200,8 @@
     ],
     "badge": [
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.12.0",
+        "date": "2026-11-17",
         "type": "Changed",
         "text": "**Badge**: sm, xs and default icons are 12px with 2px label padding, and lg flags are 20px.",
         "details": []
@@ -216,8 +216,8 @@
     ],
     "banner": [
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.12.0",
+        "date": "2026-11-17",
         "type": "Changed",
         "text": "**Banner**: the brand fill uses `--bh-bg-brand-default` instead of the lighter `--bh-bg-brand-bold`. Full-width single-action and input banners have 80px side padding (16px below 640px).",
         "details": []
@@ -225,22 +225,22 @@
     ],
     "breadcrumbs": [
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.12.0",
+        "date": "2026-11-17",
         "type": "Changed",
         "text": "**Breadcrumbs**: icon-only items are 20px with no hover fill, and raised trails are 44px tall.",
         "details": []
       },
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.12.0",
+        "date": "2026-11-17",
         "type": "Changed",
         "text": "**Breadcrumbs**: raised trails use a 4px gap, and links hover to `content/muted`.",
         "details": []
       },
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.12.0",
+        "date": "2026-11-17",
         "type": "Migration",
         "text": "Breadcrumbs `overflowLabel` is now for screen readers only.",
         "details": []
@@ -262,22 +262,22 @@
     ],
     "button": [
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.12.0",
+        "date": "2026-11-17",
         "type": "Added",
         "text": "Button's `variant=\"link\"` takes three new props for the Figma Link Button. `inline` drops the button box: 20, 24 or 28px tall (sm, default, lg), no padding, a 2px gap before an optional chevron, and an underline on hover (`--bh-button-link-*` tokens). `linkStyle` is `primary`, `neutral`, `danger` or `white`. `underline` keeps the line at rest. The `ButtonLinkStyle` type is exported.",
         "details": []
       },
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.12.0",
+        "date": "2026-11-17",
         "type": "Added",
         "text": "Button takes `size=\"icon-2xs\"` (28px, `--bh-button-2xs-height`) and `shape=\"pill\"`.",
         "details": []
       },
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.12.0",
+        "date": "2026-11-17",
         "type": "Added",
         "text": "`CloseButton` (exported from `button`) is the Figma Close Button:",
         "details": [
@@ -287,8 +287,8 @@
         ]
       },
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.12.0",
+        "date": "2026-11-17",
         "type": "Migration",
         "text": "Button no longer has the `success` and `warning` variants, which the Figma Button set never had. A Button with either variant now renders without a fill. Use `default`, `secondary` or another Figma style, and show status with Alert, Badge or a toast intent. `banhaten doctor` reports each one as `removed-button-variant`. ConfirmModal with `intent=\"warning\"` now confirms with the primary button, matching the Figma Modal footer's primary and danger treatments; its warning icon still carries the tone. The tokens that only those variants used are gone too: `--bh-interactive-success-default`, `-hover` and `-pressed`, `--bh-interactive-warning-default`, `-hover` and `-pressed`, `--bh-content-on-success` and `--bh-content-on-warning`.",
         "details": []
@@ -331,22 +331,22 @@
     ],
     "button-group": [
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.12.0",
+        "date": "2026-11-17",
         "type": "Changed",
         "text": "**Button Group**: items fit their content (`itemWidth` now defaults to `\"content\"`), and the fill is `--bh-interactive-secondary-default`.",
         "details": []
       },
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.12.0",
+        "date": "2026-11-17",
         "type": "Fixed",
         "text": "Button Group keeps the dividers on both sides of the selected item, as the Figma Button Group Item 1.2 does. The 0.8.0 change that hid them is reverted for ButtonGroup, ToggleGroup and SegmentedControl.",
         "details": []
       },
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.12.0",
+        "date": "2026-11-17",
         "type": "Migration",
         "text": "Button Group items and Social Buttons get narrower. Pass `itemWidth=\"fixed\"` or a width class to keep the old widths.",
         "details": []
@@ -372,22 +372,22 @@
     "catalog-components": [],
     "chart": [
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.12.0",
+        "date": "2026-11-17",
         "type": "Changed",
         "text": "`ChartBlock` formats amounts in Egyptian pounds (`EGP 27B`, `EGP 920,000`), and its sample series and descriptions read in EGP instead of USD. Its sample blocks tell Banha stories too: `latency` is Ticket Queue Wait at Banha station, `portfolio` is Pharmacy Branch Sales, `benchmark` is Course Enrollment and `payouts` is Overtime Pay, as on the Figma Charts page, and the other blocks get local series and descriptions. Block ids and data are unchanged.",
         "details": []
       },
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.12.0",
+        "date": "2026-11-17",
         "type": "Changed",
         "text": "Chart legends sit 4px from their swatch.",
         "details": []
       },
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.12.0",
+        "date": "2026-11-17",
         "type": "Changed",
         "text": "`ChartLegendContent` uses regular body-xs labels in the default color with rounded-square swatches.",
         "details": []
@@ -402,8 +402,8 @@
     ],
     "checkbox": [
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.12.0",
+        "date": "2026-11-17",
         "type": "Added",
         "text": "`CheckboxField` (exported from `checkbox`) is the Figma Checkbox Label: a label, an optional description and `controlPosition`, and the whole row toggles.",
         "details": []
@@ -420,15 +420,15 @@
     ],
     "command": [
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.12.0",
+        "date": "2026-11-17",
         "type": "Added",
         "text": "`CommandItem` takes `icon` (a 32px tile), `description` (a second line) and `shortcut`. `CommandInput` takes `shortcut`, shown as a key chip at the end of the search row.",
         "details": []
       },
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.12.0",
+        "date": "2026-11-17",
         "type": "Added",
         "text": "Command:",
         "details": [
@@ -437,22 +437,22 @@
         ]
       },
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.12.0",
+        "date": "2026-11-17",
         "type": "Changed",
         "text": "**Command** is up to 640px wide with a 16px radius. The search row is 60px tall, items are 64px, and `CommandShortcut` renders as a key chip.",
         "details": []
       },
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.12.0",
+        "date": "2026-11-17",
         "type": "Migration",
         "text": "Command palettes widen from 384 to 640px.",
         "details": []
       },
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.12.0",
+        "date": "2026-11-17",
         "type": "Migration",
         "text": "`CommandEmpty` is taller, at least 260px including the list padding.",
         "details": []
@@ -460,8 +460,8 @@
     ],
     "context-menu": [
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.12.0",
+        "date": "2026-11-17",
         "type": "Changed",
         "text": "**Context Menu**: 6px padding, 36px items 4px apart, and 6px around separators.",
         "details": []
@@ -469,57 +469,57 @@
     ],
     "date-picker": [
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.12.0",
+        "date": "2026-11-17",
         "type": "Added",
         "text": "`Calendar` and `RangeCalendar` mark today automatically (`showToday`, on by default; `today` to override it) and take `isDateDisabled`. Both work through `calendarProps` on the pickers too.",
         "details": []
       },
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.12.0",
+        "date": "2026-11-17",
         "type": "Added",
         "text": "DatePicker `appearance=\"select\"` reads like a Select field: the date as day, short month and year (“15 Nov 2026”) with a trailing chevron and no calendar icon, as in the ATS360 form frames. `appearance=\"field\"` reads like a text Input: day, long month and year (“1 December 2026”) and no icon, as in the ATS360 requisition and job frames. `formatValue` replaces the trigger text with your own format, and `formatCalendarFullDate` formats a date either way, with a short or long month.",
         "details": []
       },
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.12.0",
+        "date": "2026-11-17",
         "type": "Changed",
         "text": "**Date Picker**'s field showed the button halo, because Popover's trigger class won over its own. It shows the field ring.",
         "details": []
       },
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.12.0",
+        "date": "2026-11-17",
         "type": "Changed",
         "text": "**Calendar** selected days and range ends use the brand color with inverse text (`--bh-date-day-selected-bg`, `-color`), and hovered days use the brand subtle fill. In the Gray theme the selected day was a lighter gray.",
         "details": []
       },
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.12.0",
+        "date": "2026-11-17",
         "type": "Changed",
         "text": "**RangeCalendar** fits its months: 496px for two months, 656px with presets, instead of scrolling inside a 240px box.",
         "details": []
       },
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.12.0",
+        "date": "2026-11-17",
         "type": "Changed",
         "text": "**Calendar**: the header is 36px. Date picker triggers inset their value 40px.",
         "details": []
       },
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.12.0",
+        "date": "2026-11-17",
         "type": "Fixed",
         "text": "Calendar arrow keys follow reading direction. In an RTL calendar, ArrowLeft moved to the previous day, which sits to the right. It now moves to the next day, and ArrowRight to the previous one. `getCalendarKeyboardTarget` takes an optional `direction`.",
         "details": []
       },
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.12.0",
+        "date": "2026-11-17",
         "type": "Migration",
         "text": "`RangeCalendar` no longer has a fixed width, so a `className` width now sets it.",
         "details": []
@@ -534,8 +534,8 @@
     ],
     "divider": [
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.12.0",
+        "date": "2026-11-17",
         "type": "Added",
         "text": "`ContentDivider`.",
         "details": []
@@ -543,15 +543,15 @@
     ],
     "empty-state": [
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.12.0",
+        "date": "2026-11-17",
         "type": "Added",
         "text": "EmptyState takes `illustration`.",
         "details": []
       },
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.12.0",
+        "date": "2026-11-17",
         "type": "Changed",
         "text": "**Empty State**:",
         "details": [
@@ -560,8 +560,8 @@
         ]
       },
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.12.0",
+        "date": "2026-11-17",
         "type": "Migration",
         "text": "Empty State actions are 36px. Pass `size: \"default\"` to keep 40px buttons.",
         "details": []
@@ -570,15 +570,15 @@
     "field": [],
     "file-upload": [
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.12.0",
+        "date": "2026-11-17",
         "type": "Changed",
         "text": "**FileUpload** rows are 72 and 56px tall with 32px action buttons, and their progress bar is the shared `Progress` with `tone=\"green\"`.",
         "details": []
       },
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.12.0",
+        "date": "2026-11-17",
         "type": "Changed",
         "text": "**File Upload**:",
         "details": [
@@ -591,15 +591,15 @@
     "inline-citations": [],
     "input": [
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.12.0",
+        "date": "2026-11-17",
         "type": "Added",
         "text": "Input takes `hasLabelInformationIcon`.",
         "details": []
       },
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.12.0",
+        "date": "2026-11-17",
         "type": "Changed",
         "text": "**Input**:",
         "details": [
@@ -641,8 +641,8 @@
     ],
     "input-group": [
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.12.0",
+        "date": "2026-11-17",
         "type": "Changed",
         "text": "**InputGroup** buttons fill the group's height, so a group with a button stays 32 or 36px instead of growing to 44px.",
         "details": []
@@ -680,8 +680,8 @@
     "menubar": [],
     "modal": [
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.12.0",
+        "date": "2026-11-17",
         "type": "Added",
         "text": "Modal:",
         "details": [
@@ -691,8 +691,8 @@
         ]
       },
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.12.0",
+        "date": "2026-11-17",
         "type": "Changed",
         "text": "**Modal**: the header has 60px end padding, and `ModalActions` buttons are 10px apart.",
         "details": []
@@ -724,15 +724,15 @@
     ],
     "pagination": [
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.12.0",
+        "date": "2026-11-17",
         "type": "Changed",
         "text": "**Pagination**: the numeric layout's caption and controls are 10px apart (`--bh-pagination-numeric-gap`), so it fits one 560px row instead of wrapping.",
         "details": []
       },
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.12.0",
+        "date": "2026-11-17",
         "type": "Changed",
         "text": "**Pagination**: Previous and Next use 13/20 text, 12px padding and a 6px gap (`--bh-pagination-control-*`).",
         "details": []
@@ -748,15 +748,15 @@
     "popover": [],
     "progress": [
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.12.0",
+        "date": "2026-11-17",
         "type": "Added",
         "text": "`Progress` takes a `tone`: `default`, `green`, `golden`, `amber`, `red`, `purple`, `sky` or `neutral`, the eight fills of the Figma progress line. It also exports `progressFillVariants` and the `ProgressTone` type.",
         "details": []
       },
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.12.0",
+        "date": "2026-11-17",
         "type": "Added",
         "text": "`Progress` takes `status` (loading, completed or error, with Figma's indicator icons), `statusIcon` and `helperTone`.",
         "details": []
@@ -766,8 +766,8 @@
     "radio-card": [],
     "radio-group": [
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.12.0",
+        "date": "2026-11-17",
         "type": "Changed",
         "text": "**Radio**:",
         "details": [
@@ -778,8 +778,8 @@
         ]
       },
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.12.0",
+        "date": "2026-11-17",
         "type": "Changed",
         "text": "**Radio**: a 2px inside ring at 30% under its 1px brand border. **Toggle and Tag**: a 3px ring at 30%. **Slider thumb**: a 4px inside ring at 30%.",
         "details": []
@@ -799,8 +799,8 @@
     ],
     "select": [
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.12.0",
+        "date": "2026-11-17",
         "type": "Added",
         "text": "`Select` supports several values:",
         "details": [
@@ -812,15 +812,15 @@
         ]
       },
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.12.0",
+        "date": "2026-11-17",
         "type": "Changed",
         "text": "**Select** triggers are as tall as Input: 32, 36 and 40px (`--bh-select-trigger-height-*`). They were 4px shorter.",
         "details": []
       },
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.12.0",
+        "date": "2026-11-17",
         "type": "Changed",
         "text": "**Select**:",
         "details": [
@@ -829,15 +829,15 @@
         ]
       },
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.12.0",
+        "date": "2026-11-17",
         "type": "Migration",
         "text": "Select fields grow 4px.",
         "details": []
       },
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.12.0",
+        "date": "2026-11-17",
         "type": "Migration",
         "text": "Select and Autocomplete menu items grow 4px, and so do Field rows and the calendar.",
         "details": []
@@ -845,8 +845,8 @@
     ],
     "sheet": [
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.12.0",
+        "date": "2026-11-17",
         "type": "Changed",
         "text": "**Sheet**: `start` and `end` sheets float 8px from the edge with a 12px radius at 340, 400 and 500px wide.",
         "details": []
@@ -863,22 +863,22 @@
     ],
     "sidebar": [
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.12.0",
+        "date": "2026-11-17",
         "type": "Changed",
         "text": "`SidebarHeaderWorkspaceSwitch` defaults `label` to `Atrib Labs`, the sample company in the Figma library; it was `Acme Inc`.",
         "details": []
       },
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.12.0",
+        "date": "2026-11-17",
         "type": "Changed",
         "text": "**Sidebar**: the body has 10px inline padding (`--bh-sidebar-padding`).",
         "details": []
       },
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.12.0",
+        "date": "2026-11-17",
         "type": "Changed",
         "text": "Sidebar `size=\"comfortable\"` rounds hover, focus and active rows to 8px, the radius of the row itself, as in its library frame; they were 6px. Other sizes keep 6px.",
         "details": []
@@ -957,8 +957,8 @@
     "skeleton": [],
     "slideout": [
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.12.0",
+        "date": "2026-11-17",
         "type": "Migration",
         "text": "Slideout's secondary footer button is `soft`.",
         "details": []
@@ -973,15 +973,15 @@
     ],
     "slider": [
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.12.0",
+        "date": "2026-11-17",
         "type": "Changed",
         "text": "**Slider**: the tooltip is 28px tall.",
         "details": []
       },
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.12.0",
+        "date": "2026-11-17",
         "type": "Fixed",
         "text": "Slider follows an inherited `dir=\"rtl\"`. It passed direction to Radix only from its own `dir` prop, so inside an RTL page the fill grew from the left and ArrowLeft lowered the value. It now resolves the inherited direction, as SteppedSlider and Scrubber already did.",
         "details": []
@@ -1003,8 +1003,8 @@
     ],
     "social-button": [
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.12.0",
+        "date": "2026-11-17",
         "type": "Changed",
         "text": "**Social Button**: buttons fit their label instead of using fixed widths.",
         "details": []
@@ -1013,8 +1013,8 @@
     "spinner": [],
     "steps": [
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.12.0",
+        "date": "2026-11-17",
         "type": "Added",
         "text": "Steps take `color` and `indicator=\"dot-sm\" | \"dot-lg\"`.",
         "details": []
@@ -1023,15 +1023,15 @@
     "streaming-text": [],
     "table": [
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.12.0",
+        "date": "2026-11-17",
         "type": "Changed",
         "text": "**Table** avatars are 24px in small rows and 40px in large rows, in avatar-and-text, avatar-only and stack cells, and the stack's count and add circles match.",
         "details": []
       },
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.12.0",
+        "date": "2026-11-17",
         "type": "Changed",
         "text": "**Table**:",
         "details": [
@@ -1040,8 +1040,8 @@
         ]
       },
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.12.0",
+        "date": "2026-11-17",
         "type": "Changed",
         "text": "Table checkbox cells have 12px padding at the start and none at the end (`.ds-table__cell--selection`), matching the Table item 1.2 checkbox cell in Figma. The checkbox sits 12px from the table edge, and the documented selection column is 36px wide instead of 42px.",
         "details": []
@@ -1084,15 +1084,15 @@
     ],
     "tabs": [
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.12.0",
+        "date": "2026-11-17",
         "type": "Added",
         "text": "Tabs `variant=\"pill\"` and `\"brand-pill\"`.",
         "details": []
       },
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.12.0",
+        "date": "2026-11-17",
         "type": "Changed",
         "text": "**Tabs**:",
         "details": [
@@ -1110,8 +1110,8 @@
     ],
     "tag": [
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.12.0",
+        "date": "2026-11-17",
         "type": "Changed",
         "text": "**Tag**:",
         "details": [
@@ -1126,8 +1126,8 @@
     "thinking-state": [],
     "timeline": [
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.12.0",
+        "date": "2026-11-17",
         "type": "Changed",
         "text": "**Timeline**:",
         "details": [
@@ -1139,8 +1139,8 @@
     "toast": [],
     "toggle": [
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.12.0",
+        "date": "2026-11-17",
         "type": "Changed",
         "text": "**Toggle**: trailing labels sit 12px from the switch.",
         "details": []

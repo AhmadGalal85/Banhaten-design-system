@@ -94,7 +94,7 @@ Open the live component page or run `npx banhaten docs input-group` to inspect s
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
-### Next release
+### 0.12.0 (2026-11-17)
 
 - **Changed:** **InputGroup** buttons fill the group's height, so a group with a button stays 32 or 36px instead of growing to 44px.
 <!-- recent-changes:end -->

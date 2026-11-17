@@ -134,7 +134,7 @@ This component relies on `@radix-ui/react-switch` for its base accessibility beh
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
-### Next release
+### 0.12.0 (2026-11-17)
 
 - **Changed:** **Toggle**: trailing labels sit 12px from the switch.
 <!-- recent-changes:end -->
