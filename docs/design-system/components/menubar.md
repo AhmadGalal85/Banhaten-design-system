@@ -82,7 +82,11 @@ Open the live component page or run `npx banhaten docs menubar` to inspect sourc
 <!-- recent-changes:start -->
 ## Recent changes
 
-Generated from CHANGELOG.md by `npm run changes:build`. No changelog entry is about this component yet; see the [changelog](../../../CHANGELOG.md) for changes across the system.
+Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
+
+### Next release
+
+- **Fixed:** `Menubar` no longer imports the unused `ChevronRightIcon`, which failed the same builds. The playground build now type-checks every registry file with `noUnusedLocals` and `noUnusedParameters` (`npm --prefix playground run typecheck:registry`), so this can't ship again.
 <!-- recent-changes:end -->
 
 <!-- registry-contract:start -->

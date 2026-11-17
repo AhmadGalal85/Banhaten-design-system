@@ -4,6 +4,15 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 
 ## Unreleased
 
+### Fixed
+
+- `Menu` no longer declares an unused `MenuCollisionPadding` type. Projects that build with `noUnusedLocals`, the create-vite default, failed to compile as soon as Menu or anything that uses it was installed.
+- `Menubar` no longer imports the unused `ChevronRightIcon`, which failed the same builds. The playground build now type-checks every registry file with `noUnusedLocals` and `noUnusedParameters` (`npm --prefix playground run typecheck:registry`), so this can't ship again.
+- `Toast` intents are visible. `toast.success`, `toast.danger`, `toast.warning` and `toast.info` show sonner's intent icon in the intent's accent color and set `data-type`; before, every intent looked like a default toast.
+- `Input`, `Textarea`, `InputOTP`, `NativeSelect` and `Autocomplete` show `message` (or `helperText`) in the error state when no `errorMessage` is given, instead of an empty helper row.
+- `banhaten init` removes an untouched create-vite starter stylesheet from the CSS file it adopts, keeping the file's own imports, and says so. The starter's unlayered `:root`, `#root` and `body` rules overrode Banhaten's base layer, leaving the app 1126px wide, centered and in system-ui. Other unlayered page-level rules are kept, with a warning.
+- `banhaten doctor` reports `unlayered-global-css` for unlayered `:root`, `html`, `body`, `#root`, heading and other page-level rules in the token stylesheet.
+
 ### Migration
 
 - `banhaten migrate sizes` renames old control `size` values and overridden size tokens to the shared scale for you. Run `banhaten update` first so the installed components accept the new names, then `banhaten migrate sizes` to preview and `banhaten migrate sizes --write` to apply. It renames each value once, straight from old to new, and only on components imported from your `aliases.ui` path. It leaves the installed component files and the generated token block alone. `size={variable}`, spread props, `buttonVariants(options)`, token names in class strings and `data-size` selectors are listed as manual follow-ups with their file and line. The run is recorded in `.banhaten/installed.json`, so running it again changes nothing, and a project already migrated by hand is detected and left as it is.

@@ -42,7 +42,8 @@ function getInputHelperText({
   isInvalid: boolean
   message?: React.ReactNode
 }) {
-  if (isInvalid) return errorMessage
+  // An invalid field still explains itself when only `message` is given.
+  if (isInvalid) return errorMessage ?? message
 
   return message
 }

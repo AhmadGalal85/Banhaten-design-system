@@ -175,7 +175,7 @@ const Autocomplete = React.forwardRef<HTMLDivElement, AutocompleteProps>(
         ? "error"
         : state ?? (hasSelection || query ? "filled" : "default")
     const shouldRenderLabel = hasLabel ?? hasRenderableContent(label)
-    const helperContent = isError ? errorMessage : helperText
+    const helperContent = isError ? (errorMessage ?? helperText) : helperText
     const shouldRenderHelper =
       hasHelperText ?? hasRenderableContent(helperContent)
     const menuOpen =

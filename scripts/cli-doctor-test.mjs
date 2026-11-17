@@ -98,6 +98,56 @@ try {
     )
   )
 
+  const cssPath = path.join(tempRoot, "src", "app", "globals.css")
+  await fs.appendFile(cssPath, "\nbody {\n  font: 18px/145% system-ui;\n}\n", "utf8")
+  const cssReport = JSON.parse(
+    (await runCliFrom(tempRoot, "doctor", "--json")).stdout
+  )
+  const unlayered = cssReport.diagnostics.find(
+    (item) => item.code === "unlayered-global-css"
+  )
+  assert.ok(unlayered, "doctor must report unlayered global CSS rules")
+  assert.equal(unlayered.file, "src/app/globals.css")
+  assert.match(unlayered.message, /`body`/)
+
+  // init adopts an untouched create-vite starter stylesheet by dropping its unlayered rules,
+  // and keeps (but warns about) a project's own global rules.
+  const starterRoot = path.join(tempRoot, "starter")
+  await writeMinimalProject(starterRoot, {
+    globalCss: `@import "./fonts.css";
+:root {
+  --accent: #aa3bff;
+  color-scheme: light dark;
+  font: 18px/145% system-ui;
+}
+
+#root {
+  width: 1126px;
+  margin: 0 auto;
+}
+`,
+  })
+  const starterInit = (await runCliFrom(starterRoot, "init")).stdout
+  assert.match(starterInit, /removed the create-vite starter styles from src[\\/]app[\\/]globals\.css/)
+  const starterCss = await fs.readFile(path.join(starterRoot, "src", "app", "globals.css"), "utf8")
+  assert.doesNotMatch(starterCss, /#root \{/)
+  assert.doesNotMatch(starterCss, /#aa3bff/)
+  assert.match(starterCss, /@import "\.\/fonts\.css";/)
+  assert.match(starterCss, /^@import "tailwindcss";/)
+
+  const customRoot = path.join(tempRoot, "custom")
+  await writeMinimalProject(customRoot, {
+    globalCss: `@import "tailwindcss";
+body {
+  background: white;
+}
+`,
+  })
+  const customInit = (await runCliFrom(customRoot, "init")).stdout
+  assert.match(customInit, /warning: src[\\/]app[\\/]globals\.css:\d+ unlayered `body` rule/)
+  const customCss = await fs.readFile(path.join(customRoot, "src", "app", "globals.css"), "utf8")
+  assert.match(customCss, /body \{\n  background: white;/)
+
   console.log("CLI doctor test passed")
 } finally {
   await fs.rm(tempRoot, { recursive: true, force: true })

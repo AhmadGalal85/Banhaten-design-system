@@ -171,7 +171,7 @@ const InputOTP = React.forwardRef<HTMLInputElement, InputOTPProps>(
     const isInvalid = visualState === "error" && !isDisabled
     const isComplete = valueChars.every(Boolean)
     const shouldRenderLabel = hasLabel ?? hasRenderableContent(label)
-    const helperText = isInvalid ? errorMessage : message
+    const helperText = isInvalid ? (errorMessage ?? message) : message
     const shouldRenderHelperText =
       hasHelperText ?? hasRenderableContent(helperText)
     const describedBy = [ariaDescribedBy, shouldRenderHelperText ? helperId : ""]

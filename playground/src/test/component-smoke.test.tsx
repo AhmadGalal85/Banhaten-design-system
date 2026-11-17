@@ -1223,6 +1223,19 @@ it("Toast renders semantic intents and action callbacks", async () => {
     screen.getByText("Invite sent").closest("[data-sonner-toast]")?.getAttribute("class")
   ).toContain("--bh-bg-info-subtle")
 
+  // The accent must be visible: each intent toast carries its type and an icon drawn in the accent.
+  for (const [text, type] of [
+    ["Project saved", "success"],
+    ["Review required", "warning"],
+    ["Unable to publish", "error"],
+    ["Invite sent", "info"],
+  ] as const) {
+    const toastElement = screen.getByText(text).closest("[data-sonner-toast]")
+    expect(toastElement?.getAttribute("data-type")).toBe(type)
+    expect(toastElement?.querySelector("[data-icon] svg")).not.toBeNull()
+    expect(toastElement?.getAttribute("class")).toContain("[&_[data-icon]]:text-[var(--bh-toast-accent)]")
+  }
+
   fireEvent.click(screen.getByRole("button", { name: "Undo" }))
   expect(onUndo).toHaveBeenCalledTimes(1)
   toast.dismiss()
@@ -1370,6 +1383,18 @@ it("Card and Alert production defaults do not invent product content or actions"
   expect(alert).toHaveAttribute("role", "status")
   expect(alert?.querySelector('[data-slot="alert-title"]')).toBeNull()
   expect(alert?.querySelector("button")).toBeNull()
+})
+
+it("Invalid fields fall back to message when no errorMessage is given", () => {
+  const { rerender } = render(<Input state="error" label="Amount" message="Enter a valid amount" />)
+  expect(screen.getByText("Enter a valid amount")).toBeInTheDocument()
+
+  rerender(<Input state="error" label="Amount" message="Enter a valid amount" errorMessage="Amount is required" />)
+  expect(screen.getByText("Amount is required")).toBeInTheDocument()
+  expect(screen.queryByText("Enter a valid amount")).toBeNull()
+
+  rerender(<Textarea hasError label="Notes" message="Add a short note" />)
+  expect(screen.getByText("Add a short note")).toBeInTheDocument()
 })
 
 it("Input optional icon slots default off, infer custom nodes, and preserve false", () => {

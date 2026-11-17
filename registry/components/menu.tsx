@@ -12,9 +12,6 @@ type MenuItemKind = "default" | "multiline" | "action" | "progress" | "button"
 type MenuItemState = "default" | "disabled"
 type MenuItemIconPosition = "leading" | "trailing"
 type MenuItemAvatarSize = "sm" | "lg"
-type MenuCollisionPadding = NonNullable<
-  React.ComponentProps<typeof DropdownMenuPrimitive.Content>["collisionPadding"]
->
 
 // Default Radix collisionPadding mirrors --bh-space-md-8.
 const MENU_COLLISION_PADDING_PX = 8

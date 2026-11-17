@@ -194,7 +194,7 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
       tagInputText,
       value,
     })
-    const helperText = isInvalid ? errorMessage : message
+    const helperText = isInvalid ? (errorMessage ?? message) : message
     const selectedTags = tags ?? []
     const shouldRenderLabel = hasLabel ?? hasRenderableContent(selectedLabel)
     const shouldRenderHelperText =

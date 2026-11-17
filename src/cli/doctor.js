@@ -2,6 +2,8 @@ import { createHash } from "node:crypto"
 import fs from "node:fs/promises"
 import path from "node:path"
 
+import { findUnlayeredGlobalRules } from "./global-css.js"
+
 const RECEIPT_FILE = ".banhaten/installed.json"
 const GUIDANCE_FILE = ".banhaten/USAGE.md"
 const SOURCE_EXTENSIONS = new Set([".js", ".jsx", ".ts", ".tsx"])
@@ -45,6 +47,7 @@ export async function inspectBanhatenProject({ cwd, registryVersion }) {
   } else {
     inspectReceiptVersion(receipt, registryVersion, diagnostics)
     await inspectManagedFiles(projectRoot, receipt, diagnostics)
+    await inspectGlobalCss(projectRoot, receipt, diagnostics)
   }
 
   if (!(await exists(guidancePath))) {
@@ -201,6 +204,35 @@ async function inspectManagedFiles(projectRoot, receipt, diagnostics) {
         })
       )
     }
+  }
+}
+
+async function inspectGlobalCss(projectRoot, receipt, diagnostics) {
+  const target = receipt.tokenCss?.target
+  if (typeof target !== "string") return
+  const resolved = path.resolve(projectRoot, target)
+  const relative = path.relative(projectRoot, resolved)
+  if (relative.startsWith("..") || path.isAbsolute(relative)) return
+
+  let content
+  try {
+    content = await fs.readFile(resolved, "utf8")
+  } catch (error) {
+    if (error.code === "ENOENT") return
+    throw error
+  }
+
+  for (const rule of findUnlayeredGlobalRules(content)) {
+    diagnostics.push(
+      diagnostic({
+        code: "unlayered-global-css",
+        file: normalizePath(relative),
+        line: rule.line,
+        message: `Unlayered \`${rule.selector}\` rule outranks Banhaten's \`@layer base\` styles.`,
+        recommendation: "Move it into `@layer base`, or remove it if it came from a project starter template.",
+        severity: "warning",
+      })
+    )
   }
 }
 

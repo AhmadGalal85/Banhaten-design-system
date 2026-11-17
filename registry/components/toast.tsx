@@ -49,7 +49,18 @@ const toastClassName = [
   "[--error-bg:var(--bh-bg-raised)] [--error-border:var(--bh-border-danger-subtle)] [--error-text:var(--bh-content-default)]",
   "[--warning-bg:var(--bh-bg-raised)] [--warning-border:var(--bh-border-warning-subtle)] [--warning-text:var(--bh-content-default)]",
   "[--info-bg:var(--bh-bg-raised)] [--info-border:var(--bh-border-info-subtle)] [--info-text:var(--bh-content-default)]",
+  // Intent toasts render sonner's typed icon; the intent class supplies the accent it is drawn in.
+  "[&_[data-icon]]:text-[var(--bh-toast-accent)]",
 ].join(" ")
+
+// Each intent goes through sonner's typed call so the toast gets its intent icon and data-type.
+const intentToast: Record<ToastIntent, typeof sonnerToast.success> = {
+  danger: sonnerToast.error,
+  default: sonnerToast,
+  info: sonnerToast.info,
+  success: sonnerToast.success,
+  warning: sonnerToast.warning,
+}
 
 function Toaster({
   className,
@@ -105,7 +116,7 @@ function Toaster({
 
 function showToast(message: React.ReactNode, options: ToastOptions = {}) {
   const { intent = "default", className, ...rest } = options
-  return sonnerToast(message, {
+  return intentToast[intent](message, {
     className: cn(intentClassNames[intent], className),
     ...rest,
   })

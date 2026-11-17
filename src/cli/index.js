@@ -35,8 +35,11 @@ import {
   validateReceiptDestinations,
 } from "./install-receipt.js"
 import {
+  detectStarterStylesheet,
   ensureGlobalCssImports,
+  findUnlayeredGlobalRules,
   removeExistingTokenBlock,
+  stripStarterStylesheet,
 } from "./global-css.js"
 import {
   printInstallHint,
@@ -870,10 +873,28 @@ async function writeGlobalCss(installPlan, options) {
     ? removeExistingTokenBlock(current, relative(cwd, cssPath))
     : { content: "", found: false }
 
+  const cssLabel = relative(cwd, cssPath)
+  const notes = []
+  let ownCss = tokenBlock.content
+  // First adoption of a scaffolder's untouched starter stylesheet: its unlayered rules would
+  // override Banhaten's base layer, so drop them and keep only the file's own imports.
+  const starter = current && !tokenBlock.found ? detectStarterStylesheet(ownCss) : null
+  if (starter) {
+    ownCss = stripStarterStylesheet(ownCss)
+    notes.push(
+      `note: removed the ${starter} starter styles from ${cssLabel}; they override Banhaten's base layer`
+    )
+  }
+
   const nextCss = current
-    ? `${tokenBlock.content.trimEnd()}\n\n${tokenCss}\n`
+    ? `${ownCss.trimEnd()}\n\n${tokenCss}\n`
     : `${tokenCss}\n`
   const next = ensureGlobalCssImports(nextCss)
+  for (const rule of findUnlayeredGlobalRules(next)) {
+    notes.push(
+      `warning: ${cssLabel}:${rule.line} unlayered \`${rule.selector}\` rule overrides Banhaten base styles; move it into \`@layer base\` or remove it`
+    )
+  }
 
   if (
     current &&
@@ -893,11 +914,11 @@ async function writeGlobalCss(installPlan, options) {
   }
 
   const status = await writeFile(cssPath, next, options)
-  const writes = [`${status} ${relative(cwd, cssPath)}`]
+  const writes = [`${status} ${cssLabel}`]
   if (options.showDiff && status === "would update" && current !== null) {
-    writes.push(formatUnifiedDiff(relative(cwd, cssPath), current, next))
+    writes.push(formatUnifiedDiff(cssLabel, current, next))
   }
-  return writes
+  return [...writes, ...notes]
 }
 
 async function writeAliasConfig(installPlan, options) {

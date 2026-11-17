@@ -122,7 +122,7 @@ const NativeSelect = React.forwardRef<HTMLSelectElement, NativeSelectProps>(
     const selectId = triggerId ?? generatedId
     const helperId = `${selectId}-helper`
     const visualState = disabled ? "disabled" : state
-    const helper = visualState === "error" ? errorMessage : helperText
+    const helper = visualState === "error" ? (errorMessage ?? helperText) : helperText
     const shouldRenderHelper = hasHelperText ?? Boolean(helper)
 
     return (

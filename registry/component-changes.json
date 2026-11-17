@@ -591,6 +591,13 @@
     "inline-citations": [],
     "input": [
       {
+        "version": "unreleased",
+        "date": null,
+        "type": "Fixed",
+        "text": "`Input`, `Textarea`, `InputOTP`, `NativeSelect` and `Autocomplete` show `message` (or `helperText`) in the error state when no `errorMessage` is given, instead of an empty helper row.",
+        "details": []
+      },
+      {
         "version": "0.12.0",
         "date": "2026-11-17",
         "type": "Added",
@@ -670,6 +677,13 @@
     "label": [],
     "menu": [
       {
+        "version": "unreleased",
+        "date": null,
+        "type": "Fixed",
+        "text": "`Menu` no longer declares an unused `MenuCollisionPadding` type. Projects that build with `noUnusedLocals`, the create-vite default, failed to compile as soon as Menu or anything that uses it was installed.",
+        "details": []
+      },
+      {
         "version": "0.6.0",
         "date": "2026-10-28",
         "type": "Added",
@@ -677,7 +691,15 @@
         "details": []
       }
     ],
-    "menubar": [],
+    "menubar": [
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Fixed",
+        "text": "`Menubar` no longer imports the unused `ChevronRightIcon`, which failed the same builds. The playground build now type-checks every registry file with `noUnusedLocals` and `noUnusedParameters` (`npm --prefix playground run typecheck:registry`), so this can't ship again.",
+        "details": []
+      }
+    ],
     "modal": [
       {
         "version": "0.12.0",
@@ -1136,7 +1158,15 @@
         ]
       }
     ],
-    "toast": [],
+    "toast": [
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Fixed",
+        "text": "`Toast` intents are visible. `toast.success`, `toast.danger`, `toast.warning` and `toast.info` show sonner's intent icon in the intent's accent color and set `data-type`; before, every intent looked like a default toast.",
+        "details": []
+      }
+    ],
     "toggle": [
       {
         "version": "0.12.0",

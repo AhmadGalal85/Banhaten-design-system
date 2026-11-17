@@ -90,6 +90,94 @@ export function ensureGlobalCssImports(content) {
   return `${TAILWIND_IMPORT}\n${FONT_IMPORTS.join("\n")}\n${cleaned}`
 }
 
+// Starter stylesheets that scaffolders write into the CSS file Banhaten adopts. Their rules are
+// unlayered, so they beat Banhaten's `@layer base` (font, colors, a fixed-width centered #root).
+// Detection needs every marker, so a project that has edited its stylesheet is never matched.
+const STARTER_STYLESHEETS = [
+  { name: "create-vite", markers: ["--accent: #aa3bff", "#root {", "color-scheme: light dark"] },
+  { name: "create-vite", markers: ["#646cff", "color-scheme: light dark", "place-items: center"] },
+]
+
+export function detectStarterStylesheet(content) {
+  for (const starter of STARTER_STYLESHEETS) {
+    if (starter.markers.every((marker) => content.includes(marker))) return starter.name
+  }
+  return null
+}
+
+// Keeps the stylesheet's own @import lines and drops the starter rules.
+export function stripStarterStylesheet(content) {
+  return splitLinesPreservingEndings(content)
+    .filter((line) => readCssImportSpecifier(line) !== null)
+    .join("")
+}
+
+const GLOBAL_SELECTOR =
+  /^(?::root|html|body|#root|#app|#__next|\*|h[1-6]|p|a|button|input|code)(?:$|[\s:.[>+~,])/
+const LAYER_FREE_BLOCK_AT_RULES = ["@media", "@supports", "@container"]
+
+// Lists unlayered rules outside the Banhaten token block that target page-level selectors.
+// Such rules outrank everything Banhaten puts in `@layer base`.
+export function findUnlayeredGlobalRules(content) {
+  // Blank out the generated block and comments line by line so reported line numbers stay true.
+  let inTokenBlock = false
+  const source = splitLinesPreservingEndings(content)
+    .map((line) => {
+      const trimmed = line.trimStart()
+      if (trimmed.startsWith(CSS_START)) inTokenBlock = true
+      const blank = inTokenBlock
+      if (trimmed.startsWith(CSS_END)) inTokenBlock = false
+      return blank ? line.replace(/[^\r\n]/g, " ") : line
+    })
+    .join("")
+    .replace(/\/\*[\s\S]*?\*\//g, (comment) => comment.replace(/[^\n]/g, " "))
+  const rules = []
+  // Each frame: is this block a place where unlayered style rules can appear?
+  const stack = [true]
+  let prelude = ""
+  let preludeStart = 0
+
+  for (let index = 0; index < source.length; index += 1) {
+    const character = source[index]
+    if (character === "{") {
+      const header = prelude.trim()
+      const unlayeredContext = stack[stack.length - 1]
+      if (header.startsWith("@")) {
+        stack.push(
+          unlayeredContext && LAYER_FREE_BLOCK_AT_RULES.some((rule) => header.startsWith(rule))
+        )
+      } else {
+        if (unlayeredContext) {
+          const selectors = header.split(",").map((selector) => selector.trim()).filter(Boolean)
+          const globalSelectors = selectors.filter((selector) => GLOBAL_SELECTOR.test(selector))
+          if (globalSelectors.length) {
+            rules.push({
+              line: source.slice(0, preludeStart).split("\n").length,
+              selector: globalSelectors.join(", "),
+            })
+          }
+        }
+        // Declarations and nested rules inside a style rule are already reported with it.
+        stack.push(false)
+      }
+      prelude = ""
+      preludeStart = index + 1
+    } else if (character === "}") {
+      if (stack.length > 1) stack.pop()
+      prelude = ""
+      preludeStart = index + 1
+    } else if (character === ";") {
+      prelude = ""
+      preludeStart = index + 1
+    } else {
+      if (!prelude.trim() && /\S/.test(character)) preludeStart = index
+      prelude += character
+    }
+  }
+
+  return rules
+}
+
 function splitLinesPreservingEndings(content) {
   const lines = []
   let lineStart = 0
