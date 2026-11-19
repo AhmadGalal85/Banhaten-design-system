@@ -17,12 +17,15 @@ import {
 type ActivityPeriod = "weekly" | "monthly" | "yearly"
 
 const periods: ActivityPeriod[] = ["weekly", "monthly", "yearly"]
-const periodCopy: Record<
-  "en" | "ar",
-  Record<ActivityPeriod, string>
-> = {
-  en: { monthly: "Monthly", weekly: "Weekly", yearly: "Yearly" },
-  ar: { monthly: "شهري", weekly: "أسبوعي", yearly: "سنوي" },
+const periodLabels: Record<ActivityPeriod, string> = {
+  monthly: "Monthly",
+  weekly: "Weekly",
+  yearly: "Yearly",
+}
+const periodOffsets: Record<ActivityPeriod, number> = {
+  monthly: 6,
+  weekly: 0,
+  yearly: 11,
 }
 
 function levelFromSeed(seed: number): ActivityHeatmapLevel {
@@ -35,7 +38,7 @@ function levelFromSeed(seed: number): ActivityHeatmapLevel {
 
 function createActivityItems(
   seedOffset = 0,
-  columns = 39,
+  columns = 36,
   locale: "en" | "ar" = "en"
 ): ActivityHeatmapItem[] {
   return Array.from({ length: columns * 7 }, (_, index) => {
@@ -57,6 +60,39 @@ function createActivityItems(
 }
 
 const baseItems = createActivityItems()
+const rtlItems = createActivityItems(0, 36, "ar")
+
+// The sample data the period and RTL examples generate, as copyable code.
+const activityItemsCode = `function levelFromSeed(seed: number): ActivityHeatmapLevel {
+  if (seed < 4) return 0
+  if (seed < 9) return 1
+  if (seed < 14) return 2
+  if (seed < 16) return 3
+  return 4
+}
+
+function createActivityItems(
+  seedOffset = 0,
+  columns = 36,
+  locale: "en" | "ar" = "en"
+): ActivityHeatmapItem[] {
+  return Array.from({ length: columns * 7 }, (_, index) => {
+    const column = Math.floor(index / 7)
+    const row = index % 7
+    const seed =
+      (column * 11 + row * 7 + column * row * 5 + seedOffset) % 17
+    const level = levelFromSeed(seed)
+
+    return {
+      id: \`\${seedOffset}-\${index}\`,
+      label:
+        locale === "ar"
+          ? \`الأسبوع \${column + 1}، اليوم \${row + 1}، مستوى النشاط \${level} من 4\`
+          : \`Week \${column + 1}, day \${row + 1}, activity level \${level} of 4\`,
+      level,
+    }
+  })
+}`
 
 const baseCode = `import {
   ActivityHeatmap,
@@ -72,7 +108,7 @@ const items: ActivityHeatmapItem[] = activity.map((level, index) => ({
 export function ActivityHeatmapBase() {
   return (
     <ActivityHeatmap
-      ariaLabel="Weekly visits to Atrib Clinics over the last 39 weeks"
+      ariaLabel="Weekly visits to the clinic over the last 36 weeks"
       items={items}
     />
   )
@@ -80,63 +116,71 @@ export function ActivityHeatmapBase() {
 
 const levelsCode = `<ActivityHeatmap
   ariaLabel="Activity intensity levels from zero through four"
-  items={[0, 1, 2, 3, 4].flatMap((level) =>
+  items={([0, 1, 2, 3, 4] as ActivityHeatmapLevel[]).flatMap((level) =>
     Array.from({ length: 7 }, (_, row) => ({
       id: \`\${level}-\${row}\`,
-      label: \`Level \${level} of 4\`,
+      label: \`Activity level \${level} of 4\`,
       level,
-    })),
+    }))
   )}
 />`
 
-const periodsCode = `const [period, setPeriod] = useState("weekly")
+const periodsCode = `${activityItemsCode}
 
-<>
-  <SegmentedControl
-    aria-label="Activity period"
-    onValueChange={(value) => value && setPeriod(value)}
-    value={period}
-  >
-    {(["weekly", "monthly", "yearly"] as const).map((option) => (
-      <SegmentedControlItem key={option} value={option}>
-        {option}
-      </SegmentedControlItem>
-    ))}
-  </SegmentedControl>
-  <ActivityHeatmap
-    ariaLabel={\`\${period} visits to Atrib Clinics\`}
-    items={itemsByPeriod[period]}
-  />
-</>`
+const periodLabels = { monthly: "Monthly", weekly: "Weekly", yearly: "Yearly" }
+const periodOffsets = { monthly: 6, weekly: 0, yearly: 11 }
 
-const rtlCode = `<div dir="rtl">
-  <ActivityHeatmap
-    ariaLabel="زيارات عيادات أتريب خلال آخر ٣٩ أسبوعاً، عرض أسبوعي"
-    dir="rtl"
-    items={items}
-  />
-</div>`
+const [period, setPeriod] = React.useState<keyof typeof periodLabels>("weekly")
 
-function PeriodDemo({ locale = "en" }: { locale?: "en" | "ar" }) {
+return (
+  <section className="grid min-w-0 gap-[var(--bh-space-3xl-16)]">
+    <header className="flex min-w-0 items-baseline justify-between gap-[var(--bh-space-3xl-16)]">
+      <span className="text-[length:var(--bh-text-body-sm-medium-font-size)] font-[var(--bh-text-body-sm-medium-font-weight)] text-[var(--bh-content-subtle)]">
+        Clinic visits
+      </span>
+      <SegmentedControl
+        aria-label="Activity period"
+        onValueChange={(value) => {
+          if (typeof value === "string" && value) {
+            setPeriod(value as keyof typeof periodLabels)
+          }
+        }}
+        value={period}
+      >
+        {(["weekly", "monthly", "yearly"] as const).map((option) => (
+          <SegmentedControlItem key={option} value={option}>
+            {periodLabels[option]}
+          </SegmentedControlItem>
+        ))}
+      </SegmentedControl>
+    </header>
+
+    <ActivityHeatmap
+      ariaLabel={\`\${periodLabels[period]} visits to the clinic over the last 36 weeks\`}
+      items={createActivityItems(periodOffsets[period])}
+    />
+  </section>
+)`
+
+const rtlCode = `${activityItemsCode}
+
+<ActivityHeatmap
+  ariaLabel="زيارات العيادة خلال آخر ٣٦ أسبوعاً"
+  dir="rtl"
+  items={createActivityItems(0, 36, "ar")}
+/>`
+
+function PeriodExample() {
   const [period, setPeriod] = React.useState<ActivityPeriod>("weekly")
-  const rtl = locale === "ar"
-  const offsets: Record<ActivityPeriod, number> = {
-    monthly: 6,
-    weekly: 0,
-    yearly: 11,
-  }
 
   return (
-    <section
-      className="grid min-w-0 gap-[var(--bh-space-3xl-16)]"
-      dir={rtl ? "rtl" : "ltr"}
-    >
+    <section className="grid min-w-0 gap-[var(--bh-space-3xl-16)]">
       <header className="flex min-w-0 items-baseline justify-between gap-[var(--bh-space-3xl-16)]">
         <span className="text-[length:var(--bh-text-body-sm-medium-font-size)] font-[var(--bh-text-body-sm-medium-font-weight)] text-[var(--bh-content-subtle)]">
-          {rtl ? "زيارات العيادة" : "Clinic visits"}
+          Clinic visits
         </span>
         <SegmentedControl
-          aria-label={rtl ? "فترة النشاط" : "Activity period"}
+          aria-label="Activity period"
           onValueChange={(value) => {
             if (typeof value === "string" && value) {
               setPeriod(value as ActivityPeriod)
@@ -146,20 +190,15 @@ function PeriodDemo({ locale = "en" }: { locale?: "en" | "ar" }) {
         >
           {periods.map((option) => (
             <SegmentedControlItem key={option} value={option}>
-              {periodCopy[locale][option]}
+              {periodLabels[option]}
             </SegmentedControlItem>
           ))}
         </SegmentedControl>
       </header>
 
       <ActivityHeatmap
-        ariaLabel={
-          rtl
-            ? `زيارات عيادات أتريب خلال آخر ٣٩ أسبوعاً، عرض ${periodCopy.ar[period]}`
-            : `${periodCopy.en[period]} visits to Atrib Clinics over the last 39 weeks`
-        }
-        dir={rtl ? "rtl" : "ltr"}
-        items={createActivityItems(offsets[period], 39, locale)}
+        ariaLabel={`${periodLabels[period]} visits to the clinic over the last 36 weeks`}
+        items={createActivityItems(periodOffsets[period])}
       />
     </section>
   )
@@ -170,17 +209,17 @@ export default function ActivityHeatmapPage() {
     <ComponentDocPage
       componentId="activity-heatmap"
       title="Activity Heatmap"
-      description="A token-only seven-day activity grid with five semantic intensity levels, period-ready composition, responsive horizontal overflow, descriptive cells, and logical RTL placement."
+      description="A grid that shades each day by how much activity it had."
       base={{
         children: (
           <ActivityHeatmap
-            ariaLabel="Weekly visits to Atrib Clinics over the last 39 weeks"
+            ariaLabel="Weekly visits to the clinic over the last 36 weeks"
             items={baseItems}
           />
         ),
         code: baseCode,
         description:
-          "Thirty-nine week columns reproduce the selected dashboard pattern. Cell size, gap, radius, and every intensity color resolve through existing Banhaten tokens.",
+          "Thirty-six week columns reproduce the selected dashboard pattern. Cell size, gap, radius, and every intensity color resolve through existing Banhaten tokens.",
       }}
       anatomy={{
         description:
@@ -219,37 +258,36 @@ const activityHeatmapAlternatives: DocAlternative[] = [
   {
     id: "levels",
     title: "Intensity levels",
-    description:
-      "Seven cells per level show the complete neutral-to-purple scale without introducing a component-specific color ramp.",
     code: levelsCode,
     children: (
       <ActivityHeatmap
         ariaLabel="Activity intensity levels from zero through four"
-        items={([0, 1, 2, 3, 4] as ActivityHeatmapLevel[]).flatMap(
-          (level) =>
-            Array.from({ length: 7 }, (_, row) => ({
-              id: `${level}-${row}`,
-              label: `Activity level ${level} of 4`,
-              level,
-            }))
+        items={([0, 1, 2, 3, 4] as ActivityHeatmapLevel[]).flatMap((level) =>
+          Array.from({ length: 7 }, (_, row) => ({
+            id: `${level}-${row}`,
+            label: `Activity level ${level} of 4`,
+            level,
+          }))
         )}
       />
     ),
   },
   {
     id: "periods",
-    title: "Period switching",
-    description:
-      "The heatmap stays data-only; a product can compose its own weekly, monthly, or yearly controls around the stable grid API.",
+    title: "Period switch",
     code: periodsCode,
-    children: <PeriodDemo />,
+    children: <PeriodExample />,
   },
   {
     id: "rtl",
-    title: "RTL activity",
-    description:
-      "Arabic copy and `dir=rtl` place the first supplied week at the logical start edge while retaining the same token contract.",
+    title: "Right to left",
     code: rtlCode,
-    children: <PeriodDemo locale="ar" />,
+    children: (
+      <ActivityHeatmap
+        ariaLabel="زيارات العيادة خلال آخر ٣٦ أسبوعاً"
+        dir="rtl"
+        items={rtlItems}
+      />
+    ),
   },
 ]
