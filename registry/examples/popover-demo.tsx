@@ -41,8 +41,8 @@ import { Select } from "@/components/ui/select"
 import { ToggleField } from "@/components/ui/toggle"
 
 const filterOptions = ["All", "Pending", "Shipped", "Delivered"]
-const rtlTitle = "مركز شحن بنها"
-const rtlDescription = "استلم طردك من 9:00 إلى 17:00، من الأحد إلى الخميس."
+const rtlTitle = "نقطة الاستلام"
+const rtlDescription = "استلم طردك من 9:00 ص إلى 5:00 م، من الأحد إلى الخميس."
 
 export function PopoverDemo() {
   return (
@@ -175,7 +175,7 @@ export function PopoverDemo() {
             <PopoverContent align="center" size="sm">
               <PopoverTitle>Delivery fee</PopoverTitle>
               <PopoverDescription>
-                EGP 35 inside Banha, EGP 60 to Toukh.
+                EGP 35 inside Banha, EGP 60 elsewhere.
               </PopoverDescription>
             </PopoverContent>
           </Popover>
@@ -190,9 +190,9 @@ export function PopoverDemo() {
               </Button>
             </PopoverTrigger>
             <PopoverContent align="center" showArrow={false} size="sm">
-              <PopoverTitle>Banha hub</PopoverTitle>
+              <PopoverTitle>Pickup point</PopoverTitle>
               <PopoverDescription>
-                Collect parcels 9:00 to 17:00, Sunday to Thursday.
+                Collect parcels 9:00 AM to 5:00 PM, Sunday to Thursday.
               </PopoverDescription>
             </PopoverContent>
           </Popover>
@@ -379,9 +379,9 @@ const popoverExamplePlacementClasses: Record<PopoverExamplePlacement, string> = 
 function BasicPopoverContent() {
   return (
     <>
-      <PopoverTitle>Banha hub</PopoverTitle>
+      <PopoverTitle>Pickup point</PopoverTitle>
       <PopoverDescription>
-        Collect parcels 9:00 to 17:00, Sunday to Thursday.
+        Collect parcels 9:00 AM to 5:00 PM, Sunday to Thursday.
       </PopoverDescription>
     </>
   )
@@ -392,9 +392,9 @@ function LargeContent() {
     <>
       <PopoverHeader>
         <div className="grid min-w-0 gap-[var(--bh-space-xs-4)]">
-          <PopoverTitle>Details</PopoverTitle>
+          <PopoverTitle>Parcel details</PopoverTitle>
           <PopoverDescription>
-            Parcel NS-2071 with documents from Atrib Labs to Malek in Toukh.
+            Documents for Malek, arriving tomorrow.
           </PopoverDescription>
         </div>
         <PopoverClose />
@@ -475,13 +475,13 @@ function SettingsContent() {
       <PopoverHeader>
         <div className="grid min-w-0 gap-[var(--bh-space-xs-4)]">
           <PopoverTitle>Settings</PopoverTitle>
-          <PopoverDescription>Choose alerts for your Banha trains.</PopoverDescription>
+          <PopoverDescription>Choose which alerts you get.</PopoverDescription>
         </div>
         <PopoverClose />
       </PopoverHeader>
       <PopoverBody>
-        <ToggleField controlPosition="end" defaultChecked label="Train delay alerts" />
-        <ToggleField controlPosition="end" defaultChecked label="Platform changes" />
+        <ToggleField controlPosition="end" defaultChecked label="Order updates" />
+        <ToggleField controlPosition="end" defaultChecked label="Delivery reminders" />
         <ToggleField controlPosition="end" label="Dark mode" />
         <Select
           className="[--bh-select-width:100%]"

@@ -33,7 +33,7 @@ Generated from `recommendedFor` and `avoidWhen` in the component's registry cont
       <PopoverTitle>Filters</PopoverTitle>
       <PopoverClose />
     </PopoverHeader>
-    <PopoverBody>Filter shipments by town.</PopoverBody>
+    <PopoverBody>Filter shipments by status.</PopoverBody>
   </PopoverContent>
 </Popover>
 ```
