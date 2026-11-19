@@ -160,6 +160,59 @@ type SelectItemLabelRegistry = (
 const SelectItemLabelRegistryContext =
   React.createContext<SelectItemLabelRegistry | null>(null)
 
+/**
+ * The label of each item value, for showing picked values in the trigger.
+ * Labels come from a static scan of `children` plus whatever the hidden
+ * label-collection pass (`SelectItemLabels`) reports, so items inside wrapper
+ * components are found too.
+ */
+function useSelectItemLabels(children: React.ReactNode) {
+  const itemLabels = React.useMemo(
+    () => collectSelectItemLabels(children),
+    [children]
+  )
+  const registeredLabelsRef = React.useRef(new Map<string, React.ReactNode>())
+  const [, setLabelsVersion] = React.useState(0)
+  const registerItemLabel = React.useCallback<SelectItemLabelRegistry>(
+    (itemValue, itemLabel) => {
+      const labels = registeredLabelsRef.current
+      const isNew = !labels.has(itemValue)
+      const previous = labels.get(itemValue)
+      labels.set(itemValue, itemLabel)
+      // Re-render only when the readable text changes, so element labels that
+      // are recreated on every render cannot loop. Entries are kept after an
+      // item unmounts: a picked value keeps its last known label.
+      if (isNew || getLabelKey(previous) !== getLabelKey(itemLabel)) {
+        setLabelsVersion((version) => version + 1)
+      }
+    },
+    []
+  )
+  const getItemLabel = (itemValue: string): React.ReactNode =>
+    registeredLabelsRef.current.get(itemValue) ??
+    itemLabels.get(itemValue) ??
+    itemValue
+
+  return { getItemLabel, registerItemLabel }
+}
+
+/** Renders the items once more, hidden, so each one reports its label. */
+function SelectItemLabels({
+  children,
+  register,
+}: {
+  children: React.ReactNode
+  register: SelectItemLabelRegistry
+}) {
+  return (
+    <span hidden data-slot="select-item-labels">
+      <SelectItemLabelRegistryContext.Provider value={register}>
+        {children}
+      </SelectItemLabelRegistryContext.Provider>
+    </span>
+  )
+}
+
 const useIsomorphicLayoutEffect =
   typeof window === "undefined" ? React.useEffect : React.useLayoutEffect
 
@@ -301,7 +354,20 @@ const SelectSingleField = React.forwardRef<HTMLDivElement, SelectProps>(function
   const resolvedDir = dir
   const triggerVisualState = triggerProps?.disabled ? "disabled" : state
   const isError = triggerVisualState === "error"
-  const selectedValue = value
+  // Mirror Radix's value so the trigger can show the picked item's label when
+  // no `value` display node is passed, controlled or not.
+  const [uncontrolledSelectValue, setUncontrolledSelectValue] = React.useState(
+    defaultSelectValue
+  )
+  const currentSelectValue = selectValue ?? uncontrolledSelectValue
+  const { getItemLabel, registerItemLabel } = useSelectItemLabels(children)
+  const selectedValue =
+    value ??
+    (currentSelectValue ? getItemLabel(currentSelectValue) : undefined)
+  const handleValueChange = (nextValue: string) => {
+    if (selectValue === undefined) setUncontrolledSelectValue(nextValue)
+    onValueChange?.(nextValue)
+  }
   const selectedPlaceholder = placeholder
   const selectedLabel = label
   const selectedOptional = optionalText
@@ -332,7 +398,7 @@ const SelectSingleField = React.forwardRef<HTMLDivElement, SelectProps>(function
       dir={resolvedDir === "auto" ? undefined : resolvedDir}
       disabled={triggerVisualState === "disabled"}
       name={name}
-      onValueChange={onValueChange}
+      onValueChange={handleValueChange}
       value={selectValue}
       {...rootOpenProps}
     >
@@ -405,6 +471,10 @@ const SelectSingleField = React.forwardRef<HTMLDivElement, SelectProps>(function
             {selectedHelper}
           </SelectHelperText>
         ) : null}
+
+        {shouldRenderMenu && value === undefined ? (
+          <SelectItemLabels register={registerItemLabel}>{children}</SelectItemLabels>
+        ) : null}
       </SelectRoot>
     </SelectPrimitive.Root>
   )
@@ -474,27 +544,7 @@ const SelectMultipleField = React.forwardRef<HTMLDivElement, SelectProps>(functi
   const isOpen = !isDisabled && (open ?? uncontrolledOpen)
   const triggerRef = React.useRef<HTMLDivElement | null>(null)
   const menuRef = React.useRef<HTMLDivElement | null>(null)
-  const itemLabels = React.useMemo(
-    () => collectSelectItemLabels(children),
-    [children]
-  )
-  const registeredLabelsRef = React.useRef(new Map<string, React.ReactNode>())
-  const [, setLabelsVersion] = React.useState(0)
-  const registerItemLabel = React.useCallback<SelectItemLabelRegistry>(
-    (itemValue, itemLabel) => {
-      const labels = registeredLabelsRef.current
-      const isNew = !labels.has(itemValue)
-      const previous = labels.get(itemValue)
-      labels.set(itemValue, itemLabel)
-      // Re-render only when the readable text changes, so element labels that
-      // are recreated on every render cannot loop. Entries are kept after an
-      // item unmounts: a picked value keeps its last known label.
-      if (isNew || getLabelKey(previous) !== getLabelKey(itemLabel)) {
-        setLabelsVersion((version) => version + 1)
-      }
-    },
-    []
-  )
+  const { getItemLabel, registerItemLabel } = useSelectItemLabels(children)
   const selectedHelper = isError ? errorMessage : helperText
   const shouldRenderLabel = hasLabel ?? hasRenderableContent(label)
   const shouldRenderHelperText =
@@ -511,10 +561,7 @@ const SelectMultipleField = React.forwardRef<HTMLDivElement, SelectProps>(functi
   const triggerLabelledBy =
     ariaLabelledBy ?? (shouldRenderLabel && !ariaLabel ? labelId : undefined)
   const selectedItems = selectedValues.map((itemValue) => ({
-    label:
-      registeredLabelsRef.current.get(itemValue) ??
-      itemLabels.get(itemValue) ??
-      itemValue,
+    label: getItemLabel(itemValue),
     value: itemValue,
   }))
   const summary = hasRenderableContent(value)
@@ -724,11 +771,7 @@ const SelectMultipleField = React.forwardRef<HTMLDivElement, SelectProps>(functi
           </SelectHelperText>
         ) : null}
 
-        <span hidden data-slot="select-item-labels">
-          <SelectItemLabelRegistryContext.Provider value={registerItemLabel}>
-            {children}
-          </SelectItemLabelRegistryContext.Provider>
-        </span>
+        <SelectItemLabels register={registerItemLabel}>{children}</SelectItemLabels>
 
         {name
           ? selectedValues.map((itemValue) => (
