@@ -24,13 +24,13 @@ const breadcrumbItems: BreadcrumbItem[] = [
   { label: "Home", href: "#", icon: <BreadcrumbHomeIcon /> },
   { label: "Atrib Labs", href: "#", icon: <BreadcrumbFolderIcon /> },
   { label: "Projects", href: "#" },
-  { label: "Atrib Clinics app", current: true },
+  { label: "Clinic booking app", current: true },
 ];
 
 const rtlBreadcrumbItems: BreadcrumbItem[] = [
   { label: "\u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629", href: "#", icon: <BreadcrumbHomeIcon /> },
   { label: "\u0623\u062a\u0631\u064a\u0628 \u0644\u0627\u0628\u0632", href: "#", icon: <BreadcrumbFolderIcon /> },
-  { label: "\u062a\u0637\u0628\u064a\u0642 \u0639\u064a\u0627\u062f\u0627\u062a \u0623\u062a\u0631\u064a\u0628", current: true },
+  { label: "\u062a\u0637\u0628\u064a\u0642 \u062d\u062c\u0632 \u0627\u0644\u0639\u064a\u0627\u062f\u0629", current: true },
 ];
 
 const rtlBreadcrumbAriaLabel = "\u0627\u0644\u0645\u0633\u0627\u0631";
@@ -43,10 +43,10 @@ const uploadFiles: FileUploadFile[] = [
 ];
 
 const projectRows: ProjectRow[] = [
-  { id: "1", name: "Atrib Clinics booking", leader: "Menna Hassan", role: "Engineering manager", progress: 84, status: "On track", deadline: "Nov 26" },
-  { id: "2", name: "Farid Nada Pharmacy chat", leader: "Ahmed Galal", role: "Product designer", progress: 64, status: "Review", deadline: "Dec 3" },
-  { id: "3", name: "Moshtohor Farms launch", leader: "Laila Mansour", role: "People & HR lead", progress: 38, status: "Blocked", deadline: "Dec 10" },
-  { id: "4", name: "Al-Fellal Bookshop site", leader: "Malek Adel", role: "Frontend engineer", progress: 92, status: "On track", deadline: "Dec 17", state: "disabled" },
+  { id: "1", name: "Clinic booking app", leader: "Menna Hassan", role: "Engineering manager", progress: 84, status: "On track", deadline: "Nov 26" },
+  { id: "2", name: "Support chat", leader: "Ahmed Galal", role: "Product designer", progress: 64, status: "Review", deadline: "Dec 3" },
+  { id: "3", name: "Website redesign", leader: "Laila Mansour", role: "People & HR lead", progress: 38, status: "Blocked", deadline: "Dec 10" },
+  { id: "4", name: "Banha bookshop site", leader: "Malek Adel", role: "Frontend engineer", progress: 92, status: "On track", deadline: "Dec 17", state: "disabled" },
 ];
 
 const columns: TableColumn<ProjectRow>[] = [
