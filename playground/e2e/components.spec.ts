@@ -526,23 +526,28 @@ test.describe("documentation shell", () => {
     )
   })
 
-  test("preview/code tabs expose a complete keyboard tab contract", async ({ page }) => {
-    await page.goto("/#item")
-    // The canonical preview now lives in the page shell's Base section.
-    const docs = page.locator("#item-base")
-    const previewTab = docs.getByRole("tab", { name: "Preview" }).first()
-    const codeTab = docs.getByRole("tab", { name: "Code" }).first()
-    const panelId = await previewTab.getAttribute("aria-controls")
+  test("example code expands from the View code button", async ({ page }) => {
+    await page.goto("/#checkbox")
+    const example = page.locator("#checkbox-alternative-indeterminate")
+    const toggle = example.getByRole("button", { name: /View code/ })
+    const codeRegion = page.locator(`[id="${await toggle.getAttribute("aria-controls")}"]`)
 
-    expect(panelId).toBeTruthy()
-    await expect(page.locator(`[id="${panelId}"]`)).toHaveAttribute(
-      "aria-labelledby",
-      await previewTab.getAttribute("id") || ""
-    )
-    await previewTab.focus()
-    await page.keyboard.press("End")
-    await expect(codeTab).toBeFocused()
-    await expect(codeTab).toHaveAttribute("aria-selected", "true")
+    // Long code starts collapsed: hidden from assistive tech and out of the tab order.
+    await expect(toggle).toHaveAttribute("aria-expanded", "false")
+    await expect(codeRegion.locator("pre")).toHaveAttribute("aria-hidden", "true")
+    await expect(codeRegion.locator("pre")).toHaveAttribute("tabindex", "-1")
+
+    await toggle.focus()
+    await page.keyboard.press("Enter")
+    const hide = example.getByRole("button", { name: /Hide code/ })
+    await expect(hide).toHaveAttribute("aria-expanded", "true")
+    await expect(codeRegion.locator("pre")).not.toHaveAttribute("aria-hidden", "true")
+    await expect(codeRegion.locator("pre")).toHaveAttribute("tabindex", "0")
+
+    // Every example heading is linked from "On this page".
+    await expect(
+      page.locator('aside a[href="#checkbox-alternative-indeterminate-title"]')
+    ).toHaveText("Indeterminate")
   })
 
   test("overview has no blocking non-contrast accessibility violations", async ({ page }) => {
