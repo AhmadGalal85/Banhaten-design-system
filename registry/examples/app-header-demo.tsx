@@ -23,10 +23,10 @@ export function AppHeaderDemo() {
       <AppHeaderEnd>
         <AppHeaderSearch onSubmit={(event) => event.preventDefault()}>
           <Input
-            aria-label="Search Atrib Labs"
+            aria-label="Search"
             hasHelperText={false}
             hasLabel={false}
-            placeholder="Search Atrib Labs"
+            placeholder="Search"
             type="search"
           />
         </AppHeaderSearch>

@@ -43,10 +43,10 @@ Put Breadcrumbs or a short location label in `AppHeaderStart`, and search and ac
   <AppHeaderEnd>
     <AppHeaderSearch onSubmit={search}>
       <Input
-        aria-label="Search Atrib Labs"
+        aria-label="Search"
         hasHelperText={false}
         hasLabel={false}
-        placeholder="Search Atrib Labs"
+        placeholder="Search"
         type="search"
       />
     </AppHeaderSearch>
