@@ -72,7 +72,7 @@ The implementation covers the Alert matrix from Figma:
 - Compact alerts are `470px` wide and `52px` tall with `14px` padding.
 - Expandable alerts are `500px` wide, content-sized, and use `14px` padding on every side.
 - `isExpandable` falls back to the compact layout when there is no description and no visible action. A description without actions matches the library Alert with Actions Links turned off.
-- Compact rows use `8px` radius; expandable rows use `10px` radius.
+- Compact rows use `12px` radius; expandable rows use `16px` radius.
 - Status glyphs are `18px` in `20px` slots; close controls are `20px` with a `16px` close glyph.
 - Compact content uses `8px` between icon and title.
 - Expanded titles align to the block-start edge of the status icon.
@@ -92,7 +92,7 @@ The component consumes Banhaten semantic tokens and component aliases. Do not ha
 - Backgrounds: `--bh-bg-danger-subtle`, `--bh-bg-success-subtle`, `--bh-bg-warning-subtle`, `--bh-bg-info-subtle`, `--bh-bg-neutral-subtle`
 - Borders: `--bh-border-danger-subtle`, `--bh-border-success-subtle`, `--bh-border-warning-subtle`, `--bh-border-info-subtle`, `--bh-border-subtle`, `--bh-border-default`
 - Content: `--bh-content-danger-strong`, `--bh-content-success-strong`, `--bh-content-warning-strong`, `--bh-content-brand-strong` for titles and descriptions; `--bh-content-danger-default`, `--bh-content-success-default`, `--bh-content-warning-default`, `--bh-content-brand-default` for icons; `--bh-content-default`
-- Shape: `--bh-radius-lg-8`, `--bh-radius-xl-10`, `--bh-radius-full`
+- Shape: `--bh-radius-2xl-12`, `--bh-radius-3xl-16`, `--bh-radius-full`
 - Space: `--bh-space-xs-4`, `--bh-space-md-8`, `--bh-space-xl-12`, `--bh-space-2xl-14`, `--bh-space-3xl-16`, `--bh-space-4xl-20`
 
 <!-- accessibility-status:start -->
@@ -140,12 +140,13 @@ Open the live component page or run `npx banhaten docs alert` to inspect source 
 <!-- recent-changes:start -->
 ## Recent changes
 
-Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
+Generated from CHANGELOG.md by `npm run changes:build`. Showing the latest 6 of 7; the [changelog](../../../CHANGELOG.md) has the rest.
 
 ### Next release
 
 - **Changed:** `Alert` padding is 14px on every side for both layouts, matching the Figma library. Before, compact was 16px and expandable was 20px top and bottom, 16px left and right. Compact alerts are now 52px tall, down from 56px. `--bh-alert-compact-padding`, `--bh-alert-expanded-padding-x` and `--bh-alert-expanded-padding-y` point at `--bh-space-2xl-14`.
 - **Changed:** `Alert` titles are 14px / 20px medium (`body-sm` medium), matching the Figma library, and action links are 14px / 20px medium underlined (`body-sm` underline), so title, description and actions share one text size. Before, titles and actions were 15px / 24px. Descriptions stay 14px / 20px regular.
+- **Changed:** `Alert` corners are rounder, matching the Figma library: compact alerts use a 12px radius and expandable alerts 16px. Before, they were 8px and 10px. `--bh-alert-compact-radius` now points at `--bh-radius-2xl-12` and `--bh-alert-expanded-radius` at `--bh-radius-3xl-16`.
 
 ### 0.12.0 (2026-11-17)
 
@@ -158,7 +159,6 @@ Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../..
 ### 0.6.0 (2026-10-28)
 
 - **Added:** Alert `icon` replaces the status icon, and `descriptionColor="default"` sets the description in `content/default`, as the ATS360 frames do.
-- **Changed:** Alert descriptions use the status colour from the library (`content/{status}/default`) instead of the strong title colour, and an expandable Alert with a description now uses the expanded layout without actions, as the library allows with Actions Links off. Before, it fell back to the compact layout and hid the description.
 <!-- recent-changes:end -->
 
 <!-- registry-contract:start -->

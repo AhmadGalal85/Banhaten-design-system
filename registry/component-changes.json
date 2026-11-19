@@ -73,6 +73,13 @@
         "details": []
       },
       {
+        "version": "unreleased",
+        "date": null,
+        "type": "Changed",
+        "text": "`Alert` corners are rounder, matching the Figma library: compact alerts use a 12px radius and expandable alerts 16px. Before, they were 8px and 10px. `--bh-alert-compact-radius` now points at `--bh-radius-2xl-12` and `--bh-alert-expanded-radius` at `--bh-radius-3xl-16`.",
+        "details": []
+      },
+      {
         "version": "0.12.0",
         "date": "2026-11-17",
         "type": "Changed",

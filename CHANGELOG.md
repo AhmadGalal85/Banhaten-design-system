@@ -12,6 +12,7 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 - The default Arabic font is Noto Sans Arabic, matching the Figma library; before, it was IBM Plex Sans Arabic. `--bh-font-family-arabic` now holds `"Noto Sans Arabic"`, the base registry item depends on `@fontsource/noto-sans-arabic`, and `banhaten init` writes its 400–700 Arabic imports. See Migration.
 - `Alert` padding is 14px on every side for both layouts, matching the Figma library. Before, compact was 16px and expandable was 20px top and bottom, 16px left and right. Compact alerts are now 52px tall, down from 56px. `--bh-alert-compact-padding`, `--bh-alert-expanded-padding-x` and `--bh-alert-expanded-padding-y` point at `--bh-space-2xl-14`.
 - `Alert` titles are 14px / 20px medium (`body-sm` medium), matching the Figma library, and action links are 14px / 20px medium underlined (`body-sm` underline), so title, description and actions share one text size. Before, titles and actions were 15px / 24px. Descriptions stay 14px / 20px regular.
+- `Alert` corners are rounder, matching the Figma library: compact alerts use a 12px radius and expandable alerts 16px. Before, they were 8px and 10px. `--bh-alert-compact-radius` now points at `--bh-radius-2xl-12` and `--bh-alert-expanded-radius` at `--bh-radius-3xl-16`.
 
 ### Fixed
 

@@ -6785,7 +6785,7 @@
       },
       "--bh-alert-compact-radius": {
         "type": "alias",
-        "value": "var(--bh-radius-lg-8)"
+        "value": "var(--bh-radius-2xl-12)"
       },
       "--bh-alert-compact-width": {
         "type": "dimension",
@@ -6805,7 +6805,7 @@
       },
       "--bh-alert-expanded-radius": {
         "type": "alias",
-        "value": "var(--bh-radius-xl-10)"
+        "value": "var(--bh-radius-3xl-16)"
       },
       "--bh-alert-expanded-rtl-height": {
         "type": "string",
