@@ -7,13 +7,13 @@ export function AlertDemo() {
       <Alert status="success" title="Changes saved" />
       <Alert
         actions={[
-          { label: "Live times", onClick: noop },
+          { label: "Track order", onClick: noop },
           { label: "Dismiss", onClick: noop },
         ]}
-        description="The 07:40 from Ramses to Banha is running 20 minutes late."
+        description="Your order now arrives tomorrow, not today."
         isExpandable
         status="warning"
-        title="Train delayed"
+        title="Delivery delayed"
       />
       <div dir="rtl">
         <Alert
