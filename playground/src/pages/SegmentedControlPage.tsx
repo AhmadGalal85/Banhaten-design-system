@@ -1,3 +1,6 @@
+import * as React from "react"
+import { KanbanIcon, LayoutGridIcon, ListIcon } from "lucide-react"
+
 import {
   SegmentedControl,
   SegmentedControlItem,
@@ -41,6 +44,64 @@ const densityCode = `<div className="grid gap-4">
     </SegmentedControl>
   ))}
 </div>`
+
+const iconsCode = `<SegmentedControl aria-label="View" defaultValue="grid">
+  <SegmentedControlItem value="list">
+    <ListIcon aria-hidden="true" />
+    List
+  </SegmentedControlItem>
+  <SegmentedControlItem value="grid">
+    <LayoutGridIcon aria-hidden="true" />
+    Grid
+  </SegmentedControlItem>
+  <SegmentedControlItem value="board">
+    <KanbanIcon aria-hidden="true" />
+    Board
+  </SegmentedControlItem>
+</SegmentedControl>`
+
+const disabledItemCode = `<SegmentedControl aria-label="Delivery day" defaultValue="thu">
+  <SegmentedControlItem value="thu">Thursday</SegmentedControlItem>
+  <SegmentedControlItem value="fri">Friday</SegmentedControlItem>
+  <SegmentedControlItem disabled value="sat">
+    Saturday
+  </SegmentedControlItem>
+</SegmentedControl>`
+
+const disabledCode = `<SegmentedControl aria-label="View" defaultValue="grid" disabled>
+  <SegmentedControlItem value="list">List</SegmentedControlItem>
+  <SegmentedControlItem value="grid">Grid</SegmentedControlItem>
+  <SegmentedControlItem value="board">Board</SegmentedControlItem>
+</SegmentedControl>`
+
+const multipleCode = `<SegmentedControl
+  aria-label="Text style"
+  defaultValue={["bold"]}
+  type="multiple"
+>
+  <SegmentedControlItem value="bold">Bold</SegmentedControlItem>
+  <SegmentedControlItem value="italic">Italic</SegmentedControlItem>
+  <SegmentedControlItem value="underline">Underline</SegmentedControlItem>
+</SegmentedControl>`
+
+const controlledCode = `const [view, setView] = React.useState("grid")
+
+return (
+  <div className="grid justify-items-start gap-3">
+    <SegmentedControl
+      aria-label="View"
+      onValueChange={(next) => setView(String(next))}
+      value={view}
+    >
+      <SegmentedControlItem value="list">List</SegmentedControlItem>
+      <SegmentedControlItem value="grid">Grid</SegmentedControlItem>
+      <SegmentedControlItem value="board">Board</SegmentedControlItem>
+    </SegmentedControl>
+    <p className="text-sm text-[var(--bh-content-subtle)]">
+      Showing: {view || "nothing"}
+    </p>
+  </div>
+)`
 
 const rtlCode = `<div dir="rtl">
   <SegmentedControl aria-label="عدد البطاقات في الصف" defaultValue="4">
@@ -90,7 +151,7 @@ export function SegmentedControlPage() {
           "Content-width values and an optional visible label share one connected, keyboard-navigable surface.",
       }}
       componentId="segmented-control"
-      description="A compact selection control for a small set of related values, with shared control density and an optional non-interactive label segment."
+      description="A row of joined options for switching between views or settings."
       title="Segmented Control"
     />
   )
@@ -109,12 +170,39 @@ function CardsPerRowPreview() {
   )
 }
 
+/* ------------------------------------------------------------------ */
+/* Live previews that need state                                       */
+/* ------------------------------------------------------------------ */
+
+function ControlledExample() {
+  const [view, setView] = React.useState("grid")
+
+  return (
+    <div className="grid justify-items-start gap-3">
+      <SegmentedControl
+        aria-label="View"
+        onValueChange={(next) => setView(String(next))}
+        value={view}
+      >
+        <SegmentedControlItem value="list">List</SegmentedControlItem>
+        <SegmentedControlItem value="grid">Grid</SegmentedControlItem>
+        <SegmentedControlItem value="board">Board</SegmentedControlItem>
+      </SegmentedControl>
+      <p className="text-sm text-[var(--bh-content-subtle)]">
+        Showing: {view || "nothing"}
+      </p>
+    </div>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+/* Examples, one per variation                                         */
+/* ------------------------------------------------------------------ */
+
 const alternatives: DocAlternative[] = [
   {
     id: "densities",
-    title: "Semantic densities",
-    description:
-      "Compact, default, and comfortable align to the same 32px, 36px, and 40px contract as fields and actions.",
+    title: "Densities",
     code: densityCode,
     children: (
       <div className="grid gap-4">
@@ -134,10 +222,77 @@ const alternatives: DocAlternative[] = [
     ),
   },
   {
+    id: "icons",
+    title: "With icons",
+    code: iconsCode,
+    children: (
+      <SegmentedControl aria-label="View" defaultValue="grid">
+        <SegmentedControlItem value="list">
+          <ListIcon aria-hidden="true" />
+          List
+        </SegmentedControlItem>
+        <SegmentedControlItem value="grid">
+          <LayoutGridIcon aria-hidden="true" />
+          Grid
+        </SegmentedControlItem>
+        <SegmentedControlItem value="board">
+          <KanbanIcon aria-hidden="true" />
+          Board
+        </SegmentedControlItem>
+      </SegmentedControl>
+    ),
+  },
+  {
+    id: "disabled-item",
+    title: "Disabled item",
+    code: disabledItemCode,
+    children: (
+      <SegmentedControl aria-label="Delivery day" defaultValue="thu">
+        <SegmentedControlItem value="thu">Thursday</SegmentedControlItem>
+        <SegmentedControlItem value="fri">Friday</SegmentedControlItem>
+        <SegmentedControlItem disabled value="sat">
+          Saturday
+        </SegmentedControlItem>
+      </SegmentedControl>
+    ),
+  },
+  {
+    id: "disabled",
+    title: "Disabled",
+    code: disabledCode,
+    children: (
+      <SegmentedControl aria-label="View" defaultValue="grid" disabled>
+        <SegmentedControlItem value="list">List</SegmentedControlItem>
+        <SegmentedControlItem value="grid">Grid</SegmentedControlItem>
+        <SegmentedControlItem value="board">Board</SegmentedControlItem>
+      </SegmentedControl>
+    ),
+  },
+  {
+    id: "multiple",
+    title: "Multiple selection",
+    code: multipleCode,
+    children: (
+      <SegmentedControl
+        aria-label="Text style"
+        defaultValue={["bold"]}
+        type="multiple"
+      >
+        <SegmentedControlItem value="bold">Bold</SegmentedControlItem>
+        <SegmentedControlItem value="italic">Italic</SegmentedControlItem>
+        <SegmentedControlItem value="underline">Underline</SegmentedControlItem>
+      </SegmentedControl>
+    ),
+  },
+  {
+    id: "controlled",
+    title: "Controlled",
+    code: controlledCode,
+    children: <ControlledExample />,
+  },
+  {
     id: "rtl",
-    title: "RTL",
-    description:
-      "Logical dividers, content-width padding, item order, and arrow-key movement follow the inherited direction.",
+    title: "Right to left",
     code: rtlCode,
     children: (
       <div dir="rtl">
