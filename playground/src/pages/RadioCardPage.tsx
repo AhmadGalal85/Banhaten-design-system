@@ -1,8 +1,10 @@
 import * as React from "react"
 import { LandmarkIcon, WalletIcon } from "lucide-react"
 
+import { castPortrait } from "../lib/portraits"
 import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
 import { type Direction } from "./shared/inspector"
+import { Avatar, AvatarImage } from "@/components/ui/avatar"
 import { RadioCard } from "@/components/ui/radio-card"
 import {
   radioCardStates,
@@ -17,22 +19,6 @@ const baseCode = `import { RadioCard } from "@/components/ui/radio-card"
 export function RadioCardBase() {
   return <RadioCard description="AC, reserved seat, EGP 75" label="First class" />
 }`
-
-const typesCode = `<div className="flex flex-wrap items-start gap-4">
-  {radioCardTypes.map((cardType) => (
-    <RadioCard
-      key={cardType.id}
-      data-audit-radio-card
-      description="AC, reserved seat, EGP 75"
-      direction="ltr"
-      inputProps={{ readOnly: true }}
-      label="First class"
-      supportDescription="Half price with student ID"
-      supportLabel="Student"
-      type={cardType.id}
-    />
-  ))}
-</div>`
 
 const statesCode = `const demoProps = {
   description: "AC, reserved seat, EGP 75",
@@ -57,84 +43,7 @@ const statesCode = `const demoProps = {
   ))}
 </div>`
 
-const supportCode = `<div className="flex flex-wrap items-start gap-4">
-  <RadioCard
-    data-audit-radio-card
-    description="AC, reserved seat, EGP 75"
-    inputProps={{ readOnly: true }}
-    label="First class"
-    supportDescription="Half price with student ID"
-    supportLabel="Student"
-    type="icon-radio-left"
-  />
-  <RadioCard
-    data-audit-radio-card
-    description="AC, reserved seat, EGP 75"
-    inputProps={{ readOnly: true }}
-    label="First class"
-    showSupportDescription={false}
-    supportDescription="Half price with student ID"
-    supportLabel="Student"
-    type="icon-radio-left"
-  />
-  <RadioCard
-    data-audit-radio-card
-    description="AC, reserved seat, EGP 75"
-    inputProps={{ readOnly: true }}
-    label="First class"
-    showSupportItems={false}
-    supportDescription="Half price with student ID"
-    supportLabel="Student"
-    type="icon-radio-left"
-  />
-  <RadioCard
-    data-audit-radio-card
-    description="AC, reserved seat, EGP 75"
-    inputProps={{ readOnly: true }}
-    label="First class"
-    showDescription={false}
-    type="with-icon"
-  />
-</div>`
-
-const mediaCode = `import { LandmarkIcon, WalletIcon } from "lucide-react"
-
-<div className="flex flex-wrap items-start gap-4">
-  <RadioCard
-    data-audit-radio-card
-    description="Pay from your phone number"
-    icon={<WalletIcon aria-hidden="true" />}
-    inputProps={{ readOnly: true }}
-    label="Mobile wallet"
-    type="with-icon"
-  />
-  <RadioCard
-    data-audit-radio-card
-    checked
-    description="Settles in one working day, Sun to Thu"
-    icon={<LandmarkIcon aria-hidden="true" />}
-    inputProps={{ readOnly: true }}
-    label="Bank transfer"
-    type="with-icon"
-  />
-  <RadioCard
-    data-audit-radio-card
-    description="Charge the Atrib Labs account"
-    inputProps={{ readOnly: true }}
-    label="Ahmed Galal"
-    media={
-      <span
-        aria-hidden="true"
-        className="flex size-[var(--bh-space-7xl-40)] items-center justify-center rounded-[var(--bh-radius-full)] bg-[var(--bh-bg-accent-purple-soft)] text-sm font-medium"
-      >
-        AG
-      </span>
-    }
-    type="with-avatar"
-  />
-</div>`
-
-const rtlCode = `const rtlDemoProps = {
+const rtlMatrixCode = `const rtlDemoProps = {
   description: "مكيفة بمقعد محجوز، 75 ج.م",
   label: "الدرجة الأولى",
   supportDescription: "نصف السعر ببطاقة الطالب",
@@ -157,6 +66,22 @@ const rtlCode = `const rtlDemoProps = {
   ))}
 </div>`
 
+const cardTypes = [
+  "with-icon",
+  "icon-radio-right",
+  "payment",
+  "with-avatar",
+  "company-icon",
+  "icon-radio-left",
+  "radio-label",
+] as const
+
+const tickets = [
+  { value: "first", label: "First class", description: "AC, reserved seat, EGP 75" },
+  { value: "second", label: "Second class", description: "AC, open seating, EGP 45" },
+  { value: "third", label: "Third class", description: "Fan, open seating, EGP 15" },
+]
+
 export function RadioCardPage({
   direction,
   tokens,
@@ -168,7 +93,7 @@ export function RadioCardPage({
     <ComponentDocPage
       componentId="radio-card"
       title="Radio Card"
-      description="Selectable card control from Figma node 197:46462: seven content types, default, active and disabled states, support slots, custom media, 338px card width, and the explicit Figma RTL order."
+      description="A card that people select to pick one option from a set."
       tokens={tokens}
       base={{
         children: (
@@ -312,140 +237,333 @@ function RadioCardStateMatrix({
   )
 }
 
+/* ------------------------------------------------------------------ */
+/* Live previews that need state                                       */
+/* ------------------------------------------------------------------ */
+
+function ControlledExample() {
+  const [ticket, setTicket] = React.useState("first")
+
+  return (
+    <div className="grid gap-3">
+      <div aria-label="Ticket class" className="flex flex-wrap items-start gap-4" role="radiogroup">
+        {tickets.map((option) => (
+          <RadioCard
+            data-audit-radio-card
+            key={option.value}
+            checked={ticket === option.value}
+            description={option.description}
+            inputProps={{
+              name: "ticket-class",
+              value: option.value,
+              onChange: () => setTicket(option.value),
+            }}
+            label={option.label}
+          />
+        ))}
+      </div>
+      <p className="text-sm text-[var(--bh-content-subtle)]">Selected: {ticket}</p>
+    </div>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+/* Examples, one per variation                                         */
+/* ------------------------------------------------------------------ */
+
 const radioCardAlternatives: DocAlternative[] = [
   {
     id: "types",
     title: "Types",
-    description:
-      "The seven content types from the Figma component set, all unselected: icon, right and left radio placement, payment, avatar, company icon, and the compact radio + label row.",
-    code: typesCode,
+    code: `const types = [
+  "with-icon",
+  "icon-radio-right",
+  "payment",
+  "with-avatar",
+  "company-icon",
+  "icon-radio-left",
+  "radio-label",
+] as const
+
+return (
+  <div className="flex flex-wrap items-start gap-4">
+    {types.map((type) => (
+      <RadioCard
+        key={type}
+        description="AC, reserved seat, EGP 75"
+        label="First class"
+        supportDescription="Half price with student ID"
+        supportLabel="Student"
+        type={type}
+      />
+    ))}
+  </div>
+)`,
     children: (
       <div className="flex flex-wrap items-start gap-4">
-        {radioCardTypes.map((cardType) => (
-          <RadioCardPreview
-            key={cardType.id}
-            dataAudit
-            direction="ltr"
-            state="default"
-            type={cardType.id}
+        {cardTypes.map((type) => (
+          <RadioCard
+            data-audit-radio-card
+            key={type}
+            description="AC, reserved seat, EGP 75"
+            label="First class"
+            supportDescription="Half price with student ID"
+            supportLabel="Student"
+            type={type}
           />
         ))}
       </div>
     ),
   },
   {
-    id: "states",
-    title: "States",
-    description:
-      "Every type crossed with default, active, and disabled in the LTR order - 21 cards, each annotated with its Figma height. Hover styling is native.",
-    code: statesCode,
-    children: <RadioCardStateMatrix direction="ltr" />,
+    id: "selected",
+    title: "Selected",
+    code: `<RadioCard checked description="AC, reserved seat, EGP 75" label="First class" />`,
+    children: (
+      <RadioCard
+        data-audit-radio-card
+        checked
+        description="AC, reserved seat, EGP 75"
+        label="First class"
+      />
+    ),
   },
   {
-    id: "support-slots",
-    title: "Support slots and toggles",
-    description:
-      "`showSupportItems`, `showSupportDescription`, and `showDescription` drop a text row without changing the card width or padding.",
-    code: supportCode,
+    id: "disabled",
+    title: "Disabled",
+    code: `<div className="flex flex-wrap items-start gap-4">
+  <RadioCard disabled description="Sold out for Friday" label="Sleeper cabin" />
+  <RadioCard checked disabled description="Booked for you" label="First class" />
+</div>`,
     children: (
       <div className="flex flex-wrap items-start gap-4">
         <RadioCard
           data-audit-radio-card
-          description="AC, reserved seat, EGP 75"
-          inputProps={{ readOnly: true }}
-          label="First class"
-          supportDescription="Half price with student ID"
-          supportLabel="Student"
-          type="icon-radio-left"
+          disabled
+          description="Sold out for Friday"
+          label="Sleeper cabin"
         />
         <RadioCard
           data-audit-radio-card
-          description="AC, reserved seat, EGP 75"
-          inputProps={{ readOnly: true }}
+          checked
+          disabled
+          description="Booked for you"
           label="First class"
-          showSupportDescription={false}
-          supportDescription="Half price with student ID"
-          supportLabel="Student"
-          type="icon-radio-left"
-        />
-        <RadioCard
-          data-audit-radio-card
-          description="AC, reserved seat, EGP 75"
-          inputProps={{ readOnly: true }}
-          label="First class"
-          showSupportItems={false}
-          supportDescription="Half price with student ID"
-          supportLabel="Student"
-          type="icon-radio-left"
-        />
-        <RadioCard
-          data-audit-radio-card
-          description="AC, reserved seat, EGP 75"
-          inputProps={{ readOnly: true }}
-          label="First class"
-          showDescription={false}
-          type="with-icon"
         />
       </div>
     ),
   },
   {
+    id: "support-slots",
+    title: "Without support description",
+    code: `<RadioCard
+  description="AC, reserved seat, EGP 75"
+  label="First class"
+  showSupportDescription={false}
+  supportDescription="Half price with student ID"
+  supportLabel="Student"
+  type="icon-radio-left"
+/>`,
+    children: (
+      <RadioCard
+        data-audit-radio-card
+        description="AC, reserved seat, EGP 75"
+        label="First class"
+        showSupportDescription={false}
+        supportDescription="Half price with student ID"
+        supportLabel="Student"
+        type="icon-radio-left"
+      />
+    ),
+  },
+  {
+    id: "without-support-items",
+    title: "Without support items",
+    code: `<RadioCard
+  description="AC, reserved seat, EGP 75"
+  label="First class"
+  showSupportItems={false}
+  supportDescription="Half price with student ID"
+  supportLabel="Student"
+  type="icon-radio-left"
+/>`,
+    children: (
+      <RadioCard
+        data-audit-radio-card
+        description="AC, reserved seat, EGP 75"
+        label="First class"
+        showSupportItems={false}
+        supportDescription="Half price with student ID"
+        supportLabel="Student"
+        type="icon-radio-left"
+      />
+    ),
+  },
+  {
+    id: "without-description",
+    title: "Without description",
+    code: `<RadioCard
+  description="AC, reserved seat, EGP 75"
+  label="First class"
+  showDescription={false}
+/>`,
+    children: (
+      <RadioCard
+        data-audit-radio-card
+        description="AC, reserved seat, EGP 75"
+        label="First class"
+        showDescription={false}
+      />
+    ),
+  },
+  {
     id: "media",
-    title: "Custom icon and media",
-    description:
-      "`icon` swaps the default 18px user glyph while keeping the 20px icon box; `media` replaces the whole visual slot, so an avatar or brand mark can be dropped in.",
-    code: mediaCode,
+    title: "Custom icon",
+    code: `<div className="flex flex-wrap items-start gap-4">
+  <RadioCard
+    description="Pay from your phone number"
+    icon={<WalletIcon aria-hidden="true" />}
+    label="Mobile wallet"
+  />
+  <RadioCard
+    description="Settles in one working day"
+    icon={<LandmarkIcon aria-hidden="true" />}
+    label="Bank transfer"
+  />
+</div>`,
     children: (
       <div className="flex flex-wrap items-start gap-4">
         <RadioCard
           data-audit-radio-card
           description="Pay from your phone number"
-          icon={
-            <WalletIcon
-              aria-hidden="true"
-            />
-          }
-          inputProps={{ readOnly: true }}
+          icon={<WalletIcon aria-hidden="true" />}
           label="Mobile wallet"
-          type="with-icon"
         />
         <RadioCard
           data-audit-radio-card
-          checked
-          description="Settles in one working day, Sun to Thu"
-          icon={
-            <LandmarkIcon
-              aria-hidden="true"
-            />
-          }
-          inputProps={{ readOnly: true }}
+          description="Settles in one working day"
+          icon={<LandmarkIcon aria-hidden="true" />}
           label="Bank transfer"
-          type="with-icon"
-        />
-        <RadioCard
-          data-audit-radio-card
-          description="Charge the Atrib Labs account"
-          inputProps={{ readOnly: true }}
-          label="Ahmed Galal"
-          media={
-            <span
-              aria-hidden="true"
-              className="flex size-[var(--bh-space-7xl-40)] items-center justify-center rounded-[var(--bh-radius-full)] bg-[var(--bh-bg-accent-purple-soft)] text-sm font-medium"
-            >
-              AG
-            </span>
-          }
-          type="with-avatar"
         />
       </div>
     ),
   },
   {
+    id: "custom-media",
+    title: "Custom media",
+    code: `<RadioCard
+  description="Charge the Atrib Labs account"
+  label="Ahmed Galal"
+  media={
+    <Avatar>
+      <AvatarImage alt="" src="/avatars/avatar-01.jpg" />
+    </Avatar>
+  }
+  type="with-avatar"
+/>`,
+    children: (
+      <RadioCard
+        data-audit-radio-card
+        description="Charge the Atrib Labs account"
+        label="Ahmed Galal"
+        media={
+          <Avatar>
+            <AvatarImage alt="" src={castPortrait("Ahmed Galal")} />
+          </Avatar>
+        }
+        type="with-avatar"
+      />
+    ),
+  },
+  {
+    id: "controlled",
+    title: "Controlled",
+    code: `const tickets = [
+  { value: "first", label: "First class", description: "AC, reserved seat, EGP 75" },
+  { value: "second", label: "Second class", description: "AC, open seating, EGP 45" },
+  { value: "third", label: "Third class", description: "Fan, open seating, EGP 15" },
+]
+
+const [ticket, setTicket] = React.useState("first")
+
+return (
+  <div className="grid gap-3">
+    <div aria-label="Ticket class" className="flex flex-wrap items-start gap-4" role="radiogroup">
+      {tickets.map((option) => (
+        <RadioCard
+          key={option.value}
+          checked={ticket === option.value}
+          description={option.description}
+          inputProps={{
+            name: "ticket-class",
+            value: option.value,
+            onChange: () => setTicket(option.value),
+          }}
+          label={option.label}
+        />
+      ))}
+    </div>
+    <p className="text-sm text-[var(--bh-content-subtle)]">Selected: {ticket}</p>
+  </div>
+)`,
+    children: <ControlledExample />,
+  },
+  {
     id: "rtl",
-    title: "RTL",
-    description:
-      "The same 21-card matrix in the explicit Figma RTL order with Arabic copy: the radio moves to the start edge, text right-aligns, and the company icon and icon-radio-left types switch to the 12px card gap.",
-    code: rtlCode,
+    title: "Right to left",
+    code: `<div dir="rtl" className="flex flex-wrap items-start gap-4">
+  <RadioCard
+    checked
+    description="مكيفة بمقعد محجوز، 75 ج.م"
+    direction="rtl"
+    label="الدرجة الأولى"
+    supportDescription="نصف السعر ببطاقة الطالب"
+    supportLabel="طالب"
+    type="company-icon"
+  />
+  <RadioCard
+    description="مكيفة بمقاعد غير محجوزة، 45 ج.م"
+    direction="rtl"
+    label="الدرجة الثانية"
+    supportDescription="نصف السعر ببطاقة الطالب"
+    supportLabel="طالب"
+    type="company-icon"
+  />
+</div>`,
+    children: (
+      <div dir="rtl" className="flex flex-wrap items-start gap-4">
+        <RadioCard
+          data-audit-radio-card
+          checked
+          description="مكيفة بمقعد محجوز، 75 ج.م"
+          direction="rtl"
+          label="الدرجة الأولى"
+          supportDescription="نصف السعر ببطاقة الطالب"
+          supportLabel="طالب"
+          type="company-icon"
+        />
+        <RadioCard
+          data-audit-radio-card
+          description="مكيفة بمقاعد غير محجوزة، 45 ج.م"
+          direction="rtl"
+          label="الدرجة الثانية"
+          supportDescription="نصف السعر ببطاقة الطالب"
+          supportLabel="طالب"
+          type="company-icon"
+        />
+      </div>
+    ),
+  },
+  {
+    id: "states",
+    title: "State matrix",
+    code: statesCode,
+    children: <RadioCardStateMatrix direction="ltr" />,
+  },
+  {
+    id: "rtl-matrix",
+    title: "RTL state matrix",
+    code: rtlMatrixCode,
     children: <RadioCardStateMatrix direction="rtl" />,
   },
 ]
