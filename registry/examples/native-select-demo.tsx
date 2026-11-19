@@ -5,7 +5,7 @@ export function NativeSelectDemo() {
     <NativeSelect
       label="Department"
       defaultValue="design"
-      helperText="Your team at Atrib Labs."
+      helperText="The team you work with most."
       options={[
         { label: "Design", value: "design" },
         { label: "Engineering", value: "engineering" },
