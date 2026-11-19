@@ -10,7 +10,7 @@ import {
 import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
 import type { Direction } from "./shared/inspector"
 
-// The 8:10 train to Ramses, and the Banha University hall booking.
+// A March appointment and a February to March report period.
 const selectedDate = new Date(2027, 2, 18)
 const selectedRange: CalendarRange = {
   from: new Date(2027, 1, 15),
@@ -19,64 +19,115 @@ const selectedRange: CalendarRange = {
 const rtlDatePlaceholder = "اختر يومًا"
 const rtlRangePlaceholder = "اختر فترة التقرير"
 
+// Booked days in March, and Friday as the weekly day off.
+const bookedDays = [new Date(2027, 2, 4), new Date(2027, 2, 11), new Date(2027, 2, 25)]
+const isFriday = (date: Date) => date.getDay() === 5
+
+const rangeSnippet = `const selectedRange = {
+  from: new Date(2027, 1, 15),
+  to: new Date(2027, 2, 23),
+}`
+
 const baseCode = `import { DatePicker } from "@/components/ui/date-picker"
 
 export function DatePickerBase() {
   return <DatePicker defaultValue={new Date(2027, 2, 18)} />
 }`
 
-const calendarCode = `{/* Day grid */}
-<Calendar value={selectedDate} />
+const calendarCode = `<Calendar defaultValue={new Date(2027, 2, 18)} />`
 
-{/* Month and year picker */}
-<Calendar value={selectedDate} view="month-year" />`
+const monthYearCode = `<Calendar value={new Date(2027, 2, 18)} view="month-year" />`
 
-const datePickerCode = `{/* Closed */}
-<DatePicker defaultValue={selectedDate} />
+const eventsCode = `<Calendar
+  defaultValue={new Date(2027, 2, 18)}
+  events={[new Date(2027, 2, 4), new Date(2027, 2, 11), new Date(2027, 2, 25)]}
+/>`
 
-{/* Open, anchored to the trigger */}
-<DatePicker defaultOpen defaultValue={selectedDate} />`
+const disabledDatesCode = `<Calendar
+  defaultValue={new Date(2027, 2, 18)}
+  isDateDisabled={(date) => date.getDay() === 5}
+/>`
 
-const rangeCalendarCode = `{/* Two months side by side */}
-<RangeCalendar defaultValue={selectedRange} />
+const timeCode = `<Calendar defaultValue={new Date(2027, 2, 18)} showTime />`
 
-{/* Two months plus the presets list */}
-<RangeCalendar type="double-with-presets" defaultValue={selectedRange} />
+const rangeCalendarCode = `${rangeSnippet}
 
-{/* One month */}
-<RangeCalendar type="single" defaultValue={selectedRange} />`
+<RangeCalendar defaultValue={selectedRange} />`
 
-const dateRangePickerCode = `{/* Closed */}
-<DateRangePicker value={selectedRange} />
+const presetsCode = `${rangeSnippet}
 
-{/* Open on the double calendar */}
-<DateRangePicker defaultOpen type="double" value={selectedRange} />`
+<RangeCalendar defaultValue={selectedRange} type="double-with-presets" />`
 
-const disabledCode = `<DatePicker disabled defaultValue={selectedDate} />
-<DatePicker disabled placeholder="Pick a day" />
-<DateRangePicker disabled value={selectedRange} />`
+const singleMonthCode = `${rangeSnippet}
 
-const rtlCode = `<div dir="rtl">
+<RangeCalendar defaultValue={selectedRange} type="single" />`
+
+const openCode = `<div className="min-h-[380px]">
+  <DatePicker defaultOpen defaultValue={new Date(2027, 2, 18)} />
+</div>`
+
+const placeholderCode = `<DatePicker placeholder="Pick a day" />`
+
+const appearanceCode = `<div className="flex flex-wrap items-start gap-4">
+  <DatePicker appearance="calendar" defaultValue={new Date(2027, 2, 18)} />
+  <DatePicker appearance="select" defaultValue={new Date(2027, 2, 18)} />
+  <DatePicker appearance="field" defaultValue={new Date(2027, 2, 18)} />
+</div>`
+
+const sizesCode = `<div className="flex flex-wrap items-center gap-4">
+  <DatePicker defaultValue={new Date(2027, 2, 18)} density="compact" />
+  <DatePicker defaultValue={new Date(2027, 2, 18)} density="default" />
+  <DatePicker defaultValue={new Date(2027, 2, 18)} density="comfortable" />
+</div>`
+
+const disabledCode = `${rangeSnippet}
+
+<div className="flex flex-wrap items-start gap-4">
+  <DatePicker defaultValue={new Date(2027, 2, 18)} disabled />
+  <DateRangePicker disabled value={selectedRange} />
+</div>`
+
+const dateRangePickerCode = `${rangeSnippet}
+
+<DateRangePicker defaultValue={selectedRange} />`
+
+const controlledCode = `const [date, setDate] = React.useState<Date | undefined>(
+  new Date(2027, 2, 18)
+)
+
+return (
+  <div className="grid gap-3">
+    <DatePicker onSelect={setDate} value={date} />
+    <p className="text-sm text-[var(--bh-content-subtle)]">
+      Appointment:{" "}
+      {date
+        ? date.toLocaleDateString("en-GB", { day: "numeric", month: "long" })
+        : "none"}
+    </p>
+  </div>
+)`
+
+const rtlCode = `${rangeSnippet}
+
+<div dir="rtl" className="grid w-full gap-5">
   <DatePicker dir="rtl" placeholder="اختر يومًا" />
-</div>
-
-<div dir="rtl">
-  <DatePicker
-    defaultOpen
-    defaultValue={selectedDate}
-    dir="rtl"
-    placeholder="اختر يومًا"
-  />
-</div>
-
-<div dir="rtl">
-  <DateRangePicker
-    defaultOpen
-    dir="rtl"
-    placeholder="اختر فترة التقرير"
-    type="double-with-presets"
-    value={selectedRange}
-  />
+  <div className="min-h-[380px]">
+    <DatePicker
+      defaultOpen
+      defaultValue={new Date(2027, 2, 18)}
+      dir="rtl"
+      placeholder="اختر يومًا"
+    />
+  </div>
+  <div className="min-h-[400px]">
+    <DateRangePicker
+      defaultOpen
+      dir="rtl"
+      placeholder="اختر فترة التقرير"
+      type="double-with-presets"
+      value={selectedRange}
+    />
+  </div>
 </div>`
 
 export function DatePickerPage({
@@ -90,7 +141,7 @@ export function DatePickerPage({
     <ComponentDocPage
       componentId="date-picker"
       title="Date Picker"
-      description="Calendar, Range Calendar, Date Picker, and Date Range Picker from Figma nodes 259:10140, 259:10563, 259:10081, and 259:11360: day and month/year views, single and double range calendars, preset date lists, open and disabled triggers, and RTL."
+      description="Lets people pick a date or a date range from a calendar."
       tokens={tokens}
       base={{
         children: <DatePicker defaultValue={selectedDate} />,
@@ -139,163 +190,170 @@ export function DatePickerPage({
   )
 }
 
-function UseCaseCard({
-  children,
-  scroll = false,
-  tall = false,
-  title,
-}: {
-  children: React.ReactNode
-  scroll?: boolean
-  tall?: boolean
-  title: string
-}) {
+/* ------------------------------------------------------------------ */
+/* Live previews that need state                                       */
+/* ------------------------------------------------------------------ */
+
+function ControlledExample() {
+  const [date, setDate] = React.useState<Date | undefined>(
+    new Date(2027, 2, 18)
+  )
+
   return (
-    <div className="min-w-0 rounded-md border border-border bg-card p-4">
-      <h4 className="text-sm font-semibold">{title}</h4>
-      <div
-        className={
-          scroll
-            ? "mt-4 min-h-[360px] overflow-x-auto p-1"
-            : tall
-              ? "mt-4 min-h-[380px] p-1"
-              : "mt-4 min-h-[72px] p-1"
-        }
-      >
-        {children}
-      </div>
+    <div className="grid gap-3">
+      <DatePicker onSelect={setDate} value={date} />
+      <p className="text-sm text-[var(--bh-content-subtle)]">
+        Appointment:{" "}
+        {date
+          ? date.toLocaleDateString("en-GB", { day: "numeric", month: "long" })
+          : "none"}
+      </p>
     </div>
   )
 }
+
+/* ------------------------------------------------------------------ */
+/* Examples, one per variation                                         */
+/* ------------------------------------------------------------------ */
 
 const datePickerAlternatives: DocAlternative[] = [
   {
     id: "calendar",
     title: "Calendar",
-    description:
-      "The standalone surface. `view=\"days\"` renders the day grid; `view=\"month-year\"` swaps the grid for the month and year list behind the title button.",
     code: calendarCode,
-    children: (
-      <div className="grid w-full gap-5 xl:grid-cols-2">
-        <UseCaseCard title="Calendar">
-          <Calendar value={selectedDate} />
-        </UseCaseCard>
-        <UseCaseCard title="Calendar Month + Year">
-          <Calendar value={selectedDate} view="month-year" />
-        </UseCaseCard>
-      </div>
-    ),
+    children: <Calendar defaultValue={selectedDate} />,
   },
   {
-    id: "date-picker",
-    title: "Date Picker",
-    description:
-      "The trigger plus its popover calendar. The closed trigger shows the formatted value; opening it anchors the picker-width calendar surface below.",
-    code: datePickerCode,
-    children: (
-      <div className="grid w-full gap-5 xl:grid-cols-2">
-        <UseCaseCard title="Date Picker Closed">
-          <DatePicker defaultValue={selectedDate} />
-        </UseCaseCard>
-        <UseCaseCard title="Date Picker Open" tall>
-          <DatePicker defaultOpen defaultValue={selectedDate} />
-        </UseCaseCard>
-      </div>
-    ),
+    id: "month-year",
+    title: "Month and year view",
+    code: monthYearCode,
+    children: <Calendar value={selectedDate} view="month-year" />,
+  },
+  {
+    id: "events",
+    title: "Events",
+    code: eventsCode,
+    children: <Calendar defaultValue={selectedDate} events={bookedDays} />,
+  },
+  {
+    id: "disabled-dates",
+    title: "Disabled dates",
+    code: disabledDatesCode,
+    children: <Calendar defaultValue={selectedDate} isDateDisabled={isFriday} />,
+  },
+  {
+    id: "time",
+    title: "With time",
+    code: timeCode,
+    children: <Calendar defaultValue={selectedDate} showTime />,
   },
   {
     id: "range-calendar",
-    title: "Range Calendar",
-    description:
-      "Range selection across one or two months, optionally with the presets list. Days between the endpoints take the subtle brand range fill.",
+    title: "Range calendar",
     code: rangeCalendarCode,
+    children: <RangeCalendar defaultValue={selectedRange} />,
+  },
+  {
+    id: "range-presets",
+    title: "Presets",
+    code: presetsCode,
     children: (
-      <div className="grid w-full gap-5">
-        <UseCaseCard title="Range Calendar Double" scroll>
-          <RangeCalendar defaultValue={selectedRange} />
-        </UseCaseCard>
-        <UseCaseCard title="Range Calendar Double + Dates List" scroll>
-          <RangeCalendar type="double-with-presets" defaultValue={selectedRange} />
-        </UseCaseCard>
-        <UseCaseCard title="Range Calendar Single" scroll>
-          <RangeCalendar type="single" defaultValue={selectedRange} />
-        </UseCaseCard>
+      <RangeCalendar defaultValue={selectedRange} type="double-with-presets" />
+    ),
+  },
+  {
+    id: "range-single",
+    title: "Single month range",
+    code: singleMonthCode,
+    children: <RangeCalendar defaultValue={selectedRange} type="single" />,
+  },
+  {
+    id: "date-picker",
+    title: "Open",
+    code: openCode,
+    children: (
+      <div className="min-h-[380px]">
+        <DatePicker defaultOpen defaultValue={selectedDate} />
       </div>
     ),
   },
   {
-    id: "date-range-picker",
-    title: "Date Range Picker",
-    description:
-      "The same trigger contract as Date Picker, formatting both endpoints and opening the range calendar chosen by `type`.",
-    code: dateRangePickerCode,
+    id: "placeholder",
+    title: "Placeholder",
+    code: placeholderCode,
+    children: <DatePicker placeholder="Pick a day" />,
+  },
+  {
+    id: "appearance",
+    title: "Appearance",
+    code: appearanceCode,
     children: (
-      <div className="grid w-full gap-5 xl:grid-cols-2">
-        <UseCaseCard title="Date Range Picker Closed">
-          <DateRangePicker value={selectedRange} />
-        </UseCaseCard>
-        <UseCaseCard title="Date Range Picker Open" scroll tall>
-          <DateRangePicker defaultOpen type="double" value={selectedRange} />
-        </UseCaseCard>
+      <div className="flex flex-wrap items-start gap-4">
+        <DatePicker appearance="calendar" defaultValue={selectedDate} />
+        <DatePicker appearance="select" defaultValue={selectedDate} />
+        <DatePicker appearance="field" defaultValue={selectedDate} />
+      </div>
+    ),
+  },
+  {
+    id: "sizes",
+    title: "Sizes",
+    code: sizesCode,
+    children: (
+      <div className="flex flex-wrap items-center gap-4">
+        <DatePicker defaultValue={selectedDate} density="compact" />
+        <DatePicker defaultValue={selectedDate} density="default" />
+        <DatePicker defaultValue={selectedDate} density="comfortable" />
       </div>
     ),
   },
   {
     id: "disabled",
     title: "Disabled",
-    description:
-      "Disabled triggers keep their box and icon but swap to the disabled input surface, disabled content color, and disabled border, and stop opening.",
     code: disabledCode,
     children: (
-      <div className="grid w-full gap-5 xl:grid-cols-2">
-        <UseCaseCard title="Date Picker Disabled">
-          <DatePicker disabled defaultValue={selectedDate} />
-        </UseCaseCard>
-        <UseCaseCard title="Date Picker Disabled Placeholder">
-          <DatePicker disabled placeholder="Pick a day" />
-        </UseCaseCard>
-        <UseCaseCard title="Date Range Picker Disabled">
-          <DateRangePicker disabled value={selectedRange} />
-        </UseCaseCard>
+      <div className="flex flex-wrap items-start gap-4">
+        <DatePicker defaultValue={selectedDate} disabled />
+        <DateRangePicker disabled value={selectedRange} />
       </div>
     ),
   },
   {
+    id: "date-range-picker",
+    title: "Date range picker",
+    code: dateRangePickerCode,
+    children: <DateRangePicker defaultValue={selectedRange} />,
+  },
+  {
+    id: "controlled",
+    title: "Controlled",
+    code: controlledCode,
+    children: <ControlledExample />,
+  },
+  {
     id: "rtl",
-    title: "RTL",
-    description:
-      "Arabic placeholders on a mirrored layout: the trigger icon, month navigation, weekday order, and the presets list all flip without any per-locale override.",
+    title: "Right to left",
     code: rtlCode,
     children: (
       <div dir="rtl" className="grid w-full gap-5">
-        <div className="grid gap-5 xl:grid-cols-2">
-          <UseCaseCard title="Date Picker RTL Closed">
-            <div dir="rtl">
-              <DatePicker dir="rtl" placeholder={rtlDatePlaceholder} />
-            </div>
-          </UseCaseCard>
-          <UseCaseCard title="Date Picker RTL Open" tall>
-            <div dir="rtl">
-              <DatePicker
-                defaultOpen
-                defaultValue={selectedDate}
-                dir="rtl"
-                placeholder={rtlDatePlaceholder}
-              />
-            </div>
-          </UseCaseCard>
+        <DatePicker dir="rtl" placeholder={rtlDatePlaceholder} />
+        <div className="min-h-[380px]">
+          <DatePicker
+            defaultOpen
+            defaultValue={selectedDate}
+            dir="rtl"
+            placeholder={rtlDatePlaceholder}
+          />
         </div>
-        <UseCaseCard title="Date Range Picker RTL + Dates List" scroll tall>
-          <div dir="rtl">
-            <DateRangePicker
-              defaultOpen
-              dir="rtl"
-              placeholder={rtlRangePlaceholder}
-              type="double-with-presets"
-              value={selectedRange}
-            />
-          </div>
-        </UseCaseCard>
+        <div className="min-h-[400px]">
+          <DateRangePicker
+            defaultOpen
+            dir="rtl"
+            placeholder={rtlRangePlaceholder}
+            type="double-with-presets"
+            value={selectedRange}
+          />
+        </div>
       </div>
     ),
   },
