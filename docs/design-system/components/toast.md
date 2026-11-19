@@ -95,7 +95,7 @@ Open the live component page or run `npx banhaten docs toast` to inspect source 
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
-### Next release
+### 0.13.0 (2026-11-19)
 
 - **Fixed:** `Toast` intents are visible. `toast.success`, `toast.danger`, `toast.warning` and `toast.info` show sonner's intent icon in the intent's accent color and set `data-type`; before, every intent looked like a default toast.
 <!-- recent-changes:end -->

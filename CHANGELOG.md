@@ -4,6 +4,13 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 
 ## Unreleased
 
+## 0.13.0 - 2026-11-19
+
+### Added
+
+- `ChatBubble` and `ChatMessage` (beta), for support and team chat threads: `npx banhaten add chat-bubble`. `ChatMessage` places an optional avatar, a column of bubbles and attachments, and a small meta line such as the time; `from="sent"` moves it to the inline end, so it mirrors in RTL. `ChatBubble` is the neutral received or brand sent surface, 14px / 20px text with a 12px radius. The support chat demo uses them; before, its bubbles were styled paragraphs. The Figma library has matching Chat Bubble and Chat Message components on a new Chat Bubble page.
+- `FileUploadPresentation`, Figma's FileUploadPresentation. It lists files that are already attached, read-only, in one bordered box, with a paperclip, the file name and an inline Download link on each row, and a `Divider` between the rows. Each file takes `href` (the action becomes a link) or `onDownload`. It mirrors in RTL and is exported from the File Upload item: `import { FileUploadPresentation } from "@/components/ui/expanded/FileUpload"`. The Slideout profile example uses it for its attachments; before, they were two separate outline Items.
+
 ### Changed
 
 - Controls share one size scale, matching the Figma library: `sm` 32px, `md` 36px, `lg` 40px, with `xl` 48px and `2xl` 52px for buttons and `xs` 28px for icon buttons. A size name now means the same height on Input, Select, NativeSelect, InputGroup, InputOTP, Autocomplete, Button, Button Group, Toolbar buttons, SkeletonButton and Tabs, so `<Input size="lg" />` lines up with `<Button size="lg" />`. Before, Input `lg` was 36px while Button `lg` was 48px. Defaults keep their height: Input, Select and InputOTP default to `md` (36px), Button stays `default` (40px, now also called `lg`), Button Group defaults to `lg` (40px), and Tabs defaults to `lg` (40px tabs in a 44px list), so `md` and `sm` tab lists are 36 and 32px like the other controls. `density` maps `compact`, `default` and `comfortable` to `sm`, `md` and `lg`. See Migration.
@@ -56,11 +63,6 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
   Code that passes `density` instead of `size` needs no change. Also update `data-size` selectors in tests and CSS.
 - Rename overridden control tokens the same way: `--bh-button-{2xs,xs,sm,md,lg,xl}-*` become `{xs,sm,md,lg,xl,2xl}`, `--bh-button-gap-xs` becomes `--bh-button-gap-sm`, `--bh-button-group-{xs,sm,md}-*` become `{sm,md,lg}`, and `--bh-input-{md,lg,comfortable}-*`, `--bh-select-trigger-*-{md,lg,comfortable}` and `--bh-input-otp-slot-{md,lg,comfortable}-width` become `{sm,md,lg}`.
 - `banhaten migrate sizes` renames old control `size` values and overridden size tokens to the shared scale for you. Run `banhaten update` first so the installed components accept the new names, then `banhaten migrate sizes` to preview and `banhaten migrate sizes --write` to apply. It renames each value once, straight from old to new, and only on components imported from your `aliases.ui` path. It leaves the installed component files and the generated token block alone. `size={variable}`, spread props, `buttonVariants(options)`, token names in class strings and `data-size` selectors are listed as manual follow-ups with their file and line. The run is recorded in `.banhaten/installed.json`, so running it again changes nothing, and a project already migrated by hand is detected and left as it is.
-
-### Added
-
-- `ChatBubble` and `ChatMessage` (beta), for support and team chat threads: `npx banhaten add chat-bubble`. `ChatMessage` places an optional avatar, a column of bubbles and attachments, and a small meta line such as the time; `from="sent"` moves it to the inline end, so it mirrors in RTL. `ChatBubble` is the neutral received or brand sent surface, 14px / 20px text with a 12px radius. The support chat demo uses them; before, its bubbles were styled paragraphs. The Figma library has matching Chat Bubble and Chat Message components on a new Chat Bubble page.
-- `FileUploadPresentation`, Figma's FileUploadPresentation. It lists files that are already attached, read-only, in one bordered box, with a paperclip, the file name and an inline Download link on each row, and a `Divider` between the rows. Each file takes `href` (the action becomes a link) or `onDownload`. It mirrors in RTL and is exported from the File Upload item: `import { FileUploadPresentation } from "@/components/ui/expanded/FileUpload"`. The Slideout profile example uses it for its attachments; before, they were two separate outline Items.
 
 ## 0.12.0 - 2026-11-17
 

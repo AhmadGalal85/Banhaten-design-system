@@ -163,7 +163,7 @@ Open the live component page or run `npx banhaten docs input` to inspect source 
 
 Generated from CHANGELOG.md by `npm run changes:build`. Showing the latest 6 of 7; the [changelog](../../../CHANGELOG.md) has the rest.
 
-### Next release
+### 0.13.0 (2026-11-19)
 
 - **Fixed:** `Input`, `Textarea`, `InputOTP`, `NativeSelect` and `Autocomplete` show `message` (or `helperText`) in the error state when no `errorMessage` is given, instead of an empty helper row.
 

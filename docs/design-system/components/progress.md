@@ -135,7 +135,7 @@ Keep native semantics, accessible names, keyboard reachability, focus-visible tr
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
-### Next release
+### 0.13.0 (2026-11-19)
 
 - **Fixed:** `Progress` with `labelPosition="inline"` or `"none"` has an accessible name. Those positions don't render the label, but the bar still pointed `aria-labelledby` at it, so screen readers announced an unnamed progress bar. A plain-text `label` now becomes the bar's `aria-label` when it isn't shown.
 

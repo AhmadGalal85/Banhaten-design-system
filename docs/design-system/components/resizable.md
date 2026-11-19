@@ -80,7 +80,7 @@ Open the live component page or run `npx banhaten docs resizable` to inspect sou
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
-### Next release
+### 0.13.0 (2026-11-19)
 
 - **Fixed:** `ResizablePanelGroup` takes its size from `className`. react-resizable-panels sets an inline `height: 100%` and `width: 100%`, which beat classes such as `h-64`, so a group inside a parent without a fixed height collapsed to its content. The group still fills its parent by default.
 <!-- recent-changes:end -->

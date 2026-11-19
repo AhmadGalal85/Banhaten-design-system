@@ -145,7 +145,7 @@ Open the live component page or run `npx banhaten docs menu` to inspect source f
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
-### Next release
+### 0.13.0 (2026-11-19)
 
 - **Fixed:** `Menu` no longer declares an unused `MenuCollisionPadding` type. Projects that build with `noUnusedLocals`, the create-vite default, failed to compile as soon as Menu or anything that uses it was installed.
 

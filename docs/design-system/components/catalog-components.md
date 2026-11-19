@@ -82,7 +82,7 @@ This component has no special RTL contract beyond inherited document direction a
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
-### Next release
+### 0.13.0 (2026-11-19)
 
 - **Changed:** Catalog Components showcase cards no longer use the control shadow (`--elevation-component-default`, with its dark bottom inset). They are 1px `border-subtle` cards with no shadow, like the Figma library's cards. The unused `--slideout-elevation-surface` variable is gone. The control shadow stays on controls and on the places Figma uses `component/default`: the FileUpload icon tile and file rows, and the active Onboarding Step.
 <!-- recent-changes:end -->

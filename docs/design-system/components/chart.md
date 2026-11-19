@@ -148,7 +148,7 @@ Chart designs and illustrative block data are adapted from the MIT-licensed [Evi
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
-### Next release
+### 0.13.0 (2026-11-19)
 
 - **Fixed:** `ChartContainer` axis labels use `--bh-content-muted` again. Recharts 3 moved tick text out of `.recharts-cartesian-axis-tick`, so the old rule stopped matching and every tick label fell back to Recharts' fixed `#666` gray, in dark mode too.
 

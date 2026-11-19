@@ -33,15 +33,15 @@
     ],
     "activity-feed": [
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.13.0",
+        "date": "2026-11-19",
         "type": "Changed",
         "text": "`ActivityFeed` lines its first text line up with the avatar, matching the Figma library: the content starts 6px lower, so the line's center and the 32px avatar's center both sit 18px from the top. The first line now wraps in narrow containers instead of running under the status dot, and the dot stays on the first line. The feed fills its container up to 600px (`max-width: --bh-activity-feed-compact-width`); before, it was a fixed 600px wide.",
         "details": []
       },
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.13.0",
+        "date": "2026-11-19",
         "type": "Changed",
         "text": "`ActivityFeed` slot items draw the dashed purple placeholder only when `slotContent` is plain text. Real content, such as images or a file list, sits as-is at its own height. Before, every slot was a fixed 76px dashed box. Pass a fixed-height element to keep the old size.",
         "details": []
@@ -74,22 +74,22 @@
     ],
     "alert": [
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.13.0",
+        "date": "2026-11-19",
         "type": "Changed",
         "text": "`Alert` padding is 14px on every side for both layouts, matching the Figma library. Before, compact was 16px and expandable was 20px top and bottom, 16px left and right. Compact alerts are now 52px tall, down from 56px. `--bh-alert-compact-padding`, `--bh-alert-expanded-padding-x` and `--bh-alert-expanded-padding-y` point at `--bh-space-2xl-14`.",
         "details": []
       },
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.13.0",
+        "date": "2026-11-19",
         "type": "Changed",
         "text": "`Alert` titles are 14px / 20px medium (`body-sm` medium), matching the Figma library, and action links are 14px / 20px medium underlined (`body-sm` underline), so title, description and actions share one text size. Before, titles and actions were 15px / 24px. Descriptions stay 14px / 20px regular.",
         "details": []
       },
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.13.0",
+        "date": "2026-11-19",
         "type": "Changed",
         "text": "`Alert` corners are rounder, matching the Figma library: compact alerts use a 12px radius and expandable alerts 16px. Before, they were 8px and 10px. `--bh-alert-compact-radius` now points at `--bh-radius-2xl-12` and `--bh-alert-expanded-radius` at `--bh-radius-3xl-16`.",
         "details": []
@@ -407,8 +407,8 @@
     "carousel": [],
     "catalog-components": [
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.13.0",
+        "date": "2026-11-19",
         "type": "Changed",
         "text": "Catalog Components showcase cards no longer use the control shadow (`--elevation-component-default`, with its dark bottom inset). They are 1px `border-subtle` cards with no shadow, like the Figma library's cards. The unused `--slideout-elevation-surface` variable is gone. The control shadow stays on controls and on the places Figma uses `component/default`: the FileUpload icon tile and file rows, and the active Onboarding Step.",
         "details": []
@@ -416,8 +416,8 @@
     ],
     "chart": [
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.13.0",
+        "date": "2026-11-19",
         "type": "Fixed",
         "text": "`ChartContainer` axis labels use `--bh-content-muted` again. Recharts 3 moved tick text out of `.recharts-cartesian-axis-tick`, so the old rule stopped matching and every tick label fell back to Recharts' fixed `#666` gray, in dark mode too.",
         "details": []
@@ -453,8 +453,8 @@
     ],
     "chat-bubble": [
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.13.0",
+        "date": "2026-11-19",
         "type": "Added",
         "text": "`ChatBubble` and `ChatMessage` (beta), for support and team chat threads: `npx banhaten add chat-bubble`. `ChatMessage` places an optional avatar, a column of bubbles and attachments, and a small meta line such as the time; `from=\"sent\"` moves it to the inline end, so it mirrors in RTL. `ChatBubble` is the neutral received or brand sent surface, 14px / 20px text with a 12px radius. The support chat demo uses them; before, its bubbles were styled paragraphs. The Figma library has matching Chat Bubble and Chat Message components on a new Chat Bubble page.",
         "details": []
@@ -630,8 +630,8 @@
     "field": [],
     "file-upload": [
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.13.0",
+        "date": "2026-11-19",
         "type": "Added",
         "text": "`FileUploadPresentation`, Figma's FileUploadPresentation. It lists files that are already attached, read-only, in one bordered box, with a paperclip, the file name and an inline Download link on each row, and a `Divider` between the rows. Each file takes `href` (the action becomes a link) or `onDownload`. It mirrors in RTL and is exported from the File Upload item: `import { FileUploadPresentation } from \"@/components/ui/expanded/FileUpload\"`. The Slideout profile example uses it for its attachments; before, they were two separate outline Items.",
         "details": []
@@ -658,8 +658,8 @@
     "inline-citations": [],
     "input": [
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.13.0",
+        "date": "2026-11-19",
         "type": "Fixed",
         "text": "`Input`, `Textarea`, `InputOTP`, `NativeSelect` and `Autocomplete` show `message` (or `helperText`) in the error state when no `errorMessage` is given, instead of an empty helper row.",
         "details": []
@@ -744,8 +744,8 @@
     "label": [],
     "menu": [
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.13.0",
+        "date": "2026-11-19",
         "type": "Fixed",
         "text": "`Menu` no longer declares an unused `MenuCollisionPadding` type. Projects that build with `noUnusedLocals`, the create-vite default, failed to compile as soon as Menu or anything that uses it was installed.",
         "details": []
@@ -760,8 +760,8 @@
     ],
     "menubar": [
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.13.0",
+        "date": "2026-11-19",
         "type": "Fixed",
         "text": "`Menubar` no longer imports the unused `ChevronRightIcon`, which failed the same builds. The playground build now type-checks every registry file with `noUnusedLocals` and `noUnusedParameters` (`npm --prefix playground run typecheck:registry`), so this can't ship again.",
         "details": []
@@ -769,8 +769,8 @@
     ],
     "modal": [
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.13.0",
+        "date": "2026-11-19",
         "type": "Fixed",
         "text": "`Modal`'s built-in footer buttons do something. Before, they had no click handler and didn't close the modal, so a default Modal could only be closed with the X, Escape or a click outside. Both buttons now close it, and new props let you act on them: `onPrimaryAction` and `onSecondaryAction` run on click, `primaryActionProps` and `secondaryActionProps` pass `disabled`, `type` and other button props through, and `closeOnPrimaryAction` and `closeOnSecondaryAction` (both default `true`) keep the modal open. Calling `event.preventDefault()` in a handler also keeps it open, for example when validation fails. These match `ConfirmModal`'s `onConfirm`, `confirmButtonProps` and `closeOnConfirm`.",
         "details": []
@@ -844,8 +844,8 @@
     "popover": [],
     "progress": [
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.13.0",
+        "date": "2026-11-19",
         "type": "Fixed",
         "text": "`Progress` with `labelPosition=\"inline\"` or `\"none\"` has an accessible name. Those positions don't render the label, but the bar still pointed `aria-labelledby` at it, so screen readers announced an unnamed progress bar. A plain-text `label` now becomes the bar's `aria-label` when it isn't shown.",
         "details": []
@@ -890,8 +890,8 @@
     ],
     "resizable": [
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.13.0",
+        "date": "2026-11-19",
         "type": "Fixed",
         "text": "`ResizablePanelGroup` takes its size from `className`. react-resizable-panels sets an inline `height: 100%` and `width: 100%`, which beat classes such as `h-64`, so a group inside a parent without a fixed height collapsed to its content. The group still fills its parent by default.",
         "details": []
@@ -1084,15 +1084,15 @@
     ],
     "slider": [
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.13.0",
+        "date": "2026-11-19",
         "type": "Removed",
         "text": "`Slider` no longer has a `pill` variant. It had no design in the Figma library, drew a 72px bar with a 126px bordered thumb, and didn't match the rest of the slider family. `variant`, `showThumbGrip` and the `SliderVariant` type are gone, along with the `--bh-slider-pill-height`, `--bh-slider-pill-radius`, `--bh-slider-pill-thumb-border-width`, `--bh-slider-pill-thumb-width`, `--bh-slider-pill-track-bg` and `--bh-slider-thumb-grip-width` tokens. See Migration.",
         "details": []
       },
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.13.0",
+        "date": "2026-11-19",
         "type": "Fixed",
         "text": "`Slider` makes room for its value text and tooltips. A horizontal slider with `indicator` set now adds a top or bottom margin the height of the indicator, so stacked sliders no longer draw their labels over each other. A range slider's fill no longer paints over the thumbs, and a disabled slider's fill uses the disabled color instead of staying full strength.",
         "details": []
@@ -1263,8 +1263,8 @@
     ],
     "toast": [
       {
-        "version": "unreleased",
-        "date": null,
+        "version": "0.13.0",
+        "date": "2026-11-19",
         "type": "Fixed",
         "text": "`Toast` intents are visible. `toast.success`, `toast.danger`, `toast.warning` and `toast.info` show sonner's intent icon in the intent's accent color and set `data-type`; before, every intent looked like a default toast.",
         "details": []

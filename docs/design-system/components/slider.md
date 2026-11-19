@@ -170,7 +170,7 @@ This component relies on `@radix-ui/react-slider` for its base accessibility beh
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
-### Next release
+### 0.13.0 (2026-11-19)
 
 - **Removed:** `Slider` no longer has a `pill` variant. It had no design in the Figma library, drew a 72px bar with a 126px bordered thumb, and didn't match the rest of the slider family. `variant`, `showThumbGrip` and the `SliderVariant` type are gone, along with the `--bh-slider-pill-height`, `--bh-slider-pill-radius`, `--bh-slider-pill-thumb-border-width`, `--bh-slider-pill-thumb-width`, `--bh-slider-pill-track-bg` and `--bh-slider-thumb-grip-width` tokens. See Migration.
 - **Fixed:** `Slider` makes room for its value text and tooltips. A horizontal slider with `indicator` set now adds a top or bottom margin the height of the indicator, so stacked sliders no longer draw their labels over each other. A range slider's fill no longer paints over the thumbs, and a disabled slider's fill uses the disabled color instead of staying full strength.
