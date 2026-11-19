@@ -77,7 +77,7 @@ import {
           action={<Button onClick={requestNotifications} size="sm">Notify</Button>}
           onDismiss={() => setAskToNotify(false)}
         >
-          Get notified when the delay notice is ready.
+          Get notified when your draft is ready.
         </AgentInputNotice>
       )}
       <AgentInputNotice

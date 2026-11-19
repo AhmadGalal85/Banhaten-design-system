@@ -50,7 +50,7 @@ const skills: AgentInputSkill[] = [
 ]
 
 const enhanced =
-  "Write a short notice for riders at Banha station: the 8:10 express to Ramses is running 25 minutes late and now arrives at 9:20. Keep it friendly, add an Arabic version, and say where riders can follow live updates."
+  "Write a friendly note for customers: the shop opens at 11 AM on Monday. Add an Arabic version too."
 
 /**
  * Integration seam: replace the timeout with a request to your model API and
@@ -86,7 +86,7 @@ export function AgentInputDemo() {
                 }
                 onDismiss={() => setShowNotify(false)}
               >
-                Get notified when the delay notice is ready.
+                Get notified when your draft is ready.
               </AgentInputNotice>
             ) : null}
             {showModelNotice ? (
