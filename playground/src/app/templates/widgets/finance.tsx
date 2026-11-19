@@ -61,11 +61,11 @@ export function ExchangeWidget() {
 }
 
 const transactions = [
-  { name: "Qanater Gardens Lodge", category: "Travel & accommodation", amount: -6400, date: "Today", icon: HotelIcon, tone: "purple", status: "Completed" },
+  { name: "Seaside Hotel", category: "Travel & accommodation", amount: -6400, date: "Today", icon: HotelIcon, tone: "purple", status: "Completed" },
   { name: "Cloud Hosting", category: "Software & services", amount: -3150, date: "Today", icon: CloudIcon, tone: "blue", status: "Pending" },
-  { name: "Al-Fellal Bookshop", category: "Refund received", amount: 640, date: "Yesterday", icon: ArrowDownLeftIcon, tone: "green", status: "Completed" },
+  { name: "City Bookshop", category: "Refund received", amount: 640, date: "Yesterday", icon: ArrowDownLeftIcon, tone: "green", status: "Completed" },
   { name: "Design Studio", category: "Software & services", amount: -1450, date: "Yesterday", icon: PaletteIcon, tone: "purple", status: "Completed" },
-  { name: "Corniche Café", category: "Team meals", amount: -740, date: "Nov 14", icon: CoffeeIcon, tone: "neutral", status: "Completed" },
+  { name: "Corner Café", category: "Team meals", amount: -740, date: "Nov 14", icon: CoffeeIcon, tone: "neutral", status: "Completed" },
   { name: "Workspace rent", category: "Office & operations", amount: -15000, date: "Nov 13", icon: LandmarkIcon, tone: "blue", status: "Completed" },
   { name: "Flights to Aswan", category: "Travel & accommodation", amount: -9600, date: "Nov 12", icon: PlaneIcon, tone: "neutral", status: "Completed" },
 ]
