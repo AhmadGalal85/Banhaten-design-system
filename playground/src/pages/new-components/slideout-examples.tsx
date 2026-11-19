@@ -1,18 +1,20 @@
-import { useId, type ReactNode } from "react"
-import {
-  Building2Icon,
-  ChevronDownIcon,
-  PaperclipIcon,
-  UploadCloudIcon,
-} from "lucide-react"
+import type { ReactNode } from "react"
+import { Building2Icon } from "lucide-react"
 
 import { castPortrait, portraits } from "../../lib/portraits"
+import {
+  AttributeCard,
+  AttributeItem,
+  AttributeList,
+} from "@/components/ui/attribute"
 import { Avatar, AvatarFallback, AvatarImage, AvatarStatus } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { Checkbox } from "@/components/ui/checkbox"
+import { CheckboxField } from "@/components/ui/checkbox"
 import { Divider } from "@/components/ui/divider"
-import { Label } from "@/components/ui/label"
+import { ActivityFeed, type ActivityFeedItemProps } from "@/components/ui/expanded/ActivityFeed"
+import { FileUpload, FileUploadPresentation } from "@/components/ui/expanded/FileUpload"
+import { NativeSelect } from "@/components/ui/native-select"
 import { RadioField } from "@/components/ui/radio-group"
 import { Tabs } from "@/components/ui/tabs"
 
@@ -20,26 +22,38 @@ type SlideoutSlotExampleProps = {
   dir?: "ltr" | "rtl"
 }
 
+// Every slot is built from library components; these classes only lay them out and set type.
 const slotClassName =
   "ds-slideout-slot grid gap-[var(--bh-space-5xl-24)] p-[var(--bh-space-4xl-20)]"
 
-const cardClassName = [
-  "grid gap-[var(--bh-space-xl-12)] rounded-[var(--bh-radius-2xl-12)]",
-  "border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]",
-  "p-[var(--bh-space-4xl-20)] shadow-[var(--elevation-component-default)]",
-].join(" ")
+// Figma's slot sections are 20px-padded bordered cards with no drop shadow (the lowest elevation).
+const sectionCardClassName = "grid gap-[var(--bh-space-4xl-20)] p-[var(--bh-space-4xl-20)]"
 
-const cardTitleClassName = [
+const sectionTitleClassName = [
   "text-start text-[length:var(--bh-text-heading-xs-medium-font-size)]",
   "font-[var(--bh-text-heading-xs-medium-font-weight)]",
   "leading-[var(--bh-text-heading-xs-medium-line-height)]",
   "text-[var(--bh-content-default)]",
 ].join(" ")
 
-const mutedTextClassName = [
-  "text-[length:var(--bh-text-body-2xs-regular-font-size)]",
-  "leading-[var(--bh-text-body-2xs-regular-line-height)]",
+const nameTextClassName = [
+  "text-[length:var(--bh-text-heading-xs-medium-font-size)]",
+  "font-[var(--bh-text-heading-xs-medium-font-weight)]",
+  "leading-[var(--bh-text-heading-xs-medium-line-height)]",
+  "text-[var(--bh-content-default)]",
+].join(" ")
+
+const subtleTextClassName = [
+  "text-[length:var(--bh-text-body-md-regular-font-size)]",
+  "leading-[var(--bh-text-body-md-regular-line-height)]",
   "text-[var(--bh-content-subtle)]",
+].join(" ")
+
+const amountTextClassName = [
+  "text-[length:var(--bh-text-heading-md-semibold-font-size)]",
+  "font-[var(--bh-text-heading-md-semibold-font-weight)]",
+  "leading-[var(--bh-text-heading-md-semibold-line-height)]",
+  "text-[var(--bh-content-default)]",
 ].join(" ")
 
 const bodyTextClassName = [
@@ -73,26 +87,46 @@ function PersonAvatar({
 }: {
   name: string
   online?: boolean
-  size?: "sm" | "md" | "lg"
+  size?: "sm" | "md" | "lg" | "2xl" | "3xl"
   src: string
 }) {
   return (
     <Avatar aria-label={name} role="img" size={size}>
       <AvatarImage alt="" src={src} />
       <AvatarFallback>{initialsOf(name)}</AvatarFallback>
-      {online ? <AvatarStatus size="small" status="available" /> : null}
+      {online ? <AvatarStatus status="available" /> : null}
     </Avatar>
   )
 }
 
+/** Avatar beside a name and a subtle line, as in the Figma profile and payment headers. */
+function PersonHeader({
+  avatar,
+  subtitle,
+  title,
+}: {
+  avatar: ReactNode
+  subtitle: string
+  title: string
+}) {
+  return (
+    <div className="flex min-w-0 items-center gap-[var(--bh-space-xl-12)]">
+      {avatar}
+      <div className="grid min-w-0 gap-[var(--bh-space-xxs-2)]">
+        <p className={nameTextClassName}>{title}</p>
+        <p className={subtleTextClassName}>{subtitle}</p>
+      </div>
+    </div>
+  )
+}
+
 export function SlideoutFiltersExample({ dir = "ltr" }: SlideoutSlotExampleProps) {
-  const instanceId = useId()
   const rtl = dir === "rtl"
   const text = rtl
     ? {
         assigned: "مخصصة لـ",
         client: "العميل",
-        clients: ["النيل للشحن", "عيادات أتريب", "قليوبية فريش"],
+        clients: ["مكتبة المدينة", "صيدلية الناصية", "السوق الطازج"],
         date: "التاريخ",
         dates: ["اليوم", "هذا الأسبوع", "هذا الشهر", "أي وقت"],
         names: ["أحمد جلال", "مالك عادل", "وسام طارق", "سيف محمود"],
@@ -102,40 +136,40 @@ export function SlideoutFiltersExample({ dir = "ltr" }: SlideoutSlotExampleProps
     : {
         assigned: "Assigned to",
         client: "Client",
-        clients: ["Nile Shipping", "Atrib Clinics", "Qalyubia Fresh"],
+        clients: ["City Bookshop", "Corner Pharmacy", "Fresh Market"],
         date: "Date",
         dates: ["Today", "This week", "This month", "Any time"],
         names: ["Ahmed Galal", "Malek Adel", "Wesam Tarek", "Seif Mahmoud"],
         status: "Status",
         statuses: ["Not started", "In progress", "Done"],
       }
+  const radioName = `slideout-date-${dir}`
 
   return (
     <div className={slotClassName}>
       <FilterSection title={text.status}>
-        <CheckboxRow id={`${instanceId}-status-1`} label={text.statuses[0]} />
-        <CheckboxRow defaultChecked id={`${instanceId}-status-2`} label={text.statuses[1]} />
-        <CheckboxRow id={`${instanceId}-status-3`} label={text.statuses[2]} />
+        <CheckboxField label={text.statuses[0]} />
+        <CheckboxField defaultChecked label={text.statuses[1]} />
+        <CheckboxField label={text.statuses[2]} />
       </FilterSection>
       <Divider />
       <FilterSection title={text.date}>
-        <RadioField label={text.dates[0]} name={`${instanceId}-date`} />
-        <RadioField label={text.dates[1]} name={`${instanceId}-date`} />
-        <RadioField defaultChecked label={text.dates[2]} name={`${instanceId}-date`} />
-        <RadioField label={text.dates[3]} name={`${instanceId}-date`} />
+        <RadioField label={text.dates[0]} name={radioName} />
+        <RadioField label={text.dates[1]} name={radioName} />
+        <RadioField defaultChecked label={text.dates[2]} name={radioName} />
+        <RadioField label={text.dates[3]} name={radioName} />
       </FilterSection>
       <Divider />
       <FilterSection title={text.client}>
-        <CheckboxRow id={`${instanceId}-priority-1`} label={text.clients[0]} />
-        <CheckboxRow defaultChecked id={`${instanceId}-priority-2`} label={text.clients[1]} />
-        <CheckboxRow id={`${instanceId}-priority-3`} label={text.clients[2]} />
+        <CheckboxField label={text.clients[0]} />
+        <CheckboxField defaultChecked label={text.clients[1]} />
+        <CheckboxField label={text.clients[2]} />
       </FilterSection>
       <Divider />
       <FilterSection title={text.assigned}>
         {text.names.map((name, index) => (
-          <CheckboxRow
+          <CheckboxField
             defaultChecked={index === 0 || index === 2}
-            id={`${instanceId}-assignee-${index}`}
             key={name}
             label={
               <span className="flex items-center gap-[var(--bh-space-md-8)]">
@@ -154,56 +188,96 @@ export function SlideoutUserProfileExample({ dir = "ltr" }: SlideoutSlotExampleP
   const rtl = dir === "rtl"
   const text = rtl
     ? {
-        badgeCounts: [undefined, undefined, "2", "4"],
-        badgeTabs: ["النشاط", "التقويم", "مهامي", "المسندة"],
+        // Three tabs: a fourth doesn't fit the medium panel without scrolling.
+        badgeCounts: [undefined, "2", "4"],
+        badgeTabs: ["النشاط", "مهامي", "المسندة"],
         comments: [
-          "@مالك شاشة الشحنة تعرض الآن محطة بنها كنقطة استلام. هل يمكنك مراجعتها؟",
-          "",
-          "نقلت خريطة الاستلام فوق مسار التوصيل وأضفت التسميات العربية. كل شيء جاهز ليوم الخميس.",
-          "مسار التتبع.pdf",
+          "@مالك هل يمكنك مراجعة شاشة الاستلام الجديدة؟",
+          "نقلت الخريطة للأعلى وأضفت التسميات العربية. جاهز ليوم الخميس.",
         ],
+        feedLabel: "النشاط",
+        files: ["مسار التتبع.pdf", "نقاط الاستلام.pdf"],
+        filesLabel: "المرفقات",
+        download: "تنزيل",
+        link: "#تطبيق-التوصيل",
         name: "أحمد جلال",
+        person: "أحمد",
         role: "مصمم المنتجات",
-        secondFile: "نقاط الاستلام.pdf",
+        supportText: "أضاف تعليقًا جديدًا في",
         tabsLabel: "علامات تبويب الملف الشخصي",
         time: "اليوم الساعة 5:20 مساءً",
-        titleParts: ["أحمد", "أضاف تعليقًا جديدًا في", "#متتبع-النيل"],
       }
     : {
-        badgeCounts: [undefined, undefined, "2", "4"],
-        badgeTabs: ["Activity", "Calendar", "My Work", "Assigned"],
+        badgeCounts: [undefined, "2", "4"],
+        badgeTabs: ["Activity", "My Work", "Assigned"],
         comments: [
-          "@Malek the parcel screen now shows Banha station as the pickup point. Can you check it?",
-          "",
-          "Moved the pickup map above the delivery timeline and added the Arabic labels. Ready for Thursday.",
-          "Tracker flow.pdf",
+          "@Malek can you check the new pickup screen?",
+          "Moved the map up and added Arabic labels. Ready for Thursday.",
         ],
+        feedLabel: "Activity",
+        files: ["Tracker flow.pdf", "Pickup points.pdf"],
+        filesLabel: "Attachments",
+        download: "Download",
+        link: "#delivery-app",
         name: "Ahmed Galal",
+        person: "Ahmed",
         role: "Product designer",
-        secondFile: "Pickup points.pdf",
+        supportText: "added a new comment in",
         tabsLabel: "Profile tabs",
         time: "Today, 5:20 pm",
-        titleParts: ["Ahmed", "added a new comment in", "#nile-tracker"],
       }
+
+  // The same four entries as the Figma slot: comment, images, comment, files.
+  const entry = {
+    hasActionButtons: false,
+    label: text.person,
+    link: text.link,
+    supportText: text.supportText,
+    timestamp: text.time,
+  } satisfies ActivityFeedItemProps
+  const feedItems: ActivityFeedItemProps[] = [
+    { ...entry, caption: text.comments[0], type: "caption" },
+    {
+      ...entry,
+      slotContent: (
+        <div className="grid grid-cols-2 gap-[var(--bh-space-xl-12)]">
+          {feedImages.map((src) => (
+            <img
+              alt=""
+              className="aspect-[7/5] w-full rounded-[var(--bh-radius-lg-8)] object-cover"
+              key={src}
+              loading="lazy"
+              src={src}
+            />
+          ))}
+        </div>
+      ),
+      type: "slot",
+    },
+    { ...entry, caption: text.comments[1], type: "caption" },
+    {
+      ...entry,
+      showLine: false,
+      showPaddingBottom: false,
+      slotContent: (
+        <FileUploadPresentation
+          ariaLabel={text.filesLabel}
+          dir={dir}
+          downloadLabel={text.download}
+          files={text.files.map((name) => ({ id: name, name }))}
+        />
+      ),
+      type: "slot",
+    },
+  ]
 
   return (
     <div className={slotClassName}>
-      <div className="flex items-center gap-[var(--bh-space-xl-12)]">
-        <PersonAvatar name={text.name} online size="lg" src={portraits[0]} />
-        <div className="grid gap-[var(--bh-space-xxs-2)]">
-          <p
-            className={[
-              "text-[length:var(--bh-text-heading-xs-semibold-font-size)]",
-              "font-[var(--bh-text-heading-xs-semibold-font-weight)]",
-              "leading-[var(--bh-text-heading-xs-semibold-line-height)]",
-              "text-[var(--bh-content-default)]",
-            ].join(" ")}
-          >
-            {text.name}
-          </p>
-          <p className={mutedTextClassName}>{text.role}</p>
-        </div>
-      </div>
+      <PersonHeader
+        avatar={<PersonAvatar name={text.name} online size="3xl" src={portraits[0]} />}
+        subtitle={text.role}
+        title={text.name}
+      />
 
       <Tabs
         ariaLabel={text.tabsLabel}
@@ -223,19 +297,7 @@ export function SlideoutUserProfileExample({ dir = "ltr" }: SlideoutSlotExampleP
         }))}
       />
 
-      <div className="grid gap-[var(--bh-space-4xl-20)]">
-        {text.comments.map((comment, index) => (
-          <FeedItem
-            comment={comment}
-            index={index}
-            key={`${comment}-${index}`}
-            rtl={rtl}
-            secondFile={text.secondFile}
-            time={text.time}
-            titleParts={text.titleParts}
-          />
-        ))}
-      </div>
+      <ActivityFeed ariaLabel={text.feedLabel} avatarSrc={portraits[0]} dir={dir} items={feedItems} />
     </div>
   )
 }
@@ -274,51 +336,41 @@ export function SlideoutPaymentDetailExample({ dir = "ltr" }: SlideoutSlotExampl
 
   return (
     <div className={slotClassName}>
-      <section className="flex flex-wrap items-start justify-between gap-[var(--bh-space-xl-12)]">
-        <div className="flex items-center gap-[var(--bh-space-xl-12)]">
-          <PersonAvatar name={text.name} size="md" src={castPortrait("Naguib Fawzy")} />
-          <div className="grid gap-[var(--bh-space-xxs-2)]">
-            <p className={bodyTextClassName}>{text.name}</p>
-            <p className={mutedTextClassName}>naguib@banhaten.com</p>
-          </div>
+      <AttributeCard className={sectionCardClassName}>
+        {/* The 48px avatar matches the 48px name and email block beside it. */}
+        <PersonHeader
+          avatar={<PersonAvatar name={text.name} size="2xl" src={castPortrait("Naguib Fawzy")} />}
+          subtitle="naguib@banhaten.com"
+          title={text.name}
+        />
+        <div className="grid gap-[var(--bh-space-xs-4)]">
+          <p className={amountTextClassName}>{text.amount}</p>
+          <p className={subtleTextClassName}>{text.date}</p>
         </div>
-        <div className="grid gap-[var(--bh-space-xxs-2)] text-end">
-          <p
-            className={[
-              "text-[length:var(--bh-text-heading-md-semibold-font-size)]",
-              "leading-[var(--bh-text-heading-md-semibold-line-height)]",
-              "text-[var(--bh-content-default)]",
-            ].join(" ")}
-          >
-            {text.amount}
-          </p>
-          <p className={mutedTextClassName}>{text.date}</p>
-        </div>
-      </section>
+      </AttributeCard>
 
-      <section className={cardClassName}>
-        <h3 className={cardTitleClassName}>{text.details}</h3>
-        <div className="grid gap-[var(--bh-space-md-8)]">
+      <AttributeCard className={sectionCardClassName}>
+        <h3 className={sectionTitleClassName}>{text.details}</h3>
+        <AttributeList density="comfortable" layout="end">
           {text.rows.map(([label, value]) => (
-            <div className="flex items-center justify-between gap-[var(--bh-space-xl-12)]" key={label}>
-              <span className={mutedTextClassName}>{label}</span>
-              <strong className={bodyTextClassName}>{value}</strong>
-            </div>
+            <AttributeItem key={label} label={label}>
+              {value}
+            </AttributeItem>
           ))}
-        </div>
-      </section>
+        </AttributeList>
+      </AttributeCard>
 
-      <section className={cardClassName}>
-        <h3 className={cardTitleClassName}>{text.id}</h3>
-        <div className="flex flex-wrap items-center justify-between gap-[var(--bh-space-md-8)]">
-          <span className={bodyTextClassName}>45FWGERT54GSGY54WRE</span>
-          <Button size="md" type="button" variant="outline">
+      <AttributeCard className={sectionCardClassName}>
+        <h3 className={sectionTitleClassName}>{text.id}</h3>
+        <div className="flex items-center justify-between gap-[var(--bh-space-3xl-16)]">
+          <span className={`${bodyTextClassName} min-w-0 truncate`}>45FWGERT54GSGY54WRE</span>
+          <Button size="md" type="button" variant="soft">
             {text.copy}
           </Button>
         </div>
-      </section>
+      </AttributeCard>
 
-      <Button className="justify-self-start" type="button" variant="ghost">
+      <Button className="w-full" size="md" type="button" variant="ghost">
         {text.showStory}
       </Button>
     </div>
@@ -330,101 +382,96 @@ export function SlideoutPaymentFormExample({ dir = "ltr" }: SlideoutSlotExampleP
   const text = rtl
     ? {
         amount: "8,425.32 ج.م",
+        browse: "انقر للتصفح",
         category: "الفئة",
+        categories: ["دفعات العملاء", "رواتب", "مشتريات المكتب"],
         date: "15 نوفمبر 2026 الساعة 09:42 صباحًا",
         export: "تصدير",
         fields: [
           ["رقم الحساب المصرفي الدولي", "**** **** 4356 29"],
           ["BIC", "BNHAEGCX"],
           ["المرجع", "INV-1042"],
-          ["المرسل", "النيل للشحن"],
+          ["المرسل", "مكتبة المدينة"],
           ["الوسم", "أعمال العملاء"],
           ["التاريخ", "15/11/2026"],
           ["الحالة", "تم البدء"],
           ["المبلغ", "8,425.32 ج.م"],
         ],
+        prompt: "أسقط الملفات هنا، أو",
         receipts: "الإيصالات",
-        select: "دفعات العملاء",
         uploadHelp: "نقبل ملفات PDF وJPG وPNG بحجم يصل إلى 10 ميجابايت",
-        uploadTitle: "انقر لتحديد الملفات أو إسقاطها",
       }
     : {
         amount: "EGP 8,425.32",
+        browse: "click to browse",
         category: "Category",
+        categories: ["Client payments", "Payroll", "Office supplies"],
         date: "15 Nov, 2026, 09:42 AM",
         export: "Export",
         fields: [
           ["IBAN", "**** **** 4356 29"],
           ["BIC", "BNHAEGCX"],
           ["Reference", "INV-1042"],
-          ["Emitter", "Nile Shipping"],
+          ["Emitter", "City Bookshop"],
           ["Tag", "Client work"],
           ["Date", "15/11/2026"],
           ["Status", "Initiated"],
           ["Amount", "EGP 8,425.32"],
         ],
+        prompt: "Drop your files here, or",
         receipts: "Receipts",
-        select: "Client payments",
         uploadHelp: "We accept PDF, JPG and PNG files up to 10MB",
-        uploadTitle: "Click to select or drop files",
       }
 
   return (
     <div className={slotClassName}>
-      <section className="flex flex-wrap items-center gap-[var(--bh-space-xl-12)]">
-        <Avatar aria-hidden="true" shape="rounded" size="md">
+      <section className="flex flex-wrap items-center gap-[var(--bh-space-3xl-16)]">
+        <Avatar aria-hidden="true" shape="rounded" size="3xl">
           <AvatarFallback>
             <Building2Icon aria-hidden="true" />
           </AvatarFallback>
         </Avatar>
-        <div className="grid flex-1 gap-[var(--bh-space-xxs-2)]">
-          <p
-            className={[
-              "text-[length:var(--bh-text-heading-md-semibold-font-size)]",
-              "leading-[var(--bh-text-heading-md-semibold-line-height)]",
-              "text-[var(--bh-content-default)]",
-            ].join(" ")}
-          >
-            {text.amount}
-          </p>
-          <p className={mutedTextClassName}>{text.date}</p>
+        <div className="grid min-w-0 flex-1 gap-[var(--bh-space-xs-4)]">
+          <p className={amountTextClassName}>{text.amount}</p>
+          <p className={subtleTextClassName}>{text.date}</p>
         </div>
-        <Button size="md" type="button" variant="outline">
+        <Button size="md" type="button" variant="soft">
           {text.export}
         </Button>
       </section>
 
-      <section className={`${cardClassName} sm:grid-cols-2`}>
-        {text.fields.map(([label, value], index) => (
-          <div className="grid gap-[var(--bh-space-xxs-2)]" key={`${label}-${index}`}>
-            <span className={mutedTextClassName}>{label}</span>
-            <strong className={bodyTextClassName}>{value}</strong>
-          </div>
-        ))}
-      </section>
+      <AttributeCard className={sectionCardClassName}>
+        <AttributeList density="comfortable" layout="two-column">
+          {text.fields.map(([label, value], index) => (
+            <AttributeItem key={`${label}-${index}`} label={label}>
+              {value}
+            </AttributeItem>
+          ))}
+        </AttributeList>
+      </AttributeCard>
 
-      <section className={cardClassName}>
-        <h3 className={cardTitleClassName}>{text.category}</h3>
-        <Button className="w-full justify-between" type="button" variant="outline">
-          <span>{text.select}</span>
-          <ChevronDownIcon aria-hidden="true" data-icon="inline-end" />
-        </Button>
-      </section>
+      <AttributeCard className={sectionCardClassName}>
+        <NativeSelect
+          defaultValue="0"
+          dir={dir}
+          label={text.category}
+          options={text.categories.map((label, index) => ({ label, value: String(index) }))}
+          rootClassName="w-full min-w-0"
+        />
+      </AttributeCard>
 
-      <section className={cardClassName}>
-        <h3 className={cardTitleClassName}>{text.receipts}</h3>
-        <div
-          className={[
-            "grid justify-items-center gap-[var(--bh-space-md-8)] rounded-[var(--bh-radius-lg-8)]",
-            "border border-dashed border-[var(--bh-border-default)] bg-[var(--bh-bg-muted)]",
-            "p-[var(--bh-space-6xl-32)] text-center",
-          ].join(" ")}
-        >
-          <UploadCloudIcon aria-hidden="true" className="text-[var(--bh-content-subtle)]" />
-          <strong className={bodyTextClassName}>{text.uploadTitle}</strong>
-          <span className={mutedTextClassName}>{text.uploadHelp}</span>
-        </div>
-      </section>
+      <AttributeCard className={sectionCardClassName}>
+        <h3 className={sectionTitleClassName}>{text.receipts}</h3>
+        <FileUpload
+          accept=".pdf,.jpg,.jpeg,.png"
+          browseLabel={text.browse}
+          dir={dir}
+          helperText={text.uploadHelp}
+          multiple
+          prompt={text.prompt}
+          size="sm"
+        />
+      </AttributeCard>
     </div>
   )
 }
@@ -432,95 +479,14 @@ export function SlideoutPaymentFormExample({ dir = "ltr" }: SlideoutSlotExampleP
 function FilterSection({ children, title }: { children: ReactNode; title: string }) {
   return (
     <section className="grid gap-[var(--bh-space-xl-12)]">
-      <h3 className={cardTitleClassName}>{title}</h3>
+      <h3 className={sectionTitleClassName}>{title}</h3>
       <div className="grid gap-[var(--bh-space-md-8)]">{children}</div>
     </section>
   )
 }
 
-function CheckboxRow({
-  defaultChecked = false,
-  id,
-  label,
-}: {
-  defaultChecked?: boolean
-  id: string
-  label: ReactNode
-}) {
-  return (
-    <div className="flex items-center gap-[var(--bh-space-md-8)]">
-      <Checkbox defaultChecked={defaultChecked} id={id} />
-      <Label className="min-w-0 flex-1" htmlFor={id}>
-        {label}
-      </Label>
-    </div>
-  )
-}
-
-function FeedItem({
-  comment,
-  index,
-  rtl,
-  secondFile,
-  time,
-  titleParts,
-}: {
-  comment: string
-  index: number
-  rtl: boolean
-  secondFile: string
-  time: string
-  titleParts: string[]
-}) {
-  return (
-    <article className="grid gap-[var(--bh-space-md-8)]">
-      <div className="flex items-start justify-between gap-[var(--bh-space-md-8)]">
-        <div className="grid min-w-0 gap-[var(--bh-space-xxs-2)]">
-          <p className={bodyTextClassName}>
-            <strong>{titleParts[0]}</strong> <span>{titleParts[1]}</span>{" "}
-            <a className="text-[var(--bh-content-link)]" href="#top">
-              {titleParts[2]}
-            </a>
-          </p>
-          <time className={mutedTextClassName}>{time}</time>
-        </div>
-        <span
-          aria-hidden="true"
-          className="mt-[var(--bh-space-xs-4)] size-[var(--bh-space-md-8)] shrink-0 rounded-[var(--bh-radius-full)] bg-[var(--bh-bg-brand-default)]"
-        />
-      </div>
-
-      {index === 1 ? (
-        <div className="grid grid-cols-2 gap-[var(--bh-space-md-8)]">
-          <span className="h-[var(--bh-space-11xl-96)] rounded-[var(--bh-radius-lg-8)] bg-[var(--bh-bg-muted)]" />
-          <span className="h-[var(--bh-space-11xl-96)] rounded-[var(--bh-radius-lg-8)] bg-[var(--bh-bg-neutral-subtle)]" />
-        </div>
-      ) : index === 3 ? (
-        <div className="grid gap-[var(--bh-space-md-8)]">
-          <FileRow label={comment} rtl={rtl} />
-          <FileRow label={secondFile} rtl={rtl} />
-        </div>
-      ) : (
-        <p className={mutedTextClassName}>{comment}</p>
-      )}
-    </article>
-  )
-}
-
-function FileRow({ label, rtl }: { label: string; rtl: boolean }) {
-  return (
-    <div
-      className={[
-        "flex items-center gap-[var(--bh-space-md-8)] rounded-[var(--bh-radius-lg-8)]",
-        "border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]",
-        "p-[var(--bh-space-xl-12)]",
-      ].join(" ")}
-    >
-      <PaperclipIcon aria-hidden="true" className="shrink-0 text-[var(--bh-content-subtle)]" />
-      <span className={`min-w-0 flex-1 truncate ${bodyTextClassName}`}>{label}</span>
-      <Button size="md" type="button" variant="ghost">
-        {rtl ? "تنزيل" : "Download"}
-      </Button>
-    </div>
-  )
-}
+// Two photos from the shared image library for the media post.
+const feedImages = [
+  new URL("../../assets/images/nature-03.jpg", import.meta.url).href,
+  new URL("../../assets/images/nature-07.jpg", import.meta.url).href,
+]

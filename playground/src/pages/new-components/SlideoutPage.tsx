@@ -5,6 +5,7 @@ import {
   type SlideoutBreakpoint,
   type SlideoutSize,
 } from "@/banban-components/Slideout"
+import { Button } from "@/components/ui/button"
 import {
   SlideoutFiltersExample,
   SlideoutPaymentDetailExample,
@@ -15,7 +16,6 @@ import {
   ComponentDocPage,
   type DocAlternative,
 } from "../shared/component-doc-page"
-import { DemoCard } from "./shared"
 
 const slideoutSizes: SlideoutSize[] = ["small", "medium", "large"]
 const slideoutBreakpoints: SlideoutBreakpoint[] = ["desktop", "mobile"]
@@ -50,6 +50,41 @@ function getSlideoutChromeProps(rtl: boolean, panel: SlideoutPanel = "filters") 
       }
 }
 
+// Writes a panel's code with its chrome props spelled out, so it matches the preview.
+function panelCode({
+  body,
+  extra = [],
+  panel = "filters",
+  rtl = false,
+  breakpoint = "desktop",
+  size = "small",
+}: {
+  body: string
+  extra?: string[]
+  panel?: SlideoutPanel
+  rtl?: boolean
+  breakpoint?: SlideoutBreakpoint
+  size?: SlideoutSize | string
+}) {
+  const chrome = getSlideoutChromeProps(rtl, panel)
+  const props = [
+    `actionLabel="${chrome.actionLabel}"`,
+    `breakpoint="${breakpoint}"`,
+    `closeLabel="${chrome.closeLabel}"`,
+    `dir="${rtl ? "rtl" : "ltr"}"`,
+    ...extra,
+    `primaryActionLabel="${chrome.primaryActionLabel}"`,
+    `secondaryActionLabel="${chrome.secondaryActionLabel}"`,
+    size.startsWith("{") ? `size=${size}` : `size="${size}"`,
+    `title="${chrome.title}"`,
+  ]
+  return `<Slideout
+  ${props.join("\n  ")}
+>
+  ${body}
+</Slideout>`
+}
+
 const baseCode = `import { Slideout } from "@/banban-components/Slideout"
 
 export function SlideoutBase() {
@@ -66,121 +101,88 @@ export function SlideoutBase() {
   )
 }`
 
-const desktopCode = `<div className="grid gap-5 xl:grid-cols-2">
-  <Slideout
-    {...getSlideoutChromeProps(false)}
-    breakpoint="desktop"
-    dir="ltr"
-    size="small"
-  >
-    <SlideoutFiltersExample />
-  </Slideout>
+const filtersCode = panelCode({ body: "<SlideoutFiltersExample />" })
 
-  <Slideout
-    {...getSlideoutChromeProps(false, "profile")}
-    breakpoint="desktop"
-    dir="ltr"
-    size="medium"
-  >
-    <SlideoutUserProfileExample />
-  </Slideout>
+const profileCode = panelCode({
+  body: "<SlideoutUserProfileExample />",
+  panel: "profile",
+  size: "medium",
+})
+
+const paymentDetailCode = panelCode({
+  body: "<SlideoutPaymentDetailExample />",
+  panel: "payment",
+  size: "large",
+})
+
+const mobileCode = panelCode({
+  body: "<SlideoutPaymentFormExample />",
+  breakpoint: "mobile",
+  panel: "payment",
+  size: "large",
+})
+
+const sizesCode = `<div className="flex flex-wrap items-start justify-center gap-8">
+  {["small", "medium", "large"].map((size) => (
+${panelCode({ body: "<p>Showing all client tasks</p>", extra: ["key={size}"], size: "{size}" })
+  .split("\n")
+  .map((line) => `    ${line}`)
+  .join("\n")}
+  ))}
 </div>`
 
-const mobileCode = `<Slideout
-  {...getSlideoutChromeProps(false, "payment")}
-  breakpoint="mobile"
-  dir="ltr"
-  size="large"
->
-  <SlideoutPaymentFormExample />
-</Slideout>`
+const withoutHeaderActionCode = panelCode({
+  body: "<p>Showing all client tasks</p>",
+  extra: ["headerAction={false}"],
+})
 
-const sizesCode = `{["small", "medium", "large"].map((size) => (
+const withoutFooterCode = panelCode({
+  body: "<p>Showing all client tasks</p>",
+  extra: ["footer={false}"],
+})
+
+const primaryOnlyCode = panelCode({
+  body: "<p>Showing all client tasks</p>",
+  extra: ["secondaryAction={false}"],
+})
+
+const dismissibleCode = `const [open, setOpen] = React.useState(true)
+
+return open ? (
   <Slideout
-    key={size}
-    {...getSlideoutChromeProps(false)}
+    actionLabel="Clear all"
     breakpoint="desktop"
+    closeLabel="Close"
     dir="ltr"
-    size={size}
+    onClose={() => setOpen(false)}
+    onPrimaryAction={() => setOpen(false)}
+    onSecondaryAction={() => setOpen(false)}
+    primaryActionLabel="Apply"
+    secondaryActionLabel="Cancel"
+    size="small"
+    title="Filters"
   >
     <p>Showing all client tasks</p>
   </Slideout>
-))}`
+) : (
+  <Button onClick={() => setOpen(true)} size="sm" variant="outline">
+    Show filters
+  </Button>
+)`
 
-const chromeCode = `<Slideout
-  breakpoint="desktop"
-  closeLabel="Close"
-  dir="ltr"
-  headerAction={false}
-  primaryActionLabel="Apply"
-  secondaryActionLabel="Cancel"
-  size="small"
-  title="Filters"
->
-  <p>No header action</p>
-</Slideout>
-
-<Slideout
-  actionLabel="Clear all"
-  breakpoint="desktop"
-  closeLabel="Close"
-  dir="ltr"
-  footer={false}
-  primaryActionLabel="Apply"
-  secondaryActionLabel="Cancel"
-  size="small"
-  title="Filters"
->
-  <p>No footer</p>
-</Slideout>
-
-<Slideout
-  actionLabel="Clear all"
-  breakpoint="desktop"
-  closeLabel="Close"
-  dir="ltr"
-  primaryActionLabel="Apply"
-  secondaryAction={false}
-  secondaryActionLabel="Cancel"
-  size="small"
-  title="Filters"
->
-  <p>Primary action only</p>
-</Slideout>`
-
-const rtlCode = `<Slideout
-  {...getSlideoutChromeProps(true)}
-  breakpoint="desktop"
-  dir="rtl"
-  size="small"
->
-  <SlideoutFiltersExample dir="rtl" />
-</Slideout>
-
-<Slideout
-  {...getSlideoutChromeProps(true, "payment")}
-  breakpoint="desktop"
-  dir="rtl"
-  size="large"
->
-  <SlideoutPaymentDetailExample dir="rtl" />
-</Slideout>
-
-<Slideout
-  {...getSlideoutChromeProps(true, "profile")}
-  breakpoint="mobile"
-  dir="rtl"
-  size="medium"
->
-  <SlideoutUserProfileExample dir="rtl" />
-</Slideout>`
+const rtlCode = panelCode({
+  body: `<SlideoutUserProfileExample dir="rtl" />`,
+  panel: "profile",
+  rtl: true,
+  size: "medium",
+})
 
 export default function SlideoutPage() {
   return (
     <ComponentDocPage
       componentId="slideout"
       title="Slideout"
-      description="Presentational side-panel surface with desktop and mobile breakpoints, three panel widths, owned header and footer actions, slotted filter, profile and payment content, and full RTL coverage. Use Sheet or Modal when the panel must behave as an overlay."
+      description="A side panel for details, filters or forms next to the page content."
       base={{
         children: (
           <SlideoutFrame>
@@ -233,210 +235,227 @@ export default function SlideoutPage() {
 }
 
 /**
- * The panel is a fixed-height surface, so every preview gets the same scroll
- * frame the matrix used before this page moved to the shared shell.
+ * Docs only: the panel grows to fit its content and never gets wider than the
+ * preview, so no example scrolls. In an app it keeps its fixed height and its
+ * body scrolls.
  */
-function SlideoutFrame({ children }: { children: React.ReactNode }) {
+function SlideoutFrame({
+  children,
+  label,
+}: {
+  children: React.ReactNode
+  label?: string
+}) {
   return (
-    <div className="max-h-[760px] overflow-auto rounded-md bg-background p-3">
+    <figure className="m-0 grid min-w-0 max-w-full justify-items-center gap-3 [&_.ds-slideout]:!h-auto [&_.ds-slideout]:!max-w-full">
+      {label && (
+        <figcaption className="text-sm font-medium text-[var(--bh-content-subtle)]">
+          {label}
+        </figcaption>
+      )}
+      {children}
+    </figure>
+  )
+}
+
+/** Panels at their real widths, wrapping to the next line when they don't fit. */
+function SlideoutRow({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="flex w-full min-w-0 flex-wrap items-start justify-center gap-8">
       {children}
     </div>
+  )
+}
+
+function DismissibleExample() {
+  const [open, setOpen] = React.useState(true)
+
+  return open ? (
+    <SlideoutFrame>
+      <Slideout
+        {...getSlideoutChromeProps(false)}
+        breakpoint="desktop"
+        dir="ltr"
+        onClose={() => setOpen(false)}
+        onPrimaryAction={() => setOpen(false)}
+        onSecondaryAction={() => setOpen(false)}
+        size="small"
+      >
+        <p>Showing all client tasks</p>
+      </Slideout>
+    </SlideoutFrame>
+  ) : (
+    <Button onClick={() => setOpen(true)} size="sm" variant="outline">
+      Show filters
+    </Button>
   )
 }
 
 const slideoutAlternatives: DocAlternative[] = [
   {
     id: "desktop",
-    title: "Desktop panels",
-    description:
-      "Small panel holding the filter stack and medium panel holding the user profile, both at the desktop breakpoint with header and footer actions.",
-    code: desktopCode,
+    title: "Filters",
+    code: filtersCode,
     children: (
-      <div className="grid gap-5 xl:grid-cols-2">
-        <DemoCard title="Desktop filters">
-          <SlideoutFrame>
-            <Slideout
-              {...getSlideoutChromeProps(false)}
-              breakpoint="desktop"
-              dir="ltr"
-              size="small"
-            >
-              <SlideoutFiltersExample />
-            </Slideout>
-          </SlideoutFrame>
-        </DemoCard>
-
-        <DemoCard title="Desktop profile">
-          <SlideoutFrame>
-            <Slideout
-              {...getSlideoutChromeProps(false, "profile")}
-              breakpoint="desktop"
-              dir="ltr"
-              size="medium"
-            >
-              <SlideoutUserProfileExample />
-            </Slideout>
-          </SlideoutFrame>
-        </DemoCard>
-      </div>
+      <SlideoutFrame>
+        <Slideout
+          {...getSlideoutChromeProps(false)}
+          breakpoint="desktop"
+          dir="ltr"
+          size="small"
+        >
+          <SlideoutFiltersExample />
+        </Slideout>
+      </SlideoutFrame>
     ),
   },
   {
-    id: "mobile",
-    title: "Mobile panel",
-    description:
-      "The mobile breakpoint drops the outer gutter and the panel radius so the surface can sit flush against the viewport edge.",
-    code: mobileCode,
+    id: "profile",
+    title: "Profile",
+    code: profileCode,
     children: (
-      <DemoCard title="Mobile payment form">
-        <SlideoutFrame>
-          <Slideout
-            {...getSlideoutChromeProps(false, "payment")}
-            breakpoint="mobile"
-            dir="ltr"
-            size="large"
-          >
-            <SlideoutPaymentFormExample />
-          </Slideout>
-        </SlideoutFrame>
-      </DemoCard>
+      <SlideoutFrame>
+        <Slideout
+          {...getSlideoutChromeProps(false, "profile")}
+          breakpoint="desktop"
+          dir="ltr"
+          size="medium"
+        >
+          <SlideoutUserProfileExample />
+        </Slideout>
+      </SlideoutFrame>
+    ),
+  },
+  {
+    id: "payment-details",
+    title: "Payment details",
+    code: paymentDetailCode,
+    children: (
+      <SlideoutFrame>
+        <Slideout
+          {...getSlideoutChromeProps(false, "payment")}
+          breakpoint="desktop"
+          dir="ltr"
+          size="large"
+        >
+          <SlideoutPaymentDetailExample />
+        </Slideout>
+      </SlideoutFrame>
     ),
   },
   {
     id: "sizes",
     title: "Sizes",
-    description:
-      "Small, medium, and large panel widths side by side with identical chrome, so only the panel width token changes.",
     code: sizesCode,
     children: (
-      <div className="grid gap-5 xl:grid-cols-2 2xl:grid-cols-3">
+      <SlideoutRow>
         {slideoutSizes.map((size) => (
-          <DemoCard key={size} title={size}>
-            <SlideoutFrame>
-              <Slideout
-                {...getSlideoutChromeProps(false)}
-                breakpoint="desktop"
-                dir="ltr"
-                size={size}
-              >
-                <p>Showing all client tasks</p>
-              </Slideout>
-            </SlideoutFrame>
-          </DemoCard>
+          <SlideoutFrame key={size} label={size}>
+            <Slideout
+              {...getSlideoutChromeProps(false)}
+              breakpoint="desktop"
+              dir="ltr"
+              size={size}
+            >
+              <p>Showing all client tasks</p>
+            </Slideout>
+          </SlideoutFrame>
         ))}
-      </div>
+      </SlideoutRow>
+    ),
+  },
+  {
+    id: "mobile",
+    title: "Mobile",
+    code: mobileCode,
+    children: (
+      <SlideoutFrame>
+        <Slideout
+          {...getSlideoutChromeProps(false, "payment")}
+          breakpoint="mobile"
+          dir="ltr"
+          size="large"
+        >
+          <SlideoutPaymentFormExample />
+        </Slideout>
+      </SlideoutFrame>
     ),
   },
   {
     id: "chrome",
-    title: "Header and footer chrome",
-    description:
-      "`headerAction`, `footer`, and `secondaryAction` each remove one control without changing the panel geometry.",
-    code: chromeCode,
+    title: "Without header action",
+    code: withoutHeaderActionCode,
     children: (
-      <div className="grid gap-5 xl:grid-cols-2 2xl:grid-cols-3">
-        <DemoCard title="No header action">
-          <SlideoutFrame>
-            <Slideout
-              breakpoint="desktop"
-              closeLabel="Close"
-              dir="ltr"
-              headerAction={false}
-              primaryActionLabel="Apply"
-              secondaryActionLabel="Cancel"
-              size="small"
-              title="Filters"
-            >
-              <p>No header action</p>
-            </Slideout>
-          </SlideoutFrame>
-        </DemoCard>
-
-        <DemoCard title="No footer">
-          <SlideoutFrame>
-            <Slideout
-              actionLabel="Clear all"
-              breakpoint="desktop"
-              closeLabel="Close"
-              dir="ltr"
-              footer={false}
-              primaryActionLabel="Apply"
-              secondaryActionLabel="Cancel"
-              size="small"
-              title="Filters"
-            >
-              <p>No footer</p>
-            </Slideout>
-          </SlideoutFrame>
-        </DemoCard>
-
-        <DemoCard title="Primary action only">
-          <SlideoutFrame>
-            <Slideout
-              actionLabel="Clear all"
-              breakpoint="desktop"
-              closeLabel="Close"
-              dir="ltr"
-              primaryActionLabel="Apply"
-              secondaryAction={false}
-              secondaryActionLabel="Cancel"
-              size="small"
-              title="Filters"
-            >
-              <p>Primary action only</p>
-            </Slideout>
-          </SlideoutFrame>
-        </DemoCard>
-      </div>
+      <SlideoutFrame>
+        <Slideout
+          {...getSlideoutChromeProps(false)}
+          breakpoint="desktop"
+          dir="ltr"
+          headerAction={false}
+          size="small"
+        >
+          <p>Showing all client tasks</p>
+        </Slideout>
+      </SlideoutFrame>
     ),
   },
   {
+    id: "without-footer",
+    title: "Without footer",
+    code: withoutFooterCode,
+    children: (
+      <SlideoutFrame>
+        <Slideout
+          {...getSlideoutChromeProps(false)}
+          breakpoint="desktop"
+          dir="ltr"
+          footer={false}
+          size="small"
+        >
+          <p>Showing all client tasks</p>
+        </Slideout>
+      </SlideoutFrame>
+    ),
+  },
+  {
+    id: "primary-only",
+    title: "Primary action only",
+    code: primaryOnlyCode,
+    children: (
+      <SlideoutFrame>
+        <Slideout
+          {...getSlideoutChromeProps(false)}
+          breakpoint="desktop"
+          dir="ltr"
+          secondaryAction={false}
+          size="small"
+        >
+          <p>Showing all client tasks</p>
+        </Slideout>
+      </SlideoutFrame>
+    ),
+  },
+  {
+    id: "dismissible",
+    title: "Dismissible",
+    code: dismissibleCode,
+    children: <DismissibleExample />,
+  },
+  {
     id: "rtl",
-    title: "RTL",
-    description:
-      "Arabic chrome and slotted content across both breakpoints: the close button, header action, footer buttons, and every slotted row mirror without a per-locale override.",
+    title: "Right to left",
     code: rtlCode,
     children: (
-      <div className="grid gap-5 xl:grid-cols-2">
-        <DemoCard title="Desktop filters RTL">
-          <SlideoutFrame>
-            <Slideout
-              {...getSlideoutChromeProps(true)}
-              breakpoint="desktop"
-              dir="rtl"
-              size="small"
-            >
-              <SlideoutFiltersExample dir="rtl" />
-            </Slideout>
-          </SlideoutFrame>
-        </DemoCard>
-
-        <DemoCard title="Desktop payment RTL">
-          <SlideoutFrame>
-            <Slideout
-              {...getSlideoutChromeProps(true, "payment")}
-              breakpoint="desktop"
-              dir="rtl"
-              size="large"
-            >
-              <SlideoutPaymentDetailExample dir="rtl" />
-            </Slideout>
-          </SlideoutFrame>
-        </DemoCard>
-
-        <DemoCard title="Mobile profile RTL">
-          <SlideoutFrame>
-            <Slideout
-              {...getSlideoutChromeProps(true, "profile")}
-              breakpoint="mobile"
-              dir="rtl"
-              size="medium"
-            >
-              <SlideoutUserProfileExample dir="rtl" />
-            </Slideout>
-          </SlideoutFrame>
-        </DemoCard>
-      </div>
+      <SlideoutFrame>
+        <Slideout
+          {...getSlideoutChromeProps(true, "profile")}
+          breakpoint="desktop"
+          dir="rtl"
+          size="medium"
+        >
+          <SlideoutUserProfileExample dir="rtl" />
+        </Slideout>
+      </SlideoutFrame>
     ),
   },
 ]
