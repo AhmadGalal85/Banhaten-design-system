@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button"
 import { StreamingText, useTypewriter } from "@/components/ui/streaming-text"
 
 const response =
-  "The survey covers three Banha University courses: design, statistics and English. I will start with design, summarize statistics next, and finish with English so each summary is easy to share."
+  "The survey covers three courses: design, statistics and English. I'll start with design, then statistics, and finish with English."
 
 function TypedResponse({ text }: { text: string }) {
   const typed = useTypewriter(text)
