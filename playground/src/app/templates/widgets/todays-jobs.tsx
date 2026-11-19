@@ -11,10 +11,10 @@ import "./todays-jobs.css"
 type JobStatus = "In progress" | "Scheduled" | "Completed"
 const statuses: JobStatus[] = ["In progress", "Scheduled", "Completed"]
 const initialJobs = [
-  { id: "JOB-2451", vehicle: "Nile Shipping tracker", time: "13:00–14:00", service: "Usability test", technician: "Salma Nabil", bay: "Atrib room", status: "In progress" as JobStatus },
-  { id: "JOB-2452", vehicle: "Qalyubia Fresh app", time: "13:15–14:00", service: "Client demo", technician: "Wesam Tarek", bay: "Nile room", status: "In progress" as JobStatus },
-  { id: "JOB-2453", vehicle: "Atrib Clinics booking", time: "13:00–15:00", service: "Front-end build", technician: "Malek Adel", bay: "Qanater room", status: "In progress" as JobStatus },
-  { id: "JOB-2454", vehicle: "Farid Nada Pharmacy chat", time: "15:00–16:00", service: "Analytics review", technician: "Salma Nabil", bay: "Atrib room", status: "Scheduled" as JobStatus },
+  { id: "JOB-2451", vehicle: "Delivery tracker", time: "13:00–14:00", service: "Usability test", technician: "Salma Nabil", bay: "Main room", status: "In progress" as JobStatus },
+  { id: "JOB-2452", vehicle: "Grocery app", time: "13:15–14:00", service: "Client demo", technician: "Wesam Tarek", bay: "Small room", status: "In progress" as JobStatus },
+  { id: "JOB-2453", vehicle: "Clinic booking app", time: "13:00–15:00", service: "Front-end build", technician: "Malek Adel", bay: "Studio", status: "In progress" as JobStatus },
+  { id: "JOB-2454", vehicle: "Pharmacy chat", time: "15:00–16:00", service: "Analytics review", technician: "Salma Nabil", bay: "Main room", status: "Scheduled" as JobStatus },
 ].map((job) => ({ ...job, avatar: castPortrait(job.technician) }))
 
 export function TodaysJobsWidget() {
