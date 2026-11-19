@@ -9,11 +9,11 @@ import {
 } from "@/components/ui/tooltip"
 
 const supportText =
-  "Anyone with the link can track this parcel on its way to Toukh."
+  "Anyone with the link can track this parcel."
 const rtlLabel = "معلومات اكثر"
 const rtlLinkLabel = "نسخ رابط التتبّع"
 const rtlSupportText =
-  "يمكن لأي شخص لديه الرابط تتبّع هذه الشحنة في طريقها إلى طوخ."
+  "يمكن لأي شخص لديه الرابط تتبّع هذه الشحنة."
 
 export function TooltipDemo() {
   return (
