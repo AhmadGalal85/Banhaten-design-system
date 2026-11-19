@@ -1,3 +1,4 @@
+import * as React from "react"
 import { LayersIcon } from "lucide-react"
 
 import { Badge } from "@/components/ui/badge"
@@ -103,7 +104,7 @@ export function PageHeaderBase() {
         { label: "People" },
         { label: "Team members", current: true },
       ]}
-      description="24 people at our studio on Farid Nada Street, Banha. Invite people or change their roles here."
+      description="24 people in our Banha studio. Invite people or change their roles."
       dir="ltr"
       metaInfo="Updated today at 09:30"
       tabs={{
@@ -137,11 +138,13 @@ const tabOverflowStyle = {
   maxWidth: "var(--bh-space-19xl-384)",
 }
 
-<div className="grid gap-6">
+<div className="grid w-full gap-6">
   <div className="w-full" style={tabOverflowStyle}>
     <PageHeader
       actions={false}
       breadcrumbs={false}
+      dir="ltr"
+      headingLevel={4}
       icon={false}
       tabs={{ ariaLabel: "Shipment status", items: shipmentTabItems }}
       title="Full width"
@@ -151,6 +154,8 @@ const tabOverflowStyle = {
     <PageHeader
       actions={false}
       breadcrumbs={false}
+      dir="ltr"
+      headingLevel={4}
       icon={false}
       tabs={{
         ariaLabel: "Shipment status content width",
@@ -165,12 +170,37 @@ const tabOverflowStyle = {
       actions={false}
       breadcrumbs={false}
       dir="rtl"
+      headingLevel={4}
       icon={false}
       tabs={{ ariaLabel: "حالات الشحنات", items: rtlShipmentTabItems }}
       title="عرض كامل"
     />
   </div>
 </div>`
+
+const controlledTabsCode = `const sections = ["All", "Design", "Engineering"]
+const [activeIndex, setActiveIndex] = React.useState(1)
+
+return (
+  <div className="grid w-full gap-3">
+    <PageHeader
+      actions={false}
+      breadcrumbs={false}
+      dir="ltr"
+      headingLevel={4}
+      tabs={{
+        activeIndex,
+        ariaLabel: "Team sections",
+        items: sections,
+        onActiveIndexChange: setActiveIndex,
+      }}
+      title="Team members"
+    />
+    <p className="text-sm text-[var(--bh-content-subtle)]">
+      Showing {sections[activeIndex]}.
+    </p>
+  </div>
+)`
 
 const compactCode = `<PageHeader
   actions={[{ label: "Export" }, { label: "Invite people" }]}
@@ -182,27 +212,33 @@ const compactCode = `<PageHeader
   ]}
   description="Invite people or change their roles here."
   dir="ltr"
+  headingLevel={4}
   metaInfo="24 members"
   tabs={false}
   title="Team members"
 />`
 
 const comfortableCode = `<PageHeader
+  actions={
+    <>
+      <Button variant="outline">Balances</Button>
+      <Button>New request</Button>
+    </>
+  }
+  description="Track leave requests, balances, and who approves each one."
+  dir="ltr"
+  headingLevel={4}
   size="comfortable"
   title="Leave requests"
-  description="Track leave requests, balances, and who approves each one."
-  actions={<>
-    <Button variant="outline">Balances</Button>
-    <Button>New request</Button>
-  </>}
-/>
+/>`
 
-<PageHeader
-  size="comfortable"
-  headingLevel={2}
-  title="Review leave request"
-  description="LV-2611 · Malek Adel · Pending approval"
+const childrenCode = `<PageHeader
   actions={<Button variant="outline">All requests</Button>}
+  description="LV-2611 · Malek Adel · Pending approval"
+  dir="ltr"
+  headingLevel={4}
+  size="comfortable"
+  title="Review leave request"
 >
   <Badge color="amber" size="lg">Your approval</Badge>
 </PageHeader>`
@@ -214,38 +250,41 @@ const actionsCode = `<PageHeader
     { disabled: true, label: "Publish" },
   ]}
   breadcrumbs={false}
-  description="Actions reuse the default-density secondary Button contract, render as links when given an href, and stay in the flow when disabled."
+  description="Export or share this workspace. Publishing opens next week."
   dir="ltr"
+  headingLevel={4}
   tabs={false}
   title="Actions"
 />`
 
-const iconCode = `<div className="grid w-full gap-4">
-  <PageHeader
-    actions={false}
-    breadcrumbs={false}
-    dir="ltr"
-    icon={<LayersIcon aria-hidden="true" strokeWidth="var(--bh-icon-stroke-190)" />}
-    metaInfo="Custom icon"
-    tabs={false}
-    title="Shipments"
-  />
-  <PageHeader
-    actions={false}
-    breadcrumbs={false}
-    dir="ltr"
-    icon={false}
-    metaInfo="No icon"
-    tabs={false}
-    title="Shipments"
-  />
-</div>`
+const customIconCode = `<PageHeader
+  actions={false}
+  breadcrumbs={false}
+  dir="ltr"
+  headingLevel={4}
+  icon={<LayersIcon aria-hidden="true" strokeWidth="var(--bh-icon-stroke-190)" />}
+  metaInfo="12 in transit"
+  tabs={false}
+  title="Shipments"
+/>`
+
+const withoutIconCode = `<PageHeader
+  actions={false}
+  breadcrumbs={false}
+  dir="ltr"
+  headingLevel={4}
+  icon={false}
+  metaInfo="12 in transit"
+  tabs={false}
+  title="Shipments"
+/>`
 
 const minimalCode = `<PageHeader
   actions={false}
   breadcrumbs={false}
-  description="Every parcel through the Nile Shipping hub in Banha."
+  description="Track every parcel from pickup to delivery."
   dir="ltr"
+  headingLevel={4}
   icon={false}
   tabs={false}
   title="Shipments"
@@ -259,8 +298,9 @@ const rtlCode = `<PageHeader
     { label: "الموظفون" },
     { label: "أعضاء الفريق", current: true },
   ]}
-  description="24 people at our studio on Farid Nada Street, Banha. Invite people or change their roles here."
+  description="24 people in our Banha studio. Invite people or change their roles."
   dir="rtl"
+  headingLevel={4}
   metaInfo="حُدّث اليوم 09:30"
   tabs={{
     ariaLabel: "أقسام الصفحة",
@@ -269,19 +309,46 @@ const rtlCode = `<PageHeader
   title="Team members"
 />`
 
+const teamSections = ["All", "Design", "Engineering"]
+
+function ControlledTabsExample() {
+  const [activeIndex, setActiveIndex] = React.useState(1)
+
+  return (
+    <div className="grid w-full gap-3">
+      <PageHeader
+        actions={false}
+        breadcrumbs={false}
+        dir="ltr"
+        headingLevel={4}
+        tabs={{
+          activeIndex,
+          ariaLabel: "Team sections",
+          items: teamSections,
+          onActiveIndexChange: setActiveIndex,
+        }}
+        title="Team members"
+      />
+      <p className="text-sm text-[var(--bh-content-subtle)]">
+        Showing {teamSections[activeIndex]}.
+      </p>
+    </div>
+  )
+}
+
 export default function PageHeaderPage() {
   return (
     <ComponentDocPage
       componentId="page-header"
       title="Page Header"
-      description="Page hierarchy in one block: breadcrumbs, title with icon and metadata, description copy, action groups, optional local tabs, and mirrored RTL layout."
+      description="The top of a page: its title, breadcrumbs, description and main actions."
       base={{
         children: (
           <PageHeader
             actions={[{ label: "Export" }, { label: "Invite people" }]}
             breadcrumbLabel="Page Header base breadcrumb"
             breadcrumbs={ltrBreadcrumbs}
-            description="24 people at our studio on Farid Nada Street, Banha. Invite people or change their roles here."
+            description="24 people in our Banha studio. Invite people or change their roles."
             dir="ltr"
             headingLevel={4}
             metaInfo="Updated today at 09:30"
@@ -336,8 +403,6 @@ const pageHeaderAlternatives: DocAlternative[] = [
   {
     id: "tab-overflow",
     title: "Long tab labels",
-    description:
-      "Equal-share tabs preserve their intrinsic label widths and scroll when needed. `tabs.fullWidth: false` switches to content-width triggers with the same non-overlap guarantee; RTL uses the same local overflow contract.",
     code: tabOverflowCode,
     children: (
       <div className="grid w-full gap-6">
@@ -394,10 +459,14 @@ const pageHeaderAlternatives: DocAlternative[] = [
     ),
   },
   {
+    id: "controlled-tabs",
+    title: "Controlled tabs",
+    code: controlledTabsCode,
+    children: <ControlledTabsExample />,
+  },
+  {
     id: "compact",
-    title: "Compact without tabs",
-    description:
-      "`tabs={false}` drops the local navigation row, leaving the header at its shortest full-content height.",
+    title: "Without tabs",
     code: compactCode,
     children: (
       <PageHeader
@@ -415,43 +484,44 @@ const pageHeaderAlternatives: DocAlternative[] = [
   },
   {
     id: "comfortable",
-    title: "Comfortable size",
-    description:
-      "`size=\"comfortable\"` is the page heading inside an app shell whose header carries the breadcrumbs. It has no block padding, 8px between title and description, 24px between copy and actions, 12px between actions, and no icon or tabs unless passed. Pass your own nodes as `actions` for primary buttons, and supporting content such as a status badge as children.",
+    title: "Comfortable",
     code: comfortableCode,
     children: (
-      <div className="grid w-full gap-8">
-        <PageHeader
-          actions={
-            <>
-              <Button variant="outline">Balances</Button>
-              <Button>New request</Button>
-            </>
-          }
-          description="Track leave requests, balances, and who approves each one."
-          dir="ltr"
-          headingLevel={4}
-          size="comfortable"
-          title="Leave requests"
-        />
-        <PageHeader
-          actions={<Button variant="outline">All requests</Button>}
-          description="LV-2611 · Malek Adel · Pending approval"
-          dir="ltr"
-          headingLevel={4}
-          size="comfortable"
-          title="Review leave request"
-        >
-          <Badge color="amber" size="lg">Your approval</Badge>
-        </PageHeader>
-      </div>
+      <PageHeader
+        actions={
+          <>
+            <Button variant="outline">Balances</Button>
+            <Button>New request</Button>
+          </>
+        }
+        description="Track leave requests, balances, and who approves each one."
+        dir="ltr"
+        headingLevel={4}
+        size="comfortable"
+        title="Leave requests"
+      />
+    ),
+  },
+  {
+    id: "children",
+    title: "With status badge",
+    code: childrenCode,
+    children: (
+      <PageHeader
+        actions={<Button variant="outline">All requests</Button>}
+        description="LV-2611 · Malek Adel · Pending approval"
+        dir="ltr"
+        headingLevel={4}
+        size="comfortable"
+        title="Review leave request"
+      >
+        <Badge color="amber" size="lg">Your approval</Badge>
+      </PageHeader>
     ),
   },
   {
     id: "actions",
     title: "Actions",
-    description:
-      "Every action uses Button's default-density `secondary` visual contract. Actions accept an `href` to render as links, an `ariaLabel` for icon-thin labels, and `disabled` for unavailable operations.",
     code: actionsCode,
     children: (
       <PageHeader
@@ -461,7 +531,7 @@ const pageHeaderAlternatives: DocAlternative[] = [
           { disabled: true, label: "Publish" },
         ]}
         breadcrumbs={false}
-        description="Actions reuse the default-density secondary Button contract, render as links when given an href, and stay in the flow when disabled."
+        description="Export or share this workspace. Publishing opens next week."
         dir="ltr"
         headingLevel={4}
         tabs={false}
@@ -471,51 +541,52 @@ const pageHeaderAlternatives: DocAlternative[] = [
   },
   {
     id: "icon",
-    title: "Icon",
-    description:
-      "The leading icon defaults to a home glyph, accepts any node, and is removed entirely with `icon={false}`.",
-    code: iconCode,
+    title: "Custom icon",
+    code: customIconCode,
     children: (
-      <div className="grid w-full gap-4">
-        <PageHeader
-          actions={false}
-          breadcrumbs={false}
-          dir="ltr"
-          headingLevel={4}
-          icon={
-            <LayersIcon
-              aria-hidden="true"
-              strokeWidth="var(--bh-icon-stroke-190)"
-            />
-          }
-          metaInfo="Custom icon"
-          tabs={false}
-          title="Shipments"
-        />
-        <PageHeader
-          actions={false}
-          breadcrumbs={false}
-          dir="ltr"
-          headingLevel={4}
-          icon={false}
-          metaInfo="No icon"
-          tabs={false}
-          title="Shipments"
-        />
-      </div>
+      <PageHeader
+        actions={false}
+        breadcrumbs={false}
+        dir="ltr"
+        headingLevel={4}
+        icon={
+          <LayersIcon
+            aria-hidden="true"
+            strokeWidth="var(--bh-icon-stroke-190)"
+          />
+        }
+        metaInfo="12 in transit"
+        tabs={false}
+        title="Shipments"
+      />
+    ),
+  },
+  {
+    id: "without-icon",
+    title: "Without icon",
+    code: withoutIconCode,
+    children: (
+      <PageHeader
+        actions={false}
+        breadcrumbs={false}
+        dir="ltr"
+        headingLevel={4}
+        icon={false}
+        metaInfo="12 in transit"
+        tabs={false}
+        title="Shipments"
+      />
     ),
   },
   {
     id: "minimal",
     title: "Minimal",
-    description:
-      "Every region is optional, so a title and description alone still keep the header's spacing contract.",
     code: minimalCode,
     children: (
       <PageHeader
         actions={false}
         breadcrumbs={false}
-        description="Every parcel through the Nile Shipping hub in Banha."
+        description="Track every parcel from pickup to delivery."
         dir="ltr"
         headingLevel={4}
         icon={false}
@@ -526,16 +597,14 @@ const pageHeaderAlternatives: DocAlternative[] = [
   },
   {
     id: "rtl",
-    title: "RTL",
-    description:
-      "The layout mirrors from `dir`, while the Latin title and description resolve their own direction so terminal punctuation stays at the content end.",
+    title: "Right to left",
     code: rtlCode,
     children: (
       <PageHeader
         actions={[{ label: "تصدير" }, { label: "دعوة أشخاص" }]}
         breadcrumbLabel="مسار التنقل"
         breadcrumbs={rtlBreadcrumbs}
-        description="24 people at our studio on Farid Nada Street, Banha. Invite people or change their roles here."
+        description="24 people in our Banha studio. Invite people or change their roles."
         dir="rtl"
         headingLevel={4}
         metaInfo="حُدّث اليوم 09:30"
