@@ -17,7 +17,7 @@ import type { DemoDirection } from "../types"
 const copy = {
   ltr: {
     bioLabel: "Bio",
-    bioValue: "Product designer at Atrib Labs in Banha, working on the design system.",
+    bioValue: "Product designer in Banha, working on the design system.",
     comments: "Comments and mentions",
     commentsHelp: "Get an email when someone replies to you or mentions you.",
     confirmPassword: "Confirm new password",
@@ -40,7 +40,7 @@ const copy = {
   },
   rtl: {
     bioLabel: "نبذة تعريفية",
-    bioValue: "مصمم منتجات في أتريب لابز ببنها، يعمل على نظام التصميم.",
+    bioValue: "مصمم منتجات في بنها، يعمل على نظام التصميم.",
     comments: "التعليقات والإشارات",
     commentsHelp: "استلم بريداً إلكترونياً عندما يرد أحد عليك أو يشير إليك.",
     confirmPassword: "تأكيد كلمة المرور الجديدة",
