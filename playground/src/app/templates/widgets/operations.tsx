@@ -23,7 +23,7 @@ export function TaskWidget() {
 
   return (
     <WidgetCard label="Mobile release progress" tone="purple">
-      <WidgetHeader icon={<SmartphoneIcon aria-hidden="true" />} title="People app v2.0" subtitle="Atrib Labs · Sprint 24" action={<Badge color="neutral" badgeStyle="light">{percent === 100 ? "Complete" : "On track"}</Badge>} />
+      <WidgetHeader icon={<SmartphoneIcon aria-hidden="true" />} title="People app v2.0" subtitle="Mobile team · Sprint 24" action={<Badge color="neutral" badgeStyle="light">{percent === 100 ? "Complete" : "On track"}</Badge>} />
       <div className="bh-widget__body">
         <div className="bh-widget__row bh-widget__hero"><div><span className="bh-widget__label">Release progress</span><strong className="bh-widget__number" aria-live="polite">{totalCompleted}<span className="bh-widget__number-unit"> / 24</span></strong></div><div className="bh-widget__end"><strong className="bh-widget__accent">{percent}%</strong><p className="bh-widget__muted">tasks complete</p></div></div>
         <Progress aria-label="Release progress" labelPosition="none" size="lg" value={totalCompleted} max={24} />
