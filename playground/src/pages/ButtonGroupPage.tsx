@@ -1,11 +1,22 @@
 import * as React from "react"
-import { PlusIcon } from "lucide-react"
+import {
+  AlignCenterIcon,
+  AlignLeftIcon,
+  AlignRightIcon,
+  CalendarDaysIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  LayoutGridIcon,
+  ListIcon,
+  PlusIcon,
+} from "lucide-react"
 
 import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
 import type { Direction } from "./shared/inspector"
 import {
   ButtonGroup,
   ButtonGroupItem,
+  ButtonGroupLabel,
   ToggleGroup,
   ToggleGroupItem,
 } from "@/components/ui/button-group"
@@ -14,16 +25,7 @@ import {
   type ButtonGroupDirection,
   type ButtonGroupMode,
   type ButtonGroupSize,
-  type ButtonGroupSizeSpec,
 } from "./shared/specs"
-
-const buttonGroupStates = [
-  { id: "default", label: "Default" },
-  { id: "active", label: "Active" },
-  { id: "disabled", label: "Disabled" },
-] as const
-
-type ButtonGroupState = (typeof buttonGroupStates)[number]["id"]
 
 // A calendar view switch, as on the Figma Button Group page.
 const buttonGroupLabels: Record<ButtonGroupDirection, string[]> = {
@@ -48,62 +50,128 @@ export function ButtonGroupBase() {
   )
 }`
 
-const sizesCode = `{/* md | sm | xs, three connected items each */}
-<ButtonGroup aria-label="ltr default button group" dir="ltr" mode="default" size="lg">
-  {["Day", "Week", "Month"].map((label) => (
-    <ButtonGroupItem key={label}>
-      <PlusIcon data-icon="inline-start" />
-      {label}
-      <PlusIcon data-icon="inline-end" />
-    </ButtonGroupItem>
-  ))}
+const sizesCode = `<div className="flex flex-col items-start gap-4">
+  <ButtonGroup aria-label="Calendar view" size="lg">
+    <ButtonGroupItem>Day</ButtonGroupItem>
+    <ButtonGroupItem>Week</ButtonGroupItem>
+    <ButtonGroupItem>Month</ButtonGroupItem>
+  </ButtonGroup>
+  <ButtonGroup aria-label="Calendar view" size="md">
+    <ButtonGroupItem>Day</ButtonGroupItem>
+    <ButtonGroupItem>Week</ButtonGroupItem>
+    <ButtonGroupItem>Month</ButtonGroupItem>
+  </ButtonGroup>
+  <ButtonGroup aria-label="Calendar view" size="sm">
+    <ButtonGroupItem>Day</ButtonGroupItem>
+    <ButtonGroupItem>Week</ButtonGroupItem>
+    <ButtonGroupItem>Month</ButtonGroupItem>
+  </ButtonGroup>
+</div>`
+
+const withIconCode = `<ButtonGroup aria-label="Project view">
+  <ButtonGroupItem>
+    <ListIcon data-icon="inline-start" />
+    List
+  </ButtonGroupItem>
+  <ButtonGroupItem>
+    <LayoutGridIcon data-icon="inline-start" />
+    Board
+  </ButtonGroupItem>
+  <ButtonGroupItem>
+    <CalendarDaysIcon data-icon="inline-start" />
+    Calendar
+  </ButtonGroupItem>
 </ButtonGroup>`
 
-const iconOnlyCode = `{/* md | sm | xs, square items keyed off the group height */}
-<ButtonGroup aria-label="ltr iconOnly button group" dir="ltr" mode="iconOnly" size="md">
-  {Array.from({ length: 3 }).map((_, index) => (
-    <ButtonGroupItem key={index} aria-label={\`Action \${index + 1}\`}>
-      <PlusIcon data-icon="inline-start" />
-    </ButtonGroupItem>
-  ))}
+const iconOnlyCode = `<ButtonGroup aria-label="Text alignment" mode="iconOnly">
+  <ButtonGroupItem aria-label="Align left">
+    <AlignLeftIcon />
+  </ButtonGroupItem>
+  <ButtonGroupItem aria-label="Align center">
+    <AlignCenterIcon />
+  </ButtonGroupItem>
+  <ButtonGroupItem aria-label="Align right">
+    <AlignRightIcon />
+  </ButtonGroupItem>
 </ButtonGroup>`
 
-const statesCode = `{/* Default */}
-<ButtonGroupItem>…</ButtonGroupItem>
+const fixedWidthCode = `<ButtonGroup aria-label="Calendar view" itemWidth="fixed">
+  <ButtonGroupItem>Day</ButtonGroupItem>
+  <ButtonGroupItem>Week</ButtonGroupItem>
+  <ButtonGroupItem>Month</ButtonGroupItem>
+</ButtonGroup>`
 
-{/* Active */}
-<ButtonGroupItem aria-pressed="true">…</ButtonGroupItem>
+const activeCode = `<ButtonGroup aria-label="Calendar view">
+  <ButtonGroupItem>Day</ButtonGroupItem>
+  <ButtonGroupItem aria-pressed="true">Week</ButtonGroupItem>
+  <ButtonGroupItem>Month</ButtonGroupItem>
+</ButtonGroup>`
 
-{/* Disabled */}
-<ButtonGroupItem disabled>…</ButtonGroupItem>`
+const disabledCode = `<ButtonGroup aria-label="Calendar view">
+  <ButtonGroupItem>Day</ButtonGroupItem>
+  <ButtonGroupItem>Week</ButtonGroupItem>
+  <ButtonGroupItem disabled>Month</ButtonGroupItem>
+</ButtonGroup>`
 
-const toggleGroupCode = `<ToggleGroup aria-label="Text alignment" defaultValue="start">
+const labelCode = `<ButtonGroup aria-label="Pages">
+  <ButtonGroupItem aria-label="Previous page" mode="iconOnly">
+    <ChevronLeftIcon data-rtl-flip="true" />
+  </ButtonGroupItem>
+  <ButtonGroupLabel>Page 2 of 8</ButtonGroupLabel>
+  <ButtonGroupItem aria-label="Next page" mode="iconOnly">
+    <ChevronRightIcon data-rtl-flip="true" />
+  </ButtonGroupItem>
+</ButtonGroup>`
+
+const singleSelectionCode = `<ToggleGroup aria-label="Text alignment" defaultValue="start">
   <ToggleGroupItem value="start">Start</ToggleGroupItem>
   <ToggleGroupItem value="center">Center</ToggleGroupItem>
   <ToggleGroupItem value="end">End</ToggleGroupItem>
-</ToggleGroup>
+</ToggleGroup>`
 
-<ToggleGroup aria-label="Text styles" defaultValue={["bold"]} type="multiple">
+const multipleSelectionCode = `<ToggleGroup aria-label="Text styles" defaultValue={["bold"]} type="multiple">
   <ToggleGroupItem value="bold">Bold</ToggleGroupItem>
   <ToggleGroupItem value="italic">Italic</ToggleGroupItem>
   <ToggleGroupItem value="underline">Underline</ToggleGroupItem>
 </ToggleGroup>`
 
-const rtlCode = `<ButtonGroup
-  aria-label="rtl default button group"
-  data-direction="rtl"
-  dir="rtl"
-  mode="default"
-  size="lg"
->
-  {["يوم", "أسبوع", "شهر"].map((label) => (
-    <ButtonGroupItem key={label}>
-      <PlusIcon data-icon="inline-start" />
-      {label}
-      <PlusIcon data-icon="inline-end" />
+const controlledCode = `const [view, setView] = React.useState("week")
+
+return (
+  <div className="grid gap-3">
+    <ToggleGroup
+      aria-label="Calendar view"
+      onValueChange={(value) => setView(String(value))}
+      value={view}
+    >
+      <ToggleGroupItem value="day">Day</ToggleGroupItem>
+      <ToggleGroupItem value="week">Week</ToggleGroupItem>
+      <ToggleGroupItem value="month">Month</ToggleGroupItem>
+    </ToggleGroup>
+    <p className="text-sm text-[var(--bh-content-subtle)]">
+      View: {view || "none"}
+    </p>
+  </div>
+)`
+
+const rtlCode = `<div dir="rtl" className="flex flex-col items-start gap-4">
+  <ButtonGroup aria-label="عرض التقويم">
+    <ButtonGroupItem>يوم</ButtonGroupItem>
+    <ButtonGroupItem>أسبوع</ButtonGroupItem>
+    <ButtonGroupItem>شهر</ButtonGroupItem>
+  </ButtonGroup>
+  <ButtonGroup aria-label="محاذاة النص" mode="iconOnly">
+    <ButtonGroupItem aria-label="محاذاة لليمين">
+      <AlignRightIcon />
     </ButtonGroupItem>
-  ))}
-</ButtonGroup>`
+    <ButtonGroupItem aria-label="توسيط">
+      <AlignCenterIcon />
+    </ButtonGroupItem>
+    <ButtonGroupItem aria-label="محاذاة لليسار">
+      <AlignLeftIcon />
+    </ButtonGroupItem>
+  </ButtonGroup>
+</div>`
 
 export function ButtonGroupPage({
   direction,
@@ -116,7 +184,7 @@ export function ButtonGroupPage({
     <ComponentDocPage
       componentId="button-group"
       title="Button Group"
-      description="Connected action rows from Figma node 390:12399: md/sm/xs sizing, default and icon-only modes, dividers and shadows, RTL item widths, interaction states, and single/multiple toggle selection."
+      description="A row of joined buttons for related actions or a choice between options."
       tokens={tokens}
       base={{
         children: (
@@ -177,245 +245,200 @@ export function ButtonGroupPage({
   )
 }
 
-function ButtonGroupMatrixRow({
-  direction,
-  mode,
-  sizeSpec,
-}: {
-  direction: ButtonGroupDirection
-  mode: ButtonGroupMode
-  sizeSpec: ButtonGroupSizeSpec
-}) {
-  const itemWidth = getButtonGroupItemWidth(sizeSpec, mode)
-  const widthSummary =
-    typeof itemWidth === "number"
-      ? `${itemWidth * 3}px group / ${itemWidth}px item`
-      : "content-sized group / auto item"
+/* ------------------------------------------------------------------ */
+/* Live previews that need state                                       */
+/* ------------------------------------------------------------------ */
+
+function ControlledExample() {
+  const [view, setView] = React.useState("week")
 
   return (
-    <div className="grid gap-2">
-      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-        <p className="font-medium">
-          {sizeSpec.label} / {mode === "iconOnly" ? "Icon only" : "Default"}
-        </p>
-        <p className="text-muted-foreground">{widthSummary}</p>
-      </div>
-      <div className="min-w-0 overflow-x-auto rounded-md bg-background p-3">
-        <ButtonGroupPreview
-          dataAudit
-          direction={direction}
-          mode={mode}
-          size={sizeSpec.id}
-        />
-      </div>
+    <div className="grid gap-3">
+      <ToggleGroup
+        aria-label="Calendar view"
+        onValueChange={(value) => setView(String(value))}
+        value={view}
+      >
+        <ToggleGroupItem value="day">Day</ToggleGroupItem>
+        <ToggleGroupItem value="week">Week</ToggleGroupItem>
+        <ToggleGroupItem value="month">Month</ToggleGroupItem>
+      </ToggleGroup>
+      <p className="text-sm text-[var(--bh-content-subtle)]">
+        View: {view || "none"}
+      </p>
     </div>
   )
 }
 
-function ButtonGroupPreview({
-  size,
-  mode,
-  direction,
-  state = "default",
-  dataAudit = false,
-}: {
-  size: ButtonGroupSize
-  mode: ButtonGroupMode
-  direction: ButtonGroupDirection
-  state?: ButtonGroupState
-  dataAudit?: boolean
-}) {
-  const disabled = state === "disabled"
-  const pressed = state === "active"
-
-  return (
-    <ButtonGroup
-      aria-label={`${direction} ${mode} button group`}
-      data-audit-button-group={dataAudit ? true : undefined}
-      data-direction={direction}
-      dir={direction}
-      mode={mode}
-      size={size}
-    >
-      {buttonGroupLabels[direction].map((label, index) => (
-        <ButtonGroupItem
-          key={`${direction}-${mode}-${size}-${index}`}
-          aria-label={mode === "iconOnly" ? `Action ${index + 1}` : undefined}
-          aria-pressed={pressed || undefined}
-          disabled={disabled}
-        >
-          <PlusIcon data-icon="inline-start" />
-          {mode === "default" ? label : null}
-          {mode === "default" ? <PlusIcon data-icon="inline-end" /> : null}
-        </ButtonGroupItem>
-      ))}
-    </ButtonGroup>
-  )
-}
-
-function getButtonGroupStateSummary(state: ButtonGroupState) {
-  if (state === "active") return "Active ghost fill with default content."
-  if (state === "disabled") return "Transparent fill with disabled content."
-  return "Transparent fill with subtle content."
-}
-
-function getButtonGroupStateAttributeLabel(state: ButtonGroupState) {
-  if (state === "active") return `aria-pressed="true"`
-  if (state === "disabled") return "disabled"
-  return "semantic state omitted"
-}
-
-function getButtonGroupItemWidth(
-  sizeSpec: ButtonGroupSizeSpec,
-  mode: ButtonGroupMode
-) {
-  if (mode === "iconOnly") {
-    return sizeSpec.iconItemWidth
-  }
-
-  // Text items hug their content by default, like Figma's Button Group Item.
-  // The fixed matrix widths remain available through itemWidth="fixed".
-  return "auto" as const
-}
+/* ------------------------------------------------------------------ */
+/* Examples, one per variation                                         */
+/* ------------------------------------------------------------------ */
 
 const buttonGroupAlternatives: DocAlternative[] = [
   {
     id: "sizes",
     title: "Sizes",
-    description:
-      "md, sm, and xs in default mode. Items fit their content.",
     code: sizesCode,
     children: (
-      <div className="grid w-full gap-4">
+      <div className="flex flex-col items-start gap-4">
         {buttonGroupSizes.map((sizeSpec) => (
-          <ButtonGroupMatrixRow
-            key={`ltr-default-${sizeSpec.id}`}
-            direction="ltr"
-            mode="default"
-            sizeSpec={sizeSpec}
-          />
+          <ButtonGroup
+            key={sizeSpec.id}
+            aria-label="Calendar view"
+            data-audit-button-group
+            size={sizeSpec.id}
+          >
+            {buttonGroupLabels.ltr.map((label) => (
+              <ButtonGroupItem key={label}>{label}</ButtonGroupItem>
+            ))}
+          </ButtonGroup>
         ))}
       </div>
+    ),
+  },
+  {
+    id: "icons",
+    title: "With icons",
+    code: withIconCode,
+    children: (
+      <ButtonGroup aria-label="Project view">
+        <ButtonGroupItem>
+          <ListIcon data-icon="inline-start" />
+          List
+        </ButtonGroupItem>
+        <ButtonGroupItem>
+          <LayoutGridIcon data-icon="inline-start" />
+          Board
+        </ButtonGroupItem>
+        <ButtonGroupItem>
+          <CalendarDaysIcon data-icon="inline-start" />
+          Calendar
+        </ButtonGroupItem>
+      </ButtonGroup>
     ),
   },
   {
     id: "icon-only",
     title: "Icon only",
-    description:
-      "The same size scale with `mode=\"iconOnly\"`: items become squares of the group height and each one requires an explicit `aria-label`.",
     code: iconOnlyCode,
     children: (
-      <div className="grid w-full gap-4">
-        {buttonGroupSizes.map((sizeSpec) => (
-          <ButtonGroupMatrixRow
-            key={`ltr-icon-${sizeSpec.id}`}
-            direction="ltr"
-            mode="iconOnly"
-            sizeSpec={sizeSpec}
-          />
-        ))}
-      </div>
+      <ButtonGroup aria-label="Text alignment" data-audit-button-group mode="iconOnly">
+        <ButtonGroupItem aria-label="Align left">
+          <AlignLeftIcon />
+        </ButtonGroupItem>
+        <ButtonGroupItem aria-label="Align center">
+          <AlignCenterIcon />
+        </ButtonGroupItem>
+        <ButtonGroupItem aria-label="Align right">
+          <AlignRightIcon />
+        </ButtonGroupItem>
+      </ButtonGroup>
     ),
   },
   {
-    id: "states",
-    title: "Interaction states",
-    description:
-      "Default, active, and disabled items from the Figma component set. Hover, pressed, and focus-visible remain native CSS states.",
-    code: statesCode,
+    id: "fixed-width",
+    title: "Fixed item width",
+    code: fixedWidthCode,
     children: (
-      <div className="grid w-full gap-4 xl:grid-cols-2">
-        {buttonGroupStates.map((state) => (
-          <div
-            key={state.id}
-            className="min-w-0 rounded-md border border-border bg-card p-4"
-          >
-            <div className="flex flex-wrap items-start justify-between gap-3">
-              <div>
-                <h4 className="text-sm font-semibold">{state.label}</h4>
-                <p className="text-xs text-muted-foreground">
-                  {getButtonGroupStateSummary(state.id)}
-                </p>
-              </div>
-              <p className="text-xs text-muted-foreground">
-                {getButtonGroupStateAttributeLabel(state.id)}
-              </p>
-            </div>
-
-            <div className="mt-4 grid gap-3">
-              <div className="min-w-0 overflow-x-auto rounded-md bg-background p-3">
-                <ButtonGroupPreview
-                  direction="ltr"
-                  mode="default"
-                  size="lg"
-                  state={state.id}
-                />
-              </div>
-              <div className="min-w-0 overflow-x-auto rounded-md bg-background p-3">
-                <ButtonGroupPreview
-                  direction="rtl"
-                  mode="iconOnly"
-                  size="md"
-                  state={state.id}
-                />
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
+      <ButtonGroup aria-label="Calendar view" itemWidth="fixed">
+        <ButtonGroupItem>Day</ButtonGroupItem>
+        <ButtonGroupItem>Week</ButtonGroupItem>
+        <ButtonGroupItem>Month</ButtonGroupItem>
+      </ButtonGroup>
+    ),
+  },
+  {
+    id: "active",
+    title: "Active",
+    code: activeCode,
+    children: (
+      <ButtonGroup aria-label="Calendar view">
+        <ButtonGroupItem>Day</ButtonGroupItem>
+        <ButtonGroupItem aria-pressed="true">Week</ButtonGroupItem>
+        <ButtonGroupItem>Month</ButtonGroupItem>
+      </ButtonGroup>
+    ),
+  },
+  {
+    id: "disabled",
+    title: "Disabled",
+    code: disabledCode,
+    children: (
+      <ButtonGroup aria-label="Calendar view">
+        <ButtonGroupItem>Day</ButtonGroupItem>
+        <ButtonGroupItem>Week</ButtonGroupItem>
+        <ButtonGroupItem disabled>Month</ButtonGroupItem>
+      </ButtonGroup>
+    ),
+  },
+  {
+    id: "label",
+    title: "With label",
+    code: labelCode,
+    children: (
+      <ButtonGroup aria-label="Pages">
+        <ButtonGroupItem aria-label="Previous page" mode="iconOnly">
+          <ChevronLeftIcon data-rtl-flip="true" />
+        </ButtonGroupItem>
+        <ButtonGroupLabel>Page 2 of 8</ButtonGroupLabel>
+        <ButtonGroupItem aria-label="Next page" mode="iconOnly">
+          <ChevronRightIcon data-rtl-flip="true" />
+        </ButtonGroupItem>
+      </ButtonGroup>
     ),
   },
   {
     id: "toggle-group",
-    title: "Toggle selection",
-    description:
-      "`ToggleGroup` layers selection on the same surface: single-select by default, or `type=\"multiple\"` for independent toggles, with roving arrow-key focus.",
-    code: toggleGroupCode,
+    title: "Single selection",
+    code: singleSelectionCode,
     children: (
-      <div className="grid w-full gap-4">
-        <div className="min-w-0 overflow-x-auto rounded-md bg-background p-3">
-          <ToggleGroup aria-label="Text alignment" defaultValue="start">
-            <ToggleGroupItem value="start">Start</ToggleGroupItem>
-            <ToggleGroupItem value="center">Center</ToggleGroupItem>
-            <ToggleGroupItem value="end">End</ToggleGroupItem>
-          </ToggleGroup>
-        </div>
-        <div className="min-w-0 overflow-x-auto rounded-md bg-background p-3">
-          <ToggleGroup
-            aria-label="Text styles"
-            defaultValue={["bold"]}
-            type="multiple"
-          >
-            <ToggleGroupItem value="bold">Bold</ToggleGroupItem>
-            <ToggleGroupItem value="italic">Italic</ToggleGroupItem>
-            <ToggleGroupItem value="underline">Underline</ToggleGroupItem>
-          </ToggleGroup>
-        </div>
-      </div>
+      <ToggleGroup aria-label="Text alignment" defaultValue="start">
+        <ToggleGroupItem value="start">Start</ToggleGroupItem>
+        <ToggleGroupItem value="center">Center</ToggleGroupItem>
+        <ToggleGroupItem value="end">End</ToggleGroupItem>
+      </ToggleGroup>
     ),
   },
   {
+    id: "toggle-multiple",
+    title: "Multiple selection",
+    code: multipleSelectionCode,
+    children: (
+      <ToggleGroup aria-label="Text styles" defaultValue={["bold"]} type="multiple">
+        <ToggleGroupItem value="bold">Bold</ToggleGroupItem>
+        <ToggleGroupItem value="italic">Italic</ToggleGroupItem>
+        <ToggleGroupItem value="underline">Underline</ToggleGroupItem>
+      </ToggleGroup>
+    ),
+  },
+  {
+    id: "controlled",
+    title: "Controlled",
+    code: controlledCode,
+    children: <ControlledExample />,
+  },
+  {
     id: "rtl",
-    title: "RTL",
-    description:
-      "Arabic labels mirror item order, divider side, and icon placement, and swap to the narrower RTL item widths without any per-locale override.",
+    title: "Right to left",
     code: rtlCode,
     children: (
-      <div dir="rtl" className="grid w-full gap-4">
-        {buttonGroupSizes.map((sizeSpec) => (
-          <React.Fragment key={`rtl-${sizeSpec.id}`}>
-            <ButtonGroupMatrixRow
-              direction="rtl"
-              mode="default"
-              sizeSpec={sizeSpec}
-            />
-            <ButtonGroupMatrixRow
-              direction="rtl"
-              mode="iconOnly"
-              sizeSpec={sizeSpec}
-            />
-          </React.Fragment>
-        ))}
+      <div dir="rtl" className="flex flex-col items-start gap-4">
+        <ButtonGroup aria-label="عرض التقويم" data-audit-button-group>
+          {buttonGroupLabels.rtl.map((label) => (
+            <ButtonGroupItem key={label}>{label}</ButtonGroupItem>
+          ))}
+        </ButtonGroup>
+        <ButtonGroup aria-label="محاذاة النص" data-audit-button-group mode="iconOnly">
+          <ButtonGroupItem aria-label="محاذاة لليمين">
+            <AlignRightIcon />
+          </ButtonGroupItem>
+          <ButtonGroupItem aria-label="توسيط">
+            <AlignCenterIcon />
+          </ButtonGroupItem>
+          <ButtonGroupItem aria-label="محاذاة لليسار">
+            <AlignLeftIcon />
+          </ButtonGroupItem>
+        </ButtonGroup>
       </div>
     ),
   },
