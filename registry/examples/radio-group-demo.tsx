@@ -9,8 +9,8 @@ export function RadioGroupDemo() {
     <div className="grid gap-[var(--bh-space-5xl-24)]">
       <RadioGroup
         defaultValue="monthly"
-        description="How often you pay for the youth center pitch."
-        label="Football membership"
+        description="Choose how often you pay."
+        label="Gym membership"
         name="billing-cadence"
       >
         <RadioGroupItem

@@ -29,7 +29,7 @@ Generated from `recommendedFor` and `avoidWhen` in the component's registry cont
 
 ```tsx
 <RadioGroup
-  label="Football membership"
+  label="Gym membership"
   defaultValue="monthly"
   orientation="vertical"
 >
