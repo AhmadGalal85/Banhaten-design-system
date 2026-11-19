@@ -1,4 +1,5 @@
 import * as React from "react"
+import { WalletIcon } from "lucide-react"
 
 import { castPortrait } from "../lib/portraits"
 import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
@@ -21,7 +22,6 @@ import {
   selectStates,
   selectVariants,
   type SelectDirection,
-  type SelectItemState,
   type SelectItemType,
   type SelectSelectionType,
   type SelectSize,
@@ -73,13 +73,13 @@ const selectCopy: Record<
       helper: "2,400 ج.م مستحقة في 30 نوفمبر.",
       label: "الخصم من",
       placeholder: "اختر جهة الدفع",
-      value: "أتريب لابس",
+      value: "أتريب لابز",
     },
     rows: {
       default: { label: "ميزانية المشروع", addon: "متبقٍ 18,000 ج.م" },
       icon: { label: "إضافة بطاقة", addon: "خصم أو ائتمان" },
       avatar: { label: "أحمد جلال", addon: "شخصي" },
-      company: { label: "أتريب لابس", addon: "حساب الشركة" },
+      company: { label: "أتريب لابز", addon: "حساب الشركة" },
       payment: { label: "بطاقة •••• 4242", addon: "تنتهي 03/28" },
       dot: { label: "العهدة النقدية", addon: "متبقٍ 1,150 ج.م" },
     },
@@ -111,241 +111,202 @@ function avatarMedia(
   ) : undefined
 }
 
+/** Indents every line of a code fragment so it nests inside a parent snippet. */
+function indent(code: string, spaces: number) {
+  const pad = " ".repeat(spaces)
+  return code
+    .split("\n")
+    .map((line) => (line ? pad + line : line))
+    .join("\n")
+}
+
+/* ------------------------------------------------------------------ */
+/* The payer menu most examples share                                  */
+/* ------------------------------------------------------------------ */
+
+const payerItemsCode = `<SelectMenuItem
+  addonText="Personal"
+  itemType="avatar"
+  label="Ahmed Galal"
+  media={<SelectItemAvatar src="/avatars/avatar-01.jpg" />}
+/>
+<SelectMenuItem addonText="Company account" itemType="company" label="Atrib Labs" />
+<SelectMenuItem addonText="Exp 03/28" itemType="payment" label="Card •••• 4242" />`
+
+const payerItems = (
+  <>
+    <SelectMenuItem
+      addonText="Personal"
+      itemType="avatar"
+      label="Ahmed Galal"
+      media={<SelectItemAvatar src={castPortrait("Ahmed Galal")} />}
+    />
+    <SelectMenuItem addonText="Company account" itemType="company" label="Atrib Labs" />
+    <SelectMenuItem addonText="Exp 03/28" itemType="payment" label="Card •••• 4242" />
+  </>
+)
+
+/** A payer Select snippet with the shared items, for examples that vary one prop. */
+function payerSelectCode(props: string, spaces = 0) {
+  return indent(
+    `<Select
+${indent(props, 2)}
+>
+${indent(payerItemsCode, 2)}
+</Select>`,
+    spaces
+  )
+}
+
 const baseCode = `import { Select, SelectItemAvatar, SelectMenuItem } from "@/components/ui/select"
 
 export function SelectBase() {
   return (
-    <Select
-      helperText="EGP 2,400 due on Nov 30."
-      label="Charge to"
-      placeholder="Select a payer"
-    >
-      <SelectMenuItem
-        itemType="avatar"
-        label="Ahmed Galal"
-        addonText="Personal"
-        media={<SelectItemAvatar src={castPortrait("Ahmed Galal")} />}
-      />
-      <SelectMenuItem itemType="company" label="Atrib Labs" addonText="Company account" />
-      <SelectMenuItem itemType="payment" label="Card •••• 4242" addonText="Exp 03/28" />
-    </Select>
+${payerSelectCode(
+  `helperText="EGP 2,400 due on Nov 30."
+label="Charge to"
+placeholder="Select a payer"`,
+  4
+)}
   )
 }`
 
-const variantsCode = `<div className="grid gap-4 md:grid-cols-2">
-  <Select
-    helperText="EGP 2,400 due on Nov 30."
-    label="Charge to"
-    placeholder="Select a payer"
-    variant="default"
-  >
-    {items}
-  </Select>
-  <Select
-    helperText="EGP 2,400 due on Nov 30."
-    label="Charge to"
-    placeholder="Select a payer"
-    variant="soft"
-  >
-    {items}
-  </Select>
-</div>`
+/* ------------------------------------------------------------------ */
+/* Live previews that need state                                       */
+/* ------------------------------------------------------------------ */
 
-const sizesCode = `<div className="grid gap-4 md:grid-cols-2">
-  <Select label="Charge to" placeholder="Select a payer" size="md" value="Atrib Labs">
-    {items}
-  </Select>
-  <Select label="Charge to" placeholder="Select a payer" size="sm" value="Atrib Labs">
-    {items}
-  </Select>
-</div>`
-
-const statesCode = `<div className="grid gap-4 md:grid-cols-2">
-  <Select label="Charge to" placeholder="Select a payer" state="default">{items}</Select>
-  <Select label="Charge to" placeholder="Select a payer" state="filled" value="Atrib Labs">
-    {items}
-  </Select>
-  <Select
-    errorMessage="Pick who pays."
-    label="Charge to"
-    placeholder="Select a payer"
-    state="error"
-  >
-    {items}
-  </Select>
-  <Select
-    label="Charge to"
-    placeholder="Select a payer"
-    state="disabled"
-    triggerProps={{ disabled: true }}
-  >
-    {items}
-  </Select>
-</div>`
-
-const triggerMatrixCode = `{["default", "soft"].map((variant) => (
-  <div key={variant}>
-    {["md", "sm"].map((size) => (
-      <div key={size} className="grid gap-3 md:grid-cols-2">
-        {["default", "filled", "error", "disabled"].map((state) => (
-          <Select
-            key={state}
-            dir="ltr"
-            errorMessage="Pick who pays."
-            helperText="EGP 2,400 due on Nov 30."
-            label="Charge to"
-            placeholder="Select a payer"
-            size={size}
-            state={state}
-            triggerProps={{ disabled: state === "disabled" }}
-            value={state === "filled" ? "Atrib Labs" : undefined}
-            variant={variant}
-          >
-            {items}
-          </Select>
-        ))}
-      </div>
-    ))}
-  </div>
-))}`
-
-const itemTypesCode = `<SelectMenu className="w-full">
-  <SelectMenuItem itemType="default" label="Project budget" addonText="EGP 18,000 left" />
-  <SelectMenuItem itemType="icon" label="Add a card" addonText="Debit or credit" />
-  <SelectMenuItem
-    itemType="avatar"
-    label="Menna Hassan"
-    addonText="Engineering"
-    media={<SelectItemAvatar src={castPortrait("Menna Hassan")} />}
-  />
-  <SelectMenuItem itemType="company" label="Atrib Labs" addonText="Company account" selected />
-  <SelectMenuItem itemType="payment" label="Card •••• 4242" addonText="Exp 03/28" />
-  <SelectMenuItem itemType="dot" label="Petty cash" addonText="EGP 1,150 left" disabled />
-</SelectMenu>`
-
-const selectionTypesCode = `<SelectMenu className="w-full">
-  <SelectMenuItem
-    itemType="avatar"
-    label="Ahmed Galal"
-    addonText="Personal"
-    media={<SelectItemAvatar src={castPortrait("Ahmed Galal")} />}
-    selected
-    selectionType="default"
-  />
-  <SelectMenuItem itemType="company" label="Atrib Labs" addonText="Company account" selectionType="default" />
-  <SelectMenuItem disabled itemType="dot" label="Petty cash" addonText="EGP 1,150 left" selectionType="default" />
-</SelectMenu>
-
-<SelectMenu className="w-full">
-  <SelectMenuItem
-    itemType="avatar"
-    label="Ahmed Galal"
-    addonText="Personal"
-    media={<SelectItemAvatar src={castPortrait("Ahmed Galal")} />}
-    selected
-    selectionType="checkbox"
-  />
-  <SelectMenuItem itemType="company" label="Atrib Labs" addonText="Company account" selectionType="checkbox" />
-  <SelectMenuItem disabled itemType="dot" label="Petty cash" addonText="EGP 1,150 left" selectionType="checkbox" />
-</SelectMenu>`
-
-const menuItemMatrixCode = `{["ltr", "rtl"].map((dir) => (
-  <div key={dir} dir={dir}>
-    {["default", "checkbox"].map((selectionType) => (
-      <SelectMenu key={selectionType} className="w-full">
-        {["default", "icon", "avatar", "company", "payment", "dot"].map(
-          (itemType, index) => (
-            <SelectMenuItem
-              key={itemType}
-              addonText={addonFor(itemType, dir, index)}
-              dir={dir}
-              disabled={index === 6}
-              itemType={itemType}
-              label={labelFor(itemType, dir, index)}
-              media={avatarFor(itemType, dir, index)}
-              selected={index === 3}
-              selectionType={selectionType}
-            />
-          )
-        )}
-      </SelectMenu>
-    ))}
-  </div>
-))}`
-
-const openMenuCode = `<SelectRoot data-state="filled" data-variant="default" dir="ltr">
-  <SelectLabel htmlFor={selectId}>Charge to</SelectLabel>
-
-  <div data-slot="select-control" className="relative w-full">
-    <SelectTrigger
-      aria-describedby={helperId}
-      aria-expanded
-      aria-haspopup="listbox"
-      id={selectId}
-      placeholder="Select a payer"
-      size="md"
-      state="filled"
-      value="Atrib Labs"
-      variant="default"
-    />
-    <SelectMenu className="absolute start-0 top-[calc(100%+var(--bh-select-menu-offset))] z-[var(--bh-z-popover)]">
-      {items}
-    </SelectMenu>
-  </div>
-
-  <SelectHelperText id={helperId} type="default">
-    EGP 2,400 due on Nov 30.
-  </SelectHelperText>
-</SelectRoot>`
-
-const rtlCode = `<div dir="rtl" className="grid gap-4">
-  <Select
-    dir="rtl"
-    helperText="2,400 ج.م مستحقة في 30 نوفمبر."
-    label="الخصم من"
-    placeholder="اختر جهة الدفع"
-    state="filled"
-    value="أتريب لابس"
-  >
-    <SelectMenuItem dir="rtl" itemType="avatar" label="أحمد جلال" addonText="شخصي" />
-    <SelectMenuItem dir="rtl" itemType="company" label="أتريب لابس" addonText="حساب الشركة" />
-  </Select>
-
-  <SelectMenu className="w-full">
-    <SelectMenuItem dir="rtl" itemType="default" label="ميزانية المشروع" addonText="متبقٍ 18,000 ج.م" />
-    <SelectMenuItem dir="rtl" itemType="icon" label="إضافة بطاقة" addonText="خصم أو ائتمان" />
-    <SelectMenuItem
-      dir="rtl"
-      itemType="avatar"
-      label="منة حسن"
-      addonText="الهندسة"
-      selected
-    />
-    <SelectMenuItem dir="rtl" itemType="company" label="أتريب لابس" addonText="حساب الشركة" />
-  </SelectMenu>
-</div>`
-
-const labelLessNamesCode = `function LabelLessFieldSelect() {
-  const [field, setField] = React.useState("stock")
-  const options = [
-    { label: "Stock", value: "stock" },
-    { label: "Price", value: "price" },
-  ]
-  const selected = options.find((option) => option.value === field) ?? options[0]
+function ControlledExample() {
+  const [payer, setPayer] = React.useState("Atrib Labs")
 
   return (
-    <Select
-      aria-label="Filter field"
-      onValueChange={setField}
-      selectValue={field}
-      value={selected.label}
-    >
-      {options.map((option) => (
-        <SelectMenuItem key={option.value} {...option} />
+    <div className="grid gap-3">
+      <Select
+        label="Charge to"
+        onValueChange={setPayer}
+        placeholder="Select a payer"
+        selectValue={payer}
+      >
+        {payerItems}
+      </Select>
+      <p className="text-sm text-[var(--bh-content-subtle)]">
+        EGP 2,400 goes to {payer}.
+      </p>
+    </div>
+  )
+}
+
+const rowsPerPageOptions = ["10", "25", "50"]
+
+function WithoutLabelExample() {
+  const [rows, setRows] = React.useState("25")
+
+  return (
+    <Select aria-label="Rows per page" onValueChange={setRows} selectValue={rows} value={rows}>
+      {rowsPerPageOptions.map((option) => (
+        <SelectMenuItem key={option} label={option} />
       ))}
     </Select>
   )
-}`
+}
+
+const reviewers = [
+  { label: "Ahmed Galal", value: "ahmed" },
+  { label: "Menna Hassan", value: "menna" },
+  { label: "Naguib Fawzy", value: "naguib" },
+  { label: "Laila Mansour", value: "laila" },
+  { label: "Seif Mahmoud", value: "seif" },
+]
+
+const reviewersCode = `const reviewers = [
+  { label: "Ahmed Galal", value: "ahmed", src: "/avatars/avatar-01.jpg" },
+  { label: "Menna Hassan", value: "menna", src: "/avatars/avatar-02.jpg" },
+  { label: "Naguib Fawzy", value: "naguib", src: "/avatars/avatar-07.jpg" },
+  { label: "Laila Mansour", value: "laila", src: "/avatars/avatar-04.jpg" },
+  { label: "Seif Mahmoud", value: "seif", src: "/avatars/avatar-09.jpg" },
+]`
+
+const reviewerItemsCode = `{reviewers.map((reviewer) => (
+  <SelectMenuItem
+    key={reviewer.value}
+    itemType="avatar"
+    label={reviewer.label}
+    media={<SelectItemAvatar src={reviewer.src} />}
+    value={reviewer.value}
+  />
+))}`
+
+const reviewerItems = reviewers.map((reviewer) => (
+  <SelectMenuItem
+    key={reviewer.value}
+    itemType="avatar"
+    label={reviewer.label}
+    media={<SelectItemAvatar src={castPortrait(reviewer.label)} />}
+    value={reviewer.value}
+  />
+))
+
+function TagsExample() {
+  const [assignees, setAssignees] = React.useState(["ahmed", "menna"])
+
+  return (
+    <Select
+      helperText={`${assignees.length} selected`}
+      label="Assignees"
+      onValuesChange={setAssignees}
+      placeholder="Select people"
+      triggerType="tags"
+      values={assignees}
+    >
+      {reviewerItems}
+    </Select>
+  )
+}
+
+function OpenMenuExample() {
+  const selectId = React.useId()
+  const helperId = `${selectId}-helper`
+
+  return (
+    <div className="grid min-h-[380px] w-full items-start">
+      <SelectRoot data-state="filled" data-variant="default">
+        <SelectLabel htmlFor={selectId}>Charge to</SelectLabel>
+        <div data-slot="select-control" className="relative w-full">
+          <SelectTrigger
+            aria-describedby={helperId}
+            aria-expanded
+            aria-haspopup="listbox"
+            id={selectId}
+            placeholder="Select a payer"
+            state="filled"
+            value="Atrib Labs"
+          />
+          <SelectMenu className="absolute start-0 top-[calc(100%+var(--bh-select-menu-offset))] z-[var(--bh-z-popover)]">
+            <SelectMenuItem
+              addonText="Personal"
+              itemType="avatar"
+              label="Ahmed Galal"
+              media={<SelectItemAvatar src={castPortrait("Ahmed Galal")} />}
+            />
+            <SelectMenuItem
+              addonText="Company account"
+              itemType="company"
+              label="Atrib Labs"
+              selected
+            />
+            <SelectMenuItem addonText="Exp 03/28" itemType="payment" label="Card •••• 4242" />
+          </SelectMenu>
+        </div>
+        <SelectHelperText id={helperId}>EGP 2,400 due on Nov 30.</SelectHelperText>
+      </SelectRoot>
+    </div>
+  )
+}
+
+const rtlReviewers = [
+  { label: "أحمد جلال", value: "ahmed" },
+  { label: "منة حسن", value: "menna" },
+  { label: "نجيب فوزي", value: "naguib" },
+]
 
 export function SelectPage({
   direction,
@@ -360,7 +321,7 @@ export function SelectPage({
     <ComponentDocPage
       componentId="select"
       title="Select"
-      description="Select trigger styles, lg and md sizes, filled, error and disabled states, multi-select and tags triggers, the menu surface, check and checkbox selection, every menu-item media type, open-menu composition, and RTL layout."
+      description="A dropdown for picking one or more options from a list."
       tokens={tokens}
       base={{
         children: (
@@ -369,27 +330,10 @@ export function SelectPage({
             label="Charge to"
             placeholder="Select a payer"
           >
-            <SelectMenuItem
-              addonText="Personal"
-              itemType="avatar"
-              label="Ahmed Galal"
-              media={avatarMedia("avatar")}
-            />
-            <SelectMenuItem
-              addonText="Company account"
-              itemType="company"
-              label="Atrib Labs"
-            />
-            <SelectMenuItem
-              addonText="Exp 03/28"
-              itemType="payment"
-              label="Card •••• 4242"
-            />
+            {payerItems}
           </Select>
         ),
         code: baseCode,
-        description:
-          "A default large select with a label, placeholder, and helper text. Everything below adds one axis of variation to this component.",
       }}
       anatomy={{
         description:
@@ -440,95 +384,20 @@ export function SelectPage({
   )
 }
 
-function StableNameSelect({
-  accessibleName,
-  options,
-  purpose,
-}: {
-  accessibleName: string
-  options: Array<{ label: string; value: string }>
-  purpose: string
-}) {
-  const [selectedValue, setSelectedValue] = React.useState(options[0].value)
-  const selectedOption =
-    options.find((option) => option.value === selectedValue) ?? options[0]
-
-  return (
-    <Select
-      aria-label={accessibleName}
-      className="[--bh-select-width:100%]"
-      data-select-purpose={purpose}
-      onValueChange={setSelectedValue}
-      selectValue={selectedValue}
-      value={selectedOption.label}
-    >
-      {options.map((option) => (
-        <SelectMenuItem
-          key={option.value}
-          label={option.label}
-          value={option.value}
-        />
-      ))}
-    </Select>
-  )
-}
-
-function SelectAccessibleNameFixture() {
-  return (
-    <div
-      data-select-accessible-name-fixture
-      className="grid w-full gap-3 md:grid-cols-2 xl:grid-cols-4"
-    >
-      <StableNameSelect
-        accessibleName="Filter field"
-        purpose="field"
-        options={[
-          { label: "Stock", value: "stock" },
-          { label: "Price", value: "price" },
-        ]}
-      />
-      <StableNameSelect
-        accessibleName="Filter operator"
-        purpose="operator"
-        options={[
-          { label: "Greater than or equal", value: "gte" },
-          { label: "Less than", value: "lt" },
-        ]}
-      />
-      <StableNameSelect
-        accessibleName="Rows per page"
-        purpose="rows"
-        options={[
-          { label: "50", value: "50" },
-          { label: "100", value: "100" },
-        ]}
-      />
-      <StableNameSelect
-        accessibleName="Offset"
-        purpose="offset"
-        options={[
-          { label: "0", value: "0" },
-          { label: "50", value: "50" },
-        ]}
-      />
-    </div>
-  )
-}
+/* ------------------------------------------------------------------ */
+/* Matrix helpers                                                      */
+/* ------------------------------------------------------------------ */
 
 function SelectPreview({
   direction,
-  itemState = "default",
   itemType,
-  openMenu = false,
   selectionType,
   size,
   state,
   variant,
 }: {
   direction: SelectDirection
-  itemState?: SelectItemState
   itemType: SelectItemType
-  openMenu?: boolean
   selectionType: SelectSelectionType
   size: SelectSize
   state: SelectState
@@ -537,12 +406,6 @@ function SelectPreview({
   const directionConfig = getSelectDirectionConfig(direction)
   const field = selectCopy[direction].field
   const isFilled = state === "filled"
-  const selectId = React.useId()
-  const helperId = `${selectId}-helper`
-  const label = field.label
-  const helperText = field.helper
-  const errorMessage = field.error
-  const helperContent = state === "error" ? errorMessage : helperText
   const menuItems = selectItemTypes.slice(0, 6).map((type, index) => (
     <SelectMenuItem
       key={`${direction}-${type.id}-${index}`}
@@ -561,55 +424,16 @@ function SelectPreview({
       media={avatarMedia(index === 0 ? itemType : type.id, direction, index)}
       selected={index === 3}
       selectionType={selectionType}
-      disabled={index === 0 && itemState === "disabled"}
     />
   ))
-
-  if (openMenu) {
-    return (
-      <SelectRoot
-        data-state={state}
-        data-variant={variant}
-        dir={direction}
-      >
-        <SelectLabel htmlFor={selectId}>{label}</SelectLabel>
-
-        <div data-slot="select-control" className="relative w-full">
-          <SelectTrigger
-            aria-describedby={helperId}
-            aria-expanded
-            aria-haspopup="listbox"
-            aria-invalid={state === "error" || undefined}
-            disabled={state === "disabled"}
-            id={selectId}
-            placeholder={field.placeholder}
-            size={size}
-            state={state}
-            value={isFilled ? field.value : undefined}
-            variant={variant}
-          />
-          <SelectMenu className="absolute start-0 top-[calc(100%+var(--bh-select-menu-offset))] z-[var(--bh-z-popover)]">
-            {menuItems}
-          </SelectMenu>
-        </div>
-
-        <SelectHelperText
-          id={helperId}
-          type={state === "error" ? "error" : "default"}
-        >
-          {helperContent}
-        </SelectHelperText>
-      </SelectRoot>
-    )
-  }
 
   return (
     <Select
       data-variant={variant}
       dir={direction}
-      errorMessage={errorMessage}
-      helperText={helperText}
-      label={label}
+      errorMessage={field.error}
+      helperText={field.helper}
+      label={field.label}
       placeholder={field.placeholder}
       size={size}
       state={state}
@@ -647,284 +471,513 @@ function getSelectItemAddon(
   return getSelectRow(itemType, directionConfig.id, index).addon
 }
 
-const ltrDirectionConfig = getSelectDirectionConfig("ltr")
-
-const multipleCode = `const users = [
-  { label: "Ahmed Galal", value: "ahmad" },
-  { label: "Menna Hassan", value: "sara" },
-  { label: "Naguib Fawzy", value: "omar" },
-  { label: "Laila Mansour", value: "lina" },
-]
-
-export function SelectMultiple() {
-  const [assignees, setAssignees] = React.useState(["ahmad", "sara"])
-
-  return (
-    <>
-      {/* Multi-select: picked labels as one comma-separated line */}
-      <Select
-        defaultValues={["ahmad", "omar"]}
-        helperText="Who reviews this design."
-        label="Reviewers"
-        multiple
-        placeholder="Select users"
-      >
-        {users.map((user) => (
-          <SelectMenuItem key={user.value} label={user.label} value={user.value} />
+const triggerMatrixCode = `{["default", "soft"].map((variant) => (
+  <div key={variant}>
+    {["md", "sm"].map((size) => (
+      <div key={size} className="grid gap-3 md:grid-cols-2">
+        {["default", "filled", "error", "disabled"].map((state) => (
+          <Select
+            key={state}
+            dir="ltr"
+            errorMessage="Pick who pays."
+            helperText="EGP 2,400 due on Nov 30."
+            label="Charge to"
+            placeholder="Select a payer"
+            size={size}
+            state={state}
+            triggerProps={{ disabled: state === "disabled" }}
+            value={state === "filled" ? "Atrib Labs" : undefined}
+            variant={variant}
+          >
+            {items}
+          </Select>
         ))}
-      </Select>
-
-      {/* Tags: each value is an xs Tag with a remove button */}
-      <Select
-        label="Assignees"
-        onValuesChange={setAssignees}
-        placeholder="Select users"
-        triggerType="tags"
-        values={assignees}
-      >
-        {users.map((user) => (
-          <SelectMenuItem key={user.value} label={user.label} value={user.value} />
-        ))}
-      </Select>
-    </>
-  )
-}`
-
-const multipleUsers = [
-  { label: "Ahmed Galal", value: "ahmad" },
-  { label: "Menna Hassan", value: "sara" },
-  { label: "Naguib Fawzy", value: "omar" },
-  { label: "Laila Mansour", value: "lina" },
-  { label: "Seif Mahmoud", value: "yousef" },
-]
-
-const multipleUsersRtl = [
-  { label: "أحمد", value: "ahmad" },
-  { label: "منة", value: "sara" },
-  { label: "نجيب", value: "omar" },
-  { label: "ليلى", value: "lina" },
-]
-
-function MultipleSelectItems({
-  dir,
-  users = multipleUsers,
-}: {
-  dir?: "ltr" | "rtl"
-  users?: Array<{ label: string; value: string }>
-}) {
-  return (
-    <>
-      {users.map((user, index) => (
-        <SelectMenuItem
-          key={user.value}
-          dir={dir}
-          itemType="avatar"
-          label={user.label}
-          media={<SelectItemAvatar src={castPortrait(user.label, index)} />}
-          value={user.value}
-        />
-      ))}
-    </>
-  )
-}
-
-function ControlledTagsSelect() {
-  const [assignees, setAssignees] = React.useState(["ahmad", "sara"])
-
-  return (
-    <Select
-      data-select-multiple-demo="tags"
-      helperText={`${assignees.length} selected`}
-      label="Assignees"
-      onValuesChange={setAssignees}
-      placeholder="Select users"
-      triggerType="tags"
-      values={assignees}
-    >
-      <MultipleSelectItems />
-    </Select>
-  )
-}
-
-function SelectMultipleShowcase() {
-  return (
-    <div className="grid w-full gap-6">
-      <div className="grid w-full gap-4 md:grid-cols-2">
-        <Select
-          data-select-multiple-demo="multi-select"
-          defaultValues={["ahmad", "sara", "omar"]}
-          hasLeadingIcon
-          helperText="Who reviews this design."
-          label="Reviewers"
-          multiple
-          placeholder="Select users"
-        >
-          <MultipleSelectItems />
-        </Select>
-        <ControlledTagsSelect />
       </div>
+    ))}
+  </div>
+))}`
 
-      {(["md", "sm"] as const).map((size) => (
-        <div key={size} className="grid w-full gap-4 md:grid-cols-2">
-          {(["multi-select", "tags"] as const).map((triggerType) => (
-            <div key={triggerType} className="grid gap-4">
-              <Select
-                data-select-multiple-state="filled"
-                defaultValues={["ahmad", "sara"]}
-                helperText={`${size} / ${triggerType} / filled`}
-                label="Reviewers"
-                placeholder="Select users"
-                size={size}
-                triggerType={triggerType}
-              >
-                <MultipleSelectItems />
-              </Select>
-              <Select
-                defaultValues={["ahmad"]}
-                errorMessage="Pick a reviewer."
-                label="Reviewers"
-                placeholder="Select users"
-                size={size}
-                state="error"
-                triggerType={triggerType}
-              >
-                <MultipleSelectItems />
-              </Select>
-              <Select
-                defaultValues={["ahmad"]}
-                helperText={`${size} / ${triggerType} / disabled`}
-                label="Reviewers"
-                placeholder="Select users"
-                size={size}
-                state="disabled"
-                triggerType={triggerType}
-              >
-                <MultipleSelectItems />
-              </Select>
-            </div>
-          ))}
-        </div>
-      ))}
+const menuItemMatrixCode = `{["ltr", "rtl"].map((dir) => (
+  <div key={dir} dir={dir}>
+    {["default", "checkbox"].map((selectionType) => (
+      <SelectMenu key={selectionType} className="w-full">
+        {["default", "icon", "avatar", "company", "payment", "dot"].map(
+          (itemType, index) => (
+            <SelectMenuItem
+              key={itemType}
+              addonText={addonFor(itemType, dir, index)}
+              dir={dir}
+              disabled={index === 6}
+              itemType={itemType}
+              label={labelFor(itemType, dir, index)}
+              media={avatarFor(itemType, dir, index)}
+              selected={index === 3}
+              selectionType={selectionType}
+            />
+          )
+        )}
+      </SelectMenu>
+    ))}
+  </div>
+))}`
 
-      <div className="grid w-full gap-4 md:grid-cols-2">
-        <Select
-          defaultValues={["ahmad", "sara", "omar", "lina", "yousef"]}
-          helperText="Tags wrap onto new lines inside the field"
-          label="Wrapping tags"
-          triggerType="tags"
-        >
-          <MultipleSelectItems />
-        </Select>
-        <Select
-          defaultValues={["ahmad", "sara", "omar", "lina", "yousef"]}
-          helperText="maxTags={2} folds the rest into +3"
-          label="Capped tags"
-          maxTags={2}
-          triggerType="tags"
-        >
-          <MultipleSelectItems />
-        </Select>
-      </div>
-
-      <div dir="rtl" className="grid w-full gap-4 md:grid-cols-2">
-        <Select
-          defaultValues={["ahmad", "sara"]}
-          dir="rtl"
-          helperText="من يراجع هذا التصميم."
-          label="المراجعون"
-          multiple
-          placeholder="اختر مستخدمين"
-        >
-          <MultipleSelectItems dir="rtl" users={multipleUsersRtl} />
-        </Select>
-        <Select
-          defaultValues={["ahmad", "sara"]}
-          dir="rtl"
-          helperText="من يراجع هذا التصميم."
-          label="المراجعون"
-          placeholder="اختر مستخدمين"
-          tagRemoveLabel={(itemLabel) => `إزالة ${itemLabel}`}
-          triggerType="tags"
-        >
-          <MultipleSelectItems dir="rtl" users={multipleUsersRtl} />
-        </Select>
-      </div>
-    </div>
-  )
-}
+/* ------------------------------------------------------------------ */
+/* Examples, one per variation                                         */
+/* ------------------------------------------------------------------ */
 
 const selectAlternatives: DocAlternative[] = [
   {
-    id: "label-less-names",
-    title: "Label-less accessible names",
-    description:
-      "Compact selects use stable purpose-based names on their triggers. Changing a selected value never changes the control name.",
-    code: labelLessNamesCode,
-    children: <SelectAccessibleNameFixture />,
-  },
-  {
     id: "variants",
     title: "Variants",
-    description:
-      "Default draws the tokenized trigger border and component shadow; soft drops both for a filled surface only.",
-    code: variantsCode,
+    code: `<div className="grid w-full gap-4 md:grid-cols-2">
+${payerSelectCode(
+  `label="Charge to"
+placeholder="Select a payer"
+variant="default"`,
+  2
+)}
+${payerSelectCode(
+  `label="Charge to"
+placeholder="Select a payer"
+variant="soft"`,
+  2
+)}
+</div>`,
     children: (
       <div className="grid w-full gap-4 md:grid-cols-2">
-        {selectVariants.map((variant) => (
-          <SelectPreview
-            key={variant.id}
-            direction="ltr"
-            itemType="avatar"
-            selectionType="default"
-            size="md"
-            state="default"
-            variant={variant.id}
-          />
-        ))}
+        <Select label="Charge to" placeholder="Select a payer" variant="default">
+          {payerItems}
+        </Select>
+        <Select label="Charge to" placeholder="Select a payer" variant="soft">
+          {payerItems}
+        </Select>
       </div>
     ),
   },
   {
     id: "sizes",
     title: "Sizes",
-    description:
-      "Large and medium. Only the trigger's vertical padding changes; the icon slots, radius, and type scale stay identical.",
-    code: sizesCode,
+    code: `<div className="grid w-full gap-4">
+${(["sm", "md", "lg"] as const)
+  .map((size) =>
+    payerSelectCode(
+      `label="Charge to"
+size="${size}"
+value="Atrib Labs"`,
+      2
+    )
+  )
+  .join("\n")}
+</div>`,
     children: (
-      <div className="grid w-full gap-4 md:grid-cols-2">
-        {selectSizes.map((size) => (
-          <SelectPreview
-            key={size.id}
-            direction="ltr"
-            itemType="avatar"
-            selectionType="default"
-            size={size.id}
-            state="filled"
-            variant="default"
-          />
+      <div className="grid w-full gap-4">
+        {(["sm", "md", "lg"] as const).map((size) => (
+          <Select key={size} label="Charge to" size={size} value="Atrib Labs">
+            {payerItems}
+          </Select>
         ))}
       </div>
     ),
   },
   {
+    id: "controlled",
+    title: "Controlled",
+    code: `const [payer, setPayer] = React.useState("Atrib Labs")
+
+return (
+  <div className="grid gap-3">
+${payerSelectCode(
+  `label="Charge to"
+onValueChange={setPayer}
+placeholder="Select a payer"
+selectValue={payer}`,
+  4
+)}
+    <p className="text-sm text-[var(--bh-content-subtle)]">
+      EGP 2,400 goes to {payer}.
+    </p>
+  </div>
+)`,
+    children: <ControlledExample />,
+  },
+  {
     id: "states",
-    title: "States",
-    description:
-      "Default, filled, error, and disabled. Error swaps the border token and helper text for the error message; disabled removes pointer events.",
-    code: statesCode,
+    title: "Invalid",
+    code: payerSelectCode(`errorMessage="Pick who pays."
+label="Charge to"
+placeholder="Select a payer"
+state="error"`),
+    children: (
+      <Select
+        errorMessage="Pick who pays."
+        label="Charge to"
+        placeholder="Select a payer"
+        state="error"
+      >
+        {payerItems}
+      </Select>
+    ),
+  },
+  {
+    id: "disabled",
+    title: "Disabled",
+    code: payerSelectCode(`label="Charge to"
+state="disabled"
+value="Atrib Labs"`),
+    children: (
+      <Select label="Charge to" state="disabled" value="Atrib Labs">
+        {payerItems}
+      </Select>
+    ),
+  },
+  {
+    id: "required",
+    title: "Required",
+    code: payerSelectCode(`isRequired
+label="Charge to"
+placeholder="Select a payer"`),
+    children: (
+      <Select isRequired label="Charge to" placeholder="Select a payer">
+        {payerItems}
+      </Select>
+    ),
+  },
+  {
+    id: "optional",
+    title: "Optional",
+    code: payerSelectCode(`isOptional
+label="Charge to"
+placeholder="Select a payer"`),
+    children: (
+      <Select isOptional label="Charge to" placeholder="Select a payer">
+        {payerItems}
+      </Select>
+    ),
+  },
+  {
+    id: "leading-icon",
+    title: "With icon",
+    code: payerSelectCode(`label="Charge to"
+leadingIcon={<WalletIcon />}
+placeholder="Select a payer"`),
+    children: (
+      <Select label="Charge to" leadingIcon={<WalletIcon />} placeholder="Select a payer">
+        {payerItems}
+      </Select>
+    ),
+  },
+  {
+    id: "label-less-names",
+    title: "Without a visible label",
+    code: `const [rows, setRows] = React.useState("25")
+
+return (
+  <Select aria-label="Rows per page" onValueChange={setRows} selectValue={rows} value={rows}>
+    {["10", "25", "50"].map((option) => (
+      <SelectMenuItem key={option} label={option} />
+    ))}
+  </Select>
+)`,
+    children: <WithoutLabelExample />,
+  },
+  {
+    id: "multiple",
+    title: "Multiple",
+    code: `${reviewersCode}
+
+<Select
+  defaultValues={["ahmed", "naguib"]}
+  helperText="Who reviews this design."
+  label="Reviewers"
+  multiple
+  placeholder="Select people"
+>
+${indent(reviewerItemsCode, 2)}
+</Select>`,
+    children: (
+      <Select
+        defaultValues={["ahmed", "naguib"]}
+        helperText="Who reviews this design."
+        label="Reviewers"
+        multiple
+        placeholder="Select people"
+      >
+        {reviewerItems}
+      </Select>
+    ),
+  },
+  {
+    id: "tags",
+    title: "Tags",
+    code: `${reviewersCode}
+
+const [assignees, setAssignees] = React.useState(["ahmed", "menna"])
+
+return (
+  <Select
+    helperText={\`\${assignees.length} selected\`}
+    label="Assignees"
+    onValuesChange={setAssignees}
+    placeholder="Select people"
+    triggerType="tags"
+    values={assignees}
+  >
+${indent(reviewerItemsCode, 4)}
+  </Select>
+)`,
+    children: <TagsExample />,
+  },
+  {
+    id: "max-tags",
+    title: "Max tags",
+    code: `${reviewersCode}
+
+<Select
+  defaultValues={["ahmed", "menna", "naguib", "laila", "seif"]}
+  label="Assignees"
+  maxTags={2}
+  triggerType="tags"
+>
+${indent(reviewerItemsCode, 2)}
+</Select>`,
+    children: (
+      <Select
+        defaultValues={["ahmed", "menna", "naguib", "laila", "seif"]}
+        label="Assignees"
+        maxTags={2}
+        triggerType="tags"
+      >
+        {reviewerItems}
+      </Select>
+    ),
+  },
+  {
+    id: "item-types",
+    title: "Item media",
+    code: `<SelectMenu className="w-full max-w-[400px]">
+  <SelectMenuItem addonText="EGP 18,000 left" itemType="default" label="Project budget" />
+  <SelectMenuItem addonText="Debit or credit" itemType="icon" label="Add a card" />
+  <SelectMenuItem
+    addonText="Personal"
+    itemType="avatar"
+    label="Ahmed Galal"
+    media={<SelectItemAvatar src="/avatars/avatar-01.jpg" />}
+  />
+  <SelectMenuItem addonText="Company account" itemType="company" label="Atrib Labs" />
+  <SelectMenuItem addonText="Exp 03/28" itemType="payment" label="Card •••• 4242" />
+  <SelectMenuItem addonText="EGP 1,150 left" itemType="dot" label="Petty cash" />
+</SelectMenu>`,
+    children: (
+      <SelectMenu className="w-full max-w-[400px]">
+        <SelectMenuItem addonText="EGP 18,000 left" itemType="default" label="Project budget" />
+        <SelectMenuItem addonText="Debit or credit" itemType="icon" label="Add a card" />
+        <SelectMenuItem
+          addonText="Personal"
+          itemType="avatar"
+          label="Ahmed Galal"
+          media={<SelectItemAvatar src={castPortrait("Ahmed Galal")} />}
+        />
+        <SelectMenuItem addonText="Company account" itemType="company" label="Atrib Labs" />
+        <SelectMenuItem addonText="Exp 03/28" itemType="payment" label="Card •••• 4242" />
+        <SelectMenuItem addonText="EGP 1,150 left" itemType="dot" label="Petty cash" />
+      </SelectMenu>
+    ),
+  },
+  {
+    id: "selection-types",
+    title: "Selection types",
+    code: `<div className="grid w-full gap-4 md:grid-cols-2">
+  <SelectMenu className="w-full">
+    <SelectMenuItem
+      addonText="Personal"
+      itemType="avatar"
+      label="Ahmed Galal"
+      media={<SelectItemAvatar src="/avatars/avatar-01.jpg" />}
+      selected
+      selectionType="default"
+    />
+    <SelectMenuItem addonText="Company account" itemType="company" label="Atrib Labs" selectionType="default" />
+  </SelectMenu>
+  <SelectMenu className="w-full">
+    <SelectMenuItem
+      addonText="Personal"
+      itemType="avatar"
+      label="Ahmed Galal"
+      media={<SelectItemAvatar src="/avatars/avatar-01.jpg" />}
+      selected
+      selectionType="checkbox"
+    />
+    <SelectMenuItem addonText="Company account" itemType="company" label="Atrib Labs" selectionType="checkbox" />
+  </SelectMenu>
+</div>`,
     children: (
       <div className="grid w-full gap-4 md:grid-cols-2">
-        {selectStates.map((state) => (
-          <SelectPreview
-            key={state.id}
-            direction="ltr"
+        <SelectMenu className="w-full">
+          <SelectMenuItem
+            addonText="Personal"
             itemType="avatar"
+            label="Ahmed Galal"
+            media={<SelectItemAvatar src={castPortrait("Ahmed Galal")} />}
+            selected
             selectionType="default"
-            size="md"
-            state={state.id}
-            variant="default"
           />
-        ))}
+          <SelectMenuItem addonText="Company account" itemType="company" label="Atrib Labs" selectionType="default" />
+        </SelectMenu>
+        <SelectMenu className="w-full">
+          <SelectMenuItem
+            addonText="Personal"
+            itemType="avatar"
+            label="Ahmed Galal"
+            media={<SelectItemAvatar src={castPortrait("Ahmed Galal")} />}
+            selected
+            selectionType="checkbox"
+          />
+          <SelectMenuItem addonText="Company account" itemType="company" label="Atrib Labs" selectionType="checkbox" />
+        </SelectMenu>
+      </div>
+    ),
+  },
+  {
+    id: "disabled-items",
+    title: "Disabled items",
+    code: `<SelectMenu className="w-full max-w-[400px]">
+  <SelectMenuItem addonText="Company account" itemType="company" label="Atrib Labs" />
+  <SelectMenuItem addonText="Exp 03/28" itemType="payment" label="Card •••• 4242" />
+  <SelectMenuItem addonText="EGP 1,150 left" disabled itemType="dot" label="Petty cash" />
+</SelectMenu>`,
+    children: (
+      <SelectMenu className="w-full max-w-[400px]">
+        <SelectMenuItem addonText="Company account" itemType="company" label="Atrib Labs" />
+        <SelectMenuItem addonText="Exp 03/28" itemType="payment" label="Card •••• 4242" />
+        <SelectMenuItem addonText="EGP 1,150 left" disabled itemType="dot" label="Petty cash" />
+      </SelectMenu>
+    ),
+  },
+  {
+    id: "open-menu",
+    title: "Composition",
+    code: `const selectId = React.useId()
+const helperId = \`\${selectId}-helper\`
+
+return (
+  <div className="grid min-h-[380px] w-full items-start">
+    <SelectRoot data-state="filled" data-variant="default">
+      <SelectLabel htmlFor={selectId}>Charge to</SelectLabel>
+      <div data-slot="select-control" className="relative w-full">
+        <SelectTrigger
+          aria-describedby={helperId}
+          aria-expanded
+          aria-haspopup="listbox"
+          id={selectId}
+          placeholder="Select a payer"
+          state="filled"
+          value="Atrib Labs"
+        />
+        <SelectMenu className="absolute start-0 top-[calc(100%+var(--bh-select-menu-offset))] z-[var(--bh-z-popover)]">
+          <SelectMenuItem
+            addonText="Personal"
+            itemType="avatar"
+            label="Ahmed Galal"
+            media={<SelectItemAvatar src="/avatars/avatar-01.jpg" />}
+          />
+          <SelectMenuItem
+            addonText="Company account"
+            itemType="company"
+            label="Atrib Labs"
+            selected
+          />
+          <SelectMenuItem addonText="Exp 03/28" itemType="payment" label="Card •••• 4242" />
+        </SelectMenu>
+      </div>
+      <SelectHelperText id={helperId}>EGP 2,400 due on Nov 30.</SelectHelperText>
+    </SelectRoot>
+  </div>
+)`,
+    children: <OpenMenuExample />,
+  },
+  {
+    id: "rtl",
+    title: "Right to left",
+    code: `<div dir="rtl" className="grid w-full gap-4">
+  <Select
+    dir="rtl"
+    helperText="2,400 ج.م مستحقة في 30 نوفمبر."
+    label="الخصم من"
+    placeholder="اختر جهة الدفع"
+    value="أتريب لابز"
+  >
+    <SelectMenuItem
+      addonText="شخصي"
+      dir="rtl"
+      itemType="avatar"
+      label="أحمد جلال"
+      media={<SelectItemAvatar src="/avatars/avatar-01.jpg" />}
+    />
+    <SelectMenuItem addonText="حساب الشركة" dir="rtl" itemType="company" label="أتريب لابز" />
+    <SelectMenuItem addonText="تنتهي 03/28" dir="rtl" itemType="payment" label="بطاقة •••• 4242" />
+  </Select>
+  <Select
+    defaultValues={["ahmed", "menna"]}
+    dir="rtl"
+    label="المراجعون"
+    placeholder="اختر أشخاصًا"
+    tagRemoveLabel={(itemLabel) => \`إزالة \${itemLabel}\`}
+    triggerType="tags"
+  >
+    {[
+      { label: "أحمد جلال", value: "ahmed", src: "/avatars/avatar-01.jpg" },
+      { label: "منة حسن", value: "menna", src: "/avatars/avatar-02.jpg" },
+      { label: "نجيب فوزي", value: "naguib", src: "/avatars/avatar-07.jpg" },
+    ].map((reviewer) => (
+      <SelectMenuItem
+        key={reviewer.value}
+        dir="rtl"
+        itemType="avatar"
+        label={reviewer.label}
+        media={<SelectItemAvatar src={reviewer.src} />}
+        value={reviewer.value}
+      />
+    ))}
+  </Select>
+</div>`,
+    children: (
+      <div dir="rtl" className="grid w-full gap-4">
+        <Select
+          dir="rtl"
+          helperText="2,400 ج.م مستحقة في 30 نوفمبر."
+          label="الخصم من"
+          placeholder="اختر جهة الدفع"
+          value="أتريب لابز"
+        >
+          <SelectMenuItem
+            addonText="شخصي"
+            dir="rtl"
+            itemType="avatar"
+            label="أحمد جلال"
+            media={<SelectItemAvatar src={castPortrait("أحمد جلال")} />}
+          />
+          <SelectMenuItem addonText="حساب الشركة" dir="rtl" itemType="company" label="أتريب لابز" />
+          <SelectMenuItem addonText="تنتهي 03/28" dir="rtl" itemType="payment" label="بطاقة •••• 4242" />
+        </Select>
+        <Select
+          defaultValues={["ahmed", "menna"]}
+          dir="rtl"
+          label="المراجعون"
+          placeholder="اختر أشخاصًا"
+          tagRemoveLabel={(itemLabel) => `إزالة ${itemLabel}`}
+          triggerType="tags"
+        >
+          {rtlReviewers.map((reviewer) => (
+            <SelectMenuItem
+              key={reviewer.value}
+              dir="rtl"
+              itemType="avatar"
+              label={reviewer.label}
+              media={<SelectItemAvatar src={castPortrait(reviewer.label)} />}
+              value={reviewer.value}
+            />
+          ))}
+        </Select>
       </div>
     ),
   },
@@ -967,80 +1020,6 @@ const selectAlternatives: DocAlternative[] = [
                 </div>
               ))}
             </div>
-          </div>
-        ))}
-      </div>
-    ),
-  },
-  {
-    id: "multiple",
-    title: "Multi-select and tags",
-    description:
-      "The Figma Multi-select and Tags trigger types. multiple (or triggerType=\"multi-select\") lists the picked labels on one truncated line; triggerType=\"tags\" shows each value as an xs Tag with a remove button and wraps when they don't fit. The menu stays open while you pick, items show checkboxes, and the listbox is aria-multiselectable. Backspace on a tags field removes the last tag.",
-    code: multipleCode,
-    children: <SelectMultipleShowcase />,
-  },
-  {
-    id: "item-types",
-    title: "Menu item media types",
-    description:
-      "Every supported row media: plain text, icon, avatar, company mark, payment card, and status dot, plus the selected and disabled row treatments.",
-    code: itemTypesCode,
-    children: (
-      <SelectMenu className="w-full max-w-[400px]">
-        {selectItemTypes.map((itemType, index) => (
-          <SelectMenuItem
-            key={itemType.id}
-            addonText={getSelectItemAddon(itemType.id, ltrDirectionConfig, index)}
-            dir="ltr"
-            disabled={index === 5}
-            itemType={itemType.id}
-            label={getSelectItemLabel(itemType.id, ltrDirectionConfig, index)}
-            media={avatarMedia(itemType.id, "ltr", index)}
-            selected={index === 3}
-            selectionType="default"
-          />
-        ))}
-      </SelectMenu>
-    ),
-  },
-  {
-    id: "selection-types",
-    title: "Selection types",
-    description:
-      "Check at the inline-end for single selection, or a leading checkbox for multi-selection menus.",
-    code: selectionTypesCode,
-    children: (
-      <div className="grid w-full gap-4 md:grid-cols-2">
-        {selectSelectionTypes.map((selectionType) => (
-          <div key={selectionType.id} className="grid min-w-0 gap-2">
-            <p className="text-xs font-medium">{selectionType.label}</p>
-            <SelectMenu className="w-full">
-              <SelectMenuItem
-                addonText="Personal"
-                dir="ltr"
-                itemType="avatar"
-                label="Ahmed Galal"
-                media={avatarMedia("avatar")}
-                selected
-                selectionType={selectionType.id}
-              />
-              <SelectMenuItem
-                addonText="Company account"
-                dir="ltr"
-                itemType="company"
-                label="Atrib Labs"
-                selectionType={selectionType.id}
-              />
-              <SelectMenuItem
-                addonText="EGP 1,150 left"
-                dir="ltr"
-                disabled
-                itemType="dot"
-                label="Petty cash"
-                selectionType={selectionType.id}
-              />
-            </SelectMenu>
           </div>
         ))}
       </div>
@@ -1096,59 +1075,6 @@ const selectAlternatives: DocAlternative[] = [
             </div>
           </div>
         ))}
-      </div>
-    ),
-  },
-  {
-    id: "open-menu",
-    title: "Open menu composition",
-    description:
-      "The unbundled parts: SelectRoot, SelectLabel, SelectTrigger, an inline SelectMenu anchored under the control, and SelectHelperText.",
-    code: openMenuCode,
-    children: (
-      <div className="grid min-h-[380px] w-full items-start">
-        <SelectPreview
-          direction="ltr"
-          itemType="avatar"
-          openMenu
-          selectionType="default"
-          size="md"
-          state="filled"
-          variant="default"
-        />
-      </div>
-    ),
-  },
-  {
-    id: "rtl",
-    title: "RTL",
-    description:
-      "Arabic content mirrors the trigger padding, the expand icon side, and the selected check, which moves to the inline-start edge.",
-    code: rtlCode,
-    children: (
-      <div dir="rtl" className="grid w-full gap-4">
-        <SelectPreview
-          direction="rtl"
-          itemType="avatar"
-          selectionType="default"
-          size="md"
-          state="filled"
-          variant="default"
-        />
-        <SelectMenu className="w-full">
-          {selectItemTypes.slice(0, 4).map((itemType, index) => (
-            <SelectMenuItem
-              key={itemType.id}
-              addonText={getSelectItemAddon(itemType.id, selectDirections[1], index)}
-              dir="rtl"
-              itemType={itemType.id}
-              label={getSelectItemLabel(itemType.id, selectDirections[1], index)}
-              media={avatarMedia(itemType.id, "rtl", index)}
-              selected={index === 2}
-              selectionType="default"
-            />
-          ))}
-        </SelectMenu>
       </div>
     ),
   },
