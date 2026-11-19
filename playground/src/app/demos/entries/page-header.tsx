@@ -9,7 +9,7 @@ const copy = {
   ltr: {
     breadcrumbs: ["Settings", "Atrib Labs", "Billing"],
     breadcrumbLabel: "Breadcrumb",
-    description: "Manage the Atrib Labs plan, payment method and invoices.",
+    description: "Manage your plan, payment method and invoices.",
     downloadInvoices: "Download invoices",
     rows: [
       { label: "Current plan", note: "Active", value: "Business, EGP 24,000 / month" },
@@ -25,7 +25,7 @@ const copy = {
   rtl: {
     breadcrumbs: ["الإعدادات", "أتريب لابز", "الفوترة"],
     breadcrumbLabel: "مسار التنقل",
-    description: "أدر خطة أتريب لابز وطريقة الدفع والفواتير.",
+    description: "أدر خطتك وطريقة الدفع والفواتير.",
     downloadInvoices: "تنزيل الفواتير",
     rows: [
       { label: "الخطة الحالية", note: "نشطة", value: "الأعمال، 24,000 ج.م شهرياً" },
