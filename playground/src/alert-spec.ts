@@ -23,17 +23,6 @@ export type AlertLayoutSpec = {
   radius: string
 }
 
-export type AlertMatrixItem = {
-  id: string
-  status: AlertStatus
-  isExpandable: boolean
-  dir: AlertDirection
-  x: number
-  y: number
-  width: number
-  height: number
-}
-
 export const alertStatuses: AlertStatusSpec[] = [
   {
     id: "danger",
@@ -108,29 +97,6 @@ export const alertLayouts: AlertLayoutSpec[] = [
 export const alertDirections: { id: AlertDirection; label: string }[] = [
   { id: "ltr", label: "LTR" },
   { id: "rtl", label: "RTL" },
-]
-
-export const alertMatrixItems: AlertMatrixItem[] = [
-  { id: "158:5211", status: "danger", isExpandable: false, dir: "ltr", x: 207, y: 199, width: 470, height: 56 },
-  { id: "158:5217", status: "success", isExpandable: false, dir: "ltr", x: 207, y: 275, width: 470, height: 56 },
-  { id: "158:5223", status: "warning", isExpandable: false, dir: "ltr", x: 207, y: 351, width: 470, height: 56 },
-  { id: "158:5229", status: "info", isExpandable: false, dir: "ltr", x: 207, y: 424, width: 470, height: 56 },
-  { id: "158:5235", status: "neutral", isExpandable: false, dir: "ltr", x: 207, y: 501, width: 470, height: 56 },
-  { id: "158:5156", status: "danger", isExpandable: true, dir: "ltr", x: 763, y: 202, width: 500, height: 144 },
-  { id: "158:5167", status: "success", isExpandable: true, dir: "ltr", x: 763, y: 372, width: 500, height: 144 },
-  { id: "158:5178", status: "warning", isExpandable: true, dir: "ltr", x: 763, y: 542, width: 500, height: 144 },
-  { id: "158:5189", status: "info", isExpandable: true, dir: "ltr", x: 765, y: 712, width: 500, height: 144 },
-  { id: "158:5200", status: "neutral", isExpandable: true, dir: "ltr", x: 765, y: 882, width: 500, height: 144 },
-  { id: "158:4786", status: "danger", isExpandable: false, dir: "rtl", x: 207, y: 1267, width: 470, height: 56 },
-  { id: "158:4792", status: "success", isExpandable: false, dir: "rtl", x: 207, y: 1343, width: 470, height: 56 },
-  { id: "158:4798", status: "warning", isExpandable: false, dir: "rtl", x: 207, y: 1419, width: 470, height: 56 },
-  { id: "158:4804", status: "info", isExpandable: false, dir: "rtl", x: 207, y: 1492, width: 470, height: 56 },
-  { id: "158:4810", status: "neutral", isExpandable: false, dir: "rtl", x: 207, y: 1569, width: 470, height: 56 },
-  { id: "158:4731", status: "danger", isExpandable: true, dir: "rtl", x: 763, y: 1270, width: 500, height: 120 },
-  { id: "158:4742", status: "success", isExpandable: true, dir: "rtl", x: 763, y: 1416, width: 500, height: 120 },
-  { id: "158:4753", status: "warning", isExpandable: true, dir: "rtl", x: 763, y: 1562, width: 500, height: 120 },
-  { id: "158:4764", status: "info", isExpandable: true, dir: "rtl", x: 765, y: 1708, width: 500, height: 120 },
-  { id: "158:4775", status: "neutral", isExpandable: true, dir: "rtl", x: 765, y: 1854, width: 500, height: 120 },
 ]
 
 export const alertTokenNames = [
