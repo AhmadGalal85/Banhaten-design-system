@@ -44,7 +44,7 @@ export function CommandDemo() {
             shortcut="⌘D"
             value="atrib-labs-handbook"
           >
-            Atrib Labs handbook
+            Team handbook
           </CommandItem>
         </CommandGroup>
         <CommandSeparator />
