@@ -132,8 +132,8 @@ const groupsCode = `<Menubar>
     <MenubarContent>
       <MenubarLabel>Recent</MenubarLabel>
       <MenubarGroup>
-        <MenubarItem inset>Nile Shipping tracker</MenubarItem>
-        <MenubarItem inset>Atrib Clinics booking</MenubarItem>
+        <MenubarItem>Website redesign</MenubarItem>
+        <MenubarItem>Clinic booking app</MenubarItem>
       </MenubarGroup>
       <MenubarSeparator />
       <MenubarLabel>Actions</MenubarLabel>
@@ -147,6 +147,26 @@ const groupsCode = `<Menubar>
     </MenubarContent>
   </MenubarMenu>
 </Menubar>`
+
+const insetCode = `function MenubarLayout() {
+  const [sidebar, setSidebar] = React.useState(true)
+
+  return (
+    <Menubar>
+      <MenubarMenu>
+        <MenubarTrigger>Layout</MenubarTrigger>
+        <MenubarContent>
+          <MenubarLabel inset>Panels</MenubarLabel>
+          <MenubarCheckboxItem checked={sidebar} onCheckedChange={setSidebar}>
+            Sidebar
+          </MenubarCheckboxItem>
+          <MenubarItem inset>Reset layout</MenubarItem>
+          <MenubarItem inset>Full screen</MenubarItem>
+        </MenubarContent>
+      </MenubarMenu>
+    </Menubar>
+  )
+}`
 
 const disabledCode = `<Menubar>
   <MenubarMenu>
@@ -237,12 +257,32 @@ function MenubarAppearance() {
   )
 }
 
+function MenubarLayout() {
+  const [sidebar, setSidebar] = React.useState(true)
+
+  return (
+    <Menubar>
+      <MenubarMenu>
+        <MenubarTrigger>Layout</MenubarTrigger>
+        <MenubarContent>
+          <MenubarLabel inset>Panels</MenubarLabel>
+          <MenubarCheckboxItem checked={sidebar} onCheckedChange={setSidebar}>
+            Sidebar
+          </MenubarCheckboxItem>
+          <MenubarItem inset>Reset layout</MenubarItem>
+          <MenubarItem inset>Full screen</MenubarItem>
+        </MenubarContent>
+      </MenubarMenu>
+    </Menubar>
+  )
+}
+
 export function MenubarPage() {
   return (
     <ComponentDocPage
       componentId="menubar"
       title="Menubar"
-      description="Radix Menubar-backed application menu: triggers, shortcut rows, checkbox and radio items, grouped and inset items, disabled affordances, and an RTL menubar."
+      description="A row of menus across the top of an app, like File and Edit."
       base={{
         children: (
           <Menubar>
@@ -279,8 +319,6 @@ const menubarAlternatives: DocAlternative[] = [
   {
     id: "shortcuts",
     title: "Shortcuts",
-    description:
-      "`MenubarShortcut` pushes the hint to the inline end with the muted content token, so item labels stay left aligned.",
     code: shortcutsCode,
     children: (
       <Menubar>
@@ -316,24 +354,18 @@ const menubarAlternatives: DocAlternative[] = [
   {
     id: "checkbox-items",
     title: "Checkbox items",
-    description:
-      "Multi-select rows reserve an inline-start indicator column so checked and unchecked labels never shift.",
     code: checkboxItemsCode,
     children: <MenubarPanels />,
   },
   {
     id: "radio-items",
     title: "Radio items",
-    description:
-      "A single-choice group inside one menu; the dot indicator reuses the same reserved indicator column as checkbox items.",
     code: radioItemsCode,
     children: <MenubarAppearance />,
   },
   {
     id: "groups",
-    title: "Labels, groups, and inset items",
-    description:
-      "Section labels and separators split one menu into scannable groups; `inset` aligns plain items with indicator rows.",
+    title: "Groups",
     code: groupsCode,
     children: (
       <Menubar>
@@ -342,8 +374,8 @@ const menubarAlternatives: DocAlternative[] = [
           <MenubarContent>
             <MenubarLabel>Recent</MenubarLabel>
             <MenubarGroup>
-              <MenubarItem inset>Nile Shipping tracker</MenubarItem>
-              <MenubarItem inset>Atrib Clinics booking</MenubarItem>
+              <MenubarItem>Website redesign</MenubarItem>
+              <MenubarItem>Clinic booking app</MenubarItem>
             </MenubarGroup>
             <MenubarSeparator />
             <MenubarLabel>Actions</MenubarLabel>
@@ -360,10 +392,14 @@ const menubarAlternatives: DocAlternative[] = [
     ),
   },
   {
+    id: "inset",
+    title: "Inset items",
+    code: insetCode,
+    children: <MenubarLayout />,
+  },
+  {
     id: "disabled",
     title: "Disabled",
-    description:
-      "Disabled items drop to the disabled content token and stop receiving pointer and keyboard highlight; a disabled trigger never opens.",
     code: disabledCode,
     children: (
       <Menubar>
@@ -387,9 +423,7 @@ const menubarAlternatives: DocAlternative[] = [
   },
   {
     id: "rtl",
-    title: "RTL",
-    description:
-      "Arabic menus mirror trigger order, item padding, inset offset, and shortcut placement from the direction alone.",
+    title: "Right to left",
     code: rtlCode,
     children: (
       <div dir="rtl">
