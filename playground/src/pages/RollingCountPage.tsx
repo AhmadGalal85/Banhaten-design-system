@@ -8,6 +8,9 @@ import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-pa
 const figureClassName =
   "m-0 text-[length:var(--bh-text-body-md-medium-font-size)] font-[var(--bh-text-body-md-medium-font-weight)] leading-[var(--bh-text-body-md-medium-line-height)] text-[var(--bh-content-default)]"
 
+const rtlTextClassName =
+  "m-0 text-[length:var(--bh-text-body-sm-regular-font-size)] leading-[var(--bh-text-body-sm-regular-line-height)] text-[var(--bh-content-default)]"
+
 const total = 5
 
 const baseCode = `import { RollingCount } from "@/components/ui/rolling-count"
@@ -21,12 +24,51 @@ export function RollingCountBase({ done, total }) {
   )
 }`
 
-const growthCode = `const [value, setValue] = useState(9)
+const growthCode = `const [value, setValue] = React.useState(9)
 
-<RollingCount value={String(value)} />
-<Button onClick={() => setValue((current) => current + 1)}>Add one</Button>`
+return (
+  <div className="grid justify-items-start gap-[var(--bh-space-xl-12)]">
+    <p className="${figureClassName}">
+      <RollingCount value={String(value)} />
+    </p>
+    <div className="flex gap-[var(--bh-space-md-8)]">
+      <Button onClick={() => setValue((current) => current - 1)} size="md" variant="soft">
+        Remove one
+      </Button>
+      <Button onClick={() => setValue((current) => current + 1)} size="md">
+        Add one
+      </Button>
+    </div>
+  </div>
+)`
 
-const rtlCode = `<p dir="rtl">
+const formattedCode = `const [boxes, setBoxes] = React.useState(1)
+
+return (
+  <div className="grid justify-items-start gap-[var(--bh-space-xl-12)]">
+    <p className="${figureClassName}">
+      <RollingCount value={\`EGP \${(boxes * 180).toLocaleString("en-US")}\`} />
+    </p>
+    <div className="flex gap-[var(--bh-space-md-8)]">
+      <Button
+        disabled={boxes === 1}
+        onClick={() => setBoxes((current) => current - 1)}
+        size="md"
+        variant="soft"
+      >
+        Remove a box
+      </Button>
+      <Button onClick={() => setBoxes((current) => current + 1)} size="md">
+        Add a box
+      </Button>
+    </div>
+  </div>
+)`
+
+const rtlCode = `<p
+  className="${rtlTextClassName}"
+  dir="rtl"
+>
   أُنجزت <RollingCount aria-label="2 من 5" value="2/5" /> مهام
 </p>`
 
@@ -82,12 +124,37 @@ function Growth() {
   )
 }
 
+function Formatted() {
+  const [boxes, setBoxes] = React.useState(1)
+
+  return (
+    <div className="grid justify-items-start gap-[var(--bh-space-xl-12)]">
+      <p className={figureClassName}>
+        <RollingCount value={`EGP ${(boxes * 180).toLocaleString("en-US")}`} />
+      </p>
+      <div className="flex gap-[var(--bh-space-md-8)]">
+        <Button
+          disabled={boxes === 1}
+          onClick={() => setBoxes((current) => current - 1)}
+          size="md"
+          variant="soft"
+        >
+          Remove a box
+        </Button>
+        <Button onClick={() => setBoxes((current) => current + 1)} size="md">
+          Add a box
+        </Button>
+      </div>
+    </div>
+  )
+}
+
 export function RollingCountPage() {
   return (
     <ComponentDocPage
       componentId="rolling-count"
       title="Rolling Count"
-      description="Tabular figures that roll each changed character into place like an odometer while assistive technology reads the plain value."
+      description="A number that rolls each changed digit into place when it updates."
       base={{
         children: <Progress />,
         code: baseCode,
@@ -123,22 +190,21 @@ const alternatives: DocAlternative[] = [
   {
     id: "growth",
     title: "Growing a digit",
-    description:
-      "Glyphs are keyed from the end, so 9 to 10 rolls the ones digit while the new tens digit appears, and 10 back to 9 rolls down.",
     code: growthCode,
     children: <Growth />,
   },
   {
+    id: "formatted",
+    title: "Formatted value",
+    code: formattedCode,
+    children: <Formatted />,
+  },
+  {
     id: "rtl",
-    title: "Inside RTL copy",
-    description:
-      "The figures keep left-to-right order so 2/5 reads correctly inside Arabic text, and the counter isolates its bidi context.",
+    title: "Right to left",
     code: rtlCode,
     children: (
-      <p
-        className="m-0 text-[length:var(--bh-text-body-sm-regular-font-size)] leading-[var(--bh-text-body-sm-regular-line-height)] text-[var(--bh-content-default)]"
-        dir="rtl"
-      >
+      <p className={rtlTextClassName} dir="rtl">
         أُنجزت <RollingCount aria-label="2 من 5" value="2/5" /> مهام
       </p>
     ),
