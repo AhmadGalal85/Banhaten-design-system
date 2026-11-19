@@ -22,7 +22,7 @@ export function ToggleDemo() {
         <ToggleField
           defaultChecked
           label="Train delay alerts"
-          description="Get a text when your train to Ramses is late."
+          description="Get a text when your train is late."
         />
         <ToggleField
           className="w-[var(--bh-space-15xl-224)]"
@@ -46,7 +46,7 @@ export function ToggleDemo() {
         <ToggleField
           defaultChecked
           label={"تنبيهات تأخير القطار"}
-          description={"استلم رسالة عند تأخر قطارك إلى رمسيس."}
+          description={"استلم رسالة عند تأخر قطارك."}
         />
         <ToggleField
           className="w-[var(--bh-space-15xl-224)]"

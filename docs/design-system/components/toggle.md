@@ -54,7 +54,7 @@ Use `ToggleField` when the visible label and supporting text should name the swi
   defaultChecked
   controlPosition="end"
   label="Train delay alerts"
-  description="Get a text when your train to Ramses is late."
+  description="Get a text when your train is late."
 />
 ```
 
