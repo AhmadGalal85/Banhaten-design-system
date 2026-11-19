@@ -1,3 +1,4 @@
+import * as React from "react"
 import { RocketIcon } from "lucide-react"
 
 import {
@@ -7,6 +8,7 @@ import {
   type BannerSize,
   type BannerType,
 } from "@/banban-components/Banner"
+import { Button } from "@/components/ui/button"
 import {
   ComponentDocPage,
   type DocAlternative,
@@ -38,8 +40,8 @@ const bannerCopy = {
 const marketBannerCopy = {
   ...bannerCopy,
   actionLabel: "Directions",
-  description: "Fresh from Moshtohor Farms until noon.",
-  title: "The Friday market is open",
+  description: "Fresh fruit and bread until noon.",
+  title: "Friday market is open",
 }
 
 const payrollBannerCopy = {
@@ -60,6 +62,16 @@ const rtlBannerCopy = {
   title: "تأخير على خط القاهرة",
 }
 
+// Writes a copy object as code, so every example's code declares what it spreads.
+function copyCode(name: string, copy: Record<string, string>) {
+  const lines = Object.entries(copy)
+    .map(([key, value]) => `  ${key}: ${JSON.stringify(value)},`)
+    .join("\n")
+  return `const ${name} = {\n${lines}\n}\n\n`
+}
+
+const bannerCopyCode = copyCode("bannerCopy", bannerCopy)
+
 const baseCode = `import { Banner } from "@/components/ui/expanded/Banner"
 
 export function BannerBase() {
@@ -73,52 +85,56 @@ export function BannerBase() {
   )
 }`
 
-const typesCode = `<div className="grid w-full gap-4">
+const typesCode = `${bannerCopyCode}<div className="grid w-full gap-4">
   <Banner {...bannerCopy} type="slim" />
   <Banner {...bannerCopy} type="single-action-inline" />
   <Banner {...bannerCopy} type="single-action" />
   <Banner {...bannerCopy} type="input" />
 </div>`
 
-const sizesCode = `<div className="grid w-full gap-4">
+const sizesCode = `${bannerCopyCode}<div className="grid w-full gap-4">
   <Banner {...bannerCopy} size="floating" type="single-action" />
   <Banner {...bannerCopy} size="full-width" type="single-action" />
 </div>`
 
-const colorsCode = `<div className="grid w-full gap-4">
+const colorsCode = `${copyCode("marketBannerCopy", marketBannerCopy)}<div className="grid w-full gap-4">
   <Banner {...marketBannerCopy} color="brand" type="single-action-inline" />
   <Banner {...marketBannerCopy} color="grey" type="single-action-inline" />
   <Banner {...marketBannerCopy} color="brand-light" type="single-action-inline" />
 </div>`
 
-const contentCode = `<div className="grid w-full gap-4">
+const contentCode = `${copyCode("payrollBannerCopy", payrollBannerCopy)}<div className="grid w-full gap-4">
   <Banner {...payrollBannerCopy} content="title" type="single-action" />
   <Banner {...payrollBannerCopy} content="title-description" type="single-action" />
 </div>`
 
-const iconsCode = `<div className="grid w-full gap-4">
-  <Banner {...bannerCopy} type="single-action-inline" />
-  <Banner
-    {...bannerCopy}
-    color="grey"
-    icon={
-      <RocketIcon
-        aria-hidden="true"
-        className="ds-banner__icon"
-        strokeWidth="var(--bh-icon-stroke-210)"
-      />
-    }
-    type="single-action-inline"
-  />
-  <Banner
-    {...bannerCopy}
-    color="brand-light"
-    showIcon={false}
-    type="single-action-inline"
-  />
-</div>`
+const customIconCode = `${bannerCopyCode}<Banner
+  {...bannerCopy}
+  icon={
+    <RocketIcon
+      aria-hidden="true"
+      className="ds-banner__icon"
+      strokeWidth="var(--bh-icon-stroke-210)"
+    />
+  }
+  type="single-action-inline"
+/>`
 
-const rtlCode = `<div dir="rtl" className="grid w-full gap-4">
+const withoutIconCode = `${bannerCopyCode}<Banner {...bannerCopy} showIcon={false} type="single-action-inline" />`
+
+const withoutLinkCode = `${bannerCopyCode}<Banner {...bannerCopy} showInlineAction={false} type="slim" />`
+
+const dismissibleCode = `${bannerCopyCode}const [open, setOpen] = React.useState(true)
+
+return open ? (
+  <Banner {...bannerCopy} onClose={() => setOpen(false)} type="single-action" />
+) : (
+  <Button onClick={() => setOpen(true)} size="sm" variant="outline">
+    Show banner
+  </Button>
+)`
+
+const rtlCode = `${copyCode("rtlBannerCopy", rtlBannerCopy)}<div dir="rtl" className="grid w-full gap-4">
   <Banner {...rtlBannerCopy} dir="rtl" type="slim" />
   <Banner
     {...rtlBannerCopy}
@@ -153,6 +169,18 @@ const bannerContents: BannerContent[] = ["title", "title-description"]
     ),
   )}
 </MatrixFrame>`
+
+function DismissibleExample() {
+  const [open, setOpen] = React.useState(true)
+
+  return open ? (
+    <Banner {...bannerCopy} onClose={() => setOpen(false)} type="single-action" />
+  ) : (
+    <Button onClick={() => setOpen(true)} size="sm" variant="outline">
+      Show banner
+    </Button>
+  )
+}
 
 function BannerMatrix({ dir = "ltr" }: { dir?: "ltr" | "rtl" }) {
   const copy = dir === "rtl" ? rtlBannerCopy : bannerCopy
@@ -193,7 +221,7 @@ export default function BannerPage() {
     <ComponentDocPage
       componentId="banner"
       title="Banner"
-      description="Full-bleed announcement surface: slim, inline-action, single-action, and input types across floating and full-width sizes, three brand colors, title and description content, and bilingual RTL layout."
+      description="A strip across the page for announcements and important news."
       base={{
         children: (
           <Banner
@@ -259,8 +287,6 @@ const bannerAlternatives: DocAlternative[] = [
   {
     id: "types",
     title: "Types",
-    description:
-      "Slim keeps a link affordance inline, single-action-inline promotes it to a button, single-action moves the button into a trailing group, and input pairs a field with the action.",
     code: typesCode,
     children: (
       <div className="grid w-full gap-4">
@@ -273,8 +299,6 @@ const bannerAlternatives: DocAlternative[] = [
   {
     id: "sizes",
     title: "Sizes",
-    description:
-      "Floating rounds its corners and picks up the component shadow; full-width squares off so the banner can sit flush against an app frame.",
     code: sizesCode,
     children: (
       <div className="grid w-full gap-4">
@@ -292,8 +316,6 @@ const bannerAlternatives: DocAlternative[] = [
   {
     id: "colors",
     title: "Colors",
-    description:
-      "Brand inverts the content color on a solid brand surface, grey adds a subtle border on a muted surface, and brand-light tints the surface while keeping default content.",
     code: colorsCode,
     children: (
       <div className="grid w-full gap-4">
@@ -310,9 +332,7 @@ const bannerAlternatives: DocAlternative[] = [
   },
   {
     id: "content",
-    title: "Content",
-    description:
-      "Title renders a single message line; title-description splits the message into a semibold title and a regular description joined by a middot separator.",
+    title: "With description",
     code: contentCode,
     children: (
       <div className="grid w-full gap-4">
@@ -329,39 +349,45 @@ const bannerAlternatives: DocAlternative[] = [
   },
   {
     id: "icons",
-    title: "Icons",
-    description:
-      "The leading megaphone is the default, `icon` swaps in any glyph that inherits the banner content color, and `showIcon={false}` removes the slot entirely.",
-    code: iconsCode,
+    title: "Custom icon",
+    code: customIconCode,
     children: (
-      <div className="grid w-full gap-4">
-        <Banner {...bannerCopy} type="single-action-inline" />
-        <Banner
-          {...bannerCopy}
-          color="grey"
-          icon={
-            <RocketIcon
-              aria-hidden="true"
-              className="ds-banner__icon"
-              strokeWidth="var(--bh-icon-stroke-210)"
-            />
-          }
-          type="single-action-inline"
-        />
-        <Banner
-          {...bannerCopy}
-          color="brand-light"
-          showIcon={false}
-          type="single-action-inline"
-        />
-      </div>
+      <Banner
+        {...bannerCopy}
+        icon={
+          <RocketIcon
+            aria-hidden="true"
+            className="ds-banner__icon"
+            strokeWidth="var(--bh-icon-stroke-210)"
+          />
+        }
+        type="single-action-inline"
+      />
     ),
   },
   {
+    id: "without-icon",
+    title: "Without icon",
+    code: withoutIconCode,
+    children: (
+      <Banner {...bannerCopy} showIcon={false} type="single-action-inline" />
+    ),
+  },
+  {
+    id: "without-link",
+    title: "Without link",
+    code: withoutLinkCode,
+    children: <Banner {...bannerCopy} showInlineAction={false} type="slim" />,
+  },
+  {
+    id: "dismissible",
+    title: "Dismissible",
+    code: dismissibleCode,
+    children: <DismissibleExample />,
+  },
+  {
     id: "rtl",
-    title: "RTL",
-    description:
-      "Arabic copy mirrors the icon side, the inline action, the input group, and the dismiss control with no per-locale overrides.",
+    title: "Right to left",
     code: rtlCode,
     children: (
       <div dir="rtl" className="grid w-full gap-4">
