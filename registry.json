@@ -10,8 +10,8 @@
       "description": "Banhaten base utilities, direction hook, and generated token stylesheet required by registry components.",
       "author": "Ahmad Galal",
       "dependencies": [
-        "@fontsource/ibm-plex-sans-arabic@^5.2.9",
         "@fontsource/inter@^5.2.8",
+        "@fontsource/noto-sans-arabic@^5.3.0",
         "class-variance-authority@^0.7.1",
         "clsx@^2.1.1",
         "tailwind-merge@^3.3.1"

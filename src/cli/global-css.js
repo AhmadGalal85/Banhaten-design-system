@@ -3,10 +3,10 @@ const FONT_IMPORTS = [
   '@import "@fontsource/inter/500.css";',
   '@import "@fontsource/inter/600.css";',
   '@import "@fontsource/inter/700.css";',
-  '@import "@fontsource/ibm-plex-sans-arabic/arabic-400.css";',
-  '@import "@fontsource/ibm-plex-sans-arabic/arabic-500.css";',
-  '@import "@fontsource/ibm-plex-sans-arabic/arabic-600.css";',
-  '@import "@fontsource/ibm-plex-sans-arabic/arabic-700.css";',
+  '@import "@fontsource/noto-sans-arabic/arabic-400.css";',
+  '@import "@fontsource/noto-sans-arabic/arabic-500.css";',
+  '@import "@fontsource/noto-sans-arabic/arabic-600.css";',
+  '@import "@fontsource/noto-sans-arabic/arabic-700.css";',
 ]
 const TAILWIND_IMPORT = '@import "tailwindcss";'
 const CSS_START = "/* Banhaten design system tokens:"
@@ -248,10 +248,16 @@ function isManagedFontImport(specifier) {
   if (!specifier) return false
   if (specifier === "@fontsource/inter") return true
   if (specifier === "@fontsource-variable/inter") return true
+  if (specifier === "@fontsource/noto-sans-arabic") return true
+  // The Arabic default before Noto Sans Arabic. Still managed, so an upgrade replaces it.
   if (specifier === "@fontsource/ibm-plex-sans-arabic") return true
 
   for (const weight of ["400", "500", "600", "700"]) {
     if (specifier === `@fontsource/inter/${weight}.css`) return true
+    if (
+      specifier ===
+      `@fontsource/noto-sans-arabic/arabic-${weight}.css`
+    ) return true
     if (
       specifier ===
       `@fontsource/ibm-plex-sans-arabic/arabic-${weight}.css`

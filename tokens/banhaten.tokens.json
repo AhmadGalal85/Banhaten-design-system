@@ -54,7 +54,7 @@
     "fontFamily": "var(--bh-font-family-english), var(--bh-font-family-arabic), var(--bh-font-family-fallback)",
     "fontFamilies": {
       "english": "Inter",
-      "arabic": "\"IBM Plex Sans Arabic\"",
+      "arabic": "\"Noto Sans Arabic\"",
       "fallback": "sans-serif"
     },
     "defaultTheme": "gray",

@@ -9,6 +9,7 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 - Controls share one size scale, matching the Figma library: `sm` 32px, `md` 36px, `lg` 40px, with `xl` 48px and `2xl` 52px for buttons and `xs` 28px for icon buttons. A size name now means the same height on Input, Select, NativeSelect, InputGroup, InputOTP, Autocomplete, Button, Button Group, Toolbar buttons, SkeletonButton and Tabs, so `<Input size="lg" />` lines up with `<Button size="lg" />`. Before, Input `lg` was 36px while Button `lg` was 48px. Defaults keep their height: Input, Select and InputOTP default to `md` (36px), Button stays `default` (40px, now also called `lg`), Button Group defaults to `lg` (40px), and Tabs defaults to `lg` (40px tabs in a 44px list), so `md` and `sm` tab lists are 36 and 32px like the other controls. `density` maps `compact`, `default` and `comfortable` to `sm`, `md` and `lg`. See Migration.
 - The size-named control tokens follow the same scale, for example `--bh-button-xs-height` is now `--bh-button-sm-height` and `--bh-input-comfortable-height` is now `--bh-input-lg-height`. See Migration.
 - `.banhaten/USAGE.md` has two new composition rules. Give every field and button in a row the same `size` or `density`, and use `lg` (40px) for every field and the submit button in standalone forms such as sign in or checkout. Wrap each Sidebar section in `SidebarGroup`, so a labeled section such as "Support" keeps its top spacing.
+- The default Arabic font is Noto Sans Arabic, matching the Figma library; before, it was IBM Plex Sans Arabic. `--bh-font-family-arabic` now holds `"Noto Sans Arabic"`, the base registry item depends on `@fontsource/noto-sans-arabic`, and `banhaten init` writes its 400–700 Arabic imports. See Migration.
 - `Alert` padding is 14px on every side for both layouts, matching the Figma library. Before, compact was 16px and expandable was 20px top and bottom, 16px left and right. Compact alerts are now 52px tall, down from 56px. `--bh-alert-compact-padding`, `--bh-alert-expanded-padding-x` and `--bh-alert-expanded-padding-y` point at `--bh-space-2xl-14`.
 - `Alert` titles are 14px / 20px medium (`body-sm` medium), matching the Figma library, and action links are 14px / 20px medium underlined (`body-sm` underline), so title, description and actions share one text size. Before, titles and actions were 15px / 24px. Descriptions stay 14px / 20px regular.
 
@@ -23,6 +24,7 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 
 ### Migration
 
+- Arabic font: existing projects keep IBM Plex Sans Arabic until they update. Run `banhaten init` again to swap the font imports and install `@fontsource/noto-sans-arabic`, then remove `@fontsource/ibm-plex-sans-arabic` if nothing else uses it. To stay on IBM Plex Sans Arabic, keep its imports and set `--bh-font-family-arabic: "IBM Plex Sans Arabic"` after the Banhaten token block.
 - Size names change on the controls below. The names overlap, so an old `sm` still type-checks but renders at the new `sm` height. Rename every `size` value on these components in one pass, not one name at a time:
 
   | Component | Old → new |

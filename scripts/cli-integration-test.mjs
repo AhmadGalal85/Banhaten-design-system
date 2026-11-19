@@ -71,8 +71,8 @@ export default defineConfig({
 
   assert.match(globalCss, /^@import "tailwindcss";/)
   assert.equal(globalCss.match(/@import "tailwindcss";/g).length, 1)
-  assert.match(globalCss, /@fontsource\/ibm-plex-sans-arabic\/arabic-400\.css/)
-  assert.match(globalCss, /@fontsource\/ibm-plex-sans-arabic\/arabic-700\.css/)
+  assert.match(globalCss, /@fontsource\/noto-sans-arabic\/arabic-400\.css/)
+  assert.match(globalCss, /@fontsource\/noto-sans-arabic\/arabic-700\.css/)
   assert.equal(banhatenConfig.$schema, ".banhaten/schema/config.schema.json")
   assert.equal("style" in banhatenConfig, false)
   assert.equal("tsx" in banhatenConfig, false)
@@ -85,7 +85,7 @@ export default defineConfig({
   assert.match(viteConfig, /plugins: \[react\(\), tailwindcss\(\)\]/)
   assert.equal(packageJson.devDependencies.tailwindcss, "^4.0.0")
   assert.equal(packageJson.devDependencies["@tailwindcss/vite"], "^4.0.0")
-  assert.ok(packageJson.dependencies["@fontsource/ibm-plex-sans-arabic"])
+  assert.ok(packageJson.dependencies["@fontsource/noto-sans-arabic"])
 
   const listJson = JSON.parse((await runCli("list", "--json")).stdout)
   assert.ok(

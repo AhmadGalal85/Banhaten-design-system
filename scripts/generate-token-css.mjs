@@ -116,7 +116,7 @@ function fontDeclarations(tokens) {
     ["--bh-font-family-english", fontFamilies.english ?? "Inter"],
     [
       "--bh-font-family-arabic",
-      fontFamilies.arabic ?? '"IBM Plex Sans Arabic"',
+      fontFamilies.arabic ?? '"Noto Sans Arabic"',
     ],
     ["--bh-font-family-fallback", fontFamilies.fallback ?? "sans-serif"],
     [
