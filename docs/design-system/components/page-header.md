@@ -32,7 +32,7 @@ Generated from `recommendedFor` and `avoidWhen` in the component's registry cont
 <PageHeader
   title="Team members"
   metaInfo="Updated today at 09:30"
-  description="24 people at our studio on Farid Nada Street, Banha."
+  description="24 people in our Banha studio."
   breadcrumbs={[{ label: "Atrib Labs" }, { label: "People" }]}
   actions={[{ label: "Export" }, { label: "Invite people" }]}
   tabs={{ items: ["All", "Design", "Engineering"] }}

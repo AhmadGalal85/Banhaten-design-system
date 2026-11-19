@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test"
 
 const title = "Team members"
 const description =
-  "24 people at our studio on Farid Nada Street, Banha. Invite people or change their roles here."
+  "24 people in our Banha studio. Invite people or change their roles."
 
 test("keeps terminal punctuation at the content end in an RTL Page Header", async ({
   page,
