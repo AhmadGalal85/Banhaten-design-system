@@ -45,6 +45,7 @@ const Kbd = React.forwardRef<HTMLElement, KbdProps>(function Kbd(
 ) {
   return (
     <kbd
+      aria-disabled={disabled || undefined}
       data-disabled={disabled ? "true" : undefined}
       data-slot="kbd"
       dir={dir}
@@ -94,6 +95,7 @@ const Shortcut = React.forwardRef<HTMLElement, ShortcutProps>(function Shortcut(
     <kbd
       aria-label={accessibleLabel}
       className={cn(shortcutVariants(), className)}
+      aria-disabled={disabled || undefined}
       data-disabled={disabled ? "true" : undefined}
       data-platform={resolvedPlatform}
       data-slot="shortcut"
@@ -141,6 +143,7 @@ const KbdShortcut = React.forwardRef<HTMLSpanElement, KbdShortcutProps>(
           "inline-flex shrink-0 items-center gap-[var(--bh-space-xs-4)]",
           className
         )}
+        aria-disabled={disabled || undefined}
         data-disabled={disabled ? "true" : undefined}
         data-platform={resolvedPlatform}
         data-slot="kbd-shortcut"

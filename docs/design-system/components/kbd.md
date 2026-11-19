@@ -55,7 +55,7 @@ Generated from the test suite by `npm run a11y:status`. A check reads Tested onl
 | --- | --- | --- |
 | Automated scan | Passes in CI | axe-core scans the component's playground page on every run in `playground/e2e/component-quality.spec.ts`. |
 | Keyboard | Not tested | No component test presses keys yet. |
-| Roles, names and states | Tested, 3 tests | `playground/e2e/kbd-direction.spec.ts` (1), `playground/src/test/kbd.test.tsx` (2) |
+| Roles, names and states | Tested, 4 tests | `playground/e2e/kbd-direction.spec.ts` (1), `playground/src/test/kbd.test.tsx` (3) |
 | Right to left | Passes in CI | `playground/e2e/component-quality.spec.ts` renders the page right to left at 324px and checks the direction and overflow. Plus `playground/e2e/kbd-direction.spec.ts` (1), `playground/src/test/kbd.test.tsx` (1). |
 | Screen reader | Not tested | No manual pass with NVDA, JAWS or VoiceOver is recorded yet. |
 <!-- accessibility-status:end -->
@@ -107,7 +107,7 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 | `props.dir` | `"ltr" \| "rtl" \| "auto"; default "ltr"; Keeps physical key and modifier order stable inside RTL interfaces. Override only for localized non-shortcut key names.` |
 | `props.keys` | `readonly string[]; default null; Used by KbdShortcut and Shortcut. Use Mod for the platform primary modifier; KbdShortcut separates keys while Shortcut combines them.` |
 | `props.platform` | `"auto" \| "mac" \| "windows" \| "linux"; default "auto"; Resolves Mod to Command on Apple platforms and Control elsewhere.` |
-| `props.disabled` | `boolean; default false; Uses disabled border, surface, content, and shadow tokens for shortcuts inside disabled controls.` |
+| `props.disabled` | `boolean; default false; Uses disabled border, surface, content, and shadow tokens and sets aria-disabled, for shortcuts of unavailable actions.` |
 | `sizes` | `sm`, `md` |
 | `tokens` | `--bh-border-default`, `--bh-border-disabled`, `--bh-content-disabled`, `--bh-content-subtle`, `--bh-font-family`, `--bh-interactive-soft-default`, `--bh-interactive-soft-disabled`, `--bh-radius-md-6`, `--bh-radius-sm-4`, `--bh-space-4xl-20`, `--bh-space-5xl-24`, `--bh-space-6xl-32`, `--bh-space-md-8`, `--bh-space-sm-6`, `--bh-space-xs-4`, `--bh-space-xxs-2`, `--bh-text-body-2xs-medium-font-size`, `--bh-text-body-2xs-medium-font-weight`, `--bh-text-body-2xs-medium-letter-spacing`, `--bh-text-body-2xs-medium-line-height`, `--bh-text-body-xs-medium-font-size`, `--bh-text-body-xs-medium-font-weight`, `--bh-text-body-xs-medium-letter-spacing`, `--bh-text-body-xs-medium-line-height`, `--elevation-button-soft` |
 <!-- registry-contract:end -->

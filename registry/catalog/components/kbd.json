@@ -41,7 +41,7 @@
     "disabled": {
       "type": "boolean",
       "default": false,
-      "description": "Uses disabled border, surface, content, and shadow tokens for shortcuts inside disabled controls."
+      "description": "Uses disabled border, surface, content, and shadow tokens and sets aria-disabled, for shortcuts of unavailable actions."
     }
   },
   "sizes": [

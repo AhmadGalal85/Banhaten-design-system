@@ -65,3 +65,25 @@ it("renders compact shortcuts as one platform-aware chip", () => {
     "Ctrl K"
   )
 })
+
+it("marks disabled keys as inactive for assistive tech", () => {
+  const { container } = render(
+    <>
+      <Kbd disabled>Esc</Kbd>
+      <Shortcut disabled keys={["Mod", "K"]} platform="mac" />
+      <KbdShortcut disabled keys={["Mod", "F"]} platform="mac" />
+      <Kbd>Tab</Kbd>
+    </>
+  )
+
+  expect(screen.getByText("Esc")).toHaveAttribute("aria-disabled", "true")
+  expect(screen.getByLabelText("Command plus K")).toHaveAttribute(
+    "aria-disabled",
+    "true"
+  )
+  expect(
+    screen.getByRole("group", { name: "Command plus F" })
+  ).toHaveAttribute("aria-disabled", "true")
+  expect(screen.getByText("Tab")).not.toHaveAttribute("aria-disabled")
+  expect(container.querySelectorAll('[aria-disabled="true"]')).toHaveLength(5)
+})
