@@ -1,3 +1,5 @@
+import * as React from "react"
+
 import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
 import type { Direction } from "./shared/inspector"
 import { castPortrait } from "../lib/portraits"
@@ -5,7 +7,6 @@ import { Autocomplete } from "@/components/ui/autocomplete"
 import { SelectItemAvatar } from "@/components/ui/select"
 import {
   autocompleteDirections,
-  autocompleteModes,
   autocompleteSizes,
   autocompleteStates,
   autocompleteVariants,
@@ -55,12 +56,12 @@ const peopleOptions = withPortraits([
   },
 ])
 
-// Atrib Labs clients, each with the status of its project.
+// Projects, each with its status.
 const projectOptions = [
-  { value: "tokens", label: "Nile Shipping", addonText: "In review", itemType: "dot" as const },
-  { value: "inputs", label: "Atrib Clinics", addonText: "Ready", itemType: "dot" as const },
-  { value: "tables", label: "Qalyubia Fresh", addonText: "Planned", itemType: "dot" as const },
-  { value: "forms", label: "Moshtohor Farms", addonText: "Discovery", itemType: "dot" as const },
+  { value: "tokens", label: "Website redesign", addonText: "In review", itemType: "dot" as const },
+  { value: "inputs", label: "Clinic booking app", addonText: "Ready", itemType: "dot" as const },
+  { value: "tables", label: "Banha bookshop site", addonText: "Planned", itemType: "dot" as const },
+  { value: "forms", label: "Support chat", addonText: "Discovery", itemType: "dot" as const },
 ]
 
 const rtlPeopleOptions = withPortraits([
@@ -87,19 +88,19 @@ const rtlPeopleOptions = withPortraits([
 const rtlProjectOptions = [
   {
     value: "tokens",
-    label: "النيل للشحن",
+    label: "إعادة تصميم الموقع",
     addonText: "قيد المراجعة",
     itemType: "dot" as const,
   },
   {
     value: "inputs",
-    label: "عيادات أتريب",
+    label: "تطبيق حجز العيادة",
     addonText: "جاهز",
     itemType: "dot" as const,
   },
   {
     value: "tables",
-    label: "قليوبية فريش",
+    label: "موقع مكتبة بنها",
     addonText: "مخطط",
     itemType: "dot" as const,
   },
@@ -125,139 +126,12 @@ export function AutocompleteBase() {
   )
 }`
 
-const modesCode = `{["ltr", "rtl"].map((dir) => (
-  <div key={dir} dir={dir}>
-    {["single", "multiple"].map((mode) => (
-      <Autocomplete
-        key={mode}
-        defaultOpen
-        defaultValue={mode === "multiple" ? ["tokens", "inputs"] : "ahmed"}
-        dir={dir}
-        helperText={
-          mode === "multiple"
-            ? "Search by client name."
-            : "Search by name, team, or keyword."
-        }
-        label={mode === "multiple" ? "Clients" : "Owner"}
-        options={mode === "multiple" ? projectOptions : peopleOptions}
-        placeholder={mode === "multiple" ? "Add clients" : "Search people"}
-        selectionMode={mode}
-        state="filled"
-      />
-    ))}
-  </div>
-))}`
-
-const variantsCode = `<div className="grid gap-4 md:grid-cols-2">
-  <Autocomplete
-    helperText="Search by name, team, or keyword."
-    label="Owner"
-    options={peopleOptions}
-    placeholder="Search people"
-    variant="default"
-  />
-  <Autocomplete
-    helperText="Search by name, team, or keyword."
-    label="Owner"
-    options={peopleOptions}
-    placeholder="Search people"
-    variant="soft"
-  />
-</div>`
-
-const sizesCode = `<div className="grid gap-4 md:grid-cols-2">
-  <Autocomplete
-    label="Owner"
-    options={peopleOptions}
-    placeholder="Search people"
-    size="md"
-  />
-  <Autocomplete
-    label="Owner"
-    options={peopleOptions}
-    placeholder="Search people"
-    size="sm"
-  />
-</div>`
-
-const statesCode = `<div className="grid gap-4 md:grid-cols-2">
-  <Autocomplete label="Owner" options={peopleOptions} state="default" />
-  <Autocomplete
-    defaultValue="ahmed"
-    label="Owner"
-    options={peopleOptions}
-    state="filled"
-  />
-  <Autocomplete
-    errorMessage="Choose an available option."
-    label="Owner"
-    options={peopleOptions}
-    state="error"
-  />
-  <Autocomplete label="Owner" options={peopleOptions} state="disabled" />
-</div>`
-
-const stateMatrixCode = `{["default", "soft"].map((variant) => (
-  <div key={variant}>
-    {["md", "sm"].map((size) => (
-      <div key={size} className="grid gap-3 md:grid-cols-2">
-        {["default", "filled", "error", "disabled"].map((state) => (
-          <Autocomplete
-            key={state}
-            defaultValue={state === "filled" ? "ahmed" : undefined}
-            errorMessage="Choose an available option."
-            helperText="Search by name, team, or keyword."
-            label="Owner"
-            options={peopleOptions}
-            placeholder="Search people"
-            size={size}
-            state={state}
-            variant={variant}
-          />
-        ))}
-      </div>
-    ))}
-  </div>
-))}`
-
-const multipleCode = `<Autocomplete
-  defaultValue={["tokens", "inputs"]}
-  helperText="Selected values render with the Tag component. Backspace removes the last tag."
-  label="Clients"
-  options={projectOptions}
-  placeholder="Add clients"
-  selectionMode="multiple"
-/>`
-
-const emptyCode = `<Autocomplete
-  defaultInputValue="Seif"
-  emptyText="No teammates match that search"
-  helperText='The empty state is announced with role="status".'
-  label="Owner"
-  options={peopleOptions}
-  placeholder="Search people"
-/>`
-
-const rtlCode = `<div dir="rtl" className="grid gap-4">
-  <Autocomplete
-    defaultValue="nora"
-    dir="rtl"
-    helperText="ابحث بالاسم أو الفريق."
-    label="المالك"
-    options={rtlPeopleOptions}
-    placeholder="ابحث عن شخص"
-    state="filled"
-  />
-  <Autocomplete
-    defaultValue={["tokens", "inputs"]}
-    dir="rtl"
-    helperText="ابحث باسم العميل."
-    label="العملاء"
-    options={rtlProjectOptions}
-    placeholder="أضف عملاء"
-    selectionMode="multiple"
-  />
-</div>`
+const projectOptionsSource = `const projectOptions = [
+  { value: "tokens", label: "Website redesign", addonText: "In review", itemType: "dot" },
+  { value: "inputs", label: "Clinic booking app", addonText: "Ready", itemType: "dot" },
+  { value: "tables", label: "Banha bookshop site", addonText: "Planned", itemType: "dot" },
+  { value: "forms", label: "Support chat", addonText: "Discovery", itemType: "dot" },
+]`
 
 export function AutocompletePage({
   direction,
@@ -272,7 +146,7 @@ export function AutocompletePage({
     <ComponentDocPage
       componentId="autocomplete"
       title="Autocomplete"
-      description="Composable combobox field built from Input, Select menu rows, and Tag selections: single and multiple modes, default and soft styles, lg and md sizes, filled, error and disabled states, filtering with an empty state, and RTL layout."
+      description="A text field that suggests matching options as people type."
       tokens={tokens}
       base={{
         children: (
@@ -284,8 +158,6 @@ export function AutocompletePage({
           />
         ),
         code: baseCode,
-        description:
-          "A single-selection combobox with a label, placeholder, and helper text. Everything below adds one axis of variation to this component.",
       }}
       anatomy={{
         description:
@@ -333,6 +205,7 @@ export function AutocompletePage({
   )
 }
 
+/** Used by the "States and styles" matrix. */
 function AutocompletePreview({
   direction,
   mode,
@@ -361,23 +234,23 @@ function AutocompletePreview({
       : peopleOptions
   const label = isRtl
     ? mode === "multiple"
-      ? "العملاء"
+      ? "المشاريع"
       : "المالك"
     : mode === "multiple"
-      ? "Clients"
+      ? "Projects"
       : "Owner"
   const helperText = isRtl
     ? mode === "multiple"
-      ? "ابحث باسم العميل."
+      ? "ابحث باسم المشروع."
       : "ابحث بالاسم أو الفريق."
     : mode === "multiple"
-      ? "Search by client name."
+      ? "Search by project name."
       : "Search by name, team, or keyword."
   const placeholder =
     mode === "multiple"
       ? isRtl
-        ? "أضف عملاء"
-        : "Add clients"
+        ? "أضف مشاريع"
+        : "Add projects"
       : directionConfig.placeholder
   const errorMessage = isRtl
     ? "حدد خيارا متاحا."
@@ -407,101 +280,478 @@ function AutocompletePreview({
   )
 }
 
+/* ------------------------------------------------------------------ */
+/* Live previews that need state                                       */
+/* ------------------------------------------------------------------ */
+
+function ControlledExample() {
+  const [owner, setOwner] = React.useState<string | string[] | undefined>("nora")
+
+  return (
+    <div className="grid w-full max-w-[420px] gap-3">
+      <Autocomplete
+        label="Owner"
+        onValueChange={(value) => setOwner(value)}
+        options={peopleOptions}
+        placeholder="Search people"
+        value={owner}
+      />
+      <p className="text-sm text-[var(--bh-content-subtle)]">
+        Owner: {owner || "none"}
+      </p>
+    </div>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+/* Examples, one per variation                                         */
+/* ------------------------------------------------------------------ */
+
+const sizes = ["sm", "md", "lg"] as const
+
 const autocompleteAlternatives: DocAlternative[] = [
   {
     id: "modes",
-    title: "Modes",
-    description:
-      "Single-value autocomplete and multiple-value autocomplete using the same Input and Select menu anatomy, in both directions with the menu open.",
-    code: modesCode,
+    title: "Selection modes",
+    code: `<div className="grid w-full gap-5 xl:grid-cols-2">
+  <div className="grid min-w-0 content-start gap-5">
+    <Autocomplete
+      defaultOpen
+      defaultValue="ahmed"
+      dir="ltr"
+      helperText="Search by name, team, or keyword."
+      label="Owner"
+      options={peopleOptions}
+      placeholder="Search people"
+      selectionMode="single"
+      state="filled"
+    />
+    <Autocomplete
+      defaultOpen
+      defaultValue={["tokens", "inputs"]}
+      dir="ltr"
+      helperText="Search by project name."
+      label="Projects"
+      options={projectOptions}
+      placeholder="Add projects"
+      selectionMode="multiple"
+      state="filled"
+    />
+  </div>
+  <div dir="rtl" className="grid min-w-0 content-start gap-5">
+    <Autocomplete
+      defaultOpen
+      defaultValue="nora"
+      dir="rtl"
+      helperText="ابحث بالاسم أو الفريق."
+      label="المالك"
+      options={rtlPeopleOptions}
+      placeholder="ابحث عن شخص"
+      selectionMode="single"
+      state="filled"
+    />
+    <Autocomplete
+      defaultOpen
+      defaultValue={["tokens", "inputs"]}
+      dir="rtl"
+      helperText="ابحث باسم المشروع."
+      label="المشاريع"
+      options={rtlProjectOptions}
+      placeholder="أضف مشاريع"
+      selectionMode="multiple"
+      state="filled"
+    />
+  </div>
+</div>`,
     children: (
       <div className="grid w-full gap-5 xl:grid-cols-2">
-        {autocompleteDirections.map((itemDirection) => (
-          <div
-            key={itemDirection.id}
-            className="min-w-0 rounded-md border border-border bg-card p-4"
-            dir={itemDirection.id}
-          >
-            <h3 className="text-sm font-semibold">{itemDirection.label}</h3>
-            <div className="mt-4 grid gap-5">
-              {autocompleteModes.map((mode) => (
-                <AutocompletePreview
-                  key={`${itemDirection.id}-${mode.id}`}
-                  direction={itemDirection.id}
-                  mode={mode.id}
-                  open
-                  state="filled"
-                />
-              ))}
-            </div>
-          </div>
-        ))}
+        <div className="grid min-w-0 content-start gap-5">
+          <Autocomplete
+            defaultOpen
+            defaultValue="ahmed"
+            dir="ltr"
+            helperText="Search by name, team, or keyword."
+            label="Owner"
+            options={peopleOptions}
+            placeholder="Search people"
+            selectionMode="single"
+            state="filled"
+          />
+          <Autocomplete
+            defaultOpen
+            defaultValue={["tokens", "inputs"]}
+            dir="ltr"
+            helperText="Search by project name."
+            label="Projects"
+            options={projectOptions}
+            placeholder="Add projects"
+            selectionMode="multiple"
+            state="filled"
+          />
+        </div>
+        <div dir="rtl" className="grid min-w-0 content-start gap-5">
+          <Autocomplete
+            defaultOpen
+            defaultValue="nora"
+            dir="rtl"
+            helperText="ابحث بالاسم أو الفريق."
+            label="المالك"
+            options={rtlPeopleOptions}
+            placeholder="ابحث عن شخص"
+            selectionMode="single"
+            state="filled"
+          />
+          <Autocomplete
+            defaultOpen
+            defaultValue={["tokens", "inputs"]}
+            dir="rtl"
+            helperText="ابحث باسم المشروع."
+            label="المشاريع"
+            options={rtlProjectOptions}
+            placeholder="أضف مشاريع"
+            selectionMode="multiple"
+            state="filled"
+          />
+        </div>
       </div>
     ),
   },
   {
     id: "variants",
     title: "Variants",
-    description:
-      "Default draws the tokenized input border and component shadow; soft drops the border for a filled surface only.",
-    code: variantsCode,
+    code: `<div className="grid w-full gap-4 md:grid-cols-2">
+  <Autocomplete
+    helperText="Search by name, team, or keyword."
+    label="Owner"
+    options={peopleOptions}
+    placeholder="Search people"
+    variant="default"
+  />
+  <Autocomplete
+    helperText="Search by name, team, or keyword."
+    label="Owner"
+    options={peopleOptions}
+    placeholder="Search people"
+    variant="soft"
+  />
+</div>`,
     children: (
       <div className="grid w-full gap-4 md:grid-cols-2">
-        {autocompleteVariants.map((variant) => (
-          <AutocompletePreview
-            key={variant.id}
-            direction="ltr"
-            mode="single"
-            variant={variant.id}
-          />
-        ))}
+        <Autocomplete
+          helperText="Search by name, team, or keyword."
+          label="Owner"
+          options={peopleOptions}
+          placeholder="Search people"
+          variant="default"
+        />
+        <Autocomplete
+          helperText="Search by name, team, or keyword."
+          label="Owner"
+          options={peopleOptions}
+          placeholder="Search people"
+          variant="soft"
+        />
       </div>
     ),
   },
   {
     id: "sizes",
     title: "Sizes",
-    description:
-      "Large and medium fields. The size also picks the tag size used for multiple selections: md for lg fields, xs for md fields.",
-    code: sizesCode,
+    code: `const sizes = ["sm", "md", "lg"] as const
+
+return (
+  <div className="grid w-full max-w-[420px] gap-4">
+    {sizes.map((size) => (
+      <Autocomplete
+        key={size}
+        label={\`Owner (\${size})\`}
+        options={peopleOptions}
+        placeholder="Search people"
+        size={size}
+      />
+    ))}
+  </div>
+)`,
     children: (
-      <div className="grid w-full gap-4 md:grid-cols-2">
-        {autocompleteSizes.map((size) => (
-          <AutocompletePreview
-            key={size.id}
-            direction="ltr"
-            mode="single"
-            size={size.id}
+      <div className="grid w-full max-w-[420px] gap-4">
+        {sizes.map((size) => (
+          <Autocomplete
+            key={size}
+            label={`Owner (${size})`}
+            options={peopleOptions}
+            placeholder="Search people"
+            size={size}
           />
         ))}
       </div>
     ),
   },
   {
-    id: "states",
-    title: "States",
-    description:
-      "Default, filled, error, and disabled. Error swaps the border token and the helper text for the error message; disabled blocks the menu from opening.",
-    code: statesCode,
+    id: "default-value",
+    title: "Default value",
+    code: `<div className="grid w-full max-w-[420px]">
+  <Autocomplete
+    defaultValue="ahmed"
+    label="Owner"
+    options={peopleOptions}
+    placeholder="Search people"
+  />
+</div>`,
     children: (
-      <div className="grid w-full gap-4 md:grid-cols-2">
-        {autocompleteStates.map((state) => (
-          <AutocompletePreview
-            key={state.id}
-            direction="ltr"
-            mode="single"
-            state={state.id}
-          />
-        ))}
+      <div className="grid w-full max-w-[420px]">
+        <Autocomplete
+          defaultValue="ahmed"
+          label="Owner"
+          options={peopleOptions}
+          placeholder="Search people"
+        />
+      </div>
+    ),
+  },
+  {
+    id: "disabled",
+    title: "Disabled",
+    code: `<div className="grid w-full max-w-[420px]">
+  <Autocomplete
+    disabled
+    helperText="Only admins can change the owner."
+    label="Owner"
+    options={peopleOptions}
+    placeholder="Search people"
+  />
+</div>`,
+    children: (
+      <div className="grid w-full max-w-[420px]">
+        <Autocomplete
+          disabled
+          helperText="Only admins can change the owner."
+          label="Owner"
+          options={peopleOptions}
+          placeholder="Search people"
+        />
+      </div>
+    ),
+  },
+  {
+    id: "invalid",
+    title: "Invalid",
+    code: `<div className="grid w-full max-w-[420px]">
+  <Autocomplete
+    errorMessage="Choose an owner for this project."
+    label="Owner"
+    options={peopleOptions}
+    placeholder="Search people"
+    state="error"
+  />
+</div>`,
+    children: (
+      <div className="grid w-full max-w-[420px]">
+        <Autocomplete
+          errorMessage="Choose an owner for this project."
+          label="Owner"
+          options={peopleOptions}
+          placeholder="Search people"
+          state="error"
+        />
+      </div>
+    ),
+  },
+  {
+    id: "required",
+    title: "Required",
+    code: `<div className="grid w-full max-w-[420px]">
+  <Autocomplete
+    isRequired
+    label="Owner"
+    options={peopleOptions}
+    placeholder="Search people"
+  />
+</div>`,
+    children: (
+      <div className="grid w-full max-w-[420px]">
+        <Autocomplete
+          isRequired
+          label="Owner"
+          options={peopleOptions}
+          placeholder="Search people"
+        />
+      </div>
+    ),
+  },
+  {
+    id: "multiple",
+    title: "Multiple selection",
+    code: `${projectOptionsSource}
+
+<div className="grid w-full max-w-[420px]">
+  <Autocomplete
+    defaultValue={["tokens", "inputs"]}
+    helperText="Press Backspace to remove the last project."
+    label="Projects"
+    options={projectOptions}
+    placeholder="Add projects"
+    selectionMode="multiple"
+  />
+</div>`,
+    children: (
+      <div className="grid w-full max-w-[420px]">
+        <Autocomplete
+          defaultValue={["tokens", "inputs"]}
+          helperText="Press Backspace to remove the last project."
+          label="Projects"
+          options={projectOptions}
+          placeholder="Add projects"
+          selectionMode="multiple"
+        />
+      </div>
+    ),
+  },
+  {
+    id: "keywords",
+    title: "Search by keyword",
+    code: `const peopleOptions = [
+  { value: "ahmed", label: "Ahmed Galal", addonText: "Design system", itemType: "avatar", keywords: ["tokens", "foundations"] },
+  { value: "nora", label: "Laila Mansour", addonText: "People & HR", itemType: "avatar", keywords: ["leave", "payroll"] },
+  { value: "layla", label: "Farida Mostafa", addonText: "Support", itemType: "avatar", keywords: ["tickets", "customers"] },
+]
+
+<div className="grid w-full max-w-[420px]">
+  <Autocomplete
+    defaultInputValue="payroll"
+    helperText="Try payroll, tickets or tokens."
+    label="Owner"
+    options={peopleOptions}
+    placeholder="Search people"
+  />
+</div>`,
+    children: (
+      <div className="grid w-full max-w-[420px]">
+        <Autocomplete
+          defaultInputValue="payroll"
+          helperText="Try payroll, tickets or tokens."
+          label="Owner"
+          options={peopleOptions}
+          placeholder="Search people"
+        />
+      </div>
+    ),
+  },
+  {
+    id: "empty",
+    title: "Empty state",
+    code: `<div className="grid w-full max-w-[420px]">
+  <Autocomplete
+    defaultInputValue="Seif"
+    emptyText="No teammates match that search"
+    helperText="Search by name or team."
+    label="Owner"
+    options={peopleOptions}
+    placeholder="Search people"
+  />
+</div>`,
+    children: (
+      <div className="grid w-full max-w-[420px]">
+        <Autocomplete
+          defaultInputValue="Seif"
+          emptyText="No teammates match that search"
+          helperText="Search by name or team."
+          label="Owner"
+          options={peopleOptions}
+          placeholder="Search people"
+        />
+      </div>
+    ),
+  },
+  {
+    id: "controlled",
+    title: "Controlled",
+    code: `const [owner, setOwner] = React.useState<string | string[] | undefined>("nora")
+
+return (
+  <div className="grid w-full max-w-[420px] gap-3">
+    <Autocomplete
+      label="Owner"
+      onValueChange={(value) => setOwner(value)}
+      options={peopleOptions}
+      placeholder="Search people"
+      value={owner}
+    />
+    <p className="text-sm text-[var(--bh-content-subtle)]">
+      Owner: {owner || "none"}
+    </p>
+  </div>
+)`,
+    children: <ControlledExample />,
+  },
+  {
+    id: "rtl",
+    title: "Right to left",
+    code: `<div dir="rtl" className="grid w-full max-w-[420px] gap-4">
+  <Autocomplete
+    defaultValue="nora"
+    dir="rtl"
+    helperText="ابحث بالاسم أو الفريق."
+    label="المالك"
+    options={rtlPeopleOptions}
+    placeholder="ابحث عن شخص"
+  />
+  <Autocomplete
+    defaultValue={["tokens", "inputs"]}
+    dir="rtl"
+    helperText="ابحث باسم المشروع."
+    label="المشاريع"
+    options={rtlProjectOptions}
+    placeholder="أضف مشاريع"
+    selectionMode="multiple"
+  />
+</div>`,
+    children: (
+      <div dir="rtl" className="grid w-full max-w-[420px] gap-4">
+        <Autocomplete
+          defaultValue="nora"
+          dir="rtl"
+          helperText="ابحث بالاسم أو الفريق."
+          label="المالك"
+          options={rtlPeopleOptions}
+          placeholder="ابحث عن شخص"
+        />
+        <Autocomplete
+          defaultValue={["tokens", "inputs"]}
+          dir="rtl"
+          helperText="ابحث باسم المشروع."
+          label="المشاريع"
+          options={rtlProjectOptions}
+          placeholder="أضف مشاريع"
+          selectionMode="multiple"
+        />
       </div>
     ),
   },
   {
     id: "state-matrix",
     title: "States and styles",
-    description:
-      "Default and soft fields across sizes and visual states, with menu rows supplied by the Select component.",
-    code: stateMatrixCode,
+    code: `{["default", "soft"].map((variant) => (
+  <div key={variant}>
+    {["md", "sm"].map((size) => (
+      <div key={size} className="grid gap-3 md:grid-cols-2">
+        {["default", "filled", "error", "disabled"].map((state) => (
+          <Autocomplete
+            key={state}
+            defaultValue={state === "filled" ? "ahmed" : undefined}
+            errorMessage="Choose an available option."
+            helperText="Search by name, team, or keyword."
+            label="Owner"
+            options={peopleOptions}
+            placeholder="Search people"
+            size={size}
+            state={state}
+            variant={variant}
+          />
+        ))}
+      </div>
+    ))}
+  </div>
+))}`,
     children: (
       <div className="grid w-full gap-5 xl:grid-cols-2">
         {autocompleteVariants.map((variant) => (
@@ -536,61 +786,6 @@ const autocompleteAlternatives: DocAlternative[] = [
             </div>
           </div>
         ))}
-      </div>
-    ),
-  },
-  {
-    id: "multiple",
-    title: "Multiple selection",
-    description:
-      "Selected values render as Tags above the field, each with its own remove control; Backspace on an empty query removes the last one.",
-    code: multipleCode,
-    children: (
-      <div className="grid w-full max-w-[420px]">
-        <Autocomplete
-          defaultValue={["tokens", "inputs"]}
-          helperText="Selected values render with the Tag component. Backspace removes the last tag."
-          label="Clients"
-          options={projectOptions}
-          placeholder="Add clients"
-          selectionMode="multiple"
-        />
-      </div>
-    ),
-  },
-  {
-    id: "empty",
-    title: "Filtering and empty state",
-    description:
-      "Filtering matches the label, the value, and any keywords on the option. When nothing matches, the menu renders the empty message as a live status.",
-    code: emptyCode,
-    children: (
-      <div className="grid w-full max-w-[420px]">
-        <Autocomplete
-          defaultInputValue="Seif"
-          emptyText="No teammates match that search"
-          helperText='The empty state is announced with role="status".'
-          label="Owner"
-          options={peopleOptions}
-          placeholder="Search people"
-        />
-      </div>
-    ),
-  },
-  {
-    id: "rtl",
-    title: "RTL",
-    description:
-      "Arabic content mirrors the search icon, the tag row, and the selected check inside the menu without any per-locale overrides.",
-    code: rtlCode,
-    children: (
-      <div dir="rtl" className="grid w-full gap-4">
-        <AutocompletePreview
-          direction="rtl"
-          mode="single"
-          state="filled"
-        />
-        <AutocompletePreview direction="rtl" mode="multiple" />
       </div>
     ),
   },
