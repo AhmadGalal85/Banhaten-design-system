@@ -7,7 +7,7 @@ const avatarUrl = new URL("../assets/avatars/avatar-01.jpg", import.meta.url).hr
 export function TagDemo() {
   return (
     <div className="flex flex-wrap items-center gap-[var(--bh-space-md-8)]">
-      <Tag>Banha</Tag>
+      <Tag>Design</Tag>
       <Tag state="active">Active</Tag>
       <Tag state="disabled">Disabled</Tag>
       <Tag closeLabel="Remove tag" showCloseButton>Hybrid</Tag>
@@ -29,7 +29,7 @@ export function TagDemo() {
         Add
       </Tag>
       <Tag closeLabel={"إزالة وسم"} dir="rtl" showCloseButton>
-        بنها
+        تصميم
       </Tag>
     </div>
   )

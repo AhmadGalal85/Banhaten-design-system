@@ -37,7 +37,7 @@ Generated from `recommendedFor` and `avoidWhen` in the component's registry cont
   showCloseButton={false}
   dir="ltr"
 >
-  Banha
+  Design
 </Tag>
 ```
 
