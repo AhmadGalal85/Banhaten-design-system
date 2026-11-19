@@ -20,25 +20,7 @@ import {
   CommandItem,
   CommandList,
   CommandSeparator,
-  CommandShortcut,
 } from "@/components/ui/command"
-
-const footerCode = `import { ArrowUpDownIcon, CornerDownLeftIcon } from "lucide-react"
-
-<Command>
-  <CommandInput shortcut="⌘K" />
-  <CommandList>
-    <CommandEmpty>No results found.</CommandEmpty>
-    <CommandGroup heading="Pages">
-      <CommandItem value="atrib-clinics-app">Atrib Clinics app</CommandItem>
-      <CommandItem value="october-payroll">October payroll</CommandItem>
-    </CommandGroup>
-  </CommandList>
-  <CommandFooter>
-    <CommandFooterHint icon={<ArrowUpDownIcon />}>Navigate</CommandFooterHint>
-    <CommandFooterHint icon={<CornerDownLeftIcon />}>Open</CommandFooterHint>
-  </CommandFooter>
-</Command>`
 
 const baseCode = `import {
   Command,
@@ -56,7 +38,7 @@ export function CommandBase() {
       <CommandList>
         <CommandEmpty>No results found.</CommandEmpty>
         <CommandGroup heading="Pages">
-          <CommandItem value="atrib-clinics-app">Atrib Clinics app</CommandItem>
+          <CommandItem value="atrib-clinics-app">Clinic booking app</CommandItem>
           <CommandItem value="october-payroll">October payroll</CommandItem>
           <CommandItem value="settings">Settings</CommandItem>
         </CommandGroup>
@@ -70,54 +52,41 @@ const groupsCode = `<Command>
   <CommandList>
     <CommandEmpty>No results found.</CommandEmpty>
     <CommandGroup heading="Pages">
-      <CommandItem value="atrib-clinics-app">
-        Atrib Clinics app
-        <CommandShortcut>⌘P</CommandShortcut>
-      </CommandItem>
-      <CommandItem value="october-payroll">
-        October payroll
-        <CommandShortcut>⌘D</CommandShortcut>
-      </CommandItem>
+      <CommandItem value="atrib-clinics-app">Clinic booking app</CommandItem>
+      <CommandItem value="october-payroll">October payroll</CommandItem>
     </CommandGroup>
     <CommandSeparator />
     <CommandGroup heading="Actions">
-      <CommandItem value="invite">
-        Invite member
-        <CommandShortcut>⌘I</CommandShortcut>
-      </CommandItem>
+      <CommandItem value="invite">Invite member</CommandItem>
       <CommandItem value="settings">Settings</CommandItem>
     </CommandGroup>
   </CommandList>
 </Command>`
 
-const iconsCode = `import { CalendarIcon, FileTextIcon, SettingsIcon, UserIcon } from "lucide-react"
+const shortcutsCode = `<Command>
+  <CommandInput />
+  <CommandList>
+    <CommandEmpty>No results found.</CommandEmpty>
+    <CommandGroup heading="Actions">
+      <CommandItem shortcut="⌘N" value="new-invoice">New invoice</CommandItem>
+      <CommandItem shortcut="⌘I" value="invite">Invite member</CommandItem>
+      <CommandItem shortcut="⌘," value="settings">Settings</CommandItem>
+    </CommandGroup>
+  </CommandList>
+</Command>`
+
+const iconsCode = `import { CalendarIcon, SettingsIcon, UsersIcon } from "lucide-react"
 
 <Command>
   <CommandInput />
   <CommandList>
     <CommandEmpty>No results found.</CommandEmpty>
-    <CommandGroup heading="Pages">
-      <CommandItem
-        description="People & HR lead"
-        icon={<UserIcon />}
-        shortcut="⌘P"
-        value="laila-mansour"
-      >
-        Laila Mansour
-      </CommandItem>
-      <CommandItem
-        description="Leave, payroll, and office hours"
-        icon={<FileTextIcon />}
-        shortcut="⌘D"
-        value="atrib-labs-handbook"
-      >
-        Atrib Labs handbook
-      </CommandItem>
-    </CommandGroup>
-    <CommandSeparator />
     <CommandGroup heading="Actions">
       <CommandItem icon={<CalendarIcon />} value="request-leave">
         Request leave
+      </CommandItem>
+      <CommandItem icon={<UsersIcon />} value="atrib-labs-team">
+        Team members
       </CommandItem>
       <CommandItem icon={<SettingsIcon />} value="settings">
         Settings
@@ -126,12 +95,41 @@ const iconsCode = `import { CalendarIcon, FileTextIcon, SettingsIcon, UserIcon }
   </CommandList>
 </Command>`
 
-const statesCode = `<Command defaultValue="october-payroll">
+const descriptionsCode = `<Command>
   <CommandInput />
   <CommandList>
     <CommandEmpty>No results found.</CommandEmpty>
     <CommandGroup heading="Pages">
-      <CommandItem value="atrib-clinics-app">Atrib Clinics app</CommandItem>
+      <CommandItem description="People & HR lead" value="laila-mansour">
+        Laila Mansour
+      </CommandItem>
+      <CommandItem
+        description="Leave, payroll, and office hours"
+        value="atrib-labs-handbook"
+      >
+        Team handbook
+      </CommandItem>
+    </CommandGroup>
+  </CommandList>
+</Command>`
+
+const selectedCode = `<Command defaultValue="october-payroll">
+  <CommandInput />
+  <CommandList>
+    <CommandEmpty>No results found.</CommandEmpty>
+    <CommandGroup heading="Pages">
+      <CommandItem value="atrib-clinics-app">Clinic booking app</CommandItem>
+      <CommandItem value="october-payroll">October payroll</CommandItem>
+      <CommandItem value="settings">Settings</CommandItem>
+    </CommandGroup>
+  </CommandList>
+</Command>`
+
+const disabledCode = `<Command>
+  <CommandInput />
+  <CommandList>
+    <CommandEmpty>No results found.</CommandEmpty>
+    <CommandGroup heading="Payroll">
       <CommandItem value="october-payroll">October payroll</CommandItem>
       <CommandItem disabled value="run-payroll">
         Run payroll (HR only)
@@ -140,69 +138,60 @@ const statesCode = `<Command defaultValue="october-payroll">
   </CommandList>
 </Command>`
 
-const emptyCode = `import * as React from "react"
+const emptyCode = `const [search, setSearch] = React.useState("pizza order")
 
-import {
-  Command,
-  CommandEmpty,
-  CommandGroup,
-  CommandInput,
-  CommandItem,
-  CommandList,
-} from "@/components/ui/command"
+return (
+  <Command>
+    <CommandInput onValueChange={setSearch} value={search} />
+    <CommandList>
+      <CommandEmpty
+        description="Try using different keywords"
+        icon
+        title="No results found"
+      />
+      <CommandGroup heading="Pages">
+        <CommandItem value="atrib-clinics-app">Clinic booking app</CommandItem>
+        <CommandItem value="october-payroll">October payroll</CommandItem>
+      </CommandGroup>
+    </CommandList>
+  </Command>
+)`
 
-export function CommandEmptyExample() {
-  const [search, setSearch] = React.useState("fiteer order")
+const footerCode = `import { ArrowUpDownIcon, CornerDownLeftIcon } from "lucide-react"
 
-  return (
-    <Command>
-      <CommandInput onValueChange={setSearch} value={search} />
-      <CommandList>
-        <CommandEmpty
-          description="Try using different keywords"
-          icon
-          title="No results found"
-        />
-        <CommandGroup heading="Pages">
-          <CommandItem value="atrib-clinics-app">Atrib Clinics app</CommandItem>
-          <CommandItem value="october-payroll">October payroll</CommandItem>
-        </CommandGroup>
-      </CommandList>
-    </Command>
-  )
-}`
+<Command>
+  <CommandInput shortcut="⌘K" />
+  <CommandList>
+    <CommandEmpty>No results found.</CommandEmpty>
+    <CommandGroup heading="Pages">
+      <CommandItem value="atrib-clinics-app">Clinic booking app</CommandItem>
+      <CommandItem value="october-payroll">October payroll</CommandItem>
+    </CommandGroup>
+  </CommandList>
+  <CommandFooter>
+    <CommandFooterHint icon={<ArrowUpDownIcon />}>Navigate</CommandFooterHint>
+    <CommandFooterHint icon={<CornerDownLeftIcon />}>Open</CommandFooterHint>
+  </CommandFooter>
+</Command>`
 
-const keywordsCode = `import * as React from "react"
+const keywordsCode = `const [search, setSearch] = React.useState("prefs")
 
-import {
-  Command,
-  CommandEmpty,
-  CommandGroup,
-  CommandInput,
-  CommandItem,
-  CommandList,
-} from "@/components/ui/command"
-
-export function CommandKeywordsExample() {
-  const [search, setSearch] = React.useState("prefs")
-
-  return (
-    <Command>
-      <CommandInput onValueChange={setSearch} value={search} />
-      <CommandList>
-        <CommandEmpty>No results found.</CommandEmpty>
-        <CommandGroup heading="Actions">
-          <CommandItem keywords={["prefs", "preferences", "config"]} value="settings">
-            Settings
-          </CommandItem>
-          <CommandItem keywords={["people", "teammates"]} value="atrib-labs-team">
-            Atrib Labs team
-          </CommandItem>
-        </CommandGroup>
-      </CommandList>
-    </Command>
-  )
-}`
+return (
+  <Command>
+    <CommandInput onValueChange={setSearch} value={search} />
+    <CommandList>
+      <CommandEmpty>No results found.</CommandEmpty>
+      <CommandGroup heading="Actions">
+        <CommandItem keywords={["prefs", "preferences", "config"]} value="settings">
+          Settings
+        </CommandItem>
+        <CommandItem keywords={["people", "teammates"]} value="atrib-labs-team">
+          Team members
+        </CommandItem>
+      </CommandGroup>
+    </CommandList>
+  </Command>
+)`
 
 const rtlCode = `<div dir="rtl">
   <Command dir="rtl" label="لوحة الأوامر">
@@ -214,13 +203,13 @@ const rtlCode = `<div dir="rtl">
           ليلى منصور
         </CommandItem>
         <CommandItem icon={<FileTextIcon />} shortcut="⌘D" value="docs-ar">
-          دليل أتريب لابز
+          دليل الفريق
         </CommandItem>
       </CommandGroup>
       <CommandSeparator />
       <CommandGroup heading="الإجراءات">
         <CommandItem icon={<UsersIcon />} value="members-ar">
-          فريق أتريب لابز
+          أعضاء الفريق
         </CommandItem>
         <CommandItem icon={<SettingsIcon />} value="settings-ar">
           الإعدادات
@@ -235,7 +224,7 @@ export function CommandPage() {
     <ComponentDocPage
       componentId="command"
       title="Command"
-      description="cmdk-backed command menu: search filtering, grouped results, separators, shortcut slots, keyword aliases, selected and disabled rows, the empty state, and bilingual RTL layout."
+      description="A searchable list of commands people can run from the keyboard."
       base={{
         children: (
           <Command>
@@ -243,7 +232,7 @@ export function CommandPage() {
             <CommandList>
               <CommandEmpty>No results found.</CommandEmpty>
               <CommandGroup heading="Pages">
-                <CommandItem value="atrib-clinics-app">Atrib Clinics app</CommandItem>
+                <CommandItem value="atrib-clinics-app">Clinic booking app</CommandItem>
                 <CommandItem value="october-payroll">October payroll</CommandItem>
                 <CommandItem value="settings">Settings</CommandItem>
               </CommandGroup>
@@ -315,181 +304,12 @@ export function CommandPage() {
   )
 }
 
-const commandAlternatives: DocAlternative[] = [
-  {
-    id: "groups",
-    title: "Groups, separators, and shortcuts",
-    description:
-      "Group headings label sections, CommandSeparator divides them, and CommandShortcut pins the key hint to the inline-end edge.",
-    code: groupsCode,
-    children: (
-      <Command>
-        <CommandInput />
-        <CommandList>
-          <CommandEmpty>No results found.</CommandEmpty>
-          <CommandGroup heading="Pages">
-            <CommandItem value="atrib-clinics-app">
-              Atrib Clinics app
-              <CommandShortcut>⌘P</CommandShortcut>
-            </CommandItem>
-            <CommandItem value="october-payroll">
-              October payroll
-              <CommandShortcut>⌘D</CommandShortcut>
-            </CommandItem>
-          </CommandGroup>
-          <CommandSeparator />
-          <CommandGroup heading="Actions">
-            <CommandItem value="invite">
-              Invite member
-              <CommandShortcut>⌘I</CommandShortcut>
-            </CommandItem>
-            <CommandItem value="settings">Settings</CommandItem>
-          </CommandGroup>
-        </CommandList>
-      </Command>
-    ),
-  },
-  {
-    id: "icons",
-    title: "Icon tiles and descriptions",
-    description:
-      "`icon` puts the glyph in a 32px soft tile, `description` adds a second line under the title, and `shortcut` pins a key chip to the inline-end edge.",
-    code: iconsCode,
-    children: (
-      <Command>
-        <CommandInput />
-        <CommandList>
-          <CommandEmpty>No results found.</CommandEmpty>
-          <CommandGroup heading="Pages">
-            <CommandItem
-              description="People & HR lead"
-              icon={<UserIcon />}
-              shortcut="⌘P"
-              value="laila-mansour"
-            >
-              Laila Mansour
-            </CommandItem>
-            <CommandItem
-              description="Leave, payroll, and office hours"
-              icon={<FileTextIcon />}
-              shortcut="⌘D"
-              value="atrib-labs-handbook"
-            >
-              Atrib Labs handbook
-            </CommandItem>
-          </CommandGroup>
-          <CommandSeparator />
-          <CommandGroup heading="Actions">
-            <CommandItem icon={<CalendarIcon />} value="request-leave">
-              Request leave
-            </CommandItem>
-            <CommandItem icon={<SettingsIcon />} value="settings">
-              Settings
-            </CommandItem>
-          </CommandGroup>
-        </CommandList>
-      </Command>
-    ),
-  },
-  {
-    id: "states",
-    title: "Selected and disabled rows",
-    description:
-      "`defaultValue` pre-selects a row so the highlight is visible without keyboard input, and `disabled` rows drop to the disabled content token and stop receiving pointer events.",
-    code: statesCode,
-    children: (
-      <Command defaultValue="october-payroll">
-        <CommandInput />
-        <CommandList>
-          <CommandEmpty>No results found.</CommandEmpty>
-          <CommandGroup heading="Pages">
-            <CommandItem value="atrib-clinics-app">Atrib Clinics app</CommandItem>
-            <CommandItem value="october-payroll">October payroll</CommandItem>
-            <CommandItem disabled value="run-payroll">
-              Run payroll (HR only)
-            </CommandItem>
-          </CommandGroup>
-        </CommandList>
-      </Command>
-    ),
-  },
-  {
-    id: "empty",
-    title: "Empty state",
-    description:
-      "When the query matches nothing, CommandEmpty takes over the list area with the Figma empty section: 80/20 padding around a centered column. `icon` (`true` for the search glyph) adds a 40px round tile, `title` a body-lg medium headline, and `description` a subtle line; plain children still render as before. The search here is held at a term no row matches.",
-    code: emptyCode,
-    children: <CommandEmptyExample />,
-  },
-  {
-    id: "footer",
-    title: "Footer hints",
-    description:
-      "CommandFooter is the Figma CommandBar footer: a 48px bar with 12 padding and a border-subtle top rule drawn inside, so it adds no height. Each CommandFooterHint pairs a 16px muted glyph with a body-sm subtle label, 16 apart; pass a Kbd as `icon` for key chips instead.",
-    code: footerCode,
-    children: (
-      <Command>
-        <CommandInput shortcut="⌘K" />
-        <CommandList>
-          <CommandEmpty>No results found.</CommandEmpty>
-          <CommandGroup heading="Pages">
-            <CommandItem value="atrib-clinics-app">Atrib Clinics app</CommandItem>
-            <CommandItem value="october-payroll">October payroll</CommandItem>
-          </CommandGroup>
-        </CommandList>
-        <CommandFooter>
-          <CommandFooterHint icon={<ArrowUpDownIcon />}>Navigate</CommandFooterHint>
-          <CommandFooterHint icon={<CornerDownLeftIcon />}>Open</CommandFooterHint>
-        </CommandFooter>
-      </Command>
-    ),
-  },
-  {
-    id: "keywords",
-    title: "Keyword aliases",
-    description:
-      "`keywords` widens what a row matches without changing its label, so \"prefs\" still finds Settings.",
-    code: keywordsCode,
-    children: <CommandKeywordsExample />,
-  },
-  {
-    id: "rtl",
-    title: "RTL",
-    description:
-      "Arabic content mirrors the search icon, row padding, and the shortcut slot — the shortcut uses `ms-auto`, so it moves to the left edge without any per-locale override.",
-    code: rtlCode,
-    children: (
-      <div dir="rtl">
-        <Command dir="rtl" label="لوحة الأوامر">
-          <CommandInput placeholder="ابحث أو اكتب أمرًا" />
-          <CommandList>
-            <CommandEmpty>لا توجد نتائج.</CommandEmpty>
-            <CommandGroup heading="الصفحات">
-              <CommandItem icon={<UserIcon />} shortcut="⌘P" value="profile-ar">
-                ليلى منصور
-              </CommandItem>
-              <CommandItem icon={<FileTextIcon />} shortcut="⌘D" value="docs-ar">
-                دليل أتريب لابز
-              </CommandItem>
-            </CommandGroup>
-            <CommandSeparator />
-            <CommandGroup heading="الإجراءات">
-              <CommandItem icon={<UsersIcon />} value="members-ar">
-                فريق أتريب لابز
-              </CommandItem>
-              <CommandItem icon={<SettingsIcon />} value="settings-ar">
-                الإعدادات
-              </CommandItem>
-            </CommandGroup>
-          </CommandList>
-        </Command>
-      </div>
-    ),
-  },
-]
+/* ------------------------------------------------------------------ */
+/* Live previews that need state                                       */
+/* ------------------------------------------------------------------ */
 
 function CommandEmptyExample() {
-  const [search, setSearch] = React.useState("fiteer order")
+  const [search, setSearch] = React.useState("pizza order")
 
   return (
     <Command>
@@ -501,7 +321,7 @@ function CommandEmptyExample() {
           title="No results found"
         />
         <CommandGroup heading="Pages">
-          <CommandItem value="atrib-clinics-app">Atrib Clinics app</CommandItem>
+          <CommandItem value="atrib-clinics-app">Clinic booking app</CommandItem>
           <CommandItem value="october-payroll">October payroll</CommandItem>
         </CommandGroup>
       </CommandList>
@@ -518,17 +338,211 @@ function CommandKeywordsExample() {
       <CommandList>
         <CommandEmpty>No results found.</CommandEmpty>
         <CommandGroup heading="Actions">
-          <CommandItem
-            keywords={["prefs", "preferences", "config"]}
-            value="settings"
-          >
+          <CommandItem keywords={["prefs", "preferences", "config"]} value="settings">
             Settings
           </CommandItem>
           <CommandItem keywords={["people", "teammates"]} value="atrib-labs-team">
-            Atrib Labs team
+            Team members
           </CommandItem>
         </CommandGroup>
       </CommandList>
     </Command>
   )
 }
+
+/* ------------------------------------------------------------------ */
+/* Examples, one per variation                                         */
+/* ------------------------------------------------------------------ */
+
+const commandAlternatives: DocAlternative[] = [
+  {
+    id: "groups",
+    title: "Groups",
+    code: groupsCode,
+    children: (
+      <Command>
+        <CommandInput />
+        <CommandList>
+          <CommandEmpty>No results found.</CommandEmpty>
+          <CommandGroup heading="Pages">
+            <CommandItem value="atrib-clinics-app">Clinic booking app</CommandItem>
+            <CommandItem value="october-payroll">October payroll</CommandItem>
+          </CommandGroup>
+          <CommandSeparator />
+          <CommandGroup heading="Actions">
+            <CommandItem value="invite">Invite member</CommandItem>
+            <CommandItem value="settings">Settings</CommandItem>
+          </CommandGroup>
+        </CommandList>
+      </Command>
+    ),
+  },
+  {
+    id: "shortcuts",
+    title: "Shortcuts",
+    code: shortcutsCode,
+    children: (
+      <Command>
+        <CommandInput />
+        <CommandList>
+          <CommandEmpty>No results found.</CommandEmpty>
+          <CommandGroup heading="Actions">
+            <CommandItem shortcut="⌘N" value="new-invoice">New invoice</CommandItem>
+            <CommandItem shortcut="⌘I" value="invite">Invite member</CommandItem>
+            <CommandItem shortcut="⌘," value="settings">Settings</CommandItem>
+          </CommandGroup>
+        </CommandList>
+      </Command>
+    ),
+  },
+  {
+    id: "icons",
+    title: "With icons",
+    code: iconsCode,
+    children: (
+      <Command>
+        <CommandInput />
+        <CommandList>
+          <CommandEmpty>No results found.</CommandEmpty>
+          <CommandGroup heading="Actions">
+            <CommandItem icon={<CalendarIcon />} value="request-leave">
+              Request leave
+            </CommandItem>
+            <CommandItem icon={<UsersIcon />} value="atrib-labs-team">
+              Team members
+            </CommandItem>
+            <CommandItem icon={<SettingsIcon />} value="settings">
+              Settings
+            </CommandItem>
+          </CommandGroup>
+        </CommandList>
+      </Command>
+    ),
+  },
+  {
+    id: "descriptions",
+    title: "With description",
+    code: descriptionsCode,
+    children: (
+      <Command>
+        <CommandInput />
+        <CommandList>
+          <CommandEmpty>No results found.</CommandEmpty>
+          <CommandGroup heading="Pages">
+            <CommandItem description="People & HR lead" value="laila-mansour">
+              Laila Mansour
+            </CommandItem>
+            <CommandItem
+              description="Leave, payroll, and office hours"
+              value="atrib-labs-handbook"
+            >
+              Team handbook
+            </CommandItem>
+          </CommandGroup>
+        </CommandList>
+      </Command>
+    ),
+  },
+  {
+    id: "states",
+    title: "Selected",
+    code: selectedCode,
+    children: (
+      <Command defaultValue="october-payroll">
+        <CommandInput />
+        <CommandList>
+          <CommandEmpty>No results found.</CommandEmpty>
+          <CommandGroup heading="Pages">
+            <CommandItem value="atrib-clinics-app">Clinic booking app</CommandItem>
+            <CommandItem value="october-payroll">October payroll</CommandItem>
+            <CommandItem value="settings">Settings</CommandItem>
+          </CommandGroup>
+        </CommandList>
+      </Command>
+    ),
+  },
+  {
+    id: "disabled",
+    title: "Disabled",
+    code: disabledCode,
+    children: (
+      <Command>
+        <CommandInput />
+        <CommandList>
+          <CommandEmpty>No results found.</CommandEmpty>
+          <CommandGroup heading="Payroll">
+            <CommandItem value="october-payroll">October payroll</CommandItem>
+            <CommandItem disabled value="run-payroll">
+              Run payroll (HR only)
+            </CommandItem>
+          </CommandGroup>
+        </CommandList>
+      </Command>
+    ),
+  },
+  {
+    id: "empty",
+    title: "Empty state",
+    code: emptyCode,
+    children: <CommandEmptyExample />,
+  },
+  {
+    id: "footer",
+    title: "With footer",
+    code: footerCode,
+    children: (
+      <Command>
+        <CommandInput shortcut="⌘K" />
+        <CommandList>
+          <CommandEmpty>No results found.</CommandEmpty>
+          <CommandGroup heading="Pages">
+            <CommandItem value="atrib-clinics-app">Clinic booking app</CommandItem>
+            <CommandItem value="october-payroll">October payroll</CommandItem>
+          </CommandGroup>
+        </CommandList>
+        <CommandFooter>
+          <CommandFooterHint icon={<ArrowUpDownIcon />}>Navigate</CommandFooterHint>
+          <CommandFooterHint icon={<CornerDownLeftIcon />}>Open</CommandFooterHint>
+        </CommandFooter>
+      </Command>
+    ),
+  },
+  {
+    id: "keywords",
+    title: "Keywords",
+    code: keywordsCode,
+    children: <CommandKeywordsExample />,
+  },
+  {
+    id: "rtl",
+    title: "Right to left",
+    code: rtlCode,
+    children: (
+      <div dir="rtl">
+        <Command dir="rtl" label="لوحة الأوامر">
+          <CommandInput placeholder="ابحث أو اكتب أمرًا" />
+          <CommandList>
+            <CommandEmpty>لا توجد نتائج.</CommandEmpty>
+            <CommandGroup heading="الصفحات">
+              <CommandItem icon={<UserIcon />} shortcut="⌘P" value="profile-ar">
+                ليلى منصور
+              </CommandItem>
+              <CommandItem icon={<FileTextIcon />} shortcut="⌘D" value="docs-ar">
+                دليل الفريق
+              </CommandItem>
+            </CommandGroup>
+            <CommandSeparator />
+            <CommandGroup heading="الإجراءات">
+              <CommandItem icon={<UsersIcon />} value="members-ar">
+                أعضاء الفريق
+              </CommandItem>
+              <CommandItem icon={<SettingsIcon />} value="settings-ar">
+                الإعدادات
+              </CommandItem>
+            </CommandGroup>
+          </CommandList>
+        </Command>
+      </div>
+    ),
+  },
+]
