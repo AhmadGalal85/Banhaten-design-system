@@ -34,7 +34,7 @@ export function CheckboxDemo() {
         <CheckboxCard
           checked
           label="Mango box"
-          description="5 kg from Moshtohor, EGP 180"
+          description="5 kg box, EGP 180"
           media={<UserLineIcon />}
         />
         <CheckboxCard
@@ -45,7 +45,7 @@ export function CheckboxDemo() {
         <CheckboxCard
           disabled
           label="Cash on delivery"
-          description="Not available outside Banha"
+          description="Not available in your area"
           media={<UserLineIcon />}
         />
       </div>
@@ -54,7 +54,7 @@ export function CheckboxDemo() {
         <CheckboxCard
           checked
           label={"صندوق مانجو"}
-          description={"5 كجم من مشتهر، 180 ج.م"}
+          description={"صندوق 5 كجم، 180 ج.م"}
           media={<UserLineIcon />}
         />
         <CheckboxCard
