@@ -24,10 +24,15 @@ const dividerCode = `import { CatalogDivider } from "@/components/ui/expanded/Ca
   <CatalogDivider borderStyle="dotted" />
 </div>`
 
-const contentDividerCode = `<div className="grid gap-4">
-  <CatalogContentDivider label="Yesterday" />
-  <CatalogContentDivider actionLabel="Load more" onAction={() => undefined} />
-</div>`
+const labelCode = `<CatalogContentDivider label="Yesterday" />`
+
+const actionCode = `<CatalogContentDivider actionLabel="Load more" onAction={() => undefined} />`
+
+const disabledCode = `<CatalogContentDivider
+  actionLabel="Load more"
+  disabled
+  onAction={() => undefined}
+/>`
 
 const rtlCode = `<CatalogContentDivider
   actionLabel="تحميل المزيد"
@@ -40,7 +45,7 @@ export default function CatalogComponentsPage() {
     <ComponentDocPage
       componentId="catalog-components"
       title="Catalog Components"
-      description="The installable composition bundle for Breadcrumbs, catalog dividers, Tags, File Upload, and Table. The base showcase exercises the owned components together; the alternatives isolate the catalog-only divider API."
+      description="Breadcrumbs, dividers, tags, file upload and table, installed together as one bundle."
       base={{
         children: <CatalogComponentsShowcase />,
         code: baseCode,
@@ -55,9 +60,7 @@ export default function CatalogComponentsPage() {
 const catalogComponentsAlternatives: DocAlternative[] = [
   {
     id: "dividers",
-    title: "Plain dividers",
-    description:
-      "Solid and dotted separators use the catalog divider primitive and semantic border tokens.",
+    title: "Border styles",
     code: dividerCode,
     children: (
       <div className="grid gap-4">
@@ -68,25 +71,33 @@ const catalogComponentsAlternatives: DocAlternative[] = [
   },
   {
     id: "content-dividers",
-    title: "Content dividers",
-    description:
-      "A centered label or owned Button action splits the rule while preserving the same spacing contract.",
-    code: contentDividerCode,
+    title: "With label",
+    code: labelCode,
+    children: <CatalogContentDivider label="Yesterday" />,
+  },
+  {
+    id: "action",
+    title: "With action",
+    code: actionCode,
     children: (
-      <div className="grid gap-4">
-        <CatalogContentDivider label="Yesterday" />
-        <CatalogContentDivider
-          actionLabel="Load more"
-          onAction={() => undefined}
-        />
-      </div>
+      <CatalogContentDivider actionLabel="Load more" onAction={() => undefined} />
+    ),
+  },
+  {
+    id: "disabled",
+    title: "Disabled",
+    code: disabledCode,
+    children: (
+      <CatalogContentDivider
+        actionLabel="Load more"
+        disabled
+        onAction={() => undefined}
+      />
     ),
   },
   {
     id: "rtl",
-    title: "RTL action",
-    description:
-      "The logical divider rules and owned action inherit RTL without physical margin or padding overrides.",
+    title: "Right to left",
     code: rtlCode,
     children: (
       <CatalogContentDivider
