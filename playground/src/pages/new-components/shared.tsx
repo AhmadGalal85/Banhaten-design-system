@@ -1,5 +1,7 @@
 import * as React from "react"
 
+import { CardSurface } from "@/components/ui/card"
+
 export function MatrixFrame({
   children,
   label,
@@ -8,12 +10,13 @@ export function MatrixFrame({
   label: string
 }) {
   return (
-    <section
+    <CardSurface
       aria-label={label}
-      className="bh-expanded-matrix rounded-md border border-border bg-card"
+      className="bh-expanded-matrix block w-full overflow-x-auto"
+      size="comfortable"
     >
       {children}
-    </section>
+    </CardSurface>
   )
 }
 

@@ -128,26 +128,40 @@ export function DocsDisclosure({
   )
 }
 
+/** Code longer than this many lines starts collapsed behind "View code". */
+const collapsedCodeLines = 5
+
+/**
+ * One example: a heading, the live preview on its own stage, and the code
+ * under it. Long code starts collapsed to a few faded lines with a
+ * "View code" button. The heading carries an id so the page's
+ * "On this page" list links to every example.
+ */
 export function DocsExampleCard({
   children,
   code,
-  defaultView = "preview",
   id,
+  showTitle = true,
   title,
 }: {
   children: React.ReactNode
   code: string
-  defaultView?: "preview" | "code"
   id: string
+  /** Hide the visible heading, for a page's lead preview. */
+  showTitle?: boolean
   title: string
 }) {
-  const [view, setView] = React.useState<"preview" | "code">(defaultView)
+  const [expanded, setExpanded] = React.useState(false)
   const articleRef = React.useRef<HTMLElement | null>(null)
   const landmarkScopeId = React.useId().replace(/:/g, "")
+  const titleId = `${id}-title`
+  const codeId = `${id}-code`
+  const collapsible = code.split("\n").length > collapsedCodeLines
+  const collapsed = collapsible && !expanded
 
   React.useLayoutEffect(() => {
     const article = articleRef.current
-    if (!article || view !== "preview") return
+    if (!article) return
 
     const landmarks = article.querySelectorAll<HTMLElement>(
       [
@@ -198,48 +212,66 @@ export function DocsExampleCard({
 
       landmark.dataset.docsLandmarkScoped = "true"
     })
-  }, [landmarkScopeId, title, view])
-
-  function handleViewChange(nextView: string) {
-    if (nextView === "preview" || nextView === "code") {
-      setView(nextView)
-    }
-  }
+  }, [landmarkScopeId, title])
 
   return (
-    <article
-      id={id}
-      ref={articleRef}
-      className="min-w-0 overflow-hidden rounded-lg border border-border bg-background"
-    >
-      <TabsRoot value={view} onValueChange={handleViewChange}>
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3">
-          <h3 className="min-w-0 text-sm font-semibold">{title}</h3>
-          <TabsList
-            aria-label={`${title} view`}
-            size="sm"
-            variant="segment"
-          >
-            <TabsTrigger value="preview">
-              Preview<span className="sr-only"> {title}</span>
-            </TabsTrigger>
-            <TabsTrigger value="code">
-              Code<span className="sr-only"> {title}</span>
-            </TabsTrigger>
-          </TabsList>
-        </div>
-
-        <TabsContent
-          className="!mt-0 flex min-h-40 items-center justify-center overflow-auto p-4 md:p-6"
-          value="preview"
+    <div className="grid min-w-0 gap-3" data-docs-example>
+      {showTitle ? (
+        <h3
+          className="scroll-mt-24 text-base font-semibold tracking-normal text-[var(--bh-content-default)]"
+          id={titleId}
+        >
+          {title}
+        </h3>
+      ) : (
+        // Kept for heading order: previews may hold their own h4s. No id, so
+        // "On this page" skips it.
+        <h3 className="sr-only">{title}</h3>
+      )}
+      <article
+        aria-label={showTitle ? undefined : title}
+        aria-labelledby={showTitle ? titleId : undefined}
+        className="min-w-0 overflow-hidden rounded-[var(--bh-radius-3xl-16)] bg-[var(--bh-bg-muted)] p-1"
+        id={id}
+        ref={articleRef}
+      >
+        <div
+          className="relative flex min-h-44 min-w-0 items-center justify-center overflow-auto rounded-[var(--bh-radius-2xl-12)] bg-[var(--bh-bg-default)] p-4 text-[var(--bh-content-default)] shadow-[var(--elevation-01)] sm:p-6 md:p-10"
+          data-docs-example-preview
         >
           {children}
-        </TabsContent>
-        <TabsContent className="!mt-0" value="code">
-          <CodeBlock embedded code={code} />
-        </TabsContent>
-      </TabsRoot>
-    </article>
+        </div>
+        <div className="relative min-w-0" id={codeId}>
+          <CodeBlock collapsed={collapsed} embedded code={code} />
+          {collapsible && (
+            <div
+              className={
+                collapsed
+                  ? "pointer-events-none absolute inset-x-0 bottom-0 flex h-24 items-end justify-center bg-linear-to-t from-[var(--bh-bg-muted)] from-30% to-transparent pb-3"
+                  : "flex justify-center pb-3"
+              }
+            >
+              <Button
+                aria-controls={codeId}
+                aria-expanded={expanded}
+                className="pointer-events-auto"
+                size="sm"
+                type="button"
+                variant="secondary"
+                onClick={() => setExpanded((value) => !value)}
+              >
+                {expanded ? "Hide code" : "View code"}
+                <span className="sr-only"> for {title}</span>
+                <ChevronDownIcon
+                  aria-hidden="true"
+                  className={`transition-transform ${expanded ? "rotate-180" : ""}`}
+                />
+              </Button>
+            </div>
+          )}
+        </div>
+      </article>
+    </div>
   )
 }
 
@@ -401,11 +433,14 @@ const codeTokenColors: Record<CodeTokenKind, string | undefined> = {
  */
 export function CodeBlock({
   code,
+  collapsed = false,
   compact = false,
   embedded = false,
   language = "tsx",
 }: {
   code: string
+  /** Show only the first lines, clipped; the caller offers the way to expand. */
+  collapsed?: boolean
   compact?: boolean
   embedded?: boolean
   language?: string
@@ -434,7 +469,7 @@ export function CodeBlock({
     <div className="relative min-w-0">
       <Button
         aria-label={copied ? "Code copied" : "Copy code"}
-        className={`absolute z-[var(--bh-z-raised)] size-7 text-muted-foreground hover:text-foreground [&_svg]:size-4 ${
+        className={`absolute z-[var(--bh-z-raised)] size-7 bg-[var(--bh-bg-muted)] text-muted-foreground hover:text-foreground [&_svg]:size-4 ${
           compact && singleLine ? "end-3 top-1/2 -translate-y-1/2" : "end-3 top-3"
         }`}
         size="icon-sm"
@@ -445,8 +480,9 @@ export function CodeBlock({
         {copied ? <CheckIcon className="!size-4" /> : <CopyIcon className="!size-4" />}
       </Button>
       <pre
+        aria-hidden={collapsed || undefined}
         aria-label="Scrollable code example"
-        className={`docs-code-scroll docs-code-font max-h-[28rem] w-full max-w-full overflow-auto bg-muted text-[14px] text-foreground outline-none focus-visible:outline-1 focus-visible:-outline-offset-3 focus-visible:outline-solid focus-visible:outline-[var(--bh-border-focus)] focus-visible:shadow-[var(--elevation-component-focus-ring-inset)] ${
+        className={`docs-code-scroll docs-code-font ${collapsed ? "max-h-36 overflow-hidden" : "max-h-[28rem] overflow-auto"} w-full max-w-full bg-muted text-[14px] text-foreground outline-none focus-visible:outline-1 focus-visible:-outline-offset-3 focus-visible:outline-solid focus-visible:outline-[var(--bh-border-focus)] focus-visible:shadow-[var(--elevation-component-focus-ring-inset)] ${
           embedded
             ? "px-5 py-4 pe-12 leading-[26px]"
             : compact
@@ -454,7 +490,7 @@ export function CodeBlock({
               : "rounded-[var(--bh-radius-3xl-16)] px-5 py-4 pe-12 leading-[26px]"
         }`}
         dir="ltr"
-        tabIndex={0}
+        tabIndex={collapsed ? -1 : 0}
       >
         <code className="block min-w-max">
           {lines.map((line, lineIndex) => (

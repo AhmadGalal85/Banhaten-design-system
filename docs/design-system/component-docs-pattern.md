@@ -39,6 +39,27 @@ Section ids stayed stable when the sections were renamed: Preview is still
 
 ## When to use
 
+## Examples
+
+Each example is one variation, named for it ("Disabled", "With description",
+"Indeterminate", "Controlled", "Form integration"), the way the HeroUI docs do
+it. Don't bundle several variations into one "states" or "primitive" card.
+
+`DocsExampleCard` renders a heading, the live preview on its own stage, and the
+code under it:
+
+- The heading has the id `<card id>-title`, so the "On this page" list links to
+  every example and highlights the one in view.
+- Code longer than five lines starts collapsed to a few faded lines with a
+  "View code" button. While it is collapsed it is hidden from assistive tech and
+  out of the tab order.
+- The Preview section's card passes `showTitle={false}` and keeps a visually
+  hidden heading for heading order.
+- The code must be exactly what the preview renders, apart from test hooks such
+  as `data-audit-*`.
+
+`CheckboxPage.tsx` is the reference page.
+
 Every contract in `registry/catalog/components/` must fill `recommendedFor`
 and `avoidWhen` with at least one entry each. Write each entry as a short
 phrase. When another component does the job better, end the avoid entry with

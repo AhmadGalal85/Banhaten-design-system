@@ -2,10 +2,9 @@
   min-height: 780px;
 }
 
+/* Matrices show at full height: docs examples never scroll inside the page. */
 .bh-expanded-matrix {
-  max-height: 780px;
-  overflow: auto;
-  contain: layout paint;
+  min-width: 0;
 }
 
 .bh-expanded-matrix .banner-page {
