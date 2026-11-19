@@ -13,17 +13,17 @@ import {
 import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
 
 const labels = [
-  "Book the bus to Al-Qanater",
+  "Book the bus for the trip",
   "Confirm the team headcount",
-  "Order fesikh and colored eggs",
+  "Order lunch for everyone",
   "Collect EGP 350 per person",
   "Share the pickup point",
 ]
 
 const arabicLabels = [
-  "حجز الحافلة إلى القناطر",
+  "حجز الحافلة للرحلة",
   "تأكيد عدد المشاركين",
-  "طلب الفسيخ والبيض الملوّن",
+  "طلب الغداء للجميع",
   "جمع 350 ج.م من كل فرد",
   "مشاركة نقطة التجمع",
 ]
@@ -82,28 +82,105 @@ export function TaskListBase({ items }: { items: TaskListItem[] }) {
   return <TaskList items={items} />
 }`
 
+const itemsCode = `const items: TaskListItem[] = [
+  { id: "1", label: "Book the bus for the trip", status: "done" },
+  { id: "2", label: "Confirm the team headcount", status: "done" },
+  { id: "3", label: "Order lunch for everyone", status: "active" },
+  { id: "4", label: "Collect EGP 350 per person", status: "pending" },
+  { id: "5", label: "Share the pickup point", status: "pending" },
+]`
+
 const statesCode = `<TaskList
+  className="w-full max-w-[var(--bh-space-18xl-320)]"
   items={[
-    { id: "1", label: "Book the bus to Al-Qanater", status: "done" },
+    { id: "1", label: "Book the bus for the trip", status: "done" },
     { id: "2", label: "Confirm the team headcount", status: "done" },
-    { id: "3", label: "Order fesikh and colored eggs", status: "active" },
+    { id: "3", label: "Order lunch for everyone", status: "active" },
     { id: "4", label: "Collect EGP 350 per person", status: "pending" },
     { id: "5", label: "Share the pickup point", status: "pending" },
   ]}
 />`
 
-const wellCode = `<TaskListRoot surface="well">
-  <TaskListHeader count={steps.length}>To-dos</TaskListHeader>
-  <TaskListPreview items={steps} visibleCount={3} />
-</TaskListRoot>`
+const surfacesCode = `${itemsCode}
 
-const plainCode = `<TaskListRoot surface="plain">
-  <TaskListItems items={items} />
-</TaskListRoot>`
+return (
+  <div className="grid w-full max-w-[var(--bh-space-18xl-320)] gap-6">
+    {(["card", "well", "plain"] as const).map((surface) => (
+      <div key={surface} className="grid gap-2">
+        <p className="text-sm text-[var(--bh-content-subtle)]">{surface}</p>
+        <TaskList items={items.slice(0, 3)} surface={surface} />
+      </div>
+    ))}
+  </div>
+)`
 
-const rtlCode = `<div dir="rtl">
+const titleCode = `${itemsCode}
+
+return (
   <TaskList
+    className="w-full max-w-[var(--bh-space-18xl-320)]"
     items={items}
+    title="Trip checklist"
+  />
+)`
+
+const collapsedCode = `${itemsCode}
+
+return (
+  <TaskList
+    className="w-full max-w-[var(--bh-space-18xl-320)]"
+    defaultOpen={false}
+    items={items}
+  />
+)`
+
+const controlledCode = `${itemsCode}
+
+const [open, setOpen] = React.useState(false)
+
+return (
+  <div className="grid w-full max-w-[var(--bh-space-18xl-320)] gap-3">
+    <TaskList items={items} onOpenChange={setOpen} open={open} />
+    <div>
+      <Button onClick={() => setOpen((value) => !value)} size="sm" variant="soft">
+        {open ? "Hide tasks" : "Show tasks"}
+      </Button>
+    </div>
+  </div>
+)`
+
+const previewCode = `const plan: TaskListItem[] = [
+  { id: "1", label: "Book the bus for the trip" },
+  { id: "2", label: "Confirm the team headcount" },
+  { id: "3", label: "Order lunch for everyone" },
+  { id: "4", label: "Collect EGP 350 per person" },
+  { id: "5", label: "Share the pickup point" },
+]
+
+return (
+  <TaskListRoot className="w-full max-w-[var(--bh-space-18xl-320)]">
+    <TaskListHeader count={plan.length}>To-dos</TaskListHeader>
+    <TaskListPreview items={plan} visibleCount={3} />
+  </TaskListRoot>
+)`
+
+const plainCode = `${itemsCode}
+
+return (
+  <TaskListRoot className="w-full max-w-[var(--bh-space-18xl-320)]" surface="plain">
+    <TaskListItems items={items} />
+  </TaskListRoot>
+)`
+
+const rtlCode = `<div dir="rtl" className="w-full max-w-[var(--bh-space-18xl-320)]">
+  <TaskList
+    items={[
+      { id: "1", label: "حجز الحافلة للرحلة", status: "done" },
+      { id: "2", label: "تأكيد عدد المشاركين", status: "done" },
+      { id: "3", label: "طلب الغداء للجميع", status: "active" },
+      { id: "4", label: "جمع 350 ج.م من كل فرد", status: "pending" },
+      { id: "5", label: "مشاركة نقطة التجمع", status: "pending" },
+    ]}
     labels={{
       count: (done, total) => \`\${done} من \${total} مكتملة\`,
     }}
@@ -111,26 +188,47 @@ const rtlCode = `<div dir="rtl">
   />
 </div>`
 
+const planItems: TaskListItem[] = labels.map((label, index) => ({
+  id: String(index + 1),
+  label,
+}))
+
+const arabicItems: TaskListItem[] = arabicLabels.map((label, index) => ({
+  id: String(index + 1),
+  label,
+  status: staticItems[index].status,
+}))
+
 function ScriptedList({
-  dir,
   names,
   ...props
 }: Omit<React.ComponentProps<typeof TaskList>, "items"> & {
-  dir?: "rtl"
   names: readonly string[]
 }) {
   const [run, setRun] = React.useState(0)
   const items = useScriptedTasks(run, names)
 
   return (
-    <div
-      className="grid w-full max-w-[var(--bh-space-18xl-320)] gap-[var(--bh-space-3xl-16)]"
-      dir={dir}
-    >
+    <div className="grid w-full max-w-[var(--bh-space-18xl-320)] gap-[var(--bh-space-3xl-16)]">
       <TaskList items={items} key={run} {...props} />
       <div>
         <Button onClick={() => setRun((value) => value + 1)} size="md" variant="soft">
-          {dir === "rtl" ? "إعادة التشغيل" : "Replay"}
+          Replay
+        </Button>
+      </div>
+    </div>
+  )
+}
+
+function ControlledExample() {
+  const [open, setOpen] = React.useState(false)
+
+  return (
+    <div className="grid w-full max-w-[var(--bh-space-18xl-320)] gap-3">
+      <TaskList items={staticItems} onOpenChange={setOpen} open={open} />
+      <div>
+        <Button onClick={() => setOpen((value) => !value)} size="sm" variant="soft">
+          {open ? "Hide tasks" : "Show tasks"}
         </Button>
       </div>
     </div>
@@ -142,7 +240,7 @@ export function TaskListPage() {
     <ComponentDocPage
       componentId="task-list"
       title="Task List"
-      description="A collapsible agent progress tracker: rows move from pending to active to done, the header icon crossfades from list to pie to check, and the counter rolls its digits. Its parts compose static and folded lists."
+      description="A checklist that tracks an agent's progress through its tasks."
       base={{
         children: <ScriptedList names={labels} />,
         code: baseCode,
@@ -179,35 +277,71 @@ export function TaskListPage() {
 const alternatives: DocAlternative[] = [
   {
     id: "states",
-    title: "Row states",
-    description:
-      "Done rows strike through in the muted color, the active row shimmers in the default color behind an arrow, and pending rows keep the dashed circle.",
+    title: "Statuses",
     code: statesCode,
     children: (
       <TaskList className="w-full max-w-[var(--bh-space-18xl-320)]" items={staticItems} />
     ),
   },
   {
-    id: "well",
-    title: "Composed well with preview",
-    description:
-      "TaskListRoot, TaskListHeader, and TaskListPreview compose a static list: a well surface, a total count, and a fold after the first rows. Approval Card shows plans this way.",
-    code: wellCode,
+    id: "surfaces",
+    title: "Surfaces",
+    code: surfacesCode,
     children: (
-      <TaskListRoot className="w-full max-w-[var(--bh-space-18xl-320)]" surface="well">
-        <TaskListHeader count={staticItems.length}>To-dos</TaskListHeader>
-        <TaskListPreview
-          items={staticItems.map((item) => ({ ...item, status: "pending" }))}
-          visibleCount={3}
-        />
+      <div className="grid w-full max-w-[var(--bh-space-18xl-320)] gap-6">
+        {(["card", "well", "plain"] as const).map((surface) => (
+          <div key={surface} className="grid gap-2">
+            <p className="text-sm text-[var(--bh-content-subtle)]">{surface}</p>
+            <TaskList items={staticItems.slice(0, 3)} surface={surface} />
+          </div>
+        ))}
+      </div>
+    ),
+  },
+  {
+    id: "title",
+    title: "Custom title",
+    code: titleCode,
+    children: (
+      <TaskList
+        className="w-full max-w-[var(--bh-space-18xl-320)]"
+        items={staticItems}
+        title="Trip checklist"
+      />
+    ),
+  },
+  {
+    id: "collapsed",
+    title: "Collapsed",
+    code: collapsedCode,
+    children: (
+      <TaskList
+        className="w-full max-w-[var(--bh-space-18xl-320)]"
+        defaultOpen={false}
+        items={staticItems}
+      />
+    ),
+  },
+  {
+    id: "controlled",
+    title: "Controlled",
+    code: controlledCode,
+    children: <ControlledExample />,
+  },
+  {
+    id: "well",
+    title: "Folded preview",
+    code: previewCode,
+    children: (
+      <TaskListRoot className="w-full max-w-[var(--bh-space-18xl-320)]">
+        <TaskListHeader count={planItems.length}>To-dos</TaskListHeader>
+        <TaskListPreview items={planItems} visibleCount={3} />
       </TaskListRoot>
     ),
   },
   {
     id: "plain",
-    title: "Plain rows",
-    description:
-      "TaskListItems on a plain root drops the surface, header, and counter, so the rows slot into any card or message bubble that already provides its own chrome.",
+    title: "Rows only",
     code: plainCode,
     children: (
       <TaskListRoot className="w-full max-w-[var(--bh-space-18xl-320)]" surface="plain">
@@ -217,19 +351,18 @@ const alternatives: DocAlternative[] = [
   },
   {
     id: "rtl",
-    title: "RTL tasks",
-    description:
-      "Arabic labels inherit direction; the counter moves to the logical end, the collapse chevron rotates toward the start, and the active arrow mirrors.",
+    title: "Right to left",
     code: rtlCode,
     children: (
-      <ScriptedList
-        dir="rtl"
-        labels={{
-          count: (done, total) => `${done} من ${total} مكتملة`,
-        }}
-        names={arabicLabels}
-        title="المهام"
-      />
+      <div dir="rtl" className="w-full max-w-[var(--bh-space-18xl-320)]">
+        <TaskList
+          items={arabicItems}
+          labels={{
+            count: (done, total) => `${done} من ${total} مكتملة`,
+          }}
+          title="المهام"
+        />
+      </div>
     ),
   },
 ]
