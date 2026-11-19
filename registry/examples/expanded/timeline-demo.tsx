@@ -1,17 +1,17 @@
 import { Timeline, type TimelineStep } from "@/components/ui/expanded/Timeline"
 
-// A morning train from Banha to Ramses station in Cairo.
-const tripStops = [
-  { caption: "Coach 3, seat 42", date: "15 Nov 2026", label: "Ticket booked" },
-  { caption: "Left at 07:40", date: "16 Nov 2026", label: "Banha" },
-  { caption: "07:55, on time", date: "16 Nov 2026", label: "Toukh" },
-  { caption: "08:14, 2 min late", date: "16 Nov 2026", label: "Qalyub" },
-  { caption: "08:26, 2 min late", date: "16 Nov 2026", label: "Shubra El-Kheima" },
-  { caption: "Arrived at 08:37", date: "16 Nov 2026", label: "Ramses" },
+// An online order, from checkout to the front door.
+const orderSteps = [
+  { caption: "Paid EGP 450", date: "14 Nov 2026", label: "Order placed" },
+  { caption: "Ready at 16:00", date: "14 Nov 2026", label: "Packed" },
+  { caption: "Left the Banha warehouse", date: "15 Nov 2026", label: "Shipped" },
+  { caption: "Arrived in your city", date: "16 Nov 2026", label: "At local hub" },
+  { caption: "With the driver", date: "16 Nov 2026", label: "Out for delivery" },
+  { caption: "Left at the door", date: "16 Nov 2026", label: "Delivered" },
 ]
 
-const timelineSteps: TimelineStep[] = tripStops.map((stop, index) => ({
-  ...stop,
+const timelineSteps: TimelineStep[] = orderSteps.map((step, index) => ({
+  ...step,
   id: `timeline-demo-${index}`,
   state: "finished",
 }))

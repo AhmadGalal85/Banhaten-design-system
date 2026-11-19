@@ -51,8 +51,8 @@ The Figma source includes vertical timelines with seven steps and horizontal tim
   dir="ltr"
   steps={[
     { label: "Banha", caption: "Left at 07:40", date: "16 Nov 2026", state: "finished" },
-    { label: "Qalyub", caption: "08:14, 2 min late", date: "16 Nov 2026", state: "active" },
-    { label: "Ramses", caption: "Due at 08:37", date: "16 Nov 2026", state: "inactive" },
+    { label: "Tanta", caption: "Due at 08:15", date: "16 Nov 2026", state: "active" },
+    { label: "Alexandria", caption: "Due at 09:40", date: "16 Nov 2026", state: "inactive" },
   ]}
 />
 ```
