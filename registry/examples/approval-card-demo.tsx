@@ -21,7 +21,7 @@ const questions: ApprovalQuestion[] = [
   },
   {
     id: "flag",
-    options: ["Yes, Atrib Labs first", "No, every team"],
+    options: ["Yes, one team first", "No, every team"],
     prompt: "Try it with one team first?",
   },
 ]
@@ -32,7 +32,7 @@ const plan: ApprovalPlanStep[] = [
   { id: "p3", title: "Update leave form and tests" },
   { id: "p4", title: "Sync leave days to payroll" },
   { id: "p5", title: "Polish the leave calendar" },
-  { id: "p6", title: "Write notes for Laila" },
+  { id: "p6", title: "Write release notes" },
 ]
 
 export function ApprovalCardDemo() {
@@ -65,7 +65,7 @@ export function ApprovalCardDemo() {
         onViewPlan={() => setStatus("Plan opened")}
         plan={plan}
         planSummary={
-          "Let the Atrib Labs team request Eid leave in Banhaten.\nIncludes a manager approval step before payroll."
+          "Let staff request Eid leave online.\nA manager approves each request first."
         }
         planTitle="Eid leave requests"
       />
