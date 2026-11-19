@@ -29,7 +29,7 @@ export function EmptyStateDemo() {
       <EmptyState
         actions={inboxActions}
         align="start"
-        description="Leave requests you send to Laila Mansour show up here."
+        description="Leave requests you send to Laila show up here."
         icon={<InboxIcon />}
         size="compact"
         title="No requests yet"
