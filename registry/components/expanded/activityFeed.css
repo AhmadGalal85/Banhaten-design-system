@@ -24,7 +24,9 @@
 
   box-sizing: border-box;
   position: relative;
-  width: var(--bh-activity-feed-compact-width);
+  /* Fills narrower containers such as a Slideout, up to the 600px Figma width. */
+  width: 100%;
+  max-width: var(--bh-activity-feed-compact-width);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -93,6 +95,8 @@
   background: var(--activity-feed-border-default);
 }
 
+/* The 6px top inset puts the first text line's center (6 + 24 / 2 = 18px) on the avatar's center
+   (2px indicator inset + 32 / 2 = 18px), matching Figma. */
 .ds-activity-feed-item__content {
   min-width: 0;
   flex: 1 0 0;
@@ -100,6 +104,7 @@
   flex-direction: column;
   align-items: flex-start;
   gap: var(--activity-feed-space-lg);
+  padding-top: var(--bh-space-sm-6);
 }
 
 .ds-activity-feed-item:dir(rtl) .ds-activity-feed-item__content {
@@ -114,10 +119,11 @@
   gap: var(--activity-feed-space-lg);
 }
 
+/* The status dot stays on the first line when the text wraps: 4px + 16 / 2 = the 12px line center. */
 .ds-activity-feed-item__topline {
   width: 100%;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: var(--bh-space-sm-6);
 }
 
@@ -129,14 +135,15 @@
   min-width: 0;
   flex: 1 0 0;
   display: flex;
-  align-items: center;
-  gap: var(--activity-feed-space-xs);
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--activity-feed-space-xs);
   color: var(--activity-feed-content-default);
   font-size: var(--bh-text-body-md-font-size);
   font-weight: var(--bh-font-weight-regular);
   line-height: var(--bh-text-body-md-line-height);
-  white-space: nowrap;
-  word-break: break-word;
+  /* Wraps in narrow panels such as a mobile Slideout instead of running under the status dot. */
+  overflow-wrap: anywhere;
 }
 
 .ds-activity-feed-item:dir(rtl) .ds-activity-feed-item__text {
@@ -167,6 +174,7 @@
   flex: 0 0 var(--bh-space-3xl-16);
   display: inline-grid;
   place-items: center;
+  margin-top: var(--bh-space-xs-4);
   padding: var(--bh-space-xxxs-1);
 }
 
@@ -204,7 +212,7 @@
   text-align: right;
 }
 
-.ds-activity-feed-item__slot {
+.ds-activity-feed-item__slot--placeholder {
   height: calc(var(--bh-space-9xl-64) + var(--bh-space-xl-12));
   display: grid;
   place-items: center;
@@ -216,7 +224,7 @@
   line-height: var(--bh-text-body-sm-regular-line-height);
 }
 
-.ds-activity-feed-item:dir(rtl) .ds-activity-feed-item__slot {
+.ds-activity-feed-item:dir(rtl) .ds-activity-feed-item__slot--placeholder {
   place-items: center start;
   text-align: right;
 }

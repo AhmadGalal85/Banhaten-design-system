@@ -175,7 +175,18 @@ export function ActivityFeedItem({
           </div>
 
           {type === "slot" ? (
-            slotContent ? <div className="ds-activity-feed-item__slot">{slotContent}</div> : null
+            slotContent != null && slotContent !== false ? (
+              <div
+                className={classes(
+                  "ds-activity-feed-item__slot",
+                  // Plain text is a placeholder, so it gets Figma's dashed slot; real content sits as-is.
+                  (typeof slotContent === "string" || typeof slotContent === "number") &&
+                    "ds-activity-feed-item__slot--placeholder",
+                )}
+              >
+                {slotContent}
+              </div>
+            ) : null
           ) : (
             hasCaption && caption && (
               <div className="ds-activity-feed-item__caption">{caption}</div>

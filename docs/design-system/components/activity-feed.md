@@ -130,7 +130,12 @@ This component has no special RTL contract beyond inherited document direction a
 <!-- recent-changes:start -->
 ## Recent changes
 
-Generated from CHANGELOG.md by `npm run changes:build`. No changelog entry is about this component yet; see the [changelog](../../../CHANGELOG.md) for changes across the system.
+Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
+
+### Next release
+
+- **Changed:** `ActivityFeed` lines its first text line up with the avatar, matching the Figma library: the content starts 6px lower, so the line's center and the 32px avatar's center both sit 18px from the top. The first line now wraps in narrow containers instead of running under the status dot, and the dot stays on the first line. The feed fills its container up to 600px (`max-width: --bh-activity-feed-compact-width`); before, it was a fixed 600px wide.
+- **Changed:** `ActivityFeed` slot items draw the dashed purple placeholder only when `slotContent` is plain text. Real content, such as images or a file list, sits as-is at its own height. Before, every slot was a fixed 76px dashed box. Pass a fixed-height element to keep the old size.
 <!-- recent-changes:end -->
 
 <!-- registry-contract:start -->
