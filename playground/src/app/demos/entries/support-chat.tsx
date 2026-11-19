@@ -4,6 +4,7 @@ import { PaperclipIcon, SendHorizontalIcon } from "lucide-react"
 import { Avatar, AvatarFallback, AvatarImage, AvatarStatus } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import { CardSurface } from "@/components/ui/card"
+import { ChatBubble, ChatMessage } from "@/components/ui/chat-bubble"
 import { Divider } from "@/components/ui/divider"
 import { Input } from "@/components/ui/input"
 import { Tag } from "@/components/ui/tag"
@@ -30,9 +31,9 @@ const copy = {
     attachment: "checkout-error.png",
     customerInitials: "AG",
     messages: [
-      { from: "agent", id: "m1", text: "Hi Ahmed, thanks for contacting Qalyubia Fresh. How can I help today?", time: "10:41 AM" },
-      { from: "customer", id: "m2", text: "My card was declined on my EGP 640 order, but my bank says nothing failed on their side.", time: "10:42 AM", attachment: "checkout-error.png" },
-      { from: "agent", id: "m3", text: "Thanks for the screenshot. A duplicate-charge check blocked the payment. I have cleared it, so please try again.", time: "10:44 AM" },
+      { from: "agent", id: "m1", text: "Hi Ahmed, thanks for reaching out. How can I help?", time: "10:41 AM" },
+      { from: "customer", id: "m2", text: "My card was declined on an EGP 640 order. My bank says all is fine.", time: "10:42 AM", attachment: "checkout-error.png" },
+      { from: "agent", id: "m3", text: "Thanks for the screenshot. Our system blocked it by mistake. Please try again now.", time: "10:44 AM" },
     ] satisfies Message[],
     placeholder: "Write a message",
     role: "Support agent",
@@ -47,9 +48,9 @@ const copy = {
     attachment: "خطأ-الدفع.png",
     customerInitials: "أ ج",
     messages: [
-      { from: "agent", id: "m1", text: "مرحباً أحمد، شكراً لتواصلك مع القليوبية فريش. كيف يمكنني مساعدتك؟", time: "10:41 ص" },
-      { from: "customer", id: "m2", text: "تم رفض بطاقتي عند دفع طلب بقيمة 640 ج.م، لكن البنك يقول إنه لا توجد أي عملية فاشلة.", time: "10:42 ص", attachment: "خطأ-الدفع.png" },
-      { from: "agent", id: "m3", text: "شكراً على لقطة الشاشة. أوقف فحص الخصم المكرر عملية الدفع. قمت بإزالته، يرجى المحاولة مرة أخرى.", time: "10:44 ص" },
+      { from: "agent", id: "m1", text: "مرحباً أحمد، شكراً لتواصلك معنا. كيف يمكنني مساعدتك؟", time: "10:41 ص" },
+      { from: "customer", id: "m2", text: "رُفضت بطاقتي في طلب بقيمة 640 ج.م. البنك يقول إن كل شيء سليم.", time: "10:42 ص", attachment: "خطأ-الدفع.png" },
+      { from: "agent", id: "m3", text: "شكراً على لقطة الشاشة. أوقف نظامنا الدفعة بالخطأ. يرجى المحاولة الآن.", time: "10:44 ص" },
     ] satisfies Message[],
     placeholder: "اكتب رسالة",
     role: "وكيل الدعم",
@@ -113,35 +114,26 @@ export function Demo({ direction }: { direction: DemoDirection }) {
           const mine = message.from === "customer"
 
           return (
-            <div
-              className={`flex items-end gap-[var(--bh-space-md-8)] ${mine ? "flex-row-reverse" : ""}`}
+            <ChatMessage
+              avatar={
+                <Avatar size="sm">
+                  <AvatarImage alt="" src={mine ? customerPortrait : agentPortrait} />
+                  <AvatarFallback>
+                    {mine ? text.customerInitials : text.agentInitials}
+                  </AvatarFallback>
+                </Avatar>
+              }
+              from={mine ? "sent" : "received"}
               key={message.id}
+              meta={message.time}
             >
-              <Avatar size="sm">
-                <AvatarImage alt="" src={mine ? customerPortrait : agentPortrait} />
-                <AvatarFallback>
-                  {mine ? text.customerInitials : text.agentInitials}
-                </AvatarFallback>
-              </Avatar>
-              <div className={`flex min-w-0 max-w-[80%] flex-col gap-[var(--bh-space-xs-4)] ${mine ? "items-end" : "items-start"}`}>
-                <p
-                  className={`m-0 rounded-[var(--bh-radius-2xl-12)] px-[var(--bh-space-xl-12)] py-[var(--bh-space-md-8)] text-sm ${
-                    mine
-                      ? "bg-[var(--bh-interactive-brand-default)] text-[var(--bh-content-on-brand)]"
-                      : "bg-[var(--bh-bg-neutral-subtle)] text-foreground"
-                  }`}
-                  dir="auto"
-                >
-                  {message.text}
-                </p>
-                {message.attachment ? (
-                  <Tag icon={<PaperclipIcon aria-hidden="true" />} type="icon">
-                    {message.attachment}
-                  </Tag>
-                ) : null}
-                <span className="text-xs text-muted-foreground">{message.time}</span>
-              </div>
-            </div>
+              <ChatBubble>{message.text}</ChatBubble>
+              {message.attachment ? (
+                <Tag icon={<PaperclipIcon aria-hidden="true" />} type="icon">
+                  {message.attachment}
+                </Tag>
+              ) : null}
+            </ChatMessage>
           )
         })}
       </div>
