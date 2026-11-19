@@ -1,6 +1,6 @@
 import { Input } from "@/components/ui/input"
 
-// One Banha event sign-up: the work email is the shared field, and each kind
+// One event sign-up: the work email is the shared field, and each kind
 // swaps in the field it suits.
 const demoTags = [{ label: "Design" }, { label: "Code" }, { label: "Data" }]
 const demoRtlTags = [
@@ -24,7 +24,7 @@ const demoInputProps = {
 }
 
 const kindCopy = {
-  donation: { buttonLabel: "EGP", label: "Donation", message: "Goes to the Banha youth center.", placeholder: "250" },
+  donation: { buttonLabel: "EGP", label: "Donation", message: "Goes to the local youth center.", placeholder: "250" },
   guests: { label: "Guests", message: "Up to 3 guests each.", valueText: "2" },
   interests: { label: "Interests", message: "Pick up to five.", placeholder: "Add interest" },
   phone: { buttonLabel: "EG", label: "Phone", message: "We'll text your ticket.", placeholder: "10 1234 5678" },
