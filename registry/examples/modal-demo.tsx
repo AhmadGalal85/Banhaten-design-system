@@ -67,7 +67,7 @@ export function ModalDemo() {
           </ModalHeader>
           <ModalBody>
             <ModalDescription>
-              Laila Mansour will review your leave for 24–25 November.
+              Laila will review your leave for 24–25 November.
             </ModalDescription>
           </ModalBody>
           <ModalFooter layout="stretch">
