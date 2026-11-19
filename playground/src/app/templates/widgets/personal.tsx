@@ -43,7 +43,7 @@ export function SavingsWidget() {
     <WidgetHeader icon={<TargetIcon aria-hidden="true" />} title="Your next big thing" subtitle="Studio upgrade fund" />
     <div className="bh-widget-savings">
       <span className="bh-widget-savings__symbol" aria-hidden="true"><SparklesIcon /></span>
-      <span className="bh-widget__label">A brighter studio on Farid Nada</span>
+      <span className="bh-widget__label">A brighter, bigger studio</span>
       <strong className="bh-widget__number" aria-live="polite">{formatMoney(saved)}</strong>
       <p className="bh-widget__muted">saved toward your {formatMoney(goal)} goal</p>
       <div className="bh-widget__row"><strong>{Math.round(saved / goal * 100)}% of the way</strong><span className="bh-widget__muted">{formatMoney(goal - saved)} to go</span></div>
