@@ -188,9 +188,25 @@ type ModalProps = Omit<ModalRootProps, "children"> &
     /** Featured icon color for the stacked and centered headers. Defaults to `default` (ConfirmModal: its intent). */
     iconTone?: ModalFeaturedIconTone
     messages?: Partial<ModalMessages>
+    /**
+     * Runs when the built-in primary button is pressed. The modal then closes
+     * unless `closeOnPrimaryAction` is false or the handler calls
+     * `event.preventDefault()`.
+     */
+    onPrimaryAction?: React.MouseEventHandler<HTMLButtonElement>
+    /** Runs when the built-in secondary button is pressed, then closes the modal the same way. */
+    onSecondaryAction?: React.MouseEventHandler<HTMLButtonElement>
+    /** Close the modal after the primary action. Defaults to `true`. */
+    closeOnPrimaryAction?: boolean
+    /** Close the modal after the secondary action. Defaults to `true`. */
+    closeOnSecondaryAction?: boolean
     overlayClassName?: string
     primaryActionLabel?: React.ReactNode
+    /** Extra props for the built-in primary button, such as `disabled` or `type="submit"`. */
+    primaryActionProps?: ModalActionButtonProps
     secondaryActionLabel?: React.ReactNode
+    /** Extra props for the built-in secondary button. */
+    secondaryActionProps?: ModalActionButtonProps
     showCheckbox?: boolean
     showCloseButton?: boolean
     showDivider?: boolean
@@ -618,6 +634,8 @@ function Modal({
   children,
   className,
   closeLabel,
+  closeOnPrimaryAction = true,
+  closeOnSecondaryAction = true,
   defaultOpen = false,
   description,
   dir,
@@ -629,10 +647,14 @@ function Modal({
   messages: messageOverrides,
   modal = true,
   onOpenChange,
+  onPrimaryAction,
+  onSecondaryAction,
   open,
   overlayClassName,
   primaryActionLabel,
+  primaryActionProps,
   secondaryActionLabel,
+  secondaryActionProps,
   showCheckbox = true,
   showCloseButton = true,
   showDivider = true,
@@ -656,6 +678,43 @@ function Modal({
   const resolvedSecondaryAction =
     secondaryActionLabel ?? messages.secondaryActionLabel
   const resolvedCloseLabel = closeLabel ?? messages.closeLabel
+  const {
+    children: secondaryActionChildren,
+    onClick: secondaryActionOnClick,
+    variant: secondaryActionVariant = "soft",
+    ...secondaryActionRest
+  } = secondaryActionProps ?? {}
+  const {
+    children: primaryActionChildren,
+    onClick: primaryActionOnClick,
+    ...primaryActionRest
+  } = primaryActionProps ?? {}
+
+  // ModalClose closes after the button's own click handler, and skips closing
+  // when that handler calls event.preventDefault().
+  const secondaryAction = (
+    <ModalActionButton
+      variant={secondaryActionVariant}
+      {...secondaryActionRest}
+      onClick={(event) => {
+        secondaryActionOnClick?.(event)
+        onSecondaryAction?.(event)
+      }}
+    >
+      {secondaryActionChildren ?? resolvedSecondaryAction}
+    </ModalActionButton>
+  )
+  const primaryAction = (
+    <ModalActionButton
+      {...primaryActionRest}
+      onClick={(event) => {
+        primaryActionOnClick?.(event)
+        onPrimaryAction?.(event)
+      }}
+    >
+      {primaryActionChildren ?? resolvedPrimaryAction}
+    </ModalActionButton>
+  )
 
   return (
     <ModalRoot {...rootProps}>
@@ -689,10 +748,16 @@ function Modal({
                 <ModalFooterCheckbox label={resolvedCheckboxLabel} />
               ) : null}
               <ModalActions>
-                <ModalActionButton variant="soft">
-                  {resolvedSecondaryAction}
-                </ModalActionButton>
-                <ModalActionButton>{resolvedPrimaryAction}</ModalActionButton>
+                {closeOnSecondaryAction ? (
+                  <ModalClose asChild>{secondaryAction}</ModalClose>
+                ) : (
+                  secondaryAction
+                )}
+                {closeOnPrimaryAction ? (
+                  <ModalClose asChild>{primaryAction}</ModalClose>
+                ) : (
+                  primaryAction
+                )}
               </ModalActions>
             </ModalFooter>
           )
