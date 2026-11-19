@@ -34,11 +34,11 @@ Use `AttributeCard` for the surface, `AttributeHeader` for optional title and de
 <AttributeCard>
   <AttributeHeader
     title="Shipment NS-2048"
-    description="Nile Shipping · Toukh to Banha"
+    description="From Cairo to Banha"
   />
   <AttributeList>
     <AttributeItem label="Item">Mango crate</AttributeItem>
-    <AttributeItem label="From">Toukh</AttributeItem>
+    <AttributeItem label="From">Cairo</AttributeItem>
     <AttributeItem label="Service">Express</AttributeItem>
   </AttributeList>
 </AttributeCard>

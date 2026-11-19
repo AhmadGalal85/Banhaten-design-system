@@ -15,11 +15,11 @@ export function AttributeDemo() {
       <AttributeCard>
         <AttributeHeader
           title="Shipment NS-2048"
-          description="Nile Shipping · Toukh to Banha"
+          description="From Cairo to Banha"
         />
         <AttributeList>
           <AttributeItem label="Item">Mango crate</AttributeItem>
-          <AttributeItem label="From">Toukh</AttributeItem>
+          <AttributeItem label="From">Cairo</AttributeItem>
           <AttributeItem label="Tracking">
             <a
               className="inline-flex items-center gap-[var(--bh-space-xxs-2)] text-[var(--bh-content-link)] hover:text-[var(--bh-content-link-hover)]"
@@ -38,7 +38,7 @@ export function AttributeDemo() {
       <AttributeCard>
         <AttributeHeader
           title="Order details"
-          description="Atrib Labs workspace on the Pro plan, billed in EGP."
+          description="Pro plan, billed monthly."
         />
         <AttributeList dividers>
           <AttributeItem label="Subscription">
