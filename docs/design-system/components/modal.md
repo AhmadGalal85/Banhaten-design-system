@@ -164,6 +164,10 @@ Open the live component page or run `npx banhaten docs modal` to inspect source 
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
+### Next release
+
+- **Fixed:** `Modal`'s built-in footer buttons do something. Before, they had no click handler and didn't close the modal, so a default Modal could only be closed with the X, Escape or a click outside. Both buttons now close it, and new props let you act on them: `onPrimaryAction` and `onSecondaryAction` run on click, `primaryActionProps` and `secondaryActionProps` pass `disabled`, `type` and other button props through, and `closeOnPrimaryAction` and `closeOnSecondaryAction` (both default `true`) keep the modal open. Calling `event.preventDefault()` in a handler also keeps it open, for example when validation fails. These match `ConfirmModal`'s `onConfirm`, `confirmButtonProps` and `closeOnConfirm`.
+
 ### 0.12.0 (2026-11-17)
 
 - **Added:** Modal:
