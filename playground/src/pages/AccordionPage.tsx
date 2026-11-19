@@ -1,3 +1,4 @@
+import * as React from "react"
 import { InfoIcon } from "lucide-react"
 
 import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
@@ -26,146 +27,27 @@ export function AccordionBase() {
   return (
     <Accordion type="single" collapsible defaultValue="support">
       <AccordionItem value="support">
-        <AccordionTrigger>How do I get to Banha from Cairo?</AccordionTrigger>
+        <AccordionTrigger>How do I reset my password?</AccordionTrigger>
         <AccordionContent>
-          Take the train from Ramses station. Express trains reach Banha in
-          about 45 minutes and run all day.
+          Open Settings, then Security. We'll email you a link.
         </AccordionContent>
       </AccordionItem>
       <AccordionItem value="billing">
-        <AccordionTrigger>Where can I park near Farid Nada Street?</AccordionTrigger>
+        <AccordionTrigger>Can I change my plan?</AccordionTrigger>
         <AccordionContent>
-          Use the public lot on Saad Zaghloul Street. It opens at 7 AM and
-          costs EGP 10 an hour.
+          Yes. Pick a new plan in Billing. It starts next month.
         </AccordionContent>
       </AccordionItem>
     </Accordion>
   )
 }`
 
-const variantsCode = `{/* default | bordered | cards | soft */}
-<Accordion type="single" collapsible defaultValue="bordered-item" variant="bordered">
-  <AccordionItem value="bordered-item">
-    <AccordionTrigger>Trains to Cairo</AccordionTrigger>
-    <AccordionContent>
-      Trains leave Banha station every 20 to 30 minutes, from early morning
-      until late at night.
-    </AccordionContent>
-  </AccordionItem>
-  <AccordionItem value="bordered-second">
-    <AccordionTrigger>Food and cafés</AccordionTrigger>
-    <AccordionContent>
-      Koshary on Farid Nada Street, fiteer in Atrib and Turkish coffee on the
-      corniche.
-    </AccordionContent>
-  </AccordionItem>
-</Accordion>`
-
-const sizesCode = `{/* sm | default | lg */}
-<Accordion
-  type="single"
-  collapsible
-  defaultValue="sm-item"
-  size="sm"
-  variant="bordered"
->
-  <AccordionItem value="sm-item">
-    <AccordionTrigger>Small</AccordionTrigger>
-    <AccordionContent>
-      Size sm keeps the same alignment and animation behavior.
-    </AccordionContent>
-  </AccordionItem>
-</Accordion>`
-
-const singleCode = `<Accordion type="single" collapsible defaultValue="support" variant="bordered">
-  <AccordionItem value="support">
-    <AccordionTrigger>How do I get to Banha from Cairo?</AccordionTrigger>
-    <AccordionContent>
-      Take the train from Ramses station. Express trains reach Banha in about
-      45 minutes and run all day.
-    </AccordionContent>
-  </AccordionItem>
-  <AccordionItem value="billing">
-    <AccordionTrigger>Where can I park near Farid Nada Street?</AccordionTrigger>
-    <AccordionContent>
-      Use the public lot on Saad Zaghloul Street. It opens at 7 AM and costs
-      EGP 10 an hour.
-    </AccordionContent>
-  </AccordionItem>
-  <AccordionItem value="security">
-    <AccordionTrigger>When is Tell Atrib open to visitors?</AccordionTrigger>
-    <AccordionContent>
-      The site is open daily from 9 AM to 4 PM. Bring water and good shoes for
-      the walk.
-    </AccordionContent>
-  </AccordionItem>
-</Accordion>`
-
-const multipleCode = `<Accordion
-  type="multiple"
-  defaultValue={["email", "security"]}
-  variant="cards"
->
-  <AccordionItem value="email">
-    <AccordionTrigger>Train delay alerts</AccordionTrigger>
-    <AccordionContent>
-      Get a message when your train to Cairo or Alexandria runs late.
-    </AccordionContent>
-  </AccordionItem>
-  <AccordionItem value="security">
-    <AccordionTrigger>Saved stations</AccordionTrigger>
-    <AccordionContent>
-      Banha, Ramses and Qalyub stay pinned to the top of your search.
-    </AccordionContent>
-  </AccordionItem>
-  <AccordionItem value="premium" disabled>
-    <AccordionTrigger>Seat booking</AccordionTrigger>
-    <AccordionContent>
-      Booking seats on express trains is not open yet.
-    </AccordionContent>
-  </AccordionItem>
-</Accordion>`
-
-const autoDirectionCode = `<Accordion type="single" collapsible defaultValue="support" variant="bordered">
-  <AccordionItem value="support">
-    <AccordionTrigger>Is the timetable in English too?</AccordionTrigger>
-    <AccordionContent>
-      Yes. Every train, platform and stop is listed in both languages.
-    </AccordionContent>
-  </AccordionItem>
-  <AccordionItem value="arabic">
-    <AccordionTrigger>هل الجدول متاح بالعربية؟</AccordionTrigger>
-    <AccordionContent>
-      نعم. تظهر مواعيد القطارات والأرصفة والمحطات بالعربية والإنجليزية،
-      ويمكنك التبديل بينهما من الإعدادات.
-    </AccordionContent>
-  </AccordionItem>
-</Accordion>`
-
-const rtlCode = `<div dir="rtl">
-  <Accordion type="single" collapsible defaultValue="reset" variant="soft">
-    <AccordionItem value="reset">
-      <AccordionTrigger>كيف أصل إلى بنها من القاهرة؟</AccordionTrigger>
-      <AccordionContent>
-        اركب القطار من محطة رمسيس. يصل القطار السريع إلى بنها في نحو 45 دقيقة،
-        والقطارات تعمل طوال اليوم.
-      </AccordionContent>
-    </AccordionItem>
-    <AccordionItem value="plan">
-      <AccordionTrigger>أين أركن قرب شارع فريد ندا؟</AccordionTrigger>
-      <AccordionContent>
-        الموقف العام في شارع سعد زغلول يفتح في السابعة صباحاً، ورسوم الساعة 10 ج.م.
-      </AccordionContent>
-    </AccordionItem>
-  </Accordion>
-</div>`
-
 export function AccordionPage({ tokens }: { tokens: Record<string, string> }) {
   return (
     <ComponentDocPage
       componentId="accordion"
       title="Accordion"
-      description="Disclosure lists with four surface variants, a three-step size scale, single and multiple expansion, disabled items, automatic per-item text direction, and RTL alignment."
+      description="A stack of headings that each expand to show their content."
       tokens={tokens}
       base={{
         children: (
@@ -180,27 +62,23 @@ export function AccordionPage({ tokens }: { tokens: Record<string, string> }) {
           >
             <AccordionItem value="support">
               <AccordionTrigger>
-                How do I get to Banha from Cairo?
+                How do I reset my password?
               </AccordionTrigger>
               <AccordionContent>
-                Take the train from Ramses station. Express trains reach Banha
-                in about 45 minutes and run all day.
+                Open Settings, then Security. We'll email you a link.
               </AccordionContent>
             </AccordionItem>
             <AccordionItem value="billing">
               <AccordionTrigger>
-                Where can I park near Farid Nada Street?
+                Can I change my plan?
               </AccordionTrigger>
               <AccordionContent>
-                Use the public lot on Saad Zaghloul Street. It opens at 7 AM
-                and costs EGP 10 an hour.
+                Yes. Pick a new plan in Billing. It starts next month.
               </AccordionContent>
             </AccordionItem>
           </Accordion>
         ),
         code: baseCode,
-        description:
-          "The default variant at the default size: hairline separators between items, no outer surface, and one panel open at a time.",
       }}
       anatomy={{
         description:
@@ -233,8 +111,8 @@ export function AccordionPage({ tokens }: { tokens: Record<string, string> }) {
             variant={selection.variant as AccordionVariant}
           >
             <AccordionItem value="anatomy">
-              <AccordionTrigger>Trains to Cairo</AccordionTrigger>
-              <AccordionContent>Trains leave every 20 to 30 minutes.</AccordionContent>
+              <AccordionTrigger>Opening hours</AccordionTrigger>
+              <AccordionContent>Open daily, 9 AM to 5 PM.</AccordionContent>
             </AccordionItem>
           </Accordion>
         ),
@@ -244,127 +122,100 @@ export function AccordionPage({ tokens }: { tokens: Record<string, string> }) {
   )
 }
 
-function AccordionVariantPreview({
-  variant,
-  label,
-  arabic,
-}: {
-  variant: AccordionVariant
-  label: string
-  arabic: string
-}) {
+/* ------------------------------------------------------------------ */
+/* Live previews that need state                                       */
+/* ------------------------------------------------------------------ */
+
+function ControlledExample() {
+  const [open, setOpen] = React.useState("delivery")
+
   return (
-    <div>
-      <div className="mb-2 flex items-center justify-between gap-3">
-        <p className="text-sm font-medium">{label}</p>
-        <p dir="rtl" className="text-xs text-muted-foreground">
-          {arabic}
-        </p>
-      </div>
+    <div className="grid w-full max-w-xl gap-3">
       <Accordion
         data-audit-accordion
-        data-variant={variant}
-        data-size="default"
         type="single"
         collapsible
-        defaultValue={`${variant}-item`}
-        variant={variant}
+        value={open}
+        onValueChange={setOpen}
+        variant="bordered"
       >
-        <AccordionItem value={`${variant}-item`}>
-          <AccordionTrigger>Trains to Cairo</AccordionTrigger>
+        <AccordionItem value="delivery">
+          <AccordionTrigger>When will my order arrive?</AccordionTrigger>
           <AccordionContent>
-            Trains leave Banha station every 20 to 30 minutes, from early
-            morning until late at night.
+            Orders arrive in two to three working days.
           </AccordionContent>
         </AccordionItem>
-        <AccordionItem value={`${variant}-second`}>
-          <AccordionTrigger>Food and cafés</AccordionTrigger>
+        <AccordionItem value="returns">
+          <AccordionTrigger>Can I return an item?</AccordionTrigger>
           <AccordionContent>
-            Koshary on Farid Nada Street, fiteer in Atrib and Turkish coffee on
-            the corniche.
+            Yes, within 14 days. Keep the box and the receipt.
           </AccordionContent>
         </AccordionItem>
       </Accordion>
+      <p className="text-sm text-[var(--bh-content-subtle)]">
+        Open: {open || "none"}
+      </p>
     </div>
   )
 }
 
-function AccordionSizePreview({
-  size,
-  label,
-}: {
-  size: AccordionSize
-  label: string
-}) {
-  return (
-    <Accordion
-      data-audit-accordion
-      data-variant="bordered"
-      data-size={size}
-      type="single"
-      collapsible
-      defaultValue={`${size}-item`}
-      variant="bordered"
-      size={size}
-    >
-      <AccordionItem value={`${size}-item`}>
-        <AccordionTrigger>{label}</AccordionTrigger>
-        <AccordionContent>
-          Size {size} keeps the same alignment and animation behavior.
-        </AccordionContent>
-      </AccordionItem>
-    </Accordion>
-  )
-}
+/* ------------------------------------------------------------------ */
+/* Examples, one per variation                                         */
+/* ------------------------------------------------------------------ */
 
-const iconBadgeCode = `import { InfoIcon } from "lucide-react"
+const variants = ["default", "bordered", "cards", "soft"] as const
 
-<Accordion collapsible defaultValue="leave" type="single" variant="boxed">
-  <AccordionItem value="leave">
-    <AccordionTrigger badge={<Badge size="lg">New</Badge>} icon={<InfoIcon />}>
-      Sham El-Nessim picnic
-    </AccordionTrigger>
-    <AccordionContent>
-      The team picnic is at Al-Qanater gardens. The bus leaves Farid Nada Street at 9 AM.
-    </AccordionContent>
-  </AccordionItem>
-</Accordion>`
+const sizes = ["sm", "default", "lg"] as const
 
 const accordionAlternatives: DocAlternative[] = [
   {
-    id: "icon-badge",
-    title: "Leading icon and badge",
-    description:
-      "`icon` puts a 24px subtle glyph before the title and indents the panel under the title; `badge` sits 6 after the title. `boxed` is the Figma name for the cards surface.",
-    code: iconBadgeCode,
-    children: (
-      <Accordion className="max-w-[calc(var(--bh-space-19xl-384)+var(--bh-space-12xl-128))]" collapsible defaultValue="leave" type="single" variant="boxed">
-        <AccordionItem value="leave">
-          <AccordionTrigger badge={<Badge size="lg">New</Badge>} icon={<InfoIcon />}>
-            Sham El-Nessim picnic
-          </AccordionTrigger>
-          <AccordionContent>
-            The team picnic is at Al-Qanater gardens. The bus leaves Farid Nada Street at 9 AM.
-          </AccordionContent>
-        </AccordionItem>
-      </Accordion>
-    ),
-  },
-  {
     id: "variants",
     title: "Variants",
-    description:
-      "Default separators, a bordered card, individually elevated cards, and a soft tinted tray. Only the surface changes; the trigger rhythm is shared.",
-    code: variantsCode,
+    code: `const variants = ["default", "bordered", "cards", "soft"] as const
+
+return (
+  <div className="grid w-full gap-4 md:grid-cols-2">
+    {variants.map((variant) => (
+      <div key={variant} className="grid gap-2">
+        <p className="text-sm text-[var(--bh-content-subtle)]">{variant}</p>
+        <Accordion type="single" collapsible defaultValue="hours" variant={variant}>
+          <AccordionItem value="hours">
+            <AccordionTrigger>Opening hours</AccordionTrigger>
+            <AccordionContent>
+              We're open Sunday to Thursday, 9 AM to 5 PM.
+            </AccordionContent>
+          </AccordionItem>
+          <AccordionItem value="delivery">
+            <AccordionTrigger>Delivery</AccordionTrigger>
+            <AccordionContent>
+              Orders arrive in two to three working days.
+            </AccordionContent>
+          </AccordionItem>
+        </Accordion>
+      </div>
+    ))}
+  </div>
+)`,
     children: (
       <div className="grid w-full gap-4 md:grid-cols-2">
-        {accordionVariants.map((variant) => (
-          <AccordionVariantPreview
-            key={variant.id}
-            variant={variant.id}
-            label={variant.label}
-            arabic={variant.arabic}
-          />
+        {variants.map((variant) => (
+          <div key={variant} className="grid gap-2">
+            <p className="text-sm text-[var(--bh-content-subtle)]">{variant}</p>
+            <Accordion data-audit-accordion type="single" collapsible defaultValue="hours" variant={variant}>
+              <AccordionItem value="hours">
+                <AccordionTrigger>Opening hours</AccordionTrigger>
+                <AccordionContent>
+                  We're open Sunday to Thursday, 9 AM to 5 PM.
+                </AccordionContent>
+              </AccordionItem>
+              <AccordionItem value="delivery">
+                <AccordionTrigger>Delivery</AccordionTrigger>
+                <AccordionContent>
+                  Orders arrive in two to three working days.
+                </AccordionContent>
+              </AccordionItem>
+            </Accordion>
+          </div>
         ))}
       </div>
     ),
@@ -372,17 +223,52 @@ const accordionAlternatives: DocAlternative[] = [
   {
     id: "sizes",
     title: "Sizes",
-    description:
-      "sm, default, and lg change the trigger padding, content padding, and body type scale while keeping alignment and animation identical.",
-    code: sizesCode,
+    code: `const sizes = ["sm", "default", "lg"] as const
+
+return (
+  <div className="grid w-full gap-4">
+    {sizes.map((size) => (
+      <div key={size} className="grid gap-2">
+        <p className="text-sm text-[var(--bh-content-subtle)]">{size}</p>
+        <Accordion
+          type="single"
+          collapsible
+          defaultValue="reset"
+          size={size}
+          variant="bordered"
+        >
+          <AccordionItem value="reset">
+            <AccordionTrigger>How do I reset my password?</AccordionTrigger>
+            <AccordionContent>
+              Open Settings, then Security. We'll email you a link.
+            </AccordionContent>
+          </AccordionItem>
+        </Accordion>
+      </div>
+    ))}
+  </div>
+)`,
     children: (
       <div className="grid w-full gap-4">
-        {accordionSizes.map((size) => (
-          <AccordionSizePreview
-            key={size.id}
-            size={size.id}
-            label={size.label}
-          />
+        {sizes.map((size) => (
+          <div key={size} className="grid gap-2">
+            <p className="text-sm text-[var(--bh-content-subtle)]">{size}</p>
+            <Accordion
+              data-audit-accordion
+              type="single"
+              collapsible
+              defaultValue="reset"
+              size={size}
+              variant="bordered"
+            >
+              <AccordionItem value="reset">
+                <AccordionTrigger>How do I reset my password?</AccordionTrigger>
+                <AccordionContent>
+                  Open Settings, then Security. We'll email you a link.
+                </AccordionContent>
+              </AccordionItem>
+            </Accordion>
+          </div>
         ))}
       </div>
     ),
@@ -390,151 +276,361 @@ const accordionAlternatives: DocAlternative[] = [
   {
     id: "single",
     title: "Single expansion",
-    description:
-      "`type=\"single\"` with `collapsible` keeps one panel open at a time and allows closing the last open panel.",
-    code: singleCode,
+    code: `<Accordion
+  className="w-full max-w-xl"
+  type="single"
+  collapsible
+  defaultValue="support"
+  variant="bordered"
+>
+  <AccordionItem value="support">
+    <AccordionTrigger>How do I reset my password?</AccordionTrigger>
+    <AccordionContent>
+      Open Settings, then Security. We'll email you a link.
+    </AccordionContent>
+  </AccordionItem>
+  <AccordionItem value="billing">
+    <AccordionTrigger>Can I change my plan?</AccordionTrigger>
+    <AccordionContent>
+      Yes. Pick a new plan in Billing. It starts next month.
+    </AccordionContent>
+  </AccordionItem>
+  <AccordionItem value="office">
+    <AccordionTrigger>Where is your office?</AccordionTrigger>
+    <AccordionContent>
+      We're on Farid Nada Street in Banha, open 9 AM to 5 PM.
+    </AccordionContent>
+  </AccordionItem>
+</Accordion>`,
     children: (
-      <div className="w-full max-w-xl">
-        <Accordion
-          data-audit-accordion
-          data-variant="bordered"
-          data-size="default"
-          type="single"
-          collapsible
-          defaultValue="support"
-          variant="bordered"
-        >
-          <AccordionItem value="support">
-            <AccordionTrigger>
-              How do I get to Banha from Cairo?
-            </AccordionTrigger>
-            <AccordionContent>
-              Take the train from Ramses station. Express trains reach Banha in
-              about 45 minutes and run all day.
-            </AccordionContent>
-          </AccordionItem>
-          <AccordionItem value="billing">
-            <AccordionTrigger>Where can I park near Farid Nada Street?</AccordionTrigger>
-            <AccordionContent>
-              Use the public lot on Saad Zaghloul Street. It opens at 7 AM and
-              costs EGP 10 an hour.
-            </AccordionContent>
-          </AccordionItem>
-          <AccordionItem value="security">
-            <AccordionTrigger>When is Tell Atrib open to visitors?</AccordionTrigger>
-            <AccordionContent>
-              The site is open daily from 9 AM to 4 PM. Bring water and good
-              shoes for the walk.
-            </AccordionContent>
-          </AccordionItem>
-        </Accordion>
-      </div>
+      <Accordion
+        data-audit-accordion
+        className="w-full max-w-xl"
+        type="single"
+        collapsible
+        defaultValue="support"
+        variant="bordered"
+      >
+        <AccordionItem value="support">
+          <AccordionTrigger>How do I reset my password?</AccordionTrigger>
+          <AccordionContent>
+            Open Settings, then Security. We'll email you a link.
+          </AccordionContent>
+        </AccordionItem>
+        <AccordionItem value="billing">
+          <AccordionTrigger>Can I change my plan?</AccordionTrigger>
+          <AccordionContent>
+            Yes. Pick a new plan in Billing. It starts next month.
+          </AccordionContent>
+        </AccordionItem>
+        <AccordionItem value="office">
+          <AccordionTrigger>Where is your office?</AccordionTrigger>
+          <AccordionContent>
+            We're on Farid Nada Street in Banha, open 9 AM to 5 PM.
+          </AccordionContent>
+        </AccordionItem>
+      </Accordion>
     ),
   },
   {
-    id: "multiple-and-disabled",
-    title: "Multiple and disabled",
-    description:
-      "`type=\"multiple\"` keeps several panels open at once. A disabled item keeps its layout and spacing while blocking pointer and keyboard interaction.",
-    code: multipleCode,
+    id: "multiple",
+    title: "Multiple expansion",
+    code: `<Accordion
+  className="w-full max-w-xl"
+  type="multiple"
+  defaultValue={["email", "addresses"]}
+  variant="cards"
+>
+  <AccordionItem value="email">
+    <AccordionTrigger>Email alerts</AccordionTrigger>
+    <AccordionContent>
+      Get an email when your order ships.
+    </AccordionContent>
+  </AccordionItem>
+  <AccordionItem value="addresses">
+    <AccordionTrigger>Saved addresses</AccordionTrigger>
+    <AccordionContent>
+      Your home and work addresses stay at the top.
+    </AccordionContent>
+  </AccordionItem>
+  <AccordionItem value="payments">
+    <AccordionTrigger>Payment methods</AccordionTrigger>
+    <AccordionContent>
+      Pay by card or cash on delivery.
+    </AccordionContent>
+  </AccordionItem>
+</Accordion>`,
     children: (
-      <div className="w-full max-w-xl">
-        <Accordion
-          data-audit-accordion
-          data-variant="cards"
-          data-size="default"
-          type="multiple"
-          defaultValue={["email", "security"]}
-          variant="cards"
-        >
-          <AccordionItem value="email">
-            <AccordionTrigger>Train delay alerts</AccordionTrigger>
-            <AccordionContent>
-              Get a message when your train to Cairo or Alexandria runs late.
-            </AccordionContent>
-          </AccordionItem>
-          <AccordionItem value="security">
-            <AccordionTrigger>Saved stations</AccordionTrigger>
-            <AccordionContent>
-              Banha, Ramses and Qalyub stay pinned to the top of your search.
-            </AccordionContent>
-          </AccordionItem>
-          <AccordionItem value="premium" disabled>
-            <AccordionTrigger>Seat booking</AccordionTrigger>
-            <AccordionContent>
-              Booking seats on express trains is not open yet.
-            </AccordionContent>
-          </AccordionItem>
-        </Accordion>
-      </div>
+      <Accordion
+        data-audit-accordion
+        className="w-full max-w-xl"
+        type="multiple"
+        defaultValue={["email", "addresses"]}
+        variant="cards"
+      >
+        <AccordionItem value="email">
+          <AccordionTrigger>Email alerts</AccordionTrigger>
+          <AccordionContent>
+            Get an email when your order ships.
+          </AccordionContent>
+        </AccordionItem>
+        <AccordionItem value="addresses">
+          <AccordionTrigger>Saved addresses</AccordionTrigger>
+          <AccordionContent>
+            Your home and work addresses stay at the top.
+          </AccordionContent>
+        </AccordionItem>
+        <AccordionItem value="payments">
+          <AccordionTrigger>Payment methods</AccordionTrigger>
+          <AccordionContent>
+            Pay by card or cash on delivery.
+          </AccordionContent>
+        </AccordionItem>
+      </Accordion>
+    ),
+  },
+  {
+    id: "disabled",
+    title: "Disabled",
+    code: `<Accordion
+  className="w-full max-w-xl"
+  type="single"
+  collapsible
+  defaultValue="email"
+  variant="bordered"
+>
+  <AccordionItem value="email">
+    <AccordionTrigger>Email alerts</AccordionTrigger>
+    <AccordionContent>
+      Get an email when your order ships.
+    </AccordionContent>
+  </AccordionItem>
+  <AccordionItem value="gift-cards" disabled>
+    <AccordionTrigger>Gift cards</AccordionTrigger>
+    <AccordionContent>
+      Gift cards are not available yet.
+    </AccordionContent>
+  </AccordionItem>
+</Accordion>`,
+    children: (
+      <Accordion
+        data-audit-accordion
+        className="w-full max-w-xl"
+        type="single"
+        collapsible
+        defaultValue="email"
+        variant="bordered"
+      >
+        <AccordionItem value="email">
+          <AccordionTrigger>Email alerts</AccordionTrigger>
+          <AccordionContent>
+            Get an email when your order ships.
+          </AccordionContent>
+        </AccordionItem>
+        <AccordionItem value="gift-cards" disabled>
+          <AccordionTrigger>Gift cards</AccordionTrigger>
+          <AccordionContent>
+            Gift cards are not available yet.
+          </AccordionContent>
+        </AccordionItem>
+      </Accordion>
+    ),
+  },
+  {
+    id: "controlled",
+    title: "Controlled",
+    code: `const [open, setOpen] = React.useState("delivery")
+
+return (
+  <div className="grid w-full max-w-xl gap-3">
+    <Accordion
+      type="single"
+      collapsible
+      value={open}
+      onValueChange={setOpen}
+      variant="bordered"
+    >
+      <AccordionItem value="delivery">
+        <AccordionTrigger>When will my order arrive?</AccordionTrigger>
+        <AccordionContent>
+          Orders arrive in two to three working days.
+        </AccordionContent>
+      </AccordionItem>
+      <AccordionItem value="returns">
+        <AccordionTrigger>Can I return an item?</AccordionTrigger>
+        <AccordionContent>
+          Yes, within 14 days. Keep the box and the receipt.
+        </AccordionContent>
+      </AccordionItem>
+    </Accordion>
+    <p className="text-sm text-[var(--bh-content-subtle)]">
+      Open: {open || "none"}
+    </p>
+  </div>
+)`,
+    children: <ControlledExample />,
+  },
+  {
+    id: "icon",
+    title: "With icon",
+    code: `import { InfoIcon } from "lucide-react"
+
+<Accordion
+  className="w-full max-w-xl"
+  type="single"
+  collapsible
+  defaultValue="picnic"
+  variant="boxed"
+>
+  <AccordionItem value="picnic">
+    <AccordionTrigger icon={<InfoIcon />}>Team picnic</AccordionTrigger>
+    <AccordionContent>
+      We're off to the park on Sham El-Nessim. The bus leaves at 9 AM.
+    </AccordionContent>
+  </AccordionItem>
+</Accordion>`,
+    children: (
+      <Accordion
+        data-audit-accordion
+        className="w-full max-w-xl"
+        type="single"
+        collapsible
+        defaultValue="picnic"
+        variant="boxed"
+      >
+        <AccordionItem value="picnic">
+          <AccordionTrigger icon={<InfoIcon />}>Team picnic</AccordionTrigger>
+          <AccordionContent>
+            We're off to the park on Sham El-Nessim. The bus leaves at 9 AM.
+          </AccordionContent>
+        </AccordionItem>
+      </Accordion>
+    ),
+  },
+  {
+    id: "badge",
+    title: "With badge",
+    code: `<Accordion
+  className="w-full max-w-xl"
+  type="single"
+  collapsible
+  defaultValue="updates"
+  variant="boxed"
+>
+  <AccordionItem value="updates">
+    <AccordionTrigger badge={<Badge size="lg">New</Badge>}>
+      What's new this month
+    </AccordionTrigger>
+    <AccordionContent>
+      You can now pay with a wallet and track orders on a map.
+    </AccordionContent>
+  </AccordionItem>
+</Accordion>`,
+    children: (
+      <Accordion
+        data-audit-accordion
+        className="w-full max-w-xl"
+        type="single"
+        collapsible
+        defaultValue="updates"
+        variant="boxed"
+      >
+        <AccordionItem value="updates">
+          <AccordionTrigger badge={<Badge size="lg">New</Badge>}>
+            What's new this month
+          </AccordionTrigger>
+          <AccordionContent>
+            You can now pay with a wallet and track orders on a map.
+          </AccordionContent>
+        </AccordionItem>
+      </Accordion>
     ),
   },
   {
     id: "auto-direction",
-    title: "Mixed content direction",
-    description:
-      "Each trigger and panel resolves its own `dir` from its text, so an Arabic question sits correctly inside an otherwise English list.",
-    code: autoDirectionCode,
+    title: "Mixed direction",
+    code: `<Accordion
+  className="w-full max-w-xl"
+  type="single"
+  collapsible
+  defaultValue="english"
+  variant="bordered"
+>
+  <AccordionItem value="english">
+    <AccordionTrigger>Is the app in English too?</AccordionTrigger>
+    <AccordionContent>
+      Yes. Every screen is available in both languages.
+    </AccordionContent>
+  </AccordionItem>
+  <AccordionItem value="arabic">
+    <AccordionTrigger>هل التطبيق متاح بالعربية؟</AccordionTrigger>
+    <AccordionContent>
+      نعم. كل الشاشات متاحة باللغتين، ويمكنك التبديل من الإعدادات.
+    </AccordionContent>
+  </AccordionItem>
+</Accordion>`,
     children: (
-      <div className="w-full max-w-xl">
-        <Accordion
-          data-audit-accordion
-          data-variant="bordered"
-          data-size="default"
-          type="single"
-          collapsible
-          defaultValue="support"
-          variant="bordered"
-        >
-          <AccordionItem value="support">
-            <AccordionTrigger>
-              Is the timetable in English too?
-            </AccordionTrigger>
-            <AccordionContent>
-              Yes. Every train, platform and stop is listed in both languages.
-            </AccordionContent>
-          </AccordionItem>
-          <AccordionItem value="arabic">
-            <AccordionTrigger>هل الجدول متاح بالعربية؟</AccordionTrigger>
-            <AccordionContent>
-              نعم. تظهر مواعيد القطارات والأرصفة والمحطات بالعربية والإنجليزية،
-              ويمكنك التبديل بينهما من الإعدادات.
-            </AccordionContent>
-          </AccordionItem>
-        </Accordion>
-      </div>
+      <Accordion
+        data-audit-accordion
+        className="w-full max-w-xl"
+        type="single"
+        collapsible
+        defaultValue="english"
+        variant="bordered"
+      >
+        <AccordionItem value="english">
+          <AccordionTrigger>Is the app in English too?</AccordionTrigger>
+          <AccordionContent>
+            Yes. Every screen is available in both languages.
+          </AccordionContent>
+        </AccordionItem>
+        <AccordionItem value="arabic">
+          <AccordionTrigger>هل التطبيق متاح بالعربية؟</AccordionTrigger>
+          <AccordionContent>
+            نعم. كل الشاشات متاحة باللغتين، ويمكنك التبديل من الإعدادات.
+          </AccordionContent>
+        </AccordionItem>
+      </Accordion>
     ),
   },
   {
     id: "rtl",
-    title: "RTL",
-    description:
-      "Arabic content on a mirrored layout: the chevron moves to the inline end and the soft tray padding flips without any per-locale override.",
-    code: rtlCode,
+    title: "Right to left",
+    code: `<div dir="rtl" className="w-full max-w-xl">
+  <Accordion type="single" collapsible defaultValue="reset" variant="soft">
+    <AccordionItem value="reset">
+      <AccordionTrigger>كيف أعيد تعيين كلمة المرور؟</AccordionTrigger>
+      <AccordionContent>
+        افتح الإعدادات ثم الأمان، وسنرسل لك رابطاً بالبريد.
+      </AccordionContent>
+    </AccordionItem>
+    <AccordionItem value="plan">
+      <AccordionTrigger>هل يمكنني تغيير خطتي؟</AccordionTrigger>
+      <AccordionContent>
+        نعم. اختر خطة جديدة من الفوترة، وتبدأ من الشهر القادم.
+      </AccordionContent>
+    </AccordionItem>
+  </Accordion>
+</div>`,
     children: (
       <div dir="rtl" className="w-full max-w-xl">
         <Accordion
           data-audit-accordion
-          data-variant="soft"
-          data-size="default"
           type="single"
           collapsible
           defaultValue="reset"
           variant="soft"
         >
           <AccordionItem value="reset">
-            <AccordionTrigger>
-              كيف أصل إلى بنها من القاهرة؟
-            </AccordionTrigger>
+            <AccordionTrigger>كيف أعيد تعيين كلمة المرور؟</AccordionTrigger>
             <AccordionContent>
-              اركب القطار من محطة رمسيس. يصل القطار السريع إلى بنها في نحو 45
-              دقيقة، والقطارات تعمل طوال اليوم.
+              افتح الإعدادات ثم الأمان، وسنرسل لك رابطاً بالبريد.
             </AccordionContent>
           </AccordionItem>
           <AccordionItem value="plan">
-            <AccordionTrigger>أين أركن قرب شارع فريد ندا؟</AccordionTrigger>
+            <AccordionTrigger>هل يمكنني تغيير خطتي؟</AccordionTrigger>
             <AccordionContent>
-              الموقف العام في شارع سعد زغلول يفتح في السابعة صباحاً، ورسوم الساعة 10 ج.م.
+              نعم. اختر خطة جديدة من الفوترة، وتبدأ من الشهر القادم.
             </AccordionContent>
           </AccordionItem>
         </Accordion>
