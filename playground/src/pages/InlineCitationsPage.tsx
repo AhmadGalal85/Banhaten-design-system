@@ -14,12 +14,12 @@ import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-pa
 const sources: CitationSource[] = [
   {
     host: "banhaten.com",
-    label: "Banha–Ramses winter timetable",
+    label: "Winter train timetable",
     url: "https://banhaten.com/banha/winter-timetable",
   },
   {
     host: "banhaten.com",
-    label: "Banha station rider survey, 2026",
+    label: "Rider survey, 2026",
     url: "https://banhaten.com/banha/rider-survey-2026",
   },
 ]
@@ -27,12 +27,12 @@ const sources: CitationSource[] = [
 const arabicSources: CitationSource[] = [
   {
     host: "banhaten.com",
-    label: "جدول قطارات بنها–رمسيس الشتوي",
+    label: "جدول القطارات الشتوي",
     url: "https://banhaten.com/banha/winter-timetable",
   },
   {
     host: "banhaten.com",
-    label: "استبيان ركاب محطة بنها 2026",
+    label: "استبيان الركاب 2026",
     url: "https://banhaten.com/banha/rider-survey-2026",
   },
 ]
@@ -45,8 +45,8 @@ const baseCode = `import {
 } from "@/components/ui/inline-citations"
 
 const sources: CitationSource[] = [
-  { host: "banhaten.com", label: "Banha–Ramses winter timetable", url: "https://banhaten.com/banha/winter-timetable" },
-  { host: "banhaten.com", label: "Banha station rider survey, 2026", url: "https://banhaten.com/banha/rider-survey-2026" },
+  { host: "banhaten.com", label: "Winter train timetable", url: "https://banhaten.com/banha/winter-timetable" },
+  { host: "banhaten.com", label: "Rider survey, 2026", url: "https://banhaten.com/banha/rider-survey-2026" },
 ]
 
 export function InlineCitationsBase() {
@@ -54,23 +54,32 @@ export function InlineCitationsBase() {
     <InlineCitations sources={sources}>
       <CitationProse>
         Express trains to Cairo take 40 minutes
-        <CitationMark n={1} />, though crowding is heavy on Thursday evenings
+        <CitationMark n={1} />, but they are crowded on Thursday evenings
         <CitationMark n={2} />.
       </CitationProse>
     </InlineCitations>
   )
 }`
 
-const proseOnlyCode = `<InlineCitations showSources={false} sources={sources}>
+const withoutSourcesCode = `<InlineCitations
+  className="max-w-[var(--bh-space-19xl-384)]"
+  showSources={false}
+  sources={sources}
+>
   <CitationProse>
-    Express trains to Cairo take 40 minutes<CitationMark n={1} />.
+    Express trains to Cairo take 40 minutes
+    <CitationMark n={1} />.
   </CitationProse>
 </InlineCitations>`
 
 const segmentsCode = `// Model output with citations already attached to its spans.
-type Segment = { cite?: number; text: string }
+const segments: { cite?: number; text: string }[] = [
+  { cite: 1, text: "Express trains leave Banha every 30 minutes" },
+  { cite: 2, text: ", so most riders skip the timetable" },
+  { text: "." },
+]
 
-<InlineCitations sources={sources}>
+<InlineCitations className="max-w-[var(--bh-space-19xl-384)]" sources={sources}>
   <CitationProse>
     {segments.map((segment, index) => (
       <React.Fragment key={index}>
@@ -81,24 +90,55 @@ type Segment = { cite?: number; text: string }
   </CitationProse>
 </InlineCitations>`
 
-const listCode = `<CitationList sources={sources} />`
+const listCode = `<CitationList
+  className="w-full max-w-[var(--bh-space-19xl-384)]"
+  sources={sources}
+/>`
 
-const rtlCode = `<div dir="rtl">
+const standaloneCode = `<p className="m-0 max-w-[var(--bh-space-19xl-384)]">
+  The 9:00 AM train is back on the winter timetable
+  <CitationMark
+    href="https://banhaten.com/banha/winter-timetable"
+    label="Winter train timetable"
+    n={1}
+  />
+  .
+</p>`
+
+const labelsCode = `<InlineCitations
+  className="max-w-[var(--bh-space-19xl-384)]"
+  labels={{
+    citation: (n, label) => \`Source \${n}, \${label}\`,
+    sources: "Where this comes from",
+  }}
+  sources={sources}
+>
+  <CitationProse>
+    Most riders take the train before 8:00 AM
+    <CitationMark n={2} />.
+  </CitationProse>
+</InlineCitations>`
+
+const rtlCode = `<div className="w-full max-w-[var(--bh-space-19xl-384)]" dir="rtl">
   <InlineCitations
-    labels={{ citation: (n, label) => \`مرجع \${n}: \${label}\`, sources: "المصادر" }}
+    labels={{
+      citation: (n, label) => \`مرجع \${n}: \${label}\`,
+      sources: "المصادر",
+    }}
     sources={arabicSources}
   >
     <CitationProse>
-      يبلغ القطار القاهرة في أربعين دقيقة<CitationMark n={1} />، لكن
-      الازدحام شديد مساء كل خميس<CitationMark n={2} />.
+      يبلغ القطار القاهرة في أربعين دقيقة
+      <CitationMark n={1} />، لكن الازدحام شديد مساء كل خميس
+      <CitationMark n={2} />.
     </CitationProse>
   </InlineCitations>
 </div>`
 
 const segments: { cite?: number; text: string }[] = [
-  { cite: 1, text: "Express trains leave Banha for Ramses every 30 minutes" },
-  { cite: 2, text: ", which is why most riders skip the timetable" },
-  { text: ". Wrapping a figure like [1] in plain text keeps it literal." },
+  { cite: 1, text: "Express trains leave Banha every 30 minutes" },
+  { cite: 2, text: ", so most riders skip the timetable" },
+  { text: "." },
 ]
 
 export function InlineCitationsPage() {
@@ -106,13 +146,13 @@ export function InlineCitationsPage() {
     <ComponentDocPage
       componentId="inline-citations"
       title="Inline Citations"
-      description="Prose with superscript citation chips that link to their sources and reveal the reference name on hover, plus a compact source list with host and external-link affordance."
+      description="Numbered links in text that point to the sources behind it."
       base={{
         children: (
           <InlineCitations className="max-w-[var(--bh-space-19xl-384)]" sources={sources}>
             <CitationProse>
               Express trains to Cairo take 40 minutes
-              <CitationMark n={1} />, though crowding is heavy on Thursday evenings
+              <CitationMark n={1} />, but they are crowded on Thursday evenings
               <CitationMark n={2} />.
             </CitationProse>
           </InlineCitations>
@@ -160,10 +200,8 @@ export function InlineCitationsPage() {
 const alternatives: DocAlternative[] = [
   {
     id: "prose-only",
-    title: "Prose only",
-    description:
-      "Hide the source list when the conversation renders one consolidated reference panel elsewhere.",
-    code: proseOnlyCode,
+    title: "Without source list",
+    code: withoutSourcesCode,
     children: (
       <InlineCitations
         className="max-w-[var(--bh-space-19xl-384)]"
@@ -179,9 +217,7 @@ const alternatives: DocAlternative[] = [
   },
   {
     id: "segments",
-    title: "From structured model output",
-    description:
-      "Map the citation spans your model returns onto CitationMark. Nothing is parsed out of the text, so a literal [1] stays text.",
+    title: "From model output",
     code: segmentsCode,
     children: (
       <InlineCitations className="max-w-[var(--bh-space-19xl-384)]" sources={sources}>
@@ -199,8 +235,6 @@ const alternatives: DocAlternative[] = [
   {
     id: "list",
     title: "Source list",
-    description:
-      "The reference list stands alone under any answer: number, label, host, and an arrow that settles into place on hover or focus.",
     code: listCode,
     children: (
       <CitationList
@@ -210,10 +244,44 @@ const alternatives: DocAlternative[] = [
     ),
   },
   {
+    id: "standalone-mark",
+    title: "Mark on its own",
+    code: standaloneCode,
+    children: (
+      <p className="m-0 max-w-[var(--bh-space-19xl-384)]">
+        The 9:00 AM train is back on the winter timetable
+        <CitationMark
+          href="https://banhaten.com/banha/winter-timetable"
+          label="Winter train timetable"
+          n={1}
+        />
+        .
+      </p>
+    ),
+  },
+  {
+    id: "labels",
+    title: "Custom labels",
+    code: labelsCode,
+    children: (
+      <InlineCitations
+        className="max-w-[var(--bh-space-19xl-384)]"
+        labels={{
+          citation: (n, label) => `Source ${n}, ${label}`,
+          sources: "Where this comes from",
+        }}
+        sources={sources}
+      >
+        <CitationProse>
+          Most riders take the train before 8:00 AM
+          <CitationMark n={2} />.
+        </CitationProse>
+      </InlineCitations>
+    ),
+  },
+  {
     id: "rtl",
-    title: "RTL citations",
-    description:
-      "Arabic prose inherits direction, chips keep logical margins, hosts stay LTR, and the external arrow mirrors.",
+    title: "Right to left",
     code: rtlCode,
     children: (
       <div className="w-full max-w-[var(--bh-space-19xl-384)]" dir="rtl">
