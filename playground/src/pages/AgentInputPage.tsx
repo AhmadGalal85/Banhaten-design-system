@@ -58,14 +58,61 @@ const arabicSkills: AgentInputSkill[] = [
   { icon: <GlobeIcon />, id: "web-search", name: "بحث في الويب" },
 ]
 
-const enhanced =
-  "Write a short notice for riders at Banha station: the 8:10 express to Ramses is running 25 minutes late and now arrives at 9:20. Keep it friendly, add an Arabic version, and say where riders can follow live updates."
-
 async function mockEnhance(_prompt: string, signal: AbortSignal) {
   await new Promise((resolve) => setTimeout(resolve, 2500))
   if (signal.aborted) throw new DOMException("Aborted", "AbortError")
-  return enhanced
+  return "Write a friendly note for customers: the shop opens at 11 AM on Monday. Add an Arabic version too."
 }
+
+/* Source snippets shared by the example code strings. */
+
+const modelsSource = `import { BotIcon, BrainIcon, SparklesIcon } from "lucide-react"
+import { AgentInput, type AgentInputModel } from "@/components/ui/agent-input"
+
+const models: AgentInputModel[] = [
+  {
+    description: "Most capable for complex, multi-step reasoning.",
+    icon: <SparklesIcon />,
+    id: "reasoning-xl",
+    meta: "200k context",
+    name: "Reasoning XL",
+  },
+  {
+    description: "Fast all-rounder with strong tool use.",
+    icon: <BotIcon />,
+    id: "general-pro",
+    meta: "400k context",
+    name: "General Pro",
+  },
+  {
+    description: "Long-context model for large documents and codebases.",
+    icon: <BrainIcon />,
+    id: "long-context",
+    meta: "1M context",
+    name: "Long Context",
+  },
+]`
+
+const skillsSource = `import {
+  FileSearchIcon,
+  GlobeIcon,
+  ListCollapseIcon,
+  SparklesIcon,
+} from "lucide-react"
+import { AgentInput, type AgentInputSkill } from "@/components/ui/agent-input"
+
+const skills: AgentInputSkill[] = [
+  { icon: <FileSearchIcon />, id: "deep-research", name: "Deep research" },
+  { icon: <ListCollapseIcon />, id: "code-review", name: "Code review" },
+  { icon: <GlobeIcon />, id: "web-search", name: "Web search" },
+  { icon: <SparklesIcon />, id: "summarize", name: "Summarize" },
+]`
+
+const enhanceSource = `async function mockEnhance(_prompt: string, signal: AbortSignal) {
+  await new Promise((resolve) => setTimeout(resolve, 2500))
+  if (signal.aborted) throw new DOMException("Aborted", "AbortError")
+  return "Write a friendly note for customers: the shop opens at 11 AM on Monday. Add an Arabic version too."
+}`
 
 const baseCode = `import { AgentInput } from "@/components/ui/agent-input"
 
@@ -82,127 +129,9 @@ export function AgentInputBase() {
   )
 }`
 
-const minimalCode = `<AgentInput onSend={({ text }) => submit(text)} placeholder="Message" />`
-
-const controlledCode = `const [attachments, setAttachments] = useState<AgentInputAttachment[]>([
-  { id: "brief", kind: "file", name: "winter-timetable.pdf" },
-  { id: "hero", kind: "image", name: "platform-2.png" },
-])
-
-<AgentInput
-  attachments={attachments}
-  defaultSelectedSkills={["deep-research"]}
-  onAttachmentsChange={setAttachments}
-  skills={skills}
-/>`
-
-const disabledCode = `<AgentInput defaultValue="Waiting for the previous run to finish…" disabled skills={skills} />`
-
-const rtlCode = `<div dir="rtl">
-  <AgentInput
-    labels={{
-      addFiles: "إرفاق ملفات",
-      addMenu: "إضافة مرفق أو تغيير النموذج",
-      addPhotos: "إضافة صور",
-      enhance: "تحسين الطلب",
-      enhancing: "جارٍ تحسين الطلب",
-      model: "النموذج",
-      noSkills: "لا توجد مهارات مطابقة",
-      placeholder: "اسأل الوكيل الذكي",
-      removeAttachment: (name) => \`إزالة \${name}\`,
-      removeSkill: (name) => \`إزالة \${name}\`,
-      revert: "تراجع",
-      send: "إرسال",
-      skills: "المهارات",
-    }}
-    models={models}
-    onEnhance={enhancePrompt}
-    skills={arabicSkills}
-  />
-</div>`
-
-const noticesCode = `<AgentInput
-  notices={
-    <>
-      {askToNotify && (
-        <AgentInputNotice
-          action={<Button onClick={requestNotifications} size="sm">Notify</Button>}
-          onDismiss={() => setAskToNotify(false)}
-        >
-          Get notified when the delay notice is ready.
-        </AgentInputNotice>
-      )}
-      {modelNotice && (
-        <AgentInputNotice
-          action={<AgentInputNoticeLink href="/models">Learn more</AgentInputNoticeLink>}
-          onDismiss={() => setModelNotice(false)}
-          tone="subtle"
-        >
-          Reasoning XL is currently unavailable.
-        </AgentInputNotice>
-      )}
-    </>
-  }
-  models={models}
-/>`
-
-function WithNotices({ rtl = false }: { rtl?: boolean }) {
-  const [askToNotify, setAskToNotify] = React.useState(true)
-  const [modelNotice, setModelNotice] = React.useState(true)
-
-  return (
-    <div className="grid w-full max-w-[var(--bh-space-19xl-384)] gap-[var(--bh-space-xl-12)]">
-      <AgentInput
-        labels={rtl ? { placeholder: "اسأل الوكيل الذكي" } : undefined}
-        models={models}
-        notices={
-          <>
-            {askToNotify ? (
-              <AgentInputNotice
-                action={
-                  <Button onClick={() => setAskToNotify(false)} size="sm">
-                    {rtl ? "إشعاري" : "Notify"}
-                  </Button>
-                }
-                dismissLabel={rtl ? "إغلاق" : undefined}
-                onDismiss={() => setAskToNotify(false)}
-              >
-                {rtl ? "نبّهني عندما يجهز إشعار التأخير." : "Get notified when the delay notice is ready."}
-              </AgentInputNotice>
-            ) : null}
-            {modelNotice ? (
-              <AgentInputNotice
-                action={
-                  <AgentInputNoticeLink href="#agent-input">
-                    {rtl ? "اعرف المزيد" : "Learn more"}
-                  </AgentInputNoticeLink>
-                }
-                dismissLabel={rtl ? "إغلاق" : undefined}
-                onDismiss={() => setModelNotice(false)}
-                tone="subtle"
-              >
-                {rtl ? "النموذج Reasoning XL غير متاح حاليًا." : "Reasoning XL is currently unavailable."}
-              </AgentInputNotice>
-            ) : null}
-          </>
-        }
-      />
-      {!askToNotify && !modelNotice ? (
-        <Button
-          className="justify-self-start"
-          onClick={() => {
-            setAskToNotify(true)
-            setModelNotice(true)
-          }}
-          size="sm"
-          variant="soft"
-        >
-          {rtl ? "إظهار الإشعارات" : "Show notices again"}
-        </Button>
-      ) : null}
-    </div>
-  )
-}
+/* ------------------------------------------------------------------ */
+/* Live previews that need state                                       */
+/* ------------------------------------------------------------------ */
 
 function Sendable(props: React.ComponentProps<typeof AgentInput>) {
   const [sent, setSent] = React.useState<AgentInputPayload | null>(null)
@@ -223,19 +152,151 @@ function Sendable(props: React.ComponentProps<typeof AgentInput>) {
   )
 }
 
-function ControlledAttachments() {
+function ControlledValueExample() {
+  const [draft, setDraft] = React.useState("Summarize this week's orders")
+
+  return (
+    <div className="grid w-full max-w-[var(--bh-space-19xl-384)] gap-3">
+      <AgentInput onValueChange={setDraft} value={draft} />
+      <div className="flex flex-wrap items-center gap-3">
+        <Button onClick={() => setDraft("")} size="sm" variant="soft">
+          Clear
+        </Button>
+        <p className="text-sm text-[var(--bh-content-subtle)]">
+          {draft.length} characters
+        </p>
+      </div>
+    </div>
+  )
+}
+
+function ControlledAttachmentsExample() {
   const [attachments, setAttachments] = React.useState<AgentInputAttachment[]>([
-    { id: "brief", kind: "file", name: "winter-timetable.pdf" },
-    { id: "hero", kind: "image", name: "platform-2.png" },
+    { id: "brief", kind: "file", name: "opening-hours.pdf" },
+    { id: "hero", kind: "image", name: "shop-front.png" },
   ])
 
   return (
-    <Sendable
-      attachments={attachments}
-      defaultSelectedSkills={["deep-research"]}
-      onAttachmentsChange={setAttachments}
-      skills={skills}
-    />
+    <div className="grid w-full max-w-[var(--bh-space-19xl-384)] gap-3">
+      <AgentInput
+        attachments={attachments}
+        onAttachmentsChange={setAttachments}
+      />
+      <p className="text-sm text-[var(--bh-content-subtle)]">
+        {attachments.length} attached
+      </p>
+    </div>
+  )
+}
+
+function NoticesExample() {
+  const [askToNotify, setAskToNotify] = React.useState(true)
+  const [modelNotice, setModelNotice] = React.useState(true)
+
+  return (
+    <div className="grid w-full max-w-[var(--bh-space-19xl-384)] gap-3">
+      <AgentInput
+        notices={
+          <>
+            {askToNotify ? (
+              <AgentInputNotice
+                action={
+                  <Button onClick={() => setAskToNotify(false)} size="sm">
+                    Notify
+                  </Button>
+                }
+                onDismiss={() => setAskToNotify(false)}
+              >
+                Get notified when your draft is ready.
+              </AgentInputNotice>
+            ) : null}
+            {modelNotice ? (
+              <AgentInputNotice
+                action={
+                  <AgentInputNoticeLink href="#agent-input">
+                    Learn more
+                  </AgentInputNoticeLink>
+                }
+                onDismiss={() => setModelNotice(false)}
+                tone="subtle"
+              >
+                Reasoning XL is currently unavailable.
+              </AgentInputNotice>
+            ) : null}
+          </>
+        }
+      />
+      {!askToNotify && !modelNotice ? (
+        <Button
+          className="justify-self-start"
+          onClick={() => {
+            setAskToNotify(true)
+            setModelNotice(true)
+          }}
+          size="sm"
+          variant="soft"
+        >
+          Show notices again
+        </Button>
+      ) : null}
+    </div>
+  )
+}
+
+function NoticesRtlExample() {
+  const [askToNotify, setAskToNotify] = React.useState(true)
+  const [modelNotice, setModelNotice] = React.useState(true)
+
+  return (
+    <div dir="rtl" className="grid w-full max-w-[var(--bh-space-19xl-384)] gap-3">
+      <AgentInput
+        labels={{ placeholder: "اسأل الوكيل الذكي" }}
+        notices={
+          <>
+            {askToNotify ? (
+              <AgentInputNotice
+                action={
+                  <Button onClick={() => setAskToNotify(false)} size="sm">
+                    إشعاري
+                  </Button>
+                }
+                dismissLabel="إغلاق"
+                onDismiss={() => setAskToNotify(false)}
+              >
+                نبّهني عندما تجهز المسودة.
+              </AgentInputNotice>
+            ) : null}
+            {modelNotice ? (
+              <AgentInputNotice
+                action={
+                  <AgentInputNoticeLink href="#agent-input">
+                    اعرف المزيد
+                  </AgentInputNoticeLink>
+                }
+                dismissLabel="إغلاق"
+                onDismiss={() => setModelNotice(false)}
+                tone="subtle"
+              >
+                النموذج Reasoning XL غير متاح حاليًا.
+              </AgentInputNotice>
+            ) : null}
+          </>
+        }
+      />
+      {!askToNotify && !modelNotice ? (
+        <Button
+          className="justify-self-start"
+          onClick={() => {
+            setAskToNotify(true)
+            setModelNotice(true)
+          }}
+          size="sm"
+          variant="soft"
+        >
+          إظهار الإشعارات
+        </Button>
+      ) : null}
+    </div>
   )
 }
 
@@ -244,14 +305,12 @@ export function AgentInputPage() {
     <ComponentDocPage
       componentId="agent-input"
       title="Agent Input"
-      description="A composable AI prompt field: auto-growing editor, slash-command skill palette, skill and attachment chips, an add menu for files, skills, and models, prompt enhancement with an opt-in sweeping accent ring, and a send action."
+      description="The prompt field for talking to an AI agent, with skills, attachments and a send button."
       base={{
         children: (
           <Sendable models={models} onEnhance={mockEnhance} skills={skills} />
         ),
         code: baseCode,
-        description:
-          "Type to enable Enhance prompt and Send, press / to open the skill palette, and use the add button for photos, files, skills, and the model list. The frame, editor, chips, and menu all resolve through Banhaten primitives and tokens.",
       }}
       anatomy={{
         description:
@@ -275,7 +334,7 @@ export function AgentInputPage() {
                 selection.content === "chips" ? ["code-review"] : []
               }
               defaultValue={
-                selection.content === "empty" ? "" : "Draft the train delay notice"
+                selection.content === "empty" ? "" : "Draft a note for customers"
               }
               skills={skills}
             />
@@ -287,51 +346,216 @@ export function AgentInputPage() {
   )
 }
 
+/* ------------------------------------------------------------------ */
+/* Examples, one per variation                                         */
+/* ------------------------------------------------------------------ */
+
 const alternatives: DocAlternative[] = [
   {
     id: "minimal",
-    title: "Minimal composer",
-    description:
-      "Without models, skills, or an enhance handler the field reduces to the editor, the add button for attachments, and send.",
-    code: minimalCode,
-    children: <Sendable labels={{ placeholder: "Message" }} />,
-  },
-  {
-    id: "controlled",
-    title: "Controlled attachments and preselected skills",
-    description:
-      "Attachments can be owned by the caller, for example when uploads are already in flight, and skills can be preselected from a saved prompt.",
-    code: controlledCode,
-    children: <ControlledAttachments />,
-  },
-  {
-    id: "notices",
-    title: "Notices",
-    description:
-      "AgentInputNotice strips tuck under the frame's top edge: a muted prompt with a Notify button and a subtle status notice with a Learn more link. Each dismisses on its own; the frame overlaps the last one.",
-    code: noticesCode,
-    children: <WithNotices />,
-  },
-  {
-    id: "notices-rtl",
-    title: "Notices in RTL",
-    description:
-      "Notices mirror with the field: the message starts at the logical start and the action and dismiss button sit at the logical end.",
-    code: `<div dir="rtl">
-  <AgentInput notices={…} />
+    title: "Minimal",
+    code: `<div className="w-full max-w-[var(--bh-space-19xl-384)]">
+  <AgentInput labels={{ placeholder: "Message" }} />
 </div>`,
     children: (
-      <div className="w-full max-w-[var(--bh-space-19xl-384)]" dir="rtl">
-        <WithNotices rtl />
+      <div className="w-full max-w-[var(--bh-space-19xl-384)]">
+        <AgentInput labels={{ placeholder: "Message" }} />
       </div>
     ),
   },
   {
+    id: "models",
+    title: "Models",
+    code: `${modelsSource}
+
+<div className="w-full max-w-[var(--bh-space-19xl-384)]">
+  <AgentInput defaultModel="general-pro" models={models} />
+</div>`,
+    children: (
+      <div className="w-full max-w-[var(--bh-space-19xl-384)]">
+        <AgentInput defaultModel="general-pro" models={models} />
+      </div>
+    ),
+  },
+  {
+    id: "skills",
+    title: "Skills",
+    code: `${skillsSource}
+
+<div className="w-full max-w-[var(--bh-space-19xl-384)]">
+  <AgentInput labels={{ placeholder: "Type / for skills" }} skills={skills} />
+</div>`,
+    children: (
+      <div className="w-full max-w-[var(--bh-space-19xl-384)]">
+        <AgentInput labels={{ placeholder: "Type / for skills" }} skills={skills} />
+      </div>
+    ),
+  },
+  {
+    id: "selected-skills",
+    title: "Preselected skills",
+    code: `${skillsSource}
+
+<div className="w-full max-w-[var(--bh-space-19xl-384)]">
+  <AgentInput
+    defaultSelectedSkills={["deep-research", "summarize"]}
+    skills={skills}
+  />
+</div>`,
+    children: (
+      <div className="w-full max-w-[var(--bh-space-19xl-384)]">
+        <AgentInput
+          defaultSelectedSkills={["deep-research", "summarize"]}
+          skills={skills}
+        />
+      </div>
+    ),
+  },
+  {
+    id: "enhance",
+    title: "Enhance prompt",
+    code: `${enhanceSource}
+
+<div className="w-full max-w-[var(--bh-space-19xl-384)]">
+  <AgentInput defaultValue="note for customers, shop opens late monday" onEnhance={mockEnhance} />
+</div>`,
+    children: (
+      <div className="w-full max-w-[var(--bh-space-19xl-384)]">
+        <AgentInput defaultValue="note for customers, shop opens late monday" onEnhance={mockEnhance} />
+      </div>
+    ),
+  },
+  {
+    id: "enhance-ring",
+    title: "Enhance ring",
+    code: `${enhanceSource}
+
+<div className="w-full max-w-[var(--bh-space-19xl-384)]">
+  <AgentInput
+    defaultValue="note for customers, shop opens late monday"
+    enhanceRing
+    onEnhance={mockEnhance}
+  />
+</div>`,
+    children: (
+      <div className="w-full max-w-[var(--bh-space-19xl-384)]">
+        <AgentInput
+          defaultValue="note for customers, shop opens late monday"
+          enhanceRing
+          onEnhance={mockEnhance}
+        />
+      </div>
+    ),
+  },
+  {
+    id: "controlled-value",
+    title: "Controlled",
+    code: `const [draft, setDraft] = React.useState("Summarize this week's orders")
+
+return (
+  <div className="grid w-full max-w-[var(--bh-space-19xl-384)] gap-3">
+    <AgentInput onValueChange={setDraft} value={draft} />
+    <div className="flex flex-wrap items-center gap-3">
+      <Button onClick={() => setDraft("")} size="sm" variant="soft">
+        Clear
+      </Button>
+      <p className="text-sm text-[var(--bh-content-subtle)]">
+        {draft.length} characters
+      </p>
+    </div>
+  </div>
+)`,
+    children: <ControlledValueExample />,
+  },
+  {
+    id: "controlled",
+    title: "Controlled attachments",
+    code: `const [attachments, setAttachments] = React.useState<AgentInputAttachment[]>([
+  { id: "brief", kind: "file", name: "opening-hours.pdf" },
+  { id: "hero", kind: "image", name: "shop-front.png" },
+])
+
+return (
+  <div className="grid w-full max-w-[var(--bh-space-19xl-384)] gap-3">
+    <AgentInput
+      attachments={attachments}
+      onAttachmentsChange={setAttachments}
+    />
+    <p className="text-sm text-[var(--bh-content-subtle)]">
+      {attachments.length} attached
+    </p>
+  </div>
+)`,
+    children: <ControlledAttachmentsExample />,
+  },
+  {
+    id: "notices",
+    title: "Notices",
+    code: `const [askToNotify, setAskToNotify] = React.useState(true)
+const [modelNotice, setModelNotice] = React.useState(true)
+
+return (
+  <div className="grid w-full max-w-[var(--bh-space-19xl-384)] gap-3">
+    <AgentInput
+      notices={
+        <>
+          {askToNotify ? (
+            <AgentInputNotice
+              action={
+                <Button onClick={() => setAskToNotify(false)} size="sm">
+                  Notify
+                </Button>
+              }
+              onDismiss={() => setAskToNotify(false)}
+            >
+              Get notified when your draft is ready.
+            </AgentInputNotice>
+          ) : null}
+          {modelNotice ? (
+            <AgentInputNotice
+              action={
+                <AgentInputNoticeLink href="#agent-input">
+                  Learn more
+                </AgentInputNoticeLink>
+              }
+              onDismiss={() => setModelNotice(false)}
+              tone="subtle"
+            >
+              Reasoning XL is currently unavailable.
+            </AgentInputNotice>
+          ) : null}
+        </>
+      }
+    />
+    {!askToNotify && !modelNotice ? (
+      <Button
+        className="justify-self-start"
+        onClick={() => {
+          setAskToNotify(true)
+          setModelNotice(true)
+        }}
+        size="sm"
+        variant="soft"
+      >
+        Show notices again
+      </Button>
+    ) : null}
+  </div>
+)`,
+    children: <NoticesExample />,
+  },
+  {
     id: "disabled",
     title: "Disabled",
-    description:
-      "While a run is in progress the editor and every action disable together; the text stays readable in the disabled content color.",
-    code: disabledCode,
+    code: `${skillsSource}
+
+<div className="w-full max-w-[var(--bh-space-19xl-384)]">
+  <AgentInput
+    defaultValue="Waiting for the previous run to finish…"
+    disabled
+    skills={skills}
+  />
+</div>`,
     children: (
       <div className="w-full max-w-[var(--bh-space-19xl-384)]">
         <AgentInput
@@ -344,13 +568,38 @@ const alternatives: DocAlternative[] = [
   },
   {
     id: "rtl",
-    title: "RTL composer",
-    description:
-      "Arabic labels flow through the labels prop; the editor, chips, palette, and action row use logical spacing and the menu opens toward the logical start.",
-    code: rtlCode,
+    title: "Right to left",
+    code: `const arabicSkills: AgentInputSkill[] = [
+  { icon: <FileSearchIcon />, id: "deep-research", name: "بحث معمّق" },
+  { icon: <ListCollapseIcon />, id: "code-review", name: "مراجعة الكود" },
+  { icon: <GlobeIcon />, id: "web-search", name: "بحث في الويب" },
+]
+
+<div dir="rtl" className="w-full max-w-[var(--bh-space-19xl-384)]">
+  <AgentInput
+    labels={{
+      addFiles: "إرفاق ملفات",
+      addMenu: "إضافة مرفق أو تغيير النموذج",
+      addPhotos: "إضافة صور",
+      enhance: "تحسين الطلب",
+      enhancing: "جارٍ تحسين الطلب",
+      model: "النموذج",
+      noSkills: "لا توجد مهارات مطابقة",
+      placeholder: "اسأل الوكيل الذكي",
+      removeAttachment: (name) => \`إزالة \${name}\`,
+      removeSkill: (name) => \`إزالة \${name}\`,
+      revert: "تراجع",
+      send: "إرسال",
+      skills: "المهارات",
+    }}
+    models={models}
+    onEnhance={mockEnhance}
+    skills={arabicSkills}
+  />
+</div>`,
     children: (
-      <div className="w-full max-w-[var(--bh-space-19xl-384)]" dir="rtl">
-        <Sendable
+      <div dir="rtl" className="w-full max-w-[var(--bh-space-19xl-384)]">
+        <AgentInput
           labels={{
             addFiles: "إرفاق ملفات",
             addMenu: "إضافة مرفق أو تغيير النموذج",
@@ -372,5 +621,64 @@ const alternatives: DocAlternative[] = [
         />
       </div>
     ),
+  },
+  {
+    id: "notices-rtl",
+    title: "Notices, right to left",
+    code: `const [askToNotify, setAskToNotify] = React.useState(true)
+const [modelNotice, setModelNotice] = React.useState(true)
+
+return (
+  <div dir="rtl" className="grid w-full max-w-[var(--bh-space-19xl-384)] gap-3">
+    <AgentInput
+      labels={{ placeholder: "اسأل الوكيل الذكي" }}
+      notices={
+        <>
+          {askToNotify ? (
+            <AgentInputNotice
+              action={
+                <Button onClick={() => setAskToNotify(false)} size="sm">
+                  إشعاري
+                </Button>
+              }
+              dismissLabel="إغلاق"
+              onDismiss={() => setAskToNotify(false)}
+            >
+              نبّهني عندما تجهز المسودة.
+            </AgentInputNotice>
+          ) : null}
+          {modelNotice ? (
+            <AgentInputNotice
+              action={
+                <AgentInputNoticeLink href="#agent-input">
+                  اعرف المزيد
+                </AgentInputNoticeLink>
+              }
+              dismissLabel="إغلاق"
+              onDismiss={() => setModelNotice(false)}
+              tone="subtle"
+            >
+              النموذج Reasoning XL غير متاح حاليًا.
+            </AgentInputNotice>
+          ) : null}
+        </>
+      }
+    />
+    {!askToNotify && !modelNotice ? (
+      <Button
+        className="justify-self-start"
+        onClick={() => {
+          setAskToNotify(true)
+          setModelNotice(true)
+        }}
+        size="sm"
+        variant="soft"
+      >
+        إظهار الإشعارات
+      </Button>
+    ) : null}
+  </div>
+)`,
+    children: <NoticesRtlExample />,
   },
 ]
