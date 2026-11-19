@@ -28,7 +28,7 @@ export function RevenueWidget() {
 
   return (
     <WidgetCard label="Revenue overview">
-      <WidgetHeader icon={<ChartNoAxesCombinedIcon aria-hidden="true" />} title="Revenue overview" subtitle="Farid Nada Pharmacy · Atrib" />
+      <WidgetHeader icon={<ChartNoAxesCombinedIcon aria-hidden="true" />} title="Revenue overview" subtitle="Corner Pharmacy · Banha" />
       <div className="bh-widget__body">
         <div className="bh-widget__row"><span className="bh-widget__label">Total revenue</span><WidgetSwitch label="Revenue period" options={periods} value={period} onChange={setPeriod} /></div>
         <div className="bh-widget__hero" aria-live="polite">
