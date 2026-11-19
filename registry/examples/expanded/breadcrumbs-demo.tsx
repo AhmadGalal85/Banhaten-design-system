@@ -8,7 +8,7 @@ import {
 const breadcrumbItems: BreadcrumbItem[] = [
   { label: "Home", href: "#", icon: <BreadcrumbHomeIcon /> },
   { label: "Projects", href: "#", icon: <BreadcrumbFolderIcon /> },
-  { label: "Atrib Clinics app", href: "#" },
+  { label: "Clinic booking app", href: "#" },
   { label: "Booking flow", current: true },
 ]
 
@@ -17,14 +17,14 @@ const longBreadcrumbItems: BreadcrumbItem[] = [
   { label: "Atrib Labs", href: "#", icon: <BreadcrumbFolderIcon /> },
   { label: "Finance", href: "#" },
   { label: "Payroll", href: "#" },
-  { label: "Banha office", href: "#" },
+  { label: "Main office", href: "#" },
   { label: "November payroll", current: true },
 ]
 
 const rtlBreadcrumbItems: BreadcrumbItem[] = [
   { label: "الرئيسية", href: "#", icon: <BreadcrumbHomeIcon /> },
   { label: "المشاريع", href: "#", icon: <BreadcrumbFolderIcon /> },
-  { label: "عيادات أتريب", current: true },
+  { label: "تطبيق حجز العيادة", current: true },
 ]
 
 export function BreadcrumbsDemo() {

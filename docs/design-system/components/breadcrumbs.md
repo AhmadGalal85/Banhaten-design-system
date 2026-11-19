@@ -146,7 +146,7 @@ Generated from the test suite by `npm run a11y:status`. A check reads Tested onl
   items={[
     { label: "Home", href: "/", icon: <HomeIcon /> },
     { label: "Projects", href: "/projects" },
-    { label: "Atrib Clinics app", current: true },
+    { label: "Clinic booking app", current: true },
   ]}
 />
 
@@ -176,7 +176,7 @@ Generated from the test suite by `npm run a11y:status`. A check reads Tested onl
   items={[
     { label: "الرئيسية", href: "/", icon: <HomeIcon /> },
     { label: "المشاريع", href: "/projects" },
-    { label: "عيادات أتريب", current: true },
+    { label: "تطبيق حجز العيادة", current: true },
   ]}
 />
 ```
