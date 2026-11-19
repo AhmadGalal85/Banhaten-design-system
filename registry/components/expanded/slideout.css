@@ -40,7 +40,6 @@
   --slideout-choice-size: var(--bh-space-3xl-16);
   --slideout-dot-size: var(--bh-space-sm-6);
   --slideout-avatar-status-offset: calc(-1 * var(--bh-space-xxxs-1));
-  --slideout-elevation-surface: var(--elevation-component-default);
 
   box-sizing: border-box;
   display: flex;
@@ -148,26 +147,21 @@
   line-height: var(--bh-text-heading-xs-medium-line-height);
 }
 
-.ds-slideout__text-button,
+/* The header action is an inline Link Button (Button variant="link" inline): text only, no box or
+   padding, so its label lines up with the title and keeps the plain header gap to the close button.
+   Button owns its size, type, and hover underline. */
+.ds-slideout__text-button {
+  flex: 0 0 auto;
+  margin: 0;
+  color: var(--slideout-content-link);
+}
+
 .ds-slideout__close {
   border: 0;
   margin: 0;
   font: inherit;
   letter-spacing: inherit;
   cursor: pointer;
-}
-
-.ds-slideout__text-button {
-  flex: 0 0 auto;
-  height: var(--slideout-control-height-sm);
-  padding: var(--slideout-space-md) var(--slideout-space-lg);
-  border-radius: var(--slideout-radius-control);
-  color: var(--slideout-content-link);
-  background: transparent;
-  font-weight: var(--bh-font-weight-medium);
-}
-
-.ds-slideout__close {
   display: flex;
   flex: 0 0 auto;
   align-items: center;
@@ -231,7 +225,6 @@
   white-space: nowrap;
 }
 
-.ds-slideout__text-button:hover,
 .ds-slideout__close:hover {
   background: var(--bh-interactive-ghost-hover);
 }

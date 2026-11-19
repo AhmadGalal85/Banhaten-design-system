@@ -72,7 +72,7 @@ export function Slideout({
           <div className="ds-slideout__heading-wrap">
             {title ? <h2 className="ds-slideout__title" id={titleId}>{title}</h2> : null}
             {headerAction && actionLabel && (
-              <Button className="ds-slideout__text-button" size="md" type="button" variant="link" onClick={onAction}>
+              <Button className="ds-slideout__text-button" inline size="lg" type="button" variant="link" onClick={onAction}>
                 {actionLabel}
               </Button>
             )}

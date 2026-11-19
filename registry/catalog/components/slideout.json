@@ -87,7 +87,6 @@
     "--bh-content-success-default",
     "--bh-control-default",
     "--bh-font-family",
-    "--bh-font-weight-medium",
     "--bh-icon-stroke-220",
     "--bh-interactive-ghost-hover",
     "--bh-radius-2xl-12",
@@ -119,7 +118,6 @@
     "--bh-text-heading-sm-medium-line-height",
     "--bh-text-heading-xs-medium-font-size",
     "--bh-text-heading-xs-medium-line-height",
-    "--elevation-component-default",
     "--elevation-component-focus-ring",
     "--elevation-component-focus-stroke"
   ]
