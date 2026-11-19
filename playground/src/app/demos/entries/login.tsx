@@ -23,7 +23,7 @@ const copy = {
     remember: "Remember me for 30 days",
     show: "Show",
     signIn: "Sign in",
-    subtitle: "Welcome back. Enter your details to open Atrib Labs.",
+    subtitle: "Welcome back. Enter your details to continue.",
     title: "Sign in to Banhaten",
   },
   rtl: {
@@ -35,7 +35,7 @@ const copy = {
     remember: "تذكرني لمدة 30 يوماً",
     show: "إظهار",
     signIn: "تسجيل الدخول",
-    subtitle: "مرحباً بعودتك. أدخل بياناتك لفتح مساحة أتريب لابز.",
+    subtitle: "مرحباً بعودتك. أدخل بياناتك للمتابعة.",
     title: "تسجيل الدخول إلى بنهاتن",
   },
 } as const
