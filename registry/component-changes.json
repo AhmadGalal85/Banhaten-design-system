@@ -627,7 +627,15 @@
         "details": []
       }
     ],
-    "field": [],
+    "field": [
+      {
+        "version": "0.13.1",
+        "date": "2026-11-19",
+        "type": "Migration",
+        "text": "Field messages: `Input`, `Textarea` and `InputOTP` take `message`; `NativeSelect` and `Autocomplete` take `helperText`. On `Input`, `helperText` isn't a prop and reaches the DOM.",
+        "details": []
+      }
+    ],
     "file-upload": [
       {
         "version": "0.13.0",

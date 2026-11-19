@@ -4,6 +4,24 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 
 ## Unreleased
 
+## 0.13.1 - 2026-11-19
+
+### Fixed
+
+- `banhaten update` replaces the generated token block in place. Before, it moved all of the app's own CSS above the block, so unlayered token overrides written after it, such as `:root { --bh-font-family-arabic: … }` or a `--bh-button-*` height, lost to the generated values after every update. The 0.13.0 Migration steps put an override there and then run `update`, which hit this.
+- `banhaten init` and `banhaten update` keep your Arabic font when your CSS sets `--bh-font-family-arabic` outside the token block. They leave its imports where they are, IBM Plex Sans Arabic included, and don't add the Noto Sans Arabic imports. Before, `update` swapped IBM Plex imports for Noto ones, so the 0.13.0 way to stay on IBM Plex Sans Arabic didn't survive an update. `@fontsource/noto-sans-arabic` is still added to `package.json` as a base dependency; nothing imports it.
+- `banhaten init`, `update` and `doctor` no longer tell you to move token overrides into `@layer base`, which would make them lose to the unlayered tokens. A page-level rule that sets only custom properties isn't flagged after the token block. Before the block, where it has no effect, `update` warns to move it below the block's end marker and `doctor` reports it as `token-override-before-block`.
+- `banhaten migrate sizes` lists every spread on a control whose sizes were renamed, such as `<Button {...props} />`, as a manual follow-up, unless a `size` prop comes after the spread. Before, only inline objects that spelled out `size` were listed, so a size set through a variable was left on the old name and silently rendered at the new, smaller height.
+
+### Migration
+
+Corrections to the 0.13.0 notes:
+
+- Arabic font: `banhaten update` swaps the font imports too, not only `banhaten init`. To stay on IBM Plex Sans Arabic, keep its imports and set `--bh-font-family-arabic: "IBM Plex Sans Arabic"` after the Banhaten token block. From 0.13.1, `init` and `update` keep both.
+- Pill slider: `Scrubber` takes one number (`value`, `defaultValue`, `onValueChange(value: number)`), while `Slider` takes `number[]`. Change the state shape when you replace `<Slider variant="pill" />`, for example `value={[40]}` becomes `value={40}`.
+- Field messages: `Input`, `Textarea` and `InputOTP` take `message`; `NativeSelect` and `Autocomplete` take `helperText`. On `Input`, `helperText` isn't a prop and reaches the DOM.
+- Run `banhaten migrate sizes` again after updating to 0.13.1 to see any spreads it now lists.
+
 ## 0.13.0 - 2026-11-19
 
 ### Added

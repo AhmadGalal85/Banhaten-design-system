@@ -107,7 +107,11 @@ This component relies on `@radix-ui/react-slot` for its base accessibility behav
 <!-- recent-changes:start -->
 ## Recent changes
 
-Generated from CHANGELOG.md by `npm run changes:build`. No changelog entry is about this component yet; see the [changelog](../../../CHANGELOG.md) for changes across the system.
+Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
+
+### 0.13.1 (2026-11-19)
+
+- **Migration:** Field messages: `Input`, `Textarea` and `InputOTP` take `message`; `NativeSelect` and `Autocomplete` take `helperText`. On `Input`, `helperText` isn't a prop and reaches the DOM.
 <!-- recent-changes:end -->
 
 <!-- registry-contract:start -->
