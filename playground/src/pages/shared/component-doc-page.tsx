@@ -17,9 +17,9 @@ import {
 import type { AnatomyMode, AnatomyOption } from "./anatomy"
 
 /*
- * Pages still pass `description`, `tokens`, `anatomy` and per-example
- * descriptions. The page no longer shows any of them; they are accepted only
- * until the page files are cleaned up.
+ * Pages still pass `tokens`, `anatomy` and per-example descriptions. The page
+ * no longer shows any of them; they are accepted only until the page files are
+ * cleaned up.
  */
 type UnusedPageProps = {
   /** Not shown: the Anatomy section was removed. */
@@ -31,8 +31,6 @@ type UnusedPageProps = {
     partSelector?: string
     render: (selection: Record<string, string>) => React.ReactNode
   }
-  /** Not shown. */
-  description?: string
   /** Not shown. */
   tokens?: Record<string, string>
 }
@@ -58,6 +56,8 @@ export type ComponentDocPageProps = UnusedPageProps & {
   alternatives: DocAlternative[]
   base: DocBaseExample
   componentId: string
+  /** One sentence shown under the title: what the component is for. */
+  description: string
   title: string
   /** Extra page-specific sections appended after the examples. */
   children?: React.ReactNode
@@ -66,7 +66,8 @@ export type ComponentDocPageProps = UnusedPageProps & {
 /**
  * The single shell every component documentation page renders through, so each
  * page exposes the same sections in the same order: the component and how to
- * install it, its examples, then the API and accessibility. Titles only, no descriptions. See
+ * install it, its examples, then the API and accessibility. The title carries a
+ * one-sentence description; sections and example cards have titles only. See
  * docs/design-system/component-docs-pattern.md.
  */
 export function ComponentDocPage({
@@ -74,6 +75,7 @@ export function ComponentDocPage({
   base,
   children,
   componentId,
+  description,
   title,
 }: ComponentDocPageProps) {
   // Section ids stay stable (#<id>-base, #<id>-alternatives) so existing links
@@ -92,6 +94,7 @@ export function ComponentDocPage({
     <section className="border-b border-border py-8" id={componentId}>
       <ComponentPageHeader
         title={title}
+        description={description}
         actions={<RegistryPageActions componentId={componentId} />}
       />
 
@@ -100,7 +103,8 @@ export function ComponentDocPage({
       <DocsSection id={`${componentId}-base`} title="Preview">
         <DocsExampleCard
           id={`${componentId}-base-card`}
-          title="Default"
+          showTitle={false}
+          title={`${title} preview`}
           code={base.code}
         >
           {base.children}
@@ -110,7 +114,7 @@ export function ComponentDocPage({
       <RegistryInstallationSection componentId={componentId} />
 
       <DocsSection id={`${componentId}-alternatives`} title="Examples">
-        <div className="grid gap-5">
+        <div className="grid gap-10">
           {alternatives.map((alternative) => (
             <DocsExampleCard
               key={alternative.id}

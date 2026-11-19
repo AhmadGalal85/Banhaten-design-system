@@ -13,7 +13,7 @@ export function ComponentPageHeader({
   /** Optional controls beside the title, such as the Copy page button. */
   actions?: React.ReactNode
   title: string
-  /** Component pages leave it out; the title says enough. */
+  /** One sentence under the title. Every component page has one. */
   description?: string
 }) {
   return (

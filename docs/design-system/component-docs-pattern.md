@@ -23,9 +23,11 @@ component, its install line and its examples lead, and reference follows.
 
 Keep pages short:
 
-- Titles only. The page has no description under its title, sections have no
-  description, and example cards have a title and no subtitle. `DocsSection`
-  and `DocsExampleCard` don't take a `description`, so none can creep back.
+- The page title has a one-sentence description under it: what the component
+  is for, in plain words, with no Figma node ids, library names or feature
+  lists. `ComponentDocPage` requires it. Sections and example cards have
+  titles only: `DocsSection` and `DocsExampleCard` don't take a
+  `description`, so none can creep back.
 - Reference material most readers skip sits in a `DocsDisclosure`, closed by
   default: TypeScript types, the token list, exports and files, and RTL rules.
 - Don't repeat a section. The old Usage (the whole example file), Composition
@@ -36,8 +38,6 @@ Keep pages short:
 
 Section ids stayed stable when the sections were renamed: Preview is still
 `#<id>-base` and Examples is still `#<id>-alternatives`, so old links work.
-
-## When to use
 
 ## Examples
 
@@ -59,6 +59,8 @@ code under it:
   as `data-audit-*`.
 
 `CheckboxPage.tsx` is the reference page.
+
+## When to use
 
 Every contract in `registry/catalog/components/` must fill `recommendedFor`
 and `avoidWhen` with at least one entry each. Write each entry as a short
@@ -205,6 +207,7 @@ export function BadgePage() {
   return (
     <ComponentDocPage
       componentId="badge"
+      description="A small label for a status, a category or a count."
       title="Badge"
       base={{ children: <Badge>Badge</Badge>, code: baseCode }}
       alternatives={badgeAlternatives}
@@ -216,8 +219,8 @@ export function BadgePage() {
 Each alternative is `{ id, title, code, children }`. Give it a short title
 such as "Sizes" or "With icon" and let the preview speak for itself.
 
-Many pages still pass `description`, `tokens`, `anatomy` and per-example
-descriptions from before the pages were trimmed. The shell ignores them; drop
+Many pages still pass `tokens`, `anatomy` and per-example descriptions from
+before the pages were trimmed. The shell ignores them; drop
 them when you next edit a page.
 
 ## Enforcement
