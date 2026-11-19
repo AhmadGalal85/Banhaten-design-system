@@ -6,7 +6,6 @@ import {
   ComponentDocPage,
   type DocAlternative,
 } from "../shared/component-doc-page"
-import { DemoCard } from "./shared"
 
 const onboardingStates: OnboardingStepState[] = ["finished", "active", "inactive"]
 
@@ -65,31 +64,15 @@ const checklistCode = `<ol className="grid max-w-sm gap-4">
 </ol>`
 
 const labelsCode = `<div className="grid max-w-sm gap-4">
-  <OnboardingStepListItem label="Meet Laila from HR" state="active" />
+  <OnboardingStepListItem state="finished" />
   <OnboardingStepListItem state="active" />
+  <OnboardingStepListItem state="inactive" />
 </div>`
 
-const rtlCode = `const steps = {
-  finished: { ltr: "Sign your contract", rtl: "وقّع عقدك" },
-  active: { ltr: "Upload your ID", rtl: "ارفع بطاقتك" },
-  inactive: { ltr: "Add bank details", rtl: "أضف بيانات البنك" },
-}
-
-<div className="grid gap-5 md:grid-cols-2">
-  {[false, true].map((rtl) => (
-    <DemoCard key={String(rtl)} title={rtl ? "RTL" : "LTR"}>
-      <div className="grid max-w-sm gap-4">
-        {["finished", "active", "inactive"].map((state) => (
-          <OnboardingStepListItem
-            key={state}
-            dir={rtl ? "rtl" : "ltr"}
-            label={steps[state][rtl ? "rtl" : "ltr"]}
-            state={state}
-          />
-        ))}
-      </div>
-    </DemoCard>
-  ))}
+const rtlCode = `<div className="grid max-w-sm gap-4" dir="rtl">
+  <OnboardingStepListItem dir="rtl" label="وقّع عقدك" state="finished" />
+  <OnboardingStepListItem dir="rtl" label="ارفع بطاقتك" state="active" />
+  <OnboardingStepListItem dir="rtl" label="أضف بيانات البنك" state="inactive" />
 </div>`
 
 export default function OnboardingStepPage() {
@@ -97,7 +80,7 @@ export default function OnboardingStepPage() {
     <ComponentDocPage
       componentId="onboarding-step"
       title="Onboarding Step List Item"
-      description="Compact setup-flow row with finished, active, and inactive progress states, an optional connector rail, an optional label, and bilingual RTL layout."
+      description="One step in a setup checklist, marked done, current or still to do."
       base={{
         children: <OnboardingStepListItem label="Sign your contract" />,
         code: baseCode,
@@ -140,8 +123,6 @@ const onboardingAlternatives: DocAlternative[] = [
   {
     id: "states",
     title: "States",
-    description:
-      "Finished swaps the rail for a success check, active raises the row onto a bordered surface with brand content, and inactive drops to subtle content on a transparent surface.",
     code: statesCode,
     children: (
       <div className="grid max-w-sm gap-4">
@@ -154,8 +135,6 @@ const onboardingAlternatives: DocAlternative[] = [
   {
     id: "lines",
     title: "Connector lines",
-    description:
-      "`showLeadingLine` and `showTrailingLine` trim the rail so the first and last rows of a flow do not draw a connector into empty space.",
     code: linesCode,
     children: (
       <div className="grid max-w-sm gap-4">
@@ -175,9 +154,7 @@ const onboardingAlternatives: DocAlternative[] = [
   },
   {
     id: "checklist",
-    title: "In a setup flow",
-    description:
-      "Composed inside an ordered list: completed steps, the current step, and the steps still ahead read as one continuous rail.",
+    title: "Setup flow",
     code: checklistCode,
     children: (
       <ol className="grid max-w-sm gap-4">
@@ -209,37 +186,28 @@ const onboardingAlternatives: DocAlternative[] = [
   {
     id: "labels",
     title: "Without a label",
-    description:
-      "Omitting `label` collapses the row to its indicator rail, for dense progress rails that carry their copy elsewhere.",
     code: labelsCode,
     children: (
       <div className="grid max-w-sm gap-4">
-        <OnboardingStepListItem label="Meet Laila from HR" state="active" />
-        <OnboardingStepListItem state="active" />
+        {onboardingStates.map((state) => (
+          <OnboardingStepListItem key={state} state={state} />
+        ))}
       </div>
     ),
   },
   {
     id: "rtl",
-    title: "RTL",
-    description:
-      "The same three states in LTR and RTL. Arabic copy mirrors the indicator side, the label alignment, and the connector rail with no per-locale overrides.",
+    title: "Right to left",
     code: rtlCode,
     children: (
-      <div className="grid w-full gap-5 md:grid-cols-2">
-        {[false, true].map((rtl) => (
-          <DemoCard key={String(rtl)} title={rtl ? "RTL" : "LTR"}>
-            <div className="grid max-w-sm gap-4">
-              {onboardingStates.map((state) => (
-                <OnboardingStepListItem
-                  key={state}
-                  dir={rtl ? "rtl" : "ltr"}
-                  label={firstWeekSteps[state][rtl ? "rtl" : "ltr"]}
-                  state={state}
-                />
-              ))}
-            </div>
-          </DemoCard>
+      <div className="grid max-w-sm gap-4" dir="rtl">
+        {onboardingStates.map((state) => (
+          <OnboardingStepListItem
+            key={state}
+            dir="rtl"
+            label={firstWeekSteps[state].rtl}
+            state={state}
+          />
         ))}
       </div>
     ),
