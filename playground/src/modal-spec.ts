@@ -12,16 +12,6 @@ export type ModalSizeSpec = {
   rtlHeight: string
 }
 
-export type ModalMatrixItem = {
-  dir: ModalDirection
-  height: number
-  id: string
-  size: ModalSize
-  width: number
-  x: number
-  y: number
-}
-
 export const modalSizes: ModalSizeSpec[] = [
   {
     id: "sm",
@@ -55,15 +45,6 @@ export const modalSizes: ModalSizeSpec[] = [
 export const modalDirections: { id: ModalDirection; label: string }[] = [
   { id: "ltr", label: "LTR" },
   { id: "rtl", label: "RTL" },
-]
-
-export const modalMatrixItems: ModalMatrixItem[] = [
-  { id: "227:5481", size: "sm", dir: "ltr", x: 162, y: 139, width: 440, height: 198 },
-  { id: "451:115183", size: "sm", dir: "rtl", x: 1083, y: 139, width: 440, height: 198 },
-  { id: "227:5487", size: "default", dir: "ltr", x: 162, y: 462, width: 560, height: 198 },
-  { id: "451:115189", size: "default", dir: "rtl", x: 1083, y: 462, width: 560, height: 174 },
-  { id: "227:5493", size: "lg", dir: "ltr", x: 162, y: 785, width: 700, height: 198 },
-  { id: "451:115195", size: "lg", dir: "rtl", x: 1083, y: 785, width: 700, height: 174 },
 ]
 
 export const modalFeatureRows = [
