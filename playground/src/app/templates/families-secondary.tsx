@@ -174,7 +174,7 @@ export function OperationsFamily({ template }: FamilyProps) {
           <MetricCard change="−3 since noon" label={items[1]} value={secondaryValue} />
           <MetricCard label={items[2]} value="1,204" />
         </div>
-        <TemplateList activeIndex={1} items={["BH-2048 · Alexandria", "BH-1984 · Qalyub", "BH-1872 · Cairo"]} />
+        <TemplateList activeIndex={1} items={["BH-2048 · Alexandria", "BH-1984 · Banha", "BH-1872 · Cairo"]} />
         <Button className="justify-self-start" size="md"><TruckIcon aria-hidden="true" />{action}</Button>
       </div>
     )
