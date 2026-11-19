@@ -27,7 +27,7 @@ Generated from `recommendedFor` and `avoidWhen` in the component's registry cont
 ```tsx
 <Collapsible defaultOpen>
   <CollapsibleTrigger>Trip details</CollapsibleTrigger>
-  <CollapsibleContent>Banha to Ramses, seat 14.</CollapsibleContent>
+  <CollapsibleContent>Train to Cairo, seat 14.</CollapsibleContent>
 </Collapsible>
 ```
 
