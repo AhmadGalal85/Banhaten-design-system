@@ -143,7 +143,7 @@ function ActivityWidget() {
     { src: castPortrait("Laila"), name: t("Laila", "ليلى"), text: t("approved your leave request", "وافقت على طلب إجازتك"), time: t("10 min ago", "قبل ١٠ دقائق") },
     { src: castPortrait("Naguib"), name: t("Naguib", "نجيب"), text: t("commented on Payroll Q4", "علّق على رواتب الربع الرابع"), time: t("45 min ago", "قبل ٤٥ دقيقة") },
     { src: castPortrait("Menna"), name: t("Menna", "منة"), text: t("shared the release plan", "شاركت خطة الإصدار"), time: t("2 h ago", "قبل ساعتين") },
-    { src: castPortrait("Seif"), name: t("Seif", "سيف"), text: t("joined Atrib Labs", "انضم إلى أتريب لابز"), time: t("Yesterday", "أمس") },
+    { src: castPortrait("Seif"), name: t("Seif", "سيف"), text: t("joined the team", "انضم إلى الفريق"), time: t("Yesterday", "أمس") },
   ]
 
   return (

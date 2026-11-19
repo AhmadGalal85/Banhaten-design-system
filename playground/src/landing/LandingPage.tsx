@@ -20,7 +20,7 @@ export default function LandingPage() {
   const arabic = direction === "rtl"
 
   // The page chrome stays left to right; direction belongs to the examples.
-  useDocumentMode(theme, "ltr", brand, radius, "geist-sans", "ibm-plex-sans-arabic")
+  useDocumentMode(theme, "ltr", brand, radius, "geist-sans", "noto-sans-arabic")
   React.useEffect(() => { document.title = "Banhaten — Component gallery" }, [])
   React.useEffect(() => { window.scrollTo({ top: 0 }) }, [])
 
