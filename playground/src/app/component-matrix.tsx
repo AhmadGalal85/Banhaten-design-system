@@ -1793,7 +1793,7 @@ function ListPatternPreview() {
 
   return (
     <div
-      className="mx-auto grid w-full max-w-[74rem] min-w-0 gap-[var(--bh-space-4xl-20)] overflow-hidden rounded-[var(--bh-radius-lg-8)] border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-default)] p-[var(--bh-space-4xl-20)] text-[var(--bh-content-default)] shadow-[var(--elevation-component-default)] [--bh-list-preview-panel-width:21.25rem]"
+      className="mx-auto grid w-full max-w-[74rem] min-w-0 gap-[var(--bh-space-4xl-20)] overflow-hidden rounded-[var(--bh-radius-lg-8)] border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-default)] p-[var(--bh-space-4xl-20)] text-[var(--bh-content-default)] [--bh-list-preview-panel-width:21.25rem]"
       data-list-pattern-preview="true"
     >
       <div className="grid min-w-0 gap-[var(--bh-space-xs-4)]">
@@ -2039,7 +2039,7 @@ function FieldFormLabelPreview() {
 
   return (
     <div
-      className="mx-auto grid w-full max-w-[74rem] min-w-0 gap-[var(--bh-space-4xl-20)] overflow-hidden rounded-[var(--bh-radius-lg-8)] border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-default)] p-[var(--bh-space-4xl-20)] text-[var(--bh-content-default)] shadow-[var(--elevation-component-default)]"
+      className="mx-auto grid w-full max-w-[74rem] min-w-0 gap-[var(--bh-space-4xl-20)] overflow-hidden rounded-[var(--bh-radius-lg-8)] border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-default)] p-[var(--bh-space-4xl-20)] text-[var(--bh-content-default)]"
       data-field-form-label-preview="true"
     >
       <div className="flex flex-wrap items-start justify-between gap-[var(--bh-space-3xl-16)]">

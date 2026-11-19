@@ -166,7 +166,7 @@ function ThemeCard({
   return (
     <article
       className={cn(
-        "min-w-0 overflow-hidden rounded-[var(--bh-radius-xl-10)] border border-border bg-card text-card-foreground shadow-[var(--elevation-component-default)]",
+        "min-w-0 overflow-hidden rounded-[var(--bh-radius-xl-10)] border border-border bg-card text-card-foreground",
         className
       )}
     >

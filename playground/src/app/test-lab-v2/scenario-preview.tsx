@@ -90,7 +90,7 @@ export function ScenarioPreview({
       <div
       aria-label={`${scenario.name} preview in ${state} state`}
       className={cn(
-        "relative min-w-0 overflow-hidden rounded-[var(--bh-radius-xl-10)] border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)] text-[var(--bh-content-default)] shadow-[var(--elevation-component-default)] transition-[background-color,box-shadow,opacity]",
+        "relative min-w-0 overflow-hidden rounded-[var(--bh-radius-xl-10)] border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)] text-[var(--bh-content-default)] transition-[background-color,box-shadow,opacity]",
         size === "gallery" && "h-[12rem]",
         size === "canvas" && "min-h-[26rem] w-full",
         size === "matrix" && "h-[8.5rem]",

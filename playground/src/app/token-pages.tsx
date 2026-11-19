@@ -1635,7 +1635,7 @@ function TypographyRhythmLab() {
         />
         <ToggleField
           checked={showGrid}
-          className="w-full rounded-md border border-border bg-card p-[var(--bh-space-3xl-16)] shadow-[var(--elevation-component-default)] lg:w-[18rem]"
+          className="w-full rounded-md border border-border bg-card p-[var(--bh-space-3xl-16)] lg:w-[18rem]"
           controlPosition="end"
           description="Show baseline overlay"
           label="Vertical grid"
@@ -1644,7 +1644,7 @@ function TypographyRhythmLab() {
         />
       </div>
 
-      <div className="mt-[var(--bh-space-5xl-24)] overflow-hidden rounded-md border border-border bg-card shadow-[var(--elevation-component-default)]">
+      <div className="mt-[var(--bh-space-5xl-24)] overflow-hidden rounded-md border border-border bg-card">
         <div className="relative isolate">
           {showGrid ? (
             <div
