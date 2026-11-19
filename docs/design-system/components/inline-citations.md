@@ -39,7 +39,7 @@ import {
 } from "@/components/ui/inline-citations"
 
 const sources: CitationSource[] = [
-  { host: "banhaten.com", label: "Banha–Ramses winter timetable", url: "https://banhaten.com/banha/winter-timetable" },
+  { host: "banhaten.com", label: "Winter train timetable", url: "https://banhaten.com/banha/winter-timetable" },
 ]
 
 <InlineCitations sources={sources}>
