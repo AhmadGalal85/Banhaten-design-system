@@ -1,208 +1,300 @@
 import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
+import { Item, ItemContent, ItemTitle } from "@/components/ui/item"
 import { ScrollArea } from "@/components/ui/scroll-area"
 
-// A month at Atrib Labs, newest first.
+// A month of team updates, newest first.
 const activityItems = [
   "Menna approved your leave",
-  "Malek booked the 8:10 train",
-  "Zeina joined Atrib Labs",
+  "Your train ticket is booked",
+  "A new teammate joined",
   "October payroll processed",
-  "Farida closed SUP-2186",
-  "Salma shared a report",
-  "Wesam won Moshtohor Farms",
-  "Naguib booked the bus",
-  "Laila posted 2027 holidays",
-  "Seif deployed Nile Shipping",
-  "Ahmed shared new designs",
-  "Hall 4 booked for Sunday",
+  "Support ticket closed",
+  "Monthly report shared",
+  "New client signed",
+  "Invoice paid",
+  "2027 holidays posted",
+  "App update released",
+  "Malek shared new designs",
+  "Room 4 booked for Sunday",
 ]
 
 const arabicActivityItems = [
   "وافقت منة على إجازتك",
-  "حجز مالك قطار 8:10",
-  "انضمت زينة إلى أتريب لابز",
+  "تم حجز تذكرة القطار",
+  "انضم زميل جديد",
   "صُرفت رواتب أكتوبر",
-  "أغلقت فريدة التذكرة SUP-2186",
-  "شاركت سلمى تقريرًا",
-  "أتم وسام صفقة مزارع مشتهر",
-  "حجز نجيب الأتوبيس",
-  "نشرت ليلى إجازات 2027",
-  "أطلق سيف تحديث النيل للشحن",
+  "أُغلقت تذكرة الدعم",
+  "تمت مشاركة التقرير الشهري",
+  "تم التعاقد مع عميل جديد",
+  "دُفعت الفاتورة",
+  "نُشرت إجازات 2027",
+  "صدر تحديث التطبيق",
 ]
 
-// Trains from Banha station to Ramses, through the day.
+const photos = [
+  { alt: "Landscape photo 1", src: new URL("../assets/images/nature-01.jpg", import.meta.url).href },
+  { alt: "Landscape photo 2", src: new URL("../assets/images/nature-02.jpg", import.meta.url).href },
+  { alt: "Landscape photo 3", src: new URL("../assets/images/nature-03.jpg", import.meta.url).href },
+  { alt: "Landscape photo 4", src: new URL("../assets/images/nature-04.jpg", import.meta.url).href },
+  { alt: "Landscape photo 5", src: new URL("../assets/images/nature-05.jpg", import.meta.url).href },
+  { alt: "Landscape photo 6", src: new URL("../assets/images/nature-06.jpg", import.meta.url).href },
+]
+
+// Trains from Banha to Cairo, through the day.
 const departures = ["06:40", "07:15", "08:10", "09:05", "10:30", "12:00", "13:45", "15:20", "17:10", "19:30"]
+const stations = ["Banha", "Qaha", "Qalyub", "Shubra", "Cairo"]
 
-const baseCode = `import { ScrollArea } from "@/components/ui/scroll-area"
+/** Adds minutes to an "HH:MM" time. */
+function addMinutes(time: string, minutes: number) {
+  const [hours, mins] = time.split(":").map(Number)
+  const total = hours * 60 + mins + minutes
+  return `${String(Math.floor(total / 60)).padStart(2, "0")}:${String(total % 60).padStart(2, "0")}`
+}
 
-// A month at Atrib Labs, newest first.
-const activityItems = [
+const activityItemsCode = `const activityItems = [
   "Menna approved your leave",
-  "Malek booked the 8:10 train",
-  "Zeina joined Atrib Labs",
-  // ...nine more
-]
+  "Your train ticket is booked",
+  "A new teammate joined",
+  "October payroll processed",
+  "Support ticket closed",
+  "Monthly report shared",
+  "New client signed",
+  "Invoice paid",
+  "2027 holidays posted",
+  "App update released",
+  "Malek shared new designs",
+  "Room 4 booked for Sunday",
+]`
+
+const baseCode = `import { Item, ItemContent, ItemTitle } from "@/components/ui/item"
+import { ScrollArea } from "@/components/ui/scroll-area"
+
+// A month of team updates, newest first.
+${activityItemsCode}
 
 export function ScrollAreaBase() {
   return (
     <ScrollArea className="h-48 w-72 rounded-xl border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]">
       <div className="grid gap-2 p-4">
         {activityItems.map((item) => (
-          <div
-            key={item}
-            className="rounded-lg bg-[var(--bh-bg-neutral-subtle)] px-3 py-2 text-sm"
-          >
-            {item}
-          </div>
+          <Item key={item} size="sm" variant="muted">
+            <ItemContent>
+              <ItemTitle>{item}</ItemTitle>
+            </ItemContent>
+          </Item>
         ))}
       </div>
     </ScrollArea>
   )
 }`
 
-const heightsCode = `<div className="flex flex-wrap items-start gap-4">
-  {[
-    { id: "sm", height: "h-32" },
-    { id: "md", height: "h-48" },
-    { id: "lg", height: "h-72" },
-  ].map((panel) => (
-    <ScrollArea
-      key={panel.id}
-      className={\`w-56 rounded-xl border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)] \${panel.height}\`}
-    >
-      <div className="grid gap-2 p-4">
-        {activityItems.map((item) => (
-          <div
-            key={item}
-            className="rounded-lg bg-[var(--bh-bg-neutral-subtle)] px-3 py-2 text-sm"
-          >
-            {item}
-          </div>
-        ))}
-      </div>
-    </ScrollArea>
-  ))}
-</div>`
+const heightsCode = `${activityItemsCode}
+
+return (
+  <div className="flex flex-wrap items-start gap-4">
+    {["h-32", "h-48", "h-72"].map((height) => (
+      <ScrollArea
+        key={height}
+        className={\`w-56 rounded-xl border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)] \${height}\`}
+      >
+        <div className="grid gap-2 p-4">
+          {activityItems.map((item) => (
+            <Item key={item} size="sm" variant="muted">
+              <ItemContent>
+                <ItemTitle>{item}</ItemTitle>
+              </ItemContent>
+            </Item>
+          ))}
+        </div>
+      </ScrollArea>
+    ))}
+  </div>
+)`
 
 const clippingCode = `<ScrollArea className="h-48 w-72 rounded-xl border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]">
   <div className="grid gap-2 p-4">
     {["Payslip ready", "Leave approved", "Train booked"].map((item) => (
-      <div
-        key={item}
-        className="rounded-lg bg-[var(--bh-bg-neutral-subtle)] px-3 py-2 text-sm"
-      >
-        {item}
-      </div>
+      <Item key={item} size="sm" variant="muted">
+        <ItemContent>
+          <ItemTitle>{item}</ItemTitle>
+        </ItemContent>
+      </Item>
     ))}
   </div>
 </ScrollArea>`
 
-const visibilityCode = `<div className="flex flex-wrap items-start gap-4">
-  <ScrollArea
-    className="h-48 w-64 rounded-xl border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]"
-    type="always"
-  >
-    {/* ... */}
-  </ScrollArea>
-  <ScrollArea
-    className="h-48 w-64 rounded-xl border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]"
-    scrollHideDelay={1200}
-    type="scroll"
-  >
-    {/* ... */}
-  </ScrollArea>
-</div>`
+const visibilityCode = `${activityItemsCode}
 
-const horizontalCode = `<ScrollArea
-  className="relative w-full max-w-md overflow-hidden rounded-xl border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]"
-  orientation="horizontal"
->
+return (
+  <div className="flex flex-wrap items-start gap-4">
+    <ScrollArea
+      className="h-48 w-64 rounded-xl border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]"
+      type="always"
+    >
+      <div className="grid gap-2 p-4">
+        {activityItems.map((item) => (
+          <Item key={item} size="sm" variant="muted">
+            <ItemContent>
+              <ItemTitle>{item}</ItemTitle>
+            </ItemContent>
+          </Item>
+        ))}
+      </div>
+    </ScrollArea>
+    <ScrollArea
+      className="h-48 w-64 rounded-xl border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]"
+      scrollHideDelay={1200}
+      type="scroll"
+    >
+      <div className="grid gap-2 p-4">
+        {activityItems.map((item) => (
+          <Item key={item} size="sm" variant="muted">
+            <ItemContent>
+              <ItemTitle>{item}</ItemTitle>
+            </ItemContent>
+          </Item>
+        ))}
+      </div>
+    </ScrollArea>
+  </div>
+)`
+
+const horizontalCode = `const photos = [
+  { alt: "Landscape photo 1", src: new URL("../assets/images/nature-01.jpg", import.meta.url).href },
+  { alt: "Landscape photo 2", src: new URL("../assets/images/nature-02.jpg", import.meta.url).href },
+  { alt: "Landscape photo 3", src: new URL("../assets/images/nature-03.jpg", import.meta.url).href },
+  { alt: "Landscape photo 4", src: new URL("../assets/images/nature-04.jpg", import.meta.url).href },
+  { alt: "Landscape photo 5", src: new URL("../assets/images/nature-05.jpg", import.meta.url).href },
+  { alt: "Landscape photo 6", src: new URL("../assets/images/nature-06.jpg", import.meta.url).href },
+]
+
+return (
+  <ScrollArea
+    className="relative w-full max-w-md overflow-hidden rounded-xl border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]"
+    orientation="horizontal"
+  >
     <div className="flex w-max gap-3 p-4">
-      {departures.map((time) => (
-        <div
-          key={time}
-          className="grid h-24 w-32 shrink-0 place-items-center rounded-lg bg-[var(--bh-bg-neutral-subtle)] text-sm"
-        >
-          {time} to Ramses
-        </div>
+      {photos.map((photo) => (
+        <img
+          key={photo.src}
+          alt={photo.alt}
+          className="h-32 w-48 shrink-0 rounded-lg object-cover"
+          src={photo.src}
+        />
       ))}
     </div>
-</ScrollArea>`
+  </ScrollArea>
+)`
 
-const bothAxesCode = `<ScrollArea
-  className="relative h-56 w-full max-w-md overflow-hidden rounded-xl border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]"
-  orientation="both"
->
-    <div className="grid w-max gap-2 p-4">
-      {Array.from({ length: 12 }, (_, row) => (
-        <div key={row} className="flex gap-2">
-          {Array.from({ length: 6 }, (_, column) => (
+const bothAxesCode = `const departures = ["06:40", "07:15", "08:10", "09:05", "10:30", "12:00", "13:45", "15:20", "17:10", "19:30"]
+const stations = ["Banha", "Qaha", "Qalyub", "Shubra", "Cairo"]
+
+function addMinutes(time: string, minutes: number) {
+  const [hours, mins] = time.split(":").map(Number)
+  const total = hours * 60 + mins + minutes
+  return \`\${String(Math.floor(total / 60)).padStart(2, "0")}:\${String(total % 60).padStart(2, "0")}\`
+}
+
+return (
+  <ScrollArea
+    className="relative h-56 w-full max-w-md overflow-hidden rounded-xl border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]"
+    orientation="both"
+  >
+    <div className="grid w-max gap-2 p-4 text-sm">
+      <div className="flex gap-2 font-medium">
+        {stations.map((station) => (
+          <div key={station} className="w-28 shrink-0 px-3">
+            {station}
+          </div>
+        ))}
+      </div>
+      {departures.map((time) => (
+        <div key={time} className="flex gap-2">
+          {stations.map((station, stop) => (
             <div
-              key={column}
-              className="grid h-10 w-28 shrink-0 place-items-center rounded-lg bg-[var(--bh-bg-neutral-subtle)] text-sm"
+              key={station}
+              className="h-10 w-28 shrink-0 content-center rounded-lg bg-[var(--bh-bg-neutral-subtle)] px-3"
             >
-              R{row + 1}C{column + 1}
+              {addMinutes(time, stop * 12)}
             </div>
           ))}
         </div>
       ))}
     </div>
-</ScrollArea>`
-
-const panelCode = `<div className="w-80 overflow-hidden rounded-xl border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]">
-  <header className="border-b border-[var(--bh-border-subtle)] px-4 py-3 text-sm font-semibold">
-    Notifications
-  </header>
-  <ScrollArea className="h-56">
-    <div className="grid gap-2 p-3">
-      {activityItems.map((item) => (
-        <div key={item} className="grid gap-1 rounded-lg px-3 py-2 text-sm">
-          <span className="font-medium">{item}</span>
-          <span className="text-xs text-muted-foreground">2 hours ago</span>
-        </div>
-      ))}
-    </div>
   </ScrollArea>
-  <footer className="border-t border-[var(--bh-border-subtle)] px-4 py-3 text-xs text-muted-foreground">
-    12 unread
-  </footer>
-</div>`
+)`
 
-const rtlCode = `<div dir="rtl">
-  <ScrollArea
-    className="h-48 w-72 rounded-xl border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]"
-    dir="rtl"
-  >
-    <div className="grid gap-2 p-4">
-      {arabicActivityItems.map((item) => (
-        <div
-          key={item}
-          className="rounded-lg bg-[var(--bh-bg-neutral-subtle)] px-3 py-2 text-sm"
-        >
-          {item}
-        </div>
-      ))}
-    </div>
-  </ScrollArea>
-</div>`
+const panelCode = `${activityItemsCode}
+
+return (
+  <div className="w-80 overflow-hidden rounded-xl border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]">
+    <header className="border-b border-[var(--bh-border-subtle)] px-4 py-3 text-sm font-semibold">
+      Notifications
+    </header>
+    <ScrollArea className="h-56">
+      <div className="grid gap-2 p-3">
+        {activityItems.map((item) => (
+          <div key={item} className="grid gap-1 rounded-lg px-3 py-2 text-sm">
+            <span className="font-medium">{item}</span>
+            <span className="text-xs text-muted-foreground">2 hours ago</span>
+          </div>
+        ))}
+      </div>
+    </ScrollArea>
+    <footer className="border-t border-[var(--bh-border-subtle)] px-4 py-3 text-xs text-muted-foreground">
+      12 unread
+    </footer>
+  </div>
+)`
+
+const rtlCode = `const activityItems = [
+  "وافقت منة على إجازتك",
+  "تم حجز تذكرة القطار",
+  "انضم زميل جديد",
+  "صُرفت رواتب أكتوبر",
+  "أُغلقت تذكرة الدعم",
+  "تمت مشاركة التقرير الشهري",
+  "تم التعاقد مع عميل جديد",
+  "دُفعت الفاتورة",
+  "نُشرت إجازات 2027",
+  "صدر تحديث التطبيق",
+]
+
+return (
+  <div dir="rtl">
+    <ScrollArea
+      className="h-48 w-72 rounded-xl border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]"
+      dir="rtl"
+    >
+      <div className="grid gap-2 p-4">
+        {activityItems.map((item) => (
+          <Item key={item} size="sm" variant="muted">
+            <ItemContent>
+              <ItemTitle>{item}</ItemTitle>
+            </ItemContent>
+          </Item>
+        ))}
+      </div>
+    </ScrollArea>
+  </div>
+)`
 
 export function ScrollAreaPage() {
   return (
     <ComponentDocPage
       componentId="scroll-area"
       title="Scroll Area"
-      description="Radix Scroll Area wrapper with a tokenized viewport, scrollbar, and thumb: bounded panel heights, viewport clipping, scrollbar visibility modes, horizontal and two-axis composition, and RTL-safe placement."
+      description="A scrolling region with slim scrollbars that match the system."
       base={{
         children: (
           <ScrollArea className="h-48 w-72 rounded-xl border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]">
             <div className="grid gap-2 p-4">
               {activityItems.map((item) => (
-                <div
-                  key={item}
-                  className="rounded-lg bg-[var(--bh-bg-neutral-subtle)] px-3 py-2 text-sm"
-                >
-                  {item}
-                </div>
+                <Item key={item} size="sm" variant="muted">
+                  <ItemContent>
+                    <ItemTitle>{item}</ItemTitle>
+                  </ItemContent>
+                </Item>
               ))}
             </div>
           </ScrollArea>
@@ -216,35 +308,33 @@ export function ScrollAreaPage() {
   )
 }
 
+function ActivityList() {
+  return (
+    <div className="grid gap-2 p-4">
+      {activityItems.map((item) => (
+        <Item key={item} size="sm" variant="muted">
+          <ItemContent>
+            <ItemTitle>{item}</ItemTitle>
+          </ItemContent>
+        </Item>
+      ))}
+    </div>
+  )
+}
+
 const scrollAreaAlternatives: DocAlternative[] = [
   {
     id: "heights",
-    title: "Bounded heights",
-    description:
-      "The same content in three viewport heights. Scroll Area only clips and scrolls; every dimension is supplied by the surface around it.",
+    title: "Heights",
     code: heightsCode,
     children: (
       <div className="flex flex-wrap items-start gap-4">
-        {[
-          { id: "sm", height: "h-32" },
-          { id: "md", height: "h-48" },
-          { id: "lg", height: "h-72" },
-        ].map((panel) => (
+        {["h-32", "h-48", "h-72"].map((height) => (
           <ScrollArea
-            key={panel.id}
-            data-size={panel.id}
-            className={`w-56 rounded-xl border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)] ${panel.height}`}
+            key={height}
+            className={`w-56 rounded-xl border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)] ${height}`}
           >
-            <div className="grid gap-2 p-4">
-              {activityItems.map((item) => (
-                <div
-                  key={item}
-                  className="rounded-lg bg-[var(--bh-bg-neutral-subtle)] px-3 py-2 text-sm"
-                >
-                  {item}
-                </div>
-              ))}
-            </div>
+            <ActivityList />
           </ScrollArea>
         ))}
       </div>
@@ -252,20 +342,17 @@ const scrollAreaAlternatives: DocAlternative[] = [
   },
   {
     id: "clipping",
-    title: "Content shorter than the viewport",
-    description:
-      "When the content fits, no thumb is rendered and the viewport keeps the inherited radius — the panel reads as a plain bounded surface.",
+    title: "Short content",
     code: clippingCode,
     children: (
       <ScrollArea className="h-48 w-72 rounded-xl border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]">
         <div className="grid gap-2 p-4">
           {["Payslip ready", "Leave approved", "Train booked"].map((item) => (
-            <div
-              key={item}
-              className="rounded-lg bg-[var(--bh-bg-neutral-subtle)] px-3 py-2 text-sm"
-            >
-              {item}
-            </div>
+            <Item key={item} size="sm" variant="muted">
+              <ItemContent>
+                <ItemTitle>{item}</ItemTitle>
+              </ItemContent>
+            </Item>
           ))}
         </div>
       </ScrollArea>
@@ -274,8 +361,6 @@ const scrollAreaAlternatives: DocAlternative[] = [
   {
     id: "visibility",
     title: "Scrollbar visibility",
-    description:
-      "`type` is forwarded to Radix: `always` pins the scrollbar open, and `scroll` with a `scrollHideDelay` fades it out after scrolling stops.",
     code: visibilityCode,
     children: (
       <div className="flex flex-wrap items-start gap-4">
@@ -283,41 +368,21 @@ const scrollAreaAlternatives: DocAlternative[] = [
           className="h-48 w-64 rounded-xl border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]"
           type="always"
         >
-          <div className="grid gap-2 p-4">
-            {activityItems.map((item, index) => (
-              <div
-                key={item}
-                className="rounded-lg bg-[var(--bh-bg-neutral-subtle)] px-3 py-2 text-sm"
-              >
-                Always {index + 1}
-              </div>
-            ))}
-          </div>
+          <ActivityList />
         </ScrollArea>
         <ScrollArea
           className="h-48 w-64 rounded-xl border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]"
           scrollHideDelay={1200}
           type="scroll"
         >
-          <div className="grid gap-2 p-4">
-            {activityItems.map((item, index) => (
-              <div
-                key={item}
-                className="rounded-lg bg-[var(--bh-bg-neutral-subtle)] px-3 py-2 text-sm"
-              >
-                On scroll {index + 1}
-              </div>
-            ))}
-          </div>
+          <ActivityList />
         </ScrollArea>
       </div>
     ),
   },
   {
     id: "horizontal",
-    title: "Horizontal scrollbar",
-    description:
-      "Set the owned `orientation` API to `horizontal`; consumers never need to reach through to the underlying vendor primitive.",
+    title: "Horizontal",
     code: horizontalCode,
     children: (
       <ScrollArea
@@ -325,13 +390,13 @@ const scrollAreaAlternatives: DocAlternative[] = [
         orientation="horizontal"
       >
         <div className="flex w-max gap-3 p-4">
-          {departures.map((time) => (
-            <div
-              key={time}
-              className="grid h-24 w-32 shrink-0 place-items-center rounded-lg bg-[var(--bh-bg-neutral-subtle)] text-sm"
-            >
-              {time} to Ramses
-            </div>
+          {photos.map((photo) => (
+            <img
+              key={photo.src}
+              alt={photo.alt}
+              className="h-32 w-48 shrink-0 rounded-lg object-cover"
+              src={photo.src}
+            />
           ))}
         </div>
       </ScrollArea>
@@ -340,23 +405,28 @@ const scrollAreaAlternatives: DocAlternative[] = [
   {
     id: "both-axes",
     title: "Both axes",
-    description:
-      "The `both` orientation mounts both owned scrollbars and their corner — the pattern for wide tables and boards inside a fixed shell.",
     code: bothAxesCode,
     children: (
       <ScrollArea
         className="relative h-56 w-full max-w-md overflow-hidden rounded-xl border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]"
         orientation="both"
       >
-        <div className="grid w-max gap-2 p-4">
-          {Array.from({ length: 12 }, (_, row) => (
-            <div key={row} className="flex gap-2">
-              {Array.from({ length: 6 }, (_, column) => (
+        <div className="grid w-max gap-2 p-4 text-sm">
+          <div className="flex gap-2 font-medium">
+            {stations.map((station) => (
+              <div key={station} className="w-28 shrink-0 px-3">
+                {station}
+              </div>
+            ))}
+          </div>
+          {departures.map((time) => (
+            <div key={time} className="flex gap-2">
+              {stations.map((station, stop) => (
                 <div
-                  key={column}
-                  className="grid h-10 w-28 shrink-0 place-items-center rounded-lg bg-[var(--bh-bg-neutral-subtle)] text-sm"
+                  key={station}
+                  className="h-10 w-28 shrink-0 content-center rounded-lg bg-[var(--bh-bg-neutral-subtle)] px-3"
                 >
-                  R{row + 1}C{column + 1}
+                  {addMinutes(time, stop * 12)}
                 </div>
               ))}
             </div>
@@ -368,8 +438,6 @@ const scrollAreaAlternatives: DocAlternative[] = [
   {
     id: "panel",
     title: "Inside a panel",
-    description:
-      "A fixed header and footer with a scrolling middle: the scroll area takes the height, and the surrounding surface owns the border and radius.",
     code: panelCode,
     children: (
       <div className="w-80 overflow-hidden rounded-xl border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]">
@@ -394,9 +462,7 @@ const scrollAreaAlternatives: DocAlternative[] = [
   },
   {
     id: "rtl",
-    title: "RTL",
-    description:
-      "Arabic content with `dir=\"rtl\"`: the scrollbar rail moves to the left edge and the viewport padding mirrors, with no per-locale overrides.",
+    title: "Right to left",
     code: rtlCode,
     children: (
       <div dir="rtl">
@@ -406,12 +472,11 @@ const scrollAreaAlternatives: DocAlternative[] = [
         >
           <div className="grid gap-2 p-4">
             {arabicActivityItems.map((item) => (
-              <div
-                key={item}
-                className="rounded-lg bg-[var(--bh-bg-neutral-subtle)] px-3 py-2 text-sm"
-              >
-                {item}
-              </div>
+              <Item key={item} size="sm" variant="muted">
+                <ItemContent>
+                  <ItemTitle>{item}</ItemTitle>
+                </ItemContent>
+              </Item>
             ))}
           </div>
         </ScrollArea>
