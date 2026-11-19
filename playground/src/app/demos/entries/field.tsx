@@ -24,7 +24,7 @@ const copy = {
     legend: "Project settings",
     nameHelp: "Shown in the sidebar and on invoices.",
     nameLabel: "Project name",
-    nameValue: "Nile Shipping tracker",
+    nameValue: "Delivery tracker",
     optional: "(optional)",
     publicHelp: "Anyone with the link can view it.",
     publicLabel: "Make project public",
@@ -39,7 +39,7 @@ const copy = {
     legend: "إعدادات المشروع",
     nameHelp: "يظهر في الشريط الجانبي وعلى الفواتير.",
     nameLabel: "اسم المشروع",
-    nameValue: "متتبع النيل للشحن",
+    nameValue: "متتبع التوصيل",
     optional: "(اختياري)",
     publicHelp: "يمكن لأي شخص لديه الرابط عرضه.",
     publicLabel: "اجعل المشروع عاماً",
@@ -70,7 +70,7 @@ export function Demo({ direction }: { direction: DemoDirection }) {
           <Field invalid>
             <FieldLabel required>{text.urlLabel}</FieldLabel>
             <FieldControl>
-              <Input defaultValue="nile-shipping" dir="ltr" state="error" />
+              <Input defaultValue="delivery-tracker" dir="ltr" state="error" />
             </FieldControl>
             <FieldError>{text.urlError}</FieldError>
           </Field>
