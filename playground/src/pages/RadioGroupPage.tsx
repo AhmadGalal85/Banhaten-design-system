@@ -2,245 +2,32 @@ import * as React from "react"
 
 import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
 import type { Direction } from "./shared/inspector"
+import { Button } from "@/components/ui/button"
 import {
   Radio,
   RadioField,
   RadioGroup,
   RadioGroupItem,
 } from "@/components/ui/radio-group"
-import type {
-  RadioFieldControlPosition,
-  RadioGroupOrientation,
-  RadioGroupVisualState,
-} from "./shared/specs"
-
-// Seat classes on the 8:10 train from Banha to Ramses.
-const radioOptions = [
-  {
-    value: "starter",
-    label: "First class",
-    description: "AC, reserved seat, EGP 75.",
-  },
-  {
-    value: "team",
-    label: "Second class",
-    description: "AC, open seating, EGP 45.",
-  },
-  {
-    value: "enterprise",
-    label: "Student",
-    description: "Half price with a Banha University ID.",
-    disabled: true,
-  },
-]
-
-const rtlRadioOptions = [
-  {
-    value: "starter",
-    label: "الدرجة الأولى",
-    description: "مكيفة بمقعد محجوز، 75 ج.م.",
-  },
-  {
-    value: "team",
-    label: "الدرجة الثانية",
-    description: "مكيفة بمقاعد مفتوحة، 45 ج.م.",
-  },
-  {
-    value: "enterprise",
-    label: "طالب",
-    description: "نصف السعر ببطاقة جامعة بنها.",
-    disabled: true,
-  },
-]
-
-// A youth center football membership, paid by the month, quarter or year.
-const rtlBillingOptions = [
-  {
-    value: "monthly",
-    label: "شهري",
-  },
-  {
-    value: "quarterly",
-    label: "ربع سنوي",
-  },
-  {
-    value: "annual",
-    label: "سنوي",
-  },
-]
+import type { RadioFieldControlPosition } from "./shared/specs"
 
 const baseCode = `import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 
 export function RadioGroupBase() {
   return (
     <RadioGroup
-      defaultValue="team"
+      defaultValue="second"
       label="Ticket class"
       name="radio-group-base"
     >
-      <RadioGroupItem label="First class" value="starter" />
-      <RadioGroupItem label="Second class" value="team" />
-      <RadioGroupItem label="Student" value="enterprise" />
+      <RadioGroupItem label="First class" value="first" />
+      <RadioGroupItem label="Second class" value="second" />
+      <RadioGroupItem label="Student" value="student" />
     </RadioGroup>
   )
 }`
 
-const primitiveCode = `const [value, setValue] = React.useState("selected")
-
-return (
-  <div className="flex flex-wrap items-center gap-5">
-    <Radio
-      aria-label="Selected radio"
-      checked={value === "selected"}
-      name="radio-primitive"
-      onChange={() => setValue("selected")}
-      value="selected"
-    />
-    <Radio
-      aria-label="Unselected radio"
-      checked={value === "unselected"}
-      name="radio-primitive"
-      onChange={() => setValue("unselected")}
-      value="unselected"
-    />
-    <Radio aria-label="Disabled radio" disabled name="radio-disabled" />
-    <Radio
-      aria-label="Invalid radio"
-      invalid
-      name="radio-invalid"
-      value="invalid"
-    />
-  </div>
-)`
-
-const fieldsCode = `<div className="grid gap-4 lg:grid-cols-2">
-  <RadioField
-    defaultChecked
-    label="Cash on delivery"
-    name="radio-field-default"
-    value="default"
-  />
-  <RadioField
-    controlPosition="end"
-    description="Anywhere in Banha for EGP 25, same day."
-    label="Home delivery"
-    name="radio-field-approval"
-    value="approval"
-  />
-  <RadioField
-    description="Al-Fellal Bookshop is closed for stocktaking today."
-    disabled
-    label="Pick up in store"
-    name="radio-field-disabled"
-    value="archived"
-  />
-  <RadioField
-    description="Confirm your wallet number before choosing this method."
-    invalid
-    label="Mobile wallet"
-    name="radio-field-invalid"
-    value="invoice"
-  />
-</div>`
-
-const layoutsCode = `<RadioGroup
-  defaultValue="team"
-  description="Choose a class for the 8:10 train to Ramses."
-  label="Ticket class"
-  name="workspace-plan-vertical"
-  orientation="vertical"
->
-  <RadioGroupItem
-    description="AC, reserved seat, EGP 75."
-    label="First class"
-    value="starter"
-  />
-  <RadioGroupItem
-    description="AC, open seating, EGP 45."
-    label="Second class"
-    value="team"
-  />
-  <RadioGroupItem
-    description="Half price with a Banha University ID."
-    disabled
-    label="Student"
-    value="enterprise"
-  />
-</RadioGroup>
-
-<RadioGroup
-  defaultValue="team"
-  description="Choose a class for the 8:10 train to Ramses."
-  label="Ticket class"
-  name="workspace-plan-horizontal"
-  orientation="horizontal"
->
-  {/* same items, laid out inline with wrapping */}
-</RadioGroup>`
-
-const statesCode = `<RadioGroup
-  errorMessage="Choose a class before you book."
-  label="Class required"
-  name="workspace-plan-error"
-  state="error"
->
-  <RadioGroupItem label="First class" value="starter" />
-  <RadioGroupItem label="Second class" value="team" />
-</RadioGroup>
-
-<RadioGroup
-  disabled
-  label="Disabled group"
-  name="workspace-plan-disabled"
-  state="disabled"
->
-  <RadioGroupItem label="First class" value="starter" />
-  <RadioGroupItem label="Second class" value="team" />
-</RadioGroup>`
-
-const rtlCode = `<div dir="rtl" className="grid gap-6 lg:grid-cols-2">
-  <RadioGroup
-    defaultValue="team"
-    description="اختر درجة لقطار 8:10 إلى رمسيس."
-    dir="rtl"
-    label="درجة التذكرة"
-    name="workspace-plan-rtl"
-    orientation="vertical"
-  >
-    <RadioGroupItem
-      description="مكيفة بمقعد محجوز، 75 ج.م."
-      label="الدرجة الأولى"
-      value="starter"
-    />
-    <RadioGroupItem
-      description="مكيفة بمقاعد مفتوحة، 45 ج.م."
-      label="الدرجة الثانية"
-      value="team"
-    />
-    <RadioGroupItem
-      description="نصف السعر ببطاقة جامعة بنها."
-      disabled
-      label="طالب"
-      value="enterprise"
-    />
-  </RadioGroup>
-
-  <RadioGroup
-    defaultValue="monthly"
-    description="اختر مدة اشتراكك في ملعب الكرة."
-    dir="rtl"
-    label="اشتراك مركز الشباب"
-    name="billing-cycle-rtl"
-    orientation="horizontal"
-  >
-    <RadioGroupItem label="شهري" value="monthly" />
-    <RadioGroupItem label="ربع سنوي" value="quarterly" />
-    <RadioGroupItem label="سنوي" value="annual" />
-  </RadioGroup>
-</div>`
-
 export function RadioGroupPage({
-  direction,
   tokens,
 }: {
   direction: Direction
@@ -250,18 +37,18 @@ export function RadioGroupPage({
     <ComponentDocPage
       componentId="radio-group"
       title="Radio Group"
-      description="Native-input radio primitives with grouped labels, descriptions, error messaging, disabled states, start and end control placement, horizontal and vertical layouts, and RTL-safe text using Banhaten tokens only."
+      description="Lets people pick exactly one option from a list."
       tokens={tokens}
       base={{
         children: (
           <RadioGroup
-            defaultValue="team"
+            defaultValue="second"
             label="Ticket class"
             name="radio-group-base"
           >
-            <RadioGroupItem label="First class" value="starter" />
-            <RadioGroupItem label="Second class" value="team" />
-            <RadioGroupItem label="Student" value="enterprise" />
+            <RadioGroupItem label="First class" value="first" />
+            <RadioGroupItem label="Second class" value="second" />
+            <RadioGroupItem label="Student" value="student" />
           </RadioGroup>
         ),
         code: baseCode,
@@ -315,231 +102,414 @@ export function RadioGroupPage({
           />
         ),
       }}
-      alternatives={createRadioGroupAlternatives(direction)}
+      alternatives={radioGroupAlternatives}
     />
   )
 }
 
-function RadioPrimitives() {
-  const [primitiveValue, setPrimitiveValue] = React.useState("selected")
+/* ------------------------------------------------------------------ */
+/* Live previews that need state                                       */
+/* ------------------------------------------------------------------ */
+
+function ControlledExample() {
+  const [delivery, setDelivery] = React.useState("home")
 
   return (
-    <div className="flex flex-wrap items-center gap-5">
-      <Radio
-        aria-label="Selected radio"
-        checked={primitiveValue === "selected"}
-        name="radio-primitive"
-        onChange={() => setPrimitiveValue("selected")}
-        value="selected"
-      />
-      <Radio
-        aria-label="Unselected radio"
-        checked={primitiveValue === "unselected"}
-        name="radio-primitive"
-        onChange={() => setPrimitiveValue("unselected")}
-        value="unselected"
-      />
-      <Radio aria-label="Disabled radio" disabled name="radio-disabled" />
-      <Radio
-        aria-label="Invalid radio"
-        invalid
-        name="radio-invalid"
-        value="invalid"
-      />
-    </div>
-  )
-}
-
-function RadioGroupPreview({
-  controlPosition = "start",
-  defaultValue,
-  description,
-  direction,
-  disabled,
-  errorMessage,
-  label,
-  onValueChange,
-  options: optionsProp,
-  orientation = "vertical",
-  state = "default",
-  value,
-}: {
-  controlPosition?: RadioFieldControlPosition
-  defaultValue?: string
-  description?: React.ReactNode
-  direction: Direction
-  disabled?: boolean
-  errorMessage?: React.ReactNode
-  label: React.ReactNode
-  onValueChange?: (value: string) => void
-  options?: Array<{
-    value: string
-    label: React.ReactNode
-    description?: React.ReactNode
-    disabled?: boolean
-  }>
-  orientation?: RadioGroupOrientation
-  state?: RadioGroupVisualState
-  value?: string
-}) {
-  const options =
-    optionsProp ?? (direction === "rtl" ? rtlRadioOptions : radioOptions)
-  const fallbackValue =
-    defaultValue ??
-    (options.some((option) => option.value === "team")
-      ? "team"
-      : options[0]?.value)
-
-  return (
-    <div className="rounded-md border border-border bg-card p-4">
+    <div className="grid gap-3">
       <RadioGroup
-        defaultValue={value ? undefined : fallbackValue}
-        description={
-          description ??
-          (direction === "rtl"
-            ? "اختر درجة لقطار 8:10 إلى رمسيس."
-            : "Choose a class for the 8:10 train to Ramses.")
-        }
-        dir={direction}
-        disabled={disabled}
-        errorMessage={errorMessage}
-        label={label}
-        name={`workspace-plan-${direction}-${orientation}-${state}`}
-        onValueChange={onValueChange}
-        orientation={orientation}
-        state={state}
-        value={value}
+        label="Delivery"
+        name="radio-group-controlled"
+        onValueChange={setDelivery}
+        value={delivery}
       >
-        {options.map((option) => (
-          <RadioGroupItem
-            key={option.value}
-            controlPosition={controlPosition}
-            description={option.description}
-            disabled={option.disabled && state !== "disabled"}
-            label={option.label}
-            value={option.value}
-          />
-        ))}
+        <RadioGroupItem label="Home delivery" value="home" />
+        <RadioGroupItem label="Pick up in store" value="store" />
       </RadioGroup>
+      <p className="text-sm text-[var(--bh-content-subtle)]">
+        Selected: {delivery}
+      </p>
     </div>
   )
 }
 
-function createRadioGroupAlternatives(direction: Direction): DocAlternative[] {
-  return [
-    {
-      id: "primitive",
-      title: "Primitive",
-      description:
-        "The radio primitive uses the same 20px root, 16px control, and 6px selected dot geometry used by Radio Card.",
-      code: primitiveCode,
-      children: <RadioPrimitives />,
-    },
-    {
-      id: "fields",
-      title: "Fields",
-      description:
-        "RadioField composes the primitive with tokenized body copy, optional descriptions, start or end control placement, and disabled or invalid treatment.",
-      code: fieldsCode,
-      children: (
-        <div className="grid w-full gap-4 lg:grid-cols-2">
-          <RadioField
-            defaultChecked
-            label="Cash on delivery"
-            name="radio-field-default"
-            value="default"
-          />
-          <RadioField
-            controlPosition="end"
-            description="Anywhere in Banha for EGP 25, same day."
-            label="Home delivery"
-            name="radio-field-approval"
-            value="approval"
-          />
-          <RadioField
-            description="Al-Fellal Bookshop is closed for stocktaking today."
-            disabled
-            label="Pick up in store"
-            name="radio-field-disabled"
-            value="archived"
-          />
-          <RadioField
-            description="Confirm your wallet number before choosing this method."
-            invalid
-            label="Mobile wallet"
-            name="radio-field-invalid"
-            value="invoice"
-          />
-        </div>
-      ),
-    },
-    {
-      id: "layouts",
-      title: "Group layouts",
-      description:
-        "RadioGroup provides the group label, description, shared native name, controlled or uncontrolled value, and vertical or horizontal item layout.",
-      code: layoutsCode,
-      children: (
-        <div className="grid w-full gap-6 lg:grid-cols-2">
-          <RadioGroupPreview
-            direction={direction}
-            label="Ticket class"
-            orientation="vertical"
-          />
-          <RadioGroupPreview
-            direction={direction}
-            label="Ticket class"
-            orientation="horizontal"
-          />
-        </div>
-      ),
-    },
-    {
-      id: "states",
-      title: "Group states",
-      description:
-        "Group-level error and disabled states propagate to the native inputs and the visual controls, and the error message is wired through aria-describedby.",
-      code: statesCode,
-      children: (
-        <div className="grid w-full gap-6 lg:grid-cols-2">
-          <RadioGroupPreview
-            direction={direction}
-            errorMessage="Choose a class before you book."
-            label="Class required"
-            state="error"
-          />
-          <RadioGroupPreview
-            direction={direction}
-            disabled
-            label="Disabled group"
-            state="disabled"
-          />
-        </div>
-      ),
-    },
-    {
-      id: "rtl",
-      title: "RTL",
-      description:
-        "The group inherits document direction, mirrors layout with logical spacing, and keeps item labels self-directed.",
-      code: rtlCode,
-      children: (
-        <div dir="rtl" className="grid w-full gap-6 lg:grid-cols-2">
-          <RadioGroupPreview
-            direction="rtl"
-            label={"درجة التذكرة"}
-            orientation="vertical"
-          />
-          <RadioGroupPreview
-            defaultValue="monthly"
-            description={"اختر مدة اشتراكك في ملعب الكرة."}
-            direction="rtl"
-            label={"اشتراك مركز الشباب"}
-            options={rtlBillingOptions}
-            orientation="horizontal"
-          />
-        </div>
-      ),
-    },
-  ]
+function FormExample() {
+  const [saved, setSaved] = React.useState<string | null>(null)
+
+  return (
+    <form
+      className="grid gap-4"
+      onSubmit={(event) => {
+        event.preventDefault()
+        const data = new FormData(event.currentTarget)
+        setSaved(String(data.get("payment") ?? ""))
+      }}
+    >
+      <RadioGroup defaultValue="cash" label="Payment" name="payment">
+        <RadioGroupItem label="Cash on delivery" value="cash" />
+        <RadioGroupItem label="Card" value="card" />
+        <RadioGroupItem label="Mobile wallet" value="wallet" />
+      </RadioGroup>
+      <div className="flex flex-wrap items-center gap-3">
+        <Button size="sm" type="submit">Save payment</Button>
+        {saved && (
+          <p className="text-sm text-[var(--bh-content-subtle)]" role="status">
+            Payment: {saved}
+          </p>
+        )}
+      </div>
+    </form>
+  )
 }
+
+/* ------------------------------------------------------------------ */
+/* Examples, one per variation                                         */
+/* ------------------------------------------------------------------ */
+
+const radioGroupAlternatives: DocAlternative[] = [
+  {
+    id: "description",
+    title: "With description",
+    code: `<RadioGroup
+  defaultValue="second"
+  description="Choose a class for the 8:10 AM train."
+  label="Ticket class"
+  name="radio-group-description"
+>
+  <RadioGroupItem
+    description="AC, reserved seat, EGP 75."
+    label="First class"
+    value="first"
+  />
+  <RadioGroupItem
+    description="AC, open seating, EGP 45."
+    label="Second class"
+    value="second"
+  />
+  <RadioGroupItem
+    description="Half price with a student ID."
+    label="Student"
+    value="student"
+  />
+</RadioGroup>`,
+    children: (
+      <RadioGroup
+        defaultValue="second"
+        description="Choose a class for the 8:10 AM train."
+        label="Ticket class"
+        name="radio-group-description"
+      >
+        <RadioGroupItem
+          description="AC, reserved seat, EGP 75."
+          label="First class"
+          value="first"
+        />
+        <RadioGroupItem
+          description="AC, open seating, EGP 45."
+          label="Second class"
+          value="second"
+        />
+        <RadioGroupItem
+          description="Half price with a student ID."
+          label="Student"
+          value="student"
+        />
+      </RadioGroup>
+    ),
+  },
+  {
+    id: "layouts",
+    title: "Horizontal",
+    code: `<RadioGroup
+  defaultValue="monthly"
+  label="Gym membership"
+  name="radio-group-horizontal"
+  orientation="horizontal"
+>
+  <RadioGroupItem label="Monthly" value="monthly" />
+  <RadioGroupItem label="Quarterly" value="quarterly" />
+  <RadioGroupItem label="Yearly" value="yearly" />
+</RadioGroup>`,
+    children: (
+      <RadioGroup
+        defaultValue="monthly"
+        label="Gym membership"
+        name="radio-group-horizontal"
+        orientation="horizontal"
+      >
+        <RadioGroupItem label="Monthly" value="monthly" />
+        <RadioGroupItem label="Quarterly" value="quarterly" />
+        <RadioGroupItem label="Yearly" value="yearly" />
+      </RadioGroup>
+    ),
+  },
+  {
+    id: "control-position",
+    title: "Radio at the end",
+    code: `<div className="w-full max-w-72">
+  <RadioGroup defaultValue="cash" label="Payment" name="radio-group-end">
+    <RadioGroupItem controlPosition="end" label="Cash on delivery" value="cash" />
+    <RadioGroupItem
+      controlPosition="end"
+      description="Visa or Mastercard."
+      label="Card"
+      value="card"
+    />
+  </RadioGroup>
+</div>`,
+    children: (
+      <div className="w-full max-w-72">
+        <RadioGroup defaultValue="cash" label="Payment" name="radio-group-end">
+          <RadioGroupItem controlPosition="end" label="Cash on delivery" value="cash" />
+          <RadioGroupItem
+            controlPosition="end"
+            description="Visa or Mastercard."
+            label="Card"
+            value="card"
+          />
+        </RadioGroup>
+      </div>
+    ),
+  },
+  {
+    id: "disabled-item",
+    title: "Disabled item",
+    code: `<RadioGroup defaultValue="home" label="Delivery" name="radio-group-disabled-item">
+  <RadioGroupItem label="Home delivery" value="home" />
+  <RadioGroupItem
+    description="The store is closed today."
+    disabled
+    label="Pick up in store"
+    value="store"
+  />
+</RadioGroup>`,
+    children: (
+      <RadioGroup defaultValue="home" label="Delivery" name="radio-group-disabled-item">
+        <RadioGroupItem label="Home delivery" value="home" />
+        <RadioGroupItem
+          description="The store is closed today."
+          disabled
+          label="Pick up in store"
+          value="store"
+        />
+      </RadioGroup>
+    ),
+  },
+  {
+    id: "states",
+    title: "Disabled",
+    code: `<RadioGroup
+  defaultValue="second"
+  disabled
+  label="Ticket class"
+  name="radio-group-disabled"
+  state="disabled"
+>
+  <RadioGroupItem label="First class" value="first" />
+  <RadioGroupItem label="Second class" value="second" />
+</RadioGroup>`,
+    children: (
+      <RadioGroup
+        defaultValue="second"
+        disabled
+        label="Ticket class"
+        name="radio-group-disabled"
+        state="disabled"
+      >
+        <RadioGroupItem label="First class" value="first" />
+        <RadioGroupItem label="Second class" value="second" />
+      </RadioGroup>
+    ),
+  },
+  {
+    id: "invalid",
+    title: "Invalid",
+    code: `<RadioGroup
+  errorMessage="Choose a class before you book."
+  label="Ticket class"
+  name="radio-group-invalid"
+  state="error"
+>
+  <RadioGroupItem label="First class" value="first" />
+  <RadioGroupItem label="Second class" value="second" />
+</RadioGroup>`,
+    children: (
+      <RadioGroup
+        errorMessage="Choose a class before you book."
+        label="Ticket class"
+        name="radio-group-invalid"
+        state="error"
+      >
+        <RadioGroupItem label="First class" value="first" />
+        <RadioGroupItem label="Second class" value="second" />
+      </RadioGroup>
+    ),
+  },
+  {
+    id: "required",
+    title: "Required",
+    code: `<RadioGroup isRequired label="Ticket class" name="radio-group-required" required>
+  <RadioGroupItem label="First class" value="first" />
+  <RadioGroupItem label="Second class" value="second" />
+</RadioGroup>`,
+    children: (
+      <RadioGroup isRequired label="Ticket class" name="radio-group-required" required>
+        <RadioGroupItem label="First class" value="first" />
+        <RadioGroupItem label="Second class" value="second" />
+      </RadioGroup>
+    ),
+  },
+  {
+    id: "controlled",
+    title: "Controlled",
+    code: `const [delivery, setDelivery] = React.useState("home")
+
+return (
+  <div className="grid gap-3">
+    <RadioGroup
+      label="Delivery"
+      name="radio-group-controlled"
+      onValueChange={setDelivery}
+      value={delivery}
+    >
+      <RadioGroupItem label="Home delivery" value="home" />
+      <RadioGroupItem label="Pick up in store" value="store" />
+    </RadioGroup>
+    <p className="text-sm text-[var(--bh-content-subtle)]">
+      Selected: {delivery}
+    </p>
+  </div>
+)`,
+    children: <ControlledExample />,
+  },
+  {
+    id: "form",
+    title: "Form integration",
+    code: `const [saved, setSaved] = React.useState<string | null>(null)
+
+return (
+  <form
+    className="grid gap-4"
+    onSubmit={(event) => {
+      event.preventDefault()
+      const data = new FormData(event.currentTarget)
+      setSaved(String(data.get("payment") ?? ""))
+    }}
+  >
+    <RadioGroup defaultValue="cash" label="Payment" name="payment">
+      <RadioGroupItem label="Cash on delivery" value="cash" />
+      <RadioGroupItem label="Card" value="card" />
+      <RadioGroupItem label="Mobile wallet" value="wallet" />
+    </RadioGroup>
+    <div className="flex flex-wrap items-center gap-3">
+      <Button size="sm" type="submit">Save payment</Button>
+      {saved && (
+        <p className="text-sm text-[var(--bh-content-subtle)]" role="status">
+          Payment: {saved}
+        </p>
+      )}
+    </div>
+  </form>
+)`,
+    children: <FormExample />,
+  },
+  {
+    id: "primitive",
+    title: "Without a visible label",
+    code: `<div className="flex items-center gap-5" role="radiogroup" aria-label="Map view">
+  <Radio aria-label="Map" defaultChecked name="radio-primitive" value="map" />
+  <Radio aria-label="Satellite" name="radio-primitive" value="satellite" />
+</div>`,
+    children: (
+      <div className="flex items-center gap-5" role="radiogroup" aria-label="Map view">
+        <Radio aria-label="Map" defaultChecked name="radio-primitive" value="map" />
+        <Radio aria-label="Satellite" name="radio-primitive" value="satellite" />
+      </div>
+    ),
+  },
+  {
+    id: "rtl",
+    title: "Right to left",
+    code: `<div dir="rtl" className="grid w-full gap-6">
+  <RadioGroup
+    defaultValue="second"
+    description="اختر درجة لقطار 8:10 صباحًا."
+    dir="rtl"
+    label="درجة التذكرة"
+    name="radio-group-rtl"
+    orientation="vertical"
+  >
+    <RadioGroupItem
+      description="مكيفة بمقعد محجوز، 75 ج.م."
+      label="الدرجة الأولى"
+      value="first"
+    />
+    <RadioGroupItem
+      description="مكيفة بمقاعد مفتوحة، 45 ج.م."
+      label="الدرجة الثانية"
+      value="second"
+    />
+    <RadioGroupItem
+      description="نصف السعر ببطاقة الطالب."
+      disabled
+      label="طالب"
+      value="student"
+    />
+  </RadioGroup>
+
+  <RadioGroup
+    defaultValue="monthly"
+    description="اختر كل متى تدفع."
+    dir="rtl"
+    label="اشتراك الصالة الرياضية"
+    name="billing-cycle-rtl"
+    orientation="horizontal"
+  >
+    <RadioGroupItem label="شهري" value="monthly" />
+    <RadioGroupItem label="ربع سنوي" value="quarterly" />
+    <RadioGroupItem label="سنوي" value="annual" />
+  </RadioGroup>
+</div>`,
+    children: (
+      <div dir="rtl" className="grid w-full gap-6">
+        <RadioGroup
+          defaultValue="second"
+          description="اختر درجة لقطار 8:10 صباحًا."
+          dir="rtl"
+          label="درجة التذكرة"
+          name="radio-group-rtl"
+          orientation="vertical"
+        >
+          <RadioGroupItem
+            description="مكيفة بمقعد محجوز، 75 ج.م."
+            label="الدرجة الأولى"
+            value="first"
+          />
+          <RadioGroupItem
+            description="مكيفة بمقاعد مفتوحة، 45 ج.م."
+            label="الدرجة الثانية"
+            value="second"
+          />
+          <RadioGroupItem
+            description="نصف السعر ببطاقة الطالب."
+            disabled
+            label="طالب"
+            value="student"
+          />
+        </RadioGroup>
+
+        <RadioGroup
+          defaultValue="monthly"
+          description="اختر كل متى تدفع."
+          dir="rtl"
+          label="اشتراك الصالة الرياضية"
+          name="billing-cycle-rtl"
+          orientation="horizontal"
+        >
+          <RadioGroupItem label="شهري" value="monthly" />
+          <RadioGroupItem label="ربع سنوي" value="quarterly" />
+          <RadioGroupItem label="سنوي" value="annual" />
+        </RadioGroup>
+      </div>
+    ),
+  },
+]
