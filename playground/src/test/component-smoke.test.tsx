@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react"
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react"
 import { describe, expect, it, vi } from "vitest"
 import type { ReactElement } from "react"
 import { Line, LineChart, XAxis } from "recharts"
@@ -240,7 +240,7 @@ import {
   CatalogContentDivider,
   CatalogDivider,
 } from "@/banban-components/CatalogDivider"
-import { FileUpload } from "@/banban-components/FileUpload"
+import { FileUpload, FileUploadPresentation } from "@/banban-components/FileUpload"
 import { OnboardingStepListItem } from "@/banban-components/OnboardingStepListItem"
 import { PageHeader } from "@/banban-components/PageHeader"
 import { Slideout } from "@/banban-components/Slideout"
@@ -1029,6 +1029,18 @@ const expandedCases: SmokeCase[] = [
   {
     name: "FileUpload",
     renderCase: (direction) => <FileUpload dir={direction} />,
+  },
+  {
+    name: "FileUploadPresentation",
+    renderCase: (direction) => (
+      <FileUploadPresentation
+        dir={direction}
+        files={[
+          { id: "a", name: "Clinic brief.pdf" },
+          { id: "b", name: "Floor plan.pdf" },
+        ]}
+      />
+    ),
   },
   {
     name: "OnboardingStepListItem",
@@ -2115,6 +2127,28 @@ it("uses valid image semantics when Avatar receives an accessible label", () => 
   )
 
   expect(screen.getByRole("img", { name: "Ahmed Galal" })).toBeInTheDocument()
+})
+
+it("joins attached files in one list with a decorative divider and named downloads", () => {
+  const onDownload = vi.fn()
+  render(
+    <FileUploadPresentation
+      ariaLabel="Attachments"
+      files={[
+        { id: "a", name: "Clinic brief.pdf", onDownload },
+        { id: "b", name: "Floor plan.pdf", href: "/files/floor-plan.pdf" },
+      ]}
+    />
+  )
+
+  const list = screen.getByRole("list", { name: "Attachments" })
+  expect(within(list).getAllByRole("listitem")).toHaveLength(2)
+  expect(list.querySelectorAll("[data-slot='divider']")).toHaveLength(1)
+  expect(within(list).queryByRole("separator")).toBeNull()
+
+  fireEvent.click(screen.getByRole("button", { name: "Download Clinic brief.pdf" }))
+  expect(onDownload).toHaveBeenCalledWith("a")
+  expect(screen.getByRole("link", { name: "Download Floor plan.pdf" })).toHaveAttribute("href", "/files/floor-plan.pdf")
 })
 
 it("names expanded Table progress meters", () => {

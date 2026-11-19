@@ -422,6 +422,71 @@
   font-family: var(--bh-font-family);
 }
 
+/* Figma FileUploadPresentation: one 8px-radius list with a 1px border/subtle on bg/default. */
+.ds-file-upload-presentation {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow: hidden;
+  border-radius: var(--bh-radius-lg-8);
+  background: var(--bh-bg-default);
+  box-shadow: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-border-subtle);
+  color: var(--bh-content-default);
+  font-family: var(--bh-font-family);
+}
+
+.ds-file-upload-presentation__item {
+  display: grid;
+  min-width: 0;
+}
+
+.ds-file-upload-presentation__divider {
+  width: 100%;
+}
+
+/* Rows are 40px: 8px block and 10px inline padding around a 24px Download link. */
+.ds-file-upload-presentation__row {
+  display: flex;
+  align-items: center;
+  gap: var(--bh-space-xl-12);
+  min-width: 0;
+  padding: var(--bh-space-md-8) var(--bh-space-lg-10);
+}
+
+.ds-file-upload-presentation__content {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  gap: var(--bh-space-md-8);
+  min-width: 0;
+}
+
+.ds-file-upload-presentation__icon {
+  width: var(--bh-icon-size-default);
+  height: var(--bh-icon-size-default);
+  flex: 0 0 auto;
+  color: var(--bh-content-muted);
+}
+
+.ds-file-upload-presentation__name {
+  min-width: 0;
+  overflow: hidden;
+  font-size: var(--bh-text-body-sm-regular-font-size);
+  font-weight: var(--bh-text-body-sm-regular-font-weight);
+  line-height: var(--bh-text-body-sm-regular-line-height);
+  letter-spacing: var(--bh-text-body-sm-regular-letter-spacing);
+  text-align: start;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ds-file-upload-presentation__action {
+  flex: 0 0 auto;
+}
+
 @keyframes ds-file-upload-spin {
   to {
     transform: rotate(360deg);

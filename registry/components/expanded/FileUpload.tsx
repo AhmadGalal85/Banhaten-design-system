@@ -1,6 +1,7 @@
 import { useRef, useState, type CSSProperties, type ChangeEvent, type DragEvent, type MouseEvent, type ReactNode } from "react";
 
 import { Button } from "@/components/ui/button";
+import { Divider } from "@/components/ui/divider";
 import { Progress } from "@/components/ui/progress";
 
 import "./fileUpload.css";
@@ -186,6 +187,87 @@ export function FileUpload({
         </ul>
       )}
     </div>
+  );
+}
+
+export type FileUploadPresentationFile = {
+  /** Suggested file name for a link download; `true` keeps the server's name. */
+  download?: boolean | string;
+  /** Per-file override of the list's `downloadLabel`. */
+  downloadLabel?: string;
+  /** Makes the Download action a link to the file. */
+  href?: string;
+  id: string;
+  name: string;
+  onDownload?: (fileId: string) => void;
+};
+
+export type FileUploadPresentationProps = {
+  ariaLabel?: string;
+  className?: string;
+  dir?: "ltr" | "rtl" | "auto";
+  /** Label of each row's Download link. Defaults to "Download". */
+  downloadLabel?: string;
+  files: FileUploadPresentationFile[];
+};
+
+/**
+ * Figma "FileUploadPresentation": files that are already attached, shown read-only in one bordered list.
+ * Each row is a paperclip, the file name and an inline Download link; a Divider joins the rows.
+ */
+export function FileUploadPresentation({
+  ariaLabel,
+  className,
+  dir,
+  downloadLabel = "Download",
+  files,
+}: FileUploadPresentationProps) {
+  return (
+    <ul aria-label={ariaLabel} className={cx("ds-file-upload-presentation", className)} dir={dir}>
+      {files.map((file, index) => {
+        const label = file.downloadLabel ?? downloadLabel;
+
+        return (
+          <li className="ds-file-upload-presentation__item" key={file.id}>
+            {index > 0 ? <Divider className="ds-file-upload-presentation__divider" decorative /> : null}
+            <div className="ds-file-upload-presentation__row">
+              <span className="ds-file-upload-presentation__content">
+                <AttachmentIcon />
+                <span className="ds-file-upload-presentation__name" dir="auto" title={file.name}>
+                  {file.name}
+                </span>
+              </span>
+              {file.href ? (
+                <Button
+                  aria-label={`${label} ${file.name}`}
+                  asChild
+                  className="ds-file-upload-presentation__action"
+                  inline
+                  size="lg"
+                  variant="link"
+                >
+                  <a download={file.download} href={file.href} onClick={() => file.onDownload?.(file.id)}>
+                    {label}
+                  </a>
+                </Button>
+              ) : (
+                <Button
+                  aria-label={`${label} ${file.name}`}
+                  className="ds-file-upload-presentation__action"
+                  inline
+                  onClick={() => file.onDownload?.(file.id)}
+                  size="lg"
+                  type="button"
+                  variant="link"
+                >
+                  {label}
+                </Button>
+              )}
+            </div>
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 
@@ -414,6 +496,15 @@ function StatusIcon({
       {status === "uploading" && <Loader2LineIcon />}
       {status === "error" && <ErrorWarningFillIcon />}
     </span>
+  );
+}
+
+// Remix attachment-2, the Figma FileUploadPresentation icon.
+function AttachmentIcon() {
+  return (
+    <svg aria-hidden="true" className="ds-file-upload-presentation__icon" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M14.828 7.757l-5.656 5.657a1 1 0 1 0 1.414 1.414l5.657-5.656A3 3 0 1 0 12 4.929l-5.657 5.657a5 5 0 1 0 7.071 7.07L19.071 12l1.414 1.414-5.657 5.657a7 7 0 1 1-9.9-9.9l5.658-5.656a5 5 0 0 1 7.07 7.07L12 16.244A3 3 0 1 1 7.757 12l5.657-5.657 1.414 1.414z" />
+    </svg>
   );
 }
 

@@ -57,6 +57,10 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 - Rename overridden control tokens the same way: `--bh-button-{2xs,xs,sm,md,lg,xl}-*` become `{xs,sm,md,lg,xl,2xl}`, `--bh-button-gap-xs` becomes `--bh-button-gap-sm`, `--bh-button-group-{xs,sm,md}-*` become `{sm,md,lg}`, and `--bh-input-{md,lg,comfortable}-*`, `--bh-select-trigger-*-{md,lg,comfortable}` and `--bh-input-otp-slot-{md,lg,comfortable}-width` become `{sm,md,lg}`.
 - `banhaten migrate sizes` renames old control `size` values and overridden size tokens to the shared scale for you. Run `banhaten update` first so the installed components accept the new names, then `banhaten migrate sizes` to preview and `banhaten migrate sizes --write` to apply. It renames each value once, straight from old to new, and only on components imported from your `aliases.ui` path. It leaves the installed component files and the generated token block alone. `size={variable}`, spread props, `buttonVariants(options)`, token names in class strings and `data-size` selectors are listed as manual follow-ups with their file and line. The run is recorded in `.banhaten/installed.json`, so running it again changes nothing, and a project already migrated by hand is detected and left as it is.
 
+### Added
+
+- `FileUploadPresentation`, Figma's FileUploadPresentation. It lists files that are already attached, read-only, in one bordered box, with a paperclip, the file name and an inline Download link on each row, and a `Divider` between the rows. Each file takes `href` (the action becomes a link) or `onDownload`. It mirrors in RTL and is exported from the File Upload item: `import { FileUploadPresentation } from "@/components/ui/expanded/FileUpload"`. The Slideout profile example uses it for its attachments; before, they were two separate outline Items.
+
 ## 0.12.0 - 2026-11-17
 
 ### Added

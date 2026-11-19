@@ -3,7 +3,7 @@
 <!-- component-status:start -->
 > **Stable** pattern, available since 0.1.1. See the [release policy](../release-policy.md) for what each lifecycle promises.
 >
-> **Figma:** [library page](https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=244-28118), main components [File upload](https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=254-3195).
+> **Figma:** [library page](https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=244-28118), main components [File upload](https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=254-3195), [FileUploadPresentation](https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=244-28121).
 <!-- component-status:end -->
 
 `FileUpload` lets people drag files into a drop zone, browse for files, and review queued upload items. Use it when the workflow supports one or more files and the user needs clear per-file status feedback.
@@ -19,6 +19,7 @@ Generated from `recommendedFor` and `avoidWhen` in the component's registry cont
 
 - Attaching documents or images by drag and drop or browsing, with per-file progress and errors
 - Forms that need several files queued before submit
+- Showing files that are already attached, read-only with a Download link, such as in an activity feed or a detail panel
 
 ### Avoid
 
@@ -93,6 +94,41 @@ type FileUploadProps = {
 ```
 
 `files` controls whether the queued file list renders. Do not expose a separate `hasFilesQueued` prop in production code; the rendered state should follow from the file array.
+
+### Attached files
+
+`FileUploadPresentation` is Figma's FileUploadPresentation. It shows files that are already attached, read-only, in one bordered list, for example inside an Activity Feed slot or a detail panel. Use it instead of stacking `Item`s or cards. Each row is a paperclip, the file name and an inline Download link, and a `Divider` joins the rows.
+
+```tsx
+<FileUploadPresentation
+  ariaLabel="Attachments"
+  files={[
+    { id: "brief", name: "Clinic brief.pdf", href: "/files/clinic-brief.pdf" },
+    { id: "plan", name: "Floor plan.pdf", onDownload: (id) => downloadFile(id) },
+  ]}
+/>
+```
+
+```ts
+type FileUploadPresentationFile = {
+  id: string;
+  name: string;
+  href?: string; // the Download action becomes a link
+  download?: boolean | string;
+  downloadLabel?: string; // per-file override
+  onDownload?: (fileId: string) => void;
+};
+
+type FileUploadPresentationProps = {
+  files: FileUploadPresentationFile[];
+  downloadLabel?: string; // defaults to "Download"
+  ariaLabel?: string;
+  dir?: "ltr" | "rtl" | "auto";
+  className?: string;
+};
+```
+
+The list fills its container: an 8px radius, a 1px `--bh-border-subtle` border on `--bh-bg-default`, and no shadow. Rows are 40px, with 8px block and 10px inline padding and a 12px gap. The 20px paperclip is `--bh-content-muted` and sits 8px from the name. Names are body-sm regular (14px / 20px) and truncate. Download is a Primary inline link button (24px, body-sm medium). Each Download button is named "Download" plus the file name, so screen readers can tell the rows apart. In RTL the row mirrors, with the paperclip on the right and Download on the left.
 
 ## Layout
 
@@ -228,6 +264,10 @@ This component has no special RTL contract beyond inherited document direction a
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
+### Next release
+
+- **Added:** `FileUploadPresentation`, Figma's FileUploadPresentation. It lists files that are already attached, read-only, in one bordered box, with a paperclip, the file name and an inline Download link on each row, and a `Divider` between the rows. Each file takes `href` (the action becomes a link) or `onDownload`. It mirrors in RTL and is exported from the File Upload item: `import { FileUploadPresentation } from "@/components/ui/expanded/FileUpload"`. The Slideout profile example uses it for its attachments; before, they were two separate outline Items.
+
 ### 0.12.0 (2026-11-17)
 
 - **Changed:** **FileUpload** rows are 72 and 56px tall with 32px action buttons, and their progress bar is the shared `Progress` with `tone="green"`.
@@ -246,12 +286,12 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 | --- | --- |
 | `lifecycle` | `stable` |
 | `since` | `0.1.1` |
-| `supportedExports` | `components/expanded/FileUpload.tsx: FileUpload` |
-| `parts` | `FileUpload` |
-| `registryDependencies` | `button`, `progress` |
+| `supportedExports` | `components/expanded/FileUpload.tsx: FileUpload, FileUploadPresentation` |
+| `parts` | `FileUpload`, `FileUploadPresentation` |
+| `registryDependencies` | `button`, `progress`, `divider` |
 | `modes` | `single`, `multiple` |
 | `sizes` | `lg`, `sm` |
 | `states` | `default`, `hover`, `disabled`, `uploaded`, `uploading`, `uploading-progress`, `error` |
-| `tokens` | `--bh-bg-accent-amber-default`, `--bh-bg-accent-aqua-default`, `--bh-bg-accent-blue-default`, `--bh-bg-accent-fuchsia-default`, `--bh-bg-accent-golden-default`, `--bh-bg-accent-green-default`, `--bh-bg-accent-lime-default`, `--bh-bg-accent-purple-default`, `--bh-bg-accent-red-default`, `--bh-bg-accent-rose-default`, `--bh-bg-accent-sky-base`, `--bh-bg-default`, `--bh-bg-neutral-default`, `--bh-bg-neutral-subtle`, `--bh-bg-raised`, `--bh-border-danger-strong`, `--bh-border-default`, `--bh-border-strong`, `--bh-border-subtle`, `--bh-border-width-default`, `--bh-border-width-strong`, `--bh-content-brand-default`, `--bh-content-danger-default`, `--bh-content-default`, `--bh-content-disabled`, `--bh-content-link`, `--bh-content-link-hover`, `--bh-content-on-color`, `--bh-content-subtle`, `--bh-content-success-default`, `--bh-duration-fast`, `--bh-easing-standard`, `--bh-file-upload-content-max-width`, `--bh-file-upload-root-max-width`, `--bh-file-upload-spin-duration`, `--bh-font-family`, `--bh-font-weight-bold`, `--bh-font-weight-medium`, `--bh-font-weight-regular`, `--bh-font-weight-semibold`, `--bh-icon-size-default`, `--bh-icon-stroke-200`, `--bh-icon-stroke-220`, `--bh-interactive-secondary-default`, `--bh-interactive-secondary-hover`, `--bh-radius-2xl-12`, `--bh-radius-lg-8`, `--bh-space-13xl-160`, `--bh-space-16xl-256`, `--bh-space-3xl-16`, `--bh-space-5xl-24`, `--bh-space-6xl-32`, `--bh-space-7xl-40`, `--bh-space-8xl-48`, `--bh-space-9xl-64`, `--bh-space-lg-10`, `--bh-space-md-8`, `--bh-space-none`, `--bh-space-xl-12`, `--bh-space-xs-4`, `--bh-space-xxs-2`, `--bh-space-xxxs-1`, `--bh-text-base-letter-spacing`, `--bh-text-body-lg-semibold-font-size`, `--bh-text-body-lg-semibold-line-height`, `--bh-text-body-sm-medium-font-size`, `--bh-text-body-sm-medium-line-height`, `--bh-text-body-sm-regular-font-size`, `--bh-text-body-sm-regular-line-height`, `--bh-text-body-xs-regular-font-size`, `--bh-text-body-xs-regular-line-height`, `--bh-underline-offset-default`, `--elevation-component-default` |
+| `tokens` | `--bh-bg-accent-amber-default`, `--bh-bg-accent-aqua-default`, `--bh-bg-accent-blue-default`, `--bh-bg-accent-fuchsia-default`, `--bh-bg-accent-golden-default`, `--bh-bg-accent-green-default`, `--bh-bg-accent-lime-default`, `--bh-bg-accent-purple-default`, `--bh-bg-accent-red-default`, `--bh-bg-accent-rose-default`, `--bh-bg-accent-sky-base`, `--bh-bg-default`, `--bh-bg-neutral-default`, `--bh-bg-neutral-subtle`, `--bh-bg-raised`, `--bh-border-danger-strong`, `--bh-border-default`, `--bh-border-strong`, `--bh-border-subtle`, `--bh-border-width-default`, `--bh-border-width-strong`, `--bh-content-brand-default`, `--bh-content-danger-default`, `--bh-content-default`, `--bh-content-disabled`, `--bh-content-link`, `--bh-content-link-hover`, `--bh-content-muted`, `--bh-content-on-color`, `--bh-content-subtle`, `--bh-content-success-default`, `--bh-duration-fast`, `--bh-easing-standard`, `--bh-file-upload-content-max-width`, `--bh-file-upload-root-max-width`, `--bh-file-upload-spin-duration`, `--bh-font-family`, `--bh-font-weight-bold`, `--bh-font-weight-medium`, `--bh-font-weight-regular`, `--bh-font-weight-semibold`, `--bh-icon-size-default`, `--bh-icon-stroke-200`, `--bh-icon-stroke-220`, `--bh-interactive-secondary-default`, `--bh-interactive-secondary-hover`, `--bh-radius-2xl-12`, `--bh-radius-lg-8`, `--bh-space-13xl-160`, `--bh-space-16xl-256`, `--bh-space-3xl-16`, `--bh-space-5xl-24`, `--bh-space-6xl-32`, `--bh-space-7xl-40`, `--bh-space-8xl-48`, `--bh-space-9xl-64`, `--bh-space-lg-10`, `--bh-space-md-8`, `--bh-space-none`, `--bh-space-xl-12`, `--bh-space-xs-4`, `--bh-space-xxs-2`, `--bh-space-xxxs-1`, `--bh-text-base-letter-spacing`, `--bh-text-body-lg-semibold-font-size`, `--bh-text-body-lg-semibold-line-height`, `--bh-text-body-sm-medium-font-size`, `--bh-text-body-sm-medium-line-height`, `--bh-text-body-sm-regular-font-size`, `--bh-text-body-sm-regular-font-weight`, `--bh-text-body-sm-regular-letter-spacing`, `--bh-text-body-sm-regular-line-height`, `--bh-text-body-xs-regular-font-size`, `--bh-text-body-xs-regular-line-height`, `--bh-underline-offset-default`, `--elevation-component-default` |
 | `variants` | `default`, `button` |
 <!-- registry-contract:end -->

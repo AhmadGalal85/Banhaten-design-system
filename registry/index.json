@@ -9058,6 +9058,10 @@
           {
             "name": "File upload",
             "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=254-3195"
+          },
+          {
+            "name": "FileUploadPresentation",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=244-28121"
           }
         ]
       },
@@ -9084,7 +9088,8 @@
       ],
       "recommendedFor": [
         "Attaching documents or images by drag and drop or browsing, with per-file progress and errors",
-        "Forms that need several files queued before submit"
+        "Forms that need several files queued before submit",
+        "Showing files that are already attached, read-only with a Download link, such as in an activity feed or a detail panel"
       ],
       "avoidWhen": [
         "Changing a profile photo with a single click; use Avatar with an action",
@@ -9100,16 +9105,19 @@
       },
       "registryDependencies": [
         "button",
-        "progress"
+        "progress",
+        "divider"
       ],
       "parts": [
-        "FileUpload"
+        "FileUpload",
+        "FileUploadPresentation"
       ],
       "supportedExports": [
         {
           "source": "components/expanded/FileUpload.tsx",
           "values": [
-            "FileUpload"
+            "FileUpload",
+            "FileUploadPresentation"
           ]
         }
       ],
@@ -9154,6 +9162,7 @@
         "--bh-content-disabled",
         "--bh-content-link",
         "--bh-content-link-hover",
+        "--bh-content-muted",
         "--bh-content-on-color",
         "--bh-content-subtle",
         "--bh-content-success-default",
@@ -9195,6 +9204,8 @@
         "--bh-text-body-sm-medium-font-size",
         "--bh-text-body-sm-medium-line-height",
         "--bh-text-body-sm-regular-font-size",
+        "--bh-text-body-sm-regular-font-weight",
+        "--bh-text-body-sm-regular-letter-spacing",
         "--bh-text-body-sm-regular-line-height",
         "--bh-text-body-xs-regular-font-size",
         "--bh-text-body-xs-regular-line-height",
