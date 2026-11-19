@@ -13,27 +13,27 @@ const copy = {
     reset: "Show dismissed alerts",
     alerts: {
       info: {
-        title: "Plan changes on December 1",
+        title: "Your plan changes soon",
         description:
-          "The Atrib Labs Team plan moves to new pricing. The monthly total goes from EGP 2,400 to EGP 2,700.",
-        actions: ["See what changes", "Keep current plan"],
+          "From 1 December, the Team plan goes from EGP 2,400 to EGP 2,700 a month.",
+        actions: ["See changes", "Keep current plan"],
       },
       success: {
         title: "Payment received",
         description:
-          "We charged EGP 2,400 to the Visa ending in 4242 on November 1. A receipt was emailed to ahmed@ahmedgalal.com.",
+          "We charged EGP 2,400 to your Visa ending in 4242. Your receipt is in your inbox.",
         actions: ["Download receipt"],
       },
       warning: {
-        title: "Your card expires next month",
+        title: "Card expires soon",
         description:
-          "The Visa ending in 4242 expires on 12/26. Update it to avoid a failed renewal on January 1.",
+          "Your Visa ending in 4242 expires on 12/26. Update it before your plan renews.",
         actions: ["Update card", "Remind me later"],
       },
       error: {
-        title: "Invoice INV-2048 failed",
+        title: "Payment declined",
         description:
-          "The payment of EGP 600 was declined by your bank. Retry now or switch to another payment method.",
+          "Your bank declined a payment of EGP 600. Try again or use another card.",
         actions: ["Retry payment", "Change method"],
       },
     },
@@ -43,27 +43,27 @@ const copy = {
     reset: "إظهار التنبيهات المغلقة",
     alerts: {
       info: {
-        title: "تتغير خطتك في 1 ديسمبر",
+        title: "تتغير خطتك قريباً",
         description:
-          "تنتقل خطة الفريق في أتريب لابز إلى الأسعار الجديدة. يرتفع الإجمالي الشهري من 2,400 إلى 2,700 ج.م.",
-        actions: ["اعرف ما سيتغير", "الإبقاء على الخطة الحالية"],
+          "ابتداءً من 1 ديسمبر، ترتفع خطة الفريق من 2,400 إلى 2,700 ج.م شهرياً.",
+        actions: ["عرض التغييرات", "إبقاء خطتي"],
       },
       success: {
         title: "تم استلام الدفعة",
         description:
-          "تم خصم 2,400 ج.م من بطاقة فيزا المنتهية بـ 4242 في 1 نوفمبر. أُرسل الإيصال إلى بريدك الإلكتروني.",
+          "خصمنا 2,400 ج.م من بطاقة فيزا المنتهية بـ 4242. الإيصال في بريدك الوارد.",
         actions: ["تنزيل الإيصال"],
       },
       warning: {
-        title: "تنتهي صلاحية بطاقتك الشهر القادم",
+        title: "بطاقتك تنتهي قريباً",
         description:
-          "تنتهي صلاحية بطاقة فيزا المنتهية بـ 4242 في 12/26. حدّثها لتجنب فشل التجديد في 1 يناير.",
+          "تنتهي بطاقة فيزا المنتهية بـ 4242 في 12/26. حدّثها قبل تجديد خطتك.",
         actions: ["تحديث البطاقة", "ذكّرني لاحقاً"],
       },
       error: {
-        title: "فشلت الفاتورة INV-2048",
+        title: "تم رفض الدفعة",
         description:
-          "رفض البنك دفعة بقيمة 600 ج.م. أعد المحاولة الآن أو اختر وسيلة دفع أخرى.",
+          "رفض البنك دفعة بقيمة 600 ج.م. أعد المحاولة أو استخدم بطاقة أخرى.",
         actions: ["إعادة المحاولة", "تغيير وسيلة الدفع"],
       },
     },
