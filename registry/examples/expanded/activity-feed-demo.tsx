@@ -15,9 +15,9 @@ const activityPortraits = [
 // October at Atrib Labs, newest first, in the same order as the portraits.
 const activityRows = [
   { action: "View", caption: "Engineering", label: "Menna Hassan", link: "#eid-al-fitr", supportText: "approved your leave", timestamp: "Oct 30, 2026" },
-  { action: "View", caption: "Travel", label: "Malek Adel", link: "#ramses", supportText: "booked a train to", timestamp: "Oct 22, 2026" },
+  { action: "View", caption: "Travel", label: "Malek Adel", link: "#cairo", supportText: "booked a train to", timestamp: "Oct 22, 2026" },
   { action: "Add dates", caption: "People & HR", label: "Laila Mansour", link: "#holidays-2027", supportText: "posted", timestamp: "Oct 14, 2026" },
-  { action: "Comment", caption: "Product design", label: "Ahmed Galal", link: "#atrib-clinics", supportText: "shared designs", timestamp: "Oct 5, 2026" },
+  { action: "Comment", caption: "Product design", label: "Ahmed Galal", link: "#clinic-app", supportText: "shared designs", timestamp: "Oct 5, 2026" },
 ]
 
 const activityItems: ActivityFeedItemProps[] = activityPortraits.map((avatarSrc, index) => ({
