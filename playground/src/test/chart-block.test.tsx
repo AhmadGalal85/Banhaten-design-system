@@ -67,7 +67,7 @@ describe("Chart blocks", () => {
   })
 
   it.each([
-    ["market-share", "Nile Shipping", "EGP 27B", "27%"],
+    ["market-share", "Swift Couriers", "EGP 27B", "27%"],
     ["budget", "Payroll", "EGP 920,000", "46%"],
     ["cache-tiers", "L1 Memory", "610/1,000", "61%"],
   ] as const)("shows each %s list share as a Badge next to its amount", (block, name, amount, share) => {
@@ -79,12 +79,12 @@ describe("Chart blocks", () => {
 
   it("synchronizes pointer and keyboard-accessible legend selection without changing share amounts", () => {
     render(<ChartBlock block="market-share" />)
-    const nileShipping = screen.getByRole("button", { name: /Nile Shipping/ })
+    const nileShipping = screen.getByRole("button", { name: /Swift Couriers/ })
     const deltaExpress = screen.getByRole("button", { name: /^Delta Express/ })
     fireEvent.click(nileShipping)
     expect(nileShipping).toHaveAttribute("aria-pressed", "true")
     let slices = chartOption("Market Share").series[0].data
-    expect(slices.find((slice: { name: string }) => slice.name === "Nile Shipping")).toMatchObject({ value: 27, selected: true })
+    expect(slices.find((slice: { name: string }) => slice.name === "Swift Couriers")).toMatchObject({ value: 27, selected: true })
     expect(slices.reduce((sum: number, slice: { value: number }) => sum + slice.value, 0)).toBe(100)
 
     fireEvent.click(within(screen.getByRole("figure", { name: "Market Share" })).getByRole("button", { name: "Select Delta Express in chart" }))

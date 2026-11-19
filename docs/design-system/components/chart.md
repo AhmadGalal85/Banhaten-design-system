@@ -58,7 +58,7 @@ const spec: ChartSpec = {
   brush: true,
 }
 
-<DataChart label="Nile Shipping revenue and costs" description="Revenue exceeds costs in each month." spec={spec} />
+<DataChart label="Revenue and costs" description="Revenue exceeds costs in each month." spec={spec} />
 ```
 
 `DataChart` accepts `spec`, required `label`, optional `description`, `loading`, `loadingLabel`, `emptyLabel`, and container attributes. `ChartSpec` selects `area`, `line`, `bar`, `composed`, `radar`, `pie`, `radial`, or `sankey`. Use `stack="stacked"` or `stack="percent"`, `horizontal`, `labels`, `grid`, `max`, `nodes`, and `links` where applicable. Curves are native ECharts approximations, matching the reference implementation; named spline variants are not mathematical spline implementations.

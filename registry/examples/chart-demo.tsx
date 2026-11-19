@@ -10,8 +10,8 @@ const data = [
 export function ChartDemo() {
   return (
     <DataChart
-      label="Nile Shipping revenue"
-      description="Illustrative Nile Shipping revenue from January through April."
+      label="Monthly revenue"
+      description="Revenue from January through April."
       spec={{ family: "area", data, categoryKey: "month", variant: "gradient", series: [{ key: "revenue", label: "Revenue" }], legend: true }}
     />
   )
