@@ -1,5 +1,4 @@
-import type { FormEvent } from "react"
-import { BellIcon } from "lucide-react"
+import { BellIcon, CircleHelpIcon } from "lucide-react"
 
 import { Breadcrumbs } from "@/banban-components/Breadcrumbs"
 import {
@@ -44,17 +43,17 @@ export function WorkspaceBar() {
       <AppHeaderStart>
         <Breadcrumbs
           aria-label="Breadcrumb"
-          items={[{ label: "Payroll", href: "#overview" }, { label: "Overview" }]}
+          items={[{ label: "Payroll", href: "#" }, { label: "Overview" }]}
           size="sm"
         />
       </AppHeaderStart>
       <AppHeaderEnd>
         <AppHeaderSearch onSubmit={(event) => event.preventDefault()}>
           <Input
-            aria-label="Search Atrib Labs"
+            aria-label="Search"
             hasHelperText={false}
             hasLabel={false}
-            placeholder="Search Atrib Labs"
+            placeholder="Search"
             type="search"
           />
         </AppHeaderSearch>
@@ -66,80 +65,6 @@ export function WorkspaceBar() {
     </AppHeader>
   )
 }`
-
-const textActionCode = `<AppHeader>
-  <AppHeaderStart>
-    <Breadcrumbs
-      aria-label="Breadcrumb"
-      items={[{ label: "People & HR", href: "#people" }, { label: "Holidays 2027" }]}
-      size="sm"
-    />
-  </AppHeaderStart>
-  <AppHeaderEnd>
-    <AppHeaderAction>Workspace help</AppHeaderAction>
-  </AppHeaderEnd>
-</AppHeader>`
-
-const actionsCode = `<AppHeaderEnd>
-  <AppHeaderAction aria-label="Notifications" icon={<BellIcon />} />
-  <AppHeaderAction>Workspace help</AppHeaderAction>
-  <AppHeaderAction aria-label="EN, switch language to Arabic" size="sm">
-    EN
-  </AppHeaderAction>
-  <AppHeaderAction aria-label="ع، تغيير اللغة إلى الإنجليزية" size="sm">
-    ع
-  </AppHeaderAction>
-</AppHeaderEnd>`
-
-const shellCode = `<SidebarProvider className="flex" size="comfortable">
-  <Sidebar>
-    <SidebarHeader>
-      <SidebarHeaderBrand
-        brand="Atrib Labs"
-        collapseAction={false}
-        logo={false}
-        searchAction={false}
-        subtitle="Payroll"
-      />
-    </SidebarHeader>
-    <SidebarBody>…</SidebarBody>
-  </Sidebar>
-  <SidebarInset>
-    <AppHeader>…</AppHeader>
-    <main>…</main>
-  </SidebarInset>
-</SidebarProvider>`
-
-const rtlCode = `<div dir="rtl">
-  <AppHeader>
-    <AppHeaderStart>
-      <Breadcrumbs
-        aria-label="المسار"
-        items={[{ label: "الرواتب", href: "#overview" }, { label: "نظرة عامة" }]}
-        size="sm"
-      />
-    </AppHeaderStart>
-    <AppHeaderEnd>
-      <AppHeaderSearch onSubmit={(event) => event.preventDefault()}>
-        <Input
-          aria-label="ابحث في أتريب لابز"
-          hasHelperText={false}
-          hasLabel={false}
-          placeholder="ابحث في أتريب لابز"
-          type="search"
-        />
-      </AppHeaderSearch>
-      <AppHeaderAction aria-label="الإشعارات" icon={<BellIcon />} />
-      <AppHeaderAction aria-label="ع، تغيير اللغة إلى الإنجليزية" size="sm">
-        ع
-      </AppHeaderAction>
-    </AppHeaderEnd>
-  </AppHeader>
-</div>`
-
-function preventSubmit(event: FormEvent<HTMLFormElement>) {
-  event.preventDefault()
-}
 
 function WorkspaceBar({ layout = "tools" }: { layout?: "tools" | "text" }) {
   if (layout === "text") {
@@ -169,12 +94,12 @@ function WorkspaceBar({ layout = "tools" }: { layout?: "tools" | "text" }) {
         />
       </AppHeaderStart>
       <AppHeaderEnd>
-        <AppHeaderSearch onSubmit={preventSubmit}>
+        <AppHeaderSearch onSubmit={(event) => event.preventDefault()}>
           <Input
-            aria-label="Search Atrib Labs"
+            aria-label="Search"
             hasHelperText={false}
             hasLabel={false}
-            placeholder="Search Atrib Labs"
+            placeholder="Search"
             type="search"
           />
         </AppHeaderSearch>
@@ -209,43 +134,188 @@ export function AppHeaderPage() {
       base={{
         children: <WorkspaceBar />,
         code: baseCode,
-        description:
-          "The location trail fills the start; search, a notification icon, and a language code sit on the end edge, 24px apart.",
       }}
       componentId="app-header"
-      description="The workspace bar above page content in a sidebar shell: the reader's location at the start and workspace tools at the end, with flush actions that keep a 40px target."
+      description="The bar across the top of an app, with the brand, search and account actions."
       title="App Header"
     />
   )
 }
 
+/* ------------------------------------------------------------------ */
+/* Examples, one per variation                                         */
+/* ------------------------------------------------------------------ */
+
 const alternatives: DocAlternative[] = [
   {
     id: "text-action",
     title: "Text action",
-    description:
-      "A single text action ends exactly on the content edge, because flush actions add no visible padding at rest.",
-    code: textActionCode,
+    code: `<AppHeader>
+  <AppHeaderStart>
+    <Breadcrumbs
+      aria-label="Breadcrumb"
+      items={[{ label: "People & HR", href: "#" }, { label: "Holidays 2027" }]}
+      size="sm"
+    />
+  </AppHeaderStart>
+  <AppHeaderEnd>
+    <AppHeaderAction>Workspace help</AppHeaderAction>
+  </AppHeaderEnd>
+</AppHeader>`,
     children: <WorkspaceBar layout="text" />,
+  },
+  {
+    id: "icon-action",
+    title: "Icon action",
+    code: `import { BellIcon } from "lucide-react"
+
+<AppHeader>
+  <AppHeaderStart>
+    <Breadcrumbs
+      aria-label="Breadcrumb"
+      items={[{ label: "Orders", href: "#" }, { label: "Today" }]}
+      size="sm"
+    />
+  </AppHeaderStart>
+  <AppHeaderEnd>
+    <AppHeaderAction aria-label="Notifications" icon={<BellIcon />} />
+  </AppHeaderEnd>
+</AppHeader>`,
+    children: (
+      <AppHeader>
+        <AppHeaderStart>
+          <Breadcrumbs
+            aria-label="Breadcrumb"
+            items={[{ label: "Orders", href: "#" }, { label: "Today" }]}
+            size="sm"
+          />
+        </AppHeaderStart>
+        <AppHeaderEnd>
+          <AppHeaderAction aria-label="Notifications" icon={<BellIcon />} />
+        </AppHeaderEnd>
+      </AppHeader>
+    ),
+  },
+  {
+    id: "icon-and-label",
+    title: "Icon and label",
+    code: `import { CircleHelpIcon } from "lucide-react"
+
+<AppHeader>
+  <AppHeaderStart>
+    <Breadcrumbs
+      aria-label="Breadcrumb"
+      items={[{ label: "Settings", href: "#" }, { label: "Billing" }]}
+      size="sm"
+    />
+  </AppHeaderStart>
+  <AppHeaderEnd>
+    <AppHeaderAction icon={<CircleHelpIcon />}>Help</AppHeaderAction>
+  </AppHeaderEnd>
+</AppHeader>`,
+    children: (
+      <AppHeader>
+        <AppHeaderStart>
+          <Breadcrumbs
+            aria-label="Breadcrumb"
+            items={[{ label: "Settings", href: "#" }, { label: "Billing" }]}
+            size="sm"
+          />
+        </AppHeaderStart>
+        <AppHeaderEnd>
+          <AppHeaderAction icon={<CircleHelpIcon />}>Help</AppHeaderAction>
+        </AppHeaderEnd>
+      </AppHeader>
+    ),
   },
   {
     id: "actions",
     title: "Action sizes",
-    description:
-      "Icon actions take 24px, md labels use body-md, and sm labels reserve 32px at the end edge so EN and ع swap without moving earlier controls. Hover shows the 40px target.",
-    code: actionsCode,
+    code: `<AppHeader>
+  <AppHeaderStart />
+  <AppHeaderEnd>
+    <AppHeaderAction>Workspace help</AppHeaderAction>
+    <AppHeaderAction aria-label="EN, switch language to Arabic" size="sm">
+      EN
+    </AppHeaderAction>
+  </AppHeaderEnd>
+</AppHeader>`,
     children: (
       <AppHeader>
         <AppHeaderStart />
         <AppHeaderEnd>
-          <AppHeaderAction aria-label="Notifications" icon={<BellIcon />} />
           <AppHeaderAction>Workspace help</AppHeaderAction>
           <AppHeaderAction aria-label="EN, switch language to Arabic" size="sm">
             EN
           </AppHeaderAction>
-          <AppHeaderAction aria-label="ع، تغيير اللغة إلى الإنجليزية" size="sm">
-            ع
-          </AppHeaderAction>
+        </AppHeaderEnd>
+      </AppHeader>
+    ),
+  },
+  {
+    id: "disabled-action",
+    title: "Disabled action",
+    code: `import { BellIcon } from "lucide-react"
+
+<AppHeader>
+  <AppHeaderStart />
+  <AppHeaderEnd>
+    <AppHeaderAction aria-label="Notifications" disabled icon={<BellIcon />} />
+    <AppHeaderAction disabled>Workspace help</AppHeaderAction>
+  </AppHeaderEnd>
+</AppHeader>`,
+    children: (
+      <AppHeader>
+        <AppHeaderStart />
+        <AppHeaderEnd>
+          <AppHeaderAction aria-label="Notifications" disabled icon={<BellIcon />} />
+          <AppHeaderAction disabled>Workspace help</AppHeaderAction>
+        </AppHeaderEnd>
+      </AppHeader>
+    ),
+  },
+  {
+    id: "search",
+    title: "With search",
+    code: `<AppHeader>
+  <AppHeaderStart>
+    <Breadcrumbs
+      aria-label="Breadcrumb"
+      items={[{ label: "People & HR", href: "#" }, { label: "Team" }]}
+      size="sm"
+    />
+  </AppHeaderStart>
+  <AppHeaderEnd>
+    <AppHeaderSearch onSubmit={(event) => event.preventDefault()}>
+      <Input
+        aria-label="Search people"
+        hasHelperText={false}
+        hasLabel={false}
+        placeholder="Search people"
+        type="search"
+      />
+    </AppHeaderSearch>
+  </AppHeaderEnd>
+</AppHeader>`,
+    children: (
+      <AppHeader>
+        <AppHeaderStart>
+          <Breadcrumbs
+            aria-label="Breadcrumb"
+            items={[{ label: "People & HR", href: "#" }, { label: "Team" }]}
+            size="sm"
+          />
+        </AppHeaderStart>
+        <AppHeaderEnd>
+          <AppHeaderSearch onSubmit={(event) => event.preventDefault()}>
+            <Input
+              aria-label="Search people"
+              hasHelperText={false}
+              hasLabel={false}
+              placeholder="Search people"
+              type="search"
+            />
+          </AppHeaderSearch>
         </AppHeaderEnd>
       </AppHeader>
     ),
@@ -253,11 +323,61 @@ const alternatives: DocAlternative[] = [
   {
     id: "shell",
     title: "In a sidebar shell",
-    description:
-      "Place App Header first in SidebarInset. Its 72px height and bottom border line up with the comfortable Sidebar brand block.",
-    code: shellCode,
+    code: `import { BellIcon } from "lucide-react"
+
+<div className="h-[var(--bh-space-19xl-384)] overflow-hidden">
+  <SidebarProvider className="flex h-full min-h-0" size="comfortable">
+    <Sidebar>
+      <SidebarHeader>
+        <SidebarHeaderBrand
+          brand="Atrib Labs"
+          collapseAction={false}
+          logo={false}
+          searchAction={false}
+          subtitle="Payroll"
+        />
+      </SidebarHeader>
+      <SidebarBody>
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <SidebarMenuButton active>Overview</SidebarMenuButton>
+          </SidebarMenuItem>
+          <SidebarMenuItem>
+            <SidebarMenuButton>Payslips</SidebarMenuButton>
+          </SidebarMenuItem>
+        </SidebarMenu>
+      </SidebarBody>
+    </Sidebar>
+    <SidebarInset className="bg-[var(--bh-bg-subtle)]">
+      <AppHeader>
+        <AppHeaderStart>
+          <Breadcrumbs
+            aria-label="Breadcrumb"
+            items={[{ label: "Payroll", href: "#" }, { label: "Overview" }]}
+            size="sm"
+          />
+        </AppHeaderStart>
+        <AppHeaderEnd>
+          <AppHeaderSearch onSubmit={(event) => event.preventDefault()}>
+            <Input
+              aria-label="Search"
+              hasHelperText={false}
+              hasLabel={false}
+              placeholder="Search"
+              type="search"
+            />
+          </AppHeaderSearch>
+          <AppHeaderAction aria-label="Notifications" icon={<BellIcon />} />
+          <AppHeaderAction aria-label="EN, switch language to Arabic" size="sm">
+            EN
+          </AppHeaderAction>
+        </AppHeaderEnd>
+      </AppHeader>
+    </SidebarInset>
+  </SidebarProvider>
+</div>`,
     children: (
-      <div className="h-[var(--bh-space-19xl-384)] overflow-hidden rounded-[var(--bh-radius-lg-8)] border border-[var(--bh-border-subtle)]">
+      <div className="h-[var(--bh-space-19xl-384)] overflow-hidden">
         <SidebarProvider className="flex h-full min-h-0" size="comfortable">
           <Sidebar>
             <SidebarHeader>
@@ -289,10 +409,35 @@ const alternatives: DocAlternative[] = [
   },
   {
     id: "rtl",
-    title: "RTL",
-    description:
-      "The trail, the end group, and the reserved width of the language code mirror from the inherited direction.",
-    code: rtlCode,
+    title: "Right to left",
+    code: `import { BellIcon } from "lucide-react"
+
+<div dir="rtl">
+  <AppHeader>
+    <AppHeaderStart>
+      <Breadcrumbs
+        aria-label="المسار"
+        items={[{ label: "الرواتب", href: "#" }, { label: "نظرة عامة" }]}
+        size="sm"
+      />
+    </AppHeaderStart>
+    <AppHeaderEnd>
+      <AppHeaderSearch onSubmit={(event) => event.preventDefault()}>
+        <Input
+          aria-label="بحث"
+          hasHelperText={false}
+          hasLabel={false}
+          placeholder="بحث"
+          type="search"
+        />
+      </AppHeaderSearch>
+      <AppHeaderAction aria-label="الإشعارات" icon={<BellIcon />} />
+      <AppHeaderAction aria-label="ع، تغيير اللغة إلى الإنجليزية" size="sm">
+        ع
+      </AppHeaderAction>
+    </AppHeaderEnd>
+  </AppHeader>
+</div>`,
     children: (
       <div dir="rtl">
         <AppHeader>
@@ -304,12 +449,12 @@ const alternatives: DocAlternative[] = [
             />
           </AppHeaderStart>
           <AppHeaderEnd>
-            <AppHeaderSearch onSubmit={preventSubmit}>
+            <AppHeaderSearch onSubmit={(event) => event.preventDefault()}>
               <Input
-                aria-label="ابحث في أتريب لابز"
+                aria-label="بحث"
                 hasHelperText={false}
                 hasLabel={false}
-                placeholder="ابحث في أتريب لابز"
+                placeholder="بحث"
                 type="search"
               />
             </AppHeaderSearch>
