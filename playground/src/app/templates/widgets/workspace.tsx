@@ -6,9 +6,9 @@ import { WidgetCard, WidgetFooter, WidgetHeader } from "./shared"
 
 const week = [
   { day: "Sun", date: 15, events: [{ time: "09:30", title: "Weekly planning", detail: "Product team · 30 min", tone: "purple" }, { time: "14:00", title: "Design critique", detail: "Design studio · 45 min", tone: "blue" }] },
-  { day: "Mon", date: 16, events: [{ time: "10:00", title: "Atrib Clinics interviews", detail: "Research team · 60 min", tone: "aqua" }] },
+  { day: "Mon", date: 16, events: [{ time: "10:00", title: "Customer interviews", detail: "Research team · 60 min", tone: "aqua" }] },
   { day: "Tue", date: 17, events: [{ time: "11:00", title: "Prototype walkthrough", detail: "Product team · 45 min", tone: "purple" }, { time: "15:00", title: "Engineering sync", detail: "Platform team · 30 min", tone: "blue" }] },
-  { day: "Wed", date: 18, events: [{ time: "13:00", title: "Client kickoff", detail: "Nile Shipping · 90 min", tone: "aqua" }] },
+  { day: "Wed", date: 18, events: [{ time: "13:00", title: "Client kickoff", detail: "New client · 90 min", tone: "aqua" }] },
   { day: "Thu", date: 19, events: [{ time: "16:00", title: "Weekly wins", detail: "Everyone · 30 min", tone: "purple" }] },
 ]
 
@@ -41,7 +41,7 @@ export function StorageWidget() {
       <div className="bh-widget-storage__bar" role="img" aria-label="Storage: 42 GB images, 28 GB videos, 14 GB documents, 36 GB available">{storage.map((item) => <span data-tone={item.tone} key={item.label} style={{ width: `${item.size / 120 * 100}%` }} />)}</div>
       <ul className="bh-widget-storage__list">{storage.map((item) => <li key={item.label}><span className="bh-widget__icon" data-tone={item.tone}><item.icon aria-hidden="true" /></span><strong>{item.label}</strong><span>{item.size} GB</span></li>)}</ul>
       <div className="bh-widget__insight"><FolderIcon aria-hidden="true" /><p><strong>36 GB of breathing room</strong>You’re using 70% of your workspace storage.</p></div>
-      <div id={details} hidden={!expanded} className="bh-widget__detail-list"><div className="bh-widget__row"><span>Largest folder</span><strong>Nile Shipping · 18 GB</strong></div><div className="bh-widget__row"><span>Shared with</span><strong>8 teammates</strong></div><p className="bh-widget__muted">Sample workspace · Files are not connected.</p></div>
+      <div id={details} hidden={!expanded} className="bh-widget__detail-list"><div className="bh-widget__row"><span>Largest folder</span><strong>Client projects · 18 GB</strong></div><div className="bh-widget__row"><span>Shared with</span><strong>8 teammates</strong></div><p className="bh-widget__muted">Sample workspace · Files are not connected.</p></div>
     </div>
     <WidgetFooter expanded={expanded} controls={details} onAction={() => setExpanded(!expanded)} action={expanded ? "Hide details" : "Storage details"}>84 GB used · 120 GB total</WidgetFooter>
   </WidgetCard>
