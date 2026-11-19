@@ -11,17 +11,17 @@ const monthly = [
   { name: "Mar", desktop: 237, mobile: 120 }, { name: "Apr", desktop: 173, mobile: 190 },
   { name: "May", desktop: 209, mobile: 130 }, { name: "Jun", desktop: 284, mobile: 140 },
 ]
-// Each family tells its own Banha story over the same monthly figures.
+// Each family tells its own everyday story over the same monthly figures.
 const pair = (desktop: string, mobile: string): ChartSeries[] => [{ key: "desktop", label: desktop }, { key: "mobile", label: mobile }]
 const marketSales = pair("Produce", "Poultry")
 const clinicVisits = pair("Booked", "Walk-in")
 const trainTrips = pair("Express", "Regular")
 const kosharyOrders = pair("Delivery", "Dine-in")
-const outingRatings = pair("Corniche", "Qanater")
+const outingRatings = pair("Corniche", "Park")
 const familySeries: Partial<Record<ChartFamily, ChartSeries[]>> = {
   area: marketSales, line: clinicVisits, bar: trainTrips, composed: kosharyOrders, radar: outingRatings,
 }
-// Crates of each mango variety sold by Moshtohor Farms.
+// Crates of each mango variety sold this season.
 const shares = [
   { name: "Ewais", value: 340 }, { name: "Zebda", value: 280 },
   { name: "Sukkari", value: 220 }, { name: "Keitt", value: 160 },
@@ -33,7 +33,7 @@ const radar = [
   { name: "Seating", desktop: 78, mobile: 90 }, { name: "Parking", desktop: 88, mobile: 65 },
   { name: "Price", desktop: 75, mobile: 95 },
 ]
-// Nile Shipping revenue streams.
+// A delivery company's revenue streams.
 const flow: Pick<ChartSpec, "nodes" | "links"> = {
   nodes: ["Revenue", "River freight", "Storage", "Customs", "Operations", "Profit"].map(name => ({ name })),
   links: [

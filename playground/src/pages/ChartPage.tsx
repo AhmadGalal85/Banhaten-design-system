@@ -59,7 +59,11 @@ function ChartDirectory() {
 export function ChartPage() {
   return (
     <section id="chart" className="bh-chart-page">
-      <ComponentPageHeader actions={<RegistryPageActions componentId="chart" />} title="Charts" />
+      <ComponentPageHeader
+        actions={<RegistryPageActions componentId="chart" />}
+        description="Charts for showing trends, comparisons and parts of a whole."
+        title="Charts"
+      />
       <p className="bh-chart-page__intro">
         Adapted from <a href="https://evilcharts.com/docs/echarts/area-chart/blocks" target="_blank" rel="noreferrer">EvilCharts</a>, powered by Apache ECharts. Change the site theme or typography to see every chart follow your tokens. Colored glows are removed. All preview data is illustrative.
       </p>
@@ -79,8 +83,8 @@ export function ChartPage() {
         </DocsExampleCard>
       </DocsSection>
       <DocsSection id="chart-rtl" title="Right to left">
-        <DocsExampleCard id="chart-rtl-card" title="Arabic monthly revenue" code={'import { DataChart } from "@/components/ui/data-chart"\n\nexport function Example() {\n  return <DataChart dir="rtl" label="إيرادات النيل للشحن" spec={{\n    family: "bar",\n    data: [{ name: "يناير", value: 120 }, { name: "فبراير", value: 180 }, { name: "مارس", value: 150 }, { name: "أبريل", value: 220 }],\n    series: [{ key: "value", label: "الإيرادات" }]\n  }} />\n}'}>
-          <DataChart dir="rtl" label="إيرادات النيل للشحن" spec={{ family: "bar", data: [{ name: "يناير", value: 120 }, { name: "فبراير", value: 180 }, { name: "مارس", value: 150 }, { name: "أبريل", value: 220 }], series: [{ key: "value", label: "الإيرادات" }] }} />
+        <DocsExampleCard id="chart-rtl-card" title="Arabic monthly revenue" code={'import { DataChart } from "@/components/ui/data-chart"\n\nexport function Example() {\n  return <DataChart dir="rtl" label="الإيرادات الشهرية" spec={{\n    family: "bar",\n    data: [{ name: "يناير", value: 120 }, { name: "فبراير", value: 180 }, { name: "مارس", value: 150 }, { name: "أبريل", value: 220 }],\n    series: [{ key: "value", label: "الإيرادات" }]\n  }} />\n}'}>
+          <DataChart dir="rtl" label="الإيرادات الشهرية" spec={{ family: "bar", data: [{ name: "يناير", value: 120 }, { name: "فبراير", value: 180 }, { name: "مارس", value: 150 }, { name: "أبريل", value: 220 }], series: [{ key: "value", label: "الإيرادات" }] }} />
         </DocsExampleCard>
       </DocsSection>
       <RegistryComponentDocs componentId="chart" showNav={false} omitSections={["preview"]} />
@@ -94,7 +98,7 @@ export function ChartFamilyPage({ family }: { family: ChartFamily }) {
   const blockCount = chartBlocks.filter(block => block.family === family).length
   return (
     <section id={id} className="bh-chart-page">
-      <ComponentPageHeader title={`${label} Chart`} />
+      <ComponentPageHeader description={chartFamilyDescriptions[family]} title={`${label} Chart`} />
       <DocsAnchorNav items={[
         { href: "#chart", label: "All charts" },
         { href: `#${id}-examples`, label: "Examples" },
@@ -117,7 +121,10 @@ export function ChartFamilyPage({ family }: { family: ChartFamily }) {
 export function ChartBlocksPage() {
   return (
     <section id="chart-blocks" className="bh-chart-page">
-      <ComponentPageHeader title="Chart blocks" />
+      <ComponentPageHeader
+        description="Ready-made chart cards with a title, figures and a chart, to drop into a dashboard."
+        title="Chart blocks"
+      />
       <DocsAnchorNav items={[
         { href: "#chart", label: "All charts" },
         { href: "#chart-blocks-gallery", label: "Blocks" },
@@ -134,7 +141,10 @@ export function ChartBlocksPage() {
 export function ChartComponentsPage() {
   return (
     <section id="chart-components" className="bh-chart-page">
-      <ComponentPageHeader title="Chart components" />
+      <ComponentPageHeader
+        description="The shared chart parts: tooltips, legends, markers and the axis cursor, plus loading and empty states."
+        title="Chart components"
+      />
       <DocsAnchorNav items={[
         { href: "#chart", label: "All charts" },
         { href: "#chart-components-preview", label: "Interactive styles" },
