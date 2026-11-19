@@ -2,6 +2,7 @@
 
 import * as React from "react"
 
+import { CardSurface } from "@/components/ui/card"
 import { DatePicker } from "@/components/ui/date-picker"
 import { Field, FieldLabel } from "@/components/ui/field"
 import {
@@ -33,10 +34,11 @@ export function CollectionFilterBarDemo() {
   const [dateRevision, setDateRevision] = React.useState(0)
 
   return (
+    <CardSurface className="w-full p-[var(--bh-space-3xl-16)]">
     <form
       aria-label="Collection filters"
       data-recipe="collection-filter-bar"
-      className="grid w-full min-w-0 gap-[var(--bh-space-xl-12)] rounded-[var(--bh-radius-2xl-12)] bg-[var(--bh-bg-raised)] p-[var(--bh-space-3xl-16)] shadow-[var(--elevation-component-default)]"
+      className="grid w-full min-w-0 gap-[var(--bh-space-xl-12)]"
       onReset={() => {
         setTypeFilter("everything")
         setOrder("recent")
@@ -131,5 +133,6 @@ export function CollectionFilterBarDemo() {
         </div>
       </div>
     </form>
+    </CardSurface>
   )
 }
