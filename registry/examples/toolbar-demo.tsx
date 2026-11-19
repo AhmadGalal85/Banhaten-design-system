@@ -44,14 +44,14 @@ export function ToolbarDemo() {
         <ToolbarSection wrap align="end">
           <ToolbarMoreButton />
           <ToolbarButton variant="soft">Export selected</ToolbarButton>
-          <ToolbarButton>Send SMS</ToolbarButton>
+          <ToolbarButton>Send message</ToolbarButton>
         </ToolbarSection>
       </Toolbar>
 
       <Toolbar wrap>
         <ToolbarSection wrap>
-          <ToolbarButton>Koshary</ToolbarButton>
-          <ToolbarButton variant="soft">Fiteer</ToolbarButton>
+          <ToolbarButton>Pizza</ToolbarButton>
+          <ToolbarButton variant="soft">Grills</ToolbarButton>
           <ToolbarButton variant="soft">Open now</ToolbarButton>
           <ToolbarButton variant="soft">Free delivery</ToolbarButton>
           <ToolbarButton variant="soft">
@@ -67,7 +67,7 @@ export function ToolbarDemo() {
       <Toolbar layout="split" wrap>
         <ToolbarSection wrap>
           <ToolbarText>Filter by</ToolbarText>
-          <ToolbarSelect value="Kafr El-Gazzar" />
+          <ToolbarSelect value="Cairo" />
           <ToolbarButton variant="soft">More filters</ToolbarButton>
           <ToolbarButton variant="ghost">Save segment</ToolbarButton>
         </ToolbarSection>
