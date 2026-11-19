@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button"
+import { CardSurface } from "@/components/ui/card"
 import { DatePicker } from "@/components/ui/date-picker"
 import { Input } from "@/components/ui/input"
 import {
@@ -17,10 +18,11 @@ export function ControlDensityContractDemo() {
       className="grid w-full min-w-0 gap-[var(--bh-space-3xl-16)]"
     >
       {densities.map((density) => (
-        <section
+        <CardSurface
           key={density}
           data-control-density-row={density}
-          className="grid min-w-0 gap-[var(--bh-space-md-8)] rounded-[var(--bh-radius-xl-10)] bg-[var(--bh-bg-default)] p-[var(--bh-space-xl-12)]"
+          size="comfortable"
+          className="w-full gap-[var(--bh-space-md-8)] p-[var(--bh-space-xl-12)]"
         >
           <p className="font-mono text-[length:var(--bh-text-body-xs-medium-font-size)] font-[var(--bh-text-body-xs-medium-font-weight)] uppercase text-[var(--bh-content-subtle)]">
             {density}
@@ -58,7 +60,7 @@ export function ControlDensityContractDemo() {
               width="compact"
             />
           </div>
-        </section>
+        </CardSurface>
       ))}
     </div>
   )
