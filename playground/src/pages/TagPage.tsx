@@ -4,6 +4,7 @@ import { PlusIcon } from "lucide-react"
 import { castPortrait } from "../lib/portraits"
 import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
 import type { Direction } from "./shared/inspector"
+import { Button } from "@/components/ui/button"
 import { Tag } from "@/components/ui/tag"
 
 // Avatar tags show a library portrait, the way Figma's Tag avatar type does.
@@ -23,41 +24,48 @@ import {
   type TagType,
 } from "./shared/specs"
 
-// One Banha filter per leading part, as on the Figma Tag page.
-const tagTypeLabels: Record<TagType, string> = {
-  simple: "Banha",
-  dot: "Online",
-  flag: "Egypt",
-  avatar: "Menna Hassan",
-  icon: "Add",
-}
-
 const baseCode = `import { Tag } from "@/components/ui/tag"
 
 export function TagBase() {
-  return <Tag>Banha</Tag>
+  return <Tag>Design</Tag>
 }`
 
 const typesCode = `<div className="flex flex-wrap items-center gap-2">
-  <Tag closeLabel="Remove tag" showCloseButton type="simple">
-    Banha
-  </Tag>
-  <Tag closeLabel="Remove tag" showCloseButton type="dot">
-    Online
-  </Tag>
-  <Tag closeLabel="Remove tag" showCloseButton type="flag">
-    Egypt
-  </Tag>
+  <Tag type="simple">Design</Tag>
+  <Tag type="dot">Online</Tag>
+  <Tag type="flag">Egypt</Tag>
   <Tag
-    avatar={<img alt="" className="size-full object-cover" src={mennaAvatar} />}
-    closeLabel="Remove tag"
-    showCloseButton
+    avatar={
+      <img
+        alt=""
+        className="size-full object-cover"
+        src="/avatars/avatar-02.jpg"
+      />
+    }
     type="avatar"
   >
-    Menna Hassan
+    Menna
+  </Tag>
+  <Tag icon={<PlusIcon aria-hidden="true" />} type="icon">
+    Add
+  </Tag>
+</div>`
+
+const sizesCode = `<div className="flex flex-wrap items-center gap-2">
+  <Tag size="xs">Extra small</Tag>
+  <Tag size="md">Medium</Tag>
+  <Tag size="lg">Large</Tag>
+</div>`
+
+const closeButtonCode = `<div className="flex flex-wrap items-center gap-2">
+  <Tag closeLabel="Remove Design" showCloseButton>
+    Design
+  </Tag>
+  <Tag closeLabel="Remove Online" showCloseButton type="dot">
+    Online
   </Tag>
   <Tag
-    closeLabel="Remove tag"
+    closeLabel="Remove Add"
     icon={<PlusIcon aria-hidden="true" />}
     showCloseButton
     type="icon"
@@ -66,35 +74,46 @@ const typesCode = `<div className="flex flex-wrap items-center gap-2">
   </Tag>
 </div>`
 
-const statesCode = `<div className="flex flex-wrap items-center gap-2">
-  <Tag state="default">Default</Tag>
+const activeCode = `<div className="flex flex-wrap items-center gap-2">
+  <Tag state="active">Design</Tag>
   <Tag state="active" type="dot">
-    Active
+    Online
   </Tag>
-  <Tag state="disabled">Disabled</Tag>
 </div>`
 
-const sizesCode = `<div className="flex flex-wrap items-center gap-2">
-  <Tag size="xs">Extra small</Tag>
-  <Tag closeLabel="Remove tag" showCloseButton size="xs">
-    Extra small
-  </Tag>
-  <Tag closeLabel="Remove tag" icon={<PlusIcon />} showCloseButton size="xs" type="icon">
-    Extra small
-  </Tag>
-  <Tag size="md">Medium</Tag>
-  <Tag closeLabel="Remove tag" showCloseButton size="md">
-    Medium
-  </Tag>
-  <Tag size="lg">Large</Tag>
-  <Tag closeLabel="Remove tag" showCloseButton size="lg">
-    Large
+const disabledCode = `<div className="flex flex-wrap items-center gap-2">
+  <Tag state="disabled">Design</Tag>
+  <Tag closeLabel="Remove Research" showCloseButton state="disabled">
+    Research
   </Tag>
 </div>`
+
+const removableCode = `const initialTags = ["Design", "Research", "Marketing", "Sales"]
+const [tags, setTags] = React.useState(initialTags)
+
+return (
+  <div className="flex flex-wrap items-center gap-2">
+    {tags.map((tag) => (
+      <Tag
+        key={tag}
+        closeLabel={\`Remove \${tag}\`}
+        onClose={() => setTags((current) => current.filter((item) => item !== tag))}
+        showCloseButton
+      >
+        {tag}
+      </Tag>
+    ))}
+    {tags.length < initialTags.length && (
+      <Button onClick={() => setTags(initialTags)} size="sm" variant="ghost">
+        Reset
+      </Button>
+    )}
+  </div>
+)`
 
 const rtlCode = `<div dir="rtl" className="flex flex-wrap items-center gap-2">
   <Tag closeLabel="إزالة وسم" dir="rtl" showCloseButton>
-    بنها
+    تصميم
   </Tag>
   <Tag closeLabel="إزالة وسم" dir="rtl" showCloseButton type="dot">
     متصل
@@ -127,10 +146,10 @@ export function TagPage({
     <ComponentDocPage
       componentId="tag"
       title="Tag"
-      description="Removable content chips: five leading-part types, default, active, and disabled states, three sizes, the optional close button, and mirrored RTL layout."
+      description="A small chip for a keyword, a filter or a selected value, often removable."
       tokens={tokens}
       base={{
-        children: <Tag data-audit-tag>Banha</Tag>,
+        children: <Tag data-audit-tag>Design</Tag>,
         code: baseCode,
         description:
           "A medium, simple tag in its default state with no close button. Everything below adds one axis of variation to this component.",
@@ -180,7 +199,7 @@ export function TagPage({
             state={selection.state as TagState}
             type={selection.type as TagType}
           >
-            Menna Hassan
+            Menna
           </Tag>
         ),
       }}
@@ -189,147 +208,137 @@ export function TagPage({
   )
 }
 
+const initialTags = ["Design", "Research", "Marketing", "Sales"]
+
+function RemovableExample() {
+  const [tags, setTags] = React.useState(initialTags)
+
+  return (
+    <div className="flex flex-wrap items-center gap-2">
+      {tags.map((tag) => (
+        <Tag
+          data-audit-tag
+          key={tag}
+          closeLabel={`Remove ${tag}`}
+          onClose={() => setTags((current) => current.filter((item) => item !== tag))}
+          showCloseButton
+        >
+          {tag}
+        </Tag>
+      ))}
+      {tags.length < initialTags.length && (
+        <Button onClick={() => setTags(initialTags)} size="sm" variant="ghost">
+          Reset
+        </Button>
+      )}
+    </div>
+  )
+}
+
 const tagAlternatives: DocAlternative[] = [
   {
     id: "types",
     title: "Types",
-    description:
-      "Simple, dot, flag, avatar, and icon leading parts. Every type keeps the same height and only changes the start slot and its gap.",
     code: typesCode,
     children: (
       <div className="flex flex-wrap items-center gap-2">
-        {tagTypes.map((type) => (
-          <Tag
-            key={type.id}
-            data-audit-tag
-            avatar={tagPortrait}
-            closeLabel="Remove tag"
-            dir="ltr"
-            icon={<PlusIcon aria-hidden="true" />}
-            showCloseButton
-            type={type.id}
-          >
-            {tagTypeLabels[type.id]}
-          </Tag>
-        ))}
-      </div>
-    ),
-  },
-  {
-    id: "states",
-    title: "States",
-    description:
-      "Default, active, and disabled. Hover and focus-visible are native styles on top of these three resting states.",
-    code: statesCode,
-    children: (
-      <div className="flex flex-wrap items-center gap-2">
-        {tagStates.map((state) => (
-          <Tag
-            key={state.id}
-            data-audit-tag
-            avatar={tagPortrait}
-            closeLabel="Remove tag"
-            dir="ltr"
-            icon={<PlusIcon aria-hidden="true" />}
-            state={state.id}
-            type={state.id === "active" ? "dot" : "simple"}
-          >
-            {state.label}
-          </Tag>
-        ))}
+        <Tag data-audit-tag type="simple">Design</Tag>
+        <Tag data-audit-tag type="dot">Online</Tag>
+        <Tag data-audit-tag type="flag">Egypt</Tag>
+        <Tag data-audit-tag avatar={tagPortrait} type="avatar">
+          Menna
+        </Tag>
+        <Tag data-audit-tag icon={<PlusIcon aria-hidden="true" />} type="icon">
+          Add
+        </Tag>
       </div>
     ),
   },
   {
     id: "sizes",
-    title: "Sizes and close button",
-    description:
-      "Extra small, medium, and large, each shown with and without the close button so the asymmetric end padding is visible. Leading media (dot, flag, avatar, icon) is 16px at extra small and 20px at medium and large.",
+    title: "Sizes",
     code: sizesCode,
     children: (
       <div className="flex flex-wrap items-center gap-2">
-        {tagSizes.map((size) => (
-          <React.Fragment key={size.id}>
-            <Tag
-              data-audit-tag
-              avatar={tagPortrait}
-              closeLabel="Remove tag"
-              dir="ltr"
-              icon={<PlusIcon aria-hidden="true" />}
-              size={size.id}
-            >
-              {size.label}
-            </Tag>
-            <Tag
-              data-audit-tag
-              avatar={tagPortrait}
-              closeLabel="Remove tag"
-              dir="ltr"
-              icon={<PlusIcon aria-hidden="true" />}
-              showCloseButton
-              size={size.id}
-            >
-              {size.label}
-            </Tag>
-            <Tag
-              data-audit-tag
-              closeLabel="Remove tag"
-              dir="ltr"
-              icon={<PlusIcon aria-hidden="true" />}
-              showCloseButton
-              size={size.id}
-              type="icon"
-            >
-              {size.label}
-            </Tag>
-          </React.Fragment>
-        ))}
+        <Tag data-audit-tag size="xs">Extra small</Tag>
+        <Tag data-audit-tag size="md">Medium</Tag>
+        <Tag data-audit-tag size="lg">Large</Tag>
       </div>
     ),
   },
   {
+    id: "close-button",
+    title: "With close button",
+    code: closeButtonCode,
+    children: (
+      <div className="flex flex-wrap items-center gap-2">
+        <Tag data-audit-tag closeLabel="Remove Design" showCloseButton>
+          Design
+        </Tag>
+        <Tag data-audit-tag closeLabel="Remove Online" showCloseButton type="dot">
+          Online
+        </Tag>
+        <Tag
+          data-audit-tag
+          closeLabel="Remove Add"
+          icon={<PlusIcon aria-hidden="true" />}
+          showCloseButton
+          type="icon"
+        >
+          Add
+        </Tag>
+      </div>
+    ),
+  },
+  {
+    id: "active",
+    title: "Active",
+    code: activeCode,
+    children: (
+      <div className="flex flex-wrap items-center gap-2">
+        <Tag data-audit-tag state="active">Design</Tag>
+        <Tag data-audit-tag state="active" type="dot">
+          Online
+        </Tag>
+      </div>
+    ),
+  },
+  {
+    id: "disabled",
+    title: "Disabled",
+    code: disabledCode,
+    children: (
+      <div className="flex flex-wrap items-center gap-2">
+        <Tag data-audit-tag state="disabled">Design</Tag>
+        <Tag data-audit-tag closeLabel="Remove Research" showCloseButton state="disabled">
+          Research
+        </Tag>
+      </div>
+    ),
+  },
+  {
+    id: "removable",
+    title: "Removable",
+    code: removableCode,
+    children: <RemovableExample />,
+  },
+  {
     id: "rtl",
-    title: "RTL",
-    description:
-      "Arabic content mirrors the leading part, the close button, and the asymmetric padding without any per-locale overrides.",
+    title: "Right to left",
     code: rtlCode,
     children: (
       <div dir="rtl" className="flex flex-wrap items-center gap-2">
-        <Tag
-          data-audit-tag
-          avatar={tagPortrait}
-          closeLabel={rtlCloseLabel}
-          dir="rtl"
-          icon={<PlusIcon aria-hidden="true" />}
-          showCloseButton
-        >
-          {"بنها"}
+        <Tag data-audit-tag closeLabel={rtlCloseLabel} dir="rtl" showCloseButton>
+          {"تصميم"}
         </Tag>
-        <Tag
-          data-audit-tag
-          avatar={tagPortrait}
-          closeLabel={rtlCloseLabel}
-          dir="rtl"
-          icon={<PlusIcon aria-hidden="true" />}
-          showCloseButton
-          type="dot"
-        >
+        <Tag data-audit-tag closeLabel={rtlCloseLabel} dir="rtl" showCloseButton type="dot">
           {"متصل"}
         </Tag>
-        <Tag
-          data-audit-tag
-          avatar={tagPortrait}
-          closeLabel={rtlCloseLabel}
-          dir="rtl"
-          icon={<PlusIcon aria-hidden="true" />}
-          showCloseButton
-          type="flag"
-        >
+        <Tag data-audit-tag closeLabel={rtlCloseLabel} dir="rtl" showCloseButton type="flag">
           {"مصر"}
         </Tag>
         <Tag
           data-audit-tag
-          avatar={tagPortrait}
           closeLabel={rtlCloseLabel}
           dir="rtl"
           icon={<PlusIcon aria-hidden="true" />}
