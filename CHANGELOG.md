@@ -29,6 +29,7 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 - `banhaten doctor` reports `unlayered-global-css` for unlayered `:root`, `html`, `body`, `#root`, heading and other page-level rules in the token stylesheet.
 - `Slider` makes room for its value text and tooltips. A horizontal slider with `indicator` set now adds a top or bottom margin the height of the indicator, so stacked sliders no longer draw their labels over each other. A range slider's fill no longer paints over the thumbs, and a disabled slider's fill uses the disabled color instead of staying full strength.
 - `Progress` with `labelPosition="inline"` or `"none"` has an accessible name. Those positions don't render the label, but the bar still pointed `aria-labelledby` at it, so screen readers announced an unnamed progress bar. A plain-text `label` now becomes the bar's `aria-label` when it isn't shown.
+- `ResizablePanelGroup` takes its size from `className`. react-resizable-panels sets an inline `height: 100%` and `width: 100%`, which beat classes such as `h-64`, so a group inside a parent without a fixed height collapsed to its content. The group still fills its parent by default.
 
 ### Migration
 

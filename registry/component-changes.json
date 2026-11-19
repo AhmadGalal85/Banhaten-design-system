@@ -842,7 +842,15 @@
         "details": []
       }
     ],
-    "resizable": [],
+    "resizable": [
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Fixed",
+        "text": "`ResizablePanelGroup` takes its size from `className`. react-resizable-panels sets an inline `height: 100%` and `width: 100%`, which beat classes such as `h-64`, so a group inside a parent without a fixed height collapsed to its content. The group still fills its parent by default.",
+        "details": []
+      }
+    ],
     "rolling-count": [],
     "scroll-area": [],
     "segmented-control": [

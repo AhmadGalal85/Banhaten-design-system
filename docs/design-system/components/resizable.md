@@ -26,9 +26,9 @@ Generated from `recommendedFor` and `avoidWhen` in the component's registry cont
 
 ```tsx
 <ResizablePanelGroup direction="horizontal">
-  <ResizablePanel defaultSize={30}>Projects</ResizablePanel>
+  <ResizablePanel defaultSize="30%">Projects</ResizablePanel>
   <ResizableHandle withHandle />
-  <ResizablePanel defaultSize={70}>Atrib Clinics app</ResizablePanel>
+  <ResizablePanel defaultSize="70%">Clinic booking app</ResizablePanel>
 </ResizablePanelGroup>
 ```
 
@@ -78,7 +78,11 @@ Open the live component page or run `npx banhaten docs resizable` to inspect sou
 <!-- recent-changes:start -->
 ## Recent changes
 
-Generated from CHANGELOG.md by `npm run changes:build`. No changelog entry is about this component yet; see the [changelog](../../../CHANGELOG.md) for changes across the system.
+Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
+
+### Next release
+
+- **Fixed:** `ResizablePanelGroup` takes its size from `className`. react-resizable-panels sets an inline `height: 100%` and `width: 100%`, which beat classes such as `h-64`, so a group inside a parent without a fixed height collapsed to its content. The group still fills its parent by default.
 <!-- recent-changes:end -->
 
 <!-- registry-contract:start -->

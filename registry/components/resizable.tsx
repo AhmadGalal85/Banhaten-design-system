@@ -27,6 +27,7 @@ type ResizableHandleProps = SeparatorProps & {
 function ResizablePanelGroup({
   className,
   direction = "horizontal",
+  style,
   ...props
 }: ResizablePanelGroupProps) {
   return (
@@ -38,6 +39,10 @@ function ResizablePanelGroup({
         className
       )}
       orientation={direction}
+      // The library sets an inline height and width of 100%, which beats any
+      // size class. Clearing them lets `h-full w-full` (or the caller's own
+      // size, such as `h-64`) apply.
+      style={{ height: undefined, width: undefined, ...style }}
       {...props}
     />
   )
