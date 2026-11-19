@@ -1,19 +1,19 @@
 import { ScrollArea } from "@/components/ui/scroll-area"
 
-// A month at Atrib Labs, newest first.
+// A month of team updates, newest first.
 const activityItems = [
   "Menna approved your leave",
-  "Malek booked the 8:10 train",
-  "Zeina joined Atrib Labs",
+  "Your train ticket is booked",
+  "A new teammate joined",
   "October payroll processed",
-  "Farida closed SUP-2186",
-  "Salma shared a report",
-  "Wesam won Moshtohor Farms",
-  "Naguib booked the bus",
-  "Laila posted 2027 holidays",
-  "Seif deployed Nile Shipping",
-  "Ahmed shared new designs",
-  "Hall 4 booked for Sunday",
+  "Support ticket closed",
+  "Monthly report shared",
+  "New client signed",
+  "Invoice paid",
+  "2027 holidays posted",
+  "App update released",
+  "Malek shared new designs",
+  "Room 4 booked for Sunday",
 ]
 
 export function ScrollAreaDemo() {

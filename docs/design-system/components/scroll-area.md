@@ -27,7 +27,7 @@ Generated from `recommendedFor` and `avoidWhen` in the component's registry cont
 
 ```tsx
 <ScrollArea className="h-48">
-  <div>A month of Atrib Labs activity</div>
+  <div>A month of team updates</div>
 </ScrollArea>
 
 <ScrollArea className="h-48" orientation="both">
