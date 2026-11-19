@@ -7,33 +7,6 @@ export type DividerVariantSpec = {
   label: string
 }
 
-export const dividerVariants: DividerVariantSpec[] = [
-  {
-    id: "horizontal-solid",
-    direction: "horizontal",
-    type: "solid",
-    label: "Horizontal solid",
-  },
-  {
-    id: "horizontal-dotted",
-    direction: "horizontal",
-    type: "dotted",
-    label: "Horizontal dotted",
-  },
-  {
-    id: "vertical-dotted",
-    direction: "vertical",
-    type: "dotted",
-    label: "Vertical dotted",
-  },
-  {
-    id: "vertical-solid",
-    direction: "vertical",
-    type: "solid",
-    label: "Vertical solid",
-  },
-]
-
 export const dividerTokenNames = [
   "--bh-border-subtle",
   "--bh-bg-divider",
