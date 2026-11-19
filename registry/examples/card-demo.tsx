@@ -5,20 +5,20 @@ const cardImage = new URL("../assets/images/art-01.jpg", import.meta.url).href
 const rtlCardCopy = {
   action: "سجّل الآن",
   description:
-    "انطلق في رحلة عبر الزمن لاستكشاف تل أتريب في بنها، بقايا مدينة أتريب القديمة.",
+    "حصة رسم هادئة للمبتدئين. كل الأدوات متوفرة.",
   secondaryAction: "مشاركة",
   subtitle:
     "السبت · ساعتان",
   title:
-    "جولة مشي في تل أتريب",
+    "ورشة رسم في العطلة",
 }
 
 const ltrCardCopy = {
   action: "Sign up",
   description:
-    "Journey through time as we explore Tell Atrib in Banha, the ruins of ancient Athribis.",
+    "A relaxed painting class for beginners. All materials are included.",
   subtitle: "Saturday · 2 hours",
-  title: "Tell Atrib walking tour",
+  title: "Weekend art class",
 }
 
 export function CardDemo() {
