@@ -25,115 +25,12 @@ export function InputGroupBase() {
   )
 }`
 
-const sizesCode = `<div className="grid gap-4">
-  <InputGroup size="sm">
-    <InputGroupAddon>https://</InputGroupAddon>
-    <InputGroupInput aria-label="Workspace URL, medium" defaultValue="banhaten.design" />
-  </InputGroup>
-  <InputGroup size="md">
-    <InputGroupAddon>https://</InputGroupAddon>
-    <InputGroupInput aria-label="Workspace URL, large" defaultValue="banhaten.design" />
-  </InputGroup>
-</div>`
-
-const variantsCode = `<div className="grid gap-4">
-  <InputGroup variant="default">
-    <InputGroupAddon>https://</InputGroupAddon>
-    <InputGroupInput aria-label="Default variant" defaultValue="banhaten.design" />
-  </InputGroup>
-  <InputGroup variant="soft">
-    <InputGroupAddon>https://</InputGroupAddon>
-    <InputGroupInput aria-label="Soft variant" defaultValue="banhaten.design" />
-  </InputGroup>
-</div>`
-
-const statesCode = `<div className="grid gap-4">
-  <InputGroup state="error">
-    <InputGroupAddon>https://</InputGroupAddon>
-    <InputGroupInput
-      aria-invalid="true"
-      aria-label="Workspace URL with an error"
-      defaultValue="banhaten design"
-    />
-  </InputGroup>
-  <InputGroup disabled>
-    <InputGroupAddon>https://</InputGroupAddon>
-    <InputGroupInput
-      aria-label="Workspace URL, disabled"
-      defaultValue="banhaten.design"
-      disabled
-    />
-    <InputGroupButton disabled>Save</InputGroupButton>
-  </InputGroup>
-</div>`
-
-const addonsCode = `<div className="grid gap-4">
-  <InputGroup>
-    <InputGroupAddon asChild>
-      <label htmlFor="input-group-domain">Domain</label>
-    </InputGroupAddon>
-    <InputGroupInput defaultValue="banhaten" id="input-group-domain" />
-    <InputGroupAddon className="border-e-0 border-s">.design</InputGroupAddon>
-  </InputGroup>
-  <InputGroup>
-    <InputGroupAddon>EGP</InputGroupAddon>
-    <InputGroupInput aria-label="Seat price" defaultValue="240.00" inputMode="decimal" />
-    <InputGroupAddon className="border-e-0 border-s">per seat</InputGroupAddon>
-  </InputGroup>
-</div>`
-
-const iconsCode = `import { SearchIcon, SendIcon } from "lucide-react"
-
-<div className="grid gap-4">
-  <InputGroup>
-    <InputGroupAddon>
-      <SearchIcon aria-hidden="true" className="size-4" />
-    </InputGroupAddon>
-    <InputGroupInput aria-label="Search members" placeholder="Search members" type="search" />
-  </InputGroup>
-  <InputGroup>
-    <InputGroupInput aria-label="Invite by email" placeholder="name@banhaten.com" type="email" />
-    <InputGroupButton aria-label="Send invite" size="icon-md" variant="ghost">
-      <SendIcon aria-hidden="true" />
-    </InputGroupButton>
-  </InputGroup>
-</div>`
-
-const actionsCode = `import { CopyIcon } from "lucide-react"
-
-<div className="grid gap-4">
-  <InputGroup>
-    <InputGroupInput aria-label="Invite link" defaultValue="banhaten.design/join/9f2a" readOnly />
-    <InputGroupButton aria-label="Copy invite link" size="icon-md">
-      <CopyIcon aria-hidden="true" />
-    </InputGroupButton>
-  </InputGroup>
-  <InputGroup variant="soft">
-    <InputGroupInput aria-label="Promo code" placeholder="BANHA26" />
-    <InputGroupButton variant="secondary">Apply</InputGroupButton>
-  </InputGroup>
-</div>`
-
-const rtlCode = `<div dir="rtl" className="grid gap-4">
-  <InputGroup dir="rtl">
-    <InputGroupAddon>https://</InputGroupAddon>
-    <InputGroupInput aria-label="رابط مساحة العمل" defaultValue="banhaten.design" />
-    <InputGroupButton>حفظ</InputGroupButton>
-  </InputGroup>
-  <InputGroup dir="rtl">
-    <InputGroupAddon>
-      <SearchIcon aria-hidden="true" className="size-4" />
-    </InputGroupAddon>
-    <InputGroupInput aria-label="ابحث عن عضو" placeholder="ابحث عن عضو" />
-  </InputGroup>
-</div>`
-
 export function InputGroupPage() {
   return (
     <ComponentDocPage
       componentId="input-group"
       title="Input Group"
-      description="Grouped input shell: two sizes, default and soft surfaces, error and disabled states, leading and trailing add-ons, icon composition, inline actions, and RTL-safe segment order."
+      description="A text field with buttons, icons or text joined to its sides."
       base={{
         children: (
           <InputGroup>
@@ -196,24 +93,25 @@ const inputGroupAlternatives: DocAlternative[] = [
   {
     id: "sizes",
     title: "Sizes",
-    description:
-      "`md` and `lg` set the minimum height from the shared input height tokens; radius, add-on padding, and type scale stay the same.",
-    code: sizesCode,
+    code: `<div className="grid gap-4">
+  <InputGroup size="sm">
+    <InputGroupAddon>https://</InputGroupAddon>
+    <InputGroupInput aria-label="Workspace URL, small" defaultValue="banhaten.design" />
+  </InputGroup>
+  <InputGroup size="md">
+    <InputGroupAddon>https://</InputGroupAddon>
+    <InputGroupInput aria-label="Workspace URL, medium" defaultValue="banhaten.design" />
+  </InputGroup>
+</div>`,
     children: (
       <div className="grid gap-4">
         <InputGroup size="sm">
           <InputGroupAddon>https://</InputGroupAddon>
-          <InputGroupInput
-            aria-label="Workspace URL, medium"
-            defaultValue="banhaten.design"
-          />
+          <InputGroupInput aria-label="Workspace URL, small" defaultValue="banhaten.design" />
         </InputGroup>
         <InputGroup size="md">
           <InputGroupAddon>https://</InputGroupAddon>
-          <InputGroupInput
-            aria-label="Workspace URL, large"
-            defaultValue="banhaten.design"
-          />
+          <InputGroupInput aria-label="Workspace URL, medium" defaultValue="banhaten.design" />
         </InputGroup>
       </div>
     ),
@@ -221,34 +119,50 @@ const inputGroupAlternatives: DocAlternative[] = [
   {
     id: "variants",
     title: "Variants",
-    description:
-      "`default` keeps the inset border and raised surface; `soft` drops the shadow for a filled field that sits flat inside dense forms.",
-    code: variantsCode,
+    code: `<div className="grid gap-4">
+  <InputGroup variant="default">
+    <InputGroupAddon>https://</InputGroupAddon>
+    <InputGroupInput aria-label="Workspace URL, default" defaultValue="banhaten.design" />
+  </InputGroup>
+  <InputGroup variant="soft">
+    <InputGroupAddon>https://</InputGroupAddon>
+    <InputGroupInput aria-label="Workspace URL, soft" defaultValue="banhaten.design" />
+  </InputGroup>
+</div>`,
     children: (
       <div className="grid gap-4">
         <InputGroup variant="default">
           <InputGroupAddon>https://</InputGroupAddon>
-          <InputGroupInput
-            aria-label="Default variant"
-            defaultValue="banhaten.design"
-          />
+          <InputGroupInput aria-label="Workspace URL, default" defaultValue="banhaten.design" />
         </InputGroup>
         <InputGroup variant="soft">
           <InputGroupAddon>https://</InputGroupAddon>
-          <InputGroupInput
-            aria-label="Soft variant"
-            defaultValue="banhaten.design"
-          />
+          <InputGroupInput aria-label="Workspace URL, soft" defaultValue="banhaten.design" />
         </InputGroup>
       </div>
     ),
   },
   {
     id: "states",
-    title: "Error and disabled",
-    description:
-      "`state=\"error\"` swaps the inset border for the danger token and holds it through focus; `disabled` on the group repaints the surface and mutes every segment.",
-    code: statesCode,
+    title: "Invalid",
+    code: `<div className="grid gap-4">
+  <InputGroup state="error">
+    <InputGroupAddon>https://</InputGroupAddon>
+    <InputGroupInput
+      aria-invalid="true"
+      aria-label="Workspace URL with an error"
+      defaultValue="banhaten design"
+    />
+  </InputGroup>
+  <InputGroup state="error" variant="soft">
+    <InputGroupAddon>https://</InputGroupAddon>
+    <InputGroupInput
+      aria-invalid="true"
+      aria-label="Soft workspace URL with an error"
+      defaultValue="banhaten design"
+    />
+  </InputGroup>
+</div>`,
     children: (
       <div className="grid gap-4">
         <InputGroup state="error">
@@ -259,115 +173,170 @@ const inputGroupAlternatives: DocAlternative[] = [
             defaultValue="banhaten design"
           />
         </InputGroup>
-        <InputGroup disabled>
+        <InputGroup state="error" variant="soft">
           <InputGroupAddon>https://</InputGroupAddon>
           <InputGroupInput
-            aria-label="Workspace URL, disabled"
-            defaultValue="banhaten.design"
-            disabled
+            aria-invalid="true"
+            aria-label="Soft workspace URL with an error"
+            defaultValue="banhaten design"
           />
-          <InputGroupButton disabled>Save</InputGroupButton>
         </InputGroup>
       </div>
+    ),
+  },
+  {
+    id: "disabled",
+    title: "Disabled",
+    code: `<InputGroup disabled>
+  <InputGroupAddon>https://</InputGroupAddon>
+  <InputGroupInput
+    aria-label="Workspace URL, disabled"
+    defaultValue="banhaten.design"
+    disabled
+  />
+  <InputGroupButton disabled>Save</InputGroupButton>
+</InputGroup>`,
+    children: (
+      <InputGroup disabled>
+        <InputGroupAddon>https://</InputGroupAddon>
+        <InputGroupInput
+          aria-label="Workspace URL, disabled"
+          defaultValue="banhaten.design"
+          disabled
+        />
+        <InputGroupButton disabled>Save</InputGroupButton>
+      </InputGroup>
     ),
   },
   {
     id: "addons",
     title: "Leading and trailing add-ons",
-    description:
-      "Add-ons divide with a logical inline-end border, so a trailing add-on flips its divider with `border-e-0 border-s`. `asChild` turns an add-on into a real label element.",
-    code: addonsCode,
+    code: `<InputGroup>
+  <InputGroupAddon>EGP</InputGroupAddon>
+  <InputGroupInput aria-label="Seat price" defaultValue="240.00" inputMode="decimal" />
+  <InputGroupAddon className="border-e-0 border-s">per seat</InputGroupAddon>
+</InputGroup>`,
     children: (
-      <div className="grid gap-4">
-        <InputGroup>
-          <InputGroupAddon asChild>
-            <label htmlFor="input-group-domain">Domain</label>
-          </InputGroupAddon>
-          <InputGroupInput defaultValue="banhaten" id="input-group-domain" />
-          <InputGroupAddon className="border-e-0 border-s">.design</InputGroupAddon>
-        </InputGroup>
-        <InputGroup>
-          <InputGroupAddon>EGP</InputGroupAddon>
-          <InputGroupInput
-            aria-label="Seat price"
-            defaultValue="240.00"
-            inputMode="decimal"
-          />
-          <InputGroupAddon className="border-e-0 border-s">per seat</InputGroupAddon>
-        </InputGroup>
-      </div>
+      <InputGroup>
+        <InputGroupAddon>EGP</InputGroupAddon>
+        <InputGroupInput aria-label="Seat price" defaultValue="240.00" inputMode="decimal" />
+        <InputGroupAddon className="border-e-0 border-s">per seat</InputGroupAddon>
+      </InputGroup>
+    ),
+  },
+  {
+    id: "label-addon",
+    title: "Add-on as label",
+    code: `<InputGroup>
+  <InputGroupAddon asChild>
+    <label htmlFor="input-group-domain">Domain</label>
+  </InputGroupAddon>
+  <InputGroupInput defaultValue="banhaten" id="input-group-domain" />
+  <InputGroupAddon className="border-e-0 border-s">.design</InputGroupAddon>
+</InputGroup>`,
+    children: (
+      <InputGroup>
+        <InputGroupAddon asChild>
+          <label htmlFor="input-group-domain">Domain</label>
+        </InputGroupAddon>
+        <InputGroupInput defaultValue="banhaten" id="input-group-domain" />
+        <InputGroupAddon className="border-e-0 border-s">.design</InputGroupAddon>
+      </InputGroup>
     ),
   },
   {
     id: "icons",
-    title: "Icons",
-    description:
-      "An add-on can hold an icon instead of text, and an icon-only button closes the row without breaking the shared focus ring.",
-    code: iconsCode,
+    title: "With icon",
+    code: `import { SearchIcon } from "lucide-react"
+
+<InputGroup>
+  <InputGroupAddon>
+    <SearchIcon aria-hidden="true" className="size-4" />
+  </InputGroupAddon>
+  <InputGroupInput aria-label="Search members" placeholder="Search members" type="search" />
+</InputGroup>`,
     children: (
-      <div className="grid gap-4">
-        <InputGroup>
-          <InputGroupAddon>
-            <SearchIcon aria-hidden="true" className="size-4" />
-          </InputGroupAddon>
-          <InputGroupInput
-            aria-label="Search members"
-            placeholder="Search members"
-            type="search"
-          />
-        </InputGroup>
-        <InputGroup>
-          <InputGroupInput
-            aria-label="Invite by email"
-            placeholder="name@banhaten.com"
-            type="email"
-          />
-          <InputGroupButton aria-label="Send invite" size="icon-md" variant="ghost">
-            <SendIcon aria-hidden="true" />
-          </InputGroupButton>
-        </InputGroup>
-      </div>
+      <InputGroup>
+        <InputGroupAddon>
+          <SearchIcon aria-hidden="true" className="size-4" />
+        </InputGroupAddon>
+        <InputGroupInput aria-label="Search members" placeholder="Search members" type="search" />
+      </InputGroup>
     ),
   },
   {
     id: "actions",
-    title: "Inline actions",
-    description:
-      "InputGroupButton defaults to a small ghost button inset by one spacing token; any Button variant can be passed through for a stronger action.",
-    code: actionsCode,
+    title: "With button",
+    code: `<InputGroup variant="soft">
+  <InputGroupInput aria-label="Promo code" placeholder="BANHA26" />
+  <InputGroupButton variant="secondary">Apply</InputGroupButton>
+</InputGroup>`,
+    children: (
+      <InputGroup variant="soft">
+        <InputGroupInput aria-label="Promo code" placeholder="BANHA26" />
+        <InputGroupButton variant="secondary">Apply</InputGroupButton>
+      </InputGroup>
+    ),
+  },
+  {
+    id: "icon-button",
+    title: "Icon button",
+    code: `import { CopyIcon, SendIcon } from "lucide-react"
+
+<div className="grid gap-4">
+  <InputGroup>
+    <InputGroupInput aria-label="Invite by email" placeholder="name@banhaten.com" type="email" />
+    <InputGroupButton aria-label="Send invite" size="icon-md" variant="ghost">
+      <SendIcon aria-hidden="true" />
+    </InputGroupButton>
+  </InputGroup>
+  <InputGroup>
+    <InputGroupInput aria-label="Invite link" defaultValue="banhaten.design/join/9f2a" readOnly />
+    <InputGroupButton aria-label="Copy invite link" size="icon-md">
+      <CopyIcon aria-hidden="true" />
+    </InputGroupButton>
+  </InputGroup>
+</div>`,
     children: (
       <div className="grid gap-4">
         <InputGroup>
-          <InputGroupInput
-            aria-label="Invite link"
-            defaultValue="banhaten.design/join/9f2a"
-            readOnly
-          />
+          <InputGroupInput aria-label="Invite by email" placeholder="name@banhaten.com" type="email" />
+          <InputGroupButton aria-label="Send invite" size="icon-md" variant="ghost">
+            <SendIcon aria-hidden="true" />
+          </InputGroupButton>
+        </InputGroup>
+        <InputGroup>
+          <InputGroupInput aria-label="Invite link" defaultValue="banhaten.design/join/9f2a" readOnly />
           <InputGroupButton aria-label="Copy invite link" size="icon-md">
             <CopyIcon aria-hidden="true" />
           </InputGroupButton>
-        </InputGroup>
-        <InputGroup variant="soft">
-          <InputGroupInput aria-label="Promo code" placeholder="BANHA26" />
-          <InputGroupButton variant="secondary">Apply</InputGroupButton>
         </InputGroup>
       </div>
     ),
   },
   {
     id: "rtl",
-    title: "RTL",
-    description:
-      "Arabic content mirrors the segment order and the add-on divider without overrides, while the value itself stays left to right because the input uses `text-start`.",
-    code: rtlCode,
+    title: "Right to left",
+    code: `import { SearchIcon } from "lucide-react"
+
+<div dir="rtl" className="grid gap-4">
+  <InputGroup dir="rtl">
+    <InputGroupAddon>https://</InputGroupAddon>
+    <InputGroupInput aria-label="رابط مساحة العمل" defaultValue="banhaten.design" />
+    <InputGroupButton>حفظ</InputGroupButton>
+  </InputGroup>
+  <InputGroup dir="rtl">
+    <InputGroupAddon>
+      <SearchIcon aria-hidden="true" className="size-4" />
+    </InputGroupAddon>
+    <InputGroupInput aria-label="ابحث عن عضو" placeholder="ابحث عن عضو" />
+  </InputGroup>
+</div>`,
     children: (
       <div dir="rtl" className="grid gap-4">
         <InputGroup dir="rtl">
           <InputGroupAddon>https://</InputGroupAddon>
-          <InputGroupInput
-            aria-label="رابط مساحة العمل"
-            defaultValue="banhaten.design"
-          />
+          <InputGroupInput aria-label="رابط مساحة العمل" defaultValue="banhaten.design" />
           <InputGroupButton>حفظ</InputGroupButton>
         </InputGroup>
         <InputGroup dir="rtl">
