@@ -728,6 +728,10 @@
         },
         {
           "file": "playground/src/test/kbd.test.tsx",
+          "test": "marks disabled keys as inactive for assistive tech"
+        },
+        {
+          "file": "playground/src/test/kbd.test.tsx",
           "test": "renders platform-aware shortcut chords as separate keycaps"
         }
       ],
@@ -1088,6 +1092,10 @@
         {
           "file": "playground/src/test/select-multiple.test.tsx",
           "test": "single Select keeps its Radix trigger button"
+        },
+        {
+          "file": "playground/src/test/select-uncontrolled-value.test.tsx",
+          "test": "updates the trigger when an item is picked"
         }
       ],
       "rtl": []
