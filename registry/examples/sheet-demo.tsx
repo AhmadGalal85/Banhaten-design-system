@@ -29,8 +29,8 @@ export function SheetDemo() {
             </SheetHeader>
             <SheetBody>
               <div className="grid gap-[var(--bh-space-md-8)] text-[length:var(--bh-text-body-sm-regular-font-size)] font-[var(--bh-text-body-sm-regular-font-weight)] leading-[var(--bh-text-body-sm-regular-line-height)] tracking-[var(--bh-text-body-sm-regular-letter-spacing)] text-[var(--bh-content-subtle)]">
-                <p>Atrib Labs has 24 members on the Team plan, billed EGP 2,400 a month.</p>
-                <p>Invoices go to Naguib Fawzy at naguib@banhaten.com.</p>
+                <p>24 members on the Team plan, EGP 2,400 a month.</p>
+                <p>Invoices go to Naguib by email.</p>
               </div>
             </SheetBody>
             <SheetFooter>
