@@ -1,3 +1,5 @@
+import { MapPinIcon, TicketIcon, TrainFrontIcon } from "lucide-react"
+
 import {
   Timeline,
   TimelineItem,
@@ -35,7 +37,7 @@ const baseSteps: TimelineStep[] = [
     caption: "Arrived at 08:37",
     date: "16 Nov 2026",
     id: "timeline-base-3",
-    label: "Ramses",
+    label: "Cairo",
     showLine: false,
     state: "finished",
   },
@@ -43,14 +45,14 @@ const baseSteps: TimelineStep[] = [
 
 const progressSteps: TimelineStep[] = [
   {
-    caption: "From Farid Nada Pharmacy at 10:20",
+    caption: "From the pharmacy at 10:20",
     date: "16 Nov 2026",
     id: "timeline-progress-1",
     label: "Picked up",
     state: "finished",
   },
   {
-    caption: "Rider is near Al-Fellal",
+    caption: "Rider is 10 minutes away",
     date: "16 Nov 2026",
     id: "timeline-progress-2",
     label: "Out for delivery",
@@ -85,7 +87,7 @@ const rtlSteps: TimelineStep[] = [
     caption: "الوصول 08:37",
     date: "16 نوفمبر 2026",
     id: "timeline-rtl-3",
-    label: "رمسيس",
+    label: "القاهرة",
     showLine: false,
     state: "inactive",
   },
@@ -96,78 +98,129 @@ const baseCode = `import { Timeline, type TimelineStep } from "@/components/ui/e
 const steps: TimelineStep[] = [
   { caption: "Coach 3, seat 42", date: "15 Nov 2026", id: "1", label: "Ticket booked", state: "finished" },
   { caption: "Left at 07:40", date: "16 Nov 2026", id: "2", label: "Banha", state: "finished" },
-  { caption: "Arrived at 08:37", date: "16 Nov 2026", id: "3", label: "Ramses", showLine: false, state: "finished" },
+  { caption: "Arrived at 08:37", date: "16 Nov 2026", id: "3", label: "Cairo", showLine: false, state: "finished" },
 ]
 
 export function TimelineBase() {
   return <Timeline ariaLabel="Trip timeline" steps={steps} />
 }`
 
-const orientationsCode = `<div className="grid w-full gap-8">
-  <Timeline ariaLabel="Vertical timeline" orientation="vertical" steps={steps} />
-  <Timeline
-    ariaLabel="Horizontal timeline"
-    orientation="horizontal"
-    steps={steps}
-  />
+const stepsCode = `const steps: TimelineStep[] = [
+  { caption: "Coach 3, seat 42", date: "15 Nov 2026", id: "1", label: "Ticket booked", state: "finished" },
+  { caption: "Left at 07:40", date: "16 Nov 2026", id: "2", label: "Banha", state: "finished" },
+  { caption: "Arrived at 08:37", date: "16 Nov 2026", id: "3", label: "Cairo", showLine: false, state: "finished" },
+]
+
+`
+
+const orientationsCode = `${stepsCode}<div className="grid w-full gap-8">
+  <Timeline ariaLabel="vertical timeline" orientation="vertical" steps={steps} />
+  <Timeline ariaLabel="horizontal timeline" orientation="horizontal" steps={steps} />
 </div>`
 
-const variantsCode = `<div className="grid w-full gap-8">
-  <Timeline ariaLabel="Default markers" steps={steps} variant="default" />
-  <Timeline ariaLabel="Icon markers" steps={steps} variant="icon" />
+const variantsCode = `${stepsCode}<div className="grid w-full gap-8">
+  <Timeline ariaLabel="default markers" steps={steps} variant="default" />
+  <Timeline ariaLabel="icon markers" steps={steps} variant="icon" />
 </div>`
 
-const statesCode = `<div className="grid w-full gap-8">
-  <Timeline ariaLabel="Delivery progress" steps={progressSteps} />
-  <Timeline
-    ariaLabel="Delivery progress with icon markers"
-    steps={progressSteps}
-    variant="icon"
-  />
-</div>`
+const statesCode = `const progressSteps: TimelineStep[] = [
+  { caption: "From the pharmacy at 10:20", date: "16 Nov 2026", id: "1", label: "Picked up", state: "finished" },
+  { caption: "Rider is 10 minutes away", date: "16 Nov 2026", id: "2", label: "Out for delivery", state: "active" },
+  { caption: "Expected by 13:00", date: "16 Nov 2026", id: "3", label: "Delivered", showLine: false, state: "inactive" },
+]
 
-const itemsCode = `<div className="grid w-full gap-6">
-  {["finished", "active", "inactive"].map((state) => (
-    <TimelineItem
-      key={state}
-      caption="Left at 07:40"
-      date="16 Nov 2026"
-      label="Banha"
-      orientation="vertical"
-      showLine={false}
-      state={state}
-      variant="icon"
-    />
-  ))}
-</div>`
+<Timeline ariaLabel="Delivery progress" steps={progressSteps} />`
 
-const datesCode = `<div className="grid w-full gap-8">
-  <Timeline ariaLabel="Leading dates" steps={steps} />
-  <Timeline
-    ariaLabel="Stacked dates"
-    steps={steps.map((step) => ({
-      ...step,
-      showBottomDate: true,
-      showLeadingDate: false,
-      showTopDate: true,
-    }))}
-  />
-  <Timeline
-    ariaLabel="Labels only"
-    steps={steps.map((step) => ({ ...step, showCaption: false }))}
-  />
-</div>`
+const customIconsCode = `const steps: TimelineStep[] = [
+  {
+    caption: "Coach 3, seat 42",
+    date: "15 Nov 2026",
+    icon: <TicketIcon aria-hidden="true" className="ds-timeline__check" />,
+    id: "1",
+    label: "Ticket booked",
+    state: "finished",
+  },
+  {
+    caption: "Left at 07:40",
+    date: "16 Nov 2026",
+    icon: <TrainFrontIcon aria-hidden="true" className="ds-timeline__check" />,
+    id: "2",
+    label: "Banha",
+    state: "finished",
+  },
+  {
+    caption: "Arrived at 08:37",
+    date: "16 Nov 2026",
+    icon: <MapPinIcon aria-hidden="true" className="ds-timeline__check" />,
+    id: "3",
+    label: "Cairo",
+    showLine: false,
+    state: "finished",
+  },
+]
 
-const rtlCode = `<div dir="rtl" className="grid w-full gap-8">
-  <Timeline ariaLabel="الجدول الزمني" dir="rtl" steps={rtlSteps} />
-  <Timeline
-    ariaLabel="الجدول الزمني الأفقي"
-    dir="rtl"
-    orientation="horizontal"
-    steps={rtlSteps}
-    variant="icon"
-  />
-</div>`
+<Timeline ariaLabel="Trip with icons" steps={steps} variant="icon" />`
+
+const itemCode = `<TimelineItem
+  caption="Left at 07:40"
+  date="16 Nov 2026"
+  label="Banha"
+  orientation="vertical"
+  showLine={false}
+  state="active"
+  variant="icon"
+/>`
+
+const stackedDatesCode = `${stepsCode}<Timeline
+  ariaLabel="Stacked dates"
+  steps={steps.map((step) => ({
+    ...step,
+    showBottomDate: true,
+    showLeadingDate: false,
+    showTopDate: true,
+  }))}
+/>`
+
+const withoutCaptionCode = `${stepsCode}<Timeline
+  ariaLabel="Labels only"
+  steps={steps.map((step) => ({ ...step, showCaption: false }))}
+/>`
+
+const rtlCode = `const rtlSteps: TimelineStep[] = [
+  { caption: "عربة 3، مقعد 42", date: "15 نوفمبر 2026", id: "1", label: "حجز التذكرة", state: "finished" },
+  { caption: "المغادرة 07:40", date: "16 نوفمبر 2026", id: "2", label: "بنها", state: "active" },
+  { caption: "الوصول 08:37", date: "16 نوفمبر 2026", id: "3", label: "القاهرة", showLine: false, state: "inactive" },
+]
+
+<Timeline ariaLabel="الجدول الزمني" dir="rtl" steps={rtlSteps} />`
+
+const iconSteps: TimelineStep[] = [
+  {
+    caption: "Coach 3, seat 42",
+    date: "15 Nov 2026",
+    icon: <TicketIcon aria-hidden="true" className="ds-timeline__check" />,
+    id: "timeline-icon-1",
+    label: "Ticket booked",
+    state: "finished",
+  },
+  {
+    caption: "Left at 07:40",
+    date: "16 Nov 2026",
+    icon: <TrainFrontIcon aria-hidden="true" className="ds-timeline__check" />,
+    id: "timeline-icon-2",
+    label: "Banha",
+    state: "finished",
+  },
+  {
+    caption: "Arrived at 08:37",
+    date: "16 Nov 2026",
+    icon: <MapPinIcon aria-hidden="true" className="ds-timeline__check" />,
+    id: "timeline-icon-3",
+    label: "Cairo",
+    showLine: false,
+    state: "finished",
+  },
+]
 
 const matrixCode = `const timelineOrientations: TimelineOrientation[] = ["vertical", "horizontal"]
 const timelineVariants: TimelineVariant[] = ["default", "icon"]
@@ -242,7 +295,7 @@ export default function TimelinePage() {
     <ComponentDocPage
       componentId="timeline"
       title="Timeline"
-      description="Sequenced progress rail in vertical and horizontal orientations, with default and icon markers, finished, active, and inactive item states, leading, top, and bottom dates, captions, and bilingual RTL layout."
+      description="Shows events in order along a line, with their dates."
       base={{
         children: <Timeline ariaLabel="Trip timeline" steps={baseSteps} />,
         code: baseCode,
@@ -289,9 +342,7 @@ export default function TimelinePage() {
 const timelineAlternatives: DocAlternative[] = [
   {
     id: "orientations",
-    title: "Orientations",
-    description:
-      "Vertical stacks the rail beside a leading date column; horizontal lays the markers out in a row and moves the date above each label.",
+    title: "Orientation",
     code: orientationsCode,
     children: (
       <div className="grid w-full gap-8">
@@ -308,9 +359,7 @@ const timelineAlternatives: DocAlternative[] = [
   },
   {
     id: "variants",
-    title: "Marker variants",
-    description:
-      "Default draws a filled dot; icon expands the marker into a token-sized badge that carries a check, or any icon passed on the step.",
+    title: "Variants",
     code: variantsCode,
     children: (
       <div className="grid w-full gap-8">
@@ -327,87 +376,66 @@ const timelineAlternatives: DocAlternative[] = [
   },
   {
     id: "states",
-    title: "Item states",
-    description:
-      "Finished, active, and inactive steps in one rail. State drives the marker fill, the connector color, and the content emphasis.",
+    title: "States",
     code: statesCode,
+    children: <Timeline ariaLabel="Delivery progress" steps={progressSteps} />,
+  },
+  {
+    id: "custom-icons",
+    title: "Custom icons",
+    code: customIconsCode,
     children: (
-      <div className="grid w-full gap-8">
-        <Timeline ariaLabel="Delivery progress" steps={progressSteps} />
-        <Timeline
-          ariaLabel="Delivery progress with icon markers"
-          steps={progressSteps}
-          variant="icon"
-        />
-      </div>
+      <Timeline ariaLabel="Trip with icons" steps={iconSteps} variant="icon" />
     ),
   },
   {
     id: "items",
-    title: "Standalone items",
-    description:
-      "`TimelineItem` can be rendered on its own when the surrounding list is composed elsewhere; `showLine={false}` drops the connector.",
-    code: itemsCode,
+    title: "Standalone item",
+    code: itemCode,
     children: (
-      <div className="grid w-full gap-6">
-        {timelineStates.map((state) => (
-          <TimelineItem
-            key={state}
-            caption="Left at 07:40"
-            date="16 Nov 2026"
-            label="Banha"
-            orientation="vertical"
-            showLine={false}
-            state={state}
-            variant="icon"
-          />
-        ))}
-      </div>
+      <TimelineItem
+        caption="Left at 07:40"
+        date="16 Nov 2026"
+        label="Banha"
+        orientation="vertical"
+        showLine={false}
+        state="active"
+        variant="icon"
+      />
     ),
   },
   {
     id: "dates",
-    title: "Dates and captions",
-    description:
-      "`showLeadingDate`, `showTopDate`, and `showBottomDate` place the timestamp beside, above, or below the copy; `showCaption` removes the secondary line.",
-    code: datesCode,
+    title: "Stacked dates",
+    code: stackedDatesCode,
     children: (
-      <div className="grid w-full gap-8">
-        <Timeline ariaLabel="Leading dates" steps={baseSteps} />
-        <Timeline
-          ariaLabel="Stacked dates"
-          steps={baseSteps.map((step) => ({
-            ...step,
-            showBottomDate: true,
-            showLeadingDate: false,
-            showTopDate: true,
-          }))}
-        />
-        <Timeline
-          ariaLabel="Labels only"
-          steps={baseSteps.map((step) => ({ ...step, showCaption: false }))}
-        />
-      </div>
+      <Timeline
+        ariaLabel="Stacked dates"
+        steps={baseSteps.map((step) => ({
+          ...step,
+          showBottomDate: true,
+          showLeadingDate: false,
+          showTopDate: true,
+        }))}
+      />
+    ),
+  },
+  {
+    id: "without-caption",
+    title: "Without caption",
+    code: withoutCaptionCode,
+    children: (
+      <Timeline
+        ariaLabel="Labels only"
+        steps={baseSteps.map((step) => ({ ...step, showCaption: false }))}
+      />
     ),
   },
   {
     id: "rtl",
-    title: "RTL",
-    description:
-      "Arabic content mirrors the rail, the date column, the caption alignment, and the horizontal marker order without any per-locale overrides.",
+    title: "Right to left",
     code: rtlCode,
-    children: (
-      <div dir="rtl" className="grid w-full gap-8">
-        <Timeline ariaLabel="الجدول الزمني" dir="rtl" steps={rtlSteps} />
-        <Timeline
-          ariaLabel="الجدول الزمني الأفقي"
-          dir="rtl"
-          orientation="horizontal"
-          steps={rtlSteps}
-          variant="icon"
-        />
-      </div>
-    ),
+    children: <Timeline ariaLabel="الجدول الزمني" dir="rtl" steps={rtlSteps} />,
   },
   {
     id: "matrix",
