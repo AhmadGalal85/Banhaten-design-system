@@ -47,7 +47,7 @@ Generated from `recommendedFor` and `avoidWhen` in the component's registry cont
 
 <DataTable
   title="Client projects"
-  description="Track Atrib Labs client work from brief to launch."
+  description="Track client work from brief to launch."
   columns={columns}
   rows={rows}
   selectedRowIds={selectedRowIds}

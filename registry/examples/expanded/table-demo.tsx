@@ -28,7 +28,7 @@ const rows: ProjectRow[] = [
     id: "token-contract",
     owner: "Menna Hassan",
     progress: 92,
-    project: "Nile Shipping tracker",
+    project: "Delivery tracker",
     status: "Ready",
     updated: "Today",
   },
@@ -36,7 +36,7 @@ const rows: ProjectRow[] = [
     id: "rtl-matrix",
     owner: "Laila Mansour",
     progress: 74,
-    project: "Moshtohor Farms launch",
+    project: "Website redesign",
     status: "Review",
     updated: "Yesterday",
   },
@@ -44,7 +44,7 @@ const rows: ProjectRow[] = [
     id: "data-table",
     owner: "Ahmed Galal",
     progress: 58,
-    project: "Atrib Clinics booking",
+    project: "Clinic booking app",
     status: "Review",
     updated: "Nov 12",
   },
@@ -52,7 +52,7 @@ const rows: ProjectRow[] = [
     id: "audit-backgrounds",
     owner: "Salma Nabil",
     progress: 41,
-    project: "Qalyubia Fresh dashboard",
+    project: "Sales dashboard",
     status: "Blocked",
     updated: "Nov 10",
   },
@@ -141,7 +141,7 @@ export function TableDemo() {
       ]}
       bulkActions={[{ label: "Archive", variant: "outline" }]}
       columns={columns}
-      description="Atrib Labs client work across Banha and Qalyubia, from first brief to launch day."
+      description="Client work from the first brief to launch day."
       onSelectedRowIdsChange={setSelectedRows}
       onSortChange={setSort}
       pagination={{ pageSize: 3 }}
