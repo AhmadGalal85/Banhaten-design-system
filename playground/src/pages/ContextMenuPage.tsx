@@ -38,7 +38,7 @@ export function ContextMenuBase() {
         Right click
       </ContextMenuTrigger>
       <ContextMenuContent>
-        <ContextMenuLabel>Nile Shipping tracker</ContextMenuLabel>
+        <ContextMenuLabel>Website redesign</ContextMenuLabel>
         <ContextMenuItem>
           Open
           <ContextMenuShortcut>⌘O</ContextMenuShortcut>
@@ -56,10 +56,7 @@ const submenuCode = `<ContextMenu>
     Right click for submenus
   </ContextMenuTrigger>
   <ContextMenuContent>
-    <ContextMenuItem>
-      Open
-      <ContextMenuShortcut>⌘O</ContextMenuShortcut>
-    </ContextMenuItem>
+    <ContextMenuItem>Open</ContextMenuItem>
     <ContextMenuSub>
       <ContextMenuSubTrigger>Move to</ContextMenuSubTrigger>
       <ContextMenuSubContent>
@@ -78,68 +75,89 @@ const submenuCode = `<ContextMenu>
   </ContextMenuContent>
 </ContextMenu>`
 
-const selectionCode = `import * as React from "react"
+const checkboxCode = `const [showGrid, setShowGrid] = React.useState(true)
+const [showRulers, setShowRulers] = React.useState(false)
 
-import {
-  ContextMenu,
-  ContextMenuCheckboxItem,
-  ContextMenuContent,
-  ContextMenuLabel,
-  ContextMenuRadioGroup,
-  ContextMenuRadioItem,
-  ContextMenuSeparator,
-  ContextMenuTrigger,
-} from "@/components/ui/context-menu"
+return (
+  <ContextMenu>
+    <ContextMenuTrigger className="flex h-32 w-64 items-center justify-center rounded-xl border border-dashed border-[var(--bh-border-default)] text-sm">
+      Right click for view options
+    </ContextMenuTrigger>
+    <ContextMenuContent>
+      <ContextMenuCheckboxItem checked={showGrid} onCheckedChange={setShowGrid}>
+        Show grid
+      </ContextMenuCheckboxItem>
+      <ContextMenuCheckboxItem checked={showRulers} onCheckedChange={setShowRulers}>
+        Show rulers
+      </ContextMenuCheckboxItem>
+    </ContextMenuContent>
+  </ContextMenu>
+)`
 
-export function ContextMenuSelectionExample() {
-  const [showGrid, setShowGrid] = React.useState(true)
-  const [showRulers, setShowRulers] = React.useState(false)
-  const [density, setDensity] = React.useState("comfortable")
+const radioCode = `const [density, setDensity] = React.useState("comfortable")
 
-  return (
-    <ContextMenu>
-      <ContextMenuTrigger className="flex h-32 w-64 items-center justify-center rounded-xl border border-dashed border-[var(--bh-border-default)] text-sm">
-        Right click for view options
-      </ContextMenuTrigger>
-      <ContextMenuContent>
-        <ContextMenuLabel>View</ContextMenuLabel>
-        <ContextMenuCheckboxItem checked={showGrid} onCheckedChange={setShowGrid}>
-          Show grid
-        </ContextMenuCheckboxItem>
-        <ContextMenuCheckboxItem
-          checked={showRulers}
-          onCheckedChange={setShowRulers}
-        >
-          Show rulers
-        </ContextMenuCheckboxItem>
-        <ContextMenuSeparator />
-        <ContextMenuLabel>Density</ContextMenuLabel>
-        <ContextMenuRadioGroup onValueChange={setDensity} value={density}>
-          <ContextMenuRadioItem value="comfortable">
-            Comfortable
-          </ContextMenuRadioItem>
-          <ContextMenuRadioItem value="compact">Compact</ContextMenuRadioItem>
-        </ContextMenuRadioGroup>
-      </ContextMenuContent>
-    </ContextMenu>
-  )
-}`
+return (
+  <ContextMenu>
+    <ContextMenuTrigger className="flex h-32 w-64 items-center justify-center rounded-xl border border-dashed border-[var(--bh-border-default)] text-sm">
+      Right click for density
+    </ContextMenuTrigger>
+    <ContextMenuContent>
+      <ContextMenuRadioGroup onValueChange={setDensity} value={density}>
+        <ContextMenuRadioItem value="comfortable">Comfortable</ContextMenuRadioItem>
+        <ContextMenuRadioItem value="compact">Compact</ContextMenuRadioItem>
+      </ContextMenuRadioGroup>
+    </ContextMenuContent>
+  </ContextMenu>
+)`
+
+const shortcutsCode = `<ContextMenu>
+  <ContextMenuTrigger className="flex h-32 w-64 items-center justify-center rounded-xl border border-dashed border-[var(--bh-border-default)] text-sm">
+    Right click for shortcuts
+  </ContextMenuTrigger>
+  <ContextMenuContent>
+    <ContextMenuItem>
+      Open
+      <ContextMenuShortcut>⌘O</ContextMenuShortcut>
+    </ContextMenuItem>
+    <ContextMenuItem>
+      Duplicate
+      <ContextMenuShortcut>⌘D</ContextMenuShortcut>
+    </ContextMenuItem>
+    <ContextMenuItem>
+      Rename
+      <ContextMenuShortcut>⌘R</ContextMenuShortcut>
+    </ContextMenuItem>
+  </ContextMenuContent>
+</ContextMenu>`
+
+const groupsCode = `<ContextMenu>
+  <ContextMenuTrigger className="flex h-32 w-64 items-center justify-center rounded-xl border border-dashed border-[var(--bh-border-default)] text-sm">
+    Right click for groups
+  </ContextMenuTrigger>
+  <ContextMenuContent>
+    <ContextMenuLabel>File</ContextMenuLabel>
+    <ContextMenuGroup>
+      <ContextMenuItem>Open</ContextMenuItem>
+      <ContextMenuItem>Download</ContextMenuItem>
+    </ContextMenuGroup>
+    <ContextMenuSeparator />
+    <ContextMenuLabel>Share</ContextMenuLabel>
+    <ContextMenuGroup>
+      <ContextMenuItem>Copy link</ContextMenuItem>
+      <ContextMenuItem>Invite people</ContextMenuItem>
+    </ContextMenuGroup>
+  </ContextMenuContent>
+</ContextMenu>`
 
 const insetCode = `<ContextMenu>
   <ContextMenuTrigger className="flex h-32 w-64 items-center justify-center rounded-xl border border-dashed border-[var(--bh-border-default)] text-sm">
     Right click for inset rows
   </ContextMenuTrigger>
   <ContextMenuContent>
-    <ContextMenuLabel inset>Layout</ContextMenuLabel>
-    <ContextMenuGroup>
-      <ContextMenuItem inset>
-        Align left
-        <ContextMenuShortcut>⌘[</ContextMenuShortcut>
-      </ContextMenuItem>
-      <ContextMenuItem inset>Align center</ContextMenuItem>
-      <ContextMenuItem inset>Align right</ContextMenuItem>
-    </ContextMenuGroup>
-    <ContextMenuSeparator />
+    <ContextMenuLabel inset>Align</ContextMenuLabel>
+    <ContextMenuItem inset>Left</ContextMenuItem>
+    <ContextMenuItem inset>Center</ContextMenuItem>
+    <ContextMenuItem inset>Right</ContextMenuItem>
     <ContextMenuSub>
       <ContextMenuSubTrigger inset>Distribute</ContextMenuSubTrigger>
       <ContextMenuSubContent>
@@ -150,19 +168,23 @@ const insetCode = `<ContextMenu>
   </ContextMenuContent>
 </ContextMenu>`
 
-const statesCode = `<ContextMenu>
+const disabledCode = `<ContextMenu>
   <ContextMenuTrigger className="flex h-32 w-64 items-center justify-center rounded-xl border border-dashed border-[var(--bh-border-default)] text-sm">
-    Right click for item states
+    Right click for disabled items
   </ContextMenuTrigger>
   <ContextMenuContent>
-    <ContextMenuItem>
-      Rename
-      <ContextMenuShortcut>⌘R</ContextMenuShortcut>
-    </ContextMenuItem>
-    <ContextMenuItem disabled>
-      Restore version
-      <ContextMenuShortcut>⌘Z</ContextMenuShortcut>
-    </ContextMenuItem>
+    <ContextMenuItem>Rename</ContextMenuItem>
+    <ContextMenuItem disabled>Restore version</ContextMenuItem>
+    <ContextMenuItem disabled>Move to shared drive</ContextMenuItem>
+  </ContextMenuContent>
+</ContextMenu>`
+
+const destructiveCode = `<ContextMenu>
+  <ContextMenuTrigger className="flex h-32 w-64 items-center justify-center rounded-xl border border-dashed border-[var(--bh-border-default)] text-sm">
+    Right click to delete
+  </ContextMenuTrigger>
+  <ContextMenuContent>
+    <ContextMenuItem>Rename</ContextMenuItem>
     <ContextMenuSeparator />
     <ContextMenuItem className="text-[var(--bh-content-danger-default)]">
       Delete project
@@ -177,7 +199,7 @@ const rtlCode = `<div dir="rtl">
       انقر بزر الفأرة الأيمن
     </ContextMenuTrigger>
     <ContextMenuContent>
-      <ContextMenuLabel>متتبع النيل للشحن</ContextMenuLabel>
+      <ContextMenuLabel>إعادة تصميم الموقع</ContextMenuLabel>
       <ContextMenuItem>
         فتح
         <ContextMenuShortcut>⌘O</ContextMenuShortcut>
@@ -203,7 +225,7 @@ export function ContextMenuPage() {
     <ComponentDocPage
       componentId="context-menu"
       title="Context Menu"
-      description="Radix ContextMenu-backed right-click menu: labels, shortcuts, separators, submenus, checkbox and radio rows, inset alignment, disabled and destructive items, and mirrored RTL layout."
+      description="A menu of actions that opens when people right-click an item."
       base={{
         children: (
           <ContextMenu>
@@ -211,7 +233,7 @@ export function ContextMenuPage() {
               Right click
             </ContextMenuTrigger>
             <ContextMenuContent>
-              <ContextMenuLabel>Nile Shipping tracker</ContextMenuLabel>
+              <ContextMenuLabel>Website redesign</ContextMenuLabel>
               <ContextMenuItem>
                 Open
                 <ContextMenuShortcut>⌘O</ContextMenuShortcut>
@@ -231,12 +253,57 @@ export function ContextMenuPage() {
   )
 }
 
+/* ------------------------------------------------------------------ */
+/* Live previews that need state                                       */
+/* ------------------------------------------------------------------ */
+
+function CheckboxItemsExample() {
+  const [showGrid, setShowGrid] = React.useState(true)
+  const [showRulers, setShowRulers] = React.useState(false)
+
+  return (
+    <ContextMenu>
+      <ContextMenuTrigger className={triggerClassName}>
+        Right click for view options
+      </ContextMenuTrigger>
+      <ContextMenuContent>
+        <ContextMenuCheckboxItem checked={showGrid} onCheckedChange={setShowGrid}>
+          Show grid
+        </ContextMenuCheckboxItem>
+        <ContextMenuCheckboxItem checked={showRulers} onCheckedChange={setShowRulers}>
+          Show rulers
+        </ContextMenuCheckboxItem>
+      </ContextMenuContent>
+    </ContextMenu>
+  )
+}
+
+function RadioItemsExample() {
+  const [density, setDensity] = React.useState("comfortable")
+
+  return (
+    <ContextMenu>
+      <ContextMenuTrigger className={triggerClassName}>
+        Right click for density
+      </ContextMenuTrigger>
+      <ContextMenuContent>
+        <ContextMenuRadioGroup onValueChange={setDensity} value={density}>
+          <ContextMenuRadioItem value="comfortable">Comfortable</ContextMenuRadioItem>
+          <ContextMenuRadioItem value="compact">Compact</ContextMenuRadioItem>
+        </ContextMenuRadioGroup>
+      </ContextMenuContent>
+    </ContextMenu>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+/* Examples, one per variation                                         */
+/* ------------------------------------------------------------------ */
+
 const contextMenuAlternatives: DocAlternative[] = [
   {
     id: "submenus",
     title: "Submenus",
-    description:
-      "ContextMenuSub nests a second panel behind a sub trigger; the trailing chevron flips automatically in RTL.",
     code: submenuCode,
     children: (
       <ContextMenu>
@@ -244,10 +311,7 @@ const contextMenuAlternatives: DocAlternative[] = [
           Right click for submenus
         </ContextMenuTrigger>
         <ContextMenuContent>
-          <ContextMenuItem>
-            Open
-            <ContextMenuShortcut>⌘O</ContextMenuShortcut>
-          </ContextMenuItem>
+          <ContextMenuItem>Open</ContextMenuItem>
           <ContextMenuSub>
             <ContextMenuSubTrigger>Move to</ContextMenuSubTrigger>
             <ContextMenuSubContent>
@@ -269,17 +333,70 @@ const contextMenuAlternatives: DocAlternative[] = [
   },
   {
     id: "selection",
-    title: "Checkbox and radio rows",
-    description:
-      "Checkable rows reserve an indicator column on the inline-start edge, so a check mark and a radio dot land on the same axis.",
-    code: selectionCode,
-    children: <ContextMenuSelectionExample />,
+    title: "Checkbox items",
+    code: checkboxCode,
+    children: <CheckboxItemsExample />,
+  },
+  {
+    id: "radio",
+    title: "Radio items",
+    code: radioCode,
+    children: <RadioItemsExample />,
+  },
+  {
+    id: "shortcuts",
+    title: "Shortcuts",
+    code: shortcutsCode,
+    children: (
+      <ContextMenu>
+        <ContextMenuTrigger className={triggerClassName}>
+          Right click for shortcuts
+        </ContextMenuTrigger>
+        <ContextMenuContent>
+          <ContextMenuItem>
+            Open
+            <ContextMenuShortcut>⌘O</ContextMenuShortcut>
+          </ContextMenuItem>
+          <ContextMenuItem>
+            Duplicate
+            <ContextMenuShortcut>⌘D</ContextMenuShortcut>
+          </ContextMenuItem>
+          <ContextMenuItem>
+            Rename
+            <ContextMenuShortcut>⌘R</ContextMenuShortcut>
+          </ContextMenuItem>
+        </ContextMenuContent>
+      </ContextMenu>
+    ),
+  },
+  {
+    id: "groups",
+    title: "Groups and labels",
+    code: groupsCode,
+    children: (
+      <ContextMenu>
+        <ContextMenuTrigger className={triggerClassName}>
+          Right click for groups
+        </ContextMenuTrigger>
+        <ContextMenuContent>
+          <ContextMenuLabel>File</ContextMenuLabel>
+          <ContextMenuGroup>
+            <ContextMenuItem>Open</ContextMenuItem>
+            <ContextMenuItem>Download</ContextMenuItem>
+          </ContextMenuGroup>
+          <ContextMenuSeparator />
+          <ContextMenuLabel>Share</ContextMenuLabel>
+          <ContextMenuGroup>
+            <ContextMenuItem>Copy link</ContextMenuItem>
+            <ContextMenuItem>Invite people</ContextMenuItem>
+          </ContextMenuGroup>
+        </ContextMenuContent>
+      </ContextMenu>
+    ),
   },
   {
     id: "inset",
-    title: "Inset items and labels",
-    description:
-      "`inset` pads a row by the width of the indicator column, so plain items line up with checkable ones in the same menu.",
+    title: "Inset",
     code: insetCode,
     children: (
       <ContextMenu>
@@ -287,16 +404,10 @@ const contextMenuAlternatives: DocAlternative[] = [
           Right click for inset rows
         </ContextMenuTrigger>
         <ContextMenuContent>
-          <ContextMenuLabel inset>Layout</ContextMenuLabel>
-          <ContextMenuGroup>
-            <ContextMenuItem inset>
-              Align left
-              <ContextMenuShortcut>⌘[</ContextMenuShortcut>
-            </ContextMenuItem>
-            <ContextMenuItem inset>Align center</ContextMenuItem>
-            <ContextMenuItem inset>Align right</ContextMenuItem>
-          </ContextMenuGroup>
-          <ContextMenuSeparator />
+          <ContextMenuLabel inset>Align</ContextMenuLabel>
+          <ContextMenuItem inset>Left</ContextMenuItem>
+          <ContextMenuItem inset>Center</ContextMenuItem>
+          <ContextMenuItem inset>Right</ContextMenuItem>
           <ContextMenuSub>
             <ContextMenuSubTrigger inset>Distribute</ContextMenuSubTrigger>
             <ContextMenuSubContent>
@@ -310,24 +421,32 @@ const contextMenuAlternatives: DocAlternative[] = [
   },
   {
     id: "states",
-    title: "Disabled and destructive items",
-    description:
-      "A disabled row drops to the disabled content token and stops receiving pointer events; a destructive row only overrides its text color, keeping the shared hover surface.",
-    code: statesCode,
+    title: "Disabled",
+    code: disabledCode,
     children: (
       <ContextMenu>
         <ContextMenuTrigger className={triggerClassName}>
-          Right click for item states
+          Right click for disabled items
         </ContextMenuTrigger>
         <ContextMenuContent>
-          <ContextMenuItem>
-            Rename
-            <ContextMenuShortcut>⌘R</ContextMenuShortcut>
-          </ContextMenuItem>
-          <ContextMenuItem disabled>
-            Restore version
-            <ContextMenuShortcut>⌘Z</ContextMenuShortcut>
-          </ContextMenuItem>
+          <ContextMenuItem>Rename</ContextMenuItem>
+          <ContextMenuItem disabled>Restore version</ContextMenuItem>
+          <ContextMenuItem disabled>Move to shared drive</ContextMenuItem>
+        </ContextMenuContent>
+      </ContextMenu>
+    ),
+  },
+  {
+    id: "destructive",
+    title: "Destructive",
+    code: destructiveCode,
+    children: (
+      <ContextMenu>
+        <ContextMenuTrigger className={triggerClassName}>
+          Right click to delete
+        </ContextMenuTrigger>
+        <ContextMenuContent>
+          <ContextMenuItem>Rename</ContextMenuItem>
           <ContextMenuSeparator />
           <ContextMenuItem className="text-[var(--bh-content-danger-default)]">
             Delete project
@@ -339,9 +458,7 @@ const contextMenuAlternatives: DocAlternative[] = [
   },
   {
     id: "rtl",
-    title: "RTL",
-    description:
-      "Arabic content with `dir=\"rtl\"` on the root: the panel anchors from the right, shortcuts move to the left edge, and the submenu chevron flips.",
+    title: "Right to left",
     code: rtlCode,
     children: (
       <div dir="rtl">
@@ -350,7 +467,7 @@ const contextMenuAlternatives: DocAlternative[] = [
             انقر بزر الفأرة الأيمن
           </ContextMenuTrigger>
           <ContextMenuContent>
-            <ContextMenuLabel>متتبع النيل للشحن</ContextMenuLabel>
+            <ContextMenuLabel>إعادة تصميم الموقع</ContextMenuLabel>
             <ContextMenuItem>
               فتح
               <ContextMenuShortcut>⌘O</ContextMenuShortcut>
@@ -373,37 +490,3 @@ const contextMenuAlternatives: DocAlternative[] = [
     ),
   },
 ]
-
-function ContextMenuSelectionExample() {
-  const [showGrid, setShowGrid] = React.useState(true)
-  const [showRulers, setShowRulers] = React.useState(false)
-  const [density, setDensity] = React.useState("comfortable")
-
-  return (
-    <ContextMenu>
-      <ContextMenuTrigger className={triggerClassName}>
-        Right click for view options
-      </ContextMenuTrigger>
-      <ContextMenuContent>
-        <ContextMenuLabel>View</ContextMenuLabel>
-        <ContextMenuCheckboxItem checked={showGrid} onCheckedChange={setShowGrid}>
-          Show grid
-        </ContextMenuCheckboxItem>
-        <ContextMenuCheckboxItem
-          checked={showRulers}
-          onCheckedChange={setShowRulers}
-        >
-          Show rulers
-        </ContextMenuCheckboxItem>
-        <ContextMenuSeparator />
-        <ContextMenuLabel>Density</ContextMenuLabel>
-        <ContextMenuRadioGroup onValueChange={setDensity} value={density}>
-          <ContextMenuRadioItem value="comfortable">
-            Comfortable
-          </ContextMenuRadioItem>
-          <ContextMenuRadioItem value="compact">Compact</ContextMenuRadioItem>
-        </ContextMenuRadioGroup>
-      </ContextMenuContent>
-    </ContextMenu>
-  )
-}
