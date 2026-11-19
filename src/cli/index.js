@@ -35,6 +35,7 @@ import {
   validateReceiptDestinations,
 } from "./install-receipt.js"
 import {
+  describeUnlayeredGlobalRule,
   detectStarterStylesheet,
   ensureGlobalCssImports,
   findUnlayeredGlobalRules,
@@ -886,14 +887,15 @@ async function writeGlobalCss(installPlan, options) {
     )
   }
 
-  const nextCss = current
-    ? `${ownCss.trimEnd()}\n\n${tokenCss}\n`
-    : `${tokenCss}\n`
+  // The new block replaces the old one in place, so overrides written after it keep winning.
+  const nextCss = !current
+    ? `${tokenCss}\n`
+    : tokenBlock.found
+      ? `${tokenBlock.before}${tokenCss}${tokenBlock.after}`
+      : `${ownCss.trimEnd()}\n\n${tokenCss}\n`
   const next = ensureGlobalCssImports(nextCss)
   for (const rule of findUnlayeredGlobalRules(next)) {
-    notes.push(
-      `warning: ${cssLabel}:${rule.line} unlayered \`${rule.selector}\` rule overrides Banhaten base styles; move it into \`@layer base\` or remove it`
-    )
+    notes.push(`warning: ${cssLabel}:${rule.line} ${describeUnlayeredGlobalRule(rule)}`)
   }
 
   if (

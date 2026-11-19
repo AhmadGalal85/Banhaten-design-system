@@ -223,13 +223,18 @@ async function inspectGlobalCss(projectRoot, receipt, diagnostics) {
   }
 
   for (const rule of findUnlayeredGlobalRules(content)) {
+    const beforeBlock = rule.kind === "token-override-before-block"
     diagnostics.push(
       diagnostic({
-        code: "unlayered-global-css",
+        code: beforeBlock ? "token-override-before-block" : "unlayered-global-css",
         file: normalizePath(relative),
         line: rule.line,
-        message: `Unlayered \`${rule.selector}\` rule outranks Banhaten's \`@layer base\` styles.`,
-        recommendation: "Move it into `@layer base`, or remove it if it came from a project starter template.",
+        message: beforeBlock
+          ? `\`${rule.selector}\` token override sits before the generated Banhaten token block, so the generated values win.`
+          : `Unlayered \`${rule.selector}\` rule outranks Banhaten's \`@layer base\` styles.`,
+        recommendation: beforeBlock
+          ? "Move it below the `/* End Banhaten design system tokens. */` marker. Keep token overrides unlayered."
+          : "Move it into `@layer base`, or remove it if it came from a project starter template.",
         severity: "warning",
       })
     )

@@ -260,6 +260,60 @@ export default defineConfig({
   const cleanUpdateResult = await runCli("update", "button", "--cwd", tempRoot)
   assert.match(cleanUpdateResult.stdout, /kept src\/app\/globals\.css/)
 
+  // Staying on IBM Plex Sans Arabic as the changelog describes: its imports replace the Noto
+  // ones, and an unlayered override after the token block sets the family. Update must keep
+  // both where they are, so the override still comes after the generated block and wins.
+  const cssBeforeOverride = await fs.readFile(cssPath, "utf8")
+  const ibmPlexImports = ["400", "500", "600", "700"]
+    .map((weight) => `@import "@fontsource/ibm-plex-sans-arabic/arabic-${weight}.css";`)
+    .join("\n")
+  const overrideCss = `${cssBeforeOverride
+    .split("\n")
+    .filter((line) => !line.includes("@fontsource/noto-sans-arabic"))
+    .join("\n")
+    .replace(/(@import "@fontsource\/inter\/700\.css";)/, `$1\n${ibmPlexImports}`)
+    .trimEnd()}\n\n:root {\n  --bh-font-family-arabic: "IBM Plex Sans Arabic";\n  --bh-button-lg-height: 44px;\n}\n`
+  await fs.writeFile(cssPath, overrideCss, "utf8")
+
+  const overrideUpdateResult = await runCli("update", "button", "--cwd", tempRoot)
+  assert.match(overrideUpdateResult.stdout, /kept src\/app\/globals\.css/)
+  assert.doesNotMatch(overrideUpdateResult.stdout, /@layer base/)
+  const overrideAfterUpdate = await fs.readFile(cssPath, "utf8")
+  assert.equal(overrideAfterUpdate, overrideCss)
+  assert.ok(
+    overrideAfterUpdate.indexOf("--bh-font-family-arabic: \"IBM Plex Sans Arabic\"") >
+      overrideAfterUpdate.indexOf("/* End Banhaten design system tokens. */"),
+    "token overrides must stay after the generated block"
+  )
+  assert.doesNotMatch(overrideAfterUpdate, /noto-sans-arabic\/arabic-/)
+
+  // A stale token block is replaced in place: the override after it stays after it.
+  await fs.writeFile(
+    cssPath,
+    overrideCss.replace(
+      /--bh-font-family: var\(--bh-font-family-english\)[^;]*;/,
+      "--bh-font-family: Stale;"
+    ),
+    "utf8"
+  )
+  await runCli("update", "button", "--cwd", tempRoot, "--force")
+  assert.equal(await fs.readFile(cssPath, "utf8"), overrideCss)
+
+  // An override placed before the block loses to it, so update says to move it.
+  const tokenStart = overrideCss.indexOf("/* Banhaten design system tokens:")
+  const misplacedCss = `${overrideCss.slice(0, tokenStart)}:root {\n  --bh-button-md-height: 38px;\n}\n\n${overrideCss.slice(tokenStart)}`
+  await fs.writeFile(cssPath, misplacedCss, "utf8")
+  const misplacedResult = await runCli("update", "button", "--cwd", tempRoot)
+  assert.match(
+    misplacedResult.stdout,
+    /warning: src[\\/]app[\\/]globals\.css:\d+ `:root` token override sits before the Banhaten token block/
+  )
+  await fs.writeFile(cssPath, cssBeforeOverride, "utf8")
+  assert.match(
+    (await runCli("update", "button", "--cwd", tempRoot)).stdout,
+    /kept src\/app\/globals\.css/
+  )
+
   await fs.writeFile(buttonPath, `${initialButton}\n// stale local copy\n`, "utf8")
 
   const diffResult = await runCli("diff", "--cwd", tempRoot)

@@ -16,6 +16,8 @@ export function removeExistingTokenBlock(content, fileLabel = "CSS file") {
   const lines = splitLinesPreservingEndings(content)
   const kept = []
   const removed = []
+  const before = []
+  const after = []
   let found = false
   let inTokenBlock = false
 
@@ -43,6 +45,8 @@ export function removeExistingTokenBlock(content, fileLabel = "CSS file") {
 
     if (!inTokenBlock) {
       kept.push(line)
+      if (found) after.push(line)
+      else before.push(line)
     } else {
       removed.push(line)
     }
@@ -52,7 +56,13 @@ export function removeExistingTokenBlock(content, fileLabel = "CSS file") {
     throw new Error(`${fileLabel}: Banhaten token block is missing its end marker.`)
   }
 
-  return { block: removed.join(""), content: kept.join(""), found }
+  return {
+    block: removed.join(""),
+    content: kept.join(""),
+    before: before.join(""),
+    after: after.join(""),
+    found,
+  }
 }
 
 // Return the character range of the generated token block, or null when the
@@ -77,17 +87,36 @@ export function findTokenBlockRange(content, fileLabel = "CSS file") {
 }
 
 export function ensureGlobalCssImports(content) {
+  // An app that sets `--bh-font-family-arabic` itself picks its own Arabic font, so its
+  // Arabic font imports stay where they are and the default Noto Sans Arabic ones are not added.
+  const ownsArabicFont = setsArabicFontFamily(content)
   const cleaned = splitLinesPreservingEndings(content)
     .filter((line) => {
       const importSpecifier = readCssImportSpecifier(line)
-      return (
-        importSpecifier !== "tailwindcss" &&
-        !isManagedFontImport(importSpecifier)
-      )
+      if (importSpecifier === "tailwindcss") return false
+      if (ownsArabicFont && isArabicFontImport(importSpecifier)) return true
+      return !isManagedFontImport(importSpecifier)
     })
     .join("")
     .trimStart()
-  return `${TAILWIND_IMPORT}\n${FONT_IMPORTS.join("\n")}\n${cleaned}`
+  const fontImports = ownsArabicFont
+    ? FONT_IMPORTS.filter((line) => !isArabicFontImport(readCssImportSpecifier(line)))
+    : FONT_IMPORTS
+  return `${TAILWIND_IMPORT}\n${fontImports.join("\n")}\n${cleaned}`
+}
+
+// True when CSS outside the generated token block declares `--bh-font-family-arabic`.
+export function setsArabicFontFamily(content) {
+  const { content: ownCss } = removeExistingTokenBlock(content)
+  return /(?:^|[{;\s])--bh-font-family-arabic\s*:/.test(ownCss.replace(/\/\*[\s\S]*?\*\//g, ""))
+}
+
+function isArabicFontImport(specifier) {
+  return (
+    isManagedFontImport(specifier) &&
+    (specifier.startsWith("@fontsource/noto-sans-arabic") ||
+      specifier.startsWith("@fontsource/ibm-plex-sans-arabic"))
+  )
 }
 
 // Starter stylesheets that scaffolders write into the CSS file Banhaten adopts. Their rules are
@@ -121,10 +150,16 @@ const LAYER_FREE_BLOCK_AT_RULES = ["@media", "@supports", "@container"]
 export function findUnlayeredGlobalRules(content) {
   // Blank out the generated block and comments line by line so reported line numbers stay true.
   let inTokenBlock = false
+  let tokenBlockStart = -1
+  let offset = 0
   const source = splitLinesPreservingEndings(content)
     .map((line) => {
       const trimmed = line.trimStart()
-      if (trimmed.startsWith(CSS_START)) inTokenBlock = true
+      if (trimmed.startsWith(CSS_START)) {
+        inTokenBlock = true
+        if (tokenBlockStart === -1) tokenBlockStart = offset
+      }
+      offset += line.length
       const blank = inTokenBlock
       if (trimmed.startsWith(CSS_END)) inTokenBlock = false
       return blank ? line.replace(/[^\r\n]/g, " ") : line
@@ -151,10 +186,20 @@ export function findUnlayeredGlobalRules(content) {
           const selectors = header.split(",").map((selector) => selector.trim()).filter(Boolean)
           const globalSelectors = selectors.filter((selector) => GLOBAL_SELECTOR.test(selector))
           if (globalSelectors.length) {
-            rules.push({
+            const rule = {
               line: source.slice(0, preludeStart).split("\n").length,
               selector: globalSelectors.join(", "),
-            })
+              kind: "style",
+            }
+            if (declaresOnlyCustomProperties(source, index)) {
+              // Token overrides such as `:root { --bh-…: … }` belong unlayered, after the
+              // generated block. Placed before it, the generated values win.
+              if (tokenBlockStart !== -1 && preludeStart < tokenBlockStart) {
+                rules.push({ ...rule, kind: "token-override-before-block" })
+              }
+            } else {
+              rules.push(rule)
+            }
           }
         }
         // Declarations and nested rules inside a style rule are already reported with it.
@@ -176,6 +221,24 @@ export function findUnlayeredGlobalRules(content) {
   }
 
   return rules
+}
+
+// One-line explanation and fix for a rule from findUnlayeredGlobalRules.
+export function describeUnlayeredGlobalRule(rule) {
+  if (rule.kind === "token-override-before-block") {
+    return `\`${rule.selector}\` token override sits before the Banhaten token block, so the generated values win; move it below the block's end marker`
+  }
+  return `unlayered \`${rule.selector}\` rule overrides Banhaten base styles; move it into \`@layer base\` or remove it`
+}
+
+// True when the block opening at `openIndex` holds only custom property declarations.
+function declaresOnlyCustomProperties(source, openIndex) {
+  const close = source.indexOf("}", openIndex + 1)
+  if (close === -1) return false
+  const body = source.slice(openIndex + 1, close)
+  if (body.includes("{")) return false
+  const declarations = body.split(";").map((part) => part.trim()).filter(Boolean)
+  return declarations.length > 0 && declarations.every((part) => part.startsWith("--"))
 }
 
 function splitLinesPreservingEndings(content) {

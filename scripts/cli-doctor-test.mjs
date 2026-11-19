@@ -110,6 +110,31 @@ try {
   assert.equal(unlayered.file, "src/app/globals.css")
   assert.match(unlayered.message, /`body`/)
 
+  // Token overrides belong unlayered after the generated block: no warning there, but one
+  // with its own code when they sit before the block and lose to it.
+  const overrideCss = await fs.readFile(cssPath, "utf8")
+  await fs.writeFile(cssPath, `${overrideCss}\n:root {\n  --bh-button-lg-height: 44px;\n}\n`, "utf8")
+  const overrideReport = JSON.parse((await runCliFrom(tempRoot, "doctor", "--json")).stdout)
+  assert.ok(
+    !overrideReport.diagnostics.some(
+      (item) => /`:root`/.test(item.message || "")
+    ),
+    "doctor must not flag token overrides after the token block"
+  )
+  const blockStart = overrideCss.indexOf("/* Banhaten design system tokens:")
+  await fs.writeFile(
+    cssPath,
+    `${overrideCss.slice(0, blockStart)}:root {\n  --bh-button-lg-height: 44px;\n}\n${overrideCss.slice(blockStart)}`,
+    "utf8"
+  )
+  const misplacedReport = JSON.parse((await runCliFrom(tempRoot, "doctor", "--json")).stdout)
+  const misplaced = misplacedReport.diagnostics.find(
+    (item) => item.code === "token-override-before-block"
+  )
+  assert.ok(misplaced, "doctor must report token overrides placed before the token block")
+  assert.match(misplaced.recommendation, /End Banhaten design system tokens/)
+  await fs.writeFile(cssPath, overrideCss, "utf8")
+
   // init adopts an untouched create-vite starter stylesheet by dropping its unlayered rules,
   // and keeps (but warns about) a project's own global rules.
   const starterRoot = path.join(tempRoot, "starter")
