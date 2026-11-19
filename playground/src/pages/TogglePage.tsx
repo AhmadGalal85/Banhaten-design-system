@@ -1,6 +1,7 @@
 import * as React from "react"
 
 import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
+import { Button } from "@/components/ui/button"
 import { Toggle, ToggleField } from "@/components/ui/toggle"
 import { type Direction } from "./shared/inspector"
 import {
@@ -19,67 +20,35 @@ export function ToggleBase() {
   return <Toggle aria-label="Train delay alerts" />
 }`
 
-const statesCode = `<div className="flex flex-wrap items-center gap-4">
-  <Toggle aria-label="Inactive toggle" />
-  <Toggle aria-label="Active toggle" defaultChecked />
-  <Toggle aria-label="Icon toggle" defaultChecked showIcon />
+const defaultSelectedCode = `<Toggle aria-label="Train delay alerts" defaultChecked />`
+
+const disabledCode = `<div className="flex flex-wrap items-center gap-4">
   <Toggle aria-label="Disabled toggle" disabled />
   <Toggle aria-label="Disabled active toggle" defaultChecked disabled />
 </div>`
 
 const sizesCode = `<div className="flex flex-wrap items-center gap-4">
-  <Toggle size="sm" aria-label="Small toggle" />
-  <Toggle aria-label="Medium toggle" />
-  <Toggle size="sm" showIcon defaultChecked aria-label="Small icon toggle" />
-  <Toggle showIcon defaultChecked aria-label="Medium icon toggle" />
+  <Toggle size="sm" aria-label="Small toggle" defaultChecked />
+  <Toggle size="md" aria-label="Medium toggle" defaultChecked />
 </div>`
 
-const fieldsCode = `<div className="grid gap-4 sm:grid-cols-2">
-  <ToggleField
-    label="Train delay alerts"
-    description="Get a text when your train to Ramses is late."
-  />
-  <ToggleField controlPosition="end" className="w-56" label="Platform changes" />
+const iconCode = `<div className="flex flex-wrap items-center gap-4">
+  <Toggle aria-label="Icon toggle off" showIcon />
+  <Toggle aria-label="Icon toggle on" defaultChecked showIcon />
 </div>`
 
-const fieldStatesCode = `<div className="grid gap-4 sm:grid-cols-2">
-  <ToggleField disabled label="Weekly summary" description="Every Sunday at 9:00." />
-  <ToggleField
-    defaultChecked
-    disabled
-    label="Train delay alerts"
-    description="Get a text when your train to Ramses is late."
-  />
-  <ToggleField defaultChecked showIcon size="sm" label="Dark mode" />
-</div>`
+const labelCode = `<ToggleField label="Train delay alerts" />`
 
-const controlledCode = `import * as React from "react"
+const descriptionCode = `<ToggleField
+  label="Train delay alerts"
+  description="Get a text when your train is late."
+/>`
 
-import { Toggle } from "@/components/ui/toggle"
-
-export function ControlledToggle() {
-  const [enabled, setEnabled] = React.useState(true)
-
-  return (
-    <div className="flex flex-wrap items-center gap-3">
-      <Toggle
-        aria-label="Train delay alerts"
-        checked={enabled}
-        onCheckedChange={setEnabled}
-        showIcon
-      />
-      <span className="text-sm text-muted-foreground">
-        {enabled ? "Delay alerts on" : "Delay alerts off"}
-      </span>
-    </div>
-  )
-}`
-
-const settingsCode = `<div className="grid w-full max-w-md gap-4 rounded-lg border border-border bg-background p-4">
+const controlPositionCode = `<div className="grid w-full max-w-md gap-4">
   <ToggleField
     controlPosition="end"
     defaultChecked
-    description="Get a text when your train to Ramses is late."
+    description="Get a text when your train is late."
     label="Train delay alerts"
   />
   <ToggleField
@@ -87,13 +56,56 @@ const settingsCode = `<div className="grid w-full max-w-md gap-4 rounded-lg bord
     description="Alert me when my platform changes."
     label="Platform changes"
   />
+</div>`
+
+const fieldDisabledCode = `<div className="grid w-full max-w-md gap-4">
+  <ToggleField disabled label="Weekly summary" description="Every Sunday at 9:00." />
   <ToggleField
-    controlPosition="end"
+    defaultChecked
     disabled
-    description="Starts after your first trip."
-    label="Weekly summary"
+    label="Train delay alerts"
+    description="Get a text when your train is late."
   />
 </div>`
+
+const controlledCode = `const [enabled, setEnabled] = React.useState(true)
+
+return (
+  <div className="flex flex-wrap items-center gap-3">
+    <Toggle
+      aria-label="Train delay alerts"
+      checked={enabled}
+      onCheckedChange={setEnabled}
+    />
+    <span className="text-sm text-muted-foreground">
+      {enabled ? "Delay alerts on" : "Delay alerts off"}
+    </span>
+  </div>
+)`
+
+const formCode = `const [saved, setSaved] = React.useState<string[] | null>(null)
+
+return (
+  <form
+    className="grid gap-4"
+    onSubmit={(event) => {
+      event.preventDefault()
+      const data = new FormData(event.currentTarget)
+      setSaved(data.getAll("alerts").map(String))
+    }}
+  >
+    <ToggleField defaultChecked label="Train delay alerts" name="alerts" value="delays" />
+    <ToggleField label="Platform changes" name="alerts" value="platform" />
+    <div className="flex flex-wrap items-center gap-3">
+      <Button size="sm" type="submit">Save alerts</Button>
+      {saved && (
+        <p className="text-sm text-[var(--bh-content-subtle)]" role="status">
+          Alerts: {saved.length > 0 ? saved.join(", ") : "none"}
+        </p>
+      )}
+    </div>
+  </form>
+)`
 
 const statesMatrixCode = `function ToggleStatePreview({ checked, showIcon, size, state }) {
   return (
@@ -120,7 +132,7 @@ function getToggleStateClassName(state) {
   return undefined
 }
 
-<div className="grid min-w-[760px] grid-cols-[8rem_7rem_repeat(4,minmax(7rem,1fr))] gap-px bg-border text-sm">
+<div className="grid grid-cols-[7rem_4.5rem_repeat(4,minmax(0,1fr))] gap-px bg-border text-sm">
   {/* Header cells: Size, Active, then one column per state. */}
   {toggleSizes.flatMap((size) =>
     [false, true].flatMap((checked) =>
@@ -146,7 +158,7 @@ const rtlCode = `<div dir="rtl" className="grid gap-4">
     <ToggleField
       defaultChecked
       label="تنبيهات تأخير القطار"
-      description="استلم رسالة عند تأخر قطارك إلى رمسيس."
+      description="استلم رسالة عند تأخر قطارك."
     />
     <ToggleField className="w-56" controlPosition="end" label="تغيير الرصيف" />
   </div>
@@ -163,7 +175,7 @@ export function TogglePage({
     <ComponentDocPage
       componentId="toggle"
       title="Toggle"
-      description="Radix-backed switch toggle with Figma-matched sm/md geometry, active and disabled states, optional handle icons, labeled leading/trailing compositions, RTL behavior, and token-only styling."
+      description="A switch that turns a setting on or off right away."
       tokens={tokens}
       base={{
         children: <Toggle aria-label="Train delay alerts" />,
@@ -223,12 +235,37 @@ function ToggleControlledExample() {
         aria-label="Train delay alerts"
         checked={enabled}
         onCheckedChange={setEnabled}
-        showIcon
       />
       <span className="text-sm text-muted-foreground">
         {enabled ? "Delay alerts on" : "Delay alerts off"}
       </span>
     </div>
+  )
+}
+
+function ToggleFormExample() {
+  const [saved, setSaved] = React.useState<string[] | null>(null)
+
+  return (
+    <form
+      className="grid gap-4"
+      onSubmit={(event) => {
+        event.preventDefault()
+        const data = new FormData(event.currentTarget)
+        setSaved(data.getAll("alerts").map(String))
+      }}
+    >
+      <ToggleField defaultChecked label="Train delay alerts" name="alerts" value="delays" />
+      <ToggleField label="Platform changes" name="alerts" value="platform" />
+      <div className="flex flex-wrap items-center gap-3">
+        <Button size="sm" type="submit">Save alerts</Button>
+        {saved && (
+          <p className="text-sm text-[var(--bh-content-subtle)]" role="status">
+            Alerts: {saved.length > 0 ? saved.join(", ") : "none"}
+          </p>
+        )}
+      </div>
+    </form>
   )
 }
 
@@ -269,16 +306,17 @@ function getToggleStateClassName(state: ToggleState) {
 
 const toggleAlternatives: DocAlternative[] = [
   {
+    id: "default-selected",
+    title: "Default selected",
+    code: defaultSelectedCode,
+    children: <Toggle aria-label="Train delay alerts" defaultChecked />,
+  },
+  {
     id: "states",
-    title: "States",
-    description:
-      "Inactive, active, icon handle, and both disabled states. Disabled keeps the switch geometry and swaps only the tokenized colors.",
-    code: statesCode,
+    title: "Disabled",
+    code: disabledCode,
     children: (
       <div className="flex flex-wrap items-center gap-4">
-        <Toggle aria-label="Inactive toggle" />
-        <Toggle aria-label="Active toggle" defaultChecked />
-        <Toggle aria-label="Icon toggle" defaultChecked showIcon />
         <Toggle aria-label="Disabled toggle" disabled />
         <Toggle aria-label="Disabled active toggle" defaultChecked disabled />
       </div>
@@ -286,39 +324,58 @@ const toggleAlternatives: DocAlternative[] = [
   },
   {
     id: "sizes",
-    title: "Sizes and icons",
-    description:
-      "The Figma switch matrix covers sm and md primitives, with optional check and close glyphs inside the handle.",
+    title: "Sizes",
     code: sizesCode,
     children: (
       <div className="flex flex-wrap items-center gap-4">
-        <Toggle size="sm" aria-label="Small toggle" />
-        <Toggle aria-label="Medium toggle" />
-        <Toggle
-          size="sm"
-          showIcon
-          defaultChecked
-          aria-label="Small icon toggle"
-        />
-        <Toggle showIcon defaultChecked aria-label="Medium icon toggle" />
+        <Toggle size="sm" aria-label="Small toggle" defaultChecked />
+        <Toggle size="md" aria-label="Medium toggle" defaultChecked />
+      </div>
+    ),
+  },
+  {
+    id: "icon",
+    title: "With icon",
+    code: iconCode,
+    children: (
+      <div className="flex flex-wrap items-center gap-4">
+        <Toggle aria-label="Icon toggle off" showIcon />
+        <Toggle aria-label="Icon toggle on" defaultChecked showIcon />
       </div>
     ),
   },
   {
     id: "fields",
-    title: "Labeled rows",
-    description:
-      "ToggleField mirrors the Figma leading and trailing label compositions and wires the label, description, and control together.",
-    code: fieldsCode,
+    title: "With label",
+    code: labelCode,
+    children: <ToggleField label="Train delay alerts" />,
+  },
+  {
+    id: "description",
+    title: "With description",
+    code: descriptionCode,
     children: (
-      <div className="grid gap-4 sm:grid-cols-2">
+      <ToggleField
+        label="Train delay alerts"
+        description="Get a text when your train is late."
+      />
+    ),
+  },
+  {
+    id: "settings",
+    title: "Switch at the end",
+    code: controlPositionCode,
+    children: (
+      <div className="grid w-full max-w-md gap-4">
         <ToggleField
+          controlPosition="end"
+          defaultChecked
+          description="Get a text when your train is late."
           label="Train delay alerts"
-          description="Get a text when your train to Ramses is late."
         />
         <ToggleField
           controlPosition="end"
-          className="w-56"
+          description="Alert me when my platform changes."
           label="Platform changes"
         />
       </div>
@@ -326,12 +383,10 @@ const toggleAlternatives: DocAlternative[] = [
   },
   {
     id: "field-states",
-    title: "Field states",
-    description:
-      "Disabled fields dim the label and description with content tokens; size and showIcon pass straight through to the nested switch.",
-    code: fieldStatesCode,
+    title: "Field disabled",
+    code: fieldDisabledCode,
     children: (
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid w-full max-w-md gap-4">
         <ToggleField
           disabled
           label="Weekly summary"
@@ -341,57 +396,55 @@ const toggleAlternatives: DocAlternative[] = [
           defaultChecked
           disabled
           label="Train delay alerts"
-          description="Get a text when your train to Ramses is late."
+          description="Get a text when your train is late."
         />
-        <ToggleField defaultChecked showIcon size="sm" label="Dark mode" />
       </div>
     ),
   },
   {
     id: "controlled",
     title: "Controlled",
-    description:
-      "Pair checked with onCheckedChange when the switch state lives in application state.",
     code: controlledCode,
     children: <ToggleControlledExample />,
   },
   {
-    id: "settings",
-    title: "Settings composition",
-    description:
-      "Trailing control rows keep the label first and the switch on the inline end, the usual layout for a settings list.",
-    code: settingsCode,
+    id: "form",
+    title: "Form integration",
+    code: formCode,
+    children: <ToggleFormExample />,
+  },
+  {
+    id: "rtl",
+    title: "Right to left",
+    code: rtlCode,
     children: (
-      <div className="grid w-full max-w-md gap-4 rounded-lg border border-border bg-background p-4">
-        <ToggleField
-          controlPosition="end"
-          defaultChecked
-          description="Get a text when your train to Ramses is late."
-          label="Train delay alerts"
-        />
-        <ToggleField
-          controlPosition="end"
-          description="Alert me when my platform changes."
-          label="Platform changes"
-        />
-        <ToggleField
-          controlPosition="end"
-          disabled
-          description="Starts after your first trip."
-          label="Weekly summary"
-        />
+      <div dir="rtl" className="grid gap-4">
+        <div className="flex flex-wrap items-center gap-4">
+          <Toggle aria-label="مفعل" defaultChecked showIcon />
+          <Toggle aria-label="غير مفعل" />
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <ToggleField
+            defaultChecked
+            label={"تنبيهات تأخير القطار"}
+            description={"استلم رسالة عند تأخر قطارك."}
+          />
+          <ToggleField
+            className="w-56"
+            controlPosition="end"
+            label={"تغيير الرصيف"}
+          />
+        </div>
       </div>
     ),
   },
   {
     id: "state-matrix",
     title: "State matrix",
-    description:
-      "Every size and checked value across the default, hover, focused, and disabled states, using the Figma switch token set.",
     code: statesMatrixCode,
     children: (
-      <div className="min-w-0 overflow-x-auto rounded-md border border-border">
-        <div className="grid min-w-[760px] grid-cols-[8rem_7rem_repeat(4,minmax(7rem,1fr))] gap-px bg-border text-sm">
+      <div className="w-full min-w-0 overflow-x-auto rounded-md border border-border">
+        <div className="grid grid-cols-[7rem_4.5rem_repeat(4,minmax(0,1fr))] gap-px bg-border text-sm">
           <div className="bg-card px-3 py-2 font-medium">Size</div>
           <div className="bg-card px-3 py-2 font-medium">Active</div>
           {toggleStates.map((state) => (
@@ -427,33 +480,6 @@ const toggleAlternatives: DocAlternative[] = [
               </React.Fragment>
             ))
           )}
-        </div>
-      </div>
-    ),
-  },
-  {
-    id: "rtl",
-    title: "RTL",
-    description:
-      "Arabic content uses logical order and a mirrored handle transform, so the same component works in both directions with no per-locale overrides.",
-    code: rtlCode,
-    children: (
-      <div dir="rtl" className="grid gap-4">
-        <div className="flex flex-wrap items-center gap-4">
-          <Toggle aria-label="مفعل" defaultChecked showIcon />
-          <Toggle aria-label="غير مفعل" />
-        </div>
-        <div className="grid gap-4 sm:grid-cols-2">
-          <ToggleField
-            defaultChecked
-            label={"تنبيهات تأخير القطار"}
-            description={"استلم رسالة عند تأخر قطارك إلى رمسيس."}
-          />
-          <ToggleField
-            className="w-56"
-            controlPosition="end"
-            label={"تغيير الرصيف"}
-          />
         </div>
       </div>
     ),
