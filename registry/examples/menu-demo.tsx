@@ -83,8 +83,8 @@ export function MenuDemo() {
                 </MenuItemIcon>
               </MenuSubTrigger>
               <MenuSubContent aria-label="Move destination menu">
-                <MenuItem>Nile Shipping</MenuItem>
-                <MenuItem>Atrib Clinics</MenuItem>
+                <MenuItem>Design</MenuItem>
+                <MenuItem>Marketing</MenuItem>
                 <MenuItem>Archive</MenuItem>
               </MenuSubContent>
             </MenuSub>
