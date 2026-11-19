@@ -15,7 +15,7 @@ export function ResizableDemo() {
       </ResizablePanel>
       <ResizableHandle withHandle />
       <ResizablePanel defaultSize={65}>
-        <div className="flex size-full items-center justify-center text-sm">Atrib Clinics app</div>
+        <div className="flex size-full items-center justify-center text-sm">Clinic booking app</div>
       </ResizablePanel>
     </ResizablePanelGroup>
   )
