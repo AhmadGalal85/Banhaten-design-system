@@ -12,7 +12,7 @@ import { Case, Log, useLog } from "./lab-kit"
 const questions = [
   { id: "auth", options: ["Their team lead", "Laila only", "Both of them"], prompt: "Who should approve leave requests?" },
   { id: "secrets", options: ["Right after approval", "Every Thursday at 5 PM", "At month end"], prompt: "When should payroll get the days?" },
-  { id: "flag", options: ["Yes, Atrib Labs first", "No, every team"], prompt: "Try it with one team first?" },
+  { id: "flag", options: ["Yes, start with Sales", "No, every team"], prompt: "Try it with one team first?" },
 ]
 
 const plan = [
@@ -90,7 +90,7 @@ export function ApprovalCases() {
             onExpand={() => log("onExpand")}
             onViewPlan={() => log("plan onViewPlan")}
             plan={plan}
-            planSummary={"Let the Atrib Labs team request Eid leave in Banhaten.\nIncludes a manager approval step."}
+            planSummary={"Let staff request Eid leave online.\nIncludes a manager approval step."}
             planTitle="Eid leave requests"
           />
         </div>

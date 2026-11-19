@@ -6,14 +6,14 @@ import { ThinkingReasoning } from "@/components/ui/thinking-reasoning"
 import { Case, Log, useLog } from "./lab-kit"
 
 const reasoning = [
-  "Reading the October invoice from Nile Shipping, then matching each line to the purchase order Naguib signed.",
-  "The invoice bills 14 pallets from Banha to Alexandria, but the delivery notes show that only 12 arrived.",
-  "Checking the fuel surcharge against the contract rate and confirming the EGP 1,850 handling fee was agreed.",
-  "Planning to flag the two missing pallets and to ask Nile Shipping for a corrected invoice before Thursday.",
-  "Scanning the September and August invoices to see whether the same pallet count error happened before.",
-  "Drafting a short reply to Naguib with the totals and the EGP 4,200 difference.",
-  "Double-checking the pallet rate on the reply matches the signed purchase order.",
-  "Confirming the reply copies the Nile Shipping billing desk in Banha.",
+  "Reading the October invoice and the signed purchase order.",
+  "The invoice bills 14 boxes, but only 12 were delivered.",
+  "The EGP 1,850 delivery fee matches the contract.",
+  "I'll flag the two missing boxes and ask for a corrected invoice.",
+  "Checking earlier invoices for the same mistake.",
+  "Drafting a short reply to Naguib with the totals.",
+  "Checking the totals in the reply match the order.",
+  "Copying the billing team on the reply.",
 ]
 
 export function ReasoningCases() {
@@ -118,9 +118,9 @@ export function ReasoningCases() {
           }}
           status={status}
           steps={[
-            "قراءة فاتورة النيل للشحن لشهر أكتوبر ومطابقتها مع أمر الشراء.",
-            "تحتسب الفاتورة 14 منصة، لكن إيصالات التسليم تُظهر وصول 12 منصة فقط.",
-            "التخطيط لطلب فاتورة مصححة من النيل للشحن قبل يوم الخميس.",
+            "أقرأ فاتورة أكتوبر وأمر الشراء الموقّع.",
+            "تحتسب الفاتورة 14 صندوقًا، لكن وصل 12 فقط.",
+            "سأشير إلى الصندوقين الناقصين وأطلب فاتورة مصححة.",
           ].slice(0, Math.min(3, count))}
         />
       </Case>

@@ -25,7 +25,7 @@ export function ThinkingCases() {
           <p className="m-0 text-sm">
             Searching the workspace for{" "}
             <ShimmerText animated={!done} tone="default">
-              nile-shipping-oct.pdf
+              invoice-october.pdf
             </ShimmerText>
           </p>
           <div>

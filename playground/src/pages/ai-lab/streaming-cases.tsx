@@ -28,7 +28,7 @@ function Typed({
 }
 
 const streamText =
-  "The survey covers three Banha University courses: design, statistics and English. I will start with design, summarize statistics next, and finish with English so each summary is easy to share."
+  "The survey covers three courses: design, statistics and English. I'll start with design, then statistics, and finish with English. Each summary will be short and easy to share."
 
 /** Words delivered one at a time, the way a transport streams tokens. */
 function useWordStream(text: string) {
@@ -142,7 +142,7 @@ export function StreamingCases() {
       >
         <Typed
           key={run}
-          text="يشمل الاستبيان ثلاث مواد في جامعة بنها. سأبدأ بالتصميم، ثم ألخص الإحصاء، وأنهي بالإنجليزية."
+          text="يشمل الاستبيان ثلاث مواد: التصميم والإحصاء والإنجليزية. سأبدأ بالتصميم، ثم الإحصاء، وأنهي بالإنجليزية."
         />
       </Case>
 

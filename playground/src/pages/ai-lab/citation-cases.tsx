@@ -7,10 +7,10 @@ import {
 import { Case } from "./lab-kit"
 
 const sources = [
-  { host: "banhaten.com", label: "Banha–Ramses winter timetable", url: "https://banhaten.com/banha/winter-timetable" },
+  { host: "banhaten.com", label: "Winter train timetable", url: "https://banhaten.com/banha/winter-timetable" },
   {
     host: "banhaten.com",
-    label: "Banha station rider survey, 2026, with a very long title that should truncate gracefully in the list",
+    label: "Station rider survey, 2026, with a very long title that should truncate gracefully in the list",
     url: "https://banhaten.com/banha/rider-survey-2026",
   },
 ]

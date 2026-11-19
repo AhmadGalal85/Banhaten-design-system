@@ -13,14 +13,14 @@ import {
 import { Case, Log, useLog } from "./lab-kit"
 
 const taskLabels = [
-  "Book the bus to Al-Qanater",
+  "Book the bus for the trip",
   "Confirm the team headcount",
-  "Order fesikh and colored eggs",
+  "Order lunch for everyone",
   "Collect EGP 350 per person",
   "Share the pickup point",
   "Pack mats and umbrellas",
-  "Leave Banha at 8:00",
-  "Lunch by the Nile",
+  "Leave at 8:00",
+  "Lunch by the river",
   "Share the group photo",
   "Head home",
   "Rest",
