@@ -12,6 +12,41 @@ import {
   type CarouselApi,
 } from "@/components/ui/carousel"
 
+const nature01 = new URL("../assets/images/nature-01.jpg", import.meta.url).href
+const nature02 = new URL("../assets/images/nature-02.jpg", import.meta.url).href
+const nature03 = new URL("../assets/images/nature-03.jpg", import.meta.url).href
+const nature04 = new URL("../assets/images/nature-04.jpg", import.meta.url).href
+const nature05 = new URL("../assets/images/nature-05.jpg", import.meta.url).href
+
+const photos = [
+  { alt: "Soft light", src: nature01 },
+  { alt: "Pink bloom", src: nature02 },
+  { alt: "After the rain", src: nature03 },
+  { alt: "Blossom on a branch", src: nature04 },
+  { alt: "Hibiscus flowers", src: nature05 },
+]
+
+const arabicPhotos = [
+  { alt: "ضوء ناعم", src: nature01 },
+  { alt: "زهرة وردية", src: nature02 },
+  { alt: "بعد المطر", src: nature03 },
+]
+
+const photosCode = (count: number) => `const photos = [
+${[
+  `  { alt: "Soft light", src: "/assets/images/nature-01.jpg" },`,
+  `  { alt: "Pink bloom", src: "/assets/images/nature-02.jpg" },`,
+  `  { alt: "After the rain", src: "/assets/images/nature-03.jpg" },`,
+  `  { alt: "Blossom on a branch", src: "/assets/images/nature-04.jpg" },`,
+  `  { alt: "Hibiscus flowers", src: "/assets/images/nature-05.jpg" },`,
+]
+  .slice(0, count)
+  .join("\n")}
+]`
+
+const slideClassName =
+  "aspect-video w-full rounded-[var(--bh-radius-2xl-12)] object-cover"
+
 const baseCode = `import {
   Carousel,
   CarouselContent,
@@ -20,16 +55,20 @@ const baseCode = `import {
   CarouselPrevious,
 } from "@/components/ui/carousel"
 
+${photosCode(3)}
+
 export function CarouselBase() {
   return (
     <div className="px-12">
       <Carousel className="w-full max-w-sm">
         <CarouselContent>
-          {[1, 2, 3].map((slide) => (
-            <CarouselItem key={slide}>
-              <div className="flex aspect-video items-center justify-center rounded-xl bg-[var(--bh-bg-neutral-subtle)] text-lg font-semibold">
-                {slide}
-              </div>
+          {photos.map((photo) => (
+            <CarouselItem key={photo.src}>
+              <img
+                alt={photo.alt}
+                className="${slideClassName}"
+                src={photo.src}
+              />
             </CarouselItem>
           ))}
         </CarouselContent>
@@ -40,14 +79,18 @@ export function CarouselBase() {
   )
 }`
 
-const multipleCode = `<div className="px-12">
+const multipleCode = `${photosCode(5)}
+
+<div className="px-12">
   <Carousel className="w-full max-w-md" opts={{ align: "start" }}>
     <CarouselContent>
-      {[1, 2, 3, 4, 5].map((slide) => (
-        <CarouselItem key={slide} className="basis-1/2 lg:basis-1/3">
-          <div className="flex aspect-square items-center justify-center rounded-xl bg-[var(--bh-bg-neutral-subtle)] text-lg font-semibold">
-            {slide}
-          </div>
+      {photos.map((photo) => (
+        <CarouselItem key={photo.src} className="basis-1/2 lg:basis-1/3">
+          <img
+            alt={photo.alt}
+            className="aspect-square w-full rounded-[var(--bh-radius-2xl-12)] object-cover"
+            src={photo.src}
+          />
         </CarouselItem>
       ))}
     </CarouselContent>
@@ -56,14 +99,18 @@ const multipleCode = `<div className="px-12">
   </Carousel>
 </div>`
 
-const verticalCode = `<div className="py-12">
+const verticalCode = `${photosCode(3)}
+
+<div className="py-12">
   <Carousel className="w-full max-w-xs" orientation="vertical">
     <CarouselContent className="h-56">
-      {[1, 2, 3].map((slide) => (
-        <CarouselItem key={slide}>
-          <div className="flex h-full items-center justify-center rounded-xl bg-[var(--bh-bg-neutral-subtle)] text-lg font-semibold">
-            {slide}
-          </div>
+      {photos.map((photo) => (
+        <CarouselItem key={photo.src}>
+          <img
+            alt={photo.alt}
+            className="h-full w-full rounded-[var(--bh-radius-2xl-12)] object-cover"
+            src={photo.src}
+          />
         </CarouselItem>
       ))}
     </CarouselContent>
@@ -72,17 +119,18 @@ const verticalCode = `<div className="py-12">
   </Carousel>
 </div>`
 
-const optionsCode = `<div className="px-12">
-  <Carousel
-    className="w-full max-w-md"
-    opts={{ align: "start", loop: true, startIndex: 1 }}
-  >
+const loopCode = `${photosCode(3)}
+
+<div className="px-12">
+  <Carousel className="w-full max-w-sm" opts={{ loop: true }}>
     <CarouselContent>
-      {[1, 2, 3, 4].map((slide) => (
-        <CarouselItem key={slide} className="basis-1/2">
-          <div className="flex aspect-video items-center justify-center rounded-xl bg-[var(--bh-bg-neutral-subtle)] text-lg font-semibold">
-            {slide}
-          </div>
+      {photos.map((photo) => (
+        <CarouselItem key={photo.src}>
+          <img
+            alt={photo.alt}
+            className="${slideClassName}"
+            src={photo.src}
+          />
         </CarouselItem>
       ))}
     </CarouselContent>
@@ -91,88 +139,102 @@ const optionsCode = `<div className="px-12">
   </Carousel>
 </div>`
 
-const apiCode = `import * as React from "react"
+const startIndexCode = `${photosCode(3)}
 
-import { Button } from "@/components/ui/button"
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-  type CarouselApi,
-} from "@/components/ui/carousel"
+<div className="px-12">
+  <Carousel className="w-full max-w-sm" opts={{ startIndex: 1 }}>
+    <CarouselContent>
+      {photos.map((photo) => (
+        <CarouselItem key={photo.src}>
+          <img
+            alt={photo.alt}
+            className="${slideClassName}"
+            src={photo.src}
+          />
+        </CarouselItem>
+      ))}
+    </CarouselContent>
+    <CarouselPrevious />
+    <CarouselNext />
+  </Carousel>
+</div>`
 
-export function CarouselApiExample() {
-  const [api, setApi] = React.useState<CarouselApi>()
-  const [count, setCount] = React.useState(0)
-  const [current, setCurrent] = React.useState(0)
+const apiCode = `${photosCode(3)}
 
-  React.useEffect(() => {
-    if (!api) return
+const [api, setApi] = React.useState<CarouselApi>()
+const [count, setCount] = React.useState(0)
+const [current, setCurrent] = React.useState(0)
 
-    const sync = () => {
-      setCount(api.scrollSnapList().length)
-      setCurrent(api.selectedScrollSnap())
-    }
+React.useEffect(() => {
+  if (!api) return
 
-    sync()
-    api.on("reInit", sync)
-    api.on("select", sync)
+  const sync = () => {
+    setCount(api.scrollSnapList().length)
+    setCurrent(api.selectedScrollSnap())
+  }
 
-    return () => {
-      api.off("reInit", sync)
-      api.off("select", sync)
-    }
-  }, [api])
+  sync()
+  api.on("reInit", sync)
+  api.on("select", sync)
 
-  return (
-    <div className="grid gap-4">
-      <div className="px-12">
-        <Carousel className="w-full max-w-sm" setApi={setApi}>
-          <CarouselContent>
-            {[1, 2, 3].map((slide) => (
-              <CarouselItem key={slide}>
-                <div className="flex aspect-video items-center justify-center rounded-xl bg-[var(--bh-bg-neutral-subtle)] text-lg font-semibold">
-                  {slide}
-                </div>
-              </CarouselItem>
-            ))}
-          </CarouselContent>
-          <CarouselPrevious />
-          <CarouselNext />
-        </Carousel>
-      </div>
-      <div className="flex items-center justify-center gap-2">
-        {Array.from({ length: count }).map((_, index) => (
-          <Button
-            key={index}
-            aria-current={index === current}
-            aria-label={"Go to slide " + (index + 1)}
-            onClick={() => api?.scrollTo(index)}
-            size="icon-sm"
-            type="button"
-            variant={index === current ? "default" : "outline"}
-          >
-            {index + 1}
-          </Button>
-        ))}
-      </div>
+  return () => {
+    api.off("reInit", sync)
+    api.off("select", sync)
+  }
+}, [api])
+
+return (
+  <div className="grid gap-4">
+    <div className="px-12">
+      <Carousel className="w-full max-w-sm" setApi={setApi}>
+        <CarouselContent>
+          {photos.map((photo) => (
+            <CarouselItem key={photo.src}>
+              <img
+                alt={photo.alt}
+                className="${slideClassName}"
+                src={photo.src}
+              />
+            </CarouselItem>
+          ))}
+        </CarouselContent>
+        <CarouselPrevious />
+        <CarouselNext />
+      </Carousel>
     </div>
-  )
-}`
+    <div className="flex items-center justify-center gap-2">
+      {Array.from({ length: count }).map((_, index) => (
+        <Button
+          key={index}
+          aria-current={index === current}
+          aria-label={"Go to slide " + (index + 1)}
+          onClick={() => api?.scrollTo(index)}
+          size="icon-sm"
+          type="button"
+          variant={index === current ? "default" : "outline"}
+        >
+          {index + 1}
+        </Button>
+      ))}
+    </div>
+  </div>
+)`
 
-const messagesCode = `<div className="px-12">
+const messagesCode = `${photosCode(3)}
+
+<div className="px-12">
   <Carousel
     className="w-full max-w-sm"
     messages={{ nextSlide: "Next photo", previousSlide: "Previous photo" }}
   >
     <CarouselContent>
-      {["Banha station", "Tell Atrib", "Nile corniche"].map((slide) => (
-        <CarouselItem key={slide}>
-          <div className="flex aspect-video items-center justify-center rounded-xl bg-[var(--bh-bg-neutral-subtle)] text-lg font-semibold">
-            {slide}
-          </div>
+      {photos.map((photo) => (
+        <CarouselItem key={photo.src}>
+          <img
+            alt={photo.alt}
+            className="${slideClassName}"
+            src={photo.src}
+          />
         </CarouselItem>
       ))}
     </CarouselContent>
@@ -183,6 +245,12 @@ const messagesCode = `<div className="px-12">
 
 const rtlCode = `import { arabicCarouselMessages } from "@/components/ui/carousel"
 
+const photos = [
+  { alt: "ضوء ناعم", src: "/assets/images/nature-01.jpg" },
+  { alt: "زهرة وردية", src: "/assets/images/nature-02.jpg" },
+  { alt: "بعد المطر", src: "/assets/images/nature-03.jpg" },
+]
+
 <div className="px-12" dir="rtl">
   <Carousel
     className="w-full max-w-sm"
@@ -190,11 +258,13 @@ const rtlCode = `import { arabicCarouselMessages } from "@/components/ui/carouse
     messages={arabicCarouselMessages}
   >
     <CarouselContent>
-      {["محطة بنها", "تل أتريب", "كورنيش النيل"].map((slide) => (
-        <CarouselItem key={slide}>
-          <div className="flex aspect-video items-center justify-center rounded-xl bg-[var(--bh-bg-neutral-subtle)] text-lg font-semibold">
-            {slide}
-          </div>
+      {photos.map((photo) => (
+        <CarouselItem key={photo.src}>
+          <img
+            alt={photo.alt}
+            className="${slideClassName}"
+            src={photo.src}
+          />
         </CarouselItem>
       ))}
     </CarouselContent>
@@ -203,25 +273,39 @@ const rtlCode = `import { arabicCarouselMessages } from "@/components/ui/carouse
   </Carousel>
 </div>`
 
+function PhotoSlides({
+  className = "",
+  count = 3,
+  imageClassName = slideClassName,
+  items = photos,
+}: {
+  className?: string
+  count?: number
+  imageClassName?: string
+  items?: typeof photos
+}) {
+  return (
+    <CarouselContent>
+      {items.slice(0, count).map((photo) => (
+        <CarouselItem key={photo.src} className={className || undefined}>
+          <img alt={photo.alt} className={imageClassName} src={photo.src} />
+        </CarouselItem>
+      ))}
+    </CarouselContent>
+  )
+}
+
 export function CarouselPage() {
   return (
     <ComponentDocPage
       componentId="carousel"
       title="Carousel"
-      description="Embla-backed carousel: horizontal and vertical orientation, multi-slide viewports, Embla options and API access, localized control labels, and RTL-safe directional controls."
+      description="Shows a set of slides one at a time, with controls to move between them."
       base={{
         children: (
           <div className="px-12">
             <Carousel className="w-full max-w-sm">
-              <CarouselContent>
-                {[1, 2, 3].map((slide) => (
-                  <CarouselItem key={slide}>
-                    <div className="flex aspect-video items-center justify-center rounded-xl bg-[var(--bh-bg-neutral-subtle)] text-lg font-semibold">
-                      {slide}
-                    </div>
-                  </CarouselItem>
-                ))}
-              </CarouselContent>
+              <PhotoSlides />
               <CarouselPrevious />
               <CarouselNext />
             </Carousel>
@@ -239,22 +323,16 @@ export function CarouselPage() {
 const carouselAlternatives: DocAlternative[] = [
   {
     id: "multiple",
-    title: "Multiple slides per view",
-    description:
-      "`basis` utilities on CarouselItem set how many slides share the viewport; the gutter between slides stays on the --bh-space-3xl-16 token.",
+    title: "Multiple slides",
     code: multipleCode,
     children: (
       <div className="px-12">
         <Carousel className="w-full max-w-md" opts={{ align: "start" }}>
-          <CarouselContent>
-            {[1, 2, 3, 4, 5].map((slide) => (
-              <CarouselItem key={slide} className="basis-1/2 lg:basis-1/3">
-                <div className="flex aspect-square items-center justify-center rounded-xl bg-[var(--bh-bg-neutral-subtle)] text-lg font-semibold">
-                  {slide}
-                </div>
-              </CarouselItem>
-            ))}
-          </CarouselContent>
+          <PhotoSlides
+            className="basis-1/2 lg:basis-1/3"
+            count={5}
+            imageClassName="aspect-square w-full rounded-[var(--bh-radius-2xl-12)] object-cover"
+          />
           <CarouselPrevious />
           <CarouselNext />
         </Carousel>
@@ -263,19 +341,19 @@ const carouselAlternatives: DocAlternative[] = [
   },
   {
     id: "vertical",
-    title: "Vertical orientation",
-    description:
-      "`orientation=\"vertical\"` switches the Embla axis, stacks the items, and rotates the controls above and below the viewport.",
+    title: "Vertical",
     code: verticalCode,
     children: (
       <div className="py-12">
         <Carousel className="w-full max-w-xs" orientation="vertical">
           <CarouselContent className="h-56">
-            {[1, 2, 3].map((slide) => (
-              <CarouselItem key={slide}>
-                <div className="flex h-full items-center justify-center rounded-xl bg-[var(--bh-bg-neutral-subtle)] text-lg font-semibold">
-                  {slide}
-                </div>
+            {photos.slice(0, 3).map((photo) => (
+              <CarouselItem key={photo.src}>
+                <img
+                  alt={photo.alt}
+                  className="h-full w-full rounded-[var(--bh-radius-2xl-12)] object-cover"
+                  src={photo.src}
+                />
               </CarouselItem>
             ))}
           </CarouselContent>
@@ -286,26 +364,27 @@ const carouselAlternatives: DocAlternative[] = [
     ),
   },
   {
-    id: "options",
-    title: "Embla options",
-    description:
-      "`opts` is forwarded straight to Embla — here alignment, looping, and a non-zero start index, which is why both controls are enabled from the first paint.",
-    code: optionsCode,
+    id: "loop",
+    title: "Loop",
+    code: loopCode,
     children: (
       <div className="px-12">
-        <Carousel
-          className="w-full max-w-md"
-          opts={{ align: "start", loop: true, startIndex: 1 }}
-        >
-          <CarouselContent>
-            {[1, 2, 3, 4].map((slide) => (
-              <CarouselItem key={slide} className="basis-1/2">
-                <div className="flex aspect-video items-center justify-center rounded-xl bg-[var(--bh-bg-neutral-subtle)] text-lg font-semibold">
-                  {slide}
-                </div>
-              </CarouselItem>
-            ))}
-          </CarouselContent>
+        <Carousel className="w-full max-w-sm" opts={{ loop: true }}>
+          <PhotoSlides />
+          <CarouselPrevious />
+          <CarouselNext />
+        </Carousel>
+      </div>
+    ),
+  },
+  {
+    id: "start-index",
+    title: "Start index",
+    code: startIndexCode,
+    children: (
+      <div className="px-12">
+        <Carousel className="w-full max-w-sm" opts={{ startIndex: 1 }}>
+          <PhotoSlides />
           <CarouselPrevious />
           <CarouselNext />
         </Carousel>
@@ -314,17 +393,13 @@ const carouselAlternatives: DocAlternative[] = [
   },
   {
     id: "api",
-    title: "Embla API",
-    description:
-      "`setApi` hands back the Embla instance so external controls can read the snap list and scroll to a slide.",
+    title: "With API",
     code: apiCode,
     children: <CarouselApiExample />,
   },
   {
     id: "messages",
-    title: "Localized control labels",
-    description:
-      "Direction never selects language: pass `messages` (or a direct aria-label) to name the previous and next controls for your copy deck.",
+    title: "Custom control labels",
     code: messagesCode,
     children: (
       <div className="px-12">
@@ -332,15 +407,7 @@ const carouselAlternatives: DocAlternative[] = [
           className="w-full max-w-sm"
           messages={{ nextSlide: "Next photo", previousSlide: "Previous photo" }}
         >
-          <CarouselContent>
-            {["Banha station", "Tell Atrib", "Nile corniche"].map((slide) => (
-              <CarouselItem key={slide}>
-                <div className="flex aspect-video items-center justify-center rounded-xl bg-[var(--bh-bg-neutral-subtle)] text-lg font-semibold">
-                  {slide}
-                </div>
-              </CarouselItem>
-            ))}
-          </CarouselContent>
+          <PhotoSlides />
           <CarouselPrevious />
           <CarouselNext />
         </Carousel>
@@ -349,9 +416,7 @@ const carouselAlternatives: DocAlternative[] = [
   },
   {
     id: "rtl",
-    title: "RTL",
-    description:
-      "Arabic content with `dir=\"rtl\"`: Embla scrolls right to left, the controls swap sides, the arrow icons flip, and `arabicCarouselMessages` localizes their labels.",
+    title: "Right to left",
     code: rtlCode,
     children: (
       <div className="px-12" dir="rtl">
@@ -360,17 +425,7 @@ const carouselAlternatives: DocAlternative[] = [
           dir="rtl"
           messages={arabicCarouselMessages}
         >
-          <CarouselContent>
-            {["محطة بنها", "تل أتريب", "كورنيش النيل"].map(
-              (slide) => (
-                <CarouselItem key={slide}>
-                  <div className="flex aspect-video items-center justify-center rounded-xl bg-[var(--bh-bg-neutral-subtle)] text-lg font-semibold">
-                    {slide}
-                  </div>
-                </CarouselItem>
-              )
-            )}
-          </CarouselContent>
+          <PhotoSlides items={arabicPhotos} />
           <CarouselPrevious />
           <CarouselNext />
         </Carousel>
@@ -406,15 +461,7 @@ function CarouselApiExample() {
     <div className="grid gap-4">
       <div className="px-12">
         <Carousel className="w-full max-w-sm" setApi={setApi}>
-          <CarouselContent>
-            {[1, 2, 3].map((slide) => (
-              <CarouselItem key={slide}>
-                <div className="flex aspect-video items-center justify-center rounded-xl bg-[var(--bh-bg-neutral-subtle)] text-lg font-semibold">
-                  {slide}
-                </div>
-              </CarouselItem>
-            ))}
-          </CarouselContent>
+          <PhotoSlides />
           <CarouselPrevious />
           <CarouselNext />
         </Carousel>
