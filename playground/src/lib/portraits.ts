@@ -54,3 +54,14 @@ export function castMember(name: string): CastMember | undefined {
 export function castPortrait(name: string, fallbackIndex = 0) {
   return castMember(name)?.portrait ?? portrait(fallbackIndex)
 }
+
+// The shipped path of a name's portrait, for code samples. The package ships the
+// portraits as assets/avatars/avatar-01.jpg to avatar-10.jpg, served from /avatars.
+export function castPortraitPath(name: string, fallbackIndex = 0) {
+  const member = castMember(name)
+  const count = portraits.length
+  const index = member
+    ? cast.indexOf(member)
+    : ((fallbackIndex % count) + count) % count
+  return `/avatars/avatar-${String(index + 1).padStart(2, "0")}.jpg`
+}
