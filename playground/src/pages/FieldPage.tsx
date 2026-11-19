@@ -35,74 +35,52 @@ export function FieldBase() {
   )
 }`
 
-const orientationsCode = `<div className="grid w-full max-w-xl gap-6">
-  <Field orientation="vertical">
-    <FieldLabel>Workspace name</FieldLabel>
-    <FieldControl>
-      <Input placeholder="Atrib Labs" />
-    </FieldControl>
-    <FieldDescription>Stacked label, control, then description.</FieldDescription>
-  </Field>
+const horizontalCode = `<Field className="w-full max-w-xl" orientation="horizontal">
+  <FieldLabel>Workspace name</FieldLabel>
+  <FieldControl>
+    <Input placeholder="Atrib Labs" />
+  </FieldControl>
+  <FieldDescription>Shown on invoices and emails.</FieldDescription>
+</Field>`
 
-  <Field orientation="horizontal">
-    <FieldLabel>Workspace name</FieldLabel>
-    <FieldControl>
-      <Input placeholder="Atrib Labs" />
-    </FieldControl>
-    <FieldDescription>Label column stays fixed at 288px.</FieldDescription>
-  </Field>
+const responsiveCode = `<Field className="w-full max-w-xl" orientation="responsive">
+  <FieldLabel>Workspace name</FieldLabel>
+  <FieldControl>
+    <Input placeholder="Atrib Labs" />
+  </FieldControl>
+  <FieldDescription>Shown on invoices and emails.</FieldDescription>
+</Field>`
 
-  <Field orientation="responsive">
-    <FieldLabel>Workspace name</FieldLabel>
-    <FieldControl>
-      <Input placeholder="Atrib Labs" />
-    </FieldControl>
-    <FieldDescription>Stacks on small screens, splits from sm up.</FieldDescription>
-  </Field>
-</div>`
+const invalidCode = `<Field className="w-full max-w-sm" invalid>
+  <FieldLabel>Workspace</FieldLabel>
+  <FieldControl>
+    <Input state="error" valueText="Banhaten" />
+  </FieldControl>
+  <FieldError>Workspace name is already taken.</FieldError>
+</Field>`
 
-const statesCode = `<div className="grid w-full max-w-sm gap-6">
-  <Field>
-    <FieldLabel>Email</FieldLabel>
-    <FieldControl>
-      <Input placeholder="name@banhaten.com" />
-    </FieldControl>
-    <FieldDescription>Use your work email for team access.</FieldDescription>
-  </Field>
+const disabledCode = `<Field className="w-full max-w-sm" disabled>
+  <FieldLabel>Billing owner</FieldLabel>
+  <FieldControl>
+    <Input disabled valueText="naguib@banhaten.com" />
+  </FieldControl>
+  <FieldDescription>Only the account owner can change this.</FieldDescription>
+</Field>`
 
-  <Field invalid>
-    <FieldLabel>Workspace</FieldLabel>
-    <FieldControl>
-      <Input state="error" valueText="Banhaten" />
-    </FieldControl>
-    <FieldError>Workspace name is already taken.</FieldError>
-  </Field>
+const requiredCode = `<Field className="w-full max-w-sm">
+  <FieldLabel required>Full name</FieldLabel>
+  <FieldControl>
+    <Input placeholder="Farida Mostafa" />
+  </FieldControl>
+</Field>`
 
-  <Field disabled>
-    <FieldLabel>Billing owner</FieldLabel>
-    <FieldControl>
-      <Input disabled valueText="naguib@banhaten.com" />
-    </FieldControl>
-    <FieldDescription>Only the account owner can change this.</FieldDescription>
-  </Field>
-</div>`
-
-const labelsCode = `<div className="grid w-full max-w-sm gap-6">
-  <Field>
-    <FieldLabel required>Full name</FieldLabel>
-    <FieldControl>
-      <Input placeholder="Farida Mostafa" />
-    </FieldControl>
-  </Field>
-
-  <Field>
-    <FieldLabel optionalText="(optional)">Job title</FieldLabel>
-    <FieldControl>
-      <Input placeholder="Customer support" />
-    </FieldControl>
-    <FieldDescription>Shown on your workspace profile.</FieldDescription>
-  </Field>
-</div>`
+const optionalCode = `<Field className="w-full max-w-sm">
+  <FieldLabel optionalText="(optional)">Job title</FieldLabel>
+  <FieldControl>
+    <Input placeholder="Customer support" />
+  </FieldControl>
+  <FieldDescription>Shown on your workspace profile.</FieldDescription>
+</Field>`
 
 const contentCode = `<Field className="w-full max-w-xl" orientation="responsive">
   <FieldContent>
@@ -122,15 +100,13 @@ const groupCode = `<FieldSet className="w-full max-w-md">
       <FieldControl>
         <Input placeholder="name@banhaten.com" />
       </FieldControl>
-      <FieldDescription>Use your work email for team access.</FieldDescription>
     </Field>
 
-    <Field invalid>
-      <FieldLabel>Workspace</FieldLabel>
+    <Field>
+      <FieldLabel>Phone</FieldLabel>
       <FieldControl>
-        <Input state="error" valueText="Banhaten" />
+        <Input placeholder="010 1234 5678" />
       </FieldControl>
-      <FieldError>Workspace name is already taken.</FieldError>
     </Field>
 
     <Button className="justify-self-start" size="md">
@@ -171,7 +147,7 @@ export function FieldPage() {
     <ComponentDocPage
       componentId="field"
       title="Field"
-      description="Accessible form field composition: label, control slot, description and error text, vertical, horizontal, and responsive layouts, invalid and disabled state wiring, fieldsets and field groups, and bilingual RTL forms."
+      description="Wraps a form control with its label, help text and error message."
       base={{
         children: (
           <Field className="w-full max-w-sm">
@@ -244,110 +220,92 @@ export function FieldPage() {
 const fieldAlternatives: DocAlternative[] = [
   {
     id: "orientations",
-    title: "Orientations",
-    description:
-      "`vertical` stacks every part, `horizontal` splits into a fixed label column and a control column, and `responsive` stacks below the sm breakpoint then splits.",
-    code: orientationsCode,
+    title: "Horizontal",
+    code: horizontalCode,
     children: (
-      <div className="grid w-full max-w-xl gap-6">
-        <Field orientation="vertical">
-          <FieldLabel>Workspace name</FieldLabel>
-          <FieldControl>
-            <Input placeholder="Atrib Labs" />
-          </FieldControl>
-          <FieldDescription>
-            Stacked label, control, then description.
-          </FieldDescription>
-        </Field>
-
-        <Field orientation="horizontal">
-          <FieldLabel>Workspace name</FieldLabel>
-          <FieldControl>
-            <Input placeholder="Atrib Labs" />
-          </FieldControl>
-          <FieldDescription>Label column stays fixed at 288px.</FieldDescription>
-        </Field>
-
-        <Field orientation="responsive">
-          <FieldLabel>Workspace name</FieldLabel>
-          <FieldControl>
-            <Input placeholder="Atrib Labs" />
-          </FieldControl>
-          <FieldDescription>
-            Stacks on small screens, splits from sm up.
-          </FieldDescription>
-        </Field>
-      </div>
+      <Field className="w-full max-w-xl" orientation="horizontal">
+        <FieldLabel>Workspace name</FieldLabel>
+        <FieldControl>
+          <Input placeholder="Atrib Labs" />
+        </FieldControl>
+        <FieldDescription>Shown on invoices and emails.</FieldDescription>
+      </Field>
+    ),
+  },
+  {
+    id: "responsive",
+    title: "Responsive",
+    code: responsiveCode,
+    children: (
+      <Field className="w-full max-w-xl" orientation="responsive">
+        <FieldLabel>Workspace name</FieldLabel>
+        <FieldControl>
+          <Input placeholder="Atrib Labs" />
+        </FieldControl>
+        <FieldDescription>Shown on invoices and emails.</FieldDescription>
+      </Field>
     ),
   },
   {
     id: "states",
-    title: "Invalid and disabled",
-    description:
-      "`invalid` adds the error id to aria-describedby and sets aria-invalid on the control; `disabled` announces the field as disabled through the same slot.",
-    code: statesCode,
+    title: "Invalid",
+    code: invalidCode,
     children: (
-      <div className="grid w-full max-w-sm gap-6">
-        <Field>
-          <FieldLabel>Email</FieldLabel>
-          <FieldControl>
-            <Input placeholder="name@banhaten.com" />
-          </FieldControl>
-          <FieldDescription>
-            Use your work email for team access.
-          </FieldDescription>
-        </Field>
-
-        <Field invalid>
-          <FieldLabel>Workspace</FieldLabel>
-          <FieldControl>
-            <Input state="error" valueText="Banhaten" />
-          </FieldControl>
-          <FieldError>Workspace name is already taken.</FieldError>
-        </Field>
-
-        <Field disabled>
-          <FieldLabel>Billing owner</FieldLabel>
-          <FieldControl>
-            <Input disabled valueText="naguib@banhaten.com" />
-          </FieldControl>
-          <FieldDescription>
-            Only the account owner can change this.
-          </FieldDescription>
-        </Field>
-      </div>
+      <Field className="w-full max-w-sm" invalid>
+        <FieldLabel>Workspace</FieldLabel>
+        <FieldControl>
+          <Input state="error" valueText="Banhaten" />
+        </FieldControl>
+        <FieldError>Workspace name is already taken.</FieldError>
+      </Field>
+    ),
+  },
+  {
+    id: "disabled",
+    title: "Disabled",
+    code: disabledCode,
+    children: (
+      <Field className="w-full max-w-sm" disabled>
+        <FieldLabel>Billing owner</FieldLabel>
+        <FieldControl>
+          <Input disabled valueText="naguib@banhaten.com" />
+        </FieldControl>
+        <FieldDescription>
+          Only the account owner can change this.
+        </FieldDescription>
+      </Field>
     ),
   },
   {
     id: "labels",
-    title: "Required and optional labels",
-    description:
-      "FieldLabel forwards to Label, so the required asterisk and the optional hint come from the same label contract used everywhere else.",
-    code: labelsCode,
+    title: "Required",
+    code: requiredCode,
     children: (
-      <div className="grid w-full max-w-sm gap-6">
-        <Field>
-          <FieldLabel required>Full name</FieldLabel>
-          <FieldControl>
-            <Input placeholder="Farida Mostafa" />
-          </FieldControl>
-        </Field>
-
-        <Field>
-          <FieldLabel optionalText="(optional)">Job title</FieldLabel>
-          <FieldControl>
-            <Input placeholder="Customer support" />
-          </FieldControl>
-          <FieldDescription>Shown on your workspace profile.</FieldDescription>
-        </Field>
-      </div>
+      <Field className="w-full max-w-sm">
+        <FieldLabel required>Full name</FieldLabel>
+        <FieldControl>
+          <Input placeholder="Farida Mostafa" />
+        </FieldControl>
+      </Field>
+    ),
+  },
+  {
+    id: "optional",
+    title: "Optional",
+    code: optionalCode,
+    children: (
+      <Field className="w-full max-w-sm">
+        <FieldLabel optionalText="(optional)">Job title</FieldLabel>
+        <FieldControl>
+          <Input placeholder="Customer support" />
+        </FieldControl>
+        <FieldDescription>Shown on your workspace profile.</FieldDescription>
+      </Field>
     ),
   },
   {
     id: "content",
-    title: "Field content column",
-    description:
-      "FieldContent groups the label and its description into one column, so a responsive field keeps the helper text beside the control instead of below it.",
+    title: "Field content",
     code: contentCode,
     children: (
       <Field className="w-full max-w-xl" orientation="responsive">
@@ -365,9 +323,7 @@ const fieldAlternatives: DocAlternative[] = [
   },
   {
     id: "group",
-    title: "Fieldsets and groups",
-    description:
-      "FieldSet plus FieldLegend give the group a real accessible name; FieldGroup supplies the rhythm between the fields inside it.",
+    title: "Fieldset",
     code: groupCode,
     children: (
       <FieldSet className="w-full max-w-md">
@@ -378,17 +334,13 @@ const fieldAlternatives: DocAlternative[] = [
             <FieldControl>
               <Input placeholder="name@banhaten.com" />
             </FieldControl>
-            <FieldDescription>
-              Use your work email for team access.
-            </FieldDescription>
           </Field>
 
-          <Field invalid>
-            <FieldLabel>Workspace</FieldLabel>
+          <Field>
+            <FieldLabel>Phone</FieldLabel>
             <FieldControl>
-              <Input state="error" valueText="Banhaten" />
+              <Input placeholder="010 1234 5678" />
             </FieldControl>
-            <FieldError>Workspace name is already taken.</FieldError>
           </Field>
 
           <Button className="justify-self-start" size="md">
@@ -400,9 +352,7 @@ const fieldAlternatives: DocAlternative[] = [
   },
   {
     id: "rtl",
-    title: "RTL",
-    description:
-      "Arabic content mirrors the legend, labels, and helper text through logical alignment; the label and error parts use `dir=\"auto\"`, so a Latin value inside an Arabic form still reads correctly.",
+    title: "Right to left",
     code: rtlCode,
     children: (
       <div dir="rtl" className="w-full max-w-md">
