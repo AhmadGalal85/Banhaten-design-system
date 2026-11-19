@@ -1,7 +1,7 @@
 # Chat Bubble
 
 <!-- component-status:start -->
-> **Beta** component, not released yet. See the [release policy](../release-policy.md) for what each lifecycle promises.
+> **Beta** component, available since 0.13.0. See the [release policy](../release-policy.md) for what each lifecycle promises.
 >
 > **Figma:** [library page](https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=7463-2523), main components [Chat Message](https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=7463-2573), [Chat Bubble](https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=7463-2532).
 <!-- component-status:end -->
@@ -111,7 +111,7 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 | Field | Values |
 | --- | --- |
 | `lifecycle` | `beta` |
-| `since` | `unreleased` |
+| `since` | `0.13.0` |
 | `supportedExports` | `components/chat-bubble.tsx: ChatBubble, ChatMessage, chatBubbleVariants, chatMessageVariants` |
 | `parts` | `ChatMessage`, `ChatBubble` |
 | `registryDependencies` | None |

@@ -1,7 +1,7 @@
 {
   "description": "Conversation message primitives: ChatMessage lays out an avatar, a column of bubbles and a meta line, mirrored by sender and direction; ChatBubble is the received or sent message surface.",
   "lifecycle": "beta",
-  "since": "unreleased",
+  "since": "0.13.0",
   "figma": {
     "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=7463-2523",
     "components": [
