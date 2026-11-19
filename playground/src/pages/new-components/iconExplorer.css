@@ -13,7 +13,6 @@
   --icons-warm-soft: var(--bh-bg-warning-subtle);
   --icons-danger: var(--bh-content-danger-default);
   --icons-radius: var(--bh-radius-lg-8);
-  --icons-elevation: var(--elevation-component-default);
 
   min-height: 100vh;
   display: grid;
@@ -253,7 +252,6 @@
   background: var(--icons-surface);
   border: var(--bh-space-xxxs-1) solid var(--icons-border);
   border-radius: var(--icons-radius);
-  box-shadow: var(--icons-elevation);
 }
 
 .icons-summary-grid {
