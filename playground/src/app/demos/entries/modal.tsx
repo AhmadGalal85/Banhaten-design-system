@@ -33,12 +33,12 @@ const copy = {
     close: "Close dialog",
     confirm: "Delete project",
     consequences:
-      "This permanently deletes 14 environments, 3 API keys and 2,380 stored files. The Atrib Labs team will lose access immediately, and this cannot be undone.",
+      "This deletes all 2,380 files in the project. Your team loses access right away, and you can’t undo this.",
     fieldHelp: "Type the project name exactly as shown to continue.",
     fieldLabel: "Project name",
-    projectName: "Atrib Clinics app",
-    projectNote: "Last deployed on 12 November 2026",
-    title: "Delete Atrib Clinics app?",
+    projectName: "Clinic booking app",
+    projectNote: "Last updated 12 November 2026",
+    title: "Delete this project?",
     trigger: "Delete project",
   },
   rtl: {
@@ -46,12 +46,12 @@ const copy = {
     close: "إغلاق النافذة",
     confirm: "حذف المشروع",
     consequences:
-      "سيؤدي هذا إلى حذف 14 بيئة و3 مفاتيح واجهة برمجية و2,380 ملفاً نهائياً. سيفقد فريق أتريب لابز الوصول فوراً ولا يمكن التراجع عن ذلك.",
+      "سيُحذف كل ملفات المشروع وعددها 2,380 ملفاً. سيفقد فريقك الوصول فوراً، ولا يمكن التراجع عن ذلك.",
     fieldHelp: "اكتب اسم المشروع كما هو موضح للمتابعة.",
     fieldLabel: "اسم المشروع",
-    projectName: "تطبيق عيادات أتريب",
-    projectNote: "آخر نشر في 12 نوفمبر 2026",
-    title: "هل تريد حذف تطبيق عيادات أتريب؟",
+    projectName: "تطبيق حجز العيادة",
+    projectNote: "آخر تحديث 12 نوفمبر 2026",
+    title: "حذف هذا المشروع؟",
     trigger: "حذف المشروع",
   },
 } as const
