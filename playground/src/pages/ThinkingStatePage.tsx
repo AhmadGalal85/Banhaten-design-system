@@ -8,10 +8,12 @@ export function ThinkingStateBase() {
   return <ThinkingState />
 }`
 
-const tonesCode = `<div className="grid gap-4">
+const tonesCode = `<div className="grid gap-[var(--bh-space-3xl-16)]">
   <ThinkingState tone="subtle" />
   <ThinkingState tone="default" />
 </div>`
+
+const labelCode = `<ThinkingState>Searching your files</ThinkingState>`
 
 const doneCode = `<ThinkingState status="done">Thought</ThinkingState>`
 
@@ -24,7 +26,7 @@ export function ThinkingStatePage() {
     <ComponentDocPage
       componentId="thinking-state"
       title="Thinking State"
-      description="A shimmering status label for the beat before an agent responds, built on Shimmer Text, the shared primitive behind every Banhaten AI shimmer."
+      description="A shimmering label that shows an agent is working on a reply."
       base={{
         children: <ThinkingState />,
         code: baseCode,
@@ -58,8 +60,6 @@ const alternatives: DocAlternative[] = [
   {
     id: "tones",
     title: "Tones",
-    description:
-      "Subtle pairs content-subtle with content-disabled for secondary status; default pairs content-default with content-subtle when the label is the primary line.",
     code: tonesCode,
     children: (
       <div className="grid gap-[var(--bh-space-3xl-16)]">
@@ -69,18 +69,20 @@ const alternatives: DocAlternative[] = [
     ),
   },
   {
+    id: "label",
+    title: "Custom label",
+    code: labelCode,
+    children: <ThinkingState>Searching your files</ThinkingState>,
+  },
+  {
     id: "done",
     title: "Done",
-    description:
-      "Set status to done once thinking ends, the same prop Thinking Reasoning takes. The same color contract renders without the sweep, which is also the reduced-motion rendering.",
     code: doneCode,
     children: <ThinkingState status="done">Thought</ThinkingState>,
   },
   {
     id: "rtl",
-    title: "RTL label",
-    description:
-      "Arabic copy inherits direction and the shine sweeps from the reading start through mirrored keyframes.",
+    title: "Right to left",
     code: rtlCode,
     children: (
       <div dir="rtl">
