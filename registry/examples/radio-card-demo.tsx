@@ -1,6 +1,6 @@
 import { RadioCard } from "@/components/ui/radio-card"
 
-// Seat classes on the 8:10 train from Banha to Ramses.
+// Seat classes on a morning train.
 const radioCardDemoProps = {
   description: "AC, reserved seat, EGP 75",
   label: "First class",
