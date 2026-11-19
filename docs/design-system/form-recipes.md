@@ -54,7 +54,7 @@ Use the complete [`CollectionFilterBarDemo`](../../registry/examples/collection-
 Use the complete [`ResultsToolbarDemo`](../../registry/examples/results-toolbar-demo.tsx) recipe for result counts, layout selection, and batch actions. `SegmentedControl` is the approved content-width primitive for small mutually exclusive values such as cards per row.
 
 ```tsx
-<Toolbar aria-label="Al-Fellal Bookshop results" layout="split" wrap>
+<Toolbar aria-label="Bookshop results" layout="split" wrap>
   <ToolbarText density="default"><strong>2,140</strong>&nbsp;books</ToolbarText>
   <ToolbarSection align="end" wrap>
     <SegmentedControl aria-label="Cards per row" defaultValue="4" density="default">

@@ -13,7 +13,7 @@ import {
 export function ResultsToolbarDemo() {
   return (
     <Toolbar
-      aria-label="Al-Fellal Bookshop results"
+      aria-label="Bookshop results"
       data-recipe="results-toolbar"
       layout="split"
       wrap
