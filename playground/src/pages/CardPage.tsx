@@ -17,21 +17,21 @@ const cardImage = new URL("../assets/images/art-01.jpg", import.meta.url).href
 const rtlCardCopy = {
   action: "سجّل الآن",
   description:
-    "انطلق في رحلة عبر الزمن لاستكشاف تل أتريب في بنها، بقايا مدينة أتريب القديمة.",
+    "حصة رسم هادئة للمبتدئين. كل الأدوات متوفرة.",
   secondaryAction: "مشاركة",
   subtitle:
     "السبت · ساعتان",
   title:
-    "جولة مشي في تل أتريب",
+    "ورشة رسم في العطلة",
 }
 
 const ltrCardCopy = {
   action: "Sign up",
   description:
-    "Journey through time as we explore Tell Atrib in Banha, the ruins of ancient Athribis.",
+    "A relaxed painting class for beginners. All materials are included.",
   secondaryAction: "Share",
   subtitle: "Saturday · 2 hours",
-  title: "Tell Atrib walking tour",
+  title: "Weekend art class",
 }
 
 /** Width overrides so wide horizontal cards stay readable inside a docs card. */
@@ -40,13 +40,13 @@ const horizontalScale =
 
 const sharedPropsSnippet = `const cardProps = {
   description:
-    "Journey through time as we explore Tell Atrib in Banha, the ruins of ancient Athribis.",
+    "A relaxed painting class for beginners. All materials are included.",
   imageSrc: "/assets/images/art-01.jpg",
   primaryActionLabel: "Sign up",
   secondaryActionLabel: "Share",
   showMoreButton: true,
   subtitle: "Saturday · 2 hours",
-  title: "Tell Atrib walking tour",
+  title: "Weekend art class",
 }`
 
 const baseCode = `import { Card } from "@/components/ui/card"
@@ -54,71 +54,94 @@ const baseCode = `import { Card } from "@/components/ui/card"
 export function CardBase() {
   return (
     <Card
-      description="Journey through time as we explore Tell Atrib in Banha, the ruins of ancient Athribis."
+      description="A relaxed painting class for beginners. All materials are included."
       imageAlt=""
       imageSrc="/assets/images/art-01.jpg"
       primaryActionLabel="Sign up"
       secondaryActionLabel="Share"
       showMoreButton
       subtitle="Saturday · 2 hours"
-      title="Tell Atrib walking tour"
+      title="Weekend art class"
     />
   )
 }`
 
-const verticalCode = `${sharedPropsSnippet}
+const fullImageCode = `<Card
+  imageAlt=""
+  imageSrc="/assets/images/art-01.jpg"
+  showMoreButton
+  subtitle="Saturday · 2 hours"
+  title="Weekend art class"
+  type="full-image"
+/>`
 
-<div className="flex flex-wrap items-start justify-center gap-4">
-  <Card {...cardProps} />
-  <Card {...cardProps} type="full-image" />
-  <Card {...cardProps} breakpoint="mobile" />
+const horizontalCode = `<Card
+  className="[--bh-card-horizontal-width:760px] [--bh-card-horizontal-media-width:320px]"
+  description="A relaxed painting class for beginners. All materials are included."
+  imageAlt=""
+  imageSrc="/assets/images/art-01.jpg"
+  orientation="horizontal"
+  primaryActionLabel="Sign up"
+  secondaryActionLabel="Share"
+  showMoreButton
+  subtitle="Saturday · 2 hours"
+  title="Weekend art class"
+/>`
+
+const trailingImageCode = `<Card
+  className="[--bh-card-horizontal-width:760px] [--bh-card-horizontal-media-width:320px]"
+  description="A relaxed painting class for beginners. All materials are included."
+  imageAlt=""
+  imageSrc="/assets/images/art-01.jpg"
+  orientation="horizontal"
+  primaryActionLabel="Sign up"
+  secondaryActionLabel="Share"
+  showMoreButton
+  subtitle="Saturday · 2 hours"
+  title="Weekend art class"
+  type="trailing-image"
+/>`
+
+const mobileCode = `<Card
+  breakpoint="mobile"
+  description="A relaxed painting class for beginners. All materials are included."
+  imageAlt=""
+  imageSrc="/assets/images/art-01.jpg"
+  primaryActionLabel="Sign up"
+  secondaryActionLabel="Share"
+  showMoreButton
+  subtitle="Saturday · 2 hours"
+  title="Weekend art class"
+/>`
+
+const comfortableCode = `<div className="flex flex-wrap items-start justify-center gap-4">
+  <CardSurface className="w-[min(100%,var(--bh-space-18xl-320))] flex-col gap-[var(--bh-space-3xl-16)] p-[var(--bh-space-5xl-24)]">
+    <h2 className="bh-text-heading-xs-semibold">Position details</h2>
+    <p className="text-[var(--bh-content-subtle)]">Default size</p>
+  </CardSurface>
+  <CardSurface
+    className="w-[min(100%,var(--bh-space-18xl-320))] flex-col gap-[var(--bh-space-3xl-16)] p-[var(--bh-space-5xl-24)]"
+    size="comfortable"
+  >
+    <h2 className="bh-text-heading-xs-semibold">Position details</h2>
+    <p className="text-[var(--bh-content-subtle)]">Comfortable size</p>
+  </CardSurface>
 </div>`
 
-const horizontalCode = `${sharedPropsSnippet}
+const textOnlyCode = `<Card
+  description="A relaxed painting class for beginners. All materials are included."
+  subtitle="Saturday · 2 hours"
+  title="Weekend art class"
+/>`
 
-<div className="grid min-w-0 gap-4">
-  <Card
-    {...cardProps}
-    className="[--bh-card-horizontal-width:760px] [--bh-card-horizontal-media-width:320px]"
-    orientation="horizontal"
-  />
-  <Card
-    {...cardProps}
-    className="[--bh-card-horizontal-width:760px] [--bh-card-horizontal-media-width:320px]"
-    orientation="horizontal"
-    type="trailing-image"
-  />
-</div>`
-
-const breakpointsCode = `${sharedPropsSnippet}
-
-<div className="flex flex-wrap items-start justify-center gap-4">
-  <Card {...cardProps} breakpoint="desktop" />
-  <Card {...cardProps} breakpoint="mobile" />
-</div>`
-
-const contentSlotsCode = `<div className="flex flex-wrap items-start justify-center gap-4">
-  {/* Copy only: no media, no footer. */}
-  <Card
-    description="Journey through time as we explore Tell Atrib in Banha, the ruins of ancient Athribis."
-    subtitle="Saturday · 2 hours"
-    title="Tell Atrib walking tour"
-  />
-  {/* Media with no image source falls back to the tokenized placeholder. */}
-  <Card
-    showImage
-    subtitle="Saturday · 2 hours"
-    title="Tell Atrib walking tour"
-  />
-  {/* Header affordance without a footer. */}
-  <Card
-    imageAlt=""
-    imageSrc="/assets/images/art-01.jpg"
-    onMoreClick={() => {}}
-    showFooter={false}
-    title="Tell Atrib walking tour"
-  />
-</div>`
+const withoutFooterCode = `<Card
+  description="A relaxed painting class for beginners. All materials are included."
+  imageAlt=""
+  imageSrc="/assets/images/art-01.jpg"
+  showMoreButton
+  subtitle="Saturday · 2 hours"
+  title="Weekend art class"
+/>`
 
 const compositionCode = `<Card
   footer={
@@ -132,11 +155,11 @@ const compositionCode = `<Card
   imageAlt=""
   imageSrc="/assets/images/art-01.jpg"
   subtitle="Saturday · 2 hours"
-  title="Tour route plan"
+  title="Class plan"
 />`
 
 const rtlPropsSnippet = `const rtlCardProps = {
-  description: "انطلق في رحلة عبر الزمن لاستكشاف تل أتريب في بنها، بقايا مدينة أتريب القديمة.",
+  description: "حصة رسم هادئة للمبتدئين. كل الأدوات متوفرة.",
   dir: "rtl",
   imageAlt: "",
   imageSrc: "/assets/images/art-01.jpg",
@@ -144,7 +167,7 @@ const rtlPropsSnippet = `const rtlCardProps = {
   secondaryActionLabel: "مشاركة",
   showMoreButton: true,
   subtitle: "السبت · ساعتان",
-  title: "جولة مشي في تل أتريب",
+  title: "ورشة رسم في العطلة",
 }`
 
 const matrixCode = `${sharedPropsSnippet}
@@ -191,7 +214,7 @@ export function CardPage({
     <ComponentDocPage
       componentId="card"
       title="Card"
-      description="Token-built card primitive matched to the Figma vertical and horizontal card sets, with image placement, full-image treatment, desktop and mobile spacing, footer actions, and RTL behavior."
+      description="A container that groups an image, text and actions about one subject."
       tokens={tokens}
       base={{
         children: <CardPreview dataAudit />,
@@ -303,118 +326,129 @@ const matrixCases: {
   },
 ]
 
-const comfortableCode = `<CardSurface size="comfortable" className="flex-col gap-4 p-6">
-  <h2>Position details</h2>
-  <p>Job title, department and requester.</p>
-</CardSurface>
-
-<Card size="comfortable" title="Plan review" subtitle="Updated today" />`
-
 const panelClassName =
   "w-[min(100%,var(--bh-space-18xl-320))] flex-col gap-[var(--bh-space-3xl-16)] p-[var(--bh-space-5xl-24)]"
 
-function PanelPreview({ size }: { size: "default" | "comfortable" }) {
-  return (
-    <CardSurface className={panelClassName} size={size}>
-      <h2 className="bh-text-heading-xs-semibold">Position details</h2>
-      <p className="text-[var(--bh-content-subtle)]">
-        {size === "comfortable" ? "Comfortable · 12px radius" : "Default · 16px radius"}
-      </p>
-    </CardSurface>
-  )
-}
-
 const cardAlternatives: DocAlternative[] = [
   {
-    id: "vertical-variants",
-    title: "Vertical variants",
-    description:
-      "Leading image, full image, and mobile spacing from the Figma vertical component set.",
-    code: verticalCode,
+    id: "full-image",
+    title: "Full image",
+    code: fullImageCode,
     children: (
-      <div className="flex flex-wrap items-start justify-center gap-4">
-        <CardPreview />
-        <CardPreview type="full-image" />
-        <CardPreview breakpoint="mobile" />
-      </div>
+      <Card
+        imageAlt=""
+        imageSrc={cardImage}
+        showMoreButton
+        subtitle="Saturday · 2 hours"
+        title="Weekend art class"
+        type="full-image"
+      />
     ),
   },
   {
     id: "horizontal-variants",
-    title: "Horizontal variants",
-    description:
-      "Desktop horizontal cards support leading and trailing image placement; the media column keeps its own width token.",
+    title: "Horizontal",
     code: horizontalCode,
     children: (
-      <div className="grid min-w-0 gap-4">
-        <CardPreview className={horizontalScale} orientation="horizontal" />
-        <CardPreview
-          className={horizontalScale}
-          orientation="horizontal"
-          type="trailing-image"
-        />
-      </div>
+      <Card
+        className={horizontalScale}
+        description="A relaxed painting class for beginners. All materials are included."
+        imageAlt=""
+        imageSrc={cardImage}
+        orientation="horizontal"
+        primaryActionLabel="Sign up"
+        secondaryActionLabel="Share"
+        showMoreButton
+        subtitle="Saturday · 2 hours"
+        title="Weekend art class"
+      />
+    ),
+  },
+  {
+    id: "trailing-image",
+    title: "Trailing image",
+    code: trailingImageCode,
+    children: (
+      <Card
+        className={horizontalScale}
+        description="A relaxed painting class for beginners. All materials are included."
+        imageAlt=""
+        imageSrc={cardImage}
+        orientation="horizontal"
+        primaryActionLabel="Sign up"
+        secondaryActionLabel="Share"
+        showMoreButton
+        subtitle="Saturday · 2 hours"
+        title="Weekend art class"
+        type="trailing-image"
+      />
     ),
   },
   {
     id: "breakpoints",
-    title: "Breakpoints",
-    description:
-      "Desktop and mobile swap content padding and media height through the card breakpoint tokens, with no layout rewrite.",
-    code: breakpointsCode,
+    title: "Mobile",
+    code: mobileCode,
     children: (
-      <div className="flex flex-wrap items-start justify-center gap-4">
-        <CardPreview breakpoint="desktop" />
-        <CardPreview breakpoint="mobile" />
-      </div>
+      <Card
+        breakpoint="mobile"
+        description="A relaxed painting class for beginners. All materials are included."
+        imageAlt=""
+        imageSrc={cardImage}
+        primaryActionLabel="Sign up"
+        secondaryActionLabel="Share"
+        showMoreButton
+        subtitle="Saturday · 2 hours"
+        title="Weekend art class"
+      />
     ),
   },
   {
     id: "comfortable",
     title: "Comfortable size",
-    description:
-      "`size=\"comfortable\"` is the panel inside an app shell: the same surface, background and 1px inset edge, with a 12px radius where the library cards use 16px. Card and CardSurface both take it.",
     code: comfortableCode,
     children: (
       <div className="flex flex-wrap items-start justify-center gap-4">
-        <PanelPreview size="default" />
-        <PanelPreview size="comfortable" />
+        <CardSurface className={panelClassName}>
+          <h2 className="bh-text-heading-xs-semibold">Position details</h2>
+          <p className="text-[var(--bh-content-subtle)]">Default size</p>
+        </CardSurface>
+        <CardSurface className={panelClassName} size="comfortable">
+          <h2 className="bh-text-heading-xs-semibold">Position details</h2>
+          <p className="text-[var(--bh-content-subtle)]">Comfortable size</p>
+        </CardSurface>
       </div>
     ),
   },
   {
     id: "content-slots",
-    title: "Content slots",
-    description:
-      "Media, footer, and the more affordance are optional. Without an image source the media slot falls back to the tokenized placeholder.",
-    code: contentSlotsCode,
+    title: "Text only",
+    code: textOnlyCode,
     children: (
-      <div className="flex flex-wrap items-start justify-center gap-4">
-        <Card
-          description={ltrCardCopy.description}
-          subtitle={ltrCardCopy.subtitle}
-          title={ltrCardCopy.title}
-        />
-        <Card
-          showImage
-          subtitle={ltrCardCopy.subtitle}
-          title={ltrCardCopy.title}
-        />
-        <Card
-          imageAlt=""
-          imageSrc={cardImage}
-          onMoreClick={() => {}}
-          showFooter={false}
-          title={ltrCardCopy.title}
-        />
-      </div>
+      <Card
+        description="A relaxed painting class for beginners. All materials are included."
+        subtitle="Saturday · 2 hours"
+        title="Weekend art class"
+      />
+    ),
+  },
+  {
+    id: "without-footer",
+    title: "Without footer",
+    code: withoutFooterCode,
+    children: (
+      <Card
+        description="A relaxed painting class for beginners. All materials are included."
+        imageAlt=""
+        imageSrc={cardImage}
+        showMoreButton
+        subtitle="Saturday · 2 hours"
+        title="Weekend art class"
+      />
     ),
   },
   {
     id: "composition",
     title: "Custom footer",
-    description:
-      "Pass footer or actions to compose real controls while the card surface, spacing, and radius stay on the token contract.",
     code: compositionCode,
     children: (
       <Card
@@ -429,8 +463,26 @@ const cardAlternatives: DocAlternative[] = [
         imageAlt=""
         imageSrc={cardImage}
         subtitle={ltrCardCopy.subtitle}
-        title="Tour route plan"
+        title="Class plan"
       />
+    ),
+  },
+  {
+    id: "rtl",
+    title: "Right to left",
+    code: rtlCode,
+    children: (
+      <div
+        dir="rtl"
+        className="flex flex-wrap items-start justify-center gap-4"
+      >
+        <CardPreview direction="rtl" />
+        <CardPreview
+          breakpoint="mobile"
+          direction="rtl"
+          orientation="horizontal"
+        />
+      </div>
     ),
   },
   {
@@ -468,26 +520,6 @@ const cardAlternatives: DocAlternative[] = [
             />
           </div>
         ))}
-      </div>
-    ),
-  },
-  {
-    id: "rtl",
-    title: "RTL",
-    description:
-      "Card uses inherited direction, logical spacing, and dir auto copy, so Arabic and English content sit in the same layout system.",
-    code: rtlCode,
-    children: (
-      <div
-        dir="rtl"
-        className="flex flex-wrap items-start justify-center gap-4"
-      >
-        <CardPreview direction="rtl" />
-        <CardPreview
-          breakpoint="mobile"
-          direction="rtl"
-          orientation="horizontal"
-        />
       </div>
     ),
   },
