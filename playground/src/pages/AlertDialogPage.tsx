@@ -1,3 +1,4 @@
+import * as React from "react"
 import { InfoIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
@@ -42,12 +43,11 @@ export function AlertDialogBase() {
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogIcon intent="danger" />
-          <AlertDialogTitle>Delete Atrib Clinics app?</AlertDialogTitle>
+          <AlertDialogTitle>Delete this project?</AlertDialogTitle>
         </AlertDialogHeader>
         <AlertDialogBody>
           <AlertDialogDescription>
-            This action cannot be undone. All screens, prototypes, and comments
-            in the project will be permanently removed.
+            This can't be undone. All screens and comments will be removed.
           </AlertDialogDescription>
         </AlertDialogBody>
         <AlertDialogFooter>
@@ -59,7 +59,94 @@ export function AlertDialogBase() {
   )
 }`
 
-const intentsCode = `<div className="flex flex-wrap items-center gap-3">
+export function AlertDialogPage() {
+  return (
+    <ComponentDocPage
+      componentId="alert-dialog"
+      title="Alert Dialog"
+      description="A dialog that asks people to confirm an important or destructive action."
+      base={{
+        children: (
+          <AlertDialog>
+            <AlertDialogTrigger asChild>
+              <Button size="md" variant="danger">
+                Delete project
+              </Button>
+            </AlertDialogTrigger>
+            <AlertDialogContent>
+              <AlertDialogHeader>
+                <AlertDialogIcon intent="danger" />
+                <AlertDialogTitle>Delete this project?</AlertDialogTitle>
+              </AlertDialogHeader>
+              <AlertDialogBody>
+                <AlertDialogDescription>
+                  This can't be undone. All screens and comments will be removed.
+                </AlertDialogDescription>
+              </AlertDialogBody>
+              <AlertDialogFooter>
+                <AlertDialogCancel>Cancel</AlertDialogCancel>
+                <AlertDialogAction>Delete project</AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
+        ),
+        code: baseCode,
+      }}
+      alternatives={alertDialogAlternatives}
+    />
+  )
+}
+
+/* ------------------------------------------------------------------ */
+/* Live previews that need state                                       */
+/* ------------------------------------------------------------------ */
+
+function ControlledExample() {
+  const [open, setOpen] = React.useState(false)
+  const [status, setStatus] = React.useState("Your order is on its way.")
+
+  return (
+    <div className="flex flex-wrap items-center gap-3">
+      <AlertDialog open={open} onOpenChange={setOpen}>
+        <AlertDialogTrigger asChild>
+          <Button size="md" variant="secondary">
+            Cancel order
+          </Button>
+        </AlertDialogTrigger>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogIcon intent="warning" />
+            <AlertDialogTitle>Cancel this order?</AlertDialogTitle>
+          </AlertDialogHeader>
+          <AlertDialogBody>
+            <AlertDialogDescription>
+              We'll refund EGP 250 to your card within 5 days.
+            </AlertDialogDescription>
+          </AlertDialogBody>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Keep order</AlertDialogCancel>
+            <AlertDialogAction onClick={() => setStatus("Order cancelled.")}>
+              Cancel order
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+      <p className="text-sm text-[var(--bh-content-subtle)]" role="status">
+        {status}
+      </p>
+    </div>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+/* Examples, one per variation                                         */
+/* ------------------------------------------------------------------ */
+
+const alertDialogAlternatives: DocAlternative[] = [
+  {
+    id: "intents",
+    title: "Intents",
+    code: `<div className="flex flex-wrap items-center gap-3">
   <AlertDialog>
     <AlertDialogTrigger asChild>
       <Button size="md" variant="soft">
@@ -95,16 +182,16 @@ const intentsCode = `<div className="flex flex-wrap items-center gap-3">
     <AlertDialogContent>
       <AlertDialogHeader>
         <AlertDialogIcon intent="warning" />
-        <AlertDialogTitle>Revoke Nile Shipping key?</AlertDialogTitle>
+        <AlertDialogTitle>Revoke access?</AlertDialogTitle>
       </AlertDialogHeader>
       <AlertDialogBody>
         <AlertDialogDescription>
-          The Nile Shipping tracking app will stop syncing parcels immediately.
+          The delivery app will stop syncing your orders right away.
         </AlertDialogDescription>
       </AlertDialogBody>
       <AlertDialogFooter>
         <AlertDialogCancel>Cancel</AlertDialogCancel>
-        <AlertDialogAction>Revoke key</AlertDialogAction>
+        <AlertDialogAction>Revoke access</AlertDialogAction>
       </AlertDialogFooter>
     </AlertDialogContent>
   </AlertDialog>
@@ -122,8 +209,7 @@ const intentsCode = `<div className="flex flex-wrap items-center gap-3">
       </AlertDialogHeader>
       <AlertDialogBody>
         <AlertDialogDescription>
-          Every project, member, and integration in Atrib Labs is removed
-          permanently.
+          All projects and members will be removed for good.
         </AlertDialogDescription>
       </AlertDialogBody>
       <AlertDialogFooter>
@@ -132,187 +218,7 @@ const intentsCode = `<div className="flex flex-wrap items-center gap-3">
       </AlertDialogFooter>
     </AlertDialogContent>
   </AlertDialog>
-</div>`
-
-const sizesCode = `<div className="flex flex-wrap items-center gap-3">
-  {["sm", "default", "lg"].map((size) => (
-    <AlertDialog key={size}>
-      <AlertDialogTrigger asChild>
-        <Button size="md" variant="soft">
-          {size}
-        </Button>
-      </AlertDialogTrigger>
-      <AlertDialogContent size={size}>
-        <AlertDialogHeader>
-          <AlertDialogIcon intent="danger" />
-          <AlertDialogTitle>Delete Atrib Clinics app?</AlertDialogTitle>
-        </AlertDialogHeader>
-        <AlertDialogBody>
-          <AlertDialogDescription>
-            The {size} width keeps the same header, body, and footer rhythm.
-          </AlertDialogDescription>
-        </AlertDialogBody>
-        <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
-          <AlertDialogAction>Delete</AlertDialogAction>
-        </AlertDialogFooter>
-      </AlertDialogContent>
-    </AlertDialog>
-  ))}
-</div>`
-
-const actionsCode = `<div className="flex flex-wrap items-center gap-3">
-  <AlertDialog>
-    <AlertDialogTrigger asChild>
-      <Button size="md" variant="soft">
-        Confirmed action
-      </Button>
-    </AlertDialogTrigger>
-    <AlertDialogContent>
-      <AlertDialogHeader>
-        <AlertDialogIcon intent="default">
-          <InfoIcon className="size-[var(--bh-space-3xl-16)]" />
-        </AlertDialogIcon>
-        <AlertDialogTitle>Publish the new timetable?</AlertDialogTitle>
-      </AlertDialogHeader>
-      <AlertDialogBody>
-        <AlertDialogDescription>
-          The winter timetable goes out to every rider of the Banha station app.
-        </AlertDialogDescription>
-      </AlertDialogBody>
-      <AlertDialogFooter>
-        <AlertDialogCancel>Not yet</AlertDialogCancel>
-        <AlertDialogAction variant="default">Publish</AlertDialogAction>
-      </AlertDialogFooter>
-    </AlertDialogContent>
-  </AlertDialog>
-
-  <AlertDialog>
-    <AlertDialogTrigger asChild>
-      <Button size="md" variant="soft">
-        Blocked action
-      </Button>
-    </AlertDialogTrigger>
-    <AlertDialogContent>
-      <AlertDialogHeader>
-        <AlertDialogIcon intent="warning" />
-        <AlertDialogTitle>Transfer ownership?</AlertDialogTitle>
-      </AlertDialogHeader>
-      <AlertDialogBody>
-        <AlertDialogDescription>
-          Pick who takes over Atrib Labs before the transfer can be confirmed.
-        </AlertDialogDescription>
-      </AlertDialogBody>
-      <AlertDialogFooter>
-        <AlertDialogCancel>Cancel</AlertDialogCancel>
-        <AlertDialogAction disabled>Transfer</AlertDialogAction>
-      </AlertDialogFooter>
-    </AlertDialogContent>
-  </AlertDialog>
-</div>`
-
-const compositionCode = `<AlertDialog>
-  <AlertDialogTrigger asChild>
-    <Button size="md" variant="danger">
-      Delete payroll run
-    </Button>
-  </AlertDialogTrigger>
-  <AlertDialogContent size="default">
-    <AlertDialogHeader>
-      <AlertDialogIcon intent="danger" />
-      <AlertDialogTitle>Delete the November payroll run?</AlertDialogTitle>
-    </AlertDialogHeader>
-    <AlertDialogBody className="flex-col gap-[var(--bh-space-lg-10)]">
-      <AlertDialogDescription>
-        This removes the payroll run and everything attached to it:
-      </AlertDialogDescription>
-      <ul className="grid list-disc gap-[var(--bh-space-xs-4)] ps-[var(--bh-space-4xl-20)] text-sm text-[var(--bh-content-subtle)]">
-        <li>24 payslips and their PDF copies</li>
-        <li>All bonuses and deductions for November</li>
-        <li>The bank transfer file for 30 November</li>
-      </ul>
-    </AlertDialogBody>
-    <AlertDialogFooter>
-      <AlertDialogCancel>Cancel</AlertDialogCancel>
-      <AlertDialogAction>Delete payroll run</AlertDialogAction>
-    </AlertDialogFooter>
-  </AlertDialogContent>
-</AlertDialog>`
-
-const rtlCode = `<div dir="rtl">
-  <AlertDialog>
-    <AlertDialogTrigger asChild>
-      <Button size="md" variant="danger">
-        حذف المشروع
-      </Button>
-    </AlertDialogTrigger>
-    <AlertDialogContent dir="rtl">
-      <AlertDialogHeader>
-        <AlertDialogIcon intent="danger" />
-        <AlertDialogTitle>هل تريد حذف تطبيق عيادات أتريب؟</AlertDialogTitle>
-      </AlertDialogHeader>
-      <AlertDialogBody>
-        <AlertDialogDescription>
-          لا يمكن التراجع عن هذا الإجراء. سيتم حذف جميع الشاشات والنماذج الأولية
-          والتعليقات في المشروع نهائيًا.
-        </AlertDialogDescription>
-      </AlertDialogBody>
-      <AlertDialogFooter>
-        <AlertDialogCancel>إلغاء</AlertDialogCancel>
-        <AlertDialogAction>حذف المشروع</AlertDialogAction>
-      </AlertDialogFooter>
-    </AlertDialogContent>
-  </AlertDialog>
-</div>`
-
-export function AlertDialogPage() {
-  return (
-    <ComponentDocPage
-      componentId="alert-dialog"
-      title="Alert Dialog"
-      description="Radix AlertDialog-backed confirmation surface for destructive or consequential actions: semantic intents, three widths, safe cancel and destructive action pairing, focus safety, and RTL-safe copy."
-      base={{
-        children: (
-          <AlertDialog>
-            <AlertDialogTrigger asChild>
-              <Button size="md" variant="danger">
-                Delete project
-              </Button>
-            </AlertDialogTrigger>
-            <AlertDialogContent>
-              <AlertDialogHeader>
-                <AlertDialogIcon intent="danger" />
-                <AlertDialogTitle>Delete Atrib Clinics app?</AlertDialogTitle>
-              </AlertDialogHeader>
-              <AlertDialogBody>
-                <AlertDialogDescription>
-                  This action cannot be undone. All screens, prototypes, and
-                  comments in the project will be permanently removed.
-                </AlertDialogDescription>
-              </AlertDialogBody>
-              <AlertDialogFooter>
-                <AlertDialogCancel>Cancel</AlertDialogCancel>
-                <AlertDialogAction>Delete project</AlertDialogAction>
-              </AlertDialogFooter>
-            </AlertDialogContent>
-          </AlertDialog>
-        ),
-        code: baseCode,
-        description:
-          "The canonical destructive confirmation: a danger trigger, a danger intent icon, a safe cancel, and a destructive action. Open it to inspect the surface; every alternative below varies one axis of this component.",
-      }}
-      alternatives={alertDialogAlternatives}
-    />
-  )
-}
-
-const alertDialogAlternatives: DocAlternative[] = [
-  {
-    id: "intents",
-    title: "Intents",
-    description:
-      "`AlertDialogIcon` carries the semantic intent: default for neutral confirmations, warning for reversible-but-disruptive changes, danger for destruction.",
-    code: intentsCode,
+</div>`,
     children: (
       <div className="flex flex-wrap items-center gap-3">
         <AlertDialog>
@@ -350,17 +256,16 @@ const alertDialogAlternatives: DocAlternative[] = [
           <AlertDialogContent>
             <AlertDialogHeader>
               <AlertDialogIcon intent="warning" />
-              <AlertDialogTitle>Revoke Nile Shipping key?</AlertDialogTitle>
+              <AlertDialogTitle>Revoke access?</AlertDialogTitle>
             </AlertDialogHeader>
             <AlertDialogBody>
               <AlertDialogDescription>
-                The Nile Shipping tracking app will stop syncing parcels
-                immediately.
+                The delivery app will stop syncing your orders right away.
               </AlertDialogDescription>
             </AlertDialogBody>
             <AlertDialogFooter>
               <AlertDialogCancel>Cancel</AlertDialogCancel>
-              <AlertDialogAction>Revoke key</AlertDialogAction>
+              <AlertDialogAction>Revoke access</AlertDialogAction>
             </AlertDialogFooter>
           </AlertDialogContent>
         </AlertDialog>
@@ -378,8 +283,7 @@ const alertDialogAlternatives: DocAlternative[] = [
             </AlertDialogHeader>
             <AlertDialogBody>
               <AlertDialogDescription>
-                Every project, member, and integration in Atrib Labs is removed
-                permanently.
+                All projects and members will be removed for good.
               </AlertDialogDescription>
             </AlertDialogBody>
             <AlertDialogFooter>
@@ -394,9 +298,32 @@ const alertDialogAlternatives: DocAlternative[] = [
   {
     id: "sizes",
     title: "Sizes",
-    description:
-      "Three widths built from spacing tokens. `sm` is the default; `default` and `lg` widen the surface without changing the header, body, or footer rhythm.",
-    code: sizesCode,
+    code: `<div className="flex flex-wrap items-center gap-3">
+  {(["sm", "default", "lg"] as const).map((size) => (
+    <AlertDialog key={size}>
+      <AlertDialogTrigger asChild>
+        <Button size="md" variant="soft">
+          {size}
+        </Button>
+      </AlertDialogTrigger>
+      <AlertDialogContent size={size}>
+        <AlertDialogHeader>
+          <AlertDialogIcon intent="danger" />
+          <AlertDialogTitle>Delete this project?</AlertDialogTitle>
+        </AlertDialogHeader>
+        <AlertDialogBody>
+          <AlertDialogDescription>
+            This can't be undone. All screens and comments will be removed.
+          </AlertDialogDescription>
+        </AlertDialogBody>
+        <AlertDialogFooter>
+          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogAction>Delete</AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
+  ))}
+</div>`,
     children: (
       <div className="flex flex-wrap items-center gap-3">
         {(["sm", "default", "lg"] as const).map((size) => (
@@ -409,12 +336,11 @@ const alertDialogAlternatives: DocAlternative[] = [
             <AlertDialogContent size={size}>
               <AlertDialogHeader>
                 <AlertDialogIcon intent="danger" />
-                <AlertDialogTitle>Delete Atrib Clinics app?</AlertDialogTitle>
+                <AlertDialogTitle>Delete this project?</AlertDialogTitle>
               </AlertDialogHeader>
               <AlertDialogBody>
                 <AlertDialogDescription>
-                  The {size} width keeps the same header, body, and footer
-                  rhythm.
+                  This can't be undone. All screens and comments will be removed.
                 </AlertDialogDescription>
               </AlertDialogBody>
               <AlertDialogFooter>
@@ -429,70 +355,186 @@ const alertDialogAlternatives: DocAlternative[] = [
   },
   {
     id: "actions",
-    title: "Action states",
-    description:
-      "`AlertDialogAction` takes every Button prop, so a confirmation can be brand-colored instead of destructive, or disabled until a precondition is met.",
-    code: actionsCode,
+    title: "Primary action",
+    code: `<AlertDialog>
+  <AlertDialogTrigger asChild>
+    <Button size="md" variant="soft">
+      Publish post
+    </Button>
+  </AlertDialogTrigger>
+  <AlertDialogContent>
+    <AlertDialogHeader>
+      <AlertDialogIcon intent="default">
+        <InfoIcon className="size-[var(--bh-space-3xl-16)]" />
+      </AlertDialogIcon>
+      <AlertDialogTitle>Publish this post?</AlertDialogTitle>
+    </AlertDialogHeader>
+    <AlertDialogBody>
+      <AlertDialogDescription>
+        Everyone who follows your page will see it.
+      </AlertDialogDescription>
+    </AlertDialogBody>
+    <AlertDialogFooter>
+      <AlertDialogCancel>Not yet</AlertDialogCancel>
+      <AlertDialogAction variant="default">Publish</AlertDialogAction>
+    </AlertDialogFooter>
+  </AlertDialogContent>
+</AlertDialog>`,
     children: (
-      <div className="flex flex-wrap items-center gap-3">
-        <AlertDialog>
-          <AlertDialogTrigger asChild>
-            <Button size="md" variant="soft">
-              Confirmed action
-            </Button>
-          </AlertDialogTrigger>
-          <AlertDialogContent>
-            <AlertDialogHeader>
-              <AlertDialogIcon intent="default">
-                <InfoIcon className="size-[var(--bh-space-3xl-16)]" />
-              </AlertDialogIcon>
-              <AlertDialogTitle>Publish the new timetable?</AlertDialogTitle>
-            </AlertDialogHeader>
-            <AlertDialogBody>
-              <AlertDialogDescription>
-                The winter timetable goes out to every rider of the Banha
-                station app.
-              </AlertDialogDescription>
-            </AlertDialogBody>
-            <AlertDialogFooter>
-              <AlertDialogCancel>Not yet</AlertDialogCancel>
-              <AlertDialogAction variant="default">Publish</AlertDialogAction>
-            </AlertDialogFooter>
-          </AlertDialogContent>
-        </AlertDialog>
-
-        <AlertDialog>
-          <AlertDialogTrigger asChild>
-            <Button size="md" variant="soft">
-              Blocked action
-            </Button>
-          </AlertDialogTrigger>
-          <AlertDialogContent>
-            <AlertDialogHeader>
-              <AlertDialogIcon intent="warning" />
-              <AlertDialogTitle>Transfer ownership?</AlertDialogTitle>
-            </AlertDialogHeader>
-            <AlertDialogBody>
-              <AlertDialogDescription>
-                Pick who takes over Atrib Labs before the transfer can be
-                confirmed.
-              </AlertDialogDescription>
-            </AlertDialogBody>
-            <AlertDialogFooter>
-              <AlertDialogCancel>Cancel</AlertDialogCancel>
-              <AlertDialogAction disabled>Transfer</AlertDialogAction>
-            </AlertDialogFooter>
-          </AlertDialogContent>
-        </AlertDialog>
-      </div>
+      <AlertDialog>
+        <AlertDialogTrigger asChild>
+          <Button size="md" variant="soft">
+            Publish post
+          </Button>
+        </AlertDialogTrigger>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogIcon intent="default">
+              <InfoIcon className="size-[var(--bh-space-3xl-16)]" />
+            </AlertDialogIcon>
+            <AlertDialogTitle>Publish this post?</AlertDialogTitle>
+          </AlertDialogHeader>
+          <AlertDialogBody>
+            <AlertDialogDescription>
+              Everyone who follows your page will see it.
+            </AlertDialogDescription>
+          </AlertDialogBody>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Not yet</AlertDialogCancel>
+            <AlertDialogAction variant="default">Publish</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+    ),
+  },
+  {
+    id: "disabled-action",
+    title: "Disabled action",
+    code: `<AlertDialog>
+  <AlertDialogTrigger asChild>
+    <Button size="md" variant="soft">
+      Transfer ownership
+    </Button>
+  </AlertDialogTrigger>
+  <AlertDialogContent>
+    <AlertDialogHeader>
+      <AlertDialogIcon intent="warning" />
+      <AlertDialogTitle>Transfer ownership?</AlertDialogTitle>
+    </AlertDialogHeader>
+    <AlertDialogBody>
+      <AlertDialogDescription>
+        Choose a new owner first.
+      </AlertDialogDescription>
+    </AlertDialogBody>
+    <AlertDialogFooter>
+      <AlertDialogCancel>Cancel</AlertDialogCancel>
+      <AlertDialogAction disabled>Transfer</AlertDialogAction>
+    </AlertDialogFooter>
+  </AlertDialogContent>
+</AlertDialog>`,
+    children: (
+      <AlertDialog>
+        <AlertDialogTrigger asChild>
+          <Button size="md" variant="soft">
+            Transfer ownership
+          </Button>
+        </AlertDialogTrigger>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogIcon intent="warning" />
+            <AlertDialogTitle>Transfer ownership?</AlertDialogTitle>
+          </AlertDialogHeader>
+          <AlertDialogBody>
+            <AlertDialogDescription>
+              Choose a new owner first.
+            </AlertDialogDescription>
+          </AlertDialogBody>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction disabled>Transfer</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+    ),
+  },
+  {
+    id: "without-icon",
+    title: "Without icon",
+    code: `<AlertDialog>
+  <AlertDialogTrigger asChild>
+    <Button size="md" variant="soft">
+      Sign out
+    </Button>
+  </AlertDialogTrigger>
+  <AlertDialogContent>
+    <AlertDialogHeader>
+      <AlertDialogTitle>Sign out of all devices?</AlertDialogTitle>
+    </AlertDialogHeader>
+    <AlertDialogBody>
+      <AlertDialogDescription>
+        You'll need to sign in again on your phone and laptop.
+      </AlertDialogDescription>
+    </AlertDialogBody>
+    <AlertDialogFooter>
+      <AlertDialogCancel>Cancel</AlertDialogCancel>
+      <AlertDialogAction variant="default">Sign out</AlertDialogAction>
+    </AlertDialogFooter>
+  </AlertDialogContent>
+</AlertDialog>`,
+    children: (
+      <AlertDialog>
+        <AlertDialogTrigger asChild>
+          <Button size="md" variant="soft">
+            Sign out
+          </Button>
+        </AlertDialogTrigger>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Sign out of all devices?</AlertDialogTitle>
+          </AlertDialogHeader>
+          <AlertDialogBody>
+            <AlertDialogDescription>
+              You'll need to sign in again on your phone and laptop.
+            </AlertDialogDescription>
+          </AlertDialogBody>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction variant="default">Sign out</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     ),
   },
   {
     id: "composition",
     title: "Rich body",
-    description:
-      "`AlertDialogBody` is a plain layout slot, so a confirmation can spell out exactly what is lost before the destructive action is offered.",
-    code: compositionCode,
+    code: `<AlertDialog>
+  <AlertDialogTrigger asChild>
+    <Button size="md" variant="danger">
+      Delete payroll run
+    </Button>
+  </AlertDialogTrigger>
+  <AlertDialogContent size="default">
+    <AlertDialogHeader>
+      <AlertDialogIcon intent="danger" />
+      <AlertDialogTitle>Delete the November payroll run?</AlertDialogTitle>
+    </AlertDialogHeader>
+    <AlertDialogBody className="flex-col gap-[var(--bh-space-lg-10)]">
+      <AlertDialogDescription>
+        This removes the payroll run and everything attached to it:
+      </AlertDialogDescription>
+      <ul className="grid list-disc gap-[var(--bh-space-xs-4)] ps-[var(--bh-space-4xl-20)] text-sm text-[var(--bh-content-subtle)]">
+        <li>24 payslips and their PDF copies</li>
+        <li>All bonuses and deductions for November</li>
+        <li>The bank transfer file for 30 November</li>
+      </ul>
+    </AlertDialogBody>
+    <AlertDialogFooter>
+      <AlertDialogCancel>Cancel</AlertDialogCancel>
+      <AlertDialogAction>Delete payroll run</AlertDialogAction>
+    </AlertDialogFooter>
+  </AlertDialogContent>
+</AlertDialog>`,
     children: (
       <AlertDialog>
         <AlertDialogTrigger asChild>
@@ -526,11 +568,71 @@ const alertDialogAlternatives: DocAlternative[] = [
     ),
   },
   {
+    id: "controlled",
+    title: "Controlled",
+    code: `const [open, setOpen] = React.useState(false)
+const [status, setStatus] = React.useState("Your order is on its way.")
+
+return (
+  <div className="flex flex-wrap items-center gap-3">
+    <AlertDialog open={open} onOpenChange={setOpen}>
+      <AlertDialogTrigger asChild>
+        <Button size="md" variant="secondary">
+          Cancel order
+        </Button>
+      </AlertDialogTrigger>
+      <AlertDialogContent>
+        <AlertDialogHeader>
+          <AlertDialogIcon intent="warning" />
+          <AlertDialogTitle>Cancel this order?</AlertDialogTitle>
+        </AlertDialogHeader>
+        <AlertDialogBody>
+          <AlertDialogDescription>
+            We'll refund EGP 250 to your card within 5 days.
+          </AlertDialogDescription>
+        </AlertDialogBody>
+        <AlertDialogFooter>
+          <AlertDialogCancel>Keep order</AlertDialogCancel>
+          <AlertDialogAction onClick={() => setStatus("Order cancelled.")}>
+            Cancel order
+          </AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
+    <p className="text-sm text-[var(--bh-content-subtle)]" role="status">
+      {status}
+    </p>
+  </div>
+)`,
+    children: <ControlledExample />,
+  },
+  {
     id: "rtl",
-    title: "RTL",
-    description:
-      "Arabic copy mirrors the header icon, the text alignment, and the cancel/action order; the content inherits `dir` because the dialog is portalled out of the page flow.",
-    code: rtlCode,
+    title: "Right to left",
+    code: `<div dir="rtl">
+  <AlertDialog>
+    <AlertDialogTrigger asChild>
+      <Button size="md" variant="danger">
+        حذف المشروع
+      </Button>
+    </AlertDialogTrigger>
+    <AlertDialogContent dir="rtl">
+      <AlertDialogHeader>
+        <AlertDialogIcon intent="danger" />
+        <AlertDialogTitle>هل تريد حذف هذا المشروع؟</AlertDialogTitle>
+      </AlertDialogHeader>
+      <AlertDialogBody>
+        <AlertDialogDescription>
+          لا يمكن التراجع عن ذلك. ستُحذف كل الشاشات والتعليقات.
+        </AlertDialogDescription>
+      </AlertDialogBody>
+      <AlertDialogFooter>
+        <AlertDialogCancel>إلغاء</AlertDialogCancel>
+        <AlertDialogAction>حذف المشروع</AlertDialogAction>
+      </AlertDialogFooter>
+    </AlertDialogContent>
+  </AlertDialog>
+</div>`,
     children: (
       <div dir="rtl">
         <AlertDialog>
@@ -542,12 +644,11 @@ const alertDialogAlternatives: DocAlternative[] = [
           <AlertDialogContent dir="rtl">
             <AlertDialogHeader>
               <AlertDialogIcon intent="danger" />
-              <AlertDialogTitle>هل تريد حذف تطبيق عيادات أتريب؟</AlertDialogTitle>
+              <AlertDialogTitle>هل تريد حذف هذا المشروع؟</AlertDialogTitle>
             </AlertDialogHeader>
             <AlertDialogBody>
               <AlertDialogDescription>
-                لا يمكن التراجع عن هذا الإجراء. سيتم حذف جميع الشاشات والنماذج
-                الأولية والتعليقات في المشروع نهائيًا.
+                لا يمكن التراجع عن ذلك. ستُحذف كل الشاشات والتعليقات.
               </AlertDialogDescription>
             </AlertDialogBody>
             <AlertDialogFooter>
