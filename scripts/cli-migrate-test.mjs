@@ -53,6 +53,9 @@ export function Buttons({ size, compact, options }) {
       <Button size={size}>variable</Button>
       <Button size={compact ? "sm" : "lg"}>conditional</Button>
       <Button {...{ size: "sm" }}>spread</Button>
+      <Button {...buttonProps}>spread variable</Button>
+      <Button {...buttonProps} size="default">size after spread</Button>
+      <Button {...{ onClick }}>spread without size</Button>
     </>
   )
 }
@@ -93,6 +96,9 @@ export function Buttons({ size, compact, options }) {
       <Button size={size}>variable</Button>
       <Button size={compact ? "sm" : "lg"}>conditional</Button>
       <Button {...{ size: "sm" }}>spread</Button>
+      <Button {...buttonProps}>spread variable</Button>
+      <Button {...buttonProps} size="default">size after spread</Button>
+      <Button {...{ onClick }}>spread without size</Button>
     </>
   )
 }
@@ -407,7 +413,7 @@ async function testFullMigration() {
       `missing follow-up ${expected}\n${followUps.join("\n")}`
     )
   }
-  assert.equal(followUps.length, 9, followUps.join("\n"))
+  assert.equal(followUps.length, 10, followUps.join("\n"))
 
   const text = await runCliFrom(root, "migrate", "sizes")
   assert.match(text.stdout, /^Dry run: Migrated control sizes to the shared scale/)

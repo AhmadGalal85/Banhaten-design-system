@@ -487,15 +487,20 @@ function scanJsxTags(scan, bindings, evidence) {
     }
 
     const entry = SIZE_PROP_MAPS[component]
+    const size = attributes.attributes.find((attribute) => attribute.name === "size")
     for (const spread of attributes.spreads) {
-      if (/\bsize\b/.test(source.slice(spread.start, spread.end))) {
-        scan.followUps.push(
-          followUp(scan, spread.start, `<${tagName}> spreads props that set size; map the value by hand (${describeMap(entry)})`)
-        )
-      }
+      // A later `size` prop wins over anything the spread sets.
+      if (size && size.start > spread.start) continue
+      const text = source.slice(spread.start, spread.end)
+      // An inline object shows its keys; anything else (`{...props}`, `{...getProps()}`) may set size.
+      const inlineObject = /^\{\s*\.\.\.\s*\{/.test(text)
+      if (inlineObject && !/\bsize\b/.test(text)) continue
+      const reason = inlineObject ? "spreads props that set size" : `spreads ${text} that may set size`
+      scan.followUps.push(
+        followUp(scan, spread.start, `<${tagName}> ${reason}; map the value by hand (${describeMap(entry)})`)
+      )
     }
 
-    const size = attributes.attributes.find((attribute) => attribute.name === "size")
     if (!size) continue
     if (size.kind === "boolean") continue
 
