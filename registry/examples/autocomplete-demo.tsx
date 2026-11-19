@@ -47,12 +47,12 @@ const peopleOptions = withPortraits([
   },
 ])
 
-// Atrib Labs clients, each with the status of its project.
+// Projects, each with its status.
 const projectOptions = [
-  { value: "tokens", label: "Nile Shipping", addonText: "In review", itemType: "dot" as const },
-  { value: "inputs", label: "Atrib Clinics", addonText: "Ready", itemType: "dot" as const },
-  { value: "tables", label: "Qalyubia Fresh", addonText: "Planned", itemType: "dot" as const },
-  { value: "forms", label: "Moshtohor Farms", addonText: "Discovery", itemType: "dot" as const },
+  { value: "tokens", label: "Website redesign", addonText: "In review", itemType: "dot" as const },
+  { value: "inputs", label: "Clinic booking app", addonText: "Ready", itemType: "dot" as const },
+  { value: "tables", label: "Banha bookshop site", addonText: "Planned", itemType: "dot" as const },
+  { value: "forms", label: "Support chat", addonText: "Discovery", itemType: "dot" as const },
 ]
 
 const rtlOptions = withPortraits([
@@ -93,18 +93,18 @@ export function AutocompleteDemo() {
         <Autocomplete
           defaultValue={["tokens", "inputs"]}
           helperText="Selected values render with the Tag component."
-          label="Clients"
+          label="Projects"
           options={projectOptions}
-          placeholder="Add clients"
+          placeholder="Add projects"
           selectionMode="multiple"
         />
       </div>
 
       <div className="grid min-w-0 content-start gap-[var(--bh-space-4xl-20)]">
         <Autocomplete
-          label="Client"
+          label="Project"
           options={projectOptions}
-          placeholder="Search clients"
+          placeholder="Search projects"
           variant="soft"
         />
 
