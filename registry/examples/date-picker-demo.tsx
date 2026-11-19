@@ -6,7 +6,7 @@ import {
   type CalendarRange,
 } from "@/components/ui/date-picker"
 
-// The 8:10 train to Ramses, and the Banha University hall booking.
+// A March appointment and a February to March report period.
 const selectedDate = new Date(2027, 2, 18)
 const selectedRange: CalendarRange = {
   from: new Date(2027, 1, 15),
