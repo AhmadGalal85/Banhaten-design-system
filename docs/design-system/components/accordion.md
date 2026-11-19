@@ -30,8 +30,8 @@ Generated from `recommendedFor` and `avoidWhen` in the component's registry cont
 ```tsx
 <Accordion type="single" collapsible>
   <AccordionItem value="billing">
-    <AccordionTrigger>Trains to Cairo</AccordionTrigger>
-    <AccordionContent>Every 20 to 30 minutes from Banha.</AccordionContent>
+    <AccordionTrigger>Opening hours</AccordionTrigger>
+    <AccordionContent>Open daily, 9 AM to 5 PM.</AccordionContent>
   </AccordionItem>
 </Accordion>
 ```

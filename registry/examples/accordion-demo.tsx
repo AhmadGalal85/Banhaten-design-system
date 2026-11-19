@@ -9,24 +9,21 @@ export function AccordionDemo() {
   return (
     <Accordion type="single" collapsible defaultValue="support" variant="bordered">
       <AccordionItem value="support">
-        <AccordionTrigger>How do I get to Banha from Cairo?</AccordionTrigger>
+        <AccordionTrigger>How do I reset my password?</AccordionTrigger>
         <AccordionContent>
-          Take the train from Ramses station. Express trains reach Banha in about
-          45 minutes and run all day.
+          Open Settings, then Security. We'll email you a link.
         </AccordionContent>
       </AccordionItem>
       <AccordionItem value="billing">
-        <AccordionTrigger>Where can I park near Farid Nada Street?</AccordionTrigger>
+        <AccordionTrigger>Can I change my plan?</AccordionTrigger>
         <AccordionContent>
-          Use the public lot on Saad Zaghloul Street. It opens at 7 AM and costs
-          EGP 10 an hour.
+          Yes. Pick a new plan in Billing. It starts next month.
         </AccordionContent>
       </AccordionItem>
       <AccordionItem value="arabic">
-        <AccordionTrigger>متى يفتح تل أتريب للزوار؟</AccordionTrigger>
+        <AccordionTrigger>أين يقع مكتبكم؟</AccordionTrigger>
         <AccordionContent>
-          يفتح الموقع يومياً من التاسعة صباحاً حتى الرابعة عصراً. احمل معك الماء
-          وحذاءً مريحاً للمشي.
+          في شارع فريد ندا ببنها، ونفتح من التاسعة صباحاً حتى الخامسة مساءً.
         </AccordionContent>
       </AccordionItem>
     </Accordion>
