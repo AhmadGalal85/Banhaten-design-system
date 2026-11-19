@@ -38,7 +38,7 @@ import {
 } from "@/components/ui/task-list"
 
 const items: TaskListItem[] = [
-  { id: "1", label: "Book the bus to Al-Qanater", status: "done" },
+  { id: "1", label: "Book the bus for the trip", status: "done" },
   { id: "2", label: "Confirm the team headcount", status: "active" },
   { id: "3", label: "Collect EGP 350 per person", status: "pending" },
 ]

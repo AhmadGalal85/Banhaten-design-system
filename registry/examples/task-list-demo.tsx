@@ -4,9 +4,9 @@ import { Button } from "@/components/ui/button"
 import { TaskList, type TaskListItem } from "@/components/ui/task-list"
 
 const labels = [
-  "Book the bus to Al-Qanater",
+  "Book the bus for the trip",
   "Confirm the team headcount",
-  "Order fesikh and colored eggs",
+  "Order lunch for everyone",
   "Collect EGP 350 per person",
   "Share the pickup point",
 ]
