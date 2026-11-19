@@ -46,7 +46,7 @@ type ToolItem = {
   tone?: ToolTone
 }
 
-// Tools for the Atrib Labs workspace on Banhaten.
+// Tools for the Atrib Labs workspace.
 const popularTools: ToolItem[] = [
   {
     added: true,
@@ -55,7 +55,7 @@ const popularTools: ToolItem[] = [
     tone: "green",
   },
   {
-    description: "Send requests to Laila Mansour",
+    description: "Send requests to Laila",
     icon: PencilIcon,
     title: "Request & approve leave",
   },
@@ -65,27 +65,27 @@ const popularTools: ToolItem[] = [
     title: "Sync payroll and payslips",
   },
   {
-    description: "Reply to Farida Mostafa's queue",
+    description: "Reply to customer tickets",
     icon: GitPullRequestIcon,
     title: "Manage support tickets",
   },
   {
-    description: "Send train fares to Naguib",
+    description: "Send travel costs for approval",
     icon: WorkflowIcon,
     title: "Run expense approvals",
   },
 ]
 
-// Servers from the Banha businesses Atrib Labs builds for.
+// Servers the workspace connects to.
 const serverTools: ToolItem[] = [
-  { icon: BoxIcon, title: "Nile Shipping", tone: "blue" },
-  { icon: CloudIcon, title: "Qalyubia Fresh", tone: "green" },
-  { icon: Settings2Icon, title: "Moshtohor Farms", tone: "amber" },
-  { icon: MessageSquareIcon, title: "Atrib Clinics", tone: "sky" },
-  { icon: WorkflowIcon, title: "Banha University", tone: "blue" },
-  { icon: FileTextIcon, title: "Al-Fellal Bookshop" },
-  { icon: ShieldCheckIcon, title: "Farid Nada Pharmacy" },
-  { icon: CloudIcon, title: "Toukh Orchards", tone: "sky" },
+  { icon: BoxIcon, title: "Delivery tracker", tone: "blue" },
+  { icon: CloudIcon, title: "Online store", tone: "green" },
+  { icon: Settings2Icon, title: "Inventory", tone: "amber" },
+  { icon: MessageSquareIcon, title: "Clinic bookings", tone: "sky" },
+  { icon: WorkflowIcon, title: "Student portal", tone: "blue" },
+  { icon: FileTextIcon, title: "City Bookshop" },
+  { icon: ShieldCheckIcon, title: "Corner pharmacy" },
+  { icon: CloudIcon, title: "Calendar", tone: "sky" },
 ]
 
 const toolToneClassNames: Record<ToolTone, string> = {
