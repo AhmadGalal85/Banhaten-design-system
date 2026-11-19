@@ -6,19 +6,19 @@ import { ThinkingReasoning } from "@/components/ui/thinking-reasoning"
 import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
 
 const reasoning = [
-  "Reading the October invoice from Nile Shipping, then matching each line to the purchase order Naguib signed.",
-  "The invoice bills 14 pallets from Banha to Alexandria, but the delivery notes show that only 12 arrived.",
-  "Checking the fuel surcharge against the contract rate and confirming the EGP 1,850 handling fee was agreed.",
-  "Planning to flag the two missing pallets and to ask Nile Shipping for a corrected invoice before Thursday.",
-  "Scanning the September and August invoices to see whether the same pallet count error happened before.",
-  "Drafting a short reply to Naguib with the totals and the EGP 4,200 difference.",
+  "Reading the October invoice and the signed purchase order.",
+  "The invoice bills 14 boxes, but only 12 were delivered.",
+  "The EGP 1,850 delivery fee matches the contract.",
+  "I'll flag the two missing boxes and ask for a corrected invoice.",
+  "Checking earlier invoices for the same mistake.",
+  "Drafting a short reply to Naguib with the totals.",
 ]
 
 const arabicReasoning = [
-  "أقرأ فاتورة النيل للشحن لشهر أكتوبر، ثم أطابق كل بند مع أمر الشراء الذي وقّعه نجيب.",
-  "تحتسب الفاتورة 14 منصة من بنها إلى الإسكندرية، لكن إيصالات التسليم تُظهر وصول 12 فقط.",
-  "أراجع رسوم الوقود مقابل سعر العقد، وأتأكد أن رسوم المناولة البالغة 1,850 ج.م متفق عليها.",
-  "أخطط للإشارة إلى المنصتين الناقصتين وطلب فاتورة مصححة من النيل للشحن قبل الخميس.",
+  "أقرأ فاتورة أكتوبر وأمر الشراء الموقّع.",
+  "تحتسب الفاتورة 14 صندوقًا، لكن وصل 12 فقط.",
+  "رسوم التوصيل البالغة 1,850 ج.م تطابق العقد.",
+  "سأشير إلى الصندوقين الناقصين وأطلب فاتورة مصححة.",
 ]
 
 const delays = [700, 900, 800, 850, 800, 900]
@@ -66,31 +66,81 @@ export function ThinkingReasoningBase({ steps, done }) {
   )
 }`
 
-const doneCode = `<ThinkingReasoning defaultOpen duration={5} status="done" steps={steps} />`
+const stepsCode = `const steps = [
+  "Reading the October invoice and the signed purchase order.",
+  "The invoice bills 14 boxes, but only 12 were delivered.",
+  "The EGP 1,850 delivery fee matches the contract.",
+  "I'll flag the two missing boxes and ask for a corrected invoice.",
+  "Checking earlier invoices for the same mistake.",
+  "Drafting a short reply to Naguib with the totals.",
+]`
 
-const shortCode = `<ThinkingReasoning duration={2} status="done" steps={steps.slice(0, 2)} />`
+const thinkingCode = `${stepsCode}
 
-const labelsCode = `<div dir="rtl">
+return <ThinkingReasoning status="thinking" steps={steps} />`
+
+const doneCode = `${stepsCode}
+
+return <ThinkingReasoning duration={5} status="done" steps={steps} />`
+
+const defaultOpenCode = `${stepsCode}
+
+return <ThinkingReasoning defaultOpen duration={5} status="done" steps={steps} />`
+
+const shortCode = `<ThinkingReasoning
+  defaultOpen
+  duration={2}
+  status="done"
+  steps={[
+    "Reading the October invoice and the signed purchase order.",
+    "The invoice bills 14 boxes, but only 12 were delivered.",
+  ]}
+/>`
+
+const controlledCode = `${stepsCode}
+
+const [open, setOpen] = React.useState(false)
+
+return (
+  <div className="grid w-full gap-[var(--bh-space-3xl-16)]">
+    <ThinkingReasoning
+      duration={5}
+      onOpenChange={setOpen}
+      open={open}
+      status="done"
+      steps={steps}
+    />
+    <div>
+      <Button onClick={() => setOpen((value) => !value)} size="sm" variant="soft">
+        {open ? "Hide reasoning" : "Show reasoning"}
+      </Button>
+    </div>
+  </div>
+)`
+
+const labelsCode = `<div dir="rtl" className="w-full">
   <ThinkingReasoning
+    defaultOpen
     duration={4}
     labels={{
       duration: (seconds) => \` لمدة \${seconds} ث\`,
       thinking: "جارٍ التفكير…",
       thought: "فكّر",
     }}
-    status={status}
-    steps={steps}
+    status="done"
+    steps={[
+      "أقرأ فاتورة أكتوبر وأمر الشراء الموقّع.",
+      "تحتسب الفاتورة 14 صندوقًا، لكن وصل 12 فقط.",
+      "رسوم التوصيل البالغة 1,850 ج.م تطابق العقد.",
+      "سأشير إلى الصندوقين الناقصين وأطلب فاتورة مصححة.",
+    ]}
   />
 </div>`
 
 function ScriptedBlock({
-  dir,
-  labels,
   reserveSpace,
   steps,
 }: {
-  dir?: "rtl"
-  labels?: React.ComponentProps<typeof ThinkingReasoning>["labels"]
   reserveSpace?: boolean
   steps: readonly string[]
 }) {
@@ -98,21 +148,41 @@ function ScriptedBlock({
   const scripted = useScriptedReasoning(run, steps)
 
   return (
-    <div className="grid w-full gap-[var(--bh-space-3xl-16)]" dir={dir}>
+    <div className="grid w-full gap-[var(--bh-space-3xl-16)]">
       <ThinkingReasoning
         duration={Math.round(
           steps.reduce((sum, _, index) => sum + delays[index % delays.length], 0) /
             1000
         )}
         key={run}
-        labels={labels}
         reserveSpace={reserveSpace}
         status={scripted.status}
         steps={scripted.steps}
       />
       <div>
         <Button onClick={() => setRun((value) => value + 1)} size="md" variant="soft">
-          {dir === "rtl" ? "إعادة التشغيل" : "Replay"}
+          Replay
+        </Button>
+      </div>
+    </div>
+  )
+}
+
+function ControlledExample() {
+  const [open, setOpen] = React.useState(false)
+
+  return (
+    <div className="grid w-full gap-[var(--bh-space-3xl-16)]">
+      <ThinkingReasoning
+        duration={5}
+        onOpenChange={setOpen}
+        open={open}
+        status="done"
+        steps={reasoning}
+      />
+      <div>
+        <Button onClick={() => setOpen((value) => !value)} size="sm" variant="soft">
+          {open ? "Hide reasoning" : "Show reasoning"}
         </Button>
       </div>
     </div>
@@ -124,7 +194,7 @@ export function ThinkingReasoningPage() {
     <ComponentDocPage
       componentId="thinking-reasoning"
       title="Thinking Reasoning"
-      description="An animated, collapsible reasoning block: a shimmering label reveals sentences as they arrive, auto-scrolls behind soft fades, then folds into a Thought for Ns summary that unfolds on demand."
+      description="A collapsible block that shows an AI's reasoning as it thinks."
       base={{
         children: <ScriptedBlock reserveSpace steps={reasoning} />,
         code: baseCode,
@@ -160,20 +230,34 @@ export function ThinkingReasoningPage() {
 
 const alternatives: DocAlternative[] = [
   {
-    id: "done-open",
-    title: "Finished and unfolded",
-    description:
-      "A completed block opened by default: the summary toggle is enabled, the viewport becomes keyboard scrollable, and fades follow the scroll position.",
+    id: "thinking",
+    title: "Thinking",
+    code: thinkingCode,
+    children: <ThinkingReasoning status="thinking" steps={reasoning} />,
+  },
+  {
+    id: "done",
+    title: "Done",
     code: doneCode,
+    children: <ThinkingReasoning duration={5} status="done" steps={reasoning} />,
+  },
+  {
+    id: "done-open",
+    title: "Default open",
+    code: defaultOpenCode,
     children: (
       <ThinkingReasoning defaultOpen duration={5} status="done" steps={reasoning} />
     ),
   },
   {
+    id: "controlled",
+    title: "Controlled",
+    code: controlledCode,
+    children: <ControlledExample />,
+  },
+  {
     id: "short",
     title: "Short reasoning",
-    description:
-      "With fewer sentences than the cap the viewport grows to fit the content and no fades or auto-scroll apply.",
     code: shortCode,
     children: (
       <ThinkingReasoning
@@ -186,20 +270,22 @@ const alternatives: DocAlternative[] = [
   },
   {
     id: "rtl",
-    title: "RTL with localized labels",
-    description:
-      "Arabic reasoning inherits direction; the header, chevron, and rows use logical alignment and every label is supplied through the labels prop.",
+    title: "Right to left",
     code: labelsCode,
     children: (
-      <ScriptedBlock
-        dir="rtl"
-        labels={{
-          duration: (seconds) => ` لمدة ${seconds} ث`,
-          thinking: "جارٍ التفكير…",
-          thought: "فكّر",
-        }}
-        steps={arabicReasoning}
-      />
+      <div dir="rtl" className="w-full">
+        <ThinkingReasoning
+          defaultOpen
+          duration={4}
+          labels={{
+            duration: (seconds) => ` لمدة ${seconds} ث`,
+            thinking: "جارٍ التفكير…",
+            thought: "فكّر",
+          }}
+          status="done"
+          steps={arabicReasoning}
+        />
+      </div>
     ),
   },
 ]
