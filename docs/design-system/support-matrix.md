@@ -9,7 +9,7 @@
 | TypeScript | Bundler-style module resolution; copied source is TypeScript/TSX |
 | Browsers | Current stable Chrome/Edge, Firefox, and Safari; previous major versions are best-effort until they are included in automated release testing |
 | Direction | Inherited LTR and RTL; explicit component overrides where documented |
-| Fonts | Inter for Latin and IBM Plex Sans Arabic for Arabic, installed by the CLI |
+| Fonts | Inter for Latin and Noto Sans Arabic for Arabic, installed by the CLI |
 | Package managers | npm, pnpm, Yarn, and Bun install hints |
 | Tooling | Vite configured automatically when detected; framework-neutral source installation otherwise |
 

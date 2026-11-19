@@ -50,7 +50,7 @@ Without Vite, the CLI installs Tailwind and writes the configured global stylesh
 
 ## Fonts and direction
 
-The generated stylesheet imports Inter weights 400–700 and IBM Plex Sans Arabic weights 400–700. Set document language and direction at the application boundary:
+The generated stylesheet imports Inter weights 400–700 and Noto Sans Arabic weights 400–700. Set document language and direction at the application boundary:
 
 ```tsx
 <html lang="ar" dir="rtl" data-theme="gray" data-radius="default">
