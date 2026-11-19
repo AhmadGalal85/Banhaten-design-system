@@ -15,6 +15,7 @@ Use these docs with the live playground.
 - [Templates](./templates.md): 60 page, flow, and widget compositions built from Banhaten tokens and components.
 - [Template Gap Audit](./template-gap-audit.md): composition friction and prioritized candidates revealed by the template catalog.
 - [Archive](../archive/README.md): dated audits and reports, including the shadcn/ui launch comparison. Kept as records, not current guidance.
+- [Demo Content](./demo-content.md): how to write copy for demos, examples and Figma cards: short titles, plain sentences, a light Banha touch.
 - [Component Docs Pattern](./component-docs-pattern.md): the Base / Anatomy / Alternatives shape every playground component page follows.
 - [Components](./components/README.md): component markdown catalog.
 - [Icon System](./icons.md): icon guidance and explorer notes.
