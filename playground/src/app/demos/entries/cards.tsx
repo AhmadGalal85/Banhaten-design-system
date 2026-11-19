@@ -19,24 +19,24 @@ const copy = {
     articles: [
       {
         description:
-          "How a small team in Banha rebuilt its design tokens and cut the time to ship a new screen by half.",
+          "How a small Banha team halved the time it takes to ship a new screen.",
         id: "tokens",
         subtitle: "Design systems · 6 min read",
-        title: "Tokens that scale with the team",
+        title: "Tokens that scale",
       },
       {
         description:
-          "Notes from a year of testing right-to-left layouts, from mirrored icons to number formatting.",
+          "What a year of right-to-left testing taught us, from icons to numbers.",
         id: "rtl",
         subtitle: "Localization · 8 min read",
         title: "Designing for both directions",
       },
       {
         description:
-          "A walk through the Atrib Labs review process: how feedback is gathered, weighed and turned into the next iteration, with examples from three recent launches.",
+          "How we gather feedback and turn it into the next version. With examples from three recent launches.",
         id: "reviews",
         subtitle: "Process · 12 min read",
-        title: "Design reviews that people look forward to",
+        title: "Better design reviews",
       },
     ],
   },
@@ -48,24 +48,24 @@ const copy = {
     articles: [
       {
         description:
-          "كيف أعاد فريق صغير في بنها بناء رموز التصميم وقلّص وقت إطلاق الشاشة الجديدة إلى النصف.",
+          "كيف قلّص فريق صغير في بنها وقت إطلاق الشاشة الجديدة إلى النصف.",
         id: "tokens",
         subtitle: "أنظمة التصميم · قراءة 6 دقائق",
-        title: "رموز تنمو مع الفريق",
+        title: "رموز تنمو معك",
       },
       {
         description:
-          "ملاحظات من عام كامل في اختبار التخطيطات من اليمين إلى اليسار، من انعكاس الأيقونات إلى تنسيق الأرقام.",
+          "ما تعلمناه من عام في اختبار الاتجاه من اليمين إلى اليسار، من الأيقونات إلى الأرقام.",
         id: "rtl",
         subtitle: "التوطين · قراءة 8 دقائق",
         title: "التصميم للاتجاهين",
       },
       {
         description:
-          "جولة في عملية المراجعة داخل أتريب لابز: كيف تُجمع الملاحظات وتُوزن وتتحول إلى النسخة التالية، مع أمثلة من ثلاثة إطلاقات حديثة.",
+          "كيف نجمع الملاحظات ونحولها إلى النسخة التالية. مع أمثلة من ثلاثة إطلاقات حديثة.",
         id: "reviews",
         subtitle: "العملية · قراءة 12 دقيقة",
-        title: "مراجعات تصميم يتطلع إليها الجميع",
+        title: "مراجعات تصميم أفضل",
       },
     ],
   },
