@@ -121,7 +121,7 @@ export function SelectDemo() {
         <SelectMenuItem
           dir="rtl"
           itemType="company"
-          label="أتريب لابس"
+          label="أتريب لابز"
           addonText="حساب الشركة"
         />
         <SelectMenuItem
