@@ -101,16 +101,17 @@ export function Demo({ direction }: { direction: DemoDirection }) {
         <>
           <Menu dir={direction}>
             <MenuTrigger asChild>
-              <button
+              <Button
                 aria-label={text.trigger}
-                className="rounded-full outline-none focus-visible:ring-2 focus-visible:ring-[var(--bh-border-brand-strong)]"
-                type="button"
+                shape="pill"
+                size="icon-md"
+                variant="ghost"
               >
                 <Avatar size="lg">
                   <AvatarImage alt="" src={portraits[0]} />
                   <AvatarFallback dir={direction}>{text.initials}</AvatarFallback>
                 </Avatar>
-              </button>
+              </Button>
             </MenuTrigger>
             <MenuPortal>
               <MenuContent
