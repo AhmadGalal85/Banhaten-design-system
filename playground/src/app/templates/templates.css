@@ -304,9 +304,6 @@
   gap: var(--bh-space-xl-12);
   min-height: var(--bh-space-17xl-288);
   padding: var(--bh-space-4xl-20);
-  border: var(--bh-border-width-default) solid var(--bh-border-brand-subtle);
-  border-radius: var(--bh-control-lg);
-  background: var(--bh-bg-brand-subtle);
 }
 
 .bh-template-feature-panel p {

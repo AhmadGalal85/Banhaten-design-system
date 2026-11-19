@@ -15,7 +15,7 @@ import { Alert } from "@/components/ui/alert"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardSurface } from "@/components/ui/card"
-import { Checkbox } from "@/components/ui/checkbox"
+import { CheckboxField } from "@/components/ui/checkbox"
 import { Divider } from "@/components/ui/divider"
 import { InputOTP } from "@/components/ui/input-otp"
 import { Progress } from "@/components/ui/progress"
@@ -49,12 +49,12 @@ export function AuthenticationFamily({ template }: FamilyProps) {
   if (variant === 1) {
     return (
       <div className="bh-template-split">
-        <div className="bh-template-feature-panel">
+        <CardSurface className="bh-template-feature-panel w-full [--bh-card-bg:var(--bh-bg-brand-subtle)] [--bh-card-border:var(--bh-border-brand-subtle)]">
           <Badge badgeStyle="light" color="blue">Secure workspace</Badge>
           <strong className="bh-template-display">{primaryValue}</strong>
           <p>{secondaryValue}</p>
           <TemplateProgressList items={items} values={[100, 84, 72]} />
-        </div>
+        </CardSurface>
         <TemplateForm action={action} fields={items.slice(0, 2)} secondaryAction="Use SSO" />
       </div>
     )
@@ -133,10 +133,7 @@ export function AuthenticationFamily({ template }: FamilyProps) {
         </span>
       </div>
       <TemplateForm action={action} fields={items.slice(0, 2)} secondaryAction={secondaryValue} />
-      <label className="flex items-center justify-center gap-[var(--bh-space-md-8)] text-[length:var(--bh-text-body-xs-regular-font-size)] text-[var(--bh-content-subtle)]">
-        <Checkbox defaultChecked />
-        {items[2]}
-      </label>
+      <CheckboxField className="justify-self-center" defaultChecked label={items[2]} />
     </div>
   )
 }
@@ -408,7 +405,7 @@ export function DataFamily({ template }: FamilyProps) {
       <div className="grid gap-[var(--bh-space-xl-12)]">
         <ActionPanel action={action} description={secondaryValue} title={primaryValue} />
         <Tabs fullWidth items={[...items]} size="md" variant="underline" />
-        <TemplateList activeIndex={0} items={["Owner · Ahmed", "Region · Qalyubia", "Plan · Enterprise"]} />
+        <TemplateList activeIndex={0} items={["Owner · Ahmed", "Region · Cairo", "Plan · Enterprise"]} />
       </div>
     )
   }
@@ -478,7 +475,7 @@ export function DataFamily({ template }: FamilyProps) {
         <MetricCard label={items[1]} value={secondaryValue} />
         <MetricCard label={items[2]} value="36 archived" />
       </div>
-      <TemplateList activeIndex={0} items={["Qalyubia Fresh", "Nile Shipping", "Atrib Clinics"]} withAvatars />
+      <TemplateList activeIndex={0} items={["Fresh Market", "Fast Freight", "City Clinic"]} withAvatars />
     </div>
   )
 }

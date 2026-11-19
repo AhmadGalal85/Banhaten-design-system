@@ -29,6 +29,7 @@ import {
   ChartTooltipContent,
 } from "@/components/ui/chart"
 import { Input } from "@/components/ui/input"
+import { Item, ItemActions, ItemContent, ItemGroup, ItemTitle } from "@/components/ui/item"
 import { Progress } from "@/components/ui/progress"
 import { Toggle } from "@/components/ui/toggle"
 import { cn } from "@/lib/utils"
@@ -224,15 +225,15 @@ export function TemplateList({
   withAvatars?: boolean
 }) {
   return (
-    <CardSurface className="bh-template-surface overflow-hidden p-0">
-      <div className="divide-y divide-[var(--bh-border-subtle)]">
+    <CardSurface className="bh-template-surface overflow-hidden p-[var(--bh-space-xs-4)]">
+      <ItemGroup>
         {items.map((item, index) => (
-          <div
-            className={cn(
-              "flex min-w-0 items-center gap-[var(--bh-space-md-8)] px-[var(--bh-space-xl-12)] py-[var(--bh-space-lg-10)]",
-              activeIndex === index && "bg-[var(--bh-bg-brand-subtle)]"
-            )}
+          <Item
+            aria-current={activeIndex === index ? "true" : undefined}
             key={`${item}-${index}`}
+            role="listitem"
+            size="sm"
+            variant={activeIndex === index ? "muted" : "default"}
           >
             {withAvatars ? (
               <Avatar size="sm">
@@ -252,18 +253,20 @@ export function TemplateList({
                 className="size-[var(--bh-icon-size-default)] shrink-0 text-[var(--bh-content-muted)]"
               />
             )}
-            <span className="min-w-0 flex-1 truncate text-[length:var(--bh-text-body-xs-medium-font-size)] font-[var(--bh-text-body-xs-medium-font-weight)] text-[var(--bh-content-default)]">
-              {item}
-            </span>
+            <ItemContent>
+              <ItemTitle className="truncate">{item}</ItemTitle>
+            </ItemContent>
+            <ItemActions>
             <Badge
               badgeStyle="light"
               color={index === activeIndex ? "blue" : index === items.length - 1 ? "amber" : "neutral"}
             >
               {index === activeIndex ? "Active" : index === items.length - 1 ? "Next" : "Ready"}
             </Badge>
-          </div>
+            </ItemActions>
+          </Item>
         ))}
-      </div>
+      </ItemGroup>
     </CardSurface>
   )
 }
