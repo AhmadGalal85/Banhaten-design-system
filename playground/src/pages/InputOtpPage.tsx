@@ -7,31 +7,10 @@ import {
   inputOtpSizes,
   inputOtpStates,
   inputOtpVariants,
-  type InputOtpDirection,
-  type InputOtpState,
 } from "./shared/specs"
 
 // Rendered through the shared shell, which appends RegistryComponentDocs
 // (installation, usage, composition, API reference, RTL, live variants).
-
-function getInputOtpDemoProps(
-  direction: InputOtpDirection,
-  state: InputOtpState
-): React.ComponentProps<typeof InputOTP> {
-  const isRtl = direction === "rtl"
-  const isFilled = state === "filled" || state === "disabled"
-
-  return {
-    defaultValue: isFilled ? "482159" : state === "error" ? "482" : undefined,
-    dir: direction,
-    errorMessage: isRtl ? "الرمز غير مكتمل." : "The code is incomplete.",
-    label: isRtl ? "رمز التحقق" : "Verification code",
-    message: isRtl
-      ? "أدخل الرمز المرسل إلى هاتفك."
-      : "Enter the code we texted to your phone.",
-    state,
-  }
-}
 
 const baseCode = `import { InputOTP } from "@/components/ui/input-otp"
 
@@ -45,156 +24,6 @@ export function InputOTPBase() {
   )
 }`
 
-const statesCode = `<div className="grid gap-5 sm:grid-cols-2">
-  <InputOTP
-    label="Verification code"
-    message="Enter the code we texted to your phone."
-    state="default"
-  />
-  <InputOTP
-    defaultValue="482159"
-    label="Verification code"
-    message="Enter the code we texted to your phone."
-    state="filled"
-  />
-  <InputOTP
-    defaultValue="482"
-    errorMessage="The code is incomplete."
-    label="Verification code"
-    state="error"
-  />
-  <InputOTP
-    defaultValue="482159"
-    label="Verification code"
-    message="Enter the code we texted to your phone."
-    state="disabled"
-  />
-</div>`
-
-const stylesCode = `<div className="grid gap-5 xl:grid-cols-2">
-  {inputOtpVariants.map((variant) => (
-    <div key={variant.id} className="grid gap-4">
-      {inputOtpSizes.map((size) => (
-        <div key={size.id} className="grid gap-4 md:grid-cols-2">
-          {inputOtpStates.map((state) => (
-            <InputOTP
-              key={state.id}
-              defaultValue={
-                state.id === "filled" || state.id === "disabled"
-                  ? "482159"
-                  : state.id === "error"
-                    ? "482"
-                    : undefined
-              }
-              errorMessage="The code is incomplete."
-              label="Verification code"
-              message="Enter the code we texted to your phone."
-              size={size.id}
-              state={state.id}
-              variant={variant.id}
-            />
-          ))}
-        </div>
-      ))}
-    </div>
-  ))}
-</div>`
-
-const groupingCode = `<div className="grid gap-5">
-  <InputOTP
-    defaultValue="482159"
-    groupSize={3}
-    label="Verification code"
-    length={6}
-    message="Enter the code we texted to your phone."
-    state="filled"
-    variant="default"
-  />
-  <InputOTP
-    defaultValue="4821"
-    groupSize={2}
-    label="Verification code"
-    length={4}
-    message="Enter the code we texted to your phone."
-    size="sm"
-    state="filled"
-    variant="soft"
-  />
-  <InputOTP
-    defaultValue="48215983"
-    groupSize={4}
-    label="Verification code"
-    length={8}
-    mask
-    message="Enter the code we texted to your phone."
-    state="filled"
-  />
-</div>`
-
-const labelCode = `<div className="grid gap-5 sm:grid-cols-2">
-  <InputOTP defaultValue="482159" isRequired label="Verification code" state="filled" />
-  <InputOTP
-    defaultValue="482159"
-    isOptional
-    label="Verification code"
-    optionalText="(Optional)"
-    state="filled"
-  />
-  <InputOTP
-    aria-label="Verification code"
-    defaultValue="482159"
-    hasHelperText={false}
-    hasLabel={false}
-    state="filled"
-  />
-  <InputOTP
-    label="Verification code"
-    message="Enter the code we texted to your phone."
-    placeholder="0"
-  />
-</div>`
-
-const rtlCode = `<div dir="rtl" className="grid gap-5">
-  <InputOTP
-    defaultValue="482159"
-    dir="rtl"
-    groupSize={3}
-    label="رمز التحقق"
-    length={6}
-    message="أدخل الرمز المرسل إلى هاتفك."
-    state="filled"
-    variant="default"
-  />
-  <InputOTP
-    defaultValue="4821"
-    dir="rtl"
-    groupSize={2}
-    label="رمز التحقق"
-    length={4}
-    message="أدخل الرمز المرسل إلى هاتفك."
-    size="sm"
-    state="filled"
-    variant="soft"
-  />
-  <InputOTP
-    defaultValue="48215983"
-    dir="rtl"
-    groupSize={4}
-    label="رمز التحقق"
-    length={8}
-    mask
-    message="أدخل الرمز المرسل إلى هاتفك."
-    state="filled"
-  />
-  <InputOTP
-    defaultValue="482"
-    dir="rtl"
-    errorMessage="الرمز غير مكتمل."
-    label="رمز التحقق"
-    state="error"
-  />
-</div>`
-
 export function InputOtpPage({
   direction,
   tokens,
@@ -206,7 +35,7 @@ export function InputOtpPage({
     <ComponentDocPage
       componentId="input-otp"
       title="Input OTP"
-      description="One-time passcode input composed from the Banhaten Input surface: default and soft slots, lg and md sizes, filled, error and disabled states, grouping and masking, and bilingual RTL behavior."
+      description="A row of boxes for typing a one-time code."
       tokens={tokens}
       base={{
         children: (
@@ -268,149 +97,364 @@ export function InputOtpPage({
   )
 }
 
+/* ------------------------------------------------------------------ */
+/* Live previews that need state                                       */
+/* ------------------------------------------------------------------ */
+
+function ControlledExample() {
+  const [code, setCode] = React.useState("")
+
+  return (
+    <div className="grid gap-3">
+      <InputOTP
+        label="Verification code"
+        message="Enter the code we texted to your phone."
+        onValueChange={setCode}
+        value={code}
+      />
+      <p className="text-sm text-[var(--bh-content-subtle)]">
+        {code.length > 0 ? `You typed ${code}` : "Nothing typed yet"}
+      </p>
+    </div>
+  )
+}
+
+function CompleteExample() {
+  const [verified, setVerified] = React.useState<string | null>(null)
+
+  return (
+    <div className="grid gap-3">
+      <InputOTP
+        label="Verification code"
+        message="We check the code as soon as it is complete."
+        onComplete={setVerified}
+        onValueChange={() => setVerified(null)}
+      />
+      {verified && (
+        <p className="text-sm text-[var(--bh-content-subtle)]" role="status">
+          Checking {verified}…
+        </p>
+      )}
+    </div>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+/* Examples, one per variation                                         */
+/* ------------------------------------------------------------------ */
+
 const inputOtpAlternatives: DocAlternative[] = [
   {
-    id: "states",
-    title: "States",
-    description:
-      "Default, filled, error, and disabled. Error swaps every slot ring to the danger alias and sets `aria-invalid` on each control.",
-    code: statesCode,
+    id: "sizes",
+    title: "Sizes",
+    code: `<div className="grid w-full gap-5">
+  <InputOTP label="Small" size="sm" />
+  <InputOTP label="Medium" size="md" />
+  <InputOTP label="Large" size="lg" />
+</div>`,
     children: (
-      <div className="grid w-full gap-5 sm:grid-cols-2">
-        {inputOtpStates.map((state) => (
-          <InputOTP
-            {...getInputOtpDemoProps("ltr", state.id)}
-            key={state.id}
-          />
-        ))}
+      <div className="grid w-full gap-5">
+        <InputOTP label="Small" size="sm" />
+        <InputOTP label="Medium" size="md" />
+        <InputOTP label="Large" size="lg" />
       </div>
     ),
   },
   {
     id: "styles",
-    title: "Styles and sizes",
-    description:
-      "Slots reuse the Input default and soft surfaces across both sizes and all four states, so an OTP field always matches the inputs around it.",
-    code: stylesCode,
+    title: "Variants",
+    code: `<div className="grid w-full gap-5">
+  <InputOTP label="Default" variant="default" />
+  <InputOTP label="Soft" variant="soft" />
+</div>`,
     children: (
-      <div className="grid w-full gap-5 xl:grid-cols-2">
-        {inputOtpVariants.map((variant) => (
-          <div
-            key={variant.id}
-            className="grid min-w-0 gap-4 rounded-md border border-border bg-background p-4"
-          >
-            <p className="text-sm font-medium">{variant.label}</p>
-            {inputOtpSizes.map((size) => (
-              <div key={`${variant.id}-${size.id}`} className="grid gap-3">
-                <p className="text-xs font-medium text-muted-foreground">
-                  {size.label}
-                </p>
-                <div className="grid gap-4 md:grid-cols-2">
-                  {inputOtpStates.map((state) => (
-                    <InputOTP
-                      {...getInputOtpDemoProps("ltr", state.id)}
-                      key={`${variant.id}-${size.id}-${state.id}`}
-                      size={size.id}
-                      variant={variant.id}
-                    />
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        ))}
+      <div className="grid w-full gap-5">
+        <InputOTP label="Default" variant="default" />
+        <InputOTP label="Soft" variant="soft" />
       </div>
+    ),
+  },
+  {
+    id: "states",
+    title: "Filled",
+    code: `<InputOTP
+  defaultValue="482159"
+  label="Verification code"
+  message="Enter the code we texted to your phone."
+  state="filled"
+/>`,
+    children: (
+      <InputOTP
+        defaultValue="482159"
+        label="Verification code"
+        message="Enter the code we texted to your phone."
+        state="filled"
+      />
+    ),
+  },
+  {
+    id: "invalid",
+    title: "Invalid",
+    code: `<InputOTP
+  defaultValue="482"
+  errorMessage="The code is incomplete."
+  label="Verification code"
+  state="error"
+/>`,
+    children: (
+      <InputOTP
+        defaultValue="482"
+        errorMessage="The code is incomplete."
+        label="Verification code"
+        state="error"
+      />
+    ),
+  },
+  {
+    id: "disabled",
+    title: "Disabled",
+    code: `<InputOTP
+  defaultValue="482159"
+  disabled
+  label="Verification code"
+  message="You can ask for a new code in 30 seconds."
+/>`,
+    children: (
+      <InputOTP
+        defaultValue="482159"
+        disabled
+        label="Verification code"
+        message="You can ask for a new code in 30 seconds."
+      />
+    ),
+  },
+  {
+    id: "read-only",
+    title: "Read only",
+    code: `<InputOTP
+  defaultValue="7310"
+  groupSize={4}
+  label="Pickup code"
+  length={4}
+  message="Show this code at the counter."
+  readOnly
+  state="filled"
+/>`,
+    children: (
+      <InputOTP
+        defaultValue="7310"
+        groupSize={4}
+        label="Pickup code"
+        length={4}
+        message="Show this code at the counter."
+        readOnly
+        state="filled"
+      />
+    ),
+  },
+  {
+    id: "length",
+    title: "Length",
+    code: `<InputOTP
+  groupSize={4}
+  label="Card PIN"
+  length={4}
+  message="The 4 digits on the back of your card."
+/>`,
+    children: (
+      <InputOTP
+        groupSize={4}
+        label="Card PIN"
+        length={4}
+        message="The 4 digits on the back of your card."
+      />
     ),
   },
   {
     id: "grouping",
-    title: "Grouping and masking",
-    description:
-      "`length` and `groupSize` drive the separators: six characters in threes, a four character code in pairs, and a masked eight character backup code in fours.",
-    code: groupingCode,
+    title: "Grouping",
+    code: `<InputOTP
+  groupSize={2}
+  label="Verification code"
+  length={6}
+  message="Enter the code we texted to your phone."
+/>`,
     children: (
-      <div className="grid w-full gap-5">
-        <InputOTP
-          {...getInputOtpDemoProps("ltr", "filled")}
-          groupSize={3}
-          length={6}
-          variant="default"
-        />
-        <InputOTP
-          {...getInputOtpDemoProps("ltr", "filled")}
-          defaultValue="4821"
-          groupSize={2}
-          length={4}
-          size="sm"
-          variant="soft"
-        />
-        <InputOTP
-          {...getInputOtpDemoProps("ltr", "filled")}
-          defaultValue="48215983"
-          groupSize={4}
-          length={8}
-          mask
-        />
-      </div>
+      <InputOTP
+        groupSize={2}
+        label="Verification code"
+        length={6}
+        message="Enter the code we texted to your phone."
+      />
+    ),
+  },
+  {
+    id: "masked",
+    title: "Masked",
+    code: `<InputOTP
+  defaultValue="48215983"
+  groupSize={4}
+  label="Backup code"
+  length={8}
+  mask
+  message="Use one of the codes you saved."
+  state="filled"
+/>`,
+    children: (
+      <InputOTP
+        defaultValue="48215983"
+        groupSize={4}
+        label="Backup code"
+        length={8}
+        mask
+        message="Use one of the codes you saved."
+        state="filled"
+      />
+    ),
+  },
+  {
+    id: "placeholder",
+    title: "Placeholder",
+    code: `<InputOTP
+  label="Verification code"
+  message="Enter the code we texted to your phone."
+  placeholder="0"
+/>`,
+    children: (
+      <InputOTP
+        label="Verification code"
+        message="Enter the code we texted to your phone."
+        placeholder="0"
+      />
     ),
   },
   {
     id: "label-and-helper",
-    title: "Label and helper",
-    description:
-      "Required marker, optional suffix, the group labelled only by `aria-label`, and a per-slot placeholder character.",
-    code: labelCode,
+    title: "Required",
+    code: `<InputOTP
+  isRequired
+  label="Verification code"
+  message="Enter the code we texted to your phone."
+/>`,
     children: (
-      <div className="grid w-full gap-5 sm:grid-cols-2">
-        <InputOTP
-          {...getInputOtpDemoProps("ltr", "filled")}
-          isRequired
-        />
-        <InputOTP
-          {...getInputOtpDemoProps("ltr", "filled")}
-          isOptional
-          optionalText="(Optional)"
-        />
-        <InputOTP
-          {...getInputOtpDemoProps("ltr", "filled")}
-          aria-label="Verification code"
-          hasHelperText={false}
-          hasLabel={false}
-        />
-        <InputOTP {...getInputOtpDemoProps("ltr", "default")} placeholder="0" />
-      </div>
+      <InputOTP
+        isRequired
+        label="Verification code"
+        message="Enter the code we texted to your phone."
+      />
     ),
   },
   {
+    id: "optional",
+    title: "Optional",
+    code: `<InputOTP
+  isOptional
+  label="Referral code"
+  message="Got one from a friend? Enter it here."
+  optionalText="(Optional)"
+/>`,
+    children: (
+      <InputOTP
+        isOptional
+        label="Referral code"
+        message="Got one from a friend? Enter it here."
+        optionalText="(Optional)"
+      />
+    ),
+  },
+  {
+    id: "without-label",
+    title: "Without a visible label",
+    code: `<InputOTP
+  aria-label="Verification code"
+  hasHelperText={false}
+  hasLabel={false}
+/>`,
+    children: (
+      <InputOTP
+        aria-label="Verification code"
+        hasHelperText={false}
+        hasLabel={false}
+      />
+    ),
+  },
+  {
+    id: "controlled",
+    title: "Controlled",
+    code: `const [code, setCode] = React.useState("")
+
+return (
+  <div className="grid gap-3">
+    <InputOTP
+      label="Verification code"
+      message="Enter the code we texted to your phone."
+      onValueChange={setCode}
+      value={code}
+    />
+    <p className="text-sm text-[var(--bh-content-subtle)]">
+      {code.length > 0 ? \`You typed \${code}\` : "Nothing typed yet"}
+    </p>
+  </div>
+)`,
+    children: <ControlledExample />,
+  },
+  {
+    id: "on-complete",
+    title: "On complete",
+    code: `const [verified, setVerified] = React.useState<string | null>(null)
+
+return (
+  <div className="grid gap-3">
+    <InputOTP
+      label="Verification code"
+      message="We check the code as soon as it is complete."
+      onComplete={setVerified}
+      onValueChange={() => setVerified(null)}
+    />
+    {verified && (
+      <p className="text-sm text-[var(--bh-content-subtle)]" role="status">
+        Checking {verified}…
+      </p>
+    )}
+  </div>
+)`,
+    children: <CompleteExample />,
+  },
+  {
     id: "rtl",
-    title: "RTL",
-    description:
-      "Arabic labels and helper text with the same groupings. Slot order, arrow-key navigation, and the separator all follow the resolved direction.",
-    code: rtlCode,
+    title: "Right to left",
+    code: `<div dir="rtl" className="grid w-full gap-5">
+  <InputOTP
+    defaultValue="482159"
+    dir="rtl"
+    label="رمز التحقق"
+    message="أدخل الرمز المرسل إلى هاتفك."
+    state="filled"
+  />
+  <InputOTP
+    defaultValue="482"
+    dir="rtl"
+    errorMessage="الرمز غير مكتمل."
+    label="رمز التحقق"
+    state="error"
+  />
+</div>`,
     children: (
       <div dir="rtl" className="grid w-full gap-5">
         <InputOTP
-          {...getInputOtpDemoProps("rtl", "filled")}
-          groupSize={3}
-          length={6}
-          variant="default"
+          defaultValue="482159"
+          dir="rtl"
+          label="رمز التحقق"
+          message="أدخل الرمز المرسل إلى هاتفك."
+          state="filled"
         />
         <InputOTP
-          {...getInputOtpDemoProps("rtl", "filled")}
-          defaultValue="4821"
-          groupSize={2}
-          length={4}
-          size="sm"
-          variant="soft"
+          defaultValue="482"
+          dir="rtl"
+          errorMessage="الرمز غير مكتمل."
+          label="رمز التحقق"
+          state="error"
         />
-        <InputOTP
-          {...getInputOtpDemoProps("rtl", "filled")}
-          defaultValue="48215983"
-          groupSize={4}
-          length={8}
-          mask
-        />
-        <InputOTP {...getInputOtpDemoProps("rtl", "error")} />
       </div>
     ),
   },
