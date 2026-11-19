@@ -163,7 +163,7 @@ const contentRows: VariantRow[] = [
   {
     id: "content-leading",
     variant: "Base leading",
-    example: { type: "text", value: "Atrib Clinics", weight: "medium" },
+    example: { type: "text", value: "Website redesign", weight: "medium" },
     note: "Strong text",
   },
   {
@@ -181,7 +181,7 @@ const contentRows: VariantRow[] = [
   {
     id: "content-file",
     variant: "File",
-    example: { type: "file", label: "Clinic brief.pdf" },
+    example: { type: "file", label: "Project brief.pdf" },
     note: "File row",
   },
   {
@@ -230,13 +230,13 @@ const labelRows: VariantRow[] = [
   {
     id: "labels-tags",
     variant: "Tags",
-    example: { type: "tags", items: ["Banha", "Qalyub", "Toukh"] },
+    example: { type: "tags", items: ["Design", "Research", "Marketing"] },
     note: "Inline chips",
   },
   {
     id: "labels-tags-overflow",
     variant: "Tags overflow",
-    example: { type: "tags", items: ["Banha", "Qalyub", "Toukh", "Kafr Shukr", "Shibin El Qanater"], maxVisible: 3 },
+    example: { type: "tags", items: ["Design", "Research", "Marketing", "Sales", "Support"], maxVisible: 3 },
     note: "Overflow +2",
   },
 ]
@@ -336,7 +336,7 @@ const rtlRows: VariantRow[] = [
   {
     id: "rtl-tags",
     variant: "Tags",
-    example: { type: "tags", items: ["بنها", "قليوب", "طوخ"] },
+    example: { type: "tags", items: ["تصميم", "بحث", "تسويق"] },
     note: "Mirrored",
   },
   {
@@ -370,16 +370,16 @@ const identityCode = `const rows: VariantRow[] = [
   { id: "identity-checkbox", variant: "Checkbox item", note: "Mixed state",
     example: { type: "checkbox", checked: true, indeterminate: true } },
   { id: "identity-avatar-text", variant: "Avatar + text", note: "Name + caption",
-    example: { type: "avatarText", name: "Menna Hassan", caption: "Engineering manager", src: portraits[1] } },
+    example: { type: "avatarText", name: "Menna Hassan", caption: "Engineering manager", src: "/avatars/avatar-02.jpg" } },
   { id: "identity-only-avatar", variant: "Only avatar", note: "Portrait",
-    example: { type: "onlyAvatar", alt: "Ahmed Galal", src: portraits[0] } },
+    example: { type: "onlyAvatar", alt: "Ahmed Galal", src: "/avatars/avatar-01.jpg" } },
   { id: "identity-avatar-stack", variant: "Avatar stack", note: "Group + add",
     example: {
       type: "avatarStack",
       avatars: [
-        { alt: "Menna Hassan", src: portraits[1] },
-        { alt: "Laila Mansour", src: portraits[3] },
-        { alt: "Malek Adel", src: portraits[2] },
+        { alt: "Menna Hassan", src: "/avatars/avatar-02.jpg" },
+        { alt: "Laila Mansour", src: "/avatars/avatar-04.jpg" },
+        { alt: "Malek Adel", src: "/avatars/avatar-03.jpg" },
       ],
       canAdd: true,
       count: 4,
@@ -395,13 +395,13 @@ const identityCode = `const rows: VariantRow[] = [
 
 const contentCode = `const rows: VariantRow[] = [
   { id: "content-leading", variant: "Base leading", note: "Strong text",
-    example: { type: "text", value: "Atrib Clinics", weight: "medium" } },
+    example: { type: "text", value: "Website redesign", weight: "medium" } },
   { id: "content-regular", variant: "Base regular", note: "Default text",
     example: { type: "text", value: "Booking flow" } },
   { id: "content-subtle", variant: "Subtle", note: "Muted text",
     example: { type: "text", value: "Updated 2 min ago", tone: "subtle" } },
   { id: "content-file", variant: "File", note: "File row",
-    example: { type: "file", label: "Clinic brief.pdf" } },
+    example: { type: "file", label: "Project brief.pdf" } },
   { id: "content-brand", variant: "Brand logo + text", note: "Logo cell",
     example: { type: "brandLogoText", label: "Banhaten" } },
   { id: "content-image", variant: "Image", note: "Media cell",
@@ -432,9 +432,9 @@ const labelsCode = `const rows: VariantRow[] = [
       ],
     } },
   { id: "labels-tags", variant: "Tags", note: "Inline chips",
-    example: { type: "tags", items: ["Banha", "Qalyub", "Toukh"] } },
+    example: { type: "tags", items: ["Design", "Research", "Marketing"] } },
   { id: "labels-tags-overflow", variant: "Tags overflow", note: "Overflow +2",
-    example: { type: "tags", items: ["Banha", "Qalyub", "Toukh", "Kafr Shukr", "Shibin El Qanater"], maxVisible: 3 } },
+    example: { type: "tags", items: ["Design", "Research", "Marketing", "Sales", "Support"], maxVisible: 3 } },
 ]
 
 <Table columns={baseVariantColumns} rows={rows} />`
@@ -486,7 +486,7 @@ const rtlGroupCode = `const rows: VariantRow[] = [
       caption: "wesam.tarek.abdelrahman@qalyubia-industrial-procurement.example.com",
     } },
   { id: "rtl-tags", variant: "Tags", note: "Mirrored",
-    example: { type: "tags", items: ["بنها", "قليوب", "طوخ"] } },
+    example: { type: "tags", items: ["تصميم", "بحث", "تسويق"] } },
   { id: "rtl-progress", variant: "Progress", note: "RTL fill",
     example: { type: "progress", value: 64, label: "64%", tone: "brand" } },
   { id: "rtl-image", variant: "Image", note: "Media",
@@ -548,7 +548,7 @@ const variantGroups: VariantGroup[] = [
   },
   {
     id: "rtl",
-    title: "RTL Mirror",
+    title: "Right to left",
     description:
       "The same cell items with dir=\"rtl\": layout mirrors while each truncated name and caption resolves its own content direction.",
     code: rtlGroupCode,
@@ -577,7 +577,7 @@ const dataTableRows: ProjectDataRow[] = [
     owner: "Menna Hassan",
     priority: "High",
     progress: 92,
-    project: "Nile Shipping tracker",
+    project: "Delivery tracker",
     status: "Ready",
     updated: "Today",
   },
@@ -586,7 +586,7 @@ const dataTableRows: ProjectDataRow[] = [
     owner: "Laila Mansour",
     priority: "High",
     progress: 74,
-    project: "Moshtohor Farms launch",
+    project: "Website redesign",
     status: "Review",
     updated: "Yesterday",
   },
@@ -595,7 +595,7 @@ const dataTableRows: ProjectDataRow[] = [
     owner: "Ahmed Galal",
     priority: "Medium",
     progress: 58,
-    project: "Atrib Clinics booking",
+    project: "Clinic booking app",
     status: "Review",
     updated: "Nov 12",
   },
@@ -604,7 +604,7 @@ const dataTableRows: ProjectDataRow[] = [
     owner: "Malek Adel",
     priority: "Medium",
     progress: 86,
-    project: "Al-Fellal Bookshop site",
+    project: "Banha bookshop site",
     status: "Ready",
     updated: "Nov 11",
   },
@@ -613,7 +613,7 @@ const dataTableRows: ProjectDataRow[] = [
     owner: "Salma Nabil",
     priority: "Low",
     progress: 41,
-    project: "Qalyubia Fresh dashboard",
+    project: "Sales dashboard",
     status: "Blocked",
     updated: "Nov 10",
   },
@@ -622,7 +622,7 @@ const dataTableRows: ProjectDataRow[] = [
     owner: "Menna Hassan",
     priority: "Low",
     progress: 68,
-    project: "Farid Nada Pharmacy chat",
+    project: "Support chat",
     status: "Ready",
     updated: "Nov 09",
   },
@@ -751,11 +751,11 @@ const rowStateColumns: TableColumn<RowStateRow>[] = [
 ]
 
 const rowStateRows: RowStateRow[] = [
-  { id: "row-state-default", project: "Nile Shipping tracker", note: "default" },
-  { id: "row-state-selected", project: "Moshtohor Farms launch", note: "selected" },
+  { id: "row-state-default", project: "Delivery tracker", note: "default" },
+  { id: "row-state-selected", project: "Website redesign", note: "selected" },
   {
     id: "row-state-disabled",
-    project: "Qalyubia Fresh dashboard",
+    project: "Sales dashboard",
     note: "disabled",
     state: "disabled",
   },
@@ -782,8 +782,8 @@ type AnatomyRow = TableRowBase & {
 }
 
 const anatomyRows: AnatomyRow[] = [
-  { id: "anatomy-ready", name: "Nile Shipping tracker", status: "Ready" },
-  { id: "anatomy-review", name: "Atrib Clinics booking", status: "Review" },
+  { id: "anatomy-ready", name: "Delivery tracker", status: "Ready" },
+  { id: "anatomy-review", name: "Clinic booking app", status: "Review" },
 ]
 
 const anatomyColumns: TableColumn<AnatomyRow>[] = [
@@ -833,8 +833,8 @@ const columns: TableColumn<ProjectRow>[] = [
 ]
 
 const rows: ProjectRow[] = [
-  { id: "anatomy-ready", name: "Nile Shipping tracker", status: "Ready" },
-  { id: "anatomy-review", name: "Atrib Clinics booking", status: "Review" },
+  { id: "anatomy-ready", name: "Delivery tracker", status: "Ready" },
+  { id: "anatomy-review", name: "Clinic booking app", status: "Review" },
 ]
 
 export function TableBase() {
@@ -861,7 +861,7 @@ const dataTableCode = `const filters: DataTableFilter<ProjectDataRow>[] = [
   bulkActions={[{ label: "Archive", variant: "outline" }]}
   columns={dataTableColumns}
   defaultSort={dataSort}
-  description="Atrib Labs client work across Banha and Qalyubia, tracked from the first brief to launch day."
+  description="Client work from the first brief to launch day."
   emptyState={{
     description: "Try another search or return to all statuses.",
     title: "No matching projects",
@@ -944,7 +944,7 @@ type SublineRow = TableRowBase & {
 const sublineRows: SublineRow[] = [
   { department: "Digital", id: "req-1042", location: "Banha", manager: "Ahmed Galal", managerRole: "Product designer", reference: "REQ-1042 · Product", request: "Senior Product Designer" },
   { department: "Digital", id: "req-1038", location: "Cairo", manager: "Menna Hassan", managerRole: "Engineering manager", reference: "REQ-1038 · Platform", request: "Frontend Engineer" },
-  { department: "IT", id: "req-1031", location: "Banha", manager: "Naguib Fawzy", managerRole: "Head of operations", reference: "REQ-1031 · Operations", request: "IT Specialist" },
+  { department: "IT", id: "req-1031", location: "Remote", manager: "Naguib Fawzy", managerRole: "Head of operations", reference: "REQ-1031 · Operations", request: "IT Specialist" },
 ]
 
 const sublineColumns: TableColumn<SublineRow>[] = [
@@ -981,17 +981,38 @@ const columns: TableColumn<RequestRow>[] = [
   { id: "department", header: "Department", width: 150, item: (row) => ({ type: "text", tone: "subtle", value: row.department, caption: row.location }) },
 ]
 
-<Table columns={columns} rows={rows} size="lg" />
+<Table columns={columns} rows={rows} size="lg" />`
 
-// Owned elements: TableCellText inside TableCell, with TableCellLink when the label opens the record.
-<TableCell>
-  <TableCellText caption={row.reference}>
-    <TableCellLink onClick={() => openRequest(row.id)}>{row.request}</TableCellLink>
-  </TableCellText>
-</TableCell>`
+const ownedSublineCode = `// TableCellText inside TableCell, with TableCellLink when the label opens the record.
+<TableContainer>
+  <TableRoot aria-label="Requisitions with references" className="min-w-0" size="comfortable">
+    <TableHeader>
+      <TableRowElement>
+        <TableHead>Request</TableHead>
+        <TableHead>Department</TableHead>
+        <TableHead>Approval</TableHead>
+      </TableRowElement>
+    </TableHeader>
+    <TableBody>
+      {rows.map((row) => (
+        <TableRowElement key={row.request}>
+          <TableCell>
+            <TableCellText caption={row.reference}>
+              <TableCellLink>{row.request}</TableCellLink>
+            </TableCellText>
+          </TableCell>
+          <TableCell>{row.department}</TableCell>
+          <TableCell>
+            <Badge color={row.color} size="lg">{row.approval}</Badge>
+          </TableCell>
+        </TableRowElement>
+      ))}
+    </TableBody>
+  </TableRoot>
+</TableContainer>`
 
 const ownedCode = `<TableContainer>
-  <TableRoot aria-label="Requisitions" size="comfortable">
+  <TableRoot aria-label="Requisitions" className="min-w-0" size="comfortable">
     <TableHeader>
       <TableRowElement>
         <TableHead>Request</TableHead>
@@ -1013,28 +1034,35 @@ const ownedCode = `<TableContainer>
   </TableRoot>
 </TableContainer>`
 
-const statesCode = `{/* Row states: default, selected, and disabled. */}
-<Table
+const statesCode = `<Table
   columns={rowStateColumns}
   rows={[
-    { id: "row-state-default", project: "Nile Shipping tracker", note: "default" },
-    { id: "row-state-selected", project: "Moshtohor Farms launch", note: "selected" },
-    { id: "row-state-disabled", project: "Qalyubia Fresh dashboard", note: "disabled", state: "disabled" },
+    { id: "row-state-default", project: "Delivery tracker", note: "default" },
+    { id: "row-state-selected", project: "Website redesign", note: "selected" },
+    { id: "row-state-disabled", project: "Sales dashboard", note: "disabled", state: "disabled" },
   ]}
   selectedRowIds={["row-state-selected"]}
-/>
+/>`
 
-{/* Dataset states: loading, empty, and error. */}
-<DataTable columns={densityColumns} loading pagination={false} rows={densityRows} search={false} title="Loading" />
-<DataTable
+const loadingCode = `<DataTable
+  columns={densityColumns}
+  loading
+  pagination={false}
+  rows={densityRows}
+  search={false}
+  title="Loading"
+/>`
+
+const emptyCode = `<DataTable
   columns={densityColumns}
   emptyState={{ description: "Try another search or return to all statuses.", title: "No matching projects" }}
   pagination={false}
   rows={[]}
   search={false}
   title="Empty"
-/>
-<DataTable
+/>`
+
+const errorCode = `<DataTable
   columns={densityColumns}
   error="The projects service did not respond."
   pagination={false}
@@ -1071,9 +1099,7 @@ export default function TablePage() {
   const alternatives: DocAlternative[] = [
     {
       id: "data-table",
-      title: "Data table workflow",
-      description:
-        "Composed dataset controls with a Pagination caption derived from the same measured range as the footer summary.",
+      title: "Data table",
       code: dataTableCode,
       children: (
         <div className="w-full min-w-0">
@@ -1085,7 +1111,7 @@ export default function TablePage() {
             bulkActions={[{ label: "Archive", variant: "outline" }]}
             columns={dataTableColumns}
             defaultSort={dataSort}
-            description="Atrib Labs client work across Banha and Qalyubia, tracked from the first brief to launch day."
+            description="Client work from the first brief to launch day."
             emptyState={{
               description: "Try another search or return to all statuses.",
               title: "No matching projects",
@@ -1106,8 +1132,6 @@ export default function TablePage() {
     {
       id: "localized-data-table",
       title: "Localized pagination",
-      description:
-        "Direction and language stay independent: the Pagination message catalog localizes controls and accessible names, while the DataTable results formatter owns the measured row count.",
       code: localizedDataTableCode,
       children: (
         <div className="w-full min-w-0">
@@ -1130,9 +1154,7 @@ export default function TablePage() {
     },
     {
       id: "keyed-values",
-      title: "Keyed primitive values",
-      description:
-        "A data column without item or renderCell safely reads a matching string or number field from the row. Use an explicit renderer for formatted or complex values.",
+      title: "Keyed values",
       code: keyedValuesCode,
       children: (
         <div className="w-full min-w-0" style={compactTableStyle}>
@@ -1143,7 +1165,6 @@ export default function TablePage() {
     ...variantGroups.map((group) => ({
       id: group.id,
       title: group.title,
-      description: group.description,
       code: group.code,
       children: (
         <div
@@ -1163,8 +1184,6 @@ export default function TablePage() {
     {
       id: "sizes",
       title: "Sizes",
-      description:
-        "`lg` adds one space step to every body row of `sm` and uses body-md text, as the Figma lg cells do. `comfortable` follows Table item 1.2: a 44px header in body-sm medium on the table-header fill, 64px rows with 12px cells and body-md text, no row rules, and a 12px radius. The measured numbers are in Anatomy above.",
       code: sizesCode,
       children: (
         <div className="grid w-full min-w-0 gap-4">
@@ -1184,14 +1203,21 @@ export default function TablePage() {
     {
       id: "line-subline",
       title: "Line + subline",
-      description:
-        "Table item 1.2 lg cells take an optional caption under the label: body-2xs in content/subtle with no gap, so the pair fills 40px of a 56px lg row. Set `caption` on text, avatarText, brandLogoText, payment, or image items, or use `TableCellText` in owned cells, with `TableCellLink` as a label that opens the record.",
       code: sublineCode,
       children: (
         <div className="grid w-full min-w-0 gap-4">
           <div className="w-full min-w-0" style={sublineTableStyle}>
             <Table columns={sublineColumns} rows={sublineRows} size="lg" />
           </div>
+        </div>
+      ),
+    },
+    {
+      id: "owned-subline",
+      title: "Subline in owned cells",
+      code: ownedSublineCode,
+      children: (
+        <div className="grid w-full min-w-0 gap-4">
           <div className="w-full min-w-0" style={compactTableStyle}>
             <TableContainer>
               <TableRoot aria-label="Requisitions with references" className="min-w-0" size="comfortable">
@@ -1225,9 +1251,7 @@ export default function TablePage() {
     },
     {
       id: "owned-comfortable",
-      title: "Owned elements, comfortable",
-      description:
-        "Product tables written with the owned elements take the same spec through `TableRoot size=\"comfortable\"` inside a `TableContainer`, which draws the 12px frame with its border inside the edge. Status badges use `size=\"lg\"`.",
+      title: "Owned elements",
       code: ownedCode,
       children: (
         <div className="w-full min-w-0" style={compactTableStyle}>
@@ -1258,19 +1282,24 @@ export default function TablePage() {
     },
     {
       id: "states",
-      title: "States",
-      description:
-        "Row states (default, selected, disabled) and the dataset states the DataTable renders in place of rows: loading, empty, and error.",
+      title: "Row states",
       code: statesCode,
       children: (
+        <div className="w-full min-w-0" style={compactTableStyle}>
+          <Table
+            columns={rowStateColumns}
+            rows={rowStateRows}
+            selectedRowIds={["row-state-selected"]}
+          />
+        </div>
+      ),
+    },
+    {
+      id: "loading",
+      title: "Loading",
+      code: loadingCode,
+      children: (
         <div className="grid w-full min-w-0 gap-4">
-          <div className="w-full min-w-0" style={compactTableStyle}>
-            <Table
-              columns={rowStateColumns}
-              rows={rowStateRows}
-              selectedRowIds={["row-state-selected"]}
-            />
-          </div>
           <div className="w-full min-w-0" style={compactTableStyle}>
             <DataTable
               columns={densityColumns}
@@ -1281,6 +1310,15 @@ export default function TablePage() {
               title="Loading"
             />
           </div>
+        </div>
+      ),
+    },
+    {
+      id: "empty",
+      title: "Empty",
+      code: emptyCode,
+      children: (
+        <div className="grid w-full min-w-0 gap-4">
           <div className="w-full min-w-0" style={compactTableStyle}>
             <DataTable
               columns={densityColumns}
@@ -1294,6 +1332,15 @@ export default function TablePage() {
               title="Empty"
             />
           </div>
+        </div>
+      ),
+    },
+    {
+      id: "error",
+      title: "Error",
+      code: errorCode,
+      children: (
+        <div className="grid w-full min-w-0 gap-4">
           <div className="w-full min-w-0" style={compactTableStyle}>
             <DataTable
               columns={densityColumns}
@@ -1313,7 +1360,7 @@ export default function TablePage() {
     <ComponentDocPage
       componentId="table"
       title="Table"
-      description="Tabular data surface with typed cell items, sortable headers, selection, row states, two densities, RTL mirroring, and the composed DataTable workflow for search, filters, bulk actions, pagination, and dataset states."
+      description="Shows data in rows and columns, with sorting, selection and pagination."
       base={{
         children: (
           <div style={fittedTableStyle}>
