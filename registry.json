@@ -241,6 +241,26 @@
       ]
     },
     {
+      "name": "chat-bubble",
+      "type": "registry:component",
+      "title": "Chat Bubble",
+      "description": "Conversation message primitives: ChatMessage lays out an avatar, a column of bubbles and a meta line, mirrored by sender and direction; ChatBubble is the received or sent message surface.",
+      "author": "Ahmad Galal",
+      "registryDependencies": [
+        "base"
+      ],
+      "dependencies": [
+        "class-variance-authority@^0.7.1"
+      ],
+      "files": [
+        {
+          "path": "registry/components/chat-bubble.tsx",
+          "type": "registry:component",
+          "target": "@ui/chat-bubble.tsx"
+        }
+      ]
+    },
+    {
       "name": "chart",
       "type": "registry:component",
       "title": "Chart",

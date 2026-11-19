@@ -25,6 +25,7 @@ const ButtonGroupComponentPage = lazyPage(() => import("../pages/ButtonGroupPage
 const AppHeaderComponentPage = lazyPage(() => import("../pages/AppHeaderPage"), (module) => module.AppHeaderPage)
 const SegmentedControlComponentPage = lazyPage(() => import("../pages/SegmentedControlPage"), (module) => module.SegmentedControlPage)
 const CardComponentPage = lazyPage(() => import("../pages/CardPage"), (module) => module.CardPage)
+const ChatBubbleComponentPage = lazyPage(() => import("../pages/ChatBubblePage"), (module) => module.ChatBubblePage)
 const CarouselComponentPage = lazyPage(() => import("../pages/CarouselPage"), (module) => module.CarouselPage)
 const ChartComponentPage = lazyPage(() => import("../pages/ChartPage"), (module) => module.ChartPage)
 const ChartFamilyPage = lazyPage(() => import("../pages/ChartPage"), (module) => module.ChartFamilyPage)
@@ -158,6 +159,7 @@ const staticPageRoutes = {
   "segmented-control": () => <SegmentedControlComponentPage />,
   "agent-input": () => <AgentInputComponentPage />,
   "approval-card": () => <ApprovalCardComponentPage />,
+  "chat-bubble": () => <ChatBubbleComponentPage />,
   "inline-citations": () => <InlineCitationsComponentPage />,
   "streaming-text": () => <StreamingTextComponentPage />,
   "task-list": () => <TaskListComponentPage />,

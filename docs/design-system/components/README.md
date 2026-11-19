@@ -22,6 +22,7 @@ Design-system components use semantic props and tokens. Appearance presets may c
 - [Card](./card.md): token-built content surface with image placements, footer actions, desktop/mobile spacing, and RTL-safe copy.
 - [Carousel](./carousel.md): Embla-backed carousel with content, item, previous, and next controls.
 - [Catalog Components](./catalog-components.md): expanded catalog showcase bundle for breadcrumbs, dividers, tags, file upload states, and table previews.
+- [Chat Bubble](./chat-bubble.md): ChatMessage and ChatBubble for support and team chat threads, with received and sent sides, avatar, meta line, and RTL mirroring.
 - [Chart](./chart.md): Recharts wrapper with Banhaten chart tokens, responsive container, tooltip content, and legend content.
 - [Checkbox](./checkbox.md): Radix checkbox primitive plus checkbox-card composition with selected, disabled, hover, and RTL states.
 - [Collapsible](./collapsible.md): Radix Collapsible wrapper for disclosure sections with tokenized trigger and content slots.

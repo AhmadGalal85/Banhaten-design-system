@@ -432,6 +432,11 @@
       ],
       "rtl": []
     },
+    "chat-bubble": {
+      "keyboard": [],
+      "semantics": [],
+      "rtl": []
+    },
     "checkbox": {
       "keyboard": [],
       "semantics": [
@@ -724,11 +729,11 @@
         },
         {
           "file": "playground/src/test/kbd.test.tsx",
-          "test": "renders compact shortcuts as one platform-aware chip"
+          "test": "marks disabled keys as inactive for assistive tech"
         },
         {
           "file": "playground/src/test/kbd.test.tsx",
-          "test": "marks disabled keys as inactive for assistive tech"
+          "test": "renders compact shortcuts as one platform-aware chip"
         },
         {
           "file": "playground/src/test/kbd.test.tsx",

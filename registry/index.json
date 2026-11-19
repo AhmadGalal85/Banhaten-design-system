@@ -1426,6 +1426,112 @@
         "--elevation-button-focus"
       ]
     },
+    "chat-bubble": {
+      "description": "Conversation message primitives: ChatMessage lays out an avatar, a column of bubbles and a meta line, mirrored by sender and direction; ChatBubble is the received or sent message surface.",
+      "lifecycle": "beta",
+      "since": "unreleased",
+      "figma": {
+        "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=7463-2523",
+        "components": [
+          {
+            "name": "Chat Message",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=7463-2573"
+          },
+          {
+            "name": "Chat Bubble",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=7463-2532"
+          }
+        ]
+      },
+      "dependencies": {
+        "class-variance-authority": "^0.7.1"
+      },
+      "parts": [
+        "ChatMessage",
+        "ChatBubble"
+      ],
+      "supportedExports": [
+        {
+          "source": "components/chat-bubble.tsx",
+          "values": [
+            "ChatBubble",
+            "ChatMessage",
+            "chatBubbleVariants",
+            "chatMessageVariants"
+          ]
+        }
+      ],
+      "props": {
+        "from": {
+          "type": "\"received\" | \"sent\"",
+          "default": "received",
+          "description": "Used by ChatMessage. Sent messages sit at the inline end with the brand bubble; received messages sit at the inline start with the neutral bubble. Bubbles inside inherit it."
+        },
+        "avatar": {
+          "type": "React.ReactNode",
+          "default": null,
+          "description": "Used by ChatMessage. Shown beside the message and aligned to its bottom edge, next to the meta line when there is one; usually an Avatar with size=\"sm\"."
+        },
+        "meta": {
+          "type": "React.ReactNode",
+          "default": null,
+          "description": "Used by ChatMessage. A small subtle line under the bubbles for the time, a read receipt, or a sending state."
+        },
+        "variant": {
+          "type": "\"received\" | \"sent\"",
+          "default": "from of the enclosing ChatMessage, else received",
+          "description": "Used by ChatBubble. Sets the bubble surface directly, for bubbles outside a ChatMessage."
+        }
+      },
+      "variants": [
+        "received",
+        "sent"
+      ],
+      "defaults": {
+        "variants": "received"
+      },
+      "recommendedFor": [
+        "Support, help desk and team chat threads",
+        "Conversation transcripts where each message names its sender side"
+      ],
+      "avoidWhen": [
+        "Styling a div or paragraph as a chat bubble instead of using ChatBubble",
+        "Comment threads and activity history, which use ActivityFeed",
+        "AI responses that stream or show reasoning, which use StreamingText and ThinkingReasoning"
+      ],
+      "rtl": {
+        "inheritsDirection": true,
+        "semantics": "ChatMessage orders avatar and bubbles with flex, so sent messages sit at the inline end in both directions. Each bubble and meta line uses dir=\"auto\" so mixed Arabic and English messages keep their own text direction."
+      },
+      "files": [
+        {
+          "source": "components/chat-bubble.tsx",
+          "target": "{{ui}}/chat-bubble.tsx"
+        }
+      ],
+      "examples": [
+        "examples/chat-bubble-demo.tsx"
+      ],
+      "tokens": [
+        "--bh-bg-neutral-subtle",
+        "--bh-content-default",
+        "--bh-content-on-brand",
+        "--bh-content-subtle",
+        "--bh-interactive-brand-default",
+        "--bh-radius-2xl-12",
+        "--bh-space-md-8",
+        "--bh-space-xl-12",
+        "--bh-space-xs-4",
+        "--bh-text-body-2xs-regular-font-size",
+        "--bh-text-body-2xs-regular-font-weight",
+        "--bh-text-body-2xs-regular-letter-spacing",
+        "--bh-text-body-2xs-regular-line-height",
+        "--bh-text-body-sm-regular-font-size",
+        "--bh-text-body-sm-regular-font-weight",
+        "--bh-text-body-sm-regular-letter-spacing",
+        "--bh-text-body-sm-regular-line-height"
+      ]
+    },
     "chart": {
       "description": "Eight token-driven ECharts families and 18 ready-made chart blocks, with responsive SVG rendering, theme-aware typography, tooltips, legends, brushes, and compatible Recharts wrappers.",
       "lifecycle": "stable",

@@ -32,6 +32,7 @@ import {
   ListTodoIcon,
   LoaderCircleIcon,
   MenuIcon,
+  MessagesSquareIcon,
   MinusIcon,
   PaletteIcon,
   PlusIcon,
@@ -518,6 +519,15 @@ export const staticPageDefinitions = [
     id: "card",
     kind: "component",
     label: "Card",
+  },
+  {
+    aliases: ["chat", "message", "messages", "conversation"],
+    group: "Components",
+    href: "#chat-bubble",
+    icon: MessagesSquareIcon,
+    id: "chat-bubble",
+    kind: "component",
+    label: "Chat Bubble",
   },
   {
     aliases: ["charts", "graph", "graphs", "recharts", "echarts"],
