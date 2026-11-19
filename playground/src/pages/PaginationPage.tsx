@@ -9,6 +9,7 @@ import {
   type PaginationType,
   type PaginationVariant,
 } from "@/components/ui/pagination"
+import { CardSurface } from "@/components/ui/card"
 import {
   paginationTypes,
   paginationVariants,
@@ -32,47 +33,6 @@ const matrixCode = `<div className="grid gap-4">
   ))}
 </div>`
 
-const captionCode = `<div className="grid gap-4">
-  <Pagination showCaption={false} type="numeric" />
-  <Pagination showCaption={false} type="simple" />
-  <Pagination caption="Showing 21 to 30 of 97 orders" type="numeric" />
-  <Pagination summary="Page 3 of 10" type="summary" />
-</div>`
-
-const pagesCode = `const focusedPages: PaginationPage[] = [1, "ellipsis", 6, 7, 8, "ellipsis", 20]
-
-<Pagination
-  caption="Showing 61 to 70 of 196 orders"
-  page={7}
-  pages={focusedPages}
-/>`
-
-const disabledCode = `<div className="grid gap-4">
-  <Pagination page={1} previousDisabled />
-  <Pagination
-    nextDisabled
-    page={10}
-    pages={[1, "ellipsis", 8, 9, 10]}
-  />
-  <Pagination nextDisabled previousDisabled type="simple" />
-</div>`
-
-const rtlCode = `<div dir="rtl" className="grid gap-4">
-  {(["numeric", "simple", "summary"] as const).map((type) => (
-    <div key={type} className="grid gap-3">
-      {(["soft", "ghost"] as const).map((variant) => (
-        <Pagination
-          key={variant}
-          dir="rtl"
-          messages={arabicPaginationMessages}
-          type={type}
-          variant={variant}
-        />
-      ))}
-    </div>
-  ))}
-</div>`
-
 const focusedPages: PaginationPageItemSpec[] = [
   1,
   "ellipsis",
@@ -83,7 +43,7 @@ const focusedPages: PaginationPageItemSpec[] = [
   20,
 ]
 
-const lastPages: PaginationPageItemSpec[] = [1, "ellipsis", 8, 9, 10]
+const orderPages: PaginationPageItemSpec[] = [1, 2, 3, 4, 5]
 
 export function PaginationPage({
   direction,
@@ -96,7 +56,7 @@ export function PaginationPage({
     <ComponentDocPage
       componentId="pagination"
       title="Pagination"
-      description="Numeric, simple, and summary pagination with soft and ghost control styles, 32px controls, optional captions and summaries, disabled boundaries, custom page lists, and mirrored RTL layout with explicit Arabic messages."
+      description="Moves between the pages of a long list or table."
       tokens={tokens}
       base={{
         children: <Pagination data-audit-pagination />,
@@ -155,7 +115,7 @@ function PaginationMatrixRow({
         <p className="font-medium">{variantSpec.label}</p>
         <p className="text-muted-foreground">{typeSpec.id}</p>
       </div>
-      <div className="min-w-0 overflow-x-auto rounded-md bg-background p-3">
+      <CardSurface className="block w-full overflow-x-auto p-3" size="comfortable">
         <Pagination
           data-audit-pagination
           dir={direction}
@@ -163,7 +123,7 @@ function PaginationMatrixRow({
           type={typeSpec.id}
           variant={variantSpec.id}
         />
-      </div>
+      </CardSurface>
     </div>
   )
 }
@@ -193,106 +153,184 @@ function PaginationMatrix({ direction }: { direction: Direction }) {
   )
 }
 
+/* ------------------------------------------------------------------ */
+/* Live previews that need state                                       */
+/* ------------------------------------------------------------------ */
+
+function ControlledExample() {
+  const [page, setPage] = React.useState(1)
+  const lastPage = 5
+
+  return (
+    <Pagination
+      data-audit-pagination
+      caption={`Showing ${(page - 1) * 10 + 1} to ${page * 10} of 50 orders`}
+      nextDisabled={page === lastPage}
+      onPageChange={setPage}
+      page={page}
+      pages={orderPages}
+      previousDisabled={page === 1}
+    />
+  )
+}
+
+/* ------------------------------------------------------------------ */
+/* Examples, one per variation                                         */
+/* ------------------------------------------------------------------ */
+
 const paginationAlternatives: DocAlternative[] = [
   {
-    id: "matrix",
-    title: "Types and styles",
-    description:
-      "The full Figma component set: numeric, simple, and summary pagination, each in the soft and ghost control styles.",
-    code: matrixCode,
+    id: "types",
+    title: "Types",
+    code: `<div className="grid w-full gap-6">
+  <Pagination type="numeric" />
+  <Pagination type="simple" />
+  <Pagination type="summary" />
+</div>`,
     children: (
-      <div className="w-full min-w-0">
-        <PaginationMatrix direction="ltr" />
+      <div className="grid w-full gap-6">
+        <Pagination data-audit-pagination type="numeric" />
+        <Pagination data-audit-pagination type="simple" />
+        <Pagination data-audit-pagination type="summary" />
+      </div>
+    ),
+  },
+  {
+    id: "variants",
+    title: "Variants",
+    code: `<div className="grid w-full gap-6">
+  <Pagination variant="soft" />
+  <Pagination variant="ghost" />
+</div>`,
+    children: (
+      <div className="grid w-full gap-6">
+        <Pagination data-audit-pagination variant="soft" />
+        <Pagination data-audit-pagination variant="ghost" />
       </div>
     ),
   },
   {
     id: "caption",
-    title: "Captions and summaries",
-    description:
-      "`showCaption` drops the leading result count and centers the controls; `caption` and `summary` replace the default copy.",
-    code: captionCode,
+    title: "Without caption",
+    code: `<div className="grid w-full gap-6">
+  <Pagination showCaption={false} type="numeric" />
+  <Pagination showCaption={false} type="simple" />
+</div>`,
     children: (
-      <div className="grid w-full min-w-0 gap-4">
-        <div className="min-w-0 overflow-x-auto rounded-md bg-background p-3">
-          <Pagination data-audit-pagination showCaption={false} type="numeric" />
-        </div>
-        <div className="min-w-0 overflow-x-auto rounded-md bg-background p-3">
-          <Pagination data-audit-pagination showCaption={false} type="simple" />
-        </div>
-        <div className="min-w-0 overflow-x-auto rounded-md bg-background p-3">
-          <Pagination
-            data-audit-pagination
-            caption="Showing 21 to 30 of 97 orders"
-            type="numeric"
-          />
-        </div>
-        <div className="min-w-0 overflow-x-auto rounded-md bg-background p-3">
-          <Pagination
-            data-audit-pagination
-            summary="Page 3 of 10"
-            type="summary"
-          />
-        </div>
+      <div className="grid w-full gap-6">
+        <Pagination data-audit-pagination showCaption={false} type="numeric" />
+        <Pagination data-audit-pagination showCaption={false} type="simple" />
       </div>
+    ),
+  },
+  {
+    id: "custom-caption",
+    title: "Custom caption",
+    code: `<Pagination caption="Showing 21 to 30 of 97 orders" />`,
+    children: (
+      <Pagination data-audit-pagination caption="Showing 21 to 30 of 97 orders" />
+    ),
+  },
+  {
+    id: "custom-summary",
+    title: "Custom summary",
+    code: `<Pagination summary="Page 3 of 10" type="summary" />`,
+    children: (
+      <Pagination data-audit-pagination summary="Page 3 of 10" type="summary" />
     ),
   },
   {
     id: "pages",
     title: "Custom page list",
-    description:
-      "`pages` accepts numbers and `ellipsis` markers, and `page` marks the active item with `aria-current=\"page\"` and the brand shadow.",
-    code: pagesCode,
+    code: `const focusedPages: PaginationPage[] = [1, "ellipsis", 6, 7, 8, "ellipsis", 20]
+
+return (
+  <Pagination
+    caption="Showing 61 to 70 of 196 orders"
+    page={7}
+    pages={focusedPages}
+  />
+)`,
     children: (
-      <div className="min-w-0 overflow-x-auto rounded-md bg-background p-3">
+      <Pagination
+        data-audit-pagination
+        caption="Showing 61 to 70 of 196 orders"
+        page={7}
+        pages={focusedPages}
+      />
+    ),
+  },
+  {
+    id: "disabled",
+    title: "Disabled controls",
+    code: `<div className="grid w-full gap-6">
+  <Pagination page={1} previousDisabled />
+  <Pagination nextDisabled page={10} pages={[1, "ellipsis", 8, 9, 10]} />
+</div>`,
+    children: (
+      <div className="grid w-full gap-6">
+        <Pagination data-audit-pagination page={1} previousDisabled />
         <Pagination
           data-audit-pagination
-          caption="Showing 61 to 70 of 196 orders"
-          page={7}
-          pages={focusedPages}
+          nextDisabled
+          page={10}
+          pages={[1, "ellipsis", 8, 9, 10]}
         />
       </div>
     ),
   },
   {
-    id: "disabled",
-    title: "Boundaries",
-    description:
-      "`previousDisabled` and `nextDisabled` freeze the controls at the first and last page while keeping the layout width stable.",
-    code: disabledCode,
+    id: "controlled",
+    title: "Controlled",
+    code: `const [page, setPage] = React.useState(1)
+const lastPage = 5
+
+return (
+  <Pagination
+    caption={\`Showing \${(page - 1) * 10 + 1} to \${page * 10} of 50 orders\`}
+    nextDisabled={page === lastPage}
+    onPageChange={setPage}
+    page={page}
+    pages={[1, 2, 3, 4, 5]}
+    previousDisabled={page === 1}
+  />
+)`,
+    children: <ControlledExample />,
+  },
+  {
+    id: "rtl",
+    title: "Right to left",
+    code: `<div dir="rtl" className="grid w-full gap-6">
+  {(["numeric", "simple", "summary"] as const).map((type) => (
+    <Pagination
+      key={type}
+      dir="rtl"
+      messages={arabicPaginationMessages}
+      type={type}
+    />
+  ))}
+</div>`,
     children: (
-      <div className="grid w-full min-w-0 gap-4">
-        <div className="min-w-0 overflow-x-auto rounded-md bg-background p-3">
-          <Pagination data-audit-pagination page={1} previousDisabled />
-        </div>
-        <div className="min-w-0 overflow-x-auto rounded-md bg-background p-3">
+      <div dir="rtl" className="grid w-full gap-6">
+        {(["numeric", "simple", "summary"] as const).map((type) => (
           <Pagination
             data-audit-pagination
-            nextDisabled
-            page={10}
-            pages={lastPages}
+            key={type}
+            dir="rtl"
+            messages={arabicPaginationMessages}
+            type={type}
           />
-        </div>
-        <div className="min-w-0 overflow-x-auto rounded-md bg-background p-3">
-          <Pagination
-            data-audit-pagination
-            nextDisabled
-            previousDisabled
-            type="simple"
-          />
-        </div>
+        ))}
       </div>
     ),
   },
   {
-    id: "rtl",
-    title: "RTL",
-    description:
-      "The same matrix with explicit Arabic messages: the caption, controls, and directional arrows all mirror without per-locale overrides.",
-    code: rtlCode,
+    id: "matrix",
+    title: "Types and styles",
+    code: matrixCode,
     children: (
-      <div dir="rtl" className="w-full min-w-0">
-        <PaginationMatrix direction="rtl" />
+      <div className="w-full min-w-0">
+        <PaginationMatrix direction="ltr" />
       </div>
     ),
   },
