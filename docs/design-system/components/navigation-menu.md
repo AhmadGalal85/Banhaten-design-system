@@ -29,9 +29,9 @@ Generated from `recommendedFor` and `avoidWhen` in the component's registry cont
 <NavigationMenu>
   <NavigationMenuList>
     <NavigationMenuItem>
-      <NavigationMenuTrigger>Places</NavigationMenuTrigger>
+      <NavigationMenuTrigger>Products</NavigationMenuTrigger>
       <NavigationMenuContent>
-        <NavigationMenuLink href="#">Banha University</NavigationMenuLink>
+        <NavigationMenuLink href="#">Invoices</NavigationMenuLink>
       </NavigationMenuContent>
     </NavigationMenuItem>
   </NavigationMenuList>

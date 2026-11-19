@@ -13,12 +13,12 @@ export function NavigationMenuDemo() {
     <NavigationMenu>
       <NavigationMenuList>
         <NavigationMenuItem>
-          <NavigationMenuTrigger>Places</NavigationMenuTrigger>
+          <NavigationMenuTrigger>Products</NavigationMenuTrigger>
           <NavigationMenuContent>
             <div className="grid gap-[var(--bh-space-md-8)]">
-              <NavigationMenuLink href="#">Banha University</NavigationMenuLink>
-              <NavigationMenuLink href="#">Tell Atrib ruins</NavigationMenuLink>
-              <NavigationMenuLink href="#">Nile corniche</NavigationMenuLink>
+              <NavigationMenuLink href="#">Invoices</NavigationMenuLink>
+              <NavigationMenuLink href="#">Payroll</NavigationMenuLink>
+              <NavigationMenuLink href="#">Reports</NavigationMenuLink>
             </div>
           </NavigationMenuContent>
         </NavigationMenuItem>
