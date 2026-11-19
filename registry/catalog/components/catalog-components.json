@@ -110,7 +110,6 @@
     "--bh-text-body-xs-regular-font-size",
     "--bh-text-heading-xs-semibold-font-size",
     "--bh-text-heading-xs-semibold-font-weight",
-    "--bh-text-heading-xs-semibold-line-height",
-    "--elevation-component-default"
+    "--bh-text-heading-xs-semibold-line-height"
   ]
 }
