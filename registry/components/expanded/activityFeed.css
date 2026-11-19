@@ -95,8 +95,7 @@
   background: var(--activity-feed-border-default);
 }
 
-/* The 6px top inset puts the first text line's center (6 + 24 / 2 = 18px) on the avatar's center
-   (2px indicator inset + 32 / 2 = 18px), matching Figma. */
+/* Top inset 6 + half the 24 line = 18, the avatar center (2 indicator inset + half of 32), as in Figma. */
 .ds-activity-feed-item__content {
   min-width: 0;
   flex: 1 0 0;
