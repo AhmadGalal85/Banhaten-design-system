@@ -14,7 +14,7 @@ export function HoverCardDemo() {
         <div className="grid gap-[var(--bh-space-xs-4)]">
           <strong>Atrib Labs</strong>
           <span className="text-sm text-[var(--bh-content-subtle)]">
-            A product studio on Farid Nada Street, Banha.
+            A small product studio in Banha.
           </span>
         </div>
       </HoverCardContent>
