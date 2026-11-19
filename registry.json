@@ -1183,7 +1183,7 @@
       "name": "slider",
       "type": "registry:component",
       "title": "Slider",
-      "description": "Figma-matched accessible range control built on Radix Slider with single and double-node values, text and tooltip indicators, RTL, vertical, disabled, ticked, tone, size, pill, and keyboard-ready states, plus a stepped slider for a fixed set of steps and a compact scrubber bar.",
+      "description": "Figma-matched accessible range control built on Radix Slider with single and double-node values, text and tooltip indicators, RTL, vertical, disabled, ticked, tone, size, and keyboard-ready states, plus a stepped slider for a fixed set of steps and a compact scrubber bar.",
       "author": "Ahmad Galal",
       "registryDependencies": [
         "base"

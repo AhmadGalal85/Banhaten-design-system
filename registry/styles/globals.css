@@ -258,7 +258,6 @@
   --bh-sidebar-user-card-bg-hover: var(--bh-bg-subtle-hover);
   --bh-sky-500: #059FE5;
   --bh-sky-600: #0C85C3;
-  --bh-slider-pill-track-bg: color-mix(in srgb, var(--bh-slider-range-bg, var(--bh-interactive-indicator-default)) 12%, var(--bh-bg-default));
   --bh-slider-tick-bg: color-mix(in srgb, var(--bh-slider-range-bg, var(--bh-interactive-indicator-default)) 45%, transparent);
   --bh-social-apple-bg: var(--bh-bg-always-dark);
   --bh-social-apple-border: var(--bh-border-subtle);
@@ -1006,11 +1005,6 @@
   --bh-skeleton-shimmer-width: 62%;
   --bh-skeleton-width: 100%;
   --bh-slider-indicator-gap: var(--bh-space-md-8);
-  --bh-slider-pill-height: 72px;
-  --bh-slider-pill-radius: var(--bh-radius-5xl-24);
-  --bh-slider-pill-thumb-border-width: calc(var(--bh-border-width-strong) + var(--bh-border-width-default));
-  --bh-slider-pill-thumb-width: 126px;
-  --bh-slider-thumb-grip-width: calc(var(--bh-border-width-strong) + var(--bh-border-width-default));
   --bh-slider-thumb-radius: var(--bh-radius-full);
   --bh-slider-thumb-ring-width-lg: 9px;
   --bh-slider-thumb-ring-width-md: var(--bh-space-md-8);

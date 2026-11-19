@@ -10,7 +10,6 @@ import { useResolvedDirection, type Direction } from "@/hooks/use-direction"
 
 type SliderTone = "brand" | "neutral" | "success" | "warning" | "danger"
 type SliderSize = "sm" | "default" | "lg"
-type SliderVariant = "default" | "pill"
 type SliderIndicator =
   | "none"
   | "lower-text"
@@ -34,9 +33,18 @@ const sliderVariants = cva(
     "[--bh-slider-range-bg:var(--bh-interactive-indicator-default)]",
     "[--bh-slider-thumb-bg:var(--bh-slider-range-bg)]",
     "[--bh-slider-thumb-ring-bg:var(--bh-bg-always-white)]",
-    "[--bh-slider-thumb-pill-bg:var(--bh-bg-brand-subtle)]",
-    "[--bh-slider-thumb-pill-border:var(--bh-border-brand-subtle)]",
-    "[--bh-slider-thumb-grip-bg:var(--bh-border-brand-strong)]",
+    // Disabled fades the whole control, so the fill drops to the disabled
+    // color with the thumb instead of staying full strength.
+    "data-[disabled]:[--bh-slider-range-bg:var(--bh-content-disabled)]",
+    // Indicators sit outside the 8px track, so reserve their space; otherwise
+    // stacked sliders draw their labels and tooltips over each other.
+    "[--bh-slider-thumb-overhang:calc((var(--bh-slider-thumb-size-current)_-_var(--bh-slider-track-size-current))/2)]",
+    "[--bh-slider-indicator-text-space:calc(var(--bh-slider-thumb-overhang)_+_var(--bh-slider-indicator-gap)_+_var(--bh-text-body-2xs-regular-line-height))]",
+    "[--bh-slider-indicator-tooltip-space:calc(var(--bh-slider-thumb-overhang)_+_var(--bh-slider-indicator-gap)_+_var(--bh-text-body-2xs-medium-line-height)_+_var(--bh-space-sm-6)*2)]",
+    "data-[orientation=horizontal]:data-[indicator=upper-text]:mt-[var(--bh-slider-indicator-text-space)]",
+    "data-[orientation=horizontal]:data-[indicator=lower-text]:mb-[var(--bh-slider-indicator-text-space)]",
+    "data-[orientation=horizontal]:data-[indicator=upper-tooltip]:mt-[var(--bh-slider-indicator-tooltip-space)]",
+    "data-[orientation=horizontal]:data-[indicator=lower-tooltip]:mb-[var(--bh-slider-indicator-tooltip-space)]",
   ],
   {
     variants: {
@@ -58,55 +66,16 @@ const sliderVariants = cva(
         ],
       },
       tone: {
-        brand: [
-          "[--bh-slider-range-bg:var(--bh-interactive-indicator-default)]",
-          "[--bh-slider-thumb-pill-bg:var(--bh-bg-brand-subtle)]",
-          "[--bh-slider-thumb-pill-border:var(--bh-border-brand-subtle)]",
-          "[--bh-slider-thumb-grip-bg:var(--bh-border-brand-strong)]",
-          "[--bh-slider-pill-track-bg:var(--bh-bg-brand-soft)]",
-        ],
-        neutral: [
-          "[--bh-slider-range-bg:var(--bh-bg-neutral-bold)]",
-          "[--bh-slider-thumb-pill-bg:var(--bh-bg-neutral-subtle)]",
-          "[--bh-slider-thumb-pill-border:var(--bh-border-subtle)]",
-          "[--bh-slider-thumb-grip-bg:var(--bh-border-strong)]",
-          "[--bh-slider-pill-track-bg:var(--bh-bg-neutral-soft)]",
-        ],
-        success: [
-          "[--bh-slider-range-bg:var(--bh-bg-success-default)]",
-          "[--bh-slider-thumb-pill-bg:var(--bh-bg-success-subtle)]",
-          "[--bh-slider-thumb-pill-border:var(--bh-border-success-subtle)]",
-          "[--bh-slider-thumb-grip-bg:var(--bh-border-success-strong)]",
-          "[--bh-slider-pill-track-bg:var(--bh-bg-success-soft)]",
-        ],
-        warning: [
-          "[--bh-slider-range-bg:var(--bh-bg-warning-default)]",
-          "[--bh-slider-thumb-pill-bg:var(--bh-bg-warning-subtle)]",
-          "[--bh-slider-thumb-pill-border:var(--bh-border-warning-subtle)]",
-          "[--bh-slider-thumb-grip-bg:var(--bh-border-warning-strong)]",
-          "[--bh-slider-pill-track-bg:var(--bh-bg-warning-soft)]",
-        ],
-        danger: [
-          "[--bh-slider-range-bg:var(--bh-bg-danger-default)]",
-          "[--bh-slider-thumb-pill-bg:var(--bh-bg-danger-subtle)]",
-          "[--bh-slider-thumb-pill-border:var(--bh-border-danger-subtle)]",
-          "[--bh-slider-thumb-grip-bg:var(--bh-border-danger-strong)]",
-          "[--bh-slider-pill-track-bg:var(--bh-bg-danger-soft)]",
-        ],
-      },
-      variant: {
-        default: "",
-        pill: [
-          "[--bh-slider-track-size-current:var(--bh-slider-pill-height)]",
-          "[--bh-slider-thumb-size-current:var(--bh-slider-pill-height)]",
-          "[--bh-slider-track-bg:var(--bh-slider-pill-track-bg)]",
-        ],
+        brand: "[--bh-slider-range-bg:var(--bh-interactive-indicator-default)]",
+        neutral: "[--bh-slider-range-bg:var(--bh-bg-neutral-bold)]",
+        success: "[--bh-slider-range-bg:var(--bh-bg-success-default)]",
+        warning: "[--bh-slider-range-bg:var(--bh-bg-warning-default)]",
+        danger: "[--bh-slider-range-bg:var(--bh-bg-danger-default)]",
       },
     },
     defaultVariants: {
       size: "default",
       tone: "brand",
-      variant: "default",
     },
   }
 )
@@ -122,7 +91,6 @@ type SliderProps = Omit<
       | string[]
       | ((value: number, index: number, values: number[]) => string)
     indicator?: SliderIndicator
-    showThumbGrip?: boolean
     showTicks?: boolean
     thumbLabel?: SliderThumbLabel
     thumbLabels?: React.ReactNode[]
@@ -140,7 +108,6 @@ function Slider({
   min = 0,
   onValueChange,
   orientation = "horizontal",
-  showThumbGrip,
   showTicks = false,
   size,
   thumbLabel,
@@ -148,7 +115,6 @@ function Slider({
   tickCount = 8,
   tone,
   value,
-  variant,
   ...props
 }: SliderProps) {
   // Radix reads direction only from its own prop or provider, so resolve the
@@ -163,12 +129,11 @@ function Slider({
     initialValueRef.current
   )
   const values = normalizeSliderValue(isControlled ? value : uncontrolledValue)
-  const resolvedVariant = variant ?? "default"
   const hasExplicitThumbLabel =
     thumbLabel !== undefined || thumbLabels !== undefined
   const resolvedIndicator =
-    indicator ?? (hasExplicitThumbLabel && resolvedVariant !== "pill" ? "lower-text" : "none")
-  const shouldShowGrip = showThumbGrip ?? resolvedVariant === "pill"
+    indicator ?? (hasExplicitThumbLabel ? "lower-text" : "none")
+  const showIndicator = resolvedIndicator !== "none"
 
   return (
     <SliderPrimitive.Root
@@ -176,7 +141,6 @@ function Slider({
       data-indicator={resolvedIndicator}
       data-slot="slider"
       dir={direction}
-      data-variant={resolvedVariant}
       defaultValue={isControlled ? undefined : initialValueRef.current}
       max={max}
       min={min}
@@ -188,15 +152,12 @@ function Slider({
       }}
       orientation={orientation}
       value={value}
-      className={cn(sliderVariants({ size, tone, variant }), className)}
+      className={cn(sliderVariants({ size, tone }), className)}
       {...props}
     >
       <SliderPrimitive.Track
         data-slot="slider-track"
-        onPointerDown={
-          resolvedVariant === "pill" ? (event) => event.stopPropagation() : undefined
-        }
-        className="relative grow overflow-hidden rounded-[var(--bh-slider-track-radius)] bg-[var(--bh-slider-track-bg)] data-[orientation=horizontal]:h-[var(--bh-slider-track-size-current)] data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-[var(--bh-slider-track-size-current)] group-data-[variant=pill]/slider:rounded-[var(--bh-slider-pill-radius)]"
+        className="relative isolate grow overflow-hidden rounded-[var(--bh-slider-track-radius)] bg-[var(--bh-slider-track-bg)] data-[orientation=horizontal]:h-[var(--bh-slider-track-size-current)] data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-[var(--bh-slider-track-size-current)]"
       >
         {showTicks ? (
           <span
@@ -215,7 +176,7 @@ function Slider({
         ) : null}
         <SliderPrimitive.Range
           data-slot="slider-range"
-          className="absolute z-[var(--bh-z-raised)] bg-[var(--bh-slider-range-bg)] data-[orientation=horizontal]:h-full data-[orientation=vertical]:w-full group-data-[variant=pill]/slider:bg-transparent"
+          className="absolute z-[var(--bh-z-raised)] bg-[var(--bh-slider-range-bg)] data-[orientation=horizontal]:h-full data-[orientation=vertical]:w-full"
         />
       </SliderPrimitive.Track>
 
@@ -230,10 +191,6 @@ function Slider({
         const indicatorLabel = hasRenderableContent(label)
           ? label
           : formatSliderValue(thumbValue)
-        const showIndicator =
-          resolvedVariant !== "pill" && resolvedIndicator !== "none"
-        const showInlineLabel =
-          resolvedVariant === "pill" && hasRenderableContent(label)
 
         return (
           <SliderPrimitive.Thumb
@@ -250,10 +207,9 @@ function Slider({
               values,
             })}
             data-has-indicator={showIndicator ? "true" : undefined}
-            data-has-label={showInlineLabel ? "true" : undefined}
             data-slot="slider-thumb"
             key={index}
-            className="relative z-[var(--bh-z-popover)] flex size-[var(--bh-slider-thumb-size-current)] shrink-0 items-center justify-center rounded-[var(--bh-slider-thumb-radius)] border-[var(--bh-slider-thumb-ring-width-current)] border-[var(--bh-slider-thumb-ring-bg)] bg-[var(--bh-slider-thumb-bg)] text-[var(--bh-content-default)] shadow-[var(--elevation-slider-thumb)] outline-none transition-[background-color,border-color,box-shadow] focus-visible:shadow-[var(--elevation-slider-thumb-focus)] group-data-[variant=pill]/slider:h-[var(--bh-slider-pill-height)] group-data-[variant=pill]/slider:w-[var(--bh-slider-pill-thumb-width)] group-data-[variant=pill]/slider:justify-end group-data-[variant=pill]/slider:rounded-[var(--bh-slider-pill-radius)] group-data-[variant=pill]/slider:border-[length:var(--bh-slider-pill-thumb-border-width)] group-data-[variant=pill]/slider:border-[var(--bh-slider-thumb-pill-border)] group-data-[variant=pill]/slider:bg-[var(--bh-slider-thumb-pill-bg)] group-data-[variant=pill]/slider:px-[var(--bh-space-lg-10)] group-data-[disabled]/slider:border-[var(--bh-bg-default)] group-data-[disabled]/slider:bg-[var(--bh-content-disabled)] group-data-[disabled]/slider:text-[var(--bh-content-disabled)] group-data-[variant=pill]/slider:group-data-[disabled]/slider:border-[var(--bh-border-disabled)] group-data-[variant=pill]/slider:group-data-[disabled]/slider:bg-[var(--bh-bg-disabled)]"
+            className="relative z-[var(--bh-z-popover)] flex size-[var(--bh-slider-thumb-size-current)] shrink-0 items-center justify-center rounded-[var(--bh-slider-thumb-radius)] border-[var(--bh-slider-thumb-ring-width-current)] border-[var(--bh-slider-thumb-ring-bg)] bg-[var(--bh-slider-thumb-bg)] text-[var(--bh-content-default)] shadow-[var(--elevation-slider-thumb)] outline-none transition-[background-color,border-color,box-shadow] focus-visible:shadow-[var(--elevation-slider-thumb-focus)] group-data-[disabled]/slider:border-[var(--bh-bg-default)] group-data-[disabled]/slider:bg-[var(--bh-content-disabled)] group-data-[disabled]/slider:text-[var(--bh-content-disabled)]"
           >
             {showIndicator ? (
               <SliderThumbIndicator
@@ -261,21 +217,6 @@ function Slider({
               >
                 {indicatorLabel}
               </SliderThumbIndicator>
-            ) : null}
-            {showInlineLabel ? (
-              <span
-                data-slot="slider-thumb-label"
-                className="pointer-events-none me-auto min-w-0 truncate pe-[var(--bh-space-sm-6)] text-[length:var(--bh-text-body-sm-medium-font-size)] leading-[var(--bh-text-body-sm-medium-line-height)] font-[var(--bh-text-body-sm-medium-font-weight)] tracking-[var(--bh-text-body-sm-medium-letter-spacing)]"
-              >
-                {label}
-              </span>
-            ) : null}
-            {shouldShowGrip ? (
-              <span
-                aria-hidden="true"
-                data-slot="slider-thumb-grip"
-                className="pointer-events-none block h-[var(--bh-space-6xl-32)] w-[var(--bh-slider-thumb-grip-width)] shrink-0 rounded-[var(--bh-radius-full)] bg-[var(--bh-slider-thumb-grip-bg)]"
-              />
             ) : null}
           </SliderPrimitive.Thumb>
         )
@@ -710,6 +651,5 @@ export type {
   SliderSize,
   SliderThumbLabel,
   SliderTone,
-  SliderVariant,
   SteppedSliderProps,
 }

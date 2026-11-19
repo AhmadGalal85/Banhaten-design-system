@@ -2,7 +2,6 @@ import type {
   SliderIndicator,
   SliderSize,
   SliderTone,
-  SliderVariant,
 } from "@/components/ui/slider"
 
 export type SliderValueMode = "single" | "range" | "multi"
@@ -28,11 +27,6 @@ export const sliderSizes: { id: SliderSize; label: string }[] = [
   { id: "sm", label: "Small" },
   { id: "default", label: "Default" },
   { id: "lg", label: "Large" },
-]
-
-export const sliderVariants: { id: SliderVariant; label: string }[] = [
-  { id: "default", label: "Default" },
-  { id: "pill", label: "Pill" },
 ]
 
 export const sliderIndicators: {
@@ -70,9 +64,6 @@ export const sliderTokenNames = [
   "--bh-slider-thumb-ring-width-lg",
   "--bh-slider-thumb-radius",
   "--bh-slider-indicator-gap",
-  "--bh-slider-pill-height",
-  "--bh-slider-pill-thumb-width",
-  "--bh-slider-pill-radius",
   "--bh-slider-tick-size",
   "--bh-slider-tick-gap",
   "--bh-interactive-indicator-default",

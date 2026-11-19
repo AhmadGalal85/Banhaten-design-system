@@ -101,30 +101,6 @@
       "type": "alias",
       "value": "var(--bh-space-md-8)"
     },
-    "--bh-slider-pill-height": {
-      "type": "dimension",
-      "value": "72px"
-    },
-    "--bh-slider-pill-radius": {
-      "type": "alias",
-      "value": "var(--bh-radius-5xl-24)"
-    },
-    "--bh-slider-pill-thumb-border-width": {
-      "type": "string",
-      "value": "calc(var(--bh-border-width-strong) + var(--bh-border-width-default))"
-    },
-    "--bh-slider-pill-thumb-width": {
-      "type": "dimension",
-      "value": "126px"
-    },
-    "--bh-slider-pill-track-bg": {
-      "type": "string",
-      "value": "color-mix(in srgb, var(--bh-slider-range-bg, var(--bh-interactive-indicator-default)) 12%, var(--bh-bg-default))"
-    },
-    "--bh-slider-thumb-grip-width": {
-      "type": "string",
-      "value": "calc(var(--bh-border-width-strong) + var(--bh-border-width-default))"
-    },
     "--bh-slider-thumb-radius": {
       "type": "alias",
       "value": "var(--bh-radius-full)"

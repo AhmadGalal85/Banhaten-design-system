@@ -14,6 +14,10 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 - `Alert` titles are 14px / 20px medium (`body-sm` medium), matching the Figma library, and action links are 14px / 20px medium underlined (`body-sm` underline), so title, description and actions share one text size. Before, titles and actions were 15px / 24px. Descriptions stay 14px / 20px regular.
 - `Alert` corners are rounder, matching the Figma library: compact alerts use a 12px radius and expandable alerts 16px. Before, they were 8px and 10px. `--bh-alert-compact-radius` now points at `--bh-radius-2xl-12` and `--bh-alert-expanded-radius` at `--bh-radius-3xl-16`.
 
+### Removed
+
+- `Slider` no longer has a `pill` variant. It had no design in the Figma library, drew a 72px bar with a 126px bordered thumb, and didn't match the rest of the slider family. `variant`, `showThumbGrip` and the `SliderVariant` type are gone, along with the `--bh-slider-pill-height`, `--bh-slider-pill-radius`, `--bh-slider-pill-thumb-border-width`, `--bh-slider-pill-thumb-width`, `--bh-slider-pill-track-bg` and `--bh-slider-thumb-grip-width` tokens. See Migration.
+
 ### Fixed
 
 - `Menu` no longer declares an unused `MenuCollisionPadding` type. Projects that build with `noUnusedLocals`, the create-vite default, failed to compile as soon as Menu or anything that uses it was installed.
@@ -22,9 +26,11 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 - `Input`, `Textarea`, `InputOTP`, `NativeSelect` and `Autocomplete` show `message` (or `helperText`) in the error state when no `errorMessage` is given, instead of an empty helper row.
 - `banhaten init` removes an untouched create-vite starter stylesheet from the CSS file it adopts, keeping the file's own imports, and says so. The starter's unlayered `:root`, `#root` and `body` rules overrode Banhaten's base layer, leaving the app 1126px wide, centered and in system-ui. Other unlayered page-level rules are kept, with a warning.
 - `banhaten doctor` reports `unlayered-global-css` for unlayered `:root`, `html`, `body`, `#root`, heading and other page-level rules in the token stylesheet.
+- `Slider` makes room for its value text and tooltips. A horizontal slider with `indicator` set now adds a top or bottom margin the height of the indicator, so stacked sliders no longer draw their labels over each other. A range slider's fill no longer paints over the thumbs, and a disabled slider's fill uses the disabled color instead of staying full strength.
 
 ### Migration
 
+- Pill slider: replace `<Slider variant="pill" thumbLabel={...} />` with `<Scrubber label="..." />`, which shows the label and value inside a 32px bar. Use `formatValue` for custom value text. Remove `showThumbGrip` from any `Slider`.
 - Arabic font: existing projects keep IBM Plex Sans Arabic until they update. Run `banhaten init` again to swap the font imports and install `@fontsource/noto-sans-arabic`, then remove `@fontsource/ibm-plex-sans-arabic` if nothing else uses it. To stay on IBM Plex Sans Arabic, keep its imports and set `--bh-font-family-arabic: "IBM Plex Sans Arabic"` after the Banhaten token block.
 - Size names change on the controls below. The names overlap, so an old `sm` still type-checks but renders at the new `sm` height. Rename every `size` value on these components in one pass, not one name at a time:
 
