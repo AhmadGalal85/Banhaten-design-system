@@ -163,8 +163,16 @@ const Progress = React.forwardRef<HTMLDivElement, ProgressProps>(function Progre
     selectedLabelPosition !== "none" &&
     selectedLabelPosition !== "inline" &&
     (hasLabel || hasOptional || showInfo || shouldShowIndicator)
+  // Only point at the label when it is on screen: the inline and none
+  // positions don't render it, so a plain-text label becomes the name instead.
+  const labelRendered = hasHeader && hasLabel
   const labelledBy =
-    ariaLabelledBy ?? (hasLabel && !ariaLabel ? labelId : undefined)
+    ariaLabelledBy ?? (labelRendered && !ariaLabel ? labelId : undefined)
+  const accessibleLabel =
+    ariaLabel ??
+    (!labelRendered && !ariaLabelledBy && typeof label === "string"
+      ? label
+      : undefined)
   const describedBy =
     [ariaDescribedBy, hasHelperText ? helperId : undefined]
       .filter(Boolean)
@@ -201,7 +209,7 @@ const Progress = React.forwardRef<HTMLDivElement, ProgressProps>(function Progre
 
       <ProgressTrack
         ariaDescribedBy={describedBy}
-        ariaLabel={ariaLabel}
+        ariaLabel={accessibleLabel}
         ariaLabelledBy={labelledBy}
         max={maxValue}
         min={minValue}
