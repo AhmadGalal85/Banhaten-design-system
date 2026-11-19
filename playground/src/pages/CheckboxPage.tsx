@@ -2,190 +2,30 @@ import * as React from "react"
 import { UserIcon } from "lucide-react"
 
 import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
+import { Button } from "@/components/ui/button"
 import { Checkbox, CheckboxCard, CheckboxField } from "@/components/ui/checkbox"
-import { checkboxCardStates, type CheckboxCardState } from "./shared/specs"
 
-const baseCode = `import { Checkbox } from "@/components/ui/checkbox"
+const baseCode = `import { CheckboxField } from "@/components/ui/checkbox"
 
-export function CheckboxBase() {
-  return <Checkbox aria-label="Checkbox" />
+export function CheckboxDemo() {
+  return <CheckboxField label="Accept terms and conditions" />
 }`
-
-const primitiveCode = `const [checked, setChecked] = React.useState(true)
-
-return (
-  <div className="flex flex-wrap items-center gap-5">
-    <Checkbox
-      checked={checked}
-      onCheckedChange={(value) => setChecked(value === true)}
-      aria-label="Toggle checkbox"
-    />
-    <Checkbox checked aria-label="Checked checkbox" />
-    <Checkbox aria-label="Unchecked checkbox" />
-    <Checkbox disabled aria-label="Disabled checkbox" />
-  </div>
-)`
-
-const indeterminateCode = `<div className="flex flex-wrap items-center gap-5">
-  <Checkbox checked="indeterminate" aria-label="Some rows selected" />
-  <Checkbox checked="indeterminate" disabled aria-label="Disabled mixed selection" />
-</div>`
-
-const fieldCode = `<div className="grid gap-4">
-  <CheckboxField label="Order updates" />
-  <CheckboxField defaultChecked label="Friday market deals" description="New prices every Thursday night." />
-  <CheckboxField controlPosition="end" label="Pay cash on delivery" />
-  <CheckboxField controlPosition="end" label="Send me a reminder" description="We text you a day before delivery." />
-  <CheckboxField disabled label="Mango season alerts" description="Turns on again next summer." />
-  <div dir="rtl">
-    <CheckboxField label="عروض سوق الجمعة" description="أسعار جديدة كل خميس مساءً." />
-  </div>
-</div>`
-
-const cardStatesCode = `<div className="grid gap-4 lg:grid-cols-2">
-  <CheckboxCard
-    label="Mango box"
-    description="5 kg from Moshtohor, EGP 180"
-    media={<UserIcon aria-hidden="true" focusable="false" strokeWidth={2.1} />}
-  />
-  <CheckboxCard
-    checked
-    label="Mango box"
-    description="5 kg from Moshtohor, EGP 180"
-    media={<UserIcon aria-hidden="true" focusable="false" strokeWidth={2.1} />}
-  />
-  <CheckboxCard
-    disabled
-    label="Mango box"
-    description="5 kg from Moshtohor, EGP 180"
-    media={<UserIcon aria-hidden="true" focusable="false" strokeWidth={2.1} />}
-  />
-</div>`
-
-const cardLayoutsCode = `<div className="grid gap-4 lg:grid-cols-2">
-  <CheckboxCard
-    label="Mango box"
-    description="5 kg from Moshtohor, EGP 180"
-    media={<UserIcon aria-hidden="true" focusable="false" strokeWidth={2.1} />}
-  />
-  <CheckboxCard
-    controlPosition="start"
-    label="Herb bundle"
-    description="Free on orders over EGP 300"
-  />
-  <CheckboxCard checked label="Cash on delivery" />
-  <CheckboxCard checked controlPosition="start" label="Leave at the door" />
-</div>`
-
-const rtlCode = `<div dir="rtl" className="grid gap-4 lg:grid-cols-2">
-  <CheckboxCard
-    checked
-    label="صندوق مانجو"
-    description="5 كجم من مشتهر، 180 ج.م"
-    media={<UserIcon aria-hidden="true" focusable="false" strokeWidth={2.1} />}
-  />
-  <CheckboxCard
-    controlPosition="start"
-    label="صندوق مانجو"
-    description="5 كجم من مشتهر، 180 ج.م"
-  />
-</div>`
-
-// A Qalyubia Fresh order in Arabic: the mango box card and the Friday deals alert.
-const arabicLabel = "صندوق مانجو"
-const arabicDescription = "5 كجم من مشتهر، 180 ج.م"
-const arabicFieldLabel = "عروض سوق الجمعة"
-const arabicSupportText = "أسعار جديدة كل خميس مساءً."
 
 export function CheckboxPage({ tokens }: { tokens: Record<string, string> }) {
   return (
     <ComponentDocPage
       componentId="checkbox"
+      description="Lets people turn an option on or off, or pick several options from a list."
       title="Checkbox"
-      description="The Figma checkbox primitive and checkbox card: control geometry, checked, mixed, and disabled states, card padding and media layout, start and end control placement, and RTL layout."
       tokens={tokens}
       base={{
-        children: <Checkbox data-audit-checkbox aria-label="Checkbox" />,
+        children: (
+          <CheckboxField data-audit-checkbox-field label="Accept terms and conditions" />
+        ),
         code: baseCode,
-        description:
-          "The unchecked primitive with no options applied. The 20px root centers a 16px visual control that carries a 12px check-fill icon when selected.",
-      }}
-      anatomy={{
-        description:
-          "Measured from the checkbox card, the in-flow root of this component. The card's indicator is the same 20px root and 16px control the bare primitive renders, which has no in-flow children of its own to measure.",
-        options: [
-          {
-            id: "control-position",
-            label: "Control",
-            values: [
-              { id: "end", label: "End" },
-              { id: "start", label: "Start" },
-            ],
-          },
-          {
-            id: "checked",
-            label: "Checked",
-            values: [
-              { id: "unchecked", label: "Unchecked" },
-              { id: "checked", label: "Checked" },
-              { id: "indeterminate", label: "Mixed" },
-            ],
-          },
-        ],
-        render: (selection) => {
-          const isIndeterminate = selection.checked === "indeterminate"
-          const checked = isIndeterminate
-            ? ("indeterminate" as const)
-            : selection.checked === "checked"
-
-          return (
-            <CheckboxCard
-              checked={checked}
-              controlPosition={selection["control-position"] as "start" | "end"}
-              label="Cash on delivery"
-            />
-          )
-        },
       }}
       alternatives={checkboxAlternatives}
     />
-  )
-}
-
-function PrimitiveCheckboxes() {
-  const [checked, setChecked] = React.useState(true)
-
-  return (
-    <div className="flex flex-wrap items-center gap-5">
-      <Checkbox
-        data-audit-checkbox
-        checked={checked}
-        onCheckedChange={(value) => setChecked(value === true)}
-        aria-label="Toggle checkbox"
-      />
-      <Checkbox data-audit-checkbox checked aria-label="Checked checkbox" />
-      <Checkbox data-audit-checkbox aria-label="Unchecked checkbox" />
-      <Checkbox data-audit-checkbox disabled aria-label="Disabled checkbox" />
-    </div>
-  )
-}
-
-function CheckboxCardStatePreview({ state }: { state: CheckboxCardState }) {
-  return (
-    <div className="rounded-md border border-border bg-card p-4">
-      <div className="mb-3 flex items-center justify-between gap-3">
-        <p className="text-sm font-medium">{state.label}</p>
-        <p className="text-xs text-muted-foreground">{state.id}</p>
-      </div>
-      <CheckboxCard
-        data-audit-checkbox
-        checked={state.checked}
-        disabled={state.id === "disabled"}
-        label="Mango box"
-        description="5 kg from Moshtohor, EGP 180"
-        media={<UserLineIcon />}
-      />
-    </div>
   )
 }
 
@@ -193,122 +33,327 @@ function UserLineIcon() {
   return <UserIcon aria-hidden="true" focusable="false" strokeWidth={2.1} />
 }
 
+/* ------------------------------------------------------------------ */
+/* Live previews that need state                                       */
+/* ------------------------------------------------------------------ */
+
+const deliveryDays = ["Thursday", "Friday", "Saturday"] as const
+
+function IndeterminateExample() {
+  const [days, setDays] = React.useState<string[]>(["Friday"])
+  const allChecked = days.length === deliveryDays.length
+  const someChecked = days.length > 0 && !allChecked
+
+  return (
+    <div className="grid gap-3">
+      <CheckboxField
+        data-audit-checkbox-field
+        checked={allChecked ? true : someChecked ? "indeterminate" : false}
+        label="All delivery days"
+        onCheckedChange={(checked) =>
+          setDays(checked === true ? [...deliveryDays] : [])
+        }
+      />
+      <div className="grid gap-3 ps-7">
+        {deliveryDays.map((day) => (
+          <CheckboxField
+            data-audit-checkbox-field
+            key={day}
+            checked={days.includes(day)}
+            label={day}
+            onCheckedChange={(checked) =>
+              setDays((current) =>
+                checked === true
+                  ? [...current, day]
+                  : current.filter((item) => item !== day)
+              )
+            }
+          />
+        ))}
+      </div>
+    </div>
+  )
+}
+
+function ControlledExample() {
+  const [reminders, setReminders] = React.useState<boolean>(true)
+
+  return (
+    <div className="grid gap-3">
+      <CheckboxField
+        data-audit-checkbox-field
+        checked={reminders}
+        label="Text me before delivery"
+        onCheckedChange={(checked) => setReminders(checked === true)}
+      />
+      <p className="text-sm text-[var(--bh-content-subtle)]">
+        Reminders are {reminders ? "on" : "off"}.
+      </p>
+    </div>
+  )
+}
+
+function FormExample() {
+  const [saved, setSaved] = React.useState<string[] | null>(null)
+
+  return (
+    <form
+      className="grid gap-4"
+      onSubmit={(event) => {
+        event.preventDefault()
+        const data = new FormData(event.currentTarget)
+        setSaved(data.getAll("extras").map(String))
+      }}
+    >
+      <CheckboxField data-audit-checkbox-field defaultChecked label="Gift wrap" name="extras" value="gift-wrap" />
+      <CheckboxField data-audit-checkbox-field label="Leave at the door" name="extras" value="leave-at-door" />
+      <CheckboxField data-audit-checkbox-field required label="I accept the delivery terms" name="terms" />
+      <div className="flex flex-wrap items-center gap-3">
+        <Button size="sm" type="submit">Save order</Button>
+        {saved && (
+          <p className="text-sm text-[var(--bh-content-subtle)]" role="status">
+            Extras: {saved.length > 0 ? saved.join(", ") : "none"}
+          </p>
+        )}
+      </div>
+    </form>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+/* Examples, one per variation                                         */
+/* ------------------------------------------------------------------ */
+
 const checkboxAlternatives: DocAlternative[] = [
   {
-    id: "primitive",
-    title: "Primitive",
-    description:
-      "The bare control: a controlled toggle, the two resting states, and the disabled state. The root is 20px with the 16px visual control centered inside it.",
-    code: primitiveCode,
-    children: <PrimitiveCheckboxes />,
+    id: "default-selected",
+    title: "Default selected",
+    code: `<CheckboxField defaultChecked label="Keep me signed in" />`,
+    children: <CheckboxField data-audit-checkbox-field defaultChecked label="Keep me signed in" />,
+  },
+  {
+    id: "disabled",
+    title: "Disabled",
+    code: `<div className="grid gap-3">
+  <CheckboxField disabled label="Mango season alerts" />
+  <CheckboxField disabled defaultChecked label="Weekly market prices" />
+  <CheckboxField disabled defaultChecked="indeterminate" label="All newsletters" />
+</div>`,
+    children: (
+      <div className="grid gap-3">
+        <CheckboxField data-audit-checkbox-field disabled label="Mango season alerts" />
+        <CheckboxField data-audit-checkbox-field disabled defaultChecked label="Weekly market prices" />
+        <CheckboxField data-audit-checkbox-field disabled defaultChecked="indeterminate" label="All newsletters" />
+      </div>
+    ),
+  },
+  {
+    id: "description",
+    title: "With description",
+    code: `<CheckboxField
+  label="Friday market deals"
+  description="New prices every Thursday night."
+/>`,
+    children: (
+      <CheckboxField
+        data-audit-checkbox-field
+        description="New prices every Thursday night."
+        label="Friday market deals"
+      />
+    ),
+  },
+  {
+    id: "control-position",
+    title: "Checkbox at the end",
+    code: `<div className="grid w-full max-w-72 grid-cols-1 gap-4">
+  <CheckboxField controlPosition="end" label="Pay cash on delivery" />
+  <CheckboxField
+    controlPosition="end"
+    label="Send me a reminder"
+    description="We text you a day before delivery."
+  />
+</div>`,
+    children: (
+      <div className="grid w-full max-w-72 grid-cols-1 gap-4">
+        <CheckboxField data-audit-checkbox-field controlPosition="end" label="Pay cash on delivery" />
+        <CheckboxField
+          data-audit-checkbox-field
+          controlPosition="end"
+          description="We text you a day before delivery."
+          label="Send me a reminder"
+        />
+      </div>
+    ),
   },
   {
     id: "indeterminate",
-    title: "Mixed",
-    description:
-      "`checked=\"indeterminate\"` swaps the check glyph for a minus while keeping the filled control, for parent rows whose children are partly selected.",
-    code: indeterminateCode,
-    children: (
-      <div className="flex flex-wrap items-center gap-5">
-        <Checkbox
-          data-audit-checkbox
-          checked="indeterminate"
-          aria-label="Some rows selected"
+    title: "Indeterminate",
+    code: `const deliveryDays = ["Thursday", "Friday", "Saturday"]
+const [days, setDays] = React.useState(["Friday"])
+const allChecked = days.length === deliveryDays.length
+const someChecked = days.length > 0 && !allChecked
+
+return (
+  <div className="grid gap-3">
+    <CheckboxField
+      checked={allChecked ? true : someChecked ? "indeterminate" : false}
+      label="All delivery days"
+      onCheckedChange={(checked) =>
+        setDays(checked === true ? [...deliveryDays] : [])
+      }
+    />
+    <div className="grid gap-3 ps-7">
+      {deliveryDays.map((day) => (
+        <CheckboxField
+          key={day}
+          checked={days.includes(day)}
+          label={day}
+          onCheckedChange={(checked) =>
+            setDays((current) =>
+              checked === true
+                ? [...current, day]
+                : current.filter((item) => item !== day)
+            )
+          }
         />
-        <Checkbox
-          data-audit-checkbox
-          checked="indeterminate"
-          disabled
-          aria-label="Disabled mixed selection"
-        />
+      ))}
+    </div>
+  </div>
+)`,
+    children: <IndeterminateExample />,
+  },
+  {
+    id: "controlled",
+    title: "Controlled",
+    code: `const [reminders, setReminders] = React.useState(true)
+
+return (
+  <div className="grid gap-3">
+    <CheckboxField
+      checked={reminders}
+      label="Text me before delivery"
+      onCheckedChange={(checked) => setReminders(checked === true)}
+    />
+    <p className="text-sm text-[var(--bh-content-subtle)]">
+      Reminders are {reminders ? "on" : "off"}.
+    </p>
+  </div>
+)`,
+    children: <ControlledExample />,
+  },
+  {
+    id: "form",
+    title: "Form integration",
+    code: `const [saved, setSaved] = React.useState<string[] | null>(null)
+
+return (
+  <form
+    className="grid gap-4"
+    onSubmit={(event) => {
+      event.preventDefault()
+      const data = new FormData(event.currentTarget)
+      setSaved(data.getAll("extras").map(String))
+    }}
+  >
+    <CheckboxField defaultChecked label="Gift wrap" name="extras" value="gift-wrap" />
+    <CheckboxField label="Leave at the door" name="extras" value="leave-at-door" />
+    <CheckboxField required label="I accept the delivery terms" name="terms" />
+    <div className="flex flex-wrap items-center gap-3">
+      <Button size="sm" type="submit">Save order</Button>
+      {saved && (
+        <p className="text-sm text-[var(--bh-content-subtle)]" role="status">
+          Extras: {saved.length > 0 ? saved.join(", ") : "none"}
+        </p>
+      )}
+    </div>
+  </form>
+)`,
+    children: <FormExample />,
+  },
+  {
+    id: "without-label",
+    title: "Without a visible label",
+    code: `<div className="flex items-center gap-5">
+  <Checkbox aria-label="Unchecked checkbox" />
+  <Checkbox defaultChecked aria-label="Checked checkbox" />
+  <Checkbox defaultChecked="indeterminate" aria-label="Some rows selected" />
+</div>`,
+    children: (
+      <div className="flex items-center gap-5">
+        <Checkbox data-audit-checkbox aria-label="Unchecked checkbox" />
+        <Checkbox data-audit-checkbox defaultChecked aria-label="Checked checkbox" />
+        <Checkbox data-audit-checkbox defaultChecked="indeterminate" aria-label="Some rows selected" />
       </div>
     ),
   },
   {
-    id: "field",
-    title: "Checkbox label",
-    description:
-      "`CheckboxField` is the Figma Checkbox Label: a label element wrapping the checkbox, 8px from the text on either side. The label is body-sm regular, and turns medium when a description (body-xs, content-subtle) sits under it. `controlPosition=\"end\"` puts the checkbox after the text; the whole row toggles it.",
-    code: fieldCode,
+    id: "card",
+    title: "Card",
+    code: `<div className="grid w-full max-w-sm grid-cols-1 gap-3">
+  <CheckboxCard
+    label="Mango box"
+    description="5 kg box, EGP 180"
+    media={<UserIcon aria-hidden="true" />}
+  />
+  <CheckboxCard
+    defaultChecked
+    label="Herb bundle"
+    description="Free on orders over EGP 300"
+    media={<UserIcon aria-hidden="true" />}
+  />
+</div>`,
     children: (
-      <div className="grid gap-4 sm:grid-cols-2">
-        <div className="grid content-start gap-4">
-          <CheckboxField data-audit-checkbox-field label="Order updates" />
-          <CheckboxField
-            data-audit-checkbox-field
-            defaultChecked
-            description="New prices every Thursday night."
-            label="Friday market deals"
-          />
-          <CheckboxField
-            data-audit-checkbox-field
-            disabled
-            description="Turns on again next summer."
-            label="Mango season alerts"
-          />
-        </div>
-        <div className="grid content-start gap-4">
-          <CheckboxField
-            controlPosition="end"
-            data-audit-checkbox-field
-            label="Pay cash on delivery"
-          />
-          <CheckboxField
-            controlPosition="end"
-            data-audit-checkbox-field
-            description="We text you a day before delivery."
-            label="Send me a reminder"
-          />
-          <div dir="rtl">
-            <CheckboxField
-              data-audit-checkbox-field
-              description={arabicSupportText}
-              label={arabicFieldLabel}
-            />
-          </div>
-        </div>
-      </div>
-    ),
-  },
-  {
-    id: "card-states",
-    title: "Checkbox card states",
-    description:
-      "Default, selected, and disabled card states from the linked Figma component set. Selection swaps the inset border for the brand stroke.",
-    code: cardStatesCode,
-    children: (
-      <div className="grid w-full gap-4 lg:grid-cols-2">
-        {checkboxCardStates.map((state) => (
-          <CheckboxCardStatePreview key={state.id} state={state} />
-        ))}
-      </div>
-    ),
-  },
-  {
-    id: "card-layouts",
-    title: "Card layouts",
-    description:
-      "The card supports end and start checkbox placement, with optional media and single-line compact labels.",
-    code: cardLayoutsCode,
-    children: (
-      <div className="grid w-full gap-4 lg:grid-cols-2">
+      <div className="grid w-full max-w-sm grid-cols-1 gap-3">
         <CheckboxCard
           data-audit-checkbox
+          description="5 kg box, EGP 180"
           label="Mango box"
-          description="5 kg from Moshtohor, EGP 180"
           media={<UserLineIcon />}
         />
         <CheckboxCard
           data-audit-checkbox
-          controlPosition="start"
-          label="Herb bundle"
+          defaultChecked
           description="Free on orders over EGP 300"
+          label="Herb bundle"
+          media={<UserLineIcon />}
         />
-        <CheckboxCard data-audit-checkbox checked label="Cash on delivery" />
+      </div>
+    ),
+  },
+  {
+    id: "card-disabled",
+    title: "Card disabled",
+    code: `<div className="grid w-full max-w-sm grid-cols-1 gap-3">
+  <CheckboxCard disabled label="Date box" description="Sold out until Friday" />
+  <CheckboxCard disabled checked label="Olive oil, 1 litre" description="Already in your order" />
+</div>`,
+    children: (
+      <div className="grid w-full max-w-sm grid-cols-1 gap-3">
+        <CheckboxCard data-audit-checkbox disabled description="Sold out until Friday" label="Date box" />
+        <CheckboxCard data-audit-checkbox disabled checked description="Already in your order" label="Olive oil, 1 litre" />
+      </div>
+    ),
+  },
+  {
+    id: "card-control-position",
+    title: "Card, checkbox at the start",
+    code: `<div className="grid w-full max-w-sm grid-cols-1 gap-3">
+  <CheckboxCard controlPosition="start" label="Cash on delivery" />
+  <CheckboxCard
+    controlPosition="start"
+    defaultChecked
+    label="Leave at the door"
+    description="We ring once and leave it."
+  />
+</div>`,
+    children: (
+      <div className="grid w-full max-w-sm grid-cols-1 gap-3">
+        <CheckboxCard data-audit-checkbox controlPosition="start" label="Cash on delivery" />
         <CheckboxCard
           data-audit-checkbox
-          checked
           controlPosition="start"
+          defaultChecked
+          description="We ring once and leave it."
           label="Leave at the door"
         />
       </div>
@@ -316,24 +361,29 @@ const checkboxAlternatives: DocAlternative[] = [
   },
   {
     id: "rtl",
-    title: "RTL",
-    description:
-      "Cards inherit document direction and keep text alignment, media placement, and checkbox placement mirrored through logical layout.",
-    code: rtlCode,
+    title: "Right to left",
+    code: `<div dir="rtl" className="grid w-full max-w-sm grid-cols-1 gap-4">
+  <CheckboxField label="عروض سوق الجمعة" description="أسعار جديدة كل خميس مساءً." />
+  <CheckboxCard
+    defaultChecked
+    label="صندوق مانجو"
+    description="صندوق 5 كجم، 180 ج.م"
+    media={<UserIcon aria-hidden="true" />}
+  />
+</div>`,
     children: (
-      <div dir="rtl" className="grid w-full gap-4 lg:grid-cols-2">
-        <CheckboxCard
-          data-audit-checkbox
-          checked
-          label={arabicLabel}
-          description={arabicDescription}
-          media={<UserLineIcon />}
+      <div className="grid w-full max-w-sm grid-cols-1 gap-4" dir="rtl">
+        <CheckboxField
+          data-audit-checkbox-field
+          description="أسعار جديدة كل خميس مساءً."
+          label="عروض سوق الجمعة"
         />
         <CheckboxCard
           data-audit-checkbox
-          controlPosition="start"
-          label={arabicLabel}
-          description={arabicDescription}
+          defaultChecked
+          description="صندوق 5 كجم، 180 ج.م"
+          label="صندوق مانجو"
+          media={<UserLineIcon />}
         />
       </div>
     ),
