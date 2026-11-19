@@ -9,7 +9,7 @@ import { castPortrait } from "../../../lib/portraits"
 import { WidgetCard, WidgetSwitch } from "./shared"
 
 const initialActions = [
-  { id: "invoice", title: "EGP 2,400 invoice overdue", detail: "INV-1042 · Nile Shipping · 5 days overdue", action: "Remind", complete: false, result: "Reminder draft saved" },
+  { id: "invoice", title: "EGP 2,400 invoice overdue", detail: "INV-1042 · Fast Freight · 5 days overdue", action: "Remind", complete: false, result: "Reminder draft saved" },
   { id: "job", title: "Assign a teammate to JOB-2455", detail: "Client demo · Nov 17, 9:00 AM", action: "Assign", complete: false, result: "Teammate assigned" },
   { id: "estimate", title: "Estimate awaiting approval", detail: "EST-0824 · Naguib Fawzy · EGP 48,000", action: "Review", complete: false, result: "Estimate approved" },
   { id: "followup", title: "Post-launch follow-up prepared", detail: "JOB-2448 · Zeina Farouk", action: "View", complete: true, result: "Follow-up draft saved" },
@@ -20,7 +20,7 @@ export function ActionCenterWidget() {
   const [view, setView] = React.useState("pending")
   const [active, setActive] = React.useState<string | null>(null)
   const [technician, setTechnician] = React.useState("")
-  const [reminder, setReminder] = React.useState("Hi Nile Shipping team, a quick reminder that invoice INV-1042 for EGP 2,400 is ready for payment.")
+  const [reminder, setReminder] = React.useState("Hi, a quick reminder that invoice INV-1042 for EGP 2,400 is now due.")
   const [notice, setNotice] = React.useState("")
   const pending = actions.filter((item) => !item.complete).length
   const options = [`Needs attention ${pending}`, `Completed ${actions.length - pending}`]
@@ -51,10 +51,10 @@ export function ActionCenterWidget() {
 }
 
 const initialMessages = [
-  { name: "Menna Hassan", time: "3h ago", text: "That works for me — can you send the estimate for the Nile Shipping tracker?", channel: "Email", unread: true },
+  { name: "Menna Hassan", time: "3h ago", text: "That works for me. Can you send the estimate?", channel: "Email", unread: true },
   { name: "Naguib Fawzy", time: "Yesterday", text: "Thanks for the update. Is Thursday morning still free for the clinic review?", channel: "Email", unread: true },
   { name: "Farida Mostafa", time: "Nov 12", text: "The clinic loves the new booking flow. Thank you to the whole team!", channel: "Chat", unread: false },
-  { name: "Zeina Farouk", time: "Nov 11", text: "Could you share the launch copy for the Qalyubia Fresh app?", channel: "Chat", unread: false },
+  { name: "Zeina Farouk", time: "Nov 11", text: "Could you share the launch copy for the app?", channel: "Chat", unread: false },
   { name: "Malek Adel", time: "Nov 10", text: "I’ve uploaded the screenshots for tomorrow’s demo.", channel: "Email", unread: false },
   { name: "Seif Mahmoud", time: "Nov 9", text: "All confirmed for next week. See you then!", channel: "Chat", unread: false },
 ].map((message) => ({ ...message, avatar: castPortrait(message.name) }))

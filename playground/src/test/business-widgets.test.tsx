@@ -18,7 +18,7 @@ it("opens messages and preserves their read status", () => {
   render(<MessagesWidget />)
   fireEvent.click(screen.getByRole("button", { name: "Read message from Menna Hassan" }))
   expect(screen.getByLabelText("1 unread messages")).toBeVisible()
-  expect(screen.getByText(/That works for me — can you send the estimate for the Nile Shipping tracker/)).toBeVisible()
+  expect(screen.getByText(/That works for me. Can you send the estimate/)).toBeVisible()
   fireEvent.click(screen.getByRole("button", { name: "Mark as unread" }))
   expect(screen.getByLabelText("2 unread messages")).toBeVisible()
   fireEvent.click(screen.getByRole("button", { name: "View all" }))
