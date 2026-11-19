@@ -8,8 +8,10 @@ import {
 const panelClassName =
   "flex size-full items-center justify-center text-sm text-[var(--bh-content-subtle)]"
 
-const groupClassName =
-  "h-48 rounded-xl border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]"
+const surfaceClassName =
+  "rounded-xl border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]"
+
+const groupClassName = `h-48 ${surfaceClassName}`
 
 const baseCode = `import {
   ResizableHandle,
@@ -23,129 +25,147 @@ export function ResizableBase() {
       className="h-48 rounded-xl border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]"
       direction="horizontal"
     >
-      <ResizablePanel defaultSize={35}>
+      <ResizablePanel defaultSize="35%">
         <div className="flex size-full items-center justify-center text-sm">Projects</div>
       </ResizablePanel>
       <ResizableHandle withHandle />
-      <ResizablePanel defaultSize={65}>
-        <div className="flex size-full items-center justify-center text-sm">Atrib Clinics app</div>
+      <ResizablePanel defaultSize="65%">
+        <div className="flex size-full items-center justify-center text-sm">Clinic booking app</div>
       </ResizablePanel>
     </ResizablePanelGroup>
   )
 }`
 
-const verticalCode = `<ResizablePanelGroup className="h-64 rounded-xl border ..." direction="vertical">
-  <ResizablePanel defaultSize={60}>
-    <div className="flex size-full items-center justify-center text-sm">Editor</div>
+const verticalCode = `<ResizablePanelGroup
+  className="h-64 ${surfaceClassName}"
+  direction="vertical"
+>
+  <ResizablePanel defaultSize="60%">
+    <div className="${panelClassName}">Editor</div>
   </ResizablePanel>
   <ResizableHandle withHandle />
-  <ResizablePanel defaultSize={40}>
-    <div className="flex size-full items-center justify-center text-sm">Console</div>
+  <ResizablePanel defaultSize="40%">
+    <div className="${panelClassName}">Console</div>
   </ResizablePanel>
 </ResizablePanelGroup>`
 
-const handleCode = `<div className="grid gap-4">
-  <ResizablePanelGroup className="h-32 rounded-xl border ..." direction="horizontal">
-    <ResizablePanel defaultSize={50}>
-      <div className="flex size-full items-center justify-center text-sm">Hairline handle</div>
+const handleCode = `<div className="grid w-full gap-4">
+  <ResizablePanelGroup
+    className="h-32 ${surfaceClassName}"
+    direction="horizontal"
+  >
+    <ResizablePanel defaultSize="50%">
+      <div className="${panelClassName}">Hairline handle</div>
     </ResizablePanel>
     <ResizableHandle />
-    <ResizablePanel defaultSize={50}>
-      <div className="flex size-full items-center justify-center text-sm">Content</div>
+    <ResizablePanel defaultSize="50%">
+      <div className="${panelClassName}">Content</div>
     </ResizablePanel>
   </ResizablePanelGroup>
 
-  <ResizablePanelGroup className="h-32 rounded-xl border ..." direction="horizontal">
-    <ResizablePanel defaultSize={50}>
-      <div className="flex size-full items-center justify-center text-sm">Grip handle</div>
+  <ResizablePanelGroup
+    className="h-32 ${surfaceClassName}"
+    direction="horizontal"
+  >
+    <ResizablePanel defaultSize="50%">
+      <div className="${panelClassName}">Grip handle</div>
     </ResizablePanel>
     <ResizableHandle withHandle />
-    <ResizablePanel defaultSize={50}>
-      <div className="flex size-full items-center justify-center text-sm">Content</div>
+    <ResizablePanel defaultSize="50%">
+      <div className="${panelClassName}">Content</div>
     </ResizablePanel>
   </ResizablePanelGroup>
 </div>`
 
-const constraintsCode = `<ResizablePanelGroup className="h-48 rounded-xl border ..." direction="horizontal">
-  <ResizablePanel defaultSize={30} maxSize={45} minSize={20}>
-    <div className="flex size-full items-center justify-center text-sm">
-      Navigation · min 20% / max 45%
-    </div>
+const constraintsCode = `<ResizablePanelGroup
+  className="${groupClassName}"
+  direction="horizontal"
+>
+  <ResizablePanel defaultSize="30%" maxSize="45%" minSize="20%">
+    <div className="${panelClassName}">Navigation · min 20% / max 45%</div>
   </ResizablePanel>
   <ResizableHandle withHandle />
-  <ResizablePanel defaultSize={70} minSize={40}>
-    <div className="flex size-full items-center justify-center text-sm">
-      Content · min 40%
-    </div>
+  <ResizablePanel defaultSize="70%" minSize="40%">
+    <div className="${panelClassName}">Content · min 40%</div>
   </ResizablePanel>
 </ResizablePanelGroup>`
 
-const collapsibleCode = `<ResizablePanelGroup className="h-48 rounded-xl border ..." direction="horizontal">
-  <ResizablePanel collapsedSize={6} collapsible defaultSize={28} minSize={18}>
-    <div className="flex size-full items-center justify-center text-sm">
-      Drag past 18% to collapse
-    </div>
+const collapsibleCode = `<ResizablePanelGroup
+  className="${groupClassName}"
+  direction="horizontal"
+>
+  <ResizablePanel collapsedSize="6%" collapsible defaultSize="28%" minSize="18%">
+    <div className="${panelClassName}">Drag past 18% to collapse</div>
   </ResizablePanel>
   <ResizableHandle withHandle />
-  <ResizablePanel defaultSize={72}>
-    <div className="flex size-full items-center justify-center text-sm">Content</div>
+  <ResizablePanel defaultSize="72%">
+    <div className="${panelClassName}">Content</div>
   </ResizablePanel>
 </ResizablePanelGroup>`
 
-const threePanelCode = `<ResizablePanelGroup className="h-48 rounded-xl border ..." direction="horizontal">
-  <ResizablePanel defaultSize={25} minSize={15}>
-    <div className="flex size-full items-center justify-center text-sm">Files</div>
+const threePanelCode = `<ResizablePanelGroup
+  className="${groupClassName}"
+  direction="horizontal"
+>
+  <ResizablePanel defaultSize="25%" minSize="15%">
+    <div className="${panelClassName}">Files</div>
   </ResizablePanel>
   <ResizableHandle withHandle />
-  <ResizablePanel defaultSize={50} minSize={25}>
-    <div className="flex size-full items-center justify-center text-sm">Editor</div>
+  <ResizablePanel defaultSize="50%" minSize="25%">
+    <div className="${panelClassName}">Editor</div>
   </ResizablePanel>
   <ResizableHandle withHandle />
-  <ResizablePanel defaultSize={25} minSize={15}>
-    <div className="flex size-full items-center justify-center text-sm">Inspector</div>
+  <ResizablePanel defaultSize="25%" minSize="15%">
+    <div className="${panelClassName}">Inspector</div>
   </ResizablePanel>
 </ResizablePanelGroup>`
 
-const nestedCode = `<ResizablePanelGroup className="h-64 rounded-xl border ..." direction="horizontal">
-  <ResizablePanel defaultSize={30} minSize={18}>
-    <div className="flex size-full items-center justify-center text-sm">Explorer</div>
+const nestedCode = `<ResizablePanelGroup
+  className="h-64 ${surfaceClassName}"
+  direction="horizontal"
+>
+  <ResizablePanel defaultSize="30%" minSize="18%">
+    <div className="${panelClassName}">Explorer</div>
   </ResizablePanel>
   <ResizableHandle withHandle />
-  <ResizablePanel defaultSize={70}>
+  <ResizablePanel defaultSize="70%">
     <ResizablePanelGroup direction="vertical">
-      <ResizablePanel defaultSize={65}>
-        <div className="flex size-full items-center justify-center text-sm">Editor</div>
+      <ResizablePanel defaultSize="65%">
+        <div className="${panelClassName}">Editor</div>
       </ResizablePanel>
       <ResizableHandle withHandle />
-      <ResizablePanel defaultSize={35}>
-        <div className="flex size-full items-center justify-center text-sm">Terminal</div>
+      <ResizablePanel defaultSize="35%">
+        <div className="${panelClassName}">Terminal</div>
       </ResizablePanel>
     </ResizablePanelGroup>
   </ResizablePanel>
 </ResizablePanelGroup>`
 
 const lockedCode = `<ResizablePanelGroup
-  className="h-40 rounded-xl border ..."
+  className="h-40 ${surfaceClassName}"
   direction="horizontal"
   disabled
 >
-  <ResizablePanel defaultSize={40}>
-    <div className="flex size-full items-center justify-center text-sm">Locked</div>
+  <ResizablePanel defaultSize="40%">
+    <div className="${panelClassName}">Locked</div>
   </ResizablePanel>
   <ResizableHandle withHandle />
-  <ResizablePanel defaultSize={60}>
-    <div className="flex size-full items-center justify-center text-sm">Locked</div>
+  <ResizablePanel defaultSize="60%">
+    <div className="${panelClassName}">Locked</div>
   </ResizablePanel>
 </ResizablePanelGroup>`
 
-const rtlCode = `<div dir="rtl">
-  <ResizablePanelGroup className="h-48 rounded-xl border ..." direction="horizontal">
-    <ResizablePanel defaultSize={32} minSize={20}>
-      <div className="flex size-full items-center justify-center text-sm">المشاريع</div>
+const rtlCode = `<div dir="rtl" className="w-full">
+  <ResizablePanelGroup
+    className="${groupClassName}"
+    direction="horizontal"
+  >
+    <ResizablePanel defaultSize="32%" minSize="20%">
+      <div className="${panelClassName}">المشاريع</div>
     </ResizablePanel>
     <ResizableHandle withHandle />
-    <ResizablePanel defaultSize={68}>
-      <div className="flex size-full items-center justify-center text-sm">تطبيق عيادات أتريب</div>
+    <ResizablePanel defaultSize="68%">
+      <div className="${panelClassName}">تطبيق حجز العيادة</div>
     </ResizablePanel>
   </ResizablePanelGroup>
 </div>`
@@ -155,16 +175,16 @@ export function ResizablePage() {
     <ComponentDocPage
       componentId="resizable"
       title="Resizable"
-      description="react-resizable-panels-backed split pane primitive with a tokenized resize handle: horizontal and vertical groups, hairline or grip handles, size constraints, collapsible panels, nested workbench layouts, locked groups, and RTL shells."
+      description="Panels people can resize by dragging the line between them."
       base={{
         children: (
           <ResizablePanelGroup className={groupClassName} direction="horizontal">
-            <ResizablePanel defaultSize={35}>
+            <ResizablePanel defaultSize="35%">
               <div className={panelClassName}>Projects</div>
             </ResizablePanel>
             <ResizableHandle withHandle />
-            <ResizablePanel defaultSize={65}>
-              <div className={panelClassName}>Atrib Clinics app</div>
+            <ResizablePanel defaultSize="65%">
+              <div className={panelClassName}>Clinic booking app</div>
             </ResizablePanel>
           </ResizablePanelGroup>
         ),
@@ -181,19 +201,14 @@ const resizableAlternatives: DocAlternative[] = [
   {
     id: "vertical",
     title: "Vertical",
-    description:
-      "`direction=\"vertical\"` stacks the panels and rotates the handle, so the separator becomes a full-width rule with a horizontal hit area.",
     code: verticalCode,
     children: (
-      <ResizablePanelGroup
-        className="h-64 w-full rounded-xl border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]"
-        direction="vertical"
-      >
-        <ResizablePanel defaultSize={60}>
+      <ResizablePanelGroup className={`h-64 ${surfaceClassName}`} direction="vertical">
+        <ResizablePanel defaultSize="60%">
           <div className={panelClassName}>Editor</div>
         </ResizablePanel>
         <ResizableHandle withHandle />
-        <ResizablePanel defaultSize={40}>
+        <ResizablePanel defaultSize="40%">
           <div className={panelClassName}>Console</div>
         </ResizablePanel>
       </ResizablePanelGroup>
@@ -201,34 +216,26 @@ const resizableAlternatives: DocAlternative[] = [
   },
   {
     id: "handle",
-    title: "Handle affordance",
-    description:
-      "Without `withHandle` the separator is a one-pixel border rule with an invisible 24px hit area; with it, a raised grip pill is centered on the rule.",
+    title: "Grip handle",
     code: handleCode,
     children: (
       <div className="grid w-full gap-4">
-        <ResizablePanelGroup
-          className="h-32 w-full rounded-xl border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]"
-          direction="horizontal"
-        >
-          <ResizablePanel defaultSize={50}>
+        <ResizablePanelGroup className={`h-32 ${surfaceClassName}`} direction="horizontal">
+          <ResizablePanel defaultSize="50%">
             <div className={panelClassName}>Hairline handle</div>
           </ResizablePanel>
           <ResizableHandle />
-          <ResizablePanel defaultSize={50}>
+          <ResizablePanel defaultSize="50%">
             <div className={panelClassName}>Content</div>
           </ResizablePanel>
         </ResizablePanelGroup>
 
-        <ResizablePanelGroup
-          className="h-32 w-full rounded-xl border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]"
-          direction="horizontal"
-        >
-          <ResizablePanel defaultSize={50}>
+        <ResizablePanelGroup className={`h-32 ${surfaceClassName}`} direction="horizontal">
+          <ResizablePanel defaultSize="50%">
             <div className={panelClassName}>Grip handle</div>
           </ResizablePanel>
           <ResizableHandle withHandle />
-          <ResizablePanel defaultSize={50}>
+          <ResizablePanel defaultSize="50%">
             <div className={panelClassName}>Content</div>
           </ResizablePanel>
         </ResizablePanelGroup>
@@ -238,16 +245,14 @@ const resizableAlternatives: DocAlternative[] = [
   {
     id: "constraints",
     title: "Size constraints",
-    description:
-      "`defaultSize`, `minSize`, and `maxSize` are percentages of the group, so a navigation rail can never be dragged narrower or wider than its usable range.",
     code: constraintsCode,
     children: (
       <ResizablePanelGroup className={groupClassName} direction="horizontal">
-        <ResizablePanel defaultSize={30} maxSize={45} minSize={20}>
+        <ResizablePanel defaultSize="30%" maxSize="45%" minSize="20%">
           <div className={panelClassName}>Navigation · min 20% / max 45%</div>
         </ResizablePanel>
         <ResizableHandle withHandle />
-        <ResizablePanel defaultSize={70} minSize={40}>
+        <ResizablePanel defaultSize="70%" minSize="40%">
           <div className={panelClassName}>Content · min 40%</div>
         </ResizablePanel>
       </ResizablePanelGroup>
@@ -256,16 +261,14 @@ const resizableAlternatives: DocAlternative[] = [
   {
     id: "collapsible",
     title: "Collapsible panel",
-    description:
-      "A `collapsible` panel snaps to `collapsedSize` once it is dragged below its `minSize`, and springs back to the minimum on the next drag out.",
     code: collapsibleCode,
     children: (
       <ResizablePanelGroup className={groupClassName} direction="horizontal">
-        <ResizablePanel collapsedSize={6} collapsible defaultSize={28} minSize={18}>
+        <ResizablePanel collapsedSize="6%" collapsible defaultSize="28%" minSize="18%">
           <div className={panelClassName}>Drag past 18% to collapse</div>
         </ResizablePanel>
         <ResizableHandle withHandle />
-        <ResizablePanel defaultSize={72}>
+        <ResizablePanel defaultSize="72%">
           <div className={panelClassName}>Content</div>
         </ResizablePanel>
       </ResizablePanelGroup>
@@ -274,20 +277,18 @@ const resizableAlternatives: DocAlternative[] = [
   {
     id: "three-panels",
     title: "Three panels",
-    description:
-      "Any number of panels can share a group as long as each pair is separated by a handle; the sizes always resolve back to 100% of the group.",
     code: threePanelCode,
     children: (
       <ResizablePanelGroup className={groupClassName} direction="horizontal">
-        <ResizablePanel defaultSize={25} minSize={15}>
+        <ResizablePanel defaultSize="25%" minSize="15%">
           <div className={panelClassName}>Files</div>
         </ResizablePanel>
         <ResizableHandle withHandle />
-        <ResizablePanel defaultSize={50} minSize={25}>
+        <ResizablePanel defaultSize="50%" minSize="25%">
           <div className={panelClassName}>Editor</div>
         </ResizablePanel>
         <ResizableHandle withHandle />
-        <ResizablePanel defaultSize={25} minSize={15}>
+        <ResizablePanel defaultSize="25%" minSize="15%">
           <div className={panelClassName}>Inspector</div>
         </ResizablePanel>
       </ResizablePanelGroup>
@@ -296,25 +297,20 @@ const resizableAlternatives: DocAlternative[] = [
   {
     id: "nested",
     title: "Nested groups",
-    description:
-      "A vertical group nested inside a horizontal panel produces the workbench layout: explorer beside a stacked editor and terminal.",
     code: nestedCode,
     children: (
-      <ResizablePanelGroup
-        className="h-64 w-full rounded-xl border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]"
-        direction="horizontal"
-      >
-        <ResizablePanel defaultSize={30} minSize={18}>
+      <ResizablePanelGroup className={`h-64 ${surfaceClassName}`} direction="horizontal">
+        <ResizablePanel defaultSize="30%" minSize="18%">
           <div className={panelClassName}>Explorer</div>
         </ResizablePanel>
         <ResizableHandle withHandle />
-        <ResizablePanel defaultSize={70}>
+        <ResizablePanel defaultSize="70%">
           <ResizablePanelGroup direction="vertical">
-            <ResizablePanel defaultSize={65}>
+            <ResizablePanel defaultSize="65%">
               <div className={panelClassName}>Editor</div>
             </ResizablePanel>
             <ResizableHandle withHandle />
-            <ResizablePanel defaultSize={35}>
+            <ResizablePanel defaultSize="35%">
               <div className={panelClassName}>Terminal</div>
             </ResizablePanel>
           </ResizablePanelGroup>
@@ -324,21 +320,19 @@ const resizableAlternatives: DocAlternative[] = [
   },
   {
     id: "locked",
-    title: "Locked group",
-    description:
-      "`disabled` on the group keeps the layout and the handle visible but stops both pointer and keyboard resizing — for read-only or presentation shells.",
+    title: "Disabled",
     code: lockedCode,
     children: (
       <ResizablePanelGroup
-        className="h-40 w-full rounded-xl border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)]"
+        className={`h-40 ${surfaceClassName}`}
         direction="horizontal"
         disabled
       >
-        <ResizablePanel defaultSize={40}>
+        <ResizablePanel defaultSize="40%">
           <div className={panelClassName}>Locked</div>
         </ResizablePanel>
         <ResizableHandle withHandle />
-        <ResizablePanel defaultSize={60}>
+        <ResizablePanel defaultSize="60%">
           <div className={panelClassName}>Locked</div>
         </ResizablePanel>
       </ResizablePanelGroup>
@@ -346,19 +340,17 @@ const resizableAlternatives: DocAlternative[] = [
   },
   {
     id: "rtl",
-    title: "RTL",
-    description:
-      "Panel order follows DOM order, so under `dir=\"rtl\"` the first panel renders at the reading start edge and the handle hit area mirrors with it.",
+    title: "Right to left",
     code: rtlCode,
     children: (
       <div dir="rtl" className="w-full">
         <ResizablePanelGroup className={groupClassName} direction="horizontal">
-          <ResizablePanel defaultSize={32} minSize={20}>
+          <ResizablePanel defaultSize="32%" minSize="20%">
             <div className={panelClassName}>المشاريع</div>
           </ResizablePanel>
           <ResizableHandle withHandle />
-          <ResizablePanel defaultSize={68}>
-            <div className={panelClassName}>تطبيق عيادات أتريب</div>
+          <ResizablePanel defaultSize="68%">
+            <div className={panelClassName}>تطبيق حجز العيادة</div>
           </ResizablePanel>
         </ResizablePanelGroup>
       </div>
