@@ -12,7 +12,7 @@ test("uses group semantics and preserves native tab order", async ({
   const fixture = page.locator("#toolbar-alternative-filter-fields")
   const group = fixture.getByRole("group", { name: "Style 01 toolbar" })
   const search = fixture.getByRole("searchbox", { name: "Find an order" })
-  const status = fixture.getByRole("button", { exact: true, name: "Atrib" })
+  const status = fixture.getByRole("button", { exact: true, name: "Banha" })
   const owner = fixture.getByRole("button", { exact: true, name: "On the way" })
   const filters = fixture.getByRole("button", { exact: true, name: "Filters" })
   const value = fixture.getByRole("button", { exact: true, name: "Cash" })

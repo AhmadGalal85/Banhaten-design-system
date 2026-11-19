@@ -34,8 +34,6 @@ import {
 } from "./shared/component-doc-page"
 import { type Direction } from "./shared/inspector"
 import {
-  toolbarControlWidths,
-  toolbarStyles,
   type ToolbarBreakpoint,
   type ToolbarDirection,
   type ToolbarStyleId,
@@ -83,7 +81,7 @@ const filterFieldsCode = `<Toolbar aria-label="Style 01 toolbar" layout="split" 
   <ToolbarSection grow wrap>
     <ToolbarSearch aria-label="Find an order" placeholder="Search orders..." width="default" />
     <ToolbarSection wrap>
-      <ToolbarSelect value="Atrib" width="compact" />
+      <ToolbarSelect value="Banha" width="compact" />
       <ToolbarSelect value="On the way" width="compact" />
       <ToolbarFilterButton />
     </ToolbarSection>
@@ -104,7 +102,7 @@ const selectionActionsCode = `<Toolbar aria-label="Style 03 toolbar" layout="spl
   <ToolbarSection align="end" wrap>
     <ToolbarMoreButton />
     <ToolbarButton variant="soft">Export selected</ToolbarButton>
-    <ToolbarButton>Send SMS</ToolbarButton>
+    <ToolbarButton>Send message</ToolbarButton>
   </ToolbarSection>
 </Toolbar>`
 
@@ -134,7 +132,7 @@ const fieldGridCode = `<Toolbar aria-label="Style 05 toolbar" layout="stack" cla
 const inlineSearchCode = `<Toolbar aria-label="Style 06 toolbar" layout="wrap" wrap className="w-full">
   <ToolbarSection grow wrap>
     <ToolbarSelect value="Vitamins" width="compact" />
-    <ToolbarSelect value="Farid Nada St." width="compact" />
+    <ToolbarSelect value="Main branch" width="compact" />
     <ToolbarSelect value="Within 3 months" width="compact" />
     <ToolbarFilterButton />
     <ToolbarSearch
@@ -148,8 +146,8 @@ const inlineSearchCode = `<Toolbar aria-label="Style 06 toolbar" layout="wrap" w
 
 const filterChipsCode = `<Toolbar aria-label="Style 07 toolbar" layout="wrap" wrap className="w-full">
   <ToolbarSection wrap>
-    <ToolbarButton>Koshary</ToolbarButton>
-    <ToolbarButton variant="soft">Fiteer</ToolbarButton>
+    <ToolbarButton>Pizza</ToolbarButton>
+    <ToolbarButton variant="soft">Grills</ToolbarButton>
     <ToolbarButton variant="soft">Open now</ToolbarButton>
     <ToolbarButton variant="soft">Free delivery</ToolbarButton>
     <ToolbarButton variant="soft">
@@ -163,7 +161,7 @@ const filterChipsCode = `<Toolbar aria-label="Style 07 toolbar" layout="wrap" wr
 const savedSegmentCode = `<Toolbar aria-label="Style 08 toolbar" layout="split" wrap className="w-full">
   <ToolbarSection grow wrap>
     <ToolbarText>Filter by</ToolbarText>
-    <ToolbarSelect value="Kafr El-Gazzar" width="compact" />
+    <ToolbarSelect value="Cairo" width="compact" />
     <ToolbarButton variant="soft">More filters</ToolbarButton>
     <ToolbarButton variant="ghost">Save segment</ToolbarButton>
   </ToolbarSection>
@@ -172,22 +170,26 @@ const savedSegmentCode = `<Toolbar aria-label="Style 08 toolbar" layout="split" 
   </ToolbarSection>
 </Toolbar>`
 
-const layoutsCode = `{["inline", "split", "stack", "wrap"].map((layout) => (
-  <Toolbar
-    key={layout}
-    aria-label={\`\${layout} layout toolbar\`}
-    layout={layout}
-    wrap={layout === "wrap"}
-  >
-    <ToolbarSection grow>
-      <ToolbarSearch aria-label="Search books" width="default" />
-    </ToolbarSection>
-    <ToolbarSection align="end">
-      <ToolbarSelect value="Status" width="compact" />
-      <ToolbarButton>Add book</ToolbarButton>
-    </ToolbarSection>
-  </Toolbar>
-))}`
+const layoutsCode = `<div className="grid w-full gap-6">
+  {(["inline", "split", "stack", "wrap"] as const).map((layout) => (
+    <div key={layout} className="grid min-w-0 gap-2">
+      <p className="text-sm text-[var(--bh-content-subtle)]">{layout}</p>
+      <Toolbar
+        aria-label={\`\${layout} layout toolbar\`}
+        layout={layout}
+        wrap={layout === "wrap"}
+      >
+        <ToolbarSection grow>
+          <ToolbarSearch aria-label="Search books" width="default" />
+        </ToolbarSection>
+        <ToolbarSection align="end">
+          <ToolbarSelect value="Status" width="compact" />
+          <ToolbarButton>Add book</ToolbarButton>
+        </ToolbarSection>
+      </Toolbar>
+    </div>
+  ))}
+</div>`
 
 const buttonVariantsCode = `<Toolbar aria-label="Toolbar button variants" wrap>
   <ToolbarSection wrap>
@@ -197,45 +199,71 @@ const buttonVariantsCode = `<Toolbar aria-label="Toolbar button variants" wrap>
     <ToolbarButton variant="ghost">Ghost</ToolbarButton>
     <ToolbarButton variant="link">Link</ToolbarButton>
   </ToolbarSection>
-</Toolbar>
+</Toolbar>`
 
-<Toolbar aria-label="Toolbar button sizes" wrap>
+const buttonSizesCode = `<Toolbar aria-label="Toolbar button sizes" wrap>
   <ToolbarSection wrap>
-    <ToolbarButton size="md">Small</ToolbarButton>
-    <ToolbarButton size="default">Default</ToolbarButton>
+    <ToolbarButton size="sm">Small</ToolbarButton>
+    <ToolbarButton size="md">Medium</ToolbarButton>
+    <ToolbarButton size="lg">Large</ToolbarButton>
+  </ToolbarSection>
+</Toolbar>`
+
+const iconButtonsCode = `<Toolbar aria-label="Toolbar icon buttons" wrap>
+  <ToolbarSection wrap>
+    <ToolbarIconButton aria-label="Filters" size="icon-sm">
+      <FilterIcon />
+    </ToolbarIconButton>
     <ToolbarIconButton aria-label="Filters" size="icon-md">
       <FilterIcon />
     </ToolbarIconButton>
-    <ToolbarIconButton aria-label="More actions" size="icon">
+    <ToolbarIconButton aria-label="More actions" size="icon-lg">
       <MoreVerticalIcon />
     </ToolbarIconButton>
   </ToolbarSection>
 </Toolbar>`
 
-const controlWidthsCode = `{["compact", "default", "full", "auto"].map((width) => (
-  <Toolbar key={width} aria-label={\`\${width} control width\`} wrap>
-    <ToolbarSection grow wrap>
-      <ToolbarSearch aria-label={\`Search (\${width})\`} width={width} />
-      <ToolbarSelect value="Status" width={width} />
-    </ToolbarSection>
-  </Toolbar>
-))}`
+const controlWidthsCode = `<div className="grid w-full gap-5">
+  {(["compact", "default", "full", "auto"] as const).map((width) => (
+    <div key={width} className="grid min-w-0 gap-2">
+      <p className="text-sm text-[var(--bh-content-subtle)]">{width}</p>
+      <Toolbar aria-label={\`\${width} control width toolbar\`} wrap>
+        <ToolbarSection grow wrap>
+          <ToolbarSearch aria-label={\`Search books (\${width})\`} width={width} />
+          <ToolbarSelect value="Status" width={width} />
+        </ToolbarSection>
+      </Toolbar>
+    </div>
+  ))}
+</div>`
 
-const partsCode = `<Toolbar aria-label="Toolbar parts" wrap>
+const textCode = `<Toolbar aria-label="Toolbar text label" wrap>
   <ToolbarSection wrap>
     <ToolbarText>Filter by</ToolbarText>
     <ToolbarSelect value="Textbooks" width="compact" />
+    <ToolbarSelect value="Low stock" width="compact" />
+  </ToolbarSection>
+</Toolbar>`
+
+const badgesCode = `<Toolbar aria-label="Toolbar badges" wrap>
+  <ToolbarSection wrap>
     <ToolbarBadge>24 selected</ToolbarBadge>
     <ToolbarBadge variant="brand">3 filters</ToolbarBadge>
   </ToolbarSection>
+</Toolbar>`
+
+const spacerCode = `<Toolbar aria-label="Toolbar spacer" wrap>
+  <ToolbarSection>
+    <ToolbarSearch aria-label="Search books" width="default" />
+  </ToolbarSection>
   <ToolbarSpacer />
-  <ToolbarSection align="end">
+  <ToolbarSection>
     <ToolbarFilterButton />
     <ToolbarMoreButton />
   </ToolbarSection>
 </Toolbar>`
 
-const statesCode = `<Toolbar aria-label="Toolbar disabled and invalid states" layout="split" wrap>
+const disabledCode = `<Toolbar aria-label="Disabled toolbar controls" layout="split" wrap>
   <ToolbarSection grow wrap>
     <ToolbarSearch aria-label="Search books" disabled width="default" />
     <ToolbarSelect disabled value="Status" width="compact" />
@@ -243,8 +271,14 @@ const statesCode = `<Toolbar aria-label="Toolbar disabled and invalid states" la
   </ToolbarSection>
   <ToolbarSection align="end" wrap>
     <ToolbarButton disabled variant="soft">Export</ToolbarButton>
-    <ToolbarButton disabled>Add book</ToolbarButton>
-    <ToolbarButton aria-invalid variant="outline">Invalid filter</ToolbarButton>
+    <ToolbarButton disabled variant="default">Add book</ToolbarButton>
+  </ToolbarSection>
+</Toolbar>`
+
+const invalidCode = `<Toolbar aria-label="Invalid toolbar control" wrap>
+  <ToolbarSection wrap>
+    <ToolbarSelect value="Status" width="compact" />
+    <ToolbarButton aria-invalid variant="outline">Date range</ToolbarButton>
   </ToolbarSection>
 </Toolbar>`
 
@@ -278,7 +312,7 @@ const rtlCode = `<div dir="rtl" className="grid w-full gap-4">
   <Toolbar aria-label="شريط أدوات التصفية" dir="rtl" layout="split" wrap>
     <ToolbarSection grow wrap>
       <ToolbarSearch aria-label="ابحث عن طلب" placeholder="ابحث في الطلبات..." width="default" />
-      <ToolbarSelect value="أتريب" width="compact" />
+      <ToolbarSelect value="بنها" width="compact" />
       <ToolbarSelect value="في الطريق" width="compact" />
       <ToolbarFilterButton label="الفلاتر" />
     </ToolbarSection>
@@ -320,7 +354,7 @@ export function ToolbarPage({
     <ComponentDocPage
       componentId="toolbar"
       title="Toolbar"
-      description="Filter Toolbar from the Figma component set, built as a token-only layout primitive: native Tab-order group semantics, all eight filter and action styles, four root layouts, search and select field widths, button variants, chips, summaries, desktop and mobile breakpoints, and bilingual RTL layout."
+      description="A bar of search, filters and actions above a list or table."
       tokens={tokens}
       base={{
         children: (
@@ -557,19 +591,14 @@ function getToolbarAlternatives(direction: Direction): DocAlternative[] {
     {
       id: "layouts",
       title: "Layouts",
-      description:
-        "The four root layouts: inline packs children from the start, split pushes groups apart, stack becomes rows, and wrap centers a single wrapped line.",
       code: layoutsCode,
       children: (
         <div className="grid w-full gap-6">
           {(["inline", "split", "stack", "wrap"] as const).map((layout) => (
             <div key={layout} className="grid min-w-0 gap-2">
-              <p className="font-mono text-[11px] uppercase tracking-normal text-muted-foreground">
-                {layout}
-              </p>
+              <p className="text-sm text-[var(--bh-content-subtle)]">{layout}</p>
               <Toolbar
                 aria-label={`${layout} layout toolbar`}
-                dir={direction}
                 layout={layout}
                 wrap={layout === "wrap"}
               >
@@ -588,60 +617,67 @@ function getToolbarAlternatives(direction: Direction): DocAlternative[] {
     },
     {
       id: "button-variants",
-      title: "Button variants and sizes",
-      description:
-        "ToolbarButton follows Button construction: five emphasis levels and four sizes, including the two square icon sizes used by the filter and overflow buttons.",
+      title: "Button variants",
       code: buttonVariantsCode,
       children: (
-        <div className="grid w-full gap-4">
-          <Toolbar aria-label="Toolbar button variants" dir={direction} wrap>
-            <ToolbarSection wrap>
-              <ToolbarButton variant="default">Primary</ToolbarButton>
-              <ToolbarButton variant="soft">Soft</ToolbarButton>
-              <ToolbarButton variant="outline">Outline</ToolbarButton>
-              <ToolbarButton variant="ghost">Ghost</ToolbarButton>
-              <ToolbarButton variant="link">Link</ToolbarButton>
-            </ToolbarSection>
-          </Toolbar>
-          <Toolbar aria-label="Toolbar button sizes" dir={direction} wrap>
-            <ToolbarSection wrap>
-              <ToolbarButton size="md">Small</ToolbarButton>
-              <ToolbarButton size="default">Default</ToolbarButton>
-              <ToolbarIconButton aria-label="Filters" size="icon-md">
-                <FilterIcon />
-              </ToolbarIconButton>
-              <ToolbarIconButton aria-label="More actions" size="icon">
-                <MoreVerticalIcon />
-              </ToolbarIconButton>
-            </ToolbarSection>
-          </Toolbar>
-        </div>
+        <Toolbar aria-label="Toolbar button variants" wrap>
+          <ToolbarSection wrap>
+            <ToolbarButton variant="default">Primary</ToolbarButton>
+            <ToolbarButton variant="soft">Soft</ToolbarButton>
+            <ToolbarButton variant="outline">Outline</ToolbarButton>
+            <ToolbarButton variant="ghost">Ghost</ToolbarButton>
+            <ToolbarButton variant="link">Link</ToolbarButton>
+          </ToolbarSection>
+        </Toolbar>
+      ),
+    },
+    {
+      id: "button-sizes",
+      title: "Button sizes",
+      code: buttonSizesCode,
+      children: (
+        <Toolbar aria-label="Toolbar button sizes" wrap>
+          <ToolbarSection wrap>
+            <ToolbarButton size="sm">Small</ToolbarButton>
+            <ToolbarButton size="md">Medium</ToolbarButton>
+            <ToolbarButton size="lg">Large</ToolbarButton>
+          </ToolbarSection>
+        </Toolbar>
+      ),
+    },
+    {
+      id: "icon-buttons",
+      title: "Icon buttons",
+      code: iconButtonsCode,
+      children: (
+        <Toolbar aria-label="Toolbar icon buttons" wrap>
+          <ToolbarSection wrap>
+            <ToolbarIconButton aria-label="Filters" size="icon-sm">
+              <FilterIcon />
+            </ToolbarIconButton>
+            <ToolbarIconButton aria-label="Filters" size="icon-md">
+              <FilterIcon />
+            </ToolbarIconButton>
+            <ToolbarIconButton aria-label="More actions" size="icon-lg">
+              <MoreVerticalIcon />
+            </ToolbarIconButton>
+          </ToolbarSection>
+        </Toolbar>
       ),
     },
     {
       id: "control-widths",
       title: "Control widths",
-      description:
-        "Search and select triggers share one width scale: compact is half the field token, default is the full field token, full fills the row, and auto hugs its content.",
       code: controlWidthsCode,
       children: (
         <div className="grid w-full gap-5">
-          {toolbarControlWidths.map((width) => (
-            <div key={width.id} className="grid min-w-0 gap-2">
-              <p className="font-mono text-[11px] uppercase tracking-normal text-muted-foreground">
-                {width.label} · {width.token}
-              </p>
-              <Toolbar
-                aria-label={`${width.label} control width toolbar`}
-                dir={direction}
-                wrap
-              >
+          {(["compact", "default", "full", "auto"] as const).map((width) => (
+            <div key={width} className="grid min-w-0 gap-2">
+              <p className="text-sm text-[var(--bh-content-subtle)]">{width}</p>
+              <Toolbar aria-label={`${width} control width toolbar`} wrap>
                 <ToolbarSection grow wrap>
-                  <ToolbarSearch
-                    aria-label={`Search books (${width.label})`}
-                    width={width.id}
-                  />
-                  <ToolbarSelect value="Status" width={width.id} />
+                  <ToolbarSearch aria-label={`Search books (${width})`} width={width} />
+                  <ToolbarSelect value="Status" width={width} />
                 </ToolbarSection>
               </Toolbar>
             </div>
@@ -651,100 +687,102 @@ function getToolbarAlternatives(direction: Direction): DocAlternative[] {
     },
     {
       id: "parts",
-      title: "Text, badges, and spacer",
-      description:
-        "ToolbarText labels a field group, ToolbarBadge carries neutral or brand summaries, and ToolbarSpacer pushes the trailing icon actions to the end edge.",
-      code: partsCode,
+      title: "With text label",
+      code: textCode,
       children: (
-        <div className="w-full">
-          <Toolbar aria-label="Toolbar parts" dir={direction} wrap>
-            <ToolbarSection wrap>
-              <ToolbarText>Filter by</ToolbarText>
-              <ToolbarSelect value="Textbooks" width="compact" />
-              <ToolbarBadge>24 selected</ToolbarBadge>
-              <ToolbarBadge variant="brand">3 filters</ToolbarBadge>
-            </ToolbarSection>
-            <ToolbarSpacer />
-            <ToolbarSection align="end">
-              <ToolbarFilterButton />
-              <ToolbarMoreButton />
-            </ToolbarSection>
-          </Toolbar>
-        </div>
+        <Toolbar aria-label="Toolbar text label" wrap>
+          <ToolbarSection wrap>
+            <ToolbarText>Filter by</ToolbarText>
+            <ToolbarSelect value="Textbooks" width="compact" />
+            <ToolbarSelect value="Low stock" width="compact" />
+          </ToolbarSection>
+        </Toolbar>
+      ),
+    },
+    {
+      id: "badges",
+      title: "Badges",
+      code: badgesCode,
+      children: (
+        <Toolbar aria-label="Toolbar badges" wrap>
+          <ToolbarSection wrap>
+            <ToolbarBadge>24 selected</ToolbarBadge>
+            <ToolbarBadge variant="brand">3 filters</ToolbarBadge>
+          </ToolbarSection>
+        </Toolbar>
+      ),
+    },
+    {
+      id: "spacer",
+      title: "Spacer",
+      code: spacerCode,
+      children: (
+        <Toolbar aria-label="Toolbar spacer" wrap>
+          <ToolbarSection>
+            <ToolbarSearch aria-label="Search books" width="default" />
+          </ToolbarSection>
+          <ToolbarSpacer />
+          <ToolbarSection>
+            <ToolbarFilterButton />
+            <ToolbarMoreButton />
+          </ToolbarSection>
+        </Toolbar>
       ),
     },
     {
       id: "states",
-      title: "Disabled and invalid",
-      description:
-        "Disabled search, select, and action buttons drop to the disabled interactive tokens, and aria-invalid switches a button to the danger border and focus shadow.",
-      code: statesCode,
+      title: "Disabled",
+      code: disabledCode,
       children: (
-        <div className="w-full">
-          <Toolbar
-            aria-label="Toolbar disabled and invalid states"
-            dir={direction}
-            layout="split"
-            wrap
-          >
-            <ToolbarSection grow wrap>
-              <ToolbarSearch
-                aria-label="Search books"
-                disabled
-                width="default"
-              />
-              <ToolbarSelect disabled value="Status" width="compact" />
-              <ToolbarFilterButton disabled />
-            </ToolbarSection>
-            <ToolbarSection align="end" wrap>
-              <ToolbarButton disabled variant="soft">
-                Export
-              </ToolbarButton>
-              <ToolbarButton disabled>Add book</ToolbarButton>
-              <ToolbarButton aria-invalid variant="outline">
-                Invalid filter
-              </ToolbarButton>
-            </ToolbarSection>
-          </Toolbar>
-        </div>
+        <Toolbar aria-label="Disabled toolbar controls" layout="split" wrap>
+          <ToolbarSection grow wrap>
+            <ToolbarSearch aria-label="Search books" disabled width="default" />
+            <ToolbarSelect disabled value="Status" width="compact" />
+            <ToolbarFilterButton disabled />
+          </ToolbarSection>
+          <ToolbarSection align="end" wrap>
+            <ToolbarButton disabled variant="soft">
+              Export
+            </ToolbarButton>
+            <ToolbarButton disabled variant="default">
+              Add book
+            </ToolbarButton>
+          </ToolbarSection>
+        </Toolbar>
+      ),
+    },
+    {
+      id: "invalid",
+      title: "Invalid",
+      code: invalidCode,
+      children: (
+        <Toolbar aria-label="Invalid toolbar control" wrap>
+          <ToolbarSection wrap>
+            <ToolbarSelect value="Status" width="compact" />
+            <ToolbarButton aria-invalid variant="outline">
+              Date range
+            </ToolbarButton>
+          </ToolbarSection>
+        </Toolbar>
       ),
     },
     {
       id: "mobile",
-      title: "Mobile breakpoint",
-      description:
-        "All eight Figma styles at 390px: the root switches to the stack layout, sections stack, and fields take the full row width without any alternate component API.",
+      title: "Mobile",
       code: mobileCode,
       children: (
-        <div className="grid w-full gap-4 xl:grid-cols-2">
-          {toolbarStyles.map((style) => (
-            <article
-              key={style.id}
-              className="min-w-0 overflow-hidden rounded-lg border border-border bg-background"
-            >
-              <div className="border-b border-border px-4 py-3">
-                <h4 className="text-sm font-semibold">{style.label}</h4>
-                <p className="mt-1 text-sm leading-6 text-muted-foreground">
-                  {style.summary}
-                </p>
-              </div>
-              <div className="min-w-0 overflow-auto bg-muted/20 p-4">
-                <ToolbarPattern
-                  breakpoint="mobile"
-                  direction={direction}
-                  styleId={style.id}
-                />
-              </div>
-            </article>
-          ))}
+        <div className="w-full">
+          <ToolbarPattern
+            breakpoint="mobile"
+            direction={direction}
+            styleId="style-02"
+          />
         </div>
       ),
     },
     {
       id: "rtl",
-      title: "RTL",
-      description:
-        "Arabic content mirrors section order, search and select icon sides, and button icon offsets. Mixed English labels still resolve their own direction through dir=\"auto\".",
+      title: "Right to left",
       code: rtlCode,
       children: (
         <div dir="rtl" className="grid w-full gap-4">
@@ -760,7 +798,7 @@ function getToolbarAlternatives(direction: Direction): DocAlternative[] {
                 placeholder="ابحث في الطلبات..."
                 width="default"
               />
-              <ToolbarSelect value="أتريب" width="compact" />
+              <ToolbarSelect value="بنها" width="compact" />
               <ToolbarSelect value="في الطريق" width="compact" />
               <ToolbarFilterButton label="الفلاتر" />
             </ToolbarSection>
@@ -824,7 +862,7 @@ function ToolbarPattern({
         <ToolbarSection grow stack={isMobile} wrap={!isMobile} className={stackClassName}>
           <ToolbarSearch aria-label="Find an order" placeholder="Search orders..." width={searchWidth} />
           <ToolbarSection wrap className={nestedRowClassName}>
-            <ToolbarSelect className={flexFieldClassName} value="Atrib" width={fieldWidth} />
+            <ToolbarSelect className={flexFieldClassName} value="Banha" width={fieldWidth} />
             <ToolbarSelect className={flexFieldClassName} value="On the way" width={fieldWidth} />
             <ToolbarFilterButton />
           </ToolbarSection>
@@ -887,7 +925,7 @@ function ToolbarPattern({
         <ToolbarSection align="end" wrap className={cn(stackClassName, isMobile && "justify-start")}>
           <ToolbarMoreButton />
           <ToolbarButton variant="soft">Export selected</ToolbarButton>
-          <ToolbarButton>Send SMS</ToolbarButton>
+          <ToolbarButton>Send message</ToolbarButton>
         </ToolbarSection>
       </Toolbar>
     )
@@ -951,7 +989,7 @@ function ToolbarPattern({
       >
         <ToolbarSection grow wrap className={nestedRowClassName}>
           <ToolbarSelect className={flexFieldClassName} value="Vitamins" width={fieldWidth} />
-          <ToolbarSelect className={flexFieldClassName} value="Farid Nada St." width={fieldWidth} />
+          <ToolbarSelect className={flexFieldClassName} value="Main branch" width={fieldWidth} />
           <ToolbarSelect className={flexFieldClassName} value="Within 3 months" width={fieldWidth} />
           <ToolbarFilterButton />
           <ToolbarSearch
@@ -975,8 +1013,8 @@ function ToolbarPattern({
         className={rootClassName}
       >
         <ToolbarSection wrap>
-          <ToolbarButton>Koshary</ToolbarButton>
-          <ToolbarButton variant="soft">Fiteer</ToolbarButton>
+          <ToolbarButton>Pizza</ToolbarButton>
+          <ToolbarButton variant="soft">Grills</ToolbarButton>
           <ToolbarButton variant="soft">Open now</ToolbarButton>
           <ToolbarButton variant="soft">Free delivery</ToolbarButton>
           <ToolbarButton variant="soft">
@@ -999,7 +1037,7 @@ function ToolbarPattern({
     >
       <ToolbarSection grow wrap className={nestedRowClassName}>
         <ToolbarText>Filter by</ToolbarText>
-        <ToolbarSelect className={flexFieldClassName} value="Kafr El-Gazzar" width={fieldWidth} />
+        <ToolbarSelect className={flexFieldClassName} value="Cairo" width={fieldWidth} />
         <ToolbarButton variant="soft">More filters</ToolbarButton>
         <ToolbarButton variant="ghost">Save segment</ToolbarButton>
       </ToolbarSection>
