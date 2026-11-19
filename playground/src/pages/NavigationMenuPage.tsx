@@ -1,3 +1,5 @@
+import * as React from "react"
+
 import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
 import {
   NavigationMenu,
@@ -25,17 +27,17 @@ export function NavigationMenuBase() {
     <NavigationMenu>
       <NavigationMenuList>
         <NavigationMenuItem>
-          <NavigationMenuTrigger>Places</NavigationMenuTrigger>
+          <NavigationMenuTrigger>Products</NavigationMenuTrigger>
           <NavigationMenuContent>
             <div className="grid gap-2">
               <NavigationMenuLink href="#navigation-menu">
-                Banha University
+                Invoices
               </NavigationMenuLink>
               <NavigationMenuLink href="#navigation-menu">
-                Tell Atrib ruins
+                Payroll
               </NavigationMenuLink>
               <NavigationMenuLink href="#navigation-menu">
-                Nile corniche
+                Reports
               </NavigationMenuLink>
             </div>
           </NavigationMenuContent>
@@ -49,15 +51,27 @@ export function NavigationMenuBase() {
 const linksOnlyCode = `<NavigationMenu>
   <NavigationMenuList>
     <NavigationMenuItem>
-      <NavigationMenuLink href="#navigation-menu">Places</NavigationMenuLink>
+      <NavigationMenuLink href="#navigation-menu">Products</NavigationMenuLink>
     </NavigationMenuItem>
     <NavigationMenuItem>
-      <NavigationMenuLink active href="#navigation-menu">
-        Food
-      </NavigationMenuLink>
+      <NavigationMenuLink href="#navigation-menu">Pricing</NavigationMenuLink>
     </NavigationMenuItem>
     <NavigationMenuItem>
-      <NavigationMenuLink href="#navigation-menu">Trains</NavigationMenuLink>
+      <NavigationMenuLink href="#navigation-menu">Help</NavigationMenuLink>
+    </NavigationMenuItem>
+  </NavigationMenuList>
+</NavigationMenu>`
+
+const activeCode = `<NavigationMenu>
+  <NavigationMenuList>
+    <NavigationMenuItem>
+      <NavigationMenuLink href="#navigation-menu">Products</NavigationMenuLink>
+    </NavigationMenuItem>
+    <NavigationMenuItem>
+      <NavigationMenuLink active href="#navigation-menu">Pricing</NavigationMenuLink>
+    </NavigationMenuItem>
+    <NavigationMenuItem>
+      <NavigationMenuLink href="#navigation-menu">Help</NavigationMenuLink>
     </NavigationMenuItem>
   </NavigationMenuList>
 </NavigationMenu>`
@@ -65,25 +79,25 @@ const linksOnlyCode = `<NavigationMenu>
 const multiMenuCode = `<NavigationMenu>
   <NavigationMenuList>
     <NavigationMenuItem>
-      <NavigationMenuTrigger>Places</NavigationMenuTrigger>
+      <NavigationMenuTrigger>Products</NavigationMenuTrigger>
       <NavigationMenuContent>
         <div className="grid gap-2">
-          <NavigationMenuLink href="#navigation-menu">Banha University</NavigationMenuLink>
-          <NavigationMenuLink href="#navigation-menu">Tell Atrib ruins</NavigationMenuLink>
+          <NavigationMenuLink href="#navigation-menu">Invoices</NavigationMenuLink>
+          <NavigationMenuLink href="#navigation-menu">Payroll</NavigationMenuLink>
         </div>
       </NavigationMenuContent>
     </NavigationMenuItem>
     <NavigationMenuItem>
-      <NavigationMenuTrigger>Food</NavigationMenuTrigger>
+      <NavigationMenuTrigger>Resources</NavigationMenuTrigger>
       <NavigationMenuContent>
         <div className="grid gap-2">
-          <NavigationMenuLink href="#navigation-menu">Koshary spots</NavigationMenuLink>
-          <NavigationMenuLink href="#navigation-menu">Friday market</NavigationMenuLink>
+          <NavigationMenuLink href="#navigation-menu">Guides</NavigationMenuLink>
+          <NavigationMenuLink href="#navigation-menu">Blog</NavigationMenuLink>
         </div>
       </NavigationMenuContent>
     </NavigationMenuItem>
     <NavigationMenuItem>
-      <NavigationMenuLink href="#navigation-menu">Trains</NavigationMenuLink>
+      <NavigationMenuLink href="#navigation-menu">Help</NavigationMenuLink>
     </NavigationMenuItem>
   </NavigationMenuList>
   <NavigationMenuViewport />
@@ -92,19 +106,19 @@ const multiMenuCode = `<NavigationMenu>
 const richContentCode = `<NavigationMenu>
   <NavigationMenuList>
     <NavigationMenuItem>
-      <NavigationMenuTrigger>Outings</NavigationMenuTrigger>
+      <NavigationMenuTrigger>Resources</NavigationMenuTrigger>
       <NavigationMenuContent>
         <div className="grid gap-1">
           <NavigationMenuLink href="#navigation-menu">
-            <span className="block font-medium">Tell Atrib ruins</span>
+            <span className="block font-medium">Guides</span>
             <span className="block text-[var(--bh-content-subtle)]">
-              Ancient Athribis, on the city's northeast edge.
+              Step-by-step help for common tasks.
             </span>
           </NavigationMenuLink>
           <NavigationMenuLink href="#navigation-menu">
-            <span className="block font-medium">Al-Qanater gardens</span>
+            <span className="block font-medium">Events</span>
             <span className="block text-[var(--bh-content-subtle)]">
-              Gardens by the Nile barrages, for a day out.
+              Monthly meetups in Banha and Cairo.
             </span>
           </NavigationMenuLink>
         </div>
@@ -117,20 +131,20 @@ const richContentCode = `<NavigationMenu>
 const indicatorCode = `<NavigationMenu>
   <NavigationMenuList>
     <NavigationMenuItem>
-      <NavigationMenuTrigger>Trains</NavigationMenuTrigger>
+      <NavigationMenuTrigger>Products</NavigationMenuTrigger>
       <NavigationMenuContent>
         <div className="grid gap-2">
-          <NavigationMenuLink href="#navigation-menu">To Cairo</NavigationMenuLink>
-          <NavigationMenuLink href="#navigation-menu">To Alexandria</NavigationMenuLink>
+          <NavigationMenuLink href="#navigation-menu">Invoices</NavigationMenuLink>
+          <NavigationMenuLink href="#navigation-menu">Payroll</NavigationMenuLink>
         </div>
       </NavigationMenuContent>
     </NavigationMenuItem>
     <NavigationMenuItem>
-      <NavigationMenuTrigger>Food</NavigationMenuTrigger>
+      <NavigationMenuTrigger>Resources</NavigationMenuTrigger>
       <NavigationMenuContent>
         <div className="grid gap-2">
-          <NavigationMenuLink href="#navigation-menu">Koshary</NavigationMenuLink>
-          <NavigationMenuLink href="#navigation-menu">Fiteer</NavigationMenuLink>
+          <NavigationMenuLink href="#navigation-menu">Guides</NavigationMenuLink>
+          <NavigationMenuLink href="#navigation-menu">Blog</NavigationMenuLink>
         </div>
       </NavigationMenuContent>
     </NavigationMenuItem>
@@ -139,18 +153,14 @@ const indicatorCode = `<NavigationMenu>
   <NavigationMenuViewport />
 </NavigationMenu>`
 
-const statesCode = `<NavigationMenu>
+const disabledCode = `<NavigationMenu>
   <NavigationMenuList>
     <NavigationMenuItem>
-      <NavigationMenuLink active href="#navigation-menu">
-        Current page
-      </NavigationMenuLink>
-    </NavigationMenuItem>
-    <NavigationMenuItem>
-      <NavigationMenuTrigger>Enabled</NavigationMenuTrigger>
+      <NavigationMenuTrigger>Products</NavigationMenuTrigger>
       <NavigationMenuContent>
         <div className="grid gap-2">
-          <NavigationMenuLink href="#navigation-menu">Friday market</NavigationMenuLink>
+          <NavigationMenuLink href="#navigation-menu">Invoices</NavigationMenuLink>
+          <NavigationMenuLink href="#navigation-menu">Payroll</NavigationMenuLink>
         </div>
       </NavigationMenuContent>
     </NavigationMenuItem>
@@ -161,21 +171,54 @@ const statesCode = `<NavigationMenu>
   <NavigationMenuViewport />
 </NavigationMenu>`
 
+const controlledCode = `const [menu, setMenu] = React.useState("")
+
+return (
+  <div className="grid gap-3">
+    <NavigationMenu value={menu} onValueChange={setMenu}>
+      <NavigationMenuList>
+        <NavigationMenuItem value="products">
+          <NavigationMenuTrigger>Products</NavigationMenuTrigger>
+          <NavigationMenuContent>
+            <div className="grid gap-2">
+              <NavigationMenuLink href="#navigation-menu">Invoices</NavigationMenuLink>
+              <NavigationMenuLink href="#navigation-menu">Payroll</NavigationMenuLink>
+            </div>
+          </NavigationMenuContent>
+        </NavigationMenuItem>
+        <NavigationMenuItem value="resources">
+          <NavigationMenuTrigger>Resources</NavigationMenuTrigger>
+          <NavigationMenuContent>
+            <div className="grid gap-2">
+              <NavigationMenuLink href="#navigation-menu">Guides</NavigationMenuLink>
+              <NavigationMenuLink href="#navigation-menu">Blog</NavigationMenuLink>
+            </div>
+          </NavigationMenuContent>
+        </NavigationMenuItem>
+      </NavigationMenuList>
+      <NavigationMenuViewport />
+    </NavigationMenu>
+    <p className="text-sm text-[var(--bh-content-subtle)]">
+      Open menu: {menu || "none"}
+    </p>
+  </div>
+)`
+
 const rtlCode = `<div dir="rtl" className="flex justify-end">
   <NavigationMenu dir="rtl">
     <NavigationMenuList>
       <NavigationMenuItem>
-        <NavigationMenuTrigger>الأماكن</NavigationMenuTrigger>
+        <NavigationMenuTrigger>المنتجات</NavigationMenuTrigger>
         <NavigationMenuContent dir="rtl">
           <div className="grid gap-2">
-            <NavigationMenuLink href="#navigation-menu">جامعة بنها</NavigationMenuLink>
-            <NavigationMenuLink href="#navigation-menu">آثار تل أتريب</NavigationMenuLink>
-            <NavigationMenuLink href="#navigation-menu">كورنيش النيل</NavigationMenuLink>
+            <NavigationMenuLink href="#navigation-menu">الفواتير</NavigationMenuLink>
+            <NavigationMenuLink href="#navigation-menu">الرواتب</NavigationMenuLink>
+            <NavigationMenuLink href="#navigation-menu">التقارير</NavigationMenuLink>
           </div>
         </NavigationMenuContent>
       </NavigationMenuItem>
       <NavigationMenuItem>
-        <NavigationMenuLink href="#navigation-menu">القطارات</NavigationMenuLink>
+        <NavigationMenuLink href="#navigation-menu">الأسعار</NavigationMenuLink>
       </NavigationMenuItem>
     </NavigationMenuList>
     <NavigationMenuViewport />
@@ -187,23 +230,23 @@ export function NavigationMenuPage() {
     <ComponentDocPage
       componentId="navigation-menu"
       title="Navigation Menu"
-      description="Radix NavigationMenu-backed top navigation: plain links, single and multiple dropdown menus, rich two-line content, the arrow indicator and viewport, active and disabled states, and an RTL navigation bar."
+      description="The main links of a site, with dropdowns for their sub-pages."
       base={{
         children: (
           <NavigationMenu>
             <NavigationMenuList>
               <NavigationMenuItem>
-                <NavigationMenuTrigger>Places</NavigationMenuTrigger>
+                <NavigationMenuTrigger>Products</NavigationMenuTrigger>
                 <NavigationMenuContent>
                   <div className="grid gap-2">
                     <NavigationMenuLink href="#navigation-menu">
-                      Banha University
+                      Invoices
                     </NavigationMenuLink>
                     <NavigationMenuLink href="#navigation-menu">
-                      Tell Atrib ruins
+                      Payroll
                     </NavigationMenuLink>
                     <NavigationMenuLink href="#navigation-menu">
-                      Nile corniche
+                      Reports
                     </NavigationMenuLink>
                   </div>
                 </NavigationMenuContent>
@@ -221,30 +264,85 @@ export function NavigationMenuPage() {
   )
 }
 
+/* ------------------------------------------------------------------ */
+/* Live previews that need state                                       */
+/* ------------------------------------------------------------------ */
+
+function ControlledExample() {
+  const [menu, setMenu] = React.useState("")
+
+  return (
+    <div className="grid gap-3">
+      <NavigationMenu value={menu} onValueChange={setMenu}>
+        <NavigationMenuList>
+          <NavigationMenuItem value="products">
+            <NavigationMenuTrigger>Products</NavigationMenuTrigger>
+            <NavigationMenuContent>
+              <div className="grid gap-2">
+                <NavigationMenuLink href="#navigation-menu">Invoices</NavigationMenuLink>
+                <NavigationMenuLink href="#navigation-menu">Payroll</NavigationMenuLink>
+              </div>
+            </NavigationMenuContent>
+          </NavigationMenuItem>
+          <NavigationMenuItem value="resources">
+            <NavigationMenuTrigger>Resources</NavigationMenuTrigger>
+            <NavigationMenuContent>
+              <div className="grid gap-2">
+                <NavigationMenuLink href="#navigation-menu">Guides</NavigationMenuLink>
+                <NavigationMenuLink href="#navigation-menu">Blog</NavigationMenuLink>
+              </div>
+            </NavigationMenuContent>
+          </NavigationMenuItem>
+        </NavigationMenuList>
+        <NavigationMenuViewport />
+      </NavigationMenu>
+      <p className="text-sm text-[var(--bh-content-subtle)]">
+        Open menu: {menu || "none"}
+      </p>
+    </div>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+/* Examples, one per variation                                         */
+/* ------------------------------------------------------------------ */
+
 const navigationMenuAlternatives: DocAlternative[] = [
   {
     id: "links-only",
     title: "Links only",
-    description:
-      "A flat navigation bar with no dropdowns. `active` marks the current page so it can be styled from the data attribute.",
     code: linksOnlyCode,
     children: (
       <NavigationMenu>
         <NavigationMenuList>
           <NavigationMenuItem>
-            <NavigationMenuLink href="#navigation-menu">
-              Places
-            </NavigationMenuLink>
+            <NavigationMenuLink href="#navigation-menu">Products</NavigationMenuLink>
           </NavigationMenuItem>
           <NavigationMenuItem>
-            <NavigationMenuLink active href="#navigation-menu">
-              Food
-            </NavigationMenuLink>
+            <NavigationMenuLink href="#navigation-menu">Pricing</NavigationMenuLink>
           </NavigationMenuItem>
           <NavigationMenuItem>
-            <NavigationMenuLink href="#navigation-menu">
-              Trains
-            </NavigationMenuLink>
+            <NavigationMenuLink href="#navigation-menu">Help</NavigationMenuLink>
+          </NavigationMenuItem>
+        </NavigationMenuList>
+      </NavigationMenu>
+    ),
+  },
+  {
+    id: "active",
+    title: "Active link",
+    code: activeCode,
+    children: (
+      <NavigationMenu>
+        <NavigationMenuList>
+          <NavigationMenuItem>
+            <NavigationMenuLink href="#navigation-menu">Products</NavigationMenuLink>
+          </NavigationMenuItem>
+          <NavigationMenuItem>
+            <NavigationMenuLink active href="#navigation-menu">Pricing</NavigationMenuLink>
+          </NavigationMenuItem>
+          <NavigationMenuItem>
+            <NavigationMenuLink href="#navigation-menu">Help</NavigationMenuLink>
           </NavigationMenuItem>
         </NavigationMenuList>
       </NavigationMenu>
@@ -253,42 +351,30 @@ const navigationMenuAlternatives: DocAlternative[] = [
   {
     id: "multiple-menus",
     title: "Multiple menus",
-    description:
-      "Two dropdowns plus a plain link share one viewport, so moving between triggers keeps a single animated surface.",
     code: multiMenuCode,
     children: (
       <NavigationMenu>
         <NavigationMenuList>
           <NavigationMenuItem>
-            <NavigationMenuTrigger>Places</NavigationMenuTrigger>
+            <NavigationMenuTrigger>Products</NavigationMenuTrigger>
             <NavigationMenuContent>
               <div className="grid gap-2">
-                <NavigationMenuLink href="#navigation-menu">
-                  Banha University
-                </NavigationMenuLink>
-                <NavigationMenuLink href="#navigation-menu">
-                  Tell Atrib ruins
-                </NavigationMenuLink>
+                <NavigationMenuLink href="#navigation-menu">Invoices</NavigationMenuLink>
+                <NavigationMenuLink href="#navigation-menu">Payroll</NavigationMenuLink>
               </div>
             </NavigationMenuContent>
           </NavigationMenuItem>
           <NavigationMenuItem>
-            <NavigationMenuTrigger>Food</NavigationMenuTrigger>
+            <NavigationMenuTrigger>Resources</NavigationMenuTrigger>
             <NavigationMenuContent>
               <div className="grid gap-2">
-                <NavigationMenuLink href="#navigation-menu">
-                  Koshary spots
-                </NavigationMenuLink>
-                <NavigationMenuLink href="#navigation-menu">
-                  Friday market
-                </NavigationMenuLink>
+                <NavigationMenuLink href="#navigation-menu">Guides</NavigationMenuLink>
+                <NavigationMenuLink href="#navigation-menu">Blog</NavigationMenuLink>
               </div>
             </NavigationMenuContent>
           </NavigationMenuItem>
           <NavigationMenuItem>
-            <NavigationMenuLink href="#navigation-menu">
-              Trains
-            </NavigationMenuLink>
+            <NavigationMenuLink href="#navigation-menu">Help</NavigationMenuLink>
           </NavigationMenuItem>
         </NavigationMenuList>
         <NavigationMenuViewport />
@@ -297,27 +383,25 @@ const navigationMenuAlternatives: DocAlternative[] = [
   },
   {
     id: "rich-content",
-    title: "Rich content",
-    description:
-      "Links can hold a title and a supporting line; the link padding token keeps both rows inside one hit target.",
+    title: "With descriptions",
     code: richContentCode,
     children: (
       <NavigationMenu>
         <NavigationMenuList>
           <NavigationMenuItem>
-            <NavigationMenuTrigger>Outings</NavigationMenuTrigger>
+            <NavigationMenuTrigger>Resources</NavigationMenuTrigger>
             <NavigationMenuContent>
               <div className="grid gap-1">
                 <NavigationMenuLink href="#navigation-menu">
-                  <span className="block font-medium">Tell Atrib ruins</span>
+                  <span className="block font-medium">Guides</span>
                   <span className="block text-[var(--bh-content-subtle)]">
-                    Ancient Athribis, on the city's northeast edge.
+                    Step-by-step help for common tasks.
                   </span>
                 </NavigationMenuLink>
                 <NavigationMenuLink href="#navigation-menu">
-                  <span className="block font-medium">Al-Qanater gardens</span>
+                  <span className="block font-medium">Events</span>
                   <span className="block text-[var(--bh-content-subtle)]">
-                    Gardens by the Nile barrages, for a day out.
+                    Monthly meetups in Banha and Cairo.
                   </span>
                 </NavigationMenuLink>
               </div>
@@ -331,35 +415,25 @@ const navigationMenuAlternatives: DocAlternative[] = [
   {
     id: "indicator",
     title: "Indicator",
-    description:
-      "`NavigationMenuIndicator` renders the rotated arrow that tracks the open trigger above the viewport surface.",
     code: indicatorCode,
     children: (
       <NavigationMenu>
         <NavigationMenuList>
           <NavigationMenuItem>
-            <NavigationMenuTrigger>Trains</NavigationMenuTrigger>
+            <NavigationMenuTrigger>Products</NavigationMenuTrigger>
             <NavigationMenuContent>
               <div className="grid gap-2">
-                <NavigationMenuLink href="#navigation-menu">
-                  To Cairo
-                </NavigationMenuLink>
-                <NavigationMenuLink href="#navigation-menu">
-                  To Alexandria
-                </NavigationMenuLink>
+                <NavigationMenuLink href="#navigation-menu">Invoices</NavigationMenuLink>
+                <NavigationMenuLink href="#navigation-menu">Payroll</NavigationMenuLink>
               </div>
             </NavigationMenuContent>
           </NavigationMenuItem>
           <NavigationMenuItem>
-            <NavigationMenuTrigger>Food</NavigationMenuTrigger>
+            <NavigationMenuTrigger>Resources</NavigationMenuTrigger>
             <NavigationMenuContent>
               <div className="grid gap-2">
-                <NavigationMenuLink href="#navigation-menu">
-                  Koshary
-                </NavigationMenuLink>
-                <NavigationMenuLink href="#navigation-menu">
-                  Fiteer
-                </NavigationMenuLink>
+                <NavigationMenuLink href="#navigation-menu">Guides</NavigationMenuLink>
+                <NavigationMenuLink href="#navigation-menu">Blog</NavigationMenuLink>
               </div>
             </NavigationMenuContent>
           </NavigationMenuItem>
@@ -371,25 +445,17 @@ const navigationMenuAlternatives: DocAlternative[] = [
   },
   {
     id: "states",
-    title: "Active and disabled",
-    description:
-      "An active link, an enabled trigger, and a disabled trigger side by side; the disabled trigger drops to the disabled content token and never opens.",
-    code: statesCode,
+    title: "Disabled",
+    code: disabledCode,
     children: (
       <NavigationMenu>
         <NavigationMenuList>
           <NavigationMenuItem>
-            <NavigationMenuLink active href="#navigation-menu">
-              Current page
-            </NavigationMenuLink>
-          </NavigationMenuItem>
-          <NavigationMenuItem>
-            <NavigationMenuTrigger>Enabled</NavigationMenuTrigger>
+            <NavigationMenuTrigger>Products</NavigationMenuTrigger>
             <NavigationMenuContent>
               <div className="grid gap-2">
-                <NavigationMenuLink href="#navigation-menu">
-                  Friday market
-                </NavigationMenuLink>
+                <NavigationMenuLink href="#navigation-menu">Invoices</NavigationMenuLink>
+                <NavigationMenuLink href="#navigation-menu">Payroll</NavigationMenuLink>
               </div>
             </NavigationMenuContent>
           </NavigationMenuItem>
@@ -402,35 +468,31 @@ const navigationMenuAlternatives: DocAlternative[] = [
     ),
   },
   {
+    id: "controlled",
+    title: "Controlled",
+    code: controlledCode,
+    children: <ControlledExample />,
+  },
+  {
     id: "rtl",
-    title: "RTL",
-    description:
-      "Arabic navigation mirrors trigger order, chevron placement, link padding, and viewport alignment from the direction alone.",
+    title: "Right to left",
     code: rtlCode,
     children: (
       <div dir="rtl" className="flex justify-end">
         <NavigationMenu dir="rtl">
           <NavigationMenuList>
             <NavigationMenuItem>
-              <NavigationMenuTrigger>الأماكن</NavigationMenuTrigger>
+              <NavigationMenuTrigger>المنتجات</NavigationMenuTrigger>
               <NavigationMenuContent dir="rtl">
                 <div className="grid gap-2">
-                  <NavigationMenuLink href="#navigation-menu">
-                    جامعة بنها
-                  </NavigationMenuLink>
-                  <NavigationMenuLink href="#navigation-menu">
-                    آثار تل أتريب
-                  </NavigationMenuLink>
-                  <NavigationMenuLink href="#navigation-menu">
-                    كورنيش النيل
-                  </NavigationMenuLink>
+                  <NavigationMenuLink href="#navigation-menu">الفواتير</NavigationMenuLink>
+                  <NavigationMenuLink href="#navigation-menu">الرواتب</NavigationMenuLink>
+                  <NavigationMenuLink href="#navigation-menu">التقارير</NavigationMenuLink>
                 </div>
               </NavigationMenuContent>
             </NavigationMenuItem>
             <NavigationMenuItem>
-              <NavigationMenuLink href="#navigation-menu">
-                القطارات
-              </NavigationMenuLink>
+              <NavigationMenuLink href="#navigation-menu">الأسعار</NavigationMenuLink>
             </NavigationMenuItem>
           </NavigationMenuList>
           <NavigationMenuViewport />
