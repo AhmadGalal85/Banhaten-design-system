@@ -1,36 +1,18 @@
 import * as React from "react"
 import {
-  BellIcon,
   CheckCircle2Icon,
   CircleDashedIcon,
-  FileTextIcon,
-  ImageIcon,
-  InboxIcon,
-  MoreHorizontalIcon,
   SearchIcon,
-  SettingsIcon,
-  ShieldCheckIcon,
   TablePropertiesIcon,
   TriangleAlertIcon,
-  XIcon,
 } from "lucide-react"
 
-import {
-  Avatar,
-  AvatarBadge,
-  AvatarFallback,
-  AvatarImage,
-} from "@/components/ui/avatar"
 import { Badge, type BadgeColor, type BadgeStyle } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import { CheckboxCard } from "@/components/ui/checkbox"
 import { Input } from "@/components/ui/input"
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Select, SelectMenuItem } from "@/components/ui/select"
-import { Textarea } from "@/components/ui/textarea"
 import registry from "../../../registry/index.json"
-import { castPortrait } from "../lib/portraits"
 import { ComponentPageHeader, SectionHeader } from "../playground/shared"
+import { staticPageDefinitions, type StaticPageDefinition } from "./page-definitions"
 
 type Category =
   | "Actions"
@@ -41,6 +23,7 @@ type Category =
   | "Data Display"
   | "Layout"
   | "Advanced"
+  | "AI"
 
 type BanhatenStatus = "Core" | "Expanded" | "Composable" | "Missing" | "Later"
 type CompetitorStatus =
@@ -84,6 +67,7 @@ const categories: Category[] = [
   "Data Display",
   "Layout",
   "Advanced",
+  "AI",
 ]
 
 const banhatenStatuses: BanhatenStatus[] = [
@@ -124,7 +108,7 @@ const matrixSourceRows: MatrixSourceRow[] = [
     shadcn: "Core",
     base: "No",
     hero: "Styled",
-    ant: "No",
+    ant: "Pattern",
     kibo: "Pattern",
     priority: "P0",
     decision: "Keep as a Banhaten strength; validate selected and pressed states.",
@@ -161,7 +145,7 @@ const matrixSourceRows: MatrixSourceRow[] = [
     shadcn: "Core",
     base: "Headless",
     hero: "Styled",
-    ant: "No",
+    ant: "Pattern",
     kibo: "Pattern",
     priority: "P2",
     decision: "Button Group covers some use cases; add real ARIA toggle group later.",
@@ -198,7 +182,7 @@ const matrixSourceRows: MatrixSourceRow[] = [
     shadcn: "Core",
     base: "No",
     hero: "Styled",
-    ant: "No",
+    ant: "Pattern",
     kibo: "Pattern",
     priority: "P1",
     decision: "Core grouped input shell for add-ons, prefixes, suffixes, and inline actions.",
@@ -270,8 +254,8 @@ const matrixSourceRows: MatrixSourceRow[] = [
     category: "Forms",
     shadcn: "Pattern",
     base: "No",
-    hero: "No",
-    ant: "No",
+    hero: "Advanced",
+    ant: "Pattern",
     kibo: "Advanced",
     priority: "P0",
     decision: "Keep as an opinionated Banhaten strength; pair with Radio Group later.",
@@ -323,7 +307,7 @@ const matrixSourceRows: MatrixSourceRow[] = [
     shadcn: "Core",
     base: "Headless",
     hero: "Styled",
-    ant: "No",
+    ant: "Styled",
     kibo: "Pattern",
     priority: "P2",
     decision: "Core Input OTP now composes existing Input anatomy, tokenized slot gaps, grouped values, paste handling, masked values, form submission, and RTL-aware keyboarding.",
@@ -360,7 +344,7 @@ const matrixSourceRows: MatrixSourceRow[] = [
     banhaten: "Missing",
     shadcn: "No",
     base: "No",
-    hero: "Styled",
+    hero: "Pattern",
     ant: "Styled",
     kibo: "No",
     priority: "P3",
@@ -383,9 +367,9 @@ const matrixSourceRows: MatrixSourceRow[] = [
     id: "file-upload",
     component: "File Upload / Dropzone",
     category: "Forms",
-    shadcn: "Pattern",
+    shadcn: "No",
     base: "No",
-    hero: "No",
+    hero: "Advanced",
     ant: "Styled",
     kibo: "Advanced",
     priority: "P1",
@@ -458,7 +442,7 @@ const matrixSourceRows: MatrixSourceRow[] = [
     category: "Navigation",
     shadcn: "No",
     base: "No",
-    hero: "No",
+    hero: "Advanced",
     ant: "Styled",
     kibo: "Pattern",
     priority: "P1",
@@ -468,10 +452,10 @@ const matrixSourceRows: MatrixSourceRow[] = [
     id: "page-header",
     component: "Page Header",
     category: "Navigation",
-    shadcn: "Pattern",
+    shadcn: "No",
     base: "No",
     hero: "No",
-    ant: "Pattern",
+    ant: "Advanced",
     kibo: "Pattern",
     priority: "P1",
     decision: "Promote as an app composition pattern, not a primitive.",
@@ -483,7 +467,7 @@ const matrixSourceRows: MatrixSourceRow[] = [
     registryId: "command",
     shadcn: "Core",
     base: "No",
-    hero: "No",
+    hero: "Advanced",
     ant: "No",
     kibo: "Pattern",
     priority: "P2",
@@ -495,7 +479,7 @@ const matrixSourceRows: MatrixSourceRow[] = [
     category: "Navigation",
     shadcn: "Core",
     base: "No",
-    hero: "No",
+    hero: "Advanced",
     ant: "Styled",
     kibo: "Pattern",
     priority: "P1",
@@ -507,7 +491,7 @@ const matrixSourceRows: MatrixSourceRow[] = [
     category: "Navigation",
     shadcn: "Core",
     base: "Headless",
-    hero: "No",
+    hero: "Advanced",
     ant: "Styled",
     kibo: "Pattern",
     priority: "P2",
@@ -529,7 +513,7 @@ const matrixSourceRows: MatrixSourceRow[] = [
     id: "toolbar",
     component: "Toolbar",
     category: "Navigation",
-    shadcn: "Pattern",
+    shadcn: "No",
     base: "Headless",
     hero: "Styled",
     ant: "No",
@@ -605,7 +589,7 @@ const matrixSourceRows: MatrixSourceRow[] = [
     category: "Overlays",
     shadcn: "Core",
     base: "Headless",
-    hero: "No",
+    hero: "Advanced",
     ant: "No",
     kibo: "Pattern",
     priority: "P3",
@@ -615,7 +599,7 @@ const matrixSourceRows: MatrixSourceRow[] = [
     id: "banner",
     component: "Banner",
     category: "Feedback",
-    shadcn: "Pattern",
+    shadcn: "No",
     base: "No",
     hero: "No",
     ant: "Pattern",
@@ -690,7 +674,7 @@ const matrixSourceRows: MatrixSourceRow[] = [
     category: "Feedback",
     shadcn: "Core",
     base: "No",
-    hero: "No",
+    hero: "Advanced",
     ant: "Styled",
     kibo: "Pattern",
     priority: "P2",
@@ -725,7 +709,7 @@ const matrixSourceRows: MatrixSourceRow[] = [
     component: "Tag / Chip",
     category: "Data Display",
     registryId: "tag",
-    shadcn: "Pattern",
+    shadcn: "No",
     base: "No",
     hero: "Styled",
     ant: "Styled",
@@ -763,9 +747,9 @@ const matrixSourceRows: MatrixSourceRow[] = [
     component: "Data Table",
     category: "Data Display",
     registryId: "table",
-    shadcn: "Core",
+    shadcn: "Pattern",
     base: "No",
-    hero: "No",
+    hero: "Advanced",
     ant: "Styled",
     kibo: "Advanced",
     priority: "P2",
@@ -775,7 +759,7 @@ const matrixSourceRows: MatrixSourceRow[] = [
     id: "list",
     component: "List",
     category: "Data Display",
-    banhaten: "Composable",
+    registryId: "item",
     shadcn: "Pattern",
     base: "No",
     hero: "Styled",
@@ -789,9 +773,9 @@ const matrixSourceRows: MatrixSourceRow[] = [
     component: "Attribute / Definition List",
     category: "Data Display",
     registryId: "attribute",
-    shadcn: "Pattern",
+    shadcn: "No",
     base: "No",
-    hero: "Styled",
+    hero: "No",
     ant: "Styled",
     kibo: "Pattern",
     priority: "P1",
@@ -801,9 +785,9 @@ const matrixSourceRows: MatrixSourceRow[] = [
     id: "timeline",
     component: "Timeline",
     category: "Data Display",
-    shadcn: "Pattern",
+    shadcn: "No",
     base: "No",
-    hero: "No",
+    hero: "Advanced",
     ant: "Styled",
     kibo: "Pattern",
     priority: "P1",
@@ -813,10 +797,10 @@ const matrixSourceRows: MatrixSourceRow[] = [
     id: "activity-feed",
     component: "Activity Feed",
     category: "Data Display",
-    shadcn: "Pattern",
+    shadcn: "No",
     base: "No",
     hero: "No",
-    ant: "Pattern",
+    ant: "No",
     kibo: "Pattern",
     priority: "P2",
     decision: "Keep as a composition pattern unless activity streams become common.",
@@ -826,11 +810,11 @@ const matrixSourceRows: MatrixSourceRow[] = [
     component: "Statistic / KPI",
     category: "Data Display",
     banhaten: "Missing",
-    shadcn: "Pattern",
+    shadcn: "No",
     base: "No",
-    hero: "No",
+    hero: "Advanced",
     ant: "Styled",
-    kibo: "Pattern",
+    kibo: "Advanced",
     priority: "P2",
     decision: "Add as a data-display pattern for dashboards after Card/Surface.",
   },
@@ -839,7 +823,7 @@ const matrixSourceRows: MatrixSourceRow[] = [
     component: "Image / Media Preview",
     category: "Data Display",
     banhaten: "Missing",
-    shadcn: "Pattern",
+    shadcn: "No",
     base: "No",
     hero: "No",
     ant: "Styled",
@@ -864,7 +848,7 @@ const matrixSourceRows: MatrixSourceRow[] = [
     component: "Layout, Grid, Flex, Space",
     category: "Layout",
     banhaten: "Missing",
-    shadcn: "Pattern",
+    shadcn: "No",
     base: "No",
     hero: "No",
     ant: "Styled",
@@ -890,7 +874,7 @@ const matrixSourceRows: MatrixSourceRow[] = [
     category: "Layout",
     shadcn: "Core",
     base: "No",
-    hero: "No",
+    hero: "Advanced",
     ant: "Styled",
     kibo: "Pattern",
     priority: "P3",
@@ -926,7 +910,7 @@ const matrixSourceRows: MatrixSourceRow[] = [
     component: "Icons",
     category: "Layout",
     banhaten: "Composable",
-    shadcn: "Pattern",
+    shadcn: "No",
     base: "No",
     hero: "No",
     ant: "Styled",
@@ -939,9 +923,9 @@ const matrixSourceRows: MatrixSourceRow[] = [
     component: "Code Block / Snippet",
     category: "Advanced",
     banhaten: "Later",
-    shadcn: "Pattern",
+    shadcn: "Core",
     base: "No",
-    hero: "No",
+    hero: "Advanced",
     ant: "No",
     kibo: "Advanced",
     priority: "P3",
@@ -952,9 +936,9 @@ const matrixSourceRows: MatrixSourceRow[] = [
     component: "Editor",
     category: "Advanced",
     banhaten: "Later",
-    shadcn: "Pattern",
+    shadcn: "No",
     base: "No",
-    hero: "No",
+    hero: "Advanced",
     ant: "No",
     kibo: "Advanced",
     priority: "P3",
@@ -966,8 +950,8 @@ const matrixSourceRows: MatrixSourceRow[] = [
     category: "Advanced",
     shadcn: "Core",
     base: "No",
-    hero: "No",
-    ant: "Styled",
+    hero: "Advanced",
+    ant: "Advanced",
     kibo: "Pattern",
     priority: "P3",
     decision: "Eight token-driven ECharts families and 18 ready-made blocks, with responsive SVGs, theme-aware typography, legends, tooltips, brushes, and compatible Recharts wrappers.",
@@ -977,9 +961,9 @@ const matrixSourceRows: MatrixSourceRow[] = [
     component: "Kanban / Gantt",
     category: "Advanced",
     banhaten: "Later",
-    shadcn: "Pattern",
+    shadcn: "No",
     base: "No",
-    hero: "No",
+    hero: "Advanced",
     ant: "No",
     kibo: "Advanced",
     priority: "P3",
@@ -990,9 +974,9 @@ const matrixSourceRows: MatrixSourceRow[] = [
     component: "Tree / Tree Select",
     category: "Advanced",
     banhaten: "Missing",
-    shadcn: "Pattern",
+    shadcn: "No",
     base: "No",
-    hero: "No",
+    hero: "Advanced",
     ant: "Styled",
     kibo: "Advanced",
     priority: "P3",
@@ -1003,9 +987,9 @@ const matrixSourceRows: MatrixSourceRow[] = [
     component: "Rating / Rate",
     category: "Advanced",
     banhaten: "Later",
-    shadcn: "Pattern",
+    shadcn: "No",
     base: "No",
-    hero: "No",
+    hero: "Advanced",
     ant: "Styled",
     kibo: "Advanced",
     priority: "Hold",
@@ -1030,11 +1014,565 @@ const matrixSourceRows: MatrixSourceRow[] = [
     category: "Advanced",
     shadcn: "Core",
     base: "No",
-    hero: "No",
+    hero: "Advanced",
     ant: "Styled",
     kibo: "Pattern",
     priority: "P3",
     decision: "Core Embla-backed Carousel now covers horizontal and vertical orientation, selection state, and tokenized previous/next controls.",
+  },
+  {
+    id: "kbd",
+    component: "Kbd / Keyboard Key",
+    category: "Data Display",
+    shadcn: "Core",
+    base: "No",
+    hero: "Styled",
+    ant: "No",
+    kibo: "Pattern",
+    priority: "P2",
+    decision: "Ships for shortcut hints in menus, tooltips and Command.",
+  },
+  {
+    id: "segmented-control",
+    component: "Segmented Control",
+    category: "Forms",
+    shadcn: "No",
+    base: "No",
+    hero: "Advanced",
+    ant: "Styled",
+    kibo: "No",
+    priority: "P1",
+    decision: "Ships. Ant Segmented, Mantine and Radix have the same single-select pill switcher.",
+  },
+  {
+    id: "native-select",
+    component: "Native Select",
+    category: "Forms",
+    shadcn: "Core",
+    base: "No",
+    hero: "Advanced",
+    ant: "No",
+    kibo: "Pattern",
+    priority: "P2",
+    decision: "Ships as the styled browser select for simple forms and mobile.",
+  },
+  {
+    id: "context-menu",
+    component: "Context Menu",
+    category: "Overlays",
+    shadcn: "Core",
+    base: "Headless",
+    hero: "Advanced",
+    ant: "Pattern",
+    kibo: "Pattern",
+    priority: "P2",
+    decision: "Ships as a right-click menu that shares Menu's items.",
+  },
+  {
+    id: "collapsible",
+    component: "Collapsible / Disclosure",
+    category: "Layout",
+    shadcn: "Core",
+    base: "Headless",
+    hero: "Styled",
+    ant: "Pattern",
+    kibo: "Pattern",
+    priority: "P2",
+    decision: "Ships for a single show/hide section; Accordion covers groups.",
+  },
+  {
+    id: "app-header",
+    component: "App Header / Navbar",
+    category: "Navigation",
+    shadcn: "Pattern",
+    base: "No",
+    hero: "Advanced",
+    ant: "Styled",
+    kibo: "No",
+    priority: "P1",
+    decision: "Ships as the top bar of the app shell, next to Sidebar.",
+  },
+  {
+    id: "activity-heatmap",
+    component: "Calendar Heatmap",
+    category: "Data Display",
+    shadcn: "No",
+    base: "No",
+    hero: "No",
+    ant: "No",
+    kibo: "Advanced",
+    priority: "P3",
+    decision: "Expanded component for GitHub-style activity grids; Kibo's Contribution Graph and Mantine's Heatmap are the peers.",
+  },
+  {
+    id: "onboarding-step",
+    component: "Tour / Onboarding",
+    category: "Overlays",
+    shadcn: "No",
+    base: "No",
+    hero: "No",
+    ant: "Styled",
+    kibo: "No",
+    priority: "P2",
+    decision: "Expanded onboarding step exists. Ant Tour, Mantine and Atlassian Spotlight add step-through coach marks; promote when a product needs a tour.",
+  },
+  {
+    id: "rolling-count",
+    component: "Animated Number / Ticker",
+    category: "Data Display",
+    shadcn: "No",
+    base: "No",
+    hero: "No",
+    ant: "No",
+    kibo: "Advanced",
+    priority: "P3",
+    decision: "Ships as Rolling Count for KPI changes; Kibo Ticker is the closest peer.",
+  },
+  {
+    id: "link",
+    component: "Link",
+    category: "Navigation",
+    banhaten: "Composable",
+    shadcn: "Pattern",
+    base: "No",
+    hero: "Styled",
+    ant: "Styled",
+    kibo: "No",
+    priority: "P2",
+    decision: "Covered by the Link Button. Eight systems ship a styled anchor; consider a plain inline Link for body text.",
+  },
+  {
+    id: "search-field",
+    component: "Search Field",
+    category: "Forms",
+    banhaten: "Composable",
+    shadcn: "Pattern",
+    base: "No",
+    hero: "Styled",
+    ant: "Styled",
+    kibo: "No",
+    priority: "P2",
+    decision: "Composable from Input with a search icon and clear button; HeroUI, Ant, Carbon, Fluent and Polaris name it.",
+  },
+  {
+    id: "password-input",
+    component: "Password Input",
+    category: "Forms",
+    banhaten: "Composable",
+    shadcn: "Pattern",
+    base: "No",
+    hero: "Pattern",
+    ant: "Styled",
+    kibo: "No",
+    priority: "P2",
+    decision: "Composable from Input with a show/hide toggle; Ant, Mantine, Chakra and Polaris ship it.",
+  },
+  {
+    id: "tags-input",
+    component: "Tags Input / Tag Picker",
+    category: "Forms",
+    banhaten: "Missing",
+    shadcn: "No",
+    base: "No",
+    hero: "No",
+    ant: "Styled",
+    kibo: "Advanced",
+    priority: "P2",
+    decision: "Free-entry multi-value input built from Input and Tag. Mantine, Chakra, Fluent, Kibo and Ant have it.",
+  },
+  {
+    id: "action-bar",
+    component: "Action Bar / Bulk Actions",
+    category: "Actions",
+    banhaten: "Missing",
+    shadcn: "No",
+    base: "No",
+    hero: "Advanced",
+    ant: "No",
+    kibo: "No",
+    priority: "P2",
+    decision: "Floating bar for selected table rows. Useful for HR lists; Mantine, Chakra and HeroUI Pro ship it.",
+  },
+  {
+    id: "copy-button",
+    component: "Copy Button / Clipboard",
+    category: "Actions",
+    banhaten: "Composable",
+    shadcn: "No",
+    base: "No",
+    hero: "No",
+    ant: "Styled",
+    kibo: "No",
+    priority: "P2",
+    decision: "Composable from Icon Button plus Toast; Mantine, Chakra and Ant (copyable text) ship it.",
+  },
+  {
+    id: "inline-edit",
+    component: "Inline Edit",
+    category: "Forms",
+    banhaten: "Missing",
+    shadcn: "No",
+    base: "No",
+    hero: "No",
+    ant: "Styled",
+    kibo: "No",
+    priority: "P3",
+    decision: "Click-to-edit text for tables and profiles; Chakra, Atlassian and Ant ship it.",
+  },
+  {
+    id: "scheduler",
+    component: "Scheduler / Agenda",
+    category: "Advanced",
+    banhaten: "Later",
+    shadcn: "No",
+    base: "No",
+    hero: "Advanced",
+    ant: "No",
+    kibo: "No",
+    priority: "P3",
+    decision: "Day, week and month event views. Mantine Schedule and HeroUI Pro Agenda are the peers; relevant for HR leave and shifts.",
+  },
+  {
+    id: "relative-time",
+    component: "Relative Time / Formatters",
+    category: "Data Display",
+    banhaten: "Missing",
+    shadcn: "No",
+    base: "No",
+    hero: "Advanced",
+    ant: "No",
+    kibo: "Advanced",
+    priority: "P3",
+    decision: "Locale-aware dates and numbers (\"2 days ago\", 1.2K) in Arabic and English.",
+  },
+  {
+    id: "cascader",
+    component: "Cascader",
+    category: "Forms",
+    banhaten: "Later",
+    shadcn: "No",
+    base: "No",
+    hero: "No",
+    ant: "Styled",
+    kibo: "No",
+    priority: "P3",
+    decision: "Column drill-down select (Ant, Mantine). Wait for nested data such as org units.",
+  },
+  {
+    id: "mentions",
+    component: "Mentions",
+    category: "Forms",
+    banhaten: "Later",
+    shadcn: "No",
+    base: "No",
+    hero: "No",
+    ant: "Styled",
+    kibo: "No",
+    priority: "P3",
+    decision: "Textarea with @-suggestions (Ant, Mantine). Wait for comments that need it.",
+  },
+  {
+    id: "transfer-list",
+    component: "Transfer List",
+    category: "Forms",
+    banhaten: "Later",
+    shadcn: "No",
+    base: "No",
+    hero: "No",
+    ant: "Styled",
+    kibo: "No",
+    priority: "Hold",
+    decision: "Dual list for moving items (Ant, MUI). Prefer a Combobox with chips.",
+  },
+  {
+    id: "anchor-toc",
+    component: "Anchor / Table of Contents",
+    category: "Navigation",
+    banhaten: "Later",
+    shadcn: "No",
+    base: "No",
+    hero: "Advanced",
+    ant: "Styled",
+    kibo: "No",
+    priority: "P3",
+    decision: "Scroll-spy in-page navigation (Ant, Mantine, HeroUI Pro). The docs site has one; not a registry component yet.",
+  },
+  {
+    id: "float-button",
+    component: "Float Button / FAB",
+    category: "Actions",
+    banhaten: "Later",
+    shadcn: "No",
+    base: "No",
+    hero: "No",
+    ant: "Styled",
+    kibo: "No",
+    priority: "Hold",
+    decision: "Floating action button (Ant, MUI). Rare in desktop HR apps.",
+  },
+  {
+    id: "agent-input",
+    component: "Prompt Input / Composer",
+    category: "AI",
+    shadcn: "Pattern",
+    base: "No",
+    hero: "Advanced",
+    ant: "Advanced",
+    kibo: "No",
+    priority: "P0",
+    decision: "Agent Input ships with model-unavailable and notify strips. Add attachment, stop/send and toolbar slots to match AI Elements Prompt Input and Ant Design X Sender.",
+  },
+  {
+    id: "chat-bubble",
+    component: "Message / Chat Bubble",
+    category: "AI",
+    shadcn: "Core",
+    base: "No",
+    hero: "Advanced",
+    ant: "Advanced",
+    kibo: "No",
+    priority: "P0",
+    decision: "ChatBubble and ChatMessage (beta) cover thread messages. Add an actions slot and a branch switcher before leaving beta.",
+  },
+  {
+    id: "conversation",
+    component: "Conversation / Message Scroller",
+    category: "AI",
+    banhaten: "Missing",
+    shadcn: "Core",
+    base: "No",
+    hero: "Advanced",
+    ant: "Advanced",
+    kibo: "No",
+    priority: "P1",
+    decision: "Build a thread container that sticks to the bottom while streaming, with a scroll-to-bottom button and a welcome state. Every AI kit ships one.",
+  },
+  {
+    id: "thinking-reasoning",
+    component: "Reasoning / Thinking",
+    category: "AI",
+    shadcn: "Pattern",
+    base: "No",
+    hero: "Advanced",
+    ant: "Advanced",
+    kibo: "No",
+    priority: "P1",
+    decision: "Collapsible reasoning ships. Keep it open while streaming and collapse it when the answer starts.",
+  },
+  {
+    id: "thinking-state",
+    component: "Thinking Indicator",
+    category: "AI",
+    shadcn: "Pattern",
+    base: "No",
+    hero: "Advanced",
+    ant: "No",
+    kibo: "No",
+    priority: "P1",
+    decision: "Ships as the agent's working state; pair it with Shimmer Text for loading copy.",
+  },
+  {
+    id: "streaming-text",
+    component: "Streaming Text",
+    category: "AI",
+    shadcn: "No",
+    base: "No",
+    hero: "No",
+    ant: "No",
+    kibo: "No",
+    priority: "P2",
+    decision: "Ships. Keep it streaming-safe with Markdown once a renderer exists.",
+  },
+  {
+    id: "shimmer-text",
+    component: "Text Shimmer",
+    category: "AI",
+    shadcn: "Pattern",
+    base: "No",
+    hero: "Advanced",
+    ant: "No",
+    kibo: "No",
+    priority: "P2",
+    decision: "Ships; AI Elements, prompt-kit and HeroUI Pro all have the same loading text effect.",
+  },
+  {
+    id: "inline-citations",
+    component: "Sources / Inline Citation",
+    category: "AI",
+    shadcn: "Pattern",
+    base: "No",
+    hero: "Advanced",
+    ant: "Advanced",
+    kibo: "No",
+    priority: "P1",
+    decision: "Inline citations ship. Add a sources list (chips plus popover) for answer footers.",
+  },
+  {
+    id: "task-list",
+    component: "Plan / Task / Trace",
+    category: "AI",
+    shadcn: "Pattern",
+    base: "No",
+    hero: "Advanced",
+    ant: "Advanced",
+    kibo: "No",
+    priority: "P1",
+    decision: "Task List ships. shadcn merged chain of thought, plan and task into one Trace; consider the same shape.",
+  },
+  {
+    id: "approval-card",
+    component: "Confirmation / Approval",
+    category: "AI",
+    shadcn: "Pattern",
+    base: "No",
+    hero: "Advanced",
+    ant: "No",
+    kibo: "No",
+    priority: "P1",
+    decision: "Approval Card ships for human-in-the-loop actions. Share its shell with the Tool Call card.",
+  },
+  {
+    id: "tool-call",
+    component: "Tool Call Card",
+    category: "AI",
+    banhaten: "Missing",
+    shadcn: "Pattern",
+    base: "No",
+    hero: "Advanced",
+    ant: "No",
+    kibo: "No",
+    priority: "P1",
+    decision: "Build a tool card with pending, running, output, error and awaiting-approval states. Eight of nine AI kits ship one.",
+  },
+  {
+    id: "prompt-suggestions",
+    component: "Suggestions / Prompt Chips",
+    category: "AI",
+    banhaten: "Composable",
+    shadcn: "Pattern",
+    base: "No",
+    hero: "Advanced",
+    ant: "Advanced",
+    kibo: "No",
+    priority: "P1",
+    decision: "Composable from Tag and Button today. Promote to a named component with keyboard support and a scroll row.",
+  },
+  {
+    id: "chat-attachments",
+    component: "Attachments / File Card",
+    category: "AI",
+    banhaten: "Composable",
+    shadcn: "Core",
+    base: "No",
+    hero: "Advanced",
+    ant: "Advanced",
+    kibo: "No",
+    priority: "P1",
+    decision: "File Upload and FileUploadPresentation cover most of it. Add a compact file card for the composer and messages, with upload state.",
+  },
+  {
+    id: "message-actions",
+    component: "Message Actions / Feedback",
+    category: "AI",
+    banhaten: "Composable",
+    shadcn: "Pattern",
+    base: "No",
+    hero: "Advanced",
+    ant: "Advanced",
+    kibo: "No",
+    priority: "P1",
+    decision: "Copy, regenerate and thumbs up/down are composed from Icon Buttons today. Add them as a ChatMessage slot.",
+  },
+  {
+    id: "markdown",
+    component: "Markdown Renderer",
+    category: "AI",
+    banhaten: "Missing",
+    shadcn: "Pattern",
+    base: "No",
+    hero: "Advanced",
+    ant: "Advanced",
+    kibo: "No",
+    priority: "P2",
+    decision: "Needed for AI answers: headings, lists, tables and code blocks that render safely while streaming.",
+  },
+  {
+    id: "model-selector",
+    component: "Model Selector",
+    category: "AI",
+    banhaten: "Composable",
+    shadcn: "Pattern",
+    base: "No",
+    hero: "No",
+    ant: "No",
+    kibo: "No",
+    priority: "P2",
+    decision: "Composable from Select with model icons and badges; promote if more than one product needs it.",
+  },
+  {
+    id: "context-meter",
+    component: "Context / Token Meter",
+    category: "AI",
+    banhaten: "Missing",
+    shadcn: "Pattern",
+    base: "No",
+    hero: "No",
+    ant: "No",
+    kibo: "No",
+    priority: "P2",
+    decision: "A small ring or bar for context and token use, built on Progress.",
+  },
+  {
+    id: "conversation-list",
+    component: "Conversation List / History",
+    category: "AI",
+    banhaten: "Composable",
+    shadcn: "No",
+    base: "No",
+    hero: "Advanced",
+    ant: "Advanced",
+    kibo: "No",
+    priority: "P2",
+    decision: "Sidebar list of past chats; composable from Sidebar menu items with a date grouping.",
+  },
+  {
+    id: "checkpoint",
+    component: "Checkpoint / Restore Point",
+    category: "AI",
+    banhaten: "Later",
+    shadcn: "Pattern",
+    base: "No",
+    hero: "No",
+    ant: "No",
+    kibo: "No",
+    priority: "P3",
+    decision: "Restore a conversation or file state to an earlier point. Wait for an agent product that needs it.",
+  },
+  {
+    id: "artifact-panel",
+    component: "Artifact / Canvas Panel",
+    category: "AI",
+    banhaten: "Later",
+    shadcn: "No",
+    base: "No",
+    hero: "No",
+    ant: "No",
+    kibo: "No",
+    priority: "P3",
+    decision: "Side panel that shows generated documents or code next to the chat. Defer until a product needs it.",
+  },
+  {
+    id: "voice-input",
+    component: "Voice Input / Dictation",
+    category: "AI",
+    banhaten: "Later",
+    shadcn: "No",
+    base: "No",
+    hero: "No",
+    ant: "No",
+    kibo: "No",
+    priority: "P3",
+    decision: "Mic button with live transcription; only AI Elements and assistant-ui ship it so far.",
   },
 ]
 
@@ -1082,23 +1620,23 @@ const sourceLinks = [
   },
   {
     label: "shadcn/ui",
-    detail: "ui.shadcn.com/docs/components",
+    detail: "ui.shadcn.com/docs/components, including the June 2026 chat components and the October 2026 AI Elements set.",
   },
   {
     label: "Base UI",
-    detail: "base-ui.com/react/overview/about",
+    detail: "base-ui.com, v1.9. Headless only.",
   },
   {
     label: "HeroUI",
-    detail: "heroui.com/en/docs/react/components",
+    detail: "heroui.com v3. Advanced marks components that are only in the paid HeroUI Pro.",
   },
   {
     label: "Ant Design",
-    detail: "ant.design/components/overview",
+    detail: "ant.design v6.7. Advanced marks ProComponents, @ant-design/charts and the separate Ant Design X AI kit.",
   },
   {
     label: "Kibo UI",
-    detail: "kibo-ui.com component, block, and pattern catalog",
+    detail: "kibo-ui.com, shadcn extensions. Its AI components now redirect to Vercel AI Elements.",
   },
 ]
 
@@ -1118,35 +1656,43 @@ const statusRank: Record<BanhatenStatus, number> = {
   Later: 4,
 }
 
-const componentPreviewSearchParam = "componentPreview"
-
-function getInitialComponentPreviewId() {
-  if (typeof window === "undefined") return null
-
-  const previewId = new URLSearchParams(window.location.search).get(
-    componentPreviewSearchParam
-  )
-
-  return isMatrixRowId(previewId) ? previewId : null
-}
-
-function isMatrixRowId(value: string | null): value is string {
-  return Boolean(value && matrixRows.some((row) => row.id === value))
-}
-
-function syncComponentPreviewUrl(previewId: string | null) {
-  if (typeof window === "undefined") return
-
-  const url = new URL(window.location.href)
-
-  if (previewId) {
-    url.searchParams.set(componentPreviewSearchParam, previewId)
-    url.hash = "component-matrix"
-  } else {
-    url.searchParams.delete(componentPreviewSearchParam)
+// Each row links to its component page when the playground has one.
+const pageHrefById = new Map<string, string>()
+for (const page of staticPageDefinitions as readonly StaticPageDefinition[]) {
+  if (page.kind === "token") continue
+  pageHrefById.set(page.id, page.href)
+  for (const alias of page.aliases ?? []) {
+    if (!pageHrefById.has(alias)) pageHrefById.set(alias, page.href)
   }
+}
 
-  window.history.replaceState(null, "", url)
+function toSlug(value: string) {
+  return value.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")
+}
+
+const matrixSourceById = new Map(matrixSourceRows.map((row) => [row.id, row]))
+
+// Rows whose closest page has a different name.
+const pageIdOverrides: Record<string, string> = {
+  "checkbox-group": "checkbox",
+  "toggle-group": "toggle",
+}
+
+function getComponentPageHref(row: MatrixRow) {
+  const source = matrixSourceById.get(row.id)
+  const candidates = [
+    pageIdOverrides[row.id],
+    source?.registryId,
+    row.id,
+    ...row.component.split("/").map(toSlug),
+    ...row.component.split(/[/,]/).map(toSlug),
+  ].filter((value): value is string => Boolean(value))
+
+  for (const candidate of candidates) {
+    const href = pageHrefById.get(candidate)
+    if (href) return href
+  }
+  return null
 }
 
 export function ComponentMatrixPage() {
@@ -1156,32 +1702,6 @@ export function ComponentMatrixPage() {
   const [priority, setPriority] = React.useState<Priority | "All">("All")
   const [sortKey, setSortKey] = React.useState<SortKey>("priority")
   const [openFilter, setOpenFilter] = React.useState<FilterId | null>(null)
-  const [activePreviewId, setActivePreviewId] = React.useState<
-    string | null
-  >(() => getInitialComponentPreviewId())
-
-  const openPreview = React.useCallback((previewId: string) => {
-    setActivePreviewId(previewId)
-    syncComponentPreviewUrl(previewId)
-  }, [])
-
-  const closePreview = React.useCallback(() => {
-    setActivePreviewId(null)
-    syncComponentPreviewUrl(null)
-  }, [])
-
-  React.useEffect(() => {
-    function handlePopState() {
-      setActivePreviewId(getInitialComponentPreviewId())
-    }
-
-    window.addEventListener("popstate", handlePopState)
-
-    return () => {
-      window.removeEventListener("popstate", handlePopState)
-    }
-  }, [])
-
   const filteredRows = React.useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase()
 
@@ -1210,14 +1730,12 @@ export function ComponentMatrixPage() {
   const promoteNext = matrixRows.filter(
     (row) => row.priority === "P1" && row.banhaten === "Expanded"
   )
-  const activePreviewRow =
-    matrixRows.find((row) => row.id === activePreviewId) || null
 
   return (
     <section id="component-matrix" className="pb-8">
       <ComponentPageHeader
         title="Component Matrix"
-        description="Canonical coverage comparison across Banhaten, shadcn/ui, Base UI, HeroUI, Ant Design, and Kibo UI. Use this page to see what is core, what is expanded, what can be composed, and what should be built next."
+        description="Coverage across Banhaten, shadcn/ui, Base UI, HeroUI, Ant Design and Kibo UI, including AI components. Checked against each system's catalog on 20 November 2026."
       />
 
       <section className="grid gap-5">
@@ -1333,19 +1851,29 @@ export function ComponentMatrixPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">
-                {filteredRows.map((row) => (
+                {filteredRows.map((row) => {
+                  const href = getComponentPageHref(row)
+                  return (
                   <tr
                     key={row.id}
-                    className="align-top transition-colors hover:bg-muted/40 [&>td]:px-3 [&>td]:py-2.5"
+                    className={
+                      href
+                        ? "cursor-pointer align-top transition-colors hover:bg-muted/40 [&>td]:px-3 [&>td]:py-2.5"
+                        : "align-top [&>td]:px-3 [&>td]:py-2.5"
+                    }
+                    data-component-page={href ?? undefined}
+                    onClick={(event) => {
+                      if (!href) return
+                      if ((event.target as HTMLElement).closest("a")) return
+                      if (window.getSelection()?.toString()) return
+                      window.location.hash = href
+                    }}
                   >
                     <td>
                       <span className="font-medium">{row.category}</span>
                     </td>
                     <td>
-                      <ComponentPreviewTrigger
-                        row={row}
-                        onClick={() => openPreview(row.id)}
-                      />
+                      <ComponentLink href={href} row={row} />
                     </td>
                     <td>
                       <StatusBadge status={row.banhaten} />
@@ -1362,7 +1890,8 @@ export function ComponentMatrixPage() {
                       {row.decision}
                     </td>
                   </tr>
-                ))}
+                  )
+                })}
               </tbody>
             </table>
           </div>
@@ -1436,735 +1965,24 @@ export function ComponentMatrixPage() {
         </div>
       </section>
 
-      {activePreviewRow ? (
-        <ComponentPreviewDialog
-          row={activePreviewRow}
-          src={getComponentPreviewSource(activePreviewRow)}
-          onClose={closePreview}
-        />
-      ) : null}
     </section>
   )
 }
 
-function ComponentPreviewTrigger({
-  onClick,
-  row,
-}: {
-  onClick: () => void
-  row: MatrixRow
-}) {
+function ComponentLink({ href, row }: { href: string | null; row: MatrixRow }) {
+  if (!href) {
+    return <span className="font-semibold text-foreground">{row.component}</span>
+  }
+
   return (
-    <button
-      aria-label={`Open ${row.component} preview`}
+    <a
       className="text-start font-semibold text-foreground underline decoration-primary/50 decoration-2 underline-offset-4 outline-none transition-colors hover:text-primary hover:decoration-primary focus-visible:rounded-sm focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-      data-component-preview-trigger={row.id}
-      type="button"
-      onClick={onClick}
+      data-component-link={row.id}
+      href={href}
     >
       {row.component}
-    </button>
+    </a>
   )
-}
-
-function ComponentPreviewDialog({
-  onClose,
-  row,
-  src,
-}: {
-  onClose: () => void
-  row: MatrixRow
-  src: string
-}) {
-  const dialogRef = React.useRef<HTMLElement>(null)
-  const closeRef = React.useRef<HTMLButtonElement>(null)
-
-  React.useEffect(() => {
-    const previouslyFocused = document.activeElement as HTMLElement | null
-    const focusFrame = window.requestAnimationFrame(() => closeRef.current?.focus())
-
-    function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") {
-        event.preventDefault()
-        onClose()
-      } else if (event.key === "Tab") {
-        trapPreviewDialogFocus(event, dialogRef.current)
-      }
-    }
-
-    document.addEventListener("keydown", handleKeyDown)
-
-    return () => {
-      window.cancelAnimationFrame(focusFrame)
-      document.removeEventListener("keydown", handleKeyDown)
-      previouslyFocused?.focus()
-    }
-  }, [onClose])
-
-  const livePreview = getComponentLivePreview(row.id)
-
-  return (
-    <div
-      aria-label={`${row.component} preview overlay`}
-      className="fixed inset-0 z-50 grid bg-background/80 p-4 backdrop-blur-sm"
-      data-component-preview-overlay="true"
-      role="presentation"
-      onMouseDown={onClose}
-    >
-      <section
-        aria-labelledby="component-preview-dialog-title"
-        aria-modal="true"
-        className="m-auto flex max-h-[calc(100vh-2rem)] w-full max-w-[min(96vw,96rem)] flex-col overflow-hidden rounded-md border border-border bg-card shadow-[var(--elevation-06)]"
-        data-component-preview-dialog={row.id}
-        ref={dialogRef}
-        role="dialog"
-        onMouseDown={(event) => event.stopPropagation()}
-      >
-        <header className="flex min-w-0 items-start justify-between gap-4 border-b border-border p-4">
-          <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-2">
-              <h2
-                className="min-w-0 truncate text-lg font-semibold"
-                id="component-preview-dialog-title"
-              >
-                {row.component}
-              </h2>
-              <Badge badgeStyle="outline" color="neutral" type="leading-icon">
-                <ImageIcon className="size-4" aria-hidden="true" />
-                Preview
-              </Badge>
-              <PriorityBadge priority={row.priority} />
-              <StatusBadge status={row.banhaten} />
-            </div>
-            <p className="mt-2 text-sm leading-6 text-muted-foreground">
-              {row.decision}
-            </p>
-          </div>
-          <button
-            aria-label="Close preview"
-            className="grid size-9 shrink-0 place-items-center rounded-md border border-border bg-background text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-            ref={closeRef}
-            type="button"
-            onClick={onClose}
-          >
-            <XIcon className="size-4" aria-hidden="true" />
-          </button>
-        </header>
-
-        <div className="min-h-0 overflow-auto bg-muted/20 p-3 sm:p-4">
-          {livePreview ? (
-            livePreview
-          ) : (
-            <img
-              alt={`${row.component} component variations`}
-              className="mx-auto block max-h-[calc(100vh-13rem)] w-auto max-w-full rounded-md border border-border bg-background object-contain"
-              data-component-preview-image={row.id}
-              src={src}
-            />
-          )}
-        </div>
-      </section>
-    </div>
-  )
-}
-
-function trapPreviewDialogFocus(event: KeyboardEvent, dialog: HTMLElement | null) {
-  if (!dialog) return
-  const focusable = [...dialog.querySelectorAll<HTMLElement>(
-    'a[href],button:not(:disabled),input:not(:disabled),select:not(:disabled),textarea:not(:disabled),[tabindex]:not([tabindex="-1"])'
-  )]
-  if (focusable.length === 0) return
-
-  const first = focusable[0]
-  const last = focusable[focusable.length - 1]
-  if (event.shiftKey && document.activeElement === first) {
-    event.preventDefault()
-    last?.focus()
-  } else if (!event.shiftKey && document.activeElement === last) {
-    event.preventDefault()
-    first?.focus()
-  }
-}
-
-type ListPreviewIcon = React.ComponentType<React.SVGProps<SVGSVGElement>>
-
-type ListPreviewRow = {
-  id: string
-  title: string
-  description: string
-  badge?: string
-  badgeColor?: BadgeColor
-  icon?: ListPreviewIcon
-  initials?: string
-  meta?: string
-}
-
-const simpleListRows: ListPreviewRow[] = [
-  {
-    id: "design-review",
-    title: "Design review",
-    description: "Token pass and RTL spacing notes",
-    badge: "Today",
-    badgeColor: "blue",
-  },
-  {
-    id: "invoice-export",
-    title: "Invoice export",
-    description: "Queued for finance workspace",
-    badge: "Ready",
-    badgeColor: "green",
-  },
-  {
-    id: "release-notes",
-    title: "Release notes",
-    description: "Needs one owner before publish",
-    badge: "Draft",
-    badgeColor: "amber",
-  },
-]
-
-// Each person in the avatar list keeps one library portrait.
-const avatarListPortraits: Record<string, string> = {
-  layla: castPortrait("Laila Mansour"),
-  mariam: castPortrait("Menna Hassan"),
-  omar: castPortrait("Naguib Fawzy"),
-}
-
-const avatarListRows: ListPreviewRow[] = [
-  {
-    id: "mariam",
-    title: "Menna Hassan",
-    description: "Product designer",
-    initials: "MH",
-    badge: "Online",
-    badgeColor: "green",
-  },
-  {
-    id: "omar",
-    title: "Naguib Fawzy",
-    description: "Frontend engineer",
-    initials: "NF",
-    badge: "Busy",
-    badgeColor: "amber",
-  },
-  {
-    id: "layla",
-    title: "Laila Mansour",
-    description: "Customer success",
-    initials: "LM",
-    badge: "Away",
-    badgeColor: "neutral",
-  },
-]
-
-const iconListRows: ListPreviewRow[] = [
-  {
-    id: "alerts",
-    title: "Critical alerts",
-    description: "Route incidents to the on-call channel",
-    badge: "3",
-    badgeColor: "danger",
-    icon: BellIcon,
-  },
-  {
-    id: "documents",
-    title: "Shared documents",
-    description: "Keep approvals and briefs together",
-    badge: "12",
-    badgeColor: "purple",
-    icon: FileTextIcon,
-  },
-  {
-    id: "access",
-    title: "Access checks",
-    description: "Review permissions before invite links expire",
-    badge: "Secure",
-    badgeColor: "green",
-    icon: ShieldCheckIcon,
-  },
-]
-
-const selectableListRows: ListPreviewRow[] = [
-  {
-    id: "daily-digest",
-    title: "Daily digest",
-    description: "Send one summary at 9:00 AM",
-  },
-  {
-    id: "team-activity",
-    title: "Team activity",
-    description: "Include comments, uploads, and mentions",
-  },
-  {
-    id: "approval-tasks",
-    title: "Approval tasks",
-    description: "Notify owners before the due date",
-  },
-]
-
-const settingsListRows: ListPreviewRow[] = [
-  {
-    id: "notifications",
-    title: "Notifications",
-    description: "Email and in-app alerts",
-    badge: "On",
-    badgeColor: "green",
-    icon: BellIcon,
-  },
-  {
-    id: "security",
-    title: "Security review",
-    description: "Two-factor and session controls",
-    badge: "Review",
-    badgeColor: "amber",
-    icon: ShieldCheckIcon,
-  },
-  {
-    id: "preferences",
-    title: "Workspace settings",
-    description: "Brand, theme, and regional defaults",
-    badge: "Manage",
-    badgeColor: "blue",
-    icon: SettingsIcon,
-  },
-]
-
-const listPreviewPanelClassName = [
-  "grid w-full min-w-0 gap-[var(--bh-space-3xl-16)]",
-  "rounded-[var(--bh-radius-md-6)] border border-[var(--bh-border-subtle)]",
-  "bg-[var(--bh-bg-raised)] p-[var(--bh-space-3xl-16)]",
-].join(" ")
-
-const listPreviewFramedListClassName = [
-  "grid min-w-0 overflow-hidden",
-  "rounded-[var(--bh-radius-md-6)] border border-[var(--bh-border-subtle)]",
-  "bg-[var(--bh-bg-default)]",
-  "[&>li+li]:border-t [&>li+li]:border-[var(--bh-border-subtle)]",
-].join(" ")
-
-const listPreviewFramedRowClassName = [
-  "flex min-w-0 items-center gap-[var(--bh-space-xl-12)]",
-  "px-[var(--bh-space-xl-12)] py-[var(--bh-space-xl-12)]",
-].join(" ")
-
-const listPreviewTitleClassName = [
-  "m-0 min-w-0",
-  "text-[length:var(--bh-text-body-sm-semibold-font-size)]",
-  "font-[var(--bh-text-body-sm-semibold-font-weight)]",
-  "leading-[var(--bh-text-body-sm-semibold-line-height)]",
-  "tracking-[var(--bh-text-body-sm-semibold-letter-spacing)]",
-  "text-[var(--bh-content-default)]",
-].join(" ")
-
-const listPreviewDescriptionClassName = [
-  "m-0 min-w-0",
-  "text-[length:var(--bh-text-body-xs-regular-font-size)]",
-  "font-[var(--bh-text-body-xs-regular-font-weight)]",
-  "leading-[var(--bh-text-body-xs-regular-line-height)]",
-  "tracking-[var(--bh-text-body-xs-regular-letter-spacing)]",
-  "text-[var(--bh-content-subtle)]",
-].join(" ")
-
-function getComponentLivePreview(rowId: string) {
-  if (rowId === "field-form-label") return <FieldFormLabelPreview />
-  if (rowId === "list") return <ListPatternPreview />
-
-  return null
-}
-
-function ListPatternPreview() {
-  const [selectedRows, setSelectedRows] = React.useState<Set<string>>(
-    () => new Set(["daily-digest", "approval-tasks"])
-  )
-
-  function handleSelectableChange(rowId: string, checked: boolean) {
-    setSelectedRows((current) => {
-      const next = new Set(current)
-
-      if (checked) {
-        next.add(rowId)
-      } else {
-        next.delete(rowId)
-      }
-
-      return next
-    })
-  }
-
-  return (
-    <div
-      className="mx-auto grid w-full max-w-[74rem] min-w-0 gap-[var(--bh-space-4xl-20)] overflow-hidden rounded-[var(--bh-radius-lg-8)] border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-default)] p-[var(--bh-space-4xl-20)] text-[var(--bh-content-default)] [--bh-list-preview-panel-width:21.25rem]"
-      data-list-pattern-preview="true"
-    >
-      <div className="grid min-w-0 gap-[var(--bh-space-xs-4)]">
-        <div className="grid min-w-0 gap-[var(--bh-space-xxs-2)]">
-          <div className="flex flex-wrap items-center gap-[var(--bh-space-sm-6)]">
-            <Badge badgeStyle="light" color="blue">
-              Data Display
-            </Badge>
-            <Badge badgeStyle="outline" color="green">
-              Composable
-            </Badge>
-          </div>
-          <h3 className="m-0 text-[length:var(--bh-text-heading-sm-semibold-font-size)] font-[var(--bh-text-heading-sm-semibold-font-weight)] leading-[var(--bh-text-heading-sm-semibold-line-height)] tracking-[var(--bh-text-heading-sm-semibold-letter-spacing)] text-[var(--bh-content-default)]">
-            List pattern set
-          </h3>
-          <p className="m-0 max-w-[48rem] text-[length:var(--bh-text-body-sm-regular-font-size)] font-[var(--bh-text-body-sm-regular-font-weight)] leading-[var(--bh-text-body-sm-regular-line-height)] tracking-[var(--bh-text-body-sm-regular-letter-spacing)] text-[var(--bh-content-subtle)]">
-            Rows use semantic list markup, Banhaten components, and tokenized
-            states for simple, avatar, icon, selectable, settings, and empty
-            list surfaces.
-          </p>
-        </div>
-      </div>
-
-      <div className="grid min-w-0 justify-center gap-[var(--bh-space-4xl-20)] [grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--bh-list-preview-panel-width)),var(--bh-list-preview-panel-width)))]">
-        <ListPreviewSection
-          title="Simple list"
-          description="Framed rows with separators and a trailing state."
-        >
-          <ul className={listPreviewFramedListClassName} role="list">
-            {simpleListRows.map((row) => (
-              <li className={listPreviewFramedRowClassName} key={row.id}>
-                <ListPreviewCopy row={row} />
-                <Badge
-                  badgeStyle="light"
-                  color={row.badgeColor || "neutral"}
-                >
-                  {row.badge}
-                </Badge>
-              </li>
-            ))}
-          </ul>
-        </ListPreviewSection>
-
-        <ListPreviewSection
-          title="Avatar list"
-          description="Roster rows with avatar fallback, badge, and row menu."
-        >
-          <ul className={listPreviewFramedListClassName} role="list">
-            {avatarListRows.map((row) => (
-              <li className={listPreviewFramedRowClassName} key={row.id}>
-                <Avatar size="sm">
-                  <AvatarImage alt="" src={avatarListPortraits[row.id]} />
-                  <AvatarFallback size="sm">{row.initials}</AvatarFallback>
-                  <AvatarBadge
-                    className={
-                      row.badgeColor === "green"
-                        ? "bg-[var(--bh-bg-accent-green-default)]"
-                        : row.badgeColor === "amber"
-                          ? "bg-[var(--bh-bg-accent-amber-default)]"
-                          : "bg-[var(--bh-bg-neutral-default)]"
-                    }
-                  />
-                </Avatar>
-                <ListPreviewCopy row={row} />
-                <Badge
-                  badgeStyle="light"
-                  color={row.badgeColor || "neutral"}
-                  type="dot"
-                >
-                  {row.badge}
-                </Badge>
-                <Button
-                  aria-label={`Open ${row.title} row actions`}
-                  size="icon-md"
-                  type="button"
-                  variant="ghost"
-                >
-                  <MoreHorizontalIcon aria-hidden="true" />
-                </Button>
-              </li>
-            ))}
-          </ul>
-        </ListPreviewSection>
-
-        <ListPreviewSection
-          title="Icon list"
-          description="Utility rows with icon frames and numeric badges."
-        >
-          <ul className={listPreviewFramedListClassName} role="list">
-            {iconListRows.map((row) => (
-              <li className={listPreviewFramedRowClassName} key={row.id}>
-                <ListPreviewIconFrame
-                  className="self-start"
-                  icon={row.icon}
-                />
-                <ListPreviewCopy row={row} />
-                <Badge
-                  badgeStyle="outline"
-                  color={row.badgeColor || "neutral"}
-                >
-                  {row.badge}
-                </Badge>
-              </li>
-            ))}
-          </ul>
-        </ListPreviewSection>
-
-        <ListPreviewSection
-          title="Selectable rows"
-          description="CheckboxCard rows for batch or preference selection."
-        >
-          <div className="grid min-w-0 gap-[var(--bh-space-sm-6)]">
-            {selectableListRows.map((row) => (
-              <CheckboxCard
-                checked={selectedRows.has(row.id)}
-                className="[--bh-checkbox-card-width:100%] [--elevation-checkbox-card:inset_0px_0px_0px_var(--bh-checkbox-card-border-width-current,var(--bh-border-width-default))_var(--bh-checkbox-card-border,var(--bh-border-subtle)),var(--elevation-component-default)]"
-                controlPosition="start"
-                description={row.description}
-                key={row.id}
-                label={row.title}
-                onCheckedChange={(checked) =>
-                  handleSelectableChange(row.id, checked)
-                }
-              />
-            ))}
-          </div>
-        </ListPreviewSection>
-
-        <ListPreviewSection
-          title="Settings rows"
-          description="Administrative rows with status and compact actions."
-        >
-          <ul className={listPreviewFramedListClassName} role="list">
-            {settingsListRows.map((row) => (
-              <li className={listPreviewFramedRowClassName} key={row.id}>
-                <ListPreviewIconFrame icon={row.icon} />
-                <ListPreviewCopy row={row} />
-                {row.id === "preferences" ? (
-                  <Button size="md" type="button" variant="outline">
-                    {row.badge}
-                  </Button>
-                ) : (
-                  <Badge
-                    badgeStyle="light"
-                    color={row.badgeColor || "neutral"}
-                  >
-                    {row.badge}
-                  </Badge>
-                )}
-              </li>
-            ))}
-          </ul>
-        </ListPreviewSection>
-
-        <section
-          aria-label="Empty list state"
-          className="grid min-w-0 place-items-center gap-[var(--bh-space-xl-12)] rounded-[var(--bh-radius-md-6)] border border-dashed border-[var(--bh-border-subtle)] bg-[var(--bh-bg-default)] p-[var(--bh-space-5xl-24)] text-center"
-        >
-          <span className="grid size-[var(--bh-space-9xl-64)] place-items-center rounded-[var(--bh-radius-full)] bg-[var(--bh-bg-neutral-subtle)] text-[var(--bh-content-muted)]">
-            <InboxIcon
-              aria-hidden="true"
-              className="size-[var(--bh-space-6xl-32)]"
-            />
-          </span>
-          <div className="grid min-w-0 gap-[var(--bh-space-xs-4)]">
-            <h4 className="m-0 min-w-0 text-[length:var(--bh-text-heading-xs-semibold-font-size)] font-[var(--bh-text-heading-xs-semibold-font-weight)] leading-[var(--bh-text-heading-xs-semibold-line-height)] tracking-[var(--bh-text-heading-xs-semibold-letter-spacing)] text-[var(--bh-content-default)]">
-              No rows yet
-            </h4>
-            <p className={listPreviewDescriptionClassName}>
-              Add a row or clear filters to bring the list back.
-            </p>
-          </div>
-          <Button size="md" type="button">
-            Add row
-          </Button>
-        </section>
-      </div>
-    </div>
-  )
-}
-
-function ListPreviewSection({
-  children,
-  description,
-  title,
-}: {
-  children: React.ReactNode
-  description: string
-  title: string
-}) {
-  return (
-    <section className={listPreviewPanelClassName}>
-      <div className="grid min-w-0 gap-[var(--bh-space-none)]">
-        <h4 className="m-0 text-[length:var(--bh-text-heading-xs-semibold-font-size)] font-[var(--bh-text-heading-xs-semibold-font-weight)] leading-[var(--bh-text-heading-xs-semibold-line-height)] tracking-[var(--bh-text-heading-xs-semibold-letter-spacing)] text-[var(--bh-content-default)]">
-          {title}
-        </h4>
-        <p className={listPreviewDescriptionClassName}>{description}</p>
-      </div>
-      {children}
-    </section>
-  )
-}
-
-function ListPreviewCopy({ row }: { row: ListPreviewRow }) {
-  return (
-    <span className="grid min-w-0 flex-1 gap-[var(--bh-space-none)]">
-      <span className={listPreviewTitleClassName}>{row.title}</span>
-      <span className={listPreviewDescriptionClassName}>
-        {row.description}
-      </span>
-    </span>
-  )
-}
-
-function ListPreviewIconFrame({
-  className,
-  icon: Icon,
-}: {
-  className?: string
-  icon?: ListPreviewIcon
-}) {
-  return (
-    <span
-      className={[
-        "grid size-[var(--bh-space-7xl-40)] shrink-0 place-items-center rounded-[var(--bh-radius-md-6)] bg-[var(--bh-bg-accent-blue-subtle)] text-[var(--bh-content-accent-blue-default)]",
-        className,
-      ]
-        .filter(Boolean)
-        .join(" ")}
-    >
-      {Icon ? (
-        <Icon
-          aria-hidden="true"
-          className="m-[var(--bh-icon-slot-inset-default)] size-[var(--bh-icon-size-default)]"
-        />
-      ) : null}
-    </span>
-  )
-}
-
-function FieldFormLabelPreview() {
-  const [roleOpen, setRoleOpen] = React.useState(false)
-
-  return (
-    <div
-      className="mx-auto grid w-full max-w-[74rem] min-w-0 gap-[var(--bh-space-4xl-20)] overflow-hidden rounded-[var(--bh-radius-lg-8)] border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-default)] p-[var(--bh-space-4xl-20)] text-[var(--bh-content-default)]"
-      data-field-form-label-preview="true"
-    >
-      <div className="flex flex-wrap items-start justify-between gap-[var(--bh-space-3xl-16)]">
-        <div className="grid min-w-0 gap-[var(--bh-space-xs-4)]">
-          <div className="flex flex-wrap items-center gap-[var(--bh-space-sm-6)]">
-            <Badge badgeStyle="light" color="blue">
-              Account setup
-            </Badge>
-            <Badge badgeStyle="outline" color="green">
-              Composable
-            </Badge>
-          </div>
-          <h3 className="m-0 text-[length:var(--bh-text-heading-sm-font-size)] font-[var(--bh-text-heading-sm-font-weight)] leading-[var(--bh-text-heading-sm-line-height)] tracking-[var(--bh-text-heading-sm-letter-spacing)] text-[var(--bh-content-default)]">
-            Create profile
-          </h3>
-          <p className="m-0 max-w-[48rem] text-[length:var(--bh-text-body-sm-regular-font-size)] font-[var(--bh-text-body-sm-regular-font-weight)] leading-[var(--bh-text-body-sm-regular-line-height)] tracking-[var(--bh-text-body-sm-regular-letter-spacing)] text-[var(--bh-content-subtle)]">
-            Add login details, workspace access, and visibility preferences.
-          </p>
-        </div>
-        <Badge badgeStyle="light" color="amber">
-          Required fields
-        </Badge>
-      </div>
-
-      <form
-        className="grid min-w-0 gap-[var(--bh-space-4xl-20)] lg:grid-cols-[minmax(0,1.15fr)_minmax(18rem,0.85fr)]"
-        onSubmit={(event) => event.preventDefault()}
-      >
-        <div className="grid min-w-0 gap-[var(--bh-space-3xl-16)]">
-          <div className="grid min-w-0 gap-[var(--bh-space-3xl-16)] md:grid-cols-2">
-            <Input
-              className="[--bh-input-width:100%]"
-              hasInformationIcon={false}
-              id="profile-username"
-              isRequired
-              label="Username"
-              message="This appears on invites and activity."
-              placeholder="Add your username"
-              required
-            />
-            <Input
-              className="[--bh-input-width:100%]"
-              errorMessage="Use at least 8 characters."
-              hasInformationIcon={false}
-              id="profile-password"
-              isRequired
-              label="Password"
-              placeholder="Add password"
-              required
-              state="error"
-              type="password"
-            />
-          </div>
-
-          <Select
-            className="[--bh-select-width:100%]"
-            hasInformationIcon
-            helperText="Editors can manage content but cannot change billing."
-            label="Workspace role"
-            onOpenChange={setRoleOpen}
-            onTriggerClick={() => setRoleOpen(!roleOpen)}
-            open={roleOpen}
-            state="filled"
-            triggerId="profile-role"
-            value="Editor"
-          >
-            <SelectMenuItem label="Owner" addonText="Full access" />
-            <SelectMenuItem label="Editor" addonText="Content access" selected />
-            <SelectMenuItem label="Viewer" addonText="Read only" />
-          </Select>
-
-          <Textarea
-            className="[--bh-textarea-width:100%]"
-            hasInformationIcon={false}
-            id="profile-note"
-            isOptional
-            label="Profile note"
-            message="Visible to teammates who can manage this workspace."
-            optionalText="(Optional)"
-            placeholder="Add a short note"
-            rows={3}
-          />
-
-          <div className="flex flex-wrap items-center gap-[var(--bh-space-md-8)]">
-            <Button type="button">Create profile</Button>
-            <Button type="button" variant="outline">
-              Save draft
-            </Button>
-          </div>
-        </div>
-
-        <div className="grid min-w-0 content-start gap-[var(--bh-space-3xl-16)] rounded-[var(--bh-radius-md-6)] border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-raised)] p-[var(--bh-space-3xl-16)]">
-          <RadioGroup
-            defaultValue="team"
-            description="Choose who can discover this profile."
-            label="Account visibility"
-            name="profile-visibility"
-            orientation="vertical"
-          >
-            <RadioGroupItem
-              description="Everyone in the workspace can find it."
-              label="Team"
-              value="team"
-            />
-            <RadioGroupItem
-              description="Only admins and assigned groups can find it."
-              label="Restricted"
-              value="restricted"
-            />
-          </RadioGroup>
-
-          <CheckboxCard
-            checked
-            controlPosition="start"
-            description="Keep this sign-in trusted for the current browser."
-            label="Remember this device"
-          />
-        </div>
-      </form>
-    </div>
-  )
-}
-
-function getComponentPreviewSource(row: MatrixRow) {
-  return `/component-previews/${row.id}-variations.png`
 }
 
 function SummaryCard({
@@ -2355,6 +2173,10 @@ function StatusLegend() {
         <LegendRow
           label="Pattern"
           value="Mostly covered as examples, blocks, or patterns rather than a core primitive."
+        />
+        <LegendRow
+          label="Advanced"
+          value="Ships in a separate or paid add-on, such as Ant Design X or HeroUI Pro."
         />
         <LegendRow
           label="Later"
