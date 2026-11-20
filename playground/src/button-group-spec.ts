@@ -1,4 +1,4 @@
-export type ButtonGroupSize = "lg" | "md" | "sm"
+export type ButtonGroupSize = "sm" | "md" | "lg"
 export type ButtonGroupMode = "default" | "iconOnly"
 export type ButtonGroupDirection = "ltr" | "rtl"
 
@@ -16,15 +16,15 @@ export type ButtonGroupSizeSpec = {
 
 export const buttonGroupSizes: ButtonGroupSizeSpec[] = [
   {
-    id: "lg",
-    label: "LG",
-    height: 40,
-    itemWidth: 128,
-    rtlItemWidth: 124,
-    iconItemWidth: 40,
-    paddingX: 14,
-    iconPaddingX: 10,
-    gap: 4,
+    id: "sm",
+    label: "SM",
+    height: 32,
+    itemWidth: 112,
+    rtlItemWidth: 108,
+    iconItemWidth: 32,
+    paddingX: 8,
+    iconPaddingX: 6,
+    gap: 2,
   },
   {
     id: "md",
@@ -38,15 +38,15 @@ export const buttonGroupSizes: ButtonGroupSizeSpec[] = [
     gap: 4,
   },
   {
-    id: "sm",
-    label: "SM",
-    height: 32,
-    itemWidth: 112,
-    rtlItemWidth: 108,
-    iconItemWidth: 32,
-    paddingX: 8,
-    iconPaddingX: 6,
-    gap: 2,
+    id: "lg",
+    label: "LG",
+    height: 40,
+    itemWidth: 128,
+    rtlItemWidth: 124,
+    iconItemWidth: 40,
+    paddingX: 14,
+    iconPaddingX: 10,
+    gap: 4,
   },
 ]
 

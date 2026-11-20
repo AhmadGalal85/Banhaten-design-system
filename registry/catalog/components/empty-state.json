@@ -30,8 +30,8 @@
     }
   ],
   "sizes": [
-    "default",
-    "compact"
+    "compact",
+    "default"
   ],
   "alignments": [
     "center",

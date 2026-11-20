@@ -54,8 +54,8 @@
     "sizes": "md"
   },
   "sizes": [
-    "md",
-    "sm"
+    "sm",
+    "md"
   ],
   "features": [
     "72px bar with 24px inline padding, a 24px item gap, and a subtle bottom border",

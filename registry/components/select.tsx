@@ -44,10 +44,10 @@ const selectTrigger = cva(
     variants: {
       size: {
         // Same frame height as Input at each size (32 / 36 / 40); the padding centres the 20px value line.
+        sm: "min-h-[var(--bh-select-trigger-height-sm)] py-[var(--bh-select-trigger-padding-y-sm)]",
+        md: "min-h-[var(--bh-select-trigger-height-md)] py-[var(--bh-select-trigger-padding-y-md)]",
         lg:
           "min-h-[var(--bh-select-trigger-height-lg)] py-[var(--bh-select-trigger-padding-y-lg)]",
-        md: "min-h-[var(--bh-select-trigger-height-md)] py-[var(--bh-select-trigger-padding-y-md)]",
-        sm: "min-h-[var(--bh-select-trigger-height-sm)] py-[var(--bh-select-trigger-padding-y-sm)]",
       },
       variant: {
         default:

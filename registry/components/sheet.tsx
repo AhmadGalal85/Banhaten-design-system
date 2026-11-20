@@ -29,9 +29,9 @@ const sheetContentVariants = cva(
           "inset-x-0 top-0 max-h-[calc(100vh-var(--bh-space-8xl-48))] rounded-b-[var(--bh-radius-2xl-12)] shadow-[var(--elevation-component-default)] border-b border-[var(--bh-border-subtle)] data-[state=open]:slide-in-from-top data-[state=closed]:slide-out-to-top",
       },
       size: {
+        sm: "",
         default: "",
         lg: "",
-        sm: "",
       },
     },
     compoundVariants: [

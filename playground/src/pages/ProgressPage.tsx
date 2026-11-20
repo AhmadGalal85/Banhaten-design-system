@@ -18,7 +18,7 @@ const matrixCode = `const values = [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100]
 
 {(["ltr", "rtl"] as const).map((direction) => (
   <div key={direction} dir={direction}>
-    {(["lg", "sm"] as const).map((size) => (
+    {(["sm", "lg"] as const).map((size) => (
       <div key={size} className="grid gap-3">
         {values.map((value) => (
           <Progress

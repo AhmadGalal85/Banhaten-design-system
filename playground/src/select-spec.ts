@@ -1,4 +1,4 @@
-export type SelectSize = "lg" | "md" | "sm"
+export type SelectSize = "sm" | "md" | "lg"
 export type SelectVariant = "default" | "soft"
 export type SelectState = "default" | "filled" | "error" | "disabled"
 export type SelectDirection = "ltr" | "rtl"

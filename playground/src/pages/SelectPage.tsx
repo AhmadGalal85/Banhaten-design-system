@@ -473,7 +473,7 @@ function getSelectItemAddon(
 
 const triggerMatrixCode = `{["default", "soft"].map((variant) => (
   <div key={variant}>
-    {["md", "sm"].map((size) => (
+    {["sm", "md"].map((size) => (
       <div key={size} className="grid gap-3 md:grid-cols-2">
         {["default", "filled", "error", "disabled"].map((state) => (
           <Select

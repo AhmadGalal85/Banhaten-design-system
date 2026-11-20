@@ -121,7 +121,7 @@ export function ItemPage() {
         ],
         render: (selection) => (
           <Item
-            size={selection.size as "lg" | "md" | "sm"}
+            size={selection.size as "sm" | "md" | "lg"}
             variant={selection.variant as "default" | "muted" | "outline"}
           >
             {selection.media !== "none" && (

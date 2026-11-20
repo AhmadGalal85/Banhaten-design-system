@@ -9,8 +9,8 @@ export const inputOtpSizes: {
   id: InputOtpSize
   label: string
 }[] = [
-  { id: "md", label: "MD" },
   { id: "sm", label: "SM" },
+  { id: "md", label: "MD" },
 ]
 
 export const inputOtpVariants: {

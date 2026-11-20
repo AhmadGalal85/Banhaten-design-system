@@ -12,6 +12,7 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 
 - The `green` and `teal` themes are easier to tell apart. Green moved from emerald `#047857` to a true green `#07712C`, and Teal moved toward blue-green, from `#0F766E` to cyan `#0E7490`. Both still use white text. Their dark-mode fills now use the 700 stop, because the 600 stops fall below 4.5:1 with white text. If you matched these colors elsewhere in your app, update them.
 - The focus halo is 3px instead of 2px, still at 30% opacity on buttons and 40% on everything else. `--bh-focus-ring-width` is now 3px, and every focus ring that follows it grows with it: buttons, inputs, selects, textareas, checkboxes, radios, tags, toggles, badges, slider thumbs, tabs, text links and tab panels. `--elevation-component-focus-ring-sm`, used by checkboxes, link and close buttons and pagination, now follows `--bh-focus-ring-width` too; it used `--bh-border-width-strong`. The 1px focus line is unchanged. Breadcrumbs and underline tabs keep 6px of room for the ring (was 5px), and a tab panel's focus outline sits 4px inside its edge (was 3px). The Figma library matches: every Focus ring layer is a 3px stroke.
+- Size options are listed smallest first everywhere: type unions (`TabsSize`, Button Group sizes), the variant maps for Select, Native Select, Sheet and Alert Dialog, the component catalog and the docs. In the Figma library, every Size dropdown runs smallest first and every component set's default (its top-left variant) is `md` where it has one, matching the code.
 
 ### Fixed
 

@@ -53,8 +53,8 @@ const nativeSelectControlVariants = cva(
   {
     variants: {
       size: {
-        md: "min-h-[var(--bh-input-md-height)]",
         sm: "min-h-[var(--bh-input-sm-height)]",
+        md: "min-h-[var(--bh-input-md-height)]",
       },
       state: {
         default: "",

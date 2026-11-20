@@ -66,9 +66,9 @@
     "iconOnly"
   ],
   "sizes": [
-    "lg",
+    "sm",
     "md",
-    "sm"
+    "lg"
   ],
   "selectionTypes": [
     "single",

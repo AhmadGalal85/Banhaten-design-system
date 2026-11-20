@@ -9,8 +9,8 @@ export const autocompleteSizes: {
   label: string
   fieldHeight: number
 }[] = [
-  { id: "md", label: "MD", fieldHeight: 36 },
   { id: "sm", label: "SM", fieldHeight: 32 },
+  { id: "md", label: "MD", fieldHeight: 36 },
 ]
 
 export const autocompleteVariants: {

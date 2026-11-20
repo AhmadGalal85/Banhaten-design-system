@@ -54,7 +54,7 @@ return (
 )`
 
 const sizesCode = `<div className="grid w-full gap-6">
-  {(["lg", "md", "sm"] as const).map((size) => (
+  {(["sm", "md", "lg"] as const).map((size) => (
     <div key={size} className="grid gap-2">
       <p className="text-sm text-[var(--bh-content-subtle)]">{size}</p>
       <Tabs

@@ -1,4 +1,4 @@
-export type InputSize = "lg" | "md" | "sm"
+export type InputSize = "sm" | "md" | "lg"
 export type InputVariant = "default" | "soft"
 export type InputState = "default" | "filled" | "error" | "disabled"
 export type InputKind =
@@ -22,9 +22,9 @@ export const inputSizes: {
   fieldHeight: number
   rootHeight: number
 }[] = [
-  { id: "lg", label: "LG", fieldHeight: 40, rootHeight: 92 },
-  { id: "md", label: "MD", fieldHeight: 36, rootHeight: 88 },
   { id: "sm", label: "SM", fieldHeight: 32, rootHeight: 84 },
+  { id: "md", label: "MD", fieldHeight: 36, rootHeight: 88 },
+  { id: "lg", label: "LG", fieldHeight: 40, rootHeight: 92 },
 ]
 
 export const inputVariants: {

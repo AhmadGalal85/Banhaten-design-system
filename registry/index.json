@@ -1962,9 +1962,9 @@
         "iconOnly"
       ],
       "sizes": [
-        "lg",
+        "sm",
         "md",
-        "sm"
+        "lg"
       ],
       "selectionTypes": [
         "single",
@@ -6795,8 +6795,8 @@
         "sizes": "md"
       },
       "sizes": [
-        "md",
-        "sm"
+        "sm",
+        "md"
       ],
       "features": [
         "72px bar with 24px inline padding, a 24px item gap, and a subtle bottom border",
@@ -9068,8 +9068,8 @@
         "avatar"
       ],
       "sizes": [
-        "md",
-        "sm"
+        "sm",
+        "md"
       ],
       "recommendedFor": [
         "Showing where a page sits in a hierarchy of two or more levels and linking back up",
@@ -9176,8 +9176,8 @@
         "button"
       ],
       "sizes": [
-        "lg",
-        "sm"
+        "sm",
+        "lg"
       ],
       "states": [
         "default",
@@ -9639,8 +9639,8 @@
         }
       ],
       "sizes": [
-        "default",
-        "compact"
+        "compact",
+        "default"
       ],
       "alignments": [
         "center",
@@ -10309,9 +10309,9 @@
         "brand-pill"
       ],
       "sizes": [
-        "lg",
-        "md",
         "sm",
+        "md",
+        "lg",
         "comfortable"
       ],
       "recommendedFor": [

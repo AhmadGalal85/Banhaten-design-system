@@ -4,7 +4,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@/lib/utils"
 
-type ButtonGroupSize = "lg" | "md" | "sm"
+type ButtonGroupSize = "sm" | "md" | "lg"
 type ButtonGroupMode = "default" | "iconOnly"
 type ButtonGroupItemWidth = "fixed" | "content"
 type ControlDensity = "compact" | "default" | "comfortable"
@@ -36,9 +36,9 @@ const buttonGroupVariants = cva(
   {
     variants: {
       size: {
-        lg: "h-[var(--bh-button-group-lg-height)]",
-        md: "h-[var(--bh-button-group-md-height)]",
         sm: "h-[var(--bh-button-group-sm-height)]",
+        md: "h-[var(--bh-button-group-md-height)]",
+        lg: "h-[var(--bh-button-group-lg-height)]",
       },
     },
     defaultVariants: {
@@ -52,9 +52,9 @@ const buttonGroupItemVariants = cva(
   {
     variants: {
       size: {
-        lg: "h-[var(--bh-button-group-lg-height)] gap-[var(--bh-button-group-lg-gap)]",
-        md: "h-[var(--bh-button-group-md-height)] text-[length:var(--bh-text-button-sm-font-size)] leading-[var(--bh-text-button-sm-line-height)] tracking-[var(--bh-text-button-sm-letter-spacing)] gap-[var(--bh-button-group-md-gap)]",
         sm: "h-[var(--bh-button-group-sm-height)] text-[length:var(--bh-text-button-sm-font-size)] leading-[var(--bh-text-button-sm-line-height)] tracking-[var(--bh-text-button-sm-letter-spacing)] gap-[var(--bh-button-group-sm-gap)]",
+        md: "h-[var(--bh-button-group-md-height)] text-[length:var(--bh-text-button-sm-font-size)] leading-[var(--bh-text-button-sm-line-height)] tracking-[var(--bh-text-button-sm-letter-spacing)] gap-[var(--bh-button-group-md-gap)]",
+        lg: "h-[var(--bh-button-group-lg-height)] gap-[var(--bh-button-group-lg-gap)]",
       },
       mode: {
         default: "",
@@ -137,9 +137,9 @@ const buttonGroupLabelVariants = cva(
   {
     variants: {
       size: {
-        lg: "h-[var(--bh-button-group-lg-height)]",
-        md: "h-[var(--bh-button-group-md-height)]",
         sm: "h-[var(--bh-button-group-sm-height)]",
+        md: "h-[var(--bh-button-group-md-height)]",
+        lg: "h-[var(--bh-button-group-lg-height)]",
       },
       itemWidth: {
         fixed: "",

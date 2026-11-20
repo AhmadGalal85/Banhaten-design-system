@@ -45,9 +45,9 @@
     "brand-pill"
   ],
   "sizes": [
-    "lg",
-    "md",
     "sm",
+    "md",
+    "lg",
     "comfortable"
   ],
   "recommendedFor": [

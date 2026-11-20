@@ -11,8 +11,8 @@ export const progressSizes: {
   id: ProgressSize
   label: string
 }[] = [
-  { id: "lg", label: "Large", expectedHeight: "8px" },
   { id: "sm", label: "Small", expectedHeight: "4px" },
+  { id: "lg", label: "Large", expectedHeight: "8px" },
 ]
 
 export const progressLabelPositions: {
