@@ -123,31 +123,31 @@ outside stroke bound to the step's ring variable (`shadow/drop-ring-base`,
 ## Focus
 
 A focused control gets the same mark everywhere, in code and in the Figma
-library: a 1px solid line in the focus color, then a 2px halo of the same color
+library: a 1px solid line in the focus color, then a 3px halo of the same color
 outside it, a little transparent. Controls with a border turn that border into
 the 1px line. Filled controls, such as Primary and Danger buttons, toggles and
 the slider thumb, let their own edge stand in for the line and add the halo.
 
 | Control | 1px line | Halo | Token |
 | --- | --- | --- | --- |
-| Buttons (every style, including Danger and Soft Danger), icon buttons, button groups, checkbox cards | Brand line on Outline, Secondary, Soft and Ghost styles; red line on Soft Danger; the fill edge on Primary and Danger | 2px at 30% | `--elevation-button-focus` |
-| Inputs, selects, textareas, date pickers, credit card fields | The border turns the focus color | 2px at 40% | `--elevation-component-focus-stroke` |
-| Accordion and collapsible triggers, items, scroll areas, tables, timelines, heatmaps, resizable panels, chart block tiles | Just inside the edge | 2px at 40% | `--elevation-component-focus-stroke` |
-| Checkbox, radio | Focus line (checkbox), brand line (radio) | 2px at 40% | `--elevation-checkbox-focus`, `--elevation-radio-focus` |
-| Tags, toggles, social buttons, badges, slider thumbs, radio cards | Own border or fill edge | 2px at 40% | `--elevation-component-focus-ring` |
-| Link buttons, close buttons, pagination arrows | None, as in Figma | 2px at 40% | `--elevation-component-focus-ring-sm` |
-| Text links (breadcrumbs, page header crumbs, table links, AI triggers, citations) | 2px clear of the text | 2px at 40% | `--elevation-component-focus-outline` |
-| Tabs | Inside the tab (segment, pill) or around the label (underline) | 2px at 40% | `--elevation-component-focus-outline` |
-| Tab panels | 2px inside the edge | 2px at 40%, inside | `--elevation-component-focus-ring-inset` |
+| Buttons (every style, including Danger and Soft Danger), icon buttons, button groups, checkbox cards | Brand line on Outline, Secondary, Soft and Ghost styles; red line on Soft Danger; the fill edge on Primary and Danger | 3px at 30% | `--elevation-button-focus` |
+| Inputs, selects, textareas, date pickers, credit card fields | The border turns the focus color | 3px at 40% | `--elevation-component-focus-stroke` |
+| Accordion and collapsible triggers, items, scroll areas, tables, timelines, heatmaps, resizable panels, chart block tiles | Just inside the edge | 3px at 40% | `--elevation-component-focus-stroke` |
+| Checkbox, radio | Focus line (checkbox), brand line (radio) | 3px at 40% | `--elevation-checkbox-focus`, `--elevation-radio-focus` |
+| Tags, toggles, social buttons, badges, slider thumbs, radio cards | Own border or fill edge | 3px at 40% | `--elevation-component-focus-ring` |
+| Link buttons, close buttons, pagination arrows | None, as in Figma | 3px at 40% | `--elevation-component-focus-ring-sm` |
+| Text links (breadcrumbs, page header crumbs, table links, AI triggers, citations) | 2px clear of the text | 3px at 40% | `--elevation-component-focus-outline` |
+| Tabs | Inside the tab (segment, pill) or around the label (underline) | 3px at 40% | `--elevation-component-focus-outline` |
+| Tab panels | 2px inside the edge | 3px at 40%, inside | `--elevation-component-focus-ring-inset` |
 | Sidebar items | Solid 2px focus line, as in Figma | None | `--elevation-sidebar-item-focus` |
 
 Rules:
 
-- The halo is always `--bh-focus-ring-width` (2px). Don't hard-code a wider
+- The halo is always `--bh-focus-ring-width` (3px). Don't hard-code a wider
   ring; change the token if the system ever needs one.
 - Draw focus with these shadow tokens, not `outline`. A 2px outline with a gap
   is not the system ring.
-- A ring outside an item in a scrolling row gets clipped. Keep 5px of room at
+- A ring outside an item in a scrolling row gets clipped. Keep 6px of room at
   the row's ends (breadcrumbs, underline tabs) or draw the ring inside the item
   (segment and pill tabs).
 - Nothing sits between the line and the halo. A control with a real CSS border
@@ -167,6 +167,6 @@ Rules:
   `focus-within`, so the halo follows the caret.
 
 In Figma, the 1px line is the control's own inside stroke, and the halo is a
-separate layer named "Focus ring" in each Focused variant: a 2px outside stroke
+separate layer named "Focus ring" in each Focused variant: a 3px outside stroke
 bound to `border/focus`, with the layer opacity set to 30% on buttons and 40%
 elsewhere.

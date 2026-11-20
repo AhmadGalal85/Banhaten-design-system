@@ -338,7 +338,7 @@
   --elevation-component-focus-ring: 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 40%, transparent);
   --elevation-component-focus-ring-inset: inset 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 40%, transparent);
   --elevation-component-focus-ring-md: 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 40%, transparent);
-  --elevation-component-focus-ring-sm: 0px 0px 0px var(--bh-border-width-strong) color-mix(in srgb, var(--bh-border-focus) 40%, transparent);
+  --elevation-component-focus-ring-sm: 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 40%, transparent);
   --elevation-component-focus-stroke: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-border-focus), 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 40%, transparent);
   --elevation-date-month-year-list: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-border-subtle);
   --elevation-date-surface: var(--elevation-04);
@@ -727,7 +727,7 @@
   --bh-file-upload-root-max-width: 500px;
   --bh-file-upload-spin-duration: 1s;
   --bh-focus-ring-offset: var(--bh-space-xxs-2);
-  --bh-focus-ring-width: var(--bh-space-xxs-2);
+  --bh-focus-ring-width: 3px;
   --bh-font-family: var(--bh-font-family-english), var(--bh-font-family-arabic), var(--bh-font-family-fallback);
   --bh-font-family-arabic: "Noto Sans Arabic";
   --bh-font-family-english: Inter;

@@ -4,6 +4,10 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 
 ## Unreleased
 
+### Changed
+
+- The focus halo is 3px instead of 2px, still at 30% opacity on buttons and 40% on everything else. `--bh-focus-ring-width` is now 3px, and every focus ring that follows it grows with it: buttons, inputs, selects, textareas, checkboxes, radios, tags, toggles, badges, slider thumbs, tabs, text links and tab panels. `--elevation-component-focus-ring-sm`, used by checkboxes, link and close buttons and pagination, now follows `--bh-focus-ring-width` too; it used `--bh-border-width-strong`. The 1px focus line is unchanged. Breadcrumbs and underline tabs keep 6px of room for the ring (was 5px), and a tab panel's focus outline sits 4px inside its edge (was 3px). The Figma library matches: every Focus ring layer is a 3px stroke.
+
 ### Fixed
 
 - Danger buttons now get darker when pressed. `--bh-interactive-danger-pressed` used the same red as the default state (red/500 in light, red/600 in dark), so pressing a Danger button looked the same as not pressing it. It is now red/700 in light and red/800 in dark, one step past hover, like the brand pressed color.

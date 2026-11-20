@@ -111,13 +111,13 @@ export const shadowSpecs = [
   {
     token: "--elevation-button-focus",
     layers: 1,
-    usage: "Figma focus ring: 2px outside brand ring at 30% opacity, on every button style including danger.",
+    usage: "Focus ring: 3px outside brand ring at 30% opacity, on every button style including danger.",
   },
   {
     token: "--elevation-button-secondary-focus",
     layers: 4,
     usage:
-      "Focused secondary buttons: secondary surface stack plus the 2px Figma focus ring.",
+      "Focused secondary buttons: secondary surface stack plus the 3px focus ring.",
   },
   {
     token: "--elevation-button-danger-focus",

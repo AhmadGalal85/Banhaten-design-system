@@ -30,7 +30,7 @@
     },
     "--elevation-component-focus-ring-sm": {
       "type": "shadow",
-      "value": "0px 0px 0px var(--bh-border-width-strong) color-mix(in srgb, var(--bh-border-focus) 40%, transparent)"
+      "value": "0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 40%, transparent)"
     },
     "--elevation-component-focus-outline": {
       "type": "shadow",
