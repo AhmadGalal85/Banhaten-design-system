@@ -260,6 +260,7 @@ function AlertActions({
           className="h-auto min-h-[var(--bh-space-5xl-24)] shrink-0 gap-[var(--bh-space-xxs-2)] border-0 p-0 text-start text-[length:var(--bh-text-body-sm-underline-font-size)] font-[var(--bh-text-body-sm-underline-font-weight)] leading-[var(--bh-text-body-sm-underline-line-height)] tracking-[var(--bh-text-body-sm-underline-letter-spacing)] text-[var(--bh-content-default)] underline [text-underline-position:from-font]"
           key={index}
           onClick={action.onClick}
+          size="lg"
           type="button"
           variant="ghost"
         >

@@ -53,7 +53,7 @@
     },
     "density": {
       "type": "\"compact\" | \"default\" | \"comfortable\"",
-      "default": "comfortable",
+      "default": "default",
       "description": "Preferred cross-component sizing contract. Maps to sm (32px), md (36px) or lg (40px), keeping icon-only buttons square."
     },
     "shape": {
@@ -82,9 +82,9 @@
     }
   },
   "defaults": {
-    "densities": "comfortable",
+    "densities": "default",
     "variants": "default",
-    "sizes": "default"
+    "sizes": "md"
   },
   "densities": [
     "compact",

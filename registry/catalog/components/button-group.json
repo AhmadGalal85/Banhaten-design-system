@@ -40,8 +40,8 @@
   "props": {
     "density": {
       "type": "\"compact\" | \"default\" | \"comfortable\"",
-      "default": "comfortable",
-      "description": "Preferred cross-component sizing contract. Maps to legacy xs, sm, or md group sizes."
+      "default": "default",
+      "description": "Preferred cross-component sizing contract. Maps to sm (32px), md (36px) or lg (40px)."
     },
     "itemWidth": {
       "type": "\"fixed\" | \"content\"",
@@ -50,9 +50,9 @@
     }
   },
   "defaults": {
-    "densities": "comfortable",
+    "densities": "default",
     "modes": "default",
-    "sizes": "lg",
+    "sizes": "md",
     "selectionTypes": "single",
     "widths": "content"
   },

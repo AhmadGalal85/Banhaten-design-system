@@ -87,12 +87,12 @@ export function Slideout({
         {footer && hasFooterActions && (
           <footer className="ds-slideout__footer">
             {primaryActionLabel && (
-              <Button className="ds-slideout__button ds-slideout__button--primary" type="button" onClick={onPrimaryAction}>
+              <Button className="ds-slideout__button ds-slideout__button--primary" size="lg" type="button" onClick={onPrimaryAction}>
                 {primaryActionLabel}
               </Button>
             )}
             {secondaryAction && secondaryActionLabel && (
-              <Button className="ds-slideout__button ds-slideout__button--secondary" type="button" variant="soft" onClick={onSecondaryAction}>
+              <Button className="ds-slideout__button ds-slideout__button--secondary" size="lg" type="button" variant="soft" onClick={onSecondaryAction}>
                 {secondaryActionLabel}
               </Button>
             )}

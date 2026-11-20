@@ -19,7 +19,7 @@ type ButtonGroupContextValue = {
 
 const buttonGroupContext = React.createContext<ButtonGroupContextValue>({
   itemWidth: "content",
-  size: "lg",
+  size: "md",
   mode: "default",
 })
 
@@ -42,7 +42,7 @@ const buttonGroupVariants = cva(
       },
     },
     defaultVariants: {
-      size: "lg",
+      size: "md",
     },
   }
 )
@@ -125,7 +125,7 @@ const buttonGroupItemVariants = cva(
       },
     ],
     defaultVariants: {
-      size: "lg",
+      size: "md",
       mode: "default",
       itemWidth: "content",
     },
@@ -384,7 +384,7 @@ function resolveButtonGroupSize(
   if (density === "compact") return "sm"
   if (density === "default") return "md"
   if (density === "comfortable") return "lg"
-  return size ?? "lg"
+  return size ?? "md"
 }
 
 type ToggleGroupProps = Omit<ButtonGroupProps, "onChange"> & {

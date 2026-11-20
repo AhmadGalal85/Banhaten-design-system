@@ -146,7 +146,7 @@ export function FileUpload({
               <p className="ds-file-upload__title">{title ?? resolvedPrompt}</p>
               {resolvedHelperText && <span className="ds-file-upload__helper">{resolvedHelperText}</span>}
             </div>
-            <Button className="ds-file-upload__button" disabled={disabled} onClick={browse} type="button">
+            <Button className="ds-file-upload__button" disabled={disabled} onClick={browse} size="lg" type="button">
               {resolvedBrowseLabel}
             </Button>
           </>

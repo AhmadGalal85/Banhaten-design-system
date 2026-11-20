@@ -108,10 +108,12 @@ describe("Button variant contract", () => {
 
   it("keeps the box-sized link by default and opts into the Figma Link Button with inline", () => {
     const boxLink = runtimeButtonVariants({ variant: "link" })
-    expect(boxLink).toContain("h-[var(--bh-button-lg-height)]")
+    expect(boxLink).toContain("h-[var(--bh-button-md-height)]")
     expect(boxLink).not.toContain("--bh-button-link-md-height")
 
-    const inlineLink = runtimeButtonVariants({ variant: "link", inline: true })
+    // <Button variant="link" inline> resolves an unset size to "default" so it stays 24px.
+    expect(buttonSource).toContain('(isLink && inline ? "default" : undefined)')
+    const inlineLink = runtimeButtonVariants({ variant: "link", inline: true, size: "default" })
     expect(inlineLink).toContain("h-[var(--bh-button-link-md-height)]")
     expect(inlineLink).toContain("gap-[var(--bh-button-link-gap)]")
     expect(inlineLink).toContain("hover:underline")

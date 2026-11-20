@@ -166,7 +166,7 @@ const statesCode = `// Hover, pressed and focused are forced through data-force-
 const variantMatrixCode = `<div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
   {buttonVariants.map((variant) => (
     <div key={variant.id} className="rounded-lg border border-border bg-background p-4">
-      <Button data-size="default" data-variant={variant.id} variant={variant.id}>
+      <Button data-size="md" data-variant={variant.id} variant={variant.id}>
         {variant.label}
       </Button>
       <div dir="rtl" className="mt-4">
@@ -216,7 +216,7 @@ export function ButtonPage({
       tokens={tokens}
       base={{
         children: (
-          <Button data-audit-button data-variant="default" data-size="default">
+          <Button data-audit-button data-variant="default" data-size="md">
             Save changes
           </Button>
         ),
@@ -297,7 +297,7 @@ const buttonAlternatives: DocAlternative[] = [
             key={variant.id}
             data-audit-button
             data-variant={variant.id}
-            data-size="default"
+            data-size="md"
             variant={variant.id}
           >
             {variant.label}
@@ -318,7 +318,7 @@ const buttonAlternatives: DocAlternative[] = [
         <Button data-audit-button data-variant="default" data-size="md" size="md">
           Medium
         </Button>
-        <Button data-audit-button data-variant="default" data-size="default">
+        <Button data-audit-button data-variant="default" data-size="md">
           Large
         </Button>
         <Button data-audit-button data-variant="default" data-size="xl" size="xl">
@@ -336,14 +336,14 @@ const buttonAlternatives: DocAlternative[] = [
     code: withIconCode,
     children: (
       <div className="flex flex-wrap items-center gap-3">
-        <Button data-audit-button data-variant="default" data-size="default">
+        <Button data-audit-button data-variant="default" data-size="md">
           <PlusIcon data-icon="inline-start" />
           New request
         </Button>
         <Button
           data-audit-button
           data-variant="outline"
-          data-size="default"
+          data-size="md"
           variant="outline"
         >
           Continue
@@ -379,7 +379,7 @@ const buttonAlternatives: DocAlternative[] = [
     code: pillCode,
     children: (
       <div className="flex flex-wrap items-center gap-3">
-        <Button data-audit-button data-variant="default" data-size="default" shape="pill">
+        <Button data-audit-button data-variant="default" data-size="md" shape="pill">
           Follow
         </Button>
         <Button
@@ -404,7 +404,7 @@ const buttonAlternatives: DocAlternative[] = [
         data-audit-button
         aria-busy="true"
         data-variant="default"
-        data-size="default"
+        data-size="md"
         disabled
       >
         <Spinner data-icon="inline-start" />
@@ -418,13 +418,13 @@ const buttonAlternatives: DocAlternative[] = [
     code: disabledCode,
     children: (
       <div className="flex flex-wrap items-center gap-4">
-        <Button data-audit-button data-variant="default" data-size="default" disabled>
+        <Button data-audit-button data-variant="default" data-size="md" disabled>
           Pay EGP 250
         </Button>
         <Button
           data-audit-button
           data-variant="outline"
-          data-size="default"
+          data-size="md"
           disabled
           variant="outline"
         >
@@ -445,7 +445,7 @@ const buttonAlternatives: DocAlternative[] = [
         data-audit-button
         aria-invalid
         data-variant="outline"
-        data-size="default"
+        data-size="md"
         variant="outline"
       >
         Retry payment
@@ -566,13 +566,13 @@ const buttonAlternatives: DocAlternative[] = [
     code: rtlCode,
     children: (
       <div dir="rtl" className="flex flex-wrap items-center gap-3">
-        <Button data-audit-button data-variant="default" data-size="default">
+        <Button data-audit-button data-variant="default" data-size="md">
           إرسال
         </Button>
         <Button
           data-audit-button
           data-variant="secondary"
-          data-size="default"
+          data-size="md"
           variant="secondary"
         >
           حفظ
@@ -580,7 +580,7 @@ const buttonAlternatives: DocAlternative[] = [
         <Button
           data-audit-button
           data-variant="outline"
-          data-size="default"
+          data-size="md"
           variant="outline"
         >
           متابعة
@@ -589,7 +589,7 @@ const buttonAlternatives: DocAlternative[] = [
         <Button
           data-audit-button
           data-variant="ghost-primary"
-          data-size="default"
+          data-size="md"
           variant="ghost-primary"
         >
           رابط
@@ -597,7 +597,7 @@ const buttonAlternatives: DocAlternative[] = [
         <Button
           data-audit-button
           data-variant="danger"
-          data-size="default"
+          data-size="md"
           variant="danger"
         >
           <Trash2Icon data-icon="inline-start" />
@@ -606,7 +606,7 @@ const buttonAlternatives: DocAlternative[] = [
         <Button
           data-audit-button
           data-variant="soft-danger"
-          data-size="default"
+          data-size="md"
           variant="soft-danger"
         >
           حذف هادئ
@@ -615,7 +615,7 @@ const buttonAlternatives: DocAlternative[] = [
           data-audit-button
           aria-busy="true"
           data-variant="default"
-          data-size="default"
+          data-size="md"
           disabled
         >
           <Spinner data-icon="inline-start" />
@@ -692,7 +692,7 @@ function VariantPreview({ variant }: { variant: ButtonVariant }) {
         <Button
           data-audit-button
           data-variant={variant.id}
-          data-size="default"
+          data-size="md"
           variant={variant.id}
         >
           {variant.label}

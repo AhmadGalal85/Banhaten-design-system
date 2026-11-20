@@ -70,7 +70,7 @@ const TabsList = React.forwardRef<
     className,
     dir,
     fullWidth = false,
-    size = "lg",
+    size = "md",
     variant = "underline",
     ...props
   },
@@ -145,7 +145,7 @@ function Tabs({
   onActiveIndexChange,
   onValueChange,
   rootClassName,
-  size = "lg",
+  size = "md",
   value,
   variant = "underline",
   ...props

@@ -39,7 +39,7 @@ const buttonVariants = cva(
         "soft-destructive": softDangerButtonVariant,
         link: "bg-[var(--bh-interactive-ghost-default)] text-[var(--bh-content-link)] hover:bg-[var(--bh-interactive-ghost-hover)] active:bg-[var(--bh-interactive-ghost-pressed)] focus-visible:border-[var(--bh-border-brand-strong)] focus-visible:shadow-[var(--elevation-component-focus-ring-sm)] disabled:text-[var(--bh-content-disabled)]",
       },
-      /** One height scale across controls: xs 28, sm 32, md 36, lg 40, xl 48, 2xl 52. `default` and `icon` are the 40px lg size. */
+      /** One height scale across controls: xs 28, sm 32, md 36, lg 40, xl 48, 2xl 52. md is the default. `default` and `icon` are kept as 40px lg aliases. */
       size: {
         sm: "h-[var(--bh-button-sm-height)] text-[length:var(--bh-text-button-sm-font-size)] leading-[var(--bh-text-button-sm-line-height)] tracking-[var(--bh-text-button-sm-letter-spacing)] gap-[var(--bh-button-gap-sm)] px-[var(--bh-button-sm-padding-x)] py-[var(--bh-button-md-padding-y)] has-[>svg]:px-[var(--bh-button-sm-padding-x)]",
         md: "h-[var(--bh-button-md-height)] text-[length:var(--bh-text-button-sm-font-size)] leading-[var(--bh-text-button-sm-line-height)] tracking-[var(--bh-text-button-sm-letter-spacing)] gap-[var(--bh-button-gap)] px-[var(--bh-button-md-padding-x)] py-[var(--bh-button-md-padding-y)] has-[>svg]:px-[var(--bh-button-md-padding-x)]",
@@ -153,7 +153,7 @@ const buttonVariants = cva(
     ],
     defaultVariants: {
       variant: "default",
-      size: "default",
+      size: "md",
       shape: "default",
       inline: false,
       linkStyle: "primary",
@@ -186,8 +186,10 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function Button(
   ...props
 }, ref) {
   const Comp = asChild ? Slot : "button"
-  const resolvedSize = resolveButtonSize(density, size)
   const isLink = variant === "link"
+  // Inline links keep their 24px text height (Figma Link Button md) when no size is given.
+  const resolvedSize =
+    resolveButtonSize(density, size) ?? (isLink && inline ? "default" : undefined)
 
   return (
     <Comp
