@@ -168,7 +168,11 @@ This component relies on `@radix-ui/react-slider` for its base accessibility beh
 <!-- recent-changes:start -->
 ## Recent changes
 
-Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
+Generated from CHANGELOG.md by `npm run changes:build`. Showing the latest 6 of 7; the [changelog](../../../CHANGELOG.md) has the rest.
+
+### Next release
+
+- **Fixed:** Slider thumbs draw their white ring again, so the thumb is a white disc with a colored center as in Figma (8px ring at the default size, 6px at `sm`, 9px at `lg`). The class read the ring width as a color, so the border was 0px and every thumb showed as a solid colored dot. This dated from 0.1.0.
 
 ### 0.13.0 (2026-11-19)
 
@@ -183,7 +187,6 @@ Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../..
 ### 0.11.0 (2026-11-12)
 
 - **Added:** `SteppedSlider` picks one of a fixed set of steps, such as an effort level, matching the Stepped slider set in Figma. It draws a 248px, 24px-tall track with a mark for each step and a white notch thumb, and accepts optional `startLabel` and `endLabel` text. `markerStep` draws one mark as a dash for a default or recommended step, and `showGrip` adds a dot to the thumb. Values run from 1 to `steps`.
-- **Added:** `Scrubber` adjusts one value in place, such as brightness, matching the Scrubber set in Figma. The label and value sit inside a 32px (`md`) or 28px (`sm`) bar, the fill grows from the start, and a thin handle marks the value. It has `neutral` and `brand` tones, Figma's hover and pressed states, `formatValue` for the value text, and `showValue` and `showHandle` to hide either.
 <!-- recent-changes:end -->
 
 <!-- registry-contract:start -->

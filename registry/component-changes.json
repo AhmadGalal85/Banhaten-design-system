@@ -1092,6 +1092,13 @@
     ],
     "slider": [
       {
+        "version": "unreleased",
+        "date": null,
+        "type": "Fixed",
+        "text": "Slider thumbs draw their white ring again, so the thumb is a white disc with a colored center as in Figma (8px ring at the default size, 6px at `sm`, 9px at `lg`). The class read the ring width as a color, so the border was 0px and every thumb showed as a solid colored dot. This dated from 0.1.0.",
+        "details": []
+      },
+      {
         "version": "0.13.0",
         "date": "2026-11-19",
         "type": "Removed",

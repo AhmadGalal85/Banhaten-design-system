@@ -7,6 +7,7 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 ### Fixed
 
 - Danger buttons now get darker when pressed. `--bh-interactive-danger-pressed` used the same red as the default state (red/500 in light, red/600 in dark), so pressing a Danger button looked the same as not pressing it. It is now red/700 in light and red/800 in dark, one step past hover, like the brand pressed color.
+- Slider thumbs draw their white ring again, so the thumb is a white disc with a colored center as in Figma (8px ring at the default size, 6px at `sm`, 9px at `lg`). The class read the ring width as a color, so the border was 0px and every thumb showed as a solid colored dot. This dated from 0.1.0.
 
 ## 0.13.1 - 2026-11-19
 
