@@ -4,8 +4,13 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 
 ## Unreleased
 
+### Added
+
+- Three new brand themes, for ten in all: `yellow`, `pink` and `olive`. Set them like the others with `data-theme="yellow"`, `"pink"` or `"olive"`. Yellow is a warm golden yellow (`#F7C407` buttons with dark text, like Orange), Pink is `#D10A60` with white text, and Olive is `#4E6503` with white text in light mode and a lighter `#7CA203` with dark text in dark mode. Each passes the same contrast audit as the other themes in light and dark mode. The Figma library Theme collection has all ten as modes.
+
 ### Changed
 
+- The `green` and `teal` themes are easier to tell apart. Green moved from emerald `#047857` to a true green `#07712C`, and Teal moved toward blue-green, from `#0F766E` to cyan `#0E7490`. Both still use white text. Their dark-mode fills now use the 700 stop, because the 600 stops fall below 4.5:1 with white text. If you matched these colors elsewhere in your app, update them.
 - The focus halo is 3px instead of 2px, still at 30% opacity on buttons and 40% on everything else. `--bh-focus-ring-width` is now 3px, and every focus ring that follows it grows with it: buttons, inputs, selects, textareas, checkboxes, radios, tags, toggles, badges, slider thumbs, tabs, text links and tab panels. `--elevation-component-focus-ring-sm`, used by checkboxes, link and close buttons and pagination, now follows `--bh-focus-ring-width` too; it used `--bh-border-width-strong`. The 1px focus line is unchanged. Breadcrumbs and underline tabs keep 6px of room for the ring (was 5px), and a tab panel's focus outline sits 4px inside its edge (was 3px). The Figma library matches: every Focus ring layer is a 3px stroke.
 
 ### Fixed

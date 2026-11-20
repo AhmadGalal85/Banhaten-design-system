@@ -8,6 +8,9 @@
 [data-theme="green"],
 [data-theme="purple"],
 [data-theme="teal"],
+[data-theme="yellow"],
+[data-theme="pink"],
+[data-theme="olive"],
 .dark,
 .dark[data-theme="blue"],
 .dark [data-theme="blue"],
@@ -22,7 +25,13 @@
 .dark[data-theme="purple"],
 .dark [data-theme="purple"],
 .dark[data-theme="teal"],
-.dark [data-theme="teal"] {
+.dark [data-theme="teal"],
+.dark[data-theme="yellow"],
+.dark [data-theme="yellow"],
+.dark[data-theme="pink"],
+.dark [data-theme="pink"],
+.dark[data-theme="olive"],
+.dark [data-theme="olive"] {
   --accent: var(--bh-interactive-ghost-hover);
   --accent-foreground: var(--bh-content-default);
   --accent-hover: var(--bh-interactive-ghost-pressed);
@@ -1379,7 +1388,10 @@
 [data-theme="orange"],
 [data-theme="green"],
 [data-theme="purple"],
-[data-theme="teal"] {
+[data-theme="teal"],
+[data-theme="yellow"],
+[data-theme="pink"],
+[data-theme="olive"] {
   --bh-alpha-alpha-transparent: rgb(255 255 255 / 0);
   --bh-alpha-alpha-transparent-to-100: rgb(255 255 255 / 0);
   --bh-alpha-alpha-transparent-to-500: rgb(255 255 255 / 0);
@@ -1642,7 +1654,9 @@
 [data-theme="brown"],
 [data-theme="green"],
 [data-theme="purple"],
-[data-theme="teal"] {
+[data-theme="teal"],
+[data-theme="pink"],
+[data-theme="olive"] {
   --bh-colors-brand-color-on-brand-light: var(--bh-base-white);
 }
 
@@ -1777,7 +1791,8 @@
 [data-theme="brown"],
 [data-theme="green"],
 [data-theme="purple"],
-[data-theme="teal"] {
+[data-theme="teal"],
+[data-theme="pink"] {
   --bh-colors-brand-color-on-brand-dark: var(--bh-base-white);
 }
 
@@ -1868,8 +1883,6 @@
   --bh-colors-brand-checkbox-bg-default-dark: var(--bh-orange-400);
   --bh-colors-brand-checkbox-bg-hover: var(--bh-orange-900);
   --bh-colors-brand-checkbox-bg-hover-dark: var(--bh-orange-300);
-  --bh-colors-brand-color-on-brand-dark: var(--bh-slate-dark-50);
-  --bh-colors-brand-color-on-brand-light: var(--bh-slate-950);
   --bh-colors-brand-content-dark: var(--bh-orange-400);
   --bh-colors-brand-content-light: var(--bh-orange-800);
   --bh-colors-brand-content-strong-dark: var(--bh-orange-300);
@@ -1915,7 +1928,14 @@
 }
 
 [data-theme="orange"],
-[data-theme="teal"] {
+[data-theme="yellow"] {
+  --bh-colors-brand-color-on-brand-dark: var(--bh-slate-dark-50);
+  --bh-colors-brand-color-on-brand-light: var(--bh-slate-950);
+}
+
+[data-theme="orange"],
+[data-theme="teal"],
+[data-theme="yellow"] {
   --bh-colors-neutral-100: var(--bh-slate-100);
   --bh-colors-neutral-200: var(--bh-slate-200);
   --bh-colors-neutral-300: var(--bh-slate-300);
@@ -1987,46 +2007,55 @@
 }
 
 [data-theme="green"] {
-  --bh-colors-brand-border-border-strong: var(--bh-emerald-700);
-  --bh-colors-brand-border-border-strong-dark: var(--bh-derived-green-600-dark-reviewed);
-  --bh-colors-brand-border-border-subtle: var(--bh-emerald-300);
-  --bh-colors-brand-border-border-subtle-dark: var(--bh-emerald-900);
-  --bh-colors-brand-checkbox-bg-default: var(--bh-emerald-700);
-  --bh-colors-brand-checkbox-bg-default-dark: var(--bh-derived-green-600-dark-reviewed);
-  --bh-colors-brand-checkbox-bg-hover: var(--bh-emerald-800);
-  --bh-colors-brand-checkbox-bg-hover-dark: var(--bh-emerald-800);
-  --bh-colors-brand-content-dark: var(--bh-emerald-500);
-  --bh-colors-brand-content-light: var(--bh-emerald-700);
-  --bh-colors-brand-content-strong-dark: var(--bh-emerald-400);
-  --bh-colors-brand-content-strong-light: var(--bh-emerald-800);
-  --bh-colors-brand-focused-dark: var(--bh-emerald-400);
-  --bh-colors-brand-focused-light: var(--bh-emerald-600);
-  --bh-colors-brand-indicator: var(--bh-emerald-600);
-  --bh-colors-brand-indicator-dark: var(--bh-emerald-500);
-  --bh-colors-brand-interactive-default: var(--bh-emerald-700);
-  --bh-colors-brand-interactive-default-dark: var(--bh-derived-green-600-dark-reviewed);
-  --bh-colors-brand-interactive-hover: var(--bh-emerald-800);
-  --bh-colors-brand-interactive-hover-dark: var(--bh-emerald-800);
-  --bh-colors-brand-interactive-pressed: var(--bh-emerald-900);
-  --bh-colors-brand-interactive-pressed-dark: var(--bh-derived-green-600-dark-reviewed);
-  --bh-colors-brand-link-dark: var(--bh-emerald-500);
-  --bh-colors-brand-link-hover-dark: var(--bh-emerald-400);
-  --bh-colors-brand-link-hover-light: var(--bh-emerald-800);
-  --bh-colors-brand-link-light: var(--bh-emerald-700);
-  --bh-colors-brand-radiobutton-bg-default: var(--bh-emerald-700);
-  --bh-colors-brand-radiobutton-bg-default-dark: var(--bh-derived-green-600-dark-reviewed);
-  --bh-colors-brand-radiobutton-bg-hover: var(--bh-emerald-800);
-  --bh-colors-brand-radiobutton-bg-hover-dark: var(--bh-emerald-800);
-  --bh-colors-brand-surface-base: var(--bh-emerald-700);
-  --bh-colors-brand-surface-base-dark: var(--bh-derived-green-600-dark-reviewed);
-  --bh-colors-brand-surface-bold-dark: var(--bh-emerald-700);
-  --bh-colors-brand-surface-bold-light: var(--bh-emerald-800);
-  --bh-colors-brand-surface-soft-dark: var(--bh-emerald-900);
-  --bh-colors-brand-surface-soft-light: var(--bh-emerald-100);
-  --bh-colors-brand-surface-strong-dark: var(--bh-emerald-900);
-  --bh-colors-brand-surface-strong-light: var(--bh-emerald-900);
-  --bh-colors-brand-surface-subtle-dark: var(--bh-emerald-alpha10);
-  --bh-colors-brand-surface-subtle-light: var(--bh-emerald-50);
+  --bh-colors-brand-border-border-strong: var(--bh-green-700);
+  --bh-colors-brand-border-border-strong-dark: var(--bh-green-700);
+  --bh-colors-brand-border-border-subtle: var(--bh-green-300);
+  --bh-colors-brand-border-border-subtle-dark: var(--bh-green-900);
+  --bh-colors-brand-checkbox-bg-default: var(--bh-green-700);
+  --bh-colors-brand-checkbox-bg-default-dark: var(--bh-green-700);
+  --bh-colors-brand-checkbox-bg-hover: var(--bh-green-800);
+  --bh-colors-brand-checkbox-bg-hover-dark: var(--bh-green-800);
+  --bh-colors-brand-content-dark: var(--bh-green-500);
+  --bh-colors-brand-content-light: var(--bh-green-700);
+  --bh-colors-brand-content-strong-dark: var(--bh-green-400);
+  --bh-colors-brand-content-strong-light: var(--bh-green-800);
+  --bh-colors-brand-focused-dark: var(--bh-green-400);
+  --bh-colors-brand-focused-light: var(--bh-green-600);
+  --bh-colors-brand-indicator: var(--bh-green-600);
+  --bh-colors-brand-indicator-dark: var(--bh-green-500);
+  --bh-colors-brand-interactive-default: var(--bh-green-700);
+  --bh-colors-brand-interactive-default-dark: var(--bh-green-700);
+  --bh-colors-brand-interactive-hover: var(--bh-green-800);
+  --bh-colors-brand-interactive-hover-dark: var(--bh-green-800);
+  --bh-colors-brand-interactive-pressed: var(--bh-green-900);
+  --bh-colors-brand-interactive-pressed-dark: var(--bh-green-700);
+  --bh-colors-brand-link-dark: var(--bh-green-500);
+  --bh-colors-brand-link-hover-dark: var(--bh-green-400);
+  --bh-colors-brand-link-hover-light: var(--bh-green-800);
+  --bh-colors-brand-link-light: var(--bh-green-700);
+  --bh-colors-brand-radiobutton-bg-default: var(--bh-green-700);
+  --bh-colors-brand-radiobutton-bg-default-dark: var(--bh-green-700);
+  --bh-colors-brand-radiobutton-bg-hover: var(--bh-green-800);
+  --bh-colors-brand-radiobutton-bg-hover-dark: var(--bh-green-800);
+  --bh-colors-brand-surface-base: var(--bh-green-700);
+  --bh-colors-brand-surface-base-dark: var(--bh-green-700);
+  --bh-colors-brand-surface-bold-dark: var(--bh-green-800);
+  --bh-colors-brand-surface-bold-light: var(--bh-green-800);
+  --bh-colors-brand-surface-soft-dark: var(--bh-green-900);
+  --bh-colors-brand-surface-soft-light: var(--bh-green-100);
+  --bh-colors-brand-surface-strong-dark: var(--bh-green-900);
+  --bh-colors-brand-surface-strong-light: var(--bh-green-900);
+  --bh-colors-brand-surface-subtle-dark: var(--bh-green-alpha10);
+  --bh-colors-brand-surface-subtle-light: var(--bh-green-50);
+  --bh-green-300: #51E585;
+  --bh-green-400: #2CC863;
+  --bh-green-800: #075622;
+  --bh-green-900: #043F18;
+  --bh-green-alpha10: rgb(11 174 69 / 0.1);
+}
+
+[data-theme="green"],
+[data-theme="olive"] {
   --bh-colors-neutral-100: var(--bh-sage-100);
   --bh-colors-neutral-200: var(--bh-sage-200);
   --bh-colors-neutral-300: var(--bh-sage-300);
@@ -2061,17 +2090,6 @@
   --bh-colors-neutral-dark-800: var(--bh-sage-dark-800);
   --bh-colors-neutral-dark-900: var(--bh-sage-dark-900);
   --bh-colors-neutral-dark-950: var(--bh-sage-dark-950);
-  --bh-derived-green-600-dark-reviewed: #0C8561;
-  --bh-emerald-100: #D1FAE5;
-  --bh-emerald-300: #6EE7B7;
-  --bh-emerald-400: #34D399;
-  --bh-emerald-50: #ECFDF5;
-  --bh-emerald-500: #10B981;
-  --bh-emerald-600: #0E9F6E;
-  --bh-emerald-700: #047857;
-  --bh-emerald-800: #065F46;
-  --bh-emerald-900: #064E3B;
-  --bh-emerald-alpha10: rgb(14 159 110 / 0.1);
   --bh-sage-100: #F1F5F3;
   --bh-sage-200: #E7EEE9;
   --bh-sage-300: #DCE7E1;
@@ -2149,6 +2167,20 @@
   --bh-colors-brand-surface-strong-light: var(--bh-violet-900);
   --bh-colors-brand-surface-subtle-dark: var(--bh-violet-alpha10);
   --bh-colors-brand-surface-subtle-light: var(--bh-violet-50);
+  --bh-violet-100: #EDE9FE;
+  --bh-violet-300: #C4B5FD;
+  --bh-violet-400: #A78BFA;
+  --bh-violet-50: #F5F3FF;
+  --bh-violet-500: #8B5CF6;
+  --bh-violet-600: #7C3AED;
+  --bh-violet-700: #6D28D9;
+  --bh-violet-800: #5B21B6;
+  --bh-violet-900: #4C1D95;
+  --bh-violet-alpha10: rgb(124 58 237 / 0.1);
+}
+
+[data-theme="purple"],
+[data-theme="pink"] {
   --bh-colors-neutral-100: var(--bh-mauve-100);
   --bh-colors-neutral-200: var(--bh-mauve-200);
   --bh-colors-neutral-300: var(--bh-mauve-300);
@@ -2217,69 +2249,202 @@
   --bh-mauve-dark-800: #B1A4BE;
   --bh-mauve-dark-900: #E7DFF0;
   --bh-mauve-dark-950: #FCFAFF;
-  --bh-violet-100: #EDE9FE;
-  --bh-violet-300: #C4B5FD;
-  --bh-violet-400: #A78BFA;
-  --bh-violet-50: #F5F3FF;
-  --bh-violet-500: #8B5CF6;
-  --bh-violet-600: #7C3AED;
-  --bh-violet-700: #6D28D9;
-  --bh-violet-800: #5B21B6;
-  --bh-violet-900: #4C1D95;
-  --bh-violet-alpha10: rgb(124 58 237 / 0.1);
 }
 
 [data-theme="teal"] {
-  --bh-colors-brand-border-border-strong: var(--bh-teal-700);
-  --bh-colors-brand-border-border-strong-dark: var(--bh-derived-teal-600-dark-reviewed);
-  --bh-colors-brand-border-border-subtle: var(--bh-teal-300);
-  --bh-colors-brand-border-border-subtle-dark: var(--bh-teal-900);
-  --bh-colors-brand-checkbox-bg-default: var(--bh-teal-700);
-  --bh-colors-brand-checkbox-bg-default-dark: var(--bh-derived-teal-600-dark-reviewed);
-  --bh-colors-brand-checkbox-bg-hover: var(--bh-teal-800);
-  --bh-colors-brand-checkbox-bg-hover-dark: var(--bh-teal-800);
-  --bh-colors-brand-content-dark: var(--bh-teal-500);
-  --bh-colors-brand-content-light: var(--bh-teal-700);
-  --bh-colors-brand-content-strong-dark: var(--bh-teal-300);
-  --bh-colors-brand-content-strong-light: var(--bh-teal-800);
-  --bh-colors-brand-focused-dark: var(--bh-teal-300);
-  --bh-colors-brand-focused-light: var(--bh-teal-600);
-  --bh-colors-brand-indicator: var(--bh-teal-600);
-  --bh-colors-brand-indicator-dark: var(--bh-teal-500);
-  --bh-colors-brand-interactive-default: var(--bh-teal-700);
-  --bh-colors-brand-interactive-default-dark: var(--bh-derived-teal-600-dark-reviewed);
-  --bh-colors-brand-interactive-hover: var(--bh-teal-800);
-  --bh-colors-brand-interactive-hover-dark: var(--bh-teal-800);
-  --bh-colors-brand-interactive-pressed: var(--bh-teal-900);
-  --bh-colors-brand-interactive-pressed-dark: var(--bh-derived-teal-600-dark-reviewed);
-  --bh-colors-brand-link-dark: var(--bh-teal-500);
-  --bh-colors-brand-link-hover-dark: var(--bh-teal-300);
-  --bh-colors-brand-link-hover-light: var(--bh-teal-800);
-  --bh-colors-brand-link-light: var(--bh-teal-700);
-  --bh-colors-brand-radiobutton-bg-default: var(--bh-teal-700);
-  --bh-colors-brand-radiobutton-bg-default-dark: var(--bh-derived-teal-600-dark-reviewed);
-  --bh-colors-brand-radiobutton-bg-hover: var(--bh-teal-800);
-  --bh-colors-brand-radiobutton-bg-hover-dark: var(--bh-teal-800);
-  --bh-colors-brand-surface-base: var(--bh-teal-700);
-  --bh-colors-brand-surface-base-dark: var(--bh-derived-teal-600-dark-reviewed);
-  --bh-colors-brand-surface-bold-dark: var(--bh-teal-700);
-  --bh-colors-brand-surface-bold-light: var(--bh-teal-800);
-  --bh-colors-brand-surface-soft-dark: var(--bh-teal-900);
-  --bh-colors-brand-surface-soft-light: var(--bh-teal-100);
-  --bh-colors-brand-surface-strong-dark: var(--bh-teal-900);
-  --bh-colors-brand-surface-strong-light: var(--bh-teal-900);
-  --bh-colors-brand-surface-subtle-dark: var(--bh-teal-alpha10);
-  --bh-colors-brand-surface-subtle-light: var(--bh-teal-50);
-  --bh-derived-teal-600-dark-reviewed: #0E8278;
-  --bh-teal-100: #CCFBF1;
-  --bh-teal-300: #5EEAD4;
-  --bh-teal-50: #F0FDFA;
-  --bh-teal-500: #14B8A6;
-  --bh-teal-600: #0D9488;
-  --bh-teal-700: #0F766E;
-  --bh-teal-800: #115E59;
-  --bh-teal-900: #134E4A;
-  --bh-teal-alpha10: rgb(13 148 136 / 0.1);
+  --bh-colors-brand-border-border-strong: var(--bh-cyan-700);
+  --bh-colors-brand-border-border-strong-dark: var(--bh-cyan-700);
+  --bh-colors-brand-border-border-subtle: var(--bh-cyan-300);
+  --bh-colors-brand-border-border-subtle-dark: var(--bh-cyan-900);
+  --bh-colors-brand-checkbox-bg-default: var(--bh-cyan-700);
+  --bh-colors-brand-checkbox-bg-default-dark: var(--bh-cyan-700);
+  --bh-colors-brand-checkbox-bg-hover: var(--bh-cyan-800);
+  --bh-colors-brand-checkbox-bg-hover-dark: var(--bh-cyan-800);
+  --bh-colors-brand-content-dark: var(--bh-cyan-500);
+  --bh-colors-brand-content-light: var(--bh-cyan-700);
+  --bh-colors-brand-content-strong-dark: var(--bh-cyan-300);
+  --bh-colors-brand-content-strong-light: var(--bh-cyan-800);
+  --bh-colors-brand-focused-dark: var(--bh-cyan-300);
+  --bh-colors-brand-focused-light: var(--bh-cyan-600);
+  --bh-colors-brand-indicator: var(--bh-cyan-600);
+  --bh-colors-brand-indicator-dark: var(--bh-cyan-500);
+  --bh-colors-brand-interactive-default: var(--bh-cyan-700);
+  --bh-colors-brand-interactive-default-dark: var(--bh-cyan-700);
+  --bh-colors-brand-interactive-hover: var(--bh-cyan-800);
+  --bh-colors-brand-interactive-hover-dark: var(--bh-cyan-800);
+  --bh-colors-brand-interactive-pressed: var(--bh-cyan-900);
+  --bh-colors-brand-interactive-pressed-dark: var(--bh-cyan-700);
+  --bh-colors-brand-link-dark: var(--bh-cyan-500);
+  --bh-colors-brand-link-hover-dark: var(--bh-cyan-300);
+  --bh-colors-brand-link-hover-light: var(--bh-cyan-800);
+  --bh-colors-brand-link-light: var(--bh-cyan-700);
+  --bh-colors-brand-radiobutton-bg-default: var(--bh-cyan-700);
+  --bh-colors-brand-radiobutton-bg-default-dark: var(--bh-cyan-700);
+  --bh-colors-brand-radiobutton-bg-hover: var(--bh-cyan-800);
+  --bh-colors-brand-radiobutton-bg-hover-dark: var(--bh-cyan-800);
+  --bh-colors-brand-surface-base: var(--bh-cyan-700);
+  --bh-colors-brand-surface-base-dark: var(--bh-cyan-700);
+  --bh-colors-brand-surface-bold-dark: var(--bh-cyan-800);
+  --bh-colors-brand-surface-bold-light: var(--bh-cyan-800);
+  --bh-colors-brand-surface-soft-dark: var(--bh-cyan-900);
+  --bh-colors-brand-surface-soft-light: var(--bh-cyan-100);
+  --bh-colors-brand-surface-strong-dark: var(--bh-cyan-900);
+  --bh-colors-brand-surface-strong-light: var(--bh-cyan-900);
+  --bh-colors-brand-surface-subtle-dark: var(--bh-cyan-alpha10);
+  --bh-colors-brand-surface-subtle-light: var(--bh-cyan-50);
+  --bh-cyan-100: #CFFAFE;
+  --bh-cyan-300: #67E8F9;
+  --bh-cyan-50: #ECFEFF;
+  --bh-cyan-500: #06B6D4;
+  --bh-cyan-600: #0891B2;
+  --bh-cyan-700: #0E7490;
+  --bh-cyan-800: #155E75;
+  --bh-cyan-900: #164E63;
+  --bh-cyan-alpha10: rgb(8 145 178 / 0.1);
+}
+
+[data-theme="yellow"] {
+  --bh-colors-brand-border-border-strong: var(--bh-golden-700);
+  --bh-colors-brand-border-border-strong-dark: var(--bh-golden-400);
+  --bh-colors-brand-border-border-subtle: var(--bh-golden-300);
+  --bh-colors-brand-border-border-subtle-dark: var(--bh-golden-800);
+  --bh-colors-brand-checkbox-bg-default: var(--bh-golden-800);
+  --bh-colors-brand-checkbox-bg-default-dark: var(--bh-golden-400);
+  --bh-colors-brand-checkbox-bg-hover: var(--bh-golden-900);
+  --bh-colors-brand-checkbox-bg-hover-dark: var(--bh-golden-300);
+  --bh-colors-brand-content-dark: var(--bh-golden-400);
+  --bh-colors-brand-content-light: var(--bh-golden-800);
+  --bh-colors-brand-content-strong-dark: var(--bh-golden-300);
+  --bh-colors-brand-content-strong-light: var(--bh-golden-900);
+  --bh-colors-brand-focused-dark: var(--bh-golden-400);
+  --bh-colors-brand-focused-light: var(--bh-golden-700);
+  --bh-colors-brand-indicator: var(--bh-golden-700);
+  --bh-colors-brand-indicator-dark: var(--bh-golden-400);
+  --bh-colors-brand-interactive-default: var(--bh-golden-400);
+  --bh-colors-brand-interactive-default-dark: var(--bh-golden-400);
+  --bh-colors-brand-interactive-hover: var(--bh-golden-500);
+  --bh-colors-brand-interactive-hover-dark: var(--bh-golden-500);
+  --bh-colors-brand-interactive-pressed: var(--bh-golden-600);
+  --bh-colors-brand-interactive-pressed-dark: var(--bh-golden-600);
+  --bh-colors-brand-link-dark: var(--bh-golden-400);
+  --bh-colors-brand-link-hover-dark: var(--bh-golden-300);
+  --bh-colors-brand-link-hover-light: var(--bh-golden-900);
+  --bh-colors-brand-link-light: var(--bh-golden-800);
+  --bh-colors-brand-radiobutton-bg-default: var(--bh-golden-800);
+  --bh-colors-brand-radiobutton-bg-default-dark: var(--bh-golden-400);
+  --bh-colors-brand-radiobutton-bg-hover: var(--bh-golden-900);
+  --bh-colors-brand-radiobutton-bg-hover-dark: var(--bh-golden-300);
+  --bh-colors-brand-surface-base: var(--bh-golden-400);
+  --bh-colors-brand-surface-base-dark: var(--bh-golden-400);
+  --bh-colors-brand-surface-bold-dark: var(--bh-golden-600);
+  --bh-colors-brand-surface-bold-light: var(--bh-golden-600);
+  --bh-colors-brand-surface-soft-dark: var(--bh-golden-800);
+  --bh-colors-brand-surface-soft-light: var(--bh-golden-100);
+  --bh-colors-brand-surface-strong-dark: var(--bh-golden-800);
+  --bh-colors-brand-surface-strong-light: var(--bh-golden-900);
+  --bh-colors-brand-surface-subtle-dark: var(--bh-golden-alpha10);
+  --bh-colors-brand-surface-subtle-light: var(--bh-golden-50);
+  --bh-golden-500: #E5AB08;
+  --bh-golden-900: #603B03;
+  --bh-golden-alpha10: rgb(229 171 8 / 0.1);
+}
+
+[data-theme="pink"] {
+  --bh-colors-brand-border-border-strong: var(--bh-rose-600);
+  --bh-colors-brand-border-border-strong-dark: var(--bh-rose-600);
+  --bh-colors-brand-border-border-subtle: var(--bh-rose-300);
+  --bh-colors-brand-border-border-subtle-dark: var(--bh-rose-900);
+  --bh-colors-brand-checkbox-bg-default: var(--bh-rose-600);
+  --bh-colors-brand-checkbox-bg-default-dark: var(--bh-rose-600);
+  --bh-colors-brand-checkbox-bg-hover: var(--bh-rose-700);
+  --bh-colors-brand-checkbox-bg-hover-dark: var(--bh-rose-700);
+  --bh-colors-brand-content-dark: var(--bh-rose-400);
+  --bh-colors-brand-content-light: var(--bh-rose-600);
+  --bh-colors-brand-content-strong-dark: var(--bh-rose-300);
+  --bh-colors-brand-content-strong-light: var(--bh-rose-700);
+  --bh-colors-brand-focused-dark: var(--bh-rose-400);
+  --bh-colors-brand-focused-light: var(--bh-rose-600);
+  --bh-colors-brand-indicator: var(--bh-rose-600);
+  --bh-colors-brand-indicator-dark: var(--bh-rose-500);
+  --bh-colors-brand-interactive-default: var(--bh-rose-600);
+  --bh-colors-brand-interactive-default-dark: var(--bh-rose-600);
+  --bh-colors-brand-interactive-hover: var(--bh-rose-700);
+  --bh-colors-brand-interactive-hover-dark: var(--bh-rose-700);
+  --bh-colors-brand-interactive-pressed: var(--bh-rose-800);
+  --bh-colors-brand-interactive-pressed-dark: var(--bh-rose-600);
+  --bh-colors-brand-link-dark: var(--bh-rose-400);
+  --bh-colors-brand-link-hover-dark: var(--bh-rose-300);
+  --bh-colors-brand-link-hover-light: var(--bh-rose-700);
+  --bh-colors-brand-link-light: var(--bh-rose-600);
+  --bh-colors-brand-radiobutton-bg-default: var(--bh-rose-600);
+  --bh-colors-brand-radiobutton-bg-default-dark: var(--bh-rose-600);
+  --bh-colors-brand-radiobutton-bg-hover: var(--bh-rose-700);
+  --bh-colors-brand-radiobutton-bg-hover-dark: var(--bh-rose-700);
+  --bh-colors-brand-surface-base: var(--bh-rose-600);
+  --bh-colors-brand-surface-base-dark: var(--bh-rose-600);
+  --bh-colors-brand-surface-bold-dark: var(--bh-rose-700);
+  --bh-colors-brand-surface-bold-light: var(--bh-rose-700);
+  --bh-colors-brand-surface-soft-dark: var(--bh-rose-900);
+  --bh-colors-brand-surface-soft-light: var(--bh-rose-100);
+  --bh-colors-brand-surface-strong-dark: var(--bh-rose-900);
+  --bh-colors-brand-surface-strong-light: var(--bh-rose-900);
+  --bh-colors-brand-surface-subtle-dark: var(--bh-rose-alpha10);
+  --bh-colors-brand-surface-subtle-light: var(--bh-rose-50);
+  --bh-rose-300: #FF8DBF;
+  --bh-rose-400: #FF4F9B;
+  --bh-rose-800: #810838;
+  --bh-rose-900: #60082B;
+  --bh-rose-alpha10: rgb(240 16 113 / 0.1);
+}
+
+[data-theme="olive"] {
+  --bh-colors-brand-border-border-strong: var(--bh-lime-800);
+  --bh-colors-brand-border-border-strong-dark: var(--bh-lime-600);
+  --bh-colors-brand-border-border-subtle: var(--bh-lime-300);
+  --bh-colors-brand-border-border-subtle-dark: var(--bh-lime-900);
+  --bh-colors-brand-checkbox-bg-default: var(--bh-lime-800);
+  --bh-colors-brand-checkbox-bg-default-dark: var(--bh-lime-600);
+  --bh-colors-brand-checkbox-bg-hover: var(--bh-lime-900);
+  --bh-colors-brand-checkbox-bg-hover-dark: var(--bh-lime-500);
+  --bh-colors-brand-color-on-brand-dark: var(--bh-sage-dark-50);
+  --bh-colors-brand-content-dark: var(--bh-lime-500);
+  --bh-colors-brand-content-light: var(--bh-lime-800);
+  --bh-colors-brand-content-strong-dark: var(--bh-lime-400);
+  --bh-colors-brand-content-strong-light: var(--bh-lime-900);
+  --bh-colors-brand-focused-dark: var(--bh-lime-400);
+  --bh-colors-brand-focused-light: var(--bh-lime-700);
+  --bh-colors-brand-indicator: var(--bh-lime-700);
+  --bh-colors-brand-indicator-dark: var(--bh-lime-500);
+  --bh-colors-brand-interactive-default: var(--bh-lime-800);
+  --bh-colors-brand-interactive-default-dark: var(--bh-lime-600);
+  --bh-colors-brand-interactive-hover: var(--bh-lime-900);
+  --bh-colors-brand-interactive-hover-dark: var(--bh-lime-500);
+  --bh-colors-brand-interactive-pressed: var(--bh-lime-950);
+  --bh-colors-brand-interactive-pressed-dark: var(--bh-lime-600);
+  --bh-colors-brand-link-dark: var(--bh-lime-500);
+  --bh-colors-brand-link-hover-dark: var(--bh-lime-400);
+  --bh-colors-brand-link-hover-light: var(--bh-lime-900);
+  --bh-colors-brand-link-light: var(--bh-lime-800);
+  --bh-colors-brand-radiobutton-bg-default: var(--bh-lime-800);
+  --bh-colors-brand-radiobutton-bg-default-dark: var(--bh-lime-600);
+  --bh-colors-brand-radiobutton-bg-hover: var(--bh-lime-900);
+  --bh-colors-brand-radiobutton-bg-hover-dark: var(--bh-lime-500);
+  --bh-colors-brand-surface-base: var(--bh-lime-800);
+  --bh-colors-brand-surface-base-dark: var(--bh-lime-600);
+  --bh-colors-brand-surface-bold-dark: var(--bh-lime-500);
+  --bh-colors-brand-surface-bold-light: var(--bh-lime-900);
+  --bh-colors-brand-surface-soft-dark: var(--bh-lime-900);
+  --bh-colors-brand-surface-soft-light: var(--bh-lime-100);
+  --bh-colors-brand-surface-strong-dark: var(--bh-lime-900);
+  --bh-colors-brand-surface-strong-light: var(--bh-lime-900);
+  --bh-colors-brand-surface-subtle-dark: var(--bh-lime-alpha10);
+  --bh-colors-brand-surface-subtle-light: var(--bh-lime-50);
+  --bh-lime-300: #BEE539;
+  --bh-lime-400: #A4D10E;
+  --bh-lime-800: #4E6503;
+  --bh-lime-900: #384C03;
+  --bh-lime-950: #273204;
+  --bh-lime-alpha10: rgb(142 185 3 / 0.1);
 }
 
 /* End Banhaten brand theme light token modes. */
@@ -2300,7 +2465,13 @@
 .dark[data-theme="purple"],
 .dark [data-theme="purple"],
 .dark[data-theme="teal"],
-.dark [data-theme="teal"] {
+.dark [data-theme="teal"],
+.dark[data-theme="yellow"],
+.dark [data-theme="yellow"],
+.dark[data-theme="pink"],
+.dark [data-theme="pink"],
+.dark[data-theme="olive"],
+.dark [data-theme="olive"] {
   --bh-alpha-alpha-transparent: rgb(14 13 13 / 0);
   --bh-alpha-alpha-transparent-to-100: var(--bh-colors-neutral-alpha-dark-300);
   --bh-alpha-alpha-transparent-to-500: var(--bh-colors-neutral-alpha-dark-500);

@@ -17,15 +17,18 @@
         "blue": "Imported from tokens/Theme.zip (Blue.tokens.json).",
         "brown": "Imported from tokens/Theme.zip (Brown.tokens.json).",
         "gray": "Imported from tokens/Theme.zip (Gray.tokens.json).",
-        "green": "Banhaten extension curated from the emerald palette and reviewed against the semantic color-mode contract.",
+        "green": "Banhaten extension curated from the Banhaten green palette (Figma base collection) and reviewed against the semantic color-mode contract.",
         "orange": "Banhaten extension curated from the orange palette and reviewed against the semantic color-mode contract.",
         "purple": "Banhaten extension curated from the violet palette and reviewed against the semantic color-mode contract.",
-        "teal": "Banhaten extension curated from the teal palette and reviewed against the semantic color-mode contract."
+        "teal": "Banhaten extension curated from the cyan palette and reviewed against the semantic color-mode contract.",
+        "yellow": "Banhaten extension curated from the Banhaten golden palette (Figma base collection); replaces the retired lemon yellow and uses dark text on brand fills.",
+        "pink": "Banhaten extension curated from the Banhaten rose palette (Figma base collection) and reviewed against the semantic color-mode contract.",
+        "olive": "Banhaten extension curated from the Banhaten lime palette (Figma base collection); light fills use white text and dark fills use dark text."
       },
       "notes": [
-        "Yellow remains in the historical source archive but is intentionally retired from the supported theme modes.",
+        "The historical lemon yellow in the source archive stays retired; the supported yellow theme uses the golden palette instead.",
         "The default gray brand theme keeps both product surfaces and brand actions monochrome; blue remains available as an alternate brand theme.",
-        "Green and teal dark brand values preserve their reviewed values and use explicit derived aliases where the upstream palette alias was not value-accurate."
+        "Green and teal dark brand fills use the 700 stop, because their 600 stops fall below 4.5:1 with white text."
       ]
     },
     "modes": {
@@ -40,7 +43,10 @@
         "orange",
         "green",
         "purple",
-        "teal"
+        "teal",
+        "yellow",
+        "pink",
+        "olive"
       ],
       "radius": [
         "default",

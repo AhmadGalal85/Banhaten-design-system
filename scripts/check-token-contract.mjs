@@ -18,7 +18,8 @@ const knownTypoTokens = [
   "--bh-bg-dime-hover",
   "--bh-space-16xl-226",
 ];
-const retiredThemes = ["yellow"];
+// The lemon "yellow" theme was retired; "yellow" came back on 2026-11-20 with the golden palette.
+const retiredThemes = [];
 
 function readJson(filePath) {
   return JSON.parse(readFileSync(filePath, "utf8"));

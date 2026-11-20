@@ -72,6 +72,24 @@
           "sources": [
             "foundations/themes/teal.json"
           ]
+        },
+        {
+          "name": "yellow",
+          "sources": [
+            "foundations/themes/yellow.json"
+          ]
+        },
+        {
+          "name": "pink",
+          "sources": [
+            "foundations/themes/pink.json"
+          ]
+        },
+        {
+          "name": "olive",
+          "sources": [
+            "foundations/themes/olive.json"
+          ]
         }
       ]
     },
