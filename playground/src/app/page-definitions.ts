@@ -205,16 +205,6 @@ export const staticPageDefinitions = [
     label: "Colors",
   },
   {
-    aliases: ["contrast", "color-accessibility", "wcag-colors"],
-    group: "Foundation",
-    href: "#color-contrast",
-    icon: BadgeCheckIcon,
-    id: "color-contrast",
-    kind: "token",
-    label: "Color Contrast",
-    layout: { wideContent: true },
-  },
-  {
     aliases: ["space", "numbers"],
     group: "Foundation",
     href: "#spacing",

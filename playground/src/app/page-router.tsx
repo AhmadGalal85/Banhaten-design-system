@@ -83,7 +83,6 @@ const ShimmerTextComponentPage = lazyPage(() => import("../pages/ShimmerTextPage
 const RollingCountComponentPage = lazyPage(() => import("../pages/RollingCountPage"), (module) => module.RollingCountPage)
 
 const ComponentMatrixPage = lazyPage(() => import("./component-matrix"), (module) => module.ComponentMatrixPage)
-const ColorContrastPage = lazyPage(() => import("./color-contrast-page"), (module) => module.ColorContrastPage)
 const ColorsPage = lazyPage(() => import("./token-pages"), (module) => module.ColorsPage)
 const OpacityPage = lazyPage(() => import("./token-pages"), (module) => module.OpacityPage)
 const ChangelogPage = lazyPage(() => import("./changelog-page"), (module) => module.ChangelogPage)
@@ -119,7 +118,6 @@ const staticPageRoutes = {
   "templates-widgets": () => <TemplatesPage kind="widget" />,
   "component-matrix": () => <ComponentMatrixPage />,
   colors: ({ theme, tokens }) => <ColorsPage activeMode={theme} tokens={tokens} />,
-  "color-contrast": () => <ColorContrastPage />,
   spacing: ({ tokens }) => <SpacingPage tokens={tokens} />,
   opacity: ({ tokens }) => <OpacityPage tokens={tokens} />,
   radius: ({ radiusMode, tokens }) => (

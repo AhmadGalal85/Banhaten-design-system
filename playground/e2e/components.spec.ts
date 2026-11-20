@@ -412,10 +412,10 @@ test.describe("documentation shell", () => {
   test("searches navigation and traps focus in Customize", async ({ page }) => {
     await page.goto("/#overview")
     const search = page.getByRole("searchbox", { name: "Search documentation" })
-    await search.fill("color contrast")
+    await search.fill("spacing")
     // The Overview page links to the same pages, so look inside the navigation.
     const navigation = page.getByRole("navigation")
-    await expect(navigation.getByRole("link", { name: "Color Contrast", exact: true })).toBeVisible()
+    await expect(navigation.getByRole("link", { name: "Spacing", exact: true })).toBeVisible()
     await expect(navigation.getByRole("link", { name: "Button", exact: true })).toBeHidden()
 
     const trigger = page.getByRole("button", { name: "Customize settings" })
@@ -593,16 +593,6 @@ test.describe("token and contrast documentation", () => {
         "var(--bh-bg-default)"
       )
     }
-  })
-
-  test("reports the full clean contrast audit and supports pass/fail filtering", async ({ page }) => {
-    await page.goto("/#color-contrast")
-    await expect(page.getByText("854", { exact: true })).toHaveCount(2)
-    await expect(page.getByText("0", { exact: true })).toBeVisible()
-    await page.getByLabel("Status").selectOption("pass")
-    await expect(page.getByText(/Showing 854 of 854/)).toBeVisible()
-    await page.getByRole("searchbox", { name: "Search", exact: true }).fill("focus")
-    await expect(page.getByText(/Showing .* of 854/)).toBeVisible()
   })
 
   test("keeps semantic tokens live across theme overrides", async ({ page }) => {

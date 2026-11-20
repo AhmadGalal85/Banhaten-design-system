@@ -35,7 +35,7 @@ A release candidate must pass:
 3. CLI integration tests and isolated compilation for every registry component.
 4. LTR and RTL interaction tests, accessibility checks, production build, and bundle budgets.
 5. Documentation coverage for install, usage, examples, API, tokens, direction, accessibility, and migration impact.
-6. Color Contrast report regeneration. Contrast failures are documented; color values change only through an explicit design decision.
+6. The contrast audit test (`playground/src/test/color-contrast-audit.test.ts`) passes. Color values change only through an explicit design decision.
 7. No `"since": "unreleased"` left in the contracts. After the version bump, run `npm run lifecycle:stamp`, then `npm run registry:build` and `npm run docs:normalize`.
 
 ## Ownership

@@ -50,7 +50,7 @@ tokens:build` synchronizes it into the authored default theme and semantic
 color-mode values before compiling the public artifacts. Alternate brand themes
 keep their reviewed neutral ramps unless their source is explicitly changed.
 
-Color values are design-owned. The generated Color Contrast page reports failing combinations and recommendations, but automation must not silently change source colors. A color change requires an explicit design review and regeneration of the contrast baseline.
+Color values are design-owned. The contrast audit (`playground/src/app/color-contrast-audit.ts`, checked by its unit test) measures component color combinations, but automation must not silently change source colors. A color change requires an explicit design review.
 
 ## Exception Ledger
 

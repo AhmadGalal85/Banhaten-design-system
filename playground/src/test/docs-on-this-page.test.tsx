@@ -46,10 +46,10 @@ test("refreshes the table of contents when lazy page sections arrive or change",
     .toHaveAttribute("href", "#chart-directory-updated")
 
   // Foundation pages can expose sections without a canonical page wrapper.
-  rerender(shell("color-contrast"))
+  rerender(shell("spacing"))
   act(() => {
-    content.innerHTML = '<div><section id="contrast-summary"><h2>Contrast summary</h2></section></div>'
+    content.innerHTML = '<div><section id="spacing-scale"><h2>Spacing scale</h2></section></div>'
   })
-  expect(await screen.findByRole("link", { name: "Contrast summary" }))
-    .toHaveAttribute("href", "#contrast-summary")
+  expect(await screen.findByRole("link", { name: "Spacing scale" }))
+    .toHaveAttribute("href", "#spacing-scale")
 })
