@@ -38,7 +38,7 @@ Generated from `recommendedFor` and `avoidWhen` in the component's registry cont
 | Prop | Values |
 | --- | --- |
 | `variant` | `underline`, `segment`, `rounded`, `pill`, `brand-pill`. The pill styles are the Figma Tab Item Grey bill and Brand bill: no track, radius-8 tabs that fill with `--bh-interactive-ghost-hover` on hover; the active tab gets a 1px inside outline (`--bh-border-default`, or `--bh-bg-brand-subtle` with `--bh-border-brand-strong` and brand text for `brand-pill`). |
-| `size` | `lg`, `md`, `sm`, `comfortable` |
+| `size` | `sm`, `md`, `lg`, `comfortable`; default `md` |
 | `fullWidth` | `boolean`; default `false`. Equal shares while labels fit; content-safe scrolling under pressure. |
 | `activeIndex`, `defaultActiveIndex` | controlled or uncontrolled index |
 | `onActiveIndexChange` | selected-index callback |

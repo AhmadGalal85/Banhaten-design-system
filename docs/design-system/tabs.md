@@ -19,7 +19,7 @@ The implementation follows the Figma component at `Design system 3.0 Copy / Tabs
 | Prop | Values | Default |
 | --- | --- | --- |
 | `variant` | `underline`, `segment`, `rounded` | `underline` |
-| `size` | `lg`, `md`, `sm` | `lg` |
+| `size` | `sm`, `md`, `lg` | `md` |
 | `fullWidth` | `boolean` | `false` |
 | `dir` | `ltr`, `rtl` | `ltr` |
 | `items` | `string[]` | five `Tab item` labels |

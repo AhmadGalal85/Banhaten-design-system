@@ -54,7 +54,7 @@ Total: 60 templates across 10 categories.
 - A template must remain legible in LTR and RTL and in light and dark modes.
 - The catalog must show template names and descriptions as a directory; full template canvases appear only on their dedicated pages.
 - Template chrome and previews use Banhaten tokens; raw colors, bespoke shadows, and copied external CSS are not allowed.
-- Inputs and other form controls inherit Banhaten's default `lg` density. Compact controls are reserved for genuinely constrained desktop tables and toolbars, never as a way to squeeze a template into its preview.
+- Inputs and other form controls inherit Banhaten's default `md` size (36px). Compact controls are reserved for genuinely constrained desktop tables and toolbars, never as a way to squeeze a template into its preview.
 - Product imagery must come from a real owned asset. Icons use the supported icon family.
 - Visible controls in the gallery's main journey work: search, filters, pagination, preview, close, mode selection, and copy.
 - Repeated composition friction is recorded in the [template gap audit](./template-gap-audit.md) before a new component or pattern is proposed.

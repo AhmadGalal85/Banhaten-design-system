@@ -16,8 +16,8 @@ control: `xs` 28px (icon buttons only), `sm` 32px, `md` 36px, `lg` 40px, `xl`
 48px and `2xl` 52px (buttons only). Input, Select, Native Select, Input Group,
 Input OTP, Autocomplete, Button, Button Group, Toolbar buttons and Skeleton
 buttons all follow it, and `<Input size="lg" />` lines up with
-`<Button size="lg" />`. Button's `default` and `icon` sizes are its 40px `lg`
-size.
+`<Button size="lg" />`. Every control defaults to `md` (36px). Button's
+`default` and `icon` sizes are kept as aliases of its 40px `lg` size.
 
 Use `density` when Input, Select, Date Picker, Button, Button Group, Segmented
 Control, or Toolbar controls sit in the same row. The semantic prop overrides

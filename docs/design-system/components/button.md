@@ -47,7 +47,7 @@ Generated from `doDont` in the component's registry contract.
 | Prop | Values | Default |
 | --- | --- | --- |
 | `variant` | `default`, `secondary`, `soft`, `outline`, `ghost`, `ghost-primary`, `danger`, `soft-danger`, `white`, `link` | `default` |
-| `size` | `sm` (32px), `md` (36px), `default` or `lg` (40px), `xl` (48px), `2xl` (52px), `icon-xs` (28px), `icon-sm`, `icon-md`, `icon` or `icon-lg`, `icon-xl`, `icon-2xl` | `default` |
+| `size` | `sm` (32px), `md` (36px), `default` or `lg` (40px), `xl` (48px), `2xl` (52px), `icon-xs` (28px), `icon-sm`, `icon-md`, `icon` or `icon-lg`, `icon-xl`, `icon-2xl` | `md` |
 | `shape` | `default`, `pill` | `default` |
 | `inline` | `boolean`, with `variant="link"` only | `false` |
 | `linkStyle` | `primary`, `neutral`, `danger`, `white`, with `variant="link"` only | `primary` |
@@ -213,7 +213,7 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 | `parts` | `Button`, `CloseButton` |
 | `registryDependencies` | `spinner` |
 | `props.variant` | `"default" \| "secondary" \| "soft" \| "outline" \| "ghost" \| "ghost-primary" \| "danger" \| "soft-danger" \| "white" \| "link" \| "destructive" \| "soft-destructive"; default "default"; Ten canonical semantic treatments. The deprecated destructive and soft-destructive compatibility aliases remain accepted and map to danger and soft-danger, respectively.` |
-| `props.density` | `"compact" \| "default" \| "comfortable"; default "comfortable"; Preferred cross-component sizing contract. Maps to sm (32px), md (36px) or lg (40px), keeping icon-only buttons square.` |
+| `props.density` | `"compact" \| "default" \| "comfortable"; default "default"; Preferred cross-component sizing contract. Maps to sm (32px), md (36px) or lg (40px), keeping icon-only buttons square.` |
 | `props.shape` | `"default" \| "pill"; default "default"; The Figma Icon Button form. pill rounds the button fully with radius-full; default keeps the control radius.; since 0.12.0` |
 | `props.inline` | `boolean; default false; With variant="link", renders the Figma Link Button: no padding or fill, 20/24/28px tall for sm/default/lg, a 2px icon gap, and an underline on hover and press. Without it the link keeps the button box.; since 0.12.0` |
 | `props.linkStyle` | `"primary" \| "neutral" \| "danger" \| "white"; default "primary"; With variant="link", the Figma Link Button style: content-link, content-default, content-danger-default, or content-on-color text.; since 0.12.0` |

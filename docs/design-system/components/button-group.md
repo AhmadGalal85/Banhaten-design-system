@@ -59,7 +59,7 @@ Use `ToggleGroup` when the connected controls own a single or multiple pressed-v
 
 | Prop | Values |
 | --- | --- |
-| `size` | `lg`, `md`, `sm` |
+| `size` | `sm`, `md`, `lg`; default `md` |
 | `mode` | `default`, `iconOnly` |
 | `ButtonGroupItem aria-pressed` | `true`, `false` |
 | `ButtonGroupItem disabled` | `boolean` |
@@ -162,7 +162,7 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 | `supportedExports` | `components/button-group.tsx: ButtonGroup, ButtonGroupItem, ButtonGroupLabel, ToggleGroup, ToggleGroupItem, buttonGroupItemVariants, buttonGroupLabelVariants, buttonGroupVariants` |
 | `parts` | `ButtonGroup`, `ButtonGroupItem`, `ButtonGroupLabel`, `ToggleGroup`, `ToggleGroupItem` |
 | `registryDependencies` | None |
-| `props.density` | `"compact" \| "default" \| "comfortable"; default "comfortable"; Preferred cross-component sizing contract. Maps to legacy xs, sm, or md group sizes.` |
+| `props.density` | `"compact" \| "default" \| "comfortable"; default "default"; Preferred cross-component sizing contract. Maps to sm (32px), md (36px) or lg (40px).` |
 | `props.itemWidth` | `"fixed" \| "content"; default "content"; Text items hug their content by default, like Figma's Button Group Item. fixed keeps the older 128/120/112px matrix widths (124/116/108px in RTL).` |
 | `densities` | `compact`, `default`, `comfortable` |
 | `features` | `contained horizontal scrolling for narrow containers`, `connected dividers remain intact while scrolling` |
