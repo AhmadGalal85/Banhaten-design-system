@@ -63,9 +63,9 @@ type VariantGroup = {
   title: string
 }
 
-const previewImageBlue = "/component-previews/image-media-variations.png"
-const previewImageAmber = "/component-previews/chart-variations.png"
-const previewImageGreen = "/component-previews/avatar-variations.png"
+const previewImageBlue = new URL("../../assets/images/art-02.jpg", import.meta.url).href
+const previewImageAmber = new URL("../../assets/images/art-05.jpg", import.meta.url).href
+const previewImageGreen = new URL("../../assets/images/art-08.jpg", import.meta.url).href
 
 const compactTableStyle = {
   "--ds-table-min-width": "0px",
@@ -405,7 +405,7 @@ const contentCode = `const rows: VariantRow[] = [
   { id: "content-brand", variant: "Brand logo + text", note: "Logo cell",
     example: { type: "brandLogoText", label: "Banhaten" } },
   { id: "content-image", variant: "Image", note: "Media cell",
-    example: { type: "image", src: "/component-previews/image-media-variations.png", label: "Workspace" } },
+    example: { type: "image", src: previewImageBlue, label: "Workspace" } },
 ]
 
 <Table columns={baseVariantColumns} rows={rows} />`
@@ -462,7 +462,7 @@ const commerceActionsCode = `const rows: VariantRow[] = [
   { id: "commerce-payment-alt", variant: "Payment alt", note: "Second brand",
     example: { type: "payment", brand: "visa", label: "Visa" } },
   { id: "commerce-image-alt", variant: "Image alt", note: "Thumbnail",
-    example: { type: "image", src: "/component-previews/chart-variations.png", label: "Dashboard" } },
+    example: { type: "image", src: previewImageAmber, label: "Dashboard" } },
   { id: "commerce-action", variant: "Action", note: "Single icon",
     example: { type: "action", icon: "more", label: "Open row actions" } },
   { id: "commerce-action-group", variant: "Action Group", note: "View / edit / delete",
@@ -490,7 +490,7 @@ const rtlGroupCode = `const rows: VariantRow[] = [
   { id: "rtl-progress", variant: "Progress", note: "RTL fill",
     example: { type: "progress", value: 64, label: "64%", tone: "brand" } },
   { id: "rtl-image", variant: "Image", note: "Media",
-    example: { type: "image", src: "/component-previews/avatar-variations.png", label: "Profile" } },
+    example: { type: "image", src: previewImageGreen, label: "Profile" } },
   { id: "rtl-actions", variant: "Action Group", note: "Mirrored",
     example: {
       type: "actionGroup",
