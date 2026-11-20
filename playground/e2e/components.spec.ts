@@ -583,9 +583,11 @@ test.describe("token and contrast documentation", () => {
     await page.goto("/#colors")
     const search = page.getByRole("searchbox", { name: "Search tokens" })
     await search.fill("--bh-bg-default")
-    await expect(page.getByText(/of .* tokens/).first()).toBeVisible()
+    await expect(page.getByText("2 of 229 tokens")).toBeVisible()
 
-    const copy = page.getByRole("button", { name: "Copy var(--bh-bg-default)" }).first()
+    // Values and the copy button live in the swatch's details popover.
+    await page.getByRole("button", { name: "bg/default light details" }).click()
+    const copy = page.getByRole("button", { name: "Copy var(--bh-bg-default)" })
     await copy.click()
     await expect(copy).toHaveText("Copied")
     if (browserName === "chromium") {

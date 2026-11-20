@@ -83,15 +83,15 @@ const ShimmerTextComponentPage = lazyPage(() => import("../pages/ShimmerTextPage
 const RollingCountComponentPage = lazyPage(() => import("../pages/RollingCountPage"), (module) => module.RollingCountPage)
 
 const ComponentMatrixPage = lazyPage(() => import("./component-matrix"), (module) => module.ComponentMatrixPage)
-const ColorsPage = lazyPage(() => import("./token-pages"), (module) => module.ColorsPage)
-const OpacityPage = lazyPage(() => import("./token-pages"), (module) => module.OpacityPage)
+const ColorsPage = lazyPage(() => import("./colors-page"), (module) => module.ColorsPage)
+const OpacityPage = lazyPage(() => import("./foundation-pages"), (module) => module.OpacityPage)
 const ChangelogPage = lazyPage(() => import("./changelog-page"), (module) => module.ChangelogPage)
 const OverviewPage = lazyPage(() => import("./token-pages"), (module) => module.OverviewPage)
-const RadiusTokensPage = lazyPage(() => import("./token-pages"), (module) => module.RadiusTokensPage)
-const ElevationPage = lazyPage(() => import("./token-pages"), (module) => module.ElevationPage)
-const SpacingPage = lazyPage(() => import("./token-pages"), (module) => module.SpacingPage)
-const ThemesPage = lazyPage(() => import("./token-pages"), (module) => module.ThemesPage)
-const TypographyPage = lazyPage(() => import("./token-pages"), (module) => module.TypographyPage)
+const RadiusTokensPage = lazyPage(() => import("./foundation-pages"), (module) => module.RadiusTokensPage)
+const ElevationPage = lazyPage(() => import("./foundation-pages"), (module) => module.ElevationPage)
+const SpacingPage = lazyPage(() => import("./foundation-pages"), (module) => module.SpacingPage)
+const ThemesPage = lazyPage(() => import("./foundation-pages"), (module) => module.ThemesPage)
+const TypographyPage = lazyPage(() => import("./foundation-pages"), (module) => module.TypographyPage)
 const AiLabPage = lazyPage(() => import("../pages/ai-lab"), (module) => module.AiLabPage)
 const ThemeLabPage = lazyPage(() => import("./theme-lab"), (module) => module.ThemeLabPage)
 const TestLabV2Page = lazyPage(() => import("./test-lab-v2"), (module) => module.TestLabV2Page)
@@ -118,19 +118,19 @@ const staticPageRoutes = {
   "templates-widgets": () => <TemplatesPage kind="widget" />,
   "component-matrix": () => <ComponentMatrixPage />,
   colors: ({ theme, tokens }) => <ColorsPage activeMode={theme} tokens={tokens} />,
-  spacing: ({ tokens }) => <SpacingPage tokens={tokens} />,
-  opacity: ({ tokens }) => <OpacityPage tokens={tokens} />,
-  radius: ({ radiusMode, tokens }) => (
-    <RadiusTokensPage activeMode={radiusMode} tokens={tokens} />
+  spacing: () => <SpacingPage />,
+  opacity: () => <OpacityPage />,
+  radius: ({ radiusMode }) => (
+    <RadiusTokensPage activeMode={radiusMode} />
   ),
   elevation: ({ tokens }) => <ElevationPage tokens={tokens} />,
-  themes: ({ brandTheme, tokens }) => (
-    <ThemesPage activeTheme={brandTheme} tokens={tokens} />
+  themes: ({ brandTheme }) => (
+    <ThemesPage activeTheme={brandTheme} />
   ),
   "test-lab-v2": () => <TestLabV2Page />,
   "theme-lab": () => <ThemeLabPage />,
   "ai-lab": () => <AiLabPage />,
-  typography: ({ tokens }) => <TypographyPage tokens={tokens} />,
+  typography: () => <TypographyPage />,
   assets: () => <AssetsPage />,
   button: ({ direction, tokens }) => (
     <ButtonComponentPage direction={direction} tokens={tokens} />
