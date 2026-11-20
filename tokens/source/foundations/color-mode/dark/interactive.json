@@ -118,8 +118,8 @@
     },
     "interactive/danger/pressed": {
       "type": "color",
-      "value": "#CA1224",
-      "alias": "red/600"
+      "value": "#820A16",
+      "alias": "red/800"
     },
     "interactive/danger/disabled": {
       "type": "color",

@@ -1567,7 +1567,7 @@
   --bh-interactive-danger-default: var(--bh-red-500);
   --bh-interactive-danger-disabled: var(--bh-colors-neutral-alpha-100);
   --bh-interactive-danger-hover: var(--bh-red-600);
-  --bh-interactive-danger-pressed: var(--bh-red-500);
+  --bh-interactive-danger-pressed: var(--bh-red-700);
   --bh-interactive-danger-soft-default: var(--bh-red-50);
   --bh-interactive-danger-soft-disabled: var(--bh-colors-neutral-alpha-100);
   --bh-interactive-danger-soft-hover: var(--bh-red-100);
@@ -2488,7 +2488,7 @@
   --bh-interactive-danger-default: var(--bh-red-600);
   --bh-interactive-danger-disabled: var(--bh-colors-neutral-alpha-dark-100);
   --bh-interactive-danger-hover: var(--bh-red-700);
-  --bh-interactive-danger-pressed: var(--bh-red-600);
+  --bh-interactive-danger-pressed: var(--bh-red-800);
   --bh-interactive-danger-soft-default: var(--bh-red-alpha15);
   --bh-interactive-danger-soft-disabled: var(--bh-colors-neutral-alpha-dark-100);
   --bh-interactive-danger-soft-hover: var(--bh-red-alpha20);
