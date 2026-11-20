@@ -8,7 +8,7 @@ describe("checkbox contrast audit", () => {
       (result) => result.component === "Checkbox"
     )
 
-    expect(results).toHaveLength(28)
+    expect(results).toHaveLength(40)
     expect(
       results
         .filter((result) => result.ratio < result.threshold)

@@ -18,9 +18,12 @@ export const brandThemes: { id: BrandTheme; label: string; swatch: string }[] = 
   { id: "gray", label: "Gray", swatch: "#1A1A1A" },
   { id: "brown", label: "Brown", swatch: "#CD6103" },
   { id: "orange", label: "Orange", swatch: "#F97316" },
-  { id: "green", label: "Green", swatch: "#047857" },
+  { id: "green", label: "Green", swatch: "#07712C" },
   { id: "purple", label: "Purple", swatch: "#6D28D9" },
-  { id: "teal", label: "Teal", swatch: "#0F766E" },
+  { id: "teal", label: "Teal", swatch: "#0E7490" },
+  { id: "yellow", label: "Yellow", swatch: "#F7C407" },
+  { id: "pink", label: "Pink", swatch: "#D10A60" },
+  { id: "olive", label: "Olive", swatch: "#4E6503" },
 ]
 
 export const radiusModes: { id: RadiusMode; label: string }[] = [

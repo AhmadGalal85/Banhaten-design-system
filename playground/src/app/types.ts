@@ -10,6 +10,9 @@ export type ArabicFont =
   | "noto-sans-arabic"
   | "palestine"
   | "rubik"
+  | "yellow"
+  | "pink"
+  | "olive"
   | "tajawal"
   | "zanjabeel"
 export type BrandTheme =

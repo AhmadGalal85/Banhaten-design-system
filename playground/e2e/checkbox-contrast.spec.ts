@@ -1,6 +1,6 @@
 import { expect, test, type Locator, type Page } from "@playwright/test"
 
-const themes = ["gray", "blue", "brown", "orange", "green", "purple", "teal"]
+const themes = ["gray", "blue", "brown", "orange", "green", "purple", "teal", "yellow", "pink", "olive"]
 
 test("keeps every checked checkbox consumer at 3:1 in dark themes", async ({
   page,

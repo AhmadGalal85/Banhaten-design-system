@@ -105,7 +105,7 @@ the utility source; neither generated file should be edited directly.
 Token modes:
 
 - Color mode: light and dark.
-- Brand theme: `blue`, `gray`, `brown`, `orange`, `green`, `purple`, `teal`.
+- Brand theme: `blue`, `gray`, `brown`, `orange`, `green`, `purple`, `teal`, `yellow`, `pink`, `olive`.
 - Radius mode: `default`, `rounded`, `sharp`.
 - Direction: inherited LTR or RTL, with component-level `dir` support where needed.
 
