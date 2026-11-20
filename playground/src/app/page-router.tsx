@@ -11,6 +11,7 @@ import { getPageFromHash, type PlaygroundPage } from "./navigation"
 import type { BrandTheme, Direction, RadiusMode, Theme } from "./types"
 
 const NewComponentsPage = lazyPage(() => import("../new-components-page"), (module) => module.default)
+const IconsFoundationPage = lazyPage(() => import("./icons-page"), (module) => module.IconsPage)
 const AssetsPage = lazyPage(() => import("../pages/AssetsPage"), (module) => module.AssetsPage)
 const AccordionComponentPage = lazyPage(() => import("../pages/AccordionPage"), (module) => module.AccordionPage)
 const AlertDialogComponentPage = lazyPage(() => import("../pages/AlertDialogPage"), (module) => module.AlertDialogPage)
@@ -132,6 +133,7 @@ const staticPageRoutes = {
   "ai-lab": () => <AiLabPage />,
   typography: () => <TypographyPage />,
   assets: () => <AssetsPage />,
+  icons: () => <IconsFoundationPage />,
   button: ({ direction, tokens }) => (
     <ButtonComponentPage direction={direction} tokens={tokens} />
   ),

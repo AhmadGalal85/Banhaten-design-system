@@ -1,3 +1,5 @@
+import "../../new-components-page.css"
+
 import { IconExplorer } from "./IconExplorer"
 
 export default function IconsPage() {

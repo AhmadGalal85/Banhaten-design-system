@@ -301,17 +301,8 @@ export const staticPageDefinitions = [
     href: "#icons",
     icon: Code2Icon,
     id: "icons",
-    installable: false,
-    kind: "new-component",
+    kind: "foundation",
     label: "Icons",
-    layout: { mainPadding: "inline-none", wideContent: true },
-    newComponent: {
-      description:
-        "Open-source icon pack review and semantic icon mapping, now living inside the Banhaten playground.",
-      eyebrow: "Icon system",
-      sectionPadding: "inset",
-      title: "Icons",
-    },
   },
   {
     group: "Components",
