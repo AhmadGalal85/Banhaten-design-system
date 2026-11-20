@@ -202,7 +202,10 @@ const CommandGroup = React.forwardRef<HTMLDivElement, CommandGroupProps>(
         data-slot="command-group"
         ref={ref}
         className={cn(
-          "overflow-hidden p-[var(--bh-space-xs-4)] text-[var(--bh-content-default)] [&_[cmdk-group-heading]]:px-[var(--bh-space-md-8)] [&_[cmdk-group-heading]]:py-[var(--bh-space-sm-6)] [&_[cmdk-group-heading]]:text-[length:var(--bh-text-body-xs-medium-font-size)] [&_[cmdk-group-heading]]:font-[var(--bh-text-body-xs-medium-font-weight)] [&_[cmdk-group-heading]]:leading-[var(--bh-text-body-xs-medium-line-height)] [&_[cmdk-group-heading]]:tracking-[var(--bh-text-body-xs-medium-letter-spacing)] [&_[cmdk-group-heading]]:text-[var(--bh-content-muted)]",
+          // No side or bottom padding: CommandList's 8px is the whole gap, so rows
+          // sit 8px from the panel sides and the last row 8px from the bottom
+          // (Figma Group). The heading's 12px keeps its text 20px in, like Figma.
+          "overflow-hidden px-0 pt-[var(--bh-space-xs-4)] pb-0 text-[var(--bh-content-default)] [&_[cmdk-group-heading]]:px-[var(--bh-space-xl-12)] [&_[cmdk-group-heading]]:py-[var(--bh-space-sm-6)] [&_[cmdk-group-heading]]:text-[length:var(--bh-text-body-xs-medium-font-size)] [&_[cmdk-group-heading]]:font-[var(--bh-text-body-xs-medium-font-weight)] [&_[cmdk-group-heading]]:leading-[var(--bh-text-body-xs-medium-line-height)] [&_[cmdk-group-heading]]:tracking-[var(--bh-text-body-xs-medium-letter-spacing)] [&_[cmdk-group-heading]]:text-[var(--bh-content-muted)]",
           className
         )}
         {...props}
@@ -223,7 +226,9 @@ const CommandItem = React.forwardRef<HTMLDivElement, CommandItemProps>(
         data-slot="command-item"
         ref={ref}
         className={cn(
-          "relative flex min-h-[var(--bh-space-9xl-64)] cursor-default select-none items-center gap-[var(--bh-space-xl-12)] rounded-[var(--bh-radius-lg-8)] p-[var(--bh-space-xl-12)] text-start text-[length:var(--bh-text-body-sm-medium-font-size)] font-[var(--bh-text-body-sm-medium-font-weight)] leading-[var(--bh-text-body-sm-medium-line-height)] tracking-[var(--bh-text-body-sm-medium-letter-spacing)] text-[var(--bh-content-default)] outline-none data-[disabled=true]:pointer-events-none data-[disabled=true]:text-[var(--bh-content-disabled)] data-[selected=true]:bg-[var(--bh-interactive-ghost-hover)]",
+          // Figma CommandBar Item: 6px top/bottom, 8px sides, 8px gap, no fixed
+          // height, so a two-line row is 48px and a single-line icon row 44px.
+          "relative flex cursor-default select-none items-center gap-[var(--bh-space-md-8)] rounded-[var(--bh-radius-lg-8)] px-[var(--bh-space-md-8)] py-[var(--bh-space-sm-6)] text-start text-[length:var(--bh-text-body-sm-medium-font-size)] font-[var(--bh-text-body-sm-medium-font-weight)] leading-[var(--bh-text-body-sm-medium-line-height)] tracking-[var(--bh-text-body-sm-medium-letter-spacing)] text-[var(--bh-content-default)] outline-none data-[disabled=true]:pointer-events-none data-[disabled=true]:text-[var(--bh-content-disabled)] data-[selected=true]:bg-[var(--bh-interactive-ghost-hover)]",
           className
         )}
         {...props}
