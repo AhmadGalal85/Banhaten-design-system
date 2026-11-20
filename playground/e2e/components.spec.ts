@@ -433,7 +433,7 @@ test.describe("documentation shell", () => {
     await page.getByRole("button", { name: "Customize settings" }).click()
 
     const dialog = page.getByRole("dialog", { name: "Customize" })
-    const dialogHeading = dialog.getByRole("heading", { name: "Customize" })
+    const dialogHeading = dialog.getByRole("heading", { name: "Mode" })
     const blueTheme = dialog.getByRole("button", { name: "Blue" })
     const greenTheme = dialog.getByRole("button", { name: "Green" })
     const purpleTheme = dialog.getByRole("button", { name: "Purple" })
@@ -452,9 +452,6 @@ test.describe("documentation shell", () => {
     await greenTheme.hover()
     await expect(page.locator("html")).toHaveAttribute("data-theme", "green")
     await expect(greenTheme).toHaveAttribute("data-previewing", "true")
-    await expect(
-      dialog.getByText("Previewing Green · move away to restore", { exact: true })
-    ).toBeVisible()
     await expect.poll(getSelectedModeBackground).not.toBe(initialModeBackground)
 
     const greenBox = await greenTheme.boundingBox()
@@ -471,9 +468,7 @@ test.describe("documentation shell", () => {
 
     await purpleTheme.hover()
     await expect(page.locator("html")).toHaveAttribute("data-theme", "purple")
-    await expect(
-      dialog.getByText("Previewing Purple · move away to restore", { exact: true })
-    ).toBeVisible()
+    await expect(purpleTheme).toHaveAttribute("data-previewing", "true")
     await dialogHeading.hover()
     await expect(page.locator("html")).toHaveAttribute("data-theme", "gray")
     await expect.poll(getSelectedModeBackground).toBe(initialModeBackground)
@@ -502,11 +497,11 @@ test.describe("documentation shell", () => {
 
     await dialog.getByRole("combobox", { name: "English font" }).click()
     const geistSans = page.getByRole("option", {
-      name: "Aa Geist Sans",
+      name: "Geist Sans",
       exact: true,
     })
     const inter = page.getByRole("option", {
-      name: "Aa Inter Default",
+      name: "Inter",
       exact: true,
     })
     await geistSans.hover()

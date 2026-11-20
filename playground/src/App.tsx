@@ -3,8 +3,6 @@ import {
   BookOpenIcon,
   CheckIcon,
   ChevronDownIcon,
-  CircleDotIcon,
-  LanguagesIcon,
   MoonIcon,
   SearchIcon,
   SunIcon,
@@ -27,9 +25,6 @@ import {
 import {
   arabicFontOptions,
   englishFontOptions,
-  getArabicFontOption,
-  getEnglishFontOption,
-  getFontOptionLabel,
   type FontOption,
 } from "./app/font-options"
 import {
@@ -181,13 +176,13 @@ export function App() {
           <DisplaySettingsMenu
             activeBrandTheme={activeBrandTheme}
             arabicFont={arabicFont}
+            onArabicFontChange={setArabicFont}
             brandTheme={brandTheme}
             direction={direction}
             englishFont={englishFont}
             radiusMode={radiusMode}
             theme={theme}
             previewedBrandTheme={displayPreview?.brandTheme}
-            onArabicFontChange={setArabicFont}
             onBrandThemeChange={setBrandTheme}
             onDirectionChange={setDirection}
             onEnglishFontChange={setEnglishFont}
@@ -348,9 +343,6 @@ function DisplaySettingsMenu({
   const panelRef = React.useRef<HTMLDivElement>(null)
   const triggerRef = React.useRef<HTMLButtonElement>(null)
   const panelId = React.useId()
-  const panelTitleId = React.useId()
-  const activeEnglishFont = getEnglishFontOption(englishFont)
-  const activeArabicFont = getArabicFontOption(arabicFont)
   const previewedBrandThemeOption = previewedBrandTheme
     ? brandThemes.find((item) => item.id === previewedBrandTheme)
     : undefined
@@ -448,36 +440,15 @@ function DisplaySettingsMenu({
 
       {open ? (
         <div
-          aria-labelledby={panelTitleId}
+          aria-label="Customize"
           aria-modal="true"
-          className="fixed inset-x-4 top-14 z-50 max-h-[calc(100vh-var(--bh-space-8xl-64))] w-auto max-w-none overflow-y-auto rounded-[var(--bh-menu-radius)] bg-[var(--bh-menu-bg)] shadow-[var(--elevation-menu)] sm:absolute sm:inset-x-auto sm:end-0 sm:top-[calc(100%+var(--bh-space-xs-4))] sm:max-h-[min(80vh,42rem)] sm:w-[calc(100vw-var(--bh-space-6xl-32))] sm:max-w-[25rem]"
+          className="fixed inset-x-4 top-14 z-50 max-h-[calc(100vh-var(--bh-space-8xl-64))] w-auto max-w-none overflow-y-auto rounded-[var(--bh-menu-radius)] bg-[var(--bh-menu-bg)] shadow-[var(--elevation-menu)] sm:absolute sm:inset-x-auto sm:end-0 sm:top-[calc(100%+var(--bh-space-xs-4))] sm:max-h-[min(80vh,42rem)] sm:w-[calc(100vw-var(--bh-space-6xl-32))] sm:max-w-[22rem]"
           data-display-panel="true"
           id={panelId}
           ref={panelRef}
           role="dialog"
         >
-          <div className="grid w-full gap-4 p-4">
-            <div className="flex min-w-0 items-start justify-between gap-3">
-              <div className="min-w-0">
-                <h2
-                  className="truncate text-sm font-semibold text-[var(--bh-content-default)]"
-                  id={panelTitleId}
-                >
-                  Customize
-                </h2>
-                <p className="mt-0.5 truncate text-xs text-[var(--bh-content-subtle)]">
-                  {previewedBrandThemeOption
-                    ? `Previewing ${previewedBrandThemeOption.label} · move away to restore`
-                    : `${activeBrandTheme.label} / ${
-                        theme === "light" ? "Light" : "Dark"
-                      } / ${direction.toUpperCase()} / ${
-                        radiusModes.find((item) => item.id === radiusMode)?.label
-                      } / ${getFontOptionLabel(activeEnglishFont)} / ${getFontOptionLabel(
-                        activeArabicFont
-                      )}`}
-                </p>
-              </div>
-            </div>
+          <div className="grid w-full gap-4 p-5">
 
             <DisplayMenuSection title="Mode">
               <div className="grid grid-cols-2 gap-2" role="group" aria-label="Mode">
@@ -544,7 +515,6 @@ function DisplaySettingsMenu({
               >
                 {(["ltr", "rtl"] as const).map((item) => (
                   <Button
-                    className="justify-start"
                     data-display-option={`direction-${item}`}
                     key={item}
                     size="md"
@@ -552,7 +522,6 @@ function DisplaySettingsMenu({
                     variant={direction === item ? "default" : "outline"}
                     onClick={() => onDirectionChange(item)}
                   >
-                    <LanguagesIcon aria-hidden="true" data-icon="inline-start" />
                     {item.toUpperCase()}
                   </Button>
                 ))}
@@ -598,8 +567,9 @@ function DisplaySettingsMenu({
               <div className="grid grid-cols-3 gap-2" role="group" aria-label="Radius">
                 {radiusModes.map((item) => (
                   <Button
-                    className="justify-start"
+                    // Each option previews its own corner style.
                     data-display-option={`radius-${item.id}`}
+                    data-radius={item.id}
                     key={item.id}
                     size="md"
                     type="button"
@@ -612,7 +582,6 @@ function DisplaySettingsMenu({
                       onPreviewChange
                     )}
                   >
-                    <CircleDotIcon aria-hidden="true" data-icon="inline-start" />
                     {item.label}
                   </Button>
                 ))}
@@ -718,24 +687,14 @@ function FontSelect<T extends string>({
       selectValue={value}
       size="sm"
       triggerClassName="min-w-0"
-      value={getFontOptionLabel(activeOption)}
+      value={activeOption.label}
       onValueChange={(nextValue) => onChange(nextValue as T)}
       triggerProps={{ "aria-label": ariaLabel }}
     >
       {options.map((option) => (
         <SelectMenuItem
-          addonText={option.isDefault ? "Default" : undefined}
           key={option.id}
           label={option.label}
-          media={
-            <span
-              className="text-sm font-medium"
-              dir={dir}
-              style={{ fontFamily: option.cssFamily }}
-            >
-              {option.sample}
-            </span>
-          }
           selected={value === option.id}
           value={option.id}
           onPointerEnter={() => onPreviewChange(option.id)}

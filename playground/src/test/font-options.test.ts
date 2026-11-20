@@ -12,7 +12,7 @@ describe("Arabic font options", () => {
     expect(arabicFontOptions.filter((option) => option.isDefault)).toEqual([
       expect.objectContaining({
         id: "noto-sans-arabic",
-        label: "Noto Sans Arabic",
+        label: "Noto Sans",
       }),
     ])
     expect(getArabicFontOption(defaultArabicFont).cssFamily).toBe(

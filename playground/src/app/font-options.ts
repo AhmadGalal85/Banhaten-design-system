@@ -4,7 +4,6 @@ export type FontOption<T extends string> = {
   id: T
   isDefault?: boolean
   label: string
-  sample: string
   cssFamily: string
   weights: readonly number[]
 }
@@ -17,21 +16,18 @@ export const englishFontOptions = [
     id: "inter",
     isDefault: true,
     label: "Inter",
-    sample: "Aa",
     cssFamily: '"Inter", sans-serif',
     weights: [400, 500, 600, 700],
   },
   {
     id: "geist-sans",
     label: "Geist Sans",
-    sample: "Aa",
     cssFamily: '"Geist Sans", sans-serif',
     weights: [400, 500, 600, 700],
   },
   {
     id: "geist-mono",
     label: "Geist Mono",
-    sample: "Aa 01",
     cssFamily: '"Geist Mono", monospace',
     weights: [400, 500, 600, 700],
   },
@@ -41,15 +37,13 @@ export const arabicFontOptions = [
   {
     id: "noto-sans-arabic",
     isDefault: true,
-    label: "Noto Sans Arabic",
-    sample: "\u0639\u0631\u0628\u064a",
+    label: "Noto Sans",
     cssFamily: '"Noto Sans Arabic", sans-serif',
     weights: [100, 200, 300, 400, 500, 600, 700, 800, 900],
   },
   {
     id: "ibm-plex-sans-arabic",
-    label: "IBM Plex Sans Arabic",
-    sample: "\u0639\u0631\u0628\u064a",
+    label: "IBM Plex Sans",
     cssFamily: '"IBM Plex Sans Arabic", sans-serif',
     weights: [100, 200, 300, 400, 500, 600, 700],
   },
@@ -127,6 +121,3 @@ export function getArabicFontOption(font: ArabicFont) {
   )
 }
 
-export function getFontOptionLabel(option: FontOption<string>) {
-  return option.isDefault ? `Default (${option.label})` : option.label
-}
