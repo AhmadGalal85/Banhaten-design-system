@@ -475,6 +475,27 @@
     ],
     "chat-bubble": [
       {
+        "version": "unreleased",
+        "date": null,
+        "type": "Added",
+        "text": "`ChatMessage` (beta) takes a `name` prop for group threads: the sender name sits above the bubbles in body-2xs medium `--bh-content-subtle`, inset 12px so it starts where the bubble text starts, and the avatar stays level with the last bubble. The Chat Bubble docs page has a \"With sender name\" example and a Name toggle in the anatomy. The Figma Chat Message set has matching `Show name`, `Name` and `RTL name` properties (off by default), and its Examples boards have the same group-chat row.",
+        "details": []
+      },
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Added",
+        "text": "`ChatReactions` (beta), the emoji reaction pill for chat threads, and a `reactions` slot on `ChatBubble`. The pill overlaps the bubble's bottom edge at its inline end (received) or start (sent), shows up to three emoji and then the total count (\"👍 4\", \"😍🙏👏 7\", \"99+\"), takes a brand border and count when one of the reactions is yours, and becomes a button with `onClick`. A 2px ring in the thread background cuts it out of the bubble; it has no shadow. The avatar stays level with a bubble that has reactions. The Chat Bubble docs page has \"With reactions\" and \"Reaction pill\" examples. The Figma library has a matching Chat Reactions set (Reacted × RTL; Emoji, Count, Show count) and a Show reactions toggle on Chat Message.",
+        "details": []
+      },
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Changed",
+        "text": "`ChatMessage` (beta) lines up with its bubbles. The avatar sits level with the last bubble instead of the meta line, and the meta line (time, \"Seen\") is inset 12px so it starts where the bubble text starts. The docs, demos and catalog now pass `Avatar size=\"lg\"` (36px), the height of a one-line bubble, instead of `sm` (24px); pass `size=\"lg\"` in your own threads to match. The Figma Chat Message set matches.",
+        "details": []
+      },
+      {
         "version": "0.13.0",
         "date": "2026-11-19",
         "type": "Added",

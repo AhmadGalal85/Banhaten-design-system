@@ -1424,7 +1424,7 @@
       ]
     },
     "chat-bubble": {
-      "description": "Conversation message primitives: ChatMessage lays out an avatar, a column of bubbles and a meta line, mirrored by sender and direction; ChatBubble is the received or sent message surface.",
+      "description": "Conversation message primitives: ChatMessage lays out an avatar, a sender name, a column of bubbles and a meta line, mirrored by sender and direction; ChatBubble is the received or sent message surface; ChatReactions is the emoji reaction pill that hangs off a bubble.",
       "lifecycle": "beta",
       "since": "0.13.0",
       "figma": {
@@ -1437,6 +1437,10 @@
           {
             "name": "Chat Bubble",
             "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=7463-2532"
+          },
+          {
+            "name": "Chat Reactions",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=7580-2926"
           }
         ]
       },
@@ -1445,7 +1449,8 @@
       },
       "parts": [
         "ChatMessage",
-        "ChatBubble"
+        "ChatBubble",
+        "ChatReactions"
       ],
       "supportedExports": [
         {
@@ -1453,8 +1458,10 @@
           "values": [
             "ChatBubble",
             "ChatMessage",
+            "ChatReactions",
             "chatBubbleVariants",
-            "chatMessageVariants"
+            "chatMessageVariants",
+            "chatReactionsVariants"
           ]
         }
       ],
@@ -1467,17 +1474,42 @@
         "avatar": {
           "type": "React.ReactNode",
           "default": null,
-          "description": "Used by ChatMessage. Shown beside the message and aligned to its bottom edge, next to the meta line when there is one; usually an Avatar with size=\"sm\"."
+          "description": "Used by ChatMessage. Shown beside the message, level with the last bubble rather than the meta line; usually an Avatar with size=\"lg\" (36px), the height of a one-line bubble."
         },
         "meta": {
           "type": "React.ReactNode",
           "default": null,
           "description": "Used by ChatMessage. A small subtle line under the bubbles for the time, a read receipt, or a sending state."
         },
+        "name": {
+          "type": "React.ReactNode",
+          "default": null,
+          "description": "Used by ChatMessage. The sender name above the bubbles, inset 12px so it starts where the bubble text starts; for group threads where several people reply."
+        },
         "variant": {
           "type": "\"received\" | \"sent\"",
           "default": "from of the enclosing ChatMessage, else received",
           "description": "Used by ChatBubble. Sets the bubble surface directly, for bubbles outside a ChatMessage."
+        },
+        "reactions": {
+          "type": "React.ReactNode",
+          "default": null,
+          "description": "Used by ChatBubble. Usually a ChatReactions pill. It overlaps the bubble bottom edge by 8px, at the inline end of a received bubble and the inline start of a sent one; the bubble grows to fit it and the avatar stays level with the bubble."
+        },
+        "ChatReactions.reactions": {
+          "type": "{ emoji: string; count?: number; label?: string; reacted?: boolean }[]",
+          "default": null,
+          "description": "Required by ChatReactions. One entry per emoji in display order; count defaults to 1, label is the spoken name, reacted marks the current user’s reaction and gives the pill a brand border and count."
+        },
+        "ChatReactions.max": {
+          "type": "number",
+          "default": 3,
+          "description": "How many different emoji show before the rest fold into the count. The count is the total number of reactions and shows when it is more than one, capped at 99+."
+        },
+        "ChatReactions.onClick": {
+          "type": "(event) => void",
+          "default": null,
+          "description": "Makes the pill a button, for opening who reacted. Without it the pill is a labelled image."
         }
       },
       "variants": [
@@ -1510,15 +1542,32 @@
         "examples/chat-bubble-demo.tsx"
       ],
       "tokens": [
+        "--bh-bg-default",
         "--bh-bg-neutral-subtle",
+        "--bh-bg-raised",
+        "--bh-bg-raised-hover",
+        "--bh-border-brand-subtle",
+        "--bh-border-subtle",
+        "--bh-border-width-default",
+        "--bh-content-brand-default",
         "--bh-content-default",
         "--bh-content-on-brand",
         "--bh-content-subtle",
         "--bh-interactive-brand-default",
         "--bh-radius-2xl-12",
+        "--bh-radius-full",
+        "--bh-space-3xl-16",
+        "--bh-space-5xl-24",
         "--bh-space-md-8",
+        "--bh-space-none",
+        "--bh-space-sm-6",
         "--bh-space-xl-12",
         "--bh-space-xs-4",
+        "--bh-space-xxs-2",
+        "--bh-text-body-2xs-medium-font-size",
+        "--bh-text-body-2xs-medium-font-weight",
+        "--bh-text-body-2xs-medium-letter-spacing",
+        "--bh-text-body-2xs-medium-line-height",
         "--bh-text-body-2xs-regular-font-size",
         "--bh-text-body-2xs-regular-font-weight",
         "--bh-text-body-2xs-regular-letter-spacing",
@@ -1526,7 +1575,12 @@
         "--bh-text-body-sm-regular-font-size",
         "--bh-text-body-sm-regular-font-weight",
         "--bh-text-body-sm-regular-letter-spacing",
-        "--bh-text-body-sm-regular-line-height"
+        "--bh-text-body-sm-regular-line-height",
+        "--bh-text-body-xs-medium-font-size",
+        "--bh-text-body-xs-medium-font-weight",
+        "--bh-text-body-xs-medium-letter-spacing",
+        "--bh-text-body-xs-medium-line-height",
+        "--elevation-component-focus-ring-sm"
       ]
     },
     "chart": {

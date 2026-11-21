@@ -116,7 +116,7 @@ export function Demo({ direction }: { direction: DemoDirection }) {
           return (
             <ChatMessage
               avatar={
-                <Avatar size="sm">
+                <Avatar size="lg">
                   <AvatarImage alt="" src={mine ? customerPortrait : agentPortrait} />
                   <AvatarFallback>
                     {mine ? text.customerInitials : text.agentInitials}

@@ -244,7 +244,7 @@
       "name": "chat-bubble",
       "type": "registry:component",
       "title": "Chat Bubble",
-      "description": "Conversation message primitives: ChatMessage lays out an avatar, a column of bubbles and a meta line, mirrored by sender and direction; ChatBubble is the received or sent message surface.",
+      "description": "Conversation message primitives: ChatMessage lays out an avatar, a sender name, a column of bubbles and a meta line, mirrored by sender and direction; ChatBubble is the received or sent message surface; ChatReactions is the emoji reaction pill that hangs off a bubble.",
       "author": "Ahmad Galal",
       "registryDependencies": [
         "base"

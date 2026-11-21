@@ -3,7 +3,7 @@ import { PaperclipIcon } from "lucide-react"
 import { castPortrait } from "../lib/portraits"
 import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
-import { ChatBubble, ChatMessage } from "@/components/ui/chat-bubble"
+import { ChatBubble, ChatMessage, ChatReactions } from "@/components/ui/chat-bubble"
 import { Tag } from "@/components/ui/tag"
 
 const agentPortrait = castPortrait("Menna Hassan")
@@ -11,7 +11,7 @@ const customerPortrait = castPortrait("Malek Adel")
 
 function AgentAvatar() {
   return (
-    <Avatar size="sm">
+    <Avatar size="lg">
       <AvatarImage alt="Menna" src={agentPortrait} />
       <AvatarFallback>MH</AvatarFallback>
     </Avatar>
@@ -20,14 +20,25 @@ function AgentAvatar() {
 
 function CustomerAvatar() {
   return (
-    <Avatar size="sm">
+    <Avatar size="lg">
       <AvatarImage alt="Malek" src={customerPortrait} />
       <AvatarFallback>MA</AvatarFallback>
     </Avatar>
   )
 }
 
-const avatarCode = `<Avatar size="sm">
+const lailaPortrait = castPortrait("Laila Mansour")
+
+function LailaAvatar() {
+  return (
+    <Avatar size="lg">
+      <AvatarImage alt="Laila" src={lailaPortrait} />
+      <AvatarFallback>LM</AvatarFallback>
+    </Avatar>
+  )
+}
+
+const avatarCode =`<Avatar size="lg">
   <AvatarImage alt="Menna" src="/avatars/avatar-02.jpg" />
   <AvatarFallback>MH</AvatarFallback>
 </Avatar>`
@@ -76,6 +87,14 @@ export function ChatBubblePage() {
               { id: "sent", label: "sent" },
             ],
           },
+          {
+            id: "name",
+            label: "Name",
+            values: [
+              { id: "off", label: "off" },
+              { id: "on", label: "on" },
+            ],
+          },
         ],
         render: (selection) => (
           <div className="w-full max-w-md">
@@ -83,6 +102,13 @@ export function ChatBubblePage() {
               avatar={selection.from === "sent" ? <CustomerAvatar /> : <AgentAvatar />}
               from={selection.from as "received" | "sent"}
               meta="10:42 AM"
+              name={
+                selection.name === "on"
+                  ? selection.from === "sent"
+                    ? "Malek Adel"
+                    : "Menna Hassan"
+                  : undefined
+              }
             >
               <ChatBubble>The payslip for October is ready.</ChatBubble>
             </ChatMessage>
@@ -124,6 +150,137 @@ const chatBubbleAlternatives: DocAlternative[] = [
         <ChatMessage avatar={<AgentAvatar />} meta="10:43 AM">
           <ChatBubble>I can see it. I’ll ask your manager to approve it today.</ChatBubble>
         </ChatMessage>
+      </div>
+    ),
+  },
+  {
+    id: "sender-name",
+    title: "With sender name",
+    code: `<div aria-label="Team chat" className="flex w-full max-w-md flex-col gap-[var(--bh-space-xl-12)]" role="log">
+  <ChatMessage avatar={<AgentAvatar />} meta="10:41 AM" name="Menna Hassan">
+    <ChatBubble>Who can cover the Thursday release?</ChatBubble>
+  </ChatMessage>
+  <ChatMessage avatar={<LailaAvatar />} meta="10:42 AM" name="Laila Mansour">
+    <ChatBubble>I can, if Seif reviews the notes.</ChatBubble>
+  </ChatMessage>
+  <ChatMessage avatar={<CustomerAvatar />} from="sent" meta="10:43 AM">
+    <ChatBubble>I’ll pair with Laila on it.</ChatBubble>
+  </ChatMessage>
+</div>`,
+    children: (
+      <div
+        aria-label="Team chat"
+        className="flex w-full max-w-md flex-col gap-[var(--bh-space-xl-12)]"
+        role="log"
+      >
+        <ChatMessage avatar={<AgentAvatar />} meta="10:41 AM" name="Menna Hassan">
+          <ChatBubble>Who can cover the Thursday release?</ChatBubble>
+        </ChatMessage>
+        <ChatMessage avatar={<LailaAvatar />} meta="10:42 AM" name="Laila Mansour">
+          <ChatBubble>I can, if Seif reviews the notes.</ChatBubble>
+        </ChatMessage>
+        <ChatMessage avatar={<CustomerAvatar />} from="sent" meta="10:43 AM">
+          <ChatBubble>I’ll pair with Laila on it.</ChatBubble>
+        </ChatMessage>
+      </div>
+    ),
+  },
+  {
+    id: "reactions",
+    title: "With reactions",
+    code: `import { ChatReactions } from "@/components/ui/chat-bubble"
+
+<div aria-label="Team chat" className="flex w-full max-w-md flex-col gap-[var(--bh-space-xl-12)]" role="log">
+  <ChatMessage avatar={<AgentAvatar />} meta="10:41 AM" name="Menna Hassan">
+    <ChatBubble reactions={<ChatReactions reactions={[{ emoji: "🎉", label: "Party popper" }]} />}>
+      We just passed 10,000 active users, two weeks early!
+    </ChatBubble>
+  </ChatMessage>
+  <ChatMessage avatar={<CustomerAvatar />} from="sent" meta="10:42 AM">
+    <ChatBubble reactions={<ChatReactions reactions={[{ emoji: "🚀", count: 3, label: "Rocket" }]} />}>
+      Amazing work. Let’s celebrate at Friday’s all-hands.
+    </ChatBubble>
+  </ChatMessage>
+  <ChatMessage avatar={<LailaAvatar />} meta="10:44 AM" name="Laila Mansour">
+    <ChatBubble
+      reactions={
+        <ChatReactions
+          onClick={() => {}}
+          reactions={[
+            { emoji: "😍", count: 2, label: "Heart eyes" },
+            { emoji: "🙏", count: 1, label: "Folded hands", reacted: true },
+            { emoji: "👏", count: 1, label: "Clapping" },
+            { emoji: "🔥", count: 1, label: "Fire" },
+          ]}
+        />
+      }
+    >
+      The new onboarding cut sign-up drop-off by almost half.
+    </ChatBubble>
+  </ChatMessage>
+</div>`,
+    children: (
+      <div
+        aria-label="Team chat"
+        className="flex w-full max-w-md flex-col gap-[var(--bh-space-xl-12)]"
+        role="log"
+      >
+        <ChatMessage avatar={<AgentAvatar />} meta="10:41 AM" name="Menna Hassan">
+          <ChatBubble reactions={<ChatReactions reactions={[{ emoji: "🎉", label: "Party popper" }]} />}>
+            We just passed 10,000 active users, two weeks early!
+          </ChatBubble>
+        </ChatMessage>
+        <ChatMessage avatar={<CustomerAvatar />} from="sent" meta="10:42 AM">
+          <ChatBubble reactions={<ChatReactions reactions={[{ emoji: "🚀", count: 3, label: "Rocket" }]} />}>
+            Amazing work. Let’s celebrate at Friday’s all-hands.
+          </ChatBubble>
+        </ChatMessage>
+        <ChatMessage avatar={<LailaAvatar />} meta="10:44 AM" name="Laila Mansour">
+          <ChatBubble
+            reactions={
+              <ChatReactions
+                onClick={() => {}}
+                reactions={[
+                  { emoji: "😍", count: 2, label: "Heart eyes" },
+                  { emoji: "🙏", count: 1, label: "Folded hands", reacted: true },
+                  { emoji: "👏", count: 1, label: "Clapping" },
+                  { emoji: "🔥", count: 1, label: "Fire" },
+                ]}
+              />
+            }
+          >
+            The new onboarding cut sign-up drop-off by almost half.
+          </ChatBubble>
+        </ChatMessage>
+      </div>
+    ),
+  },
+  {
+    id: "reaction-pill",
+    title: "Reaction pill",
+    code: `<div className="flex flex-wrap items-center gap-[var(--bh-space-xl-12)]">
+  <ChatReactions reactions={[{ emoji: "👍" }]} />
+  <ChatReactions reactions={[{ emoji: "👍", count: 4 }]} />
+  <ChatReactions reactions={[{ emoji: "😂" }, { emoji: "🔥" }]} />
+  <ChatReactions reactions={[{ emoji: "😍", count: 2 }, { emoji: "🙏" }, { emoji: "👏" }, { emoji: "🔥", count: 3 }]} />
+  <ChatReactions reactions={[{ emoji: "👍", count: 2, reacted: true }]} />
+  <ChatReactions reactions={[{ emoji: "🎉", count: 128 }]} />
+</div>`,
+    children: (
+      <div className="flex flex-wrap items-center gap-[var(--bh-space-xl-12)]">
+        <ChatReactions reactions={[{ emoji: "👍" }]} />
+        <ChatReactions reactions={[{ emoji: "👍", count: 4 }]} />
+        <ChatReactions reactions={[{ emoji: "😂" }, { emoji: "🔥" }]} />
+        <ChatReactions
+          reactions={[
+            { emoji: "😍", count: 2 },
+            { emoji: "🙏" },
+            { emoji: "👏" },
+            { emoji: "🔥", count: 3 },
+          ]}
+        />
+        <ChatReactions reactions={[{ emoji: "👍", count: 2, reacted: true }]} />
+        <ChatReactions reactions={[{ emoji: "🎉", count: 128 }]} />
       </div>
     ),
   },
