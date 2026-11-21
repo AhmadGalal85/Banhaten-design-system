@@ -161,9 +161,36 @@
       ]
     },
     "alert-dialog": {
-      "keyboard": [],
-      "semantics": [],
-      "rtl": []
+      "keyboard": [
+        {
+          "file": "playground/src/test/alert-dialog.test.tsx",
+          "test": "focuses Cancel on open and closes on Escape"
+        }
+      ],
+      "semantics": [
+        {
+          "file": "playground/src/test/alert-dialog.test.tsx",
+          "test": "focuses Cancel on open and closes on Escape"
+        },
+        {
+          "file": "playground/src/test/alert-dialog.test.tsx",
+          "test": "gives a tinted footer an Secondary Cancel and a plain footer a Soft Cancel"
+        },
+        {
+          "file": "playground/src/test/alert-dialog.test.tsx",
+          "test": "is an alert dialog named by its title and described by its description"
+        },
+        {
+          "file": "playground/src/test/alert-dialog.test.tsx",
+          "test": "keeps the alert dialog semantics in right to left"
+        }
+      ],
+      "rtl": [
+        {
+          "file": "playground/src/test/alert-dialog.test.tsx",
+          "test": "keeps the alert dialog semantics in right to left"
+        }
+      ]
     },
     "app-header": {
       "keyboard": [],
@@ -854,6 +881,10 @@
       "keyboard": [],
       "semantics": [
         {
+          "file": "playground/src/test/alert-dialog.test.tsx",
+          "test": "passes a warning intent through to a primary confirm"
+        },
+        {
           "file": "playground/src/test/component-smoke.test.tsx",
           "test": "ConfirmModal renders alert-dialog semantics and safe actions"
         },
@@ -867,7 +898,19 @@
         },
         {
           "file": "playground/src/test/modal-command-parts.test.tsx",
+          "test": "centers the header and takes the tone from ConfirmModal intent"
+        },
+        {
+          "file": "playground/src/test/modal-command-parts.test.tsx",
+          "test": "matches the Alert Dialog: no icon by default, tinted footer with an Secondary Cancel"
+        },
+        {
+          "file": "playground/src/test/modal-command-parts.test.tsx",
           "test": "renders a 48px status-tinted featured icon above the title when stacked"
+        },
+        {
+          "file": "playground/src/test/modal-command-parts.test.tsx",
+          "test": "uses a Soft Cancel on the plain footer"
         }
       ],
       "rtl": [

@@ -1,4 +1,4 @@
-export type ModalSize = "sm" | "default" | "lg"
+export type ModalSize = "sm" | "md" | "lg"
 export type ModalDirection = "ltr" | "rtl"
 export type ModalIntent = "default" | "warning" | "danger"
 
@@ -23,9 +23,9 @@ export const modalSizes: ModalSizeSpec[] = [
     rtlHeight: "198px",
   },
   {
-    id: "default",
+    id: "md",
     figmaLabel: "Default",
-    label: "Default",
+    label: "Medium",
     nodeId: "227:5487",
     width: "560px",
     ltrHeight: "198px",

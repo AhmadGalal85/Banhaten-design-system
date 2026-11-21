@@ -65,17 +65,47 @@ describe("Modal featured icon header", () => {
         headerLayout="centered"
         intent="danger"
         open
+        showIcon
         title="Delete project"
       />
     )
 
-    const header = document.querySelector('[data-slot="modal-header"]')
-    expect(header).toHaveAttribute("data-layout", "centered")
-    expect(header?.className).toContain("items-center")
-    expect(
-      header?.querySelector('[data-slot="modal-featured-icon"]')
-    ).toHaveAttribute("data-tone", "danger")
-    expect(header?.querySelector('[data-slot="modal-header-icon"]')).toBeNull()
+    const dialog = screen.getByRole("alertdialog")
+    expect(dialog).toHaveAttribute("data-align", "center")
+    const header = document.querySelector('[data-slot="alert-dialog-header"]')
+    expect(header?.className).toContain("group-data-[align=center]/alert-dialog:items-center")
+    const icon = header?.querySelector('[data-slot="modal-featured-icon"]')
+    expect(icon).toHaveAttribute("data-tone", "danger")
+    expect(header?.firstElementChild).toBe(icon)
+  })
+
+  it("matches the Alert Dialog: no icon by default, tinted footer with an Secondary Cancel", () => {
+    render(<ConfirmModal confirmLabel="Delete project" open title="Delete project?" />)
+
+    expect(screen.getByRole("alertdialog")).toHaveAttribute("data-align", "start")
+    expect(document.querySelector('[data-slot="modal-featured-icon"]')).toBeNull()
+    const footer = document.querySelector('[data-slot="alert-dialog-footer"]')
+    expect(footer).toHaveAttribute("data-appearance", "tinted")
+    expect(footer?.className).toContain("flex-col-reverse")
+    expect(screen.getByRole("button", { name: "Cancel" }).className).toContain(
+      "bg-[var(--bh-interactive-secondary-default)]"
+    )
+    expect(screen.getByRole("button", { name: "Cancel" }).className).not.toContain(
+      "bg-[var(--bh-interactive-soft-default)]"
+    )
+  })
+
+  it("uses a Soft Cancel on the plain footer", () => {
+    render(
+      <ConfirmModal confirmLabel="Sign out" footerAppearance="plain" intent="default" open title="Sign out?" />
+    )
+
+    const footer = document.querySelector('[data-slot="alert-dialog-footer"]')
+    expect(footer).toHaveAttribute("data-appearance", "plain")
+    expect(footer?.className).not.toContain("bg-[var(--bh-bg-raised-subtle)]")
+    expect(screen.getByRole("button", { name: "Cancel" }).className).toContain(
+      "bg-[var(--bh-interactive-soft-default)]"
+    )
   })
 
   it("composes ModalFeaturedIcon and footer layouts from parts", () => {

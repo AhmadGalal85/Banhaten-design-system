@@ -40,9 +40,8 @@ export function AlertDialogBase() {
           Delete project
         </Button>
       </AlertDialogTrigger>
-      <AlertDialogContent>
+      <AlertDialogContent intent="danger">
         <AlertDialogHeader>
-          <AlertDialogIcon intent="danger" />
           <AlertDialogTitle>Delete this project?</AlertDialogTitle>
         </AlertDialogHeader>
         <AlertDialogBody>
@@ -73,9 +72,8 @@ export function AlertDialogPage() {
                 Delete project
               </Button>
             </AlertDialogTrigger>
-            <AlertDialogContent>
+            <AlertDialogContent intent="danger">
               <AlertDialogHeader>
-                <AlertDialogIcon intent="danger" />
                 <AlertDialogTitle>Delete this project?</AlertDialogTitle>
               </AlertDialogHeader>
               <AlertDialogBody>
@@ -113,9 +111,8 @@ function ControlledExample() {
             Cancel order
           </Button>
         </AlertDialogTrigger>
-        <AlertDialogContent>
+        <AlertDialogContent intent="warning">
           <AlertDialogHeader>
-            <AlertDialogIcon intent="warning" />
             <AlertDialogTitle>Cancel this order?</AlertDialogTitle>
           </AlertDialogHeader>
           <AlertDialogBody>
@@ -153,9 +150,9 @@ const alertDialogAlternatives: DocAlternative[] = [
         Default intent
       </Button>
     </AlertDialogTrigger>
-    <AlertDialogContent>
+    <AlertDialogContent intent="default">
       <AlertDialogHeader>
-        <AlertDialogIcon intent="default">
+        <AlertDialogIcon>
           <InfoIcon className="size-[var(--bh-space-3xl-16)]" />
         </AlertDialogIcon>
         <AlertDialogTitle>Discard leave request?</AlertDialogTitle>
@@ -168,7 +165,7 @@ const alertDialogAlternatives: DocAlternative[] = [
       </AlertDialogBody>
       <AlertDialogFooter>
         <AlertDialogCancel>Keep editing</AlertDialogCancel>
-        <AlertDialogAction variant="default">Discard</AlertDialogAction>
+        <AlertDialogAction>Discard</AlertDialogAction>
       </AlertDialogFooter>
     </AlertDialogContent>
   </AlertDialog>
@@ -179,9 +176,9 @@ const alertDialogAlternatives: DocAlternative[] = [
         Warning intent
       </Button>
     </AlertDialogTrigger>
-    <AlertDialogContent>
+    <AlertDialogContent intent="warning">
       <AlertDialogHeader>
-        <AlertDialogIcon intent="warning" />
+        <AlertDialogIcon />
         <AlertDialogTitle>Revoke access?</AlertDialogTitle>
       </AlertDialogHeader>
       <AlertDialogBody>
@@ -202,9 +199,9 @@ const alertDialogAlternatives: DocAlternative[] = [
         Danger intent
       </Button>
     </AlertDialogTrigger>
-    <AlertDialogContent>
+    <AlertDialogContent intent="danger">
       <AlertDialogHeader>
-        <AlertDialogIcon intent="danger" />
+        <AlertDialogIcon />
         <AlertDialogTitle>Delete Atrib Labs workspace?</AlertDialogTitle>
       </AlertDialogHeader>
       <AlertDialogBody>
@@ -227,9 +224,9 @@ const alertDialogAlternatives: DocAlternative[] = [
               Default intent
             </Button>
           </AlertDialogTrigger>
-          <AlertDialogContent>
+          <AlertDialogContent intent="default">
             <AlertDialogHeader>
-              <AlertDialogIcon intent="default">
+              <AlertDialogIcon>
                 <InfoIcon className="size-[var(--bh-space-3xl-16)]" />
               </AlertDialogIcon>
               <AlertDialogTitle>Discard leave request?</AlertDialogTitle>
@@ -242,7 +239,7 @@ const alertDialogAlternatives: DocAlternative[] = [
             </AlertDialogBody>
             <AlertDialogFooter>
               <AlertDialogCancel>Keep editing</AlertDialogCancel>
-              <AlertDialogAction variant="default">Discard</AlertDialogAction>
+              <AlertDialogAction>Discard</AlertDialogAction>
             </AlertDialogFooter>
           </AlertDialogContent>
         </AlertDialog>
@@ -253,9 +250,9 @@ const alertDialogAlternatives: DocAlternative[] = [
               Warning intent
             </Button>
           </AlertDialogTrigger>
-          <AlertDialogContent>
+          <AlertDialogContent intent="warning">
             <AlertDialogHeader>
-              <AlertDialogIcon intent="warning" />
+              <AlertDialogIcon />
               <AlertDialogTitle>Revoke access?</AlertDialogTitle>
             </AlertDialogHeader>
             <AlertDialogBody>
@@ -276,9 +273,9 @@ const alertDialogAlternatives: DocAlternative[] = [
               Danger intent
             </Button>
           </AlertDialogTrigger>
-          <AlertDialogContent>
+          <AlertDialogContent intent="danger">
             <AlertDialogHeader>
-              <AlertDialogIcon intent="danger" />
+              <AlertDialogIcon />
               <AlertDialogTitle>Delete Atrib Labs workspace?</AlertDialogTitle>
             </AlertDialogHeader>
             <AlertDialogBody>
@@ -299,7 +296,7 @@ const alertDialogAlternatives: DocAlternative[] = [
     id: "sizes",
     title: "Sizes",
     code: `<div className="flex flex-wrap items-center gap-3">
-  {(["sm", "default", "lg"] as const).map((size) => (
+  {(["sm", "md", "lg"] as const).map((size) => (
     <AlertDialog key={size}>
       <AlertDialogTrigger asChild>
         <Button size="md" variant="soft">
@@ -308,7 +305,6 @@ const alertDialogAlternatives: DocAlternative[] = [
       </AlertDialogTrigger>
       <AlertDialogContent size={size}>
         <AlertDialogHeader>
-          <AlertDialogIcon intent="danger" />
           <AlertDialogTitle>Delete this project?</AlertDialogTitle>
         </AlertDialogHeader>
         <AlertDialogBody>
@@ -326,7 +322,7 @@ const alertDialogAlternatives: DocAlternative[] = [
 </div>`,
     children: (
       <div className="flex flex-wrap items-center gap-3">
-        {(["sm", "default", "lg"] as const).map((size) => (
+        {(["sm", "md", "lg"] as const).map((size) => (
           <AlertDialog key={size}>
             <AlertDialogTrigger asChild>
               <Button size="md" variant="soft">
@@ -335,7 +331,6 @@ const alertDialogAlternatives: DocAlternative[] = [
             </AlertDialogTrigger>
             <AlertDialogContent size={size}>
               <AlertDialogHeader>
-                <AlertDialogIcon intent="danger" />
                 <AlertDialogTitle>Delete this project?</AlertDialogTitle>
               </AlertDialogHeader>
               <AlertDialogBody>
@@ -362,9 +357,9 @@ const alertDialogAlternatives: DocAlternative[] = [
       Publish post
     </Button>
   </AlertDialogTrigger>
-  <AlertDialogContent>
+  <AlertDialogContent intent="default">
     <AlertDialogHeader>
-      <AlertDialogIcon intent="default">
+      <AlertDialogIcon>
         <InfoIcon className="size-[var(--bh-space-3xl-16)]" />
       </AlertDialogIcon>
       <AlertDialogTitle>Publish this post?</AlertDialogTitle>
@@ -376,7 +371,7 @@ const alertDialogAlternatives: DocAlternative[] = [
     </AlertDialogBody>
     <AlertDialogFooter>
       <AlertDialogCancel>Not yet</AlertDialogCancel>
-      <AlertDialogAction variant="default">Publish</AlertDialogAction>
+      <AlertDialogAction>Publish</AlertDialogAction>
     </AlertDialogFooter>
   </AlertDialogContent>
 </AlertDialog>`,
@@ -387,9 +382,9 @@ const alertDialogAlternatives: DocAlternative[] = [
             Publish post
           </Button>
         </AlertDialogTrigger>
-        <AlertDialogContent>
+        <AlertDialogContent intent="default">
           <AlertDialogHeader>
-            <AlertDialogIcon intent="default">
+            <AlertDialogIcon>
               <InfoIcon className="size-[var(--bh-space-3xl-16)]" />
             </AlertDialogIcon>
             <AlertDialogTitle>Publish this post?</AlertDialogTitle>
@@ -401,7 +396,7 @@ const alertDialogAlternatives: DocAlternative[] = [
           </AlertDialogBody>
           <AlertDialogFooter>
             <AlertDialogCancel>Not yet</AlertDialogCancel>
-            <AlertDialogAction variant="default">Publish</AlertDialogAction>
+            <AlertDialogAction>Publish</AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
@@ -416,9 +411,9 @@ const alertDialogAlternatives: DocAlternative[] = [
       Transfer ownership
     </Button>
   </AlertDialogTrigger>
-  <AlertDialogContent>
+  <AlertDialogContent intent="warning">
     <AlertDialogHeader>
-      <AlertDialogIcon intent="warning" />
+      <AlertDialogIcon />
       <AlertDialogTitle>Transfer ownership?</AlertDialogTitle>
     </AlertDialogHeader>
     <AlertDialogBody>
@@ -439,9 +434,9 @@ const alertDialogAlternatives: DocAlternative[] = [
             Transfer ownership
           </Button>
         </AlertDialogTrigger>
-        <AlertDialogContent>
+        <AlertDialogContent intent="warning">
           <AlertDialogHeader>
-            <AlertDialogIcon intent="warning" />
+            <AlertDialogIcon />
             <AlertDialogTitle>Transfer ownership?</AlertDialogTitle>
           </AlertDialogHeader>
           <AlertDialogBody>
@@ -458,15 +453,113 @@ const alertDialogAlternatives: DocAlternative[] = [
     ),
   },
   {
-    id: "without-icon",
-    title: "Without icon",
+    id: "centered",
+    title: "Centered",
+    code: `<AlertDialog>
+  <AlertDialogTrigger asChild>
+    <Button size="md" variant="soft">
+      Remove member
+    </Button>
+  </AlertDialogTrigger>
+  <AlertDialogContent align="center">
+    <AlertDialogHeader>
+      <AlertDialogIcon />
+      <AlertDialogTitle>Remove Mona from the team?</AlertDialogTitle>
+    </AlertDialogHeader>
+    <AlertDialogBody>
+      <AlertDialogDescription>
+        She loses access to the team's projects right away.
+      </AlertDialogDescription>
+    </AlertDialogBody>
+    <AlertDialogFooter>
+      <AlertDialogCancel>Cancel</AlertDialogCancel>
+      <AlertDialogAction>Remove member</AlertDialogAction>
+    </AlertDialogFooter>
+  </AlertDialogContent>
+</AlertDialog>`,
+    children: (
+      <AlertDialog>
+        <AlertDialogTrigger asChild>
+          <Button size="md" variant="soft">
+            Remove member
+          </Button>
+        </AlertDialogTrigger>
+        <AlertDialogContent align="center">
+          <AlertDialogHeader>
+            <AlertDialogIcon />
+            <AlertDialogTitle>Remove Mona from the team?</AlertDialogTitle>
+          </AlertDialogHeader>
+          <AlertDialogBody>
+            <AlertDialogDescription>
+              She loses access to the team's projects right away.
+            </AlertDialogDescription>
+          </AlertDialogBody>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction>Remove member</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+    ),
+  },
+  {
+    id: "soft-action",
+    title: "Soft action",
+    code: `<AlertDialog>
+  <AlertDialogTrigger asChild>
+    <Button size="md" variant="soft">
+      Clear history
+    </Button>
+  </AlertDialogTrigger>
+  <AlertDialogContent>
+    <AlertDialogHeader>
+      <AlertDialogTitle>Clear search history?</AlertDialogTitle>
+    </AlertDialogHeader>
+    <AlertDialogBody>
+      <AlertDialogDescription>
+        Your recent searches are removed from this device.
+      </AlertDialogDescription>
+    </AlertDialogBody>
+    <AlertDialogFooter>
+      <AlertDialogCancel>Cancel</AlertDialogCancel>
+      <AlertDialogAction variant="soft-danger">Clear history</AlertDialogAction>
+    </AlertDialogFooter>
+  </AlertDialogContent>
+</AlertDialog>`,
+    children: (
+      <AlertDialog>
+        <AlertDialogTrigger asChild>
+          <Button size="md" variant="soft">
+            Clear history
+          </Button>
+        </AlertDialogTrigger>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Clear search history?</AlertDialogTitle>
+          </AlertDialogHeader>
+          <AlertDialogBody>
+            <AlertDialogDescription>
+              Your recent searches are removed from this device.
+            </AlertDialogDescription>
+          </AlertDialogBody>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction variant="soft-danger">Clear history</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+    ),
+  },
+  {
+    id: "plain-footer",
+    title: "Plain footer",
     code: `<AlertDialog>
   <AlertDialogTrigger asChild>
     <Button size="md" variant="soft">
       Sign out
     </Button>
   </AlertDialogTrigger>
-  <AlertDialogContent>
+  <AlertDialogContent intent="default">
     <AlertDialogHeader>
       <AlertDialogTitle>Sign out of all devices?</AlertDialogTitle>
     </AlertDialogHeader>
@@ -475,9 +568,9 @@ const alertDialogAlternatives: DocAlternative[] = [
         You'll need to sign in again on your phone and laptop.
       </AlertDialogDescription>
     </AlertDialogBody>
-    <AlertDialogFooter>
+    <AlertDialogFooter appearance="plain">
       <AlertDialogCancel>Cancel</AlertDialogCancel>
-      <AlertDialogAction variant="default">Sign out</AlertDialogAction>
+      <AlertDialogAction>Sign out</AlertDialogAction>
     </AlertDialogFooter>
   </AlertDialogContent>
 </AlertDialog>`,
@@ -488,7 +581,7 @@ const alertDialogAlternatives: DocAlternative[] = [
             Sign out
           </Button>
         </AlertDialogTrigger>
-        <AlertDialogContent>
+        <AlertDialogContent intent="default">
           <AlertDialogHeader>
             <AlertDialogTitle>Sign out of all devices?</AlertDialogTitle>
           </AlertDialogHeader>
@@ -497,9 +590,9 @@ const alertDialogAlternatives: DocAlternative[] = [
               You'll need to sign in again on your phone and laptop.
             </AlertDialogDescription>
           </AlertDialogBody>
-          <AlertDialogFooter>
+          <AlertDialogFooter appearance="plain">
             <AlertDialogCancel>Cancel</AlertDialogCancel>
-            <AlertDialogAction variant="default">Sign out</AlertDialogAction>
+            <AlertDialogAction>Sign out</AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
@@ -514,9 +607,9 @@ const alertDialogAlternatives: DocAlternative[] = [
       Delete payroll run
     </Button>
   </AlertDialogTrigger>
-  <AlertDialogContent size="default">
+  <AlertDialogContent size="md" intent="danger">
     <AlertDialogHeader>
-      <AlertDialogIcon intent="danger" />
+      <AlertDialogIcon />
       <AlertDialogTitle>Delete the November payroll run?</AlertDialogTitle>
     </AlertDialogHeader>
     <AlertDialogBody className="flex-col gap-[var(--bh-space-lg-10)]">
@@ -542,9 +635,9 @@ const alertDialogAlternatives: DocAlternative[] = [
             Delete payroll run
           </Button>
         </AlertDialogTrigger>
-        <AlertDialogContent size="default">
+        <AlertDialogContent size="md" intent="danger">
           <AlertDialogHeader>
-            <AlertDialogIcon intent="danger" />
+            <AlertDialogIcon />
             <AlertDialogTitle>
               Delete the November payroll run?
             </AlertDialogTitle>
@@ -581,9 +674,8 @@ return (
           Cancel order
         </Button>
       </AlertDialogTrigger>
-      <AlertDialogContent>
+      <AlertDialogContent intent="warning">
         <AlertDialogHeader>
-          <AlertDialogIcon intent="warning" />
           <AlertDialogTitle>Cancel this order?</AlertDialogTitle>
         </AlertDialogHeader>
         <AlertDialogBody>
@@ -616,9 +708,9 @@ return (
         حذف المشروع
       </Button>
     </AlertDialogTrigger>
-    <AlertDialogContent dir="rtl">
+    <AlertDialogContent dir="rtl" intent="danger">
       <AlertDialogHeader>
-        <AlertDialogIcon intent="danger" />
+        <AlertDialogIcon />
         <AlertDialogTitle>هل تريد حذف هذا المشروع؟</AlertDialogTitle>
       </AlertDialogHeader>
       <AlertDialogBody>
@@ -641,9 +733,9 @@ return (
               حذف المشروع
             </Button>
           </AlertDialogTrigger>
-          <AlertDialogContent dir="rtl">
+          <AlertDialogContent dir="rtl" intent="danger">
             <AlertDialogHeader>
-              <AlertDialogIcon intent="danger" />
+              <AlertDialogIcon />
               <AlertDialogTitle>هل تريد حذف هذا المشروع؟</AlertDialogTitle>
             </AlertDialogHeader>
             <AlertDialogBody>

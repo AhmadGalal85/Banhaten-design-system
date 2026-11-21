@@ -123,7 +123,50 @@
         "details": []
       }
     ],
-    "alert-dialog": [],
+    "alert-dialog": [
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Added",
+        "text": "`AlertDialogContent` takes an `intent` (`danger`, the default, `warning` or `default`) that sets the icon color and the action button together. `danger` gives a danger action; `warning` and `default` give the primary action, the same rule `ConfirmModal` and the Figma footer use. An `intent` on `AlertDialogIcon` or a `variant` on `AlertDialogAction` still overrides it. `ConfirmModal` passes its intent through.",
+        "details": []
+      },
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Added",
+        "text": "`AlertDialogContent` takes `align` (`start`, the default, or `center`), and `AlertDialogFooter` takes `appearance` (`tinted`, the default, or `plain`). Centered dialogs center the icon, title and text and split the footer into equal buttons. A tinted footer gives `AlertDialogCancel` the Secondary style; a plain one keeps Soft.",
+        "details": []
+      },
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Added",
+        "text": "Alert Dialog actions stack on narrow dialogs. Below 384px of dialog width, as on a phone, `AlertDialogFooter` puts the action on top and Cancel under it, both full width, so long or Arabic labels no longer squeeze into one row.",
+        "details": []
+      },
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Changed",
+        "text": "Alert Dialog has a new look, matching the new Alert Dialog component in the Figma library. The icon moves from beside the title to above it: a 48px Featured Icon circle (was 24px) with a 24px glyph, 16px above the title. Title and text sit 24px from the edges (was 20px), with 8px between them. The footer is a light gray band (`--bh-bg-raised-subtle`, which also shows in dark mode) with a line above it, 16px on every side (was 16px top and bottom, 20px at the sides) and 8px between buttons (was 10px), and its Cancel is a Secondary button (was Soft). On the band, Secondary takes the dialog surface color (`--bh-bg-raised`) so it stands out; its usual fill is the same gray as the band. Pass `appearance=\"plain\"` to `AlertDialogFooter` for a white footer with a Soft Cancel. The neutral icon background moves from `--bh-bg-neutral-subtle` to `--bh-bg-neutral-soft`, matching the Modal featured icon. The docs and examples now show the dialog without an icon by default.",
+        "details": []
+      },
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Migration",
+        "text": "Alert Dialog and Modal sizes are `sm`, `md` and `lg`. The middle size was called `default`, though `sm` is the default. `size=\"default\"` still works and renders `md`, so nothing changes on screen; rename it to `md` when convenient. `data-size` now reports `md` for both.",
+        "details": []
+      },
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Migration",
+        "text": "Alert Dialog actions: `AlertDialogAction` no longer falls back to the label \"Confirm\", and TypeScript now requires a label. Give it one that names the action, such as \"Delete project\". Existing dialogs look the same: the content intent defaults to `danger`, so an action without a `variant` stays a danger button. To match a `warning` or `default` icon, move its `intent` to `AlertDialogContent` and drop the action's `variant`.",
+        "details": []
+      }
+    ],
     "app-header": [
       {
         "version": "0.6.0",
@@ -854,6 +897,20 @@
       }
     ],
     "modal": [
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Changed",
+        "text": "`ConfirmModal` matches the new Alert Dialog: it is now built from the Alert Dialog header, body and footer parts instead of the Modal ones. It shows no icon by default (`showIcon` defaults to `false`; it was `true`); when shown, the icon is the 48px featured icon above the title. `headerLayout` defaults to `stacked`, `inline` is kept as an alias of it because the icon no longer sits beside the title, and `centered` centers the dialog with equal-width buttons. The footer is the tinted Alert Dialog footer with a Secondary Cancel; pass the new `footerAppearance=\"plain\"` for a white footer with a Soft Cancel. Its buttons now stack full width on narrow dialogs, and `footerLayout` (`basic`, `stretch`, `vertical`, `center`) still sets the wide layout. `showDivider={false}` removes the line above the footer.",
+        "details": []
+      },
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Migration",
+        "text": "ConfirmModal icon: it no longer shows an icon unless you pass `showIcon`. To keep an icon, add `showIcon`; it now sits above the title. To keep the old white footer with a Soft Cancel, pass `footerAppearance=\"plain\"`.",
+        "details": []
+      },
       {
         "version": "0.13.0",
         "date": "2026-11-19",

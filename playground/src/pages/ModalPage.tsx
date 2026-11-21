@@ -46,7 +46,7 @@ export function ModalBase() {
         open={open}
         primaryActionLabel="Discard"
         secondaryActionLabel="Keep editing"
-        size="default"
+        size="md"
         title="Discard leave request?"
       />
     </>
@@ -67,7 +67,7 @@ export function ModalPage({
       description="A window on top of the page for a focused task or message."
       tokens={tokens}
       base={{
-        children: <ModalPreviewSurface size="default" />,
+        children: <ModalPreviewSurface size="md" />,
         code: baseCode,
         description:
           "The default modal shell rendered inline for documentation: header icon, title, close affordance, message, divider, checkbox, and two Button actions. Every alternative below varies one axis of this same surface.",
@@ -83,12 +83,12 @@ export function ModalPage({
 
 const modalExampleSizes = [
   { id: "sm", label: "Small" },
-  { id: "default", label: "Default" },
+  { id: "md", label: "Medium" },
   { id: "lg", label: "Large" },
 ] as const
 
 function SizesExample() {
-  const [size, setSize] = React.useState<"sm" | "default" | "lg">("sm")
+  const [size, setSize] = React.useState<"sm" | "md" | "lg">("sm")
   const [open, setOpen] = React.useState(false)
 
   return (
@@ -133,7 +133,7 @@ function WithoutDividerExample() {
         primaryActionLabel="Update"
         secondaryActionLabel="Cancel"
         showDivider={false}
-        size="default"
+        size="md"
         title="Update leave policy"
       />
     </>
@@ -176,7 +176,7 @@ function WithoutIconExample() {
         primaryActionLabel="Rename"
         secondaryActionLabel="Cancel"
         showIcon={false}
-        size="default"
+        size="md"
         title="Rename project"
       />
     </>
@@ -353,7 +353,7 @@ function ConfirmExample() {
         intent="danger"
         onOpenChange={setOpen}
         open={open}
-        size="default"
+        size="md"
         title="Delete project"
       />
     </>
@@ -400,8 +400,10 @@ function IntentsExample() {
         </Button>
       ))}
       <ConfirmModal
+        confirmLabel={intent.label}
         description={intent.description}
         intent={intent.id}
+        showIcon
         onOpenChange={setOpen}
         open={open}
         title={intent.title}
@@ -463,7 +465,7 @@ function RtlExample() {
         open={open === "modal"}
         primaryActionLabel="تجاهل"
         secondaryActionLabel="متابعة التعديل"
-        size="default"
+        size="md"
         title="تجاهل طلب الإجازة؟"
       />
       <ConfirmModal
@@ -476,7 +478,7 @@ function RtlExample() {
           if (!next) setOpen(null)
         }}
         open={open === "confirm"}
-        size="default"
+        size="md"
         title="إعادة ضبط أرصدة الإجازات؟"
       />
     </div>
@@ -493,11 +495,11 @@ const modalAlternatives: DocAlternative[] = [
     title: "Sizes",
     code: `const sizes = [
   { id: "sm", label: "Small" },
-  { id: "default", label: "Default" },
+  { id: "md", label: "Medium" },
   { id: "lg", label: "Large" },
 ] as const
 
-const [size, setSize] = React.useState<"sm" | "default" | "lg">("sm")
+const [size, setSize] = React.useState<"sm" | "md" | "lg">("sm")
 const [open, setOpen] = React.useState(false)
 
 return (
@@ -544,7 +546,7 @@ return (
       primaryActionLabel="Update"
       secondaryActionLabel="Cancel"
       showDivider={false}
-      size="default"
+      size="md"
       title="Update leave policy"
     />
   </>
@@ -591,7 +593,7 @@ return (
       primaryActionLabel="Rename"
       secondaryActionLabel="Cancel"
       showIcon={false}
-      size="default"
+      size="md"
       title="Rename project"
     />
   </>
@@ -782,7 +784,7 @@ return (
       intent="danger"
       onOpenChange={setOpen}
       open={open}
-      size="default"
+      size="md"
       title="Delete project"
     />
   </>
@@ -831,8 +833,10 @@ return (
       </Button>
     ))}
     <ConfirmModal
+      confirmLabel={intent.label}
       description={intent.description}
       intent={intent.id}
+      showIcon
       onOpenChange={setOpen}
       open={open}
       title={intent.title}
@@ -900,7 +904,7 @@ return (
       open={open === "modal"}
       primaryActionLabel="تجاهل"
       secondaryActionLabel="متابعة التعديل"
-      size="default"
+      size="md"
       title="تجاهل طلب الإجازة؟"
     />
     <ConfirmModal
@@ -913,7 +917,7 @@ return (
         if (!next) setOpen(null)
       }}
       open={open === "confirm"}
-      size="default"
+      size="md"
       title="إعادة ضبط أرصدة الإجازات؟"
     />
   </div>

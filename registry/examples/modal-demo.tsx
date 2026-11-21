@@ -32,7 +32,7 @@ export function ModalDemo() {
         <ModalTrigger asChild>
           <Button variant="outline">Discard request</Button>
         </ModalTrigger>
-        <ModalContent size="default">
+        <ModalContent size="md">
           <ModalHeader>
             <ModalHeaderIcon />
             <ModalTitle>Discard leave request?</ModalTitle>
@@ -94,7 +94,7 @@ export function ModalDemo() {
           open={confirmOpen}
           primaryActionLabel="تجاهل"
           secondaryActionLabel="متابعة التعديل"
-          size="default"
+          size="md"
           title="تجاهل طلب الإجازة؟"
         />
       </div>

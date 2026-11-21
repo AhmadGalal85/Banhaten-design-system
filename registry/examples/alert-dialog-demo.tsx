@@ -8,7 +8,6 @@ import {
   AlertDialogDescription,
   AlertDialogFooter,
   AlertDialogHeader,
-  AlertDialogIcon,
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog"
@@ -21,9 +20,8 @@ export function AlertDialogDemo() {
           Delete project
         </Button>
       </AlertDialogTrigger>
-      <AlertDialogContent>
+      <AlertDialogContent intent="danger">
         <AlertDialogHeader>
-          <AlertDialogIcon intent="danger" />
           <AlertDialogTitle>Delete this project?</AlertDialogTitle>
         </AlertDialogHeader>
         <AlertDialogBody>

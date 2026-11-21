@@ -8,11 +8,15 @@ import { CircleCheckIcon, InfoIcon, TriangleAlertIcon, XIcon } from "lucide-reac
 import {
   AlertDialog,
   AlertDialogAction,
+  AlertDialogBody,
   AlertDialogCancel,
   AlertDialogContent,
   AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
   AlertDialogTitle,
   type AlertDialogContentProps,
+  type AlertDialogFooterAppearance,
 } from "@/components/ui/alert-dialog"
 import { Button, type ButtonProps } from "@/components/ui/button"
 import { Checkbox, type CheckboxProps } from "@/components/ui/checkbox"
@@ -20,7 +24,8 @@ import { Spinner } from "@/components/ui/spinner"
 import { cn } from "@/lib/utils"
 import { useResolvedDirection } from "@/hooks/use-direction"
 
-type ModalSize = "sm" | "default" | "lg"
+/** sm 448 (the default), md 576, lg 672. `default` is a deprecated alias for `md`. */
+type ModalSize = "sm" | "md" | "lg" | "default"
 type ModalIntent = "default" | "warning" | "danger"
 /** Figma _Modal Header Type: Simple (inline), With icon (stacked), Icon Center (centered). */
 type ModalHeaderLayout = "inline" | "stacked" | "centered"
@@ -50,16 +55,22 @@ type ConfirmModalMessages = {
 }
 
 const modalSurfaceBaseClassName = [
-  "flex max-h-[calc(100vh-(var(--bh-space-8xl-48)*2))] w-[var(--bh-modal-width)] max-w-[calc(100vw-(var(--bh-space-4xl-20)*2))] flex-col overflow-hidden rounded-[var(--bh-radius-2xl-12)] bg-[var(--bh-bg-raised)] text-[var(--bh-content-default)] shadow-[var(--elevation-modal)] outline-none",
+  "flex max-h-[calc(100vh-(var(--bh-space-8xl-48)*2))] w-[var(--bh-modal-width)] max-w-[var(--bh-layout-floating-max)] flex-col overflow-hidden bh-fill-children rounded-[var(--bh-radius-2xl-12)] bg-[var(--bh-bg-raised)] text-[var(--bh-content-default)] shadow-[var(--elevation-modal)] outline-none",
   "[--bh-modal-border:var(--bh-border-subtle)] [--elevation-modal:var(--elevation-06)]",
 ]
 
 const modalSizeVariants = {
-  sm: "[--bh-modal-width:calc(var(--bh-space-19xl-384)+var(--bh-space-8xl-48)+var(--bh-space-md-8))]",
-  default:
-    "[--bh-modal-width:calc(var(--bh-space-19xl-384)+var(--bh-space-12xl-128)+var(--bh-space-8xl-48))]",
-  lg: "[--bh-modal-width:calc(var(--bh-space-19xl-384)+var(--bh-space-16xl-256)+var(--bh-space-9xl-64)-var(--bh-space-xs-4))]",
+  sm: "[--bh-modal-width:var(--bh-width-md-448)]",
+  md: "[--bh-modal-width:var(--bh-width-xl-576)]",
+  lg: "[--bh-modal-width:var(--bh-width-2xl-672)]",
+  /** @deprecated Use `md`. */
+  default: "[--bh-modal-width:var(--bh-width-xl-576)]",
 } as const
+
+/** The size a modal renders at, with the `default` alias read as `md`. */
+function resolveModalSize(size: ModalSize | null | undefined) {
+  return size === "default" ? "md" : size ?? "sm"
+}
 
 const modalSurfaceVariants = cva(modalSurfaceBaseClassName, {
   variants: {
@@ -234,6 +245,11 @@ type ConfirmModalProps = Omit<
   confirmLoading?: boolean
   confirmLoadingLabel?: React.ReactNode
   confirmVariant?: ModalActionButtonProps["variant"]
+  /**
+   * The Alert Dialog footer look: `tinted` (default) is a light gray band with
+   * a Secondary Cancel, `plain` is white with a Soft Cancel.
+   */
+  footerAppearance?: AlertDialogFooterAppearance
   intent?: ModalIntent
   messages?: Partial<ConfirmModalMessages>
   onCancel?: React.MouseEventHandler<HTMLButtonElement>
@@ -318,7 +334,7 @@ const ModalContent = React.forwardRef<
     <ModalPortal>
       <ModalOverlay className={overlayClassName} />
       <DialogPrimitive.Content
-        data-size={size ?? "sm"}
+        data-size={resolveModalSize(size)}
         data-slot="modal-content"
         dir={resolvedDirection}
         ref={setContentRef}
@@ -335,7 +351,7 @@ const ModalSurface = React.forwardRef<HTMLElement, ModalSurfaceProps>(
   function ModalSurface({ className, size, ...props }, ref) {
     return (
       <section
-        data-size={size ?? "sm"}
+        data-size={resolveModalSize(size)}
         data-slot="modal-surface"
         ref={ref}
         className={cn(modalSurfaceVariants({ size, className }))}
@@ -784,8 +800,9 @@ function ConfirmModal({
   defaultOpen = false,
   description,
   dir,
+  footerAppearance = "tinted",
   footerLayout = "basic",
-  headerLayout = "inline",
+  headerLayout = "stacked",
   icon,
   iconTone,
   intent = "danger",
@@ -803,7 +820,7 @@ function ConfirmModal({
   showCloseButton = false,
   showDivider = true,
   showFooter = true,
-  showIcon = true,
+  showIcon = false,
   size = "sm",
   title,
   ...props
@@ -831,7 +848,8 @@ function ConfirmModal({
   const {
     children: cancelButtonChildren,
     onClick: cancelButtonOnClick,
-    variant: cancelButtonVariant = "soft",
+    // Secondary on the tinted footer, Soft on the plain one, as in Alert Dialog.
+    variant: cancelButtonVariant = footerAppearance === "tinted" ? "secondary" : "soft",
     ...cancelActionProps
   } = cancelButtonProps ?? {}
   const {
@@ -919,81 +937,85 @@ function ConfirmModal({
     </ModalActionButton>
   )
 
+  // ConfirmModal is the Alert Dialog with built-in copy and actions, so it uses
+  // the same parts: an optional 48px icon above the title, 24px around the text,
+  // and the footer with 16px on every side that stacks on narrow dialogs.
+  // `inline` is kept as an alias of `stacked`: the icon no longer sits beside the title.
+  const align = headerLayout === "centered" ? "center" : "start"
+
   return (
     <AlertDialog {...rootProps}>
       <AlertDialogContent
-        data-intent={intent}
-        data-size={size}
+        align={align}
+        data-header-layout={headerLayout}
+        data-size={resolveModalSize(size)}
         data-slot="confirm-modal"
+        intent={intent}
         dir={resolvedDirection}
         ref={directionBoundaryRef}
-        className={cn(modalContentVariants({ size, className }))}
+        size={size}
+        className={className}
         overlayClassName={overlayClassName}
         onEscapeKeyDown={handleEscapeKeyDown}
         onOpenAutoFocus={handleOpenAutoFocus}
         {...props}
       >
-        <ModalHeader layout={headerLayout}>
-          {showIcon && headerLayout !== "inline" ? (
-            <ModalFeaturedIcon tone={iconTone ?? intent}>
-              {icon}
-            </ModalFeaturedIcon>
+        <AlertDialogHeader className={cn("relative", showCloseButton && "pe-[var(--bh-space-8xl-48)]")}>
+          {showIcon ? (
+            <ModalFeaturedIcon tone={iconTone ?? intent}>{icon}</ModalFeaturedIcon>
           ) : null}
-          {showIcon && headerLayout === "inline" ? (
-            <ModalHeaderIcon intent={intent}>
-              {icon ?? (intent === "default" ? (
-                <InfoIcon
-                  className="size-[var(--bh-space-3xl-16)]"
-                  strokeWidth="var(--bh-icon-stroke-200)"
-                />
-              ) : (
-                <TriangleAlertIcon
-                  className="size-[var(--bh-space-3xl-16)]"
-                  strokeWidth="var(--bh-icon-stroke-200)"
-                />
-              ))}
-            </ModalHeaderIcon>
-          ) : null}
-          <AlertDialogTitle
-            data-slot="modal-title"
-            className={modalTitleClassName}
-          >
-            {resolvedTitle}
-          </AlertDialogTitle>
+          <AlertDialogTitle>{resolvedTitle}</AlertDialogTitle>
           {showCloseButton ? (
-            <ConfirmModalCloseButton label={resolvedCloseLabel} />
+            <ConfirmModalCloseButton
+              className="top-[var(--bh-space-3xl-16)] translate-y-0"
+              label={resolvedCloseLabel}
+            />
           ) : null}
-        </ModalHeader>
-        <ModalBody>
+        </AlertDialogHeader>
+        <AlertDialogBody>
           {children ?? (
-            <AlertDialogDescription
-              data-slot="modal-description"
-              className={modalDescriptionClassName}
-            >
-              {resolvedDescription}
-            </AlertDialogDescription>
+            <AlertDialogDescription>{resolvedDescription}</AlertDialogDescription>
           )}
-        </ModalBody>
-        {showDivider ? <ModalDivider /> : null}
+        </AlertDialogBody>
         {showFooter ? (
-          <ModalFooter layout={footerLayout}>
-            <ModalActions>
-              {cancelAction && closeOnCancel ? (
-                <AlertDialogCancel asChild>{cancelAction}</AlertDialogCancel>
-              ) : (
-                cancelAction
-              )}
-              {closeOnConfirm ? (
-                <AlertDialogAction asChild>{confirmAction}</AlertDialogAction>
-              ) : (
-                confirmAction
-              )}
-            </ModalActions>
-          </ModalFooter>
+          <AlertDialogFooter
+            appearance={footerAppearance}
+            data-layout={footerLayout}
+            className={cn(
+              !showDivider && "border-t-0",
+              confirmFooterLayoutClassNames[footerLayout]
+            )}
+          >
+            {cancelAction && closeOnCancel ? (
+              <AlertDialogCancel asChild variant={cancelButtonVariant}>
+                {cancelAction}
+              </AlertDialogCancel>
+            ) : (
+              cancelAction
+            )}
+            {closeOnConfirm ? (
+              <AlertDialogAction asChild variant={confirmButtonVariant}>
+                {confirmAction}
+              </AlertDialogAction>
+            ) : (
+              confirmAction
+            )}
+          </AlertDialogFooter>
         ) : null}
       </AlertDialogContent>
     </AlertDialog>
   )
+}
+
+/**
+ * Figma footer types on the Alert Dialog footer. Narrow dialogs always stack;
+ * these only change the wide layout.
+ */
+const confirmFooterLayoutClassNames: Record<ModalFooterLayout, string> = {
+  basic: "",
+  stretch: "@sm/alert-dialog:[&>*]:flex-1",
+  vertical: "@sm/alert-dialog:flex-col-reverse @sm/alert-dialog:items-stretch",
+  center: "@sm/alert-dialog:justify-center",
 }
 
 /**

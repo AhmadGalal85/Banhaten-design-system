@@ -83,7 +83,7 @@ export function Demo({ direction }: { direction: DemoDirection }) {
             {text.trigger}
           </Button>
         </ModalTrigger>
-        <ModalContent className={themeClass} dir={direction} size="default">
+        <ModalContent className={themeClass} dir={direction} size="md">
           <ModalHeader>
             <ModalHeaderIcon intent="danger" />
             <ModalTitle>{text.title}</ModalTitle>

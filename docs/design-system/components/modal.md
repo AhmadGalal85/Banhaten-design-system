@@ -33,13 +33,13 @@ The implementation covers the six-node Modal matrix from Figma:
 
 | Prop | Values |
 | --- | --- |
-| `size` | `sm`, `default`, `lg` |
+| `size` | `sm` 448 (default), `md` 576, `lg` 672. `default` still works as an alias for `md`. |
 | `dir` | `ltr`, `rtl` |
 
 ## API
 
 ```tsx
-<Modal size="default" />
+<Modal size="md" />
 <Modal dir="rtl" messages={arabicModalMessages} size="lg" />
 <ConfirmModal intent="danger" confirmLabel="Delete project" />
 ```
@@ -65,10 +65,13 @@ The implementation covers the six-node Modal matrix from Figma:
 
 Composed modals use the same options on the parts: `<ModalHeader layout="stacked">` with `<ModalFeaturedIcon tone="success" />` before the title, and `<ModalFooter layout="stretch">`.
 
+`ConfirmModal` is built from the [Alert Dialog](alert-dialog.md) parts, so it looks like one: no icon by default (`showIcon`), an optional 48px featured icon above the title, 24px around the text, and a footer with 16px on every side that stacks on narrow dialogs. Its `headerLayout` is `stacked` by default; `inline` now means the same thing, and `centered` centers everything. `footerLayout` still picks basic, stretch, vertical or center for the wide footer.
+
 `ConfirmModal` also accepts:
 
 | Prop | Default |
 | --- | --- |
+| `footerAppearance` | `tinted`: light gray band, Secondary Cancel. `plain`: white, Soft Cancel. |
 | `intent` | `danger` |
 | `messages` | partial localized ConfirmModal message catalog |
 | `confirmLabel` / `cancelLabel` | English; direct props override `messages` |
@@ -80,7 +83,7 @@ Composed modals use the same options on the parts: `<ModalHeader layout="stacked
 
 ## Pixel Rules
 
-- Small, Default, and Large modal widths are `440px`, `560px`, and `700px`.
+- Small, Default, and Large modal widths are `448px`, `576px`, and `672px` (`--bh-width-md-448`, `--bh-width-xl-576`, `--bh-width-2xl-672`), capped at the screen width minus `32px`.
 - The shell uses `--bh-radius-2xl-12`.
 - Header padding is `20px 20px 8px`, with `60px` of logical end padding reserved for the close button.
 - Body padding is `10px 20px 20px`.
@@ -125,7 +128,7 @@ Generated from the test suite by `npm run a11y:status`. A check reads Tested onl
 | --- | --- | --- |
 | Automated scan | Passes in CI | axe-core scans the component's playground page on every run in `playground/e2e/component-quality.spec.ts`. |
 | Keyboard | Not tested | No component test presses keys yet. |
-| Roles, names and states | Tested, 4 tests | `playground/src/test/component-smoke.test.tsx` (1), `playground/src/test/direction-and-localization.test.tsx` (2), `playground/src/test/modal-command-parts.test.tsx` (1) |
+| Roles, names and states | Tested, 8 tests | `playground/src/test/alert-dialog.test.tsx` (1), `playground/src/test/component-smoke.test.tsx` (1), `playground/src/test/direction-and-localization.test.tsx` (2), `playground/src/test/modal-command-parts.test.tsx` (4) |
 | Right to left | Passes in CI | `playground/e2e/component-quality.spec.ts` renders the page right to left at 324px and checks the direction and overflow. Plus `playground/src/test/direction-and-localization.test.tsx` (2). |
 | Screen reader | Not tested | No manual pass with NVDA, JAWS or VoiceOver is recorded yet. |
 <!-- accessibility-status:end -->
@@ -164,6 +167,11 @@ Open the live component page or run `npx banhaten docs modal` to inspect source 
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
+### Next release
+
+- **Changed:** `ConfirmModal` matches the new Alert Dialog: it is now built from the Alert Dialog header, body and footer parts instead of the Modal ones. It shows no icon by default (`showIcon` defaults to `false`; it was `true`); when shown, the icon is the 48px featured icon above the title. `headerLayout` defaults to `stacked`, `inline` is kept as an alias of it because the icon no longer sits beside the title, and `centered` centers the dialog with equal-width buttons. The footer is the tinted Alert Dialog footer with a Secondary Cancel; pass the new `footerAppearance="plain"` for a white footer with a Soft Cancel. Its buttons now stack full width on narrow dialogs, and `footerLayout` (`basic`, `stretch`, `vertical`, `center`) still sets the wide layout. `showDivider={false}` removes the line above the footer.
+- **Migration:** ConfirmModal icon: it no longer shows an icon unless you pass `showIcon`. To keep an icon, add `showIcon`; it now sits above the title. To keep the old white footer with a Soft Cancel, pass `footerAppearance="plain"`.
+
 ### 0.13.0 (2026-11-19)
 
 - **Fixed:** `Modal`'s built-in footer buttons do something. Before, they had no click handler and didn't close the modal, so a default Modal could only be closed with the X, Escape or a click outside. Both buttons now close it, and new props let you act on them: `onPrimaryAction` and `onSecondaryAction` run on click, `primaryActionProps` and `secondaryActionProps` pass `disabled`, `type` and other button props through, and `closeOnPrimaryAction` and `closeOnSecondaryAction` (both default `true`) keep the modal open. Calling `event.preventDefault()` in a handler also keeps it open, for example when validation fails. These match `ConfirmModal`'s `onConfirm`, `confirmButtonProps` and `closeOnConfirm`.
@@ -190,10 +198,10 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 | `supportedExports` | `components/modal.tsx: ConfirmModal, Modal, ModalActionButton, ModalActions, ModalBody, ModalClose, ModalCloseButton, ModalContent, ModalDescription, ModalDivider, ModalFeaturedIcon, ModalFooter, ModalFooterCheckbox, ModalHeader, ModalHeaderIcon, ModalOverlay, ModalPortal, ModalRoot, ModalSurface, ModalTitle, ModalTrigger, arabicConfirmModalMessages, arabicModalMessages, modalContentVariants, modalSurfaceVariants` |
 | `parts` | `Modal`, `ConfirmModal`, `ModalRoot`, `ModalTrigger`, `ModalContent`, `ModalPortal`, `ModalOverlay`, `ModalHeader`, `ModalHeaderIcon`, `ModalFeaturedIcon`, `ModalTitle`, `ModalDescription`, `ModalBody`, `ModalDivider`, `ModalFooter`, `ModalFooterCheckbox`, `ModalActions`, `ModalActionButton`, `ModalClose`, `ModalCloseButton`, `ModalSurface` |
 | `registryDependencies` | `alert-dialog`, `button`, `checkbox`, `spinner` |
-| `features` | `featured icon header: 48px status-tinted circle above the title (headerLayout stacked or centered, iconTone)`, `footer layouts from Figma: basic, stretch, vertical, center (ModalFooter layout / footerLayout)`, `Footer layouts through ModalFooter layout or Modal footerLayout: basic, stretch, vertical, center.` |
+| `features` | `featured icon header: 48px status-tinted circle above the title (headerLayout stacked or centered, iconTone)`, `footer layouts from Figma: basic, stretch, vertical, center (ModalFooter layout / footerLayout)`, `Footer layouts through ModalFooter layout or Modal footerLayout: basic, stretch, vertical, center.`, `ConfirmModal built from Alert Dialog parts: no icon by default, icon above the title, tinted or plain footer (footerAppearance), stacks on narrow dialogs` |
 | `intents` | `default`, `warning`, `danger` |
 | `layouts` | `inline`, `stacked`, `centered` |
-| `sizes` | `sm`, `default`, `lg` |
-| `tokens` | `--bh-bg-backdrop`, `--bh-bg-brand-subtle`, `--bh-bg-danger-subtle`, `--bh-bg-info-subtle`, `--bh-bg-neutral-soft`, `--bh-bg-raised`, `--bh-bg-success-subtle`, `--bh-bg-warning-subtle`, `--bh-border-subtle`, `--bh-content-brand-default`, `--bh-content-danger-default`, `--bh-content-default`, `--bh-content-information-default`, `--bh-content-subtle`, `--bh-content-success-default`, `--bh-content-warning-default`, `--bh-icon-stroke-200`, `--bh-interactive-ghost-hover`, `--bh-modal-action-label-padding-x`, `--bh-modal-border`, `--bh-modal-width`, `--bh-radius-2xl-12`, `--bh-radius-full`, `--bh-space-12xl-128`, `--bh-space-14xl-192`, `--bh-space-16xl-256`, `--bh-space-19xl-384`, `--bh-space-2xl-14`, `--bh-space-3xl-16`, `--bh-space-4xl-20`, `--bh-space-5xl-24`, `--bh-space-6xl-32`, `--bh-space-8xl-48`, `--bh-space-9xl-64`, `--bh-space-lg-10`, `--bh-space-md-8`, `--bh-space-none`, `--bh-space-sm-6`, `--bh-space-xl-12`, `--bh-space-xs-4`, `--bh-text-body-md-regular-font-size`, `--bh-text-body-md-regular-font-weight`, `--bh-text-body-md-regular-letter-spacing`, `--bh-text-body-md-regular-line-height`, `--bh-text-body-sm-regular-font-size`, `--bh-text-body-sm-regular-font-weight`, `--bh-text-body-sm-regular-letter-spacing`, `--bh-text-body-sm-regular-line-height`, `--bh-text-heading-sm-semibold-font-size`, `--bh-text-heading-sm-semibold-font-weight`, `--bh-text-heading-sm-semibold-letter-spacing`, `--bh-text-heading-sm-semibold-line-height`, `--bh-z-overlay`, `--elevation-06`, `--elevation-component-focus-ring-sm`, `--elevation-modal` |
+| `sizes` | `sm`, `md`, `lg` |
+| `tokens` | `--bh-bg-backdrop`, `--bh-bg-brand-subtle`, `--bh-bg-danger-subtle`, `--bh-bg-info-subtle`, `--bh-bg-neutral-soft`, `--bh-bg-raised`, `--bh-bg-success-subtle`, `--bh-bg-warning-subtle`, `--bh-border-subtle`, `--bh-content-brand-default`, `--bh-content-danger-default`, `--bh-content-default`, `--bh-content-information-default`, `--bh-content-subtle`, `--bh-content-success-default`, `--bh-content-warning-default`, `--bh-icon-stroke-200`, `--bh-interactive-ghost-hover`, `--bh-layout-floating-max`, `--bh-modal-action-label-padding-x`, `--bh-modal-border`, `--bh-modal-width`, `--bh-radius-2xl-12`, `--bh-radius-full`, `--bh-space-14xl-192`, `--bh-space-2xl-14`, `--bh-space-3xl-16`, `--bh-space-4xl-20`, `--bh-space-5xl-24`, `--bh-space-6xl-32`, `--bh-space-8xl-48`, `--bh-space-lg-10`, `--bh-space-md-8`, `--bh-space-none`, `--bh-space-sm-6`, `--bh-space-xl-12`, `--bh-text-body-md-regular-font-size`, `--bh-text-body-md-regular-font-weight`, `--bh-text-body-md-regular-letter-spacing`, `--bh-text-body-md-regular-line-height`, `--bh-text-body-sm-regular-font-size`, `--bh-text-body-sm-regular-font-weight`, `--bh-text-body-sm-regular-letter-spacing`, `--bh-text-body-sm-regular-line-height`, `--bh-text-heading-sm-semibold-font-size`, `--bh-text-heading-sm-semibold-font-weight`, `--bh-text-heading-sm-semibold-letter-spacing`, `--bh-text-heading-sm-semibold-line-height`, `--bh-width-2xl-672`, `--bh-width-md-448`, `--bh-width-xl-576`, `--bh-z-overlay`, `--elevation-06`, `--elevation-component-focus-ring-sm`, `--elevation-modal` |
 | `tones` | `default`, `brand`, `success`, `info`, `warning`, `danger` |
 <!-- registry-contract:end -->

@@ -84,7 +84,7 @@
   ],
   "sizes": [
     "sm",
-    "default",
+    "md",
     "lg"
   ],
   "layouts": [
@@ -137,7 +137,8 @@
   "features": [
     "featured icon header: 48px status-tinted circle above the title (headerLayout stacked or centered, iconTone)",
     "footer layouts from Figma: basic, stretch, vertical, center (ModalFooter layout / footerLayout)",
-    "Footer layouts through ModalFooter layout or Modal footerLayout: basic, stretch, vertical, center."
+    "Footer layouts through ModalFooter layout or Modal footerLayout: basic, stretch, vertical, center.",
+    "ConfirmModal built from Alert Dialog parts: no icon by default, icon above the title, tinted or plain footer (footerAppearance), stacks on narrow dialogs"
   ],
   "rtl": {
     "inheritsDirection": true,
@@ -174,28 +175,24 @@
     "--bh-content-warning-default",
     "--bh-icon-stroke-200",
     "--bh-interactive-ghost-hover",
+    "--bh-layout-floating-max",
     "--bh-modal-action-label-padding-x",
     "--bh-modal-border",
     "--bh-modal-width",
     "--bh-radius-2xl-12",
     "--bh-radius-full",
-    "--bh-space-12xl-128",
     "--bh-space-14xl-192",
-    "--bh-space-16xl-256",
-    "--bh-space-19xl-384",
     "--bh-space-2xl-14",
     "--bh-space-3xl-16",
     "--bh-space-4xl-20",
     "--bh-space-5xl-24",
     "--bh-space-6xl-32",
     "--bh-space-8xl-48",
-    "--bh-space-9xl-64",
     "--bh-space-lg-10",
     "--bh-space-md-8",
     "--bh-space-none",
     "--bh-space-sm-6",
     "--bh-space-xl-12",
-    "--bh-space-xs-4",
     "--bh-text-body-md-regular-font-size",
     "--bh-text-body-md-regular-font-weight",
     "--bh-text-body-md-regular-letter-spacing",
@@ -208,6 +205,9 @@
     "--bh-text-heading-sm-semibold-font-weight",
     "--bh-text-heading-sm-semibold-letter-spacing",
     "--bh-text-heading-sm-semibold-line-height",
+    "--bh-width-2xl-672",
+    "--bh-width-md-448",
+    "--bh-width-xl-576",
     "--bh-z-overlay",
     "--elevation-06",
     "--elevation-component-focus-ring-sm",
