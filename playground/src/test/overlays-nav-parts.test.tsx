@@ -14,12 +14,12 @@ import { EmptyState } from "@/components/ui/expanded/EmptyState"
 import { Tabs } from "@/components/ui/tabs"
 
 describe("overlays and navigation parts", () => {
-  it("renders pill and brand-pill tabs", () => {
-    render(<Tabs ariaLabel="Pills" items={["One", "Two"]} variant="brand-pill" />)
+  it("renders pill tabs", () => {
+    render(<Tabs ariaLabel="Pills" items={["One", "Two"]} variant="pill" />)
 
     const list = screen.getByRole("tablist", { name: "Pills" })
-    expect(list).toHaveAttribute("data-variant", "brand-pill")
-    expect(list.className).toContain("ds-tabs--brand-pill")
+    expect(list).toHaveAttribute("data-variant", "pill")
+    expect(list.className).toContain("ds-tabs--pill")
   })
 
   it("renders the breadcrumb overflow as a dots chip with a hidden label", () => {

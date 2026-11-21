@@ -24,7 +24,6 @@ const tabsVariants: Array<{ id: TabsVariant; label: string }> = [
   { id: "segment", label: "Segment" },
   { id: "rounded", label: "Rounded" },
   { id: "pill", label: "Pill" },
-  { id: "brand-pill", label: "Brand pill" },
 ]
 
 const tabsSizes: Array<{ id: TabsSize; label: string }> = [
@@ -49,7 +48,6 @@ return (
     <Tabs ariaLabel="Segment sections" items={tabItems} variant="segment" />
     <Tabs ariaLabel="Rounded sections" items={tabItems} variant="rounded" />
     <Tabs ariaLabel="Pill sections" items={tabItems} variant="pill" />
-    <Tabs ariaLabel="Brand pill sections" items={tabItems} variant="brand-pill" />
   </div>
 )`
 

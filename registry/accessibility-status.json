@@ -1346,7 +1346,7 @@
         },
         {
           "file": "playground/src/test/overlays-nav-parts.test.tsx",
-          "test": "renders pill and brand-pill tabs"
+          "test": "renders pill tabs"
         },
         {
           "file": "playground/src/test/tabs-comfortable.test.tsx",

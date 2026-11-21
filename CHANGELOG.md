@@ -21,6 +21,7 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 
 ### Removed
 
+- **Breaking:** Tabs no longer has a `brand-pill` variant. It matched `pill` except for a brand-colored outline and label on the active tab, which in the neutral theme read as the same tab with a darker outline. Use `variant="pill"`. The Figma Tab Item set drops its Brand bill style to match.
 - Toggle no longer has a handle icon. The `showIcon` prop on `Toggle` and `ToggleField`, which drew a check or an X inside the handle, is gone, along with the `--bh-toggle-icon-size-sm` and `--bh-toggle-icon-size-md` tokens. The Figma Toggle has no icon variant either.
 
 ### Fixed

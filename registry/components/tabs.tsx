@@ -8,8 +8,8 @@ import { useResolvedDirection } from "@/hooks/use-direction"
 
 import "./tabs.css"
 
-/** `pill` and `brand-pill` are the Figma Tab Item "Grey bill" and "Brand bill" styles: trackless radius-8 chips. */
-export type TabsVariant = "underline" | "segment" | "rounded" | "pill" | "brand-pill"
+/** `pill` is the Figma Tab Item "Grey bill" style: trackless radius-8 chips. */
+export type TabsVariant = "underline" | "segment" | "rounded" | "pill"
 /**
  * `comfortable` is the view navigation in an app page (ATS360 frames): underline tabs 48px tall, 8px apart, with the
  * active indicator drawn inside the tab and no divider under the row. Segment and rounded tabs render it like `lg`.
