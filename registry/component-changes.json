@@ -777,6 +777,13 @@
     ],
     "kbd": [
       {
+        "version": "unreleased",
+        "date": null,
+        "type": "Changed",
+        "text": "Shortcut chips draw the Mac Command key as an icon instead of the ⌘ font character. `CommandInput`, `CommandItem` and `CommandShortcut` (Lucide `CommandIcon`, 14px) and `Kbd`, `KbdShortcut` and `Shortcut` (12px) replace each ⌘ in their text with the icon and keep \"Command\" for screen readers, so you still write `shortcut=\"⌘K\"`. `Kbd` now depends on `lucide-react`. The Figma `shortcut` key chip has a matching Command icon property (Remix `command-line`) with \"K\" as the default text; chips showing other keys, such as Esc or Ctrl L, have it turned off.",
+        "details": []
+      },
+      {
         "version": "0.4.0",
         "date": "2026-08-22",
         "type": "Added",

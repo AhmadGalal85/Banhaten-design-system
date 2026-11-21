@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { Command as CommandPrimitive } from "cmdk"
-import { SearchIcon } from "lucide-react"
+import { CommandIcon, SearchIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 
@@ -43,7 +43,32 @@ type CommandFooterHintProps = React.ComponentProps<"span"> & {
 }
 
 const commandShortcutChipClassName =
-  "inline-flex h-[calc(var(--bh-space-5xl-24)+var(--bh-space-xs-4))] shrink-0 [font-family:var(--bh-font-family)] items-center justify-center whitespace-nowrap rounded-[var(--bh-radius-md-6)] bg-[var(--bh-interactive-soft-default)] px-[var(--bh-space-sm-6)] py-[var(--bh-space-xxs-2)] text-[length:var(--bh-text-body-sm-regular-font-size)] font-[var(--bh-text-body-sm-regular-font-weight)] leading-[var(--bh-text-body-sm-regular-line-height)] tracking-[var(--bh-text-body-sm-regular-letter-spacing)] text-[var(--bh-content-subtle)] shadow-[inset_0_0_0_var(--bh-border-width-default)_var(--bh-border-default)]"
+  "inline-flex h-[calc(var(--bh-space-5xl-24)+var(--bh-space-xs-4))] shrink-0 gap-[var(--bh-space-xxs-2)] [font-family:var(--bh-font-family)] items-center justify-center whitespace-nowrap rounded-[var(--bh-radius-md-6)] bg-[var(--bh-interactive-soft-default)] px-[var(--bh-space-sm-6)] py-[var(--bh-space-xxs-2)] text-[length:var(--bh-text-body-sm-regular-font-size)] font-[var(--bh-text-body-sm-regular-font-weight)] leading-[var(--bh-text-body-sm-regular-line-height)] tracking-[var(--bh-text-body-sm-regular-letter-spacing)] text-[var(--bh-content-subtle)] shadow-[inset_0_0_0_var(--bh-border-width-default)_var(--bh-border-default)]"
+
+/**
+ * Draws the Mac Command key (⌘) in a shortcut string as the Command icon, so
+ * "⌘K" reads as a proper key glyph rather than a font character. Screen
+ * readers still hear "Command". Other content passes through unchanged.
+ */
+function renderShortcut(shortcut: React.ReactNode): React.ReactNode {
+  if (typeof shortcut !== "string" || !shortcut.includes("⌘")) return shortcut
+
+  return shortcut.split(/(⌘)/).map((part, index) =>
+    part === "⌘" ? (
+      <React.Fragment key={index}>
+        <CommandIcon
+          aria-hidden="true"
+          data-slot="command-shortcut-icon"
+          className="size-[var(--bh-space-2xl-14)] shrink-0"
+          strokeWidth="var(--bh-icon-stroke-200)"
+        />
+        <span className="sr-only">Command </span>
+      </React.Fragment>
+    ) : part ? (
+      <span key={index}>{part}</span>
+    ) : null
+  )
+}
 
 const Command = React.forwardRef<HTMLDivElement, CommandProps>(function Command(
   { className, ...props },
@@ -95,7 +120,7 @@ const CommandInput = React.forwardRef<HTMLInputElement, CommandInputProps>(
             data-slot="command-input-shortcut"
             className={commandShortcutChipClassName}
           >
-            {shortcut}
+            {renderShortcut(shortcut)}
           </kbd>
         ) : null}
       </div>
@@ -285,13 +310,15 @@ const CommandSeparator = React.forwardRef<
   )
 })
 
-function CommandShortcut({ className, ...props }: CommandShortcutProps) {
+function CommandShortcut({ children, className, ...props }: CommandShortcutProps) {
   return (
     <span
       data-slot="command-shortcut"
       className={cn("ms-auto", commandShortcutChipClassName, className)}
       {...props}
-    />
+    >
+      {renderShortcut(children)}
+    </span>
   )
 }
 

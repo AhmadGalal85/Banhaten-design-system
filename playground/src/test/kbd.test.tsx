@@ -12,7 +12,9 @@ it("keeps bare physical shortcuts left-to-right inside RTL content", () => {
 
   const chord = container.querySelector('[data-slot="kbd"]')
   expect(chord).toHaveAttribute("dir", "ltr")
-  expect(chord).toHaveTextContent("⌘K")
+  // ⌘ is drawn as the Command icon, with "Command" kept for screen readers.
+  expect(chord?.querySelector('[data-slot="kbd-command-icon"]')).not.toBeNull()
+  expect(chord).toHaveTextContent("Command K")
 
   rerender(
     <div dir="rtl">
@@ -35,7 +37,9 @@ it("renders platform-aware shortcut chords as separate keycaps", () => {
     screen.getByRole("group", { name: "Command plus F" })
   ).toHaveAttribute("data-platform", "mac")
   expect(container.querySelectorAll('[data-slot="kbd"]')).toHaveLength(2)
-  expect(container.querySelectorAll('[data-slot="kbd"]')[0]).toHaveTextContent("⌘")
+  expect(
+    container.querySelectorAll('[data-slot="kbd"]')[0].querySelector('[data-slot="kbd-command-icon"]')
+  ).not.toBeNull()
 
   rerender(<KbdShortcut keys={["Mod", "F"]} platform="windows" />)
   expect(
@@ -52,7 +56,8 @@ it("renders compact shortcuts as one platform-aware chip", () => {
   const shortcut = container.querySelector('[data-slot="shortcut"]')
   expect(shortcut).toHaveAttribute("aria-label", "Command plus K")
   expect(shortcut).toHaveAttribute("data-platform", "mac")
-  expect(shortcut).toHaveTextContent("⌘K")
+  expect(shortcut?.querySelector('[data-slot="kbd-command-icon"]')).not.toBeNull()
+  expect(shortcut).toHaveTextContent("Command K")
   expect(container.querySelectorAll('[data-slot="shortcut"]')).toHaveLength(1)
   expect(container.querySelector('[data-slot="kbd"]')).toBeNull()
 

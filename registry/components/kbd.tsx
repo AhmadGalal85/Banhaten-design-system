@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
+import { CommandIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 
@@ -27,7 +28,7 @@ const kbdVariants = cva(
 )
 
 const shortcutVariants = cva([
-  "inline-flex h-[var(--bh-space-4xl-20)] min-w-[var(--bh-space-4xl-20)] shrink-0 items-center justify-center whitespace-nowrap rounded-[var(--bh-radius-sm-4)] px-[var(--bh-space-xs-4)]",
+  "inline-flex h-[var(--bh-space-4xl-20)] min-w-[var(--bh-space-4xl-20)] shrink-0 items-center gap-[var(--bh-space-xxs-2)] justify-center whitespace-nowrap rounded-[var(--bh-radius-sm-4)] px-[var(--bh-space-xs-4)]",
   "border border-[var(--bh-border-default)] bg-[var(--bh-interactive-soft-default)] text-[var(--bh-content-subtle)]",
   "[font-family:var(--bh-font-family)] text-[length:var(--bh-text-body-2xs-medium-font-size)] font-[var(--bh-text-body-2xs-medium-font-weight)]",
   "leading-[var(--bh-text-body-2xs-medium-line-height)] tracking-[var(--bh-text-body-2xs-medium-letter-spacing)]",
@@ -40,7 +41,7 @@ type KbdProps = React.ComponentProps<"kbd"> &
   }
 
 const Kbd = React.forwardRef<HTMLElement, KbdProps>(function Kbd(
-  { className, dir = "ltr", disabled = false, size, ...props },
+  { children, className, dir = "ltr", disabled = false, size, ...props },
   ref
 ) {
   return (
@@ -52,7 +53,9 @@ const Kbd = React.forwardRef<HTMLElement, KbdProps>(function Kbd(
       ref={ref}
       className={cn(kbdVariants({ size, className }))}
       {...props}
-    />
+    >
+      {renderKeyGlyphs(children)}
+    </kbd>
   )
 })
 
@@ -103,7 +106,7 @@ const Shortcut = React.forwardRef<HTMLElement, ShortcutProps>(function Shortcut(
       ref={ref}
       {...props}
     >
-      {content}
+      {renderKeyGlyphs(content)}
     </kbd>
   )
 })
@@ -206,6 +209,30 @@ function resolveShortcutKey(
 ) {
   if (key !== "Mod") return key
   return platform === "mac" ? "⌘" : "Ctrl"
+}
+
+/**
+ * Draws the Mac Command key (⌘) as the Command icon instead of a font
+ * character. Screen readers still hear "Command". Other text is unchanged.
+ */
+function renderKeyGlyphs(content: React.ReactNode): React.ReactNode {
+  if (typeof content !== "string" || !content.includes("⌘")) return content
+
+  return content.split(/(⌘)/).map((part, index) =>
+    part === "⌘" ? (
+      <React.Fragment key={index}>
+        <CommandIcon
+          aria-hidden="true"
+          data-slot="kbd-command-icon"
+          className="size-[var(--bh-space-xl-12)] shrink-0"
+          strokeWidth="var(--bh-icon-stroke-200)"
+        />
+        <span className="sr-only">Command </span>
+      </React.Fragment>
+    ) : part ? (
+      <span key={index}>{part}</span>
+    ) : null
+  )
 }
 
 function readableShortcutKey(key: string) {

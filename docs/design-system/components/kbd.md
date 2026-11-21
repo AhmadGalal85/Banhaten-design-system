@@ -62,6 +62,8 @@ Generated from the test suite by `npm run a11y:status`. A check reads Tested onl
 
 ## Accessibility
 
+A ⌘ in a key or shortcut is drawn as the Command icon, with "Command" kept as hidden text, so screen readers never read out the symbol.
+
 Use Kbd as supporting text, not as the only label for an action.
 
 ## Install
@@ -85,6 +87,10 @@ Open the live component page or run `npx banhaten docs kbd` to inspect source fi
 ## Recent changes
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
+
+### Next release
+
+- **Changed:** Shortcut chips draw the Mac Command key as an icon instead of the ⌘ font character. `CommandInput`, `CommandItem` and `CommandShortcut` (Lucide `CommandIcon`, 14px) and `Kbd`, `KbdShortcut` and `Shortcut` (12px) replace each ⌘ in their text with the icon and keep "Command" for screen readers, so you still write `shortcut="⌘K"`. `Kbd` now depends on `lucide-react`. The Figma `shortcut` key chip has a matching Command icon property (Remix `command-line`) with "K" as the default text; chips showing other keys, such as Esc or Ctrl L, have it turned off.
 
 ### 0.4.0 (2026-08-22)
 
