@@ -60,6 +60,10 @@ type TooltipContentProps = Omit<
 > &
   VariantProps<typeof tooltipContentVariants> & {
     closeLabel?: string
+    /** Element the tooltip is portalled into. Defaults to document.body. */
+    container?: React.ComponentPropsWithoutRef<
+      typeof TooltipPrimitive.Portal
+    >["container"]
     onCloseClick?: React.MouseEventHandler<HTMLButtonElement>
     pointerPosition?: TooltipPointerPosition
     shortcut?: React.ReactNode
@@ -89,6 +93,7 @@ const TooltipContent = React.forwardRef<
     children,
     className,
     closeLabel,
+    container,
     collisionPadding = TOOLTIP_COLLISION_PADDING_PX,
     onCloseClick,
     pointerPosition = "top-left",
@@ -121,7 +126,7 @@ const TooltipContent = React.forwardRef<
     showPointer && resolvedPointerPosition !== "none"
 
   return (
-    <TooltipPrimitive.Portal>
+    <TooltipPrimitive.Portal container={container}>
       <TooltipPrimitive.Content
         data-pointer-position={resolvedPointerPosition}
         data-size={resolvedSize}

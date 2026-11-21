@@ -1418,6 +1418,14 @@
         "details": []
       }
     ],
-    "tooltip": []
+    "tooltip": [
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Added",
+        "text": "`TooltipContent` takes a `container`, the element the tooltip is portalled into (default `document.body`), as Radix's portal does. Use it to keep a tooltip inside a scrolling panel or a shadow root.",
+        "details": []
+      }
+    ]
   }
 }
