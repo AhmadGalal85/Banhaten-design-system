@@ -36,9 +36,9 @@ const tooltipContentVariants = cva(
     variants: {
       variant: {
         dark:
-          "[--bh-tooltip-bg:var(--bh-bg-always-dark)] [--bh-tooltip-border:transparent] [--bh-tooltip-close-fg:var(--bh-content-on-color)] [--bh-tooltip-fg:var(--bh-content-on-color)] [--bh-tooltip-elevation:none] [--bh-tooltip-shortcut-bg:var(--bh-bg-neutral-soft)] [--bh-tooltip-shortcut-border:var(--bh-border-inverse-subtle)]",
+          "[--bh-tooltip-bg:var(--bh-bg-always-dark)] [--bh-tooltip-close-fg:var(--bh-content-on-color)] [--bh-tooltip-fg:var(--bh-content-on-color)] [--bh-tooltip-elevation:none] [--bh-tooltip-shortcut-bg:var(--bh-bg-neutral-soft)] [--bh-tooltip-shortcut-border:var(--bh-border-inverse-subtle)]",
         default:
-          "[--bh-tooltip-bg:var(--bh-bg-raised)] [--bh-tooltip-border:var(--bh-border-subtle)] [--bh-tooltip-close-fg:var(--bh-content-subtle)] [--bh-tooltip-fg:var(--bh-content-default)] [--bh-tooltip-elevation:var(--elevation-04)] [--bh-tooltip-shortcut-bg:var(--bh-bg-neutral-subtle)] [--bh-tooltip-shortcut-border:var(--bh-border-subtle)]",
+          "[--bh-tooltip-bg:var(--bh-bg-raised)] [--bh-tooltip-close-fg:var(--bh-content-subtle)] [--bh-tooltip-fg:var(--bh-content-default)] [--bh-tooltip-elevation:var(--elevation-04)] [--bh-tooltip-shortcut-bg:var(--bh-bg-neutral-subtle)] [--bh-tooltip-shortcut-border:var(--bh-border-subtle)]",
       },
       size: {
         sm:
@@ -170,10 +170,7 @@ const TooltipContent = React.forwardRef<
         )}
 
         {shouldShowPointer ? (
-          <TooltipPointer
-            pointerPosition={resolvedPointerPosition}
-            variant={resolvedVariant}
-          />
+          <TooltipPointer pointerPosition={resolvedPointerPosition} />
         ) : null}
       </TooltipPrimitive.Content>
     </TooltipPrimitive.Portal>
@@ -295,10 +292,8 @@ function TooltipCloseButton({
 
 function TooltipPointer({
   pointerPosition,
-  variant,
 }: {
   pointerPosition: TooltipPointerPosition
-  variant: TooltipVariant
 }) {
   const side = getPointerSide(pointerPosition)
   if (!side) return null
@@ -313,10 +308,18 @@ function TooltipPointer({
         pointerPlacement[pointerPosition as Exclude<TooltipPointerPosition, "none">]
       )}
     >
-      {variant === "default" ? (
-        <span className={cn("absolute size-[var(--bh-space-none)]", pointerBorderShape[side])} />
-      ) : null}
-      <span className={cn("absolute size-[var(--bh-space-none)]", pointerFillShape[side])} />
+      {/* A square turned 45deg and cut along the surface edge. It takes the
+          surface's own fill and elevation, so its outline is the same ring as
+          the body in every color mode and theme. */}
+      <span
+        data-slot="tooltip-pointer-shape"
+        className={cn(
+          "absolute inset-[var(--bh-space-none)] overflow-visible",
+          pointerClip[side]
+        )}
+      >
+        <span className="absolute left-1/2 top-1/2 size-[calc(var(--bh-tooltip-pointer-width)*0.7071)] -translate-x-1/2 -translate-y-1/2 rotate-45 bg-[var(--bh-tooltip-bg)] shadow-[var(--bh-tooltip-elevation)]" />
+      </span>
     </span>
   )
 }
@@ -376,45 +379,34 @@ function hasRenderableContent(content: React.ReactNode) {
   )
 }
 
+// The pointer box is a pointer-width square centred on the surface edge, so the
+// turned square inside it pokes out by half the pointer width (a 90deg tip).
 const pointerPlacement: Record<Exclude<TooltipPointerPosition, "none">, string> = {
   "top-left":
-    "top-[var(--bh-tooltip-pointer-offset)] h-[var(--bh-tooltip-pointer-depth)] w-[var(--bh-tooltip-pointer-width)] [inset-inline-start:var(--bh-tooltip-pointer-inline-offset)]",
+    "top-[calc(var(--bh-tooltip-pointer-width)/-2)] size-[var(--bh-tooltip-pointer-width)] [inset-inline-start:var(--bh-tooltip-pointer-inline-offset)]",
   "top-center":
-    "top-[var(--bh-tooltip-pointer-offset)] left-1/2 h-[var(--bh-tooltip-pointer-depth)] w-[var(--bh-tooltip-pointer-width)] -translate-x-1/2 rtl:translate-x-1/2",
+    "top-[calc(var(--bh-tooltip-pointer-width)/-2)] left-1/2 size-[var(--bh-tooltip-pointer-width)] -translate-x-1/2 rtl:translate-x-1/2",
   "top-right":
-    "top-[var(--bh-tooltip-pointer-offset)] h-[var(--bh-tooltip-pointer-depth)] w-[var(--bh-tooltip-pointer-width)] [inset-inline-end:var(--bh-tooltip-pointer-inline-offset)]",
+    "top-[calc(var(--bh-tooltip-pointer-width)/-2)] size-[var(--bh-tooltip-pointer-width)] [inset-inline-end:var(--bh-tooltip-pointer-inline-offset)]",
   "bottom-left":
-    "bottom-[var(--bh-tooltip-pointer-offset)] h-[var(--bh-tooltip-pointer-depth)] w-[var(--bh-tooltip-pointer-width)] [inset-inline-start:var(--bh-tooltip-pointer-inline-offset)]",
+    "bottom-[calc(var(--bh-tooltip-pointer-width)/-2)] size-[var(--bh-tooltip-pointer-width)] [inset-inline-start:var(--bh-tooltip-pointer-inline-offset)]",
   "bottom-center":
-    "bottom-[var(--bh-tooltip-pointer-offset)] left-1/2 h-[var(--bh-tooltip-pointer-depth)] w-[var(--bh-tooltip-pointer-width)] -translate-x-1/2 rtl:translate-x-1/2",
+    "bottom-[calc(var(--bh-tooltip-pointer-width)/-2)] left-1/2 size-[var(--bh-tooltip-pointer-width)] -translate-x-1/2 rtl:translate-x-1/2",
   "bottom-right":
-    "bottom-[var(--bh-tooltip-pointer-offset)] h-[var(--bh-tooltip-pointer-depth)] w-[var(--bh-tooltip-pointer-width)] [inset-inline-end:var(--bh-tooltip-pointer-inline-offset)]",
+    "bottom-[calc(var(--bh-tooltip-pointer-width)/-2)] size-[var(--bh-tooltip-pointer-width)] [inset-inline-end:var(--bh-tooltip-pointer-inline-offset)]",
   "center-right":
-    "right-[var(--bh-tooltip-pointer-offset)] top-1/2 h-[var(--bh-tooltip-pointer-width)] w-[var(--bh-tooltip-pointer-depth)] -translate-y-1/2",
+    "right-[calc(var(--bh-tooltip-pointer-width)/-2)] top-1/2 size-[var(--bh-tooltip-pointer-width)] -translate-y-1/2",
   "center-left":
-    "left-[var(--bh-tooltip-pointer-offset)] top-1/2 h-[var(--bh-tooltip-pointer-width)] w-[var(--bh-tooltip-pointer-depth)] -translate-y-1/2",
+    "left-[calc(var(--bh-tooltip-pointer-width)/-2)] top-1/2 size-[var(--bh-tooltip-pointer-width)] -translate-y-1/2",
 }
 
-const pointerFillShape = {
-  top:
-    "left-0 top-[var(--bh-space-xxxs-1)] border-x-[length:var(--bh-tooltip-pointer-half-width)] border-b-[length:var(--bh-tooltip-pointer-depth)] border-x-[color:transparent] border-b-[color:var(--bh-tooltip-bg)]",
-  bottom:
-    "bottom-[var(--bh-space-xxxs-1)] left-0 border-x-[length:var(--bh-tooltip-pointer-half-width)] border-t-[length:var(--bh-tooltip-pointer-depth)] border-x-[color:transparent] border-t-[color:var(--bh-tooltip-bg)]",
-  right:
-    "left-[calc(var(--bh-space-xxxs-1)*-1)] top-0 border-y-[length:var(--bh-tooltip-pointer-half-width)] border-l-[length:var(--bh-tooltip-pointer-depth)] border-y-[color:transparent] border-l-[color:var(--bh-tooltip-bg)]",
-  left:
-    "right-[calc(var(--bh-space-xxxs-1)*-1)] top-0 border-y-[length:var(--bh-tooltip-pointer-half-width)] border-r-[length:var(--bh-tooltip-pointer-depth)] border-y-[color:transparent] border-r-[color:var(--bh-tooltip-bg)]",
-} as const
-
-const pointerBorderShape = {
-  top:
-    "left-[var(--bh-tooltip-pointer-border-offset)] top-[var(--bh-tooltip-pointer-border-offset)] border-x-[length:var(--bh-tooltip-pointer-border-half-width)] border-b-[length:var(--bh-tooltip-pointer-border-depth)] border-x-[color:transparent] border-b-[color:var(--bh-tooltip-border)]",
-  bottom:
-    "bottom-[var(--bh-tooltip-pointer-border-offset)] left-[var(--bh-tooltip-pointer-border-offset)] border-x-[length:var(--bh-tooltip-pointer-border-half-width)] border-t-[length:var(--bh-tooltip-pointer-border-depth)] border-x-[color:transparent] border-t-[color:var(--bh-tooltip-border)]",
-  right:
-    "top-[var(--bh-tooltip-pointer-border-offset)] left-0 border-y-[length:var(--bh-tooltip-pointer-border-half-width)] border-l-[length:var(--bh-tooltip-pointer-border-depth)] border-y-[color:transparent] border-l-[color:var(--bh-tooltip-border)]",
-  left:
-    "top-[var(--bh-tooltip-pointer-border-offset)] right-0 border-y-[length:var(--bh-tooltip-pointer-border-half-width)] border-r-[length:var(--bh-tooltip-pointer-border-depth)] border-y-[color:transparent] border-r-[color:var(--bh-tooltip-border)]",
+// Keep only the half of the turned square that sits outside the surface, with
+// room past the tip and sides for its outline and shadow.
+const pointerClip = {
+  top: "[clip-path:polygon(-100%_-100%,200%_-100%,200%_50%,-100%_50%)]",
+  bottom: "[clip-path:polygon(-100%_50%,200%_50%,200%_200%,-100%_200%)]",
+  left: "[clip-path:polygon(-100%_-100%,50%_-100%,50%_200%,-100%_200%)]",
+  right: "[clip-path:polygon(50%_-100%,200%_-100%,200%_200%,50%_200%)]",
 } as const
 
 export {
