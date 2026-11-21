@@ -395,7 +395,10 @@ test.describe("documentation shell", () => {
     page,
   }) => {
     await page.goto("/#input")
-    await page.locator('a[href="#input-alternatives"]').first().click()
+    await page
+      .getByRole("tablist", { name: "Page sections" })
+      .getByRole("tab", { name: "Examples" })
+      .click()
 
     await expect(page).toHaveURL(/#input-alternatives$/)
     await expect(

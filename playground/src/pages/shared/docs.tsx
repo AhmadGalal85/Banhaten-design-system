@@ -39,20 +39,130 @@ export const componentDocsChecklist = [
   "Accessibility",
 ] as const
 
-export function DocsAnchorNav({ items }: { items: DocsAnchorNavItem[] }) {
-  return (
-    <div className="mb-10 flex flex-wrap gap-2 border-b border-border">
-      {items.map((item) => (
-        <a
-          key={item.href}
-          className="inline-flex items-center rounded-sm border-b-2 border-transparent px-1 py-2 text-sm font-medium text-muted-foreground transition-colors hover:border-foreground hover:text-foreground outline-none focus-visible:shadow-[var(--elevation-component-focus-outline)]"
-          href={item.href}
-        >
-          {item.label}
-        </a>
-      ))}
-    </div>
+/**
+ * The section bar under a page title (Preview, Installation, Examples...).
+ * It is the design system's underline Tabs, never hand-styled links, so it
+ * looks and behaves like the Tabs component the page documents. Each tab jumps
+ * to its section, and the tab for the section in view stays selected while
+ * the page scrolls. Guarded by src/test/docs-anchor-nav.test.tsx.
+ */
+export function DocsAnchorNav({
+  ariaLabel = "Page sections",
+  items,
+}: {
+  ariaLabel?: string
+  items: DocsAnchorNavItem[]
+}) {
+  const ids = React.useMemo(
+    () => items.map((item) => item.href.replace(/^#/, "")),
+    [items]
   )
+  const [activeId, selectSection] = useActiveSectionId(ids)
+
+  if (items.length === 0) return null
+
+  return (
+    <TabsRoot
+      activationMode="manual"
+      className="mb-10 min-w-0"
+      data-docs-anchor-nav
+      value={activeId ?? ids[0]}
+    >
+      <TabsList aria-label={ariaLabel} size="md" variant="underline">
+        {items.map((item, index) => {
+          const id = ids[index]
+          return (
+            <TabsTrigger
+              // The tab controls its section, not a Radix panel.
+              aria-controls={id}
+              key={item.href}
+              value={id}
+              onClick={() => {
+                selectSection(id)
+                if (window.location.hash === item.href) {
+                  document.getElementById(id)?.scrollIntoView({ block: "start" })
+                } else {
+                  window.location.hash = item.href
+                }
+              }}
+            >
+              {item.label}
+            </TabsTrigger>
+          )
+        })}
+      </TabsList>
+    </TabsRoot>
+  )
+}
+
+/**
+ * The last section whose top has scrolled past the top third of the viewport.
+ * `select` pins a clicked section until the page has scrolled to it, so the
+ * underline does not pass through the sections in between.
+ */
+function useActiveSectionId(ids: string[]) {
+  const [activeId, setActiveId] = React.useState<string | undefined>()
+  const pinnedRef = React.useRef<string | undefined>(undefined)
+  const releaseRef = React.useRef<number | undefined>(undefined)
+
+  const select = React.useCallback((id: string) => {
+    pinnedRef.current = id
+    setActiveId(id)
+    window.clearTimeout(releaseRef.current)
+    // Fallback: the hash route can wait a second before the smooth scroll
+    // starts, and the user may scroll elsewhere meanwhile.
+    releaseRef.current = window.setTimeout(() => {
+      pinnedRef.current = undefined
+    }, 3000)
+  }, [])
+
+  React.useEffect(() => {
+    if (ids.length === 0) return
+    let timer: number | undefined
+
+    function update() {
+      timer = undefined
+      const line = window.innerHeight / 3
+      let current = ids[0]
+      for (const id of ids) {
+        const target = document.getElementById(id)
+        if (!target) continue
+        if (target.getBoundingClientRect().top <= line) current = id
+        else break
+      }
+      if (pinnedRef.current) {
+        const page = document.scrollingElement
+        const atBottom =
+          !!page && page.scrollTop + page.clientHeight >= page.scrollHeight - 2
+        // Keep the clicked tab until its section arrives (or the page can
+        // scroll no further).
+        if (current !== pinnedRef.current && !atBottom) return
+        pinnedRef.current = undefined
+        window.clearTimeout(releaseRef.current)
+        if (atBottom) return
+      }
+      setActiveId(current)
+    }
+
+    function schedule() {
+      if (timer !== undefined) return
+      // A hidden pane never fires animation frames; a timeout still runs.
+      timer = window.setTimeout(update, 50)
+    }
+
+    update()
+    // Capture scrolls from the docs scroll container as well as the window.
+    window.addEventListener("scroll", schedule, { capture: true, passive: true })
+    window.addEventListener("resize", schedule)
+    return () => {
+      window.removeEventListener("scroll", schedule, { capture: true })
+      window.removeEventListener("resize", schedule)
+      if (timer !== undefined) window.clearTimeout(timer)
+      window.clearTimeout(releaseRef.current)
+    }
+  }, [ids])
+
+  return [activeId, select] as const
 }
 
 /** A docs section: a title and its content. No description, by design. */
