@@ -2,9 +2,11 @@
 
 <!-- component-status:start -->
 > **Stable** component, available since 0.1.3. See the [release policy](../release-policy.md) for what each lifecycle promises.
+>
+> **Figma:** [library page](https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=7568-162255), main components [Toast](https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=7568-162480).
 <!-- component-status:end -->
 
-Toast provides transient feedback for saves, errors, warnings, background work, and undoable actions. It uses a Sonner-style API with Banhaten token styling, semantic intents, action support, and logical LTR/RTL placement.
+Toast provides transient feedback for saves, errors, warnings, background work, and undoable actions. Each toast is a Banhaten card that floats above the page, built from library parts as in the Figma Toast: an intent icon, a title, an optional description, link actions and a ghost close button. Sonner only queues, stacks, times and swipes the toasts; it draws none of them.
 
 <!-- usage-guidance:start -->
 ## When to use
@@ -39,16 +41,40 @@ toast.danger("Payment failed", {
 | `Toaster` | app-level toast viewport |
 | `toast` | imperative toast API |
 | `toast.success`, `toast.info`, `toast.warning`, `toast.danger` | semantic shortcuts |
+| `toast.loading`, `toast.promise` | a spinner toast that waits; update it by `id`, or let `promise` turn it into success or danger |
+| `toast.dismiss` | close one toast by `id`, or all of them |
 
-| Prop | Values |
+| `Toaster` prop | Values |
 | --- | --- |
 | `dir` | `ltr`, `rtl` |
 | `side` | `start`, `end` |
 | `position` | Sonner position override |
+| `closeButton` | `boolean`, default `true` |
+
+| `toast` option | Values |
+| --- | --- |
+| `intent` | `default`, `success`, `warning`, `danger`, `info`, `loading` |
+| `description` | text under the title |
+| `action` | `{ label, onClick }`, a Primary link. It closes the toast unless `onClick` calls `event.preventDefault()`. |
+| `cancel` | `{ label, onClick }`, a Neutral link after the action. It closes the toast. |
+| `closeButton` | `boolean`, overrides the Toaster for this toast |
+| `icon` | replaces the intent icon; `null` hides it |
+| `id`, `duration`, `toasterId`, `onDismiss`, `onAutoClose` | as in Sonner |
+
+## Anatomy
+
+| Part | Spec |
+| --- | --- |
+| Surface | `--bh-bg-raised`, `--elevation-05`, `--bh-radius-2xl-12`, 16px padding, 384px wide (`--bh-width-sm-384`) |
+| Icon | 20px slot, the same icons as Alert. Default has none; Loading shows `Spinner`. Colors: success, warning, danger and information `content/*/default`; loading `content/subtle` |
+| Title | body-sm medium, `--bh-content-default` |
+| Description | body-sm regular, `--bh-content-subtle`, 4px under the title |
+| Actions | inline Link Buttons (`Button variant="link" inline size="lg"`), Primary then Neutral, 16px apart, 12px under the text |
+| Close | `CloseButton` Ghost `sm` (20px) in the top-end corner, 12px from the content. Loading toasts have none. |
 
 ## Token Contract
 
-Toast uses Banhaten raised surface, border, shadow, radius, body typography, action, danger, warning, success, info, and content tokens. Sonner's own stylesheet is unlayered, so the toast sets the font and Sonner's `--border-radius` on the toast element and marks its shadow important; rendered toasts use `--bh-font-family`, `--bh-radius-xl-10`, and `--elevation-component-default`.
+Toast uses `--bh-bg-raised`, `--elevation-05`, `--bh-radius-2xl-12`, body-sm typography and the intent content colors. It has no tokens of its own: the actions and close button take their tokens from Button, and the loading icon from Spinner.
 
 ## RTL
 
@@ -95,6 +121,11 @@ Open the live component page or run `npx banhaten docs toast` to inspect source 
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
+### Next release
+
+- **Changed:** Toast has a new look, matching the new Toast component in the Figma library (page Toast). Each toast is now a Banhaten card built from library parts; Sonner only queues, stacks, times and swipes them. The card is 384px wide on `--bh-bg-raised` with `--elevation-05` (was a 1px border over the flat `--elevation-component-default` button shadow) and a 12px radius (was 10px). The intent icon uses the same icons and colors as Alert (was Sonner's own icons). The title and description are both 14/20, with the description in `--bh-content-subtle` (was a 13px semibold title and a 12px description). `action` and `cancel` are inline Link Buttons under the text, Primary then Neutral (were Sonner's 24px filled buttons at the end of the row). The close button is the library `CloseButton` (Ghost, `sm`) inside the top-end corner; it was Sonner's 20px round badge hanging off the opposite corner. New: a `loading` intent with `Spinner`, used by `toast.loading` and `toast.promise`; `closeButton` and `icon` options per toast. `richColors` and Sonner's `icons` no longer change anything.
+- **Fixed:** Toast: the card's children repeat its background (see Changed for the new Toast). If you override the shadow of a popup surface, set `--bh-shadow-behind` as well: inside a popup, that variable draws the shadow.
+
 ### 0.13.0 (2026-11-19)
 
 - **Fixed:** `Toast` intents are visible. `toast.success`, `toast.danger`, `toast.warning` and `toast.info` show sonner's intent icon in the intent's accent color and set `data-type`; before, every intent looked like a default toast.
@@ -112,9 +143,9 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 | `since` | `0.1.3` |
 | `supportedExports` | `components/toast.tsx: Toaster, toast` |
 | `parts` | `Toaster` |
-| `registryDependencies` | None |
-| `features` | `semantic shortcuts`, `action slot`, `close button`, `logical placement`, `toast promise support` |
-| `intents` | `default`, `success`, `danger`, `warning`, `info` |
+| `registryDependencies` | `button`, `spinner` |
+| `features` | `semantic shortcuts`, `action and cancel links`, `close button`, `loading and promise toasts`, `logical placement` |
+| `intents` | `default`, `success`, `danger`, `warning`, `info`, `loading` |
 | `sides` | `start`, `end` |
-| `tokens` | `--bh-bg-brand-subtle`, `--bh-bg-danger-subtle`, `--bh-bg-info-subtle`, `--bh-bg-neutral-soft`, `--bh-bg-raised`, `--bh-bg-success-subtle`, `--bh-bg-warning-subtle`, `--bh-border-danger-subtle`, `--bh-border-info-subtle`, `--bh-border-subtle`, `--bh-border-success-subtle`, `--bh-border-warning-subtle`, `--bh-content-brand-default`, `--bh-content-danger-default`, `--bh-content-default`, `--bh-content-on-brand`, `--bh-content-subtle`, `--bh-content-success-default`, `--bh-content-warning-default`, `--bh-control-default`, `--bh-font-family`, `--bh-interactive-brand-default`, `--bh-radius-xl-10`, `--bh-space-lg-10`, `--bh-space-xs-4`, `--bh-text-body-sm-semibold-font-size`, `--bh-text-body-sm-semibold-font-weight`, `--bh-text-body-sm-semibold-letter-spacing`, `--bh-text-body-sm-semibold-line-height`, `--bh-text-body-xs-regular-font-size`, `--bh-text-body-xs-regular-font-weight`, `--bh-text-body-xs-regular-letter-spacing`, `--bh-text-body-xs-regular-line-height`, `--bh-toast-accent`, `--bh-toast-accent-bg`, `--elevation-button-focus`, `--elevation-component-default` |
+| `tokens` | `--bh-bg-raised`, `--bh-content-danger-default`, `--bh-content-default`, `--bh-content-information-default`, `--bh-content-subtle`, `--bh-content-success-default`, `--bh-content-warning-default`, `--bh-font-family`, `--bh-icon-size-default`, `--bh-icon-slot-size-default`, `--bh-icon-stroke-225`, `--bh-radius-2xl-12`, `--bh-space-3xl-16`, `--bh-space-xl-12`, `--bh-space-xs-4`, `--bh-text-body-sm-medium-font-size`, `--bh-text-body-sm-medium-font-weight`, `--bh-text-body-sm-medium-letter-spacing`, `--bh-text-body-sm-medium-line-height`, `--bh-text-body-sm-regular-font-size`, `--bh-text-body-sm-regular-font-weight`, `--bh-text-body-sm-regular-letter-spacing`, `--bh-text-body-sm-regular-line-height`, `--bh-width-sm-384`, `--elevation-05`, `--elevation-component-focus-ring-md` |
 <!-- registry-contract:end -->

@@ -8409,12 +8409,26 @@
       ]
     },
     "toast": {
-      "description": "Sonner-style transient feedback primitive with Banhaten token styling, success, danger, warning, info, and default intents, action slot support, and logical RTL placement.",
+      "description": "Transient feedback that floats above the page: a raised card on elevation/05 with an intent icon, title, optional description, link actions and a ghost close button, queued and stacked by Sonner, with logical RTL placement.",
       "lifecycle": "stable",
       "since": "0.1.3",
-      "dependencies": {
-        "sonner": "^2.0.7"
+      "figma": {
+        "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=7568-162255",
+        "components": [
+          {
+            "name": "Toast",
+            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=7568-162480"
+          }
+        ]
       },
+      "dependencies": {
+        "sonner": "^2.0.7",
+        "lucide-react": "^1.17.0"
+      },
+      "registryDependencies": [
+        "button",
+        "spinner"
+      ],
       "parts": [
         "Toaster"
       ],
@@ -8432,7 +8446,8 @@
         "success",
         "danger",
         "warning",
-        "info"
+        "info",
+        "loading"
       ],
       "sides": [
         "start",
@@ -8449,10 +8464,10 @@
       ],
       "features": [
         "semantic shortcuts",
-        "action slot",
+        "action and cancel links",
         "close button",
-        "logical placement",
-        "toast promise support"
+        "loading and promise toasts",
+        "logical placement"
       ],
       "rtl": {
         "inheritsDirection": true,
@@ -8469,43 +8484,32 @@
         "examples/toast-demo.tsx"
       ],
       "tokens": [
-        "--bh-bg-brand-subtle",
-        "--bh-bg-danger-subtle",
-        "--bh-bg-info-subtle",
-        "--bh-bg-neutral-soft",
         "--bh-bg-raised",
-        "--bh-bg-success-subtle",
-        "--bh-bg-warning-subtle",
-        "--bh-border-danger-subtle",
-        "--bh-border-info-subtle",
-        "--bh-border-subtle",
-        "--bh-border-success-subtle",
-        "--bh-border-warning-subtle",
-        "--bh-content-brand-default",
         "--bh-content-danger-default",
         "--bh-content-default",
-        "--bh-content-on-brand",
+        "--bh-content-information-default",
         "--bh-content-subtle",
         "--bh-content-success-default",
         "--bh-content-warning-default",
-        "--bh-control-default",
         "--bh-font-family",
-        "--bh-interactive-brand-default",
-        "--bh-radius-xl-10",
-        "--bh-space-lg-10",
+        "--bh-icon-size-default",
+        "--bh-icon-slot-size-default",
+        "--bh-icon-stroke-225",
+        "--bh-radius-2xl-12",
+        "--bh-space-3xl-16",
+        "--bh-space-xl-12",
         "--bh-space-xs-4",
-        "--bh-text-body-sm-semibold-font-size",
-        "--bh-text-body-sm-semibold-font-weight",
-        "--bh-text-body-sm-semibold-letter-spacing",
-        "--bh-text-body-sm-semibold-line-height",
-        "--bh-text-body-xs-regular-font-size",
-        "--bh-text-body-xs-regular-font-weight",
-        "--bh-text-body-xs-regular-letter-spacing",
-        "--bh-text-body-xs-regular-line-height",
-        "--bh-toast-accent",
-        "--bh-toast-accent-bg",
-        "--elevation-button-focus",
-        "--elevation-component-default"
+        "--bh-text-body-sm-medium-font-size",
+        "--bh-text-body-sm-medium-font-weight",
+        "--bh-text-body-sm-medium-letter-spacing",
+        "--bh-text-body-sm-medium-line-height",
+        "--bh-text-body-sm-regular-font-size",
+        "--bh-text-body-sm-regular-font-weight",
+        "--bh-text-body-sm-regular-letter-spacing",
+        "--bh-text-body-sm-regular-line-height",
+        "--bh-width-sm-384",
+        "--elevation-05",
+        "--elevation-component-focus-ring-md"
       ]
     },
     "activity-feed": {

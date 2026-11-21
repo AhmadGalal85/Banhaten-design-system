@@ -1222,34 +1222,34 @@ it("Toast renders semantic intents and action callbacks", async () => {
     expect(screen.getByText("Invite sent")).toBeInTheDocument()
   })
 
-  expect(
-    screen.getByText("Project saved").closest("[data-sonner-toast]")?.getAttribute("class")
-  ).toContain("--bh-content-success-default")
-  expect(
-    screen.getByText("Review required").closest("[data-sonner-toast]")?.getAttribute("class")
-  ).toContain("--bh-content-warning-default")
-  expect(
-    screen.getByText("Unable to publish").closest("[data-sonner-toast]")?.getAttribute("class")
-  ).toContain("--bh-content-danger-default")
-  expect(
-    screen.getByText("Invite sent").closest("[data-sonner-toast]")?.getAttribute("class")
-  ).toContain("--bh-bg-info-subtle")
-
-  // The accent must be visible: each intent toast carries its type and an icon drawn in the accent.
-  for (const [text, type] of [
-    ["Project saved", "success"],
-    ["Review required", "warning"],
-    ["Unable to publish", "error"],
-    ["Invite sent", "info"],
+  // Each toast is the Banhaten card on elevation/05, with its intent icon drawn in the intent color.
+  for (const [text, type, intent, color] of [
+    ["Project saved", "success", "success", "--bh-content-success-default"],
+    ["Review required", "warning", "warning", "--bh-content-warning-default"],
+    ["Unable to publish", "error", "danger", "--bh-content-danger-default"],
+    ["Invite sent", "info", "info", "--bh-content-information-default"],
   ] as const) {
     const toastElement = screen.getByText(text).closest("[data-sonner-toast]")
+    const card = screen.getByText(text).closest("[data-slot=toast]")
     expect(toastElement?.getAttribute("data-type")).toBe(type)
-    expect(toastElement?.querySelector("[data-icon] svg")).not.toBeNull()
-    expect(toastElement?.getAttribute("class")).toContain("[&_[data-icon]]:text-[var(--bh-toast-accent)]")
+    expect(card?.getAttribute("data-intent")).toBe(intent)
+    expect(card?.getAttribute("class")).toContain("shadow-[var(--elevation-05)]")
+    const icon = card?.querySelector("[data-slot=toast-icon]")
+    expect(icon?.querySelector("svg")).not.toBeNull()
+    expect(icon?.getAttribute("class")).toContain(color)
+    // The close button is the library CloseButton inside the card, not sonner's corner badge.
+    expect(card?.querySelector("[data-slot=toast-close][data-variant=ghost][data-size=sm]")).not.toBeNull()
   }
 
   fireEvent.click(screen.getByRole("button", { name: "Undo" }))
   expect(onUndo).toHaveBeenCalledTimes(1)
+
+  // Default has no icon and no empty icon slot, so its text starts at the padding.
+  toast("Leave request sent")
+  await waitFor(() => expect(screen.getByText("Leave request sent")).toBeInTheDocument())
+  const defaultCard = screen.getByText("Leave request sent").closest("[data-slot=toast]")
+  expect(defaultCard?.getAttribute("data-intent")).toBe("default")
+  expect(defaultCard?.querySelector("[data-slot=toast-icon]")).toBeNull()
   toast.dismiss()
 })
 
