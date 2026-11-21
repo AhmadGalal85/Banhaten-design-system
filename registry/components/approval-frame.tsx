@@ -68,7 +68,7 @@ const ApprovalFrame = React.forwardRef<HTMLDivElement, ApprovalFrameProps>(
         data-slot="approval-card"
         ref={ref}
         className={cn(
-          "bh-elevation-overlay flex min-w-0 max-w-full flex-col",
+          "relative flex min-w-0 max-w-full flex-col",
           className
         )}
         {...props}

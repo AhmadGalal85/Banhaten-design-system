@@ -276,7 +276,7 @@ const AgentInput = React.forwardRef<HTMLDivElement, AgentInputProps>(
         {hasNotices ? <div data-slot="agent-input-notices">{notices}</div> : null}
 
         <div
-          className="bh-elevation-overlay"
+          className="relative"
           data-enhancing={enhancement.enhancing ? "true" : "false"}
           data-ring={enhanceRing ? "true" : undefined}
           data-slot="agent-input-frame"
