@@ -129,6 +129,10 @@ Open the live component page or run `npx banhaten docs tabs` to inspect source f
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
+### Next release
+
+- **Fixed:** Tabs show a hover state on every style. Underline, segment and rounded tabs had none in code, and in the Figma library segment and rounded Hover matched Default while underline Hover drew a 1px line lighter than the divider. Now the label darkens to `--bh-content-default` on hover; segment and rounded tabs also take the `--bh-interactive-ghost-hover` fill that pills use, and underline tabs show a 2px `--bh-border-default` line. Selected and disabled tabs are unchanged. The Figma Tab Item Hover variants match.
+
 ### 0.12.0 (2026-11-17)
 
 - **Added:** Tabs `variant="pill"` and `"brand-pill"`.

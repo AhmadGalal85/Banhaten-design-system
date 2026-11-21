@@ -2,6 +2,7 @@
   --tabs-bg-neutral-subtle: var(--bh-bg-neutral-subtle);
   --tabs-bg-default: var(--bh-bg-default);
   --tabs-border-default: var(--bh-border-default);
+  --tabs-border-strong: var(--bh-border-strong);
   --tabs-bg-hover: var(--bh-interactive-ghost-hover);
   --tabs-content-brand: var(--bh-content-brand-default);
   --tabs-content-default: var(--bh-content-default);
@@ -198,6 +199,32 @@
 .ds-tabs--rounded .ds-tabs__tab[data-state="active"] {
   background: var(--tabs-bg-default);
   box-shadow: var(--tabs-elevation-selected);
+}
+
+/* Hover (Figma Tab Item state Hover): on every style the label darkens to the active color. Segment and rounded
+   tabs also take the ghost hover fill, like pills; underline tabs show an indicator-weight line in the strong
+   border color, so it reads clearly over the divider and stays apart from the brand active line. Selected and disabled tabs keep their own look. */
+.ds-tabs__tab {
+  transition-property: color, background-color, border-color, box-shadow;
+  transition-duration: var(--bh-duration-fast);
+  transition-timing-function: var(--bh-easing-standard);
+}
+
+.ds-tabs__tab:hover:not(:disabled):not([data-disabled]) {
+  color: var(--tabs-content-default);
+}
+
+.ds-tabs--segment .ds-tabs__tab:hover:not(:disabled):not([data-disabled]):not([aria-selected="true"]),
+.ds-tabs--rounded .ds-tabs__tab:hover:not(:disabled):not([data-disabled]):not([aria-selected="true"]) {
+  background: var(--tabs-bg-hover);
+}
+
+.ds-tabs--underline .ds-tabs__tab:hover:not(:disabled):not([data-disabled]):not([aria-selected="true"]) {
+  border-bottom-color: var(--tabs-border-strong);
+}
+
+.ds-tabs--underline.ds-tabs--comfortable .ds-tabs__tab:hover:not(:disabled):not([data-disabled]):not([aria-selected="true"]) {
+  box-shadow: inset 0 calc(var(--tabs-space-xxs) * -1) 0 0 var(--tabs-border-strong);
 }
 
 .ds-tabs--segment.ds-tabs--lg .ds-tabs__tab,
