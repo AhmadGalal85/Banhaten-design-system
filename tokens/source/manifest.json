@@ -214,7 +214,6 @@
         "components/textarea/components.json",
         "components/thinking-reasoning/components.json",
         "components/timeline/components.json",
-        "components/toggle/components.json",
         "components/tooltip/components.json"
       ]
     },

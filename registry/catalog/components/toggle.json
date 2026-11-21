@@ -1,5 +1,5 @@
 {
-  "description": "Radix Switch-backed toggle primitive and labeled field composition with sm/md geometry, active and disabled states, optional handle icons, tokenized focus ring, and RTL-safe label placement.",
+  "description": "Radix Switch-backed toggle primitive and labeled field composition with sm/md geometry, active and disabled states, tokenized focus ring, and RTL-safe label placement.",
   "lifecycle": "stable",
   "since": "0.1.1",
   "figma": {
@@ -73,7 +73,6 @@
     }
   ],
   "features": [
-    "optional handle icons",
     "leading label",
     "trailing label",
     "supporting text"
@@ -96,9 +95,7 @@
   "tokens": [
     "--bh-content-default",
     "--bh-content-disabled",
-    "--bh-content-on-light",
     "--bh-content-subtle",
-    "--bh-icon-stroke-250",
     "--bh-interactive-switch-active",
     "--bh-interactive-switch-active-disabled",
     "--bh-interactive-switch-active-hover",
@@ -129,8 +126,6 @@
     "--bh-text-body-xs-regular-letter-spacing",
     "--bh-text-body-xs-regular-line-height",
     "--bh-toggle-handle-size",
-    "--bh-toggle-icon-size-md",
-    "--bh-toggle-icon-size-sm",
     "--bh-toggle-offset",
     "--elevation-03",
     "--elevation-component-focus-ring-md"

@@ -1337,6 +1337,20 @@
     ],
     "toggle": [
       {
+        "version": "unreleased",
+        "date": null,
+        "type": "Removed",
+        "text": "Toggle no longer has a handle icon. The `showIcon` prop on `Toggle` and `ToggleField`, which drew a check or an X inside the handle, is gone, along with the `--bh-toggle-icon-size-sm` and `--bh-toggle-icon-size-md` tokens. The Figma Toggle has no icon variant either.",
+        "details": []
+      },
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Migration",
+        "text": "Toggle icon: remove `showIcon` from `Toggle` and `ToggleField`. TypeScript flags it; the switch looks the same without it, minus the check or X.",
+        "details": []
+      },
+      {
         "version": "0.12.0",
         "date": "2026-11-17",
         "type": "Changed",

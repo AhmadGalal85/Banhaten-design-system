@@ -14,7 +14,6 @@ export function ToggleDemo() {
           aria-label="Train delay alerts"
         />
         <Toggle aria-label="Small toggle" size="sm" />
-        <Toggle aria-label="Icon toggle" showIcon defaultChecked />
         <Toggle aria-label="Disabled toggle" disabled />
       </div>
 
@@ -36,7 +35,6 @@ export function ToggleDemo() {
         />
         <ToggleField
           defaultChecked
-          showIcon
           size="sm"
           label="Dark mode"
         />

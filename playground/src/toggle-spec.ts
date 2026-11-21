@@ -70,7 +70,6 @@ export const toggleTokenNames = [
   "--bh-content-default",
   "--bh-content-subtle",
   "--bh-content-disabled",
-  "--bh-content-on-light",
   "--bh-text-body-md-medium-font-size",
   "--bh-text-body-md-medium-line-height",
   "--bh-text-body-md-medium-font-weight",

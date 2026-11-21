@@ -534,7 +534,7 @@ const coreCases: SmokeCase[] = [
     name: "Toggle",
     renderCase: (direction) => (
       <div>
-        <Toggle aria-label="Enable updates" defaultChecked showIcon />
+        <Toggle aria-label="Enable updates" defaultChecked />
         <ToggleField
           defaultChecked
           dir={direction}

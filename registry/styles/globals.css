@@ -1368,8 +1368,6 @@
   --bh-timeline-leading-date-width: 75px;
   --bh-timeline-narrow-width: var(--bh-width-xl-576);
   --bh-timeline-sidebar-width: 240px;
-  --bh-toggle-icon-size-md: var(--bh-space-2xl-14);
-  --bh-toggle-icon-size-sm: var(--bh-space-xl-12);
   --bh-tooltip-close-icon-size: var(--bh-space-xl-12);
   --bh-tooltip-close-size: var(--bh-space-3xl-16);
   --bh-tooltip-lg-padding: var(--bh-space-xl-12);

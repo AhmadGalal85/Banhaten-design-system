@@ -32,11 +32,6 @@ const sizesCode = `<div className="flex flex-wrap items-center gap-4">
   <Toggle size="md" aria-label="Medium toggle" defaultChecked />
 </div>`
 
-const iconCode = `<div className="flex flex-wrap items-center gap-4">
-  <Toggle aria-label="Icon toggle off" showIcon />
-  <Toggle aria-label="Icon toggle on" defaultChecked showIcon />
-</div>`
-
 const labelCode = `<ToggleField label="Train delay alerts" />`
 
 const descriptionCode = `<ToggleField
@@ -107,14 +102,13 @@ return (
   </form>
 )`
 
-const statesMatrixCode = `function ToggleStatePreview({ checked, showIcon, size, state }) {
+const statesMatrixCode = `function ToggleStatePreview({ checked, size, state }) {
   return (
     <Toggle
       aria-label={size + " " + state + " toggle"}
       checked={checked}
       className={getToggleStateClassName(state)}
       disabled={state === "disabled"}
-      showIcon={showIcon}
       size={size}
     />
   )
@@ -140,7 +134,6 @@ function getToggleStateClassName(state) {
         <ToggleStatePreview
           key={size.id + "-" + checked + "-" + state.id}
           checked={checked}
-          showIcon
           size={size.id}
           state={state.id}
         />
@@ -151,7 +144,7 @@ function getToggleStateClassName(state) {
 
 const rtlCode = `<div dir="rtl" className="grid gap-4">
   <div className="flex flex-wrap items-center gap-4">
-    <Toggle aria-label="مفعل" defaultChecked showIcon />
+    <Toggle aria-label="مفعل" defaultChecked />
     <Toggle aria-label="غير مفعل" />
   </div>
   <div className="grid gap-4 sm:grid-cols-2">
@@ -203,20 +196,11 @@ export function TogglePage({
               { id: "checked", label: "On" },
             ],
           },
-          {
-            id: "icon",
-            label: "Icon",
-            values: [
-              { id: "hidden", label: "None" },
-              { id: "shown", label: "Handle icon" },
-            ],
-          },
         ],
         render: (selection) => (
           <Toggle
             aria-label="Toggle anatomy preview"
             checked={selection.state === "checked"}
-            showIcon={selection.icon === "shown"}
             size={selection.size as ToggleSize}
           />
         ),
@@ -271,12 +255,10 @@ function ToggleFormExample() {
 
 function ToggleStatePreview({
   checked,
-  showIcon,
   size,
   state,
 }: {
   checked: boolean
-  showIcon?: boolean
   size: ToggleSize
   state: ToggleState
 }) {
@@ -286,7 +268,6 @@ function ToggleStatePreview({
       checked={checked}
       className={getToggleStateClassName(state)}
       disabled={state === "disabled"}
-      showIcon={showIcon}
       size={size}
     />
   )
@@ -330,17 +311,6 @@ const toggleAlternatives: DocAlternative[] = [
       <div className="flex flex-wrap items-center gap-4">
         <Toggle size="sm" aria-label="Small toggle" defaultChecked />
         <Toggle size="md" aria-label="Medium toggle" defaultChecked />
-      </div>
-    ),
-  },
-  {
-    id: "icon",
-    title: "With icon",
-    code: iconCode,
-    children: (
-      <div className="flex flex-wrap items-center gap-4">
-        <Toggle aria-label="Icon toggle off" showIcon />
-        <Toggle aria-label="Icon toggle on" defaultChecked showIcon />
       </div>
     ),
   },
@@ -420,7 +390,7 @@ const toggleAlternatives: DocAlternative[] = [
     children: (
       <div dir="rtl" className="grid gap-4">
         <div className="flex flex-wrap items-center gap-4">
-          <Toggle aria-label="مفعل" defaultChecked showIcon />
+          <Toggle aria-label="مفعل" defaultChecked />
           <Toggle aria-label="غير مفعل" />
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
@@ -471,7 +441,6 @@ const toggleAlternatives: DocAlternative[] = [
                   >
                     <ToggleStatePreview
                       checked={checked}
-                      showIcon
                       size={size.id}
                       state={state.id}
                     />

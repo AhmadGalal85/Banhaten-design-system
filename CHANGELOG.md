@@ -19,6 +19,10 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 - Command items are more compact, matching the Figma CommandBar Item: 6px top and bottom padding, 8px sides and an 8px gap between the icon, text and shortcut (was 12px padding and gap). They no longer have a 64px minimum height, so a row with a description is 48px and a single-line row with an icon is 44px. Rows also sit 8px from the sides and bottom of the list (were 12px): `CommandGroup` drops its 4px side and bottom padding, and group headings move to 12px side padding so they stay 20px from the edge.
 - Page Header stacks its actions below 768px and compacts below 640px, matching the shared breakpoints. It used one-off 820px and 560px breakpoints. The deprecated `--bh-expanded-breakpoint-xs|sm|md|lg` and `--bh-catalog-showcase-breakpoint-*` variables now point at the matching `--bh-breakpoint-*` token; use those instead.
 
+### Removed
+
+- Toggle no longer has a handle icon. The `showIcon` prop on `Toggle` and `ToggleField`, which drew a check or an X inside the handle, is gone, along with the `--bh-toggle-icon-size-sm` and `--bh-toggle-icon-size-md` tokens. The Figma Toggle has no icon variant either.
+
 ### Fixed
 
 - Danger buttons now get darker when pressed. `--bh-interactive-danger-pressed` used the same red as the default state (red/500 in light, red/600 in dark), so pressing a Danger button looked the same as not pressing it. It is now red/700 in light and red/800 in dark, one step past hover, like the brand pressed color.
@@ -45,6 +49,7 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 
 - Widths: to keep an old width, set the component variable where you use it, for example `[--bh-menu-width:228px]` or `[--bh-sidebar-width:280px]`. Modal and Alert Dialog read `--bh-modal-width` and `--bh-alert-dialog-width`.
 - Default size: to keep 40px buttons, button groups or tabs where you didn't pass a size, add `size="lg"` (or `density="comfortable"`) to them. Icon-only buttons already pass an `icon-*` size and don't change.
+- Toggle icon: remove `showIcon` from `Toggle` and `ToggleField`. TypeScript flags it; the switch looks the same without it, minus the check or X.
 
 ## 0.13.1 - 2026-11-19
 

@@ -3,7 +3,6 @@
 import * as React from "react"
 import * as SwitchPrimitive from "@radix-ui/react-switch"
 import { cva, type VariantProps } from "class-variance-authority"
-import { CheckIcon, XIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 
@@ -25,12 +24,10 @@ const toggleVariants = cva(
         sm: [
           "h-[var(--bh-menu-switch-height)] w-[var(--bh-menu-switch-width)]",
           "[--bh-toggle-handle-size:var(--bh-menu-switch-handle-size)] [--bh-toggle-offset:var(--bh-space-xl-12)]",
-          "[&_[data-slot=toggle-icon]]:size-[var(--bh-toggle-icon-size-sm)]",
         ],
         md: [
           "h-[var(--bh-space-5xl-24)] w-[calc(var(--bh-menu-switch-width)+var(--bh-space-md-8))]",
           "[--bh-toggle-handle-size:calc(var(--bh-space-5xl-24)-var(--bh-space-sm-6))] [--bh-toggle-offset:var(--bh-space-3xl-16)]",
-          "[&_[data-slot=toggle-icon]]:size-[var(--bh-toggle-icon-size-md)]",
         ],
       },
     },
@@ -61,14 +58,12 @@ const toggleFieldVariants = cva(
 )
 
 type ToggleProps = React.ComponentPropsWithoutRef<typeof SwitchPrimitive.Root> &
-  VariantProps<typeof toggleVariants> & {
-    showIcon?: boolean
-  }
+  VariantProps<typeof toggleVariants>
 
 const Toggle = React.forwardRef<
   React.ElementRef<typeof SwitchPrimitive.Root>,
   ToggleProps
->(function Toggle({ className, showIcon = false, size, ...props }, ref) {
+>(function Toggle({ className, size, ...props }, ref) {
   return (
     <SwitchPrimitive.Root
       data-slot="toggle"
@@ -78,19 +73,8 @@ const Toggle = React.forwardRef<
     >
       <SwitchPrimitive.Thumb
         data-slot="toggle-thumb"
-        className="pointer-events-none flex size-[var(--bh-toggle-handle-size)] translate-x-0 items-center justify-center rounded-[var(--bh-radius-full)] bg-[var(--bh-interactive-switch-handle)] text-[var(--bh-content-on-light)] shadow-[var(--elevation-03)] transition-[background-color,transform] group-data-[disabled]/toggle:bg-[var(--bh-interactive-switch-handle-disabled)] group-data-[state=checked]/toggle:translate-x-[var(--bh-toggle-offset)] rtl:group-data-[state=checked]/toggle:-translate-x-[var(--bh-toggle-offset)]"
-      >
-        {showIcon ? (
-          <span
-            aria-hidden="true"
-            data-slot="toggle-icon"
-            className="grid place-items-center"
-          >
-            <ToggleCheckIcon className="hidden size-full group-data-[state=checked]/toggle:block" />
-            <ToggleCloseIcon className="block size-full group-data-[state=checked]/toggle:hidden" />
-          </span>
-        ) : null}
-      </SwitchPrimitive.Thumb>
+        className="pointer-events-none block size-[var(--bh-toggle-handle-size)] translate-x-0 rounded-[var(--bh-radius-full)] bg-[var(--bh-interactive-switch-handle)] shadow-[var(--elevation-03)] transition-[background-color,transform] group-data-[disabled]/toggle:bg-[var(--bh-interactive-switch-handle-disabled)] group-data-[state=checked]/toggle:translate-x-[var(--bh-toggle-offset)] rtl:group-data-[state=checked]/toggle:-translate-x-[var(--bh-toggle-offset)]"
+      />
     </SwitchPrimitive.Root>
   )
 })
@@ -107,7 +91,6 @@ type ToggleFieldProps = Omit<
     | "name"
     | "onCheckedChange"
     | "required"
-    | "showIcon"
     | "size"
     | "value"
   > & {
@@ -130,7 +113,6 @@ const ToggleField = React.forwardRef<HTMLDivElement, ToggleFieldProps>(
     name,
     onCheckedChange,
     required,
-    showIcon,
     size,
     toggleClassName,
     value,
@@ -160,7 +142,6 @@ const ToggleField = React.forwardRef<HTMLDivElement, ToggleFieldProps>(
           name={name}
           onCheckedChange={onCheckedChange}
           required={required}
-          showIcon={showIcon}
           size={size}
           value={value}
         />
@@ -224,28 +205,6 @@ const ToggleField = React.forwardRef<HTMLDivElement, ToggleFieldProps>(
     )
   }
 )
-
-function ToggleCheckIcon({ className }: { className?: string }) {
-  return (
-    <CheckIcon
-      aria-hidden="true"
-      className={className}
-      focusable="false"
-      strokeWidth="var(--bh-icon-stroke-250)"
-    />
-  )
-}
-
-function ToggleCloseIcon({ className }: { className?: string }) {
-  return (
-    <XIcon
-      aria-hidden="true"
-      className={className}
-      focusable="false"
-      strokeWidth="var(--bh-icon-stroke-250)"
-    />
-  )
-}
 
 export { Toggle, ToggleField, toggleFieldVariants, toggleVariants }
 export type {

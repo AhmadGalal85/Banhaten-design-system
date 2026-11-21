@@ -426,7 +426,7 @@
       "name": "toggle",
       "type": "registry:component",
       "title": "Toggle",
-      "description": "Radix Switch-backed toggle primitive and labeled field composition with sm/md geometry, active and disabled states, optional handle icons, tokenized focus ring, and RTL-safe label placement.",
+      "description": "Radix Switch-backed toggle primitive and labeled field composition with sm/md geometry, active and disabled states, tokenized focus ring, and RTL-safe label placement.",
       "author": "Ahmad Galal",
       "registryDependencies": [
         "base"
