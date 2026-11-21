@@ -400,14 +400,64 @@
       "rtl": []
     },
     "carousel": {
-      "keyboard": [],
+      "keyboard": [
+        {
+          "file": "playground/src/test/carousel.test.tsx",
+          "test": "flips the arrow keys in right to left"
+        },
+        {
+          "file": "playground/src/test/carousel.test.tsx",
+          "test": "leaves arrow keys alone inside text fields"
+        },
+        {
+          "file": "playground/src/test/carousel.test.tsx",
+          "test": "moves with the arrow keys from inside the carousel"
+        },
+        {
+          "file": "playground/src/test/carousel.test.tsx",
+          "test": "uses the up and down keys when vertical"
+        }
+      ],
       "semantics": [
+        {
+          "file": "playground/src/test/carousel.test.tsx",
+          "test": "announces the new position after a move, but not while autoplaying"
+        },
+        {
+          "file": "playground/src/test/carousel.test.tsx",
+          "test": "flips the arrow keys in right to left"
+        },
+        {
+          "file": "playground/src/test/carousel.test.tsx",
+          "test": "leaves arrow keys alone inside text fields"
+        },
+        {
+          "file": "playground/src/test/carousel.test.tsx",
+          "test": "localizes slide names and keeps a direct aria-label"
+        },
+        {
+          "file": "playground/src/test/carousel.test.tsx",
+          "test": "moves with the arrow keys from inside the carousel"
+        },
+        {
+          "file": "playground/src/test/carousel.test.tsx",
+          "test": "names every slide with its position and a slide role description"
+        },
+        {
+          "file": "playground/src/test/carousel.test.tsx",
+          "test": "uses the up and down keys when vertical"
+        },
         {
           "file": "playground/src/test/component-smoke.test.tsx",
           "test": "gives Carousel a localized named landmark and role description"
         }
       ],
-      "rtl": []
+      "rtl": [
+        {
+          "file": "playground/src/test/carousel.test.tsx",
+          "test": "flips the arrow keys in right to left"
+        }
+      ]
     },
     "catalog-components": {
       "keyboard": [],

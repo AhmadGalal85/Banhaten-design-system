@@ -51,15 +51,19 @@ Generated from the test suite by `npm run a11y:status`. A check reads Tested onl
 | Check | Status | Evidence |
 | --- | --- | --- |
 | Automated scan | Passes in CI | axe-core scans the component's playground page on every run in `playground/e2e/component-quality.spec.ts`. |
-| Keyboard | Not tested | No component test presses keys yet. |
-| Roles, names and states | Tested, 1 test | `playground/src/test/component-smoke.test.tsx` (1) |
-| Right to left | Passes in CI | `playground/e2e/component-quality.spec.ts` renders the page right to left at 324px and checks the direction and overflow. |
+| Keyboard | Tested, 4 tests | `playground/src/test/carousel.test.tsx` (4) |
+| Roles, names and states | Tested, 8 tests | `playground/src/test/carousel.test.tsx` (7), `playground/src/test/component-smoke.test.tsx` (1) |
+| Right to left | Passes in CI | `playground/e2e/component-quality.spec.ts` renders the page right to left at 324px and checks the direction and overflow. Plus `playground/src/test/carousel.test.tsx` (1). |
 | Screen reader | Not tested | No manual pass with NVDA, JAWS or VoiceOver is recorded yet. |
 <!-- accessibility-status:end -->
 
 ## Accessibility
 
 Carousel exposes a region and English button-label defaults for previous and next controls. `messages` accepts partial localized overrides, while a control's direct `aria-label` has highest precedence.
+
+- Keyboard: with focus inside the carousel, Left and Right arrows move to the previous and next slide (swapped in right to left), or Up and Down when `orientation="vertical"`. Arrow keys typed in an input, textarea, select or editable field inside a slide are left alone.
+- Slides: each `CarouselItem` is a group with the role description "slide" and a name from its position, such as "2 of 5". Localize both with `messages.slideRoleDescription` and `messages.slideLabel(current, total)`. A direct `aria-label` or `aria-labelledby` on an item replaces the position name.
+- Announcements: a polite live region reads the new position after each move. It stays quiet while an Embla Autoplay plugin is playing, so rotating slides don't interrupt screen readers. If you add autoplay, also add a visible pause button.
 
 ## Install
 
@@ -82,7 +86,11 @@ Open the live component page or run `npx banhaten docs carousel` to inspect sour
 <!-- recent-changes:start -->
 ## Recent changes
 
-Generated from CHANGELOG.md by `npm run changes:build`. No changelog entry is about this component yet; see the [changelog](../../../CHANGELOG.md) for changes across the system.
+Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
+
+### Next release
+
+- **Fixed:** Carousel works with the keyboard and screen readers, following the W3C carousel pattern. With focus anywhere inside a carousel, Left and Right arrows move to the previous and next slide (swapped in right to left), or Up and Down when it is vertical; arrows typed in a text field inside a slide are left alone. Each `CarouselItem` is now a "slide" named by its position, such as "2 of 5", and a polite live region announces the new position after each move. It stays quiet while an Embla Autoplay plugin is playing. Two new `messages` keys localize this: `slideRoleDescription` and `slideLabel(current, total)`; `arabicCarouselMessages` includes both. A direct `aria-label` on an item still wins. The carousel also stops listening for Embla's `reInit` event when it unmounts; it used to leave that listener behind.
 <!-- recent-changes:end -->
 
 <!-- registry-contract:start -->
@@ -98,7 +106,7 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 | `supportedExports` | `components/carousel.tsx: Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious, arabicCarouselMessages` |
 | `parts` | `Carousel`, `CarouselContent`, `CarouselItem`, `CarouselPrevious`, `CarouselNext` |
 | `registryDependencies` | `button` |
-| `features` | `Embla API`, `previous and next controls`, `plugin support` |
+| `features` | `Embla API`, `previous and next controls`, `arrow-key navigation`, `slide position names and live announcements`, `plugin support` |
 | `orientations` | `horizontal`, `vertical` |
 | `tokens` | `--bh-radius-full`, `--bh-space-3xl-16`, `--bh-space-7xl-40`, `--bh-space-8xl-48` |
 <!-- registry-contract:end -->

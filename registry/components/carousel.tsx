@@ -21,6 +21,10 @@ type CarouselMessages = {
   carouselRoleDescription: string
   nextSlide: string
   previousSlide: string
+  /** Role description read for each slide, e.g. "slide". */
+  slideRoleDescription: string
+  /** Name of a slide and the text announced after a move, e.g. "2 of 5". */
+  slideLabel: (current: number, total: number) => string
 }
 
 const defaultCarouselMessages: CarouselMessages = {
@@ -28,6 +32,8 @@ const defaultCarouselMessages: CarouselMessages = {
   carouselRoleDescription: "carousel",
   nextSlide: "Next slide",
   previousSlide: "Previous slide",
+  slideRoleDescription: "slide",
+  slideLabel: (current, total) => `${current} of ${total}`,
 }
 
 const arabicCarouselMessages: CarouselMessages = {
@@ -35,6 +41,15 @@ const arabicCarouselMessages: CarouselMessages = {
   carouselRoleDescription: "\u0639\u0627\u0631\u0636 \u0634\u0631\u0627\u0626\u062d",
   nextSlide: "\u0627\u0644\u0634\u0631\u064a\u062d\u0629 \u0627\u0644\u062a\u0627\u0644\u064a\u0629",
   previousSlide: "\u0627\u0644\u0634\u0631\u064a\u062d\u0629 \u0627\u0644\u0633\u0627\u0628\u0642\u0629",
+  slideRoleDescription: "\u0634\u0631\u064a\u062d\u0629",
+  slideLabel: (current, total) => `${current} \u0645\u0646 ${total}`,
+}
+
+const keyboardTargetsToSkip = "input, textarea, select, [contenteditable=''], [contenteditable='true']"
+
+function isAutoplaying(api: CarouselApi) {
+  const autoplay = api?.plugins()?.autoplay as { isPlaying?: () => boolean } | undefined
+  return Boolean(autoplay?.isPlaying?.())
 }
 
 type CarouselProps = React.ComponentProps<"div"> & {
@@ -102,6 +117,7 @@ const Carousel = React.forwardRef<HTMLDivElement, CarouselProps>(
     )
     const [canScrollPrev, setCanScrollPrev] = React.useState(false)
     const [canScrollNext, setCanScrollNext] = React.useState(false)
+    const [announcement, setAnnouncement] = React.useState("")
     const messages = React.useMemo(
       () => ({ ...defaultCarouselMessages, ...messageOverrides }),
       [messageOverrides]
@@ -113,8 +129,46 @@ const Carousel = React.forwardRef<HTMLDivElement, CarouselProps>(
       setCanScrollNext(nextApi.canScrollNext())
     }, [])
 
+    // Announce moves the person made. Stay quiet while an autoplay plugin
+    // rotates the slides, so screen readers are not interrupted every few seconds.
+    const onAnnounce = React.useCallback(
+      (nextApi: CarouselApi) => {
+        if (!nextApi || isAutoplaying(nextApi)) return
+        setAnnouncement(
+          messages.slideLabel(
+            nextApi.selectedScrollSnap() + 1,
+            nextApi.scrollSnapList().length
+          )
+        )
+      },
+      [messages]
+    )
+
     const scrollPrev = React.useCallback(() => api?.scrollPrev(), [api])
     const scrollNext = React.useCallback(() => api?.scrollNext(), [api])
+
+    const handleKeyDownCapture = React.useCallback(
+      (event: React.KeyboardEvent<HTMLDivElement>) => {
+        if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return
+        if (event.target instanceof Element && event.target.closest(keyboardTargetsToSkip)) return
+
+        const forward = orientation === "horizontal"
+          ? direction === "rtl" ? "ArrowLeft" : "ArrowRight"
+          : "ArrowDown"
+        const backward = orientation === "horizontal"
+          ? direction === "rtl" ? "ArrowRight" : "ArrowLeft"
+          : "ArrowUp"
+
+        if (event.key === forward) {
+          event.preventDefault()
+          scrollNext()
+        } else if (event.key === backward) {
+          event.preventDefault()
+          scrollPrev()
+        }
+      },
+      [direction, orientation, scrollNext, scrollPrev]
+    )
 
     React.useEffect(() => {
       if (!api) return
@@ -122,11 +176,14 @@ const Carousel = React.forwardRef<HTMLDivElement, CarouselProps>(
       onSelect(api)
       api.on("reInit", onSelect)
       api.on("select", onSelect)
+      api.on("select", onAnnounce)
 
       return () => {
+        api.off("reInit", onSelect)
         api.off("select", onSelect)
+        api.off("select", onAnnounce)
       }
-    }, [api, onSelect, setApi])
+    }, [api, onAnnounce, onSelect, setApi])
 
     return (
       <CarouselContext.Provider
@@ -154,9 +211,21 @@ const Carousel = React.forwardRef<HTMLDivElement, CarouselProps>(
           }
           className={cn("relative", className)}
           {...props}
+          onKeyDownCapture={(event) => {
+            props.onKeyDownCapture?.(event)
+            handleKeyDownCapture(event)
+          }}
         >
           <div ref={carouselRef} className="overflow-hidden">
             {children}
+          </div>
+          <div
+            aria-atomic="true"
+            aria-live="polite"
+            className="sr-only"
+            data-slot="carousel-announcer"
+          >
+            {announcement}
           </div>
         </div>
       </CarouselContext.Provider>
@@ -186,14 +255,54 @@ const CarouselContent = React.forwardRef<HTMLDivElement, CarouselContentProps>(
 )
 
 const CarouselItem = React.forwardRef<HTMLDivElement, CarouselItemProps>(
-  function CarouselItem({ className, ...props }, ref) {
-    const { orientation } = useCarousel()
+  function CarouselItem(
+    {
+      "aria-label": ariaLabel,
+      "aria-labelledby": ariaLabelledBy,
+      "aria-roledescription": ariaRoleDescription,
+      className,
+      ...props
+    },
+    ref
+  ) {
+    const { api, messages, orientation } = useCarousel()
+    const itemRef = React.useRef<HTMLDivElement | null>(null)
+    const [position, setPosition] = React.useState<{ index: number; total: number } | null>(null)
+    const setItemRef = React.useCallback(
+      (node: HTMLDivElement | null) => {
+        itemRef.current = node
+        if (typeof ref === "function") ref(node)
+        else if (ref) ref.current = node
+      },
+      [ref]
+    )
+
+    React.useEffect(() => {
+      if (!api) return
+      const update = () => {
+        const nodes = api.slideNodes()
+        const index = itemRef.current ? nodes.indexOf(itemRef.current) : -1
+        setPosition(index === -1 ? null : { index: index + 1, total: nodes.length })
+      }
+      update()
+      api.on("reInit", update)
+      return () => {
+        api.off("reInit", update)
+      }
+    }, [api])
 
     return (
       <div
         data-slot="carousel-item"
-        ref={ref}
+        ref={setItemRef}
         role="group"
+        aria-roledescription={ariaRoleDescription ?? messages.slideRoleDescription}
+        aria-label={
+          ariaLabelledBy
+            ? undefined
+            : (ariaLabel ?? (position ? messages.slideLabel(position.index, position.total) : undefined))
+        }
+        aria-labelledby={ariaLabelledBy}
         className={cn(
           "min-w-0 shrink-0 grow-0 basis-full",
           orientation === "horizontal"

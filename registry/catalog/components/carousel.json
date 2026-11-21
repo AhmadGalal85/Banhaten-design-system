@@ -45,6 +45,8 @@
   "features": [
     "Embla API",
     "previous and next controls",
+    "arrow-key navigation",
+    "slide position names and live announcements",
     "plugin support"
   ],
   "rtl": {
