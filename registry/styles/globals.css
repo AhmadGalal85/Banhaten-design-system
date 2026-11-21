@@ -1145,7 +1145,6 @@
   --bh-table-min-width: 960px;
   --bh-table-selection-column-min-width: 118px;
   --bh-tag-active-border-width: calc(var(--bh-border-width-default) + (var(--bh-border-width-default) / 2));
-  --bh-tag-focus-ring-inset: calc((var(--bh-tag-focus-ring-width) + var(--bh-border-width-default)) * -1);
   --bh-tag-focus-ring-width: var(--bh-focus-ring-width);
   --bh-tag-icon-size: var(--bh-icon-size-default);
   --bh-tag-icon-size-xs: var(--bh-space-2xl-14);
@@ -1348,7 +1347,6 @@
   --bh-text-heading-xs-semibold-line-height: 22px;
   --bh-textarea-close-button-size: var(--bh-space-xl-12);
   --bh-textarea-close-icon-size: 6.364px;
-  --bh-textarea-focus-ring-inset: calc(var(--bh-textarea-focus-ring-width) * -1);
   --bh-textarea-focus-ring-width: var(--bh-focus-ring-width);
   --bh-textarea-gap: var(--bh-space-md-8);
   --bh-textarea-helper-icon-size: 13.333px;

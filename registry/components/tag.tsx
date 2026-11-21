@@ -14,8 +14,8 @@ const tagVariants = cva(
     "relative inline-flex min-w-0 shrink-0 items-center whitespace-nowrap border outline-none",
     "rounded-[var(--bh-control-default)] text-[var(--bh-content-default)]",
     "transition-[background-color,border-color,color,box-shadow]",
-    "after:pointer-events-none after:absolute after:inset-[var(--bh-tag-focus-ring-inset)] after:rounded-[inherit] after:border-[length:var(--bh-tag-focus-ring-width)] after:border-transparent after:content-['']",
-    "focus-visible:border-[var(--bh-border-brand-strong)] focus-visible:after:border-[var(--bh-border-focus)] focus-visible:after:opacity-[var(--bh-opacity-40)]",
+    // Focus halo is an outset shadow so it follows the rounded corners (a pushed-out ::after border kept the inner radius).
+    "focus-visible:border-[var(--bh-border-brand-strong)] focus-visible:shadow-[0px_0px_0px_var(--bh-tag-focus-ring-width)_color-mix(in_srgb,var(--bh-border-focus)_40%,transparent)]",
     "rtl:[&_svg[data-rtl-flip='true']]:-scale-x-100",
   ],
   {

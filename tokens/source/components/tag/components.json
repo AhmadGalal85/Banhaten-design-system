@@ -5,10 +5,6 @@
       "type": "string",
       "value": "calc(var(--bh-border-width-default) + (var(--bh-border-width-default) / 2))"
     },
-    "--bh-tag-focus-ring-inset": {
-      "type": "string",
-      "value": "calc((var(--bh-tag-focus-ring-width) + var(--bh-border-width-default)) * -1)"
-    },
     "--bh-tag-focus-ring-width": {
       "type": "alias",
       "value": "var(--bh-focus-ring-width)"

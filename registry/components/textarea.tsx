@@ -54,8 +54,9 @@ const textareaSurface = cva(
     "min-h-[var(--bh-textarea-min-height)] p-[var(--bh-textarea-padding)]",
     "transition-[background-color,box-shadow]",
     "[--bh-textarea-border:var(--bh-border-input)] [--elevation-textarea:inset_0px_0px_0px_var(--bh-border-width-default)_var(--bh-textarea-border,var(--bh-border-input)),var(--elevation-component-default)]",
-    "after:pointer-events-none after:absolute after:inset-[var(--bh-textarea-focus-ring-inset)] after:rounded-[var(--bh-textarea-radius)] after:border-[length:var(--bh-textarea-focus-ring-width)] after:border-[var(--bh-border-focus)] after:opacity-[var(--bh-opacity-0)] after:content-['']",
-    "focus-within:[--bh-textarea-border:var(--bh-border-focus)] focus-within:after:opacity-[var(--bh-opacity-40)]",
+    // Focus = the shared 1px line + 40% halo, drawn as an outset shadow so the halo follows the rounded corners.
+    "[--elevation-textarea-focus:inset_0px_0px_0px_var(--bh-border-width-default)_var(--bh-border-focus),0px_0px_0px_var(--bh-textarea-focus-ring-width)_color-mix(in_srgb,var(--bh-border-focus)_40%,transparent)]",
+    "focus-within:[box-shadow:var(--elevation-textarea-focus)]",
   ],
   {
     variants: {
@@ -69,11 +70,11 @@ const textareaSurface = cva(
         filled:
           "bg-[var(--bh-interactive-input-default)] [box-shadow:var(--elevation-textarea)]",
         disabled:
-          "bg-[var(--bh-interactive-input-disabled)] [box-shadow:inset_0px_0px_0px_var(--bh-border-width-default)_var(--bh-border-disabled)] after:hidden",
+          "bg-[var(--bh-interactive-input-disabled)] [box-shadow:inset_0px_0px_0px_var(--bh-border-width-default)_var(--bh-border-disabled)]",
       },
       invalid: {
         true:
-          "[--bh-textarea-border:var(--bh-border-danger-strong)] focus-within:[--bh-textarea-border:var(--bh-border-danger-strong)] [box-shadow:var(--elevation-textarea)] focus-within:after:hidden",
+          "[--bh-textarea-border:var(--bh-border-danger-strong)] [box-shadow:var(--elevation-textarea)] focus-within:[box-shadow:var(--elevation-textarea)]",
         false: "",
       },
     },

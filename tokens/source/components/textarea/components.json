@@ -9,10 +9,6 @@
       "type": "dimension",
       "value": "6.364px"
     },
-    "--bh-textarea-focus-ring-inset": {
-      "type": "string",
-      "value": "calc(var(--bh-textarea-focus-ring-width) * -1)"
-    },
     "--bh-textarea-focus-ring-width": {
       "type": "alias",
       "value": "var(--bh-focus-ring-width)"
