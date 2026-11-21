@@ -74,8 +74,8 @@
       "value": "var(--bh-button-md-height)"
     },
     "--bh-menu-item-default-width": {
-      "type": "dimension",
-      "value": "355px"
+      "type": "alias",
+      "value": "var(--bh-width-sm-384)"
     },
     "--bh-menu-item-divider-height": {
       "type": "alias",
@@ -98,8 +98,8 @@
       "value": "var(--bh-space-8xl-48)"
     },
     "--bh-menu-item-multiline-width": {
-      "type": "dimension",
-      "value": "402px"
+      "type": "alias",
+      "value": "var(--bh-width-sm-384)"
     },
     "--bh-menu-item-padding-x": {
       "type": "alias",
@@ -166,8 +166,8 @@
       "value": "var(--bh-space-3xl-16)"
     },
     "--bh-menu-width": {
-      "type": "dimension",
-      "value": "228px"
+      "type": "alias",
+      "value": "var(--bh-width-4xs-224)"
     }
   }
 }

@@ -56,7 +56,7 @@ Generated from `recommendedFor` and `avoidWhen` in the component's registry cont
 - Connector lines are `1px` using `--border-default`.
 - Horizontal items are `240px` wide in standalone mode and flex equally inside `HorizontalSteps`.
 - Horizontal item content uses `15px / 24px` medium labels and `14px / 20px` captions.
-- Vertical items are `400px` wide with a `24px` gap between marker rail and content.
+- Vertical items are `384px` wide with a `24px` gap between marker rail and content.
 - Vertical item labels use `17px / 28px`; support text and captions use `15px / 24px`.
 - Vertical slot content is `76px` tall with the purple subtle background and dashed purple border.
 - Action buttons are `36px` tall with the design-system primary and secondary treatment.

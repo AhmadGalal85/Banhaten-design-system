@@ -122,8 +122,8 @@
       "value": "56px"
     },
     "--bh-sidebar-user-preview-width": {
-      "type": "dimension",
-      "value": "232px"
+      "type": "alias",
+      "value": "var(--bh-width-4xs-224)"
     },
     "--bh-sidebar-workspace-card-height": {
       "type": "dimension",
@@ -182,8 +182,8 @@
       "value": "900px"
     },
     "--bh-sidebar-width": {
-      "type": "dimension",
-      "value": "280px"
+      "type": "alias",
+      "value": "var(--bh-width-2xs-288)"
     },
     "--bh-sidebar-width-collapsed": {
       "type": "dimension",

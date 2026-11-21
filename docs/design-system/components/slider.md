@@ -52,7 +52,7 @@ Use `showTicks` and `tickCount` for dotted track markers. Tooltip indicators are
 
 ## Stepped slider
 
-`SteppedSlider` picks one of a fixed set of steps, such as an effort level. It matches the Stepped slider set in the Slider page of the Figma library: a 248px track, 24px tall, with a mark for each step and a white notch thumb.
+`SteppedSlider` picks one of a fixed set of steps, such as an effort level. It matches the Stepped slider set in the Slider page of the Figma library: a 256px track (`--bh-width-3xs-256`), 24px tall, with a mark for each step and a white notch thumb.
 
 ```tsx
 const sugarLabels = ["No sugar", "A little sugar", "Medium sugar", "Sweet", "Extra sweet"]

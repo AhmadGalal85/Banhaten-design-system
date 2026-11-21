@@ -122,8 +122,8 @@
       "value": "var(--bh-icon-slot-size-default)"
     },
     "--bh-date-trigger-width": {
-      "type": "dimension",
-      "value": "260px"
+      "type": "alias",
+      "value": "var(--bh-width-3xs-256)"
     }
   }
 }

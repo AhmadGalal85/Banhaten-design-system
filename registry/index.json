@@ -2890,6 +2890,7 @@
         "--bh-text-body-xs-medium-font-weight",
         "--bh-text-body-xs-medium-letter-spacing",
         "--bh-text-body-xs-medium-line-height",
+        "--bh-width-2xl-672",
         "--elevation-menu"
       ]
     },
@@ -6348,12 +6349,9 @@
         "--bh-interactive-ghost-hover",
         "--bh-radius-2xl-12",
         "--bh-radius-full",
-        "--bh-space-11xl-96",
         "--bh-space-12xl-128",
         "--bh-space-16xl-256",
         "--bh-space-17xl-288",
-        "--bh-space-18xl-320",
-        "--bh-space-19xl-384",
         "--bh-space-3xl-16",
         "--bh-space-4xl-20",
         "--bh-space-5xl-24",
@@ -6371,13 +6369,16 @@
         "--bh-text-heading-sm-medium-font-weight",
         "--bh-text-heading-sm-medium-letter-spacing",
         "--bh-text-heading-sm-medium-line-height",
+        "--bh-width-lg-512",
+        "--bh-width-sm-384",
+        "--bh-width-xs-320",
         "--bh-z-overlay",
         "--elevation-component-default",
         "--elevation-component-focus-ring-sm"
       ]
     },
     "sidebar": {
-      "description": "Figma-aligned application sidebar with a tokenized 900px minimum height, staged motion between 280px expanded and 48px collapsed shells, brand and workspace headers, search and actions, default/avatar/nested/tree menu variants, badges, group actions, user footers with hover identity previews, controlled state, tooltips, logical placement, and RTL mirroring.",
+      "description": "Figma-aligned application sidebar with a tokenized 900px minimum height, staged motion between 288px expanded and 48px collapsed shells, brand and workspace headers, search and actions, default/avatar/nested/tree menu variants, badges, group actions, user footers with hover identity previews, controlled state, tooltips, logical placement, and RTL mirroring.",
       "lifecycle": "stable",
       "since": "0.1.3",
       "figma": {
@@ -6457,7 +6458,7 @@
         "collapsed": {
           "type": "boolean",
           "default": false,
-          "description": "Controls the provider-owned 280px expanded or 48px rail state. Pair with onCollapsedChange for controlled usage."
+          "description": "Controls the provider-owned 288px expanded or 48px rail state. Pair with onCollapsedChange for controlled usage."
         },
         "defaultCollapsed": {
           "type": "boolean",
@@ -6584,7 +6585,7 @@
         "Contextual record panels; use Sheet"
       ],
       "features": [
-        "280px expanded and 48px collapsed shells",
+        "288px expanded and 48px collapsed shells",
         "comfortable size with 40px rows, 8px row gap, and body-sm labels",
         "controlled collapse",
         "uncontrolled collapse",
@@ -10059,9 +10060,7 @@
         "--bh-radius-2xl-12",
         "--bh-radius-full",
         "--bh-radius-lg-8",
-        "--bh-space-11xl-96",
         "--bh-space-12xl-128",
-        "--bh-space-18xl-320",
         "--bh-space-19xl-384",
         "--bh-space-2xl-14",
         "--bh-space-3xl-16",
@@ -10085,6 +10084,9 @@
         "--bh-text-heading-sm-medium-line-height",
         "--bh-text-heading-xs-medium-font-size",
         "--bh-text-heading-xs-medium-line-height",
+        "--bh-width-lg-512",
+        "--bh-width-sm-384",
+        "--bh-width-xs-320",
         "--elevation-component-focus-ring",
         "--elevation-component-focus-stroke"
       ]

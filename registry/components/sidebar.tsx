@@ -191,7 +191,7 @@ function SidebarProvider({
   )
 }
 
-/** The 280px navigation surface with a 900px minimum height that contracts to the Figma 48px icon rail. */
+/** The 288px navigation surface with a 900px minimum height that contracts to the Figma 48px icon rail. */
 const Sidebar = React.forwardRef<HTMLElement, SidebarProps>(function Sidebar(
   { className, onTransitionEnd, side = "start", ...props },
   ref

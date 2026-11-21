@@ -39,19 +39,19 @@ const sheetContentVariants = cva(
         side: ["start", "end"],
         size: "sm",
         className:
-          "w-[min(calc(var(--bh-space-18xl-320)+var(--bh-space-4xl-20)),calc(100vw-var(--bh-space-3xl-16)))]",
+          "w-[min(var(--bh-width-xs-320),calc(100vw-var(--bh-space-3xl-16)))]",
       },
       {
         side: ["start", "end"],
         size: "default",
         className:
-          "w-[min(calc(var(--bh-space-19xl-384)+var(--bh-space-3xl-16)),calc(100vw-var(--bh-space-3xl-16)))]",
+          "w-[min(var(--bh-width-sm-384),calc(100vw-var(--bh-space-3xl-16)))]",
       },
       {
         side: ["start", "end"],
         size: "lg",
         className:
-          "w-[min(calc(var(--bh-space-19xl-384)+var(--bh-space-11xl-96)+var(--bh-space-4xl-20)),calc(100vw-var(--bh-space-3xl-16)))]",
+          "w-[min(var(--bh-width-lg-512),calc(100vw-var(--bh-space-3xl-16)))]",
       },
       {
         side: ["top", "bottom"],

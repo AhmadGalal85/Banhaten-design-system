@@ -133,8 +133,8 @@ The list fills its container: an 8px radius, a 1px `--bh-border-subtle` border o
 ## Layout
 
 - The root stacks the drop zone and queued file list vertically.
-- Large width is 500px in the Figma source; small width is 343px. Implementations may use `width: 100%` with those values as max-widths.
-- The default drop zone is 500px by 172px; the title-plus-button variant is 500px by 256px. The 2px dashed border sits inside the 32px/24px padding, as in the library.
+- Large width is 512px (`--bh-width-lg-512`); small width is 320px (`--bh-width-xs-320`). Implementations may use `width: 100%` with those values as max-widths.
+- The default drop zone is 512px by 172px; the title-plus-button variant is 512px by 256px. The 2px dashed border sits inside the 32px/24px padding, as in the library.
 - The drop zone is centered, fills with `--bh-interactive-secondary-default`, and hover switches to `--bh-interactive-secondary-hover` with a `--bh-border-strong` border.
 - The inline "click" link is an inline link button, so the title line stays 20px.
 - Error rows keep the standard row elevation (`--elevation-component-default`) with a `--bh-border-danger-strong` ring; "Try again" is a 24px danger link button 8px below the details, so the large error row is 104px.

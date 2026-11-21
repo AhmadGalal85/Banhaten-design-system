@@ -8016,8 +8016,8 @@
     },
     "components": {
       "--bh-activity-feed-compact-width": {
-        "type": "dimension",
-        "value": "600px"
+        "type": "alias",
+        "value": "var(--bh-width-xl-576)"
       },
       "--bh-activity-feed-completed-brightness": {
         "type": "number",
@@ -8064,8 +8064,8 @@
         "value": "var(--bh-radius-2xl-12)"
       },
       "--bh-alert-compact-width": {
-        "type": "dimension",
-        "value": "470px"
+        "type": "alias",
+        "value": "var(--bh-width-lg-512)"
       },
       "--bh-alert-expanded-height": {
         "type": "string",
@@ -8088,8 +8088,8 @@
         "value": "calc(var(--bh-space-11xl-96) + var(--bh-space-5xl-24))"
       },
       "--bh-alert-expanded-width": {
-        "type": "dimension",
-        "value": "500px"
+        "type": "alias",
+        "value": "var(--bh-width-lg-512)"
       },
       "--bh-alert-icon-size": {
         "type": "alias",
@@ -8861,7 +8861,7 @@
       },
       "--bh-card-horizontal-width": {
         "type": "dimension",
-        "value": "1020px"
+        "value": "100%"
       },
       "--bh-card-media-overlay": {
         "type": "string",
@@ -8892,8 +8892,8 @@
         "value": "var(--bh-space-6xl-32)"
       },
       "--bh-card-vertical-width": {
-        "type": "dimension",
-        "value": "420px"
+        "type": "alias",
+        "value": "var(--bh-width-md-448)"
       },
       "--bh-catalog-file-grid-max": {
         "type": "dimension",
@@ -9008,8 +9008,8 @@
         "value": "var(--bh-space-xxs-2)"
       },
       "--bh-checkbox-card-width": {
-        "type": "dimension",
-        "value": "338px"
+        "type": "alias",
+        "value": "var(--bh-width-xs-320)"
       },
       "--bh-checkbox-control-radius": {
         "type": "alias",
@@ -9164,8 +9164,8 @@
         "value": "var(--bh-icon-slot-size-default)"
       },
       "--bh-date-trigger-width": {
-        "type": "dimension",
-        "value": "260px"
+        "type": "alias",
+        "value": "var(--bh-width-3xs-256)"
       },
       "--bh-empty-state-icon-stroke-width": {
         "type": "number",
@@ -9188,12 +9188,12 @@
         "value": "560px"
       },
       "--bh-file-upload-content-max-width": {
-        "type": "dimension",
-        "value": "343px"
+        "type": "alias",
+        "value": "var(--bh-width-xs-320)"
       },
       "--bh-file-upload-root-max-width": {
-        "type": "dimension",
-        "value": "500px"
+        "type": "alias",
+        "value": "var(--bh-width-lg-512)"
       },
       "--bh-file-upload-spin-duration": {
         "type": "duration",
@@ -9556,8 +9556,8 @@
         "value": "var(--bh-button-md-height)"
       },
       "--bh-menu-item-default-width": {
-        "type": "dimension",
-        "value": "355px"
+        "type": "alias",
+        "value": "var(--bh-width-sm-384)"
       },
       "--bh-menu-item-divider-height": {
         "type": "alias",
@@ -9580,8 +9580,8 @@
         "value": "var(--bh-space-8xl-48)"
       },
       "--bh-menu-item-multiline-width": {
-        "type": "dimension",
-        "value": "402px"
+        "type": "alias",
+        "value": "var(--bh-width-sm-384)"
       },
       "--bh-menu-item-padding-x": {
         "type": "alias",
@@ -9648,8 +9648,8 @@
         "value": "var(--bh-space-3xl-16)"
       },
       "--bh-menu-width": {
-        "type": "dimension",
-        "value": "228px"
+        "type": "alias",
+        "value": "var(--bh-width-4xs-224)"
       },
       "--bh-opacity-completed": {
         "type": "alias",
@@ -10000,12 +10000,12 @@
         "value": "var(--bh-space-sm-6)"
       },
       "--bh-progress-slider-width-lg": {
-        "type": "dimension",
-        "value": "472px"
+        "type": "alias",
+        "value": "var(--bh-width-lg-512)"
       },
       "--bh-progress-slider-width-md": {
-        "type": "string",
-        "value": "calc(var(--bh-space-18xl-320) + var(--bh-space-7xl-40))"
+        "type": "alias",
+        "value": "var(--bh-width-sm-384)"
       },
       "--bh-radio-card-border-width": {
         "type": "alias",
@@ -10040,8 +10040,8 @@
         "value": "46px"
       },
       "--bh-radio-card-width": {
-        "type": "dimension",
-        "value": "338px"
+        "type": "alias",
+        "value": "var(--bh-width-xs-320)"
       },
       "--bh-radio-group-message-max-width": {
         "type": "dimension",
@@ -10408,8 +10408,8 @@
         "value": "56px"
       },
       "--bh-sidebar-user-preview-width": {
-        "type": "dimension",
-        "value": "232px"
+        "type": "alias",
+        "value": "var(--bh-width-4xs-224)"
       },
       "--bh-sidebar-workspace-card-height": {
         "type": "dimension",
@@ -10468,8 +10468,8 @@
         "value": "900px"
       },
       "--bh-sidebar-width": {
-        "type": "dimension",
-        "value": "280px"
+        "type": "alias",
+        "value": "var(--bh-width-2xs-288)"
       },
       "--bh-sidebar-width-collapsed": {
         "type": "dimension",
@@ -10724,8 +10724,8 @@
         "value": "var(--bh-space-5xl-24)"
       },
       "--bh-stepped-slider-width": {
-        "type": "dimension",
-        "value": "248px"
+        "type": "alias",
+        "value": "var(--bh-width-3xs-256)"
       },
       "--bh-social-apple-bg": {
         "type": "alias",
@@ -10965,15 +10965,15 @@
       },
       "--bh-steps-horizontal-width": {
         "type": "dimension",
-        "value": "900px"
+        "value": "100%"
       },
       "--bh-steps-indicator-panel-width": {
-        "type": "dimension",
-        "value": "400px"
+        "type": "alias",
+        "value": "var(--bh-width-sm-384)"
       },
       "--bh-steps-vertical-width": {
-        "type": "dimension",
-        "value": "240px"
+        "type": "alias",
+        "value": "var(--bh-width-3xs-256)"
       },
       "--bh-streaming-text-caret-duration": {
         "type": "duration",
@@ -11172,20 +11172,20 @@
         "value": "180px"
       },
       "--bh-thinking-reasoning-width": {
-        "type": "dimension",
-        "value": "360px"
+        "type": "alias",
+        "value": "var(--bh-width-sm-384)"
       },
       "--bh-timeline-grid-width": {
         "type": "dimension",
-        "value": "1000px"
+        "value": "100%"
       },
       "--bh-timeline-leading-date-width": {
         "type": "dimension",
         "value": "75px"
       },
       "--bh-timeline-narrow-width": {
-        "type": "dimension",
-        "value": "600px"
+        "type": "alias",
+        "value": "var(--bh-width-xl-576)"
       },
       "--bh-timeline-sidebar-width": {
         "type": "dimension",

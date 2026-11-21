@@ -34,8 +34,8 @@
       "value": "46px"
     },
     "--bh-radio-card-width": {
-      "type": "dimension",
-      "value": "338px"
+      "type": "alias",
+      "value": "var(--bh-width-xs-320)"
     }
   }
 }

@@ -35,7 +35,7 @@
     },
     "--bh-card-horizontal-width": {
       "type": "dimension",
-      "value": "1020px"
+      "value": "100%"
     },
     "--bh-card-media-overlay": {
       "type": "string",
@@ -66,8 +66,8 @@
       "value": "var(--bh-space-6xl-32)"
     },
     "--bh-card-vertical-width": {
-      "type": "dimension",
-      "value": "420px"
+      "type": "alias",
+      "value": "var(--bh-width-md-448)"
     }
   }
 }

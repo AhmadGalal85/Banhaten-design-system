@@ -252,7 +252,7 @@ const fileUploadAlternatives: DocAlternative[] = [
     title: "Attached files",
     code: attachedCode,
     children: (
-      <div className="w-full max-w-[500px]">
+      <div className="w-full max-w-[var(--bh-width-lg-512)]">
         <FileUploadPresentation ariaLabel="Attachments" files={attachedFiles} />
       </div>
     ),
@@ -262,7 +262,7 @@ const fileUploadAlternatives: DocAlternative[] = [
     title: "Attached files, right to left",
     code: attachedRtlCode,
     children: (
-      <div className="w-full max-w-[500px]">
+      <div className="w-full max-w-[var(--bh-width-lg-512)]">
         <FileUploadPresentation ariaLabel="المرفقات" dir="rtl" downloadLabel="تنزيل" files={rtlAttachedFiles} />
       </div>
     ),

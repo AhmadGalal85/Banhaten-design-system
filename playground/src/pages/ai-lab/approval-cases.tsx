@@ -36,7 +36,7 @@ export function ApprovalCases() {
         note="Judge the slide between questions, the step badge rolling, and the focus ring following the choice."
         title="Questions"
       >
-        <div className="max-w-[420px]">
+        <div className="max-w-[var(--bh-width-sm-384)]">
           <ApprovalQuestions
             key={run}
             onApprove={({ answers }) => log(`onApprove ${JSON.stringify(answers)}`)}
@@ -53,7 +53,7 @@ export function ApprovalCases() {
       </Case>
 
       <Case id="approval-single" title="Single question">
-        <div className="max-w-[420px]">
+        <div className="max-w-[var(--bh-width-sm-384)]">
           <ApprovalQuestions
             onApprove={({ answers }) => log(`single onApprove ${JSON.stringify(answers)}`)}
             questions={[questions[0]]}
@@ -66,7 +66,7 @@ export function ApprovalCases() {
         note="A long command scrolls inside its block instead of widening the card."
         title="Command with a long line"
       >
-        <div className="max-w-[420px]">
+        <div className="max-w-[var(--bh-width-sm-384)]">
           <ApprovalCommand
             command="pnpm db:migrate && pnpm build && pnpm test --filter=@atrib/leave --reporter=verbose --coverage --maxWorkers=4"
             cwd="~/atrib-labs/apps/web"
@@ -81,7 +81,7 @@ export function ApprovalCases() {
         note="The ring drains each second, hovering it reveals cancel, and the countdown fades out once it settles."
         title="Plan with countdown"
       >
-        <div className="max-w-[420px]">
+        <div className="max-w-[var(--bh-width-sm-384)]">
           <ApprovalPlan
             autoApproveSeconds={seconds}
             key={`${run}-${seconds}`}
@@ -108,7 +108,7 @@ export function ApprovalCases() {
       </Case>
 
       <Case dir="rtl" id="approval-rtl" title="RTL questions">
-        <div className="max-w-[420px]">
+        <div className="max-w-[var(--bh-width-sm-384)]">
           <ApprovalQuestions
             approveLabel="متابعة"
             labels={{
@@ -130,7 +130,7 @@ export function ApprovalCases() {
       </Case>
 
       <Case dir="rtl" id="approval-plan-rtl" title="RTL plan">
-        <div className="max-w-[420px]">
+        <div className="max-w-[var(--bh-width-sm-384)]">
           <ApprovalPlan
             labels={{ less: "عرض أقل", more: (count) => `${count} أخرى`, todos: "المهام" }}
             plan={plan}

@@ -80,7 +80,7 @@ The component consumes Banhaten semantic tokens and component aliases. Do not ha
 
 ## Pixel Rules
 
-- Feed width is `600px`.
+- Feed width is `576px` (`--bh-width-xl-576`).
 - Items use a `12px` gap between the indicator rail and content.
 - Avatar is `32px` square with a full radius and subtle border.
 - The status dot renders in a `16px` box with a `6px` success fill.

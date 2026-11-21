@@ -3,15 +3,15 @@
   "values": {
     "--bh-timeline-grid-width": {
       "type": "dimension",
-      "value": "1000px"
+      "value": "100%"
     },
     "--bh-timeline-leading-date-width": {
       "type": "dimension",
       "value": "75px"
     },
     "--bh-timeline-narrow-width": {
-      "type": "dimension",
-      "value": "600px"
+      "type": "alias",
+      "value": "var(--bh-width-xl-576)"
     },
     "--bh-timeline-sidebar-width": {
       "type": "dimension",

@@ -14,8 +14,8 @@
       "value": "var(--bh-radius-2xl-12)"
     },
     "--bh-alert-compact-width": {
-      "type": "dimension",
-      "value": "470px"
+      "type": "alias",
+      "value": "var(--bh-width-lg-512)"
     },
     "--bh-alert-expanded-height": {
       "type": "string",
@@ -38,8 +38,8 @@
       "value": "calc(var(--bh-space-11xl-96) + var(--bh-space-5xl-24))"
     },
     "--bh-alert-expanded-width": {
-      "type": "dimension",
-      "value": "500px"
+      "type": "alias",
+      "value": "var(--bh-width-lg-512)"
     },
     "--bh-alert-icon-size": {
       "type": "alias",

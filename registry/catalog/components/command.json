@@ -180,6 +180,7 @@
     "--bh-text-body-xs-medium-font-weight",
     "--bh-text-body-xs-medium-letter-spacing",
     "--bh-text-body-xs-medium-line-height",
+    "--bh-width-2xl-672",
     "--elevation-menu"
   ]
 }

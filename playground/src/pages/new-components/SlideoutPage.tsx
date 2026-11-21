@@ -370,14 +370,17 @@ const slideoutAlternatives: DocAlternative[] = [
     code: mobileCode,
     children: (
       <SlideoutFrame>
-        <Slideout
-          {...getSlideoutChromeProps(false, "payment")}
-          breakpoint="mobile"
-          dir="ltr"
-          size="large"
-        >
-          <SlideoutPaymentFormExample />
-        </Slideout>
+        {/* A phone-width screen: the mobile panel fills whatever screen it sits in. */}
+        <div className="w-full max-w-[var(--bh-width-sm-384)]">
+          <Slideout
+            {...getSlideoutChromeProps(false, "payment")}
+            breakpoint="mobile"
+            dir="ltr"
+            size="large"
+          >
+            <SlideoutPaymentFormExample />
+          </Slideout>
+        </div>
       </SlideoutFrame>
     ),
   },

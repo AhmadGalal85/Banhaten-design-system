@@ -38,8 +38,8 @@
       "value": "var(--bh-space-xxs-2)"
     },
     "--bh-checkbox-card-width": {
-      "type": "dimension",
-      "value": "338px"
+      "type": "alias",
+      "value": "var(--bh-width-xs-320)"
     },
     "--bh-checkbox-control-radius": {
       "type": "alias",

@@ -36,7 +36,7 @@ const ltrCardCopy = {
 
 /** Width overrides so wide horizontal cards stay readable inside a docs card. */
 const horizontalScale =
-  "[--bh-card-horizontal-width:760px] [--bh-card-horizontal-media-width:320px]"
+  "[--bh-card-horizontal-width:var(--bh-width-3xl-768)] [--bh-card-horizontal-media-width:var(--bh-width-xs-320)]"
 
 const sharedPropsSnippet = `const cardProps = {
   description:
@@ -76,7 +76,7 @@ const fullImageCode = `<Card
 />`
 
 const horizontalCode = `<Card
-  className="[--bh-card-horizontal-width:760px] [--bh-card-horizontal-media-width:320px]"
+  className="[--bh-card-horizontal-width:var(--bh-width-3xl-768)] [--bh-card-horizontal-media-width:var(--bh-width-xs-320)]"
   description="A relaxed painting class for beginners. All materials are included."
   imageAlt=""
   imageSrc="/assets/images/art-01.jpg"
@@ -89,7 +89,7 @@ const horizontalCode = `<Card
 />`
 
 const trailingImageCode = `<Card
-  className="[--bh-card-horizontal-width:760px] [--bh-card-horizontal-media-width:320px]"
+  className="[--bh-card-horizontal-width:var(--bh-width-3xl-768)] [--bh-card-horizontal-media-width:var(--bh-width-xs-320)]"
   description="A relaxed painting class for beginners. All materials are included."
   imageAlt=""
   imageSrc="/assets/images/art-01.jpg"
@@ -175,7 +175,7 @@ const matrixCode = `${sharedPropsSnippet}
 ${rtlPropsSnippet}
 
 const horizontalScale =
-  "[--bh-card-horizontal-width:760px] [--bh-card-horizontal-media-width:320px]"
+  "[--bh-card-horizontal-width:var(--bh-width-3xl-768)] [--bh-card-horizontal-media-width:var(--bh-width-xs-320)]"
 
 <div className="grid gap-5">
   <Card {...cardProps} />

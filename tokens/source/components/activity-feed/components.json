@@ -2,8 +2,8 @@
   "owner": "activity-feed",
   "values": {
     "--bh-activity-feed-compact-width": {
-      "type": "dimension",
-      "value": "600px"
+      "type": "alias",
+      "value": "var(--bh-width-xl-576)"
     },
     "--bh-activity-feed-completed-brightness": {
       "type": "number",

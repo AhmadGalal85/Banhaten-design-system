@@ -3,15 +3,15 @@
   "values": {
     "--bh-steps-horizontal-width": {
       "type": "dimension",
-      "value": "900px"
+      "value": "100%"
     },
     "--bh-steps-indicator-panel-width": {
-      "type": "dimension",
-      "value": "400px"
+      "type": "alias",
+      "value": "var(--bh-width-sm-384)"
     },
     "--bh-steps-vertical-width": {
-      "type": "dimension",
-      "value": "240px"
+      "type": "alias",
+      "value": "var(--bh-width-3xs-256)"
     }
   }
 }

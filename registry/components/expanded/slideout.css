@@ -28,7 +28,7 @@
   --slideout-space-5xl: var(--bh-space-5xl-24);
   --slideout-space-6xl: var(--bh-space-6xl-32);
   --slideout-space-7xl: var(--bh-space-7xl-40);
-  --slideout-panel-width: calc(var(--bh-space-18xl-320) + var(--bh-space-4xl-20));
+  --slideout-panel-width: var(--bh-width-xs-320);
   --slideout-outer-width: calc(var(--slideout-panel-width) + var(--bh-space-3xl-16));
   --slideout-height: calc(var(--bh-space-19xl-384) + var(--bh-space-19xl-384) + var(--bh-space-12xl-128) + var(--bh-space-xs-4));
   --slideout-header-height: var(--bh-space-9xl-64);
@@ -64,18 +64,19 @@
 }
 
 .ds-slideout--medium {
-  --slideout-panel-width: calc(var(--bh-space-19xl-384) + var(--bh-space-3xl-16));
+  --slideout-panel-width: var(--bh-width-sm-384);
   --slideout-outer-width: calc(var(--slideout-panel-width) + var(--bh-space-3xl-16));
 }
 
 .ds-slideout--large {
-  --slideout-panel-width: calc(var(--bh-space-19xl-384) + var(--bh-space-11xl-96) + var(--bh-space-4xl-20));
+  --slideout-panel-width: var(--bh-width-lg-512);
   --slideout-outer-width: calc(var(--slideout-panel-width) + var(--bh-space-3xl-16));
 }
 
 .ds-slideout--mobile {
-  --slideout-panel-width: calc(var(--bh-space-19xl-384) - var(--bh-space-md-8) - var(--bh-space-xxxs-1));
-  --slideout-outer-width: var(--slideout-panel-width);
+  /* Below 640 the panel fills the screen instead of keeping a desktop width. */
+  --slideout-panel-width: 100%;
+  --slideout-outer-width: 100%;
   --slideout-height: calc(var(--bh-space-19xl-384) + var(--bh-space-19xl-384) + var(--bh-space-7xl-40) + var(--bh-space-xs-4));
   padding: 0;
 }

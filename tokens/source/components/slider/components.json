@@ -238,8 +238,8 @@
       "value": "var(--bh-space-5xl-24)"
     },
     "--bh-stepped-slider-width": {
-      "type": "dimension",
-      "value": "248px"
+      "type": "alias",
+      "value": "var(--bh-width-3xs-256)"
     }
   }
 }

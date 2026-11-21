@@ -2,12 +2,12 @@
   "owner": "file-upload",
   "values": {
     "--bh-file-upload-content-max-width": {
-      "type": "dimension",
-      "value": "343px"
+      "type": "alias",
+      "value": "var(--bh-width-xs-320)"
     },
     "--bh-file-upload-root-max-width": {
-      "type": "dimension",
-      "value": "500px"
+      "type": "alias",
+      "value": "var(--bh-width-lg-512)"
     },
     "--bh-file-upload-spin-duration": {
       "type": "duration",

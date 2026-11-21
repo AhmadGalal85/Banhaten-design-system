@@ -422,7 +422,7 @@
 
 :root,
 [data-theme="gray"] {
-  --bh-activity-feed-compact-width: 600px;
+  --bh-activity-feed-compact-width: var(--bh-width-xl-576);
   --bh-activity-feed-completed-brightness: 0.99;
   --bh-agent-input-field-max-height: var(--bh-space-13xl-160);
   --bh-agent-input-notice-dismiss-icon-size: var(--bh-space-4xl-20);
@@ -434,13 +434,13 @@
   --bh-alert-compact-height: calc(var(--bh-space-8xl-48) + var(--bh-space-xs-4));
   --bh-alert-compact-padding: var(--bh-space-2xl-14);
   --bh-alert-compact-radius: var(--bh-radius-2xl-12);
-  --bh-alert-compact-width: 470px;
+  --bh-alert-compact-width: var(--bh-width-lg-512);
   --bh-alert-expanded-height: calc(var(--bh-space-12xl-128) + var(--bh-space-3xl-16));
   --bh-alert-expanded-padding-x: var(--bh-space-2xl-14);
   --bh-alert-expanded-padding-y: var(--bh-space-2xl-14);
   --bh-alert-expanded-radius: var(--bh-radius-3xl-16);
   --bh-alert-expanded-rtl-height: calc(var(--bh-space-11xl-96) + var(--bh-space-5xl-24));
-  --bh-alert-expanded-width: 500px;
+  --bh-alert-expanded-width: var(--bh-width-lg-512);
   --bh-alert-icon-size: var(--bh-icon-size-default);
   --bh-alert-icon-slot-size: var(--bh-icon-slot-size-default);
   --bh-app-header-action-hit-inset: var(--bh-space-md-8);
@@ -619,14 +619,14 @@
   --bh-card-desktop-media-height: 280px;
   --bh-card-horizontal-media-width: 480px;
   --bh-card-horizontal-min-height: var(--bh-space-18xl-320);
-  --bh-card-horizontal-width: 1020px;
+  --bh-card-horizontal-width: 100%;
   --bh-card-mobile-content-padding: var(--bh-space-4xl-20);
   --bh-card-mobile-full-height: 300px;
   --bh-card-mobile-horizontal-padding: var(--bh-space-4xl-20);
   --bh-card-mobile-media-height: 240px;
   --bh-card-more-icon-size: var(--bh-space-5xl-24);
   --bh-card-more-size: var(--bh-space-6xl-32);
-  --bh-card-vertical-width: 420px;
+  --bh-card-vertical-width: var(--bh-width-md-448);
   --bh-catalog-file-grid-max: 500px;
   --bh-catalog-file-grid-min: var(--bh-space-18xl-320);
   --bh-catalog-file-preview-max: 343px;
@@ -642,7 +642,7 @@
   --bh-checkbox-card-padding: var(--bh-space-3xl-16);
   --bh-checkbox-card-radius: var(--bh-radius-xl-10);
   --bh-checkbox-card-text-gap: var(--bh-space-xxs-2);
-  --bh-checkbox-card-width: 338px;
+  --bh-checkbox-card-width: var(--bh-width-xs-320);
   --bh-checkbox-control-radius: var(--bh-radius-sm-4);
   --bh-checkbox-control-size: var(--bh-space-3xl-16);
   --bh-checkbox-field-content-gap: var(--bh-space-none);
@@ -721,7 +721,7 @@
   --bh-date-trigger-height: var(--bh-button-lg-height);
   --bh-date-trigger-icon-size: var(--bh-icon-size-default);
   --bh-date-trigger-icon-slot-size: var(--bh-icon-slot-size-default);
-  --bh-date-trigger-width: 260px;
+  --bh-date-trigger-width: var(--bh-width-3xs-256);
   --bh-duration-accordion: 180ms;
   --bh-duration-default: 200ms;
   --bh-duration-fast: 160ms;
@@ -737,8 +737,8 @@
   --bh-expanded-breakpoint-md: 820px;
   --bh-expanded-breakpoint-sm: 620px;
   --bh-expanded-breakpoint-xs: 560px;
-  --bh-file-upload-content-max-width: 343px;
-  --bh-file-upload-root-max-width: 500px;
+  --bh-file-upload-content-max-width: var(--bh-width-xs-320);
+  --bh-file-upload-root-max-width: var(--bh-width-lg-512);
   --bh-file-upload-spin-duration: 1s;
   --bh-focus-ring-offset: var(--bh-space-xxs-2);
   --bh-focus-ring-width: 3px;
@@ -870,12 +870,12 @@
   --bh-menu-item-content-compact-padding-y: var(--bh-space-xs-4);
   --bh-menu-item-content-padding: var(--bh-space-sm-6);
   --bh-menu-item-default-height: var(--bh-button-md-height);
-  --bh-menu-item-default-width: 355px;
+  --bh-menu-item-default-width: var(--bh-width-sm-384);
   --bh-menu-item-divider-height: var(--bh-space-xs-4);
   --bh-menu-item-gap: var(--bh-space-xs-4);
   --bh-menu-item-label-height: var(--bh-radius-6xl-28);
   --bh-menu-item-multiline-height: var(--bh-space-8xl-48);
-  --bh-menu-item-multiline-width: 402px;
+  --bh-menu-item-multiline-width: var(--bh-width-sm-384);
   --bh-menu-item-padding-x: var(--bh-space-sm-6);
   --bh-menu-item-progress-height: 44px;
   --bh-menu-item-radius: var(--bh-radius-md-6);
@@ -892,7 +892,7 @@
   --bh-menu-switch-padding: calc(var(--bh-space-xxs-2) + var(--bh-space-xxxs-1));
   --bh-menu-switch-width: var(--bh-space-6xl-32);
   --bh-menu-trailing-icon-size: var(--bh-space-3xl-16);
-  --bh-menu-width: 228px;
+  --bh-menu-width: var(--bh-width-4xs-224);
   --bh-modal-action-label-padding-x: var(--bh-space-xs-4);
   --bh-opacity-0: 0;
   --bh-opacity-10: 0.1;
@@ -957,8 +957,8 @@
   --bh-progress-slider-tick-gap: var(--bh-space-xl-12);
   --bh-progress-slider-tick-padding: var(--bh-space-6xl-32);
   --bh-progress-slider-tick-size: var(--bh-space-sm-6);
-  --bh-progress-slider-width-lg: 472px;
-  --bh-progress-slider-width-md: calc(var(--bh-space-18xl-320) + var(--bh-space-7xl-40));
+  --bh-progress-slider-width-lg: var(--bh-width-lg-512);
+  --bh-progress-slider-width-md: var(--bh-width-sm-384);
   --bh-radio-card-border-width: var(--bh-border-width-default);
   --bh-radio-card-border-width-active: var(--bh-border-width-strong);
   --bh-radio-card-company-mark-color: #7F57F1;
@@ -967,7 +967,7 @@
   --bh-radio-card-payment-logo-height: 11px;
   --bh-radio-card-payment-logo-width: 33px;
   --bh-radio-card-payment-width: 46px;
-  --bh-radio-card-width: 338px;
+  --bh-radio-card-width: var(--bh-width-xs-320);
   --bh-radio-group-message-max-width: 42rem;
   --bh-radius-2xl-12: 12px;
   --bh-radius-3xl-16: 16px;
@@ -1025,8 +1025,8 @@
   --bh-sidebar-tree-item-height: 28px;
   --bh-sidebar-user-preview-gap: var(--bh-space-md-8);
   --bh-sidebar-user-preview-height: 56px;
-  --bh-sidebar-user-preview-width: 232px;
-  --bh-sidebar-width: 280px;
+  --bh-sidebar-user-preview-width: var(--bh-width-4xs-224);
+  --bh-sidebar-width: var(--bh-width-2xs-288);
   --bh-sidebar-width-collapsed: 48px;
   --bh-sidebar-workspace-card-height: 50px;
   --bh-sidebar-workspace-trigger-max-width: 148px;
@@ -1127,10 +1127,10 @@
   --bh-stepped-slider-radius: var(--bh-radius-md-6);
   --bh-stepped-slider-thumb-width: var(--bh-space-4xl-20);
   --bh-stepped-slider-track-height: var(--bh-space-5xl-24);
-  --bh-stepped-slider-width: 248px;
-  --bh-steps-horizontal-width: 900px;
-  --bh-steps-indicator-panel-width: 400px;
-  --bh-steps-vertical-width: 240px;
+  --bh-stepped-slider-width: var(--bh-width-3xs-256);
+  --bh-steps-horizontal-width: 100%;
+  --bh-steps-indicator-panel-width: var(--bh-width-sm-384);
+  --bh-steps-vertical-width: var(--bh-width-3xs-256);
   --bh-streaming-text-caret-duration: 1s;
   --bh-streaming-text-caret-width: var(--bh-space-xxs-2);
   --bh-table-cell-text-gap: var(--bh-space-sm-6);
@@ -1363,10 +1363,10 @@
   --bh-textarea-width: var(--bh-space-18xl-320);
   --bh-thinking-reasoning-fade: var(--bh-space-3xl-16);
   --bh-thinking-reasoning-max-height: 180px;
-  --bh-thinking-reasoning-width: 360px;
-  --bh-timeline-grid-width: 1000px;
+  --bh-thinking-reasoning-width: var(--bh-width-sm-384);
+  --bh-timeline-grid-width: 100%;
   --bh-timeline-leading-date-width: 75px;
-  --bh-timeline-narrow-width: 600px;
+  --bh-timeline-narrow-width: var(--bh-width-xl-576);
   --bh-timeline-sidebar-width: 240px;
   --bh-toggle-icon-size-md: var(--bh-space-2xl-14);
   --bh-toggle-icon-size-sm: var(--bh-space-xl-12);
