@@ -334,7 +334,7 @@ function RegistryFilesTable({ component }: { component: RegistryComponent }) {
           },
         ]}
         getRowKey={(row) => `${row.source}-${row.target}`}
-        minWidth="680px"
+        minWidth="560px"
         rows={files}
       />
     </div>
@@ -603,7 +603,7 @@ function RegistryAccessibilityStatusTable({ componentId }: { componentId: string
             },
           ]}
           getRowKey={(row) => row.key}
-          minWidth="720px"
+          minWidth="560px"
           rows={getAccessibilityStatusRows(status)}
         />
       </div>
@@ -662,7 +662,7 @@ function RegistryKeyboardTable({ componentId }: { componentId: string }) {
             },
           ]}
           getRowKey={(row) => `${row.context ?? ""}|${row.keys.join(",")}`}
-          minWidth="640px"
+          minWidth="560px"
           rows={rows}
         />
       </div>

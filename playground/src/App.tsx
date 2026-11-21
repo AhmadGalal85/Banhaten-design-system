@@ -150,7 +150,9 @@ export function App() {
       >
         Skip to main content
       </a>
-      <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/75">
+      {/* Opaque, no backdrop blur: a blurred sticky header gets its own GPU
+          layer, and at 150% scaling Chrome draws its text without ClearType. */}
+      <header className="sticky top-0 z-40 border-b border-border bg-background">
         <div className="flex h-14 w-full items-center gap-2 px-2 sm:gap-4 sm:px-4 lg:px-6">
           <a
             className="-mx-0.5 flex min-w-0 shrink-0 items-center gap-2 rounded-md px-0.5 text-foreground outline-none focus-visible:shadow-[var(--elevation-component-focus-outline)]"
@@ -202,7 +204,10 @@ export function App() {
         data-docs-toc={showDocsToc ? "true" : "false"}
       >
         {!isFullCanvas && (
-          <aside className="docs-sidebar-scroll border-b border-border bg-background px-4 py-4 lg:sticky lg:top-14 lg:h-[calc(100vh-3.5rem)] lg:overflow-y-auto lg:border-b-0 lg:border-e lg:px-6 lg:py-5">
+          // lg:z-10 paints the sticky sidebar after the page content. Chrome puts a
+          // sticky scroller on its own GPU layer at 150% scaling, and content
+          // painted after it is promoted too, which drops ClearType on that text.
+          <aside className="docs-sidebar-scroll border-b border-border bg-background px-4 py-4 lg:sticky lg:top-14 lg:z-10 lg:h-[calc(100vh-3.5rem)] lg:overflow-y-auto lg:border-b-0 lg:border-e lg:px-6 lg:py-5">
             <label className="relative mb-4 block">
               <span className="sr-only">Search documentation</span>
               <SearchIcon

@@ -345,8 +345,11 @@ export function DocsExampleCard({
         id={id}
         ref={articleRef}
       >
+        {/* bh-fill-children: the demo repeats the stage background. The stage
+            scrolls, and text in a scroller needs an opaque background inside the
+            scroll area to keep ClearType when Chrome gives it its own layer. */}
         <div
-          className="relative flex min-h-44 min-w-0 items-center justify-center overflow-auto rounded-[var(--bh-radius-2xl-12)] bg-[var(--bh-bg-default)] p-4 text-[var(--bh-content-default)] shadow-[var(--elevation-01)] sm:p-6 md:p-10"
+          className="bh-fill-children relative flex min-h-44 min-w-0 items-center justify-center overflow-auto rounded-[var(--bh-radius-2xl-12)] bg-[var(--bh-bg-default)] [--bh-surface-bg:var(--bh-bg-default)] p-4 text-[var(--bh-content-default)] shadow-[var(--elevation-01)] sm:p-6 md:p-10"
           data-docs-example-preview
         >
           {children}
@@ -477,7 +480,7 @@ export function DocsDemoCard({
                 role="group"
               >
                 <div
-                  className="flex min-h-80 items-center justify-center overflow-auto bg-background p-4 text-foreground md:p-8"
+                  className="flex min-h-80 items-center justify-center overflow-auto bg-background [--bh-surface-bg:var(--background)] p-4 text-foreground md:p-8"
                   dir={direction}
                   data-demo-mode={mode}
                 >
@@ -602,7 +605,9 @@ export function CodeBlock({
         dir="ltr"
         tabIndex={collapsed ? -1 : 0}
       >
-        <code className="block min-w-max">
+        {/* The code carries the background too: a rounded scroller paints its own
+            background behind the scrolling layer, and Chrome then drops ClearType. */}
+        <code className="block min-w-max bg-muted">
           {lines.map((line, lineIndex) => (
             <span className="flex" key={lineIndex}>
               {numbered && (
@@ -671,7 +676,7 @@ export function ApiTable({
         },
       ]}
       getRowKey={(row) => row.name}
-      minWidth="720px"
+      minWidth="560px"
       rows={rows}
     />
   )
@@ -681,7 +686,10 @@ export function DocsDataTable<Row>({
   ariaLabel,
   columns,
   getRowKey,
-  minWidth = "640px",
+  // 560px keeps tables inside the docs column on desktop, with or without the
+  // On This Page rail. A table that scrolls gets its own GPU layer at 150%
+  // scaling and pulls nearby content onto layers that lose ClearType.
+  minWidth = "560px",
   rows,
 }: {
   ariaLabel: string
@@ -697,8 +705,10 @@ export function DocsDataTable<Row>({
       role="region"
       tabIndex={0}
     >
+      {/* The table carries the page background: text in a scroller with no
+          background of its own loses ClearType at 150% scaling. */}
       <table
-        className="w-full border-collapse text-sm"
+        className="w-full border-collapse bg-background text-sm"
         style={{ minWidth }}
       >
         <thead className="bg-muted/40 text-xs uppercase tracking-normal text-muted-foreground">

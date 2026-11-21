@@ -123,7 +123,9 @@ export function DocsOnThisPage({ page }: { page: PlaygroundPage }) {
 
   return (
     <aside className="hidden border-s border-border px-6 py-10 xl:block">
-      <div className="docs-code-scroll sticky top-24 grid max-h-[calc(100vh-8rem)] gap-3 overflow-x-hidden overflow-y-auto px-0.5 text-sm">
+      {/* Opaque and painted last (z-10): this sticky scroller gets its own GPU
+          layer, and Chrome keeps ClearType only on an opaque layer. */}
+      <div className="docs-code-scroll sticky top-24 z-10 grid max-h-[calc(100vh-8rem)] gap-3 overflow-x-hidden overflow-y-auto bg-background px-0.5 text-sm">
         <p className="font-medium">On This Page</p>
         <nav className="grid gap-2">
           {items.map(item => {
