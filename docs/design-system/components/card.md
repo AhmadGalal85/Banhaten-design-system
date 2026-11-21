@@ -150,6 +150,10 @@ Keep native semantics, accessible names, keyboard reachability, focus-visible tr
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
+### Next release
+
+- **Fixed:** Card actions span the full content width in vertical and mobile cards, in both directions, as in Figma. They were capped at 360px, which left a gap beside the buttons (on the left in right-to-left cards). Only horizontal desktop cards keep the compact 360px action row.
+
 ### 0.6.0 (2026-10-28)
 
 - **Added:** Card and CardSurface `size="comfortable"` for panels in an app shell: the same surface and 1px inset edge with a 12px radius (`--bh-card-comfortable-radius`) instead of the library card's 16px. Both render `data-size`.

@@ -314,7 +314,9 @@ const CardActions = React.forwardRef<HTMLDivElement, CardActionsProps>(
         data-slot="card-actions"
         ref={ref}
         className={cn(
-          "grid w-full max-w-[var(--bh-card-actions-max-width)] gap-[var(--bh-space-xl-12)]",
+          // Actions span the content width; only the wide horizontal desktop card keeps a compact row (Figma Card Horizontal footer).
+          "grid w-full gap-[var(--bh-space-xl-12)]",
+          "[[data-slot=card][data-orientation=horizontal][data-breakpoint=desktop]_&]:max-w-[var(--bh-card-actions-max-width)]",
           primaryLabel && secondaryLabel ? "grid-cols-2" : "grid-cols-1",
           className
         )}

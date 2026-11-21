@@ -404,6 +404,13 @@
     ],
     "card": [
       {
+        "version": "unreleased",
+        "date": null,
+        "type": "Fixed",
+        "text": "Card actions span the full content width in vertical and mobile cards, in both directions, as in Figma. They were capped at 360px, which left a gap beside the buttons (on the left in right-to-left cards). Only horizontal desktop cards keep the compact 360px action row.",
+        "details": []
+      },
+      {
         "version": "0.6.0",
         "date": "2026-10-28",
         "type": "Added",
