@@ -103,22 +103,30 @@ const tagVariants = cva(
         class:
           "gap-[var(--bh-space-xs-4)] ps-[var(--bh-space-xl-12)] pe-[var(--bh-space-md-8)]",
       },
+      // Without a close button, padding follows the Figma Tag set per type: the dot's 20px slot already
+      // carries 6px of space around the dot, so it starts closer to the edge than a flag, avatar or icon.
       {
         type: ["dot", "flag", "avatar", "icon"],
         showCloseButton: false,
         size: "xs",
-        class: "ps-[var(--bh-space-sm-6)] pe-[var(--bh-space-md-8)]",
+        class: "ps-[var(--bh-space-xs-4)] pe-[var(--bh-space-md-8)]",
       },
       {
-        type: ["dot", "flag", "avatar", "icon"],
+        type: "dot",
         showCloseButton: false,
-        size: "md",
+        size: ["md", "lg"],
         class: "ps-[var(--bh-space-sm-6)] pe-[var(--bh-space-xl-12)]",
       },
       {
-        type: ["dot", "flag", "avatar", "icon"],
+        type: ["flag", "avatar"],
         showCloseButton: false,
-        size: "lg",
+        size: ["md", "lg"],
+        class: "ps-[var(--bh-space-md-8)] pe-[var(--bh-space-lg-10)]",
+      },
+      {
+        type: "icon",
+        showCloseButton: false,
+        size: ["md", "lg"],
         class: "ps-[var(--bh-space-md-8)] pe-[var(--bh-space-xl-12)]",
       },
       {
@@ -335,7 +343,8 @@ function TagFlag({
       data-slot="tag-flag"
       aria-hidden={children ? undefined : "true"}
       className={cn(
-        "flex size-[var(--bh-tag-media-current,var(--bh-tag-media-size))] shrink-0 items-center justify-center overflow-hidden rounded-[var(--bh-radius-xs-2)] bg-[var(--bh-bg-neutral-subtle)] text-[var(--bh-content-muted)]",
+        // Round like Figma's Country Flag and the avatar; a square flag fills its whole slot and reads bigger than the others.
+        "flex size-[var(--bh-tag-media-current,var(--bh-tag-media-size))] shrink-0 items-center justify-center overflow-hidden rounded-[var(--bh-radius-full)] bg-[var(--bh-bg-neutral-subtle)] text-[var(--bh-content-muted)]",
         className
       )}
       {...props}
