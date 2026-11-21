@@ -510,6 +510,13 @@
       {
         "version": "unreleased",
         "date": null,
+        "type": "Changed",
+        "text": "`CommandInput` search icon is 20px (was 24px), and the search row has 16px padding on every side (the end side was 20px). The row stays 60px tall. The Figma CommandBar search input matches.",
+        "details": []
+      },
+      {
+        "version": "unreleased",
+        "date": null,
         "type": "Fixed",
         "text": "Command: the search input paints after the list. A focused input's blinking caret gets its own GPU layer, and content painted after it was promoted with it.",
         "details": []

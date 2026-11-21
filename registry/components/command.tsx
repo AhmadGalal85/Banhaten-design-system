@@ -95,11 +95,11 @@ const CommandInput = React.forwardRef<HTMLInputElement, CommandInputProps>(
     return (
       <div
         data-slot="command-input-wrapper"
-        className="flex h-[calc(var(--bh-space-8xl-48)+var(--bh-space-xl-12))] shrink-0 items-center gap-[var(--bh-space-md-8)] border-b border-[var(--bh-border-subtle)] ps-[var(--bh-space-3xl-16)] pe-[var(--bh-space-4xl-20)]"
+        className="flex h-[calc(var(--bh-space-8xl-48)+var(--bh-space-xl-12))] shrink-0 items-center gap-[var(--bh-space-md-8)] border-b border-[var(--bh-border-subtle)] px-[var(--bh-space-3xl-16)]"
       >
         <SearchIcon
           aria-hidden="true"
-          className="size-[var(--bh-space-5xl-24)] shrink-0 text-[var(--bh-content-muted)]"
+          className="size-[var(--bh-space-4xl-20)] shrink-0 text-[var(--bh-content-muted)]"
           strokeWidth="var(--bh-icon-stroke-200)"
         />
         <CommandPrimitive.Input

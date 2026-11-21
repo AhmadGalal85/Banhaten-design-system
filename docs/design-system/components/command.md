@@ -48,8 +48,8 @@ Generated from `recommendedFor` and `avoidWhen` in the component's registry cont
 
 | Part | Purpose |
 | --- | --- |
-| `Command` | cmdk root, up to 640px wide |
-| `CommandInput` | 60px search row; optional `shortcut` renders a key chip at the end |
+| `Command` | cmdk root, up to 672px wide (`--bh-width-2xl-672`) |
+| `CommandInput` | 60px search row with a 20px search icon and 16px padding on every side; optional `shortcut` renders a key chip at the end, with ⌘ drawn as the Command icon |
 | `CommandList` | result list |
 | `CommandEmpty` | empty state, at least 260px tall with 80/20 padding (Figma empty section); optional `icon` (`true` for the search glyph in a 40px round tile), `title` (body-lg medium), and `description` (body-sm subtle) |
 | `CommandGroup` | grouped results |
@@ -132,11 +132,13 @@ Open the live component page or run `npx banhaten docs command` to inspect sourc
 <!-- recent-changes:start -->
 ## Recent changes
 
-Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
+Generated from CHANGELOG.md by `npm run changes:build`. Showing the latest 6 of 8; the [changelog](../../../CHANGELOG.md) has the rest.
 
 ### Next release
 
 - **Changed:** Command items are more compact, matching the Figma CommandBar Item: 6px top and bottom padding, 8px sides and an 8px gap between the icon, text and shortcut (was 12px padding and gap). They no longer have a 64px minimum height, so a row with a description is 48px and a single-line row with an icon is 44px. Rows also sit 8px from the sides and bottom of the list (were 12px): `CommandGroup` drops its 4px side and bottom padding, and group headings move to 12px side padding so they stay 20px from the edge.
+- **Changed:** `CommandInput` search icon is 20px (was 24px), and the search row has 16px padding on every side (the end side was 20px). The row stays 60px tall. The Figma CommandBar search input matches.
+- **Fixed:** Command: the search input paints after the list. A focused input's blinking caret gets its own GPU layer, and content painted after it was promoted with it.
 
 ### 0.12.0 (2026-11-17)
 
@@ -145,8 +147,6 @@ Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../..
   - `CommandFooter` and `CommandFooterHint` give a 48px hint bar.
   - `CommandEmpty` takes `icon`, `title` and `description`.
 - **Changed:** **Command** is up to 640px wide with a 16px radius. The search row is 60px tall, items are 64px, and `CommandShortcut` renders as a key chip.
-- **Migration:** Command palettes widen from 384 to 640px.
-- **Migration:** `CommandEmpty` is taller, at least 260px including the list padding.
 <!-- recent-changes:end -->
 
 <!-- registry-contract:start -->
@@ -163,5 +163,5 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 | `parts` | `Command`, `CommandInput`, `CommandList`, `CommandEmpty`, `CommandGroup`, `CommandItem`, `CommandSeparator`, `CommandShortcut`, `CommandFooter`, `CommandFooterHint` |
 | `registryDependencies` | None |
 | `features` | `search filtering`, `keyboard navigation`, `grouped results`, `shortcut slot`, `icon tile and description slots`, `empty state with optional icon tile, title, and description (Figma empty section, 80/20 padding)`, `footer bar with key hints (CommandFooter, CommandFooterHint)` |
-| `tokens` | `--bh-bg-neutral-soft`, `--bh-bg-neutral-subtle`, `--bh-bg-raised`, `--bh-border-default`, `--bh-border-subtle`, `--bh-border-width-default`, `--bh-content-default`, `--bh-content-disabled`, `--bh-content-muted`, `--bh-content-subtle`, `--bh-font-family`, `--bh-icon-size-default`, `--bh-icon-stroke-200`, `--bh-interactive-ghost-hover`, `--bh-interactive-soft-default`, `--bh-radius-3xl-16`, `--bh-radius-full`, `--bh-radius-lg-8`, `--bh-radius-md-6`, `--bh-space-10xl-80`, `--bh-space-16xl-256`, `--bh-space-19xl-384`, `--bh-space-3xl-16`, `--bh-space-4xl-20`, `--bh-space-5xl-24`, `--bh-space-6xl-32`, `--bh-space-7xl-40`, `--bh-space-8xl-48`, `--bh-space-md-8`, `--bh-space-sm-6`, `--bh-space-xl-12`, `--bh-space-xs-4`, `--bh-space-xxs-2`, `--bh-text-body-2xs-regular-font-size`, `--bh-text-body-2xs-regular-font-weight`, `--bh-text-body-2xs-regular-letter-spacing`, `--bh-text-body-2xs-regular-line-height`, `--bh-text-body-lg-medium-font-size`, `--bh-text-body-lg-medium-font-weight`, `--bh-text-body-lg-medium-letter-spacing`, `--bh-text-body-lg-medium-line-height`, `--bh-text-body-sm-medium-font-size`, `--bh-text-body-sm-medium-font-weight`, `--bh-text-body-sm-medium-letter-spacing`, `--bh-text-body-sm-medium-line-height`, `--bh-text-body-sm-regular-font-size`, `--bh-text-body-sm-regular-font-weight`, `--bh-text-body-sm-regular-letter-spacing`, `--bh-text-body-sm-regular-line-height`, `--bh-text-body-xs-medium-font-size`, `--bh-text-body-xs-medium-font-weight`, `--bh-text-body-xs-medium-letter-spacing`, `--bh-text-body-xs-medium-line-height`, `--elevation-menu` |
+| `tokens` | `--bh-bg-neutral-soft`, `--bh-bg-neutral-subtle`, `--bh-bg-raised`, `--bh-border-default`, `--bh-border-subtle`, `--bh-border-width-default`, `--bh-content-default`, `--bh-content-disabled`, `--bh-content-muted`, `--bh-content-subtle`, `--bh-font-family`, `--bh-icon-size-default`, `--bh-icon-stroke-200`, `--bh-interactive-ghost-hover`, `--bh-interactive-soft-default`, `--bh-radius-3xl-16`, `--bh-radius-full`, `--bh-radius-lg-8`, `--bh-radius-md-6`, `--bh-space-10xl-80`, `--bh-space-16xl-256`, `--bh-space-19xl-384`, `--bh-space-3xl-16`, `--bh-space-4xl-20`, `--bh-space-5xl-24`, `--bh-space-6xl-32`, `--bh-space-7xl-40`, `--bh-space-8xl-48`, `--bh-space-md-8`, `--bh-space-sm-6`, `--bh-space-xl-12`, `--bh-space-xs-4`, `--bh-space-xxs-2`, `--bh-text-body-2xs-regular-font-size`, `--bh-text-body-2xs-regular-font-weight`, `--bh-text-body-2xs-regular-letter-spacing`, `--bh-text-body-2xs-regular-line-height`, `--bh-text-body-lg-medium-font-size`, `--bh-text-body-lg-medium-font-weight`, `--bh-text-body-lg-medium-letter-spacing`, `--bh-text-body-lg-medium-line-height`, `--bh-text-body-sm-medium-font-size`, `--bh-text-body-sm-medium-font-weight`, `--bh-text-body-sm-medium-letter-spacing`, `--bh-text-body-sm-medium-line-height`, `--bh-text-body-sm-regular-font-size`, `--bh-text-body-sm-regular-font-weight`, `--bh-text-body-sm-regular-letter-spacing`, `--bh-text-body-sm-regular-line-height`, `--bh-text-body-xs-medium-font-size`, `--bh-text-body-xs-medium-font-weight`, `--bh-text-body-xs-medium-letter-spacing`, `--bh-text-body-xs-medium-line-height`, `--bh-width-2xl-672`, `--elevation-menu` |
 <!-- registry-contract:end -->
