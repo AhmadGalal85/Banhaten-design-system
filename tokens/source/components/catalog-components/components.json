@@ -18,12 +18,12 @@
       "value": "260px"
     },
     "--bh-catalog-showcase-breakpoint-lg": {
-      "type": "dimension",
-      "value": "1100px"
+      "type": "alias",
+      "value": "var(--bh-breakpoint-lg-1024)"
     },
     "--bh-catalog-showcase-breakpoint-sm": {
-      "type": "dimension",
-      "value": "640px"
+      "type": "alias",
+      "value": "var(--bh-breakpoint-sm-640)"
     }
   }
 }

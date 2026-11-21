@@ -631,8 +631,8 @@
   --bh-catalog-file-grid-min: var(--bh-space-18xl-320);
   --bh-catalog-file-preview-max: 343px;
   --bh-catalog-file-preview-min: 260px;
-  --bh-catalog-showcase-breakpoint-lg: 1100px;
-  --bh-catalog-showcase-breakpoint-sm: 640px;
+  --bh-catalog-showcase-breakpoint-lg: var(--bh-breakpoint-lg-1024);
+  --bh-catalog-showcase-breakpoint-sm: var(--bh-breakpoint-sm-640);
   --bh-checkbox-card-border-width: var(--bh-border-width-default);
   --bh-checkbox-card-border-width-active: var(--bh-border-width-strong);
   --bh-checkbox-card-content-gap: var(--bh-space-xl-12);
@@ -733,10 +733,10 @@
   --bh-easing-out: ease-out;
   --bh-easing-standard: ease;
   --bh-empty-state-icon-stroke-width: 2;
-  --bh-expanded-breakpoint-lg: 980px;
-  --bh-expanded-breakpoint-md: 820px;
-  --bh-expanded-breakpoint-sm: 620px;
-  --bh-expanded-breakpoint-xs: 560px;
+  --bh-expanded-breakpoint-lg: var(--bh-breakpoint-lg-1024);
+  --bh-expanded-breakpoint-md: var(--bh-breakpoint-md-768);
+  --bh-expanded-breakpoint-sm: var(--bh-breakpoint-sm-640);
+  --bh-expanded-breakpoint-xs: var(--bh-breakpoint-sm-640);
   --bh-file-upload-content-max-width: var(--bh-width-xs-320);
   --bh-file-upload-root-max-width: var(--bh-width-lg-512);
   --bh-file-upload-spin-duration: 1s;

@@ -247,8 +247,8 @@
   direction: rtl;
 }
 
-/* Approved exception: media query breakpoints stay literal because CSS vars are not reliable in query conditions. */
-@media (max-width: 820px) {
+/* Approved exception: media queries cannot read CSS variables, so these literals mirror --bh-breakpoint-* (max-width = next breakpoint - 0.02px). */
+@media (max-width: 767.98px) {
   .ds-page-header__topline {
     align-items: flex-start;
     flex-direction: column;
@@ -261,7 +261,7 @@
   }
 }
 
-@media (max-width: 560px) {
+@media (max-width: 639.98px) {
   .ds-page-header {
     gap: var(--page-header-space-2xl);
     padding-block: var(--page-header-space-3xl);

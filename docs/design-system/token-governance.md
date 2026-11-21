@@ -61,7 +61,7 @@ The following exceptions are allowed only in token generation or documented alia
 | Social provider marks | Apple, Facebook, Google, LinkedIn, Twitter, and WhatsApp colors and icon geometry must preserve provider identity; color must still flow through `currentColor` and Banhaten social variables. | Component alias source and social button source |
 | Payment or illustrative mark geometry | Some Figma-matched marks use fractional geometry that cannot be expressed cleanly through the global spacing scale. | Component alias source |
 | Effect and shadow stops | The supplied token zips do not include effect tokens, so component shadow aliases document those values. | Component alias source |
-| Media-query breakpoints | CSS custom properties are not reliable in media-query conditions. | Component CSS with local comment |
+| Media-query breakpoints | CSS custom properties are not reliable in media-query conditions. The literal must be a `--bh-breakpoint-*` value (`min-width: 640px`) or one just below it (`max-width: 639.98px`); see [Layout](./layout.md). | Component CSS with local comment |
 | Radix numeric offsets | Some Radix APIs require JavaScript numbers instead of CSS variables; comments must pair each number with its matching token. | Component source |
 | Expanded composition widths | Larger app compositions may expose public layout aliases or documentation-only layout aliases. | Expanded component docs |
 

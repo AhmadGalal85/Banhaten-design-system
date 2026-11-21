@@ -2,20 +2,20 @@
   "owner": "expanded-components",
   "values": {
     "--bh-expanded-breakpoint-lg": {
-      "type": "dimension",
-      "value": "980px"
+      "type": "alias",
+      "value": "var(--bh-breakpoint-lg-1024)"
     },
     "--bh-expanded-breakpoint-md": {
-      "type": "dimension",
-      "value": "820px"
+      "type": "alias",
+      "value": "var(--bh-breakpoint-md-768)"
     },
     "--bh-expanded-breakpoint-sm": {
-      "type": "dimension",
-      "value": "620px"
+      "type": "alias",
+      "value": "var(--bh-breakpoint-sm-640)"
     },
     "--bh-expanded-breakpoint-xs": {
-      "type": "dimension",
-      "value": "560px"
+      "type": "alias",
+      "value": "var(--bh-breakpoint-sm-640)"
     }
   }
 }

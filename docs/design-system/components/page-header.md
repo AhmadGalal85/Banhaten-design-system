@@ -158,6 +158,10 @@ The header layout inherits document direction and uses logical spacing. The titl
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
+### Next release
+
+- **Changed:** Page Header stacks its actions below 768px and compacts below 640px, matching the shared breakpoints. It used one-off 820px and 560px breakpoints. The deprecated `--bh-expanded-breakpoint-xs|sm|md|lg` and `--bh-catalog-showcase-breakpoint-*` variables now point at the matching `--bh-breakpoint-*` token; use those instead.
+
 ### 0.6.0 (2026-10-28)
 
 - **Added:** PageHeader `size="comfortable"` for the page heading inside an app shell whose header carries the breadcrumbs.

@@ -107,6 +107,21 @@ const pxSerializingStyleKeys = new Set([
 // CSS custom properties are not reliably supported inside media or container
 // query conditions, so breakpoint values stay literal and are documented at
 // the declaration site.
+// Viewport media queries must use a shared --bh-breakpoint-* width (see
+// docs/design-system/layout.md): min-width at the breakpoint, or max-width
+// 0.02px below it. Container queries are component-local and stay free.
+const sharedBreakpoints = [640, 768, 1024, 1280, 1536];
+const allowedMediaWidths = new Set(
+  sharedBreakpoints.flatMap((width) => [String(width), (width - 0.02).toFixed(2)]),
+);
+
+function findOffScaleMediaWidths(line) {
+  if (!line.trimStart().startsWith("@media ")) return [];
+  return [...line.matchAll(/\((?:min|max)-width:\s*([\d.]+)px\)/g)]
+    .map((match) => match[1])
+    .filter((width) => !allowedMediaWidths.has(width));
+}
+
 function isApprovedQueryBreakpoint(line) {
   const trimmedLine = line.trimStart();
   return trimmedLine.startsWith("@media ") || trimmedLine.startsWith("@container ");
@@ -337,6 +352,12 @@ for (const scope of scopes) {
         if (check.pattern.test(line)) {
           failures.push(`${location}: ${check.label}: ${line.trim()}`);
         }
+      }
+
+      for (const width of findOffScaleMediaWidths(line)) {
+        failures.push(
+          `${location}: media query width ${width}px is not a shared breakpoint: ${line.trim()}`,
+        );
       }
 
       for (const utility of findNumericUtilityFailures(line)) {

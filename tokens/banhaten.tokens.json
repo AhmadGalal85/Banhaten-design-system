@@ -8912,12 +8912,12 @@
         "value": "260px"
       },
       "--bh-catalog-showcase-breakpoint-lg": {
-        "type": "dimension",
-        "value": "1100px"
+        "type": "alias",
+        "value": "var(--bh-breakpoint-lg-1024)"
       },
       "--bh-catalog-showcase-breakpoint-sm": {
-        "type": "dimension",
-        "value": "640px"
+        "type": "alias",
+        "value": "var(--bh-breakpoint-sm-640)"
       },
       "--bh-chart-1": {
         "type": "alias",
@@ -9172,20 +9172,20 @@
         "value": "2"
       },
       "--bh-expanded-breakpoint-lg": {
-        "type": "dimension",
-        "value": "980px"
+        "type": "alias",
+        "value": "var(--bh-breakpoint-lg-1024)"
       },
       "--bh-expanded-breakpoint-md": {
-        "type": "dimension",
-        "value": "820px"
+        "type": "alias",
+        "value": "var(--bh-breakpoint-md-768)"
       },
       "--bh-expanded-breakpoint-sm": {
-        "type": "dimension",
-        "value": "620px"
+        "type": "alias",
+        "value": "var(--bh-breakpoint-sm-640)"
       },
       "--bh-expanded-breakpoint-xs": {
-        "type": "dimension",
-        "value": "560px"
+        "type": "alias",
+        "value": "var(--bh-breakpoint-sm-640)"
       },
       "--bh-file-upload-content-max-width": {
         "type": "alias",
