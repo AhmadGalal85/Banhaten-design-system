@@ -39,6 +39,7 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
   - Pagination and horizontal Timeline no longer set `overscroll-behavior-inline: contain`, which forced the layer. A trackpad swipe that reaches the end of the row can now carry on to the page.
   - Range Calendar repeats its surface background on its children (`bh-fill-children`).
   - Scroll Area's viewport and underline Tabs paint `--bh-surface-bg`, attached locally so the fill scrolls with the content. The new `bh-scroll-surface` utility does this for any transparent scroller. Set `--bh-surface-bg` to the solid color behind the scroller, usually on the page or card. Unset, it is transparent and nothing changes. In an underline Tabs row that overflows, the baseline now runs to the end of the scrolled content instead of stopping 6px short of the visible edge.
+- Approval Card, Agent Input and Thinking Reasoning keep ClearType after their entrance animations. The question track moves with a 2D `translateY` instead of `translate3d` and no longer sets `will-change: transform`, and the chip, pill, notice and thinking animations fill `backwards` instead of `both`, so they stop holding a transform once they end. They look the same when the animation finishes.
 
 ### Migration
 

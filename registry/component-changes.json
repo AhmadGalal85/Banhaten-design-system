@@ -135,6 +135,13 @@
     ],
     "approval-card": [
       {
+        "version": "unreleased",
+        "date": null,
+        "type": "Fixed",
+        "text": "Approval Card, Agent Input and Thinking Reasoning keep ClearType after their entrance animations. The question track moves with a 2D `translateY` instead of `translate3d` and no longer sets `will-change: transform`, and the chip, pill, notice and thinking animations fill `backwards` instead of `both`, so they stop holding a transform once they end. They look the same when the animation finishes.",
+        "details": []
+      },
+      {
         "version": "0.12.0",
         "date": "2026-11-17",
         "type": "Changed",

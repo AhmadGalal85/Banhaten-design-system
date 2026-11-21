@@ -148,6 +148,10 @@ In `ApprovalQuestions`, each question is a group of native radio inputs labelled
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
+### Next release
+
+- **Fixed:** Approval Card, Agent Input and Thinking Reasoning keep ClearType after their entrance animations. The question track moves with a 2D `translateY` instead of `translate3d` and no longer sets `will-change: transform`, and the chip, pill, notice and thinking animations fill `backwards` instead of `both`, so they stop holding a transform once they end. They look the same when the animation finishes.
+
 ### 0.12.0 (2026-11-17)
 
 - **Changed:** **Approval card** key caps use the small shortcut (20px), so options are 30px tall, and the command block uses Inter instead of a monospace font.

@@ -18,7 +18,7 @@
 [data-slot="agent-input-notice"] {
   align-items: center;
   animation: bh-agent-input-notice-in var(--bh-duration-moderate)
-    var(--bh-easing-emphasized) both;
+    var(--bh-easing-emphasized) backwards;
   background-color: var(--bh-bg-muted);
   border-start-end-radius: var(--agent-input-radius);
   border-start-start-radius: var(--agent-input-radius);
@@ -154,7 +154,7 @@
 
 [data-slot="agent-input-chip"] {
   animation: bh-agent-input-chip-in var(--bh-duration-moderate)
-    var(--bh-easing-emphasized) both;
+    var(--bh-easing-emphasized) backwards;
   display: inline-flex;
   max-inline-size: 100%;
   min-inline-size: 0;
@@ -306,7 +306,7 @@
 
 [data-slot="agent-input-enhance"] {
   animation: bh-agent-input-pill-in var(--bh-duration-moderate)
-    var(--bh-easing-emphasized) both;
+    var(--bh-easing-emphasized) backwards;
 }
 
 [data-slot="agent-input-spinner"] {

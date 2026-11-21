@@ -2,9 +2,8 @@
   --approval-card-icon-size: var(--bh-space-2xl-14);
   --approval-card-tile-size: var(--bh-space-5xl-24);
 
-  /* backwards, not both: a held end transform would make the card its own
-     stacking context, and the bh-elevation-overlay ring would then blend with
-     nothing and double. */
+  /* backwards, not both: a held end transform would keep the card on its own
+     stacking context and GPU layer after the animation ends. */
   animation: bh-approval-card-in var(--bh-duration-slow)
     var(--bh-easing-emphasized) backwards;
   background-color: var(--bh-bg-raised);
@@ -92,7 +91,6 @@
   flex-direction: column;
   gap: var(--bh-space-6xl-32);
   position: relative;
-  will-change: transform;
 }
 
 [data-slot="approval-card-questions-track"][data-animate="true"] {

@@ -504,7 +504,9 @@ const ApprovalQuestions = React.forwardRef<HTMLDivElement, ApprovalQuestionsProp
             <div
               data-animate={track.animate ? "true" : "false"}
               data-slot="approval-card-questions-track"
-              style={{ transform: `translate3d(0, ${-track.offset}px, 0)` }}
+              // 2D on purpose: a 3D transform keeps the track on its own GPU layer,
+              // and Chrome then drops ClearType for the question text at 150% scaling.
+              style={{ transform: `translateY(${-track.offset}px)` }}
             >
               {questions.map((question, questionIndex) => {
                 const active = questionIndex === safeStep

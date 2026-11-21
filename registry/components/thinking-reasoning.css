@@ -6,7 +6,7 @@
   );
 
   animation: bh-thinking-reasoning-in var(--bh-duration-slow)
-    var(--bh-easing-emphasized) both;
+    var(--bh-easing-emphasized) backwards;
   color: var(--bh-content-subtle);
   font-family: var(--bh-font-family);
   inline-size: min(var(--bh-thinking-reasoning-width), 100%);
@@ -143,7 +143,7 @@
 
 [data-slot="thinking-reasoning-step"] {
   animation: bh-thinking-reasoning-step-in var(--bh-duration-slow)
-    var(--bh-easing-emphasized) both;
+    var(--bh-easing-emphasized) backwards;
   block-size: var(--thinking-reasoning-step-height);
   -webkit-box-orient: vertical;
   color: var(--bh-content-subtle);
