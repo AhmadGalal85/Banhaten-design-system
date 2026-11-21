@@ -127,7 +127,8 @@
     {
       "name": "system",
       "sources": [
-        "foundations/css/system.json"
+        "foundations/css/system.json",
+        "foundations/css/layout.json"
       ]
     },
     {

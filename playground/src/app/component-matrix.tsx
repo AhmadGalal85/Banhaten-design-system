@@ -847,14 +847,14 @@ const matrixSourceRows: MatrixSourceRow[] = [
     id: "layout-grid-flex-space",
     component: "Layout, Grid, Flex, Space",
     category: "Layout",
-    banhaten: "Missing",
+    banhaten: "Later",
     shadcn: "No",
     base: "No",
     hero: "No",
     ant: "Styled",
     kibo: "Pattern",
-    priority: "P2",
-    decision: "Consider lightweight layout primitives only if tokenized spacing rules need enforcement.",
+    priority: "P3",
+    decision: "The Layout foundation covers breakpoints, the column grid, app regions and the width scale. No Grid or Flex components: CSS grid and Tailwind cover them, and shadcn ships none.",
   },
   {
     id: "scroll-area",
@@ -1676,6 +1676,7 @@ const matrixSourceById = new Map(matrixSourceRows.map((row) => [row.id, row]))
 const pageIdOverrides: Record<string, string> = {
   "checkbox-group": "checkbox",
   "toggle-group": "toggle",
+  "layout-grid-flex-space": "layout",
 }
 
 function getComponentPageHref(row: MatrixRow) {

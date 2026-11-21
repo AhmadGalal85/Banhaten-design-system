@@ -105,6 +105,66 @@
       "type": "number",
       "value": 384
     },
+    "width/4xs-224": {
+      "type": "number",
+      "value": 224
+    },
+    "width/3xs-256": {
+      "type": "number",
+      "value": 256
+    },
+    "width/2xs-288": {
+      "type": "number",
+      "value": 288
+    },
+    "width/xs-320": {
+      "type": "number",
+      "value": 320
+    },
+    "width/sm-384": {
+      "type": "number",
+      "value": 384
+    },
+    "width/md-448": {
+      "type": "number",
+      "value": 448
+    },
+    "width/lg-512": {
+      "type": "number",
+      "value": 512
+    },
+    "width/xl-576": {
+      "type": "number",
+      "value": 576
+    },
+    "width/2xl-672": {
+      "type": "number",
+      "value": 672
+    },
+    "width/3xl-768": {
+      "type": "number",
+      "value": 768
+    },
+    "breakpoint/sm-640": {
+      "type": "number",
+      "value": 640
+    },
+    "breakpoint/md-768": {
+      "type": "number",
+      "value": 768
+    },
+    "breakpoint/lg-1024": {
+      "type": "number",
+      "value": 1024
+    },
+    "breakpoint/xl-1280": {
+      "type": "number",
+      "value": 1280
+    },
+    "breakpoint/2xl-1536": {
+      "type": "number",
+      "value": 1536
+    },
     "opacity/0": {
       "type": "number",
       "value": 0

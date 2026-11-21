@@ -7,6 +7,7 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 ### Added
 
 - Three new brand themes, for ten in all: `yellow`, `pink` and `olive`. Set them like the others with `data-theme="yellow"`, `"pink"` or `"olive"`. Yellow is a warm golden yellow (`#F7C407` buttons with dark text, like Orange), Pink is `#D10A60` with white text, and Olive is `#4E6503` with white text in light mode and a lighter `#7CA203` with dark text in dark mode. Each passes the same contrast audit as the other themes in light and dark mode. The Figma library Theme collection has all ten as modes.
+- Layout tokens and rules (`docs/design-system/layout.md`, playground Foundation › Layout). A width scale on the 8px grid named like Tailwind's container sizes, `--bh-width-4xs-224` to `--bh-width-3xl-768`; breakpoint tokens matching Tailwind's defaults, `--bh-breakpoint-sm-640` to `--bh-breakpoint-2xl-1536`; and `--bh-layout-*` aliases for grid columns (4 / 8 / 12), margins, gutters, the sidebar and side panel, and the long-text (576), chat thread (768) and page (1280) maximums. Component widths moved onto the scale in the same release (see Changed).
 
 ### Changed
 

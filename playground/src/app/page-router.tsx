@@ -90,6 +90,7 @@ const ChangelogPage = lazyPage(() => import("./changelog-page"), (module) => mod
 const OverviewPage = lazyPage(() => import("./token-pages"), (module) => module.OverviewPage)
 const RadiusTokensPage = lazyPage(() => import("./foundation-pages"), (module) => module.RadiusTokensPage)
 const ElevationPage = lazyPage(() => import("./foundation-pages"), (module) => module.ElevationPage)
+const LayoutPage = lazyPage(() => import("./layout-page"), (module) => module.LayoutPage)
 const SpacingPage = lazyPage(() => import("./foundation-pages"), (module) => module.SpacingPage)
 const ThemesPage = lazyPage(() => import("./foundation-pages"), (module) => module.ThemesPage)
 const TypographyPage = lazyPage(() => import("./foundation-pages"), (module) => module.TypographyPage)
@@ -120,6 +121,7 @@ const staticPageRoutes = {
   "component-matrix": () => <ComponentMatrixPage />,
   colors: ({ theme, tokens }) => <ColorsPage activeMode={theme} tokens={tokens} />,
   spacing: () => <SpacingPage />,
+  layout: () => <LayoutPage />,
   opacity: () => <OpacityPage />,
   radius: ({ radiusMode }) => (
     <RadiusTokensPage activeMode={radiusMode} />

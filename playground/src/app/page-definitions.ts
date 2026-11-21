@@ -24,6 +24,7 @@ import {
   Grid2X2Icon,
   HashIcon,
   ImageIcon,
+  LayoutGridIcon,
   InfoIcon,
   KeyRoundIcon,
   LayersIcon,
@@ -212,6 +213,15 @@ export const staticPageDefinitions = [
     id: "spacing",
     kind: "token",
     label: "Spacing",
+  },
+  {
+    aliases: ["grid", "breakpoints", "widths", "width"],
+    group: "Foundation",
+    href: "#layout",
+    icon: LayoutGridIcon,
+    id: "layout",
+    kind: "foundation",
+    label: "Layout",
   },
   {
     group: "Foundation",
