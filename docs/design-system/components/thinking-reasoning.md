@@ -61,7 +61,7 @@ Primary registry example: `examples/thinking-reasoning-demo.tsx`.
 
 Width and the capped viewport come from `--bh-thinking-reasoning-width`, `--bh-thinking-reasoning-max-height`, and `--bh-thinking-reasoning-fade`. Sentences use the `body-xs` scale, the header uses `body-xs-medium`, and colors resolve through `--bh-content-subtle` for the verb and sentences and `--bh-content-muted` for the duration and chevron. Motion uses the `--bh-duration-*` foundation tokens with `--bh-easing-emphasized`.
 
-Covered source files: `components/thinking-reasoning.tsx`, `components/thinking-reasoning.css`, and the `collapsible` and `shimmer-text` registry dependencies.
+Covered source files: `components/thinking-reasoning.tsx`, `components/thinking-reasoning.css`, and the `shimmer-text` registry dependency.
 
 ## RTL Rules
 
@@ -84,7 +84,7 @@ Generated from the test suite by `npm run a11y:status`. A check reads Tested onl
 
 ## Accessibility
 
-The header is a Collapsible trigger with `aria-expanded` and `aria-controls`, and folded reasoning unmounts after its closing animation. It is disabled while thinking, when there is nothing to toggle, and once done becomes the summary toggle, named by the summary it shows, such as "Thought for 5s". The live label announces the thinking state politely. When unfolded, the reasoning viewport is keyboard scrollable. The reveal, fade, and fold animations collapse to instant changes under `prefers-reduced-motion`.
+The header is a Radix Collapsible trigger with `aria-expanded` and `aria-controls`, and folded reasoning unmounts after its closing animation. It is disabled while thinking, when there is nothing to toggle, and once done becomes the summary toggle, named by the summary it shows, such as "Thought for 5s". The live label announces the thinking state politely. When unfolded, the reasoning viewport is keyboard scrollable. The reveal, fade, and fold animations collapse to instant changes under `prefers-reduced-motion`.
 
 <!-- recent-changes:start -->
 ## Recent changes
@@ -104,7 +104,7 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 | `since` | `0.5.0` |
 | `supportedExports` | `components/thinking-reasoning.tsx: ThinkingReasoning` |
 | `parts` | `ThinkingReasoning` |
-| `registryDependencies` | `collapsible`, `shimmer-text` |
+| `registryDependencies` | `shimmer-text` |
 | `props.steps` | `readonly string[]; default null; Reasoning sentences in arrival order; append to stream new ones.` |
 | `props.status` | `"thinking" \| "done"; default "thinking"; Thinking keeps the block open and auto-scrolling; done folds it into the summary.` |
 | `props.duration` | `number; default "measured"; Seconds shown in the summary; measured from mount when omitted.` |

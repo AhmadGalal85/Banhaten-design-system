@@ -669,7 +669,7 @@
       "name": "collapsible",
       "type": "registry:component",
       "title": "Collapsible",
-      "description": "Radix Collapsible wrapper for disclosure sections with tokenized trigger, icon rotation, content slots, and an unstyled animated panel.",
+      "description": "Deprecated: use Accordion with one item instead. Removal is planned for 0.15.0. Collapsible wraps Radix Collapsible for one disclosure section with Banhaten trigger and content styling.",
       "author": "Ahmad Galal",
       "registryDependencies": [
         "base"
@@ -1817,11 +1817,11 @@
       "author": "Ahmad Galal",
       "registryDependencies": [
         "base",
-        "collapsible",
         "shimmer-text"
       ],
       "dependencies": [
-        "lucide-react@^1.17.0"
+        "lucide-react@^1.17.0",
+        "@radix-ui/react-collapsible@^1.1.15"
       ],
       "files": [
         {
@@ -1916,12 +1916,12 @@
       "author": "Ahmad Galal",
       "registryDependencies": [
         "base",
-        "collapsible",
         "rolling-count",
         "shimmer-text"
       ],
       "dependencies": [
-        "lucide-react@^1.17.0"
+        "lucide-react@^1.17.0",
+        "@radix-ui/react-collapsible@^1.1.15"
       ],
       "files": [
         {

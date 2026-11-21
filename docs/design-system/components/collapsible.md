@@ -1,10 +1,34 @@
 # Collapsible
 
 <!-- component-status:start -->
-> **Stable** component, available since 0.1.3. See the [release policy](../release-policy.md) for what each lifecycle promises.
+> **Deprecated** component, available since 0.1.3. See the [release policy](../release-policy.md) for what each lifecycle promises.
 <!-- component-status:end -->
 
 Collapsible wraps Radix Collapsible for disclosure sections with Banhaten trigger and content styling.
+
+## Deprecation
+
+Collapsible is deprecated and will be removed in 0.15.0. It does the same job as one Accordion item, so the system keeps only Accordion. It still works until then.
+
+Move each Collapsible to an Accordion with one item:
+
+```tsx
+// Before
+<Collapsible defaultOpen>
+  <CollapsibleTrigger>Trip details</CollapsibleTrigger>
+  <CollapsibleContent>Train to Cairo, seat 14.</CollapsibleContent>
+</Collapsible>
+
+// After
+<Accordion type="single" collapsible defaultValue="trip">
+  <AccordionItem value="trip">
+    <AccordionTrigger>Trip details</AccordionTrigger>
+    <AccordionContent>Train to Cairo, seat 14.</AccordionContent>
+  </AccordionItem>
+</Accordion>
+```
+
+For `open` and `onOpenChange`, use the Accordion's `value` and `onValueChange` (`"trip"` when open, `""` when closed). If you used `CollapsiblePanel` for a custom animated panel, use Radix Collapsible (`@radix-ui/react-collapsible`) directly, as Task List and Thinking Reasoning now do.
 
 <!-- usage-guidance:start -->
 ## When to use
@@ -13,11 +37,11 @@ Generated from `recommendedFor` and `avoidWhen` in the component's registry cont
 
 ### Use it for
 
-- A single show-more region, such as advanced options or extra details
-- Custom disclosure layouts that need an unstyled animated panel
+- Existing code only, until it moves to a one-item Accordion before 0.15.0
 
 ### Avoid
 
+- Any new show-more region; use Accordion with a single item
 - A stacked set of related sections; use Accordion
 - Switching between peer views; use Tabs
 <!-- usage-guidance:end -->
@@ -100,6 +124,10 @@ Open the live component page or run `npx banhaten docs collapsible` to inspect s
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
+### Next release
+
+- **Deprecated:** `Collapsible` (`Collapsible`, `CollapsibleTrigger`, `CollapsibleContent`, `CollapsiblePanel`) is deprecated and will be removed in 0.15.0. It duplicated a one-item Accordion. It keeps working until then; its docs page has moved out of the Components list to the Internal group. Migration: replace `<Collapsible>` with `<Accordion type="single" collapsible>` holding one `AccordionItem`, map `open`/`onOpenChange` to `value`/`onValueChange`, and use `@radix-ui/react-collapsible` directly where you relied on `CollapsiblePanel`.
+
 ### 0.5.0 (2026-10-16)
 
 - **Added:** `CollapsiblePanel`, an unstyled Collapsible part that animates its height open and closed, and `asChild` support on `CollapsibleTrigger` for components with their own disclosure design.
@@ -113,7 +141,7 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 
 | Field | Values |
 | --- | --- |
-| `lifecycle` | `stable` |
+| `lifecycle` | `deprecated` |
 | `since` | `0.1.3` |
 | `supportedExports` | `components/collapsible.tsx: Collapsible, CollapsibleContent, CollapsiblePanel, CollapsibleTrigger` |
 | `parts` | `Collapsible`, `CollapsibleTrigger`, `CollapsibleContent`, `CollapsiblePanel` |

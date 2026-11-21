@@ -17,11 +17,11 @@ Generated from `recommendedFor` and `avoidWhen` in the component's registry cont
 
 - FAQ and help content where readers scan headings and open one or a few answers
 - Long settings or detail pages split into named sections that can collapse
+- A single show-more section, such as advanced options, as a one-item Accordion
 
 ### Avoid
 
 - Content readers need to compare side by side; use Tabs or a Table
-- A single show-more toggle; use Collapsible
 - Hiding required form fields or errors the user must see
 <!-- usage-guidance:end -->
 

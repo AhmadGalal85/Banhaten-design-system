@@ -68,7 +68,7 @@ const items: TaskListItem[] = [
 | `TaskListRoot` | `surface` | Surface of a composed list. A header inside it names the rows. |
 | `TaskListHeader` | `children`, `count`, `items` | Static header. `items` drives the icon from list to progress pie to check; `count` renders at the end. |
 | `TaskListItems` | `items` | Rows. They start flush when no header sits above them. |
-| `TaskListPreview` | `items`, `visibleCount` (`3`), `labels` | The first rows, then a Collapsible fold for the rest with `more(count)` and `less` copy. |
+| `TaskListPreview` | `items`, `visibleCount` (`3`), `labels` | The first rows, then a fold for the rest with `more(count)` and `less` copy. |
 
 ## Install
 
@@ -84,7 +84,7 @@ Primary registry example: `examples/task-list-demo.tsx`.
 
 Surfaces use `--bh-bg-raised` with `--elevation-02` and `--bh-radius-2xl-12` (card) or `--bh-bg-subtle` with `--bh-radius-lg-8` (well). Rows use the `body-xs` scale, `--bh-task-list-icon-size` icons, `--bh-content-subtle` for muted rows, `--bh-content-default` for the active row, and `--bh-content-success-default` for the finished check. Motion uses the `--bh-duration-*` foundation tokens, rows enter `--bh-task-list-stagger` apart, and the active row uses the shared shimmer.
 
-Covered source files: `components/task-list.tsx`, `components/task-list.css`, and the `collapsible`, `rolling-count`, and `shimmer-text` registry dependencies.
+Covered source files: `components/task-list.tsx`, `components/task-list.css`, and the `rolling-count` and `shimmer-text` registry dependencies.
 
 ## RTL Rules
 
@@ -107,12 +107,16 @@ Generated from the test suite by `npm run a11y:status`. A check reads Tested onl
 
 ## Accessibility
 
-The collapsible header and the "more" control are Collapsible triggers with `aria-expanded` and `aria-controls`, named by what they show: the header by its title and progress, for example "To-dos 2 of 5 done". Folded rows unmount after their closing animation, so nothing hidden can be focused. Rows are labelled by the header title of their list, including a `TaskListHeader` composed inside `TaskListRoot`. Status changes are expressed through icons plus strikethrough, never color alone, and the counter carries an accessible "done of total" summary. Rolling digits, crossfades, and shimmer collapse to instant changes under `prefers-reduced-motion`.
+The collapsible header and the "more" control are Radix Collapsible triggers with `aria-expanded` and `aria-controls`, named by what they show: the header by its title and progress, for example "To-dos 2 of 5 done". Folded rows unmount after their closing animation, so nothing hidden can be focused. Rows are labelled by the header title of their list, including a `TaskListHeader` composed inside `TaskListRoot`. Status changes are expressed through icons plus strikethrough, never color alone, and the counter carries an accessible "done of total" summary. Rolling digits, crossfades, and shimmer collapse to instant changes under `prefers-reduced-motion`.
 
 <!-- recent-changes:start -->
 ## Recent changes
 
-Generated from CHANGELOG.md by `npm run changes:build`. No changelog entry is about this component yet; see the [changelog](../../../CHANGELOG.md) for changes across the system.
+Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
+
+### Next release
+
+- **Deprecated:** `TaskList` and `ThinkingReasoning` no longer depend on the `collapsible` registry item. They use `@radix-ui/react-collapsible` directly with the same height animation and the same `--collapsible-panel-duration` / `--collapsible-panel-easing` hooks, so `npx banhaten add task-list` or `thinking-reasoning` no longer installs Collapsible. Nothing changes in how they look or behave.
 <!-- recent-changes:end -->
 
 <!-- registry-contract:start -->
@@ -127,7 +131,7 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 | `since` | `0.5.0` |
 | `supportedExports` | `components/task-list.tsx: TaskList, TaskListHeader, TaskListItems, TaskListPreview, TaskListRoot` |
 | `parts` | `TaskList`, `TaskListRoot`, `TaskListHeader`, `TaskListItems`, `TaskListPreview` |
-| `registryDependencies` | `collapsible`, `rolling-count`, `shimmer-text` |
+| `registryDependencies` | `rolling-count`, `shimmer-text` |
 | `props.items` | `readonly TaskListItem[]; default null; Rows with id, label, and pending, active, or done status.` |
 | `props.surface` | `"card" \| "well" \| "plain"; default "card"; Raised card, subtle well for embedding, or no surface.` |
 | `props.labels` | `Partial<TaskListLabels>; default "English"; Localized counter copy, read after the title in the toggle's name.` |

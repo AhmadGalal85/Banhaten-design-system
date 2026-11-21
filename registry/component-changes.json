@@ -478,6 +478,13 @@
     ],
     "collapsible": [
       {
+        "version": "unreleased",
+        "date": null,
+        "type": "Deprecated",
+        "text": "`Collapsible` (`Collapsible`, `CollapsibleTrigger`, `CollapsibleContent`, `CollapsiblePanel`) is deprecated and will be removed in 0.15.0. It duplicated a one-item Accordion. It keeps working until then; its docs page has moved out of the Components list to the Internal group. Migration: replace `<Collapsible>` with `<Accordion type=\"single\" collapsible>` holding one `AccordionItem`, map `open`/`onOpenChange` to `value`/`onValueChange`, and use `@radix-ui/react-collapsible` directly where you relied on `CollapsiblePanel`.",
+        "details": []
+      },
+      {
         "version": "0.5.0",
         "date": "2026-10-16",
         "type": "Added",
@@ -1317,7 +1324,15 @@
         ]
       }
     ],
-    "task-list": [],
+    "task-list": [
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Deprecated",
+        "text": "`TaskList` and `ThinkingReasoning` no longer depend on the `collapsible` registry item. They use `@radix-ui/react-collapsible` directly with the same height animation and the same `--collapsible-panel-duration` / `--collapsible-panel-easing` hooks, so `npx banhaten add task-list` or `thinking-reasoning` no longer installs Collapsible. Nothing changes in how they look or behave.",
+        "details": []
+      }
+    ],
     "textarea": [],
     "thinking-reasoning": [],
     "thinking-state": [],

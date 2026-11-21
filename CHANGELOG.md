@@ -19,6 +19,11 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 - Command items are more compact, matching the Figma CommandBar Item: 6px top and bottom padding, 8px sides and an 8px gap between the icon, text and shortcut (was 12px padding and gap). They no longer have a 64px minimum height, so a row with a description is 48px and a single-line row with an icon is 44px. Rows also sit 8px from the sides and bottom of the list (were 12px): `CommandGroup` drops its 4px side and bottom padding, and group headings move to 12px side padding so they stay 20px from the edge.
 - Page Header stacks its actions below 768px and compacts below 640px, matching the shared breakpoints. It used one-off 820px and 560px breakpoints. The deprecated `--bh-expanded-breakpoint-xs|sm|md|lg` and `--bh-catalog-showcase-breakpoint-*` variables now point at the matching `--bh-breakpoint-*` token; use those instead.
 
+### Deprecated
+
+- `Collapsible` (`Collapsible`, `CollapsibleTrigger`, `CollapsibleContent`, `CollapsiblePanel`) is deprecated and will be removed in 0.15.0. It duplicated a one-item Accordion. It keeps working until then; its docs page has moved out of the Components list to the Internal group. Migration: replace `<Collapsible>` with `<Accordion type="single" collapsible>` holding one `AccordionItem`, map `open`/`onOpenChange` to `value`/`onValueChange`, and use `@radix-ui/react-collapsible` directly where you relied on `CollapsiblePanel`.
+- `TaskList` and `ThinkingReasoning` no longer depend on the `collapsible` registry item. They use `@radix-ui/react-collapsible` directly with the same height animation and the same `--collapsible-panel-duration` / `--collapsible-panel-easing` hooks, so `npx banhaten add task-list` or `thinking-reasoning` no longer installs Collapsible. Nothing changes in how they look or behave.
+
 ### Removed
 
 - **Breaking:** Tabs no longer has a `brand-pill` variant. It matched `pill` except for a brand-colored outline and label on the active tab, which in the neutral theme read as the same tab with a darker outline. Use `variant="pill"`. The Figma Tab Item set drops its Brand bill style to match.

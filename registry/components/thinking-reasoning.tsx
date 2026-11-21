@@ -1,18 +1,36 @@
 "use client"
 
 import * as React from "react"
+import * as CollapsiblePrimitive from "@radix-ui/react-collapsible"
 import { ChevronDownIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
-import {
-  Collapsible,
-  CollapsiblePanel,
-  CollapsibleTrigger,
-} from "@/components/ui/collapsible"
 import { ShimmerText } from "@/components/ui/shimmer-text"
 import { useControllableState } from "@/hooks/use-controllable-state"
 
 import "./thinking-reasoning.css"
+
+const Collapsible = CollapsiblePrimitive.Root
+const CollapsibleTrigger = CollapsiblePrimitive.Trigger
+
+// Folded content animates its height and unmounts once closed, so nothing
+// hidden stays focusable. The keyframes live in the shared utilities; tune the
+// motion with --collapsible-panel-duration and --collapsible-panel-easing.
+const CollapsiblePanel = React.forwardRef<
+  React.ElementRef<typeof CollapsiblePrimitive.Content>,
+  React.ComponentPropsWithoutRef<typeof CollapsiblePrimitive.Content>
+>(function CollapsiblePanel({ className, ...props }, ref) {
+  return (
+    <CollapsiblePrimitive.Content
+      ref={ref}
+      className={cn(
+        "overflow-hidden data-[state=closed]:animate-[collapsible-up_var(--collapsible-panel-duration,var(--bh-duration-moderate))_var(--collapsible-panel-easing,var(--bh-easing-emphasized))] data-[state=open]:animate-[collapsible-down_var(--collapsible-panel-duration,var(--bh-duration-moderate))_var(--collapsible-panel-easing,var(--bh-easing-emphasized))]",
+        className
+      )}
+      {...props}
+    />
+  )
+})
 
 type ThinkingReasoningStatus = "thinking" | "done"
 

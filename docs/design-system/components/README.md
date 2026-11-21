@@ -25,7 +25,7 @@ Design-system components use semantic props and tokens. Appearance presets may c
 - [Chat Bubble](./chat-bubble.md): ChatMessage and ChatBubble for support and team chat threads, with received and sent sides, avatar, meta line, and RTL mirroring.
 - [Chart](./chart.md): Recharts wrapper with Banhaten chart tokens, responsive container, tooltip content, and legend content.
 - [Checkbox](./checkbox.md): Radix checkbox primitive plus checkbox-card composition with selected, disabled, hover, and RTL states.
-- [Collapsible](./collapsible.md): Radix Collapsible wrapper for disclosure sections with tokenized trigger and content slots.
+- [Collapsible](./collapsible.md): deprecated, removal planned for 0.15.0; use a one-item Accordion.
 - [Command](./command.md): cmdk-backed command menu with search, groups, shortcuts, separators, and empty state.
 - [Context Menu](./context-menu.md): Radix ContextMenu-backed right-click menu with labels, separators, submenus, checks, radios, and shortcuts.
 - [Date Picker](./date-picker.md): calendar and range-picker suite with presets, open states, triggers, time rows, and RTL support.

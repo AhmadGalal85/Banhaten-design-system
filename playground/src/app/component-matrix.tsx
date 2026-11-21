@@ -1078,7 +1078,7 @@ const matrixSourceRows: MatrixSourceRow[] = [
     ant: "Pattern",
     kibo: "Pattern",
     priority: "P2",
-    decision: "Ships for a single show/hide section; Accordion covers groups.",
+    decision: "Deprecated in 0.14.0 and removed in 0.15.0; a one-item Accordion covers a single show/hide section.",
   },
   {
     id: "app-header",

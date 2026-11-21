@@ -91,11 +91,11 @@
       ],
       "recommendedFor": [
         "FAQ and help content where readers scan headings and open one or a few answers",
-        "Long settings or detail pages split into named sections that can collapse"
+        "Long settings or detail pages split into named sections that can collapse",
+        "A single show-more section, such as advanced options, as a one-item Accordion"
       ],
       "avoidWhen": [
         "Content readers need to compare side by side; use Tabs or a Table",
-        "A single show-more toggle; use Collapsible",
         "Hiding required form fields or errors the user must see"
       ],
       "features": [
@@ -3871,8 +3871,8 @@
       ]
     },
     "collapsible": {
-      "description": "Radix Collapsible wrapper for disclosure sections with tokenized trigger, icon rotation, content slots, and an unstyled animated panel.",
-      "lifecycle": "stable",
+      "description": "Deprecated: use Accordion with one item instead. Removal is planned for 0.15.0. Collapsible wraps Radix Collapsible for one disclosure section with Banhaten trigger and content styling.",
+      "lifecycle": "deprecated",
       "since": "0.1.3",
       "dependencies": {
         "@radix-ui/react-collapsible": "^1.1.15",
@@ -3896,10 +3896,10 @@
         }
       ],
       "recommendedFor": [
-        "A single show-more region, such as advanced options or extra details",
-        "Custom disclosure layouts that need an unstyled animated panel"
+        "Existing code only, until it moves to a one-item Accordion before 0.15.0"
       ],
       "avoidWhen": [
+        "Any new show-more region; use Accordion with a single item",
         "A stacked set of related sections; use Accordion",
         "Switching between peer views; use Tabs"
       ],
@@ -10699,10 +10699,10 @@
         ]
       },
       "dependencies": {
-        "lucide-react": "^1.17.0"
+        "lucide-react": "^1.17.0",
+        "@radix-ui/react-collapsible": "^1.1.15"
       },
       "registryDependencies": [
-        "collapsible",
         "shimmer-text"
       ],
       "parts": [
@@ -11120,10 +11120,10 @@
         ]
       },
       "dependencies": {
-        "lucide-react": "^1.17.0"
+        "lucide-react": "^1.17.0",
+        "@radix-ui/react-collapsible": "^1.1.15"
       },
       "registryDependencies": [
-        "collapsible",
         "rolling-count",
         "shimmer-text"
       ],

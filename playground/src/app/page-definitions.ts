@@ -649,7 +649,8 @@ export const staticPageDefinitions = [
   },
   {
     aliases: ["collapse", "disclosure"],
-    group: "Components",
+    // Deprecated in 0.14.0 (use a one-item Accordion), removal planned for 0.15.0.
+    group: "Internal",
     href: "#collapsible",
     icon: LayersIcon,
     id: "collapsible",
