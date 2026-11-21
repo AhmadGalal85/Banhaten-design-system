@@ -86,7 +86,11 @@ Open the live component page or run `npx banhaten docs scroll-area` to inspect s
 <!-- recent-changes:start -->
 ## Recent changes
 
-Generated from CHANGELOG.md by `npm run changes:build`. No changelog entry is about this component yet; see the [changelog](../../../CHANGELOG.md) for changes across the system.
+Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
+
+### Next release
+
+- **Fixed:** Scroll Area's viewport and underline Tabs paint `--bh-surface-bg`, attached locally so the fill scrolls with the content. The new `bh-scroll-surface` utility does this for any transparent scroller. Set `--bh-surface-bg` to the solid color behind the scroller, usually on the page or card. Unset, it is transparent and nothing changes. In an underline Tabs row that overflows, the baseline now runs to the end of the scrolled content instead of stopping 6px short of the visible edge.
 <!-- recent-changes:end -->
 
 <!-- registry-contract:start -->

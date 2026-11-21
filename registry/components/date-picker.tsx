@@ -488,7 +488,9 @@ function RangeCalendar({
       data-slot="range-calendar"
       data-type={type}
       dir={dir}
-      className={cn(calendarSurface({ layout: "range", surfaceSize: null }), className)}
+      // bh-fill-children: the range calendar scrolls sideways when it is narrow,
+      // and its months and presets need the surface background to keep ClearType.
+      className={cn(calendarSurface({ layout: "range", surfaceSize: null }), "bh-fill-children", className)}
       {...props}
     >
       {shouldShowPresets ? (

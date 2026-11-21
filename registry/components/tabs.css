@@ -88,7 +88,10 @@
   max-width: calc(100% + var(--tabs-focus-room) * 2);
   margin-inline: calc(var(--tabs-focus-room) * -1);
   padding-inline: var(--tabs-focus-room);
-  background: linear-gradient(var(--tabs-border-default), var(--tabs-border-default)) center bottom / calc(100% - var(--tabs-focus-room) * 2) var(--bh-space-xxxs-1) no-repeat;
+  /* local + --bh-surface-bg: when the surface behind sets --bh-surface-bg, the row
+     scrolls over an opaque fill and keeps ClearType at 150% scaling. Unset, the
+     fill is transparent as before. */
+  background: linear-gradient(var(--tabs-border-default), var(--tabs-border-default)) center bottom / calc(100% - var(--tabs-focus-room) * 2) var(--bh-space-xxxs-1) no-repeat local var(--bh-surface-bg, transparent);
 }
 
 .ds-tabs__tab {

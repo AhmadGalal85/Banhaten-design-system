@@ -35,6 +35,10 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 
   If you override the shadow of a popup surface, set `--bh-shadow-behind` as well: inside a popup, that variable draws the shadow.
 - Pages that show Task List cards, the Agent Input frame or Approval Card now have sharp text everywhere at 150% scaling, not only inside those components. The Overlay-blended copy of the elevation ring (`bh-elevation-overlay`) used `mix-blend-mode: overlay`, and any blend mode on a page makes Chrome on Windows drop ClearType for all of that page's text. The class and its `::before` ring are removed; these surfaces keep their normal elevation shadow, which looks the same on light and dark backgrounds. `--elevation-overlay-ring` stays as a token for parity with Figma.
+- Text in rows that scroll sideways stays sharp at 150% scaling. When a row overflows, Chrome gives it its own GPU layer and keeps ClearType only when the scrolling content is opaque, or when it can scroll the row without a layer.
+  - Pagination and horizontal Timeline no longer set `overscroll-behavior-inline: contain`, which forced the layer. A trackpad swipe that reaches the end of the row can now carry on to the page.
+  - Range Calendar repeats its surface background on its children (`bh-fill-children`).
+  - Scroll Area's viewport and underline Tabs paint `--bh-surface-bg`, attached locally so the fill scrolls with the content. The new `bh-scroll-surface` utility does this for any transparent scroller. Set `--bh-surface-bg` to the solid color behind the scroller, usually on the page or card. Unset, it is transparent and nothing changes. In an underline Tabs row that overflows, the baseline now runs to the end of the scrolled content instead of stopping 6px short of the visible edge.
 
 ### Migration
 

@@ -96,6 +96,10 @@ Open the live component page or run `npx banhaten docs pagination` to inspect so
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
+### Next release
+
+- **Fixed:** Pagination and horizontal Timeline no longer set `overscroll-behavior-inline: contain`, which forced the layer. A trackpad swipe that reaches the end of the row can now carry on to the page.
+
 ### 0.12.0 (2026-11-17)
 
 - **Changed:** **Pagination**: the numeric layout's caption and controls are 10px apart (`--bh-pagination-numeric-gap`), so it fits one 560px row instead of wrapping.

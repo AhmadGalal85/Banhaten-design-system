@@ -2,9 +2,10 @@
   container-type: inline-size;
 }
 
+/* No overscroll-behavior: containing the overscroll makes Chrome give the row
+   its own GPU layer at 150% scaling, and its text then loses ClearType. */
 .ds-pagination__controls {
   overflow-x: auto;
-  overscroll-behavior-inline: contain;
   scrollbar-width: thin;
 }
 

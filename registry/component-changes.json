@@ -849,6 +849,13 @@
     ],
     "pagination": [
       {
+        "version": "unreleased",
+        "date": null,
+        "type": "Fixed",
+        "text": "Pagination and horizontal Timeline no longer set `overscroll-behavior-inline: contain`, which forced the layer. A trackpad swipe that reaches the end of the row can now carry on to the page.",
+        "details": []
+      },
+      {
         "version": "0.12.0",
         "date": "2026-11-17",
         "type": "Changed",
@@ -927,7 +934,15 @@
       }
     ],
     "rolling-count": [],
-    "scroll-area": [],
+    "scroll-area": [
+      {
+        "version": "unreleased",
+        "date": null,
+        "type": "Fixed",
+        "text": "Scroll Area's viewport and underline Tabs paint `--bh-surface-bg`, attached locally so the fill scrolls with the content. The new `bh-scroll-surface` utility does this for any transparent scroller. Set `--bh-surface-bg` to the solid color behind the scroller, usually on the page or card. Unset, it is transparent and nothing changes. In an underline Tabs row that overflows, the baseline now runs to the end of the scrolled content instead of stopping 6px short of the visible edge.",
+        "details": []
+      }
+    ],
     "segmented-control": [
       {
         "version": "0.2.0",

@@ -47,13 +47,14 @@
   min-width: 0;
 }
 
+/* No overscroll-behavior: containing the overscroll makes Chrome give the row
+   its own GPU layer at 150% scaling, and its text then loses ClearType. */
 .ds-timeline--horizontal {
   display: flex;
   align-items: flex-start;
   width: min(var(--bh-timeline-grid-width), 100%);
   min-width: 0;
   overflow-x: auto;
-  overscroll-behavior-inline: contain;
   outline: none;
 }
 
