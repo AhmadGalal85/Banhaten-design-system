@@ -74,7 +74,7 @@ The component consumes Banhaten semantic tokens and component aliases. Do not ha
 - Padding is `8px 12px` with a `10px` gap between the line wrap and label.
 - Text uses Inter Medium `15px / 24px` with zero letter spacing.
 - The line wrap is `24px` square.
-- Finished uses an `18px` success check-circle glyph in a `20px` slot with `2px` default connector lines.
+- Finished uses a `20px` success check-circle glyph in a `20px` slot with `2px` default connector lines.
 - Active uses a `2px x 20px` brand line, a default border, white raised fill, `8px` radius, and component shadow.
 - Inactive uses a `2px x 40px` default connector line and subtle content color.
 - RTL mirrors visual order through `dir="rtl"` and right-aligns the label.

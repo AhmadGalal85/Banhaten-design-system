@@ -84,7 +84,7 @@ Each item can set `avatar` to show a round 20px avatar before its label (Figma A
 - Links use `content/subtle` at rest and ease to `content/muted` on hover, as in the Figma BreadcrumbItem hover state. The current page stays `content/default`.
 - Text items use `Body/body-sm` with a 14px size and 20px line height.
 - `size="sm"` uses `Body/body-sm/medium` with a 14px size, a 20px line height, and a 12px separator, so labels sit 20px apart, as in a 14px trail written with two spaces on each side of the slash.
-- Item glyphs are 18px square inside 20px slots.
+- Item glyphs are 20px square inside 20px slots.
 - Slash and chevron separators are 16px square and should be decorative.
 - LTR chevrons point right; RTL chevrons point left.
 - Each label resolves its own content direction, so an opposing script truncates at its actual end while the trail keeps the inherited layout direction.

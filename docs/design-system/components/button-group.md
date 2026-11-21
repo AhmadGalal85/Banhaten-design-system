@@ -89,7 +89,7 @@ Text items hug their content by default (`itemWidth="content"`), like Figma's Bu
 | `md` | 36px | 120px | 116px | 36px |
 | `sm` | 32px | 112px | 108px | 32px |
 
-The group surface uses `--bh-button-group-bg`, which resolves to `--bh-interactive-secondary-default` like the Figma container fill. Text buttons use the design-system button typography tokens. Default glyphs are 18px inside preserved 20px slots. Icon-only buttons require an accessible label.
+The group surface uses `--bh-button-group-bg`, which resolves to `--bh-interactive-secondary-default` like the Figma container fill. Text buttons use the design-system button typography tokens. Default glyphs are 20px, filling their 20px slots. Icon-only buttons require an accessible label.
 
 ## Install
 

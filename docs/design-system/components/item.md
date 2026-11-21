@@ -49,7 +49,7 @@ Use `asChild` when the whole row should be a native link or button. Interactive 
 | `disabled` | `boolean` |
 | `ItemMedia variant` | `icon`, `avatar`, `image` |
 
-Default `ItemMedia` glyphs are 18px while their 20px layout footprint remains stable inside the media container.
+Default `ItemMedia` glyphs are 20px and their 20px layout footprint remains stable inside the media container.
 
 ## Install
 

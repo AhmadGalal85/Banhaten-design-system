@@ -6755,7 +6755,7 @@
       },
       "--bh-icon-size-default": {
         "type": "dimension",
-        "value": "18px"
+        "value": "20px"
       },
       "--bh-icon-slot-inset-default": {
         "type": "string",
@@ -9361,7 +9361,7 @@
       },
       "--bh-input-icon-size": {
         "type": "alias",
-        "value": "var(--bh-space-3xl-16)"
+        "value": "var(--bh-space-4xl-20)"
       },
       "--bh-input-icon-slot-size": {
         "type": "alias",
@@ -10081,7 +10081,7 @@
       },
       "--bh-select-icon-size": {
         "type": "alias",
-        "value": "var(--bh-space-3xl-16)"
+        "value": "var(--bh-space-4xl-20)"
       },
       "--bh-select-icon-slot-size": {
         "type": "alias",
@@ -11693,7 +11693,7 @@
       },
       "--bh-select-icon-size": {
         "type": "alias",
-        "value": "var(--bh-space-3xl-16)"
+        "value": "var(--bh-space-4xl-20)"
       },
       "--bh-select-icon-slot-size": {
         "type": "alias",

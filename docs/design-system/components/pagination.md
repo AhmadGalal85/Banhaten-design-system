@@ -48,7 +48,7 @@ Generated from `recommendedFor` and `avoidWhen` in the component's registry cont
 
 ## Token Contract
 
-Pagination uses Banhaten control height, radius, border, background, content, focus, icon, caption, and elevation tokens. Previous/next glyphs are 18px inside 20px slots. Previous/next buttons follow the xs button rule: body-xs medium 13/20 text (`--bh-pagination-control-font-size` and its line-height, weight, and letter-spacing siblings), 8px/12px padding, and a 6px gap, in both directions and both styles. Page numbers stay body-sm medium 14/20. The numeric layout puts `--bh-pagination-numeric-gap` (10px) between the caption and the page buttons, so both fit on one 560px row; simple and summary keep `--bh-pagination-root-gap` (16px).
+Pagination uses Banhaten control height, radius, border, background, content, focus, icon, caption, and elevation tokens. Previous/next glyphs are 20px, filling their 20px slots. Previous/next buttons follow the xs button rule: body-xs medium 13/20 text (`--bh-pagination-control-font-size` and its line-height, weight, and letter-spacing siblings), 8px/12px padding, and a 6px gap, in both directions and both styles. Page numbers stay body-sm medium 14/20. The numeric layout puts `--bh-pagination-numeric-gap` (10px) between the caption and the page buttons, so both fit on one 560px row; simple and summary keep `--bh-pagination-root-gap` (16px).
 
 ## RTL
 

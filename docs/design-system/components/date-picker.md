@@ -37,7 +37,7 @@ npx banhaten add date-picker
 - `DateRangePicker`: trigger plus range calendar surface.
 - `DatePickerTrigger`: standalone tokenized trigger.
 
-Trigger and previous/next navigation glyphs are 18px inside 20px slots. Smaller title chevrons and calendar indicators keep their component-specific sizes.
+Trigger and previous/next navigation glyphs are 20px, filling their 20px slots. Smaller title chevrons and calendar indicators keep their component-specific sizes.
 
 ## Example
 

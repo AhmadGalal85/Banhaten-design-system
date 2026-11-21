@@ -38,7 +38,7 @@
     },
     "--bh-select-icon-size": {
       "type": "alias",
-      "value": "var(--bh-space-3xl-16)"
+      "value": "var(--bh-space-4xl-20)"
     },
     "--bh-select-icon-slot-size": {
       "type": "alias",

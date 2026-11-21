@@ -345,7 +345,7 @@ export function IconsPage() {
                       cssVar: importLine,
                       preview: (
                         <span className="flex h-20 items-center justify-center gap-6 rounded-lg bg-[var(--bh-bg-subtle)]">
-                          {[16, 18, 24].map((size) => (
+                          {[16, 20, 24].map((size) => (
                             <Icon key={size} aria-hidden="true" style={{ height: size, strokeWidth: strokeVar, width: size }} />
                           ))}
                         </span>
@@ -390,7 +390,7 @@ function IconAnatomy({ strokeVar }: { strokeVar: string }) {
     <FoundationSection
       id="icons-anatomy"
       title="Size and stroke"
-      description="Icons draw at 18px inside a 20px slot, so they sit on the same line as 14 and 15px text."
+      description="Icons draw at 20px and fill a 20px slot, so they sit on the same line as 14 and 15px text."
     >
       <div className="grid gap-3 @[44rem]/page:grid-cols-2">
         <FoundationCanvas className="grid content-start gap-4">
@@ -402,20 +402,20 @@ function IconAnatomy({ strokeVar }: { strokeVar: string }) {
               details={{
                 title: "Icon slot",
                 rows: [
-                  ["Icon", "18px"],
+                  ["Icon", "20px"],
                   ["Slot", "20px (space/4xl-20)"],
-                  ["Inset", "1px each side"],
+                  ["Inset", "0"],
                 ],
                 cssVar: "--bh-icon-size-default",
                 utility: "size-[var(--bh-icon-size-default)]",
               }}
             >
               <span className="grid justify-items-center gap-2">
-                {/* Drawn four times larger so the slot and inset are visible. */}
+                {/* Drawn four times larger so the slot is visible. */}
                 <span className="relative grid size-20 place-items-center rounded-sm bg-[var(--bh-bg-accent-sky-subtle)] shadow-[inset_0_0_0_1px_var(--bh-border-accent-sky-strong)]">
-                  <InfoIcon aria-hidden="true" className="size-[72px]" style={{ strokeWidth: strokeVar }} />
+                  <InfoIcon aria-hidden="true" className="size-20" style={{ strokeWidth: strokeVar }} />
                 </span>
-                <span className="text-xs text-muted-foreground">18 in 20, at 4×</span>
+                <span className="text-xs text-muted-foreground">20 in 20, at 4×</span>
               </span>
             </TokenPopover>
             <div className="grid gap-3">

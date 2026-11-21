@@ -331,7 +331,7 @@ function assertDefaultIconGeometry(tokens, failures) {
   const system = tokens.cssVariables?.system ?? {};
   const components = tokens.cssVariables?.components ?? {};
   const expectedSystemValues = {
-    "--bh-icon-size-default": "18px",
+    "--bh-icon-size-default": "20px",
     "--bh-icon-slot-inset-default":
       "calc((var(--bh-icon-slot-size-default) - var(--bh-icon-size-default)) / 2)",
     "--bh-icon-slot-size-default": "var(--bh-space-4xl-20)",

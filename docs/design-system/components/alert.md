@@ -73,7 +73,7 @@ The implementation covers the Alert matrix from Figma:
 - Expandable alerts are `512px` wide, content-sized, and use `14px` padding on every side.
 - `isExpandable` falls back to the compact layout when there is no description and no visible action. A description without actions matches the library Alert with Actions Links turned off.
 - Compact rows use `12px` radius; expandable rows use `16px` radius.
-- Status glyphs are `18px` in `20px` slots; close controls are `20px` with a `16px` close glyph.
+- Status glyphs are `20px` in `20px` slots; close controls are `20px` with a `16px` close glyph.
 - Compact content uses `8px` between icon and title.
 - Expanded titles align to the block-start edge of the status icon.
 - Expandable content uses `12px` between icon, copy, close, and action rows.

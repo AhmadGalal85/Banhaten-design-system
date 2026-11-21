@@ -70,7 +70,7 @@ The component consumes semantic design-system tokens only:
 - `md` tags are `28px` tall and use body-sm medium text.
 - `lg` tags are `36px` tall and use body-sm medium text.
 - Simple tags use centered text and no leading slot.
-- Dot, flag, avatar, and icon tags use a `20px` leading slot at `md` and `lg` and a `16px` slot at `xs` (`--bh-tag-media-size`, `--bh-tag-media-size-xs`); the default icon glyph is `18px`, or `14px` at `xs` (`--bh-tag-icon-size`, `--bh-tag-icon-size-xs`).
+- Dot, flag, avatar, and icon tags use a `20px` leading slot at `md` and `lg` and a `16px` slot at `xs` (`--bh-tag-media-size`, `--bh-tag-media-size-xs`); the default icon glyph is `20px`, or `14px` at `xs` (`--bh-tag-icon-size`, `--bh-tag-icon-size-xs`).
 - An `xs` dot, flag, avatar, or icon tag with a close button has `4px` side padding (`--bh-tag-xs-media-padding-x`).
 - The active border is `1px` at `xs` and `1.5px` at `md` and `lg`.
 - Close buttons are `16px` with a `12px` icon. In a disabled tag the close button dims to 50% opacity.

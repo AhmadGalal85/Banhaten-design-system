@@ -204,7 +204,7 @@
   --bh-select-company-icon-size: 18px;
   --bh-select-content-gap: var(--bh-space-xxs-2);
   --bh-select-field-gap: var(--bh-space-sm-6);
-  --bh-select-icon-size: var(--bh-space-3xl-16);
+  --bh-select-icon-size: var(--bh-space-4xl-20);
   --bh-select-icon-slot-size: var(--bh-space-4xl-20);
   --bh-select-item-check-offset: var(--bh-space-3xl-16);
   --bh-select-item-content-padding: var(--bh-space-sm-6);
@@ -771,7 +771,7 @@
   --bh-icon-explorer-style-card-min-height: 74px;
   --bh-icon-explorer-swatch-width: 150px;
   --bh-icon-explorer-topbar-min-height: 74px;
-  --bh-icon-size-default: 18px;
+  --bh-icon-size-default: 20px;
   --bh-icon-slot-inset-default: calc((var(--bh-icon-slot-size-default) - var(--bh-icon-size-default)) / 2);
   --bh-icon-slot-size-default: var(--bh-space-4xl-20);
   --bh-icon-stroke-180: 1.8;
@@ -795,7 +795,7 @@
   --bh-input-content-gap: var(--bh-space-sm-6);
   --bh-input-content-padding-x: var(--bh-space-md-8);
   --bh-input-helper-gap: var(--bh-space-sm-6);
-  --bh-input-icon-size: var(--bh-space-3xl-16);
+  --bh-input-icon-size: var(--bh-space-4xl-20);
   --bh-input-icon-slot-size: var(--bh-space-4xl-20);
   --bh-input-info-icon-size: 13.333px;
   --bh-input-inline-gap: var(--bh-space-xs-4);

@@ -63,7 +63,7 @@
     },
     "--bh-icon-size-default": {
       "type": "dimension",
-      "value": "18px"
+      "value": "20px"
     },
     "--bh-icon-slot-inset-default": {
       "type": "string",

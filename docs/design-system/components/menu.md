@@ -80,7 +80,7 @@ Use `MenuRadioGroup` and `MenuRadioItem` when the menu sets one value. Items are
 
 ## Token Contract
 
-Menu uses Banhaten raised surface, menu shadow, item typography, border, radius, spacing, progress, badge, switch, and focus tokens. Leading glyphs are 18px inside 20px slots; trailing 16px affordances remain unchanged.
+Menu uses Banhaten raised surface, menu shadow, item typography, border, radius, spacing, progress, badge, switch, and focus tokens. Leading glyphs are 20px, filling their 20px slots; trailing 16px affordances remain unchanged.
 
 ## RTL
 

@@ -40,7 +40,7 @@ Keep `Simple Icons` as a separate brand-logo source. It should not be the primar
 
 ## Decision Criteria
 
-- Default UI glyph clarity at 18px, with the glyph centered in a 20px layout slot.
+- Default UI glyphs at 20px, filling a 20px layout slot.
 - Small-control icon clarity at 16px without promoting those intentionally compact glyphs to the default size.
 - Menu, dropdown, and table icon legibility in dense rows.
 - Visual match with `default`, `rounded`, and `sharp` appearances.
@@ -50,7 +50,7 @@ Keep `Simple Icons` as a separate brand-logo source. It should not be the primar
 
 ## Default Geometry Contract
 
-Default UI icons use `--bh-icon-size-default` (`18px`) inside `--bh-icon-slot-size-default` (`20px`). The resulting `--bh-icon-slot-inset-default` is `1px` on each side. Components must preserve that slot so switching from the former 20px glyph does not change alignment, gaps, or control dimensions. Intentional 12px, 16px, 24px, brand-logo, avatar, spinner, and control-indicator sizes remain component-specific.
+Default UI icons use `--bh-icon-size-default` (`20px`) in `--bh-icon-slot-size-default` (`20px`), so `--bh-icon-slot-inset-default` is `0`. Input and Select field icons (leading, trailing info, chevron) are 20px too. The glyph returned from 18px to 20px on 2026-11-21 to match the Figma library; the slot did not change, so alignment, gaps, and control dimensions stay the same. Intentional 12px, 16px, 24px, brand-logo, avatar, spinner, and control-indicator sizes remain component-specific.
 
 ## Sources
 

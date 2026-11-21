@@ -71,7 +71,7 @@ The implementation covers the Banner matrix from Figma:
 - Single-action, inline-action, and input rows are `60px`.
 - Floating rows use `10px` radius; full-width rows have square edges.
 - Banners have no border box, so the heights above are exact. The Grey banner draws its `border/subtle` stroke inside: a bottom rule on full-width rows and a full outline on floating rows.
-- The leading glyph is `18px` in a `20px` slot; the close glyph remains `16px`.
+- The leading glyph is `20px` in a `20px` slot; the close glyph remains `16px`.
 - Action controls and text inputs are `36px` tall with `8px` radius.
 - LTR body text uses `15px / 24px`. RTL title-only body text uses `12px / 16px`.
 - Title-description content uses a semibold title, a `17px / 28px` separator dot, and regular description text.
