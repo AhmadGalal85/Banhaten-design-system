@@ -3024,37 +3024,88 @@
     line-height: var(--bh-text-base-line-height);
     -moz-osx-font-smoothing: grayscale;
   }
-}
 
-/*
- * Elevation Overlay ring: an Overlay-blended copy of the elevation outline ring,
- * matching the shadow/drop-ring-overlay layer in Figma's elevation/01-07 styles.
- * On colored backgrounds the ring picks up the background's hue instead of
- * reading as gray; on light and dark backgrounds it changes nothing visible.
- *
- * box-shadow has no blend modes, so the ring is drawn on a ::before layer.
- * Use it only on surfaces that sit in normal page flow. A surface that forms its
- * own stacking context (transform, opacity below 1, z-index, fixed position,
- * portals) blends with nothing, which doubles the ring. Clipping (overflow)
- * on the surface hides it.
- */
-@layer base {
-  :where(.bh-elevation-overlay) {
-    position: relative;
+  /*
+   * Floating UI sets will-change: transform on popper wrappers when the screen
+   * scale is 150% or more. That puts tooltips, popovers, menus and selects on
+   * their own GPU layer, and Chrome on Windows then drops ClearType and draws
+   * their text with softer grayscale smoothing. The inline style needs
+   * !important to be overridden.
+   */
+  [data-radix-popper-content-wrapper] {
+    will-change: auto !important;
   }
 }
 
+/*
+ * Sharp text on floating surfaces (popovers, menus, dialogs, sheets, toasts).
+ *
+ * Floating surfaces get their own GPU layer. At 150% screen scale and above,
+ * Chrome on Windows keeps ClearType on that layer only when the text is drawn
+ * over an opaque background it can track. A box-shadow on the surface, or text
+ * inside a rounded, clipped or scrolling surface, defeats that check, and the
+ * text falls back to softer grayscale smoothing.
+ *
+ * bh-shadow-behind: add it next to the surface's shadow-[...] class and set
+ *   --bh-shadow-behind to the same elevation token. In normal flow nothing
+ *   changes. When the surface is the direct child of a Radix popper wrapper,
+ *   its box-shadow is removed and a ::before layer draws the shadow instead.
+ *   The surface stays unpositioned there, so the ::before is laid out against
+ *   the wrapper, which hugs the surface, and the surface's own overflow clip or
+ *   scroll does not cut the shadow. The ::before paints above the surface, so
+ *   dark mode's inner highlight still shows. A transparent, unpadded
+ *   PopoverContent that only hosts another surface (Autocomplete, Date Picker)
+ *   sets data-bh-surface-shell and --bh-shadow-behind: none, and the surface
+ *   inside it draws the shadow the same way.
+ * bh-fill-children: direct children repeat the surface background, so their
+ *   text sits on an opaque rectangle inside a rounded, clipped or scrolling
+ *   surface.
+ */
 @layer utilities {
-  .bh-elevation-overlay::before {
+  [data-radix-popper-content-wrapper] > .bh-shadow-behind,
+  [data-radix-popper-content-wrapper] > [data-bh-surface-shell] > .bh-shadow-behind {
+    box-shadow: none;
+  }
+
+  [data-radix-popper-content-wrapper] > .bh-shadow-behind::before,
+  [data-radix-popper-content-wrapper] > [data-bh-surface-shell] > .bh-shadow-behind::before {
     border-radius: inherit;
-    box-shadow: var(--elevation-overlay-ring);
+    box-shadow: var(--bh-shadow-behind);
     content: "";
     inset: 0;
-    mix-blend-mode: overlay;
     pointer-events: none;
     position: absolute;
   }
 }
+
+@layer base {
+  :where(.bh-fill-children) > :where(:not(svg, img, [style*="position: absolute"])) {
+    background-color: inherit;
+  }
+}
+
+/*
+ * bh-scroll-surface: for a transparent scroller (Scroll Area, underline Tabs).
+ * When it scrolls, Chrome gives it its own GPU layer and keeps ClearType there
+ * only when the scrolling content is opaque. The scroller paints
+ * --bh-surface-bg, attached locally so the fill scrolls with the content. Set
+ * --bh-surface-bg to the solid color behind the scroller, usually on the page or
+ * card that holds it. Unset, the fill is transparent and nothing changes.
+ */
+@layer base {
+  :where(.bh-scroll-surface) {
+    background-attachment: local;
+    background-color: var(--bh-surface-bg, transparent);
+  }
+}
+
+/*
+ * No Elevation Overlay ring in code. Figma's elevation/01-07 styles carry an
+ * Overlay-blended copy of the outline ring (--elevation-overlay-ring), but in a
+ * browser any mix-blend-mode in the page makes Chrome on Windows drop ClearType
+ * for every line of text on that page at 150% scaling and above. Surfaces use
+ * the plain elevation ring, which looks the same on light and dark backgrounds.
+ */
 
 @layer utilities {
   .bh-text-display-xl {

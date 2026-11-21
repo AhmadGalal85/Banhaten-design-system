@@ -19,7 +19,7 @@ const MENU_COLLISION_PADDING_PX = 8
 const MENU_SUBCONTENT_SIDE_OFFSET_PX = 4
 
 const menuVariants = cva(
-  "flex flex-col items-start gap-[var(--bh-menu-gap)] overflow-hidden rounded-[var(--bh-menu-radius)] bg-[var(--bh-menu-bg)] py-[var(--bh-menu-padding-y)] shadow-[var(--elevation-menu)]",
+  "flex flex-col items-start gap-[var(--bh-menu-gap)] overflow-hidden rounded-[var(--bh-menu-radius)] bg-[var(--bh-menu-bg)] py-[var(--bh-menu-padding-y)] shadow-[var(--elevation-menu)] bh-shadow-behind [--bh-shadow-behind:var(--elevation-menu)]",
   {
     variants: {
       width: {

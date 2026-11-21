@@ -91,12 +91,11 @@ const selectMenu = cva(
   [
     "w-[var(--radix-popper-anchor-width,var(--bh-select-menu-width))] max-w-[var(--radix-popper-available-width,100vw)] overflow-hidden rounded-[var(--bh-select-menu-radius)]",
     "select-none bg-[var(--bh-select-menu-bg)] py-[var(--bh-select-menu-padding-y)]",
-    "shadow-[var(--elevation-select-menu)]",
   ].join(" ")
 )
 
 const selectMenuList = cva(
-  "flex w-full flex-col gap-[var(--bh-select-menu-list-gap)]"
+  "bh-fill-children flex w-full flex-col gap-[var(--bh-select-menu-list-gap)] bg-inherit"
 )
 
 const selectMenuItem = cva(
@@ -1049,6 +1048,10 @@ function collectSelectItemLabels(
 type RadixSelectMenuContentProps = React.ComponentProps<typeof SelectPrimitive.Content>
 // Radix sideOffset requires a number; this mirrors --bh-select-menu-offset.
 const SELECT_MENU_SIDE_OFFSET_PX = 4
+// The Radix Select menu has always sat 8px below its trigger (sideOffset plus
+// --bh-select-menu-offset). It now sits in the popper wrapper's flow, so the
+// whole gap is the sideOffset.
+const RADIX_SELECT_MENU_SIDE_OFFSET_PX = 8
 // Radix collisionPadding requires a number; this mirrors --bh-space-md-8.
 const SELECT_MENU_COLLISION_PADDING_PX = 8
 
@@ -1057,7 +1060,7 @@ function RadixSelectMenuContent({
   className,
   collisionPadding = SELECT_MENU_COLLISION_PADDING_PX,
   position = "popper",
-  sideOffset = SELECT_MENU_SIDE_OFFSET_PX,
+  sideOffset = RADIX_SELECT_MENU_SIDE_OFFSET_PX,
   ...props
 }: RadixSelectMenuContentProps) {
   return (
@@ -1072,7 +1075,10 @@ function RadixSelectMenuContent({
         data-slot="select-menu"
         className={cn(
           selectMenu(),
-          "absolute start-0 top-[calc(100%+var(--bh-select-menu-offset))] z-[var(--bh-z-popover)]",
+          // In the popper wrapper's flow (not absolute), so the wrapper takes the
+          // menu's size: Radix can flip it, and bh-shadow-behind can draw the
+          // shadow on the wrapper's box.
+          "z-[var(--bh-z-popover)] shadow-[var(--elevation-select-menu)] bh-shadow-behind [--bh-shadow-behind:var(--elevation-select-menu)]",
           className
         )}
       >
@@ -1393,7 +1399,7 @@ const SelectMenu = React.forwardRef<HTMLDivElement, SelectMenuProps>(function Se
       onKeyDown={handleKeyDown}
       ref={ref}
       role={role || "listbox"}
-      className={cn(selectMenu(), className)}
+      className={cn(selectMenu(), "shadow-[var(--elevation-select-menu)] bh-shadow-behind [--bh-shadow-behind:var(--elevation-select-menu)]", className)}
       {...props}
     >
       <div

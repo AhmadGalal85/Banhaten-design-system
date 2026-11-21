@@ -54,6 +54,7 @@
     "--bh-bg-raised",
     "--bh-content-default",
     "--bh-radius-2xl-12",
+    "--bh-shadow-behind",
     "--bh-space-18xl-320",
     "--bh-space-3xl-16",
     "--bh-space-md-8",

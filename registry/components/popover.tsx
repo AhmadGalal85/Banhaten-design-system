@@ -24,7 +24,7 @@ const popoverContentVariants = cva(
   [
     "z-[var(--bh-z-popover)] grid max-w-[var(--bh-popover-max-width)] gap-[var(--bh-popover-content-gap)]",
     "rounded-[var(--bh-popover-radius)] bg-[var(--bh-popover-bg)] p-[var(--bh-popover-padding)]",
-    "text-start text-[var(--bh-content-default)] shadow-[var(--elevation-popover)] outline-none",
+    "text-start text-[var(--bh-content-default)] shadow-[var(--elevation-popover)] bh-shadow-behind [--bh-shadow-behind:var(--elevation-popover)] outline-none",
     "font-[var(--bh-font-family)] tracking-[var(--bh-text-base-letter-spacing)]",
     "data-[state=open]:animate-in data-[state=closed]:animate-out",
   ],

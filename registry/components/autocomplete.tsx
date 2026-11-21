@@ -441,7 +441,8 @@ const Autocomplete = React.forwardRef<HTMLDivElement, AutocompleteProps>(
             role="presentation"
             showArrow={false}
             size="auto"
-            className="w-[var(--radix-popper-anchor-width,var(--bh-select-menu-width))] bg-transparent p-0 shadow-none"
+            className="w-[var(--radix-popper-anchor-width,var(--bh-select-menu-width))] bg-transparent p-0 shadow-none [--bh-shadow-behind:none]"
+            data-bh-surface-shell=""
             onOpenAutoFocus={(event) => event.preventDefault()}
           >
             <SelectMenu

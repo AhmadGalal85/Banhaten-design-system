@@ -81,8 +81,11 @@ const CommandInput = React.forwardRef<HTMLInputElement, CommandInputProps>(
           data-slot="command-input"
           ref={ref}
           placeholder={placeholder}
+          // relative z-[1] paints the input after the shortcut and the list. A
+          // focused input's blinking caret is its own GPU layer, and Chrome
+          // promotes content painted after it, which drops ClearType there.
           className={cn(
-            "h-full min-w-0 flex-1 border-0 bg-transparent p-0 text-start text-[length:var(--bh-text-body-sm-regular-font-size)] font-[var(--bh-text-body-sm-regular-font-weight)] leading-[var(--bh-text-body-sm-regular-line-height)] tracking-[var(--bh-text-body-sm-regular-letter-spacing)] text-[var(--bh-content-default)] outline-none placeholder:text-[var(--bh-content-muted)] disabled:cursor-not-allowed disabled:text-[var(--bh-content-disabled)]",
+            "relative z-[1] h-full min-w-0 flex-1 border-0 bg-transparent p-0 text-start text-[length:var(--bh-text-body-sm-regular-font-size)] font-[var(--bh-text-body-sm-regular-font-weight)] leading-[var(--bh-text-body-sm-regular-line-height)] tracking-[var(--bh-text-body-sm-regular-letter-spacing)] text-[var(--bh-content-default)] outline-none placeholder:text-[var(--bh-content-muted)] disabled:cursor-not-allowed disabled:text-[var(--bh-content-disabled)]",
             className
           )}
           {...props}
@@ -124,7 +127,7 @@ const CommandList = React.forwardRef<HTMLDivElement, CommandListProps>(
         data-slot="command-list"
         ref={setListRef}
         className={cn(
-          "max-h-[calc(var(--bh-space-19xl-384)+var(--bh-space-8xl-48))] overflow-y-auto overflow-x-hidden p-[var(--bh-space-md-8)]",
+          "bh-fill-children max-h-[calc(var(--bh-space-19xl-384)+var(--bh-space-8xl-48))] overflow-y-auto overflow-x-hidden bg-inherit p-[var(--bh-space-md-8)]",
           className
         )}
         {...props}

@@ -50,7 +50,7 @@ const ContextMenuSub = ContextMenuPrimitive.Sub
 const ContextMenuRadioGroup = ContextMenuPrimitive.RadioGroup
 
 const menuContentClassName =
-  "z-[var(--bh-z-popover)] min-w-[var(--bh-menu-width)] overflow-hidden flex flex-col gap-[var(--bh-menu-gap)] rounded-[var(--bh-radius-xl-10)] bg-[var(--bh-bg-raised)] px-[var(--bh-menu-item-padding-x)] py-[var(--bh-menu-padding-y)] text-[var(--bh-content-default)] shadow-[var(--elevation-menu)]"
+  "z-[var(--bh-z-popover)] min-w-[var(--bh-menu-width)] overflow-hidden flex flex-col gap-[var(--bh-menu-gap)] rounded-[var(--bh-radius-xl-10)] bg-[var(--bh-bg-raised)] px-[var(--bh-menu-item-padding-x)] py-[var(--bh-menu-padding-y)] text-[var(--bh-content-default)] shadow-[var(--elevation-menu)] bh-shadow-behind [--bh-shadow-behind:var(--elevation-menu)]"
 
 const menuItemClassName =
   "relative flex min-h-[var(--bh-menu-item-default-height)] cursor-default select-none items-center gap-[var(--bh-space-md-8)] rounded-[var(--bh-menu-item-radius)] px-[var(--bh-menu-item-content-padding)] py-[var(--bh-space-sm-6)] text-start text-[length:var(--bh-text-body-sm-regular-font-size)] font-[var(--bh-text-body-sm-regular-font-weight)] leading-[var(--bh-text-body-sm-regular-line-height)] tracking-[var(--bh-text-body-sm-regular-letter-spacing)] text-[var(--bh-content-default)] outline-none data-[disabled]:pointer-events-none data-[disabled]:text-[var(--bh-content-disabled)] data-[highlighted]:bg-[var(--bh-menu-item-hover-bg)]"

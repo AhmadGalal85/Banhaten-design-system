@@ -449,6 +449,7 @@
     "--bh-select-trigger-radius",
     "--bh-select-value-padding-inline",
     "--bh-select-width",
+    "--bh-shadow-behind",
     "--bh-space-md-8",
     "--bh-space-xxxs-1",
     "--bh-text-body-2xs-regular-font-size",

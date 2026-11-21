@@ -84,6 +84,7 @@
     "--bh-select-item-padding-x",
     "--bh-select-menu-width",
     "--bh-select-width",
+    "--bh-shadow-behind",
     "--bh-space-18xl-320",
     "--bh-space-md-8",
     "--bh-space-xs-4",

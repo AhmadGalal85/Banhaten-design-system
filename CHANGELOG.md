@@ -23,6 +23,17 @@ All notable Banhaten changes are recorded here. Releases follow the policy in `d
 
 - Danger buttons now get darker when pressed. `--bh-interactive-danger-pressed` used the same red as the default state (red/500 in light, red/600 in dark), so pressing a Danger button looked the same as not pressing it. It is now red/700 in light and red/800 in dark, one step past hover, like the brand pressed color.
 - Slider thumbs draw their white ring again, so the thumb is a white disc with a colored center as in Figma (8px ring at the default size, 6px at `sm`, 9px at `lg`). The class read the ring width as a color, so the border was 0px and every thumb showed as a solid colored dot. This dated from 0.1.0.
+- Text in floating surfaces is sharp on screens set to 150% scaling or more. This covers Tooltip, Popover, Hover Card, Context Menu, Menubar, Combobox, Autocomplete, Date Picker, Alert Dialog, Sheet and Slideout. Chrome on Windows draws these on their own GPU layer and keeps ClearType there only when it can see that all of the text sits on an opaque background. Three things hid that background, so the text fell back to softer grayscale smoothing:
+  - Floating UI's `will-change: transform` on the popper wrapper. The base styles now reset it to `will-change: auto`.
+  - The surface's own box-shadow. Inside a popper wrapper, the new `bh-shadow-behind` utility moves the shadow to a `::before` layer. It looks the same in light and dark mode.
+  - Text inside a rounded, clipped surface. The new `bh-fill-children` utility repeats the surface background on the direct children.
+
+  Select, Command and Toast needed their own fixes:
+  - Select: the Radix menu now sits in the popper wrapper's flow instead of being absolutely positioned inside an empty wrapper. It still opens 8px below the trigger (`sideOffset` is now 8), and Radix can now flip it above the trigger near the bottom of the screen. The payment-card icon isolates its multiply blend, which had turned ClearType off for the whole menu.
+  - Command: the search input paints after the list. A focused input's blinking caret gets its own GPU layer, and content painted after it was promoted with it.
+  - Toast: the card's children repeat its background (see Changed for the new Toast).
+
+  If you override the shadow of a popup surface, set `--bh-shadow-behind` as well: inside a popup, that variable draws the shadow.
 
 ### Migration
 

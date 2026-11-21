@@ -12,7 +12,7 @@ type SheetSize = "sm" | "default" | "lg"
 
 const sheetContentVariants = cva(
   [
-    "fixed z-[var(--bh-z-overlay)] flex flex-col overflow-hidden bg-[var(--bh-bg-raised)] text-[var(--bh-content-default)]",
+    "fixed z-[var(--bh-z-overlay)] flex flex-col overflow-hidden bh-fill-children bg-[var(--bh-bg-raised)] text-[var(--bh-content-default)]",
     "outline-none",
     "data-[state=open]:animate-in data-[state=closed]:animate-out",
   ],
@@ -179,7 +179,7 @@ const SheetBody = React.forwardRef<HTMLDivElement, SheetBodyProps>(
         data-slot="sheet-body"
         ref={ref}
         className={cn(
-          "min-h-0 flex-1 overflow-auto px-[var(--bh-space-4xl-20)] py-[var(--bh-space-lg-10)] text-start",
+          "bh-fill-children min-h-0 flex-1 overflow-auto px-[var(--bh-space-4xl-20)] py-[var(--bh-space-lg-10)] text-start",
           className
         )}
         {...props}

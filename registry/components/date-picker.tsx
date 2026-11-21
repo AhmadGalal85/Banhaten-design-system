@@ -190,7 +190,7 @@ const calendarSurface = cva(
   [
     "relative bg-[var(--bh-bg-raised)]",
     "[--bh-date-surface-border:var(--bh-border-subtle)]",
-    "shadow-[var(--elevation-date-surface)]",
+    "shadow-[var(--elevation-date-surface)] bh-shadow-behind [--bh-shadow-behind:var(--elevation-date-surface)]",
   ],
   {
     variants: {
@@ -644,7 +644,8 @@ function DatePicker({
         align="center"
         showArrow={false}
         size="auto"
-        className="w-auto bg-transparent p-0 shadow-none"
+        className="w-auto bg-transparent p-0 shadow-none [--bh-shadow-behind:none]"
+        data-bh-surface-shell=""
       >
         <Calendar
           {...calendarProps}
@@ -749,7 +750,8 @@ function DateRangePicker({
         align="center"
         showArrow={false}
         size="auto"
-        className="w-auto bg-transparent p-0 shadow-none"
+        className="w-auto bg-transparent p-0 shadow-none [--bh-shadow-behind:none]"
+        data-bh-surface-shell=""
       >
         <RangeCalendar
           {...calendarProps}

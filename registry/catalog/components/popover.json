@@ -125,6 +125,7 @@
     "--bh-popover-sm-width",
     "--bh-popover-trigger-gap",
     "--bh-radius-full",
+    "--bh-shadow-behind",
     "--bh-text-base-letter-spacing",
     "--bh-text-body-sm-medium-font-size",
     "--bh-text-body-sm-medium-font-weight",

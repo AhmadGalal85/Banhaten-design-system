@@ -277,6 +277,7 @@
     "--bh-menu-width",
     "--bh-opacity-60",
     "--bh-radius-full",
+    "--bh-shadow-behind",
     "--bh-space-5xl-24",
     "--bh-space-7xl-40",
     "--bh-space-md-8",

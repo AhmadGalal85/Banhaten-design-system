@@ -64,7 +64,7 @@ export function Slideout({
     >
       <section
         aria-labelledby={title ? titleId : undefined}
-        className="ds-slideout__panel"
+        className="ds-slideout__panel bh-fill-children"
         data-slot="slideout-panel"
         role={title ? "region" : undefined}
       >
@@ -83,7 +83,7 @@ export function Slideout({
             </Button>
           )}
         </header>
-        <div className="ds-slideout__body">{children}</div>
+        <div className="ds-slideout__body bh-fill-children">{children}</div>
         {footer && hasFooterActions && (
           <footer className="ds-slideout__footer">
             {primaryActionLabel && (

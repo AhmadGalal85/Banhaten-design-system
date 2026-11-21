@@ -83,6 +83,7 @@
     "--bh-radius-lg-8",
     "--bh-radius-md-6",
     "--bh-radius-xl-10",
+    "--bh-shadow-behind",
     "--bh-space-3xl-16",
     "--bh-space-5xl-24",
     "--bh-space-6xl-32",
