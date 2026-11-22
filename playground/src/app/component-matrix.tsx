@@ -123,7 +123,7 @@ const matrixSourceRows: MatrixSourceRow[] = [
     ant: "No",
     kibo: "No",
     priority: "P0",
-    decision: "Distinctive local component; keep exact platform and RTL coverage.",
+    decision: "Deprecated in 0.14.0 and removed in 0.15.0; major systems leave provider sign-in to Button with the provider's own logo and wording.",
   },
   {
     id: "toggle",

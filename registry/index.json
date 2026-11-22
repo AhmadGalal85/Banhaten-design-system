@@ -4684,18 +4684,9 @@
       ]
     },
     "social-button": {
-      "description": "Social sign-in button primitive with Figma-matched platform styles, solid and outlined variants, icon-only mode, native focus-visible styling, and explicit localized messages.",
-      "lifecycle": "stable",
+      "description": "Deprecated: use Button with a provider logo instead. Removal is planned for 0.15.0. Social sign-in button with platform styles, solid and outlined variants, icon-only mode, and localized messages.",
+      "lifecycle": "deprecated",
       "since": "0.1.1",
-      "figma": {
-        "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=165-12203",
-        "components": [
-          {
-            "name": "Social button",
-            "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=165-12884"
-          }
-        ]
-      },
       "dependencies": {
         "@radix-ui/react-slot": "^1.2.3",
         "class-variance-authority": "^0.7.1",
@@ -4732,10 +4723,10 @@
         "icon"
       ],
       "recommendedFor": [
-        "Sign-in and sign-up with third-party identity providers such as Google, Apple, or Microsoft",
-        "Linking an external account from settings"
+        "Existing code only, until it moves to Button with a provider logo before 0.15.0"
       ],
       "avoidWhen": [
+        "Any new sign-in or account-linking button; use Button with the provider's own logo and wording",
         "Sharing to social networks or generic brand actions; use Button with an icon",
         "The primary product action on a page; use Button"
       ],

@@ -3,10 +3,10 @@
 const D = window.__D
 
 const COPY = {
-  ltr: { emailLabel: "Work email", forgot: "Forgot password?", or: "or", passwordLabel: "Password", remember: "Remember me for 30 days", show: "Show", signIn: "Sign in", subtitle: "Welcome back. Enter your details to open your workspace.", title: "Sign in to Banhaten", google: "Sign in with Google", apple: "Sign in with Apple" },
-  rtl: { emailLabel: "البريد الإلكتروني للعمل", forgot: "نسيت كلمة المرور؟", or: "أو", passwordLabel: "كلمة المرور", remember: "تذكرني لمدة 30 يوماً", show: "إظهار", signIn: "تسجيل الدخول", subtitle: "مرحباً بعودتك. أدخل بياناتك لفتح مساحة العمل.", title: "تسجيل الدخول إلى بنهاتن", google: "تسجيل الدخول عبر Google", apple: "تسجيل الدخول عبر Apple" },
+  ltr: { emailLabel: "Work email", forgot: "Forgot password?", passwordLabel: "Password", remember: "Remember me for 30 days", show: "Show", signIn: "Sign in", subtitle: "Welcome back. Enter your details to open your workspace.", title: "Sign in to Banhaten" },
+  rtl: { emailLabel: "البريد الإلكتروني للعمل", forgot: "نسيت كلمة المرور؟", passwordLabel: "كلمة المرور", remember: "تذكرني لمدة 30 يوماً", show: "إظهار", signIn: "تسجيل الدخول", subtitle: "مرحباً بعودتك. أدخل بياناتك لفتح مساحة العمل.", title: "تسجيل الدخول إلى بنهاتن" },
 }
-const S = { button: "138:2724", input: "465:7062", checkbox: "167:5503", divider: "165:3111", social: "165:12884" }
+const S = { button: "138:2724", input: "465:7062", checkbox: "167:5503" }
 const NO_ICONS = { "has Leading icon": false, "Has trailing icon": false }
 
 D.demos = D.demos || {}
@@ -44,21 +44,5 @@ D.demos.login = () =>
     const signIn = await D.inst(S.button, { style: "Primary", state: "Default", size: "lg (48)", RTL }, { "Show leading icon": false, "Show trailing icon": false, [rtl ? "AR label" : "label"]: c.signIn })
     card.appendChild(signIn)
     D.stretch(signIn)
-
-    const or = D.row(card, "Divider", { gap: "space/xl-12" })
-    const line = async () => {
-      const d = await D.inst(S.divider, { Direction: "Horizontal", Type: "Solid" })
-      or.appendChild(d)
-      D.stretch(d)
-    }
-    await line()
-    or.appendChild(await D.text(c.or, "Body/body-sm/regular", "content/subtle", { name: "or" }))
-    await line()
-
-    for (const platform of ["Google", "Apple"]) {
-      const s = await D.inst(S.social, { Type: "Default", Style: "Outlined", State: "Default", Platform: platform, RTL: rtl ? "True" : "false" })
-      card.appendChild(s)
-      D.stretch(s)
-    }
   })
 })()

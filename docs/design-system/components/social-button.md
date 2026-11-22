@@ -1,12 +1,29 @@
 # Social Button
 
 <!-- component-status:start -->
-> **Stable** component, available since 0.1.1. See the [release policy](../release-policy.md) for what each lifecycle promises.
->
-> **Figma:** [library page](https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=165-12203), main components [Social button](https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=165-12884).
+> **Deprecated** component, available since 0.1.1. See the [release policy](../release-policy.md) for what each lifecycle promises.
 <!-- component-status:end -->
 
-Social Button is the sign-in action primitive for supported identity providers. It includes Figma-matched platform styling, solid and outlined variants, icon-only mode, native focus-visible styling, RTL layout, and explicit localized messages.
+Social Button is the sign-in action primitive for supported identity providers. It includes platform styling, solid and outlined variants, icon-only mode, native focus-visible styling, RTL layout, and explicit localized messages.
+
+## Deprecation
+
+Social Button is deprecated and will be removed in 0.15.0, along with its `--bh-social-*` and `--elevation-social-button*` tokens. Most design systems leave provider sign-in out, because Google, Apple and the other providers publish their own button rules. It still works until then. The Figma library no longer has a Social button component.
+
+Move each Social Button to a `Button` with the provider's own logo and wording:
+
+```tsx
+// Before
+<SocialButton platform="google" variant="outline">Continue with Google</SocialButton>
+
+// After
+<Button variant="secondary">
+  <GoogleLogo aria-hidden />
+  Continue with Google
+</Button>
+```
+
+Take the logo from the provider's brand kit and follow its button rules for color, size and text. For an icon-only button, use `Button size="icon"` with an `aria-label` such as "Continue with Google".
 
 <!-- usage-guidance:start -->
 ## When to use
@@ -15,11 +32,11 @@ Generated from `recommendedFor` and `avoidWhen` in the component's registry cont
 
 ### Use it for
 
-- Sign-in and sign-up with third-party identity providers such as Google, Apple, or Microsoft
-- Linking an external account from settings
+- Existing code only, until it moves to Button with a provider logo before 0.15.0
 
 ### Avoid
 
+- Any new sign-in or account-linking button; use Button with the provider's own logo and wording
 - Sharing to social networks or generic brand actions; use Button with an icon
 - The primary product action on a page; use Button
 <!-- usage-guidance:end -->
@@ -90,6 +107,10 @@ Open the live component page or run `npx banhaten docs social-button` to inspect
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
 
+### Next release
+
+- **Deprecated:** `SocialButton` (`SocialButton`, `arabicSocialButtonMessages`, `socialButtonVariants`, `socialPlatformConfig`) is deprecated and will be removed in 0.15.0, with its `--bh-social-*` and `--elevation-social-button*` tokens. Most design systems leave provider sign-in out, because Google, Apple and others publish their own button rules. It keeps working until then; its docs page has moved out of the Components list to the Internal group, and the Figma library no longer has a Social button component. Migration: use `Button` with the provider's own logo as a leading icon and the provider's wording, for example `<Button variant="secondary"><GoogleLogo /> Continue with Google</Button>`, and follow that provider's brand rules. The Login demo no longer shows social sign-in buttons.
+
 ### 0.12.0 (2026-11-17)
 
 - **Changed:** **Social Button**: buttons fit their label instead of using fixed widths.
@@ -103,7 +124,7 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 
 | Field | Values |
 | --- | --- |
-| `lifecycle` | `stable` |
+| `lifecycle` | `deprecated` |
 | `since` | `0.1.1` |
 | `supportedExports` | `components/social-button.tsx: SocialButton, arabicSocialButtonMessages, socialButtonVariants, socialPlatformConfig` |
 | `parts` | `SocialButton` |

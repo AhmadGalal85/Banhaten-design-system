@@ -1307,6 +1307,13 @@
     ],
     "social-button": [
       {
+        "version": "unreleased",
+        "date": null,
+        "type": "Deprecated",
+        "text": "`SocialButton` (`SocialButton`, `arabicSocialButtonMessages`, `socialButtonVariants`, `socialPlatformConfig`) is deprecated and will be removed in 0.15.0, with its `--bh-social-*` and `--elevation-social-button*` tokens. Most design systems leave provider sign-in out, because Google, Apple and others publish their own button rules. It keeps working until then; its docs page has moved out of the Components list to the Internal group, and the Figma library no longer has a Social button component. Migration: use `Button` with the provider's own logo as a leading icon and the provider's wording, for example `<Button variant=\"secondary\"><GoogleLogo /> Continue with Google</Button>`, and follow that provider's brand rules. The Login demo no longer shows social sign-in buttons.",
+        "details": []
+      },
+      {
         "version": "0.12.0",
         "date": "2026-11-17",
         "type": "Changed",

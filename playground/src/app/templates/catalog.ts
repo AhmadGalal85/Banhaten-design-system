@@ -76,7 +76,7 @@ const authenticationTemplates = defineTemplates(
       secondaryValue: "Continue with Google",
       items: ["Email address", "Password", "Remember me"],
       action: "Open workspace",
-      components: ["Input", "Button", "Checkbox", "Social Button"],
+      components: ["Input", "Button", "Checkbox"],
       references: ["shadcn", "MUI", "Carbon"],
     },
     {

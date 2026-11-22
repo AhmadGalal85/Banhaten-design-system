@@ -1038,7 +1038,8 @@ export const staticPageDefinitions = [
   },
   {
     aliases: ["social", "socialbutton"],
-    group: "Components",
+    // Deprecated in 0.14.0 (use Button with the provider's logo), removal planned for 0.15.0.
+    group: "Internal",
     href: "#social-button",
     icon: BlocksIcon,
     id: "social-button",

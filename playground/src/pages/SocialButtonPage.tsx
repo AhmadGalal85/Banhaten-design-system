@@ -50,7 +50,7 @@ export function SocialButtonPage({
     <ComponentDocPage
       componentId="social-button"
       title="Social Button"
-      description="A sign-in button for Google, Apple, Facebook, LinkedIn and WhatsApp."
+      description="Deprecated: use Button with the provider's logo instead. Social Button will be removed in 0.15.0."
       tokens={tokens}
       base={{
         children: <SocialButton data-audit-social-button platform="google" />,

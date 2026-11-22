@@ -3,13 +3,8 @@ import * as React from "react"
 import { Button } from "@/components/ui/button"
 import { CardSurface } from "@/components/ui/card"
 import { Checkbox } from "@/components/ui/checkbox"
-import { Divider } from "@/components/ui/divider"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import {
-  arabicSocialButtonMessages,
-  SocialButton,
-} from "@/components/ui/social-button"
 
 import type { DemoDirection } from "../types"
 
@@ -18,7 +13,6 @@ const copy = {
     emailLabel: "Work email",
     forgot: "Forgot password?",
     hide: "Hide",
-    or: "or",
     passwordLabel: "Password",
     remember: "Remember me for 30 days",
     show: "Show",
@@ -30,7 +24,6 @@ const copy = {
     emailLabel: "البريد الإلكتروني للعمل",
     forgot: "نسيت كلمة المرور؟",
     hide: "إخفاء",
-    or: "أو",
     passwordLabel: "كلمة المرور",
     remember: "تذكرني لمدة 30 يوماً",
     show: "إظهار",
@@ -44,8 +37,6 @@ export function Demo({ direction }: { direction: DemoDirection }) {
   const text = copy[direction]
   const rememberId = React.useId()
   const [showPassword, setShowPassword] = React.useState(false)
-  const socialMessages =
-    direction === "rtl" ? arabicSocialButtonMessages : undefined
 
   return (
     <CardSurface
@@ -99,27 +90,6 @@ export function Demo({ direction }: { direction: DemoDirection }) {
         <Button className="w-full" type="submit">
           {text.signIn}
         </Button>
-
-        <div className="flex items-center gap-[var(--bh-space-xl-12)] text-sm text-muted-foreground">
-          <Divider className="w-auto flex-1" decorative />
-          <span>{text.or}</span>
-          <Divider className="w-auto flex-1" decorative />
-        </div>
-
-        <div className="grid gap-[var(--bh-space-md-8)]">
-          <SocialButton
-            className="w-full"
-            messages={socialMessages}
-            platform="google"
-            variant="outline"
-          />
-          <SocialButton
-            className="w-full"
-            messages={socialMessages}
-            platform="apple"
-            variant="outline"
-          />
-        </div>
       </form>
     </CardSurface>
   )
