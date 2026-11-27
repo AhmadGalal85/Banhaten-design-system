@@ -1,0 +1,54 @@
+# Claude Code works on issues sent from Muneer ("Send to Claude Code") and on @claude comments.
+# Runs on Ahmad's Mac (self-hosted runner), so it doesn't use GitHub-hosted minutes.
+name: Claude Code
+
+on:
+  issues:
+    types: [opened]
+  issue_comment:
+    types: [created]
+  pull_request_review_comment:
+    types: [created]
+  pull_request_review:
+    types: [submitted]
+
+concurrency:
+  group: claude-${{ github.event.issue.number || github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  claude:
+    # Only the repo owner can start Claude.
+    if: >-
+      github.actor == github.repository_owner && (
+        (github.event_name == 'issues' && contains(github.event.issue.body, '@claude')) ||
+        (github.event_name == 'issue_comment' && contains(github.event.comment.body, '@claude')) ||
+        (github.event_name == 'pull_request_review_comment' && contains(github.event.comment.body, '@claude')) ||
+        (github.event_name == 'pull_request_review' && contains(github.event.review.body, '@claude'))
+      )
+    runs-on: [self-hosted, macOS, banhaten]
+    timeout-minutes: 60
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Install dependencies
+        run: npm ci && npm --prefix playground ci --include=dev --include=optional
+
+      - uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+          additional_permissions: |
+            actions: read
+          claude_args: |
+            --allowedTools "Bash(npm run contracts:check),Bash(npm run cli:test),Bash(npm run tokens:check),Bash(npm run registry:check),Bash(npm run docs:check),Bash(npm run package:check),Bash(npm run playground:build),Bash(npm run playground:test),Bash(gh pr create:*),Bash(gh pr view:*),Bash(gh pr list:*),Bash(gh issue view:*)"
+            --append-system-prompt "This is Banhaten, Ahmad's design system (speech-to-text may call it 'Manhattan'). Make the change the issue asks for, run the relevant npm checks (contracts, tokens, registry, docs, playground build) and fix failures, then commit, push and open a pull request with gh pr create whose body says 'Closes #<issue number>'. Say in your comment what changed and link the PR."
