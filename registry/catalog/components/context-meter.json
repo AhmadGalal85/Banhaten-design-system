@@ -1,0 +1,131 @@
+{
+  "description": "A small ring that shows how full the chat context is, turning warning from 70% and danger from 90%, with a tooltip that states the number and an optional percentage; it becomes a button when clicked.",
+  "lifecycle": "beta",
+  "since": "unreleased",
+  "figma": {
+    "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=6780-106383",
+    "components": [
+      {
+        "name": "Context meter",
+        "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=7909-6486"
+      }
+    ]
+  },
+  "dependencies": {},
+  "registryDependencies": [
+    "tooltip"
+  ],
+  "parts": [
+    "ContextMeter"
+  ],
+  "supportedExports": [
+    {
+      "source": "components/context-meter.tsx",
+      "values": [
+        "ContextMeter"
+      ]
+    }
+  ],
+  "props": {
+    "value": {
+      "type": "number",
+      "default": null,
+      "description": "Share of the context in use, from 0 to 100."
+    },
+    "showValue": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows the percentage next to the ring."
+    },
+    "tooltip": {
+      "type": "React.ReactNode",
+      "default": "the accessible name, unless showValue is set",
+      "description": "Text shown on hover and focus; true always shows the name, false turns it off."
+    },
+    "warningAt": {
+      "type": "number",
+      "default": "70",
+      "description": "From this value the ring turns warning."
+    },
+    "dangerAt": {
+      "type": "number",
+      "default": "90",
+      "description": "From this value the ring turns danger."
+    },
+    "label": {
+      "type": "(percent: number) => string",
+      "default": "English",
+      "description": "Accessible name, built from the rounded percentage."
+    },
+    "onClick": {
+      "type": "React.MouseEventHandler<HTMLElement>",
+      "default": null,
+      "description": "Makes the meter a button, for example the trigger of a Popover holding a Context Window."
+    }
+  },
+  "states": [
+    "low",
+    "medium",
+    "high"
+  ],
+  "recommendedFor": [
+    "Showing how full a chat's context is, in the toolbar of Agent Input",
+    "Opening a Context Window with the breakdown"
+  ],
+  "avoidWhen": [
+    "Progress of a task or an upload; use Progress or Spinner",
+    "Plan limits that reset on a date; use Usage Card"
+  ],
+  "features": [
+    "meter semantics",
+    "tooltip",
+    "button when clicked",
+    "RTL"
+  ],
+  "rtl": {
+    "inheritsDirection": true,
+    "layout": "The ring fills in the reading direction and the percentage sits after it."
+  },
+  "files": [
+    {
+      "source": "components/context-meter.css",
+      "target": "{{ui}}/context-meter.css"
+    },
+    {
+      "source": "components/context-meter.tsx",
+      "target": "{{ui}}/context-meter.tsx"
+    }
+  ],
+  "examples": [
+    "examples/context-meter-demo.tsx"
+  ],
+  "tokens": [
+    "--bh-border-brand-strong",
+    "--bh-border-default",
+    "--bh-border-width-default",
+    "--bh-button-sm-height",
+    "--bh-content-brand-default",
+    "--bh-content-danger-default",
+    "--bh-content-disabled",
+    "--bh-content-subtle",
+    "--bh-content-warning-default",
+    "--bh-duration-default",
+    "--bh-duration-fast",
+    "--bh-duration-slow",
+    "--bh-easing-standard",
+    "--bh-font-family",
+    "--bh-interactive-ghost-hover",
+    "--bh-interactive-ghost-pressed",
+    "--bh-radius-lg-8",
+    "--bh-space-3xl-16",
+    "--bh-space-md-8",
+    "--bh-space-sm-6",
+    "--bh-space-xxs-2",
+    "--bh-space-xxxs-1",
+    "--bh-text-body-xs-medium-font-size",
+    "--bh-text-body-xs-medium-font-weight",
+    "--bh-text-body-xs-medium-letter-spacing",
+    "--bh-text-body-xs-medium-line-height",
+    "--elevation-button-focus"
+  ]
+}

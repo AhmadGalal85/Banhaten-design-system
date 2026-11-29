@@ -1,32 +1,30 @@
 [data-slot="task-list"] {
-  --task-list-check: var(--bh-content-success-default);
   --task-list-icon-size: var(--bh-task-list-icon-size);
   --task-list-muted: var(--bh-content-subtle);
-  --task-list-row-gap: calc(var(--bh-space-md-8) + var(--bh-space-xxxs-1));
-  --task-list-small-icon-size: calc(
-    var(--task-list-icon-size) - 3 * var(--bh-space-xxxs-1)
-  );
   --task-list-strong: var(--bh-content-default);
 
   color: var(--task-list-strong);
   font-family: var(--bh-font-family);
-  font-size: var(--bh-text-body-xs-regular-font-size);
-  font-weight: var(--bh-text-body-xs-regular-font-weight);
-  letter-spacing: var(--bh-text-body-xs-regular-letter-spacing);
-  line-height: var(--bh-text-body-xs-regular-line-height);
+  font-size: var(--bh-text-body-sm-regular-font-size);
+  font-weight: var(--bh-text-body-sm-regular-font-weight);
+  letter-spacing: var(--bh-text-body-sm-regular-letter-spacing);
+  line-height: var(--bh-text-body-sm-regular-line-height);
 }
 
 [data-slot="task-list"][data-surface="card"] {
   background-color: var(--bh-bg-raised);
   border-radius: var(--bh-radius-2xl-12);
-  box-shadow: var(--elevation-02);
-  padding: var(--bh-space-sm-6) var(--bh-space-xl-12) var(--bh-space-xl-12);
+  /* 1px outer ring as an outline (snapped to whole device pixels), not the ring inside --elevation-02. */
+  box-shadow: var(--elevation-02-shadow);
+  outline: var(--bh-border-width-default) solid var(--elevation-02-ring);
+  outline-offset: 0;
+  padding: var(--bh-space-3xl-16);
 }
 
 [data-slot="task-list"][data-surface="well"] {
   background-color: var(--bh-bg-subtle);
-  border-radius: var(--bh-radius-lg-8);
-  padding: var(--bh-space-md-8) var(--bh-space-xl-12) var(--bh-space-lg-10);
+  border-radius: var(--bh-radius-2xl-12);
+  padding: var(--bh-space-3xl-16);
 }
 
 [data-slot="task-list-header"] {
@@ -41,7 +39,7 @@
   inline-size: 100%;
   letter-spacing: inherit;
   margin: 0;
-  min-block-size: calc(var(--bh-space-4xl-20) + var(--bh-space-xxs-2));
+  min-block-size: var(--bh-space-5xl-24);
   outline: none;
   padding: 0;
   text-align: start;
@@ -52,10 +50,13 @@ button[data-slot="task-list-header"] {
 }
 
 button[data-slot="task-list-header"]:focus-visible {
-  box-shadow: var(--elevation-component-focus-outline);
+  box-shadow: var(--elevation-component-focus-outline-halo);
+  outline: var(--bh-border-width-default) solid var(--bh-border-focus);
+  outline-offset: 0;
 }
 
-/* Header glyphs stack in one slot and crossfade between list, pie, and check. */
+/* The list glyph and the chevron share one slot. A toggle header swaps the
+   glyph for the chevron on hover and focus. */
 [data-slot="task-list-header-icon"] {
   block-size: var(--task-list-icon-size);
   color: var(--task-list-muted);
@@ -64,49 +65,26 @@ button[data-slot="task-list-header"]:focus-visible {
   position: relative;
 }
 
-[data-slot="task-list-header-icon"] > * {
-  block-size: var(--task-list-small-icon-size);
-  inline-size: var(--task-list-small-icon-size);
+[data-slot="task-list-header-icon"] > svg {
+  block-size: 100%;
+  inline-size: 100%;
   inset: 0;
-  margin: auto;
-  opacity: var(--bh-opacity-0);
   position: absolute;
-  transition: opacity var(--bh-duration-fast) var(--bh-easing-standard);
-}
-
-/* The ring and the check match the row icons below; only the list glyph and
-   the chevron sit smaller. */
-[data-slot="task-list-header-icon"] > [data-icon="progress"],
-[data-slot="task-list-header-icon"] > [data-icon="done"] {
-  block-size: var(--task-list-icon-size);
-  inline-size: var(--task-list-icon-size);
-}
-
-[data-slot="task-list-header-icon"] > [data-icon="done"] {
-  color: var(--task-list-check);
-}
-
-[data-slot="task-list-header-icon"][data-state="idle"] > [data-icon="list"],
-[data-slot="task-list-header-icon"][data-state="running"]
-  > [data-icon="progress"],
-[data-slot="task-list-header-icon"][data-state="done"] > [data-icon="done"] {
-  opacity: var(--bh-opacity-100);
-}
-
-[data-slot="task-list-header-icon"] > [data-icon="chevron"] {
   transition: opacity var(--bh-duration-fast) var(--bh-easing-standard),
     transform var(--bh-duration-default) var(--bh-easing-standard);
 }
 
-button[data-slot="task-list-header"]:hover
-  [data-slot="task-list-header-icon"]
-  > :not([data-icon="chevron"]) {
+[data-slot="task-list-header-icon"] > [data-icon="chevron"] {
   opacity: var(--bh-opacity-0);
 }
 
-button[data-slot="task-list-header"]:hover
-  [data-slot="task-list-header-icon"]
-  > [data-icon="chevron"] {
+button[data-slot="task-list-header"]:hover [data-icon="list"],
+button[data-slot="task-list-header"]:focus-visible [data-icon="list"] {
+  opacity: var(--bh-opacity-0);
+}
+
+button[data-slot="task-list-header"]:hover [data-icon="chevron"],
+button[data-slot="task-list-header"]:focus-visible [data-icon="chevron"] {
   opacity: var(--bh-opacity-100);
 }
 
@@ -118,49 +96,20 @@ button[data-slot="task-list-header"]:hover
   transform: rotate(90deg);
 }
 
-/* Determinate pie: done / total, animated through a registered property. */
-@property --task-list-progress {
-  syntax: "<percentage>";
-  inherits: true;
-  initial-value: 0%;
-}
-
-[data-slot="task-list-progress"] {
-  --task-list-progress: 0%;
-
-  border-radius: var(--bh-radius-full);
-  color: var(--task-list-strong);
-  transition: opacity var(--bh-duration-fast) var(--bh-easing-standard),
-    --task-list-progress var(--bh-duration-slow) var(--bh-easing-standard);
-}
-
-[data-slot="task-list-progress"]::after {
-  background: conic-gradient(currentColor var(--task-list-progress), transparent 0);
-  border-radius: var(--bh-radius-full);
-  content: "";
-  /* Leaves a clear gap inside the dashed ring. */
-  inset: var(--bh-space-xs-4);
-  position: absolute;
-}
-
-[data-slot="task-list-progress-ring"] {
-  block-size: 100%;
-  color: var(--task-list-muted);
-  inline-size: 100%;
-  inset: 0;
-  overflow: visible;
-  position: absolute;
-}
-
 [data-slot="task-list-title"] {
-  font-weight: var(--bh-text-body-xs-medium-font-weight);
+  font-weight: var(--bh-text-body-sm-semibold-font-weight);
   min-inline-size: 0;
 }
 
 [data-slot="task-list-count"] {
-  color: var(--task-list-muted);
+  display: inline-flex;
+  flex: none;
   font-variant-numeric: tabular-nums;
   margin-inline-start: auto;
+}
+
+[data-slot="task-list-progress"] {
+  margin-block-start: var(--bh-space-xl-12);
 }
 
 /* The toggle's fold and the preview's fold are both Collapsible panels; this
@@ -170,17 +119,17 @@ button[data-slot="task-list-header"]:hover
   --collapsible-panel-easing: var(--bh-easing-standard);
 }
 
+/* Rows touch: each is one control height, so a list reads as one block. */
 [data-slot="task-list-items"] {
   display: flex;
   flex-direction: column;
-  gap: var(--bh-space-md-8);
   list-style: none;
   margin: 0;
-  padding: var(--bh-space-lg-10) 0 0;
+  padding: var(--bh-space-xl-12) 0 0;
 }
 
 [data-slot="task-list-items"][data-rest="true"] {
-  padding-block-start: var(--bh-space-md-8);
+  padding-block-start: 0;
 }
 
 /* Rows that open a composed list, with no header above them, start flush. */
@@ -198,14 +147,15 @@ button[data-slot="task-list-header"]:hover
   animation-delay: calc(var(--task-list-index, 0) * var(--bh-task-list-stagger));
   color: var(--task-list-muted);
   display: flex;
-  gap: var(--task-list-row-gap);
+  gap: var(--bh-space-lg-10);
+  min-block-size: var(--bh-space-6xl-32);
+  padding-block: var(--bh-space-sm-6);
 }
 
 [data-slot="task-list-item-icon"] {
   block-size: var(--task-list-icon-size);
   flex: none;
   inline-size: var(--task-list-icon-size);
-  margin-block-start: var(--bh-space-xxxs-1);
   position: relative;
 }
 
@@ -221,49 +171,55 @@ button[data-slot="task-list-header"]:hover
 
 [data-slot="task-list-item"][data-status="pending"] [data-icon="pending"],
 [data-slot="task-list-item"][data-status="active"] [data-icon="active"],
-[data-slot="task-list-item"][data-status="done"] [data-icon="done"] {
+[data-slot="task-list-item"][data-status="done"] [data-icon="done"],
+[data-slot="task-list-item"][data-status="failed"] [data-icon="failed"],
+[data-slot="task-list-item"][data-status="skipped"] [data-icon="skipped"] {
   opacity: var(--bh-opacity-100);
 }
 
-[data-slot="task-list-item"] [data-icon="active"] {
-  color: var(--task-list-strong);
+[data-slot="task-list-item-icon"] > [data-icon="active"] {
+  color: var(--bh-content-brand-default);
 }
 
-[dir="rtl"] [data-slot="task-list-item"] [data-icon="active"] {
-  transform: scaleX(-1);
+[data-slot="task-list-item-icon"] > [data-icon="done"] {
+  color: var(--bh-content-success-default);
 }
 
+[data-slot="task-list-item-icon"] > [data-icon="failed"] {
+  color: var(--bh-content-danger-default);
+}
+
+/* Only the row being worked on, or the one that needs attention, takes the
+   strong color. Weight never changes, so a status change cannot reflow text. */
 [data-slot="task-list-label"] {
-  min-inline-size: 0;
-  position: relative;
-}
-
-[data-slot="task-list-label-text"] {
   color: var(--task-list-muted);
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   transition: color var(--bh-duration-slow) var(--bh-easing-standard);
 }
 
-/* The active row crossfades its muted label into a shimmering strong one.
-   The base label stays opaque underneath so its contrast remains measurable;
-   the shine paints the same glyphs on top. */
-[data-slot="task-list-label-shine"] {
-  inset: 0;
-  opacity: var(--bh-opacity-0);
-  pointer-events: none;
-  position: absolute;
-  transition: opacity var(--bh-duration-slow) var(--bh-easing-standard);
-}
-
-[data-slot="task-list-item"][data-status="active"] [data-slot="task-list-label-text"] {
+[data-slot="task-list-item"][data-status="active"] [data-slot="task-list-label"],
+[data-slot="task-list-item"][data-status="failed"] [data-slot="task-list-label"] {
   color: var(--task-list-strong);
 }
 
-[data-slot="task-list-item"][data-status="active"] [data-slot="task-list-label-shine"] {
-  opacity: var(--bh-opacity-100);
+[data-slot="task-list-item-meta"] {
+  color: var(--task-list-muted);
+  flex: none;
+  font-size: var(--bh-text-body-2xs-regular-font-size);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--bh-text-body-2xs-regular-font-weight);
+  /* Shares the label's line height so both sit on one line. */
+  line-height: var(--bh-text-body-sm-regular-line-height);
+  white-space: nowrap;
 }
 
-[data-slot="task-list-item"][data-status="done"] [data-slot="task-list-label-text"] {
-  text-decoration: line-through;
+/* The retry button is taller than a line of text; the negative margin keeps
+   a failed row the same height as the others. */
+[data-slot="task-list-item-retry"] {
+  flex: none;
+  margin-block: calc(-1 * var(--bh-space-xs-4));
 }
 
 [data-slot="task-list-more"] {
@@ -275,11 +231,12 @@ button[data-slot="task-list-header"]:hover
   cursor: pointer;
   display: flex;
   font: inherit;
-  gap: var(--task-list-row-gap);
+  gap: var(--bh-space-lg-10);
   letter-spacing: inherit;
-  margin: var(--bh-space-md-8) 0 0;
+  margin: 0;
+  min-block-size: var(--bh-space-6xl-32);
   outline: none;
-  padding: 0;
+  padding: var(--bh-space-sm-6) 0;
   text-align: start;
   transition: color var(--bh-duration-fast) var(--bh-easing-standard);
 }
@@ -289,7 +246,9 @@ button[data-slot="task-list-header"]:hover
 }
 
 [data-slot="task-list-more"]:focus-visible {
-  box-shadow: var(--elevation-component-focus-outline);
+  box-shadow: var(--elevation-component-focus-outline-halo);
+  outline: var(--bh-border-width-default) solid var(--bh-border-focus);
+  outline-offset: 0;
 }
 
 [data-slot="task-list-more-icon"] {
@@ -299,7 +258,13 @@ button[data-slot="task-list-header"]:hover
   flex: none;
   inline-size: var(--task-list-icon-size);
   justify-content: center;
-  margin-block-start: var(--bh-space-xxxs-1);
+  /* One content step lighter than the text beside it: muted at rest, subtle when the row darkens on hover. */
+  color: var(--bh-content-muted);
+  transition: color var(--bh-duration-fast) var(--bh-easing-standard);
+}
+
+[data-slot="task-list-more"]:hover [data-slot="task-list-more-icon"] {
+  color: var(--bh-content-subtle);
 }
 
 [data-slot="task-list-more-icon"] > svg {

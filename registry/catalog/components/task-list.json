@@ -1,5 +1,5 @@
 {
-  "description": "Collapsible agent progress tracker with pending, active, and done rows, a header icon that moves from list to pie to check, and rolling counters, plus parts that compose static and folded lists.",
+  "description": "Collapsible agent progress tracker with a counter badge, a progress bar, and rows that move between pending, active, done, failed, and skipped, plus parts that compose static and folded lists.",
   "lifecycle": "stable",
   "since": "0.5.0",
   "figma": {
@@ -12,12 +12,15 @@
     ]
   },
   "dependencies": {
-    "lucide-react": "^1.17.0",
+    "@nine-thirty-five/material-symbols-react": "^2.7.0",
     "@radix-ui/react-collapsible": "^1.1.15"
   },
   "registryDependencies": [
+    "badge",
+    "button",
+    "progress",
     "rolling-count",
-    "shimmer-text"
+    "spinner"
   ],
   "parts": [
     "TaskList",
@@ -42,7 +45,7 @@
     "items": {
       "type": "readonly TaskListItem[]",
       "default": null,
-      "description": "Rows with id, label, and pending, active, or done status."
+      "description": "Rows with id, label, an optional meta shown at the end (such as how long the task took), and a pending, active, done, failed, or skipped status."
     },
     "surface": {
       "type": "\"card\" | \"well\" | \"plain\"",
@@ -52,18 +55,26 @@
     "labels": {
       "type": "Partial<TaskListLabels>",
       "default": "English",
-      "description": "Localized counter copy, read after the title in the toggle's name."
+      "description": "Localized copy: count for the toggle's name, progress for the badge, and retry for the button on failed rows."
     },
     "visibleCount": {
       "type": "number",
       "default": "3",
       "description": "TaskListPreview: rows shown before the rest fold behind a more control."
+    },
+    "onRetry": {
+      "type": "(item: TaskListItem) => void",
+      "default": null,
+      "description": "Shows a retry button on failed rows and receives the row it belongs to.",
+      "since": "unreleased"
     }
   },
   "states": [
     "pending",
     "active",
-    "done"
+    "done",
+    "failed",
+    "skipped"
   ],
   "variants": [
     "card",
@@ -83,12 +94,13 @@
     "uncontrolled state",
     "composable parts",
     "preview fold",
+    "retry",
     "reduced motion",
     "RTL"
   ],
   "rtl": {
     "inheritsDirection": true,
-    "layout": "Rows, counters, and the collapse chevron use logical placement; the active arrow icon mirrors."
+    "layout": "Rows, the counter badge, row meta, and the collapse chevron use logical placement; the progress bar fills from the reading start."
   },
   "files": [
     {
@@ -106,39 +118,45 @@
   "tokens": [
     "--bh-bg-raised",
     "--bh-bg-subtle",
+    "--bh-border-focus",
+    "--bh-border-width-default",
+    "--bh-content-brand-default",
+    "--bh-content-danger-default",
     "--bh-content-default",
+    "--bh-content-muted",
     "--bh-content-subtle",
     "--bh-content-success-default",
     "--bh-duration-default",
     "--bh-duration-fast",
     "--bh-duration-moderate",
     "--bh-duration-slow",
+    "--bh-easing-emphasized",
     "--bh-easing-standard",
     "--bh-font-family",
-    "--bh-icon-stroke-180",
-    "--bh-icon-stroke-200",
     "--bh-opacity-0",
     "--bh-opacity-100",
     "--bh-radius-2xl-12",
-    "--bh-radius-full",
-    "--bh-radius-lg-8",
     "--bh-radius-sm-4",
-    "--bh-space-4xl-20",
+    "--bh-space-3xl-16",
+    "--bh-space-5xl-24",
+    "--bh-space-6xl-32",
     "--bh-space-lg-10",
     "--bh-space-md-8",
     "--bh-space-sm-6",
     "--bh-space-xl-12",
     "--bh-space-xs-4",
-    "--bh-space-xxs-2",
-    "--bh-space-xxxs-1",
     "--bh-task-list-icon-size",
     "--bh-task-list-stagger",
-    "--bh-text-body-xs-medium-font-weight",
-    "--bh-text-body-xs-regular-font-size",
-    "--bh-text-body-xs-regular-font-weight",
-    "--bh-text-body-xs-regular-letter-spacing",
-    "--bh-text-body-xs-regular-line-height",
+    "--bh-text-body-2xs-regular-font-size",
+    "--bh-text-body-2xs-regular-font-weight",
+    "--bh-text-body-sm-regular-font-size",
+    "--bh-text-body-sm-regular-font-weight",
+    "--bh-text-body-sm-regular-letter-spacing",
+    "--bh-text-body-sm-regular-line-height",
+    "--bh-text-body-sm-semibold-font-weight",
     "--elevation-02",
-    "--elevation-component-focus-outline"
+    "--elevation-02-ring",
+    "--elevation-02-shadow",
+    "--elevation-component-focus-outline-halo"
   ]
 }

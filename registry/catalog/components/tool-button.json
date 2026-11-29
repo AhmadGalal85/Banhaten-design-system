@@ -1,0 +1,121 @@
+{
+  "description": "Compact text button for a dense toolbar, such as the one inside Agent Input: the height of a small Button with tighter side padding, usable as an action, a toggle, or a menu trigger.",
+  "lifecycle": "beta",
+  "since": "unreleased",
+  "figma": {
+    "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=6780-106383",
+    "components": [
+      {
+        "name": "Tool button",
+        "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=7900-6475"
+      }
+    ]
+  },
+  "dependencies": {
+    "@nine-thirty-five/material-symbols-react": "^2.7.0"
+  },
+  "parts": [
+    "ToolButton"
+  ],
+  "supportedExports": [
+    {
+      "source": "components/tool-button.tsx",
+      "values": [
+        "ToolButton"
+      ]
+    }
+  ],
+  "props": {
+    "icon": {
+      "type": "React.ReactNode",
+      "default": null,
+      "description": "Leading icon, drawn one content step lighter than the label."
+    },
+    "chevron": {
+      "type": "boolean",
+      "default": false,
+      "description": "Adds a trailing chevron, for a button that opens a menu."
+    },
+    "pressed": {
+      "type": "boolean",
+      "default": null,
+      "description": "Makes the button a toggle and sets its state; an on toggle takes a brand tint."
+    },
+    "onPressedChange": {
+      "type": "(pressed: boolean) => void",
+      "default": null,
+      "description": "Called with the next state when a toggle is clicked."
+    },
+    "iconOnly": {
+      "type": "boolean",
+      "default": false,
+      "description": "Hides the label visually and keeps it as the accessible name."
+    }
+  },
+  "states": [
+    "default",
+    "hover",
+    "pressed",
+    "on",
+    "disabled"
+  ],
+  "recommendedFor": [
+    "Text actions inside a dense toolbar, such as Tools, Search, or the model name in Agent Input",
+    "A toggle that must show clearly whether it is on"
+  ],
+  "avoidWhen": [
+    "Actions in a form or a dialog; use Button",
+    "Page toolbars with filters and search; use Toolbar and its ToolbarButton"
+  ],
+  "features": [
+    "toggle",
+    "menu trigger",
+    "icon only",
+    "RTL"
+  ],
+  "rtl": {
+    "inheritsDirection": true,
+    "layout": "The icon, label, and chevron follow the reading direction through logical padding."
+  },
+  "files": [
+    {
+      "source": "components/tool-button.css",
+      "target": "{{ui}}/tool-button.css"
+    },
+    {
+      "source": "components/tool-button.tsx",
+      "target": "{{ui}}/tool-button.tsx"
+    }
+  ],
+  "examples": [
+    "examples/tool-button-demo.tsx"
+  ],
+  "tokens": [
+    "--bh-bg-brand-subtle",
+    "--bh-border-brand-strong",
+    "--bh-border-width-default",
+    "--bh-button-sm-height",
+    "--bh-content-brand-default",
+    "--bh-content-default",
+    "--bh-content-disabled",
+    "--bh-content-subtle",
+    "--bh-duration-fast",
+    "--bh-easing-standard",
+    "--bh-font-family",
+    "--bh-interactive-ghost-default",
+    "--bh-interactive-ghost-disabled",
+    "--bh-interactive-ghost-hover",
+    "--bh-interactive-ghost-pressed",
+    "--bh-radius-lg-8",
+    "--bh-space-4xl-20",
+    "--bh-space-md-8",
+    "--bh-space-sm-6",
+    "--bh-space-xs-4",
+    "--bh-space-xxs-2",
+    "--bh-text-button-font-weight",
+    "--bh-text-button-sm-font-size",
+    "--bh-text-button-sm-letter-spacing",
+    "--bh-text-button-sm-line-height",
+    "--elevation-button-focus"
+  ]
+}

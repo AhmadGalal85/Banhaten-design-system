@@ -39,7 +39,9 @@ a[data-slot="citation-mark"]:hover {
 }
 
 a[data-slot="citation-mark"]:focus-visible {
-  box-shadow: var(--elevation-component-focus-outline);
+  box-shadow: var(--elevation-component-focus-outline-halo);
+  outline: var(--bh-border-width-default) solid var(--bh-border-focus);
+  outline-offset: 0;
 }
 
 [data-slot="citation-list"] {
@@ -66,7 +68,9 @@ a[data-slot="citation-mark"]:focus-visible {
 }
 
 [data-slot="citation-item"]:focus-visible {
-  box-shadow: var(--elevation-component-focus-outline);
+  box-shadow: var(--elevation-component-focus-outline-halo);
+  outline: var(--bh-border-width-default) solid var(--bh-border-focus);
+  outline-offset: 0;
 }
 
 [data-slot="citation-item"] [data-slot="citation-mark"] {

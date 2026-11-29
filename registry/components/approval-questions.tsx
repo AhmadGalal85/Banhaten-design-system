@@ -2,10 +2,10 @@
 
 import * as React from "react"
 import {
-  ChevronDownIcon,
-  ChevronUpIcon,
-  MessageCircleQuestionIcon,
-} from "lucide-react"
+  ContactSupport as ContactSupportIcon,
+  KeyboardArrowDown as KeyboardArrowDownIcon,
+  KeyboardArrowUp as KeyboardArrowUpIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { Button } from "@/components/ui/button"
 import { Shortcut } from "@/components/ui/kbd"
@@ -177,7 +177,7 @@ function QuestionStepNav({ labels, onStep, step, total }: QuestionStepNavProps) 
         size="icon-sm"
         variant="ghost"
       >
-        <ChevronUpIcon />
+        <KeyboardArrowUpIcon />
       </Button>
       <span aria-live="polite" data-slot="approval-card-step">
         <RollingCount value={`${step + 1} / ${total}`} />
@@ -189,7 +189,7 @@ function QuestionStepNav({ labels, onStep, step, total }: QuestionStepNavProps) 
         size="icon-sm"
         variant="ghost"
       >
-        <ChevronDownIcon />
+        <KeyboardArrowDownIcon />
       </Button>
     </div>
   )
@@ -475,7 +475,7 @@ const ApprovalQuestions = React.forwardRef<HTMLDivElement, ApprovalQuestionsProp
             total={questions.length}
           />
         }
-        icon={<MessageCircleQuestionIcon />}
+        icon={<ContactSupportIcon />}
         onApprove={() => approve(answers)}
         onKeyDown={(event) => {
           onKeyDown?.(event)

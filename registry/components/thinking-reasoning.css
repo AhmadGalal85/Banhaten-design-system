@@ -41,7 +41,9 @@
 }
 
 [data-slot="thinking-reasoning-trigger"]:focus-visible {
-  box-shadow: var(--elevation-component-focus-outline);
+  box-shadow: var(--elevation-component-focus-outline-halo);
+  outline: var(--bh-border-width-default) solid var(--bh-border-focus);
+  outline-offset: 0;
 }
 
 [data-slot="thinking-reasoning-label"] {
@@ -129,7 +131,9 @@
 }
 
 [data-slot="thinking-reasoning-viewport"][data-scrollable="true"]:focus-visible {
-  box-shadow: var(--elevation-component-focus-stroke);
+  box-shadow: var(--elevation-component-focus-ring);
+  outline: var(--bh-border-width-default) solid var(--bh-border-focus);
+  outline-offset: calc(var(--bh-border-width-default) * -1);
 }
 
 [data-slot="thinking-reasoning-stream"] {

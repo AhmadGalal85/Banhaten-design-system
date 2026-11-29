@@ -2,31 +2,29 @@
 
 import * as React from "react"
 import {
-  BookOpenIcon,
-  CheckIcon,
-  ImageIcon,
-  PaperclipIcon,
-  PlusIcon,
-  SlashIcon,
-} from "lucide-react"
+  Add as AddIcon,
+  AttachFile as AttachFileIcon,
+  Check as CheckIcon,
+  Close as CloseIcon,
+  Image as ImageIcon,
+  PenSizeTwo as PenSizeTwoIcon,
+  Tune as TuneIcon,
+  UploadFile as UploadFileIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
+import { Error as ErrorFilledIcon } from "@nine-thirty-five/material-symbols-react/rounded/filled"
 
 import { Button } from "@/components/ui/button"
 import {
   Menu,
   MenuContent,
   MenuItem,
-  MenuItemDescription,
   MenuItemIcon,
-  MenuItemText,
-  MenuItemTitle,
   MenuLabel,
-  MenuSeparator,
-  MenuSub,
-  MenuSubContent,
-  MenuSubTrigger,
   MenuTrigger,
 } from "@/components/ui/menu"
+import { Spinner } from "@/components/ui/spinner"
 import { Tag } from "@/components/ui/tag"
+import { ToolButton } from "@/components/ui/tool-button"
 import { useListboxNavigation } from "@/hooks/use-listbox-navigation"
 import { useMotionEnd, waitForMotion } from "@/hooks/use-motion-end"
 import { useReducedMotion } from "@/hooks/use-reduced-motion"
@@ -36,10 +34,11 @@ import {
   matchSkills,
   settleLeavingChip,
   withLeavingChips,
+  type AgentInputAttachment,
   type AgentInputLabels,
-  type AgentInputModel,
   type AgentInputPhase,
   type AgentInputSkill,
+  type AgentInputVoice,
   type AttachmentKind,
   type Chip,
   type ChipEntry,
@@ -58,19 +57,33 @@ function ChipSlot({
   children,
   exiting,
   onExited,
+  status,
 }: {
   children: React.ReactNode
   exiting: boolean
   onExited: () => void
+  status?: AgentInputAttachment["status"]
 }) {
   const ref = React.useRef<HTMLSpanElement>(null)
   useMotionEnd(ref, exiting, onExited)
 
   return (
-    <span data-exit={exiting ? "true" : "false"} data-slot="agent-input-chip" ref={ref}>
+    <span
+      data-exit={exiting ? "true" : "false"}
+      data-slot="agent-input-chip"
+      data-status={status}
+      ref={ref}
+    >
       {children}
     </span>
   )
+}
+
+/** A spinner while the file uploads, a danger mark if it failed, else its kind. */
+function attachmentIcon(attachment: AgentInputAttachment) {
+  if (attachment.status === "uploading") return <Spinner />
+  if (attachment.status === "failed") return <ErrorFilledIcon />
+  return attachment.kind === "image" ? <ImageIcon /> : <AttachFileIcon />
 }
 
 /**
@@ -119,12 +132,17 @@ function ChipRow({ chips, disabled, labels, onExited, onRemove, skillName }: Chi
   return (
     <div data-slot="agent-input-chips">
       {chips.map(({ chip, exiting }) => (
-        <ChipSlot exiting={exiting} key={chip.key} onExited={() => onExited(chip.key)}>
+        <ChipSlot
+          exiting={exiting}
+          key={chip.key}
+          onExited={() => onExited(chip.key)}
+          status={chip.kind === "attachment" ? chip.attachment.status : undefined}
+        >
           {chip.kind === "skill" ? (
             <Tag
               closeLabel={labels.removeSkill(skillName(chip.skillId))}
               disabled={disabled}
-              icon={<SlashIcon />}
+              icon={<PenSizeTwoIcon />}
               onClose={() => onRemove(chip.key)}
               showCloseButton
               size="xs"
@@ -137,13 +155,20 @@ function ChipRow({ chips, disabled, labels, onExited, onRemove, skillName }: Chi
             <Tag
               closeLabel={labels.removeAttachment(chip.attachment.name)}
               disabled={disabled}
-              icon={chip.attachment.kind === "image" ? <ImageIcon /> : <PaperclipIcon />}
+              icon={attachmentIcon(chip.attachment)}
               onClose={() => onRemove(chip.key)}
               showCloseButton
               size="xs"
               type="icon"
             >
               {chip.attachment.name}
+              {/* The icon alone would leave the state to sight. */}
+              {chip.attachment.status ? (
+                <span className="sr-only">
+                  {", "}
+                  {chip.attachment.status === "failed" ? labels.uploadFailed : labels.uploading}
+                </span>
+              ) : null}
             </Tag>
           )}
         </ChipSlot>
@@ -359,7 +384,7 @@ function usePromptEnhancement({
 
 /** Keeps the enhance pill mounted through its exit animation. */
 function useEnhancePill(visible: boolean, enhancing: boolean) {
-  const ref = React.useRef<HTMLButtonElement>(null)
+  const ref = React.useRef<HTMLSpanElement>(null)
   const [mounted, setMounted] = React.useState(false)
   const [exiting, setExiting] = React.useState(false)
 
@@ -418,27 +443,11 @@ function useFilePicker(onPick: (files: File[], picker: AttachmentKind) => void) 
 type AddMenuProps = {
   disabled: boolean
   labels: AgentInputLabels
-  model?: string
-  models: readonly AgentInputModel[]
-  onModelChange: (model: string) => void
   onPickFiles: (kind: AttachmentKind) => void
-  onToggleSkill: (skillId: string) => void
-  selectedSkills: readonly string[]
-  skills: readonly AgentInputSkill[]
 }
 
-/** Photos, files, skills, and the model, behind the plus button. */
-function AddMenu({
-  disabled,
-  labels,
-  model,
-  models,
-  onModelChange,
-  onPickFiles,
-  onToggleSkill,
-  selectedSkills,
-  skills,
-}: AddMenuProps) {
+/** Photos and files, behind the plus button. */
+function AddMenu({ disabled, labels, onPickFiles }: AddMenuProps) {
   const [open, setOpen] = React.useState(false)
 
   return (
@@ -450,9 +459,9 @@ function AddMenu({
           data-slot="agent-input-add"
           disabled={disabled}
           size="icon-sm"
-          variant="soft"
+          variant="ghost"
         >
-          <PlusIcon data-slot="agent-input-add-icon" />
+          <AddIcon data-slot="agent-input-add-icon" />
         </Button>
       </MenuTrigger>
       <MenuContent align="start" side="top">
@@ -464,89 +473,230 @@ function AddMenu({
         </MenuItem>
         <MenuItem onSelect={() => onPickFiles("file")}>
           <MenuItemIcon>
-            <PaperclipIcon />
+            <AttachFileIcon />
           </MenuItemIcon>
           {labels.addFiles}
         </MenuItem>
-        {skills.length > 0 ? (
-          <>
-            <MenuSeparator />
-            <MenuSub>
-              <MenuSubTrigger>
-                <MenuItemIcon>
-                  <BookOpenIcon />
-                </MenuItemIcon>
-                {labels.skills}
-              </MenuSubTrigger>
-              <MenuSubContent>
-                {skills.map((skill) => {
-                  const selected = selectedSkills.includes(skill.id)
-                  return (
-                    <MenuItem
-                      aria-checked={selected}
-                      key={skill.id}
-                      onSelect={() => onToggleSkill(skill.id)}
-                      role="menuitemcheckbox"
-                    >
-                      {skill.icon ? <MenuItemIcon>{skill.icon}</MenuItemIcon> : null}
-                      {skill.name}
-                      {selected ? (
-                        <MenuItemIcon position="trailing">
-                          <CheckIcon />
-                        </MenuItemIcon>
-                      ) : null}
-                    </MenuItem>
-                  )
-                })}
-              </MenuSubContent>
-            </MenuSub>
-          </>
-        ) : null}
-        {models.length > 0 ? (
-          <>
-            <MenuSeparator />
-            <MenuLabel label={labels.model} />
-            {models.map((item) => {
-              const selected = item.id === model
-              return (
-                <MenuItem
-                  aria-checked={selected}
-                  key={item.id}
-                  kind={item.description ? "multiline" : "default"}
-                  onSelect={() => onModelChange(item.id)}
-                  role="menuitemcheckbox"
-                >
-                  {item.icon ? <MenuItemIcon>{item.icon}</MenuItemIcon> : null}
-                  <MenuItemText>
-                    <MenuItemTitle>{item.name}</MenuItemTitle>
-                    {item.description ? (
-                      <MenuItemDescription>
-                        {item.meta ? `${item.description} · ${item.meta}` : item.description}
-                      </MenuItemDescription>
-                    ) : null}
-                  </MenuItemText>
-                  {selected ? (
-                    <MenuItemIcon position="trailing">
-                      <CheckIcon />
-                    </MenuItemIcon>
-                  ) : null}
-                </MenuItem>
-              )
-            })}
-          </>
-        ) : null}
       </MenuContent>
     </Menu>
+  )
+}
+
+/* ------------------------------------------------------------- Tools menu */
+
+type ToolsMenuProps = {
+  disabled: boolean
+  iconOnly: boolean
+  labels: AgentInputLabels
+  onToggleSkill: (skillId: string) => void
+  selectedSkills: readonly string[]
+  skills: readonly AgentInputSkill[]
+}
+
+/** The skills that are not pinned to the toolbar, as a menu of checkboxes. */
+function ToolsMenu({
+  disabled,
+  iconOnly,
+  labels,
+  onToggleSkill,
+  selectedSkills,
+  skills,
+}: ToolsMenuProps) {
+  if (skills.length === 0) return null
+
+  return (
+    <Menu>
+      <MenuTrigger asChild>
+        <ToolButton disabled={disabled} icon={<TuneIcon />} iconOnly={iconOnly}>
+          {labels.tools}
+        </ToolButton>
+      </MenuTrigger>
+      <MenuContent align="start" side="top">
+        <MenuLabel label={labels.skills} />
+        {skills.map((skill) => {
+          const selected = selectedSkills.includes(skill.id)
+          return (
+            <MenuItem
+              aria-checked={selected}
+              key={skill.id}
+              onSelect={() => onToggleSkill(skill.id)}
+              role="menuitemcheckbox"
+            >
+              {skill.icon ? <MenuItemIcon>{skill.icon}</MenuItemIcon> : null}
+              {skill.name}
+              {selected ? (
+                <MenuItemIcon position="trailing">
+                  <CheckIcon />
+                </MenuItemIcon>
+              ) : null}
+            </MenuItem>
+          )
+        })}
+      </MenuContent>
+    </Menu>
+  )
+}
+
+/* ---------------------------------------------------------------- Toolbar */
+
+type ToolLabels = "auto" | "show" | "hide"
+
+/**
+ * Whether the toolbar should fold its labels to icons. In `auto` it folds as
+ * soon as the row overflows and remembers the width the labels needed, so it
+ * unfolds only when that much room is back. `resetKey` clears the memory when
+ * the content of the row changes.
+ */
+function useFoldedToolbar(
+  ref: React.RefObject<HTMLDivElement | null>,
+  mode: ToolLabels,
+  resetKey: string
+) {
+  const [folded, setFolded] = React.useState(false)
+  const needed = React.useRef<number | null>(null)
+  const lastKey = React.useRef(resetKey)
+
+  React.useLayoutEffect(() => {
+    if (mode !== "auto") return
+    const row = ref.current
+    if (!row || typeof ResizeObserver === "undefined") return
+
+    if (lastKey.current !== resetKey) {
+      lastKey.current = resetKey
+      needed.current = null
+      if (folded) {
+        setFolded(false)
+        return
+      }
+    }
+
+    const measure = () => {
+      if (!folded) {
+        if (row.scrollWidth > row.clientWidth) {
+          needed.current = row.scrollWidth
+          setFolded(true)
+        }
+      } else if (needed.current !== null && row.clientWidth >= needed.current) {
+        setFolded(false)
+      }
+    }
+
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(row)
+    return () => observer.disconnect()
+  }, [folded, mode, ref, resetKey])
+
+  return mode === "hide" || (mode === "auto" && folded)
+}
+
+/* -------------------------------------------------------------- Drop zone */
+
+const hasFiles = (event: React.DragEvent) =>
+  Array.from(event.dataTransfer?.types ?? []).includes("Files")
+
+/**
+ * Tracks files dragged over the field. Enter and leave fire for every child
+ * the pointer crosses, so a counter decides when the drag has really left.
+ */
+function useFileDrop(enabled: boolean, onDrop: (files: File[]) => void) {
+  const [dragging, setDragging] = React.useState(false)
+  const depth = React.useRef(0)
+
+  const handlers = {
+    onDragEnter: (event: React.DragEvent) => {
+      if (!enabled || !hasFiles(event)) return
+      event.preventDefault()
+      depth.current += 1
+      setDragging(true)
+    },
+    onDragLeave: (event: React.DragEvent) => {
+      if (!enabled || !hasFiles(event)) return
+      depth.current = Math.max(0, depth.current - 1)
+      if (depth.current === 0) setDragging(false)
+    },
+    onDragOver: (event: React.DragEvent) => {
+      if (enabled && hasFiles(event)) event.preventDefault()
+    },
+    onDrop: (event: React.DragEvent) => {
+      if (!enabled || !hasFiles(event)) return
+      event.preventDefault()
+      depth.current = 0
+      setDragging(false)
+      const files = Array.from(event.dataTransfer.files)
+      if (files.length > 0) onDrop(files)
+    },
+  }
+
+  return { dragging: enabled && dragging, handlers }
+}
+
+/** Covers the frame while files are dragged over it. */
+function DropZone({ labels }: { labels: AgentInputLabels }) {
+  return (
+    <div data-slot="agent-input-drop">
+      <UploadFileIcon aria-hidden="true" />
+      <span data-slot="agent-input-drop-title">{labels.dropTitle}</span>
+      {labels.dropHint ? <span data-slot="agent-input-drop-hint">{labels.dropHint}</span> : null}
+    </div>
+  )
+}
+
+/* ------------------------------------------------------------------ Voice */
+
+const waveBars = Array.from({ length: 28 }, (_, index) => index)
+
+/** Cancel, a moving waveform, the elapsed time, and confirm. */
+function VoiceRow({ labels, voice }: { labels: AgentInputLabels; voice: AgentInputVoice }) {
+  return (
+    <div data-slot="agent-input-row" data-voice="true">
+      <Button
+        aria-label={labels.voiceCancel}
+        onClick={voice.onCancel}
+        size="icon-sm"
+        type="button"
+        variant="ghost"
+      >
+        <CloseIcon aria-hidden="true" />
+      </Button>
+      <span aria-hidden="true" data-slot="agent-input-wave">
+        {waveBars.map((bar) => (
+          <span
+            data-slot="agent-input-wave-bar"
+            key={bar}
+            style={{ "--agent-input-wave-index": bar } as React.CSSProperties}
+          />
+        ))}
+      </span>
+      {voice.elapsed === undefined || voice.elapsed === null ? null : (
+        <span data-slot="agent-input-elapsed">{voice.elapsed}</span>
+      )}
+      <Button
+        aria-label={labels.voiceConfirm}
+        onClick={voice.onConfirm}
+        shape="pill"
+        size="icon-sm"
+        type="button"
+      >
+        <CheckIcon aria-hidden="true" />
+      </Button>
+    </div>
   )
 }
 
 export {
   AddMenu,
   ChipRow,
+  DropZone,
   SlashPalette,
+  ToolsMenu,
   useChipPresence,
   useEnhancePill,
+  useFileDrop,
   useFilePicker,
+  useFoldedToolbar,
   usePromptEnhancement,
   useSlashPalette,
+  VoiceRow,
 }
+export type { ToolLabels }

@@ -1,0 +1,103 @@
+/* A small Button's height with tighter sides: a label sits closer to the edge
+   than in Button, an icon closer still, and a chevron closest. */
+[data-slot="tool-button"] {
+  align-items: center;
+  background-color: var(--bh-interactive-ghost-default);
+  block-size: var(--bh-button-sm-height);
+  border: 0;
+  border-radius: var(--bh-radius-lg-8);
+  color: var(--bh-content-default);
+  cursor: pointer;
+  display: inline-flex;
+  flex: none;
+  font-family: var(--bh-font-family);
+  font-size: var(--bh-text-button-sm-font-size);
+  font-weight: var(--bh-text-button-font-weight);
+  gap: var(--bh-space-xs-4);
+  justify-content: center;
+  letter-spacing: var(--bh-text-button-sm-letter-spacing);
+  line-height: var(--bh-text-button-sm-line-height);
+  margin: 0;
+  outline: none;
+  padding-block: 0;
+  padding-inline: var(--bh-space-md-8);
+  transition: background-color var(--bh-duration-fast) var(--bh-easing-standard),
+    color var(--bh-duration-fast) var(--bh-easing-standard);
+  white-space: nowrap;
+}
+
+[data-slot="tool-button"]:has(> [data-slot="tool-button-icon"]) {
+  padding-inline-start: var(--bh-space-sm-6);
+}
+
+[data-slot="tool-button"]:has(> [data-slot="tool-button-chevron"]) {
+  gap: var(--bh-space-xxs-2);
+  padding-inline-end: var(--bh-space-xs-4);
+}
+
+/* Icon only: a square the height of the button. */
+[data-slot="tool-button"][data-icon-only="true"] {
+  inline-size: var(--bh-button-sm-height);
+  padding-inline: 0;
+}
+
+[data-slot="tool-button"][data-icon-only="true"]:has(> [data-slot="tool-button-chevron"]) {
+  inline-size: auto;
+  padding-inline: var(--bh-space-sm-6) var(--bh-space-xs-4);
+}
+
+[data-slot="tool-button"]:hover,
+[data-slot="tool-button"][data-state="open"] {
+  background-color: var(--bh-interactive-ghost-hover);
+}
+
+[data-slot="tool-button"]:active {
+  background-color: var(--bh-interactive-ghost-pressed);
+}
+
+/* 1px line as an inset outline, with the button halo around it. */
+[data-slot="tool-button"]:focus-visible {
+  box-shadow: var(--elevation-button-focus);
+  outline: var(--bh-border-width-default) solid var(--bh-border-brand-strong);
+  outline-offset: calc(-1 * var(--bh-border-width-default));
+}
+
+/* On: a brand tint, so a pressed toggle never reads as hover. */
+[data-slot="tool-button"][aria-pressed="true"] {
+  background-color: var(--bh-bg-brand-subtle);
+  color: var(--bh-content-brand-default);
+}
+
+[data-slot="tool-button"]:disabled {
+  background-color: var(--bh-interactive-ghost-disabled);
+  color: var(--bh-content-disabled);
+  cursor: default;
+  pointer-events: none;
+}
+
+/* An icon next to a label sits one content step lighter than the label. */
+[data-slot="tool-button-icon"],
+[data-slot="tool-button-chevron"] {
+  color: var(--bh-content-subtle);
+  display: inline-flex;
+  flex: none;
+}
+
+[data-slot="tool-button"][aria-pressed="true"] [data-slot="tool-button-icon"],
+[data-slot="tool-button"][aria-pressed="true"] [data-slot="tool-button-chevron"],
+[data-slot="tool-button"]:disabled [data-slot="tool-button-icon"],
+[data-slot="tool-button"]:disabled [data-slot="tool-button-chevron"] {
+  color: inherit;
+}
+
+[data-slot="tool-button-icon"] > svg,
+[data-slot="tool-button-chevron"] > svg {
+  block-size: var(--bh-space-4xl-20);
+  inline-size: var(--bh-space-4xl-20);
+}
+
+[data-slot="tool-button-label"] {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

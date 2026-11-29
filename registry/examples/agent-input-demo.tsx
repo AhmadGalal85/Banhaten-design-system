@@ -1,12 +1,12 @@
 import * as React from "react"
 import {
-  BotIcon,
-  BrainIcon,
-  FileSearchIcon,
-  GlobeIcon,
-  ListCollapseIcon,
-  SparklesIcon,
-} from "lucide-react"
+  FindInPage as FindInPageIcon,
+  Language as LanguageIcon,
+  Neurology as NeurologyIcon,
+  Segment as SegmentIcon,
+  SmartToy as SmartToyIcon,
+  StarsTwo as StarsTwoIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -21,21 +21,21 @@ import {
 const models: AgentInputModel[] = [
   {
     description: "Most capable for complex, multi-step reasoning.",
-    icon: <SparklesIcon />,
+    icon: <StarsTwoIcon />,
     id: "reasoning-xl",
     meta: "200k context",
     name: "Reasoning XL",
   },
   {
     description: "Fast all-rounder with strong tool use.",
-    icon: <BotIcon />,
+    icon: <SmartToyIcon />,
     id: "general-pro",
     meta: "400k context",
     name: "General Pro",
   },
   {
     description: "Long-context model for large documents and codebases.",
-    icon: <BrainIcon />,
+    icon: <NeurologyIcon />,
     id: "long-context",
     meta: "1M context",
     name: "Long Context",
@@ -43,10 +43,10 @@ const models: AgentInputModel[] = [
 ]
 
 const skills: AgentInputSkill[] = [
-  { icon: <FileSearchIcon />, id: "deep-research", name: "Deep research" },
-  { icon: <ListCollapseIcon />, id: "code-review", name: "Code review" },
-  { icon: <GlobeIcon />, id: "web-search", name: "Web search" },
-  { icon: <SparklesIcon />, id: "summarize", name: "Summarize" },
+  { icon: <FindInPageIcon />, id: "deep-research", name: "Deep research" },
+  { icon: <SegmentIcon />, id: "code-review", name: "Code review" },
+  { icon: <LanguageIcon />, id: "web-search", name: "Web search" },
+  { icon: <StarsTwoIcon />, id: "summarize", name: "Summarize" },
 ]
 
 const enhanced =

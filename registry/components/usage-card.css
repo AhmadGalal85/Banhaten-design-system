@@ -1,0 +1,84 @@
+[data-slot="usage-card"] {
+  background-color: var(--bh-bg-raised);
+  border-radius: var(--bh-radius-2xl-12);
+  /* 1px outer ring as an outline (snapped to whole device pixels), not the ring inside --elevation-04. */
+  box-shadow: var(--elevation-04-shadow);
+  color: var(--bh-content-default);
+  display: flex;
+  flex-direction: column;
+  font-family: var(--bh-font-family);
+  font-size: var(--bh-text-body-xs-regular-font-size);
+  font-weight: var(--bh-text-body-xs-regular-font-weight);
+  gap: var(--bh-space-2xl-14);
+  inline-size: var(--bh-space-18xl-320);
+  letter-spacing: var(--bh-text-body-xs-regular-letter-spacing);
+  line-height: var(--bh-text-body-xs-regular-line-height);
+  max-inline-size: 100%;
+  outline: var(--bh-border-width-default) solid var(--elevation-04-ring);
+  outline-offset: 0;
+  padding: var(--bh-space-3xl-16);
+}
+
+[data-slot="usage-card-header"] {
+  align-items: center;
+  display: flex;
+  gap: var(--bh-space-md-8);
+  min-block-size: var(--bh-space-5xl-24);
+}
+
+[data-slot="usage-card-title"] {
+  font-size: var(--bh-text-body-sm-semibold-font-size);
+  font-weight: var(--bh-text-body-sm-semibold-font-weight);
+  letter-spacing: var(--bh-text-body-sm-semibold-letter-spacing);
+  line-height: var(--bh-text-body-sm-semibold-line-height);
+  min-inline-size: 0;
+}
+
+[data-slot="usage-card-items"] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bh-space-2xl-14);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+[data-slot="usage-card-item"] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bh-space-sm-6);
+}
+
+[data-slot="usage-card-item-header"] {
+  align-items: baseline;
+  display: flex;
+  gap: var(--bh-space-md-8);
+  justify-content: space-between;
+}
+
+[data-slot="usage-card-item-label"] {
+  font-weight: var(--bh-text-body-xs-medium-font-weight);
+  min-inline-size: 0;
+}
+
+[data-slot="usage-card-item-value"] {
+  color: var(--bh-content-subtle);
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-slot="usage-card-item-hint"] {
+  color: var(--bh-content-subtle);
+  font-size: var(--bh-text-body-2xs-regular-font-size);
+  font-weight: var(--bh-text-body-2xs-regular-font-weight);
+  letter-spacing: var(--bh-text-body-2xs-regular-letter-spacing);
+  line-height: var(--bh-text-body-2xs-regular-line-height);
+  margin: 0;
+}
+
+/* A hairline opens the footer. */
+[data-slot="usage-card-footer"] {
+  border-block-start: var(--bh-border-width-default) solid var(--bh-border-subtle);
+  display: flex;
+  padding-block-start: var(--bh-space-xl-12);
+}

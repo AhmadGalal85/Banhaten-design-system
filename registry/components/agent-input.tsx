@@ -1,23 +1,38 @@
 "use client"
 
 import * as React from "react"
-import { ArrowUpIcon, XIcon } from "lucide-react"
+import {
+  ArrowUpward as ArrowUpwardIcon,
+  Close as CloseIcon,
+  Mic as MicIcon,
+  StarsTwo as StarsTwoIcon,
+  Undo as UndoIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
+import { Stop as StopFilledIcon } from "@nine-thirty-five/material-symbols-react/rounded/filled"
 
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
+import { ModelSelector } from "@/components/ui/model-selector"
 import { ShimmerText } from "@/components/ui/shimmer-text"
 import { Spinner } from "@/components/ui/spinner"
+import { ToolButton } from "@/components/ui/tool-button"
 import { useControllableState } from "@/hooks/use-controllable-state"
 
 import {
   AddMenu,
   ChipRow,
+  DropZone,
   SlashPalette,
+  ToolsMenu,
   useChipPresence,
   useEnhancePill,
+  useFileDrop,
   useFilePicker,
+  useFoldedToolbar,
   usePromptEnhancement,
   useSlashPalette,
+  VoiceRow,
+  type ToolLabels,
 } from "./agent-input-parts"
 import {
   attachmentKind,
@@ -28,6 +43,7 @@ import {
   type AgentInputModel,
   type AgentInputPayload,
   type AgentInputSkill,
+  type AgentInputVoice,
 } from "./agent-input-state"
 
 import "./agent-input.css"
@@ -58,18 +74,36 @@ type AgentInputProps = Omit<
   onModelChange?: (model: string) => void
   onSelectedSkillsChange?: (skills: string[]) => void
   onSend?: (payload: AgentInputPayload) => void
+  /** Called when the stop button is pressed while `streaming`. */
+  onStop?: () => void
   onValueChange?: (value: string) => void
   selectedSkills?: readonly string[]
   skills?: readonly AgentInputSkill[]
+  /** An answer is streaming: Send becomes Stop and Enter no longer sends. */
+  streaming?: boolean
+  /**
+   * `auto` folds the Tools and pinned-skill labels to icons when the toolbar
+   * runs out of room; `show` and `hide` pin one form.
+   */
+  toolLabels?: ToolLabels
+  /** Extra controls before voice and send, such as a `ContextMeter`. */
+  toolbarEnd?: React.ReactNode
+  /** Extra controls after the add, Tools, and pinned-skill buttons. */
+  toolbarStart?: React.ReactNode
   value?: string
+  /** Shows the microphone and, while `recording`, the dictation layout. */
+  voice?: AgentInputVoice
 }
 
 const defaultLabels: AgentInputLabels = {
   addFiles: "Attach files",
-  addMenu: "Add attachment or switch model",
+  addMenu: "Add photos or files",
   addPhotos: "Add photos",
+  dropHint: "",
+  dropTitle: "Drop files to attach",
   enhance: "Enhance prompt",
   enhancing: "Enhancing prompt",
+  listening: "Listening",
   model: "Model",
   noSkills: "No matching skills",
   placeholder: "Ask AI Agent",
@@ -78,11 +112,18 @@ const defaultLabels: AgentInputLabels = {
   revert: "Revert",
   send: "Send",
   skills: "Skills",
+  stop: "Stop",
+  tools: "Tools",
+  uploadFailed: "upload failed",
+  uploading: "uploading",
+  voice: "Dictate",
+  voiceCancel: "Cancel dictation",
+  voiceConfirm: "Use dictation",
 }
 
 /**
- * Prompt composer for agent conversations: attachments, skills, model choice,
- * a slash-command palette, and prompt enhancement inside one field.
+ * Prompt composer for agent conversations: the text on top and one toolbar
+ * underneath with attachments, skills, the model, dictation, and send.
  */
 const AgentInput = React.forwardRef<HTMLDivElement, AgentInputProps>(
   function AgentInput(
@@ -103,10 +144,16 @@ const AgentInput = React.forwardRef<HTMLDivElement, AgentInputProps>(
       onModelChange,
       onSelectedSkillsChange,
       onSend,
+      onStop,
       onValueChange,
       selectedSkills: controlledSkills,
       skills = [],
+      streaming = false,
+      toolLabels = "auto",
+      toolbarEnd,
+      toolbarStart,
       value: controlledValue,
+      voice,
       ...props
     },
     ref
@@ -142,6 +189,7 @@ const AgentInput = React.forwardRef<HTMLDivElement, AgentInputProps>(
 
     const fieldRef = React.useRef<HTMLTextAreaElement>(null)
     const frameRef = React.useRef<HTMLDivElement>(null)
+    const rowRef = React.useRef<HTMLDivElement>(null)
     const nextId = React.useRef(1)
     // Differs per mount, so picked ids stay unique when the field remounts
     // while the host still holds earlier attachments.
@@ -166,13 +214,26 @@ const AgentInput = React.forwardRef<HTMLDivElement, AgentInputProps>(
       value,
     })
     const hasText = value.trim().length > 0
-    const sendActive = hasText && !enhancement.enhancing && !disabled
+    const recording = Boolean(voice?.recording) && !disabled
+    const uploading = attachments.some((attachment) => attachment.status === "uploading")
+    // Send waits for uploads to finish and for a streaming answer to end.
+    const sendActive =
+      hasText && !enhancement.enhancing && !disabled && !uploading && !streaming
     const pill = useEnhancePill(
       Boolean(onEnhance) && hasText && !enhancement.enhancing && !disabled,
       enhancement.enhancing
     )
-    const presence = useChipPresence(chipsOf(selectedSkills, attachments))
-    const picker = useFilePicker((files, pickerKind) => {
+    // A pinned skill is a toggle in the toolbar, which already shows its state.
+    const pinnedSkills = skills.filter((skill) => skill.pinned)
+    const menuSkills = skills.filter((skill) => !skill.pinned)
+    const pinnedIds = new Set(pinnedSkills.map((skill) => skill.id))
+    const presence = useChipPresence(
+      chipsOf(
+        selectedSkills.filter((id) => !pinnedIds.has(id)),
+        attachments
+      )
+    )
+    const addFiles = (files: File[], pickerKind: AgentInputAttachment["kind"]) => {
       setAttachments([
         ...attachments,
         ...files.map((file) => ({
@@ -183,7 +244,14 @@ const AgentInput = React.forwardRef<HTMLDivElement, AgentInputProps>(
         })),
       ])
       focusField()
-    })
+    }
+    const picker = useFilePicker(addFiles)
+    const drop = useFileDrop(!disabled && !enhancement.enhancing, (files) =>
+      addFiles(files, "file")
+    )
+    // The labels that can fold; when they change, the toolbar measures again.
+    const foldKey = [labels.tools, ...pinnedSkills.map((skill) => skill.name)].join("|")
+    const folded = useFoldedToolbar(rowRef, toolLabels, foldKey)
     const skillName = (id: string) =>
       skills.find((skill) => skill.id === id)?.name ?? id
     // Conditional notices ({show && <AgentInputNotice />}) leave falsy
@@ -234,6 +302,14 @@ const AgentInput = React.forwardRef<HTMLDivElement, AgentInputProps>(
       focusField()
     }
 
+    const togglePinned = (skillId: string, pressed: boolean) => {
+      setSelectedSkills(
+        pressed
+          ? [...selectedSkills.filter((id) => id !== skillId), skillId]
+          : selectedSkills.filter((id) => id !== skillId)
+      )
+    }
+
     const send = () => {
       if (!sendActive) return
       onSend?.({ attachments, model, skills: selectedSkills, text: value.trim() })
@@ -260,8 +336,11 @@ const AgentInput = React.forwardRef<HTMLDivElement, AgentInputProps>(
     return (
       <div
         data-disabled={disabled ? "true" : "false"}
+        data-dragging={drop.dragging ? "true" : "false"}
         data-phase={enhancement.phase}
+        data-recording={recording ? "true" : "false"}
         data-slot="agent-input"
+        data-streaming={streaming ? "true" : "false"}
         ref={ref}
         className={cn("min-w-0 max-w-full", className)}
         {...props}
@@ -281,6 +360,7 @@ const AgentInput = React.forwardRef<HTMLDivElement, AgentInputProps>(
           data-ring={enhanceRing ? "true" : undefined}
           data-slot="agent-input-frame"
           ref={frameRef}
+          {...drop.handlers}
         >
           <ChipRow
             chips={presence.chips}
@@ -292,7 +372,11 @@ const AgentInput = React.forwardRef<HTMLDivElement, AgentInputProps>(
           />
 
           <div data-slot="agent-input-editor">
-            {enhancement.enhancing ? (
+            {recording ? (
+              <p aria-live="polite" data-slot="agent-input-transcript" dir="auto">
+                {voice?.transcript || labels.listening}
+              </p>
+            ) : enhancement.enhancing ? (
               <div data-slot="agent-input-enhancing">
                 <ShimmerText tone="default">{value}</ShimmerText>
               </div>
@@ -327,60 +411,128 @@ const AgentInput = React.forwardRef<HTMLDivElement, AgentInputProps>(
               />
             )}
 
-            {slash.open && !enhancement.enhancing ? (
+            {slash.open && !enhancement.enhancing && !recording ? (
               <SlashPalette labels={labels} onPick={applySlash} slash={slash} />
             ) : null}
           </div>
 
-          <div data-slot="agent-input-row">
-            <AddMenu
-              disabled={disabled || enhancement.enhancing}
-              labels={labels}
-              model={model}
-              models={models}
-              onModelChange={setModel}
-              onPickFiles={picker.open}
-              onToggleSkill={toggleSkill}
-              selectedSkills={selectedSkills}
-              skills={skills}
-            />
+          {recording && voice ? (
+            <VoiceRow labels={labels} voice={voice} />
+          ) : (
+            <div data-folded={folded ? "true" : "false"} data-slot="agent-input-row" ref={rowRef}>
+              <div data-slot="agent-input-tools">
+                <AddMenu
+                  disabled={disabled || enhancement.enhancing}
+                  labels={labels}
+                  onPickFiles={picker.open}
+                />
+                <ToolsMenu
+                  disabled={disabled || enhancement.enhancing}
+                  iconOnly={folded}
+                  labels={labels}
+                  onToggleSkill={toggleSkill}
+                  selectedSkills={selectedSkills}
+                  skills={menuSkills}
+                />
+                {pinnedSkills.map((skill) => (
+                  <ToolButton
+                    disabled={disabled || enhancement.enhancing}
+                    icon={skill.icon}
+                    iconOnly={folded && Boolean(skill.icon)}
+                    key={skill.id}
+                    onPressedChange={(pressed) => togglePinned(skill.id, pressed)}
+                    pressed={selectedSkills.includes(skill.id)}
+                  >
+                    {skill.name}
+                  </ToolButton>
+                ))}
+                {toolbarStart}
+              </div>
 
-            <div data-slot="agent-input-actions">
-              {enhancement.enhancing ? (
-                <span data-slot="agent-input-spinner">
-                  <Spinner />
-                </span>
-              ) : pill.mounted ? (
-                <Button
-                  data-exit={pill.exiting ? "true" : "false"}
-                  data-slot="agent-input-enhance"
-                  onClick={() => {
-                    if (enhancement.phase === "enhanced") {
-                      enhancement.revert()
-                      focusField()
-                      return
-                    }
-                    void enhancement.run()
-                  }}
-                  ref={pill.ref}
-                  size="sm"
-                  variant="soft"
-                >
-                  {enhancement.phase === "enhanced" ? labels.revert : labels.enhance}
-                </Button>
-              ) : null}
-              <Button
-                aria-label={labels.send}
-                data-slot="agent-input-send"
-                disabled={!sendActive}
-                onClick={send}
-                size="icon-sm"
-                variant={sendActive ? "default" : "soft"}
-              >
-                <ArrowUpIcon />
-              </Button>
+              <div data-slot="agent-input-actions">
+                {models.length > 0 ? (
+                  <ModelSelector
+                    disabled={disabled || enhancement.enhancing}
+                    label={labels.model}
+                    models={models.map((item) => ({
+                      hint: item.hint ?? item.meta,
+                      icon: item.icon,
+                      id: item.id,
+                      name: item.name,
+                    }))}
+                    onValueChange={setModel}
+                    value={model}
+                  />
+                ) : null}
+                {toolbarEnd}
+                {voice ? (
+                  <Button
+                    aria-label={labels.voice}
+                    data-slot="agent-input-voice"
+                    disabled={disabled || enhancement.enhancing}
+                    onClick={voice.onStart}
+                    size="icon-sm"
+                    type="button"
+                    variant="ghost"
+                  >
+                    <MicIcon aria-hidden="true" />
+                  </Button>
+                ) : null}
+                {enhancement.enhancing ? (
+                  <span data-slot="agent-input-spinner">
+                    <Spinner />
+                  </span>
+                ) : pill.mounted ? (
+                  <span
+                    data-exit={pill.exiting ? "true" : "false"}
+                    data-slot="agent-input-enhance"
+                    ref={pill.ref}
+                  >
+                    <ToolButton
+                      icon={enhancement.phase === "enhanced" ? <UndoIcon /> : <StarsTwoIcon />}
+                      iconOnly
+                      onClick={() => {
+                        if (enhancement.phase === "enhanced") {
+                          enhancement.revert()
+                          focusField()
+                          return
+                        }
+                        void enhancement.run()
+                      }}
+                    >
+                      {enhancement.phase === "enhanced" ? labels.revert : labels.enhance}
+                    </ToolButton>
+                  </span>
+                ) : null}
+                {streaming ? (
+                  <Button
+                    aria-label={labels.stop}
+                    data-slot="agent-input-stop"
+                    disabled={disabled}
+                    onClick={onStop}
+                    shape="pill"
+                    size="icon-sm"
+                    type="button"
+                  >
+                    <StopFilledIcon aria-hidden="true" />
+                  </Button>
+                ) : (
+                  <Button
+                    aria-label={labels.send}
+                    data-slot="agent-input-send"
+                    disabled={!sendActive}
+                    onClick={send}
+                    shape="pill"
+                    size="icon-sm"
+                    type="button"
+                  >
+                    <ArrowUpwardIcon aria-hidden="true" />
+                  </Button>
+                )}
+              </div>
             </div>
-          </div>
+          )}
+          {drop.dragging ? <DropZone labels={labels} /> : null}
         </div>
       </div>
     )
@@ -436,7 +588,7 @@ const AgentInputNotice = React.forwardRef<HTMLDivElement, AgentInputNoticeProps>
             type="button"
             variant="ghost"
           >
-            <XIcon aria-hidden="true" strokeWidth="var(--bh-icon-stroke-225)" />
+            <CloseIcon aria-hidden="true" />
           </Button>
         ) : null}
       </div>
@@ -467,5 +619,6 @@ export type {
   AgentInputPayload,
   AgentInputPhase,
   AgentInputSkill,
+  AgentInputVoice,
 } from "./agent-input-state"
 export type { AgentInputProps }

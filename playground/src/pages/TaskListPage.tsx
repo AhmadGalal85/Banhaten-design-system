@@ -68,8 +68,8 @@ function useScriptedTasks(run: number, names: readonly string[]): TaskListItem[]
 }
 
 const staticItems: TaskListItem[] = [
-  { id: "1", label: labels[0], status: "done" },
-  { id: "2", label: labels[1], status: "done" },
+  { id: "1", label: labels[0], meta: "12s", status: "done" },
+  { id: "2", label: labels[1], meta: "48s", status: "done" },
   { id: "3", label: labels[2], status: "active" },
   { id: "4", label: labels[3], status: "pending" },
   { id: "5", label: labels[4], status: "pending" },
@@ -83,8 +83,8 @@ export function TaskListBase({ items }: { items: TaskListItem[] }) {
 }`
 
 const itemsCode = `const items: TaskListItem[] = [
-  { id: "1", label: "Book the bus for the trip", status: "done" },
-  { id: "2", label: "Confirm the team headcount", status: "done" },
+  { id: "1", label: "Book the bus for the trip", meta: "12s", status: "done" },
+  { id: "2", label: "Confirm the team headcount", meta: "48s", status: "done" },
   { id: "3", label: "Order lunch for everyone", status: "active" },
   { id: "4", label: "Collect EGP 350 per person", status: "pending" },
   { id: "5", label: "Share the pickup point", status: "pending" },
@@ -93,8 +93,8 @@ const itemsCode = `const items: TaskListItem[] = [
 const statesCode = `<TaskList
   className="w-full max-w-[var(--bh-space-18xl-320)]"
   items={[
-    { id: "1", label: "Book the bus for the trip", status: "done" },
-    { id: "2", label: "Confirm the team headcount", status: "done" },
+    { id: "1", label: "Book the bus for the trip", meta: "12s", status: "done" },
+    { id: "2", label: "Confirm the team headcount", meta: "48s", status: "done" },
     { id: "3", label: "Order lunch for everyone", status: "active" },
     { id: "4", label: "Collect EGP 350 per person", status: "pending" },
     { id: "5", label: "Share the pickup point", status: "pending" },
@@ -149,6 +149,25 @@ return (
   </div>
 )`
 
+const failedCode = `const [items, setItems] = React.useState<TaskListItem[]>([
+  { id: "1", label: "Book the bus for the trip", meta: "12s", status: "done" },
+  { id: "2", label: "Confirm the team headcount", status: "failed" },
+  { id: "3", label: "Order lunch for everyone", status: "skipped" },
+  { id: "4", label: "Collect EGP 350 per person", status: "pending" },
+])
+
+return (
+  <TaskList
+    className="w-full max-w-[var(--bh-space-18xl-320)]"
+    items={items}
+    onRetry={(failed) =>
+      setItems((current) =>
+        current.map((item) => (item.id === failed.id ? { ...item, status: "active" } : item))
+      )
+    }
+  />
+)`
+
 const previewCode = `const plan: TaskListItem[] = [
   { id: "1", label: "Book the bus for the trip" },
   { id: "2", label: "Confirm the team headcount" },
@@ -183,6 +202,7 @@ const rtlCode = `<div dir="rtl" className="w-full max-w-[var(--bh-space-18xl-320
     ]}
     labels={{
       count: (done, total) => \`\${done} من \${total} مكتملة\`,
+      progress: (done, total) => \`\${done} من \${total}\`,
     }}
     title="المهام"
   />
@@ -220,6 +240,27 @@ function ScriptedList({
   )
 }
 
+function FailedExample() {
+  const [items, setItems] = React.useState<TaskListItem[]>([
+    { id: "1", label: labels[0], meta: "12s", status: "done" },
+    { id: "2", label: labels[1], status: "failed" },
+    { id: "3", label: labels[2], status: "skipped" },
+    { id: "4", label: labels[3], status: "pending" },
+  ])
+
+  return (
+    <TaskList
+      className="w-full max-w-[var(--bh-space-18xl-320)]"
+      items={items}
+      onRetry={(failed) =>
+        setItems((current) =>
+          current.map((item) => (item.id === failed.id ? { ...item, status: "active" } : item))
+        )
+      }
+    />
+  )
+}
+
 function ControlledExample() {
   const [open, setOpen] = React.useState(false)
 
@@ -245,7 +286,7 @@ export function TaskListPage() {
         children: <ScriptedList names={labels} />,
         code: baseCode,
         description:
-          "Five scripted tasks progress one at a time. The card surface, row scale, icon size, and every motion duration resolve through tokens.",
+          "Five scripted tasks progress one at a time. The badge counts them, the bar fills, and each row moves from a circle to a spinner to a check.",
       }}
       anatomy={{
         description:
@@ -282,6 +323,12 @@ const alternatives: DocAlternative[] = [
     children: (
       <TaskList className="w-full max-w-[var(--bh-space-18xl-320)]" items={staticItems} />
     ),
+  },
+  {
+    id: "failed",
+    title: "Failed and skipped",
+    code: failedCode,
+    children: <FailedExample />,
   },
   {
     id: "surfaces",
@@ -359,6 +406,7 @@ const alternatives: DocAlternative[] = [
           items={arabicItems}
           labels={{
             count: (done, total) => `${done} من ${total} مكتملة`,
+            progress: (done, total) => `${done} من ${total}`,
           }}
           title="المهام"
         />

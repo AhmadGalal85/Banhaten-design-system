@@ -1,7 +1,9 @@
 "use client"
 
 import * as React from "react"
-import { CornerDownLeftIcon } from "lucide-react"
+import {
+  KeyboardReturn as KeyboardReturnIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
@@ -98,7 +100,7 @@ const ApprovalFrame = React.forwardRef<HTMLDivElement, ApprovalFrameProps>(
             </Button>
             <Button disabled={approveDisabled} onClick={onApprove} size="md">
               {approveLabel}
-              <CornerDownLeftIcon data-icon="inline-end" data-rtl-flip="true" />
+              <KeyboardReturnIcon data-icon="inline-end" data-rtl-flip="true" />
             </Button>
           </div>
         </div>

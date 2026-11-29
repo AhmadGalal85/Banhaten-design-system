@@ -3,15 +3,25 @@
 import * as React from "react"
 import * as CollapsiblePrimitive from "@radix-ui/react-collapsible"
 import {
-  ChevronDownIcon,
-  CircleArrowRightIcon,
-  CircleCheckIcon,
-  ListChecksIcon,
-} from "lucide-react"
+  Block as BlockIcon,
+  Checklist as ChecklistIcon,
+  Circle as CircleIcon,
+  KeyboardArrowDown as KeyboardArrowDownIcon,
+  MoreHoriz as MoreHorizIcon,
+  Refresh as RefreshIcon,
+  Remove as RemoveIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
+import {
+  CheckCircle as CheckCircleFilledIcon,
+  Error as ErrorFilledIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded/filled"
 
 import { cn } from "@/lib/utils"
+import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
+import { Progress } from "@/components/ui/progress"
 import { RollingCount } from "@/components/ui/rolling-count"
-import { ShimmerText } from "@/components/ui/shimmer-text"
+import { Spinner } from "@/components/ui/spinner"
 import { useControllableState } from "@/hooks/use-controllable-state"
 
 import "./task-list.css"
@@ -38,11 +48,13 @@ const CollapsiblePanel = React.forwardRef<
   )
 })
 
-type TaskStatus = "pending" | "active" | "done"
+type TaskStatus = "pending" | "active" | "done" | "failed" | "skipped"
 
 type TaskListItem = {
   id: string
   label: React.ReactNode
+  /** Short detail at the end of the row, such as how long the task took. */
+  meta?: React.ReactNode
   status?: TaskStatus
 }
 
@@ -54,6 +66,10 @@ type TaskListLabels = {
    * reads it after the title, so its name is "To-dos 2 of 5 done".
    */
   count: (done: number, total: number) => string
+  /** Text of the counter badge, for example "2 of 5". */
+  progress: (done: number, total: number) => string
+  /** Accessible name of the retry button on a failed row. */
+  retry: string
 }
 
 type TaskListPreviewLabels = {
@@ -68,17 +84,18 @@ type TaskListRootProps = React.ComponentProps<"div"> & {
 }
 
 type TaskListHeaderProps = React.ComponentProps<"div"> & {
-  /** Shown at the end of the header, for example a total. */
+  /** Shown in the badge at the end of the header. Defaults to the progress of `items`. */
   count?: React.ReactNode
-  /**
-   * Rows the header icon summarizes: a list before work starts, a progress pie
-   * while it runs, and a check once every row is done.
-   */
+  /** Rows the header summarizes: they fill the counter badge and the progress bar. */
   items?: readonly TaskListItem[]
+  labels?: Partial<Pick<TaskListLabels, "progress">>
 }
 
 type TaskListItemsProps = Omit<React.ComponentProps<"ul">, "children"> & {
   items: readonly TaskListItem[]
+  labels?: Partial<Pick<TaskListLabels, "retry">>
+  /** Shows a retry button on failed rows and receives the row it belongs to. */
+  onRetry?: (item: TaskListItem) => void
 }
 
 type TaskListPreviewProps = Omit<React.ComponentProps<"div">, "children"> & {
@@ -93,6 +110,8 @@ type TaskListProps = Omit<React.ComponentProps<"div">, "children" | "title"> & {
   items: readonly TaskListItem[]
   labels?: Partial<TaskListLabels>
   onOpenChange?: (open: boolean) => void
+  /** Shows a retry button on failed rows and receives the row it belongs to. */
+  onRetry?: (item: TaskListItem) => void
   open?: boolean
   surface?: TaskListSurface
   title?: React.ReactNode
@@ -100,6 +119,8 @@ type TaskListProps = Omit<React.ComponentProps<"div">, "children" | "title"> & {
 
 const defaultLabels: TaskListLabels = {
   count: (done, total) => `${done} of ${total} done`,
+  progress: (done, total) => `${done} of ${total}`,
+  retry: "Retry",
 }
 
 const defaultPreviewLabels: TaskListPreviewLabels = {
@@ -107,16 +128,17 @@ const defaultPreviewLabels: TaskListPreviewLabels = {
   more: (count) => `${count} more`,
 }
 
-const noItems: readonly TaskListItem[] = []
-
 type TaskListState = "idle" | "running" | "done"
 
 function summarize(items: readonly TaskListItem[]) {
   const total = items.length
   const done = items.filter((item) => item.status === "done").length
-  const running = items.some((item) => item.status === "active")
+  // A failed or skipped row means work has started, even with nothing done yet.
+  const started = items.some(
+    (item) => item.status !== undefined && item.status !== "pending"
+  )
   const state: TaskListState =
-    total > 0 && done === total ? "done" : running || done > 0 ? "running" : "idle"
+    total > 0 && done === total ? "done" : started ? "running" : "idle"
 
   return {
     done,
@@ -134,56 +156,20 @@ type TaskListContextValue = {
 /** Lets the rows of a list take their name from its header. */
 const TaskListContext = React.createContext<TaskListContextValue | null>(null)
 
-/** Ten even dashes: pathLength makes the dash period divide the circle exactly,
- * and the ring starts at 12 o'clock with a dash centered there, so it stays
- * symmetric (and unchanged when mirrored in RTL). */
-function DashedCircleIcon(props: React.ComponentProps<"svg">) {
-  return (
-    <svg aria-hidden="true" fill="none" viewBox="0 0 24 24" {...props}>
-      <circle
-        cx="12"
-        cy="12"
-        pathLength="54"
-        r="9"
-        stroke="currentColor"
-        strokeDasharray="1.8 3.6"
-        strokeDashoffset="0.9"
-        strokeLinecap="round"
-        strokeWidth="var(--bh-icon-stroke-180)"
-        transform="rotate(-90 12 12)"
-      />
-    </svg>
-  )
-}
-
-function FilledCheckIcon(props: React.ComponentProps<"svg">) {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 24 24" {...props}>
-      <path
-        clipRule="evenodd"
-        d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12Zm13.36-1.814a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z"
-        fill="currentColor"
-        fillRule="evenodd"
-      />
-    </svg>
-  )
-}
-
 type TaskListHeaderContentProps = {
   chevron?: boolean
   count?: React.ReactNode
-  items: readonly TaskListItem[]
+  state: TaskListState
   title: React.ReactNode
 }
 
-/** Icon, title, and count shared by the toggle header and the static one. */
+/** Icon, title, and counter badge shared by the toggle header and the static one. */
 function TaskListHeaderContent({
   chevron = false,
   count,
-  items,
+  state,
   title,
 }: TaskListHeaderContentProps) {
-  const { progress, state } = summarize(items)
   const titleId = React.useId()
   const register = React.useContext(TaskListContext)?.setTitleId
 
@@ -195,26 +181,9 @@ function TaskListHeaderContent({
 
   return (
     <>
-      <span
-        aria-hidden="true"
-        data-slot="task-list-header-icon"
-        data-state={state}
-      >
-        <ListChecksIcon data-icon="list" strokeWidth="var(--bh-icon-stroke-200)" />
-        <span
-          data-icon="progress"
-          data-slot="task-list-progress"
-          style={{ "--task-list-progress": `${progress}%` } as React.CSSProperties}
-        >
-          <DashedCircleIcon data-slot="task-list-progress-ring" />
-        </span>
-        <FilledCheckIcon data-icon="done" />
-        {chevron ? (
-          <ChevronDownIcon
-            data-icon="chevron"
-            strokeWidth="var(--bh-icon-stroke-180)"
-          />
-        ) : null}
+      <span aria-hidden="true" data-slot="task-list-header-icon">
+        <ChecklistIcon data-icon="list" />
+        {chevron ? <KeyboardArrowDownIcon data-icon="chevron" /> : null}
       </span>
       <span data-slot="task-list-title" dir="auto" id={titleId}>
         {title}
@@ -223,20 +192,52 @@ function TaskListHeaderContent({
         <>
           {/* Keeps title and count apart in the toggle's accessible name.
               Flex layout drops the space, so nothing moves on screen. */}{" "}
-          <span data-slot="task-list-count">{count}</span>
+          <span data-slot="task-list-count" data-state={state}>
+            {count}
+          </span>
         </>
       )}
     </>
   )
 }
 
+/** The thin bar under the header. The header already announces the count. */
+/**
+ * The "2 of 5" label. Only the numbers roll; the words between them stay plain
+ * text, so their spaces survive and the phrase follows the reading direction.
+ */
+function TaskListProgressText({ value }: { value: string }) {
+  return (
+    <span data-slot="task-list-progress-text">
+      {value.split(/(\p{Nd}+)/u).map((part, index) =>
+        part === "" ? null : index % 2 === 1 ? (
+          <RollingCount key={index} value={part} />
+        ) : (
+          <React.Fragment key={index}>{part}</React.Fragment>
+        )
+      )}
+    </span>
+  )
+}
+
+function TaskListProgress({ value }: { value: number }) {
+  return (
+    <div aria-hidden="true" data-slot="task-list-progress">
+      <Progress labelPosition="none" size="sm" value={value} />
+    </div>
+  )
+}
+
 type TaskListRowProps = {
   index: number
   item: TaskListItem
+  onRetry?: (item: TaskListItem) => void
+  retryLabel: string
 }
 
-function TaskListRow({ index, item }: TaskListRowProps) {
+function TaskListRow({ index, item, onRetry, retryLabel }: TaskListRowProps) {
   const status = item.status ?? "pending"
+  const labelId = React.useId()
 
   return (
     <li
@@ -244,27 +245,32 @@ function TaskListRow({ index, item }: TaskListRowProps) {
       data-status={status}
       style={{ "--task-list-index": index } as React.CSSProperties}
     >
-      <span data-slot="task-list-item-icon">
-        <DashedCircleIcon data-icon="pending" />
-        <CircleArrowRightIcon
-          aria-hidden="true"
-          data-icon="active"
-          strokeWidth="var(--bh-icon-stroke-180)"
-        />
-        <CircleCheckIcon
-          aria-hidden="true"
-          data-icon="done"
-          strokeWidth="var(--bh-icon-stroke-180)"
-        />
+      <span aria-hidden="true" data-slot="task-list-item-icon">
+        <CircleIcon data-icon="pending" />
+        <Spinner data-icon="active" />
+        <CheckCircleFilledIcon data-icon="done" />
+        <ErrorFilledIcon data-icon="failed" />
+        <BlockIcon data-icon="skipped" />
       </span>
-      <span data-slot="task-list-label" dir="auto">
-        <span data-slot="task-list-label-text">{item.label}</span>
-        <span aria-hidden="true" data-slot="task-list-label-shine">
-          <ShimmerText animated={status === "active"} tone="default">
-            {item.label}
-          </ShimmerText>
-        </span>
+      <span data-slot="task-list-label" dir="auto" id={labelId}>
+        {item.label}
       </span>
+      {item.meta === undefined || item.meta === null ? null : (
+        <span data-slot="task-list-item-meta">{item.meta}</span>
+      )}
+      {status === "failed" && onRetry ? (
+        <Button
+          aria-describedby={labelId}
+          aria-label={retryLabel}
+          data-slot="task-list-item-retry"
+          onClick={() => onRetry(item)}
+          size="icon-xs"
+          type="button"
+          variant="ghost"
+        >
+          <RefreshIcon aria-hidden="true" />
+        </Button>
+      ) : null}
     </li>
   )
 }
@@ -293,21 +299,54 @@ const TaskListRoot = React.forwardRef<HTMLDivElement, TaskListRootProps>(
   }
 )
 
-/** Static header: status icon, title, and an optional count. */
+/**
+ * Static header: icon, title, and a counter badge. With `items` it also shows
+ * their progress, in the badge and in a bar underneath.
+ */
 const TaskListHeader = React.forwardRef<HTMLDivElement, TaskListHeaderProps>(
-  function TaskListHeader({ children, count, items = noItems, ...props }, ref) {
+  function TaskListHeader({ children, count, items, labels: labelOverrides, ...props }, ref) {
+    const labels = { ...defaultLabels, ...labelOverrides }
+    const summary = items ? summarize(items) : null
+
     return (
-      <div data-slot="task-list-header" ref={ref} {...props}>
-        <TaskListHeaderContent count={count} items={items} title={children} />
-      </div>
+      <>
+        <div data-slot="task-list-header" ref={ref} {...props}>
+          <TaskListHeaderContent
+            count={
+              count === undefined || count === null ? (
+                summary ? (
+                  <Badge
+                    badgeStyle="light"
+                    color={summary.state === "done" ? "green" : "neutral"}
+                    size="sm"
+                  >
+                    {labels.progress(summary.done, summary.total)}
+                  </Badge>
+                ) : undefined
+              ) : (
+                <Badge badgeStyle="light" color="neutral" size="sm">
+                  {count}
+                </Badge>
+              )
+            }
+            state={summary?.state ?? "idle"}
+            title={children}
+          />
+        </div>
+        {summary ? <TaskListProgress value={summary.progress} /> : null}
+      </>
     )
   }
 )
 
-/** Rows moving between pending, active, and done. */
+/** Rows moving between pending, active, done, failed, and skipped. */
 const TaskListItems = React.forwardRef<HTMLUListElement, TaskListItemsProps>(
-  function TaskListItems({ "aria-labelledby": labelledBy, items, ...props }, ref) {
+  function TaskListItems(
+    { "aria-labelledby": labelledBy, items, labels: labelOverrides, onRetry, ...props },
+    ref
+  ) {
     const titleId = React.useContext(TaskListContext)?.titleId
+    const retryLabel = labelOverrides?.retry ?? defaultLabels.retry
 
     return (
       <ul
@@ -317,7 +356,13 @@ const TaskListItems = React.forwardRef<HTMLUListElement, TaskListItemsProps>(
         {...props}
       >
         {items.map((item, index) => (
-          <TaskListRow index={index} item={item} key={item.id} />
+          <TaskListRow
+            index={index}
+            item={item}
+            key={item.id}
+            onRetry={onRetry}
+            retryLabel={retryLabel}
+          />
         ))}
       </ul>
     )
@@ -346,24 +391,7 @@ const TaskListPreview = React.forwardRef<HTMLDivElement, TaskListPreviewProps>(
             <CollapsibleTrigger asChild>
               <button data-slot="task-list-more" type="button">
                 <span aria-hidden="true" data-slot="task-list-more-icon">
-                  <svg viewBox="0 0 24 24">
-                    {expanded ? (
-                      <rect
-                        fill="currentColor"
-                        height="1.5"
-                        rx="0.75"
-                        width="14.5"
-                        x="4.75"
-                        y="11.25"
-                      />
-                    ) : (
-                      <>
-                        <circle cx="6" cy="12" fill="currentColor" r="1.25" />
-                        <circle cx="12" cy="12" fill="currentColor" r="1.25" />
-                        <circle cx="18" cy="12" fill="currentColor" r="1.25" />
-                      </>
-                    )}
-                  </svg>
+                  {expanded ? <RemoveIcon /> : <MoreHorizIcon />}
                 </span>
                 {expanded ? labels.less : labels.more(rest.length)}
               </button>
@@ -376,9 +404,10 @@ const TaskListPreview = React.forwardRef<HTMLDivElement, TaskListPreviewProps>(
 )
 
 /**
- * Agent progress tracker: a collapsible to-do list whose header icon, counter,
- * and rows move between pending, active, and done as work completes. Compose
- * the parts instead for a static or folded list.
+ * Agent progress tracker: a collapsible to-do list with a counter badge, a
+ * progress bar, and rows that move between pending, active, done, failed, and
+ * skipped as work completes. Compose the parts instead for a static or folded
+ * list.
  */
 const TaskList = React.forwardRef<HTMLDivElement, TaskListProps>(
   function TaskList(
@@ -387,6 +416,7 @@ const TaskList = React.forwardRef<HTMLDivElement, TaskListProps>(
       items,
       labels: labelOverrides,
       onOpenChange,
+      onRetry,
       open: controlledOpen,
       title = "To-dos",
       ...props
@@ -399,7 +429,7 @@ const TaskList = React.forwardRef<HTMLDivElement, TaskListProps>(
       onChange: onOpenChange,
       value: controlledOpen,
     })
-    const { done, state, total } = summarize(items)
+    const { done, progress, state, total } = summarize(items)
 
     // Collapsible wires the toggle's ARIA and unmounts folded rows once they
     // have animated away, so nothing hidden stays focusable. The toggle is
@@ -419,16 +449,30 @@ const TaskList = React.forwardRef<HTMLDivElement, TaskListProps>(
                 count={
                   <>
                     <span className="sr-only">{labels.count(done, total)}</span>
-                    <RollingCount aria-hidden="true" value={`${done}/${total}`} />
+                    <Badge
+                      aria-hidden="true"
+                      badgeStyle="light"
+                      color={state === "done" ? "green" : "neutral"}
+                      size="sm"
+                    >
+                      <TaskListProgressText
+                        value={labels.progress(done, total)}
+                      />
+                    </Badge>
                   </>
                 }
-                items={items}
+                state={state}
                 title={title}
               />
             </button>
           </CollapsibleTrigger>
+          <TaskListProgress value={progress} />
           <CollapsiblePanel data-slot="task-list-collapsible">
-            <TaskListItems items={items} />
+            <TaskListItems
+              items={items}
+              labels={{ retry: labels.retry }}
+              onRetry={onRetry}
+            />
           </CollapsiblePanel>
         </TaskListRoot>
       </Collapsible>

@@ -1,4 +1,4 @@
-import { PaperclipIcon } from "lucide-react"
+import { AttachFile as AttachFileIcon } from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { castPortrait } from "../lib/portraits"
 import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
@@ -303,13 +303,13 @@ const chatBubbleAlternatives: DocAlternative[] = [
   {
     id: "attachment",
     title: "With attachment",
-    code: `import { PaperclipIcon } from "lucide-react"
+    code: `import { AttachFile as AttachFileIcon } from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { Tag } from "@/components/ui/tag"
 
 <ChatMessage avatar={<AgentAvatar />} meta="10:44 AM">
   <ChatBubble>Here is the signed copy.</ChatBubble>
-  <Tag icon={<PaperclipIcon aria-hidden="true" />} type="icon">
+  <Tag icon={<AttachFileIcon aria-hidden="true" />} type="icon">
     contract.pdf
   </Tag>
 </ChatMessage>`,
@@ -317,7 +317,7 @@ import { Tag } from "@/components/ui/tag"
       <div className="w-full max-w-md">
         <ChatMessage avatar={<AgentAvatar />} meta="10:44 AM">
           <ChatBubble>Here is the signed copy.</ChatBubble>
-          <Tag icon={<PaperclipIcon aria-hidden="true" />} type="icon">
+          <Tag icon={<AttachFileIcon aria-hidden="true" />} type="icon">
             contract.pdf
           </Tag>
         </ChatMessage>

@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { ArrowUpRightIcon } from "lucide-react"
+import { ArrowOutward as ArrowOutwardIcon } from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { cn } from "@/lib/utils"
 import {
@@ -177,10 +177,9 @@ const CitationItem = React.forwardRef<HTMLAnchorElement, CitationItemProps>(
           </>
         ) : null}
         {url ? (
-          <ArrowUpRightIcon
+          <ArrowOutwardIcon
             aria-hidden="true"
             data-slot="citation-item-arrow"
-            strokeWidth="var(--bh-icon-stroke-180)"
           />
         ) : null}
       </a>

@@ -16,7 +16,13 @@ afterEach(() => {
 })
 
 const field = () => screen.getByRole("textbox", { name: "Ask AI Agent" })
-const addMenuName = "Add attachment or switch model"
+const addMenuName = "Add photos or files"
+
+async function openMenuOf(trigger: HTMLElement) {
+  trigger.focus()
+  fireEvent.keyDown(trigger, { key: "ArrowDown" })
+  return screen.findByRole("menu")
+}
 
 async function openAddMenu() {
   const trigger = screen.getByRole("button", { name: addMenuName })
@@ -81,10 +87,16 @@ describe("AgentInput", () => {
     expect(screen.queryByRole("listbox")).toBeNull()
     expect(screen.queryByRole("button", { name: "Enhance prompt" })).toBeNull()
 
+    // With no skills and no models the toolbar holds only add and send.
+    expect(screen.queryByRole("button", { name: "Tools" })).toBeNull()
+    expect(screen.queryByRole("button", { name: /^Model/ })).toBeNull()
+    expect(screen.queryByRole("button", { name: "Dictate" })).toBeNull()
+
     const menu = await openAddMenu()
-    expect(within(menu).getByRole("menuitem", { name: "Add photos" })).toBeInTheDocument()
-    expect(within(menu).queryByRole("menuitem", { name: "Skills" })).toBeNull()
-    expect(within(menu).queryByRole("menuitemcheckbox")).toBeNull()
+    expect(within(menu).getAllByRole("menuitem").map((item) => item.textContent)).toEqual([
+      "Add photos",
+      "Attach files",
+    ])
   })
 
   it("disables every control when disabled", () => {
@@ -101,6 +113,7 @@ describe("AgentInput", () => {
     expect(field()).toBeDisabled()
     expect(screen.getByRole("button", { name: "Send" })).toBeDisabled()
     expect(screen.getByRole("button", { name: addMenuName })).toBeDisabled()
+    expect(screen.getByRole("button", { name: "Tools" })).toBeDisabled()
     expect(screen.getByRole("button", { name: "Remove Code review" })).toBeDisabled()
     expect(screen.queryByRole("button", { name: "Enhance prompt" })).toBeNull()
   })
@@ -230,20 +243,22 @@ describe("AgentInput controlled props", () => {
       />
     )
 
-    const menu = await openAddMenu()
-    fireEvent.click(within(menu).getByRole("menuitemcheckbox", { name: "General Pro" }))
+    // The trigger names the model in use; the host still owns it after a pick.
+    const trigger = () => screen.getByRole("button", { name: "Model: Reasoning XL" })
+    const menu = await openMenuOf(trigger())
+    fireEvent.click(within(menu).getByRole("menuitemradio", { name: "General Pro" }))
     expect(onModelChange).toHaveBeenCalledWith("pro")
 
-    const reopened = await openAddMenu()
-    expect(within(reopened).getByRole("menuitemcheckbox", { name: "Reasoning XL" })).toHaveAttribute(
+    const reopened = await openMenuOf(trigger())
+    expect(within(reopened).getByRole("menuitemradio", { name: "Reasoning XL" })).toHaveAttribute(
       "aria-checked",
       "true"
     )
   })
 })
 
-describe("AgentInput add menu", () => {
-  it("offers photos, files, skills, and models, and sends with the picked model", async () => {
+describe("AgentInput toolbar", () => {
+  it("offers photos and files, skills under Tools, and a model selector, and sends with the picked model", async () => {
     const onModelChange = vi.fn()
     const onSend = vi.fn()
     render(
@@ -259,20 +274,90 @@ describe("AgentInput add menu", () => {
       />
     )
 
-    const menu = await openAddMenu()
-    expect(within(menu).getByRole("menuitem", { name: "Add photos" })).toBeInTheDocument()
-    expect(within(menu).getByRole("menuitem", { name: "Attach files" })).toBeInTheDocument()
-    expect(within(menu).getByRole("menuitem", { name: "Skills" })).toBeInTheDocument()
-    expect(within(menu).getByRole("menuitemcheckbox", { name: "Reasoning XL" })).toHaveAttribute(
+    const add = await openAddMenu()
+    expect(within(add).getByRole("menuitem", { name: "Add photos" })).toBeInTheDocument()
+    expect(within(add).getByRole("menuitem", { name: "Attach files" })).toBeInTheDocument()
+    fireEvent.keyDown(add, { key: "Escape" })
+
+    const tools = await openMenuOf(screen.getByRole("button", { name: "Tools" }))
+    fireEvent.click(within(tools).getByRole("menuitemcheckbox", { name: "Code review" }))
+    expect(screen.getByRole("button", { name: "Remove Code review" })).toBeInTheDocument()
+
+    const models = await openMenuOf(screen.getByRole("button", { name: "Model: Reasoning XL" }))
+    expect(within(models).getByRole("menuitemradio", { name: "Reasoning XL" })).toHaveAttribute(
       "aria-checked",
       "true"
     )
-
-    fireEvent.click(within(menu).getByRole("menuitemcheckbox", { name: /General Pro/ }))
+    fireEvent.click(within(models).getByRole("menuitemradio", { name: /General Pro/ }))
     expect(onModelChange).toHaveBeenCalledWith("pro")
+    expect(screen.getByRole("button", { name: "Model: General Pro" })).toBeInTheDocument()
 
     fireEvent.click(screen.getByRole("button", { name: "Send" }))
-    expect(onSend).toHaveBeenCalledWith(expect.objectContaining({ model: "pro" }))
+    expect(onSend).toHaveBeenCalledWith(
+      expect.objectContaining({ model: "pro", skills: ["review"] })
+    )
+  })
+
+  it("shows a pinned skill as a toggle that adds no chip", () => {
+    const onSend = vi.fn()
+    render(
+      <AgentInput
+        defaultValue="Find the latest prices"
+        onSend={onSend}
+        skills={[
+          { id: "search", name: "Search", pinned: true },
+          { id: "review", name: "Code review" },
+        ]}
+      />
+    )
+
+    const search = screen.getByRole("button", { name: "Search" })
+    expect(search).toHaveAttribute("aria-pressed", "false")
+    fireEvent.click(search)
+    expect(search).toHaveAttribute("aria-pressed", "true")
+    expect(screen.queryByRole("button", { name: "Remove Search" })).toBeNull()
+
+    fireEvent.click(screen.getByRole("button", { name: "Send" }))
+    expect(onSend).toHaveBeenCalledWith(expect.objectContaining({ skills: ["search"] }))
+  })
+
+  it("keeps a folded label as the accessible name", () => {
+    render(
+      <AgentInput skills={[{ id: "review", name: "Code review" }]} toolLabels="hide" />
+    )
+
+    const tools = screen.getByRole("button", { name: "Tools" })
+    expect(tools).toHaveAttribute("data-icon-only", "true")
+  })
+
+  it("renders extra controls at both ends of the toolbar", () => {
+    const { container } = render(
+      <AgentInput
+        toolbarEnd={<span data-testid="meter" />}
+        toolbarStart={<span data-testid="extra" />}
+      />
+    )
+
+    expect(
+      container.querySelector('[data-slot="agent-input-tools"] [data-testid="extra"]')
+    ).not.toBeNull()
+    expect(
+      container.querySelector('[data-slot="agent-input-actions"] [data-testid="meter"]')
+    ).not.toBeNull()
+  })
+
+  it("swaps Send for Stop while an answer streams", () => {
+    const onSend = vi.fn()
+    const onStop = vi.fn()
+    render(<AgentInput defaultValue="And the March numbers" onSend={onSend} onStop={onStop} streaming />)
+
+    expect(screen.queryByRole("button", { name: "Send" })).toBeNull()
+    // Enter must not send a second prompt into a running answer.
+    fireEvent.keyDown(field(), { key: "Enter" })
+    expect(onSend).not.toHaveBeenCalled()
+
+    fireEvent.click(screen.getByRole("button", { name: "Stop" }))
+    expect(onStop).toHaveBeenCalledTimes(1)
   })
 
   it("opens the photo picker and types each picked file by its own MIME type", async () => {
@@ -302,6 +387,97 @@ describe("AgentInput add menu", () => {
     } finally {
       click.mockRestore()
     }
+  })
+})
+
+describe("AgentInput attachments", () => {
+  it("holds Send back while a file uploads and reads each state aloud", () => {
+    const { rerender } = render(
+      <AgentInput
+        attachments={[
+          { id: "a", kind: "image", name: "team.jpg", status: "uploading" },
+          { id: "b", kind: "file", name: "scan.pdf", status: "failed" },
+        ]}
+        defaultValue="Here are the files"
+      />
+    )
+
+    expect(screen.getByRole("button", { name: "Send" })).toBeDisabled()
+    const chipOf = (name: string) => screen.getByText(name).closest('[data-slot="agent-input-chip"]')
+    expect(chipOf("team.jpg")).toHaveTextContent("team.jpg, uploading")
+    expect(chipOf("team.jpg")).toHaveAttribute("data-status", "uploading")
+    expect(chipOf("scan.pdf")).toHaveTextContent("scan.pdf, upload failed")
+    expect(chipOf("scan.pdf")).toHaveAttribute("data-status", "failed")
+
+    // A failed file does not block sending once nothing is uploading.
+    rerender(
+      <AgentInput
+        attachments={[{ id: "b", kind: "file", name: "scan.pdf", status: "failed" }]}
+        defaultValue="Here are the files"
+      />
+    )
+    expect(screen.getByRole("button", { name: "Send" })).toBeEnabled()
+  })
+
+  it("turns into a drop zone while files are dragged over it and attaches what is dropped", () => {
+    const onAttachmentsChange = vi.fn()
+    const { container } = render(
+      <AgentInput
+        labels={{ dropHint: "Up to 25 MB each" }}
+        onAttachmentsChange={onAttachmentsChange}
+      />
+    )
+    const root = container.querySelector('[data-slot="agent-input"]')!
+    const frame = container.querySelector('[data-slot="agent-input-frame"]')!
+    const brief = new File(["pdf"], "brief.pdf", { type: "application/pdf" })
+    const dataTransfer = { files: [brief], types: ["Files"] }
+
+    // Dragged text is not a file, so nothing changes.
+    fireEvent.dragEnter(frame, { dataTransfer: { files: [], types: ["text/plain"] } })
+    expect(root).toHaveAttribute("data-dragging", "false")
+
+    fireEvent.dragEnter(frame, { dataTransfer })
+    expect(root).toHaveAttribute("data-dragging", "true")
+    expect(screen.getByText("Drop files to attach")).toBeInTheDocument()
+    expect(screen.getByText("Up to 25 MB each")).toBeInTheDocument()
+
+    fireEvent.drop(frame, { dataTransfer })
+    expect(root).toHaveAttribute("data-dragging", "false")
+    const [dropped] = onAttachmentsChange.mock.lastCall!
+    expect(dropped.map(({ file, kind, name }: AgentInputAttachment) => ({ file, kind, name }))).toEqual([
+      { file: brief, kind: "file", name: "brief.pdf" },
+    ])
+  })
+})
+
+describe("AgentInput voice", () => {
+  it("shows the microphone, then the dictation layout while recording", () => {
+    const voice = { onCancel: vi.fn(), onConfirm: vi.fn(), onStart: vi.fn(), recording: false }
+    const { container, rerender } = render(<AgentInput voice={voice} />)
+
+    fireEvent.click(screen.getByRole("button", { name: "Dictate" }))
+    expect(voice.onStart).toHaveBeenCalledTimes(1)
+
+    rerender(
+      <AgentInput voice={{ ...voice, elapsed: "0:12", recording: true, transcript: "Remind me to call Nour" }} />
+    )
+    expect(container.querySelector('[data-slot="agent-input"]')).toHaveAttribute("data-recording", "true")
+    expect(screen.queryByRole("textbox")).toBeNull()
+    expect(screen.getByText("Remind me to call Nour")).toHaveAttribute("aria-live", "polite")
+    expect(screen.getByText("0:12")).toBeInTheDocument()
+    expect(screen.queryByRole("button", { name: "Send" })).toBeNull()
+
+    fireEvent.click(screen.getByRole("button", { name: "Use dictation" }))
+    expect(voice.onConfirm).toHaveBeenCalledTimes(1)
+    fireEvent.click(screen.getByRole("button", { name: "Cancel dictation" }))
+    expect(voice.onCancel).toHaveBeenCalledTimes(1)
+  })
+
+  it("says it is listening until something is heard", () => {
+    render(
+      <AgentInput voice={{ onCancel: vi.fn(), onConfirm: vi.fn(), onStart: vi.fn(), recording: true }} />
+    )
+    expect(screen.getByText("Listening")).toBeInTheDocument()
   })
 })
 

@@ -2,12 +2,12 @@
 
 import * as React from "react"
 import {
-  DownloadIcon,
-  ListTodoIcon,
-  Maximize2Icon,
-  TerminalIcon,
-  XIcon,
-} from "lucide-react"
+  Close as CloseIcon,
+  Download as DownloadIcon,
+  ListAltCheck as ListAltCheckIcon,
+  OpenInFull as OpenInFullIcon,
+  Terminal as TerminalIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { Button } from "@/components/ui/button"
 import { RollingCount } from "@/components/ui/rolling-count"
@@ -47,6 +47,8 @@ type ApprovalPlanLabels = {
   expandPlan: string
   less: string
   more: (count: number) => string
+  /** Text of the counter badge on the plan, for example "0 of 6". */
+  progress: (done: number, total: number) => string
   todos: string
 }
 
@@ -87,6 +89,7 @@ const defaultPlanLabels: ApprovalPlanLabels = {
   expandPlan: "Expand plan",
   less: "Show less",
   more: (count) => `${count} more`,
+  progress: (done, total) => `${done} of ${total}`,
   todos: "To-dos",
 }
 
@@ -221,6 +224,11 @@ const ApprovalPlan = React.forwardRef<HTMLDivElement, ApprovalPlanProps>(
     ref
   ) {
     const labels = { ...defaultPlanLabels, ...labelOverrides }
+    // Nothing has started yet, so the plan's counter and bar read zero.
+    const planItems = plan.map((planStep) => ({
+      id: planStep.id,
+      label: planStep.title,
+    }))
     const countdown = useAutoApproveCountdown(autoApproveSeconds, () =>
       onApprove?.({ source: "timeout" })
     )
@@ -294,7 +302,7 @@ const ApprovalPlan = React.forwardRef<HTMLDivElement, ApprovalPlanProps>(
                         aria-hidden="true"
                         data-slot="approval-card-countdown-cancel"
                       >
-                        <XIcon strokeWidth="var(--bh-icon-stroke-250)" />
+                        <CloseIcon />
                       </span>
                     </button>
                   </TooltipTrigger>
@@ -334,13 +342,13 @@ const ApprovalPlan = React.forwardRef<HTMLDivElement, ApprovalPlanProps>(
                   size="icon-sm"
                   variant="ghost"
                 >
-                  <Maximize2Icon />
+                  <OpenInFullIcon />
                 </Button>
               ) : null}
             </>
           ) : undefined
         }
-        icon={<ListTodoIcon />}
+        icon={<ListAltCheckIcon />}
         onApprove={approve}
         onSecondary={viewPlan}
         ref={ref}
@@ -363,12 +371,11 @@ const ApprovalPlan = React.forwardRef<HTMLDivElement, ApprovalPlanProps>(
           </div>
         ) : null}
         <TaskListRoot surface="well">
-          <TaskListHeader count={plan.length}>{labels.todos}</TaskListHeader>
+          <TaskListHeader items={planItems} labels={{ progress: labels.progress }}>
+            {labels.todos}
+          </TaskListHeader>
           <TaskListPreview
-            items={plan.map((planStep) => ({
-              id: planStep.id,
-              label: planStep.title,
-            }))}
+            items={planItems}
             labels={{ less: labels.less, more: labels.more }}
             visibleCount={planPreviewCount}
           />

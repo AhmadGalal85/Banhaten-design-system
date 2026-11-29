@@ -8,7 +8,10 @@
     var(--bh-easing-emphasized) backwards;
   background-color: var(--bh-bg-raised);
   border-radius: var(--bh-radius-2xl-12);
-  box-shadow: var(--elevation-02);
+  /* 1px outer ring as an outline (snapped to whole device pixels), not the ring inside --elevation-02. */
+  box-shadow: var(--elevation-02-shadow);
+  outline: var(--bh-border-width-default) solid var(--elevation-02-ring);
+  outline-offset: 0;
   color: var(--bh-content-default);
   font-family: var(--bh-font-family);
   font-size: var(--bh-text-body-xs-regular-font-size);
@@ -164,7 +167,10 @@
 [data-slot="approval-card-option"][data-selected="true"] {
   background-color: var(--bh-bg-raised);
   border-color: transparent;
-  box-shadow: var(--elevation-02);
+  /* 1px outer ring as an outline (snapped to whole device pixels), not the ring inside --elevation-02. */
+  box-shadow: var(--elevation-02-shadow);
+  outline: var(--bh-border-width-default) solid var(--elevation-02-ring);
+  outline-offset: 0;
 }
 
 [data-slot="approval-card-option"][data-other="true"] {
@@ -336,7 +342,9 @@
 }
 
 [data-slot="approval-card-countdown"]:focus-visible {
-  box-shadow: var(--elevation-component-focus-outline);
+  box-shadow: var(--elevation-component-focus-outline-halo);
+  outline: var(--bh-border-width-default) solid var(--bh-border-focus);
+  outline-offset: 0;
 }
 
 [data-slot="approval-card-countdown-pie"] {

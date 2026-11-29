@@ -1,0 +1,97 @@
+/* A ring inside the hit area of a small Button, so it lines up with the
+   icon buttons beside it in a toolbar. */
+[data-slot="context-meter"] {
+  --context-meter-color: var(--bh-content-brand-default);
+
+  align-items: center;
+  background: transparent;
+  block-size: var(--bh-button-sm-height);
+  border: 0;
+  border-radius: var(--bh-radius-lg-8);
+  color: var(--bh-content-subtle);
+  display: inline-flex;
+  flex: none;
+  font-family: var(--bh-font-family);
+  font-size: var(--bh-text-body-xs-medium-font-size);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--bh-text-body-xs-medium-font-weight);
+  gap: var(--bh-space-sm-6);
+  justify-content: center;
+  letter-spacing: var(--bh-text-body-xs-medium-letter-spacing);
+  line-height: var(--bh-text-body-xs-medium-line-height);
+  margin: 0;
+  min-inline-size: var(--bh-button-sm-height);
+  outline: none;
+  padding: 0;
+  transition: background-color var(--bh-duration-fast) var(--bh-easing-standard);
+}
+
+[data-slot="context-meter"]:has(> [data-slot="context-meter-label"]) {
+  padding-inline: var(--bh-space-sm-6) var(--bh-space-md-8);
+}
+
+[data-slot="context-meter"][data-level="medium"] {
+  --context-meter-color: var(--bh-content-warning-default);
+}
+
+[data-slot="context-meter"][data-level="high"] {
+  --context-meter-color: var(--bh-content-danger-default);
+}
+
+button[data-slot="context-meter"] {
+  cursor: pointer;
+}
+
+button[data-slot="context-meter"]:hover,
+button[data-slot="context-meter"][aria-expanded="true"] {
+  background-color: var(--bh-interactive-ghost-hover);
+}
+
+button[data-slot="context-meter"]:active {
+  background-color: var(--bh-interactive-ghost-pressed);
+}
+
+/* 1px line as an inset outline, with the button halo around it. The meter
+   form takes focus too, so its tooltip is reachable from the keyboard. */
+[data-slot="context-meter"]:focus-visible {
+  box-shadow: var(--elevation-button-focus);
+  outline: var(--bh-border-width-default) solid var(--bh-border-brand-strong);
+  outline-offset: calc(-1 * var(--bh-border-width-default));
+}
+
+button[data-slot="context-meter"]:disabled {
+  --context-meter-color: var(--bh-content-disabled);
+
+  color: var(--bh-content-disabled);
+  cursor: default;
+  pointer-events: none;
+}
+
+[data-slot="context-meter-ring"] {
+  /* One step under the icons beside it, as in Figma. */
+  block-size: calc(var(--bh-space-3xl-16) + var(--bh-space-xxs-2));
+  flex: none;
+  inline-size: calc(var(--bh-space-3xl-16) + var(--bh-space-xxs-2));
+  /* The value starts at 12 o'clock and runs with the reading direction. */
+  transform: rotate(-90deg);
+}
+
+[dir="rtl"] [data-slot="context-meter-ring"] {
+  transform: rotate(-90deg) scaleY(-1);
+}
+
+[data-slot="context-meter-track"],
+[data-slot="context-meter-value"] {
+  fill: none;
+  stroke-width: calc(3 * var(--bh-space-xxxs-1));
+}
+
+[data-slot="context-meter-track"] {
+  stroke: var(--bh-border-default);
+}
+
+[data-slot="context-meter-value"] {
+  stroke: var(--context-meter-color);
+  transition: stroke var(--bh-duration-default) var(--bh-easing-standard),
+    stroke-dasharray var(--bh-duration-slow) var(--bh-easing-standard);
+}

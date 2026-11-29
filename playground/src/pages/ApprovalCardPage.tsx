@@ -1,5 +1,9 @@
 import * as React from "react"
-import { CalendarCheckIcon, GitCompareIcon, SendIcon } from "lucide-react"
+import {
+  CompareArrows as CompareArrowsIcon,
+  EventAvailable as EventAvailableIcon,
+  Send as SendIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 import {
   ApprovalCommand,
@@ -178,8 +182,8 @@ export function ApprovalCardPage() {
 
 const tones = [
   { tone: "info", icon: <SendIcon />, title: "Send the weekly report?", body: "It goes to the whole team at 9:00 AM." },
-  { tone: "warning", icon: <GitCompareIcon />, title: "Apply this change?", body: "3 files changed: 12 additions, 4 deletions." },
-  { tone: "success", icon: <CalendarCheckIcon />, title: "Book the meeting room?", body: "Room 2 is free on Mon 8 Mar at 10:00 AM." },
+  { tone: "warning", icon: <CompareArrowsIcon />, title: "Apply this change?", body: "3 files changed: 12 additions, 4 deletions." },
+  { tone: "success", icon: <EventAvailableIcon />, title: "Book the meeting room?", body: "Room 2 is free on Mon 8 Mar at 10:00 AM." },
 ] as const
 
 const alternatives: DocAlternative[] = [
@@ -344,12 +348,14 @@ ${withStatus(`<ApprovalPlan
   {
     id: "custom",
     title: "Custom card",
-    code: `import { GitCompareIcon } from "lucide-react"
+    code: `import {
+  CompareArrows as CompareArrowsIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 import { ApprovalFrame } from "@/components/ui/approval-card"
 
 ${withStatus(`<ApprovalFrame
   approveLabel="Apply"
-  icon={<GitCompareIcon />}
+  icon={<CompareArrowsIcon />}
   onApprove={() => setStatus("Change applied")}
   onSecondary={() => setStatus("Opened for review")}
   secondaryLabel="Review"
@@ -365,7 +371,7 @@ ${withStatus(`<ApprovalFrame
         {(report) => (
           <ApprovalFrame
             approveLabel="Apply"
-            icon={<GitCompareIcon />}
+            icon={<CompareArrowsIcon />}
             onApprove={() => report("Change applied")}
             onSecondary={() => report("Opened for review")}
             secondaryLabel="Review"
@@ -383,12 +389,16 @@ ${withStatus(`<ApprovalFrame
   {
     id: "tones",
     title: "Tones",
-    code: `import { CalendarCheckIcon, GitCompareIcon, SendIcon } from "lucide-react"
+    code: `import {
+  CompareArrows as CompareArrowsIcon,
+  EventAvailable as EventAvailableIcon,
+  Send as SendIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 const tones = [
   { tone: "info", icon: <SendIcon />, title: "Send the weekly report?", body: "It goes to the whole team at 9:00 AM." },
-  { tone: "warning", icon: <GitCompareIcon />, title: "Apply this change?", body: "3 files changed: 12 additions, 4 deletions." },
-  { tone: "success", icon: <CalendarCheckIcon />, title: "Book the meeting room?", body: "Room 2 is free on Mon 8 Mar at 10:00 AM." },
+  { tone: "warning", icon: <CompareArrowsIcon />, title: "Apply this change?", body: "3 files changed: 12 additions, 4 deletions." },
+  { tone: "success", icon: <EventAvailableIcon />, title: "Book the meeting room?", body: "Room 2 is free on Mon 8 Mar at 10:00 AM." },
 ] as const
 
 return (

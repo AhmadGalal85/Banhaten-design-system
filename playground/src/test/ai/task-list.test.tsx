@@ -34,15 +34,19 @@ function progressAt(done: number): TaskListItem[] {
 }
 
 describe("TaskList", () => {
-  it("renders statuses, a rolling counter, and a collapsible header", () => {
+  const bar = (container: HTMLElement) =>
+    container.querySelector('[data-slot="task-list-progress"] [role="progressbar"]')
+
+  it("renders statuses, a counter badge, a progress bar, and a collapsible header", () => {
     const onOpenChange = vi.fn()
     const { container } = render(<TaskList items={items} onOpenChange={onOpenChange} />)
 
     // Named by what it shows: the title, then the progress it summarizes.
     const header = screen.getByRole("button", { name: "To-dos 2 of 5 done" })
     expect(header).toHaveAttribute("aria-expanded", "true")
-    expect(container.querySelector('[data-slot="task-list-count"]')).toHaveTextContent("2/5")
+    expect(container.querySelector('[data-slot="task-list-count"]')).toHaveTextContent("2 of 5")
     expect(container.querySelector('[data-slot="task-list"]')).toHaveAttribute("data-state", "running")
+    expect(bar(container)).toHaveAttribute("aria-valuenow", "40")
     expect(container.querySelectorAll('[data-status="done"]')).toHaveLength(2)
     expect(container.querySelectorAll('[data-status="active"]')).toHaveLength(1)
     expect(screen.getByRole("list", { name: "To-dos" })).toBeInTheDocument()
@@ -52,49 +56,96 @@ describe("TaskList", () => {
     expect(onOpenChange).toHaveBeenCalledWith(false)
   })
 
-  it("moves the header icon from list to progress pie to check as work completes", () => {
+  it("moves the badge and the bar from idle to running to done as work completes", () => {
     const { container, rerender } = render(
       <TaskList items={progressAt(0).map(({ id, label }) => ({ id, label }))} />
     )
-    const icon = () => container.querySelector('[data-slot="task-list-header-icon"]')
-    const progress = () =>
-      container
-        .querySelector<HTMLElement>('[data-slot="task-list-progress"]')!
-        .style.getPropertyValue("--task-list-progress")
-    expect(icon()).toHaveAttribute("data-state", "idle")
+    const state = () => container.querySelector('[data-slot="task-list"]')
+    const count = () => container.querySelector('[data-slot="task-list-count"]')
+    expect(state()).toHaveAttribute("data-state", "idle")
+    expect(bar(container)).toHaveAttribute("aria-valuenow", "0")
     expect(screen.getByRole("button", { name: "To-dos 0 of 3 done" })).toBeInTheDocument()
 
     rerender(<TaskList items={progressAt(1)} />)
-    expect(icon()).toHaveAttribute("data-state", "running")
-    expect(progress()).toBe("33%")
+    expect(state()).toHaveAttribute("data-state", "running")
+    expect(bar(container)).toHaveAttribute("aria-valuenow", "33")
+    expect(count()).toHaveTextContent("1 of 3")
     expect(screen.getByRole("button", { name: "To-dos 1 of 3 done" })).toBeInTheDocument()
 
     rerender(<TaskList items={progressAt(3)} />)
-    expect(icon()).toHaveAttribute("data-state", "done")
-    expect(progress()).toBe("100%")
+    expect(state()).toHaveAttribute("data-state", "done")
+    expect(bar(container)).toHaveAttribute("aria-valuenow", "100")
+    expect(count()).toHaveAttribute("data-state", "done")
     expect(screen.getByRole("button", { name: "To-dos 3 of 3 done" })).toBeInTheDocument()
   })
 
-  it("shimmers only the active row", () => {
+  it("hides the bar from assistive technology, since the header reads the count", () => {
     const { container } = render(<TaskList items={items} />)
-    const shimmering = container.querySelectorAll(
-      '[data-slot="task-list-label-shine"] [data-slot="shimmer-text"][data-animated="true"]'
+    expect(container.querySelector('[data-slot="task-list-progress"]')).toHaveAttribute(
+      "aria-hidden",
+      "true"
     )
-    expect(shimmering).toHaveLength(1)
-    expect(shimmering[0].closest('[data-slot="task-list-item"]')).toHaveAttribute(
-      "data-status",
-      "active"
+  })
+
+  it("shows one icon per status and never changes the weight of a row", () => {
+    const { container } = render(
+      <TaskList
+        items={[
+          { id: "1", label: "Scaffold", status: "done" },
+          { id: "2", label: "Registry", status: "active" },
+          { id: "3", label: "Gating", status: "failed" },
+          { id: "4", label: "Checkout", status: "skipped" },
+          { id: "5", label: "Polish" },
+        ]}
+      />
     )
+    const rows = [...container.querySelectorAll('[data-slot="task-list-item"]')]
+    expect(rows.map((row) => row.getAttribute("data-status"))).toEqual([
+      "done",
+      "active",
+      "failed",
+      "skipped",
+      "pending",
+    ])
+    // The running row spins the shared Spinner; no label shimmers any more.
+    expect(rows[1].querySelector('[data-icon="active"]')).toHaveAttribute("data-slot", "spinner")
+    expect(container.querySelector('[data-slot="shimmer-text"]')).toBeNull()
+    // A failed or skipped row means work started, even with one task done.
+    expect(container.querySelector('[data-slot="task-list"]')).toHaveAttribute("data-state", "running")
+  })
+
+  it("shows a row's meta at its end and a retry button only on failed rows", () => {
+    const onRetry = vi.fn()
+    const failed = { id: "2", label: "Registry", status: "failed" as const }
+    render(
+      <TaskList
+        items={[{ id: "1", label: "Scaffold", meta: "12s", status: "done" }, failed]}
+        onRetry={onRetry}
+      />
+    )
+
+    const [done, broken] = screen.getAllByRole("listitem")
+    expect(within(done).getByText("12s")).toHaveAttribute("data-slot", "task-list-item-meta")
+    expect(within(done).queryByRole("button")).toBeNull()
+
+    // Named "Retry" and described by the task it belongs to.
+    const retry = within(broken).getByRole("button", { name: "Retry" })
+    expect(retry).toHaveAccessibleDescription("Registry")
+    fireEvent.click(retry)
+    expect(onRetry).toHaveBeenCalledWith(failed)
+  })
+
+  it("offers no retry without a handler", () => {
+    render(<TaskList items={[{ id: "1", label: "Registry", status: "failed" }]} />)
+    expect(screen.queryByRole("button", { name: "Retry" })).toBeNull()
   })
 
   it("reads 0 of 0 and stays idle without items", () => {
     const { container } = render(<TaskList items={[]} />)
 
     expect(screen.getByRole("button", { name: "To-dos 0 of 0 done" })).toBeInTheDocument()
-    expect(container.querySelector('[data-slot="task-list-header-icon"]')).toHaveAttribute(
-      "data-state",
-      "idle"
-    )
+    expect(container.querySelector('[data-slot="task-list"]')).toHaveAttribute("data-state", "idle")
+    expect(bar(container)).toHaveAttribute("aria-valuenow", "0")
     expect(screen.getByRole("list", { name: "To-dos" })).toBeEmptyDOMElement()
   })
 
@@ -109,34 +160,34 @@ describe("TaskList", () => {
   })
 
   it("accepts localized labels and names the toggle with its title and progress", () => {
-    render(
+    const { container } = render(
       <TaskList
         items={items}
-        labels={{ count: (done, total) => `${done} من ${total} مكتملة` }}
+        labels={{
+          count: (done, total) => `${done} من ${total} مكتملة`,
+          progress: (done, total) => `${done} من ${total}`,
+        }}
         title="المهام"
       />
     )
 
     expect(screen.getByRole("button", { name: "المهام 2 من 5 مكتملة" })).toBeInTheDocument()
+    expect(container.querySelector('[data-slot="task-list-count"]')).toHaveTextContent("2 من 5")
     expect(screen.getByRole("list", { name: "المهام" })).toBeInTheDocument()
   })
 
   it("composes a static header and a preview fold from its parts", () => {
     const { container } = render(
       <TaskListRoot surface="well">
-        <TaskListHeader count={items.length} items={items}>
-          To-dos
-        </TaskListHeader>
+        <TaskListHeader items={items}>To-dos</TaskListHeader>
         <TaskListPreview items={items} visibleCount={3} />
       </TaskListRoot>
     )
 
+    // With items the static header summarizes them, in the badge and the bar.
     expect(screen.queryByRole("button", { name: /To-dos/ })).toBeNull()
-    expect(container.querySelector('[data-slot="task-list-count"]')).toHaveTextContent("5")
-    expect(container.querySelector('[data-slot="task-list-header-icon"]')).toHaveAttribute(
-      "data-state",
-      "running"
-    )
+    expect(container.querySelector('[data-slot="task-list-count"]')).toHaveTextContent("2 of 5")
+    expect(bar(container)).toHaveAttribute("aria-valuenow", "40")
 
     // The header names the rows; folded rows stay unmounted until revealed.
     const shown = screen.getByRole("list", { name: "To-dos" })
@@ -148,6 +199,18 @@ describe("TaskList", () => {
     expect(screen.getByRole("button", { name: "Show less" })).toHaveAttribute("aria-expanded", "true")
     expect(screen.getAllByRole("list", { name: "To-dos" })).toHaveLength(2)
     expect(screen.getAllByRole("listitem")).toHaveLength(5)
+  })
+
+  it("shows a plain count and no bar when a static header gets no items", () => {
+    const { container } = render(
+      <TaskListRoot>
+        <TaskListHeader count={5}>To-dos</TaskListHeader>
+        <TaskListPreview items={items} visibleCount={5} />
+      </TaskListRoot>
+    )
+
+    expect(container.querySelector('[data-slot="task-list-count"]')).toHaveTextContent("5")
+    expect(container.querySelector('[data-slot="task-list-progress"]')).toBeNull()
   })
 
   it("starts rows flush and unnamed when a composition has no header", () => {

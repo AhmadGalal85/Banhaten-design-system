@@ -1,5 +1,5 @@
 {
-  "description": "Composable AI prompt field with an auto-growing editor, slash-command skill palette, skill and attachment chips, an add menu for files, skills, and models, prompt enhancement with an optional sweeping ring, a send action, and notice strips that tuck under the frame.",
+  "description": "AI prompt composer with the text on top and one toolbar underneath: an add menu for photos and files, skills under Tools or pinned as toggles, a model selector, dictation, send or stop, attachment chips with upload states, a drop zone, a slash-command skill palette, prompt enhancement, and notice strips that tuck under the frame.",
   "lifecycle": "stable",
   "since": "0.5.0",
   "figma": {
@@ -20,14 +20,16 @@
     ]
   },
   "dependencies": {
-    "lucide-react": "^1.17.0"
+    "@nine-thirty-five/material-symbols-react": "^2.7.0"
   },
   "registryDependencies": [
     "button",
     "menu",
+    "model-selector",
     "shimmer-text",
     "spinner",
-    "tag"
+    "tag",
+    "tool-button"
   ],
   "parts": [
     "AgentInput",
@@ -69,17 +71,17 @@
     "models": {
       "type": "readonly AgentInputModel[]",
       "default": "[]",
-      "description": "Selectable models with name, description, meta, and icon."
+      "description": "Selectable models with name, hint, and icon, shown in the model selector of the toolbar."
     },
     "skills": {
       "type": "readonly AgentInputSkill[]",
       "default": "[]",
-      "description": "Skills available from the add menu and the slash palette."
+      "description": "Skills available under Tools and from the slash palette; a pinned skill is a toggle in the toolbar."
     },
     "attachments": {
       "type": "readonly AgentInputAttachment[]",
       "default": null,
-      "description": "Controlled attachment chips; omit to let the field own picked files."
+      "description": "Controlled attachment chips, each with an optional uploading or failed status; omit to let the field own picked files."
     },
     "onAttachmentsChange": {
       "type": "(attachments: AgentInputAttachment[]) => void",
@@ -89,23 +91,62 @@
     "labels": {
       "type": "Partial<AgentInputLabels>",
       "default": "English",
-      "description": "Localized placeholder, menu, action, and remove copy."
+      "description": "Localized placeholder, toolbar, dictation, drop zone, and remove copy."
     },
     "notices": {
       "type": "React.ReactNode",
       "default": null,
       "description": "AgentInputNotice strips stacked behind the top edge of the frame; falsy children are ignored.",
       "since": "0.8.0"
+    },
+    "streaming": {
+      "type": "boolean",
+      "default": false,
+      "description": "An answer is streaming: Send becomes Stop and Enter no longer sends.",
+      "since": "unreleased"
+    },
+    "onStop": {
+      "type": "() => void",
+      "default": null,
+      "description": "Called when the stop button is pressed while streaming.",
+      "since": "unreleased"
+    },
+    "voice": {
+      "type": "AgentInputVoice",
+      "default": null,
+      "description": "Shows the microphone and, while recording, the dictation layout with the transcript, a waveform, the elapsed time, cancel, and confirm.",
+      "since": "unreleased"
+    },
+    "toolLabels": {
+      "type": "\"auto\" | \"show\" | \"hide\"",
+      "default": "auto",
+      "description": "auto folds the Tools and pinned-skill labels to icons when the toolbar runs out of room.",
+      "since": "unreleased"
+    },
+    "toolbarStart": {
+      "type": "React.ReactNode",
+      "default": null,
+      "description": "Extra controls after the add, Tools, and pinned-skill buttons.",
+      "since": "unreleased"
+    },
+    "toolbarEnd": {
+      "type": "React.ReactNode",
+      "default": null,
+      "description": "Extra controls before voice and send, such as a ContextMeter.",
+      "since": "unreleased"
     }
   },
   "states": [
     "idle",
     "enhancing",
-    "enhanced"
+    "enhanced",
+    "streaming",
+    "recording",
+    "dragging"
   ],
   "recommendedFor": [
-    "The prompt composer of an AI chat or agent, with attachments, skills, models, and send",
-    "Notices under the composer, such as turning on notifications or a model being unavailable"
+    "The prompt composer of an AI chat or agent, with attachments, skills, a model, dictation, and send",
+    "Notices under the composer, such as a chat that is almost full or a model being unavailable"
   ],
   "avoidWhen": [
     "Plain multi-line text in a form; use Textarea",
@@ -113,7 +154,7 @@
   ],
   "rtl": {
     "inheritsDirection": true,
-    "layout": "The editor, chips, palette, notices, and action row use logical spacing; the add menu and slash palette open toward the logical start."
+    "layout": "The editor, chips, palette, notices, and toolbar use logical spacing; menus open toward the logical start or end of their trigger."
   },
   "files": [
     {
@@ -146,9 +187,14 @@
     "--bh-agent-input-palette-width",
     "--bh-agent-input-ring-duration",
     "--bh-agent-input-ring-width",
+    "--bh-bg-brand-subtle",
     "--bh-bg-muted",
     "--bh-bg-raised",
     "--bh-bg-subtle",
+    "--bh-border-brand-strong",
+    "--bh-border-danger-strong",
+    "--bh-border-default",
+    "--bh-border-focus",
     "--bh-border-subtle",
     "--bh-border-width-default",
     "--bh-button-sm-height",
@@ -156,26 +202,31 @@
     "--bh-content-accent-blue-default",
     "--bh-content-accent-fuchsia-default",
     "--bh-content-accent-purple-default",
+    "--bh-content-brand-default",
+    "--bh-content-danger-default",
     "--bh-content-default",
     "--bh-content-disabled",
     "--bh-content-muted",
     "--bh-content-subtle",
     "--bh-duration-default",
+    "--bh-duration-fast",
     "--bh-duration-moderate",
+    "--bh-duration-slow",
     "--bh-easing-emphasized",
+    "--bh-easing-standard",
     "--bh-font-family",
-    "--bh-icon-stroke-225",
     "--bh-menu-bg",
     "--bh-menu-item-hover-bg",
     "--bh-menu-item-radius",
     "--bh-menu-radius",
     "--bh-opacity-0",
     "--bh-opacity-100",
-    "--bh-radius-2xl-12",
+    "--bh-radius-3xl-16",
+    "--bh-radius-full",
     "--bh-radius-xs-2",
     "--bh-space-2xl-14",
+    "--bh-space-4xl-20",
     "--bh-space-6xl-32",
-    "--bh-space-lg-10",
     "--bh-space-md-8",
     "--bh-space-sm-6",
     "--bh-space-xl-12",
@@ -184,10 +235,14 @@
     "--bh-text-body-2xs-regular-font-size",
     "--bh-text-body-2xs-regular-font-weight",
     "--bh-text-body-2xs-regular-line-height",
-    "--bh-text-body-sm-regular-font-size",
-    "--bh-text-body-sm-regular-font-weight",
-    "--bh-text-body-sm-regular-letter-spacing",
-    "--bh-text-body-sm-regular-line-height",
+    "--bh-text-body-md-regular-font-size",
+    "--bh-text-body-md-regular-font-weight",
+    "--bh-text-body-md-regular-letter-spacing",
+    "--bh-text-body-md-regular-line-height",
+    "--bh-text-body-sm-medium-font-size",
+    "--bh-text-body-sm-medium-font-weight",
+    "--bh-text-body-sm-medium-letter-spacing",
+    "--bh-text-body-sm-medium-line-height",
     "--bh-text-body-xs-regular-font-size",
     "--bh-text-body-xs-regular-font-weight",
     "--bh-text-body-xs-regular-letter-spacing",
@@ -198,8 +253,9 @@
     "--bh-text-body-xs-underline-letter-spacing",
     "--bh-text-body-xs-underline-line-height",
     "--bh-z-popover",
-    "--elevation-02",
-    "--elevation-component-focus-outline",
-    "--elevation-menu"
+    "--elevation-01-shadow",
+    "--elevation-component-focus-outline-halo",
+    "--elevation-menu-ring",
+    "--elevation-menu-shadow"
   ]
 }

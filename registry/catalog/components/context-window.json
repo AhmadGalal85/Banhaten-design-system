@@ -1,0 +1,144 @@
+{
+  "description": "The detail behind a Context Meter: how full the chat context is, a stacked bar and legend of what fills it, a note on when it compacts, and actions.",
+  "lifecycle": "beta",
+  "since": "unreleased",
+  "figma": {
+    "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=6780-106383",
+    "components": [
+      {
+        "name": "Context window",
+        "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=7914-6305"
+      }
+    ]
+  },
+  "dependencies": {},
+  "parts": [
+    "ContextWindow"
+  ],
+  "supportedExports": [
+    {
+      "source": "components/context-window.tsx",
+      "values": [
+        "ContextWindow"
+      ]
+    }
+  ],
+  "props": {
+    "used": {
+      "type": "number",
+      "default": null,
+      "description": "How much of the context is in use."
+    },
+    "total": {
+      "type": "number",
+      "default": null,
+      "description": "Size of the whole context, in the same unit as used."
+    },
+    "segments": {
+      "type": "readonly ContextWindowSegment[]",
+      "default": null,
+      "description": "What fills the context: id, label, value, and an optional valueLabel and tone."
+    },
+    "summary": {
+      "type": "React.ReactNode",
+      "default": null,
+      "description": "One line under the title, such as 84k of 200k tokens used in this chat."
+    },
+    "note": {
+      "type": "React.ReactNode",
+      "default": null,
+      "description": "Small print above the actions, such as when the chat compacts on its own."
+    },
+    "actions": {
+      "type": "React.ReactNode",
+      "default": null,
+      "description": "Buttons under the note, such as Compact now and New chat."
+    },
+    "surface": {
+      "type": "\"card\" | \"plain\"",
+      "default": "card",
+      "description": "card draws its own raised surface; plain leaves it to a Popover."
+    },
+    "labels": {
+      "type": "Partial<ContextWindowLabels>",
+      "default": "English",
+      "description": "Accessible name of the bar."
+    }
+  },
+  "variants": [
+    "card",
+    "plain"
+  ],
+  "recommendedFor": [
+    "Explaining what fills a chat's context when the person opens the Context Meter",
+    "Offering a way out, such as compacting or starting a new chat"
+  ],
+  "avoidWhen": [
+    "Plan limits that reset on a date; use Usage Card",
+    "A single progress value; use Progress"
+  ],
+  "features": [
+    "stacked bar",
+    "legend",
+    "RTL"
+  ],
+  "rtl": {
+    "inheritsDirection": true,
+    "layout": "The bar fills from the reading start and legend values sit at the reading end."
+  },
+  "files": [
+    {
+      "source": "components/context-window.css",
+      "target": "{{ui}}/context-window.css"
+    },
+    {
+      "source": "components/context-window.tsx",
+      "target": "{{ui}}/context-window.tsx"
+    }
+  ],
+  "examples": [
+    "examples/context-window-demo.tsx"
+  ],
+  "tokens": [
+    "--bh-bg-accent-amber-default",
+    "--bh-bg-accent-golden-default",
+    "--bh-bg-accent-purple-default",
+    "--bh-bg-accent-sky-base",
+    "--bh-bg-danger-default",
+    "--bh-bg-neutral-default",
+    "--bh-bg-neutral-soft",
+    "--bh-bg-raised",
+    "--bh-bg-success-default",
+    "--bh-border-subtle",
+    "--bh-border-width-default",
+    "--bh-content-default",
+    "--bh-content-subtle",
+    "--bh-font-family",
+    "--bh-interactive-indicator-default",
+    "--bh-radius-2xl-12",
+    "--bh-radius-full",
+    "--bh-space-18xl-320",
+    "--bh-space-3xl-16",
+    "--bh-space-md-8",
+    "--bh-space-sm-6",
+    "--bh-space-xl-12",
+    "--bh-space-xs-4",
+    "--bh-space-xxxs-1",
+    "--bh-text-body-2xs-regular-font-size",
+    "--bh-text-body-2xs-regular-font-weight",
+    "--bh-text-body-2xs-regular-letter-spacing",
+    "--bh-text-body-2xs-regular-line-height",
+    "--bh-text-body-sm-semibold-font-size",
+    "--bh-text-body-sm-semibold-font-weight",
+    "--bh-text-body-sm-semibold-letter-spacing",
+    "--bh-text-body-sm-semibold-line-height",
+    "--bh-text-body-xs-medium-font-weight",
+    "--bh-text-body-xs-regular-font-size",
+    "--bh-text-body-xs-regular-font-weight",
+    "--bh-text-body-xs-regular-letter-spacing",
+    "--bh-text-body-xs-regular-line-height",
+    "--elevation-04",
+    "--elevation-04-ring",
+    "--elevation-04-shadow"
+  ]
+}

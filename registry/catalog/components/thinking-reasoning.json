@@ -12,7 +12,7 @@
     ]
   },
   "dependencies": {
-    "lucide-react": "^1.17.0",
+    "@nine-thirty-five/material-symbols-react": "^2.7.0",
     "@radix-ui/react-collapsible": "^1.1.15"
   },
   "registryDependencies": [
@@ -93,6 +93,8 @@
     "examples/thinking-reasoning-demo.tsx"
   ],
   "tokens": [
+    "--bh-border-focus",
+    "--bh-border-width-default",
     "--bh-content-muted",
     "--bh-content-subtle",
     "--bh-duration-fast",
@@ -102,7 +104,6 @@
     "--bh-easing-emphasized",
     "--bh-easing-standard",
     "--bh-font-family",
-    "--bh-icon-stroke-180",
     "--bh-opacity-0",
     "--bh-opacity-100",
     "--bh-radius-sm-4",
@@ -120,7 +121,7 @@
     "--bh-thinking-reasoning-fade",
     "--bh-thinking-reasoning-max-height",
     "--bh-thinking-reasoning-width",
-    "--elevation-component-focus-outline",
-    "--elevation-component-focus-stroke"
+    "--elevation-component-focus-outline-halo",
+    "--elevation-component-focus-ring"
   ]
 }

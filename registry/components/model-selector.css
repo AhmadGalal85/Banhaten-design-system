@@ -1,0 +1,7 @@
+/* Only the chosen row draws a check. Rows without one keep its place, so the
+   hints end on one line down the list. */
+[data-model-selector-menu="true"]
+  [data-slot="menu-item"][data-state="unchecked"]
+  [data-slot="menu-item-meta"] {
+  margin-inline-end: calc(var(--bh-menu-trailing-icon-size) + var(--bh-menu-item-gap));
+}

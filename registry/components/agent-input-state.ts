@@ -4,6 +4,8 @@ type AgentInputPhase = "idle" | "enhancing" | "enhanced"
 
 type AgentInputModel = {
   description?: string
+  /** One or two words beside the name in the model selector, such as "Fastest". */
+  hint?: string
   icon?: React.ReactNode
   id: string
   /** Secondary detail such as the context window. */
@@ -15,6 +17,11 @@ type AgentInputSkill = {
   icon?: React.ReactNode
   id: string
   name: string
+  /**
+   * Shows the skill as a toggle in the toolbar instead of inside the Tools
+   * menu. A pinned skill shows its state on the button, so it adds no chip.
+   */
+  pinned?: boolean
 }
 
 type AgentInputAttachment = {
@@ -23,6 +30,27 @@ type AgentInputAttachment = {
   id: string
   kind: "image" | "file"
   name: string
+  /**
+   * `uploading` shows a spinner and holds Send back until it clears; `failed`
+   * marks the chip so the person can remove it. Leave it out once uploaded.
+   */
+  status?: "uploading" | "failed"
+}
+
+/** Dictation, driven by the host: it records, transcribes, and reports back. */
+type AgentInputVoice = {
+  /** Time shown beside the waveform while recording, such as "0:12". */
+  elapsed?: React.ReactNode
+  /** Called when the person discards the recording. */
+  onCancel: () => void
+  /** Called when the person accepts the recording. */
+  onConfirm: () => void
+  /** Called when the person presses the microphone. */
+  onStart: () => void
+  /** Swaps the editor and toolbar for the transcript and waveform. */
+  recording: boolean
+  /** What has been heard so far. */
+  transcript?: React.ReactNode
 }
 
 type AgentInputPayload = {
@@ -36,8 +64,14 @@ type AgentInputLabels = {
   addFiles: string
   addMenu: string
   addPhotos: string
+  /** Second line of the drop zone, such as the allowed types and size. */
+  dropHint: string
+  /** First line of the drop zone shown while files are dragged over the field. */
+  dropTitle: string
   enhance: string
   enhancing: string
+  /** Shown in place of the transcript until something is heard. */
+  listening: string
   model: string
   noSkills: string
   placeholder: string
@@ -46,6 +80,18 @@ type AgentInputLabels = {
   revert: string
   send: string
   skills: string
+  /** Replaces Send while an answer streams. */
+  stop: string
+  /** The toolbar button that opens the skills menu. */
+  tools: string
+  /** Read after the name of an attachment whose upload failed. */
+  uploadFailed: string
+  /** Read after the name of an attachment that is still uploading. */
+  uploading: string
+  /** The microphone button. */
+  voice: string
+  voiceCancel: string
+  voiceConfirm: string
 }
 
 type AttachmentKind = AgentInputAttachment["kind"]
@@ -148,6 +194,7 @@ export type {
   AgentInputPayload,
   AgentInputPhase,
   AgentInputSkill,
+  AgentInputVoice,
   AttachmentKind,
   Chip,
   ChipEntry,

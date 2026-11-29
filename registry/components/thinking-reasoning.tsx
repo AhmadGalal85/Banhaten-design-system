@@ -2,7 +2,9 @@
 
 import * as React from "react"
 import * as CollapsiblePrimitive from "@radix-ui/react-collapsible"
-import { ChevronDownIcon } from "lucide-react"
+import {
+  KeyboardArrowDown as KeyboardArrowDownIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { cn } from "@/lib/utils"
 import { ShimmerText } from "@/components/ui/shimmer-text"
@@ -223,10 +225,9 @@ const ThinkingReasoning = React.forwardRef<HTMLDivElement, ThinkingReasoningProp
                 </span>
               )}
               {done ? (
-                <ChevronDownIcon
+                <KeyboardArrowDownIcon
                   aria-hidden="true"
                   data-slot="thinking-reasoning-chevron"
-                  strokeWidth="var(--bh-icon-stroke-180)"
                 />
               ) : null}
             </button>

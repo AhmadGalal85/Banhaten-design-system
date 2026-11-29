@@ -1,0 +1,101 @@
+{
+  "description": "A compact trigger that names the model in use and opens a short list of models, each with a hint and a check on the chosen one.",
+  "lifecycle": "beta",
+  "since": "unreleased",
+  "figma": {
+    "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=6780-106383",
+    "components": [
+      {
+        "name": "Model selector",
+        "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=7914-6690"
+      }
+    ]
+  },
+  "dependencies": {},
+  "registryDependencies": [
+    "menu",
+    "tool-button"
+  ],
+  "parts": [
+    "ModelSelector"
+  ],
+  "supportedExports": [
+    {
+      "source": "components/model-selector.tsx",
+      "values": [
+        "ModelSelector"
+      ]
+    }
+  ],
+  "props": {
+    "models": {
+      "type": "readonly ModelSelectorModel[]",
+      "default": null,
+      "description": "Models with id, name, and an optional hint, icon, and disabled flag."
+    },
+    "value": {
+      "type": "string",
+      "default": null,
+      "description": "Controlled model id; use defaultValue for uncontrolled usage. Falls back to the first model."
+    },
+    "onValueChange": {
+      "type": "(id: string) => void",
+      "default": null,
+      "description": "Called with the id of the picked model."
+    },
+    "label": {
+      "type": "string",
+      "default": "Model",
+      "description": "Label above the list; it also opens the trigger's accessible name."
+    },
+    "children": {
+      "type": "React.ReactNode",
+      "default": null,
+      "description": "Extra menu items under the list, after a separator, such as More models."
+    },
+    "side": {
+      "type": "\"top\" | \"right\" | \"bottom\" | \"left\"",
+      "default": "top",
+      "description": "Side of the trigger the menu opens on."
+    },
+    "align": {
+      "type": "\"start\" | \"center\" | \"end\"",
+      "default": "end",
+      "description": "Where the menu lines up with the trigger."
+    }
+  },
+  "recommendedFor": [
+    "Choosing the model inside or beside an AI prompt field",
+    "A short list of two to five models, each with a one-word hint"
+  ],
+  "avoidWhen": [
+    "Long or searchable lists of models; use Autocomplete or Command",
+    "General single-choice settings; use Select"
+  ],
+  "features": [
+    "controlled state",
+    "uncontrolled state",
+    "RTL"
+  ],
+  "rtl": {
+    "inheritsDirection": true,
+    "layout": "The trigger and the menu rows follow the reading direction; Menu resolves keyboard direction itself."
+  },
+  "files": [
+    {
+      "source": "components/model-selector.css",
+      "target": "{{ui}}/model-selector.css"
+    },
+    {
+      "source": "components/model-selector.tsx",
+      "target": "{{ui}}/model-selector.tsx"
+    }
+  ],
+  "examples": [
+    "examples/model-selector-demo.tsx"
+  ],
+  "tokens": [
+    "--bh-menu-item-gap",
+    "--bh-menu-trailing-icon-size"
+  ]
+}

@@ -124,6 +124,8 @@
     "--bh-border-brand-subtle",
     "--bh-border-subtle",
     "--bh-border-width-default",
+    "--bh-chat-reactions-offset",
+    "--bh-chat-reactions-ring",
     "--bh-content-brand-default",
     "--bh-content-default",
     "--bh-content-on-brand",

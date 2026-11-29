@@ -1,0 +1,111 @@
+{
+  "description": "Plan limits that reset on a date: one row per limit with a label, what has been used, a bar, and when it resets, plus a badge and a footer action.",
+  "lifecycle": "beta",
+  "since": "unreleased",
+  "figma": {
+    "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=6780-106383",
+    "components": [
+      {
+        "name": "Usage card",
+        "url": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=7914-6409"
+      }
+    ]
+  },
+  "dependencies": {},
+  "registryDependencies": [
+    "progress"
+  ],
+  "parts": [
+    "UsageCard"
+  ],
+  "supportedExports": [
+    {
+      "source": "components/usage-card.tsx",
+      "values": [
+        "UsageCard"
+      ]
+    }
+  ],
+  "props": {
+    "items": {
+      "type": "readonly UsageCardItem[]",
+      "default": null,
+      "description": "Limits with id, label, value, and an optional max, valueLabel, hint, and tone."
+    },
+    "title": {
+      "type": "React.ReactNode",
+      "default": "Usage",
+      "description": "Heading of the card."
+    },
+    "badge": {
+      "type": "React.ReactNode",
+      "default": null,
+      "description": "Shown beside the title, such as a Badge naming the plan."
+    },
+    "footer": {
+      "type": "React.ReactNode",
+      "default": null,
+      "description": "Under a hairline at the bottom, such as a See plans Button."
+    }
+  },
+  "recommendedFor": [
+    "Showing how much of a plan's weekly or monthly limits is used, in an account menu or settings",
+    "Limits that reset on a date"
+  ],
+  "avoidWhen": [
+    "How full one chat's context is; use Context Meter and Context Window",
+    "Dashboards of business metrics; use Card with a chart"
+  ],
+  "features": [
+    "RTL"
+  ],
+  "rtl": {
+    "inheritsDirection": true,
+    "layout": "Labels start each row, values end it, and bars fill from the reading start."
+  },
+  "files": [
+    {
+      "source": "components/usage-card.css",
+      "target": "{{ui}}/usage-card.css"
+    },
+    {
+      "source": "components/usage-card.tsx",
+      "target": "{{ui}}/usage-card.tsx"
+    }
+  ],
+  "examples": [
+    "examples/usage-card-demo.tsx"
+  ],
+  "tokens": [
+    "--bh-bg-raised",
+    "--bh-border-subtle",
+    "--bh-border-width-default",
+    "--bh-content-default",
+    "--bh-content-subtle",
+    "--bh-font-family",
+    "--bh-radius-2xl-12",
+    "--bh-space-18xl-320",
+    "--bh-space-2xl-14",
+    "--bh-space-3xl-16",
+    "--bh-space-5xl-24",
+    "--bh-space-md-8",
+    "--bh-space-sm-6",
+    "--bh-space-xl-12",
+    "--bh-text-body-2xs-regular-font-size",
+    "--bh-text-body-2xs-regular-font-weight",
+    "--bh-text-body-2xs-regular-letter-spacing",
+    "--bh-text-body-2xs-regular-line-height",
+    "--bh-text-body-sm-semibold-font-size",
+    "--bh-text-body-sm-semibold-font-weight",
+    "--bh-text-body-sm-semibold-letter-spacing",
+    "--bh-text-body-sm-semibold-line-height",
+    "--bh-text-body-xs-medium-font-weight",
+    "--bh-text-body-xs-regular-font-size",
+    "--bh-text-body-xs-regular-font-weight",
+    "--bh-text-body-xs-regular-letter-spacing",
+    "--bh-text-body-xs-regular-line-height",
+    "--elevation-04",
+    "--elevation-04-ring",
+    "--elevation-04-shadow"
+  ]
+}
