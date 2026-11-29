@@ -15,7 +15,9 @@ const execFileAsync = promisify(execFile)
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 // 0.5 adds AI components and ECharts sources; retain a bounded size gate.
 // 0.12 ships all ten avatar portraits (about 250 KB packed).
-const maxPackedSize = 1_200_000
+// 0.14 adds five AI components and their docs, and the registry index grows
+// with them (1.25 MB packed).
+const maxPackedSize = 1_350_000
 const artifact = await createPackedArtifact(repoRoot)
 
 try {

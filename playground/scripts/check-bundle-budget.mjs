@@ -14,7 +14,12 @@ if (!entry) {
 }
 
 const budgets = {
-  initialJavaScriptGzip: 160 * 1024,
+  // 172 since the move to Material Symbols: the icon package keeps every icon
+  // of a style in one module, so all icons the site uses load with the entry
+  // chunk (about 22 KiB gzipped) instead of splitting across lazy chunks.
+  // 180 since the shell's search field is the DS Input rather than a raw
+  // <input> (178.5 KiB in 0.14.0).
+  initialJavaScriptGzip: 180 * 1024,
   initialCssGzip: 110 * 1024,
   entryJavaScriptRaw: 550 * 1024,
   lazyJavaScriptRaw: 400 * 1024,
