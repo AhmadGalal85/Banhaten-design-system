@@ -32,14 +32,14 @@ export const radiusModes: { id: RadiusMode; label: string }[] = [
   { id: "sharp", label: "Sharp" },
 ]
 
-const staticPageAliases = Object.fromEntries(
-  staticPageDefinitions.flatMap((definition) =>
-    [
-      definition.id,
-      ...("aliases" in definition ? definition.aliases : []),
-    ].map((alias) => [alias, definition.id])
-  )
-) as Record<string, StaticPlaygroundPage>
+// A page's own id always wins over another page's alias: Slideout lists
+// "sheet" so searches find it, but #sheet still opens the deprecated Sheet page.
+const staticPageAliases = Object.fromEntries([
+  ...staticPageDefinitions.flatMap((definition) =>
+    ("aliases" in definition ? definition.aliases : []).map((alias) => [alias, definition.id])
+  ),
+  ...staticPageDefinitions.map((definition) => [definition.id, definition.id]),
+]) as Record<string, StaticPlaygroundPage>
 
 export const pageAliases: Record<string, PlaygroundPage> = {
   ...staticPageAliases,
@@ -222,8 +222,8 @@ export function NavGroupSection({
               aria-current={isActive ? "page" : undefined}
               className={
                 isActive
-                  ? "block min-w-0 rounded-md bg-accent px-2 py-1.5 font-medium text-foreground outline-none focus-visible:shadow-[var(--elevation-component-focus-stroke)]"
-                  : "block min-w-0 rounded-md px-2 py-1.5 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground outline-none focus-visible:shadow-[var(--elevation-component-focus-stroke)]"
+                  ? "block min-w-0 rounded-md bg-accent px-2 py-1.5 font-medium text-foreground outline-none focus-visible:outline-solid focus-visible:outline-[length:var(--bh-border-width-default)] focus-visible:outline-offset-[calc(var(--bh-border-width-default)*-1)] focus-visible:outline-[color:var(--bh-border-focus)] focus-visible:shadow-[var(--elevation-component-focus-ring)]"
+                  : "block min-w-0 rounded-md px-2 py-1.5 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground outline-none focus-visible:outline-solid focus-visible:outline-[length:var(--bh-border-width-default)] focus-visible:outline-offset-[calc(var(--bh-border-width-default)*-1)] focus-visible:outline-[color:var(--bh-border-focus)] focus-visible:shadow-[var(--elevation-component-focus-ring)]"
               }
               href={item.href}
             >

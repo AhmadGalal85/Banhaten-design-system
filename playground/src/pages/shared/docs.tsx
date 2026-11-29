@@ -1,5 +1,9 @@
 import * as React from "react"
-import { CheckIcon, ChevronDownIcon, CopyIcon } from "lucide-react"
+import {
+  Check as CheckIcon,
+  ContentCopy as ContentCopyIcon,
+  KeyboardArrowDown as KeyboardArrowDownIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -220,9 +224,9 @@ export function DocsDisclosure({
       id={id}
       ref={detailsRef}
     >
-      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-lg px-4 py-3 text-sm font-medium outline-none focus-visible:shadow-[var(--elevation-component-focus-stroke)] [&::-webkit-details-marker]:hidden">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-lg px-4 py-3 text-sm font-medium outline-none focus-visible:outline-solid focus-visible:outline-[length:var(--bh-border-width-default)] focus-visible:outline-offset-[calc(var(--bh-border-width-default)*-1)] focus-visible:outline-[color:var(--bh-border-focus)] focus-visible:shadow-[var(--elevation-component-focus-ring)] [&::-webkit-details-marker]:hidden">
         {summary}
-        <ChevronDownIcon
+        <KeyboardArrowDownIcon
           aria-hidden="true"
           className="size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180"
         />
@@ -354,7 +358,10 @@ export function DocsExampleCard({
         >
           {children}
         </div>
-        <div className="relative min-w-0" id={codeId}>
+        {/* mt-px: the stage's outline is a 1px ring drawn outside its box. The
+            code block has an opaque background, so flush against the stage it
+            painted over the ring's bottom edge. */}
+        <div className="relative mt-px min-w-0" id={codeId}>
           <CodeBlock collapsed={collapsed} embedded code={code} />
           {collapsible && (
             <div
@@ -375,7 +382,7 @@ export function DocsExampleCard({
               >
                 {expanded ? "Hide code" : "View code"}
                 <span className="sr-only"> for {title}</span>
-                <ChevronDownIcon
+                <KeyboardArrowDownIcon
                   aria-hidden="true"
                   className={`transition-transform ${expanded ? "rotate-180" : ""}`}
                 />
@@ -590,7 +597,7 @@ export function CodeBlock({
         variant="ghost"
         onClick={copyCode}
       >
-        {copied ? <CheckIcon className="!size-4" /> : <CopyIcon className="!size-4" />}
+        {copied ? <CheckIcon className="!size-4" /> : <ContentCopyIcon className="!size-4" />}
       </Button>
       <pre
         aria-hidden={collapsed || undefined}
@@ -781,7 +788,7 @@ export function InlineMarkdown({ text }: { text: string }) {
         const link = token.match(/^\[([^\]]+)\]\(([^)]+)\)$/)
         if (link) {
           return /^https?:/.test(link[2]) ? (
-            <a className="-mx-0.5 rounded-sm px-0.5 underline outline-none focus-visible:shadow-[var(--elevation-component-focus-outline)]" href={link[2]} key={index} rel="noreferrer" target="_blank">
+            <a className="-mx-0.5 rounded-sm px-0.5 underline outline-none focus-visible:outline-solid focus-visible:outline-[length:var(--bh-border-width-default)] focus-visible:outline-offset-0 focus-visible:outline-[color:var(--bh-border-focus)] focus-visible:shadow-[var(--elevation-component-focus-outline-halo)]" href={link[2]} key={index} rel="noreferrer" target="_blank">
               {link[1]}
             </a>
           ) : (

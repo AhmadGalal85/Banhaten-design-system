@@ -1,7 +1,10 @@
 /// <reference types="vite/client" />
 
 import * as React from "react"
-import { CheckIcon, CopyIcon } from "lucide-react"
+import {
+  Check as CheckIcon,
+  ContentCopy as ContentCopyIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -416,7 +419,7 @@ function CopyPageButton({ markdownUrl }: { markdownUrl: string }) {
       type="button"
       variant="outline"
     >
-      {state === "copied" ? <CheckIcon aria-hidden="true" /> : <CopyIcon aria-hidden="true" />}
+      {state === "copied" ? <CheckIcon aria-hidden="true" /> : <ContentCopyIcon aria-hidden="true" />}
       <span aria-live="polite">{label}</span>
     </Button>
   )

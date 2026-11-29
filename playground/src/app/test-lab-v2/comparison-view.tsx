@@ -1,23 +1,22 @@
 import * as React from "react"
 import {
-  AlertTriangleIcon,
-  ArrowRightIcon,
-  CheckCircle2Icon,
-  ChevronRightIcon,
-  CircleCheckIcon,
-  Columns3Icon,
-  EyeIcon,
-  FilterIcon,
-  FlagIcon,
-  FocusIcon,
-  MessageSquareIcon,
-  MonitorIcon,
-  PlayIcon,
-  RotateCcwIcon,
-  SmartphoneIcon,
-  TabletIcon,
-  XIcon,
-} from "lucide-react"
+  ArrowForward as ArrowForwardIcon,
+  CenterFocusWeak as CenterFocusWeakIcon,
+  CheckCircle as CheckCircleIcon,
+  ChevronRight as ChevronRightIcon,
+  Close as CloseIcon,
+  DesktopWindows as DesktopWindowsIcon,
+  FilterAlt as FilterAltIcon,
+  Flag as FlagIcon,
+  Mobile as MobileIcon,
+  ModeComment as ModeCommentIcon,
+  PlayArrow as PlayArrowIcon,
+  RotateLeft as RotateLeftIcon,
+  TabletMac as TabletMacIcon,
+  ViewColumn as ViewColumnIcon,
+  Visibility as VisibilityIcon,
+  Warning as WarningIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -198,7 +197,7 @@ export function ComparisonView({
         <div className="flex flex-wrap items-center gap-2.5">
           <div className="min-w-[12rem]">
             <div className="flex items-center gap-2">
-              <Columns3Icon className="size-4 text-muted-foreground" />
+              <ViewColumnIcon className="size-4 text-muted-foreground" />
               <h2 className="text-sm font-semibold">State comparison board</h2>
               <Badge size="sm" variant={suiteIssueCount > 0 ? "soft-warning" : "soft-success"}>{suiteIssueCount} flagged</Badge>
             </div>
@@ -252,7 +251,7 @@ export function ComparisonView({
             Issues only
           </label>
           <Button disabled={running} size="md" type="button" onClick={runSuite}>
-            <PlayIcon className={running ? "animate-pulse" : undefined} data-icon="inline-start" />
+            <PlayArrowIcon className={running ? "animate-pulse" : undefined} data-icon="inline-start" />
             {running ? "Running…" : "Run suite"}
           </Button>
         </div>
@@ -262,16 +261,16 @@ export function ComparisonView({
         <div className="min-w-[70rem] px-4 py-4">
           <div className="sticky top-0 z-20 grid grid-cols-[11rem_repeat(4,minmax(13rem,1fr))] overflow-hidden rounded-t-xl border border-border bg-muted/95 backdrop-blur-sm">
             <div className="flex items-center gap-2 px-3 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
-              <FilterIcon className="size-3" />Scenario
+              <FilterAltIcon className="size-3" />Scenario
             </div>
             {comparisonStates.map((state) => (
               <div key={state.id} className="border-s border-border bg-background px-3 py-2">
                 <div className="flex items-center justify-start gap-2">
                   <p className="text-[11px] font-semibold">{state.label}</p>
-                  {state.id === "focus" ? <FocusIcon className="size-3 text-muted-foreground" /> : null}
-                  {state.id === "error" ? <AlertTriangleIcon className="size-3 text-[var(--bh-content-warning-default)]" /> : null}
-                  {state.id === "disabled" ? <EyeIcon className="size-3 text-muted-foreground" /> : null}
-                  {state.id === "default" ? <CircleCheckIcon className="size-3 text-[var(--bh-content-success-default)]" /> : null}
+                  {state.id === "focus" ? <CenterFocusWeakIcon className="size-3 text-muted-foreground" /> : null}
+                  {state.id === "error" ? <WarningIcon className="size-3 text-[var(--bh-content-warning-default)]" /> : null}
+                  {state.id === "disabled" ? <VisibilityIcon className="size-3 text-muted-foreground" /> : null}
+                  {state.id === "default" ? <CheckCircleIcon className="size-3 text-[var(--bh-content-success-default)]" /> : null}
                 </div>
                 <p className="mt-0.5 text-[9px] text-muted-foreground">{state.detail}</p>
               </div>
@@ -292,7 +291,7 @@ export function ComparisonView({
             ) : (
               <div className="grid min-h-52 place-items-center rounded-xl border border-dashed border-border bg-background p-8 text-center">
                 <div>
-                  <CheckCircle2Icon className="mx-auto size-7 text-[var(--bh-content-success-default)]" />
+                  <CheckCircleIcon className="mx-auto size-7 text-[var(--bh-content-success-default)]" />
                   <h3 className="mt-3 text-sm font-semibold">No flagged cells in this suite</h3>
                   <p className="mt-1 text-xs text-muted-foreground">Turn off “Issues only” to review every state.</p>
                 </div>
@@ -378,7 +377,7 @@ function ComparisonRow({
                   <FlagIcon data-icon="inline-start" />1 diff
                 </Badge>
               ) : (
-                <span className="inline-flex items-center gap-1 text-[8px] font-medium text-[var(--bh-content-success-default)]"><CheckCircle2Icon className="size-2.5" />Matched</span>
+                <span className="inline-flex items-center gap-1 text-[8px] font-medium text-[var(--bh-content-success-default)]"><CheckCircleIcon className="size-2.5" />Matched</span>
               )}
             </div>
           </article>
@@ -412,7 +411,7 @@ function ReviewDrawer({
       <div className="flex min-w-0 flex-wrap items-start gap-4">
         <div className="flex min-w-[12rem] flex-1 items-start gap-3">
           <span className={cn("grid size-9 shrink-0 place-items-center rounded-lg", issue ? (issue.severity === "error" ? "bg-[var(--bh-bg-danger-subtle)] text-[var(--bh-content-danger-default)]" : "bg-[var(--bh-bg-warning-subtle)] text-[var(--bh-content-warning-default)]") : "bg-[var(--bh-bg-success-subtle)] text-[var(--bh-content-success-default)]")}>
-            {issue ? <AlertTriangleIcon className="size-4" /> : <CheckCircle2Icon className="size-4" />}
+            {issue ? <WarningIcon className="size-4" /> : <CheckCircleIcon className="size-4" />}
           </span>
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
@@ -426,17 +425,17 @@ function ReviewDrawer({
                 : issue?.detail ?? "The current capture matches its approved baseline within the configured tolerance."}
             </p>
             <div className="mt-2 flex flex-wrap items-center gap-3 text-[9px] text-muted-foreground">
-              <span className="flex items-center gap-1"><MonitorIcon className="size-3" />1440 × 900</span>
+              <span className="flex items-center gap-1"><DesktopWindowsIcon className="size-3" />1440 × 900</span>
               <span>Pixel delta {issue ? (issue.severity === "error" ? "2.8%" : "0.9%") : "0.0%"}</span>
               <span>Threshold 0.5%</span>
             </div>
           </div>
         </div>
         <div className="flex shrink-0 flex-wrap items-center gap-2">
-          <Button size="md" type="button" variant="outline"><MessageSquareIcon data-icon="inline-start" />Comment</Button>
-          <Button size="md" type="button" variant="outline" onClick={onInspect}>Open inspector<ArrowRightIcon data-icon="inline-end" /></Button>
-          {issue && !resolved ? <Button size="md" type="button" onClick={() => setResolved(true)}><CheckCircle2Icon data-icon="inline-start" />Resolve diff</Button> : null}
-          <Button aria-label="Close review drawer" size="icon-md" type="button" variant="ghost" onClick={onClose}><XIcon /></Button>
+          <Button size="md" type="button" variant="outline"><ModeCommentIcon data-icon="inline-start" />Comment</Button>
+          <Button size="md" type="button" variant="outline" onClick={onInspect}>Open inspector<ArrowForwardIcon data-icon="inline-end" /></Button>
+          {issue && !resolved ? <Button size="md" type="button" onClick={() => setResolved(true)}><CheckCircleIcon data-icon="inline-start" />Resolve diff</Button> : null}
+          <Button aria-label="Close review drawer" size="icon-md" type="button" variant="ghost" onClick={onClose}><CloseIcon /></Button>
         </div>
       </div>
     </div>

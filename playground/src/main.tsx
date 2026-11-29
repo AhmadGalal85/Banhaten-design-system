@@ -5,6 +5,8 @@ import { App } from "./App"
 import "./index.css"
 
 const LandingPage = React.lazy(() => import("./landing/LandingPage"))
+const HomePage = React.lazy(() => import("./landing/HomePage"))
+const CraftPage = React.lazy(() => import("./craft/CraftPage"))
 
 function subscribeToRoute(onChange: () => void) {
   window.addEventListener("hashchange", onChange)
@@ -12,8 +14,22 @@ function subscribeToRoute(onChange: () => void) {
 }
 
 function Root() {
-  const landing = React.useSyncExternalStore(subscribeToRoute, () => window.location.hash === "#landing")
-  return landing ? (
+  const hash = React.useSyncExternalStore(subscribeToRoute, () => window.location.hash)
+  if (hash === "#welcome") {
+    return (
+      <React.Suspense fallback={<div role="status" className="p-8">Loading Banhaten…</div>}>
+        <HomePage />
+      </React.Suspense>
+    )
+  }
+  if (hash === "#craft") {
+    return (
+      <React.Suspense fallback={<div role="status" className="p-8">Loading Banhaten…</div>}>
+        <CraftPage />
+      </React.Suspense>
+    )
+  }
+  return hash === "#landing" ? (
     <React.Suspense fallback={<div role="status" className="p-8">Loading Banhaten…</div>}>
       <LandingPage />
     </React.Suspense>

@@ -79,6 +79,8 @@ function parseChangelog(source: string): Release[] {
 }
 
 const releases = parseChangelog(changelogSource)
+/** Dated releases only; "Unreleased" is not one yet. */
+export const releaseCount = releases.filter((release) => release.date).length
 
 function ChangeList({ items, nested = false }: { items: ChangeItem[]; nested?: boolean }) {
   return (

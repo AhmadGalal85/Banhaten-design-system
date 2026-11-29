@@ -38,8 +38,8 @@ export const attributeDensities: {
   label: string
   rowPadding: string
 }[] = [
-  { id: "compact", label: "Compact", rowPadding: "8px" },
-  { id: "default", label: "Default", rowPadding: "12px mobile / 16px" },
+  { id: "compact", label: "Compact", rowPadding: "36px rows, no space between" },
+  { id: "default", label: "Default", rowPadding: "36px rows, 4px apart" },
   { id: "comfortable", label: "Comfortable", rowPadding: "16px" },
 ]
 

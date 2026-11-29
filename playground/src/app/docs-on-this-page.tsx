@@ -135,7 +135,7 @@ export function DocsOnThisPage({ page }: { page: PlaygroundPage }) {
                 key={item.id}
                 aria-current={active ? "location" : undefined}
                 className={[
-                  "block truncate rounded-sm px-0.5 text-xs transition-colors outline-none hover:text-foreground focus-visible:shadow-[var(--elevation-component-focus-outline)]",
+                  "block truncate rounded-sm px-0.5 text-xs transition-colors outline-none hover:text-foreground focus-visible:outline-solid focus-visible:outline-[length:var(--bh-border-width-default)] focus-visible:outline-offset-0 focus-visible:outline-[color:var(--bh-border-focus)] focus-visible:shadow-[var(--elevation-component-focus-outline-halo)]",
                   item.depth === 3 ? "ms-2.5 -me-0.5" : "-mx-0.5",
                   active ? "font-medium text-foreground" : "text-muted-foreground",
                 ].join(" ")}

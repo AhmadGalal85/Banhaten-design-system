@@ -1,5 +1,9 @@
 import * as React from "react"
-import { FileSearchIcon, GlobeIcon, SparklesIcon } from "lucide-react"
+import {
+  FindInPage as FindInPageIcon,
+  Language as LanguageIcon,
+  StarsTwo as StarsTwoIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 import {
   AgentInput,
@@ -13,14 +17,14 @@ import { Button } from "@/components/ui/button"
 import { Case, Log, useLog } from "./lab-kit"
 
 const models = [
-  { description: "Most capable for complex reasoning.", icon: <SparklesIcon />, id: "xl", meta: "200k", name: "Reasoning XL" },
+  { description: "Most capable for complex reasoning.", icon: <StarsTwoIcon />, id: "xl", meta: "200k", name: "Reasoning XL" },
   { description: "Fast all-rounder.", id: "pro", name: "General Pro" },
 ]
 
 const skills = [
-  { icon: <FileSearchIcon />, id: "deep-research", name: "Deep research" },
+  { icon: <FindInPageIcon />, id: "deep-research", name: "Deep research" },
   { id: "code-review", name: "Code review" },
-  { icon: <GlobeIcon />, id: "web-search", name: "Web search" },
+  { icon: <LanguageIcon />, id: "web-search", name: "Web search" },
 ]
 
 // Picked attachments carry a File, which JSON.stringify would print as {}.

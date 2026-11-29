@@ -1,0 +1,4 @@
+/* Applied to every toHaveScreenshot capture (see playwright.config.ts). */
+[data-app-header] {
+  visibility: hidden !important;
+}

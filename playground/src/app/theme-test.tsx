@@ -1,57 +1,57 @@
 import * as React from "react"
 import {
-  ActivityIcon,
-  ArrowRightIcon,
-  BarChart3Icon,
-  BellIcon,
-  CalendarIcon,
-  CameraIcon,
-  ChartSplineIcon,
-  CheckIcon,
-  ChevronDownIcon,
-  ChevronLeftIcon,
-  ChevronRightIcon,
-  CircleDollarSignIcon,
-  ClockIcon,
-  Code2Icon,
-  CopyIcon,
-  CreditCardIcon,
-  DatabaseIcon,
-  DollarSignIcon,
-  DownloadIcon,
-  FileIcon,
-  FileTextIcon,
-  GaugeIcon,
-  HomeIcon,
-  ImageIcon,
-  KeyRoundIcon,
-  LandmarkIcon,
-  LinkIcon,
-  ListChecksIcon,
-  LoaderCircleIcon,
-  MailIcon,
-  MicIcon,
-  MoreHorizontalIcon,
-  PackageIcon,
-  PanelLeftIcon,
-  PlusIcon,
-  QrCodeIcon,
-  RefreshCwIcon,
-  SearchIcon,
-  SettingsIcon,
-  ShieldCheckIcon,
-  ShoppingBagIcon,
-  SlidersHorizontalIcon,
-  SparklesIcon,
-  StarIcon,
-  TargetIcon,
-  UploadCloudIcon,
-  UploadIcon,
-  UserPlusIcon,
-  UsersIcon,
-  XIcon,
-  ZapIcon,
-} from "lucide-react"
+  AccountBalance as AccountBalanceIcon,
+  Add as AddIcon,
+  ArrowForward as ArrowForwardIcon,
+  AttachMoney as AttachMoneyIcon,
+  BarChart as BarChartIcon,
+  Bolt as BoltIcon,
+  CalendarToday as CalendarTodayIcon,
+  Check as CheckIcon,
+  Checklist as ChecklistIcon,
+  ChevronLeft as ChevronLeftIcon,
+  ChevronRight as ChevronRightIcon,
+  Close as CloseIcon,
+  CloudUpload as CloudUploadIcon,
+  Code as CodeIcon,
+  ContentCopy as ContentCopyIcon,
+  CreditCard as CreditCardIcon,
+  Database as DatabaseIcon,
+  Description as DescriptionIcon,
+  DockToRight as DockToRightIcon,
+  Download as DownloadIcon,
+  Draft as DraftIcon,
+  Group as GroupIcon,
+  Home as HomeIcon,
+  Image as ImageIcon,
+  KeyboardArrowDown as KeyboardArrowDownIcon,
+  Key as KeyIcon,
+  Link as LinkIcon,
+  Mail as MailIcon,
+  Mic as MicIcon,
+  MoreHoriz as MoreHorizIcon,
+  Notifications as NotificationsIcon,
+  PackageTwo as PackageTwoIcon,
+  Paid as PaidIcon,
+  PersonAdd as PersonAddIcon,
+  PhotoCamera as PhotoCameraIcon,
+  ProgressActivity as ProgressActivityIcon,
+  QrCodeTwo as QrCodeTwoIcon,
+  Refresh as RefreshIcon,
+  Schedule as ScheduleIcon,
+  Search as SearchIcon,
+  Settings as SettingsIcon,
+  ShoppingBag as ShoppingBagIcon,
+  Speed as SpeedIcon,
+  SsidChart as SsidChartIcon,
+  Star as StarIcon,
+  StarsTwo as StarsTwoIcon,
+  Target as TargetIcon,
+  Tune as TuneIcon,
+  Upload as UploadIcon,
+  VerifiedUser as VerifiedUserIcon,
+  VitalSigns as VitalSignsIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -360,10 +360,9 @@ function Sparkline({
   path?: string
 }) {
   return (
-    <ChartSplineIcon
+    <SsidChartIcon
       aria-hidden="true"
       className={cn("h-24 w-full text-muted-foreground/45", className)}
-      strokeWidth={1.5}
     />
   )
 }
@@ -452,7 +451,7 @@ function PayoutThresholdCard() {
         <CardTitle
           action={
             <TinyButton className="size-7 px-0" aria-label="Close">
-              <XIcon className="size-3.5" />
+              <CloseIcon className="size-3.5" />
             </TinyButton>
           }
           title="Payout Threshold"
@@ -463,7 +462,7 @@ function PayoutThresholdCard() {
             Preferred Currency
             <SoftField>
               <span>USD - United States Dollar</span>
-              <ChevronDownIcon className="size-4 text-muted-foreground" />
+              <KeyboardArrowDownIcon className="size-4 text-muted-foreground" />
             </SoftField>
           </label>
           <div className="grid gap-3">
@@ -555,7 +554,7 @@ function BuyInvestmentCard() {
             Order Type
             <SoftField>
               <span>Market Order</span>
-              <ChevronDownIcon className="size-4 text-muted-foreground" />
+              <KeyboardArrowDownIcon className="size-4 text-muted-foreground" />
             </SoftField>
           </label>
           <p className="text-xs leading-5 text-muted-foreground">
@@ -602,18 +601,18 @@ function AccountAccessCard() {
             </SoftField>
           </label>
           <CardButton>
-            <ShieldCheckIcon data-icon="inline-start" className="size-4" />
+            <VerifiedUserIcon data-icon="inline-start" className="size-4" />
             Update Security
           </CardButton>
           <div className="flex items-center gap-3 rounded-[var(--bh-radius-lg-8)] bg-muted/60 p-3">
-            <BellIcon className="size-4 text-destructive" />
+            <NotificationsIcon className="size-4 text-destructive" />
             <div className="min-w-0">
               <p className="text-xs font-semibold">Danger Zone</p>
               <p className="truncate text-[11px] text-muted-foreground">
                 Archive account and remove...
               </p>
             </div>
-            <ArrowRightIcon className="ms-auto size-4 text-muted-foreground" />
+            <ArrowForwardIcon className="ms-auto size-4 text-muted-foreground" />
           </div>
         </div>
       </CardBody>
@@ -626,7 +625,7 @@ function ReceivingMethodCard() {
     <ThemeCard>
       <CardBody>
         <CardTitle
-          action={<TinyButton className="size-7 px-0"><XIcon className="size-3.5" /></TinyButton>}
+          action={<TinyButton className="size-7 px-0"><CloseIcon className="size-3.5" /></TinyButton>}
           eyebrow="Payout Preferences"
           title="Receiving Method"
         />
@@ -687,7 +686,7 @@ function StockPerformanceCard() {
           Ticker
           <SoftField>
             <span>VOO</span>
-            <ChevronDownIcon className="size-4 text-muted-foreground" />
+            <KeyboardArrowDownIcon className="size-4 text-muted-foreground" />
           </SoftField>
         </label>
         <div className="mt-5 rounded-[var(--bh-radius-lg-8)] border-t border-dashed border-border pt-5">
@@ -703,7 +702,7 @@ function DistributeTrackCard() {
     <ThemeCard>
       <CardBody className="grid min-h-56 place-items-center text-center">
         <IconBubble>
-          <PlusIcon className="size-4" />
+          <AddIcon className="size-4" />
         </IconBubble>
         <div>
           <h2 className="text-sm font-semibold">Distribute Track</h2>
@@ -765,7 +764,7 @@ function RecentTransactionsCard() {
           {rows.map(([label, meta, date, value], index) => (
             <div className="flex items-center gap-3 py-3" key={label}>
               <IconBubble className="size-8">
-                {[ShoppingBagIcon, CreditCardIcon, LandmarkIcon, GaugeIcon, CalendarIcon].map((Icon, iconIndex) =>
+                {[ShoppingBagIcon, CreditCardIcon, AccountBalanceIcon, SpeedIcon, CalendarTodayIcon].map((Icon, iconIndex) =>
                   iconIndex === index ? <Icon className="size-4" key={iconIndex} /> : null
                 )}
               </IconBubble>
@@ -775,7 +774,7 @@ function RecentTransactionsCard() {
               </div>
               <span className="hidden text-[11px] text-muted-foreground sm:inline">{date}</span>
               <span className={cn("text-xs font-bold", value.startsWith("+") && "text-[var(--bh-content-success-default)]")}>{value}</span>
-              <MoreHorizontalIcon className="size-4 text-muted-foreground" />
+              <MoreHorizIcon className="size-4 text-muted-foreground" />
             </div>
           ))}
         </div>
@@ -846,7 +845,7 @@ function ExploreCatalogCard() {
   return (
     <ThemeCard>
       <CardBody className="grid min-h-52 place-items-center text-center">
-        <IconBubble><ActivityIcon className="size-4" /></IconBubble>
+        <IconBubble><VitalSignsIcon className="size-4" /></IconBubble>
         <div>
           <h2 className="text-sm font-semibold">Explore Catalog</h2>
           <p className="mt-2 text-xs leading-5 text-muted-foreground">
@@ -903,7 +902,7 @@ function PreferencesCard() {
     <ThemeCard>
       <CardBody>
         <CardTitle
-          action={<TinyButton className="size-7 px-0"><XIcon className="size-3.5" /></TinyButton>}
+          action={<TinyButton className="size-7 px-0"><CloseIcon className="size-3.5" /></TinyButton>}
           title="Preferences"
           description="Manage your account settings and notifications."
         />
@@ -912,7 +911,7 @@ function PreferencesCard() {
             Default Currency
             <SoftField>
               <span>USD - United States Dollar</span>
-              <ChevronDownIcon className="size-4 text-muted-foreground" />
+              <KeyboardArrowDownIcon className="size-4 text-muted-foreground" />
             </SoftField>
           </label>
           <SwitchRow label="Public Statistics" description="Allow others to see your total stream count and listening activity" active />
@@ -978,9 +977,9 @@ function SideNavigationCard() {
                   )}
                   key={item}
                 >
-                  <PanelLeftIcon
+                  <DockToRightIcon
                     aria-hidden="true"
-                    className="m-[var(--bh-icon-slot-inset-default)] size-[var(--bh-icon-size-default)] shrink-0 stroke-[1.8]"
+                    className="m-[var(--bh-icon-slot-inset-default)] size-[var(--bh-icon-size-default)] shrink-0"
                   />
                   <span className="min-w-0 truncate">{item}</span>
                 </span>
@@ -1014,7 +1013,7 @@ function PaymentsListCard() {
         <div className="grid gap-3">
           {items.map(([title, description], index) => (
             <div className="flex items-center gap-3 rounded-[var(--bh-radius-lg-8)] bg-muted/45 p-4" key={title}>
-              {[GaugeIcon, CalendarIcon, RefreshCwIcon, RefreshCwIcon].map((Icon, iconIndex) =>
+              {[SpeedIcon, CalendarTodayIcon, RefreshIcon, RefreshIcon].map((Icon, iconIndex) =>
                 iconIndex === index ? <Icon className="size-4 text-muted-foreground" key={iconIndex} /> : null
               )}
               <div className="min-w-0 flex-1">
@@ -1035,7 +1034,7 @@ function TransferFundsCard() {
     <ThemeCard>
       <CardBody>
         <CardTitle
-          action={<TinyButton className="size-7 px-0"><XIcon className="size-3.5" /></TinyButton>}
+          action={<TinyButton className="size-7 px-0"><CloseIcon className="size-3.5" /></TinyButton>}
           title="Transfer Funds"
           description="Move money between your connected accounts."
         />
@@ -1048,14 +1047,14 @@ function TransferFundsCard() {
             From Account
             <SoftField>
               <span>Main Checking (-8402) - $12,450.00</span>
-              <ChevronDownIcon className="size-4 text-muted-foreground" />
+              <KeyboardArrowDownIcon className="size-4 text-muted-foreground" />
             </SoftField>
           </label>
           <label className="grid gap-1.5 text-xs font-semibold">
             To Account
             <SoftField>
               <span>High Yield Savings (-1192) - $42,100.00</span>
-              <ChevronDownIcon className="size-4 text-muted-foreground" />
+              <KeyboardArrowDownIcon className="size-4 text-muted-foreground" />
             </SoftField>
           </label>
           <div className="grid gap-2 rounded-[var(--bh-radius-lg-8)] bg-muted/40 p-3 text-xs">
@@ -1242,7 +1241,7 @@ function DividendIncomeCard() {
     <ThemeCard>
       <CardBody>
         <CardTitle
-          action={<TinyButton className="size-7 px-0"><XIcon className="size-3.5" /></TinyButton>}
+          action={<TinyButton className="size-7 px-0"><CloseIcon className="size-3.5" /></TinyButton>}
           title="Q2 Dividend Income"
           description="Quarterly dividend payouts across your portfolio holdings."
         />
@@ -1291,7 +1290,7 @@ function SupportFaqCard() {
           <div className="rounded-[var(--bh-radius-lg-8)] border border-border p-3">
             <div className="flex justify-between gap-3">
               <p className="text-xs font-semibold">How secure is my financial data with Ledger?</p>
-              <ChevronDownIcon className="size-4 text-muted-foreground" />
+              <KeyboardArrowDownIcon className="size-4 text-muted-foreground" />
             </div>
             <p className="mt-3 text-[11px] leading-5 text-muted-foreground">
               We use bank-level AES-256 encryption, SOC 2 Type II certified
@@ -1301,7 +1300,7 @@ function SupportFaqCard() {
           {["How do I connect my bank or investment accounts?", "Can I export my data for tax purposes?"].map((item) => (
             <div className="flex items-center justify-between rounded-[var(--bh-radius-lg-8)] border border-border p-3 text-xs font-semibold" key={item}>
               {item}
-              <ChevronDownIcon className="size-4 text-muted-foreground" />
+              <KeyboardArrowDownIcon className="size-4 text-muted-foreground" />
             </div>
           ))}
         </div>
@@ -1316,7 +1315,7 @@ function FrontDoorCard() {
     <ThemeCard>
       <CardBody>
         <CardTitle
-          action={<span className="flex items-center gap-1 text-[11px] text-muted-foreground">Locked <KeyRoundIcon className="size-3" /></span>}
+          action={<span className="flex items-center gap-1 text-[11px] text-muted-foreground">Locked <KeyIcon className="size-3" /></span>}
           title="Front Door"
           description="Smart Lock Pro"
         />
@@ -1375,7 +1374,7 @@ function SyncingCard() {
   return (
     <ThemeCard>
       <CardBody className="grid min-h-52 place-items-center text-center">
-        <IconBubble><LoaderCircleIcon className="size-4 animate-spin" /></IconBubble>
+        <IconBubble><ProgressActivityIcon className="size-4 animate-spin" /></IconBubble>
         <div>
           <h2 className="text-sm font-semibold">Syncing your accounts</h2>
           <p className="mt-2 text-xs leading-5 text-muted-foreground">
@@ -1411,10 +1410,10 @@ function KitchenIslandCard() {
           ))}
         </div>
         <div className="mt-4 grid gap-3">
-          <SliderRow icon={<SparklesIcon className="size-4" />} label="Brightness" value={92} />
-          <SliderRow icon={<GaugeIcon className="size-4" />} label="Color Temp" value={78} />
-          <SliderRow icon={<BellIcon className="size-4" />} label="Volume" value={55} />
-          <SliderRow icon={<ClockIcon className="size-4" />} label="Fade" value={34} />
+          <SliderRow icon={<StarsTwoIcon className="size-4" />} label="Brightness" value={92} />
+          <SliderRow icon={<SpeedIcon className="size-4" />} label="Color Temp" value={78} />
+          <SliderRow icon={<NotificationsIcon className="size-4" />} label="Volume" value={55} />
+          <SliderRow icon={<ScheduleIcon className="size-4" />} label="Fade" value={34} />
         </div>
       </CardBody>
     </ThemeCard>
@@ -1564,8 +1563,8 @@ function CodespacesCard() {
             <p className="text-[11px] text-muted-foreground">Your workspaces in the cloud</p>
           </div>
           <div className="flex gap-2">
-            <PlusIcon className="size-4" />
-            <MoreHorizontalIcon className="size-4" />
+            <AddIcon className="size-4" />
+            <MoreHorizIcon className="size-4" />
           </div>
         </div>
         <div className="my-5 border-t border-border" />
@@ -1632,7 +1631,7 @@ function ObservatoryCard() {
           Switch to the improved way to explore your data, with natural language.
         </p>
         <div className="mt-4 flex items-center justify-between">
-          <Button size="md" type="button">Create Query <PlusIcon className="size-4" /></Button>
+          <Button size="md" type="button">Create Query <AddIcon className="size-4" /></Button>
           <Badge badgeStyle="light" color="amber">Warning</Badge>
         </div>
       </CardBody>
@@ -1650,11 +1649,11 @@ function ShippingAddressCard() {
           <label className="grid gap-1.5 text-xs font-semibold">Apt / Suite<SoftField>Apt 4B</SoftField></label>
           <div className="grid grid-cols-2 gap-2">
             <label className="grid gap-1.5 text-xs font-semibold">City<SoftField>San Francisco</SoftField></label>
-            <label className="grid gap-1.5 text-xs font-semibold">State<SoftField>California <ChevronDownIcon className="size-4 text-muted-foreground" /></SoftField></label>
+            <label className="grid gap-1.5 text-xs font-semibold">State<SoftField>California <KeyboardArrowDownIcon className="size-4 text-muted-foreground" /></SoftField></label>
           </div>
           <div className="grid grid-cols-2 gap-2">
             <label className="grid gap-1.5 text-xs font-semibold">ZIP Code<SoftField>94102</SoftField></label>
-            <label className="grid gap-1.5 text-xs font-semibold">Country<SoftField>United States <ChevronDownIcon className="size-4 text-muted-foreground" /></SoftField></label>
+            <label className="grid gap-1.5 text-xs font-semibold">Country<SoftField>United States <KeyboardArrowDownIcon className="size-4 text-muted-foreground" /></SoftField></label>
           </div>
           <label className="flex items-center gap-2 text-xs font-medium">
             <span className="grid size-4 place-items-center rounded bg-foreground text-background"><CheckIcon className="size-3" /></span>
@@ -1733,7 +1732,7 @@ function InviteTeamCard() {
           ].map(([email, role]) => (
             <div className="grid grid-cols-[1fr_5rem] gap-2" key={email}>
               <SoftField>{email}</SoftField>
-              <SoftField>{role}<ChevronDownIcon className="size-4 text-muted-foreground" /></SoftField>
+              <SoftField>{role}<KeyboardArrowDownIcon className="size-4 text-muted-foreground" /></SoftField>
             </div>
           ))}
           <Button size="md" type="button" variant="outline">+ Add another</Button>
@@ -1743,7 +1742,7 @@ function InviteTeamCard() {
           Or share invite link
           <SoftField>
             <span className="truncate">https://app.co/invite/x8f2k</span>
-            <CopyIcon className="size-4 text-muted-foreground" />
+            <ContentCopyIcon className="size-4 text-muted-foreground" />
           </SoftField>
         </label>
         <CardButton className="mt-4">Send Invites</CardButton>
@@ -1852,8 +1851,8 @@ function ReportBugCard() {
         <div className="mt-5 grid gap-3">
           <label className="grid gap-1.5 text-xs font-semibold">Title<SoftField>Brief description of the issue</SoftField></label>
           <div className="grid grid-cols-2 gap-2">
-            <label className="grid gap-1.5 text-xs font-semibold">Severity<SoftField>Medium <ChevronDownIcon className="size-4 text-muted-foreground" /></SoftField></label>
-            <label className="grid gap-1.5 text-xs font-semibold">Component<SoftField>Dashboard <ChevronDownIcon className="size-4 text-muted-foreground" /></SoftField></label>
+            <label className="grid gap-1.5 text-xs font-semibold">Severity<SoftField>Medium <KeyboardArrowDownIcon className="size-4 text-muted-foreground" /></SoftField></label>
+            <label className="grid gap-1.5 text-xs font-semibold">Component<SoftField>Dashboard <KeyboardArrowDownIcon className="size-4 text-muted-foreground" /></SoftField></label>
           </div>
           <label className="grid gap-1.5 text-xs font-semibold">
             Steps to reproduce
@@ -1893,7 +1892,7 @@ function TopicFeedbackCard() {
       <CardBody>
         <label className="grid gap-1.5 text-xs font-semibold">
           Topic
-          <SoftField>Select a topic <ChevronDownIcon className="size-4 text-muted-foreground" /></SoftField>
+          <SoftField>Select a topic <KeyboardArrowDownIcon className="size-4 text-muted-foreground" /></SoftField>
         </label>
         <label className="mt-4 grid gap-1.5 text-xs font-semibold">
           Feedback
@@ -1965,7 +1964,7 @@ function ProfileCard() {
           <p className="text-[11px] leading-5 text-muted-foreground">
             Your name may appear around GitHub where you contribute or are mentioned.
           </p>
-          <label className="grid gap-1.5 text-xs font-semibold">Public Email<SoftField>m@shadcn.com <ChevronDownIcon className="size-4 text-muted-foreground" /></SoftField></label>
+          <label className="grid gap-1.5 text-xs font-semibold">Public Email<SoftField>m@shadcn.com <KeyboardArrowDownIcon className="size-4 text-muted-foreground" /></SoftField></label>
           <label className="grid gap-1.5 text-xs font-semibold">
             Bio
             <div className="min-h-20 rounded-[var(--bh-control-default)] bg-muted/70 p-3 text-[11px] text-muted-foreground">Tell us a little bit about yourself</div>
@@ -2010,7 +2009,7 @@ function FileUploadCard() {
       <CardBody>
         <CardTitle title="File Upload" description="Drag and drop or browse" />
         <div className="mt-5 grid min-h-64 place-items-center rounded-[var(--bh-radius-xl-10)] border border-dashed border-border p-6 text-center">
-          <IconBubble><UploadCloudIcon className="size-4" /></IconBubble>
+          <IconBubble><CloudUploadIcon className="size-4" /></IconBubble>
           <div>
             <h2 className="mt-4 text-base font-semibold leading-6">Upload files</h2>
             <p className="mt-2 text-xs text-muted-foreground">PNG, JPG, PDF up to 10MB</p>

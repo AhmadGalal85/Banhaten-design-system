@@ -15,7 +15,6 @@ const registryRuntimeUiRoot = path.resolve(
 const packageEntryAliases = [
   ["@radix-ui/react-accordion", "dist/index.mjs"],
   ["@radix-ui/react-alert-dialog", "dist/index.mjs"],
-  ["@radix-ui/react-aspect-ratio", "dist/index.mjs"],
   ["@radix-ui/react-avatar", "dist/index.mjs"],
   ["@radix-ui/react-checkbox", "dist/index.mjs"],
   ["@radix-ui/react-collapsible", "dist/index.mjs"],
@@ -106,10 +105,17 @@ export default defineConfig({
         replacement: path.resolve(root, "node_modules/react/jsx-runtime.js"),
       },
       {
-        find: /^lucide-react$/,
+        find: /^@nine-thirty-five\/material-symbols-react\/(.+)$/,
+        replacement: `${path.resolve(
+          root,
+          "node_modules/@nine-thirty-five/material-symbols-react/dist"
+        )}/$1/index.js`,
+      },
+      {
+        find: /^@nine-thirty-five\/material-symbols-react$/,
         replacement: path.resolve(
           root,
-          "node_modules/lucide-react/dist/esm/lucide-react.mjs"
+          "node_modules/@nine-thirty-five/material-symbols-react/dist/index.js"
         ),
       },
       {

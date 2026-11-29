@@ -1,13 +1,13 @@
 import * as React from "react"
 import {
-  CheckIcon,
-  DownloadIcon,
-  LayersIcon,
-  PlusIcon,
-  SearchIcon,
-  Settings2Icon,
-  Trash2Icon,
-} from "lucide-react"
+  Add as AddIcon,
+  Check as CheckIcon,
+  Delete as DeleteIcon,
+  Download as DownloadIcon,
+  Layers as LayersIcon,
+  Search as SearchIcon,
+  Tune as TuneIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { Banner } from "@/banban-components/Banner"
 import { Tabs } from "@/components/ui/tabs"
@@ -183,7 +183,7 @@ export function ThemeLabPage() {
                 variant={rtl ? "default" : "outline"}
                 onClick={() => setRtl((value) => !value)}
               >
-                <Settings2Icon data-icon="inline-start" />
+                <TuneIcon data-icon="inline-start" />
                 {rtl ? "RTL" : "LTR"}
               </Button>
             </div>
@@ -355,11 +355,11 @@ function ButtonKit() {
             variant={variant.id}
           >
             {variant.id === "danger" || variant.id === "soft-danger" ? (
-              <Trash2Icon data-icon="inline-start" />
+              <DeleteIcon data-icon="inline-start" />
             ) : variant.id === "white" ? (
               <DownloadIcon data-icon="inline-start" />
             ) : (
-              <PlusIcon data-icon="inline-start" />
+              <AddIcon data-icon="inline-start" />
             )}
             {variant.label}
           </Button>

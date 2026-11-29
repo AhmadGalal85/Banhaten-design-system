@@ -1,5 +1,5 @@
 import * as React from "react"
-import { SearchIcon } from "lucide-react"
+import { Search as SearchIcon } from "@nine-thirty-five/material-symbols-react/rounded"
 
 import tokenCatalogJson from "../../../tokens/banhaten.tokens.json"
 import { Button } from "@/components/ui/button"

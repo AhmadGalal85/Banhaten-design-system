@@ -1,15 +1,16 @@
 import * as React from "react"
 import {
-  BookOpenIcon,
-  CheckIcon,
-  ChevronDownIcon,
-  MoonIcon,
-  SearchIcon,
-  SunIcon,
-} from "lucide-react"
+  Check as CheckIcon,
+  DarkMode as DarkModeIcon,
+  KeyboardArrowDown as KeyboardArrowDownIcon,
+  LightMode as LightModeIcon,
+  MenuBook as MenuBookIcon,
+  Search as SearchIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 import packageManifest from "../../package.json"
 
 import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
 import { Select, SelectMenuItem } from "@/components/ui/select"
 import {
   getInitialBrandTheme,
@@ -145,17 +146,17 @@ export function App() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <a
-        className="fixed start-4 top-4 z-[var(--bh-z-overlay)] -translate-y-[calc(100%+var(--bh-space-4xl-20))] rounded-[var(--bh-control-default)] bg-[var(--bh-bg-raised)] px-[var(--bh-space-3xl-16)] py-[var(--bh-space-lg-10)] text-sm font-medium text-[var(--bh-content-default)] shadow-[var(--elevation-component-focus-stroke)] outline-none transition-transform focus:translate-y-0"
+        className="fixed start-4 top-4 z-[var(--bh-z-overlay)] -translate-y-[calc(100%+var(--bh-space-4xl-20))] rounded-[var(--bh-control-default)] bg-[var(--bh-bg-raised)] px-[var(--bh-space-3xl-16)] py-[var(--bh-space-lg-10)] text-sm font-medium text-[var(--bh-content-default)] outline-solid outline-[length:var(--bh-border-width-default)] outline-offset-[calc(var(--bh-border-width-default)*-1)] outline-[color:var(--bh-border-focus)] shadow-[var(--elevation-component-focus-ring)] outline-none transition-transform focus:translate-y-0"
         href="#main-content"
       >
         Skip to main content
       </a>
       {/* Opaque, no backdrop blur: a blurred sticky header gets its own GPU
           layer, and at 150% scaling Chrome draws its text without ClearType. */}
-      <header className="sticky top-0 z-40 border-b border-border bg-background">
+      <header className="sticky top-0 z-40 border-b border-border bg-background" data-app-header>
         <div className="flex h-14 w-full items-center gap-2 px-2 sm:gap-4 sm:px-4 lg:px-6">
           <a
-            className="-mx-0.5 flex min-w-0 shrink-0 items-center gap-2 rounded-md px-0.5 text-foreground outline-none focus-visible:shadow-[var(--elevation-component-focus-outline)]"
+            className="-mx-0.5 flex min-w-0 shrink-0 items-center gap-2 rounded-md px-0.5 text-foreground outline-none focus-visible:outline-solid focus-visible:outline-[length:var(--bh-border-width-default)] focus-visible:outline-offset-0 focus-visible:outline-[color:var(--bh-border-focus)] focus-visible:shadow-[var(--elevation-component-focus-outline-halo)]"
             href="#overview"
           >
             <img
@@ -171,8 +172,8 @@ export function App() {
             </span>
           </a>
 
-          <a className="-mx-0.5 rounded-sm px-0.5 text-sm text-muted-foreground hover:text-foreground outline-none focus-visible:shadow-[var(--elevation-component-focus-outline)]" href="#landing">
-            Landing preview
+          <a className="-mx-0.5 rounded-sm px-0.5 text-sm text-muted-foreground hover:text-foreground outline-none focus-visible:outline-solid focus-visible:outline-[length:var(--bh-border-width-default)] focus-visible:outline-offset-0 focus-visible:outline-[color:var(--bh-border-focus)] focus-visible:shadow-[var(--elevation-component-focus-outline-halo)]" href="#landing">
+            Gallery
           </a>
 
           <DisplaySettingsMenu
@@ -192,6 +193,10 @@ export function App() {
             onRadiusModeChange={setRadiusMode}
             onThemeChange={setTheme}
           />
+
+          <Button asChild className="shrink-0" size="sm" variant="secondary">
+            <a href="#welcome">Landing page</a>
+          </Button>
         </div>
       </header>
 
@@ -208,21 +213,19 @@ export function App() {
           // sticky scroller on its own GPU layer at 150% scaling, and content
           // painted after it is promoted too, which drops ClearType on that text.
           <aside className="docs-sidebar-scroll border-b border-border bg-background px-4 py-4 lg:sticky lg:top-14 lg:z-10 lg:h-[calc(100vh-3.5rem)] lg:overflow-y-auto lg:border-b-0 lg:border-e lg:px-6 lg:py-5">
-            <label className="relative mb-4 block">
-              <span className="sr-only">Search documentation</span>
-              <SearchIcon
-                aria-hidden="true"
-                className="pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
-              />
-              <input
-                aria-label="Search documentation"
-                className="h-9 w-full rounded-[var(--bh-control-default)] border border-border bg-background ps-9 pe-3 text-sm text-foreground outline-none placeholder:text-muted-foreground focus-visible:border-[var(--bh-border-focus)] focus-visible:shadow-[var(--elevation-component-focus-ring)]"
-                placeholder="Search pages and components"
-                type="search"
-                value={navQuery}
-                onChange={(event) => setNavQuery(event.target.value)}
-              />
-            </label>
+            <Input
+              aria-label="Search documentation"
+              className="mb-4 [--bh-input-width:100%]"
+              hasHelperText={false}
+              hasLabel={false}
+              leadingIcon={<SearchIcon aria-hidden="true" />}
+              placeholder="Search docs"
+              state={navQuery ? "filled" : "default"}
+              type="search"
+              value={navQuery}
+              onChange={(event) => setNavQuery(event.currentTarget.value)}
+            />
+
 
             {filteredNavGroups.length === 0 ? (
               <p className="rounded-md border border-border bg-muted/25 p-3 text-sm text-muted-foreground">
@@ -233,7 +236,7 @@ export function App() {
             <details className="group lg:hidden">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-md border border-border bg-muted/25 px-3 py-2 text-sm outline-none focus-visible:border-[var(--bh-border-focus)] focus-visible:shadow-[var(--elevation-component-focus-ring)] [&::-webkit-details-marker]:hidden">
                 <span className="flex min-w-0 items-center gap-2">
-                  <BookOpenIcon
+                  <MenuBookIcon
                     className="size-4 shrink-0 text-muted-foreground"
                     aria-hidden="true"
                   />
@@ -433,7 +436,7 @@ function DisplaySettingsMenu({
           className="size-3 shrink-0 rounded-full border border-border"
           style={{ background: visibleBrandTheme.swatch }}
         />
-        <ChevronDownIcon
+        <KeyboardArrowDownIcon
           aria-hidden="true"
           className={
             open
@@ -469,7 +472,7 @@ function DisplaySettingsMenu({
                     onPreviewChange
                   )}
                 >
-                  <SunIcon aria-hidden="true" data-icon="inline-start" />
+                  <LightModeIcon aria-hidden="true" data-icon="inline-start" />
                   Light
                 </Button>
                 <Button
@@ -484,7 +487,7 @@ function DisplaySettingsMenu({
                     onPreviewChange
                   )}
                 >
-                  <MoonIcon aria-hidden="true" data-icon="inline-start" />
+                  <DarkModeIcon aria-hidden="true" data-icon="inline-start" />
                   Dark
                 </Button>
               </div>

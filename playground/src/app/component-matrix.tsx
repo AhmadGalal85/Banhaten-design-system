@@ -1,11 +1,11 @@
 import * as React from "react"
 import {
-  CheckCircle2Icon,
-  CircleDashedIcon,
-  SearchIcon,
-  TablePropertiesIcon,
-  TriangleAlertIcon,
-} from "lucide-react"
+  CheckCircle as CheckCircleIcon,
+  Pending as PendingIcon,
+  Search as SearchIcon,
+  TableRows as TableRowsIcon,
+  Warning as WarningIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { Badge, type BadgeColor, type BadgeStyle } from "@/components/ui/badge"
 import { Input } from "@/components/ui/input"
@@ -531,7 +531,7 @@ const matrixSourceRows: MatrixSourceRow[] = [
     ant: "Styled",
     kibo: "Pattern",
     priority: "P1",
-    decision: "Promote after focus trap, escape, portal, mobile, and RTL placement are covered.",
+    decision: "One Slideout since 0.14.0: Sheet behaviour (focus trap, Escape, portal, logical sides) with the Figma look, floating or full; Sheet is a deprecated alias removed in 0.15.0.",
   },
   {
     id: "dialog-modal",
@@ -1500,7 +1500,6 @@ const matrixSourceRows: MatrixSourceRow[] = [
     id: "model-selector",
     component: "Model Selector",
     category: "AI",
-    banhaten: "Composable",
     shadcn: "Pattern",
     base: "No",
     hero: "No",
@@ -1513,7 +1512,6 @@ const matrixSourceRows: MatrixSourceRow[] = [
     id: "context-meter",
     component: "Context / Token Meter",
     category: "AI",
-    banhaten: "Missing",
     shadcn: "Pattern",
     base: "No",
     hero: "No",
@@ -1748,7 +1746,7 @@ export function ComponentMatrixPage() {
                 description={`${filteredRows.length} of ${matrixRows.length} rows shown. Filter by category, Banhaten status, priority, or text search.`}
               />
               <Badge badgeStyle="outline" color="neutral" type="leading-icon">
-                <TablePropertiesIcon className="size-4" aria-hidden="true" />
+                <TableRowsIcon className="size-4" aria-hidden="true" />
                 Live roadmap
               </Badge>
             </div>
@@ -1999,12 +1997,12 @@ function SummaryCard({
 }) {
   const Icon =
     tone === "success"
-      ? CheckCircle2Icon
+      ? CheckCircleIcon
       : tone === "warning"
-        ? TriangleAlertIcon
+        ? WarningIcon
         : tone === "info"
-          ? CircleDashedIcon
-          : TablePropertiesIcon
+          ? PendingIcon
+          : TableRowsIcon
 
   return (
     <article className="rounded-md border border-border bg-card p-4">
@@ -2266,10 +2264,10 @@ function badgeTone(
 }
 
 function statusIcon(status: BanhatenStatus) {
-  if (status === "Missing") return TriangleAlertIcon
-  if (status === "Later") return CircleDashedIcon
+  if (status === "Missing") return WarningIcon
+  if (status === "Later") return PendingIcon
 
-  return CheckCircle2Icon
+  return CheckCircleIcon
 }
 
 function competitorTone(

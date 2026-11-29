@@ -20,7 +20,9 @@ test("keeps a bare Kbd chord in physical order inside RTL copy", async ({
     await expect(chord).toHaveAttribute("dir", "ltr")
 
     const positions = await chord.evaluate((element) => {
-      const text = element.firstChild
+      // A labelled Kbd shows its keys in an aria-hidden span beside the hidden label.
+      const visible = element.querySelector('[aria-hidden="true"]') ?? element
+      const text = visible.firstChild
       if (!(text instanceof Text)) {
         throw new Error("Expected the Kbd chord to contain one text node")
       }

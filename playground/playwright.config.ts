@@ -1,3 +1,5 @@
+import { fileURLToPath } from "node:url"
+
 import { defineConfig, devices } from "@playwright/test"
 
 export default defineConfig({
@@ -28,6 +30,13 @@ export default defineConfig({
     },
   ],
   snapshotPathTemplate: "{testDir}/__screenshots__/{arg}{ext}",
+  expect: {
+    toHaveScreenshot: {
+      // Hides the sticky docs top bar, which otherwise paints over any example
+      // taller than the window when Playwright captures it.
+      stylePath: fileURLToPath(new URL("./e2e/screenshot.css", import.meta.url)),
+    },
+  },
   use: {
     ...devices["Desktop Chrome"],
     baseURL: "http://127.0.0.1:41773",

@@ -1,25 +1,25 @@
 import * as React from "react"
 import {
-  AccessibilityIcon,
-  CheckCircle2Icon,
-  ChevronRightIcon,
-  CircleIcon,
-  CopyIcon,
-  FocusIcon,
-  FrameIcon,
-  FullscreenIcon,
-  LaptopIcon,
-  MessageSquareIcon,
-  MinusIcon,
-  MonitorIcon,
-  PanelRightCloseIcon,
-  PlusIcon,
-  RotateCcwIcon,
-  SearchIcon,
-  SmartphoneIcon,
-  SplitSquareVerticalIcon,
-  TabletIcon,
-} from "lucide-react"
+  AccessibilityNew as AccessibilityNewIcon,
+  Add as AddIcon,
+  CenterFocusWeak as CenterFocusWeakIcon,
+  CheckCircle as CheckCircleIcon,
+  ChevronRight as ChevronRightIcon,
+  Computer as ComputerIcon,
+  ContentCopy as ContentCopyIcon,
+  CropFree as CropFreeIcon,
+  DesktopWindows as DesktopWindowsIcon,
+  Fullscreen as FullscreenIcon,
+  Mobile as MobileIcon,
+  ModeComment as ModeCommentIcon,
+  Remove as RemoveIcon,
+  RightPanelClose as RightPanelCloseIcon,
+  RotateLeft as RotateLeftIcon,
+  Search as SearchIcon,
+  Splitscreen as SplitscreenIcon,
+  TabletMac as TabletMacIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
+import { Circle as CircleFilledIcon } from "@nine-thirty-five/material-symbols-react/rounded/filled"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -47,9 +47,9 @@ import { ScenarioPreview } from "./scenario-preview"
 type InspectorCategory = "All" | ScenarioCategory
 
 const viewportOptions: { icon: React.ElementType; label: string; value: LabViewport }[] = [
-  { icon: MonitorIcon, label: "Desktop", value: "desktop" },
-  { icon: TabletIcon, label: "Tablet", value: "tablet" },
-  { icon: SmartphoneIcon, label: "Mobile", value: "mobile" },
+  { icon: DesktopWindowsIcon, label: "Desktop", value: "desktop" },
+  { icon: TabletMacIcon, label: "Tablet", value: "tablet" },
+  { icon: MobileIcon, label: "Mobile", value: "mobile" },
 ]
 
 const viewportWidths: Record<LabViewport, string> = {
@@ -216,18 +216,18 @@ export function InspectorView({
               })}
             </div>
             <div className="flex items-center rounded-md border border-border bg-background">
-              <button aria-label="Zoom out" className="grid size-7 place-items-center text-muted-foreground hover:text-foreground" type="button" onClick={() => setZoom((current) => Math.max(50, current - 8))}><MinusIcon className="size-3" /></button>
+              <button aria-label="Zoom out" className="grid size-7 place-items-center text-muted-foreground hover:text-foreground" type="button" onClick={() => setZoom((current) => Math.max(50, current - 8))}><RemoveIcon className="size-3" /></button>
               <span className="w-10 text-center text-[9px] font-medium tabular-nums">{zoom}%</span>
-              <button aria-label="Zoom in" className="grid size-7 place-items-center text-muted-foreground hover:text-foreground" type="button" onClick={() => setZoom((current) => Math.min(120, current + 8))}><PlusIcon className="size-3" /></button>
+              <button aria-label="Zoom in" className="grid size-7 place-items-center text-muted-foreground hover:text-foreground" type="button" onClick={() => setZoom((current) => Math.min(120, current + 8))}><AddIcon className="size-3" /></button>
             </div>
             <Button aria-label="Toggle split comparison" aria-pressed={split} size="icon-sm" type="button" variant={split ? "soft" : "ghost"} onClick={() => setSplit((current) => !current)}>
-              <SplitSquareVerticalIcon />
+              <SplitscreenIcon />
             </Button>
             <Button aria-label="Reset preview" size="icon-sm" type="button" variant="ghost" onClick={() => { setContext(defaultLabContext); setVisualState("default"); setZoom(100); setSplit(false) }}>
-              <RotateCcwIcon />
+              <RotateLeftIcon />
             </Button>
             <Button aria-label={inspectorOpen ? "Hide inspector" : "Show inspector"} size="icon-sm" type="button" variant={inspectorOpen ? "soft" : "ghost"} onClick={() => setInspectorOpen((current) => !current)}>
-              <PanelRightCloseIcon />
+              <RightPanelCloseIcon />
             </Button>
           </div>
         </div>
@@ -295,7 +295,7 @@ export function InspectorView({
         <aside className="hidden min-h-0 flex-col border-s border-border bg-background lg:flex">
           <div className="flex shrink-0 items-center justify-start gap-2 border-b border-border px-3 py-2.5">
             <div className="flex items-center gap-2">
-              <FocusIcon className="size-3.5 text-muted-foreground" />
+              <CenterFocusWeakIcon className="size-3.5 text-muted-foreground" />
               <p className="text-xs font-semibold">Inspector</p>
             </div>
             <Badge size="sm" variant="outline">Live</Badge>
@@ -375,7 +375,7 @@ export function InspectorView({
 
             <section aria-labelledby="inspector-accessibility">
               <div className="flex items-center justify-start gap-2">
-                <h3 id="inspector-accessibility" className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground"><AccessibilityIcon className="size-3" />Accessibility</h3>
+                <h3 id="inspector-accessibility" className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground"><AccessibilityNewIcon className="size-3" />Accessibility</h3>
                 <Badge size="sm" variant="soft-success">6 / 6</Badge>
               </div>
               <div className="mt-3 grid gap-2">
@@ -392,11 +392,11 @@ export function InspectorView({
               <h3 id="inspector-baseline" className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">Baseline</h3>
               <p className="mt-2 text-[10px] leading-4 text-muted-foreground">{captureStatus}</p>
               <Button className="mt-3 w-full" size="md" type="button" onClick={captureBaseline}>
-                <FrameIcon data-icon="inline-start" />Capture baseline
+                <CropFreeIcon data-icon="inline-start" />Capture baseline
               </Button>
               <div className="mt-2 grid grid-cols-2 gap-2">
-                <Button size="sm" type="button" variant="outline"><CopyIcon data-icon="inline-start" />Copy link</Button>
-                <Button size="sm" type="button" variant="outline"><MessageSquareIcon data-icon="inline-start" />Comment</Button>
+                <Button size="sm" type="button" variant="outline"><ContentCopyIcon data-icon="inline-start" />Copy link</Button>
+                <Button size="sm" type="button" variant="outline"><ModeCommentIcon data-icon="inline-start" />Comment</Button>
               </div>
             </section>
           </div>
@@ -424,8 +424,8 @@ function PreviewCanvas({
   return (
     <div className="flex w-full min-w-0 flex-col items-center">
       <div className="mb-2 flex w-full max-w-4xl items-center justify-start gap-3 px-1 text-[9px] text-muted-foreground">
-        <span className="flex items-center gap-1.5"><CircleIcon className="size-2.5 fill-[var(--bh-bg-success-default)] text-[var(--bh-bg-success-default)]" />{context.mode} · {context.theme} · {context.direction.toUpperCase()}</span>
-        <span className="flex items-center gap-1"><LaptopIcon className="size-3" />{context.viewport} · {zoom}%</span>
+        <span className="flex items-center gap-1.5"><CircleFilledIcon className="size-2.5 text-[var(--bh-bg-success-default)]" />{context.mode} · {context.theme} · {context.direction.toUpperCase()}</span>
+        <span className="flex items-center gap-1"><ComputerIcon className="size-3" />{context.viewport} · {zoom}%</span>
       </div>
       <div
         className="relative grid min-h-[30rem] w-full place-items-center overflow-auto rounded-xl border border-border bg-muted/70 p-6 shadow-inner [scrollbar-gutter:stable]"

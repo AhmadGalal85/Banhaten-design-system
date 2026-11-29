@@ -59,6 +59,7 @@ const RadioGroupComponentPage = lazyPage(() => import("../pages/RadioGroupPage")
 const ResizableComponentPage = lazyPage(() => import("../pages/ResizablePage"), (module) => module.ResizablePage)
 const SelectComponentPage = lazyPage(() => import("../pages/SelectPage"), (module) => module.SelectPage)
 const SheetComponentPage = lazyPage(() => import("../pages/SheetPage"), (module) => module.SheetPage)
+const SlideoutComponentPage = lazyPage(() => import("../pages/SlideoutPage"), (module) => module.SlideoutPage)
 const SidebarComponentPage = lazyPage(() => import("../pages/SidebarPage"), (module) => module.SidebarPage)
 const SkeletonComponentPage = lazyPage(() => import("../pages/SkeletonPage"), (module) => module.SkeletonPage)
 const SliderComponentPage = lazyPage(() => import("../pages/SliderPage"), (module) => module.SliderPage)
@@ -78,6 +79,11 @@ const ApprovalCardComponentPage = lazyPage(() => import("../pages/ApprovalCardPa
 const InlineCitationsComponentPage = lazyPage(() => import("../pages/InlineCitationsPage"), (module) => module.InlineCitationsPage)
 const StreamingTextComponentPage = lazyPage(() => import("../pages/StreamingTextPage"), (module) => module.StreamingTextPage)
 const TaskListComponentPage = lazyPage(() => import("../pages/TaskListPage"), (module) => module.TaskListPage)
+const ContextMeterComponentPage = lazyPage(() => import("../pages/ContextMeterPage"), (module) => module.ContextMeterPage)
+const ContextWindowComponentPage = lazyPage(() => import("../pages/ContextWindowPage"), (module) => module.ContextWindowPage)
+const ModelSelectorComponentPage = lazyPage(() => import("../pages/ModelSelectorPage"), (module) => module.ModelSelectorPage)
+const ToolButtonComponentPage = lazyPage(() => import("../pages/ToolButtonPage"), (module) => module.ToolButtonPage)
+const UsageCardComponentPage = lazyPage(() => import("../pages/UsageCardPage"), (module) => module.UsageCardPage)
 const ThinkingReasoningComponentPage = lazyPage(() => import("../pages/ThinkingReasoningPage"), (module) => module.ThinkingReasoningPage)
 const ThinkingStateComponentPage = lazyPage(() => import("../pages/ThinkingStatePage"), (module) => module.ThinkingStatePage)
 const ShimmerTextComponentPage = lazyPage(() => import("../pages/ShimmerTextPage"), (module) => module.ShimmerTextPage)
@@ -165,6 +171,11 @@ const staticPageRoutes = {
   "inline-citations": () => <InlineCitationsComponentPage />,
   "streaming-text": () => <StreamingTextComponentPage />,
   "task-list": () => <TaskListComponentPage />,
+  "context-meter": () => <ContextMeterComponentPage />,
+  "context-window": () => <ContextWindowComponentPage />,
+  "model-selector": () => <ModelSelectorComponentPage />,
+  "tool-button": () => <ToolButtonComponentPage />,
+  "usage-card": () => <UsageCardComponentPage />,
   "thinking-reasoning": () => <ThinkingReasoningComponentPage />,
   "thinking-state": () => <ThinkingStateComponentPage />,
   "shimmer-text": () => <ShimmerTextComponentPage />,
@@ -221,6 +232,7 @@ const staticPageRoutes = {
   "native-select": () => <NativeSelectComponentPage />,
   "navigation-menu": () => <NavigationMenuComponentPage />,
   sheet: () => <SheetComponentPage />,
+  slideout: () => <SlideoutComponentPage />,
   sidebar: () => <SidebarComponentPage />,
   "app-header": () => <AppHeaderComponentPage />,
   "scroll-area": () => <ScrollAreaComponentPage />,

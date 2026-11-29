@@ -1,5 +1,8 @@
 import * as React from "react"
-import { CheckIcon, ChevronDownIcon } from "lucide-react"
+import {
+  Check as CheckIcon,
+  KeyboardArrowDown as KeyboardArrowDownIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { Select, SelectMenuItem } from "@/components/ui/select"
 import { cn } from "@/lib/utils"
@@ -32,7 +35,7 @@ export function LabSelect<T extends string>({
     <Select
       className={cn("[--bh-select-width:100%]", className)}
       density="compact"
-      expandIcon={<ChevronDownIcon />}
+      expandIcon={<KeyboardArrowDownIcon />}
       hasLabel={Boolean(label)}
       label={label}
       onValueChange={(nextValue) => onChange(nextValue as T)}

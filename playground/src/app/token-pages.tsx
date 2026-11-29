@@ -1,5 +1,11 @@
+import * as React from "react"
+
 import tokenCatalogJson from "../../../tokens/banhaten.tokens.json"
-import { SectionHeader } from "../playground/shared"
+import assetsManifest from "../assets/image-assets.json"
+import { CodeBlock, DocsSection } from "../pages/shared/docs"
+import { ComponentPageHeader } from "../playground/shared"
+import { typographyStyles } from "../typography-spec"
+import pageExampleCounts from "./page-example-counts.json"
 import {
   getNavItem,
   getVisibleNavGroups,
@@ -429,59 +435,138 @@ export function OverviewPage() {
     }))
     .filter((group) => group.items.length > 0)
 
+  const lazyCounts = useLazyFoundationCounts()
+  const counts = { ...foundationCounts, ...exampleCounts, ...lazyCounts }
+
   return (
     <section id="overview" className="pb-8">
-      <PageLead
-        title="Banhaten Design System"
-        description="Arabic and English-first React components built from one canonical token contract, with inherited RTL behavior, source installation, accessible interaction, and explicit launch-quality evidence."
+      <ComponentPageHeader
+        title="Overview"
+        description="Arabic and English React components built on one set of tokens, with right-to-left support built in."
       />
 
-      <section className="border-b border-border py-8 first:pt-5">
-        <SectionHeader
-          title="Quick Start"
-          description="Initialize a React project, install only the source components you need, then review changes safely before updating."
-        />
-        <div className="mt-5 grid gap-4 lg:grid-cols-2">
-          <pre className="overflow-x-auto rounded-md border border-border bg-card p-4 text-sm"><code>{`npx banhaten init\nnpx banhaten add button input select`}</code></pre>
-          <div className="rounded-md border border-border bg-card p-4 text-sm leading-6 text-muted-foreground">
-            <p><strong className="text-foreground">Token rule:</strong> distributable components consume Banhaten variables only.</p>
-            <p className="mt-2"><strong className="text-foreground">Update rule:</strong> <code>banhaten diff</code> shows a unified diff and local edits require explicit <code>--force</code>.</p>
-          </div>
+      <DocsSection id="overview-installation" title="Installation">
+        <div className="grid min-w-0 gap-3 [&>*]:min-w-0">
+          <CodeBlock compact code="npx banhaten init" language="bash" />
+          <CodeBlock compact code="npx banhaten add button input select" language="bash" />
+          <CodeBlock compact code="npx banhaten diff" language="bash" />
         </div>
-      </section>
+      </DocsSection>
 
       {overviewGroups.map((group) => (
-        <OverviewLinkGrid key={group.title} title={group.title} items={group.items} />
+        <OverviewLinkGrid
+          key={group.title}
+          // Foundation and the documented groups; galleries (Templates, Demos) have no line.
+          counts={
+            group.title === "Foundation" || group.items.some((item) => item.id in exampleCounts)
+              ? counts
+              : undefined
+          }
+          items={group.items}
+          title={group.title}
+        />
       ))}
     </section>
   )
 }
 
+function plural(count: number, noun: string) {
+  return `${count} ${noun}${count === 1 ? "" : "s"}`
+}
+
+const numberTokenPaths = Object.keys(tokenCatalog.tokens.numbers)
+function countNumberTokens(prefix: string) {
+  return numberTokenPaths.filter((path) => path.startsWith(prefix)).length
+}
+
+/** What each Foundation page shows, counted from the same sources the pages read. */
+const foundationCounts: Partial<Record<PlaygroundPage, string>> = {
+  colors: plural(
+    new Set([
+      ...Object.keys(tokenCatalog.tokens.colorMode.light ?? {}),
+      ...Object.keys(tokenCatalog.tokens.colorMode.dark ?? {}),
+    ]).size,
+    "color token"
+  ),
+  spacing: plural(countNumberTokens("space/"), "token"),
+  layout: `${plural(countNumberTokens("width/"), "width")} · ${plural(countNumberTokens("breakpoint/"), "breakpoint")}`,
+  opacity: plural(countNumberTokens("opacity/"), "token"),
+  radius: plural(
+    Object.keys(tokenCatalog.tokens.radius[tokenCatalog.modes.radius[0] ?? "default"] ?? {}).length,
+    "token"
+  ),
+  elevation: plural(elevationFamilies.length, "token"),
+  themes: plural(tokenCatalog.modes.theme.length, "theme"),
+  typography: plural(typographyStyles.length, "style"),
+  assets: plural(assetsManifest.assets.length, "image"),
+}
+
+/**
+ * Examples on each component, pattern, AI and chart page. Examples are built
+ * when a page renders, so the numbers live in page-example-counts.json and the
+ * docs-consistency e2e test fails, with the new number, when a page drifts.
+ */
+const exampleCounts: Partial<Record<PlaygroundPage, string>> = Object.fromEntries(
+  Object.entries(pageExampleCounts as Record<string, number>).map(([page, count]) => [
+    page,
+    plural(count, "example"),
+  ])
+)
+
+/**
+ * Icons and Changelog are counted from their own (heavier) page chunks, so
+ * those load after the Overview paints instead of with it.
+ */
+function useLazyFoundationCounts() {
+  const [counts, setCounts] = React.useState<Partial<Record<PlaygroundPage, string>>>({})
+
+  React.useEffect(() => {
+    let cancelled = false
+    Promise.all([import("./icons-page"), import("./changelog-page")])
+      .then(([icons, changelog]) => {
+        if (cancelled) return
+        setCounts({
+          changelog: plural(changelog.releaseCount, "release"),
+          icons: plural(icons.iconCount, "icon"),
+        })
+      })
+      .catch(() => {})
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
+  return counts
+}
+
 function OverviewLinkGrid({
-  title,
+  counts,
   items,
+  title,
 }: {
-  title: string
+  /** One line under each card, such as "229 color tokens" or "19 examples". */
+  counts?: Partial<Record<PlaygroundPage, string>>
   items: { id: PlaygroundPage; label: string; href: string }[]
+  title: string
 }) {
   return (
-    <section className="border-b border-border py-8 first:pt-5 last:border-b-0">
-      <SectionHeader
-        title={title}
-        description={`Open one of the ${title.toLowerCase()} for focused visual review.`}
-      />
-      <div className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+    <DocsSection id={`overview-${title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`} title={title}>
+      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
         {items.map((item) => (
           <a
             key={item.id}
-            className="rounded-md border border-border bg-card p-4 text-sm font-semibold transition-colors hover:bg-accent"
+            className="grid gap-0.5 rounded-lg border border-border bg-card p-4 transition-colors hover:bg-accent"
             href={item.href}
           >
-            {item.label}
+            <span className="text-sm font-semibold">{item.label}</span>
+            {counts && (
+              // A blank line holds the height until a lazily counted page reports in.
+              <span className="text-xs text-muted-foreground">{counts[item.id] ?? " "}</span>
+            )}
           </a>
         ))}
       </div>
-    </section>
+    </DocsSection>
   )
 }
 
@@ -534,21 +619,4 @@ export async function copyTextToClipboard(value: string) {
 
 function toCssCustomProperty(path: string) {
   return `--bh-${path.replace(/\//g, "-").replace(/\s+/g, "-")}`
-}
-
-function PageLead({
-  title,
-  description,
-}: {
-  title: string
-  description: string
-}) {
-  return (
-    <div className="mb-7 max-w-3xl">
-      <h2 className="text-2xl font-semibold tracking-normal">{title}</h2>
-      <p dir="auto" className="mt-2 text-sm leading-6 text-muted-foreground">
-        {description}
-      </p>
-    </div>
-  )
 }

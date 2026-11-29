@@ -150,9 +150,11 @@ describe("Attribute end layout", () => {
     )
     const [first, second] = container.querySelectorAll('[data-slot="attribute-value"]')
     expect(container.querySelector('[data-slot="attribute-list"]')).toHaveAttribute("data-layout", "end")
-    expect(first.className).toContain("justify-self-end")
+    // The value fills its column; its content sits at the inline end.
+    expect(first.className).toContain("justify-end")
     expect(first.className).toContain("text-end")
-    expect(second.className).toContain("justify-self-start")
+    expect(second.className).toContain("justify-start")
+    expect(second.className).not.toContain("justify-end")
   })
 })
 

@@ -112,7 +112,8 @@ export const chartExamples: Record<ChartFamily, ChartExample[]> = {
   ],
   pie: [
     ...(["solid", "donut", "padded", "petal"] as const).map(variant =>
-      example("pie", variant, `${variant === "solid" ? "Pie" : variant.charAt(0).toUpperCase() + variant.slice(1)} chart`, "Inspect each category's share of the whole.", { data: shares, series: [{ key: "value", label: "Crates" }], variant, labels: "inside" })),
+      example("pie", variant, `${variant === "solid" ? "Pie" : variant.charAt(0).toUpperCase() + variant.slice(1)} chart`, "Inspect each category's share of the whole.", { data: shares, series: [{ key: "value", label: "Crates" }], variant })),
+    example("pie", "inside", "Inside labels", "Add each slice's percentage on top of it.", { data: shares, series: [{ key: "value", label: "Crates" }], labels: "inside" }),
     example("pie", "outside", "Outside labels", "Labels sit beside the slices with leader lines.", { data: shares, series: [{ key: "value" }], variant: "donut", labels: "outside" }),
   ],
   radial: [

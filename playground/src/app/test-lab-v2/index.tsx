@@ -1,11 +1,11 @@
 import * as React from "react"
 import {
-  Columns3Icon,
-  FlaskConicalIcon,
-  FocusIcon,
-  HistoryIcon,
-  LayoutGridIcon,
-} from "lucide-react"
+  CenterFocusWeak as CenterFocusWeakIcon,
+  GridView as GridViewIcon,
+  History as HistoryIcon,
+  Science as ScienceIcon,
+  ViewColumn as ViewColumnIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { Badge } from "@/components/ui/badge"
 import { cn } from "@/lib/utils"
@@ -24,19 +24,19 @@ const views: {
 }[] = [
   {
     description: "Browse composed product scenarios",
-    icon: LayoutGridIcon,
+    icon: GridViewIcon,
     id: "navigator",
     label: "1 · Navigator",
   },
   {
     description: "Inspect one scenario in depth",
-    icon: FocusIcon,
+    icon: CenterFocusWeakIcon,
     id: "inspector",
     label: "2 · Inspector",
   },
   {
     description: "Compare states in a review matrix",
-    icon: Columns3Icon,
+    icon: ViewColumnIcon,
     id: "compare",
     label: "3 · Compare",
   },
@@ -67,7 +67,7 @@ export function TestLabV2Page() {
         <div className="flex flex-wrap items-center justify-start gap-3">
           <div className="flex min-w-0 items-center gap-3">
             <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-[var(--bh-bg-brand-subtle)] text-[var(--bh-content-brand-default)]">
-              <FlaskConicalIcon className="size-4.5" />
+              <ScienceIcon className="size-4.5" />
             </span>
             <div className="min-w-0">
               <div className="flex items-center gap-2">

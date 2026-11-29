@@ -24,7 +24,6 @@ const pageComponents = {
     () => import("./pages/new-components/FileUploadPage")
   ),
   table: React.lazy(() => import("./pages/new-components/TablePage")),
-  slideout: React.lazy(() => import("./pages/new-components/SlideoutPage")),
   steps: React.lazy(() => import("./pages/new-components/StepsPage")),
   "onboarding-step": React.lazy(
     () => import("./pages/new-components/OnboardingStepPage")

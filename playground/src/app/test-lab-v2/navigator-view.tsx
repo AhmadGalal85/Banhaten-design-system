@@ -1,12 +1,12 @@
 import * as React from "react"
 import {
-  CheckCircle2Icon,
-  ChevronRightIcon,
-  LayoutGridIcon,
-  PlayIcon,
-  SearchIcon,
-  SlidersHorizontalIcon,
-} from "lucide-react"
+  CheckCircle as CheckCircleIcon,
+  ChevronRight as ChevronRightIcon,
+  GridView as GridViewIcon,
+  PlayArrow as PlayArrowIcon,
+  Search as SearchIcon,
+  Tune as TuneIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -136,7 +136,7 @@ export function NavigatorView({
           />
 
           <Button disabled={running || visibleScenarios.length === 0} size="md" type="button" onClick={runSweep}>
-            <PlayIcon className={running ? "animate-pulse" : undefined} data-icon="inline-start" />
+            <PlayArrowIcon className={running ? "animate-pulse" : undefined} data-icon="inline-start" />
             {running ? "Running…" : "Run visual sweep"}
           </Button>
         </div>
@@ -154,7 +154,7 @@ export function NavigatorView({
             <CategoryButton
               active={category === "All"}
               count={scenarios.length}
-              icon={LayoutGridIcon}
+              icon={GridViewIcon}
               label="All scenarios"
               onClick={() => setCategory("All")}
             />
@@ -172,7 +172,7 @@ export function NavigatorView({
 
           <div className="mt-auto rounded-lg border border-border bg-muted/45 p-3">
             <div className="flex items-start gap-2">
-              <CheckCircle2Icon className="mt-0.5 size-4 shrink-0 text-[var(--bh-content-success-default)]" />
+              <CheckCircleIcon className="mt-0.5 size-4 shrink-0 text-[var(--bh-content-success-default)]" />
               <div className="min-w-0">
                 <p className="text-xs font-medium">Sweep status</p>
                 <p className="mt-1 text-[10px] leading-4 text-muted-foreground">{lastRun}</p>
@@ -186,7 +186,7 @@ export function NavigatorView({
             <div className="mb-5 flex flex-wrap items-end justify-start gap-3">
               <div>
                 <div className="flex items-center gap-2">
-                  <SlidersHorizontalIcon className="size-4 text-muted-foreground" />
+                  <TuneIcon className="size-4 text-muted-foreground" />
                   <h2 className="text-lg font-semibold tracking-tight">
                     {category === "All" ? "Scenario navigator" : category}
                   </h2>

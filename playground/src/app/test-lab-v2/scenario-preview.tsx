@@ -1,38 +1,38 @@
 import * as React from "react"
 import {
-  ActivityIcon,
-  ArrowDownLeftIcon,
-  ArrowRightIcon,
-  ArrowUpRightIcon,
-  BellIcon,
-  Building2Icon,
-  CheckIcon,
-  CircleCheckBigIcon,
-  CircleDollarSignIcon,
-  Clock3Icon,
-  CommandIcon,
-  CreditCardIcon,
-  FileTextIcon,
-  FileUpIcon,
-  FolderOpenIcon,
-  HomeIcon,
-  LandmarkIcon,
-  LayoutDashboardIcon,
-  LoaderCircleIcon,
-  LockKeyholeIcon,
-  MoreHorizontalIcon,
-  PieChartIcon,
-  PlusIcon,
-  SearchIcon,
-  SettingsIcon,
-  ShieldCheckIcon,
-  SparklesIcon,
-  TargetIcon,
-  UploadCloudIcon,
-  UserRoundIcon,
-  UsersIcon,
-  WalletCardsIcon,
-} from "lucide-react"
+  AccountBalance as AccountBalanceIcon,
+  Add as AddIcon,
+  Apartment as ApartmentIcon,
+  ArrowForward as ArrowForwardIcon,
+  ArrowOutward as ArrowOutwardIcon,
+  CheckCircle as CheckCircleIcon,
+  Check as CheckIcon,
+  CloudUpload as CloudUploadIcon,
+  CreditCard as CreditCardIcon,
+  Dashboard as DashboardIcon,
+  Description as DescriptionIcon,
+  FolderOpen as FolderOpenIcon,
+  Group as GroupIcon,
+  Home as HomeIcon,
+  KeyboardCommandKey as KeyboardCommandKeyIcon,
+  Lock as LockIcon,
+  MoreHoriz as MoreHorizIcon,
+  Notifications as NotificationsIcon,
+  Paid as PaidIcon,
+  Person as PersonIcon,
+  PieChart as PieChartIcon,
+  ProgressActivity as ProgressActivityIcon,
+  Schedule as ScheduleIcon,
+  Search as SearchIcon,
+  Settings as SettingsIcon,
+  SouthWest as SouthWestIcon,
+  StarsTwo as StarsTwoIcon,
+  Target as TargetIcon,
+  UploadFile as UploadFileIcon,
+  VerifiedUser as VerifiedUserIcon,
+  VitalSigns as VitalSignsIcon,
+  Wallet as WalletIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 import {
   Area,
   AreaChart,
@@ -306,7 +306,7 @@ function PayoutDemo({ disabled, error, micro, size }: DemoProps) {
   return (
     <DemoShell
       description="Automatically release earnings when the balance reaches your limit."
-      icon={CircleDollarSignIcon}
+      icon={PaidIcon}
       micro={micro}
       size={size}
       title="Payout threshold"
@@ -459,9 +459,9 @@ function ContributionDemo({ disabled, micro, size }: DemoProps) {
 }
 
 const transactions = [
-  { amount: "+$2,480", icon: ArrowDownLeftIcon, label: "Client payout", tone: "success" as const },
-  { amount: "−$82.40", icon: ArrowUpRightIcon, label: "Cloud hosting", tone: "neutral" as const },
-  { amount: "−$24.00", icon: ArrowUpRightIcon, label: "Design tools", tone: "neutral" as const },
+  { amount: "+$2,480", icon: SouthWestIcon, label: "Client payout", tone: "success" as const },
+  { amount: "−$82.40", icon: ArrowOutwardIcon, label: "Cloud hosting", tone: "neutral" as const },
+  { amount: "−$24.00", icon: ArrowOutwardIcon, label: "Design tools", tone: "neutral" as const },
 ]
 
 function TransactionsDemo({ micro, size }: DemoProps) {
@@ -469,9 +469,9 @@ function TransactionsDemo({ micro, size }: DemoProps) {
 
   return (
     <DemoShell
-      action={!micro ? <Button aria-label="More transactions" size="icon-sm" type="button" variant="ghost"><MoreHorizontalIcon /></Button> : null}
+      action={!micro ? <Button aria-label="More transactions" size="icon-sm" type="button" variant="ghost"><MoreHorizIcon /></Button> : null}
       description="Today · Primary account"
-      icon={WalletCardsIcon}
+      icon={WalletIcon}
       micro={micro}
       size={size}
       title="Recent transactions"
@@ -636,7 +636,7 @@ function BankDemo({ disabled, error, micro, size }: DemoProps) {
   return (
     <DemoShell
       description="Encrypted connection through a trusted provider."
-      icon={LandmarkIcon}
+      icon={AccountBalanceIcon}
       micro={micro}
       size={size}
       title="Connect a bank"
@@ -656,12 +656,12 @@ function BankDemo({ disabled, error, micro, size }: DemoProps) {
         <div className="grid grid-cols-2 gap-2">
           {["Northstar", "Union Bank"].map((bank) => (
             <button key={bank} className="flex min-w-0 items-center gap-2 rounded-md border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-default)] p-2 text-start text-[10px] font-medium hover:bg-[var(--bh-bg-raised-hover)]" disabled={disabled} type="button">
-              <Building2Icon className="size-4 shrink-0 text-[var(--bh-content-brand-default)]" />
+              <ApartmentIcon className="size-4 shrink-0 text-[var(--bh-content-brand-default)]" />
               <span className="truncate">{bank}</span>
             </button>
           ))}
         </div>
-        {!micro ? <p className="flex items-center gap-1.5 text-[10px] text-[var(--bh-content-subtle)]"><LockKeyholeIcon className="size-3" /> Your credentials are never stored.</p> : null}
+        {!micro ? <p className="flex items-center gap-1.5 text-[10px] text-[var(--bh-content-subtle)]"><LockIcon className="size-3" /> Your credentials are never stored.</p> : null}
       </div>
     </DemoShell>
   )
@@ -672,7 +672,7 @@ function SyncDemo({ disabled, error, micro, size }: DemoProps) {
     <DemoShell
       action={!micro ? <Badge size="sm" variant={error ? "soft-destructive" : "soft"}>{error ? "Needs attention" : "In progress"}</Badge> : null}
       description="Importing account activity"
-      icon={ActivityIcon}
+      icon={VitalSignsIcon}
       micro={micro}
       size={size}
       title="Sync progress"
@@ -699,7 +699,7 @@ function UploadDemo({ disabled, error, micro, size }: DemoProps) {
   return (
     <DemoShell
       description="PDF, CSV, or XLSX · up to 20 MB"
-      icon={FileUpIcon}
+      icon={UploadFileIcon}
       micro={micro}
       size={size}
       title="File upload"
@@ -716,7 +716,7 @@ function UploadDemo({ disabled, error, micro, size }: DemoProps) {
         type="button"
       >
         <span className={cn("grid place-items-center rounded-full bg-[var(--bh-bg-default)] text-[var(--bh-content-brand-default)] shadow-[var(--elevation-02)]", micro ? "size-7" : "size-10")}>
-          <UploadCloudIcon className={micro ? "size-3.5" : "size-5"} />
+          <CloudUploadIcon className={micro ? "size-3.5" : "size-5"} />
         </span>
         <p className={cn("font-semibold", micro ? "mt-1 text-[9px]" : "mt-2 text-xs")}>{error ? "Upload failed" : "Drop a statement here"}</p>
         {!micro ? <p className="mt-1 text-[10px] text-[var(--bh-content-subtle)]">or choose a file from your device</p> : null}
@@ -734,7 +734,7 @@ function EmptyDemo({ disabled, micro, size }: DemoProps) {
         </span>
         <p className={cn("font-semibold", micro ? "mt-1.5 text-[9px]" : "mt-3 text-sm")}>No projects yet</p>
         {!micro ? <p className="mt-1 max-w-xs text-[10px] leading-4 text-[var(--bh-content-subtle)]">Create a project to collect scenarios, baselines, and reviews.</p> : null}
-        <Button className={micro ? "mt-1.5" : "mt-3"} disabled={disabled} size={micro ? "sm" : "md"} type="button"><PlusIcon data-icon="inline-start" />Create project</Button>
+        <Button className={micro ? "mt-1.5" : "mt-3"} disabled={disabled} size={micro ? "sm" : "md"} type="button"><AddIcon data-icon="inline-start" />Create project</Button>
       </div>
     </DemoShell>
   )
@@ -742,10 +742,10 @@ function EmptyDemo({ disabled, micro, size }: DemoProps) {
 
 function ConfirmationDemo({ disabled, error, micro, size }: DemoProps) {
   return (
-    <DemoShell icon={error ? ActivityIcon : CircleCheckBigIcon} micro={micro} size={size} title={error ? "Payment interrupted" : "Payment complete"}>
+    <DemoShell icon={error ? VitalSignsIcon : CheckCircleIcon} micro={micro} size={size} title={error ? "Payment interrupted" : "Payment complete"}>
       <div className="flex h-full flex-col items-center justify-center text-center">
         <span className={cn("grid place-items-center rounded-full", micro ? "size-8" : "size-12", error ? "bg-[var(--bh-bg-danger-subtle)] text-[var(--bh-content-danger-default)]" : "bg-[var(--bh-bg-success-subtle)] text-[var(--bh-content-success-default)]")}>
-          {error ? <ActivityIcon className={micro ? "size-4" : "size-6"} /> : <CheckIcon className={micro ? "size-4" : "size-6"} />}
+          {error ? <VitalSignsIcon className={micro ? "size-4" : "size-6"} /> : <CheckIcon className={micro ? "size-4" : "size-6"} />}
         </span>
         <p className={cn("font-semibold", micro ? "mt-1.5 text-[9px]" : "mt-3 text-sm")}>{error ? "We could not finish the transfer" : "$1,000 is on its way"}</p>
         {!micro ? <p className="mt-1 text-[10px] text-[var(--bh-content-subtle)]">Reference BH-20482 · receipt sent by email</p> : null}
@@ -757,9 +757,9 @@ function ConfirmationDemo({ disabled, error, micro, size }: DemoProps) {
 
 function SidebarDemo({ disabled, micro, size }: DemoProps) {
   const items = [
-    [LayoutDashboardIcon, "Overview"],
+    [DashboardIcon, "Overview"],
     [CreditCardIcon, "Payments"],
-    [UsersIcon, "Customers"],
+    [GroupIcon, "Customers"],
     [SettingsIcon, "Settings"],
   ] as const
 
@@ -767,7 +767,7 @@ function SidebarDemo({ disabled, micro, size }: DemoProps) {
     <div className="flex h-full min-w-0">
       <aside className={cn("flex shrink-0 flex-col border-e border-[var(--bh-border-subtle)] bg-[var(--bh-bg-neutral-subtle)]", micro ? "w-[42%] p-2" : size === "canvas" ? "w-56 p-4" : "w-[45%] p-3")}>
         <div className="flex items-center gap-2">
-          <span className="grid size-6 place-items-center rounded-md bg-[var(--bh-interactive-brand-default)] text-[var(--bh-content-on-brand)]"><SparklesIcon className="size-3" /></span>
+          <span className="grid size-6 place-items-center rounded-md bg-[var(--bh-interactive-brand-default)] text-[var(--bh-content-on-brand)]"><StarsTwoIcon className="size-3" /></span>
           <span className={cn("truncate font-semibold", micro ? "text-[9px]" : "text-xs")}>Northstar</span>
         </div>
         <nav className={cn("grid", micro ? "mt-2 gap-0.5" : "mt-4 gap-1")}>
@@ -791,11 +791,11 @@ function CommandDemo({ disabled, micro, size }: DemoProps) {
   const actions = [
     [HomeIcon, "Go to overview", "G O"],
     [CreditCardIcon, "Create payment", "C P"],
-    [UserRoundIcon, "Invite teammate", "I T"],
+    [PersonIcon, "Invite teammate", "I T"],
   ] as const
 
   return (
-    <DemoShell icon={CommandIcon} micro={micro} size={size} title="Quick actions">
+    <DemoShell icon={KeyboardCommandKeyIcon} micro={micro} size={size} title="Quick actions">
       <div className={cn("mx-auto overflow-hidden rounded-lg border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-default)] shadow-[var(--elevation-04)]", size === "canvas" ? "max-w-xl" : "w-full")}>
         <div className="border-b border-[var(--bh-border-subtle)] p-2">
           <Input aria-label="Search commands" className="[--bh-input-width:100%]" density="compact" disabled={disabled} kind="shortcut" leadingIcon={<SearchIcon />} placeholder="Search commands" shortcutKeys={["Mod", "K"]} variant="soft" />
@@ -870,7 +870,7 @@ function BillingDemo({ disabled, micro, size }: DemoProps) {
 function HoldingsDemo({ micro, size }: DemoProps) {
   const holdings = [["NOVA", "42%", "+2.4%"], ["ORBT", "31%", "+0.8%"], ["CASH", "27%", "0.0%"]]
   return (
-    <DemoShell action={!micro ? <Button aria-label="More holdings actions" size="icon-sm" type="button" variant="ghost"><MoreHorizontalIcon /></Button> : null} description="Allocation and daily movement" icon={PieChartIcon} micro={micro} size={size} title="Holdings">
+    <DemoShell action={!micro ? <Button aria-label="More holdings actions" size="icon-sm" type="button" variant="ghost"><MoreHorizIcon /></Button> : null} description="Allocation and daily movement" icon={PieChartIcon} micro={micro} size={size} title="Holdings">
       <div className="overflow-hidden rounded-md border border-[var(--bh-border-subtle)]">
         {!micro ? <div className="grid grid-cols-[1fr_4rem_4rem] bg-[var(--bh-bg-neutral-subtle)] px-2 py-1.5 text-[8px] font-medium uppercase text-[var(--bh-content-muted)]"><span>Asset</span><span>Weight</span><span>Today</span></div> : null}
         {holdings.slice(0, micro ? 2 : 3).map(([asset, weight, move]) => <div key={asset} className="grid grid-cols-[1fr_3rem_3rem] items-center border-t border-[var(--bh-border-subtle)] px-2 py-2 text-[9px] first:border-t-0"><span className="font-semibold">{asset}</span><span>{weight}</span><span className="text-[var(--bh-content-success-default)]">{move}</span></div>)}
@@ -881,7 +881,7 @@ function HoldingsDemo({ micro, size }: DemoProps) {
 
 function UsageDemo({ disabled, error, micro, size }: DemoProps) {
   return (
-    <DemoShell action={!micro ? <Badge size="sm" variant={error ? "soft-destructive" : "soft"}>{error ? "Limit reached" : "Business"}</Badge> : null} description="August billing cycle" icon={ActivityIcon} micro={micro} size={size} title="Usage overview">
+    <DemoShell action={!micro ? <Badge size="sm" variant={error ? "soft-destructive" : "soft"}>{error ? "Limit reached" : "Business"}</Badge> : null} description="August billing cycle" icon={VitalSignsIcon} micro={micro} size={size} title="Usage overview">
       <div className={cn("grid", micro ? "gap-2" : "gap-4", size === "canvas" && "mx-auto max-w-xl pt-6")}>
         <div><div className="mb-2 flex items-end justify-between gap-3"><div><p className={cn("font-semibold", micro ? "text-base" : "text-2xl")}>{error ? "10,000" : "7,240"}</p>{!micro ? <p className="text-[10px] text-[var(--bh-content-subtle)]">of 10,000 API requests</p> : null}</div><span className="text-[10px] font-medium">{error ? "100%" : "72%"}</span></div><Progress aria-label="API request usage" labelPosition="none" size={micro ? "sm" : "lg"} value={error ? 100 : 72} /></div>
         {!micro ? <div className="flex items-center justify-start gap-[var(--bh-space-md-8)] rounded-md bg-[var(--bh-bg-neutral-subtle)] px-3 py-2"><p className="text-[10px] text-[var(--bh-content-subtle)]">Resets in 9 days</p><Button disabled={disabled} size="sm" type="button" variant={error ? "default" : "ghost"}>{error ? "Upgrade" : "View usage"}</Button></div> : null}
@@ -892,12 +892,12 @@ function UsageDemo({ disabled, error, micro, size }: DemoProps) {
 
 function ActivityDemo({ micro, size }: DemoProps) {
   const events = [
-    [UserRoundIcon, "Mina invited Omar", "2m"],
-    [FileTextIcon, "Statement exported", "18m"],
-    [ShieldCheckIcon, "2FA enabled", "1h"],
+    [PersonIcon, "Mina invited Omar", "2m"],
+    [DescriptionIcon, "Statement exported", "18m"],
+    [VerifiedUserIcon, "2FA enabled", "1h"],
   ] as const
   return (
-    <DemoShell action={!micro ? <Badge size="sm" variant="outline">Live</Badge> : null} description="Workspace events" icon={BellIcon} micro={micro} size={size} title="Activity feed">
+    <DemoShell action={!micro ? <Badge size="sm" variant="outline">Live</Badge> : null} description="Workspace events" icon={NotificationsIcon} micro={micro} size={size} title="Activity feed">
       <div className="relative grid">
         {events.slice(0, micro ? 2 : 3).map(([Icon, label, time], index) => <div key={label} className={cn("relative flex items-start gap-2", micro ? "pb-1.5" : "pb-3", index === events.length - 1 && "pb-0")}><span className="relative z-10 grid size-6 shrink-0 place-items-center rounded-full border border-[var(--bh-border-subtle)] bg-[var(--bh-bg-default)]"><Icon className="size-3" /></span>{!micro && index < events.length - 1 ? <span className="absolute start-3 top-6 h-[calc(100%-1.25rem)] w-px bg-[var(--bh-border-subtle)]" /> : null}<div className="min-w-0 flex-1"><p className={cn("truncate font-medium", micro ? "text-[9px]" : "text-[10px]")}>{label}</p>{!micro ? <p className="text-[8px] text-[var(--bh-content-muted)]">Northstar workspace</p> : null}</div><span className="text-[8px] text-[var(--bh-content-muted)]">{time}</span></div>)}
       </div>
