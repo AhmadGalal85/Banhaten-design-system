@@ -1,7 +1,7 @@
 {
   "description": "Compact text button for a dense toolbar, such as the one inside Agent Input: the height of a small Button with tighter side padding, usable as an action, a toggle, or a menu trigger.",
   "lifecycle": "beta",
-  "since": "unreleased",
+  "since": "0.14.0",
   "figma": {
     "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=6780-106383",
     "components": [

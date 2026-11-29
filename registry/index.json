@@ -852,13 +852,13 @@
           "type": "ReactNode",
           "default": "none",
           "description": "One action at the end of the header row, beside the title and description, such as an outline Button size=\"sm\".",
-          "since": "unreleased"
+          "since": "0.14.0"
         },
         "AttributeItem.emptyLabel": {
           "type": "string",
           "default": "Not set",
           "description": "An empty value shows an em dash in content/muted; this is what screen readers hear instead.",
-          "since": "unreleased"
+          "since": "0.14.0"
         }
       },
       "parts": [
@@ -11551,7 +11551,7 @@
           "type": "(item: TaskListItem) => void",
           "default": null,
           "description": "Shows a retry button on failed rows and receives the row it belongs to.",
-          "since": "unreleased"
+          "since": "0.14.0"
         }
       },
       "states": [
@@ -11648,7 +11648,7 @@
     "tool-button": {
       "description": "Compact text button for a dense toolbar, such as the one inside Agent Input: the height of a small Button with tighter side padding, usable as an action, a toggle, or a menu trigger.",
       "lifecycle": "beta",
-      "since": "unreleased",
+      "since": "0.14.0",
       "figma": {
         "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=6780-106383",
         "components": [
@@ -11769,7 +11769,7 @@
     "model-selector": {
       "description": "A compact trigger that names the model in use and opens a short list of models, each with a hint and a check on the chosen one.",
       "lifecycle": "beta",
-      "since": "unreleased",
+      "since": "0.14.0",
       "figma": {
         "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=6780-106383",
         "components": [
@@ -11870,7 +11870,7 @@
     "context-meter": {
       "description": "A small ring that shows how full the chat context is, turning warning from 70% and danger from 90%, with a tooltip that states the number and an optional percentage; it becomes a button when clicked.",
       "lifecycle": "beta",
-      "since": "unreleased",
+      "since": "0.14.0",
       "figma": {
         "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=6780-106383",
         "components": [
@@ -12001,7 +12001,7 @@
     "context-window": {
       "description": "The detail behind a Context Meter: how full the chat context is, a stacked bar and legend of what fills it, a note on when it compacts, and actions.",
       "lifecycle": "beta",
-      "since": "unreleased",
+      "since": "0.14.0",
       "figma": {
         "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=6780-106383",
         "components": [
@@ -12145,7 +12145,7 @@
     "usage-card": {
       "description": "Plan limits that reset on a date: one row per limit with a label, what has been used, a bar, and when it resets, plus a badge and a footer action.",
       "lifecycle": "beta",
-      "since": "unreleased",
+      "since": "0.14.0",
       "figma": {
         "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=6780-106383",
         "components": [
@@ -12358,37 +12358,37 @@
           "type": "boolean",
           "default": false,
           "description": "An answer is streaming: Send becomes Stop and Enter no longer sends.",
-          "since": "unreleased"
+          "since": "0.14.0"
         },
         "onStop": {
           "type": "() => void",
           "default": null,
           "description": "Called when the stop button is pressed while streaming.",
-          "since": "unreleased"
+          "since": "0.14.0"
         },
         "voice": {
           "type": "AgentInputVoice",
           "default": null,
           "description": "Shows the microphone and, while recording, the dictation layout with the transcript, a waveform, the elapsed time, cancel, and confirm.",
-          "since": "unreleased"
+          "since": "0.14.0"
         },
         "toolLabels": {
           "type": "\"auto\" | \"show\" | \"hide\"",
           "default": "auto",
           "description": "auto folds the Tools and pinned-skill labels to icons when the toolbar runs out of room.",
-          "since": "unreleased"
+          "since": "0.14.0"
         },
         "toolbarStart": {
           "type": "React.ReactNode",
           "default": null,
           "description": "Extra controls after the add, Tools, and pinned-skill buttons.",
-          "since": "unreleased"
+          "since": "0.14.0"
         },
         "toolbarEnd": {
           "type": "React.ReactNode",
           "default": null,
           "description": "Extra controls before voice and send, such as a ContextMeter.",
-          "since": "unreleased"
+          "since": "0.14.0"
         }
       },
       "states": [

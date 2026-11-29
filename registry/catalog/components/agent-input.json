@@ -103,37 +103,37 @@
       "type": "boolean",
       "default": false,
       "description": "An answer is streaming: Send becomes Stop and Enter no longer sends.",
-      "since": "unreleased"
+      "since": "0.14.0"
     },
     "onStop": {
       "type": "() => void",
       "default": null,
       "description": "Called when the stop button is pressed while streaming.",
-      "since": "unreleased"
+      "since": "0.14.0"
     },
     "voice": {
       "type": "AgentInputVoice",
       "default": null,
       "description": "Shows the microphone and, while recording, the dictation layout with the transcript, a waveform, the elapsed time, cancel, and confirm.",
-      "since": "unreleased"
+      "since": "0.14.0"
     },
     "toolLabels": {
       "type": "\"auto\" | \"show\" | \"hide\"",
       "default": "auto",
       "description": "auto folds the Tools and pinned-skill labels to icons when the toolbar runs out of room.",
-      "since": "unreleased"
+      "since": "0.14.0"
     },
     "toolbarStart": {
       "type": "React.ReactNode",
       "default": null,
       "description": "Extra controls after the add, Tools, and pinned-skill buttons.",
-      "since": "unreleased"
+      "since": "0.14.0"
     },
     "toolbarEnd": {
       "type": "React.ReactNode",
       "default": null,
       "description": "Extra controls before voice and send, such as a ContextMeter.",
-      "since": "unreleased"
+      "since": "0.14.0"
     }
   },
   "states": [

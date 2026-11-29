@@ -1,7 +1,7 @@
 {
   "description": "The detail behind a Context Meter: how full the chat context is, a stacked bar and legend of what fills it, a note on when it compacts, and actions.",
   "lifecycle": "beta",
-  "since": "unreleased",
+  "since": "0.14.0",
   "figma": {
     "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=6780-106383",
     "components": [

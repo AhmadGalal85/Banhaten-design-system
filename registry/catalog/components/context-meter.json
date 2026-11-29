@@ -1,7 +1,7 @@
 {
   "description": "A small ring that shows how full the chat context is, turning warning from 70% and danger from 90%, with a tooltip that states the number and an optional percentage; it becomes a button when clicked.",
   "lifecycle": "beta",
-  "since": "unreleased",
+  "since": "0.14.0",
   "figma": {
     "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=6780-106383",
     "components": [

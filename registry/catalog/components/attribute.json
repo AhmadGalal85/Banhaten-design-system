@@ -40,13 +40,13 @@
       "type": "ReactNode",
       "default": "none",
       "description": "One action at the end of the header row, beside the title and description, such as an outline Button size=\"sm\".",
-      "since": "unreleased"
+      "since": "0.14.0"
     },
     "AttributeItem.emptyLabel": {
       "type": "string",
       "default": "Not set",
       "description": "An empty value shows an em dash in content/muted; this is what screen readers hear instead.",
-      "since": "unreleased"
+      "since": "0.14.0"
     }
   },
   "parts": [

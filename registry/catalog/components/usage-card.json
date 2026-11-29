@@ -1,7 +1,7 @@
 {
   "description": "Plan limits that reset on a date: one row per limit with a label, what has been used, a bar, and when it resets, plus a badge and a footer action.",
   "lifecycle": "beta",
-  "since": "unreleased",
+  "since": "0.14.0",
   "figma": {
     "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=6780-106383",
     "components": [

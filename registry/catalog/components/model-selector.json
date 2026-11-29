@@ -1,7 +1,7 @@
 {
   "description": "A compact trigger that names the model in use and opens a short list of models, each with a hint and a check on the chosen one.",
   "lifecycle": "beta",
-  "since": "unreleased",
+  "since": "0.14.0",
   "figma": {
     "page": "https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=6780-106383",
     "components": [
