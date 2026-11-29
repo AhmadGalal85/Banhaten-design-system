@@ -242,6 +242,36 @@
   }
 }
 
+/*
+ * bh-surface-ring: the 1px outer ring of an elevated surface (card, menu,
+ * popover), drawn as an outline instead of the 0 0 0 1px ring inside
+ * --elevation-01..07. Browsers snap outlines to whole device pixels, so the
+ * ring is one even pixel all round at 125-175% screen scaling, where the
+ * shadow ring was a full and a partial pixel that thinned on the corners.
+ * Pair it with the ring-free shadow and the level's ring colour:
+ *   shadow-[var(--elevation-04-shadow)] bh-surface-ring
+ *   [--bh-surface-ring:var(--elevation-04-ring)]
+ * Next to bh-shadow-behind inside a Radix popper the ring moves to the same
+ * ::before layer as the shadow, so the surface keeps ClearType text.
+ */
+@layer utilities {
+  .bh-surface-ring {
+    outline: var(--bh-border-width-default) solid var(--bh-surface-ring, transparent);
+    outline-offset: 0;
+  }
+
+  [data-radix-popper-content-wrapper] > .bh-shadow-behind.bh-surface-ring,
+  [data-radix-popper-content-wrapper] > [data-bh-surface-shell] > .bh-shadow-behind.bh-surface-ring {
+    outline: none;
+  }
+
+  [data-radix-popper-content-wrapper] > .bh-shadow-behind.bh-surface-ring::before,
+  [data-radix-popper-content-wrapper] > [data-bh-surface-shell] > .bh-shadow-behind.bh-surface-ring::before {
+    outline: var(--bh-border-width-default) solid var(--bh-surface-ring, transparent);
+    outline-offset: 0;
+  }
+}
+
 @layer base {
   :where(.bh-fill-children) > :where(:not(svg, img, [style*="position: absolute"])) {
     background-color: inherit;
@@ -664,5 +694,28 @@
     font-weight: var(--bh-text-button-sm-font-weight);
     letter-spacing: var(--bh-text-button-sm-letter-spacing);
     line-height: var(--bh-text-button-sm-line-height);
+  }
+}
+
+/*
+ * Pill buttons. A fully round end cuts into the side space, so a label looks
+ * closer to the edge than its padding says, and an icon at the same padding
+ * sits off-centre inside the half-circle. Button reads --bh-button-pill (0 or
+ * 1): when it is 1 the label side gets --bh-button-{size}-pill-edge more
+ * padding (the area the curve removes, averaged over the height:
+ * r x (1 - pi / 4), rounded to the space scale) and a leading or trailing icon
+ * moves to --bh-button-{size}-pill-icon-inset, the same distance from the end
+ * as from the top, so it is concentric with the curve. The Rounded radius theme
+ * turns it on for every Button; shape="pill" turns it on for one.
+ */
+@layer base {
+  :root,
+  [data-radius="default"],
+  [data-radius="sharp"] {
+    --bh-button-pill: 0;
+  }
+
+  [data-radius="rounded"] {
+    --bh-button-pill: 1;
   }
 }

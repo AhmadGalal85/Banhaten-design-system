@@ -36,6 +36,10 @@
       "type": "shadow",
       "value": "0px 0px 0px var(--bh-border-width-default) var(--bh-border-focus), 0px 0px 0px calc(var(--bh-border-width-default) + var(--bh-focus-ring-width)) color-mix(in srgb, var(--bh-border-focus) 40%, transparent)"
     },
+    "--elevation-component-focus-outline-halo": {
+      "type": "shadow",
+      "value": "0px 0px 0px calc(var(--bh-border-width-default) + var(--bh-focus-ring-width)) color-mix(in srgb, var(--bh-border-focus) 40%, transparent)"
+    },
     "--elevation-component-focus-stroke": {
       "type": "shadow",
       "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-border-focus), 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 40%, transparent)"

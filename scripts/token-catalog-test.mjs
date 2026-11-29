@@ -63,10 +63,10 @@ for (const { owner, relativePath } of firstCompilation.sourceFiles) {
 assert.deepEqual(
   firstCompilation.projectionStats,
   [
-    { from: "effects", to: "darkEffects", count: 53 },
-    { from: "overrides", to: "darkEffects", count: 11 },
+    { from: "effects", to: "darkEffects", count: 76 },
+    { from: "overrides", to: "darkEffects", count: 25 },
     { from: "components", to: "scopedAliases", count: 101 },
-    { from: "effects", to: "scopedAliases", count: 5 },
+    { from: "effects", to: "scopedAliases", count: 7 },
   ],
   "derived CSS-variable maps must retain their reviewed projection boundaries",
 )
@@ -93,8 +93,8 @@ assert.equal(
 )
 assert.deepEqual(
   partitionSharedEntries(effects, darkEffects),
-  { exact: 42, overridden: 11 },
-  "dark effects must project 42 exact effects and explicitly override 11",
+  { exact: 51, overridden: 25 },
+  "dark effects must project 51 exact effects and explicitly override 25",
 )
 
 const figmaLightElevationScale = {
@@ -211,25 +211,73 @@ const figmaElevationConsumers = {
     type: "alias",
     value: "var(--elevation-04)",
   },
+  "--elevation-date-surface-ring": {
+    type: "alias",
+    value: "var(--elevation-04-ring)",
+  },
+  "--elevation-date-surface-shadow": {
+    type: "alias",
+    value: "var(--elevation-04-shadow)",
+  },
   "--elevation-menu": {
     type: "alias",
     value: "var(--elevation-04)",
+  },
+  "--elevation-menu-ring": {
+    type: "alias",
+    value: "var(--elevation-04-ring)",
+  },
+  "--elevation-menu-shadow": {
+    type: "alias",
+    value: "var(--elevation-04-shadow)",
   },
   "--elevation-popover": {
     type: "alias",
     value: "var(--elevation-04)",
   },
+  "--elevation-popover-ring": {
+    type: "alias",
+    value: "var(--elevation-04-ring)",
+  },
+  "--elevation-popover-shadow": {
+    type: "alias",
+    value: "var(--elevation-04-shadow)",
+  },
   "--elevation-select-menu": {
     type: "alias",
     value: "var(--elevation-04)",
+  },
+  "--elevation-select-menu-ring": {
+    type: "alias",
+    value: "var(--elevation-04-ring)",
+  },
+  "--elevation-select-menu-shadow": {
+    type: "alias",
+    value: "var(--elevation-04-shadow)",
   },
   "--elevation-slider-thumb": {
     type: "alias",
     value: "var(--elevation-03)",
   },
+  "--elevation-slider-thumb-ring": {
+    type: "alias",
+    value: "var(--elevation-03-ring)",
+  },
+  "--elevation-slider-thumb-shadow": {
+    type: "alias",
+    value: "var(--elevation-03-shadow)",
+  },
   "--elevation-slider-tooltip": {
     type: "alias",
     value: "var(--elevation-04)",
+  },
+  "--elevation-slider-tooltip-ring": {
+    type: "alias",
+    value: "var(--elevation-04-ring)",
+  },
+  "--elevation-slider-tooltip-shadow": {
+    type: "alias",
+    value: "var(--elevation-04-shadow)",
   },
 }
 assert.deepEqual(
@@ -241,28 +289,28 @@ assert.deepEqual(
 const componentElevationContracts = [
   {
     path: "registry/components/modal.tsx",
-    expected: /--elevation-modal:[^"\n]*var\(--elevation-06\)/,
-    message: "modal must use Figma elevation/06",
+    expected: /--elevation-modal-shadow:var\(--elevation-06-shadow\)\][^"\n]*--elevation-modal-ring:var\(--elevation-06-ring\)/,
+    message: "modal must use Figma elevation/06 (shadow and outline ring)",
   },
   {
     path: "registry/components/alert-dialog.tsx",
-    expected: /--elevation-modal:[^"\n]*var\(--elevation-06\)/,
-    message: "alert dialog must use Figma elevation/06",
+    expected: /--elevation-modal-shadow:var\(--elevation-06-shadow\)\][^"\n]*--elevation-modal-ring:var\(--elevation-06-ring\)/,
+    message: "alert dialog must use Figma elevation/06 (shadow and outline ring)",
   },
   {
     path: "registry/components/tooltip.tsx",
-    expected: /--bh-tooltip-elevation:[^"\n]*var\(--elevation-04\)/,
-    message: "default tooltip must use Figma elevation/04",
+    expected: /--bh-tooltip-elevation-shadow:var\(--elevation-04-shadow\)\][^"\n]*--bh-tooltip-ring:var\(--elevation-04-ring\)/,
+    message: "default tooltip must use Figma elevation/04 (shadow and outline ring)",
   },
   {
     path: "registry/components/toggle.tsx",
-    expected: /shadow-\[var\(--elevation-03\)\]/,
-    message: "toggle handle must use Figma elevation/03",
+    expected: /shadow-\[var\(--elevation-03-shadow\)\][^"\n]*--bh-surface-ring:var\(--elevation-03-ring\)/,
+    message: "toggle handle must use Figma elevation/03 (shadow and outline ring)",
   },
   {
     path: "registry/components/expanded/banner.css",
-    expected: /--banner-elevation-floating:\s*var\(--elevation-05\);/,
-    message: "floating banner must use Figma elevation/05",
+    expected: /--banner-elevation-floating-shadow:\s*var\(--elevation-05-shadow\);\s*--banner-elevation-floating-ring:\s*var\(--elevation-05-ring\);/,
+    message: "floating banner must use Figma elevation/05 (shadow and outline ring)",
   },
   {
     path: "registry/components/expanded/fileUpload.css",

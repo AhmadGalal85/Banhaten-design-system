@@ -42,10 +42,16 @@
   --bh-amber-800: #863E07;
   --bh-app-header-action-bg-hover: var(--bh-interactive-ghost-hover);
   --bh-app-header-action-content: var(--bh-content-default);
+  --bh-app-header-action-count-bg: var(--bh-bg-accent-red-default);
+  --bh-app-header-action-count-content: var(--bh-content-on-color);
   --bh-app-header-action-sm-content: var(--bh-content-subtle);
   --bh-app-header-bg: var(--bh-bg-default);
   --bh-app-header-border: var(--bh-border-subtle);
   --bh-app-header-location-content: var(--bh-content-subtle);
+  --bh-app-header-nav-item-bg-current: var(--bh-interactive-ghost-hover);
+  --bh-app-header-nav-item-bg-hover: var(--bh-interactive-ghost-hover);
+  --bh-app-header-nav-item-content: var(--bh-content-subtle);
+  --bh-app-header-nav-item-content-current: var(--bh-content-default);
   --bh-aqua-500: #03A980;
   --bh-avatar-image-border: var(--bh-border-subtle);
   --bh-base-white: #FFFFFF;
@@ -196,6 +202,7 @@
   --bh-scrubber-handle-bg-hover: var(--bh-content-subtle);
   --bh-scrubber-indicator-bg: var(--bh-bg-neutral-soft);
   --bh-scrubber-indicator-bg-hover: var(--bh-bg-neutral-medium);
+  --bh-scrubber-tick-bg: var(--bh-border-default);
   --bh-select-avatar-font-size: var(--bh-space-lg-10);
   --bh-select-check-color: var(--bh-interactive-indicator-default);
   --bh-select-checkbox-icon-size: var(--bh-space-xl-12);
@@ -344,6 +351,7 @@
   --elevation-component-danger-focus-ring: 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus-danger) 40%, transparent);
   --elevation-component-danger-focus-stroke: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-border-focus-danger), 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus-danger) 40%, transparent);
   --elevation-component-focus-outline: 0px 0px 0px var(--bh-border-width-default) var(--bh-border-focus), 0px 0px 0px calc(var(--bh-border-width-default) + var(--bh-focus-ring-width)) color-mix(in srgb, var(--bh-border-focus) 40%, transparent);
+  --elevation-component-focus-outline-halo: 0px 0px 0px calc(var(--bh-border-width-default) + var(--bh-focus-ring-width)) color-mix(in srgb, var(--bh-border-focus) 40%, transparent);
   --elevation-component-focus-ring: 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 40%, transparent);
   --elevation-component-focus-ring-inset: inset 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 40%, transparent);
   --elevation-component-focus-ring-md: 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 40%, transparent);
@@ -351,14 +359,20 @@
   --elevation-component-focus-stroke: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-border-focus), 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 40%, transparent);
   --elevation-date-month-year-list: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-border-subtle);
   --elevation-date-surface: var(--elevation-04);
+  --elevation-date-surface-ring: var(--elevation-04-ring);
+  --elevation-date-surface-shadow: var(--elevation-04-shadow);
   --elevation-date-time-input: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-border-input);
   --elevation-input: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-input-border, var(--bh-border-input)), var(--elevation-component-default);
   --elevation-input-focus-ring: var(--elevation-component-focus-stroke);
   --elevation-menu: var(--elevation-04);
+  --elevation-menu-ring: var(--elevation-04-ring);
+  --elevation-menu-shadow: var(--elevation-04-shadow);
   --elevation-pagination-active: var(--elevation-button-raised);
   --elevation-pagination-control: var(--elevation-button-soft);
   --elevation-pagination-focus: var(--elevation-component-focus-ring-sm);
   --elevation-popover: var(--elevation-04);
+  --elevation-popover-ring: var(--elevation-04-ring);
+  --elevation-popover-shadow: var(--elevation-04-shadow);
   --elevation-progress-slider-thumb-focus: var(--elevation-component-focus-ring);
   --elevation-radio-card: inset 0px 0px 0px var(--bh-radio-card-border-width, var(--bh-border-width-default)) var(--bh-radio-card-border, var(--bh-border-default)), var(--elevation-radio-card-surface);
   --elevation-radio-card-disabled: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-border-disabled);
@@ -369,17 +383,25 @@
   --elevation-select-danger-focus-ring: var(--elevation-component-danger-focus-stroke);
   --elevation-select-focus-ring: var(--elevation-component-focus-stroke);
   --elevation-select-menu: var(--elevation-04);
+  --elevation-select-menu-ring: var(--elevation-04-ring);
+  --elevation-select-menu-shadow: var(--elevation-04-shadow);
   --elevation-select-trigger: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-trigger-border-current, var(--bh-select-trigger-border)), var(--elevation-component-default);
   --elevation-sidebar: inset calc(var(--bh-border-width-default) * -1) 0px 0px 0px var(--bh-sidebar-border), var(--elevation-component-surface);
   --elevation-sidebar-item-focus: 0px 0px 0px var(--bh-border-width-default) var(--bh-border-focus);
   --elevation-slider-thumb: var(--elevation-03);
   --elevation-slider-thumb-focus: 0px 0px 0px var(--bh-focus-ring-width) color-mix(in srgb, var(--bh-border-focus) 40%, transparent), var(--elevation-slider-thumb);
+  --elevation-slider-thumb-ring: var(--elevation-03-ring);
+  --elevation-slider-thumb-shadow: var(--elevation-03-shadow);
   --elevation-slider-tooltip: var(--elevation-04);
+  --elevation-slider-tooltip-ring: var(--elevation-04-ring);
+  --elevation-slider-tooltip-shadow: var(--elevation-04-shadow);
   --elevation-social-button: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-social-button-border, transparent), var(--elevation-component-default);
   --elevation-social-button-focus: var(--elevation-social-button), var(--elevation-component-focus-ring);
   --elevation-social-button-focus-ring: var(--elevation-component-focus-ring);
   --elevation-stepped-slider-thumb: var(--elevation-03);
   --elevation-stepped-slider-thumb-focus: inset 0 0 0 var(--bh-border-width-strong) var(--bh-border-focus), var(--elevation-stepped-slider-thumb);
+  --elevation-stepped-slider-thumb-ring: var(--elevation-03-ring);
+  --elevation-stepped-slider-thumb-shadow: var(--elevation-03-shadow);
   --elevation-textarea: inset 0px 0px 0px var(--bh-border-width-default) var(--bh-textarea-border, var(--bh-border-input)), var(--elevation-component-default);
   --foreground: var(--bh-content-default);
   --ghost: var(--bh-interactive-ghost-default);
@@ -443,20 +465,31 @@
   --bh-alert-expanded-width: var(--bh-width-lg-512);
   --bh-alert-icon-size: var(--bh-icon-size-default);
   --bh-alert-icon-slot-size: var(--bh-icon-slot-size-default);
+  --bh-app-header-action-count-offset-x: calc(var(--bh-space-3xl-16) + var(--bh-space-xxs-2));
+  --bh-app-header-action-count-offset-y: var(--bh-space-xxxs-1);
+  --bh-app-header-action-count-padding-x: var(--bh-space-xs-4);
+  --bh-app-header-action-count-size: calc(var(--bh-space-3xl-16) + var(--bh-space-xxs-2));
   --bh-app-header-action-hit-inset: var(--bh-space-md-8);
   --bh-app-header-action-radius: var(--bh-radius-lg-8);
   --bh-app-header-action-sm-min-width: var(--bh-space-6xl-32);
-  --bh-app-header-gap: var(--bh-space-5xl-24);
-  --bh-app-header-height: calc(var(--bh-space-9xl-64) + var(--bh-space-md-8));
-  --bh-app-header-icon-size: var(--bh-space-5xl-24);
+  --bh-app-header-brand-gap: var(--bh-space-md-8);
+  --bh-app-header-end-gap: var(--bh-space-xl-12);
+  --bh-app-header-gap: var(--bh-space-3xl-16);
+  --bh-app-header-height: calc(var(--bh-space-8xl-48) + var(--bh-space-md-8));
+  --bh-app-header-icon-size: var(--bh-icon-size-default);
+  --bh-app-header-nav-gap: var(--bh-space-xs-4);
+  --bh-app-header-nav-item-gap: var(--bh-space-md-8);
+  --bh-app-header-nav-item-padding-x: var(--bh-space-xl-12);
+  --bh-app-header-nav-item-padding-y: var(--bh-space-md-8);
+  --bh-app-header-nav-item-radius: var(--bh-radius-lg-8);
   --bh-app-header-padding-x: var(--bh-space-5xl-24);
   --bh-app-header-search-width: var(--bh-space-18xl-320);
-  --bh-app-header-start-gap: var(--bh-space-xl-12);
+  --bh-app-header-start-gap: var(--bh-space-5xl-24);
   --bh-app-header-start-min-width: var(--bh-space-13xl-160);
   --bh-attribute-comfortable-label-width: calc(var(--bh-space-12xl-128) + var(--bh-space-8xl-48));
   --bh-attribute-header-icon-size: var(--bh-space-6xl-32);
   --bh-attribute-header-icon-size-lg: var(--bh-space-8xl-48);
-  --bh-attribute-label-width: 220px;
+  --bh-attribute-label-width: var(--bh-space-12xl-128);
   --bh-avatar-action-icon-size-2xl: var(--bh-space-2xl-14);
   --bh-avatar-action-icon-size-3xl: 18px;
   --bh-avatar-action-icon-size-4xl: 22px;
@@ -559,6 +592,7 @@
   --bh-breakpoint-xl-1280: 1280px;
   --bh-button-2xl-height: calc(var(--bh-space-8xl-48) + var(--bh-space-xs-4));
   --bh-button-2xl-padding-y: var(--bh-space-2xl-14);
+  --bh-button-2xl-pill-icon-inset: var(--bh-space-3xl-16);
   --bh-button-close-lg-icon-size: var(--bh-space-5xl-24);
   --bh-button-close-lg-size: var(--bh-space-6xl-32);
   --bh-button-close-md-icon-size: var(--bh-space-4xl-20);
@@ -597,19 +631,28 @@
   --bh-button-label-padding-x: var(--bh-space-none);
   --bh-button-lg-height: var(--bh-space-7xl-40);
   --bh-button-lg-padding-x: var(--bh-space-3xl-16);
+  --bh-button-lg-pill-edge: var(--bh-space-xs-4);
+  --bh-button-lg-pill-icon-inset: var(--bh-space-lg-10);
   --bh-button-link-gap: var(--bh-space-xxs-2);
   --bh-button-link-lg-height: calc(var(--bh-space-5xl-24) + var(--bh-space-xs-4));
   --bh-button-link-md-height: var(--bh-space-5xl-24);
   --bh-button-link-padding: var(--bh-space-none);
   --bh-button-link-sm-height: var(--bh-space-4xl-20);
+  --bh-button-link-xs-height: var(--bh-space-3xl-16);
   --bh-button-md-height: calc(var(--bh-space-6xl-32) + var(--bh-space-xs-4));
   --bh-button-md-padding-x: var(--bh-space-xl-12);
   --bh-button-md-padding-y: var(--bh-space-md-8);
+  --bh-button-md-pill-edge: var(--bh-space-xs-4);
+  --bh-button-md-pill-icon-inset: var(--bh-space-md-8);
   --bh-button-sm-height: var(--bh-space-6xl-32);
   --bh-button-sm-padding-x: var(--bh-space-xl-12);
+  --bh-button-sm-pill-edge: var(--bh-space-xs-4);
+  --bh-button-sm-pill-icon-inset: var(--bh-space-sm-6);
   --bh-button-xl-height: var(--bh-space-8xl-48);
   --bh-button-xl-padding-x: var(--bh-space-3xl-16);
   --bh-button-xl-padding-y: var(--bh-space-xl-12);
+  --bh-button-xl-pill-edge: var(--bh-space-sm-6);
+  --bh-button-xl-pill-icon-inset: var(--bh-space-2xl-14);
   --bh-button-xs-height: calc(var(--bh-space-5xl-24) + var(--bh-space-xs-4));
   --bh-card-actions-max-width: calc(var(--bh-space-18xl-320) + var(--bh-space-7xl-40));
   --bh-card-comfortable-radius: var(--bh-radius-2xl-12);
@@ -826,19 +869,35 @@
   --bh-input-value-inset: var(--bh-space-xs-4);
   --bh-input-width: var(--bh-space-18xl-320);
   --bh-item-actions-gap: var(--bh-space-md-8);
-  --bh-item-content-gap: var(--bh-space-xxs-2);
   --bh-item-gap: var(--bh-space-xl-12);
   --bh-item-group-gap: var(--bh-space-xs-4);
-  --bh-item-icon-size: var(--bh-icon-size-default);
-  --bh-item-icon-slot-size: var(--bh-icon-slot-size-default);
-  --bh-item-media-radius: var(--bh-radius-lg-8);
-  --bh-item-media-size: var(--bh-space-7xl-40);
-  --bh-item-min-height-lg: var(--bh-space-11xl-96);
-  --bh-item-min-height-md: var(--bh-space-9xl-64);
-  --bh-item-min-height-sm: var(--bh-space-8xl-48);
-  --bh-item-padding-x: var(--bh-space-3xl-16);
-  --bh-item-padding-y: var(--bh-space-xl-12);
-  --bh-item-radius: var(--bh-radius-xl-10);
+  --bh-item-lg-content-gap: var(--bh-space-xs-4);
+  --bh-item-lg-footer-gap: var(--bh-space-md-8);
+  --bh-item-lg-icon-size: var(--bh-space-5xl-24);
+  --bh-item-lg-media-gap: var(--bh-space-xl-12);
+  --bh-item-lg-media-radius: var(--bh-radius-2xl-12);
+  --bh-item-lg-media-size: var(--bh-space-8xl-48);
+  --bh-item-lg-padding-x: var(--bh-space-3xl-16);
+  --bh-item-lg-padding-y: var(--bh-space-2xl-14);
+  --bh-item-lg-radius: var(--bh-radius-3xl-16);
+  --bh-item-md-content-gap: var(--bh-space-xxs-2);
+  --bh-item-md-footer-gap: var(--bh-space-sm-6);
+  --bh-item-md-icon-size: var(--bh-icon-size-default);
+  --bh-item-md-media-gap: var(--bh-space-xl-12);
+  --bh-item-md-media-radius: var(--bh-radius-xl-10);
+  --bh-item-md-media-size: var(--bh-space-7xl-40);
+  --bh-item-md-padding-x: var(--bh-space-3xl-16);
+  --bh-item-md-padding-y: var(--bh-space-2xl-14);
+  --bh-item-md-radius: var(--bh-radius-2xl-12);
+  --bh-item-sm-content-gap: var(--bh-space-none);
+  --bh-item-sm-footer-gap: var(--bh-space-xs-4);
+  --bh-item-sm-icon-size: var(--bh-space-3xl-16);
+  --bh-item-sm-media-gap: var(--bh-space-lg-10);
+  --bh-item-sm-media-radius: var(--bh-radius-lg-8);
+  --bh-item-sm-media-size: var(--bh-space-6xl-32);
+  --bh-item-sm-padding-x: var(--bh-space-xl-12);
+  --bh-item-sm-padding-y: var(--bh-space-lg-10);
+  --bh-item-sm-radius: var(--bh-radius-xl-10);
   --bh-layout-columns-compact: 4;
   --bh-layout-columns-expanded: 12;
   --bh-layout-columns-medium: 8;
@@ -861,7 +920,7 @@
   --bh-menu-badge-height: var(--bh-space-5xl-24);
   --bh-menu-badge-padding-x: var(--bh-space-md-8);
   --bh-menu-divider-padding-y: var(--bh-space-xxs-2);
-  --bh-menu-gap: var(--bh-space-xs-4);
+  --bh-menu-gap: var(--bh-space-none);
   --bh-menu-icon-padding: var(--bh-space-xxs-2);
   --bh-menu-item-action-height: var(--bh-space-8xl-48);
   --bh-menu-item-action-width: 240px;
@@ -982,6 +1041,9 @@
   --bh-radius-xl-10: 10px;
   --bh-radius-xs-2: 2px;
   --bh-scrubber-disabled-opacity: var(--bh-opacity-50);
+  --bh-scrubber-glide-duration: var(--bh-duration-moderate);
+  --bh-scrubber-glide-easing: cubic-bezier(0.22, 1.2, 0.36, 1);
+  --bh-scrubber-handle-dodge-opacity: var(--bh-opacity-10);
   --bh-scrubber-handle-height: var(--bh-space-3xl-16);
   --bh-scrubber-handle-height-active: var(--bh-space-4xl-20);
   --bh-scrubber-handle-height-hover: 18px;
@@ -992,6 +1054,8 @@
   --bh-scrubber-padding-x: var(--bh-space-lg-10);
   --bh-scrubber-radius-md: var(--bh-radius-xl-10);
   --bh-scrubber-radius-sm: var(--bh-radius-lg-8);
+  --bh-scrubber-tick-height: var(--bh-space-md-8);
+  --bh-scrubber-tick-width: var(--bh-border-width-default);
   --bh-scrubber-width: var(--bh-space-17xl-288);
   --bh-shimmer-text-duration: 2.25s;
   --bh-sidebar-active-guide-height: 15px;
@@ -1151,7 +1215,7 @@
   --bh-tag-media-size: var(--bh-icon-slot-size-default);
   --bh-tag-media-size-xs: var(--bh-space-3xl-16);
   --bh-tag-xs-media-padding-x: var(--bh-space-xs-4);
-  --bh-task-list-icon-size: var(--bh-space-3xl-16);
+  --bh-task-list-icon-size: var(--bh-space-4xl-20);
   --bh-task-list-stagger: 50ms;
   --bh-text-base-font-size: var(--bh-text-body-md-regular-font-size);
   --bh-text-base-font-weight: var(--bh-text-body-md-regular-font-weight);
@@ -1663,12 +1727,26 @@
   --bh-sky-50: #EDF9FF;
   --bh-sky-700: #036EA4;
   --elevation-01: 0px 0px 0px 1px rgb(0 0 0 / 0.06), inset 0px 0px 0px 1px rgb(255 255 255 / 0);
+  --elevation-01-ring: rgb(0 0 0 / 0.06);
+  --elevation-01-shadow: inset 0px 0px 0px 1px rgb(255 255 255 / 0);
   --elevation-02: 0px 0px 0px 1px rgb(0 0 0 / 0.06), 0px 1px 1px -0.5px rgb(0 0 0 / 0.06), inset 0px 1px 0px 0px rgb(255 255 255 / 0), inset 0px 0px 0px 1px rgb(255 255 255 / 0);
+  --elevation-02-ring: rgb(0 0 0 / 0.06);
+  --elevation-02-shadow: 0px 1px 1px -0.5px rgb(0 0 0 / 0.06), inset 0px 1px 0px 0px rgb(255 255 255 / 0), inset 0px 0px 0px 1px rgb(255 255 255 / 0);
   --elevation-03: 0px 0px 0px 1px rgb(0 0 0 / 0.06), 0px 1px 1px -0.5px rgb(0 0 0 / 0.06), 0px 3px 3px -1.5px rgb(0 0 0 / 0.06), inset 0px 1px 0px 0px rgb(255 255 255 / 0), inset 0px 0px 0px 1px rgb(255 255 255 / 0);
+  --elevation-03-ring: rgb(0 0 0 / 0.06);
+  --elevation-03-shadow: 0px 1px 1px -0.5px rgb(0 0 0 / 0.06), 0px 3px 3px -1.5px rgb(0 0 0 / 0.06), inset 0px 1px 0px 0px rgb(255 255 255 / 0), inset 0px 0px 0px 1px rgb(255 255 255 / 0);
   --elevation-04: 0px 0px 0px 1px rgb(0 0 0 / 0.06), 0px 1px 1px -0.5px rgb(0 0 0 / 0.06), 0px 3px 3px -1.5px rgb(0 0 0 / 0.06), 0px 6px 6px -3px rgb(0 0 0 / 0.06), inset 0px 1px 0px 0px rgb(255 255 255 / 0), inset 0px 0px 0px 1px rgb(255 255 255 / 0);
+  --elevation-04-ring: rgb(0 0 0 / 0.06);
+  --elevation-04-shadow: 0px 1px 1px -0.5px rgb(0 0 0 / 0.06), 0px 3px 3px -1.5px rgb(0 0 0 / 0.06), 0px 6px 6px -3px rgb(0 0 0 / 0.06), inset 0px 1px 0px 0px rgb(255 255 255 / 0), inset 0px 0px 0px 1px rgb(255 255 255 / 0);
   --elevation-05: 0px 0px 0px 1px rgb(0 0 0 / 0.06), 0px 1px 1px -0.5px rgb(0 0 0 / 0.06), 0px 3px 3px -1.5px rgb(0 0 0 / 0.06), 0px 6px 6px -3px rgb(0 0 0 / 0.06), 0px 12px 12px -6px rgb(0 0 0 / 0.06), inset 0px 1px 0px 0px rgb(255 255 255 / 0), inset 0px 0px 0px 1px rgb(255 255 255 / 0);
+  --elevation-05-ring: rgb(0 0 0 / 0.06);
+  --elevation-05-shadow: 0px 1px 1px -0.5px rgb(0 0 0 / 0.06), 0px 3px 3px -1.5px rgb(0 0 0 / 0.06), 0px 6px 6px -3px rgb(0 0 0 / 0.06), 0px 12px 12px -6px rgb(0 0 0 / 0.06), inset 0px 1px 0px 0px rgb(255 255 255 / 0), inset 0px 0px 0px 1px rgb(255 255 255 / 0);
   --elevation-06: 0px 0px 0px 1px rgb(0 0 0 / 0.06), 0px 1px 1px -0.5px rgb(0 0 0 / 0.06), 0px 3px 3px -1.5px rgb(0 0 0 / 0.06), 0px 6px 6px -3px rgb(0 0 0 / 0.06), 0px 12px 12px -6px rgb(0 0 0 / 0.06), 0px 24px 24px -12px rgb(0 0 0 / 0.06), inset 0px 1px 0px 0px rgb(255 255 255 / 0), inset 0px 0px 0px 1px rgb(255 255 255 / 0);
+  --elevation-06-ring: rgb(0 0 0 / 0.06);
+  --elevation-06-shadow: 0px 1px 1px -0.5px rgb(0 0 0 / 0.06), 0px 3px 3px -1.5px rgb(0 0 0 / 0.06), 0px 6px 6px -3px rgb(0 0 0 / 0.06), 0px 12px 12px -6px rgb(0 0 0 / 0.06), 0px 24px 24px -12px rgb(0 0 0 / 0.06), inset 0px 1px 0px 0px rgb(255 255 255 / 0), inset 0px 0px 0px 1px rgb(255 255 255 / 0);
   --elevation-07: 0px 0px 0px 1px rgb(0 0 0 / 0.06), 0px 1px 1px -0.5px rgb(0 0 0 / 0.06), 0px 3px 3px -1.5px rgb(0 0 0 / 0.06), 0px 6px 6px -3px rgb(0 0 0 / 0.06), 0px 12px 12px -6px rgb(0 0 0 / 0.06), 0px 24px 24px -12px rgb(0 0 0 / 0.06), 0px 48px 48px -24px rgb(0 0 0 / 0.06), inset 0px 1px 0px 0px rgb(255 255 255 / 0), inset 0px 0px 0px 1px rgb(255 255 255 / 0);
+  --elevation-07-ring: rgb(0 0 0 / 0.06);
+  --elevation-07-shadow: 0px 1px 1px -0.5px rgb(0 0 0 / 0.06), 0px 3px 3px -1.5px rgb(0 0 0 / 0.06), 0px 6px 6px -3px rgb(0 0 0 / 0.06), 0px 12px 12px -6px rgb(0 0 0 / 0.06), 0px 24px 24px -12px rgb(0 0 0 / 0.06), 0px 48px 48px -24px rgb(0 0 0 / 0.06), inset 0px 1px 0px 0px rgb(255 255 255 / 0), inset 0px 0px 0px 1px rgb(255 255 255 / 0);
   --elevation-component-default: 0px 1px 2px 0px rgb(15 17 20 / 0.05), inset 0px -1px 0px 0px rgb(0 0 0 / 0.08);
   --elevation-component-raised: inset 0px 1px 0px 0px rgb(255 255 255 / 0), inset 0px -1px 0px 0px rgb(0 0 0 / 0.08), 0px 1px 2px 0px rgb(15 17 20 / 0.05);
   --elevation-component-surface: inset 0px -1px 0px 0px rgb(0 0 0 / 0.08), 0px 1px 2px 0px rgb(15 17 20 / 0.05);
@@ -2744,12 +2822,26 @@
   --bh-sky-900: #073D5B;
   --bh-sky-alpha10: rgb(5 159 229 / 0.1);
   --elevation-01: 0px 0px 0px 1px rgb(0 0 0 / 0), inset 0px 0px 0px 1px rgb(255 255 255 / 0.04);
+  --elevation-01-ring: rgb(0 0 0 / 0);
+  --elevation-01-shadow: inset 0px 0px 0px 1px rgb(255 255 255 / 0.04);
   --elevation-02: 0px 0px 0px 1px rgb(0 0 0 / 0), 0px 1px 1px -0.5px rgb(0 0 0 / 0.18), inset 0px 1px 0px 0px rgb(255 255 255 / 0.04), inset 0px 0px 0px 1px rgb(255 255 255 / 0.04);
+  --elevation-02-ring: rgb(0 0 0 / 0);
+  --elevation-02-shadow: 0px 1px 1px -0.5px rgb(0 0 0 / 0.18), inset 0px 1px 0px 0px rgb(255 255 255 / 0.04), inset 0px 0px 0px 1px rgb(255 255 255 / 0.04);
   --elevation-03: 0px 0px 0px 1px rgb(0 0 0 / 0.16), 0px 1px 1px -0.5px rgb(0 0 0 / 0.18), 0px 3px 3px -1.5px rgb(0 0 0 / 0.18), inset 0px 1px 0px 0px rgb(255 255 255 / 0.06), inset 0px 0px 0px 1px rgb(255 255 255 / 0.04);
+  --elevation-03-ring: rgb(0 0 0 / 0.16);
+  --elevation-03-shadow: 0px 1px 1px -0.5px rgb(0 0 0 / 0.18), 0px 3px 3px -1.5px rgb(0 0 0 / 0.18), inset 0px 1px 0px 0px rgb(255 255 255 / 0.06), inset 0px 0px 0px 1px rgb(255 255 255 / 0.04);
   --elevation-04: 0px 0px 0px 1px rgb(0 0 0 / 0.16), 0px 1px 1px -0.5px rgb(0 0 0 / 0.18), 0px 3px 3px -1.5px rgb(0 0 0 / 0.18), 0px 6px 6px -3px rgb(0 0 0 / 0.18), inset 0px 1px 0px 0px rgb(255 255 255 / 0.06), inset 0px 0px 0px 1px rgb(255 255 255 / 0.04);
+  --elevation-04-ring: rgb(0 0 0 / 0.16);
+  --elevation-04-shadow: 0px 1px 1px -0.5px rgb(0 0 0 / 0.18), 0px 3px 3px -1.5px rgb(0 0 0 / 0.18), 0px 6px 6px -3px rgb(0 0 0 / 0.18), inset 0px 1px 0px 0px rgb(255 255 255 / 0.06), inset 0px 0px 0px 1px rgb(255 255 255 / 0.04);
   --elevation-05: 0px 0px 0px 1px rgb(0 0 0 / 0.16), 0px 1px 1px -0.5px rgb(0 0 0 / 0.18), 0px 3px 3px -1.5px rgb(0 0 0 / 0.18), 0px 6px 6px -3px rgb(0 0 0 / 0.18), 0px 12px 12px -6px rgb(0 0 0 / 0.18), inset 0px 1px 0px 0px rgb(255 255 255 / 0.08), inset 0px 0px 0px 1px rgb(255 255 255 / 0.04);
+  --elevation-05-ring: rgb(0 0 0 / 0.16);
+  --elevation-05-shadow: 0px 1px 1px -0.5px rgb(0 0 0 / 0.18), 0px 3px 3px -1.5px rgb(0 0 0 / 0.18), 0px 6px 6px -3px rgb(0 0 0 / 0.18), 0px 12px 12px -6px rgb(0 0 0 / 0.18), inset 0px 1px 0px 0px rgb(255 255 255 / 0.08), inset 0px 0px 0px 1px rgb(255 255 255 / 0.04);
   --elevation-06: 0px 0px 0px 1px rgb(0 0 0 / 0.16), 0px 1px 1px -0.5px rgb(0 0 0 / 0.18), 0px 3px 3px -1.5px rgb(0 0 0 / 0.18), 0px 6px 6px -3px rgb(0 0 0 / 0.18), 0px 12px 12px -6px rgb(0 0 0 / 0.18), 0px 24px 24px -12px rgb(0 0 0 / 0.18), inset 0px 1px 0px 0px rgb(255 255 255 / 0.08), inset 0px 0px 0px 1px rgb(255 255 255 / 0.06);
+  --elevation-06-ring: rgb(0 0 0 / 0.16);
+  --elevation-06-shadow: 0px 1px 1px -0.5px rgb(0 0 0 / 0.18), 0px 3px 3px -1.5px rgb(0 0 0 / 0.18), 0px 6px 6px -3px rgb(0 0 0 / 0.18), 0px 12px 12px -6px rgb(0 0 0 / 0.18), 0px 24px 24px -12px rgb(0 0 0 / 0.18), inset 0px 1px 0px 0px rgb(255 255 255 / 0.08), inset 0px 0px 0px 1px rgb(255 255 255 / 0.06);
   --elevation-07: 0px 0px 0px 1px rgb(0 0 0 / 0.2), 0px 1px 1px -0.5px rgb(0 0 0 / 0.18), 0px 3px 3px -1.5px rgb(0 0 0 / 0.18), 0px 6px 6px -3px rgb(0 0 0 / 0.18), 0px 12px 12px -6px rgb(0 0 0 / 0.18), 0px 24px 24px -12px rgb(0 0 0 / 0.18), 0px 48px 48px -24px rgb(0 0 0 / 0.18), inset 0px 1px 0px 0px rgb(255 255 255 / 0.11), inset 0px 0px 0px 1px rgb(255 255 255 / 0.06);
+  --elevation-07-ring: rgb(0 0 0 / 0.2);
+  --elevation-07-shadow: 0px 1px 1px -0.5px rgb(0 0 0 / 0.18), 0px 3px 3px -1.5px rgb(0 0 0 / 0.18), 0px 6px 6px -3px rgb(0 0 0 / 0.18), 0px 12px 12px -6px rgb(0 0 0 / 0.18), 0px 24px 24px -12px rgb(0 0 0 / 0.18), 0px 48px 48px -24px rgb(0 0 0 / 0.18), inset 0px 1px 0px 0px rgb(255 255 255 / 0.11), inset 0px 0px 0px 1px rgb(255 255 255 / 0.06);
   --elevation-component-default: 0px 1px 2px 0px rgb(0 0 0 / 0.36), inset 0px 1px 0px 0px rgb(255 255 255 / 0.05), inset 0px -1px 0px 0px rgb(0 0 0 / 0.28);
   --elevation-component-raised: inset 0px 1px 0px 0px rgb(255 255 255 / 0.05), inset 0px -1px 0px 0px rgb(0 0 0 / 0.32), 0px 1px 2px 0px rgb(0 0 0 / 0.32);
   --elevation-component-surface: inset 0px -1px 0px 0px rgb(0 0 0 / 0.32), 0px 1px 2px 0px rgb(0 0 0 / 0.32);
@@ -3071,6 +3163,36 @@
     inset: 0;
     pointer-events: none;
     position: absolute;
+  }
+}
+
+/*
+ * bh-surface-ring: the 1px outer ring of an elevated surface (card, menu,
+ * popover), drawn as an outline instead of the 0 0 0 1px ring inside
+ * --elevation-01..07. Browsers snap outlines to whole device pixels, so the
+ * ring is one even pixel all round at 125-175% screen scaling, where the
+ * shadow ring was a full and a partial pixel that thinned on the corners.
+ * Pair it with the ring-free shadow and the level's ring colour:
+ *   shadow-[var(--elevation-04-shadow)] bh-surface-ring
+ *   [--bh-surface-ring:var(--elevation-04-ring)]
+ * Next to bh-shadow-behind inside a Radix popper the ring moves to the same
+ * ::before layer as the shadow, so the surface keeps ClearType text.
+ */
+@layer utilities {
+  .bh-surface-ring {
+    outline: var(--bh-border-width-default) solid var(--bh-surface-ring, transparent);
+    outline-offset: 0;
+  }
+
+  [data-radix-popper-content-wrapper] > .bh-shadow-behind.bh-surface-ring,
+  [data-radix-popper-content-wrapper] > [data-bh-surface-shell] > .bh-shadow-behind.bh-surface-ring {
+    outline: none;
+  }
+
+  [data-radix-popper-content-wrapper] > .bh-shadow-behind.bh-surface-ring::before,
+  [data-radix-popper-content-wrapper] > [data-bh-surface-shell] > .bh-shadow-behind.bh-surface-ring::before {
+    outline: var(--bh-border-width-default) solid var(--bh-surface-ring, transparent);
+    outline-offset: 0;
   }
 }
 
@@ -3496,6 +3618,29 @@
     font-weight: var(--bh-text-button-sm-font-weight);
     letter-spacing: var(--bh-text-button-sm-letter-spacing);
     line-height: var(--bh-text-button-sm-line-height);
+  }
+}
+
+/*
+ * Pill buttons. A fully round end cuts into the side space, so a label looks
+ * closer to the edge than its padding says, and an icon at the same padding
+ * sits off-centre inside the half-circle. Button reads --bh-button-pill (0 or
+ * 1): when it is 1 the label side gets --bh-button-{size}-pill-edge more
+ * padding (the area the curve removes, averaged over the height:
+ * r x (1 - pi / 4), rounded to the space scale) and a leading or trailing icon
+ * moves to --bh-button-{size}-pill-icon-inset, the same distance from the end
+ * as from the top, so it is concentric with the curve. The Rounded radius theme
+ * turns it on for every Button; shape="pill" turns it on for one.
+ */
+@layer base {
+  :root,
+  [data-radius="default"],
+  [data-radius="sharp"] {
+    --bh-button-pill: 0;
+  }
+
+  [data-radius="rounded"] {
+    --bh-button-pill: 1;
   }
 }
 
