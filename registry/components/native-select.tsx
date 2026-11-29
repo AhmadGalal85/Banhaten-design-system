@@ -2,7 +2,10 @@
 
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
-import { ChevronDownIcon, InfoIcon } from "lucide-react"
+import {
+  Info as InfoIcon,
+  KeyboardArrowDown as KeyboardArrowDownIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { Label } from "@/components/ui/label"
 import { cn } from "@/lib/utils"
@@ -46,9 +49,14 @@ const nativeSelectRootVariants = cva(
 const nativeSelectControlVariants = cva(
   [
     "relative grid w-full rounded-[var(--bh-select-trigger-radius)]",
-    "[--bh-select-trigger-border-current:var(--bh-select-trigger-border)] [--elevation-select-trigger:inset_0px_0px_0px_var(--bh-border-width-default)_var(--bh-select-trigger-border-current,var(--bh-select-trigger-border)),var(--elevation-component-default)]",
-    "bg-[var(--bh-select-trigger-bg)] shadow-[var(--elevation-select-trigger)] transition-[background-color,box-shadow]",
-    "focus-within:[--bh-select-trigger-border-current:var(--bh-select-trigger-border-focus)] focus-within:shadow-[var(--elevation-select-focus-ring)]",
+    // The 1px line is an inset outline, not an inset box-shadow: browsers snap outlines to whole device pixels,
+    // so the line is one even pixel all round at 125–175% screen scaling. The shadow keeps the drop and the halo.
+    // Line colour: --bh-select-trigger-line (set only by Soft), else the current border colour.
+    // Focus: --bh-select-trigger-focus-line (set only by Error), else the current border colour.
+    "outline-solid outline-[length:var(--bh-border-width-default)] outline-offset-[calc(var(--bh-border-width-default)*-1)] outline-[color:var(--bh-select-trigger-line,var(--bh-select-trigger-border-current))]",
+    "[--bh-select-trigger-border-current:var(--bh-select-trigger-border)] [--elevation-select-trigger:var(--elevation-component-default)]",
+    "bg-[var(--bh-select-trigger-bg)] shadow-[var(--elevation-select-trigger)] transition-[background-color,box-shadow,outline-color]",
+    "focus-within:[--bh-select-trigger-border-current:var(--bh-select-trigger-border-focus)] focus-within:outline-[color:var(--bh-select-trigger-focus-line,var(--bh-select-trigger-border-current))] focus-within:shadow-[var(--elevation-component-focus-ring)]",
   ],
   {
     variants: {
@@ -60,24 +68,18 @@ const nativeSelectControlVariants = cva(
         default: "",
         filled: "",
         error:
-          "[--bh-select-trigger-border-current:var(--bh-select-trigger-border-error)] shadow-[var(--elevation-select-trigger)] focus-within:shadow-[var(--elevation-select-danger-focus-ring)]",
+          "[--bh-select-trigger-border-current:var(--bh-select-trigger-border-error)] [--bh-select-trigger-soft-line:var(--bh-select-trigger-border-error)] [--bh-select-trigger-focus-line:var(--bh-border-focus-danger)] shadow-[var(--elevation-select-trigger)] focus-within:shadow-[var(--elevation-component-danger-focus-ring)]",
         disabled:
-          "pointer-events-none bg-[var(--bh-select-trigger-bg-disabled)] shadow-[inset_0px_0px_0px_var(--bh-border-width-default)_var(--bh-select-trigger-border-disabled)]",
+          "pointer-events-none bg-[var(--bh-select-trigger-bg-disabled)] shadow-none [--bh-select-trigger-border-current:var(--bh-select-trigger-border-disabled)]",
       },
       variant: {
         default: "",
-        // Library Soft style: fill only. The stroke comes back for Error through the compound below.
+        // Library Soft style: fill only. The line comes back for Error through --bh-select-trigger-soft-line.
         soft:
-          "bg-[var(--bh-select-trigger-bg-soft)] [--elevation-select-trigger:none] shadow-[var(--elevation-select-trigger)]",
+          "bg-[var(--bh-select-trigger-bg-soft)] [--elevation-select-trigger:none] [--bh-select-trigger-line:var(--bh-select-trigger-soft-line,transparent)] shadow-[var(--elevation-select-trigger)]",
       },
     },
     compoundVariants: [
-      {
-        variant: "soft",
-        state: "error",
-        class:
-          "[--elevation-select-trigger:inset_0px_0px_0px_var(--bh-border-width-default)_var(--bh-select-trigger-border-current,var(--bh-select-trigger-border))]",
-      },
       {
         variant: "soft",
         state: "disabled",
@@ -176,10 +178,9 @@ const NativeSelect = React.forwardRef<HTMLSelectElement, NativeSelectProps>(
             ))}
             {children}
           </select>
-          <ChevronDownIcon
+          <KeyboardArrowDownIcon
             aria-hidden="true"
             className="pointer-events-none absolute end-[var(--bh-select-trigger-padding-x)] top-1/2 size-[var(--bh-space-3xl-16)] -translate-y-1/2 text-[var(--bh-select-trigger-icon-color)]"
-            strokeWidth="var(--bh-icon-stroke-200)"
           />
         </div>
         {shouldRenderHelper ? (
@@ -197,7 +198,6 @@ const NativeSelect = React.forwardRef<HTMLSelectElement, NativeSelectProps>(
             <InfoIcon
               aria-hidden="true"
               className="size-[var(--bh-space-3xl-16)] shrink-0"
-              strokeWidth="var(--bh-icon-stroke-200)"
             />
             {helper}
           </p>

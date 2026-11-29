@@ -1,4 +1,4 @@
-import { PlusIcon } from "lucide-react"
+import { Add as AddIcon } from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { Tag } from "@/components/ui/tag"
 
@@ -25,7 +25,7 @@ export function TagDemo() {
       >
         Ahmed
       </Tag>
-      <Tag closeLabel="Remove tag" type="icon" icon={<PlusIcon aria-hidden="true" />} showCloseButton>
+      <Tag closeLabel="Remove tag" type="icon" icon={<AddIcon aria-hidden="true" />} showCloseButton>
         Add
       </Tag>
       <Tag closeLabel={"إزالة وسم"} dir="rtl" showCloseButton>

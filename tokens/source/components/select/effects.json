@@ -21,6 +21,14 @@
       "type": "alias",
       "value": "var(--elevation-04)"
     },
+    "--elevation-select-menu-ring": {
+      "type": "alias",
+      "value": "var(--elevation-04-ring)"
+    },
+    "--elevation-select-menu-shadow": {
+      "type": "alias",
+      "value": "var(--elevation-04-shadow)"
+    },
     "--elevation-select-trigger": {
       "type": "shadow",
       "value": "inset 0px 0px 0px var(--bh-border-width-default) var(--bh-select-trigger-border-current, var(--bh-select-trigger-border)), var(--elevation-component-default)"

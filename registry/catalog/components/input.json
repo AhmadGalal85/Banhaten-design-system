@@ -12,8 +12,8 @@
     ]
   },
   "dependencies": {
-    "class-variance-authority": "^0.7.1",
-    "lucide-react": "^1.17.0"
+    "@nine-thirty-five/material-symbols-react": "^2.7.0",
+    "class-variance-authority": "^0.7.1"
   },
   "registryDependencies": [
     "kbd"
@@ -111,6 +111,21 @@
       "type": "boolean",
       "default": false,
       "description": "Explicitly shows the semantic information affordance when no trailingIcon is supplied."
+    },
+    "clearable": {
+      "type": "boolean",
+      "default": "type === \"search\"",
+      "description": "Shows a 20px clear (x) button at the end of the field while it has a value. On by default for type=\"search\"; false hides it. Hidden when disabled or read-only."
+    },
+    "clearButtonLabel": {
+      "type": "string",
+      "default": "Clear",
+      "description": "Accessible name of the clear button; override it for localization."
+    },
+    "onClear": {
+      "type": "() => void",
+      "default": null,
+      "description": "Called after the clear button empties the field and returns focus to it. onChange fires first with an empty value, so controlled fields update."
     },
     "shortcutKeys": {
       "type": "readonly string[]",
@@ -228,12 +243,14 @@
     "--bh-content-muted",
     "--bh-content-subtle",
     "--bh-control-md",
-    "--bh-icon-stroke-225",
+    "--bh-focus-ring-width",
     "--bh-input-addon-padding-x",
     "--bh-input-border",
     "--bh-input-chevron-size",
     "--bh-input-content-gap",
     "--bh-input-content-padding-x",
+    "--bh-input-focus-halo",
+    "--bh-input-focus-line",
     "--bh-input-helper-gap",
     "--bh-input-icon-size",
     "--bh-input-icon-slot-size",
@@ -245,17 +262,20 @@
     "--bh-input-lg-padding-x",
     "--bh-input-md-height",
     "--bh-input-radius",
+    "--bh-input-rest-line",
     "--bh-input-segment-gap",
     "--bh-input-segment-label-padding-x",
     "--bh-input-segment-padding-x",
     "--bh-input-sm-height",
     "--bh-input-sm-padding-x",
+    "--bh-input-soft-line",
     "--bh-input-stepper-icon-size",
     "--bh-input-stepper-width",
     "--bh-input-tag-height",
     "--bh-input-tag-padding-x",
     "--bh-input-value-inset",
     "--bh-input-width",
+    "--bh-interactive-ghost-hover",
     "--bh-interactive-input-default",
     "--bh-interactive-input-disabled",
     "--bh-interactive-input-soft",
@@ -263,6 +283,8 @@
     "--bh-interactive-secondary-default",
     "--bh-interactive-secondary-disabled",
     "--bh-interactive-secondary-hover",
+    "--bh-radius-full",
+    "--bh-space-3xl-16",
     "--bh-text-body-sm-medium-font-size",
     "--bh-text-body-sm-medium-font-weight",
     "--bh-text-body-sm-medium-letter-spacing",
@@ -281,12 +303,9 @@
     "--bh-text-body-xs-regular-line-height",
     "--bh-z-raised",
     "--elevation-component-default",
+    "--elevation-component-focus-ring-sm",
     "--elevation-input",
-    "--elevation-input-disabled-overlay",
-    "--elevation-input-focus-overlay",
-    "--elevation-input-focus-ring",
     "--elevation-input-focus-surface",
-    "--elevation-input-overlay",
     "--elevation-input-surface"
   ]
 }

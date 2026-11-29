@@ -58,6 +58,9 @@ Generated from `doDont` in the component's registry contract.
 | `hasInformationIcon` | `boolean` | `false` | Set true to show the default information icon. |
 | `hasLabelInformationIcon` | `boolean` | `false` | Shows the library label's 16px information icon after the label and optional text, like Select and Textarea labels. It does not add the trailing field icon. |
 | `trailingIcon` | `ReactNode \| false` | `null` | A node enables the trailing slot; false always removes it. |
+| `clearable` | `boolean` | `true` for `type="search"`, else `false` | Shows a clear (×) button at the end of the field once it has a value. It empties the field through `onChange` and returns focus to it. Hidden when disabled or read-only. The browser's own search clear button is always hidden. |
+| `clearButtonLabel` | `string` | `"Clear"` | Accessible name of the clear button; override it for localization. |
+| `onClear` | `() => void` | `undefined` | Called after the clear button empties the field. |
 | `shortcutKeys` | `readonly string[]` | `["Mod", "K"]` | For `kind="shortcut"`, renders one compact, platform-aware Shortcut chip. |
 | `shortcut` | `ReactNode` | `null` | Deprecated compact-chip content escape hatch; prefer `shortcutKeys`. |
 | `buttonProps` | `InputActionButtonProps` | `undefined` | Native button events, ref, disabled state, class name, and ARIA attributes for button and dropdown kinds. Defaults to `type="button"`. |
@@ -130,7 +133,7 @@ Generated from the test suite by `npm run a11y:status`. A check reads Tested onl
 | --- | --- | --- |
 | Automated scan | Passes in CI | axe-core scans the component's playground page on every run in `playground/e2e/component-quality.spec.ts`. |
 | Keyboard | Tested, 1 test | `playground/src/test/input-actions.test.tsx` (1) |
-| Roles, names and states | Tested, 11 tests | `playground/e2e/input-required.spec.ts` (1), `playground/src/test/component-smoke.test.tsx` (2), `playground/src/test/input-actions.test.tsx` (5), `playground/src/test/input-inset.test.tsx` (1), `playground/src/test/input-label-info.test.tsx` (1), `playground/src/test/input-required.test.tsx` (1) |
+| Roles, names and states | Tested, 15 tests | `playground/e2e/input-required.spec.ts` (1), `playground/src/test/component-smoke.test.tsx` (2), `playground/src/test/input-actions.test.tsx` (5), `playground/src/test/input-clear.test.tsx` (4), `playground/src/test/input-inset.test.tsx` (1), `playground/src/test/input-label-info.test.tsx` (1), `playground/src/test/input-required.test.tsx` (1) |
 | Right to left | Passes in CI | `playground/e2e/component-quality.spec.ts` renders the page right to left at 324px and checks the direction and overflow. Plus `playground/src/test/input-actions.test.tsx` (1). |
 | Screen reader | Not tested | No manual pass with NVDA, JAWS or VoiceOver is recorded yet. |
 <!-- accessibility-status:end -->
@@ -161,7 +164,13 @@ Open the live component page or run `npx banhaten docs input` to inspect source 
 <!-- recent-changes:start -->
 ## Recent changes
 
-Generated from CHANGELOG.md by `npm run changes:build`. Showing the latest 6 of 7; the [changelog](../../../CHANGELOG.md) has the rest.
+Generated from CHANGELOG.md by `npm run changes:build`. Showing the latest 6 of 10; the [changelog](../../../CHANGELOG.md) has the rest.
+
+### Next release
+
+- **Added:** `Input` has a clear (×) button for search fields. With `type="search"` it appears at the end of the field as soon as there is a value, and clicking it empties the field, fires `onChange` with an empty value (so controlled fields update), returns focus to the field and calls the new `onClear`. Turn it off with `clearable={false}`, turn it on for any other Input with `clearable`, and rename it with `clearButtonLabel` (default "Clear"). It is hidden while the field is disabled or read-only.
+- **Fixed:** `Input` ends text that does not fit in "…" instead of cutting it mid-letter, for both the placeholder and a value that is not being edited. With `type="search"` it also hides the browser's own clear button (a blue × in Chrome) and search decoration, so a search field looks like every other Input; Escape still clears the value.
+- **Fixed:** `Input` and `InputOTP` draw their 1px outline and focus line as a real border, so the line is the same width all the way round at 125%, 150% and 175% screen scaling. It was an inset box-shadow, which browsers do not snap to device pixels: at 150% each side was a dark and a grey pixel, and the line thinned out on the rounded corners. It looks the same at 100% and 200%. The overlay shadow variables `--elevation-input-overlay`, `--elevation-input-focus-overlay` and `--elevation-input-disabled-overlay` are replaced by the line colours `--bh-input-rest-line`, `--bh-input-focus-line` and `--bh-input-soft-line`.
 
 ### 0.13.0 (2026-11-19)
 
@@ -176,15 +185,6 @@ Generated from CHANGELOG.md by `npm run changes:build`. Showing the latest 6 of 
   - InputGroup inputs pad 12px at the start.
   - Field rows have a 6px label gap.
   - Native Select values start 12px in.
-
-### 0.6.0 (2026-10-28)
-
-- **Changed:** Input `md` and `lg` text starts 12px from the field edge, as in the library Input frame: 8px content padding plus a 4px value inset, with trailing icons 8px from the edge. It was 10px in `lg` and 8px in `md`. New tokens `--bh-input-content-padding-x` and `--bh-input-value-inset`; `comfortable` is unchanged.
-- **Changed:** Input and Select docs explain the 320px default width, the library frame width, and how to make a field fill its form column.
-
-### 0.5.0 (2026-10-16)
-
-- **Changed:** Input quantity steppers now update values using native number-input constraints and change events; button and dropdown compositions expose native action props.
 <!-- recent-changes:end -->
 
 <!-- registry-contract:start -->
@@ -213,12 +213,15 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 | `props.trailingIcon` | `React.ReactNode \| false; default null; Supplies and enables a custom trailing icon; false always removes the information slot.` |
 | `props.showAtSign` | `boolean; default false; Explicitly shows the semantic at-sign affordance when no leadingIcon is supplied.` |
 | `props.showInfo` | `boolean; default false; Explicitly shows the semantic information affordance when no trailingIcon is supplied.` |
+| `props.clearable` | `boolean; default "type === \"search\""; Shows a 20px clear (x) button at the end of the field while it has a value. On by default for type="search"; false hides it. Hidden when disabled or read-only.` |
+| `props.clearButtonLabel` | `string; default "Clear"; Accessible name of the clear button; override it for localization.` |
+| `props.onClear` | `() => void; default null; Called after the clear button empties the field and returns focus to it. onChange fires first with an empty value, so controlled fields update.` |
 | `props.shortcutKeys` | `readonly string[]; default "Mod,K"; Renders the shortcut kind as one compact platform-aware Shortcut chip. Use Mod for the primary modifier.` |
 | `props.shortcut` | `React.ReactNode; default null; Deprecated compact-chip content escape hatch. Prefer shortcutKeys for a structured platform-aware chord.` |
 | `densities` | `compact`, `default`, `comfortable` |
 | `kinds` | `default`, `shortcut`, `add-on`, `inline-add-on`, `tags`, `inline-tags`, `trailing-dropdown`, `leading-dropdown`, `quantity`, `quantity-2`, `trailing-button`, `leading-button` |
 | `sizes` | `sm`, `md`, `lg` |
 | `states` | `default`, `filled`, `error`, `disabled` |
-| `tokens` | `--bh-border-danger-strong`, `--bh-border-default`, `--bh-border-disabled`, `--bh-border-focus`, `--bh-border-input`, `--bh-border-width-default`, `--bh-content-danger-default`, `--bh-content-default`, `--bh-content-disabled`, `--bh-content-muted`, `--bh-content-subtle`, `--bh-control-md`, `--bh-icon-stroke-225`, `--bh-input-addon-padding-x`, `--bh-input-border`, `--bh-input-chevron-size`, `--bh-input-content-gap`, `--bh-input-content-padding-x`, `--bh-input-helper-gap`, `--bh-input-icon-size`, `--bh-input-icon-slot-size`, `--bh-input-info-icon-size`, `--bh-input-inline-gap`, `--bh-input-inline-tags-gap`, `--bh-input-label-gap`, `--bh-input-lg-height`, `--bh-input-lg-padding-x`, `--bh-input-md-height`, `--bh-input-radius`, `--bh-input-segment-gap`, `--bh-input-segment-label-padding-x`, `--bh-input-segment-padding-x`, `--bh-input-sm-height`, `--bh-input-sm-padding-x`, `--bh-input-stepper-icon-size`, `--bh-input-stepper-width`, `--bh-input-tag-height`, `--bh-input-tag-padding-x`, `--bh-input-value-inset`, `--bh-input-width`, `--bh-interactive-input-default`, `--bh-interactive-input-disabled`, `--bh-interactive-input-soft`, `--bh-interactive-input-soft-disabled`, `--bh-interactive-secondary-default`, `--bh-interactive-secondary-disabled`, `--bh-interactive-secondary-hover`, `--bh-text-body-sm-medium-font-size`, `--bh-text-body-sm-medium-font-weight`, `--bh-text-body-sm-medium-letter-spacing`, `--bh-text-body-sm-medium-line-height`, `--bh-text-body-sm-regular-font-size`, `--bh-text-body-sm-regular-font-weight`, `--bh-text-body-sm-regular-letter-spacing`, `--bh-text-body-sm-regular-line-height`, `--bh-text-body-xs-medium-font-size`, `--bh-text-body-xs-medium-font-weight`, `--bh-text-body-xs-medium-letter-spacing`, `--bh-text-body-xs-medium-line-height`, `--bh-text-body-xs-regular-font-size`, `--bh-text-body-xs-regular-font-weight`, `--bh-text-body-xs-regular-letter-spacing`, `--bh-text-body-xs-regular-line-height`, `--bh-z-raised`, `--elevation-component-default`, `--elevation-input`, `--elevation-input-disabled-overlay`, `--elevation-input-focus-overlay`, `--elevation-input-focus-ring`, `--elevation-input-focus-surface`, `--elevation-input-overlay`, `--elevation-input-surface` |
+| `tokens` | `--bh-border-danger-strong`, `--bh-border-default`, `--bh-border-disabled`, `--bh-border-focus`, `--bh-border-input`, `--bh-border-width-default`, `--bh-content-danger-default`, `--bh-content-default`, `--bh-content-disabled`, `--bh-content-muted`, `--bh-content-subtle`, `--bh-control-md`, `--bh-focus-ring-width`, `--bh-input-addon-padding-x`, `--bh-input-border`, `--bh-input-chevron-size`, `--bh-input-content-gap`, `--bh-input-content-padding-x`, `--bh-input-focus-halo`, `--bh-input-focus-line`, `--bh-input-helper-gap`, `--bh-input-icon-size`, `--bh-input-icon-slot-size`, `--bh-input-info-icon-size`, `--bh-input-inline-gap`, `--bh-input-inline-tags-gap`, `--bh-input-label-gap`, `--bh-input-lg-height`, `--bh-input-lg-padding-x`, `--bh-input-md-height`, `--bh-input-radius`, `--bh-input-rest-line`, `--bh-input-segment-gap`, `--bh-input-segment-label-padding-x`, `--bh-input-segment-padding-x`, `--bh-input-sm-height`, `--bh-input-sm-padding-x`, `--bh-input-soft-line`, `--bh-input-stepper-icon-size`, `--bh-input-stepper-width`, `--bh-input-tag-height`, `--bh-input-tag-padding-x`, `--bh-input-value-inset`, `--bh-input-width`, `--bh-interactive-ghost-hover`, `--bh-interactive-input-default`, `--bh-interactive-input-disabled`, `--bh-interactive-input-soft`, `--bh-interactive-input-soft-disabled`, `--bh-interactive-secondary-default`, `--bh-interactive-secondary-disabled`, `--bh-interactive-secondary-hover`, `--bh-radius-full`, `--bh-space-3xl-16`, `--bh-text-body-sm-medium-font-size`, `--bh-text-body-sm-medium-font-weight`, `--bh-text-body-sm-medium-letter-spacing`, `--bh-text-body-sm-medium-line-height`, `--bh-text-body-sm-regular-font-size`, `--bh-text-body-sm-regular-font-weight`, `--bh-text-body-sm-regular-letter-spacing`, `--bh-text-body-sm-regular-line-height`, `--bh-text-body-xs-medium-font-size`, `--bh-text-body-xs-medium-font-weight`, `--bh-text-body-xs-medium-letter-spacing`, `--bh-text-body-xs-medium-line-height`, `--bh-text-body-xs-regular-font-size`, `--bh-text-body-xs-regular-font-weight`, `--bh-text-body-xs-regular-letter-spacing`, `--bh-text-body-xs-regular-line-height`, `--bh-z-raised`, `--elevation-component-default`, `--elevation-component-focus-ring-sm`, `--elevation-input`, `--elevation-input-focus-surface`, `--elevation-input-surface` |
 | `variants` | `default`, `soft` |
 <!-- registry-contract:end -->

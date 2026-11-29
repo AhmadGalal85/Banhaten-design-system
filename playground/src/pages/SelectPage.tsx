@@ -1,5 +1,7 @@
 import * as React from "react"
-import { WalletIcon } from "lucide-react"
+import {
+  AccountBalanceWallet as AccountBalanceWalletIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { castPortrait } from "../lib/portraits"
 import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
@@ -658,10 +660,10 @@ placeholder="Select a payer"`),
     id: "leading-icon",
     title: "With icon",
     code: payerSelectCode(`label="Charge to"
-leadingIcon={<WalletIcon />}
+leadingIcon={<AccountBalanceWalletIcon />}
 placeholder="Select a payer"`),
     children: (
-      <Select label="Charge to" leadingIcon={<WalletIcon />} placeholder="Select a payer">
+      <Select label="Charge to" leadingIcon={<AccountBalanceWalletIcon />} placeholder="Select a payer">
         {payerItems}
       </Select>
     ),

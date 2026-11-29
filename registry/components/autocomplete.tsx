@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { SearchIcon } from "lucide-react"
+import { Search as SearchIcon } from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { Input, type InputSize, type InputVariant, type InputVisualState } from "./input"
 import {
@@ -418,7 +418,6 @@ const Autocomplete = React.forwardRef<HTMLDivElement, AutocompleteProps>(
                 aria-hidden="true"
                 className="size-[var(--bh-input-icon-size)]"
                 focusable="false"
-                strokeWidth="var(--bh-icon-stroke-225)"
               />
             }
             placeholder={placeholder}
@@ -444,6 +443,18 @@ const Autocomplete = React.forwardRef<HTMLDivElement, AutocompleteProps>(
             className="w-[var(--radix-popper-anchor-width,var(--bh-select-menu-width))] bg-transparent p-0 shadow-none [--bh-shadow-behind:none]"
             data-bh-surface-shell=""
             onOpenAutoFocus={(event) => event.preventDefault()}
+            onInteractOutside={(event) => {
+              // The field opens the menu itself and hosts the tag remove
+              // buttons. Without this, Radix treats the focus that opens the
+              // menu, and any press on the open field, as an outside
+              // interaction and closes it again.
+              if (
+                event.target instanceof Node &&
+                rootRef.current?.contains(event.target)
+              ) {
+                event.preventDefault()
+              }
+            }}
           >
             <SelectMenu
               aria-multiselectable={isMultiple || undefined}

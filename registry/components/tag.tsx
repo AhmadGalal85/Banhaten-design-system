@@ -1,6 +1,9 @@
 import * as React from "react"
 import { Slot } from "@radix-ui/react-slot"
-import { PlusIcon, XIcon } from "lucide-react"
+import {
+  Add as AddIcon,
+  Close as CloseIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@/lib/utils"
@@ -393,7 +396,7 @@ function TagIcon({
       )}
       {...props}
     >
-      {children ?? <PlusIcon aria-hidden="true" strokeWidth="var(--bh-icon-stroke-225)" />}
+      {children ?? <AddIcon aria-hidden="true" />}
     </span>
   )
 }
@@ -423,10 +426,9 @@ function TagCloseButton({
       )}
       {...props}
     >
-      <XIcon
+      <CloseIcon
         aria-hidden="true"
         className="size-[var(--bh-space-xl-12)]"
-        strokeWidth="var(--bh-icon-stroke-200)"
       />
     </button>
   )

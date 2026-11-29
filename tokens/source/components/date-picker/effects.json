@@ -2,7 +2,9 @@
   "owner": "date-picker",
   "projections": {
     "darkEffects": [
-      "--elevation-date-surface"
+      "--elevation-date-surface",
+      "--elevation-date-surface-ring",
+      "--elevation-date-surface-shadow"
     ]
   },
   "values": {
@@ -13,6 +15,14 @@
     "--elevation-date-surface": {
       "type": "alias",
       "value": "var(--elevation-04)"
+    },
+    "--elevation-date-surface-ring": {
+      "type": "alias",
+      "value": "var(--elevation-04-ring)"
+    },
+    "--elevation-date-surface-shadow": {
+      "type": "alias",
+      "value": "var(--elevation-04-shadow)"
     },
     "--elevation-date-time-input": {
       "type": "shadow",

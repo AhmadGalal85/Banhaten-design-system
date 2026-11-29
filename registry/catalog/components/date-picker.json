@@ -24,8 +24,8 @@
     ]
   },
   "dependencies": {
-    "class-variance-authority": "^0.7.1",
-    "lucide-react": "^1.17.0"
+    "@nine-thirty-five/material-symbols-react": "^2.7.0",
+    "class-variance-authority": "^0.7.1"
   },
   "registryDependencies": [
     "popover"
@@ -284,7 +284,6 @@
     "--bh-date-trigger-icon-size",
     "--bh-date-trigger-icon-slot-size",
     "--bh-date-trigger-width",
-    "--bh-icon-stroke-180",
     "--bh-input-content-padding-x",
     "--bh-input-value-inset",
     "--bh-interactive-ghost-hover",
@@ -307,6 +306,7 @@
     "--bh-space-xl-12",
     "--bh-space-xs-4",
     "--bh-space-xxs-2",
+    "--bh-surface-ring",
     "--bh-text-body-2xs-medium-font-size",
     "--bh-text-body-2xs-medium-font-weight",
     "--bh-text-body-2xs-medium-letter-spacing",
@@ -326,10 +326,8 @@
     "--bh-z-raised",
     "--elevation-button-focus",
     "--elevation-component-default",
-    "--elevation-component-focus-stroke",
-    "--elevation-date-month-year-list",
-    "--elevation-date-surface",
-    "--elevation-date-time-input",
-    "--elevation-input-focus-ring"
+    "--elevation-component-focus-ring",
+    "--elevation-date-surface-ring",
+    "--elevation-date-surface-shadow"
   ]
 }

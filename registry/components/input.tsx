@@ -1,12 +1,13 @@
 import * as React from "react"
 import { cva } from "class-variance-authority"
 import {
-  AtSignIcon,
-  ChevronDownIcon,
-  InfoIcon,
-  MinusIcon as LucideMinusIcon,
-  PlusIcon as LucidePlusIcon,
-} from "lucide-react"
+  AlternateEmail as AlternateEmailIcon,
+  Close as CloseIcon,
+  Info as InfoIcon,
+  KeyboardArrowDown as KeyboardArrowDownIcon,
+  Add as MaterialAddIcon,
+  Remove as MaterialRemoveIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { cn } from "@/lib/utils"
 import { Shortcut } from "@/components/ui/kbd"
@@ -70,6 +71,15 @@ type InputKindSpecificProps = InputModeRenderProps &
 type InputDynamicKindProps = { kind?: InputKind } & InputModeRenderProps
 
 type InputCommonProps = InputNativeProps & {
+  /**
+   * Shows a clear (×) button at the end of the field while it has a value.
+   * On by default for type="search"; pass false to hide it.
+   */
+  clearable?: boolean
+  /** Accessible name of the clear button. Default "Clear". */
+  clearButtonLabel?: string
+  /** Called after the clear button empties the field. onChange fires first with an empty value. */
+  onClear?: () => void
   className?: string
   controlClassName?: string
   density?: ControlDensity
@@ -110,15 +120,19 @@ const inputSurface = cva(
   [
     "group/input-surface relative flex w-full overflow-hidden rounded-[var(--bh-input-radius)]",
     "transition-[background-color,box-shadow]",
-    "[--bh-input-border:var(--bh-border-input)] [--elevation-input:inset_0px_0px_0px_var(--bh-border-width-default)_var(--bh-input-border,var(--bh-border-input)),var(--elevation-component-default)]",
-    "[--elevation-input-surface:var(--elevation-component-default)]",
-    "[--elevation-input-overlay:inset_0px_0px_0px_var(--bh-border-width-default)_var(--bh-input-border,var(--bh-border-input))]",
-    "[--elevation-input-focus-surface:var(--elevation-input-focus-ring)]",
-    // The focus line is drawn again on the overlay, above the content, so a filled addon cannot hide it.
-    "[--elevation-input-focus-overlay:inset_0px_0px_0px_var(--bh-border-width-default)_var(--bh-border-focus)]",
-    "[--elevation-input-disabled-overlay:inset_0px_0px_0px_var(--bh-border-width-default)_var(--bh-border-disabled)]",
-    "after:pointer-events-none after:absolute after:inset-0 after:z-[var(--bh-z-raised)] after:rounded-[inherit] after:[box-shadow:var(--elevation-input-overlay)] after:content-['']",
-    "focus-within:shadow-[var(--elevation-input-focus-surface)] focus-within:after:[box-shadow:var(--elevation-input-focus-overlay)]",
+    "[--bh-input-border:var(--bh-border-input)] [--elevation-input:var(--elevation-component-default)]",
+    "[--bh-input-focus-halo:color-mix(in_srgb,var(--bh-border-focus)_40%,transparent)]",
+    // The resting list starts with a zero-size halo so focus only grows that halo (0 → ring width).
+    // With mismatched lists the browser could not animate between them and the ring jumped in.
+    "[--elevation-input-surface:0px_0px_0px_0px_var(--bh-input-focus-halo),var(--elevation-component-default)]",
+    // Halo only: the focus line lives on the overlay, above the content, so a filled addon cannot hide it.
+    "[--elevation-input-focus-surface:0px_0px_0px_var(--bh-focus-ring-width)_var(--bh-input-focus-halo)]",
+    // The 1px line is a real border on the overlay, not an inset box-shadow. Browsers snap borders to whole
+    // device pixels, so at 125–175% screen scaling the line is one even pixel all round. An inset shadow drew
+    // 1.5 device pixels there: a dark and a grey pixel on the sides that thinned out on the rounded corners.
+    "[--bh-input-rest-line:var(--bh-input-border,var(--bh-border-input))] [--bh-input-focus-line:var(--bh-border-focus)]",
+    "after:pointer-events-none after:absolute after:inset-0 after:z-[var(--bh-z-raised)] after:rounded-[inherit] after:border-[length:var(--bh-border-width-default)] after:border-solid after:border-[color:var(--bh-input-rest-line)] after:transition-[border-color] after:content-['']",
+    "focus-within:shadow-[var(--elevation-input-focus-surface)] focus-within:after:border-[color:var(--bh-input-focus-line)]",
   ],
   {
     variants: {
@@ -137,24 +151,19 @@ const inputSurface = cva(
         filled:
           "shadow-[var(--elevation-input-surface)]",
         error:
-          "[--bh-input-border:var(--bh-border-danger-strong)] shadow-[var(--elevation-input-surface)] focus-within:shadow-[var(--elevation-input-surface)] focus-within:after:[box-shadow:var(--elevation-input-overlay)]",
+          // The danger line stays on focus and no halo is added.
+          "[--bh-input-border:var(--bh-border-danger-strong)] [--bh-input-focus-line:var(--bh-border-danger-strong)] [--bh-input-soft-line:var(--bh-border-danger-strong)] shadow-[var(--elevation-input-surface)] focus-within:shadow-[var(--elevation-input-surface)]",
         disabled:
-          "[--bh-input-border:var(--bh-border-disabled)] bg-[var(--bh-interactive-input-disabled)] shadow-none after:[box-shadow:var(--elevation-input-disabled-overlay)]",
+          "[--bh-input-border:var(--bh-border-disabled)] bg-[var(--bh-interactive-input-disabled)] shadow-none",
       },
     },
     compoundVariants: [
-      // Library Soft style: fill only, no stroke and no shadow. Error adds the 1px danger stroke back;
-      // focus keeps the shared focus ring.
+      // Library Soft style: fill only, no stroke and no shadow. Error adds the 1px danger stroke back
+      // (through --bh-input-soft-line); focus keeps the shared focus ring.
       {
         variant: "soft",
         class:
-          "[--elevation-input-surface:none] [--elevation-input-overlay:none] [--elevation-input-disabled-overlay:none]",
-      },
-      {
-        variant: "soft",
-        state: "error",
-        class:
-          "[--elevation-input-overlay:inset_0px_0px_0px_var(--bh-border-width-default)_var(--bh-input-border,var(--bh-border-input))]",
+          "[--elevation-input-surface:0px_0px_0px_0px_var(--bh-input-focus-halo)] [--bh-input-rest-line:var(--bh-input-soft-line,transparent)]",
       },
       {
         variant: "soft",
@@ -190,7 +199,11 @@ const inputContent = cva(
 
 const inputControl = cva(
   [
-    "min-w-0 flex-1 border-0 bg-transparent p-0 text-start",
+    // Text that does not fit ends in "…" instead of being cut mid-letter (placeholder and resting value).
+    "min-w-0 flex-1 truncate border-0 bg-transparent p-0 text-start",
+    // type="search": hide the browser's own clear button and decoration so the field matches every other Input.
+    // Escape still clears the value natively.
+    "[&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-decoration]:appearance-none",
     "text-[length:var(--bh-text-body-sm-regular-font-size)]",
     "font-[var(--bh-text-body-sm-regular-font-weight)]",
     "leading-[var(--bh-text-body-sm-regular-line-height)]",
@@ -243,7 +256,8 @@ const inputSegment = cva(
       segmentKind: {
         addon: "px-[var(--bh-input-addon-padding-x)]",
         button: "px-[var(--bh-input-segment-padding-x)] text-[var(--bh-content-default)]",
-        dropdown: "px-[var(--bh-input-segment-padding-x)]",
+        // The chevron next to a dropdown label sits one content step lighter than it.
+        dropdown: "px-[var(--bh-input-segment-padding-x)] has-[>[data-slot=input-segment-label]]:not-disabled:[&>svg]:text-[var(--bh-content-muted)]",
       },
       side: {
         leading: "border-e border-[var(--bh-border-input)]",
@@ -301,6 +315,8 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
       surfaceClassName,
       buttonLabel,
       buttonProps,
+      clearable,
+      clearButtonLabel = "Clear",
       decreaseButtonProps,
       defaultValue,
       density,
@@ -323,6 +339,8 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
       leadingAddon,
       leadingIcon,
       message,
+      onChange,
+      onClear,
       optionalText,
       placeholder,
       quantityLabel,
@@ -382,6 +400,14 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
       shouldRenderLeadingIcon(kind) &&
       leadingIcon !== false &&
       (hasRenderableContent(leadingIcon) || showAtSign || Boolean(hasLeadingIcon))
+    const isControlled = value !== undefined
+    const [hasUncontrolledValue, setHasUncontrolledValue] = React.useState(
+      () => hasInputValue(inferredDefaultValue)
+    )
+    const hasValue = isControlled ? hasInputValue(value) : hasUncontrolledValue
+    const isClearable = clearable ?? type === "search"
+    const shouldShowClearButton =
+      isClearable && hasValue && !isDisabled && !readOnly && !isQuantity
     const shouldShowInformationIcon = shouldRenderInfoIcon(
       kind,
       trailingIcon !== false &&
@@ -414,6 +440,28 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
         const EventConstructor = input.ownerDocument.defaultView?.Event ?? Event
         input.dispatchEvent(new EventConstructor("input", { bubbles: true, composed: true }))
       }
+    }
+
+    function handleChange(event: React.ChangeEvent<HTMLInputElement>) {
+      if (!isControlled) setHasUncontrolledValue(event.currentTarget.value !== "")
+      onChange?.(event)
+    }
+
+    function clearInput() {
+      const input = inputRef.current
+      if (!input || input.disabled || input.readOnly) return
+      if (input.value !== "") {
+        // Set the value through the native setter and dispatch an input event, as typing would,
+        // so React onChange fires and a controlled value updates.
+        const view = input.ownerDocument.defaultView
+        const InputConstructor = view?.HTMLInputElement ?? HTMLInputElement
+        const EventConstructor = view?.Event ?? Event
+        Object.getOwnPropertyDescriptor(InputConstructor.prototype, "value")?.set?.call(input, "")
+        input.dispatchEvent(new EventConstructor("input", { bubbles: true, composed: true }))
+      }
+      if (!isControlled) setHasUncontrolledValue(false)
+      input.focus()
+      onClear?.()
     }
 
     function setInputRef(node: HTMLInputElement | null) {
@@ -535,7 +583,12 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
                   controlClassName
                 )}
                 {...props}
+                onChange={handleChange}
               />
+
+              {shouldShowClearButton ? (
+                <InputClearButton label={clearButtonLabel} onClear={clearInput} />
+              ) : null}
 
               {kind === "inline-add-on" &&
               hasRenderableContent(inlineTrailingAddon) ? (
@@ -650,7 +703,6 @@ function InputLabel({
             aria-hidden="true"
             className="size-[var(--bh-input-info-icon-size)]"
             focusable="false"
-            strokeWidth="var(--bh-icon-stroke-225)"
           />
         </span>
       ) : null}
@@ -717,11 +769,10 @@ function InputLeadingIcon({
       )}
     >
       {icon ?? (
-        <AtSignIcon
+        <AlternateEmailIcon
           aria-hidden="true"
           className="size-[var(--bh-input-icon-size)]"
           focusable="false"
-          strokeWidth="var(--bh-icon-stroke-225)"
         />
       )}
     </span>
@@ -742,7 +793,7 @@ function InputInfoIcon({
       aria-hidden="true"
       data-slot="input-info-icon"
       className={cn(
-        "flex size-[var(--bh-input-icon-size)] shrink-0 items-center justify-center text-[var(--bh-content-muted)]",
+        "flex size-[var(--bh-input-icon-size)] shrink-0 items-center justify-center text-[var(--bh-content-muted)] [&>svg:not([class*='size-'])]:size-[var(--bh-input-info-icon-size)]",
         invalid && "text-[var(--bh-content-danger-default)]",
         disabled && "text-[var(--bh-content-disabled)]"
       )}
@@ -752,11 +803,47 @@ function InputInfoIcon({
           aria-hidden="true"
           className="size-[var(--bh-input-info-icon-size)]"
           focusable="false"
-          strokeWidth="var(--bh-icon-stroke-225)"
         />
       )}
     </span>
   )
+}
+
+function InputClearButton({
+  label,
+  onClear,
+}: {
+  label: string
+  onClear: () => void
+}) {
+  return (
+    <button
+      aria-label={label}
+      data-slot="input-clear-button"
+      type="button"
+      className={cn(
+        "flex size-[var(--bh-input-icon-slot-size)] shrink-0 items-center justify-center rounded-[var(--bh-radius-full)]",
+        "text-[var(--bh-content-muted)] outline-none transition-[background-color,color,box-shadow]",
+        "hover:bg-[var(--bh-interactive-ghost-hover)] hover:text-[var(--bh-content-default)]",
+        "focus-visible:text-[var(--bh-content-default)] focus-visible:shadow-[var(--elevation-component-focus-ring-sm)]"
+      )}
+      // Keep focus in the field while pressing, so the focus ring does not flicker.
+      onMouseDown={(event) => event.preventDefault()}
+      onClick={onClear}
+    >
+      <CloseIcon
+        aria-hidden="true"
+        className="size-[var(--bh-space-3xl-16)]"
+        focusable="false"
+      />
+    </button>
+  )
+}
+
+function hasInputValue(value: unknown) {
+  if (value === undefined || value === null) return false
+  if (Array.isArray(value)) return value.length > 0
+  return String(value) !== ""
 }
 
 function InputInlineAddon({
@@ -978,33 +1065,30 @@ function formatStepperLabel(action: "Decrease" | "Increase", quantityLabel?: Rea
 
 function ChevronIcon() {
   return (
-    <ChevronDownIcon
+    <KeyboardArrowDownIcon
       aria-hidden="true"
       className="size-[var(--bh-input-chevron-size)]"
       focusable="false"
-      strokeWidth="var(--bh-icon-stroke-225)"
     />
   )
 }
 
 function MinusIcon() {
   return (
-    <LucideMinusIcon
+    <MaterialRemoveIcon
       aria-hidden="true"
       className="size-[var(--bh-input-stepper-icon-size)]"
       focusable="false"
-      strokeWidth="var(--bh-icon-stroke-225)"
     />
   )
 }
 
 function PlusIcon() {
   return (
-    <LucidePlusIcon
+    <MaterialAddIcon
       aria-hidden="true"
       className="size-[var(--bh-input-stepper-icon-size)]"
       focusable="false"
-      strokeWidth="var(--bh-icon-stroke-225)"
     />
   )
 }

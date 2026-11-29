@@ -12,9 +12,9 @@
     ]
   },
   "dependencies": {
+    "@nine-thirty-five/material-symbols-react": "^2.7.0",
     "@radix-ui/react-slot": "^1.2.3",
-    "class-variance-authority": "^0.7.1",
-    "lucide-react": "^1.17.0"
+    "class-variance-authority": "^0.7.1"
   },
   "parts": [
     "Tag",
@@ -100,8 +100,6 @@
     "--bh-content-on-neutral",
     "--bh-control-default",
     "--bh-control-md",
-    "--bh-icon-stroke-200",
-    "--bh-icon-stroke-225",
     "--bh-interactive-ghost-hover",
     "--bh-interactive-secondary-default",
     "--bh-interactive-secondary-disabled",

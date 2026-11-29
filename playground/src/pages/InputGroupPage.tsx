@@ -1,4 +1,8 @@
-import { CopyIcon, SearchIcon, SendIcon } from "lucide-react"
+import {
+  ContentCopy as ContentCopyIcon,
+  Search as SearchIcon,
+  Send as SendIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
 import {
@@ -247,7 +251,7 @@ const inputGroupAlternatives: DocAlternative[] = [
   {
     id: "icons",
     title: "With icon",
-    code: `import { SearchIcon } from "lucide-react"
+    code: `import { Search as SearchIcon } from "@nine-thirty-five/material-symbols-react/rounded"
 
 <InputGroup>
   <InputGroupAddon>
@@ -281,7 +285,10 @@ const inputGroupAlternatives: DocAlternative[] = [
   {
     id: "icon-button",
     title: "Icon button",
-    code: `import { CopyIcon, SendIcon } from "lucide-react"
+    code: `import {
+  ContentCopy as ContentCopyIcon,
+  Send as SendIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 <div className="grid gap-4">
   <InputGroup>
@@ -293,7 +300,7 @@ const inputGroupAlternatives: DocAlternative[] = [
   <InputGroup>
     <InputGroupInput aria-label="Invite link" defaultValue="banhaten.design/join/9f2a" readOnly />
     <InputGroupButton aria-label="Copy invite link" size="icon-md">
-      <CopyIcon aria-hidden="true" />
+      <ContentCopyIcon aria-hidden="true" />
     </InputGroupButton>
   </InputGroup>
 </div>`,
@@ -308,7 +315,7 @@ const inputGroupAlternatives: DocAlternative[] = [
         <InputGroup>
           <InputGroupInput aria-label="Invite link" defaultValue="banhaten.design/join/9f2a" readOnly />
           <InputGroupButton aria-label="Copy invite link" size="icon-md">
-            <CopyIcon aria-hidden="true" />
+            <ContentCopyIcon aria-hidden="true" />
           </InputGroupButton>
         </InputGroup>
       </div>
@@ -317,7 +324,7 @@ const inputGroupAlternatives: DocAlternative[] = [
   {
     id: "rtl",
     title: "Right to left",
-    code: `import { SearchIcon } from "lucide-react"
+    code: `import { Search as SearchIcon } from "@nine-thirty-five/material-symbols-react/rounded"
 
 <div dir="rtl" className="grid gap-4">
   <InputGroup dir="rtl">

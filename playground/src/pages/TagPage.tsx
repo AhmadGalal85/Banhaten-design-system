@@ -1,5 +1,5 @@
 import * as React from "react"
-import { PlusIcon } from "lucide-react"
+import { Add as AddIcon } from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { castPortrait } from "../lib/portraits"
 import { ComponentDocPage, type DocAlternative } from "./shared/component-doc-page"
@@ -46,7 +46,7 @@ const typesCode = `<div className="flex flex-wrap items-center gap-2">
   >
     Menna
   </Tag>
-  <Tag icon={<PlusIcon aria-hidden="true" />} type="icon">
+  <Tag icon={<AddIcon aria-hidden="true" />} type="icon">
     Add
   </Tag>
 </div>`
@@ -66,7 +66,7 @@ const closeButtonCode = `<div className="flex flex-wrap items-center gap-2">
   </Tag>
   <Tag
     closeLabel="Remove Add"
-    icon={<PlusIcon aria-hidden="true" />}
+    icon={<AddIcon aria-hidden="true" />}
     showCloseButton
     type="icon"
   >
@@ -124,7 +124,7 @@ const rtlCode = `<div dir="rtl" className="flex flex-wrap items-center gap-2">
   <Tag
     closeLabel="إزالة وسم"
     dir="rtl"
-    icon={<PlusIcon aria-hidden="true" />}
+    icon={<AddIcon aria-hidden="true" />}
     showCloseButton
     state="active"
     type="icon"
@@ -193,7 +193,7 @@ export function TagPage({
           <Tag
             avatar={tagPortrait}
             closeLabel="Remove tag"
-            icon={<PlusIcon aria-hidden="true" />}
+            icon={<AddIcon aria-hidden="true" />}
             showCloseButton={selection.close === "on"}
             size={selection.size as TagSize}
             state={selection.state as TagState}
@@ -248,7 +248,7 @@ const tagAlternatives: DocAlternative[] = [
         <Tag data-audit-tag avatar={tagPortrait} type="avatar">
           Menna
         </Tag>
-        <Tag data-audit-tag icon={<PlusIcon aria-hidden="true" />} type="icon">
+        <Tag data-audit-tag icon={<AddIcon aria-hidden="true" />} type="icon">
           Add
         </Tag>
       </div>
@@ -281,7 +281,7 @@ const tagAlternatives: DocAlternative[] = [
         <Tag
           data-audit-tag
           closeLabel="Remove Add"
-          icon={<PlusIcon aria-hidden="true" />}
+          icon={<AddIcon aria-hidden="true" />}
           showCloseButton
           type="icon"
         >
@@ -341,7 +341,7 @@ const tagAlternatives: DocAlternative[] = [
           data-audit-tag
           closeLabel={rtlCloseLabel}
           dir="rtl"
-          icon={<PlusIcon aria-hidden="true" />}
+          icon={<AddIcon aria-hidden="true" />}
           showCloseButton
           state="active"
           type="icon"

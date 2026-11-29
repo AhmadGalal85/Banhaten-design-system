@@ -2,12 +2,12 @@
 
 import * as React from "react"
 import {
-  CalendarDaysIcon,
-  ChevronDownIcon,
-  ChevronLeftIcon,
-  ChevronRightIcon,
-  ChevronUpIcon,
-} from "lucide-react"
+  CalendarMonth as CalendarMonthIcon,
+  ChevronLeft as ChevronLeftIcon,
+  ChevronRight as ChevronRightIcon,
+  KeyboardArrowDown as KeyboardArrowDownIcon,
+  KeyboardArrowUp as KeyboardArrowUpIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 import { cva } from "class-variance-authority"
 
 import { cn } from "@/lib/utils"
@@ -22,6 +22,7 @@ import {
   getCalendarDayState,
   getCalendarKeyboardTarget,
   getNextRange,
+  isSameDay,
   isSameMonth,
   normalizeRange,
   startOfMonth,
@@ -190,7 +191,7 @@ const calendarSurface = cva(
   [
     "relative bg-[var(--bh-bg-raised)]",
     "[--bh-date-surface-border:var(--bh-border-subtle)]",
-    "shadow-[var(--elevation-date-surface)] bh-shadow-behind [--bh-shadow-behind:var(--elevation-date-surface)]",
+    "shadow-[var(--elevation-date-surface-shadow)] bh-shadow-behind [--bh-shadow-behind:var(--elevation-date-surface-shadow)] bh-surface-ring [--bh-surface-ring:var(--elevation-date-surface-ring)]",
   ],
   {
     variants: {
@@ -215,12 +216,16 @@ const calendarSurface = cva(
 const pickerTrigger = cva(
   [
     "group/date-trigger relative flex w-[var(--bh-date-trigger-width)] max-w-full items-center rounded-[var(--bh-radius-lg-8)]",
-    "bg-[var(--bh-interactive-input-default)] text-start outline-none",
-    "[--bh-date-trigger-border:var(--bh-border-input)] [--bh-date-trigger-elevation:inset_0px_0px_0px_var(--bh-border-width-default)_var(--bh-date-trigger-border),var(--elevation-component-default)]",
+    "bg-[var(--bh-interactive-input-default)] text-start",
+    // The 1px line is an inset outline, not an inset box-shadow: browsers snap outlines to whole device pixels,
+    // so the line is one even pixel all round at 125–175% screen scaling. The shadow keeps the drop and the halo.
+    // Scoped to the trigger's own data attribute: PopoverTrigger asChild appends its outline-none unmerged.
+    "data-[date-picker-trigger]:outline-solid outline-[length:var(--bh-border-width-default)] outline-offset-[calc(var(--bh-border-width-default)*-1)] outline-[color:var(--bh-date-trigger-border)]",
+    "[--bh-date-trigger-border:var(--bh-border-input)] [--bh-date-trigger-elevation:var(--elevation-component-default)]",
     "text-[length:var(--bh-text-body-sm-regular-font-size)] font-[var(--bh-text-body-sm-regular-font-weight)] leading-[var(--bh-text-body-sm-regular-line-height)] tracking-[var(--bh-text-body-sm-regular-letter-spacing)]",
-    "text-[var(--bh-content-default)] shadow-[var(--bh-date-trigger-elevation)] transition-[background-color,box-shadow]",
-    "hover:bg-[var(--bh-bg-default-hover)] focus-visible:shadow-[var(--elevation-input-focus-ring)]",
-    "disabled:pointer-events-none disabled:bg-[var(--bh-interactive-input-disabled)] disabled:text-[var(--bh-content-disabled)] disabled:shadow-[inset_0px_0px_0px_var(--bh-border-width-default)_var(--bh-border-disabled)]",
+    "text-[var(--bh-content-default)] shadow-[var(--bh-date-trigger-elevation)] transition-[background-color,box-shadow,outline-color]",
+    "hover:bg-[var(--bh-bg-default-hover)] focus-visible:outline-[color:var(--bh-border-focus)] focus-visible:shadow-[var(--elevation-component-focus-ring)]",
+    "disabled:pointer-events-none disabled:bg-[var(--bh-interactive-input-disabled)] disabled:text-[var(--bh-content-disabled)] disabled:shadow-none disabled:outline-[color:var(--bh-border-disabled)]",
   ],
   {
     variants: {
@@ -249,7 +254,7 @@ const monthButton = cva(
 const calendarTitleButton = cva(
   [
     "flex h-[var(--bh-date-title-height)] min-w-0 flex-1 items-center justify-center gap-[var(--bh-space-xs-4)] rounded-[var(--bh-radius-lg-8)]",
-    "px-[var(--bh-space-md-8)] text-center outline-none transition-[background-color,box-shadow]",
+    "px-[var(--bh-space-sm-6)] text-center transition-[background-color,box-shadow]",
     "text-[length:var(--bh-text-body-sm-medium-font-size)] font-[var(--bh-text-body-sm-medium-font-weight)] leading-[var(--bh-text-body-sm-medium-line-height)] tracking-[var(--bh-text-body-sm-medium-letter-spacing)] text-[var(--bh-content-default)]",
     "hover:bg-[var(--bh-interactive-ghost-hover)] focus-visible:shadow-[var(--elevation-button-focus)]",
   ],
@@ -257,8 +262,8 @@ const calendarTitleButton = cva(
     variants: {
       framed: {
         true:
-          "shadow-[inset_0px_0px_0px_var(--bh-border-width-default)_var(--bh-border-subtle)]",
-        false: "",
+          "outline-solid outline-[length:var(--bh-border-width-default)] outline-offset-[calc(var(--bh-border-width-default)*-1)] outline-[color:var(--bh-border-subtle)]",
+        false: "outline-none",
       },
       active: {
         true: "bg-[var(--bh-interactive-ghost-hover)]",
@@ -276,7 +281,7 @@ const dayCellButton = cva(
   [
     "relative flex h-[var(--bh-date-day-cell-height)] min-w-0 flex-1 items-center justify-center text-center outline-none",
     "text-[length:var(--bh-text-body-sm-regular-font-size)] font-[var(--bh-text-body-sm-regular-font-weight)] leading-[var(--bh-text-body-sm-regular-line-height)] tracking-[var(--bh-text-body-sm-regular-letter-spacing)]",
-    "transition-[background-color,color,box-shadow] focus-visible:z-[var(--bh-z-raised)] focus-visible:shadow-[var(--elevation-component-focus-stroke)]",
+    "transition-[background-color,color,box-shadow] focus-visible:z-[var(--bh-z-raised)] focus-visible:outline-solid focus-visible:outline-[length:var(--bh-border-width-default)] focus-visible:outline-offset-[calc(var(--bh-border-width-default)*-1)] focus-visible:outline-[color:var(--bh-border-focus)] focus-visible:shadow-[var(--elevation-component-focus-ring)]",
   ],
   {
     variants: {
@@ -618,7 +623,7 @@ function DatePicker({
       className={cn("relative w-[var(--bh-date-picker-width)] max-w-full", className)}
       {...props}
     >
-      <PopoverTrigger asChild className="focus-visible:shadow-[var(--elevation-input-focus-ring)]">
+      <PopoverTrigger asChild className="focus-visible:shadow-[var(--elevation-component-focus-ring)]">
         <DatePickerTrigger
           {...triggerProps}
           appearance={appearance}
@@ -735,7 +740,7 @@ function DateRangePicker({
       className={cn("relative w-[var(--bh-date-picker-width)] max-w-full", className)}
       {...props}
     >
-      <PopoverTrigger asChild className="focus-visible:shadow-[var(--elevation-input-focus-ring)]">
+      <PopoverTrigger asChild className="focus-visible:shadow-[var(--elevation-component-focus-ring)]">
         <DatePickerTrigger
           {...triggerProps}
           disabled={disabled ?? triggerProps?.disabled}
@@ -835,7 +840,7 @@ function DatePickerTrigger({
       >
         {iconless ? null : (
           <span aria-hidden="true" data-slot="date-picker-trigger-icon" className={triggerIconSlot}>
-            {icon ?? <CalendarDaysIcon strokeWidth="var(--bh-icon-stroke-180)" />}
+            {icon ?? <CalendarMonthIcon />}
           </span>
         )}
         <span
@@ -852,7 +857,7 @@ function DatePickerTrigger({
       </span>
       {selectLike ? (
         <span aria-hidden="true" data-slot="date-picker-trigger-chevron" className={triggerIconSlot}>
-          {icon ?? <ChevronDownIcon strokeWidth="var(--bh-icon-stroke-180)" />}
+          {icon ?? <KeyboardArrowDownIcon />}
         </span>
       ) : null}
     </button>
@@ -944,7 +949,9 @@ function CalendarMonth({
     >
       <div
         data-slot="calendar-header"
-        className="flex w-full items-center gap-[var(--bh-space-md-8)]"
+        // A 4px gap and 6px title inset leave room for the longest month
+        // ("September 2026") in a monospace font inside the 240px calendar.
+        className="flex w-full items-center gap-[var(--bh-space-xs-4)]"
       >
         <button
           aria-label={previousLabel}
@@ -976,9 +983,9 @@ function CalendarMonth({
           >
             <span className="min-w-0 truncate">{monthTitle}</span>
             {view === "month-year" ? (
-              <ChevronUpIcon aria-hidden="true" className="size-[var(--bh-date-title-chevron-size)]" />
+              <KeyboardArrowUpIcon aria-hidden="true" className="size-[var(--bh-date-title-chevron-size)]" />
             ) : (
-              <ChevronDownIcon aria-hidden="true" className="size-[var(--bh-date-title-chevron-size)]" />
+              <KeyboardArrowDownIcon aria-hidden="true" className="size-[var(--bh-date-title-chevron-size)]" />
             )}
           </button>
         ) : (
@@ -1118,6 +1125,13 @@ function CalendarDayCell({
     selectedDate,
     today,
   })
+  // Once a range spans more than one day, each end keeps its rounding only on
+  // the outer side so it joins the fill instead of leaving notches beside it.
+  const rangeSpansDays = Boolean(
+    rangeEndpoint && range?.from && range.to && !isSameDay(range.from, range.to)
+  )
+  const joinsFillAfter = rangeSpansDays && Boolean(range?.from && isSameDay(range.from, cell.date))
+  const joinsFillBefore = rangeSpansDays && Boolean(range?.to && isSameDay(range.to, cell.date))
 
   function handleKeyDown(event: React.KeyboardEvent<HTMLButtonElement>) {
     const direction =
@@ -1147,6 +1161,9 @@ function CalendarDayCell({
       type="button"
       className={cn(
         dayCellButton({ state }),
+        joinsFillAfter && "rounded-s-[var(--bh-control-default)] rounded-e-none",
+        joinsFillBefore && "rounded-e-[var(--bh-control-default)] rounded-s-none",
+        outside && inRange && "text-[var(--bh-content-disabled)]",
         inRange && cell.weekday === 0 && "rounded-s-[var(--bh-control-default)]",
         inRange && cell.weekday === 6 && "rounded-e-[var(--bh-control-default)]"
       )}
@@ -1186,7 +1203,7 @@ function CalendarTime({
       </span>
       <span
         data-slot="calendar-time-value"
-        className="flex min-h-[var(--bh-date-time-input-min-height)] min-w-0 flex-1 items-center gap-[var(--bh-space-xs-4)] rounded-[var(--bh-radius-lg-8)] bg-[var(--bh-interactive-input-default)] px-[var(--bh-space-md-8)] py-[var(--bh-space-sm-6)] shadow-[var(--elevation-date-time-input)]"
+        className="flex min-h-[var(--bh-date-time-input-min-height)] min-w-0 flex-1 items-center gap-[var(--bh-space-xs-4)] rounded-[var(--bh-radius-lg-8)] bg-[var(--bh-interactive-input-default)] px-[var(--bh-space-md-8)] py-[var(--bh-space-sm-6)] outline-solid outline-[length:var(--bh-border-width-default)] outline-offset-[calc(var(--bh-border-width-default)*-1)] outline-[color:var(--bh-border-input)]"
       >
         <CalendarTimeSegment active>{resolved.hours}</CalendarTimeSegment>
         <span className="text-[var(--bh-content-subtle)]">:</span>
@@ -1231,7 +1248,7 @@ function MonthYearList({
   return (
     <div
       data-slot="calendar-month-year-list"
-      className="absolute bottom-[var(--bh-space-md-8)] left-1/2 top-[var(--bh-date-month-year-list-top)] flex w-[var(--bh-date-month-year-list-width)] -translate-x-1/2 flex-col justify-center overflow-hidden rounded-[var(--bh-radius-md-6)] bg-[var(--bh-bg-default)] p-[var(--bh-space-md-8)] shadow-[var(--elevation-date-month-year-list)] rtl:translate-x-1/2"
+      className="absolute bottom-[var(--bh-space-md-8)] left-1/2 top-[var(--bh-date-month-year-list-top)] flex w-[var(--bh-date-month-year-list-width)] -translate-x-1/2 flex-col justify-center overflow-hidden rounded-[var(--bh-radius-md-6)] bg-[var(--bh-bg-default)] p-[var(--bh-space-md-8)] outline-solid outline-[length:var(--bh-border-width-default)] outline-offset-[calc(var(--bh-border-width-default)*-1)] outline-[color:var(--bh-border-subtle)] rtl:translate-x-1/2"
     >
       {items.map((item, index) => (
         <button

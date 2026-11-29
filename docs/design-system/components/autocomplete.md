@@ -68,7 +68,7 @@ Generated from the test suite by `npm run a11y:status`. A check reads Tested onl
 | --- | --- | --- |
 | Automated scan | Passes in CI | axe-core scans the component's playground page on every run in `playground/e2e/component-quality.spec.ts`. |
 | Keyboard | Tested, 2 tests | `playground/src/test/listbox-navigation.test.tsx` (2) |
-| Roles, names and states | Tested, 4 tests | `playground/e2e/autocomplete-menu.spec.ts` (1), `playground/src/test/component-smoke.test.tsx` (1), `playground/src/test/listbox-navigation.test.tsx` (2) |
+| Roles, names and states | Tested, 5 tests | `playground/e2e/autocomplete-menu.spec.ts` (2), `playground/src/test/component-smoke.test.tsx` (1), `playground/src/test/listbox-navigation.test.tsx` (2) |
 | Right to left | Passes in CI | `playground/e2e/component-quality.spec.ts` renders the page right to left at 324px and checks the direction and overflow. |
 | Screen reader | Not tested | No manual pass with NVDA, JAWS or VoiceOver is recorded yet. |
 <!-- accessibility-status:end -->
@@ -135,6 +135,6 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 | `modes` | `single`, `multiple` |
 | `sizes` | `sm`, `md` |
 | `states` | `default`, `filled`, `error`, `disabled` |
-| `tokens` | `--bh-autocomplete-menu-max-height`, `--bh-content-subtle`, `--bh-icon-stroke-225`, `--bh-input-icon-size`, `--bh-input-width`, `--bh-select-item-hover-bg`, `--bh-select-item-padding-x`, `--bh-select-menu-width`, `--bh-select-width`, `--bh-shadow-behind`, `--bh-space-18xl-320`, `--bh-space-md-8`, `--bh-space-xs-4`, `--bh-text-body-sm-regular-font-size`, `--bh-text-body-sm-regular-font-weight`, `--bh-text-body-sm-regular-letter-spacing`, `--bh-text-body-sm-regular-line-height` |
+| `tokens` | `--bh-autocomplete-menu-max-height`, `--bh-content-subtle`, `--bh-input-icon-size`, `--bh-input-width`, `--bh-select-item-hover-bg`, `--bh-select-item-padding-x`, `--bh-select-menu-width`, `--bh-select-width`, `--bh-shadow-behind`, `--bh-space-18xl-320`, `--bh-space-md-8`, `--bh-space-xs-4`, `--bh-text-body-sm-regular-font-size`, `--bh-text-body-sm-regular-font-weight`, `--bh-text-body-sm-regular-letter-spacing`, `--bh-text-body-sm-regular-line-height` |
 | `variants` | `default`, `soft` |
 <!-- registry-contract:end -->

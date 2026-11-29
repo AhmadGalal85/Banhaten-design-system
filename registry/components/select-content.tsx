@@ -1,14 +1,14 @@
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import {
-  AlertCircleIcon,
-  ChartNoAxesCombinedIcon,
-  CheckIcon,
-  ChevronDownIcon,
-  InfoIcon,
-  PlusIcon,
-  UserIcon,
-} from "lucide-react"
+  Add as AddIcon,
+  Check as CheckIcon,
+  Error as ErrorIcon,
+  Info as InfoIcon,
+  KeyboardArrowDown as KeyboardArrowDownIcon,
+  Monitoring as MonitoringIcon,
+  Person as PersonIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { cn } from "@/lib/utils"
 
@@ -100,11 +100,10 @@ function SelectItemCompanyLogo({
       )}
       {...props}
     >
-      <ChartNoAxesCombinedIcon
+      <MonitoringIcon
         aria-hidden="true"
         className="size-[var(--bh-select-company-icon-size)]"
         focusable="false"
-        strokeWidth="var(--bh-icon-stroke-220)"
       />
     </span>
   )
@@ -177,11 +176,10 @@ function SelectIcon({
     "aria-hidden": true,
     className: iconClassName,
     focusable: false,
-    strokeWidth: "var(--bh-icon-stroke-200)",
   } as const
 
   if (name === "user") {
-    return <UserIcon {...iconProps} />
+    return <PersonIcon {...iconProps} />
   }
 
   if (name === "info") {
@@ -189,15 +187,15 @@ function SelectIcon({
   }
 
   if (name === "error") {
-    return <AlertCircleIcon {...iconProps} />
+    return <ErrorIcon {...iconProps} />
   }
 
   if (name === "chevron-down") {
-    return <ChevronDownIcon {...iconProps} />
+    return <KeyboardArrowDownIcon {...iconProps} />
   }
 
   if (name === "plus") {
-    return <PlusIcon {...iconProps} />
+    return <AddIcon {...iconProps} />
   }
 
   if (name === "check-fill" || name === "check-line") {

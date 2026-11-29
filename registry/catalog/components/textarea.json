@@ -12,8 +12,8 @@
     ]
   },
   "dependencies": {
-    "class-variance-authority": "^0.7.1",
-    "lucide-react": "^1.17.0"
+    "@nine-thirty-five/material-symbols-react": "^2.7.0",
+    "class-variance-authority": "^0.7.1"
   },
   "parts": [
     "Textarea"
@@ -75,8 +75,6 @@
     "--bh-content-subtle",
     "--bh-control-md",
     "--bh-font-weight-semibold",
-    "--bh-icon-stroke-225",
-    "--bh-icon-stroke-250",
     "--bh-interactive-input-default",
     "--bh-interactive-input-disabled",
     "--bh-interactive-secondary-default",
@@ -104,11 +102,15 @@
     "--bh-textarea-border",
     "--bh-textarea-close-button-size",
     "--bh-textarea-close-icon-size",
+    "--bh-textarea-disabled-line",
+    "--bh-textarea-focus-halo",
+    "--bh-textarea-focus-line",
     "--bh-textarea-focus-ring-width",
     "--bh-textarea-gap",
     "--bh-textarea-helper-icon-size",
     "--bh-textarea-icon-size",
     "--bh-textarea-inline-gap",
+    "--bh-textarea-line",
     "--bh-textarea-min-height",
     "--bh-textarea-padding",
     "--bh-textarea-radius",

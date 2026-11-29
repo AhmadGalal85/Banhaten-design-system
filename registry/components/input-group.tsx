@@ -10,12 +10,15 @@ import { cn } from "@/lib/utils"
 const inputGroupVariants = cva(
   [
     "group/input-group relative flex w-[var(--bh-input-width)] max-w-full items-stretch overflow-hidden rounded-[var(--bh-input-radius)]",
-    "[--bh-input-border:var(--bh-border-input)] [--elevation-input:inset_0px_0px_0px_var(--bh-border-width-default)_var(--bh-input-border,var(--bh-border-input)),var(--elevation-component-default)]",
+    "[--bh-input-border:var(--bh-border-input)] [--elevation-input:var(--elevation-component-default)]",
     "bg-[var(--bh-interactive-input-default)] shadow-[var(--elevation-input)] transition-[background-color,box-shadow]",
-    "focus-within:shadow-[var(--elevation-input-focus-ring)] data-[disabled=true]:bg-[var(--bh-interactive-input-disabled)] data-[disabled=true]:shadow-[inset_0px_0px_0px_var(--bh-border-width-default)_var(--bh-border-disabled)]",
-    // The focus line is drawn again on a layer above the addons, so a filled addon or button cannot hide it.
+    "focus-within:shadow-[var(--elevation-component-focus-ring)] data-[disabled=true]:bg-[var(--bh-interactive-input-disabled)] data-[disabled=true]:shadow-none data-[disabled=true]:[--bh-input-border:var(--bh-border-disabled)]",
+    // The 1px line is a real border on a layer above the addons, so a filled addon or button cannot hide it.
+    // A border, not an inset box-shadow: browsers snap borders to whole device pixels, so the line is one
+    // even pixel all round at 125–175% screen scaling. Soft sets --bh-input-group-line (transparent unless Error).
     "after:pointer-events-none after:absolute after:inset-0 after:z-[var(--bh-z-raised)] after:rounded-[inherit] after:content-['']",
-    "[--bh-input-focus-line:var(--bh-border-focus)] focus-within:after:[box-shadow:inset_0px_0px_0px_var(--bh-border-width-default)_var(--bh-input-focus-line)]",
+    "after:border-[length:var(--bh-border-width-default)] after:border-solid after:border-[color:var(--bh-input-group-line,var(--bh-input-border))] after:transition-[border-color]",
+    "[--bh-input-focus-line:var(--bh-border-focus)] focus-within:after:border-[color:var(--bh-input-focus-line)]",
   ],
   {
     variants: {
@@ -26,22 +29,15 @@ const inputGroupVariants = cva(
       state: {
         default: "",
         error:
-          "[--bh-input-border:var(--bh-border-danger-strong)] [--bh-input-focus-line:var(--bh-input-border)] focus-within:shadow-[var(--elevation-input)]",
+          "[--bh-input-border:var(--bh-border-danger-strong)] [--bh-input-focus-line:var(--bh-input-border)] [--bh-input-soft-line:var(--bh-border-danger-strong)] focus-within:shadow-[var(--elevation-input)]",
       },
       variant: {
         default: "",
-        // Library Soft style: fill only; Error adds the 1px danger stroke through the compound below.
-        soft: "bg-[var(--bh-interactive-input-soft)] [--elevation-input:none]",
+        // Library Soft style: fill only; Error adds the 1px danger line back through --bh-input-soft-line.
+        soft: "bg-[var(--bh-interactive-input-soft)] [--elevation-input:none] [--bh-input-group-line:var(--bh-input-soft-line,transparent)]",
       },
     },
-    compoundVariants: [
-      {
-        variant: "soft",
-        state: "error",
-        class:
-          "[--elevation-input:inset_0px_0px_0px_var(--bh-border-width-default)_var(--bh-input-border,var(--bh-border-input))]",
-      },
-    ],
+    compoundVariants: [],
     defaultVariants: {
       size: "md",
       state: "default",

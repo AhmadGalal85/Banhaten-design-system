@@ -96,7 +96,10 @@ export function getCalendarDayState({
         (isSameDay(range.from, date) ||
           (range.to && isSameDay(range.to, date)))
     )
-  const state: CalendarDayStateName = selected
+  // A day from the next or previous month only echoes the range: it keeps the
+  // fill but never the solid endpoint, so the range reads once, in its own month.
+  const showsAsSelected = selected && !(mode === "range" && outside && inRange)
+  const state: CalendarDayStateName = showsAsSelected
     ? "selected"
     : inRange
       ? "range"

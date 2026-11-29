@@ -32,12 +32,17 @@ const selectRoot = cva(
 const selectTrigger = cva(
   [
     "group/select-trigger relative flex w-full items-center gap-[var(--bh-select-trigger-gap)] rounded-[var(--bh-select-trigger-radius)]",
-    "select-none px-[var(--bh-select-trigger-padding-x)] text-start outline-none",
-    "transition-[background-color,box-shadow]",
-    "[--bh-select-trigger-border-current:var(--bh-select-trigger-border)] [--elevation-select-trigger:inset_0px_0px_0px_var(--bh-border-width-default)_var(--bh-select-trigger-border-current,var(--bh-select-trigger-border)),var(--elevation-component-default)]",
-    "focus-visible:[--bh-select-trigger-border-current:var(--bh-select-trigger-border-focus)] focus-visible:shadow-[var(--elevation-select-focus-ring)]",
-    "aria-invalid:[--bh-select-trigger-border-current:var(--bh-select-trigger-border-error)]",
-    "disabled:pointer-events-none disabled:bg-[var(--bh-select-trigger-bg-disabled)] disabled:shadow-[inset_0px_0px_0px_var(--bh-border-width-default)_var(--bh-select-trigger-border-disabled)]",
+    "select-none px-[var(--bh-select-trigger-padding-x)] text-start",
+    "transition-[background-color,box-shadow,outline-color]",
+    // The 1px line is an inset outline, not an inset box-shadow: browsers snap outlines to whole device pixels,
+    // so the line is one even pixel all round at 125–175% screen scaling. The shadow keeps the drop and the halo.
+    // Line colour: --bh-select-trigger-line (set only by Soft), else the current border colour.
+    // Focus: --bh-select-trigger-focus-line (set only by Error), else the current border colour.
+    "outline-solid outline-[length:var(--bh-border-width-default)] outline-offset-[calc(var(--bh-border-width-default)*-1)] outline-[color:var(--bh-select-trigger-line,var(--bh-select-trigger-border-current))]",
+    "[--bh-select-trigger-border-current:var(--bh-select-trigger-border)] [--elevation-select-trigger:var(--elevation-component-default)]",
+    "focus-visible:[--bh-select-trigger-border-current:var(--bh-select-trigger-border-focus)] focus-visible:outline-[color:var(--bh-select-trigger-focus-line,var(--bh-select-trigger-border-current))] focus-visible:shadow-[var(--elevation-component-focus-ring)]",
+    "aria-invalid:[--bh-select-trigger-border-current:var(--bh-select-trigger-border-error)] aria-invalid:[--bh-select-trigger-soft-line:var(--bh-select-trigger-border-error)]",
+    "disabled:pointer-events-none disabled:bg-[var(--bh-select-trigger-bg-disabled)] disabled:shadow-none disabled:[--bh-select-trigger-border-current:var(--bh-select-trigger-border-disabled)]",
     "[&_svg]:pointer-events-none [&_svg]:shrink-0",
   ],
   {
@@ -52,26 +57,21 @@ const selectTrigger = cva(
       variant: {
         default:
           "bg-[var(--bh-select-trigger-bg)] shadow-[var(--elevation-select-trigger)]",
-        // Library Soft style: fill only. The stroke comes back for Error through the compound below.
+        // Library Soft style: fill only. The line comes back for Error through --bh-select-trigger-soft-line;
+        // focus still draws the focus line.
         soft:
-          "bg-[var(--bh-select-trigger-bg-soft)] [--elevation-select-trigger:none] shadow-[var(--elevation-select-trigger)]",
+          "bg-[var(--bh-select-trigger-bg-soft)] [--elevation-select-trigger:none] [--bh-select-trigger-line:var(--bh-select-trigger-soft-line,transparent)] shadow-[var(--elevation-select-trigger)]",
       },
       state: {
         default: "",
         filled: "",
         error:
-          "[--bh-select-trigger-border-current:var(--bh-select-trigger-border-error)] shadow-[var(--elevation-select-trigger)] focus-visible:shadow-[var(--elevation-select-danger-focus-ring)]",
+          "[--bh-select-trigger-border-current:var(--bh-select-trigger-border-error)] [--bh-select-trigger-soft-line:var(--bh-select-trigger-border-error)] [--bh-select-trigger-focus-line:var(--bh-border-focus-danger)] shadow-[var(--elevation-select-trigger)] focus-visible:shadow-[var(--elevation-component-danger-focus-ring)]",
         disabled:
-          "pointer-events-none bg-[var(--bh-select-trigger-bg-disabled)] shadow-[inset_0px_0px_0px_var(--bh-border-width-default)_var(--bh-select-trigger-border-disabled)]",
+          "pointer-events-none bg-[var(--bh-select-trigger-bg-disabled)] shadow-none [--bh-select-trigger-border-current:var(--bh-select-trigger-border-disabled)]",
       },
     },
     compoundVariants: [
-      {
-        variant: "soft",
-        state: "error",
-        class:
-          "[--elevation-select-trigger:inset_0px_0px_0px_var(--bh-border-width-default)_var(--bh-select-trigger-border-current,var(--bh-select-trigger-border))]",
-      },
       {
         variant: "soft",
         state: "disabled",
@@ -883,7 +883,10 @@ const SelectMultiTrigger = React.forwardRef<HTMLDivElement, SelectMultiTriggerPr
               data-slot="select-leading-icon"
               className={cn(
                 selectTriggerIconSlot,
-                "text-[var(--bh-select-leading-icon-color)]"
+                // One content step lighter than the text beside it: muted next to the subtle placeholder.
+                hasValue
+                  ? "text-[var(--bh-select-leading-icon-color)]"
+                  : "text-[var(--bh-content-muted)]"
               )}
             >
               {leadingIcon}
@@ -1078,7 +1081,7 @@ function RadixSelectMenuContent({
           // In the popper wrapper's flow (not absolute), so the wrapper takes the
           // menu's size: Radix can flip it, and bh-shadow-behind can draw the
           // shadow on the wrapper's box.
-          "z-[var(--bh-z-popover)] shadow-[var(--elevation-select-menu)] bh-shadow-behind [--bh-shadow-behind:var(--elevation-select-menu)]",
+          "z-[var(--bh-z-popover)] shadow-[var(--elevation-select-menu-shadow)] bh-shadow-behind [--bh-shadow-behind:var(--elevation-select-menu-shadow)] bh-surface-ring [--bh-surface-ring:var(--elevation-select-menu-ring)]",
           className
         )}
       >
@@ -1289,7 +1292,13 @@ const SelectTrigger = React.forwardRef<HTMLButtonElement, SelectTriggerProps>(
           {hasRenderableContent(leadingIcon) ? (
             <span
               data-slot="select-leading-icon"
-              className="flex size-[var(--bh-select-icon-slot-size)] shrink-0 items-center justify-center text-[var(--bh-select-leading-icon-color)] group-disabled/select-trigger:text-[var(--bh-content-disabled)] [&_svg:not([class*='size-'])]:size-[var(--bh-select-icon-size)]"
+              className={cn(
+                "flex size-[var(--bh-select-icon-slot-size)] shrink-0 items-center justify-center group-disabled/select-trigger:text-[var(--bh-content-disabled)] [&_svg:not([class*='size-'])]:size-[var(--bh-select-icon-size)]",
+                // One content step lighter than the text beside it: muted next to the subtle placeholder.
+                hasValue || visualState === "filled"
+                  ? "text-[var(--bh-select-leading-icon-color)]"
+                  : "text-[var(--bh-content-muted)]"
+              )}
             >
               {leadingIcon}
             </span>
@@ -1399,7 +1408,7 @@ const SelectMenu = React.forwardRef<HTMLDivElement, SelectMenuProps>(function Se
       onKeyDown={handleKeyDown}
       ref={ref}
       role={role || "listbox"}
-      className={cn(selectMenu(), "shadow-[var(--elevation-select-menu)] bh-shadow-behind [--bh-shadow-behind:var(--elevation-select-menu)]", className)}
+      className={cn(selectMenu(), "shadow-[var(--elevation-select-menu-shadow)] bh-shadow-behind [--bh-shadow-behind:var(--elevation-select-menu-shadow)] bh-surface-ring [--bh-surface-ring:var(--elevation-select-menu-ring)]", className)}
       {...props}
     >
       <div
@@ -1647,12 +1656,14 @@ function SelectCheckboxIndicator({
       <span
         data-slot="select-checkbox-control"
         className={cn(
-          "pointer-events-none absolute left-1/2 top-1/2 size-[var(--bh-select-checkbox-size)] -translate-x-1/2 -translate-y-1/2 rounded-[var(--bh-select-checkbox-radius)] shadow-[var(--elevation-select-checkbox)] [--bh-select-checkbox-border:var(--bh-border-input)] [--elevation-select-checkbox:inset_0px_0px_0px_var(--bh-border-width-default)_var(--bh-select-checkbox-border,var(--bh-border-input)),var(--elevation-component-default)]",
+          // 1px line as an inset outline (snapped to whole device pixels), not an inset box-shadow.
+          "pointer-events-none absolute left-1/2 top-1/2 size-[var(--bh-select-checkbox-size)] -translate-x-1/2 -translate-y-1/2 rounded-[var(--bh-select-checkbox-radius)] shadow-[var(--elevation-select-checkbox)] [--elevation-select-checkbox:var(--elevation-component-default)]",
+          "outline-solid outline-[length:var(--bh-border-width-default)] outline-offset-[calc(var(--bh-border-width-default)*-1)]",
           checked
-            ? "bg-[var(--bh-interactive-checkbox-default)] [--bh-select-checkbox-border:transparent]"
-            : "bg-[var(--bh-bg-default)]",
+            ? "bg-[var(--bh-interactive-checkbox-default)] outline-transparent"
+            : "bg-[var(--bh-bg-default)] outline-[color:var(--bh-border-input)]",
           disabled &&
-            "bg-[var(--bh-bg-disabled)] shadow-[inset_0px_0px_0px_var(--bh-border-width-default)_var(--bh-border-disabled)]"
+            "bg-[var(--bh-bg-disabled)] shadow-none outline-[color:var(--bh-border-disabled)]"
         )}
       />
       {checked ? (
