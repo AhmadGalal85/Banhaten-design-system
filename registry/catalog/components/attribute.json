@@ -22,7 +22,7 @@
     "AttributeList.density": {
       "type": "\"compact\" | \"default\" | \"comfortable\"",
       "default": "default",
-      "description": "compact and default set the row padding (8px; default 12px below sm, 16px from sm up). Values are body-sm regular. comfortable is the app-shell detail row: no row padding, rows 16px apart, a 14/20 label in a 176px column and 16px before the value."
+      "description": "default is option A: 36px rows (2px of row padding around 32px cells) 4px apart, a 128px label column and 16px before the value. compact is the same row with no space between rows. Values are body-sm regular. comfortable is the app-shell detail row: no row padding, rows 16px apart, a 14/20 label in a 176px column and 16px before the value."
     },
     "AttributeList.layout": {
       "type": "\"inline\" | \"end\" | \"stacked\" | \"two-column\"",
@@ -35,6 +35,18 @@
       "default": "end in the end layout, start otherwise",
       "description": "Where the value sits in its row. end uses logical alignment, so it is the left edge in RTL.",
       "since": "0.12.0"
+    },
+    "AttributeHeader.action": {
+      "type": "ReactNode",
+      "default": "none",
+      "description": "One action at the end of the header row, beside the title and description, such as an outline Button size=\"sm\".",
+      "since": "unreleased"
+    },
+    "AttributeItem.emptyLabel": {
+      "type": "string",
+      "default": "Not set",
+      "description": "An empty value shows an em dash in content/muted; this is what screen readers hear instead.",
+      "since": "unreleased"
     }
   },
   "parts": [
@@ -107,6 +119,7 @@
     "--bh-bg-neutral-soft",
     "--bh-border-subtle",
     "--bh-content-default",
+    "--bh-content-muted",
     "--bh-content-subtle",
     "--bh-icon-size-default",
     "--bh-icon-slot-size-default",
@@ -122,18 +135,15 @@
     "--bh-space-sm-6",
     "--bh-space-xl-12",
     "--bh-space-xs-4",
-    "--bh-text-body-md-regular-font-size",
-    "--bh-text-body-md-regular-font-weight",
-    "--bh-text-body-md-regular-letter-spacing",
-    "--bh-text-body-md-regular-line-height",
+    "--bh-space-xxs-2",
     "--bh-text-body-sm-medium-font-weight",
     "--bh-text-body-sm-regular-font-size",
     "--bh-text-body-sm-regular-font-weight",
     "--bh-text-body-sm-regular-letter-spacing",
     "--bh-text-body-sm-regular-line-height",
-    "--bh-text-heading-sm-medium-font-size",
-    "--bh-text-heading-sm-medium-font-weight",
-    "--bh-text-heading-sm-medium-letter-spacing",
-    "--bh-text-heading-sm-medium-line-height"
+    "--bh-text-heading-xs-semibold-font-size",
+    "--bh-text-heading-xs-semibold-font-weight",
+    "--bh-text-heading-xs-semibold-letter-spacing",
+    "--bh-text-heading-xs-semibold-line-height"
   ]
 }

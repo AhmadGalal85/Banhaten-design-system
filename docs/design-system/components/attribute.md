@@ -6,9 +6,9 @@
 > **Figma:** [library page](https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=255-121750), main components [Attribute Card](https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=255-123238), [Attributes Item base 1.2](https://www.figma.com/design/LVAWtr5A5oEcAvsBmk6vdt/Banhaten-Design-system-3.0?node-id=256-4926).
 <!-- component-status:end -->
 
-Attribute is a semantic description-list component for key-value information. It supports card headers, inline rows, right-aligned values, stacked mobile rows, two-column summaries, row dividers, bordered row groups, compact density, and RTL direction.
+Attribute is a semantic description-list component for key-value information. It supports card headers with an action, inline rows, right-aligned values, stacked mobile rows, two-column summaries, row dividers, bordered row groups, compact density, empty values, and RTL direction.
 
-The implementation follows the Figma component at `Design system 3.0 Copy / Attribute Card` (`255:123238`) and uses only existing Banhaten tokens.
+The default look is option A from the Figma Attributes Test page (`7689:12721`): a plain list of 36px rows, 4px apart, with a 128px label column and no dividers. The Figma component is `Attribute Card` (`255:123238`), and the implementation uses only Banhaten tokens.
 
 <!-- usage-guidance:start -->
 ## When to use
@@ -35,6 +35,7 @@ Use `AttributeCard` for the surface, `AttributeHeader` for optional title and de
   <AttributeHeader
     title="Shipment NS-2048"
     description="From Cairo to Banha"
+    action={<Button size="sm" variant="outline">Edit</Button>}
   />
   <AttributeList>
     <AttributeItem label="Item">Mango crate</AttributeItem>
@@ -53,12 +54,18 @@ Use `AttributeCard` for the surface, `AttributeHeader` for optional title and de
 | `AttributeList density` | `compact`, `default`, `comfortable` |
 | `AttributeList dividers` | `boolean` |
 | `AttributeList bordered` | `boolean` |
-| `AttributeList labelWidth` | CSS length, default `220px` (`176px` at comfortable density) |
+| `AttributeList labelWidth` | CSS length, default `128px` (`176px` at comfortable density) |
+| `AttributeHeader action` | `ReactNode`, one control at the end of the header row |
 | `AttributeItem fullSpan` | `boolean`, useful in `two-column` layouts |
 | `AttributeItem valueAlign` | `start`, `end`, `stretch`; defaults to `end` in the `end` layout and `start` elsewhere |
 | `AttributeItem truncate` | `boolean` |
+| `AttributeItem emptyLabel` | `string`, default `"Not set"`; what screen readers hear for an empty value |
 
-Labels and values are both body-sm regular (`14px / 20px`, weight 400): the label in content/subtle, the value in content/default. Default-density rows have `12px` block padding below the `sm` breakpoint and `16px` from `sm` up, matching the mobile and desktop `Attributes Item base 1.2` rows; compact rows stay at `8px`.
+Labels and values are both body-sm regular (`14px / 20px`, weight 400): the label in content/subtle, the value in content/default. From the `sm` breakpoint an inline row is `36px` whatever the value: a 32px cell for the label and one for the value, with 2px above and below. Text, a Badge, a Link Button and a 32px Button all centre in it. Rows sit `4px` apart; `density="compact"` keeps the same row with no space between. The label column is `128px` with `16px` before the value. When a string value wraps, the label stays on its first line. Below `sm` the label sits above the value.
+
+The card has `20px` of inline padding and `12px` of block padding, so with the row's own space every label sits `20px` inside the border. The header puts the title (heading-xs semibold, `17px / 22px`), the description (body-sm, content/subtle) and an optional icon and action in one row, with `8px` above and below.
+
+An empty value (`null`, `undefined`, `false` or blank text) shows an em dash in content/muted, read out as "Not set". With `truncate`, a long value ends in "…" at the edge of its column.
 
 `layout="end"` is Figma's Right Align card: the same label column as `inline`, with each value at the inline end of its row. It uses logical alignment, so values sit on the left in RTL.
 
@@ -129,7 +136,7 @@ Generated from the test suite by `npm run a11y:status`. A check reads Tested onl
 | --- | --- | --- |
 | Automated scan | Passes in CI | axe-core scans the component's playground page on every run in `playground/e2e/component-quality.spec.ts`. |
 | Keyboard | Not tested | No component test presses keys yet. |
-| Roles, names and states | Not tested | No component test checks roles, accessible names or ARIA states yet. |
+| Roles, names and states | Tested, 2 tests | `playground/src/test/attribute-option-a.test.tsx` (2) |
 | Right to left | Passes in CI | `playground/e2e/component-quality.spec.ts` renders the page right to left at 324px and checks the direction and overflow. |
 | Screen reader | Not tested | No manual pass with NVDA, JAWS or VoiceOver is recorded yet. |
 <!-- accessibility-status:end -->
@@ -142,6 +149,12 @@ Keep native semantics, accessible names, keyboard reachability, focus-visible tr
 ## Recent changes
 
 Generated from CHANGELOG.md by `npm run changes:build`. The [changelog](../../../CHANGELOG.md) has changes across the system.
+
+### Next release
+
+- **Added:** `AttributeHeader` takes an `action`, one control at the end of the header row, such as `<Button size="sm" variant="outline">Edit</Button>`. An empty `AttributeItem` value (`null`, `undefined`, `false` or blank text) shows an em dash in `--bh-content-muted` and is read out as "Not set"; rename that with `emptyLabel`.
+- **Changed:** **Attribute** is rebuilt as option A of the Figma Attributes Test page (`7689:12721`), in code and in the Figma library. Inline rows are 36px from `sm` up, whatever the value (text, Badge, Link Button or a 32px Button), and sit 4px apart; `density="compact"` keeps the 36px row with no space between rows. The label column is 128px (`--bh-attribute-label-width`, was 220px) with 16px before the value (was 4px). `AttributeCard` padding is 20px inline and 12px block (was 24 / 24 / 16 / 24), so every label sits 20px inside the border. `AttributeHeader` puts the title (heading-xs semibold, 17/22), the description (body-sm, 14/20) and an optional icon and action in one row with 8px above and below; the icon used to sit above a 20/24 title. When a string value wraps, the label stays on its first line. `density="comfortable"` and the stacked and two-column layouts are unchanged apart from 8px row padding in the stacked layouts. Pass `labelWidth="220px"` to keep the old column.
+- **Migration:** Attribute: cards are shorter and the label column narrower. To keep the old look on a card, pass `labelWidth="220px"` to `AttributeList` and set the old padding with a class on `AttributeCard`, such as `px-[var(--bh-space-5xl-24)] pt-[var(--bh-space-5xl-24)] pb-[var(--bh-space-3xl-16)]`. A value of `"-"` you used for "empty" can go: leave the value out and the row shows an em dash.
 
 ### 0.12.0 (2026-11-17)
 
@@ -165,10 +178,12 @@ This table is generated from `registry/index.json`; edit the component-owned sou
 | `supportedExports` | `components/attribute.tsx: AttributeCard, AttributeHeader, AttributeItem, AttributeLabel, AttributeList, AttributeValue, attributeCardVariants, attributeHeaderVariants, attributeItemVariants, attributeLabelVariants, attributeListVariants, attributeValueVariants` |
 | `parts` | `AttributeCard`, `AttributeHeader`, `AttributeList`, `AttributeItem`, `AttributeLabel`, `AttributeValue` |
 | `registryDependencies` | None |
-| `props.AttributeList.density` | `"compact" \| "default" \| "comfortable"; default "default"; compact and default set the row padding (8px; default 12px below sm, 16px from sm up). Values are body-sm regular. comfortable is the app-shell detail row: no row padding, rows 16px apart, a 14/20 label in a 176px column and 16px before the value.` |
+| `props.AttributeList.density` | `"compact" \| "default" \| "comfortable"; default "default"; default is option A: 36px rows (2px of row padding around 32px cells) 4px apart, a 128px label column and 16px before the value. compact is the same row with no space between rows. Values are body-sm regular. comfortable is the app-shell detail row: no row padding, rows 16px apart, a 14/20 label in a 176px column and 16px before the value.` |
 | `props.AttributeList.layout` | `"inline" \| "end" \| "stacked" \| "two-column"; default "inline"; inline keeps a label column beside the value; end is Figma's Right Align card, the same row with values at the inline end; stacked puts the value under the label; two-column pairs rows in a responsive grid.; since 0.12.0` |
 | `props.AttributeItem.valueAlign` | `"start" \| "end" \| "stretch"; default "end in the end layout, start otherwise"; Where the value sits in its row. end uses logical alignment, so it is the left edge in RTL.; since 0.12.0` |
+| `props.AttributeHeader.action` | `ReactNode; default "none"; One action at the end of the header row, beside the title and description, such as an outline Button size="sm".; since unreleased` |
+| `props.AttributeItem.emptyLabel` | `string; default "Not set"; An empty value shows an em dash in content/muted; this is what screen readers hear instead.; since unreleased` |
 | `densities` | `compact`, `default`, `comfortable` |
 | `layouts` | `inline`, `end`, `stacked`, `two-column` |
-| `tokens` | `--bh-attribute-comfortable-label-width`, `--bh-attribute-header-icon-size`, `--bh-attribute-header-icon-size-lg`, `--bh-attribute-label-width`, `--bh-bg-default`, `--bh-bg-neutral-soft`, `--bh-border-subtle`, `--bh-content-default`, `--bh-content-subtle`, `--bh-icon-size-default`, `--bh-icon-slot-size-default`, `--bh-radius-2xl-12`, `--bh-radius-full`, `--bh-radius-lg-8`, `--bh-space-3xl-16`, `--bh-space-4xl-20`, `--bh-space-5xl-24`, `--bh-space-6xl-32`, `--bh-space-md-8`, `--bh-space-none`, `--bh-space-sm-6`, `--bh-space-xl-12`, `--bh-space-xs-4`, `--bh-text-body-md-regular-font-size`, `--bh-text-body-md-regular-font-weight`, `--bh-text-body-md-regular-letter-spacing`, `--bh-text-body-md-regular-line-height`, `--bh-text-body-sm-medium-font-weight`, `--bh-text-body-sm-regular-font-size`, `--bh-text-body-sm-regular-font-weight`, `--bh-text-body-sm-regular-letter-spacing`, `--bh-text-body-sm-regular-line-height`, `--bh-text-heading-sm-medium-font-size`, `--bh-text-heading-sm-medium-font-weight`, `--bh-text-heading-sm-medium-letter-spacing`, `--bh-text-heading-sm-medium-line-height` |
+| `tokens` | `--bh-attribute-comfortable-label-width`, `--bh-attribute-header-icon-size`, `--bh-attribute-header-icon-size-lg`, `--bh-attribute-label-width`, `--bh-bg-default`, `--bh-bg-neutral-soft`, `--bh-border-subtle`, `--bh-content-default`, `--bh-content-muted`, `--bh-content-subtle`, `--bh-icon-size-default`, `--bh-icon-slot-size-default`, `--bh-radius-2xl-12`, `--bh-radius-full`, `--bh-radius-lg-8`, `--bh-space-3xl-16`, `--bh-space-4xl-20`, `--bh-space-5xl-24`, `--bh-space-6xl-32`, `--bh-space-md-8`, `--bh-space-none`, `--bh-space-sm-6`, `--bh-space-xl-12`, `--bh-space-xs-4`, `--bh-space-xxs-2`, `--bh-text-body-sm-medium-font-weight`, `--bh-text-body-sm-regular-font-size`, `--bh-text-body-sm-regular-font-weight`, `--bh-text-body-sm-regular-letter-spacing`, `--bh-text-body-sm-regular-line-height`, `--bh-text-heading-xs-semibold-font-size`, `--bh-text-heading-xs-semibold-font-weight`, `--bh-text-heading-xs-semibold-letter-spacing`, `--bh-text-heading-xs-semibold-line-height` |
 <!-- registry-contract:end -->

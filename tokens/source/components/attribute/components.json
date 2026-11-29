@@ -14,8 +14,8 @@
       "value": "var(--bh-space-8xl-48)"
     },
     "--bh-attribute-label-width": {
-      "type": "dimension",
-      "value": "220px"
+      "type": "alias",
+      "value": "var(--bh-space-12xl-128)"
     }
   }
 }

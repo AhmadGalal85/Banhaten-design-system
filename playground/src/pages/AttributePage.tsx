@@ -1,13 +1,12 @@
 import * as React from "react"
 import {
-  BriefcaseBusinessIcon,
-  CopyIcon,
-  ExternalLinkIcon,
-  GlobeIcon,
-  MapPinIcon,
-  PaperclipIcon,
-  PhoneIcon,
-} from "lucide-react"
+  AttachFile as AttachFileIcon,
+  Call as CallIcon,
+  ContentCopy as ContentCopyIcon,
+  Language as LanguageIcon,
+  LocationOn as LocationOnIcon,
+  OpenInNew as OpenInNewIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 import {
   AttributeCard,
@@ -39,7 +38,11 @@ export function AttributeBase() {
       <AttributeHeader
         title="Shipment NS-2048"
         description="From Cairo to Banha"
-        icon={<BriefcaseBusinessIcon aria-hidden="true" />}
+        action={
+          <Button size="sm" variant="outline">
+            Edit
+          </Button>
+        }
       />
       <AttributeList>
         <AttributeItem label="Item">Mango crate</AttributeItem>
@@ -75,7 +78,7 @@ export function AttributePage({
       }}
       anatomy={{
         description:
-          "Measured from a single AttributeItem row inside a list. Row block padding comes from the list density; the label column, gap, and value column come from the inline layout grid.",
+          "Measured from a single AttributeItem row inside a list. An inline row is 36px: 2px of row padding around 32px label and value cells, a 128px label column and 16px before the value. Rows sit 4px apart at the default density.",
         measureSelector: "[data-slot=attribute-item]",
         options: [
           {
@@ -99,7 +102,7 @@ export function AttributePage({
           <div className="w-72">
             <AttributeList
               density={selection.density as AttributeDensity}
-              labelWidth="112px"
+             
               layout={selection.layout as AttributeLayout}
             >
               <AttributeItem label="Item" valueAlign="stretch">
@@ -120,7 +123,11 @@ function BasicAttributeCard({ className }: { className?: string }) {
       <AttributeHeader
         title="Shipment NS-2048"
         description="From Cairo to Banha"
-        icon={<BriefcaseBusinessIcon aria-hidden="true" />}
+        action={
+          <Button size="sm" variant="outline">
+            Edit
+          </Button>
+        }
       />
       <AttributeList>
         <AttributeItem label="Item">Mango crate</AttributeItem>
@@ -147,7 +154,7 @@ function AttributeLink({
     <Button asChild inline variant="link">
       <a href={href}>
         <span className="min-w-0 truncate">{children}</span>
-        <ExternalLinkIcon aria-hidden="true" data-icon="inline-end" />
+        <OpenInNewIcon aria-hidden="true" data-icon="inline-end" />
       </a>
     </Button>
   )
@@ -191,7 +198,7 @@ return (
       <div key={layout} className="grid content-start gap-2">
         <p className="text-sm text-[var(--bh-content-subtle)]">{layout}</p>
         <AttributeCard>
-          <AttributeList labelWidth="112px" layout={layout}>
+          <AttributeList layout={layout}>
             {rows.map(([label, value]) => (
               <AttributeItem key={label} label={label}>
                 {value}
@@ -209,7 +216,7 @@ return (
           <div key={layout} className="grid content-start gap-2">
             <p className="text-sm text-[var(--bh-content-subtle)]">{layout}</p>
             <AttributeCard>
-              <AttributeList labelWidth="112px" layout={layout}>
+              <AttributeList layout={layout}>
                 {rows.map(([label, value]) => (
                   <AttributeItem key={label} label={label}>
                     {value}
@@ -309,13 +316,17 @@ return (
   {
     id: "header",
     title: "With header",
-    code: `import { BriefcaseBusinessIcon } from "lucide-react"
+    code: `import { Button } from "@/components/ui/button"
 
 <AttributeCard className="w-full max-w-xl">
   <AttributeHeader
     title="Shipment NS-2048"
     description="From Cairo to Banha"
-    icon={<BriefcaseBusinessIcon aria-hidden="true" />}
+    action={
+      <Button size="sm" variant="outline">
+        Edit
+      </Button>
+    }
   />
   <AttributeList>
     <AttributeItem label="Item">Mango crate</AttributeItem>
@@ -327,7 +338,11 @@ return (
         <AttributeHeader
           title="Shipment NS-2048"
           description="From Cairo to Banha"
-          icon={<BriefcaseBusinessIcon aria-hidden="true" />}
+          action={
+            <Button size="sm" variant="outline">
+              Edit
+            </Button>
+          }
         />
         <AttributeList>
           <AttributeItem label="Item">Mango crate</AttributeItem>
@@ -399,14 +414,17 @@ return (
   {
     id: "icons",
     title: "Labels with icons",
-    code: `import { GlobeIcon, MapPinIcon } from "lucide-react"
+    code: `import {
+  Language as LanguageIcon,
+  LocationOn as LocationOnIcon,
+} from "@nine-thirty-five/material-symbols-react/rounded"
 
 <AttributeCard className="w-full max-w-xl">
-  <AttributeList labelWidth="132px">
+  <AttributeList>
     <AttributeItem
       label={
         <span className="inline-flex items-center gap-[var(--bh-space-md-8)]">
-          <MapPinIcon className="m-[var(--bh-icon-slot-inset-default)] size-[var(--bh-icon-size-default)]" />
+          <LocationOnIcon className="m-[var(--bh-icon-slot-inset-default)] size-[var(--bh-icon-size-default)]" />
           Location
         </span>
       }
@@ -416,7 +434,7 @@ return (
     <AttributeItem
       label={
         <span className="inline-flex items-center gap-[var(--bh-space-md-8)]">
-          <GlobeIcon className="m-[var(--bh-icon-slot-inset-default)] size-[var(--bh-icon-size-default)]" />
+          <LanguageIcon className="m-[var(--bh-icon-slot-inset-default)] size-[var(--bh-icon-size-default)]" />
           Website
         </span>
       }
@@ -427,11 +445,11 @@ return (
 </AttributeCard>`,
     children: (
       <AttributeCard className="w-full max-w-xl">
-        <AttributeList labelWidth="132px">
+        <AttributeList>
           <AttributeItem
             label={
               <span className="inline-flex items-center gap-[var(--bh-space-md-8)]">
-                <MapPinIcon className="m-[var(--bh-icon-slot-inset-default)] size-[var(--bh-icon-size-default)]" />
+                <LocationOnIcon className="m-[var(--bh-icon-slot-inset-default)] size-[var(--bh-icon-size-default)]" />
                 Location
               </span>
             }
@@ -441,7 +459,7 @@ return (
           <AttributeItem
             label={
               <span className="inline-flex items-center gap-[var(--bh-space-md-8)]">
-                <GlobeIcon className="m-[var(--bh-icon-slot-inset-default)] size-[var(--bh-icon-size-default)]" />
+                <LanguageIcon className="m-[var(--bh-icon-slot-inset-default)] size-[var(--bh-icon-size-default)]" />
                 Website
               </span>
             }
@@ -455,18 +473,18 @@ return (
   {
     id: "copyable",
     title: "With copy button",
-    code: `import { CopyIcon } from "lucide-react"
+    code: `import { ContentCopy as ContentCopyIcon } from "@nine-thirty-five/material-symbols-react/rounded"
 
 <AttributeCard className="w-full max-w-xl">
-  <AttributeList labelWidth="116px">
+  <AttributeList>
     {[
       ["Order ID", "ord_3H9kLm2nPq"],
       ["Invoice", "INV-2026-00123"],
     ].map(([label, value]) => (
       <AttributeItem key={label} label={label}>
         {value}
-        <Button aria-label={\`Copy \${label}\`} size="icon-sm" variant="outline">
-          <CopyIcon />
+        <Button aria-label={\`Copy \${label}\`} size="icon-sm" variant="ghost">
+          <ContentCopyIcon />
         </Button>
       </AttributeItem>
     ))}
@@ -474,15 +492,15 @@ return (
 </AttributeCard>`,
     children: (
       <AttributeCard className="w-full max-w-xl">
-        <AttributeList labelWidth="116px">
+        <AttributeList>
           {[
             ["Order ID", "ord_3H9kLm2nPq"],
             ["Invoice", "INV-2026-00123"],
           ].map(([label, value]) => (
             <AttributeItem key={label} label={label}>
               {value}
-              <Button aria-label={`Copy ${label}`} size="icon-sm" variant="outline">
-                <CopyIcon />
+              <Button aria-label={`Copy ${label}`} size="icon-sm" variant="ghost">
+                <ContentCopyIcon />
               </Button>
             </AttributeItem>
           ))}
@@ -494,7 +512,7 @@ return (
     id: "truncation",
     title: "Truncate",
     code: `<AttributeCard className="w-full max-w-sm">
-  <AttributeList labelWidth="112px">
+  <AttributeList>
     <AttributeItem label="Description" truncate>
       Live parcel tracking for an online shop, from the warehouse to your door.
     </AttributeItem>
@@ -508,7 +526,7 @@ return (
 </AttributeCard>`,
     children: (
       <AttributeCard className="w-full max-w-sm">
-        <AttributeList labelWidth="112px">
+        <AttributeList>
           <AttributeItem label="Description" truncate>
             Live parcel tracking for an online shop, from the warehouse to your door.
           </AttributeItem>
@@ -528,13 +546,7 @@ return (
     code: `<AttributeCard className="w-full max-w-xl">
   <AttributeList>
     {["Middle name", "Phone number", "Notes"].map((label) => (
-      <AttributeItem
-        key={label}
-        label={label}
-        valueClassName="text-[var(--bh-content-muted)]"
-      >
-        -
-      </AttributeItem>
+      <AttributeItem key={label} label={label} />
     ))}
   </AttributeList>
 </AttributeCard>`,
@@ -542,13 +554,7 @@ return (
       <AttributeCard className="w-full max-w-xl">
         <AttributeList>
           {["Middle name", "Phone number", "Notes"].map((label) => (
-            <AttributeItem
-              key={label}
-              label={label}
-              valueClassName="text-[var(--bh-content-muted)]"
-            >
-              -
-            </AttributeItem>
+            <AttributeItem key={label} label={label} />
           ))}
         </AttributeList>
       </AttributeCard>
@@ -583,7 +589,7 @@ return (
   {
     id: "attachments",
     title: "Full-width value",
-    code: `import { PaperclipIcon } from "lucide-react"
+    code: `import { AttachFile as AttachFileIcon } from "@nine-thirty-five/material-symbols-react/rounded"
 
 import { Button } from "@/components/ui/button"
 
@@ -595,7 +601,7 @@ import { Button } from "@/components/ui/button"
         {["Waybill.pdf", "Delivery note.pdf"].map((name) => (
           <div key={name} className="flex items-center justify-between gap-[var(--bh-space-xl-12)]">
             <span className="flex min-w-0 items-center gap-[var(--bh-space-md-8)]">
-              <PaperclipIcon
+              <AttachFileIcon
                 aria-hidden="true"
                 className="m-[var(--bh-icon-slot-inset-default)] size-[var(--bh-icon-size-default)] shrink-0 text-[var(--bh-content-muted)]"
               />
@@ -619,7 +625,7 @@ import { Button } from "@/components/ui/button"
               {["Waybill.pdf", "Delivery note.pdf"].map((name) => (
                 <div key={name} className="flex items-center justify-between gap-[var(--bh-space-xl-12)]">
                   <span className="flex min-w-0 items-center gap-[var(--bh-space-md-8)]">
-                    <PaperclipIcon
+                    <AttachFileIcon
                       aria-hidden="true"
                       className="m-[var(--bh-icon-slot-inset-default)] size-[var(--bh-icon-size-default)] shrink-0 text-[var(--bh-content-muted)]"
                     />
@@ -667,7 +673,7 @@ import { Button } from "@/components/ui/button"
   {
     id: "value-direction",
     title: "Value direction",
-    code: `import { PhoneIcon } from "lucide-react"
+    code: `import { Call as CallIcon } from "@nine-thirty-five/material-symbols-react/rounded"
 
 <AttributeCard className="w-full max-w-xl" dir="rtl">
   <AttributeList>
@@ -675,7 +681,7 @@ import { Button } from "@/components/ui/button"
     <AttributeItem
       label={
         <span className="inline-flex items-center gap-[var(--bh-space-md-8)]">
-          <PhoneIcon className="m-[var(--bh-icon-slot-inset-default)] size-[var(--bh-icon-size-default)]" />
+          <CallIcon className="m-[var(--bh-icon-slot-inset-default)] size-[var(--bh-icon-size-default)]" />
           الهاتف
         </span>
       }
@@ -692,7 +698,7 @@ import { Button } from "@/components/ui/button"
           <AttributeItem
             label={
               <span className="inline-flex items-center gap-[var(--bh-space-md-8)]">
-                <PhoneIcon className="m-[var(--bh-icon-slot-inset-default)] size-[var(--bh-icon-size-default)]" />
+                <CallIcon className="m-[var(--bh-icon-slot-inset-default)] size-[var(--bh-icon-size-default)]" />
                 الهاتف
               </span>
             }

@@ -41,8 +41,9 @@ const attributeCardVariants = cva(
       padding: {
         compact:
           "px-[var(--bh-space-4xl-20)] pb-[var(--bh-space-xl-12)] pt-[var(--bh-space-4xl-20)]",
-        default:
-          "px-[var(--bh-space-5xl-24)] pb-[var(--bh-space-3xl-16)] pt-[var(--bh-space-5xl-24)]",
+        // Option A (Attributes Test, 2026-11-27): 20 inline, 12 block. With the row's own 8px that puts
+        // every label 20px inside the border.
+        default: "px-[var(--bh-space-4xl-20)] py-[var(--bh-space-xl-12)]",
       },
     },
     defaultVariants: {
@@ -51,13 +52,15 @@ const attributeCardVariants = cva(
   }
 )
 
+// Title, description and one action share a row, 8px above and below.
 const attributeHeaderVariants = cva(
-  "flex min-w-0 flex-col items-start gap-[var(--bh-space-md-8)] pb-[var(--bh-space-4xl-20)]",
+  "flex min-w-0 items-center gap-[var(--bh-space-xl-12)] py-[var(--bh-space-md-8)]",
   {
     variants: {
       size: {
         default: "",
-        compact: "gap-[var(--bh-space-sm-6)] pb-[var(--bh-space-3xl-16)]",
+        // Kept for compatibility; the header is the same at both sizes.
+        compact: "",
       },
     },
     defaultVariants: {
@@ -81,10 +84,11 @@ const attributeListVariants = cva("grid min-w-0", {
         "overflow-hidden rounded-[var(--bh-radius-lg-8)] border border-[var(--bh-border-subtle)] [&>[data-slot='attribute-item']]:px-[var(--bh-space-3xl-16)] sm:[&>[data-slot='attribute-item']]:px-[var(--bh-space-4xl-20)]",
       false: "",
     },
-    // comfortable spaces the rows with a gap instead of row padding, as in the app-shell detail cards.
+    // default rows sit 4px apart; compact rows touch. comfortable spaces the rows with a gap instead of
+    // row padding, as in the app-shell detail cards.
     density: {
       compact: "",
-      default: "",
+      default: "gap-y-[var(--bh-space-xs-4)]",
       comfortable: "gap-y-[var(--bh-space-3xl-16)]",
     },
   },
@@ -95,24 +99,29 @@ const attributeListVariants = cva("grid min-w-0", {
   },
 })
 
+// Inline rows are 36px from sm up: 2px of row padding around 32px cells. A one-line value centres in its
+// cell whatever it is (text, Badge, Link Button, a 32 Button), and string text carries 6px of its own
+// padding, so when a value wraps the label stays on its first line. Below sm the row stacks.
+const inlineRow = [
+  "grid grid-cols-1 items-start gap-y-[var(--bh-space-xs-4)] py-[var(--bh-space-md-8)]",
+  "sm:grid-cols-[var(--bh-attribute-label-width)_minmax(0,1fr)] sm:gap-x-[var(--bh-space-3xl-16)] sm:py-[var(--bh-space-xxs-2)]",
+]
+
 const attributeItemVariants = cva("min-w-0", {
   variants: {
     layout: {
-      inline:
-        "grid grid-cols-1 items-center gap-x-[var(--bh-space-xs-4)] gap-y-[var(--bh-space-xs-4)] sm:grid-cols-[var(--bh-attribute-label-width)_minmax(0,1fr)]",
-      end:
-        "grid grid-cols-1 items-center gap-x-[var(--bh-space-xs-4)] gap-y-[var(--bh-space-xs-4)] sm:grid-cols-[var(--bh-attribute-label-width)_minmax(0,1fr)]",
+      inline: inlineRow,
+      // Figma Attribute Card Right Align: inline rows with values at the inline end.
+      end: inlineRow,
       stacked:
-        "flex flex-col items-start justify-center gap-[var(--bh-space-xs-4)]",
+        "flex flex-col items-start justify-center gap-[var(--bh-space-xs-4)] py-[var(--bh-space-md-8)]",
       "two-column":
-        "flex flex-col items-start justify-center gap-[var(--bh-space-xs-4)]",
+        "flex flex-col items-start justify-center gap-[var(--bh-space-xs-4)] py-[var(--bh-space-md-8)]",
     },
     density: {
-      compact: "py-[var(--bh-space-md-8)]",
-      // Figma Attributes Item base 1.2: 12px rows on mobile, 16px from sm up. Below sm inline rows stack with
-      // the 4px label-to-value gap of the Vertical item, so a mobile row is 68px like Figma.
-      default: "py-[var(--bh-space-xl-12)] sm:py-[var(--bh-space-3xl-16)]",
-      comfortable: "py-[var(--bh-space-none)]",
+      compact: "",
+      default: "",
+      comfortable: "py-[var(--bh-space-none)] sm:py-[var(--bh-space-none)]",
     },
     divided: {
       true: "border-b border-[var(--bh-border-subtle)] last:border-b-0",
@@ -138,8 +147,20 @@ const attributeItemVariants = cva("min-w-0", {
   },
 })
 
+// The 32px cell and the 6px around string text, for inline and end rows from sm up.
+const inlineCellClassName = "sm:min-h-[var(--bh-space-6xl-32)]"
+const inlineTextClassName = "sm:py-[var(--bh-space-sm-6)]"
+
+function usesInlineCells(context: AttributeContextValue, layout?: AttributeLayout | null) {
+  const selectedLayout = layout || context.layout
+  return (
+    (selectedLayout === "inline" || selectedLayout === "end") &&
+    context.density !== "comfortable"
+  )
+}
+
 const attributeLabelVariants = cva(
-  ["min-w-0 break-words text-[var(--bh-content-subtle)]"],
+  ["flex min-w-0 items-center break-words text-[var(--bh-content-subtle)]"],
   {
     variants: {
       // Labels and values are both body-sm regular (Figma _Attributes Content type); the label is content/subtle and the value content/default.
@@ -158,7 +179,7 @@ const attributeLabelVariants = cva(
         ],
       },
       truncate: {
-        true: "truncate",
+        true: "[&_[data-slot='attribute-label-text']]:truncate",
         false: "",
       },
     },
@@ -180,14 +201,15 @@ const attributeValueVariants = cva(
   ],
   {
     variants: {
+      // The value fills its column (so truncate has a width to cut at) and align places its content.
       align: {
-        start: "justify-self-start text-start",
-        stretch: "w-full justify-self-stretch text-start",
+        start: "w-full justify-start text-start",
+        stretch: "w-full text-start",
         // Figma Attributes Item base 1.2 Content Align: Right (inline rows): the value hugs the inline end.
-        end: "justify-end justify-self-end text-end",
+        end: "w-full justify-end text-end",
       },
       truncate: {
-        true: "[&_[data-slot='attribute-value-text']]:truncate",
+        true: "flex-nowrap [&_[data-slot='attribute-value-text']]:truncate",
         false: "",
       },
     },
@@ -216,6 +238,8 @@ const AttributeCard = React.forwardRef<HTMLElement, AttributeCardProps>(
 
 type AttributeHeaderProps = Omit<React.ComponentProps<"header">, "title"> &
   VariantProps<typeof attributeHeaderVariants> & {
+    /** One action at the end of the header row, such as an outline Button size="sm". */
+    action?: React.ReactNode
     description?: React.ReactNode
     icon?: React.ReactNode
     title: React.ReactNode
@@ -223,6 +247,7 @@ type AttributeHeaderProps = Omit<React.ComponentProps<"header">, "title"> &
 
 const AttributeHeader = React.forwardRef<HTMLElement, AttributeHeaderProps>(
   function AttributeHeader({
+    action,
     className,
     description,
     icon,
@@ -240,7 +265,7 @@ const AttributeHeader = React.forwardRef<HTMLElement, AttributeHeaderProps>(
         {icon ? (
           <span
             data-slot="attribute-header-icon"
-            className="grid size-[var(--bh-attribute-header-icon-size)] place-items-center rounded-[var(--bh-radius-full)] bg-[var(--bh-bg-neutral-soft)] text-[var(--bh-content-subtle)] sm:size-[var(--bh-attribute-header-icon-size-lg)]"
+            className="grid size-[var(--bh-attribute-header-icon-size)] shrink-0 place-items-center rounded-[var(--bh-radius-full)] bg-[var(--bh-bg-neutral-soft)] text-[var(--bh-content-subtle)] sm:size-[var(--bh-attribute-header-icon-size-lg)]"
           >
             <span
               aria-hidden="true"
@@ -253,12 +278,12 @@ const AttributeHeader = React.forwardRef<HTMLElement, AttributeHeaderProps>(
         ) : null}
         <span
           data-slot="attribute-header-content"
-          className="flex min-w-0 flex-col gap-[var(--bh-space-xs-4)]"
+          className="flex min-w-0 flex-1 flex-col gap-[var(--bh-space-xxs-2)]"
         >
           <span
             data-slot="attribute-header-title"
             dir="auto"
-            className="break-words text-[length:var(--bh-text-heading-sm-medium-font-size)] font-[var(--bh-text-heading-sm-medium-font-weight)] leading-[var(--bh-text-heading-sm-medium-line-height)] tracking-[var(--bh-text-heading-sm-medium-letter-spacing)] text-[var(--bh-content-default)]"
+            className="break-words text-[length:var(--bh-text-heading-xs-semibold-font-size)] font-[var(--bh-text-heading-xs-semibold-font-weight)] leading-[var(--bh-text-heading-xs-semibold-line-height)] tracking-[var(--bh-text-heading-xs-semibold-letter-spacing)] text-[var(--bh-content-default)]"
           >
             {title}
           </span>
@@ -266,12 +291,20 @@ const AttributeHeader = React.forwardRef<HTMLElement, AttributeHeaderProps>(
             <span
               data-slot="attribute-header-description"
               dir="auto"
-              className="break-words text-[length:var(--bh-text-body-md-regular-font-size)] font-[var(--bh-text-body-md-regular-font-weight)] leading-[var(--bh-text-body-md-regular-line-height)] tracking-[var(--bh-text-body-md-regular-letter-spacing)] text-[var(--bh-content-subtle)]"
+              className="break-words text-[length:var(--bh-text-body-sm-regular-font-size)] font-[var(--bh-text-body-sm-regular-font-weight)] leading-[var(--bh-text-body-sm-regular-line-height)] tracking-[var(--bh-text-body-sm-regular-letter-spacing)] text-[var(--bh-content-subtle)]"
             >
               {description}
             </span>
           ) : null}
         </span>
+        {action ? (
+          <span
+            data-slot="attribute-header-action"
+            className="flex shrink-0 items-center gap-[var(--bh-space-md-8)]"
+          >
+            {action}
+          </span>
+        ) : null}
       </header>
     )
   }
@@ -339,6 +372,8 @@ const AttributeList = React.forwardRef<HTMLDListElement, AttributeListProps>(
 type AttributeItemProps = Omit<React.ComponentProps<"div">, "children"> &
   VariantProps<typeof attributeItemVariants> & {
     children?: React.ReactNode
+    /** Read out in place of the em dash when the value is empty. */
+    emptyLabel?: string
     label: React.ReactNode
     labelClassName?: string
     truncate?: boolean
@@ -348,12 +383,22 @@ type AttributeItemProps = Omit<React.ComponentProps<"div">, "children"> &
     valueDir?: AttributeValueDir
   }
 
+function isEmptyAttributeValue(content: React.ReactNode) {
+  return (
+    content === null ||
+    content === undefined ||
+    content === false ||
+    (typeof content === "string" && content.trim() === "")
+  )
+}
+
 const AttributeItem = React.forwardRef<HTMLDivElement, AttributeItemProps>(
   function AttributeItem({
     children,
     className,
     density,
     divided,
+    emptyLabel = "Not set",
     fullSpan = false,
     label,
     labelClassName,
@@ -371,6 +416,7 @@ const AttributeItem = React.forwardRef<HTMLDivElement, AttributeItemProps>(
     const selectedDivided = divided ?? context.dividers
     const selectedAlign =
       valueAlign || (selectedLayout === "end" ? "end" : "start")
+    const content = children ?? value
 
     return (
       <div
@@ -389,6 +435,7 @@ const AttributeItem = React.forwardRef<HTMLDivElement, AttributeItemProps>(
       >
         <AttributeLabel
           className={labelClassName}
+          layout={selectedLayout}
           size={selectedDensity === "comfortable" ? "sm" : undefined}
           truncate={truncate}
         >
@@ -398,9 +445,24 @@ const AttributeItem = React.forwardRef<HTMLDivElement, AttributeItemProps>(
           align={selectedAlign}
           className={valueClassName}
           dir={valueDir}
+          layout={selectedLayout}
           truncate={truncate}
         >
-          {children ?? value}
+          {isEmptyAttributeValue(content) ? (
+            // An empty value is an em dash in content/muted, read out as emptyLabel.
+            <span
+              data-slot="attribute-value-empty"
+              className={cn(
+                "min-w-0 text-[var(--bh-content-muted)]",
+                usesInlineCells(context, selectedLayout) && inlineTextClassName
+              )}
+            >
+              <span aria-hidden="true">—</span>
+              <span className="sr-only">{emptyLabel}</span>
+            </span>
+          ) : (
+            content
+          )}
         </AttributeValue>
       </div>
     )
@@ -408,20 +470,33 @@ const AttributeItem = React.forwardRef<HTMLDivElement, AttributeItemProps>(
 )
 
 type AttributeLabelProps = React.ComponentProps<"dt"> &
-  VariantProps<typeof attributeLabelVariants>
+  VariantProps<typeof attributeLabelVariants> & {
+    /** The row's layout. AttributeItem passes it; it defaults to the list's. */
+    layout?: AttributeLayout
+  }
 
 const AttributeLabel = React.forwardRef<HTMLElement, AttributeLabelProps>(
-  function AttributeLabel({ children, className, size, truncate, ...props }, ref) {
+  function AttributeLabel({ children, className, layout, size, truncate, ...props }, ref) {
     const context = React.useContext(AttributeContext)
     const selectedSize = size ?? (context.density === "comfortable" ? "sm" : "default")
+    const inlineCells = usesInlineCells(context, layout)
     return (
       <dt
         data-slot="attribute-label"
         ref={ref}
-        className={cn(attributeLabelVariants({ size: selectedSize, truncate, className }))}
+        className={cn(
+          attributeLabelVariants({ size: selectedSize, truncate }),
+          inlineCells && inlineCellClassName,
+          className
+        )}
         {...props}
       >
-        {renderAttributeText(children, "attribute-label-text")}
+        {renderAttributeText(
+          children,
+          "attribute-label-text",
+          "auto",
+          inlineCells ? inlineTextClassName : undefined
+        )}
       </dt>
     )
   }
@@ -430,6 +505,8 @@ const AttributeLabel = React.forwardRef<HTMLElement, AttributeLabelProps>(
 type AttributeValueProps = React.ComponentProps<"dd"> &
   VariantProps<typeof attributeValueVariants> & {
     dir?: AttributeValueDir
+    /** The row's layout. AttributeItem passes it; it defaults to the list's. */
+    layout?: AttributeLayout
   }
 
 const AttributeValue = React.forwardRef<HTMLElement, AttributeValueProps>(
@@ -438,16 +515,19 @@ const AttributeValue = React.forwardRef<HTMLElement, AttributeValueProps>(
     children,
     className,
     dir = "auto",
+    layout,
     truncate,
     ...props
   }, ref) {
     const context = React.useContext(AttributeContext)
+    const inlineCells = usesInlineCells(context, layout)
     return (
       <dd
         data-slot="attribute-value"
         ref={ref}
         className={cn(
           attributeValueVariants({ align, truncate }),
+          inlineCells && inlineCellClassName,
           // The app-shell comfortable density keeps its medium value.
           context.density === "comfortable" &&
             "font-[var(--bh-text-body-sm-medium-font-weight)]",
@@ -455,7 +535,12 @@ const AttributeValue = React.forwardRef<HTMLElement, AttributeValueProps>(
         )}
         {...props}
       >
-        {renderAttributeText(children, "attribute-value-text", dir)}
+        {renderAttributeText(
+          children,
+          "attribute-value-text",
+          dir,
+          inlineCells ? inlineTextClassName : undefined
+        )}
       </dd>
     )
   }
@@ -464,7 +549,8 @@ const AttributeValue = React.forwardRef<HTMLElement, AttributeValueProps>(
 function renderAttributeText(
   children: React.ReactNode,
   slot: string,
-  dir: AttributeValueDir = "auto"
+  dir: AttributeValueDir = "auto",
+  className?: string
 ): React.ReactNode {
   return React.Children.map(children, (child) => {
     if (
@@ -473,7 +559,7 @@ function renderAttributeText(
       typeof child === "bigint"
     ) {
       return (
-        <span data-slot={slot} dir={dir} className="min-w-0">
+        <span data-slot={slot} dir={dir} className={cn("min-w-0", className)}>
           {child}
         </span>
       )
